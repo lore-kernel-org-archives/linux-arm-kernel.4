@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE973606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7F1606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vm6M2Dgm;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+jOEXlr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=URgShXXh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsXftnsH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,76 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=L/sql7FJHFXL6IdZJtqiMOmRrJ3g1gBHsPXwwXb2Ro4=; b=Vm6M2DgmK/nxjmY+8ee8VTMrfU
-	g7/69yZ5w9ZeQ4wwhBMlg1VSbYgvyJ6hcgCGMMPdom8I5YaxeONgA/dWdEwVyb57AN0WV+ZV86hYn
-	KJUPP5vbE+7XjHUfQtkXW98j/s1oTWTybTJFgBuYlzczvXwivsmOQiTNtG7mE/UPUjSscOpM5xA3/
-	YM4+S1xoJxmCyv/kAbzcBHGC+69tfsfMft1xLcY2Zovj4DfZeTig9ZZCjEnoVJfzK9gCANYcTNoAc
-	wc4KR9cdzrgNQFbg3O72u9bxYqvq7fYU1zpTpxjBQfIvrqqaayWZpwynTCYSTt4cpb2As0uuu6L5H
-	+mTgp+CA==;
+	bh=Wqq0zk3AeW6p9h6TkNSMEfCMCeFrmbh7U90HsA/YzCM=; b=URgShXXhpRCvCy53G1wYcrFWGI
+	FzcQyZupWJcPLReAWF6pR/F3hpgCsKwdGWJY1AjTkTVBY7BeShJP1IiCNXDbcEQQuNRd/TnrUSetQ
+	B0zJL3aFprwSS0TjeQpNP/oE2BRerh1OEg1uq3pE+E6kx+vPJhkoIuQSbSBqIxSOIS0hZFacLK5jA
+	3WQb5rMx/DCCXCn9iB3whkT+8Mrj+DkeXIAaQpnWEef6uujAlsUpRYaxZ+vHzBalC2s4fKfkwkk0D
+	febrGYch89IZ6E8/2KP69ThJSbtH+w+Rjy0ucuMvL0HhRhEctPFg1BqT3JoYga5aHR2EBAgbBADd2
+	+ooV/HCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2kH-00000001CfM-2KEN;
-	Fri, 11 Dec 2026 15:41:17 +0000
-Received: from mgamail.intel.com ([198.175.65.11])
+	id 1xc2mH-00000001Cv8-3cim;
+	Fri, 11 Dec 2026 15:43:21 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2kE-00000001Cer-2JCq
+	id 1xc2mG-00000001Cv1-1sck
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 15:41:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797003675; x=1828539675;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=L/sql7FJHFXL6IdZJtqiMOmRrJ3g1gBHsPXwwXb2Ro4=;
-  b=K+jOEXlrCYsHSLmXGvzYlc0g4IJtTSdFUy6Hl1sSh2u/w7ziInEOzWTV
-   v6X/0vmQE/FjD1Ig3ThmWj2LCvjtQ15lh+/KGy5X8HBxJmii4fVweORzu
-   FlnYa9Wgn5QzswCaPQSn8YweuXUk/Y7AfLGFzP5kwMeC5ItQqKGmN8KVL
-   KZCAdx6i2bM4p70AvvArVEm3L9oPJvN6vSd3D3zdPleavitPWDsjjfHbO
-   No78cIsm/8/WRDCpvUjk+ibOdYcepE6wVjDAggTwHDrWAHUE9MbIXuevI
-   253RRzuMTstEEZnW1Fuj2TTOiDKvFqbkRYLKO9eoun21CAR+xKSVmXnU6
-   g==;
-X-CSE-ConnectionGUID: rpqKYq4nQeakMNBWRsWSUw==
-X-CSE-MsgGUID: tQal1+H5SZSxHhvEUgLxPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5933090"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5933090"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:41:14 -0800
-X-CSE-ConnectionGUID: X7kzD50lRM6EXmUPOwgXsw==
-X-CSE-MsgGUID: A0Z64nwdTNe9dvWdX/jv+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15795022"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:41:10 -0800
-Date: Fri, 11 Dec 2026 17:41:08 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Palmer <daniel@thingy.jp>, Daniel Palmer <daniel@0x0f.com>,
-	Romain Perier <romain.perier@gmail.com>,
-	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] serial: 8250_dw: Add MStar MSC313 quirk
-Message-ID: <axwZlCfK5b-sNO5G@ashevche-desk.local>
-References: <20261211151247.1591079-1-angelo.compagnucci@gmail.com>
- <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
+	Fri, 11 Dec 2026 15:43:20 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CD3464515A;
+	Fri, 11 Dec 2026 15:43:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAFEA1F01562;
+	Fri, 11 Dec 2026 15:43:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003799;
+	bh=Wqq0zk3AeW6p9h6TkNSMEfCMCeFrmbh7U90HsA/YzCM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hsXftnsH3xgVkgdapK+WAia8x7zzTfa5rWzoIsMrXr/soz+O6fA3p2DtnwrJGm1J1
+	 cOSYuivy69UCoC6CLwiySdwHJjaaf4O1yeLcTyc28I2/0rWoOhb0mdGg9cOwJQ3nr5
+	 knQ3nHgjeYW+r1Kgvd5RvJ+bHg6Y8CHrYqlVPpyCpbrumPD/aPVZK3kZqVipi3ZbSq
+	 mh52jeRZ0gLMU697pSagOvE5aw1Bp85IWT84NF6AcOUysvovTQvw4wIbkb/sNw4sgk
+	 6cOG8op4hzNM4+som51D6QUaXqDfWTTeD5BF8ugfywG/ZWi6A81KjG4ugqjF8VAIPg
+	 FBF3Xyr5z+o+w==
+Date: Fri, 11 Dec 2026 15:43:12 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Kajetan Puchalski <kajetan.puchalski@arm.com>, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] KVM: arm64: nv: Return 1 for every stage-2 walk fault
+ the guest causes
+Message-ID: <axwaBnMxbjSTIo-7@gremlin>
+References: <20261210144152.3588019-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_074114_680829_8DC160D6 
-X-CRM114-Status: GOOD (  18.00  )
-X-Spam-Score: -5.0 (-----)
+In-Reply-To: <20261210144152.3588019-1-fuad.tabba@linux.dev>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,50 +73,93 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 04:12:47PM +0100, Angelo Compagnucci wrote:
-> 
-> The MStar MSC313 and the later MStar and SigmaStar SoCs use a version
-> of the DesignWare APB UART with these differences:
-> 
-> - The USR register is at index 7, not 0x1f.
+On Thu, Dec 10, 2026 at 02:41:52PM +0000, Fuad Tabba wrote:
+> KVM's walk of an L1 guest's stage-2 tables returns 1 for a fault. An
+> invalid VTCR_EL2.SL0, an out of range T0SZ and a descriptor that KVM
+> can't read return -EFAULT instead. For those, KVM never retires an
+> AT S12E{0,1}{R,W}, so the guest executes it forever, and on an L2 abort
+> KVM injects a fault into L1 and then returns -EFAULT from KVM_RUN. KVM
+> also WARNs each time check_base_s2_limits() fails, and the T0SZ range
+> check leaves the syndrome at 0, an Address size fault.
+>
+> Return 1 for all three and drop the WARN. Set a stage-2 level 0
+> Translation fault for an invalid SL0 (AArch64_S2InvalidSL(),
+> AArch64_S2InconsistentSL()) and for an out of range T0SZ, which KVM
+> doesn't clamp (AArch64_S2TxSZFaults()). A failed descriptor read keeps
+> its external abort syndrome, as a failed descriptor update does.
+>
+> Fixes: 61e30b9eef7ff ("KVM: arm64: nv: Implement nested Stage-2 page table walk logic")
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-IIRC the 0x07 is used as a scratch register. There should be no other
-(extended) register at offsets 0-7.
+LGTM thanks!
 
-> - The CPR, UCV and DLF registers do not exist, but the CPR offset does
->   not read 0. Skip the port setup that probes them, and set the port
->   type and the 32 byte FIFO directly.
-> - Gating the baud clock while the port is in use hangs the bus. Do not
->   change the clock rate in set_termios(), like for the StarFive JH7100,
->   because it gates the clock to do that.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-It all sounds like a really broken HW (integration).
-Where is the pointer to datasheet?
+> ---
+>
+> Notes:
+>     Lorenzo hit the WARN from an L1 guest and asked for its fix to be
+>     sent ahead of the rest of the series [1]. I've squashed it with
+>     the two patches that followed it, since all three fix the same
+>     bug. The remaining fixes from that series will follow as their own
+>     series.
+>
+>     Tested on QEMU: npVM and pVM boots. With kvm-arm.mode=nested,
+>     AT S12E1R with an invalid VTCR_EL2.SL0 reports the fault in PAR_EL1,
+>     and an L2 load through a stage-2 table that KVM can't read no longer
+>     fails KVM_RUN.
+>
+>     Based on Linux 7.4-rc3 (aebb727447640).
+>
+>     [1] https://lore.kernel.org/all/axlmAlb8ILqZKDph@gremlin/
+>
+>  arch/arm64/kvm/nested.c | 11 ++++-------
+>  1 file changed, 4 insertions(+), 7 deletions(-)
+>
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 4d83281a7a28b..5c3c9e9d19c66 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -286,13 +286,10 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+>
+>  	stride = wi->pgshift - 3;
+>  	input_size = get_ia_size(wi);
+> -	if (input_size > 48 || input_size < 25)
+> -		return -EFAULT;
+> -
+> -	ret = check_base_s2_limits(vcpu, wi, level, input_size, stride);
+> -	if (WARN_ON(ret)) {
+> +	if (input_size > 48 || input_size < 25 ||
+> +	    check_base_s2_limits(vcpu, wi, level, input_size, stride)) {
+>  		out->esr = compute_fsc(0, ESR_ELx_FSC_FAULT);
+> -		return ret;
+> +		return 1;
+>  	}
+>
+>  	base_lower_bound = 3 + input_size - ((3 - level) * stride +
+> @@ -318,7 +315,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+>  		ret = read_guest_s2_desc(vcpu, paddr, &desc, wi);
+>  		if (ret < 0) {
+>  			out->esr = ESR_ELx_FSC_SEA_TTW(level);
+> -			return ret;
+> +			return 1;
+>  		}
+>
+>  		new_desc = desc;
+>
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+> --
+> 2.47.3
+>
 
-> Add a platform data entry for the "mstar,msc313-uart" compatible.
-
-...
-
-> +	if (quirks & DW_UART_QUIRK_MSTAR_MSC313) {
-> +		/* No CPR, UCV and DLF registers to probe */
-> +		p->type = PORT_16550A;
-> +		p->flags |= UPF_FIXED_TYPE;
-> +		p->fifosize = 32;
-> +		data->skip_autocfg = true;
-> +	}
-
-Can't we provide a hardcoded value of CPR instead of all this?
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+--
+Cheers, Lorenzo
 
