@@ -2,83 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE8F606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:55:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E0E606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s30IubLF;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KPOGEca8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ssq/jrhw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz0F7S37
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+xV/b9NLHGgHWHI7v01DOFMLiEIyimsS0WGvugWyNk0=; b=s30IubLFLmvPUx
-	UpZ+Ywt+d3bMb1+D69mvHo+tZUhqnN5baFAUHindeUemHn9vGnhCfr7MusDhkluPOp7UzWuCGlbC1
-	kqK8oS9PZDrrZIUlpNUGU7MXcbR4Ymu3T8OhPxnOJk3CrBreVJ/J9pfhao7xpGCZviN4eIv2moEMv
-	kYh7bP9YoHlzoL39yRWnNnUMjDMn0yl8gm9TNVwDVQRWjltHEXDZYSF4kIUEaMnfD1A6VIfm4DfIY
-	lYgVgZRUGmDZ1w6w54DFer32hN17H89jQwk9wDlPtPSU0+pvnLBifCS6+xkoFhFsBMws2QGa1bAyV
-	CJIXtnKersUcNMuVkYcw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=enDTxlXQuB8eMoVDBTW1MEdvTWLKAYu9O17wWgCYWPw=; b=Ssq/jrhwCFHsdTJZOCTll+CSWQ
+	z5HwoKivnhFiFAD8fLmLw65bBcTRu1NqTEBuqg8uH2dPAxugguatz99q9zoEYtUSPaPp0Y4BvIc9y
+	xYC9H5K9gh0kgPUxLEkSBoGKXkM2rX8ZdhdOnRPjyACPMoTHy4o9Q/kfEJwwlRsggvkIKMAKYaWj+
+	A85Kuq6+7OZuDWOVVBGO6tTFoTt+k5N1yxT33W2FFBlCWhQ0NMXbAR2Halhc+g88r9DNlE7oqK/WF
+	NTzfOai8/BvJtOQ/0Q59pkNtcgrYcj786MCrj3giZOlhyNIXzNZgDEXIDnCiDSpy+CwZpMp0NuQ17
+	thoRDebQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwPB-000000007Rk-3K5T;
-	Fri, 11 Dec 2026 08:55:05 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xbwQw-000000007pZ-0RF7;
+	Fri, 11 Dec 2026 08:56:54 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwP1-000000007LV-26v4
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 08:54:56 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 7911F423FB;
-	Fri, 11 Dec 2026 19:54:47 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796979287;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+xV/b9NLHGgHWHI7v01DOFMLiEIyimsS0WGvugWyNk0=;
-	b=KPOGEca8/bXQqOGthSAp2MRe0WwnUJRtkVnNXGZGP1Xk14TLJVI6k9uyLtLMJIoc43gsvq
-	YskEh0mAJPPBWd1Ly6FAdbjb4JqILGJwPd8MPfTcnd5TzVxm2mJ/P5oRFX4gZZIvMVTrwu
-	WZBH8IkKnedg/ltKLmR72P/T6/pVbs9yoQxSyOJYWUY301TCOawmokcpjKLriVUz3/j1f8
-	p6BlMwMQWSDQDJiNmz1jGFbGmK895lwgQBu6Ris/djaKUe/CzqATkS+RRvwpsSu6g3KulB
-	rEqBdxUuxQNg4IIfpNwEPMnq3kxbyNnRwzRU0jp+EziypeGLz9ckzmVDnapCNg==
-X-GPT-Reason: legitimate; the email is a personal/technical communication
-	from a known sender (alastair@d-silva.org) whose identity matches
-	the "Signed-off-by" field and the mailbox (alastair@d-silva.org);
-	the content is a specific, non-marketing technical patch description
-	for a device tree (OrangePi 4 Pro) which is highly relevant to
-	a developer-oriented mailbox; there are no phishing indicators,
-	no suspicious URLs, no urgency/scare tactics, and the sender domain
-	perfectly aligns with the recipient domain.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: devicetree@vger.kernel.org,
+	id 1xbwQu-000000007pP-1ICL;
+	Fri, 11 Dec 2026 08:56:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8E407600E7;
+	Fri, 11 Dec 2026 08:56:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0081F0093B;
+	Fri, 11 Dec 2026 08:56:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796979411;
+	bh=enDTxlXQuB8eMoVDBTW1MEdvTWLKAYu9O17wWgCYWPw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Sz0F7S377qhzcx+ijyszloBorFLjnBPV/ntV9rDVo2zhHghQMzCNcR/cuH3sQq7KH
+	 +oAYJBXyYhRZUmcfe/1SnwSx5gZEbTralaabSad6Y8sZ5ndA8MICjU2f0onloYmaeZ
+	 44+9k+zzTiLIDVWD0FEylt6WY5IM6QkbMrinCWeWUz5OE5CEHZesKXk+M2RLws1ReN
+	 9RBuof1I2EFAKIaucWFoWEMMXSZgAKqZN/e8wvBnBmTkMo7edOjQ8qHmLTM/kjNRgv
+	 BwdniGXmeQZ9srr+utsE2B7dCTYTmmlPYmnZxuaNlk2VzAuP54tqoaXt+or3FgB5nx
+	 9jqS3G4IOGXpQ==
+Date: Fri, 11 Dec 2026 09:56:48 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v4 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
-Date: Fri, 11 Dec 2026 19:54:30 +1100
-Message-ID: <20261211085430.3084217-3-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211085430.3084217-1-alastair@d-silva.org>
-References: <20261211085430.3084217-1-alastair@d-silva.org>
+	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net 2/3] net: airoha: autoremove offload provider device
+ links on consumer unbind
+Message-ID: <axu60PCsM6vIXill@lore-desk>
+References: <20261211014852.2956651-1-yyh94306@gmail.com>
+ <20261211014852.2956651-3-yyh94306@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_005455_721599_40922B45 
-X-CRM114-Status: GOOD (  14.55  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="A0vm/TVIYDB8K86r"
+Content-Disposition: inline
+In-Reply-To: <20261211014852.2956651-3-yyh94306@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,423 +73,83 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the initial devicetree for the Xunlong OrangePi 4 Pro board.
+--A0vm/TVIYDB8K86r
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Enable UART0 console, SD card (MMC0), the AXP318W PMIC on R-I2C0 with
-all regulators and pin bank supplies, the external HYM8563 RTC on R-I2C2,
-the 32.768 kHz RTC clock, and the status LED. Omit audio, WiFi, USB, and
-Ethernet for follow-on series.
+> airoha_npu_get() and airoha_ppe_get_dev() create managed device links
+> between an Ethernet or Wi-Fi offload consumer and the NPU/PPE provider
+> (for example during mt76 PCI probe or lazily from Ethernet
+> airoha_ppe_setup_tc_block_cb()). Using DL_FLAG_AUTOREMOVE_SUPPLIER
+> keeps the managed consumer dependency alive after consumer probe
+> failure or unbind until the supplier itself unbinds.
+>=20
+> Use DL_FLAG_AUTOREMOVE_CONSUMER so the driver core tears down each link
+> automatically whenever the consumer unbinds or fails to probe.
+>=20
+> Fixes: 23290c7bc190 ("net: airoha: Introduce Airoha NPU support")
+> Fixes: f45fc18b6de0 ("net: airoha: Add airoha_ppe_dev struct definition")
+> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
-Tests on OrangePi 4 Pro V1.3.2:
-- make CHECK_DTBS=y allwinner/sun60i-a733-orangepi-4-pro.dtb: 0 warnings.
-- Booted to /bin/sh over UART0 (ttyS0 base_baud = 1500000); verified
-  AXP318W PMIC, all &pio bank supplies (no dummy regulator warnings),
-  sun6i-rtc (rtc0), HYM8563 on R-I2C2 (rtc1, hwclock write/readback),
-  green status LED heartbeat (PB6), and 4-bit SD High Speed (50 MHz)
-  hotplug + 32 MiB dd read on MMC0.
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
- arch/arm64/boot/dts/allwinner/Makefile        |   1 +
- .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 371 ++++++++++++++++++
- 2 files changed, 372 insertions(+)
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+> ---
+>  drivers/net/ethernet/airoha/airoha_npu.c | 2 +-
+>  drivers/net/ethernet/airoha/airoha_ppe.c | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
+net/airoha/airoha_npu.c
+> index 41e3d0d19..2aea420bc 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> @@ -630,7 +630,7 @@ struct airoha_npu *airoha_npu_get(struct device *dev)
+>  		goto error_module_put;
+>  	}
+> =20
+> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
+> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
+>  		dev_err(&pdev->dev,
+>  			"failed to create device link to consumer %s\n",
+>  			dev_name(dev));
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
+net/airoha/airoha_ppe.c
+> index f5369c457..43542ce73 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+> @@ -1565,7 +1565,7 @@ struct airoha_ppe_dev *airoha_ppe_get_dev(struct de=
+vice *dev)
+>  	if (!eth)
+>  		goto error_module_put;
+> =20
+> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
+> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
+>  		dev_err(&pdev->dev,
+>  			"failed to create device link to consumer %s\n",
+>  			dev_name(dev));
+> --=20
+> 2.43.0
+>=20
 
-diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index cdeb966031ee..199ce022d94d 100644
---- a/arch/arm64/boot/dts/allwinner/Makefile
-+++ b/arch/arm64/boot/dts/allwinner/Makefile
-@@ -72,3 +72,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-orangepi-4-pro.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-new file mode 100644
-index 000000000000..1af2c4370eaa
---- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-@@ -0,0 +1,371 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-+/*
-+ * Copyright (C) 2026 Alastair D'Silva <alastair@d-silva.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sun60i-a733.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "Xunlong OrangePi 4 Pro";
-+	compatible = "xunlong,orangepi-4-pro", "allwinner,sun60i-a733";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	osc32k: clock-osc32k {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <32768>;
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		status-led {
-+			function = LED_FUNCTION_STATUS;
-+			color = <LED_COLOR_ID_GREEN>;
-+			gpios = <&pio 1 6 GPIO_ACTIVE_HIGH>; /* PB6 */
-+			linux,default-trigger = "heartbeat";
-+		};
-+	};
-+
-+	reg_vcc5v: regulator-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc-5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+	};
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu1 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu2 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu3 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu4 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu5 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu6 {
-+	cpu-supply = <&reg_dcdc3>;
-+};
-+
-+&cpu7 {
-+	cpu-supply = <&reg_dcdc3>;
-+};
-+
-+&hosc {
-+	clock-frequency = <26000000>;
-+};
-+
-+&mmc0 {
-+	bus-width = <4>;
-+	cap-mmc-highspeed;
-+	cap-sd-highspeed;
-+	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* PF6 */
-+	disable-wp;
-+	vmmc-supply = <&reg_swout2>;
-+	status = "okay";
-+};
-+
-+&pio {
-+	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
-+	vcc-pc-supply = <&reg_cldo5>;
-+	vcc-pd-supply = <&reg_swout1>;
-+	vcc-pe-supply = <&reg_bldo1>;
-+	vcc-pf-supply = <&reg_swout2>;	/* via VCC-IO */
-+	vcc-pg-supply = <&reg_dcdc1>;
-+	vcc-ph-supply = <&reg_swout2>;	/* via VCC-IO */
-+	vcc-pj-supply = <&reg_swout1>;
-+	vcc-pk-supply = <&reg_bldo1>;
-+};
-+
-+&r_i2c0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&r_i2c0_pl_pins>;
-+	clock-frequency = <400000>;
-+	status = "okay";
-+
-+	axp318w: pmic@36 {
-+		compatible = "x-powers,axp318w";
-+		reg = <0x36>;
-+		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
-+		interrupt-controller;
-+		#interrupt-cells = <1>;
-+		aldo156in-supply = <&reg_vcc5v>;
-+		aldo234in-supply = <&reg_aldo1>;
-+		bldoin-supply = <&reg_swout2>;
-+		cldoin-supply = <&reg_vcc5v>;
-+		dldoin-supply = <&reg_vcc5v>;
-+		eldoin-supply = <&reg_dcdc9>;
-+		ips-supply = <&reg_vcc5v>;
-+		vin19-supply = <&reg_vcc5v>;
-+		vin23-supply = <&reg_vcc5v>;
-+		vin45-supply = <&reg_vcc5v>;
-+		vin678-supply = <&reg_vcc5v>;
-+
-+		regulators {
-+			reg_aldo1: aldo1 {
-+				regulator-name = "vcc-pl-pm-usb";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-always-on;
-+			};
-+
-+			aldo2 { };
-+			aldo3 { };
-+			aldo4 { };
-+			aldo5 { };
-+			aldo6 { };
-+
-+			reg_bldo1: bldo1 {
-+				regulator-name = "vcc-pe-pk-mcsi";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			bldo2 {
-+				regulator-name = "vcc-lvds-lcd";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			bldo3 {
-+				regulator-name = "vdd08-ufs";
-+				regulator-min-microvolt = <1200000>;
-+				regulator-max-microvolt = <1200000>;
-+			};
-+
-+			bldo4 {
-+				regulator-name = "vdd08-hdmi";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			bldo5 {
-+				regulator-name = "vcc18-audio";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			cldo1 {
-+				regulator-name = "vdd18-lpddr";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
-+			cldo2 {
-+				regulator-name = "vcc18-hdmi";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			cldo3 {
-+				regulator-name = "vcc-pll-dram-avcc";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
-+			cldo4 {
-+				regulator-name = "vcc-sensor";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			reg_cldo5: cldo5 {
-+				regulator-name = "vcc-pc-combo";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			reg_dcdc1: dcdc1 {
-+				regulator-name = "vcc-pg-wifi";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc2 {
-+				regulator-name = "vdd-sys";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <800000>;
-+				regulator-always-on;
-+			};
-+
-+			reg_dcdc3: dcdc3 {
-+				regulator-name = "vdd-cpub";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <1000000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc4 {
-+				regulator-name = "vdd-gpu";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <960000>;
-+			};
-+
-+			reg_dcdc5: dcdc5 {
-+				regulator-name = "vdd-cpul";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <1000000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc6 {
-+				regulator-name = "vcc-draml-vddq";
-+				regulator-min-microvolt = <500000>;
-+				regulator-max-microvolt = <600000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc7 {
-+				regulator-name = "vcc-dram";
-+				regulator-min-microvolt = <1050000>;
-+				regulator-max-microvolt = <1120000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc8 {
-+				regulator-name = "vdd-dram";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
-+			reg_dcdc9: dcdc9 {
-+				regulator-name = "eldo-input";
-+				regulator-min-microvolt = <1240000>;
-+				regulator-max-microvolt = <1260000>;
-+				regulator-always-on;
-+			};
-+
-+			dldo1 {
-+				regulator-name = "vcc-efuse";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			dldo2 {
-+				regulator-name = "vcc-ctp";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+			};
-+
-+			dldo3 { };
-+			dldo4 { };
-+			dldo5 { };
-+
-+			dldo6 {
-+				regulator-name = "vcc-ufs";
-+				regulator-min-microvolt = <2500000>;
-+				regulator-max-microvolt = <2500000>;
-+			};
-+
-+			eldo1 {
-+				regulator-name = "vcc09-vdd2l";
-+				regulator-min-microvolt = <870000>;
-+				regulator-max-microvolt = <1120000>;
-+				regulator-always-on;
-+			};
-+
-+			eldo2 {
-+				regulator-name = "vdd-ve";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <800000>;
-+			};
-+
-+			eldo3 { };
-+			eldo4 { };
-+			eldo5 { };
-+
-+			eldo6 {
-+				regulator-name = "vdd-cpus-usb";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <800000>;
-+				regulator-always-on;
-+			};
-+
-+			rtc-ldo {
-+				regulator-name = "vcc-rtc";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
-+			reg_swout1: swout1 {
-+				regulator-name = "vcc-3v3-phy-pd-pj";
-+			};
-+
-+			reg_swout2: swout2 {
-+				regulator-name = "vcc-3v3";
-+			};
-+		};
-+	};
-+};
-+
-+&r_i2c2 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&r_i2c2_pl_pins>;
-+	status = "okay";
-+
-+	rtc@51 {
-+		compatible = "haoyu,hym8563";
-+		reg = <0x51>;
-+		#clock-cells = <0>;
-+	};
-+};
-+
-+&r_pio {
-+	/*
-+	 * Specifying the supply would create a circular dependency.
-+	 *	vcc-pl-supply = <&reg_aldo1>;
-+	 */
-+	vcc-pm-supply = <&reg_aldo1>;
-+
-+	r_i2c2_pl_pins: r-i2c2-pl-pins {
-+		pins = "PL10", "PL11";
-+		function = "r_i2c2";
-+		allwinner,pinmux = <3>;
-+	};
-+};
-+
-+&rtc {
-+	clocks = <&r_ccu CLK_BUS_R_RTC>, <&hosc>, <&r_ccu CLK_R_AHB>,
-+		 <&osc32k>;
-+	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
-+};
-+
-+&uart0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	status = "okay";
-+};
--- 
-2.53.0
+--A0vm/TVIYDB8K86r
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu60AAKCRA6cBh0uS2t
+rBbPAP4+U3S700jlQ8rqdT5vqf668D+37p+P56OriUreozzd2QEAyY+d0hxM2pOy
+cMe9QVR+SQI7Q2ZGFJiOO7zvHzNPCgI=
+=O2ik
+-----END PGP SIGNATURE-----
+
+--A0vm/TVIYDB8K86r--
 
