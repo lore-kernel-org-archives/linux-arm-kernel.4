@@ -2,67 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E0E606A680
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDE5606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:58:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ssq/jrhw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz0F7S37
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C//4jV8d;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DFXxLYWD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=enDTxlXQuB8eMoVDBTW1MEdvTWLKAYu9O17wWgCYWPw=; b=Ssq/jrhwCFHsdTJZOCTll+CSWQ
-	z5HwoKivnhFiFAD8fLmLw65bBcTRu1NqTEBuqg8uH2dPAxugguatz99q9zoEYtUSPaPp0Y4BvIc9y
-	xYC9H5K9gh0kgPUxLEkSBoGKXkM2rX8ZdhdOnRPjyACPMoTHy4o9Q/kfEJwwlRsggvkIKMAKYaWj+
-	A85Kuq6+7OZuDWOVVBGO6tTFoTt+k5N1yxT33W2FFBlCWhQ0NMXbAR2Halhc+g88r9DNlE7oqK/WF
-	NTzfOai8/BvJtOQ/0Q59pkNtcgrYcj786MCrj3giZOlhyNIXzNZgDEXIDnCiDSpy+CwZpMp0NuQ17
-	thoRDebQ==;
+	bh=ACBbWjRs090rRLs0mJy4TatQ11PM5ZCv/Gq7hck7rgs=; b=C//4jV8dUQb0dCQ8bJu0DYUNIT
+	/5FlheRnVhUJo91jNuo/u0QwH0Zj7eDh1QL47D9B5E3LfH2c2larIM8OFLv3DWOky61l+fCOC0ZNr
+	WNZASeec/sBKoXphd4uoVCwsqx39Ouh46zBNrNP5T88SK86ZHRZ8DkOlQjTfVKk6G/kHxAQ9y/16v
+	L+z8l9LeAyKOb3RA6sN4RMrbTLA2C7u5o7jIc6E3wrKinSPi+FJPSruhJJiSFcaYBdacUjtA5j8Nl
+	ryKtjUywWLcCMjJSXqQH2CJGSMiIXG2uwLx3fLmJ2fd85xejnEqx+hOwZfTAqbmB0x6TWCpCRBESt
+	UvwtJOdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwQw-000000007pZ-0RF7;
-	Fri, 11 Dec 2026 08:56:54 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbwS8-000000007xR-1LLV;
+	Fri, 11 Dec 2026 08:58:08 +0000
+Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwQu-000000007pP-1ICL;
-	Fri, 11 Dec 2026 08:56:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8E407600E7;
-	Fri, 11 Dec 2026 08:56:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0081F0093B;
-	Fri, 11 Dec 2026 08:56:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979411;
-	bh=enDTxlXQuB8eMoVDBTW1MEdvTWLKAYu9O17wWgCYWPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Sz0F7S377qhzcx+ijyszloBorFLjnBPV/ntV9rDVo2zhHghQMzCNcR/cuH3sQq7KH
-	 +oAYJBXyYhRZUmcfe/1SnwSx5gZEbTralaabSad6Y8sZ5ndA8MICjU2f0onloYmaeZ
-	 44+9k+zzTiLIDVWD0FEylt6WY5IM6QkbMrinCWeWUz5OE5CEHZesKXk+M2RLws1ReN
-	 9RBuof1I2EFAKIaucWFoWEMMXSZgAKqZN/e8wvBnBmTkMo7edOjQ8qHmLTM/kjNRgv
-	 BwdniGXmeQZ9srr+utsE2B7dCTYTmmlPYmnZxuaNlk2VzAuP54tqoaXt+or3FgB5nx
-	 9jqS3G4IOGXpQ==
-Date: Fri, 11 Dec 2026 09:56:48 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	id 1xbwS5-000000007x6-1WTv
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 08:58:06 +0000
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709551f9a;
+	Fri, 11 Dec 2026 16:58:01 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	linux-crypto@vger.kernel.org
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net 2/3] net: airoha: autoremove offload provider device
- links on consumer unbind
-Message-ID: <axu60PCsM6vIXill@lore-desk>
-References: <20261211014852.2956651-1-yyh94306@gmail.com>
- <20261211014852.2956651-3-yyh94306@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] crypto: mxs-dcp - initialize queues before requesting IRQs
+Date: Fri, 11 Dec 2026 16:57:58 +0800
+Message-ID: <20261211085759.495219-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="A0vm/TVIYDB8K86r"
-Content-Disposition: inline
-In-Reply-To: <20261211014852.2956651-3-yyh94306@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26452da8003a1kunmda9654f8ce24b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSxhMVkNLT08eTE9MQkIaSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=DFXxLYWDbcjniu2w6upjmFvr/clx2UuFzQyhEkLopOW3+ArJ2jEcBdsuIlRHSPLXiL+VIpT4fuYI4mqBSvQ8qZOPvzooQT3D2I3L92SYrMt2qmypyWFinHw5Xw0CH4riOUVmRIWGWYSSZztdJuzvN+RqbAEBi5rt2VuP3r9INps=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ACBbWjRs090rRLs0mJy4TatQ11PM5ZCv/Gq7hck7rgs=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_005805_846901_9D408B7E 
+X-CRM114-Status: GOOD (  13.58  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,83 +74,73 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---A0vm/TVIYDB8K86r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+mxs_dcp_probe() calls devm_request_irq() for both interrupt lines before
+the per-channel spinlocks and completions are initialized. The lines are
+started by request_irq() and mxs_dcp_irq() completes
+sdcp->completion[chan] whenever the matching MXS_DCP_STAT bit is set, so
+an interrupt pending at probe time runs complete() on a zero-initialized
+completion and dereferences a bogus wait list in hardirq context.
 
-> airoha_npu_get() and airoha_ppe_get_dev() create managed device links
-> between an Ethernet or Wi-Fi offload consumer and the NPU/PPE provider
-> (for example during mt76 PCI probe or lazily from Ethernet
-> airoha_ppe_setup_tc_block_cb()). Using DL_FLAG_AUTOREMOVE_SUPPLIER
-> keeps the managed consumer dependency alive after consumer probe
-> failure or unbind until the supplier itself unbinds.
->=20
-> Use DL_FLAG_AUTOREMOVE_CONSUMER so the driver core tears down each link
-> automatically whenever the consumer unbinds or fails to probe.
->=20
-> Fixes: 23290c7bc190 ("net: airoha: Introduce Airoha NPU support")
-> Fixes: f45fc18b6de0 ("net: airoha: Add airoha_ppe_dev struct definition")
-> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+The pending status can be left by the bootloader, by kexec, or by a
+previous user of the block: the driver resets the block and clears
+MXS_DCP_STAT only after it has requested the interrupts.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Initialize the per-channel state before the interrupts are published.
 
-> ---
->  drivers/net/ethernet/airoha/airoha_npu.c | 2 +-
->  drivers/net/ethernet/airoha/airoha_ppe.c | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
-net/airoha/airoha_npu.c
-> index 41e3d0d19..2aea420bc 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -630,7 +630,7 @@ struct airoha_npu *airoha_npu_get(struct device *dev)
->  		goto error_module_put;
->  	}
-> =20
-> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
-> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
->  		dev_err(&pdev->dev,
->  			"failed to create device link to consumer %s\n",
->  			dev_name(dev));
-> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
-net/airoha/airoha_ppe.c
-> index f5369c457..43542ce73 100644
-> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
-> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-> @@ -1565,7 +1565,7 @@ struct airoha_ppe_dev *airoha_ppe_get_dev(struct de=
-vice *dev)
->  	if (!eth)
->  		goto error_module_put;
-> =20
-> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
-> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
->  		dev_err(&pdev->dev,
->  			"failed to create device link to consumer %s\n",
->  			dev_name(dev));
-> --=20
-> 2.43.0
->=20
+Fixes: 15b59e7c3733f90ff1f7dd66ad77ae1c90bcdff5 ("crypto: mxs - Add Freescale MXS DCP driver")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/crypto/mxs-dcp.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
---A0vm/TVIYDB8K86r
-Content-Type: application/pgp-signature; name=signature.asc
+Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
+out-of-tree (its Kconfig symbol depends on ARCH_MXS/ARCH_MXC), bound to a
+virtual platform device with two IRQs, and one interrupt was injected in
+the window after the first devm_request_irq(). Before the patch the guest
+reports "BUG: KASAN: out-of-bounds in complete+0x5f/0xe0" with
+mxs_dcp_irq() on the stack (3/3 runs); after the patch the same run
+produces no splat and the probe completes. Builds with W=1 and default
+options are warning-free.
 
------BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu60AAKCRA6cBh0uS2t
-rBbPAP4+U3S700jlQ8rqdT5vqf668D+37p+P56OriUreozzd2QEAyY+d0hxM2pOy
-cMe9QVR+SQI7Q2ZGFJiOO7zvHzNPCgI=
-=O2ik
------END PGP SIGNATURE-----
+diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
+index 479fdaba8337..db14d7817c0a 100644
+--- a/drivers/crypto/mxs-dcp.c
++++ b/drivers/crypto/mxs-dcp.c
+@@ -1085,6 +1085,11 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+ 	if (IS_ERR(sdcp->base))
+ 		return PTR_ERR(sdcp->base);
+ 
++	for (i = 0; i < DCP_MAX_CHANS; i++) {
++		spin_lock_init(&sdcp->lock[i]);
++		init_completion(&sdcp->completion[i]);
++		crypto_init_queue(&sdcp->queue[i], 50);
++	}
+ 
+ 	ret = devm_request_irq(dev, dcp_vmi_irq, mxs_dcp_irq, 0,
+ 			       "dcp-vmi-irq", sdcp);
+@@ -1142,12 +1147,6 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, sdcp);
+ 
+-	for (i = 0; i < DCP_MAX_CHANS; i++) {
+-		spin_lock_init(&sdcp->lock[i]);
+-		init_completion(&sdcp->completion[i]);
+-		crypto_init_queue(&sdcp->queue[i], 50);
+-	}
+-
+ 	/* Create the SHA and AES handler threads. */
+ 	sdcp->thread[DCP_CHAN_HASH_SHA] = kthread_run(dcp_chan_thread_sha,
+ 						      NULL, "mxs_dcp_chan/sha");
+-- 
+2.43.0
 
---A0vm/TVIYDB8K86r--
 
