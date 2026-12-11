@@ -2,110 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D629E606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:37:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42E1606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkXkBn1Q;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+RBkgGL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b2G9aVhX;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WlI4L9xY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=QVqJoXx6X7vSJKedWLQCwr9yvyM4o9fbRXcfTqDHg5I=; b=rkXkBn1Qq4ZlH+9OA20TCoiOmv
-	HO5YNDkpVDtKfrTupm3zU9h6tALMIkOsj50d+2T5szuBmWXnacnKEhIZZrUrFZtOOBblNidEZCBmm
-	coHZIXbTCA3NWrXCh7DzR5prOOw3j/KO8w1ztb2rNxmzfbQ5KjClzsVvEUYH740oPk+k+NcDVmFsR
-	kUrD+JPNc9zYe4a1SbKR+QnvLK/7UmF7BXapFuZs+puHOTXNEPU3qIMZAvuvotORVwqyv8d1E2IuD
-	bIV2iZ4CxeOKmwoZPQfkhHGQLr3st9Eb3Iv3UwgkddYo+LOegKRU8356KiYO6JwXi7IauaPcYHdl1
-	NGPkGTQA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=; b=b2G9aVhXAmOrg1
+	59LpVFRWgjXsAl9+CN7BiwpAhDnE4hWBecGR/Dw9elULsqZICx1p0DKBGazTRAlt47Sm5Zkx6waMc
+	FeC7+q8x0EU362So45qAM7Sk7yy8E/7lDHM8a/rFmXdb4nXE4n+DoM3nmof8f8wM5ggmQxh0stR/V
+	WuF/DwJo3agTd4ylmHTouL3hl3XmYVm9X1RG+4QZHLXSrEwlD5wAD7tAFVYT2sNaxsSiRsRNSrkp2
+	gWBibGIoY9BnrIQcFrpOYgPWZbDP5vHl+TLGEJ/KYlrn2d6Csote54uq/LyKeYuv2YW8jjbJiRpjW
+	X+H/xi0jpm8ulspW75jQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Qr-00000001pUr-3TnP;
-	Fri, 11 Dec 2026 19:37:29 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xc6Vl-00000001qD6-1p7t;
+	Fri, 11 Dec 2026 19:42:33 +0000
+Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Qk-00000001pPj-3bzH;
-	Fri, 11 Dec 2026 19:37:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1B62B6204B;
-	Fri, 11 Dec 2026 19:37:22 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797017841;
-	b=lNjx1AA3R+ZQl+IwYpXOXsrmPu+V5Jpup7BdPXvXFdxPqjfbWdFUfA91AzHikD2iAV5X
-	 22kWA+3GWu1ucDxOKsstwYQ+tfmZ+w7HKEzieO91WgXyZKshoTPk1VoG5WB6rc5NyhVO1
-	 0M4J/TO1FfB5oz2QlZn1A56xcDXxd+bXqOkXB1+uVIyB5QFlvaPfGBhkpD3CmLjSeXnku
-	 AYlrdLGoJsWVRsJQHY20h5MRhZf/ND3YC6pKGz3FNtf6V47Oi98vkC64DzPWGX1ixXUcR
-	 sz5KE4KoRBDRtptyuWto2ckP5jSOh7CsMxslkYaCqmClkY/wcumZ75msPlVcu1IHqvw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797017841;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QVqJoXx6X7vSJKedWLQCwr9yvyM4o9fbRXcfTqDHg5I=;
-	b=M29GhizAswZ4rd3CXJK9JEwnQyv08kUlf7LlSH/AHbrBaHNO1QcE8yWUj3m03TmVs9gC
-	 XwPeMM8SlVxrRpRZc/wN+rjOWnEyimFPAr01jtTsBpmYLvPJ3VEGD5WK6CO/GQRlnykyJ
-	 hlKIjjVclHvDBstuFuL7A/XGCORUKWda+gZRDljb4saziDX4wpzX4QEyvrPbAkS47ltTj
-	 BIwLqOR8fMHdJSUAd+SHclkcL24ldfrTA30MghcszRpIpT9tVQbozCKgYazBOnTUCv4TN
-	 6W0yIDTEcS6x1s9uqRjp2YE5Wm6kDrzBbByJeYjyWtHyn7Wd9ylA0qBp84eUzQEH3Pg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 432C21F01562;
-	Fri, 11 Dec 2026 19:37:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017841;
-	bh=QVqJoXx6X7vSJKedWLQCwr9yvyM4o9fbRXcfTqDHg5I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=D+RBkgGLHdXpTDciHMBnyrOLahBhwoWo3ExAEzgQhewKcpRHiKDYHkxQ3jm44SS93
-	 fY/FAHZDXrPajd9Hv9lIC25NfA/F+qpsA9+M3Qf2NWsbM3G2pe7dPvPTaJrV8dE00q
-	 q9YcYq30K9M6/GGUob6We8e4TrYtICUGG7a6LvcMXN2sVNfkSU2ndmuv/1xs5zKEim
-	 PDPiTCyoic/g/pCYYQ6vRn7Tr2Cslfynv6agW60A/xy2FNryBPCPXvZM3Wpb4FAiAa
-	 hCeV8kBI56PdNK+z2mYiz95Pg8gC48Cwd1yC1dyhBKCyX9GgsbptNEP9zs4gfO4Do1
-	 VTF9S4TK+o0Rg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CAE75529DF;
-	Fri, 11 Dec 2026 19:37:20 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Fri, 11 Dec 2026 19:37:17 +0000
-Subject: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
+	id 1xc6Vi-00000001qBa-1BSd
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 19:42:31 +0000
+Received: by mail-lj1-x233.google.com with SMTP id 38308e7fff4ca-3b008db1662so11469531fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 11:42:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797018147; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZdDAO/X1bznYlaFXX9Sn2BNflXl1KSbVCUuq0vbqMwdE56grCK8HA1ASxygiUC1drw
+         4pf4nBnJMqtkNfI89USlw6kq1XUr6ZNbIuIR5ASGjPQWhxj1JeF09aL8V/F0mdQ2g+cr
+         s85E+6p9685MuEJaV6jM5ZviKqoDDioOHJtq6cKQMC/ahd9MLahUrUfZlXmFS+OeStN6
+         K5LJu0GE4jEj2czahT3+HO2OQrOsJC/LMUR0UHmuT0EzZrWosYAyqy7i5+ruNC4oRvos
+         MHyuntgJKjVkuBlsEKM3fVOnTCB+X3z0C0hR7JeuK08gnAv10gJax7FJD4fHYR6KJ0vR
+         PTHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
+        fh=jej7zAHuSgL4ghGyph6CsjWOyk4DWkq7XugyC2JXnMc=;
+        b=rmmVP3vc8fBrUv8xIRzDfvPwBglvsjsW8+KXWVPEWrF9K2J8HrLv1F4JL8yoXB5aDM
+         Vj1+0xarEwm3VmAZ2K6TXxiItLhX8S5/peM105Pc2D/sufJQ7KQJkH5U1QNYSBWVvVGG
+         ADpnPou3i+E+BrdB2uHRT0wRILGgNKwVsAdqw2wYAUuKu8+udATfDhRnJQsZVmIDjrLy
+         Ykf4/9zlXq1fhDNAAWQu1G4VlAVtAsXMt9F5/EMvJ/RRjzYF553tRMHAdQdrREaB9BwV
+         7dKqBIX4bFZb8ceIi22s6TE01Hr2+ryQe+/TcPmRluLeMx/XC8jkQw+xtuxT31hmSUP1
+         zPTQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797018147; x=1797622947; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
+        b=WlI4L9xYOvbgjSs2EOwEfpa6Rv57g4CheQB6/CLaxNIlAjpFqg4wdrV1uIgAqyf8rX
+         WZ2eI3LgcvmFNBYWez2stHh2Cli/gJ8AI57jU6QKK3XXi4jiiBim3oMoxSRU1DbvG5WY
+         UqMLZ20Dk8EzKtJnPdQ9POPB7vSEBDXiZjtOrOK9nD6VWoGnazW2qgcBJ4pxjh7B1Gt+
+         oCoOgoA6fBRucs6zSgMIkykRsKmopQXa3V7DrruXMxlPEJPDvaK2RBnk1PrxhOzKibsj
+         LLhnkprnum6T4PJ7X0VCQ5isSUw7K1MOU2zHD7/H72yOvnd8+NtEV/BAyhBeIOkBujbg
+         XofQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797018147; x=1797622947;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
+        b=tgPFHb7EsHFEBZLdS/s1WPzAZHSfOnRa9h+dSfpW0X+EXB6CPoYmivqKHzAVOVLYUv
+         d9ZjWYj8I6ivSHkuJyV5Lf7wOOsmDPZjaGl1+DjBxTLesa3mxUmY4Xu3XVZtegKcIm5K
+         dOVgRCFBtTynbYo4B5/t/wBc8GS+ibZQ65I7ySKe+6f0OvsBLBTKdvvTppANVpYHxlvS
+         vgv+uCvsRj7tvxG+LLGIH4lVw8zrb1FpML3R3zoax0Fdp8DnihQpIl+q0HLmx7UTMPIK
+         fPTlvjoQSkK74oo+IfMW99FveG3JBH9BOD/55TRXkescwutNeYpvmp5kpXNOABJPBcCD
+         rqOg==
+X-Forwarded-Encrypted: i=1; AL+hErEJIYGawmSv7bVyGBmRRXKxifTqGxzwB7F5EurUV56cOY8EOz35JsyDUEvQ1QIHeEKhqRMTNdfGfDbnaXhKrHEn@lists.infradead.org
+X-Gm-Message-State: AB4q+uHF53hlv24O5PcTnt1IJt4BNlUFLOt1XHiPAkyKNQ/GzKtc+yoY
+	qUyeZ0J0tobauh0coOKTFelrLz+j2Id5M7yGkpmW+c9Hzf8m5tOrW2OM6q/Tf4IxP46NOIM3ys2
+	aU6EVe+gT5npscMvNuNqHFKHu9Bb5O5tOFx9DMZvI
+X-Gm-Gg: AZFdTZerLZ4fIcIbIYENKWBMMteEISpJVfQrdfz65asCZL1ObJBrDdt4tg3obvOHymi
+	ZkgEpsDRcsKg+IGgCXYge2bcudK8ULbv4pNCepsbKwMeJ+WUvalV9algcrkuH/R2kqYpvggouHI
+	TfqxPjy8ahC7HTkz2Lc1g2q9v9if63RVA3HnJ9mikBDV+VFJ0Kd9a+ZuCfBvSphux7QfodOIEom
+	PygVc2+mN+6olwEKotp/akP4lL41FJXH1HmngAZ0muoA+N2KCUW34WQOqp3a+C2QEAwVlgrNnfz
+	1YNqzjomGtz6Kc57P+RGJUvIEgSoxFT8qhvs2rTSFwqNJ0sCkyKnTtKply6rlHE1RyMoUUjJxSj
+	vVlxwUyXDN+UfHJubQ2MpnhzorS3jaED0XJJp8Hhp+3ERuWGyoPGo8BQ7ELokKu96QPrDrI4BlZ
+	ZwK/QfTQR2lhrOGtTJhcvc3ApZFeGnMn41wMu6RUBhBenn
+X-Received: by 2002:a2e:a903:0:b0:3ae:25c8:dce3 with SMTP id
+ 38308e7fff4ca-3b4115bed06mr587911fa.0.1797018146708; Fri, 11 Dec 2026
+ 11:42:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv>
-References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
-In-Reply-To: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
-To: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Andrew Murray <amurray@thegoodpenguin.co.uk>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4175; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=6Mor5nTGVenO1lNWlVxOgKdjCgGkL1lIrepqtOWhPh4=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkyAe+PfNRfJKvDPOveU+cJM4xNbXY0MhunKU36uO1rw
- YQSvy1fO0pZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEfp9iZDh/ovTR/hiWbl7N
- CZmfzc5918le//5XXt3Nw18/bvfz8l/IyLBiXVBITvKV0h+hzmfPdW6xtElufOHy+wh38oT6My/
- 4JnIBAA==
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+References: <20261211002150.826553-1-nilayvaish@google.com> <axw2cp8WM4Pohou_@arm.com>
+In-Reply-To: <axw2cp8WM4Pohou_@arm.com>
+From: Nilay Vaish <nilayvaish@google.com>
+Date: Fri, 11 Dec 2026 11:41:50 -0800
+X-Gm-Features: Aa3M54rauu1VckkLERUdyzxT08waRmlc9hrxmf5N3zWbZZjvqMMor1UGOtoordE
+Message-ID: <CAJm2bjo+bvSHqb-+JJxMbPiGfD=vRNqng5ojfGjG-CyWMB9utA@mail.gmail.com>
+Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a
+ hugetlb folio
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: will@kernel.org, mark.rutland@arm.com, david@kernel.org, 
+	yang@os.amperecomputing.com, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_114230_353600_E14DD576 
+X-CRM114-Status: GOOD (  32.21  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,136 +119,95 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-24.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+On Fri, Dec 11, 2026 at 9:44=E2=80=AFAM Catalin Marinas <catalin.marinas@ar=
+m.com> wrote:
+>
+> On Thu, Dec 10, 2026 at 04:21:50PM -0800, Nilay Vaish wrote:
+> > hugetlb keeps its MTE state in the folio flags only:
+> > folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
+> > leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
+> > every page of a tagged hugetlb folio fall through to page_mte_tagged(),
+> > which tests the per-page flag. That is false for every tail page, so
+> > only the tags of the head page are saved and the tags of the rest of th=
+e
+> > folio are lost across hibernation. page_mte_tagged() also warns when it
+> > is called on a hugetlb page.
+> >
+> > Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
+> > use page_mte_tagged() only for other pages.
+> >
+> > Tested with QEMU (virt,mte=3Don) by hibernating to disk and resuming wi=
+th
+> > a tagged 2 MiB hugetlb page mapped: before the change the warning fires
+> > and 511 of the 512 pages come back without their tags; after it all 512
+> > keep their tags and there is no warning.
+> >
+> > Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+> > ---
+> >
+> > Notes:
+> >     This patch was written with the help of an AI coding assistant (Gem=
+ini).
+> >
+> >  arch/arm64/kernel/hibernate.c | 10 +++++-----
+> >  1 file changed, 5 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernat=
+e.c
+> > index 8c39863d2d63..763ea1497ec1 100644
+> > --- a/arch/arm64/kernel/hibernate.c
+> > +++ b/arch/arm64/kernel/hibernate.c
+> > @@ -286,12 +286,12 @@ static int swsusp_mte_save_tags(void)
+> >                               continue;
+> >                       folio =3D page_folio(page);
+> >
+> > -                     if (folio_test_hugetlb(folio) &&
+> > -                         !folio_test_hugetlb_mte_tagged(folio))
+> > -                             continue;
+> > -
+> > -                     if (!page_mte_tagged(page))
+> > +                     if (folio_test_hugetlb(folio)) {
+> > +                             if (!folio_test_hugetlb_mte_tagged(folio)=
+)
+> > +                                     continue;
+> > +                     } else if (!page_mte_tagged(page)) {
+> >                               continue;
+> > +                     }
+>
+> Thanks Nilay. The hibernation fix looks right. The bug goes a couple of
+> years back, so I think we can leave it for 7.5.
+>
+> Reviewed-by: Catalin Marinas catalin.marinas@arm.com
 
-On SM1 the controller sits in the PCIE power domain, which genpd
-switches off in the noirq suspend phase.  The driver has no PM
-callbacks, so the controller comes back unprogrammed and the first
-config access to the Root Port after resume hangs the CPU.  On
-ODROID-HC4 (ASM1061 SATA behind the port) s2idle never returns.
+Thanks for the review. 7.5 sounds fine to me.
 
-Add noirq PM callbacks that call dw_pcie_suspend_noirq() and
-dw_pcie_resume_noirq(): suspend broadcasts PME_Turn_Off and waits for
-L2 if the link is up, then calls .deinit; resume calls .init, programs
-the Root Complex, MSI and iATU registers and restarts the link.
+>
+> While at it, could you also have a look at mte_dump_tag_range()? It
+> seems to have the same problem. It saves the tags for the head page but
+> skips the tail pages.
+>
+> There's a similar check on the !write side of
+> kvm_vm_ioctl_mte_copy_tags(). It gets the tags right for a tagged
+> hugetlb folio but for an untagged one it falls through to
+> page_mte_tagged() which warns. That's just a warning in this case, no
+> tag loss.
 
-Set suspend_poweroff when the controller has a power domain, as on SM1,
-so that suspend enters L2 even when D3cold is not possible.  Without one
-(G12A, G12B, AXG) the generic code keeps the link up unless D3cold is
-possible, and otherwise runs the same sequence; neither case is tested
-there.
+I will send two patches to fix the two functions you mentioned.  I
+also went through the other callers of page_mte_tagged()
+(memcmp_pages(), __access_remote_tags(), copy_highpage() and
+arch_prepare_to_swap()) and did not find another place where a hugetlb
+page reaches it.
 
-Send PME_Turn_Off through the apps_pm_xmt_turnoff bit of PCIE_CFG0
-in a .pme_turn_off callback, so that no outbound iATU window is needed
-for the Msg TLP.  Bit 12 is apps_pm_xmt_turnoff in the description of
-this wrapper in the Amlogic A311D (G12B) datasheet, where bit 7 is the
-app_ltssm_enable the driver already uses.  I have not checked AXG.
-
-Fixes: 1f8607d59763 ("arm64: dts: meson-g12a: Add PCIe node")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/pci/controller/dwc/pci-meson.c | 37 ++++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
-
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index 627470c83bb5..5de3833ab553 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -9,6 +9,7 @@
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/of.h>
- #include <linux/pci.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
-@@ -27,6 +28,7 @@
- /* PCIe specific config registers */
- #define PCIE_CFG0			0x0
- #define APP_LTSSM_ENABLE		BIT(7)
-+#define APPS_PM_XMT_TURNOFF		BIT(12)
- 
- #define PCIE_CFG_STATUS12		0x30
- #define IS_SMLH_LINK_UP(x)		((x) & (1 << 6))
-@@ -401,9 +403,22 @@ static void meson_pcie_host_deinit(struct dw_pcie_rp *pp)
- 	meson_pcie_power_off(mp);
- }
- 
-+static int meson_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-+{
-+	struct meson_pcie *mp = to_meson_pcie(to_dw_pcie_from_pp(pp));
-+	u32 val;
-+
-+	val = meson_cfg_readl(mp, PCIE_CFG0);
-+	meson_cfg_writel(mp, val | APPS_PM_XMT_TURNOFF, PCIE_CFG0);
-+	meson_cfg_writel(mp, val, PCIE_CFG0);
-+
-+	return 0;
-+}
-+
- static const struct dw_pcie_host_ops meson_pcie_host_ops = {
- 	.init = meson_pcie_host_init,
- 	.deinit = meson_pcie_host_deinit,
-+	.pme_turn_off = meson_pcie_pme_turn_off,
- };
- 
- static const struct dw_pcie_ops dw_pcie_ops = {
-@@ -429,6 +444,10 @@ static int meson_pcie_probe(struct platform_device *pdev)
- 	pci->pp.ops = &meson_pcie_host_ops;
- 	pci->num_lanes = 1;
- 
-+	/* Genpd switches the controller's power domain off in suspend */
-+	pci->pp.suspend_poweroff = of_property_present(dev->of_node,
-+						       "power-domains");
-+
- 	mp->phy = devm_phy_get(dev, "pcie");
- 	if (IS_ERR(mp->phy)) {
- 		dev_err(dev, "get phy failed, %pe\n", mp->phy);
-@@ -477,6 +496,23 @@ static void meson_pcie_remove(struct platform_device *pdev)
- 	dw_pcie_host_deinit(&mp->pci.pp);
- }
- 
-+static int meson_pcie_suspend_noirq(struct device *dev)
-+{
-+	struct meson_pcie *mp = dev_get_drvdata(dev);
-+
-+	return dw_pcie_suspend_noirq(&mp->pci, false);
-+}
-+
-+static int meson_pcie_resume_noirq(struct device *dev)
-+{
-+	struct meson_pcie *mp = dev_get_drvdata(dev);
-+
-+	return dw_pcie_resume_noirq(&mp->pci);
-+}
-+
-+static DEFINE_NOIRQ_DEV_PM_OPS(meson_pcie_pm_ops, meson_pcie_suspend_noirq,
-+			       meson_pcie_resume_noirq);
-+
- static const struct of_device_id meson_pcie_of_match[] = {
- 	{
- 		.compatible = "amlogic,axg-pcie",
-@@ -494,6 +530,7 @@ static struct platform_driver meson_pcie_driver = {
- 	.driver = {
- 		.name = "meson-pcie",
- 		.of_match_table = meson_pcie_of_match,
-+		.pm = pm_sleep_ptr(&meson_pcie_pm_ops),
- 	},
- };
- 
-
--- 
-2.53.0
-
-
+Thanks!
 
