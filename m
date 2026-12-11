@@ -2,78 +2,133 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEB8606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD86606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:35:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Idz4A5MU;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=W6PpHHGs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NAQ29LdD;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Fcebq6hB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
-	MIME-Version:Message-ID:Date:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0R9Nlg/5JaDaQ9IDnCgC16Y86xJtrI1UpOtLUNTfYao=; b=Idz4A5MUMENrnsJSGyzs6s3UcQ
-	6T8IQwZOvYPdbSrJe2rtsuPB59V5iDO4SNUNpm3/asop96EmPZ7aMT7V8g1qP9ILxK2R4VmtaoRf2
-	GD6K574zRpK/Hi5D7Od82gZXF/tDce5rQ3DzY6e4IDHkdZ/ruVFfbheuA2VKqOivloAYL6yS+Qwi/
-	kHGVhYRXo93xEquXopT42NRFx0YQ5svs5iw1n6Wb+ImtKZjjJQ3lI6w9na3Lc0Ur4BKgyXbeJuc8w
-	MPEhjgUlyn3UapR4tk81TKTv86+Lk8yqQ66eUQripHWQ61Ar+QBed4QkE1fP1BmrFMj8sDRGl7uhe
-	Rpl+3JbQ==;
+	bh=UU81NYAea1C7y+z+Z7NurMhYE8TG1dYbvxHzqXXGnYM=; b=NAQ29LdDISYVEn3xbeji/uxGbz
+	uILyEtiUx4ItqYazjixmW25tyzFMWyVCwYZ4P2Ld3FobGIM6NKgSPC+nQOfZGI8I1A0JZd9HXl0od
+	d0xwxUX+Um5QVeormpc2SRk4ANWH9rTJJ3VmWUxsYkXjAGnYcUG4pGcvyn8pq4STqeF2fiHEdheSG
+	umhbCbJskvqYPeeoH771nWGTBhStcgT7x1T7bSHFymXn/E9XLnQ7QoS3IeXFIA5k2i1iefeMhhl8i
+	OjX0ndJvNcJR2fKKUSY7hS6CuTxpQWW0G9GzXUOy7Ad9VHJnlP82xqBkXN7NcPP0oL7gYi6GStXnZ
+	ROwhQLoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1eu-00000000yXC-2RYm;
-	Fri, 11 Dec 2026 14:31:40 +0000
-Received: from mailout2.w1.samsung.com ([210.118.77.12])
+	id 1xc1ii-00000000z0X-0WDY;
+	Fri, 11 Dec 2026 14:35:36 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1en-00000000ySN-1LsN
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 14:31:39 +0000
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261211143127euoutp0265e36b554d6b14e68c6fef428688723b~wOYNJrVwr0641306413euoutp021;
-	Fri, 11 Dec 2026 14:31:27 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261211143127euoutp0265e36b554d6b14e68c6fef428688723b~wOYNJrVwr0641306413euoutp021
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796999487;
-	bh=0R9Nlg/5JaDaQ9IDnCgC16Y86xJtrI1UpOtLUNTfYao=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:References:From;
-	b=W6PpHHGsKE0nyFzqwATuPl/YS15mD76nyPemqhxn/pGVeY2j8T2hCFrbHCKazCD1d
-	 fAx9KSUeddR4Jdc5XeMn3+HOVytlZLVK9vQCzpDXDGY3IbkgMyvLe1IG9xUKYTTGCx
-	 sOKMjwHaVYiShrzOBdSO9MJv92ramtUyDeKXxQkw=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd~wOYMXnQK62529925299eucas1p1V;
-	Fri, 11 Dec 2026 14:31:26 +0000 (GMT)
-Received: from localhost (unknown [106.120.51.111]) by eusmtip2.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261211143126eusmtip265870693c00ebef4813d7b685c3c4576~wOYMURS5B0705907059eusmtip22;
-	Fri, 11 Dec 2026 14:31:26 +0000 (GMT)
-From: Lukasz Stelmach <l.stelmach@samsung.com>
+	id 1xc1if-00000000yzy-2dwG;
+	Fri, 11 Dec 2026 14:35:34 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Vpp2lzv9vAIhBwSIhCt7Y8mIdPlzSfr9MH/hf2RtMIarP2Ott4tvVFzz6lrBs9fjmkspvZ5VxuWaOwSKIwU32diT79LJCAYSua2SL15v5+6h1iMZjVzCXNMLS2lg8dilNGNVkPCbHpvXd09QF+eYIpJ4rdHM7775vewX3KBn7UOa8mNfM71BYWN3aUG2RsWAEo3r8WrbeUZGvXrJ7BgJ/SoNn1j0OFB6xVOI/VXgq/mKFw/a2HkgoxQoc7Pg7l1UQSrsMGkPM0VZZ2/9NoalFPzlKKKdPvEQkOl90d/mZwImruskw/HcWu2hbLETU8jQEDjix/bcr0lsjvngX0T1Lg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UU81NYAea1C7y+z+Z7NurMhYE8TG1dYbvxHzqXXGnYM=;
+ b=Akj8Sesx49Pwz7Od6Y+9PaJ4BJcNO8qcO2CdgTVg4X7nTxwwi2zyj+Ht3eJhqj0g1lzeT0ZJX+VBS+br060i4lGM3GB2484g2nBnOWi3hFoSPNuaHbl4AM2Bcg2vl/SOy0RYUHDvnX28dfiajRFkfr747RMYx/2DUV/bIB9uDO+QaVwnxxjhVgqa7Wcv7dt+OngNMKULucyY4IOH6lnnWZiH8IzTGl00OombTVBsdQnt938gCuoiU9inpVzEjpygO0ZGpa588EGf2dt5EdqsoqDHgx7OEL6l1gfGwNIZ3GTNVap66diLL7tolkUDS+wsxK4zblOGgP+K56VzdyRKvg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UU81NYAea1C7y+z+Z7NurMhYE8TG1dYbvxHzqXXGnYM=;
+ b=Fcebq6hBzUywShRMSBpaN4opwLQgWaL6gK1GhlMv0YNbXzVgCMTDFABYIvysmVFaVCQSo/0wxamL1zysLiSQ2wwcP/LfeQlUui5/ciPXQ34p91mztQPbL+pvlbMvZXjXjHn4T5X8JOObUE6p7g1MMLTaMF8gByyQDGnepN0xboLgQqs/RQ21Meoq8nm2/AhWhMbSA+ul3YT+HgxZXV5pzMgeVLd8so7d3VtKV0jD9JtD2NZMGclGFJPqHf9pu6jKNLdiRez2xTdUXiYblXK2C5oabsiqVppbAG8G3jeEeaY6KTanMB7b8FxD6UhFLNOnxMGrCbT/6YFwANVO3jQcOg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GVXPR04MB10474.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 14:35:27 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 14:35:27 +0000
+Date: Fri, 11 Dec 2026 08:35:19 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-media@vger.kernel.org,  linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,  stable@vger.kernel.org
-Subject: Re: [PATCH] media: samsung: s5p-g2d: set drvdata before
- video_register_device()
-In-Reply-To: <8C96B5ED-AAF9-4711-972B-D041CA6CC522@stu.pku.edu.cn> (Yuanfu
-	Xie's message of "Tue, 8 Dec 2026 20:31:25 +0800")
-Date: Fri, 11 Dec 2026 15:31:21 +0100
-Message-ID: <oypijdo6arkhxi.fsf%l.stelmach@samsung.com>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+Cc: Sean Wang <sean.wang@mediatek.com>, dmaengine@vger.kernel.org,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: mtk-cqdma: initialize channels before
+ enabling interrupts
+Message-ID: <axwKJzdCS4ev1_Pw@SMW015318>
+References: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
+X-ClientProxiedBy: CPAP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-="; micalg="pgp-sha256";
-	protocol="application/pgp-signature"
-X-CMS-MailID: 20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd
-X-Msg-Generator: CA
-X-RootMTR: 20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd
-X-EPHeader: CA
-X-CMS-RootMailID: 20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd
-References: <8C96B5ED-AAF9-4711-972B-D041CA6CC522@stu.pku.edu.cn>
-	<CGME20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd@eucas1p1.samsung.com>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GVXPR04MB10474:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d2f1a13f-6616-4fed-ae88-63256ef4c49e
+request-id: 28b53742-53ad-4383-9e2d-08df5793ffc4
+X-MS-Office365-Filtering-Correlation-Id: 28b53742-53ad-4383-9e2d-08df5793ffc4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|7416014|22082099003|18002099003|10067099003|261026121527099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|261028144727099003|261021121427099003|261102123227099003|56012099006|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: 18qJLWWmf/rkYgdpeA7AG+iz2qPOOVYKDBu4+AZoSNRd/urjg3i1OodXv9O/AqaYOGoy80t65R4yUx+tVzNiuRd0b4hHt7sGpXTDJIFi7NI7ZSf0g9MET4T+9RiN5trXdFbaupZm3FQZ9jqCanJj+m+dZNX5pSRx8rzua9AZVM/C2Uybeu8V0KViT1zlQ99eJILytqq6dBmm1ZrCBiq56VfhFD0lMqv7Xsb/lJGoRM4dCc/RSe029DQzX+wPNeNYh8s7+kVs1jEDanIxa3OMegyx98zx/W9S9M9T77y8r2IdLwA1h7dkHhXOScPtOS3lxT1XdZhSRZiJC0lTxH9rDgQOjwL70/KtNA9HshZm/6w4rZXJWSGDMT5ypHMZN3JGX6tuMIRxv0bv6A6qjCXPsxDIIEXFj/UU99KprSWU8oTv+Dd9fBjG7qjbBQga6hKLX7idsVXs+7kPcc1cVRvS97h6DjiJ+TKyewxJT2wmN4CbOxyyAXDcNU+qKTu6yAxVbizcS+NRXLHSGf4l3E45ZJ0yRQUbTMpJAE02eSZucwUKs6o1Ggye33iBc1JNexxAkabG6cMw02Gwmg9ABSXB1jx71Cz1Tk5fHC2JULsx+Pylk8U882DVneWXHsQblGBkNHHqAnXj3l6ovIj4Xi2rgCQmzULK6PzzQ85R/PrlUPM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261026121527099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261102123227099003)(56012099006)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KdLyDf7EFZY2FijFM/VKt8eq2A07rJMEV/u41PtGgCETBZuyNyPtTPJfALGB?=
+ =?us-ascii?Q?wM4amO9YiQMO7V65nkCILxnrrURUBErpnIed/7wurpmpVbCciLiBRDfa4x8B?=
+ =?us-ascii?Q?lrZT9IcxcsNuUdToyN4PShl8vi+4wIeaRnq5HGHs2/uCoKAxQhSImIQvm1DX?=
+ =?us-ascii?Q?rz9Sn9iasgfb7dtlxi/BHDMxbDNABC601xDKsY8BUMlxxSvvwFMT+JWDM87z?=
+ =?us-ascii?Q?Ueo/CBtriDXHUAqEIPOTUlpiHQFuh60bJqKdFs5fFvS2Ve6zNibTnMTzX0hS?=
+ =?us-ascii?Q?KQ/t7nLoFDCEwrnLNhShW60f8gsoltDshnWE+UvhdqNRh47lCEaKKd9mDL7H?=
+ =?us-ascii?Q?C3s4bYY9wVYQ7dkQbi97baIU8LafiLu6XaOIDPf9XIADf81zZeUXNW7VGuV2?=
+ =?us-ascii?Q?3R26mD4ttVNHYM58UXMe5f/qIjIGFsCXkIO/J5xOAcEciiQ+IvTfbIns0iLM?=
+ =?us-ascii?Q?mJHrP6rjnCaSf351/pys7UWEatJBja6Ij0VmZxTJzN518FBbmqMtdgXDjcYR?=
+ =?us-ascii?Q?Tgx7tSmeZXobXgC4R1Nuuz8x7auwBluTViF0/fAxUU+vyT4/Eah1uBU3LR00?=
+ =?us-ascii?Q?8NZP76MHcMucL90gJit+xeNQbX524V+6HsAZHkHA5JCFcBM/prD7RyjEVx4V?=
+ =?us-ascii?Q?8VPITWXe6+4EtH3OyBB91oI12YqrhdhrQi4XFJpW9IbTlAJFL0/Gxb85QLbj?=
+ =?us-ascii?Q?d26kjw3n5uO5xfqaCcv/HR+XMi3++USL48HjExhbwL1aoojRhWd3RfPRjrav?=
+ =?us-ascii?Q?xJhG21C1Tdt1thY3cGiw5vquc5Psux64Srjr7QEiZOpZavrZhet3vEURZDt/?=
+ =?us-ascii?Q?9H80G8cGboSjxlzE3H3DUL+UZLI9tSo2jEG8Pp3Zc/1z1nG8iUFrj9ynk5xN?=
+ =?us-ascii?Q?1p2QIKS9aaMGi8E552TgURJJQU5iPBhjWHxc79tmgV7L8fL+n5hn3+aThynu?=
+ =?us-ascii?Q?glouHRCMCC1khkbuafIFIpkvEATXWnXKafmGxzxHhxD8JtN4bOgqGKsNlBQu?=
+ =?us-ascii?Q?nmqYyG/ricxHsmbxD5JvzRymhQmqIhYB4qsPf+/G4Ag5XGkcEtJnvT5sw7DW?=
+ =?us-ascii?Q?PXxyGdxVKO71+N8u4ieo67ru3tqP581Xdl8Ydl2LKglg21pwIabC/tAz01zp?=
+ =?us-ascii?Q?nEtKCEb3CY9wHGPmI7F5xUsFxWDFd3o7zx90uiSCsY+nCx4Ctx2YrmFCei07?=
+ =?us-ascii?Q?kWcOxUWz61hwjLfp2Puy7OQjAI/shiclqo0ErYUj0PYjXqayFJhvYI5eEKX0?=
+ =?us-ascii?Q?ayU6QSFPv2H9G9DqYoCwbAmnpfp9wYSKwW/2x71wePJgQTdxtMhSTHOn27R1?=
+ =?us-ascii?Q?MG/DdyjL+pZYxaF2byME25F8NLxP5Tyf9tD7SlN8imvWNX3ncmQC6DNAREzT?=
+ =?us-ascii?Q?Wf5Eluk3EHmWlAd9SoTiLxerfmAL+GeUf/UrOGTzmqHjGMMBNi+fIqsSSX26?=
+ =?us-ascii?Q?Yt+qCDa1kN2EtAsAiUaznslc+bCDV+q1eR78N9BjH1N2+xYOAML50Vqzt+w8?=
+ =?us-ascii?Q?vniDFj4AWSE6NpJcUS2jDrrBu8Mhxf6INGLs4iBfR0T4gvYRHGae5/oeX0nB?=
+ =?us-ascii?Q?9GH+0rhESUEllK/AVs+bTOBI+AYF+CoashJ1IFaoQIAmY4MdQt74pFZTPCNg?=
+ =?us-ascii?Q?3ix2k82SnPvXjkYvy+rBB/UmE/m0ep0RD12nx+H9Wyc4thBEPMmH6z4/BLE/?=
+ =?us-ascii?Q?4Exu6LxuCjLfCYn/NpdQ8/9ns2TX7CQd4ufieL/RhoV5749RvVmyR1rQ1W1T?=
+ =?us-ascii?Q?o8e3336WVQevtPnAkPf88UX8C+9po4w8ao7Ym20d49JTKsoHkBmD?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 28b53742-53ad-4383-9e2d-08df5793ffc4
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:35:27.4896
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: r3+iXE0ZSdMWrr1uqdUaYQUQr840P+m+zDugbOw65qU03tR7GeV8rov1xtk1j29jgqfDaOsxbuobr+bJKwdBY5xtMxidImrHI+Q7EQi7+KDOHf5qdKZcr/ZCCXx+wnYA
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10474
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_063134_763793_855BC518 
-X-CRM114-Status: GOOD (  36.41  )
-X-Spam-Score: -3.6 (---)
+X-CRM114-CacheID: sfid-20261211_063533_671700_F5A267DA 
+X-CRM114-Status: GOOD (  24.58  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,143 +139,82 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=-=-=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-
-It was 2026-12-08 wto 20:31, when Yuanfu Xie wrote:
-> g2d_probe() registers the video device before it stores the driver data:
-> video_register_device() is at
-> drivers/media/platform/samsung/s5p-g2d/g2d.c:709, video_set_drvdata() at
-> :714 and dev->vfd =3D vfd at :715 (master 292ac9b693fa).
+On Fri, Dec 11, 2026 at 09:26:07PM +0800, Yuanfu Xie wrote:
+> [You don't often get email from yuanfuxie@stu.pku.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 >
-> Once video_register_device() has returned, /dev/video0 can be opened and
-> g2d_open() runs with video_drvdata(file) still NULL.  It stores that
-> NULL in ctx->dev (:243) and the first dereference is
-> mutex_lock_interruptible(&dev->mutex) (:248), which takes the lock
-> address from the NULL pointer.
+> mtk_cqdma_probe() requests the IRQ of each PC inside the channel
+> allocation loop. When the first devm_request_irq() returns, the
+> remaining PCs have not been allocated yet and the tasklets are only
+> set up at the end of the probe. If the interrupt fires in that
+> window, mtk_cqdma_irq() dereferences a NULL cqdma->pc[i], or
+> schedules a tasklet whose function pointer is still NULL.
 >
-> Trace from a v7.3 KASAN test kernel with an unmodified s5p_g2d module.
-> The open() came from a second CPU while the probe thread was held for 3
-> s right after __video_register_device() by a kretprobe test module:
+> Allocate all the PCs and initialize their tasklets first, then request
+> the interrupts in a second loop.
 >
->  BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
->  Read of size 8 at addr 0000000000000120 by task cat/85
->  CPU: 1 UID: 0 PID: 85 Comm: cat Tainted: G           O        7.3.0 #1 P=
-REEMPT(lazy)
+> The crash seen when the interrupt arrives during the window:
+>
+>  BUG: KASAN: null-ptr-deref in range [0x60-0x67]
 >  Call Trace:
->   <TASK>
->   __mutex_lock+0x109/0x1500
->   g2d_open+0x154/0x360 [s5p_g2d]
->   v4l2_open+0x11a/0x250
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   path_openat+0x96d/0xe40
->   do_file_open+0x17c/0x2a0
->   do_sys_openat2+0xbe/0x160
->   __x64_sys_openat+0xd0/0x140
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000120
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   <IRQ>
+>   __kasan_check_byte+0x14/0x50
+>   lock_acquire+0x106/0x2f0
+>   _raw_spin_lock+0x31/0x40
+>   mtk_cqdma_irq+0xb0/0x1d0 [mtk_cqdma]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
 >
-> The lock is dev->mutex, the mutex mutex_init() sets up in g2d_probe()
-> (drivers/media/platform/samsung/s5p-g2d/g2d.c:630) that vfd->lock points
-> at as well (:688).  dev is NULL, so the lock address is 0xc8,
-> offsetof(struct g2d_dev, mutex)
-> (drivers/media/platform/samsung/s5p-g2d/g2d.h:17-30): what gets locked
-> is the zero page, memory that was never initialized as a mutex.  On the
-> test kernel CONFIG_DEBUG_MUTEXES makes __mutex_lock() first read
-> lock->magic (kernel/locking/mutex.c:625), 0x58 bytes into struct mutex
-> on that kernel: 0xc8 + 0x58 =3D 0x120, the faulting address.  Without
-> CONFIG_DEBUG_MUTEXES the check is not compiled in
-> (kernel/locking/mutex.c:43) and the same call faults on lock->owner at
-> 0xc8; either way the opening task is killed by the NULL pointer
-> dereference.
->
-> Store the driver data before the video device is registered, so that an
-> open() always finds the set up g2d_dev.  video_set_drvdata() and
-> dev->vfd =3D vfd only depend on vfd
-> (drivers/media/platform/samsung/s5p-g2d/g2d.c:680) and dev (:625), both
-> allocated earlier in the probe.  No error-path changes are needed: a
-> video_register_device() failure still releases the m2m device and the
-> video device (:721-724), and the probe then returns the error with dev
-> freed by devm.
->
-> Fixes: 918847341af0 ("[media] v4l: add G2D driver for s5p device family")
+> Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/media/platform/samsung/s5p-g2d/g2d.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> CONFIG_VIDEO_SAMSUNG_S5P_G2D=3Dm enabled and the s5p_g2d module built from
-> unmodified v7.3 source: an open() of /dev/video0 from a second CPU while
-> the probe thread was held for 3 s right after __video_register_device()
-> by a kretprobe test module produced the report above in 3/3 runs.  With
-> this patch applied the same test gave no KASAN report or Oops in 1/1 run
-> and the device registered normally once the probe continued.  checkpatch
-> --strict is clean; the probe order is the same on master 292ac9b693fa,
-> where the patch applies.
->
-> A reproducer is available privately on request.
->
 
-Reviewed-by: Lukasz Stelmach <l.stelmach@samsung.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-> diff --git a/drivers/media/platform/samsung/s5p-g2d/g2d.c b/drivers/media=
-/platform/samsung/s5p-g2d/g2d.c
-> index a18b13db19d5..2a213eb51475 100644
-> --- a/drivers/media/platform/samsung/s5p-g2d/g2d.c
-> +++ b/drivers/media/platform/samsung/s5p-g2d/g2d.c
-> @@ -706,13 +706,14 @@ static int g2d_probe(struct platform_device *pdev)
->  	}
->  	dev->variant =3D (struct g2d_variant *)of_id->data;
->=20=20
-> +	video_set_drvdata(vfd, dev);
-> +	dev->vfd =3D vfd;
+>  drivers/dma/mediatek/mtk-cqdma.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>
+> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+> driver bound to a stub platform device (hand-built OF node, virtual
+> IRQs, memmap register page). Injecting the interrupt right after the
+> first devm_request_irq() dereferences a NULL cqdma->pc[i] in
+> mtk_cqdma_irq() (3/3 runs); with this change applied the same
+> injection produces no warning and the driver registers. Both the
+> unmodified and the patched module build with W=1 without new warnings;
+> checkpatch --strict is clean.
+>
+> diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+> index a7000608ddea..1c96879c0f20 100644
+> --- a/drivers/dma/mediatek/mtk-cqdma.c
+> +++ b/drivers/dma/mediatek/mtk-cqdma.c
+> @@ -824,6 +824,10 @@ static int mtk_cqdma_probe(struct platform_device *pdev)
+>                         return err;
+>                 cqdma->pc[i]->irq = err;
+>
+> +               tasklet_setup(&cqdma->pc[i]->tasklet, mtk_cqdma_tasklet_cb);
+> +       }
 > +
->  	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
->  	if (ret) {
->  		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
->  		goto free_m2m;
->  	}
-> -	video_set_drvdata(vfd, dev);
-> -	dev->vfd =3D vfd;
->  	v4l2_info(&dev->v4l2_dev, "device registered as /dev/video%d\n",
->  		  vfd->num);
->=20=20
+> +       for (i = 0; i < cqdma->dma_channels; ++i) {
+>                 err = devm_request_irq(&pdev->dev, cqdma->pc[i]->irq,
+>                                        mtk_cqdma_irq, 0, dev_name(&pdev->dev),
+>                                        cqdma);
+> @@ -868,10 +872,6 @@ static int mtk_cqdma_probe(struct platform_device *pdev)
 >
+>         platform_set_drvdata(pdev, cqdma);
 >
+> -       /* initialize tasklet for each PC */
+> -       for (i = 0; i < cqdma->dma_channels; ++i)
+> -               tasklet_setup(&cqdma->pc[i]->tasklet, mtk_cqdma_tasklet_cb);
+> -
+>         dev_info(&pdev->dev, "MediaTek CQDMA driver registered\n");
 >
-
-=2D-=20
-=C5=81ukasz Stelmach
-Samsung R&D Institute Poland
-Samsung Electronics
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCAAdFiEEXpuyqjq9kGEVr9UQsK4enJilgBAFAmscCTkACgkQsK4enJil
-gBBdUgf/ci+TSliFHjvKucpERbKrhgPdtCnrqq2JHpHKG9CDNo8d5cjXmPFDhn6N
-fLHqRt1q8liPUmqjPre9DOZ03lHNXWlKsXZwycf2DX6B+w+FqjiLCGFDlTMOZLcM
-wcTkBdg/SvkEViqgkyHkdiYCIseK+Rr6yVxB6jCGX2ahND7AmsyNfV2Jq46kmlzU
-ExUfOYdrkhEqLgoY/UbCgp10SgIayx0OODCeng/oCVMRSA/qpSpTFbgDAjNTe3xr
-9/wmK3oFYSzn73vUmENMy2PwEQxZSajuVi+Tl9GyQ+EPbeyb5u7VQ4veFh9oUvjG
-2okA9fLkCAv8xIQbheuOk4JRHNBRQA==
-=BHvs
------END PGP SIGNATURE-----
---=-=-=--
+>         return 0;
 
