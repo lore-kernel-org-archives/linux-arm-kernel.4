@@ -2,109 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3855606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A578606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bic8f2hE;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=A8kE0bst
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t8kxXofk;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=qX7EsJmw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=; b=bic8f2hEBQCmDwjV64Ki1T9LXn
-	4C5kk4phE9j2744OBiQObJCeDFO8HKmSqceo5CBBvtiF2jHmxQHae11WcEa3m6UVJ27erenDgRZdu
-	NdsIPsS0gywSTPajApEtprw4h2Wfbz1i2jP4DMJm30ABkAu71EwXlKDuqbjNJ4gQdngddIan5+H6q
-	QisMoSyIwlYWCx65jw7GRNSMcTibv75WZ57dOMNFkzOHG/vf3yiFv/5zSiKrGoZG9i8SKef973lRX
-	6IPle0O/HH7uD0Htu7mQE66Or2YToHgJkthRzUvJ0W5Q+Ra0X8e+fMkXhTwmDkzaxKYV37Zv8MOQD
-	kcUV6MyA==;
+	bh=QREmowjWx/skeZQ0ROGFLN/TaDVL5uybXEVJgEeQ1pI=; b=t8kxXofkLGEzBDu8J4wYp3Ou6S
+	Hh0Bh1w5vjWjGIk/cM1dFoZjn7+VNrKM6uFIuD4gpsIeWQmh5pDDiIqIqnyroRZ18iOVuoOXerWwH
+	5zP56Jm/GYeBjSnbgX6bgBm/bsWAY0RryLaHUPxOwBaPvGSbRgIaIUG9KWqZ/bBBzdNvYM4hB4seF
+	Z3Lwn9YLFtPImrP4hq+4uJL755R+EKMQZSglmEQd7nwmayZV/DnAiw+DPletRG39rrzDzsYo4EnyL
+	8og+0mASO74R2CGGkkeReOvAtqb+GKyVxC9SK5q/x8XoOga1oxdxTvNwBXfM/HUiP4lCzRuWwk8wA
+	ce32Flbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3A2-00000001GM2-1rUo;
-	Fri, 11 Dec 2026 16:07:54 +0000
-Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829])
+	id 1xc3Ek-00000001Gz7-2yA8;
+	Fri, 11 Dec 2026 16:12:46 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc39z-00000001GKr-2Oww
+	id 1xc3Ei-00000001GyJ-1373
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 16:07:53 +0000
-Received: by mail-qt1-x829.google.com with SMTP id d75a77b69052e-55e6287f7ccso9985291cf.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:07:50 -0800 (PST)
+	Fri, 11 Dec 2026 16:12:45 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-492f0a1b685so596108f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:12:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797005270; x=1797610070; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
-        b=A8kE0bstO2/h8G/HTcg5io+sBvZbewcjiP3reUnZT11i5DXeGmMYOInLMEI04Ly7SO
-         MaEL6turLbOkZARVwv7I+j0IdRkzIX86WbbzpCZbQcwi2fnii4nfCnLIDcdyZntcdg05
-         koSR1IcsPNksSqQpT8orJSZkyGgg0ye8VieF4tx7n+ZqszD4F3XBiZwiQQ92FD5bIfK5
-         Hh3CMRmcL7BlngLZSo1QsR66bwikchVPtixvsUyzezJshQwqzeiCmcOT8NMwPIzcpZ8q
-         zUKhhuGQv9UOSnj9Xjdptmyd+HKgeSwytMYR7+gkCGKVTpIcwWqG8H7GtVCyfSRa/a/T
-         cc9Q==
+        d=amarulasolutions.com; s=google; t=1797005562; x=1797610362; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QREmowjWx/skeZQ0ROGFLN/TaDVL5uybXEVJgEeQ1pI=;
+        b=qX7EsJmwxI+XyCtPE8TcR6Vx+oMxctPSYWX+yaVUeQ9CLWYeH8MSXx53txPsjIPaSh
+         hMX+ONTW961DK9jeyhh21ADP7NnHV+Yz+4g2t+eXAEPqVcgciL2VKHnv/Bl0e7IzU/u5
+         ls8unVECj0xWXBttMJ6XwzoFE7KBfpWnfKY6Y=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005270; x=1797610070;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
-        b=Rpgf0lPanndRhTtcMb8LO9QErwGBM3dqStddw9ZZn3vx5cgOdbPfw7ebtXw4pot5z9
-         DK+XbkESoawwlNa0PT1CvOq+UwWTdglkCS0duPvK++oU7K9+74Vv6DFS+eqj0P+9rwc4
-         wHOwnKLYFemhwZoS+Pbr4wcrirldm/gD+mLC43rDbVDTOzd2RaZpk0Mah55d0IjNbVoI
-         XAzpsyiXPMeSUzYMSNmig5E7JE3/taTOVUNmj2KMuohox4NxBHGk2hkkG0nyk1YbOsAu
-         nwj+1CYHjLFx/HlFZk/vhXHr+1d7+G4tY1WEjMyEG+8by4MIpEcx0tfi6siH5vsiMGic
-         se8A==
-X-Forwarded-Encrypted: i=1; AL+hErGHgTemZ6wHQRkyGvs1mRvuuXxwSiG7ILjPIos6oNxlhFFbmDSnPhUI5sZmSvW7o9mGi2GzLlJMhzWdJQdJoVcJ@lists.infradead.org
-X-Gm-Message-State: APuU4Z+kXnr1Lo9FY5s5K08g+1uph97x3OLazxGa1M928VCEIy2i9kQT
-	9YQO51Ef8KYWIXyIxBd1Tk5hWy2/XaSY1r5Wco9DNNW6450RgTPOzre/pkyydZ5ZWfA=
-X-Gm-Gg: AZFdTZf1WwkAlalTAX4KMMGRGz38SNevahuKz+Cm+dWsRebK9paFtCvakwMMXdnu9Cw
-	B8OEkzqg8UR5wSqTrokkHBg6sB31BovE048EkmGVZ6gqE20E2PuxuhDAIUeqEiqRRrUPBnovRsd
-	Ki4E0VhbJm/st2Q7kmQ7WJN1IWjYn/tNQ7UWlqid7ruje+CUj/f0jpcCZh47P1pJMmy+GxWESiH
-	B0/arzN1SZ+nWbHXJ3coDa9hz8Zt92l5cPd/fFMMBzZpxZ5UOiK5bET+9mGFaFHKkQy5AdNZr8S
-	V39dmMphwKi0Af4fvYnKuXh33GE3yIK0bvZa8MHly26mhG1fWoHzM+0LBPbLAlYfz5FcotydIzF
-	fmL05sCVSsIIozAzwcpHOEELZqaUvzOMbDCEQpLF2CRvUsw9ZNwsORUk4nYddJhYlNIhG8495jT
-	Q69+ynLfgFi5UE5MQkDSWY3r8LA9Bx8QRG81ZcezrLWVm0CgZiy4DqVjNHFhGAX4VgDaYsa4frV
-	OgFjYYQEHPFdVsSdCmCTOmeozpk2pVtJp19GpoShHvYrqTixCTYb/PVF9+uCeEC/eWh+zgFdQ5j
-	P2iq1RhB3vvLA+QkH3wRjqnEo48timiOamo2QR7MF/Hzj5iQAFsMlAOSWdiaDu+jVGYniTuqzNB
-	OuaUpLBx4gdx7rgzPXSfSThj5hzLmACY=
-X-Received: by 2002:a05:622a:1391:b0:55d:80af:ecbe with SMTP id d75a77b69052e-55e990ffcc8mr55099771cf.67.1797005269955;
-        Fri, 11 Dec 2026 08:07:49 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f144c4sm24299506d6.40.2026.12.11.08.07.49
+        d=1e100.net; s=20260707; t=1797005562; x=1797610362;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QREmowjWx/skeZQ0ROGFLN/TaDVL5uybXEVJgEeQ1pI=;
+        b=2OMBXhK4IpaKzt/2qR//y/UajvCMqHOOizk0cE6zIDFk5s8A5VtjrMG68Z4Xrjqxer
+         JGwgBRUTfVnrlXiLNYQ4SUTrtSiAMn6jLWH4tQWm6JDVJRmKfUHBLVvllF5tV35I6xlI
+         T6cPbIS3x6+lHH71fIveDvmxQMsaTARBu+xhV1sYjmf+JX0pfpvelSwItXBPTtrntcKr
+         J+UefoPAd5rHUkRAR1v/yDACWqvopRu6TPVO3CiJSqN883R1Yg5nysioJMKtNYvg2ht6
+         15mGEP+NwiuHmBmDUahzYH22/ANDP5bMQlKyddurhPmyOsoslH07/wsT20NCgcF+YAgw
+         phKQ==
+X-Forwarded-Encrypted: i=1; AL+hErGptWbois230LY+D9tEwSo9O78m34JGnEjsaCKk8xGoBzCDI3SbgrW0tTU5aDwWqtY4+iC09r/g7dmYpVOUt6RS@lists.infradead.org
+X-Gm-Message-State: APuU4Z+DCOb9wjRN1H6Ct7ch+IeRDZFxJmuDufAtG9WNEg1qwfOt1/xR
+	m0/rF6UfscPh6caWuUESbSiYBIFpbFS2tBLKOC3qxZV3lnNCDN53rC62IzTtdjGmKrU=
+X-Gm-Gg: AZFdTZfEHXD1hkrgJtoGghKJqo7m4hgb//5/uww1q0ksE3744dtgIxbJHN3pNr6lg5r
+	PNH5kG+Vnpc17RxXJQUk1kmOjtlLg61nnutCXG8H32xDC0pXda/2QToy3OLnPmlxlkCsjOc9JWp
+	IDDvzThRXElmdWL0uza6A6wPgGKclFYcD/DZrIC4v0V7zcMLD4z6T5NoFuBFIn936iWEbKKARit
+	5iDqOqfgBqZoWTvKJojTMYUzw6y8CeHPtRqt5Z90zzKd/TbsKc8JGYlxJZ2JWzLGAYgFHSwNoRD
+	EXu4X97AOtcxan19DzfGhU/PL3YUNgdC5vIypnxEleDIIGiQCIy4NZAU9oLkXQj5kaEpTSF1V7S
+	vV3FtQio0BcswcBqQu7b7UyGS0Ov5imgvx4N0reXnUhicL5GkQXqiLclFHjeC39Fl2ocQXuhfzJ
+	fmEKieRh5Piy5PGwsVyR7Num364WY8qGoRZvquB2zmVpaPg9dzsiJvItjovWOXS930Oqmo1VAFz
+	u09UAhqZf7s6sP9kZBOz8GZCUfYkp+ESaEVj0cPrcN1QRXLzzc93DhRxaf1lloYGZzn4FQKbftP
+	W7akR3NLyBh4GxjfYYR2P/ZBekIGtdPmvy4jemZc/YdOSVklkEec1M8kYA4lb1RgCxAlDXeTj+c
+	FpppzdDxml5O3MTM5BV9NYYz6sTsAkJPpCPIOCXVJ24nLKrZJbecqK1BxvXijCel6uGQwPQpQFy
+	a4zzTYsZXIhzU61avcnHcl
+X-Received: by 2002:a05:600c:8b8c:b0:4bc:866:305 with SMTP id 5b1f17b1804b1-4bc27b8ad0amr64364765e9.25.1797005562164;
+        Fri, 11 Dec 2026 08:12:42 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-50-146.pool8288.interbusiness.it. [82.88.50.146])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342348818sm6568922f8f.33.2026.12.11.08.12.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:07:49 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xc39w-0000000D48z-2sSb;
-	Fri, 11 Dec 2026 12:07:48 -0400
-Date: Fri, 11 Dec 2026 12:07:48 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Detlev Casanova <detlev.casanova@collabora.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Sven =?utf-8?Q?P=C3=BCschel?= <s.pueschel@pengutronix.de>,
-	kernel@collabora.com, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 3/6] media: rkvdec: Use the DMA API to map SRAM RCB
- buffers
-Message-ID: <20261211160748.GF2497031@ziepe.ca>
-References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
- <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
+        Fri, 11 Dec 2026 08:12:41 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Yannick Fertre <yannick.fertre@foss.st.com>
+Cc: Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>,
+	Gabriel Fernandez <gabriel.fernandez@foss.st.com>,
+	michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Philippe Cornu <philippe.cornu@foss.st.com>,
+	Rob Herring <robh@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: [PATCH 0/2] Make the LTDC RGB output work on STM32MP235 and STM32MP255
+Date: Fri, 11 Dec 2026 17:12:32 +0100
+Message-ID: <20261211161237.1651668-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_080751_611172_2411EB74 
-X-CRM114-Status: GOOD (  13.86  )
+X-CRM114-CacheID: sfid-20261211_081244_314652_D0487011 
+X-CRM114-Status: GOOD (  10.31  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,29 +114,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 09:26:08AM -0500, Detlev Casanova wrote:
-> When an IOMMU is present, the SRAM RCB buffers are mapped with
-> iommu_map() directly in the device's default DMA domain, using the CPU
-> virtual address returned by the gen_pool as IOVA. That IOVA is not
-> reserved in the DMA API IOVA allocator managing the domain, so it can
-> clash with other DMA mappings of the device.
-> 
-> Use dma_map_resource()/dma_unmap_resource() instead, so that the IOVA
-> is properly allocated when an IOMMU is used, and the correct bus address
-> is used for the device when it is not.
+On STM32MP235 and STM32MP255 the LTDC pixel clock is selected by the
+SYSCFG DISPLAYCLKCR mux. The series [1] registers this mux, which is
+the "ref" clock of the LTDC, but nothing selects its source, so only
+the LVDS output works.
 
-dma_map_resource picks specific IOPTE attributes assuming it is a kind
-of MMIO, this driver is OK with it?
+This series applies on top of [1] and makes the RGB output work too.
 
-Certainly map_resource is a better choice that iommu_map..
+- Patch 1 uses the LTDC kernel clock as "lcd" clock in place of a
+  fixed clock, which is dropped as asked by Gabriel.
+- Patch 2 lets the LTDC driver select the pixel clock source according
+  to the encoder it feeds, as asked by Yannick on the previous RFC [2].
 
-Thanks,
-Jason
+Tested on the Engicam MicroGEA-STM32MP257D-RMM board on top of mainline
+d06ce6f1eb5e plus [1], with both the LVDS (26 boots) and the RGB (21
+boots) panels. Without this series the RGB panel never works.
+
+[1] https://lore.kernel.org/all/20261211-ups_mp25_clk_syscfg-v7-0-f7b709d9eb76@foss.st.com/
+[2] https://lore.kernel.org/all/20261028135915.2665857-5-dario.binacchi@amarulasolutions.com/
+
+
+Dario Binacchi (2):
+  arm64: dts: st: use the LTDC kernel clock on stm32mp235 and stm32mp255
+  drm/stm: ltdc: select the pixel clock source
+
+ arch/arm64/boot/dts/st/stm32mp231.dtsi |  6 ------
+ arch/arm64/boot/dts/st/stm32mp235.dtsi |  2 +-
+ arch/arm64/boot/dts/st/stm32mp251.dtsi |  6 ------
+ arch/arm64/boot/dts/st/stm32mp255.dtsi |  2 +-
+ drivers/gpu/drm/stm/ltdc.c             | 21 +++++++++++++++++++++
+ drivers/gpu/drm/stm/ltdc.h             |  1 +
+ 6 files changed, 24 insertions(+), 14 deletions(-)
+
+---
+base-commit: 05d2d5c9c01b9912e9be79be0ba644104f3f4543
+branch: stm32mp25-ltdc-rgb
+
+-- 
+2.43.0
+
 
