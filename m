@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE37A606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:04:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B16606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j8SaTSaL;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=poBL8LOP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B5SHE8fN;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YVVRxYiM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ohL3AYVvC0uqq0H3oU7lPD3xmBuO5w7jSLHO2BiSgQs=; b=j8SaTSaLTLUf0XAbkUPlwODSQf
-	n2SjVTty+EXP7K5YBXwfIE28VLiOEoOvJtxF6WrVlJ+bc829Tvr0tUXNkLtNJqbtaYmniIU5qCGbK
-	bsBVlBG6sJceCIzOzkiHr1X+ihF9T6WMTWcsp9r3GNbo0vNCVL0qzNFBNhRbUGZ+GrK+jqYlskRoT
-	AuwX4j3f7ejCZSP1rKiIsom92rTaMx6xfLdYEpbM2nVrsdYsOd/2fv7q4E8Fna8o6zU/klqOHuahR
-	TeN5WYHrvQBhmTYFs1bIEf9GuiHXYHIo4exD1xUJZqOKsh44VseMDqiX/5HdfCG+3uY1+0f86LQ4E
-	2vG0R3nA==;
+	bh=wevsQrPl/RwtTG1aiyukNv1Kl/2jBqd8JBoOn33pZnI=; b=B5SHE8fNIQGY/EUnECa4GuOb7z
+	ekV4KmxiECVUUWm3GydiIWxQGr1oGfPSFjgm+E5r0+T0vrJg2VfBMSi69y/h/iFWb18/OtqF2ZBQj
+	c5gtTO6HluW6QNXh1AxhTW8vje/K7rt57uSIu8AMSH/sFYUUvP9L7d1Kdv5puWAo5ifH8luhrGEQq
+	r1UMVoW8Z9plEQdIR4X1ADYNER6FsAapDFHskjMTqKl63q+e5BW+NASYPdbvnJWREd7Zeah/psi6j
+	CtHPE9jruta7H8S73BBL1BgOoBXPqyXyysT/1aGN8elbxb2jRRAN3TXrC1Uyc57aPmH7RQOhMWLXL
+	GX5S3yTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbxTp-00000000LWT-2SLb;
-	Fri, 11 Dec 2026 10:03:57 +0000
+	id 1xbxTu-00000000Lc7-3diY;
+	Fri, 11 Dec 2026 10:04:02 +0000
 Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbxTP-00000000L4u-33Cq;
-	Fri, 11 Dec 2026 10:03:33 +0000
-X-UUID: 1b23c2d0f54a11f1a36277631523a8d6-20261211
+	id 1xbxTQ-00000000L6h-1tzo;
+	Fri, 11 Dec 2026 10:03:34 +0000
+X-UUID: 1b39ea2ef54a11f1a36277631523a8d6-20261211
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=ohL3AYVvC0uqq0H3oU7lPD3xmBuO5w7jSLHO2BiSgQs=;
-	b=poBL8LOPW7VSQ5gvd0mjn7kTWurHFw1Pbowe14N9X7NKO++UKmRFyMtnL3RG/AYOueSIF7ygja9Di7AI5HjmnK9Zx8rrxv+3u5c8wLsWq5l2CEcQrrYW1Xd2XKiC54aHyqNZ4s8zQHzevixZIprCVddvQe+nRlE4hDptbFH6K3c=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=wevsQrPl/RwtTG1aiyukNv1Kl/2jBqd8JBoOn33pZnI=;
+	b=YVVRxYiM6K6lrCJDWHHf516RshgOOJ5NhzsSMX/bDLN6UDqUt53qzxj1l6d5urePkF5+8CDLfOJF8k6pF+Ys5T2buMePP+ghy02+tzKaUWy2X5S4NuiGZk81bSZSJA6/NOznQ7OlyF11fG3ZJu2uBDshvyC3eY/7QXkInpedANQ=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:dfea6a67-5e42-4685-b375-0092e495c4e2,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:4a55e7be-8180-4319-8257-b7d8aab1a898,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:be97ae65-4590-48ff-b272-d50ba242e6dc,B
+X-CID-META: VersionHash:d36851b,CLOUDID:6b97accc-f14d-4915-b97a-72e083d17f88,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
 	0|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
 	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -44,13 +44,13 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 1b23c2d0f54a11f1a36277631523a8d6-20261211
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw01.mediatek.com
+X-UUID: 1b39ea2ef54a11f1a36277631523a8d6-20261211
+Received: from mtkmbs10n2.mediatek.inc [(172.21.101.183)] by mailgw01.mediatek.com
 	(envelope-from <trevor.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1904189010; Fri, 11 Dec 2026 03:03:25 -0700
+	with ESMTP id 1259774921; Fri, 11 Dec 2026 03:03:25 -0700
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.56; Fri, 11 Dec 2026 18:03:23 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
@@ -65,9 +65,9 @@ CC: <linux-kernel@vger.kernel.org>, <linux-sound@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	Trevor Wu <trevor.wu@mediatek.com>, Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
 	David Cemin <dcemin@nvidia.com>
-Subject: [PATCH 02/15] ASoC: mediatek: mt8188: drop channel number register write
-Date: Fri, 11 Dec 2026 18:03:07 +0800
-Message-ID: <20261211100320.55882-3-trevor.wu@mediatek.com>
+Subject: [PATCH 03/15] ASoC: mediatek: mt8195: drop channel number register write
+Date: Fri, 11 Dec 2026 18:03:08 +0800
+Message-ID: <20261211100320.55882-4-trevor.wu@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261211100320.55882-1-trevor.wu@mediatek.com>
 References: <20261211100320.55882-1-trevor.wu@mediatek.com>
@@ -77,8 +77,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_020331_786762_C865BB09 
-X-CRM114-Status: GOOD (  10.80  )
+X-CRM114-CacheID: sfid-20261211_020332_543192_CB06D38A 
+X-CRM114-Status: GOOD (  10.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,7 +100,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 mtk_memif_set_channel() now programs the channel number register of
 a memif when the memif describes one, and mtk_afe_fe_hw_params() calls
-it. The write in mt8188_afe_fe_hw_params() therefore does the same
+it. The write in mt8195_afe_fe_hw_params() therefore does the same
 thing a second time, so remove it together with the local variables
 that only it used.
 
@@ -108,14 +108,14 @@ No functional change intended.
 
 Signed-off-by: Trevor Wu <trevor.wu@mediatek.com>
 ---
- sound/soc/mediatek/mt8188/mt8188-afe-pcm.c | 10 ----------
- 1 file changed, 10 deletions(-)
+ sound/soc/mediatek/mt8195/mt8195-afe-pcm.c | 11 -----------
+ 1 file changed, 11 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c b/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
-index c1697c7212cb..bbd0a15b84ee 100644
---- a/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
-@@ -337,22 +337,12 @@ static int mt8188_afe_fe_hw_params(struct snd_pcm_substream *substream,
+diff --git a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+index 5cb2b781c0d1..8ad4600ca9c2 100644
+--- a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
++++ b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+@@ -410,22 +410,11 @@ static int mt8195_afe_fe_hw_params(struct snd_pcm_substream *substream,
  				   struct snd_pcm_hw_params *params,
  				   struct snd_soc_dai *dai)
  {
@@ -124,15 +124,15 @@ index c1697c7212cb..bbd0a15b84ee 100644
 -	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
 -	struct mtk_base_afe_memif *memif = &afe->memif[id];
 -	const struct mtk_base_memif_data *data = memif->data;
- 	const struct mt8188_afe_channel_merge *cm = mt8188_afe_found_cm(dai);
- 	unsigned int channels = params_channels(params);
+ 	const struct mt8195_afe_channel_merge *cm = mt8195_afe_found_cm(dai);
+-	unsigned int ch_num = params_channels(params);
  
- 	mt8188_afe_config_cm(afe, cm, channels);
+ 	mt8195_afe_config_cm(afe, cm, params_channels(params));
  
 -	if (data->ch_num_reg >= 0) {
 -		regmap_update_bits(afe->regmap, data->ch_num_reg,
 -				   data->ch_num_maskbit << data->ch_num_shift,
--				   channels << data->ch_num_shift);
+-				   ch_num << data->ch_num_shift);
 -	}
 -
  	return mtk_afe_fe_hw_params(substream, params, dai);
