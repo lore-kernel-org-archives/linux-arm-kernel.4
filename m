@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7E6606A690
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95933606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JtcxD+Ex;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=h1LabZGy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OiJ0Gdz/;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=OSVoPsfA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=660VkLocmKGgzgFfHrX3ZWgAezEpR64wIOb/tG5zC+M=; b=JtcxD+Ex2Ex8ik+i5aA+2HvCrb
-	8j+AyavJY7SsQqQnksC0QoymTX0ar4cSDeImg98xxyBqMRTEXvw7BO473yPRmrNSguLdBj7whFAZC
-	T9Ln1BZM+E4DjwGGSv2WozPlkde5nJ/QoOI3hQT/oJ6tp5l1cmvWC7KSTVPMvmYOOV32XQ/9W2weD
-	HamGYtTrN9NqTqoo36T0SjJ+6H9DhG5L+zR1yb9suLr8vNn9NxdsBtdiU8k8xSeNiq3oEFTS0Z34Q
-	m9vS8O4AaDi44NcbuqUoKnxKCd9mFkQZDZsWTb4EE0t5APPnrVJBHt5dPQ0NtSzUHgT++7ERejnwU
-	93+2Qa/Q==;
+	bh=TVbJB7udG2MbuwyoCKo/W9/9UMPjTK/8MpIvMtilFEM=; b=OiJ0Gdz/Y+a1HvLy3LLO1d13Xf
+	eUh+/Hzuddcb3aDq3bdmGmDBxC/hvGKq+TOz78nKxX38zho0Du3s5JIypRy1s8IePQ9hsJs+dIz/J
+	yptZmam+Rql7Ryp1zY3tTYhfRsAPEV+nUaqyU5widGK+f7d8RThtDtPAwR09htYecYSJofAswB5jn
+	/GH/SBxZ5G2WxValMpl9IPL/Z8NhN0TliK9KlCL1+w1o1lusK6ltJyh1676/mLZyq8PV5f7XvCLgl
+	x6VfsOQfABzEi3w6TiXTIpA6zEoSHrIS0Lu5PMV0VPJ/Wmdxhl7axl2/v2cdAnfB5ro4OIOo/zOWH
+	EAzYOvZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbxTx-00000000Lge-1eeB;
-	Fri, 11 Dec 2026 10:04:05 +0000
+	id 1xbxU0-00000000Ln7-1xuY;
+	Fri, 11 Dec 2026 10:04:08 +0000
 Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbxTR-00000000L8M-2g0R;
-	Fri, 11 Dec 2026 10:03:36 +0000
-X-UUID: 1cf7285ef54a11f1a170bf5142e12a73-20261211
+	id 1xbxTT-00000000LB6-2mYe;
+	Fri, 11 Dec 2026 10:03:38 +0000
+X-UUID: 1d1be838f54a11f1a170bf5142e12a73-20261211
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=660VkLocmKGgzgFfHrX3ZWgAezEpR64wIOb/tG5zC+M=;
-	b=h1LabZGyo1vL0VxmM2ge27Aqw3HWM1jgHI0p/m5atmD/VgA1bIfh61kqUbOfA/CDk9DD8acVBVCcnQ5tRF+Jipm05naFkEiA9TPkXhWHVoXwWpVBBLj+b7XYnCnz1V3QJVeueoM3df8vrqd4m9A8OxKPs/1SuuuWp9otSROoloI=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=TVbJB7udG2MbuwyoCKo/W9/9UMPjTK/8MpIvMtilFEM=;
+	b=OSVoPsfAC1COkBgNpERvzX91TK1Or81A9Mxn9fuftNYZ8/DNOjlHSfa0tV5d5mdTZoSxAXDLdcgM5dXTHCtQumv7ewHbRpVBCj3BBZUshkJCsvgUCQrWcjwt0kQwjWcQyVKqdMGG0U7XElnkd6aztS7zKvgmTutkB0BE4Zdrhzc=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:a959b182-3c9f-4a73-8140-496e1b65cac2,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:f5878b25-c01c-4051-bc0d-2e406b70f883,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:9797accc-f14d-4915-b97a-72e083d17f88,B
+X-CID-META: VersionHash:d36851b,CLOUDID:3d3e21c1-388d-4d42-8e10-c447c0712be5,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
 	0|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
 	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -44,13 +44,13 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 1cf7285ef54a11f1a170bf5142e12a73-20261211
-Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw02.mediatek.com
+X-UUID: 1d1be838f54a11f1a170bf5142e12a73-20261211
+Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw02.mediatek.com
 	(envelope-from <trevor.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1018117868; Fri, 11 Dec 2026 03:03:28 -0700
+	with ESMTP id 1126421569; Fri, 11 Dec 2026 03:03:28 -0700
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.56; Fri, 11 Dec 2026 18:03:24 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
@@ -65,9 +65,9 @@ CC: <linux-kernel@vger.kernel.org>, <linux-sound@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	Trevor Wu <trevor.wu@mediatek.com>, Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
 	David Cemin <dcemin@nvidia.com>
-Subject: [PATCH 13/15] ASoC: mediatek: mt8901: add SoundWire legacy machine driver
-Date: Fri, 11 Dec 2026 18:03:18 +0800
-Message-ID: <20261211100320.55882-14-trevor.wu@mediatek.com>
+Subject: [PATCH 08/15] ASoC: mediatek: mt8901: add front-end DAIs
+Date: Fri, 11 Dec 2026 18:03:13 +0800
+Message-ID: <20261211100320.55882-9-trevor.wu@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261211100320.55882-1-trevor.wu@mediatek.com>
 References: <20261211100320.55882-1-trevor.wu@mediatek.com>
@@ -77,8 +77,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_020333_736097_2142DB99 
-X-CRM114-Status: GOOD (  26.24  )
+X-CRM114-CacheID: sfid-20261211_020335_742864_3FCC266F 
+X-CRM114-Status: GOOD (  17.68  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,637 +98,427 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an ASoC machine driver for MT8901 boards whose codecs are
-connected through SoundWire and that do not use a DSP. It builds the
-DAI links from the SoundWire endpoints found through ACPI, using the
-common SoundWire utilities.
-
-The AFE platform component is named by the platform name that the
-SoundWire manager passes in the machine description.
+Add the front-end DAI operations (startup, hw_params and trigger),
+the supported PCM rates and formats, and the DAI drivers of the
+downlink, uplink and channel merge uplink memory interfaces.
 
 Co-developed-by: Weiyi Hsieh <weiyi.hsieh@mediatek.com>
 Signed-off-by: Weiyi Hsieh <weiyi.hsieh@mediatek.com>
 Signed-off-by: Trevor Wu <trevor.wu@mediatek.com>
 ---
- .../mediatek/mt8901/mt8901-sdw-legacy-mach.c  | 609 ++++++++++++++++++
- 1 file changed, 609 insertions(+)
- create mode 100644 sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
+ sound/soc/mediatek/mt8901/mt8901-afe-common.h |  33 ++
+ sound/soc/mediatek/mt8901/mt8901-afe-pcm.c    | 333 ++++++++++++++++++
+ 2 files changed, 366 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-new file mode 100644
-index 000000000000..8b27474e795d
---- /dev/null
-+++ b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-@@ -0,0 +1,609 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * ALSA SoC machine driver for ACPI legacy path
-+ *
-+ * Copyright (c) 2026 MediaTek Inc.
-+ * Author: Trevor Wu <trevor.wu@mediatek.com>
-+ *         Weiyi Hsieh <weiyi.hsieh@mediatek.com>
-+ */
+diff --git a/sound/soc/mediatek/mt8901/mt8901-afe-common.h b/sound/soc/mediatek/mt8901/mt8901-afe-common.h
+index 041dee44bda2..4b3c1ae743e3 100644
+--- a/sound/soc/mediatek/mt8901/mt8901-afe-common.h
++++ b/sound/soc/mediatek/mt8901/mt8901-afe-common.h
+@@ -40,10 +40,43 @@ enum {
+ 	MT8901_DAI_NUM = (MT8901_DAI_END - MT8901_DAI_START),
+ };
+ 
++enum {
++	MT8901_AFE_IRQ_0 = 0,
++	MT8901_AFE_IRQ_1,
++	MT8901_AFE_IRQ_2,
++	MT8901_AFE_IRQ_3,
++	MT8901_AFE_IRQ_4,
++	MT8901_AFE_IRQ_5,
++	MT8901_AFE_IRQ_6,
++	MT8901_AFE_IRQ_7,
++	MT8901_AFE_IRQ_8,
++	MT8901_AFE_IRQ_9,
++	MT8901_AFE_IRQ_10,
++	MT8901_AFE_IRQ_11,
++	MT8901_AFE_IRQ_12,
++	MT8901_AFE_IRQ_13,
++	MT8901_AFE_IRQ_14,
++	MT8901_AFE_IRQ_15,
++	MT8901_AFE_IRQ_16,
++	MT8901_AFE_IRQ_17,
++	MT8901_AFE_IRQ_18,
++	MT8901_AFE_IRQ_19,
++	MT8901_AFE_IRQ_20,
++	MT8901_AFE_IRQ_21,
++	MT8901_AFE_IRQ_NUM,
++};
 +
+ struct mtk_dai_memif_irq_priv {
+ 	unsigned int asys_timing_sel;
+ };
+ 
++struct mt8901_afe_private {
++	struct mtk_dai_memif_irq_priv irq_priv[MT8901_AFE_IRQ_NUM];
++
++	/* dai */
++	void *dai_priv[MT8901_DAI_NUM];
++};
++
+ int mt8901_afe_fs_timing(struct device *dev, unsigned int rate);
+ 
+ #endif
+diff --git a/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c b/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c
+index 3b20c02e58f3..854cf14abc4c 100644
+--- a/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c
++++ b/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c
+@@ -7,12 +7,19 @@
+  *         Weiyi Hsieh <weiyi.hsieh@mediatek.com>
+  */
+ 
 +#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/module.h>
-+#include <sound/soc.h>
-+#include <sound/soc-acpi.h>
-+#include <sound/soc_sdw_utils.h>
++#include <sound/pcm_params.h>
+ #include "mt8901-afe-common.h"
+ #include "mt8901-reg.h"
++#include "../common/mtk-afe-fe-dai.h"
+ 
+ #define MICROSECONDS_PER_SECOND (1000000UL)
++#define STEREO_CH 2
+ #define CLK_RATE_26M		26000000
+ #define CM_UPDATE_CNT_OFFSET	10
++#define MT8901_CM0_MAX_CH 8
++#define MT8901_CM1_MAX_CH 16
++#define MT8901_CM2_MAX_CH 32
+ 
+ /* experience values */
+ #define IO_INTF_DELAY_IN_SAMPLES 3
+@@ -20,6 +27,25 @@
+ #define CHANNEL_MERGE_DELAY_IN_SAMPLES 1
+ #define INTERCONN_DELAY_IN_SAMPLES 1
+ 
++#define MTK_PCM_RATES (SNDRV_PCM_RATE_8000_48000 |\
++		       SNDRV_PCM_RATE_88200 |\
++		       SNDRV_PCM_RATE_96000 |\
++		       SNDRV_PCM_RATE_176400 |\
++		       SNDRV_PCM_RATE_192000 |\
++		       SNDRV_PCM_RATE_352800 |\
++		       SNDRV_PCM_RATE_384000)
 +
-+static int dmic_settle_ms = -1;
-+module_param(dmic_settle_ms, int, 0644);
-+MODULE_PARM_DESC(dmic_settle_ms,
-+		 "ms to wait after SoundWire DMIC enable (-1 = per-codec default, 0 = disabled)");
++#define MTK_PCM_FORMATS (SNDRV_PCM_FMTBIT_S16_LE |\
++			 SNDRV_PCM_FMTBIT_S24_LE |\
++			 SNDRV_PCM_FMTBIT_S32_LE)
 +
-+/* Per-codec SoundWire DMIC output settle time defaults */
-+static const struct {
-+	int part_id;
-+	unsigned int settle_ms;
-+} mt8901_sdw_dmic_settle[] = {
-+	{ 0x712, 100 },		/* RT712VB (headset + DMIC) */
++struct mtk_dai_memif_priv {
++	unsigned int fs_timing;
++	unsigned int domain;
++	unsigned int minlen;
++	unsigned int maxlen;
 +};
 +
-+#define MT8901_SDW_MAX_LINKS 2
-+#define PCM_STREAM_NUM (SNDRV_PCM_STREAM_LAST + 1)
+ struct mt8901_afe_rate {
+ 	unsigned int rate;
+ 	unsigned int reg_value;
+@@ -441,3 +467,310 @@ static unsigned long mt8901_get_prefetch_delay(struct mtk_base_afe *afe,
+ 
+ 	return delay_us;
+ }
 +
-+struct mtk_mc_ctx {
-+	const char *afe_name;
-+	unsigned int sdw_pin_index[MT8901_SDW_MAX_LINKS][PCM_STREAM_NUM];
-+};
-+
-+static const struct snd_soc_dapm_route mt8901_card_routes[] = {
-+	/* TX: AFE O-ports -> SDW PDIs (playback) */
-+	{"PDI0",  NULL, "O148"}, {"PDI0",  NULL, "O149"},
-+	{"PDI2",  NULL, "O150"}, {"PDI2",  NULL, "O151"},
-+	{"PDI3",  NULL, "O152"}, {"PDI3",  NULL, "O153"},
-+	{"PDI4",  NULL, "O154"}, {"PDI4",  NULL, "O155"},
-+	{"PDI5",  NULL, "O156"}, {"PDI5",  NULL, "O157"},
-+	{"PDI6",  NULL, "O158"}, {"PDI6",  NULL, "O159"},
-+	{"PDI16", NULL, "O160"}, {"PDI16", NULL, "O161"},
-+
-+	/* RX: SDW PDIs -> AFE I-ports (capture) */
-+	{"I166", NULL, "PDI1"},  {"I167", NULL, "PDI1"},
-+	{"I168", NULL, "PDI7"},  {"I169", NULL, "PDI7"},
-+	{"I170", NULL, "PDI8"},  {"I171", NULL, "PDI8"},
-+	{"I172", NULL, "PDI9"},  {"I173", NULL, "PDI9"},
-+	{"I174", NULL, "PDI10"}, {"I175", NULL, "PDI10"},
-+	{"I176", NULL, "PDI11"}, {"I177", NULL, "PDI11"},
-+	{"I178", NULL, "PDI12"}, {"I179", NULL, "PDI12"},
-+	{"I180", NULL, "PDI13"}, {"I181", NULL, "PDI13"},
-+	{"I182", NULL, "PDI14"}, {"I183", NULL, "PDI14"},
-+	{"I184", NULL, "PDI15"}, {"I185", NULL, "PDI15"},
-+	{"I186", NULL, "PDI17"}, {"I187", NULL, "PDI17"},
-+};
-+
-+static unsigned int mt8901_sdw_dmic_settle_ms(struct snd_soc_pcm_runtime *rtd)
-+{
-+	struct snd_soc_dai_link *link = rtd->dai_link;
-+	struct asoc_sdw_codec_info *info;
-+	unsigned int settle = 0;
-+	unsigned int ms;
-+	int dai_index = 0;
-+	int i, j;
-+
-+	for (i = 0; i < link->num_codecs; i++) {
-+		info = asoc_sdw_find_codec_info_dai(link->codecs[i].dai_name,
-+						    &dai_index);
-+		if (!info ||
-+		    info->dais[dai_index].dai_type != SOC_SDW_DAI_TYPE_MIC)
-+			continue;
-+		for (j = 0; j < ARRAY_SIZE(mt8901_sdw_dmic_settle); j++) {
-+			if (info->part_id ==
-+			    mt8901_sdw_dmic_settle[j].part_id) {
-+				ms = mt8901_sdw_dmic_settle[j].settle_ms;
-+				settle = max(settle, ms);
-+				break;
-+			}
-+		}
-+	}
-+	return settle;
-+}
-+
-+/*
-+ * SoundWire DMIC output needs time to settle after channels are enabled.
-+ * Apply the delay between DMIC enable and memif trigger.
-+ */
-+static int mt8901_sdw_trigger(struct snd_pcm_substream *substream, int cmd)
++static int mt8901_afe_fe_hw_params(struct snd_pcm_substream *substream,
++				   struct snd_pcm_hw_params *params,
++				   struct snd_soc_dai *dai)
 +{
 +	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	unsigned int settle;
++	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
++	struct mt8901_afe_private *afe_priv = afe->platform_priv;
++	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
++	const struct mt8901_afe_channel_merge *cm = mt8901_afe_found_cm(dai);
++	struct mtk_dai_memif_priv *memif_priv = afe_priv->dai_priv[id];
++	unsigned int channels = params_channels(params);
++	unsigned int rate = params_rate(params);
++	unsigned int domain = memif_priv->domain;
 +	int ret;
 +
-+	ret = asoc_sdw_trigger(substream, cmd);
-+	if (ret)
-+		return ret;
-+
-+	if (cmd == SNDRV_PCM_TRIGGER_START &&
-+	    substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
-+		settle = mt8901_sdw_dmic_settle_ms(rtd);
-+
-+		if (dmic_settle_ms >= 0)
-+			settle = dmic_settle_ms;
-+		if (settle)
-+			msleep(settle);
++	/* only the UL memifs behind a channel merge have a cm */
++	if (cm) {
++		ret = mt8901_afe_config_cm(afe, cm, channels, rate, domain);
++		if (ret)
++			return ret;
 +	}
 +
-+	return 0;
++	mt8901_memif_set_domain(afe, id, domain);
++
++	mt8901_memif_set_minlen(afe, id, memif_priv->minlen);
++
++	mt8901_memif_set_maxlen(afe, id, memif_priv->maxlen);
++
++	return mtk_afe_fe_hw_params(substream, params, dai);
 +}
 +
-+static const struct snd_soc_ops sdw_ops = {
-+	.startup = asoc_sdw_startup,
-+	.prepare = asoc_sdw_prepare,
-+	.trigger = mt8901_sdw_trigger,
-+	.hw_params = asoc_sdw_hw_params,
-+	.hw_free = asoc_sdw_hw_free,
-+	.shutdown = asoc_sdw_shutdown,
-+};
-+
-+static const char * const type_strings[] = {
-+	"SimpleJack", "SmartAmp", "SmartMic"};
-+
-+struct mtk_fe_dai {
-+	/* AFE CPU DAI name, see mt8901-afe-pcm.c */
-+	const char *dai_name;
-+	/* 1 = playback FE, 0 = capture FE */
-+	int playback;
-+};
-+
-+static const struct mtk_fe_dai mt8901_fe_dais[] = {
-+	{ "DL0",     1 },
-+	{ "DL1",     1 },
-+	{ "DL2",     1 },
-+	{ "DL3",     1 },
-+	{ "DL4",     1 },
-+	{ "DL5",     1 },
-+	{ "DL_24CH", 1 },
-+	{ "UL0",     0 },
-+	{ "UL1",     0 },
-+	{ "UL2",     0 },
-+	{ "UL3",     0 },
-+	{ "UL4",     0 },
-+	{ "UL5",     0 },
-+	{ "VUL_CM0", 0 },
-+	{ "VUL_CM1", 0 },
-+	{ "VUL_CM2", 0 },
-+};
-+
-+static int create_FE_dailinks(struct snd_soc_card *card,
-+			      struct snd_soc_dai_link **dai_links)
++static int mt8901_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
++				 struct snd_soc_dai *dai)
 +{
-+	struct asoc_sdw_mc_private *ctx = snd_soc_card_get_drvdata(card);
-+	struct mtk_mc_ctx *mtk_ctx = (struct mtk_mc_ctx *)ctx->private;
-+	struct snd_soc_dai_link_component *platform;
-+	struct device *dev = card->dev;
-+	int i;
-+
-+	platform = devm_kzalloc(dev, sizeof(*platform), GFP_KERNEL);
-+	if (!platform)
-+		return -ENOMEM;
-+	platform->name = mtk_ctx->afe_name;
-+
-+	for (i = 0; i < ARRAY_SIZE(mt8901_fe_dais); i++) {
-+		const struct mtk_fe_dai *fe = &mt8901_fe_dais[i];
-+		struct snd_soc_dai_link_component *cpus;
-+		struct snd_soc_dai_link *link = *dai_links;
-+
-+		cpus = devm_kzalloc(dev, sizeof(*cpus), GFP_KERNEL);
-+		if (!cpus)
-+			return -ENOMEM;
-+
-+		/* CPU = AFE memif DAI; platform = AFE; codec = shared dummy. */
-+		cpus->dai_name = fe->dai_name;
-+
-+		link->name = devm_kasprintf(dev, GFP_KERNEL, "%s_FE",
-+					    fe->dai_name);
-+		if (!link->name)
-+			return -ENOMEM;
-+		link->stream_name =
-+			devm_kasprintf(dev, GFP_KERNEL, "%s %s",
-+				       fe->dai_name,
-+				       fe->playback ? "Playback" : "Capture");
-+		if (!link->stream_name)
-+			return -ENOMEM;
-+
-+		link->cpus          = cpus;
-+		link->num_cpus      = 1;
-+		link->codecs        = &snd_soc_dummy_dlc;
-+		link->num_codecs    = 1;
-+		link->platforms     = platform;
-+		link->num_platforms = 1;
-+
-+		link->dynamic   = 1; /* DPCM front end */
-+		link->nonatomic = 1; /* same as BE */
-+		link->trigger[0] = SND_SOC_DPCM_TRIGGER_POST;
-+		link->trigger[1] = SND_SOC_DPCM_TRIGGER_POST;
-+		if (fe->playback)
-+			link->playback_only = 1;
-+		else
-+			link->capture_only = 1;
-+
-+		(*dai_links)++;
-+	}
-+
-+	return 0;
-+}
-+
-+static int create_sdw_dailink(struct snd_soc_card *card,
-+			      struct asoc_sdw_dailink *soc_dai,
-+			      struct snd_soc_dai_link **dai_links,
-+			      int *be_id,
-+			      struct snd_soc_codec_conf **codec_conf)
-+{
-+	struct device *dev = card->dev;
-+	struct asoc_sdw_mc_private *ctx = snd_soc_card_get_drvdata(card);
-+	struct mtk_mc_ctx *mtk_ctx = (struct mtk_mc_ctx *)ctx->private;
-+	struct asoc_sdw_endpoint *soc_end;
-+	int stream;
++	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
++	const struct mt8901_afe_channel_merge *cm = mt8901_afe_found_cm(dai);
++	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
++	struct snd_pcm_runtime * const runtime = substream->runtime;
++	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
++	struct mtk_base_afe_memif *memif = &afe->memif[id];
++	struct mtk_base_afe_irq *irqs = &afe->irqs[memif->irq_usage];
++	const struct mtk_base_irq_data *irq_data = irqs->irq_data;
++	unsigned int counter = runtime->period_size;
++	struct mt8901_afe_private *afe_priv = afe->platform_priv;
++	struct mtk_dai_memif_priv *memif_priv = afe_priv->dai_priv[id];
++	int fs;
 +	int ret;
 +
-+	list_for_each_entry(soc_end, &soc_dai->endpoints, list) {
-+		if (soc_end->name_prefix) {
-+			(*codec_conf)->dlc.name = soc_end->codec_name;
-+			(*codec_conf)->name_prefix = soc_end->name_prefix;
-+			(*codec_conf)++;
-+		}
-+
-+		if (soc_end->include_sidecar &&
-+		    soc_end->codec_info &&
-+		    soc_end->codec_info->add_sidecar) {
-+			ret = soc_end->codec_info->add_sidecar(card, dai_links,
-+							       codec_conf);
-+			if (ret)
-+				return ret;
-+		}
-+	}
-+
-+	for_each_pcm_streams(stream) {
-+		static const char * const sdw_stream_name[] = {
-+			"SDW%d-PLAYBACK",
-+			"SDW%d-CAPTURE",
-+			"SDW%d-PLAYBACK-%s",
-+			"SDW%d-CAPTURE-%s",
-+		};
-+		struct snd_soc_dai_link_ch_map *codec_maps;
-+		struct snd_soc_dai_link_component *codecs;
-+		struct snd_soc_dai_link_component *cpus;
-+		int num_cpus = hweight32(soc_dai->link_mask[stream]);
-+		int num_codecs = soc_dai->num_devs[stream];
-+		int playback, capture;
-+		int cur_link = 0;
-+		int i = 0, j = 0;
-+		int dai_type;
-+		char *name;
-+		const int str_name_with_type_offset = 2;
-+		int str_offset = stream;
-+
-+		if (!soc_dai->num_devs[stream])
-+			continue;
-+
-+		soc_end = list_first_entry(&soc_dai->endpoints,
-+					   struct asoc_sdw_endpoint, list);
-+
-+		*be_id = soc_end->dai_info->dailink[stream];
-+		if (*be_id < 0) {
-+			dev_err(dev, "Invalid dailink id %d\n", *be_id);
++	switch (cmd) {
++	case SNDRV_PCM_TRIGGER_START:
++	case SNDRV_PCM_TRIGGER_RESUME:
++		/* set irq fs */
++		fs = afe->irq_fs(substream, runtime->rate);
++		if (fs < 0)
 +			return -EINVAL;
-+		}
 +
-+		/* create stream name according to first link id */
-+		if (ctx->append_dai_type) {
-+			str_offset += str_name_with_type_offset;
-+			dai_type = soc_end->dai_info->dai_type;
-+			if (dai_type >= ARRAY_SIZE(type_strings)) {
-+				dev_err(dev, "Invalid dai_type %d\n", dai_type);
-+				return -EINVAL;
-+			}
-+			name = devm_kasprintf(dev, GFP_KERNEL,
-+					      sdw_stream_name[str_offset],
-+					      ffs(soc_end->link_mask) - 1,
-+					      type_strings[dai_type]);
-+		} else {
-+			name = devm_kasprintf(dev, GFP_KERNEL,
-+					      sdw_stream_name[str_offset],
-+					      ffs(soc_end->link_mask) - 1);
-+		}
-+		if (!name)
-+			return -ENOMEM;
-+
-+		cpus = devm_kcalloc(dev, num_cpus, sizeof(*cpus), GFP_KERNEL);
-+		if (!cpus)
-+			return -ENOMEM;
-+
-+		codecs = devm_kcalloc(dev, num_codecs, sizeof(*codecs),
-+				      GFP_KERNEL);
-+		if (!codecs)
-+			return -ENOMEM;
-+
-+		codec_maps = devm_kcalloc(dev, num_codecs, sizeof(*codec_maps),
-+					  GFP_KERNEL);
-+		if (!codec_maps)
-+			return -ENOMEM;
-+
-+		list_for_each_entry(soc_end, &soc_dai->endpoints, list) {
-+			if (!soc_end->dai_info->direction[stream])
-+				continue;
-+
-+			if (cur_link != soc_end->link_mask) {
-+				int link = ffs(soc_end->link_mask) - 1;
-+				int pin;
-+
-+				if (link < 0 || link >= MT8901_SDW_MAX_LINKS) {
-+					dev_err(dev, "Invalid link index %d",
-+						link);
-+					return -EINVAL;
-+				}
-+
-+				pin = mtk_ctx->sdw_pin_index[link][stream]++;
-+
-+				cur_link = soc_end->link_mask;
-+				if (stream == SNDRV_PCM_STREAM_PLAYBACK) {
-+					cpus[i].dai_name =
-+						devm_kasprintf(dev, GFP_KERNEL,
-+							       "SDW%d_Playback%d",
-+							       link, pin);
-+				} else {
-+					cpus[i].dai_name =
-+						devm_kasprintf(dev, GFP_KERNEL,
-+							       "SDW%d_Capture%d",
-+							       link, pin);
-+				}
-+				if (!cpus[i].dai_name)
-+					return -ENOMEM;
-+				i++;
-+			}
-+
-+			codec_maps[j].cpu = i - 1;
-+			codec_maps[j].codec = j;
-+
-+			codecs[j].name = soc_end->codec_name;
-+			codecs[j].dai_name = soc_end->dai_info->dai_name;
-+			j++;
-+		}
-+
-+		WARN_ON(i != num_cpus || j != num_codecs);
-+
-+		playback = (stream == SNDRV_PCM_STREAM_PLAYBACK);
-+		capture = (stream == SNDRV_PCM_STREAM_CAPTURE);
-+
-+		asoc_sdw_init_dai_link(dev, *dai_links, be_id, name,
-+				       playback, capture,
-+				       cpus, num_cpus, &snd_soc_dummy_dlc,
-+				       1, codecs, num_codecs,
-+				       1, asoc_sdw_rtd_init, &sdw_ops);
-+
-+		(*dai_links)->nonatomic = true;
-+		(*dai_links)->ch_maps = codec_maps;
-+
-+		list_for_each_entry(soc_end, &soc_dai->endpoints, list) {
-+			if (soc_end->dai_info->init)
-+				soc_end->dai_info->init(card, *dai_links,
-+							soc_end->codec_info,
-+							playback);
-+		}
-+
-+		(*dai_links)++;
-+	}
-+
-+	return 0;
-+}
-+
-+static int create_sdw_dailinks(struct snd_soc_card *card,
-+			       struct snd_soc_dai_link **dai_links, int *be_id,
-+			       struct asoc_sdw_dailink *soc_dais,
-+			       struct snd_soc_codec_conf **codec_conf)
-+{
-+	struct asoc_sdw_mc_private *ctx = snd_soc_card_get_drvdata(card);
-+	struct mtk_mc_ctx *mtk_ctx = (struct mtk_mc_ctx *)ctx->private;
-+	int ret, i, stream;
-+
-+	for (i = 0; i < MT8901_SDW_MAX_LINKS; i++)
-+		for_each_pcm_streams(stream)
-+			mtk_ctx->sdw_pin_index[i][stream] = 0;
-+
-+	/* generate DAI links by each sdw link */
-+	while (soc_dais->initialised) {
-+		int current_be_id = 0;
-+
-+		ret = create_sdw_dailink(card, soc_dais, dai_links,
-+					 &current_be_id, codec_conf);
-+		if (ret)
++		ret = mtk_memif_set_enable(afe, id);
++		if (ret) {
++			dev_err(afe->dev,
++				"%s(), error, id %d, memif enable, ret %d\n",
++				__func__, id, ret);
 +			return ret;
++		}
 +
-+		/* Update the be_id to match the highest ID used for SDW link */
-+		if (*be_id < current_be_id)
-+			*be_id = current_be_id;
++		mt8901_afe_enable_cm(afe, cm, true);
 +
-+		soc_dais++;
-+	}
++		mt8901_afe_irq_configure(afe, id, fs, memif_priv->domain,
++					 counter);
 +
-+	return 0;
-+}
++		/* delay for uplink */
++		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
++			unsigned long prefetch_delay =
++				mt8901_get_prefetch_delay(afe, id,
++							  memif_priv->minlen,
++							  runtime->rate,
++							  runtime->channels,
++							  runtime->sample_bits);
 +
-+static int soc_card_dai_links_create(struct snd_soc_card *card)
-+{
-+	struct device *dev = card->dev;
-+	int sdw_be_num = 0;
-+	struct asoc_sdw_mc_private *ctx = snd_soc_card_get_drvdata(card);
-+	struct asoc_sdw_endpoint *soc_ends __free(kfree) = NULL;
-+	struct asoc_sdw_dailink *soc_dais __free(kfree) = NULL;
-+	struct snd_soc_aux_dev *soc_aux;
-+	struct snd_soc_codec_conf *codec_conf;
-+	struct snd_soc_dai_link *dai_links;
-+	int num_devs = 0;
-+	int num_ends = 0;
-+	int num_confs;
-+	int num_aux = 0;
-+	int num_links;
-+	int be_id = 0;
-+	int ret;
++			udelay(prefetch_delay);
++		}
 +
-+	ret = asoc_sdw_count_sdw_endpoints(card, &num_devs, &num_ends,
-+					   &num_aux);
-+	if (ret < 0) {
-+		dev_err(dev, "failed to count sdw devices/endpoints: %d\n",
-+			ret);
-+		return ret;
-+	}
++		/* enable interrupt */
++		mt8901_afe_irq_enable(afe, irq_data);
++		return 0;
++	case SNDRV_PCM_TRIGGER_STOP:
++	case SNDRV_PCM_TRIGGER_SUSPEND:
++		mt8901_afe_enable_cm(afe, cm, false);
 +
-+	/*
-+	 * One codec_conf entry is consumed per surviving endpoint (each
-+	 * endpoint of a multi-endpoint codec carries the name prefix), so the
-+	 * budget must start from the endpoint count, not the device count.
-+	 * asoc_sdw_parse_sdw_endpoints() decrements it for each endpoint it
-+	 * skips. Same accounting as upstream sof_sdw.
-+	 */
-+	num_confs = num_ends;
-+
-+	/* One per DAI link, worst case is a DAI link for every endpoint */
-+	soc_dais = kcalloc(num_ends, sizeof(*soc_dais), GFP_KERNEL);
-+	if (!soc_dais)
-+		return -ENOMEM;
-+
-+	/* One per endpoint, ie. each DAI on each codec/amp */
-+	soc_ends = kcalloc(num_ends, sizeof(*soc_ends), GFP_KERNEL);
-+	if (!soc_ends)
-+		return -ENOMEM;
-+
-+	soc_aux = devm_kcalloc(dev, num_aux, sizeof(*soc_aux), GFP_KERNEL);
-+	if (!soc_aux)
-+		return -ENOMEM;
-+
-+	ret = asoc_sdw_parse_sdw_endpoints(dev, ctx, soc_aux, soc_dais,
-+					   soc_ends, &num_confs);
-+	if (ret < 0) {
-+		dev_err(dev, "failed to parse sdw devices/endpoints: %d\n",
-+			ret);
-+		return ret;
-+	}
-+
-+	sdw_be_num = ret;
-+	dev_dbg(dev, "sdw be %d", sdw_be_num);
-+
-+	codec_conf = devm_kcalloc(dev, num_confs, sizeof(*codec_conf),
-+				  GFP_KERNEL);
-+	if (!codec_conf)
-+		return -ENOMEM;
-+
-+	/* allocate FE + BE dailinks */
-+	num_links = ARRAY_SIZE(mt8901_fe_dais) + sdw_be_num;
-+	dai_links = devm_kcalloc(dev, num_links, sizeof(*dai_links),
-+				 GFP_KERNEL);
-+	if (!dai_links)
-+		return -ENOMEM;
-+
-+	card->codec_conf = codec_conf;
-+	card->num_configs = num_confs;
-+	card->dai_link = dai_links;
-+	card->num_links = num_links;
-+
-+	/* FE (AFE front ends) first, then BE (SoundWire). */
-+	ret = create_FE_dailinks(card, &dai_links);
-+	if (ret)
-+		return ret;
-+
-+	/* SDW */
-+	if (sdw_be_num) {
-+		ret = create_sdw_dailinks(card, &dai_links, &be_id,
-+					  soc_dais, &codec_conf);
++		ret = mtk_memif_set_disable(afe, id);
 +		if (ret)
-+			return ret;
++			dev_err(afe->dev,
++				"%s(), error, id %d, memif enable, ret %d\n",
++				__func__, id, ret);
++
++		/* disable interrupt */
++		mt8901_afe_irq_disable(afe, irq_data);
++		return ret;
++	default:
++		return -EINVAL;
 +	}
-+
-+	WARN_ON(codec_conf != card->codec_conf + card->num_configs);
-+	WARN_ON(dai_links != card->dai_link + card->num_links);
-+
-+	return ret;
 +}
 +
-+static int mt8901_card_probe(struct platform_device *pdev)
-+{
-+	struct snd_soc_acpi_mach *mach = dev_get_platdata(&pdev->dev);
-+	struct snd_soc_card *card;
-+	struct mtk_mc_ctx *mtk_ctx;
-+	struct asoc_sdw_mc_private *ctx;
-+	int amp_num = 0;
-+	int i, ret;
-+
-+	mtk_ctx = devm_kzalloc(&pdev->dev, sizeof(*mtk_ctx), GFP_KERNEL);
-+	if (!mtk_ctx)
-+		return -ENOMEM;
-+
-+	ctx = devm_kzalloc(&pdev->dev, sizeof(*ctx), GFP_KERNEL);
-+	if (!ctx)
-+		return -ENOMEM;
-+	if (!mach || !mach->mach_params.platform)
-+		return dev_err_probe(&pdev->dev, -EINVAL,
-+				     "missing AFE platform name\n");
-+	mtk_ctx->afe_name = mach->mach_params.platform;
-+
-+	ctx->codec_info_list_count = asoc_sdw_get_codec_info_list_count();
-+	ctx->private = mtk_ctx;
-+	card = &ctx->card;
-+	card->dev = &pdev->dev;
-+	card->name = "mt8901-sdw";
-+	card->owner = THIS_MODULE;
-+	card->late_probe = asoc_sdw_card_late_probe;
-+	card->dapm_routes     = mt8901_card_routes;
-+	card->num_dapm_routes = ARRAY_SIZE(mt8901_card_routes);
-+
-+	snd_soc_card_set_drvdata(card, ctx);
-+
-+	/* reset amp_num to ensure amp_num++ starts from 0 in each probe */
-+	for (i = 0; i < ctx->codec_info_list_count; i++)
-+		codec_info_list[i].amp_num = 0;
-+
-+	ret = soc_card_dai_links_create(card);
-+	if (ret < 0) {
-+		dev_err_probe(card->dev, ret,
-+			      "soc_card_dai_links_create failed %d\n", ret);
-+		goto err_ret;
-+	}
-+
-+	/*
-+	 * the default amp_num is zero for each codec and
-+	 * amp_num will only be increased for active amp
-+	 * codecs on used platform
-+	 */
-+	for (i = 0; i < ctx->codec_info_list_count; i++)
-+		amp_num += codec_info_list[i].amp_num;
-+
-+	card->components = devm_kasprintf(card->dev, GFP_KERNEL,
-+					  "cfg-amp:%d", amp_num);
-+	if (!card->components) {
-+		ret = -ENOMEM;
-+		goto err_ret;
-+	}
-+
-+	/* Register the card */
-+	ret = devm_snd_soc_register_card(card->dev, card);
-+	if (ret) {
-+		dev_err_probe(card->dev, ret,
-+			      "snd_soc_register_card failed %d\n", ret);
-+		goto err_ret;
-+	}
-+
-+	platform_set_drvdata(pdev, card);
-+
-+	return 0;
-+
-+err_ret:
-+	asoc_sdw_mc_dailink_exit_loop(card);
-+	return ret;
-+}
-+
-+static void mt8901_card_remove(struct platform_device *pdev)
-+{
-+	struct snd_soc_card *card = platform_get_drvdata(pdev);
-+
-+	asoc_sdw_mc_dailink_exit_loop(card);
-+}
-+
-+static const struct platform_device_id mc_id_table[] = {
-+	{ "mtk_sdw_mc", },
-+	{}
++static const struct snd_soc_dai_ops mt8901_afe_fe_dai_ops = {
++	.startup	= mtk_afe_fe_startup,
++	.shutdown	= mtk_afe_fe_shutdown,
++	.hw_params	= mt8901_afe_fe_hw_params,
++	.hw_free	= mtk_afe_fe_hw_free,
++	.prepare	= mtk_afe_fe_prepare,
++	.trigger	= mt8901_afe_fe_trigger,
 +};
-+MODULE_DEVICE_TABLE(platform, mc_id_table);
 +
-+static struct platform_driver soc_sdw_driver = {
-+	.driver = {
-+		.name = "mtk_sdw_mc",
-+		.pm = &snd_soc_pm_ops,
++static struct snd_soc_dai_driver mt8901_memif_dai_driver[] = {
++	/* FE DAIs: memory interfaces to CPU */
++	{
++		.name = "DL0",
++		.id = MT8901_AFE_MEMIF_DL0,
++		.playback = {
++			.stream_name = "DL0",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
 +	},
-+	.probe = mt8901_card_probe,
-+	.remove = mt8901_card_remove,
-+	.id_table = mc_id_table,
++	{
++		.name = "DL1",
++		.id = MT8901_AFE_MEMIF_DL1,
++		.playback = {
++			.stream_name = "DL1",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "DL2",
++		.id = MT8901_AFE_MEMIF_DL2,
++		.playback = {
++			.stream_name = "DL2",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "DL3",
++		.id = MT8901_AFE_MEMIF_DL3,
++		.playback = {
++			.stream_name = "DL3",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "DL4",
++		.id = MT8901_AFE_MEMIF_DL4,
++		.playback = {
++			.stream_name = "DL4",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "DL5",
++		.id = MT8901_AFE_MEMIF_DL5,
++		.playback = {
++			.stream_name = "DL5",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "DL_24CH",
++		.id = MT8901_AFE_MEMIF_DL_24CH_0,
++		.playback = {
++			.stream_name = "DL_24CH",
++			.channels_min = 1,
++			.channels_max = MT8901_CM0_MAX_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "UL0",
++		.id = MT8901_AFE_MEMIF_UL0,
++		.capture = {
++			.stream_name = "UL0",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "UL1",
++		.id = MT8901_AFE_MEMIF_UL1,
++		.capture = {
++			.stream_name = "UL1",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "UL2",
++		.id = MT8901_AFE_MEMIF_UL2,
++		.capture = {
++			.stream_name = "UL2",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "UL3",
++		.id = MT8901_AFE_MEMIF_UL3,
++		.capture = {
++			.stream_name = "UL3",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "UL4",
++		.id = MT8901_AFE_MEMIF_UL4,
++		.capture = {
++			.stream_name = "UL4",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "UL5",
++		.id = MT8901_AFE_MEMIF_UL5,
++		.capture = {
++			.stream_name = "UL5",
++			.channels_min = 1,
++			.channels_max = STEREO_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "VUL_CM0",
++		.id = MT8901_AFE_MEMIF_VUL_CM0,
++		.capture = {
++			.stream_name = "VUL_CM0",
++			.channels_min = 1,
++			.channels_max = MT8901_CM0_MAX_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "VUL_CM1",
++		.id = MT8901_AFE_MEMIF_VUL_CM1,
++		.capture = {
++			.stream_name = "VUL_CM1",
++			.channels_min = 1,
++			.channels_max = MT8901_CM1_MAX_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
++	{
++		.name = "VUL_CM2",
++		.id = MT8901_AFE_MEMIF_VUL_CM2,
++		.capture = {
++			.stream_name = "VUL_CM2",
++			.channels_min = 1,
++			.channels_max = MT8901_CM2_MAX_CH,
++			.rates = MTK_PCM_RATES,
++			.formats = MTK_PCM_FORMATS,
++		},
++		.ops = &mt8901_afe_fe_dai_ops,
++	},
 +};
-+
-+module_platform_driver(soc_sdw_driver);
-+
-+MODULE_DESCRIPTION("MediaTek SoundWire legacy MT8901 machine driver");
-+MODULE_AUTHOR("Trevor Wu <trevor.wu@mediatek.com>");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("SND_SOC_SDW_UTILS");
 -- 
 2.45.2
 
