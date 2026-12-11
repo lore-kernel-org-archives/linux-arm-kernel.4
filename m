@@ -2,116 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A6C606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:44:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC08606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BLlDToP7;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ISU2rN91
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZQn9T2fs;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aWvL2pXQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=; b=BLlDToP7FTH5g0
-	BY6ECsJNQCQAeuEdaf0maz1vZM9y63xpG7Me06ZJAuZ9h9XT/IZUkJpeqjsxyPSJtxOnwfrgiD7Z9
-	O0fJSbVsxOdp6I0ZmIyitXpIdCGbdwq6MP1gWVbIy0IObXsR+wv609w/kRP0Ad+OOv6KvL3rZwaUc
-	3VbfLH620u8iAYlCCumaj3uePMRbzVGgWSZqf/8F1RUF3LGBVAdRBH55IRQbtE91TYlAGmw0D1ju6
-	WnCAXPF0lzqRPDSOLlS8SZjE2duCQbbMu4Go/Q3w0y1doQgrD1cSbf2N/W2UPJso3hRmDSGquvpfl
-	eKS48eVWaW5aIL56hkug==;
+	List-Owner; bh=PlVCKYvep5oPbUvEYLRpmm8WDWoFCzPOSMjsb/Uxt48=; b=ZQn9T2fsUbTVMW
+	HV3L53nRpxjxMxJBWsVUL1JIWmwG4JbzrF4NHt0X4sPLhehaId93gf8VnOIG7CaJIcVVQAZeMcEPM
+	5xYeSZ3bQU7HCOwj7/SqtqYdFBf3AuSatwhpUyDKmCDfiw9wGnjIsWf2pDyz/1nSYkKvca+mF4h/B
+	XJhUVXzMq13f8SrgyzEI75GvD7I5YxVBYkstjxGvfok6U9SIZNOM4fqz+fDofUI4rIfoQZG25Ou80
+	ijTnSGR+Jk5k8jXoEcwIxOEwuFTlP92G3JB9YBuy+iOapC58xpsiYSlbNeECXWqz03SVt29J/ecmj
+	wf+3rv5mtliI22TpzpAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1qv-000000010fU-3htV;
-	Fri, 11 Dec 2026 14:44:05 +0000
-Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
+	id 1xc1rD-000000010kU-1Moo;
+	Fri, 11 Dec 2026 14:44:23 +0000
+Received: from out-235.mta1.migadu.com ([2001:41d0:203:375::eb] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1qt-000000010ew-2Pka
+	id 1xc1r2-000000010fm-1PNs
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 14:44:05 +0000
-Received: by mail-yw1-x1136.google.com with SMTP id 00721157ae682-8b51389f58cso9854787b3.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 06:44:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797000242; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cRrjBdvloxyp5/qUttANEoI+U0Dg3A1KP3pZfa98Ta8FXTI8IpifpXhzb5awiyX2YK
-         3lv4prMYY8E0SISkh7IslqZW/ibvxAjCRsXs381JrKvMTT+vM/hFLzuvtkwV1pSGgJAZ
-         t4wB3Y+qsGb1H+h8yhSwH4TUjxO0UCd1Z2nlGaXyYIPYFwPePmwvFcmCwrFjZiv+zDUP
-         hHjQo8jyY1nDCuuIsc/9qVqLQe7U1ZvXTAqjCb2lO8sDOLzfMfB5QbZoc9MrIT0kfwqJ
-         xNVAKh5rQFZQk1soK836j17jT2Lh3SXjw2Dw6U4cI0YxhL+T4z7fsaht3c5P3tKrrmKQ
-         sfCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
-        fh=IuCWLcb+v8/kjP5mzWLJ0lXaC+EE8/X6SmXvBOVR4tc=;
-        b=ixrMDDg9HmdPzaXOXl1fB8tYsGNM2/fCkWZH+Op+zM7k/uDfU9Dnd13gePmHnAEr3G
-         7O5nSryIobYYDyhYRFcF4YxLHuigMlhTklXvNkEL1yfHY4jZe/bpQGo4baOOSfe0+gaj
-         LLbdgIKO2h9oo+9rOj+l+8m6VvrPcMO+0ceaF73YgakTxmU/G1a8cqqf5gt8Xy5NlGHz
-         t0ZOSUU0b//Nqr+L0j0cDX5y1pMtFjC0Xijfsll2lE5RmxyZ+6QzbSekufCAl0tGMKP8
-         GaXHpD+xKM/odpn0UwBq1ZLeLTUKNOOspRP9gmySBdCBr3YSh1B/DYtMrMm49dBi3sc+
-         zPlg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1797000242; x=1797605042; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
-        b=ISU2rN91U1mbLwF8umEQcih1u7Nvt39v5NKPc19C0iLSPSGMX5WiwCWi3ujRKFYf9C
-         w3W4Sued4h52mMFzK1tHqt0xhQAuMETVJd8OOICzTnOkn7OxKp+te3abfIy1S5pkvatg
-         RcvEvmqI0uDsdUJZEUWNgPTD9lUh8nNtE6f2w=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000242; x=1797605042;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1Ke+c40SmxdfNwniUotHRP8hZ9AkzT+3Ac+zJpEmY3Y=;
-        b=AAetNDZco6QqjMRhmvrBTibgZBf6fNsJziPtQtXtXREZrX33MDShX8HJ9/Ar+Sbeza
-         CQCJQh9B/M7xdigB19e5BDj0xgGn7vQLP8YlbkD54hOja8m9eKgjbFOI3GC8aPdduNog
-         GgarSUnsWPZuKZ6VBlaXuuCWB0EbAuHqT3VWY+XNKf6/6XgoUTVRmbSpHJx/LluxLgSn
-         Rkl+6ihrQDtBGTDbi/qKJj7PEqUWddKlYeBokYMezKkkLjhUcdgGExgNY6Zu8FOrGCm9
-         Aopb5QLwzUu+HrngY/l2F4X84nDoRtSOBZbbQSj+uDqTNdT9PVPkfzcIXD/gowHY53Ix
-         qNSA==
-X-Forwarded-Encrypted: i=1; AL+hErEsgceRv6OzgFQaIpItWIG5A0k7TiqIjp5fu67gpLoqYxkOspET5y5WNZfkaPJYiNfPvAPWeYKBKgK7pQwAk7qb@lists.infradead.org
-X-Gm-Message-State: AB4q+uFPCjuVYbq9THc0jXQohaDJof4/7lO0VLxyNte9pdAO1MS0IhBi
-	SsLDTqA0qDnYksIobSwxWq3qCY5ttSwmuiGDXCLJp8nFss8CFdfT+bmOUiUZzDn/gXPv72rL52P
-	OczCjY2x4ASXBOQPc6mdVL85oLyBOwVFstZ2ps5dg5g==
-X-Gm-Gg: AZFdTZdvoByjmvl3JxQcfgEc3RjXyTqolZ6kwEsboBgn1SDte+OJbjzvpNvikdCwWcI
-	mf5mq8urw5etyVl4SfseulEAvypkZyafp5CGg6iQWyhEgcE2AVl53zOBaZJUL+1pLqGa4cOV2hf
-	4h6783gnE+weJbMBCbsLvP0MeMnLZ0urAjbWMYlCLOFoQsutwCibGg/69ly4EIyhj4/On3Z+QM9
-	YIztBWVaYnF/pQ0uxgXK3wCU41UAollJmMEtLlr7git1PNWObppBGR4HpiqOnXKfJVpky7RJ3Q6
-	OXZBCw4MbdX5wuqP3SMfp2FoKavPlmlWDIUk9ZI8VhEgIsQuHCAMULsZtsF4rcELrHltMN/jebz
-	EEvG0DxUILU0G+1Ng6jw9LYmCEYzoOmK5EI7z2dNgrvlkDQtlUm2IUsUHvTbnY70Y/stDeKshqM
-	nBaKQ8AmXBisGl
-X-Received: by 2002:a05:690c:4cae:b0:8b4:d2c9:6e31 with SMTP id
- 00721157ae682-8b75eb76669mr12523287b3.109.1797000242350; Fri, 11 Dec 2026
- 06:44:02 -0800 (PST)
+	Fri, 11 Dec 2026 14:44:15 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=PlVCKYvep5oPbUvEYLRpmm8WDWoFCzPOSMjsb/Uxt48=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797000247; v=1; x=1797605047;
+ b=aWvL2pXQFt+5wk4sD0lCEYjc0EOv1LYNVpoipFBGOnLK9uhY7iDEP1A78mEQpryuw/Qefe6+
+ 5rRPzplhUZWj4/7NmQ136r85j7SJFTHb2ir0R6kjZrqT3q0x+pubArncWX2/91XyNf+cqklFd9v
+ xzEsoUvIo7AR+nn4PzEUktN0=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id aca2ade766ed9788;
+	Fri, 11 Dec 2026 14:44:07 +0000
+X-Mizu-Trace-ID: aca2ade766ed9788
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ddd2cd92-4952-4ae6-a095-3599e734ab6a@linux.dev>
+Date: Fri, 11 Dec 2026 15:41:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
- <20261202103901.577431-5-dario.binacchi@amarulasolutions.com> <axlyHTzqvNwrLoRA@houat>
-In-Reply-To: <axlyHTzqvNwrLoRA@houat>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Fri, 11 Dec 2026 15:43:49 +0100
-X-Gm-Features: Aa3M54oSvkWA0qlDwpCtrX4xZTki97himKy7AMpWjSjAdFJ_KHx8NKmS-vY_TYU
-Message-ID: <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
-To: Maxime Ripard <mripard@kernel.org>
-Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
-	michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
-	Leonhard Hesse <leonhard.hesse@bshg.com>, =?UTF-8?Q?M=C3=A0xim_Pedraza_Padilla?= <maximpedraza@gmail.com>, 
-	David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Marek Vasut <marex@denx.de>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
+ driver
+To: Trevor Wu <trevor.wu@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ Weiyi Hsieh <weiyi.hsieh@mediatek.com>, David Cemin <dcemin@nvidia.com>
+References: <20261211092750.47819-1-trevor.wu@mediatek.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <20261211092750.47819-1-trevor.wu@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_064403_619610_CA022C21 
-X-CRM114-Status: GOOD (  13.97  )
+X-CRM114-CacheID: sfid-20261211_064412_672775_1A60850B 
+X-CRM114-Status: GOOD (  22.33  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,55 +75,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime,
+Well, it's not every day that we have such a big/new patchset to review.
 
-On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Maxime Ripard <mripard@kernel.org> w=
-rote:
->
-> Hi,
->
-> On Wed, Dec 02, 2026 at 11:38:52AM +0100, Dario Binacchi wrote:
-> > +     /* The clock rate is rounded and may not match the one of the mod=
-e */
-> > +     if (!drm_atomic_helper_sro_find_refresh_from_clk(mxsfb->drm, mxsf=
-b->clk,
-> > +                                                      mode->htotal,
-> > +                                                      mode->vtotal,
-> > +                                                      &pixel_clock))
-> > +             return -EINVAL;
-> > +
-> > +     mode->clock =3D DIV_ROUND_CLOSEST(pixel_clock, 1000);
-> > +
->
-> Why do you need to round things down here? the helper above should make
-> that unnecessary?
+Thanks for sharing this.
 
-You are right, a plain division is enough. Dropped in v3.
+> The manager is based on the Cadence SoundWire IP, and its master control
+> port registers largely follow the Cadence layout. This driver still does
+> not use cadence_master.c, because the control flow verified on this SoC
+> differs from what that code provides to its existing users. The flow in
+> cadence_master.c might work on this SoC as well, but checking every aspect
+> of it here would take significant effort. Supporting the verified flow in
+> cadence_master.c would need many new options in shared code that I cannot
+> test with its other users. Keeping the IP control in a separate file avoids
+> disrupting them, and also makes it easier to follow any future
+> customization of the IP by MediaTek.
+I must admit I find a number of directions controversial, specifically
+this suggestion to fork and re-implement the Cadence IP support.
 
-Thanks and regards,
-Dario
+It's possible that it's the right decision in the end, but you'll have
+to explain why with technical details. It wouldn't hurt e.g. to describe
+what parts of the IP are used differently. IIRC the Cadence IP has been
+around since 2015 and it's rather small. I find it surprising that you'd
+find ways to use it in completely incompatible ways requiring
+duplication of everything.
 
->
-> Maxime
+One difference that I see in patch 2 is the use of polling for commands
+v. an interrupt. That's a valid use of the IP, but I don't see this as a
+good-enough reason to introduce a different module that uses the same
+register layout, the same MIPI DisCo properties, the same concept of
+ports and PDIs.
 
+At the same time, the calculation of block offsets and bandwidth
+allocation isn't dependent on the Cadence IP, that should be indeed part
+of a Mediatek-only module - just like Intel did.
 
+An additional comment beyond the code partitioning/reuse open is "how is
+this IP connected to the rest of the system"?
 
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+- Patch 11 introduces a stand-alone _HID ACPI device, that's something
+we haven't seen so far. I see this as raising interesting suspend-resume
+problems if there's no parent-child relationship with the rest of the
+audio subsystem. I didn't see any mention of suspend-resume btw, which
+is probably 90% of the job for a controller driver...
+
+- In addition, it wouldn't hurt to describe how data will flow from the
+audio subsystem to the PDIs and data ports. The Cadence IP was
+deliberately designed to allow for all sorts of connections, be they
+DMAs, FIFOs, you name it. I see a description of data ports as PGAs, a
+demux to reach PDIs, but nothing about the host-facing connections.
+Somehow there's got to be a DAPM graph continuity with some elements of
+this IP tied to FEs, BEs and DAIs, no?
+
+And before you say "this is all addressed in the other patchset", I did
+look at those additional 15 patches and found *another* ACPI NVDA9022
+_HID, and yet another platform device for the machine driver. So 3
+platform devices and still no power management?
+
+Can I please ask that you show with ascii-art or simple text how the
+various parts are connected? Also a tentative plan on if/when power
+management would be introduced would help review. Thanks!
+
 
