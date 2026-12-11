@@ -2,80 +2,176 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3654606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 09:41:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F24F60A262F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 09:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3fZTQjnV;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KO5Dyv+K
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4YZj49/Z;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=yDTsvOGe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JZBXHo+dauGFgreeX1KalFhh8YW01YtWoeOd59UMXlY=; b=3fZTQjnV/EbmiW
-	OquZTNMkNCKr7smNnTGLwIAmmjWW2iRU4LQax6RyDs/Xjdjoe2nkmrzwKLXG+43iPJkFRq0BHa+4Z
-	Me+vyRL+sgeBRMxd0sxl2Gs2e0vRiQMsIw78RBHwGlQ+O0VlF4OGMjL7rUXPHhh8ha1xPcFReXNdF
-	zUpaMvbVo/NufkVJQSy+nIPeaFWanPf4Wbo/3G0xWCC2vcdcmFfqayZVOt8xW8FsCAF6Ws6rSnN57
-	liqdsorIUx0cri0+++4rZ6x/QVBKzXOsv5HYsvWMYFcuyaFxlfv/Se2LzNhwx8zCj5YlvNnhwgyUZ
-	wRa2a14ErTkHqQBygsKg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
+	In-Reply-To:References:Message-Id:Content-Transfer-Encoding:Content-Type:
+	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=lp79PyTlN6ly3yiJb8actsEt/E3LciHwrY5HAotTb5A=; b=4YZj49/Z09K5S3mvxdCztaI0uM
+	INDl4+Khz1cVilagVipShQe4oV5+Ec3DvbhQaOnqz0hqTbDGkzjN70XAYe3GnEJ3od8zm7UThQYhV
+	fkSCMJpWQNPWAhm9BiLeHo1peagKJuY0vaashKFLlxbyNnffoUlfEq/TyAFPDXt/LmG6lP4dQDF+k
+	Stb/tro3FGWMm7sRmDKmYy/xZTgsdv8Nyb4q+o95V4nJgns7Gd7VdSGBiPHnm2LymYpTPO7Su3MUr
+	o9swnwabXciwnTcc9jTU1o+xjyZ5uyl59fgufrYAXQljvTKQz3asl1kBjU0yrZQEZkbFI+PyBOzW0
+	B5hkkdPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbx7n-00000000GC4-2xAC;
-	Fri, 11 Dec 2026 09:41:11 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xbx8J-00000000GTP-0W8N;
+	Fri, 11 Dec 2026 09:41:43 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbx7l-00000000GBH-2YK7
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 09:41:11 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 157971A1A4F;
-	Fri, 11 Dec 2026 09:41:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DC08460223;
-	Fri, 11 Dec 2026 09:41:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D8B4811ED003E;
-	Fri, 11 Dec 2026 10:40:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796982065; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=JZBXHo+dauGFgreeX1KalFhh8YW01YtWoeOd59UMXlY=;
-	b=KO5Dyv+KFDfOVfXCv2LZIujNhY8gbEvyXlzdcFqa2KI9lDHHndD412a2c56bv9zQDx0bIk
-	TwUjP+Kl+qon6/KHwNwAuDFNH37A1gAJKEtp/d+1pptzzDb/nYxqJSXkWWGIyfKkUdpqYq
-	W39cMYPaxzpR6ZGugOXZwgqx1LkzhTNKWthT/cQVtYNhK6X2RZMGgu2OIhZcVUFHZvjQD5
-	DWpbdIldhW2zB8Xg9Y2A0gK4gE/do8GAJ+1HTk+HFl54cO01/EWOxQ4MlMzqjEbYvuiZdB
-	CCk7jDXgpHbHKz0+whKcAJeNFm0JfbocKpFQsYQYUhXY3RU2yuhneaJq6CsCOw==
-Message-ID: <84048069-8688-419a-9383-78b14d35db0a@bootlin.com>
-Date: Fri, 11 Dec 2026 10:40:58 +0100
+	id 1xbx8D-00000000GKG-2NOK;
+	Fri, 11 Dec 2026 09:41:38 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Cvq7sctlODdCdSNAn9JeqYDRRgp9i5XoJNswfmFXbPqq5k1pmudXCp7YEvjPEeT8OyOcQ+58eyB/BxaPm6CCMSIgpORoan30f0R1LgQHJ0HpS7JQIpaFSEBSMDWRoQUIVS9xM1ALtxlBkunsyW4rpDjvJPDviJi5DI3qSSbwDXyj8J4A+DztgqZtKSNzaYiGQMIeQOawwswfPdD+PMAnoL16zG4cSG1GC/WVLemWYN8+V/v+YPYfm8oOkLXLpCOUohgK/5zmzTp2tFwVm3HPuPg5eZyzu2Gimn0jeLYtKdxh8P8updEjLkCjy5LsIuRUVN+3q4CqVRNLCGagG77v/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lp79PyTlN6ly3yiJb8actsEt/E3LciHwrY5HAotTb5A=;
+ b=mnIDgYYu6aWldoZnmXLkvSTExVTWyLN9q/1Dv/XtvILz7B7j+FwkkAZeSkVBBIdU/jft4Ww7l8hgWasspjcwUuzyxLzfUCbmkF5lVgRgm4sN6iRm7l8X2qPuAi1gZn5K7fzwyOBlOgPjlx565gB+FrH241LmwMo5wL2xT0F4R0jAlZUAHbZjK9oL/LrX7IdwxYhhYtX+brybJOZcg1wM9fyoRfc2VAdFLRz9/IeGf1fMI/4wLfT3O35EFbUVV++rEAjkEWKe21U6cSYeD0OCK4d/rUeBmLUW7YgXl2J5p41MVc4Z47pm+519Q54AlnXoYCKppAMM/AYs76PChj1Cqw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lp79PyTlN6ly3yiJb8actsEt/E3LciHwrY5HAotTb5A=;
+ b=yDTsvOGeNv0yBCotaQzRWPxVc5q29Fks+z8etiP6I/MNzKDAgiX3EShZ9Am1zMrebZArKBkcRjvPY4pcH9rMMU7BF52uwkY2gcZPyGfVQ6qylKgO/Po+aEPRkY2PQtMb28yAz8Wl+LBplNVaCLCFoSjEEA9MtOKRngPWypNwUQnhFllJnffzzPIjE3ScgEzrrV5jGzBvFHDHUwvWe3MVHyzHvjKVWdBe3JBKAKlI/jGpz8to/SRIv/Stv3Yo3PcZHJC0L8CcgBX6dQuXZ1bohdOCELYzBnDPeVwdfori0GJfBiVfnwawKdxE5deEnDs6vwkbXaS/Eh1RK3xaSwGUPQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MIYPR04MB12551.eurprd04.prod.outlook.com (2603:10a6:290:78::24)
+ by CPHPR04MB989611.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 09:41:31 +0000
+Received: from MIYPR04MB12551.eurprd04.prod.outlook.com
+ ([fe80::d6bc:8ad8:510:5fd7]) by MIYPR04MB12551.eurprd04.prod.outlook.com
+ ([fe80::d6bc:8ad8:510:5fd7%6]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
+ 09:41:31 +0000
+From: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Date: Fri, 11 Dec 2026 10:41:12 +0100
+Subject: [PATCH v13 02/15] ufs: dwc: Return a negative error if the link is
+ down
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+To: Alim Akhtar <alim.akhtar@samsung.com>, 
+ Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+ Stanley Jhu <stanleyjhu@google.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
+ Pedro Sousa <pedrom.sousa@synopsys.com>, 
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
+ Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
+ Chaotian Jing <chaotian.jing@mediatek.com>, 
+ Stanley Jhu <chu.stanley@gmail.com>, 
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ imx@lists.linux.dev, devicetree@vger.kernel.org, 
+ Larisa Grigore <larisa.grigore@oss.nxp.com>, eballetb@redhat.com, 
+ Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796982081; l=1730;
+ i=larisa.grigore@oss.nxp.com; s=20261114; h=from:subject:message-id;
+ bh=3iqhyDqtSmMHTy7iRVwvJKugbIlnKe/5rACzitf/+kM=;
+ b=/S6dNX+QcgSqd/J6/xCXbWEuW/OCMKBO+9Pdo9Lml2qAEEegJgY3iCnW7nW/GyDKo/fZee2Ly
+ OE1MmKUB8qiAHTrOGgM+npm8IzIfxE2I8x6uJV3gGZR+gPKKidUhT4M
+X-Developer-Key: i=larisa.grigore@oss.nxp.com; a=ed25519;
+ pk=Jpt52sb6ETKTtvWjUzhz5Sv5FjB9AEg9QKCcbpWFx3w=
+X-ClientProxiedBy: AS4P189CA0041.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dd::15) To MIYPR04MB12551.eurprd04.prod.outlook.com
+ (2603:10a6:290:78::24)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: stmmac: bound XDP and XSK TX buffers to the
- descriptor length limits
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Ong Boon Leong <boon.leong.ong@intel.com>, Chen-Yu Tsai <wens@kernel.org>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- bpf@vger.kernel.org
-References: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: MIYPR04MB12551:EE_|CPHPR04MB989611:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: e4a1a6e3-4704-4313-8acd-fff0866d9ddf
+request-id: a36c04f5-e29c-448d-45fc-08df576aefcd
+X-MS-Office365-Filtering-Correlation-Id: a36c04f5-e29c-448d-45fc-08df576aefcd
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|19092799006|7416014|18002099003|921020|22082099003|261102123227099003|261102130727099003|10067099003|261022105027099003|261026121527099003|56012099006|261026140227099003|261021121427099003|261021123027099003|261028144727099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: cYKpnYFJ9oYPAhHIdUY6H/JpPv8KQENhJius6bbeJbolUSPt36dZGSY5ImcfWiGXU9QbemJldnWoO2uydbQ8wPBp//iX9aZe/B0CSd7T/xVViWDsgZEYXxaiHPE/aNdg6FZvyxtnpWEOpiplXDkUlwT53ePwCR/3DfSOOjq3dmWMJ8QKQyCvBpEM+7ZCPa1WAoUusIqwYFvGW+5tkdoJHt1akB5NVWavfOer/Yf8HOb0lja1e1QZS3dl3tNdScz9BH4x15h1bcEeSdISB+D2r9EUwqr7CAMaZ5yIYurmM2VcfcTjbvM1UiNUR+FFkVBhOHT3iLw0/3SDwtRBluj0R7cQRmd+X/+iNNpHmmfpaHwZfzaAOu4j38eLN2U1Zx2JQO9+shx3FYDQrBu7FITBPJIW1ixMav1orTqT8f3UEzp2yKeXoEPdNWCwWdQ5nVqJpzCOIF1R54nsiehG9aTayWWMa//JlKlNnK4CYe3DR0rAUrPcmG6QR2OKf5BztbXGqLYW7pizNutumP9VR1uKUlEg2k1aXZ+4ya+P0PtfmekNyJp0nYDkweqiRz/B/4CFrj71cpol3at1a2lsbWFBRI6YCpOH6XRYoXdNnXaGo1J19AODJrvHaUQ9QO7Q2OEuAk0Szg5orAy/3mE0fR7MqpFx/lo2ThEOcOv3tbXmqQ7SmW3e0/cQaRx39LVgpFC9yvA3/bjy0VR3HKcSEiIVqA==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(19092799006)(7416014)(18002099003)(921020)(22082099003)(261102123227099003)(261102130727099003)(10067099003)(261022105027099003)(261026121527099003)(56012099006)(261026140227099003)(261021121427099003)(261021123027099003)(261028144727099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N0ZmWmxrT0pjQ1RqY2d5RHNwVEFxQXptM2RuZjZkT3IxTHhXSHhSVG9zd3dr?=
+ =?utf-8?B?Nkg2TVFSdFREcUl4bnVUM0pkSWVrODNucnRibzNZL0cxMmwxRXVxWGkrcEVr?=
+ =?utf-8?B?d1RqbklPelBZeVJ3R0QvaXYyZi9BZkZzbHhyeWhiWmxLSCtvckN2ZmMyekts?=
+ =?utf-8?B?M210Q2pBaWVKUm15VHBRUkpsb1NBZnQwVCtWUUVrNXM2SlYvNVVHZURVeG9J?=
+ =?utf-8?B?aEpEbWtYZXM2elpDaXM4d0dqRVJGSlJGdm1MQkdwU1NJTmtMdGVPQm9SSnZt?=
+ =?utf-8?B?S2hYQnZEK1pyUVQ4eWk2R2NsOXdCU3JzemhVSDdDMEI4dEd2ZDdaN0RDN0I0?=
+ =?utf-8?B?MkYvZ3BDZThvYzdkL3VORGpxSmFZZE5hMk43M3VabWhjeG96aGtLK0hDamR0?=
+ =?utf-8?B?dTlodktzZDNxWFk2V3FoTFR3cko4aUJrWjJFNmVwZFkyZmppbVZTZURiK2FO?=
+ =?utf-8?B?c1ZGa24yT2ZKZXN5Q3RUUDVpSzRtY2FxeE5vYldRMmRaUmhXb1RUWXAvSEc4?=
+ =?utf-8?B?blJnb1ovaERqa1gwdTNBSG9qbnhydFZnNzB5UXFxa3BtTnFIQmkrU3JGNU91?=
+ =?utf-8?B?S2IxcytkQm85T3VreTB6bzUwcGlrTkhOVzFjMzk1dGVmdXFBUlpjQy9qdmFz?=
+ =?utf-8?B?UlRrbHBqdkVIZEFUNGNvV3hyZktxcGw0TmdhWGhrZHlSYmxKN2RKU2hSRytM?=
+ =?utf-8?B?TS83NjVadFBRS1JDSHM5dEc2b0pGeUZmOXFvWHhleklJR2lQVERjbUcrcTJy?=
+ =?utf-8?B?bGF6NWJJREYzd3ByWjE0Tlg1WVR2dVhZLzRVNk0yeUt0a1UyQ0lSenE0NEtY?=
+ =?utf-8?B?Zjh3NDNmN1pEVmtKTDhiQjRLbkFPYmpSWkRHZkJhcUdNbHBrOXRrdjNvRUNi?=
+ =?utf-8?B?WW55NnNCQjFsbVY0d3BHOG50d2IvbkRCbWZXcGxYUloxL1g2NzlqMU1wa21U?=
+ =?utf-8?B?Vk9yMDZ2cElJdlVZWFJ5UXFQS2xlUlM0dlBTWDJDZDFCeXRiY2xQRjBKU1VU?=
+ =?utf-8?B?K3JqdnRESWZNU0ZDeFU5M3B5SVR2YXRLcjJkVFovaTcxN0tjRjBLUW0rV0NZ?=
+ =?utf-8?B?dGNWZDJFYmd0UGNpN3FPRmRYWE96bFBZNDFmUEJDRndsaXExbGM0Y0dFeCtK?=
+ =?utf-8?B?M1BaT1RFZTdKMVlNNVlROUtGTFlHamwzdDFhTG52eElwL3lqeWVtK3ByWThB?=
+ =?utf-8?B?RGlQbDNrUzlvaXNnL3hlMmRpZklIby9jRG5qc1hGZVZIVWZiNWdJdkhaZ1Y2?=
+ =?utf-8?B?Zk9kZTlMc2IvWXU1ZnNtTnNBcmdvTkVadUVSamNOV0tuMVNMTElUcmlqQ3FP?=
+ =?utf-8?B?bVNTVmdab0U0ZUlpa005TFczS1psQzlsUmpxUHJwclVmTXQ2elIrMkJIWW40?=
+ =?utf-8?B?VlJZT2xRL3F2cGJEOFR4N00rT29FY0IxY0oxT0NzNmJxRlAwWE1VK3U4UG1y?=
+ =?utf-8?B?NGV1MGdxdWdWbE9Qb0xaeE1XWjlCUk5MRUVNcExUUkpZdjhDa2hYYUpDVmdq?=
+ =?utf-8?B?bG01ZnhtcEx1d1ZXeDFYSTFnSVZ4dVNZdzJQOHFxaHJROGE1Zy9lN1psWGVu?=
+ =?utf-8?B?N0VxNUMvSStGRjNmRExuWUt6dWt4ZlM0bXU0WHZ3UEsySjdJai9jWGZYSyth?=
+ =?utf-8?B?ckJLY2RhZUhsajBrelg5STRsNHNGcUxQN2FIeWQxdXVacGVicG55WW9NaldX?=
+ =?utf-8?B?VnViUTFwYWU2RWsyYklkL1JQdkVjK2twazgxWXJKaTJmUXh2d1RlMTVkQUY0?=
+ =?utf-8?B?NWNOZDR4cUxsd1dLelBnd29oRHM5R2tRZVNvV1VYbC94UnR5QUY5Y1kzM1Mx?=
+ =?utf-8?B?MlgxcFozN1o2dnUxWU4yZUQzRWE3OWd3YUJGanp6WHB1TnNLNDNMTXhtam1D?=
+ =?utf-8?B?L1VmazNRbzVnQ3piL3dmOUFsUlVYT2poZFNJZ2ljbzlDSGV6Z3E3V3FiTjZo?=
+ =?utf-8?B?YzBCZkxwMWZyV051MElseGhQa2hMRWg2cktuendNdUFNcWVjTm50ZVMwWUNa?=
+ =?utf-8?B?ZDU4eFc2MjVhejFoYURrN0xEcXNJREh3M2RxT09ITzNIME1idXF6R1IrVURM?=
+ =?utf-8?B?YUZ2ejJzSksxZm5ISzRJbDFCTzNLOVMzb0xOZXdqYjBoL1hsU1Bub0p6R1NT?=
+ =?utf-8?B?dzZxYWkvS0FQamhEMVNiaEhtSW1PaVNNaFFsMml0OUR6aE5CMDBqeCs4T0Zk?=
+ =?utf-8?B?YWxMSjRSNDRiQnYra2Q5a3VnK2NyWmdvTUpIM1dtOXRTWnpYclBiL2RnK0dn?=
+ =?utf-8?B?Qjkza0VBSkNTUFEvNEJPWEUySGExSk84REt5ZEVEMEZkTFVQVjJSVnRUTDNE?=
+ =?utf-8?B?Z0JCWUdPRHVGdittYkNhKysyRWY1KzVWeGNORTI1UEdkWVJJRUNxUWpYVHlR?=
+ =?utf-8?Q?F5vuxOkv0hnGd2oo=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a36c04f5-e29c-448d-45fc-08df576aefcd
+X-MS-Exchange-CrossTenant-AuthSource: MIYPR04MB12551.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:41:31.1856
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wWZe7P4gPQ4U+Nc6zy17hOTS3Zz06AlCVgqXvlapaFqGgLsmmg5X6bU8sLLzMv2TWpBNUOMdE00r8t7gOii+Zw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPHPR04MB989611
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_014109_856258_13B67BAC 
-X-CRM114-Status: GOOD (  30.55  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_014137_622215_ACB28388 
+X-CRM114-Status: GOOD (  14.27  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,112 +182,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Lorenzo,
+ufshcd_dwc_link_is_up() returns 1 when the UniPro link is not up, and it
+ignores the return value of ufshcd_dme_get(), so a failed read of
+VS_POWERSTATE is also reported as "link down" with the value 1.
 
-On 12/10/26 17:48, Lorenzo Bianconi wrote:
-> The XDP TX paths program each buffer into a single TX descriptor and
-> store its length in the buffer1 length field. The width of that field,
-> and whether a second buffer is usable, depends on the descriptor type and
-> DMA mode:
-> 
->  - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
->  - Legacy enhanced descriptors use 13 bits in chain mode, capped at
->    BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is split
->    into buffer1/buffer2, but the XDP paths never program des3 (the buffer2
->    DMA address), so the DMA would read buffer2 from a stale or zero
->    address.
->  - Legacy normal descriptors only have 11 bits (BUF_SIZE_2KiB - 1), and
->    ring mode has the same buffer2 problem.
-> 
-> Neither TX path enforces these limits. Lengths that are too large are
-> silently truncated (chain mode, GMAC4/XGMAC) or misprogrammed (ring mode):
-> 
->  - stmmac_xdp_xmit_xdpf(): an XDP_TX program can grow a frame with
->    bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
->    normal-descriptor limit with 4K pages and every limit with 64K pages.
->    A devmap egress program can grow the head of a redirected frame the
->    same way, up to the source device's frame size, after the MTU check
->    in xdp_ok_fwd_dev() has already run.
->  - stmmac_xdp_xmit_zc(): the length comes from the userspace XSK
->    descriptor, which the XSK core only bounds by the UMEM chunk size
->    (up to PAGE_SIZE).
-> 
-> In stmmac_xdp_xmit_xdpf(), check the head and every fragment against the
-> maximum buffer length for the current descriptor setup. If one does not
-> fit, drop the frame and roll back the descriptors already programmed. On
-> GMAC4/XGMAC, also reject frames whose total length does not fit in the
-> 15-bit TDES3 packet-size field, as a defensive check.
-> 
-> For AF_XDP zero-copy, dropping single descriptors in the TX loop would
-> desynchronize the in-order XSK completion accounting. Instead, refuse in
-> stmmac_xdp_enable_pool() any pool whose chunk size is larger than the
-> maximum buffer length. Binding then fails with -EOPNOTSUPP, for example
-> with 4K chunks on normal descriptors.
-> 
-> Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
-> Fixes: 132c32ee5bc0 ("net: stmmac: Add TX via XDP zero-copy socket")
-> Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side")
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Add missing TX max buffer length check in AF_XDP path.
-> - Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com
-> ---
->  drivers/net/ethernet/stmicro/stmmac/common.h      |  3 +++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 33 ++++++++++++++++++++---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c  | 10 +++++++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h  |  1 +
->  4 files changed, 44 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index a972bee66504..d7eea0629806 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -525,6 +525,9 @@ struct dma_features {
->  #define BUF_SIZE_4KiB 4096
->  #define BUF_SIZE_2KiB 2048
->  
-> +/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XGMAC) */
-> +#define STMMAC_TX_MAX_FRAME_LEN	GENMASK(14, 0)
-> +
->  /* Power Down and WOL */
->  #define PMT_NOT_SUPPORTED 0
->  #define PMT_SUPPORTED 1
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab..e446a289480c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct stmmac_priv *priv,
->  	return plen > len ? plen - len : 0;
->  }
->  
-> +int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
-> +{
-> +	if (dwmac_is_xmac(priv->plat->core_type))
-> +		return BUF_SIZE_16KiB;
-> +
-> +	if (!priv->plat->enh_desc)
-> +		return BUF_SIZE_2KiB - 1;
-> +
-> +	return priv->descriptor_mode == STMMAC_RING_MODE ? BUF_SIZE_4KiB
-> +							 : BUF_SIZE_8KiB;
-> +}
+A subsequent patch exports this helper for use by other DWC glue
+drivers. Before doing so, make it follow the usual kernel convention:
+return -ENOLINK when the link is down, and report a failed
+ufshcd_dme_get() as a negative errno instead of its positive UIC result.
+Declare dme_result as u32 to match the ufshcd_dme_get() parameter type.
 
-This conflicts with Chen-Yu's work, we shouldn't need to do the "- 1" thing
-anymore :
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+---
+ drivers/ufs/host/ufshcd-dwc.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-https://lore.kernel.org/netdev/20261208145335.2357050-1-wens@kernel.org/
+diff --git a/drivers/ufs/host/ufshcd-dwc.c b/drivers/ufs/host/ufshcd-dwc.c
+index 21b1cf912dcc..71433b4d04aa 100644
+--- a/drivers/ufs/host/ufshcd-dwc.c
++++ b/drivers/ufs/host/ufshcd-dwc.c
+@@ -48,20 +48,23 @@ static void ufshcd_dwc_program_clk_div(struct ufs_hba *hba, u32 divider_val)
+  * ufshcd_dwc_link_is_up() - check if link is up.
+  * @hba: private structure pointer
+  *
+- * Return: 0 on success, non-zero value on failure.
++ * Return: 0 on success, a negative errno value on failure.
+  */
+ static int ufshcd_dwc_link_is_up(struct ufs_hba *hba)
+ {
+-	int dme_result = 0;
++	u32 dme_result = 0;
++	int ret;
+ 
+-	ufshcd_dme_get(hba, UIC_ARG_MIB(VS_POWERSTATE), &dme_result);
++	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(VS_POWERSTATE), &dme_result);
++	if (ret)
++		return ret > 0 ? -EIO : ret;
+ 
+ 	if (dme_result == UFSHCD_LINK_IS_UP) {
+ 		ufshcd_set_link_active(hba);
+ 		return 0;
+ 	}
+ 
+-	return 1;
++	return -ENOLINK;
+ }
+ 
+ /**
 
-Can you look at his work see if this works well with this current patch, and
-maybe rebase onto that ?
+-- 
+2.43.0
 
-Maxime
 
