@@ -2,154 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8FA606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 12:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658A2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 12:02:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h26z7IAY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Mfbh0j95;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=1GGAPiHz;
-	dkim=neutral header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=g8+E/vXz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K/dtNflX;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HW7FJa7V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=jj/Xy4+Ax5d0lHuYBiw9759P3nekaP26sz9bRBlix7E=; b=h26z7IAYNDXVW0LBgbnpyZwVwR
-	9ojEcuQdm5ZYiekDgS2nn+zDFSZm11XPbOtqlpwNB8EzBt7N73fNneE8g5kkbw+ku7eRqpvQ6ieJL
-	y0giMlUxIlonbxtNPf1BRDnD2TCrjqSb48hFhqJLkX7vVyVNQaxGsEjOLj6tdvlg39y0T+beavCTz
-	M7Rf0PsSdRWvUXUDXHg1bO2BkEHUSR0pEmhdyFLw8x9UcuKNt/iz9WP723gTMYpBjB/KxH70Cuyl7
-	Ap9bf0DHrFE48wZYOhNgVrk+ViCx/5s/AALYpPqyIKoklPq5IJgLfMC5vJU+ngCyQgxVVbbA7ZbQd
-	lCYObCeQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:References:Message-Id:
+	Content-Transfer-Encoding:Cc:Date:In-Reply-To:From:Subject:Mime-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kCR+ZGwy6d5rxtGqjMhtarW6K6ESlHuPWUGx/R0kd8w=; b=K/dtNflXA84mG/
+	wabzYcrpJL2mZ9CptutaW3wbYp0aQzTdDPV3Iwo7DP359fDZgO5UTEoOTYPqDtBhBYNGqGt3iJSfZ
+	xtGfgsFSgDvMn++7Xtj3Az9Lf4ozk39vdJEtyJK7Xh5Ymu6R8caAaeRPR2jL+TZSwZCN7n//ViDRW
+	mmO2gXQRgZwDbQrmQYZIupuEZFpHIZJSyYQef31mEN86h0wajd6MbIJ4ErXbKdC3bGu48v3ywbme5
+	LMEk/e/d9KdOtRs3Ml53etNhjyIXLuhr6G6EcQ5fy6aSIs6YVsfBcBv+vYBP7jk6W4tiihzDiOnMW
+	vzqUa6qzfILvW/JNibHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzJW-00000000chA-0VrS;
-	Fri, 11 Dec 2026 12:01:26 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xbzKc-00000000dYz-0xLk;
+	Fri, 11 Dec 2026 12:02:34 +0000
+Received: from out-34.mta0.migadu.com ([91.218.175.34] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzJT-00000000cgx-3Uzk
-	for linux-arm-kernel@bombadil.infradead.org;
-	Fri, 11 Dec 2026 12:01:23 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=jj/Xy4+Ax5d0lHuYBiw9759P3nekaP26sz9bRBlix7E=; b=Mfbh0j95PnZAVuyfPD7DKwqkTf
-	szBvcKV+7GKlmoEoMmAbUsrFAEO02UswDp6UzRL0z99mlA5xZMJ3BTku1w4cWIXqc3GDkFf0fGW67
-	+0ywaBfnD2q8L8ERsIcaOei6CYzgPQ4uDm0DRf2qS9bVjxcxjJk1nTMfJfd7s8e42rGkKAOXX+IMN
-	6xdgF0LvvGbUuemT1ho9HwmuhhY/A9Cf+rhDwj1FuSytDP2NwiATBQ9Fng4rDsZr1KF1k9zLzd3Bi
-	Q9goKol6R4fIlxNpDye0q6ozSVgOb+wROa32Dk2knAWgXSXjwFvoqBe7JIGvvEThT9RkeTBVJwdOP
-	oGIKTCkA==;
-Received: from fout-b2-smtp.messagingengine.com ([202.12.124.145])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzJP-00000002b5U-1lCA
+	id 1xbzKW-00000000dQh-3PeB
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 12:01:22 +0000
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 6DF9C1D00339
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 07:01:11 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 07:01:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1796990469; x=1797076869; bh=jj/Xy4+Ax5d0lHuYBiw97
-	59P3nekaP26sz9bRBlix7E=; b=1GGAPiHzKwwkGZBcReURSJaOtz2kpaLYvy5rD
-	g4pRDZsYmkCtYoRhV+Qsyo2uAlgsqRy2CRihSjVnH7Cqpeu8eYOs4TWQT2MYQ25a
-	s+tyq+Q4UJJXesE6FnY3JhLr9lmXewIHynbeutgXgkMu4N0hgf+/LKBskn5IK7Hh
-	+e/w42YasQNHQeHerBbHbp26G9ZMB3oqVI6GtQxBtAcRharTN59qKjAy0KOmwoOm
-	bUMDH+MVuOZjQL8yF0/xhWsqIhRAKZZz9scnCxV4lICAH8bCoOODlHT2Dk3M7WUu
-	9ojieb7Q7utEowd2p+ZoCgPc5p5pa1zIZKrl4VI1aslBVFPXA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796990469; x=1797076869; bh=jj/Xy4+Ax5d0lHuYBiw9759P3nekaP26sz9
-	bRBlix7E=; b=g8+E/vXz4Esn8Y2H2MBEBjSgELqFjmuuzw3QkaQcp9rmVw6Zhhq
-	y+RKzCCH/0Ji49S5UyMxc861B7mWQwKsr0pIaSdECcVqyr78N58d6YLg4iwMje0y
-	hhOmX8tvWX8PnNuM+tAfeRfhgObdRYKkenUjmRtwdetSTqVqopTeMCFNTa5bEZut
-	lU/v68bGokn9+6YOzS7SOE1nTeZ+bl5sY3gzc6FicFj83Idi8i6cp6z8C66fPsNh
-	tNyIvBgCriSpSN97nePikIbX8c2xTJK/yNr3HRwbfXaf58EW3q85QqIyw+jORymh
-	RHw0KM+z966twOot9US8Njgbh7MSJmCOVMA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796990469; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:0m6eHcin1UA5MNF9rGxt3R6ntfei/1JHCWfiPsgfaXlPu+c
-	QKA4F8bQozAQlrQa2WA64uWx/OjUeZbfzJ8BaZj6etHdNdynHI+C2ALeB+gurKEr
-	OepKR/ZnVyVOIKcW96MuAnvG/WvT+rm7h75E1vQFL47WpLyeM+V1jWw76u1Z0pAw
-	i7xXAvxz2pysylaM4ScfiN96udWIawgWO9a5OPRJfshSnRbjBQ8wyP6iRwBhVRxA
-	XncG51R0OGRs9t9X8RxVJkrhRlRG3np/XoqLGHAUCxfRtY5vfNWVuUx7c6uLr0SX
-	o4r44o08Rb08Fp9pxsYvJkOBYfUUlKQaZ3qacbg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:mVDEinSHaRJWKFi/pJYEOleNjd8x9fTLzb8GezMwr80=:X9Ml7aSImpkf8q/vPhT33oVwXN5cRXIlIgL2PGs67xo=;
-X-ME-Sender: <xms:BOYbayAH4D8chlEvGsXwzLJGSHzoZaG9qm3ZfSNY2WUqtqDU8UM8-w>
-    <xme:BOYba4r36yKcS0DG5FTG8yQJjA96RLRVd1dNXbkqVpSaUaH02Cl7a1jf6Mbn0jpm0
-    u7JtqMzKfQwsIfYU2ZXpf3-LSvm8Uz0qRUYpOA0oPmGOjhf9KkDGgki>
-X-ME-Received: <xmr:BOYbaxauYOaz46YaD0lBQ13Fao9giMeYUCpKZ04FddgdwdrMWDISexpWTxq0GH_qbw-5KUmDQYhhcL3SMoo>
-X-ME-Proxy-Cause: dmFkZTGtIwIFczSB5X7ZRpZxcyfoOXNlfawl7D31PuN7yO7Fcu+Dnjj3bbXdM5+h8uIpHx
-    +ddjCPPCvrFpG+JiYiCHTCQh1XXzeAbUOyGboZUzyTvubWrSJvBvIfeP1TvntNgPlpABw2
-    dQfu7UfVTeVsjfAScf2sjTplOmghiNQZ20r02Zl1iqYvixx5mWCJY3F8eviBhcVclCkhHK
-    bD5FF2CT/NuxPjAugn4xAsQ0V0GZ20GLqEI8UUsI1kB1+nMjRHaNiraMVfhWmMyKwBa8pl
-    LiGUmnKO4kgyuwNCVx2rAZ6MywQpE8pbsja+zkL4pmosZ5gXeiLhwRMwCjAgHQ0zgSIPUi
-    Y3xMr4ChOcgs683RUTloaqLTkvyW5DhOi+//yKcEVCHScX2oJQ8cSwwP85X9IFMueha4St
-    fQBjjKIg9hGE3yEJukqq+i3H020xi+WaRVFGgst6qPG5gFeUdvv7sgSIyARr1qqzyq1KRc
-    TjkJbQg66yXTDaFE7xU661zf5ftRZb+W701Ff3P3HIATe1jHdpU6TfLE58dhD7DTu/vC4e
-    rtcYg8oELNsgNQK8MUzeqWRoYH/7YEyy7rpo2E89woCfUdxNIUk9SAa6moIl6fvADWDPAL
-    xHdm6tgJIfm6VhsMzyiObCDoQxdhMUpn/JG4ffX4PLTN1PZnIa58M64i9SBA
-X-ME-Proxy: <xmx:BOYba6F-NhdD8KA-cQITWw-0T5IFCpMDQVFoL6WN7WRT2NTTh2oOIg>
-    <xmx:BOYba3ZBYy9qbebeLofngw6p2s_SiFkTyHR9NjS0sjZWUZa9pLhNng>
-    <xmx:BOYba_fYSWAlmeSSaiCy2Ocx-GfK5yNqBlbcbr10O97KVs_jIMgfaA>
-    <xmx:BOYbazCof5KyhpiGla2UbcJ4xwWv-ZxCCUTxejRMfBS5PDdRr2PmGg>
-    <xmx:BeYba_O0Brkjosa9RVw_mXu-UBZu5YOtxaFhX-OYW8J6xcNcN6BOe3fA>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 07:01:01 -0500 (EST)
-From: FUJITA Tomonori <tomo@flapping.org>
-To: ojeda@kernel.org
-Cc: a.hindborg@kernel.org,
-	acourbot@nvidia.com,
-	aliceryhl@google.com,
-	ardb@kernel.org,
-	arnd@arndb.de,
-	bjorn3_gh@protonmail.com,
-	boqun@kernel.org,
-	chrisi.schrefl@gmail.com,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	gary@garyguo.net,
-	guptarud@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux@armlinux.org.uk,
-	lossin@kernel.org,
-	tamird@kernel.org,
-	tmgross@umich.edu,
-	work@onurozkan.dev,
-	rust-for-linux@vger.kernel.org,
-	nathan@kernel.org,
-	nsc@kernel.org,
-	julianbraha@gmail.com,
-	linux-kbuild@vger.kernel.org,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>
-Subject: [PATCH v2] rust: core_builtins: Implement __aeabi_uldivmod() for arm
-Date: Fri, 11 Dec 2026 21:00:06 +0900
-Message-ID: <20261211120006.199386-1-tomo@flapping.org>
-X-Mailer: git-send-email 2.43.0
+	Fri, 11 Dec 2026 12:02:32 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=MMGolodmxtygmfPXgmdd2a3/4FOgXzZQYZy+ZAf3+kQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796990545; v=1; x=1797595345;
+ b=HW7FJa7V7nb55SiVFj8uPd7hkIZ6HnxzT35jWlAw6FIEVQ4fq+l4ub5yJFTwh6/DHEBIWYWJ
+ hd/ukHltPVcENPfFndhgtJMzCdNXeFuFMomo9mPE6Phc2ABRGMHwHasI6HWNxhpEIPFO/nPi+cn
+ wGUQOhXNIkRPa56nMI6ANcpg=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by mta11.migadu.com with ESMTPS id 59f286dfda8919e0;
+	Fri, 11 Dec 2026 12:02:24 +0000
+X-Mizu-Trace-ID: 59f286dfda8919e0
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v5 00/18] Another attempt at HVO support on arm64
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <92036D1B-FCE1-4DDC-A775-50CFD9831899@linux.dev>
+Date: Fri, 11 Dec 2026 20:02:01 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Will Deacon <will@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>,
+ Nikos Nikoleris <nikos.nikoleris@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>,
+ Mark Rutland <mark.rutland@arm.com>,
+ David Hildenbrand <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>,
+ Nanyong Sun <sunnanyong@huawei.com>,
+ Yu Zhao <yuzhao@google.com>,
+ Frank van der Linden <fvdl@google.com>,
+ David Rientjes <rientjes@google.com>,
+ linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <1EA16D12-B744-401A-9DEF-20FD36B8CF53@linux.dev>
+References: <20261210032427.1373164-1-jthoughton@google.com>
+ <92036D1B-FCE1-4DDC-A775-50CFD9831899@linux.dev>
+To: James Houghton <jthoughton@google.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_120120_163453_8AFA5044 
-X-CRM114-Status: GOOD (  26.96  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261211_040229_978110_72514E01 
+X-CRM114-Status: GOOD (  58.16  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -160,256 +87,859 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 
-On 32-bit ARM, core calls __aeabi_uldivmod() for u64 division, for
-example to format integers. The kernel does not provide it, so the
-calls from core are redirected to __rust__aeabi_uldivmod(), a stub
-that panics. As a result, printing a u64 value of 1000 or more, such
-as pr_info!("{}", 1000u64), crashes the kernel:
 
-  rust_kernel: panicked at rust/core_builtins.rs:92:1:
-  __aeabi_uldivmod called: `u64` division/modulo should not be used
-  ------------[ cut here ]------------
-  kernel BUG at rust/helpers/bug.c:7!
-  Internal error: Oops - BUG: 0 [#1] SMP ARM
+> On Dec 11, 2026, at 17:08, Muchun Song <muchun.song@linux.dev> wrote:
+>=20
+>=20
+>=20
+>> On Dec 10, 2026, at 11:24, James Houghton <jthoughton@google.com> =
+wrote:
+>>=20
+>> Hi everyone,
+>>=20
+>> This is v5 of the series to enable HVO on arm64.
+>>=20
+>> This version of the series is based on mm-new (fb7215802075), which =
+now
+>> includes Muchun's "mm: Simplify HugeTLB vmemmap optimization code" =
+v2.
+>>=20
+>> I've uploaded the series here as well:
+>> http://github.com/48ca/linux hvo-v5
+>>=20
+>> As with last time, the last 5 patches are optional, and I've tagged
+>> them as RFC, as it's unclear if using the AF trick to do BBM-less =
+block
+>> -> table transitions is architecturally sound without BBML3. The =
+patches
+>> should be mergeable if it is in fact sound.
+>>=20
+>> Changes since v4:
+>>=20
+>> - Rebased onto Muchun's "mm: Simplify HugeTLB vmemmap optimization
+>> code" v2:
+>>=20
+>> - Patch 5: hugetlb_vmemmap_optimizable_size() is gone, so
+>>   arch_supports_vmemmap_remap() is now checked in
+>>   hugetlb_vmemmap_optimizable(), and also in
+>>   hugetlb_vmemmap_optimize_folio(), which no longer checks the =
+hstate.
+>>=20
+>> - Patch 6: hugetlb_vmemmap_optimize_folios() no longer skips
+>>   already-optimized folios, so this patch now skips pre-HVOed bootmem
+>>   folios in both passes itself. It also checks for an empty list
+>>   before checking the hstate, which is NULL for nodes without bootmem
+>>   folios. (Thanks Kefeng!) The checks before taking
+>>   vmemmap_remap_rwsem that Sashiko asked for on v4 are now part of
+>>   mm-new.
+>>=20
+>> - Patches 2 and 4: flush the remapped range on error in
+>> vmemmap_remap_range() even when VMEMMAP_DEFER_TLB_FLUSH is set,
+>> instead of flushing in hugetlb_vmemmap_restore_folios() on any error.
+>> This avoids spurious flush_tlb_all() broadcasts when restore fails
+>> with -ENOMEM before modifying any PTEs. (internal Sashiko review)
+>>=20
+>> - Patch 3: restoring a partially optimized folio no longer splits
+>> vmemmap PMDs that are still block mappings, as they cannot map the
+>> shared tail page. (internal Sashiko review)
+>>=20
+>> - Patches 4 and 14: documented the return value and calling context =
+of
+>> vmemmap_update_pte() and vmemmap_update_pmd(). (internal Sashiko
+>> review)
+>>=20
+>> - Patch 11: HVO is not supported with 36-bit VAs, where the 16G
+>> memstart alignment needed for vmemmap optimization would waste half
+>> of the linear region. (internal Sashiko review)
+>>=20
+>> - Patch 13 (selftest): enable HVO through the sysctl if it is =
+disabled
+>> and writable instead of skipping, don't start workers whose /proc
+>> files are missing, avoid spinning in the hotplug worker when there
+>> are no removable memory blocks, fall back to full dmesg if the marker
+>> is missing, and add the fault injection and HVO default-on options to
+>> the mm selftest config. (internal Sashiko review)
+>>=20
+>> - Patch 14 [RFC]: the generic vmemmap_update_pmd() is now only =
+defined
+>> with CONFIG_MMU, fixing the build for CONFIG_MMU=3Dn. (Sashiko)
+>>=20
+>> I have not changed vmemmap_update_pte() to return void, as Muchun
+>> suggested; please see my reply from v2[2]. I'd appreciate any =
+thoughts
+>> from the arm64 folks on this.
+>>=20
+>> v4: =
+https://lore.kernel.org/linux-mm/20261201150801.2239894-1-jthoughton@googl=
+e.com/
+>> v3: =
+https://lore.kernel.org/linux-mm/20261122184453.2668189-1-jthoughton@googl=
+e.com/
+>> v2: =
+https://lore.kernel.org/linux-mm/20261003002123.505555-1-jthoughton@google=
+.com/
+>> v1: =
+https://lore.kernel.org/linux-mm/20260708031129.3503195-1-jthoughton@googl=
+e.com/
+>>=20
+>> Claude Opus 5.5 was used while drafting this version of the series.
+>> Like the last versions, it was used to draft the selftests, and in =
+this
+>> version, it helped address review feedback.
+>>=20
+>> Thanks!
+>>=20
+>> And now for the rest of the background of these patches, updated from
+>> v4's cover letter:
+>>=20
+>> -- Background and Structure --
+>>=20
+>> This patch series uses a trick with the Access Flag on CPUs that =
+support
+>> hardware update of the AF to update vmemmap page table entries =
+without
+>> introducing a time window where CPUs accessing the vmemmap might =
+fault.
+>>=20
+>> By avoiding faults, the HugeTLB vmemmap optimization (HVO) can be
+>> implemented correctly on arm64 in a much more straightforward way =
+than
+>> previously attempted, most recently here[1] (please see [1] for a
+>> breakdown of the other approaches attempted before).
+>>=20
+>> For large-memory systems that allocate most of their available memory =
+to
+>> HugeTLB, HVO saves a huge amount of memory (1.5% of system memory).
+>>=20
+>> This series has a few parts:
+>> 1. Use LDCLR to clear the AF for PTEs (patch 1).
+>> 2. Some preliminary HVO changes to support HVO on Arm (patches 2-7).
+>> 3. arm64 changes to enable HVO (patches 8-11).
+>> 4. Fault injection and a stress test (patches 12-13).
+>> 5. Drop the BBML3 requirement for HVO (patches 14-18).
+>>=20
+>> Part 5 is optional, and whether or not the claims it makes about the =
+Arm
+>> memory model are accurate is not 100% clear.
+>>=20
+>> -- The AF trick --
+>>=20
+>> The trick is that translations with the AF unset cannot be cached in =
+the
+>> TLB (see Rule R_DWZCQ in the Arm ARM), so they can be atomically =
+updated
+>> without needing a full break-before-make sequence.
+>>=20
+>> So the PTE update sequence becomes:
+>> 1. Atomically clear the AF on the existing PTE.
+>> 2. Invalidate the TLB.
+>> 3. cmpxchg the AF=3D0 PTE with the new PTE. If this fails, goto 1.
+>>=20
+>> If there is a CPU on the system that does not support hardware access
+>> flag updates, clearing the AF is problematic, as those CPUs might =
+fault
+>> on the vmemmap usage. Therefore, HVO compatibility checks all CPUs =
+for
+>> HW AF updates.
+>>=20
+>> -- Application to HVO --
+>>=20
+>> HVO relies on the following page table transitions:
+>> - When enabling HVO for a page, PMD block entries in the vmemmap are
+>>   shattered into PMD table entries. The first vmemmap page of the
+>>   folio is copied to a newly allocated page and remapped to it, and
+>>   the remaining PTEs are remapped to a shared page of tail struct
+>>   pages (that is, there is an OA change for every PTE).
+>> - When disabling HVO for a page, the PTEs that map the shared tail
+>>   page are remapped to newly reallocated pages of struct pages. The
+>>   PMD block -> table transition is not undone.
+>>=20
+>> In part 3 of this series, I use the Access Flag trick to do the PTE
+>> updates. We rely on BBML3 for the PMD block -> table transition.
+>>=20
+>> In part 5, I re-use the Access Flag trick to do the PMD block -> =
+table
+>> transition without needing BBML3. For systems that support BBML3, the
+>> logic is unchanged.
+>>=20
+>> Because the in-place updates can fail (if the cmpxchg keeps losing =
+the
+>> race with hardware AF updates), HVO now handles failures at any =
+point:
+>> a failed optimization is rolled back, and if the rollback or a later
+>> restore fails, the folio is left partially optimized (and remains =
+marked
+>> as such) rather than being freed with a broken vmemmap.
+>>=20
+>> -- Late-onlining of CPUs that do not support HW AF --
+>>=20
+>> HVO support is modeled as an early local CPU feature (called "BBM
+>> through AF"). It is checked on every early CPU. If not all early CPUs
+>> support the feature, attempts to HVO pages will fail, and the HVO =
+sysctl
+>> will be hidden. If it is enabled, late CPUs that do not support it =
+are
+>> rejected.
+>>=20
+>> To avoid penalizing systems that have asymmetric support for
+>> BBM-through-AF (i.e., HW AF, as BBML3 cannot be mismatched),
+>> BBM-through-AF will check that HVO is in fact enabled.
+>>=20
+>> Because BBM-through-AF needs to know if HVO will be enabled when CPU
+>> features are detected, HVO cannot be dynamically enabled, hence the
+>> patches that do this. (There are other ways to solve this, please see
+>> v1).
+>=20
+> Hi James,
+>=20
+> I've been going through the v5 series and would like to propose a =
+different
+> alternative for the boot-time decision on arm64. The idea is to decide
+> once, from the boot CPU, whether HVO can be used, and to let the =
+existing
+> section-based vmemmap optimization optimize bootmem gigantic pages =
+instead
+> of optimizing them later with the per-folio path.
+>=20
+> Current structure:
+>=20
+> v5 disables the section-based optimization in arm64's
+> vmemmap_populate() because arch_supports_vmemmap_remap() is only known
+> after the cpufeature framework is initialized, which is after the =
+vmemmap
+> has been populated. Bootmem gigantic pages are then optimized in
+> gather_bootmem_prealloc() with the per-folio path, which requires the
+> dynamic "false early, true later" hook contract and the
+> skip-already-optimized logic in hugetlb_vmemmap_optimize_folios().
+>=20
+> The BBM-through-AF capability is ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE, =
+so
+> a boot-time secondary CPU that lacks the feature clears the capability =
+and
+> HVO is disabled; only CPUs onlined after the capabilities are =
+finalized are
+> rejected.
+>=20
+> Proposed alternative
+>=20
+> - In setup_arch(), after parse_early_param() and before
+>  mm_core_init_early(), check the boot CPU's raw feature registers:
+>  ID_AA64MMFR1_EL1.HAFDBS >=3D AF, BBML3, CONFIG_ARM64_HW_AFDBM, and
+>  whether HVO was requested with hugetlb_free_vmemmap=3D.
+>=20
+> - Store the result in a stable vmemmap_remap_supported flag;
+>  arch_supports_vmemmap_remap() returns it.
+>=20
+> - If true, hugetlb_vmemmap_optimize_bootmem_page() records the section
+>  compound order and the generic section-based path maps bootmem =
+gigantic
+>  pages to the shared tail page while the vmemmap is being populated.
+>  There is no late per-folio optimization for bootmem, so the "Optimize
+>  bootmem folios that were not pre-HVOed" patch and the skip logic in
+>  hugetlb_vmemmap_optimize_folios() go away.
+>=20
+> - Model BBM-through-AF as ARM64_CPUCAP_BOOT_CPU_FEATURE: the boot CPU
+>  decides, and any secondary CPU that lacks HW AF/BBML3 is rejected. If
+>  HVO is off, or the boot CPU lacks the feature, the capability is not
+>  enabled and no CPU is penalized.
+>=20
+> - arm64's vmemmap_populate() no longer calls
+>  section_vmemmap_optimization_disable(); it is identical to the base.
+>  Altmap-backed vmemmap is still disabled by the generic
+>  __populate_section_memmap().
+>=20
+> - Device DAX does not need in-place remapping, so the hook is
+>  HVO-specific and does not gate DAX's section-based optimization.
+>  arm64's vmemmap_free() already drops the per-PTE references to the
+>  shared tail page with __free_pages(), so the teardown works.
+>=20
+> Open questions
+>=20
+> - Is rejecting a secondary CPU that lacks HW AF/BBML3 acceptable when
+>  HVO is enabled at boot?
+>=20
+>  This is the main policy question. I think rejecting the CPU is =
+acceptable
+>  because HVO is a boot-time opt-in, and the sysctl is read-only; the =
+user
+>  can boot with removing hugetlb_free_vmemmap to keep all CPUs. The =
+kernel
+>  should log the conflict clearly. The trade-off is explicit: current =
+keeps
+>  the CPU and gives up pre-HVO; this proposal keeps pre-HVO and rejects =
+the
+>  CPU. The benefit is that the section-based path never allocates the =
+tail
+>  vmemmap pages of bootmem gigantic pages (the late path allocates them =
+and
+>  frees them at gather time), which lowers the boot-time memory peak =
+and
+>  leaves more memory available for gigantic huge page reservations; it =
+also
+>  drops the late per-folio path and the dynamic hook.
+>=20
+> What is your thoughts?
+>=20
+> I've implemented this based on yours (LLM is really powerful :)) for =
+your
+> reference.
+>=20
+> diff --git a/arch/arm64/include/asm/cpufeature.h =
+b/arch/arm64/include/asm/cpufeature.h
+> index 4434bec2cbd5..9579352b6a53 100644
+> --- a/arch/arm64/include/asm/cpufeature.h
+> +++ b/arch/arm64/include/asm/cpufeature.h
+> @@ -908,6 +908,7 @@ static inline bool system_supports_pmuv3(void)
+> }
+>=20
+> bool cpu_supports_bbml3(void);
+> +void __init vmemmap_remap_support_init(void);
+>=20
+> static inline bool system_supports_bbml3(void)
+> {
+> diff --git a/arch/arm64/include/asm/pgtable.h =
+b/arch/arm64/include/asm/pgtable.h
+> index b7bf3d5c0855..977ce8789244 100644
+> --- a/arch/arm64/include/asm/pgtable.h
+> +++ b/arch/arm64/include/asm/pgtable.h
+> @@ -1931,12 +1931,6 @@ static inline void =
+clear_young_dirty_ptes(struct vm_area_struct *vma,
+>=20
+> #endif /* CONFIG_ARM64_CONTPTE */
+>=20
+> -#define arch_supports_vmemmap_remap arch_supports_vmemmap_remap
+> -static inline bool arch_supports_vmemmap_remap(void)
+> -{
+> -       return system_supports_bbm_through_af();
+> -}
+> -
+> #define vmemmap_update_pte vmemmap_update_pte
+> static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
+>                                     const pte_t pte)
+> @@ -1985,6 +1979,9 @@ void vmap_pte_set_huge(pte_t *ptep, unsigned =
+long addr, phys_addr_t phys,
+> #define __HAVE_ARCH_VMAP_PTE_CLEAR_HUGE
+> pte_t vmap_pte_clear_huge(pte_t *ptep, unsigned long addr, unsigned =
+long size);
+>=20
+> +#define arch_supports_vmemmap_remap arch_supports_vmemmap_remap
+> +bool arch_supports_vmemmap_remap(void);
+> +
+> #endif /* !__ASSEMBLER__ */
+>=20
+> #endif /* __ASM_PGTABLE_H */
+> diff --git a/arch/arm64/kernel/cpufeature.c =
+b/arch/arm64/kernel/cpufeature.c
+> index 5259c620c0ac..11d86c9cbe82 100644
+> --- a/arch/arm64/kernel/cpufeature.c
+> +++ b/arch/arm64/kernel/cpufeature.c
+> @@ -2041,47 +2041,54 @@ static bool has_bbml3(const struct =
+arm64_cpu_capabilities *caps, int scope)
+>        return cpu_supports_bbml3();
+> }
+>=20
+> -/*
+> - * Whether HVO has been requested with hugetlb_free_vmemmap=3D. This =
+duplicates
+> - * the parsing in mm/hugetlb_vmemmap.c, and the two must be kept in =
+sync.
+> - * Early parameters are parsed before the boot CPU's features are =
+detected,
+> - * and the HVO sysctl is read-only on arm64, so this reflects whether =
+HVO is
+> - * enabled for the lifetime of the system.
+> - */
+> +static bool cpu_supports_bbm_through_af(void)
+> +{
+> +       static const struct arm64_cpu_capabilities caps =3D {
+> +               ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, AF)
+> +       };
+> +
+> +       /* The kernel only enables HW AF updates with =
+CONFIG_ARM64_HW_AFDBM. */
+> +       if (!IS_ENABLED(CONFIG_ARM64_HW_AFDBM))
+> +               return false;
+> +
+> +       return cpu_supports_bbml3() && has_cpuid_feature(&caps, =
+SCOPE_BOOT_CPU);
+> +}
+> +
+> +static bool vmemmap_remap_supported __ro_after_init;
+> +
+> +bool arch_supports_vmemmap_remap(void)
+> +{
+> +       return vmemmap_remap_supported;
+> +}
+> +
+> +#ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+> static bool hvo_requested __ro_after_init =3D
+>        IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
+>=20
+> -#ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+> static int __init hvo_requested_param(char *buf)
+> {
+>        return kstrtobool(buf, &hvo_requested);
+> }
+> early_param("hugetlb_free_vmemmap", hvo_requested_param);
+> +
+> +void __init vmemmap_remap_support_init(void)
+> +{
+> +       /* Only valid if HVO cannot be enabled later via the sysctl. =
+*/
+> +       =
+BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_R=
+O));
+> +
+> +       vmemmap_remap_supported =3D hvo_requested && =
+cpu_supports_bbm_through_af();
+> +}
+> +#else
+> +void __init vmemmap_remap_support_init(void) {}
+> #endif
+>=20
+> static bool has_bbm_through_af(const struct arm64_cpu_capabilities =
+*caps, int scope)
+> {
+> -       /* The kernel only enables HW AF updates with =
+CONFIG_ARM64_HW_AFDBM. */
+> -       if (!IS_ENABLED(CONFIG_ARM64_HW_AFDBM))
+> -               return false;
+> -
+>        /*
+>         * BBM-through-AF is only needed for HVO. If HVO is not in use, =
+don't
+>         * penalize systems with mismatched support.
+>         */
+> -       if (!hvo_requested) {
+> -               /* Only valid if HVO cannot be enabled later via the =
+sysctl. */
+> -               =
+BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_R=
+O));
+> -               return false;
+> -       }
+> -
+> -       /*
+> -        * We need BBML3 to support Block -> Table transitions without =
+taking
+> -        * faults, and we need HW AF support to support changing the =
+OA without
+> -        * taking faults. Both are properties of the local CPU (BBML3 =
+support
+> -        * may only be known from its MIDR), so this is checked on =
+every CPU.
+> -        */
+> -       return cpu_supports_bbml3() && has_cpuid_feature(caps, scope);
+> +       return arch_supports_vmemmap_remap() && =
+cpu_supports_bbm_through_af();
+> }
+>=20
+> static void cpu_enable_pan(const struct arm64_cpu_capabilities =
+*__unused)
+> @@ -3008,7 +3015,7 @@ static const struct arm64_cpu_capabilities =
+arm64_features[] =3D {
+>        {
+>                .desc =3D "BBM-less TTD updates via Access Flag",
+>                .capability =3D ARM64_HAS_BBM_THROUGH_AF,
+> -               .type =3D ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
+> +               .type =3D ARM64_CPUCAP_BOOT_CPU_FEATURE,
+>                .matches =3D has_bbm_through_af,
+>                ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, AF)
+>        },
+> diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
+> index a707deba6ae7..0470443cb12e 100644
+> --- a/arch/arm64/kernel/setup.c
+> +++ b/arch/arm64/kernel/setup.c
+> @@ -298,6 +298,8 @@ void __init __no_sanitize_address setup_arch(char =
+**cmdline_p)
+>        jump_label_init();
+>        parse_early_param();
+>=20
+> +       vmemmap_remap_support_init();
+> +
+>        dynamic_scs_init();
+>=20
+>        /*
+> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+> index ac89c8438df7..a61464cf7367 100644
+> --- a/arch/arm64/mm/mmu.c
+> +++ b/arch/arm64/mm/mmu.c
+> @@ -30,7 +30,6 @@
+> #include <linux/mm_inline.h>
+> #include <linux/pagewalk.h>
+> #include <linux/stop_machine.h>
+> -#include <linux/vmemmap-optimization.h>
+>=20
+> #include <asm/barrier.h>
+> #include <asm/cputype.h>
+> @@ -1844,14 +1843,6 @@ int __meminit vmemmap_populate(unsigned long =
+start, unsigned long end, int node,
+>        /* [start, end] should be within one section */
+>        WARN_ON_ONCE(end - start > PAGES_PER_SECTION * sizeof(struct =
+page));
+>=20
+> -       /*
+> -        * Whether HVO is supported is only known once the system-wide =
+CPU
+> -        * features have been finalized, which is after the vmemmap =
+has been
+> -        * populated, so the section-based vmemmap optimization is not
+> -        * supported. Boot-time HugeTLB folios are optimized later =
+instead.
+> -        */
+> -       section_vmemmap_optimization_disable(start, end);
+> -
+>        if (!IS_ENABLED(CONFIG_ARM64_4K_PAGES) ||
+>            (end - start < PAGES_PER_SECTION * sizeof(struct page)))
+>                return vmemmap_populate_basepages(start, end, node, =
+altmap);
+> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+> index 4ecb3c358c98..2174554aa2b6 100644
+> --- a/include/linux/pgtable.h
+> +++ b/include/linux/pgtable.h
+> @@ -491,9 +491,9 @@ static inline int vmemmap_update_pte(unsigned long =
+addr, pte_t *ptep,
+>  *
+>  * Vmemmap optimizations, such as the HugeTLB vmemmap optimization =
+(HVO),
+>  * remap vmemmap page table entries while they are in use. =
+Architectures that
+> - * can only do this under certain runtime conditions may override
+> - * this hook. It may return false early during boot and true later. =
+Once
+> - * it becomes true, it must not start returning false.
+> + * can only do this under certain runtime conditions may override =
+this hook.
+> + * The result must be stable once the architecture has decided =
+whether HVO can
+> + * be used at boot.
+>  */
+> static inline bool arch_supports_vmemmap_remap(void)
+> {
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 27e22a7fdde5..a0f25fbb1a74 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -3442,13 +3442,6 @@ static void __init =
+prep_and_add_bootmem_folios(struct hstate *h,
+>        unsigned long flags;
+>        struct folio *folio, *tmp_f;
+>=20
+> -       /*
+> -        * Some architectures do not support section-based vmemmap =
+optimization,
+> -        * so their bootmem folios should be optimized here with =
+folio-based
+> -        * optimization.
+> -        */
+> -       hugetlb_vmemmap_optimize_folios(h, folio_list);
+> -
+>        list_for_each_entry_safe(folio, tmp_f, folio_list, lru) {
+>                /* Subdivide locks to achieve better parallel =
+performance */
+>                spin_lock_irqsave(&hugetlb_lock, flags);
+> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+> index 7c43af7d1ec5..caed0611098b 100644
+> --- a/mm/hugetlb_vmemmap.c
+> +++ b/mm/hugetlb_vmemmap.c
+> @@ -587,31 +587,21 @@ void hugetlb_vmemmap_optimize_folio(struct folio =
+*folio)
+> void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct =
+list_head *folio_list)
+> {
+>        struct folio *folio;
+> -       unsigned long nr_to_optimize =3D 0;
+>        LIST_HEAD(vmemmap_pages);
+>        unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
+>=20
+>        if (!READ_ONCE(vmemmap_optimize_enabled))
+>                return;
+>=20
+> -       /* @h is NULL if there are no bootmem folios on a node. */
+> -       if (list_empty(folio_list))
+> +       if (!hugetlb_vmemmap_optimizable(h))
+>                return;
+>=20
+> -       if (!hugetlb_vmemmap_optimizable(h))
+> +       if (list_empty(folio_list))
+>                return;
+>=20
+>        down_write(&vmemmap_remap_rwsem);
+>        list_for_each_entry(folio, folio_list, lru) {
+> -               int ret;
+> -
+> -               /* Bootmem folios may already be optimized. */
+> -               if (folio_test_hugetlb_vmemmap_optimized(folio))
+> -                       continue;
+> -
+> -               nr_to_optimize++;
+> -
+> -               ret =3D vmemmap_pteify_folio(folio, flags);
+> +               int ret =3D vmemmap_pteify_folio(folio, flags);
+>=20
+>                /*
+>                 * Splitting the PMD requires allocating a page, thus =
+let's fail
+> @@ -623,20 +613,12 @@ void hugetlb_vmemmap_optimize_folios(struct =
+hstate *h, struct list_head *folio_l
+>                        break;
+>        }
+>=20
+> -       if (!nr_to_optimize) {
+> -               up_write(&vmemmap_remap_rwsem);
+> -               return;
+> -       }
+> -
+>        flush_tlb_all();
+>        downgrade_write(&vmemmap_remap_rwsem);
+>=20
+>        list_for_each_entry(folio, folio_list, lru) {
+>                int ret;
+>=20
+> -               if (folio_test_hugetlb_vmemmap_optimized(folio))
+> -                       continue;
+> -
+>                ret =3D __hugetlb_vmemmap_optimize_folio(folio, =
+&vmemmap_pages, flags);
+>=20
+>                /*
+> @@ -665,6 +647,9 @@ void __init =
+hugetlb_vmemmap_optimize_bootmem_page(unsigned long pfn, unsigned in
+>        if (!READ_ONCE(vmemmap_optimize_enabled))
+>                return;
+>=20
+> +       if (!arch_supports_vmemmap_remap())
+> +               return;
+> +
+>        section_set_compound_order_range(pfn, 1UL << order, order);
+> }
 
-Implement __rust__aeabi_uldivmod() with div64_u64_rem(). Only calls
-from core are redirected, so u64 division in kernel code still fails
-to link, as in C. The ARM run-time ABI returns the quotient in {r0, r1}
-and the remainder in {r2, r3}. A normal Rust function cannot return
-values this way, so the function is a naked function written in
-assembly.
+If we also make CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON =
+unavailable
+on architectures that select =
+ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO, the
+policy handling becomes simpler: HVO can then only be enabled explicitly =
+with
+hugetlb_free_vmemmap=3Don, so the arm64 early_param handler can set the =
+vmemmap-remap
+support flag directly from the parsed value and the boot CPU's raw =
+feature
+registers, without a separate init step after parse_early_param(). That =
+also
+makes the CPU-rejection policy an explicit opt-in: it only applies when =
+the
+user has asked for HVO.
 
-Naked functions were stabilized in Rust 1.88, and the attribute changed
-from #[naked] to #[unsafe(naked)] at that time. The minimum Rust
-version is 1.85, so add CONFIG_RUSTC_HAS_UNSAFE_NAKED to select the
-attribute.
+This seems like a natural fit for the boot-time-only model; I'd be =
+interested in
+whether you think it's worth folding into the series.
 
-Add two KUnit tests on ARM. One formats a u64 value. The other calls
-__rust__aeabi_uldivmod() directly and checks the quotient, the
-remainder and that r4 is restored. The assembly has no branches, so two
-cases are enough. In the two cases, the high and the low halves of each
-register pair are all non-zero at least once.
+The following code snippet is modified based on the code snippet above =
+(Note
+here: vmemmap_remap_supported_init() always returns 0. That way, you can
+eliminate the double warning issue when the user passes invalid =
+parameters).
 
-Any 32-bit architecture has the same problem. Besides ARM, the only
-32-bit architecture that supports Rust is PPC32, where core calls
-__udivdi3(). It is not fixed here.
-
-Fixes: ccb8ce526807 ("ARM: 9441/1: rust: Enable Rust support for ARMv7")
-Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
----
-v2:
-- Use a naked function instead of global_asm!, and use sym for
-  div64_u64_rem() (Gary)
-- Add a test that calls __rust__aeabi_uldivmod() directly (Miguel)
-- Say in the commit message that any 32-bit architecture has the
-  problem (Arnd)
-v1: https://lore.kernel.org/rust-for-linux/20261210115726.68522-1-tomo@flapping.org/
-
- rust/core_builtins.rs     | 64 +++++++++++++++++++++++++++++++--
- rust/kernel/fmt.rs        | 75 +++++++++++++++++++++++++++++++++++++++
- scripts/Kconfig.toolchain |  3 ++
- 3 files changed, 139 insertions(+), 3 deletions(-)
-
-diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
-index 5eaabff87601..2867228e6436 100644
---- a/rust/core_builtins.rs
-+++ b/rust/core_builtins.rs
-@@ -9,6 +9,10 @@
- //! runtime for simplicity to catch mistakes, instead of performing surgery
- //! on `core.o`.
- //!
-+//! Some builtins need to be implemented instead of panicking. For instance,
-+//! on ARM, `core` uses `u64` division to format integers, so
-+//! `__aeabi_uldivmod` is implemented here.
-+//!
- //! The stubs are here and not in `compiler_builtins`, because the compiler
- //! would otherwise decide to convert calls to [`panic!`] into
- //! `core::intrinsics::abort`, i.e. a trap that would print no message -- please
-@@ -21,6 +25,9 @@
- //! not do this check for weak functions.
- 
- #![no_std]
-+//
-+// Stable since Rust 1.88.0.
-+#![feature(naked_functions)]
- 
- macro_rules! define_panicking_intrinsics(
-     ($reason: tt, { $($ident: ident, )* }) => {
-@@ -88,10 +95,61 @@ extern "C" fn $ident() {
-     __aeabi_dcmpun,
- });
- 
-+// `core` uses `u64` division, for example to format integers, and the kernel
-+// does not provide `__aeabi_uldivmod`. Only calls from `core` are redirected
-+// here (see `redirect-intrinsics` in `rust/Makefile`), so other code that uses
-+// `u64` division still fails to link.
-+//
-+// `__aeabi_uldivmod` returns the quotient in r0:r1 and the remainder in r2:r3.
-+// A normal `extern "C"` function cannot return a value this way, so it is a
-+// naked function written in assembly. It calls `div64_u64_rem()`.
-+//
-+// The `extern "C"` signature does not describe the real arguments and return
-+// values. It is there because a naked function cannot use the Rust ABI. This
-+// function is not meant to be called from Rust.
-+//
-+// TODO: Use `extern "custom"` once the minimum Rust version supports it.
- #[cfg(target_arch = "arm")]
--define_panicking_intrinsics!("`u64` division/modulo should not be used", {
--    __aeabi_uldivmod,
--});
-+#[cfg_attr(CONFIG_RUSTC_HAS_UNSAFE_NAKED, unsafe(naked))]
-+#[cfg_attr(not(CONFIG_RUSTC_HAS_UNSAFE_NAKED), naked)]
-+#[export_name = "__rust__aeabi_uldivmod"]
-+// `naked_asm!` needs an `unsafe` block before Rust 1.88.
-+#[allow(unused_unsafe)]
-+extern "C" fn __aeabi_uldivmod() {
-+    extern "C" {
-+        fn div64_u64_rem(dividend: u64, divisor: u64, remainder: *mut u64) -> u64;
-+    }
-+
-+    // SAFETY:
-+    // - The assembly follows the calling convention of `__aeabi_uldivmod`:
-+    //   the arguments are in r0-r3, and the quotient and the remainder are
-+    //   returned in r0:r1 and r2:r3.
-+    // - It only clobbers caller-saved registers. It saves and restores r4 and
-+    //   lr, and keeps sp 8-byte aligned.
-+    // - `div64_u64_rem()` gets a pointer to a valid stack slot for the
-+    //   remainder.
-+    unsafe {
-+        core::arch::naked_asm!(
-+            ".fnstart",
-+            ".save {{r4, lr}}",
-+            "push {{r4, lr}}",
-+            ".pad #16",
-+            // div64_u64_rem() takes the pointer to the remainder as the third
-+            // argument. r0-r3 hold the two u64 arguments, so it is passed on the
-+            // stack at [sp]. The remainder is stored at [sp, #8].
-+            "sub sp, sp, #16",
-+            "add r4, sp, #8",
-+            "str r4, [sp]",
-+            "bl {div64_u64_rem}",
-+            "ldr r2, [sp, #8]",
-+            "ldr r3, [sp, #12]",
-+            "add sp, sp, #16",
-+            "pop {{r4, pc}}",
-+            ".fnend",
-+            div64_u64_rem = sym div64_u64_rem,
-+        )
-+    }
-+}
- 
- #[cfg(target_arch = "powerpc")]
- define_panicking_intrinsics!("`u64` division/modulo should not be used", {
-diff --git a/rust/kernel/fmt.rs b/rust/kernel/fmt.rs
-index 29582b053ab1..abbbc74d729d 100644
---- a/rust/kernel/fmt.rs
-+++ b/rust/kernel/fmt.rs
-@@ -295,4 +295,79 @@ fn test_ptr_formatting() -> core::result::Result<(), crate::error::Error> {
- 
-         Ok(())
-     }
-+
-+    // On 32-bit ARM, `core` formats `u64` with `__aeabi_uldivmod()`, which is
-+    // implemented in `rust/core_builtins.rs`.
-+    //
-+    // TODO: Use `not(CONFIG_64BIT)` once PPC32 is fixed.
-+    #[cfg(CONFIG_ARM)]
-+    #[test]
-+    fn test_u64_formatting() -> core::result::Result<(), crate::error::Error> {
-+        let cstr = CString::try_from_fmt(fmt!("{}", u64::MAX))?;
-+        assert_eq!(cstr.to_str()?, "18446744073709551615");
-+
-+        Ok(())
-+    }
-+
-+    // Calls `__rust__aeabi_uldivmod()` directly to check that the assembly uses
-+    // the right registers. The assembly has no branches. In the two cases, the
-+    // high and the low halves of the dividend, the divisor, the quotient and
-+    // the remainder are all non-zero at least once. The test also checks that
-+    // r4, which the assembly uses, is restored.
-+    #[cfg(CONFIG_ARM)]
-+    #[test]
-+    fn test_aeabi_uldivmod() {
-+        extern "C" {
-+            // Not the real signature. It is only called from the assembly
-+            // below.
-+            fn __rust__aeabi_uldivmod();
-+        }
-+
-+        const R4: u32 = 0x1357_9bdf;
-+
-+        // (dividend, divisor, quotient, remainder)
-+        const CASES: [(u64, u64, u64, u64); 2] = [
-+            // The divisor is less than 2^32, so the high half of the quotient
-+            // is non-zero.
-+            (
-+                0xfedc_ba98_7654_3210,
-+                0x0000_0000_1234_5678,
-+                0x0000_000e_0000_0077,
-+                0x0000_0000_0000_0048,
-+            ),
-+            // The divisor is 2^32 or more, so the high half of the remainder
-+            // is non-zero.
-+            (
-+                0xfedc_ba98_7654_3210,
-+                0x0000_00ab_cdef_0123,
-+                0x0000_0000_017b_c2f9,
-+                0x0000_0097_5b2e_9105,
-+            ),
-+        ];
-+
-+        for (dividend, divisor, quotient, remainder) in CASES {
-+            let (q_lo, q_hi, r_lo, r_hi, r4): (u32, u32, u32, u32, u32);
-+
-+            // SAFETY: `__rust__aeabi_uldivmod()` takes the dividend in r0:r1
-+            // and the divisor in r2:r3, and returns the quotient in r0:r1 and
-+            // the remainder in r2:r3. `clobber_abi("C")` covers the other
-+            // registers that the call can change.
-+            unsafe {
-+                core::arch::asm!(
-+                    "bl {f}",
-+                    f = sym __rust__aeabi_uldivmod,
-+                    inout("r0") dividend as u32 => q_lo,
-+                    inout("r1") (dividend >> 32) as u32 => q_hi,
-+                    inout("r2") divisor as u32 => r_lo,
-+                    inout("r3") (divisor >> 32) as u32 => r_hi,
-+                    inout("r4") R4 => r4,
-+                    clobber_abi("C"),
-+                );
-+            }
-+
-+            assert_eq!((u64::from(q_hi) << 32) | u64::from(q_lo), quotient);
-+            assert_eq!((u64::from(r_hi) << 32) | u64::from(r_lo), remainder);
-+            assert_eq!(r4, R4);
-+        }
-+    }
+diff --git a/arch/arm64/include/asm/cpufeature.h =
+b/arch/arm64/include/asm/cpufeature.h
+index 9579352b6a53..4434bec2cbd5 100644
+--- a/arch/arm64/include/asm/cpufeature.h
++++ b/arch/arm64/include/asm/cpufeature.h
+@@ -908,7 +908,6 @@ static inline bool system_supports_pmuv3(void)
  }
-diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
-index c25767b34e06..311344609413 100644
---- a/scripts/Kconfig.toolchain
-+++ b/scripts/Kconfig.toolchain
-@@ -281,6 +281,9 @@ config RUSTC_HAS_SPAN_FILE
- config RUSTC_HAS_UNNECESSARY_TRANSMUTES
- 	def_bool RUSTC_VERSION >= 108800
- 
-+config RUSTC_HAS_UNSAFE_NAKED
-+	def_bool RUSTC_VERSION >= 108800
-+
- config RUSTC_HAS_FILE_WITH_NUL
- 	def_bool RUSTC_VERSION >= 108900
- 
 
-base-commit: 47af928073f8a29c20925e6a78beabc5b654724e
--- 
-2.43.0
+ bool cpu_supports_bbml3(void);
+-void __init vmemmap_remap_support_init(void);
+
+ static inline bool system_supports_bbml3(void)
+ {
+diff --git a/arch/arm64/kernel/cpufeature.c =
+b/arch/arm64/kernel/cpufeature.c
+index 11d86c9cbe82..f0f4c4e01f31 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2062,24 +2062,17 @@ bool arch_supports_vmemmap_remap(void)
+ }
+
+ #ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+-static bool hvo_requested __ro_after_init =3D
+-       IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
+-
+-static int __init hvo_requested_param(char *buf)
+-{
+-       return kstrtobool(buf, &hvo_requested);
+-}
+-early_param("hugetlb_free_vmemmap", hvo_requested_param);
+-
+-void __init vmemmap_remap_support_init(void)
++static int __init vmemmap_remap_supported_init(char *buf)
+ {
+-       /* Only valid if HVO cannot be enabled later via the sysctl. */
++       /* HVO enablement must not change after boot. */
+        =
+BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_R=
+O));
+
+-       vmemmap_remap_supported =3D hvo_requested && =
+cpu_supports_bbm_through_af();
++       if (!kstrtobool(buf, &vmemmap_remap_supported) && =
+vmemmap_remap_supported)
++               vmemmap_remap_supported =3D =
+cpu_supports_bbm_through_af();
++
++       return 0;
+ }
+-#else
+-void __init vmemmap_remap_support_init(void) {}
++early_param("hugetlb_free_vmemmap", vmemmap_remap_supported_init);
+ #endif
+
+ static bool has_bbm_through_af(const struct arm64_cpu_capabilities =
+*caps, int scope)
+diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
+index 0470443cb12e..a707deba6ae7 100644
+--- a/arch/arm64/kernel/setup.c
++++ b/arch/arm64/kernel/setup.c
+@@ -298,8 +298,6 @@ void __init __no_sanitize_address setup_arch(char =
+**cmdline_p)
+        jump_label_init();
+        parse_early_param();
+
+-       vmemmap_remap_support_init();
+-
+        dynamic_scs_init();
+
+        /*
+diff --git a/fs/Kconfig b/fs/Kconfig
+index 0c1a436280f8..9023f1cd5414 100644
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -264,6 +264,7 @@ config HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON
+        bool "HugeTLB Vmemmap Optimization (HVO) defaults to on"
+        default n
+        depends on HUGETLB_PAGE_OPTIMIZE_VMEMMAP
++       depends on !ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO
+        help
+          The HugeTLB Vmemmap Optimization (HVO) defaults to off. Say Y =
+here to
+          enable HVO by default. It can be disabled via =
+hugetlb_free_vmemmap=3Doff
+
+>=20
+>=20
+> Thanks,
+> Muchun
+>=20
+>>=20
+>> -- Litmus test --
+>>=20
+>> The following Herd litmus test demonstrates the PTE update routine:
+>>=20
+>> AArch64 TTDFaultlessUpdate
+>> Variant=3Dvmsa
+>> TTHM=3DHA
+>> {
+>>  uint64_t x=3D1;
+>>  uint64_t y=3D2;
+>>  [PTE(x)]=3D(oa:PA(x), af:1);
+>>  0:X0=3DPTE(x); 1:X0=3DPTE(x);
+>>  0:X1=3Dx; 1:X1=3Dx;
+>>  pteval_t 0:X2=3D(oa:PA(x), af:0);
+>>  pteval_t 0:X3=3D(oa:PA(y), af:1);
+>> }
+>>  P0                | P1             ;
+>>  LDR X4,[X0]       | L0:            ;
+>>  MOV X5,X4         | LDR X2,[X1]    ;
+>>  CAS X4,X2,[X0]    |                ;
+>>  DSB ISHST         |                ;
+>>  LSR X9,X1,#12     |                ;
+>>  TLBI VAALE1IS,X9  |                ;
+>>  DSB ISH           |                ;
+>>  ISB               |                ;
+>>  CAS X2,X3,[X0]    |                ;
+>> exists
+>>   0:X5=3D0:X4 /\ (* First CAS must succeed *)
+>>   (fault(P1:L0) \/ ~(1:X2=3D2 \/ 1:X2=3D1))
+>>=20
+>> (* This test should not contain "Warning-BBM-expected". *)
+>>=20
+>> -- Testing --
+>>=20
+>> I've tested this series with the included selftest, which stresses
+>> the optimization, unoptimizing, and failure cases.
+>>=20
+>> [1] =
+https://lore.kernel.org/linux-arm-kernel/20241107202033.2721681-1-yuzhao@g=
+oogle.com/
+>> [2] =
+https://lore.kernel.org/linux-mm/CADrL8HWNaurYHGnpvC9qwr6bVU74YhhucCuhoVYc=
+vqmSX+R6+Q@mail.gmail.com/
+>>=20
+>> James Houghton (18):
+>> arm64/pgtable: Clear AF with LDCLR on supported systems
+>> hugetlb_vmemmap: Always flush TLB if needed upon PTE remapping
+>> hugetlb_vmemmap: Leave pages partially HVOed upon restore failure
+>> hugetlb_vmemmap: Use vmemmap_update_pte to update in-use PTEs
+>> hugetlb_vmemmap: Allow architectures to dynamically disallow HVO
+>> hugetlb: Optimize bootmem folios that were not pre-HVOed
+>> hugetlb_vmemmap: Allow architectures to make HVO enablement boot-time
+>>   only
+>> arm64: Add bbm_through_af capability
+>> arm64: Implement vmemmap_update_pte using the AF trick
+>> arm64/mm: Align vmemmap to maximal folio size
+>> arm64: Support hugetlb vmemmap optimization
+>> hugetlb_vmemmap: Add fault injection for in-place vmemmap PTE updates
+>> selftests/mm: Add HugeTLB vmemmap optimization stress test
+>> hugetlb_vmemmap: Use vmemmap_update_pmd for replacing in-use PMDs
+>> arm64: Implement vmemmap_update_pmd using AF trick
+>> arm64: Drop BBML3 requirement for HVO
+>> hugetlb_vmemmap: Add fault injection for in-place vmemmap PMD splits
+>> selftests/mm: Add HVO pmd-split fault injection tests
+>>=20
+>> .../admin-guide/kernel-parameters.txt         |   2 +
+>> Documentation/admin-guide/sysctl/vm.rst       |   3 +
+>> .../fault-injection/fault-injection.rst       |   8 +
+>> arch/arm64/Kconfig                            |   2 +
+>> arch/arm64/include/asm/cpufeature.h           |   5 +
+>> arch/arm64/include/asm/pgalloc.h              |  61 +++
+>> arch/arm64/include/asm/pgtable.h              |  74 +++-
+>> arch/arm64/kernel/cpufeature.c                |  48 ++
+>> arch/arm64/mm/init.c                          |  18 +-
+>> arch/arm64/mm/mmu.c                           |   9 +
+>> arch/arm64/tools/cpucaps                      |   1 +
+>> fs/Kconfig                                    |   3 +-
+>> include/linux/pgalloc.h                       |  27 ++
+>> include/linux/pgtable.h                       |  43 ++
+>> lib/Kconfig.debug                             |   9 +
+>> mm/Kconfig                                    |   7 +
+>> mm/hugetlb.c                                  |   7 +
+>> mm/hugetlb_vmemmap.c                          | 191 ++++++--
+>> mm/hugetlb_vmemmap.h                          |   3 +
+>> tools/testing/selftests/mm/Makefile           |   2 +
+>> tools/testing/selftests/mm/config             |   4 +
+>> .../selftests/mm/hugetlb_vmemmap_stress.sh    | 412 =
+++++++++++++++++++
+>> .../selftests/mm/ksft_hugetlb_vmemmap.sh      |   4 +
+>> tools/testing/selftests/mm/run_vmtests.sh     |   4 +
+>> 24 files changed, 906 insertions(+), 41 deletions(-)
+>> create mode 100755 =
+tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+>> create mode 100755 tools/testing/selftests/mm/ksft_hugetlb_vmemmap.sh
+>>=20
+>>=20
+>> base-commit: fb7215802075673f30f2aefe28ccf4e0dfcf94d4
+>> --=20
+>> 2.56.1.987.g2ec0ab4260-goog
+>>=20
+>=20
 
 
