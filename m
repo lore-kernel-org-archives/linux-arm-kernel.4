@@ -2,89 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB55A606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:44:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF5E606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NqewOG9D;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Bt84a4K/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S2865Vb3;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Us8SySqX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=p1TYPHb2Hubcc5KacaVhH4V+Husw/8HdmK14lPxFQeo=; b=NqewOG9DainEJV
-	u+AP8eQsP75SjOzF+pG6XG1WNCK/9TQHnpNzoeajyqHihjzrO0WScYmkVuhHFTnBKm9fflS5YYzLL
-	jOYobWMYV2fnRkGGlYC4onWyBtLYeRabWU7dFdqOPdYcFs7IvDmohcbwmBHTxh6LeJ/sJy2RNqyiY
-	BB9wMpHkLv1G4PFh4YVq6TBEUzB0majtd2eveotYOACSWynGRwgVpuSnqOr3dd7mPI4eo+d4Q02gV
-	GLVGgLJp8dbUzwSXva6jg1o9sIgif8ymhylZVcwn2DiVILOINxBNyN3kr0lExr1xFizODOCxgqLSU
-	o0znIuLPdTBvd6QVrPXg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=7RKoz+7D+rJgPFm0L36YHDgEHMCPlHbASHSqH2eQ1Ws=; b=S2865Vb3tUJJ28l3RE+cMFRAuT
+	fKa6vQ0UNMtLxCq/4pDsEjfgWDOma64VoVgpozPvsG2aBy9NfCaz7XeOubh8juhKaAwXU4DUTPcZ+
+	8zKu7uE43Bjfev3xXxA0MSD+Tn58STa6ZfaA13wNDur6j8gzvHQAIqir0vu0Si6L6m3l1tRWUEpDZ
+	oD1yvgko9kxBGc9S8JJbtLCrQiLUp7zKW0JFotV5iwVmbVZNfybvh8qQz5vgnQK1/rF98akd/HjMY
+	kt1gU90V1rnkfNm86RVB6/Itwr2aONWT+zrO+Obg4TpPWGIeJHwYlW2F8AxeMpPqsr+kBYgBkBn80
+	2uQn80og==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4f9-00000001Vb2-2Bit;
-	Fri, 11 Dec 2026 17:44:07 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4f6-00000001VaF-190k;
-	Fri, 11 Dec 2026 17:44:05 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797011041;
-	bh=z2V0tmg0o58CQxmxyd9sjDJW5xwoToc/J7jFIxLPuhY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Bt84a4K/E3It8XiPWEUtzdyDCq0oQTrbICq/p2JMSqpQgjiUyQuk+5Wm21619ZIQW
-	 4V7T4Kc1jyLJXnYq/OOiKTIrP4Ib0rujXLcxBVpM60AAmyuazyHSSGOvm8zpLItkfv
-	 0HWOLhgIylzzMNzgWdxNCgUlVJ5kWQ/EvQd1DdNkwqR/UtnbuMCuJq7ACmbsPAUk9M
-	 Kfb+128ZOMfEyFFFj5xu28VWRN+KYk5FlVsfz/xTgEV0AN2I/ar4sdy58KO4p5RQYI
-	 nH+3sj6U6I3OANhaHqo1ZwEI7ecmoYB5gXP6Jd0HONzX714MI0+tKkUHPY692FXgvZ
-	 aFLcjoTVfJUBQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 85C3217E061F;
-	Fri, 11 Dec 2026 18:44:00 +0100 (CET)
-Message-ID: <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
-Date: Fri, 11 Dec 2026 19:43:59 +0200
+	id 1xc4fG-00000001Vfj-49Gc;
+	Fri, 11 Dec 2026 17:44:15 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc4fA-00000001VbN-1zVo
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 17:44:09 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9DE1E1476;
+	Fri, 11 Dec 2026 09:44:04 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE3CB3F7B4;
+	Fri, 11 Dec 2026 09:44:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797011047; bh=jnBbjtc0W+1znUNLSU5SmaLD/KJr4TcXrPPQtH++qJM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Us8SySqX0XHdA+M75Q5hz/M6qPL+B/DIXyWw5vfWnSmBbAfhng8GiTJHpQ93nXNJn
+	 /p8E2AtbWWfePYbJ2ZvkfWsN0zc8uy3kaO7nd/2G7DUUKUDeKmVgqp1q8Yi8aItCVf
+	 opns1dYiCsvNcS7fYzyOJRVaV2Ft2xvS8fGfyw+M=
+Date: Fri, 11 Dec 2026 17:44:04 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Eric Chan <ericchancf@google.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@linaro.org>,
+	James Clark <james.clark@linaro.org>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>, coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] coresight: Add missing dev_pm_ops to AMBA drivers
+Message-ID: <20261211174404.GE7232@e132581.arm.com>
+References: <20261211155614.730489-1-ericchancf@google.com>
+ <20261211162013.GA7232@e132581.arm.com>
+ <18f042e4c0b6b0d4.3137322e31362e3134372e313234.d8b9e.0000sendgmr@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 68/74] drm/connector: Remove
- drmm_connector_hdmi_ini2()
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Andrzej Hajda
- <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>,
- Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Raphael Gallais-Pou <rgallaispou@gmail.com>, Sandy Huang
- <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Algea Cao <algea.cao@rock-chips.com>,
- Daniel Stone <daniels@collabora.com>, Liu Ying <victor.liu@nxp.com>,
- Phong LE <ple@baylibre.com>, Helge Deller <deller@gmx.de>
-Cc: kernel@collabora.com, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org,
- linux-fbdev@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>
-References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
- <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
- <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <18f042e4c0b6b0d4.3137322e31362e3134372e313234.d8b9e.0000sendgmr@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_094404_472575_CF7B78CB 
-X-CRM114-Status: GOOD (  16.97  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_094408_553318_E7B793DE 
+X-CRM114-Status: UNSURE (   9.55  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,68 +76,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Luca,
-
-On 12/11/26 4:30 PM, Luca Ceresoli wrote:
-> Hello Cristian,
+On Fri, Dec 11, 2026 at 05:23:21PM +0000, Eric Chan wrote:
+> Hi Leo,
 > 
-> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
->> All callers have been converted to the new drmm_connector_hdmi_init()
->> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
->> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
->>
->> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
->> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-> 
-> Any news about removing the old drmm_connector_hdmi_ini2()?
-> 
-> As of current drm-misc-next it is used only by tests, so I guess the test
-> need to be converted to the new _init() API first. After all, testing a
-> function that is unused outside of testing is pretty useless, isn't it? :)
-> 
-> So I was wondering whether you have a specific series to do that.
+> cpu-debug and tnoc only use pclk ..., and for AMBA devices pclk is
+> skipped there because the AMBA bus already manages apb_pclk.
+> So setting .pm on their AMBA drivers would be a no-op now.
 
-Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
-happy with:
+Good summary.
 
-  [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
+> Do you think it's worth wiring up .pm on cpu-debug and tnoc
+> in a separate cleanup patch now (even though it's a no-op today), or
+> better to leave them as-is until needed?
 
-The remaining 5 patches are just tests that need R-b/A-b, and some of them have
-a runtime dependency on a couple of commits from drm-misc-fixes that haven't
-been merged back to drm-misc-next yet.
+Let us defer until needed.
 
-Now I'm wondering why b4 didn't pick you among the target email recipients. The
-only bridge-related changes in that series are for
-drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
-
-  $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
-  Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
-  Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
-  Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
-  David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
-  Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
-  Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
-  [...]
-
-So you are not listed as maintainer, and b4 seems to trigger separate
-invocations, and both exclude non-maintainers:
-
-  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
-  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
-
-I added you manually to the recipients list in the cover letter so you won't
-miss the next revision(s).
-
-Regards,
-Cristian
-
-[1] https://lore.kernel.org/all/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com/
+Thanks,
+Leo
 
