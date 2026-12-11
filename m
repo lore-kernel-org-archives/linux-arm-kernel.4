@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C34606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 02:51:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A28606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 02:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JFJo61hD;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dy7/t0AV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxZ9N2zB;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQMo/5s5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,65 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ua94/ocOBXGY6NoAaDxC2dN8EumS24/XlAjR30yWkBs=; b=JFJo61hDgVpLxEi8Pgh/WWKDAR
-	zImXcticoopMQVrNvyNqhT4okWSjQJM5TNr/rYKXact2aiT7r3yYZNFnQoA2C9X0OpJnkqw2NKO2G
-	AkJ33siDqGA5PHNJQKzkBzKXyWIE6u3B3EQ9d6xrsIuOaQa1kaK4UqUt4QnQ8t3eSjB/RSfHR9m4G
-	uKyWmzttlCrGstwyMcre/IqV7oVtwsyuygSl62G+cfeCU247+9RTwLhqUnfweI0lB4mlb+/X/xohG
-	qmJgoMwuQzgY84Mata9mq5dxQDeZCK+XZf8H8wo6oMVlkK5RWkiKkqoRvIaBhGzYcBcVOsUlNuryc
-	cohmZLKw==;
+	bh=B1dNwUvfYcqOJVvN3ZkEqU7YQcOnpW5DVldU2pQIN50=; b=cxZ9N2zBkYP2GptlO97BtIGg0C
+	OyodGfLKRJ08j+kNk7aFVP1WKi2W9hbIjuWht0ZzwrroiwyC9DAi7up2sbP/h7bpPCT1cVEBHyEhl
+	kAbAkk2XWsFB9uk2+f5H3egTHMqv6+jZiaF3Fpb4AltdqUhLJQhWnZzd8al8vYLlecrnUKKkZc1I5
+	rblSbWO1chCZ1zAlhcAGbHqNHEbK4Td0oqJda4QXmi9OqYp8bMSvjupdHDb5fQw0TyCWnuVtHe1+R
+	S6DPsp7ttnFFFu4mdGTjmxgpj+Afj7xIt7Tehemipcvl49jPQUFE01LMQcbnTxlptDiPpjjZW/kEI
+	xG2CvTcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqj0-0000000H8CO-2dTZ;
-	Fri, 11 Dec 2026 02:51:10 +0000
-Received: from mail-qk1-x746.google.com ([2607:f8b0:4864:20::746])
+	id 1xbqmK-0000000H8Kx-1BtH;
+	Fri, 11 Dec 2026 02:54:36 +0000
+Received: from mail-qk1-x748.google.com ([2607:f8b0:4864:20::748])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqix-0000000H8Bt-3kUl
+	id 1xbqmH-0000000H8KU-0Gbt
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 02:51:09 +0000
-Received: by mail-qk1-x746.google.com with SMTP id af79cd13be357-93f5844cb60so43727485a.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 18:51:06 -0800 (PST)
+	Fri, 11 Dec 2026 02:54:34 +0000
+Received: by mail-qk1-x748.google.com with SMTP id af79cd13be357-93f33438950so88959985a.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 18:54:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796957466; x=1797562266; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796957671; x=1797562471; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Ua94/ocOBXGY6NoAaDxC2dN8EumS24/XlAjR30yWkBs=;
-        b=dy7/t0AVVnPsqBdZ9373rJnHuL5TfsRHTRmoFYtaPxoVBrggQ2DS8QzodzsThD8IXJ
-         Dyb2qYCuN4vEhgantsP3k0ljcTilLztJ7+YJd7le0bayEB66I0JcUjBGNcRWNJgr6UeX
-         dMUBfoHvpwZGwnY+LN9t8XfhSI/GDC7YSKwNZplwXXDgNPJU0okdyLdsdmFK8jhm+7zt
-         dpVRQ7Ir+MMmPRt93MJufed0Vrf0gkQShIep0lNq1gjeAbcMgnO+6Z5g2fYa5sAqoL50
-         0c1fOv0Rm1KoyXtJFBGdEpjZ15K4n6g+sIgCagIyJuWwl04cE3mZGCHBqz/bd2D5Tyll
-         /2gg==
+        bh=B1dNwUvfYcqOJVvN3ZkEqU7YQcOnpW5DVldU2pQIN50=;
+        b=kQMo/5s5nc01o2EzNeDTEtzf8cf+tYCdhe+dstQMusOgn7EAMnjvpOi7zLC0SqtLww
+         boZIqmBNyKf76XotDWIUwy6V6MekDYVySs83/HY1DFvbNuxw5fC/SpPTokIldcxNa9LR
+         L+059wpPmlrrKgp0il0IbqR9YB5v4xbqZvUjM8rY/CAjfXhdGy6GMNV9eehyN8Y1/Ugi
+         9XFwvKjeh/A5Mo5guZoZvNnsizzSXl6mxNim/0uTZCvNuEhp+quPOYjevRYzb3SBShLl
+         ESIPJNGDMIfXHpc/IJ5fFA7pRATivf8n8/BER5jMu7q0mX1yyQI0Z1ESt8Xou2a737TE
+         VdRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957466; x=1797562266;
+        d=1e100.net; s=20260707; t=1796957671; x=1797562471;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ua94/ocOBXGY6NoAaDxC2dN8EumS24/XlAjR30yWkBs=;
-        b=bVsMSs8G/Vht5yRuVu3HeYbh7lTaM18dxDzTu4GsYIFkNtFkXw/BvSqoIjDq//nGoz
-         s/Cqj4zJbZlAAfLkuqo1D0Yn+2Xt7ttXTDzOXuvt5cQIRF4lzT5sJNyWb/wsbu8mLf3v
-         mfoNicd6llCcnMvQFXvb93P/stoZkt9Nfl20EXSKil2JofkRbeWrIdiLn5AK2hqNcSn7
-         +qdnljSPGv8Xw5h2NICUOieNTEQRGgwLfkzi6anTiBFH2Yz4iNtiLoak4PN6Wh6a8olp
-         vksfmNoKXIpjhboPLt/U0gCvqaMGPM0wKodD4QRtK7x0t/QLPsG9oV4h4TKFzbo7jfr8
-         EEjA==
-X-Forwarded-Encrypted: i=1; AL+hErFDgIs85BoCVUDbzEBRespx7DXNX9j3lmQVjeCxmm+isrO2usduvujvDa3BisbxEvbTKg259o7iSrErs48L1JlO@lists.infradead.org
-X-Gm-Message-State: APuU4Z+fxcH15Gif+YVy6l21u9y84z73T6AhMFiDa2QlBd1RTvn3R5g3
-	cYxlhqA8m6rwxntrTWccdksP6ZEuYKKtAVPDc9QwVHQHcV72Dxy/myZZ8NE9gD6TCSpRT0nCB0e
-	i5pE4lZXjTQ==
-X-Received: from qknpe27.prod.google.com ([2002:a05:620a:851b:b0:94a:746c:276b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1a28:b0:94a:68ac:6232
- with SMTP id af79cd13be357-94aec738ff3mr7464885a.1.1796957465711; Thu, 10 Dec
- 2026 18:51:05 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:51:05 -0500
-In-Reply-To: <axRK7-_y0UmjBOHL@lore-desk>
+        bh=B1dNwUvfYcqOJVvN3ZkEqU7YQcOnpW5DVldU2pQIN50=;
+        b=GFz58o0ih+1zTp2BgK3bCrpgEhSxv0VSWKMM9rFW7XaH/X5hI1yXR6mvt2+ktdc1ak
+         f+9ZmQSTUccUUxGFpsHMiSajJJHNvabp8HiBRuMXZkWH4LbQvFZt8O4UUXnMQvsMc7qX
+         8ihHb7cBDZbzeWKiLmbw9LTc7qw2FsklSXKYgqWkY4iV5SllTAktAYMA8hvX4ALA7TLA
+         v9y9LmJeUVBwgf5wgze63IbWH1WIJTQ69xnlB+zhh8Ks87ZDUeZlUfeV7asgNDRC+KDu
+         Wy4C7JiibwkTUtgCU2xUAPgqF82wuv9n07GarEOaCTkz/tsnJxIS8IwaXOZbcKJyks8e
+         UNtw==
+X-Forwarded-Encrypted: i=1; AL+hErF+Foq8F2HWB4WL+jDJK//Zo0O/1HTsD4QnaD9CcX98aKlGIHzFPXMf1LbV3sL7L/o7kMDAnkt4CxWDb0hPqM7B@lists.infradead.org
+X-Gm-Message-State: APuU4Z84LH1jA0Vz3BkqGsgL47lP4MsiSO00t2hxVc1hTTunBFLb+B9x
+	vlCMvAD7dlB73wz+xa68Lta0iW/2Ks4nfn0Mk1ayQA0I2HJ/qZ8Jje0YFjwdasax8NDOgIePwle
+	za+yE9bw+8A==
+X-Received: from qvwl2.prod.google.com ([2002:ad4:4bc2:0:b0:923:b353:e8f5])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2987:b0:949:75f1:e5fe
+ with SMTP id af79cd13be357-94ae6f0c192mr168198785a.73.1796957670547; Thu, 10
+ Dec 2026 18:54:30 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:54:29 -0500
+In-Reply-To: <axRasA7KMW4sZXZ2@lore-desk>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261204-stmmac-rx-mb-v14-2-5506796fd39e@oss.qualcomm.com>
- <179646788129.3146.10432733850677593398@kernel.org> <axP6DyBA-92gZtO9@lore-desk>
- <axRK7-_y0UmjBOHL@lore-desk>
-Message-ID: <willemb.2a2b2b6b252@google.com>
-Subject: Re: [PATCH net-next v14 2/5] net: stmmac: remove software VLAN tag stripping
+References: <20261204-stmmac-rx-mb-v14-5-5506796fd39e@oss.qualcomm.com>
+ <179646788378.3146.10539328034123068463@kernel.org> <axRasA7KMW4sZXZ2@lore-desk>
+Message-ID: <willemb.2f46da59961e7@google.com>
+Subject: Re: [PATCH net-next v14 5/5] net: stmmac: rework stmmac_rx to support
+ XDP rx multi-buff
 From: Willem de Bruijn <willemb@google.com>
 To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, netdev-bot+sashiko@kernel.org
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
@@ -89,8 +89,8 @@ Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_185107_953835_E0C205A8 
-X-CRM114-Status: GOOD (  43.83  )
+X-CRM114-CacheID: sfid-20261210_185433_119571_D48810D0 
+X-CRM114-Status: GOOD (  32.62  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,177 +111,126 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Lorenzo Bianconi wrote:
-> On Dec 05, Lorenzo Bianconi wrote:
-> > On Dec 05, netdev-bot+sashiko@kernel.org wrote:
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue(s) to consider.
-> > >=20
-> > > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
-> > >=20
-> > > If you believe none of the issues are legitimate, please reply to eac=
-h
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let patc=
-hwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your =
-reply
-> > > (one such reply per series is enough).
-> > >=20
-> > > - [Medium] With this patch, the PHY is allowed to stop RXC in LPI on
-> > >   dwmac100/dwmac1000 and on DWXLGMAC builds that have no vlhash/vlins=
-.
-> > >=20
-> > > --
-> > >=20
-> > > net: stmmac: remove software VLAN tag stripping
-> > >=20
-> > > This removes the software VLAN stripping fallback in stmmac_rx_vlan()=
-.
-> > > stmmac_has_ip_ethertype() is reworked so it still recognises IPv4/IPv=
-6
-> > > behind a single in-payload C-tag on RX. NETIF_F_HW_VLAN_CTAG_RX and
-> > > NETIF_F_HW_VLAN_STAG_RX are now advertised only on cores that actuall=
-y
-> > > provide hardware RX VLAN offload.
-> > >=20
-> > > > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/dr=
-ivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > > > index b3524d46863da..c429cb9e1ccbe 100644
-> > > > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > > > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > >=20
-> > > [ ... ]
-> > >=20
-> > > > @@ -8282,15 +8255,15 @@ static int __stmmac_dvr_probe(struct device=
- *device,
-> > > >  	ndev->features |=3D ndev->hw_features | NETIF_F_HIGHDMA;
-> > > >  	ndev->watchdog_timeo =3D msecs_to_jiffies(watchdog);
-> > > >  #ifdef STMMAC_VLAN_TAG_USED
-> > > > -	/* Both mac100 and gmac support receive VLAN tag detection */
-> > > > -	ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> > > > -	if (priv->plat->core_type =3D=3D DWMAC_CORE_XGMAC)
-> > > > -		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
-> > > > -
-> > > > -	if (dwmac_is_xmac(priv->plat->core_type)) {
-> > > > +	if (stmmac_rx_8021q_offload(priv)) {
-> > > > +		ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> > > >  		ndev->hw_features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> > > >  		priv->hw->hw_vlan_en =3D true;
-> > > >  	}
-> > > > +
-> > > > +	if (stmmac_rx_8021ad_offload(priv))
-> > > > +		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
-> > > > +
-> > >=20
-> > > [Severity: Medium]
-> > > Can this change let the PHY stop RXC in LPI on cores where it never c=
-ould
-> > > before, with CONFIG_VLAN_8021Q=3Dy?
-> > >=20
-> > > Before this patch, NETIF_F_HW_VLAN_CTAG_RX was set on every core. Now
-> > > dwmac100/dwmac1000 have no .vlan ops, and dwxlgmac2_vlan_ops has no
-> > > .rx_hw_vlan. On those cores without vlhash/vlins, NETIF_F_VLAN_FEATUR=
-ES
-> > > is therefore empty by the time stmmac_phylink_setup() runs:
-> > >=20
-> > > stmmac_phylink_setup() {
-> > >     ...
-> > > 	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
-> > > 	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
-> > > 		config->eee_rx_clk_stop_enable =3D true;
-> > >     ...
-> > > }
-> > >=20
-> > > Because of that, RX clock stop is now on by default for dwmac1000 wit=
-h EEE
-> > > and for DWXLGMAC without vlhash/vlins.
-> > >=20
-> > > stmmac_set_rx_mode() still writes the MAC address, hash and frame fil=
-ter
-> > > registers through stmmac_set_filter() with BH disabled. It does not c=
-all
-> > > phylink_rx_clk_stop_block():
-> > >=20
-> > >  *  FIXME: This may need RXC to be running, but it may be called with=
- BH
-> > >  *  disabled, which means we can't call phylink_rx_clk_stop*().
-> > >  */
-> > > static void stmmac_set_rx_mode(struct net_device *dev)
-> > >=20
-> > > If a multicast join, unicast address change or promisc toggle arrives
-> > > while the link is idle in LPI and RXC is stopped, can the hardware fi=
-lter
-> > > end up out of sync with the software lists? One example is a missed I=
-Pv6
-> > > solicited-node multicast address, which would break ND until the next
-> > > set_rx_mode call.
-> > >=20
-> > > The commit message acknowledges this window and says a dedicated
-> > > follow-up will fix it. That follow-up does not seem to be part of thi=
-s
-> > > series. At the last commit of the series ("net: stmmac: rework stmmac=
-_rx
-> > > to support XDP rx multi-buff"), stmmac_phylink_setup() still uses the
-> > > same NETIF_F_VLAN_FEATURES gate.
-> > >=20
-> > > The patch also carries "Fixes: 534df0c1724b", so stable could pick it=
- up
-> > > without the decoupling change. Could eee_rx_clk_stop_enable be decoup=
-led
-> > > from NETIF_F_VLAN_FEATURES before this patch, or in the same series?
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issue(s) to consider.
 > >=20
-> > As previously pointed out this issue is not introduced by this patch
-> > (CONFIG_VLAN_8021Q=3Dn) so I think it should be fixed with a dedicated =
-patch.
->=20
-> I posted a dedicated fix for this issue here:
-> https://lore.kernel.org/netdev/20261205-stmmac-keep-rxc-running-v1-1-35f8=
-cb71cb98@oss.qualcomm.com/T/#u
-
-On standard kernels where CONFIG_VLAN_8021Q=3Dy or =3Dm (STMMAC_VLAN_TAG_US=
-ED
-defined in common.h:20-21), __stmmac_dvr_probe() previously set
-NETIF_F_HW_VLAN_CTAG_RX unconditionally on every core. Because
-NETIF_F_VLAN_FEATURES includes NETIF_F_HW_VLAN_CTAG_RX, stmmac_phylink_setu=
-p()
-(stmmac_main.c:1424-1426) kept config->eee_rx_clk_stop_enable =3D=3D false =
-on all
-cores.
-
-With this patch, DWMAC_CORE_GMAC (dwmac1000: hwif.c has .vlan =3D NULL,
-dwmac1000_dma.c supports dma_cap->eee at line 237, and neither vlhash nor
-vlins is ever set on dwmac1000) and DWXLGMAC without vlhash/vlins
-(dwxlgmac2_vlan_ops has no .rx_hw_vlan) now have an empty
-NETIF_F_VLAN_FEATURES mask even under CONFIG_VLAN_8021Q=3Dy/m. This patch
-therefore actively flips eee_rx_clk_stop_enable from false to true by defau=
-lt
-on those platforms.
-
-Patch 1/5 in this very series exists because Patch 2/5 newly exposes RXC
-clock-stop failures on default configs, yet stmmac_set_rx_mode() (running i=
-n
-BH-disabled context without phylink_rx_clk_stop_block()) is left broken unt=
-il
-a separate, unmerged follow-up. The linked 2026-12-05 patch was superseded =
-by
-PW #1234181 ("net: stmmac: preliminary RXC gating fixes", still new/unmerge=
-d
-on net-next), which converts to ndo_set_rx_mode_async() and wraps VLAN ops =
-but
-still leaves EST/PTP unaddressed and does not decouple eee_rx_clk_stop_enab=
-le
-from NETIF_F_VLAN_FEATURES.
-
-Additionally, carrying "Fixes: 534df0c1724b" invites stable backports of th=
-is
-commit without PW #1234181, which would regress default CONFIG_VLAN_8021Q=
-=3Dy/m
-kernels on stable branches as well. Either land/order the RXC gating fix
-(PW #1234181 or decoupling eee_rx_clk_stop_enable) before this patch and ke=
-ep
-the Fixes: backport safe, or avoid enabling eee_rx_clk_stop_enable until th=
+> > Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 1 =C2=B7 Low: 1
+> >=20
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >=20
+> > - [Medium] TX descriptor buffer-length field overflow on XDP_TX of a
+> >   tail-grown fragment.
+> > - [Low] net: stmmac: stale xdp_frags_truesize after
+> >   xdp_buff_shrink_tail()
+> >=20
+> > Pre-existing issues:
+> > - [High] Concurrent lockless page_pool direct recycling from a differen=
+t
+> >   NAPI context.
+> >=20
+> > --
+> >=20
+> > net: stmmac: rework stmmac_rx to support XDP rx multi-buff
+> >=20
+> > This commit reworks stmmac_rx() to collect every descriptor of a frame
+> > in an xdp_buff kept in rx_q->state, so the XDP program sees the whole
+> > frame, including any fragments. Fragmented frames only go to programs
+> > loaded with BPF_F_XDP_HAS_FRAGS, and the skb is built with
+> > xdp_build_skb_from_buff(). The xdp_rxq is now registered with the
+> > page_pool page size as frag_size, so bpf_xdp_adjust_tail() can grow
+> > fragments.
+> >=20
+> > > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driv=
+ers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > > index c429cb9e1ccbe..0edc92d5fb306 100644
+> > > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> >=20
+> > [ ... ]
+> >=20
+> > > @@ -2351,6 +2349,10 @@ static int __alloc_dma_rx_desc_resources(struc=
+t stmmac_priv *priv,
+> > >  		goto err_free_buf_pool;
+> > >  	}
+> > > =20
+> > > +	rx_q->queue_index =3D queue;
+> > > +	rx_q->priv_data =3D priv;
+> > > +	rx_q->napi_skb_frag_size =3D PAGE_SIZE << pp_params.order;
+> > > +
+> > >  	if (priv->extend_desc)
+> > >  		rx_q->dma_erx =3D addr;
+> > >  	else
+> > > @@ -2362,7 +2364,8 @@ static int __alloc_dma_rx_desc_resources(struct=
+ stmmac_priv *priv,
+> > >  	else
+> > >  		napi_id =3D ch->rx_napi.napi_id;
+> > > =20
+> > > -	ret =3D xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id)=
+;
+> > > +	ret =3D __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_i=
+d,
+> > > +				 rx_q->napi_skb_frag_size);
+> >=20
+> > [Severity: Medium]
+> > Registering a frag_size here turns on bpf_xdp_frags_increase_tail() for
+> > this rxq. Can a frags-capable program now grow a fragment beyond what a
+> > single TX descriptor can describe?
+> >=20
+> > stmmac_rx() attaches the buf2 payload as a fragment at offset 0:
+> >=20
+> >     if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
+> >                                 buf->sec_page, 0,
+> >                                 dma_dir, &ctx.xdp)) {
+> >=20
+> > This happens on any core with buf2 capability (GMAC4/XGMAC), not only
+> > with SPH. GMAC4 also sets GMAC_CONFIG_JE, so frames longer than
+> > dma_buf_sz can use buf2 or several descriptors even at MTU 1500.
+> >=20
+> > With frag_size equal to PAGE_SIZE << order, bpf_xdp_adjust_tail() can
+> > grow the last fragment to the full page_pool page. That is 16384 bytes
+> > on 16K-page kernels and up to about 64K on 64K-page kernels.
+> >=20
+> > If the program then returns XDP_TX, stmmac_xdp_xmit_xdpf() puts each
+> > fragment into one descriptor and never checks the length:
+> >=20
+> >     int len =3D frag ? skb_frag_size(frag) : xdpf->len;
+> >     ...
+> >     stmmac_prepare_tx_desc(priv, desc, !i, len, false, ...
+> >=20
+> > The descriptor helpers then mask the length to 14 bits:
+> >=20
+> > dwmac4_rd_prepare_tx_desc():
+> >     p->des2 |=3D cpu_to_le32(len & TDES2_BUFFER1_SIZE_MASK);
+> >=20
+> > dwxgmac2_prepare_tx_desc():
+> >     p->des2 |=3D cpu_to_le32(len & XGMAC_TDES2_B1L);
+> >=20
+> > Wouldn't a 16384-byte fragment be programmed as a 0-byte buffer, and
+> > larger ones wrap modulo 16K? The descriptor would then disagree with th=
 e
-atomic register accesses are fixed.
+> > mapped length and with the total frame length in TDES3. That could put
+> > truncated or malformed frames on the wire, or cause TX DMA errors.
+> >=20
+> > On 64K-page kernels the linear head could already hit this before this
+> > patch. The fragment case is new.
+> >=20
+> > Should frag_size be capped, or should stmmac_xdp_xmit_xdpf() reject
+> > buffers over the hardware per-buffer limit?
+>=20
+> This issue is real, but it has not been introduced by this patch since we=
+ can
+> have the same issue even on the head of the xdp_buff, not just on the fra=
+gment.
+> I think we should fix it with a dedicated patch.
 
-(^ bot analysis, obv.)
+This appears to not hold with 16K pages, running GMAC4 or XGMAC (14-bit
+TDES2_BUFFER1_SIZE_MASK / XGMAC_TDES2_B1L, max 16383 bytes)
+
+(Not sure how likely such a config is with this device.)
 
