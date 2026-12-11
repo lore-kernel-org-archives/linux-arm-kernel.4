@@ -2,76 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004F6606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE973606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3kAMNhza;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=laFATTgd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vm6M2Dgm;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+jOEXlr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F8qEb/rhZO1tteXq6ccwlE7SRp4qYPkR8nVTwoV0IBM=; b=3kAMNhzak+pqJfZwMSREoClzpQ
-	41f1h3yMuSJdDg2a5buT60ZFUs6X7vP8VaWAxXYdYAwUGr+3EAJy0HnHRXRRE43Co/BaZDAmE1kx8
-	m2vmFWMM2paXmLDAm7tAid/FCdtuY1VOwnRyKdm03g+OOdsNkiIl9VZJbfqRwG51IiYKdlzEzNHWm
-	t7nD4xxlqr5O/k70A9ex1O0DBMbyZaw91jCTUgQx/FDI5PQSUeLdouaV38RhtqXFnebXsItPO6uQm
-	dUw/j00yKXpDGMGxLFRJGpT5Z3nui2CwJbOTfrztxHcYVvLazNwlcM8zR/b1mmc4nhVdFhE1rKzkt
-	Jsb4PoCQ==;
+	bh=L/sql7FJHFXL6IdZJtqiMOmRrJ3g1gBHsPXwwXb2Ro4=; b=Vm6M2DgmK/nxjmY+8ee8VTMrfU
+	g7/69yZ5w9ZeQ4wwhBMlg1VSbYgvyJ6hcgCGMMPdom8I5YaxeONgA/dWdEwVyb57AN0WV+ZV86hYn
+	KJUPP5vbE+7XjHUfQtkXW98j/s1oTWTybTJFgBuYlzczvXwivsmOQiTNtG7mE/UPUjSscOpM5xA3/
+	YM4+S1xoJxmCyv/kAbzcBHGC+69tfsfMft1xLcY2Zovj4DfZeTig9ZZCjEnoVJfzK9gCANYcTNoAc
+	wc4KR9cdzrgNQFbg3O72u9bxYqvq7fYU1zpTpxjBQfIvrqqaayWZpwynTCYSTt4cpb2As0uuu6L5H
+	+mTgp+CA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2hY-00000001C3h-1NZy;
-	Fri, 11 Dec 2026 15:38:28 +0000
-Received: from mail.simonwunderlich.de ([2a01:4f8:c17:e8c0::1])
+	id 1xc2kH-00000001CfM-2KEN;
+	Fri, 11 Dec 2026 15:41:17 +0000
+Received: from mgamail.intel.com ([198.175.65.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2hN-00000001Bv1-41rv;
-	Fri, 11 Dec 2026 15:38:25 +0000
-Received: by mail.simonwunderlich.de (Postfix) id DB516FA039;
-	Fri, 11 Dec 2026 16:38:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1797003492;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=F8qEb/rhZO1tteXq6ccwlE7SRp4qYPkR8nVTwoV0IBM=;
-	b=laFATTgdoqmGkdDAa7tv9XOGv8VkUdWw/FSTrs0mAEmt6JsKoVnxsvBTs4uRkFsJ4LW4Uw
-	bXpY2AeZQ17NadX9faxSkKhl2gjY+BsXm586DJX41PWXR+m6kn875Sot4988SXx6jqp8m/
-	qQ0F5eRhpaZLmyUElJLJ3iGJGGMyTjcvWQbQqcLYboHe3aijxxn7T63IxR52KklPHDXEtD
-	6PM0lhsw2moh6yOFc80Xuzen+PFDTq2wQkVAkfCdggnK5G3yY26wYxMhz6RGg1mUct/UB1
-	ai8bDeew8Jv96We3olcmo2WqmF9b6wJWLg50IZXQUE2rUaIILsesVS/EFA+Xig==
-From: Sven Eckelmann <se@simonwunderlich.de>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jeff Johnson <jjohnson@kernel.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>,
- Johannes Berg <johannes@sipsolutions.net>,
- Benjamin Koerner <bk@simonwunderlich.de>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- ath10k@lists.infradead.org, ath11k@lists.infradead.org,
- sw@simonwunderlich.de, Harshal Gohel <hg@simonwunderlich.de>,
- Benjamin Koerner <bk@simonwunderlich.de>
-Subject: Re: [PATCH RFC mt76-next v2 2/2] wifi: mt76: mt7996: implement spectrum scan
- / IQ capture support
-Date: Fri, 11 Dec 2026 16:38:03 +0100
-Message-ID: <12009453.nUPlyArG6x@ripper>
-In-Reply-To: <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
-References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
- <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
+	id 1xc2kE-00000001Cer-2JCq
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 15:41:15 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797003675; x=1828539675;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=L/sql7FJHFXL6IdZJtqiMOmRrJ3g1gBHsPXwwXb2Ro4=;
+  b=K+jOEXlrCYsHSLmXGvzYlc0g4IJtTSdFUy6Hl1sSh2u/w7ziInEOzWTV
+   v6X/0vmQE/FjD1Ig3ThmWj2LCvjtQ15lh+/KGy5X8HBxJmii4fVweORzu
+   FlnYa9Wgn5QzswCaPQSn8YweuXUk/Y7AfLGFzP5kwMeC5ItQqKGmN8KVL
+   KZCAdx6i2bM4p70AvvArVEm3L9oPJvN6vSd3D3zdPleavitPWDsjjfHbO
+   No78cIsm/8/WRDCpvUjk+ibOdYcepE6wVjDAggTwHDrWAHUE9MbIXuevI
+   253RRzuMTstEEZnW1Fuj2TTOiDKvFqbkRYLKO9eoun21CAR+xKSVmXnU6
+   g==;
+X-CSE-ConnectionGUID: rpqKYq4nQeakMNBWRsWSUw==
+X-CSE-MsgGUID: tQal1+H5SZSxHhvEUgLxPw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5933090"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5933090"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:41:14 -0800
+X-CSE-ConnectionGUID: X7kzD50lRM6EXmUPOwgXsw==
+X-CSE-MsgGUID: A0Z64nwdTNe9dvWdX/jv+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15795022"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:41:10 -0800
+Date: Fri, 11 Dec 2026 17:41:08 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Palmer <daniel@thingy.jp>, Daniel Palmer <daniel@0x0f.com>,
+	Romain Perier <romain.perier@gmail.com>,
+	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] serial: 8250_dw: Add MStar MSC313 quirk
+Message-ID: <axwZlCfK5b-sNO5G@ashevche-desk.local>
+References: <20261211151247.1591079-1-angelo.compagnucci@gmail.com>
+ <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart3422832.iZASKD2KPV";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_073818_199830_1F75EC97 
-X-CRM114-Status: GOOD (  17.35  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_074114_680829_8DC160D6 
+X-CRM114-Status: GOOD (  18.00  )
+X-Spam-Score: -5.0 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,145 +94,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---nextPart3422832.iZASKD2KPV
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <se@simonwunderlich.de>
-Date: Fri, 11 Dec 2026 16:38:03 +0100
-Message-ID: <12009453.nUPlyArG6x@ripper>
-MIME-Version: 1.0
+On Fri, Dec 11, 2026 at 04:12:47PM +0100, Angelo Compagnucci wrote:
+> 
+> The MStar MSC313 and the later MStar and SigmaStar SoCs use a version
+> of the DesignWare APB UART with these differences:
+> 
+> - The USR register is at index 7, not 0x1f.
 
-On Friday, 11 December 2026 13:49:05 CET Benjamin Koerner wrote:
-> +       relay_reset(dev->spectrum.relay);
+IIRC the 0x07 is used as a scratch register. There should be no other
+(extended) register at offsets 0-7.
 
-Sashiko reported again some problems with this:
-https://sashiko.dev/#/patchset/20261211-spectrum-scan-v2-0-7026ec84466e%40simonwunderlich.de
+> - The CPR, UCV and DLF registers do not exist, but the CPR offset does
+>   not read 0. Skip the port setup that probes them, and set the port
+>   type and the 32 byte FIFO directly.
+> - Gating the baud clock while the port is in use hangs the bus. Do not
+>   change the clock rate in set_termios(), like for the StarFive JH7100,
+>   because it gates the clock to do that.
 
-We all know that the relayfs code needs some care. But for now (as discussed 
-with you offline), it could be possible to get the inode lock:
+It all sounds like a really broken HW (integration).
+Where is the pointer to datasheet?
 
-diff --git c/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c w/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-index f28c0f3431471..fc6f9efe73b5d 100644
---- c/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-+++ w/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-@@ -317,6 +317,25 @@ static void mt7996_spectrum_relay_close(struct mt7996_dev *dev)
- 	dev->spectrum.relay = NULL;
- }
- 
-+static void mt7996_spectrum_relay_reset(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct rchan_buf *buf = *per_cpu_ptr(dev->spectrum.relay->buf, 0);
-+	struct inode *inode = d_inode(buf->dentry);
-+
-+	/* read() updates the consumed counters under the inode lock of the
-+	 * buffer file. relay_reset() clears them. Without the lock, a running
-+	 * read() writes its old values back over the reset.
-+	 *
-+	 * The channel is global, so its only buffer is the one of CPU 0. The
-+	 * channel is opened with a file name and relay_open() fails if it
-+	 * cannot create the buffer file. So buf and its dentry always exist.
-+	 */
-+	inode_lock(inode);
-+	relay_reset(dev->spectrum.relay);
-+	inode_unlock(inode);
-+}
-+
- static int mt7996_spectrum_alloc(struct mt7996_dev *dev)
- 	__must_hold(&dev->spectrum.mutex)
- {
-@@ -376,7 +395,7 @@ static int mt7996_spectrum_trigger_set(struct mt7996_dev *dev,
- 	if (ret)
- 		goto out;
- 
--	relay_reset(dev->spectrum.relay);
-+	mt7996_spectrum_relay_reset(dev);
- 
- 	dev->spectrum.trigger = trigger;
- 	dev->spectrum.run.seq = 0;
+> Add a platform data entry for the "mstar,msc313-uart" compatible.
 
+...
 
-Maybe it would be better to later move this inside the __relay_reset function. 
-But one step at a time - the relayfs fixes can follow later. Having relayfs 
-API changes as part of this PR is just a little bit too much.
+> +	if (quirks & DW_UART_QUIRK_MSTAR_MSC313) {
+> +		/* No CPR, UCV and DLF registers to probe */
+> +		p->type = PORT_16550A;
+> +		p->flags |= UPF_FIXED_TYPE;
+> +		p->fifosize = 32;
+> +		data->skip_autocfg = true;
+> +	}
 
+Can't we provide a hardcoded value of CPR instead of all this?
 
-Just as reference the reader code (which must not run in parallel to a 
-relay_reset):
-
-static ssize_t relay_file_read(struct file *filp,
-			       char __user *buffer,
-			       size_t count,
-			       loff_t *ppos)
-{
-	struct rchan_buf *buf = filp->private_data;
-	size_t read_start, avail;
-	size_t written = 0;
-	int ret;
-
-	if (!count)
-		return 0;
-
-	inode_lock(file_inode(filp));
-	do {
-		void *from;
-
-		if (!relay_file_read_avail(buf))
-			break;
-
-		read_start = relay_file_read_start_pos(buf);
-		avail = relay_file_read_subbuf_avail(read_start, buf);
-		if (!avail)
-			break;
-
-		avail = min(count, avail);
-		from = buf->start + read_start;
-		ret = avail;
-		if (copy_to_user(buffer, from, avail))
-			break;
-
-		buffer += ret;
-		written += ret;
-		count -= ret;
-
-		relay_file_read_consume(buf, read_start, ret);
-		*ppos = relay_file_read_end_pos(buf, read_start, ret);
-	} while (count);
-	inode_unlock(file_inode(filp));
-
-	return written;
-}
-
-
-The reader is not blocking and the code which must be mutual exclusive is 
-completely inside this locked region.
-
-
-Regards,
-	Sven
---nextPart3422832.iZASKD2KPV
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxwY2wAKCRBND3cr0xT1
-y0yKAP4lPLAEEAdrDisC1AP06mZ0l8VPZa4ObS9GYTzP6KGliQD/dled6ULknOxE
-7aBeKVQH6mz3tYlNOgQhTKE0sVlVaws=
-=7OdU
------END PGP SIGNATURE-----
-
---nextPart3422832.iZASKD2KPV--
-
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
 
