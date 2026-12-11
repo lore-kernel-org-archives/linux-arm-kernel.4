@@ -2,69 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B446606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:06:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3855606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HAzLs8FO;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=S69iO87y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bic8f2hE;
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=A8kE0bst
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6Ic//i2wdNkeCnGLTj7Sa6dpSM5JYpBb0s4RcBUkX0I=; b=HAzLs8FOA4vcMUqJ7KDNTcfLRg
-	sBBF0HBP7lnpt40iednqqujriFsXLOiXt74vw/ty5HsafOBR4zJkFSyvKOPUU6LJOefYlatk4Nrx6
-	0HPwZ9/iBnP23V7X5ZS32xCCeJ2G80RIxzT8r+UxPvCh/QWw8XgdDJVAxBrLRHDTchvHPqPMF++LR
-	akAjnIQ7BWJ/pMjRYdfaIwCNwn2KSy8d+rbGH/y9AsyeKJ8tY1hSJElPKgLCEQ6cPHrCJRDDMg7nN
-	Z3jQT2DYl4s+5Ttaca3ZItfaBtYF2Jxm8xBTyJE1u+kkSfM7UldhQtGYnVZfy+AB1PRIONawzJ5Sf
-	4C8DSdTg==;
+	bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=; b=bic8f2hEBQCmDwjV64Ki1T9LXn
+	4C5kk4phE9j2744OBiQObJCeDFO8HKmSqceo5CBBvtiF2jHmxQHae11WcEa3m6UVJ27erenDgRZdu
+	NdsIPsS0gywSTPajApEtprw4h2Wfbz1i2jP4DMJm30ABkAu71EwXlKDuqbjNJ4gQdngddIan5+H6q
+	QisMoSyIwlYWCx65jw7GRNSMcTibv75WZ57dOMNFkzOHG/vf3yiFv/5zSiKrGoZG9i8SKef973lRX
+	6IPle0O/HH7uD0Htu7mQE66Or2YToHgJkthRzUvJ0W5Q+Ra0X8e+fMkXhTwmDkzaxKYV37Zv8MOQD
+	kcUV6MyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc38y-00000001G6s-0o85;
-	Fri, 11 Dec 2026 16:06:48 +0000
-Received: from xs1.mindbit.ro ([80.86.107.70] helo=mail.mindbit.ro)
+	id 1xc3A2-00000001GM2-1rUo;
+	Fri, 11 Dec 2026 16:07:54 +0000
+Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc38v-00000001G4f-0nEq
+	id 1xc39z-00000001GKr-2Oww
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 16:06:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1797005201;
-	bh=gUYqLGr9OQmDOjvHMHaHX9heC6z/z1wi/hpFBK4sBg8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=S69iO87y2iy7Q7aqXUf8++dIcLm9u4d8Ez4MMZp8AxdEMUOMGdrYGtMfpT05H9wJm
-	 erAfI4te6lym84VN/KXHz6EfcpNwBQ1R9XuGTz05WILB2cHHA/Ej4izCPunz0rW5gg
-	 RnWm1KCzvSRGL58TkzEVc3ANBizHlY2VC0BoEoNKrSgXZKd2Q1Ngm+50oDzN+CJu5H
-	 3yBADrdxw4hgnfg4omaan5X5sHGn+9nob6GJYNtuJx3dUPF7FFeXzNXpiRICyOCRfS
-	 F9qhHZW7yeswKItWS3bWNPSOKNMOgyh3Tm4aoFAMWxB1GcfyPz3hRvrnK3qwv8fsUw
-	 1wT6e9VxkMnlA==
-Received: from bat.kanata.rendec.net (unknown [172.21.6.1])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 8D12E1C01DE;
-	Fri, 11 Dec 2026 18:06:38 +0200 (EET)
-Message-ID: <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
-Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
- newer kernels
-From: Radu Rendec <radu@rendec.net>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha
- Hauer <s.hauer@pengutronix.de>,  Pengutronix Kernel Team	
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	Fri, 11 Dec 2026 16:07:53 +0000
+Received: by mail-qt1-x829.google.com with SMTP id d75a77b69052e-55e6287f7ccso9985291cf.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:07:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1797005270; x=1797610070; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
+        b=A8kE0bstO2/h8G/HTcg5io+sBvZbewcjiP3reUnZT11i5DXeGmMYOInLMEI04Ly7SO
+         MaEL6turLbOkZARVwv7I+j0IdRkzIX86WbbzpCZbQcwi2fnii4nfCnLIDcdyZntcdg05
+         koSR1IcsPNksSqQpT8orJSZkyGgg0ye8VieF4tx7n+ZqszD4F3XBiZwiQQ92FD5bIfK5
+         Hh3CMRmcL7BlngLZSo1QsR66bwikchVPtixvsUyzezJshQwqzeiCmcOT8NMwPIzcpZ8q
+         zUKhhuGQv9UOSnj9Xjdptmyd+HKgeSwytMYR7+gkCGKVTpIcwWqG8H7GtVCyfSRa/a/T
+         cc9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005270; x=1797610070;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
+        b=Rpgf0lPanndRhTtcMb8LO9QErwGBM3dqStddw9ZZn3vx5cgOdbPfw7ebtXw4pot5z9
+         DK+XbkESoawwlNa0PT1CvOq+UwWTdglkCS0duPvK++oU7K9+74Vv6DFS+eqj0P+9rwc4
+         wHOwnKLYFemhwZoS+Pbr4wcrirldm/gD+mLC43rDbVDTOzd2RaZpk0Mah55d0IjNbVoI
+         XAzpsyiXPMeSUzYMSNmig5E7JE3/taTOVUNmj2KMuohox4NxBHGk2hkkG0nyk1YbOsAu
+         nwj+1CYHjLFx/HlFZk/vhXHr+1d7+G4tY1WEjMyEG+8by4MIpEcx0tfi6siH5vsiMGic
+         se8A==
+X-Forwarded-Encrypted: i=1; AL+hErGHgTemZ6wHQRkyGvs1mRvuuXxwSiG7ILjPIos6oNxlhFFbmDSnPhUI5sZmSvW7o9mGi2GzLlJMhzWdJQdJoVcJ@lists.infradead.org
+X-Gm-Message-State: APuU4Z+kXnr1Lo9FY5s5K08g+1uph97x3OLazxGa1M928VCEIy2i9kQT
+	9YQO51Ef8KYWIXyIxBd1Tk5hWy2/XaSY1r5Wco9DNNW6450RgTPOzre/pkyydZ5ZWfA=
+X-Gm-Gg: AZFdTZf1WwkAlalTAX4KMMGRGz38SNevahuKz+Cm+dWsRebK9paFtCvakwMMXdnu9Cw
+	B8OEkzqg8UR5wSqTrokkHBg6sB31BovE048EkmGVZ6gqE20E2PuxuhDAIUeqEiqRRrUPBnovRsd
+	Ki4E0VhbJm/st2Q7kmQ7WJN1IWjYn/tNQ7UWlqid7ruje+CUj/f0jpcCZh47P1pJMmy+GxWESiH
+	B0/arzN1SZ+nWbHXJ3coDa9hz8Zt92l5cPd/fFMMBzZpxZ5UOiK5bET+9mGFaFHKkQy5AdNZr8S
+	V39dmMphwKi0Af4fvYnKuXh33GE3yIK0bvZa8MHly26mhG1fWoHzM+0LBPbLAlYfz5FcotydIzF
+	fmL05sCVSsIIozAzwcpHOEELZqaUvzOMbDCEQpLF2CRvUsw9ZNwsORUk4nYddJhYlNIhG8495jT
+	Q69+ynLfgFi5UE5MQkDSWY3r8LA9Bx8QRG81ZcezrLWVm0CgZiy4DqVjNHFhGAX4VgDaYsa4frV
+	OgFjYYQEHPFdVsSdCmCTOmeozpk2pVtJp19GpoShHvYrqTixCTYb/PVF9+uCeEC/eWh+zgFdQ5j
+	P2iq1RhB3vvLA+QkH3wRjqnEo48timiOamo2QR7MF/Hzj5iQAFsMlAOSWdiaDu+jVGYniTuqzNB
+	OuaUpLBx4gdx7rgzPXSfSThj5hzLmACY=
+X-Received: by 2002:a05:622a:1391:b0:55d:80af:ecbe with SMTP id d75a77b69052e-55e990ffcc8mr55099771cf.67.1797005269955;
+        Fri, 11 Dec 2026 08:07:49 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f144c4sm24299506d6.40.2026.12.11.08.07.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:07:49 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc39w-0000000D48z-2sSb;
+	Fri, 11 Dec 2026 12:07:48 -0400
+Date: Fri, 11 Dec 2026 12:07:48 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Detlev Casanova <detlev.casanova@collabora.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Sven =?utf-8?Q?P=C3=BCschel?= <s.pueschel@pengutronix.de>,
+	kernel@collabora.com, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org
-Date: Fri, 11 Dec 2026 11:06:17 -0500
-In-Reply-To: <axwLkS5ZadCC4ElF@SMW015318>
-References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
-	 <axwLkS5ZadCC4ElF@SMW015318>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+Subject: Re: [PATCH v3 3/6] media: rkvdec: Use the DMA API to map SRAM RCB
+ buffers
+Message-ID: <20261211160748.GF2497031@ziepe.ca>
+References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
+ <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_080645_460093_37AFE04D 
-X-CRM114-Status: GOOD (  33.17  )
+X-CRM114-CacheID: sfid-20261211_080751_611172_2411EB74 
+X-CRM114-Status: GOOD (  13.86  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,105 +116,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 2026-12-11 at 08:41 -0600, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 08:08:11AM -0500, Radu Rendec wrote:
-> > Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
-> > property") added a root port node, including the "reset-gpios" node,
-> > which is now present in both the pcie0 node and its nested root port
-> > node.
-> >=20
-> > With more recent changes to the GPIO core, the pcie0 initialization
-> > fails. Because the same GPIO pin is referenced by two different nodes,
-> > the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
-> > which fails with -517. The error is propagated through the return path
-> > of the whole initialization stack, making the pcie0 initialization fail
-> > too. For the record, this is the (failing) call stack:
-> > =C2=A0 gpiod_find_and_request
-> > =C2=A0 devm_fwnode_gpiod_get_index
-> > =C2=A0 devm_fwnode_gpiod_get
-> > =C2=A0 pci_host_common_parse_perst
-> > =C2=A0 pci_host_common_parse_port
-> > =C2=A0 pci_host_common_parse_ports
-> > =C2=A0 imx_pcie_host_init
-> > =C2=A0 dw_pcie_host_init
-> > =C2=A0 imx_pcie_probe
-> >=20
-> > Remove the legacy "reset-gpios" node immediately under the pcie0 node.
-> > This breaks compatibility with older kernels.
->=20
-> I think we have to go through this way.
+On Fri, Dec 11, 2026 at 09:26:08AM -0500, Detlev Casanova wrote:
+> When an IOMMU is present, the SRAM RCB buffers are mapped with
+> iommu_map() directly in the device's default DMA domain, using the CPU
+> virtual address returned by the gen_pool as IOVA. That IOVA is not
+> reserved in the DMA API IOVA allocator managing the domain, so it can
+> clash with other DMA mappings of the device.
+> 
+> Use dma_map_resource()/dma_unmap_resource() instead, so that the IOVA
+> is properly allocated when an IOMMU is used, and the correct bus address
+> is used for the device when it is not.
 
-Thanks, Frank! Sashiko's reply [1] suggests that if the GPIO proxy
-driver (controlled by CONFIG_GPIO_SHARED_PROXY) is available at the
-time when the PCIe controller probing occurs, the device tree as it is
-today (with the duplicated pin reference) should work.
+dma_map_resource picks specific IOPTE attributes assuming it is a kind
+of MMIO, this driver is OK with it?
 
-I don't know anything about how GPIO proxy is supposed to work, and I
-haven't had a chance to look at the code yet (will do tonight and
-follow up here). But if that's true, making the GPIO proxy driver a
-prerequisite for this board on newer kernels may be less horrible than
-breaking backwards compatibility.
+Certainly map_resource is a better choice that iommu_map..
 
-By the way, can someone please educate me as to why Sashiko replies
-only to a subset of the email addresses in the original message?
-
-Thanks again,
-Radu
-
-[1] https://lore.kernel.org/all/sashiko-outbox-263497@kernel.org/
-
-> Frank
->=20
-> >=20
-> > Signed-off-by: Radu Rendec <radu@rendec.net>
-> > ---
-> > I'm sending this as a RFC because I'm not convinced it's the right way
-> > to fix the issue. Clearly the "reset-gpio" was kept in its original
-> > place to preserve compatibility with older kernels, which is now broken
-> > by the fix. But I don't have a better idea.
-> >=20
-> > One thing that comes to mind is that perhaps the GPIO core should not
-> > set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
-> > one is a descendant of the other. But that sounds more like a hack and
-> > it can easily create confusion and/or problems when that scenario is
-> > intentional and the GPIO pin really is used by both nodes.
-> > ---
-> > =C2=A0arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
-> > =C2=A01 file changed, 2 deletions(-)
-> >=20
-> > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/=
-boot/dts/freescale/imx8mp-evk.dts
-> > index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e49=
-85e187d7a2406f5fa 100644
-> > --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > @@ -819,8 +819,6 @@ &pcie_phy {
-> > =C2=A0&pcie0 {
-> > =C2=A0	pinctrl-names =3D "default";
-> > =C2=A0	pinctrl-0 =3D <&pinctrl_pcie0>;
-> > -	/* This property is deprecated, use reset-gpios from the Root Port no=
-de. */
-> > -	reset-gpio =3D <&gpio2 7 GPIO_ACTIVE_LOW>;
-> > =C2=A0	/* This property is deprecated, use power supply from the Root P=
-ort node. */
-> > =C2=A0	vpcie-supply =3D <&reg_pcie0>;
-> > =C2=A0	vpcie3v3aux-supply =3D <&reg_pcie0>;
-> >=20
-> > ---
-> > base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-> > change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
-> >=20
-> > Best regards,
-> > --
-> > Radu Rendec <radu@rendec.net>
-> >=20
-> >=20
+Thanks,
+Jason
 
