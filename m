@@ -2,66 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99972606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:26:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBEA606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ffK6/djU;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UU2LjSlS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QIUvT54K;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Pe4VLbgG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=enptkCBbgaYuQGBeCz4kHur9aTPUhPKoRsmfxI4zJY0=; b=ffK6/djU2465aU7ywDxj4yKOUy
-	FsTrJknAh6VCWmA4GM5DGINpGi8WsFSX42yE4foZus53y4VqFUF7wzUtYJOMlaKj2YcGwYqYlvFF2
-	9Nsp2Rqffz/ytvV8llDpqk+DZJXkz1hSVZfRTU8NZZxaQrGuOaq5q3kO9VSa83VYWjITm78E6whWj
-	jXS3AutvR0FKQa8eT0D+vTdkPaFs8MAHMgx2IcjtJDA2F6NF50Ve/PAtiP7OvBKKdPCPfSeRnb4GO
-	/aQZ7FyJsaFmIK+dvNxu3F2blcDi1G95XDoXhz07dl+CY6Td+Jqy7N4ViLrJWGIXYjlp/z+CMUjBZ
-	tm3mHrBQ==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=cRTOA67JXfXqZ817EZAccqNjPIZ2sSSB/mzfTvYUA9o=; b=QIUvT54KjxqV6g
+	kkeVpjxsDklKleBKWpwyno5nZVPXXnoaNcp7rVUbLclmqe2dhite9Z8rhzTiy+qBd9qtmvxFGtKaJ
+	xa/VVk7WZ6VlRIUhIW5Gd6PXdiebHpWFADMMH5DhuRGT4xJyf+Cd2pL6dijflhPBwvpZywqjp/lqq
+	ECEQ3HHwGNrj8I4wmt6DDkW5z8wNGxnU2pW9K+OveTmjyppEWCVUcpqPWk96A0wFXixrej/9d2ycM
+	z47pHHEWUlS4mdfTQqlIqcj7U9dVfS+FAkBUAeCZSYIVGXP/KaSRBnqhhyABJF24tt7/iVyxiA8UA
+	pawitVBq97xAYy/J11CQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Fy-00000001nhd-3wQG;
-	Fri, 11 Dec 2026 19:26:14 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Fv-00000001ng3-2zB6;
-	Fri, 11 Dec 2026 19:26:13 +0000
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2d33db;
-	Sat, 12 Dec 2026 03:26:08 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jassi Brar <jassisinghbrar@gmail.com>,
-	linux-kernel@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] mailbox: bcm2835: fix NULL deref in IRQ handler during probe
-Date: Sat, 12 Dec 2026 03:26:05 +0800
-Message-ID: <20261211192607.2249341-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	id 1xc6Hh-00000001oAj-0eiC;
+	Fri, 11 Dec 2026 19:28:01 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc6He-00000001oAG-0k6r
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 19:28:00 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3111D15A1;
+	Fri, 11 Dec 2026 11:27:54 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 196B13F9AB;
+	Fri, 11 Dec 2026 11:27:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797017276; bh=dBDbWGySWxVnFvMDsfnlDkOMR6hJ+RCe5DsEVJDs0VY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Pe4VLbgGGbKHuntro1K4qWtZPvNdxwz2iNBXmz2HHnoZ81rn9Y1W+ed8jm2kgkCQR
+	 EnxmJIU5pwN0EjzR3NgfJdA1whnxFUXWfvQzONwwtdOKABEpPxp6tgcqm4ENO5N58m
+	 7ZuruC2i1byFTfPAFKhvedMRXBwhjd8Ycoi9vICw=
+Message-ID: <d7f271af-be7b-4925-8249-304aa9497637@arm.com>
+Date: Fri, 11 Dec 2026 19:27:51 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26691e9e703a1kunm14a3a567eca7e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0gYVh8dHh0aS0xCQxpOQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=UU2LjSlSscQbC7leEbPiis/lzwbNhkJ83l3G3eqwvWz0aHHiZiewtSoBn5RvY6FigHnYMth8wlVI+rY2GtI8J1OuumZJDp4y0V9qxld5Wys9vX/wuN9CZ9CEGgv+sULju0/HRpdVpduX+6+tX7Hm5zIs5wlHfC/GGE9nWmSxa4k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=enptkCBbgaYuQGBeCz4kHur9aTPUhPKoRsmfxI4zJY0=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
+ Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Hendrik Brueckner <brueckner@linux.ibm.com>,
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-2-svens@linux.ibm.com>
+ <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+ <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+ <a875f435-ceed-47de-bfde-499e890e829f@arm.com>
+ <a794f755-c7cf-4da6-868a-b1bf13a36449@app.fastmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <a794f755-c7cf-4da6-868a-b1bf13a36449@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_112611_970501_A02DCEC5 
-X-CRM114-Status: GOOD (  16.79  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_112758_306396_2F6A6B19 
+X-CRM114-Status: GOOD (  46.33  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,114 +81,154 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-bcm2835_mbox_probe() calls devm_request_irq() at
-drivers/mailbox/bcm2835-mailbox.c:159 and allocates
-mbox->controller.chans at :170 (master b3b75d4f18c4).  The request passes
-IRQF_NO_SUSPEND but not IRQF_NO_AUTOEN, so __setup_irq()
-(kernel/irq/manage.c:1771) starts the line before devm_request_irq()
-returns and the handler can run while probe is still between the two
-statements.
+On 11/12/2026 1:53 pm, Arnd Bergmann wrote:
+> On Thu, Dec 10, 2026, at 18:24, Robin Murphy wrote:
+>> On 2026-12-10 4:02 pm, Arnd Bergmann wrote:
+>>> On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
+>>>>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
+>>>>> drivers install an iommu_mm object in an mm for such devices.
+>>>>
+>>>> Why? The first paragraph has just gone to pains to explain that whatever
+>>>> this is neither needs nor can even use a PASID, so why on Earth do we
+>>>> now need to do all this hackery to set up fake SVA just to allocate a
+>>>> fake PASID to then not use?
+>>>
+>>> The idea is that st64bv0 can only safely be enabled in a process that
+>>> has a valid PASID, because the same process can in theory use another
+>>> device over PCIe that does use the SMMU PASID feature.
+>>
+>> But why? Sure SVA (currently) depends on PASIDs, and it is logical that
+>> using ST64BV0 in conjunction with real SVA devices wants ACCDATA_EL1 to
+>> hold the one true PASID for the process, but what exactly is "unsafe"
+>> about using ST64BV0 in a process with _no_ SVA attachment, with
+>> ACCDATA_EL1 just set to 0, or maybe the regular ASID or whatever?
+> 
+> It's not necessarily unsafe, but it requires the architecture code to
+> know about it when enabling st64bv0 for a process.
+> 
+> There is a risk in enabling st64bv0 without a valid PASID if a
+> combination of things happen:
+> 
+>   - One driver provides user access to an MMIO area for use with
+>     st64bv0 without a PASID
+>   - A second driver provides access to another MMIO area on st64bv0/DMWr
+>     capable hardware that requires a PASID but the driver does not
+>     allocate a PASID or enable SVA.
+>   - A malicious userspace process manages to get access to both devices
+>   - The contents of the ACCDATA_EL1 are interpreted by the IOMMU
+>     as valid and allow the device to access physical memory somewhere
+> 
+> You can argue that this would be a bug in the device driver, in the
+> device, or in the iommu implementation.
+> 
+> The way I implemented it should at least avoid that specific attack
+> vector even when those bugs exist, by ensuring that any device that
+> accepts st64bv0 transactions can only go back to the address space
+> of the process it was called from.
 
-bcm2835_mbox_irq() takes &mbox->controller.chans[0] (:70) and hands it
-to mbox_chan_received_data() (:75), which dereferences chan->cl
-(drivers/mailbox/mailbox.c:152).  chans is NULL in that window, so the
-first access is a read of struct mbox_chan.cl at offset 16 of a NULL
-pointer:
+Which is why I suggested defaulting ACCDATA to 0 would be a pretty good 
+first choice (to be fair I probably shouldn't have brought the ASID 
+thing up at all). PASID 0 is conveniently already considered invalid by 
+the SVA layer and never used (due to common architecture limitations 
+that are unlikely to disappear). The way we configure any real Arm SMMU, 
+if a device sends a transaction with PASID 0 it would always be aborted 
+without ever getting anywhere near a translation process.
 
- BUG: KASAN: null-ptr-deref in mbox_chan_received_data+0x1c/0x50
- Read of size 8 at addr 0000000000000010 by task repro/85
- Call Trace:
-  <TASK>
-  mbox_chan_received_data+0x1c/0x50
-  bcm2835_mbox_irq+0x8b/0xe0 [bcm2835_mailbox]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_level_irq+0x120/0x250
-  handle_irq_desc+0x60/0x80
-  ...
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+But in general it's also pretty hard to reconcile "driver does not 
+allocate a PASID" with "[PASID is] interpreted by the IOMMU as valid" - 
+you would need an extra step where the driver which exposes a 
+(completely unusable) PASID-dependent command interface for which it has 
+neither allocated a PASID nor arranged appropriate configuration of 
+ACCDATA, has _also_ actually allocated and enabled a valid PASID on the 
+same device for yet another non-SVA (or at least more-privileged 
+process) context B, whose value is lucky enough to match the ACCDATA of 
+process A. That's more than a "bug" in my eyes - it would seem to need 
+conscious effort to design a driver usage model so implausibly bad to 
+even have scope for such security weaknesses.
 
-The interrupt is level-triggered and probe neither clears the pending
-message nor the receive enable bit, so the window is reached when the
-firmware or a previous kernel (kexec) leaves MAIL0_CNF bit0 set and a
-message in the FIFO before the driver binds.  Nothing on the path checks
-chans, the controller registration or chan->cl; the MAIL0_STA
-FIFO-not-empty test (:72) is the condition that lets the handler
-proceed, not a guard, and probe and the handler share no lock.  A driver
-binding is required, so an unprivileged user cannot reach this.
+Also beware that non-global PASIDs for non-SVA (or even just 
+non-ENQCMD/ST64BV0, e.g. [1]) usage are another thing of interest, so 
+whatever might be mitigated by reserving global PASIDs today might not 
+last long anyway.
 
-Moving the allocation earlier is not enough on its own: chan->cl is set
-only by __mbox_bind_client() (drivers/mailbox/mailbox.c:367), and no
-client can bind before devm_mbox_controller_register() at :174, so cl is
-NULL for the whole window wherever chans is allocated.  Clear MAIL0_CNF,
-which gates the receive interrupt, before the handler is installed - the
-write bcm2835_shutdown() already does at :106 - and move the chans
-allocation and the rest of the controller setup ahead of
-devm_request_irq().  bcm2835_startup() (:97) enables the interrupt again
-once a client is bound, and by then cl is set.
+>>>> The code appears to imply quite the opposite of that, since it
+>>>> apparently allocates the fake PASID from a range many orders of
+>>>> magnitude larger than the largest real PASID could be (in PCIe at
+>>>> least), and that's before we even consider that devices may not even
+>>>> support that much. Thus if anything it appears to have the maximum
+>>>> possible likelihood of _not_ being usable by "any other device".
+>>>>
+>>>> Yes I'm being pedantic, but things this non-obvious really warrant being
+>>>> explained properly.
+>>>
+>>> The allocation should normally get a small number that would work
+>>> for any type of IOMMU (or none). Unless I intentionally pick
+>>> the IOMMU_NO_PASID case, any limit would be artificial, though
+>>> maybe limiting it to a 20 bit number would make sense since that
+>>> is the largest that any PCI device can do.
+>>
+>> Sure, but "should normally" is still a long way from an unequivocal
+>> "can" - all it takes is for someone to tweak the IDA internals if it's
+>> found that some other kind of allocation pattern works even better ;)
+> 
+> This is a problem we already have if there are multiple PASID capable
+> devices that can be mapped into the same process but support a different
+> number of PASIDs. If the first one gets a PASID that is out of range
+> of the second one, iommu_sva_bind_device() fails with -EOVERFLOW.
+> 
+> I also realized that a malicious user may be able to deplete
+> the available PASIDs by creating a lot of processes and have
+> each one go through iommu_sva_bind_device().
 
-Fixes: 0bae6af6d704 ("mailbox: Enable BCM2835 mailbox support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/mailbox/bcm2835-mailbox.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Sure, I'm not suggesting SVA doesn't already have issues, just pointing 
+out that the implication that this fake-SVA scheme could somehow be 
+immune to them clearly cannot be true.
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-bcm2835-mailbox module built out of tree from an unmodified v7.3 source
-and bound to a stub platform device.  A kretprobe held the probe for 3 s
-right after request_threaded_irq(); inside that window a stub kernel
-thread called generic_handle_irq() on the line, the same path into the
-driver as a hard interrupt (handle_level_irq -> handle_irq_event ->
-__handle_irq_event_percpu -> action->handler).  The report above appeared
-in 4/4 runs.  With this patch the same test gave no report in 2/2 runs
-(the stub observed MAIL0_CNF cleared by the driver and did not deliver).
-The two failure returns left in probe (the chans allocation and
-devm_request_irq) both unwind through devm; no new resource needs to be
-released by hand.  checkpatch --strict reports 0 errors, 0 warnings and
-1 check (the alignment of the moved devm_request_irq() continuation
-line), the same check checkpatch reports on the unmodified file.  The
-order is the same on master b3b75d4f18c4, where the patch applies.
+>> I'll also point out that "SVA without PASID" is an actual use-case of
+>> interest for IOMMUs (i.e. just attaching an SVA domain as the whole
+>> device's regular iommu_domain), so in general we don't really want to
+>> conflate that with a different "not-SVA without IOMMU" notion either.
+> 
+> Makes sense, though "SVA without PASID" is also barely "SVA" depending
+> on your definition if that is independent of CONFIG_IOMMU_SVA.
 
-A reproducer is available privately on request.
+It would still very much be CONFIG_IOMMU_SVA, with all of the same fault 
+handling machinery etc., the only difference is that at the IOMMU driver 
+level we'd be installing the process pagetable directly as the IOMMU 
+context for that device, rather than via a PASID table, which at the API 
+level looks like regular iommu_attach_device(sva_domain), as opposed to 
+iommu_attach_device_pasid() which is all that iommu_sva_bind_device() 
+can do right now.
 
-diff --git a/drivers/mailbox/bcm2835-mailbox.c b/drivers/mailbox/bcm2835-mailbox.c
-index 0ca75c378a60..8098371e1545 100644
---- a/drivers/mailbox/bcm2835-mailbox.c
-+++ b/drivers/mailbox/bcm2835-mailbox.c
-@@ -155,11 +155,7 @@ static int bcm2835_mbox_probe(struct platform_device *pdev)
- 
- 	spin_lock_init(&mbox->lock);
- 	mbox->regs = regs;
--
--	ret = devm_request_irq(dev, irq, bcm2835_mbox_irq,
--			IRQF_NO_SUSPEND, dev_name(dev), mbox);
--	if (ret)
--		return ret;
-+	writel(0, mbox->regs + MAIL0_CNF);
- 
- 	mbox->controller.txdone_poll = true;
- 	mbox->controller.txpoll_period = 5;
-@@ -172,6 +168,11 @@ static int bcm2835_mbox_probe(struct platform_device *pdev)
- 	if (!mbox->controller.chans)
- 		return -ENOMEM;
- 
-+	ret = devm_request_irq(dev, irq, bcm2835_mbox_irq,
-+			IRQF_NO_SUSPEND, dev_name(dev), mbox);
-+	if (ret)
-+		return ret;
-+
- 	return devm_mbox_controller_register(dev, &mbox->controller);
- }
- 
+> Any suggestions for what you would call a device that uses st64bv0
+> to access a process address space without an IOMMU and needs the
+> instruction to be enabled? I can try to come up with a different
+> interface for enabling that, but it seems that the naming is the
+> hardest part here.
+
+Yeah, I'm rarely great at naming either, especially at this time on a 
+Friday... but it seems fairly clear that if we have known interest in 
+SVA-without-ENQCMD/ST64BV0, and now also ENQCMD/ST64BV0-without-SVA (or 
+indeed actual PASIDs), then the first step is probably making those two 
+things a bit more orthogonal. And I guess a catchy name for "the ability 
+for userspace to use the ENQCMD/ST64BV0 instruction at all as a 60-byte 
+store", as distinct from "the need for programming 
+IA32_PASID/ACCDATA_EL1 to virtualise a real PASID".
+
+Cheers,
+Robin.
+
+[1] 
+https://lore.kernel.org/all/20260520150743.727106-1-joonwonkang@google.com/ 
+- I'm sure the topic has come up a couple of times before that as well, 
+but I don't feel like digging through archives.
+
 
