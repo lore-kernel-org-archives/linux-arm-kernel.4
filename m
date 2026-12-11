@@ -2,95 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987DB606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 04:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9BF606A68D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 05:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fekaiWuN;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M312Vlg+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jJGDWwwX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqovHtDN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=BxNE0ZNxoH+9IEjNDNGTxtu13QS1jDeiD45jtljSYQM=; b=fekaiWuN/zwpeKkNLtkzB2G3iR
-	TqIYJlInMrmfDTJK87btp9ZAur9PjbL6mcO4UpVvBbO0nTH/ly+ShVLC39hOdXGdAY+lXtxBxch0I
-	icHiP2i61zyEXVZn8UIl9te3CsyUvlr+/ZhUFtdmk4g0PVRBdOHfzs/QW+3aqeWE2K+JZgLePqgAB
-	XpqnnLQ861UKC6d67IgMREdBLqoFapxhkp6G2AGvNqlA+eiCpCFWxUQeyAxJvhcF9g6XalTAl5zp6
-	L7Jwn1+K37fUmDfZwZK+n+6+yM2ZJRtYqHVhtnXRh7tnfzeV4MiGqLreudJSHroUUdjCgK4AygUXF
-	kd3LZOuQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2FjyV+vy6M30rW90P3muYGxWF7vja35s+Dfhaoea77E=; b=jJGDWwwXF8WjK2
+	udZQyP6yK4GtfwUWp8XGxDH9jqGszDGSua3vPezyksu+eeNMA6641wB6mQ1dXFW0+mcTR8Ba7hRqu
+	5SpJ2loOeawa6vcW5lYpzQBqWpKxdjov2ON/Hrhd6MZ1RgWJBqxrlnihDfhjeVhbXKWTK951oXaCX
+	niYhRN+8ZtNArXUVIlzHl5nM6CzqxU3rocDX+dA2/iOupB5tL8xtKdVSwQfRKxk2EJUfipfPGL/3T
+	hjKQzZ5DG2SM03f0HzuF1HlEeiqvxxn7Rd5HodkpuXayTfMBClzng2CWP25zBNYOruNpR4JY7w62a
+	7skAFlu/w/k/vE0i831Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbsgu-0000000HIre-2Fgb;
-	Fri, 11 Dec 2026 04:57:08 +0000
-Received: from mgamail.intel.com ([198.175.65.9])
+	id 1xbsk2-0000000HJHF-3VpO;
+	Fri, 11 Dec 2026 05:00:22 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbsgr-0000000HIqU-1t0h
+	id 1xbsk1-0000000HJH1-2OTb
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 04:57:07 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796965026; x=1828501026;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BxNE0ZNxoH+9IEjNDNGTxtu13QS1jDeiD45jtljSYQM=;
-  b=M312Vlg+og/JGAV1JTYI8viIImELueOxzvVqSdnQSkgw8fC8DBpUD1QT
-   7vQCpF4BvV5uaLdCG8oolYzUCyNKe1fMeXEKF8mtUifjIYbrqNO817IYs
-   V2QZDfqTHO/TbgG7fE7CT7XVca2y4/xJ6V0882GJJDGX8xmKLGbym/ytM
-   qjWQYxiUyrjVlviXhKsXvdG4CzJAdmz3FKmPDQUc2V+h6voFg2MbSXwKZ
-   Ue+MT4qL5QTQa1g7XOX6pCiIyd05coYtJ48yzXMpDztt0xqDGFDarfySp
-   1veQIf9D2hYSO7ZJ7q51Vs/SlZDj/2dtzQGVn19MntwSw6XAgsWNA7KQJ
-   g==;
-X-CSE-ConnectionGUID: WUI8/LKoQLOrh0LJS/Iakg==
-X-CSE-MsgGUID: neCIuyA2R8uqm/HkBjdciw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5906573"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5906573"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 20:56:37 -0800
-X-CSE-ConnectionGUID: M4HGvEDGRTK6Ursn551luw==
-X-CSE-MsgGUID: Zc3h1VlcR6+mzEBiN5IO9g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15539506"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 10 Dec 2026 20:56:32 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbsgH-000000008Pn-0LQT;
-	Fri, 11 Dec 2026 04:56:29 +0000
-Date: Fri, 11 Dec 2026 12:56:17 +0800
-From: kernel test robot <lkp@intel.com>
-To: Xu Kuohai <xukuohai@huaweicloud.com>, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Cc: oe-kbuild-all@lists.linux.dev, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Barry Song <baohua@kernel.org>
-Subject: Re: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when
- invalidating freed image
-Message-ID: <20261211124145.UvIgFAdW-lkp@intel.com>
-References: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
+	Fri, 11 Dec 2026 05:00:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4541A45982;
+	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272371F0093B;
+	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796965221;
+	bh=2FjyV+vy6M30rW90P3muYGxWF7vja35s+Dfhaoea77E=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=MqovHtDNxO08+w3Y14kF67Tr1SElg3whaG2mpzhsvEbh4USJLZOj2zW7RGY+iYxK9
+	 X0hT6sJYbOqXpobrmGxGAELNYcRkUyPL2olcvJo2vq9stYRJJMED9c49kncC9SD5Qk
+	 GCpDHB8FWQc3/YYSiK2BByKskjqxnRiF4t4E98evwIgrv5q1A45g9gT8uYDpgXDKL0
+	 1xbEkV2Naxs6H99TeZuSUyjYX9c9LwxlnR5pSHLXuJdSfxCty0c3v9NWln1QIpiaBb
+	 gggeMEi+c0jZEv29RJ6Z4kY4Ugp3pj2BsLz2D9/8AyXB9YRvFtfNiwg5PlUMu6pj4m
+	 6xMHTSFD3r+qw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA923800449;
+	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_205705_577425_E3FC909D 
-X-CRM114-Status: GOOD (  11.06  )
-X-Spam-Score: -5.2 (-----)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 0/2] net: stmmac: dwmac-socfpga: Add Agilex5
+ TSN
+ GMAC support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179696521964.4077431.3799510272593781705.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 05:00:19 +0000
+References: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
+In-Reply-To: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
+To: Muhammad Nazim Amirul Nazle Asmade
+ <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, maxime.chevallier@bootlin.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ dinguyen@kernel.org, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,35 +84,34 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Xu,
+Hello:
 
-kernel test robot noticed the following build warnings:
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-[auto build test WARNING on bpf-next/master]
-[also build test WARNING on arm64/for-next/core bpf/master linus/master v7.4-rc6 next-20261210]
-[cannot apply to linux-review/Xu-Kuohai/bpf-Defer-instruction-sync-to-the-end-of-load-time/20261206-092342 bpf-next/net]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+On Wed,  2 Dec 2026 21:08:58 -0800 you wrote:
+> From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+> 
+> This series adds support for the gmac1 TSN port on the Intel SoCFPGA
+> Agilex5 SoCDK TSN Config2 board.
+> 
+> The TSN port (gmac1) connects to its PHY through a GMII-to-RGMII converter
+> implemented as FPGA soft IP. The converter presents GMII to the MAC and
+> adds both RGMII TX/RX delays, so the MAC interface selector must be set to
+> GMII and "rgmii-id" is the only valid RGMII phy-mode for this port.
+> 
+> [...]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Xu-Kuohai/arm64-cacheflush-Avoid-migration-between-ISB-and-sending-IPIs/20261210-162957
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-patch link:    https://lore.kernel.org/r/ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai%40huaweicloud.com
-patch subject: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when invalidating freed image
-config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261211/20261211124145.UvIgFAdW-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211124145.UvIgFAdW-lkp@intel.com/reproduce)
+Here is the summary with links:
+  - [net-next,v3,1/2] dt-bindings: net: altr,socfpga-stmmac: Add altr,socfpga-stmmac-agilex5-tsn compatible
+    https://git.kernel.org/netdev/net-next/c/9974fd11f05a
+  - [net-next,v3,2/2] net: stmmac: dwmac-socfpga: Add support for Agilex5 TSN GMAC with FPGA converter
+    https://git.kernel.org/netdev/net-next/c/92c4366a7bc8
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211124145.UvIgFAdW-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> Warning: arch/arm64/kernel/patching.c:193 expecting prototype for aarch64_insn_set(). Prototype was for aarch64_insn_set_nosync() instead
-
+You are awesome, thank you!
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
 
