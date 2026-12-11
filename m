@@ -2,105 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30ECB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5D9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IoKtVv+s;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cjgau0/n
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lhqoCtBT;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VXxoTVqt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=; b=IoKtVv+swGb8E6
-	IxCAenSvrUuLNjUcIJWqVERZynzcLLXoQ6vuxfHHQ94lH3TGA4o978pOFD0wdN41lieJp0Eugl9tn
-	vRWpS5jhzQatH7fsARf4p64B4AHqmNP9jYg8+Eeqdhb26FWWkQoj7YlF9Qr9W75Sfcs3zzqYfsnBV
-	h54ZYuXd73COnCn569I57KpxqKmhdGvhEajPvrJHp1G+jNTnrMO08HEIkj7cmhthLgoSjqmC9pwGz
-	IzdDMwvKgoPDgUOrGGyDM9Ulg5INPxCwmkicfl1mlU279LH3/e60+581jfq5BC8uReAlmXdoQhQMT
-	BCFIypsNsGgrGMYJXasw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ZUeHkVN/u3FWRm/OPh4Ft6vcMOs5uEauwUyzmeEzx64=; b=lhqoCtBTHCDfiZzxvXnlFGvXkV
+	gRGEdTCJUeLFWmvt9DzA9sovI8ivhtiujx+46QQ/4RGCDVN8GCdtYFnbiMNyth5M+TvQ2AXkcqGL3
+	CZyo8+kA7UklPGMa+2CQbZ/BRVcLwyxdbxeMjwRuuON4gtB2dAmmlXKO2dJUIe1f1IujY/hOhlx5W
+	5Pts2HhK5Gx3Pw3BLUdttJXJnOCs36+f14aOUhvsPfOwo8meGDjYDV4FXTgt5WhioFkkmT9TDa1Pu
+	9de784yBchE8R3QEQmIbE6NHMF8925Hqeax7LtCAdHRjFZW4hjBALD6XoYoYHxH+UvKOA+Tc/6miB
+	AZ12QUqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbp4w-0000000Gy4B-0DmO;
-	Fri, 11 Dec 2026 01:05:42 +0000
-Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
+	id 1xbpDO-0000000Gz9J-2D6v;
+	Fri, 11 Dec 2026 01:14:26 +0000
+Received: from mail-dy1-x1346.google.com ([2607:f8b0:4864:20::1346])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbp4c-0000000Gxio-46mv
+	id 1xbpDM-0000000Gz8y-28cj
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 01:05:25 +0000
-Received: by mail-pl1-x631.google.com with SMTP id d9443c01a7336-2f402a5e13bso2311665ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 17:05:22 -0800 (PST)
+	Fri, 11 Dec 2026 01:14:25 +0000
+Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-30bcb065bfdso370337eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 17:14:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796951122; x=1797555922; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
-        b=Cjgau0/nKZrc7eBbRXuSM/+agfua460VLMHKLgX2EdWeK0zIa7qJLHdspu88v4b2+Q
-         auTJRI48LVC1+o7lwziJC0PxHbcsuyv04dd5yH9mUCjLUSxTNFAC2vipeefsegNHZ026
-         LcUinJk9PM7EgxTfw91v8kN0n9EJxAVm8H0oOkVsppwE1BfskuFgmVebcwOJKwgul4T+
-         xxFO6W6sFvjxu7R1SmPgKi9dOIy6NJ7Mf92ocqkxdasA29zwBn/SVEjNB7c+8iCbFSts
-         mZv8WdnuKd2BC0w8xN2tDkxsR/pJg6WmIGjWSyeS1tagdmO8necwEapTFhhNYcL6LDQf
-         zxYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951122; x=1797555922;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1796951663; x=1797556463; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
-        b=YJuRHVzNe1IJU8H9RdgRMjNDKmffYGkKJSissEBBDW41pKOwIXq64z/YhSKq6Ie+h8
-         9OpGqS2xXfSkfqDRv2JWwIRJxyPcDX+7vj5lsViyNOmgHE3501hr/Qca+qBlyqxbXfw3
-         sC/pYg0RFu/4w3EL5iUrE9O7BbtV7Y8iwiVnYr+nt6Ih8ZWEcF4xYxFDf043Z7My+9Y8
-         l2IDfo+TrSOPLnJ+4zWhSk3dL6K0S2v2AK1Us55z71GYFfYDi6F0JY5cVlWB+GCFaCFz
-         ADUE8d+TOSeWCvRu/5z7qSSihdogNV0MNbnhJ5zwuXK3/wy2/YQeuPuVuHEs6H84Ydtq
-         6RSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGnz5dH2Kpg7tsCEIGMUYz3rqLlG08YDOTkCW6BEVaeePecfL1jOFysdnotOOjwSrXtQ3pPIpkEW6eG4JAlud6t@lists.infradead.org
-X-Gm-Message-State: AB4q+uGzA+BPI93o7qoHY9wWJn/nfPEk7yHl+sLY+DTdgDswUe1ILK5N
-	lZQgxP/bgrklBSqusMuQrtcH/1aOY3g48lvJVG8OyLFWCSu5CGezAXc1
-X-Gm-Gg: AZFdTZcNZu+iM5Vel0qpAES4UOS6Yq0k9NoelCvH6XcW+eqwiRiuvpGX1GG61bP/TS+
-	tERFirNvns9stFrIbuBAINk6pqDwTKnFXoK7C5pu4LSVMLPVMqsXDsxzkQWIdBU4cKzT4oUqGhT
-	8TRuALgBpND6iDi6RmLUoNcL7/MYnEi70pE4M6QukZ3eRbMle/6Wka1QF9/Tg3E3muyJHmqw7m7
-	Vk8J2LxuQogdBdJB9Bh+XCQSs6Y6eeVb3c0VuhKjALSZj4BE5hYZgL1Q/r+b/zQ7IwPSyQcOn9f
-	MufdkJ0Xg85CPKC0YzyUisGzCFDdmrBjxOjM5trmdTkJGCRkolPfx28TAsJOsZ73Y+BXnYzNdCt
-	aHadc/HCEIW8W+94an172hfnu1qjtbf3B1zpb8Fkp45/apFHK2Usqw6Exu6QJi++wsGYOF9ZZvd
-	eZldrvtkTJs9VTwmC9EGc1bTYgS76p4gWv80WI81k0KHOT3L6eGJvfGOHU5Al4l6QzJY6Cj++v1
-	U7LWFXpcr7GmM8thngPgPocGKCqIvKdpS16QelzXzsOWjW5Bl9yjnaqaVecAamuJwIAuvNF5bK2
-	hEHzKc98u0X7PiKP6OTwWzr9ag5dlQXieGg6h+/F7d5eBpN1x9XjuCn/bc/JDJARyoiL5Ps5KdU
-	n5wZwDniSj/fgKeNwC15VjSaE9F7z6Rmemlt5/fFJReLCtZljUCIbHT73XM/rAkbGra/2GKI+bj
-	aRuO8tdf6E3Jryjj3EC39OO35e82rQKmVdSvYitQ==
-X-Received: by 2002:a17:90b:4a03:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b8ba6d7c40mr811618a91.14.1796951121959;
-        Thu, 10 Dec 2026 17:05:21 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:05:21 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v2 8/8] wifi: mt76: mt76x2u: release the ROM patch semaphore on every exit
-Date: Thu, 10 Dec 2026 17:05:05 -0800
-Message-ID: <20261211010505.625785-9-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211010505.625785-1-rosenp@gmail.com>
-References: <20261211010505.625785-1-rosenp@gmail.com>
+        bh=ZUeHkVN/u3FWRm/OPh4Ft6vcMOs5uEauwUyzmeEzx64=;
+        b=VXxoTVqtbFIAv+uSYIE6LDv/64D94QZktr2Pob1CjuOfuQbSUBvzHIw8VfFWPT5VKZ
+         /CpIqQuI9JdRAkx4L2mu69RLTgtbHzOikITm8LT4Zk7CDAFKgkmgeKV5JxQRP9wrWGRT
+         QY9WSRFrNTTouL/X1a8L1qMOsiOcz6Mw7lwkpKua9aoTFe5LXeP9hVzN4b1YCNVGWcDo
+         dXeJmST6Hl1ZNEHxdPZhwSb73/Gc4M2bovvOhT2/hyjlavuYSzzZArikUoNEcw+T8omp
+         xZ/dy5BbHWIi+kBc/Z8gOQcWNESCvBlTV8mVLa5SSqJG/xkhf+DYBPflw5bnRzkcGlQY
+         Stig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796951663; x=1797556463;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZUeHkVN/u3FWRm/OPh4Ft6vcMOs5uEauwUyzmeEzx64=;
+        b=ookYzP/HemrpbPNfzDIDw2zjdtRdKlajcOdJQsGYiAObbVKdFJDfgcZ/93o0x0p3zQ
+         RMQJb2pTHeOoiw22jDdZ431oSbk0wQFA40VrerZvmKYErAIm75AHQ6zdP5iiA69pp3Lh
+         YifPPysJSOQjqeWOuRAwv1HxIFBeMFwvFTiq1ofaB9c0R2P4SzI9Uk4wBjRU92iCQ3XF
+         nGwJkg3SkQiyTi3z3isHr/H4Avkk/iwD8Wq0p+NZHG/M52wnyd0DM+0OC3zBwTRX5Xx/
+         sVvus4BhcPcNV98uWz9lxvzeUP+QH9vt3g98njre33zGk4l4hDsUqgztOg5knnQ0Yak8
+         Kxvg==
+X-Forwarded-Encrypted: i=1; AL+hErFXA7w+Q6TVtlIYGJRaS5V4C8kdwPiB+yKFRVT4xz5D68KmIw5I5GQjYX57e8mHsK7KRf+bBoC3EFVAHbqoPzNn@lists.infradead.org
+X-Gm-Message-State: AB4q+uEZgRhzKlKEY8olkK5QhinFzMg2viEy3KXtgQEK+G+lCoTtXxJX
+	O77CqMBkM6mJ3RlPhyldDGsY7WaNOZNSlF9VFrYNTgUCzz9AnKTj36yNdnw0v8/Zldu36nazyiy
+	my9P05g==
+X-Received: from dycag18.prod.google.com ([2002:a05:7300:fa12:b0:389:e648:bde3])
+ (user=yuzhao job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4587:b0:386:95e7:8497
+ with SMTP id 5a478bee46e88-389e368c3d0mr903039eec.28.1796951662453; Thu, 10
+ Dec 2026 17:14:22 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:14:19 -0700
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261211011419.3785272-1-yuzhao@google.com>
+Subject: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
+From: Yu Zhao <yuzhao@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, liulhong617 <liulhong617@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Yu Zhao <yuzhao@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_170523_842231_6B9B6FB6 
-X-CRM114-Status: GOOD (  17.87  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_171424_550407_3FAC4890 
+X-CRM114-Status: GOOD (  17.10  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,72 +89,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On parts other than the MT7612U, mt76x2u_mcu_load_rom_patch() takes
-hardware semaphore 3 before checking whether the ROM patch is already
-applied. When it is, the function returns without releasing the
-semaphore, and so it does when the firmware request fails. The
-semaphore survives a warm reboot, so on the next probe the poll for it
-times out and the probe fails:
+Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
+reserved memory") rounds each memblock range inward to page boundaries
+in map_mem(), so that a no-map reserved-memory region that isn't page
+aligned doesn't end up in the linear map.
 
-  mt76x2u 2-1:1.2: could not get hardware semaphore for ROM PATCH
-  mt76x2u: probe of 2-1:1.2 failed with error -110
+However, the sub-page fragments that this leaves unmapped at either end
+of a range are still free in memblock. An early memblock allocation can
+then return memory that isn't in the linear map, and the kernel faults
+on the first access to it. For example, a 128-byte no-map region at
+0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
+unmapped but free, and the kernel crashed early in boot when it zeroed
+memory that alloc_reserved_mem_array() got from there. The page
+allocator isn't affected, as memblock_free_all() only frees whole pages.
 
-This matches the report: the first boot applies the patch, the first
-reboot finds it applied and leaks the semaphore, and every later boot
-fails until a power cycle.
+Reserve the unmapped fragments in map_mem(), so that memblock doesn't
+allocate from them.
 
-Leave through the label that releases the semaphore, as the PCIe
-version in mt76x2/pci_mcu.c does.
-
-Only build-tested: on the MT7612U the semaphore is not taken.
-
-Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-Link: https://github.com/openwrt/mt76/issues/471
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
+Cc: stable@vger.kernel.org # v7.3+
+Signed-off-by: Yu Zhao <yuzhao@google.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/arm64/mm/mmu.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-index 9102be1803b7..ceb8896a53a2 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-@@ -59,8 +59,8 @@ static int mt76x2u_mcu_load_rom_patch(struct mt76x02_dev *dev)
- 	bool rom_protect = !is_mt7612(dev);
- 	struct mt76x02_patch_header *hdr;
- 	u32 val, patch_mask, patch_reg;
--	const struct firmware *fw;
--	int err;
-+	const struct firmware *fw = NULL;
-+	int err = 0;
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index 19459a4a870a..bb00859bafcd 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -1227,6 +1227,8 @@ static void __init map_mem(void)
  
- 	if (rom_protect &&
- 	    !mt76_poll_msec(dev, MT_MCU_SEMAPHORE_03, 1, 1, 600)) {
-@@ -79,12 +79,12 @@ static int mt76x2u_mcu_load_rom_patch(struct mt76x02_dev *dev)
- 
- 	if (rom_protect && (mt76_rr(dev, patch_reg) & patch_mask)) {
- 		dev_info(dev->mt76.dev, "ROM patch already applied\n");
--		return 0;
-+		goto out;
- 	}
- 
- 	err = request_firmware(&fw, MT7662_ROM_PATCH, dev->mt76.dev);
- 	if (err < 0)
--		return err;
-+		goto out;
- 
- 	if (!fw || !fw->data || fw->size <= sizeof(*hdr)) {
- 		dev_err(dev->mt76.dev, "failed to load firmware\n");
+ 	/* map all the memory banks */
+ 	for_each_mem_range(i, &start, &end) {
++		phys_addr_t orig_start = start, orig_end = end;
++
+ 		/*
+ 		 * for_each_mem_range may return sub-page-aligned boundaries
+ 		 * after memblock_mark_nomap() splits regions at byte precision.
+@@ -1234,13 +1236,19 @@ static void __init map_mem(void)
+ 		 * which could accidentally map no-map memory on the boundary.
+ 		 * Round the mappable range inward: start UP, end DOWN, so
+ 		 * that the mapped area never overlaps with adjacent no-map
+-		 * regions. The cost is at most one page of unmapped gap at
+-		 * each boundary.
++		 * regions, and reserve any unmapped sub-page gaps so memblock
++		 * does not allocate unmapped memory from them.
+ 		 */
+ 		start = PAGE_ALIGN(start);
+ 		end = end & PAGE_MASK;
+-		if (start >= end)
++		if (start >= end) {
++			memblock_reserve(orig_start, orig_end - orig_start);
+ 			continue;
++		}
++		if (orig_start < start)
++			memblock_reserve(orig_start, start - orig_start);
++		if (end < orig_end)
++			memblock_reserve(end, orig_end - end);
+ 		/*
+ 		 * The linear map must allow allocation tags reading/writing
+ 		 * if MTE is present. Otherwise, it has the same attributes as
+
+base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
 -- 
-2.56.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
 
