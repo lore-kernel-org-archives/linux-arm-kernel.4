@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9113606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F65606A6AF
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 18:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nzhVAWLa;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BnFwi3mv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mibtRYH0;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G/tRN4rN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ejgl9wZ0Pi4pTQQYIQUtH96aY4bADG045jRYdvWrw58=; b=nzhVAWLatJICxS4nTsnFLL7frn
-	bsp1WyhR8i0VLDwlxVyQhj/4xpL0Vjpp2GkxBgeUV3506TEfUjUmyHHX/izOXu+yMsWtnF676c5aJ
-	iEFxgJLFRf8fsgU31bQbiPZaO4i9O4PTzQUGimbPkUqzy4m27m/SE875h+0RumboVPl3k8MdkbgZT
-	ewO+9PLiL+CsH1Mr+ElLUTFXmnhiibaTnlzOfqxcgqKjlgy4kihPtpFDkpQ5YGfznfvyW6+JjG3yI
-	0xkgh183BMvH/i/2kuh+/AA+9subTS9ZJc5hAqVHvHi+vRUKibfRusgyXNYHjNwC3hBJPtg0veKEC
-	v1SNdKPQ==;
+	bh=l5UpizNLxZ7OalHrKzdDK3Hi/od9F2q+ScBJnXo1dkQ=; b=mibtRYH0/hmDnKKZueDjlXVxmw
+	xTWShdkD80EehxTxvGiAYe5um+GUFPrYOljbt81+1gcKR0QBCWeY/cI/wBcYPJuN/rE6YL9xGfWSf
+	1XTTjPoSzkH2KGUYddGKmLDI0EsvVL/Gv0wuQnMsbzN9Dc+Uj7tTozgRZ2umGS0cr3bfag/pfucyC
+	S5Sd8Y/1/8ApmwI+ykpUmwcSNb7R923uu0hQL1ht6c1TiZR+yXhdTqu31NqRLtzvujcJtNt5HzXqS
+	+SYN9WyWh4TQelUMEOtvVPhXdfvWoRuTEEIGXu8WsKfAbIvx0sBSy2UYgvM4DkYm4o1SsCFVib4lT
+	FfaE2lkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5HA-00000001dlL-0JYS;
-	Fri, 11 Dec 2026 18:23:24 +0000
-Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
+	id 1xc5HJ-00000001e2Z-219N;
+	Fri, 11 Dec 2026 18:23:33 +0000
+Received: from mail-ot1-x347.google.com ([2607:f8b0:4864:20::347])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5Gf-00000001d9j-1OHu
+	id 1xc5Gz-00000001daX-1Y3p
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 18:22:55 +0000
-Received: by mail-oi1-x247.google.com with SMTP id 5614622812f47-4c7f887ac6bso2409263b6e.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 10:22:52 -0800 (PST)
+	Fri, 11 Dec 2026 18:23:20 +0000
+Received: by mail-ot1-x347.google.com with SMTP id 46e09a7af769-8642a91b400so1480810a34.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 10:23:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013372; x=1797618172; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797013392; x=1797618192; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ejgl9wZ0Pi4pTQQYIQUtH96aY4bADG045jRYdvWrw58=;
-        b=BnFwi3mvPIOdiMzMrMn11larPmkCWzjRhbnZ5aOZq9Ph9muP6yOTzBj9gz3VmJ26nt
-         WxNOHdUOsnRPqCbENUJA7jIkU7EVagnEQ6H0VE7w9vq2Jlpu0CIFEk9VnWuisw9i4Qim
-         byoYl4XqIRoovOINSThaTBv1WcCh/LHZT+FaSag42tZXG5cgZlQsIY4xp8EQ95vgy6kF
-         xHTQta9aGoFGpJROsHwm7nwOg8M/5kUYBBBsrx3V2+HXgvoUCrIOumpwoF/2rcnK9qZz
-         klT2CUtgTrr6ERjRHP1R+lsc2ixohU9jaf6xcCGLpg2FIxyz4zUl0f+yaXFfA745ib8c
-         G30A==
+        bh=l5UpizNLxZ7OalHrKzdDK3Hi/od9F2q+ScBJnXo1dkQ=;
+        b=G/tRN4rNllmD7nNoLGOQ2TuvR6aPxNQuZ69A5Aqx3Mix+9bAekDwdJx4MyGENY+M8Q
+         a5K6Ynv2y0fSLNuC4j40WRKrbu9iJyxRQb+QTA5zaFWTo/mgBTejozoClTEFx1fQGQyt
+         o0/w2Q7Jo0V1wWv+8WSoH5/H7fdc42yPSKKJ/uaBfyAjRPLz4kC35asoVxZ0f7QL0Tgo
+         eyBb0R9Xb5vZzn3heC3ui4kN/oBr1i7+lY2vnFA4DHWPiPEjRIumCGNUwrUWBwv7kGwG
+         Ro2e4mK3TDg7HdlIr6wLXQ7I//KQpjFQXDNMyCpmao92sAKXVDtMkrTkLpSO11TCJ0oQ
+         5ZIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013372; x=1797618172;
+        d=1e100.net; s=20260707; t=1797013392; x=1797618192;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ejgl9wZ0Pi4pTQQYIQUtH96aY4bADG045jRYdvWrw58=;
-        b=h3w8Y4BOSS20mZr3bM51oUdYNOE+FbSgE6Oier8nwPgX4wLZhbxfg9hbsOF/T+LSio
-         V4NQ6g/Y70YBr6v3jULbnVtEFWpqXMOCio+jKCXJg+gPv5F/wipBalSNj3ViYqueUkev
-         BUwo5ITE8PJ2rJQkmGyHhuNvzufINQMTFu7rTlQUsXBN79oM67bn/9+dU9MM73OuHkfO
-         fg3xK3ZytGAncpVzTVGsnxpkTlWg2NS4vvfjBd+W8kuXUq9vTx9KA0H1KEk9fnNwk0o1
-         eSZ/ByiK3PB2U0QLXOBD6HsYUA5PQTL7+FWR4mU9OFfndBgMo6p3hlbwIlQ0gt3tO9fX
-         gafg==
-X-Forwarded-Encrypted: i=1; AL+hErHP1Mu1h58d9laRSnnd+MSLHF7Z1SIGK0P7FCKJznjp9DGLCKFhqwYyxQ/sE1a9oy+ObxHqVhqGmcuvddB6CxnE@lists.infradead.org
-X-Gm-Message-State: APuU4Z8jC3T8ieZKGEvxack1sUnevDWxJMTl0YbpqkflKxm2FUOcYip/
-	ad9xrTXy83DNujNycjeuBRASHDKdgIPy2H/k5TkhFUJ/oVwQralL7yZntP/9VlYASA37lNBw5EP
-	y29yx8lU1pjZ0PnNQOQ9VojV9lw==
-X-Received: from iong16.prod.google.com ([2002:a5d:8c90:0:b0:9b6:e72f:c47b])
+        bh=l5UpizNLxZ7OalHrKzdDK3Hi/od9F2q+ScBJnXo1dkQ=;
+        b=DRAJN+aS6UfnNTFvgVsnHY8PZH0Kb/GlEI2oDkD6KErtUuAZJWa5M00EUXo84iB+wX
+         ugyg0kV5AKClm0O7qyfiuilUDiPKxTybgP1H2t5/xNXrGdfvdQXexNMEqXyIaRCK1bQ8
+         dbbnOaQZqOmwIVoxbvsLG3T7JTzojenP8ucuX2BjbAsv7MlrtzWahc2mWrzD6Vxaaga7
+         kud9XuMzZ9UeKTzly27UaCqK4s7ElincM4C2DrbhSULj8ZzL85ejEVqpJpzhL/8/srzr
+         OzCpfcdu4IDHacwKSDXtlH77RcXkeUUj1gI857bZGR50EeQOs7xjxGXGZ8e4JrpWENLj
+         wGDQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9AnDIxI+UN8tnS1TkInJJkGatoSU/c7ZfKJ210ZC/UvRtd7NjuhLK6P1xCW7ElJBmx+Gd0kYcYD2ygwgRstrf@lists.infradead.org
+X-Gm-Message-State: APuU4Z+K/CjsXOZlhPCFdGfywjYDHoz3LicHghqOemJJHm6FkNdHwTUC
+	9GQs041Qzc2K5+GiuM0Pqtomzh9MMiy/C09jCR3dJaCp0V4iV3Arh4aSNbM2Ps8Mt2/PX5OEQkT
+	ll5A/JXWNcFbIZLMvyDBb5wHjvA==
+X-Received: from ilbep9-n2.prod.google.com ([2002:a05:6e02:2a09:20b0:51f:7667:1233])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1583:b0:571:c073:74a1 with SMTP id 5614622812f47-57fc5e791b8mr3776390b6e.6.1797013371618;
- Fri, 11 Dec 2026 10:22:51 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:19 +0000
+ 2002:a05:6809:35c:10b0:572:6ee:8b65 with SMTP id 5614622812f47-57fc5e86e30mr2721403b6e.3.1797013391751;
+ Fri, 11 Dec 2026 10:23:11 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:29 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-13-coltonlewis@google.com>
-Subject: [PATCH v11 12/31] KVM: arm64: Set up FGT for Partitioned PMU
+Message-ID: <20261211182238.2460233-23-coltonlewis@google.com>
+Subject: [PATCH v11 22/31] perf: arm_pmuv3: Handle IRQs for Partitioned PMU
+ guest counters
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -88,8 +89,8 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_102253_439836_6D8E359C 
-X-CRM114-Status: GOOD (  15.65  )
+X-CRM114-CacheID: sfid-20261211_102314_806783_EB41C2CC 
+X-CRM114-Status: GOOD (  16.73  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,155 +110,182 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In order to gain the best performance benefit from partitioning the
-PMU, utilize fine grain traps (FEAT_FGT and FEAT_FGT2) to avoid
-trapping common PMU register accesses by the guest to remove that
-overhead.
+Because ARM hardware does not directly inject PMU PPIs into guests,
+overflows on partitioned guest counters raise physical PMU interrupts
+that enter the host's armv8pmu_handle_irq() handler.
 
-Untrapped:
-- PMCR_EL0
-- PMUSERENR_EL0 (outside nested hypervisor context)
-- PMSELR_EL0
-- PMCCNTR_EL0
-- PMCNTEN_EL0
-- PMINTEN_EL1
-- PMEVCNTRn_EL0
-
-These are safe to untrap because writing MDCR_EL2.HPMN as this series
-will do limits the effect of writes to any of these registers to the
-partition of counters 0..HPMN-1. Reads from these registers will not
-leak information from between guests as all these registers are
-context swapped by a later patch in this series. Reads from these
-registers also do not leak any information about the host's hardware
-beyond what is promised by PMUv3.
-
-Trapped:
-- PMOVS_EL0
-- PMEVTYPERn_EL0
-- PMCCFILTR_EL0
-- PMICNTR_EL0
-- PMICFILTR_EL0
-- PMCEIDn_EL0
-- PMMIR_EL1
-- PMUSERENR_EL0 (in nested hypervisor context: writes always, reads when
-  guest MDCR_EL2.TPM is set)
-
-PMOVS remains trapped so KVM can track overflow IRQs that will need to
-be injected into the guest.
-
-PMICNTR and PMICFILTR remain trapped because KVM is not handling them
-yet.
-
-PMEVTYPERn remains trapped so KVM can limit which events guests can
-count, such as disallowing counting at EL2. PMCCFILTR and PMICFILTR
-are special cases of the same.
-
-PMCEIDn and PMMIR remain trapped because they can leak information
-specific to the host hardware implementation.
-
-Under nested virtualization, a VHE L1 hypervisor executes both vEL2 and
-L1's userspace (EL0 with HCR_EL2.TGE=1) inside is_hyp_ctxt(vcpu) without
-exiting to L0 across ERET and SVC transitions. Trap PMUSERENR_EL0 writes
-via HDFGWTR_EL2 in is_hyp_ctxt() so L0 can recompute MDCR_EL2 traps
-whenever L1 enables or disables EL0 PMU access, and trap PMUSERENR_EL0
-reads via HDFGRTR_EL2 when guest MDCR_EL2.TPM is set so MRS PMUSERENR_EL0
-from L1's userspace is forwarded to L1.
+Update armv8pmu_handle_irq() to read PMOVSCLR_EL0 without blindly
+clearing guest overflow bits:
+- Pass pmovsr to kvm_pmu_handle_guest_irq(), which clears guest-reserved
+  overflow bits in hardware and accumulates them atomically into
+  vcpu->arch.pmu.pmovs_pending so vCPU context drains them into shadow
+  PMOVSSET_EL0 outside interrupt/pseudo-NMI context.
+- Mask out guest-reserved counter bits before clearing and processing
+  host perf overflows, returning IRQ_HANDLED early when only guest
+  counters overflowed or no host events are active.
 
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- arch/arm64/kvm/config.c | 58 ++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 55 insertions(+), 3 deletions(-)
+ arch/arm/include/asm/arm_pmuv3.h   |  6 ++++++
+ arch/arm64/include/asm/arm_pmuv3.h |  5 +++++
+ arch/arm64/kvm/pmu-direct.c        | 25 +++++++++++++++++++++++++
+ drivers/perf/arm_pmuv3.c           | 29 ++++++++++++++++-------------
+ include/kvm/arm_pmu.h              |  2 ++
+ 5 files changed, 54 insertions(+), 13 deletions(-)
 
-diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-index 6f668148ccc11..53b753e81de85 100644
---- a/arch/arm64/kvm/config.c
-+++ b/arch/arm64/kvm/config.c
-@@ -1893,12 +1893,64 @@ static void __compute_hfgwtr(struct kvm_vcpu *vcpu)
- 		*vcpu_fgt(vcpu, HFGWTR_EL2) |= HFGWTR_EL2_TCR_EL1;
+diff --git a/arch/arm/include/asm/arm_pmuv3.h b/arch/arm/include/asm/arm_pmuv3.h
+index 46bdf452b1844..8ad4b34bed7d7 100644
+--- a/arch/arm/include/asm/arm_pmuv3.h
++++ b/arch/arm/include/asm/arm_pmuv3.h
+@@ -180,6 +180,11 @@ static inline void write_pmintenset(u32 val)
+ 	write_sysreg(val, PMINTENSET);
  }
  
-+static void __compute_hdfgrtr(struct kvm_vcpu *vcpu)
++static inline u32 read_pmintenset(void)
 +{
-+	__compute_fgt(vcpu, HDFGRTR_EL2);
-+
-+	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		u64 set = HDFGRTR_EL2_PMOVS |
-+			  HDFGRTR_EL2_PMCCFILTR_EL0 |
-+			  HDFGRTR_EL2_PMEVTYPERn_EL0 |
-+			  HDFGRTR_EL2_PMCEIDn_EL0 |
-+			  HDFGRTR_EL2_PMMIR_EL1;
-+
-+		if (is_hyp_ctxt(vcpu) &&
-+		    (__vcpu_sys_reg(vcpu, MDCR_EL2) & MDCR_EL2_TPM))
-+			set |= HDFGRTR_EL2_PMUSERENR_EL0;
-+
-+		*vcpu_fgt(vcpu, HDFGRTR_EL2) |= set;
-+	}
++	return read_sysreg(PMINTENSET);
 +}
 +
- static void __compute_hdfgwtr(struct kvm_vcpu *vcpu)
+ static inline void write_pmintenclr(u32 val)
  {
- 	__compute_fgt(vcpu, HDFGWTR_EL2);
- 
- 	if (is_hyp_ctxt(vcpu))
- 		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= HDFGWTR_EL2_MDSCR_EL1;
-+
-+	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		u64 set = HDFGWTR_EL2_PMOVS |
-+			  HDFGWTR_EL2_PMCCFILTR_EL0 |
-+			  HDFGWTR_EL2_PMEVTYPERn_EL0;
-+
-+		if (is_hyp_ctxt(vcpu))
-+			set |= HDFGWTR_EL2_PMUSERENR_EL0;
-+
-+		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= set;
-+	}
-+}
-+
-+static void __compute_hdfgrtr2(struct kvm_vcpu *vcpu)
-+{
-+	__compute_fgt(vcpu, HDFGRTR2_EL2);
-+
-+	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		*vcpu_fgt(vcpu, HDFGRTR2_EL2) &=
-+			~(HDFGRTR2_EL2_nPMICFILTR_EL0 |
-+			  HDFGRTR2_EL2_nPMICNTR_EL0);
-+	}
-+}
-+
-+static void __compute_hdfgwtr2(struct kvm_vcpu *vcpu)
-+{
-+	__compute_fgt(vcpu, HDFGWTR2_EL2);
-+
-+	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		*vcpu_fgt(vcpu, HDFGWTR2_EL2) &=
-+			~(HDFGWTR2_EL2_nPMICFILTR_EL0 |
-+			  HDFGWTR2_EL2_nPMICNTR_EL0);
-+	}
+ 	write_sysreg(val, PMINTENCLR);
+@@ -232,6 +237,7 @@ static inline u64 kvm_pmu_guest_counter_mask(void)
+ 	return 0;
  }
  
- static void __compute_ich_hfgrtr(struct kvm_vcpu *vcpu)
-@@ -1935,7 +1987,7 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
- 	__compute_fgt(vcpu, HFGRTR_EL2);
- 	__compute_hfgwtr(vcpu);
- 	__compute_fgt(vcpu, HFGITR_EL2);
--	__compute_fgt(vcpu, HDFGRTR_EL2);
-+	__compute_hdfgrtr(vcpu);
- 	__compute_hdfgwtr(vcpu);
- 	__compute_fgt(vcpu, HAFGRTR_EL2);
++static inline void kvm_pmu_handle_guest_irq(u64 pmovsr) {}
+ static inline bool kvm_pmu_host_start(void) { return false; }
+ static inline bool kvm_pmu_host_stop(void) { return false; }
  
-@@ -1943,8 +1995,8 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
- 		__compute_fgt(vcpu, HFGRTR2_EL2);
- 		__compute_fgt(vcpu, HFGWTR2_EL2);
- 		__compute_fgt(vcpu, HFGITR2_EL2);
--		__compute_fgt(vcpu, HDFGRTR2_EL2);
--		__compute_fgt(vcpu, HDFGWTR2_EL2);
-+		__compute_hdfgrtr2(vcpu);
-+		__compute_hdfgwtr2(vcpu);
+diff --git a/arch/arm64/include/asm/arm_pmuv3.h b/arch/arm64/include/asm/arm_pmuv3.h
+index cf2b2212e00a2..9037a28365951 100644
+--- a/arch/arm64/include/asm/arm_pmuv3.h
++++ b/arch/arm64/include/asm/arm_pmuv3.h
+@@ -110,6 +110,11 @@ static inline void write_pmintenset(u64 val)
+ 	write_sysreg(val, pmintenset_el1);
+ }
+ 
++static inline u64 read_pmintenset(void)
++{
++	return read_sysreg(pmintenset_el1);
++}
++
+ static inline void write_pmintenclr(u64 val)
+ {
+ 	write_sysreg(val, pmintenclr_el1);
+diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
+index 80105a40e690a..d7d54dccb9cb5 100644
+--- a/arch/arm64/kvm/pmu-direct.c
++++ b/arch/arm64/kvm/pmu-direct.c
+@@ -818,6 +818,31 @@ static void kvm_pmu_set_guest_owned(struct kvm_vcpu *vcpu)
  	}
+ }
  
- 	if (cpus_have_final_cap(ARM64_HAS_GICV5_CPUIF)) {
++/**
++ * kvm_pmu_handle_guest_irq() - Record IRQs in guest counters
++ * @pmovsr: Overflow flags reported by driver
++ *
++ * Clear hardware overflow flags for guest-reserved counters and accumulate
++ * them into pmovs_pending so vCPU context drains them into PMOVSSET_EL0
++ * without modifying vcpu->arch.ctxt.sys_regs from interrupt/NMI context.
++ */
++void kvm_pmu_handle_guest_irq(u64 pmovsr)
++{
++	struct kvm_vcpu *vcpu = kvm_get_running_vcpu();
++	u64 govf;
++
++	if (!vcpu || !vcpu->arch.pmu.loaded_on_cpu)
++		return;
++
++	govf = pmovsr & kvm_vcpu_pmu_guest_counter_mask(vcpu);
++	if (!govf)
++		return;
++
++	write_pmovsclr(govf);
++	isb();
++	atomic64_or(govf, &vcpu->arch.pmu.pmovs_pending);
++}
++
+ /**
+  * kvm_pmu_host_start() - Publish host PMU enablement and enable host counters
+  *
+diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
+index ff86dcf48c1cc..0550ccdd5081d 100644
+--- a/drivers/perf/arm_pmuv3.c
++++ b/drivers/perf/arm_pmuv3.c
+@@ -777,18 +777,9 @@ static void armv8pmu_disable_event_irq(struct perf_event *event)
+ 	armv8pmu_disable_intens(BIT(event->hw.idx));
+ }
+ 
+-static u64 armv8pmu_getreset_flags(void)
++static u64 armv8pmu_getovf_flags(void)
+ {
+-	u64 value;
+-
+-	/* Read */
+-	value = read_pmovsclr();
+-
+-	/* Write to clear flags */
+-	value &= ARMV8_PMU_CNT_MASK_ALL;
+-	write_pmovsclr(value);
+-
+-	return value;
++	return read_pmovsclr() & ARMV8_PMU_CNT_MASK_ALL;
+ }
+ 
+ static void update_pmuserenr(u64 val)
+@@ -913,9 +904,9 @@ static irqreturn_t armv8pmu_handle_irq(struct arm_pmu *cpu_pmu)
+ 	int idx;
+ 
+ 	/*
+-	 * Get and reset the IRQ flags
++	 * Get the IRQ flags
+ 	 */
+-	pmovsr = armv8pmu_getreset_flags();
++	pmovsr = armv8pmu_getovf_flags();
+ 
+ 	/*
+ 	 * Did an overflow occur?
+@@ -923,6 +914,18 @@ static irqreturn_t armv8pmu_handle_irq(struct arm_pmu *cpu_pmu)
+ 	if (!armv8pmu_has_overflowed(pmovsr))
+ 		return IRQ_NONE;
+ 
++	kvm_pmu_handle_guest_irq(pmovsr);
++
++	pmovsr &= ~kvm_pmu_guest_counter_mask();
++	if (!pmovsr)
++		return IRQ_HANDLED;
++
++	write_pmovsclr(pmovsr);
++	isb();
++
++	if (bitmap_empty(cpuc->used_mask, ARMPMU_MAX_HWEVENTS))
++		return IRQ_HANDLED;
++
+ 	/*
+ 	 * Handle the counter(s) overflow(s)
+ 	 */
+diff --git a/include/kvm/arm_pmu.h b/include/kvm/arm_pmu.h
+index 146828a9d3c6f..67c6452bb6953 100644
+--- a/include/kvm/arm_pmu.h
++++ b/include/kvm/arm_pmu.h
+@@ -110,6 +110,7 @@ void kvm_pmu_reload_part(struct kvm_vcpu *vcpu);
+ u64 kvm_pmu_guest_counter_mask(void);
+ void kvm_pmu_load(struct kvm_vcpu *vcpu);
+ void kvm_pmu_put(struct kvm_vcpu *vcpu);
++void kvm_pmu_handle_guest_irq(u64 pmovsr);
+ bool kvm_pmu_host_start(void);
+ bool kvm_pmu_host_stop(void);
+ 
+@@ -293,6 +294,7 @@ static inline u64 kvm_pmu_guest_counter_mask(void)
+ 	return 0;
+ }
+ 
++static inline void kvm_pmu_handle_guest_irq(u64 pmovsr) {}
+ static inline bool kvm_pmu_host_start(void) { return false; }
+ static inline bool kvm_pmu_host_stop(void) { return false; }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
