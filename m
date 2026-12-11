@@ -2,75 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918AB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD05E606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k8Ub5Sxl;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qsG6TeV4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HgxwfIhh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dG4c2F10
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=6n+J3wgCyBBiZ19p67a6lLI7MdirTa8MLTbLzcubNn4=; b=k8Ub5SxlqYAx2msCbQFPrd9ZjD
-	BUh/usptznhrgQ4QkaZz8I9oOzTphabtW9Lc7figs30Ux8t4EoOLsHiAdYTMmUWEEVwV/SmGShDvb
-	ZnXqEH0Snan1kmrOsq9EjKc6Yh2jDYW6Nys9w5Y4Gbnlypbd+S0UEDZBYvcAMApdUq42W4KLsgDZq
-	Cly9mUHSRI/6zyvE2hEoW+OARcCOarx4nrsmpeENaq8TwVzDx0NeNMfIqEJp++9Avy2fT9he/l/cZ
-	sVtfthqCKezUxXzD86FrTMKzeWDeHrZ1zkgD3fWNmYOnvVPfrRlJhH63deJr9iaefoJu0m5rHOSAa
-	ER8IZNKA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=cY4n4F738KdsULewPqnVPAK9KxMu3EjAqNjZDfk5urY=; b=HgxwfIhhXJ08/I
+	xAbwE28QktuBWb2xCJW0eaUUmWsgUfWjZ/cv2NS5t662WCgEwmfF3qhsQOquTLrRObkLWQNdV1+cd
+	rzBNFgs93BzWJlb3I6MajDbWeqHkcJQIaT/87mCgGH/dMHIUEyeKZeOsFQunKQ5+U03a7m7GThWPY
+	V/cgw3YLOqhBrrEFgbEuAcw/Zi6SAhv5ZzTM3VEgmRLaKsrP6UTv0q1ZIlufasowbLHOKdUcdrham
+	1zOI9t20doOAllMPw5FMQny9NFlOw8he+MZ1/AQk10sskTQpOoNC5KVmv9q2ZF5IYX2kYy6o+3tMt
+	TQ9m9f00Be34tIknZlwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpkr-0000000H2Fi-1zLz;
-	Fri, 11 Dec 2026 01:49:01 +0000
-Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
+	id 1xbpkw-0000000H2Jg-2kc0;
+	Fri, 11 Dec 2026 01:49:06 +0000
+Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpkp-0000000H2El-0Spi
+	id 1xbpkr-0000000H2Fg-28EW
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 01:49:00 +0000
-Received: by mail-dl1-x1230.google.com with SMTP id a92af1059eb24-1a3c08d6928so209297c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 17:48:58 -0800 (PST)
+	Fri, 11 Dec 2026 01:49:02 +0000
+Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1010517c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 17:49:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796953738; x=1797558538; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6n+J3wgCyBBiZ19p67a6lLI7MdirTa8MLTbLzcubNn4=;
-        b=qsG6TeV4gqwqufITgye9GwyHpec+0belYEej1M7rr4VsZ1tPcjKCwvzrZ9hOg5Ll65
-         LFuO7IsgAGxNDMuFgaaSlYDC2/4LM7VKW9MA4+qgIK6osYA2cxYVsT8DsK/ZLoKRrtPK
-         4rdmoFQNBzHWxh7Uw7zjL1eOyeyTGUshrbwwF9ZUmIDhhHG7CxBCVEf7c9zgXSmBwTXK
-         bnxIKO+OgHOnvzviYxdJRtX/SNDTdB74IZ0YHIny1ieCNnBJpj3WWUhhb5hkf6l1aB6v
-         FNAWnqGP82h9LLRgmyW7ABkogP1awxyUOtHv/z4C+L5BultfYknisXYJ4UJg5X8hEdMS
-         0sKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796953738; x=1797558538;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796953741; x=1797558541; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6n+J3wgCyBBiZ19p67a6lLI7MdirTa8MLTbLzcubNn4=;
-        b=RqSIR6jImtXu82TpGZjDjRNKO6ty3+iZge2eNyNJLS/PPs0vw7gwUo3qceOpOaJeSV
-         WojPNQn1OriKz1xcg8/wEO9bb5L5EfvB3UteMmJMZ0wiLo4wh+dFbcZQ+w6mVa5Ofz9U
-         vYb5cOvFiHiZGX07dF04nSBFiHu7Un6CpmmhWU5U8bthGGrhe4kLUPZ072UosuT7WhGz
-         CpW7SNLj+X6WtdPiBlyvvxZqgDMn9+zm9BJCLWpyLyAkM8AGg6cQOvDDgB6UXD4lN0Nl
-         NKvRp/FR64oQ1I8pUuquLcFHRu7NxhC5BQJnJBmad/Dzt32WMwF97aNLgyfHoicQCZRQ
-         DQ0A==
-X-Gm-Message-State: APuU4Z/y69SxgtvOyOSRfVqBimNdLBg3mbzXUwNubB/LaUgOjufNDU/z
-	Y7YC1OwyZ8ym22RrpIvpQJrLPn22ouVz2Gqv6y/LRzZJZ1UtcSDxnALd
-X-Gm-Gg: AZFdTZeNFxm+KKE/voqg1/X8YpQx3AElptf/+lDSswd8zkNjMJb6atuyEN3DQWMK4n7
-	TZczxLQXBDHEH0J3Q5V0YZtEyGUn6A4fieAZcUTZzbhscmINMSV937jLmaoOnWyuUVp5HC24wRo
-	NyPMJn3pZyNqJHA4x2RlAZUaL7BXb6xgxfuDizLUfbJVhAO5yCRNGuc+yvzx9iJhdYMbjVxTIau
-	6wO0Quo/6UemOUwJw4GcAlsHaSlS0W6O5TUaR3iSLBO6KTQYftau0j/67z/ASfvzfJAw1ipehwW
-	aL08w/YD/2kAoqknbNkKsEkDVWIOntWdNOhi/kAiRp5VkqqQzNtml8Wd0h2hU9oguD+zLMzJlwY
-	K42tuql3OoRq6YG7xTc3mFfNJtAMDPZqAYL5KppTXzevKbp9NtuqcgXx0G6lNdfMpvauVWauiJ8
-	Fee98xlEi9bXYVVtU5/vd4Vc9AjlnqdT65GvD2LE63uG7m64Pz/b+2BgJXMidwEe/G02eaVyuGL
-	P66kuW+kAyEED+JxoeefuGl7ukV0XQaRUBX1JBZLSySsBO5pLXRTXOsDFdDd6u+ICm1UDz2Dfv3
-	4Duec75ZyFENs5ORFZWJTsl4rydJvguqi7a1
-X-Received: by 2002:a05:701a:ccc6:20b0:1b5:9d8b:fc85 with SMTP id a92af1059eb24-1b614e62eeemr988325c88.30.1796953737830;
-        Thu, 10 Dec 2026 17:48:57 -0800 (PST)
+        bh=cY4n4F738KdsULewPqnVPAK9KxMu3EjAqNjZDfk5urY=;
+        b=dG4c2F10hcMnZVo3OGiy0Vbg7vsRWrU2RRmCKyyK3UTqIWzheke86r6Fwfp8ZXoxnR
+         MY4PTv37S+B1FSvZCug58IW1LgLctkzp4dO3S9JfXim2ggtsjNftxzTXYagh0bQCP/Zl
+         ODYQQzmvUx0AHNfq+fViwFCBeg9ItRkYRjzDoBa7MgxZskDBRvANqYGQbf3eZpR9LX8p
+         e5BUlPf1aHvMV5mpshZBs7gzbhK0zjmeQqrJ8emdRonkpVjIK62MKFmnuFO1m3H7aphy
+         lk6jhfX4Hmv56b1Sfu2X4LDfqIeBAFOWMoUuv07NPk2Hm4o/k5oeTD+hcA1Gj/3I+2hO
+         tGZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796953741; x=1797558541;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cY4n4F738KdsULewPqnVPAK9KxMu3EjAqNjZDfk5urY=;
+        b=DSkeUyQMpt5RDHaqsmzjf2k2l41/JI7Gzkzp9cZcJSkrE+iimQ5s5Fun0qdpQlzp71
+         1vwIhASHSrpqoAXXu8TO1vRByMKk09NjroHb2Zty91gcG7AOGHeEgXfQLgrRuXGtEtgV
+         k3VnYR1fUL2EwSd63GK+rU3imY5X0pyG2o09T+fznVdpxJeNNfqV3dBic/cr2GQlBJWk
+         Bk6AKLwg6CuSDNwFQ/JYQxt19jbAQSRI1KSiUDFAZByj/ER6MSDFrsYaQa4MVKFaxluN
+         hMdKdqXz3sg7TLGRX39oCRgOZiWLYjN/NhvUpvUhsWtyLJadNxd+k601gGvhXw8W0X6J
+         Trmw==
+X-Gm-Message-State: APuU4Z+PACL1lKc2w51utnSd4gwNz76cCm8HZsKIySu7ikdsPnI/DcRt
+	YgVQHCRgKJcrY+MXjxoFI6hDqT0QuGetnvxC6auMy7RuGa7jyp+57rr6
+X-Gm-Gg: AZFdTZfGeXq3pVB96ep5TDm5Je5osOrb3XlfIk7r6Q+cshVF5WbKXT8xL7/P/nXj3J8
+	zqWQnxTbSMNKAwbU2OnQGV3LnUHVAkWLQf1Sc09UD7jP+7/MKZcFPtiGdh5CgJWu6SuKabtKubO
+	VvwOvXTdFmX9rEFcpETY8kxfpSmgswyJL6w3GWHb09GqcqCp4IhVSJWp+hKstjE758l+b00DLGe
+	FH9YHpDvPs8kELT6gpdOvFYo8TrMLm1dx3DEA9aNQSMgNbYZmApUfFh2X4l9bIwk2+wURr90K+u
+	U67wRZr6B0J+rGM4+Ont80WrKltjd7LbrkflYGT/3nkCZgj2O7Tz7jCcRXmzvhBTX39r+0+EGZk
+	GS26yWVXuztsFAHk1/S7Zcanll33lJk7Ctxcn06TXcpld//oURVBHbdomKJrfLgoATByCwUwGDY
+	+AOdUyE1gFlh9bNW13KEig0+fsaxYjXTtzKZxLcLbE30svoLz61IUmEs3S1s9ccABShvxzkg0uH
+	sIIx8KO3tRJuGo27xr++Px9lP+ZBZDDw8Y+l5xHTnupA6oHeIkASlS5X0IUnI+Co8SZyByEQBV5
+	3afB9JI9KTRkLjoJKFo7/y0EjdfAUdWhLInm
+X-Received: by 2002:a05:7023:e52:10b0:137:5b9d:cf87 with SMTP id a92af1059eb24-1b614c19e38mr1114536c88.0.1796953740535;
+        Thu, 10 Dec 2026 17:49:00 -0800 (PST)
 Received: from yyh-VMware20-1.lan ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c27e80sm393283c88.10.2026.12.10.17.48.55
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c27e80sm393283c88.10.2026.12.10.17.48.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:48:57 -0800 (PST)
+        Thu, 10 Dec 2026 17:49:00 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Lorenzo Bianconi <lorenzo@kernel.org>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -81,17 +81,18 @@ To: Lorenzo Bianconi <lorenzo@kernel.org>,
 Cc: linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	netdev@vger.kernel.org
-Subject: [PATCH net 0/3] net: airoha: NPU/PPE IRQ, device-link, and stats lifetime fixes
-Date: Thu, 10 Dec 2026 17:48:49 -0800
-Message-ID: <20261211014852.2956651-1-yyh94306@gmail.com>
+Subject: [PATCH net 1/3] net: airoha: npu: acknowledge only the requested WLAN RX IRQ
+Date: Thu, 10 Dec 2026 17:48:50 -0800
+Message-ID: <20261211014852.2956651-2-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211014852.2956651-1-yyh94306@gmail.com>
+References: <20261211014852.2956651-1-yyh94306@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_174859_175211_A951D907 
-X-CRM114-Status: UNSURE (   8.56  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_174901_554309_E283D9E7 
+X-CRM114-Status: GOOD (  10.61  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,40 +104,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This 3-patch series fixes three bugs in the Airoha EN7581/AN7583 NPU
-and PPE offload path:
+REG_IRQ_STATUS holds pending status bits for both WLAN RX rings, and
+the mt76 IRQ handler writes the value returned by
+airoha_npu_wlan_irq_status_get() directly back to this write-one-to-clear
+register. Returning the unmasked register allows one RX ring handler to
+clear the other ring's pending interrupt bit.
 
-1. Mask REG_IRQ_STATUS with NPU_IRQ_RX_MASK(q) in
-   airoha_npu_wlan_irq_status_get() so one WLAN RX ring handler does not
-   acknowledge the other ring's pending interrupt bit.
-2. Switch offload consumer device links in airoha_npu_get() and
-   airoha_ppe_get_dev() to DL_FLAG_AUTOREMOVE_CONSUMER so consumer unbind
-   or probe failure tears down the managed dependency.
-3. Release npu->stats with devm_iounmap() at the start of
-   airoha_npu_ppe_deinit() so Ethernet teardown/reprobe does not leave
-   orphaned mappings on npu->dev.
+Mask the returned status with NPU_IRQ_RX_MASK(q) so each handler only
+acknowledges its own ring.
 
-Patches verified cleanly against torvalds/linux 07aa4b02b; backports
-compile-tested and runtime-tested on Linux 6.18.66 / Airoha AN7581.
+Fixes: 03b7ca3ee5e1 ("net: airoha: npu: Add wlan irq management callbacks")
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+---
+ drivers/net/ethernet/airoha/airoha_npu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Yanghan Ye (3):
-  net: airoha: npu: acknowledge only the requested WLAN RX IRQ
-  net: airoha: autoremove offload provider device links on consumer
-    unbind
-  net: airoha: npu: release PPE statistics mapping on deinit
-
- drivers/net/ethernet/airoha/airoha_npu.c | 9 +++++++--
- drivers/net/ethernet/airoha/airoha_ppe.c | 2 +-
- 2 files changed, 8 insertions(+), 3 deletions(-)
-
+diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
+index edec6b111..41e3d0d19 100644
+--- a/drivers/net/ethernet/airoha/airoha_npu.c
++++ b/drivers/net/ethernet/airoha/airoha_npu.c
+@@ -586,7 +586,7 @@ static u32 airoha_npu_wlan_irq_status_get(struct airoha_npu *npu, int q)
+ 	u32 val;
+ 
+ 	regmap_read(npu->regmap, REG_IRQ_STATUS, &val);
+-	return val;
++	return val & NPU_IRQ_RX_MASK(q);
+ }
+ 
+ static void airoha_npu_wlan_irq_enable(struct airoha_npu *npu, int q)
 -- 
 2.43.0
 
