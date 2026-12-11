@@ -2,99 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE4A606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 07:53:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51169606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 07:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gsiq2CAv;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KxQP4BTS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=InR+8A4J;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QiLnuVos
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=kHk3nc6i5RX5PWXB8Z7/Yzf9hr5uMVV1GBcowlhsqOo=; b=gsiq2CAv9bkS8fdAMdzD82Wglk
-	DFoLwSk+8mu+fJzwsBbjr7pggUW8eZngl/bOJ/xqQ8VFqg+fv3KwSHLWaMR9alY9vaOScHiX9Qh4R
-	KPhkkvd9tYiQ/VYsroUXOmRF4bHDiX79ymHR6S52kFuLs4WxPpwvW6U2sheESgpSzBHo9DzFQWXgY
-	FN6OdAsNuDahnUjBWi0RdNmvfAORAIVdfS5oHtZHyS6SP2zlXtabiSQGjsZ8ehSHy/tw7XTFD0cue
-	jJIdhcKx4rXtUmfbu4AJew99N0toFA4b+5A7d48WQdo5cwmIUa2S24rKtQFKHr2dVPzyG2AIcf7el
-	Ou20IBqA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=y7sVg+wd+O5EcNRSwHgcppV2DgiAWKcMaMH4oUFf9oY=; b=InR+8A4Jviollp
+	YWx7rzaX0vtUjHu6HWyyRkx+JcRdoc8SUKyLdzny30DHeFFHzmM/6SJ6KjNpnS1GDkdponUUakRvH
+	So5Yg7Lvf3YJjYZ+7zci+/q10TP6GCDdeHSa/9of1/CSv0Xw0tVephquLbqQgCp9MWVKZYkwfiDJn
+	yMfkW5Ol1k3fhO1gFljjIS21+avZPhxyUOyqJZ91bQBVwc2QI/NlP3Xe1CZv+WkJ/Rir4h0C0gJYN
+	BJJoss6ds2noTYs//lqDYYJUHyLtsTGC4O7frONFHCZHYdGapQey+j5J8FBRBErPP6gc6Egbl4yDc
+	yiMJPE23OKHkRKFcFYRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvRa-0000000HaPV-2FU6;
-	Fri, 11 Dec 2026 07:53:30 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xbvSN-0000000HacZ-0rfV;
+	Fri, 11 Dec 2026 07:54:19 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvRX-0000000HaOl-1FAx;
-	Fri, 11 Dec 2026 07:53:29 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 88C32200B8F;
-	Fri, 11 Dec 2026 08:53:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796975604;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kHk3nc6i5RX5PWXB8Z7/Yzf9hr5uMVV1GBcowlhsqOo=;
-	b=KxQP4BTSIZtBuwnV2KHL3MgG8HAq5Pyl3U69rSiHde0G6U9E+ReGd9RbCcMcpzFfvpW7Ys
-	I9OEKqO6hSxmUKvwrWYsifj3rO0q2P+B1ZER0vmxjyF3bkuxWPNKbsVbobOKO/obE4uPuH
-	CndV+w3GTIFO3c2ORP45OnjNlLWb1+pf2tzbabKeGTr5TJxAvJdP9PfOzmKM8my8wOCUEk
-	DlU3INiCzyun+sSfMl+W0MuAzzjGpjKMczQZHuT2C6dRlrLwZnbvqjk+Z+GMX2tzHhM/ym
-	LyeVY07z1YC7BJ4erqGqj5eJh5glXLrZdDxZ3K54qP3o09LScszWLHCORKVdxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796975604;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kHk3nc6i5RX5PWXB8Z7/Yzf9hr5uMVV1GBcowlhsqOo=;
-	b=O1IKUU4XG6XFkQUqNLJhnwvU7eUA9CaK/Q6tc4Ymiju5CocdFJeSpWoOMvSEL80UP1VwYv
-	j2zB8zfR2n2X2yWLqnJ5lumQj9aZV9PMJUNARdjhEKsiZg/kt0RkgT/WdZpwFGyN9PJeL7
-	uOrH0ArZZZso/EZn5mTcP2FfPOGRSb2w9zrSy3eIbfxU8PdPOVqSNzJjX+tgLpbiPEyO03
-	cSwafsNdTuyb23sQ8J3yLKBPftu56Rb4WxhaJEx121LONCVstzRQMGvedAVlMk9x0yRb0P
-	8mpyxPAx4qQ+VAaF+GO3n5I62sbzRaPA9weCEr0AbShdX7nHizsGsYuEIzCJdg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796975604; a=rsa-sha256;
-	cv=none;
-	b=ZzBWmpFqm3CfBt5v9mr6sAyuP/zmPSx3adNkNNnPg5Bo4vwdEOuoyfkmHXdSlZgFJYJR+X
-	qMu9kRXGkWanaNBpGiRFUa0+ykWNWtxmmYoDACXT6Vu7sVxbs4gzlcxVzpyfcgfT0eUVnG
-	ThMJRDgCYMy7lqWEZwOZ7+pJaHFv47TDxLPY2TfznOZGcSLMTF7LSsOoJ9n8Oo6FGeG0GO
-	kcXJji0rwxA2nY/hTFCsVrx1BoY3qh/y1uF1s4cMhJxg3GlsOPe5qYEYlixBJmwu2WWWX0
-	XSNZcKHYDf8QsYzgrwztRWWRzAv+nmTkiLW2melHTJRkSqT+zzJ7uiaShWH0xQ==
-Date: Fri, 11 Dec 2026 08:53:23 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261211-amphibian-giga-bloodhound-2f73c8-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
- <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
- <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
- <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
- <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
- <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
- <8b53db4f-678d-48c4-8740-6dd627833bbd@amlogic.com>
+	id 1xbvSJ-0000000HaZZ-37RV
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 07:54:17 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso5024875e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 23:54:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796975654; x=1797580454; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y7sVg+wd+O5EcNRSwHgcppV2DgiAWKcMaMH4oUFf9oY=;
+        b=QiLnuVosNTcaWJkVcwoFm6g7Dv2rMTjHS/zdIf/L+uOKbPNrCm06IgUgOx6OI9+JpL
+         7wlReRczm9lscDEJsqCOMOtbA44uPWbfY2gFIC7feKm0o5vvsx88XWstUkeAFVwpaWxB
+         akqyYmgKu0lUBr06qYBiX9crckbxycEMYXohDqFSZbFLm7mo5AHc7zDgHl5vq7cMacbI
+         Rf48y/7bIJokQ5HULwzUp7VASMey0S/7tQLVHc8+IOnDMhpMwxEc57bR+l+gehCUq6v3
+         pBw4zP/ySn2BE+XDq3Q84dk+PhiuYPOWe1yv6iEE1kcCmrJJpjPQnvlg+4O2mrlSHvCh
+         GGvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796975654; x=1797580454;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y7sVg+wd+O5EcNRSwHgcppV2DgiAWKcMaMH4oUFf9oY=;
+        b=BmhQJC/teh2//9WRbtTcGfOzPsdpE/XMgwFdkTHCgGEP/eaKcV3CaUz18NMYpKt0vh
+         B4tsdW8z2SiG2e7XQJZYHa6/LozVaDgjGtQtwxCBCBEY9BQeVZ7mHqAUfxY0p7zkWTI8
+         vNJIeMUpkQeGzV6+4ARKVwwdXcs3bKN23RxRZEIuVc2lmzbj2d7HOL6LP01CaFyk65CU
+         vbPXtYjNi0SLukZ1Ivv73krniyDGjpcn1/RmlFnP6UbULc9JpIgGe3HAh9OALeca7FGI
+         6D+HbfmtLUQ7yYBh1Y8VYjrJ2nG+VPLyISDi4xEw1Lxx1v+71nqAbT4dHwCJQm8IQqfK
+         PF4Q==
+X-Gm-Message-State: APuU4Z8/THoIcRxr7ZnDAv0CT1jWD2DQ717nPUFcMKYW1ygXmiPQJRdK
+	9VssB4m50Ik6ODGADWz7v1k7zMpK/lOG4mr0iXVftHaQmWjr2QXDMAhxsxOWpX61DIU=
+X-Gm-Gg: AZFdTZeX6x+kSSgzS4f72td796BMKxWrwhbYxXVav1+Kt0Mrka8qC0ea4jQz+KIA8hX
+	7b74Gky2/izsCDZA2AqdlUKqvOXu5hNucJ9cNNqSLjESJ0zqmx3NPybzZvrM3PI9r/nAgFAewlV
+	T+/fgIbiCQTxfs24Tfta0gBcdEihQAT08nkM7Qt9ht5iN1EYib/zKl+Makf9OvngV04JH+xEpit
+	J1trkARMSweMDDp2mp8kCfgWJCg7w6yq1IPi3ZfeYxN9KVLpgn93YAq0FP/bMVk87tlzdkdJx5s
+	4wx7m1QLFFUafI02eA+0WIpOj/V66P2wj/zohpESKhYzhKQG9g6osEfbFv9476L2n5DDmFTNO0L
+	rv+HLRkaVi9XCuRi16E0k0qzszcVimFy5eebWuHsj3q/aUJ8vn28fcr/3sal2LkpfDT0UzfSCaj
+	ZA0BwiqmqemF1ZwWJfWokbnqwpX6RV59sE0U7SsHUGDiyLNfETVZj5r9cR33NIJiVzuuEJjfEud
+	fIlpMk2p8urV2jlh73XVdClg5f53kV5T7PQiLBT065dlEECHUzzqGU0dWhcrTg3GA8YmOpv0KYK
+	MSTZ1wcWEK7vU6zbzBUZnnjRiiOc5v10rQYiUxPZ55r5xsimXqRv0MxNiF2ggEwS3jjiKdOQhZO
+	HrinqlTQTepcaR0obe2HYOt3agsTu8Ps=
+X-Received: by 2002:a05:600c:c4a4:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bc27bdc454mr27643775e9.28.1796975653725;
+        Thu, 10 Dec 2026 23:54:13 -0800 (PST)
+Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm19566785e9.0.2026.12.10.23.54.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 23:54:13 -0800 (PST)
+From: Carlo Caione <ccaione@baylibre.com>
+Date: Fri, 11 Dec 2026 08:54:03 +0100
+Subject: [PATCH v3 1/4] arm64: dts: amlogic: s7: add the SCMI firmware node
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="bxpf5nu6a6a5impc"
-Content-Disposition: inline
-In-Reply-To: <8b53db4f-678d-48c4-8740-6dd627833bbd@amlogic.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-upstream-s7-clk-dt-v3-1-3ec9796b557b@baylibre.com>
+References: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
+In-Reply-To: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Carlo Caione <ccaione@baylibre.com>
+X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_235327_802986_F6C5E1B1 
-X-CRM114-Status: GOOD (  24.22  )
+X-CRM114-CacheID: sfid-20261210_235415_792734_BF2A496B 
+X-CRM114-Status: GOOD (  12.72  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,82 +106,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The firmware of the Amlogic S7 SoC family exposes the clocks it owns
+over SCMI. Add the SCMI node, its shared memory and a header with the
+SCMI clock IDs.
 
---bxpf5nu6a6a5impc
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
+Acked-by: Jerome Brunet <jbrunet@baylibre.com>
+Signed-off-by: Carlo Caione <ccaione@baylibre.com>
+---
+ arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h | 27 +++++++++++++++++++++
+ arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi       | 29 +++++++++++++++++++++++
+ 2 files changed, 56 insertions(+)
 
-On 11.12.2026 07:27:42, Zelong Dong wrote:
-> =E5=9C=A8 2026/12/10 19:17, Marc Kleine-Budde =E5=86=99=E9=81=93:
-> > On 10.12.2026 02:51:41, Zelong Dong wrote:
-> >>>>>>> Please define a constant for the "2"
-> >>>>>> sorry, this is a bit misleading, it should mean a count for glitch,
-> >>>>>> which is a pulse width which will be filtered.
-> >>>>>> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
-> >>>>> That makes sense. How did you come up with the value 2 here?
-> >>>>    =C2=A0count =3D <3n * filter_clk_period>
-> >>>>
-> >>>> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, co=
-unt =3D
-> >>>> 2*3*12.5ns =3D 75ns.
-> >>>>
-> >>>> value 2 is a typical value.
-> >>> So the value depends on the filter clock rate?
-> >> yes.
-> > Then you should calculate the correct value depending on the filter
-> > clock rate.
-> >
-> >>> At 8mbit/s a 75ns glitch filter would be half the bit time, right?
-> >>> Should it on the bit rate, too?
-> >> yes, at 8m bit/s, the half of bit time is 62.5ns (125ns / 2), they are
-> >> close.
-> > I'm not an expert, when it comes to glitch filtering, but I think a
-> > glitch filter >=3D half of the bit time is to big.
-> >
-> > So should the filter width also depend on the (data) bit rate?
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h b/arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h
+new file mode 100644
+index 000000000000..1e3c8e7c5530
+--- /dev/null
++++ b/arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h
+@@ -0,0 +1,27 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) 2026 BayLibre, SAS.
++ */
++
++#ifndef __DTS_AMLOGIC_S7_SCMI_CLK_H
++#define __DTS_AMLOGIC_S7_SCMI_CLK_H
++
++#define CLKID_SCMI_DDR_PHY_OSC			0
++#define CLKID_SCMI_USB1_PLL_OSC			1
++#define CLKID_SCMI_TOP_PLL_OSC			2
++#define CLKID_SCMI_HDMI_PLL_OSC			3
++#define CLKID_SCMI_USB0_PHY_PLL_OSC		4
++#define CLKID_SCMI_USB1_PHY_PLL_OSC		5
++#define CLKID_SCMI_USB0_PLL_OSC			6
++#define CLKID_SCMI_ETH_PLL_OSC			7
++#define CLKID_SCMI_ADC_PLL_OSC			8
++#define CLKID_SCMI_CPU_CLK			9
++#define CLKID_SCMI_DSU_CLK			10
++#define CLKID_SCMI_GP1_PLL			11
++#define CLKID_SCMI_ACLKM			12
++#define CLKID_SCMI_PWM_G			13
++#define CLKID_SCMI_PWM_H			14
++#define CLKID_SCMI_PWM_I			15
++#define CLKID_SCMI_PWM_J			16
++
++#endif /* __DTS_AMLOGIC_S7_SCMI_CLK_H */
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+index 64440df4f542..69dec312e7d6 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
++++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+@@ -8,6 +8,7 @@
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/pinctrl/amlogic,pinctrl.h>
+ #include <dt-bindings/power/amlogic,s7-pwrc.h>
++#include "amlogic-s7-scmi-clk.h"
+ 
+ / {
+ 	cpus {
+@@ -109,6 +110,34 @@ xtal: xtal-clk {
+ 		#clock-cells = <0>;
+ 	};
+ 
++	sram@50f6000 {
++		compatible = "mmio-sram";
++		reg = <0x0 0x050f6000 0x0 0x100>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges = <0 0x0 0x050f6000 0x100>;
++
++		scmi_shmem: sram@0 {
++			compatible = "arm,scmi-shmem";
++			reg = <0x0 0x100>;
++		};
++	};
++
++	firmware {
++		scmi: scmi {
++			compatible = "arm,scmi-smc";
++			arm,smc-id = <0x820000c1>;
++			shmem = <&scmi_shmem>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			scmi_clk: protocol@14 {
++				reg = <0x14>;
++				#clock-cells = <1>;
++			};
++		};
++	};
++
+ 	soc {
+ 		compatible = "simple-bus";
+ 		#address-cells = <2>;
 
-I think that in the medium term, we'll need a user-space interface to
-configure this - but that change is outside the scope of this patch.
+-- 
+2.56.1
 
-> The filter width only depend on filter clock.
-> so, should I update the value to 1 (37.5ns) ? or close it?
-
-Why do you think now that "1" is correct, when you said previously "2"
-is correct?
-
-If you say, the filter width depends on the filter clock rate, you
-cannot use a fixed value, but calculate it on the rate of the filter
-clock.
-
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---bxpf5nu6a6a5impc
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxur8QAKCRDMOmT6rpmt
-0pr5AQDxDi1rDytsaTAFgvp6XShx16ez+jV4wSpNyG7kEW+QwgEAw8+Y7L7s4k43
-HVbO1iXnaS2sOzB8WQHkEYlV0rsOQQw=
-=iCw0
------END PGP SIGNATURE-----
-
---bxpf5nu6a6a5impc--
 
