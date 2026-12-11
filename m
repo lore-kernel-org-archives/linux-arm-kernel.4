@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66AE606A68A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DB6606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oMmjnu7+;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBmGf55/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1zny5lfD;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nk8LdYb5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,69 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=; b=oMmjnu7++U9FyVjUex0lb3QIhu
-	bHxojYO48b6JpwBXKO6n4UGayvk7jGk+RFNMcVkggw4KdIzkqKl1uuz55mTdfqHBJaaftZV5Wx8Pj
-	/9BlgM5+WFyMj6iFbijAW/ANeujymRVPL5TzWF2cvJ+8aoQDrMKgwmGpbhdYAn/Zb5d24GKWHpu4S
-	YR6rrTzWqBWgo8uYH6/tPOBRFlOHLGoRXYg1BQO7kWfgFEW/JB1CFUyv0IwMzdMPO4PPphel+mzOR
-	8YBmOrV1lyPPVkPAEBzb/ofPGwQcjpeExFp1i3TnHMbHutcnunTvnQEPF/4ypBk14Pb1OQ0PQ3bCC
-	sOoBNojw==;
+	bh=wHe38BGNPAikO49Q6TBher9FlnzMTzsS+3AjsG/oV+U=; b=1zny5lfDbxeGYhvYgoVIigLFpv
+	uGkNZdqEUnVEUEz6E/Z61kM4mePhy52ubc7qamaI3Rrn6YpCXY64TZ5TLOr0/b0NleJ5FHiuR4yln
+	ChWkGD1Qnj/IdB5udc7A6bs1glh0oXX7fds4VQk8UDrl4qiL3uRSdArazzCK1gh73M45ya4fZqVcr
+	AEbt3/7oJsI6d9uXZ1rckSxkKWDBPGQojzqFYPTyhkm48LtYEOQ9BjQG/XJAUn79ZjUgQ3Llcs2w1
+	Ew6iNmJWp3JGWhhnGlpQBeh9Oj6nqVexQvpb46pZqjqYcIKc9eybzr7DsoWGoZbcAwmQiuxShQsR2
+	z80dIbFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3Tl-00000001Jtn-34ZI;
-	Fri, 11 Dec 2026 16:28:17 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xc3U6-00000001K1C-0eim;
+	Fri, 11 Dec 2026 16:28:38 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3Tj-00000001JsX-0MTz
+	id 1xc3U4-00000001K04-00OI
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 16:28:16 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bc2e1bbb7dso5722005e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:28:14 -0800 (PST)
+	Fri, 11 Dec 2026 16:28:37 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so6804655e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:28:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006493; x=1797611293; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797006514; x=1797611314; darn=lists.infradead.org;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=;
-        b=aBmGf55/W9FydL5PyiBTIHEIuDDkyfqPSBuO4X8ZajvPwMtEtLHW0RdGx+JUPpzf6w
-         qSZ9/i+/E83+NjJfIrnLTtkB5AR8FhfHbjITyvhYCwnw0kKfFtv2B0/po4grnTtt1DW2
-         MEM/1A8BQlP6j9C/RJbOduJvSEWWaT1VKVw9HS+Xg5LV9gf1Z9C+gfdEV3Zvqpa/HmY8
-         +/4Ib764uRonPAzi0NVOBr8p4RA7Mcqqq8nFNhlYLkv7h1TDLq7kCBQ3OZyyyjEn8Xna
-         ZNSoJ/RHAfphj85vBftNTMmpW3HhdlnTZxt8TRdCwztMn4WbtUrc3rISoHqaIwoPLcu7
-         0PCg==
+        bh=wHe38BGNPAikO49Q6TBher9FlnzMTzsS+3AjsG/oV+U=;
+        b=nk8LdYb5mNS7iswqMT+X+RgIs2jdrWJWSbRW2B5wLbWBOMheJM2PyqgA2pjMXeQoON
+         fgf7twa1AqXhCiMVdwcDvRJYryRSnXkStNVh2LZsKrLl8OgUzvLtcELfp8O3Ad9zYZc7
+         1ehGtXluTOzmMf1FBuFXY0de59hqGlxncKtWzhIVsf73T0zFwnYFZDppbc10HYJY4JiY
+         yaIbRdgvP00A9PWJ7ZZiAe1XEs2APFk357ybKaYn85Ujnlha8vgPmXh7ltLnAgaRBGaO
+         cp9cr3lN3FyhOxsh/8HPkX162N2fMV2Z6N7XVZfSFAx2VoaLVpmUPjzmZUFrl7lqp/jG
+         smvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006493; x=1797611293;
+        d=1e100.net; s=20260707; t=1797006514; x=1797611314;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=;
-        b=O0k9oo2300b78ifhaWR3lckK5l1GRx8eEBo2RlmCezRbDWlALd+U3Tg3AVDshGtu+a
-         jvIvtR1IWP9rnjaCWUX0qkcWup5FSyowQHpFQ4dAS+k9x+mQ8Z4FwjPjLbT4PiHMhg0K
-         P3fMgtK/fXlIytdQUzPz8pVdx8kI2aEPZ0GVzG5A2OInSNRLpnOAtAkRRwnet1ROuh//
-         gAvx5566PRASE2NAcBFQbLMSZmklb8cj3+MWJO9X6O6bk14NouraZRZyswd6e3K+AJ4M
-         cRYq0z6n/UrKM+Vr2moQ9fJULxoA8JAZ+apze70ej0HXKPPBRqTF0LWSlXJQBBzsrT2s
-         ZOLA==
-X-Forwarded-Encrypted: i=1; AL+hErHxtBHP79+llSE6USpaB0t+Be+Hpfn/3bvUHSxycXZdQWz11B8YjrMeqeUJ28P4JAHd3JI8UQ62UVs+QYJX5T9w@lists.infradead.org
-X-Gm-Message-State: APuU4Z80HC6ob2UvrFbgWf5wBhRXosTf4Kh3oYm9M7vcyCRCQg2vUosr
-	yVoi0kV1xMnIUHytqcPb53z3ciHLpb9yXBCe7LbF495fPoQNwnW/kP7I
-X-Gm-Gg: AZFdTZeVtHbjGTojU22yOFz7Rw4W9TMeu238RQibpUxMBfr4CKS/fE+p62Zl9Plp7ap
-	/aJvVqTdhihiJMqLO7/0amqLU4bDpYNeokOoXUW08cHnzBMARfaP3e5G0MO0XGd7IbNMr61oEsE
-	guchI8ImwtIbD3vmHzfAuYYdI5fGXlV2wEiEGvcqnOvAd+9Bwtu9ouc16XsfkpTOVddpKBVimNn
-	hL7GPrtsuru2JC9zk2jQ7Q2Ywbd+KCpZkTz/OVFnrfqBadd8hClXWV+XiBgMSaMPw6NKyHXiKWE
-	WQ3yu+zlcCnvbuVp7Hnl9Yl1z8IxSJ1ER7ZUBgi5leLSlI6JUOaKX+3oWYB0/4k5ZPqa1P+3oxL
-	Zy9RIxIhkdf1+c4I/PVuIik/T9OufWtCutOHci0e4km4jeZJvaOy0rAOv76ATO5UAkm2PyipwvH
-	KKb3YK6FX9vuJ1fMa4vigyFld9/oWZ6FtvTRyLMatYdLaDOOQkC3h4SfqUrctAYi3ba86JymLe/
-	yDPPhbjOrp2zpUjv5cKfOlENvWqDDQyqBmCFj/GQQQbipwZrHBxxVhWhOoB/a0OIeGzOXfm1HKU
-	X4bPOR/G4SiTsmQfkTAVGaA2U/67yYkVP30gLnUogWsOvuf42Pz5WNeDoGNNlBWh6vo6Nuogg8c
-	aFjlE/8qxWTAAHCCJZ2ozMeW1PC6WuWNsZEFPwUFoy55KTzh9WTBgT5KZERNRuwgURqkPjQ3XNE
-	MBMUFxc7XYwn2FaoPzCQQOFj81sOyIkthNy40DMOtc2rC5dKr97IyjmYmnmfZuLDWuVclRM9xY0
-	cEfQ5A1nIlRkF6CiZ+e4W9WDW+taJp5dSbUsYwCzwsuvb7lzMQQzqoRnUOZ4sEG2cE=
-X-Received: by 2002:a05:600c:c087:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bc27a34044mr52678315e9.31.1797006492902;
-        Fri, 11 Dec 2026 08:28:12 -0800 (PST)
+        bh=wHe38BGNPAikO49Q6TBher9FlnzMTzsS+3AjsG/oV+U=;
+        b=PGC1eob6XFjAA602aeSoQZVSRVi0K58c+5Tuxp5RK2eE4JXiNcGJhyLX2Y2ddxtY3C
+         X7QdV0uRGB6Ye1RYAAoIU7w/6ue/KvxTT2Xo2lo2CaDRwXFdgz6BbLA+lfMWYLff+GfT
+         Wikf9zrn170os3AlAbDZjN0JewVg4znep9UaYOq1+o031SnPzJWDs56MS+OV1L4cpa+V
+         H6o3upvtTDgQKymxPR8jTQtunwwQwkKtF6QwpPk2dEkGwODH15AhIekDTOD5OpAJ/MT9
+         6mQSl8xmwGjqOUsQWhNcYGcXGVTmngqQG5aHkrWeVYy+n/S08rFPYctYuaKmwHiNOHCB
+         ylpA==
+X-Forwarded-Encrypted: i=1; AL+hErG6PGvstlEGh+KddGBn84HqNcQn89WxWYa02mk2J/ZLoKhP9SQOaVF01TEe8XxWgpXWduNK+kSXNPmVXix/TaAZ@lists.infradead.org
+X-Gm-Message-State: APuU4Z8N7Lu0bfhwbV9Zw+jeeiYz8FQK8BTA6Yqqbkj7TBLJdKXoulPQ
+	V6WOlA5Qsb8B8wXefmz3TSi4AevpfTEByGdb7NP1iduEGKGIv7rz7PsK
+X-Gm-Gg: AZFdTZcWuZZcMzt1sLfVQqcQ9qTCd/FqSNfPrWDGZcXBPmHfpceVWi2Pi3D0NDN9wUd
+	7Q7wY4YUCawAWrsa/IA9Rxt84uNLrmDN7xgQPty9KHRUCQgSVNBxyz8E1rh+aPMbcrqmBensMFn
+	tP0N8FWKdaM9hOMhMKhjkEMPORXNNZkXMWJo4+vinOsUOevwMEQPoggkIchkrxr8zogBjolTcas
+	tWILS7D1B3epmLRrQHhTrrKmI9Ql7VNsz78OXznAFO54EDVanyaFZ9oZi8/Fy/Wtgn2Hh7ITGFz
+	XA+8i1sQBEzcRsbTS6mcdWmG+pPfbd7OXzoFiT5yOWOd0D8lpDhr98eLltmYPq1e35EoSS7ZD5K
+	mus0d6hRJDS7xQwUkCiHcfp7tgH6nYDKKvkQWmZrqI7Rk9bScbC5DyXc586dXO2U14HHrFlMKsV
+	EI/YlbvAicPsceinMi+UMkdf+9lX+wM6MggoLuY0S9xH79Kr/h1E92LF5k5mG7hePBZL1wgEZyS
+	Brqc3G6f8oGsqCYa6abdXJMzh0T4+NMSVry3d8xMoi6ecS2KMG9KCi36l52A0UQYGkYQZwktSin
+	yxPwF3608yKMgTuPtw3kjHFVfZhiBWqoI1EaB+RIBX2zZWzgZNGtlTI0B2ue+ZbnyMQ92cT3bUG
+	1JEd3YKx0b5ht7eJ4xTz5XB1uKE9lZA5gD6pXpWoHVf4A6r/7XzIc7tvRUzyBtHCtsqkMFVDW+w
+	Dua7rTrQIHU6hO8bb+SReIPiXIhVI+BRysNz5ViESQ10EjiHVbplXFG/RGRrJIQy1joLGnqAtpX
+	ujPtq/T2/MeLIkQwttihucTJQB23aGtf6r9e1utEVImHzzwgBJFXj6L+9YDTvk9Ww==
+X-Received: by 2002:a05:600c:6995:b0:4bc:ae4:81f3 with SMTP id 5b1f17b1804b1-4bc27bec241mr62948625e9.32.1797006513967;
+        Fri, 11 Dec 2026 08:28:33 -0800 (PST)
 Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm59064245e9.0.2026.12.11.08.28.11
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469bf6sm57775245e9.3.2026.12.11.08.28.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:28:12 -0800 (PST)
+        Fri, 11 Dec 2026 08:28:33 -0800 (PST)
 From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
 To: linux-media@vger.kernel.org, linux-sunxi@lists.linux.dev,
  Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
@@ -84,18 +84,18 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
  Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-Subject: Re: [PATCH] media: sun8i-di: init m2m device before video_register_device
-Date: Fri, 11 Dec 2026 17:28:11 +0100
-Message-ID: <ZzWL7WF8R2iWpJ2Wo_r_Aw@gmail.com>
-In-Reply-To: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] media: sun8i-rotate: init m2m before video_register_device
+Date: Fri, 11 Dec 2026 17:28:32 +0100
+Message-ID: <j2GqY6YFRPGC0DZ8WSAPZQ@gmail.com>
+In-Reply-To: <20261211093532.608514-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211093532.608514-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_082815_161367_9336A8F3 
-X-CRM114-Status: GOOD (  26.01  )
+X-CRM114-CacheID: sfid-20261211_082836_069683_2FCE0884 
+X-CRM114-Status: GOOD (  26.10  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,14 +115,14 @@ X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dne petek, 11. december 2026 ob 10:34:58 Srednjeevropski standardni =C4=8Da=
+Dne petek, 11. december 2026 ob 10:35:31 Srednjeevropski standardni =C4=8Da=
 s je Yuanfu Xie napisal(a):
-> deinterlace_probe() registers the video device with
-> video_register_device() before calling v4l2_m2m_init().  The character
-> device is created inside video_register_device(), so /dev/videoN is
-> openable while dev->m2m_dev is still NULL.
+> rotate_probe() registers the video device with video_register_device()
+> before calling v4l2_m2m_init().  The character device is created inside
+> video_register_device(), so /dev/videoN is openable while
+> dev->m2m_dev is still NULL.
 >=20
-> deinterlace_open() stores that NULL pointer in the m2m context, and the
+> rotate_open() stores that NULL pointer in the m2m context, and the
 > matching close() goes through v4l2_m2m_ctx_release() into
 > v4l2_m2m_cancel_job(), which takes m2m_dev->job_spinlock without a NULL
 > check.  A plain open() and close() issued while the probe is between
@@ -141,13 +141,13 @@ s je Yuanfu Xie napisal(a):
 >   <TASK>
 >   v4l2_m2m_cancel_job+0x9c/0x320 [v4l2_mem2mem]
 >   v4l2_m2m_ctx_release+0x12/0x30 [v4l2_mem2mem]
->   deinterlace_release+0x78/0xa0 [sun8i_di]
+>   rotate_release+0x83/0xa0 [sun8i_rotate]
 >   v4l2_release+0x130/0x1b0
 >   __fput+0x1f6/0x4b0
 >   __x64_sys_close+0x55/0x90
 >   </TASK>
 >=20
-> Fixes: a4260ea49547 ("media: sun4i: Add H3 deinterlace driver")
+> Fixes: d77182ada3d4 ("media: sun8i: Add Allwinner A83T Rotate driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
@@ -157,7 +157,7 @@ Best regards,
 Jernej
 
 > ---
->  .../media/platform/sunxi/sun8i-di/sun8i-di.c  | 21 +++++++++----------
+>  .../sunxi/sun8i-rotate/sun8i_rotate.c         | 21 +++++++++----------
 >  1 file changed, 10 insertions(+), 11 deletions(-)
 >=20
 > Tested on the 7.4.0-rc6 kernel 292ac9b693fa (KASAN, lockdep) with QEMU and
@@ -165,23 +165,22 @@ Jernej
 > return of __video_register_device() by one second, and a plain open()
 > and close() of the appearing /dev/video0 was issued from the other CPU.
 > Before the patch, 3/3 runs hit a general protection fault / KASAN
-> null-ptr-deref in v4l2_m2m_cancel_job, reached from
-> deinterlace_release(); with the patch, the same open() and close()
-> succeeded and no splat was reported (1/1).  The patch applies to
-> v7.4-rc6 (292ac9b693fa) and checkpatch --strict is clean; W=3D1 and
-> default builds add no new warnings.
+> null-ptr-deref in v4l2_m2m_cancel_job, reached from rotate_release();
+> with the patch, the same open() and close() succeeded and no splat was
+> reported (1/1).  The patch applies to v7.4-rc6 (292ac9b693fa) and
+> checkpatch --strict is clean; W=3D1 and default builds add no new
+> warnings.
 >=20
-> diff --git a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c b/drivers/m=
-edia/platform/sunxi/sun8i-di/sun8i-di.c
-> index e00be61ba324..b4e09f1d71a8 100644
-> --- a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
-> +++ b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
-> @@ -868,9 +868,19 @@ static int deinterlace_probe(struct platform_device =
-*pdev)
->  		 deinterlace_video_device.name);
+> diff --git a/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c b/d=
+rivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
+> index b603f70dc6cf..077d4e3a234e 100644
+> --- a/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
+> +++ b/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
+> @@ -795,9 +795,19 @@ static int rotate_probe(struct platform_device *pdev)
+>  		 rotate_video_device.name);
 >  	video_set_drvdata(vfd, dev);
 > =20
-> +	dev->m2m_dev =3D v4l2_m2m_init(&deinterlace_m2m_ops);
+> +	dev->m2m_dev =3D v4l2_m2m_init(&rotate_m2m_ops);
 > +	if (IS_ERR(dev->m2m_dev)) {
 > +		v4l2_err(&dev->v4l2_dev,
 > +			 "Failed to initialize V4L2 M2M device\n");
@@ -197,12 +196,12 @@ edia/platform/sunxi/sun8i-di/sun8i-di.c
 > =20
 >  		goto err_v4l2;
 >  	}
-> @@ -878,23 +888,12 @@ static int deinterlace_probe(struct platform_device=
- *pdev)
+> @@ -805,23 +815,12 @@ static int rotate_probe(struct platform_device *pde=
+v)
 >  	v4l2_info(&dev->v4l2_dev,
 >  		  "Device registered as /dev/video%d\n", vfd->num);
 > =20
-> -	dev->m2m_dev =3D v4l2_m2m_init(&deinterlace_m2m_ops);
+> -	dev->m2m_dev =3D v4l2_m2m_init(&rotate_m2m_ops);
 > -	if (IS_ERR(dev->m2m_dev)) {
 > -		v4l2_err(&dev->v4l2_dev,
 > -			 "Failed to initialize V4L2 M2M device\n");
