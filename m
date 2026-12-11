@@ -2,57 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61986606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D43606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kIzWKc2F;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QqDwSEkD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eg3J2Yh4;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Wu/PxhYb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=z0j1hM/WlLO1PfRJRAr5bmpyEVVUF72X1UUeec/ykWQ=; b=kIzWKc2FiZyZpn
-	UvWDea1SWEik5XRYq2kRtlxZgDzWzq+s0ZEYzV8OSpf+1VYFw8GyMfJdef7nB+TH72wqc8hSqeokD
-	2FaaWSgUf+uIu0vxQrRbRBu3NY3FB/wP91JSiDdG6wqXVfeqTMuVp3gBjnq/ZmNVekvjPMjfIZttp
-	wUifG1Azho7yczpPOXYRVlrJLQ1+SfdIncEFlbqcrtDUagO2qC94Lm0FHxEutXIY1jkmZ5/W3khSQ
-	23dnZpMVR6N2VRFyZR+0dGRmjcoJTnv/2UXFzR2G1wq3hBQ/yFVa9HAIm9CmXLcFVrRFQjk2dXE40
-	Y7c37fHS42ksx2JmRBfA==;
+	List-Owner; bh=iVEv7X9bL3UBWsahoF6kndRLYfOrL+HFr6m4RSV4VNw=; b=eg3J2Yh4Zk+fYD
+	c69kadsri/vsDGr8I3Ls855o5XnNq5bDSodyDL+BKVloqTmgoL/HD8YNwHuk+FtKZh+xWagi85MiI
+	kQPMCQOXxEvf6s8BQrgibQv+X0ChItYhwlOtRNUKhOaq0mreP3VdWXnRRLhq4IO+NqcRXsadKC2zH
+	HZRTEgtwlsD7Wyvi8IK/0DYc85t0XjoQWyaLSpRgdSpVrQM/Oct1oIcH2EBzZ3GDZeQrRSnnpUDNo
+	fTLliq/pIcREAF21KH2Ad+oVrJ2rhgENvv2gS11qlOjVQU04PcQ9d35BglvYY9+bl+KqJ1TREEmpe
+	jynctMjVuiy7y9vlh+SA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyAy-00000000TfQ-1MyW;
+	id 1xbyAy-00000000Tg6-35pt;
 	Fri, 11 Dec 2026 10:48:32 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyAv-00000000TdO-2FfE;
-	Fri, 11 Dec 2026 10:48:30 +0000
+	id 1xbyAw-00000000Tdm-1pMj;
+	Fri, 11 Dec 2026 10:48:31 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796986106;
-	bh=hAXzeGf8/uTrX9X16yUcJDeHWjPsBeOAlZFlgd8JscM=;
+	s=mail; t=1796986108;
+	bh=d73f0k5yJXopuQbjVK+W0OLpNJk0iYX18BM4GNCkjFM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=QqDwSEkDbLG1cfTDSXS2rYqsEZiaxgu6yMapvEMY+gQkH794BMqjwW8YbYPYSqbFu
-	 2WZCGSepJ00OgiPgeXOS+kVlzriMld5y2eFA6+QCvAHV1IDXgoOjV7EVQKxBDN3tfi
-	 RRsCFywSW976EMjhVkuWUn7aTq/bAYQbQkuVqX2GLMWdWTM12wQPmn6MsuvHBOA8cT
-	 2XOZtHhYkwyxrp+5Kown0DuK6fvfTlszreYUb+LDAyIU8+LhHgULXx2dWAxhB3QZwq
-	 pdn5iyU3bH3zOWM42GPyU0hQlu0r19eL/+UbCjn1TdEwNOqT+HvbyRTv4mKHZKNQ8a
-	 DE2u01CI2o+Fg==
+	b=Wu/PxhYblEdwtCePRP0FWB4YaY3wuHEZdGTwGM+0TnJf4fwp1GngMFnUX0hIsZ4IW
+	 C2IQ+t65pbYddvENAPwq05v9qEMpXoo5nWwrea9dRETBZbWgu3DCwwZ8hjViBfd5Mk
+	 s90ZhbUjNSkJiCRHIHDWlVRwEmKhI3YuwPvI/hxx+HYx9b2Ax8od8NTsHahAQZXB+i
+	 BU6mHpluN+Wup1xJyX+D0BBChOCd8r2nGkwwCVruRTaRD4TIB/9jznFKx5iT5RB1+n
+	 gAYUcgyo/Tv6V7FvSwhuLEnP/mTg/xLcK9z4bDKOou/yj/eiw7dQ2bMGTTk3r2vIES
+	 SotnUcVkiWpLA==
 Received: from yukiji.home (unknown [100.64.0.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4E54217E0B2D;
-	Fri, 11 Dec 2026 11:48:26 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id CFF3C17E0CF4;
+	Fri, 11 Dec 2026 11:48:27 +0100 (CET)
 From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Date: Fri, 11 Dec 2026 11:48:10 +0100
-Subject: [PATCH v4 1/3] dt-bindings: arm: mediatek: add Mediatek Genio
- 520/720-EVK boards
+Date: Fri, 11 Dec 2026 11:48:12 +0100
+Subject: [PATCH v4 3/3] arm64: dts: mediatek: add Genio 520-EVK board
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-add-mediatek-genio-520-720-evk-v4-1-4f5a980f5f61@collabora.com>
+Message-Id: <20261211-add-mediatek-genio-520-720-evk-v4-3-4f5a980f5f61@collabora.com>
 References: <20261211-add-mediatek-genio-520-720-evk-v4-0-4f5a980f5f61@collabora.com>
 In-Reply-To: <20261211-add-mediatek-genio-520-720-evk-v4-0-4f5a980f5f61@collabora.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -63,20 +62,18 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: kernel@collabora.com, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986105; l=1623;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986105; l=3373;
  i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=hAXzeGf8/uTrX9X16yUcJDeHWjPsBeOAlZFlgd8JscM=;
- b=MonbUuHZjJRWNeqlkuk5XmRfRq0PjbFn5czfFwHG3xU2dTImjFYSOCXsGR2I1OSfmJAaS+OXQ
- RxLE7PSZ+JZAN40olutDsWIQcCFggLiOc8S23ZOywSCvBQoaqu+eWfQ
+ bh=d73f0k5yJXopuQbjVK+W0OLpNJk0iYX18BM4GNCkjFM=;
+ b=2LpL23j6ipsH5RYs1TrOEk7k6PdkSWNP+Q5ReybRv5pcjrIbsduCNbkt/RaNxojzINlxpHtcD
+ TQW4XEdJ/SqDsV8/Ie3jTHCmVwn+EujUvSAKvbsuzHm7tMQR7nn1+Bg
 X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
  pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_024829_732739_678490FB 
-X-CRM114-Status: UNSURE (   7.80  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261211_024830_648660_02DB45A8 
+X-CRM114-Status: GOOD (  13.17  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -96,46 +93,106 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add compatible strings for the Mediatek Genio 520-EVK (based on
-MT8371 SoC) and Mediatek Genio 720-EVK (based on MT8391 SoC) boards.
-MT8391 and MT8371 SoC are less powerful variants of MT8189 SoC,
-with identical hardware register maps.
+Add devicetree for the basic hardware enablement of the Genio 520-EVK
+board, based on MT8371 SoC.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+MT8371 SoC is a variant of MT8189 SoC with the following differences:
+  - Arm Cortex-A78 CPU core maximum frequency (2.2 Ghz for MT8371, 3 Ghz
+  for MT8189).
+  - Arm Mali G57 MC2 GPU core maximum frequency (880 Mhz for MT8371, 1.1
+  Ghz for MT8189)
+  - one ISP engine instead of two
+MT8371 hardware register maps are identical to MT8189.
+
+The Genio 520-EVK has following features:
+  - MT8371 SoC
+  - MT6365 PMIC
+  - MT6319 Buck IC
+  - MT6375 Charger IC
+  - 8GB LPDDR5 RAM
+  - 64GB eMMC 5.1
+  - 128GB UFS
+  - 20V DC Jack
+  - USB Type-C Power Adapter
+  - Micro SD card slot
+  - Push Button x 4 (Power, Reset, Download and Home Key)
+  - LED x 3 (System Power, Reset, DC-IN Power)
+  - USB Type-C Connector (USB 3.2) x 2
+  - USB Type-C Connector (USB 2.0) x 1
+  - 3.5mm Earphone Jack x 1 (with Microphone Input)
+  - 3.5mm Line Out Audio Jack x 1
+  - Analog Microphone x 1
+  - Digital Microphone x 2
+  - Gigabit Ethernet with RJ45 connector
+  - DP x 1 (Mode over USB Type-C)
+  - LVDS port x 1
+  - eDP port x 1
+  - UART x2 with serial-to-usb converters and USB Type-C connectors
+  - UART Port x 2 on Pin Header
+  - M.2 Slot x 2
+  - I2C Capacitive Touch Pad
+  - 4-Lane DSI x 1
+  - 4-Data Lane CSI x 2
+  - I2S Pin header
+  - 40-Pin 2.54mm Pin Header x 1
+  - CAN Bus x 1 (RS232 Connector)
+
 Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 ---
- Documentation/devicetree/bindings/arm/mediatek.yaml | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ arch/arm64/boot/dts/mediatek/Makefile              |  1 +
+ .../boot/dts/mediatek/mt8371-genio-520-evk.dts     | 32 ++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/mediatek.yaml b/Documentation/devicetree/bindings/arm/mediatek.yaml
-index 26f096587631..c9390d2a8fc2 100644
---- a/Documentation/devicetree/bindings/arm/mediatek.yaml
-+++ b/Documentation/devicetree/bindings/arm/mediatek.yaml
-@@ -445,6 +445,11 @@ properties:
-               - mediatek,mt8370-evk
-           - const: mediatek,mt8370
-           - const: mediatek,mt8188
-+      - items:
-+          - enum:
-+              - mediatek,mt8371-evk
-+          - const: mediatek,mt8371
-+          - const: mediatek,mt8189
-       - items:
-           - enum:
-               - ezurio,mt8390-tungsten-smarc
-@@ -452,6 +457,11 @@ properties:
-               - mediatek,mt8390-evk
-           - const: mediatek,mt8390
-           - const: mediatek,mt8188
-+      - items:
-+          - enum:
-+              - mediatek,mt8391-evk
-+          - const: mediatek,mt8391
-+          - const: mediatek,mt8189
-       - items:
-           - enum:
-               - kontron,3-5-sbc-i1200
+diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
+index 5c75ea1ef09a..e6a8109ffbaa 100644
+--- a/arch/arm64/boot/dts/mediatek/Makefile
++++ b/arch/arm64/boot/dts/mediatek/Makefile
+@@ -168,6 +168,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8365-evk.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8370-genio-510-evk.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8370-grinn-genio-510-sbc.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8370-tungsten-smarc.dtb
++dtb-$(CONFIG_ARCH_MEDIATEK) += mt8371-genio-520-evk.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8395-genio-1200-evk.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8395-genio-1200-evk-ufs.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8390-genio-700-evk.dtb
+diff --git a/arch/arm64/boot/dts/mediatek/mt8371-genio-520-evk.dts b/arch/arm64/boot/dts/mediatek/mt8371-genio-520-evk.dts
+new file mode 100644
+index 000000000000..88ab8c385ac1
+--- /dev/null
++++ b/arch/arm64/boot/dts/mediatek/mt8371-genio-520-evk.dts
+@@ -0,0 +1,32 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Copyright (c) 2025-2026 Collabora Ltd.
++ * Author: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
++ */
++/dts-v1/;
++
++#include "mt8189.dtsi"
++#include "mt8391-genio-common.dtsi"
++
++/*
++ * MT8371 SoC is a variant of the MT8189 with only one ISP engine
++ * and lower maximum frequency on the big cores and on the Mali GPU.
++ */
++
++/ {
++	model = "MediaTek Genio 520 EVK";
++	compatible = "mediatek,mt8371-evk", "mediatek,mt8371",
++		     "mediatek,mt8189";
++};
++
++&cpu6 {
++	cpu-supply = <&mt6319_sid6_vbuck1>;
++};
++
++&cpu7 {
++	cpu-supply = <&mt6319_sid6_vbuck1>;
++};
++
++&mt6319_sid6 {
++	status = "okay";
++};
 
 -- 
 2.56.1
