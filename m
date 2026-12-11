@@ -2,100 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C59606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 07:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B1B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 07:58:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BmCy78xq;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LIAd1tHv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dVCOV+os;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vy4AdkpN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZvW3cqcyjubruVc0q+AvwBiFgwWZdhKEG4RzwQZKjnI=; b=BmCy78xqRyadMc
-	sVLTfTMIbfAVrKk0vb3Krwa2d363kHdGcfDqyVha/JH5HLyEZkRClJAsnQ5IMStclEllV2TNpDJch
-	ft3uv9dvh3b3OI1bwDoUK0jJe8h0J9O3wQ96OTaOyUn+wkcZv4OOak7ak2j51q1fLXteIYo53XCKs
-	hMyr8qDh2vRbsAJYFzyg+UdZsaUKGDSw5VMPRtch1Qowh5emCb4qq9I+XLbIaWUM6E4SSFOreembf
-	cje6sJQ/Az63b4KjHGLGNbid/ZbuSweah+T7yZp/lEreYQRwptEZf5+0M3l6/iLYs/QZYK1qPGiss
-	ZJKx5viINypQxsH1TjUw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-Id:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wVwz1tQdVYrdwP3QPFoBEAQOot1PbaGqS3Ps/j3z3Ag=; b=dVCOV+ostGqmnxcEjOlOuINwgu
+	Tu9Gax3GsQfjB1uZz65u0oj91GQ+kmgrqVRhdUB4WNNIOnDxwsamjtl6138b+ouVTK8/GSVBpGnqr
+	9KmDuSVDpfs32w/cS8TtCqqUs/ghHdVHUrXnOSAX+MJiN7U1K+qruJSotrfBGsgK5OVutHuOiRBIu
+	YolZ2O0dc8U1ADcVORrsbrDkJ0+1izn3pFSAET+JWLKd9OBnbi4K+uVNVjFL5yS/EcsVvDfWrYjXz
+	FuvXQrOeVrSBNi8Fwhkgo4jqEbuGMMxYnscF20K30RPxq90QZvuCS8U3zcSCNSe/BUXW7k32rKj6/
+	uj761IMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvSc-0000000Hatf-1MuB;
-	Fri, 11 Dec 2026 07:54:34 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+	id 1xbvWm-000000000Ze-3VOX;
+	Fri, 11 Dec 2026 07:58:52 +0000
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvSP-0000000Haed-2GO3
+	id 1xbvWl-000000000Yy-0EJw
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 07:54:22 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so6182895e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 23:54:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796975659; x=1797580459; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZvW3cqcyjubruVc0q+AvwBiFgwWZdhKEG4RzwQZKjnI=;
-        b=LIAd1tHvqt+oNWP5ttEut+0mvvYW2sRKAE/Kgk/x1dLJY5/Jsrj+yoEfglx55RoHUR
-         oz9jz5vRp5bKQ4n0cM8+HWqSEHGkNJWTYX0GmAkybNoALKYnqoQrEiuBfpo1E7lUXu9a
-         CKrCq3NZlwMBEuG/D5vfGZnrlOaom0JKqFlIV2li0GD4EpiiBpMbAmwlPRMg57PYN1tN
-         KKMY4LLlHOh9x6i5l58h4Yr9KiAQeE+KAHbAsKIC4r8mlfq4/b4yxi1NmuDY/rROtpWl
-         mDA932laPjrsWzb0BPE709Vq8Uo5D+FmbO5/F6eBjksiSNymxkt9LtW6eFcUG14/sIjG
-         LRag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975659; x=1797580459;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZvW3cqcyjubruVc0q+AvwBiFgwWZdhKEG4RzwQZKjnI=;
-        b=Xs787PHXc9cgMJ0/5kgZIf9Ids11mZoR/Gz10qZTNfI4XzIa6ZHVX1Sy5m0Bzq47Fw
-         jU8IX0IEwZWvd3CutK7KoIeZEAMrkFd+f/394CCI7rcSA8yoNF2SDBaF9wn42g4dWwCp
-         xZ1yovfl6m37M4oZl1I28rk2AixgMl6/0wKn0bl6hGtrqbSckisJUlmkVmjnu5HOYvM4
-         LsjYKWmIxVpYvPunTlaD5vGTmCaHt4ln7jFr5Ezuu6X2Zxbmy8oWE9V81VS8qTDDtk2+
-         Hmqd8uWiHIiErx06NxFhP0ejZz0RCYt0r8Q+69tdagA3Yn4BZoD5Yqy57hw7+2GfWdbR
-         aD9A==
-X-Gm-Message-State: APuU4Z+LEW7/IDK7pDkZBP0qDiNzRozMaV5omoxNWFLrli4hpbcMcCn2
-	tTc1fRzis9V1sT0esloryaRy1V4Dt9UBWBz2i/Qz2dlQZUHotKfFIquDI4C+eBAEkDQ=
-X-Gm-Gg: AZFdTZfBZoxJSbHyM/ZNaBPl2xDmXLoO9Bl/WY50Q6KYhZBuwMfMs1dvAZ4EsBHCkkD
-	DF1JCpU89VcfM9r514RDXBbFu+GiuGQYpZBVTDuCA9lTZlelAFAdkU4AWv1BdqPmSPAx/B+U0WF
-	8hpPO1aVGPjUQ0WMzJmlcqhwcVXP/HY6vZvw3j6ilM7QVNzeG2mIum+OooDMI/1nuBEFNdGUy+I
-	cCjHCnPf+xfAyVGmBQIlm/ARYJ928z7TUDCwqGHj9H2DHya3oJLuA83VUaFRgy56XNxMyTpxDFX
-	Cx0hkftLbZukf6ap9Zo3cX7pMPeckidURztcrRnMToQzS/nLUDXtNoofwYqcUDErZLK7ac5DySQ
-	j8ViW/vO2wG4c6k0zxXKmRqFmsHDTK219Ln33HUZKpsSpFbdYH6VwClshiGnp5hprIwXdp/CzU4
-	6SPx99KVWWg1XZpSXOqJj4jBtGiPSIN8SAPbkdSx1VSHfMhTDAkhdOwcNToKIJFvMxVR25bGttu
-	Zh5Cj5KOCoQhCK/8MjqneaMHVIM1CF4MIz9b8QkCSDYb2Nk43P0i/cvo5KOJVJiOoOds1KM+3+I
-	B5wCXnEJC1R9AQMYM1AEqCsFLtnuYam50PKvzpSBG/SaAJuuppoedhTqgyD/Id1SyMD6yI+rf0p
-	O6FC92WDGooaWbhqBCYC4X6RPHYQ6w0E=
-X-Received: by 2002:a05:600c:3b1f:b0:4a7:8fe8:130c with SMTP id 5b1f17b1804b1-4bc27a3f11emr30387295e9.28.1796975659620;
-        Thu, 10 Dec 2026 23:54:19 -0800 (PST)
-Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm19566785e9.0.2026.12.10.23.54.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:54:18 -0800 (PST)
-From: Carlo Caione <ccaione@baylibre.com>
-Date: Fri, 11 Dec 2026 08:54:06 +0100
-Subject: [PATCH v3 4/4] arm64: dts: amlogic: s7: use the real UART B pclk
+	Fri, 11 Dec 2026 07:58:52 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zRddTs7MTMx3kKwhR6x8Zh61BiU1Zkgp/i124bx+EbdNPhrSM6rlV1dpLLFoAsRx4wRoCvKgDJ0SyD/B+gUX+bzEbPDn1ADPXC0z9bbSIa1imGy8IkYGV9wAQuanAo7AaYIhznBHvZ2mNQ/ugIrm/DQY8oURjbNfYkRaHbJ399ilDtOtUZiMwoSduVHtIy05L3BTQpah4/mZzt4/eF9yITT5YqWy+dAWMpwMzoJlExA1G76+EF5VDV7TQxviYxltjt/oQROMhfTN81GEc961SRgU5SjsR+C4N/Jcok9q0ryd1r9QroOvuQUO1XHU2ZPGyxMgsFsOG6k8VpxrrLINDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wVwz1tQdVYrdwP3QPFoBEAQOot1PbaGqS3Ps/j3z3Ag=;
+ b=zQnNH2nG2TiRlJxm7Sy6Md9vpcEgm7KvDJduAAgCnNhUl6SOicduc49Pc13mUpLn0TlxwMzQYosS8usoY5Nhjf2Suepct3Hd7Vt2w83gW0HNF4GniKQmWHHVl9SM8TPnDrIv7wgd96uzZgg9mFT3yWCfLUSMQNNUOAhJJ0EHDj069+RbWPEI39svT+sueutL2DzKudt9/+Zy6lreNdhRXsoF/cAU8SMFMe0ZDBewaDdxTQX4WObxHQ0XySif6L6z8o8xouUUEWoX9EDJoc06ZnC5aRAyI3saC76e0o6nIqWPLiQx0OpxXGQ08h18CaWh1mq/dy/no2iCTknTxqQXlA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wVwz1tQdVYrdwP3QPFoBEAQOot1PbaGqS3Ps/j3z3Ag=;
+ b=vy4AdkpNcWXItMREN23tb1XZ/tXSBgG7xTYatHsLhI7ugVQYD1V7tyG6Qs1jBiTntin8M3YFQOR6PBxF5D739FpTq8OiK12SNM8wJoSeNF1Re196n+qMpT5/YIfWe+9vaRPC+ft0UjUlBqjb8UwMTc159zbr4MaOpNMOq6H4llvPRdvSxeyXAzEkF+WxTpYUyLpSNh5JWlzUnboma6Y4ICHxN2IcTB41T8Hmzh6HLuDqzOh8CcgtBdgvdUi5UBmY4/IORJ2moZjbnd0GUXh2E7uXv3TCOJRqzuQyrXdci0G4bUfIWHGc9wQpmce8EnqkovUtSKiJbHKGubJd6KdoMg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PAXPR04MB9351.eurprd04.prod.outlook.com (2603:10a6:102:2b6::17)
+ by GVXPR04MB901471.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 07:58:43 +0000
+Received: from PAXPR04MB9351.eurprd04.prod.outlook.com
+ ([fe80::1058:a430:52c1:5aa]) by PAXPR04MB9351.eurprd04.prod.outlook.com
+ ([fe80::1058:a430:52c1:5aa%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 07:58:43 +0000
+From: shengjiu.wang@oss.nxp.com
+To: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Robin Gong <yibin.gong@nxp.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	dmaengine@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+Subject: [PATCH] dmaengine: imx-sdma: Reclaim descriptors on idle channel termination
+Date: Fri, 11 Dec 2026 16:00:43 +0800
+Message-Id: <20261211080043.2727148-1-shengjiu.wang@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR04CA0012.apcprd04.prod.outlook.com
+ (2603:1096:4:197::14) To PAXPR04MB9351.eurprd04.prod.outlook.com
+ (2603:10a6:102:2b6::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-upstream-s7-clk-dt-v3-4-3ec9796b557b@baylibre.com>
-References: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
-In-Reply-To: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Carlo Caione <ccaione@baylibre.com>
-X-Mailer: b4 0.16.0
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9351:EE_|GVXPR04MB901471:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: f6b78539-1ee4-4b6d-ae32-fbee3faf3133
+request-id: 9f1748e1-a9a4-4d96-0c01-08df575c934f
+X-MS-Office365-Filtering-Correlation-Id: 9f1748e1-a9a4-4d96-0c01-08df575c934f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|1800799024|376014|366016|11063799006|261009223027099003|921020|18002099003|56012099006|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 6+dyEQcBQpExFZ6bGItU4RDTUd33niZslNBXbdZWE+YmT6vgfCvZveIQrhGmgjTA+108ZZ3bpR5IDZeVUsohicRFj5j2JgKtiWgD/iR8SE3oB5lMp4l5IRTG2SuPP51K+9ZW1GEj+NIu0fAySqbS7BJ10AOisi0aGSr/63ubrN8DQS9M698xvOoagLEjsx1pHKY43hbZMWcptmiax66CgUEsMCHS7fJRxfHHzOlgFaDelVJkaH7EKQhs59LQVsknSPk2FXznpu4CH6TuszRiCeq1uttqitYgQeUeRHtHTrDLqqsSx3ufI1lxVGhBCAyeJcDCYurYC7Clg9yP1bl5WXMpR2ZvXc7fVs9IH8v/YjMNXVB1sgd63h/tpgSdtqaCVzdRtYote+KsF6ZoXw2cacfW2XpsKUin3Jm6+Mlp/C8mcveIg1C85IpiGztijtxzJcsmhfZ0NC7kzhkSKtjrhfTbphd/Ablw/qY2mIfn1wuX6fYlLqiSeb/R1/f4rh6i0oNAkKNfOJPe/qHUxKAr3fr0PnCr+JovcDH4cAyS//TNQNwhaoWLkAclhJZi/McGHrSQZ5JI3tZMI8g76/7kocgXW5g/lOurfN58nzToiYOtCmDz/1zTpK8EB4ReoL+8CWTfjhwrVrJIzdXRzKld3TUP8fJBf13tpC3nXWi0ZCMZ+No+C2XHSttyMFxQESg1mm9F7hi47n/NR420cpyVtQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(376014)(366016)(11063799006)(261009223027099003)(921020)(18002099003)(56012099006)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fzcId9tsHvdocOonkjeSXkMwD02jMcUUNE+B+4RoiuYBmOPyon/iIJlXt4Fs?=
+ =?us-ascii?Q?FBrorVlu2TIu/CiM6ue0S0AS5wfi8HBFhWc1whGqQimJQnQ7RTUU1a4RUqRS?=
+ =?us-ascii?Q?upl00KwyfJl3xtQoy0xEcMvxN5tbncg1pJmRrHWrBACmbMo8JyVnMhLzgYmx?=
+ =?us-ascii?Q?4+Cir0zuaBlz/QXAbyKffUxmUPWYLX1fm6YOT+ivdaFN5QS7c34MMccmZQmW?=
+ =?us-ascii?Q?5Jn6ZaAG2Q+hXIZn4amYvvSdhzVV7pkjCYl7s5miv/2DlftMXPejBhRv0JhE?=
+ =?us-ascii?Q?j8Ek3XrxeYIRO/4EXmXKFjRwh1zNOYjz9If1jY51lqaAAI3RIjbg9tk+2m7e?=
+ =?us-ascii?Q?cIn9ZCLgCuw8G7FA2/LByfwpVslCLoruEX+gg96E3PIOAjwf8xEWQcv6ipNy?=
+ =?us-ascii?Q?F9JInQkP/dr03PL9ZGkDx1TizoMVuHx3LlQQGNWzWmCXfyIKG8clGpvWikJM?=
+ =?us-ascii?Q?QF8Jldo0N5kUgoxLE/9CSEB7jQc8R9GBVgIPdSZ3R3q4dv1bfvU0VYtH+T9b?=
+ =?us-ascii?Q?jVpMVBy2PmFuQGPVBw3erCQ6U6Y4dSHXkgRG3hxxkMxZcmQpb3BmHEZYhAJT?=
+ =?us-ascii?Q?gGrPHG57INJnpAqGcR1YeyOIHPHAktEe9rIslxnDcYY5qyiMpc9x3I8slwif?=
+ =?us-ascii?Q?59kJ1+0u65wqiBTKghSpJt8lZPcRwYJ2ba+k6oNa5yQK3fBxv5LFAzELhXVa?=
+ =?us-ascii?Q?J2de9knv4fa/G+Hbf7I7Z3a4Ogd1HR7JwAbY8b5EsBjtN/GIfqODzoZhTiK+?=
+ =?us-ascii?Q?wvXJRKlMlCl2hCyAoI9icNNj9V24vqR79z6Xon6/8zMGSbPA+Ye9tXz+4DrW?=
+ =?us-ascii?Q?whPn+kbgi2+z3Uxps++/p669N5eRVXMOUfXc/+3iX3HC61N3SJb93aVQUxcc?=
+ =?us-ascii?Q?4ZHDpivOdN9DsHiTFnlh6ZOppuLoq5ZOb+dq4dB9Gu2TVIIwOswb7e/kb7WQ?=
+ =?us-ascii?Q?7mOvYT9PuorhyM3chV2jo30bEKmsZB6oZgxwT02m6gIjfmyEIs/5bAABCiVE?=
+ =?us-ascii?Q?8j6jCebbXmYiViv/l0hVVKB7C+I1K/KauXfPgMuNdJue0gTjGS5WC1I4QkgM?=
+ =?us-ascii?Q?RL1EShNIlaoJFr7RJSyZF7tHlFREZPlWDvovn3ErJmPVwLYiGd5Bdn9rPmi5?=
+ =?us-ascii?Q?zRfJKqP15Ttl/DGWy3v5LKexWpEsqsYGD6SCUqLe2zlL5rm8kvdwaMPAL33W?=
+ =?us-ascii?Q?r5EoWO/t8sQj4PFu/XTI8DOmjk1+ZFBljJldhymBSNzLOrz1ZePt+4NRquXM?=
+ =?us-ascii?Q?G74wnBViCGZdgEdZHgMwPLeZs8riNj7yAGO6rI2FXbg+xiiG44FqMlAlNgVw?=
+ =?us-ascii?Q?lEKa1ddndpxTmCGgmuTDUboVe3ORFF9eIX/U1yD/rh4G8EtftecONeiIkUgp?=
+ =?us-ascii?Q?agEHGAwOojWS6TGsmbwpTcvPHgLBzSkjsyGodQ2uXncN8fuqdA9e/+QvM32X?=
+ =?us-ascii?Q?M3BBnSFf2wRlepUkGQ6ySufQlkTwIrAiqJBzBfLBDs2psW8Zs/Gn6vXlJFpA?=
+ =?us-ascii?Q?Gp86uENvafo8hRLElkv+ClUKAXnNP1N5u5UoEa8Xk7zHhJsBIkvuAP1De8LJ?=
+ =?us-ascii?Q?MiDnOh/i9TDNt3Q38ITLE8lsGOTNI0/ZUbWQ0YsBUc5AsxaRUSOLCblYWiPq?=
+ =?us-ascii?Q?IEIyJdXjjLXfw5k8Ujxu2ZYggu6aT8rl633q9nXkGLTnHkAx3No1ou9SICN2?=
+ =?us-ascii?Q?p8vWoWTc8GdleozKPcay/yG3VaAVpPUMwg7BFAHyjTBmPiBHuXn12+z6nXAY?=
+ =?us-ascii?Q?HZn9jPFWTZrPzZNpLkVnJw4+DVjV+16tyAIAaBOAYcHJZqW5vw6J?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f1748e1-a9a4-4d96-0c01-08df575c934f
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9351.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:58:43.2608
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5x3bQ/VECShhsTzEiuItz0z6qYcvXj2F0yfzdd5QO+BUg2NfI4U6FwlFkl994myje8iyJrOqPRFNfYDwXBNYA2IMWN3sBLYrYCWf/bt3v3W0Te5LN8nGtplTkX1CkPIP
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB901471
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_235421_633059_9636C432 
-X-CRM114-Status: GOOD (  10.67  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_235851_121516_C8B82D60 
+X-CRM114-Status: GOOD (  15.19  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,48 +142,123 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-uart_b lists the crystal for all three of its clocks because the S7
-clock controllers were not described when it was added.
+From: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-Point its pclk to CLKID_SYS_UART_B, so the UART holds its bus clock
-gate instead of leaving it without a user.
+sdma_terminate_all() only collects virtual descriptors when a transfer
+is active. Prepared and queued descriptors can exist without an active
+transfer, so terminating or releasing an idle channel can leave them
+allocated.
 
-Signed-off-by: Carlo Caione <ccaione@baylibre.com>
+Collect descriptors on every termination and schedule the worker only
+when that call adds descriptors. This lets the worker reclaim idle
+channel descriptors without requeueing it for an existing backlog.
+
+Detach the pending list and its stop-delay flag under the channel lock
+before freeing the batch. Wait for hardware to stop only if the batch
+includes a stopped active transfer. An idle-only batch needs no delay,
+and a transfer stopped after the worker detaches a batch gets its own
+delay in a later batch.
+
+Fixes: b8603d2a5795 ("dmaengine: imx-sdma: implement channel termination via worker")
+Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/dma/imx-sdma.c | 40 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-index d692b77acd32..80ab60c0eca1 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-@@ -7,6 +7,7 @@
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/pinctrl/amlogic,pinctrl.h>
-+#include <dt-bindings/clock/amlogic,s7-peripherals-clkc.h>
- #include <dt-bindings/clock/amlogic,s7-pll-clkc.h>
- #include <dt-bindings/power/amlogic,s7-pwrc.h>
- #include "amlogic-s7-scmi-clk.h"
-@@ -217,7 +218,7 @@ uart_b: serial@7a000 {
- 					     "amlogic,meson-s4-uart";
- 				reg = <0x0 0x7a000 0x0 0x18>;
- 				interrupts = <GIC_SPI 169 IRQ_TYPE_EDGE_RISING>;
--				clocks = <&xtal>, <&xtal>, <&xtal>;
-+				clocks = <&xtal>, <&clkc_periphs CLKID_SYS_UART_B>, <&xtal>;
- 				clock-names = "xtal", "pclk", "baud";
- 				status = "disabled";
- 			};
-
+diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
+index 049d08ee9dce..82c6c374f1e2 100644
+--- a/drivers/dma/imx-sdma.c
++++ b/drivers/dma/imx-sdma.c
+@@ -435,6 +435,7 @@ struct sdma_desc {
+  * @data:		specific sdma interface structure
+  * @terminate_worker:	used to call back into terminate work function
+  * @terminated:		terminated list
++ * @terminate_wait:	pending descriptors include a stopped active transfer
+  * @is_ram_script:	flag for script in ram
+  * @n_fifos_src:	number of source device fifos
+  * @n_fifos_dst:	number of destination device fifos
+@@ -466,6 +467,7 @@ struct sdma_channel {
+ 	struct imx_dma_data		data;
+ 	struct work_struct		terminate_worker;
+ 	struct list_head                terminated;
++	bool				terminate_wait;
+ 	bool				is_ram_script;
+ 	unsigned int			n_fifos_src;
+ 	unsigned int			n_fifos_dst;
+@@ -1178,21 +1180,33 @@ static void sdma_channel_terminate_work(struct work_struct *work)
+ {
+ 	struct sdma_channel *sdmac = container_of(work, struct sdma_channel,
+ 						  terminate_worker);
++	unsigned long flags;
++	LIST_HEAD(head);
++	bool wait;
++
++	spin_lock_irqsave(&sdmac->vc.lock, flags);
++	list_splice_init(&sdmac->terminated, &head);
++	wait = sdmac->terminate_wait;
++	sdmac->terminate_wait = false;
++	spin_unlock_irqrestore(&sdmac->vc.lock, flags);
++
+ 	/*
+ 	 * According to NXP R&D team a delay of one BD SDMA cost time
+ 	 * (maximum is 1ms) should be added after disable of the channel
+ 	 * bit, to ensure SDMA core has really been stopped after SDMA
+ 	 * clients call .device_terminate_all.
+ 	 */
+-	usleep_range(1000, 2000);
++	if (wait)
++		usleep_range(1000, 2000);
+ 
+-	vchan_dma_desc_free_list(&sdmac->vc, &sdmac->terminated);
++	vchan_dma_desc_free_list(&sdmac->vc, &head);
+ }
+ 
+ static int sdma_terminate_all(struct dma_chan *chan)
+ {
+ 	struct sdma_channel *sdmac = to_sdma_chan(chan);
+ 	unsigned long flags;
++	LIST_HEAD(head);
+ 
+ 	spin_lock_irqsave(&sdmac->vc.lock, flags);
+ 
+@@ -1200,15 +1214,21 @@ static int sdma_terminate_all(struct dma_chan *chan)
+ 
+ 	if (sdmac->desc) {
+ 		vchan_terminate_vdesc(&sdmac->desc->vd);
+-		/*
+-		 * move out current descriptor into terminated list so that
+-		 * it could be free in sdma_channel_terminate_work alone
+-		 * later without potential involving next descriptor raised
+-		 * up before the last descriptor terminated.
+-		 */
+-		vchan_get_all_descriptors(&sdmac->vc, &sdmac->terminated);
+ 		sdmac->desc = NULL;
+-		schedule_work(&sdmac->terminate_worker);
++		sdmac->terminate_wait = true;
++	}
++
++	/*
++	 * Reclaim prepared and queued descriptors even if none is active.
++	 * Collect them now so the worker cannot free a later transfer.
++	 */
++	vchan_get_all_descriptors(&sdmac->vc, &head);
++	if (!list_empty(&head)) {
++		bool queue = list_empty(&sdmac->terminated);
++
++		list_splice_tail_init(&head, &sdmac->terminated);
++		if (queue)
++			schedule_work(&sdmac->terminate_worker);
+ 	}
+ 
+ 	spin_unlock_irqrestore(&sdmac->vc.lock, flags);
 -- 
-2.56.1
+2.34.1
 
 
