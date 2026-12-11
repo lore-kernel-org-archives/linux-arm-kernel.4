@@ -2,192 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED3E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 22:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B97606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 22:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sfdcMzHM;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ujf/hf3s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=26MjHNnp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGljMVtO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:CC:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DpteU+0TLisgzdK4FwxZuZc+FeEB83Tz/kP9KTWcxmo=; b=sfdcMzHMudUEhndZnTpw5ArcJW
-	CYmixYGqcuWBuSMUmgJDa+9zUpcdGBiJkHPae6TxFy0RVr8sVbn1c5rPkXlI50mEaSS+AhkeAq3QX
-	OpP8OXyMaLkPraNXVcJM5M+cptY2N14AAt5UvD61+N+tzvXvSDe51QOv+qnxgsWljGhTKJJgbPZnF
-	slP9uWUnGw3SWgTg9G55pzGUn+7n4sje3PVnTmNlxgYwaH3BMwU05Pc5BsDtu8VEoX38XXFiWaBgo
-	4isONBLqgCOM9Q15Q6c65LnLv+o6rVGbjqL3gwBYkTdXu+cA0tugcywWFKB3Ynl/yFgKQp/7w4eya
-	HR3FOJEg==;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=; b=26MjHNnpietGD5QUhuUOz0xpEP
+	7SYuX+FAC9kJZvTx7PWBDSfWU60ol2tt6b0zriUuZcKKpULUbSHxaxi7iuPSpnRX8/LUq0uUP4ULD
+	Po1yXIs4N2fRSgZpRWGLHYFrP5KtxBTAAlCwqBXLwxasMoamFuyI6pz0RXfSyHTF5M9chi24lExNt
+	ZpPjAHYWMwb/j5Pb/i6U76s06fOGmfN9JKNw51f7hkQgAoOp6++dBtZRz1Ng5Kiauhvi71RmhKcHc
+	u2RFhWvcEJ9G9aXS2niAhBXRHkSi5gOs7ZHqjdbfpPA8QjUiAEpK3lljTI8TGqNl0CnPQs3Nw7YWk
+	n+bQYFBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc98T-0000000261h-1U9f;
-	Fri, 11 Dec 2026 22:30:41 +0000
-Received: from mgamail.intel.com ([192.198.163.13])
+	id 1xc9Ax-000000026Gb-30uQ;
+	Fri, 11 Dec 2026 22:33:15 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc98Q-0000000261F-0csh
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 22:30:39 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797028238; x=1828564238;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=DpteU+0TLisgzdK4FwxZuZc+FeEB83Tz/kP9KTWcxmo=;
-  b=Ujf/hf3s6VXEZI1xyYc73/E8qGuL7DlqFQ/RemBYhzfL4tSTHHfsJXn2
-   6riW8rDiO3Wq8dAyyyaQ5IPpiHyjnEvBAUCeJ2RN5A/WyFiLHmUDCdSvV
-   f3cxmCkn9WgyfTslr9C3cX1j+382O51tfxjMzCR+PbmvOJVlxRo1YzWpr
-   yCMGwjQYix6OH1V81fbXwnAmo5erTSnXSEaqUstcNcDn72/pxMu8EesMF
-   9GPv4n419vbkXOhDHox9WrLgWc8Vo9sSWU2A//wO4F5UzDQGdB40IfZGL
-   mxtUCmlnY5AwBQJdZnWbue+woQOLEwlvaCioaQLljTHN35sjYeSivzTts
-   g==;
-X-CSE-ConnectionGUID: A9aSNkvOTWOR6Z0Wd8VFyg==
-X-CSE-MsgGUID: OdOMMN8FQLSk4q31CX6dOw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6038409"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6038409"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:30:36 -0800
-X-CSE-ConnectionGUID: /bzia17QTnCNCSMBB7OyUQ==
-X-CSE-MsgGUID: K8y9CCfTQ8unSEcQgWyRbA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15765656"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:30:36 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 14:30:35 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 14:30:35 -0800
-Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.16) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 14:30:35 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hLFEYoFv61kVbUY4P90YtAhVj2WyqkJzaGOSCmbX89qRzj9vE+eRNq536UogWgZSYARfK1Ld0l5PCD2Bt3cfJxY5erWGw++DTVIylT0vUVwNzoo3oaj/YSSokibOiM7AV66fsMuIIhZBLgKIA6aVFLpkICF/ma5csD7ul3uIHOzetGZEQQVcZ7kmAfJy3tfFBSPUydQfMFx06Y7o5WpnbOxreJGIF3lf3kw32d7vuAuH3/z8ubzmkwE2bhenbZEUVTmq8epV0a9mFYTJ0YXNDliDbxdnf4gBYqmD5z/Qz4N2unVicF4KX4Jj+NYfYONBxQfL9Iq3N8F1mSSRU42P1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DpteU+0TLisgzdK4FwxZuZc+FeEB83Tz/kP9KTWcxmo=;
- b=JPP5mDJBcBrgFyxKT9P33RDhuzAAff5RD2wPT70omKbnYtt/kczRyFD+i2UWgtBQ1/xCCM3Zr34QWUo1PJnrpKfsyEO7rJqJw7pBfUsPaR6LwB+S6DzQbRrkVK8aU3gLcJQAxRaiZU/paUlDnDB5sk6NG5RlHpBy7Q/YCje/U1uYuCB+I2xHvhOfHeSMthS72P+ZxSUpK0GeOcMLT7X7NY0cad6/omIMaAQoJlBwvVWPKZP75MW1CkNqG2G1GDHTS4C+7mXPVebNadFFoE00KzCqTTjEUc1MuUVgckhxRP+N3OJaT1B30seLIsCIiA0zWW47dwCFI1CIczDYZ8zxrw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by IA4PR11MB9231.namprd11.prod.outlook.com (2603:10b6:208:560::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 11 Dec
- 2026 22:30:31 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 22:30:31 +0000
-Message-ID: <ce00e87d-26cb-4ad0-b745-29d8b3542637@intel.com>
-Date: Fri, 11 Dec 2026 14:30:27 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 15/19] fs/resctrl: Extend info/kernel_mode to configure
- the kernel mode
-To: "Moger, Babu" <bmoger@amd.com>, Babu Moger <babu.moger@amd.com>,
-	<tony.luck@intel.com>, <ben.horgan@arm.com>, <Dave.Martin@arm.com>,
-	<james.morse@arm.com>, <bp@alien8.de>
-CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<x86@kernel.org>, <fustini@kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<fenghuay@nvidia.com>, <rppt@kernel.org>, <arnd@arndb.de>,
-	<kmehltretter@gmail.com>, <dapeng1.mi@linux.intel.com>, <elver@google.com>,
-	<enelsonmoore@gmail.com>, <jlayton@kernel.org>, <seanjc@google.com>,
-	<ewanhai-oc@zhaoxin.com>, <binbin.wu@linux.intel.com>, <nikunj@amd.com>,
-	<ashish.kalra@amd.com>, <peterz@infradead.org>, <superm1@kernel.org>,
-	<thomas.lendacky@amd.com>, <prathyushi.nangia@amd.com>,
-	<kim.phillips@amd.com>, <ricardo.neri-calderon@linux.intel.com>,
-	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-References: <cover.1794437052.git.babu.moger@amd.com>
- <f2ad1989facce953f3ffe1b8687ae4fcf8629a26.1794437052.git.babu.moger@amd.com>
- <9bf5ee61-b2f4-4557-883d-dfff7fa534e2@intel.com>
- <5ec8e2cd-874c-4af8-bd13-d9a6514c515b@amd.com>
-From: Reinette Chatre <reinette.chatre@intel.com>
-Content-Language: en-US
-In-Reply-To: <5ec8e2cd-874c-4af8-bd13-d9a6514c515b@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MW4PR03CA0247.namprd03.prod.outlook.com
- (2603:10b6:303:b4::12) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+	id 1xc9Av-000000026GM-2QmC;
+	Fri, 11 Dec 2026 22:33:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E8E14612D7;
+	Fri, 11 Dec 2026 22:33:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540EE1F01563;
+	Fri, 11 Dec 2026 22:33:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797028392;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AGljMVtO8GuaEaME3ngeg2e3jBWSN9JFK5OVsHcOcdgejJYj05ioXqPjo6DUoPaYk
+	 LrtKccohiwnIziMgdglQURneg05qJCeIsr9s6mRBWAvm80wCk4WRoC2PrtQW1l5rUP
+	 laVwi/G0ttfiqHodjDQ4+T48WeC+lep6fGMLr27cDlY7uL2l1n9hlAJ9ahGxGaZ1R9
+	 cY8pIblZd/zFRE0MmsZm1UUmjRPk11DqCa0XE3c53Mxt3USH+QJjzCLG3JgCxqnbTv
+	 1Bgd4ILF3lcKgBbjVcU1F6zAYEM6qigwOsBoRreE/kzdJ/Ya2lS/ma/jS6TDB2D7Nv
+	 hSsa041nVh+MA==
+From: netdev-bot+sinfo@kernel.org
+To: Gleb Pesin <dormancygrace@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Russell King <linux@armlinux.org.uk>,
+ Sean Wang <sean.wang@mediatek.com>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ Ho Jie Feng <hjf3108@gmail.com>, Alex Guo <alexguo1023@gmail.com>
+Subject: Re: [PATCH RFC net-next v4 0/5] net: ethernet: mtk_eth_soc: add
+ support for the MT7620A/N frame engine
+Date: Fri, 11 Dec 2026 22:33:10 +0000
+Message-ID: <179702839082.3307.10475762083942759217@kernel.org>
+In-Reply-To: <20261211-mt7620-ethernet-rfc-20261208-v4-0-9c7c415f278f@gmail.com>
+References: <20261211-mt7620-ethernet-rfc-20261208-v4-0-9c7c415f278f@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|IA4PR11MB9231:EE_
-X-MS-Office365-Filtering-Correlation-Id: e343c1af-b68a-4306-b1bc-08df57d65d22
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|7416014|23010399003|376014|4143699003|18002099003|6133799003|22082099003|3023799007|56012099006|261009223027099003|261026121527099003|261026140227099003|260925021911599003|11063799006|261022075727099003|261021123027099003|260925022911599003|261028144727099003|261021121427099003|10067099003|5023799004|261102123227099003|260925021311599003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: N5dC++6AwgliI9YAKjMItb04JyQuwj+8lADZPeuwmXPxeqaoBe5XyLfRRbuWte5cEveyIKYA5hsGHzp6g8ji/oYTYhuVlQ8vOUJWszBtzD5tTgCIRfsOQuin/Zy093G7fbqs9G7nx0RSmKRlyZrNLpbS7ieo2ltjHJ+AOlQ62ehvsEgt3vKcawo0EcBa9ZNpgYC5sG9u/rn4UymTqcsbKVSO8ehHY+GiJ5gTrk+bi3Dqvda9h3j1p0abpOOHOXMPhTxP82TBe2lp9jKlotZBXDmubjpoJwpbC9KP0Us9E3sWZ0NkbUD/LwD8cWVUYYziHkoGNo8mCiXgY7i1g2NEq5Vn4U9REL9LCyQ/2W3+PxBCNRIMWsQtDEGRTg2IMlM3LZruAKW+0qnmG94P8Pfk09JlVZeLX0yfQzHIjuCaS8YcuduCiPn5xq77fSTq8Z/HRa7P5EVufxu6ut0GyQb/MjhDVNpgizxHEkOsOC/DPee1xN1DpEm2yymmGdSLWmFGGxyP7L/B4i4W+S+HX50p7h0Q0xAXO2y/0MH6rSITzO1HNmKl2CyYS83lrthd6n4JLXZZvKUkk+HpCczDaA63Qh8XbD3eavuMGgaUgDHxK/oPRoM2vdFc1NJ1PkGYKLWjRpWqo3GGdpHbopiloeNTtaYoQO4xvnMZW8U8P0vqmg8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(7416014)(23010399003)(376014)(4143699003)(18002099003)(6133799003)(22082099003)(3023799007)(56012099006)(261009223027099003)(261026121527099003)(261026140227099003)(260925021911599003)(11063799006)(261022075727099003)(261021123027099003)(260925022911599003)(261028144727099003)(261021121427099003)(10067099003)(5023799004)(261102123227099003)(260925021311599003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WTFuZXN1VlkrbTZYWWJzaFBZTjhpcjBHdFd2VVJTMVdueUswdFd4bDBscXF0?=
- =?utf-8?B?VmZLWW5ZcDFVRDJMN1RSQ2NwQ0RieUZHMi9pTGJRWGRhQUxkYnJidkZXUi9K?=
- =?utf-8?B?RmFRRTc0U0NmZDM5ak55RDdVM1hSaVc1elRTMXlOQWJkWUpleEFZODVVOUlv?=
- =?utf-8?B?cFVrMmQweFBLTEpVQ2xIU3JoZzYrWVlqK0o4YktlOHhKUzNHekNxRFJLYXJ1?=
- =?utf-8?B?anBsYzJ3eFlyNnAxZFYrTEtic1o2UElDRklIQjJmK2RtajJQRUZWck50dllN?=
- =?utf-8?B?TGNYWjVBa1N5QkVCTGh4MlduUkVCMzduY3pMWTJVN1pkazQ4Z3RxL3VTamNZ?=
- =?utf-8?B?NmQ1bGJJRUxLaUZkajN3RU91aGc4ZU41UTFkRmpFcDBjZytiK1lSWjlBTGMw?=
- =?utf-8?B?aWxZc09JQndaZnYvWXpBMTVGdk1La0Y4MGdXejFOSE1qMXQwMjlKMm9PaFg2?=
- =?utf-8?B?a0RPU3FPSFVvZUE2NjBtNU1Wd0RndEcyb0FieG0wTkUrajgyRGdwc3A3QlRH?=
- =?utf-8?B?NDZhRWxmU3RSc1QxQ3dpRFYxUGhiTGxqSmZESmFiUGltY0Z5cUNWQ2pMOXVp?=
- =?utf-8?B?bmtMbzZLcERMMHlmS01uYURXaUE1anBqajFrMWFJdm5oVFROc2xhMzV6V0k2?=
- =?utf-8?B?VDNHUVByNGpLYko1Q2MrYVhjRHVWYW54WUpWekp0bVhDY2dUMythSXdmTlpF?=
- =?utf-8?B?eE9sVktlOS90aDlBT1Z3Umw5emdwUHY0TWZtd0lQVEE5dndZN3RyckFTekR2?=
- =?utf-8?B?OXM2UjhGdVhEM1A0N2o3R0JMenF2UDlDVDBNYkZkM1VtY24rbkZXQ0lQL2JC?=
- =?utf-8?B?Wm1PQVZOazg5UmsrRkN3QUJtL0NJTFU3cE1sSm9MR2JFTGREU0QyYzlHQitp?=
- =?utf-8?B?VXF1enNzSmk3MzJlNDdieWJsNnRsbXAvYlloSmk3N3RPakdMV0xXd3NFbWth?=
- =?utf-8?B?em9pd1N3TU9CdmZURG5NK2YrNzN1TGhqa0pBeTdlaGRGMmh5SWswaGZRZFcv?=
- =?utf-8?B?SlZRczEzWVRRR1BVd1NyZC9PRWltb2REWVBvRDhGRHFrcVFzcXU3blJvRmFB?=
- =?utf-8?B?WGdBUUZHa2kyeGZhR1U2Q0FBR2JYSnpkZUI2UndrUEZ3TzJuUjNVQk9XTWtO?=
- =?utf-8?B?UGp0RHEwd2NZWWR6b3h1a2FRb2pJRXdQNyttY2ZBZjlhd0E1Smw5L1g4cTJM?=
- =?utf-8?B?R2xoUjN3Q3RuUzRZVEJRb3ZtY1paVEU2Vzl6MUFMeTM2OTdMV0FvRjMvb3dX?=
- =?utf-8?B?MlBjSDlVT0tNcXlkTm8rTGNNTWVwQ3ZSU1ZTdUxVRExLRlU1TFVYVGY2NlZK?=
- =?utf-8?B?RTNPT0RGNGlwVjY5THB2eWJNNk42U1I0dU16UXh3UWdOb0NhWkd3cWpjSytE?=
- =?utf-8?B?UU80YjFieFpORFB1bUFLT0pTQlVONDFtWmp2dnFGMXlyOFZ0ak5XcjljTndW?=
- =?utf-8?B?YUltalppdVlxODJiN0ZBSW5GS1IyWWFJQnUwMmtza1VDbXpVaGhwTmJGSjl6?=
- =?utf-8?B?TSs2MlRTbmxMWnF1cnR5VDUyZlFGMENsSWdISngvNlN5YzBNK3RYWStIZCtq?=
- =?utf-8?B?b1Q1SzdBdWsxOTJOM0Vrdlh0RTRMREh3N1FmRGlEMjRoOTU2aS85czZ5cU9p?=
- =?utf-8?B?MW5zTHd5K3NUcnBZbVdsRzJDTjZxR24rcE1TelhyOXBoS0NLT0lmcmp0RUdJ?=
- =?utf-8?B?enNBSHFmSU5RSFBReGdHcW5zY080TDVVb28ydGNRMC94Sk82V3RPdWxZeDV4?=
- =?utf-8?B?QXFEcXRnYk5MVWxWY1RQUVlRSTBadEsyNXlYNnROTlBNdHIrbGxtZW9OaFBW?=
- =?utf-8?B?RzkwU1R6Vkh0cSt2OUphM0dPVUtrQ0FRdjJQZG9GY0hFajRuaWNOYnNHNnhW?=
- =?utf-8?B?YXc2TWJiVm5GL0ZpcjI2WXJ5YVRHdE5UT0g3NnpNRXN2Q3J6UHoyU0hWSWNC?=
- =?utf-8?B?UlVlamgzOTRhbGQwYWJYSFZQUlpZZXQxZkI5YUp0Vy9YUnZLM2V5US9kWDBK?=
- =?utf-8?B?ZW11TXdpcDY4dWZIbTVYUTFkS05MaXZXbHVLM0hEMlNUaVNhZ0tFTGpLck0z?=
- =?utf-8?B?MkRoN09IRGoxaDYwS0prMnB6TklsWkhXUXQ3L3hpVWVHTHRCZnVhVHVjMExP?=
- =?utf-8?B?UXdiSUtMOFIwa3l3R3UrbVFRS3FINFBjVHFrZmptamw3SHZyaTBpVFM0K0lG?=
- =?utf-8?B?Vnh0YzNDMGpnaElaS2dLTUlxYUNFY1RtVlNuRzRmVHU5aTdCdlA5S25INHB3?=
- =?utf-8?B?MFFqK0pPaTAxTGcyU2UzY1NqVGRhTlFvUDU4K1lGVkNNbWZBOGEvRWVwUlNQ?=
- =?utf-8?B?MGtyc1lIcmMrOHhIa2dhY3N4MHplT05NbVVJcUpDRU5ENExYazBzRi9aamZ5?=
- =?utf-8?Q?h/TXy0GmOcYJjSWk=3D?=
-X-Exchange-RoutingPolicyChecked: Tz3PjGeam332iO/72Opu5FlstcoKDUx68f9Rxp3213jBo+PXxJ9M/M++ozhr1G934pCiqIZycJ79PrB/EwlhZGrUqk1yU2TDgy6E1CbbQW7rrPxkpVrOxDy95QWlCK9t5ywun75mNdnEKecqsYVF4Gox/sdlOOirYpfiSKkz2OtAYke09hSSC3bhhI/j28fYDF/nmRdrd9B4ZRPHLBeMT+m4FMn/yVpTn3OwUAycRpYGpDQxSkPZy5KOGW/Dtl0CsJpe1eNuruv1CRdbYD+UKoxAVbNAifDd3a+NOB+W9p9oI/xNnZeD1UAUXncTzxSfwPfkhoxnriK5CjSNBk8GKw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: e343c1af-b68a-4306-b1bc-08df57d65d22
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 22:30:30.8880
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6kCi42rItjHES5sr/I+gWuNiwrlTMLQYaUEfR7AGXgvcqdRHPEhvrZVUUd10+dHeRYYWo8M72rxKZzFTcpwzrziZX02uO9HA1GgP0rimch4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB9231
-X-OriginatorOrg: intel.com
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_143038_248859_574B380B 
-X-CRM114-Status: GOOD (  26.26  )
-X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -198,186 +78,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Babu,
+Hi!
 
-On 12/8/26 5:59 PM, Moger, Babu wrote:
-> On 12/1/2026 11:06 PM, Reinette Chatre wrote:
->> On 11/11/26 2:44 PM, Babu Moger wrote:
->>> Kernel mode support allows the CPU's CLOSID and/or RMID associations to
->>> change during the transition from user mode to kernel mode. The resctrl
->>
->> The first sentence is a repetative copy&paste.
-> 
-> will change it.
-> 
->>
->>> file info/kernel_mode lists the current kernel mode configuration.
->>>
->>> Extend info/kernel_mode with write support so user space can configure the
->>> active kernel mode. Validate kernel mode configuration before activation.
->>> Restrict backing groups to shareable mode so the kernel can use the group's
->>> CLOSID and/or RMID, which are shared with the group's tasks.
->>
->> The "mode" of a resource group is only applicable to control groups. Is the
->> restriction still required if user provides "ctrl=inherit"?
-> 
-> I would say. Yes. It makes code code simple.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-How so? The reason why the mode is taken into account is to ensure that the kernel
-can use the group's CLOSID. This should not apply if the CLOSID is not being used
-by the kernel, no?
-The cost is to consider whether ctrl is inherit vs assign when checking the mode
-instead of a single blind check. This does not sound like a big complication to me.
-There may be some special checks to handle pseudo-locksetup/pseudo-locked
-groups, but I find these to clarify instead of complicate.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-What am I missing?
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-
-> 
->>
->>>
->>> Document the interface in Documentation/filesystems/resctrl.rst.
->>>
->>> Signed-off-by: Babu Moger <babu.moger@amd.com>
->>> ---
->>
->>> ---
->>>   Documentation/filesystems/resctrl.rst |  40 ++++
->>>   fs/resctrl/rdtgroup.c                 | 274 +++++++++++++++++++++++++-
->>>   2 files changed, 313 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
->>> index e57361dd342e..1a1877222624 100644
->>> --- a/Documentation/filesystems/resctrl.rst
->>> +++ b/Documentation/filesystems/resctrl.rst
->>> @@ -608,6 +608,46 @@ The top level of the "info" directory contains the following file(s):
->>>           [inherit_user]
->>>           global_enable_per_cpu:ctrl=assign;mon=assign;group=//
->>>   +    Writes use the same line format as reads, without square brackets and
->>> +    with a trailing newline. Errors are reported in "info/last_cmd_status".
->>> +
->>> +    "inherit_user":
->>> +        Written without parameters.
->>> +
->>> +    "global_enable_per_cpu":
->>> +        "ctrl=", "mon=", and "group=" are optional.
->>> +
->>> +        An omitted "ctrl=", "mon=" and "group=" keeps the default values.
->>
->> If "global_enable_per_cpu" is active with something that is not a typical default, for
->> example, "ctrl=inherit" and user writes "global_enable_per_cpu" without any parameters,
->> what is the new configuration?
-> 
-> Currently, any unspecified parameter is reset to its default value (ctrl=assign, mon=assign, group=//).
-> 
-> Alternatively, if kernel mode is already active, the existing configuration could be used as the baseline. Only parameters explicitly provided and different from the current settings would trigger a configuration update.
-> 
-> On the first activation of global_enable_per_cpu, the default configuration would still be used (ctrl=assign, mon=assign, group=//).
-> 
-> What do you think?
-
-If global_enable_per_cpu is already active and user "re-actives" it with only some of the
-parameter values changed then I find it more intuitive to keep the parameter values of 
-currently active global_enable_per_cpu that were not specified rather than to switch them
-to the defaults.
-
-Doing so helps to support the rule "a parameter that isn't given keeps the value shown in
-info/kernel_mode". This ends up always using values that are visible to the user.
-This is how users currently interact with, for example, the schemata file - domains that
-are not specified are left unchanged. 
-Switching to defaults will end up using values that user cannot predict. This does not
-sound like a good interface. 
-
-This should simplify the implementation, especially now that rdtgrp is never NULL, since
-the write path uses the stored configuration.
-
-Documentation may need some updates to support this. For example, to highlight that
-success of a write depends on current state.
-
-
- 
->>> +        goto out_unlock;
->>> +    }
->>> +
->>> +    if (mode == RESCTRL_INHERIT_USER) {
->>> +        /* "inherit_user" does not support parameters */
->>> +        if (params && strim(params)[0] != '\0') {
->>> +            rdt_last_cmd_puts("Unsupported parameter\n");
->>> +            ret = -EINVAL;
->>> +            goto out_unlock;
->>> +        }
->>> +        if (resctrl_kmode.active == RESCTRL_GLOBAL_ENABLE_PER_CPU)
->>> +            rdtgroup_kmode_global_deactivate(resctrl_kmode.rdtgrp);
->>> +        goto out_unlock;
->>> +    }
->>> +
->>> +    /* Initialize the default values */
->>> +    ctrl = resctrl_arch_alloc_capable() ? KMODE_ASSIGN : KMODE_INHERIT;
->>> +    mon = resctrl_arch_mon_capable() ? KMODE_ASSIGN : KMODE_INHERIT;
->>
->> This does not look right. Why should ctrl and mon have a default when it is
->> not relevant at all? This looks to be done to appease some parser quirks. Could
->> this be simplified by, for example, ctrl be set to NULL if system is not
->> capable of allocation, mon be set to NULL if system is not capable of monitoring?
->>
-> 
-> Yes, it can be done.
-> 
-> I was thinking it might be cleaner to add another state to enum kmode_state:
-> 
-> enum kmode_state {
->         KMODE_NONE,
->         KMODE_INHERIT,
->         KMODE_ASSIGN
->  };
-> 
-> We can initialize ctrl and mon to KMODE_NONE when allocation or monitoring is not supported. This makes the unsupported state explicit and avoids additional checks elsewhere.
-
-
-I think doing something like this will end up costing more than it saves since
-state can no longer be initialized statically and every state assignment now needs
-to take system capability into account. This ends up having to consistently use
-two mechanisms - this "NONE" state and the system capability to track the same thing.
-
-As an enum value it also looks to track something other than the original intent. 
-Original intent is "where does kernel work get this ID from?" ... but "NONE" means
-"does this exist?"
-
-Just use the capability check where it matters: show() continues to check capability
-as it does in this version, write() passes NULL for unsupported parameter, and
-the resctrl_arch_configure_kmode_global() wrapper shown below gates the flags 
-based on capability. This sounds significantly simpler to me.
-
-> 
->> In this flow resctrl_kmode_global_validate() needs to repeat system capability
->> checks since this fakes a user provided value. This can be avoided by just setting
->> the pointer to NULL for the features not supported by the system, no?
->>
->> Something would still need to tell the arch not to apply a configuration for
->> an unsupported feature so perhaps resctrl_configure_kmode_global() should instead call:
->>
->> resctrl_arch_configure_kmode_global(mask, rdtgrp->closid,
->>                     resctrl_arch_alloc_capable() &&
->>                     resctrl_kmode.ctrl == KMODE_ASSIGN,
->>                     rdtgrp->mon.rmid,
->>                     resctrl_arch_mon_capable() &&
->>                     resctrl_kmode.mon == KMODE_ASSIGN,
->>                     enable);
->>
->>
-> 
-> It may simplify this as well.  I have not coded yet. I can try it.
-Thank you for considering.
-
-Reinette
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
