@@ -2,110 +2,190 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D39660A3811
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 09:42:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D039606A6B2
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 09:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NylHl42K;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqjvNzTh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GnYeybdy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=GdI2f3tV;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ha76t/F4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
+	In-Reply-To:References:Message-Id:Content-Transfer-Encoding:Content-Type:
+	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PO6e71YHeReKCvJ2Vzgtp8qNTBPUFzTt5GsGw9yXD7Y=; b=NylHl42K4pr2wQWeIM+M1b6L1V
-	jOqg/nMsCREcekQaGdfOFFKVbMXlzIczPwW52aG1IN1yQKjiGir7av1Ob+8S0r96N+OggjQftSPfs
-	Wma5um4Lm+maL1umUMMH2uUUbqA6Ar6FKlSWRMyYjUb/5hsuUXfUjXHSDVIPTjUGS1aWXJRMF72gr
-	WDVdYGXoIeJvC8BJOKrtDiTMj1947lu6ScZQJxzwKa5e+FJGLsrawVS7D3ZhtKj+FJ0Ue1sAkLg5C
-	ycuZCkhN4vVY7NnFmPqlTGV7PSSEZESls7FOajEUwg1lwWhkQ86Vlwlk1JaW8+17GAsAhbURPlHti
-	CN7+6lnQ==;
+	bh=OFU30If5C7Hr1JyihAFlPKNKDSnlB3blV3DgMfF/0YE=; b=GnYeybdy3XVoyDusRcencQqldz
+	PnO4BcI68kq++9TrMPet5dCffR9hIOFFytUUUGqrzN+39R1a8GJ3mN8OHUHSQ22DQU9gAbBxYzwKE
+	R95ab+nCgL6l8szO5f4Vz5admhQyJ915X3CIN5EAqZzoxg10On9PEKc2oNRZVlwu9plTFx/h4H162
+	+n/YtmSh7iL3rQe3GOucw5UBl+qztyaRc0tYBK4/ns/NA1GlBazaWqMpnJ4ePm40RW1oRDXqeRkiF
+	s9ycgp/f+5BX52JETrDGbkwA/K2MeqLfExERT5c87v+b9igiVQjesW4+EIQrDDkwsBYVYd9Ldv+4t
+	rdgg+l9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbx8O-00000000GaL-2RzT;
-	Fri, 11 Dec 2026 09:41:48 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbx8R-00000000Gh4-0BRj;
+	Fri, 11 Dec 2026 09:41:51 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbx8H-00000000GQm-1xf6
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 09:41:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A119361DC1;
-	Fri, 11 Dec 2026 09:41:40 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796982100;
-	b=riJSHyq3Is9X272F7fuq+pQJ6uuCYQeT1eZfzpYv9EELtD+5qLEA6Rd+wUkmlhNE7Eaj
-	 DpQhWRumKR9tdje5hSqEXo2pj3baBuhtDcv3IUhZaq2MTygCHMHFPltbAv/juGcK3MCKd
-	 o/7LLRiJVYqyc1AuxLyOcLzzXQ6tVoy+0CnNwSSwgARzKAuM1hAvc0SIaKbtldCVjVal5
-	 cxJTzCNNsMKC3V/FJovJmZBTnaBX4pkt2JdyS/EWh15oXJPwKKJLYMrd0cZ/nNqNOl5Zc
-	 WgWU+XklUCFn8uRznNU89co4RdBcwmM+qA3TAdjw7R8Olk7x+Gxu+qk28gCGTgwG/1A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796982100;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=PO6e71YHeReKCvJ2Vzgtp8qNTBPUFzTt5GsGw9yXD7Y=;
-	b=oM3/bhLBJo+GxePSF/us/wGtNjHaDLvTyRymW1GmIqfnQzFwe5B7zZZ8TOjx145nz7gA
-	 8t1BWZ+4S+DsKlJhtKK0W3LGTKLwROR5A1QtqOh0UUmxsw0I6dwvWoDU+lcUY9PNtT53x
-	 xsEyvz9v0PGIjlOdjI673XKNuPorOZQlsmNShRThP0woGwtLlm8uQiimp07bhElVf08w2
-	 6AHQW75rSue6l+86zz59Tw1eUmYA0nJHfxegF8VvvSOC8v2s1cJTjI5tj/X5th+CGGzJD
-	 2or8SdQuc1ywT/404839oFMdlVcMYDtT7LKQ4G6sBvg3w6GaoDldH6NEfcC4rfZpNdA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5DB791F00A12;
-	Fri, 11 Dec 2026 09:41:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796982100;
-	bh=PO6e71YHeReKCvJ2Vzgtp8qNTBPUFzTt5GsGw9yXD7Y=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=oqjvNzThG0xSrkTxAW0hbnoGNBy9LUN82JwUOu/mMAsJZ6XrsbNgRSaguwOEwjmHF
-	 sk6JO2HDLBV+ZTWO733VdSsTl3rn6HRplE8Z0j392IsGuX27Acw3hJQd+QZd43lRY2
-	 +aIMZVGuktcLaz5bIVXRsqpwmA19pTKghx1NZfyCng58J2PdgZUrYG/mHDD1uvfJg1
-	 YC8+Qn4Q7aEnDpjdWUHGSheZ875P5OFUyGGdMoHfByPsngyH4rNzwnMGTXB4/6pmKa
-	 7QXkFVxeZk2HBAL62kEIN4K2Apk8Nj4gBNQ4aGD4XiDpJaIBqr41zZqen6gM8szXpR
-	 q55m81NIXhxcA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ADA4B52762;
-	Fri, 11 Dec 2026 09:41:36 +0000 (UTC)
-From: Yuyi Hu via B4 Relay <devnull+guyues111.gmail.com@kernel.org>
-Subject: [PATCH 0/2] KVM: arm64: PMU: Fix the sample period for guest
- counter overflows
-Date: Fri, 11 Dec 2026 18:41:28 +0900
-Message-Id: <20261211-pmu-overflow-period-v1-0-2e2438774a54@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	id 1xbx8M-00000000GX7-0APf;
+	Fri, 11 Dec 2026 09:41:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=MIME-Version:Cc:To:In-Reply-To:
+	References:Message-Id:Content-Transfer-Encoding:Content-Type:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=OFU30If5C7Hr1JyihAFlPKNKDSnlB3blV3DgMfF/0YE=; b=GdI2f3tVvkjhubPqk1Mk34BGT3
+	Jmdy6fND355LAZWWNc4u0wokxWcvnhXnei8Vn4DsRpFnw9DqdC0Q/dyCTty+TgDL74duzxo4phsCG
+	owYYysnW7mxjJZQZZ97LLmUkcv45bHHf1427UyhVxQ+0LFkn2UO5C9LSI/aUMvNvh81P39Btrlx5I
+	UL6KJSvOii10EnND1DOXVezF/COZqVQVp2O1/AkniOcF9cxfC/OKequftmN6ky2v6gdS8oNXYqmq+
+	drVTrZHEQmY0djrcY/9+2z3dk2YJHlGdrEIykqIqSuNbRSfSTo7nhw7ZEm71O1zHPqBkAK0wEAtfK
+	GokEWyJQ==;
+Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbx8I-00000002UCl-0fVA;
+	Fri, 11 Dec 2026 09:41:44 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Z4p/H58KQSBNpKPhpzFgaFomaYmq6aqk+rGl2rlX8n9UFAxnDVinhr7HEtH8ygLHakXCdY2ykBCc5kx5+le2oL7mZQ0uUl8lUcm1Gum0KKC+BTS+RsK3qjQzuxsubrMUpJJrWz+yd3VrYVFKWxM1QFxD8q/UxyfMY9skfwck4E4H3Ho8jTkSj/3x/wpzXydiOQzJaQ+eEl5Npw8eDs3jYDzrd1+scpUGENoJ17OyaWCA3/sIXaSYNoRiLWh8uDSBFHV4Rex9AfNblUPMZUsaNFyf/k4lJIsFWBapIY1mnigHj26vzJ1/dOwS6r/cB8y2JdGLWPf9ovydPLgXWneJuw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OFU30If5C7Hr1JyihAFlPKNKDSnlB3blV3DgMfF/0YE=;
+ b=JL0XmiEKp3BNQXmZA8IU7PIkcc5UzeoE8/RnR3WYYoWIY5KapFowyW4DgYNU/kIrWMvqVKK8YWxTC4EykiLPbVMP9qytf4H2KSwrTw2MCpF3HVf7iSY8f+qld+bIkk0L+Y6n6jQwqevvWTavfl++yTIW1khGvI9OiedqwhxlAzR2LgMNB6I87JF8YDp/8u0tL3RGB6Hc7w4vb3IU/KDedGEEeRor+wDbpjuLl8X24Vwc06/fczm5fDAu+HWHt4Tvh64/K8wiVSO6sBqj84UwrHSFt86jG7q8OJupRjC1qfHWXIbbxmHNWLlyMR9NLKONCHF6NT3xS7tjL3yAa7TJZw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OFU30If5C7Hr1JyihAFlPKNKDSnlB3blV3DgMfF/0YE=;
+ b=ha76t/F4s/zL++NKMWEQ7soopIsREDGz1L04GUPKihn5aqaR6G/NoB7Vbgrf13K/HWmVdd9sRCGk5SqOXl5nDjtyUsA9hE/eTHRPKOYuU8jCAukNSOMUhUCRJoAHdPLyik5PasEXoMMembJwmKLd+kXoQ6eQwGsxjEnHdPdzzQvgzuw+wpKuQFB/vf2Cm2EHIUytw5pTCbxMjcJA+nd9Q+usR4Ia8qVp61mfNFn5310vfaiTQcQ6hov8VFmnin7e1H/vBBgrvMkMt8PQjPyw8mSC9PhfR066hQqFY1WnABCIujx12BIy5kO3UVlpqqhnrSjny5SWlJclze7C5eIqQQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MIYPR04MB12551.eurprd04.prod.outlook.com (2603:10a6:290:78::24)
+ by DBBPR04MB7996.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 09:41:34 +0000
+Received: from MIYPR04MB12551.eurprd04.prod.outlook.com
+ ([fe80::d6bc:8ad8:510:5fd7]) by MIYPR04MB12551.eurprd04.prod.outlook.com
+ ([fe80::d6bc:8ad8:510:5fd7%6]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
+ 09:41:34 +0000
+From: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Date: Fri, 11 Dec 2026 10:41:14 +0100
+Subject: [PATCH v13 04/15] ufs: unipro: Add TX/RX FSM state attributes
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1wplLFq5QujBl1pDUhqbYg3
- t1Yl2/x/wZRgkqEJtsgyKpR3ZxAeQbd2M6DoNpk4ILvxETo3wu6VUL/cl/0KXYWrbm1XJmaLZW
- QSh+k19//+nhejouZpPucK9j3AxKuLZB3AAAA
-X-Change-ID: 20261211-pmu-overflow-period-db3a27b82d14
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Andrew Jones <andrew.jones@linux.dev>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- Yuyi Hu <guyues111@gmail.com>
+Message-Id: <20261211-b4-ufs-s32n7-v13-4-9c196a0a00a8@oss.nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+To: Alim Akhtar <alim.akhtar@samsung.com>, 
+ Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+ Stanley Jhu <stanleyjhu@google.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
+ Pedro Sousa <pedrom.sousa@synopsys.com>, 
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
+ Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
+ Chaotian Jing <chaotian.jing@mediatek.com>, 
+ Stanley Jhu <chu.stanley@gmail.com>, 
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ imx@lists.linux.dev, devicetree@vger.kernel.org, 
+ Larisa Grigore <larisa.grigore@oss.nxp.com>, eballetb@redhat.com, 
+ Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796982096; l=3156;
- i=guyues111@gmail.com; s=20261211; h=from:subject:message-id;
- bh=QrGWWl0zok/npm2bigxcK9a4lQJQ1RSqOYpq6lKKThc=;
- b=qVyURrSxybYaJ0xOJijFOxr6FFNVQOuNWTIZjUjjYfNHomq1T11pkxcIzK257Dl5OYk8lnNsM
- XhGNPSLv4DHCcNCK48HTjwMaSVE+gI1PASMmmXUkXpOGV7xdHAyFslW
-X-Developer-Key: i=guyues111@gmail.com; a=ed25519;
- pk=4g/cWI3zaAWPXmamefl6B0wJdTdO2BHjA700ehnOal8=
-X-Endpoint-Received: by B4 Relay for guyues111@gmail.com/20261211 with
- auth_id=1836
-X-Original-From: Yuyi Hu <guyues111@gmail.com>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796982081; l=5904;
+ i=larisa.grigore@oss.nxp.com; s=20261114; h=from:subject:message-id;
+ bh=x3NcW+sQuw5+Gm7LeminpJrqFiEgV5WbA4igx4NjHGQ=;
+ b=8L5nbmdOBaBYKrbQFDhZ9rgVWu6NRsAux7PbgX49S6Xe+B/yefszDGxyf3ec801L9vsNeMCKQ
+ YGqH/ttP1ZEDkB0BUhTW01a/YeWJm5scIWV5bLZ8XigAJxbQDa9of3f
+X-Developer-Key: i=larisa.grigore@oss.nxp.com; a=ed25519;
+ pk=Jpt52sb6ETKTtvWjUzhz5Sv5FjB9AEg9QKCcbpWFx3w=
+X-ClientProxiedBy: AS4P189CA0044.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dd::13) To MIYPR04MB12551.eurprd04.prod.outlook.com
+ (2603:10a6:290:78::24)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: MIYPR04MB12551:EE_|DBBPR04MB7996:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d957596c-c15d-4346-908c-4e61eb858f71
+request-id: ff5dfda5-8e08-46d6-01cd-08df576af1e2
+X-MS-Office365-Filtering-Correlation-Id: ff5dfda5-8e08-46d6-01cd-08df576af1e2
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|23010399003|366016|19092799006|18002099003|921020|22082099003|260925021911599003|260925022911599003|10067099003|260925021311599003|261021123027099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: u/e/Q93Tw1f0C7aKrYb3L0RVgXIgC/mfUxkYvaXp1eFCoDtj3sdimWb/rndfcB/fOLf3/K7CPujzTfoPsr3XXDiggzP6GrH77P7xGOX0IbkAeIJoDhXsnobMZ6nAnj+X6Xg5HVHZUxcfeBVLRgKa3id7iiexemsg1APc6cpMYVKIimWBxr3T3PkNwUeRhv93gaOV728DRfMkf8qsfQD1fCTZsY/scY5O4XSiWsooErOj1ry57/4sQ+3ynfB1PBOZ1vQPjQPSiCZo2Bb+TKgtho6fxb712X0a23ajxEFzwyua1U7LuoimALoWVL+Q6oRSn8DbIAWRllWY2rl9/bGWW4R/mCKazdU0FZbEZR3W4ykULv0PbCFX4XMW8P1mI7LIMvKDFJC5W73kUtOBlRiS+mfkXQB/FN+K6/U6FAeVpTYYVV58T+c0eayeADSHL3JVX2OcerSCfBDgR4j7N4hR1Ao7UQW5YRSxaUp0xZWamy15Eq/yq/MauAIjiDT0Ryj0s3AO/GAHzVCjLm6zucdn3JWokdxVjzGx+CsIaUIQoyMQwhcsFhBuWsBqg3TXqUa1TV9OKoBP/4V89nA5y4HCER4n1q8qhgXN1djLJJv5GcjPBnpoLdCWv9z/YEfU013OlWgV4Etad59sozesVm+M2fCV17mBHr9DtkGHKPUAJSO1a5KBPSEFe8Q16h/r6K4iDVz8VG3C9ZnYgS8vBJ2gEQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(23010399003)(366016)(19092799006)(18002099003)(921020)(22082099003)(260925021911599003)(260925022911599003)(10067099003)(260925021311599003)(261021123027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WUJBVDNoVzUyeGljZS9oNHNIV3plK1VSNEhUV3VURWg1STlHL2pnSVFHTkhV?=
+ =?utf-8?B?eGhGMG16TFlTRjNFYlM1QUFicWZCWGt5RXRuSzloRmQyNG9TZFN0WUwyTjRw?=
+ =?utf-8?B?c3hwYUh6aXF2cEdESHlQWlRMNk55aGNtbVBtUk43Tk50b0YzajZzcVlBWDhr?=
+ =?utf-8?B?dmRBNzY4QWNWOG5FOVBPU0xCeUoxRnhMd3RsNGQ5RG82MUdVWGZjSGU1R3Nr?=
+ =?utf-8?B?dU5zWEZiSWlyblRhRm10QVlPNnNrd3Y1SG5UejVXQjdMRUc2RWNCcCtQV2ND?=
+ =?utf-8?B?ZTNJVXZoREtmeVdWYW1CekQzeVVRMi9peTd3ak9IV2x5aVlvRE1iZmRaVENC?=
+ =?utf-8?B?aE1YNGJjaWpFZC8rMXRhTW15ckdjQWtXeWYvN2NiTHp2b1pmYjgwVUQ1THlR?=
+ =?utf-8?B?eVBYUk5kRXVOY0hHQmVYMjMvYXhyZmFKYldoS1dCeUlxNE4vdTBXaEQralov?=
+ =?utf-8?B?T3htMXVEd25QMlFhTVBRMjNTT3MrYWxwL1pwaVpCNEpyU3hjemloZ216WHRS?=
+ =?utf-8?B?VDBCaWw0YUdmREhSNkhnNXBsQkJwWWJ0SXQvODVXWWp5ZVRndGxCR0xWYlBW?=
+ =?utf-8?B?VFZiV2lpZ0pBbVd1KzhObjVBeHppL1JCNWlKNEtUSFlFSHJ5VWdzVkk5VTZQ?=
+ =?utf-8?B?bTQ5RmMvVFI0YTJ2aEZLL0wrY0MyVmEyZU5pNGRyekE0Q2h5U2craTlXVC9i?=
+ =?utf-8?B?bFh2Uy9lVUlFdjhzSlYzbWc3RXFlWTI0L3pzNFFPc21pK3dBWXMvVmh2ZVdp?=
+ =?utf-8?B?UENmdVdOYlcrQ0hWRGg1OHhIdzZud21PQ1c4MzB2d1k5N2N5MC9xUy9BV0Rl?=
+ =?utf-8?B?bExiWFhLZytETFhjQmhLSGhpNjhESTYxNDJnRGVXUWEveVFCb0Rwbmg1ZVdX?=
+ =?utf-8?B?bzNMZEZ3aW9ud0tvREhobG1qRUJ0THNMdUlTWVJac2dEbVFEOVpOcHNTZGo0?=
+ =?utf-8?B?UnNYQ2x1ZDFWNGpVYU1MeEtJdC81cWxNQWJNVTd4L1pPZXJldDRmRlcrY3JV?=
+ =?utf-8?B?Y0hoMXdlSWZ6MWZCVUQyWWhmdFJyVlh6UkNMai9xMVhPa0FVVmxkbGVCdHNE?=
+ =?utf-8?B?NTlvcmxiazYzejBXVWY3VmdJejF0c2pBMDlWNEs4VnJQME9VMWVBVWEzYXRL?=
+ =?utf-8?B?WFllS0owa0NWV01JdW51bUM1dFVreGkrQWhkQThVMTErZHFaTFgzaks2RzU5?=
+ =?utf-8?B?dHJlWThrcnl1cHh6eTkzQ2xXTEFKTm53QS9LYm1yeTdGZnU4ZFoxWXNMQUVZ?=
+ =?utf-8?B?VFBiWGdoRHpXbzBHYkVUMGtMUVI1OE96WlNMekNzWWoxcnBzODBaUlRjdXBs?=
+ =?utf-8?B?eDlEZjdpbENOVFpLSC9Na2pMY3VqeE0zYUlDTDlrWjBIY0xLVi9zLzhIZUtJ?=
+ =?utf-8?B?RUVNVWJsVTRXUU9jWFVFeHlPYkl3alMyVmZpWGwvTTFob3V5U28zVFlIVzhq?=
+ =?utf-8?B?L3BhK2FUZlUzajduZlA5dzlwcTRvMy9zcnJOWFdmeUNTMmxsYjFuWGpmNWFZ?=
+ =?utf-8?B?U29haTF4a1hoRFhTSHU0Z2xwUVBQb0lPTkZxRU9HZkd5Tk01L1ZQNnVzdVNT?=
+ =?utf-8?B?aUh3MWkvS0lwTlRRY1JOTEtJeE9rRS9xcEl3SmlQYXhpMkRrV2w0ajFFWFBy?=
+ =?utf-8?B?bUVxZm1hMjByZDlFWFJySEFjZ0dnd0NNSXZUOHJFK3NRM0VnWXptd1lDUEJu?=
+ =?utf-8?B?V21pMUtNS013MDJNOGpsNWRlUjAzb2sxTERvN3RxRG4rbGdTNkZtZ1FWMjhU?=
+ =?utf-8?B?MTh0VmFyUzhRajZCTzlZUmZGNWIxZ0xQWSttKzFhK0NRVGJTRjN3bzNTNS8x?=
+ =?utf-8?B?emJ1aFZhYXlERVViSUsvdUZRUVp1dWphRUpKU3U0YlJPZzF0bEV2NE4rV2hh?=
+ =?utf-8?B?TXM0SnloY1hmOWFDSVhUUm1TTjVEWTdiNmdjSzZwZFMweDFoQWcreVFrc1Er?=
+ =?utf-8?B?K2cxaURCS3JtbWpPTk9hMkRLeFlQQ3YzOERCVEZNSDRGcStFd01TK3hUMlVB?=
+ =?utf-8?B?K0I2c2RWdDZIQ1UvMlYweUNoVzJFMkNoYkl3NTkzZmZlbkhibjQ3Y3dCUzlO?=
+ =?utf-8?B?bW9XU0g5bVRZY0FzWmgvbStkdzdzZDR0OGZBajNEenBuclVQb3BDMnhKN2o2?=
+ =?utf-8?B?bkhvRzhONkhCeG01MU05UHZIcVljeVFNbG4zOVViWGFhczVhKzJ6Lzl2NGUx?=
+ =?utf-8?B?cUZLNnQ0dXpGem02WWl3NEw0OU1Mb1VoOHBJdTV1anlYSlRpMEhZZlZPUitF?=
+ =?utf-8?B?amtHTUJ3M1FZd21pd2syeEJvL0tVL3dzbFloMHFjdmVvL1F1OE9YOTExU2FN?=
+ =?utf-8?B?TG1vcmdhZDV5aEFyS0xQeXlSR084ai8rbnBMVGp6T1NCQ2lia0ExUERhenJH?=
+ =?utf-8?Q?2erxwfbZab2MxeIA=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ff5dfda5-8e08-46d6-01cd-08df576af1e2
+X-MS-Exchange-CrossTenant-AuthSource: MIYPR04MB12551.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:41:34.6739
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: brRBUZFsiHMz9oJKHzWUE2JN3aFJCYl7Xbt6d9UWemhIcTckXY3QDE3ulFUd+jwKnpcID4ROXc0ruXAStpL4ug==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7996
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_094142_441280_885CC1F6 
+X-CRM114-Status: GOOD (  14.53  )
+X-Spam-Score: 1.9 (+)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,86 +195,177 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: guyues111@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-KVM backs each guest PMU counter with a host perf event whose sample
-period is the number of events left until the guest counter overflows.
-That period is wrong in two cases:
+Add TX_FSM_STATE and RX_FSM_STATE to include/ufs/unipro.h, as these are
+UniPro M-PHY attribute definitions rather than host controller specific
+ones.
 
-- For a counter with 32bit overflow whose low 32 bits are 0,
-  compute_period() returns 0. A perf event with a zero sample period
-  is a counting event, and perf never calls KVM's overflow handler for
-  it, so the guest never sees the overflow.
+Remove the duplicated local definitions from the HiSilicon, Qualcomm and
+DesignWare UFS headers, and update the HiSilicon, Qualcomm and AMD Versal2
+users accordingly.
 
-- On overflow, kvm_pmu_perf_overflow() computes the next period from
-  the perf event count alone, without the value the counter had when
-  the event was created. Unless the counter started at 0, the next
-  overflow is reported before the counter wraps.
+This also prepares for using these definitions in a subsequent commit.
 
-Patch 1 makes compute_period() return 2^32 instead of 0, and patch 2
-adds the saved counter value. Patch 1 comes first: with patch 2 alone,
-an overflow handled exactly on the wrap would see a counter whose low
-32 bits are 0 and get a zero period.
-
-Testing
--------
-
-Tested on an arm64 server with PMUv3p5, so the guest counters are
-64bit, and with the PMU interrupt delivered as an NMI. The guest counts
-CPU cycles on event counter 0 with PMCR_EL0.LP == 0, chains counter 1
-to it, and polls PMOVSSET_EL0 with interrupts off:
-
-  case                     v7.4-rc3                  v7.4-rc3 + series
-  start at 0x80000000,     2nd overflow reported     both on wrap (5/5)
-  take two overflows       at ~0x80000000, before
-                           the wrap (6/6)
-  start at 0               overflow never            on wrap (5/5)
-                           reported (6/6)
-
-vpmu_counter_access passes on both kernels.
-
-Tracing kvm_pmu_perf_overflow() and armpmu_event_set_period() on
-v7.4-rc3 shows the cause. For the counter started at 0x80000000, the
-first overflow arrives with an event count of 0x80000053 and resets
-sample_period to 0x7fffffad (-count) instead of 0xffffffad. For the
-counter started at 0, the event is created with a sample period of 0,
-arm_pmu programs it as a counting event, and kvm_pmu_perf_overflow() is
-never called while the count goes past 2^32.
-
-The guest test is not part of this series: it needs about 2^32 guest
-cycles per case and relies on polling. Fuad's pending overflow test in
-vpmu_counter_access [1] rewrites the counter before each overflow, so
-it does not cover this case. I can extend that test once it lands, or
-post the standalone one if preferred.
-
-An LLM coding assistant was used during the investigation and to help
-draft the patches, reproducer and commit messages. I reviewed
-and revised all of it, and ran the tests above on real hardware.
-
-[1] https://lore.kernel.org/r/20261204104911.2797512-1-fuad.tabba@linux.dev
-
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 ---
-Yuyi Hu (2):
-      KVM: arm64: PMU: Never use a zero sample period for 32bit overflow
-      KVM: arm64: PMU: Include the saved counter value in the overflow period
+ drivers/ufs/host/ufs-amd-versal2.c | 4 ++--
+ drivers/ufs/host/ufs-hisi.c        | 8 ++++----
+ drivers/ufs/host/ufs-hisi.h        | 5 -----
+ drivers/ufs/host/ufs-qcom.c        | 4 ++--
+ drivers/ufs/host/ufs-qcom.h        | 1 -
+ drivers/ufs/host/ufshcd-dwc.h      | 4 ----
+ include/ufs/unipro.h               | 2 ++
+ 7 files changed, 10 insertions(+), 18 deletions(-)
 
- arch/arm64/kvm/pmu-emul.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
----
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-change-id: 20261211-pmu-overflow-period-db3a27b82d14
+diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
+index 3469e49df133..45403c2a9b05 100644
+--- a/drivers/ufs/host/ufs-amd-versal2.c
++++ b/drivers/ufs/host/ufs-amd-versal2.c
+@@ -112,7 +112,7 @@ static int ufs_versal2_enable_phy(struct ufs_hba *hba)
+ 		u32 time_left, mibsel;
+ 
+ 		time_left = TIMEOUT_MICROSEC;
+-		mibsel = UIC_ARG_MIB_SEL(MTX_FSM_STATE, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(offset));
++		mibsel = UIC_ARG_MIB_SEL(TX_FSM_STATE, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(offset));
+ 		do {
+ 			ret = ufshcd_dme_get(hba, mibsel, &reg);
+ 			if (ret)
+@@ -132,7 +132,7 @@ static int ufs_versal2_enable_phy(struct ufs_hba *hba)
+ 		}
+ 
+ 		time_left = TIMEOUT_MICROSEC;
+-		mibsel = UIC_ARG_MIB_SEL(MRX_FSM_STATE, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(offset));
++		mibsel = UIC_ARG_MIB_SEL(RX_FSM_STATE, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(offset));
+ 		do {
+ 			ret = ufshcd_dme_get(hba, mibsel, &reg);
+ 			if (ret)
+diff --git a/drivers/ufs/host/ufs-hisi.c b/drivers/ufs/host/ufs-hisi.c
+index d3fd340f2dd1..3e3d44ee0c14 100644
+--- a/drivers/ufs/host/ufs-hisi.c
++++ b/drivers/ufs/host/ufs-hisi.c
+@@ -30,10 +30,10 @@ static int ufs_hisi_check_hibern8(struct ufs_hba *hba)
+ 	unsigned long timeout = jiffies + msecs_to_jiffies(HBRN8_POLL_TOUT_MS);
+ 
+ 	do {
+-		err = ufshcd_dme_get(hba, UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE, 0),
++		err = ufshcd_dme_get(hba, UIC_ARG_MIB_SEL(TX_FSM_STATE, 0),
+ 				      &tx_fsm_val_0);
+ 		err |= ufshcd_dme_get(hba,
+-		    UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE, 1), &tx_fsm_val_1);
++		    UIC_ARG_MIB_SEL(TX_FSM_STATE, 1), &tx_fsm_val_1);
+ 		if (err || (tx_fsm_val_0 == UFS_TX_STATE_HIBERN8 &&
+ 			tx_fsm_val_1 == UFS_TX_STATE_HIBERN8))
+ 			break;
+@@ -47,10 +47,10 @@ static int ufs_hisi_check_hibern8(struct ufs_hba *hba)
+ 	 * check the state again.
+ 	 */
+ 	if (time_after(jiffies, timeout)) {
+-		err = ufshcd_dme_get(hba, UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE, 0),
++		err = ufshcd_dme_get(hba, UIC_ARG_MIB_SEL(TX_FSM_STATE, 0),
+ 				     &tx_fsm_val_0);
+ 		err |= ufshcd_dme_get(hba,
+-		 UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE, 1), &tx_fsm_val_1);
++		 UIC_ARG_MIB_SEL(TX_FSM_STATE, 1), &tx_fsm_val_1);
+ 	}
+ 
+ 	if (err) {
+diff --git a/drivers/ufs/host/ufs-hisi.h b/drivers/ufs/host/ufs-hisi.h
+index 6af6a268458d..08dccfbec404 100644
+--- a/drivers/ufs/host/ufs-hisi.h
++++ b/drivers/ufs/host/ufs-hisi.h
+@@ -39,11 +39,6 @@
+ #define MASK_UFS_DEVICE_RESET		(0x1 << 16)
+ #define BIT_UFS_DEVICE_RESET		(0x1)
+ 
+-/*
+- * M-TX Configuration Attributes for Hixxxx
+- */
+-#define MPHY_TX_FSM_STATE	0x41
+-
+ /*
+  * Hixxxx UFS HC specific Registers
+  */
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 4b4b89fd761c..339209e43e13 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -421,7 +421,7 @@ static int ufs_qcom_check_hibern8(struct ufs_hba *hba)
+ 
+ 	do {
+ 		err = ufshcd_dme_get(hba,
+-				UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
++				UIC_ARG_MIB_SEL(TX_FSM_STATE,
+ 					UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)),
+ 				&tx_fsm_val);
+ 		if (err || tx_fsm_val == UFS_TX_STATE_HIBERN8)
+@@ -437,7 +437,7 @@ static int ufs_qcom_check_hibern8(struct ufs_hba *hba)
+ 	 */
+ 	if (time_after(jiffies, timeout))
+ 		err = ufshcd_dme_get(hba,
+-				UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
++				UIC_ARG_MIB_SEL(TX_FSM_STATE,
+ 					UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)),
+ 				&tx_fsm_val);
+ 
+diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
+index a9a0b88a2e3b..a2853150556f 100644
+--- a/drivers/ufs/host/ufs-qcom.h
++++ b/drivers/ufs/host/ufs-qcom.h
+@@ -11,7 +11,6 @@
+ #include <soc/qcom/ice.h>
+ #include <ufs/ufshcd.h>
+ 
+-#define MPHY_TX_FSM_STATE       0x41
+ #define HBRN8_POLL_TOUT_MS      100
+ #define DEFAULT_CLK_RATE_HZ     1000000
+ #define MAX_SUPP_MAC		64
+diff --git a/drivers/ufs/host/ufshcd-dwc.h b/drivers/ufs/host/ufshcd-dwc.h
+index a5e40e7604a1..0406f2bb576b 100644
+--- a/drivers/ufs/host/ufshcd-dwc.h
++++ b/drivers/ufs/host/ufshcd-dwc.h
+@@ -27,10 +27,6 @@
+ 
+ #define CBREFREFCLK_GATE_OVR_EN		BIT(7)
+ 
+-/* M-PHY Attributes */
+-#define MTX_FSM_STATE		0x41
+-#define MRX_FSM_STATE		0xC1
+-
+ /* M-PHY registers */
+ #define RX_OVRD_IN_1(n)		(0x3006 + ((n) * 0x100))
+ #define RX_PCS_OUT(n)		(0x300F + ((n) * 0x100))
+diff --git a/include/ufs/unipro.h b/include/ufs/unipro.h
+index 16b2051f7241..7adba11f4700 100644
+--- a/include/ufs/unipro.h
++++ b/include/ufs/unipro.h
+@@ -34,6 +34,7 @@
+ #define TX_PWM_G6_G7_SYNC_LENGTH		0x0034
+ #define TX_HS_DEEMPHASIS_SETTING		0x0037
+ #define TX_HS_PRESHOOT_SETTING			0x003B
++#define TX_FSM_STATE				0x0041
+ #define TX_REFCLKFREQ				0x00EB
+ #define TX_CFGCLKFREQVAL			0x00EC
+ #define	CFGEXTRATTR				0x00F0
+@@ -72,6 +73,7 @@
+ #define CFGRXCDR8				0x00BA
+ #define CFGRXOVR8				0x00BD
+ #define CFGRXOVR6				0x00BF
++#define RX_FSM_STATE				0x00C1
+ #define RX_FOM					0x00C2
+ #define RXDIRECTCTRL2				0x00C7
+ #define CFGRXOVR4				0x00E9
 
-Best regards,
---  
-Yuyi Hu <guyues111@gmail.com>
-
+-- 
+2.43.0
 
 
