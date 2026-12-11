@@ -2,65 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8AC606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E056606A331
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m31mq96p;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=dAsfuEtI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0rVXzmrx;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=erGeCjpJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=UPeJ7NTb3CZOfuHDL1O2VrTqbbT+7pmzp2pfw4Lv964=; b=m31mq96p/6l0GrepaLjdUbKNGE
-	nk9N9vrGUEjgLMp8iek5qDWS/1miMuUz5dtZvuDVKo4Zw1OHdSGHaU4P8zqwjhJ4rczJsppadNd1F
-	FncF7AEvKMbl9vd+aW7OIJGYcKL0Yf/vKdZapTvC04j5RfGPTPHztnARwC/UuOLV0UoBher+3Se81
-	c+GkCEiXhPM9kM/8c5znJZSQnnBEcNkmszKO7cv9Ovo+4a3gPKqdlVo+K2nOV3NWJwMIPzsl6DIeo
-	PQAnayRJWgA/W7Sny+jUndSEI1CcOhBRBFjnGIpcvDV5SIVxu7eL33sOTpBWKNYKIE1t1+IOuq9jV
-	1hv38/xA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=yDAhre9PploLl13u75L9lAIJpMeXDhqkQYWkgzVEUto=; b=0rVXzmrxTfWnF9
+	RSyLchfNW6nH3rcachhaYgfOd46sH9aTqw5GwiFihFqDZm3ssoYEWgcJ+C/PtugjikQzndH+YIBu9
+	FPFXQUs9YeQO9RDa7njMjtThiN/fTzI7W9shsaWVlOCzSBuo0nCEabSU9gFBwMqHgflis0ETrvAqk
+	FfI/z5tzpMPUg915fkhgP3UVglpkPcppkXg3ia3p6/uuA7pEve9I0vePbh+qRVY6CL3mt4pfYfGmh
+	zbRckCBztjQOxxRVm5XuwGmCx8I+7+4dv/meNhhD03vrD2rGvZfzUah+03JAh3PHdsbbJKYEdsE/n
+	tJr3RMkdqQ1T/TE0IIug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0pV-00000000p2F-1FKQ;
-	Fri, 11 Dec 2026 13:38:33 +0000
-Received: from mail-m155101.qiye.163.com ([101.71.155.101])
+	id 1xc0pe-00000000p5M-1wqD;
+	Fri, 11 Dec 2026 13:38:42 +0000
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0pN-00000000ozu-1SgO
+	id 1xc0pb-00000000p3s-279D
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 13:38:32 +0000
-Received: from lgs.. (unknown [101.76.247.158])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709d348b2;
-	Fri, 11 Dec 2026 21:38:20 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: linusw@kernel.org
-Cc: antonio.borneo@foss.st.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	linux-gpio@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] pinctrl: stm32: Unregister GPIO banks before releasing them
-Date: Fri, 11 Dec 2026 21:38:19 +0800
-Message-ID: <20261211133819.20263-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Fri, 11 Dec 2026 13:38:41 +0000
+Received: by mail-pj1-x1035.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so682280a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 05:38:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796996318; x=1797601118; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yDAhre9PploLl13u75L9lAIJpMeXDhqkQYWkgzVEUto=;
+        b=erGeCjpJLXZ3smIFVjsjpNjfjOEh6zWnPm0DEOU97vpE+UMS0TUNzSYGJEh23Jvrsq
+         41DRUJRaeL6AUmgKn7ob2oFfgfCFHHT8pIuKX9BFw/PSsB9D3iwf7Mf2WvEVEC6HLNyz
+         WzPp+zEXgK60exckxqaTxnX07uB+8rlJLQZ3UgpLDzpQaIB3TrLU1DowYiF0Z12srFM7
+         uV4nBT1B0ofzDsLeBadABVRH7dfS0bF8CZweGKQoVxwSOa6AbdOut0hshDtcE1f6e9p/
+         17omNaeLHekykz0+Hr8fWlFl4oVa/XtnoykFUJD1ZVxe8dGTBeMOen9sXMfbOk0kItu6
+         Snyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996318; x=1797601118;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yDAhre9PploLl13u75L9lAIJpMeXDhqkQYWkgzVEUto=;
+        b=vmWEwrfChVrosCNAMcGuGWwg4244hV9zG60Oh02YgsMyVYxGnxDtt1k2SRItECHhh8
+         bej3CedYkX5w7+Mi9V60Fo8zOmwRqTYFqa6GWW7Y6R3bXzNaw5pkH34WP5Sld2unMGJN
+         BK7QKuKPsZgXenJB/m94I7lYNBIL6f0LtpbijYsYn82/acOcVcCyjUXY4SFBHGIOk2/+
+         oOlr4ykcvNw61WR1btkPv0mRAx4JrQsFYDKxnSYnT7cJHGPKocnATGxPOwCHCIqjQRk+
+         ejEZXZ0uuAhmBPUX2lBuxNYjSdIP9gjD0rJNmdvRnpK0LD8/lpJH761r+rgQOceAajmf
+         FSqQ==
+X-Forwarded-Encrypted: i=1; AL+hErGaL2Dgq8BP5WUFTu8E7QX6lrkv7MD5+SrGb+ddJufSxsDmVHgLgHGhuAT3nA543JrPRUS++Wv+H9UVCOiG/blM@lists.infradead.org
+X-Gm-Message-State: AB4q+uEDxKgiv7CyeZPrvMmZubY9mYcOAmx3ALZ0qfwU60kjgXMjmgz+
+	PPowNTYQ9P1yWI6/tlLWJ7hlLpCDQu8jRcyBTZkkycAAenz4FwfR5K7o
+X-Gm-Gg: AZFdTZe/cRxXYwRSoA6Jhf6MD8KhdItrf5y3Y6cleYL8zuXxSEYajTDYrsU/Z/Rjotq
+	hKRI9LbmtjW5jZ04CW1YgvqzdtoFcnd1ExXa2adg4pethqBovqSFKdZlLgcFicEg4ts2x63YF7O
+	wVRWEGJ9dOXn9xggelYpqoJLuu+5+qySZZz/gSAZZ3yVmXkfHYtJnK4TPSoW0N0qpWmIsJ36mK3
+	SikrAyWa2AMsZnE81S3RO5RKxkKsMSCVF/QA37vQ9skEDefIkaD9+T/TzmNKNUHpjIRvnJu+ph2
+	xGr/dmvD4pCluspefSxudPLI9Rl5+/gMUonpVlPAT7JiQHOIgACVzgnjedxJndxpR5XK7YvTUn3
+	Xe7p0pfwmVv1GMbU2iIrZ4i3AIKCDfvJe1CthiGXrP5Y2BKBvw8B2jmmY2uuMuIsCxfJk+0WU+y
+	brhNaBFwt4i7/EL60pXJYxB/W0BGepPbzkuHvSl7B5Zz0IF+AFpmYjakUjO8CNAFYJq6AvuyR/k
+	rcklfYq4OZsrRe2j4dZ+V/fh9PIOl9zEv/HRAyrqesmTHXDDfRNb1w14GL/yZ2mwRE2MdB2IxtG
+	7Zm3G1d2Cq/zPt0pBNei2JkOYOYjL4brWE6bypUY5xYQkSyWc1zwcFKR3CMtZK+b+NtMxC2OuYS
+	ExH0R5g1yIlfzzYFld+isT8LK0q3O
+X-Received: by 2002:a17:90b:270e:b0:3b4:fd89:5f54 with SMTP id 98e67ed59e1d1-3b8ba811a64mr2301947a91.44.1796996318584;
+        Fri, 11 Dec 2026 05:38:38 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:2945:4431:52dc:4728])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cab41esm1684170a12.27.2026.12.11.05.38.33
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 05:38:38 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Benson Leung <bleung@chromium.org>
+Cc: Sean Wang <sean.wang@mediatek.com>,
+	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	devicetree@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	chrome-platform@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH v2 1/3] dt-bindings: arm: mediatek: Add Google Tarkin
+Date: Fri, 11 Dec 2026 19:07:41 +0530
+Message-ID: <20261211133756.18950-2-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
+In-Reply-To: <20261211133756.18950-1-sinha.aryan03@gmail.com>
+References: <20261211133756.18950-1-sinha.aryan03@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265537db703a1kunme743399fdf72c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUpOVktDSxpLHhoaQh4ZQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9MVUpOQ1lXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NCSlVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=dAsfuEtIEOfjPjENQEiptdpoLKcxcgwRkYrjmo1SppSx7tjS1a8yVwOcJApo8Zb1mEB9TH3AcbxdmRneN3UY+I5H83T1IQha5CqOfF7pcEIK3Qgex3KSbN2zIfVJk2aW5ar5a7+981xSnAQO+FNiYL0YFZ3kUwZ2w4oGqqDgnkY=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=UPeJ7NTb3CZOfuHDL1O2VrTqbbT+7pmzp2pfw4Lv964=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_053826_378945_6DE37925 
-X-CRM114-Status: GOOD (  11.81  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_053839_557929_24D38246 
+X-CRM114-Status: UNSURE (   9.94  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,142 +114,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GPIO banks registered at probe remain accessible after unbind, when
-devres releases the banks and their register mappings. Unregister the
-banks while their IRQ domains and legacy pin ranges are still usable.
-Dispose of both after removing each GPIO chip, including during probe
-failure.
+Asus Tarkin is chromebook based on google skywalker platform (mt8189), model no. CM1405/1406
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
-
-Fixes: aceb16dc2da5 ("pinctrl: Add STM32 MCUs support")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- drivers/pinctrl/stm32/pinctrl-stm32.c | 68 +++++++++++++++++++--------
- 1 file changed, 49 insertions(+), 19 deletions(-)
+ Documentation/devicetree/bindings/arm/mediatek.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
-index 405ebb22c9ea..9c1561485b1f 100644
---- a/drivers/pinctrl/stm32/pinctrl-stm32.c
-+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-@@ -1625,6 +1625,34 @@ static struct stm32_desc_pin *stm32_pctrl_get_desc_pin_from_gpio(struct stm32_pi
- 	return NULL;
- }
- 
-+static void stm32_gpiolib_release_bank(struct stm32_pinctrl *pctl,
-+				       struct stm32_gpio_bank *bank)
-+{
-+	unsigned int i;
-+
-+	if (bank->range.gc)
-+		pinctrl_remove_gpio_range(pctl->pctl_dev, &bank->range);
-+
-+	if (bank->domain) {
-+		for (i = 0; i < STM32_GPIO_IRQ_LINE; i++)
-+			irq_dispose_mapping(irq_find_mapping(bank->domain, i));
-+		irq_domain_remove(bank->domain);
-+	}
-+}
-+
-+static void stm32_gpiolib_unregister_banks(void *data)
-+{
-+	struct stm32_pinctrl *pctl = data;
-+	unsigned int i = pctl->nbanks;
-+
-+	while (i--) {
-+		struct stm32_gpio_bank *bank = &pctl->banks[i];
-+
-+		gpiochip_remove(&bank->gpio_chip);
-+		stm32_gpiolib_release_bank(pctl, bank);
-+	}
-+}
-+
- static int stm32_gpiolib_register_bank(struct stm32_pinctrl *pctl, struct fwnode_handle *fwnode)
- {
- 	struct stm32_gpio_bank *bank = &pctl->banks[pctl->nbanks];
-@@ -1673,8 +1701,6 @@ static int stm32_gpiolib_register_bank(struct stm32_pinctrl *pctl, struct fwnode
- 		range->base = range->id * STM32_GPIO_PINS_PER_BANK;
- 		range->npins = npins;
- 		range->gc = &bank->gpio_chip;
--		pinctrl_add_gpio_range(pctl->pctl_dev,
--				       &pctl->banks[bank_nr].range);
- 	}
- 
- 	if (fwnode_property_read_u32(fwnode, "st,bank-ioport", &bank_ioport_nr))
-@@ -1692,18 +1718,6 @@ static int stm32_gpiolib_register_bank(struct stm32_pinctrl *pctl, struct fwnode
- 	bank->rif_control = pctl->match_data->rif_control;
- 	spin_lock_init(&bank->lock);
- 
--	if (pctl->domain) {
--		/* create irq hierarchical domain */
--		bank->fwnode = fwnode;
--
--		bank->domain = irq_domain_create_hierarchy(pctl->domain, 0, STM32_GPIO_IRQ_LINE,
--							   bank->fwnode, &stm32_gpio_domain_ops,
--							   bank);
--
--		if (!bank->domain)
--			return -ENODEV;
--	}
--
- 	names = devm_kcalloc(dev, npins, sizeof(char *), GFP_KERNEL);
- 	if (!names)
- 		return -ENOMEM;
-@@ -1721,8 +1735,24 @@ static int stm32_gpiolib_register_bank(struct stm32_pinctrl *pctl, struct fwnode
- 
- 	bank->gpio_chip.names = (const char * const *)names;
- 
-+	if (pctl->domain) {
-+		/* create irq hierarchical domain */
-+		bank->fwnode = fwnode;
-+
-+		bank->domain = irq_domain_create_hierarchy(pctl->domain, 0, STM32_GPIO_IRQ_LINE,
-+							   bank->fwnode, &stm32_gpio_domain_ops,
-+							   bank);
-+
-+		if (!bank->domain)
-+			return -ENODEV;
-+	}
-+
-+	if (range->gc)
-+		pinctrl_add_gpio_range(pctl->pctl_dev, range);
-+
- 	err = gpiochip_add_data(&bank->gpio_chip, bank);
- 	if (err) {
-+		stm32_gpiolib_release_bank(pctl, bank);
- 		dev_err(dev, "Failed to add gpiochip(%d)!\n", bank_nr);
- 		return err;
- 	}
-@@ -1994,15 +2024,15 @@ int stm32_pctl_probe(struct platform_device *pdev)
- 		pctl->nbanks++;
- 	}
- 
-+	ret = devm_add_action(dev, stm32_gpiolib_unregister_banks, pctl);
-+	if (ret)
-+		goto err_register;
-+
- 	dev_info(dev, "Pinctrl STM32 initialized\n");
- 
- 	return 0;
- err_register:
--	for (i = 0; i < pctl->nbanks; i++) {
--		struct stm32_gpio_bank *bank = &pctl->banks[i];
--
--		gpiochip_remove(&bank->gpio_chip);
--	}
-+	stm32_gpiolib_unregister_banks(pctl);
- 
- 	clk_bulk_disable_unprepare(banks, pctl->clks);
- 	clk_bulk_put(banks, pctl->clks);
+diff --git a/Documentation/devicetree/bindings/arm/mediatek.yaml b/Documentation/devicetree/bindings/arm/mediatek.yaml
+index 5a4779d9b..700dc4293 100644
+--- a/Documentation/devicetree/bindings/arm/mediatek.yaml
++++ b/Documentation/devicetree/bindings/arm/mediatek.yaml
+@@ -390,6 +390,10 @@ properties:
+           - enum:
+               - mediatek,mt8188-evb
+           - const: mediatek,mt8188
++      - description: Google Tarkin (ASUS Chromebook CM1405, CM1406)
++        items:
++          - const: google,tarkin
++          - const: mediatek,mt8189
+       - description: Google Hayato
+         items:
+           - const: google,hayato-rev1
+-- 
+2.46.0
 
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
 
