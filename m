@@ -2,147 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AE9606A68E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 21:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968B3606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 21:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cv38PtLr;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qET0diOA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fBtbnisc;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JhNZbYkb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=; b=Cv38PtLrRdd9w4wMZmspbL8C1D
-	isEr2e2fxrVNeTkenVtsUnLNIcd3rYcXT3V4Bq5cgd/J4/rU/Q0P29tDLVWaLC+snYYOSBJxBlOFe
-	b2LDHDwXLZrvuY0v3+pUaLxk1LGMx7Gx50QaJuBowR/bBEcZEhSZvwb7rKxng2MRj9VSxJeBpNjql
-	R2v6nZHkV7Hgz25LfnEQw5pj3B0jzn9eZjQz3ahAd4vrmRwAq9sv0+tFa+UzugstbMqPzbqDt1xnl
-	hdPy2XluAQGH5K4RmTBToYnskn6xNpdqcs4WFOSPf5Mi8FtpZGsCtPOdjjboTd4QFheGt+6QtgiUl
-	UlLMJRrg==;
+	bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=; b=fBtbnisc+UueFTse9RWjKciiTo
+	s/scs41bBlHTCI2A1xTHzKafGptVBPNyxJ9MvWbsmACLqLiGHzmMyswT++MsNdp9fVg/jHZdc5qX1
+	eNK/TsA2ufHmbHPzejJjS6H+pMOcbKoo5JWA1P88HHv4/EjHkYFdpa7tkG7uXQX4qqQ9eX6td5Ktu
+	GxtM0QhGptIkSVpcP34PL/wuxOsD2ENxJkZKnwUkv8gpg/g+xr3XpX0RRTo7OQhOB+qG8EmBuIB0E
+	JjPuphsR+ZUWJkd+usZs8mdq8Ip1wtvXgWR2K1oUROMQlDvqTUNagQCiGj9+uxKhloE65dfuc+AVf
+	6FzzzGjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc8aP-000000023Df-0RIp;
-	Fri, 11 Dec 2026 21:55:29 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xc8cw-000000023NS-2F9q;
+	Fri, 11 Dec 2026 21:58:06 +0000
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc8aM-000000023DI-3zHM;
-	Fri, 11 Dec 2026 21:55:28 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J2Oid729PIaanTQkU0+2gu972p/WrW4P6fMUmTlAX77LvS8SLt8RpG+1JFBP/T66MIMro1GAK3BF6yWeD0RM0Ope5ufEiDKApeV5BFV5nM/DS//edBa/94gnUATWzToaNpTtKL9Ex9ySPGE5ekRSNvHX1ZKVI03flfnuB231yp1aIe0ep8Jo6cctdc8RiDeVSvHhbOIwTsaz2QaMwx24QmPZvePL9IH5X1nd3shx5ZokRdh3e1RKUvtYRTdxRHeEO40pnbmglvhHK0BfsE0PHl8338ffq1/eIBTLvD4vZGzBzsoOZAIpT2gF4ZHvJh5j2p60wNjUU6EMcAQoeuCiZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=;
- b=oKbE58wee+PfJusKVHVx6c924fvgAQ27ATArR06CcNMtCFEy4qapNM12/I4MmcdGSI0yAH26ROrG7Fl+3nQ3Bt3Q9wt1QjQrD6X7DzqcobWWf+AbmwgXNUT++2dn4/B1akWP64cYhoQgJ7p3Wc6l6fWdhJD9o6dhleRYEq7tvY5QUo5OLSE8IReoBxw9cKFHQJgeGjrGbnuBtIUQXVNGULAbaSt2q5QXkL9u3xJnc/pnF5fttPxuJCaSDwn5pt3bkf3H6twq9w6ptM3uemb7wvvZ2t/OPF3Ghiw7Nreyh2IjffYCEo2blmtzky6BLIpVMfohTCD3h8tBsNxOU9xqgg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=;
- b=qET0diOA0lZJccJo09vqxLmRiYNzjGOx2rYkKLBt0cD2iqkjfzOPNMEKgYF5TsCL9mkZLFXbXv7Ypzv1H04f6YTO7rX5GxLXKL+lVj4MGUHuZZ8oZr+0JQI39vL1OhLQ9K8zuPDm4Nv8R/wOC2xe7xLMiMXqjmLPvCn9EQes1zxM2n7s41efA8GEndGPO/gjcy/MDZQ980hkGxikh9QRWIOO2u/woDW6CMSYU3pgCwhOCYPyF2Z2ev5KLtMnjO2fAorJgDM5BDJ2HYDIlKe0KCTgwuZIn7De14evwC3j6odvvrSpXgq6isSsJWtMXkvqNxAO6wfS7wPT/U7apE/+jQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB456242.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 21:55:21 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 21:55:21 +0000
-Date: Fri, 11 Dec 2026 15:55:11 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 04/28] dmaengine: bcm2835: Add NO_WAIT_RESP,
- DMA_WIDE_SOURCE and DMA_WIDE_DEST flag
-Message-ID: <axxxP6H1wmOuK6mN@SMW015318>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-5-andrea.porta@suse.com>
- <axChhqXuweWTVyNN@SMW015318>
- <axliy_W_3n4D_MB-@apocalypse>
- <axlqLPbuTvcK6c_t@apocalypse>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axlqLPbuTvcK6c_t@apocalypse>
-X-ClientProxiedBy: CPH1EPF0000054E.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::654) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	id 1xc8ct-000000023N4-1nU5
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 21:58:05 +0000
+Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso11502615e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 13:58:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797026281; x=1797631081; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=;
+        b=JhNZbYkbRJewIapOMRX2XWfgT57LqD9LHIf+1mYB6TfyA+4XixdJbpaXO4s79cEiOA
+         OOgoVQZaA7Cr3umkVVlP6B4tus1zp90GJYYxufchJn+t2YVRPEvztjl3c+nKyhXx+amc
+         4EQoYito6Aez2/GWRi7Hfs+p973kJLHMBCGXT9gbYc4RhH5rk+1euxG3ECWqiU+8VicZ
+         4uDphMN8nblQ8+8CxpJHGnLrHbnmOEfmhYNmU8YcFvhTfONy2PmmxVZ2E9sI5gvSWT2c
+         Sjqh89RN1cmwloF2y3bA0LLMdXscLte8Y3HLAcRPutnSmhOCjHn7ATaIk2zbLHb0RBid
+         b+TA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797026281; x=1797631081;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=;
+        b=djSuhl1AKcqoi9nnhJ9fY/AkZGTiwhxm9BtkjZar8lUewKN70IQlw0sfq79qBWAWz+
+         uJli0Zx/z6+0HrOyZ3gcJwaHUGb25ko+LILgkMw79gj7xYCyuwry1GkGwFINwh3pYm3r
+         Lv0Psr8pAOXNdVogWtPafkmUZpVy1zrhqtVlUhAnxx431CLLuHQn7HC9nJRl1nZNIIvq
+         fcP8zdlaKeUC5ko1hAb7WhBa3e6kNgZ+ey+q9gy3PRn0o68JbP/xQlR7yo5waG0lzmaE
+         Mk9ww31b2yMmDG3l4q/stSrHtBvXT/vX7oExsWu/G7dNGuAOwuMLUcc+Z+1fH8G13EeJ
+         Q7lw==
+X-Forwarded-Encrypted: i=1; AL+hErFw3xIbCYjHJrDFH4WUGtBeuB8h0fDLZJMq+LtnHgq64JUG8r2+nmhGZxERrpZFB4PclYKfmJpRR1u1UefljoI1@lists.infradead.org
+X-Gm-Message-State: APuU4Z9wlyIyOU7L142hePhEDDATTU2TlB9zNG39egO8VVGBACGKfLww
+	loWj90rgsgmSsiAexCMSiWkgHsVcZK6RP8s29gFTNz4JWav1RA/PK32r
+X-Gm-Gg: AZFdTZelD9uBlLbMLyMLf3B9mWczg4SUNLEu24yIXhtcgJ9BB2hieNBYHHpuwZRiRrc
+	qA8yJS56vHWb0XLDiGP/msqiwoKfgomy5lZlSBRd7E8Kb5i3fwV4rwqSKYMX78K6zPcOtK0BuW3
+	aqRXEppcvOiVLTDqruA2DiIW8pTEHNdb+3r2LVKQTx0ianYaLoLkOpqJo937rdN2lE4gFGseba1
+	QZZDjlKylQrjs7kViD2KLndF1Nu2CBnyBeM9ZvDzszu/cXg/3oX+CDMGFG+oZaWi9Rq/OITSdn3
+	hbrw1DGRlDFxXaD6uD65Ft2udXHn5cZXSYvzUlTgk1stTeXWZB/E9G00SX2qP7wum16RKZxHyFB
+	KEpGJLu3qhcvYGYB8YY4ZSjw5pIInbmZ0VcT7BHq6e4vBQj5SXTFhvn1CgIX09vw/SLQAKp0dX1
+	LYgeVBm4vDtfZBKq3xhO6A86CUwfn+iuW4YRbdC42droNFvljGRpe+KzK3+fx2fyjxExMTnF6qj
+	ngzZLZn8sAKQz1dkHUFdU4HdOi7o7/UKVXMC5ceAKRNUb7pmqvRksX/e9ek2KndBLrbahnubzaQ
+	q9Ir/XyseVMsMpGntakZWVhV07QDQaktgD3B7F7pcX379zfgmFZbSiM=
+X-Received: by 2002:a05:600c:c173:b0:4bb:fb24:c500 with SMTP id 5b1f17b1804b1-4bc27b8fcb2mr85853335e9.20.1797026280927;
+        Fri, 11 Dec 2026 13:58:00 -0800 (PST)
+Received: from vitor-21h1cto1ww ([2001:8a0:c4c6:f00:19ef:241b:a094:3f5e])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d7fdsm57393505e9.10.2026.12.11.13.57.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 13:58:00 -0800 (PST)
+From: Vitor Soares <ivitro@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Vitor Soares <vitor.soares@toradex.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Marek Vasut <marex@nabladev.com>,
+	Adam Ford <aford173@gmail.com>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	stable@vger.kernel.org,
+	Advait Dhamorikar <advaitd@mechasystems.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Alexander Stein <alexander.stein@ew.tq-group.com>
+Subject: [PATCH v3] pmdomain: imx8m-blk-ctrl: fix suspend/resume order
+Date: Fri, 11 Dec 2026 21:57:50 +0000
+Message-ID: <20261211215751.510915-2-ivitro@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB456242:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: a7a9229f-33a6-4880-ad4a-7ae2109c73a3
-request-id: 6827a917-05be-4e35-4c6a-08df57d173dc
-X-MS-Office365-Filtering-Correlation-Id: 6827a917-05be-4e35-4c6a-08df57d173dc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|19092799006|7416014|366016|376014|18002099003|22082099003|261026121527099003|56012099006|261021123027099003|261026140227099003|261022075727099003|261026135527099003|261021121427099003|10067099003|261026130827099003|261022115727099003|261022105027099003|261021130227099003|261021135927099003|261022113327099003|261028144727099003|261021133027099003|261102123227099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: Zn/2Zdcm0atCHV4Fh4kDMuNTMPvYLvWMeEGO6fusQC1cPM51iwGgSm6iif+RC7LiNdoVdXJkcByNILnVA/QfNu453K6hB5La81lFUAjOG9I8wIBOyDpnH4jPUhtlPLhjy8z4U1GP4a7b8kumaZYyZ901V4Q6vhw/TlKnpGC/zwtbkfLcarCYZ6tFcXhQj7ZyJKRl8UD9dY6X8fNn82QuI2ooPYdNI5LAdsS+GcgwvH6jOi97ZjG6P+rNkkN9NaKDSjvcFv1C3Zg+6zuRnFyVxr+2RdFx1PPUtv2YU9tgPeFVLl6N5iVr19G60TaXDwOWYrsFqQ0leBGULpDiEhYUSzHruxQLi0tI6mSSOnxDAsImgqqL346Rtq850nbMCYHxrUgVu1cem6fhSYz3aiUhNT+248APJJiGBXCVPeCyn68DwxQlTV9T2HbZJ3oXeeJvIGWlzrO4647BdjfQDQuojCEFvbITDW9iuz+NXif6VY6o5k6LVac1wUBrel87ORqxj8C+G4XgQEtuKvBsrPkMk0R946O0tr7KgJDtqS3E4LbBrcC2hHMzoiUXGkxL6sWnnK+hM6auXJj3G88EByOz7AyMGC1p/Bwp8FjgnkHaDAvopA+k5JEzu5e2rTqcoobBjARB+Un2xUlUwrULrbSg9lytfQavRSwBovqW5Dglxwk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(19092799006)(7416014)(366016)(376014)(18002099003)(22082099003)(261026121527099003)(56012099006)(261021123027099003)(261026140227099003)(261022075727099003)(261026135527099003)(261021121427099003)(10067099003)(261026130827099003)(261022115727099003)(261022105027099003)(261021130227099003)(261021135927099003)(261022113327099003)(261028144727099003)(261021133027099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?l53fY9qloSZhHgiaZY+18+2be8/OZwa32v9HaVw8gqlY+s9Pii8nxUJHNMwj?=
- =?us-ascii?Q?LE0MlWE7ifXDMpMHHMXVCHrRzOsWgXcxCOj0+pFYdSCc1rBeeUF3ZakoBjdm?=
- =?us-ascii?Q?V+0LAtLfCAnw34s+1bHGrwqFQ7M9noepylCE3DJ1qFkw0/pEGZTSzKkgKHtY?=
- =?us-ascii?Q?RIT5G2TowfCNeKikFeCPBv5jabzu9/Dp/QGxi4tuj1OCK1YHJqmB9Fkg6TQd?=
- =?us-ascii?Q?DJaiyihmY5kUIhcJXuX8bSV5yYfPmKe6vEjolfsC4yx5KSFK9yg7FacayRZy?=
- =?us-ascii?Q?793q84KzMeRskif3xM6NL76wABhwyOyrF2h+7sVlbYuLFwLnsbiz7Xt88Rsb?=
- =?us-ascii?Q?VQuzgtwOi4Az8DPo/oyUDN5GdyUNaCnIQClI4Mr+70O0mH/JIjErk0VYqT5y?=
- =?us-ascii?Q?wJvvozFxQrpOly+HNSUltXK/ZPcMqEwEHSLwRQKJteQ/dqgaFZ9OJGPjk3K1?=
- =?us-ascii?Q?LUA7OwU8pd6Ln08XrCux1rXmxgzmbGI6/AmoPL4mbLOGkRnUPHTrzvtr9fXr?=
- =?us-ascii?Q?zWgXMoZTv8YWkWtZchxRdL2ASWakNbHMsvtG00Yy4U3stOKLARhV3VLQUsA5?=
- =?us-ascii?Q?6oaZia0n/224Rz7AyxUcog+YhrlPAOFrXkzrjhqOFDLhMph0bh8s92ubllGp?=
- =?us-ascii?Q?c7xjMNh17wavV7OA6OQUUPV5yCVa9Ap7k8zx6CwLen7O3k/1/TrL2YWCE0xi?=
- =?us-ascii?Q?2kOwlc3+FupW+jFmQADc9qr+y83L6M17ym0I12vG52r4ifFcV4oMDdudqxxI?=
- =?us-ascii?Q?25HcjSTvB51HgxzJ4q5smeejO8X00S7Fk1cxFdcbv+l6NwS0Q3C14RrpuJ/k?=
- =?us-ascii?Q?HpRgvpnapsLIZplPCvsiwebRvtTbv9sKCQOoyzlr6oEOI5uIy5SF3E2WLG6Q?=
- =?us-ascii?Q?2ldAcYIY+M8JlL6YFfdAIQSHOn+6J6+xRR4ZUPrib5v0ahg8HixSvkVHgKUo?=
- =?us-ascii?Q?HcC/UyQ2OIterI4mgN+4g0gpkjbzXmG4yV00gu27rXfKWZOIGw3WMsHFTZp/?=
- =?us-ascii?Q?1X91Y6kwHLRsqEwNYegn2V9hkg0Yu4ZJp9V52qtjTE/qDtIuGfa6nFJLRvOW?=
- =?us-ascii?Q?jOQJxbLr48IEoCuqQ7BUWFLfEqMKT6sPzSMlgE+0QMVwY9YApjXC3kWhWlTH?=
- =?us-ascii?Q?3z0HBA5Toas7E4Dxd6+fZ94BdJX+G/tjQD8KcGEaC7bjALoVZbcxB3e4qaPx?=
- =?us-ascii?Q?uSZUbOL6YGgj0uAZpj8vpT3N6PX+vGc6jZX/bNuP41AkAy7F4g++exnHvnJd?=
- =?us-ascii?Q?vk9BgPddhJYXDMHX8N8Fy++PSAWA/Mz4u0KWmAf1OKa/9rab8POKTmTkUxlV?=
- =?us-ascii?Q?nV4xagsgFPFx7hJvQwBEHEE8M32xf7Evlunrtj2J4KX05eEkkiWMpMdBRptX?=
- =?us-ascii?Q?rg5rjLBWKwXVZdzIRcxPxHWex+VZah2fG+F7vEL9/wThubO0tODb8DdeafwB?=
- =?us-ascii?Q?pZwOQAJ0HObiC/xc73/oq1PM1h8NI1A0krbd0SLEA3rGMdZ0yxOkkyvaqz6D?=
- =?us-ascii?Q?D/9ni6xfeD3aY/cFEVZBiCdl3NE3HCfSSujSnfEdM/rdmqMjysgY7OAjEGEu?=
- =?us-ascii?Q?cagIXgYrzUEhTgfQsTmesVLXNX1NS1e4psq34HmgKTnOpS+Nh9p8g21ulL1M?=
- =?us-ascii?Q?g1H6IxtynQaJwX8waRoC61Kn7FrXvtTPUceK+i6O3zRIKArjqbCe9+VT3KRL?=
- =?us-ascii?Q?Xt0Mm1lNMhsD8tMh6VSiLAY9zpc9m127cbBPlPbHHbO1u4qUUaRk7psZ1VTs?=
- =?us-ascii?Q?kHc66LdFl1pIgj9s520Bpz6yPOlqattgxVVQvTZyqf1x7Cf4BmDG?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6827a917-05be-4e35-4c6a-08df57d173dc
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:55:21.5882
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qCkxSiY9SH9v9waEkcL5LfauzYGKywMBAUWHT/Dz0kwfScbh/2TC9lZIMMpq8IEEWvpaalfN/SqRL1Kgxzb5wc5PAMxeK7Xwmj0VcDD9j19sPcNILaecPvCmU1+RAul1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB456242
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_135526_997591_6C5B7292 
-X-CRM114-Status: GOOD (  34.01  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261211_135803_534292_E093544E 
+X-CRM114-Status: GOOD (  23.39  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,95 +112,175 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 03:48:12PM +0100, Andrea della Porta wrote:
-> Hi again,
->
-> On 15:16 Wed 09 Dec     , Andrea della Porta wrote:
-> > Hi Frank,
-> >
-> > On 16:53 Wed 02 Dec     , Frank Li wrote:
-> > > On Fri, Nov 27, 2026 at 01:21:54PM +0100, Andrea della Porta wrote:
-> > > > From: Phil Elwell <phil@raspberrypi.com>
-> > > >
-> > > > Use bit 27 of the dreq value (the DREQ cell of the DT DMA specifier) to
-> > > > request that the WAIT_RESP bit is not set.
-> > > >
-> > > > Use bits 24 and 25 of the dreq value to request that wide source reads
-> > > > or wide dest writes are required.
-> > > >
-> > > > These bits are only interpreted by the driver, which translates them
-> > > > into the corresponding bits of the TI register (or of the info field of
-> > > > the control blocks): they are never written to the hardware as they
-> > > > are.
-> > > >
-> > > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> > > > Signed-off-by: Phil Elwell <phil@raspberrypi.com>
-> > > > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > ---
-> > > >  drivers/dma/bcm2835-dma.c | 22 ++++++++++++++++++----
-> > > >  1 file changed, 18 insertions(+), 4 deletions(-)
-> > > >
-> > > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> > > > index 5a9854a3c08e..7bd1fbb2c36d 100644
-> > > > --- a/drivers/dma/bcm2835-dma.c
-> > > > +++ b/drivers/dma/bcm2835-dma.c
-> > > > @@ -154,6 +154,18 @@ struct bcm2835_desc {
-> > > >  				      BCM2835_DMA_FLAG_WAIT_FOR_WRITES | \
-> > > >  				      BCM2835_DMA_FLAG_DIS_DEBUG))
-> > > >
-> > > > +/*
-> > > > + * Flags of the DMA specifier to be translated into TI register bits. They
-> > > > + * are never written to the TI register as they are, as they occupy bits
-> > > > + * which are either reserved or have a different meaning there.
-> > > > + */
-> > > > +#define WAIT_RESP(x) (((x) & BCM2835_DMA_FLAG_NO_WAIT_RESP) ? \
-> > > > +		      0 : BCM2835_DMA_WAIT_RESP)
-> > > > +#define WIDE_SOURCE(x) (((x) & BCM2835_DMA_FLAG_WIDE_SOURCE) ? \
-> > > > +			BCM2835_DMA_S_WIDTH : 0)
-> > > > +#define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
-> > > > +		      BCM2835_DMA_D_WIDTH : 0)
-> > > > +
-> > > >  /* debug register bits */
-> > > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> > > >  #define BCM2835_DMA_DEBUG_FIFO_ERR		BIT(1)
-> > > > @@ -617,8 +629,9 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
-> > > >  {
-> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > > >  	struct bcm2835_desc *d;
-> > > > -	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC;
-> > > > -	u32 extra = BCM2835_DMA_INT_EN | BCM2835_DMA_WAIT_RESP;
-> > > > +	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> > > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > > +	u32 extra = BCM2835_DMA_INT_EN;
-> > >
-> > > why remove BCM2835_DMA_WAIT_RESP?  or previous is wrong for extra?
-> >
-> > You're right, there's no point in moving WAIT_RESP in info. Even though
-> > it should only result in a performance issue (waiting for the response
-> > on all frames instead of only on the last one), there's no point in doing
-> > that.
->
-> ... or so I thought. Checking downstream though, I've found that
-> there is one specific commit that fixes exactly this (moving the WAIT_RESP
-> flag from extra to info), for no spcified reason.
-> I guess that not waiting for the response from every frame on a multi
-> frames mem2mem transaction could led to instability (or maybe saturation)
-> on the bus. After all, waiting for the response is already done in slave_sg
-> and cyclica as well.
->
-> This fix is needed though, maybe it's better to split this patch into a
-> separate one dealing with only this bug.
+From: Vitor Soares <vitor.soares@toradex.com>
 
-Yes, don't mix change, otherwise we don't know the reason why need such
-change.
+The GPC domains behind a blk-ctrl are driven with runtime PM on the
+virtual devices from dev_pm_domain_attach_by_name(). Runtime PM is
+disabled in the noirq phase, this is why the ->suspend callback exists:
+it keeps the virtual devices runtime active, so the runtime PM calls in
+imx8m_blk_ctrl_power_on() and imx8m_blk_ctrl_power_off() do not fail in
+the noirq phase, while the genpd core powers the GPC domains off and on
+through the virtual devices. This requires the virtual devices to resume
+before the consumers of the blk-ctrl domains: genpd_resume_noirq() of a
+consumer calls imx8m_blk_ctrl_power_on(), which accesses the blk-ctrl
+registers expecting the bus domain to be on.
 
-Frank
+Nothing orders the virtual devices in dpm_list: they have no parent and
+no device link to the blk-ctrl or its consumers. On i.MX8MM the VPU
+codecs resume before the virtual devices and the CPU hangs in
+genpd_resume_noirq() of 38310000.video-codec. The system never resumes
+from suspend to mem; with a watchdog running, the board is eventually
+reset. The same happens on i.MX8MP with the media blk-ctrl, where the
+CPU hangs in genpd_resume_noirq() of the MIPI CSI-2 receiver, and with
+the VPU blk-ctrl when the hantro-vpu module is loaded after the blk-ctrl
+has probed.
+
+Add a stateless device link from the blk-ctrl to each virtual device,
+bus domain included, so they are suspended after and resumed before the
+blk-ctrl and its consumers.
+
+Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
+Cc: stable@vger.kernel.org
+Reported-by: Advait Dhamorikar <advaitd@mechasystems.com>
+Closes: https://lore.kernel.org/all/CAAPs2HTo=4+AEw1+vcU6c9vt_O2BfF+gv3FFvx9G3KLLzCOsHw@mail.gmail.com/
+Closes: https://lore.kernel.org/all/fccbb040330a706a4f7b34875db1d896a0bf81c8.camel@gmail.com/
+Suggested-by: Lucas Stach <l.stach@pengutronix.de>
+Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
+Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com> # TQMa8MPxL/MBa8MPxL
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+---
+Changes in v3:
+- Rebase on ulfh/linux-pm next, on top of the boot-on series from Dario
+- Patch 2/2 of v2 was applied for fixes; this is the remaining patch
+- Collect Reviewed-by and Tested-by tags
+
+Changes in v2:
+- Link the bus domain virtual device too (Francesco)
+- Add the per-domain links right after attaching, before pm_genpd_init(),
+  so the error paths stay symmetric (Francesco)
+- Rewrite the commit message: v1 described the ordering as a
+  parent/child effect, but the virtual devices have no parent; their
+  dpm_list position relative to the consumers depends on probe order
+- Explain why the ->suspend callback is needed, as asked by Ulf on v1
+- Add the i.MX8MP media blk-ctrl report from Advait
+- Drop Lucas' Reviewed-by, the diff changed
+- Update the ->suspend comment, the order now comes from the device
+  links
+- Rebase on ulfh/linux-pm fixes
+
+v2: https://lore.kernel.org/all/20261126164058.2373605-5-ivitro@gmail.com/
+v1: https://lore.kernel.org/all/20240418155151.355133-1-ivitro@gmail.com/
+---
+ drivers/pmdomain/imx/imx8m-blk-ctrl.c | 31 ++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
+index 680a76b49ac4..0b70797e758a 100644
+--- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
++++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
+@@ -341,11 +341,21 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
+ 					     "failed to attach power domain \"bus\"\n");
+ 	}
+ 
++	/*
++	 * Make the genpd virtual devices suppliers of the blk-ctrl so that
++	 * they are suspended after and resumed before the blk-ctrl and all
++	 * its consumers.
++	 */
++	if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) {
++		ret = dev_err_probe(dev, -EINVAL, "failed to link to \"bus\"\n");
++		goto cleanup_bus;
++	}
++
+ 	bc->power_nb.notifier_call = bc_data->power_notifier_fn;
+ 	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "failed to add power notifier\n");
+-		goto cleanup_bus;
++		goto cleanup_bus_link;
+ 	}
+ 
+ 	if (bc_data->boot_state_readable) {
+@@ -406,6 +416,15 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
+ 			goto cleanup_pds;
+ 		}
+ 
++		if (!device_link_add(dev, domain->power_dev, DL_FLAG_STATELESS)) {
++			ret = -EINVAL;
++			dev_err_probe(dev, ret,
++				      "failed to link to \"%s\"\n",
++				      data->gpc_name);
++			dev_pm_domain_detach(domain->power_dev, true);
++			goto cleanup_pds;
++		}
++
+ 		domain->genpd.name = data->name;
+ 		domain->genpd.power_on = imx8m_blk_ctrl_power_on;
+ 		domain->genpd.power_off = imx8m_blk_ctrl_power_off;
+@@ -417,6 +436,7 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
+ 			dev_err_probe(dev, ret,
+ 				      "failed to init power domain \"%s\"\n",
+ 				      data->gpc_name);
++			device_link_remove(dev, domain->power_dev);
+ 			dev_pm_domain_detach(domain->power_dev, true);
+ 			goto cleanup_pds;
+ 		}
+@@ -473,6 +493,7 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
+ 	for (i--; i >= 0; i--) {
+ 		pm_genpd_remove(&bc->domains[i].genpd);
+ 		imx8m_blk_ctrl_put_boot_on(&bc->domains[i]);
++		device_link_remove(dev, bc->domains[i].power_dev);
+ 		dev_pm_domain_detach(bc->domains[i].power_dev, true);
+ 	}
+ 
+@@ -481,6 +502,8 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
+ 
+ cleanup_notifier:
+ 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
++cleanup_bus_link:
++	device_link_remove(dev, bc->bus_power_dev);
+ cleanup_bus:
+ 	dev_pm_domain_detach(bc->bus_power_dev, true);
+ 
+@@ -499,11 +522,13 @@ static void imx8m_blk_ctrl_remove(struct platform_device *pdev)
+ 
+ 		pm_genpd_remove(&domain->genpd);
+ 		imx8m_blk_ctrl_put_boot_on(domain);
++		device_link_remove(&pdev->dev, domain->power_dev);
+ 		dev_pm_domain_detach(domain->power_dev, true);
+ 	}
+ 
+ 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
+ 
++	device_link_remove(&pdev->dev, bc->bus_power_dev);
+ 	dev_pm_domain_detach(bc->bus_power_dev, true);
+ }
+ 
+@@ -518,8 +543,8 @@ static int imx8m_blk_ctrl_suspend(struct device *dev)
+ 	 * can power down our domains and more importantly power them up again
+ 	 * after resume, without tripping over our usage of runtime PM to
+ 	 * control the upstream GPC domains. Things happen in the right order
+-	 * in the system suspend/resume paths due to the device parent/child
+-	 * hierarchy.
++	 * in the system suspend/resume paths due to the device links to the
++	 * genpd virtual devices added in probe.
+ 	 */
+ 	ret = pm_runtime_resume_and_get(bc->bus_power_dev);
+ 	if (ret < 0)
+
+base-commit: 054c7e3b45d84e3f710471756775a3fe0740cd17
+-- 
+2.53.0
+
 
