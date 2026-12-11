@@ -2,74 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21EB606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 04:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987DB606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 04:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J7jJtwYF;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGYBv1iY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fekaiWuN;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M312Vlg+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=j0CDF8aOAN5TSdVqRrcoNRxwn8lLpBRBF5fLO7takHY=; b=J7jJtwYFuRKhDD
-	8qai2fg5kZU9QTXexM5JULG0xi7denF009C/qqQE1pi3fPpyikQaLiQGHjPxa1XZ9vFEJxcMbyJtD
-	iRwbHHEcs+zx65V6a6decTEDmVPPKlqv8Hg9rtBVch46QlD3u7lIZX9Sh0m3RhYv9pefvzJRZzfSS
-	/jNe0BB6bwhO3pnU0txZq02dkpuQDZg7KjqUubUazW/w4pOJZP98gacysHmQ9hTeNGwhos6cooJuE
-	jUm5I5WTyoR360vKBl7oPdSpIZk0g1GL/iCgTrAXJp3aRQ/yFdzcHkFii+5FTofOy0pNLsHW6EfFI
-	FQTHvgGYDa91v+gxUNqw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=BxNE0ZNxoH+9IEjNDNGTxtu13QS1jDeiD45jtljSYQM=; b=fekaiWuN/zwpeKkNLtkzB2G3iR
+	TqIYJlInMrmfDTJK87btp9ZAur9PjbL6mcO4UpVvBbO0nTH/ly+ShVLC39hOdXGdAY+lXtxBxch0I
+	icHiP2i61zyEXVZn8UIl9te3CsyUvlr+/ZhUFtdmk4g0PVRBdOHfzs/QW+3aqeWE2K+JZgLePqgAB
+	XpqnnLQ861UKC6d67IgMREdBLqoFapxhkp6G2AGvNqlA+eiCpCFWxUQeyAxJvhcF9g6XalTAl5zp6
+	L7Jwn1+K37fUmDfZwZK+n+6+yM2ZJRtYqHVhtnXRh7tnfzeV4MiGqLreudJSHroUUdjCgK4AygUXF
+	kd3LZOuQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbsge-0000000HImM-1FQj;
-	Fri, 11 Dec 2026 04:56:52 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xbsgu-0000000HIre-2Fgb;
+	Fri, 11 Dec 2026 04:57:08 +0000
+Received: from mgamail.intel.com ([198.175.65.9])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbsgb-0000000HIlh-1xMa;
-	Fri, 11 Dec 2026 04:56:51 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796965006;
-	bh=OpUTwU7gazq9tSH6iTNEs1crOgKTtNdKqt/Ay1qJObM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=IGYBv1iYbGzy5VdbrTxbHdp6ix3hEh5Duygk3dZu0YmNd4kN7NPw3wtAZ7gyvUdbZ
-	 Q5mU6oHnvSg50eiRCZT9bFQjOxg/HaFhmPLH9CwPFF3N5+vrmHU7C7tNqL0flbn+PI
-	 JeBK0eol64QGPoIKdkMl/Ak+PYeOr08Xk9rhYA4slalfsOUW0Yrpy9UQBfoCnHM2fO
-	 P5cK83HXnKnNYk1U//46LHYKX3CnNWMLCIN/VieDUADgWPgnIdmUlo02Fw7fF5lEgP
-	 SwNwy4OF+nmdQnOCEGCpyM68yAaNjOFHF6wkN31QAXhV6zU5QWGgRb6oUwpF4MOZ8i
-	 XgQDQDhH7OUTw==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B982B17E0183;
-	Fri, 11 Dec 2026 05:56:45 +0100 (CET)
-Message-ID: <51979770-7870-464f-b732-15319fe321c7@collabora.com>
-Date: Fri, 11 Dec 2026 05:56:45 +0100
+	id 1xbsgr-0000000HIqU-1t0h
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 04:57:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796965026; x=1828501026;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BxNE0ZNxoH+9IEjNDNGTxtu13QS1jDeiD45jtljSYQM=;
+  b=M312Vlg+og/JGAV1JTYI8viIImELueOxzvVqSdnQSkgw8fC8DBpUD1QT
+   7vQCpF4BvV5uaLdCG8oolYzUCyNKe1fMeXEKF8mtUifjIYbrqNO817IYs
+   V2QZDfqTHO/TbgG7fE7CT7XVca2y4/xJ6V0882GJJDGX8xmKLGbym/ytM
+   qjWQYxiUyrjVlviXhKsXvdG4CzJAdmz3FKmPDQUc2V+h6voFg2MbSXwKZ
+   Ue+MT4qL5QTQa1g7XOX6pCiIyd05coYtJ48yzXMpDztt0xqDGFDarfySp
+   1veQIf9D2hYSO7ZJ7q51Vs/SlZDj/2dtzQGVn19MntwSw6XAgsWNA7KQJ
+   g==;
+X-CSE-ConnectionGUID: WUI8/LKoQLOrh0LJS/Iakg==
+X-CSE-MsgGUID: neCIuyA2R8uqm/HkBjdciw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5906573"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5906573"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 20:56:37 -0800
+X-CSE-ConnectionGUID: M4HGvEDGRTK6Ursn551luw==
+X-CSE-MsgGUID: Zc3h1VlcR6+mzEBiN5IO9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15539506"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 10 Dec 2026 20:56:32 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbsgH-000000008Pn-0LQT;
+	Fri, 11 Dec 2026 04:56:29 +0000
+Date: Fri, 11 Dec 2026 12:56:17 +0800
+From: kernel test robot <lkp@intel.com>
+To: Xu Kuohai <xukuohai@huaweicloud.com>, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Cc: oe-kbuild-all@lists.linux.dev, Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Barry Song <baohua@kernel.org>
+Subject: Re: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when
+ invalidating freed image
+Message-ID: <20261211124145.UvIgFAdW-lkp@intel.com>
+References: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp Interrupt
- Crossbar
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, matthias.bgg@gmail.com, kees@kernel.org,
- gustavoars@kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-hardening@vger.kernel.org,
- kernel@collabora.com
-References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
- <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
- <87bj6shjt0.ffs@fw13>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <87bj6shjt0.ffs@fw13>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_205649_716591_2A2CDD89 
-X-CRM114-Status: GOOD (  31.04  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_205705_577425_E3FC909D 
+X-CRM114-Status: GOOD (  11.06  )
+X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,221 +101,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 23:06, Thomas Gleixner wrote:
-> On Thu, Dec 10 2026 at 12:57, AngeloGioacchino Del Regno wrote:
->> +/**
->> + * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
->> + * @hw_src_id: Identifier of the routed Hardware Interrupt
->> + * @in_use:    Tracks whether this slot is used
->> + */
->> +struct irq_mtk_vdisp_slot {
->> +	u8 hw_src_id;
->> +	bool in_use;
->> +};
-> 
-> Please read and follow:
-> 
->         https://docs.kernel.org/process/maintainer-tip.html
-> 
+Hi Xu,
 
-Was that for the tabular alignment of the struct members or...?
+kernel test robot noticed the following build warnings:
 
->> +/**
->> + * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
->> + * @vdisp: Main driver structure
->> + *
->> + * Return: Number of slot with at least one free entry, or -ENOENT if not found
->> + */
->> +static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
->> +{
->> +	int i;
->> +
->> +	for (i = 0; i < vdisp->num_slots; i++) {
-> 
->          for (int i = 0; ....
-> 
+[auto build test WARNING on bpf-next/master]
+[also build test WARNING on arm64/for-next/core bpf/master linus/master v7.4-rc6 next-20261210]
+[cannot apply to linux-review/Xu-Kuohai/bpf-Defer-instruction-sync-to-the-end-of-load-time/20261206-092342 bpf-next/net]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Okay
+url:    https://github.com/intel-lab-lkp/linux/commits/Xu-Kuohai/arm64-cacheflush-Avoid-migration-between-ISB-and-sending-IPIs/20261210-162957
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
+patch link:    https://lore.kernel.org/r/ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai%40huaweicloud.com
+patch subject: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when invalidating freed image
+config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261211/20261211124145.UvIgFAdW-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211124145.UvIgFAdW-lkp@intel.com/reproduce)
 
->> +		if (!vdisp->slots[i].in_use)
->> +			return i;
->> +	}
-> 
->> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
->> +				      unsigned int nr_irqs, void *arg)
->> +{
->> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
->> +	struct device *dev = vdisp->dev;
->> +	struct irq_fwspec *fwspec = arg;
->> +	struct irq_fwspec parent_fwspec;
->> +	unsigned long hw_src_id;
->> +	unsigned int gic_irq;
->> +	unsigned int type;
->> +	int slot_idx, ret;
->> +
->> +	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
->> +	if (ret) {
->> +		dev_err(dev, "IRQ Translate failed\n");
->> +		return ret;
->> +	}
->> +
->> +	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
->> +		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
->> +		return -EINVAL;
->> +	}
->> +
->> +	scoped_guard(raw_spinlock, &vdisp->lock) {
->> +		/* Find a free slot in the crossbar... */
->> +		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
->> +		if (slot_idx < 0) {
->> +			dev_err(dev, "All IRQ slots are full!\n");
->> +			return slot_idx;
->> +		}
-> 
-> That slot search does not require locking. The core code serializes all
-> allocations through domain->root->mutex.
-> 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211124145.UvIgFAdW-lkp@intel.com/
 
-Right. I'll remove the useless locking here.
+All warnings (new ones prefixed by >>):
 
->> +		/* ...set the crossbar registers to route the HW interrupt to GIC... */
->> +		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
->> +
->> +		/* ...and finally keep track of what gets allocated. */
->> +		vdisp->slots[slot_idx].in_use = true;
->> +		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
->> +	}
->> +	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
->> +
->> +	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
->> +
->> +	/* Crossbar successfully set to route the interrupt, wire it up! */
->> +	parent_fwspec.fwnode = domain->parent->fwnode;
->> +	parent_fwspec.param_count = 3;
->> +	parent_fwspec.param[0] = GIC_SPI;
->> +	parent_fwspec.param[1] = gic_irq;
->> +	parent_fwspec.param[2] = type;
->> +
->> +	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
->> +					    &mtk_vdisp_irqchip, vdisp);
-> 
-> Setting hw_src_id as the hw_irq number at this domain level is
-> wrong. The source ID is provided by the caller, but the "hw_irq" at this
-> domain level is the slot index which is used to set up the routing
-> entry. That's what this domain is about, no?
-> 
+>> Warning: arch/arm64/kernel/patching.c:193 expecting prototype for aarch64_insn_set(). Prototype was for aarch64_insn_set_nosync() instead
 
-Yeah... I got confused on this for whatever reason.
-
->> +static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
->> +				      unsigned int virq, unsigned int nr_irqs)
->> +{
->> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
->> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
->> +	unsigned long hw_src_id = data->hwirq;
->> +	int i;
->> +
->> +	scoped_guard(raw_spinlock, &vdisp->lock) {
->> +		for (i = 0; i < vdisp->num_slots; i++) {
->> +			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
->> +				continue;
-> 
-> If you use the slot ID above then you can spare this walk because you
-> have the index ready.
-> 
->> +	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
->> +		bool anything_in_use = false;
->> +		u32 val = 0;
->> +		int j;
->> +
->> +		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
->> +		     j++, slot_idx++) {
-> 
-> So this happily keeps going through num_regs even when the second
-> condition is false.
-> 
->> +			u8 src_id = 0;
->> +
->> +			if (mtk_vdisp->slots[slot_idx].in_use) {
->> +				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
->> +				anything_in_use = true;
->> +			}
->> +
->> +			val |= ((u32)src_id << (j * BITS_PER_SLOT));
->> +		}
->> +
->> +		if (anything_in_use)
->> +			writel(val, mtk_vdisp->base +
->> +			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
-> 
-> That code makes my eyes bleed.
-> 
-
-Yeah you're right about this, anything_in_use can be replaced with just checking
-for val, as if no slot was ever in use that would remain zero; moreover, the val
-here was always OR'ed with either a zero (what the ...) or a real value, which
-is completely senseless and stupid.
-
-Also, this can be a bit simpler, yes.
-
-Worst of all is that -> I <- wrote this shame.
-
->> +static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
->> +				      const struct irq_mtk_vdisp_pdata *hwdata)
->> +{
->> +	struct device *dev = &pdev->dev;
->> +	struct irq_mtk_vdisp *vdisp;
->> +	struct irq_domain *domain;
->> +	unsigned int slot_num = 0;
->> +	int i, ret;
->> +
->> +	/*
->> +	 * Find the parent domain for creating the hierarchy later: this is
->> +	 * done before allocating the vdisp structure to avoid continuously
->> +	 * allocating and freeing, as that's practically the only thing that
->> +	 * is more likely to fail in here.
->> +	 */
->> +	domain = irq_find_host(parent);
->> +	if (!domain)
->> +		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
-> 
-> Above you have a very elaborate 'anything_in_use' and here you use the
-> most neutral name 'domain', which made me blink when looking at this:
-> 
->> +	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
->> +						    &irq_mtk_vdisp_domain_ops, vdisp);
-> 
-> It's correct code, but intuitive is something different.
-> 
->> +	if (!vdisp->domain)
->> +		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
->> +
->> +	register_syscore(&irq_mtk_vdisp_syscore);
->> +
->> +	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
->> +	if (ret)
->> +		return ret;
-> 
-> That ordering of register_syscore is clearly not intuitive either.
-> 
-
-The ordering of register_syscore is kind of weird because devm_add_action_or_reset
-will call irq_mtk_vdisp_remove() on failure (which also unregisters syscore ops)...
-
-> Use devm_irq_domain_instantiate() and you can provide init()/exit()
-> callbacks for the domain in irq_domain_info() and stick the syscore
-> handling into them.
-
-Nice hint, thanks. Will do exactly that, and will come back with a decent v2.
-
-Cheers,
-Angelo
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
