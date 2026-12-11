@@ -2,66 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2259D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4EE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 11:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kx8g4wmm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghUoRPVP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YdwR20Mk;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0yJih0mr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=LqtPg3Dll/PoXMpHnRwQdULpcDOG0H38xC/jLMKJrnA=; b=kx8g4wmmXF1qTp1Vf24x6gWB88
-	QY9Fhp3BL8qMMMSCXpK78x8DUJpNl4q/kP9yWMxhsSHC6otXjj9EbNF/g9HMwobJkxm+lSydRboTJ
-	WWSip9fRmdN0ygqjPlex4+DbPvP8PpbqAm2ukymiCi/X7dO1L+/jP0PLluVZnonJ+Hd4mENHrCoQf
-	TkHxXS5CgJJGJLUcls9xJocYabffpSXNWZoTbgwslPSfc2xBUu+SMTBDQEUrwajcpIx4s3XFYUv0W
-	hl4jkg5liGMcJsU9K77CJUn/oYMRY/98yuMmGH4jfFB+DkzbDimQRBKF7Zj5g6ZvggjRr3at4wwYF
-	gVIfFM2w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=cITLfYRp1EapPRO7ZME5u8L8VeHVHwA7hS4L/I1dRrE=; b=YdwR20MkytrCXu
+	6xGNhPBtUmqiUwhPLlcRVlMYETriSNPEVP0wSaZBrgckoOc6gStFAqHWvi7rttREUxVYN6n2VZ9CF
+	66Uz8A/bdRma9jBEyVW9OyzriyHdNSZ0PYVp7KcCgRNt9bBVjGxTCS0D0Ba/6TDdy+FspctJH9TOs
+	vAsavZQQMS8RkljlAbItJOZLMv0lNNxt0nShqgHisahpGDGAt8m9A7oiMASr1Mp+IPk4Y1ls1daav
+	V+nmtc0Wc0zdee64Xm64ufL3cW8lMJdej04Dgf0wTTAiZtiT1WsWOd9D9t8+sG12dzcYpX1bJXXCb
+	qKLN7zxD91U25DQiEVuw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyK9-00000000VOJ-3vmV;
-	Fri, 11 Dec 2026 10:58:01 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbyMX-00000000VpM-3KXa;
+	Fri, 11 Dec 2026 11:00:29 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyK8-00000000VNt-04Sj;
-	Fri, 11 Dec 2026 10:58:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7A9D2410AD;
-	Fri, 11 Dec 2026 10:57:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C682C1F0092B;
-	Fri, 11 Dec 2026 10:57:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986679;
-	bh=LqtPg3Dll/PoXMpHnRwQdULpcDOG0H38xC/jLMKJrnA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ghUoRPVPgFe3butv/OfQVdOPqWvQrAX9FKXqTBm3LDEBTeE24MTD/rb6hVWd/58ZX
-	 lmtnYBk8xeZNoPDgMMiLEFLOVj2dJwKjNm5C7BeMS3zMbcg0FCOuPYBuLpDT8StLn/
-	 LYgP92DS+Lsmg0t2agmxvyoj6Y9ra9SCJlOhITuTGGIk2VqJGazWQuHHQWBn7xJ+wK
-	 D4d7jL/x1gXa8LNN/cb+KViJho3zLoBGGXkGe/80PEu1DOELAmhD0iN7LlHyTA9l2G
-	 CoW6C5lh4c6n2+zaO400fHg+89FUb6tSa+6+6EzMKznvVHoHjfDO5kdt8ZM2ZeIKpy
-	 SZcgUJfPPQrfg==
-Date: Fri, 11 Dec 2026 11:57:56 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: linux-kernel-dev@aliel.fr
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v4 0/3] Add T7 PWM bus clock support
-Message-ID: <axvWDdU2ODQZtEHk@monoceros>
-References: <20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr>
+	id 1xbyMU-00000000VoJ-3KrO
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 11:00:28 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 3DC2AC2AC79;
+	Fri, 11 Dec 2026 11:00:39 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3383760223;
+	Fri, 11 Dec 2026 11:00:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 972D811ED0028;
+	Fri, 11 Dec 2026 12:00:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796986822; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=cITLfYRp1EapPRO7ZME5u8L8VeHVHwA7hS4L/I1dRrE=;
+	b=0yJih0mrgyKmIzuoSvcmjp5EFmvdBuSAZFWAZaw7peCz11Oqf+Odj0bItpvmo4yvgWUhRG
+	kthDHVuJBF2HHQv/hhBqOF+YJpTUqFJNjuHSrhiYI7yy41lCFDTBC/+e9TSA4yNpoqA4VS
+	dU1b+UITBkdBl/AZCDHEs0gLP5ptX9GWHOCKLGguxrOiJZegmGQ9oqTv3DOoPEFnCo6UfD
+	dat9fk1dQStY0vFkiUvMf/qmEHDi/qse/c8f3TssUQJ4foCc0GPT3FuGe2eEy7o955mZWe
+	kJmicDSuCyMmsy7dwKuVRVFRKiehVisoBSECgSR7Wzkp1KAbZS28zyxaDtUKMQ==
+Message-ID: <63c0c041-305d-4063-87d7-07afb423f842@bootlin.com>
+Date: Fri, 11 Dec 2026 12:00:15 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="n77hwyd5ha4t3b2l"
-Content-Disposition: inline
-In-Reply-To: <20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix flexible PPS outputs 1-3
+ before core 3.20
+To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Furong Xu
+ <0x1207@gmail.com>, Serge Semin <fancer.lancer@gmail.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+References: <20261210111619.874604-1-jjc@jclark.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261210111619.874604-1-jjc@jclark.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_030027_125876_6F1538D1 
+X-CRM114-Status: GOOD (  27.64  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,79 +83,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---n77hwyd5ha4t3b2l
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 0/3] Add T7 PWM bus clock support
-MIME-Version: 1.0
 
-Hello,
+On 12/10/26 12:16, James Clark wrote:
+> On a Terasic DE25-Nano (Agilex 5, XGMAC core 3.10), enabling PPS
+> output 1 with PTP_PEROUT_REQUEST leaves it outputting 1 PPS instead of
+> the requested pulse train. This was observed by looping PPS output 1
+> back to an external timestamp input.
+> 
+> In MAC_PPS_CONTROL on XGMAC cores before 3.20, PPSEN0 switches all PPS
+> outputs between fixed and flexible mode, and PPSEN1-3 are read-only 0.
+> While PPSEN0 is clear, every output carries the fixed mode signal set
+> by PPSCTRL0 (1 PPS after reset). Since commit db456d90a4c1 ("net:
+> stmmac: xgmac: Enable support for multiple Flexible PPS outputs"),
+> dwxgmac2_flex_pps_config() sets only the requested output's PPSEN bit,
+> so outputs 1-3 stay in fixed mode.
+> 
+> On XGMAC cores before 3.20, if PPSEN0 is clear when enabling outputs
+> 1-3, clear output 0's field in MAC_PPS_CONTROL, so PPSCTRL0 is not
+> taken as a command, and set PPSEN0.
+> 
+> Tested on the DE25-Nano: a 0.5 s request on output 1 gives pulses
+> 0.5 s apart instead of 1 PPS.
+> 
+> Fixes: db456d90a4c1 ("net: stmmac: xgmac: Enable support for multiple Flexible PPS outputs")
+> Signed-off-by: James Clark <jjc@jclark.com>
+> ---
+> I used an LLM coding assistant to help prepare this patch.
+> 
+> This can be tested on the DE25-Nano with the FPGA design at
+> https://github.com/jclark/de25-nano-debian, which connects PPS output 1
+> (periodic output channel 1) to pin 6 of JP1. My notes on commit
+> 5b9348168b13 ("net: stmmac: xgmac: fix disabling flexible PPS output")
+> mistakenly said channel 0 was connected to pin 6: disabling output 0
+> left about 15 pulses a second on pin 6 because clearing PPSEN0 puts all
+> outputs in fixed mode.
+> 
+>  drivers/net/ethernet/stmicro/stmmac/common.h  |  1 +
+>  .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 21 ++++++++++++++-----
+>  2 files changed, 17 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+> index a972bee66504..53f70dc76490 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> @@ -40,6 +40,7 @@
+>  #define DWMAC_CORE_5_20		0x52
+>  #define DWXGMAC_CORE_2_10	0x21
+>  #define DWXGMAC_CORE_2_20	0x22
+> +#define DWXGMAC_CORE_3_20	0x32
+>  #define DWXLGMAC_CORE_2_00	0x20
+>  
+>  /* Device ID */
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index c43e8c597a09..aff2db4139ba 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -1181,16 +1181,27 @@ static int dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
+>  
+>  	/* XGMAC Core has 4 PPS outputs at most.
+>  	 *
+> -	 * Prior XGMAC Core 3.20, Fixed mode or Flexible mode are selectable for
+> -	 * PPS0 only via PPSEN0. PPS{1,2,3} are in Flexible mode by default,
+> -	 * and can not be switched to Fixed mode, since PPSEN{1,2,3} are
+> -	 * read-only reserved to 0.
+> -	 * But we always set PPSEN{1,2,3} do not make things worse ;-)
+> +	 * Prior XGMAC Core 3.20, only PPSEN0 is writable: PPSEN{1,2,3} are
+> +	 * read-only reserved to 0. PPSEN0 selects Fixed mode or Flexible mode
+> +	 * for every output: while it is clear, PPS{1,2,3} carry the Fixed mode
+> +	 * signal of PPS0 rather than their own pulse train. So set PPSEN0 for
+> +	 * any output, clearing the rest of the PPS0 field first so that
+> +	 * PPSCTRL0 is not taken as a command: PPS0 is then stopped.
+> +	 * Setting PPSEN{1,2,3} does not make things worse ;-)
+>  	 *
+>  	 * From XGMAC Core 3.20 and later, PPSEN{0,1,2,3} are writable and must
+>  	 * be set, or the PPS outputs stay in Fixed PPS mode by default.
+>  	 */
+>  	val |= XGMAC_PPSENx(index);
+> +	if (index && !(val & XGMAC_PPSENx(0))) {
+> +		u32 version = readl(ioaddr + GMAC4_VERSION);
+> +
+> +		if (FIELD_GET(DWMAC_USERVER, version) == DWXGMAC_ID &&
+> +		    FIELD_GET(DWMAC_SNPSVER, version) < DWXGMAC_CORE_3_20) {
 
-On Thu, Oct 01, 2026 at 06:55:33PM +0200, Ronald Claveau via B4 Relay wrote:
-> The PWM controllers on the Amlogic S4 SoC have a system clock that
-> controls access to the controller, in addition to the two input
-> clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
-> this third clock too.
->=20
-> It is currently not described in the device tree, so it is neither
-> referenced nor enabled by the driver.
->=20
-> This series adds support for it:
->=20
->   - patch 1 extends the binding with a third "bus" clock for
->     amlogic,meson-s4-pwm, and makes clock-names required for it;
->   - patch 2 makes the driver get and enable the optional "bus"
->     clock, leaving existing DTS' unaffected;
->   - patch 3 describes the system clock in the A1-C3-S4-T7
->     device tree for all the PWM controllers.
->=20
-> `dt_binding_check DT_SCHEMA_FILES=3Dpwm-amlogic.yaml` test is ok
->=20
->   CHKDT   ./Documentation/devicetree/bindings
-> warning: python package 'yamllint' not installed, skipping
+Let's not re-read the version info here, it's stored in the priv info.
 
-You could still improve that by installing yamllint :-)
+I'd rather have the stmamc_ops updated to pass the missing params to
+the flex_pps_config :/
 
->   STYLE   ./Documentation/devicetree/bindings
->   DTEX    Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dts
->   DTC [C] Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dtb
+> +			val &= ~XGMAC_PPSx_MASK(0);
+> +			val |= XGMAC_PPSENx(0);
+> +		}
+> +	}
 
-The series doesn't apply any more in the presence of commit 6da6d8beb27e
-("pwm: meson: Use bulk API for per-channel clocks") that is already in
-my pwm/for-next branch at
+Maxime
 
-	https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git
-
-I think the patch is still needed, but it needs adaption as
-devm_clk_bulk_get_all() covers the bus clock, too. Please rebase
-accordingly.
-
-Best regards
-Uwe
-
---n77hwyd5ha4t3b2l
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsb1zEACgkQj4D7WH0S
-/k49tQf/dH5sWoq3Jd4cWhS9GfbVoB3d5PgY7Q/U/jSckLJ4+GYP9HXHl7ghoEmo
-d9b+6Nl6fAYUgGz8mqrC0OMWX+Zv6EsmDSpyajPTuiKgiC5FfhZlxzR/0SZKaq12
-AFRczT/XFjF1afa64t3cES4I3EIeIpz8oKul4l/t0WirSpIZN6hYSB3UG+ygZKY7
-MdpckLpPKLywgmjwixslX3D2FQhQG5yZrw1T4jAh9D5RuzsiqfZeV2+l24Juhbuy
-edN1V/ZZqP9b1aderEvzZnb/uLTS8F292/uQXU9VEtnO9kLibA11H26He9wwQUvy
-EEcWmqHlW6LMAtf8gNuxq+ZGStT84w==
-=ZXEU
------END PGP SIGNATURE-----
-
---n77hwyd5ha4t3b2l--
 
