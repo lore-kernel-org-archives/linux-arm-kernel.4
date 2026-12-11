@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D110606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07B560A2613
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:25:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bbXk6iHu;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=QmkI1F8B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MnUk70Vq;
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=XyfmesQM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TbJOJuwrpLX33GRAIUNCCx4gtZVKVRGeMtuhs+jCd7o=; b=bbXk6iHuayM+nS
-	zcJ6yY9SWR2wm6QS3eakL18E69EZMBIKae8gzJwW90AjzMMJhQVM7JqMJ+5u9fO1/d2wCrFqSNBAf
-	frslbg+lYHzB5JNbC3OhGLRPhif9R2kmwnhmH5f3A4GvS7e2QL63qs+Ig3cBWANl6QzZ4uhb0ZTIP
-	3UDsiqZg+bUk7ddWqEpvJGp/AV+AwKqT978ddscdOt8DknkpGR1qISygJbKGqfVIYahsi8q7TtklK
-	2i22mDJf0mZYvHR0hLlKkmlqAoXTs+566Q3FyW/GJI4DhBoRGlW+gMYbUTWPMf6lmSOQHR6ufbZz3
-	tHiRq2YRCzG5UmyVHdhA==;
+	List-Owner; bh=5Dq8Y+NtojVV/SeIJM/lDi9jE4YTvUNITYESeoxBzB8=; b=MnUk70VqhOa/d6
+	XqzZAH6+esAGM2KkJ3deATf/4TCqc0u+YM8fvhamDp6bj1z4DJPFAUWjNw8jtxzG7kVoefSic+8/I
+	fDktqTDH8U9pdgSkCZC7SIHjQVKLmWESfRLgRGmPLviLVOe4KshKI53OaxtRUE5vCWUQtv0knNr9E
+	j5JzZk7ub1ge/Pk7SYh1ZHx4wJG+OuMJa6UqwJxwApImeCPibGjrmcVcCZyRuXZRnp1jPx80ow0nv
+	uccXSNnkGATNc7qFoOtGpPNZF7AxbVrReL4F8/NEVx6FxsLLVuUqUs8SIWC2XZnCnnXMrECq29jlU
+	p3mpxy/60xXHf+XkVsdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4Ms-00000001ST1-2N8v;
+	id 1xc4Ms-00000001STa-33DD;
 	Fri, 11 Dec 2026 17:25:14 +0000
 Received: from mail11.truemail.it ([2001:4b7e:0:8::81])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4Mn-00000001SOP-0bhJ
+	id 1xc4Mn-00000001SP7-39YD
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 11 Dec 2026 17:25:11 +0000
 Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id F346C234CD;
-	Fri, 11 Dec 2026 18:25:06 +0100 (CET)
+	by mail11.truemail.it (Postfix) with ESMTPA id 94251234CE;
+	Fri, 11 Dec 2026 18:25:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009907;
-	bh=TbJOJuwrpLX33GRAIUNCCx4gtZVKVRGeMtuhs+jCd7o=; h=From:To:Subject;
-	b=QmkI1F8BcBrzN5ghp6zcV+n1dC22Olrg4fvnf4XHSRzXMIPJtnhifNtAdmmvw2c9+
-	 XhKnm1uo0EvLnvdqNaxomFSaqS+fTdzejyYP+YZ11fe0Yt1mA1ur8B3d2Z3aovWeKI
-	 pAhSsJU8yAszQYefaAf7JDccQU1AoJ/VwxyMcyjGRXgnKDU9oVkkdCuUFV/+MLKWBF
-	 mt0dePTYK03BAjf2E0iaYZSaNxSVXKMn29La9r55BV8e2H0LtmPKJWb6K+1oUYNhMH
-	 R/MQ0p5KMoVHTLu0nYD75/9Db5Y442qhz5eWgz7FULtfXY+aaYYIUmP0JNOz22XbGD
-	 TzbAsBZwFmR2Q==
+	s=default; t=1797009908;
+	bh=5Dq8Y+NtojVV/SeIJM/lDi9jE4YTvUNITYESeoxBzB8=; h=From:To:Subject;
+	b=XyfmesQM0+vHKqOWzMadaTmVsUeU4stuQBK00wImnv9rpKN6wq9ZsMllp3x/p1Ng+
+	 RrPFNOaAyhWGIrEKhZzNZ3pDdVPEHKvz0xSMBsutwzeXvC7qHn9kk83uY5W9fUkKjx
+	 F/VTbndrcuOgb/WVmsMfk80NF5ihAENUC/IkkZqygAx0Q7UYi2pyaTegGAl0NuhSkC
+	 lVMRoMewk7Qjc6PqDjy5x7nLYjhBbiWYcmW1EhjZTs2jwqKugvKCwQld23RLkOCAdM
+	 S6oIgEMlGxjSNzwVB/WRLgPT0dpaX5M6FVkUtxTi8VbtudCbMhevZkuGt1SEMTFqzC
+	 QNH5g069KvoSw==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	Rob Herring <robh@kernel.org>,
@@ -54,9 +54,9 @@ Cc: linux-bsp@toradex.com,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 5/6] arm64: dts: imx8mp-verdin: Configure the ETH_1 PHY interrupt pad
-Date: Fri, 11 Dec 2026 18:24:53 +0100
-Message-ID: <20261211172456.218207-6-francesco@dolcini.it>
+Subject: [PATCH v1 6/6] arm64: dts: imx8mm/imx8mp/imx95-verdin-ivy: Drop unused mux.h include
+Date: Fri, 11 Dec 2026 18:24:54 +0100
+Message-ID: <20261211172456.218207-7-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
 References: <20261211172456.218207-1-francesco@dolcini.it>
@@ -64,8 +64,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_092510_605858_19334DFA 
-X-CRM114-Status: GOOD (  10.44  )
+X-CRM114-CacheID: sfid-20261211_092510_548524_321061C7 
+X-CRM114-Status: UNSURE (   8.07  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,30 +88,52 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-The on-module KSZ9131 interrupt is on GPIO1_IO10, but its pin group
-pinctrl_eth_tpm_int is never applied, so the active-low line keeps the
-pad reset configuration, a weak pull-down without Schmitt input,
-instead of the intended pull-up.
+None of the Ivy carrier files uses the MUX_IDLE_* constants from
+dt-bindings/mux/mux.h.
 
-Fixes: a39ed23bdf6e ("arm64: dts: freescale: add initial support for verdin imx8m plus")
 Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 ---
- arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi | 1 -
+ arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi | 1 -
+ arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi  | 1 -
+ 3 files changed, 3 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi
-index ae8aba856240..7988a89b3b65 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi
-@@ -260,7 +260,7 @@ &eqos {
- 	phy-handle = <&ethphy0>;
- 	phy-mode = "rgmii-id";
- 	pinctrl-names = "default";
--	pinctrl-0 = <&pinctrl_eqos>;
-+	pinctrl-0 = <&pinctrl_eqos>, <&pinctrl_eth_tpm_int>;
- 	snps,force_thresh_dma_mode;
- 	snps,mtl-rx-config = <&mtl_rx_setup>;
- 	snps,mtl-tx-config = <&mtl_tx_setup>;
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
+index b64751aa31d5..aa637065ed3f 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
+@@ -8,7 +8,6 @@
+  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
+  */
+ 
+-#include <dt-bindings/mux/mux.h>
+ #include <dt-bindings/leds/common.h>
+ 
+ / {
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
+index bf021e85cfc9..4fb3bdb76c08 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
+@@ -8,7 +8,6 @@
+  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
+  */
+ 
+-#include <dt-bindings/mux/mux.h>
+ #include <dt-bindings/leds/common.h>
+ #include <dt-bindings/net/ti-dp83867.h>
+ 
+diff --git a/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
+index ff31f7c48cfb..8793dae41eda 100644
+--- a/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
+@@ -8,7 +8,6 @@
+  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
+  */
+ 
+-#include <dt-bindings/mux/mux.h>
+ #include <dt-bindings/leds/common.h>
+ #include <dt-bindings/net/ti-dp83867.h>
+ 
 -- 
 2.47.3
 
