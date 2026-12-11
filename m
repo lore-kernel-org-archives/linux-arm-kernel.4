@@ -2,109 +2,169 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257D3606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:36:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7C7606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wdtGK0R6;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PbYXwb9Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T4S4u6L7;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BYNuD8/a;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WG8Au4nn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T4VWfMR/fnAof/WFWriAUCMmIxSPUNO7tN8TFG6tXZw=; b=wdtGK0R6GVI9ym
-	UCHbagaoQT/Oy2AR5Rm5o/NrSui7kPpcMhS0V13vVRUJCY6H7GgJs3TD85hE25fyyxfoouEt9qubz
-	YCJFGPBBQv6cJBF35bK+ZMzoGN62iWnuQt7+uiYDZKsSXb8Q+0I+rvoT+2kEG5g2oQnh+jU/SJ9hD
-	54FVjSbWJDszTqOW8dX6vOeyE9uCVITJ30YgTrbUPlEXqVuZtKQ1wYO2hNQVC5k5rtSWHV2Osg2/t
-	ILVxior79rhS+f0bL9gdKIdmG9otxPCShacmBDr6Ei/Jg/kIx4+fgErdgUKepQROrb44ycK3g9C7N
-	O1mzNC0RmarAtr/Pw2bQ==;
+	List-Owner; bh=zDYTQTDQMs/1Ohwmui9BQ/ON/9+yT9uREONNYUsBHxI=; b=T4S4u6L7eoJTww
+	NIbBNn6k5wSOFZOPTXKKxZmw2GlugrDUI0LyJrmPmF+x6LS5+uAf04IsERjI3X8mjVe/6km4VoFfj
+	FNKA2r5wI1gVt7ChK2wtKFgMCrHtMBIo73wXmSTB23eu0xaVDUvrJf+NKNhbJOnzCYCtoYNjpW9eM
+	qsjK96wYTN8RBud40zmEMGtbD8Ld+liWIdU9zIKZgIDQBAz/Mpza2hXYlBRczM8o4StDXnKL30Ikb
+	J5AdJfefadZOHL3aBffUc6w6bxNzZFB854bRS8/kjb/yzHdYYLbeMYD5iUn09NUr6fOJXZV5EswYo
+	DUAQQFtsXfRTz0iFDFtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1j8-00000000zGv-1zSi;
-	Fri, 11 Dec 2026 14:36:02 +0000
-Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+	id 1xc1js-00000000zk8-1oxJ;
+	Fri, 11 Dec 2026 14:36:48 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1it-00000000z5r-0iDj
+	id 1xc1jn-00000000zgb-0G0P
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 14:35:48 +0000
-Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so511996f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 06:35:46 -0800 (PST)
+	Fri, 11 Dec 2026 14:36:46 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pDO51483945
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 14:36:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	zDYTQTDQMs/1Ohwmui9BQ/ON/9+yT9uREONNYUsBHxI=; b=BYNuD8/aon/EoxKO
+	1KbNfd6yeehYddGmcvcgbifH4B6dXjG8kXjKVrlI0KlDZb9FRetg8NRvuYSw+0z8
+	rEyOl+Wtwvzcv0eW8z92PTqPikAfGhcqQMY8ue0DD1ZtfIcHb+9tB2MwOmC8ZK2O
+	cmaBmS35hJAk1NKDW0Gn2Y3MrveW5I54RMEqsjOsVGSQjaknd/dnaOLiy1x8pXep
+	hiG51PaWy/60HMaa78h8/rybu/Mt1T8KEEf+axbjzEWPfHMSrZ+lOCgtgCt8US+Y
+	BAcIwAkJoZFa92ywYenAl8OyE886KYVi4JD2akTimfOnQ2LeHNLYsfIufHJu0oCB
+	VQAF8g==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukhnu8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 14:36:41 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f053f95aadso8836315ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 06:36:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796999801; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Dtf4n1tZ9c5Hi22RF0cN6jki0zgLkZc+8LO5aelJQCmBMBfDCJMsK5MOz3KZrTK69t
+         uvFQYlnrfG+SqcQM0JwnhICOy7qpQ9YXA36M5o0lPPjti3rqB57c9EifAocvHeNbANLu
+         JDG2+m3Lm5fxN/7h62BNevZv1F1nbA6RB7Wx+oiIimzvBWYzrArQDYUVmPv87ZAtfBXK
+         E3lMVhxI5opPRbTZeXsXVfXtDo1LOp1cFESp4uLQALzrFF0m+BNJI2NH+EeR94vHc6FM
+         31WD9KQvxWWrMeOT1CuKDnVuVoKMtabZrq/bEJ0XF77AZskouMG9J5j1Tw7o7puqr+wn
+         UAiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zDYTQTDQMs/1Ohwmui9BQ/ON/9+yT9uREONNYUsBHxI=;
+        fh=vzq/1A9XUYQIebkG8wxcKfhb2tTXjAn+m67Sc8sCQaU=;
+        b=jhtiiKR50lBMJ8hfoxAxAImgs5QfE2bPaH993NqqXBa3m57gBBUWwT7zqNmyL0HHV8
+         G833kJRD18B6WHWdKppq2HHtnV8YZj2D2Sz+W7658TUFI6x2EccHcSQQdMwIqkSdwbxU
+         eFP3woXGi9R6lZqA5P5UyUuoNJP3CXtm35/abGxLhRITflbYd54/fmm9G+GikxwQPEBf
+         hqIOLPZLe6k3Ha8x9njl8esE7ZZdK6aEaYERrBwN3j5AINkUs8pIBNZg5XRJxWPeEQcO
+         5xrrch5+XPy9r0xRY8tM9uUfLLi27GqVmsatPlmr8dEvNH2R0ZUkGG0/7qNbOS9g64X7
+         IRVw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796999745; x=1797604545; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T4VWfMR/fnAof/WFWriAUCMmIxSPUNO7tN8TFG6tXZw=;
-        b=PbYXwb9ZGc4jWpSLVAhjj/vfXAuKPHEut/6bDz4w8DdxQ7E8iYnrVv7WHlRDtZU7O+
-         GIBX64ldTMSngBMxQRiw9ldvmPeUFPTucUbE2iILQOtKi5oLjFqmI0ITWaVJnG3fjLKV
-         M3va6c5Y9lPuhGz6E0YZWzQ5/GOmne2r2Djf0=
+        d=oss.qualcomm.com; s=google; t=1796999801; x=1797604601; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zDYTQTDQMs/1Ohwmui9BQ/ON/9+yT9uREONNYUsBHxI=;
+        b=WG8Au4nnfxKTwCFf5jI9MAja1bNnbo5q+WqJ6Dae52HsWdP6A0RsJWyKs36JyqwyTg
+         V+4Jkb1kqixX1ffrpmyXhmKHlXY5BB6bEIas6YKzXjaiDS2ktkTY73fh4km8Pa99ss5/
+         OmZIm5Ggh8pvkZ622l9/ZGOhEFxKvsSdbBvSWlSqxg/G0w2w8O9NT921p/WZ0R6dCFb9
+         zLRmEOf94SOFwuGa8tJqvbo2U/EjxFnFmi3WZD+k+vJV9/reYp7HOfR5iTjf802w4lRN
+         r5wKMBAkU46K1bi6yd+nLQYclrcTorSHgAhkdhU4oXoSfb0pi1Koz3tdkl/2NlVVVzEH
+         uSVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999745; x=1797604545;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T4VWfMR/fnAof/WFWriAUCMmIxSPUNO7tN8TFG6tXZw=;
-        b=feLZooLvl+Btkz643R2YpuOaL8/QVctd/mYUJpvlP7aDWiHdEFG2gWzEipC71TBmI7
-         iaWxH6DRzrfN+7nulL1rdRHd5QgWOAgRhxbMLw0XPAt/ZueM69IghckS3Oeel7PECCG2
-         dzv8QwpB6mfz/EYvQIErOACC3I2Y7fOgCgYnk8l5dwjmsPiZQatjrYXadIYcrcS2E1Ad
-         Vdkn+ui6m5B7Ec59RVvc2lEtmzZStOCOXW69nqlrJJwVGCTmnfSqBbqVRD3efJjeL9kS
-         H8NKJZsJqfC+WoaDAP2jiWKfR96YQCmH6Rustugi+X+rhyqPZJ99IXrCHxfO2tpduHM8
-         8vzA==
-X-Forwarded-Encrypted: i=1; AL+hErEYXnQM4wa/B/BnP+/R1Owb8fFJ97ZVyrqEAobFYraLf4yp5vZOI1Hwkn+nig6395wRr1qRy3Wsp7fF6S5N4jS9@lists.infradead.org
-X-Gm-Message-State: AB4q+uFu/MQ8ofAFEq4BAZjnxdPSoWLX2h3OXiAni7J8MerfELZZdQmS
-	RDy8JtpixNFnWmDmtosrm5Lqg9I2ezsVrq7UXvrHMfUh8Z71s1tk36GjyTJ7YALH3SQ=
-X-Gm-Gg: AZFdTZec9RNhWb9kZogyAmeJ/t1B3V5wwFlfAxac6d5e7/leX5MnbNbuytWyJxuQNC7
-	azqmIIAXoO6QfHcEhan5zhxQUZXSqVHolRnvc3xiHxBPmHe4hgOlbqh3UcnJ4PLAJPRLt4zUwxH
-	cz7yMYqjJv6SmiUaGZrwSTrPjEg+6KLP3eqx7e9lisSFv4YvBPLWFnCcDH6bY5JzWglqalgu2pz
-	0CsuDdGvUt7NAc79z4DisfWwDaxmIcma0FNkmUuW+7lVL7du94yGzXMZygWDRQaQsE0siKJiIdx
-	S3RplF0kln5FjI46gS8gCdxwBizyWUd3vSBWTKEVVkO3r9E8O60I0aMZ75s517obgrxLXSw00Us
-	FQIgjr/orpEQj9rZ6NxgKuG8Wh5SyE3uOB3iOcN37ciPyCfcX6BmZ/pj59Ww6XJ/gS7Q+ZEd3JD
-	HL20TQDeu+UPAynFQ4bKJjT67OsmGjARE148Q7Oa66EKFyme9bH7XzvR1AsgxRLVD7P1E4Ssaa+
-	UqBgJKeZzY+5Ke5+/Eu/GymAPqdvUOYA3TXPy4AY97h9bbhDqJOPHwu7LJ3PZ48DPw9XXDHdxWN
-	6L42QM4KkA+F1ufiYY4R1TA5nJvo7wDSMOvB/kUuz9UbFdlD3YR9vJdf+d+OhGuC02d6SW019uM
-	uHsusjt8SpxVF1we0CnpqGYqGBQDkTu9CjG2Hh3NOrYowc4qCEMTXNvZ+YgYKp+421PavUONzVg
-	m7NS7EeUPqkgCrdi5z8gOvJQV7ujWTl/rLkP2yBPgO7ALyVtO4QA==
-X-Received: by 2002:a05:6000:1aca:b0:4a8:1b63:2165 with SMTP id ffacd0b85a97d-4e33b775980mr5305566f8f.8.1796999745223;
-        Fri, 11 Dec 2026 06:35:45 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-82-88-50-146.business.telecomitalia.it. [82.88.50.146])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm6229904f8f.28.2026.12.11.06.35.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:35:44 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Maxime Ripard <mripard@kernel.org>
-Cc: linux-amarula@amarulasolutions.com,
-	michael@amarulasolutions.com,
-	=?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
-	simon.holesch@bshg.com,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	David Airlie <airlied@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Marek Vasut <marex@denx.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Simona Vetter <simona@ffwll.ch>,
-	Stefan Agner <stefan@agner.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v3 4/6] drm/mxsfb: Implement hw state readout
-Date: Fri, 11 Dec 2026 15:35:09 +0100
-Message-ID: <20261211143522.1625424-5-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
-References: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
+        d=1e100.net; s=20260707; t=1796999801; x=1797604601;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zDYTQTDQMs/1Ohwmui9BQ/ON/9+yT9uREONNYUsBHxI=;
+        b=ggr2/pfiwCH9a+nhe/c5lO9pVmcZYkoS/yyM13luuIMXdT/9LWETCbJ8yYVlf/Blz6
+         NQCm2/vbQ6khnT8E8+3PiLUzs7RH1dj2ho8dzXO8HwEpfNLYYaU7/KLSRcuv4076/A+p
+         mUlywTX2EiClmL5Uu503kZRu2J8ypXB7Z9IiwgJaxUWvOzQfeUN1JH7icS3uhslQ9Cp7
+         GXiHXGomvJfIpOlG9jVUVR1KLIKKJMQzZI1JUXRHDUVFoN2dKDUBSpQTeUmL9n0XiHDd
+         tGADOTc8Nkjg5jDpJRNWvWaGc9sYKM9Ghn0CQ3llF4rvfOf/Sm7x3QsC9CfgpHYqtBIe
+         uzFQ==
+X-Forwarded-Encrypted: i=1; AL+hErGxshxQhLUEi08/6BRGF6DDsX65z6Mzbf/HeRI1ZSQmANbA2VAmaGzu3c3aWUBiYTdAQzr/9dyNQy8i43hvnsiX@lists.infradead.org
+X-Gm-Message-State: AB4q+uF/MNyFbnB3HHFWb/QE+1tikUEWYrnslKr6wSTtrgtF/dtswYTb
+	0anns3y7+ExOkKNfrG/zT+Nmscq0qWUbQOYsq4awUIpC94Cn96ombsGAcdH+zHfyXPk/UbGXgLF
+	k8ZuVvlbvBFMIzhc3ufsBQ+TI9cspdueNkzExuPRmjMkMKaIKspzatpsQkQdqL5faRiwi53Rp0v
+	NSoBOe7tQt6ZpA/oXF/Ilqdgh8NOv7knODtpFD/l89HaIPksax3zGL
+X-Gm-Gg: AZFdTZfSQXLamy9Pg69D6XKuwGHhZ2eBhHFfUd6gFY9l/9reO0DsfpImhStdyj+IbXh
+	1dMkCO4kUIk/h6Xml9bzAo0I3g88O09TEUbd1Yg3Io9VxZzfD5v+TpXItQy383vVFkt0qEb5huS
+	4sp4jwXxnoDhECVi9hYtZ1Z00GcDETm1Nps4p+07KTRmOyfI668ZNnDah8HxmMt3xIt106
+X-Received: by 2002:a17:902:e5c9:b0:2dd:ad73:5b6c with SMTP id d9443c01a7336-2f47bc32f35mr29221035ad.28.1796999800503;
+        Fri, 11 Dec 2026 06:36:40 -0800 (PST)
+X-Received: by 2002:a17:902:e5c9:b0:2dd:ad73:5b6c with SMTP id
+ d9443c01a7336-2f47bc32f35mr29220625ad.28.1796999799879; Fri, 11 Dec 2026
+ 06:36:39 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr> <20261201-meson-drm-create-hdmitx-phy-v6-7-5ccdf57a6cf5@aliel.fr>
+In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-7-5ccdf57a6cf5@aliel.fr>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 15:36:28 +0100
+X-Gm-Features: Aa3M54r3fSdbZdQXFJMx8ooA1oXuNvTQ5sS4KOPOxfnnW2TdUTdcAThe0_NQ8lM
+Message-ID: <CAPx+jO_xhY+xmQ+6Mcj2OhKN3P9J-wWv=qJVB6gXk6GJ_n-KnQ@mail.gmail.com>
+Subject: Re: [PATCH v6 07/13] pmdomain: amlogic: meson-ee-pwrc: power up
+ memories for boot-enabled domains
+To: Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel-dev@aliel.fr
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Kevin Hilman <khilman@baylibre.com>,
+        Jerome Brunet <jbrunet@baylibre.com>,
+        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+        Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
+        linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
+        linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: CyVNmCrgKxU4X3SbnLjQ7nbFv0TxVf40
+X-Proofpoint-ORIG-GUID: CyVNmCrgKxU4X3SbnLjQ7nbFv0TxVf40
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1OCBTYWx0ZWRfX2KOcIIejBeZW
+ +0sjM7VZ095pI6GuKp74kSd47CQEEc/QpwYEUA94Skj5njuElBbUvw0GAZ5GC7wDjCFY3ZFinlI
+ Imdvya5FwtVcby02G+yatPElYO4xHKpmSKTARBivjOFa31F0G0WteS1mxwvevj2fH/1ULHwmGjf
+ zEHmv/6eCu3LklVngaazR2cjQxLh6KVrBCesJ7IiBxGTpAU5Qs8G2jtiqKq+Rds1C2QRLp7r39c
+ Aavs/cA2d6soG5v9JAlvfjbAwbsQpi6GE0VvG348RoMFuDHb/KP9Kj23MLFo31CTguwOQnEy2Da
+ jbmi5v1IZpSun2Lk1osGblfs/vUPXyjeiXS7osFSUJB3bjPtET9dt0hBEctFBKdziu5HktpuyHL
+ sGYPe6JzTyN8dGXM/HVXdFbDsibAJAZfGts2TK8OhX1nLEtqxxVx5R18Q9d4iN4wVQ6kKj0G5wZ
+ OnhIEgG66Rb7T/0qgzQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1OCBTYWx0ZWRfX5amX/c61f59+
+ B+j36zahsm8vaO5G+nq4ih9hZ3uipF+72Wz+yYaFsK5UCT2MrKDYW82elgLIGYY+XDLdB4Qv/An
+ ekN3D8nVn6F0XRDrHQJJjeuRsxND/uQ=
+X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1c0a79 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=zH7TnIvAWWhA1n-d4cAA:9
+ a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110058
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_063547_363949_371C49AA 
-X-CRM114-Status: GOOD (  23.57  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_063643_389240_0FF4D9C0 
+X-CRM114-Status: GOOD (  29.48  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,529 +175,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read out the state of the CRTC and of the planes from the hardware,
-so that the first modeset can be skipped when the bootloader has
-already set up the display.
+On Tue, Dec 1, 2026 at 9:14=E2=80=AFPM Ronald Claveau via B4 Relay
+<devnull+linux-kernel-dev.aliel.fr@kernel.org> wrote:
+>
+> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>
+> When a power domain is found already powered on at probe time (typically
+> the VPU domain left enabled by the bootloader), the driver registers the
+> genpd in the ON state with GENPD_FLAG_ALWAYS_ON and never calls
+> meson_ee_pwrc_on(). As a result, the memory power-down bits of the domain
+> are not touched.
+>
+> pwrc_ee_is_powered_off() only checks the top-level sleep bit, so a
+> bootloader that enabled the VPU without waking every memory block
+> leaves those memories powered down, and nothing in the genpd framework
+> will wake them since pm_runtime_resume_and_get() is a no-op for an
+> always-on domain.
+>
+> This is a preparatory change: a following patch drops the explicit
+> HHI_MEM_PD_REG0 write from the meson_dw_hdmi driver, which relies on the
+> power domain to power the HDMITX memory.
+>
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+This looks like a standalone improvement for the pmdomain driver that
+I could pick up for v7.5? Please let me know if you want me to queue
+this.
 
----
+Kind regards
+Uffe
 
-Changes in v3:
-- Reword the comment on the rate of the clock
-- Drop the rounding of the mode clock
 
-Changes in v2:
-- Set the atomic_sro_install_state hook of the mode config helpers
-- Use drm_atomic_helper_sro_find_refresh_from_clk() for the mode
-  clock
-- Use drm_atomic_helper_sro_create_gem_dma_object() for the
-  framebuffer read out
-- Use drm_atomic_helper_plane_compare_state()
-
- drivers/gpu/drm/mxsfb/mxsfb_drv.c  |   4 +
- drivers/gpu/drm/mxsfb/mxsfb_kms.c  | 336 ++++++++++++++++++++++++++++-
- drivers/gpu/drm/mxsfb/mxsfb_regs.h |   3 +
- 3 files changed, 339 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/mxsfb/mxsfb_drv.c b/drivers/gpu/drm/mxsfb/mxsfb_drv.c
-index f0d4739f860f..0225b8823c11 100644
---- a/drivers/gpu/drm/mxsfb/mxsfb_drv.c
-+++ b/drivers/gpu/drm/mxsfb/mxsfb_drv.c
-@@ -22,6 +22,7 @@
- 
- #include <drm/clients/drm_client_setup.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_state_readout_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_connector.h>
-@@ -112,10 +113,13 @@ static const struct drm_mode_config_funcs mxsfb_mode_config_funcs = {
- 	.atomic_check		= drm_atomic_helper_check,
- 	.atomic_commit		= drm_atomic_helper_commit,
- 	.hw_reset		= drm_mode_config_helper_hw_reset,
-+	.atomic_sro_readout_state = drm_atomic_helper_sro_readout_state,
- };
- 
- static const struct drm_mode_config_helper_funcs mxsfb_mode_config_helpers = {
- 	.atomic_commit_tail = drm_atomic_helper_commit_tail_rpm,
-+	.atomic_sro_build_state = drm_atomic_helper_sro_build_state,
-+	.atomic_sro_install_state = drm_atomic_helper_sro_install_state,
- };
- 
- static int mxsfb_attach_bridge(struct mxsfb_drm_private *mxsfb)
-diff --git a/drivers/gpu/drm/mxsfb/mxsfb_kms.c b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-index 96cd80c6e76c..00be5ffc21b6 100644
---- a/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-+++ b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-@@ -13,10 +13,14 @@
- #include <linux/iopoll.h>
- #include <linux/media-bus-format.h>
- #include <linux/pm_runtime.h>
-+#include <linux/slab.h>
- #include <linux/spinlock.h>
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_state_readout.h>
-+#include <drm/drm_atomic_state_readout_helper.h>
-+#include <drm/drm_atomic_uapi.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_crtc.h>
- #include <drm/drm_encoder.h>
-@@ -25,6 +29,7 @@
- #include <drm/drm_framebuffer.h>
- #include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_plane.h>
- #include <drm/drm_print.h>
- #include <drm/drm_vblank.h>
-@@ -47,6 +52,13 @@ static void mxsfb_hw_put(struct mxsfb_drm_private *mxsfb)
- 	pm_runtime_put_sync(mxsfb->drm->dev);
- }
- 
-+/* The overlay plane starts 64 bytes within the framebuffer */
-+#define MXSFB_AS_BUF_OFFSET	64
-+
-+static const struct drm_framebuffer_funcs mxsfb_readout_fb_funcs = {
-+	.destroy = drm_gem_fb_destroy,
-+};
-+
- /* -----------------------------------------------------------------------------
-  * CRTC
-  */
-@@ -463,6 +475,122 @@ static void mxsfb_crtc_hw_reset(struct drm_crtc *crtc)
- 	mxsfb_hw_put(mxsfb);
- }
- 
-+static bool mxsfb_is_running(struct mxsfb_drm_private *mxsfb)
-+{
-+	u32 mask = CTRL_RUN | CTRL_DOTCLK_MODE;
-+
-+	/* A controller being stopped keeps running until the end of frame */
-+	return (readl(mxsfb->base + LCDC_CTRL) & mask) == mask;
-+}
-+
-+static int mxsfb_readout_mode(struct mxsfb_drm_private *mxsfb,
-+			      struct drm_display_mode *mode)
-+{
-+	const struct mxsfb_devdata *devdata = mxsfb->devdata;
-+	u32 ctrl, vdctrl0, vdctrl2, vdctrl3, reg;
-+	unsigned long pixel_clock;
-+	u16 hsync_len, vsync_len;
-+
-+	ctrl = readl(mxsfb->base + LCDC_CTRL);
-+	if (!(ctrl & CTRL_DOTCLK_MODE) || !(ctrl & CTRL_MASTER))
-+		return -EINVAL;
-+
-+	vdctrl0 = readl(mxsfb->base + LCDC_VDCTRL0);
-+	if (!(vdctrl0 & VDCTRL0_ENABLE_PRESENT) ||
-+	    !(vdctrl0 & VDCTRL0_VSYNC_PERIOD_UNIT) ||
-+	    !(vdctrl0 & VDCTRL0_VSYNC_PULSE_WIDTH_UNIT))
-+		return -EINVAL;
-+
-+	reg = readl(mxsfb->base + devdata->transfer_count);
-+	mode->hdisplay = TRANSFER_COUNT_GET_HCOUNT(reg);
-+	mode->vdisplay = TRANSFER_COUNT_GET_VCOUNT(reg);
-+
-+	mode->vtotal = readl(mxsfb->base + LCDC_VDCTRL1);
-+
-+	vdctrl2 = readl(mxsfb->base + LCDC_VDCTRL2);
-+	mode->htotal = VDCTRL2_GET_HSYNC_PERIOD(vdctrl2);
-+	hsync_len = (vdctrl2 >> devdata->hs_wdth_shift) & devdata->hs_wdth_mask;
-+	vsync_len = VDCTRL0_GET_VSYNC_PULSE_WIDTH(vdctrl0);
-+
-+	vdctrl3 = readl(mxsfb->base + LCDC_VDCTRL3);
-+	mode->hsync_start = mode->htotal - GET_HOR_WAIT_CNT(vdctrl3);
-+	mode->hsync_end = mode->hsync_start + hsync_len;
-+	mode->vsync_start = mode->vtotal - GET_VERT_WAIT_CNT(vdctrl3);
-+	mode->vsync_end = mode->vsync_start + vsync_len;
-+
-+	if (!mode->hdisplay || !mode->vdisplay ||
-+	    mode->hsync_start < mode->hdisplay ||
-+	    mode->vsync_start < mode->vdisplay)
-+		return -EINVAL;
-+
-+	/* The rate of the clock may differ from the pixel clock of the mode */
-+	if (!drm_atomic_helper_sro_find_refresh_from_clk(mxsfb->drm, mxsfb->clk,
-+							 mode->htotal,
-+							 mode->vtotal,
-+							 &pixel_clock))
-+		return -EINVAL;
-+
-+	mode->clock = pixel_clock / 1000;
-+
-+	/* An active low sync signal can't be told from an unspecified one */
-+	if (vdctrl0 & VDCTRL0_HSYNC_ACT_HIGH)
-+		mode->flags |= DRM_MODE_FLAG_PHSYNC;
-+	if (vdctrl0 & VDCTRL0_VSYNC_ACT_HIGH)
-+		mode->flags |= DRM_MODE_FLAG_PVSYNC;
-+
-+	mode->type |= DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(mode);
-+	drm_mode_set_crtcinfo(mode, 0);
-+
-+	return 0;
-+}
-+
-+static int mxsfb_crtc_readout_state(struct drm_crtc *crtc,
-+				    struct drm_atomic_sro_state *state,
-+				    struct drm_crtc_state *crtc_state)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
-+	struct drm_display_mode mode = {};
-+	int ret = 0;
-+
-+	mxsfb_hw_get(mxsfb);
-+
-+	if (!mxsfb_is_running(mxsfb))
-+		goto out;
-+
-+	ret = mxsfb_readout_mode(mxsfb, &mode);
-+	if (ret)
-+		goto out;
-+
-+	ret = drm_atomic_set_mode_for_crtc(crtc_state, &mode);
-+	if (ret)
-+		goto out;
-+
-+	drm_mode_copy(&crtc_state->adjusted_mode, &mode);
-+	crtc_state->active = true;
-+
-+out:
-+	mxsfb_hw_put(mxsfb);
-+	return ret;
-+}
-+
-+static void mxsfb_crtc_install_state(struct drm_crtc *crtc,
-+				     struct drm_crtc_state *crtc_state)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
-+
-+	if (!crtc_state->active)
-+		return;
-+
-+	/* Take the references mxsfb_crtc_atomic_enable() would have taken */
-+	mxsfb_hw_get(mxsfb);
-+	if (mxsfb->clk_disp_axi)
-+		clk_prepare_enable(mxsfb->clk_disp_axi);
-+	clk_prepare_enable(mxsfb->clk);
-+
-+	drm_crtc_vblank_on(crtc);
-+}
-+
- static int mxsfb_crtc_enable_vblank(struct drm_crtc *crtc)
- {
- 	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
-@@ -535,6 +663,9 @@ static const struct drm_crtc_funcs mxsfb_crtc_funcs = {
- 	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
- 	.enable_vblank = mxsfb_crtc_enable_vblank,
- 	.disable_vblank = mxsfb_crtc_disable_vblank,
-+	.atomic_sro_readout_state = mxsfb_crtc_readout_state,
-+	.atomic_sro_install_state = mxsfb_crtc_install_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_crtc_compare_state,
- };
- 
- static const struct drm_crtc_funcs mxsfb_crtc_with_crc_funcs = {
-@@ -546,6 +677,9 @@ static const struct drm_crtc_funcs mxsfb_crtc_with_crc_funcs = {
- 	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
- 	.enable_vblank = mxsfb_crtc_enable_vblank,
- 	.disable_vblank = mxsfb_crtc_disable_vblank,
-+	.atomic_sro_readout_state = mxsfb_crtc_readout_state,
-+	.atomic_sro_install_state = mxsfb_crtc_install_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_crtc_compare_state,
- 	.set_crc_source = mxsfb_crtc_set_crc_source,
- 	.verify_crc_source = mxsfb_crtc_verify_crc_source,
- };
-@@ -554,8 +688,17 @@ static const struct drm_crtc_funcs mxsfb_crtc_with_crc_funcs = {
-  * Encoder
-  */
- 
-+static struct drm_crtc *
-+mxsfb_encoder_get_current_crtc(struct drm_encoder *encoder)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(encoder->dev);
-+
-+	return &mxsfb->crtc;
-+}
-+
- static const struct drm_encoder_funcs mxsfb_encoder_funcs = {
- 	.destroy = drm_encoder_cleanup,
-+	.atomic_sro_get_current_crtc = mxsfb_encoder_get_current_crtc,
- };
- 
- /* -----------------------------------------------------------------------------
-@@ -615,7 +758,7 @@ static void mxsfb_plane_overlay_atomic_update(struct drm_plane *plane,
- 	 * is understood, live with the 16 initial invalid pixels on the first
- 	 * line and start 64 bytes within the framebuffer.
- 	 */
--	dma_addr += 64;
-+	dma_addr += MXSFB_AS_BUF_OFFSET;
- 
- 	writel(dma_addr, mxsfb->base + LCDC_AS_NEXT_BUF);
- 
-@@ -663,6 +806,177 @@ static void mxsfb_plane_overlay_atomic_disable(struct drm_plane *plane,
- 	writel(0, mxsfb->base + LCDC_AS_CTRL);
- }
- 
-+static int mxsfb_plane_readout_state(struct drm_plane *plane,
-+				     struct drm_atomic_sro_state *state,
-+				     struct drm_plane_state *plane_state,
-+				     u32 format, dma_addr_t dma_addr)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(plane->dev);
-+	struct drm_crtc *crtc = &mxsfb->crtc;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_gem_dma_object *dma_obj;
-+	struct drm_framebuffer *fb;
-+	size_t size;
-+	u32 reg;
-+	int ret;
-+
-+	crtc_state = drm_atomic_sro_get_crtc_state(state, crtc);
-+	if (!crtc_state)
-+		return -ENODEV;
-+
-+	fb = kzalloc_obj(*fb);
-+	if (!fb)
-+		return -ENOMEM;
-+
-+	/* The planes can be neither scaled nor positioned */
-+	reg = readl(mxsfb->base + mxsfb->devdata->transfer_count);
-+
-+	fb->dev = plane->dev;
-+	fb->format = drm_format_info(format);
-+	fb->width = TRANSFER_COUNT_GET_HCOUNT(reg);
-+	fb->height = TRANSFER_COUNT_GET_VCOUNT(reg);
-+	fb->pitches[0] = fb->width * fb->format->cpp[0];
-+
-+	size = (size_t)fb->pitches[0] * fb->height;
-+	dma_obj = drm_atomic_helper_sro_create_gem_dma_object(plane->dev,
-+							      dma_addr, size);
-+	if (IS_ERR(dma_obj)) {
-+		kfree(fb);
-+		return PTR_ERR(dma_obj);
-+	}
-+
-+	fb->obj[0] = &dma_obj->base;
-+
-+	ret = drm_framebuffer_init(plane->dev, fb, &mxsfb_readout_fb_funcs);
-+	if (ret) {
-+		drm_gem_object_put(fb->obj[0]);
-+		kfree(fb);
-+		return ret;
-+	}
-+
-+	plane_state->fb = fb;
-+	plane_state->crtc = crtc;
-+	plane_state->visible = true;
-+	plane_state->crtc_w = fb->width;
-+	plane_state->crtc_h = fb->height;
-+	plane_state->src_w = fb->width << 16;
-+	plane_state->src_h = fb->height << 16;
-+	plane_state->src.x2 = plane_state->src_w;
-+	plane_state->src.y2 = plane_state->src_h;
-+	plane_state->dst.x2 = plane_state->crtc_w;
-+	plane_state->dst.y2 = plane_state->crtc_h;
-+
-+	crtc_state->plane_mask |= drm_plane_mask(plane);
-+
-+	return 0;
-+}
-+
-+static int
-+mxsfb_plane_primary_readout_state(struct drm_plane *plane,
-+				  struct drm_atomic_sro_state *state,
-+				  struct drm_plane_state *plane_state)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(plane->dev);
-+	u32 ctrl, ctrl1, format;
-+	dma_addr_t dma_addr;
-+	int ret = 0;
-+
-+	mxsfb_hw_get(mxsfb);
-+
-+	if (!mxsfb_is_running(mxsfb))
-+		goto out;
-+
-+	ctrl = readl(mxsfb->base + LCDC_CTRL);
-+	ctrl1 = readl(mxsfb->base + LCDC_CTRL1);
-+
-+	switch (ctrl & CTRL_WORD_LENGTH_MASK) {
-+	case CTRL_WORD_LENGTH_16:
-+		format = DRM_FORMAT_RGB565;
-+		break;
-+	case CTRL_WORD_LENGTH_24:
-+		/* Packed pixels are not supported */
-+		if (CTRL1_GET_BYTE_PACKAGING(ctrl1) == 0x7) {
-+			format = DRM_FORMAT_XRGB8888;
-+			break;
-+		}
-+		fallthrough;
-+	default:
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	dma_addr = readl(mxsfb->base + mxsfb->devdata->next_buf);
-+	ret = mxsfb_plane_readout_state(plane, state, plane_state, format,
-+					dma_addr);
-+
-+out:
-+	mxsfb_hw_put(mxsfb);
-+	return ret;
-+}
-+
-+static int
-+mxsfb_plane_overlay_readout_state(struct drm_plane *plane,
-+				  struct drm_atomic_sro_state *state,
-+				  struct drm_plane_state *plane_state)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(plane->dev);
-+	dma_addr_t dma_addr;
-+	u32 ctrl, format;
-+	bool alpha;
-+	int ret = 0;
-+
-+	mxsfb_hw_get(mxsfb);
-+
-+	if (!mxsfb_is_running(mxsfb))
-+		goto out;
-+
-+	ctrl = readl(mxsfb->base + LCDC_AS_CTRL);
-+	if (!(ctrl & AS_CTRL_AS_ENABLE))
-+		goto out;
-+
-+	alpha = (ctrl & AS_CTRL_ALPHA_CTRL_MASK) == AS_CTRL_ALPHA_CTRL_EMBEDDED;
-+
-+	switch (ctrl & AS_CTRL_FORMAT_MASK) {
-+	case AS_CTRL_FORMAT_RGB444:
-+		format = DRM_FORMAT_XRGB4444;
-+		break;
-+	case AS_CTRL_FORMAT_ARGB4444:
-+		format = DRM_FORMAT_ARGB4444;
-+		break;
-+	case AS_CTRL_FORMAT_RGB555:
-+		format = DRM_FORMAT_XRGB1555;
-+		break;
-+	case AS_CTRL_FORMAT_ARGB1555:
-+		format = DRM_FORMAT_ARGB1555;
-+		break;
-+	case AS_CTRL_FORMAT_RGB565:
-+		format = DRM_FORMAT_RGB565;
-+		break;
-+	case AS_CTRL_FORMAT_RGB888:
-+		format = DRM_FORMAT_XRGB8888;
-+		break;
-+	case AS_CTRL_FORMAT_ARGB8888:
-+		format = DRM_FORMAT_ARGB8888;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	if (alpha != drm_format_info(format)->has_alpha) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	dma_addr = readl(mxsfb->base + LCDC_AS_NEXT_BUF) - MXSFB_AS_BUF_OFFSET;
-+	ret = mxsfb_plane_readout_state(plane, state, plane_state, format,
-+					dma_addr);
-+
-+out:
-+	mxsfb_hw_put(mxsfb);
-+	return ret;
-+}
-+
- static bool mxsfb_format_mod_supported(struct drm_plane *plane,
- 				       uint32_t format,
- 				       uint64_t modifier)
-@@ -681,7 +995,19 @@ static const struct drm_plane_helper_funcs mxsfb_plane_overlay_helper_funcs = {
- 	.atomic_disable = mxsfb_plane_overlay_atomic_disable,
- };
- 
--static const struct drm_plane_funcs mxsfb_plane_funcs = {
-+static const struct drm_plane_funcs mxsfb_plane_primary_funcs = {
-+	.format_mod_supported	= mxsfb_format_mod_supported,
-+	.update_plane		= drm_atomic_helper_update_plane,
-+	.disable_plane		= drm_atomic_helper_disable_plane,
-+	.destroy		= drm_plane_cleanup,
-+	.atomic_create_state = drm_atomic_helper_plane_create_state,
-+	.atomic_duplicate_state	= drm_atomic_helper_plane_duplicate_state,
-+	.atomic_destroy_state	= drm_atomic_helper_plane_destroy_state,
-+	.atomic_sro_readout_state = mxsfb_plane_primary_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_plane_compare_state,
-+};
-+
-+static const struct drm_plane_funcs mxsfb_plane_overlay_funcs = {
- 	.format_mod_supported	= mxsfb_format_mod_supported,
- 	.update_plane		= drm_atomic_helper_update_plane,
- 	.disable_plane		= drm_atomic_helper_disable_plane,
-@@ -689,6 +1015,8 @@ static const struct drm_plane_funcs mxsfb_plane_funcs = {
- 	.atomic_create_state = drm_atomic_helper_plane_create_state,
- 	.atomic_duplicate_state	= drm_atomic_helper_plane_duplicate_state,
- 	.atomic_destroy_state	= drm_atomic_helper_plane_destroy_state,
-+	.atomic_sro_readout_state = mxsfb_plane_overlay_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_plane_compare_state,
- };
- 
- static const uint32_t mxsfb_primary_plane_formats[] = {
-@@ -724,7 +1052,7 @@ int mxsfb_kms_init(struct mxsfb_drm_private *mxsfb)
- 	drm_plane_helper_add(&mxsfb->planes.primary,
- 			     &mxsfb_plane_primary_helper_funcs);
- 	ret = drm_universal_plane_init(mxsfb->drm, &mxsfb->planes.primary, 1,
--				       &mxsfb_plane_funcs,
-+				       &mxsfb_plane_primary_funcs,
- 				       mxsfb_primary_plane_formats,
- 				       ARRAY_SIZE(mxsfb_primary_plane_formats),
- 				       mxsfb_modifiers, DRM_PLANE_TYPE_PRIMARY,
-@@ -737,7 +1065,7 @@ int mxsfb_kms_init(struct mxsfb_drm_private *mxsfb)
- 				     &mxsfb_plane_overlay_helper_funcs);
- 		ret = drm_universal_plane_init(mxsfb->drm,
- 					       &mxsfb->planes.overlay, 1,
--					       &mxsfb_plane_funcs,
-+					       &mxsfb_plane_overlay_funcs,
- 					       mxsfb_overlay_plane_formats,
- 					       ARRAY_SIZE(mxsfb_overlay_plane_formats),
- 					       mxsfb_modifiers, DRM_PLANE_TYPE_OVERLAY,
-diff --git a/drivers/gpu/drm/mxsfb/mxsfb_regs.h b/drivers/gpu/drm/mxsfb/mxsfb_regs.h
-index cf813a1da1d7..cfbd13a64388 100644
---- a/drivers/gpu/drm/mxsfb/mxsfb_regs.h
-+++ b/drivers/gpu/drm/mxsfb/mxsfb_regs.h
-@@ -50,6 +50,7 @@
- #define CTRL_WORD_LENGTH_8		(1 << 8)
- #define CTRL_WORD_LENGTH_18		(2 << 8)
- #define CTRL_WORD_LENGTH_24		(3 << 8)
-+#define CTRL_WORD_LENGTH_MASK		(0x3 << 8)
- #define CTRL_MASTER			BIT(5)
- #define CTRL_DF16			BIT(3)
- #define CTRL_DF18			BIT(2)
-@@ -115,11 +116,13 @@
- #define AS_CTRL_FORMAT_ARGB1555		(0x8 << 4)
- #define AS_CTRL_FORMAT_RGB888		(0x4 << 4)
- #define AS_CTRL_FORMAT_ARGB8888		(0x0 << 4)
-+#define AS_CTRL_FORMAT_MASK		(0xf << 4)
- #define AS_CTRL_ENABLE_COLORKEY		BIT(3)
- #define AS_CTRL_ALPHA_CTRL_ROP		(3 << 1)
- #define AS_CTRL_ALPHA_CTRL_MULTIPLY	(2 << 1)
- #define AS_CTRL_ALPHA_CTRL_OVERRIDE	(1 << 1)
- #define AS_CTRL_ALPHA_CTRL_EMBEDDED	(0 << 1)
-+#define AS_CTRL_ALPHA_CTRL_MASK		(3 << 1)
- #define AS_CTRL_AS_ENABLE		BIT(0)
- 
- #define MXSFB_MIN_XRES			120
--- 
-2.43.0
-
+> ---
+>  drivers/pmdomain/amlogic/meson-ee-pwrc.c | 19 ++++++++++++++-----
+>  1 file changed, 14 insertions(+), 5 deletions(-)
+>
+> diff --git a/drivers/pmdomain/amlogic/meson-ee-pwrc.c b/drivers/pmdomain/=
+amlogic/meson-ee-pwrc.c
+> index 338f70d77bf0..b3ae5cd7bea8 100644
+> --- a/drivers/pmdomain/amlogic/meson-ee-pwrc.c
+> +++ b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
+> @@ -392,11 +392,21 @@ static int meson_ee_pwrc_off(struct generic_pm_doma=
+in *domain)
+>         return 0;
+>  }
+>
+> +static void meson_ee_pwrc_mem_power_up(struct meson_ee_pwrc_domain *dom)
+> +{
+> +       int i;
+> +
+> +       for (i =3D 0; i < dom->desc.mem_pd_count; i++)
+> +               regmap_update_bits(dom->pwrc->regmap_hhi,
+> +                                  dom->desc.mem_pd[i].reg,
+> +                                  dom->desc.mem_pd[i].mask, 0);
+> +}
+> +
+>  static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
+>  {
+>         struct meson_ee_pwrc_domain *pwrc_domain =3D
+>                 container_of(domain, struct meson_ee_pwrc_domain, base);
+> -       int i, ret;
+> +       int ret;
+>
+>         if (pwrc_domain->desc.top_pd)
+>                 regmap_update_bits(pwrc_domain->pwrc->regmap_ao,
+> @@ -404,10 +414,7 @@ static int meson_ee_pwrc_on(struct generic_pm_domain=
+ *domain)
+>                                    pwrc_domain->desc.top_pd->sleep_mask, =
+0);
+>         udelay(20);
+>
+> -       for (i =3D 0 ; i < pwrc_domain->desc.mem_pd_count ; ++i)
+> -               regmap_update_bits(pwrc_domain->pwrc->regmap_hhi,
+> -                                  pwrc_domain->desc.mem_pd[i].reg,
+> -                                  pwrc_domain->desc.mem_pd[i].mask, 0);
+> +       meson_ee_pwrc_mem_power_up(pwrc_domain);
+>
+>         udelay(20);
+>
+> @@ -478,6 +485,8 @@ static int meson_ee_pwrc_init_domain(struct platform_=
+device *pdev,
+>           * prepare/enable counters won't be in sync.
+>           */
+>         if (dom->num_clks && dom->desc.is_powered_off && !dom->desc.is_po=
+wered_off(dom)) {
+> +               meson_ee_pwrc_mem_power_up(dom);
+> +
+>                 ret =3D clk_bulk_prepare_enable(dom->num_clks, dom->clks)=
+;
+>                 if (ret)
+>                         return ret;
+>
+> --
+> 2.56.1
+>
+>
 
