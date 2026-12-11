@@ -2,65 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69684606A69A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8511606A331
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:29:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ObPXYN5y;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbiKt4ff
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LiBkWfe9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMk92yAg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Y9hvxXExPdOUWn/b52AWzW+vEHgwuO24aDb17/ifDUY=; b=ObPXYN5yWhlWLy
-	wW2jrsDclkaxz783dwTVNOc9TiOrud7Bpc8/+oJvuJHuklFC7+/jNMPObOlqbHrkmMwWu6TIofd36
-	/AR3wfqhjZtUxgwHg+l47Z24NkoIo4pLSScCSiF3GBCQH4ns9hrl/YiPDvPjaQZExTQVKvh1HKxgx
-	x7gXs5xAXUtJtDN8DD1Q20diicDAjBNuHjUuKYb8QMXi3xQIu9+o52keYCQsmlrh0UYWZ4EPabBTk
-	2lD6+C29XmygUi51jUlDWWfoG06QE06bDu/KFZ9GUnGZr3OsHVetHmUhZ6l+x8CKdxBYeeJK8BW69
-	0Qq37Ro5AUptPGfrWR8w==;
+	List-Owner; bh=WR4UM7fV3X3CCUylkhf/Wty9Rwv+zJXcts1C2cg0fCY=; b=LiBkWfe9oJkMDq
+	zyPQrGBMIHSKd4t3HRVcHccYFX2pbKFj6vEWHT3V3BxfrK7maLVAsJESAxMeW6MbRJbjDK37+t7d+
+	qxa7Wl4IldwQW/lBFujWlQKZDVX5CraXGCtnPZY0wBt++U20RcfMxQPVcnat7SOPOumC/HxC0RHfP
+	dI9fKCYzJT13Eu/BOM4VGl0cR2kOGX9PPwr2fyQgG13mWC2QgfsdK4exUvR9wJlpNlhRs+7soQFkV
+	8b9frnKEJVZ6AI832Yth67ykhs6VusNKNVyT61SiVUl1eS7aJMogS4lNV+9qkDP6oJ2nweXGDe66s
+	rCeTBF6pZEOqjrKq4AfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3UZ-00000001KCz-20xc;
-	Fri, 11 Dec 2026 16:29:07 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xc3Up-00000001KNq-3gUR;
+	Fri, 11 Dec 2026 16:29:23 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3UY-00000001KC2-0LQm;
-	Fri, 11 Dec 2026 16:29:06 +0000
+	id 1xc3Uo-00000001KLi-0dSF;
+	Fri, 11 Dec 2026 16:29:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D0EA643901;
-	Fri, 11 Dec 2026 16:29:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DBA71F0156E;
-	Fri, 11 Dec 2026 16:29:03 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9861E6372F;
+	Fri, 11 Dec 2026 16:29:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98021F01563;
+	Fri, 11 Dec 2026 16:29:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006545;
-	bh=Y9hvxXExPdOUWn/b52AWzW+vEHgwuO24aDb17/ifDUY=;
+	s=k20260515; t=1797006561;
+	bh=WR4UM7fV3X3CCUylkhf/Wty9Rwv+zJXcts1C2cg0fCY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gbiKt4ffsAjt1wqXYkrAPasWQmHFTHwe0rrn+qPUJtyS4hvwzYmYBcXPmEXNB8wmr
-	 HE7VNcdGF8dBtJR2ofKlmKiSBwKrW7yDpWumuDyRSJjQvbkq2ICA24mWN+pLHPL757
-	 0w6LzkLRylhXEsBFPsVh2TM8NzTI/YGdqJiVj/PjrYzbs2Ybqpm6c47iYda3TgW4pR
-	 TS3BInEXAvBgs8lYUYvJ6R83AT1XMM7tgsSa3G+2YrBnATf1+KbzTI9ICLGSpEaBZc
-	 5+fegNegYF24La0cfc94HvKV6eS2F0903Tola6QGQ5252jHjbcec9YPLmwmcy4ZpjU
-	 CAbEJWFuusYTQ==
+	b=QMk92yAgN9T1mqWtehouTSvNbeIfy4fGs4BFpNeu6n5cFYMzk+YCNdht2h/VN/LOP
+	 CBCnoUS6pAJfVVVUo5wdVjivCtMQHVFSsuaA9UMeUJEXzCmatLXtl8q0+dAGCDX4X9
+	 8jpn3Z+WBubdO3bN3qEda1xZwgSX0mGUnWfxmr++JkvhZPKEBqxsKA0ScI+9EaZ7D8
+	 8l87+eF16c/4kLnM3DI8ImGnl1wIyF4y+C7NL58bQFTu7/6Oqj6pj4VbZMewT8lVwF
+	 DVqcCVpfm18ANsdSYLW4JCsg0xDt4HHdCxDSl9JlLJyFRjcZxmPDR4xVkq0eBTPXKW
+	 IqH0n6qRkLCcw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Ryder Lee <ryder.lee@mediatek.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Simon Xue <xxm@rock-chips.com>,
-	Peter Geis <pgwipeout@gmail.com>,
-	Marc Zyngier <maz@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Honghui Zhang <honghui.zhang@mediatek.com>,
 	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 09/12] PCI: rockchip-dwc: Tear down INTx handler and IRQ domain on host init failure
-Date: Fri, 11 Dec 2026 16:26:18 +0000
-Message-ID: <20261211162734.32596-10-lee@kernel.org>
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 11/12] PCI: mediatek: Tear down port IRQs and domains on probe failure
+Date: Fri, 11 Dec 2026 16:26:20 +0000
+Message-ID: <20261211162734.32596-12-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
 References: <20261211162734.32596-1-lee@kernel.org>
@@ -80,43 +80,138 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If dw_pcie_host_init() fails in rockchip_pcie_configure_rc(), the
-chained INTx handler and rockchip->irq_domain remain registered after
-probe fails and devres frees rockchip, allowing a subsequent interrupt
-to use freed memory.
+mtk_pcie_setup_irq() creates the INTx and MSI IRQ domains before
+calling platform_get_irq(), leaking those domains if IRQ lookup fails,
+and mtk_pcie_probe() omits mtk_pcie_irq_teardown() on the
+put_resources error path, leaving chained handlers and IRQ domains
+pointing to devm-freed port structures.
 
-Clear the chained handler, wait for any in-flight hardirq handler with
-synchronize_rcu(), clear the handler data, and remove
-rockchip->irq_domain on the dw_pcie_host_init() error path.
+Fetch port->irq before creating the IRQ domains, guard port->irq > 0
+with synchronize_rcu() between clearing the chained handler and handler
+data in mtk_pcie_irq_teardown_port(), and invoke
+mtk_pcie_irq_teardown() on the probe error path.
 
-Fixes: e8aae154df61 ("PCI: rockchip-dwc: Add legacy interrupt support")
-Closes: https://sashiko.dev/#/bug/linux-ad1fc26b-fb91-4418-9180-13dbf99b5cd9
+Fixes: b099631df160 ("PCI: mediatek: Add controller support for MT2712 and MT7622")
+Closes: https://sashiko.dev/#/bug/linux-883b688b-ee6e-4096-8297-7bb6fe1df17b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pci/controller/dwc/pcie-dw-rockchip.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/pci/controller/pcie-mediatek.c | 41 +++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-index a1b0d8b9c34f..2ae9e24cea01 100644
---- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-+++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-@@ -821,6 +821,10 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
- 	ret = dw_pcie_host_init(pp);
- 	if (ret) {
- 		dev_err(dev, "failed to initialize host\n");
-+		irq_set_chained_handler(irq, NULL);
+diff --git a/drivers/pci/controller/pcie-mediatek.c b/drivers/pci/controller/pcie-mediatek.c
+index 788396fe9c43..c205737fe419 100644
+--- a/drivers/pci/controller/pcie-mediatek.c
++++ b/drivers/pci/controller/pcie-mediatek.c
+@@ -542,7 +542,11 @@ static void mtk_pcie_enable_msi(struct mtk_pcie_port *port)
+ 
+ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
+ {
+-	irq_set_chained_handler_and_data(port->irq, NULL, NULL);
++	if (port->irq > 0) {
++		irq_set_chained_handler(port->irq, NULL);
 +		synchronize_rcu();
-+		irq_set_handler_data(irq, NULL);
-+		irq_domain_remove(rockchip->irq_domain);
- 		return ret;
++		irq_set_handler_data(port->irq, NULL);
++	}
+ 
+ 	if (port->irq_domain)
+ 		irq_domain_remove(port->irq_domain);
+@@ -552,7 +556,8 @@ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
+ 			irq_domain_remove(port->inner_domain);
  	}
  
+-	irq_dispose_mapping(port->irq);
++	if (port->irq > 0)
++		irq_dispose_mapping(port->irq);
+ }
+ 
+ static void mtk_pcie_irq_teardown(struct mtk_pcie *pcie)
+@@ -658,12 +663,6 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	int err;
+ 
+-	err = mtk_pcie_init_irq_domain(port, node);
+-	if (err) {
+-		dev_err(dev, "failed to init PCIe IRQ domain\n");
+-		return err;
+-	}
+-
+ 	if (of_property_present(dev->of_node, "interrupt-names"))
+ 		port->irq = platform_get_irq_byname(pdev, "pcie_irq");
+ 	else
+@@ -672,6 +671,12 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
+ 	if (port->irq < 0)
+ 		return port->irq;
+ 
++	err = mtk_pcie_init_irq_domain(port, node);
++	if (err) {
++		dev_err(dev, "failed to init PCIe IRQ domain\n");
++		return err;
++	}
++
+ 	irq_set_chained_handler_and_data(port->irq,
+ 					 mtk_pcie_intr_handler, port);
+ 
+@@ -1262,24 +1267,26 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
+ 	if (slot < 0) {
+ 		for_each_available_child_of_node_scoped(node, child) {
+ 			err = of_pci_get_devfn(child);
+-			if (err < 0)
+-				return dev_err_probe(dev, err, "failed to get devfn\n");
++			if (err < 0) {
++				err = dev_err_probe(dev, err, "failed to get devfn\n");
++				goto err_irq_teardown;
++			}
+ 
+ 			slot = PCI_SLOT(err);
+ 
+ 			err = mtk_pcie_parse_port(pcie, child, slot);
+ 			if (err)
+-				return err;
++				goto err_irq_teardown;
+ 		}
+ 	} else {
+ 		err = mtk_pcie_parse_port(pcie, node, slot);
+ 		if (err)
+-			return err;
++			goto err_irq_teardown;
+ 	}
+ 
+ 	err = mtk_pcie_subsys_powerup(pcie);
+ 	if (err)
+-		return err;
++		goto err_irq_teardown;
+ 
+ 	/* enable each port, and then check link status */
+ 	list_for_each_entry_safe(port, tmp, &pcie->ports, list) {
+@@ -1295,6 +1302,10 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
+ 		mtk_pcie_subsys_powerdown(pcie);
+ 
+ 	return 0;
++
++err_irq_teardown:
++	mtk_pcie_irq_teardown(pcie);
++	return err;
+ }
+ 
+ static int mtk_pcie_probe(struct platform_device *pdev)
+@@ -1337,8 +1348,10 @@ static int mtk_pcie_probe(struct platform_device *pdev)
+ 	return 0;
+ 
+ put_resources:
+-	if (!list_empty(&pcie->ports))
++	if (!list_empty(&pcie->ports)) {
++		mtk_pcie_irq_teardown(pcie);
+ 		mtk_pcie_put_resources(pcie);
++	}
+ 
+ 	return err;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
