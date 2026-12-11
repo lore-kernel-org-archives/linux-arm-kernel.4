@@ -2,84 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5890B606A692
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:54:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE58606A6A0
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:55:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j3V5KVg6;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZGfZk8nu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HCg5SS22;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K6Age8PS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=W/XYCIN8fhq0+mcrtZle8D2yifv5ZpRKuAi1cAjVb4I=; b=j3V5KVg6DHOzvk
-	8BiuesITDOnZoHH+IhKXL0ipH1wwGgVbhqcByBqn+N+eVveZ2sgQTNkdP/EzCeQ4iudvwiJ0qG3Bi
-	qSe9iCCe/F4SpgOKIWcUMLB1iSZYWYkJq4+QUav/qpIMiOOPnAmVBL/JPWO8jjq7I3eu5udq6Ky4g
-	6cyz1apzZwM4yyAVhC7d4/0NUe5vzfgfA8LbKtf+Any7JfYG7s2C8Za1yprB8zKUH93YsNwaM1g4I
-	x8nj32xYM5cNafdBjAui0UFYuBx3HTeO1DQ7MFlodhH2Nz/lBCpnBjpgB8t7I9vZUfR9nn1j+U2EZ
-	jMHfD5G/OzoH7T6mnL3A==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=MlWOim4W/WZvLIaLiHQZ2D0rHelQk5FEvhq1zsLn6FE=; b=HCg5SS22b+AJm7xr3GMjEr4N/2
+	qAY6QEOWqCSECERQ/96vZiudhyMEsJ85slp4LidZUh2V2NWTdjImfxFSVfMAGHvFYgMryHNPEUGk8
+	zOgPzwjEzRo7MnmsInJqlNCunULj2PdkBrVRA6e9ahD5rhDaDzkl8rYo3GLK6POQ+/7k08xej7fQG
+	+CXX+qRYyVcveIj0ET9TkgxTEh2feM7H70Cghg8Kt5PoSvU6Xz2E6W7j8m0V4J7saxzyfBJ6dZ/aZ
+	Kn7Dis/bCFpNzfchFFwjwS96BFbtH4oCf0tY555pFLFzGOm4dzdSZsmFCle2LOjLXDWi/vi9NowzE
+	kXwZgs6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwOy-000000007LC-21Wc;
-	Fri, 11 Dec 2026 08:54:52 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xbwP2-000000007MJ-2Vnc;
+	Fri, 11 Dec 2026 08:54:57 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwOv-000000007Jv-035D
+	id 1xbwOu-000000007Ju-0luj
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 08:54:50 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id D5047407A6;
-	Fri, 11 Dec 2026 19:54:40 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796979280;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=W/XYCIN8fhq0+mcrtZle8D2yifv5ZpRKuAi1cAjVb4I=;
-	b=ZGfZk8nuL2X1wDMiHrPr/Q9uy8AU0UGheXba6udyNJ84TBEs+4HaL4R3+nwo50Pkr/L291
-	67PAftgMbm6GG5Sdu+5AX43UsHCEPCPT8gtvbaYutD9qJ5BGm01NwxN7O14Th8z4s0JyIZ
-	RutE34kIjfYn8inwVn0sVH6T6m7VWkXsyizC7qaC0OgCZHjhCftZCrPQixZqOl0BoewgXD
-	EU7pbtJeJ7gUENQlRasebWDRz0i8Ifn2FXih4GRGfIsTj+GCGZwSNa8SJ7c7IFBHmzZTiG
-	7cpbnbZA5N+hqaKAMbU8R3AoTrMUZMBR+Ib0g4XMYphJ7xQ6hr8KhbnyzqdqPg==
-X-GPT-Reason: legitimate personal/professional correspondence;
-	the email is a technical patch submission (Linux kernel style)
-	regarding "dt-bindings: arm: sunxi" which is highly relevant to
-	the personal/professional domain of the recipient; the sender "alastair@d-silva.org" perfectly
-	matches the personal mailbox "alastair@d-silva.org" provided in
-	the environment context; there are no phishing indicators, no urgent
-	scare tactics, and the content is a standard technical contribution
-	with a clear "Signed-off-by" and "Acked-by" (robh@kernel.org)
-	structure.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: devicetree@vger.kernel.org,
+	Fri, 11 Dec 2026 08:54:51 +0000
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70952b9ac;
+	Fri, 11 Dec 2026 16:54:44 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org
+Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v4 1/2] dt-bindings: arm: sunxi: Add Xunlong OrangePi 4 Pro
-Date: Fri, 11 Dec 2026 19:54:29 +1100
-Message-ID: <20261211085430.3084217-2-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211085430.3084217-1-alastair@d-silva.org>
-References: <20261211085430.3084217-1-alastair@d-silva.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: atmel: ac97c: request IRQ after chip state initialization
+Date: Fri, 11 Dec 2026 16:54:41 +0800
+Message-ID: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2644fd87803a1kunm40c5236ecdf5b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkgaVhlCTE1OGRlLQktKSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=K6Age8PSEa/l++pvFfKfnMwLww4qdnrXvmHWyBVUlnsjgPIh4BKS8Ku7Q+p+yp9wO3Lv7U6+WK5w9f4a62KEYCH7Rxi5MtwKuu7dNpvbz0XtGwuHTneN9ajlXMey1ZA+Iia1qc9ChCI9Bg20Ab1hg/W1HatbW4Xwg91RrV4+WHU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=MlWOim4W/WZvLIaLiHQZ2D0rHelQk5FEvhq1zsLn6FE=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_005449_271635_FED55430 
-X-CRM114-Status: UNSURE (   8.40  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261211_005448_982389_2794FFDD 
+X-CRM114-Status: GOOD (  13.09  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,31 +80,70 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Xunlong OrangePi 4 Pro board compatible.
+atmel_ac97c_probe() calls devm_request_irq() before chip->pdev,
+chip->card and chip->regs are assigned. devm_request_irq() enables the
+interrupt line immediately, and atmel_ac97c_interrupt() starts with
+ac97c_readl(chip, SR), so an interrupt delivered in that window
+dereferences a NULL chip->regs and oopses in hardirq context.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+The peripheral clock is enabled before the request, interrupts are not
+masked before it, and the controller reset is only issued after it, so a
+pending interrupt left by the firmware or by a previous user of the
+controller reaches the handler right away.
+
+Initialize the fields used by the interrupt handler and reset the
+controller before publishing the handler.
+
+Fixes: df163587eab1 ("ALSA: snd-atmel-ac97c: enable interrupts to catch events for error reporting")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+ sound/atmel/ac97c.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
-index cd97a0886dee..51be4b6e5be9 100644
---- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-+++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-@@ -1036,6 +1036,11 @@ properties:
-           - const: xunlong,orangepi-4a
-           - const: allwinner,sun55i-t527
+Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
+out-of-tree (its Kconfig symbol depends on ARCH_AT91), bound to a virtual
+platform device, and one interrupt was injected in the window after
+devm_request_irq(). Before the patch the guest oopses with "BUG: kernel
+NULL pointer dereference, address: 0x50" in atmel_ac97c_interrupt()
+(3/3 runs); with the patch the same run produces no splat. Builds with
+W=1 and default options are warning-free.
+
+
+diff --git a/sound/atmel/ac97c.c b/sound/atmel/ac97c.c
+index 234549e17351..3f660c09472c 100644
+--- a/sound/atmel/ac97c.c
++++ b/sound/atmel/ac97c.c
+@@ -726,14 +726,6 @@ static int atmel_ac97c_probe(struct platform_device *pdev)
  
-+      - description: Xunlong OrangePi 4 Pro
-+        items:
-+          - const: xunlong,orangepi-4-pro
-+          - const: allwinner,sun60i-a733
+ 	chip = get_chip(card);
+ 
+-	retval = devm_request_irq(&pdev->dev, irq, atmel_ac97c_interrupt, 0, "AC97C", chip);
+-	if (retval)
+-		return retval;
+-
+-	chip->irq = irq;
+-
+-	spin_lock_init(&chip->lock);
+-
+ 	strscpy(card->driver, "Atmel AC97C");
+ 	strscpy(card->shortname, "Atmel AC97C");
+ 	strscpy(card->longname, "Atmel AC97 controller");
+@@ -749,6 +741,14 @@ static int atmel_ac97c_probe(struct platform_device *pdev)
+ 
+ 	atmel_ac97c_reset(chip);
+ 
++	retval = devm_request_irq(&pdev->dev, irq, atmel_ac97c_interrupt, 0, "AC97C", chip);
++	if (retval)
++		return retval;
 +
-       - description: Xunlong OrangePi Lite
-         items:
-           - const: xunlong,orangepi-lite
++	chip->irq = irq;
++
++	spin_lock_init(&chip->lock);
++
+ 	/* Enable overrun interrupt from codec channel */
+ 	ac97c_writel(chip, COMR, AC97C_CSR_OVRUN);
+ 	ac97c_writel(chip, IER, ac97c_readl(chip, IMR) | AC97C_SR_COEVT);
 -- 
-2.53.0
+2.43.0
 
 
