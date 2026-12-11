@@ -2,66 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE6E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39804606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:30:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jx3cAPnJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyu533CP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e4cbqwxZ;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DC5oT2+B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=GJTTTs2cSW7UbMRQ4QAQLEi1ztcHrGKKoweT0JcZpUw=; b=Jx3cAPnJVIsF6/rMxPC4mSQ9qn
-	ShdDxgNYxufctDb44NVcEgXnXWvlBlJGQ5qjnNUcsyrpCsV/FnrOLGk0LkymRM/P2UgF9JEMxcFJe
-	7FtRJ/pENddrxtrf633VkT2c0p17v4CNrbFLe6n5iZbi1XLENbW/SZxBDIZdoVZrTPHMhGocARoqZ
-	vsoGim/QwjkYdcK8GNvc8wPVbzfWczfMzfOnPdqwjFmNSpmJA+HOYuZhwlvgbNdSeNeAL6zeG5EbA
-	gb6AVvJARimwu37lNsnck154myz2dUsjRT+7uCjn79zjnpmDSCUNdOuvEekxOuGOLtk/noTmWOnRp
-	2CQt5XWQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Zi0EXHBJUxt68YjmdRIdi3Cy8ShtBbRI8u3h0Bub9ys=; b=e4cbqwxZ/PjwXP
+	o3UzS08Hhstcrg+tP/qOpuP1DHtMPwQ552zpReMwbzSVadDlM7l+6DZsG9P8sErAjUmPNlZHdy8ZS
+	OIwrDQWlO4FqC+3V3Al2wQKq7Y/vH4YuSwnAyVtxjvuAmfndjzT7bCJ/nUgmuOKRq/crwt3hj0aGr
+	X+OmtU/Q7okUPvxgdPqjdxp64TjdZxIb8rxLTA8/hXDMCfz18uOAlKUbIEzSK3vLWg7+t9FpP8MD7
+	rQc63p5v8OGP2SH+m5ixZw9/vPiXRMruGho5TcDhtWy9zh56eXadv+0clviaAHFINoeYCHVyKwucJ
+	+zKidTyvAwN/5Xa5YYKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpSR-0000000H0NG-3KRP;
-	Fri, 11 Dec 2026 01:29:59 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbpSk-0000000H0Tr-0LwV;
+	Fri, 11 Dec 2026 01:30:18 +0000
+Received: from mail-m128189.netease.com ([103.209.128.189])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpSQ-0000000H0N4-2d2R
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 01:29:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AA7036021F;
-	Fri, 11 Dec 2026 01:29:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5F291F0092B;
-	Fri, 11 Dec 2026 01:29:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796952597;
-	bh=GJTTTs2cSW7UbMRQ4QAQLEi1ztcHrGKKoweT0JcZpUw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jyu533CPVZ+fdKbfnNS7hFZmIXQ3PL7nfGrF0y9qFlj3lDDxHmn5PczT/swxfKhFM
-	 yGbS7GXQcXlsfrJHIBNZTDO9s1eeppaps+8HxUMOdLvhAlqI2hkDPL07Vg+O+lnP9e
-	 86rD1sF34uhf0xEukfqToq/ABQzGRjpP1AuyWhYpOqWF+zIz5FmwcSRwxepiEzwRtz
-	 qTE0yhkpRvXEcZB1Cf/RpqvqcxCtRgvEK1jWCw6cQQCQtmBz1f3q7t2+wH3ox2ixGa
-	 5DmCmKCqOQrGmTisMK9gClPKoAA2W34Yu90Een4k4LjgZnkSXlUg1l1xp5lpaqrMyM
-	 QaHcbQt2niQHA==
-Subject: Re: [PATCH net 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes
- within 11-bit descriptor field
-From: netdev-bot+sashiko@kernel.org
-To: wens@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- aiyengar1990@gmail.com, james.hilliard1@gmail.com,
- lorenzo.bianconi@oss.qualcomm.com
-Date: Fri, 11 Dec 2026 01:29:56 +0000
-Message-ID: <179695259614.3148.12767890861354021550@kernel.org>
-In-Reply-To: <20261208145335.2357050-2-wens@kernel.org>
-References: <20261208145335.2357050-2-wens@kernel.org>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xbpSf-0000000H0RP-3xc2;
+	Fri, 11 Dec 2026 01:30:16 +0000
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 708436089;
+	Fri, 11 Dec 2026 09:30:08 +0800 (GMT+08:00)
+Message-ID: <38b05233-2694-4f6a-a40d-aba4a09aa907@rock-chips.com>
+Date: Fri, 11 Dec 2026 09:30:08 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
+ controller
+To: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Amin Gattout <amin.gattout@gmail.com>, linux-rockchip@lists.infradead.org,
+ linux-pwm@vger.kernel.org,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>, William Breathitt Gray
+ <wbg@kernel.org>, Alexey Charkov <alchark@flipper.net>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ mfd@lists.linux.dev, Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-iio@vger.kernel.org,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+ <20261210100131.2726134-2-damon.ding@rock-chips.com>
+ <179691238994.3053604.12460640284617696113.robh@kernel.org>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <179691238994.3053604.12460640284617696113.robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa262b8d01e03a8kunme22a254618c2b6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHR1JVkJNGkhKGRhPGEwaHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=DC5oT2+Bhr6wvo1RrS3ADZGHh0e7qcbSoHzEf7mx8M+v7hM98Pp/xT8ib3FPhbYMJQi4dbL/gcPDZjAbcnp68Hpw0icbH/8wWEEXgKarJhMyqOhNZGnoZD/iWVKDs6kjH7mjtQguPjEl6aT0ATctet1/SiqrLbuuWw6CFzs5mzw=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=Zi0EXHBJUxt68YjmdRIdi3Cy8ShtBbRI8u3h0Bub9ys=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_173014_551005_D541BBFC 
+X-CRM114-Status: GOOD (  24.82  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,255 +85,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On 12/10/2026 10:20 PM, Rob Herring (Arm) wrote:
+> 
+> On Thu, 10 Dec 2026 18:01:27 +0800, Damon Ding wrote:
+>> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+>> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+>> several new features, and consequently differs in its bindings.
+>>
+>> The PWMv4 hardware is a multi-function block: PWM generation, capture
+>> and other functions share the same register range, clocks and
+>> interrupt. Model the shared resources in the controller node; only one
+>> function may be active per channel at a time, selected by the
+>> "rockchip,pwm-mode" property.
+>>
+>> The controller can use the "pwm", "osc" or "rc" clock as its working
+>> clock. And the interrupt is used to signal events of the individual
+>> functions, such as the end of a capture.
+>>
+>> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+>> takes over maintainership of the existing pwm-rockchip driver and its
+>> binding.
+>>
+>> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v6:
+>> - Model the PWMv4 block as a multi-function controller node with
+>>    function child nodes instead of a single PWM controller node.
+>> - Add child bindings for the PWM generation and capture functions.
+>> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>>    "ROCKCHIP PWM".
+>> - Describe the clocks as controller working clocks, and select the
+>>    source statically via "rockchip,clk-src".
+>> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+>>
+>> Changes in v7:
+>> - Drop the function child nodes and add "rockchip,pwm-mode" to select
+>>    the channel function out of the six hardware functions (default PWM
+>>    generation). "#pwm-cells" is tied to the PWM mode in the schema.
+>> - Drop the now unnecessary #address-cells and #size-cells properties.
+>>    (Sashiko)
+>> - Describe the hardware only and reference pinctrl-consumer.yaml, as
+>>    the channel node carries the pinctrl of the active function.
+>>    (Sashiko)
+>> - Move rockchip,clk-src after the standard properties. (Sashiko)
+>> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+>>    remaining files to it together with the patches introducing them.
+>>    (Sashiko)
+>> - Drop Nicolas from the maintainers of the new binding and the
+>>    MAINTAINERS entry; he is welcome to be added back if he wants to
+>>    continue maintaining Rockchip PWM.
+>> ---
+>>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
+>>   MAINTAINERS                                   |  10 ++
+>>   2 files changed, 157 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>>
+> 
+> My bot found errors running 'make dt_binding_check' on your patch:
+> 
+> yamllint warnings/errors:
+> ./Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml:91:31: [warning] too few spaces after comma (commas)
+> 
+> dtschema/dtc warnings/errors:
+> Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.example.dtb: pwm@2add0000 (rockchip,rk3576-pwm): "#pwm-cells" is a required property
+> 	from schema $id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml
+> 
 
-Critical: 1 · High: 2 · Medium: 1 · Low: 0
+Got it. Will fix in v8.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Best regards,
+Damon
 
-- [Critical] RX regression for normal descriptors in ring mode: the
-  hardware is given a 2032-byte buffer 2 with no valid address.
-- [High] TX regression for normal descriptors in ring mode.
-- [High] The TX fix the commit message claims is in unreachable code, and
-  the reachable overflow is left unchanged.
-- [Medium] RX regression for normal descriptors in chain mode (for
-  example dwmac-sun8i, which forces chain mode): frames of 2033..2044…
+> doc reference errors (make refcheckdocs):
+> 
+> See https://patchwork.kernel.org/project/devicetree/patch/20261210100131.2726134-2-damon.ding@rock-chips.com
+> 
+> The base for the series is generally the latest rc1. A different dependency
+> should be noted in *this* patch.
+> 
+> If you already ran 'make dt_binding_check' and didn't see the above
+> error(s), then make sure 'yamllint' is installed and dt-schema is up to
+> date:
+> 
+> pip3 install dtschema --upgrade
+> 
+> Please check and re-submit after running the above command yourself. Note
+> that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+> your schema. However, it must be unset to test all examples with your schema.
+> 
+> 
+> 
 
---
-
-net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor field
-
-This commit changes BUF_SIZE_2KiB from 2048 to 2032 so it fits in the
-11-bit normal descriptor buffer size field and is 16-byte aligned. It
-also drops the "- 1" workarounds in ndesc_init_rx_desc(),
-ndesc_rx_set_on_ring() and norm_set_tx_desc_len_on_ring().
-
-> - chain_mode.c and ring_mode.c set bmax = BUF_SIZE_2KiB (2048) for
->   normal descriptors, which overflows the 11-bit TDES1_BUFFER1_SIZE_MASK
->   to 0 in norm_set_tx_desc_len_on_chain().
-
-[Severity: High]
-Can normal descriptors actually reach the bmax = BUF_SIZE_2KiB code in
-jumbo_frm() in chain_mode.c and ring_mode.c?
-
-stmmac_xmit() is the only caller of stmmac_jumbo_frm(), and it only
-computes is_jumbo when enh_desc is set:
-
-drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_xmit() {
-    ...
-	if (enh_desc)
-		is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
-    ...
-}
-
-With enh_desc == 0, the !enh_desc branches of is_jumbo_frm() and the
-bmax = BUF_SIZE_2KiB paths look like dead code.
-
-In chain mode, normal descriptors take this path instead:
-
-stmmac_xmit() non-jumbo branch
-  stmmac_prepare_tx_desc(priv, first_desc, 1, nopaged_len, ...)
-    ndesc_prepare_tx_desc()
-      norm_set_tx_desc_len_on_chain()
-
-That function still masks the full linear length and never splits it:
-
-static inline void norm_set_tx_desc_len_on_chain(struct dma_desc *p, int len)
-{
-	p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
-}
-
-max_mtu is SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), about 3.7K. Take
-dwmac-sun8i, which forces chain mode. Wouldn't a 2048-byte linear head
-still get a length of 0 there, and a 3000-byte head get 952?
-
-The truncation predates this patch. Still, the commit message says this
-patch fixes the overflow. Could the fix cap or split the head in the
-non-jumbo path, or enable the jumbo path for !enh_desc? The other option
-is to drop that claim from the commit message.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index a972bee66504b..aa0f6c1f4bfb8 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -523,7 +523,7 @@ struct dma_features {
->  #define BUF_SIZE_16KiB 16368
->  #define BUF_SIZE_8KiB 8188
->  #define BUF_SIZE_4KiB 4096
-> -#define BUF_SIZE_2KiB 2048
-> +#define BUF_SIZE_2KiB 2032
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> index 9d1a94a4fa49c..2aca5d6af1092 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> @@ -57,10 +57,10 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->  /* Normal descriptors */
->  static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
->  {
-> -	if (bfsize >= BUF_SIZE_2KiB) {
-> +	if (bfsize > BUF_SIZE_2KiB) {
->  		int bfsize2;
->
-> -		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
-> +		bfsize2 = min(bfsize - BUF_SIZE_2KiB, BUF_SIZE_2KiB);
->  		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
->  						  bfsize2));
->  	}
-
-[Severity: Critical]
-With normal descriptors in ring mode, does this give the MAC a 2032-byte
-buffer 2 with no valid buffer 2 address?
-
-stmmac_set_bfsize() also uses BUF_SIZE_2KiB as a threshold:
-
-	else if (len > BUF_SIZE_2KiB)
-		ret = BUF_SIZE_4KiB;
-
-With the new value, len in 2033..2048 (MTU 2007..2022) now selects
-dma_buf_sz = BUF_SIZE_4KiB instead of 2048. For bfsize == 4096,
-ndesc_init_rx_desc() programs RBS1 = 2032. This function then programs
-RBS2 = min(4096 - 2032, 2032) = 2032.
-
-In that case RDES3 is never set to a buffer address:
-
-drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_init_rx_buffers() {
-    ...
-	if (dma_conf->dma_buf_sz == BUF_SIZE_16KiB)
-		stmmac_init_desc3(priv, p);
-    ...
-}
-
-refill_desc3() in ring_mode.c only handles BUF_SIZE_16KiB as well.
-ndesc_ops has no set_sec_addr, so stmmac_rx_check_buf2_cap() returns
-false.
-
-So RDES3 stays 0 from the coherent ring allocation, or holds a timestamp
-the hardware wrote there. dwmac1000_core_init() sets GMAC_CONTROL_JE for
-mtu > 2000, so a remote host can send a frame of 2033 bytes or more.
-Would the MAC then DMA the tail of that frame to bus address 0, or fault
-under an IOMMU?
-
-The frame still completes in one last descriptor, so stmmac_rx_buf1_len()
-returns plen:
-
-	return min_t(unsigned int, priv->dma_conf.dma_buf_sz, plen - len);
-
-stmmac_rx() would then build the skb with bytes 2032..plen taken from
-stale page_pool memory. With RX COE, the skb may also be marked
-CHECKSUM_UNNECESSARY.
-
-Before this patch these MTUs used bfsize 2048 (RBS1 2047, RBS2 1).
-Oversized frames spilled into the next descriptor and were discarded.
-The missing buffer 2 address already existed for MTU > 2022 (RBS2 =
-2047). This change extends it to MTU 2007..2022.
-
-Should RBS2 stay 0 here unless a buffer 2 address is programmed?
-
-[ ... ]
-
-> @@ -77,10 +77,12 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
->  		p->des1 &= cpu_to_le32(~TDES1_END_RING);
->  }
->
-> -/* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
-> +/* The maximum buffer 1 size is BUF_SIZE_2KiB, limited by the mask and
-> + * bus width alignment.
-> + */
->  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->  {
-> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
-> +	unsigned int buffer1_max_length = BUF_SIZE_2KiB;
->
->  	if (unlikely(len > buffer1_max_length)) {
->  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
-
-[Severity: High]
-Can this corrupt 2033..2047 byte TX buffers for normal descriptors in
-ring mode?
-
-Before the patch, a linear head or frag of 2033..2047 bytes was sent from
-buffer 1 alone. Now it gets TBS1 = 2032 and TBS2 = len - 2032, which is
-1..15 bytes.
-
-On TX, nothing sets a buffer 2 address for normal descriptors.
-stmmac_xmit() only calls stmmac_is_jumbo_frm() when enh_desc is set, so
-the non-jumbo path is used. That path only writes des2:
-
-drivers/net/ethernet/stmicro/stmmac/norm_desc.c:ndesc_set_addr() {
-	p->des2 = cpu_to_le32(addr);
-}
-
-In ring mode, jumbo_frm() in ring_mode.c is the only TX code that writes
-des3, and normal descriptors never reach it. clean_desc3() only clears
-des3.
-
-Would the MAC then read the last 1..15 bytes of the frame from the
-address in des3 (0 or stale) instead of from the skb data? With TX
-checksum insertion, the checksum would also be computed over those wrong
-bytes.
-
-This needs MTU >= ~2019, which max_mtu allows. A remote peer could
-trigger it, for example with an ICMP echo request whose reply is 2033..2047
-bytes. The RK3328 board used for ring mode testing uses enhanced
-descriptors, so the tests may not have exercised this path.
-
-The alignment rationale in the commit message only covers RX buffer
-sizes (RDES1 RBS1/RBS2). Is there a reason to lower the TX buffer 1 cap
-too?
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-> index d19bf7ca4db38..624290cafa68c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-> @@ -115,7 +115,7 @@ static void ndesc_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
->
->  	p->des0 |= cpu_to_le32(RDES0_OWN);
->
-> -	bfsize1 = min(bfsize, BUF_SIZE_2KiB - 1);
-> +	bfsize1 = min(bfsize, BUF_SIZE_2KiB);
->  	p->des1 |= cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
->
->  	if (descriptor_mode == STMMAC_CHAIN_MODE)
-
-[Severity: Medium]
-On chain mode cores with normal descriptors, such as dwmac-sun8i, are
-2033..2044 byte frames that used to be received now dropped?
-
-In chain mode RDES3 holds the next-descriptor pointer, so buffer 1 is the
-only buffer. The H616 measurement in the commit message shows about 2044
-usable bytes with RBS1 = 2047. With RBS1 = 2032, these frames now span
-two descriptors.
-
-MTU 2007..2022 now also selects dma_buf_sz = 4096, but only 2032 bytes
-are programmed per descriptor.
-
-For a descriptor that is not the last one, ndesc_get_rx_status() does:
-
-	if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
-		x->rx_length++;
-		return discard_frame | rx_not_ls;
-	}
-
-stmmac_rx() then frees the skb once it reaches the last descriptor, so
-the whole frame is lost. At an MTU of about 2011 or higher, full-size
-frames are dropped, for example an untagged 2033-byte frame at MTU 2015.
-Couldn't that stall TCP connections that send full-size segments?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208145335.2357050-1-wens%40kernel.org
 
