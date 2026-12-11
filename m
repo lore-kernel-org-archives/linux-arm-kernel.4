@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83109606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABDC606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 04:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EIVB+Uaz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1ZhP1Gp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KBRIDzBd;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JykFi4gi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,85 +14,88 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vUU14B9TV3rIGByei5ThYMsyCCwGQbd6XNHYj/eB+YI=; b=EIVB+UazOzaHJjMMWnEZBEaDQN
-	4kPlxDbE4StMTxScD2fwsYYAilHb3F1lQeNUyyqVoXagcfIxWXnq6xhIOEu4XlMb+EKdWGBvv/t4Q
-	teRD+Q7CUlbdbmpT6YME82lvhGHHbudlP6b5TM5zRlHu+G6SQZsEJ9sY1a1Ds4TdLCYOZf1ybHtEP
-	sb0OZNlZtd3dKIm3BS77uCIkmyx5vOTl7xcCPcJP4k28hZux2Pd57jD2XXgzO3QZRoAL4rMiso0JF
-	ICbKOx3Fw28exonlAW43obiUKKRLubQB4OUAJIwIYi0cSt3icx0dIRAqwd04BFJiyN0THeXDDa/En
-	sRgC8uqQ==;
+	bh=IJdyXHjglDjNR+ZtjpfmxSXKxKIWQXmMLVo/cMLtmKk=; b=KBRIDzBdKtzFP0ReZ8DSNZqtrb
+	TN8m2C29wOP3ZrBBr76ri0pAKC08UFzeBhnjP/8RLWcLJsIiamjyRBUnEbmMWuiCQGtr6GtcUf5hj
+	m7DQAtZ5rQnEkbYVzMHLL94d4HCqJFKmGdrJ9MjsXPgMfjY58tdYUTt5ISys6BKA2CjoeG/sGRzsH
+	P/ziOGA9uvt1IUw7Uapm3c/sP9LSxjpYZICXTFDHyx8LrOR9gnNpe4TtIuOdvLE2lFIqo48Y2kOrf
+	S/kkK9dkmyarJVBC9ojSMcx+anW/UAdX/1LMaZHId63co1EL06xy8o/Oykaj+Gw+jC+D3EeHhhiI3
+	l37JbEJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbrm3-0000000HDyv-3di0;
-	Fri, 11 Dec 2026 03:58:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbrnl-0000000HEKA-2OmL;
+	Fri, 11 Dec 2026 04:00:09 +0000
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbrm2-0000000HDyp-1ml3
+	id 1xbrni-0000000HEJJ-3tC5
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 03:58:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BD9EA40051;
-	Fri, 11 Dec 2026 03:58:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC971F00A07;
-	Fri, 11 Dec 2026 03:58:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796961501;
-	bh=vUU14B9TV3rIGByei5ThYMsyCCwGQbd6XNHYj/eB+YI=;
-	h=From:To:Cc:Subject:Date;
-	b=n1ZhP1GpKhSDb5MvFW+SMCQ6zoBY441uMOoJO8v4w4P3frNJcYwztxk2e3lF4pjKT
-	 gyvUn5ttA2H3w39l3YCp3EG7e0oc4MFgQ2jKUBRWlrkrEWWE7JtPMzK8iQ6CEU66+n
-	 i4Cp3wpOIL2c6XxEQQLQiQgyDDjPbM3GHOL5lhYBszHdIIpGzmxfBSa5ukzhug+4pO
-	 X+hGSGRR27XerM29eg5aMmHaEtaoPq2SEzfFRqBJySRUpf0FW1TbK/7idw2i5Q8LmQ
-	 eEgEr2WDLXjDM65ckYkb/bzUwVn0uAygQcPdyActk0sDIlYV1hfoQDA8zMhMpWKbdO
-	 99/CgLFBKLMHQ==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-clk@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
+	Fri, 11 Dec 2026 04:00:08 +0000
+Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso140683b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 20:00:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796961606; x=1797566406; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IJdyXHjglDjNR+ZtjpfmxSXKxKIWQXmMLVo/cMLtmKk=;
+        b=JykFi4giFiY8/x1+woKjid/fcVJ3p8TVQkVg986hTjxK7TNHnlBaClrL2vCSzt43tQ
+         j4n6R6IhEC2n4gwBdr1waz0qeg+m9sV8idnlyYEMIl47TKv9oi0JO+fvXR1OAJZnNRMv
+         awJrsLBopwy4EOf48f0rbQZ/hLkfBud5aezJzJ01yfKtMSy+afuApRlROrH8t+ccOD5E
+         jHn7kvPCT8om1m+cspVGADJLvg1N2Hm8hqpJ5Iz3AnrEGsP+L1bjW6ljRsoNKaxGn+Tz
+         stbEyFaCSWc79ybttWdDNMJABfsf9zOJU9j6obg4sS5oYrZfG/c9z5Z+RC1vUEZH1Ew8
+         oG1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796961606; x=1797566406;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IJdyXHjglDjNR+ZtjpfmxSXKxKIWQXmMLVo/cMLtmKk=;
+        b=rgcvAvjtCoparBbIXodbE18iV62i3QNXvAgMbyeusVBCTLBLJauFwfitJb9GHkeWog
+         ddtH7NSUsOjtRz232SkMbW1f/t9HbTEZze0dAlapA+hjwzhRAWo5ro6EIcBNu3xsp3l1
+         +lMb3vDIFHH9jVjkiq1ov8/Go2iHMAIyCPfjtWmm1nAtBAgtmNX91PsboNS3qQxdWGN/
+         LkVu1czAa1Ws+z+s7dPLI0oYldmCpQlo1lMokffOW67outVtuKH3fo7kTjh9zP5wGO20
+         6/UKMT559U6eUKZuyIv6Q+n1YFN50M5A5+sPkJF0EBhlrjUhRj17AG36ikWJ7QavEzYT
+         +i3g==
+X-Forwarded-Encrypted: i=1; AL+hErHWgL+Y/iDGGJ625La+VCe+uiFlduCAeuB1kRxkQwDjXY8jyfgUZ1F/uAGf5JfYR9alLCw4/oScEwPkiQkHlfDT@lists.infradead.org
+X-Gm-Message-State: AB4q+uFtjVaurXO8JyWher6dy1U2MvluzEK7Z8Y4HYAFLlb6tKyQIJX2
+	QO+f1PE4bPMPSjDhpp4ANZbQkwwzXIgbRSFCtIN0tDpn46PmcYxLV1XQ
+X-Gm-Gg: AZFdTZfrpJ0OrEBQAaXg98+UJZUVUBSZZ0vBJlTHgadwqpkR1cWUA0Zj9EVkzjGvGWy
+	C//sXsUCKJCAM8hc6a2zM6y0zzYruimjyvlLoV7lQoV75rUUoS8b9liVoQ+3w6SM/49nlUFQYaC
+	BvbGbB1amgo/AsnQWG6PpJ2H1L6M8DhFPHWlFeHHbuaILTFAztTAMJK2UZVGzEzO6gWfh4UjIwm
+	06pQp8udiPZBlchLHxPhbcMPizCreiNOvcXA2/yAoyEnKHCbPhZf3C1fiSRBGdkFHZepvMh0pKh
+	vT6vpbDhlqq5obbKQS5feBgYRS9gSBy2nGuIQwBp4MtHxOLPcy94TwyIY0TZlZ0EMD/3VdW+A5B
+	DrL4Gih0NviOG2hamTkbacD2lU/o4Q041nTKsRhUMuiqjeOdF4pDosOQLFg0SAk1HyXAy6esJ8O
+	EJf/fV33UjFeM0d47fcFr5c/aPIidasMBmCDbV8/N8yxqeBXUTWNFP7GjdnOKebPoT90V74SjGD
+	ej6hTW8JmpfIYorORQ36VFH7jjJ5ZMIgZ3EOL5TrFn3P6nIrRe7BnBnB2nHvXBShKr2N9d/USgZ
+	xkNVIvEjjkSKgDik8Es3PSWnP2YSlGv9Grqs6wssGLee2eUS2GhywBWMy8ryDWqGAsvRZW4=
+X-Received: by 2002:a17:90b:498e:b0:3b1:4018:bfdd with SMTP id 98e67ed59e1d1-3b8ba1c66f2mr839958a91.7.1796961605693;
+        Thu, 10 Dec 2026 20:00:05 -0800 (PST)
+Received: from fedora.tailc1fb0a.ts.net ([172.219.65.15])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm1130156a91.0.2026.12.10.20.00.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:00:05 -0800 (PST)
+From: Artem Novak <artem122novak@gmail.com>
+To: robh@kernel.org
+Cc: krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	florian.fainelli@broadcom.com,
+	ray.jui@broadcom.com,
+	scott.branden@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Fabricio Akio <fabricioakio@gmail.com>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>,
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Robert Marko <robimarko@gmail.com>,
-	Sushmit Singh Rathore <sushmit718@gmail.com>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	Vladimir Zapolskiy <vz@kernel.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Akash Kumar <akash.kumar@oss.qualcomm.com>,
-	Andrei-Alexandru Bleortu <me@andrei-z.com>,
-	Demeter Barna <me@fromdisposition.org>,
-	Ishu Brar <patches@brar.si>,
-	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>,
-	Luo Jie <jie.luo@oss.qualcomm.com>,
-	Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>,
-	Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
-	Bin Kong <0x200kb@gmail.com>,
-	George Moussalem <george.moussalem@outlook.com>,
-	Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Petr Vorel <pvorel@suse.cz>,
-	Qiang Yu <qiang.yu@oss.qualcomm.com>,
-	Roman Linev <admin@mswin.me>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Tobias Heider <tobias.heider@canonical.com>,
-	Vladyslav Tymoshchuk <tvlad744@gmail.com>,
-	Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>
-Subject: [GIT PULL] Qualcomm clock updates for v7.5
-Date: Thu, 10 Dec 2026 21:58:15 -0600
-Message-ID: <20261211035816.827889-1-andersson@kernel.org>
+	linux-kernel@vger.kernel.org,
+	Artem Novak <artem122novak@gmail.com>
+Subject: [PATCH] ARM: dts: bcm2837: clarify Zero 2 W pin configuration
+Date: Thu, 10 Dec 2026 22:00:02 -0600
+Message-ID: <20261211040002.52296-1-artem122novak@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_200006_997807_80C54E70 
+X-CRM114-Status: GOOD (  13.07  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,394 +106,73 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Document the Zero 2 W's GPIO43 Wi-Fi clock configuration and UART1
+routing to the GPIO header.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Clarify the SD card GPIO line-name comment and spell out Bluetooth
+in the shared Wi-Fi/Bluetooth include.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+The SDHCI node inherits pinctrl-names from the shared Wi-Fi/Bluetooth
+DTS include, so remove the redundant declaration from the board DTS.
 
-are available in the Git repository at:
+Signed-off-by: Artem Novak <artem122novak@gmail.com>
+---
+ arch/arm/boot/dts/broadcom/bcm2837-rpi-zero-2-w.dts | 5 +++--
+ arch/arm/boot/dts/broadcom/bcm283x-rpi-wifi-bt.dtsi | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-clk-for-7.5
+diff --git a/arch/arm/boot/dts/broadcom/bcm2837-rpi-zero-2-w.dts b/arch/arm/boot/dts/broadcom/bcm2837-rpi-zero-2-w.dts
+index 85cf594724ef..adde7820283e 100644
+--- a/arch/arm/boot/dts/broadcom/bcm2837-rpi-zero-2-w.dts
++++ b/arch/arm/boot/dts/broadcom/bcm2837-rpi-zero-2-w.dts
+@@ -87,7 +87,7 @@ &gpio {
+ 			  "SCL0", /* GPIO45 */
+ 			  "SMPS_SCL",
+ 			  "SMPS_SDA",
+-			  /* Used by SD Card */
++			  /* SD card */
+ 			  "SD_CLK_R",
+ 			  "SD_CMD_R",
+ 			  "SD_DATA0_R",
+@@ -110,7 +110,7 @@ &led_act {
+ };
+ 
+ &sdhci {
+-	pinctrl-names = "default";
++	/* GPIO43 provides the Wi-Fi clock on the Zero 2 W. */
+ 	pinctrl-0 = <&emmc_gpio34 &gpclk2_gpio43>;
+ };
+ 
+@@ -127,6 +127,7 @@ &uart0 {
+ };
+ 
+ &uart1 {
++	/* UART1 is mapped to the GPIO header. */
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&uart1_gpio14>;
+ 	status = "okay";
+diff --git a/arch/arm/boot/dts/broadcom/bcm283x-rpi-wifi-bt.dtsi b/arch/arm/boot/dts/broadcom/bcm283x-rpi-wifi-bt.dtsi
+index 0b64cc19941f..cedcf3ea1b40 100644
+--- a/arch/arm/boot/dts/broadcom/bcm283x-rpi-wifi-bt.dtsi
++++ b/arch/arm/boot/dts/broadcom/bcm283x-rpi-wifi-bt.dtsi
+@@ -23,7 +23,7 @@ brcmf: wifi@1 {
+ 	};
+ };
+ 
+-/* uart0 communicates with the BT module */
++/* UART0 communicates with the Bluetooth module. */
+ &uart0 {
+ 	status = "okay";
+ 
+-- 
+2.56.1
 
-for you to fetch changes up to 75fb3114613c6f05b3662deccd4b34746b958e67:
-
-  clk: qcom: apss-ipq5424: fix 'ipa' typos (2026-12-09 13:11:01 -0600)
-
-----------------------------------------------------------------
-Qualcomm clock updates for v7.5
-
-Add the first clock controller support for Halliday and Seca. Extend
-shared clock controller registration to let Halliday's Global Clock
-Controller expose regulator-backed PHY reference clocks alongside its
-other clocks. Keep the shared QREF supplies on while USB needs its
-reference clock, even when UFS runtime suspends.
-
-- Add Halliday GCC and RPMh clock support and bindings. Add Seca's
-  North-East and North-West GCCs, TCSR clock controller and RPMh clocks
-  with their bindings.
-- Add the IPQ5210 networking subsystem clock controller and bindings
-  for clocks, resets and interconnect votes. Add the UNIPHY XPCS resets
-  to GCC.
-- Add Glymur's AV1 encoder clock controller and binding, and keep its
-  GCC AHB and XO clocks on for register access. Add reset-only LPASS
-  and LPASS Audio controller support for SoundWire, with bindings.
-- Add both Nord DisplayPort receiver clock controllers and bindings.
-  Support 28-bit alpha values for their Zonda PLLs and fix Zonda's
-  integer divider rounding.
-- Add the SM8350 camera clock controller and binding, and support
-  Lucid 5LPE PLLs. Add SM8350 LPASS audio CSR resets for SoundWire,
-  with a corresponding binding update.
-- Add SM7250 graphics clock controller support and extend the Kaanapali
-  GPU driver to support Molokai (SM8845), with bindings for both.
-- Expose the Hawi LPASS VA CSR heartbeat as a clock for audio stream
-  synchronization, document its binding, and restore the rate
-  generator state on resume. Make static Hawi GPU and video clock
-  controller data const.
-- Add Nord SE GCC clocks and resets for the I2C slave and TSC, and add
-  more SDCC4 rates to its NE GCC. Expose Shikra's programmable PWM
-  XO512 source and add QCS615 GP clock rates for backlight PWM.
-- Fill in USB4 resets and keep USB4 microcontroller memory powered on
-  Glymur and SC8280XP. Use glitch-free PHY mux ops for Glymur's USB4
-  clocks so they can run from XO when the PHY is offline.
-- Retain USB power domains across suspend on SA8775P, SDM660, Shikra,
-  SM8550 and SM8750, and PCIe power domains on Eliza and SC7280 (PCIe0).
-  Preserve the Kaanapali UFS MCQ configuration across suspend by keeping
-  the UFS AXI PHY clock's memory powered. Keep PCIe PIPE memory and
-  peripheral cores on to fix endpoint access to host memory on Glymur,
-  Kaanapali, Nord and QDU1000.
-- Preserve the firmware framebuffer at clock controller probe on
-  Glymur and in the SM8250 display driver. On SDM660, enable the DSI
-  PLL parents around pixel clock rate changes, fix the display AXI
-  parent count, and let the video core clock turn off.
-- Park camera clock sources on XO when disabled on SM8450 and for
-  PLL-fed sources on X1E80100. Retain camera flops and adjust clock
-  disable waits on SM8450. Correct Nord camera rate tables, remove the
-  unused SC8280XP camera MCLK parent, and fix the MSM8960 VFE offsets.
-- Fix SDM660 GPU rate scaling by forwarding GFX3D rate requests to the
-  parent, and round QUP SPI rates down to honor device speed limits.
-- Fix MSM8996 CPU rate increases by switching away from the ACD leg
-  while raising the PLL rate. Set the MSM8996 Pro droop code and fabric
-  PLL post-divider, add its CPU clock compatible, and keep the MSM8996
-  MMAGIC MAXI clock on for video memory access.
-- Keep the MSM8998 GPU BIMC source, SNOC DVM and MMSS QM clocks on to
-  prevent resets, and correct the GPU droop detector register.
-- Keep IPQ5018 UBI0 rate requests from reprogramming shared clocks and
-  correct its UNIPHY soft reset mask. Describe IPQ8074 CMN PLL inputs
-  in the GCC binding, use them in the driver, and fix the NSS NoC rate.
-  Clean up IPQ5424 APSS typos and an unused include.
-- Correct the QCS615 CPU subsystem AHB clock's GPLL0 AUX2 parent and
-  parent the SM8450 eUSB reference clock to the board XO.
-- Move SM6375 GCC to the common probe path, consolidate the remaining
-  SM7150 GCC binding text, and document SM7225 in the SM6350 binding.
-  Correct the video clock inputs for Glymur, Nord and SM8750.
-- Align Kconfig defaults for MDM9615, MSM8917, MSM8939, SAR2130P and
-  SDX65 with in-tree support. Restrict MSM8996 GCC and MMCC and
-  SAR2130P GCC and GPUCC to arm64 outside compile testing, and drop
-  the redundant IPQ5018 GCC architecture dependency.
-
-----------------------------------------------------------------
-Abel Vesa (2):
-      clk: qcom: gcc-sm6375: Use common clock controller probe data
-      clk: qcom: gcc-eliza: Use retention for PCIe power domains
-
-Akash Kumar (2):
-      clk: qcom: gcc-sa8775p: Use retention for USB power domains
-      clk: qcom: gcc-shikra: Use retention for USB power domains
-
-Andrei-Alexandru Bleortu (2):
-      clk: qcom: gcc-ipq5018: drop CLK_SET_RATE_PARENT from ubi0_axi_clk_src
-      clk: qcom: gcc-ipq5018: drop CLK_SET_RATE_PARENT from UBI0 NoC branches
-
-Bartosz Golaszewski (6):
-      dt-bindings: clock: qcom: document the Seca Global Clock Controller
-      clk: qcom: add the Global Clock Controller driver for Seca
-      dt-bindings: clock: qcom: document the Seca TCSR Clock Controller
-      clk: qcom: add the TCSR Clock Controller for Seca
-      dt-bindings: clock: qcom,rpmhcc: document the RPMh clock controller on Seca
-      clk: qcom: rpmh: add RPMh clocks for Seca
-
-Bin Kong (1):
-      clk: qcom: mmcc-msm8960: Fix vfe_src MD and NS register offsets
-
-Bjorn Andersson (2):
-      Merge branch '20261027-nords_dprx-v3-3-5d98b2c6c263@oss.qualcomm.com' into clk-for-7.5
-      Merge branch '20261104-glymur-av1ecc-v2-2-7c25a73fe811@oss.qualcomm.com' into clk-for-7.5
-
-Demeter Barna (2):
-      dt-bindings: clock: qcom,sc8280xp-lpasscc: Add SM8350 LPASS audio CSR
-      clk: qcom: lpassaudiocc-sc7280: Add SM8350 audio CSR resets
-
-Dmitry Baryshkov (9):
-      clk: qcom: gcc-msm8998: leave the GPU BIMC source and SNOC DVM clocks on
-      clk: qcom: gcc-msm8998: leave the MMSS QM clocks on
-      clk: qcom: gpucc-msm8998: set the droop detector bit in the right register
-      clk: qcom: clk-rcg2: forward the gfx3d rate request to the parent
-      clk: qcom: cpu-8996: move off the ACD leg while the PLL speeds up
-      clk: qcom: mmcc-msm8996: keep mmss_mmagic_maxi_clk always enabled
-      clk: qcom: cbf-msm8996: program the MSM8996 Pro post-divider
-      dt-bindings: clock: qcom,msm8996-apcc: add the MSM8996 Pro compatible
-      clk: qcom: cpu-8996: program the MSM8996 Pro droop code register
-
-Fabricio Akio (5):
-      clk: qcom: gcc-sdm660: Keep the USB GDSC in retention
-      clk: qcom: mmcc-sdm660: set num_parents on mdss_axi_clk
-      clk: qcom: mmcc-sdm660: enable the parents of the pixel clock sources
-      clk: qcom: mmcc-sdm660: Do not keep the video core clock always on
-      clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
-
-George Moussalem (1):
-      clk: qcom: gcc-ipq5018: assert SYS, RX and TX with the UNIPHY soft reset
-
-Imran Shaik (1):
-      clk: qcom: gcc-qcs615: Add additional frequencies for GP clocks
-
-Ishu Brar (2):
-      dt-bindings: clock: qcom: Add SM7250 graphics clock controller
-      clk: qcom: Add SM7250 graphics clock controller driver
-
-Jagadeesh Kona (4):
-      dt-bindings: clock: qcom: Add AV1E clock controller on Glymur SoC
-      clk: qcom: negcc-nord: Add frequencies for ne_gcc_sdcc4_apps_clk_src
-      clk: qcom: gcc-glymur: Mark GCC AV1E AHB and XO clocks as critical
-      clk: qcom: av1ecc-glymur: Add AV1E clock controller driver
-
-Joonhoe Kim (1):
-      clk: qcom: gcc-kaanapali: Enable FORCE_MEM_CORE_ON for UFS AXI PHY clock
-
-Kathiravan Thirumoorthy (2):
-      clk: qcom: gcc-ipq5210: add UNIPHY XPCS reset entries
-      clk: qcom: apss-ipq5424: fix 'ipa' typos
-
-Konrad Dybcio (7):
-      dt-bindings: clock: qcom,gcc-sc8280xp: Add USB4 MISC resets
-      clk: qcom: gcc-sc8280xp: Describe USB4 MISC resets
-      clk: qcom: gcc-sc8280xp: Keep USB4 uC memory powered
-      dt-bindings: clock: qcom,glymur-gcc: Add missing USB4 resets
-      clk: qcom: gcc-glymur: Add missing USB4 resets
-      clk: qcom: gcc-glymur: Set FORCE_MEM_ON for USB4 uC clocks
-      clk: qcom: gcc-glymur: Convert USB4 clocks to use phymux ops
-
-Krzysztof Kozlowski (7):
-      dt-bindings: clock: qcom,sm6375-gcc: Merge SM7150 into SM6375 (remainder)
-      clk: qcom: apss-ipq5424: Drop unused qcom,ids.h include
-      clk: qcom: Enable MSM8917 GCC by default
-      clk: qcom: Consistently enable MSM8939, MDM9615, SAR2130P and SDX65
-      clk: qcom: Drop redundant ARM and ARM64 dependency on IPQ_GCC_5018
-      clk: qcom: Consistently handle MSM8996 and SAR2130P
-      clk: qcom: hawi: Constify known static data
-
-Luo Jie (2):
-      dt-bindings: clock: qcom: Add NSS clock controller for IPQ5210 SoC
-      clk: qcom: Add NSS clock controller driver for IPQ5210 SoC
-
-Marek Szyprowski (1):
-      clk: qcom: gcc-sc7280: Use retention for PCIe0 power domain
-
-Petr Vorel (1):
-      dt-bindings: clock: qcom: Mention also SM7225
-
-Qiang Yu (1):
-      clk: qcom: gcc: Set FORCE_MEM_CORE_ON/FORCE_PERIPH_CORE_ON for PCIe pipe clocks
-
-Robert Marko (3):
-      dt-bindings: clocks: qcom,gcc-ipq8074: Allow CMN PLL bias clocks
-      clk: qcom: ipq-cmn-pll: Correct IPQ8074 NSS NoC rate
-      clk: qcom: gcc-ipq8074: Align CMN PLL inputs with binding
-
-Roman Linev (1):
-      clk: qcom: dispcc-sm8250: Don't park mdp_clk_src at registration
-
-Sarath Ganapathiraju (2):
-      dt-bindings: clock: qcom: Add LPASS VA CSR HeartBeat pulse clock
-      clk: qcom: Add LPASS VA CSR heartbeat pulse clock
-
-Shawn Guo (1):
-      dt-bindings: clock: qcom,sm8450-videocc: Fix clock inputs for Glymur
-
-Srinivas Kandagatla (4):
-      dt-bindings: clock: qcom: Add LPASS AUDIOCC reset controller for Glymur
-      dt-bindings: clock: qcom: Add LPASSCC reset controller for Glymur
-      clk: qcom: Add lpass audio clock controller driver for Glymur
-      clk: qcom: Add lpass clock controller driver for Glymur
-
-Stanislav Aleksandrov (5):
-      dt-bindings: clock: qcom: document the Halliday RPMh Clock Controller
-      clk: qcom: rpmh: Add support for RPMh clocks on Halliday
-      dt-bindings: clock: qcom: document the Halliday Global Clock Controller
-      clk: qcom: common: Register clk_ref clocks from qcom_cc_desc
-      clk: qcom: Add support for Global clock controller on Halliday
-
-Sushmit Singh Rathore (3):
-      clk: qcom: gcc-sm8450: Parent the eUSB3 clkref to bi_tcxo
-      clk: qcom: camcc-sm8450: Retain flops across camera GDSC collapse
-      clk: qcom: camcc-sm8450: Park the camera RCGs when they are disabled
-
-Taniya Das (9):
-      dt-bindings: clock: qcom: document the Nord DPRX Clock Controller
-      clk: qcom: camcc-nord: Correct camera clock source tables
-      clk: qcom: clk-alpha-pll: fix Zonda L value rounding
-      clk: qcom: clk-alpha-pll: support a 28-bit ALPHA_VAL width
-      clk: qcom: dprxcc: Add Nord DPRX clock controller support
-      dt-bindings: clock: qcom: Add I2C and TSC clocks for Nord
-      clk: qcom: segcc-nord: Add I2C and TSC clock support
-      dt-bindings: clock: qcom: add Shikra PWM XO512 source clock
-      clk: qcom: gcc-shikra: add PWM XO512 source clock
-
-Tobias Heider (1):
-      clk: qcom: glymur-dispcc: Stop mdss_mdp and mdss_ahb clk_src from getting parked
-
-Venkat Yadlapati (2):
-      dt-bindings: clock: qcom: sm8450-gpucc: Add Molokai GPU clock controller
-      clk: qcom: gpucc-kaanapali: Add support for Molokai
-
-Vladimir Zapolskiy (6):
-      clk: qcom: camcc-sm8450: Use clk_rcg2_shared_ops for RCGs
-      clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
-      clk: qcom: camcc-sc8280xp: Remove unused PLL2 AUX parent of MCLK RCGs
-      dt-bindings: clock: qcom: Add SM8350 camera clock controller
-      clk: qcom: clk-alpha-pll: Add Lucid 5LPE PLL type
-      clk: qcom: Add SM8350 camera clock controller driver
-
-Vladyslav Tymoshchuk (1):
-      clk: qcom: gcc-sm8750: Use retention for USB power domains
-
-Wenmeng Liu (1):
-      clk: qcom: camcc-x1e80100: Use clk_rcg2_shared_ops for PLL sourced RCGs
-
-Zhongyuan Zhang (1):
-      clk: qcom: gcc-sm8550: Do not turn off USB GDSCs during gdsc_disable()
-
- .../bindings/clock/qcom,gcc-ipq8074.yaml           |    6 +
- .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |    4 +-
- .../devicetree/bindings/clock/qcom,gpucc.yaml      |    2 +
- .../bindings/clock/qcom,halliday-gcc.yaml          |   84 +
- .../bindings/clock/qcom,hawi-lpass-va-csr.yaml     |   62 +
- .../bindings/clock/qcom,ipq9574-nsscc.yaml         |   47 +-
- .../bindings/clock/qcom,msm8996-apcc.yaml          |    7 +-
- .../bindings/clock/qcom,nord-dprxcc.yaml           |   67 +
- .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    2 +
- .../bindings/clock/qcom,sc8280xp-lpasscc.yaml      |    8 +-
- .../devicetree/bindings/clock/qcom,seca-negcc.yaml |   61 +
- .../devicetree/bindings/clock/qcom,seca-nwgcc.yaml |   69 +
- .../devicetree/bindings/clock/qcom,seca-tcsr.yaml  |   64 +
- .../devicetree/bindings/clock/qcom,sm6375-gcc.yaml |    4 +-
- .../bindings/clock/qcom,sm8350-camcc.yaml          |   69 +
- .../bindings/clock/qcom,sm8450-gpucc.yaml          |    1 +
- .../bindings/clock/qcom,sm8450-videocc.yaml        |   28 +-
- drivers/clk/qcom/Kconfig                           |  129 +-
- drivers/clk/qcom/Makefile                          |   10 +
- drivers/clk/qcom/apss-ipq5424.c                    |   11 +-
- drivers/clk/qcom/av1ecc-glymur.c                   |  393 +++
- drivers/clk/qcom/camcc-nord.c                      |   22 +-
- drivers/clk/qcom/camcc-sc8280xp.c                  |    3 -
- drivers/clk/qcom/camcc-sm8350.c                    | 2646 +++++++++++++++
- drivers/clk/qcom/camcc-sm8450.c                    |  115 +-
- drivers/clk/qcom/camcc-x1e80100.c                  |   34 +-
- drivers/clk/qcom/clk-alpha-pll.c                   |   29 +-
- drivers/clk/qcom/clk-alpha-pll.h                   |    4 +
- drivers/clk/qcom/clk-cbf-8996.c                    |   10 +-
- drivers/clk/qcom/clk-cpu-8996.c                    |   36 +-
- drivers/clk/qcom/clk-rcg2.c                        |   21 +-
- drivers/clk/qcom/clk-ref.c                         |   90 +-
- drivers/clk/qcom/clk-rpmh.c                        |   23 +
- drivers/clk/qcom/common.c                          |   68 +-
- drivers/clk/qcom/common.h                          |    9 +
- drivers/clk/qcom/dispcc-glymur.c                   |    4 +-
- drivers/clk/qcom/dispcc-sm8250.c                   |    2 +-
- drivers/clk/qcom/dprxcc0-nord.c                    |  441 +++
- drivers/clk/qcom/dprxcc1-nord.c                    |  440 +++
- drivers/clk/qcom/gcc-eliza.c                       |    8 +-
- drivers/clk/qcom/gcc-glymur.c                      |  227 +-
- drivers/clk/qcom/gcc-halliday.c                    | 3533 ++++++++++++++++++++
- drivers/clk/qcom/gcc-ipq5018.c                     |    6 +-
- drivers/clk/qcom/gcc-ipq5210.c                     |    3 +
- drivers/clk/qcom/gcc-ipq8074.c                     |   16 +-
- drivers/clk/qcom/gcc-kaanapali.c                   |    4 +
- drivers/clk/qcom/gcc-msm8998.c                     |   69 +-
- drivers/clk/qcom/gcc-nord.c                        |   13 +
- drivers/clk/qcom/gcc-qcs615.c                      |    4 +-
- drivers/clk/qcom/gcc-qdu1000.c                     |    3 +
- drivers/clk/qcom/gcc-sa8775p.c                     |    6 +-
- drivers/clk/qcom/gcc-sc7280.c                      |    2 +-
- drivers/clk/qcom/gcc-sc8280xp.c                    |   27 +
- drivers/clk/qcom/gcc-sdm660.c                      |   19 +-
- drivers/clk/qcom/gcc-shikra.c                      |   25 +-
- drivers/clk/qcom/gcc-sm6375.c                      |   50 +-
- drivers/clk/qcom/gcc-sm8450.c                      |    4 +
- drivers/clk/qcom/gcc-sm8550.c                      |    4 +-
- drivers/clk/qcom/gcc-sm8750.c                      |    4 +-
- drivers/clk/qcom/gpucc-hawi.c                      |    4 +-
- drivers/clk/qcom/gpucc-kaanapali.c                 |   25 +
- drivers/clk/qcom/gpucc-msm8998.c                   |    2 +-
- drivers/clk/qcom/gpucc-sm7250.c                    |  379 +++
- drivers/clk/qcom/ipq-cmn-pll.c                     |    2 +-
- drivers/clk/qcom/lpass-va-csr.c                    |  209 ++
- drivers/clk/qcom/lpassaudiocc-sc7280.c             |    4 +
- drivers/clk/qcom/lpasscc-glymur.c                  |   89 +
- drivers/clk/qcom/mmcc-msm8960.c                    |    3 +-
- drivers/clk/qcom/mmcc-msm8996.c                    |    2 +-
- drivers/clk/qcom/mmcc-sdm660.c                     |    8 +-
- drivers/clk/qcom/negcc-nord.c                      |    5 +
- drivers/clk/qcom/negcc-seca.c                      | 1458 ++++++++
- drivers/clk/qcom/nsscc-ipq5210.c                   | 2201 ++++++++++++
- drivers/clk/qcom/nwgcc-seca.c                      | 2138 ++++++++++++
- drivers/clk/qcom/segcc-nord.c                      |  135 +
- drivers/clk/qcom/tcsrcc-seca.c                     |  147 +
- drivers/clk/qcom/videocc-hawi.c                    |    2 +-
- include/dt-bindings/clock/qcom,gcc-sc8280xp.h      |   20 +
- include/dt-bindings/clock/qcom,glymur-av1ecc.h     |   35 +
- include/dt-bindings/clock/qcom,glymur-gcc.h        |   36 +
- include/dt-bindings/clock/qcom,glymur-lpasscc.h    |   19 +
- include/dt-bindings/clock/qcom,halliday-gcc.h      |  249 ++
- include/dt-bindings/clock/qcom,ipq5210-nsscc.h     |  106 +
- include/dt-bindings/clock/qcom,nord-dprxcc.h       |   27 +
- include/dt-bindings/clock/qcom,nord-segcc.h        |    9 +
- include/dt-bindings/clock/qcom,seca-negcc.h        |   98 +
- include/dt-bindings/clock/qcom,seca-nwgcc.h        |  144 +
- include/dt-bindings/clock/qcom,seca-tcsrcc.h       |   25 +
- include/dt-bindings/clock/qcom,shikra-gcc.h        |    1 +
- include/dt-bindings/clock/qcom,sm7250-gpucc.h      |   36 +
- include/dt-bindings/clock/qcom,sm8350-camcc.h      |  149 +
- include/dt-bindings/interconnect/qcom,ipq5210.h    |   18 +
- include/dt-bindings/reset/qcom,ipq5210-nsscc.h     |   60 +
- 93 files changed, 16546 insertions(+), 451 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/clock/qcom,halliday-gcc.yaml
- create mode 100644 Documentation/devicetree/bindings/clock/qcom,hawi-lpass-va-csr.yaml
- create mode 100644 Documentation/devicetree/bindings/clock/qcom,nord-dprxcc.yaml
- create mode 100644 Documentation/devicetree/bindings/clock/qcom,seca-negcc.yaml
- create mode 100644 Documentation/devicetree/bindings/clock/qcom,seca-nwgcc.yaml
- create mode 100644 Documentation/devicetree/bindings/clock/qcom,seca-tcsr.yaml
- create mode 100644 Documentation/devicetree/bindings/clock/qcom,sm8350-camcc.yaml
- create mode 100644 drivers/clk/qcom/av1ecc-glymur.c
- create mode 100644 drivers/clk/qcom/camcc-sm8350.c
- create mode 100644 drivers/clk/qcom/dprxcc0-nord.c
- create mode 100644 drivers/clk/qcom/dprxcc1-nord.c
- create mode 100644 drivers/clk/qcom/gcc-halliday.c
- create mode 100644 drivers/clk/qcom/gpucc-sm7250.c
- create mode 100644 drivers/clk/qcom/lpass-va-csr.c
- create mode 100644 drivers/clk/qcom/lpasscc-glymur.c
- create mode 100644 drivers/clk/qcom/negcc-seca.c
- create mode 100644 drivers/clk/qcom/nsscc-ipq5210.c
- create mode 100644 drivers/clk/qcom/nwgcc-seca.c
- create mode 100644 drivers/clk/qcom/tcsrcc-seca.c
- create mode 100644 include/dt-bindings/clock/qcom,glymur-av1ecc.h
- create mode 100644 include/dt-bindings/clock/qcom,glymur-lpasscc.h
- create mode 100644 include/dt-bindings/clock/qcom,halliday-gcc.h
- create mode 100644 include/dt-bindings/clock/qcom,ipq5210-nsscc.h
- create mode 100644 include/dt-bindings/clock/qcom,nord-dprxcc.h
- create mode 100644 include/dt-bindings/clock/qcom,seca-negcc.h
- create mode 100644 include/dt-bindings/clock/qcom,seca-nwgcc.h
- create mode 100644 include/dt-bindings/clock/qcom,seca-tcsrcc.h
- create mode 100644 include/dt-bindings/clock/qcom,sm7250-gpucc.h
- create mode 100644 include/dt-bindings/clock/qcom,sm8350-camcc.h
- create mode 100644 include/dt-bindings/interconnect/qcom,ipq5210.h
- create mode 100644 include/dt-bindings/reset/qcom,ipq5210-nsscc.h
 
