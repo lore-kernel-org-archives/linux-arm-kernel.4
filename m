@@ -2,76 +2,122 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6A3606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01EA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:53:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l6539mWX;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MtCxF43M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fm+dGaAq;
+	dkim=pass (2048-bit key, unprotected) header.d=stek29.rocks header.i=@stek29.rocks header.a=rsa-sha256 header.s=fm3 header.b=Bcvk+F01;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xud+6+So
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gEG2N3scfATp1GqAY3tXPVS4B50QoYkujJqZLtRlq20=; b=l6539mWXWifVeY
-	nxIakaBUedGmeddrnQXeFUxbU98CFi5UjYmXVBdQ//Adt/HuqSYDIcgpdu+ll+SpgDYo4PjXR1sne
-	E+R+AW/6dHBRM4DoWUBstqzNl1ET4E+oDdlr5rJ8uInGS3fUzOvBkRpwtJUGvWEdUtekjbXgM2vCi
-	Zts02IoxfFllKPzsREAxR6PtMSGaZfan8cLFjguScYHJJiLnBCvpR3r9tVrIevV3jcHkvKh4zzZKn
-	q9eW0lXCwo5G7lsNkBBUDVejUSpRlqVetzIBH8WECN9m7VrMvnAqqClMiIDaku6YZwFBqIkniHlHQ
-	n6DsIe8mThAewvrXWl2Q==;
+	List-Owner; bh=GSORCd7MaTXGT5nk+aykLf0Lv2RQYPdVgdKUIHxSx/o=; b=fm+dGaAqc/bqjH
+	1/zsyrXbd0XGIZw+Em2fupRVUGkPrPsHtUJgerfINr8UKWlfHss0Jkm69/1QingqQOousBLPHAauI
+	I3xeLLiat+1Y7SPmGMN1deakm3ycChPDGVmZnf5NaeiSYunItdn1Ec9Gfc19H6LQ57+C0+oMlmQPo
+	toCPp1Ifdn1kQKXRAbQLwfs4IvZ22KtHNdWnEq01tTXYpVbhF5OCsX+bapvv93ccqzdqUGn11EHcR
+	yDJDsXziMYJnaqqTXr4Ni4YnFZp09JiGv0O/p92Wo6611tIpQiSRpP+5l9wNFIRmmuhSOI5R6HeyJ
+	Om8fuTy8zHXo6OQQBl4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyBG-00000000TxF-2w4I;
-	Fri, 11 Dec 2026 10:48:50 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xbyFM-00000000Ugs-0qiO;
+	Fri, 11 Dec 2026 10:53:04 +0000
+Received: from fout-a4-smtp.messagingengine.com ([103.168.172.147])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyB9-00000000TpS-31FD
+	id 1xbyFI-00000000UfB-36Se
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 10:48:45 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6E2744E41968;
-	Fri, 11 Dec 2026 10:48:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 38AAC60223;
-	Fri, 11 Dec 2026 10:48:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 501FF11ED01B5;
-	Fri, 11 Dec 2026 11:48:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796986119; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=gEG2N3scfATp1GqAY3tXPVS4B50QoYkujJqZLtRlq20=;
-	b=MtCxF43MlWPGpqmsrnyKz5KmJAwFRNzzg6FxOdMmjFkwGowfl2uNIPHTRTPTUI35f1P0qB
-	rdEX/oRMKo3hy7It/RroWzlqYU25gM06v0dz2R9M/jR3diXEQczRWbMMF0Vms6oseztOEU
-	CI/Ip9Xd8JKhbvlGGZQKCtZVkCDbvgZXfxuIFTEsRkS9zODxEW3QPWIwdevw4v5b4MHD/N
-	Icl03ukstu3eJSLrQbBzLErsvFLn1qLQ/eAYDVdX7EOcqNYnwbRlG/Z6RpPSUuiilOj1EB
-	DA2Gyd9XpIythtP1Q3rwT8HbHaeqPvI28AKUnfwWg2Nd9M/kaAcbVu8FtJBYoQ==
-Message-ID: <d91c7446-885e-412a-89af-556e934ed91c@bootlin.com>
-Date: Fri, 11 Dec 2026 11:48:32 +0100
+	Fri, 11 Dec 2026 10:53:02 +0000
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id E6A64EC0379
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 05:52:56 -0500 (EST)
+Received: from phl-imap-18 ([10.202.2.89])
+  by phl-compute-06.internal (MEProxy); Fri, 11 Dec 2026 05:52:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stek29.rocks; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796986376;
+	 x=1797072776; bh=GSORCd7MaTXGT5nk+aykLf0Lv2RQYPdVgdKUIHxSx/o=; b=
+	Bcvk+F01U/JAZjxxXIcHc3t6FhJzwhIKKsCgC403QWEeImp0brfn0Ao40BJ4EGyz
+	LS1cwRPb1USLKsJWybo3pPUCzmRREBVoH27L3vT5Swi1IXH6C7fvVSvh5gtpvO/j
+	x4i9HqsvlGC0J6pqeE6F2tN8vTfLjjjfW04A1DwdyKgD0gu+djhOdWrrc/kbmuym
+	VUWvNpR3m+BykgMTQUwsPaV2oYO6WNPANIEv3eFlaIpgODKtECseDtsZcSYctmRv
+	gXYFtCJJI+WLWr3+53ZiBHoyZl09dag1S+pL4NeSONjK828qOtOiI8YUMU697V1W
+	kFI8A4S/dd5Eolv5c2CM6A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796986376; x=
+	1797072776; bh=GSORCd7MaTXGT5nk+aykLf0Lv2RQYPdVgdKUIHxSx/o=; b=x
+	ud+6+SokSjHOqOvW4oEpbtQcLTWljkpaB2s8CdFyjOqA8S8KRhYeSUglpA/TXiim
+	seEhihGvW6VFafd7npvbFbKsROYAm6V+1q1BwhWx6fj9hytvBnAIz30Ym+H363iX
+	CRojLzpmBNfaOEErYoyRHux/xtTJk7Z7WFAu2x+ExFmY/HXw7Uk6cB8pXiRTJdGZ
+	zn9VFiShyeyHOCmYa90ckellBLkqIbbKwexYb5pLcCfKn1MAedHIJlTZNllyaJ4U
+	IZlZtAsBRMyv0sMDxbHoaPDOBZ054BuP4bUuqzLcH0RKz1/LjR4fcBc0D5Q8Op0S
+	EYPRJgr4Mnlhgl1/fJBcg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=stek29.rocks a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796986376; d=stek29.rocks;
+	mf=PGltc2VsZmlzaEBzdGVrMjkucm9ja3M+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:TxbOXYu2+V1m09cG3MjRSo+Fiu31O8l8pVniHJr3fIkn5ZM
+	fa0OaWrsAU3xv628zRCdTGZQZKsQh6gcHRFRJx9Gv3/SzBrRUUHvHx1CkZo5fClx
+	XmZQKu8yX/JYMHlEZ4UO/dY+SO/EBxP54tr41K2ZOcb/5mk92l7JQQCIATliNuwr
+	MD3SBeGhBrPh5zmbWaVUpcPHWnGJMaDGkHzPQUMt3rwo6l2MFND9pp+Wjc+lHInE
+	RjvVPRQNujQFmBzl2U9imvsPP5WLcR6DaYDsH4x1rxD2YCj/VfNe9ylyPmS/6xbR
+	W7VTncM3dTQyIv+YhzpxLJqRdFv4eMmgmn4KBrg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:70kVC7wlQYy7Pqo73KoEWAdCkgEeVDD59OrtFahGz+E=:kHxfEamJ4+mtZG6EPecRk/o8WmvrOpSGeZiqvouP8UY=;
+X-ME-Sender: <xms:CNYba3B-QYm83bl5TZO-txSxEtAqX8nfW-2IqgHUPq9BzEGoyLRv9A>
+    <xme:CNYba4VJStN3xs1jnKfGO0kIwJnX3HbjAgzSEbkLbAXQriQCFwQ9HuCdPfh3Qcvjz
+    CHqOIva6u2SXJwiMj8ACQOn5RIY6svjsrfV-GWGhmDEXOWgdOqWjLgu>
+X-ME-Proxy-Cause: dmFkZTEmgruhhD9FQ/AVXRj+iXxG0blNUJbqxJo0fop8F7T7oP9yQB2KciIJtj/iJpvjui
+    EC7bx1niCSPaKs9belPxJHTsiGpNpwSUL5hoZRB7+2sSJWGTfbhbwVnncG6epx08pi5hnF
+    wXfToypnw03bPNQyum+wHAg4Y1F+m7AIO8XXE1OD+g3pgNnF0Zwol4MLbWEkSv9BEZ4t/J
+    5zupn49mgJaJOp/Z0iYF5OIpxkZ5l0BB3YJ06ye19/7sZWowghSZN+o8TIjCSIeQSzJMjR
+    Xu0ubyRXymy2FAuYWGZ6JBeOF51ywKPrmwsdTj+jRZtwprPBUmTc+bDXz2Siiy4ah64UIn
+    OtiPX6BsTd4m9aMvp1vXTbqHpGUTWRzsZ2fYyuTAkCKL0xqnpLkFYUIV6CRL9HyZW/dYuv
+    6SIlhYDJq5hUrp7NwvUxVkj39PcXbBqi5QGrUtUn19Ne3w9/RbJ2GUTnemTnhef9wIrT5A
+    qkJxGvBGP9fl5MYOpJUD8zEtEyt8g2jlXVuG6I7PvN8SqUeOG5hx7GAWYtP/PlwR5nBKYn
+    5RJxJ+dTORWvCA5FGFK64+CnbVxfij8EKF1OUzSYCHvCSWJ+qlbx+fVOTf3lyeogfLwIUQ
+    B5VohDsRQCOZIfMdOLxxn2h0D8NLuCFa4mMFC9D2TUoTPi75AjwLqK96F/hw
+X-ME-Proxy: <xmx:CNYba2iktPwZZngL_S0e6AbwyKRZBPsteMHBNVZmiU7Hwjz3Awqkyw>
+    <xmx:CNYbazlXSxwW-rCzva_Qbp7a31yigfYmS8EkUyFGwOgrGRPZ7WyvbQ>
+    <xmx:CNYbayiSowby4wS_-QuwtBRLIfgkCsjPkhlrkFQ0fXl3bO0h_QJFjg>
+    <xmx:CNYba2EsSmarU0YSYq6IL-hPzFdGM4iHcsRgXtyaytZ1FQDQxV1PAA>
+    <xmx:CNYba7UIcaFm1M_8arqRRL11chkFxNIc5BkeFWAuJgfMrsNB3cE6Zl_q>
+Feedback-ID: i1161465f:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id AF11D15C008C; Fri, 11 Dec 2026 05:52:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-socfpga: complete
- cross-timestamp on ATSNS
-To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Zxyan Zhu <zxyan0222@gmail.com>,
- Rohan G Thomas <rohan.g.thomas@altera.com>,
- Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <20261209121054.695949-1-jjc@jclark.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261209121054.695949-1-jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: AVSb4xXoyI8-
+Date: Fri, 11 Dec 2026 13:52:36 +0300
+From: "Viktor Oreshkin" <imselfish@stek29.rocks>
+To: "Joachim Eastwood" <joachim.eastwood@gmail.com>,
+ "Heiko Stuebner" <heiko@sntech.de>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Alexey Charkov" <alchark@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org
+Message-Id: <b58743ea-b48e-455b-9768-9d6b2cd883e3@slotpi18m62>
+In-Reply-To: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
+References: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
+Subject: Re: [PATCH v4 0/2] arm64: dts: rockchip: fix hdmi on rk3588-h96-max-v58
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_024844_496677_CED23C71 
-X-CRM114-Status: GOOD (  27.70  )
+X-CRM114-CacheID: sfid-20261211_025301_100749_17EC553C 
+X-CRM114-Status: GOOD (  26.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,138 +129,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi James,
+Tested v4 on my H96 Max V58, on top of v7.3.8 (Armbian edge), in
+place of my pull-up change.
 
-On 12/9/26 13:10, James Clark wrote:
-> From: Zxyan Zhu <zxyan0222@gmail.com>
-> 
-> On Agilex 5, PTP_SYS_OFFSET_PRECISE can time out if an external
-> timestamp channel is enabled or disabled while it runs, or while the MAC
-> is sending many packets with hardware timestamps. It can also report
-> success with a device time that is not from its own snapshot, if a
-> channel is enabled or disabled while it runs. This has been the case
-> since commit fd8c4f645496 ("net: stmmac: socfpga: Add hardware
-> supported cross-timestamp").
+So SCL had only your pull_none override, and SDA stays at the SoC default.
+Removing the Schmitt trigger on SCL alone was enough for my board.
 
-[...]
+On my 4K monitor, EDID reads reliably, including across hotplug, and
+both 3840x2160@60 and 2560x1440@144 work. HDMI audio (patch 2) still
+works fine in both modes.
 
->  .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 52 +++++++++++++++----
->  1 file changed, 41 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> index 76922cbc4526..ccdaa117ff8d 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> @@ -304,13 +304,15 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
->  	int i, ret;
->  	u32 v;
->  
-> +	mutex_lock(&priv->aux_ts_lock);
->  	/* Both internal crosstimestamping and external triggered event
-> -	 * timestamping cannot be run concurrently.
-> +	 * timestamping cannot be run concurrently: the PTP_ACR mask
-> +	 * programming below would disarm an external channel.
->  	 */
-> -	if (priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN)
-> +	if (priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN) {
-> +		mutex_unlock(&priv->aux_ts_lock);
->  		return -EBUSY;
-> -
-> -	mutex_lock(&priv->aux_ts_lock);
-> +	}
->  	/* Enable Internal snapshot trigger */
->  	acr_value = readl(ptpaddr + PTP_ACR);
->  	acr_value &= ~PTP_ACR_MASK;
-> @@ -337,8 +339,21 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
->  	acr_value = readl(ptpaddr + PTP_ACR);
->  	acr_value |= PTP_ACR_ATSFC;
->  	writel(acr_value, ptpaddr + PTP_ACR);
-> -	/* Release the mutex */
-> -	mutex_unlock(&priv->aux_ts_lock);
-> +
-> +	/* Wait for the FIFO clear, so the poll only sees snapshots from
-> +	 * this trigger.
-> +	 */
-> +	ret = readl_poll_timeout(ptpaddr + PTP_ACR, acr_value,
-> +				 !(acr_value & PTP_ACR_ATSFC), 10, 10000);
-> +	if (ret) {
-> +		acr_value = readl(ptpaddr + PTP_ACR);
-> +		acr_value &= ~PTP_ACR_MASK;
-> +		writel(acr_value, ptpaddr + PTP_ACR);
-> +		mutex_unlock(&priv->aux_ts_lock);
+So, for both patches:
 
-This is done multiple times on the error path, maybe goto an error label ?
+Tested-by: Viktor Oreshkin <imselfish@stek29.rocks>
 
-> +		netdev_err(priv->dev, "%s: Failed to clear snapshot FIFO\n",
-> +			   __func__);
-> +		return ret;
-> +	}
->  
->  	/* Trigger Internal snapshot signal. Create a rising edge by just toggle
->  	 * the GPO0 to low and back to high.
-> @@ -349,10 +364,17 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
->  	gpio_value |= XGMAC_GPIO_GPO0;
->  	writel(gpio_value, ioaddr + XGMAC_GPIO_STATUS);
->  
-> -	/* Poll for time sync operation done */
-> -	ret = readl_poll_timeout(priv->ioaddr + XGMAC_INT_STATUS, v,
-> -				 (v & XGMAC_INT_TSIS), 100, 10000);
-> +	/* Poll ATSNS instead of the transient TSIS: the ATSNS count is
-> +	 * the FIFO level and is not cleared by reading the register.
-> +	 */
-> +	ret = readl_poll_timeout(ioaddr + XGMAC_TIMESTAMP_STATUS, v,
-> +				 FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK, v),
-> +				 100, 10000);
->  	if (ret) {
-> +		acr_value = readl(ptpaddr + PTP_ACR);
-> +		acr_value &= ~PTP_ACR_MASK;
-> +		writel(acr_value, ptpaddr + PTP_ACR);
-> +		mutex_unlock(&priv->aux_ts_lock);
->  		netdev_err(priv->dev, "%s: Wait for time sync operation timeout\n",
->  			   __func__);
->  		return ret;
-> @@ -364,8 +386,7 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
->  		.use_nsecs = false,
->  	};
->  
-> -	num_snapshot = FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK,
-> -				 readl(ioaddr + XGMAC_TIMESTAMP_STATUS));
-> +	num_snapshot = FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK, v);
->  
->  	/* Repeat until the timestamps are from the FIFO last segment */
->  	for (i = 0; i < num_snapshot; i++) {
-> @@ -375,9 +396,18 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
->  		read_unlock_irqrestore(&priv->ptp_lock, flags);
->  	}
->  
-> +	/* Disarm the internal snapshot trigger, so the PTP_ACR mask does
-> +	 * not stay armed behind the software state.
-> +	 */
-> +	acr_value = readl(ptpaddr + PTP_ACR);
-> +	acr_value &= ~PTP_ACR_MASK;
-> +	writel(acr_value, ptpaddr + PTP_ACR);
-> +
->  	get_smtgtime(priv->mii, SMTG_MDIO_ADDR, &smtg_time);
->  	system->cycles = smtg_time;
->  
-> +	mutex_unlock(&priv->aux_ts_lock);
-> +
->  	return 0;
->  }
+Thanks!
 
-As for the intel similarities, I'd say you can leave these out indeed, it's
-not even the same IP core.
-
-Thanks,
-
-Maxime
-
+On 2026-12-10T21:59:11+01:00, Joachim Eastwood via B4 Relay wrote:
+> This patch series is an attempt to fix the broken HDMI out on the H96
+> MAX V58 board. On this board the on-chip DDC controller doesn't manage
+> to read the EDID with the default pinctrl settings on the scl pin. The
+> root cause of this is not known.
+>
+> It was noted in the original submission of H96 MAX V58 [1] that HDMI was
+> untested but was assumed to be working. This is not the case.
+>
+> Patch 1: Remove Schmitt trigger input on scl HDMI pins to make EDID read
+>          work.
+> Patch 2: Enable HDMI sound on the board.
+>
+> Tested on both an old Samsung TV and a more recent LG.
+>
+> Viktor Oreshkin: Could you please test the first patch on your side to
+>                  confirm removing smt on scl works for you as well?
+>
+> Also note that there is no schematics for H96 MAX V58 so it's not
+> possible to see where they screwed up the design. No other board in
+> mainline require this type of workaround.
+>
+> Based on linux-rockchip v7.5-armsoc/dts64 branch.
+>
+> [1]: 
+> https://lore.kernel.org/all/20250108-rk3588-h96-max-v58-v2-0-522301b905d6@gmail.com/
+>
+> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+> ---
+> Changes in v4:
+> - Use label override on scl pin (Heiko and Sashiko)
+> - Turns out that pull-up is not what makes the DDC bus work. Just
+>   removing Schmitt trigger input makes it possible to read the EDID.
+>   There is obviously something wrong with the signal integrity on the
+>   DDC bus on this board.
+> - Link to v3: 
+> https://patch.msgid.link/20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com
+>
+> Changes in v3:
+> - Drop DRM patches since its possible to use dw-hdmi-qp internal i2c.
+>   Thanks to Viktor Oreshkin for figuring out this.
+> - Add patch to enable pull-ups on scl/sda.
+> - Link to v2: 
+> https://patch.msgid.link/20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com
+>
+> Changes in v2:
+> - Select DRM_DISPLAY_CONNECTOR in Kconfig to prevent a possible eternal
+>   probe defer (Sashiko).
+> - Rebased on drm misc next
+> - Link to v1: 
+> https://patch.msgid.link/20261118-dw-hdmi-qp-bridge_attach-v1-0-e370920bc7f3@gmail.com
+>
+> ---
+> Joachim Eastwood (2):
+>       arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
+>       arm64: dts: rockchip: enable hdmi sound on rk3588-h96-max-v58
+>
+>  arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+> ---
+> base-commit: 3130811628a9e030116ea98c9802da48f3a0ba19
+> change-id: 20261115-dw-hdmi-qp-bridge_attach-a3c943a4ac33
+>
+> Best regards,
+> --  
+> Joachim Eastwood <joachim.eastwood@gmail.com>
+>
+>
 
