@@ -2,71 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F08B1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C338B606A685
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:09:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jfuoFs1s;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0U1H9bjR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GzF4W5bt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOdRsZ/x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=EGDXwiyIlIBgOBy+n+To9MS4SLw83pg4zSkuIhFUQZ0=; b=jfuoFs1svt2cVQQS5X2QTvfqG+
-	VhSZVfMzLuYoLnaP/gXMsH+uZwb5KRAxwEd8UOW2gX0Fvl13rnbo6xbEJAA3SybTlct2+F2VS2giA
-	a2ow3rBE2wffqW8bkS9mKfvPIXOzFN9uCehfebVwNOQcY2RG0cY9VFSX8I9F+7bJ2HA0wETUzZtBp
-	LJGHIQdJYlQoPBSTWoGQXepALvpy9PxEgi9YjWREt+ULpcHl+soE3tTZhZusWec++X2n21TyB7x1O
-	E/TRRfKI19269EQOE/hIDVloZKcMLFO1EysP+MhRD964MX+cPpIMsATGrvaNYU07KmuhIQLaio58G
-	1RQlpjpw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=e1Uc0dWnIrcuxuSQ6jQgGLvD601e31Bdj5j1EnEjJMc=; b=GzF4W5bt0shJXV
+	Y0W/yjzl4TVdObmT4G/h65P9HbFhX4qxj6sUnsFym1yo1lpACA4liX8HwQVuGhoVY1hI8zubnMeix
+	/WjeRS07hM0B+Ul61p/nIekx41ktsyqKaORCW7fBShHiYsYFvaR+QC8phbMVAL4GXKalj8X5uRb+E
+	ci484vVIYu4bi18oIMSsncrixYE9Xomfvla/EqQaQ2LBzPSvmdjKW7K8t03BuDfOYLrcSWoCS/Cz4
+	G1RcI5EM3RRwZU5mhNNEzgXCCIX0BjDGM7beHitp7x2XcHKrr2z2wwm23h4FMRLY2li0hRnQ4dpTl
+	fjwSb0mH6XMaV8pElUKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0MW-00000000lmE-36hX;
-	Fri, 11 Dec 2026 13:08:36 +0000
-Received: from xs1.mindbit.ro ([80.86.107.70] helo=mail.mindbit.ro)
+	id 1xc0NA-00000000lsD-3ea2;
+	Fri, 11 Dec 2026 13:09:16 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0MU-00000000llr-0U1t
+	id 1xc0N9-00000000lrk-2y6o
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 13:08:35 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796994507;
-	bh=JxLmIPCsZTadHP9Y+T1mlL6w+bpNkvVah0XrDu3X+HE=;
-	h=From:Date:Subject:To:Cc:From;
-	b=0U1H9bjRNXZ/HVNEiSMLTAVbti/QR3i1SKFRKKg6QK1vrkVTEykkXifQrM2cX4mH1
-	 kWSxtLDNnhfwzKrMoxKS3mKJe5h+ncihak1G5lpGum+ixX9LfmzvULmaOrV4B9+ybE
-	 dHryf6ynn0ZsoemnbZdDiLS39vX+ytYQ9rA4kUaZtrfNNNJ9vhZ9VMf42YksmX4u0o
-	 m3f9nd4ZsXkoHjOF8ZqL0nhGzWaQUTDf+MU2iGjIUWNEZv7sQFktJYXL+51uSr1klZ
-	 rAJXKGhgNcKx6djImh8s1b5D+oKggkJZ6wVqun7j/OZel81jgoKk3Rb8PVukgF09hS
-	 b/HXg7dqaakgg==
-Received: from dog.kanata.rendec.net (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 6381D1C01E4;
-	Fri, 11 Dec 2026 15:08:26 +0200 (EET)
-From: Radu Rendec <radu@rendec.net>
-Date: Fri, 11 Dec 2026 08:08:11 -0500
-Subject: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
- newer kernels
+	Fri, 11 Dec 2026 13:09:15 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 07FFB62BEC
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 13:09:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3301F00A15
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 13:09:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796994554;
+	bh=e1Uc0dWnIrcuxuSQ6jQgGLvD601e31Bdj5j1EnEjJMc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hOdRsZ/xPGdOwIKFGGr9msxwiNivXfmg3tiVwKE0kdIfaO+uFs8JTU03fupMYS1PL
+	 QiCJRgN6tgAwqtIStZlc5G6NX4djRzYmbscBvGVkXFhUwHWhzdEryqkNDS68F38V+3
+	 85Hw8xwMztBK8jBKvJy+Z+maHfp5cEnzZu6gxFzKbMfjlKTzG4Ofx/oXT1Y/SEjeVv
+	 UNM3O/IYyeQkhWkgKHCs3rLnxu4bUFrCtUIMMZ3Qo9S98AbLQqHriWMSQidPF5o0Qq
+	 7D8cBmY5pLi8KMxVUXz4jKA2TkFA1xd7xzA6z2rHoBQW1TgQ8yRKwA1byeeBjPUTBj
+	 DxC4ITwmOOaVQ==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso597245e87.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 05:09:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGabmGTJQUCa9LGbltJ/UIlNbIzTkLtudGU7UJnq+f0OspHhZ6sFX8s57RRj4vO2jCIWebZ7na8HnCzblC56/Lg@lists.infradead.org
+X-Gm-Message-State: AB4q+uHa8PVExJ1XLgwTST3TlKvG9OGl2Oiso9l8mkVH6O0oAPNSDn5w
+	p/cDO4mjxytD3Pu/zjWP8KV8rMmdcMsV1WtHBEyYgVTTT1jPk2ENkMBEZPrbjNzIfAawCtPDU24
+	vqGhsGqfm5/5q+0kANMY/JrfpzXSMLwQ=
+X-Received: by 2002:a05:6512:2255:b0:5be:536e:cfbc with SMTP id
+ 2adb3069b0e04-5c505515e99mr662564e87.17.1796994553466; Fri, 11 Dec 2026
+ 05:09:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
-X-B4-Tracking: v=1; b=H4sIALr1G2sC/x3MPQqAMAxA4atIZgOmg3+r4AFcxUHbVIOopQUpi
- He3OH7Dew8E9sIB2uwBz7cEuc4EyjPQ23yujGKSQRWqJEWEcsT6cMj3jk4L4+rkwrLiZSHbKNN
- YSKnzbCX+2xGGvoPpfT8hiK2iawAAAA==
-X-Change-ID: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, Radu Rendec <radu@rendec.net>
-X-Mailer: b4 0.14.2
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_050834_353316_F34F956C 
-X-CRM114-Status: GOOD (  16.27  )
-X-Spam-Score: -2.1 (--)
+References: <20261205114659.1111076-1-wens@kernel.org>
+In-Reply-To: <20261205114659.1111076-1-wens@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 14:08:59 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkYqdWS1zN2n-g-GWjCG2yzhbVdTP=jjWP=AtOCeFyJjg@mail.gmail.com>
+X-Gm-Features: Aa3M54qVfjiBWDqXjHF9dHi6xNsLVCustb6hNXRrh9aJuvcsqQWPHzMsMpxDAXA
+Message-ID: <CAD++jLkYqdWS1zN2n-g-GWjCG2yzhbVdTP=jjWP=AtOCeFyJjg@mail.gmail.com>
+Subject: Re: [PATCH v2] pinctrl: sunxi: Implement function_is_gpio
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Paul Kocialkowski <paulk@sys-base.io>, Jernej Skrabec <jernej@kernel.org>, 
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	Andre Przywara <andre.przywara@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,74 +79,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
-property") added a root port node, including the "reset-gpios" node,
-which is now present in both the pcie0 node and its nested root port
-node.
+On Sat, Dec 5, 2026 at 12:47=E2=80=AFPM Chen-Yu Tsai <wens@kernel.org> wrot=
+e:
 
-With more recent changes to the GPIO core, the pcie0 initialization
-fails. Because the same GPIO pin is referenced by two different nodes,
-the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
-which fails with -517. The error is propagated through the return path
-of the whole initialization stack, making the pcie0 initialization fail
-too. For the record, this is the (failing) call stack:
-  gpiod_find_and_request
-  devm_fwnode_gpiod_get_index
-  devm_fwnode_gpiod_get
-  pci_host_common_parse_perst
-  pci_host_common_parse_port
-  pci_host_common_parse_ports
-  imx_pcie_host_init
-  dw_pcie_host_init
-  imx_pcie_probe
+> From: Paul Kocialkowski <paulk@sys-base.io>
+>
+> The function_is_gpio pinmux op allows the core to find out whether a
+> GPIO can be safely requested from a pinctrl property and requested as a
+> GPIO at the same time.
+>
+> This is especially useful to request a GPIO with a particular drive
+> strength, which would otherwise not be possible on strict sunxi pin
+> controllers.
+>
+> Match the "gpio_in" and "gpio_out" function names explicitly.
+>
+> Signed-off-by: Paul Kocialkowski <paulk@sys-base.io>
+> [wens@kernel.org: Match explicit function names]
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
-Remove the legacy "reset-gpios" node immediately under the pcie0 node.
-This breaks compatibility with older kernels.
+Patch applied for v7.5.
 
-Signed-off-by: Radu Rendec <radu@rendec.net>
----
-I'm sending this as a RFC because I'm not convinced it's the right way
-to fix the issue. Clearly the "reset-gpio" was kept in its original
-place to preserve compatibility with older kernels, which is now broken
-by the fix. But I don't have a better idea.
-
-One thing that comes to mind is that perhaps the GPIO core should not
-set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
-one is a descendant of the other. But that sounds more like a hack and
-it can easily create confusion and/or problems when that scenario is
-intentional and the GPIO pin really is used by both nodes.
----
- arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e4985e187d7a2406f5fa 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-@@ -819,8 +819,6 @@ &pcie_phy {
- &pcie0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_pcie0>;
--	/* This property is deprecated, use reset-gpios from the Root Port node. */
--	reset-gpio = <&gpio2 7 GPIO_ACTIVE_LOW>;
- 	/* This property is deprecated, use power supply from the Root Port node. */
- 	vpcie-supply = <&reg_pcie0>;
- 	vpcie3v3aux-supply = <&reg_pcie0>;
-
----
-base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
-
-Best regards,
--- 
-Radu Rendec <radu@rendec.net>
-
+Yours,
+Linus Walleij
 
