@@ -2,67 +2,185 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A774606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 05:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC681606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 05:45:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sVnvkHvf;
-	dkim=pass (1024-bit key) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=Tpi2Ri+g;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=rNzbr+1A
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W3zqs1RI;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=cm8TnSOo;
+	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=VHtSa0q2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Date:Content-Transfer-Encoding:Message-ID:Subject:Cc:To:From:References:
-	In-Reply-To:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KMUYhMVsIjzv74I4rcXRoAB/i4CQ64y4NhnqeNwUD3U=; b=sVnvkHvfL4mKhX
-	Na1YeGlTWPgltI9ViIufhk1YdiSd339lKK3G+McWYRYN3nUBSpaoEwRGLy0lytdq6X9NTHoJadOX/
-	cRVLr6AAQ26nMDKWupQt0fpIef2gA8NfQi2oP0er6nCrTka2S5stTSc31nrykAlklovLgLo+hUQR8
-	EyWwLWrs2gB4GqrjnDWNJAZk8myJe6vBWk7vmqNZTxATQegvxNDg1kkMO60aRA0xE5dwtqdn8579c
-	tOZTtsJVeJkVMjQGqVhc1dRdJxYhu71qr+vtoKcNUGdVMu5xmo1DN5YbEw43yS5iCyvv6i1onC4dU
-	enOd74l/KC12xC0jvKWg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Ss8S8M4nAzbjOGrE2tlMnK13qSPuYC4LixFI7RVhd1k=; b=W3zqs1RIYDp6gy8VQcZ8dzKBW4
+	uvV/8eeIihi0oXzoxKEepQA49ilu8qLmTZ/04lpa44/GH/pccUGVc7GMIkbyrruOd5U2uMM5lUipX
+	QL36Z1XquiESjzBBYzXrm1zEyzh/WOXMY/aCyofD/EogfsK1JkgKeugxX6/8HwwGaUf68nLrvKhww
+	L82ZeZlky6h7L6KZ0mCeoGEB/dZ8NWPODBwJ1fkT0hCuD5BQyJPHZXyFMnaxkZDiX++L0wb9q6B9Y
+	HLauhANbqvHMR0vHAMQn7vIQ50RNyCABktluvNg2kEyyY24D34C3/hywzfpw+1eX710WTqLG/qdCY
+	vdXzavIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtMN-0000000HLcB-1yY0;
-	Fri, 11 Dec 2026 05:39:59 +0000
-Received: from a11-162.smtp-out.amazonses.com ([54.240.11.162])
+	id 1xbtRb-0000000HM64-1jSw;
+	Fri, 11 Dec 2026 05:45:23 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtMH-0000000HLXZ-3jsi;
-	Fri, 11 Dec 2026 05:39:56 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=asailor.org; t=1796967591;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=o2Mv6IopQ7IAbF7MMELXyVi4OKDRiNVUT4D9Ygy49yw=;
-	b=Tpi2Ri+gKwoFrl7/Ez3lIOZniCz3ZgDDB6gokEsyewKn89hy4gcZAV38GnFx/mFJ
-	3Pvk6M0DKv6yVO17SHGXTtgqOAVgaBlFlFImIOw5UdUuHTTeVAniEWQAy7aakxJF/fH
-	MlrsPWO3zbR6BqoSSiA0LouWfsbAlZwGYkXe7gUs=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796967591;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=o2Mv6IopQ7IAbF7MMELXyVi4OKDRiNVUT4D9Ygy49yw=;
-	b=rNzbr+1AiR9vtvTmehocqwyOUHmGoFH+UGkqXO0K/89gjAFs+S/qf9wuphnbHTNK
-	KrfX1Ndv3Hrz9Nr+M+du1a3RlL+K8Heph4J01VP/dwCYh+IZNujVMJMbzQWS0tx+6bU
-	9nueO75j2i2TizL4H7rE8CSoiGLLPAO2XKIdROmc=
-In-Reply-To: <010001a2639c7236-3ae4d8cc-1534-4f3f-b19d-a0ef3c4232f1-000000@email.amazonses.com>
-References: <010001a2639c7236-3ae4d8cc-1534-4f3f-b19d-a0ef3c4232f1-000000@email.amazonses.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-From: Aethersailor <me@asailor.org>
-To: heiko@sntech.de, devicetree@vger.kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
-Message-ID: <010001a2639d6d46-765a31b9-8895-488c-af05-1222e187d9e3-000000@email.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 11 Dec 2026 05:39:51 +0000
+	id 1xbtRY-0000000HM5J-1db6;
+	Fri, 11 Dec 2026 05:45:21 +0000
+X-UUID: 0958f6caf52611f1a36277631523a8d6-20261210
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=Ss8S8M4nAzbjOGrE2tlMnK13qSPuYC4LixFI7RVhd1k=;
+	b=cm8TnSOoSOCzub6oHkr48bZrlMmLFUX0inG6lZiVWrr8/KX1ESsSvGZwNPAUMpwVyIEITKnRwFEL45Zv5XYzBIMr18+McBjFgOJuIh2YTu2JR2NJzmjOaYL4NMCy028Vpd9kK0Td1uF821xYOJ7t2i5z52KKIswP7JRwfgeCsFY=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:55762d8d-9c8c-4446-870d-b87e03376420,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:6374a9cc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|51|99,EDM:-3,IP:nil,URL:0,File:130|132,RT:0,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0958f6caf52611f1a36277631523a8d6-20261210
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
+	(envelope-from <chunfeng.yun@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 675189859; Thu, 10 Dec 2026 22:45:13 -0700
+Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
+ mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 11 Dec 2026 13:45:11 +0800
+Received: from SI4PR04CU002.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 13:45:11 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CbVZti2ukilR775lHPUgXDAEYF5Z8d8aB9qhus1FqOubgXxPK1D5RFjrHDEm4NDAXzV5BvhxV8b0QjW8+WFIduINVrobmW8wMsskWvsmiv54Z5TfopypYwFMI8EYlYPxJJD70dNFu629owuKJXuRCZsXYTakUrIzIX67eeanWV9Lnr4enkPaFuvq0bchCCTZ5zTn2OgGL10G8BTfBpVldZ7HRfT6SYuH1eCuJvAEhbIXZcSzKA5lp9fIDH3lj1GIlQ9sCfjdUk+ovaRPK0/GJH0fBcBR5mRHreM5OITcwUe0sVxl60vqZp0gAfVKa3IWTzR+SYpRZyins5zSlgyy4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ss8S8M4nAzbjOGrE2tlMnK13qSPuYC4LixFI7RVhd1k=;
+ b=Rl8A3Arv6iWqJ/MTMzefussB9LQJEFcJ+xX50A1vFMT0kgyGThEUeEXRga+WzYofXTwcKGraRF1vDOZfTXifQ0y1E1RBvtXFVXeuncE3IO8E4J6vRJDOjytNs5kFscjAYo10inp5+ugAsXu8E/Hwb5e4haD6EaChySDrJkYi/LV4EzsoXSXP9kFbx+UP7aJHYW8iusdxbdaPFIboZs71clRsiPR0vSoucv25gT5rngsZiqqQJ3IhCBKXddEIqXS6tbofgtd/fPgqcWru5CGsCqPLC4LvF0BcfoWumkSfEnfWV6ihMj3RkCCsoDyoV5PLdR7jyq9epmmICw799v6W1g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ss8S8M4nAzbjOGrE2tlMnK13qSPuYC4LixFI7RVhd1k=;
+ b=VHtSa0q2vQUnSlGZkJhQUK0cw4UP8kHXxai4qfwzsXqA0azWELB39v1r/DaOkDTeeZODCKl/d+nNR1tAXWXEac/bm5SQzJZUnCk/N6doyp9aLy7Br3ZJX5HffeUgbL9CYfzpCTVv1gseq/77Z+LNhdgzy/tGif9iNqAbWa8yMIA=
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com (2603:1096:604:471::11)
+ by TYZPR03MB6623.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 05:45:08 +0000
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02]) by OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 05:45:08 +0000
+From: =?utf-8?B?Q2h1bmZlbmcgWXVuICjkupHmmKXls7Ap?= <Chunfeng.Yun@mediatek.com>
+To: "westeri@kernel.org" <westeri@kernel.org>
+CC: "konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "AngeloGioacchino
+ Del Regno" <angelogioacchino.delregno@collabora.com>, "YehezkelShB@gmail.com"
+	<YehezkelShB@gmail.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "mika.westerberg@linux.intel.com"
+	<mika.westerberg@linux.intel.com>, "sven@kernel.org" <sven@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "andreas.noever@gmail.com"
+	<andreas.noever@gmail.com>, "matthias.bgg@gmail.com"
+	<matthias.bgg@gmail.com>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v4 00/14] thunderbolt: Add platform NHI driver and
+ modularize PCIe NHI
+Thread-Topic: [PATCH v4 00/14] thunderbolt: Add platform NHI driver and
+ modularize PCIe NHI
+Thread-Index: AQHdhJNiqtwCIDvLfUuJ8xiukEYJ07dUQxeAgAGwLICAAGepAIABAXkA
+Date: Fri, 11 Dec 2026 05:45:07 +0000
+Message-ID: <672879474ec30ff20775765f5917f87d6fd41d0f.camel@mediatek.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+	 <20261209062545.GF210128@black.igk.intel.com>
+	 <84e49d1e00fd7cf5e8e24e2a6d289e3048c6a59d.camel@mediatek.com>
+	 <20261210142334.GC14338@thinkpad>
+In-Reply-To: <20261210142334.GC14338@thinkpad>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ms-traffictypediagnostic: OSNPR03MB9677:EE_|TYZPR03MB6623:EE_
+x-ms-publictraffictype: Email
+client-request-id: 89263904-ad45-4d68-a42f-9404b6480737
+request-id: 5c4f62a0-b139-4452-898b-08df5749ea02
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|11063799006|56012099006|4143699003|6133799003|3023799007|18002099003|22082099003|10067099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261021121427099003|261102123227099003|261026121527099003;
+x-microsoft-antispam-message-info: XJDSmrpRr13tfHYPaTrrMP4GLiXhv9bG6j+JLQ9J2QlHVZgXKaeSR5kEpZMK6IiDmUoxbwjT/ONrK/DsRhu4BWHNYzeXEHsZcPGkbKmYTPzVkC5F8nPQb/2oMg59nd+cunlrzeXSkUVLqXO1uPnDSdfBTMyyVMjjzUgLyd7lUOqnPRviOgLOcVPbpxmNymaZq0HYsd+Y/NOcBcXJJifDd9ti4aLDQxQ3Rttm7jxSAPKvH1Z6BYWMD/2cb2ciFgYoLrfP9QyZ3BLFHW9561dEqZyaZiibQW/0yNNFqbz8klFZBb6vdH/8ZcjRqNSyQq8M+/1gGHXaOA4Iy60J3RrMXV4LQU6BVJuDtmjjgwE8Ufq/Ui1dqXpiqoougutNajoazuBwtv1MyKL14EJVhDJvFjn2FvPeDvyKK1/EVvFfADtbt2BV1yaAXDxI6wRLBnHVnR9i0vvP4066mQXA6GqvvCqGg8LYM5RFbQ+dGSXPqoe1RGdisn9JnS4vi/oSur2HDmMmfYP3rCC4TfygN2tVH3+CCS5u5Xqyc+MxyuD/9omvjn0QCLkBCmuWLJV7zEPRQdB/2HC1VGETjFqeD/pWuKaRkF4l+hK3JJPWIHCHqV4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(11063799006)(56012099006)(4143699003)(6133799003)(3023799007)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261026121527099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?azNNQm1TbjBTRHRBckhnYWpGUnh0OG85a3RxM2NWQXpocXRhMmNkUW1XZWIy?=
+ =?utf-8?B?TjRLRjdEUGdTaGZjdXdwNXBHSXd3ZEZxTFppd2tBMlVJTUhlcGwwMEltRGNB?=
+ =?utf-8?B?Q3hINlNNQVlBM0MxUEVTaGplYTFsVUlzRTdNUGFiWkxkVHNKdFM0aEVJRHdZ?=
+ =?utf-8?B?d3VaamZQanJtNm1pQVlJamhYOFA1VGhEQis1dWk3U0VBVmxRdEhkTFp6R1du?=
+ =?utf-8?B?YzVETW9XTUhCa3ByNXNVekhaT3dLckh6Z0VxUi91M0pEdEVvakRlRTh5L3or?=
+ =?utf-8?B?M09sdXJTV1VNcjNnTSs5N05XOFRub0tLSFgwNEVrK3d1MlRrZ2pHYURSN0dp?=
+ =?utf-8?B?U2FEVkpkdDZmZHBOUjIySlFRQk5BTVRBNkNjWk5BUis2V1FqVWxoOXVyNlYw?=
+ =?utf-8?B?aWtvWjlwS0xQeHlzZTA3cjlZQlI1N0lRUmU5dFRBZFBMbmNqUHQyaUN4WHpu?=
+ =?utf-8?B?WmlVZWphKzl1RjJvdWYxdGV3NnduL3MyUDRWN2JvZFBab0pPVURjalcxRzl4?=
+ =?utf-8?B?V0dzQXBYTXNld2VuT1BoQWU5cGpVYnFZYldlOTE1aTIrTVA4V2h2QzlEaGRE?=
+ =?utf-8?B?UGc0Q29PQnpVQThTcDZWU0hXYmxEdWFiTkdWVzh6ajlaVU9kWjY4TFZCd3ZB?=
+ =?utf-8?B?WnZnQ3U5Q3AvTzNBdXJDOFcrbzRScmJYME5RUHhjMGxUZ01lNlpmZUwxaWpQ?=
+ =?utf-8?B?dGFmSFgvQTlmZXFWZWEwODJzMC9aeUZNSEg0MTQ5NTlQM2pZOEJraFFPNUJo?=
+ =?utf-8?B?ck0xTTZEUE90cXpPeWE2R2g0Rm1pbnBXZUd6L3ZJVTV1YU40Z1k3dytwWkFY?=
+ =?utf-8?B?WTRCb01WQUp5U2N3b2UwVUlVM0RqaU05SFpyM0RKeDBJTUtXR003dGhmQTVW?=
+ =?utf-8?B?SzZkaVdlQ1JsRUFJK2c2OER1enZjZmtpTXhSczNPcVhzK21KTFhRRXhSVit2?=
+ =?utf-8?B?c04wYkR6bEtnaWJQQVVUbVBxYmkwQytSTzZkTlV6YXJ4TzVOQXljT2ttdjdN?=
+ =?utf-8?B?cC9WYmM0Q1E4bGFVRTF1VStRQ2d3NHdkSjBUSjc3TUVOa0kySmNuV3ZFNkhs?=
+ =?utf-8?B?N3RubUhabGRwWThMZlhUYTRob3dmQ3dTZmtaa0drUFdmN0pxdTJsWXBoUjFP?=
+ =?utf-8?B?T3BxOXpncVZMaGlySm1PQTJSek95M1NmTmQxbitHMy92UkxPaXU3RHFkSUF3?=
+ =?utf-8?B?ZkZadkZzcVZSY3JqWXBiSXhwWG9LOGt5V3V1MkxMZlBCbUt5RWlqQXVIR0VJ?=
+ =?utf-8?B?c3l3Q3dCUngwZDIrZzZWYk4rSnJvSllkOE0zaUo4TUhCVExmNjRWRjkvMTJK?=
+ =?utf-8?B?UENlejIrQ1BQd01HUng1WFlXWWg4Ym1qVDliMmdoaWlwdktIN29vcjllVE8x?=
+ =?utf-8?B?eWZkYk5mb3JoL3IzRkdaa0Y2a0lWZ2l3RjQ5OXZKZW4rNllBV2hwK3dVd1c4?=
+ =?utf-8?B?Z3NYT01oa1JSZnhxVVVtS0wvTW5pZWNxbU1YMnlILzlYQzIranU2b08zSWZG?=
+ =?utf-8?B?UXBHYnlyZi9HVXFwT3JHZVhRMm1Bc3psOGl5KzdLam1JKzRjcEI1ekRmcUQ4?=
+ =?utf-8?B?RVo2SUMwOEVmNk5lSTk5RW1qWjlwMjFXQmJrOEdGQkk5TWVyNzNiaFJTYUgy?=
+ =?utf-8?B?NjlidFcxblREY1ZvWE5HcFN3TWFVdGEwTDZUMlFRZHdzTXhtRzZ2OER3cXNG?=
+ =?utf-8?B?aU9mNUg4NDd4L20rdFNKSEEydXVTTWgvdUhhTmQvM1RaNFFwTzB2bzRLRlJB?=
+ =?utf-8?B?V25tUUhsQnlQbGM3cHVoZGcwclp4cm55RTV3WEY5VzJCYnQwRG5pWmVRT1lU?=
+ =?utf-8?B?V0xWZVVIOXNlSWd6aTlwUzAzY21MYjlrV2JHY2orN0h5YTF2cFJVWVJjTGpl?=
+ =?utf-8?B?aHZ4YUxtaTB5SDVmNngva3RTc0JvN3ZRYUVKNERPdnFHQ01qWEsvSFk3dHkx?=
+ =?utf-8?B?UEFYd3JCWTdaK0ZLeGlGSHkxdU1qaFhobVRTV3JIL25lU0tLZ20wamhLVzBH?=
+ =?utf-8?B?UUFKWXB4UTdQYTNtbmZobVNKdVBJNU5wSjBVSmpYY1pkaTM0N2R0VGk1VzVE?=
+ =?utf-8?B?Zk5jZG9HNTJ4N3VCUEdNZDlPNEIxR2VlVHFYWXJ0ME10dzJsdlAvVmYxUFU0?=
+ =?utf-8?B?WmZYUW01RG5tRFV3eVovRUl4WVgzTG9zLzZmdUFNdHF6di9takpubCtrMGpi?=
+ =?utf-8?B?Zm4yNStPUTA0dkdpREJPV1ZXMTlUWE84ck5qYXRncDhIRFFFU01oRDZlWS9Z?=
+ =?utf-8?B?c1lsZ3M4bnVSY0ZUZVJtZTNvY1g4bHRkTzVWcDE3QkQvUVBvTFUvL1dwc0dj?=
+ =?utf-8?B?VEIwWDNHQVZGcWxhazV2aUZBbWszaXMvZ0N6Qjl3MG5FcEhXaURad2V1OUMx?=
+ =?utf-8?Q?UoJnpKraSgCo7SGI=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <D9655242A55C924F8A0218AF419EA70F@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.11-54.240.11.162
+X-Exchange-RoutingPolicyChecked: hEX22Xyrh7rXSS64oRzJfeQ6bVxE7JyKWrCHDqRCGkhgAp81HHwXHjr3yYkLUZNlBrMtDogzL3zvmWWMpShamMMHnq4GpmTr+yjuK9YJy9WRSO0D+8jInjFE2QxpLEPg/SL3dE1XyTBEbWQpmML2B2dIc1Sv6THO9cKe7CEfUxdEhcSzQM5Z89cVpHP387wUIQfU6G7WZzmQDrqwUfF7y4jAxpvN66DIocJLoBsUNtGsMz0Zhsdq+Jc4RT0uONn7he66XWNMLzrlgjiQiCHQwUVZC0PVNBWNQ2owqlrsn27H5AlRpO+UuvjZ4XUyASch5/scAvNIWOBx0dQcL0XzJw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: OSNPR03MB9677.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5c4f62a0-b139-4452-898b-08df5749ea02
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 05:45:08.0008
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: tLbpchGH4Gv57RlBWFSJR9sVDOqvkVSjWJVu83ZFReSHU1Wkq2DGpFaEl8jSwHqVayznmGIzqicT0GT3TnSbWkSVX1jNn6zvCtM454hjoPA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB6623
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_213954_073946_98255E3F 
-X-CRM114-Status: GOOD (  10.96  )
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261210_214520_451690_C52BFE8C 
+X-CRM114-Status: GOOD (  25.57  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,900 +191,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: KCrO <2209352301@qq.com>
-
-Describe the RK3568-based XiGuaPi V3 =
-carrier with onboard eMMC, a
-microSD slot, two RTL8211F Gigabit Ethernet =
-PHYs, HDMI, USB, a PWM
-fan and PCIe expansion slots.
-
-Use the common RK3568 device tree. Keep the eMMC and microSD aliases
-stable and use the SoC's CPU cooling map alongside the board's four
-fan cooling maps.
-
-GPIO0_D4 controls the PCIe reference-clock, Wi-Fi and =
-WWAN supplies.
-Model their shared enable and the separate supply inputs as =
-shown
-in the V3 carrier schematic.
-
-Link: https://github.=
-com/immortalwrt/immortalwrt/commit/edf9154f6d2436da3af2d66606044c3ed8401639
-Signed-off-by: KCrO <2209352301@qq.com>
-Signed-off-by: Tianling Shen =
-<cnsztl@immortalwrt.org>
-Signed-off-by: Aethersailor <me@asailor.org>
----
-Changes in v2:
-- Keep the PCIe clock supply enabled at boot and during =
-runtime,
-  matching the other regulators sharing GPIO0_D4.
-- Enable the I2S0 controller used by the HDMI sound card.
-- Keep the SD supply on at probe and let MMC cycle card power.
-
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/ro=
-ckchip/Makefile
-index 442d322a2..2378ec7c9 100644
---- =
-a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/=
-Makefile
-@@ -171,6 +171,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D =
-rk3568-rock-3b.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3568-wolfvision-pf5.=
-dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3568-wolfvision-pf5-display-vz.dtbo
- dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3568-wolfvision-pf5-io-expander.dtbo
-+dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3568-xiguapi-v3.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3576-100ask-dshanpi-a1.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3576-anbernic-rg-vita-pro.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3576-armsom-cm5-io.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts =
-b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
-new file mode 100644
-index 000000000..85507376b
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip=
-/rk3568-xiguapi-v3.dts
-@@ -0,0 +1,759 @@
-+// SPDX-License-Identifier: =
-(GPL-2.0-or-later OR MIT)
-+// Copyright (c) 2021 Rockchip Electronics Co., =
-Ltd.
-+// Copyright (c) 2022 AmadeusGhost <amadeus@jmu.edu.cn>
-+
-+/dts-v1/;
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include =
-<dt-bindings/leds/common.h>
-+#include <dt-bindings/pinctrl/rockchip.h>
-+#include <dt-bindings/soc/rockchip,vop2.h>
-+#include "rk3568.dtsi"
-+
-+/ {
-+	model =3D "NLnet XiGuaPi V3";
-+	compatible =3D "nlnet,xiguapi-v3", =
-"rockchip,rk3568";
-+
-+	aliases {
-+		ethernet0 =3D &gmac0;
-+		ethernet1 =3D &gmac1;
-+		mmc0 =3D &sdhci;
-+		mmc1 =3D &sdmmc0;
-+	};
-+
-+	chosen {
-+		stdout-path =3D "serial2:1500000n8";
-+	};
-+
-+	adc-keys {
-+		compatible =3D "adc-keys";
-+		io-channels =3D <&saradc 0>;
-+		io-channel-names =3D "buttons";
-+		keyup-threshold-microvolt =3D =
-<1750000>;
-+
-+		button-reset {
-+			label =3D "reset";
-+			linux,code =3D <KEY_RESTART>;
-+			press-threshold-microvolt =3D <0>;
-+		};
-+	};
-+
-+	hdmi-con {
-+		compatible =3D "hdmi-connector";
-+		type =3D "a";
-+
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint =3D <&hdmi_out_con>;
-+			};
-+		};
-+	};
-+
-+	leds {
-+		compatible =3D "gpio-leds";
-+		pinctrl-0 =3D <&sys_led_pin =
-&net_led_pin>;
-+		pinctrl-names =3D "default";
-+
-+		net-led {
-+			color =3D <LED_COLOR_ID_BLUE>;
-+			function =3D LED_FUNCTION_WAN;
-+			gpios =3D <&gpio3 RK_PA4 GPIO_ACTIVE_HIGH>;
-+		};
-+
-+		sys-led {
-+			color =3D <LED_COLOR_ID_BLUE>;
-+			function =3D LED_FUNCTION_STATUS;
-+			gpios =3D <&gpio0 RK_PA0 GPIO_ACTIVE_HIGH>;
-+		};
-+	};
-+
-+	fan: pwm-fan {
-+		compatible =3D "pwm-fan";
-+		#cooling-cells =3D <2>;
-+		cooling-levels =3D <30 75 135 195 255>;
-+		pwms =3D <&pwm7 0 40000 0>;
-+	};
-+
-+	rfkill-modem {
-+		compatible =3D "rfkill-gpio";
-+		label =3D "M.2 USB Modem";
-+		radio-type =3D "wwan";
-+		shutdown-gpios =3D <&gpio2 RK_PD7 GPIO_ACTIVE_LOW>;
-+	};
-+
-+	vcc0v6_ddr: regulator-vcc0v6-ddr {
-+		compatible =3D "regulator-fixed";
-+		regulator-name =3D "vcc0v6_ddr";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt =3D <600000>;
-+		regulator-max-microvolt =3D <600000>;
-+		vin-supply =3D <&vcc_sysin_b>;
-+	};
-+
-+	vcc_3v3: regulator-vcc-3v3 {
-+		compatible =3D "regulator-fixed";
-+		regulator-name =3D "vcc_3v3";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt =3D <3300000>;
-+		regulator-max-microvolt =3D <3300000>;
-+	};
-+
-+	/* The PCIe clock, Wi-Fi=
- and WWAN rails share GPIO0_D4. */
-+	vcc3v3_pi6c: regulator-vcc3v3-pi6c {
-+		compatible =3D "regulator-fixed";
-+		enable-active-high;
-+		gpios =3D <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names =3D =
-"default";
-+		pinctrl-0 =3D <&pcie_en>;
-+		regulator-name =3D =
-"vcc3v3_pi6c";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt =3D <3300000>;
-+		regulator-max-microvolt =3D =
-<3300000>;
-+		vin-supply =3D <&vcc5v>;
-+	};
-+
-+	vcc3v3_sd: =
-regulator-vcc3v3-sd {
-+		compatible =3D "regulator-fixed";
-+		gpio =3D <&gpio0 RK_PA5 GPIO_ACTIVE_LOW>;
-+		regulator-name =3D =
-"vcc3v3_sd";
-+		regulator-boot-on;
-+		regulator-min-microvolt =3D =
-<3300000>;
-+		regulator-max-microvolt =3D <3300000>;
-+		vin-supply =3D <&vcc_3v3>;
-+	};
-+
-+	vcc_3v3_wifi: regulator-vcc-3v3-wifi=
- {
-+		compatible =3D "regulator-fixed";
-+		gpios =3D <&gpio0 RK_PD4 =
-GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-name =3D =
-"vcc_3v3_wifi";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt =3D <3300000>;
-+		regulator-max-microvolt =3D =
-<3300000>;
-+		vin-supply =3D <&vcc_3v3>;
-+	};
-+
-+	/* U5 switches BAT+ to =
-the M.2 WWAN slot. */
-+	vcc_4v0_5g: regulator-vcc-4v0-5g {
-+		compatible =3D "regulator-fixed";
-+		gpios =3D <&gpio0 RK_PD4 =
-GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-name =3D =
-"vcc_4v0_5g";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt =3D <4000000>;
-+		regulator-max-microvolt =3D =
-<4000000>;
-+	};
-+
-+	vcc5v: regulator-vcc5v {
-+		compatible =3D =
-"regulator-fixed";
-+		regulator-name =3D "vcc5v";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt =3D <5000000>;
-+		regulator-max-microvolt =3D <5000000>;
-+	};
-+
-+	vcc5v0_usb_otg0: =
-regulator-vcc5v0-usb-otg0 {
-+		compatible =3D "regulator-fixed";
-+		enable-active-high;
-+		gpio =3D <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names =3D "default";
-+		pinctrl-0 =3D <&vcc5v0_usb_otg_en>;
-+		regulator-name =3D "vcc5v0_usb_otg0";
-+		regulator-min-microvolt =3D =
-<5000000>;
-+		regulator-max-microvolt =3D <5000000>;
-+		vin-supply =3D <&vcc5v>;
-+	};
-+
-+	/* sourced from vcc5v and bat+ via =
-rk817 sw5 */
-+	vcc_sysin_b: regulator-vcc-sysin-b {
-+		compatible =3D "regulator-fixed";
-+		regulator-name =3D "vcc_sysin_b";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt =
-=3D <4000000>;
-+		regulator-max-microvolt =3D <4000000>;
-+	};
-+};
-+
-+&combphy0 {
-+	status =3D "okay";
-+};
-+
-+&combphy1 {
-+	status =3D "okay";
-+};
-+
-+&combphy2 {
-+	status =3D "okay";
-+};
-+
-+&cpu0 {
-+	cpu-supply =3D <&vdd_cpu>;
-+};
-+
-+&cpu1 {
-+	cpu-supply =3D <&vdd_cpu>;
-+};
-+
-+&cpu2 {
-+	cpu-supply =3D <&vdd_cpu>;
-+};
-+
-+&cpu3 {
-+	cpu-supply =3D <&vdd_cpu>;
-+};
-+
-+&cpu_thermal {
-+	trips {
-+		cpu_low: cpu-low {
-+			temperature =3D <40000>;
-+			hysteresis =3D =
-<5000>;
-+			type =3D "active";
-+		};
-+		cpu_warm: cpu-warm {
-+			temperature =3D <50000>;
-+			hysteresis =3D <5000>;
-+			type =3D "active";
-+		};
-+		cpu_hot: cpu-hot {
-+			temperature =3D =
-<60000>;
-+			hysteresis =3D <3000>;
-+			type =3D "active";
-+		};
-+		cpu_hall: cpu-hall {
-+			temperature =3D <70000>;
-+			hysteresis =3D <2000>;
-+			type =3D "active";
-+		};
-+	};
-+
-+	cooling-maps {
-+		map1 {
-+			trip =3D <&cpu_low>;
-+			cooling-device =3D <&fan 0 1>;
-+		};
-+		map2 {
-+			trip =3D =
-<&cpu_warm>;
-+			cooling-device =3D <&fan 1 2>;
-+		};
-+		map3 {
-+			trip =3D <&cpu_hot>;
-+			cooling-device =3D <&fan 2 3>;
-+		};
-+		map4 {
-+			trip =3D <&cpu_hall>;
-+			cooling-device =3D <&fan 3 4>;
-+		};
-+	};
-+};
-+
-+&gmac0 {
-+	assigned-clocks =3D <&cru SCLK_GMAC0_RX_TX>, <&cru =
-SCLK_GMAC0>;
-+	assigned-clock-parents =3D <&cru SCLK_GMAC0_RGMII_SPEED>;
-+	assigned-clock-rates =3D <0>, <125000000>;
-+	clock_in_out =3D "output";
-+	phy-handle =3D <&rgmii_phy0>;
-+	phy-mode =3D "rgmii-id";
-+	pinctrl-names =3D "default";
-+	pinctrl-0 =3D <&gmac0_miim
-+		     &gmac0_tx_bus2
-+		     &gmac0_rx_bus2
-+		     &gmac0_rgmii_clk
-+		     &gmac0_rgmii_bus>;
-+	status =3D "okay";
-+};
-+
-+&gmac1 {
-+	assigned-clocks =3D <&cru SCLK_GMAC1_RX_TX>, <&cru SCLK_GMAC1>;
-+	assigned-clock-parents =3D <&cru SCLK_GMAC1_RGMII_SPEED>;
-+	assigned-clock-rates =3D <0>, <125000000>;
-+	clock_in_out =3D "output";
-+	phy-handle =3D <&rgmii_phy1>;
-+	phy-mode =3D "rgmii-id";
-+	pinctrl-names =3D "default";
-+	pinctrl-0 =3D <&gmac1m1_miim
-+		     &gmac1m1_tx_bus2
-+		     &gmac1m1_rx_bus2
-+		     =
-&gmac1m1_rgmii_clk
-+		     &gmac1m1_rgmii_bus>;
-+	status =3D "okay";
-+};
-+
-+&gpu {
-+	mali-supply =3D <&vdd_gpu>;
-+	status =3D "okay";
-+};
-+
-+&hdmi {
-+	avdd-0v9-supply =3D <&vdda0v9_image>;
-+	avdd-1v8-supply =3D =
-<&vcca1v8_image>;
-+	status =3D "okay";
-+};
-+
-+&hdmi_in {
-+	hdmi_in_vp0: endpoint {
-+		remote-endpoint =3D <&vp0_out_hdmi>;
-+	};
-+};
-+
-+&hdmi_out {
-+	hdmi_out_con: endpoint {
-+		remote-endpoint =3D =
-<&hdmi_con_in>;
-+	};
-+};
-+
-+&hdmi_sound {
-+	status =3D "okay";
-+};
-+
-+&i2c0 {
-+	status =3D "okay";
-+
-+	vdd_cpu: regulator@1c {
-+		compatible =3D "tcs,tcs4525";
-+		reg =3D <0x1c>;
-+		fcs,suspend-voltage-selector =3D <1>;
-+		regulator-name =3D "vdd_cpu";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt =
-=3D <800000>;
-+		regulator-max-microvolt =3D <1150000>;
-+		regulator-ramp-delay =3D <2300>;
-+		vin-supply =3D <&vcc_sysin_b>;
-+
-+		regulator-state-mem {
-+			regulator-off-in-suspend;
-+		};
-+	};
-+
-+	rk817: pmic@20 {
-+		compatible =3D "rockchip,rk817";
-+		reg =3D <0x20>;
-+		interrupt-parent =3D <&gpio0>;
-+		interrupts =3D <RK_PA3 =
-IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names =3D "default";
-+		pinctrl-0 =3D <&pmic_int>;
-+		system-power-controller;
-+		wakeup-source;
-+		#clock-cells =3D <1>;
-+
-+		vcc1-supply =3D <&vcc_sysin_b>;
-+		vcc2-supply =3D <&vcc_sysin_b>;
-+		vcc3-supply =3D <&vcc_sysin_b>;
-+		vcc4-supply =3D <&vcc_sysin_b>;
-+		vcc5-supply =3D <&vcc_sysin_b>;
-+		vcc6-supply =3D <&vcc_sysin_b>;
-+		vcc7-supply =3D <&vcc_sysin_b>;
-+		vcc8-supply =3D <&vcc_sysin_b>;
-+		vcc9-supply =3D <&dcdc_boost>;
-+
-+		regulators {
-+			vdd_logic: DCDC_REG1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-initial-mode =3D <0x2>;
-+				regulator-min-microvolt =3D <500000>;
-+				regulator-max-microvolt =3D=
- <1350000>;
-+				regulator-name =3D "vdd_logic";
-+				regulator-ramp-delay =
-=3D <6001>;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_gpu: DCDC_REG2 {
-+				regulator-always-on;
-+				regulator-initial-mode =3D <0x2>;
-+				regulator-min-microvolt =3D =
-<500000>;
-+				regulator-max-microvolt =3D <1350000>;
-+				regulator-name =3D "vdd_gpu";
-+				regulator-ramp-delay =3D <6001>;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_ddr: DCDC_REG3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-initial-mode =3D <0x2>;
-+				regulator-name =3D "vcc_ddr";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vcc3v3_sys: DCDC_REG4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt =3D <3300000>;
-+				regulator-max-microvolt =3D <3300000>;
-+				regulator-initial-mode =3D=
- <0x2>;
-+				regulator-name =3D "vcc3v3_sys";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcca1v8_pmu: LDO_REG1 =
-{
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt =3D <1800000>;
-+				regulator-max-microvolt =
-=3D <1800000>;
-+				regulator-name =3D "vcca1v8_pmu";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vdda_0v9: LDO_REG2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt =3D <900000>;
-+				regulator-max-microvolt =3D=
- <900000>;
-+				regulator-name =3D "vdda_0v9";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdda0v9_pmu: LDO_REG3 =
-{
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt =3D <900000>;
-+				regulator-max-microvolt =3D=
- <900000>;
-+				regulator-name =3D "vdda0v9_pmu";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vccio_acodec: LDO_REG4 {
-+				regulator-always-on;
-+				regulator-min-microvolt =3D <3300000>;
-+				regulator-max-microvolt =
-=3D <3300000>;
-+				regulator-name =3D "vccio_acodec";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vccio_sd: LDO_REG5 {
-+				regulator-min-microvolt =3D <1800000>;
-+				regulator-max-microvolt =3D <3300000>;
-+				regulator-name =3D =
-"vccio_sd";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc3v3_pmu: LDO_REG6 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt =3D <3300000>;
-+				regulator-max-microvolt =3D <3300000>;
-+				regulator-name =3D =
-"vcc3v3_pmu";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vcca_1v8: LDO_REG7 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt =3D <1800000>;
-+				regulator-max-microvolt =3D <1800000>;
-+				regulator-name =3D =
-"vcca_1v8";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdda0v9_image: LDO_REG8 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt =3D <900000>;
-+				regulator-max-microvolt =3D <900000>;
-+				regulator-name =3D =
-"vdda0v9_image";
-+
-+				regulator-state-mem {
-+					=
-regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcca1v8_image: LDO_REG9 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				=
-regulator-min-microvolt =3D <1800000>;
-+				regulator-max-microvolt =3D =
-<1800000>;
-+				regulator-name =3D "vcca1v8_image";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			dcdc_boost: BOOST {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt =3D <4700000>;
-+				regulator-max-microvolt =
-=3D <5400000>;
-+				regulator-name =3D "dcdc_boost";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			otg_switch: OTG_SWITCH {
-+				regulator-name =3D "otg_switch";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&i2c5 {
-+	status =3D "okay";
-+};
-+
-+&i2s0_8ch {
-+	status =3D "okay";
-+};
-+
-+&mdio0 {
-+	rgmii_phy0: ethernet-phy@1 {
-+		compatible =3D "ethernet-phy-ieee802.3-c22";
-+		reg =3D <0x1>;
-+		pinctrl-names =3D "default";
-+		pinctrl-0 =3D <&eth_phy0_reset_pin>;
-+		reset-assert-us =3D <20000>;
-+		reset-deassert-us =3D <100000>;
-+		reset-gpios =3D <&gpio3 RK_PB7 GPIO_ACTIVE_LOW>;
-+	};
-+};
-+
-+&mdio1 {
-+	rgmii_phy1: ethernet-phy@1 {
-+		compatible =3D "ethernet-phy-ieee802.=
-3-c22";
-+		reg =3D <0x1>;
-+		pinctrl-names =3D "default";
-+		pinctrl-0 =3D <&eth_phy1_reset_pin>;
-+		reset-assert-us =3D <20000>;
-+		reset-deassert-us =3D <100000>;
-+		reset-gpios =3D <&gpio3 RK_PB0 =
-GPIO_ACTIVE_LOW>;
-+	};
-+};
-+
-+&pcie2x1 {
-+	reset-gpios =3D <&gpio3 RK_PC1 =
-GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply =3D <&vcc_3v3_wifi>;
-+	status =3D "okay";
-+};
-+
-+&pcie30phy {
-+	phy-supply =3D <&vcc3v3_pi6c>;
-+	data-lanes =3D <1 2>;
-+	status =3D "okay";
-+};
-+
-+&pcie3x1 {
-+	num-lanes =3D <1>;
-+	reset-gpios =3D <&gpio3 RK_PA1 GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply =3D <&vcc_3v3_wifi>;
-+	status =3D "okay";
-+};
-+
-+&pcie3x2 {
-+	num-lanes =3D <1>;
-+	reset-gpios =3D <&gpio2 RK_PD6 =
-GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply =3D <&vcc_3v3_wifi>;
-+	status =3D "okay";
-+};
-+
-+&pinctrl {
-+	leds {
-+		net_led_pin: net-led-pin=
- {
-+			rockchip,pins =3D <3 RK_PA4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		sys_led_pin: sys-led-pin {
-+			rockchip,pins =3D <0 RK_PA0 RK_FUNC_GPIO =
-&pcfg_pull_none>;
-+		};
-+	};
-+
-+	pcie {
-+		pcie_en: pcie-en {
-+			rockchip,pins =3D <0 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pmic {
-+		pmic_int: pmic-int {
-+			rockchip,pins =3D <0 RK_PA3 =
-RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	usb {
-+		vcc5v0_usb_otg_en: =
-vcc5v0-usb-otg-en {
-+			rockchip,pins =3D <0 RK_PA6 RK_FUNC_GPIO =
-&pcfg_pull_none>;
-+		};
-+	};
-+
-+	gmac0 {
-+		eth_phy0_reset_pin: =
-eth-phy0-reset-pin {
-+			rockchip,pins =3D <3 RK_PB7 RK_FUNC_GPIO =
-&pcfg_pull_up>;
-+		};
-+	};
-+
-+	gmac1 {
-+		eth_phy1_reset_pin: =
-eth-phy1-reset-pin {
-+			rockchip,pins =3D <3 RK_PB0 RK_FUNC_GPIO =
-&pcfg_pull_up>;
-+		};
-+	};
-+};
-+
-+&pmu_io_domains {
-+	pmuio1-supply =3D <&vcc3v3_pmu>;
-+	pmuio2-supply =3D <&vcc3v3_pmu>;
-+	vccio1-supply =3D <&vccio_acodec>;
-+	vccio3-supply =3D <&vccio_sd>;
-+	vccio4-supply =3D <&vcca1v8_pmu>;
-+	vccio5-supply =3D <&vcc3v3_sys>;
-+	vccio6-supply =3D <&vcca1v8_pmu>;
-+	vccio7-supply =3D <&vcc3v3_sys>;
-+	status =3D "okay";
-+};
-+
-+&pwm7 {
-+	pinctrl-0 =3D <&pwm7_pins>;
-+	pinctrl-names =3D "default";
-+	status =3D "okay";
-+};
-+
-+&saradc {
-+	vref-supply =3D <&vcca_1v8>;
-+	status =3D "okay";
-+};
-+
-+&sdhci {
-+	bus-width =3D <8>;
-+	max-frequency =3D <200000000>;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	pinctrl-names =3D "default";
-+	pinctrl-0 =3D <&emmc_bus8=
- &emmc_clk &emmc_cmd &emmc_datastrobe>;
-+	status =3D "okay";
-+};
-+
-+&sdmmc0 {
-+	bus-width =3D <4>;
-+	cap-sd-highspeed;
-+	cd-gpios =3D <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
-+	disable-wp;
-+	pinctrl-names =3D "default";
-+	pinctrl-0 =3D <&sdmmc0_bus4 &sdmmc0_clk =
-&sdmmc0_cmd &sdmmc0_det>;
-+	post-power-on-delay-ms =3D <800>;
-+	sd-uhs-sdr50;
-+	vmmc-supply =3D <&vcc3v3_sd>;
-+	vqmmc-supply =3D =
-<&vccio_sd>;
-+	status =3D "okay";
-+};
-+
-+&tsadc {
-+	rockchip,hw-tshut-mode =
-=3D <1>;
-+	rockchip,hw-tshut-polarity =3D <0>;
-+	status =3D "okay";
-+};
-+
-+&uart2 {
-+	status =3D "okay";
-+};
-+
-+&usb2phy0 {
-+	status =3D "okay";
-+};
-+
-+&usb2phy0_host {
-+	status =3D "okay";
-+};
-+
-+&usb2phy0_otg {
-+	phy-supply =3D <&vcc5v0_usb_otg0>;
-+	status =3D "okay";
-+};
-+
-+&usb2phy1 {
-+	status =3D "okay";
-+};
-+
-+&usb2phy1_host {
-+	status =3D "okay";
-+};
-+
-+&usb2phy1_otg {
-+	status =3D "okay";
-+};
-+
-+&usb_host0_ehci {
-+	status =3D "okay";
-+};
-+
-+&usb_host0_ohci {
-+	status =3D "okay";
-+};
-+
-+&usb_host0_xhci {
-+	dr_mode =3D "host";
-+	status =3D "okay";
-+};
-+
-+&usb_host1_ehci {
-+	status =3D "okay";
-+};
-+
-+&usb_host1_ohci {
-+	status =3D "okay";
-+};
-+
-+&usb_host1_xhci {
-+	status =3D "okay";
-+};
-+
-+&vop {
-+	assigned-clocks =3D <&cru DCLK_VOP0>, =
-<&cru DCLK_VOP1>;
-+	assigned-clock-parents =3D <&pmucru PLL_HPLL>, <&cru =
-PLL_VPLL>;
-+	status =3D "okay";
-+};
-+
-+&vop_mmu {
-+	status =3D "okay";
-+};
-+
-+&vp0 {
-+	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
-+		reg =3D <ROCKCHIP_VOP2_EP_HDMI0>;
-+		remote-endpoint =3D <&hdmi_in_vp0>;
-+	};
-+};
+SGksDQpPbiDlm5ssIDIwMjYtMTItMTAgYXQgMTY6MjMgKzAyMDAsIE1pa2EgV2VzdGVyYmVyZyB3
+cm90ZToNCj4gSGksDQo+IA0KPiBPbiBUaHUsIERlYyAxMCwgMjAyNiBhdCAwODoxMzowM0FNICsw
+MDAwLCBDaHVuZmVuZyBZdW4gKOS6keaYpeWzsCkgd3JvdGU6DQo+ID4gSGksDQo+ID4gT24g5LiJ
+LCAyMDI2LTEyLTA5IGF0IDA3OjI1ICswMTAwLCBNaWthIFdlc3RlcmJlcmcgd3JvdGU6DQo+ID4g
+PiBIaSwNCj4gPiA+IA0KPiA+ID4gT24gU2F0LCBEZWMgMDUsIDIwMjYgYXQgMDQ6MzM6MjVQTSAr
+MDgwMCwgQ2h1bmZlbmcgWXVuIHdyb3RlOg0KPiA+ID4gPiANCj4gPiA+ID4gQ2h1bmZlbmcgWXVu
+ICgxMyk6DQo+ID4gPiA+IMKgIHRodW5kZXJib2x0OiBGaXggZXJyb3IgaGFuZGxpbmcgYW5kIHVu
+d2luZCBwYXRocyBpbg0KPiA+ID4gPiBuaGlfcHJvYmUoKQ0KPiA+ID4gPiDCoCB0aHVuZGVyYm9s
+dDogUHJlZml4IE5ISSBjb3JlIHN5bWJvbHMgd2l0aCB0Yl8gYW5kIHRiX3JpbmdfDQo+ID4gPiA+
+IMKgIHRodW5kZXJib2x0OiBJbnRlcm5hbGl6ZSBub24tTVNJLVggaW50ZXJydXB0IHJlcXVlc3Qg
+YW5kIHdvcmsNCj4gPiA+ID4gaW4NCj4gPiA+ID4gTkhJDQo+ID4gPiA+IMKgwqDCoCBjb3JlDQo+
+ID4gPiA+IMKgIHRodW5kZXJib2x0OiBFbmNhcHN1bGF0ZSByb3V0ZXIgZGV2aWNlIHR5cGUgY2hl
+Y2tzIGluDQo+ID4gPiA+IHN3aXRjaC5jDQo+ID4gPiA+IMKgIHRodW5kZXJib2x0OiBNb3ZlIHJw
+bV9jb21wbGV0ZSBidXMgd2FsayB0byBkb21haW4uYw0KPiA+ID4gPiDCoCB0aHVuZGVyYm9sdDog
+Q29uc29saWRhdGUgZG9tYWluIGFuZCBOSEkgdGVhcmRvd24gaW50bw0KPiA+ID4gPiB0Yl9uaGlf
+cmVtb3ZlKCkNCj4gPiA+ID4gwqAgdGh1bmRlcmJvbHQ6IE1vdmUgSUNNIG1haWxib3ggZnVuY3Rp
+b25zIHRvIGljbS5jDQo+ID4gPiA+IMKgIHRodW5kZXJib2x0OiBEZWNvdXBsZSBJQ00gcHJvYmUg
+ZnJvbSBOSEkgY29yZSB2aWEgLnNlbGVjdF9jbQ0KPiA+ID4gPiBob29rDQo+ID4gPiA+IMKgIHRo
+dW5kZXJib2x0OiBNYWtlIG5oaS0+b3BzIG9wdGlvbmFsDQo+ID4gPiA+IMKgIHRodW5kZXJib2x0
+OiBBZGQgcGxhdGZvcm0gTkhJIGRyaXZlcg0KPiA+ID4gPiDCoCB0aHVuZGVyYm9sdDogSW5jcmVh
+c2UgdGhlIGxhbmUgYWRhcHRlciBsaW5rLXVwIHRpbWVvdXQgdmFsdWUNCj4gPiA+ID4gwqAgdGh1
+bmRlcmJvbHQ6IERlY291cGxlIHRoZSB3YWl0aW5nIHRpbWUgb2YgVEJfUE9SVF9VTlBMVUdHRUQN
+Cj4gPiA+ID4gYW5kDQo+ID4gPiA+IMKgwqDCoCBUQl9QT1JUX1VQDQo+ID4gPiA+IMKgIHRodW5k
+ZXJib2x0OiBEcm9wIFdBUk5fT04oKSBpbiB0Yl9kaXNjb25uZWN0X3BjaSgpDQo+ID4gPiA+IA0K
+PiA+ID4gPiBLb25yYWQgRHliY2lvICgxKToNCj4gPiA+ID4gwqAgdGh1bmRlcmJvbHQ6IE1ha2Ug
+UENJZSBOSEkgc3VwcG9ydCBvcHQtaW4NCj4gPiA+IA0KPiA+ID4gVGhpcyBpcyBncmVhdCBtYXRl
+cmlhbCBpbiBnZW5lcmFsLiBUaGVyZSB3ZXJlIHBvaW50cywgSSBzZW50DQo+ID4gPiByZXBseQ0K
+PiA+ID4gZm9yIHRoZW0NCj4gPiA+IHNlcGFyYXRlbHkuDQo+ID4gPiANCj4gPiA+IEkgdGhpbmsg
+dGhlIHBhdGNoIDEgYW5kIHRoZW4gdGhlIGxhc3QgMyBjYW4gYmUgdGFrZW4gYWxyZWFkeQ0KPiA+
+ID4gdGhyb3VnaA0KPiA+ID4gbXkNCj4gPiA+IG5leHQgdHJlZSBhcyB0aGV5IHNob3VsZCBiZSBp
+bmRlcGVuZGVudCBvbiB0aGUgcmVzdCBvZiB0aGUgc2VyaWVzDQo+ID4gPiBhbmQNCj4gPiA+IHNo
+b3VsZCBiZSB1c2VmdWwgZm9yIG90aGVycy4gTGV0IG1lIGtub3cgd2hhdCB5b3UgdGhpbmsuDQo+
+ID4gDQo+ID4gVGhhdCBzb3VuZHMgZ3JlYXQgdG8gbWUhIFBsZWFzZSBnbyBhaGVhZCBhbmQgdGFr
+ZSBwYXRjaCAxIGFuZCB0aGUNCj4gPiBsYXN0DQo+ID4gMyBwYXRjaGVzIHRocm91Z2ggeW91ciBu
+ZXh0IHRyZWUuDQo+IA0KPiBJIG5vdyBhcHBsaWVkIHBhdGNoZXMgMSwgMTIsIDEzIGFuZCAxNCB0
+byBteSB0aHVuZGVyYm9sdC5naXQvbmV4dC4gSQ0KPiBkcm9wcGVkIGJvdGggRml4ZXMgdGFncy4g
+VGhlIGZpcnN0IG9uZSBpcyBvbiBwcm9iZSBlcnJvciBwYXRoIHRoYXQgaXMNCj4gbm90IHNvbWV0
+aGluZyByZWd1bGFyIHVzZXIgaXMgZXhwZWN0ZWQgdG8gZXhwZXJpZW5jZSwgYW5kIHRvIHRoZQ0K
+PiBXQVJOX09OKCkgSSBkb24ndCB0aGluayBpdCBkZXNlcnZlcyBpdCBhdCBhbGwuDQpHb3QgaXQs
+IFRoYW5rIHlvdSENCg0K
 
