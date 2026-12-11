@@ -2,94 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE48E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE030606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F+IjHcPp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN/Ogv+m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wBk2ktY8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZ7rI1o1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:Reply-To:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oTxnsp3V3Qb0gxwS7TvnvRthFhOi1R1dN181q0WyyeY=; b=F+IjHcPpyCIGQ368XM+MSBU54b
-	6gDl5FxKhzIcDObZW5/wtnS4YG31dBVcEZi3v8Cl2LyZpwglC+UTyRXPiD9BUdpnHIwbpk23ub1gw
-	GslOI8h0jcko7v5C4NlTDX5yh9ZfTjqKBWZtI0B/XaqqtHIraBjoRhJO+UzyKdrvh5aatr+aM4PP+
-	yCeeUw1fONkTZPGFdotyyoiwmhjxUug49cLKGLj3JQb9aG9nJWGgCqeqRmXnYiJ8P3uRR5U1oBqRH
-	J1QLQJ8lr7dKPZd2nFiSrMgE6qVb22KkFXFa9f9gQua6sPuG8gJcM9weY6Ycevpzel8TzKd7/NJQK
-	lQqPmRrA==;
+	bh=MX7gFrAIlu+X64g/A+TnHkkeze4it+FQYCx2l3IWNxQ=; b=wBk2ktY8mHnisad6sYqxR+Akmq
+	/tfXd3mUfpD10SzNzcuzMz5V4i+DKTupw2OuYq4XCDWKDr+/dy/msiieTKDdUHNggIVMagUfs2lVh
+	gmaZSbxjxSHQU5cYscer1P7BJI3+Xaj/oEnSJz87tNsE73Lpxn3z9y5M/CvHEYAU550/EzJMhXA6b
+	TamLUJbktSQkENy+ZjT1ADVXKvOGLYd0keU7XxV2fPRY4qajL8bGHqK7LypoXTfVOy+rSRhLNdRmC
+	WMWeYGTHHJH/YjgmMrcYG8pQmiX15/s4B4MDqSanmaOcUmMnHPaz+G51IM/G0WVPPdarUUJT+UhGH
+	VKJWK97Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbrfV-0000000HDUU-2dK9;
-	Fri, 11 Dec 2026 03:51:37 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbrfs-0000000HDXu-3Cj3;
+	Fri, 11 Dec 2026 03:52:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbrfU-0000000HDUG-1Uht
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 03:51:36 +0000
+	id 1xbrfq-0000000HDXQ-34Cs;
+	Fri, 11 Dec 2026 03:51:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DDA8A403D0;
-	Fri, 11 Dec 2026 03:51:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 215151F0092B;
-	Fri, 11 Dec 2026 03:51:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0589B60E5C;
+	Fri, 11 Dec 2026 03:51:58 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796961117;
+	b=e6zDdXht1rZ/5jHtDqUtXvKYJRadFozfj6UCPq9ZhSRx5PZh33pq+3PxDRUzKWZDyJ1B
+	 Vi9ti9WoiOh7e4EbSZQaHc6EzCL0gse3O6PogOoeU9zFnnAp/h4R8AQl5vNpPC9yaHv5X
+	 4uxLGz7klM05lCimtYu493cUdQAbeCJKCnTo86HHrGUu1qn+22cjZvoNkGjr/luUC/0gs
+	 TLWIqJU3XhOSDFuM+tV5fJCwFV/2rRv3HabfpJ10F0f713jQ4KbrB033g3TXDWhqxb+iL
+	 f7pd56O/IBgwE4QslX9oa9v9n8r7n6lrIPuMDpylj5U44Qow9L+7zux1tfLHvwnLUHw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796961117;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=MX7gFrAIlu+X64g/A+TnHkkeze4it+FQYCx2l3IWNxQ=;
+	b=XMsThRNZpeUKVR51S+qmbgEuRjyuU+7HxDUD843AIF2fbssefDTt0sv+xJN3ooyj0lm6
+	 OEWs08GDkWoMoOFEVoJzh342h/CkheR5L+ruy9D+dG6ZfICkhYZRvumDth6Qe+xZRQUzA
+	 cSaAy8+2BA2FsgDbbIP1qcfzW23kxNKLkpQIGwlN7tvvqD1ymUbydOBnLhVCjeVnquWiT
+	 3gHul9b5fGoyFICK3RPvgRSgpUc56Azoc12xPt3vAurqR+5aKEENlrY5m+33Au8dE1VqE
+	 r/29L4KEqBYHnQgBxZYpgOHPAeMs8Zv7fxHdiT+KSIits3V7M9RwKKlKY/Dw++DZTVg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D1691F0092B;
+	Fri, 11 Dec 2026 03:51:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796961095;
-	bh=oTxnsp3V3Qb0gxwS7TvnvRthFhOi1R1dN181q0WyyeY=;
-	h=From:To:Cc:Subject:Date;
-	b=GN/Ogv+mktAGoWc4C315IyBTsB8JWOgPMY+4sxTaZfEucWAZXi+kTS8TRYMkjhUdt
-	 v6pPr6hPbDBbUsP8Y7Q6/z27hdzoaiDNxX1C9jy9L8LKX6NTOta4KS8tpQo3Nd9MwN
-	 8ROG3OEkNlGXaKCNX2bZ31HzJkcXeeoxATH96CMRELJvXOJPlHpx2I9jSUSQ2ZUbri
-	 /6lkFYIAW5nyTyaTprTJ9R3wP258NEjlmHwpuN2h+UWVuX0BYRMLwYGOOfaaIYx9md
-	 xoXWVBxVB9BzoJXgHLtVZ3WM+yaJ8jMYY3fqwFjEKsSSHhqNuXhtC3qgBDopTFc/5e
-	 5SnEwKX/iDQ4Q==
-From: Bjorn Andersson <andersson@kernel.org>
-To: arm@kernel.org,
-	soc@kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
-	Birk Skyum <birk.skyum@pm.me>,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
-	Aditya Choudhury <mail@inferno0230.in>,
-	Asdlerto Korry <korryasdlerto@gmail.com>,
-	Elkin Cruz <elkin@google.com>,
-	Elson Serrao <elson.serrao@oss.qualcomm.com>,
-	Fabricio Akio <fabricioakio@gmail.com>,
-	Haoxiang Li <haoxiang_li2024@163.com>,
-	"Ingo A . Kubbilun" <ingo.kubbilun@gmail.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Juerg Haefliger <juerg.haefliger@canonical.com>,
-	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>,
-	Kusuma Harish Etamsetti <kusuma.etamsetti@oss.qualcomm.com>,
-	Maxim Storetvedt <mstoretv@cern.ch>,
-	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-	Navya Malempati <navya.malempati@oss.qualcomm.com>,
-	Oleg Keri <okerixx@gmail.com>,
-	Oleksandr Suvorov <cryosay@gmail.com>,
-	Pankaj Patil <pankaj.patil@oss.qualcomm.com>,
-	Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-	Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>,
-	Riccardo Mereu <r.mereu@arduino.cc>,
-	Sasha Levin <sashal@kernel.org>,
-	Shirong Zhao <shxzhaosr@163.com>,
-	Sneh Mankad <sneh.mankad@oss.qualcomm.com>,
-	Weibin Liu <liuwb@xiaopeng.com>,
-	Yige Jiang <yigejiang86@gmail.com>
-Subject: [GIT PULL] More Qualcomm driver updates for v7.5
-Date: Thu, 10 Dec 2026 21:51:29 -0600
-Message-ID: <20261211035131.826762-1-andersson@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1796961117;
+	bh=MX7gFrAIlu+X64g/A+TnHkkeze4it+FQYCx2l3IWNxQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WZ7rI1o1mxUW5WJ3XMDhaTCyi6/9kNuARSipNeIpB2z2Bx+m+A+0jQqqM6aUBSyqs
+	 dN5ag4YuwLzGAbQJkqEFH5nRM3w1vNNat6meZgXhGlew9RNyBg+7ak0kUV+LsQK2Ns
+	 C2I8WXJnduZMxT12I+9EAD0/8qJcav8PliZBN3av6WqEh5fP+zbUUk/AAVzv1bijjh
+	 3VwST8uH271rxga2e0F7zxPxSln16TEgkjvwcRAlgoiXEwFma/3Sd0Bdnj+eJxbTl9
+	 o2SUubFu50hh7GbHDCLa1ld6KuVLsU6ViDwlYmSrJ45MTm+TE6zScrVmh6sVA64v5B
+	 JQNykLrv+iB7w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9106B5248E;
+	Fri, 11 Dec 2026 03:51:56 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Fri, 11 Dec 2026 03:51:54 +0000
+Subject: [PATCH v2] PCI: rockchip-host: Fix hibernation with endpoints in
+ D0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAFpzG2sC/4WNQQrCMBBFr1Jm7UgmxBZdeQ/pop1MzaA0JZGgl
+ N7d2Au4fA/++ytkSSoZLs0KSYpmjXMFe2iAwzDfBdVXBmtsS0RnHB2myA8OuuDCKhh0RGOc0OD
+ ZGWehTpckk7737K2vHDS/YvrsL4V+9k+wEBKak5+sY+46aa86lOOzQL9t2xdLd5SUtQAAAA==
+To: Shawn Lin <shawn.lin@rock-chips.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6755; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=PBxLXYGTDK5q3+gikAZ89TSZQaHNxLjvQWjrxmLUI34=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnSxdHfKlMOrvM2q2G8GbtiFluUwZK1G3gv1naHJaRF6
+ FwK/N/VUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACai+YLhn/qGBYo3fUPFbOcm
+ Xj6Wzun+fbuoNtP9Lax9u36tmpYi6MHwh8s+7vRfT06mRxKHhL7f3BwfWPCs0V7p1qJJnSEf1/y
+ dzggA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,230 +110,193 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
+Cc: Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, linux-pci@vger.kernel.org, Brian Norris <briannorris@chromium.org>, linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Igor Velkov <iav@iav.lv>
 
-The following changes since commit 5389b53f69b93a8c642c81ee08ad6654a6ed10a2:
+The driver runs its suspend callback on every system sleep transition,
+including hibernation freeze and the quiesce step of the kernel that
+loads the image. The PCI core leaves the endpoints in D0 there, the
+link does not enter L2 after PME_Turn_Off, and hibernation aborts:
 
-  firmware: qcom: Allow QSEECOM on ASUS Ascent QN10 (2026-11-16 19:46:05 -0600)
+  rockchip-pcie f8000000.pcie: PCIe link enter L2 timeout!
+  rockchip-pcie f8000000.pcie: PM: failed to freeze noirq: error -110
 
-are available in the Git repository at:
+Outside firmware suspend, broadcast PME_Turn_Off and power the port
+down only if pci_host_common_d3cold_possible() allows D3cold for the
+hierarchy, and skip resume if the port stayed up. This also keeps the
+port up across suspend-to-idle with an endpoint in D0. Firmware suspend
+powers the port down as before, because the firmware may cut its power.
+On restore, power the port down and bring it up as on resume, because
+the kernel that loaded the image may have left it in any state.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-drivers-for-7.5-2
+Fixes: 013dd3d5e183 ("PCI: rockchip: Add system PM support")
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+Tested on pci/next of 7 Dec with this patch, before the firmware suspend
+check was added (it is false on these paths), ROCK Pi 4A with a WD SN770
+NVMe: 5 of 5 hibernation cycles restored; s2idle 10 of 10 with ASPM
+disabled (NVMe in D3hot, port powered down) and 5 of 5 with ASPM L1
+(NVMe left in D0, port left up), the NVMe readable after each. Deep
+sleep does not resume on this board, so the firmware suspend path is
+untested.
+---
+Changes in v2:
+- Broadcast PME_Turn_Off only if pci_host_common_d3cold_possible()
+  allows D3cold, instead of dropping the freeze and thaw callbacks (Mani)
+- Keep powering the port down on firmware suspend
+- Keep the callbacks listed one by one, now with freeze and thaw:
+  NOIRQ_SYSTEM_SLEEP_PM_OPS() followed by .restore_noirq trips
+  -Woverride-init with W=1
+- Drop the comment above the pm_ops (Mani)
+- Say "Fix" in the subject, add the Fixes tag (Mani)
+- Rebase onto pci/next 403f34154288
+- Link to v1: https://lore.kernel.org/r/20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv
+---
+ drivers/pci/controller/Kconfig              |  1 +
+ drivers/pci/controller/pcie-rockchip-host.c | 42 +++++++++++++++++++++++++++--
+ drivers/pci/controller/pcie-rockchip.h      |  1 +
+ 3 files changed, 42 insertions(+), 2 deletions(-)
 
-for you to fetch changes up to 584226828529dcf48627161c0f89d170fbb33c37:
+diff --git a/drivers/pci/controller/Kconfig b/drivers/pci/controller/Kconfig
+index d246bbe37948..5685b501358c 100644
+--- a/drivers/pci/controller/Kconfig
++++ b/drivers/pci/controller/Kconfig
+@@ -310,6 +310,7 @@ config PCIE_ROCKCHIP_HOST
+ 	depends on OF
+ 	depends on PCI_MSI
+ 	select MFD_SYSCON
++	select PCI_HOST_COMMON
+ 	select PCIE_ROCKCHIP
+ 	help
+ 	  Say Y here if you want internal PCI support on Rockchip SoC.
+diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
+index 1e1556e436b8..285429225efd 100644
+--- a/drivers/pci/controller/pcie-rockchip-host.c
++++ b/drivers/pci/controller/pcie-rockchip-host.c
+@@ -25,8 +25,10 @@
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/suspend.h>
+ 
+ #include "../pci.h"
++#include "pci-host-common.h"
+ #include "pcie-rockchip.h"
+ 
+ static void rockchip_pcie_enable_bw_int(struct rockchip_pcie *rockchip)
+@@ -844,8 +846,15 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
+ static int rockchip_pcie_suspend_noirq(struct device *dev)
+ {
+ 	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
++	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(rockchip);
++	bool pme_capable;
+ 	int ret;
+ 
++	/* Keep the link up unless firmware suspend or D3cold may cut power */
++	if (!pm_suspend_via_firmware() &&
++	    !pci_host_common_d3cold_possible(bridge, &pme_capable))
++		return 0;
++
+ 	/* disable core and cli int since we don't need to ack PME_ACK */
+ 	rockchip_pcie_write(rockchip, (PCIE_CLIENT_INT_CLI << 16) |
+ 			    PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
+@@ -863,6 +872,8 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
+ 
+ 	regulator_disable(rockchip->vpcie0v9);
+ 
++	rockchip->powered_down = true;
++
+ 	return ret;
+ }
+ 
+@@ -871,6 +882,9 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+ 	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+ 	int err;
+ 
++	if (!rockchip->powered_down)
++		return 0;
++
+ 	err = regulator_enable(rockchip->vpcie0v9);
+ 	if (err) {
+ 		dev_err(dev, "fail to enable vpcie0v9 regulator\n");
+@@ -893,6 +907,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+ 	rockchip_pcie_update_txcredit_mui(rockchip);
+ 	rockchip_pcie_enable_interrupts(rockchip);
+ 
++	rockchip->powered_down = false;
++
+ 	return 0;
+ 
+ err_err_deinit_port:
+@@ -904,6 +920,24 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+ 	return err;
+ }
+ 
++static int rockchip_pcie_restore_noirq(struct device *dev)
++{
++	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
++
++	/*
++	 * The boot kernel may have left the port in any state. Drop the PHY,
++	 * clock and 0.9 V references held in the image so resume starts afresh.
++	 */
++	if (!rockchip->powered_down) {
++		rockchip_pcie_deinit_phys(rockchip);
++		rockchip_pcie_disable_clocks(rockchip);
++		regulator_disable(rockchip->vpcie0v9);
++		rockchip->powered_down = true;
++	}
++
++	return rockchip_pcie_resume_noirq(dev);
++}
++
+ static int rockchip_pcie_probe(struct platform_device *pdev)
+ {
+ 	struct rockchip_pcie *rockchip;
+@@ -1012,8 +1046,12 @@ static void rockchip_pcie_remove(struct platform_device *pdev)
+ }
+ 
+ static const struct dev_pm_ops rockchip_pcie_pm_ops = {
+-	NOIRQ_SYSTEM_SLEEP_PM_OPS(rockchip_pcie_suspend_noirq,
+-				  rockchip_pcie_resume_noirq)
++	.suspend_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
++	.resume_noirq = pm_sleep_ptr(rockchip_pcie_resume_noirq),
++	.freeze_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
++	.thaw_noirq = pm_sleep_ptr(rockchip_pcie_resume_noirq),
++	.poweroff_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
++	.restore_noirq = pm_sleep_ptr(rockchip_pcie_restore_noirq),
+ };
+ 
+ static const struct of_device_id rockchip_pcie_of_match[] = {
+diff --git a/drivers/pci/controller/pcie-rockchip.h b/drivers/pci/controller/pcie-rockchip.h
+index b5da15601b58..51877678d3df 100644
+--- a/drivers/pci/controller/pcie-rockchip.h
++++ b/drivers/pci/controller/pcie-rockchip.h
+@@ -324,6 +324,7 @@ struct rockchip_pcie {
+ 	void    __iomem *msg_region;
+ 	phys_addr_t msg_bus_addr;
+ 	bool is_rc;
++	bool powered_down;
+ 	struct resource *mem_res;
+ };
+ 
 
-  soc: qcom: pd-mapper: Add support for Qualcomm Maili pd-mapper (2026-12-09 12:48:52 -0600)
+---
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+change-id: 20261119-b4-rockchip-pcie-hib-004e1adc4042
 
-----------------------------------------------------------------
-More Qualcomm driver updates for v7.5
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
 
-Add protection domain mappings for Maili, Kalambo and Nord, expose
-Nord's NSP sleep statistics, and add the QAM8787P (Seca) SoC ID and
-missing PMIC IDs. Recognize the Qualcomm hypervisor UID so the Gunyah
-watchdog can probe on the Halliday-based Samsung Galaxy XR.
 
-Enable EFI variable access through QSEECOM on the Lenovo IdeaPad
-Slim 5x 14Q8X9 (LCD and OLED), Samsung Galaxy Book4 Edge, ASUS
-Vivobook S16 S3607QA and HP EliteBook 6 G1q. Fix bounds checks in
-EFI variable enumeration.
-
-Register a CPU context buffer for IPQ crash dumps when download mode
-is enabled at boot. Route Iris and Venus video memory protection
-through PAS so they can also load firmware with the OP-TEE backend.
-Build the TrustZone memory allocator into SCM to break the module
-dependency cycle, release shared-memory bridges when adding memory
-to the pool fails, and simplify SCM clock, bandwidth and memory cleanup.
-
-Support GENI minicores without program RAM, bringing up the Bluetooth
-UART and SPI engine on the Arduino UNO Q. Leave GENI resource
-management to protocol drivers and suppress expected missing-firmware
-warnings during deferred probe. Temporarily disable Thunderbolt and
-USB4 negotiation on platforms with versioned PMIC GLINK altmode
-control so devices fall back to USB 3 or DisplayPort, and fix the
-altmode driver's firmware-node diagnostic.
-
-Restart SMP2P negotiation after hibernation and avoid spurious edge
-interrupts when the remote has not restarted. Accept payload-free
-APR and GPR packets, stop PDR lookups on empty pages, preserve PBS
-trigger errors, check command database bounds, and handle empty RPM
-error replies safely.
-
-Correct SM8750 LLCC settings, fix deferred IRQ lookup handling, and
-unregister the LLCC EDAC child on unbind. Fix AOSS cooling device
-bounds and teardown and correct its sleep override command. Restore
-UBWC swizzling on Milos and UBWC 7.0 HBB16 configurations, and let
-the interconnect bandwidth monitor lower bus votes sooner.
-
-Describe Halliday SCM and the Lenovo Yoga Slim 7x Gen 11 embedded
-controller. Extend the Embedded USB Debugger binding for QCM2290 and
-per-path UTMI routing, including dual-path SM8350. Move newer SoC
-IDs with no in-tree DeviceTree users out of the binding header.
-
-----------------------------------------------------------------
-Aditya Choudhury (1):
-      soc: qcom: ubwc: Don't use swizzle-enable values as flags for Milos
-
-Anup Vishwakarma (2):
-      soc: qcom: aoss: fix cooling device use-after-free on teardown
-      soc: qcom: aoss: bound the cooling devices to the binding
-
-Asdlerto Korry (1):
-      soc: qcom: pmic_glink_altmode: Fix printing of a fwnode with %pOFn
-
-Bartosz Golaszewski (5):
-      firmware: qcom: tzmem: guard against IS_ERR() in the cleanup handler
-      firmware: qcom: scm: use __free(qcom_tzmem) to simplify cleanup
-      firmware: qcom: scm: introduce qcom_scm_clk class for clock management
-      firmware: qcom: scm: introduce qcom_scm_bw class for bandwidth management
-      soc: qcom: socinfo: add the SoC ID for QAM8787P
-
-Birk Skyum (2):
-      soc: qcom: aoss: Fix the prevent_aoss_sleep message
-      soc: qcom: smp2p: Start over after a restore from hibernation
-
-Elkin Cruz (1):
-      soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup failure
-
-Elson Serrao (1):
-      dt-bindings: soc: qcom: eud: Add per-path child nodes for UTMI routing
-
-Fabricio Akio (1):
-      soc: qcom: smp2p: Reset the last values only when the remote restarted
-
-Haoxiang Li (1):
-      firmware: qcom: tzmem: Clean up SHM bridge on pool add failure
-
-Igor Opaniuk (2):
-      dt-bindings: soc: qcom: eud: add the QCM2290 EUD
-      soc: qcom: geni-se: skip the program RAM on minicore engines
-
-Ingo A. Kubbilun (1):
-      firmware: qcom: scm: allow QSEECOM on ASUS Vivobook S16 S3607QA
-
-Jens Glathe (1):
-      firmware: qcom: scm: Allow QSEECOM on Lenovo IdeaPad 5 models
-
-Juerg Haefliger (1):
-      firmware: qcom: scm: Allow QSEECOM for HP EliteBook 6 G1q
-
-Kathiravan Thirumoorthy (1):
-      firmware: qcom: scm: Register CPU context save buffer on IPQ SoCs
-
-Konrad Dybcio (4):
-      soc: qcom: socinfo: Add missing PMIC identifiers
-      soc: qcom: llcc-qcom: Fix SM8750 settings
-      soc: qcom: ubwc: Don't use swizzle-enable values as flags for UBWC7
-      soc: qcom: pmic_glink_altmode: Disable TBT/USB4 negotiation for now
-
-Krzysztof Kozlowski (2):
-      soc: qcom: socinfo: Copy new SoC IDs from bindings
-      dt-bindings: qcom: qcom,ids: Remove unneeded ID constants
-
-Kusuma Harish Etamsetti (1):
-      soc: qcom: pbs: Preserve trigger errors during cleanup
-
-Maxim Storetvedt (1):
-      firmware: qcom: scm: Allow QSEECOM on the Samsung Galaxy Book4 Edge
-
-Mohammad Rafi Shaik (1):
-      soc: qcom: pd-mapper: Add support for Nord
-
-Navya Malempati (1):
-      soc: qcom: qcom_stats: Add support for NSP subsystem stats
-
-Oleg Keri (1):
-      dt-bindings: embedded-controller: add Lenovo Yoga Slim 7x Gen 11 EC
-
-Oleksandr Suvorov (1):
-      soc: qcom: cmd-db: bound database walks to the mapped region
-
-Pankaj Patil (1):
-      soc: qcom: pd-mapper: Add entry for Kalambo in pdm domains
-
-Prasad Kumpatla (1):
-      soc: qcom: pd-mapper: Add support for Qualcomm Maili pd-mapper
-
-Pushpendra Singh (1):
-      soc: qcom: icc-bwmon: Reduce zone1 threshold count to 3
-
-Riccardo Mereu (1):
-      soc: qcom: apr: accept packets without payload
-
-Sasha Levin (1):
-      firmware: qcom: Build the TrustZone memory allocator into qcom-scm
-
-Shirong Zhao (1):
-      soc: qcom: pdr: stop on an empty domain page
-
-Sneh Mankad (1):
-      soc: qcom: smd-rpm: Avoid out-of-bounds write on empty error message
-
-Stanislav Aleksandrov (2):
-      dt-bindings: firmware: qcom,scm: Document Halliday SCM
-      firmware: qcom: scm: Detect Gunyah by Qualcomm's hypervisor UID too
-
-Sumit Garg (3):
-      firmware: qcom: pas: Add optional video memory protection op
-      media: qcom: Use PAS API for video memory protection
-      firmware: qcom: scm: Drop export of qcom_scm_mem_protect_video_var()
-
-Viken Dadhaniya (2):
-      soc: qcom: geni-se: Leave resource management to protocol drivers
-      soc: qcom: geni-se: Silence firmware load warnings during probe
-
-Weibin Liu (1):
-      firmware: qcom: uefisecapp: Fix GetNextVariableName overflow
-
-Yige Jiang (1):
-      soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
-
- .../lenovo,yoga-slim7x-gen11-ec.yaml               |  56 ++++
- .../devicetree/bindings/firmware/qcom,scm.yaml     |   2 +
- .../devicetree/bindings/soc/qcom/qcom,eud.yaml     | 163 ++++++++++-
- MAINTAINERS                                        |   8 +
- drivers/clk/qcom/apss-ipq6018.c                    |   2 +-
- drivers/cpufreq/qcom-cpufreq-nvmem.c               |   1 +
- drivers/firmware/qcom/Kconfig                      |   8 +-
- drivers/firmware/qcom/Makefile                     |   3 +-
- drivers/firmware/qcom/qcom_pas.c                   |  27 ++
- drivers/firmware/qcom/qcom_pas.h                   |   5 +
- drivers/firmware/qcom/qcom_qseecom_uefisecapp.c    |   6 +-
- drivers/firmware/qcom/qcom_scm.c                   | 322 ++++++++++++---------
- drivers/firmware/qcom/qcom_scm.h                   |   3 +
- drivers/firmware/qcom/qcom_tzmem.c                 |   3 +-
- drivers/media/platform/qcom/iris/Kconfig           |   1 -
- drivers/media/platform/qcom/iris/iris_firmware.c   |   5 +-
- drivers/media/platform/qcom/venus/Kconfig          |   1 -
- drivers/media/platform/qcom/venus/firmware.c       |   3 +-
- drivers/soc/qcom/apr.c                             |   4 +-
- drivers/soc/qcom/cmd-db.c                          |  67 ++++-
- drivers/soc/qcom/icc-bwmon.c                       |   4 +-
- drivers/soc/qcom/llcc-qcom.c                       |  42 ++-
- drivers/soc/qcom/pdr_interface.c                   |   7 +
- drivers/soc/qcom/pmic_glink_altmode.c              |  17 +-
- drivers/soc/qcom/qcom-geni-se.c                    |  82 ++++--
- drivers/soc/qcom/qcom-pbs.c                        |   7 +-
- drivers/soc/qcom/qcom_aoss.c                       |  54 ++--
- drivers/soc/qcom/qcom_pd_mapper.c                  |  24 ++
- drivers/soc/qcom/qcom_stats.c                      |   5 +-
- drivers/soc/qcom/smd-rpm.c                         |   5 +
- drivers/soc/qcom/smp2p.c                           |  64 +++-
- drivers/soc/qcom/socinfo.c                         |  25 ++
- drivers/soc/qcom/ubwc_config.c                     |   4 -
- include/dt-bindings/arm/qcom,ids.h                 |  91 +-----
- include/linux/firmware/qcom/qcom_pas.h             |   2 +
- include/linux/firmware/qcom/qcom_scm.h             |   2 -
- include/linux/firmware/qcom/qcom_tzmem.h           |   2 +-
- include/linux/soc/qcom/geni-se.h                   |   6 +
- include/linux/soc/qcom/socinfo.h                   |  93 ++++++
- 39 files changed, 882 insertions(+), 344 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/embedded-controller/lenovo,yoga-slim7x-gen11-ec.yaml
 
