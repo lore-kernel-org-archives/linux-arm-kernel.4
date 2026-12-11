@@ -2,127 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D633A606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57EC606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:20:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ja2fYFjF;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MZeP77Wb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2BAVLGd9;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ivzem06d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
-	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:CC:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UUO0KdmOXAwQoJEeMKT+VQTpVJ6hhF1SfB5kasVzsFw=; b=Ja2fYFjF6mPJSaYRKQk7LU6B6C
-	0iJcbhxrZHkqeBSm4MGHgT6bkYQBjv2e7DVpfSeNVWfQPuf2fA92v2tVBNCbr+OVu6EsC5a6eDyhX
-	oPpzWLPGgDw3ADrpRiBi6AUfIqtaX8BKqHel2bqn4iHP5azbVeeSF6xfUdy7PnVc6oSXtTMCYc2UQ
-	FF1dORKOJxIrtLMTi+U8kKztIXk6wtUKwQAR23sBVYeFHG18ybtz+WMqyvYI3u2qC8ZuGLUBco1O5
-	zuP6dDot6H9NHI1+dyNSigha48uswNyU2JY9G664AtyFHXeSSyGVHQY2mkVddmTyfzW+tIx2hEEm2
-	0xG7XGLw==;
+	bh=7JqkP0kZVbONklKsQoBn/+Smg9ijOEpYqp53rx3uWEU=; b=2BAVLGd9umXLboYOA/NFWrAVWO
+	jQyZBrN2zkK+7Ntcj5fErOzz34byzMkmrnHmoy0R/eKNGg7byAfD2K9bf/uHXCEcyQuTnmlnLY1bF
+	X3y6Bn7+UHwyt+2U1ePnpcksK+2GBes1TP6bm9Jfitc5e0reI6M+HxTYo9wEPjH8feoP+1lmgvt1y
+	XwnxcHJtCJxucbB/iLabNvcq3mW/7b7mcxrFff+CTsRNKUx4VjqUqnN/rdJccVWCB4E2auB/FefsS
+	c4qLCNrD/hVoVP4ghzRWC1lCgsXh+CRQTeM6K2tSMObewApNvDrUAINgMUobIvY6aLN3izJ/HhwTc
+	2qhnOunQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvfF-000000001iu-2e7e;
-	Fri, 11 Dec 2026 08:07:37 +0000
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+	id 1xbvrg-000000002Se-1ULk;
+	Fri, 11 Dec 2026 08:20:28 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvfC-000000001iA-3nYb
+	id 1xbvrc-000000002SF-1STT
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 08:07:36 +0000
-Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-48dee593f18so386645f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 00:07:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796976453; x=1797581253; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UUO0KdmOXAwQoJEeMKT+VQTpVJ6hhF1SfB5kasVzsFw=;
-        b=MZeP77Wbx/wGSyXvZGeVH7Uiv9W25bkkNLbR5aIMRgy51VzbEYV65r7TA0HxzBDUlQ
-         wKiQKYeWXahLlTKxpro00DK2epmbGWjxMoSR/y27UvdQqysyjkYnXuTtk2ldAB1mC2Rv
-         JkzR5akkviYtICZ3g7Wo8b37hy2nl1ypp0o8qri57+X1vYsissEU1aGRd8Atmfp72QxQ
-         6jwW5eVwPcscbt12T1Ab8f4WWGVtw0aXaY8blCEU3r5cCn5ui1R/Q0Rqd9tP2eDkJt2q
-         KFqhTY2OCUpuc7UKHIFMpCCZD8AETLK7IMIkMH1d7fClLUHqlKRaNXWKH2mGB2EBDWnV
-         9Hvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796976453; x=1797581253;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UUO0KdmOXAwQoJEeMKT+VQTpVJ6hhF1SfB5kasVzsFw=;
-        b=AXQBvEpGTD6QfmTZCjGdJZKvWVPLCyI6xHzsN0NeeyH3dTQSzswTy0AuJflkjG/orc
-         T+3OVqxda5onQdIpsSkpejvud871qZmosrnTwFlbkZVX+EamDF250sE/j3C2kjvpliN7
-         4+nTk1R/OKbuwEsyDxQ8z8SoyDxQtV1EJAGbyx3/FwfH/bEI9X27FpMzSXO8VvxxLzQT
-         ZbBiTBlEVboi7cmy/cTT8+GPvh8sg87UDcOwaSBoDCHJmEU4s/un5zmu1tYVpP8Qblla
-         yGZehXjsWwosZ9/tQMBTlFy47/6svvOui/OH1AfOFl3ilX8HieRZWEocSJTWbbWdxz1F
-         4PwQ==
-X-Gm-Message-State: AB4q+uFQdLit+9Ckbo51f2m6WWEVjWaImKvuvAXy2hnKAUeIrOvjIdjh
-	VcJKZH5n7JYLKIpTlziGnRvMU0B61FkGeAngg8LArVO2qfa2DqFe8VAZs0awZN4Luto=
-X-Gm-Gg: AZFdTZfbcZQ6e0yhliYKqXRgCw/aV7L+zbfFqCkI2fmE03LTMLkhdGiwTnKpurNFyBP
-	F7qTWX7qGGpLiyk6sqcnKBJFyx1Ydox3mcCkLFry7f6NfnwozJnPbdzI5MlUjGSiWgzRfIvMI8M
-	HcosmA95h6hWtebe0SpnCMi36pxJh4ecmLD6g+8oe4WB6FahTuHF8IW1vh2OsrqnbaGszKq7iyi
-	pWwKD0hYxkNG6FkPRKotG6GM2g7BA6BLzb22RPFbgXWgHYc+KCBUHpwU5HvO6+dUn7z60jntTun
-	c0DW2aFQfkwoJYhRAgcKKmCPV+3pbIP5epM7OXTnAl/OkVqidUtngaZWs/2aTgxf8zkhtSo7hvZ
-	v5qNn0zF40p+QGFCs/TPzrq9kdLIO9HieM3zvdGD9SaYOuJAs8f+e7sOhhzCWHfRsxUV2NjYHyV
-	MTIo2F0q4U/LNqj9z5HVVuGZg5kSr9De86Cf56//skiJy38daDWLHm09zEZxbRLQcIthDvqNsTX
-	L+gsvtiIrmgr/6IWUrJD5CA9xRkiuIdJQXJnB1Ya01/QbjWH+VVg+URPzkRZSDgwYzKoS/auebG
-	LM1GhIyKy1xShNVBvmu1kolY2WXAGDQptcoalYnoRChF3dHaLGZ0ayIesr5RtDyVxwXu5WcBc1S
-	7h3H4HISrlvqoOA6hEufoxOTI6TDXww==
-X-Received: by 2002:a05:6000:2992:20b0:48e:b62:d133 with SMTP id ffacd0b85a97d-4e339d66508mr1927450f8f.5.1796976452688;
-        Fri, 11 Dec 2026 00:07:32 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:4f13:b985:acb:4d4c? ([2a01:e0a:106d:1080:4f13:b985:acb:4d4c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f6ee118sm3253081f8f.8.2026.12.11.00.07.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 00:07:32 -0800 (PST)
-Message-ID: <a6c1ac3f-dd4c-45e7-aa33-c0863e185dea@linaro.org>
-Date: Fri, 11 Dec 2026 09:07:30 +0100
+	Fri, 11 Dec 2026 08:20:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796977225; x=1828513225;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=osn02EzjjKE8sCUylIJzaSTAZG4o2J8HPebzReZLSoE=;
+  b=ivzem06dAiBSg7/WT9W9mreNo/wpW0OTo2cMQq/7OJmUtxbaCWytTmrB
+   M4hOKEGvn5ZlA5bJ+s3dMyV8XbWq1gKJ53ATC00IlbkawuMKQJlDCe610
+   1P4fQI4MF/D7Z/CcYHL2d1pbZpTkdqmsR0u5zYhqfJaHgYdLVD6U3um79
+   IOXa68TiO0L7JmiTmSH2O92UeMrcEhrTtvzVEcs896XBYHTnY6ELtUVku
+   Ysz550k0Mg60UNwuH50UQNU1HSD+TR93G2obPBVornOOpNJ8ANzlVtgul
+   dermSu72y1YN6S4niY+TM8gLX7IFd8a1WgLb2YMlpPhtszSSh0CV4Ia1J
+   w==;
+X-CSE-ConnectionGUID: u0Co+uoKS8epyX/PyEQQOQ==
+X-CSE-MsgGUID: 2b9krUQjRbyMD8/fFuu46g==
+X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
+   d="scan'208";a="299184516"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:20:23 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
+ chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Fri, 11 Dec 2026 01:20:21 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Fri, 11 Dec 2026 01:20:19 -0700
+Date: Fri, 11 Dec 2026 09:20:18 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <pabeni@redhat.com>, <Steen.Hegelund@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, <casper.casan@gmail.com>,
+	<netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<haoxiang_li2024@163.com>, <jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH net-next v4] net: sparx5/lan969x: remove MDB entries on
+ last bridge leave
+Message-ID: <20261211082018.7m6jej7tu4eh6t5a@DEN-DL-M70577.microsemi.net>
+References: <20261209-sparx5-mdb-bridge-leave-v4-1-baadb8a6d645@microchip.com>
+ <179695044522.3148.5053502698543541570@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 0/4] Describe the Amlogic S7 clock controllers
-To: Carlo Caione <ccaione@baylibre.com>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179695044522.3148.5053502698543541570@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_000734_979198_E368A3AE 
-X-CRM114-Status: GOOD (  17.10  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_002024_618429_4928A735 
+X-CRM114-Status: GOOD (  32.30  )
+X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -132,67 +88,134 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 08:54, Carlo Caione wrote:
-> The S7 clocks come from the firmware, over SCMI, and from the PLL and
-> peripherals clock controllers. Add the SCMI node and the two clock
-> controllers to the S7 device tree.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
 > 
-> This series depends on the S7 clock controllers series [1], which adds
-> the bindings and clock IDs used here. Jerome applied it to clk-amlogic.
+> Critical: 0 � High: 1 � Medium: 0 � Low: 0
 > 
-> [1] https://lore.kernel.org/all/20261120-upstream-s7-clk-v2-0-856cece3b9f2@baylibre.com/
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 > 
-> ---
-> Changes in v3:
-> - Add a patch pointing the UART B pclk to CLKID_SYS_UART_B, its bus
->    clock gate, instead of the crystal, so that the gate has a user once
->    the peripherals clock controller is described.
-> - Link to v2: https://patch.msgid.link/20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com
+> - [High] Joining a sparx5/lan969x port to a bridge can now fail when the
+>   multicast PGID table is full.
 > 
-> Changes in v2:
-> - Prefix all the SCMI clock IDs with CLKID_SCMI_, so that they can't
->    clash with the clock controller IDs of the same name (e.g. PWM_G to
->    PWM_J are peripherals clock IDs on other Amlogic SoCs). The values
->    don't change, and neither does the DTB.
-> - Link to v1: https://patch.msgid.link/20261123-upstream-s7-clk-dt-v1-0-95f46d67d8b4@baylibre.com
-> 
-> ---
-> Carlo Caione (4):
->        arm64: dts: amlogic: s7: add the SCMI firmware node
->        arm64: dts: amlogic: s7: add the PLL clock controller
->        arm64: dts: amlogic: s7: add the peripherals clock controller
->        arm64: dts: amlogic: s7: use the real UART B pclk
-> 
->   arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h | 27 ++++++++
->   arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi       | 83 ++++++++++++++++++++++-
->   2 files changed, 109 insertions(+), 1 deletion(-)
-> ---
-> base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
-> change-id: 20261028-upstream-s7-clk-dt-f5b25465e9ec
-> prerequisite-change-id: 20261026-upstream-s7-clk-3fbe6f33652d:v2
-> prerequisite-patch-id: 9ce04eba818962dbb245b10f1709937eb8054600
-> prerequisite-patch-id: a02fe1ec065748194293c458aae0bd6f6e7f152d
-> prerequisite-patch-id: c04475f82637c268ace81e969b67c159a1b0ff4a
-> prerequisite-patch-id: 8b60ed5e40d0bda09cc368292cdd7cffc621fd8d
-> prerequisite-patch-id: 7e4acbe8258ab4bf7b5bfcaa0c7b764b011d8105
-> prerequisite-patch-id: b9efe5d77d21ce83acca108e1050c5ae1dfe9701
-> 
-> Best regards,
 > --
-> Carlo Caione <ccaione@baylibre.com>
+> 
+> net: sparx5/lan969x: remove MDB entries on last bridge leave
+> 
+> This patch flushes all driver MDB entries when the last port leaves the
+> bridge. It also ignores MDB adds and deletes while no bridge is offloaded,
+> which fixes a NULL dereference of hw_bridge_dev in
+> sparx5_handle_port_mdb_del(). To restore host groups after the flush, it
+> passes the blocking notifier block to switchdev_bridge_port_offload(), so
+> the bridge replays its MDB when a port joins.
+> 
+> > diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> > index 322806fbfe2bb..b63117d7a9805 100644
+> > --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> > +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> 
+> [ ... ]
+> 
+> > @@ -207,7 +231,8 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
+> >  
+> >  	set_bit(port->portno, sparx5->bridge_mask);
+> >  
+> > -	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
+> > +	err = switchdev_bridge_port_offload(ndev, ndev, port, NULL,
+> > +					    &sparx5->switchdev_blocking_nb,
+> >  					    false, extack);
+> >  	if (err)
+> >  		goto err_switchdev_offload;
+> 
+> [Severity: High]
+> Can a port now fail to join the bridge because the multicast PGID area is
+> full?
+> 
+> With blocking_nb set, the bridge replays its MDB into the driver
+> synchronously during the join:
+> 
+> sparx5_port_bridge_join()
+>   switchdev_bridge_port_offload()
+>     br_switchdev_port_offload()
+>       nbp_switchdev_sync_objs()
+>         br_switchdev_mdb_replay()
+>           sparx5_switchdev_blocking_event()
+>             sparx5_handle_port_obj_add()
+>               sparx5_handle_port_mdb_add()
+>                 sparx5_alloc_mdb_entry()
+>                   sparx5_pgid_alloc_mcast()
+> 
+> Each replayed host group that has no sparx5_mdb_entry yet needs a PGID.
+> sparx5_pgid_alloc_mcast() returns -EBUSY once every PGID between
+> PGID_MCAST_START and n_pgids is in use. n_pgids is 2113 on sparx5 and 1054
+> on lan969x. The entry allocation can also return -ENOMEM.
+> 
+> br_switchdev_mdb_replay() only filters out -EOPNOTSUPP:
+> 
+> net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
+>     ...
+> 		err = br_switchdev_mdb_replay_one(nb, dev,
+> 						  SWITCHDEV_OBJ_PORT_MDB(obj),
+> 						  action, ctx, extack);
+> 		if (err == -EOPNOTSUPP)
+> 			err = 0;
+> 		if (err)
+> 			goto out_free_mdb;
+>     ...
+> }
+> 
+> So nbp_switchdev_sync_objs() returns the error and
+> br_switchdev_port_offload() undoes the offload. sparx5_port_bridge_join()
+> then fails, and so does "ip link set <port> master br0".
+> 
+> Before this patch blocking_nb was NULL, so br_switchdev_mdb_replay()
+> returned 0 right away. Running out of PGIDs then only made some deferred
+> MDB adds fail. It never blocked a port join.
+> 
+> There are a couple of ways to hit this:
+> 
+> - After sparx5_mdb_flush() runs on the last leave, the first port to
+>   rejoin needs a new PGID for every host group the bridge kept. The
+>   bridge allows up to hash_max groups (4096 by default), which is more
+>   than the PGID area can hold.
+> 
+> - If the PGID area is full and the bridge holds even one host group that
+>   the driver could not offload earlier, every later port join would get
+>   -EBUSY on that group.
+> 
+> Host-joined groups are created from local IGMP/MLD reports sent through
+> br0 (br_dev_xmit() -> br_multicast_rcv()). With snooping enabled, which is
+> the default, an unprivileged user joining multicast groups on br0 could
+> fill the table and stop switch ports from being added to the bridge.
+> 
+> Should the replayed host group adds tolerate PGID or memory exhaustion, so
+> that the join itself is not blocked? The commit message describes the
+> replay only as a way to restore the flushed host groups. Could it also
+> mention that a bridge join can now fail when MDB offload resources run
+> out?
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+This is intended.
 
-Thanks,
-Neil
+lan966x and DSA also fail the join when a replayed MDB entry cannot be
+offloaded, so sparx5 now does the same.  This also needs the multicast PGIDs to
+be exhausted already, at which point new groups fail to offload anyway. A failed
+join leaves the driver clean.
+
+> 
+> [ ... ]
+> 
+> -- 
+> Sashiko AI review � https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-sparx5-mdb-bridge-leave-v4-1-baadb8a6d645%40microchip.com
 
