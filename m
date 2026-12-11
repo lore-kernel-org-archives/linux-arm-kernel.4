@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2A0606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 18:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF12606B502
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 18:23:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XcsV/yRC;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ps8aaZya
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z+bTNn+o;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D+LT/RZ/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vWUtFXDJMtwSpMjjmafb4wBdOxU6QJW56wXgBdJMY7k=; b=XcsV/yRCZEJ+i1xfNM8bYLRQU6
-	Ampe8Wu1f2eo+mDYdAI0IpbT1r33cN9Hi2cUEvlxWNeTrpI81XR1LF73vl6TiYQaycd+yS16+pD+y
-	F6U5mTHnaMbGK4mS3caa5v3+dFCjbU3krfl27sFkvn2epavcUft/G3VD6D0RCRlGKP79CC4gJL1ze
-	PKJ4feiggAoSb0Hz5lKwZGU3a2x9DCCrJ5fFCTcxqKIv+xYRLY55vQcHHpxjflg8ggnPrjdvY/mMT
-	QKJ+yBy8eR2s3+vDcRzv/xBgDTsBu12SyK9zcIrkvtZ/4okfm/jJVOXBkm9Y8WBeBhwlA4aoHp4mT
-	ynWKqqnA==;
+	bh=PF7OOpjClVeY6mYsnRFgSVl1N13HFeVXJh+6pI3QTL8=; b=Z+bTNn+ozSLuQJ93hDvomktFIl
+	mHuRWEljNUchvAkCQri1MiJ+aa4X0XrqLo1VllksIm1nRRlIHOPo1BTS4bQwVO394yq//TqtCxezA
+	QYIlNMCs/UIoalA90x0iV4fTGLa8YQFxfY6FneWtWyH6FjdFMRg4YZ1UTuNFbFRHkWdvBLRsafNZp
+	lIJOjToM3F1sviEOfKTYkwpZKx8NObDWCyg9j8qA9nUcMAryehpqNTURaBqxDnvEmaG4YTHjcmkN8
+	l8ZKGpV4VqwoDd9If1rFWc7oH3+g1/Tjnb6dh9/BOioGmEX5ZgYLEPxMmn66V4czIvdHv87W8ZP5l
+	Lm4VVd7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5H9-00000001djs-2Byc;
-	Fri, 11 Dec 2026 18:23:23 +0000
-Received: from mail-oi1-x246.google.com ([2607:f8b0:4864:20::246])
+	id 1xc5HC-00000001dpB-199f;
+	Fri, 11 Dec 2026 18:23:26 +0000
+Received: from mail-oa1-x47.google.com ([2001:4860:4864:20::47])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5Gd-00000001d8S-3wm8
+	id 1xc5Gm-00000001dJq-1ySY
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 18:22:54 +0000
-Received: by mail-oi1-x246.google.com with SMTP id 5614622812f47-4c734afb8deso1705128b6e.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 10:22:51 -0800 (PST)
+	Fri, 11 Dec 2026 18:23:01 +0000
+Received: by mail-oa1-x47.google.com with SMTP id 586e51a60fabf-45e6091d8a1so852171fac.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 10:22:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013371; x=1797618171; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797013379; x=1797618179; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vWUtFXDJMtwSpMjjmafb4wBdOxU6QJW56wXgBdJMY7k=;
-        b=Ps8aaZyaQ98jtizSpIpCU0LeZTz6JJh+8Xd2k/+AhUhIScBH7hgoYnqh7hw5JdtRKC
-         CLzWnCSCAFtaJUa56H54UEJhjOV8YC9gmrh65UBREDC+E4UcGwu17XWSxtWvSrTcE7Om
-         mHxP+sxBuQHc0xrajvjoGYqaCY1QR7amZGFWd7Y3GA0Q6tvR1B5+vINVrP48SKn7Dotk
-         VQTK04/MLBNO+sih8O7ZnT4yRUbGlbIcXEo9iYcF6PTWqELzOPMC642q6SrF53Z+wCDn
-         afllsNF5Trb1OGsufA3kbtnIjwbyk4djQudApbLeRUoT5XtELzpKNHMtJxMnAN36OLNQ
-         YCYw==
+        bh=PF7OOpjClVeY6mYsnRFgSVl1N13HFeVXJh+6pI3QTL8=;
+        b=D+LT/RZ/16r1UkMouglZDsRMTFqRgtymllVqcFgybTbXHYUdTK6jAQd1bbM61naL5u
+         BeOE870hSBay8MZ6JHYXLITwE4JH3+Ax6zRDx+5BKG0OQiL/NLaxrWSvg+60eHQlDlBp
+         pwavOyAsmB9HlxDMUdMmDcfQ4Ex3ZVurlKoXR8kPM5jCbxlv8O3pZpzftfynhnBTD1oi
+         MrTg16hNjzvOZ5smJEIykprAd7MsPqlk5PFj6QwlkjlqwguxKl8sMjI2ONHWOKHz6Zz5
+         5rzEC+bmZkBmMVv5eSOj/mzELdRVXZHm9Q8FKHkSJeA9KwRHK+p9/4Ap2rd33RH+SFgM
+         zO5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013371; x=1797618171;
+        d=1e100.net; s=20260707; t=1797013379; x=1797618179;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vWUtFXDJMtwSpMjjmafb4wBdOxU6QJW56wXgBdJMY7k=;
-        b=jjGFhcYrmZWiNAcIS/38NqdbwInZrBItIUHulUp9Vz2nLMwQEPiN8/7+rYt6reONyt
-         92Y77WgfkRGxZYsURrfAl9usoPPOSIHRt9b4lB2kMD0re2blUFQxDsHqCILl2NoBzKbU
-         Oj15XV3BqG2Pw3dvPGn53VzVE1X0GahJQcJzT4olAJ8M5brFy0d6hqJDUGvJwXNcaTBV
-         8DvzcVOIhxFPpCgh5uJHUVYDHBzjJlVP0rn6v4r/SGRFOcX3sQex9Ncef/4HVWj8F2Nl
-         gBAgel7qS7KdJcqW67hCzVa17yopvmn9QRAq3y3vpMqRo/k2fzBocZhYSZySH+NsBMCv
-         QKng==
-X-Forwarded-Encrypted: i=1; AL+hErHuUOnCmQtWsvsDqVx60t4PjmiwBxwCGZ41QTePyIKZj+ejXC3+GDTFlpfEhr2z6N3XqUnyassuc5uqlmSrA4IG@lists.infradead.org
-X-Gm-Message-State: APuU4Z9qMU2tXhjJy6ufBAcWRze66yIJukYU1QWAHinkJmBIkS29Ez7L
-	IL2lbpCsWz9J5VU71wxrY0Kpu/tDyTBVQxmvskHXcCxqT7iZpLtV/PA/qoNNdlAXncFktPI/7JR
-	+mXzPV84KF0wheyX1IkvZ8WryOQ==
-X-Received: from ilbdf10.prod.google.com ([2002:a05:6e02:3e0a:b0:53b:d747:38b5])
+        bh=PF7OOpjClVeY6mYsnRFgSVl1N13HFeVXJh+6pI3QTL8=;
+        b=oD9wLtBCft8tTOfRFxGD7onXW6IRVyjtSTw7LUBV8vom7200nqP8KXuL+ZgdlHFSby
+         K1dKKpbb+iADr7ddMuYFcG7u8r83l+B5hJUMD3BlsggDzG0ZPD8KEZJOXm/e1j9mEWx7
+         sxEAOkD7bASF7/DYNPn5N2gr9MWZSlbZOi6TC53aB0aDKLIKfGU0PgJYZF0l0SFBvhCi
+         1K2Ree4XDdcEe76nO2n6SRACktmm6j0mbFUnIEK5fbUBXSd5ftKi8brXEVW0y3OC1fPj
+         0EhHkmrPWd8f6ZTMVea9eO3jBV63iqSi9lBfGJOiwqXkTqWorMA29Ph+4/UEski4JyVJ
+         0AaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFG+dNXSMrOUuHsCjtPno0cGgBLtZq7eKmEzPWPAdTiG5zCPiWCG5iSgiqkvd7h5VnCevXpmwDQAVZOLRLUeJ8u@lists.infradead.org
+X-Gm-Message-State: APuU4Z9TgE/fDNGicX76fWQob3meWaU+KNECk+r/MgBCIdgPAiUpnhqC
+	EijfqjT47FPzWUrxFGPlm7xwiY7+5Cyefk3owk1be94Nh12iSkZpmi/7ebYQfmaKa+6z+CL3gkf
+	WzNUjW3fx0pMXiSr7pYJhaSGUhw==
+X-Received: from jahd23.prod.google.com ([2002:a05:6638:86d7:b0:624:4ecc:508d])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:14d2:b0:567:e971:200c with SMTP id 5614622812f47-57fc63397e1mr3342857b6e.41.1797013370846;
- Fri, 11 Dec 2026 10:22:50 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:18 +0000
+ 2002:a05:6808:1a16:b0:571:ceaa:3e29 with SMTP id 5614622812f47-57fc5c9993emr3261975b6e.0.1797013378719;
+ Fri, 11 Dec 2026 10:22:58 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:23 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-12-coltonlewis@google.com>
-Subject: [PATCH v11 11/31] KVM: arm64: Add initial scaffolding for Partitioned PMU
+Message-ID: <20261211182238.2460233-17-coltonlewis@google.com>
+Subject: [PATCH v11 16/31] KVM: arm64: Enforce PMU event filter at vcpu_load()
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -88,8 +88,8 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_102252_046074_B5181B41 
-X-CRM114-Status: GOOD (  23.28  )
+X-CRM114-CacheID: sfid-20261211_102300_533490_A6684424 
+X-CRM114-Status: GOOD (  16.44  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,211 +109,152 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the foundational helpers for Partitioned PMU support in
-arch/arm64/kvm/pmu-direct.c:
-- has_kvm_pmu_partition_support() to check VHE and PMUv3 availability.
-- kvm_pmu_partition_enable() and kvm_pmu_is_partitioned() to track per-VM
-  partitioning state via KVM_ARCH_FLAG_PARTITION_PMU_ENABLED.
-- kvm_pmu_guest_counter_mask() to compute the bitmask of guest-reserved
-  (0..HPMN-1 and PMCCNTR_EL0) hardware counters.
+The KVM PMU event filter uAPI requires disallowed events not to count.
+Because userspace can install or update the event filter independently
+of guest register writes, re-apply the filter on every vCPU load as well
+as on trapped PMEVTYPER<n>_EL0 and PMCCFILTR_EL0 writes, excluding all
+exception levels in hardware whenever the selected event is blocked.
+
+Teach kvm_pmc_counts_at_el2() to honor MDCR_EL2.HCCD for PMCCNTR_EL0 in
+addition to MDCR_EL2.HPMD for non-hypervisor event counters, and reuse
+kvm_pmc_counts_at_el{0,1,2}() in kvm_pmu_apply_single_event_filter() to
+compute the physical EL0 and EL1 exclusion bits (remapping guest EL2
+counting onto physical EL1 when is_hyp_ctxt(vcpu) is true).
 
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- arch/arm/include/asm/arm_pmuv3.h  |  4 ++
- arch/arm64/include/asm/kvm_host.h |  2 +
- arch/arm64/kvm/Makefile           |  2 +-
- arch/arm64/kvm/pmu-direct.c       | 94 +++++++++++++++++++++++++++++++
- include/kvm/arm_pmu.h             | 20 +++++++
- 5 files changed, 121 insertions(+), 1 deletion(-)
- create mode 100644 arch/arm64/kvm/pmu-direct.c
+ arch/arm64/kvm/pmu-direct.c | 76 +++++++++++++++++++++++++++++++++++++
+ arch/arm64/kvm/pmu.c        |  7 +++-
+ 2 files changed, 82 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm/include/asm/arm_pmuv3.h b/arch/arm/include/asm/arm_pmuv3.h
-index ecfede0c03486..71cf03ab58cbb 100644
---- a/arch/arm/include/asm/arm_pmuv3.h
-+++ b/arch/arm/include/asm/arm_pmuv3.h
-@@ -227,6 +227,10 @@ static inline bool kvm_set_pmuserenr(u64 val)
+diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
+index 30aa8c628b811..f941f1d377d6f 100644
+--- a/arch/arm64/kvm/pmu-direct.c
++++ b/arch/arm64/kvm/pmu-direct.c
+@@ -266,6 +266,65 @@ u64 kvm_pmu_direct_reg_read(struct kvm_vcpu *vcpu, unsigned int reg)
+ 	}
  }
  
- static inline void kvm_vcpu_pmu_resync_el0(void) {}
-+static inline u64 kvm_pmu_guest_counter_mask(void)
++static void kvm_pmu_apply_single_event_filter(struct kvm_vcpu *vcpu, u8 idx)
 +{
-+	return 0;
-+}
- 
- /* PMU Version in DFR Register */
- #define ARMV8_PMU_DFR_VER_NI        0
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index d2fdff10a3b78..9e31b3436ae1a 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -96,6 +96,8 @@ enum {
- 	KVM_ARCH_FLAG_EXIT_SEA,
- 	/* No further ID register changes possible */
- 	KVM_ARCH_FLAG_ID_REGS_FINAL,
-+	/* Partitioned PMU Enabled */
-+	KVM_ARCH_FLAG_PARTITION_PMU_ENABLED,
- };
- 
- struct vcpu_reset_state {
-diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
-index 7aaeeb84e788e..79f1602299767 100644
---- a/arch/arm64/kvm/Makefile
-+++ b/arch/arm64/kvm/Makefile
-@@ -27,7 +27,7 @@ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
- 	 vgic/vgic-v5.o vgic/vgic-v5-tables.o vgic/vgic-irs-v5.o \
- 	 vgic-sys-reg-v5.o
- 
--kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu.o
-+kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu-direct.o pmu.o
- kvm-$(CONFIG_ARM64_PTR_AUTH)  += pauth.o
- kvm-$(CONFIG_PTDUMP_STAGE2_DEBUGFS) += ptdump.o
- 
-diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-new file mode 100644
-index 0000000000000..b1c180ae79d9d
---- /dev/null
-+++ b/arch/arm64/kvm/pmu-direct.c
-@@ -0,0 +1,94 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2025 Google LLC
-+ * Author: Colton Lewis <coltonlewis@google.com>
-+ */
++	struct kvm_pmc *pmc;
++	u64 guest_counters;
++	bool count_el0, count_el1;
++	u64 val, evsel;
 +
-+#include <linux/kvm_host.h>
-+#include <linux/perf/arm_pmu.h>
-+#include <linux/perf/arm_pmuv3.h>
++	guard(preempt)();
 +
-+#include <asm/arm_pmuv3.h>
-+#include <asm/kvm_emulate.h>
-+#include <asm/virt.h>
++	if (!kvm_pmu_part_on_cpu(vcpu))
++		return;
 +
-+/**
-+ * has_host_pmu_partition_support() - Determine if partitioning is possible
-+ *
-+ * Partitioning is only supported in VHE mode with PMUv3
-+ *
-+ * Return: True if partitioning is possible, false otherwise
-+ */
-+static bool has_host_pmu_partition_support(void)
-+{
-+	return has_vhe() &&
-+		system_supports_pmuv3();
-+}
++	guest_counters = kvm_vcpu_pmu_guest_counter_mask(vcpu);
++	if (KVM_BUG_ON(idx >= KVM_ARMV8_PMU_MAX_COUNTERS ||
++		       !(guest_counters & BIT_ULL(idx)), vcpu->kvm))
++		return;
 +
-+/**
-+ * has_kvm_pmu_partition_support() - If we can enable/disable partition
-+ *
-+ * Return: true if allowed, false otherwise.
-+ */
-+bool has_kvm_pmu_partition_support(void)
-+{
-+	return has_host_pmu_partition_support() &&
-+		kvm_supports_guest_pmuv3();
-+}
++	pmc = kvm_vcpu_idx_to_pmc(vcpu, idx);
 +
-+/**
-+ * kvm_pmu_partition_enable() - Enable/disable partition flag
-+ * @kvm: Pointer to kvm struct
-+ * @enable: Whether to enable or disable
-+ *
-+ * If we want to enable the partition, the guest is free to grab
-+ * hardware by accessing PMU registers. Otherwise, the host maintains
-+ * control.
-+ */
-+void kvm_pmu_partition_enable(struct kvm *kvm, bool enable)
-+{
-+	if (enable)
-+		set_bit(KVM_ARCH_FLAG_PARTITION_PMU_ENABLED, &kvm->arch.flags);
-+	else
-+		clear_bit(KVM_ARCH_FLAG_PARTITION_PMU_ENABLED, &kvm->arch.flags);
-+}
-+
-+/**
-+ * kvm_pmu_is_partitioned() - Determine if KVM has a partitioned PMU
-+ * @kvm: Pointer to kvm struct
-+ *
-+ * Return: True if the KVM PMU is partitioned, false otherwise
-+ */
-+bool kvm_pmu_is_partitioned(struct kvm *kvm)
-+{
-+	return kvm && test_bit(KVM_ARCH_FLAG_PARTITION_PMU_ENABLED, &kvm->arch.flags);
-+}
-+
-+static u64 kvm_vcpu_pmu_guest_counter_mask(struct kvm_vcpu *vcpu)
-+{
-+	if (vcpu && kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		u64 mask = ARMV8_PMU_CNT_MASK_C;
-+		unsigned int guest_counters = vcpu->kvm->arch.nr_pmu_counters;
-+
-+		if (guest_counters > 0)
-+			mask |= GENMASK_ULL(guest_counters - 1, 0);
-+
-+		return mask;
++	if (idx == ARMV8_PMU_CYCLE_IDX) {
++		val = __vcpu_sys_reg(vcpu, PMCCFILTR_EL0);
++		val &= kvm_pmu_evtyper_mask(vcpu->kvm) &
++		       ~kvm_pmu_event_mask(vcpu->kvm);
++		evsel = ARMV8_PMUV3_PERFCTR_CPU_CYCLES;
++	} else {
++		val = __vcpu_sys_reg(vcpu, PMEVTYPER0_EL0 + idx);
++		val &= kvm_pmu_evtyper_mask(vcpu->kvm);
++		evsel = val & kvm_pmu_event_mask(vcpu->kvm);
 +	}
 +
-+	return 0;
++	if (vcpu->kvm->arch.pmu_filter &&
++	    evsel != ARMV8_PMUV3_PERFCTR_SW_INCR &&
++	    evsel != ARMV8_PMUV3_PERFCTR_CHAIN &&
++	    !test_bit(evsel, vcpu->kvm->arch.pmu_filter)) {
++		count_el0 = false;
++		count_el1 = false;
++	} else {
++		count_el0 = kvm_pmc_counts_at_el0(pmc);
++		if (is_hyp_ctxt(vcpu))
++			count_el1 = kvm_pmc_counts_at_el2(pmc);
++		else
++			count_el1 = kvm_pmc_counts_at_el1(pmc);
++	}
++
++	val &= ~(ARMV8_PMU_INCLUDE_EL2 |
++		 ARMV8_PMU_EXCLUDE_EL0 | ARMV8_PMU_EXCLUDE_EL1 |
++		 ARMV8_PMU_EXCLUDE_NS_EL0 | ARMV8_PMU_EXCLUDE_NS_EL1 |
++		 ARMV8_PMU_EXCLUDE_EL3);
++	if (!count_el0)
++		val |= ARMV8_PMU_EXCLUDE_EL0;
++	if (!count_el1)
++		val |= ARMV8_PMU_EXCLUDE_EL1;
++
++	if (idx == ARMV8_PMU_CYCLE_IDX)
++		write_pmccfiltr(val);
++	else
++		write_pmevtypern(idx, val);
 +}
 +
-+/**
-+ * kvm_pmu_guest_counter_mask() - Compute bitmask of guest-reserved counters
-+ *
-+ * Compute the bitmask that selects the guest-reserved counters in the
-+ * {PMCNTEN,PMINTEN,PMOVS}{SET,CLR} registers. These are the event counters
-+ * in 0..HPMN-1 and the cycle counter (PMCCNTR_EL0).
-+ *
-+ * Return: Bitmask
-+ */
-+u64 kvm_pmu_guest_counter_mask(void)
-+{
-+	return kvm_vcpu_pmu_guest_counter_mask(kvm_get_running_vcpu());
-+}
-diff --git a/include/kvm/arm_pmu.h b/include/kvm/arm_pmu.h
-index 1724bdfe93628..1ba15e682d068 100644
---- a/include/kvm/arm_pmu.h
-+++ b/include/kvm/arm_pmu.h
-@@ -95,6 +95,10 @@ void kvm_vcpu_pmu_resync_el0(void);
- #define kvm_vcpu_has_pmuv3_strict(vcpu)				\
- 	(vcpu_has_feature(vcpu, KVM_ARM_VCPU_PMU_V3_STRICT))
- 
-+bool has_kvm_pmu_partition_support(void);
-+void kvm_pmu_partition_enable(struct kvm *kvm, bool enable);
-+bool kvm_pmu_is_partitioned(struct kvm *kvm);
-+u64 kvm_pmu_guest_counter_mask(void);
- /*
-  * Updates the vcpu's view of the pmu events for this cpu.
-  * Must be called before every vcpu run after disabling interrupts, to ensure
-@@ -135,6 +139,10 @@ static inline u64 kvm_pmu_get_counter_value(struct kvm_vcpu *vcpu,
- {
- 	return 0;
+ /**
+  * kvm_pmu_direct_reg_write() - Write a guest PMU register for Partitioned PMU
+  * @vcpu: Pointer to vcpu struct
+@@ -304,6 +363,7 @@ void kvm_pmu_direct_reg_write(struct kvm_vcpu *vcpu, unsigned int reg,
+ 		if (reg == PMCCFILTR_EL0)
+ 			mask &= ~kvm_pmu_event_mask(vcpu->kvm);
+ 		__vcpu_assign_sys_reg(vcpu, reg, val & mask);
++		kvm_pmu_apply_single_event_filter(vcpu, reg - PMEVTYPER0_EL0);
+ 		break;
+ 	case PMCNTENSET_EL0:
+ 		val &= kvm_vcpu_pmu_guest_counter_mask(vcpu);
+@@ -365,6 +425,21 @@ u64 kvm_pmu_guest_counter_mask(void)
+ 	return kvm_vcpu_pmu_guest_counter_mask(kvm_get_running_vcpu());
  }
-+static inline bool kvm_pmu_is_partitioned(struct kvm *kvm)
-+{
-+	return false;
-+}
- static inline void kvm_pmu_set_counter_value(struct kvm_vcpu *vcpu,
- 					     u64 select_idx, u64 val) {}
- static inline void kvm_pmu_set_counter_value_user(struct kvm_vcpu *vcpu,
-@@ -239,6 +247,18 @@ static inline bool kvm_pmu_counter_is_hyp(struct kvm_vcpu *vcpu, unsigned int id
  
- static inline void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu) {}
- 
-+static inline u64 kvm_pmu_guest_counter_mask(void)
++static void kvm_pmu_apply_event_filter(struct kvm_vcpu *vcpu)
 +{
-+	return 0;
-+}
++	struct arm_pmu *pmu = vcpu->kvm->arch.arm_pmu;
++	unsigned long guest_counters;
++	u8 i;
 +
-+static inline bool has_kvm_pmu_partition_support(void)
-+{
-+	return false;
++	if (!pmu)
++		return;
++
++	guest_counters = kvm_vcpu_pmu_guest_counter_mask(vcpu);
++
++	for_each_set_bit(i, &guest_counters, ARMPMU_MAX_HWEVENTS)
++		kvm_pmu_apply_single_event_filter(vcpu, i);
 +}
 +
-+static inline void kvm_pmu_partition_enable(struct kvm *kvm, bool enable) {}
-+
- #endif
+ /**
+  * kvm_pmu_load() - Load untrapped PMU registers
+  * @vcpu: Pointer to struct kvm_vcpu
+@@ -396,6 +471,7 @@ void kvm_pmu_load(struct kvm_vcpu *vcpu)
+ 	}
  
- #endif
+ 	guest_counters = kvm_vcpu_pmu_guest_counter_mask(vcpu);
++	kvm_pmu_apply_event_filter(vcpu);
+ 
+ 	for_each_set_bit(i, &guest_counters, ARMPMU_MAX_HWEVENTS) {
+ 		val = __vcpu_sys_reg(vcpu, PMEVCNTR0_EL0 + i);
+diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
+index 29e65a314a8a5..8d8cfc71408db 100644
+--- a/arch/arm64/kvm/pmu.c
++++ b/arch/arm64/kvm/pmu.c
+@@ -970,8 +970,13 @@ bool kvm_pmc_counts_at_el2(struct kvm_pmc *pmc)
+ 	struct kvm_vcpu *vcpu = kvm_pmc_to_vcpu(pmc);
+ 	u64 mdcr = __vcpu_sys_reg(vcpu, MDCR_EL2);
+ 
+-	if (!kvm_pmu_counter_is_hyp(vcpu, pmc->idx) && (mdcr & MDCR_EL2_HPMD))
++	if (pmc->idx == ARMV8_PMU_CYCLE_IDX) {
++		if (mdcr & MDCR_EL2_HCCD)
++			return false;
++	} else if (!kvm_pmu_counter_is_hyp(vcpu, pmc->idx) &&
++		   (mdcr & MDCR_EL2_HPMD)) {
+ 		return false;
++	}
+ 
+ 	return kvm_pmc_read_evtreg(pmc) & ARMV8_PMU_INCLUDE_EL2;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
