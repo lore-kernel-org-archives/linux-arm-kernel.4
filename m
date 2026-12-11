@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7319160A6F64
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:18:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735906070FAA
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s8NCvqkf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAmcY3wc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nf4IuIze;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdJn0hTM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oM7hDS60xn1B2o0YgjfxVPj5sQN373FB+BXn1nVRaco=; b=s8NCvqkflwuOhIKG/gu727nGQF
-	3HKeiD8fYeX1NJFaDgJMwChysnTqi4Zbs855tJvkeYWg4H6MhZEi4vbkijYn6uhs9j7BgTllxga08
-	OxxYhhwgjuiThXASdBLRt8fNJEo/diqz9wRxXL6hGJfCW2ZEbjZ9AWbkX+WbyDaA++UOg/4h2r2Ai
-	JM03hocd2iwbXuXTz64lDfpNCnVkWfyyiKehe9gCqEKCHTNI5XD/Y8icMU9MqpQG0f1PWCIVZX+AQ
-	ES7hF7MsLqXy8cUD871DyYtsssNZ1wUEK6ktwnlC7iFYJX2xXxh+ZoNRLBsoBPXUXQLHr5XRSesQ+
-	xwZh5m2g==;
+	bh=35BJcmlpDxUPC3dQ2uflqAV+bxALycPoT9KYDXcFWqA=; b=nf4IuIzeIJ8xlODt6xZ7kQPBhN
+	QmZ/DgbgmjMHUBqFpBMv2I9J6bjKgv/lDFZkIwyFlxoBhfIW+vRp9HQNDvFGASrTcAymkvYHP7Wow
+	vp7+ru4P5aObzzJpWFQWyp4Sai+tXsvfCMMG10K6Mh6yXIXGZ3vQ6TBMCOfPYtr+SIwuhdnGRCYyY
+	VU+p2uhYPHTO62TRjl47jjC/0kkgVXozZcHPnAD8JHTZyS/dmoBA695hkDD84Zj6YNOVjyMEfHFoq
+	a8NNyhiffXhFV46ymy0qKT6sNZemw9MR798yloL5CwJvooZe2fV0sn6Vlh9Td/nkgUWCC/0gJZM3/
+	iTCRjVcw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc742-00000001tAl-3kq7;
+	id 1xc742-00000001tAE-2aeR;
 	Fri, 11 Dec 2026 20:17:58 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc73w-00000001t8O-3cAC
+	id 1xc73v-00000001t7r-06bv
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 20:17:52 +0000
+	Fri, 11 Dec 2026 20:17:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4271A623A7;
-	Fri, 11 Dec 2026 20:17:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 77D596152A;
+	Fri, 11 Dec 2026 20:17:50 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797020272;
-	b=F9Qf77/pOqsinlu+zgQSVMAn6ZzRP+9CIYLNKaQK59/9o05REWmvcoi1jkTC22gaP3wC
-	 zX+2xczf4p3jGFRrPVi64UufAaEwlDFXE6i1wX3lxZrBSMlRxOv9Ze0QtE8xVK0R3WMc7
-	 VIymYz6fi+2ii4QI6fKW0or9Q6G26PtLkgImlll9RFJ01OA2K2r2dde/SNo4OrX3chsJj
-	 0tT5FErMzREUst7xeKjrpKFDO/8hUCe8Q+xAYAeqmKTBke5s9JSb8ERlgrUxgBsvaqmWq
-	 OaDRevVokoe1Fygq40T4JPz9g5dc5oOfKg7ufALlhFe2i87d52wyG1/RzPM3N67u21w==
+	t=1797020270;
+	b=r9JFpBzf+HDaArVew+6BUMSoX3O259Ro6RqvnEOq2jU80l+XG9YkDI+QSRlIm1y6GAoU
+	 7t8lJNY124mOrdMeLKzOmsZDXwxe03RWoASARMqYS8hcLmjYdNHthvfAFbUGVzhU9qphE
+	 lI7rIy+ZNP5r74GT7MVXItWJNYk8Za+TkClC7CU4dDp/f46dXE6FE0kAJ9oB1J/O8Xirm
+	 w9el79dd43XKL45jKJ9R26ducRutlTbzWLv/ErQHVjqps6TW4hwXHJzDEtafzi3yGTNNJ
+	 vLUUoYQeRH4GKoMg9jM9LtczshpVTH0w9o86IEhJRZTRyvG7Ey8Xgtr9hm19Z0vgTXw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797020272;
+	c=relaxed/relaxed; t=1797020270;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oM7hDS60xn1B2o0YgjfxVPj5sQN373FB+BXn1nVRaco=;
-	b=DFCIqBQN/20ioxGwLbAHm/KWdXQhtAJ/zuT8tJy4pZcRkqORyupqxi0dsKgkAFfEm1oI
-	 Z17LmPTnWjK4unYltX+B+7uoKmwGMJ9K1EHcuIJvWA3pwPd2ZEQ9GmlpMICbpzbMWJAmX
-	 PpkidZOGtfHOfnKWdkwZ4Blwm8DunLkuiBV/dg2a/PyF0dMGkr5V2c+FNmopnGJQdLFdZ
-	 fW2CNqUdeh7G+F2aoiBZp+DrbFOLMA66Nh7B0OgbLujx8uWuZbTUqi2xS0D9gW0GcHLD7
-	 7fBk5QcKw/HZSFp9Ed2zwuMBgizdHcyJ8OljzSG1NxjzmtcD8xQn25D6eAIVuB6N3sQ==
+	bh=35BJcmlpDxUPC3dQ2uflqAV+bxALycPoT9KYDXcFWqA=;
+	b=Xpb+mV3I4PCXTKnCdB41XWL6CMhMSE8PmRQgR1jOWsikDAOiKKyDnDcyWHHW1VC7FVP7
+	 W0JRAgvhI3bwtfAPn3RSilwPyB3mfXsyJgvGTjMfwFIhTOq2ZmuNqv77DFX+WuOwo4P6m
+	 N582K1fh3z3kPe8yUBnIf8R9Al0gZdZYwOT7+/MKiTWg7vHVCogx4QnIAKutX9ddUlngm
+	 JqhDAR4R9O9rqSuPdlJ2JuG30IlwBGq4Prp8lbS4WoE6QRCkaEX0ZmnGS6aKVkjuztjof
+	 dU7My/RnkxD+EoF8U0gpIHIYG4lFZYk04EaKkDFmWTNMiUe6SjFVuYGwpU4l2RZi8xw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE82F1F0156F;
-	Fri, 11 Dec 2026 20:17:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E0FA41F01567;
+	Fri, 11 Dec 2026 20:17:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797020272;
-	bh=oM7hDS60xn1B2o0YgjfxVPj5sQN373FB+BXn1nVRaco=;
+	s=k20260515; t=1797020270;
+	bh=35BJcmlpDxUPC3dQ2uflqAV+bxALycPoT9KYDXcFWqA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eAmcY3wcI8bEwvQb5sRVrEIHLTeS4ARwCi/j/s94sFXOMGXS5PbqkLouNPA4VMHZN
-	 I/s0fXlQE6Lv3X7cmy6y4KqUil+mqWanfXV8vlFRstOcQGWJH1kTepcGN9W10Jbuk4
-	 xsYe5vejmmQbSaiWNvuPsgzWlY6lgiEKUUlHWyeSZo6J+PmWpwjXWQy74MzhkyE5G8
-	 2DpFVyjPXhRl9tOaTsSSo0kXZQuY7PY1tTld4Z/dh3jx8R+IopwFPDW4fxnLzzpcZc
-	 SNkg2r9+nnj+yvX+u9jdVIlpL+siPrwq9dmh/xOxKmxE8vsvdYooUjca2v0V1QwICD
-	 aWuFPXZNkLvzQ==
+	b=KdJn0hTMzTJyw3RWOXpHH7QZbcF/y8JF4nM8f7NStKZlMSxxxuIX8c0dG+o2hVdyC
+	 +qDy/IESQTzcMs4SWC/UHht1OdncdRfIYIsayrU1kEUtRzIYQmyHNAmvaCeLhWxUq7
+	 60MQqYO3Jf9hd/+7zf45fnjXXJNt40heFH2XglwkiS3nWfm1iUsIJv2wbl02Zqu9a4
+	 98EXw6S8W7fXNMgTrpV/7n+oWh82HNVpgfSRjy5rOVdpGIyybGgalMOBEN1k1/6TGb
+	 v6x6Iu6JEG3zZltoUvuyb000zE+kpXMg3P0GQbc7vdv9Ci0ntkNn30JAkzv1y8c62h
+	 N49wMnjt84ZmA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0642152A0A;
-	Fri, 11 Dec 2026 20:17:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6D21E529FE;
+	Fri, 11 Dec 2026 20:17:47 +0000 (UTC)
 From: Sai Sree Kartheek Adivi via B4 Relay <devnull+s-adivi.ti.com@kernel.org>
-Date: Sat, 12 Dec 2026 01:47:40 +0530
-Subject: [PATCH v14 07/20] dmaengine: ti: k3-udma: Add variant-specific
- function pointers to udma_dev
+Date: Sat, 12 Dec 2026 01:47:37 +0530
+Subject: [PATCH v14 04/20] dmaengine: ti: k3-udma: move static inline
+ helper functions to header file
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-dma-upstream-v13-v14-7-016c68ce1fba@ti.com>
+Message-Id: <20261212-dma-upstream-v13-v14-4-016c68ce1fba@ti.com>
 References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 In-Reply-To: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 To: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>, 
@@ -93,11 +93,11 @@ Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
  Sebin Francis <sebin.francis@ti.com>, 
  Sai Sree Kartheek Adivi <s-adivi@ti.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=10558;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=7514;
  i=s-adivi@ti.com; s=20261124; h=from:subject:message-id;
- bh=Bj3l3Z8XUGeLbg41451lIgL1btLUhRjQkiI7NGpqlrM=;
- b=nvKg4ArPXPlDErk3vttmHyxWLM4J/TWEv3diXhJ8drzqyMHfgMbsTLIB8TPkmFffjDfMc68IN
- bhJ5Giy9WPBCzSZeeBGmnkpK2ov/5UuQT0q/FVr9KF97C2rz1W6ZcL4
+ bh=VoiN4m4fUb2IwDag1eldNqOzW14PQveG4zy+/nOPlZY=;
+ b=i7QfSHFVG8Icrrbeg9cdtLDHjiIWTAGLLX4A2KhNaZbIZBUOEpPI1iuUfOIs7Z+0tazdWe/Va
+ tiM9D8n4vhICThGx1meR8fk6g+xl90t6CQv5DlNAp2nq2WV6skWAfMa
 X-Developer-Key: i=s-adivi@ti.com; a=ed25519;
  pk=EtOwVxmXDuYMgw3DqFtPDBpf8ZvbO89w1fJm4w5yPI8=
 X-Endpoint-Received: by B4 Relay for s-adivi@ti.com/20261124 with
@@ -125,300 +125,280 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-Introduce function pointers in the udma_dev structure to allow
-variant-specific implementations for certain operations.
-This prepares the driver for supporting multiple K3 UDMA variants,
-such as UDMA v2, with minimal code duplication.
-
-No functional changes intended in this commit.
+Move static inline helper functions in k3-udma.c to k3-udma.h header
+file for better separation and reuse.
 
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 ---
- drivers/dma/ti/k3-udma-private.c | 10 ++++--
- drivers/dma/ti/k3-udma.c         | 66 ++++++++++++++++++++++------------------
- drivers/dma/ti/k3-udma.h         | 12 ++++++++
- 3 files changed, 57 insertions(+), 31 deletions(-)
+ drivers/dma/ti/k3-udma.c | 108 ----------------------------------------------
+ drivers/dma/ti/k3-udma.h | 110 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 110 insertions(+), 108 deletions(-)
 
-diff --git a/drivers/dma/ti/k3-udma-private.c b/drivers/dma/ti/k3-udma-private.c
-index 624360423ef17..44c097fff5ee6 100644
---- a/drivers/dma/ti/k3-udma-private.c
-+++ b/drivers/dma/ti/k3-udma-private.c
-@@ -8,13 +8,19 @@
- 
- int xudma_navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread)
- {
--	return navss_psil_pair(ud, src_thread, dst_thread);
-+	if (ud->psil_pair)
-+		return ud->psil_pair(ud, src_thread, dst_thread);
-+
-+	return 0;
- }
- EXPORT_SYMBOL(xudma_navss_psil_pair);
- 
- int xudma_navss_psil_unpair(struct udma_dev *ud, u32 src_thread, u32 dst_thread)
- {
--	return navss_psil_unpair(ud, src_thread, dst_thread);
-+	if (ud->psil_unpair)
-+		return ud->psil_unpair(ud, src_thread, dst_thread);
-+
-+	return 0;
- }
- EXPORT_SYMBOL(xudma_navss_psil_unpair);
- 
 diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-index 2fba734616272..fbcf976d7a668 100644
+index 7a9c861efc07c..a14cd9270c8cb 100644
 --- a/drivers/dma/ti/k3-udma.c
 +++ b/drivers/dma/ti/k3-udma.c
-@@ -40,7 +40,7 @@ static const char * const mmr_names[] = {
+@@ -40,91 +40,6 @@ static const char * const mmr_names[] = {
  	[MMR_TCHANRT] = "tchanrt",
  };
  
--static int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread)
-+int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread)
+-static inline struct udma_dev *to_udma_dev(struct dma_device *d)
+-{
+-	return container_of(d, struct udma_dev, ddev);
+-}
+-
+-static inline struct udma_chan *to_udma_chan(struct dma_chan *c)
+-{
+-	return container_of(c, struct udma_chan, vc.chan);
+-}
+-
+-static inline struct udma_desc *to_udma_desc(struct dma_async_tx_descriptor *t)
+-{
+-	return container_of(t, struct udma_desc, vd.tx);
+-}
+-
+-/* Generic register access functions */
+-static inline u32 udma_read(void __iomem *base, int reg)
+-{
+-	return readl(base + reg);
+-}
+-
+-static inline void udma_write(void __iomem *base, int reg, u32 val)
+-{
+-	writel(val, base + reg);
+-}
+-
+-static inline void udma_update_bits(void __iomem *base, int reg,
+-				    u32 mask, u32 val)
+-{
+-	u32 tmp, orig;
+-
+-	orig = readl(base + reg);
+-	tmp = orig & ~mask;
+-	tmp |= (val & mask);
+-
+-	if (tmp != orig)
+-		writel(tmp, base + reg);
+-}
+-
+-/* TCHANRT */
+-static inline u32 udma_tchanrt_read(struct udma_chan *uc, int reg)
+-{
+-	if (!uc->tchan)
+-		return 0;
+-	return udma_read(uc->tchan->reg_rt, reg);
+-}
+-
+-static inline void udma_tchanrt_write(struct udma_chan *uc, int reg, u32 val)
+-{
+-	if (!uc->tchan)
+-		return;
+-	udma_write(uc->tchan->reg_rt, reg, val);
+-}
+-
+-static inline void udma_tchanrt_update_bits(struct udma_chan *uc, int reg,
+-					    u32 mask, u32 val)
+-{
+-	if (!uc->tchan)
+-		return;
+-	udma_update_bits(uc->tchan->reg_rt, reg, mask, val);
+-}
+-
+-/* RCHANRT */
+-static inline u32 udma_rchanrt_read(struct udma_chan *uc, int reg)
+-{
+-	if (!uc->rchan)
+-		return 0;
+-	return udma_read(uc->rchan->reg_rt, reg);
+-}
+-
+-static inline void udma_rchanrt_write(struct udma_chan *uc, int reg, u32 val)
+-{
+-	if (!uc->rchan)
+-		return;
+-	udma_write(uc->rchan->reg_rt, reg, val);
+-}
+-
+-static inline void udma_rchanrt_update_bits(struct udma_chan *uc, int reg,
+-					    u32 mask, u32 val)
+-{
+-	if (!uc->rchan)
+-		return;
+-	udma_update_bits(uc->rchan->reg_rt, reg, mask, val);
+-}
+-
+ static int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread)
  {
  	struct udma_tisci_rm *tisci_rm = &ud->tisci_rm;
- 
-@@ -50,8 +50,8 @@ static int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread)
- 					      src_thread, dst_thread);
+@@ -216,17 +131,6 @@ static void udma_dump_chan_stdata(struct udma_chan *uc)
+ 	}
  }
  
--static int navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
--			     u32 dst_thread)
-+int navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
-+		      u32 dst_thread)
+-static inline dma_addr_t udma_curr_cppi5_desc_paddr(struct udma_desc *d,
+-						    int idx)
+-{
+-	return d->hwdesc[idx].cppi5_desc_paddr;
+-}
+-
+-static inline void *udma_curr_cppi5_desc_vaddr(struct udma_desc *d, int idx)
+-{
+-	return d->hwdesc[idx].cppi5_desc_vaddr;
+-}
+-
+ static struct udma_desc *udma_udma_desc_from_paddr(struct udma_chan *uc,
+ 						   dma_addr_t paddr)
  {
- 	struct udma_tisci_rm *tisci_rm = &ud->tisci_rm;
+@@ -369,11 +273,6 @@ static bool udma_is_chan_paused(struct udma_chan *uc)
+ 	return false;
+ }
  
-@@ -329,7 +329,7 @@ static int udma_start(struct udma_chan *uc)
- 	}
+-static inline dma_addr_t udma_get_rx_flush_hwdesc_paddr(struct udma_chan *uc)
+-{
+-	return uc->ud->rx_flush.hwdescs[uc->config.pkt_mode].cppi5_desc_paddr;
+-}
+-
+ static int udma_push_to_ring(struct udma_chan *uc, int idx)
+ {
+ 	struct udma_desc *d = uc->desc;
+@@ -775,13 +674,6 @@ static void udma_cyclic_packet_elapsed(struct udma_chan *uc)
+ 	d->desc_idx = (d->desc_idx + 1) % d->sglen;
+ }
  
- 	/* Make sure that we clear the teardown bit, if it is set */
--	udma_reset_chan(uc, false);
-+	uc->ud->reset_chan(uc, false);
- 
- 	/* Push descriptors before we start the channel */
- 	udma_start_desc(uc);
-@@ -521,8 +521,8 @@ static void udma_check_tx_completion(struct work_struct *work)
- 		if (uc->desc) {
- 			struct udma_desc *d = uc->desc;
- 
--			udma_decrement_byte_counters(uc, d->residue);
--			udma_start(uc);
-+			uc->ud->decrement_byte_counters(uc, d->residue);
-+			uc->ud->start(uc);
- 			vchan_cookie_complete(&d->vd);
- 			break;
- 		}
-@@ -554,7 +554,7 @@ static irqreturn_t udma_ring_irq_handler(int irq, void *data)
- 		}
- 
- 		if (!uc->desc)
--			udma_start(uc);
-+			uc->ud->start(uc);
- 
- 		goto out;
- 	}
-@@ -576,8 +576,8 @@ static irqreturn_t udma_ring_irq_handler(int irq, void *data)
- 				vchan_cyclic_callback(&d->vd);
- 			} else {
- 				if (udma_is_desc_really_done(uc, d)) {
--					udma_decrement_byte_counters(uc, d->residue);
--					udma_start(uc);
-+					uc->ud->decrement_byte_counters(uc, d->residue);
-+					uc->ud->start(uc);
- 					vchan_cookie_complete(&d->vd);
- 				} else {
- 					schedule_delayed_work(&uc->tx_drain.work,
-@@ -612,8 +612,8 @@ static irqreturn_t udma_udma_irq_handler(int irq, void *data)
- 			vchan_cyclic_callback(&d->vd);
- 		} else {
- 			/* TODO: figure out the real amount of data */
--			udma_decrement_byte_counters(uc, d->residue);
--			udma_start(uc);
-+			uc->ud->decrement_byte_counters(uc, d->residue);
-+			uc->ud->start(uc);
- 			vchan_cookie_complete(&d->vd);
- 		}
- 	}
-@@ -1654,7 +1654,7 @@ static int udma_alloc_chan_resources(struct dma_chan *chan)
- 
- 	if (udma_is_chan_running(uc)) {
- 		dev_warn(ud->dev, "chan%d: is running!\n", uc->id);
--		udma_reset_chan(uc, false);
-+		ud->reset_chan(uc, false);
- 		if (udma_is_chan_running(uc)) {
- 			dev_err(ud->dev, "chan%d: won't stop!\n", uc->id);
- 			ret = -EBUSY;
-@@ -1663,7 +1663,7 @@ static int udma_alloc_chan_resources(struct dma_chan *chan)
- 	}
- 
- 	/* PSI-L pairing */
--	ret = navss_psil_pair(ud, uc->config.src_thread, uc->config.dst_thread);
-+	ret = ud->psil_pair(ud, uc->config.src_thread, uc->config.dst_thread);
- 	if (ret) {
- 		dev_err(ud->dev, "PSI-L pairing failed: 0x%04x -> 0x%04x\n",
- 			uc->config.src_thread, uc->config.dst_thread);
-@@ -1718,7 +1718,7 @@ static int udma_alloc_chan_resources(struct dma_chan *chan)
- 	uc->irq_num_ring = 0;
- 	uc->irq_num_udma = 0;
- err_psi_free:
--	navss_psil_unpair(ud, uc->config.src_thread, uc->config.dst_thread);
-+	ud->psil_unpair(ud, uc->config.src_thread, uc->config.dst_thread);
- 	uc->psil_paired = false;
- err_res_free:
- 	udma_free_tx_resources(uc);
-@@ -1821,7 +1821,7 @@ static int bcdma_alloc_chan_resources(struct dma_chan *chan)
- 
- 	if (udma_is_chan_running(uc)) {
- 		dev_warn(ud->dev, "chan%d: is running!\n", uc->id);
--		udma_reset_chan(uc, false);
-+		ud->reset_chan(uc, false);
- 		if (udma_is_chan_running(uc)) {
- 			dev_err(ud->dev, "chan%d: won't stop!\n", uc->id);
- 			ret = -EBUSY;
-@@ -1849,8 +1849,8 @@ static int bcdma_alloc_chan_resources(struct dma_chan *chan)
- 		uc->use_dma_pool = true;
- 	} else if (uc->config.dir != DMA_MEM_TO_MEM) {
- 		/* PSI-L pairing */
--		ret = navss_psil_pair(ud, uc->config.src_thread,
--				      uc->config.dst_thread);
-+		ret = ud->psil_pair(ud, uc->config.src_thread,
-+				    uc->config.dst_thread);
- 		if (ret) {
- 			dev_err(ud->dev,
- 				"PSI-L pairing failed: 0x%04x -> 0x%04x\n",
-@@ -1910,8 +1910,8 @@ static int bcdma_alloc_chan_resources(struct dma_chan *chan)
- 	uc->irq_num_udma = 0;
- err_psi_free:
- 	if (uc->psil_paired)
--		navss_psil_unpair(ud, uc->config.src_thread,
--				  uc->config.dst_thread);
-+		ud->psil_unpair(ud, uc->config.src_thread,
-+				uc->config.dst_thread);
- 	uc->psil_paired = false;
- err_res_free:
- 	bcdma_free_bchan_resources(uc);
-@@ -2014,7 +2014,7 @@ static int pktdma_alloc_chan_resources(struct dma_chan *chan)
- 
- 	if (udma_is_chan_running(uc)) {
- 		dev_warn(ud->dev, "chan%d: is running!\n", uc->id);
--		udma_reset_chan(uc, false);
-+		ud->reset_chan(uc, false);
- 		if (udma_is_chan_running(uc)) {
- 			dev_err(ud->dev, "chan%d: won't stop!\n", uc->id);
- 			ret = -EBUSY;
-@@ -2037,7 +2037,7 @@ static int pktdma_alloc_chan_resources(struct dma_chan *chan)
- 	uc->use_dma_pool = true;
- 
- 	/* PSI-L pairing */
--	ret = navss_psil_pair(ud, uc->config.src_thread, uc->config.dst_thread);
-+	ret = ud->psil_pair(ud, uc->config.src_thread, uc->config.dst_thread);
- 	if (ret) {
- 		dev_err(ud->dev, "PSI-L pairing failed: 0x%04x -> 0x%04x\n",
- 			uc->config.src_thread, uc->config.dst_thread);
-@@ -2083,7 +2083,7 @@ static int pktdma_alloc_chan_resources(struct dma_chan *chan)
- err_irq_free:
- 	uc->irq_num_ring = 0;
- err_psi_free:
--	navss_psil_unpair(ud, uc->config.src_thread, uc->config.dst_thread);
-+	ud->psil_unpair(ud, uc->config.src_thread, uc->config.dst_thread);
- 	uc->psil_paired = false;
- err_res_free:
- 	udma_free_tx_resources(uc);
-@@ -2123,7 +2123,7 @@ static void udma_issue_pending(struct dma_chan *chan)
- 		 */
- 		if (!(uc->state == UDMA_CHAN_IS_TERMINATING &&
- 		      udma_is_chan_running(uc)))
--			udma_start(uc);
-+			uc->ud->start(uc);
- 	}
- 
- 	spin_unlock_irqrestore(&uc->vc.lock, flags);
-@@ -2265,7 +2265,7 @@ static int udma_terminate_all(struct dma_chan *chan)
- 	spin_lock_irqsave(&uc->vc.lock, flags);
- 
- 	if (udma_is_chan_running(uc))
--		udma_stop(uc);
-+		uc->ud->stop(uc);
- 
- 	if (uc->desc) {
- 		uc->terminated_desc = uc->desc;
-@@ -2297,11 +2297,11 @@ static void udma_synchronize(struct dma_chan *chan)
- 			dev_warn(uc->ud->dev, "chan%d teardown timeout!\n",
- 				 uc->id);
- 			udma_dump_chan_stdata(uc);
--			udma_reset_chan(uc, true);
-+			uc->ud->reset_chan(uc, true);
- 		}
- 	}
- 
--	udma_reset_chan(uc, false);
-+	uc->ud->reset_chan(uc, false);
- 	if (udma_is_chan_running(uc))
- 		dev_warn(uc->ud->dev, "chan%d refused to stop!\n", uc->id);
- 
-@@ -2355,7 +2355,7 @@ static void udma_free_chan_resources(struct dma_chan *chan)
- 
- 	udma_terminate_all(chan);
- 	if (uc->terminated_desc) {
--		udma_reset_chan(uc, false);
-+		ud->reset_chan(uc, false);
- 		udma_reset_rings(uc);
- 	}
- 
-@@ -2374,8 +2374,8 @@ static void udma_free_chan_resources(struct dma_chan *chan)
- 
- 	/* Release PSI-L pairing */
- 	if (uc->psil_paired) {
--		navss_psil_unpair(ud, uc->config.src_thread,
--				  uc->config.dst_thread);
-+		ud->psil_unpair(ud, uc->config.src_thread,
-+				uc->config.dst_thread);
- 		uc->psil_paired = false;
- 	}
- 
-@@ -3677,6 +3677,14 @@ static int udma_probe(struct platform_device *pdev)
- 		ud->soc_data = soc->data;
- 	}
- 
-+	// Setup function pointers
-+	ud->start = udma_start;
-+	ud->stop = udma_stop;
-+	ud->reset_chan = udma_reset_chan;
-+	ud->decrement_byte_counters = udma_decrement_byte_counters;
-+	ud->psil_pair = navss_psil_pair;
-+	ud->psil_unpair = navss_psil_unpair;
-+
- 	ret = udma_get_mmrs(pdev, ud);
- 	if (ret)
- 		return ret;
+-static inline void udma_fetch_epib(struct udma_chan *uc, struct udma_desc *d)
+-{
+-	struct cppi5_host_desc_t *h_desc = d->hwdesc[0].cppi5_desc_vaddr;
+-
+-	memcpy(d->metadata, h_desc->epib, d->metadata_size);
+-}
+-
+ static bool udma_is_desc_really_done(struct udma_chan *uc, struct udma_desc *d)
+ {
+ 	u32 peer_bcnt, bcnt;
 diff --git a/drivers/dma/ti/k3-udma.h b/drivers/dma/ti/k3-udma.h
-index 1777f0e1f085e..59170714f53cc 100644
+index 11d08adb0d69f..e65dacb68c19f 100644
 --- a/drivers/dma/ti/k3-udma.h
 +++ b/drivers/dma/ti/k3-udma.h
-@@ -349,6 +349,15 @@ struct udma_dev {
- 	u32 psil_base;
- 	u32 atype;
- 	u32 asel;
-+
-+	int (*start)(struct udma_chan *uc);
-+	int (*stop)(struct udma_chan *uc);
-+	int (*reset_chan)(struct udma_chan *uc, bool hard);
-+	void (*decrement_byte_counters)(struct udma_chan *uc, u32 val);
-+	int (*psil_pair)(struct udma_dev *ud, u32 src_thread,
-+			 u32 dst_thread);
-+	int (*psil_unpair)(struct udma_dev *ud, u32 src_thread,
-+			   u32 dst_thread);
+@@ -13,6 +13,7 @@
+ #include <linux/workqueue.h>
+ #include <linux/spinlock.h>
+ #include <linux/ktime.h>
++#include <linux/io.h>
+ 
+ #include "../virt-dma.h"
+ #include "k3-psil-priv.h"
+@@ -451,6 +452,115 @@ struct udma_chan {
+ 	u32 id;
  };
  
- struct udma_desc {
-@@ -586,6 +595,9 @@ int udma_push_to_ring(struct udma_chan *uc, int idx);
- int udma_pop_from_ring(struct udma_chan *uc, dma_addr_t *addr);
- void udma_reset_rings(struct udma_chan *uc);
- 
-+int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
-+int navss_psil_unpair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
++/* K3 UDMA helper functions */
++static inline struct udma_dev *to_udma_dev(struct dma_device *d)
++{
++	return container_of(d, struct udma_dev, ddev);
++}
++
++static inline struct udma_chan *to_udma_chan(struct dma_chan *c)
++{
++	return container_of(c, struct udma_chan, vc.chan);
++}
++
++static inline struct udma_desc *to_udma_desc(struct dma_async_tx_descriptor *t)
++{
++	return container_of(t, struct udma_desc, vd.tx);
++}
++
++/* Generic register access functions */
++static inline u32 udma_read(void __iomem *base, int reg)
++{
++	return readl(base + reg);
++}
++
++static inline void udma_write(void __iomem *base, int reg, u32 val)
++{
++	writel(val, base + reg);
++}
++
++static inline void udma_update_bits(void __iomem *base, int reg,
++				    u32 mask, u32 val)
++{
++	u32 tmp, orig;
++
++	orig = readl(base + reg);
++	tmp = orig & ~mask;
++	tmp |= (val & mask);
++
++	if (tmp != orig)
++		writel(tmp, base + reg);
++}
++
++/* TCHANRT */
++static inline u32 udma_tchanrt_read(struct udma_chan *uc, int reg)
++{
++	if (!uc->tchan)
++		return 0;
++	return udma_read(uc->tchan->reg_rt, reg);
++}
++
++static inline void udma_tchanrt_write(struct udma_chan *uc, int reg, u32 val)
++{
++	if (!uc->tchan)
++		return;
++	udma_write(uc->tchan->reg_rt, reg, val);
++}
++
++static inline void udma_tchanrt_update_bits(struct udma_chan *uc, int reg,
++					    u32 mask, u32 val)
++{
++	if (!uc->tchan)
++		return;
++	udma_update_bits(uc->tchan->reg_rt, reg, mask, val);
++}
++
++/* RCHANRT */
++static inline u32 udma_rchanrt_read(struct udma_chan *uc, int reg)
++{
++	if (!uc->rchan)
++		return 0;
++	return udma_read(uc->rchan->reg_rt, reg);
++}
++
++static inline void udma_rchanrt_write(struct udma_chan *uc, int reg, u32 val)
++{
++	if (!uc->rchan)
++		return;
++	udma_write(uc->rchan->reg_rt, reg, val);
++}
++
++static inline void udma_rchanrt_update_bits(struct udma_chan *uc, int reg,
++					    u32 mask, u32 val)
++{
++	if (!uc->rchan)
++		return;
++	udma_update_bits(uc->rchan->reg_rt, reg, mask, val);
++}
++
++static inline dma_addr_t udma_curr_cppi5_desc_paddr(struct udma_desc *d,
++						    int idx)
++{
++	return d->hwdesc[idx].cppi5_desc_paddr;
++}
++
++static inline void *udma_curr_cppi5_desc_vaddr(struct udma_desc *d, int idx)
++{
++	return d->hwdesc[idx].cppi5_desc_vaddr;
++}
++
++static inline dma_addr_t udma_get_rx_flush_hwdesc_paddr(struct udma_chan *uc)
++{
++	return uc->ud->rx_flush.hwdescs[uc->config.pkt_mode].cppi5_desc_paddr;
++}
++
++static inline void udma_fetch_epib(struct udma_chan *uc, struct udma_desc *d)
++{
++	struct cppi5_host_desc_t *h_desc = d->hwdesc[0].cppi5_desc_vaddr;
++
++	memcpy(d->metadata, h_desc->epib, d->metadata_size);
++}
 +
  /* Direct access to UDMA low lever resources for the glue layer */
  int xudma_navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
