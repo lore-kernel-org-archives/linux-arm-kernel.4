@@ -2,104 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A155A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 22:06:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83EAA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 22:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tdRTZ4Hu;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BouOcRLM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fcWqlLTH;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=GuSj7s3C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Jdp0eGr5pcDB1huuFC/W7kANkgtdp6vT7tjI9dUl4Hs=; b=tdRTZ4Hu0XAxXyUXmLavMUGZ2z
-	X7xubTmCEAlZC/qPv5CVQVAuw47B2OKjy4etjC1BbPR76aFZ1B0lA/Hh1XLWrBnxYV77SrMcNUehR
-	7aGRhDhQ9fttf8FJ9covw2GADgs1K5JyCa3NdIFxxoVv4LtzO5IYrbpivyCcpBNOSmZCdNCRZyLMO
-	PuX86eE0umPOArsbnBvRoeKiDsvyZDRzjBw6MRYds6pCQ56f5RvpP0nlYz9n6tLzhCuSHZOHgVmKy
-	eUnpUDkq62zz7xomP3PHqD9piJarNO4IZslAB1NZTnK1sDDy5mZwMiw7BaZrwOT3YStsBuk0g64qd
-	tjJur7yQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=5JPpFY0hECrEe9mCnFOBWYTmJnbrH34kIgbOGhGkD9I=; b=fcWqlLTH4iYKui
+	0Dl75bOAXyCt6nyZIayUiJT6s/JXaf903K/UwIqaVt5YCbE9tG//DsFDbimvaRelZ5fpiKn4W6QTg
+	hrBottsW6Z9umnCGmDB55zASrC04/Lq2j5i7gJqvaPCFYeF2PQtK9AMN5ddwWjulYBsYp02G3yAoq
+	91kATEGz9r7KRGXz7Rk1pp0CIbykx0MRqfr1z1MEzU1wVn5t7+JMI9iAmh5zIepQuyRAO2yA7DAe4
+	7D1zJ7sCTpKPlB61x4nsM1pkk+w7/5ahsjykVbaPMjRlnav+3z2WF1gmEj0x1X+V45MuodNsxP7CQ
+	TrAEdzAY98PcuZU4NnZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc8kY-000000023yI-2Z10;
-	Fri, 11 Dec 2026 22:05:58 +0000
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+	id 1xc8ro-000000024Hk-2YPs;
+	Fri, 11 Dec 2026 22:13:28 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc8kW-000000023xy-0E66
+	id 1xc8rm-000000024HN-1zSp
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 22:05:57 +0000
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-48e09aa5264so755330f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 14:05:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797026754; x=1797631554; darn=lists.infradead.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Jdp0eGr5pcDB1huuFC/W7kANkgtdp6vT7tjI9dUl4Hs=;
-        b=BouOcRLMOL6iDsNChu4/Oog3YFi1xOISusVjKCQZy7r5pOlzCI9SV57JxsKnuQfjWV
-         dR1VJngBFLXPdFHuQg+bEnb2dWNqkkfF3ypW/wwDADPjIrvW4cLbl7oxInak2sV7Bd6Q
-         5ZLY8y6H/nZkHkFNWzl2UaUc4yQ9/zCQLcQlDLb0c9StPp1gw16Qee7cc8t29AibJjE9
-         p4uZc8NrXIL/v20s/95hiXy0/ZNHmgECclJMFoVuq8KKkiYeYxYbJ16jVZfJo/C//8Gf
-         TyIpggNhvn1XLPAd9TjeieAWGcQG8FR6l8i03IGYhDhGZoe0aklRj6tOctJRCJ+bmQ5B
-         tWcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797026754; x=1797631554;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jdp0eGr5pcDB1huuFC/W7kANkgtdp6vT7tjI9dUl4Hs=;
-        b=MBTnczBNPjru8ox/dTgj9+jDmiyjAptc8bpTQXYm7xIGgiOcznqvgl3K+CwA/R2Dei
-         pZlyw3TfsIYF8cIjsFZ5iexCQjjDMd3p6NJ4oxRG3wF7E8H3+r359NZAOAHJ6m3VPKS9
-         NH++is38x5KuD6jKZ5TB0z2DmU6byXpeSxwGWLwP09EBXuwZkdLhBkZRSZc9dvjMYhO8
-         lp6VeAUDP9o4ue+Q5h8nV90ipDRlD5nJzoINGW5jd7rZktjh0J7wcXiVNG3tGuAS5BpQ
-         AZPL3FOgTVJNvkxW0d0aCGILmIkbAj/yX8F3h0oIWOFQWNj2wmfHUGiwpI9eqFMpp6uT
-         YCsw==
-X-Forwarded-Encrypted: i=1; AL+hErFV1/R1ChWkqPg3Q8dRaziF+M8BCiuNaOXK7DhWvcv17uuFPQDXshIVSOOIxS35/yeH6bnBUfdPJGJ94UsVwZOR@lists.infradead.org
-X-Gm-Message-State: AB4q+uEWQGVvzWL9WTg8kRLTmMr4qETwc8KRWXQGDASKivklb6F0vR4a
-	8J0iNMdjvkH+gcf/p/Wq5rK7P1U6GqXhHvLZiA7G0j4C0DTb/yVJOhPc
-X-Gm-Gg: AZFdTZeueIJqsd8PvVy85r7zu2pJ4X3x3Ou+eYnDBcpxo8kjIJMzjoYScAQyKQvbgc1
-	0dKSx8/kA7VMr7lJwQo9DnE54CeY17wBRaDhzn//2pfs/Nkc2DB8Skk4M+s5JBSprFNtofyV7nH
-	IQfDPadfwbMyzjPuhNm9zMBWM5Ez2F4niKuPiVKmHP83f0/aDY/W8L4EfRjee5GeorSTwHADK0F
-	IHc/glzdXkZG/DRtXodtjR7kmPelhK3Gr30Rdf6/6lXhMqXWizJBjxhf0xS0MCWElNqG7NabOck
-	lTa8o2ou242aCJh0aZS+NFnVNRW8oW/8lLfLQO1Vu3GgkIYvLWMB2VVm3Ve0zHjs7X2aXMtfTJh
-	Kq232cF9q36dEmRNXOvP7HT3yRqiNjUJJ/dqQKaXmSlmCstRYLXkwlssqkZe/pTYVMWR2P+5T8t
-	stQrSd7d5NdvSHfYFlAhx2JEqIGhiwElyH4mHpv7mJ+hA+WESTs4qlqdMdpn/H3hLMV3h1KHQyE
-	7/PIWoUj2v5vL42KUJgGR1eiqnGqlf2rAWj36L9Ki6OjL60jgQAv5yTLlQ/jz9zGsgGrprEJp8Z
-	AT1fNx0m3nQbgSksSZ/QomwqglMdA1vGfKq2Un/+ntBK1jRNPJVxnOGCkdchnd50LvbO5TPAgoB
-	uweYicsxyHWPZ7C8p
-X-Received: by 2002:a05:6000:4412:b0:4aa:5396:a7bc with SMTP id ffacd0b85a97d-4e33db0e440mr5413704f8f.40.1797026753806;
-        Fri, 11 Dec 2026 14:05:53 -0800 (PST)
-Received: from ?IPv6:2001:8a0:c4c6:f00:19ef:241b:a094:3f5e? ([2001:8a0:c4c6:f00:19ef:241b:a094:3f5e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e4707d41cfsm1978977f8f.32.2026.12.11.14.05.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:05:53 -0800 (PST)
-Message-ID: <ac8f895eeeda8ec28cdee4b838d626cb4956ef9a.camel@gmail.com>
-Subject: Re: [PATCH v2 0/2] pmdomain: imx: fix suspend/resume order of the
- blk-ctrl virtual devices
-From: Vitor Soares <ivitro@gmail.com>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
-	 <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>,
-  Fabio Estevam <festevam@gmail.com>, Vitor Soares
- <vitor.soares@toradex.com>, linux-pm@vger.kernel.org, 	imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, 	linux-kernel@vger.kernel.org, Lucas
- Stach <l.stach@pengutronix.de>, Advait Dhamorikar
- <advaitd@mechasystems.com>, Marek Vasut <marex@nabladev.com>, Peng Fan
- <peng.fan@nxp.com>,  Adam Ford <aford173@gmail.com>
-Date: Fri, 11 Dec 2026 22:05:50 +0000
-In-Reply-To: <CAPx+jO8trn3vjCUfkWnzFo5vA8m011YQMrBd8WpcAUX6-VM4fQ@mail.gmail.com>
-References: <20261126164058.2373605-4-ivitro@gmail.com>
-	 <CAPx+jO8trn3vjCUfkWnzFo5vA8m011YQMrBd8WpcAUX6-VM4fQ@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	Fri, 11 Dec 2026 22:13:27 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 0B1E54015B;
+	Sat, 12 Dec 2026 09:13:14 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1797027194;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5JPpFY0hECrEe9mCnFOBWYTmJnbrH34kIgbOGhGkD9I=;
+	b=GuSj7s3CWmjbotTSuxNRwU+lFuII6ZiHaLJXzoLW28MMb9wpGfAkmPHkO4c6AjLsaoDIwD
+	kTFYGFkMmukTA6IFTkLVtRdSBsd8FPbQ6hJkIa/r3GVKIKxn9shYhKGM/N/+7WlzM3K0Pi
+	kQHF1FiSdoGpxU76d40hUMv3OhSUYDX5+Z/KcEi5e48Z9BjV1xlKK0PgzQExpezzZhgBbL
+	sqNQbVskGmW+ke0uVwAgHiRVelzN5tsPt77O+xuThL9E+03erKFtpwdTtrimD5KpMf2B6V
+	6HW0Li50Ql+tHfkaAA6fKSWt+XSFlRrgrlDU5Fru7vWXsb5QRRsSAhMgpb2sZw==
+X-GPT-Reason: This is a legitimate personal/professional correspondence.
+	The email is a direct reply to a technical discussion regarding
+	a Linux kernel patch (dt-bindings), and the sender's domain (d-silva.org)
+	matches the recipient's personal domain (alastair@d-silva.org),
+	indicating a trusted, established communication channel. There
+	are no phishing indicators, no marketing content, no external links,
+	and no urgency tactics; it follows a standard technical peer-to-peer
+	workflow.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Rob Herring <robh@kernel.org>
+Cc: Alastair D'Silva <alastair@d-silva.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH v2 2/7] dt-bindings: net: allwinner,sun8i-a83t-emac: Add A733 MSI-Lite0 clocks
+Date: Sat, 12 Dec 2026 09:13:13 +1100
+Message-ID: <20261211221313.1154022-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207205542.GA3317366-robh@kernel.org>
+References: <20261130013002.3513695-1-alastair@d-silva.org> <20261130013002.3513695-3-alastair@d-silva.org> <20261207205542.GA3317366-robh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_140556_111699_D59BFDE8 
-X-CRM114-Status: GOOD (  18.51  )
+X-CRM114-CacheID: sfid-20261211_141326_799265_2FEFA325 
+X-CRM114-Status: GOOD (  12.29  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,44 +100,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ulf,
+Hi Rob,
 
-On Thu, 2026-12-10 at 19:00 +0100, Ulf Hansson wrote:
-> Right, but rather than using runtime PM to control the parents, can't
-> we use the genpd power on/off notifiers to control the sequence of the
-> reset/clocks? I did have a look at the code a while back and to me it
-> looked doable, but I may be wrong.
->=20
-> More importantly, the problem with using runtime PM for these kinds of
-> cases,  is that I think it just works because of luck. For example,
-> what happens if user space writes a value to the runtime PM's sysfs
-> control node for the device? I believe that could break the required
-> sequence, right?
+On Mon, Dec 07, 2026 at 02:55:42PM -0600, Rob Herring wrote:
+> On Mon, Nov 30, 2026 at 12:29:57PM +1100, Alastair D'Silva wrote:
+> > On the Allwinner A733 SoC, GMAC0 sits behind the shared MSI-Lite0 bus
+> > fabric, which is gated by ahb-msi-lite0 and mbus-msi-lite0. Without
+> > consumers holding references to these gates, clk_disable_unused() shuts
+> > down the shared fabric and breaks GMAC0 link-up and DMA.
+> > 
+> > Allow ahb-msi-lite0 and mbus-msi-lite0 as additional clocks on
+> > allwinner,sun60i-a733-gmac210 so masters behind MSI-Lite0 can reference
+> > them directly instead of marking the clocks critical in the CCU driver.
+> 
+> As mentioned elsewhere, these look like bus/interconnect clocks, not 
+> clocks that go to the h/w block.
 
-I have no answer yet to these two points; I need to look at them in
-detail first.
+We originally asked to mark ahb-msi-lite0 and mbus-msi-lite0 as
+CLK_IS_CRITICAL in ccu-sun60i-a733.c, but received pushback on keeping
+them enabled unconditionally in the CCU driver.
 
->=20
->=20
-> The above said, I still think the series makes sense, at least as an
-> intermediate step.
->=20
-> Due to conflicts with queued changes for
-> drivers/pmdomain/imx/imx8m-blk-ctrl.c, I only applied patch2 for
-> fixes.
->=20
-> Please rebase patch1 on my next branch and send a new version.
+The A733 has no interconnect driver yet. Would wrapping GMAC0 (and any
+other masters behind MSI-Lite0) in a "simple-pm-bus" node that holds
+<&ccu CLK_AHB_MSI_LITE0> and <&ccu CLK_MBUS_MSI_LITE0> be acceptable?
 
-Thanks for picking up patch 2. v3 of patch 1, rebased on next:
-https://lore.kernel.org/all/20261211215751.510915-2-ivitro@gmail.com/
+For context, the in-flight A733 USB2 and USB3 bindings (not yet
+accepted) currently list <&ccu CLK_MBUS_MSI_LITE2> directly in the
+peripheral clocks. We can align those too if simple-pm-bus (or another
+bus/interconnect binding) is preferred.
 
-Best regards,
-Vitor
+Alastair
 
