@@ -2,98 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A7A606A6B1
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 06:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DE7606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 06:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNg77u5V;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O6n6DlSq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CFiVQiRT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ep8XSpHX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:References:In-Reply-To
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Ay0OmhA1C5bSiLXhASo1rt70t5QljTfu4vb+ur+g27M=; b=jNg77u5VgqvJuYVmMbI8tfNTjj
-	dCa4GkVkTCV5aqVyvnuwnpyczZfY5gYoh+IJI2RsD24tky3KArqN4z6ODGuycRNkphvicIV202yel
-	73hOON+VCaBtH7ewr5Ipfmyoe5brBKI+HRqRXmpKzEacj8Sif/7D4FwvZtEbFKSopoiXrFNgNYabs
-	OgVH9BI0vb2RL8DQqRPWRym8PP8Dct9Nfh6jFGRLgxMIf/JMrmwn9B7czEN32qIhCePsMEVMnTfEI
-	7HVcZ9dxWYyV10L1mByqfpMAvyShig4+MZZMWQ5Z6Om7XNx3W70dRXLqpNHqmvg393uPQpSfTpx8V
-	lN58aQug==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
+	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=; b=CFiVQiRTqofcf2
+	rmrjFgv0EmEVAixxcddfRIquI89Rw1+I2kPOkwe0rqj/7he/Vq62HZoEmrVbrZB4t+8HwW0fExmkl
+	+e1yYdY6xlQjpcoPbvO5csNHPQGbTEp1nup/WfEMGm5HfW0JCzwkYXH64WhswY2bemiyvK72Ot+Ii
+	JgXwRoQ1+VnfDfhy7bxpCF+1kzelBDv7ZQ9BscZrpmOIjV+2ozKHwdglpUNrRN2gZOTvruFXJwLK4
+	cLYwvFTznWbMza2CNzx6NyWihNG0dShpm0zGOufDer31g4hjtuZZ9YqumUKZtaGxWYagBVqofjQwV
+	8RphfX6zWDUA1jBIshzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtuH-0000000HPg4-2ctz;
-	Fri, 11 Dec 2026 06:15:01 +0000
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+	id 1xbuBH-0000000HRK0-20o1;
+	Fri, 11 Dec 2026 06:32:35 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtu9-0000000HPad-0cZv
+	id 1xbuBF-0000000HRJO-2OBX
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 06:14:59 +0000
-Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so316984a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 22:14:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796969692; x=1797574492; darn=lists.infradead.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ay0OmhA1C5bSiLXhASo1rt70t5QljTfu4vb+ur+g27M=;
-        b=O6n6DlSqQbBuHlgf8wRE1hMmRyH09GGDzzttoIM8CyYDO5+Yqkx88OjgFa9ouwrznd
-         i+4rYcMFeee5p+4bfyDydauWCQ8HzQjmdvOz9qCqP8C/1illaREL75Ma1jOxI5JRDA+W
-         85u3b/P1Nstil3mtIi3k2fr3h530ppfhNnYalyQvgIN0PSG7TniG116DPhjmKl2R6JNk
-         oQ+W68x09PPQdyoU/KOejASpzOxBh44yO/5VQNij/7knBQJ1xwQGHnd1AkPZTS2Nls1s
-         pck+GB5YzKGzegGwzXysxTh95LCqGe5MoDXR93nU8qS4w7109M/FXwa30HqH79paTAhJ
-         2AxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796969692; x=1797574492;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ay0OmhA1C5bSiLXhASo1rt70t5QljTfu4vb+ur+g27M=;
-        b=nz7P1JlnYHluAkg4qEzCCtUYSBAVmUmT57QetpqxPcQLPpCgi9BVRC85RZa7zxUWIt
-         8PzKDNLqQp2/rTPGusGnh4p+UxJJkdgrLiuEMqEzjd4eirVlxrVYjxnzPmrMxAMOgiX6
-         V3KRI5NCD2z5rjgbv3wPtXMFwwGJPB7anPA1ah1WOplBNSvRNy+T8CSgYp41H6Q1RaRK
-         dXXb04NsAbXYo4bNu2/2x4Efh3bvsMFUwEWf5lI+zzwDC6XaGAoh+kEaFydpdOovisHA
-         UtlRkbTkjc+6UtW4p07Z9pet2EUB5q0J6AZtFDFTxtDz2W1Gb9Qf3CZqpZMHWjnPK7Q7
-         YUaQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiQ0ycKZZCh4vNTeh/SbpbChSst27G8G7zfhckyhaT8+UsiIGGAUYDgd7BLK1W/s6GUNnjjKITJCUkmiOdp7TU@lists.infradead.org
-X-Gm-Message-State: APuU4Z/SMemWFriIXsPXTqieS/VS+ybhKiK/b790q2xme86iAMBWBIpn
-	lZNsWRbmduVoh+gVE4nsMaiAuNAO77akBklIpb58/8niLV34XsMJJ9rKy5nyi7umbjQ=
-X-Gm-Gg: AZFdTZcq7DWlEudFcC/H55tIY+d5VSGNO4MzI2kel1+PCIMnwM+F4675NdL2zxjBbXF
-	XkjMxMtp4NGt02Y9eKLa6QxZ/vQ0wPs6NdX8Ac/V0xVZokQO1qRRHCt+tZdrHIxuYHBiyq4ljYs
-	MGpLKroavjpSlOqug8LCknZudKDPuhFzeoaWr+o2TCrGf+gvYqFXHBLw4bFEwR+d1IzXg5xbbkA
-	m6EwGEOeUpX1HooDRa1zbkFOe/3CtfGm7MaObb3HHY5HRoP2tR6tQAku22ceyYaqfmd5OA6nnFi
-	xBiFRGPabXaXmAiUoyBiIoA0mU4U3dC6GE3uUqD6/uauKgUP3rrdRfZ9ltPI+jY887kwhBtr8mk
-	S0LHoiXuXAyK1bzZLc4QbaUt+d2do41uRaZ8CeCsUL5hhrYhiDUsSfDezujJy66IJhnlAGaAt5x
-	Mp9D0Ws6xhbs2pPU/Punf+kuR7K8bFj5hPUa3Su9c00YSes/00oWNFZx2g7/rcME6tz2Lne4s5r
-	pFla777x+SSAAeI/839SXRtbuvmTJnacDDUAULv0/RWN8Ac+qLqDpfIl7Nn8Qb3zvo65BNmy6kk
-	vOzVohUl5aE4vDKVwdwBp+yOAoHAbtdLCoiI8puSASXLpY+E965TwuOwVKz5juFGhkNYFUQW+R4
-	1ZLpbQyXtIRVjUHt4ccOHAI3srnqumQvY+LM=
-X-Received: by 2002:a05:6a20:734b:b0:3d3:ae40:51e6 with SMTP id adf61e73a8af0-41f31673f3bmr1601893637.26.1796969691978;
-        Thu, 10 Dec 2026 22:14:51 -0800 (PST)
-Received: from [192.168.0.254] (KD059138194111.ppp-bb.dion.ne.jp. [59.138.194.111])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c8b55esm721300a12.22.2026.12.10.22.14.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:14:51 -0800 (PST)
-From: Lee Youngjoon <getfeus@gmail.com>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: ulfh@kernel.org, rafael@kernel.org, daniel.lezcano@linaro.org,
- christian.loehle@arm.com, krzk@kernel.org, linux-pm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] cpuidle: psci: Skip Gaokun3 cluster power-down in s2idle
-In-Reply-To: <CAPx+jO-14ZagX-mjrR26nnxmVT33gk1z_Pq_e8n_QofNWrmPag@mail.gmail.com>
-References: <CA+m4KrBkbTK9CrQXQ5Oci0LoSJ+LisLhnRh8qj5dh=zDkOUSLw@mail.gmail.com>
- <CAPx+jO-14ZagX-mjrR26nnxmVT33gk1z_Pq_e8n_QofNWrmPag@mail.gmail.com>
-Date: Fri, 11 Dec 2026 15:14:47 +0900
-Message-ID: <179696968787.51584.15403150573113214875@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	Fri, 11 Dec 2026 06:32:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9E65D61231;
+	Fri, 11 Dec 2026 06:32:32 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796970752;
+	b=z9qoio6T7HWwus5b0Ar4V1BDJ4mub7qJJLlcFExZvQxCutScMCTUDZxYDpicmoMioCcI
+	 VWjg+2AZHxurmcBTXQ7N0qhO3pQA/fVHkQI/JgYGYaHCKqruGMo0+dacmWMy8RAnK9Szb
+	 38nEQhldFRsxyJHGAaq5R8YGawobovKT0STxUi6sqEI7a/YWLBMhqj53KhhcIHE4s3rGq
+	 2LIdSiiC31ZDqOs3b6DikxgHfQ+VMfG/pEqzVRgY2ghQHibz1J3Z5e6dWpfufHWCJpq5k
+	 o1DuX/tPwi6gPWtto51D+v5aKIpf9YOM5YqWGHHsMtSgFaYnWv/xZ4AKiMhAZ5C0WLw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796970752;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=;
+	b=lHMDjnaFWsCvYH+cuDbLQbKkETDXZQg49uluFwpU4/zeGT0kEGSybBszoistcJSMPCmJ
+	 FVMlaMJi5stWf3Pioq08vvkdsICj915heODZmVPIW+sh51u8t31M3hyQwfGMe7hBAhPg5
+	 YuRI5PFDyyhmOAV41WQakp1d7jmxBDvHzREjNNs7xfJ0saMpEOv9PkzNgmRrBSq5v3GW7
+	 eofijJQbnQ0bqmeEF26L8QurxJByWjqzvomUYntGPbPCTrNo++Dk1xJcFj2mcT7c0WREl
+	 u+J3HtCKV1qD8BT7rYxhlAGe9/OTHwnPZmwYuLwiV24yMJsBVfM93J46QVKg46W8bpA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 965C81F00A06;
+	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796970752;
+	bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Ep8XSpHXxenEgq6I1Q7BFfSskdn+dPFSCyr/4gpXl2wIWiTA1NnBKe3LcG9NUWCtT
+	 zqSnfe8Kp5YcgA2/24eykg/TX4E3Qs/hlvyoz/+5mJ+GP3tubPyEANGYqXBLmcpO2W
+	 oVakgDyXG8XHzZxPm+cITPgHXYLuPoz28Rj6rVfW5A8lnfCOTwdFtLcOU8oa+al1M3
+	 yrjW+8s+dip6TblOs5/Oeesv6fWHZHNbUmmC2nTVCMc0yoyqsZLlgl8xXvlDxsaaZG
+	 qQRv9zdOskiHeu+XD8VvdslJ1YfGkOym5g4QJAVrAeXsCT7NycGhMbyxzyox4g1lY9
+	 FgyhhwHpTccBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 20DCA52576;
+	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
+From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
+Date: Fri, 11 Dec 2026 14:32:27 +0800
+Subject: [PATCH v4 1/3] KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM
+ support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_221453_327335_84E96B6F 
-X-CRM114-Status: GOOD (  11.05  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-kvmarm-resend-v2-20261208-v4-1-a0e7d79a6ac0@qq.com>
+References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
+In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Cornelia Huck <cohuck@redhat.com>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
+ Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
+ kvmarm@lists.linux.dev, stable@vger.kernel.org, 
+ Minhang Zhang <zhangminhang@kylinos.cn>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970749; l=1276;
+ i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
+ bh=r0vH21d9kL3/hX1isUlmCknwo2eDn35wSem7eJzs818=;
+ b=UPN28zH6pcRgycLTX+KPgUn36KCT2LcEOcaDAHZsaxmHwBI0kNdM939LJM39+kqkun+huj1mF
+ uHTHf+93ug+DVxl7jKgxBJywDFnzh8PXvcdGX/uZQ42DcAx8v1UbJSl
+X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
+ pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
+X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
+ with auth_id=1795
+X-Original-From: Minhang Zhang <sesame_h@qq.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,38 +114,52 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: sesame_h@qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ulf,
+From: Marc Zyngier <maz@kernel.org>
 
-With the cluster idle state enabled, pressing the power button to wake
-the machine brought up the boot menu. After Linux started, its boot ID
-had changed. The previous boot's journal shows "PM: suspend entry
-(s2idle)" and no corresponding suspend exit.
+When running on HW that supports FEAT_RAS without in-kernel support for
+it, we end-up in the weird situation where some registers need to be
+trapped because the guest cannot be shown any of the FEAT_RAS registers,
+but the kernel doesn't know how to do that since CONFIG_ARM64_RAS_EXTN
+is not selected. Bad emulation and side channels follow.
 
-I compared two runs on the GK-W7X (firmware 2.18) with the same kernel
-Image and initramfs, no RTC alarm, and about 30 seconds between the
-two power-button presses. With the original DTB I saw the boot menu as
-described above. With only the cluster idle-state reference removed
-from the DTB, the login screen came back and the boot ID was unchanged.
+Rather than going after each and every register and complicate the code
+to deal with this nonsense, mandate CONFIG_ARM64_RAS_EXTN when KVM is
+enabled. Snowflakes that can't stomach the added kernel code can disable
+KVM altogether, and I get some peace of mind.
 
-In a separate instrumented run I kept the cluster state in the DT.
-CPU 6 selected 0x4100c344, and the diagnostic code substituted
-0x40000004 just before the PSCI CPU_SUSPEND call. The Linux suspend
-path returned 0, the journal recorded suspend exit, and a power-button
-wake brought back the login screen in the same boot.
+Reported-by: Minhang Zhang <zhangminhang@kylinos.cn>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
+Cc: stable@vger.kernel.org
+---
+ arch/arm64/kvm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-This narrows the trigger to the cluster-state request path. In the
-failed run I have no surviving trace of the argument passed to PSCI
-or of wake delivery, so I cannot tell where the reset occurred.
-Attributing the failure to firmware in the v3 comment was too strong.
+diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
+index cecea0820e52..ed574d42700d 100644
+--- a/arch/arm64/kvm/Kconfig
++++ b/arch/arm64/kvm/Kconfig
+@@ -34,6 +34,7 @@ menuconfig KVM
+ 	select GUEST_PERF_EVENTS if PERF_EVENTS
+ 	select KVM_GUEST_MEMFD
+ 	select KVM_GENERIC_PRE_FAULT_MEMORY
++	select ARM64_RAS_EXTN
+ 	help
+ 	  Support hosting virtualized guest machines.
+ 
 
-Best regards,
-Lee Youngjoon
+-- 
+2.25.1
+
+
 
