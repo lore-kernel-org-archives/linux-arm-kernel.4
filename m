@@ -2,68 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FAC0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11D1606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hexRYJyA;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cw4DIGES
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NA5db9ii;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G8FKO7S2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DeKceXHvrGSxbr2wRMcrTherJEazyJWz+jwDs9T5+Ec=; b=hexRYJyArUjCVAYYfZkjRQBKOI
-	qj82mAqHrT/EbPe5is45TiRAQxVhekL6uOyLzCoFcSmaOEorMdDfBDIBiwn26weC7NHO/y7riYwG4
-	8uxx1zOOPgEzA+ZCLiAWTzh+7VA0kfwi6P44M8IC1ZQ3H/jftr5WcNOhl+F1PIrncJuO49DJtU1Cw
-	wiEHTNgsLvRPpH1wkO2bEgreP6wVKaeYsoIFqu+RHE8ElA9yfuARg6AdxlygZcTl2SSnCWuZglJP9
-	NfVfNOsp/0oj4f/ugxAhq6cl/xeU5tpnt/hKAsKhlXV6Y9jBFTydM1NJMN+TlmjRAzUKWh84eCjo0
-	mhZja5/g==;
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=wFIRS+/OB9Keb8ARLCAPa2BdeurMZ4jV4TboQ2Kh4dA=; b=NA5db9ii4zmPmi
+	rUfmkud2gg8TIu4OgUayT76VSwjBaJy4NXUVVBpGTAHN3SygQ30x9lirSNbF/AUTP0p3R+cuZZRCT
+	LGx2XXj63XLdaf2tt1Spnfse7nivL96EI3vXl45h/P/cRuJySqsgORmOH6aTpO3CdMNexw2fAgTcM
+	ajZCpkb1H5lYWrDTGUabDS1whQaCYj9nQUs5LjytIQUj7YdCZxrU74AK0xOEcVSIhCcmfU6W/vRB5
+	XvHVJ7dOg1VPdMzrHmKfEcgMswkKxiMYmk/wVQf+G6Op/5ibUYimzUNsnB02ZKyupXvhQju6rKS+/
+	/hEOWrSMG1ILefLHiqeQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc20S-000000013NI-2ROJ;
-	Fri, 11 Dec 2026 14:53:56 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xc21x-000000013Z7-3Tju;
+	Fri, 11 Dec 2026 14:55:29 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc20P-000000013Lr-0f4p
+	id 1xc21v-000000013Yl-21LQ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 14:53:55 +0000
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709e95942;
-	Fri, 11 Dec 2026 22:53:45 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	michal.simek@amd.com,
-	linux-serial@vger.kernel.org
-Cc: kees+treewide@kernel.org,
-	andriy.shevchenko@linux.intel.com,
-	soren.brinkmann@xilinx.com,
-	jakub.turek@elsta.tech,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: xilinx_uartps: register clk notifier after port setup
-Date: Fri, 11 Dec 2026 22:53:42 +0800
-Message-ID: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Fri, 11 Dec 2026 14:55:28 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id E860B1A1A4E;
+	Fri, 11 Dec 2026 14:55:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BC3E460223;
+	Fri, 11 Dec 2026 14:55:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B63C711ED0B67;
+	Fri, 11 Dec 2026 15:55:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797000921; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=wFIRS+/OB9Keb8ARLCAPa2BdeurMZ4jV4TboQ2Kh4dA=;
+	b=G8FKO7S2P46UECsWHKngNMF9sBxUc45Q2DXYHXhOZodd+ZhckJ7etUjvUGl3b5ih2J2+El
+	1b/3XBMsIMgT6YWLv8EY5gjMacHg2ranjvMpqyK/2o/DWdClo+fPl0CUEcHkRgbbkJe1kD
+	ER4tqQk3QkUb5s99eTLWP7GS1w3tMOReSxW942qJOutX6VG8OBg7jn65t6Q2JLEwBKhT+x
+	iQvlmFzr7eJJ24E0x5/8r4HwCzL+761o1bIB023isCfHPw+1bNqcEWZSmx61B6iW8MxLle
+	GDAMKOFsosOON855g2B1uq7WuYcXS03IWv1fcgNAZGivgj4eBfiU5tTjlQSKFg==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: Rosen Penev <rosenp@gmail.com>, linux-arm-kernel@lists.infradead.org
+Cc: Andrew Lunn <andrew@lunn.ch>, Sebastian Hesselbarth
+ <sebastian.hesselbarth@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, "open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE
+ BINDINGS" <devicetree@vger.kernel.org>
+Subject: Re: [PATCH v2] ARM: dts: helios5: sort pins alphabetically
+In-Reply-To: <20261128064938.9951-1-rosenp@gmail.com>
+References: <20261128064938.9951-1-rosenp@gmail.com>
+Date: Fri, 11 Dec 2026 15:55:19 +0100
+Message-ID: <877bhf3m08.fsf@BLaptop.bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265988c0703a1kunm3cb1f7b0e2b12
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUtDVktKHRgfHktKQ0tMHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=cw4DIGESMhJC2zn4vB3qRdiGgwuO3S0FkWQ5oJDQSqGxn6pEP7X1f5Y6y8PfWo341Yahd71MHGfy6qHfx66/khVUxIZ9lf7y/Yyuq6F3ZoGdzU0CsVk/IMhHQujsuGPHxLrmXAS0zRXDiswPNKztc2Dw+BuQh+VkfkumiVl6DjQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=DeKceXHvrGSxbr2wRMcrTherJEazyJWz+jwDs9T5+Ec=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_065353_916932_1AB5BEA7 
-X-CRM114-Status: GOOD (  17.01  )
+X-CRM114-CacheID: sfid-20261211_065527_657428_9C80D44F 
+X-CRM114-Status: GOOD (  12.36  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,140 +76,121 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cdns_uart_probe() publishes the clock rate-change callback before the
-port pointer it uses exists: clk_notifier_register() is called at
-drivers/tty/serial/xilinx_uartps.c:1754, while
-	cdns_uart_data->port = port;
-only happens at :1784 (master 07aa4b02beee).  The callback resolves the
-driver data with to_cdns_uart(nb) and dereferences the port at once, so
-a rate change on uartclk delivered in that window runs with
-cdns_uart->port == NULL.
+Rosen Penev <rosenp@gmail.com> writes:
 
-cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
-event; that load faults as a NULL pointer dereference at offset 0x1c4
-(offsetof(struct uart_port, suspended)) and kills the task running the
-notifier chain.
+> Rename some pins to have helios prefixes for consistency.
+>
+> Also use hyphens in fan pinctrl node names.
+>
+> dtc W=3D1 warns about the underscores in the fan pinctrl group node
+> names:
+>
+>   Warning (node_name_chars_strict): .../helios_fan1_pins: Character '_' n=
+ot recommended in node name
+>
+> Use hyphens like every other pin group in this file. The labels are
+> unchanged, so no references need updating.
+>
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
 
-Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
-stub clock whose rate is changed in that window:
 
- BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
- Read of size 1 at addr 00000000000001c4 by task repro/83
- CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
-  notifier_call_chain+0x5d/0x1e0
-  __clk_notify+0xe4/0x140
-  clk_propagate_rate_change+0xf9/0x110
-  clk_set_rate+0x48/0xa0
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 00000000000001c4
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Applied on mvebu/dt
 
-Move the clk_notifier_register() call after uart_add_one_port() has
-succeeded, so the callback cannot run before cdns_uart->port is set.
-The registration only warns and continues on failure, so no later
-failure path needs to unregister; the err_out_clk_notifier label and
-its clk_notifier_unregister() are removed, and the two failure exits
-that previously jumped there now go straight to err_out_clk_disable.
+Thanks,
 
-Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in a QEMU guest on a v7.4-rc6 kernel with KASAN and lockdep
-(CONFIG_COMMON_CLK=y), with the xilinx_uartps module built from the
-unmodified source bound to a stub clock and platform device from a
-test module; a kretprobe test module holds the probe thread after
-clk_notifier_register() and the stub module's thread calls
-clk_set_rate() on the stub clock inside that window: the NULL
-dereference in cdns_uart_clk_notifier_cb() reproduced in 3/3 runs;
-with this patch applied, no NULL dereference in 1/1 run (that run
-still hits a separate bug introduced by the same commit, a division
-by zero in cdns_uart_calc_baud_divs() with cdns_uart->baud == 0,
-left for a separate fix).  checkpatch --strict: no errors or
-warnings, one CHECK on the alignment of the moved block, left
-unchanged.  The patch applies to master 07aa4b02beee.
+Gregory
 
-A reproducer is available privately on request.
+> ---
+>  v2: sort pins alphabetically instead of just fixing fan1 pins
+>  .../boot/dts/marvell/armada-388-helios4.dts   | 38 +++++++++----------
+>  1 file changed, 19 insertions(+), 19 deletions(-)
+>
+> diff --git a/arch/arm/boot/dts/marvell/armada-388-helios4.dts b/arch/arm/=
+boot/dts/marvell/armada-388-helios4.dts
+> index d4ed47ae73c5..50a80ae659c4 100644
+> --- a/arch/arm/boot/dts/marvell/armada-388-helios4.dts
+> +++ b/arch/arm/boot/dts/marvell/armada-388-helios4.dts
+> @@ -164,7 +164,7 @@ expander0: gpio-expander@20 {
+>  					reg =3D <0x20>;
+>  					vcc-supply =3D <&reg_3p3v>;
+>  					pinctrl-names =3D "default";
+> -					pinctrl-0 =3D <&pca0_pins>;
+> +					pinctrl-0 =3D <&helios_pca0_pins>;
+>  					interrupt-parent =3D <&gpio0>;
+>  					interrupts =3D <23 IRQ_TYPE_LEVEL_LOW>;
+>  					interrupt-controller;
+> @@ -268,18 +268,32 @@ usb3@f8000 {
+>  			};
+>=20=20
+>  			pinctrl@18000 {
+> -				pca0_pins: pca0-pins {
+> -					marvell,pins =3D "mpp23";
+> +				helios_fan1_pins: helios-fan1-pins {
+> +					marvell,pins =3D "mpp41", "mpp43";
+>  					marvell,function =3D "gpio";
+>  				};
+> -				microsom_phy0_int_pins: microsom-phy0-int-pins {
+> -					marvell,pins =3D "mpp18";
+> +				helios_fan2_pins: helios-fan2-pins {
+> +					marvell,pins =3D "mpp48", "mpp55";
+>  					marvell,function =3D "gpio";
+>  				};
+>  				helios_i2c1_pins: i2c1-pins {
+>  					marvell,pins =3D "mpp26", "mpp27";
+>  					marvell,function =3D "i2c1";
+>  				};
+> +				helios_io_led_pins: helios-io-led-pins {
+> +					marvell,pins =3D "mpp49", "mpp50",
+> +						       "mpp52", "mpp53",
+> +						       "mpp54";
+> +					marvell,function =3D "gpio";
+> +				};
+> +				helios_pca0_pins: pca0-pins {
+> +					marvell,pins =3D "mpp23";
+> +					marvell,function =3D "gpio";
+> +				};
+> +				helios_phy0_int_pins: microsom-phy0-int-pins {
+> +					marvell,pins =3D "mpp18";
+> +					marvell,function =3D "gpio";
+> +				};
+>  				helios_sdhci_cd_pins: helios-sdhci-cd-pins {
+>  					marvell,pins =3D "mpp20";
+>  					marvell,function =3D "gpio";
+> @@ -294,20 +308,6 @@ helios_system_led_pins: helios-system-led-pins {
+>  					marvell,pins =3D "mpp24", "mpp25";
+>  					marvell,function =3D "gpio";
+>  				};
+> -				helios_io_led_pins: helios-io-led-pins {
+> -					marvell,pins =3D "mpp49", "mpp50",
+> -						       "mpp52", "mpp53",
+> -						       "mpp54";
+> -					marvell,function =3D "gpio";
+> -				};
+> -				helios_fan1_pins: helios_fan1_pins {
+> -					marvell,pins =3D "mpp41", "mpp43";
+> -					marvell,function =3D "gpio";
+> -				};
+> -				helios_fan2_pins: helios_fan2_pins {
+> -					marvell,pins =3D "mpp48", "mpp55";
+> -					marvell,function =3D "gpio";
+> -				};
+>  			};
+>  		};
+>  	};
+> --=20
+> 2.56.1
+>
 
- drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
- 1 file changed, 10 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index e8c4b1fa7658..02fcce551f72 100644
---- a/drivers/tty/serial/xilinx_uartps.c
-+++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -1748,13 +1748,6 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 		goto err_out_clk_disable;
- 	}
- 
--#ifdef CONFIG_COMMON_CLK
--	cdns_uart_data->clk_rate_change_nb.notifier_call =
--			cdns_uart_clk_notifier_cb;
--	if (clk_notifier_register(cdns_uart_data->uartclk,
--				&cdns_uart_data->clk_rate_change_nb))
--		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
--#endif
- 
- 	/* At this point, we've got an empty uart_port struct, initialize it */
- 	spin_lock_init(&port->lock);
-@@ -1786,14 +1779,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 
- 	rc = uart_get_rs485_mode(port);
- 	if (rc)
--		goto err_out_clk_notifier;
-+		goto err_out_clk_disable;
- 
- 	cdns_uart_data->gpiod_rts = devm_gpiod_get_optional(&pdev->dev, "rts",
- 							    GPIOD_OUT_LOW);
- 	if (IS_ERR(cdns_uart_data->gpiod_rts)) {
- 		rc = PTR_ERR(cdns_uart_data->gpiod_rts);
- 		dev_err(port->dev, "xuartps: devm_gpiod_get_optional failed\n");
--		goto err_out_clk_notifier;
-+		goto err_out_clk_disable;
- 	}
- 
- 	pm_runtime_use_autosuspend(&pdev->dev);
-@@ -1824,6 +1817,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 		goto err_out_pm_disable;
- 	}
- 
-+#ifdef CONFIG_COMMON_CLK
-+	cdns_uart_data->clk_rate_change_nb.notifier_call =
-+			cdns_uart_clk_notifier_cb;
-+	if (clk_notifier_register(cdns_uart_data->uartclk,
-+				&cdns_uart_data->clk_rate_change_nb))
-+		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
-+#endif
-+
- #ifdef CONFIG_SERIAL_XILINX_PS_UART_CONSOLE
- 	/* This is not port which is used for console that's why clean it up */
- 	if (console_port == port &&
-@@ -1844,11 +1845,6 @@ err_out_pm_disable:
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_set_suspended(&pdev->dev);
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
--err_out_clk_notifier:
--#ifdef CONFIG_COMMON_CLK
--	clk_notifier_unregister(cdns_uart_data->uartclk,
--			&cdns_uart_data->clk_rate_change_nb);
--#endif
- err_out_clk_disable:
- 	clk_disable_unprepare(cdns_uart_data->uartclk);
- err_out_clk_dis_pclk:
--- 
-2.43.0
-
+--=20
+Gr=C3=A9gory CLEMENT, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
