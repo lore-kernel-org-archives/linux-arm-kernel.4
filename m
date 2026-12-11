@@ -2,138 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA94606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 06:06:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB1E606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 06:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bdNR1hrZ;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RF2n9J8T;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eywWjJXd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s1QdF+TB;
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=hbVxzOlI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=50twgrsBQ/+kFoKLEVW+8VKCP5MhtEPmB1OihrjE/7A=; b=bdNR1hrZ2UVB/YA8zgopGkxz/p
-	JEUAbDolauC/jCvBX1DnhnZBhoykOkTEInMqzMijpOBVNPwz0/6oTyfovbuxj+2/5IC/0xr7N5wtX
-	NRIxRg41Q8pLheemsXbOPDj7cArC3hIvYdA/SwgOoojSQz5hKlBsJYnP/16a2nO/T+pR7TVajP8L/
-	s5mh8XyteHVPZ5eJSJS1sT2KhxNdxDQfRvLY4INogLdAKQ1vHqOv9x3bpGZ7pu4sGorH6gi0AWj4S
-	N7KrrOTggs1G+fp2LXDY4mggSM4y0MfGe9tKR+3+gloPrxaLkSIwSdhf6QPGVBEGxbQ4RY0mHCBpC
-	PXMBsaFw==;
+	bh=xWrIqzBL8kd8HU+xXX4FLxBQnAciTwSqClFxpjzhd/k=; b=s1QdF+TBKi2EwWl/GnWCOPza2P
+	8aGdGtaRVvSGWukcJqANpYS797JgE69ORWs1WfknppSbRtJAcH7cYSHenw9xt/rHCex3iHtD1zH42
+	l9Wbo8ow9Stis2r6JBng2yvbTZ4NLGQuJQUB3uVT8BNASyPRj+s5SnEu5R6bAKhSRMrAMErD1H6l6
+	Sg76/sW9NAFNZ1Z85xNFVPDOAfcfRUNQOzo9hcc4U7nI+iizGSOPhGj5+BgjX9VKR/owKQPGBshsO
+	uecIs5kx2d5bPEOrNOb2VDebqfob2vsstXKrxbGf0xZLGjJN4PzgqrkXuTb8z9zfAPNhc0sc4uk2F
+	NhZt6EHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtm5-0000000HN3D-1JQX;
-	Fri, 11 Dec 2026 06:06:33 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xbtp4-0000000HNUo-0R9T;
+	Fri, 11 Dec 2026 06:09:38 +0000
+Received: from mx0b-0016f401.pphosted.com ([67.231.156.173])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtm3-0000000HN2l-14p5
+	id 1xbtp1-0000000HNTX-2pc4
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 06:06:32 +0000
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4u2HT2870310
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 06:06:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=50twgrsBQ/+kFoKLEVW+8VKCP5MhtEPmB1O
-	ihrjE/7A=; b=RF2n9J8TokEsajfW1SVrNzHAgZCUjqvXIa4H4EYCgGWRUzB4ZsF
-	6iBn2k/NQmdMSAx05nXO+x78waRCD+DCNdKttdPPaMficciAXU2Z6brlQTDuDNDA
-	GRpZte7rmsXOiZ0bLOHzE8y7EgHwK1AU/RMX09YVGEftuuGNui6oz6LZPbZY2ZgM
-	MvixosXjEafN70KtKn6tUa4yAjSg2OaraxNNupovZCOByhMGS6/CXjJRehJ4zTrx
-	G/wLVY/8nNZrkhinLngt8rz+I8ouY6hMGqSpDpxJ8MrA0WPjZmHkGOZp8Q+9hJXJ
-	M96aWjwmaGTvgTcalWSuHaJHjZaC00X9PBg==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xb95ve-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 06:06:29 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso345682b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 22:06:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796969189; x=1797573989; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=50twgrsBQ/+kFoKLEVW+8VKCP5MhtEPmB1OihrjE/7A=;
-        b=eywWjJXdCixL/de97KlgTdr9+kG8UT3/kx5vGomse/YvMKeMTk1M6VWXAuv1Kqx9WU
-         iCpesB+OYOGD6j/nFbDo9BefS4K9r+g7t7Nj/lDyjN5Ev+CKRAzyXiUeot8+2Iq3PM4w
-         rBSH+gDxdGN9JXJYsd/PueBw1Q2AEotISI/J1YCowmZdsIQ03UdFvZtSzEBtLeFxRmCk
-         BF8SGZN75HqzHgaDTCF6Ob1Sfnm3AMEktD1Y3K7rMldMnGxnEXAgtGkDsfFoYAjvEV0w
-         MCJynZfGdidX3jcZ1SlQiiNIth5lzxHv4zdiCOVKeRb3r/3hI80PvXXeh958V6WlSvQE
-         vU+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796969189; x=1797573989;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=50twgrsBQ/+kFoKLEVW+8VKCP5MhtEPmB1OihrjE/7A=;
-        b=YIhUuD1ke6wI1bvSmjMG4AlFpdP2Y1tab69MzV40tm8rn/BT412sMdQyVTt4/4ug2D
-         zPfDsHgIXmAv7OR2hoIMJGsrWMdyyJA6EPzhmP0iNAOvvFJsZiOb6btboChfB7KbCw8o
-         BePBXu9BisPzv8xt1zbZm0bBwYGS8vCsk2xWSYcvFbsgqUHF3geT6LYREn4W8Eg9AQ7+
-         mFxufI43etNf44KF4Fgn8loZQF/glhManv8vMVW5lGMCzDoXo8GSLUoPMe7fpvY5eGK3
-         OnLHD5n7f9RIL5Sj9rCxDdW/WAYxVd6mJdieIACH34W1GRxW48zlDO2U6RSxOwmuL43/
-         3N8A==
-X-Forwarded-Encrypted: i=1; AL+hErEArKXqW8t7Pk8yb5nskOvB27aBCljkg/qDLIjefj5zy9RhJzx5HKqF7R1sju3+65JyjQdI1KGSLrG08Msz1Hor@lists.infradead.org
-X-Gm-Message-State: AB4q+uEzbZc/8H6YSHDccu4rGYw+VTw9Lt2mxh7384q31g63MiFDxuAl
-	IvEFfdtZtY+DLzV8BYRdFNsuGu9ODhMOtbzUw/haO/b+CKtHhevZEJCUkYXTxBX5TFXK1ifaHy2
-	ZDzncu6Vzz2TfVXUJwzbxo3ELBHBjNHqDgR8+rvhCMfpiWq96DV5V5+nmeZnhIQxrz24WYBsczz
-	d+4Q==
-X-Gm-Gg: AZFdTZc4q3HAl5ObdwsRuvp4kC+0NqhTT25rsAt63u6gkE177Ial1UEp08bnikM8nU7
-	pXi/ChVZCRK5Ph1TuClUD/jiwXJhKKNKxA3k/EYCRD4E7wLoSWBcZzo0u80fNb9AWP1S+s4y1YF
-	yCyDZ73HMbqFsaM6K4WhIPrDvVLpwUHtDIISv8mM12Xeq/dfeb1rTx77OWGUnNMxliysEYP+pqN
-	H55MibSJniSzHqeSYtiZGj9q51850vYK1WWfuQTpI3JH/yAfPPfeJc7Oj05/GTkmY/Rcjhz4Oby
-	NBealkOCFvL+faRFFLBbQr8YbcljdmiWotGAiNJh1c745+VBWFWDrd5W/p4xRRn8MQ3dfbY/6Sx
-	opC7C6wsBH58/K6J11PrcRgi2L5j1SePuKqHdE8Hx477tOvy+V+FkLmhYKhDsYerS0ZVYa14D32
-	ThNAd44GAKQxLQzTRKbqNpvJ1JYF/sRz8nUkyf
-X-Received: by 2002:a05:6a00:14c9:b0:8e3:a91:c217 with SMTP id d2e1a72fcca58-8e7c7ab888amr1684139b3a.30.1796969188512;
-        Thu, 10 Dec 2026 22:06:28 -0800 (PST)
-X-Received: by 2002:a05:6a00:14c9:b0:8e3:a91:c217 with SMTP id d2e1a72fcca58-8e7c7ab888amr1684098b3a.30.1796969187980;
-        Thu, 10 Dec 2026 22:06:27 -0800 (PST)
-Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f19a1e92sm857259b3a.12.2026.12.10.22.06.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:06:27 -0800 (PST)
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-To: robin.clark@oss.qualcomm.com, will@kernel.org,
-        konrad.dybcio@oss.qualcomm.com, dmitry.baryshkov@oss.qualcomm.com
-Cc: robin.murphy@arm.com, joro@8bytes.org, jroedel@suse.de,
-        sibi.sankar@oss.qualcomm.com, iommu@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Subject: [PATCH v2] iommu/qcom: Invalidate the same range on every context bank
-Date: Thu, 10 Dec 2026 22:06:24 -0800
-Message-Id: <20261211060624.4095162-1-gopikrishna.garmidi@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	Fri, 11 Dec 2026 06:09:37 +0000
+Received: from pps.filterd (m0431383.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uikF2193067;
+	Thu, 10 Dec 2026 22:09:28 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pfpt0220; bh=xWrIqzBL8kd8HU+xXX4FLxB
+	QnAciTwSqClFxpjzhd/k=; b=hbVxzOlIaLdZvrBHTYaXE6CYcp10kpqc4thvlfw
+	czz9tOx12si8AK6XUKJM6fIe8Sap0hm2ek07dSwqq1nvJrjJPN6TBhahQ+rFudro
+	W/o3SIrCa6FgfqtnUSbk7GBpqYzvCBl6IO1WxYgz2ffSp+cwG0luGZUjxlwearEW
+	plT0Jtkw5TjgQ5hGpEfVMrQV10iUSPJ/8A5cu9f0OY5hM+/iIn38I7iTDTxkwDOR
+	k3PsdK72txkAZ3wYAFPv0E9YXSLyQJdk2pwZ4ds7gof+S+nOzwm1YVn1ew77IgDs
+	arl9B9C9wEEMibTp9nddWSKEk60eiMMvzbgPonXxLc9goUQ==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jg65q1c39-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 22:09:28 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Thu, 10 Dec 2026 22:09:28 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Thu, 10 Dec 2026 22:09:27 -0800
+Received: from sjc4ccscust-vm06.sclab.marvell.com (unknown [10.110.24.76])
+	by maili.marvell.com (Postfix) with ESMTP id 9E3AB3F7091;
+	Thu, 10 Dec 2026 22:09:27 -0800 (PST)
+From: Shailesh Rokade <srokade@marvell.com>
+To: <linux-pci@vger.kernel.org>
+CC: <dingwei@marvell.com>, <salee@marvell.com>, <srokade@marvell.com>,
+        "Andrew
+ Lunn" <andrew@lunn.ch>, Bjorn Helgaas <bhelgaas@google.com>,
+        Conor Dooley
+	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
+        Gregory Clement
+	<gregory.clement@bootlin.com>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        <linux-arm-kernel@lists.infradead.org>,
+        Lorenzo Pieralisi
+	<lpieralisi@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Rob Herring
+	<robh@kernel.org>,
+        Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+        Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: [PATCH 0/6] PCI: armada8k: Add device/MAC reset and Root Port reset on link down
+Date: Fri, 11 Dec 2026 06:09:17 +0000
+Message-ID: <20261211060925.1324058-1-srokade@marvell.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: P6pL42Z6WiXVxazrzbB6jpOkezV6mKBS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfXyjcTu6WViUJT
- ba5DarwuoUI7mEofHY5uIWAqX1S3b8UmAuty96DB4WDHM5IkY6T9zy1OH1fQEmcVDACrxgj5HgN
- PL3SZ3eRdVkxmwWiBndfiuhfEZkyzmifVqnPWbq+2GGeiEWtvtoHuPM58jIHS0muBIwziGkasuQ
- 1aTwfPbko9pts7Ic8erZPwlaRZHqOtKmIfdG9ye+vp/jYMG6PjDnGBKty+BDc4u3eXse9hADsLp
- Dm7Dt6ofCEB/cGdE2ZmQNvmF/x+pDnK/KNCc5rV1chtWpF+dVPoeFSjm5K25RisOId0PaJKR4pr
- aVnLY3VcR8+AH8a3Q1BFJsoUiYl0wsbxTNsqNUX7jFBNOizVXJNqg585jm2G2LXUNjDAjVa1KTI
- NN5g7bEg1xsQh3RaRfKOACA9skt8LlbHJqF9aW2ZwOSvOKoXMRO+BDaF86cPfXC1bw/iysy4cCt
- pRNP6J4HbL+4px3VM5A==
-X-Proofpoint-GUID: P6pL42Z6WiXVxazrzbB6jpOkezV6mKBS
-X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1b92e5 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=WsxGCc7Tg8e2odjc1tkA:9 a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfX2BT4wLNMKq+T
- iTTUiLMmGb4jBu1/4sm2SoPmw4eHV3bNflt98QxSGKoLPTdl6UCOtWWFtQgxZ3jp3uQCaOT9z1b
- h+/MU9l4b9gbyOlt+SCp03wh0vOa81w=
+Content-Type: text/plain
+X-Proofpoint-GUID: IGplaRoKmYNeZyGgzHvXVL4IeLx6T4M2
+X-Proofpoint-ORIG-GUID: IGplaRoKmYNeZyGgzHvXVL4IeLx6T4M2
+X-Authority-Analysis: v=2.4 cv=ce9HPXDM c=1 sm=1 tr=0 ts=6b1b9398 cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=qit2iCtTFQkLgVSMPQTB:22 a=zj27bP4nqbqatonuOe0A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfX+D1DVFAheymL
+ Q0s7JzXQyDh/CDyvlOcqj8Zy5fz4LzhaV6CRljUWvlOU+6p5fPS/ZMPizFHH12LhbTinpegntsx
+ XLswLzu/4x+2JTgWV7nt1Skarp0jlsrcQ/3ui0VpK/FZ166lgPAvKnWuQY2V3fDllK/sEd2OFdD
+ npRCSftzYD6fyJn/CNvRj8FQPEoLbRbMcbNH6GbuqEum8QjiSKICH9nKN0eRn2W/dsT5HGHE8Zy
+ Y6d3Zm3SlFBJIqCTXYK4Asb3RKWokSfdJOdlz9ESB3e48XZtSOMs67aP0ouoFm/h0UmwC8rT1vK
+ d9sBlInPYP623zIq+40hYPJb3kxEckjYkMhyn6AmHTLGjYIz1dBErIcCj49h0ZPhGyFVM/mOp88
+ p3NL1pYvxypa2/RRGOMNYS5j1pD0/LRsgY09+mQeqUS2KTCXNFOBwIoYsC6tEuLEjKPXSO/KiH5
+ kJFDP9qHQ9JytVbDNyA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfXznwzIJ848+LZ
+ 8RHnmfEbhX9vJiAc2BLcWlDfArOh8evyS7SvGuWEmvgpMT1BVUHXx8eYCKBmynlzXit6bpxT0cO
+ rKXStw8eU02HxK8i5pJocPRsFfQCPZg=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110024
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_220631_300456_73A1770E 
-X-CRM114-Status: GOOD (  16.72  )
+X-CRM114-CacheID: sfid-20261210_220935_834195_5F004E53 
+X-CRM114-Status: GOOD (  11.37  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -145,60 +116,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qcom_iommu_tlb_inv_range_nosync() loops over the contexts of the
-domain's fwspec, but updates its iova argument inside the loop: it ORs
-the first context's ASID into it and advances it by the invalidated
-size. The next context then starts from the end of the range with the
-previous ASID masked off and re-ORed, so it invalidates
-[iova + size, iova + 2 * size) instead of [iova, iova + size).
 
-A master with more than one context bank therefore keeps stale TLB
-entries for the unmapped range on every context but the first, which
-allows DMA to reach memory that has already been unmapped.
+This series adds reset support to the Armada 8K PCIe controller driver:
+device and MAC reset through a syscon, and a Root Port reset when the
+link goes down. It builds on pci_host_handle_link_down(), merged in v7.3.
 
-Use a local address for each context.
+Patches:
+ 1: dt-bindings: add marvell,system-controller
+ 2: cn9131-db: fix PCI reset-gpios
+ 3-4: device reset and MAC reset
+ 5: cp11x: add the syscon property to the PCIe nodes
+ 6: Root Port reset on link down
 
-Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
-Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
----
-Changes in v2:
-- Send as a standalone patch instead of as part of a series, since it is
-  independent of the other patches
----
- drivers/iommu/arm/arm-smmu/qcom_iommu.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Testing: SONiC-adapted versions of these patches were tested on
+Linux 6.12.41 on target hardware. These exact patches build on
+v7.4-rc6 (the driver object and cn9131-db.dtb) but have not been tested
+on mainline hardware. dtbs_check has not been run.
 
-diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-index 96903cd9cfc2..c52e7a9f8233 100644
---- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-+++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-@@ -156,12 +156,13 @@ static void qcom_iommu_tlb_inv_range_nosync(unsigned long iova, size_t size,
- 	for (i = 0; i < fwspec->num_ids; i++) {
- 		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
- 		size_t s = size;
-+		unsigned long addr;
- 
--		iova = (iova >> 12) << 12;
--		iova |= ctx->asid;
-+		addr = (iova >> 12) << 12;
-+		addr |= ctx->asid;
- 		do {
--			iommu_writel(ctx, reg, iova);
--			iova += granule;
-+			iommu_writel(ctx, reg, addr);
-+			addr += granule;
- 		} while (s -= granule);
- 	}
- }
+
+Shailesh Rokade (6):
+  dt-bindings: PCI: marvell,armada8k-pcie: Add marvell,system-controller
+  arm64: dts: marvell: cn9131-db: Fix PCI reset-gpios property
+  PCI: armada8k: Add support for device reset
+  PCI: armada8k: Add support for MAC reset
+  arm64: dts: marvell: cp11x: Add syscon property to PCIe nodes
+  PCI: armada8k: Add support to reset Root Port upon link down event
+
+ .../bindings/pci/marvell,armada8k-pcie.yaml   |   5 +
+ arch/arm64/boot/dts/marvell/armada-cp11x.dtsi |   3 +
+ arch/arm64/boot/dts/marvell/cn9131-db.dtsi    |   2 +-
+ drivers/pci/controller/dwc/Kconfig            |   1 +
+ drivers/pci/controller/dwc/pcie-armada8k.c    | 200 +++++++++++++++++-
+ 5 files changed, 207 insertions(+), 4 deletions(-)
+
 -- 
-2.34.1
+2.25.1
 
 
