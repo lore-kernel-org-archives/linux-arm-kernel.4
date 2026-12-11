@@ -2,112 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE824606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F1DC606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 09:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Yf4ue5d;
-	dkim=pass (1024-bit key) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=GsVfoRea
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A1tXxqR9;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=C2cssDcL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=; b=1Yf4ue5dyWw0a3yZrvpPmy2kfp
-	5R9ohQRk9ojIAxXr3ViK5WSmooKn7Uhmr1XQdxWRGjHNpQwk67VpVP50OT66CB8y9LcRSlV0Z9TuY
-	WidoFBH7BIMEpGfEP6UuPKXskE3K2mLH/wN7l48lFlgzeMbZH75oByOUTcDjXe1AEOuKMwOE/NEOD
-	xGhdOY3PLbLQy13bWvu592Uq2NNQGF7jPoD1X+L+7TvSvOhJ/ATRdd0t2Ffy9ygFhozGbkjU0dqFn
-	PQXwWTLEAiY24IhYT86hXnCXNhn5rg/UIkE3MqdJjyKOR25a1BslIRlkNDWLgJlfPWbrIWxk2+FP6
-	w1OnQRAQ==;
+	bh=41ezqo8T2ww4d9E/UgGEzyfJyy4f0d7iSwA/soWmtEw=; b=A1tXxqR9LFi6orXA3bk4rmg2f5
+	r2JdluC+WIVv6spRSTDzXnXxa85YRvFEdtFUOlStq2ub5lV2DZhDCY9AYtkg+/Lbq90uPaSiUqpln
+	u3YLeVsO5+HycJhZde7yECNR+n5sV+ZHsIoRepKwjwyhM5kvJMyAn9WYnuo4GANPrG8sGwa8utGRU
+	trcG61YcB8rsNSNZdGRrTMmyn243kDMYPHWPs/3fjYlMs9hVJuXISyDRlF8KDTnC1tW346U3CBK2v
+	n5G2Y7vAeCEZQiMObLxyL2OgxUY3UvQu2ydt2Razn1uG4K1S274GIgYouyQlnRRXM9g15M+pP6S16
+	RqzN8ouw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwT6-000000008Da-1Sdr;
-	Fri, 11 Dec 2026 08:59:08 +0000
-Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
+	id 1xbwX2-000000008Sm-3n6U;
+	Fri, 11 Dec 2026 09:03:12 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwT3-000000008C8-1NdH
+	id 1xbwWz-000000008SM-3HDe
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 08:59:07 +0000
-Received: by mail-dl1-x1230.google.com with SMTP id a92af1059eb24-1b5d5f9938cso335975c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 00:59:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796979544; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YnGTT1FiXHd9STMrjyZ4WQCsJoZncT7HXB72cqWQpMqOnJm31yjWpBgnN3DSdhPGuz
-         iWwxIqNQq8ZgULxHQ7w7a3ez0Qhso2F88HBS/uXJ62HkbDBABcPi4RAe/WqbA8I4CbRP
-         X9kyfZmOKuobj66gOzSWk9LGlxFAUAoVpzcZf1S8Aku4TC+wITaqHOjk6BSEq/4UvFM2
-         Yy6dg+BK2d9+Pce6GYNd4jfRUoG4Q0o6i1HG2/ukqefAULI2Z1PLT9RncTUieUvlCDX8
-         z1BoL2HsAdT3GlH+31Kj6/RiW3Q6uz7cPqfS3vypKE52MqUt6N3C/u/PJreJCqMZZ7a+
-         CFFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
-        fh=m26yRGtMadXg5/AucBAx2s+Z2Axts//m4X3MM/YWeCs=;
-        b=M0RNt3/Nk8XxXyudGfbwUsFsnTD21PRv//nXIGlARpjPUB7ahlzRrGDszvG7WD9xnO
-         ztafu3nIaDFqAZP7cisQiFUSdMFZUVJ7WEcdO7gpaubzRZ2c+S780QJxA6AP9KK7j+Cv
-         Prxp8B9TJJRtO/eQvGkNkrPHgaE4fLIQgerJ01Chuaf9QLZw2QquXXt3cKeni5cpCrO9
-         8CBe91Ml45kUjyUUwE57BDiIpZ8FvxYhvttmA1TRLk6WqxTWx0ejDPeTRkF14/6hLsxU
-         q4LqBoTEhOxnxxGuJSr3tvzLZEYO0qQe+yUyx3O2pxUAofAtkSakewEB05eWOoDyPQiY
-         LTBA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thingy.jp; s=google; t=1796979544; x=1797584344; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
-        b=GsVfoRea49Z4OAPR6TzeMgzEb7Bgsg9ht4qK1uTH6gaY56iSt93qZrVYJ/oin7jUzx
-         LEAMtYrXCVdIo7eSTzeeWJC7eZgwmjdB3udKs7kNnYhegs/7M9Exc1SDAFG0blevZYeu
-         fBb9GmqhBNimE3Q2UW+KAmQdHFgLzXpRR7IPQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979544; x=1797584344;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
-        b=MNfM+L6qDYXpqHPxRdTOV98jM37v7mmgTDRH5HNAzEvhmy8ukDnUxUbITij3S4caEs
-         L48sMz//SkwgFvPLUcAgmvqW6usx5uKNFO/V6Bxn3B1x/u6tYgvrQhwKxX1HdcqfqYX9
-         UFU9t0blP0l8UtLKFMwM8ZocyZ3dfYjNlC4P3AQy4FVBQpUeMzaKxSrg4teUy+QY1toh
-         S2u0ILpufRSSd3ezJzHSnOVQx/RY7N+zn7SVEr7RJgqwUMy/TxSOW7yKyPSprFSBeBL9
-         2I1Ktu0/2UvUHUCOnuDb7i2ZlXRmGs+hmQ02jQ14p7YYGvK5XT9wTJPtEgn3Tt4aPVtA
-         wpYQ==
-X-Forwarded-Encrypted: i=1; AL+hErGB6Rg/0zW11qNdlO3LAPMD/5eRh7J8/ivnFwkl+a9ajPZzlaokbnI1yvpSP2eLqqR5BTPe1W0tqbmeLZKZGCvO@lists.infradead.org
-X-Gm-Message-State: APuU4Z+6U9QzKZtoMv4ajbRe3glwU5RO7SXtZditZygI/LkqLygb79tg
-	fXeVdvp+y/4e3voT8G6fz7+TGP9LUDPt6/6/Be9ZC/3ugyBtiiodOk0N6jhCJB/OEQy5Lzq0lqc
-	5hj7pPIczK09FTo+IvxIedpEKsPw32H6DANb3VsXGAhohAhIp5Qa704skYra+
-X-Gm-Gg: AZFdTZfXcGIHlGtsGL9pzSfqyE1NF+vF1f986V+bhYtasH2WhNH1b5nDMk3HVb/Lgwp
-	mPoD0qbub/7eAHQlrzJQ/NojKVkIE/UzAmYzzVQFLZY5OuwK/YDMBdC1kHj11GapQMWbIJ/Dsrw
-	CEbHh7K4ti+2ShFk8+/2C5NAnd5kuhs6196/i0hU89bM8JUahyEb2lLmIIzB0xM4hQGEsEc64e5
-	6vOKS55NtJvvSuDPfCTuI6dw0ZICOnCw9EY2nVB3W/ebmWOYCwrke4DktoYrmDR7V4hCIP7580d
-	jSteoUjBq1LDN4QcOXBooHbC2hYrdaPE7knpb9wuvSwert5nLkYPDSqCQIVTQ8QYOXKPRDs1e+p
-	OTznPSEeQ0EZAcg5m5G3wLePUjHaw+XiQ+RZQeF/vArG6jzH9MQSmY6lVIm8m
-X-Received: by 2002:a05:701b:450c:10b0:1b5:ece8:4a48 with SMTP id
- a92af1059eb24-1b614e1c806mr1719913c88.15.1796979544097; Fri, 11 Dec 2026
- 00:59:04 -0800 (PST)
+	Fri, 11 Dec 2026 09:03:11 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id B788D4015B;
+	Fri, 11 Dec 2026 20:02:57 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796979777;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=41ezqo8T2ww4d9E/UgGEzyfJyy4f0d7iSwA/soWmtEw=;
+	b=C2cssDcLbronQEoFlEUDzAKPMyhz1blQNQvOOT+agyD/eP+Tudu8xtCLe3n4ZgszRnTOwn
+	d5gxC730a5sElUYzhhZCOaJlKxJ9H60ZWxhvFDfkdizibrk9fVShnb141U10j3oKAN7wEu
+	KhsEMva3SI4L8sdaRolZD2FIFOdo0cY2gW7q8oP6jWYdTCyZc9bqcrEed/JByYC1BzPDaw
+	fniiPbbmJIrp6IZCeN5dxgDI7V5KHHZ0tC6NqWAUt5mcJ43dU48sX2RfpGAwRxeh2Jr5q8
+	lVzW7jrIzQCgie9R57AxOfJA7Hbk8F8FM/5hRqsSH5v48Mo0F4g2FOmt7h8HIQ==
+X-GPT-Reason: legitimate; the email is a technical software patch
+	submission containing a code diff for a Linux kernel driver (sunxi
+	pinctrl); the sender (alastair@d-silva.org) matches the personal
+	address list provided in the context; the content is highly specific
+	to hardware engineering (OrangePi 4 Pro, Allwinner A733, register
+	layouts) and contains no marketing, urgency, or phishing indicators;
+	no external URLs are present, and the "Signed-off-by" line confirms
+	a standard developer workflow.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH] pinctrl: sunxi: use new disabled mux value on NCAT3 controllers
+Date: Fri, 11 Dec 2026 20:02:57 +1100
+Message-ID: <20261211090257.3110337-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210082710.7-1-emfox@debian.org> <20261210082710.7-2-emfox@debian.org>
- <20261210-aviation-catcall-6e911dcccdd3@spud>
-In-Reply-To: <20261210-aviation-catcall-6e911dcccdd3@spud>
-From: Daniel Palmer <daniel@thingy.jp>
-Date: Fri, 11 Dec 2026 17:58:52 +0900
-X-Gm-Features: Aa3M54pkwMQRYKYleiko65RKsDUZ5cQDhoPGUMwUdOijuF1ZiLEmDUshMqVKVmw
-Message-ID: <CAFr9PXnXe0JD1O2gu3TUWSZD630ue2dKNKk7c6Ts=S-34w_uVg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
-To: Emfox Zhou <emfox@debian.org>
-Cc: Conor Dooley <conor@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Romain Perier <romain.perier@gmail.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_005905_589099_FA291A2A 
-X-CRM114-Status: GOOD (  11.45  )
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261211_010310_013551_141E8BA9 
+X-CRM114-Status: GOOD (  12.28  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,37 +83,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Emfox,
+NCAT3 pin controllers (such as Allwinner A733) use 0xf
+(SUN4I_FUNC_DISABLED_NEW) as the reset pin mux value, matching NCAT2.
 
-On Fri, 11 Dec 2026 at 03:54, Conor Dooley <conor@kernel.org> wrote:
-> > +
-> > +    emmc-pll@1f247e00 {
-> > +        compatible = "mstar,m7642-emmc-pll";
-> > +        reg = <0x1f247e00 0x100>, <0x1f201790 0x4>;
->
-> This looks wrong, probably the "gate" register region should actually be
-> a reference to some other syscon.
+sunxi_pinctrl_irq_request_resources() only checks
+SUNXI_PINCTRL_NCAT2_REG_LAYOUT when selecting disabled_mux. On NCAT3,
+it compares against SUN4I_FUNC_DISABLED_OLD (0x7), leaves reset pins
+disabled, and fails gpiochip_lock_as_irq() with -ENODEV.
 
-If this follows its predecessors: There is probably a power on bit
-somewhere (pm domain?), then a gate between the main clock/main pll,
-then maybe a mux to select which output of the main pll, then the
-clock itself. The clock tree on these devices is pretty hideous and
-wasn't helped by some of it being in the devicetree (so I could
-decompile a devicetree and work it out) and drivers manually poking
-registers for the remaining bits.
+Check SUNXI_PINCTRL_NCAT3_REG_LAYOUT alongside
+SUNXI_PINCTRL_NCAT2_REG_LAYOUT so reset pins switch to GPIO input
+before locking as IRQs.
 
-Maybe looking at the devicetrees for similar devices in my WIP tree
-(https://github.com/fifteenhex/linux/tree/intern-miyoo-master/arch/arm/boot/dts/sigmastar)
-will help?
+Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+---
+Discovery & testing:
+Discovered on OrangePi 4 Pro V1.3.2 (Allwinner A733) when requesting an
+IRQ on reset-muxed PD9 (HW IRQ 73, PD_CFG1 reset mux 0xf) for the
+HYM8563 RTC.
 
-Cheers,
+Before:
+  gpio gpiochip1: (2000000.pinctrl): gpiochip_lock_as_irq: cannot get GPIO direction
+  sun60i-a733-pinctrl 2000000.pinctrl: unable to lock HW IRQ 73 for IRQ
+  rtc-hym8563 1-0051: irq 195 request failed, -19
 
-Daniel
+After (arm64 build on OrangePi 4 Pro V1.3.2):
+  PD9 switches from reset mux 0xf to GPIO input, locks as IRQ 195
+  (sunxi_pio_level, HW IRQ 73), muxes to EINT (0xe), and rtc-hym8563
+  probes cleanly.
+
+ drivers/pinctrl/sunxi/pinctrl-sunxi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+index 44495de02573..b33503ebf063 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+@@ -1137,7 +1137,8 @@ static int sunxi_pinctrl_irq_request_resources(struct irq_data *d)
+ 	muxval = (readl(pctl->membase + reg) & mask) >> shift;
+ 
+ 	/* Change muxing to GPIO INPUT mode if at reset value */
+-	if (pctl->flags & SUNXI_PINCTRL_NCAT2_REG_LAYOUT)
++	if (pctl->flags & (SUNXI_PINCTRL_NCAT2_REG_LAYOUT |
++			   SUNXI_PINCTRL_NCAT3_REG_LAYOUT))
+ 		disabled_mux = SUN4I_FUNC_DISABLED_NEW;
+ 	else
+ 		disabled_mux = SUN4I_FUNC_DISABLED_OLD;
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.53.0
+
 
