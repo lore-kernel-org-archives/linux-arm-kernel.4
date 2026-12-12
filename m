@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0242606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 20:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97246606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 20:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sFGUjG2J;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MegFI+/J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BGqolqGo;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7SUjzXo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+IizJfV4wNhSkrLJG+x7jHXmsw+JCaL46RZLlvFiFX4=; b=sFGUjG2JPMWnTmCEBVNWG1OGbe
-	tepaTKalkuoLcslpzICbGSAZUgmo1cs+OhT0yvfqTxrdedewIBpjVdP+wcMK3/93Q3rudm6MQix0I
-	xy44rG3w4eBJYNYge5W241TuWOfmN5xE3t04zgV8wGvYVHSAn1DIJ/8j1en8F7IB19+BsfKm3LSX+
-	vHDTF4SN+eM7uR0114qjhPWHnVcfT0JMpOScYIJZva/BBHWX5tAF1f5XFZ9HUHEALpTr8r0HqsHMe
-	8r54E+COtx/+9ZAge64+WM0GcEnZMH4THK54Gy3mEeZZjqEsKjH2ENbwvpMjAKYb3rkq+NgvBtzzj
-	MlYe08pQ==;
+	bh=5pWkAw5lCTjRWZEW7CtJ6O+5U6HQZmhAfIyNQFo1LD4=; b=BGqolqGoW8e3FFSOw7BcvPT8TV
+	2Ox4rfeCBbYX3N7YCSSpqK8bdPF7NQ0ySTmb53mbAGP9z6nDfM38TNngRIfAWXq97ZE/zEyKp9YTP
+	jggimjGphQp4PykJw6oTZfGwgtvcegWGV5+Fgo/Xo7PM4QfB86z2iA4IwyW1F8/7dK4MQn1EYvJ2k
+	yCUgiTVAmAtJo1wHBWk8GNJB88DdbTyDNcxr9+epbJ6VlB9KPuKV9vJnpbO8weIh3QbK1YbRKLZCe
+	s3p43jemdTrMmYedIVZk1SMUmvrL4cForUxjbqEcVc6vYsozRexMgnMus3GVNvK5mOy0sgDGaYaUr
+	it4+XwBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcTzX-00000003cV5-2VlU;
-	Sat, 12 Dec 2026 20:46:51 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcTzi-00000003chf-1wKj;
+	Sat, 12 Dec 2026 20:47:02 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcTyi-00000003bEt-3CjP;
-	Sat, 12 Dec 2026 20:46:00 +0000
+	id 1xcTyi-00000003bEC-3dsV;
+	Sat, 12 Dec 2026 20:46:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2BD0161E0B;
+	by tor.source.kernel.org (Postfix) with ESMTP id A8EDF61DD9;
 	Sat, 12 Dec 2026 20:46:00 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797108360;
-	b=t2OOhJuuzJjY6A1arYqpB7XD1ILIiBDiV1a4sVYtZEpLbfdOuZPKZOfk8wZxvlXDpDs6
-	 jUmsMh+504BzagXrFQsrxuMOijXoWt1QppyToZu4bKgd37IB4X2tTxGfWSMCwt+6dlHIY
-	 2KzODc41HCZxuw0n4PXzuHjb6Wf7lEB06Dlz4Y5kqCvFo+iT6FqsWP8cJ9i8thNWzkFiZ
-	 bJWFGMYuLqjlY7Zi127QzkL0WH0WY8JGCY5YroDr5NUi5UXzOME0qBcg5i31Sf8e3ZnL5
-	 fVuRGE1c0C2iIBFXjEaVVY5Pz7Gp37MSFX+EZZPKcXh6Nq47dz0A5kFpHG23DXUyWSQ==
+	b=ZD8qwIPqHAr+vzruNg7NwyorBdHfE0/bdRD0PvdZQAopjMTWNVcZuovm36M1BAirxCdN
+	 cxbxO2KQz2ziNg9PXMkHd4vdyqJ1ElOzd9AZLKOkKpNrKuMY0yIgtcZTpRebO9ZIaHae2
+	 Lgvi/9QrgZrMgh3PqM8DzmuaMrN0rJO3xYq0oIPy3Cn47pFIysfYBqG6aOOPrp9HcG3fB
+	 lBtYQ6TDMRjiZmRPYHtf8/1l+Fu7DTSEQR8tQmFYjlPo4nBx5KCFkdHAYDHcyOdMuMl4u
+	 /ARfGna/Ok8j9M6doHDHSUjbDF1cBSBeHvbMD96rSIXXU0podXnVlNcR1WqxviUYsGg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797108360;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+IizJfV4wNhSkrLJG+x7jHXmsw+JCaL46RZLlvFiFX4=;
-	b=3V7ymuABsrhs5fvcT1TMLb5AGNlTmNpkAh8Dd5yIZt+mow9/rW5X5D8yIAzZcibsbRxN
-	 4M565BlrrY7ACQDQWPmZJXXh3nVddZH0bkM1aaxRKCu9pAHOH/xYASxczK55QDcLe7Gdg
-	 MNOiFZp4nAJYieLffKdttObXCHNsMkfy5dweW8x4/hB9lS3kqWYoGmqpkMUL3/bFa9JPH
-	 Obbl2jxzUeFjtKIZSsVQKAwsy2oHp2q2gyuxOZfZC6f226DAuGgLIP3rmKZcs0RMgljBb
-	 UK7e40mSpdyES0yQsmtSdsvyNKerFHGYGmwP5nnAI1ml+eI85a+3uyJ0W1Pusw04I9Q==
+	bh=5pWkAw5lCTjRWZEW7CtJ6O+5U6HQZmhAfIyNQFo1LD4=;
+	b=Qw2jJJ57e948bhSjyfG+0CF1WBYu5xTlbHYmsr2y8pPaIUlDdRBpqgCZ/kfjA0AMD2RQ
+	 mKKAt0thoGdy4iSB6IXZ7dlJR9qZ8G2XQ+vzAaxnAhEOQA8bycaxSO9jkJ1NHuvk6GbQ2
+	 MH+EtDEZIYtgePT3duhHEEoDlzcpiZhMXNrfsSCHZPB5AQD20/GMIsoM8QscBdbF/GRKR
+	 E1i3vztw2xS1Id/AGOvAq+QEQKaXyKXO/TNM6iU/t8pvOWCgyovthZubP2ktRfl+XOQ4n
+	 t3peHziOW9LedgamRzfi/ov+h5NGanztgWUxKdzpHVQPHWmNWF8YdZOQ+c2JVBzMxAw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4ED321F01577;
-	Sat, 12 Dec 2026 20:45:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A65BD1F01572;
+	Sat, 12 Dec 2026 20:45:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797108359;
-	bh=+IizJfV4wNhSkrLJG+x7jHXmsw+JCaL46RZLlvFiFX4=;
+	s=k20260515; t=1797108360;
+	bh=5pWkAw5lCTjRWZEW7CtJ6O+5U6HQZmhAfIyNQFo1LD4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MegFI+/JM3okbyuQylDuqyKCosci4pEOhhoEZR69Q07VxEtXuyKz8ToOHFlaGmvI0
-	 6GkQnXkcSayWeAB7bPebu3BdjoiL4S7W3yPPTQXbXx+fhnqLOra68AZk7D/NybFDDu
-	 xI9RQGXG3uYxqF933wjfbJPMnTjTWaNOUbGCbmqMH2PyDIFiOlrUd7vsKNSopZnWx3
-	 xICe+f9g3d4TKueDcz45Sqgie+7wKoDaVaBGuIWkXgD7yF9a2r5DYqGzoRmTg4nxBa
-	 EGOoQ4gRlX1Ots9y3DSVa8PIgQu3YHKG0zUYq/z4YI1JCyCOyP5+8ck+YZl96ZRdA7
-	 6Hdn5I2r3yYYQ==
+	b=E7SUjzXoq0gqysxQYqTjjCKcNEc4dG9aFQV2Qpa21QFZ/82KkjyIObP1FqQU/FYpT
+	 DwPotLn4O3fvWIK6NhF8G1Yu1vsiTh3iVa4m/03kecDdUMpxQF7s9y4jemp8rrSYWN
+	 lS+Dg755Hl1Atm8oFh/Spx7R/cQkT+ikor5wq5rEWeBKlIf41yo+Lsj2PqSXtmwZcu
+	 l80Go2rX5heL6GqXMhFopFJSF/SNTWxCWHt9qiTam7CBcuVJ1LKU2116Hjjxx3m9Fv
+	 TOf7IesW9Y8QZHvofj+EHrMKWtY0OYs91aQ2NZH6v8/BinWHdsEydXRPn0Ne1Cayqf
+	 Z4trHn2sJHtRg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C6928530B3;
+	by lkml.kernel.org (Postfix) with ESMTP id 0A09F530A5;
 	Sat, 12 Dec 2026 20:45:56 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Sat, 12 Dec 2026 21:45:15 +0100
-Subject: [PATCH NOT FOR MERGE RFC/RFT v2 18/18] drm/meson: vclk: debug
- register dumps
+Date: Sat, 12 Dec 2026 21:45:11 +0100
+Subject: [PATCH RFC/RFT v2 14/18] drm/meson: add legacy clkc provider
+ lookup for old DTs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-aml_pll_clock-v2-18-e23b60e8a3d8@aliel.fr>
+Message-Id: <20261212-aml_pll_clock-v2-14-e23b60e8a3d8@aliel.fr>
 References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
 In-Reply-To: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -97,13 +97,13 @@ Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4636;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9300;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=BeX822S8eTR1kvoiN0xX64/KaFza1aVuAeRVBEQAgvQ=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bsptrz3U97+eulUpfbRmxaMrf6km6E5W2lQ+e6en7/T
- dzC+PFQRykLgxgXg6yYIkv/XMsT7y4fPfN1j3oKzBxWJpAhDFycAjCReUwM/zOYvlrort21sSU2
- hfPAqq6PZ8UOBk2JPdYrOik97ci90EuMDOuWnsxLPT4xLnaxS3aT4gFbgw3fN0x+/aDS4Z9N1Gm
- 16zwA
+ bh=R7effq3m50Uhv0ye2QxGVl4v11WJtrI/RYoyI7zN1fw=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bspoolMQy2DbVCT+VsIl3EkkTUotpj7gft6gzge+Ree
+ uee36uOUhYGMS4GWTFFlv65lifeXT565use9RSYOaxMIEMYuDgFYCJ7XBkZWiea+Tw6t8Ti9oJA
+ 5rT3m/g/plfF3zk0aV51bpr83LtZTxkZejU5PP13CIienThlfvZ3zklBn8WC/sgf3jFHJvy4okQ
+ PHwA=
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -121,138 +121,276 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: linux-kernel-dev@aliel.fr
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-This commit is for quick debugging only.
+Device trees that predate the "clocks" and "clock-names" properties of
+the VPU node do not describe the video clocks. Keep such platforms
+working by looking the clocks up directly in the clock controller node
+when the properties are absent.
+
+Add a per-SoC table mapping each clock of the video clock tree to its
+clock controller ID (GX and G12A families), and the compatible string
+of the clock controller to search for. meson_drm_get_clks() first tries
+the clocks described in the VPU node, and falls back to the clock
+controller lookup with a warning otherwise.
+
+The GX and G12A clock controller bindings headers define the same
+CLKID_* names with different values, so the two ID tables live in
+separate compilation units.
+
+This legacy path is only meant to keep old device trees (downstream,
+bootloader-provided) booting, and can be dropped once they are no
+longer a concern.
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- drivers/gpu/drm/meson/meson_vclk.c | 62 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
+ drivers/gpu/drm/meson/Makefile         |  1 +
+ drivers/gpu/drm/meson/meson_drm_g12a.c | 34 ++++++++++++++++++
+ drivers/gpu/drm/meson/meson_drm_gx.c   | 34 ++++++++++++++++++
+ drivers/gpu/drm/meson/meson_drv.c      | 64 ++++++++++++++++++++++++++++++++--
+ drivers/gpu/drm/meson/meson_drv.h      |  9 +++++
+ 5 files changed, 139 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_vclk.c b/drivers/gpu/drm/meson/meson_vclk.c
-index 9eebe06dbf3d..0faecf211c3a 100644
---- a/drivers/gpu/drm/meson/meson_vclk.c
-+++ b/drivers/gpu/drm/meson/meson_vclk.c
-@@ -47,6 +47,23 @@
-  * 1.5, 3.5, 3.75... to generate special 2K and 4K 10bit clocks.
-  */
+diff --git a/drivers/gpu/drm/meson/Makefile b/drivers/gpu/drm/meson/Makefile
+index 43071bdbd4b9..17ec65379e43 100644
+--- a/drivers/gpu/drm/meson/Makefile
++++ b/drivers/gpu/drm/meson/Makefile
+@@ -3,6 +3,7 @@ meson-drm-y := meson_drv.o meson_plane.o meson_crtc.o meson_encoder_cvbs.o
+ meson-drm-y += meson_viu.o meson_vpp.o meson_venc.o meson_vclk.o meson_overlay.o
+ meson-drm-y += meson_rdma.o meson_osd_afbcd.o
+ meson-drm-y += meson_encoder_hdmi.o meson_encoder_dsi.o
++meson-drm-y += meson_drm_g12a.o meson_drm_gx.o
  
-+/* HHI Registers */
-+#define HHI_VID_PLL_CLK_DIV	0x1a0 /* 0x68 offset in data sheet */
-+#define HHI_VIID_CLK_DIV	0x128 /* 0x4a offset in data sheet */
-+#define HHI_VIID_CLK_CNTL	0x12c /* 0x4b offset in data sheet */
-+#define HHI_VID_CLK_DIV		0x164 /* 0x59 offset in data sheet */
-+#define HHI_VID_CLK_CNTL	0x17c /* 0x5f offset in data sheet */
+ obj-$(CONFIG_DRM_MESON) += meson-drm.o
+ obj-$(CONFIG_DRM_MESON_DW_HDMI) += meson_dw_hdmi.o
+diff --git a/drivers/gpu/drm/meson/meson_drm_g12a.c b/drivers/gpu/drm/meson/meson_drm_g12a.c
+new file mode 100644
+index 000000000000..c812dd12f204
+--- /dev/null
++++ b/drivers/gpu/drm/meson/meson_drm_g12a.c
+@@ -0,0 +1,34 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
 +
-+#define HHI_HDMI_CLK_CNTL	0x1cc /* 0x73 offset in data sheet */
++#include <dt-bindings/clock/g12a-clkc.h>
++#include "meson_drv.h"
 +
-+#define HHI_HDMI_PLL_CNTL	0x320 /* 0xc8 offset in data sheet */
-+#define HHI_HDMI_PLL_CNTL2	0x324 /* 0xc9 offset in data sheet */
-+#define HHI_HDMI_PLL_CNTL3	0x328 /* 0xca offset in data sheet */
-+#define HHI_HDMI_PLL_CNTL4	0x32C /* 0xcb offset in data sheet */
-+#define HHI_HDMI_PLL_CNTL5	0x330 /* 0xcc offset in data sheet */
-+#define HHI_HDMI_PLL_CNTL6	0x334 /* 0xcd offset in data sheet */
-+#define HHI_HDMI_PLL_CNTL7	0x338 /* 0xce offset in data sheet */
++const struct meson_drm_clk_ids g12a_hdmi_clk_ids = {
++	.ids = {
++		[MESON_CLK_VCLK_SEL] = CLKID_VCLK_SEL,
++		[MESON_CLK_VCLK_DIV] = CLKID_VCLK_DIV,
++		[MESON_CLK_VCLK_DIV1] = CLKID_VCLK_DIV1,
++		[MESON_CLK_VCLK_DIV2] = CLKID_VCLK_DIV2,
++		[MESON_CLK_VCLK_DIV4] = CLKID_VCLK_DIV4,
++		[MESON_CLK_VCLK_DIV6] = CLKID_VCLK_DIV6,
++		[MESON_CLK_VCLK_DIV12] = CLKID_VCLK_DIV12,
++		[MESON_CLK_VCLK2_SEL] = CLKID_VCLK2_SEL,
++		[MESON_CLK_VCLK2_DIV] = CLKID_VCLK2_DIV,
++		[MESON_CLK_VCLK2_DIV1] = CLKID_VCLK2_DIV1,
++		[MESON_CLK_CTS_ENCI_SEL] = CLKID_CTS_ENCI_SEL,
++		[MESON_CLK_CTS_ENCP_SEL] = CLKID_CTS_ENCP_SEL,
++		[MESON_CLK_CTS_VDAC_SEL] = CLKID_CTS_VDAC_SEL,
++		[MESON_CLK_HDMI_TX_SEL] = CLKID_HDMI_TX_SEL,
++		[MESON_CLK_CTS_ENCI] = CLKID_CTS_ENCI,
++		[MESON_CLK_CTS_ENCP] = CLKID_CTS_ENCP,
++		[MESON_CLK_CTS_VDAC] = CLKID_CTS_VDAC,
++		[MESON_CLK_HDMI_TX] = CLKID_HDMI_TX,
++		[MESON_CLK_HDMI_PLL_DCO] = CLKID_HDMI_PLL_DCO,
++		[MESON_CLK_HDMI_PLL_OD] = CLKID_HDMI_PLL_OD,
++		[MESON_CLK_HDMI_PLL_OD2] = CLKID_HDMI_PLL_OD2,
++		[MESON_CLK_HDMI_PLL] = CLKID_HDMI_PLL,
++		[MESON_CLK_VID_PLL] = CLKID_VID_PLL,
++		[MESON_CLK_VID_PLL_SEL] = CLKID_VID_PLL_SEL,
++		[MESON_CLK_VID_PLL_DIV] = CLKID_VID_PLL_DIV,
++	},
++};
+diff --git a/drivers/gpu/drm/meson/meson_drm_gx.c b/drivers/gpu/drm/meson/meson_drm_gx.c
+new file mode 100644
+index 000000000000..8248e01518c6
+--- /dev/null
++++ b/drivers/gpu/drm/meson/meson_drm_gx.c
+@@ -0,0 +1,34 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
 +
- #define FREQ_1000_1001(_freq)	DIV_ROUND_CLOSEST_ULL((_freq) * 1000ULL, 1001ULL)
++#include <dt-bindings/clock/gxbb-clkc.h>
++#include "meson_drv.h"
++
++const struct meson_drm_clk_ids gx_hdmi_clk_ids = {
++	.ids = {
++		[MESON_CLK_VCLK_SEL] = CLKID_VCLK_SEL,
++		[MESON_CLK_VCLK_DIV] = CLKID_VCLK_DIV,
++		[MESON_CLK_VCLK_DIV1] = CLKID_VCLK_DIV1,
++		[MESON_CLK_VCLK_DIV2] = CLKID_VCLK_DIV2,
++		[MESON_CLK_VCLK_DIV4] = CLKID_VCLK_DIV4,
++		[MESON_CLK_VCLK_DIV6] = CLKID_VCLK_DIV6,
++		[MESON_CLK_VCLK_DIV12] = CLKID_VCLK_DIV12,
++		[MESON_CLK_VCLK2_SEL] = CLKID_VCLK2_SEL,
++		[MESON_CLK_VCLK2_DIV] = CLKID_VCLK2_DIV,
++		[MESON_CLK_VCLK2_DIV1] = CLKID_VCLK2_DIV1,
++		[MESON_CLK_CTS_ENCI_SEL] = CLKID_CTS_ENCI_SEL,
++		[MESON_CLK_CTS_ENCP_SEL] = CLKID_CTS_ENCP_SEL,
++		[MESON_CLK_CTS_VDAC_SEL] = CLKID_CTS_VDAC_SEL,
++		[MESON_CLK_HDMI_TX_SEL] = CLKID_HDMI_TX_SEL,
++		[MESON_CLK_CTS_ENCI] = CLKID_CTS_ENCI,
++		[MESON_CLK_CTS_ENCP] = CLKID_CTS_ENCP,
++		[MESON_CLK_CTS_VDAC] = CLKID_CTS_VDAC,
++		[MESON_CLK_HDMI_TX] = CLKID_HDMI_TX,
++		[MESON_CLK_HDMI_PLL_DCO] = CLKID_HDMI_PLL_DCO,
++		[MESON_CLK_HDMI_PLL_OD] = CLKID_HDMI_PLL_OD,
++		[MESON_CLK_HDMI_PLL_OD2] = CLKID_HDMI_PLL_OD2,
++		[MESON_CLK_HDMI_PLL] = CLKID_HDMI_PLL,
++		[MESON_CLK_VID_PLL] = CLKID_VID_PLL,
++		[MESON_CLK_VID_PLL_SEL] = CLKID_VID_PLL_SEL,
++		[MESON_CLK_VID_PLL_DIV] = CLKID_VID_PLL_DIV,
++	},
++};
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index 909b6f18a1a8..5cdebde0f924 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -206,7 +206,54 @@ static const struct meson_drm_soc_attr meson_drm_soc_attrs[] = {
+ 	},
+ };
  
- #define MESON_CLK(priv, name)	((priv)->clks[MESON_CLK_##name].clk)
-@@ -139,6 +156,9 @@ static void meson_vid_pll_set(struct meson_drm *priv, unsigned int div)
+-static int meson_drm_get_clks(struct device *dev, struct meson_drm *priv)
++static void meson_clk_put(void *data)
++{
++	clk_put(data);
++}
++
++static struct clk *meson_drm_get_clk(struct device *dev, const char *clkc_compat,
++				     const unsigned int id)
++{
++	struct of_phandle_args args = { .args_count = 1, .args[0] = id };
++	struct clk *clk;
++	int ret;
++
++	args.np = of_find_compatible_node(NULL, NULL, clkc_compat);
++	if (!args.np)
++		return ERR_PTR(-ENODEV);
++
++	clk = of_clk_get_from_provider(&args);
++	of_node_put(args.np);
++	if (IS_ERR(clk))
++		return clk;
++
++	ret = devm_add_action_or_reset(dev, meson_clk_put, clk);
++	if (ret)
++		return ERR_PTR(ret);
++
++	return clk;
++}
++
++static int meson_drm_get_provider_clks(struct device *dev,
++					    const char *clkc_compat,
++					    const struct meson_drm_clk_ids *clk_ids,
++					    struct meson_drm *priv)
++{
++	int i;
++
++	for (i = 0; i < MESON_CLK_COUNT; i++) {
++		priv->clks[i].clk = meson_drm_get_clk(dev, clkc_compat,
++						  clk_ids->ids[i]);
++		if (IS_ERR(priv->clks[i].clk))
++			return PTR_ERR(priv->clks[i].clk);
++	}
++
++	return 0;
++}
++
++static int meson_drm_get_clks(struct device *dev,
++			      const struct meson_drm_match_data *match,
++			      struct meson_drm *priv)
+ {
+ 	int i;
+ 
+@@ -216,7 +263,10 @@ static int meson_drm_get_clks(struct device *dev, struct meson_drm *priv)
+ 	if (of_property_present(dev->of_node, "clock-names"))
+ 		return devm_clk_bulk_get(dev, MESON_CLK_COUNT, priv->clks);
+ 
+-	return 0;
++	/* DT legacy (downstream, U-Boot) */
++	dev_warn_once(dev, "no clocks in DT, using legacy clkc provider lookup\n");
++	return meson_drm_get_provider_clks(dev, match->clkc_compat,
++					   match->clk_ids, priv);
+ }
+ 
+ static int meson_drv_bind_master(struct device *dev, bool has_components)
+@@ -282,7 +332,7 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ 		goto free_drm;
  	}
  
- 	parent = clk_get_rate(MESON_CLK(priv, HDMI_PLL));
-+	dev_warn(priv->dev, "clk_hdmi_pll rate: %lu\n", parent);
-+	dev_warn(priv->dev, "mult: %d, divider: %d, final div: %llu\n", mult, divider,
-+		 DIV_ROUND_CLOSEST_ULL((u64)parent * mult, divider));
- 	ret = clk_set_parent(MESON_CLK(priv, VID_PLL_SEL),
- 			     MESON_CLK(priv, VID_PLL_DIV));
+-	ret = meson_drm_get_clks(dev, priv);
++	ret = meson_drm_get_clks(dev, match, priv);
  	if (ret)
-@@ -149,6 +169,40 @@ static void meson_vid_pll_set(struct meson_drm *priv, unsigned int div)
- 		dev_err(priv->dev, "Set rate vid_pll_div error: %d\n", ret);
- }
+ 		goto free_drm;
  
-+static void dump_viid(struct meson_drm *priv, const char *tag)
-+{
-+	unsigned int v0, v1, v2;
+@@ -568,20 +618,28 @@ static void meson_drv_remove(struct platform_device *pdev)
+ 
+ static struct meson_drm_match_data meson_drm_gxbb_data = {
+ 	.compat = VPU_COMPATIBLE_GXBB,
++	.clk_ids = &gx_hdmi_clk_ids,
++	.clkc_compat = "amlogic,gxbb-clkc",
+ };
+ 
+ static struct meson_drm_match_data meson_drm_gxl_data = {
+ 	.compat = VPU_COMPATIBLE_GXL,
++	.clk_ids = &gx_hdmi_clk_ids,
++	.clkc_compat = "amlogic,gxl-clkc",
+ };
+ 
+ static struct meson_drm_match_data meson_drm_gxm_data = {
+ 	.compat = VPU_COMPATIBLE_GXM,
+ 	.afbcd_ops = &meson_afbcd_gxm_ops,
++	.clk_ids = &gx_hdmi_clk_ids,
++	.clkc_compat = "amlogic,gxl-clkc",
+ };
+ 
+ static struct meson_drm_match_data meson_drm_g12a_data = {
+ 	.compat = VPU_COMPATIBLE_G12A,
+ 	.afbcd_ops = &meson_afbcd_g12a_ops,
++	.clk_ids = &g12a_hdmi_clk_ids,
++	.clkc_compat = "amlogic,g12a-clkc",
+ };
+ 
+ static const struct of_device_id dt_match[] = {
+diff --git a/drivers/gpu/drm/meson/meson_drv.h b/drivers/gpu/drm/meson/meson_drv.h
+index 5ca4d3562db4..eb48b12d8394 100644
+--- a/drivers/gpu/drm/meson/meson_drv.h
++++ b/drivers/gpu/drm/meson/meson_drv.h
+@@ -61,9 +61,15 @@ enum meson_drm_clk {
+ 	MESON_CLK_COUNT,
+ };
+ 
++struct meson_drm_clk_ids {
++	unsigned int ids[MESON_CLK_COUNT];
++};
 +
-+	regmap_read(priv->hhi, HHI_VIID_CLK_CNTL, &v0);
-+	regmap_read(priv->hhi, HHI_VIID_CLK_DIV, &v1);
-+	regmap_read(priv->hhi, HHI_VID_PLL_CLK_DIV, &v2);
-+	dev_warn(priv->dev,
-+		 "%s VIID_CNTL=%08x VIID_DIV=%08x VID_PLL_DIV=%08x\n",
-+		 tag, v0, v1, v2);
-+}
+ struct meson_drm_match_data {
+ 	enum vpu_compatible compat;
+ 	struct meson_afbcd_ops *afbcd_ops;
++	const char *clkc_compat;
++	const struct meson_drm_clk_ids *clk_ids;
+ };
+ 
+ struct meson_drm_soc_limits {
+@@ -208,6 +214,9 @@ struct meson_drm {
+ 	struct clk_bulk_data clks[MESON_CLK_COUNT];
+ };
+ 
++extern const struct meson_drm_clk_ids gx_hdmi_clk_ids;
++extern const struct meson_drm_clk_ids g12a_hdmi_clk_ids;
 +
-+static void dump_pll(struct meson_drm *priv, const char *tag)
-+{
-+	unsigned int v[10];
-+
-+	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL, &v[0]);
-+	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL2, &v[1]);
-+	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL3, &v[2]);
-+	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL4, &v[3]);
-+	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL5, &v[4]);
-+	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL6, &v[5]);
-+	regmap_read(priv->hhi, HHI_VID_PLL_CLK_DIV, &v[6]);
-+	regmap_read(priv->hhi, HHI_VID_CLK_DIV, &v[7]);
-+	regmap_read(priv->hhi, HHI_VID_CLK_CNTL, &v[8]);
-+	regmap_read(priv->hhi, HHI_HDMI_CLK_CNTL, &v[9]);
-+	dev_warn(priv->dev,
-+		 "%s CNTL=%08x CNTL2=%08x CNTL3=%08x CNTL4=%08x CNTL5=%08x CNTL6=%08X\n",
-+		 tag, v[0], v[1], v[2], v[3], v[4], v[5]);
-+	dev_warn(priv->dev,
-+		 "%s VID_PLL_DIV=%08x VID_DIV=%08x VID_CNTL=%08x HDMI_CNTL=%08x\n",
-+		 tag, v[6], v[7], v[8], v[9]);
-+}
-+
- /*
-  * Setup VCLK2 for 27MHz, and enable clocks for ENCI and VDAC
-  *
-@@ -158,6 +212,9 @@ static void meson_venci_cvbs_clock_config(struct meson_drm *priv)
+ static inline int meson_vpu_is_compatible(struct meson_drm *priv,
+ 					  enum vpu_compatible family)
  {
- 	unsigned long long rate;
- 
-+	dump_viid(priv, "before");
-+	dump_pll(priv, "before");
-+
- 	/* Setup PLL to output 1.485GHz */
- 	clk_set_rate(MESON_CLK(priv, HDMI_PLL_DCO), 2970000000);
- 
-@@ -190,6 +247,8 @@ static void meson_venci_cvbs_clock_config(struct meson_drm *priv)
- 	clk_prepare_enable(MESON_CLK(priv, CTS_ENCI));
- 	/* enable vdac_clk */
- 	clk_prepare_enable(MESON_CLK(priv, CTS_VDAC));
-+	dump_viid(priv, "after");
-+	dump_pll(priv, "after");
- }
- 
- enum {
-@@ -555,6 +614,8 @@ static void meson_vclk_set(struct meson_drm *priv,
- 	unsigned long long rate;
- 	int ret;
- 
-+	dump_pll(priv, "before");
-+
- 	/* Set HDMI PLL rate */
- 	if (!od1 && !od2 && !od3) {
- 		pll_params.freq = pll_base_freq;
-@@ -611,6 +672,7 @@ static void meson_vclk_set(struct meson_drm *priv,
- 
- 	/* Enable ENCI/ENCP clock gate */
- 	clk_prepare_enable(cts_enc);
-+	dump_pll(priv, "after");
- }
- 
- void meson_vclk_setup(struct meson_drm *priv, unsigned int target,
 
 -- 
 2.56.1
