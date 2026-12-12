@@ -2,67 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DF8606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 14:48:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E749606A6A0
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 14:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3FUdTE+U;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAHfBYxL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OQaH51Kb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZ3Twclo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=; b=3FUdTE+UOyi7Nu+NmQH+pyXCnS
-	55Ms4Kf2rRCc5QqBXXXoul3uuuvV9lcSWlA7zt2hUZZAC86MUVqmJ8QBwCRyVESYP4TGpDM515b2P
-	4grAWfzGgWXf6v4rmKlK1oOjWZgmauNw5OBXuONM2aFFZL3T5fyznUsoePwEvB6WCrafStikvOwWK
-	rCeIWhEiAmPBv46bJ44OJkZFDh1tvlZePcOLVDEsP22fnIjPJgm3GWucPvmbFStSV8SlVyXvvCrjw
-	syTA0r03aSsIIBLipaIGEoOXmPIPvU7aywp305/ctgI1r5wq5Iu+Q+wSJ6xSMN08gw7Teidqqs66k
-	AVllNpww==;
+	bh=HtGezZacsqpY3t2bzAkus/n1GdmVf5iSTBXKPIQPg/4=; b=OQaH51KbrXRHbaj34qhHCV65aH
+	kn4IpGYRsCEJtzam29/F0gaihsu1P50ZgA2UxnCCZtxIN8a7bX/rxQGlfoIHlMOS7qO3EaWGi3pPx
+	ar1NiGqkhm+XjS0Ht1zFRVVr2vgGGoXVO3UZH7ee6wSmgqbnP2KGP5SCq08ZOdf8OohaZVhkoJEa3
+	no7lFqbAMDUNY+9HyX4sk2yntLRD35KqUb9FScDYqyyha1y1X6i/SwuKL1pquPn3H/2+0wMPrNlYH
+	j3lzLRM8knGPwdK6qvPnQHz7sHbsw3q+W36Tq8a7q68xq9kzRFdr8H7N846pLgbd06eYF2QB1EbwX
+	K7GDycyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcOOO-00000003CBP-2KYQ;
-	Sat, 12 Dec 2026 14:48:08 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcOY6-00000003D5N-1cMY;
+	Sat, 12 Dec 2026 14:58:10 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcOON-00000003CBJ-47Gv
+	id 1xcOY5-00000003D50-0NBs
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 14:48:08 +0000
+	Sat, 12 Dec 2026 14:58:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6AAD0401B5;
-	Sat, 12 Dec 2026 14:48:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE1161F00936;
-	Sat, 12 Dec 2026 14:48:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E78C860A86;
+	Sat, 12 Dec 2026 14:58:07 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797087487;
+	b=3LxBj4j9ygDITRRx8JYFsySiRikYbfJK2f0lTIWEJlBIjSF44R8hN/pPvJKm4DnRs7jH
+	 Mk0EEXGxd4o1Ovof/Ged6Cm06f02ttNrzx/ITmoSafpS+zZdzpyO73L752yqvj7Rn4i8e
+	 OM2DIb7OshkK8uR2/zHPWc8EZRIwSWSFUbeovvw5HqR8HPXNGp3jFSSAYOzVIOIkdefcX
+	 1P82IvwwwHXaqCVXnZiBRY9TnpwAjI/9rj+1w3o2bW/5rYNTwGGN7jNT4xcSJp7Xv2t/4
+	 2bnPuC/NBnjbc5IOo3ASR3TEIHIYXzTPsrIO4m3VoZaMAOusVtLMKSWS3k+5Sx6ScKQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797087487;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HtGezZacsqpY3t2bzAkus/n1GdmVf5iSTBXKPIQPg/4=;
+	b=OxvcA1rDb6Hc9dafeZE3Oqy3sOlGmMES5yFk9lSrslbblcKtAzfK5iiYnjbFVqROsGLR
+	 WG1yBpvR0jy5tlj2zoiUUhr3UWSs5BBuc0BMEdS+n8HOSCMNJ8n7P1ASQiMFEp5VHY1ZZ
+	 vAMlKos246uok0I5pxz319NtopOKWxdpCOm8Oh4UV7J+ZX4K0qoO6gw/z2DDF4sTcgoi8
+	 FiLgUROX9A75VQus1OIa+NkRQfFT0KpeX9g4iwkXPVr9srJ1E+NkVCyc7GghmfRJfk4DA
+	 bE9hvRj1+MSiTzUEXn9CcRmF2KrWFOZ63EfHrXeUevivwnVwB7UuxN3Np4+FvW3lLkg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EABB21F01562;
+	Sat, 12 Dec 2026 14:58:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086887;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TAHfBYxL7izlA+Od/iA82uLin/J4J4xP3dkN48nmXke7b1QVj2RLoLo6CyskDqOhF
-	 ViUtLDweNyLsN6kebmrXTOsA0GVZNKb0TG2dtnKbzInYpN8pcX34V9PtTnuzscIw2H
-	 GNFj5Tgo5cr2TkfjnwbUBAOybS5oRdUXDSNIyHC8TO6r2QRz36SUP7EvyxC2UHFCoV
-	 83jmNynqmYqWk0Fpyj8v8PMQ5f5bPgCwRxrWltaS6rALapV6CCNTzUi8d8FhAItaLf
-	 eK7yjMe1Y1HQ/rr7MGnK0y13j/+7l52EThDb0wSBI856ZhUVASVtj6KI5F2/Vh+dZf
-	 WEp3HyQ0ducDw==
-From: netdev-bot+sinfo@kernel.org
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vladimir Zapolskiy <vz@mleia.com>,
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH net] lpc_eth: initialize NAPI before requesting the IRQ
-Date: Sat, 12 Dec 2026 14:48:06 +0000
-Message-ID: <179708688623.3307.16798889952425145601@kernel.org>
-In-Reply-To: <20261212144537.3792475-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212144537.3792475-1-yuanfuxie@stu.pku.edu.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1797087487;
+	bh=HtGezZacsqpY3t2bzAkus/n1GdmVf5iSTBXKPIQPg/4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MZ3Twcloly1eKIA63FE6o9CVEunxfOYg5UvoxAolWjCBKIaFl2VW5yLv06V9jU0OY
+	 Qk4Ro5W1L6QfN9agy6RnoWuxf7wIRvPwbNQxhpb/9rEWklIIjkyqI5v6NuMDNBB6gQ
+	 NgQ7dM+disG3rnnBIpftLw5edst1bHS94766rotKDn1v5NmqZDGNHWG1UO5wCR0z9y
+	 +cAcWXhTbe3TvhmFW/+SrBO8dLVnxuH5Sdq3uWk+/SWFEz2PjPDFY66vKmBHt/8GxS
+	 5NJVHnUQf+OZ6EhsXfBuNjB6a6k3w3telirEU1L7WAfgeCVYf0f9+qLcgXJgIIaerB
+	 gYVOx0EWw8xoQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4BCB552F33;
+	Sat, 12 Dec 2026 14:58:06 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH net-next v15 0/3] Add Cortina Systems CS7542 network engine
+ support
+Date: Sat, 12 Dec 2026 17:58:04 +0300
+Message-Id: <20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33S227cIBAG4FdZ+bquGGA4rKqq71H1gsOQddX1J
+ saxEkX77sVOoiIb9ZLTx8D8b12maaDcnU9v3UTLkIfbWAaAX05duLjxgfohlomOM64AuOi97EP
+ WKHlP84WmkeYebQCMPmjS1JWDjxOl4WVTf3brhpFe5u7X+0p+9r8pzKv5sXeip+dy8fxxwLtMf
+ bhdr8N8PhmOijkdCGPUwjEwqDyUQiQZSNEoQ9onlCt1pZzdVvD59G2rlzPzWWx+zeE29ovuWW+
+ lD8KjUVaZHw9XN/z5Wu77vlV4GfJ8m163D1lgK+h/T1+geCl6JBN4RFZ5G7fwmsAmwQsRGTkRF
+ HmhcU+ImlBNQhSidACj0JzAxz0ha0I3CVkIcjKaEBUlODwE/xGcQZPAQrDAtE02GA9+T6ia4E1
+ CFcKZAJYhJWfTntA10e6I3v7COpWS9sGqPWFqQjYJUwjpFcdANpHhe8LWRLupthAm+aRJCJDu0
+ FRgtdHuKrA1Gdo4G6Qt4bAHBGqk3VdYExocJUPRSevEAeE1YtvImlFhSsa5lRwYHJAqpGW9jaw
+ pZRx9SlYh6CMia6SdMVhzyi1yYURJqmQ1cr/f/wKqou1P0gQAAA==
+X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797087484; l=3857;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=cbeSgimzlEbhJhNU4MEnvqsCOC7oXHhkRcwIA5nzBLM=;
+ b=mi9NU4sBqBa3N2rrXruF+4iJ8p4d9HqW7wilqXWpf+JhDhDv35BU1560hRI2B/x+iyslmlj69
+ Borjd+YWvn2A/xnYYLWR1ONuTuA6kc+8tQJKaNh0j8bs9SsNVXm9/SE
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,30 +122,89 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+This series adds the three-GMAC network engine used by Cortina CS7542.
+It depends on the reset IDs and provider in CS7542 global-controls v7.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+I tested the RX changes on Almond+ with three RAM boots. Each run
+completed 128 TCP connections via LAN1 with verified replies. Neither
+the CPU port nor LAN1 recorded RX errors, drops or FIFO errors. This
+was a functional test on one port. I did not measure throughput or
+contention between ports.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Changes in v15:
+- Use one lock per RX pool to claim buffers and hand them back to
+  the queue manager. Keep a shared lock for the FIFO and refill lists.
+- Defer RX tail and ownership retries with a per-port timer. Preserve
+  the settling time for DMA and report the actual NAPI work done.
+- Add MODULE_AUTHOR() and keep review links in the cover letter.
+- Review: https://lore.kernel.org/netdev/sashiko-outbox-265579@kernel.org/
+- Link to v14: https://patch.msgid.link/20261211-b4-cs7542-ethernet-v14-0-2952383cd640@gmail.com
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Changes in v14:
+- Drop the RESET_CONTROLLER Kconfig dependency following Philipp
+  Zabel's review. Probe continues to require the seven exclusive reset
+  controls. The ARM module also builds with reset support disabled.
+- Follow DT property order in the binding and example, and separate
+  the fixed-link node from the preceding property.
+- Expedite an already pending RX refill when the batch budget is
+  exhausted. Keep the existing retry when the hardware FIFO is full.
+- Preserve the DDR tail settle delay and limit it to once per NAPI
+  poll. Repoll before waiting on a second tail.
+- Link to v13: https://patch.msgid.link/20261210-b4-cs7542-ethernet-v13-0-025bff965171@gmail.com
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Changes in v13:
+- Refer to global-controls v7 in the binding and describe hardware.
+- Gate the driver on CS7542 or COMPILE_TEST.
+- Verify RX buffer ownership before claiming an RX descriptor and
+  require rebinding if ownership cannot be established.
+- Let phylink handle carrier and fixed-link GPIO. Apply RX-only PAUSE
+  to full-duplex asymmetric fixed links in the MAC.
+- Preserve the unused QM MTU field and document the XRAM and VOQ setup.
+- Recheck the XRAM tail before completing NAPI, batch QM FIFO refills
+  and keep RX interrupt coalescing disabled.
+
+Series dependencies: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
+Review: https://lore.kernel.org/netdev/c6ff9d655a384d2d8d0a1932fbf45306656f4f8f.camel@pengutronix.de/
+
+---
+Fil Dunsky (3):
+      dt-bindings: net: Add Cortina CS7542 network engine
+      net: cortina: Add CS7542 CPU network datapath
+      MAINTAINERS: Add CS7542 network engine support
+
+ .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
+ MAINTAINERS                                        |    7 +
+ drivers/net/ethernet/cortina/Kconfig               |   14 +
+ drivers/net/ethernet/cortina/Makefile              |    3 +
+ drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
+ drivers/net/ethernet/cortina/cs752x_ne.c           | 2119 ++++++++++++++++++++
+ drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
+ drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  690 +++++++
+ 8 files changed, 3483 insertions(+)
+---
+base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
+change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+prerequisite-message-id: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
+prerequisite-patch-id: 3a72bfb97a8b8d54a532e67116fac24ef8e4cddf
+prerequisite-patch-id: ba09f70c0f7c0acf2fe012c5ef8e06a05710657a
+prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
+prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
+prerequisite-patch-id: dc663ae1878ed0321a83eb8062ecf4fc379f122b
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
+
 
