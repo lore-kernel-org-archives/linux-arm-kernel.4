@@ -2,50 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8A1606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0BC606A31A
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 11:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cmb15QoU;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=ReCag7Mu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bj1KazES;
+	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=EOtqXnHr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZDrkgyRB6cNWSD6mbxHF13FWRsKUXIz3i70IpexXNjk=; b=Cmb15QoUTO9mJa
-	oWMjmpmaABM8EPn1X6B2gjxFGy61jvcaeUhlilsgz03CTb0kvsIA2zueI8M2/G+nHBv43p7iVCIGx
-	RllWpjkbT8/G2A6/mxCpapdr7uzJ/rYhMoTKflkA61GoMlf6cR73s7gsoVWi8LvSiCnKdq7CeUXWV
-	UOsWQ5QnFM1IKz8j5m+S9slIZP/OOzJDPGkNuiBuTHgAi0jxIfvBxl5KI9fLeN8uZljM5pdhdOcCa
-	SFIuDgB9WKhiL/dvjIX81YDAEt2JFBynDrwmkH12uyf1moKmlw7Pv+q9B4sk8MLhDYtX08JCTp85z
-	CC+/4ZRLdivpz9gg+d2g==;
+	List-Owner; bh=UNkIevRhhD6Hwr494rbb08o7ZpuR6uUVgw89PFCv8Qo=; b=bj1KazESdfRvam
+	JKYurCLwDg/tQYey1L+2xHBruGBhFPQiKmcKfoRl+r/vPld/tjv3mcn7oKRfx2fQa9qMSxExCQ4UV
+	JwkErBRFCVYrWGyGWOiRYM2dKoobEePCcDk+Ai8sOg+Vn+eWJUWmpWuSVtykNcrfZaXmD12sPatSH
+	LdO4+Ad6UIb2ZmaDAoEvRjKOPqz0lmgM7WHn/dXvid62yNyl4Z17RTdJtbh0fvZpBLIBqGJ7hYNOD
+	4+4+yUAdaC6wEB9dnnm0rOvmmBgAqqafcDPWnQtIj4uRDcajflwsZbDwEUkBRpSAFYn39rFCN7jlO
+	h9bVnMOSWA0/kkcyHVwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKq7-00000002ud6-2P8b;
-	Sat, 12 Dec 2026 11:00:31 +0000
+	id 1xcKq8-00000002ueH-1QfN;
+	Sat, 12 Dec 2026 11:00:32 +0000
 Received: from mr-2006g-snip6-11.eps.apple.com ([2a01:b747:3000:204::47] helo=outbound.mr.icloud.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKpt-00000002uZ9-2ltR
+	id 1xcKpy-00000002uaH-0BsY
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 11:00:22 +0000
+	Sat, 12 Dec 2026 11:00:24 +0000
 Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPS id 3CE0618002A9;
-	Sat, 12 Dec 2026 11:00:12 +0000 (UTC)
-X-ICL-RepId: 01a269e9-1345-7358-a5ad-4bf0b6313583
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org; s=sig1; t=1797073212; x=1828609212; bh=ZDrkgyRB6cNWSD6mbxHF13FWRsKUXIz3i70IpexXNjk=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=ReCag7MudHimC20fqbG834l2nKrSQ3fGVE2y3nP7LAZufVuYMFJBQSfpRTs2FSclm6B2LhzN8bW+vPnVVikX8cUtPiv1FsYjLUZa2ZmdoeEaABEbpWz0OK5nMfaPu6nHIZ7G9Df1Q/SoW9gvb28ARey0nPurT/SzHPemkf+/7MoHa0SBuZorRNBBL0BAuThvrCpBv2J57tZdT7rdetZx/dTjPyEgeA0HcCAm4sbNT9ndbUBdJsYIutWpHsIMoDoz+Z4SaWZ6KXQiqcyExdYJSOm8vfzHMi1HTB8HJqhf53oCgS31uqZRVEQpf4Zls0BRQrcEpyFZy3oWYvGsoWuTdQ==
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPS id 63C0E18001C5;
+	Sat, 12 Dec 2026 11:00:21 +0000 (UTC)
+X-ICL-RepId: 01a269e9-3709-7623-ae15-6a16c375a612
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org; s=sig1; t=1797073221; x=1828609221; bh=UNkIevRhhD6Hwr494rbb08o7ZpuR6uUVgw89PFCv8Qo=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=EOtqXnHr6aYf2CVTknU2IhqT5UVZujfy/1+WupqiJxoTUXqAz2LQhqgOe8OGtsocuPSIWp7MY7ewK5jquVlE+2gv9mGbsp2wQkZsS18t29m5VPpHEi7bbhAvzMjV8t7Tmp296Xf37g9M4BjjWp3iN2JiFebk7leShXU31uIpxxfdNvwwCIyzDXedaDcMElZStT1W6p2ENxOLLHmpQVrLhJDyz1CcIJvDqQ3mI5tSGso4XbGKfqX7aYdlgEJPaGRRvCkRT3xcvsW8OGSUgEGAtpyaSZ1eJkStK7UiiIf7PU9j/p+NYAU1SW/AXBkwcoTU6byYz/ASmKZ/wZS+2zP64w==
 mail-alias-created-date: 1786334582283
 Received: from [100.86.161.70] (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPSA id 14F6B18002AD;
-	Sat, 12 Dec 2026 11:00:09 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPSA id 42C551800296;
+	Sat, 12 Dec 2026 11:00:19 +0000 (UTC)
 From: Ryan Murray <ryan@aurorasilicon.org>
-Date: Sat, 12 Dec 2026 22:00:04 +1100
-Subject: [PATCH 1/9] arm64: dts: apple: Correct the T8140 and T8142
- watchdog interrupts
+Date: Sat, 12 Dec 2026 22:00:08 +1100
+Subject: [PATCH 5/9] arm64: dts: apple: t8142-j704: Correct the MacBook Pro
+ model year
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-1-54315d7a72ec@aurorasilicon.org>
+Message-Id: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-5-54315d7a72ec@aurorasilicon.org>
 References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org>
 In-Reply-To: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org>
 To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
@@ -56,40 +56,40 @@ Cc: Neal Gompa <neal@gompa.dev>, asahi@lists.linux.dev,
  linux-kernel@vger.kernel.org, dj@aurorasilicon.org, 
  Ryan Murray <ryan@aurorasilicon.org>
 X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfX6vspnMT4Fmlq
- p3H8rSWw3sVcERKehBoOU3oFvLZ4rmv7tFaGs1hEbaPR6RDFxpfq08kCe39e/fBOmbUeQhfkSG5
- jVap2ZQS/E86THzTssCES7bGExgCzqk=
-X-Authority-Info-Out: v=2.4 cv=KfRHIgYD c=1 sm=1 tr=0 ts=6b1d293c
+X-Authority-Info-Out: v=2.4 cv=PdBqFShd c=1 sm=1 tr=0 ts=6b1d2945
  cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
  a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Lz8lNifEoAKVmCoaIBl5:22 a=EPDU2cQNRbYHwGr9Fgaz:22
- a=CKCxWeCRAAAA:8 a=g8HwdHM67uc5fIx-2GAA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22 a=wr3UKCLlmGLio-K0T5Oz:22
+ a=t-IPkPogAAAA:8 a=CKCxWeCRAAAA:8 a=C8Jynfx9hQZPZPfUQtgA:9 a=QEXdDO2ut3YA:10
  a=98DSvwJP-PC3Li7B9DIO:22
-X-Proofpoint-GUID: -jKbe-K1CHaIJi10i6TfJkSypzGOXiQ1
-X-Proofpoint-ORIG-GUID: -jKbe-K1CHaIJi10i6TfJkSypzGOXiQ1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfX3JOlhBAOqM/t
- 2mpuyypTGb9S9mJZColWdKvvoZ+TeD7GX1YMXAbBg5cm4XhFUH/lSI6H1PgTlOjtZQTrslzSvy2
- lX3MNq5X9edwnPDuXIddSUw45TIQ2XROd/R1eZpF+O3ipaA/w1Qt9K+U7AvyQxCTIpe6iqL4TCc
- QLZLX9m5tF0pkmcD/EpOkLZlt8qCLJvssoH/DlovPTp3MdNcyfn19C2qm/VnHw8mmoZg8DnGC1j
- 9hMXBld3egPdIdO+hwxxxBCmiM6FbmrDF4DvJzaZ5h9dU7zvzk/fCiX4x/SZz2czvZhKA+QEy8k
- pNQHUvZ0/UL8T9BvsZkgAN7H9WTQ0JjHw7WJjDAFETcGLC3qaZvbueOGEIjAjw=
-X-JNJ: AAAAAAABLnXSEb3qWXTBmWOzsmj0dj4KJsGZYdyhCOzh+4zWPu0xPM1BbLNnsGM3v4nTT9
- iJ50GyQSuKypTaNUBhAGJdjH6IJUgyBjLgMr0vAOZIzbZoNo4lhKiTKTc+FOkp1Z9vcwfk
- 2naUUFroiBpqFel7v2Ur82eNZG0IQhU7T3TsCPEb6MT9HpTL2fH1WIvEkshww4jDjkrWWg
- WB7pgGoDK2xTaENWVMHP73vkvneM/MCBl8t6gz+UxQJCckNQFc+arvFPgX8eCNj54BAtSL
- enWLbMq3ZtnU3hAmtvKzRm0rAO6DFB1GyQL+Fos/RrA8OVqpij3qa56gApgGXjxn/86RrD
- j52iRZ4VNXhAWAgiAE0NmwnEIC/70j6dJ8eplzqKzPyruRUZQ2VYPx/6kDx4a55S+7tQCc
- wcW0055If2y1UAUW5ziEbvW2xRP+mMltOy80tbIbQVDXr7cbgvH2UrpdR4TksArq9ZHZkZ
- vHOPw1/C0vTqcaX9A+0bU8NVkjamCssPWv8Ufscfv7QKQfqY9s+HIWNCitqI2vgcM5OVLS
- u5H8G1HF+hEBtKY9z+/5ECfDSnaB6pT4dRDdHWmQDCiV7TcAuzLSIv10wUCATE8/Nw9vF2
- 8hS4XQdAZfmJNSIxzR+ej3sCkWGCZ729YaZHoP7n8jRZl4p5HoDoQCfqCiEmboQu9C9raJ
- k1mxBD+h/j+WXz8w8kCR6jMYImCYV99O9df13yQrnZJ6RMQi7IZNIy4HsGQddYHy6G8B2N
- 9Mu5DTozZPnwNMJ5Ib/9YwCoN1Bqv18P68cW6+71qV+NyVYvuQOLWDI3JhB83/55BkmsBA
- UkHjHaetUzaxNZunz913Fl4H1YZGH1o7t5F43Uh5HyyWLX6NioJzMsGMB62+n18jHC/r+C
- cHttotc9QY
+X-Proofpoint-GUID: v8Pu_te5ach7Rmy5lcpAAYvwGGXkf5EK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfX4iyXLGXFYpZC
+ L0iolXH+38eTKhN53p8WcOu6Jko3l/QwpZRdmXNziCoVERy4ZlNa0Kays2GYjoruc7wacX0uM/w
+ ywZOtANClBfQQKJ6vYGQnTcFns8dyuUz1cx/aLjT6wTVj6VL+KXAE5C0rLhedNrvPbF1z6VKWT6
+ C+VTIm6isQROivjyjzAIGaiSqRhagRuPK1BF8KUlHNoXcD28FVPN33UNecjSWZ/qqoMqXgJqnQv
+ xfHxNXCwmhuZCAKotH6Z0nNtWtKWLKn0P5wNX691j7OPGq8GMPy5w3iRQ/Lm3YuL6dJNbdEnFvG
+ IyENk2x+LRKqdKZ2g4OYBpvO1TfgkQYqwEXP07psUU3f6VL4Tjgx6ekw163ok4=
+X-Proofpoint-ORIG-GUID: v8Pu_te5ach7Rmy5lcpAAYvwGGXkf5EK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfX1EAH7PiwWkxi
+ q2oQoi1/7Rkkt3GkLdOMs+nEX8UZ8jN3tHfbvZ4iC+nnBqVmrpSC58mRmbDjoFmFHATH2PZ0BWp
+ shcyKWagc/YRmRF/GOy01dSU20w8tQM=
+X-JNJ: AAAAAAABZ2SwDCfKUx2/FZPbkZKKdZ66FAQPjltLsAvCOESI3p1QJ+RoueKi979XpTWZQb
+ WnJ9hs8z6dVDZzjRnrgkM1j20JNACrWffQ+heijBffs1LVVfHgBTfUH+tT2zA+MULJvphv
+ vF6CpxXJADkKeg8YnJEICBxeJ+EuTUb38bpxS2LVTPjOTHFIbEqXCWuusLgHeGCIcj4Uzu
+ iS7hS2MGNJoAuZBLQuLD78tNK5npTAlvb+/vwuZd8GxJvXD7svv8Dk30Ly1wTehMUFtMef
+ MKLug2rjnbDTAyrOwK8JGQ7SFhspcyCr5SB55oYhDXkNakrrKPpT+NBWp1NCmcXLK08K4D
+ 1Bi9YZaNtO2fhFtFSMRMF1V8N6E6lGbh70IhDqw8wf7yUJb3utpeZRukOO4TFllTbdhJm5
+ oPW5OO1wJj/JUoRIjCJglGyTmIrzqlsw9A5s+JWdDnWlnS4OwaL6wM3lRK8twFQbowRG8G
+ NexuV3bjhbQJJlEqr4CGkDKLHdqTS6ueZ2oemo4hkM2py2vzHa+fRP8idjYEaxU1wp5DYf
+ tN7VdDkCQibIWNrukG2aA4ZBDMx7MpNIVKVKD4G9n/+nnd7YIrnwwod9nXzAMN55v/wlQ9
+ vHKy5fLNGKXCJXCIuxE+4wEhTHgiISoCbkxyEDJtqICpJ9TDIiyYfPk3EPO1jfnKh7J7v/
+ flZLX94mzaSOonDNa3nyrKDraQjciGfx+pB8QssapJZirJdTwAYTB0lFXn9grpD9bhoBiS
+ P8EJy/Bjr3dKbqhBFsg+3FvQ726JAiHQsU3dKgKjQu2a1KXIXcmKJLTsaZhPbdjEM05ISS
+ cGkuyZ0C7vq6pZQ5jhFAhRoK6LLp1y0CSdM38e4haZLR4q4p/uZtHpZGdO4XDn0vTGV3ek
+ PQu1rOtSGTpLV8
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_030017_755182_03246DD7 
-X-CRM114-Status: GOOD (  10.04  )
+X-CRM114-CacheID: sfid-20261212_030022_152312_7B244CEB 
+X-CRM114-Status: GOOD (  11.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,46 +109,52 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Apple device trees for J700 and the M5 laptops route the watchdog
-to AIC interrupt 481 and 361 respectively. Both SoCs currently list
-interrupt 507. Use the interrupt reported by each watchdog node.
+Apple introduced the 14-inch MacBook Pro with the base M5 in 2025.
+Use the year from the apple,j704 entry in the compatible list in
+arm/apple.yaml. The introductory model list still says 2026.
+Omit the year from the header shared with the 2026 MacBook Air models.
 
-The watchdog driver does not currently request this interrupt.
-
-Fixes: ccf16d328c35 ("arm64: dts: apple: Add minimal MacBook Neo device tree")
+Link: https://support.apple.com/en-us/108052
 Fixes: e0856d119ac3 ("arm64: dts: apple: Add minimal t8142 (M5) device trees")
 Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
 ---
- arch/arm64/boot/dts/apple/t8140.dtsi | 2 +-
- arch/arm64/boot/dts/apple/t8142.dtsi | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ arch/arm64/boot/dts/apple/t8142-j704.dts  | 4 ++--
+ arch/arm64/boot/dts/apple/t8142-jxxx.dtsi | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/apple/t8140.dtsi b/arch/arm64/boot/dts/apple/t8140.dtsi
-index 676f6a19f..8d79c9f8a 100644
---- a/arch/arm64/boot/dts/apple/t8140.dtsi
-+++ b/arch/arm64/boot/dts/apple/t8140.dtsi
-@@ -206,7 +206,7 @@ wdt: watchdog@3082b0000 {
- 			reg = <0x3 0x082b0000 0x0 0x4000>;
- 			clocks = <&clkref>;
- 			interrupt-parent = <&aic>;
--			interrupts = <AIC_IRQ 507 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupts = <AIC_IRQ 481 IRQ_TYPE_LEVEL_HIGH>;
- 		};
+diff --git a/arch/arm64/boot/dts/apple/t8142-j704.dts b/arch/arm64/boot/dts/apple/t8142-j704.dts
+index ef8cc463f..08b86403a 100644
+--- a/arch/arm64/boot/dts/apple/t8142-j704.dts
++++ b/arch/arm64/boot/dts/apple/t8142-j704.dts
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0+ OR MIT
+ /*
+- * Apple MacBook Pro (14-inch, M5, 2026)
++ * Apple MacBook Pro (14-inch, M5, 2025)
+  *
+  * target-type: J704
+  *
+@@ -14,7 +14,7 @@
+ #include <dt-bindings/leds/common.h>
  
- 		pinctrl_smc: pinctrl@30c820000 {
-diff --git a/arch/arm64/boot/dts/apple/t8142.dtsi b/arch/arm64/boot/dts/apple/t8142.dtsi
-index 3befa95fb..a8003d144 100644
---- a/arch/arm64/boot/dts/apple/t8142.dtsi
-+++ b/arch/arm64/boot/dts/apple/t8142.dtsi
-@@ -285,7 +285,7 @@ wdt: watchdog@3882b0000 {
- 			reg = <0x3 0x882b0000 0x0 0x4000>;
- 			clocks = <&clkref>;
- 			interrupt-parent = <&aic>;
--			interrupts = <AIC_IRQ 507 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupts = <AIC_IRQ 361 IRQ_TYPE_LEVEL_HIGH>;
- 		};
+ / {
+-	model = "Apple MacBook Pro (14-inch, M5, 2026)";
++	model = "Apple MacBook Pro (14-inch, M5, 2025)";
+ 	compatible = "apple,j704", "apple,t8142", "apple,arm-platform";
  
- 		pinctrl_smc: pinctrl@38c820000 {
+ 	led-controller {
+diff --git a/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi b/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
+index 3fa15aca4..a5a01ec23 100644
+--- a/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
++++ b/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0+ OR MIT
+ /*
+- * Apple M5 MacBook Air/Pro (M5, 2026)
++ * Apple M5 MacBook Air and MacBook Pro
+  *
+  * This file contains parts common to all Apple M5 devices using the t8142.
+  *
 
 -- 
 2.56.1
