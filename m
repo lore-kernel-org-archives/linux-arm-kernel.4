@@ -2,107 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E661606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:29:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A50606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 19:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sb95r8vN;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H1jiUEoH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KB5ex6W+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RloZYlYw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=86ghlAI2Njku5x+I3ts1bxBjIPhI2QX0OatF/QWgK3c=; b=sb95r8vNdOnJAI
-	TExc1uRvM1H/+S0HVQmBNQySxpgCRHSwwjc866kT3QTNnKKSrfcttl6dcEy3iDTC+cSjYckm4xfhg
-	h+haJ9iZhOd9StmootJCS+t0ISuk7aXUiN/tGApIH4nGXWHuH64q5YriNkmclssPzEiCt9g/raS6h
-	px4BmEKZ1/dv4IqXtcuE/VhG6+1vp7MujAxmvBuW4vR7QYnKSmau/aCYr/faBGRNTrG6A9Zc+WhxH
-	sgXX27fuFBdbzMfDGXycNolCAcN0nlUXNARIemLNG/qJh4J4m3WPbqM1qOhIz1cZcuybPn2ZycVor
-	F9GhDIrZij3dgAFwovCg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=; b=KB5ex6W++CjzvWPthnuGqAOgs7
+	qsA7kQWrXreJruueYNhIRuzNYsFIf5Yoqvs2s4h5siKiizlrPRw2V33tXsClX4V0o7a3Kc2I1qOxv
+	c2MOx4tCHg9qD3YXYP6e5W6zw52ITSBQSUQNBQC52k8oJbayXFadChugm8IDT9WdfFZcp7Qud/QNm
+	NPK3ltcPMv1v4KX6zLLWmGZsdscIMzNAx/GGxpkaJYGGPIwtVmqAIoyevdJfrdO7326HU1hlbqmS1
+	xyo1lXPK94R96tcosXyldRVAgMXpCYX6tM1+6xZ/D0yTt5WeICDkFGWf2j/Lz0eo3yKBXvf5ZFwoY
+	ikiPExAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRqj-00000003STf-46Kf;
-	Sat, 12 Dec 2026 18:29:38 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xcSP3-00000003Uct-262a;
+	Sat, 12 Dec 2026 19:05:05 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRqg-00000003SPR-054d;
-	Sat, 12 Dec 2026 18:29:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797100171;
-	bh=cJnufQKXDO53EQT9kaGTlAiDVw23LOqT18aS2nUW0rk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=H1jiUEoHfLdVYSmKumtWSL1l+501EpPmYR+vKprwruTd2Tro3pFjddw79dpcmlrxw
-	 2I2v0Pdto9oO4czTJeO3I8SY4lC04QTIl0sxQyVWTzOykL0sKpa04jobOghDi4LgDg
-	 QTDb1WTOspNN9IrrdUOj4FDvqSzzbpDV5tXcyLAM2bGPq0kFoFV1mUxfQmJde3HRnM
-	 LFd2g6SZcc5fgIUcxZCi9t3SBmnPN/gIdL1iAvZnic6WC6IppzY9L5vH3UHo5KJAre
-	 /k0pGoxhvrPdCYaA/MasavRR4lQ+BP0t60LC44KhoVu2LF6k2BtpavMOjcBPdBIcBq
-	 PVju5WISFEjYA==
-Received: from jupiter.universe (unknown [100.64.1.62])
+	id 1xcSP2-00000003UbZ-0Xrv;
+	Sat, 12 Dec 2026 19:05:04 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4856161D02;
+	Sat, 12 Dec 2026 19:05:03 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797102303;
+	b=CKVCABYSoWP8uFVGzm0ZB0efloolJhWn6z5W2AGbAAnj/4zK733HLLpG+2B1kbWZDFHJ
+	 GED5VUBlVl8/QVCdLgKcYd+td0Zol9G/ofsfXgHrw1gZeGHHHFd0Yi14w/wN7Z20jcTR9
+	 bRjQGxyFqPYl+7fhHp5nnBG+MuDtx5ETqiab8m6SoaJuWmQ0LQQ4RrwFkBO4sTmF4AiSS
+	 3QEdUVtTxgg9LAyvjlgdrDkyvOvlc1Gvhhe6dycB+jCxodfBapKMuWow5tzse4V9J60t+
+	 55znX8TK3ZNJeeR651xpISY3GHxKV+/pkwqKM+PoX5feT87OxAxEu4fKXYHombN1MZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797102303;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=;
+	b=Mim2n9O3HjMWrR8U759V8xDchRQ/QbFHv3uOSy2awsOl0iIgJyUyyX2I7Qo+rE/+ZiVV
+	 8V7jAncGC5/o4D8qedW69AWXBOpKqE0F3rldmc/SYzwUXJBypQCcFIfuBEPkU8uWN+it4
+	 TipdY+r9/12DRntv5valrpe1w/BtdYLocgC/eYdgngqvnfUWhTjScPGk7F580BBwD0xTA
+	 1naYrQ9/XrKpkUBdCppWQ9jMsdMZWnkr+5fsuZdbRLSHyMY4o4jBg1fLjEYOVX/jeThcb
+	 HP0CnD2Cd0dBPp7zEJ/2Wicrs2gTj9Cix1Kxoo6nHpLTfCqnvHA7SP9GYo8MfYgAJtg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9998E17E3CBA;
-	Sat, 12 Dec 2026 19:29:31 +0100 (CET)
-Received: by jupiter.universe (Postfix, from userid 1000)
-	id 36BB1480066; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:04 +0100
-Subject: [PATCH v13 17/23] drm/bridge: synopsys: dw-dp: Protect
- sdp_reg_bank from concurrent access
+	by smtp.kernel.org (Postfix) with ESMTPS id 5DDF01F00936;
+	Sat, 12 Dec 2026 19:05:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797102302;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RloZYlYw6q4kb2XJEYK6BljvF7rCgPAS10Y8StqQLEgt67jxrUrOcyUOsDAgSJO/s
+	 sdAeBR8uPZaYsaGe52seict5VKsfOSX5yOeycXCe3DpB2FeRtBeJb5lBBUIYf0ElGJ
+	 ZHYZgU6h2OHQAAIJv4zEBEvn1nJ/iLZcezFYOqomVM9QlToNipJhXUPvw9kemGbT9z
+	 exma0GEmbzFYEzxzCMQ6aYckDKw0UJdh0pkWNlYRqWLP22SHnNW89I5ZcqQSSBxSVw
+	 DrG/M0plcfUqAlkRxmZf5oN+uRYTujFZIIgfor+SB9v0ciTVPzgx/ZSeey0hBTnXEq
+	 Pd8VMQe07AxvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8EFBB53025;
+	Sat, 12 Dec 2026 19:05:01 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 00:35:01 +0530
+Subject: [PATCH] spmi: mtk-pmif: Acknowledge RCS interrupts after their
+ nested handler
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-spmi-rcs-ack-v1-1-33323d404e0b@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nj3USQct3igtxM3aLkYt3E5GwgNjS0NDQ0sUwyTVMCaiwoSk3LrAA
+ bGh0L4ReXJmWlJpeATFKqrQUAVKtSpHYAAAA=
+X-Change-ID: 20261213-aries-spmi-rcs-ack-ac1191149b5f
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Haipeng Lin <jimmie.lin@gmail.com>, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797102300; l=3455;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=CGNEyS5XotlfOZsBnOXYeix6Vxee5WvNSAVSD6RuiY0=;
+ b=R/bKe5WrrmwMZaqYfCE1umAUTRmk2/9GQz3kQ2Ve4rFsjYm6iIopyBo8B6fA8ICueEq/Vo9gK
+ cys+pveZ85dBWhIo4sS2KERLSJx+3LRARDx2Ihj/FS/iM162EH3jjJA
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-17-0570a9844237@collabora.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
- Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, kernel@collabora.com, 
- linux-arm-kernel@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Igor Paunovic <royalnet026@gmail.com>, 
- Ricardo Pardini <ricardo@pardini.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2525;
- i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=cJnufQKXDO53EQT9kaGTlAiDVw23LOqT18aS2nUW0rk=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD0Q8PDeBFC0DsmUjGJysmrO98r7k1SO
- B8qlhpTcUF48okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qamPUP/j+dbQOWgnxkur0yql1E3R1M0K2GI7mTLBkcRHOSyB6rp06cabQqtpEbMhppJL+jP/h
- SYpxE0ESNGkRsfS70UGKHQA88PRW0kKJoYkxfItForEA/wXRJPQlZ2wPbM5htAFfhI9Pxvn9Gnm
- W+9OVp/1UFAlmf+lB2yd6V8gaaCOboRfpx9G0vkHeQO9lWeaChtFxcJyXUbF3WXRaGcBA17L+OI
- 6JFng+YSD9OblQQwOnef9UO1x1535LXY4lp4/xt2RP5DCVJOpx/SVgI85R0fPhpHGVuBrZau63p
- t/Mjb5mOLu3UcyoRJ0dPadljZkvMweIhVsR6dKeqJ0Rafu8bAzWCMPydLp+rcI6jF5PYQPS1jYB
- +TfcP8ZoubxA+I7G4JIFPU6kc66Yhh3/1S3zYJJRFb4AUmRksA4bJcrJV3B02jd/IF5Mtjqq3ox
- p7cBAUKdi4Hp58PyawxCSSS0BwqUkqnB1z1WGRYYNxI44qZ2GeZ+uZSTTUwH+tBHXBLsG2ljaBI
- 4UwXy3GwSh7a/C1j7+QO3qD7PhP1aJIxd3ZJBUBpHer4ORP1UTzcc8VgnDkgto5CYGIYSzt7uMV
- Mhtb6C38AbQou4epoAUSSXNpqt7bwukPMixhQQGt3Wn+yRfk9dm1GJGc3ajnG9cAvBCYC04cnEP
- TRuu72uujwPZNKqRM8Xokyg==
-X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
- fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_102934_253357_66410F9B 
-X-CRM114-Status: GOOD (  12.37  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,93 +112,104 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: venkat.yadlapati@yahoo.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Right now sdp_reg_bank is only used during atomic enable/disable and
-thus there is no risk of two threads accidently claiming the same bit.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-This changes once more SDP users (like audio support) are added, so
-introduce a mutex to protect concurrent access to the bitmap.
+Since the RCS interrupt was converted to a threaded handler dispatching
+to nested interrupts, the child interrupts are handled by
+handle_nested_irq(), which only runs the action of the child interrupt:
+it does not go through the irq_chip flow, so .irq_eoi() is never called.
 
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+That callback was what cleared the bank of the SID in the
+SPMI_SLV_x_EINT registers. The bank now stays set after the device
+driver has handled and cleared its own interrupt, and as the RCS
+interrupt is level triggered, it fires again immediately and forever.
+On the OnePlus Pad (MT6983), the interrupt of the MT6363 PMIC fired
+100000 times in the first four seconds of boot, until the spurious
+interrupt detector disabled it, taking the power key down with it.
+
+Acknowledge the bank in the thread handler once the nested handler has
+returned, and drop the now unused .irq_eoi() callback.
+
+Fixes: b05a50e2bd26 ("spmi: mtk-pmif: Convert RCS interrupt to threaded nested handler")
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+Tested on the OnePlus Pad (MT6983, MT6363 + MT6373 + MT6685 on the SPMI
+bus) on next-20261211, with the MediaTek SPMI PMIC MFD driver (v12) on
+top, converted to request its RCS interrupt as a threaded nested one: with
+this patch, the PMIC interrupts (power key, RTC alarm) work, including as
+wakeup sources from s2idle, and the storm is gone.
 
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 9b3fc19e1f0e..0d1c0b616323 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -322,6 +322,8 @@ struct dw_dp {
- 	struct dw_dp_hotplug hotplug;
- 	/* Serialize hpd status access */
- 	struct mutex irq_lock;
-+	/* Serialize sdp_reg_bank access */
-+	struct mutex sdp_lock;
+I used an LLM-based coding assistant to help debug this and write the
+patch; I reviewed and tested it on hardware.
+---
+ drivers/spmi/spmi-mtk-pmif.c | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+index 36329eec2bdd..7e22a44dd092 100644
+--- a/drivers/spmi/spmi-mtk-pmif.c
++++ b/drivers/spmi/spmi-mtk-pmif.c
+@@ -529,6 +529,13 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ 			}
  
- 	struct drm_dp_aux aux;
- 
-@@ -1046,11 +1048,13 @@ static int dw_dp_send_sdp(struct dw_dp *dp, struct dw_dp_sdp *sdp)
- 	u32 reg;
- 	int i, nr;
- 
--	nr = find_first_zero_bit(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
--	if (nr < SDP_REG_BANK_SIZE)
--		set_bit(nr, dp->sdp_reg_bank);
--	else
--		return -EBUSY;
-+	scoped_guard(mutex, &dp->sdp_lock) {
-+		nr = find_first_zero_bit(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
-+		if (nr < SDP_REG_BANK_SIZE)
-+			set_bit(nr, dp->sdp_reg_bank);
-+		else
-+			return -EBUSY;
-+	}
- 
- 	reg = DW_DP_SDP_REGISTER_BANK + nr * 9 * 4;
- 
-@@ -1706,7 +1710,8 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
- 		return;
- 	}
- 
--	set_bit(0, dp->sdp_reg_bank);
-+	scoped_guard(mutex, &dp->sdp_lock)
-+		set_bit(0, dp->sdp_reg_bank);
- 
- 	ret = dw_dp_link_enable(dp);
- 	if (ret < 0) {
-@@ -1750,7 +1755,8 @@ static void dw_dp_bridge_atomic_disable(struct drm_bridge *bridge,
- 
- 	dw_dp_video_disable(dp);
- 	dw_dp_link_disable(dp);
--	bitmap_zero(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
-+	scoped_guard(mutex, &dp->sdp_lock)
-+		bitmap_zero(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
- 	dw_dp_reset(dp);
- 	pm_runtime_put_autosuspend(dp->dev);
- }
-@@ -2244,6 +2250,10 @@ int dw_dp_probe(struct dw_dp *dp)
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_mutex_init(dev, &dp->sdp_lock);
-+	if (ret)
-+		return ret;
+ 			handle_nested_irq(virq);
 +
- 	res = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(res))
- 		return PTR_ERR(res);
++			/*
++			 * Nested handlers bypass the irq_chip flow, so there is no
++			 * .irq_eoi for them: acknowledge the bank here, after
++			 * the device driver acknowledged its own interrupt.
++			 */
++			mtk_spmi_writel(arb, pbus, bank_mask, i);
+ 			irq_handled = true;
+ 		}
+ 	}
+@@ -536,20 +543,6 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ 	return irq_handled ? IRQ_HANDLED : IRQ_NONE;
+ }
+ 
+-static void mtk_spmi_rcs_irq_eoi(struct irq_data *d)
+-{
+-	struct pmif_bus *pbus = irq_data_get_irq_chip_data(d);
+-	struct pmif *arb = to_mtk_pmif(pbus->ctrl);
+-	irq_hw_number_t irq = irqd_to_hwirq(d);
+-	unsigned int reg, shift;
+-
+-	/* There are four interrupts (8 bits each) per register */
+-	reg = SPMI_SLV_3_0_EINT + d->hwirq / 4;
+-	shift = (irq % 4) * 8;
+-
+-	mtk_spmi_writel(arb, pbus, PMIF_RCS_IRQ_MASK << shift, reg);
+-}
+-
+ static void mtk_spmi_rcs_irq_enable(struct irq_data *d)
+ {
+ 	struct pmif_bus *pbus = irq_data_get_irq_chip_data(d);
+@@ -575,7 +568,6 @@ static int mtk_spmi_rcs_irq_set_wake(struct irq_data *d, unsigned int on)
+ 
+ static const struct irq_chip mtk_spmi_rcs_irq_chip = {
+ 	.name			= "spmi_rcs",
+-	.irq_eoi		= mtk_spmi_rcs_irq_eoi,
+ 	.irq_enable		= mtk_spmi_rcs_irq_enable,
+ 	.irq_disable		= mtk_spmi_rcs_irq_disable,
+ 	.irq_set_wake		= mtk_spmi_rcs_irq_set_wake,
 
--- 
-2.53.0
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-spmi-rcs-ack-ac1191149b5f
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+
 
 
