@@ -2,149 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A405C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 15:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 891EB606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 15:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M/YAXZg5;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W3zE1J9i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jhrqPVmA;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cEQ7js2+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:References:In-Reply-To
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LAH9yqQO/Ydzgv7QRd/9kXHjAW4zXq9+UL7GYoEl8pU=; b=M/YAXZg5ahluhfWYsvJ0HoOELr
-	I5JXLPcxJGrql/5ZK3iz3prClgtwob3dyeCuLC1NYcqaDR+YbW5ZOpNtDnJLMyc4Y1Ezu/0QxR8sG
-	rhGKjCqDnb0cGER3tHYTqPZU3/algOacmdJlIpB2TcCIfn+8EyzlSiv6M27TCViN3m/tHQuoDcEx9
-	6jw81i39A+TYibSRV7kWmt0ouLo9NrNVsTfUqTqfO9BgJ2PhKNsYV7oMfqCWpX+A3zczqIHabCj8C
-	FJDpazoiQrksxG0jJ41PTXt9FdO5i4I4I8vQqJDkmHcY0FLPnHUD6Ed8LD1MKDpnKKbec2S82bVu8
-	1HfwQnjg==;
+	bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=; b=jhrqPVmAer5pq3qlsfeYB8lMc0
+	tkBBHEhAbv6ZzOic+VRA3subG3stuZSMRq/q+yJAkyuG0QMTJGNwYzD7Zhq53sZQgc0lpS5lusgDY
+	K+hsNyPuap+PY/ABu8Bmfi678YPQenX4M8F4OHamwxpI9xWhH0Kwa8ANeuj4wN5ubPUgDvDznjpsB
+	s4C1pAbZFiAaCwtBEzgI83K/P01NZL5yOf0V92IiFXxvMp9dzQsQEaw//tKtyIIX7kzvHBkJqgepM
+	hrsYdzL+Dt/GCixGyhzD3XxYvQKYSaCpwf9lBs8ovL88c925HC6gtE5th5bVoe4AFqCLyXTNlSfPK
+	6RhmzO1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcOu7-00000003Eck-2IKm;
-	Sat, 12 Dec 2026 15:20:55 +0000
-Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
+	id 1xcP5a-00000003FW6-3EzI;
+	Sat, 12 Dec 2026 15:32:46 +0000
+Received: from mail-lf1-x133.google.com ([2a00:1450:4864:20::133])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcOu4-00000003EcC-3Kks
+	id 1xcP5X-00000003FVI-2wbN
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 15:20:54 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KM2YXTL3uXS5x/MraJPt92sBIOTzd93+ukwJGENvfL09FploDIZHn78cTAspuSioNWaDRNP7/Zf4MKx1N3ypMsqVCJTS3x5OMiKVh0XqMQN9+SjEBU1B46XWLTlZsJ5f3iTsM6E8RRp20cmJzymgZR9+eBZspk+cNuGxfVY4k3gLMRMpCRCKRU5dGj1dFicasq0VdrhwXvcH3fW9zVaGWbu2zXayN9UI32e84rVzbB3I1OJrJToN2OQL00SxXUtDC6rIS1qGkuwqP8WB6ahDHOZJ0+xYLak7USV10rasspDaJ5BKu2bliDbn+LEaLyxZqmHelWyE2sw0FgoVKJarXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LAH9yqQO/Ydzgv7QRd/9kXHjAW4zXq9+UL7GYoEl8pU=;
- b=rgP/ke+sFc8ZVHsJ0XtvJgwvyURPTVmXh+p9ck/lWwgBQ3nmTIWrQRokiPyhp2St3AAhGglb6ru38s9aL3aK3jtjV14AiuTZ1XnGX+UwKM6aShev54N3JmKpqRH/MJJGokPJYil1K6mWQbEHkPB/Da3AXjDCaQVoZ9NtSGsS02DiXXcdleED1obX5fg3ltkifY1t2mRlyxGcYtovdEn5si5KkCajbwMXd4OqA2dRYotULh+T40KoR8jyDQR8JdjcRS8iJ760X+/uJ9bAboNuMLHcbCzE2SIDtACWpqgYXkiuzKI9Zb5Zbyx/HHQXeOXmnkK8fF7BNA7DjY3A/TYvig==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LAH9yqQO/Ydzgv7QRd/9kXHjAW4zXq9+UL7GYoEl8pU=;
- b=W3zE1J9ihcIzsX+/PvV0IlXfPxkdzCt4d3PtFV3y2Y3wAV+34KlaWhEz/WudS1jKJE0xm/3heniy+41ot60yIaBWwRqDQmOeLFzCod9VkjuiEnweTFRKheZz9O2/z3NYHzm7lqgluQfkrIlF1iT1QKmCvUagEitYAiOviShSRXnzCkfi7bWaVvVHcUOOh1U4vEGjM8iTDf0FVVYIEtowfuAk0mhEy58YjViIUwYEN8xSR6xAJCR/mJ/4xMD7YlKAMRrCNnZzd/pgeczkE/rrIYMHzuCZPgHsLPYvr+vbPbJYzYToGOMQ2eYSJKPVrx+XV1bErlxD/YOjunaU6zB6rA==
-Received: from SA1PR12MB6773.namprd12.prod.outlook.com (2603:10b6:806:258::16)
- by SJ0PR12MB5636.namprd12.prod.outlook.com (2603:10b6:a03:42b::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sat, 12 Dec
- 2026 15:20:44 +0000
-Received: from SA1PR12MB6773.namprd12.prod.outlook.com
- ([fe80::ba62:69e8:261f:1cdf]) by SA1PR12MB6773.namprd12.prod.outlook.com
- ([fe80::ba62:69e8:261f:1cdf%5]) with mapi id 15.21.0688.013; Sat, 12 Dec 2026
- 15:20:44 +0000
-From: Besar Wicaksono <bwicaksono@nvidia.com>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, "tshah@linux.ibm.com"
-	<tshah@linux.ibm.com>
-CC: "acme@kernel.org" <acme@kernel.org>, "namhyung@kernel.org"
-	<namhyung@kernel.org>, "will@kernel.org" <will@kernel.org>,
-	"john.garry@linux.dev" <john.garry@linux.dev>, "james.clark@linaro.org"
-	<james.clark@linaro.org>, "mike.leach@arm.com" <mike.leach@arm.com>,
-	"leo.yan@linux.dev" <leo.yan@linux.dev>, "peterz@infradead.org"
-	<peterz@infradead.org>, "mingo@redhat.com" <mingo@redhat.com>,
-	"mark.rutland@arm.com" <mark.rutland@arm.com>,
-	"alexander.shishkin@linux.intel.com" <alexander.shishkin@linux.intel.com>,
-	"jolsa@kernel.org" <jolsa@kernel.org>, "irogers@google.com"
-	<irogers@google.com>, "adrian.hunter@intel.com" <adrian.hunter@intel.com>,
-	"sauravsc@amazon.com" <sauravsc@amazon.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-perf-users@vger.kernel.org"
-	<linux-perf-users@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH] perf vendor events arm64: Fix Tegra410 load average
- latency
-Thread-Topic: [PATCH] perf vendor events arm64: Fix Tegra410 load average
- latency
-Thread-Index: AQHdiFWl0M7dvmqvy0CDMwaXZi/DvbdV6IaAgAAbbYCAA4LrwA==
-Date: Sat, 12 Dec 2026 15:20:44 +0000
-Message-ID: <SA1PR12MB6773783D7FC609C6C2AEA250A0522@SA1PR12MB6773.namprd12.prod.outlook.com>
-References: <86ae7229-cf9f-4aa3-baca-4bf7b1f48be4@linux.ibm.com>
- <20261210093911.1253232-1-jiangtianfeng@linux.alibaba.com>
-In-Reply-To: <20261210093911.1253232-1-jiangtianfeng@linux.alibaba.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SA1PR12MB6773:EE_|SJ0PR12MB5636:EE_
-x-ms-office365-filtering-correlation-id: ce14a0a0-8934-4a70-116d-08df58637db6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|38070700021|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261021135927099003|261022105027099003|261022075727099003|261026121527099003|4143699003|11063799006|5023799004;
-x-microsoft-antispam-message-info: /FoxY/sbbQ4IoDSloa7CkQ0StnV4Lbam9a95fSct5LKWqWxrWZQ/8lzAmXMbwjdGL7KaO46A0kZ6VmTi68VeB7BQfF9G3V5Pp2asSrJCAXMgF+Rwo1GG1C6/8aftTiHYHIHvNM0SuD1StRlpM0LNO6Xoueu5kYIB1QukBOXMeRQ+cpGWylLol8echVEs2ii5PMXVcRv/JKINVULXMONWU3OeNfpriGT1DrRAE3aSyeTP9ZFmXcybmlyfCO7MPfjqVP8H41EFK2w+g/fqL7/ASzQ+96XppcyJtH+v1AMeGi3n9MDXomztSmU5NK4xn/Lm0QIaJ5wm2LDsSiXYNEmeMWTeVOzy9nyC+e04iMdMoP6n82OWhl0ReO9FqZ2jd30tc8xsfQSLXUy0i/IiiJTRRY0lhXGS8cX4rRPFB6BzjiOIgAULBTK8WlRj+IKQhUK1AC/aK3FX64zO5kRzmk6qmb5pYBviWNevScrT91hvGW4j2hc8p+N/1wDMxwV63tGvbJ9ml9OgQMFok5gQ8irsz0+eA1cMZXXISKw/w4F61PyFEKK/rJljGDZqdGvRUEKMMiS5Gd9T+6ilmkivYkcXMnnDC2BsCXsIn/z90JyV+OfxSia3YVHMY27Qgq5jkhv9ZN3qbRepbODTJ0HlenYWSuOaxme2p397CO+kjS7gqxGb2c0xvS2CmifSR9uXM92oJn5uQymBD13m3j6oueUE7smSMwJcPsQ/lguHrixXxEg=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB6773.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261021135927099003)(261022105027099003)(261022075727099003)(261026121527099003)(4143699003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?ALTFd39+ldNcsEjKWWDdFYjwsSUBzQvefU9CQhpJzmdEbFS3lbx5SxouZrzB?=
- =?us-ascii?Q?0xx1BLzcc3po6Cf90ltF+hGaKY0RkcHZz2iHOiQtUN3K3xnU55j3eUbxuWF/?=
- =?us-ascii?Q?9iZ8Spxp959+cPdcAZduw9o8G4+QjaQhddm1t75W5avLjSkxto1WxWKGhVBA?=
- =?us-ascii?Q?pmGFNspQfGGv0rL5yjdaR/GHd4pcnbta/ZUyOLuuLqA3v21Lc73cH2mULopn?=
- =?us-ascii?Q?nfBhjMYmoyg6iCWZhnb5IeAhRf2j0UxW5FYU7PlOrZjRkY5wRbbBb7CXN9V7?=
- =?us-ascii?Q?cFh7UatzaLx72P/7b/vltFjwF5De7QzEci4e1Ow5yP3CpIu816q4kedHFs1R?=
- =?us-ascii?Q?wy55lNdJlDRQDFDSH1lJfAigQKyS47n5yMGPwSi2phCr3ulYB45I6dRl9kem?=
- =?us-ascii?Q?M8sEWAd7sXqE4P+cV/K3RcFIZ8nlkWnHTMtQboHiU+FiTvsruJf8JwMvxYow?=
- =?us-ascii?Q?2APM3AZ5iDQRP5pvQRGBF657dlTLExFxC7fyL0UH2+xzyxqoGJaU5vT9O81e?=
- =?us-ascii?Q?uGB3UEqUkf0o53c/zcjxxXvU646C/1CmEqzrsn2iXEWM+RBh1Mhr0kmclKIi?=
- =?us-ascii?Q?xtsVKWYGs+MA+G42z1XTo5KpQdrw5l+L0Hwg4fp6kFpsWEW363ziifaHUesl?=
- =?us-ascii?Q?hjNXrm5aFcFcplveMx7vsc4OP1ZxsGU9qIu9iKBWxejlGknKpKbtUx1qPCqJ?=
- =?us-ascii?Q?pyRXmM0nmkuERJ1KHMkyycHYssS70VsroapDOSbHVFoAGpNiZQRxTZFeXCGP?=
- =?us-ascii?Q?D14XY1pgsdVC3PFdunml9pC70hSQwE7gN+eIAdiuseRtIYRBKpJ918Xi9p3L?=
- =?us-ascii?Q?BkQFixmFL7TJBWkhZeZgON7VMOVJW6mlOQRUnQUVHnZLGz/y2QodSNrnTrZI?=
- =?us-ascii?Q?tbQliRB95qTCrgB1NDyePd8nOak3DBGZXEw+GeuUfPTkpF1Glf2+mnbrjy+P?=
- =?us-ascii?Q?lNA/bIf+b+cay6lNeD+GQF1XiyQNiSbz28GlQt8Jy+gRZG0bfJYzSOhF7T35?=
- =?us-ascii?Q?vBpku7/WXdB2GjSmFWv+PxoUhvnm2Djg4oPCNh3tJSMJAe6fCHgdTMklGkhI?=
- =?us-ascii?Q?NXQ1K02u6ArbniuZwHeTPjxSgm9r61dJ29vewVVDEb1f+++5NmNbioBnCtJ8?=
- =?us-ascii?Q?wVCI6erB49RAlF/ZStu3eCFQZstdqy0spBRgDpFGOHsa6PJWyRxt/L/+phUJ?=
- =?us-ascii?Q?GKUXSVzPe505p+XwDfwmtFWQo4EHy/6VPRe6YSB2zZgKH8TE2KrV9613RIA8?=
- =?us-ascii?Q?YIyUu15hA9ESsEJveX494H8qJCt7QfdOuHLjyN75Lu1MZAjr8U7Teds7UXEA?=
- =?us-ascii?Q?tj/8JxlYC2/IkY1+ILpBNKkmNQ5QT2hJML2JgsxcPPmP6tjFtzBmJsnPWfpX?=
- =?us-ascii?Q?BSMOuHCKhuyJPyJRvy2WbNEpUZjr40RwzEY3HCLrHsrfVrPd4xqpKvQWF8sP?=
- =?us-ascii?Q?U4CIRu5D5HXiia/Ean0SAJ07TJgWodl3krJSOCNEBienRok46JJ123Ss+l+K?=
- =?us-ascii?Q?ZdIe8XZxMe1B07r1gWuyLaIbBA5D60JXpAwD5xcLzUnSkVAQOqrqfuaeUaUC?=
- =?us-ascii?Q?nkiPxXt9QT3GtcW9nZDPUaXC43AZbUdnogXHnKvWtL1zcphhJ+YJxeN8o/4S?=
- =?us-ascii?Q?ffc23c71QQ4jbEe4tykFOUdGk/nVV2WMS9TFRQaCFZ4VtdQ8bdPEIV/fWhJl?=
- =?us-ascii?Q?BzVcsRKkKs7xEDucrhryCklEwA8w7ThRZR8ldPAstVIhX4eJZYcUI4ngoukl?=
- =?us-ascii?Q?kRAGRf2m8Q=3D=3D?=
+	Sat, 12 Dec 2026 15:32:45 +0000
+Received: by mail-lf1-x133.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so1335947e87.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 07:32:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797089561; x=1797694361; darn=lists.infradead.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=;
+        b=cEQ7js2+/pCfipwqUpefm5CAx3RWABit4tZZK5LxUVoxuS0eXD66D0MbbJmyR/LWSb
+         Y3lcP6oM3KIkgku0ZELUs7xB6WL1NWsSjLEFzRpGP9WxKXoPrhzYGTHTfXU8m7h6Nb3j
+         BuDlg6f7oIM5GBQDeXRgCD5sqTrCzR6tD8u08C4h91MVs5KsoMxOlgdETfIQFweZfqVb
+         AK7QOPt2vFA2AmcrLmHIjn4UqT1a2SxgUby4mtsAQbBCmxiZnxx9eAU1mWmZ5ngM2mtf
+         EK9JY2PW/J0A/UG2bkT6jrAHvZb+qfDXrv/8mb/8BgwYSMXVXpHqfWY2GM10kPbXnHbK
+         bqAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797089561; x=1797694361;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=;
+        b=JZ9RULIqeoKueCRaLEzBL2ZyTctar4WSHorWUulWso956wHKmvWf2qMiWFQup9G+gR
+         CIp+9pY242Ahy8j3xVCC6/oJFFP66Bugp+jstsXVfHnIIre7pX/MueI7lN9/RFHtKIzy
+         NDv96iUhOWcyXn4rt/wyPJO+pv72nW0HrhW0uh9RD/wyH96F4GjimNNUhoPsIrSWnIXx
+         tPxdYqVewcvZosBMCbjaTMoKUOBNsISQxz5G91cuLVWakBetdOlFPZ/wIhwRqekZFGoS
+         Z6bCVseMucrCS8aXj0tYXrP3WxjDSO0r1aaGCRxa1Oihons6eCPfuXvX5DyiX+EODzQD
+         /neA==
+X-Forwarded-Encrypted: i=1; AL+hErFAzW+lHqB/L1NSebqkMoH6XuYbMKwNMZCv5TCscD6p7tqix/3mVLDbLoKkXpDvzch8yOuGB6p2hLCvgfw59CmF@lists.infradead.org
+X-Gm-Message-State: AB4q+uFFDU5beGJSk7BOFdJSzt9rKP/Dw6WmZ+CD/CfDZtTvy57vJeR1
+	WbbCNxi0NQq1oRpq1pCmMJXDWNzqomanENQe4G9FWRvsXtx/r/Fxe3ZC
+X-Gm-Gg: AZFdTZfEzcECNDPy8+IzkOiy96Mm+5EDDv36P18zUJlncIxxdMGnaKWgJNZ+dn0p7Tv
+	OOHr+LatR/P7DJcjENgcU3D8wUEn91zTClp6tz14Qi/9yo5ZUngMqPFpCNHPRi/h2o2XVjQVmyR
+	7oQFdfLvBKMzB4dEdqXDg/B8n/RJlwN+izqRm377gQVy5yUusye+938MKQheD2GWoPMdJU7cEEJ
+	FFpshgjGzWIgxi1nCW2O4BHBlkus5vcLvlgie98+/hjiQLAdxgvmVdltKL0fIuiJGVQGaDuwAL7
+	q07Xo4VpEfEr+x/04oSxyETi4DB2TKBpcgevECuCN/ZC4dqkTmRjSmXNIBKNhPH0wYxME37c2dV
+	cwZExeLyhv8jp7j47IGdYTjSx7UHqzOq7DarwbYkhh2/jEWBgGpGQfmbKspXRpVKEplv/Dhw2+w
+	pJwMN3HWq6iaujat+FZa/LkpcGdh/faz5QdYxwQ6fNQwDU7xkLRsuBhGpKpPV/FfPKCtReu7p5e
+	LVhw4lUnisQh8O65GNsIZuesmINiw2zvreJWGkgfRNGVZG8Arl6N85J8u5DbRB8XqKo4O6elHoN
+	y74mQylA5r5jOFRCcP8KzoQEqtZFzcm1Bc0GLN6hXcIfKhh/EcNkSiZBHorgliG1cb41iwalz0h
+	v
+X-Received: by 2002:a05:6512:2c90:b0:5c3:9d02:116d with SMTP id 2adb3069b0e04-5c518484922mr318391e87.3.1797089561125;
+        Sat, 12 Dec 2026 07:32:41 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af8a5bfsm152131e87.18.2026.12.12.07.32.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 07:32:40 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
+In-Reply-To: <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+ <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
+ <179685725722.364129.13176771017870447526.b4-review@b4>
+ <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
+Date: Sat, 12 Dec 2026 18:32:09 +0300
+Message-ID: <179708952929.5.17479795124274054889.cs7542-pcie-enable@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB6773.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce14a0a0-8934-4a70-116d-08df58637db6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 12 Dec 2026 15:20:44.3192
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 0vd8+OMNBO/pai7yg+AvX7O8A9JJP9tPE259n4LCo3UscXGcBYn0WL0HzqCAGiChlePQPy5RZe23pJVSKsQ2vA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB5636
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_072052_848756_FE5574B5 
-X-CRM114-Status: GOOD (  18.40  )
-X-Spam-Score: -2.9 (--)
+X-CRM114-CacheID: sfid-20261212_073243_834655_2E0B461D 
+X-CRM114-Status: GOOD (  10.54  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -155,73 +110,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Brian,
 
+I tried your divider model on Almond+. Registering CPU and APB early
+and AXI at subsys_initcall time worked with the A9 timer. I'll keep
+the PCIe enables out of the initial clock series.
 
-> -----Original Message-----
-> From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-> Sent: Thursday, December 10, 2026 9:39 AM
-> To: tshah@linux.ibm.com
-> Cc: acme@kernel.org; namhyung@kernel.org; will@kernel.org; Besar
-> Wicaksono <bwicaksono@nvidia.com>; john.garry@linux.dev;
-> james.clark@linaro.org; mike.leach@arm.com; leo.yan@linux.dev;
-> peterz@infradead.org; mingo@redhat.com; mark.rutland@arm.com;
-> alexander.shishkin@linux.intel.com; jolsa@kernel.org; irogers@google.com;
-> adrian.hunter@intel.com; sauravsc@amazon.com; linux-arm-
-> kernel@lists.infradead.org; linux-perf-users@vger.kernel.org; linux-
-> kernel@vger.kernel.org; Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-> Subject: Re: [PATCH] perf vendor events arm64: Fix Tegra410 load average
-> latency
->=20
-> External email: Use caution opening links or attachments
->=20
->=20
-> On Thu, 10 Dec 2026 13:31:01 +0530, Tanushree Shah wrote:
-> > The change looks correct to me. MEM_ACCESS_RD_PERCYC counts only
-> > outstanding loads, while MEM_ACCESS also includes stores, so
-> > MEM_ACCESS_RD is the matching denominator.
-> >
-> > It would be nice if you could share the load_average_latency results
-> > before and after the fix, if you have them. They would be a helpful
-> > addition to the commit message.
->=20
-> Thanks for the review. I ran a before/after comparison on real Vera A1Z
-> hardware (NVIDIA MGX VERA CX, dual-socket, 352 logical CPUs), using a
-> small
-> load generator that produces pure-load and pure-store memory traffic.
->=20
-> Measurement conditions:
->   Kernel: 6.6.102-cbp.git.7dad66dcf.an23.aarch64
->   perf:   6.6.102-cbp.git.7dad66dcf (with the Tegra410 vendor events)
->   Events: mem_access_rd, mem_access_wr, mem_access_rd_percyc
->   Load:   64 MiB buffer, load-only or store-only loops
->   Runs:   10s and 60s; both durations agree, so this is not sampling nois=
-e
->=20
-> Average load latency in CPU cycles, computed with both formulas:
->=20
->   Workload    old (RD_PERCYC/(RD+WR))   fixed (RD_PERCYC/RD)
->   pure load   2.7204 / 2.6743           2.7412 / 2.6923   (10s / 60s)
->   pure store  2.5791 / 2.5482           2.7600 / 2.7246
->=20
-> The old formula under-reports load latency by about 6.5% on store-
-> dominated
-> traffic, while the two are essentially identical on read-only traffic. Th=
-is
-> matches the intent of the change, so the fix is doing what it claims on V=
-era.
+For a follow-up, I measured serialized reads of the local root port
+ID (DBI) and wrapper status (APP) on all three ports. These are A9
+cycles per additional read including the interconnect and a DSB.
+The AXI ratios come from the firmware tables.
 
-Thanks for the data Jiangtian. I'll check with the CPU architect and follow=
- up here.
+  CPU MHz   CPU/APB   CPU/AXI     DBI     APP
+      400         4         3    80.7   144.1
+      600         6         4    98.6   186.9
+      700         7         5   116.6   226.0
+      750         5         5   117.0   226.7
 
->=20
-> If it helps, feel free to include this comparison in the commit message.
->=20
-> Tested-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+The register path tracks AXI, but the enables also affect the link.
+In a RAM kernel at 750 MHz, with both Wi-Fi drivers unloaded and bus
+mastering disabled on both endpoints, I cleared GLOBAL_CONFIG bit 10
+or 12 for 180 us and restored it before reading any PCIe registers.
+I left PCIe2 (USB) enabled throughout.
+
+Over each 192 us observation window the selected port counted only
+2 incoming SKP ordered sets, versus 37 on the other Wi-Fi port. The
+selected ports counted 19 and 20 TS1s respectively, versus zero on
+the other port. On PCIe0 I caught Recovery.RcvrLock with rdlh_link_up
+still set. I stopped the test there. The subsequent reboot stalled
+and I had to power-cycle the board.
+
+I can't tell whether each enable gates several clocks or the AXI
+latency comes from the interconnect alone. Is there a way you would
+recommend representing this control in CCF without claiming an
+unverified parent or rate?
+
+Thanks,
+Fil
 
