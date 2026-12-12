@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3D3606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 22:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47792606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 22:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=27KJliGY;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BxJm+xOa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g1jdMutJ;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ELpLdoJQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,69 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4gWvwbfwyRbSBLoUq5dtVCExWO0la3RqHAvuTgFWsII=; b=27KJliGYiOMXpqVCI4IHBVt5z3
-	KDJkDY1XuvsNHzZTko5xNK2iwwY+gdssFlbs6PF9d23+s4GoXH/6ipHUKfP3f5vK/QSIrkIS/5ilH
-	kNftexsdwcj/I6Ohwj6/NAsvsatjDriZsD4C3NzfrrqA4NoyIEKBsBiKethSlUkfuXhMF2GES6qIk
-	nb67hmFSyh+OzZRfhGuH1peTaLvdVyT5RZRfYZsKDtbVQNT1Uwhc4+U/t9qdQVDDPqORXR58fLeV6
-	ACnQdDr/et+Ab/NIL1mthDgxHQOJYIUZKSitRbJl7gjBKGdCIyhnBDIujTsqgBfNS3xqZc2YN/yBx
-	jsybRKMA==;
+	bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=; b=g1jdMutJY1tUDxqlTZePTWlu48
+	GUguNGQOz610cgYHiwWBqBNiNicNAFrICwrvX+iEDgQqRYgDv0cB2y7P0f75B44gzQIXt5zCwlg07
+	CKbLMKen3IfxdlxIFljxEGZy62mskgK3xGo0P7LM2fP8y32fAv/4GrB0PFRooummZOurijY+no5G6
+	qhXqPesUuHK/VPHL/clIBhzzRfhC+X9584ix3ncTfXfAxgn53MO7PidNJghvzOX8gcJDo9DG8Dv83
+	dmng0aqlyqelbf8i977mSdIymtp5rntgraSVmLOJGg+jG2g2//TUnmv5pZ/gBPShhUUC7BH50O/1B
+	R95dGrvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcVO0-00000003hHR-0LMq;
-	Sat, 12 Dec 2026 22:16:12 +0000
-Received: from mail-dl1-x1248.google.com ([2607:f8b0:4864:20::1248])
+	id 1xcVOW-00000003hLA-0tRa;
+	Sat, 12 Dec 2026 22:16:44 +0000
+Received: from mail-dy1-x1346.google.com ([2607:f8b0:4864:20::1346])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcVNx-00000003hH4-2jCf
+	id 1xcVOU-00000003hKX-0DCB
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 22:16:11 +0000
-Received: by mail-dl1-x1248.google.com with SMTP id a92af1059eb24-1b620482f57so993156c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 14:16:08 -0800 (PST)
+	Sat, 12 Dec 2026 22:16:43 +0000
+Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-30bcb065bfdso2820725eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 14:16:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797113768; x=1797718568; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797113800; x=1797718600; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4gWvwbfwyRbSBLoUq5dtVCExWO0la3RqHAvuTgFWsII=;
-        b=BxJm+xOatvspstihftWammoplrcnu+VO/6htK+rUTTRWlnb2Y/pIhT8IW01KqX2qOI
-         yMLWwGfUAEgS8FCGBqgccBeX5khYRKj7Kk73L6Du/8sKxiWHK+NopuZIXOl5i5zAe96A
-         gayOsy1lS8GZL0SUv7Hfi16E5bAQAN4wOYpdiX8vv31vqUIwQ6TG81GOCF3g1E3IaRW1
-         02g3f5d/sK+D+SzDiZhRbaz4rgqKbNP521/Uz74eBDY04v8+MmlUcgX+8LtlnevOk7kP
-         1Ymp1w30iDSC/F7Anvp+wBC7SslTSIZoaDTwSLwtSWEg1D30+DZBiDNkOGLsnZKwrINa
-         ojKg==
+        bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=;
+        b=ELpLdoJQZ8+eIjBFi1jsg/FyblOhAHP9MMJFE1pxWYVRdfVRwWCRKjuIhqGtx47FlQ
+         6fya7ONtgE4v7lSG1daU12kXv3k/LY4YCG6f5PExF2CfH0uRsWp3tQDoZNOVhfzlNqX1
+         s7Ys4WeRREGtHI6eYq0sj7ZZobrRtT0bdEAp1mFi4IhZtdMYmazbEV0vjvBTH4oohhB8
+         Xd5TigRw///MgcuMtYeLnFdGBGzD2OqqCkZYa99xp4HbdcTxYg4EiRhqi/8fFzK8JT3K
+         eTD2GXv56dnhDi5S1XkMm1A7CnMk3VA0P8xdiqb9s26BxOGX6uuOCtSVdZl7BiCOAiBG
+         DaWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797113768; x=1797718568;
+        d=1e100.net; s=20260707; t=1797113800; x=1797718600;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4gWvwbfwyRbSBLoUq5dtVCExWO0la3RqHAvuTgFWsII=;
-        b=mPFDoeUT10QhPUCLQblwufkLgTB2ezSH3FcybjXMudwKpYvsxzoZX8f6cm8yvO8dbP
-         CHUtNqsHGLE9tJBpJP4x7IixG8bu2jUu2H91ccLb3t3VA2H3LKqMk+jAyAHAXz+asHpe
-         f8fkCydvr5xgnm1VbGb0DmD90biqCkrAHSCw7S7TFcs8WmwM1/yw+u+DBx7IMznSbKDS
-         4HUHeJI7plHmisbgPEeyOelkf+/9mNTky+I2HZ02ujS71xn4kFcXc+wmzy6KO8o8IpId
-         HVtk7fSsJ+gywJwqIJx+/dlKxZyj/NZwcPW1htnVtcM1eJa1L7Oxbh++2OW+YsT9/IdG
-         /sqA==
-X-Forwarded-Encrypted: i=1; AL+hErEuHLVoC+cIZQ38oRKSrGMLDZ5bXlErwxCTLSfzYguH22XyWqVCer0irdilT1NHDsAWJe407nY7IUT2m+yVIMLw@lists.infradead.org
-X-Gm-Message-State: APuU4Z+lDHpN63mC1oKvj0NHLXmEOJ4/p5FWcCiLKv/wp9JjddNOXqWn
-	9iHFVJFMM62eINtufgb5hEhAZnkQIY90pFJP65YS5Wyqp9q4jGas+WdPOr98xmBmc2EiK+3p8hI
-	Lp0haHvmAyQJaBMg6IHZYTQ==
-X-Received: from dldyr3-n2.prod.google.com ([2002:a05:701b:4503:20b0:1b2:43f5:b296])
+        bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=;
+        b=q1LpC38g6J3MCULEOm3gD34MNRJmWrQvLEoDDNuvmsnUxW6CPzZBhEaJJVZYjHo9VA
+         namSUHiMIUwvllFXYaT08HKXbpy4TbTTqSKFAQnJuY6bhUVHY1//WZo3oqGf0fsMae72
+         2gAxQvIdFX409b7oTtwA5Hn5Y/Ny6t7OjODmNN/09moKBrAfwafGF/L8Y6OLmIVxpOFY
+         nFeu6nQj4ry96DAOVOQNVBefj8RGKZLTD8FF/JOtj8BS+GpB4t+CpgMYiklVZd2WS/3K
+         d8ZkTeY7lXlaHAb0BjyvXi0XnGMlhH5AxcEy66oYRAVlC3AhJh99cnkO0rGkEhFByjvt
+         udww==
+X-Forwarded-Encrypted: i=1; AL+hErEJfrSfJzK2q9VZ22cdjnrEMd5MYvlulZDMdn89JE7PXUfjOlAh1TL27Y3qtJDtYP5MiueV1Gg9RylShDkCIlQV@lists.infradead.org
+X-Gm-Message-State: AB4q+uFzDvL5SENRz+s92U6WS+67oozsle1coEB7hV2zT55C6Co/3SWF
+	eVy7n6P4QqUiCXu/wZjLRF3tzQPRnmqt0p1rRq+bl7LBowT12tbvSRxd73Jg0XIjbIIpfJcMprv
+	hEFpRkRaJGYRivqK8KXOgNg==
+X-Received: from dybun13.prod.google.com ([2002:a05:7300:f3cd:b0:383:9b3f:7909])
  (user=nilayvaish job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:b15c:20b0:1b5:f6c7:1069 with SMTP id a92af1059eb24-1b62532db4dmr1263953c88.15.1797113767625;
- Sat, 12 Dec 2026 14:16:07 -0800 (PST)
-Date: Sat, 12 Dec 2026 14:16:04 -0800
+ 2002:a05:7301:4902:b0:383:71a:2b14 with SMTP id 5a478bee46e88-389f63943b6mr3109680eec.10.1797113800182;
+ Sat, 12 Dec 2026 14:16:40 -0800 (PST)
+Date: Sat, 12 Dec 2026 14:16:36 -0800
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212221604.2988466-1-nilayvaish@google.com>
-Subject: [PATCH] arm64: mte: dump the tags of all pages of a hugetlb folio
+Message-ID: <20261212221636.2988785-1-nilayvaish@google.com>
+Subject: [PATCH] KVM: arm64: Avoid page_mte_tagged() on hugetlb pages in MTE_COPY_TAGS
 From: Nilay Vaish <nilayvaish@google.com>
-To: catalin.marinas@arm.com, will@kernel.org
-Cc: mark.rutland@arm.com, david@kernel.org, yang@os.amperecomputing.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Nilay Vaish <nilayvaish@google.com>, stable@vger.kernel.org
+To: maz@kernel.org, oupton@kernel.org, catalin.marinas@arm.com
+Cc: fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, 
+	suzuki.poulose@arm.com, yuzenghui@huawei.com, will@kernel.org, 
+	mark.rutland@arm.com, yang@os.amperecomputing.com, david@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Nilay Vaish <nilayvaish@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_141609_695728_5D260BCF 
-X-CRM114-Status: GOOD (  15.78  )
+X-CRM114-CacheID: sfid-20261212_141642_087604_FB179E01 
+X-CRM114-Status: GOOD (  12.53  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -96,66 +98,56 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hugetlb keeps its MTE state in the folio flags only:
-folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
-leaves the tail pages alone. mte_dump_tag_range() nevertheless calls
-page_mte_tagged() on every page it dumps, which tests the per-page flag.
-That is false for every tail page of a hugetlb folio, so a core dump
-has the tags of the head page only and the tags of the rest of the
-folio are missing. page_mte_tagged() also warns when it is called on a
-hugetlb page.
+When KVM_ARM_MTE_COPY_TAGS reads tags from the guest,
+kvm_vm_ioctl_mte_copy_tags() first tests a hugetlb folio with
+folio_test_hugetlb_mte_tagged() and, if the folio is not tagged, falls
+through to page_mte_tagged(). That helper is not meant for hugetlb
+pages and warns on them when CONFIG_DEBUG_VM is enabled. The tags
+returned are still correct: the per-page flag is not set either, so
+zeros are copied out.
 
-Decide on folio_test_hugetlb_mte_tagged() for hugetlb folios, and use
-page_mte_tagged() only for other pages.
+Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
+use page_mte_tagged() only for other pages.
 
-Tested with QEMU (virt,mte=on) by dumping core from a process that has
-a tagged 2 MiB hugetlb page mapped: before the change the warning fires
-and the core file has the tags of 1 of the 512 pages; after it the core
-file has the tags of all 512 and there is no warning.
+Tested with QEMU (virt,mte=on,virtualization=on) by reading the tags of
+a memslot backed by an untagged 2 MiB hugetlb page: before the change
+the warning fires; after it there is none. The tags read from tagged
+and untagged hugetlb and base pages are the same before and after.
 
 Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
 Reported-by: Catalin Marinas <catalin.marinas@arm.com>
 Closes: https://lore.kernel.org/r/axw2cp8WM4Pohou_@arm.com
-Cc: stable@vger.kernel.org
 Signed-off-by: Nilay Vaish <nilayvaish@google.com>
 ---
 
 Notes:
     This patch was written with the help of an AI coding assistant (Gemini).
 
- arch/arm64/kernel/elfcore.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ arch/arm64/kvm/guest.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/kernel/elfcore.c b/arch/arm64/kernel/elfcore.c
-index b735f4c2fe5e..bfae42d63b50 100644
---- a/arch/arm64/kernel/elfcore.c
-+++ b/arch/arm64/kernel/elfcore.c
-@@ -31,6 +31,8 @@ static int mte_dump_tag_range(struct coredump_params *cprm,
+diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
+index ba4570c52a91..941d40bc20f6 100644
+--- a/arch/arm64/kvm/guest.c
++++ b/arch/arm64/kvm/guest.c
+@@ -1045,9 +1045,14 @@ int kvm_vm_ioctl_mte_copy_tags(struct kvm *kvm,
+ 		maddr = page_address(page);
  
- 	for (addr = start; addr < start + len; addr += PAGE_SIZE) {
- 		struct page *page = get_dump_page(addr, &locked);
-+		struct folio *folio;
-+		bool tagged;
- 
- 		/*
- 		 * get_dump_page() returns NULL when encountering an empty
-@@ -46,8 +48,15 @@ static int mte_dump_tag_range(struct coredump_params *cprm,
- 		/*
- 		 * Pages mapped in user space as !pte_access_permitted() (e.g.
- 		 * PROT_EXEC only) may not have the PG_mte_tagged flag set.
-+		 * hugetlb keeps the flag on the folio, not on each page.
- 		 */
--		if (!page_mte_tagged(page)) {
-+		folio = page_folio(page);
-+		if (folio_test_hugetlb(folio))
-+			tagged = folio_test_hugetlb_mte_tagged(folio);
-+		else
-+			tagged = page_mte_tagged(page);
+ 		if (!write) {
+-			if ((folio_test_hugetlb(folio) &&
+-			     folio_test_hugetlb_mte_tagged(folio)) ||
+-			     page_mte_tagged(page))
++			bool tagged;
 +
-+		if (!tagged) {
- 			put_page(page);
- 			dump_skip(cprm, MTE_PAGE_TAG_STORAGE);
- 			continue;
++			if (folio_test_hugetlb(folio))
++				tagged = folio_test_hugetlb_mte_tagged(folio);
++			else
++				tagged = page_mte_tagged(page);
++
++			if (tagged)
+ 				num_tags = mte_copy_tags_to_user(tags, maddr,
+ 							MTE_GRANULES_PER_PAGE);
+ 			else
 
 base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
