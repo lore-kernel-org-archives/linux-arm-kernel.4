@@ -2,72 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041B4606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 13:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FC3606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 13:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ofNNQrgR;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=CPZ6WP5v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QzjOSvjm;
+	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Cl3Bc7Rh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:MIME-Version:
+	Content-Type:Content-Transfer-Encoding:Subject:Cc:To:From:Date:Reply-To:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+EBTWIeYkdlza4UQXiABRH1OEQ4eob2No/z4ThUJA70=; b=ofNNQrgRTGeqbNmIFfAF/w/ByR
-	fPwOotiyG/57rISm/x99qlzJzLpMglfMTNoG8gfriDCnh5mjY20n3FFIAqKM7DMo0SXaJMtLD27N2
-	mbq4vdhJyYipl0fhYOT8kM82iSTbtZ3xJJv97N47KuF/D0jO89X5YMXBIiyP6d3L4IK1TqVdXUmlD
-	FjSWyv7hVW/M64u+z4C13CefObOpF/Z1R6Yaw1VkKP5/yeTrtut48xu35I2tRU5xbCu25xYON57Xh
-	hEhsL2qzGEdGo0ZOO/FlcqXuJniwR6aFaMM7DoBEIPBi8w/1WhM1vzwvpm/u6VdRbYcXKEXYOQZPX
-	OYcSMqbA==;
+	bh=Yfwo4oVrLjt36kXkQfSvIxVzhLOBmHz2gKQqBY+21rg=; b=QzjOSvjmXKBAqieGqzo1Op+U6J
+	vE1FfPb+zPc3lqv3X/Mc3K5b5KUs4sxHanVp52OxLkaHngZEJYDITFTCA4mNEvxzIBJUNJuJ7hHQH
+	g70Yg0C3NEqs1IgHv5cmIolqTo2YiURkqn54ne2JdIn/o4tkx0HsSVw4dsOKw2I0HnXl591frkLn6
+	tpwEXk03RvPvMjalrmncpMUCWoCY6zqDZYzIC+fNUgREqQzGxrVcKQF1obiruZcsh5zUw4oQh4vCb
+	Usjli6u7tAzNml5Y3z8rk/Fz0tcnp9wUqt6HO5odQQwNQ8IOP9+iegK4IrbdzeSxnFCGy/c5gDedx
+	EIgkEDaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcN8M-000000036wV-0roe;
-	Sat, 12 Dec 2026 13:27:30 +0000
-Received: from mail3-relais-sop.national.inria.fr ([192.134.164.104])
+	id 1xcND7-000000037J9-2ecQ;
+	Sat, 12 Dec 2026 13:32:25 +0000
+Received: from mx17.pku.edu.cn ([162.105.129.180] helo=pku.edu.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcN8G-000000036ui-4B9N
+	id 1xcND4-000000037Ih-2ADd
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 13:27:28 +0000
+	Sat, 12 Dec 2026 13:32:24 +0000
+Received: from pku.edu.cn (unknown [120.244.216.120])
+	by mtasvr (Coremail) with SMTP id _____7DwXCzhTB1rm3wDAA--.7996S3;
+	Sat, 12 Dec 2026 21:32:17 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=+EBTWIeYkdlza4UQXiABRH1OEQ4eob2No/z4ThUJA70=;
-  b=CPZ6WP5vzl/AyUlY7TjufYQ34mzoIOj3WOuAlKgSCW0XiV7mzJRnKn+E
-   CzD8qHTyCraYhwGlfVt4SVp2uoLE0yUErq5yhZCXhGFZjLcKgBiojlmf7
-   7sTuH+gp4wQh2hKk4wVTz5s2VBpkrkiruOHpwDNWnlU2JtbfR+YWJO7xm
-   A=;
-X-CSE-ConnectionGUID: RKmouK3oTzuTJCyxZgU2bg==
-X-CSE-MsgGUID: npAotpgnS6mAYo2jBNiVKg==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=Julia.Lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,96,1794870000"; 
-   d="scan'208";a="165493483"
-Received: from i80.paris.inria.fr (HELO i80.paris.inria.fr.) ([128.93.102.196])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 14:27:18 +0100
-From: Julia Lawall <Julia.Lawall@inria.fr>
-To: Daniel Mack <daniel@zonque.org>
-Cc: kernel-janitors@vger.kernel.org,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: mmp-sspa: add missing clk_puts
-Date: Sat, 12 Dec 2026 14:27:11 +0100
-Message-Id: <20261212132711.2610198-1-Julia.Lawall@inria.fr>
-X-Mailer: git-send-email 2.39.5
+	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
+	bh=Yfwo4oVrLjt36kXkQfSvIxVzhLOBmHz2gKQqBY+21rg=; b=Cl3Bc7Rhs+eXF
+	nlXhHFdgRe/5+kz5yIq4iOEmk5Tf0KX2JqiE5FDL7clJ01fQVaK9D+5hcmtgRApC
+	p94mFVxsko9SyVkJdeB9pBsMRce1WNGwoTWhEIb3r5hyFEVygFxGdSJw4KFF5lNP
+	20OGOoVJFtmcl5yJ7oTqdkVOq8Yj+s=
+Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
+ ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:31:16 +0800
+ (GMT+08:00)
+Date: Sat, 12 Dec 2026 21:31:16 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xinyu Wang" <xywang2018@pku.edu.cn>
+To: "Srinivas Kandagatla" <srini@kernel.org>,
+	"Vladimir Zapolskiy" <vz@mleia.com>,
+	linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	yuanfuxie@stu.pku.edu.cn
+Subject: [PATCH] nvmem: lpc18xx-eeprom: disable the clock after nvmem
+ removal
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
+ 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
+X-CM-CTRLMSGS: =?B?fWcIQziH6nJ5xwDR7hwMki1N8jM=
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <4e937563.412e8.1a26a7363c7.Coremail.xywang2018@pku.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID: 5oFpogDHCzGkTB1rDYJwAQ--.19097W
+X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBigAHsU
+X-CM-DELIVERINFO: =?B?xhgi+6aAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
+	76NGDB1V+/qPNYJIXrEi074swDTYtpUvWWucG6UtnGDx68wZocKUXvHSg0NOKf7ZSMAQBm
+	k8XJ8ZMKq9zV8wSw/PDma62VW24oigLyUM5QO7skxx0zk6pMM6WpYsglEZcpeg==
+X-Coremail-Antispam: 1Uk129KBj93XoWxZr4kJFy7uw15JF4Uur45Jwc_yoWrXw4kpF
+	Z3GFyIkrW7tFZ2qr4UAa1UZasrZw4fKay29FnrG3ya9wn8A3sYyFWrtFyDZFy5try8CwsI
+	vr4UJ348ZFW5ZabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
+	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOS7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
+	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
+	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
+	IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vE
+	x4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
+	8IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2Wl
+	Yx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvY0x0EwIxGrwACY4xI67k04243AVAYr7xKoxWlFcxC0VAYjxAxZF0E
+	w4CEw7xC0wACY4xI67k04243AVC20s07MxkIecxEwVAFwVW5GwCF04k20xvY0x0EwIxGrw
+	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
+	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxAIcVC0I7IYx2IY67AKxVW8JVW5Jw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
+	CwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJr1l6V
+	ACY4xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU4DUUDUUUU
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_052726_511259_841BC459 
-X-CRM114-Status: GOOD (  12.17  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261212_053223_163879_BA911901 
+X-CRM114-Status: GOOD (  15.75  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,63 +100,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In the non-OF case, two clocks are gotten without using devm functions.
-Add the corresponding clk_put error handling code, analogous to the
-remove function.
-
-Problem found using Coccinelle.
-
-Fixes: fa375d42f0e5 ("ASoC: mmp: add sspa support")
-Signed-off-by: Julia Lawall <Julia.Lawall@inria.fr>
-
----
- sound/soc/pxa/mmp-sspa.c |   14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/sound/soc/pxa/mmp-sspa.c b/sound/soc/pxa/mmp-sspa.c
-index 8219464e4384..9c6baf496e03 100644
---- a/sound/soc/pxa/mmp-sspa.c
-+++ b/sound/soc/pxa/mmp-sspa.c
-@@ -520,8 +520,8 @@ static int asoc_mmp_sspa_probe(struct platform_device *pdev)
- 
- 		sspa->sysclk = clk_get(NULL, "mmp-sysclk");
- 		if (IS_ERR(sspa->sysclk)) {
--			clk_put(sspa->audio_clk);
--			return PTR_ERR(sspa->sysclk);
-+			ret = PTR_ERR(sspa->sysclk);
-+			goto err_sysclk;
- 		}
- 	}
- 	platform_set_drvdata(pdev, sspa);
-@@ -542,12 +542,20 @@ static int asoc_mmp_sspa_probe(struct platform_device *pdev)
- 	ret = devm_snd_soc_register_component(&pdev->dev, &mmp_sspa_component,
- 					      &mmp_sspa_dai, 1);
- 	if (ret)
--		return ret;
-+		goto err_reg;
- 
- 	pm_runtime_enable(&pdev->dev);
- 	clk_prepare_enable(sspa->audio_clk);
- 
- 	return 0;
-+
-+err_reg:
-+	if (pdev->dev.of_node)
-+		return ret;
-+	clk_put(sspa->sysclk);
-+err_sysclk:
-+	clk_put(sspa->audio_clk);
-+	return ret;
- }
- 
- static void asoc_mmp_sspa_remove(struct platform_device *pdev)
+bHBjMTh4eF9lZXByb21fcmVtb3ZlKCkgZGlzYWJsZXMgdGhlIEVFUFJPTSBjbG9jaywgYnV0IHRo
+ZSBudm1lbSBkZXZpY2UKcmVnaXN0ZXJlZCB3aXRoIGRldm1fbnZtZW1fcmVnaXN0ZXIoKSBpcyBv
+bmx5IHJlbW92ZWQgbGF0ZXIgYnkKZGV2cmVzX3JlbGVhc2VfYWxsKCkuICBUaGUgbnZtZW0gc3lz
+ZnMgYXR0cmlidXRlIHRoZXJlZm9yZSByZW1haW5zCnJlYWRhYmxlIGFmdGVyIHRoZSBjbG9jayBo
+YXMgYmVlbiBkaXNhYmxlZC4gIEEgcmVhZCBpbiB0aGF0IHdpbmRvdyBjYWxscwpscGMxOHh4X2Vl
+cHJvbV9yZWFkKCksIHdoaWNoIHdyaXRlcyB0aGUgUFdSRFdOIHJlZ2lzdGVyIGFuZCByZWFkcyB0
+aGUgZGF0YQpyZWdpc3RlciBvZiBhIGdhdGVkIHBlcmlwaGVyYWwuCgpPbiBhIHJlYWwgTFBDMTh4
+eCB0aGUgZ2F0ZWQgRUVQUk9NIGJsb2NrIGFib3J0cyB0aGUgcmVnaXN0ZXIgYWNjZXNzLiAgSW4K
+dGhlIHRlc3QgZW52aXJvbm1lbnQgdGhlIGNsb2NrIGdhdGUgaXMgbW9kZWxsZWQgYnkgbWFraW5n
+IHRoZSBkcml2ZXIncwppb3JlbWFwKCllZCByZWdpc3RlciB3aW5kb3cgbm9uLXByZXNlbnQgd2hp
+bGUgdGhlIGNsb2NrIGlzIGRpc2FibGVkOyB0aGUKcmVzdWx0aW5nIGFjY2VzcyBpcyBhIGtlcm5l
+bCBwYWdlIGZhdWx0IGluIHRoZSBkcml2ZXI6CgogIEJVRzogdW5hYmxlIHRvIGhhbmRsZSBwYWdl
+IGZhdWx0IGZvciBhZGRyZXNzOiBmZmZmYzkwMDAwMDc3MDE4CiAgI1BGOiBzdXBlcnZpc29yIHdy
+aXRlIGFjY2VzcyBpbiBrZXJuZWwgbW9kZQogICNQRjogZXJyb3JfY29kZSgweDAwMDIpIC0gbm90
+LXByZXNlbnQgcGFnZQogIE9vcHM6IE9vcHM6IDAwMDIgWyM2XSBTTVAgS0FTQU4gTk9QVEkKICBS
+SVA6IDAwMTA6bHBjMTh4eF9lZXByb21fcmVhZCsweDQ3LzB4MjIwIFtudm1lbV9scGMxOHh4X2Vl
+cHJvbV0KICBDYWxsIFRyYWNlOgogICA8VEFTSz4KICAgbHBjMTh4eF9lZXByb21fcmVhZCsweDQ3
+LzB4MjIwIFtudm1lbV9scGMxOHh4X2VlcHJvbV0KICAgX19udm1lbV9yZWdfcmVhZCsweGUzLzB4
+MTcwCiAgIGJpbl9hdHRyX252bWVtX3JlYWQrMHgxMzcvMHgxZDAKICAga2VybmZzX2ZvcF9yZWFk
+X2l0ZXIrMHgzNTQvMHg2MjAKICAgdmZzX3JlYWQrMHg2YzgvMHhiNzAKICAga3N5c19yZWFkKzB4
+ZjQvMHgxYzAKICAgZG9fc3lzY2FsbF82NCsweGRmLzB4NGYwCgpSZWdpc3RlciBhIGRldnJlcyBh
+Y3Rpb24gcmlnaHQgYWZ0ZXIgdGhlIGNsb2NrIGlzIGVuYWJsZWQsIHNvIHRoYXQgdGhlCmNsb2Nr
+IGlzIGRpc2FibGVkIGluIHJldmVyc2Ugb3JkZXIsIGFmdGVyIHRoZSBudm1lbSBkZXZpY2UgaGFz
+IGJlZW4KdW5yZWdpc3RlcmVkLiAgVGhlIGVhcmx5IHByb2JlIGVycm9yIHBhdGhzIHRoYXQgcnVu
+IGJlZm9yZSB0aGUgYWN0aW9uIGlzCnJlZ2lzdGVyZWQga2VlcCB1c2luZyB0aGUgZXhpc3Rpbmcg
+ZXJyX2NsayBsYWJlbC4KCkZpeGVzOiBmMDJmOGFlZTIxMWEgKCJudm1lbTogTlhQIExQQzE4eHgg
+RUVQUk9NIG1lbW9yeSBOVk1FTSBkcml2ZXIiKQpDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwpS
+ZXBvcnRlZC1ieTogWXVhbmZ1IFhpZSA8eXVhbmZ1eGllQHN0dS5wa3UuZWR1LmNuPgpTaWduZWQt
+b2ZmLWJ5OiBYaW55dSBXYW5nIDx4eXdhbmcyMDE4QHBrdS5lZHUuY24+Ci0tLQogZHJpdmVycy9u
+dm1lbS9scGMxOHh4X2VlcHJvbS5jIHwgICAxNSArKysrKysrKysrLS0tLS0KIDEgZmlsZSBjaGFu
+Z2VkLCAxMCBpbnNlcnRpb25zKCspLCA1IGRlbGV0aW9ucygtKQoKVGVzdGVkIG9uIHY3LjQtcmM2
+IHdpdGggQ09ORklHX0tBU0FOPXksIENPTkZJR19ERUJVR19PQkpFQ1RTPXkgYW5kCkNPTkZJR19E
+RUJVR19TSElSUT15IGluIFFFTVUuICBBIHRlc3QgbW9kdWxlIHJlZ2lzdGVycyBhIHBsYXRmb3Jt
+IGRldmljZQpmb3IgbHBjMTh4eC1lZXByb20gd2l0aCB0d28gNCBLaUIgTU1JTyB3aW5kb3dzLCBh
+IGZha2UgImVlcHJvbSIgY2xvY2sgYW5kCmEgZmFrZSByZXNldCBjb250cm9sbGVyLCBhbmQgbW9k
+ZWxzIHRoZSBjbG9jayBnYXRlIGJ5IG1ha2luZyB0aGUgcmVnaXN0ZXIKd2luZG93IG5vbi1wcmVz
+ZW50IHdoZW4gdGhlIGNsb2NrIGlzIGRpc2FibGVkIChhbmQgcmVzdG9yaW5nIGl0IGJlZm9yZQpk
+ZXZyZXMgdW5tYXBzIGl0KS4gIEEgdXNlcnNwYWNlIGxvb3AgcmVhZHMgdGhlIG52bWVtIGF0dHJp
+YnV0ZSB3aGlsZSB0aGUKZHJpdmVyIGlzIHVuYm91bmQuICBXaXRob3V0IHRoaXMgcGF0Y2ggdGhl
+IHBhZ2UgZmF1bHQgYWJvdmUgYXBwZWFycyBpbgozIG9mIDMgcnVuczsgd2l0aCBpdCBhcHBsaWVk
+IHRoZSBzYW1lIHRyaWdnZXIgcHJvZHVjZXMgbm8gZmF1bHQgKDEgcnVuKS4KVGhlIGRyaXZlciBp
+dHNlbGYgaXMgdW5tb2RpZmllZC4gIFRoZSB0ZXN0IG1vZHVsZSBhbmQgdGhlIHJlcHJvZHVjZXIg
+Y2FuCmJlIHByb3ZpZGVkIHByaXZhdGVseS4gIEJ1aWxkIGFuZCBjaGVja3BhdGNoLnBsIC0tc3Ry
+aWN0IGFyZSBjbGVhbi4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL252bWVtL2xwYzE4eHhfZWVwcm9t
+LmMgYi9kcml2ZXJzL252bWVtL2xwYzE4eHhfZWVwcm9tLmMKLS0tIGEvZHJpdmVycy9udm1lbS9s
+cGMxOHh4X2VlcHJvbS5jCisrKyBiL2RyaXZlcnMvbnZtZW0vbHBjMTh4eF9lZXByb20uYwpAQCAt
+MTUwLDYgKzE1MCwxMSBAQCBzdGF0aWMgaW50IGxwYzE4eHhfZWVwcm9tX2dhdGhlcl93cml0ZSh2
+b2lkICpjb250ZXh0LAogfQogCiAKK3N0YXRpYyB2b2lkIGxwYzE4eHhfZWVwcm9tX2Nsa19kaXNh
+YmxlKHZvaWQgKmRhdGEpCit7CisJY2xrX2Rpc2FibGVfdW5wcmVwYXJlKGRhdGEpOworfQorCiBz
+dGF0aWMgc3RydWN0IG52bWVtX2NvbmZpZyBscGMxOHh4X252bWVtX2NvbmZpZyA9IHsKIAkubmFt
+ZSA9ICJscGMxOHh4LWVlcHJvbSIsCiAJLnN0cmlkZSA9IDQsCkBAIC0yMDcsNiArMjEyLDExIEBA
+IHN0YXRpYyBpbnQgbHBjMTh4eF9lZXByb21fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAq
+cGRldikKIAl9CiAKIAllZXByb20tPnZhbF9ieXRlcyA9IDQ7CisJcmV0ID0gZGV2bV9hZGRfYWN0
+aW9uX29yX3Jlc2V0KCZwZGV2LT5kZXYsIGxwYzE4eHhfZWVwcm9tX2Nsa19kaXNhYmxlLAorCQkJ
+CSAgICAgICBlZXByb20tPmNsayk7CisJaWYgKHJldCkKKwkJcmV0dXJuIHJldDsKKwogCWVlcHJv
+bS0+cmVnX2J5dGVzID0gNDsKIAogCS8qCkBAIC0yMzMsMTAgKzI0Myw4IEBAIHN0YXRpYyBpbnQg
+bHBjMTh4eF9lZXByb21fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKIAlscGMx
+OHh4X252bWVtX2NvbmZpZy5wcml2ID0gZWVwcm9tOwogCiAJZWVwcm9tLT5udm1lbSA9IGRldm1f
+bnZtZW1fcmVnaXN0ZXIoZGV2LCAmbHBjMTh4eF9udm1lbV9jb25maWcpOwotCWlmIChJU19FUlIo
+ZWVwcm9tLT5udm1lbSkpIHsKLQkJcmV0ID0gUFRSX0VSUihlZXByb20tPm52bWVtKTsKLQkJZ290
+byBlcnJfY2xrOwotCX0KKwlpZiAoSVNfRVJSKGVlcHJvbS0+bnZtZW0pKQorCQlyZXR1cm4gUFRS
+X0VSUihlZXByb20tPm52bWVtKTsKIAogCXBsYXRmb3JtX3NldF9kcnZkYXRhKHBkZXYsIGVlcHJv
+bSk7CiAKQEAgLTI1MCw5ICsyNTgsNiBAQCBzdGF0aWMgaW50IGxwYzE4eHhfZWVwcm9tX3Byb2Jl
+KHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYpCiAKIHN0YXRpYyB2b2lkIGxwYzE4eHhfZWVw
+cm9tX3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQogewotCXN0cnVjdCBscGMx
+OHh4X2VlcHJvbV9kZXYgKmVlcHJvbSA9IHBsYXRmb3JtX2dldF9kcnZkYXRhKHBkZXYpOwotCi0J
+Y2xrX2Rpc2FibGVfdW5wcmVwYXJlKGVlcHJvbS0+Y2xrKTsKIH0KIAogc3RhdGljIGNvbnN0IHN0
+cnVjdCBvZl9kZXZpY2VfaWQgbHBjMTh4eF9lZXByb21fb2ZfbWF0Y2hbXSA9IHsK
 
 
