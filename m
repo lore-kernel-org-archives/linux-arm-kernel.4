@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACBB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 04:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241B0606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 04:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SfIOT60E;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VsLnoyx9;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U5U6SyzF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,56 +14,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=; b=SfIOT60EPr9swOa+frBEcbGy9v
-	JkVCrSnKf4o0CgJ9js3k1N1pyFKZ5LNPdx6ivuyBhJ5qPR3yrYqfqzfiAKIdWXDTAtOf3xXUCqxF8
-	IKvLa5C8DP910Vrczn5bGqC+ru32dFZZqD5PokyA4EOzNVtXnw+bnQrDfXrseIHAyqc6r5q8RYuky
-	U5niaNCw25zqR3iD/YfbOJkwBDF0xDqPS0mCcyU5Dz4wYHdw3y/k3SpLe4WUBTcQHf2XV2xiGEaXS
-	Gj1Pg5FyLKNTvykX57G8+X5FW8XZk86INRETqhGdFKk+m5T6NJbLNkCkPTWrgva/ekJcBLAlyE7sS
-	Dmzhft9A==;
+	bh=ievG4gtIJZqbxb7kjMwt2Kt3tHlF2aOCfMJtV0YQYdE=; b=VsLnoyx9MQjbchROX28+p1WdnY
+	2CoDXEbXHwY35LL4EX7+pOsTPOmN2ldEvWmw5nTcjkMxL1Ks+YbDicOM9LDkxOWWnwBbnvtEGdm5I
+	yMhbZiHt4RecY5aV0yKplnreCOcDHRsfcOxOAA8iBOxZsQr3hwutghMG2KX4hrzd9QaX+Vglb1x7H
+	gDWBUKmV3eUjqXbjCIjF//vVyVAmP5LuQjD9+ZV8Tnfn0famurcXyGtDLNID14If86FgGZKEkeQ7N
+	AAUKPEF79FnS35cVgUzdwcGHnf0OSCyz2ygIFRfqoWQNNJK2xIduacD+j0C34SDAX1cadcQaIiq8+
+	Z1KADztg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcEv4-00000002Uco-0LDl;
-	Sat, 12 Dec 2026 04:41:14 +0000
+	id 1xcEvR-00000002UhN-18U2;
+	Sat, 12 Dec 2026 04:41:37 +0000
 Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcEv0-00000002UcD-4AaB;
-	Sat, 12 Dec 2026 04:41:12 +0000
+	id 1xcEvO-00000002Ugb-2Un0
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 12 Dec 2026 04:41:35 +0000
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1e336;
-	Sat, 12 Dec 2026 12:41:06 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa204f7;
+	Sat, 12 Dec 2026 12:41:31 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
-	Houlong Wei <houlong.wei@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	linux-media@vger.kernel.org
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org,
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	netdev@vger.kernel.org
+Cc: Quentin Freimanis <quentin@q-lab.dev>,
+	Simon Horman <horms@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: mtk-mdp: set drvdata before registering video device
-Date: Sat, 12 Dec 2026 12:41:04 +0800
-Message-ID: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH net] net: sparx5: set up the injection timer before register_netdev()
+Date: Sat, 12 Dec 2026 12:41:29 +0800
+Message-ID: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2688dff1c03a1kunm301678b410346d
+X-HM-Tid: 0aa2688e616103a1kunmd70c1da31034bc
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUhKVktLHxkZSh9NT0hNSVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGk4dVksfSUwfHRkZSBkdT1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=AEJVDj0BD+l1nNCCnE4ODYMCq8rcYwTRkr5QG+BXyIvYKFf+H7Z26tbGQ3L/I0n7D74C0l/bmhv5ToAVdoeyn5xWw4yS/exODHJiAt7SquyWDkUyGl9178xSbN0mETEpQx0lBwBucxXgdC1n9kq4Mr07DqaiQn4uMFpLzYI41yA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
+	b=U5U6SyzFldcCpPvlEyW0atjsweisILoxFbyBU2Va/0QhgNO1FOgolqcjkXAuTMyphmKdNMZu4n69yfbAWUSSBSC0qkTeZdpSxOIMAN7EnIfzEXKMq0w3xWLNTrpd/W5mdxvF8pntA9jFKw9uWuwcl0jaG+E+zj14DqKlW9S+Myk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ievG4gtIJZqbxb7kjMwt2Kt3tHlF2aOCfMJtV0YQYdE=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_204111_291251_F33F93C6 
-X-CRM114-Status: GOOD (  19.75  )
+X-CRM114-CacheID: sfid-20261211_204134_904345_AFBA8A44 
+X-CRM114-Status: GOOD (  16.73  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,156 +81,98 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_mdp_probe() publishes /dev/videoN by calling
-mtk_mdp_register_m2m_device() before the VPU side is set up:
-mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
-has not run.
+sparx5_register_netdevs() publishes each port netdev with
+register_netdev() and only then calls sparx5_port_inj_timer_setup(),
+which runs hrtimer_setup() on port->inj_timer.  register_netdev()
+releases the rtnl mutex before returning, so once it has returned the
+netdev is visible and the port can be brought up and used from
+userspace while the hrtimer is still all zero: port->inj_timer comes
+from the zeroed netdev private area and nothing else initializes it.
 
-v4l2_device_register(), called just before the m2m registration, has
-already set the platform device drvdata to &mdp->v4l2_dev (it only sets
-it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
-landing in this window therefore reaches mtk_mdp_vpu_register(), which
-takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
--- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
-pointer loads from beyond the end of struct mtk_mdp_dev, into the
-zeroed tail of the surrounding devres allocation, and yields NULL,
-which vpu_ipi_register() dereferences:
+In that window, a transmit that fills the injection queue hits the
+QS_INJ_STATUS watermark in sparx5_inject() and calls
+hrtimer_start() on the uninitialized timer
+(drivers/net/ethernet/microchip/sparx5/sparx5_packet.c:223).  On a
+kernel without CONFIG_DEBUG_OBJECTS_TIMERS this dereferences the NULL
+timer->base in hrtimer_start_range_ns() and oopses; with debugobjects
+enabled it reports "ODEBUG: assert_init not available ... object type:
+hrtimer hint: 0x0" and fixes the object up with a stub timer.  The
+watermark path is only taken with manual injection (fdma_irq <= 0,
+e.g. no "fdma" interrupt in the device tree).
 
-  BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
-  Call Trace:
-   <TASK>
-   vpu_ipi_register+0x32/0xc0 [mtk_vpu]
-   mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
-   mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
-   v4l2_open+0x11a/0x250
-   chrdev_open+0x159/0x370
+Trace from a v7.3 QEMU guest with CONFIG_DEBUG_OBJECTS_TIMERS=y,
+running the unmodified sparx5 driver as an out-of-tree module: a
+kretprobe held the probe for 2 s right after register_netdev() while
+a packet generator drove the xmit path during the hold, and the
+following appeared in 3/3 runs:
+
+ ODEBUG: assert_init not available (active state 0) object: ...
+ WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, CPU#1: kworker/1:2/58
+ Call Trace:
+  <TASK>
+  debug_object_assert_init+0x1c2/0x250
+  hrtimer_start_range_ns+0x34/0x110
+  sparx5_port_xmit_impl+0x681/0x6e0 [sparx5_switch]
+  dev_hard_start_xmit+0xd5/0x3a0
+  sch_direct_xmit+0x182/0x420
   </TASK>
 
-Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
-platform_set_drvdata() before v4l2_device_register(), so the video
-device is only published with the VPU data in place;
-v4l2_device_register() then finds drvdata already set and leaves it
-alone.
+Move sparx5_port_inj_timer_setup() in front of register_netdev().  The
+setup only takes the timer address and a static callback, so it does
+not depend on anything register_netdev() does; the failure path is
+unchanged because a timer that has not been started needs no
+cancellation.
 
-The failure labels move with the code so that each error path undoes
-exactly what the completed steps took: vpu_get_plat_device() holds a
-reference to the VPU device (it looks the VPU up with
-of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
-v4l2_device_register() now falls into a label that releases it with
-platform_device_put() before the workqueues are destroyed, and a
-failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
-first -- it must not call mtk_mdp_unregister_m2m_device() because the
-former frees its own state on failure.
+Found by a static analysis of probe() ordering in network drivers.
 
-Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
+Fixes: f3cad2611a77 ("net: sparx5: add hostmode with phylink support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
- 1 file changed, 20 insertions(+), 19 deletions(-)
+ drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
-device tree, so three test-only modules provide the environment: one
-registers the "mtk-mdp" platform device with a minimal device node, one
-fakes the VPU platform device, and one holds the probe for 1.5 s with a
-kretprobe right after vpu_wdt_reg_handler() returns, which is still
-before platform_set_drvdata().  The natural window is the two statements
-between video_register_device() and platform_set_drvdata(); it was not
-tested by itself -- all runs used the window widened to 1.5 s.  A
-userspace loop opened the published /dev/video2 in that window and
-produced the report above in 3/3 runs.  With the fix applied the same
-test gave no report in 1/1 run, and none of the 525 opens produced the
-driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
-messages.  The patched run used a module built from this exact patch
-(default and W=1 builds, no warnings); the failure-path rollback was
-rechecked against the resources each completed step acquires.
-checkpatch --strict is clean.  The publish/set_drvdata order is
-unchanged on master 07aa4b02beee4a45, where the patch applies; the
-master file differs from the tested v7.3 file only in two
-devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
+Tested in a QEMU guest on a v7.3 kernel with KASAN, lockdep and
+CONFIG_DEBUG_OBJECTS_TIMERS=y, with the sparx5 driver built from the
+unmodified source as an out-of-tree module, bound to a test platform
+device with a hand-built device node and stubbed memory-mapped
+registers.  A kretprobe held the probe for 2 s right after
+register_netdev() and a packet generator drove the xmit path during
+the hold: the ODEBUG report and the WARNING above appeared in 3/3
+runs.  With this patch applied the same test gave no report in 1/1 run
+and the injection timer was only started after being set up.  The
+natural window without the kretprobe hold was not attempted.
+checkpatch --strict is clean apart from a false-positive unknown
+commit id warning for the Fixes: tag.  The order is the same on master
+b3b75d4f18c4, where the patch applies.
 
 A reproducer is available privately on request.
 
-
-
-diff --git a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
-index c065cdede7b0..2ae82f2c897f 100644
---- a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
-+++ b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
-@@ -180,19 +180,6 @@ static int mtk_mdp_probe(struct platform_device *pdev)
- 	}
- 	INIT_WORK(&mdp->wdt_work, mtk_mdp_wdt_worker);
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c
+index b3725cf2dd44..035c0636778b 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c
+@@ -306,6 +306,7 @@ int sparx5_register_netdevs(struct sparx5 *sparx5)
  
--	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
--	if (ret) {
--		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
--		ret = -EINVAL;
--		goto err_dev_register;
--	}
--
--	ret = mtk_mdp_register_m2m_device(mdp);
--	if (ret) {
--		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
--		goto err_m2m_register;
--	}
--
- 	mdp->vpu_dev = vpu_get_plat_device(pdev);
- 	if (!mdp->vpu_dev) {
- 		dev_err(&pdev->dev, "Failed to get vpu device\n");
-@@ -209,10 +196,23 @@ static int mtk_mdp_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, mdp);
- 
-+	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
-+	if (ret) {
-+		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
-+		ret = -EINVAL;
-+		goto err_dev_register;
-+	}
-+
-+	ret = mtk_mdp_register_m2m_device(mdp);
-+	if (ret) {
-+		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
-+		goto err_v4l2_register;
-+	}
-+
- 	ret = vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
- 	if (ret) {
- 		dev_err(&pdev->dev, "Failed to set vb2 dma mag seg size\n");
--		goto err_reg_handler;
-+		goto err_m2m_registered;
- 	}
- 
- 	pm_runtime_enable(dev);
-@@ -220,16 +220,17 @@ static int mtk_mdp_probe(struct platform_device *pdev)
- 
+ 	for (portno = 0; portno < sparx5->data->consts->n_ports; portno++)
+ 		if (sparx5->ports[portno]) {
++			sparx5_port_inj_timer_setup(sparx5->ports[portno]);
+ 			err = register_netdev(sparx5->ports[portno]->ndev);
+ 			if (err) {
+ 				dev_err(sparx5->dev,
+@@ -313,7 +314,6 @@ int sparx5_register_netdevs(struct sparx5 *sparx5)
+ 					portno);
+ 				return err;
+ 			}
+-			sparx5_port_inj_timer_setup(sparx5->ports[portno]);
+ 		}
  	return 0;
- 
--err_reg_handler:
--	platform_device_put(mdp->vpu_dev);
--
--err_vpu_get_dev:
-+err_m2m_registered:
- 	mtk_mdp_unregister_m2m_device(mdp);
- 
--err_m2m_register:
-+err_v4l2_register:
- 	v4l2_device_unregister(&mdp->v4l2_dev);
- 
- err_dev_register:
-+err_reg_handler:
-+	platform_device_put(mdp->vpu_dev);
-+
-+err_vpu_get_dev:
- 	destroy_workqueue(mdp->wdt_wq);
- 
- err_alloc_wdt_wq:
+ }
 -- 
 2.43.0
 
