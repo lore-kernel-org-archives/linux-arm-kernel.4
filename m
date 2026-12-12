@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC4E606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 16:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740AC606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 16:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OMqx+496
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lm1QJmXR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -13,27 +13,27 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sP6yynzjkRJ241ZEnhoHhYSlmaI+Y1XmXktAqHMJ7wo=; b=OMqx+4969cD1KQtgb7n/VeyQ/E
-	oa6okyh0tXYaZjGRlAIHTONFDHJMeWhUk2aCWfk7/C36OHiTOuyKWoKuR3ivES6M+2h5PQ0IyN/VV
-	jGcIUVN1AG8Ff4WQpWPXCWvTnKKsEBtnqZRFF8KihPie2fVGvkyGvUHZEXnfKBQlcAvCoXRYVCycM
-	vimwLng6U2jWCssX8dAvkBCaHXGHkekWF+VBkInA/prfiGOpwPU6Hmnm8mllrmKYlKWcERQJjKFi7
-	qNTPSqkKmSjnAO5Fvz0s/U8nD36KVcsMNafy26yEhRX6QO9NYGf5RKvy3xa/XcRQKZvYu9ZG/q+uG
-	ObTZ0PHA==;
+	bh=fcfLDZZ9Pvd4uKZiifZrA88i6bE9YRMtZvFKYpKfLmE=; b=lm1QJmXRzCknRk7TVnS3GN6il4
+	yT0BlDtA/GOTUWzltIYjjt/a2rQm9x8VCkCcFgE7qTJHOD7SgosYpHU0UvijXuFoBzgdbKDJlLgyD
+	CpKq5qfV5/brrNI0MYlMLDmmi1BTTfwfOsR6FmdVJpPW7vFulCeeOflTJumlDWMLUo4YlwgTDJ9C2
+	JVd9XtMNHiEOsVVYZnLdwOkn7I8Cd5pz7EC4J4MgpH3YMPoHNlCCoN4og79HOW8scEZ6Sp/kuuv32
+	5MwxL+moRtt5G8cHeDLAgayOKD52igdBFZ6Jz2UHdKB+aijKDi7d48QKHWFOTWx8eD8RwdN9JQOsJ
+	SOUKc8Pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPWk-00000003HZO-2c4m;
-	Sat, 12 Dec 2026 16:00:50 +0000
+	id 1xcPWt-00000003HfJ-26gf;
+	Sat, 12 Dec 2026 16:00:59 +0000
 Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPWh-00000003HX7-1O5T;
-	Sat, 12 Dec 2026 16:00:48 +0000
+	id 1xcPWp-00000003Hbt-2wnC;
+	Sat, 12 Dec 2026 16:00:57 +0000
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xcNvc-000000005LT-2JUQ;
-	Sat, 12 Dec 2026 16:00:40 +0000
-Date: Sat, 12 Dec 2026 16:00:37 +0000
+	id 1xcNvk-000000005Lh-3qaL;
+	Sat, 12 Dec 2026 16:00:49 +0000
+Date: Sat, 12 Dec 2026 16:00:46 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Mehdi Djait <mehdi.djait@linux.intel.com>,
 	Michael Riesch <michael.riesch@collabora.com>,
@@ -45,9 +45,8 @@ To: Mehdi Djait <mehdi.djait@linux.intel.com>,
 	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
 Cc: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Subject: [PATCH v2 2/6] media: rockchip: rkcif: write the MIPI interrupt
- enable mask
-Message-ID: <4dab5e29db1e91c4cbba988e373711ba943216e9.1797085955.git.daniel@makrotopia.org>
+Subject: [PATCH v2 3/6] media: rockchip: rkcif: count the MIPI capture errors
+Message-ID: <291c53b6f519310cf03950cfa67858801813a8fc.1797085955.git.daniel@makrotopia.org>
 References: <cover.1797085955.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -55,8 +54,8 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797085955.git.daniel@makrotopia.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_080047_454380_59425AFF 
-X-CRM114-Status: GOOD (  15.65  )
+X-CRM114-CacheID: sfid-20261212_080056_185583_8AEB8154 
+X-CRM114-Status: GOOD (  22.90  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -68,93 +67,317 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UNWANTED_LANGUAGE_BODY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rkcif_mipi_start_streaming() ORs the frame end bits of a stream into
-the interrupt enable register and keeps every other bit it holds. The
-register comes out of the block reset and out of a power domain cycle
-as 0x07ffffff, all 27 sources enabled, but the handler claims the
-interrupt only for a frame end. On an RV1126 at 30 frames per second
-the line counter interrupt alone then raises about a thousand
-interrupts per second, 97 percent of them returned as unhandled. Write
-FIFO overflows on top of that made the kernel disable the interrupt,
-after which frames completed only from the spurious interrupt poll.
+The VICAP MIPI block flags DMA FIFO overflows, a bandwidth shortage and
+an RX FIFO overflow in its interrupt status, but the driver never
+enables these sources and clears the status bits unread, so a capture
+that loses data does so silently.
 
-Keep the sources enabled by the streams of an interface in a mask
-under the register lock, write the register from it at stream start
-and stop, and claim the interrupt whenever the handler has read and
-cleared a status bit.
+Enable the error sources while a stream runs on the interface and count
+every class in a debugfs directory named after the interface. The
+RK3588 lays out the error bits differently and adds a per-ID size
+error; both layouts follow the vendor driver.
 
-Fixes: 1f2353f5a1af ("media: rockchip: rkcif: add support for rk3568 vicap mipi capture")
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
 v2:
-- write the enable register from the streams' mask at stream start and
-  stop, instead of masking it after reset and resume (Michael); this
-  no longer touches rkcif_runtime_suspend()
-- moved after the stop path fix, which adds the register lock
-- v1: https://lore.kernel.org/linux-media/24332831989fde000959b3d3037333f511b95ece.1793702189.git.daniel@makrotopia.org/
+- rebased onto the RK3576 support, which gets no error table
+- v1: https://lore.kernel.org/linux-media/bf877ac0f299655334549304b14fe9fb78d281ef.1793702189.git.daniel@makrotopia.org/
 
- .../platform/rockchip/rkcif/rkcif-capture-mipi.c   | 14 ++++++++------
- .../media/platform/rockchip/rkcif/rkcif-common.h   |  1 +
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ .../rockchip/rkcif/rkcif-capture-mipi.c       | 91 +++++++++++++++++++
+ .../platform/rockchip/rkcif/rkcif-common.h    | 12 +++
+ .../media/platform/rockchip/rkcif/rkcif-dev.c |  5 +
+ .../platform/rockchip/rkcif/rkcif-regs.h      |  2 +
+ 4 files changed, 110 insertions(+)
 
 diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-index 47714bdd9f3f9..a8123c743a705 100644
+index a8123c743a705..cf21260808715 100644
 --- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
 +++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-@@ -920,9 +920,9 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+@@ -7,6 +7,7 @@
+  * Copyright (C) 2025 Collabora, Ltd.
+  */
+ 
++#include <linux/debugfs.h>
+ #include <linux/interrupt.h>
+ 
+ #include <media/mipi-csi2.h>
+@@ -52,6 +53,35 @@
+ 
+ #define RKCIF_MIPI_INT_FRAME0_END(id) BIT(8 + (id) * 2 + 0)
+ #define RKCIF_MIPI_INT_FRAME1_END(id) BIT(8 + (id) * 2 + 1)
++#define RKCIF_MIPI_INT_ALL_END GENMASK(15, 8)
++
++#define RK3568_MIPI_INT_DMA_Y_FIFO_OVERFLOW BIT(16)
++#define RK3568_MIPI_INT_DMA_UV_FIFO_OVERFLOW BIT(17)
++#define RK3568_MIPI_INT_CONFIG_FIFO_OVERFLOW BIT(18)
++#define RK3568_MIPI_INT_BANDWIDTH_LACK BIT(19)
++#define RK3568_MIPI_INT_RX_FIFO_OVERFLOW BIT(20)
++
++#define RK3588_MIPI_INT_DMA_Y_FIFO_OVERFLOW BIT(16)
++#define RK3588_MIPI_INT_DMA_UV_FIFO_OVERFLOW BIT(17)
++#define RK3588_MIPI_INT_BANDWIDTH_LACK BIT(18)
++#define RK3588_MIPI_INT_RX_FIFO_OVERFLOW BIT(19)
++#define RK3588_MIPI_INT_SIZE_ERROR GENMASK(27, 24)
++
++static const struct rkcif_mipi_error rk3568_mipi_errors[] = {
++	{ RK3568_MIPI_INT_DMA_Y_FIFO_OVERFLOW, "dma_y_fifo_overflow" },
++	{ RK3568_MIPI_INT_DMA_UV_FIFO_OVERFLOW, "dma_uv_fifo_overflow" },
++	{ RK3568_MIPI_INT_CONFIG_FIFO_OVERFLOW, "config_fifo_overflow" },
++	{ RK3568_MIPI_INT_BANDWIDTH_LACK, "bandwidth_lack" },
++	{ RK3568_MIPI_INT_RX_FIFO_OVERFLOW, "rx_fifo_overflow" },
++};
++
++static const struct rkcif_mipi_error rk3588_mipi_errors[] = {
++	{ RK3588_MIPI_INT_DMA_Y_FIFO_OVERFLOW, "dma_y_fifo_overflow" },
++	{ RK3588_MIPI_INT_DMA_UV_FIFO_OVERFLOW, "dma_uv_fifo_overflow" },
++	{ RK3588_MIPI_INT_BANDWIDTH_LACK, "bandwidth_lack" },
++	{ RK3588_MIPI_INT_RX_FIFO_OVERFLOW, "rx_fifo_overflow" },
++	{ RK3588_MIPI_INT_SIZE_ERROR, "size_error" },
++};
+ 
+ static const struct rkcif_output_fmt mipi_out_fmts[] = {
+ 	/* YUV formats */
+@@ -454,10 +484,14 @@ rkcif_rk3568_mipi_ctrl0(struct rkcif_stream *stream,
+ const struct rkcif_mipi_match_data rkcif_rk3568_vicap_mipi_match_data = {
+ 	.mipi_num = 1,
+ 	.mipi_ctrl0 = rkcif_rk3568_mipi_ctrl0,
++	.errors = rk3568_mipi_errors,
++	.errors_num = ARRAY_SIZE(rk3568_mipi_errors),
+ 	.regs = {
+ 		[RKCIF_MIPI_CTRL] = 0x20,
+ 		[RKCIF_MIPI_INTEN] = 0xa4,
+ 		[RKCIF_MIPI_INTSTAT] = 0xa8,
++		[RKCIF_MIPI_LINE_CNT_ID0_1] = 0xb4,
++		[RKCIF_MIPI_LINE_CNT_ID2_3] = 0xb8,
+ 	},
+ 	.regs_id = {
+ 		[RKCIF_ID0] = {
+@@ -701,10 +735,14 @@ rkcif_rk3588_mipi_ctrl0(struct rkcif_stream *stream,
+ const struct rkcif_mipi_match_data rkcif_rk3588_vicap_mipi_match_data = {
+ 	.mipi_num = 6,
+ 	.mipi_ctrl0 = rkcif_rk3588_mipi_ctrl0,
++	.errors = rk3588_mipi_errors,
++	.errors_num = ARRAY_SIZE(rk3588_mipi_errors),
+ 	.regs = {
+ 		[RKCIF_MIPI_CTRL] = 0x20,
+ 		[RKCIF_MIPI_INTEN] = 0x74,
+ 		[RKCIF_MIPI_INTSTAT] = 0x78,
++		[RKCIF_MIPI_LINE_CNT_ID0_1] = 0x84,
++		[RKCIF_MIPI_LINE_CNT_ID2_3] = 0x88,
+ 	},
+ 	.regs_id = {
+ 		[RKCIF_ID0] = {
+@@ -873,6 +911,50 @@ rkcif_mipi_stream_read(struct rkcif_stream *stream, unsigned int index)
+ 	return readl(stream->rkcif->base_addr + addr);
+ }
+ 
++static u32 rkcif_mipi_error_mask(struct rkcif_interface *interface)
++{
++	const struct rkcif_mipi_match_data *match_data =
++		interface->rkcif->match_data->mipi;
++	unsigned int i;
++	u32 mask = 0;
++
++	for (i = 0; i < match_data->errors_num; i++)
++		mask |= match_data->errors[i].mask;
++
++	return mask;
++}
++
++static void rkcif_mipi_handle_errors(struct rkcif_interface *interface,
++				     u32 intstat)
++{
++	const struct rkcif_mipi_match_data *match_data =
++		interface->rkcif->match_data->mipi;
++	unsigned int i;
++
++	intstat &= rkcif_mipi_error_mask(interface);
++	if (!intstat)
++		return;
++
++	for (i = 0; i < match_data->errors_num; i++)
++		if (intstat & match_data->errors[i].mask)
++			interface->error_count[i]++;
++}
++
++static void rkcif_mipi_debugfs_init(struct rkcif_interface *interface)
++{
++	const struct rkcif_mipi_match_data *match_data =
++		interface->rkcif->match_data->mipi;
++	struct dentry *parent = interface->rkcif->debugfs_dir;
++	unsigned int i;
++
++	interface->debugfs_dir = debugfs_create_dir(interface->sd.name, parent);
++
++	for (i = 0; i < match_data->errors_num; i++)
++		debugfs_create_ulong(match_data->errors[i].name, 0444,
++				     interface->debugfs_dir,
++				     &interface->error_count[i]);
++}
++
+ static void rkcif_mipi_queue_buffer(struct rkcif_stream *stream,
+ 				    unsigned int index)
+ {
+@@ -918,6 +1000,7 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+ 
+ 	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
  	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
++	int_mask |= rkcif_mipi_error_mask(interface);
  
  	scoped_guard(spinlock_irqsave, &interface->irq_reg_lock) {
--		int_temp = rkcif_mipi_read(interface, RKCIF_MIPI_INTEN);
--		int_temp |= int_mask;
--		rkcif_mipi_write(interface, RKCIF_MIPI_INTEN, int_temp);
-+		interface->irq_en |= int_mask;
-+		rkcif_mipi_write(interface, RKCIF_MIPI_INTEN,
-+				 interface->irq_en);
- 
- 		int_temp = rkcif_mipi_read(interface, RKCIF_MIPI_INTSTAT);
- 		int_temp &= ~int_mask;
-@@ -960,9 +960,9 @@ static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
- 	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
+ 		interface->irq_en |= int_mask;
+@@ -961,6 +1044,8 @@ static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
  
  	scoped_guard(spinlock_irqsave, &interface->irq_reg_lock) {
--		int_temp = rkcif_mipi_read(interface, RKCIF_MIPI_INTEN);
--		int_temp &= ~int_mask;
--		rkcif_mipi_write(interface, RKCIF_MIPI_INTEN, int_temp);
-+		interface->irq_en &= ~int_mask;
-+		rkcif_mipi_write(interface, RKCIF_MIPI_INTEN,
-+				 interface->irq_en);
+ 		interface->irq_en &= ~int_mask;
++		if (!(interface->irq_en & RKCIF_MIPI_INT_ALL_END))
++			interface->irq_en &= ~rkcif_mipi_error_mask(interface);
+ 		rkcif_mipi_write(interface, RKCIF_MIPI_INTEN,
+ 				 interface->irq_en);
  
- 		int_temp = rkcif_mipi_read(interface, RKCIF_MIPI_INTSTAT);
- 		int_temp &= ~int_mask;
-@@ -993,6 +993,8 @@ irqreturn_t rkcif_mipi_isr(int irq, void *ctx)
+@@ -996,6 +1081,8 @@ irqreturn_t rkcif_mipi_isr(int irq, void *ctx)
+ 		if (intstat)
+ 			ret = IRQ_HANDLED;
  
- 		intstat = rkcif_mipi_read(interface, RKCIF_MIPI_INTSTAT);
- 		rkcif_mipi_write(interface, RKCIF_MIPI_INTSTAT, intstat);
-+		if (intstat)
-+			ret = IRQ_HANDLED;
- 
++		rkcif_mipi_handle_errors(interface, intstat);
++
  		for (unsigned int j = 0; j < interface->streams_num; j++) {
  			struct rkcif_stream *stream = &interface->streams[j];
+ 
+@@ -1039,6 +1126,8 @@ int rkcif_mipi_register(struct rkcif_device *rkcif)
+ 		if (ret)
+ 			continue;
+ 
++		rkcif_mipi_debugfs_init(interface);
++
+ 		for (unsigned int j = 0; j < RKCIF_ID_MAX; j++) {
+ 			struct rkcif_stream *stream = &interface->streams[j];
+ 
+@@ -1066,6 +1155,7 @@ int rkcif_mipi_register(struct rkcif_device *rkcif)
+ 		for (unsigned int j = 0; j < interface->streams_num; j++)
+ 			rkcif_stream_unregister(&interface->streams[j]);
+ 
++		debugfs_remove_recursive(interface->debugfs_dir);
+ 		rkcif_interface_unregister(interface);
+ 	}
+ 	return ret;
+@@ -1083,6 +1173,7 @@ void rkcif_mipi_unregister(struct rkcif_device *rkcif)
+ 		for (unsigned int j = 0; j < interface->streams_num; j++)
+ 			rkcif_stream_unregister(&interface->streams[j]);
+ 
++		debugfs_remove_recursive(interface->debugfs_dir);
+ 		rkcif_interface_unregister(interface);
+ 	}
+ }
 diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-common.h b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-index 6bc6907624e46..7f145d5a784d0 100644
+index 7f145d5a784d0..91301b3c7050b 100644
 --- a/drivers/media/platform/rockchip/rkcif/rkcif-common.h
 +++ b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-@@ -200,6 +200,7 @@ struct rkcif_interface {
+@@ -28,6 +28,7 @@
  
+ #define RKCIF_DRIVER_NAME "rockchip-cif"
+ #define RKCIF_CLK_MAX	  8
++#define RKCIF_MIPI_ERRORS_MAX 5
+ 
+ enum rkcif_format_type {
+ 	RKCIF_FMT_TYPE_INVALID,
+@@ -198,6 +199,9 @@ struct rkcif_interface {
+ 		struct rkcif_dvp dvp;
+ 	};
+ 
++	struct dentry *debugfs_dir;
++	unsigned long error_count[RKCIF_MIPI_ERRORS_MAX];
++
  	/* interrupt enable and status are shared by the streams of a block */
  	spinlock_t irq_reg_lock;
-+	u32 irq_en;
- 
+ 	u32 irq_en;
+@@ -205,6 +209,11 @@ struct rkcif_interface {
  	void (*set_crop)(struct rkcif_stream *stream, u16 left, u16 top);
  };
+ 
++struct rkcif_mipi_error {
++	u32 mask;
++	const char *name;
++};
++
+ struct rkcif_mipi_match_data {
+ 	unsigned int mipi_num;
+ 	unsigned int regs[RKCIF_MIPI_REGISTER_MAX];
+@@ -213,6 +222,8 @@ struct rkcif_mipi_match_data {
+ 			  const struct rkcif_output_fmt *active_out_fmt);
+ 	u32 (*mipi_ctrl1)(struct rkcif_stream *stream,
+ 			  const struct rkcif_output_fmt *active_out_fmt);
++	const struct rkcif_mipi_error *errors;
++	unsigned int errors_num;
+ 	struct {
+ 		unsigned int offset;
+ 	} blocks[RKCIF_MIPI_MAX - RKCIF_MIPI_BASE];
+@@ -251,6 +262,7 @@ struct rkcif_device {
+ 	struct media_device media_dev;
+ 	struct v4l2_device v4l2_dev;
+ 	struct v4l2_async_notifier notifier;
++	struct dentry *debugfs_dir;
+ };
+ 
+ #endif
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-dev.c b/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
+index 2a5758776b3e4..1356180016322 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
+@@ -10,6 +10,7 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/debugfs.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+ #include <linux/mfd/syscon.h>
+@@ -252,6 +253,8 @@ static int rkcif_probe(struct platform_device *pdev)
+ 	v4l2_async_nf_init(&rkcif->notifier, &rkcif->v4l2_dev);
+ 	rkcif->notifier.ops = &rkcif_notifier_ops;
+ 
++	rkcif->debugfs_dir = debugfs_create_dir(dev_name(dev), NULL);
++
+ 	ret = rkcif_register(rkcif);
+ 	if (ret) {
+ 		dev_err(dev, "failed to register media entities: %d\n", ret);
+@@ -267,6 +270,7 @@ static int rkcif_probe(struct platform_device *pdev)
+ err_rkcif_unregister:
+ 	rkcif_unregister(rkcif);
+ err_notifier_cleanup:
++	debugfs_remove_recursive(rkcif->debugfs_dir);
+ 	v4l2_async_nf_cleanup(&rkcif->notifier);
+ 	media_device_unregister(&rkcif->media_dev);
+ err_v4l2_dev_unregister:
+@@ -283,6 +287,7 @@ static void rkcif_remove(struct platform_device *pdev)
+ 
+ 	v4l2_async_nf_unregister(&rkcif->notifier);
+ 	rkcif_unregister(rkcif);
++	debugfs_remove_recursive(rkcif->debugfs_dir);
+ 	v4l2_async_nf_cleanup(&rkcif->notifier);
+ 	media_device_unregister(&rkcif->media_dev);
+ 	v4l2_device_unregister(&rkcif->v4l2_dev);
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-regs.h b/drivers/media/platform/rockchip/rkcif/rkcif-regs.h
+index 0460e963b1549..67a5fa89c47ba 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-regs.h
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-regs.h
+@@ -132,6 +132,8 @@ enum rkcif_mipi_register_index {
+ 	RKCIF_MIPI_CTRL,
+ 	RKCIF_MIPI_INTEN,
+ 	RKCIF_MIPI_INTSTAT,
++	RKCIF_MIPI_LINE_CNT_ID0_1,
++	RKCIF_MIPI_LINE_CNT_ID2_3,
+ 	RKCIF_MIPI_REGISTER_MAX
+ };
+ 
 -- 
 2.56.1
 
