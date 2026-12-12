@@ -2,86 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9822A606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 04:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACBB606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 04:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Am7GSI2k;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KbHA6wrf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SfIOT60E;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=so5L26jaUUtljAK6uFP/DF1DEa5mFJkMMs6gfjJw2ng=; b=Am7GSI2ko2nFUPJz6iZWHf4Mle
-	WmUZCN0aZ3PHLEsk7vrxg7aTYhzppYKhc7fyolamdb3n3PlLHmKrjA65+i5/P4QfL63iMhGJGEvgH
-	wC4BehHsIDpkJoO37J+bxtx5Rm3sNUrFzC0V3LlvJFbZ6GLN5K0OUU9TTKvjjTVld3Rj4zCm1nMIx
-	87Fo0hs6IKJw6CgK/9FPdAjQdtwqMLM3lEeuyswlmXjdwND8MTF2LEGsG/Nc7wihW1d5nL3RaCpOg
-	F7hZCa8cPJ5Sij6OX0CzBxn2rH5v7/mm2UVYYddmpqizpUyfiooPOizLVhhpHd+mjGZdmEBS0AHQp
-	vJucbNkA==;
+	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=; b=SfIOT60EPr9swOa+frBEcbGy9v
+	JkVCrSnKf4o0CgJ9js3k1N1pyFKZ5LNPdx6ivuyBhJ5qPR3yrYqfqzfiAKIdWXDTAtOf3xXUCqxF8
+	IKvLa5C8DP910Vrczn5bGqC+ru32dFZZqD5PokyA4EOzNVtXnw+bnQrDfXrseIHAyqc6r5q8RYuky
+	U5niaNCw25zqR3iD/YfbOJkwBDF0xDqPS0mCcyU5Dz4wYHdw3y/k3SpLe4WUBTcQHf2XV2xiGEaXS
+	Gj1Pg5FyLKNTvykX57G8+X5FW8XZk86INRETqhGdFKk+m5T6NJbLNkCkPTWrgva/ekJcBLAlyE7sS
+	Dmzhft9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcEeo-00000002TWy-1fGt;
-	Sat, 12 Dec 2026 04:24:26 +0000
-Received: from mail.alien8.de ([65.109.113.108])
+	id 1xcEv4-00000002Uco-0LDl;
+	Sat, 12 Dec 2026 04:41:14 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcEek-00000002TVI-36kR
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 04:24:25 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 6194440E0225;
-	Sat, 12 Dec 2026 04:24:16 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id I_CKRSeyeSzX; Sat, 12 Dec 2026 04:24:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797049452; bh=so5L26jaUUtljAK6uFP/DF1DEa5mFJkMMs6gfjJw2ng=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=KbHA6wrfZfi0mSaDEuo/PpjWwMveiEln3x+AXblqL7RCIvepoYNQsF73m9I+nqGF8
-	 yfCLAhtIDF/qOgyHatdxQh/rG0xEpDj4W6Rx60vdIey5CiiLoVRRC4Oq2EUhkUgi3O
-	 1V/xHE+nHdtEjW59K0Q1BgJn3kcoONeYkf8vmUKGktp3VPSeAQzFAfEjyPSi4FH9OT
-	 qpDxTDMezLl2M06qaU/cHOf5eFNk/XdXF30ojVKLz/elCXE0JPJpi3yDLNXMphaRU2
-	 TdGOABFeWiIjRoZhw7C0wTvfsri2uWJAn2RVdD6ZmsOwjhaAWL8iWk9gmCtcwZILYL
-	 owd+tIbA2P6JwKFMIPImqDFgIDb5CzgDlDFTCYVGTqoDS/3qjWF4pRiZG9kUlcH46t
-	 7Rj1Xp/n7AOyEiR8XlZNC21S4+nKWPoqUqcBBxPCPny50/pATo6XL32DfQ+Ch33ny6
-	 mdICNi3fHLhRlMILGnY56W3WXwSWffLYG2zF2H8WXp3TUsES1kNQbDwd6sJSDd9YmK
-	 dKxzaUDMJ1O3hVPwpVbXHHP0f3GdZpGq72+yk8NAt34I9YBr5Bj1F2cY5Vkiy1VyGC
-	 T07L7eUhGrzdnmhb89FXwdBVg+Wvc+yUKMJopTdhERAtK8UDi+5GT/MHedh0KvzBX6
-	 sZ8x+Hqvu+VUfXqlGb67Ilpg=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DF88D40E00DC;
-	Sat, 12 Dec 2026 04:23:57 +0000 (UTC)
-Date: Fri, 11 Dec 2026 20:23:54 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Tony Luck <tony.luck@intel.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
-Subject: Re: [PATCH v9 09/10] EDAC/aspeed: Add AST2700 support
-Message-ID: <20261212042354.GFaxzMWjErptOmzAZx@fat_crate.local>
-References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
- <20261211-edac-v9-9-c8fa9101bb42@aspeedtech.com>
- <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
+	id 1xcEv0-00000002UcD-4AaB;
+	Sat, 12 Dec 2026 04:41:12 +0000
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1e336;
+	Sat, 12 Dec 2026 12:41:06 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: mtk-mdp: set drvdata before registering video device
+Date: Sat, 12 Dec 2026 12:41:04 +0800
+Message-ID: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2688dff1c03a1kunm301678b410346d
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUhKVktLHxkZSh9NT0hNSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=AEJVDj0BD+l1nNCCnE4ODYMCq8rcYwTRkr5QG+BXyIvYKFf+H7Z26tbGQ3L/I0n7D74C0l/bmhv5ToAVdoeyn5xWw4yS/exODHJiAt7SquyWDkUyGl9178xSbN0mETEpQx0lBwBucxXgdC1n9kq4Mr07DqaiQn4uMFpLzYI41yA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_202423_001320_BD2194C3 
-X-CRM114-Status: GOOD (  20.15  )
+X-CRM114-CacheID: sfid-20261211_204111_291251_F33F93C6 
+X-CRM114-Status: GOOD (  19.75  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,55 +75,160 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 10:51:51PM -0800, Borislav Petkov wrote:
-> On Fri, Dec 11, 2026 at 11:06:21AM +0800, Ryan Chen wrote:
-> > Add support for the memory controller in the Aspeed AST2700.
-> > 
-> > Unmask only the ECC interrupts and mask everything else, rather than
-> > trust whatever mask was left set, since the driver doesn't handle the
-> > other events on that line.
-> > 
-> > Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
-> > ---
-> > Changes in v9:
-> > - Report errors through count_errors() and mark the AST2700 as having a
-> >   single address register.
-> > - Also clear the interrupt of every error whose counter is non-zero, so
-> >   that an error counted after the status was read isn't reported twice,
-> >   as reported by Sashiko.
-> > - Retest and update the log below.
-> > 
-> > Tested on an AST2700 by injecting a correctable error with the memory
-> > controller's error injection; the failure address is above 4 GiB:
-> > 
-> >   # mw 12c00000 1688a8a8; mw 12c00080 31
-> >   EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x406043 offset:0x510 grain:16 syndrome:0x0)
-> > 
-> > Each injected error raised one interrupt and was reported once, and
-> > the interrupt status and error counters read back as zero afterwards.
-> > ---
-> >  drivers/edac/aspeed_edac.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 76 insertions(+)
-> 
-> Sashiko has a question here:
-> 
-> https://sashiko.dev/#/message/sashiko-outbox-262515%40kernel.org
+mtk_mdp_probe() publishes /dev/videoN by calling
+mtk_mdp_register_m2m_device() before the VPU side is set up:
+mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
+has not run.
 
-In any case, all but this one enabling AST2700, queued.
+v4l2_device_register(), called just before the m2m registration, has
+already set the platform device drvdata to &mdp->v4l2_dev (it only sets
+it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
+landing in this window therefore reaches mtk_mdp_vpu_register(), which
+takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
+-- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
+pointer loads from beyond the end of struct mtk_mdp_dev, into the
+zeroed tail of the surrounding devres allocation, and yields NULL,
+which vpu_ipi_register() dereferences:
 
-Thx.
+  BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+  Call Trace:
+   <TASK>
+   vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+   mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
+   mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
+   v4l2_open+0x11a/0x250
+   chrdev_open+0x159/0x370
+  </TASK>
 
+Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
+platform_set_drvdata() before v4l2_device_register(), so the video
+device is only published with the VPU data in place;
+v4l2_device_register() then finds drvdata already set and leaves it
+alone.
+
+The failure labels move with the code so that each error path undoes
+exactly what the completed steps took: vpu_get_plat_device() holds a
+reference to the VPU device (it looks the VPU up with
+of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
+v4l2_device_register() now falls into a label that releases it with
+platform_device_put() before the workqueues are destroyed, and a
+failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
+first -- it must not call mtk_mdp_unregister_m2m_device() because the
+former frees its own state on failure.
+
+Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
+device tree, so three test-only modules provide the environment: one
+registers the "mtk-mdp" platform device with a minimal device node, one
+fakes the VPU platform device, and one holds the probe for 1.5 s with a
+kretprobe right after vpu_wdt_reg_handler() returns, which is still
+before platform_set_drvdata().  The natural window is the two statements
+between video_register_device() and platform_set_drvdata(); it was not
+tested by itself -- all runs used the window widened to 1.5 s.  A
+userspace loop opened the published /dev/video2 in that window and
+produced the report above in 3/3 runs.  With the fix applied the same
+test gave no report in 1/1 run, and none of the 525 opens produced the
+driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
+messages.  The patched run used a module built from this exact patch
+(default and W=1 builds, no warnings); the failure-path rollback was
+rechecked against the resources each completed step acquires.
+checkpatch --strict is clean.  The publish/set_drvdata order is
+unchanged on master 07aa4b02beee4a45, where the patch applies; the
+master file differs from the tested v7.3 file only in two
+devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
+
+A reproducer is available privately on request.
+
+
+
+diff --git a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
+index c065cdede7b0..2ae82f2c897f 100644
+--- a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
++++ b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
+@@ -180,19 +180,6 @@ static int mtk_mdp_probe(struct platform_device *pdev)
+ 	}
+ 	INIT_WORK(&mdp->wdt_work, mtk_mdp_wdt_worker);
+ 
+-	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
+-	if (ret) {
+-		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
+-		ret = -EINVAL;
+-		goto err_dev_register;
+-	}
+-
+-	ret = mtk_mdp_register_m2m_device(mdp);
+-	if (ret) {
+-		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
+-		goto err_m2m_register;
+-	}
+-
+ 	mdp->vpu_dev = vpu_get_plat_device(pdev);
+ 	if (!mdp->vpu_dev) {
+ 		dev_err(&pdev->dev, "Failed to get vpu device\n");
+@@ -209,10 +196,23 @@ static int mtk_mdp_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, mdp);
+ 
++	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
++	if (ret) {
++		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
++		ret = -EINVAL;
++		goto err_dev_register;
++	}
++
++	ret = mtk_mdp_register_m2m_device(mdp);
++	if (ret) {
++		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
++		goto err_v4l2_register;
++	}
++
+ 	ret = vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Failed to set vb2 dma mag seg size\n");
+-		goto err_reg_handler;
++		goto err_m2m_registered;
+ 	}
+ 
+ 	pm_runtime_enable(dev);
+@@ -220,16 +220,17 @@ static int mtk_mdp_probe(struct platform_device *pdev)
+ 
+ 	return 0;
+ 
+-err_reg_handler:
+-	platform_device_put(mdp->vpu_dev);
+-
+-err_vpu_get_dev:
++err_m2m_registered:
+ 	mtk_mdp_unregister_m2m_device(mdp);
+ 
+-err_m2m_register:
++err_v4l2_register:
+ 	v4l2_device_unregister(&mdp->v4l2_dev);
+ 
+ err_dev_register:
++err_reg_handler:
++	platform_device_put(mdp->vpu_dev);
++
++err_vpu_get_dev:
+ 	destroy_workqueue(mdp->wdt_wq);
+ 
+ err_alloc_wdt_wq:
 -- 
-Regards/Gruss,
-    Boris.
+2.43.0
 
-https://people.kernel.org/tglx/notes-about-netiquette
 
