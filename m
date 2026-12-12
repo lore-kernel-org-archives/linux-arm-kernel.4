@@ -2,63 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1F3606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 16:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9073606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 16:08:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uG7tYwUK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2eSsf7x5;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J428J+Ir
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bCPQEgXUh9oguPxlYdv7Z2hXwX1Yit2KPWglASjhHF0=; b=uG7tYwUKEI1tMkpj0xbHAvsIXP
-	Bxa5XeAFmvo/3YyJArcwTEyCBiOfmMaqSL9HQ/fzehbBcIwGcGc+xRrnArcm978i2LmZZXc5eInPH
-	JJgrPHlGk+nWfEN+wfNXvMyGm/ABEoXvj05qHMGAaDSlk2n2jVxDWXArEznJFNmD/RcKhfBPep5m8
-	CIhKa+OBSQFpz9oIiGJ+3Rr/QNdk92WRtILYfeJOylAEsGsSuJIbhMv5XexaEqDUSMd76tcVnmJQq
-	eSqKOVhFkk4i+3tRGyOftQyAhtLS+A6tDlFM/SNOQ86C7HilRpCWBHn3Pbgp1PQaXFyhFxS8eZKZe
-	4keM9bsA==;
+	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=; b=2eSsf7x5Bd9NbMHgefyuf3LbyB
+	Tuxje7rA3rHdYjkN4ke3POP1xejs/X/IGEzNsrJ9oE1dYI9Ikh5JCDxTrOxUI1nqL93NLKqf5sa8I
+	etxP1rkz2N6O/fsWYg1gIGVPisXxf+xNKIl+Ij5eruKMd+SIgY01L+JUOwICyJNs+QwqS8gm/Wnj4
+	P7dHOFOLnBRo6AqkpZaUduYvQGCxLqDbh+5trsjomGMRZ3j7Q8gAHW1tQlt5qYyyM1FmzHh1XovwQ
+	QKrlXAFYJaEtnAPi3nDsWxDvyK0FoOrFYSZgG65fRLud+pzP772phUF1p6kX66pBPf9YBZZex9yHs
+	lebJBvXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPaJ-00000003IhA-1gya;
-	Sat, 12 Dec 2026 16:04:31 +0000
-Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
+	id 1xcPdi-00000003J0C-3FmO;
+	Sat, 12 Dec 2026 16:08:02 +0000
+Received: from mail-43167.protonmail.ch ([185.70.43.167])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPaG-00000003Igd-1llW;
-	Sat, 12 Dec 2026 16:04:29 +0000
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xcNzB-000000005NJ-2aaH;
-	Sat, 12 Dec 2026 16:04:21 +0000
-Date: Sat, 12 Dec 2026 16:04:19 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Mehdi Djait <mehdi.djait@linux.intel.com>
-Cc: Michael Riesch <michael.riesch@collabora.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/6] media: rockchip: rkcif: fix the MIPI stop path
- locking
-Message-ID: <ax1wg_L24sdZxb26@makrotopia.org>
-References: <cover.1793702189.git.daniel@makrotopia.org>
- <744eeec346f96d580a9215c657951f5a737e734e.1793702189.git.daniel@makrotopia.org>
- <avstwwwxx0KrGe23@mdjait-mobl>
+	id 1xcPdf-00000003IzB-1OiA
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 12 Dec 2026 16:08:01 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797091674; x=1797350874;
+	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=J428J+IrdVFeJNeoQy6dpAxY1kdVTCOGf4hRiHtbSKhVJmAPRhyh7xk2M88CmeqK3
+	 R9PzBhkkBS9v8b8Xhygfz6i/X7GfmXacm1dY61F0GY+arn7RDld2a1AC2ctGwuMOBV
+	 PW7AMjF0ftd/NlyIdbPz1eVo1HXkCdeqw4QgulwgNcPrw9e8MxeOt0pBLtdoCQTlZX
+	 wNgvNjyxF4at8YY7UZCpyB6P05NGedv5j0feNZwc+JOdSLTK1R+Hng9CvKbgs+pJFb
+	 dIkBCTvwSkGfDl6bfp8hVk97CE/lAjWcF6Rz0fB/9f+ubc87/EktVI62I9mkLN7bs9
+	 wgBf0Xz4FgcZg==
+Date: Sat, 12 Dec 2026 16:07:42 +0000
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+From: John <therealgraysky@proton.me>
+Cc: Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, SkyLake Huang <SkyLake.Huang@mediatek.com>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: [PATCH net-next] net: phy: mediatek: add LED polarity support for MT7988
+Message-ID: <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
+Feedback-ID: 47473199:user:proton
+X-Pm-Message-ID: caaa4ff79fc4b1d8039db49cd92f237f4026fb6b
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <avstwwwxx0KrGe23@mdjait-mobl>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_080428_508394_7992988F 
-X-CRM114-Status: GOOD (  16.63  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261212_080759_584188_117504DF 
+X-CRM114-Status: GOOD (  12.80  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,35 +66,92 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mehdi,
+From: John Audia <therealgraysky@proton.me>
+The MT7988 built-in GbE PHY driver sets each LED's polarity at probe
+time: LED0 from the bootstrap value of its pin and LED1 from a fixed
+mask. Boards whose LED wiring doesn't match end up with LEDs lit while
+the link is down, e.g. when a strap level is set by a resistor rather
+than by the LED on that pin. The generic DT "active-low" and
+"active-high" properties can't correct this, because the driver has
+no .led_polarity_set and of_phy_led() then fails the PHY probe.
 
-On Mon, Nov 16, 2026 at 05:25:52PM +0100, Mehdi Djait wrote:
-> Could you please add this to this patch to fix the timeout issue when
-> stopping the stream: I sent a patch series to fix some issues on the
-> rkcif driver.
->
-> I fixed also the stop stream timeout issue and then I saw
-> that it is quite similar to your patch.
->
-> You can give this a test and tell me how it goes:
+Add .led_polarity_set for MT7988. phylib calls it from of_phy_leds()
+after the driver probe, so a DT polarity overrides the probe-time
+value. LEDs without a polarity property are unchanged.
 
-Thanks, it is folded into v2 1/6 with your Suggested-by. The two
-belong together: with the source stopped after the wait, every stop
-completes from the interrupt handler, which is exactly the path that
-took the state mutex.
+On MT7988, MTK_PHY_LED_ON_POLARITY set means active-high. The
+bootstrap code sets it when the strap reads 0, i.e. when the LED pulls
+the pin to GND and must be driven high to light, and the Airoha
+EN8811H uses the same sense. AN7581 uses the opposite sense, so the
+two callbacks are kept separate.
 
-Tested on an RV1126 with an IMX415: from the last frame to the exit of
-cam, a stop took 1.13-1.21 s before, the rkcif one second timeout
-included, and 0.11-0.14 s with the change; the slower stops that
-remain come from an out-of-tree ISP driver further down that pipeline.
-Ten service restarts and a forced line slip with the restart from
-patch 4 ran clean, and the interrupt stayed free of unhandled
-counts.
+Signed-off-by: John Audia <therealgraysky@proton.me>
+---
+ drivers/net/phy/mediatek/mtk-ge-soc.c | 31 +++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediat=
+ek/mtk-ge-soc.c
+index 9ba2a812c52e..026ac20d5fe7 100644
+--- a/drivers/net/phy/mediatek/mtk-ge-soc.c
++++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
+@@ -1329,6 +1329,36 @@ static int mt7988_phy_fix_leds_polarities(struct phy=
+_device *phydev)
+ =09return 0;
+ }
+=20
++/* On MT7988, MTK_PHY_LED_ON_POLARITY set means the LED is active-high,
++ * matching the bootstrap logic above. This is the opposite of the sense
++ * used by an7581_phy_led_polarity_set().
++ */
++static int mt7988_phy_led_polarity_set(struct phy_device *phydev, int inde=
+x,
++=09=09=09=09       unsigned long modes)
++{
++=09u16 val =3D 0;
++=09u32 mode;
++
++=09if (index >=3D MTK_PHY_MAX_LEDS)
++=09=09return -EINVAL;
++
++=09for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
++=09=09switch (mode) {
++=09=09case PHY_LED_ACTIVE_HIGH:
++=09=09=09val =3D MTK_PHY_LED_ON_POLARITY;
++=09=09=09break;
++=09=09case PHY_LED_ACTIVE_LOW:
++=09=09=09break;
++=09=09default:
++=09=09=09return -EINVAL;
++=09=09}
++=09}
++
++=09return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
++=09=09=09      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
++=09=09=09      MTK_PHY_LED_ON_POLARITY, val);
++}
++
+ static int mt7988_phy_probe_shared(struct phy_device *phydev)
+ {
+ =09struct device_node *np =3D dev_of_node(&phydev->mdio.bus->dev);
+@@ -1525,6 +1555,7 @@ static struct phy_driver mtk_socphy_driver[] =3D {
+ =09=09.led_hw_is_supported =3D mt798x_phy_led_hw_is_supported,
+ =09=09.led_hw_control_set =3D mt798x_phy_led_hw_control_set,
+ =09=09.led_hw_control_get =3D mt798x_phy_led_hw_control_get,
++=09=09.led_polarity_set =3D mt7988_phy_led_polarity_set,
+ =09},
+ =09{
+ =09=09PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528),
+--=20
+2.56.1
+
+
 
