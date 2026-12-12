@@ -2,64 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11C0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 03:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D0D8606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 03:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xl1P9Fx8;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eCjU7xMO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ENrZQrkP;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iubfbv4U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:References:In-Reply-To
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oHWgK/vGTZU1vN74jTJJyF1HHAJLcVrFFMJ1Y2EJ49M=; b=Xl1P9Fx8DfESixcjh4ZiYt5MDc
-	oxdttkXi++uA8EPLhG5WK2m+ru6VnN2oTA9kBb0kaofv7uS8xtp4G8Zapgfc13TpXblmIGAA8vVOD
-	ZwVE5zYsRsBItuTYm888iX10/YFeZ4dEdMueV2LQ24e73tjub71LNjo+HjCJexJFzRg0G8K9Bkh96
-	19eZMzBpZsyPt7ChyNx5UyAZMzDqJQPgjzNbOK2Aa97brRjOw/BuSnw5spK2QcNXX0gL0MVeJK3IV
-	8YzcbEv5DSOi+ySe8LL26ybpH9C/pUfaJwvK444YLvtrZDtK4HFnw4LpWM+2Hb2Sv7w0IKQlP+MWD
-	JoNa7Ilg==;
+	bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=; b=ENrZQrkPiNssU244bTD75iHYyK
+	W4CA+rKlrTGJ5Q2SBEIjqA5/lRM4dY5uZOVIzgbFDXkShWO6pvlv8W377gY2+rO5e/lSsVzAkPWul
+	HEQSPC2WIHescTjctN0y1//SFcyH/BKtJInbEoasMfXeGaZE7NmB/i+G2EJRj7E+++fzEm3NxxNvC
+	HIdEBJZTZlJZ4m95LNJZkLFKQFz6mOgW5C+CDkVx116nklylywAdIM1wu9wdd7sEjVFqNbMFAlfGh
+	OLLrn1w7EgQ4ts3TT8IRbnQB1eOWOJVndnwtFFgr3HdD6JUHtvqGz2chaWcNNdV2x7CpWP7dQzTk/
+	Kd0rP8kQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcE4g-00000002QYX-40dI;
-	Sat, 12 Dec 2026 03:47:07 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xcE9u-00000002Qke-0TD3;
+	Sat, 12 Dec 2026 03:52:30 +0000
+Received: from mail-dl1-x122c.google.com ([2607:f8b0:4864:20::122c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcE4b-00000002QXz-27z4
+	id 1xcE9r-00000002QkI-1N5b
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 03:47:04 +0000
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9726aa;
-	Sat, 12 Dec 2026 11:46:57 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Patrice Chotard <patrice.chotard@foss.st.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	dmaengine@vger.kernel.org
-Cc: Frank Li <Frank.Li@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: st_fdma: request the IRQ after slim_rproc init
-Date: Sat, 12 Dec 2026 11:46:55 +0800
-Message-ID: <20261212034656.2882414-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Sat, 12 Dec 2026 03:52:28 +0000
+Received: by mail-dl1-x122c.google.com with SMTP id a92af1059eb24-1a3c08d6928so1926980c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 19:52:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797047546; x=1797652346; darn=lists.infradead.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
+        b=iubfbv4U8jZUjcmD3uodIk3hPQhNtIfiDOyZNeZAB21x/8f5ImzOYDITni1i0uOba5
+         +cJDKPN8EaUFuS9Yz/fIHm4P/pEvg5B7ljG2FFga6t1TMhr8eLpI8Ea5P06roly478Qq
+         ksRbL95y4jSVm5SWdRJtDXyKuHmXWrAM1dEECQXgqJ8HfHXhv85mLo92rCjGMIcCCyV+
+         pFESUsVKcmtOFA3NQLk/YZZchAtBEaVwLQn9opJhZEPvFYnTE86GAhLoh61XADyHPRFd
+         H3o8XzvsURDd7+feJ+oXERPv9T8VZMJrbkB6CFKdcult20nRJT9L4QA0wOxpr7HlXdQ+
+         NMNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797047546; x=1797652346;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
+        b=WyoCuvEbxYzDzjw0uh5wl4sUMnCkWKG156jpjjAgUlwzWbs44hAod0YQ+EvIoyhsBi
+         M+C+/qgbBio0L7gcQuDYIvXY59QrIHO4Ow3pHoTsvA7NwCleh82s7fRSuXBVBIf66JxG
+         STs3RKirGSL3/LbzQ7+OVSHk+LXzi1/1vz6snEsDTozod9EaIiw+86R4m4vbIUxe6lpT
+         m+r3rRgOn7cf07wmoNagGVNO0eToMV28Hp1RlBssH3w4QABMsPei5ETdfvQTwTD/wJ49
+         QVbazbPHCeM/Bc1Lb4o8XuNiQnvGU99fV4cVCRQiyJiS5/AaXNHeisU2rRrjA/94RESG
+         94kQ==
+X-Forwarded-Encrypted: i=1; AL+hErHnG9K2ya9BqT+rbP29QguVtcPb5/07lZUWqmRJKUKLm+fUZZqIz37tepe45Oylmsbk1oiz3D3RtDvHhKQVoctT@lists.infradead.org
+X-Gm-Message-State: AB4q+uG5yPdtqr3rFv3vIIdZPaALIv253vXuFeNfPmMvZTYFCSGMn+QU
+	NxNXegrCBG9HnQ0lVNwzKLc01TL0Dw6IP0x5fAV+T9lsJAH7ydzZCAbd
+X-Gm-Gg: AZFdTZdIinqhM1mGN2cI1lAvTVGUYO353eTY5z37SEOAQDSBov0GBA4E8HoO3gopBhh
+	Q9a1DdXAFLgo+7yerqgIJw15xamD3Q/woiIJF2H4VzlvaSHPABSFOQJiSNO6/ePmtKGtC7A1M82
+	WDTqmOSUYh+k0yBsYP8ozYq2ppmJNluJ9tBotxPDfIt7A4n53E9VfVTIh+vGNnDYiq5o2I1dUNS
+	RueQmurbM7NAhu8YQ2MW4sB7w27ZeLW9QJf2z0eFisptB+8G/jTdEviyjo9zl41NLp7wRvj9Qio
+	Rr0AE04oJV7RiSwWhrXUFpTTZNhYOjbVHHxKPtpkl1R86qHTrcJfhvsHBomvh/SmYlqM3DaDlz3
+	aOXxhUZBEBcPOFL85gNyEqrcjvvT1v8jTNGDGor+G1T6uDhlSISJ4D8l2Rg7mQ1rVlP1a+cWzAJ
+	Dxw5ArKVEp5fq4PnTf5RNdEpl7IE218r9spHqS3xRjOMHX4JczD8eKDr6WztMoaKww3sQ7I/hFG
+	OQqGW3jG8GCbjlDN5/+ksYydhW1QngLE1jV2PEtbWazRG3y2cOWzfgzsbMM7YObqtU2+TsGjjwa
+	aFrrgoFGqUEo9QegcQ5R9m1k+RID4A==
+X-Received: by 2002:a05:7300:fd08:b0:387:cb1:2214 with SMTP id 5a478bee46e88-389f63d5f1bmr919239eec.22.1797047546087;
+        Fri, 11 Dec 2026 19:52:26 -0800 (PST)
+Received: from [127.0.1.1] ([114.203.237.180])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d763csm2884752eec.16.2026.12.11.19.52.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 19:52:25 -0800 (PST)
+From: Young-Jun Hong <nirvanahyj@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>, Henrik Grimler <henrik@grimler.se>
+Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
+ Chanwoo Choi <cw00.choi@samsung.com>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700
+ and 750 MHz
+In-Reply-To: <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
+References: <20261106054210.2893230-3-nirvanah@nirvanahyj.com>
+ <gab995302678.0.1795335886363@nirvanahyj.com>
+ <20261201094226.GA817@localhost>
+ <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
+ <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
+Date: Sat, 12 Dec 2026 12:52:21 +0900
+Message-ID: <179704754189.4044815.13552620731285194815@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685c6cc203a1kunmbb3ca0e21007e8
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSExJVhofQx8dTB0aSU0ZTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=eCjU7xMO2/JlSmXaIDflsfXi/vAV35ZDuDCCf/f4xqHXy576GuZz3yiLRfN1SmdOyo+wkMpI3HXietLz+8TRtww/rIBSX8dM7IYHFS2o3a4Gu+cJbc5buI2Ro5dMJpgE0vi0V2ksQfxeG46TB4O+NAYiM81OFbizbdBvnGIUYps=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=oHWgK/vGTZU1vN74jTJJyF1HHAJLcVrFFMJ1Y2EJ49M=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_194701_794334_1BEC76D9 
-X-CRM114-Status: GOOD (  18.70  )
+X-CRM114-CacheID: sfid-20261211_195227_420052_E6C1CDC4 
+X-CRM114-Status: GOOD (  10.21  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -71,122 +112,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-st_fdma_probe() publishes the interrupt handler before the state that the
-handler reads exists.  devm_request_irq() is called at
-drivers/dma/st_fdma.c:772, while fdev->slim_rproc is assigned at :779 and
-each fchan->fdev in the loop starting at :791.  fdev comes from
-devm_kzalloc_obj() (:749) and stays zeroed until then.
+On 05/12/2026 15:10, Krzysztof Kozlowski wrote:
+> I have no clue and I also assume there were different bins, I think,
+> which could explain missing some frequencies. This should be compared
+> also with vendor kernel for Odroid XU3 and XU4. And with older designs
+> as well, because this is Exynos5420 as well and vendor kernel clearly
+> limits MPLL at 600 MHz (e.g. arch/arm/mach-exynos/clock-exynos5420.c
+> from Galaxy SM T800 vendor dump)
 
-No IRQF_NO_AUTOEN is passed, so __setup_irq() starts the interrupt line
-and installs the action before request_threaded_irq() returns
-(kernel/irq/manage.c:1773 irq_startup(), :1796 *old_ptr = new).  An
-interrupt that arrives in that window runs st_fdma_irq_handler() against
-the zeroed device.  Its first access is
-fdma_read(fdev, FDMA_INT_STA_OFST), which drivers/dma/st_fdma.h:166
-expands to readl((fdev)->slim_rproc->peri + 0xFD0), so the handler
-dereferences slim_rproc before looking at anything else.  An interrupt
-that arrives after :779 but before :791 reaches the same kind of
-dereference through fchan->fdev in fchan_read().  Either way the fault is
-in interrupt context and panics the machine.
+Thanks, I compared them. None of the vendor kernels I checked has a
+VPLL rate above 600 MHz:
 
-Trace from the unmodified driver on a v7.3 KASAN test kernel:
+  - ARTIK linux-artik 3.10:          VPLL max 600, GPU max 543
+  - Hardkernel odroidxu3-3.10.y:     VPLL max 600, GPU max 600
+  - Hardkernel odroidxu4-4.14.y,
+    odroid-5.4.y, odroidxu4-6.1.y:   VPLL max 600, GPU max 600
+  - SM-T800 3.4 (clock-exynos5420.c): VPLL max 600, GPU max 533
 
- BUG: KASAN: null-ptr-deref in st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
- Read of size 8 at addr 0000000000000040 by task repro/80
- Call Trace:
-  <IRQ>
-  st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  irq_sim_handle_irq+0x165/0x170
-  </IRQ>
- BUG: kernel NULL pointer dereference, address: 0000000000000040
- RIP: 0010:st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
- Kernel panic - not syncing: Fatal exception in interrupt
+In the SM-T800 file the 600 MHz limit is on the VPLL table (the MPLL
+table has only 532 MHz), and the G3D clock comes from VPLL. The
+G3D ASV voltage tables there also stop at 533/543 MHz.
 
-0x40 is the offset of peri in struct st_slim_rproc, and the faulting
-instruction reads that field first (mov 0x40(%rbx),%rax with rbx zero)
-before it loads FDMA_INT_STA_OFST from the result.
+So there is no vendor or documentation basis for 650/700/750 MHz on
+VPLL, only measurements from my board. I am withdrawing patch 2/4 and
+will not send a v2. Thanks to you and Henrik for the review.
 
-Move platform_get_irq() and devm_request_irq() after the slim rproc
-allocation and the channel loop, so the handler is only published once
-everything it dereferences is set up.  Both new failure paths jump to
-err_rproc, which releases the slim rproc and the channels; the channel
-list and the vchan state have been initialised by then, so st_fdma_free()
-only acts on set-up objects.
-
-A reproducer is available privately on request.
-
-Fixes: 6b4cd727eaf1 ("dmaengine: st_fdma: Add STMicroelectronics FDMA engine driver support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/dma/st_fdma.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
-
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-st_fdma built as a module from the unmodified v7.3 source.  A kprobe held
-the probe thread for 3 s right after request_threaded_irq() and an
-interrupt was injected into that window: the handler dereferenced the
-zeroed fdev->slim_rproc in 3/3 runs, RIP st_fdma_irq_handler+0x56, CR2
-0x40, ending in "Fatal exception in interrupt".  With this patch applied
-the same injection ran 28 times inside the window and the driver probed to
-completion in 1/1 run, with no warning and no panic.  The test kernel has
-CONFIG_REMOTEPROC unset, so the module was linked against a small stub
-providing st_slim_rproc_alloc(), st_slim_rproc_put(), rproc_boot() and
-rproc_shutdown(), and the device was provided by a test module; the driver
-source itself was not modified.  On master only git am and checkpatch
---strict were run.
-
-diff --git a/drivers/dma/st_fdma.c b/drivers/dma/st_fdma.c
-index a82058e27aa4..6400a492a489 100644
---- a/drivers/dma/st_fdma.c
-+++ b/drivers/dma/st_fdma.c
-@@ -765,17 +765,6 @@ static int st_fdma_probe(struct platform_device *pdev)
- 	fdev->drvdata = drvdata;
- 	platform_set_drvdata(pdev, fdev);
- 
--	fdev->irq = platform_get_irq(pdev, 0);
--	if (fdev->irq < 0)
--		return -EINVAL;
--
--	ret = devm_request_irq(&pdev->dev, fdev->irq, st_fdma_irq_handler, 0,
--			       dev_name(&pdev->dev), fdev);
--	if (ret) {
--		dev_err(&pdev->dev, "Failed to request irq (%d)\n", ret);
--		goto err;
--	}
--
- 	fdev->slim_rproc = st_slim_rproc_alloc(pdev, fdev->fw_name);
- 	if (IS_ERR(fdev->slim_rproc)) {
- 		ret = PTR_ERR(fdev->slim_rproc);
-@@ -793,6 +782,19 @@ static int st_fdma_probe(struct platform_device *pdev)
- 		vchan_init(&fchan->vchan, &fdev->dma_device);
- 	}
- 
-+	fdev->irq = platform_get_irq(pdev, 0);
-+	if (fdev->irq < 0) {
-+		ret = -EINVAL;
-+		goto err_rproc;
-+	}
-+
-+	ret = devm_request_irq(&pdev->dev, fdev->irq, st_fdma_irq_handler, 0,
-+			       dev_name(&pdev->dev), fdev);
-+	if (ret) {
-+		dev_err(&pdev->dev, "Failed to request irq (%d)\n", ret);
-+		goto err_rproc;
-+	}
-+
- 	/* Initialise the FDMA dreq (reserve 0 & 31 for FDMA use) */
- 	fdev->dreq_mask = BIT(0) | BIT(31);
- 
+Best regards,
+YJ
 
