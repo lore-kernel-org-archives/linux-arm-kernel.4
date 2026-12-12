@@ -2,43 +2,43 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62424606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A635E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:08:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yfq20Fe5;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=I2y4ZaN+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RMe9Gkdt;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=My6vNBWN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ZoncLc07wYffadsj24dprq/FKZGRRI7zeVFe6JpvB1U=; b=yfq20Fe5QUTu0mOCn/LC+bfzMp
-	qrpK8OCmjx+rh7C/JYwWxVizfGneZMLkKI4vHMbm62VPdaxWbuVcGCoEHsj2/wOwxNSAihGC0BjAX
-	xOFurY70xkGmniTfC9LeedWUrMh5qFEQVsaswrj9fY2Ude+LlRP51s5AtP1z0ClaNvrvNjlkFZEGw
-	UZ8Rh7PpgibLpS+ZBl87OOZtvSu02APUZIxv3sSMiwZK6UsrERQToU1S7xvMcXLhA10R47zk1F7vm
-	FP3zsoiIJz2uy8V/DitnXPGK58ErLlgPUD6ImeyVTLqnSQgqn1gOtggJE0jKw8hw3vAEtsaT3PtYa
-	yTc4fWzg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=O4aD2DJYCx27ohLdjjxmCbWYR2joIxGDwkg7+8HhcyM=; b=RMe9GkdtvS7hkb
+	h0Eshj8KO1REI02YqOY/KYIPfHgvnpoE/14k938NLFBXR2GJtHDHejzRcynojLE0r4Dsxsiz2jvrA
+	ucrIVXNAxw/XEm+qij7SlVMVkLtlHrB9pktKf4FB8WNQk/cLDyABRHf9t+Nv5UKRmYI/dsZ95Phfn
+	BUf9GQtm9fp5FQPb+a/Ptj9GcC0sOK/RAKp5P23qqTVblqepavXL4rr8RbXc61M+q56/u5BKtZE8f
+	rHrmpdpHHyhsFAmUheVQDFficzMgZwienWECvexmRD/VI+Wj1olGftmH8F01qBnHwO45gxn6EV0b9
+	rLTYFlEltjxkQEWI6WfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRVw-00000003OLN-26Ks;
-	Sat, 12 Dec 2026 18:08:08 +0000
+	id 1xcRW3-00000003OOT-2vNb;
+	Sat, 12 Dec 2026 18:08:15 +0000
 Received: from mx.nabladev.com ([178.251.229.89])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRVt-00000003OKk-29E5
+	id 1xcRVy-00000003OLo-0W68
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 18:08:06 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 99A59102372;
-	Sat, 12 Dec 2026 19:07:58 +0100 (CET)
+	Sat, 12 Dec 2026 18:08:11 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C16A4102468;
+	Sat, 12 Dec 2026 19:08:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797098879; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=ZoncLc07wYffadsj24dprq/FKZGRRI7zeVFe6JpvB1U=;
-	b=I2y4ZaN+sM2hvoQnwCvJvss5cmY18EC0Z27PKnuBS00oYEimzEZYL8m8d6aI/qCwEQsjyK
-	a9j/+KZGt6fcxyEzi8RVKsQcGCNWbccVYZE/B+/Q2iaeR+Sr9ATso6lCd0Wor3zENNsZwv
-	l4C7UHcYM42x8qMZ/vp8Q4Ik2VXM3kwjNWKfAsntE3Pz7k8ixjeiBUHzDeMzIixBk3hlT+
-	pE83NxDagm0HOM1H/xGpOGYEo+P2OUoXeIcQIDIPuQIdqlMRdcfH/WhceJlCgYU3BoG/Mx
-	Vclwa9XS/H8IEXIXl+w2IUPo7h6EC7GbislFe6bzXarfLe5MFNYeg42f1vGThQ==
+	s=dkim; t=1797098884; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=O4aD2DJYCx27ohLdjjxmCbWYR2joIxGDwkg7+8HhcyM=;
+	b=My6vNBWNnbie7IsLhehf8ndRfsL/mH07eYRKzixWQ2r17icyQ9y1oVT6wAbzRzUiAYsGPY
+	iZjJsORbdgF49p9UhdKLN9SrgDbcPYXEZnmuCVZHOfdRJ4KlZIQDQplz8KEKCpxbmZrFjK
+	8jQ4VLKYFi+vcqVTPX2NYac8SpOC0KyJ0bv6F0jhwtFzYHre/6ymEXGeXQIfhicDDTDqft
+	szQxVxgw1WmPsDQ3exDbxJpTPHfxyU5Iu8/uZOQXee9V+7rRDYsKpawJXgmnOh+jqlAFLR
+	jj4R9pLKIyrcesjJolT+BWRcWItWM4ljfBwcKx95E7AqCKVNSOcmaVa/pfTMyQ==
 From: Marek Vasut <marex@nabladev.com>
 To: linux-usb@vger.kernel.org
 Cc: Marek Vasut <marex@nabladev.com>,
@@ -52,17 +52,19 @@ Cc: Marek Vasut <marex@nabladev.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-stm32@st-md-mailman.stormreply.com
-Subject: [PATCH v2 1/2] dt-bindings: usb: generic-ohci: Restrict access-controllers to ST STM32MP2 SoC
-Date: Sat, 12 Dec 2026 19:07:39 +0100
-Message-ID: <20261212180757.160633-1-marex@nabladev.com>
+Subject: [PATCH v2 2/2] dt-bindings: usb: generic-ehci: Restrict access-controllers to ST STM32MP2 SoC
+Date: Sat, 12 Dec 2026 19:07:40 +0100
+Message-ID: <20261212180757.160633-2-marex@nabladev.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212180757.160633-1-marex@nabladev.com>
+References: <20261212180757.160633-1-marex@nabladev.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_100805_697395_EFE0E689 
-X-CRM114-Status: UNSURE (   8.96  )
+X-CRM114-CacheID: sfid-20261212_100810_328063_595EC3C2 
+X-CRM114-Status: UNSURE (   9.33  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -104,14 +106,14 @@ Cc: linux-usb@vger.kernel.org
 ---
 V2: Rebase on next-20261211
 ---
- Documentation/devicetree/bindings/usb/generic-ohci.yaml | 3 +++
+ Documentation/devicetree/bindings/usb/generic-ehci.yaml | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/generic-ohci.yaml b/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-index 7a8c3c2318153..cd9f51bbb445f 100644
---- a/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-+++ b/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-@@ -237,6 +237,9 @@ allOf:
+diff --git a/Documentation/devicetree/bindings/usb/generic-ehci.yaml b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
+index 908b02d9175e0..9f5130a0e784c 100644
+--- a/Documentation/devicetree/bindings/usb/generic-ehci.yaml
++++ b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
+@@ -217,6 +217,9 @@ allOf:
        required:
          - access-controllers
          - clocks
