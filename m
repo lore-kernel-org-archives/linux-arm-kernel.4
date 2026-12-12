@@ -2,50 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA0F606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 11:00:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47308606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 11:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m/7bGjJa;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=CvoiL0U7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uVvVmua2;
+	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=XOXDITEH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TPz/SyRTjAwRu69R2k5rZV0uKYqcypmk0RUPWHweQSA=; b=m/7bGjJav5T+k9
-	yqa1wRU13uz2g6wpu+zLO8iXOoBGmicCifSYh8J/17o+Mau8SB7WmY9FF7H3nVJ+pd+pWWW3S/tEW
-	RT266kMKdLhQk/LvHPSvZK2nxG6PNNCyJ7xzPgh8AX5YChUnqOx40JO+cGcbEh4a22IdAV1sAwvOp
-	wxIUu9pY+45K6VTr/7I25kPhOCWWGedDqtxkDWMZBVNxmrdRjXkLtyGj/t5okzNq6mxeiP+/HOBLr
-	TP8eVNt6BSxalkMo3gwr9S8r+wd4FjXUVR/WBWgN7r1flR/pzAfeaz0VCQZKJoq8+sYVcAeCD27ro
-	9MfUhNkNzEIamnyxXCiA==;
+	List-Owner; bh=bzLeqEdSXI9oBgMKj+uikEJcpxyrF3Iegj5RbKp+dDM=; b=uVvVmua2VakD63
+	BS4aFqwXid5YQE/oZmAslPpJ2fqd9Al3K3XO2gi+oxRes8AFpcXQ7FXDiwi8wkTIpkEWUZ5JkrbBD
+	iEyVp4v0GkyMEORLgPWtJJNCml27dWC15y9c6YHv4ZKFFHDSda0VXVgnfhx5glogdrjyD1Fmys0rP
+	GL2EbAG52YkFS0e8l0hsy0yKZriYxU92SNoPczLmfONhVA1nyIlAMKBxCS0p/H5J8bXSM0fiS3TrS
+	A3NqZwkaVvKsTHlc8xYnIQ0HFSm3PaHpm9N5DfoCuE/UBMkpVAiKA0wFVJXA7ngUnh7Mk0osm3Dgv
+	8HQRIOvlLlydAcehfLug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKqA-00000002uhP-37Gu;
-	Sat, 12 Dec 2026 11:00:34 +0000
-Received: from mr-2006k-snip6-2.eps.apple.com ([2a01:b747:3000:204::70] helo=outbound.mr.icloud.com)
+	id 1xcKqD-00000002ujy-14sS;
+	Sat, 12 Dec 2026 11:00:38 +0000
+Received: from mr-2006k-snip6-1.eps.apple.com ([2a01:b747:3000:204::68] helo=outbound.mr.icloud.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKq4-00000002ubz-3cDM
+	id 1xcKq7-00000002udB-3ycK
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 11:00:31 +0000
+	Sat, 12 Dec 2026 11:00:34 +0000
 Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPS id 78B4E1800303;
-	Sat, 12 Dec 2026 11:00:24 +0000 (UTC)
-X-ICL-RepId: 01a269e9-42ac-7156-8923-d767f537e1f0
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org; s=sig1; t=1797073228; x=1828609228; bh=TPz/SyRTjAwRu69R2k5rZV0uKYqcypmk0RUPWHweQSA=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=CvoiL0U7Iy/t/LgCSrksZOjOSu/Hnz2j8PqGpEUZ/qFyijYRIAx83NhC1on4ZAxFEwVMBnotHs9E965A0mjxndPm+CIeLWhcRBcTM6yVN39t5yOB3svCnyF9Lu/EbN+QbPiheRK0NAPJ364254q1CS9UY8aXGKqjcnG0407/FHhpF58NNhA03WF/lJn0W0QwVjJ2+wehlnvbnfg26GrDwuzul6KZuT9ntfHs6OgEcMBfC0Sk7ERWBuHaP55dNEH8q1Q6LrDwwNINiO/lV+96AVlbiWf2XO/eMB7wHcVWaYNYxN+3gbGz0LJ1p+Eh7HUf0raj3zDsUZxV4peFogvxFQ==
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPS id 5DE6718002BB;
+	Sat, 12 Dec 2026 11:00:27 +0000 (UTC)
+X-ICL-RepId: 01a269e9-4de0-7400-937e-d4be4a1acd1a
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org; s=sig1; t=1797073231; x=1828609231; bh=bzLeqEdSXI9oBgMKj+uikEJcpxyrF3Iegj5RbKp+dDM=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=XOXDITEHUd1PzrGEh2WUY716X57UPhtLuzYclbeHKjF4EH30h8ZyJ6MFbSyu4CQPIvZUUHckL45jKasyV4GGI5x3eT3kLSu+o9W9/d1PC/YdXnvd9dvGwRi+lhRZIPLHxMx+HqwRkUFkmeBdKSEvuQd4tuzGuiAETBHRg4I46xBRshUJc51AwjGmkWMhNPRlqWQC9OOFy+ujjAJr13js2dih1IdY3EBlmtoG1H1FgviJBZVBxyGde8I3zl19+ejoQLe4EmRUAyK9u1ZiZ1I8H5BUKgce/Xh3qGiFkUaVCCM8UUCl5I8b6O10QdxL1BkY5cboXn/yY8bE2RAefHL6Xw==
 mail-alias-created-date: 1786334582283
 Received: from [100.86.161.70] (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPSA id 8BCE818002A3;
-	Sat, 12 Dec 2026 11:00:21 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-2 (Postfix) with ESMTPSA id D5DE918002B3;
+	Sat, 12 Dec 2026 11:00:23 +0000 (UTC)
 From: Ryan Murray <ryan@aurorasilicon.org>
-Date: Sat, 12 Dec 2026 22:00:09 +1100
-Subject: [PATCH 6/9] arm64: dts: apple: t8140-j700: Describe the
- framebuffer power domain
+Date: Sat, 12 Dec 2026 22:00:10 +1100
+Subject: [PATCH 7/9] arm64: dts: apple: t8140: Add the two radio debug
+ UARTs on MacBook Neo
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-6-54315d7a72ec@aurorasilicon.org>
+Message-Id: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-7-54315d7a72ec@aurorasilicon.org>
 References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org>
 In-Reply-To: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org>
 To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
@@ -56,42 +56,42 @@ Cc: Neal Gompa <neal@gompa.dev>, asahi@lists.linux.dev,
  linux-kernel@vger.kernel.org, dj@aurorasilicon.org, 
  Ryan Murray <ryan@aurorasilicon.org>
 X-Mailer: b4 0.16.0
-X-Authority-Info-Out: v=2.4 cv=adH0Dhot c=1 sm=1 tr=0 ts=6b1d294a
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfXygy766MOve8B
+ gxAJI+AazCksxErLLBGT7ecmyLw5WwboUNEfz1W4Bzg/dnSulRCKtNYXKi6itiyTS/mz+lcNVRQ
+ dC3xljvtGPjRblnQ8YWzoFzeNA7NV9U=
+X-Proofpoint-GUID: lu9IbvRnxq6_5FXI6bIpEDn2e3UEAw75
+X-Proofpoint-ORIG-GUID: lu9IbvRnxq6_5FXI6bIpEDn2e3UEAw75
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfX9dWakfDtMiFX
+ aLDYxvJDIMB7+3+eBxwYW5DmWjxXv4ziwZyVXCw3gHk779EOw0sB8Y1d8XsEVkVfyQkRG1E/6uh
+ iG/bF7UezIDo4IbfEhkn4mdWVawulnGrYcCs7GIbQ2GXp5ujkMZqJQz3OiuQTdd3cXmRHkqZK1d
+ InxMHx8S3YXOJz/pnYFEkYyhWytm6+DNZ7mdFfuZPruTIZ9iRNxPhp+qIcOUPSL4dNN7DFs3pRQ
+ b23GMgFyiGiymN8He4X6fkrK43/qDeNBRwiQ62uGdCQmN+BMtE2iVa5IRF8rOigYE9NmB6C7M0u
+ jqC9bn74JAFmqV/stFH68yLjNDvAYrbZodc8E9Fza3oAMNp1qGzYwOyBCRD5Lo=
+X-Authority-Info-Out: v=2.4 cv=NsBE4MdJ c=1 sm=1 tr=0 ts=6b1d294d
  cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
  a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22 a=swJqQDZ2nBgzo9bayqaB:22
- a=CKCxWeCRAAAA:8 a=InFr0s4YJABs1_Or4v0A:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22 a=NVRLzpS9o0UsCidzZbzm:22
+ a=CKCxWeCRAAAA:8 a=gK_ts1EqA0MqSu49i7EA:9 a=QEXdDO2ut3YA:10
  a=98DSvwJP-PC3Li7B9DIO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfX+dICJZ96qLBe
- Nx1a5sdfhJau0kC2i/pte97StGiI03vB0WYuRvayz9G2CkH7cHxJ5jBNf/kg6LQ8qCtcPcdLuDx
- dJEZ9EIk3zq2fPwCeASZ5X8Esud4G19jG9aG7CW1enlw3pgQ6emu+2CrqDgOERkVqGvALaTmBhS
- 9nBzTVIy3a+phBTg3Ddm2o65l/cZ1bL8UiMXLQrtJ7DdkigTgDouZFn0ipc1LPk6uVYEEB4K14U
- udbxb/b3wiwSYS/MwBxyRsXJjMgFdEoNWWJo/SPWI8m8oIJxOf5xW+TRjt+v5VHNcj+l9YqJoW2
- E0y1NpJzLDBAVKrxFfOrBxzwRVmPrKGLJL/SV9asYH+4TwbDekS896sEIZ0cmo=
-X-Proofpoint-ORIG-GUID: 94wv3JEPfdMKHRqyjWTdu-022xp26prC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MyBTYWx0ZWRfXyOik6ds6G/0j
- EGxAxdOrDRubK1NvwBF3wPr0nv66t+E+lOEKfehpvR9nfThFfmnWGYZpVaJi2zpHXUY8oANRpWY
- b26Abq6JvLbGm+PsS8eaae06Xe+WTT8=
-X-Proofpoint-GUID: 94wv3JEPfdMKHRqyjWTdu-022xp26prC
-X-JNJ: AAAAAAABeKk9WcBub+KNmveh8/cBo0Yait17xM47YKuTmcTYaXvHaOoE8EOmtxfbmFG/Ly
- dbPgSAO21Tp6wgGo2WECUaWj15Hdb8Dg0eFpaeIM5ocpU2z8iMxM4H7m+pAtYODwMGN71Z
- 9qmjvAJZ7qKM7t54tmi7/VD3YX3FwPSF8+jrHXDjV37cgqRgm1wDYjn5Bh+n/DcwHYXUPF
- l1spFgu4eSXZJivDHTRn8gcdZhDkyLRMC7JtNoB5hfIWijo2cKYKi8n+z5UnBg59E95l6N
- Mksan5VZiWY6C71gAsBWRNYKRoLBrKhDI3UPUKLzGVpiwgNBdptAk7o/NhBy7OWrMq/rLb
- vFpDItUfpvrfJXsaSP5e7ma8nvTTA+QSbS5Br6BAy6FgSXFNUh/jAwukgYFyNDRSYgHaxx
- drsV+zYnBLchLW0rBYHQFKy5MZwFcyFc5oo5J4lV4o0pOepypJSvo/4HyTQnfgLMiLCNAY
- AbSIhAKsaZJOYNt4paxCcofd+1CIFFHSWdL9TGfpI6bQc8LpJ8qbhMQpchRIPHPB47PlEX
- TvDYsXYXk4Uz2vHk6FHxn8mqJTaW/t4SakbKL9OVy0yjr6us707S+AO/fKZOgd+/qw22Hm
- 5xui7Xj+SP4ldED92FMQjjr0HNUDJLoUhdWKzES0lvtBX6oMDR+muIHWYwvbRAfQ8uOgDO
- 2CLNUh9FKeiWscPjB3WxLPuGbm7XSCFY5SPk4JOF/B4gzG4OKbccL8/p1mdW7mK+ImUMr1
- H6Cf5CRMfQb2mX14gLvWaEvQXkQIX59FYZuy8DUMX9hB+nrBb3R9o25d2hh4+RA2LyeZMi
- ZACFe2iABYp34uw+ERksxG4Q5T46dCrG6vE/b5crjbifp8L0UUw9gIKmq3id5yfr9i+Wyg
- ==
+X-JNJ: AAAAAAABPCcshny2+rcOJ1r45GXd+3ZqIOsGAVeyXGur3DHM4ajBA/e01ApZ0OaZr4v0wR
+ cqYYKhl5TKUC+kzan5w41w2H//JTBw2pM2/KbufbNPbFpgig5xpDPoH+sprXTweCrrr397
+ EipSCkPR0U6N5QycqvYg4XjueobRgd3BOG/Ia5Q7jk1krHdJ8qXaGX4Lp8PkpYPdMTBNm7
+ 1Ib3pkYI/tE9Oiv+yWc4kmTni9Zq3dLVv4IRVzGUPH+FNge/zAlY+C3Kq60jQ2Fbp2fnR5
+ dGMX5jAxILeXuo4bzQSekrq6VycCNi6P9cwWyE7ULbdpPX/LTjtVR7h1USjczALgPFB1dM
+ NsbXzFY6s5bjy9ctda4FaPP6RG39t7w/iNdn9SKTCTHcejR3y3ARcaa/FqoON7f/cqCEGu
+ 5e8rpTtUMZGCn9p80WQFwBWPiKMr+gAgzeDuZfIp0v9eImtY7RZkoSgjlO3vRD10FymV5x
+ S5SajlJMqntBuoVGSidCkCt1rfoLSSbUzolEsQTt8KuqzufH328K0zOPD5wvLgIbRLoz5e
+ ZUjXMazQfciXqNUEQoif+KV4fznlTSa6fSjRF+WasbSUYg9Wl+JHxeTHJnn0ZF1qcjMl53
+ REp09g1/2kqUY4Wt2YwH7iwUOzgNrpXOqir2zpS45dKEck1VuE/rg2k5/62C9Qjqmc+SCN
+ VaQFdks+nXCJe3h2VJoQLOnCHxsRAQQY1buDPW3MPxn0k4xfxQqxxT0KSgHUWqyFIHgQP/
+ qYylHmu6H0Wh0geYyuQywyyx2y9hwG5HzyEW7Np1sTsjWWoYdjsLvh/YoIirXMd3V120+Z
+ K1o74c92SDskUwra7G+nyCTDu8OtKas8dSrjN9/W4OaseEWKbQDubi5tTU1XIGAJAl/2bq
+ OAUpUcUDkSpKg8Yo0wpOQ=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_030029_112006_301283A7 
-X-CRM114-Status: UNSURE (   7.64  )
+X-CRM114-CacheID: sfid-20261212_030032_166706_CEDA3F2F 
+X-CRM114-Status: UNSURE (   8.97  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,28 +110,101 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The boot display on J700 uses the internal display front end. Link
-the loader-provided framebuffer to its DISP_FE domain as on T8142.
-This records the dependency without changing the always-on policy
-for the display or taking control of the display coprocessor.
+The Wi-Fi and Bluetooth chips on J700 send debug output to UART4
+and UART5 respectively. Only the receive pins are routed to the SoC.
+Describe the two S5L controllers alongside UART0 and select the RX
+pins on J700. Preserve the hardware numbering in the serial aliases
+and leave the console on UART0.
 
 Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
 ---
- arch/arm64/boot/dts/apple/t8140-j700.dts | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/apple/t8140-j700.dts | 28 ++++++++++++++++++++++++++++
+ arch/arm64/boot/dts/apple/t8140.dtsi     | 26 ++++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/apple/t8140-j700.dts b/arch/arm64/boot/dts/apple/t8140-j700.dts
-index c83c31db9..07a272275 100644
+index 07a272275..8d4ecbc61 100644
 --- a/arch/arm64/boot/dts/apple/t8140-j700.dts
 +++ b/arch/arm64/boot/dts/apple/t8140-j700.dts
-@@ -30,6 +30,7 @@ framebuffer@0 {
- 			compatible = "apple,simple-framebuffer",
- 				     "simple-framebuffer";
- 			reg = <0 0 0 0>; /* To be filled by loader */
-+			power-domains = <&ps_disp_fe>;
- 			/* Format properties will be added by loader */
+@@ -17,6 +17,8 @@ / {
+ 
+ 	aliases {
+ 		serial0 = &serial0;
++		serial4 = &serial4;
++		serial5 = &serial5;
+ 	};
+ 
+ 	chosen {
+@@ -50,6 +52,32 @@ reserved-memory {
+ 	};
+ };
+ 
++&pinctrl_ap {
++	uart4_rx_pins: uart4-rx-pins {
++		pinmux = <APPLE_PINMUX(85, 2)>;
++	};
++
++	uart5_rx_pins: uart5-rx-pins {
++		pinmux = <APPLE_PINMUX(169, 3)>;
++	};
++};
++
+ &serial0 {
+ 	status = "okay";
+ };
++
++/* Wi-Fi debug output */
++&serial4 {
++	pinctrl-0 = <&uart4_rx_pins>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++/* Bluetooth debug output */
++&serial5 {
++	pinctrl-0 = <&uart5_rx_pins>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
+diff --git a/arch/arm64/boot/dts/apple/t8140.dtsi b/arch/arm64/boot/dts/apple/t8140.dtsi
+index 091b65df6..848b881a2 100644
+--- a/arch/arm64/boot/dts/apple/t8140.dtsi
++++ b/arch/arm64/boot/dts/apple/t8140.dtsi
+@@ -351,6 +351,32 @@ serial0: serial@385200000 {
  
  			status = "disabled";
+ 		};
++
++		serial4: serial@385210000 {
++			compatible = "apple,s5l-uart";
++			reg = <0x3 0x85210000 0x0 0x4000>;
++			clocks = <&clkref>, <&clkref>;
++			clock-names = "uart", "clk_uart_baud0";
++			interrupt-parent = <&aic>;
++			interrupts = <AIC_IRQ 1096 IRQ_TYPE_LEVEL_HIGH>;
++			power-domains = <&ps_uart4>;
++			reg-io-width = <4>;
++
++			status = "disabled";
++		};
++
++		serial5: serial@385214000 {
++			compatible = "apple,s5l-uart";
++			reg = <0x3 0x85214000 0x0 0x4000>;
++			clocks = <&clkref>, <&clkref>;
++			clock-names = "uart", "clk_uart_baud0";
++			interrupt-parent = <&aic>;
++			interrupts = <AIC_IRQ 1097 IRQ_TYPE_LEVEL_HIGH>;
++			power-domains = <&ps_uart5>;
++			reg-io-width = <4>;
++
++			status = "disabled";
++		};
+ 	};
+ 
+ 	timer {
 
 -- 
 2.56.1
