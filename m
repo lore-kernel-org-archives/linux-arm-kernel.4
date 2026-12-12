@@ -2,58 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046E2606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69579606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Il/TILzc;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jxMRdfWp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pg4i256v;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=RJT6jllE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=prjV3vmHQq9n7CP5MklEIUlZPaDQkIqKYf7EK1Nbf18=; b=Il/TILzcgkDL//
-	lCcdtv0vXao6ySZPeSestVzjQ3FWx7QyGNY7pgaOPKuNB0VpzpR6EIM0C+BRyMhObCIaQkBGfgY3S
-	XVSvp88wJO4+ypgPe6IEdyzMZytGeW6d6Lbky9v3P0ykOymDDQTr8zAUaf/tLAMlRiRj/02LRy2I/
-	Pd22ZzT8La3r7U2nWPrN2gJb4T7/4CUXX7DtFFluwERI5LeA/Ma6oLbyrQk4CnzmkaSZ8UItGDwvp
-	OVe3yv4+J9MhTDu0wdgjrBsOv105BZ/5UdZnvq5UC0ifPuIB0kRRoKD9p1OYk/zp1HF531u5uHZ/B
-	SsyQ4lySlrMMayQGp2ng==;
+	List-Owner; bh=k6aVM7ubP+FZEA269nwLXgM6JiG4zElE5w8pBOy3T60=; b=pg4i256vCs2oUT
+	uuFiVfpYFxaSyV/Xx6uzE3D0sNH7NluLesyDsPueLLpODvnJvca07pj/231vdaUgyUN7DPIntAq7C
+	v8AQ2hLGfwJqz622qFQEGOmPea+5jGuNcEOX5LCkx4+vcHHUYciO6z0wDqWuEQ6JpL3nKgdAgVM9m
+	v3moqGl5ettxys2xdpruCWmtBlNpxap1zUgiK+TXzsVv+x6Am8cJ3SkSFwJHwXfgX5q8StXDaL7MF
+	MKGJQGLmDaxyYH6/BHJ2s9M7FI7oxNXPgqh7Lkmiiq9DNI0uy1fqtvyayrDJ9aVvek0Ugzli4K7zm
+	tXT7blsI0voUngSBS3Eg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRo1-00000003QnY-1U8O;
-	Sat, 12 Dec 2026 18:26:49 +0000
+	id 1xcRoX-00000003RNN-14Al;
+	Sat, 12 Dec 2026 18:27:21 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRnW-00000003Pm6-2zuO;
-	Sat, 12 Dec 2026 18:26:23 +0000
+	id 1xcRnZ-00000003Ppj-11Mx;
+	Sat, 12 Dec 2026 18:26:25 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797099970;
-	bh=UjPTQ9NZ11cM8bXxPD6004AyUDVbW52vQcf7KxyQ+8w=;
+	bh=SwF3VHoRiI4Zsf33YHjX0UHR9rjLn/pkIELQ2nyar2c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jxMRdfWp/40+NVuuoyso8Ymrmrz5HabI5Dkmaq9OFSZ53y/acc4cJ/338NEENL3KL
-	 aTyEnsl+PzbUUHooHn9bsvBYZDAaws2ZZgSBK1e0dKDX9LTZsKWPWFTgJ/dPjSKhEX
-	 44mMbt4+WHGTlMv5K/uWG/GPipNHt9z151bCPH8ePI+XC+RAMk0RSAmh5ytlNDqdpO
-	 jxjssNzhGQhLF7H/vpo1EBUs9hxHhMHIzq5rO4+PJ5KXKpO/rSe+ptFTIosoDG5bCR
-	 gA5vtQMrVle7n+kR19L+2hisln+jnBuRYjdL0wAAbsC8XKKZBmUyb5gheKPmMgYZkE
-	 PEZC9C2ZJ0pYA==
+	b=RJT6jllEk5NRueCMikOp7wqWoshutUdwEwgrhiCQzbvKEh2Iy81wJkCtzSKqqQHJG
+	 btiFED6XWDiir4bKLTUp2tAuWP8+r6pYKkvRjduolB8dFdsDioTFqVBjmj7+iWPyiX
+	 e+uCoUxZvVhF6EziYKbaSt9w8b0YFDFSg+XpEj2F3VqCJCFCrrRf+nP1OgIDdMQN5R
+	 kGYRH/7DrxEYQj2xdo5QPkQHibnIH08nmPVBT1bCIq9kWAYLS5L6Lf5lqFfsfnLyvB
+	 yz82eP4m78u8wk9RVdjcrYd0qelxjsRE57VTJF/C5wCcoqOZ8SUQ9YHeJjxql8G5R2
+	 nQU5+LjX+8eYA==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D9FC217E3C9F;
-	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3C80D17E3CA7;
+	Sat, 12 Dec 2026 19:26:10 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 2D09B480052; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 3D82548006A; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:58 +0100
-Subject: [PATCH v13 11/23] drm/bridge: Add out-of-band HPD notify handler
+Date: Sat, 12 Dec 2026 19:26:08 +0100
+Subject: [PATCH v13 21/23] dt-bindings: display: rockchip: dw-dp: Fix sound
+ DAI cells
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-11-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-21-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -78,29 +79,28 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Igor Paunovic <royalnet026@gmail.com>, 
- Ricardo Pardini <ricardo@pardini.net>
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2524;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3153;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=UjPTQ9NZ11cM8bXxPD6004AyUDVbW52vQcf7KxyQ+8w=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcBRD/dY2Eax0o0yUHrvbiwbltpSr6e2w
- ka9wiln/jTc9okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qamiQP/04m2sFKg/x4IrxcQ/vTeiz9pJEmxtmrXm9c4wq0v8O8RnbZQAroRFdIIXPOL1u9KsA
- vpiyXGJqiF3shGmKTzrzr0cJxX+/LawbcEfRAxbY7C1zFsCjRca4iBCp2Pt74UmwMv42rZzl11S
- UJfByaylkQWVpggECELfNWg+HzDlsDH50yOXccBFJPMVocFR3yL79DFHpUlBQ6uWt6R+dW0hJm8
- BR5uizyo4tvqOYWU0W2xOiWklEH24H8ZdM8SFxolOdJJcf7QwtdtCeAf+oLgTC3qABpom5Dz+Qz
- 9r3CwH0klU7fHu+f9sZ14VLXwX092D/ghlCD7/+qFPQq9F0PI+QwiC0mKP0oWONcOND7NYU84Pt
- xEGm6AK0JdWOSf/1KcpCj44qv2Ehdev8G260157TVwYvXmnabV/5ojH4uw6E6GVGhLTzYHV1Awx
- kNauD29MeBSYqD4WRk2DQUIp+JZtlgHMG9dMf9RB5vlAgv1y8mdnouYCzE0EVIB2dqUFxT8CUR2
- 8g+4+6bmoW2SMs2gGBUvNoe0KTMWJZHI+r2sRbybr63KFaCfw0c4e8rKU0ygMHSUlpJxvN1G3A8
- 76+cOIO3DIGFeC35Cd83zMewnO9oUmy+/gELjg+ejj2EbmGQyXS4VN8lDdv5lK6/PHtPht1O3XM
- gl7vrv+CXmhmCHseCQ9Mtng==
+ bh=SwF3VHoRiI4Zsf33YHjX0UHR9rjLn/pkIELQ2nyar2c=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD6TFu19U+FeiYS9Nv4cUbauXcnXZmvq
+ ojEdbnsGzXZxIkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qaEH8QAJZP6UdoOrBDr7y6ePlR9fwhBaftwF4Wv1gL0QntmdOk2IWvkSmvoB2T9sChXjJMLlq
+ vaulf8EjD/1fkQF2c6UkYnG6M15kcK8/QyyGsT2q8MVpqU1nKORwmLqZqn49VuJ8XaB+MLEtek2
+ rrHUlHtmrbB5+TcZugCOfD6m+8XfITIlNEt3IQIWSTho36zYSn19olTaVJOAklLmRn+tX5HZds8
+ D78tixiy+IiGvXQK5rchmqzclu216BZ6nmrbOGKk67OU5UPWHnFjAuVILmtW2jbYL9nBnRFYrZU
+ mpEQ87oxsv+O/0RY/5kLmsw7cQf5/W6vf4osraLmtrvEBgOWVp0Lr7ALpbj/CCBmd8hXGX2oQQo
+ bOQ6106T8rvGI7r/jcz8z9DKJ1nBCXOcetuqDKptSRm3qXvZlUp9fU15M1adoPi7sYpiFBcAxXv
+ M51+0eCrKLCmabF4aLz9U9f5m1gY2eAwCpAiytY+CfnGvdn8j793ou3lp4JWk27pMwPu+U6knPr
+ 5uBETLRh4EWClJdNQLcp0NWVtCDheMf5nKq9JDHu3Xr925KR447qtO30SggtFAve8gZvKDaBwSr
+ xkgv9U27TEshro4Vog379lH8tMFVuFaz66Zj/1eIueI+K82DEgOTOb06zdWpWKVTG5xFT4Xteq8
+ 3aGHUECO4t4ML+ThUSlUzyw==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_102619_023370_DFE61C0A 
-X-CRM114-Status: GOOD (  13.74  )
+X-CRM114-CacheID: sfid-20261212_102621_465875_7B05488C 
+X-CRM114-Status: GOOD (  18.76  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,68 +120,86 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For DP bridges, that can be used for DP AltMode, it might be necessary
-to enforce HPD status. There is an existing ->oob_hotplug_event() on
-the DRM connector, but it currently just calls into hpd_notify().
+The RK3588 and RK3576 DesignWare DisplayPort controllers both have two
+possible DAI interfaces: I2S and S/PDIF. Thus an argument is needed to
+to select the right interface.
 
-As DP bridge drivers usually also implement .detect and that also
-generates calls into hpd_notify, this is a bad place to force the
-HPD status as the follow-up detect call might force it off again
-resulting in all follow-up calls to the detection routine also
-failing.
+In addition to that the RK3576 DisplayPort controller is configured
+with Multi Stream Transport (MST) enabled for up to 3 displays and
+thus has a total of 6 DAI interfaces (I2S and S/PDIF for each possible
+stream). Meanwhile the RK3588 does not support MST and thus has only 2
+DAI interfaces.
 
-Avoid this by having a dedicated function for OOB events.
+The binding update from this patch has only been tested with the simple
+single stream transport (SST) setup as the Linux driver does not yet
+support MST. Once MST support is added, the plan is to simply add more
+numbers to the argument, so that it looks like this for RK3576:
 
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+0 = I2S on stream 0,
+1 = S/PDIF on stream 0
+2 = I2S on stream 1,
+3 = S/PDIF on stream 1
+4 = I2S on stream 2,
+5 = S/PDIF on stream 2
+
+As the arguments are not part of the binding itself the audio side
+is also ready for MST after this change.
+
+Switching '#sound-dai-cells' from 0 to 1 without keeping compatibility
+is an ABI break. The rationale for going that way is, that there is not
+a single known driver implementation for the current binding. It's also
+unclear how the current binding would be used (only support I2S or
+S/PDIF for stream 0?). The mainline rk3588 DTS include sets it to 0, but
+does not have any soundcard using the DAI. This will be fixed up
+separately. The RK3576 does not set it at all.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c |  6 ++++++
- include/drm/drm_bridge.h                       | 14 ++++++++++++++
- 2 files changed, 20 insertions(+)
+ .../devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml     | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 2202e6044444..2d49d7f27def 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -181,6 +181,12 @@ static void drm_bridge_connector_oob_hotplug_event(struct drm_connector *connect
- 	struct drm_bridge_connector *bridge_connector =
- 		to_drm_bridge_connector(connector);
+diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml
+index 2b0d9e23e943..c4f8959dd65d 100644
+--- a/Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml
++++ b/Documentation/devicetree/bindings/display/rockchip/rockchip,dw-dp.yaml
+@@ -25,7 +25,7 @@ description: |
+   * Supports up to 8/10 bits per color component
+   * Supports RBG, YCbCr4:4:4, YCbCr4:2:2, YCbCr4:2:0
+   * Pixel clock up to 594MHz
+-  * I2S, SPDIF audio interface
++  * I2S, S/PDIF audio interface
  
-+	/* Notify all bridges in the pipeline of hotplug events. */
-+	drm_for_each_bridge_in_chain(bridge_connector->encoder, bridge) {
-+		if (bridge->funcs->oob_notify)
-+			bridge->funcs->oob_notify(bridge, connector, status);
-+	}
-+
- 	drm_bridge_connector_handle_hpd(bridge_connector, status);
- }
+ properties:
+   compatible:
+@@ -46,7 +46,7 @@ properties:
+       - description: DisplayPort AUX clock
+       - description: HDCP clock
+       - description: I2S interface clock
+-      - description: SPDIF interfce clock
++      - description: S/PDIF interfce clock
  
-diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-index a22a0bdf3251..4d54f4388f77 100644
---- a/include/drm/drm_bridge.h
-+++ b/include/drm/drm_bridge.h
-@@ -540,6 +540,20 @@ struct drm_bridge_funcs {
- 	 */
- 	void (*hpd_disable)(struct drm_bridge *bridge);
+   clock-names:
+     minItems: 3
+@@ -83,7 +83,8 @@ properties:
+     maxItems: 1
  
-+	/**
-+	 * @oob_notify:
-+	 *
-+	 * Notify the bridge of out of band hot plug detection.
-+	 *
-+	 * This callback is optional, it may be implemented by bridges that
-+	 * need to be notified of display connection or disconnection for
-+	 * internal reasons. One use case is to force the DP controllers HPD
-+	 * signal for USB-C DP AltMode.
-+	 */
-+	void (*oob_notify)(struct drm_bridge *bridge,
-+			   struct drm_connector *connector,
-+			   enum drm_connector_status status);
-+
- 	/**
- 	 * @hdmi_tmds_char_rate_valid:
- 	 *
+   "#sound-dai-cells":
+-    const: 0
++    const: 1
++    description: 0 for I2S, 1 for S/PDIF
+ 
+ required:
+   - compatible
+@@ -144,7 +145,7 @@ examples:
+         resets = <&cru SRST_DP0>;
+         phys = <&usbdp_phy0 PHY_TYPE_DP>;
+         power-domains = <&power RK3588_PD_VO0>;
+-        #sound-dai-cells = <0>;
++        #sound-dai-cells = <1>;
+ 
+         ports {
+           #address-cells = <1>;
 
 -- 
 2.53.0
