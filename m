@@ -2,93 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FC3606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 13:32:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830BC606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 13:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QzjOSvjm;
-	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Cl3Bc7Rh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c3UfJdO/;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a51OB12j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:MIME-Version:
-	Content-Type:Content-Transfer-Encoding:Subject:Cc:To:From:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Yfwo4oVrLjt36kXkQfSvIxVzhLOBmHz2gKQqBY+21rg=; b=QzjOSvjmXKBAqieGqzo1Op+U6J
-	vE1FfPb+zPc3lqv3X/Mc3K5b5KUs4sxHanVp52OxLkaHngZEJYDITFTCA4mNEvxzIBJUNJuJ7hHQH
-	g70Yg0C3NEqs1IgHv5cmIolqTo2YiURkqn54ne2JdIn/o4tkx0HsSVw4dsOKw2I0HnXl591frkLn6
-	tpwEXk03RvPvMjalrmncpMUCWoCY6zqDZYzIC+fNUgREqQzGxrVcKQF1obiruZcsh5zUw4oQh4vCb
-	Usjli6u7tAzNml5Y3z8rk/Fz0tcnp9wUqt6HO5odQQwNQ8IOP9+iegK4IrbdzeSxnFCGy/c5gDedx
-	EIgkEDaA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:References:In-Reply-To
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=sqhkXgeGEt784NnbkJWTxchog4b/knS1E0nwhX0wzwc=; b=c3UfJdO/g44A6G
+	pgQhxk0RUtwiABIePBUxzMPjikVWzBMAXK0aNGKoES4sYH/OMlfygM2FQ1gmC+XPfYmZMEZpspqpi
+	xoncLaYC8rN5mYb7S5okRa4Q8xZegHb5ZQZ10y5MXo5kcc1EGQmOnqHlqjiM35p9tELqw8fTZ7mH1
+	SwzxkCBuI2sgdwGvvywfzHaHNKvjEzQ9SlWwH74V+BmQs43ndhl9REGhkGoVhh5eaDB/Hwa0KBU37
+	7oZDWST8uhfHYEqn3iHLg5louJs+buelTqJC13ZBzLrEsCCFKq2IBKK0e6S6r7vuaY527TAvkwLH+
+	F5F7mr7ex4NS0py1IzZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcND7-000000037J9-2ecQ;
-	Sat, 12 Dec 2026 13:32:25 +0000
-Received: from mx17.pku.edu.cn ([162.105.129.180] helo=pku.edu.cn)
+	id 1xcNXz-0000000394e-3iXv;
+	Sat, 12 Dec 2026 13:53:59 +0000
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcND4-000000037Ih-2ADd
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 13:32:24 +0000
-Received: from pku.edu.cn (unknown [120.244.216.120])
-	by mtasvr (Coremail) with SMTP id _____7DwXCzhTB1rm3wDAA--.7996S3;
-	Sat, 12 Dec 2026 21:32:17 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=Yfwo4oVrLjt36kXkQfSvIxVzhLOBmHz2gKQqBY+21rg=; b=Cl3Bc7Rhs+eXF
-	nlXhHFdgRe/5+kz5yIq4iOEmk5Tf0KX2JqiE5FDL7clJ01fQVaK9D+5hcmtgRApC
-	p94mFVxsko9SyVkJdeB9pBsMRce1WNGwoTWhEIb3r5hyFEVygFxGdSJw4KFF5lNP
-	20OGOoVJFtmcl5yJ7oTqdkVOq8Yj+s=
-Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
- ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:31:16 +0800
- (GMT+08:00)
-Date: Sat, 12 Dec 2026 21:31:16 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xinyu Wang" <xywang2018@pku.edu.cn>
-To: "Srinivas Kandagatla" <srini@kernel.org>,
-	"Vladimir Zapolskiy" <vz@mleia.com>,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: [PATCH] nvmem: lpc18xx-eeprom: disable the clock after nvmem
- removal
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
- 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
-X-CM-CTRLMSGS: =?B?fWcIQziH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	id 1xcNXv-0000000393e-2E3O;
+	Sat, 12 Dec 2026 13:53:58 +0000
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe3835;
+	Sat, 12 Dec 2026 21:53:44 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 21:53:44 +0800
+Subject: [PATCH v2] drm/meson: dw-hdmi: fix NULL deref in HPD thread
+ handler during bind
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <4e937563.412e8.1a26a7363c7.Coremail.xywang2018@pku.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID: 5oFpogDHCzGkTB1rDYJwAQ--.19097W
-X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBigAHsU
-X-CM-DELIVERINFO: =?B?xhgi+6aAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
-	76NGDB1V+/qPNYJIXrEi074swDTYtpUvWWucG6UtnGDx68wZocKUXvHSg0NOKf7ZSMAQBm
-	k8XJ8ZMKq9zV8wSw/PDma62VW24oigLyUM5QO7skxx0zk6pMM6WpYsglEZcpeg==
-X-Coremail-Antispam: 1Uk129KBj93XoWxZr4kJFy7uw15JF4Uur45Jwc_yoWrXw4kpF
-	Z3GFyIkrW7tFZ2qr4UAa1UZasrZw4fKay29FnrG3ya9wn8A3sYyFWrtFyDZFy5try8CwsI
-	vr4UJ348ZFW5ZabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
-	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOS7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
-	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
-	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
-	IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vE
-	x4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
-	8IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2Wl
-	Yx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvY0x0EwIxGrwACY4xI67k04243AVAYr7xKoxWlFcxC0VAYjxAxZF0E
-	w4CEw7xC0wACY4xI67k04243AVC20s07MxkIecxEwVAFwVW5GwCF04k20xvY0x0EwIxGrw
-	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
-	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxAIcVC0I7IYx2IY67AKxVW8JVW5Jw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
-	CwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJr1l6V
-	ACY4xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU4DUUDUUUU
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-b149-v2-v2-1-e64335963b8e@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAOdRHWsC/z3MQQqDMBCF4avIrJvgTLSarnqP4kLjWEMhSmJEE
+ e/e1EWX/+PxHRDYWw7wyA7wvNpgJ5eCbhmYsXVvFrZPDZTTHQlJdFhosZKoyq7Dth60MRrSe/Y
+ 82O2SXk3q0YZl8vsFr/hb/0ZeqRoLqVAVpSaBYo+tG+Jm+RmWKOdPlNxHaRw053l+AQl9BoyjA
+ AAA
+In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+To: neil.armstrong@linaro.org
+Cc: airlied@gmail.com, khilman@baylibre.com, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ dri-devel@lists.freedesktop.org, tzimmermann@suse.de, 
+ maarten.lankhorst@linux.intel.com, simona@ffwll.ch, jonas@kwiboo.se, 
+ martin.blumenstingl@googlemail.com, mripard@kernel.org, 
+ jbrunet@baylibre.com, stable@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26a87f27b03a1kunmfb6ed20b11e126
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSExJVh9PGkJDQ0lCHUlIGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=a51OB12jLnuZ388a2JzxWMYNeLyh5TTKasPwjfJVk/UFeyeFO+/HVt7BEBFqx3iO8/wDzMl4II3aCmMlx/Jv3w0vS8ZQin3sXzB3UZDlzNJ4FhFpqZOTKiQxlRpDF3EKgHdkiDRZebRSoNhXtvyDMeClVzhjyczQjx59VikzrF4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=sqhkXgeGEt784NnbkJWTxchog4b/knS1E0nwhX0wzwc=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_053223_163879_BA911901 
-X-CRM114-Status: GOOD (  15.75  )
+X-CRM114-CacheID: sfid-20261212_055355_978409_27918B39 
+X-CRM114-Status: GOOD (  14.16  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,81 +77,136 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-bHBjMTh4eF9lZXByb21fcmVtb3ZlKCkgZGlzYWJsZXMgdGhlIEVFUFJPTSBjbG9jaywgYnV0IHRo
-ZSBudm1lbSBkZXZpY2UKcmVnaXN0ZXJlZCB3aXRoIGRldm1fbnZtZW1fcmVnaXN0ZXIoKSBpcyBv
-bmx5IHJlbW92ZWQgbGF0ZXIgYnkKZGV2cmVzX3JlbGVhc2VfYWxsKCkuICBUaGUgbnZtZW0gc3lz
-ZnMgYXR0cmlidXRlIHRoZXJlZm9yZSByZW1haW5zCnJlYWRhYmxlIGFmdGVyIHRoZSBjbG9jayBo
-YXMgYmVlbiBkaXNhYmxlZC4gIEEgcmVhZCBpbiB0aGF0IHdpbmRvdyBjYWxscwpscGMxOHh4X2Vl
-cHJvbV9yZWFkKCksIHdoaWNoIHdyaXRlcyB0aGUgUFdSRFdOIHJlZ2lzdGVyIGFuZCByZWFkcyB0
-aGUgZGF0YQpyZWdpc3RlciBvZiBhIGdhdGVkIHBlcmlwaGVyYWwuCgpPbiBhIHJlYWwgTFBDMTh4
-eCB0aGUgZ2F0ZWQgRUVQUk9NIGJsb2NrIGFib3J0cyB0aGUgcmVnaXN0ZXIgYWNjZXNzLiAgSW4K
-dGhlIHRlc3QgZW52aXJvbm1lbnQgdGhlIGNsb2NrIGdhdGUgaXMgbW9kZWxsZWQgYnkgbWFraW5n
-IHRoZSBkcml2ZXIncwppb3JlbWFwKCllZCByZWdpc3RlciB3aW5kb3cgbm9uLXByZXNlbnQgd2hp
-bGUgdGhlIGNsb2NrIGlzIGRpc2FibGVkOyB0aGUKcmVzdWx0aW5nIGFjY2VzcyBpcyBhIGtlcm5l
-bCBwYWdlIGZhdWx0IGluIHRoZSBkcml2ZXI6CgogIEJVRzogdW5hYmxlIHRvIGhhbmRsZSBwYWdl
-IGZhdWx0IGZvciBhZGRyZXNzOiBmZmZmYzkwMDAwMDc3MDE4CiAgI1BGOiBzdXBlcnZpc29yIHdy
-aXRlIGFjY2VzcyBpbiBrZXJuZWwgbW9kZQogICNQRjogZXJyb3JfY29kZSgweDAwMDIpIC0gbm90
-LXByZXNlbnQgcGFnZQogIE9vcHM6IE9vcHM6IDAwMDIgWyM2XSBTTVAgS0FTQU4gTk9QVEkKICBS
-SVA6IDAwMTA6bHBjMTh4eF9lZXByb21fcmVhZCsweDQ3LzB4MjIwIFtudm1lbV9scGMxOHh4X2Vl
-cHJvbV0KICBDYWxsIFRyYWNlOgogICA8VEFTSz4KICAgbHBjMTh4eF9lZXByb21fcmVhZCsweDQ3
-LzB4MjIwIFtudm1lbV9scGMxOHh4X2VlcHJvbV0KICAgX19udm1lbV9yZWdfcmVhZCsweGUzLzB4
-MTcwCiAgIGJpbl9hdHRyX252bWVtX3JlYWQrMHgxMzcvMHgxZDAKICAga2VybmZzX2ZvcF9yZWFk
-X2l0ZXIrMHgzNTQvMHg2MjAKICAgdmZzX3JlYWQrMHg2YzgvMHhiNzAKICAga3N5c19yZWFkKzB4
-ZjQvMHgxYzAKICAgZG9fc3lzY2FsbF82NCsweGRmLzB4NGYwCgpSZWdpc3RlciBhIGRldnJlcyBh
-Y3Rpb24gcmlnaHQgYWZ0ZXIgdGhlIGNsb2NrIGlzIGVuYWJsZWQsIHNvIHRoYXQgdGhlCmNsb2Nr
-IGlzIGRpc2FibGVkIGluIHJldmVyc2Ugb3JkZXIsIGFmdGVyIHRoZSBudm1lbSBkZXZpY2UgaGFz
-IGJlZW4KdW5yZWdpc3RlcmVkLiAgVGhlIGVhcmx5IHByb2JlIGVycm9yIHBhdGhzIHRoYXQgcnVu
-IGJlZm9yZSB0aGUgYWN0aW9uIGlzCnJlZ2lzdGVyZWQga2VlcCB1c2luZyB0aGUgZXhpc3Rpbmcg
-ZXJyX2NsayBsYWJlbC4KCkZpeGVzOiBmMDJmOGFlZTIxMWEgKCJudm1lbTogTlhQIExQQzE4eHgg
-RUVQUk9NIG1lbW9yeSBOVk1FTSBkcml2ZXIiKQpDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwpS
-ZXBvcnRlZC1ieTogWXVhbmZ1IFhpZSA8eXVhbmZ1eGllQHN0dS5wa3UuZWR1LmNuPgpTaWduZWQt
-b2ZmLWJ5OiBYaW55dSBXYW5nIDx4eXdhbmcyMDE4QHBrdS5lZHUuY24+Ci0tLQogZHJpdmVycy9u
-dm1lbS9scGMxOHh4X2VlcHJvbS5jIHwgICAxNSArKysrKysrKysrLS0tLS0KIDEgZmlsZSBjaGFu
-Z2VkLCAxMCBpbnNlcnRpb25zKCspLCA1IGRlbGV0aW9ucygtKQoKVGVzdGVkIG9uIHY3LjQtcmM2
-IHdpdGggQ09ORklHX0tBU0FOPXksIENPTkZJR19ERUJVR19PQkpFQ1RTPXkgYW5kCkNPTkZJR19E
-RUJVR19TSElSUT15IGluIFFFTVUuICBBIHRlc3QgbW9kdWxlIHJlZ2lzdGVycyBhIHBsYXRmb3Jt
-IGRldmljZQpmb3IgbHBjMTh4eC1lZXByb20gd2l0aCB0d28gNCBLaUIgTU1JTyB3aW5kb3dzLCBh
-IGZha2UgImVlcHJvbSIgY2xvY2sgYW5kCmEgZmFrZSByZXNldCBjb250cm9sbGVyLCBhbmQgbW9k
-ZWxzIHRoZSBjbG9jayBnYXRlIGJ5IG1ha2luZyB0aGUgcmVnaXN0ZXIKd2luZG93IG5vbi1wcmVz
-ZW50IHdoZW4gdGhlIGNsb2NrIGlzIGRpc2FibGVkIChhbmQgcmVzdG9yaW5nIGl0IGJlZm9yZQpk
-ZXZyZXMgdW5tYXBzIGl0KS4gIEEgdXNlcnNwYWNlIGxvb3AgcmVhZHMgdGhlIG52bWVtIGF0dHJp
-YnV0ZSB3aGlsZSB0aGUKZHJpdmVyIGlzIHVuYm91bmQuICBXaXRob3V0IHRoaXMgcGF0Y2ggdGhl
-IHBhZ2UgZmF1bHQgYWJvdmUgYXBwZWFycyBpbgozIG9mIDMgcnVuczsgd2l0aCBpdCBhcHBsaWVk
-IHRoZSBzYW1lIHRyaWdnZXIgcHJvZHVjZXMgbm8gZmF1bHQgKDEgcnVuKS4KVGhlIGRyaXZlciBp
-dHNlbGYgaXMgdW5tb2RpZmllZC4gIFRoZSB0ZXN0IG1vZHVsZSBhbmQgdGhlIHJlcHJvZHVjZXIg
-Y2FuCmJlIHByb3ZpZGVkIHByaXZhdGVseS4gIEJ1aWxkIGFuZCBjaGVja3BhdGNoLnBsIC0tc3Ry
-aWN0IGFyZSBjbGVhbi4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL252bWVtL2xwYzE4eHhfZWVwcm9t
-LmMgYi9kcml2ZXJzL252bWVtL2xwYzE4eHhfZWVwcm9tLmMKLS0tIGEvZHJpdmVycy9udm1lbS9s
-cGMxOHh4X2VlcHJvbS5jCisrKyBiL2RyaXZlcnMvbnZtZW0vbHBjMTh4eF9lZXByb20uYwpAQCAt
-MTUwLDYgKzE1MCwxMSBAQCBzdGF0aWMgaW50IGxwYzE4eHhfZWVwcm9tX2dhdGhlcl93cml0ZSh2
-b2lkICpjb250ZXh0LAogfQogCiAKK3N0YXRpYyB2b2lkIGxwYzE4eHhfZWVwcm9tX2Nsa19kaXNh
-YmxlKHZvaWQgKmRhdGEpCit7CisJY2xrX2Rpc2FibGVfdW5wcmVwYXJlKGRhdGEpOworfQorCiBz
-dGF0aWMgc3RydWN0IG52bWVtX2NvbmZpZyBscGMxOHh4X252bWVtX2NvbmZpZyA9IHsKIAkubmFt
-ZSA9ICJscGMxOHh4LWVlcHJvbSIsCiAJLnN0cmlkZSA9IDQsCkBAIC0yMDcsNiArMjEyLDExIEBA
-IHN0YXRpYyBpbnQgbHBjMTh4eF9lZXByb21fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAq
-cGRldikKIAl9CiAKIAllZXByb20tPnZhbF9ieXRlcyA9IDQ7CisJcmV0ID0gZGV2bV9hZGRfYWN0
-aW9uX29yX3Jlc2V0KCZwZGV2LT5kZXYsIGxwYzE4eHhfZWVwcm9tX2Nsa19kaXNhYmxlLAorCQkJ
-CSAgICAgICBlZXByb20tPmNsayk7CisJaWYgKHJldCkKKwkJcmV0dXJuIHJldDsKKwogCWVlcHJv
-bS0+cmVnX2J5dGVzID0gNDsKIAogCS8qCkBAIC0yMzMsMTAgKzI0Myw4IEBAIHN0YXRpYyBpbnQg
-bHBjMTh4eF9lZXByb21fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKIAlscGMx
-OHh4X252bWVtX2NvbmZpZy5wcml2ID0gZWVwcm9tOwogCiAJZWVwcm9tLT5udm1lbSA9IGRldm1f
-bnZtZW1fcmVnaXN0ZXIoZGV2LCAmbHBjMTh4eF9udm1lbV9jb25maWcpOwotCWlmIChJU19FUlIo
-ZWVwcm9tLT5udm1lbSkpIHsKLQkJcmV0ID0gUFRSX0VSUihlZXByb20tPm52bWVtKTsKLQkJZ290
-byBlcnJfY2xrOwotCX0KKwlpZiAoSVNfRVJSKGVlcHJvbS0+bnZtZW0pKQorCQlyZXR1cm4gUFRS
-X0VSUihlZXByb20tPm52bWVtKTsKIAogCXBsYXRmb3JtX3NldF9kcnZkYXRhKHBkZXYsIGVlcHJv
-bSk7CiAKQEAgLTI1MCw5ICsyNTgsNiBAQCBzdGF0aWMgaW50IGxwYzE4eHhfZWVwcm9tX3Byb2Jl
-KHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYpCiAKIHN0YXRpYyB2b2lkIGxwYzE4eHhfZWVw
-cm9tX3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQogewotCXN0cnVjdCBscGMx
-OHh4X2VlcHJvbV9kZXYgKmVlcHJvbSA9IHBsYXRmb3JtX2dldF9kcnZkYXRhKHBkZXYpOwotCi0J
-Y2xrX2Rpc2FibGVfdW5wcmVwYXJlKGVlcHJvbS0+Y2xrKTsKIH0KIAogc3RhdGljIGNvbnN0IHN0
-cnVjdCBvZl9kZXZpY2VfaWQgbHBjMTh4eF9lZXByb21fb2ZfbWF0Y2hbXSA9IHsK
+dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
+meson_dw_hdmi->bridge without checking them, but the handler is
+runnable long before either is assigned: devm_request_threaded_irq()
+in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
+dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
+end of bind(). bridge->dev is set later still, by drm_bridge_attach()
+when the encoder attaches, so it is NULL even after ->bridge itself
+is valid.
+
+An HPD event latched inside that window wakes the thread and it
+dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
+and the line is requested IRQF_SHARED, so any other device on the line
+can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
+NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
+reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
+
+Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
+after an interrupt raised inside the window:
+
+  BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
+  Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
+
+  Call Trace:
+   <TASK>
+   __mutex_lock+0x104/0x1510
+   dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
+   dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
+   irq_thread_fn+0x45/0xb0
+   irq_thread+0x28f/0x4b0
+   kthread+0x1dc/0x220
+   ret_from_fork+0x3ca/0x530
+   </TASK>
+
+Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
+->bridge->dev are all in place. HPD edges arriving before bind
+completes are dropped, the same way the Synopsys driver keeps its own
+HPD handler out until hdmi->bridge.dev is set. A separately posted
+guard on ->bridge alone does not cover the bridge->dev == NULL crash.
+
+The three pointers are loaded once into locals with READ_ONCE() and
+the handler works on those snapshots only. dw_hdmi_setup_rx_sense()
+sleeps, so re-reading ->bridge->dev afterwards could observe the NULL
+that drm_bridge_attach() stores when the attach callback returns
+-EPROBE_DEFER, and drm_helper_hpd_irq_event() would oops on it. The
+READ_ONCE() also marks the load side of the fields that
+meson_dw_hdmi_bind(), drm_bridge_attach() and drm_bridge_detach()
+update with plain stores.
+
+Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
+Fixes: e67f6037ae1b ("drm/meson: split out encoder from meson_dw_hdmi")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Changes in v2:
+- Read dw_hdmi->hdmi and dw_hdmi->bridge once with READ_ONCE(), sample
+  bridge->dev before dw_hdmi_setup_rx_sense() and use only those snapshots
+  afterwards, so an attach rollback that clears bridge->dev cannot reach
+  drm_helper_hpd_irq_event().
+- Add the Fixes: tag for e67f6037ae1b, which introduced the bridge->dev
+  dereference in the handler.
+
+Link to v1: https://lore.kernel.org/r/20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn
+
+Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP) with the driver built
+out-of-tree from unmodified sources and the window held open by a 3000 ms
+kretprobe right after devm_request_threaded_irq() in the bind path: the
+unmodified driver crashed in 3/3 widened runs, and two further runs crashed
+at drm_helper_hpd_irq_event() when ->bridge->dev was still NULL, one of
+them without widening; with only the v1 change applied the same procedure
+completed bind() with no report. v2 compile-tested with default and W=1;
+v2 runtime negative control was not rerun.
+
+A reproducer is available privately on request.
+---
+ drivers/gpu/drm/meson/meson_dw_hdmi.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+index eb33c70f29c3..795d19f43613 100644
+--- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
++++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+@@ -515,6 +515,9 @@ static irqreturn_t dw_hdmi_top_irq(int irq, void *dev_id)
+ static irqreturn_t dw_hdmi_top_thread_irq(int irq, void *dev_id)
+ {
+ 	struct meson_dw_hdmi *dw_hdmi = dev_id;
++	struct drm_bridge *bridge;
++	struct drm_device *drm;
++	struct dw_hdmi *hdmi;
+ 	u32 stat = dw_hdmi->irq_stat;
+ 
+ 	/* HPD Events */
+@@ -524,11 +527,19 @@ static irqreturn_t dw_hdmi_top_thread_irq(int irq, void *dev_id)
+ 		if (stat & HDMITX_TOP_INTR_HPD_RISE)
+ 			hpd_connected = true;
+ 
+-		dw_hdmi_setup_rx_sense(dw_hdmi->hdmi, hpd_connected,
+-				       hpd_connected);
++		hdmi = READ_ONCE(dw_hdmi->hdmi);
++		bridge = READ_ONCE(dw_hdmi->bridge);
++		if (!hdmi || !bridge)
++			return IRQ_HANDLED;
++
++		drm = READ_ONCE(bridge->dev);
++		if (!drm)
++			return IRQ_HANDLED;
++
++		dw_hdmi_setup_rx_sense(hdmi, hpd_connected, hpd_connected);
+ 
+-		drm_helper_hpd_irq_event(dw_hdmi->bridge->dev);
+-		drm_bridge_hpd_notify(dw_hdmi->bridge,
++		drm_helper_hpd_irq_event(drm);
++		drm_bridge_hpd_notify(bridge,
+ 				      hpd_connected ? connector_status_connected
+ 						    : connector_status_disconnected);
+ 	}
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b149-v2-75bb1a8f9cc9
+
+Best regards,
+-- 
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
 
