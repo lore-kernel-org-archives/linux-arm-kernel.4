@@ -2,97 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F3B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 08:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE68606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 08:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U3HhFOBV;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=geoUnqd1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b0Sln7cR;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eBzeWomz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:Content-Type
-	:References:In-Reply-To:Subject:Cc:To:From:Reply-To:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=; b=U3HhFOBVT5jdHGy53EJnkOERGT
-	yBWSWNua/WmB5g94h0PyI/Ld7ryjpN8fdGJNbrSlL2//XG4PuAqtggpvUq2MtPdvyLDfymBKydtVZ
-	d/MuRNOoBlv/jnqugGvRiRMZSG4Zhh3UDVnijrqTgNsRzQWj6hijokPgNVEOwU8DUl90kYzyRRFmU
-	/6leYXRgKYFCl6vrXLd/zsml+BjAH88QKEEiQjQfpLmwr+lJBgeOUAI4v242MhqZ8dItUUY5IMQ8r
-	ayluLm7fRMSFZ04ar10XQIRJpRum+Fw95RKs47qRbNb5V/IpccI3jQ6eWFm3bIxjv7pZZ9S52ClII
-	c4dnIuhA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=lCmv01/iZYPuJa5q12IVAHs2h8ULFkl6/0R9M68xRao=; b=b0Sln7cRaa+vdb
+	ACCyRHg1ldKBVjKbYrEkxXTPHvG0UsFX/+RAE4buVAqrPhNVv8R3Kju/8/PF9soTK/16aiDUpNFKL
+	BaUDccZUrKV8QGzvSeOrohUfeXoIpmacrYM+XFIfNM9L2g8+YcmppmSf3g3eSO8+BN3DSeb198kFY
+	I+dMP/Mg1epU0A3zYEACBkpyxQVkCtmmY82uNuTfZARvIAxVrvvE/89pLdJDeucnR2Cvg+7oDWQ3z
+	if6qpBU/lYwjXPGDX30Dre7JEEHAkbvhN7ykqn8094jiB3w4sLxBUgZNi2eE1i6O1kYCfC6OCRc5r
+	oCgRYUeMrFyi/9wM5d2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIjf-00000002ibN-0ix8;
-	Sat, 12 Dec 2026 08:45:43 +0000
-Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233])
+	id 1xcIkT-00000002igg-2CeM;
+	Sat, 12 Dec 2026 08:46:33 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIjc-00000002ib4-3AwA
+	id 1xcIkO-00000002ifM-3YJJ
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 08:45:42 +0000
-Received: by mail-lj1-x233.google.com with SMTP id 38308e7fff4ca-3b471f641e1so1905891fa.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 00:45:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797065138; x=1797669938; darn=lists.infradead.org;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=;
-        b=geoUnqd1mfIR49o8V0ruC2N712Dic7K63zX01/rmqKxkztgocHJu69XDtPZnpicCFd
-         R6w5he70hdYRA4WqmXSm2DuKIA0IF9uYK4XaDOpLs4l3Xh9YocUuafAV213qxKlg7EnE
-         jkOwEOPpeE+NMruf6W1jA9HGRXc+zIOTS5pk2HT348vAVqfjCicVgxbN7FqPg4X9ksYU
-         TOc2gCJ18WDbDfPwSWJMvBHA8EyTQO/ER3hlHp+3ZlRLWy9esBbw8/CPqCirFeQrUF15
-         7eF1saEU2RcruH7BY3x8uQxOUSq3EK+DBJXieC6WL94PSGR98w8U92VL+grA/awGbZn2
-         bixw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797065138; x=1797669938;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=;
-        b=VqZxNQDMhDMbHVadgssC3WaSt6tqM8C0o/hGsXioCvhQkR6XGUHJB4timLFFIUZZww
-         +77ts98XtVkEdHHfnJ5zoCdYMQxxEBEJb7xCeMMyy//3Nd9K9P1VRsKhyGunEoMIXnx7
-         WkT6znd/IqQSqcwGkktJyQXekS3Zy11beI7SbcKIFq2OuAFEehd3J7VnFTmT/rXwqzX7
-         +kHvEWrck/GTNEBT8lJDDicYrEDAxHwZiSzwtcTh9yRjd/qooAfB7r1UoxANzZ4oSXuS
-         Z+LBFzmbOQg87KzPQwbc5F/6rQsxI72l9R1GVwsZb8Yyrx5fPaycp9/gCoUoxG5V3MjF
-         mmoA==
-X-Forwarded-Encrypted: i=1; AL+hErH2v9I2qjMaYt/JlrpwGbcTxLjMjXGMXCPslDaMgwRoeSWHTr0TS1C96QJGnAvnQzDv19blfBGOeNd3JGAcgbXV@lists.infradead.org
-X-Gm-Message-State: AB4q+uFele3jb/bptPdemKr4pm7gU2Ud5nvuz1+h8IDGdYE+Gkl/5Enb
-	nYARRou+K/RpmQo6Mm+acgzVO6p0Xzm1uiSb99lo/uSm83+yoLWoB6q8
-X-Gm-Gg: AZFdTZeUL9FbNG9oM4bYUzlLYrsbHzS1l7haH0jVhIuQQxuJ45m+hfTLkUyILgonvIi
-	X6NwtJfV3j55dxqSGwzu78e0yxf92SklErLjQTHrE5F/3BC29NaIO7D3H6UB+T7ne4kJmJUwRer
-	jdA0EQR8OTHWYyghkRlH6xa5KYMNf4cY//ZEdQMtb9crDUHHvOxYplHe1G31PuQl+ZuUxfqgxjv
-	yXn5hqKi9583Vck8M1iD6EmtmVQcB0YFQr2mFISuHJz462j+9L0y97oVKHP8fRV4CYe1oo40BBn
-	WOuNsktn5Cuy3zhni4wFv3FbtqO4kreKXl3bLb+dMXJJF/Fe3S3IPaxYRaz9zx76b5Khlbuezg9
-	7J82509Odqg5dn5scgup+kOlciK1F2GGQe3j9jYo9HFhtnpU6vBy1W9Rbvh6XfwdkzsUp2euaXB
-	pt1U6beN7ZI+jRuFr6ErPBtMZTBFYoRKvDe7bjY2kTi8xpWKGY/xcUVFmdLHLhkV5WAjZQu8baK
-	vYBtwCxp6FEih0ztvLMCG4xR8gYzmtHkP4g3Y80NUbQM0h3ItBM8IPKuFA9Sdp5TcJYpJFG2vCt
-	Z+rOaipAHrT0uJMvK2jMYy8RSX5q9YBT428ctdOXnwQbklO4jmYsMDw=
-X-Received: by 2002:a05:6512:b93:b0:5c1:ace3:1313 with SMTP id 2adb3069b0e04-5c5189507demr102465e87.29.1797065137838;
-        Sat, 12 Dec 2026 00:45:37 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c518f36a01sm58709e87.11.2026.12.12.00.45.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:45:37 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>,
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
-In-Reply-To: <179685725722.364129.13176771017870447526.b4-review@b4>
-References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
- <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
- <179685725722.364129.13176771017870447526.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 11:45:22 +0300
-Message-ID: <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
+	Sat, 12 Dec 2026 08:46:31 +0000
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad15cf3;
+	Sat, 12 Dec 2026 16:46:19 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Mirela Rabulea <mirela.rabulea@nxp.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
+	imx@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH v2] media: imx-jpeg: disable the IRQ before freeing the slot data
+Date: Sat, 12 Dec 2026 16:45:57 +0800
+Message-Id: <20261212084557.2719366-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <axwN7lMS5LpxJk0d@SMW015318>
+References: <axwN7lMS5LpxJk0d@SMW015318>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2696e80ab03a1kunmec9b648f10efd7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTRpNVkMdTU0fHkhPQx9DQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=eBzeWomzKNWJp3rT1U/ki1VsNTN+Igte7keOU6SdoyoEPh3wB1NZaU3abPuPKhRIv4q5n6MjuV57DzJ7bVCndc9zdY8ji/GcqSj1gVDKg6EPbdttCtWJXFl0nY70mpHYWSXD0q0ztz84oChzv1CtmNUkUPzbr2/3EjITpK168N0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=lCmv01/iZYPuJa5q12IVAHs2h8ULFkl6/0R9M68xRao=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_004540_837554_A1F33C06 
-X-CRM114-Status: UNSURE (   9.38  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261212_004629_793770_AA9F9C34 
+X-CRM114-Status: GOOD (  17.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,40 +77,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Hi Brian,
+mxc_jpeg_remove() frees the slot data with mxc_jpeg_free_slot_data()
+while the interrupt handler registered by mxc_jpeg_probe() is still
+installed.  Probe requests the IRQ with devm_request_irq(), so the action
+is only removed by devres_release_all() after mxc_jpeg_remove() returns.
+An interrupt delivered in that window enters mxc_jpeg_dec_irq(), which
+calls v4l2_m2m_get_curr_priv() and takes job_spinlock in the m2m_dev that
+v4l2_m2m_release() has already freed.
 
-I made the provider selectable on ARM without ARCH_CORTINA_ACCESS
-and kept COMPILE_TEST for other architectures.
+Disable the IRQ at the beginning of mxc_jpeg_remove(), before
+mxc_jpeg_free_slot_data().  disable_irq() prevents mxc_jpeg_dec_irq()
+from being invoked and waits for a handler that is already running, so
+the slot data can no longer be accessed by the handler.  The IRQ stays
+owned by devm_request_irq() and is released later by
+devres_release_all(), so no explicit free_irq() is needed.
 
-I also checked all seven strap values in both GPL trees [1, 2].
-The nominal APB rate matches CPU divided by 4, 6, 7, 8, 9, 5 and 5,
-respectively. AXI matches CPU divided by 3, 4, 5, 5, 6, 5 and 6
-when rounded to the nearest Hz. The standard fixed-factor helper
-would report 141666666 Hz for strap 6 instead of 141666667 Hz.
+Fixes: 2db16c6ed72c ("media: imx-jpeg: Add V4L2 driver for i.MX8 JPEG Encoder/Decoder")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Changes in v2:
+- Disable the IRQ before freeing the slot data instead of calling
+  devm_free_irq() from mxc_jpeg_remove(), as suggested.
+- Keep the IRQ owned by devm_request_irq(); it is released by devres.
 
-I can account for the rates, but I have not found a description of
-the physical parent. The code only reads one strap field. APB is
-needed for the system timer before CPU and AXI are published.
-Using CPU as the APB parent would require bringing up that parent
-early as well.
+On the hardware question: the report was produced with the remove window
+widened in the test environment, so this is a cheap ordering guarantee
+rather than a behaviour change.  A devm version of
+video_unregister_device() and the other teardown helpers would make this
+kind of driver simpler; that is V4L2 core work and is out of scope for
+this patch.
 
-Do you know of a reference that distinguishes a divider on the CPU
-clock from separate outputs of a shared PLL? Would it be reasonable
-to keep the nominal rates until we can verify that relationship?
+Test notes:
+- QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y; the
+  mxc-jpeg driver is unmodified, a stub platform device supplies MMIO, a
+  fake virq and a fake OF node.
+- The removal window is widened with a kretprobe in the test environment
+  only, and four fake interrupts are injected into it.
+- Without the patch the same unbind gives the report below in 3 of 3
+  boots.  With this version the window is still widened and the four
+  interrupts are still injected in 1 of 1 run, but no KASAN report and no
+  warning appears; the interrupts are discarded because the IRQ is
+  disabled.  Probe and unbind complete normally.
+- A reproducer is available privately on request.
 
-[1] https://github.com/futuretekinc/cortina/blob/aafa3821f0934eebe8137726d4e6d5994c1ac3fa/linux-2.6.36/arch/arm/mach-goldengate/core.c#L272
-[2] https://github.com/futuretekinc/cortina/blob/aafa3821f0934eebe8137726d4e6d5994c1ac3fa/linux-3.8.0/arch/arm/mach-goldengate/core.c#L272
+[   11.191454] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+[   11.191474] Read of size 1 at addr ffff88800bd7f230 by task reproducer/83
+[   11.191497] CPU: 1 UID: 0 PID: 83 Comm: reproducer Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+[   11.191530] Call Trace:
+[   11.191536]  <IRQ>
+[   11.191713]  _raw_spin_lock_irqsave+0x3b/0x60
+[   11.191770]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+[   11.191815]  mxc_jpeg_dec_irq+0x6e/0x5f0 [mxc_jpeg_encdec]
+[   11.192024]  </IRQ>
+[   11.192444] Allocated by task 82:
+[   11.192498]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+[   11.192540]  mxc_jpeg_probe+0x57c/0xb40 [mxc_jpeg_encdec]
+[   11.192801] Freed by task 95:
+[   11.192852]  kfree+0x31f/0x500
+[   11.192863]  mxc_jpeg_remove+0x53/0x70 [mxc_jpeg_encdec]
+[   11.192975]  which belongs to the cache kmalloc-1k of size 1024
+[   11.192985]  freed 1024-byte region [ffff88800bd7f000, ffff88800bd7f400)
 
-Thanks,
-Fil
+ drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c |   5 +++++
+ 1 file changed, 5 insertions(+)
 
+diff --git a/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c b/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
+index 6054cd595..da65abf89 100644
+--- a/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
++++ b/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
+@@ -3141,6 +3141,11 @@ static const struct dev_pm_ops	mxc_jpeg_pm_ops = {
+ static void mxc_jpeg_remove(struct platform_device *pdev)
+ {
+ 	struct mxc_jpeg_dev *jpeg = platform_get_drvdata(pdev);
++	int irq;
++
++	irq = platform_get_irq(pdev, 0);
++	if (irq > 0)
++		disable_irq(irq);
+ 
+ 	mxc_jpeg_free_slot_data(jpeg);
+ 
+-- 
+2.34.1
 
