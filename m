@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EA5606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046E2606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b3SBOg2b;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SsDtLqZd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Il/TILzc;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jxMRdfWp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PqPd576Qtkc+r/vOAZ/DXGefs++miaZ9L0FbHvFVyq4=; b=b3SBOg2beooKRt
-	nXQ+nXWjKUzHdnhSLWvxMIXBYvGw/nO8vhKzWJcQnZ3DbnuTQwogz7k00sSJ3DUVJgkNyhYOP/IbD
-	bTndAnSPCr+a+o1aKDUEQum3ybHZPgXP2zfBopilQAPv1wLd5rO3gP0gszmQFigxUJup9JPAQ8RBu
-	LZkbqotu9w+2KcnFoZaddNvMH/hqWXL9UYHt3CuesuutDy82i/mz98mJZko38JSHkHrn9Fn7kxlrD
-	0K8++JnUyMaY3s2rbLSv097LboHhKu3DYwoyDrJjkqyuEjNLePU/CTxuBnfQww52wGsqgV9RZ44gV
-	mqvc/aC5SP6UP6rC1Thw==;
+	List-Owner; bh=prjV3vmHQq9n7CP5MklEIUlZPaDQkIqKYf7EK1Nbf18=; b=Il/TILzcgkDL//
+	lCcdtv0vXao6ySZPeSestVzjQ3FWx7QyGNY7pgaOPKuNB0VpzpR6EIM0C+BRyMhObCIaQkBGfgY3S
+	XVSvp88wJO4+ypgPe6IEdyzMZytGeW6d6Lbky9v3P0ykOymDDQTr8zAUaf/tLAMlRiRj/02LRy2I/
+	Pd22ZzT8La3r7U2nWPrN2gJb4T7/4CUXX7DtFFluwERI5LeA/Ma6oLbyrQk4CnzmkaSZ8UItGDwvp
+	OVe3yv4+J9MhTDu0wdgjrBsOv105BZ/5UdZnvq5UC0ifPuIB0kRRoKD9p1OYk/zp1HF531u5uHZ/B
+	SsyQ4lySlrMMayQGp2ng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRo1-00000003Qmz-05XT;
+	id 1xcRo1-00000003QnY-1U8O;
 	Sat, 12 Dec 2026 18:26:49 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRnY-00000003Po8-0yVb;
+	id 1xcRnW-00000003Pm6-2zuO;
 	Sat, 12 Dec 2026 18:26:23 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797099970;
-	bh=qRaSNtlMAKRB5iByqjyCm1rQISmc5ICrbn+Rjx9G/Zo=;
+	bh=UjPTQ9NZ11cM8bXxPD6004AyUDVbW52vQcf7KxyQ+8w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=SsDtLqZdYMrzVHNs6krWLrs3acqBRmEt5Xp9zk13sPqluR7vE9SmQr1cerTErsx+6
-	 aJRZvdlf+l28E1K9bHzA7Yk6//40uORz4eqEFVKYiuCugGHgmg/RBPUNdhtAtvDj4N
-	 /m7ojn2VCYklOxjbm+41xUqGxgYZ8pVSrcH4ZJQXlS1ghrAUzp9m3sm404vbr6uQJV
-	 NMPI3hMvM50IgRFUZgV5DP+3WPgfBGhdFg4GfVyQfQfmqfv5d9UPdD3D092nrueUSN
-	 sTtcPcKlNbRtZeaK5rB40w34JMs197T0SbaYAIgkKFFgA/yN+FOwS98Ojr7eRGOPl+
-	 Vlv/MPFrA9WZw==
+	b=jxMRdfWp/40+NVuuoyso8Ymrmrz5HabI5Dkmaq9OFSZ53y/acc4cJ/338NEENL3KL
+	 aTyEnsl+PzbUUHooHn9bsvBYZDAaws2ZZgSBK1e0dKDX9LTZsKWPWFTgJ/dPjSKhEX
+	 44mMbt4+WHGTlMv5K/uWG/GPipNHt9z151bCPH8ePI+XC+RAMk0RSAmh5ytlNDqdpO
+	 jxjssNzhGQhLF7H/vpo1EBUs9hxHhMHIzq5rO4+PJ5KXKpO/rSe+ptFTIosoDG5bCR
+	 gA5vtQMrVle7n+kR19L+2hisln+jnBuRYjdL0wAAbsC8XKKZBmUyb5gheKPmMgYZkE
+	 PEZC9C2ZJ0pYA==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1923917E3CA4;
-	Sat, 12 Dec 2026 19:26:10 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D9FC217E3C9F;
+	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 337DF480064; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 2D09B480052; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:02 +0100
-Subject: [PATCH v13 15/23] drm/rockchip: dw_dp: Add runtime PM support
+Date: Sat, 12 Dec 2026 19:25:58 +0100
+Subject: [PATCH v13 11/23] drm/bridge: Add out-of-band HPD notify handler
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-15-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-11-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -81,26 +81,26 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  Igor Paunovic <royalnet026@gmail.com>, 
  Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2205;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2524;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=qRaSNtlMAKRB5iByqjyCm1rQISmc5ICrbn+Rjx9G/Zo=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcBLvteoY+dphd4t+c8L+fNl7KthDMH0k
- p3sVhRVLJ3k+IkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaJWkP/2lw+RtceRq+HF/JaS/FTZQjUGcEP8bocj1j4FE4C9WQXMeLojniNiQlMLunWe5m6dF
- cvhpMPSY32cjrDV+L0yb2R0mz6zQ044nkH5LdhZJndKdpjB9zxikm4ujzXXzBk0hB3vOtt3zMkK
- GBwzetRUFdJzSlWz6LCseA0bHVOL26P6kh6Udxek7E/TjMPobL+IWu882xIYwAjCzwAAQpvS41x
- 4SYSOR8FhuI3kdEXBTxAVhL9YOnovJ5eUuwAkBzWsiMl4vMUjCWwwz+zQUQUOZc4e8Q3HxBQXLD
- juLLJw7Du3YJ1+vWS85lJsZLIhQ54DZqJ+fD5D1jNbrHSfEXKBy7r9yFRJ+SlTfjFbKJ1fM1Xn1
- uaP6NUqEHXwpDfNDxKoGsK3KIFDY4alqxF7o+06ApqAl1AK30vOZKgEUNOb4zN+kruJ3D4qvxUs
- WC14gqEBTORcZQhh4Rp1U2Z2XloAzUdoKfkP5bOcZGu8s1M0uJ3k7P/TEeh1k+KIMIONy3R2H7k
- bmzlNM4P2jCGv6T2B3V6gyyZvY+eNuyUSqx7lKWuzwWewucl7vRf1U3H5BQHSd7tURI8nHbjCJh
- yQPISQgo6yXrowUQs8j1VbcYYgdkJ+6aYk0BlNOv2FZBpTzBLhJB1hTSGQg7J0r7o29mJs0wnL7
- 3CPJeC3YSu83bLeJ55qQqvQ==
+ bh=UjPTQ9NZ11cM8bXxPD6004AyUDVbW52vQcf7KxyQ+8w=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcBRD/dY2Eax0o0yUHrvbiwbltpSr6e2w
+ ka9wiln/jTc9okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qamiQP/04m2sFKg/x4IrxcQ/vTeiz9pJEmxtmrXm9c4wq0v8O8RnbZQAroRFdIIXPOL1u9KsA
+ vpiyXGJqiF3shGmKTzrzr0cJxX+/LawbcEfRAxbY7C1zFsCjRca4iBCp2Pt74UmwMv42rZzl11S
+ UJfByaylkQWVpggECELfNWg+HzDlsDH50yOXccBFJPMVocFR3yL79DFHpUlBQ6uWt6R+dW0hJm8
+ BR5uizyo4tvqOYWU0W2xOiWklEH24H8ZdM8SFxolOdJJcf7QwtdtCeAf+oLgTC3qABpom5Dz+Qz
+ 9r3CwH0klU7fHu+f9sZ14VLXwX092D/ghlCD7/+qFPQq9F0PI+QwiC0mKP0oWONcOND7NYU84Pt
+ xEGm6AK0JdWOSf/1KcpCj44qv2Ehdev8G260157TVwYvXmnabV/5ojH4uw6E6GVGhLTzYHV1Awx
+ kNauD29MeBSYqD4WRk2DQUIp+JZtlgHMG9dMf9RB5vlAgv1y8mdnouYCzE0EVIB2dqUFxT8CUR2
+ 8g+4+6bmoW2SMs2gGBUvNoe0KTMWJZHI+r2sRbybr63KFaCfw0c4e8rKU0ygMHSUlpJxvN1G3A8
+ 76+cOIO3DIGFeC35Cd83zMewnO9oUmy+/gELjg+ejj2EbmGQyXS4VN8lDdv5lK6/PHtPht1O3XM
+ gl7vrv+CXmhmCHseCQ9Mtng==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_102620_479987_439678AE 
-X-CRM114-Status: GOOD (  12.81  )
+X-CRM114-CacheID: sfid-20261212_102619_023370_DFE61C0A 
+X-CRM114-Status: GOOD (  13.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,68 +120,68 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for runtime PM to the Rockchip RK3576/3588 Synopsys
-DesignWare DisplayPort driver.
+For DP bridges, that can be used for DP AltMode, it might be necessary
+to enforce HPD status. There is an existing ->oob_hotplug_event() on
+the DRM connector, but it currently just calls into hpd_notify().
+
+As DP bridge drivers usually also implement .detect and that also
+generates calls into hpd_notify, this is a bad place to force the
+HPD status as the follow-up detect call might force it off again
+resulting in all follow-up calls to the detection routine also
+failing.
+
+Avoid this by having a dedicated function for OOB events.
 
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/gpu/drm/display/drm_bridge_connector.c |  6 ++++++
+ include/drm/drm_bridge.h                       | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-index a1e95108b598..070d2a92e6c5 100644
---- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-@@ -12,6 +12,7 @@
- #include <linux/mfd/syscon.h>
- #include <linux/of_device.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
- #include <linux/regmap.h>
- #include <linux/videodev2.h>
+diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
+index 2202e6044444..2d49d7f27def 100644
+--- a/drivers/gpu/drm/display/drm_bridge_connector.c
++++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+@@ -181,6 +181,12 @@ static void drm_bridge_connector_oob_hotplug_event(struct drm_connector *connect
+ 	struct drm_bridge_connector *bridge_connector =
+ 		to_drm_bridge_connector(connector);
  
-@@ -240,6 +241,7 @@ static int dw_dp_rockchip_probe(struct platform_device *pdev)
- 	if (IS_ERR(dp->vo_grf))
- 		return PTR_ERR(dp->vo_grf);
- 
-+	plat_data->autosuspend_delay = 500;
- 	plat_data->max_link_rate = plat_data_const->max_link_rate;
- 	plat_data->pixel_mode = plat_data_const->pixel_mode;
- 	plat_data->hpd_sw_sel = dw_dp_rockchip_hpd_sw_sel;
-@@ -262,6 +264,24 @@ static void dw_dp_rockchip_remove(struct platform_device *pdev)
- 	component_del(&pdev->dev, &dw_dp_rockchip_component_ops);
++	/* Notify all bridges in the pipeline of hotplug events. */
++	drm_for_each_bridge_in_chain(bridge_connector->encoder, bridge) {
++		if (bridge->funcs->oob_notify)
++			bridge->funcs->oob_notify(bridge, connector, status);
++	}
++
+ 	drm_bridge_connector_handle_hpd(bridge_connector, status);
  }
  
-+static int dw_dp_rockchip_runtime_suspend(struct device *dev)
-+{
-+	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
+diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
+index a22a0bdf3251..4d54f4388f77 100644
+--- a/include/drm/drm_bridge.h
++++ b/include/drm/drm_bridge.h
+@@ -540,6 +540,20 @@ struct drm_bridge_funcs {
+ 	 */
+ 	void (*hpd_disable)(struct drm_bridge *bridge);
+ 
++	/**
++	 * @oob_notify:
++	 *
++	 * Notify the bridge of out of band hot plug detection.
++	 *
++	 * This callback is optional, it may be implemented by bridges that
++	 * need to be notified of display connection or disconnection for
++	 * internal reasons. One use case is to force the DP controllers HPD
++	 * signal for USB-C DP AltMode.
++	 */
++	void (*oob_notify)(struct drm_bridge *bridge,
++			   struct drm_connector *connector,
++			   enum drm_connector_status status);
 +
-+	return dw_dp_runtime_suspend(dp->base);
-+}
-+
-+static int dw_dp_rockchip_runtime_resume(struct device *dev)
-+{
-+	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
-+
-+	return dw_dp_runtime_resume(dp->base);
-+}
-+
-+static const struct dev_pm_ops dw_dp_pm_ops = {
-+	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime_resume, NULL)
-+};
-+
- static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data = {
- 	.num_ctrls = 2,
- 	.ctrl_ids = {0xfde50000, 0xfde60000},
-@@ -296,5 +316,6 @@ struct platform_driver dw_dp_driver = {
- 	.driver = {
- 		.name = "dw-dp",
- 		.of_match_table = dw_dp_of_match,
-+		.pm = pm_ptr(&dw_dp_pm_ops),
- 	},
- };
+ 	/**
+ 	 * @hdmi_tmds_char_rate_valid:
+ 	 *
 
 -- 
 2.53.0
