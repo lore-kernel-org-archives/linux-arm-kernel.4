@@ -2,99 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEA1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 10:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAEE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 10:22:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=teFRbqbZ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w/xSEq2G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tXmc2oC9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GM1j3jAx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=edT7oB4x9rpBedjL2Ew2/zcqpwkweHJtgBxKCEMmEp0=; b=teFRbqbZ3igCKY
-	F88pURxusshQ8GHdIG0mye3SHq0HFvQ1I3zGKzC7bflkJ2tY/VloXzBcFEoJUsKQ3qiLO0jcgIxCv
-	q923vVjwyXLc53d3f3+zZCS1ElMcV60ARciHx7sKCeq9vgPpyUHk+l3NfBzwB6nd7aqpYqiP4WOTd
-	kxY/o+YntPpuLkSuR/DqmJ87VY2cyuo0+u+iT2hilNOY4pTkifXtfUwO/v9xKmgR8QZWke6dACoDT
-	RW7nQ6Sxv4JImqQeK2JK+Nhj7KzFKti1CnjZdQH7g6BhcMp61ucKuQafeQU4Ws6dq0fRKc3vdpQVR
-	atgfeiBXoMqIrv5dSr5A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=7vEsDH6YXRx0avP+Dy5bjSeHl3gpagHOKP/VuKSS6Fk=; b=tXmc2oC9WrjeuWB3R7Fywa2xvh
+	ee+7UUOMrqJRgkhn3GylAkZXeozdZwU3PQEh9HcAUVp9JfC7QbCqcwT6v6spb6ECi16LBK9SDsZRx
+	ECbBfo5z4vyNol9pTg1HgbNXXtarlZpuM/k19NaUWFok5YwfISNbJcH5q+H5HPFh2Nt8HiOlmVEUv
+	LDPPJp12H9P1CmsSBLus9LrJqm2uK0yVR2WuBa4yHdKoEWy7IYmNn9YqXyNf4iu0+th5EBXWYr8Mt
+	K3H8UbTzuzeBmoaYuosowoeh/U61D9anF7C0F4BiZibgAmZ0DOj+ObRhqMLeCe9c/1CSEOVw2ae3o
+	z/CQH2hQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKC0-00000002pJW-06EE;
-	Sat, 12 Dec 2026 10:19:04 +0000
-Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
+	id 1xcKFP-00000002pSX-3Cyz;
+	Sat, 12 Dec 2026 10:22:35 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKBx-00000002pJB-15WK
+	id 1xcKFO-00000002pSR-0RVs
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 10:19:02 +0000
-Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c5235be7be9so231258466b.2
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 02:18:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797070739; x=1797675539; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=edT7oB4x9rpBedjL2Ew2/zcqpwkweHJtgBxKCEMmEp0=;
-        b=w/xSEq2GVO1cOlhF/LdIBcY/86g/tUDYHhKBIfeR8HsmIuUenunKPTxrRexw2Xghqn
-         pbVpJiSBVAwZfR/tqYRAzkVNHsN5pTZnc5Ecs3prfADRttdCzlYWrl36BazXX/ojmheM
-         qcMqOMrr4fJvc5Np36yrW/3RxmWwTv2S2Ogl2BVmUcDqiXyoWTV7JIfPiTDa1UyoLKgR
-         0Ri7UUituFv1ed6dtweaJgDPBLtLpbFimt41O/8ntFqMNO5FJ8thpXUbo5KDrbhXsdfY
-         lj6vq0m1eh1Lxi6Yw8v3K2GgLMbXJZjwmEWvawK8YgqIg9WCY8sYtxt9XdW4q/Rv+w1h
-         tTpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070739; x=1797675539;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=edT7oB4x9rpBedjL2Ew2/zcqpwkweHJtgBxKCEMmEp0=;
-        b=yHYBSRV55HYnHFg3YERe5iEogxT4gyyLJtDdjP15K/3wpwpDhenGLimbW0KPpcn++u
-         rvMk8X/Lxjj7bm8PR3gyvjcxiN5/GpQu8cZOH0HOfVJ6Rfbbd1WgSExXXhYj2LV+BfiF
-         BgftNUlmOA2batFrqvv4Uf15BS5sgEl+kWmhiOcpIXyrzMF6j1yxhI9AhGXW5TdHhcMD
-         ThSiM5Ry4Oxe8/Y+zvxE1RHwI53Qi+UU1XyeV+2WFeu4H9vjR9XKj/M4xjB2tSNabKKC
-         TqFxCFiCLokL6K6iBx/Z06GxNJAl5bepnTWedA4ixEdMvjHAH/e9FtU0m5i3+Oz4OEwh
-         kwnw==
-X-Forwarded-Encrypted: i=1; AL+hErE6jE6Y0SVML7/DdeqjpLGhVKEVtPMWFHFL8cVg5knSW2cTvobPrxpoHRRUN4E4LmLB2nMw2lAs0BYnhsJn5ZlB@lists.infradead.org
-X-Gm-Message-State: APuU4Z8jtxRPHSdUVUM6Qn+5FeRAQAsbzNqzSwB/fJY88qv0TXdbXxJZ
-	nRoI62cj+K3XKMeYTv/Fm2WF40vDF/Aq5PoZRq9nKYylSMRIsV5Ske/M
-X-Gm-Gg: AZFdTZeQpiaF8oo4rx3mnPsy5uGRdJKIqsGF9c2cOYzJPW/ZbvaqYn7fHqw+nYATnj/
-	iVWjmDXEQUvWKT6OAiw7Fo9cjeF/0zS6sSSf3cJW5y2Lsezuch8ff40cRExgFgP1H8ZgYhLLf32
-	UdAYy8Tb66/ohbN5WWpeOcm+qZzrKI30jYYkgdPfbK/7PelQK8Cwdklo5p9oeQWJai5Mc6utMTI
-	0a2NF8QDBl7enYV05HKDqzJZTcXvjFUyOpyHu9Peg5mRJc+cy4vmPO5ojZiO98X5IDyi+erQSNI
-	8EI9GAfcYNVW9LuTIk4RT6Qw+WQlonlZbD0tnpVpTqH/Zh/pfSSwZ1qZrRtm0nj2dr1Y5gOKEpo
-	KbJ8chdLQ3fE4RhLbzMSEjAjJ+JLdLbHzys1zyronbzsLP/uLhoU2su1a313ZiIU6DhpbI10742
-	ZfAXbLUzHBqw4ijxE3myEQFgxHhICIzp/9U5QzY6WCc0r1xOUj7/VSIBrr7Jvx7TXww0asDPa56
-	bR8lHKQt4QXEluxT/ih0UJN9GWMgRUO5NKQLS1zlqFdmXiGO9dhePVWTk78eb8cItEpAf7TnrUb
-	3s7TLlG1ZCHgWeHUQN3ycudzTqsTwOh5g0zP1zygF8MjbY78Y8gw
-X-Received: by 2002:a17:906:9c86:b0:c51:24eb:e5ed with SMTP id a640c23a62f3a-c55eddca0c7mr85755366b.42.1797070738305;
-        Sat, 12 Dec 2026 02:18:58 -0800 (PST)
-Received: from [192.168.15.130] (94-240-0-2.lukman.pl. [94.240.0.2])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d095085fsm180404066b.23.2026.12.12.02.18.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 02:18:57 -0800 (PST)
-Message-ID: <2dbd8850-2917-4c7c-a368-9782ead5f5be@gmail.com>
-Date: Sat, 12 Dec 2026 11:18:56 +0100
+	Sat, 12 Dec 2026 10:22:34 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 50825600CB;
+	Sat, 12 Dec 2026 10:22:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3CD31F00936;
+	Sat, 12 Dec 2026 10:22:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797070953;
+	bh=7vEsDH6YXRx0avP+Dy5bjSeHl3gpagHOKP/VuKSS6Fk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=GM1j3jAx5G2ybGORJxeh9CpNdmW+6tJbYblzkbusMRQe+wZQHm+J9NYXBPvVXXTPr
+	 EvgfzWa0GxenciOGCaEE7zv6I5eU6DcnfWhYac/HSmkvZxPnCIe3jI+0hycgTyANbk
+	 75J9A3/l7uvVgeKvch24hY2Lte3sQO8QWcErBcdFZsAw1G+MgXbf5ONDG+kCAULiZr
+	 Y3rmn4BMPvl1EwKI+iARcav5hsehTG+jgBJjMyIuNj0xIG5riHKc2H/BfuZpVJU7LI
+	 iqLLx6D9JM/CDzlSXUFeHOVZl8xUW4I//OSVuV9zA7lwpAyp1YiG/rAmaR8KyriHmm
+	 ec16ef6rqeEXQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xcKFK-0000000AUcM-2OwG;
+	Sat, 12 Dec 2026 10:22:30 +0000
+Date: Sat, 12 Dec 2026 10:22:30 +0000
+Message-ID: <86jylevlw9.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: sesame_h@qq.com
+Cc: Oliver Upton <oupton@kernel.org>,
+	Cornelia Huck <cohuck@redhat.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	stable@vger.kernel.org,
+	Minhang Zhang <zhangminhang@kylinos.cn>
+Subject: Re: [PATCH v4 2/3] KVM: arm64: Discard guest deferred errors when RAS is hidden
+In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-2-a0e7d79a6ac0@qq.com>
+References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
+	<20261211-kvmarm-resend-v2-20261208-v4-2-a0e7d79a6ac0@qq.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] media: s5p-jpeg: reject zero-sized compose rectangle
-To: Shirong Zhao <shxzhaosr@163.com>,
- Jacek Anaszewski <jacek.anaszewski@gmail.com>,
- Sylwester Nawrocki <s.nawrocki@samsung.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-References: <20261208011652.353-1-shxzhaosr@163.com>
-Content-Language: en-US
-From: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
-In-Reply-To: <20261208011652.353-1-shxzhaosr@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_021901_402049_309A5E5D 
-X-CRM114-Status: GOOD (  17.22  )
-X-Spam-Score: -1.9 (-)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, cohuck@redhat.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org, zhangminhang@kylinos.cn
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,63 +94,143 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-exynos3250_jpeg_try_downscale() is called from s5p_jpeg_s_fmt().
-Please make sure the latter never uses a zero-sized rectangle.
-Perhaps there should be a per-3250 variant check right after the -EBUSY 
-check. Then at exynos3250_jpeg_try_downscale() call site it is already 
-known that -ERANGE won't happen. IMO it is important to check early to 
-prevent any changes to the queue(s) state in an unsuccessful call.
-
-Regards,
-
-Andrzej
-
-W dniu 8.12.2026 o 02:16, Shirong Zhao pisze:
-> s5p_jpeg_s_selection() passes the userspace-supplied V4L2_SEL_TGT_COMPOSE
-> rectangle straight to exynos3250_jpeg_try_downscale(), which immediately
-> does
+On Fri, 11 Dec 2026 06:32:28 +0000,
+Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org> wrote:
 > 
-> 	w_ratio = ctx->out_q.w / r->width;
-> 	h_ratio = ctx->out_q.h / r->height;
+> From: Minhang Zhang <zhangminhang@kylinos.cn>
 > 
-> A VIDIOC_S_SELECTION with a zero width or height therefore divides by
-> zero in the kernel.  Nothing validates the rectangle before the divide.
+> On a RAS-capable host, userspace can hide FEAT_RAS from the VM. KVM
+> still switches VDISR_EL2 in that case. Outside the nested vSError path,
+> the hardware value is saved in the DISR_EL1 slot and restored on the
+> next entry.
+>
+> Do not preserve this deferred error state for a guest that is not
+> exposed to FEAT_RAS. Skip sampling VDISR_EL2 on exit and explicitly
+> clear the hardware register on entry, rather than restoring a saved
+> value. Keep the host capability check before accessing the register.
 > 
-> Reject a zero-sized rectangle up front.
-> 
-> Fixes: 3246fdaa0ac2 ("[media] s5p-jpeg: Add support for Exynos3250 SoC")
-> Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+> Apply this rule only to guest contexts. nVHE uses the same return-state
+> helpers for the host, whose state must remain independent of the
+> running VM's advertised features.
+
+This looks wrong.
+
+The host takes SErrors directly, as HCR_EL2.AMO==0 when running the
+host in a non-VHE configuration, and therefore an SError is never
+deferred (and HCRX_EL2.TMEA is 0 at all times).
+
+> Leave the userspace register
+> interface and vSError injection unchanged.
+>
+> Fixes: 1fab657cb2a0 ("KVM: arm64: Make ID_AA64PFR0_EL1.RAS writable")
+
+Err... no. That's really not it. Don't put random Fixes: tags,
+please. All this code firmly emanates from 18fbc24707db71.
+
+> Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
 > ---
-> v2:
->   - Return -ERANGE instead of -EINVAL for an out-of-range rectangle, as
->     suggested by Andrzej Pietrasiewicz.
+>  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
 > 
->   drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c | 3 +++
->   1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-> index 7670cc7..2e8e13a 100644
-> --- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-> +++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-> @@ -1703,6 +1703,9 @@ static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
->   {
->   	int w_ratio, h_ratio, scale_factor, cur_ratio, i;
->   
-> +	if (!r->width || !r->height)
-> +		return -ERANGE;
+> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> index 4a008c8a696b..6cf4c503bcad 100644
+> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> @@ -211,6 +211,10 @@ static inline void __sysreg_save_el2_return_state(struct kvm_cpu_context *ctxt)
+>  	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
+>  		return;
+>  
+> +	/* Discard the guest's deferred error state if RAS is hidden. */
+> +	if (ctxt_is_guest(ctxt) && !ctxt_has_ras(ctxt))
+> +		return;
 > +
->   	w_ratio = ctx->out_q.w / r->width;
->   	h_ratio = ctx->out_q.h / r->height;
->   
 
+This is redundant with the previous check. The whole thing can be
+written as:
+
+diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+index a8689144c8e65..d983c90583b53 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
++++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+@@ -222,12 +222,12 @@ static inline void __sysreg_save_el2_return_state(struct kvm_cpu_context *ctxt)
+ 	if (!has_vhe() && ctxt->__hyp_running_vcpu)
+ 		ctxt->regs.pstate	= read_sysreg_el2(SYS_SPSR);
+ 
+-	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
++	if (!(ctxt_has_ras(ctxt) && ctxt_is_guest(ctxt)))
+ 		return;
+ 
+ 	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
+ 		ctxt_sys_reg(ctxt, DISR_EL1) = read_sysreg_s(SYS_VDISR_EL2);
+-	else if (ctxt_has_ras(ctxt))
++	else
+ 		ctxt_sys_reg(ctxt, VDISR_EL2) = read_sysreg_s(SYS_VDISR_EL2);
+ }
+ 
+
+This also has the benefit of not accessing VDISR_EL2 for the host (as
+per my above comment), and saves a few traps into the host hypervisor
+when running under NV.
+
+>  	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
+>  		ctxt_sys_reg(ctxt, DISR_EL1) = read_sysreg_s(SYS_VDISR_EL2);
+>  	else if (ctxt_has_ras(ctxt))
+> @@ -364,7 +368,9 @@ static inline void __sysreg_restore_el2_return_state(struct kvm_cpu_context *ctx
+>  	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
+>  		return;
+>  
+> -	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
+> +	if (ctxt_is_guest(ctxt) && !ctxt_has_ras(ctxt))
+> +		vdisr = 0;
+> +	else if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
+>  		vdisr = ctxt_sys_reg(ctxt, DISR_EL1);
+>  	else if (ctxt_has_ras(ctxt))
+>  		vdisr = ctxt_sys_reg(ctxt, VDISR_EL2);
+
+This seems just as flawed, as there is nothing to do for the host as
+HCR_EL2.AMO==0, and therefore VDISR_EL2 has no effect on anything
+(virtual SErrors are disabled).
+
+All there is to do is to make sure that in the case of a guest that is
+not exposed to RAS, its view of DISR_EL1 is wiped clean, which is the
+only thing that actually needs fixing (everything else can be regarded
+as a performance improvement):
+
+@@ -375,15 +375,16 @@ static inline void __sysreg_restore_el2_return_state(struct kvm_cpu_context *ctx
+ 	write_sysreg_el2(ctxt->regs.pc,			SYS_ELR);
+ 	write_sysreg_el2(pstate,			SYS_SPSR);
+ 
+-	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
++	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN) ||
++	    !ctxt_is_guest(ctxt))
+ 		return;
+ 
+-	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
++	if (!ctxt_has_ras(ctxt))
++		vdisr = 0;
++	else if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
+ 		vdisr = ctxt_sys_reg(ctxt, DISR_EL1);
+-	else if (ctxt_has_ras(ctxt))
+-		vdisr = ctxt_sys_reg(ctxt, VDISR_EL2);
+ 	else
+-		vdisr = 0;
++		vdisr = ctxt_sys_reg(ctxt, VDISR_EL2);
+ 
+ 	write_sysreg_s(vdisr, SYS_VDISR_EL2);
+ }
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
 
