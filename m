@@ -2,87 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78FC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 08:01:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD02F606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 08:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tpe7LmdH;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WjJPFYCV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bqQi8SMX;
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yrpp7ovh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Subject:Cc:To:
+	From:Mime-Version:Date:Message-ID:Reply-To:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wc/bda8Zb5UBkFy5JiJ0WkvqyDZLyd7OeCckGAG68xY=; b=tpe7LmdHqTA5Oxbdmfggq5oL75
-	rWdOrC1MS3OuNruE1gYP5DPccqmaZ/bHquTidg5y6SIpHRc/t0HkmdRd1IkTrHR5pUnvN1WQc8SRG
-	FFIF/rNMf+SNo3B03uBY9HY7Yx+O84zt2rvwd0lhKIrKmy8WB37uBtrQ+eIMZPIL2km+jtuO1kawY
-	Ox6JKTRzcR67As2pq6snx1krRASa/Ju4KfRWgSPboCDeIQRjPN9qBDKsOkkwa2OKHUZX80mKNL9Si
-	Upvi9uOlgzQK41FzA11IQAajXDADyXTSSJS3kExbq0MNv4SV9xVaRGK6FyL2chkxuIYUKQd3ePC9I
-	cjGYCQ+g==;
+	bh=Zt2hDFfxuVI4d4j/gz0SBS/am/tJ5arcgMNWZJAF/Qg=; b=bqQi8SMXYPSuOtj1XwMQZJZTEe
+	GBrFOVutxVVKZ7Funk6AMC0iAReBO3nAIlbv50AEHZvOykYbkj9M6f5ZCfiKxyibQfOVik/SrTsRt
+	/CIvbz3Jy3Sl83YrKyhGAQLv8HrA6qcgtfTpqjkj3HwUI8stuQfIc+K0fDw+EU35dFfg8VN6a0LYn
+	LDBGynxGU/zzhKe3MiiT5Bbgsmg3l77exvhyqKtm4WlJBuWEWnCpN6aGt3vN1tsO9sydtvkw20A59
+	iTaARa6TwZvB6j3Q7BoLcMPH6vs9FSIEF0nS5WnTR5+Gnl8WP+aENJ1pUSGB78xHIj1iLbk/DdLtL
+	65tO6BMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcI2t-00000002f5S-39eX;
-	Sat, 12 Dec 2026 08:01:31 +0000
-Received: from out203-205-221-209.mail.qq.com ([203.205.221.209])
+	id 1xcIJz-00000002fdf-0oBL;
+	Sat, 12 Dec 2026 08:19:11 +0000
+Received: from mxct.zte.com.cn ([183.62.165.209])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcI2r-00000002f4S-3A5Y
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 08:01:31 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797062478;
-	bh=wc/bda8Zb5UBkFy5JiJ0WkvqyDZLyd7OeCckGAG68xY=;
-	h=From:To:Cc:Subject:Date;
-	b=WjJPFYCV+Wgz3RTexlYeKuQ3dS0QEB4nfLpyDYfbbr7r1eyrhd0ZinjtrsUY2fKWU
-	 go0oQtImpEwYkZO0EBXTYdNwmHYwj4n1v/10ZHlLTyGYzVWm/BLnq4N9FM96GnRF1w
-	 K9HR/Vw8mKYi2qeIWTB/20L2rBb3v1JBW2U6A8Z0=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 4F2E6A5; Sat, 12 Dec 2026 16:01:15 +0800
-X-QQ-mid: xmsmtpt1797062475trg97qe6x
-Message-ID: <tencent_DFF68241E854891A603FF240C4E1FD10400A@qq.com>
-X-QQ-XMAILINFO: NMiAo2azIaDAGh9q0FIMml/vFlzJyDJAQkUTxMIDL/xG9r3ktvRlnTO6b2J1yn
-	 Qa7NChGFRVZ/B73kzIyOk+tLrnzCUZKm5t3lJ54B4jNHgl1tVopljizfU4BmilXWZ2ZXCpdlQU35
-	 ATN6Ugdy/YCDhMFu9ETsTZaVodw3QZT2crXJchSTabXBJ6r4vqSkXCfX8f+nQHr9tMi3UFmvHvce
-	 Z1ZNcvXYApPBc0z1mCVO557adFV8DU1d0u3ozAXmAeyXMXPGv8vueIyII3Tg1DeIMubhjXfkTvVL
-	 azUspw7cR0i0a96pa6TzfIs2LDZjHkvOiLjnJcSp59YBV1dXUBTS0EC/rWUQNkm7kRItiDHhMaQe
-	 dz0OdUTK4KyVoZYWNIODeNWiwFulufaqvv7wBVPCNMW/rUxaPcMi+t8LW/YnXOJW3QcspRqYDI4H
-	 wAguM+v+m8HvbViXToilFB5fzIFu0u0s7Fp2r7IfnxAgP9pySPdc5Z5W8cf08eZCecknYafV+ziu
-	 p/Wmm7GgOrhc7H55oeeqCvK54z4P5pHUyN03wr1Tn86B1qhgIZja6Lpg348fkJo/jajVdrPMP65C
-	 Du1zzlM4S96SVzcQqJq6bNEsHhQg7cppG4lM58zkd6rOujqu0ZkDMmRA2s2WkNTfuuGy7qPJhMeg
-	 kxP1Bcff4VQNu++3k4gbUvdJ/KvoRoNuqggjslpvdbjARW/buDC5gzG42I4AkAOO5IZSM60LX4ym
-	 7CRhvOMWBOfqxLqAKXhwf7B35RYCZVnhQq6rAiLNuvOpKg18h7fDHNSE3TtOa8N2/k0rLgjJ9IiF
-	 mDqNtGxcGc+1yGOjICiQJz3Y9X8sD8/5Fjvun30kSzwbZZCY3wUqb2uNm7sUeABuuA6PsKc2bSOQ
-	 3YJ07GcqxfsVE+6h2satToCg1LorOh0KmFAI6K9m9oioJPzzAgbMfPTJny2FYiWHoj5mBHr5AhHl
-	 ykHtp0yRGmktDlxnoOfQlHx4BTtQ/cHKwoglIJ5R0BHps7zQREaT7KmptHanqs2MIKvUC0j/a1gf
-	 IZhM//jVWSomt1EE4MXBkMlYyvDtA3IsitFclUnrxNILfNAzNbkK2TEFP3LQsGBdo2QuxdUmLlgN
-	 MzRyXC
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Sen Chu <sen.chu@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Macpaul Lin <macpaul.lin@mediatek.com>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-leds@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH] leds: mt6323: Fix premature mutex destruction
-Date: Sat, 12 Dec 2026 08:01:13 +0000
-X-OQ-MSGID: <20261212080114.821648-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xcIJv-00000002fcY-2Arj;
+	Sat, 12 Dec 2026 08:19:09 +0000
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jmfV83rm6z4xNt6;
+	Sat, 12 Dec 2026 16:18:56 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797063536;
+	bh=DLmTYmDASHuEEpRoLBDCfSz+IARCfmN3OdUU8qIoSak=;
+	h=Date:From:To:Cc:Subject;
+	b=yrpp7ovhABeelKJhcK2wU2Ib+XFRD3WcfC857v5P/Sc7uqbA+yMmv4E/c/weCVg9y
+	 VstgBI2Hikr6LwXTU7xuwtz7qVe06grysaKIJGh9DGvvXQziM3v2yk4ns29r3Z1uFR
+	 i5Tgq5o7dDy3g8ODeRGj0mwAgrK6O0kige0UAfhkyegGrjEyY+Em1HRYFx3HQbluCJ
+	 R5aDgZNe0Tj/G6QSrm2+Rw6RgjPT/2cxt59Qcjx/Qt83gz3V8PU5nAIhaOITCU0vgI
+	 2zqy74N2JWhicyreAOvui/KYWZzBMCCtEmvqKZUVfTj/2rwuFnxhshC936NSuP/5qQ
+	 f2KMm2aqcFuEw==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl2.zte.com.cn with SMTP id 6BC8ItvB027235;
+	Sat, 12 Dec 2026 16:18:55 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp04[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Sat, 12 Dec 2026 16:18:57 +0800 (CST)
+X-Zmail-TransId: 2afb6b1d0371731-757e8
+X-Mailer: Zmail v1.0
+Message-ID: <202612121618573235BlUtLoTVRlI-1A9g_Rlx@zte.com.cn>
+Date: Sat, 12 Dec 2026 16:18:57 +0800 (CST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <ukleinek@kernel.org>, <linux-pwm@vger.kernel.org>
+Cc: <laurent.pinchart@ideasonboard.com>, <heiko@sntech.de>,
+        <benjamin.larsson@genexis.eu>, <nuno.sa@analog.com>,
+        <linux-kernel@vger.kernel.org>, <linux-gpio@vger.kernel.org>,
+        <linux-arm-kernel@lists.infradead.org>,
+        <linux-rockchip@lists.infradead.org>
+Subject: =?UTF-8?B?W1BBVENIIHYyIDAvM10gcHdtOiBGaXggZHV0eSByZWFkYmFjaywgY291bnRlciB0cnVuY2F0aW9uIGFuZCBjbG9jayBjbGVhbnVw?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL: mse-fl2.zte.com.cn 6BC8ItvB027235
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Sat, 12 Dec 2026 16:18:56 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B1D0370.000/4jmfV83rm6z4xNt6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_000130_108309_F7DEADA9 
-X-CRM114-Status: GOOD (  11.97  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261212_001907_802728_29E896F7 
+X-CRM114-Status: UNSURE (   5.95  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,72 +89,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt6323_led_remove() destroys leds->lock before devres unregisters the
-LED class devices. During unregistration, led_classdev_unregister()
-can queue a brightness update to turn off the LED. The worker calls
-mt6323_led_set_brightness(), which tries to acquire the destroyed
-mutex and triggers a warning when CONFIG_DEBUG_MUTEXES is enabled.
+These are three independent PWM driver fixes from the five-patch series,
+rebased on pwm/for-next. Each patch can be applied on its own.
 
-  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-  WARNING: kernel/locking/mutex.c:625 at __mutex_lock
-  Workqueue: leds set_brightness_delayed
-  Call Trace:
-   mutex_lock_nested
-   mt6323_led_set_brightness
-   set_brightness_delayed_set_brightness
-   set_brightness_delayed
-   process_one_work
-   worker_thread
+Changes in v2:
+- Airoha: use one helper for the period conversion, document the period
+  tick bounds raised in review, and promote the operands before the two
+  multiplications.
+- ADP5585 and Rockchip: carry forward the same code.
+- Omit the DesignWare readback fix, which was applied as e6a37a5ed729.
+- Set aside the DesignWare runtime PM fix while Lin Huiyi's patch is
+  under review. It covers the same configuration failure and also
+  handles runtime resume failures in apply and readback.
 
-Use devm_mutex_init() before registering the LED class devices so
-that the mutex remains valid until all LEDs have been unregistered
-and their pending brightness work has been flushed. This also ensures
-proper cleanup on probe failure.
+v1: https://lore.kernel.org/all/20261107000724697MsR-XmE4V-ADPPMr3wGom@zte.com.cn/
+DesignWare PM v2: https://lore.kernel.org/all/20261108151129320DvZcvmWq81VyEepd79a-f@zte.com.cn/
+Lin Huiyi's patch: https://lore.kernel.org/linux-pwm/tencent_D0442326FDC51A1492E1D5828602AE2DD305@qq.com/
 
-Fixes: 216ec6cc4c19 ("leds: Add LED support for MT6323 PMIC")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested on Linux v7.4-rc6 (292ac9b693fa) in QEMU with a simulated MT6323
-device, CONFIG_DEBUG_MUTEXES=y and CONFIG_DEBUG_TEST_DRIVER_REMOVE=y.
-The original driver warned during automatic removal after the first
-probe in all three runs. With the fix, the automatic remove/reprobe
-cycle and a subsequent manual unbind completed without warnings.
+Shao Mingyin (3):
+  pwm: airoha: Fix 32 bit overflow when converting duty ticks to ns
+  pwm: adp5585: Clamp on/off counters to the 16 bit register range
+  pwm: rockchip: Fix pclk leak in get_state error path
 
- drivers/leds/leds-mt6323.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/pwm/pwm-adp5585.c  |  7 +++++++
+ drivers/pwm/pwm-airoha.c   | 15 +++++++--------
+ drivers/pwm/pwm-rockchip.c |  6 +++++-
+ 3 files changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/leds/leds-mt6323.c b/drivers/leds/leds-mt6323.c
-index bac5c40985a2..f58938068fdc 100644
---- a/drivers/leds/leds-mt6323.c
-+++ b/drivers/leds/leds-mt6323.c
-@@ -553,7 +553,9 @@ static int mt6323_led_probe(struct platform_device *pdev)
- 	 * controlled.
- 	 */
- 	leds->hw = hw;
--	mutex_init(&leds->lock);
-+	ret = devm_mutex_init(dev, &leds->lock);
-+	if (ret)
-+		return ret;
- 
- 	status = RG_DRV_32K_CK_PDN;
- 	ret = regmap_update_bits(leds->hw->regmap, regs->top_ckpdn[0],
-@@ -637,8 +639,6 @@ static void mt6323_led_remove(struct platform_device *pdev)
- 	regmap_update_bits(leds->hw->regmap, regs->top_ckpdn[0],
- 			   RG_DRV_32K_CK_PDN_MASK,
- 			   RG_DRV_32K_CK_PDN);
--
--	mutex_destroy(&leds->lock);
- }
- 
- static const struct mt6323_regs mt6323_registers = {
 
+base-commit: e6a37a5ed72997d4c5bce4ac35d7cb11b0e99dd9
+-- 
+2.43.0
 
