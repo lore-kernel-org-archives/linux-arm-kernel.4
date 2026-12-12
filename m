@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB600606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 15:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC77606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 15:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n4/x61Sz;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LoJJXupU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zyQY85+f;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=fb67/8GE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,23 +14,23 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eGSabHinswlPJpSiigpMkC648hjzkgNwyrO4deI4nVw=; b=n4/x61SzNN72gznkSUsWRWOsYx
-	3IcLqT7XXa7N55IX3Ox0HvlF7MprW0kN+P665yqKfRF0HCvqcfUYn4cu97AkqANmDyG/aGnfljNIZ
-	YTLSTjvk4wPdZwcT8FihVoKG3h/Dlv0stV8wJYwprkpsU29fiWLUfWOt0Fg+CHPwaBQOstGkKQqjN
-	aCv/ReDBlp0qPvw1fVMH1stUzgF9TgY3Bg5JjrcoV9oSMBDhRK1j1lkMhX7sA+I1nISCFxxGmcOhf
-	JJ0y1saD8W4lGCCvFKClC5TfOHMYd14rnNmSru6x+/A3WM+NOPkb6t/YjnZSIOCNg5WqVY5lccotT
-	1/wIVSXw==;
+	bh=eGSabHinswlPJpSiigpMkC648hjzkgNwyrO4deI4nVw=; b=zyQY85+fePJdbdhRG5vNAYaq+x
+	CVxqjp+g+jG/0wtK5fkAgIKsMPZ7GHMXqDGoEcT9AoVA4bLJV5bRH58ILlBK9j1qvW7F1wqafQhGB
+	0uHV2cAvSfM0eaFPlS6Ib6Rkr6WNP/hJkSIiurP8g5oYOAFZeUTi1JwNI2pVho1X8DjXEiiH0GORE
+	3wVmj0dIs1alQJrJiI6YbOKTPuaNq2QL6Bavj6QQqRN4b83nJsfMIvKW6qwUb2R5SEM85A26Sw9tg
+	BufMTeiEr8+WektKdd5jY1PTaenZjk5l8BLmC4sYhwzmaPAFyqruHBoni3ecMr61RIewSo99qtJyb
+	pWBHrmBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcOcA-00000003DU9-1fzc;
-	Sat, 12 Dec 2026 15:02:22 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xcOfV-00000003DmY-3NaI;
+	Sat, 12 Dec 2026 15:05:49 +0000
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcOc6-00000003DTg-30CT;
-	Sat, 12 Dec 2026 15:02:20 +0000
+	id 1xcOfR-00000003DlX-3Tue;
+	Sat, 12 Dec 2026 15:05:47 +0000
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b067826;
-	Sat, 12 Dec 2026 23:02:13 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06c765;
+	Sat, 12 Dec 2026 23:05:41 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: Neil Armstrong <neil.armstrong@linaro.org>
 Cc: dri-devel@lists.freedesktop.org,
@@ -46,24 +46,24 @@ Cc: dri-devel@lists.freedesktop.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
 Subject: [PATCH] drm/meson: encoder_cvbs: assign priv before drm_bridge_add()
-Date: Sat, 12 Dec 2026 23:02:10 +0800
-Message-ID: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 23:05:41 +0800
+Message-ID: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac6a5d203a1kunmce24067e120e63
+X-HM-Tid: 0aa26ac9d45103a1kunm92c57e981210a2
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTEIaVhpLSx0dSxpDGkkaSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0lMVkhLQk8eH0JNH0xCQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=LoJJXupUZaTUygYjGzwawjpXat5f/PTjoGGxdhIfAicx6ROH5r1qSDOjCCUm0B0vnM0GfIe/faJ9kg1dmFnUki/U8ItDyRGmHV23lZeKi5mBY9q/buEmNdoaUzwLJKxXx/zIXLeixsHY0l++SKO6/f3uPo3JpX4jLMHnHX3rip4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	b=fb67/8GEl4vUA9ynPoXGn+4crNf1PQ8kkWMg0NZ/jkUqbXVS77JyjL9MbRrNGGxVFsYCpp/zoVVG7VD0D7LH+qH2OPRAvm7MAGwECTjVSH3b3RGU+7JO2MQjjioKTJnbT0WqMrOnUgYGPPvnmo2i5ep9NtGTzPqpxhyQ3aUD4LY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
 	bh=eGSabHinswlPJpSiigpMkC648hjzkgNwyrO4deI4nVw=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_070219_321745_3104DA6C 
+X-CRM114-CacheID: sfid-20261212_070546_784602_69DA11BA 
 X-CRM114-Status: GOOD (  12.31  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
