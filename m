@@ -2,135 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DE1606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 08:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA06F606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 09:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oW7VAJJb;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FwbGo0nI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LWzDT3Mg;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IGxBpVGy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zeUwEqR4fW7uyBORnZjlbSX8ceik/9oP5vzec29O3LY=; b=oW7VAJJbCMFzYg
-	NaRdI4mBBWw80Zpg+leDg8MhKuiT4CKzkSPhkqZ/kfp+H6mO8XwgTZXVGYf1YTR3DC0MjzhZvDtJV
-	dPZ59mmqan/he3oiiRUwvTrJFAPTE9DE0wKgp53cMppna300v1GNp4IGHYc8fLdwJNufXQ9sSn6Fr
-	gONcmr173mg57LE8XueTsUbYrOFiLbu8N5Wo49DOQXRZvPDVv9gzM7zGjnTv9DlBdcurriq5XjtZ2
-	iWhIRdjk16UYw/wOjsY63chNw2ZZ2WjWKhZRsjKeND5bYyABuh4JxVrfr77o+sWdt505RfPTyIAl2
-	rgBH/5Ocr0mjNx4L7Gew==;
+	List-Owner; bh=+ADovtZtUwvkn9RsFIb48dt6SJVKs7CeOvM0R7ChQ2c=; b=LWzDT3MgINn9lK
+	+ADko0UM05SRmtdD5yd2e9i71jfbsR2vjBM6luw/umYhNUmmqFgipnafcIdGH+nRCxdTxW3rPezzv
+	0Ilnd8H304cbpLVFsnA6mGyquA3woDpfD8UxO7ADMzBDLsKK2d/KXPBtwkbh6JWaTB7Pprtzu0Ks6
+	Rb5iNkW+sldUXLN0R9+u7RiL5UZGKZS6YY9SVPyVaUKDQlijQTxTXz+9u2nvIK14kSY5MiY4Av65F
+	vsYL2X2Q22P+zjqcqEB850iO5xkKqkH5JK+FfiRO5GjQZT6qcAeCJl55lnZ2hPK0qtKvEO0ksLv1y
+	VEKwFJ/DWSROmhUod+pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIqD-00000002j3D-1j37;
-	Sat, 12 Dec 2026 08:52:29 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xcJB6-00000002jV7-0JNz;
+	Sat, 12 Dec 2026 09:14:04 +0000
+Received: from mail-m128123.netease.com ([103.209.128.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIqB-00000002j2c-1twx
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 08:52:28 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x9Kl8sWufImQ/uP7Z6KrCu16R2dhwScKTxB3yaDlGjabkXGFqXB22SoU6xYkN6UAtMbE8HUGR/fD7aLfn+sQuKUiFTXcGBbq7/Q3uzv0mRUe6Zg/yDlNqIIMD0in2zXdgJ4w1aDLOSTR0dR+W3Xvy66f6iInm6uI0swaScaIqXrx5h7ja5z+xJVkCQ31Fmv+y05t9E/XAfZym2BNknJ6Sau+aLgqsEWxBgWBWIVXEkDh0qNF7UJ0WYjZy3dR/IHy9lkiAiH8QaxUtYPcKd0iKCLfBskV5vbUgQu79vKZdfR5sLfX5iAoRq9jK+oMYBTXzVTKPNeeFS6Rcatxlarw1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zeUwEqR4fW7uyBORnZjlbSX8ceik/9oP5vzec29O3LY=;
- b=h0xC3vWGwLlsjDeY2CwoHZ5PQKiSTt4ctGPvTpQsewvVjHJToALv3TaT+WkcRC4RQebZzNZsB5HehWRfxmubJcSfsmawA7muPnmcj8sAEH/M7hkZNYsiuq6ZMa8vBcSDc0q+1aR2gy0w/IHM5zs0yINV8qRUBw8zgxLZqNpR0B3pdtwDmTOJaimnTlvarCB/MEc11nsSdhfKBNG34oIkaTIzlON8jfuLU/XV2/xhrA3RY1bZIOmBZVlcMXyo+nAffNa+kO9RXfewKdAVBbH7R8vHGay3yK+V4bxTgHoPR8pPvZ0ua3He7EbFlghHrlTdND5mkFS4EyrngwxDC9ng2Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zeUwEqR4fW7uyBORnZjlbSX8ceik/9oP5vzec29O3LY=;
- b=FwbGo0nILIUks3u0LLbSw+lBKoHxu345yi8Bdx9RFeRGWjLZ1Ey9Qb0Y6WTKB9LsFSw8y/mGi3m/sUxALSFv90n2eLP5rbFnPxZ0d6fiI0QuLWOqZPBjpiiqAetjlrYiSWNunDXHV0JhUHXBQhgx9Fde4WM+HFo1+A4m322Swt8irOAlmHk2UZ+ROltBDwoImYve2Bm5NicaVe/UmZj04MPdC2EgrrZvn4sVE3CSEf89LbOtfVig7+cdq2NjYWnCZJ4zs5fpQA54D5TJFj+vm8LIksgHsN1rK6JpLjkjQP8kI+VUJvshfYFe60TvdH0F0VFbz1iIXx/gcDqB+nhCmQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
- by DB9PR04MB8233.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
- 2026 08:52:20 +0000
-Received: from DBBPR04MB7883.eurprd04.prod.outlook.com
- ([fe80::3a91:cf25:36c9:c3bb]) by DBBPR04MB7883.eurprd04.prod.outlook.com
- ([fe80::3a91:cf25:36c9:c3bb%7]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
- 08:52:20 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Fabio Estevam <festevam@gmail.com>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Frank.Li@nxp.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
+	id 1xcJB1-00000002jTI-1lRj;
+	Sat, 12 Dec 2026 09:14:01 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad6686e;
+	Sat, 12 Dec 2026 17:13:53 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	stefano.r@variscite.com
-Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select as <1>
-Date: Sat, 12 Dec 2026 16:48:41 +0800
-Message-ID: <20261212084842.1569261-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261211151831.898287-1-festevam@gmail.com>
-References: 
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2P153CA0005.APCP153.PROD.OUTLOOK.COM (2603:1096::15) To
- DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v8 3/5] pwm: rockchip: Add support for PWMv4
+Date: Sat, 12 Dec 2026 17:13:30 +0800
+Message-Id: <20261212091332.2885891-4-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212091332.2885891-1-damon.ding@rock-chips.com>
+References: <20261212091332.2885891-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DBBPR04MB7883:EE_|DB9PR04MB8233:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 47788717-a713-4bc1-b2ae-09cb19925a8f
-request-id: 4f31c29a-4cbf-46e4-bc92-08df582d3af1
-X-MS-Office365-Filtering-Correlation-Id: 4f31c29a-4cbf-46e4-bc92-08df582d3af1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|22082099003|18002099003|10067099003|261022105027099003|261021123027099003|261009223027099003|261026140227099003|261021121427099003|261102123227099003|261028144727099003|6133799003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: HZK2aPOUlF4RuuKU8NoZ8WLF/VlNg9Svej3iIa658kpI19O6RKeCElW/cPHRfdvbuj7F9wgs59qee2FOtCPR4xZ4NkKRAj6awkMuixpmhKWuJeSvZqftwkiv8W4she1rcmH7/x2cr/IQr3DUXa2+/iralsRfUV1pfsjzmwaSjUJ9g5ZlrVPRNrWde86TlfyPz5IxvRjt55BrXv38kn9xb9IwWWQJpTDjmsPpFGJeRMNSRoj+gDZLMRpXpL3s8y8Yl8NKKbDWg2k5h4s3XfxkCpnlhF/hASxTrGxdvCuq4Lb4mcT4BtkDL33iv5vphdEfihhdJ3lMZd0c6fsCGWnqJ9wzV98DPCmSL6DUqX4nEDx/MGYNdRLzdH64nYB+AkRAUDAma2UGvlvAQ744kcO0nR8UcFWLtiq6xuz299iDnh4KGOcvInoxF6WF89xsJMHqjQO9IZwb/x5XoJDdv5koaCqNRlyeTsAXvcihTbafkXdBqAeQ35vWYHMLhRXDWLbYlaEUVun0RYzt8azT6HWYexolaPgzhVLf9lcCzrJd3OMVBeAgO1ocYaVDTEhsAaongj0l4LEQvVBOIoYiu1iakOxopaFDfZIjQEhyFcVD164UNseI+sq95BR8QWkvmloq
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021123027099003)(261009223027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?aXLu3EHOcaJ5XmkeIEJ5kvrO0AhPnb6igkP+ecIRoUszef3NwTnUq3sJrekE?=
- =?us-ascii?Q?M4+RVMj7PrAGTZvS/XHO+hTjbjOR9yFcxRj8cDYELRTXJn2QMJ2VIA9A0/9M?=
- =?us-ascii?Q?woFqm4Ba8h+awEAVdkdz2m6z/GNq2rOPBmJ+jYKASHxKI3RtV7/mdf7loFHl?=
- =?us-ascii?Q?wl+1fmzyIuIXJ5pFUv1cTc5gNiyYiz2dmIdZI1cr4dKB+bklH2+b3oM9kgLn?=
- =?us-ascii?Q?d9bP9ARz/W9ukCxHQNDsgeWLW3OmP+Xcx1tqESOTVdHOE72TDY24T0CtsJSb?=
- =?us-ascii?Q?Nfol8C1Umlx65uz1j/ldhEmFz0yKn4EN7Qxkvp8jh9SP0C8vvYnEm+qB7sOz?=
- =?us-ascii?Q?zM2h6VBCzr9Nyq5GKMRgLzyoPGvYv5j8cg1S+moMWwKTIZJp8nnvvo9Of1ro?=
- =?us-ascii?Q?9DZAGfLxBWasVfQmiwHX98ZZvX/umd1RjT1o4OVCNHTiAgc1l+Y8AYN0+LBg?=
- =?us-ascii?Q?eUrIK40REodpsaw510zeXUdaFMsgbOaMTg66GkrhwNY6Xa9EQVKmj65U2955?=
- =?us-ascii?Q?3aG7M9fI3qamTNFwI6w9fRp5yuPgz/tXYuOPVzZXNmyLjvMKmaYG1Dzhtjtp?=
- =?us-ascii?Q?RDRTVezIjoWEZKlvkng/1TQXiXZ2r/AXp/nAMLSpgwIITdl3cD+EGA9nJIav?=
- =?us-ascii?Q?0bWltDN3LWATdW2ggUKtd00YlLZ2VscvAYQ6i4FF5BiNTSzsKvtKx1Q4UdjY?=
- =?us-ascii?Q?2MX2kZC9upnAwSEHmHvkWswCVFVpufIR5FbdEmvCAJNbYyRbe9V2Y1h2JX3H?=
- =?us-ascii?Q?YJIW7rMrIoa/p8Iy5q9nuOZ4a7o3r8GlykmyNJvmOAlu3AsygAZ3lTkynNM4?=
- =?us-ascii?Q?0ZtBkC/w5goTm7dnWjR1zcz2rkxRcAN2QWDcyRHvHCVndqPLLtDNpnq4QUzB?=
- =?us-ascii?Q?f8E0IHan1i35GV0UWwsVxuijZM0Kz8lH25I+NuAQi1nlfgVAhPYj8igJFKMA?=
- =?us-ascii?Q?Dx9bLnb/0Mh0s/6HOhbXPw5hg2CcfsZ5Q6J/sn5gyC22lyRBqSeIY2uopxzD?=
- =?us-ascii?Q?LDt79QPdaZQbg0Ioz9menJRHtAqpFM9FVP+CUyocR4pKVg9krXq3UjPBa7hU?=
- =?us-ascii?Q?A9DrRnTVBrEYB5wSetfRAZM+7n/e5rizzP++mEH8YMzmWt1jhGsOnLjjqhn1?=
- =?us-ascii?Q?AqF+BD2JHaMo/gwbj7CEnuufaQL9LmyE4P40zE1IO6Qf9BmpmUHkSuRgNN0S?=
- =?us-ascii?Q?wnV7iYIN+yr6Vc3wJIG8o7I53f4LWBQkfjsRQlZ2LzrgZHhVr4L3wUqihQXe?=
- =?us-ascii?Q?9C7+zhhUUFSPit1/LOYA2YRY3tGrouyYMTckAYFGFF+HQUXLlL/OmGj7ARF9?=
- =?us-ascii?Q?J/XLedMKA4zVQWF5WoyIDK5Os94iIq3eMPktP+x3xyS3wYcpauau0dxtMJmu?=
- =?us-ascii?Q?sjyLQbifWYX+xC33su0vvssv9C99Q8CF5WIEnouwT3tR0nTgr2FuYuK9JxLz?=
- =?us-ascii?Q?dZlGmKHN//JXL6YXWQcPv0M8s0rc3hraFGw0b6zlEFwfsT58nSC0wbGwwPD6?=
- =?us-ascii?Q?fdNKsl4Qm1Yisr4P5USfNXE/iUU/YJkTbSqtZNgbolXgDjcCZ5GmGmoIX0DH?=
- =?us-ascii?Q?DBLmfRBNrZQ9Ug6bbHwZWG8DOgg2EVBmnjMPEHXXWytDtyu2KcQ9WEAbpjwu?=
- =?us-ascii?Q?ih9ZJOqFRpZmjt3iCm92gH/wOzxd795Tt1gGkXdWFije9DXqZDWvXp9rk3Rf?=
- =?us-ascii?Q?8+YGN+QSJD7ndKrxLuzmC78d+FZGxfmebxaTDeSxB4pDzzzI9/Hp2kIyxUaA?=
- =?us-ascii?Q?ZvNoeWRJtt5O6Wpta6XXFAXuGZy8nj92qzOzv8Jb0Oz2Ph/2fE3v?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4f31c29a-4cbf-46e4-bc92-08df582d3af1
-X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB7883.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 08:52:19.8716
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: l/BSH8P1FluoJq6DFXDT7fc14+8Zc8uvUXkFATFkMuL4SiX3Y8J19MnLqtKKGRNy6b77RG9d34zQ+AgexEvCAy88lBvUoWWQuRf60/kpnDMIm6WgVm4Cf87puVhOmpwy
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8233
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26987beb503a8kunm3354a2ce2596ab
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGUhPVkpKTElIGU4dH0MdQlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=IGxBpVGymePEWotqb1sTnFko21ImT6yNPqz31B/QpYD4a0wUC3QxUfC1p+ADeJ6mWBQSYP7WVHEJ4R1GoKtxWxfDgjHeItagyNC/SmdK788iW2279snto+yW4cyr9eVw4aDn2/VePBFn+vxO4bfkI4PiD1zLseCUokIlUcCJrJY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=+ADovtZtUwvkn9RsFIb48dt6SJVKs7CeOvM0R7ChQ2c=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_005227_498496_9E9C0C94 
-X-CRM114-Status: GOOD (  15.60  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261212_011400_135022_C46DA334 
+X-CRM114-Status: GOOD (  29.57  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -141,52 +88,581 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 12:18:31 -0300 Fabio Estevam <festevam@gmail.com> wrote:
+The Rockchip RK3576 brings with it a new PWM IP, in downstream code
+referred to as "v4". This new IP is different enough from the previous
+Rockchip IP that it warrants its own set of driver data.
 
-> The Micrel binding now requires a value of 1 for
-> micrel,rmii-reference-clock-select-25-mhz. The shared Variscite ENET1
-> and ENET2 descriptions still use a bare flag, which triggers the
-> following dt-schema warning:
-> 
-> micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
-> 
-> Encode the property as <1> in both includes to fix the warning.
-> 
-> Signed-off-by: Fabio Estevam <festevam@gmail.com>
-> ---
->  arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi | 2 +-
->  arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi | 4 ++--
->  2 files changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
-> index 6b1e34347bec..083a13a19180 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
-> @@ -39,6 +39,6 @@ ethphy0: ethernet-phy@1 {
->  		reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
->  		reset-assert-us = <100000>;
->  		micrel,led-mode = <1>;
-> -		micrel,rmii-reference-clock-select-25-mhz;
-> +		micrel,rmii-reference-clock-select-25-mhz = <1>;
+Merge its support into the existing pwm-rockchip driver. The PWMv4
+generation function is driven through the PWM core's waveform API. The
+shared regmap and clocks are obtained from the PWMv4 core device.
 
-Per the schematic [1] [2], this board is not using 25Mhz for phy XI/XO.
-unless I checked wrong schematic, otherwise this property and the
-rmii_ref_clk should be dropped. The XI is driven by SOC TX_CLK 125MHz.
+Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
-Stefano may help confirm.
+---
 
-[1] https://variscite.com/wp-content/uploads/2019/07/Concerto-Board-Schematics-VAR-SOM-6UL.pdf
-[2] https://variscite.com/wp-content/uploads/2017/12/VAR-6ULCustomboard-Schematics.pdf
+Changes in v6:
+- Merge the PWMv4 support into the existing pwm-rockchip driver instead
+  of adding a separate pwm-rockchip-v4 driver.
+- Drive PWMv4 through the waveform API, keeping the legacy revisions on
+  their apply/get_state callbacks and selecting the ops per compatible.
+- Bind to the "rockchip,rk3576-pwm-output" function child and use the
+  parent's regmap and clocks instead of mapping registers directly.
+- Drop the manual pclk enable/disable around register accesses; the
+  parent's regmap gates pclk for each access.
+- Remove the PWMv4 debug prints and include the shared
+  rockchip-pwm-v4.h header.
+- Rename the ns-to-ticks helper, clamp duty to the period, and enforce
+  the period/duty/offset constraints.
+- Enable the functional clock and take the rate lock before writing the
+  registers, and disable the clock after the writes.
+- Wait one full PWM period before disabling the functional clock, so the
+  output settles at the inactive polarity (as done downstream).
+- Latch the parameter registers with the CTRL_UPDATE strobe before
+  setting PWM_EN/PWM_CLK_EN.
 
-Same to enet2.
+Changes in v7:
+- Bind to the "rockchip-pwm-v4-output" MFD cell instead of an OF
+  compatible, following the single-node binding rework. (Conor)
+- Select REGMAP, as the driver uses the regmap API. (Sashiko)
+- Zero the duty offset when the duty rounds to zero, avoiding offset
+  equal to period. (Sashiko)
+- Use DIV64_U64_ROUND_UP() for the unit conversions and the disable
+  delay, as DIV_ROUND_UP_ULL() truncates its divisor to 32 bits.
+  (Sashiko)
+- Keep the clock and rate-exclusivity accounting balanced via
+  pc->rate_exclusive when firmware left the channel enabled in another
+  mode. (Sashiko)
+- Compute the disable delay before updating the registers. (Sashiko)
+- Read the registers into locals before storing them into the packed
+  waveform struct. (Sashiko)
 
-Regards
-Peng.
+Changes in v8:
+- Inherit the parent OF node before registering the PWM chip, so device
+  tree consumers can resolve the provider. (Sashiko)
+- Round sub-tick periods up to the smallest representable period and
+  report the rounding to the PWM core. (Sashiko)
+- Cap the disable settle wait at 100 ms, so a very low frequency cannot
+  stall the PWM subsystem, and avoid truncating the delay on 32-bit
+  builds. (Sashiko)
+- Only report the channel as enabled in continuous mode from
+  read_waveform(), and clamp the read back period/duty/offset values to
+  a valid waveform. (Sashiko)
+- Add the COMMON_CLK dependency, as the driver uses the exclusive rate
+  API. (Sashiko)
+---
+ drivers/pwm/Kconfig        |   2 +
+ drivers/pwm/pwm-rockchip.c | 378 ++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 377 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+index 729776086879..2d4fbd47b291 100644
+--- a/drivers/pwm/Kconfig
++++ b/drivers/pwm/Kconfig
+@@ -633,6 +633,8 @@ config PWM_ROCKCHIP
+ 	tristate "Rockchip PWM support"
+ 	depends on ARCH_ROCKCHIP || COMPILE_TEST
+ 	depends on HAS_IOMEM
++	depends on COMMON_CLK
++	select REGMAP
+ 	help
+ 	  Generic PWM framework driver for the PWM controller found on
+ 	  Rockchip SoCs.
+diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
+index 050ca8aad0ca..7c943ba15f2b 100644
+--- a/drivers/pwm/pwm-rockchip.c
++++ b/drivers/pwm/pwm-rockchip.c
+@@ -7,14 +7,17 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/io.h>
+ #include <linux/limits.h>
+ #include <linux/math64.h>
++#include <linux/mfd/rockchip-pwm-v4.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/pwm.h>
++#include <linux/regmap.h>
+ #include <linux/time.h>
+ 
+ #define PWM_CTRL_TIMER_EN	(1 << 0)
+@@ -36,6 +39,9 @@ struct rockchip_pwm_chip {
+ 	struct clk *pclk;
+ 	const struct rockchip_pwm_data *data;
+ 	void __iomem *base;
++	/* Only used on PWMv4 and later */
++	struct rockchip_pwm_v4 *v4;
++	bool rate_exclusive;
+ };
+ 
+ struct rockchip_pwm_regs {
+@@ -51,6 +57,14 @@ struct rockchip_pwm_data {
+ 	bool supports_polarity;
+ 	bool supports_lock;
+ 	u32 enable_conf;
++	const struct pwm_ops *ops;
++};
++
++struct __packed rockchip_pwm_v4_wf {
++	u32 period;
++	u32 duty;
++	u32 offset;
++	unsigned long rate;
+ };
+ 
+ static inline struct rockchip_pwm_chip *to_rockchip_pwm_chip(struct pwm_chip *chip)
+@@ -236,6 +250,278 @@ static const struct pwm_ops rockchip_pwm_ops = {
+ 	.apply = rockchip_pwm_apply,
+ };
+ 
++/**
++ * rockchip_pwm_v4_ns_to_ticks - convert nanoseconds to hardware ticks
++ * @rate: clock rate of the PWM clock, as per clk_get_rate
++ *        Assumed to be <= 1GHz for overflow considerations
++ * @in_val: parameter in nanoseconds to convert
++ *
++ * Returns the rounded value, saturating at U32_MAX if too large
++ */
++static u32 rockchip_pwm_v4_ns_to_ticks(unsigned long rate, u64 in_val)
++{
++	u64 tmp;
++
++	tmp = mul_u64_u64_div_u64(rate, in_val, NSEC_PER_SEC);
++	if (tmp > U32_MAX)
++		tmp = U32_MAX;
++
++	return tmp;
++}
++
++/**
++ * rockchip_pwm_v4_round_params - convert PWM parameters to hardware
++ * @rate: PWM clock rate to do the calculations at
++ * @wf: pointer to the generic &struct pwm_waveform input parameters
++ * @wfhw: pointer to the hardware-specific &struct rockchip_pwm_v4_wf output
++ *        parameters that the results will be stored in
++ *
++ * Convert nanosecond-based duty/period/offset parameters to the PWM hardware's
++ * native rounded representation in number of cycles at clock rate @rate.
++ * Should any of the input parameters be out of range for the hardware, the
++ * corresponding output parameter is the maximum permissible value for said
++ * parameter with considerations to the others.
++ */
++static void rockchip_pwm_v4_round_params(unsigned long rate, const struct pwm_waveform *wf,
++					 struct rockchip_pwm_v4_wf *wfhw)
++{
++	wfhw->period = rockchip_pwm_v4_ns_to_ticks(rate, wf->period_length_ns);
++
++	wfhw->duty = rockchip_pwm_v4_ns_to_ticks(rate, wf->duty_length_ns);
++	if (wfhw->duty > wfhw->period)
++		wfhw->duty = wfhw->period;
++
++	wfhw->offset = rockchip_pwm_v4_ns_to_ticks(rate, wf->duty_offset_ns);
++	if (!wfhw->duty)
++		wfhw->offset = 0;
++	else if (wfhw->offset > wfhw->period - wfhw->duty)
++		wfhw->offset = wfhw->period - wfhw->duty;
++}
++
++static int rockchip_pwm_v4_round_wf_tohw(struct pwm_chip *chip, struct pwm_device *pwm,
++					 const struct pwm_waveform *wf, void *_wfhw)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	unsigned long rate;
++	int ret = 0;
++
++	if (wf->period_length_ns > 0) {
++		rate = clk_get_rate(v4->core);
++
++		/*
++		 * It's unlikely this code path is ever taken, as current
++		 * hardware does not expose a clock that comes anywhere close
++		 * to 1GHz. However, in order to avoid even a theoretical
++		 * overflow in parameter rounding, error out if this ever
++		 * happens to be the case.
++		 */
++		if (!rate || rate > NSEC_PER_SEC)
++			return -EINVAL;
++
++		rockchip_pwm_v4_round_params(rate, wf, wfhw);
++
++		wfhw->rate = rate;
++
++		/*
++		 * Periods shorter than a single clock cycle are rounded up to
++		 * the smallest representable period; report the rounding to
++		 * the PWM core.
++		 */
++		if (!wfhw->period) {
++			wfhw->period = 1;
++			wfhw->duty = 0;
++			wfhw->offset = 0;
++			ret = 1;
++		}
++	} else {
++		wfhw->period = 0;
++		wfhw->duty = 0;
++		wfhw->offset = 0;
++		wfhw->rate = 0;
++	}
++
++	return ret;
++}
++
++static int rockchip_pwm_v4_round_wf_fromhw(struct pwm_chip *chip, struct pwm_device *pwm,
++					   const void *_wfhw, struct pwm_waveform *wf)
++{
++	const struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	unsigned long rate = wfhw->rate;
++
++	if (rate) {
++		wf->period_length_ns = DIV64_U64_ROUND_UP((u64)wfhw->period * NSEC_PER_SEC, rate);
++		wf->duty_length_ns = DIV64_U64_ROUND_UP((u64)wfhw->duty * NSEC_PER_SEC, rate);
++		wf->duty_offset_ns = DIV64_U64_ROUND_UP((u64)wfhw->offset * NSEC_PER_SEC, rate);
++	} else {
++		wf->period_length_ns = 0;
++		wf->duty_length_ns = 0;
++		wf->duty_offset_ns = 0;
++	}
++
++	return 0;
++}
++
++static int rockchip_pwm_v4_read_wf(struct pwm_chip *chip, struct pwm_device *pwm,
++				   void *_wfhw)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	u32 val;
++	u32 ctrl;
++	int ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_PERIOD, &val);
++	if (ret)
++		return ret;
++	wfhw->period = val;
++
++	ret = regmap_read(v4->map, PWMV4_REG_DUTY, &val);
++	if (ret)
++		return ret;
++	wfhw->duty = val;
++
++	ret = regmap_read(v4->map, PWMV4_REG_OFFSET, &val);
++	if (ret)
++		return ret;
++	wfhw->offset = val;
++
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &val);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
++	if (ret)
++		return ret;
++
++	if (rockchip_pwm_v4_is_enabled(val) &&
++	    (ctrl & PWMV4_MODE_MASK) == PWMV4_MODE_CONT) {
++		if (wfhw->duty > wfhw->period)
++			wfhw->duty = wfhw->period;
++		if (!wfhw->duty)
++			wfhw->offset = 0;
++		else if (wfhw->offset > wfhw->period - wfhw->duty)
++			wfhw->offset = wfhw->period - wfhw->duty;
++
++		wfhw->rate = clk_get_rate(v4->core);
++	} else {
++		wfhw->rate = 0;
++	}
++
++	return 0;
++}
++
++static int rockchip_pwm_v4_write_wf(struct pwm_chip *chip, struct pwm_device *pwm,
++				    const void *_wfhw)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	const struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	u64 delay_us = 0;
++	unsigned long rate;
++	bool was_enabled;
++	u32 period;
++	u32 enable;
++	int ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &enable);
++	if (ret)
++		return ret;
++
++	was_enabled = rockchip_pwm_v4_is_enabled(enable);
++
++	if (!wfhw->rate && was_enabled) {
++		ret = regmap_read(v4->map, PWMV4_REG_PERIOD, &period);
++		if (ret)
++			return ret;
++
++		rate = clk_get_rate(v4->core);
++		if (period && rate)
++			delay_us = DIV64_U64_ROUND_UP((u64)period * USEC_PER_SEC, rate);
++	}
++
++	if (wfhw->rate && !pc->rate_exclusive) {
++		ret = clk_enable(v4->core);
++		if (ret)
++			return ret;
++
++		ret = clk_set_rate_exclusive(v4->core, wfhw->rate);
++		if (ret) {
++			clk_disable(v4->core);
++			return ret;
++		}
++
++		pc->rate_exclusive = true;
++	}
++
++	if (wfhw->rate)
++		enable = FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, PWMV4_EN_BOTH_MASK);
++	else
++		enable = FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, 0);
++
++	if (wfhw->rate) {
++		regmap_write(v4->map, PWMV4_REG_PERIOD, wfhw->period);
++		regmap_write(v4->map, PWMV4_REG_DUTY, wfhw->duty);
++		regmap_write(v4->map, PWMV4_REG_OFFSET, wfhw->offset);
++	}
++	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CONT_FLAGS);
++	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
++	regmap_write(v4->map, PWMV4_REG_ENABLE, enable);
++
++	if (!wfhw->rate && was_enabled) {
++		/*
++		 * In continuous mode, disabling only takes effect at the end
++		 * of the current period. Wait for it before gating the clock,
++		 * so the output settles at the configured inactive polarity.
++		 * Cap the wait so a very low frequency cannot stall the PWM
++		 * subsystem for minutes.
++		 */
++		delay_us = min(delay_us, 100000ULL);
++		if (delay_us)
++			fsleep(delay_us);
++
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(v4->core);
++			clk_disable(v4->core);
++			pc->rate_exclusive = false;
++		}
++	}
++
++	return 0;
++}
++
++static const struct pwm_ops rockchip_pwm_v4_ops = {
++	.sizeof_wfhw = sizeof(struct rockchip_pwm_v4_wf),
++	.round_waveform_tohw = rockchip_pwm_v4_round_wf_tohw,
++	.round_waveform_fromhw = rockchip_pwm_v4_round_wf_fromhw,
++	.read_waveform = rockchip_pwm_v4_read_wf,
++	.write_waveform = rockchip_pwm_v4_write_wf,
++};
++
++static int rockchip_pwm_v4_on_and_continuous(struct rockchip_pwm_chip *pc, bool *running)
++{
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	u32 enable;
++	u32 ctrl;
++	int ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &enable);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
++	if (ret)
++		return ret;
++
++	*running = rockchip_pwm_v4_is_enabled(enable) &&
++		   (ctrl & PWMV4_MODE_MASK) == PWMV4_MODE_CONT;
++
++	return 0;
++}
++
+ static const struct rockchip_pwm_data pwm_data_v1 = {
+ 	.regs = {
+ 		.duty = 0x04,
+@@ -247,6 +533,7 @@ static const struct rockchip_pwm_data pwm_data_v1 = {
+ 	.supports_polarity = false,
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_CTRL_OUTPUT_EN | PWM_CTRL_TIMER_EN,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_v2 = {
+@@ -261,6 +548,7 @@ static const struct rockchip_pwm_data pwm_data_v2 = {
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_vop = {
+@@ -275,6 +563,7 @@ static const struct rockchip_pwm_data pwm_data_vop = {
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_v3 = {
+@@ -289,6 +578,11 @@ static const struct rockchip_pwm_data pwm_data_v3 = {
+ 	.supports_lock = true,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
++};
++
++static const struct rockchip_pwm_data pwm_data_v4 = {
++	.ops = &rockchip_pwm_v4_ops,
+ };
+ 
+ static const struct of_device_id rockchip_pwm_dt_ids[] = {
+@@ -300,10 +594,67 @@ static const struct of_device_id rockchip_pwm_dt_ids[] = {
+ };
+ MODULE_DEVICE_TABLE(of, rockchip_pwm_dt_ids);
+ 
++static const struct platform_device_id rockchip_pwm_driver_ids[] = {
++	{ .name = "rockchip-pwm-v4-output", .driver_data = (kernel_ulong_t)&pwm_data_v4 },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(platform, rockchip_pwm_driver_ids);
++
++static int rockchip_pwm_probe_v4(struct platform_device *pdev,
++				 struct pwm_chip *chip)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = dev_get_drvdata(pdev->dev.parent);
++	struct device *dev = &pdev->dev;
++	bool running;
++	int ret;
++
++	if (!v4)
++		return dev_err_probe(dev, -ENODEV, "missing parent PWMv4 core data\n");
++
++	pc->v4 = v4;
++
++	ret = rockchip_pwm_v4_on_and_continuous(pc, &running);
++	if (ret)
++		return ret;
++
++	if (running) {
++		ret = clk_enable(v4->core);
++		if (ret)
++			return ret;
++
++		ret = clk_rate_exclusive_get(v4->core);
++		if (ret) {
++			clk_disable(v4->core);
++			return ret;
++		}
++
++		pc->rate_exclusive = true;
++	}
++
++	platform_set_drvdata(pdev, chip);
++
++	device_set_of_node_from_dev(dev, dev->parent);
++
++	ret = pwmchip_add(chip);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "pwmchip_add() failed\n");
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(v4->core);
++			clk_disable(v4->core);
++			pc->rate_exclusive = false;
++		}
++		return ret;
++	}
++
++	return 0;
++}
++
+ static int rockchip_pwm_probe(struct platform_device *pdev)
+ {
+ 	struct pwm_chip *chip;
+ 	struct rockchip_pwm_chip *pc;
++	const struct platform_device_id *id;
+ 	u32 enable_conf, ctrl;
+ 	bool enabled;
+ 	int ret, count;
+@@ -313,6 +664,19 @@ static int rockchip_pwm_probe(struct platform_device *pdev)
+ 		return PTR_ERR(chip);
+ 	pc = to_rockchip_pwm_chip(chip);
+ 
++	pc->data = device_get_match_data(&pdev->dev);
++	if (!pc->data) {
++		id = platform_get_device_id(pdev);
++		if (!id)
++			return -ENODEV;
++
++		pc->data = (const void *)id->driver_data;
++	}
++	chip->ops = pc->data->ops;
++
++	if (chip->ops == &rockchip_pwm_v4_ops)
++		return rockchip_pwm_probe_v4(pdev, chip);
++
+ 	pc->base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(pc->base))
+ 		return PTR_ERR(pc->base);
+@@ -347,9 +711,6 @@ static int rockchip_pwm_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, chip);
+ 
+-	pc->data = device_get_match_data(&pdev->dev);
+-	chip->ops = &rockchip_pwm_ops;
+-
+ 	enable_conf = pc->data->enable_conf;
+ 	ctrl = readl_relaxed(pc->base + pc->data->regs.ctrl);
+ 	enabled = (ctrl & enable_conf) == enable_conf;
+@@ -383,6 +744,16 @@ static void rockchip_pwm_remove(struct platform_device *pdev)
+ 
+ 	pwmchip_remove(chip);
+ 
++	if (chip->ops == &rockchip_pwm_v4_ops) {
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(pc->v4->core);
++			clk_disable(pc->v4->core);
++			pc->rate_exclusive = false;
++		}
++
++		return;
++	}
++
+ 	clk_unprepare(pc->pclk);
+ 	clk_unprepare(pc->clk);
+ }
+@@ -394,6 +765,7 @@ static struct platform_driver rockchip_pwm_driver = {
+ 	},
+ 	.probe = rockchip_pwm_probe,
+ 	.remove = rockchip_pwm_remove,
++	.id_table = rockchip_pwm_driver_ids,
+ };
+ module_platform_driver(rockchip_pwm_driver);
+ 
+-- 
+2.34.1
+
 
