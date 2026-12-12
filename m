@@ -2,84 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5771F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 08:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F3B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 08:45:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Oe3HTyyO;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=f5+mCRsH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U3HhFOBV;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=geoUnqd1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:Content-Type
+	:References:In-Reply-To:Subject:Cc:To:From:Reply-To:MIME-Version:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=; b=Oe3HTyyOCSL+ykK8JMo3vi9xqX
-	lM+2uyX54IlqIyclbmE/wTzZoI+Jr5xk2weV900AvOIXw0vQV7PF76kFPqeWfPvo3S0GYLW8bBSCD
-	KM9yFrPXPWjHxWje8+RhRyHXdowIdjnKrkcH1Fffl2N+IZIVQTOooVj10WO6PocTm3VLgldo1xL8m
-	A5nvj5foY04hwscmLki3/lT1DhReiidIFfVwYlKMvtnKhA+yPmczhvcLC77fDOB8FcrnJH6VYTzdN
-	3xq/xhybfLZkNAUhNizePhtv+XQiv5B8ygx1q1KrKKLjDYA22f9FUZf2oDcAb65Vax2RuhGryRl+4
-	FSeO/sPw==;
+	bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=; b=U3HhFOBVT5jdHGy53EJnkOERGT
+	yBWSWNua/WmB5g94h0PyI/Ld7ryjpN8fdGJNbrSlL2//XG4PuAqtggpvUq2MtPdvyLDfymBKydtVZ
+	d/MuRNOoBlv/jnqugGvRiRMZSG4Zhh3UDVnijrqTgNsRzQWj6hijokPgNVEOwU8DUl90kYzyRRFmU
+	/6leYXRgKYFCl6vrXLd/zsml+BjAH88QKEEiQjQfpLmwr+lJBgeOUAI4v242MhqZ8dItUUY5IMQ8r
+	ayluLm7fRMSFZ04ar10XQIRJpRum+Fw95RKs47qRbNb5V/IpccI3jQ6eWFm3bIxjv7pZZ9S52ClII
+	c4dnIuhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIb1-00000002i9L-0cEw;
-	Sat, 12 Dec 2026 08:36:47 +0000
-Received: from out162-62-57-210.mail.qq.com ([162.62.57.210])
+	id 1xcIjf-00000002ibN-0ix8;
+	Sat, 12 Dec 2026 08:45:43 +0000
+Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIay-00000002i8Z-3x1R
+	id 1xcIjc-00000002ib4-3AwA
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 08:36:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797064600;
-	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
-	h=From:To:Cc:Subject:Date;
-	b=f5+mCRsHqvpEEaA0XTciNu4zIx8r61/c++aIXix41tfarLNpErwFAQeDchEqZUcp9
-	 dsNUPlVvVgZRxIyXsIRrwZFbo37PnoypBc0F+iqFsZLnq+KS5WdCa0rBz0Z+g+Up0L
-	 yxoluoi8LtFkL4ENLv8YOxqtq1qahREsmsR3CEjw=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 92521CE4; Sat, 12 Dec 2026 16:36:37 +0800
-X-QQ-mid: xmsmtpt1797064597tjc93y67g
-Message-ID: <tencent_E0C0A2744C4441B061783EE3587ED420FD09@qq.com>
-X-QQ-XMAILINFO: MZtEYADUG4AgzIvZUFpUiWrv7i2xokZQmjFmUFoIuWKbMwPU0UAj4kauvUQHur
-	 X89CQuD7SYPf3VgByoxRIxWE2KQV5rwJ341FOaEDsajHSPpeG9bMFdoninmRPvApnHUEEeKehMo3
-	 n95+vgWj5ZK/k2j+Y0c1YI8RVboKzQxHS8rdczuLYneYu9WMGDVVRYyHqoGArEVRgG8pIv7fpJJ5
-	 5Sc7vDgoOSDf+lBE1JC/7vYi6SVc8Omv+cCkQVqjiAD+psjVmSyFV8NIk691htLVxjHnbCJU5U91
-	 FMQGkUBgGIn9W8qyqTGvXK/iCNPDlPyTRZG+7CFIZdARLw9xyDeFuCaHJv8NzcMBBM3xAsEyMXi2
-	 As/7qJRiohxKm740Tw5m/hXftrWQ+vpkBmZO5w/8aZn/x7GQolJVNmUbUgDmpx6o68+P/HarfDqg
-	 X3w+ozdgl8XjuqBuNqzLfvFTdtRH/10XWV5zmw/RojYsvcoPxkpSxYJOC8zEGms/GTNGD9sc32L5
-	 zXBiCHoeZuDaHl6ck6NVxeweGeOeP0nu72lRe/C6HKbEm19LlzIpkGELRp3VPUXqbbRymNSyFS/t
-	 Xb3NW13EmsRwcP3Z6J17zJmP1SeHLfK9mnuj4ZIrEBbLYsWMF93s/ANcggDNV/uF7/tyrR9GIenm
-	 qixj1TdNv7JoLc6lP+BZ6HIvVMLbxKedpnNE0Vbw6n4BIUbM1IGBGAaZoz+Xblbo8aOub66RVOIe
-	 qve6YIMXhA6K0IA3I0hjCyPcApZZMQenBdWfQ8kgnKhYJmuOA+aNm+6gXLi6HaCqM7UTuyiT+L5v
-	 dnvaZqMkT2VexorwVB94+MzyJTc4HA8Wu8iLPtcSu96yMKN/W/0ec8XE5Pnbqabtd8xQgY0oVO27
-	 lo1u7Us0pl3aXr6HOfJbJpwDJf7oa1oPi8jVBv4RkEApHxYBuflZzvfVEG1i+7QHhUTwXYLZzFLV
-	 UX31HiBRVc436qzyrYL6M4qpZNiDkO9Nsuigd48KKZjYdPD2z+cXLq+Rxj18QB5IXUBRkerq8feY
-	 RGcxqoMMlDAeqIgQMyhtebICrf1L1DOzFdBJdnUVWpvpUgANr4yQO4mECFUMShEY4+OLuzmg==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Neal Liu <neal_liu@aspeedtech.com>,
-	Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	linux-aspeed@lists.ozlabs.org,
-	linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH] usb: gadget: aspeed_udc: free IRQ before releasing the DMA buffer
-Date: Sat, 12 Dec 2026 08:36:15 +0000
-X-OQ-MSGID: <20261212083629.1113216-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	Sat, 12 Dec 2026 08:45:42 +0000
+Received: by mail-lj1-x233.google.com with SMTP id 38308e7fff4ca-3b471f641e1so1905891fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 00:45:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797065138; x=1797669938; darn=lists.infradead.org;
+        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=;
+        b=geoUnqd1mfIR49o8V0ruC2N712Dic7K63zX01/rmqKxkztgocHJu69XDtPZnpicCFd
+         R6w5he70hdYRA4WqmXSm2DuKIA0IF9uYK4XaDOpLs4l3Xh9YocUuafAV213qxKlg7EnE
+         jkOwEOPpeE+NMruf6W1jA9HGRXc+zIOTS5pk2HT348vAVqfjCicVgxbN7FqPg4X9ksYU
+         TOc2gCJ18WDbDfPwSWJMvBHA8EyTQO/ER3hlHp+3ZlRLWy9esBbw8/CPqCirFeQrUF15
+         7eF1saEU2RcruH7BY3x8uQxOUSq3EK+DBJXieC6WL94PSGR98w8U92VL+grA/awGbZn2
+         bixw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797065138; x=1797669938;
+        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=;
+        b=VqZxNQDMhDMbHVadgssC3WaSt6tqM8C0o/hGsXioCvhQkR6XGUHJB4timLFFIUZZww
+         +77ts98XtVkEdHHfnJ5zoCdYMQxxEBEJb7xCeMMyy//3Nd9K9P1VRsKhyGunEoMIXnx7
+         WkT6znd/IqQSqcwGkktJyQXekS3Zy11beI7SbcKIFq2OuAFEehd3J7VnFTmT/rXwqzX7
+         +kHvEWrck/GTNEBT8lJDDicYrEDAxHwZiSzwtcTh9yRjd/qooAfB7r1UoxANzZ4oSXuS
+         Z+LBFzmbOQg87KzPQwbc5F/6rQsxI72l9R1GVwsZb8Yyrx5fPaycp9/gCoUoxG5V3MjF
+         mmoA==
+X-Forwarded-Encrypted: i=1; AL+hErH2v9I2qjMaYt/JlrpwGbcTxLjMjXGMXCPslDaMgwRoeSWHTr0TS1C96QJGnAvnQzDv19blfBGOeNd3JGAcgbXV@lists.infradead.org
+X-Gm-Message-State: AB4q+uFele3jb/bptPdemKr4pm7gU2Ud5nvuz1+h8IDGdYE+Gkl/5Enb
+	nYARRou+K/RpmQo6Mm+acgzVO6p0Xzm1uiSb99lo/uSm83+yoLWoB6q8
+X-Gm-Gg: AZFdTZeUL9FbNG9oM4bYUzlLYrsbHzS1l7haH0jVhIuQQxuJ45m+hfTLkUyILgonvIi
+	X6NwtJfV3j55dxqSGwzu78e0yxf92SklErLjQTHrE5F/3BC29NaIO7D3H6UB+T7ne4kJmJUwRer
+	jdA0EQR8OTHWYyghkRlH6xa5KYMNf4cY//ZEdQMtb9crDUHHvOxYplHe1G31PuQl+ZuUxfqgxjv
+	yXn5hqKi9583Vck8M1iD6EmtmVQcB0YFQr2mFISuHJz462j+9L0y97oVKHP8fRV4CYe1oo40BBn
+	WOuNsktn5Cuy3zhni4wFv3FbtqO4kreKXl3bLb+dMXJJF/Fe3S3IPaxYRaz9zx76b5Khlbuezg9
+	7J82509Odqg5dn5scgup+kOlciK1F2GGQe3j9jYo9HFhtnpU6vBy1W9Rbvh6XfwdkzsUp2euaXB
+	pt1U6beN7ZI+jRuFr6ErPBtMZTBFYoRKvDe7bjY2kTi8xpWKGY/xcUVFmdLHLhkV5WAjZQu8baK
+	vYBtwCxp6FEih0ztvLMCG4xR8gYzmtHkP4g3Y80NUbQM0h3ItBM8IPKuFA9Sdp5TcJYpJFG2vCt
+	Z+rOaipAHrT0uJMvK2jMYy8RSX5q9YBT428ctdOXnwQbklO4jmYsMDw=
+X-Received: by 2002:a05:6512:b93:b0:5c1:ace3:1313 with SMTP id 2adb3069b0e04-5c5189507demr102465e87.29.1797065137838;
+        Sat, 12 Dec 2026 00:45:37 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c518f36a01sm58709e87.11.2026.12.12.00.45.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 00:45:37 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
+In-Reply-To: <179685725722.364129.13176771017870447526.b4-review@b4>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+ <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
+ <179685725722.364129.13176771017870447526.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 11:45:22 +0300
+Message-ID: <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_003645_528696_3D674091 
-X-CRM114-Status: UNSURE (   8.67  )
+X-CRM114-CacheID: sfid-20261212_004540_837554_A1F33C06 
+X-CRM114-Status: UNSURE (   9.38  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -92,85 +104,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-ast_udc_remove() calls ast_udc_cleanup() before devres releases the
-managed IRQ. As a result, an ep0 setup interrupt can cause
-ast_udc_ep0_data_tx() to write to the shared endpoint DMA buffer
-after it has been freed.
+Hi Brian,
 
-  BUG: KASAN: use-after-free in ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
-  Write of size 2
-  Call Trace:
-   <TASK>
-   ...
-   __asan_memcpy+0x3f/0x80
-   ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
-   ast_udc_ep0_handle_setup+0x41b/0x4c0 [aspeed_udc]
-   ...
-   ast_udc_isr+0x2d9/0xa00 [aspeed_udc]
-   ...
-   __handle_irq_event_percpu+0x1a7/0x6c0
-   handle_irq_event+0x65/0x100
-   handle_edge_irq+0x235/0x4c0
-   ...
-   handle_irq_desc+0xb6/0x100
-   generic_handle_irq+0x2b/0x40
-   free_pre+0x98/0xc0 [l207_udc_env]
-   kprobe_int3_handler+0x2ab/0x340
-   ...
-   do_int3+0x28/0xc0
-   exc_int3+0x1bd/0x3c0
-   asm_exc_int3+0x3e/0x80
-  RIP: 0010:ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
-   ...
-   ? ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
-   ast_udc_remove+0x8b/0xc0 [aspeed_udc]
-   ...
-   </TASK>
+I made the provider selectable on ARM without ARCH_CORTINA_ACCESS
+and kept COMPILE_TEST for other architectures.
 
-Call devm_free_irq() before ast_udc_cleanup() to unregister the handler
-and wait for any running instance to finish before freeing the buffer.
-Do the same if usb_add_gadget_udc() fails during probe.
+I also checked all seven strap values in both GPL trees [1, 2].
+The nominal APB rate matches CPU divided by 4, 6, 7, 8, 9, 5 and 5,
+respectively. AXI matches CPU divided by 3, 4, 5, 5, 6, 5 and 6
+when rounded to the nearest Hz. The standard fixed-factor helper
+would report 141666666 Hz for strap 6 instead of 141666667 Hz.
 
-Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested on Linux 7.4-rc6 (292ac9b693fa) under QEMU using a simulated
-device and interrupt injection. KASAN reported the use-after-free in
-all three runs with the unmodified driver.
+I can account for the rates, but I have not found a description of
+the physical parent. The code only reads one strap field. APB is
+needed for the system timer before CPU and AXI are published.
+Using CPU as the APB parent would require bringing up that parent
+early as well.
 
-With the patch applied, the test completed without the use-after-free.
+Do you know of a reference that distinguishes a divider on the CPU
+clock from separate outputs of a shared PLL? Would it be reasonable
+to keep the nominal rates until we can verify that relationship?
 
- drivers/usb/gadget/udc/aspeed_udc.c | 2 ++
- 1 file changed, 2 insertions(+)
+[1] https://github.com/futuretekinc/cortina/blob/aafa3821f0934eebe8137726d4e6d5994c1ac3fa/linux-2.6.36/arch/arm/mach-goldengate/core.c#L272
+[2] https://github.com/futuretekinc/cortina/blob/aafa3821f0934eebe8137726d4e6d5994c1ac3fa/linux-3.8.0/arch/arm/mach-goldengate/core.c#L272
 
-diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
---- a/drivers/usb/gadget/udc/aspeed_udc.c
-+++ b/drivers/usb/gadget/udc/aspeed_udc.c
-@@ -1472,6 +1472,7 @@
- 		return;
- 	}
- 
-+	devm_free_irq(&pdev->dev, udc->irq, udc);
- 	ast_udc_cleanup(pdev);
- }
- 
-@@ -1573,6 +1574,7 @@
- 	rc = usb_add_gadget_udc(&pdev->dev, &udc->gadget);
- 	if (rc) {
- 		dev_err(&pdev->dev, "Failed to add gadget udc\n");
-+		devm_free_irq(&pdev->dev, udc->irq, udc);
- 		goto err_cleanup;
- 	}
- 
+Thanks,
+Fil
 
 
