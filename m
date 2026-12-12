@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56820606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 03:00:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714E5606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 03:00:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MM5IshaB;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b8AswlfP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h1lex48S;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HoZ4rr1Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,58 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vnpmAoRf0+mOvz7l5c+YXPQX1r+0bjg7yxse4kVqhiY=; b=MM5IshaBSKwdlqPV8f9ILSlqg1
-	CufaDCLJ41DS1mrmQYigJOQJwMnRx17xVyzYkZREQ9N8asqMOOk7bMd1qROvsZuXzqkKs8vuFNW+0
-	dGH9BnkFt8u6d0/6+ZUIkKlWGjQLtqJnpxItNdRZ7/p5avI9oCa2u2SRnuDBy9JEXg1mhTtJ7aW1q
-	jywSNwWKTZH/j1TtMVCNZlPkIoNMXPQZMyjrZlxZjWAvqq7vCe+PDQMrqh6xAGIKQNdRyQnYAGCOL
-	DtOhTh19IqueZlhM5hdjrq/MwDF4Gt/QvolakBG6PN6WX8U8ugga55pMKzRPZOa7NHrBv1LtFKqK3
-	Qg9CYviQ==;
+	bh=q0XnrYnz+sbcvpx5ajuxGjaK8JpZ8WlrePiCSL9lK7k=; b=h1lex48SU1j2fubI4k34mUYBSO
+	Rm9jNc/L4LARYJaftuk4VrEEP2E93ZzoDvRBawkHRWbs1TZhC3caTb8d9XrwhxUij6ZrO2DEg/uYq
+	fC3tnpMYalENaLdPdf3qcmS0M2kgO6k1t3ku5xouovHPNgGdwd5h1dCrzpBjnGiu2PHhAxwbGcojJ
+	e3XSVU//++O8ClYTHlvbJABqDkTTc54u/LXlDjvaN2IwxWOgQwUwnLNo4W9Z2PIfdA27YbfTlHLz2
+	a3+XpLoJF15PqOVTb6DQjYmi3VN5gqnOw7oLbp+uGu/wdsbjV3nxa3plUFYrW9+x7L1E4mwOhRa1o
+	jdGhAF5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDLP-00000002Lx4-3O1S;
-	Sat, 12 Dec 2026 03:00:19 +0000
+	id 1xcDLj-00000002LzE-1Ofl;
+	Sat, 12 Dec 2026 03:00:39 +0000
 Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDLJ-00000002LwV-2cH1
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 03:00:18 +0000
+	id 1xcDLe-00000002LyG-3zSJ;
+	Sat, 12 Dec 2026 03:00:36 +0000
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a8c8a03;
-	Sat, 12 Dec 2026 11:00:06 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a8ca15d;
+	Sat, 12 Dec 2026 11:00:32 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Olivier Moysan <olivier.moysan@foss.st.com>,
-	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
-	Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-sound@vger.kernel.org
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-stm32@st-md-mailman.stormreply.com,
+To: Sandy Huang <hjc@rock-chips.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>
+Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ASoC: stm32: i2s: register mclk after the regmap
-Date: Sat, 12 Dec 2026 11:00:03 +0800
-Message-ID: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] drm/rockchip: vop2: register the IRQ after the CRTCs exist
+Date: Sat, 12 Dec 2026 11:00:29 +0800
+Message-ID: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26831875903a1kunm7800788dfe317
+X-HM-Tid: 0aa26831ec6a03a1kunm36efcd5efe35d
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkgfVkNJTUNMTUofSU1LS1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT09MVkJNHR8YSk4dSh1CGFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=b8AswlfPjRp7YeR5V7NT0ODWbAQnVF/0R86rsPRvGD3B8DfdxhYBvxxxqPuiRppT/UKGD0/8rCGoCyMCshuDHVczZz+QNU7Tg4hT2VZCOen6Ouk/femEOJ2FiswwbkHsO42dfmWHjFO0b5kUWoxFSd0FJnEEMwjTF0z4/pQs5Ic=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=vnpmAoRf0+mOvz7l5c+YXPQX1r+0bjg7yxse4kVqhiY=;
+	b=HoZ4rr1ZJV/FXAGvv6L0UqmbI+TWxPYmXjHclSSjURRXD3aERNGHv+0bLyymI1x18NjHMN3H037WuyHpMT5WeGeQxswwb1Zq8COk+rJOZSxgbl7E3fXh1LplLGU3xM8zxKRkVcVjV6lJH5yZOF77f3KhqT9sGguO1jJbJuAfJ3Y=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=q0XnrYnz+sbcvpx5ajuxGjaK8JpZ8WlrePiCSL9lK7k=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_190014_528609_C7B6A35D 
-X-CRM114-Status: GOOD (  18.42  )
+X-CRM114-CacheID: sfid-20261211_190035_354213_F5C04B99 
+X-CRM114-Status: GOOD (  21.36  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,119 +85,117 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-stm32_i2s_parse_dt() registers the master clock provider as soon as the
-device tree node has a #clock-cells property:
+vop2_bind() requests the IRQ before vop2_create_crtcs() has made the data
+vop2_isr() consumes valid. devm_request_irq() at
+drivers/gpu/drm/rockchip/rockchip_drm_vop2.c:2900 passes IRQF_SHARED, so
+the handler is on the interrupt line as soon as the call returns, and
+that line is also used by the IOMMU. The fields the handler reads are
+still zero at that point: vp->id (:2525), vp->dsp_hold_completion (:2645)
+and vp->crtc.dev, set inside drm_crtc_init_with_planes() (:2629), are all
+written by vop2_create_crtcs() at :2904.
 
-  /* Register mclk provider if requested */
-  if (of_property_present(np, "#clock-cells")) {
-      ret = stm32_i2s_add_mclk_provider(i2s);
-      if (ret < 0)
-          return ret;
-  }
+The handler's only guard is
+if (!pm_runtime_get_if_in_use(vop2->dev)) at :2386. pm_runtime_enable()
+runs at :2947, so inside this window disable_depth is 1 and
+pm_runtime_get_if_in_use() returns -EINVAL. !(-EINVAL) is false, the
+guard does not return, and the handler runs on with the uninitialised
+data: when the status word has VP_INT_DSP_HOLD_VALID set it calls
+complete() on the zeroed vp->dsp_hold_completion, which follows
+wait.task_list.next == NULL and reads NULL - 8; when it has
+VP_INT_FS_FIELD set it dereferences the NULL crtc->dev. Both happen in
+interrupt context. With neither bit set the handler still drops a
+runtime-PM reference it never took (pm_runtime_put() at :2441), which
+underflows the usage count. From a KASAN test kernel, with the driver
+built from the unmodified source as a module:
 
-stm32_i2s_add_mclk_provider() calls devm_clk_hw_register() and then
-devm_of_clk_add_hw_provider(), which links the provider into the global
-of_clk_providers list under of_clk_mutex and returns with that lock
-released. From that point on any clock consumer can look the mclk up and
-enable it. i2s->regmap is only assigned later in stm32_i2s_probe() by
-devm_regmap_init_mmio_clk(), and stm32_i2s_data comes from a zeroing
-allocator, so regmap is NULL while the provider is already visible.
+ BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+ Read of size 8 at addr fffffffffffffff8 by task repro/84
+ Call Trace:
+  <IRQ>
+  complete+0x5f/0xe0
+  vop2_isr+0x4c7/0x520 [b155_vop2]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  </IRQ>
 
-stm32_i2smclk_enable() and stm32_i2smclk_disable() use i2s->regmap
-directly:
+Register the handler after vop2_create_crtcs() has run, and make both
+pm_runtime_get_if_in_use() callers (:2336 in rk3576_vp_isr(), :2386)
+treat a negative return like the disabled state they test for, so a
+handler that does run in the window returns IRQ_NONE. A failed
+devm_request_irq() now goes to err_crtcs, which vop2_destroy_crtcs()
+already provides, so the CRTCs are torn down before the component
+devres group is released.
 
-  return regmap_update_bits(i2s->regmap, STM32_I2S_CGFR_REG,
-                            I2S_CGFR_MCKOE, I2S_CGFR_MCKOE);
-
-A consumer that calls clk_prepare_enable() on the mclk before probe
-reaches the regmap assignment therefore dereferences a NULL regmap in
-regmap_update_bits_base(). The trace below is from a 7.4-rc6 KASAN test
-kernel with the unmodified driver module; a test module held probe at the
-provider registration for 1.5 s and a kernel thread called
-clk_prepare_enable() on the mclk in that window, as a device tree
-consumer would:
-
-  BUG: KASAN: null-ptr-deref in regmap_update_bits_base+0x45/0xf0
-  Read of size 8 at addr 0000000000000090 by task repro/86
-  Call Trace:
-  <TASK>
-  regmap_update_bits_base+0x45/0xf0
-  stm32_i2smclk_enable+0x43/0x50 [snd_soc_stm32_i2s]
-  clk_core_enable+0x110/0x340
-  clk_enable+0x30/0x50
-  </TASK>
-  BUG: kernel NULL pointer dereference, address: 0000000000000090
-
-0x90 is the offset of lock in struct regmap. The consumer runs on another
-CPU, and probe holds only the per-device device_lock() while the clock
-core takes its own prepare_lock and enable_lock, so nothing serializes
-the two.
-
-Move the provider registration out of stm32_i2s_parse_dt() to the point in
-stm32_i2s_probe() right after devm_regmap_init_mmio_clk() has succeeded,
-so the mclk never becomes visible to consumers before the regmap it needs
-exists. The registration is still devres managed: a failure there returns
-before probe registers anything else, and the resources taken so far are
-released by devres as before.
-
-Fixes: 8a262e614ef8 ("ASoC: stm32: i2s: add master clock provider")
+Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- sound/soc/stm/stm32_i2s.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Tested in a QEMU guest on a 7.4-rc6 KASAN + lockdep kernel, with the
-stm32_i2s module built from unmodified v7.3 source: a test module
-registered a platform device whose node has #clock-cells, held probe at
-devm_of_clk_add_hw_provider() for 1.5 s with a kretprobe, and called
-clk_prepare_enable() on the mclk from a kernel thread on the other CPU in
-that window. The report above appeared in 4/4 runs; with the same change
-applied to the v7.3 source the test gave no report in 2/2 runs and
-clk_prepare_enable() returned 0.
-The patched module built with no new warnings and checkpatch --strict is
-clean. On master b3b75d4f18c4 only git am and checkpatch were run, not a
-build or a boot: the hunk context was adjusted there because 1b207c85551f
-moved the IRQ request out of stm32_i2s_parse_dt(). The 0x90 in the trace
-is the offset of lock in struct regmap in that kernel's layout; it moves
-with the config, for example with DEBUG_LOCK_ALLOC.
+Tested on 7.4-rc6 (292ac9b693fa, KASAN and lockdep) with the driver built
+from the unmodified source as an out-of-tree module, bound to a stub
+platform device whose register window is reserved RAM.  A kretprobe on
+devm_request_threaded_irq() held the probe thread for 2.5 s while the
+stub's timer raised the shared interrupt every 100 ms and the fake
+VP_INT_STATUS word was 0x60; the unmodified module reported
+"BUG: KASAN: out-of-bounds in complete+0x5f" with vop2_isr()+0x4c7 on
+the stack in 4 of 4 runs, each ending in a panic in interrupt context.
+Without the kretprobe the window runs from devm_request_irq() returning
+at :2900 to the per-port init_completion() at :2645 near the end of
+vop2_create_crtcs(): vp->id is set at :2525, devm_clk_get() runs at
+:2529, the OF graph is walked at :2534 and :2541, the planes are
+initialised at :2574 and :2615, and drm_crtc_init_with_planes() at
+:2629 sets crtc->dev.  That covers most of vop2_create_crtcs().  Whether
+an IOMMU interrupt arrives anywhere in that interval on real hardware
+has not been measured.
+With this patch applied the same test bound the driver with no report in
+1 of 1 run. checkpatch --strict is clean, and the patch applies to
+master b3b75d4f18c4.
+
 A reproducer is available privately on request.
 
-
-diff --git a/sound/soc/stm/stm32_i2s.c b/sound/soc/stm/stm32_i2s.c
-index 79465be82cb8..d1d04ee25fc8 100644
---- a/sound/soc/stm/stm32_i2s.c
-+++ b/sound/soc/stm/stm32_i2s.c
-@@ -1235,13 +1235,6 @@ static int stm32_i2s_parse_dt(struct platform_device *pdev,
- 			return ret;
- 	}
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index bfb384142568..38fe14490922 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -2333,7 +2333,7 @@ static irqreturn_t rk3576_vp_isr(int irq, void *data)
+ 	uint32_t irqs;
+ 	int ret = IRQ_NONE;
  
--	/* Register mclk provider if requested */
--	if (of_property_present(np, "#clock-cells")) {
--		ret = stm32_i2s_add_mclk_provider(i2s);
--		if (ret < 0)
--			return ret;
--	}
--
- 	/* Reset */
- 	rst = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
- 	if (IS_ERR(rst))
-@@ -1292,6 +1285,13 @@ static int stm32_i2s_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(i2s->regmap),
- 				     "Regmap init error\n");
+-	if (!pm_runtime_get_if_in_use(vop2->dev))
++	if (pm_runtime_get_if_in_use(vop2->dev) <= 0)
+ 		return IRQ_NONE;
  
-+	/* Register mclk provider if requested */
-+	if (of_property_present(pdev->dev.of_node, "#clock-cells")) {
-+		ret = stm32_i2s_add_mclk_provider(i2s);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
- 	irq = platform_get_irq(pdev, 0);
- 	if (irq < 0)
- 		return irq;
+ 	irqs = vop2_readl(vop2, RK3568_VP_INT_STATUS(vp->id));
+@@ -2383,7 +2383,7 @@ static irqreturn_t vop2_isr(int irq, void *data)
+ 	 * The irq is shared with the iommu. If the runtime-pm state of the
+ 	 * vop2-device is disabled the irq has to be targeted at the iommu.
+ 	 */
+-	if (!pm_runtime_get_if_in_use(vop2->dev))
++	if (pm_runtime_get_if_in_use(vop2->dev) <= 0)
+ 		return IRQ_NONE;
+ 
+ 	if (vop2->version < VOP_VERSION_RK3576) {
+@@ -2897,13 +2897,13 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
+ 	mutex_init(&vop2->vop2_lock);
+ 	mutex_init(&vop2->ovl_lock);
+ 
+-	ret = devm_request_irq(dev, vop2->irq, vop2_isr, IRQF_SHARED, dev_name(dev), vop2);
++	ret = vop2_create_crtcs(vop2);
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = vop2_create_crtcs(vop2);
++	ret = devm_request_irq(dev, vop2->irq, vop2_isr, IRQF_SHARED, dev_name(dev), vop2);
+ 	if (ret)
+-		return ret;
++		goto err_crtcs;
+ 
+ 	if (vop2->version >= VOP_VERSION_RK3576) {
+ 		struct drm_crtc *crtc;
 -- 
 2.43.0
-
 
 
