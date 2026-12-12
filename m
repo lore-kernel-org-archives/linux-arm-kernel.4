@@ -2,71 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714E5606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 03:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A79D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 03:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h1lex48S;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HoZ4rr1Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UC2Z4vQD;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dX2cMiPh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=q0XnrYnz+sbcvpx5ajuxGjaK8JpZ8WlrePiCSL9lK7k=; b=h1lex48SU1j2fubI4k34mUYBSO
-	Rm9jNc/L4LARYJaftuk4VrEEP2E93ZzoDvRBawkHRWbs1TZhC3caTb8d9XrwhxUij6ZrO2DEg/uYq
-	fC3tnpMYalENaLdPdf3qcmS0M2kgO6k1t3ku5xouovHPNgGdwd5h1dCrzpBjnGiu2PHhAxwbGcojJ
-	e3XSVU//++O8ClYTHlvbJABqDkTTc54u/LXlDjvaN2IwxWOgQwUwnLNo4W9Z2PIfdA27YbfTlHLz2
-	a3+XpLoJF15PqOVTb6DQjYmi3VN5gqnOw7oLbp+uGu/wdsbjV3nxa3plUFYrW9+x7L1E4mwOhRa1o
-	jdGhAF5g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=s6HJyY7H7aCrqk0GCRMa9FLrumKekbo/87JSPe9E/2U=; b=UC2Z4vQDb8HFQv
+	L5pLX8QNyCOxmzpMQPYjOl5sPubV1gMd4PPzT4zI9c3mgvV0gLWF7v5rMcDXovx2Fua3Y2Ytx9e3a
+	FmlUe+TT3dinJvI7MiuSeaaFYSgpjXK0VcH7/I0L8EW4CrmObgAZ5tQsJRju9I5gb77NXWMArZq0/
+	53fA1hR7e5ISKpMpSNtrOHVDV+rbw306a+rjf8YmYV9/SgSp3fuVHR0cZ62gpfIfnEYT5+lV7G3uz
+	qPA2OuJtYHSnoVZ1MVu/3x32qHf9bNX4lQhADQ/WJPEzpkcpsiOkjPF4/pWsgbY5JD6M/JG0kRagM
+	AcWh+chOdCQX8pQRqYUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDLj-00000002LzE-1Ofl;
-	Sat, 12 Dec 2026 03:00:39 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xcDNt-00000002MEL-39Ws;
+	Sat, 12 Dec 2026 03:02:53 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDLe-00000002LyG-3zSJ;
-	Sat, 12 Dec 2026 03:00:36 +0000
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a8ca15d;
-	Sat, 12 Dec 2026 11:00:32 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
+	id 1xcDNr-00000002MDx-1xPH
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 12 Dec 2026 03:02:52 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Sl7h6yHmaSStX9oTGtgoOTfPwrNES2tzTTSiNzMso51vnXz66vLSl8RhWqByQ7EXobsEiaUAX6QzyrquLMAeK349qssEjEEIgPLqHpGhU6R3ZOyoE6J9u7YKZUfpV6joNVaB+0HUIFF6OmSwiM/Z1SxU891ZAvxbhhg9hFElcggkEqoeQtMnUiwjsl1eh6GObymXFt5ZoWXU6q9N8S+AgC4+idUsdsoMNIH04K570zxWCDkfbeJgztjvX5uWHfgCyoEg4P/c6Pv00vYNUtNizzMZm8BuWS2Xdgx6SDP4jzrV+qupVgUI2ret8BN91zgfIg5lkeMBQ6c4ikJFFhvXBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=s6HJyY7H7aCrqk0GCRMa9FLrumKekbo/87JSPe9E/2U=;
+ b=QV6lhKgKVh8VlLznNVXLVMox8VpQ/tUWezKl+kKgAYkKTtWc0Q+Z5OSlyuDVLEd3QeK9yJpAy2gCzHRMO7uuoHSPNdj9VEV9NGdrxoCVfqSsp5yTPF5gvvlLfCzCMzEJDkm3xQwh2Tq3p0sj+HqwVpntey/DxiO7OT/ypzA02BKPj0p4KPDHvkvPMjGV6NF7G7dY981Cqomo33119/vIooE8Mx9XvhmyFl2vnpc8YhWxakdGA/Dm8dYVfd76p9VFtbjF1hNBz7CYbOWpyx+SnlV678oyoYlSbQx9+aHcpJMXjmUZFUzesxj3jZODGDsG/aZNAUNYeprhq6yDLS/rag==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=s6HJyY7H7aCrqk0GCRMa9FLrumKekbo/87JSPe9E/2U=;
+ b=dX2cMiPhllQ9n/WNpMid3nlkFVJ46aLYQQWFgj9Va+hTCDmkVkJVNLh3BHrB5gekcnLINsPq6/WdgNfkgW/0G+sf6caIJRLocziSp1T0aYLBguCInfDfWffIGr0Y7SVk6Ct+TtRL33uJTff0lY4gNyPB7gef91EuKTs88U+hwEHOvgVKwyt19DtWoneiKlEVa6yMkawdQEMK8Ilwv9CHb6V7mGGkHg/mHE0tXGfEvNcxNo8XkpioS/kkb/AudZkOfZOdkctxZgdEbbJdmehZ0SSotHLfp2gaG7601PCL6DwToeEJPdiWAcOkiydIvsKRab5aQkyEMiCWkBH59qk9LQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
+ by VI0PR04MB10231.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
+ 2026 03:02:43 +0000
+Received: from DBBPR04MB7883.eurprd04.prod.outlook.com
+ ([fe80::3a91:cf25:36c9:c3bb]) by DBBPR04MB7883.eurprd04.prod.outlook.com
+ ([fe80::3a91:cf25:36c9:c3bb%7]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
+ 03:02:43 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Fabio Estevam <festevam@gmail.com>
+Cc: Peng Fan <peng.fan@oss.nxp.com>,
+	Frank.Li@nxp.com,
+	gary.bisson@boundarydevices.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/rockchip: vop2: register the IRQ after the CRTCs exist
-Date: Sat, 12 Dec 2026 11:00:29 +0800
-Message-ID: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl: Describe Boundary Devices PHY addresses
+Date: Sat, 12 Dec 2026 10:59:05 +0800
+Message-ID: <20261212025906.1479710-1-peng.fan@oss.nxp.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261211155536.916824-1-festevam@gmail.com>
+References: 
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR02CA0002.apcprd02.prod.outlook.com
+ (2603:1096:4:194::22) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26831ec6a03a1kunm36efcd5efe35d
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT09MVkJNHR8YSk4dSh1CGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=HoZ4rr1ZJV/FXAGvv6L0UqmbI+TWxPYmXjHclSSjURRXD3aERNGHv+0bLyymI1x18NjHMN3H037WuyHpMT5WeGeQxswwb1Zq8COk+rJOZSxgbl7E3fXh1LplLGU3xM8zxKRkVcVjV6lJH5yZOF77f3KhqT9sGguO1jJbJuAfJ3Y=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=q0XnrYnz+sbcvpx5ajuxGjaK8JpZ8WlrePiCSL9lK7k=;
-	h=date:mime-version:subject:message-id:from;
+X-MS-TrafficTypeDiagnostic: DBBPR04MB7883:EE_|VI0PR04MB10231:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4e22cab8-6f64-426a-80ab-79571acfdf5c
+request-id: a7e31a10-aa2c-486f-6a52-08df57fc63bc
+X-MS-Office365-Filtering-Correlation-Id: a7e31a10-aa2c-486f-6a52-08df57fc63bc
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|1800799024|23010399003|366016|56012099006|11063799006|6133799003|3023799007|22082099003|18002099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261026140227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: iLuqosXmn1FBW0F37tdHZ6xXYFbYcVUSFoa0urbw0No/b+lavbUdWyThjYb1bm9auAyRmUAWnMFN9NWUvShnp34yNuDdr4Ci/U5cAzWWIPt74rOfRE1FAuGYGl785+Odg42UtBBanqLMHfc8H4UcGdswlTPVh4O8AaONn73FeJP/djNF8eDQ/Fn0ilT0LLtNxE9nRs3QWwf5JFH8SvbaMqtiuG8dWg3Az0ygCFv4Sy7RdGryJewwC1xtsTCiZfdld0Px9+XJ/9LwlF7i5g6MY7DrQZiauuwlPhwahjQveATJ0pu90slV84A06ycp4D0h9WhtnRf82n9nvlrVq5LlPrZy63xR+p49Q33lcIM770GwU5A8NG4banHSAxC/C7EaYKnzTXGaXDkq+YimuJm9Z4wKnCS51WCAMn0ghTIrGk8NFKt3XWkJYE76mDy4r9IgivkanDwkUh8R40De145C/v19Orw9Uq2tizJhAgsaNTtfZdLxq8g6sM+ciTlcVaXtUgrLBBQGcbY1YBhAXFINR2/xpev0kn6Jcux+cy1Y0cz6ZuN6pqRauOvNva+iSm1kYwML6c/Nx9FEZ634Kx1mGt0GvSMrggR8kmKiDIxMiB5HHVgZJ5p06SU0lMeAtr9/
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(6133799003)(3023799007)(22082099003)(18002099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261026140227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?PF6Eo2wFmM7WLwfEiCYWKN1wEffF8NvAWxJP6P0K55eI9NvPnuxLaMemEwwU?=
+ =?us-ascii?Q?sUr2LAJdrq+pXnpbabVDF28n3Vzdb/bEMvwXLkvKRpXz2SVZ9Lg9oUG+Xmfd?=
+ =?us-ascii?Q?U9N86uEvMyoY33bnOQ2rUI9TdVd8xQ0rUrKcnK66IS/9y+oggGQbIO9cLb7N?=
+ =?us-ascii?Q?pKkwLjdJPvCcQ7SJDVkBItRIfvwl1Cd37DjMA6Fvb9qbo+xby4z/J+E57ZnM?=
+ =?us-ascii?Q?toRzcup5cDcCqA7L8RDKfU43uqIeNxMysuKr94cZ1WE9xlW7E/AopNrOtb3R?=
+ =?us-ascii?Q?7fiPGmse1xGa85myVMFSEERCbM6t0/j8pXuFIM1ZR06v8vFJS/CFVkW5O4vU?=
+ =?us-ascii?Q?NWGeiaBy95MaxcdsJS8aFEQ8200uf+oEgyRjPV6YK1hK1InMOkdh25zhmGDo?=
+ =?us-ascii?Q?aG02kzqQCQPt/MBP1kbxLuMe9N2geR/Lh6ccWfS8OZEcPgtS6aptlq883MgA?=
+ =?us-ascii?Q?wfEEatQ7RgrYmWuEN+xcYNg+HJ6RYtQuAJAtjPmxI+mXeI+Pvx7GlWDxYOd4?=
+ =?us-ascii?Q?t06IU4uQTfb85MOSHI1CDxBEwMU6S48fTsKmJSfWkBezh1vcWS+Fm5QUNOqR?=
+ =?us-ascii?Q?JgjxcYBywJemCVIK3XkQdO+DLNbm3OlYz98YFV1KmrxfIW0A2gS4lJiE3KuB?=
+ =?us-ascii?Q?Ov+7yq1NefhhPW+CGRqiiwET0gqRbjKrxekIlXt/VNdbkiTfOZ9xn1CAXlzu?=
+ =?us-ascii?Q?b5xmuLBo04EsY4wXzpwymHpr7yhepTgqmWzCs+/zojfa67YG0q8QHqxM5zAs?=
+ =?us-ascii?Q?P0DZu5LNNrmbzBcDZwhskLGhWvskDdY2mgtBZq8bpK82LGOuJmwAhr9OMl1N?=
+ =?us-ascii?Q?rzVtjAAk18IjC+Q/30mTLbYud/PlF8esVbYeeu2lQp2fsuBaGfu0jsy4/0bh?=
+ =?us-ascii?Q?BpHrKWJagTqHfX+SAOJ4bvmhoVeMFHdwACmTRfRRtf+M6mtfCVNN9dr98wun?=
+ =?us-ascii?Q?ZefttUB/cSRmkzyPSNutX1xqqw7NVITnYOrccrzmTHhdTE+sP+SpdBzagjlO?=
+ =?us-ascii?Q?h2Iw8uBw6fZJNJpHE7waGp0KoJsWZcIKIq8SVS1ukfqSrU4jYhN5+uLxpQMl?=
+ =?us-ascii?Q?sPC6FYqJXiTUD8cqikqmfcjG2JLdZBB5ytRFLsxDCIcW3BXChcCCTtQzm7Wt?=
+ =?us-ascii?Q?JhNv2Vq0gRLpo8kVk6neHertcRGdBQmuZXTGBK/UCGCEZ65Dw9HznsARwlcL?=
+ =?us-ascii?Q?7FH2U5Vw+J/no4VjH9dKsMTMMDIY+FNy2HFBg7n0QM2kU90bjdVDCm5JTBX7?=
+ =?us-ascii?Q?kCLIRCepde8mQNEabCuvvwvTWKwhba6h0BJ05G2PK9GiywuiTnmg7O0hBYvm?=
+ =?us-ascii?Q?VkmE0fH98GXpBrlxL3c/ouDoHOiX1sr969u1wcJvNZxSoOyQCi6Gh47cl8pr?=
+ =?us-ascii?Q?DxRjCL975LGkb7MhQ96hZAVRIbXgOftKljsUJvdYCvVmZF3mjkmFxAPF6/S4?=
+ =?us-ascii?Q?zTZLTIwp5r/ETNBEpAovpUPJl9OK4LAs4/hKlyJpjU38kYFyXKN6DIUpXrBw?=
+ =?us-ascii?Q?fomBhhlFbhM4BX32Te+PzQiTc5bWlpjZmY7lNd1L6mU8MiTVOFp03IEMEq9H?=
+ =?us-ascii?Q?Hm/X1hsFmFnX+HuKX3ed/M3qBtWjSq31ZFC2rnZZsYm3lPRhGp+n89tY0AB8?=
+ =?us-ascii?Q?ABtq9HE6tYmX5LHdMWsugLpBfkwx7WzYZH10JuO2zCWeCkO0VeWnk201VoMx?=
+ =?us-ascii?Q?Yn/5EL0hhrfi9xdJuErNpA0FWqJqhe7nHaoMJyPDauKRCWod3o3314JSUDCR?=
+ =?us-ascii?Q?lePBTLW9cZq+Z//g/asEpTplDgHBJjbYwJnTP59wuXFP2ZVVKXel?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7e31a10-aa2c-486f-6a52-08df57fc63bc
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 03:02:42.9860
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wnDkwoTeYfZbsYv9Nk+W+Z0PG8mULD7DY/zAv7OFfiiXmC3DhZH+jYarHOZ/Hr4ZZq2T4lUXHJAK5JiTaqbv6+EsdpmThZs7251mhvbVyeW+/2mZ3O8gZbJlh0TSjzgE
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10231
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_190035_354213_F5C04B99 
-X-CRM114-Status: GOOD (  21.36  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_190251_534066_B6009DAA 
+X-CRM114-Status: UNSURE (   8.11  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,125 +145,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vop2_bind() requests the IRQ before vop2_create_crtcs() has made the data
-vop2_isr() consumes valid. devm_request_irq() at
-drivers/gpu/drm/rockchip/rockchip_drm_vop2.c:2900 passes IRQF_SHARED, so
-the handler is on the interrupt line as soon as the call returns, and
-that line is also used by the IOMMU. The fields the handler reads are
-still zero at that point: vp->id (:2525), vp->dsp_hold_completion (:2645)
-and vp->crtc.dev, set inside drm_crtc_init_with_planes() (:2629), are all
-written by vop2_create_crtcs() at :2904.
+On Fri, 11 Dec 2026 12:55:35 -0300 Fabio Estevam <festevam@gmail.com> wrote:
 
-The handler's only guard is
-if (!pm_runtime_get_if_in_use(vop2->dev)) at :2386. pm_runtime_enable()
-runs at :2947, so inside this window disable_depth is 1 and
-pm_runtime_get_if_in_use() returns -EINVAL. !(-EINVAL) is false, the
-guard does not return, and the handler runs on with the uninitialised
-data: when the status word has VP_INT_DSP_HOLD_VALID set it calls
-complete() on the zeroed vp->dsp_hold_completion, which follows
-wait.task_list.next == NULL and reads NULL - 8; when it has
-VP_INT_FS_FIELD set it dereferences the NULL crtc->dev. Both happen in
-interrupt context. With neither bit set the handler still drops a
-runtime-PM reference it never took (pm_runtime_put() at :2441), which
-underflows the usage count. From a KASAN test kernel, with the driver
-built from the unmodified source as a module:
+> The Nitrogen6 Lite, Nitrogen6X and SABRE Lite describe an MDIO PHY
+> without a unit address or reg property, which causes dt-schema
+> warnings:
+> 
+> mdio: Unevaluated properties are not allowed ('ethernet-phy' was unexpected)
+> ethernet-phy (ethernet-phy-ieee802.3-c22): 'reg' is a required property
+> 
+> The PHY samples its address straps at reset, and the jack LED wiring
+> can affect the address. The mainline U-Boot v2026.10 nitrogen6x board
+> code has a probe mask for addresses 4 through 7:
+> 
+> https://github.com/u-boot/u-boot/blob/v2026.10/board/boundary/nitrogen6x/nitrogen6x.c#L287-L294
+> 
+> Describe the candidate addresses in a shared include and retain the
+> RGMII skew settings at each address. Omit phy-handle so FEC can attach
+> to the PHY found on the bus.
+> 
+> Signed-off-by: Fabio Estevam <festevam@gmail.com>
 
- BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
- Read of size 8 at addr fffffffffffffff8 by task repro/84
- Call Trace:
-  <IRQ>
-  complete+0x5f/0xe0
-  vop2_isr+0x4c7/0x520 [b155_vop2]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  </IRQ>
-
-Register the handler after vop2_create_crtcs() has run, and make both
-pm_runtime_get_if_in_use() callers (:2336 in rk3576_vp_isr(), :2386)
-treat a negative return like the disabled state they test for, so a
-handler that does run in the window returns IRQ_NONE. A failed
-devm_request_irq() now goes to err_crtcs, which vop2_destroy_crtcs()
-already provides, so the CRTCs are torn down before the component
-devres group is released.
-
-Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-Tested on 7.4-rc6 (292ac9b693fa, KASAN and lockdep) with the driver built
-from the unmodified source as an out-of-tree module, bound to a stub
-platform device whose register window is reserved RAM.  A kretprobe on
-devm_request_threaded_irq() held the probe thread for 2.5 s while the
-stub's timer raised the shared interrupt every 100 ms and the fake
-VP_INT_STATUS word was 0x60; the unmodified module reported
-"BUG: KASAN: out-of-bounds in complete+0x5f" with vop2_isr()+0x4c7 on
-the stack in 4 of 4 runs, each ending in a panic in interrupt context.
-Without the kretprobe the window runs from devm_request_irq() returning
-at :2900 to the per-port init_completion() at :2645 near the end of
-vop2_create_crtcs(): vp->id is set at :2525, devm_clk_get() runs at
-:2529, the OF graph is walked at :2534 and :2541, the planes are
-initialised at :2574 and :2615, and drm_crtc_init_with_planes() at
-:2629 sets crtc->dev.  That covers most of vop2_create_crtcs().  Whether
-an IOMMU interrupt arrives anywhere in that interval on real hardware
-has not been measured.
-With this patch applied the same test bound the driver with no report in
-1 of 1 run. checkpatch --strict is clean, and the patch applies to
-master b3b75d4f18c4.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index bfb384142568..38fe14490922 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -2333,7 +2333,7 @@ static irqreturn_t rk3576_vp_isr(int irq, void *data)
- 	uint32_t irqs;
- 	int ret = IRQ_NONE;
- 
--	if (!pm_runtime_get_if_in_use(vop2->dev))
-+	if (pm_runtime_get_if_in_use(vop2->dev) <= 0)
- 		return IRQ_NONE;
- 
- 	irqs = vop2_readl(vop2, RK3568_VP_INT_STATUS(vp->id));
-@@ -2383,7 +2383,7 @@ static irqreturn_t vop2_isr(int irq, void *data)
- 	 * The irq is shared with the iommu. If the runtime-pm state of the
- 	 * vop2-device is disabled the irq has to be targeted at the iommu.
- 	 */
--	if (!pm_runtime_get_if_in_use(vop2->dev))
-+	if (pm_runtime_get_if_in_use(vop2->dev) <= 0)
- 		return IRQ_NONE;
- 
- 	if (vop2->version < VOP_VERSION_RK3576) {
-@@ -2897,13 +2897,13 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
- 	mutex_init(&vop2->vop2_lock);
- 	mutex_init(&vop2->ovl_lock);
- 
--	ret = devm_request_irq(dev, vop2->irq, vop2_isr, IRQF_SHARED, dev_name(dev), vop2);
-+	ret = vop2_create_crtcs(vop2);
- 	if (ret)
- 		return ret;
- 
--	ret = vop2_create_crtcs(vop2);
-+	ret = devm_request_irq(dev, vop2->irq, vop2_isr, IRQF_SHARED, dev_name(dev), vop2);
- 	if (ret)
--		return ret;
-+		goto err_crtcs;
- 
- 	if (vop2->version >= VOP_VERSION_RK3576) {
- 		struct drm_crtc *crtc;
--- 
-2.43.0
-
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
 
