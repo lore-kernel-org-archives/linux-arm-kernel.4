@@ -2,118 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32586606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 15:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24ECB606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 16:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZNnrxtbr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQirQyxD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zLq3OMPI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T4ATd/5syhq/pfoQm4Ej58yQDjeWalx93YweEZWPuLE=; b=ZNnrxtbr0JhtYJ
-	hoZn9SXtvaE78AS803D5ITsSTFTKCtQycsCHOB+Wyxav/cAPPSo2dkxy0MD2SRZ7TjOY0n7A54iUK
-	dZymXjOlWciOOSSvQbcCzzaNvh+CBsYHKblyFLUe9UxQv64mlv4b7qdu8kj3t54IM+pa2aKzI4a4G
-	vXCyozm8tukRrSGJEZ5Ndc/Iz8MGHcdaoufhmICkZHiP0+PJRDGoAPPq2kG0tvM7ReEYhvjB5KD0Q
-	zSuFXMTRO2g7RQx/txqCDSSYAWVQQMlFAe6GZU0xwHnBPEhztuZQyd7b2MHPK9Ylo6lV7qTKFNERK
-	0WJ+d5UdcbWW/bK6nL6Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4oA6jJRFz9oTx5qIFpMysbWEsokpy6ILzqGNtmFxObU=; b=zLq3OMPIQD5plHwxbV/A1fIwSt
+	5rtpHWNEZbBq7VsG+1b9Pdes6snGZzjeY4u6qxFuKRBO3DizM3wKFevSB334zZrSxPEVQ1M4mELCa
+	3+xiOHveybxS1K0CAmEGUVmGY89wUhn0fjB8V9cmjPuLzXRUg7z8QgL83HgZasBK0a7tEXYykWVmX
+	kvb1uH8jmM3sog73VxZgB9w9qDVBG2Vmy7qb4mVy8WZjC8n+TUnQES73AKFnmok4hoBdM15P36oab
+	j09ocfjVYuI5CySofY0Z2Y+IEWJFBc2xbmNkeJbElYQwoREybdmew5V05DtmDcKMcb4lN22mQLStF
+	RJHkLxPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPTS-00000003GzG-37nf;
-	Sat, 12 Dec 2026 15:57:26 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcPWS-00000003HRG-3wwn;
+	Sat, 12 Dec 2026 16:00:32 +0000
+Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPTR-00000003GzA-30m6
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 15:57:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2E0B843590;
-	Sat, 12 Dec 2026 15:57:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E70E51F00936;
-	Sat, 12 Dec 2026 15:57:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797091045;
-	bh=T4ATd/5syhq/pfoQm4Ej58yQDjeWalx93YweEZWPuLE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IQirQyxD5gDMWqxIPbHXLEp4VlEPWval4Nf600o8zqx0rWsVk+ezYuoMHuHnD0YLu
-	 6q55jskGB7jGsPGbdkbURzy+zZyzHmLbX8ZcCRbRtl+zMtW7gj1BiHLw7QmIQ4DKlO
-	 uWw8hLOCOs3IyyDzC9ZstE1iGLvLbUD11BLKjNsckuwb/jrvUL5qrQ8IdSfhNQ3Tcp
-	 F0Vbje9mIC4t3Kle6VlgKkhRSuWQYhpafDSZ4BckMy6D7KVAEgAz7Rozt/c0m9ujYe
-	 KZ5Wj1r1BHRmTMjoJcUNlMkcnzbSF73pLq22TKz7XZb1FMbSGnZdPmh5NuZhlk9xi/
-	 wGjCLaJdPiSaA==
-Message-ID: <aed95796-af99-4691-b93d-3998ef04f8f4@kernel.org>
-Date: Sat, 12 Dec 2026 16:57:10 +0100
+	id 1xcPWP-00000003HNh-2h4d;
+	Sat, 12 Dec 2026 16:00:32 +0000
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xcNvE-000000005KZ-1OAy;
+	Sat, 12 Dec 2026 16:00:16 +0000
+Date: Sat, 12 Dec 2026 16:00:13 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Bryan O'Donoghue <bod@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Gerald Loacker <gerald.loacker@wolfvision.net>,
+	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Cc: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+Subject: [PATCH v2 0/6] media: rockchip: rkcif: recover from a lost MIPI line
+Message-ID: <cover.1797085955.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] mm: Zero anon THP tags together with data on fault
-To: =?UTF-8?Q?Pierre-Cl=C3=A9ment_Tosi?= <ptosi@google.com>,
- Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Ryan Roberts <ryan.roberts@arm.com>
-Cc: Will Deacon <will@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Mark Rutland <mark.rutland@arm.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Matthew Wilcox <willy@infradead.org>, "Michael S. Tsirkin" <mst@redhat.com>,
- Samridh <samridh@modal.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_080029_733401_9EE6D940 
+X-CRM114-Status: GOOD (  17.83  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,23 +65,90 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 20:45, Pierre-Clément Tosi wrote:
-> (Based on my series skipping user folio zeroing with init_on_free=1 [1])
-> 
+The VICAP MIPI DMA ends a frame after the configured number of lines
+and the sensor frame start does not reset that count. A line dropped on
+the CSI-2 link therefore leaves every later buffer composed of the tail
+of one frame and the head of the next, with the Bayer phase flipped
+when the offset is odd, until the capture is restarted. This was seen
+on an RV1126 (same VICAP MIPI block as the RK3568) with an IMX415 after
+a night of streaming, and it can be provoked at will by shortening the
+D-PHY settle time for a second.
 
-Sorry, way to many core-mm changes to optimize an arch feature. We have plenty
-of that already, no thanks.
+The series makes the capture notice the slip and recover, and makes
+the two blocks involved report what they see:
 
+- patch 1 makes a stream stop wait for the capture before it stops the
+  source, and replaces the subdev state mutex taken on the stop path,
+  which the interrupt handler calls, with a spinlock around the shared
+  interrupt registers;
+- patch 2 writes the interrupt enable register from the sources the
+  streams use, as it comes out of reset with all 27 sources enabled;
+- patch 3 enables and counts the VICAP error interrupts in debugfs;
+- patch 4 reads the line counter at every frame start and restarts the
+  stream through the existing stop and start paths once two frames in
+  a row show an offset, as the runtime suspend in between is what
+  resets the counter;
+- patch 5 programs the DMA write priority the vendor driver uses;
+- patch 6 lets the Synopsys CSI-2 receiver request its err1 and err2
+  interrupts and count the error classes in debugfs.
+
+Tested on an RV1126 board (vendor DT, rkcif and dw-mipi-csi2rx with
+local RV1126 compatibles) with the fault injection described in patch
+4; the RK3568 and RK3588 register layouts for the error bits and the
+line counter come from the vendor kernel and are untested here, and the
+RK3576 keeps its current behaviour for the new parts. Alex Mihaylov
+reported that the v1 stop path fix resolves the stop deadlock he hit on
+an RK3568 [1].
+
+The patches were written with an LLM coding assistant (Claude Code)
+working under my direction, from the prompts "find out why the picture
+shifts after a night of streaming and fix it" and, for this version,
+"address the review comments as the reviewers suggested". It traced the
+faults on the board with a debug module and register dumps, wrote the
+code and the commit messages and built and tested the changes; I
+reviewed all of them.
+
+Changes since v1:
+- patch 1 (v1 2/6): moved to the front; the stream stop disables the
+  source after the capture has stopped (Mehdi); scoped_guard() and the
+  lock renamed to irq_reg_lock (Michael)
+- patch 2 (v1 1/6): the enable register is written from the streams'
+  mask at stream start and stop instead of being masked after reset and
+  resume (Michael); rkcif_runtime_suspend() is no longer touched
+- patches 3 to 6: rebased onto the RK3576 support, the GREY/Y10 formats
+  and the D-PHY testclr fix; the RK3576 has no error table, no line
+  counter and keeps its MIPI control value
+
+v1: https://lore.kernel.org/linux-media/cover.1793702189.git.daniel@makrotopia.org/
+
+[1] https://lore.kernel.org/linux-media/72ed4979-2f8a-41f6-846d-496a6f577ed2@rambler.ru/
+
+Daniel Golle (6):
+  media: rockchip: rkcif: fix the MIPI stop path
+  media: rockchip: rkcif: write the MIPI interrupt enable mask
+  media: rockchip: rkcif: count the MIPI capture errors
+  media: rockchip: rkcif: restart the MIPI DMA when it slips
+  media: rockchip: rkcif: raise the MIPI DMA write priority
+  media: synopsys: csi2rx: handle the error interrupts
+
+ .../rockchip/rkcif/rkcif-capture-mipi.c       | 217 +++++++++++++++---
+ .../platform/rockchip/rkcif/rkcif-common.h    |  25 ++
+ .../media/platform/rockchip/rkcif/rkcif-dev.c |   5 +
+ .../platform/rockchip/rkcif/rkcif-regs.h      |   2 +
+ .../platform/rockchip/rkcif/rkcif-stream.c    |  70 +++++-
+ .../platform/rockchip/rkcif/rkcif-stream.h    |   2 +
+ .../media/platform/synopsys/dw-mipi-csi2rx.c  | 122 +++++++++-
+ 7 files changed, 401 insertions(+), 42 deletions(-)
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-Cheers,
-
-David
+2.56.1
 
