@@ -2,77 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3199E606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0898C60A381D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x/JynAd4;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=Nq4SGy4U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+PFCD7J;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=d9wm4mLz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bquZVgfYJHbUaiTSt4JU5DLQ2G60kwvuRimopHAqYag=; b=x/JynAd432elrT
-	HC6TiJuqNyLny7Ql5V9vecCDeItLdT2uOjZ/DfiDuYevKWXoxdz2wWZz2i6i//V3sf96RUNLSLPwE
-	tPFx0WUnbmQu+EftfJDS42pJSj4vZsO672Vt0NrBKUEv/GRvneS2Fr0otz4kI75ll9Iha4UCpaFDC
-	tx0XbbEj4EwDLZiUnWI4WjIKQG/cMSDbi2pxIvc17nO/1TRojfXJEwNEEvQsbKexfnUufoeCDgZfJ
-	z+aFIzIoY7zK+vt/+zzWYF0W21KIbTnol1X7ELqDRYQrqiKjXrNrEA+HXqS+n41NWSkxxK/BDU2tH
-	ICV7ickxRTMqE9TcEcVQ==;
+	List-Owner; bh=uSc2inxCbf8Z5h7gekOUazG6WouppLbHWQ93hy9WRQY=; b=G+PFCD7JKgR29h
+	y3QzjjMTnKeDqFxKjKJyUwFcltQjN/OTqDU0464TnlAAReWOKNKwQCXlwHt9b9CRDwDR0XlN6/Z0r
+	cxcuRjKoe4DVFXDWqKAsoYI4pfQIwL93SpNfirz4nOA4lyG2YJ/oGmMUWwc6fZehFuygHpt067uFr
+	/wzZIOzSnZ+4S80OjY3RELURtR2HMCZ3VaZAm+5XZcV3tTM7EdqabScjLpyfTQ9blwb0891ZceGPM
+	z+pcfVF+cTVG1qMUyHEqBJBwIRql4kHK9Gs50bh4GktQMggAgVBWONY6F1gDVdYaK4tfAj8bynTGj
+	00Thid4wLladPmFbxD8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRXw-00000003OjT-2Uos;
-	Sat, 12 Dec 2026 18:10:12 +0000
-Received: from mx.nabladev.com ([178.251.229.89])
+	id 1xcRnT-00000003PkY-2GHl;
+	Sat, 12 Dec 2026 18:26:15 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRXt-00000003Oiz-3tVJ;
-	Sat, 12 Dec 2026 18:10:11 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AE7CF102081;
-	Sat, 12 Dec 2026 19:10:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797099003;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=bquZVgfYJHbUaiTSt4JU5DLQ2G60kwvuRimopHAqYag=;
-	b=Nq4SGy4U1MGZa9KY8mMm/LsQowb0al6/VV6qKmosGL4D6UaOtKmINvodwRSTfdGsRAGfhg
-	kkf/86mzD3qyimhwk/UpNqXQsnSRKcHzmGeNxEPUFQcKOqyvMxrSRALpauTILDAwkYuGL5
-	DtlFsdCYkjY0OO/Jr+gDSjf/QjGZDIfIiqmF4pZZKF7v19bOvMQcHIpKL0H9Wq695tJkb9
-	ie3xfamDITEnntg8gbpFbcmeveqzOj/1XOp2BWing8EdFZvduHAP5kk8A/o1trvU2vI4pf
-	kAjX01yfWWDJs4iDTPtBUJrhP8ksAvV8zPhbDMTstda0eRYb0oB8GWRKQ5sPcQ==
-Message-ID: <5748fea3-2cdb-4b3d-aab5-03f311dd4d0e@nabladev.com>
-Date: Sat, 12 Dec 2026 17:13:23 +0100
+	id 1xcRnR-00000003Pip-1m1m;
+	Sat, 12 Dec 2026 18:26:14 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797099969;
+	bh=OFWULhTEesxxWFEUOXBRwgoGmMZBA3wYOmKa+GfBiXo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=d9wm4mLz7fFN6XXUI3fX8qDrGWAEXieIV2uN8kUPnPhjWGzaFIM9ZazgYreto0OeM
+	 CIPYwNFQlpRjzsKCrT6gFjvCQwXSz03GhEQ5KegKBvuY/EPfZgkl8WoZF4sj1Tw6Hr
+	 x3kEj4s/FbTTW0ONVV1Oqi/qnF4pIbn0/wMhZ9CJBWq6eitNBoA7WgSDSD+0wqbhXE
+	 ZGZqFIPSPvIr5S2WZLaAGifH2U2nL+FlCzCVFJ2tvG3uh5IohPi+jjhcOVWAi0xN/B
+	 9X9E03+4xxtUDe9sM6VPrXHbCo75mrcLCYjf/zBB+o80Af2azVTr0B7AbqSVo6/+0v
+	 /kbdtWzlClu/Q==
+Received: from jupiter.universe (unknown [100.64.1.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: sre)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6F53717E15CF;
+	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+Received: by jupiter.universe (Postfix, from userid 1000)
+	id 2118148003A; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+Date: Sat, 12 Dec 2026 19:25:51 +0100
+Subject: [PATCH v13 04/23] drm/bridge: synopsys: dw-dp: Document missing
+ reset line deassert
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] phy: stm32: Add support for ST STM32MP25
- USB2-FEMTO PHY
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: linux-phy@lists.infradead.org, Pankaj Dev <pankaj.dev@st.com>,
- Rahul Kumar <rahul.kumar05@st.com>,
- Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
- Christian Bruel <christian.bruel@foss.st.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Patrice Chotard <patrice.chotard@foss.st.com>, Rob Herring
- <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>,
- Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
- kernel@dh-electronics.com, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-References: <20260902141312.649406-2-marex@nabladev.com>
- <20261208095959.2627931-1-dario.binacchi@amarulasolutions.com>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <20261208095959.2627931-1-dario.binacchi@amarulasolutions.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-4-0570a9844237@collabora.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, kernel@collabora.com, 
+ linux-arm-kernel@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Sashiko <sashiko-bot@kernel.org>, Ricardo Pardini <ricardo@pardini.net>, 
+ Andy Yan <andyshrk@163.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1741;
+ i=sebastian.reichel@collabora.com; h=from:subject:message-id;
+ bh=OFWULhTEesxxWFEUOXBRwgoGmMZBA3wYOmKa+GfBiXo=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcCzfDw0DKz5Dnt8LDZLiymQJKfnEQGWc
+ 3vNBR4wSRqjkYkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qaJOEP/2nlewL2bkuaUiAFXaipA6pjvz1HiSG/DZgmiSUUC+AUjGFW6AL8wPJ6hhxJASY0hJb
+ LNqUVTQYmutIkiNTNhO2ibv+WH9POghpJldo918JZThtT3+60VcMBqoND3c8ISPWy361xVQIvqM
+ GiGXgv1kfiZu5EFgdf0Uw13HxGZ21PESX2H1moRJ8W2tLBpuCehN+QJEIHNTwdm4XtES43xsqZY
+ JRd8BWmW02i+TsUqmzv6C8R69rnIgHIbY//tBKMAb+lZSzbqo0ZlkgX4Rd/9eY8dGozSSIhDKMz
+ jQZcRnZ7oPJe28Cu8fBSfNQXkynjMa6EIepQ+61lhga9JAq34JKAu01o2nukI9I4RjZf1wcl582
+ +R1ExksMfhhFibjY7d5YHYUCukHZ0NXgaGmeQnklUFvuANaKUpToDoqMFYhRnHRnIRBrSM8Vc06
+ xuWvXuWpLzp6vpY4yNYvB9194CNMM6Co1jWO+cfKkoSem0c/RM4ELonyDPUg++tFLR9CBdym6Hu
+ tAw3nWg+RsCwHo58f6WNRvmyfHRBwTqUi7AWtl8NMyygCventTn0Ww9MfrDViZcspeU0N0LwvCJ
+ S9C/w4JMqLdkPgqzOy/pwXcwMrbHPg085mPmEE51/4kLnfVmW5ofyPSiykUrfDJWUJSBqqjGNyw
+ Jbysio8ISU9f3yfYC1+MlAw==
+X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
+ fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_101010_120333_F3D8ABAA 
-X-CRM114-Status: UNSURE (   7.14  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261212_102613_642605_1C0D9294 
+X-CRM114-Status: GOOD (  14.12  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,22 +113,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 10:59 AM, Dario Binacchi wrote:
-> Tested on the STM32MP257F-EV1: USB host through usb2_phy1, EHCI and
-> the onboard hub.
-> 
-> Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-> 
-> Marek, patchwork (linux-phy) marks this series as "Changes
-> Requested" and the only review in the thread is the Sashiko one.
-> I can test a v6 on the EV1 if that helps.
-I'll send a V6 shortly, which will be simply a rebase.
+If the driver uses devm_reset_control_get_exclusive_deasserted() instead
+of devm_reset_control_get() and thus automatically deasserts during
+probe, the SoC will hang when the device is unbound.
+
+This does not happen, when runtime PM is being used (not yet supported
+in mainline), which suggests the power-domain involved requires this reset
+line to be deasserted.
+
+Even with runtime PM there is no guarantee that the power-domain is
+disabled as it is shared. Considering the power-domain does not have
+the reset dependency described in DT, document the problem but leave
+things in the current state until a better solution is found as the
+reset line is deasserted by default on all supported platforms.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reviewed-by: Andy Yan <andy.yan@rock-chips.com>
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+---
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+index c4b78f5662e3..bb5cddf9cb02 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+@@ -2087,6 +2087,10 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+ 		return ERR_CAST(dp->hdcp_clk);
+ 	}
+ 
++	/*
++	 * This reset line is deasserted by default; asserting it hangs the SoC if the
++	 * related power-domain is still active.
++	 */
+ 	dp->rstc = devm_reset_control_get(dev, NULL);
+ 	if (IS_ERR(dp->rstc)) {
+ 		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n");
+
+-- 
+2.53.0
+
 
