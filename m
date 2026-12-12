@@ -2,101 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D85606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 23:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0A0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 23:46:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wto0obe8;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBKuAzUG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xy+RTy9a;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=gVWVNboq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0wNaE2M5urJccNCJ6Tb6EuqrI2Q7L9QgcfE5Db07W28=; b=wto0obe8xTBaHL
-	KtVanI/R3X++aGJp6ukZAryaLchZ0QQfdm3U0l73eM3MmK8q9bRD5rulbgfP4WkCMYfXT11J3g1Wa
-	NjVhkFDzBj+vkLVEFNuo1OxsJL6RNTK4RbE0PcwLjxUXHlxPnVXh2ZA0KUko44ytKZhnHUjhdhMdN
-	auvyMoa7ksplG7iiZWyyJXhNzxiL/MT3rE5D7l+bgCFmyGOuyohyFqOcmcj4QlL6NbnNeg4Y/+0wW
-	WPMfyOr0mrBOv26a3yEMNqqOY2D32dCfea6u/wHlz2RrJFjtJ9B8eEM0O6EZN1BL6azdWXBChcXN4
-	G7YJIBmuWZpcFKb79GRQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=hxgi1L9dMnFb6xzxcC4OApT9kbCGWdK8dV+SaE+yfvg=; b=Xy+RTy9awwWYj9xS36ZgOMBhDZ
+	lUdTGqrgxjXMHAW+fPJY6sgSZXhQseR1QQtaI4Dy2Xb4/5I/tTxWr6FtBJiHdi3djQCowAHCmq0yd
+	/YLzBO3vh1ujGPqH+ORlb1WKT+mVmWXYAPJjAJrhl7K12Dt/FE+IdFurPracbWnZ2q4Jryo+X8013
+	CIwWjFuoj1pu5cY/eXdJjA4rbPoIGZatDxPyPTOkAzaU3GJbxoabJfWzRdlzhanYHpzkTvQ1aKoJj
+	0aAul23Ijzb1mQ2+/lciuAnlvVE0XP7M+ao9+YagSy5wCxKEHvEM/Dc3d8w91vx97AGn8qDZGiGDX
+	eLa96w3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcWZg-00000003kQx-3pI0;
-	Sat, 12 Dec 2026 23:32:20 +0000
-Received: from mail-qt1-x82e.google.com ([2607:f8b0:4864:20::82e])
+	id 1xcWnL-00000003kqP-0Flv;
+	Sat, 12 Dec 2026 23:46:27 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcWZd-00000003kQ8-3nyP
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 23:32:19 +0000
-Received: by mail-qt1-x82e.google.com with SMTP id d75a77b69052e-55d2b4a99d4so21745481cf.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 15:32:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797118336; x=1797723136; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0wNaE2M5urJccNCJ6Tb6EuqrI2Q7L9QgcfE5Db07W28=;
-        b=lBKuAzUGjp2jS2gpuhi4lfHSEGnmKchj0beW0eLeu/4SEtN9v8os7JKN9J6gnas2Kp
-         G5hgBJf1BoHjf+bL6aOpDewjW8fWHcvqxHY7fa5LUZT9qsV3CQa3T+1sdY4Obd6EOLTq
-         1uJXtJjLxOLXdDjLFfF+tQSxRrNwIDkae58BmozO0K/gCdUK/S7F7CFub8LsRYmh1o61
-         PMzpiGZ9ZQLazj9O/OftRGhma5vN1bs2jc4vsUHiAvdyGcqSAv4MFCqHmNQ7sk0Kyj1t
-         +jcQ4Di5+FRL/flhTijLWBydhY0kvA4IgjN60Hg+a6X4QDKqteNd+vEtpSRE7+w1zycN
-         s6uw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797118336; x=1797723136;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0wNaE2M5urJccNCJ6Tb6EuqrI2Q7L9QgcfE5Db07W28=;
-        b=bk5X/eWnocGvX/9Z0ug1UY6yEnIrv1LzloyvBxjvXHOqL7Ku2nxDxfj0yUW/N56Sz6
-         YUOM1YEjxpu11Blo2yB0DyyKkrPkjGeUJKVXkvwy/6z9tooV+ya9Jh6kHXR2F0cP35tK
-         wQa1Ppm4JWAwioFrCWYjc+jTUyzPHa0N6nvoW90I+AxlIvGeU+JKhMWkGmRlRGpm/mxS
-         3XZgy4FmjtHbuv18BPKRJhjkrpXY9lgTa9WRnDdM8YwMlRsr5RQ9F3lnsucQWhTv+vUs
-         3umzX7tUz77bTjKMHaIJVrA9Ga59Zy6vbWN9dSkEeZ6yH/Z586cpkZGsF3O2WIG/cryY
-         mOTw==
-X-Forwarded-Encrypted: i=1; AL+hErG00jHaaJedmu/n59FxNfsZrV20QPyJkMKmKf1IWXt5c2ewKhFry0OWtpVMZRIoqcp9VAMNuMHO6gWhfz2yyU1r@lists.infradead.org
-X-Gm-Message-State: APuU4Z/u68YiW3CIvIflcyatdibd+bRTh0JbNPyLjDujzygCt5NcSSIy
-	spS3tr5y6ohCShSee/Bhaz9Bumn2aVNioJbjg6lbobsrBSGY7D8vBsWN
-X-Gm-Gg: AZFdTZeH+GiyrYvNM9be97+bOhXULgoMQ4zO+6GzmjNYjZeszk7HBJozwxQIg9R68TF
-	M12EB+bldeUjl9uu8o2VruJDym0PZrL+YGDnsyeU+jY6DfGvp6T+5YFAtFXZbzGU9870SyUWVzM
-	ZDhJTKeeag4hiWY5mzc7jeLNU7Lob4FFQG/p3HEtdcBhHUnulDO1EHc+M9O2qevNPjlDquc2NyX
-	ORLT+uWySHFkcYE6vSObqYeI5dxKPL89X3s7BvRmLom71NuUh5z7swa6nfy9hf2kEeCs4G4MjHz
-	WAW923VBd+oG3cawo/CPYw6061c+hVG1P2okYrweiA3wwFN7z8qeKQvGPxYq9Vuzo5Or45JH4DF
-	Fwi/3WprLCIAI56p0SNuWdEDcP52tHXouwJp1s/L0UUr+s5DaDWDGw+RdYyVvNtqDcpzzt26ru2
-	sFGvSlHFcPt4oGvQQ6MrPFkvpmaoNwBgSGsbTADa4yRq+1azIx4U+VgHufYtuNYqxNZhPZSDn1K
-	HhbUUZ61nLKddqWQocgR5yv1Hr3I7gs+8C/TvOhLlEjvKOFAhAYEOa3c6t4QbjiUjuAkOhJk8EC
-	1qoN2gjdPQsMXnfsZ//Ou9WhxrcylKaqRPAP9XONkKEMTqmlJhvwflkDrupfDbvBfQrYytAGwCp
-	eYVsgBYf6A0GhFd1k7L3NBnqDwyAkI1eKvjQYH9Bl2w==
-X-Received: by 2002:a05:622a:7593:b0:55e:af3a:ff5f with SMTP id d75a77b69052e-55eaf3b033amr23689481cf.5.1797118335920;
-        Sat, 12 Dec 2026 15:32:15 -0800 (PST)
-Received: from p620.localdomain (modemcable175.9-80-70.mc.videotron.ca. [70.80.9.175])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9240795a514sm1458686d6.3.2026.12.12.15.32.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 15:32:15 -0800 (PST)
-From: Alexis Cuglietta <alexis.cuglietta@gmail.com>
-To: aiyengar1990@gmail.com
-Cc: badhri@google.com,
-	heikki.krogerus@linux.intel.com,
-	gregkh@linuxfoundation.org,
-	linux@roeck-us.net,
-	heiko@sntech.de,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] usb: typec: tcpm: Don't cut a pending state delay short on a re-queue
-Date: Sat, 12 Dec 2026 18:31:22 -0500
-Message-ID: <20261212233122.2815174-1-alexis.cuglietta@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261126-tcpm-attach-reboot-v3-1-1c97dfa5024a@gmail.com>
-References: <20261126-tcpm-attach-reboot-v3-1-1c97dfa5024a@gmail.com>
+	id 1xcWnH-00000003kpp-3g5p;
+	Sat, 12 Dec 2026 23:46:25 +0000
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id D2009C59;
+	Sun, 13 Dec 2026 00:43:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797119011;
+	bh=6dizrt8UvFqQHVbJ7MFP3yGzIS0IWdnEc2fzeYQXt8E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=gVWVNboquVvGy8zV4BBlBXP3YXfoycaOHuAg4lBbWXAVl4dZTT+Brby/eHkIm/Vyb
+	 cVYWpUhMHW7GSVrP6WXuIupueHh/i6tsBrBpXQHjbjTZ9YKCjAlXRNo3xeBfmyuPaf
+	 V+M6aR8s4fJEPQ93DpP3jUWQkGYRyNFUz2pEX2l4=
+Date: Sun, 13 Dec 2026 08:46:12 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Sandy Huang <hjc@rock-chips.com>,
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Alexey Charkov <alchark@flipper.net>,
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
+	Ricardo Pardini <ricardo@pardini.net>
+Subject: Re: [PATCH v13 16/23] drm/rockchip: dw_dp: Add system PM support
+Message-ID: <20261212234612.GC1693850@killaraus.ideasonboard.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+ <20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_153217_989303_D12C18B2 
-X-CRM114-Status: GOOD (  11.55  )
+X-CRM114-CacheID: sfid-20261212_154624_071013_BD1797AA 
+X-CRM114-Status: GOOD (  14.81  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,61 +89,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Arun,
+On Sat, Dec 12, 2026 at 07:26:03PM +0100, Sebastian Reichel wrote:
+> Explicitly suspend the DP controller when the system goes to sleep and
+> more importantly resume it properly after system sleep exit to recover
+> USB-C HPD register state, which is lost when the system goes to sleep.
+> 
+> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-I independently reproduced the same TCPM timing issue on an
-Orange Pi Zero 3W (Allwinner A733) connected to a UPERFECT
-18.5-inch USB-C DisplayPort touchscreen monitor.
+Did you miss my review of v12 ? Most of my comments on patch 14/23 seem
+to also have been ignored.
 
-The display remained black after boot with the USB-C cable
-connected, while unplugging and reconnecting the cable restored
-normal operation.
+> ---
+>  drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> index 070d2a92e6c5..85f24128a614 100644
+> --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> @@ -280,6 +280,7 @@ static int dw_dp_rockchip_runtime_resume(struct device *dev)
+>  
+>  static const struct dev_pm_ops dw_dp_pm_ops = {
+>  	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime_resume, NULL)
+> +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
+>  };
+>  
+>  static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data = {
 
-During debugging, I observed the PORT_RESET to PORT_RESET_WAIT_OFF
-transition taking only 8 us instead of the requested 100 ms.
+-- 
+Regards,
 
-I applied your v3 patch 1/2 without modification to the Orange Pi
-vendor kernel based on Linux 6.6.98, without applying patch 2/2.
-
-Results with patch 1/2 applied:
-
-- 10/10 warm reboots and 5/5 cold boots with DRM connectivity
-  and USB touchscreen enumeration.
-- All 34 observed PORT_RESET delays respected the requested
-  100 ms interval, ranging from 100.023 to 100.162 ms.
-- 5/5 USB-C hotplug tests restored DP Alt Mode and HPD.
-
-One hotplug test still resulted in a black display after two
-USB-PD Hard Resets, despite subsequent recovery of PD negotiation,
-DP Alt Mode and HPD. I am investigating this separately.
-
-For completeness, the tested vendor kernel includes pre-existing
-local driver and diagnostic changes, as well as Device Tree
-changes including the self-powered property and a USB 2.0-only
-PHY configuration. These were held constant for the before/after
-comparison.
-
-Regarding a possible stable backport, I also verified that the
-patch applies cleanly to the official Linux 6.6.164 tree
-(git apply --check, exit status 0).
-
-While I have not runtime-tested the official 6.6.164 tree,
-the successful tests on the 6.6.98-based vendor kernel provide
-additional validation on an older kernel series and a different
-SoC platform.
-
-Tested-by: Alexis Cuglietta <alexis.cuglietta@gmail.com>
-
-Thank you for your work on this issue.
-
-Best regards,
-Alexis
+Laurent Pinchart
 
