@@ -2,44 +2,45 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB34606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 03:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C58606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 03:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XfBoZZhU;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=S88zVmXl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dGVRkdkw;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Uwh8s9vd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MeJ3yzsGDEJriEps+XqdpP3v4xpy8HB+inF1Wc4wzO0=; b=XfBoZZhUsUf/S8
-	B2fOLHQlC9u6tkvJ5vqBRsz6LLVLbK8PGeOgiVx1XwLGYVdrdCV6TV5FDM8izENlXzfJawU1fyPS2
-	V0LUIvgDZ/nGdjHT3dS6VGeyCGxtE1b9zDGIS/y6zQi2qgrVRXco7KrEGCoLTzRRxHpJK2yvCZVhI
-	XF92c87zKBFz7bmUJaLb1UbuSsam2YGEtyq3XBwMo5m5UPLSlRevvm66l0VqmZMg1M4qXK6/Wdjre
-	pf+nK/4BEoQOeJCZEzztpufJjrFqxTxdLo7Q/3lcUQZxlmJP5HClBho51ogg1PJjnrSgiwt7nocjn
-	3+1Nrxguw4YefN9d6pHw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vBAVLP6s/a6mpmWtKUfnBCIXgoo2fZ5BcD2dJ8lcGjY=; b=dGVRkdkwYIW1NHWS4vP/GRCUYm
+	nGfjdueN0VmhMdWw390ikliUZbOc4ShtsxWGSKKwoWj6oSQoLzSxF5HxeBflTR87YWiJhqFyNBZmf
+	apU5ia8NBMeai/AXsOcArdxWVJS61/JbiY/iB6Gfg6+wMwbYc6O9ItMeMvszvYMQOvp+SzOYInEvr
+	7zpaD0JpeRdEfELTjNxTYgE7AsL3RhnJH/UocvWGuxo1YyBam6cAau3SeXoThGh5NsKl5sZrRo97r
+	qw/tjNEdK9XEME6uc5+qHwg8sY7qvdQyxpemqgRozbmKWd2YWrOBPQgluojQ7bECv1/6hCCRjY2Zl
+	3tglViLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDau-00000002NXY-292G;
-	Sat, 12 Dec 2026 03:16:21 +0000
+	id 1xcDb2-00000002Na5-38zP;
+	Sat, 12 Dec 2026 03:16:28 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDao-00000002NWf-2mf7
+	id 1xcDao-00000002NWN-27Vl
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 12 Dec 2026 03:16:16 +0000
+	Sat, 12 Dec 2026 03:16:22 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 78AB415A1;
-	Fri, 11 Dec 2026 19:16:11 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0ED1D1476;
+	Fri, 11 Dec 2026 19:16:08 -0800 (PST)
 Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4A6743F7B4;
-	Fri, 11 Dec 2026 19:16:11 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DCDB13F7B4;
+	Fri, 11 Dec 2026 19:16:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797045374; bh=ub/3YpnFGmutn+gUlkDoIExbPvzzTFmUB0HdN52jiEo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=S88zVmXlaa2Q/a4PBKgDNlkw9SDj7Oqfae7JAAH8lAs/gyW7x9+VFgHi8Qz2X4Klr
-	 eDbKKj960Hyvg9Czajk9rGqP+bl/HmctZdp8IMo7cMJGUuKA1U6E9ctuZ/hiVE6+pG
-	 41rD+ymIkdQuXxgnmwaA69z9I3ZoH34klmrdRXCw=
+	t=1797045370; bh=Rwc8fGcLosl5dmbknbm2hV67U8xrqc/P9FuiI2yJc6o=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Uwh8s9vdV1g7fXC1gqwKD+8ecc1cFcnKJYDuQ4VwcJGPiVYUtAApS3YLBa76vMX3t
+	 iBIjJCajTLynYd++aM6cgBRtocaZ3F0jlbWJlXxT7pMqP70K0kHX7IkXl2cZxd3qow
+	 vM/DErSkplGIBJV0NfXUFPJDJKZIxuStZ2lz/9ak=
 From: Linu Cherian <linu.cherian@arm.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -51,18 +52,16 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	linux-arch@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Linu Cherian <linu.cherian@arm.com>
-Subject: [PATCH 1/2] mm: Allow __set_fixmap_offset to take dynamic indices
-Date: Sat, 12 Dec 2026 08:45:50 +0530
-Message-ID: <20261212031551.3120295-2-linu.cherian@arm.com>
+Subject: [PATCH 0/2] arm64: mm: Batch TLB invalidations for PTE fixmap mappings 
+Date: Sat, 12 Dec 2026 08:45:49 +0530
+Message-ID: <20261212031551.3120295-1-linu.cherian@arm.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212031551.3120295-1-linu.cherian@arm.com>
-References: <20261212031551.3120295-1-linu.cherian@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_191614_878320_4ADF9C92 
-X-CRM114-Status: UNSURE (   9.25  )
+X-CRM114-CacheID: sfid-20261211_191614_882808_87F59D66 
+X-CRM114-Status: UNSURE (   7.88  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -75,45 +74,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-arm64 needs to use multiple fixmap PTE slots in order to
-optimize the unmapping of PTE fixmap slots by batching them.
+This series revisits the early-PTE fixmap batching proposed by Ryan
+Roberts [1], which was dropped from v3 of his linear-map creation
+optimizations while simplifying the implementation [2].
 
-__set_fixmap_offset() currently uses fix_to_virt(), whose BUILD_BUG_ON()
-prevents its use with runtime-selected indices.
+The implementation here keeps batching within the existing
+pte_set_fixmap() and pte_clear_fixmap() helpers, avoiding the earlier
+pgtable_ops abstraction. Successive mappings use different fixmap slots.
+Each slot's PTE is cleared after use, while TLB invalidation is deferred
+until the slots must be reused. Any pending invalidations are also
+flushed at the end of the mapping operation.
 
-Rework __set_fixmap_offset() to use __fix_to_virt() and retain the
-compile time checks by adding a conditional BUILD_BUG_ON, so that
-constant index callers retain the existing behaviour.
+The first patch allows __set_fixmap_offset() to accept dynamic indices.
+The second uses this support to batch TLB invalidations for PTE-table
+fixmap mappings on arm64.
 
-Signed-off-by: Linu Cherian <linu.cherian@arm.com>
----
- include/asm-generic/fixmap.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+The series was tested on an arm64 host using a Firecracker-based VM
+lifecycle benchmark. Each worker repeatedly boots a fresh VM with a
+minimal initramfs, verifies a console response, requests poweroff, and
+waits for the VMM to exit.
 
-diff --git a/include/asm-generic/fixmap.h b/include/asm-generic/fixmap.h
-index 3ff832ebcea5..348a258fb6c8 100644
---- a/include/asm-generic/fixmap.h
-+++ b/include/asm-generic/fixmap.h
-@@ -74,8 +74,10 @@ static inline unsigned long virt_to_fix(const unsigned long vaddr)
- #define __set_fixmap_offset(idx, phys, flags)				\
- ({									\
- 	unsigned long ________addr;					\
-+	if (__builtin_constant_p(idx))					\
-+		BUILD_BUG_ON(idx >= __end_of_fixed_addresses);		\
- 	__set_fixmap(idx, phys, flags);					\
--	________addr = fix_to_virt(idx) + ((phys) & (PAGE_SIZE - 1));	\
-+	________addr = __fix_to_virt(idx) + ((phys) & (PAGE_SIZE - 1));	\
- 	________addr;							\
- })
- 
+Both guest kernels(baseline and patched) used identical configurations
+with rodata=on, exercising PTE-mapped linear-map creation.
+Mean completed VM lifecycles per second improved by 19.22% at the
+highest tested concurrency. Gains varied with concurrency and were
+small at low concurrency.
+
+[1] https://lore.kernel.org/all/20240404143308.2224141-5-ryan.roberts@arm.com/
+[2] https://lore.kernel.org/all/20240412131908.433043-1-ryan.roberts@arm.com/
+
+Linu Cherian (2):
+  mm: Allow __set_fixmap_offset to take dynamic indices
+  arm64: mm: Batch TLB invalidations for PTE fixmap mappings
+
+ arch/arm64/include/asm/fixmap.h  |  6 +++++-
+ arch/arm64/include/asm/pgtable.h |  3 ---
+ arch/arm64/mm/fixmap.c           | 11 ++++++++++
+ arch/arm64/mm/mmu.c              | 37 ++++++++++++++++++++++++++++++--
+ include/asm-generic/fixmap.h     |  4 +++-
+ 5 files changed, 54 insertions(+), 7 deletions(-)
+
 -- 
 2.43.0
 
