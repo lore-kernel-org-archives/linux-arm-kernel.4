@@ -2,59 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B4AD606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BDC606A32F
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e0xjcRey;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nLJRjCqv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YL9CNbY1;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X/EwyyQK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dhdSnCnnx0lH7/4ih7Uo8qRCTT8FiDf+PWcH5qCnenA=; b=e0xjcReyvSx7yJ
-	Orf5rPf9JXPxfsgM0JNAf8Z0flK9LTTaKSeSuO+iycjz9rfRe/pCI88Prh84CpQqr+ff4oFwlzO+u
-	ENrzwh26ibY8e3w8KXnS70AE5neYU78TDUcEd38QNBrN10eRSFd/FZ+cOyVlaCQIIB7amPtpmtxrX
-	2K5jht3FElQcAFyyz9DzDeiB6vRFFET2s75FhJvJmZnGAvPuUdJe9hXkieKECBpKVd7Olq3njgmrd
-	qrd3qO943WPJvt34Zx29ZU9rDN0bxlb0xqDNWX+nr/qeBSzoyUy8VE0wS9KkI1AVjK0rWPCzq85Q/
-	iDHiItRlEup/DkbDUAXQ==;
+	List-Owner; bh=bO9mV9wT0onS+2uCHMvf1/R5CTvLvXTPGcOKGzkw8EA=; b=YL9CNbY1t9gQF4
+	Jb1i2YoQJ10sR/8w3xL+bJTvbM1nhavZ6yA8+HZC+5Mjo3eqIBdCesfqi3SZXOMWB9ZEuhfku67sN
+	hfXi121mykFn5RLfngbF004WsD/BIrG1L/kU++CtUEDnVcERHowKbVUiX4AsGEiTcBgYoWHzh1Ydb
+	uV08myLsfgsnhYhtYrB4Kk1+5eoN+14nmnyZPc88LftNsVunmzuZocgsugUP7bcFG8VpQ8E01M95W
+	RlL3WWtR4v1LzidtgmWUad5oalWwZWgKvKcPlA2jL8FUcDZoPQlhzACuXF9Xhw1JT6tCGycdjecHA
+	fCTsKApP8LSciUQeP21w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRnb-00000003PvZ-3fLu;
-	Sat, 12 Dec 2026 18:26:23 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xcRne-00000003Q04-0mHB;
+	Sat, 12 Dec 2026 18:26:26 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRnR-00000003Pid-44gJ;
-	Sat, 12 Dec 2026 18:26:16 +0000
+	id 1xcRnU-00000003PkV-3FBM;
+	Sat, 12 Dec 2026 18:26:19 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797099969;
-	bh=LgmYDpchMqd0Xh+yYN8vnHYIcSutpFKm+yCMos9RlxM=;
+	bh=kZZMeL2rdRlWdNaX0vINnIw4MXBmwYF8zcpCRQEhNfo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=nLJRjCqvSEIfJLsjAtF0aKvmhD/NeRDFkjYvOqjDYx8lgA+FlGDhHkNWoGJQBBfus
-	 nBEZFXvHRXYxFewu/QIEqceYe9k+HGLyTtLwUxsRgKgnh+SsNUOakUiNCjt5OyQOdg
-	 2hArL2SERXF0b7MqtuIpcy57SjvFqLaxKHmjjg7YgWejyoRwFnDO4ey4tzRx+mq8SY
-	 LCk0fajWn/Gu7ubb+M7j2ljyKb6MyrlDX5ob2kYlMoGZWQhq0+c21pxpGNlT/B4mY/
-	 IyDBVlKL2LbpyT75pyYFPyrPHdGOiOVV23qnujGru5158UqrLYw4aSdavs1GMj8aHI
-	 MA3EuhtwleEsg==
+	b=X/EwyyQK1+Ma6QgtRM4Gzlt+VxCk1Xh7KWMyIQEmuMYUtLF28v2+TKoXdQDjPILFu
+	 d8nJt97AdCh1A6eAYyjgvWscV3nEjZy69ZjmpGBTW+zNd2CcPrC3XOhs2RWGsLwR9t
+	 garANwLQIo3+dmb9gLK5PaQYuQKxiV1zjvdzcwm02qfafGAutGF8jNylnvNpy57ZIQ
+	 fZqw8hwCMpZEnR91DH0eGfL6UCjax7C0SE9TpK3RKidE9Aexq45sHgaMPHQoV8XPF5
+	 G/429XiBr42nNYnYhnE3Jlr6so0wz3KBvfvDUdFvGSgNA5bHLYOBX3allTzkT26if5
+	 RLhZEXzfOpTlg==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6CCA517E0D79;
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082717E3C8B;
 	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 1D13B48002B; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 248EA480041; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:48 +0100
-Subject: [PATCH v13 01/23] drm/bridge: synopsys: dw-dp: Register DP AUX on
- bridge attach
+Date: Sat, 12 Dec 2026 19:25:53 +0100
+Subject: [PATCH v13 06/23] drm/bridge: synopsys: dw-dp: Fix AUX transfer
+ timeout race condition
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-1-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-6-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -82,26 +82,26 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>, 
  Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5528;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2362;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=LgmYDpchMqd0Xh+yYN8vnHYIcSutpFKm+yCMos9RlxM=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcDGL1GmhfUoS77d0yWz62xB+Oz8MUP5r
- ezdOvVkw57/ZIkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qa5+gQAIfMwMgFoxFnu/ooYamLbSXDF6EkYtc7CLN+uHVY9jDsajvbKY6JUOxp18OLzleyJ7c
- QI5U+6hW52gfDVViLu11j2Di4jVNHGM6bipDWIN+51uA0ZTCFU0hmlZVzX7Y5HiPvtS17Cwo96t
- UeF7wEdGIzvMFZqIke4sF0aK/fkLrsG8PQX1bjz3VX83oXUJuxBEV8xWrfkZLIln/GMhNk2Ju2C
- m9U+4kd6TA7RRqeS46OuaWsNqadRk/9jPup7SDRyCTqsvn35vzJ0iaQqDft1Gxj4gp7soO8IB1h
- kcuRRYPLc4PP4yXa3C9M/5GeJAIpBDosdcCDhLLvha5eLUmoCj5Xgyxznk4YJ+JNUjkAYPGM/1c
- VCHsx+ZFRkZEJ8e6OmHmzjalQ3FomrubeB7/OXOK5g/tJXOoBhxB1D9D6ta+c/WHdd75YeasRzS
- 6OcOQCZQKBFpj11Aq5R9kYApgD9bDtia8TKKmeoH6heWrNkiBL48nV/fEhNskHlyROKuvNEtl+Y
- xmXYxNgju2NM5B3b4bi1QSLNsxDxkLEtO/V7Day7/q/d7JtdtL+NUG3fMUF10Em8R6l+a07jNBz
- ZQWiI5IbCACIZNJi6vbfblmgha8OU5fWe/Xhtm6YQB8oXMLO5kdWLw9Ld3L6LV9xviaeP4KJKg/
- ZwWujh3Ybqf03VCU6AoM2yw==
+ bh=kZZMeL2rdRlWdNaX0vINnIw4MXBmwYF8zcpCRQEhNfo=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD5sRm1Y07utF/Trp5INAU4TtXeCkUdq
+ FXtfhJmal2DX4kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qa1acP/icSzRkBKO9aRUul6/PJJF6ncU6JNCieDdkuE/C6wMDl8f/Ebg76roc28GgVvAIquoU
+ IVIeVt9c6ZgGqGG0CNvJzs1x6BZAz2RIQoB/WRLGXY1d1OQPMCeZTjFU0hlpFMsgzNsWgSnTNKR
+ ZMbgdZc71YqvJhpAnbjTEIVi3pstW8+8DdYky35iu0pjw2vPIgeowSZezgNjHZl5QmWD2/hPPuF
+ hKRvYqVrZSFZAdNrkanoddOXcVpUPLY/XZ0kqDJOl5wTvEo1Rk/wXG78z77RgFahJxpmGR+10i2
+ oGxLaPhj+qKY5pCPMQyARJIYLc5pOZ3CoUBfMe3RK1lJ6cD4DQY/H/ONQXLFoDoIjKXLX4MthQN
+ PKXjyZZdFGK3T/7BUiB33yNvPh+Uqf5EDst4UjZY1ob3uktR//r9IDLSJRWBnRwGiJXQZ2zOnab
+ JPt9p0dNfxIQBubCLz8tKxS68TKVj3fqCdIKTac/CT3SXdtrNJwVlET8N4/YloRMzUUJhT1kgcO
+ 9wtiNVUtXOxhBNiavyryWBt612COzS3TRnFg7usDyQOAM6anRe+NM1hiVWqqVlzJTvvzhV1SXbM
+ jOdoPgyb7kZKaCwV3D2H6uOAIcxH4mzv9xm5MStgNuYATvuDA8UEStSOvjmm5Tjgq8iP8Tt2p/I
+ KJtZ+LSlODmUciDEP2MkpvA==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_102614_239813_21FEDB72 
-X-CRM114-Status: GOOD (  19.48  )
+X-CRM114-CacheID: sfid-20261212_102617_031818_C64F5AAD 
+X-CRM114-Status: GOOD (  14.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,173 +121,59 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unregister the DP AUX device at the right spot as documented in the
-drm_dp_aux_register() function description. This helps that it is
-only accessed when the DRM device is ready and the bridge is powered
-and initialized (further fixes are required for that).
+The DP AUX transfer method uses a completion triggered by an interrupt,
+which can timeout. If the function runs into the timeout and the
+interrupt fires afterwards, the following DP aux transfer completion
+would trigger immediately without waiting for the interrupt. This in
+turn means the next one would also be broken and so on.
 
-As a result dw_dp_unbind() has nothing left to do, so drop it together
-with the now empty unbind callback of the Rockchip glue code.
+Fix this potential issue by re-initializing the completion directly
+before sending the AUX command.
 
-Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
+As this is racy (the interrupt might arrive between the completion
+re-init and the new command being programmed), also reset the AUX
+controller on timeouts and synchronize pending interrupts to guarantee
+that there are no pending AUX transfers when the dw_dp_aux_transfer()
+returns. The AUX reset is held for 10us, which is the same value used
+for the controller reset in dw_dp_reset() since the driver was
+introduced.
+
+Due to lack of a sink, which generates AUX timeouts, this change is
+effectively untested.
+
 Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 59 ++++++++++++++++++-------------
- drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 13 +------
- include/drm/bridge/dw_dp.h                |  1 -
- 3 files changed, 35 insertions(+), 38 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index cc613c7ee28d..b31131c86900 100644
+index 10777ac5d000..5a1138d7fc52 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1813,7 +1813,36 @@ static struct drm_bridge_state *dw_dp_bridge_atomic_duplicate_state(struct drm_b
- 	return &state->base;
- }
+@@ -1465,6 +1465,8 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
+ 	if (WARN_ON(msg->size > 16))
+ 		return -E2BIG;
  
-+static int dw_dp_bridge_attach(struct drm_bridge *bridge,
-+			       struct drm_encoder *encoder,
-+			       enum drm_bridge_attach_flags flags)
-+{
-+	struct dw_dp *dp = bridge_to_dp(bridge);
-+	struct device *dev = dp->dev;
-+	int ret;
++	reinit_completion(&dp->complete);
 +
-+	dp->aux.dev = dev;
-+	dp->aux.drm_dev = encoder->dev;
-+	dp->aux.name = dev_name(dev);
-+	dp->aux.transfer = dw_dp_aux_transfer;
-+
-+	ret = drm_dp_aux_register(&dp->aux);
-+	if (ret)
-+		dev_err(dev, "Aux register failed: %d\n", ret);
-+
-+	return ret;
-+}
-+
-+static void dw_dp_bridge_detach(struct drm_bridge *bridge)
-+{
-+	struct dw_dp *dp = bridge_to_dp(bridge);
-+
-+	drm_dp_aux_unregister(&dp->aux);
-+}
-+
- static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
-+	.attach = dw_dp_bridge_attach,
-+	.detach = dw_dp_bridge_detach,
- 	.atomic_duplicate_state = dw_dp_bridge_atomic_duplicate_state,
- 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
- 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
-@@ -2043,20 +2072,10 @@ struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 	if (ret)
- 		return ERR_PTR(ret);
- 
--	dp->aux.dev = dev;
--	dp->aux.drm_dev = encoder->dev;
--	dp->aux.name = dev_name(dev);
--	dp->aux.transfer = dw_dp_aux_transfer;
--	ret = drm_dp_aux_register(&dp->aux);
--	if (ret) {
--		dev_err_probe(dev, ret, "Aux register failed\n");
--		return ERR_PTR(ret);
--	}
--
- 	ret = drm_bridge_attach(encoder, bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "Failed to attach bridge\n");
--		goto unregister_aux;
-+		return ERR_PTR(ret);
+ 	switch (msg->request & ~DP_AUX_I2C_MOT) {
+ 	case DP_AUX_NATIVE_WRITE:
+ 	case DP_AUX_I2C_WRITE:
+@@ -1491,6 +1493,10 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
+ 	status = wait_for_completion_timeout(&dp->complete, timeout);
+ 	if (!status) {
+ 		dev_err(dp->dev, "timeout waiting for AUX reply\n");
++		regmap_set_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, AUX_RESET);
++		fsleep(10);
++		regmap_clear_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, AUX_RESET);
++		synchronize_irq(dp->irq);
+ 		return -ETIMEDOUT;
  	}
  
- 	dw_dp_init_hw(dp);
-@@ -2064,38 +2083,28 @@ struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 	ret = phy_init(dp->phy);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "phy init failed\n");
--		goto unregister_aux;
-+		return ERR_PTR(ret);
- 	}
- 
- 	ret = devm_add_action_or_reset(dev, dw_dp_phy_exit, dp);
- 	if (ret)
--		goto unregister_aux;
-+		return ERR_PTR(ret);
- 
- 	dp->irq = platform_get_irq(pdev, 0);
- 	if (dp->irq < 0) {
- 		ret = dp->irq;
--		goto unregister_aux;
-+		return ERR_PTR(ret);
- 	}
- 
- 	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
- 					IRQF_ONESHOT, dev_name(dev), dp);
- 	if (ret)
--		goto unregister_aux;
-+		return ERR_PTR(ret);
- 
- 	return dp;
--
--unregister_aux:
--	drm_dp_aux_unregister(&dp->aux);
--	return ERR_PTR(ret);
- }
- EXPORT_SYMBOL_GPL(dw_dp_bind);
- 
--void dw_dp_unbind(struct dw_dp *dp)
--{
--	drm_dp_aux_unregister(&dp->aux);
--}
--EXPORT_SYMBOL_GPL(dw_dp_unbind);
--
- MODULE_AUTHOR("Andy Yan <andyshrk@163.com>");
- MODULE_DESCRIPTION("DW DP Core Library");
- MODULE_LICENSE("GPL");
-diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-index b23efb153c9e..940acf224346 100644
---- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-@@ -106,26 +106,15 @@ static int dw_dp_rockchip_bind(struct device *dev, struct device *master, void *
- 		return PTR_ERR(dp->base);
- 
- 	connector = drm_bridge_connector_init(drm_dev, encoder);
--	if (IS_ERR(connector)) {
--		dw_dp_unbind(dp->base);
-+	if (IS_ERR(connector))
- 		return dev_err_probe(dev, PTR_ERR(connector),
- 				     "Failed to init bridge connector\n");
--	}
- 
- 	return 0;
- }
- 
--static void dw_dp_rockchip_unbind(struct device *dev, struct device *master,
--				  void *data)
--{
--	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
--
--	dw_dp_unbind(dp->base);
--}
--
- static const struct component_ops dw_dp_rockchip_component_ops = {
- 	.bind = dw_dp_rockchip_bind,
--	.unbind = dw_dp_rockchip_unbind,
- };
- 
- static int dw_dp_probe(struct platform_device *pdev)
-diff --git a/include/drm/bridge/dw_dp.h b/include/drm/bridge/dw_dp.h
-index 22105c3e8e4d..25363541e69d 100644
---- a/include/drm/bridge/dw_dp.h
-+++ b/include/drm/bridge/dw_dp.h
-@@ -24,5 +24,4 @@ struct dw_dp_plat_data {
- 
- struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 			 const struct dw_dp_plat_data *plat_data);
--void dw_dp_unbind(struct dw_dp *dp);
- #endif /* __DW_DP__ */
 
 -- 
 2.53.0
