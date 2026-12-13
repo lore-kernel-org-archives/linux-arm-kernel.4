@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DB6606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 01:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EE2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 01:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3hj9i7GV;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=F53N2CIf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JWsejRXZ;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=roKfnTUl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Gla9NZSvagRER1fjU0UzioFZwW5SSY7nk1TofWXyOj0=; b=3hj9i7GV/exlVE
-	G9oMl4zAhILcSP3z4HDboDP/xFRFeVQ+UwMMTs3TkrY95Px9ADfDxPfIBkVkbckA44e3BjAxoewji
-	xlgoSNNsbgqEaESCHfX3n0wsd+7+3/Df1CYELqltDHFCR1V+QKdnnOKNMc5OHkFE+rQR0XdKJqJdN
-	dGa2ybYz38TOJyFKe7mMGJnnWzJZ/pzD5T+aNtVfisFx1xLCLpDT6TJT8KtXe3PmSuyqI4VmdBzv7
-	IsMmw4aGdQRVoDWfG/68/EmEKVZZDSfODrsbGNrLdxMZUgoBU9zea5PILRHUlBWtpudG0E/r6fHeu
-	yAdp5AER3i2iw7159HMA==;
+	List-Owner; bh=0KFiuUW+Rv0R2dB/Qa+93TACMCtvwBtfqqn5STcP5U4=; b=JWsejRXZOV/srl
+	9R94NSAL1pBn0u1lyMH58TzUcK4oL8cZ89GNzLpD6ALo9fQC5fhs991LZKq/HJ0FfDcFUe3tBZ8j8
+	U2lIJmwKAtXf26b1MArDVp11cKkUliM6sT03uCvr8Z+dzc7qILbK5lIvEhZi3bcyzOXrbNA90D+iU
+	0ckWr998RF/hoPR6y58TEZALU7XM4JFNncDMsd37xelZjtVboeBydI1O03BMA60Wabg7ZOLYXlIkl
+	41inP+TXI/rnwOxwOtgZj+t3MziuuIatm7SnCW/q8UcXVwPAY/XB9u4HO/8sozOkqgOSzwrCrcW73
+	ZFR0Z3WF6iJObCGN6DEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYRy-00000003qke-3mlF;
-	Sun, 13 Dec 2026 01:32:30 +0000
+	id 1xcYS8-00000003qrO-0774;
+	Sun, 13 Dec 2026 01:32:40 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYRt-00000003qg4-1NS2
+	id 1xcYS3-00000003qmY-1sFL
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 01:32:30 +0000
+	Sun, 13 Dec 2026 01:32:38 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 530A24036F;
-	Sun, 13 Dec 2026 12:32:16 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id C7E9940AE5;
+	Sun, 13 Dec 2026 12:32:23 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797125536;
+	t=1797125543;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Gla9NZSvagRER1fjU0UzioFZwW5SSY7nk1TofWXyOj0=;
-	b=F53N2CIfb7BXXQyNtXomY7TNKCgAY48CTI8IcaVmbchmtfmN8hmLEfDsA3AnjsmuDtxbc7
-	ZaXorIvru5sQweth33Vf91T7SVCIDWZJbnEfQY0UW7O/itraaJewzt6QnEIYbpIUz9aNrC
-	jgu9ctzs1sDSb4KPG8d2Aogd2VqsnU5JY++EJ+61TsL17d0fHalXwqF4qAyRZWJPHulaCk
-	G5oZ3uoEanUym4gsrpspDvVze0U6T7UGJkQC+IJNFabeo9EziTLw3h1gNIP9At1dE6SRqR
-	XmXt4Vs7VO9jCJ1Rl40mUJob3NimkLWuCoxkxZGeRLfOwY11RJplIqQA16IzdA==
-X-GPT-Reason: legitimate; the email is a technical software patch
-	notice that aligns perfectly with the personal mailbox of
-	alastair@d-silva.org; the sender "alastair@d-silva.org" matches
-	the recipient domain and identity, indicating a personal or professional
-	correspondence; the subject line and body describe specific hardware/kernel
-	changes (USB 2.0 host, Radxa Cubie A7A) consistent with developer
-	activity; there are no phishing indicators, urgency tactics, or suspicious
-	external links.
+	bh=0KFiuUW+Rv0R2dB/Qa+93TACMCtvwBtfqqn5STcP5U4=;
+	b=roKfnTUlGWCeqhm+lYAWTB8AwE6TV2W48IWM1xKZXMNX7iNCvzo+xuSU6T2mS8L9wseU8r
+	ypqZZOMT+c6fPW+poaiE3HsTZrEKRbWCKfYLzl9GotWy5KlTSM8oWc4OoKxYbpxlRj9WXY
+	bQoR2UYx89DUWTqaGKJj1+KqxpQ7dzWLo7I6DGrld+OlTusyx+IPEbLaqzoylg5Au00TYi
+	jNIXhbnj4eqaRmTXmCopxwSVi6xK1LJB4P/lsjLDWhY6HCzo0F9FMzDhPntucohYV8kzDo
+	jzlVjSZHje2kX4+Knx2mvvGgIUdSz65vRxqSTeCLGGGB2GygTqylsBl22lF+zw==
+X-GPT-Reason: legitimate_transactional: The email is a technical
+	patch submission that perfectly aligns with the personal mailbox
+	(alastair@d-silva.org) and the sender identity (alastair@d-silva.org).
+	The content is a standard Linux kernel/device tree update regarding
+	"sun60i-a733-cubie-a7s" hardware, which matches the technical nature
+	of the sender's domain. There are no phishing indicators, no external
+	links, no urgency tactics, and the From and Return-Path domains
+	are consistent with a known personal/professional identity.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -71,9 +71,9 @@ Cc: Maxime Ripard <mripard@kernel.org>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3 6/8] arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable USB 2.0 host
-Date: Sun, 13 Dec 2026 12:31:25 +1100
-Message-ID: <20261213013127.3204917-7-alastair@d-silva.org>
+Subject: [PATCH v3 7/8] arm64: dts: allwinner: sun60i-a733-cubie-a7s: Enable USB 2.0 host
+Date: Sun, 13 Dec 2026 12:31:26 +1100
+Message-ID: <20261213013127.3204917-8-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261213013127.3204917-1-alastair@d-silva.org>
 References: <20261213013127.3204917-1-alastair@d-silva.org>
@@ -81,9 +81,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_173225_698085_5CD826AD 
-X-CRM114-Status: UNSURE (   9.46  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261212_173235_642141_73DF5214 
+X-CRM114-Status: GOOD (  10.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,37 +102,37 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the USB1 VBUS regulator (PL2) and enable usbphy, ehci1, and ohci1 on
-the Radxa Cubie A7A.
+Add the USB1 VBUS regulator (PM5) and enable usbphy, ehci1, and ohci1 on
+the Radxa Cubie A7S.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 24 +++++++++++++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 24 +++++++++++++++++++
  1 file changed, 24 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index e1e1db00bada..981a26c083dc 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -67,6 +67,17 @@ reg_vcc5v: regulator-5v {
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+index 9f7100617038..b26b0b9289dd 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+@@ -56,6 +56,17 @@ reg_ps: regulator-ps-output {
+ 		vin-supply = <&reg_vcc5v0_sys>;
  	};
-+
-+	/* SGM2576 current-limited VBUS switch for the USB-A 3.0 port */
+ 
++	/* SGM2576 current-limited VBUS switch for the USB-A 2.0 port */
 +	reg_usb1_vbus: regulator-usb1-vbus {
 +		compatible = "regulator-fixed";
 +		regulator-name = "usb1-vbus";
 +		regulator-min-microvolt = <5000000>;
 +		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&reg_vcc5v>;
-+		gpios = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
++		vin-supply = <&reg_vcc5v0_sys>;
++		gpios = <&r_pio 1 5 GPIO_ACTIVE_HIGH>; /* PM5 */
 +		enable-active-high;
 +	};
- };
- 
- &cpu0 {
-@@ -101,6 +112,10 @@ &cpu7 {
++
+ 	reg_vcc5v0_sys: regulator-vcc5v0-sys {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "vcc5v0-sys";
+@@ -96,6 +107,10 @@ &cpu7 {
  	cpu-supply = <&reg_dcdc3>;
  };
  
@@ -144,7 +143,7 @@ index e1e1db00bada..981a26c083dc 100644
  &hosc {
  	clock-frequency = <26000000>;
  };
-@@ -129,6 +144,10 @@ &mmc0 {
+@@ -125,6 +140,10 @@ &mmc0 {
  	status = "okay";
  };
  
@@ -155,7 +154,7 @@ index e1e1db00bada..981a26c083dc 100644
  &pio {
  	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
  	vcc-pc-supply = <&reg_cldo5>;
-@@ -376,3 +395,8 @@ &uart0 {
+@@ -326,3 +345,8 @@ &uart0 {
  	pinctrl-0 = <&uart0_pb_pins>;
  	status = "okay";
  };
