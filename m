@@ -2,103 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E21606C406
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81AB5606C42F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wz9fi1Lz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=km6i+n1q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D4kmtfDn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWMDD2w9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GG0l3srCfY9VTHhoiSNVGK6pdLJdNZ18UIpydhsInGQ=; b=Wz9fi1LzqDhYMh2VaY9zE67tH6
-	0ytDlw29ypjytCO622cMQAU/LAYtXXXZnhqyJQ8MrrAd9jsbOddHsv4dc6JVFaSSEhfQScTimQQrt
-	oOcXTUGbfTWhnIQNC88+QJer2DoqhxH1mBnIDbkfTqxpbWMnaj8dup51wzsGU6RuvmUkdwVZ8gaQe
-	2H1m1Y+pgC3LAHCEcRu9Pa8wV1lkunSe/978IlqzHW/MBmJraIibQZD6rL/WEyxBJAgGup4SxOjwl
-	s1uq0+OG6Zp4Pyzz/nG3y9corzGsVjhxkapMpF16ILeB3z8FxQsaKXktojKsk+YbJOSMGx8xwUZhC
-	4wV0tQhw==;
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=; b=D4kmtfDns7iSCZCHasNP3Uv+t2
+	mVYlWNbyCsQPw/pVuci92PZ3xATcsYX9dLLsdd488ba9c+6feeoC3EnPDz6w43YBWw2sO+fyOsAl4
+	NNQFALCHzgmJPYeWt0WLK03ZWGWEII9Q+V+irADfWowsF4kks6XS/Gdzq6BpyZgzHTMt8a5McgYXG
+	/SogbPdu0XvYI/40325Q5yT4xkwsxehwQXc4rZgs6Ucg6pfpTn+f8L4cNf0Ncxe1BajilDPquyxMO
+	wmGDqP+gtPZCA+M8Mm7zpu1q+o6jGFyfL4f/SXQLCBUx4odS97xRc9VxHkkNWnAvIbBxn+9mSv6UY
+	/AC92z0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf24-00000004Azp-0hvS;
-	Sun, 13 Dec 2026 08:34:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcf25-00000004B2A-2K1o;
+	Sun, 13 Dec 2026 08:34:13 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf1M-000000049sW-2yNa;
-	Sun, 13 Dec 2026 08:33:28 +0000
+	id 1xcf1V-00000004ABa-0IkJ;
+	Sun, 13 Dec 2026 08:33:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 23574612A0;
-	Sun, 13 Dec 2026 08:33:28 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6C5A140761;
+	Sun, 13 Dec 2026 08:33:36 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150807;
-	b=AZ9zbCt7iKhTrtaa9R9em8TR8osHiNJycE6PTIvVPhBKAlshwuMnxpmtympAdyamuna0
-	 io3R/kbzcNwc4p0rdHgKuCiLoBFMRidMi1Z6wN2o6/JWvfW15j+qrsFNAy4KB3mrKmpMP
-	 thN9WqWt++PXMDuJWSQzOV/l8Cbaa7SzyFJp8ZXCQHJ7bVjeA7YE1mc5/AdetVyVqIn/j
-	 I4cokUeYJtk+Ny/RJwemu/8hjXbtcD0oCr7Fl7lYOcePtThhL5KTrgizWPFnRwBaMotgJ
-	 Phnh5ZFVPKx3/+GetjttcO0+klhmu9lHAWF8XTVhcHl4YmBdBBXPHkq0ZOfuPWrZFMg==
+	t=1797150816;
+	b=xt9JrXnlXGOAH79FewFpca8uNGvFKznZL5MjB9edYsRJ21qxU73eGNr2aswv+1bmyCYR
+	 O3vpduV9nhkuGkyscnPTFXCy6l4ydOzQfeVb/FZTnEHfGEwec2qNbbOwLWg9v4D5dnTpQ
+	 RjTJd6LXdPQL+Hm12bMxvOFd/YBAky6Ls00OeUEwf8E/4hDJU4cd+0eyj/jCtT7VChiXA
+	 Rp1koonZDzRpiDGnygSyXrLZDc9BUGdgJz9OXjE5wETl21jmpo3Ml9c8W7ZzrhBz6q/V/
+	 kWju+EZjU5kB4qe+lV0RJMXiF9QB2KlbyxPmvU0XgJUVJIQZvw+wwRHR8LV+dSim9ug==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150807;
+	c=relaxed/relaxed; t=1797150816;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GG0l3srCfY9VTHhoiSNVGK6pdLJdNZ18UIpydhsInGQ=;
-	b=N4sTj3puxo2Ku5HTKrY6DKqD4MlPKjAXpkGZZ24wMdjapxM8clLzjEk0kRXsKqggC5TP
-	 YoaIS+CZ0WKr0/OJXs01XCn81HFz4/hvDqNNG/0qosYJDLz3r4Vsss8kMGQzLxZcSYkXW
-	 ynO2mPDQ31lxuttusMVw2nh86uA8ypKwXlhZLCSR4hR6szNZ1Ogs4zDNPvKtuzHRwY8R7
-	 0RDhMhpL6z29jd6wLA4ZzPyg9/0cppyJMY/zlEGijn6CWGSIF5nfr+obum50ZwXzjsUg3
-	 HvxibpboKUZU8zV37J+4m6w4ikcSATyHT5sERgqeEcos9AYq7Rs9agSm/w4EOi1oa/g==
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
+	b=RVMZTc1Y9zpjEdkucHdMjKbgNtI3YjXnyQu8BODAtgX0vKWvjzFtarzjghEgqxyJQBLr
+	 PmZNu81JY2CBh1gwzGURu/A/ZoTv4/xc5RMbZnacN6zgl3QaX12Cs7NlSPefMPwtS0T+8
+	 VIybl1B+s7TiBEeTszmwBx8eAUkW++FqUeW8GrhthoBhKU/oRPfV5+sIs4V5+98viJpqc
+	 VEcY0AGi0cUbenkRsMbWi+Zp1VVihGBiPYXHoIOcX0i5VPPp0u+Qm/HtFbW6sKDaJXUGa
+	 abBs8V4WeselSjmZ9C4XblVXmxvcG9qjYJkKhgyqosrge+Il02Ec88YlscKAVyMIKdA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 544931F00936;
-	Sun, 13 Dec 2026 08:33:27 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1731B1F0157F;
+	Sun, 13 Dec 2026 08:33:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150807;
-	bh=GG0l3srCfY9VTHhoiSNVGK6pdLJdNZ18UIpydhsInGQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=km6i+n1qQo0LdHETKnjJvaFKXrMNZUIsG2XmUCCOJSnbE4P631hnnoFckjYLF82Ar
-	 SnlfcROfHK/p5+ING7T5utzUM/ADReH9scdhQ3U9egDYHCI6i70SRCBJd0IQieG8Pv
-	 oYtYwdBW3Pdt+x1nWohK2GbU/dPTfR7F/uIr1I0wpIt16hpsJpAH/Zj3NK+oBgCit5
-	 x/Pza6FjgHoNv8ubyTT11bLeWgrv7d/WAu/raG+uURuYwU3Sxfj6dFdYi81l3TLggT
-	 zlgY6Zft17ZSD0hDDVEoxmwmUp18kSVCPaL1THbZOvsSUwA0tab5gl7uR24FkXGbLH
-	 fzNqA1kwRF+2w==
+	s=k20260515; t=1797150816;
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CWMDD2w9lbXoavwSME7H0phpVTMcR2wWsbQZ9O7W9bB6prL/S9Sl5nXGItfgQGyZe
+	 xHN2IL3qAooBkiHms4gf+1lUrnfG01BNuzgRSByJhOmO49sUgnia4BdhJFJjiIlMEc
+	 8Xnylknb5pPGAjQjE3kHVIaEnZPL+07O51Q+CvgpmQOmaVC1OX8/qDLmlVNkcVWmG6
+	 9GHU4I5a2BMOvz2GvPnHTbSzCWF8LdruHbgR12aRoDH9qcXFZVynL+W4RMXghJWbc+
+	 cPuKJooIxykt69vo89Zzitp/asuNFhf7CIZq4571R9T9Sh50bNQIulanolA1Sq2/SP
+	 FPdOrMtyRcRmA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D182F53245;
-	Sun, 13 Dec 2026 08:33:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 982DC532C6;
+	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:26 +0530
-Subject: [PATCH] dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
+Date: Sun, 13 Dec 2026 14:03:33 +0530
+Subject: [PATCH 2/3] pinctrl: mediatek: eint: Size the instance tables by
+ the highest index
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyQ5AMBRG4VeRu9akrSF4FbEw/LgWSFtDIt5ds
- fySk3ORhWFYKoKLDHa2vMweKgyoHet5gODOm7TUqdIqEvWbi6NzQsmsgQTiJJfk+9Wg5/N7ldV
- vuzUTWvcO6L4fLHv6OW0AAAA=
-X-Change-ID: 20261213-aries-wdt-108be0ee4590
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-pinctrl-v1-2-1fa6a7131699@yahoo.com>
+References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
+In-Reply-To: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150805; l=1054;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150811; l=1418;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=Raq3T9nrEYhCpF8htvut+Z6oRE9i5HVqiA2I3i3TgIo=;
- b=sHkAzdJov66PDI7TcYB/aWR48ofE6iH3Jab6K+uBbG5cGxPFgQjpG3wDJtHDoW47WgeUqUE5o
- 2MbeoTOjkdlCTk0GGY3h4LsG4SbfihkCXdODfeHtIOwf/mhlWoev3l8
+ bh=c6ovbZRRW+/AAYDjfkDsw03l1pZ1t67hPZDfsDQa06g=;
+ b=NNCpo73lsjl1okP+eOYeHVcLitL6xYmx9hO3qkUkvWZjfni8qAgcForL0EqiAsLvtaQaa8X/m
+ k3ZolKETLBnCP8KdQlQrNanlpzhgc0UeVYxCfxHSVk4FqnP1Lg6ap6g
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -126,33 +125,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 (Dimensity 9000) watchdog is compatible with the MT6589 one.
+mtk_eint_do_init() sizes the per-instance pin tables by counting the pins
+of each EINT instance. That assumes the indices within an instance are
+contiguous, which they are not on the MT6983: its instance 4 has eleven
+pins, with indices up to 17. The pin_list entries of the highest indices
+are then written past the end of their table.
+
+Size each table by the highest index used in the instance instead. Nothing
+changes on the SoCs whose indices are contiguous.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/pinctrl/mediatek/mtk-eint.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-index 55e687b4a6fa..f5840cf6657b 100644
---- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-@@ -42,6 +42,7 @@ properties:
-               - mediatek,mt2701-wdt
-               - mediatek,mt6572-wdt
-               - mediatek,mt6582-wdt
-+              - mediatek,mt6983-wdt
-               - mediatek,mt7622-wdt
-               - mediatek,mt7623-wdt
-               - mediatek,mt7629-wdt
+diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediatek/mtk-eint.c
+index 1ee1ec309f38..18a9f3796ae9 100644
+--- a/drivers/pinctrl/mediatek/mtk-eint.c
++++ b/drivers/pinctrl/mediatek/mtk-eint.c
+@@ -557,7 +557,13 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
+ 			inst = eint->pins[i].instance;
+ 			if (inst >= eint->nbase)
+ 				continue;
+-			eint->base_pin_num[inst]++;
++			/*
++			 * The indices within an instance are not necessarily
++			 * contiguous, size the per-instance tables by the
++			 * highest one.
++			 */
++			eint->base_pin_num[inst] = max_t(u16, eint->base_pin_num[inst],
++							 eint->pins[i].index + 1);
+ 		}
+ 	} else {
+ 		size = eint->hw->ap_num * sizeof(struct mtk_eint_pin);
 
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-wdt-108be0ee4590
-
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
 
