@@ -2,112 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29FBD606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7375A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KR+E1ylQ;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=hwHrKHjT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kSHpGxNO;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tQC7aFb9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=aFCnVa4PSybsymQeBmZnCHS/yFQVMn9syVb4DQOALFw=; b=KR+E1ylQapjju/
-	U0ZBzY8tp8DNxeU2VeWpCfD0zRuWrrGmEelRlL57PiCo+5zlzH7V/+gm/+Xpin9FMV2fhnToxVCiJ
-	FiTkhFzJavM7Dlcv27dv0rfv8+lYjKCyu2dbWvQ4QSd43hsEYJM2KtdAuku/WaSADDQetDPeZAlmg
-	HdH2CrthOkDVdvgv5QuVvHn97isKGBFXlea9EX6J+3PV0RQYMqFzD6JzziElk93Yb0Lx5Yt+zkNk8
-	JDq9uhIdPkoaZa1hyfe4Hhl1y6cwzh80jICVCzkI0nc2iBmg9oo4XgxjvllRyZCiDZrNWAWI35YZN
-	66NQXmuiRqsnIWPkUi/g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=YhbDHRcbhN7huWM+BdmZCtRNQCxhuQqX9PzmUgaSADI=; b=kSHpGxNOAxr5jDjgkAY0+63J71
+	xxbyD7hkD48c5MsEh056uPKk4eCpzVmDVD547A7vKf8t1/ZCthf02XqisSa8Q3JiNY1eCxbVb0/od
+	OOw0d4sdwGbGCTu0qA/6su/Etofff5dQHi4JjgPEwuRw48YA9aroZZLaMtVJte0ESLhpeJcNpZPpz
+	ZINvF2RVKDajMJojuVvng5RfmhTkANaOy/mjEajP5wJoo3pToJ9D9CpQSTUwBILG2DOj8AO1XxyGr
+	qcTHnpTLwaqfhCzKYsj/rtWU7e6wf16+KGdsHPdGRreJ+PGHINlBIk3madyCmxZwPp47jQK+zZ2en
+	3/a2tgLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcqEG-00000005hyT-3rFZ;
-	Sun, 13 Dec 2026 20:31:32 +0000
-Received: from mout.gmx.net ([212.227.17.21])
+	id 1xcqLR-00000005imY-3ITW;
+	Sun, 13 Dec 2026 20:38:57 +0000
+Received: from mail-oa1-x33.google.com ([2001:4860:4864:20::33])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcqED-00000005hxp-3W2W
+	id 1xcqLO-00000005ilv-3v4m
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:31:31 +0000
-DKIM2-Signature: i=1; m=1; t=1797193887;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=gmx.net;
- s=s31663417:rsa-sha256:MRBOYZh4BZoFzRghcc8NdNdrMMme
-   ZuhH/ETdjlhLjsD+1TvokPwzxj1Z80WiKiyMLcBMblt5UsYKZOGrRy0ocIPMEFZe3VRNMzs1Hxi
-   yIbV7EhjxIY0+4GGLSdTcYCMV4vHi9lxAlY8OcdRPuy8YhEbIJVXQO7IJV6WggQYSHzzn6C+o8L
-   Y7cUsni5oqZU/MmI5sJ/ApCbpU+aiplsn4Bj8QZru358Igi8USFx2zWrtpK0TQrUviOC8rct/ng
-   RxwIhhlmjpXBZRTmJJXT7ODxHxLDHzGKtDWidaj2flXxRJdy2z836q6L8sjgzh/SL4yJscIbHi9
-   DaAMl2bTf0GFog==;
-Message-Instance: m=1;
- h=sha256:
-   +Nv/YDv5MvqWifNntDEZeEhSqiAYf3d5d5yKXglV1Mk=:
-   LPLNHoe2bFkussy3g60O4gYPC3SWeJa8FgrcklL0mPQ=,
-  sha512:
-   1StPW/RGhOWU5G9lVDB/wf+ErN3xVuhzT+4L30ciEZ0RoS5rci10dEz4vyrV6eVjczg+emoLKGZDtU+b2AkpdA==:
-   fvsc34ZFOcvR8p63JTD084pMWijyF5ab91iKj8n/JfoRr/ClhfbF/pEiK9ZCBMrF/ffcRfj4MOXMbTtXMxacWQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1797193853; x=1797798653; i=wahrenst@gmx.net;
-	bh=aFCnVa4PSybsymQeBmZnCHS/yFQVMn9syVb4DQOALFw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=hwHrKHjTenrvDfUOGHqPM6r4HJTwgnqY/c5aqCd+eSYswZ9elImIaOfa8A40wV2l
-	 pZ/Ix3fKOezc/zvcoTC2YYEd/Ba6bSBSyam1BZcDAfTKpy6XGuj8WqrRFJ9TpTiNM
-	 XRj6iS2NFtaD+K+zAH8uuKqWzlfItCvubSuRRuTQRl/98YTN0Sxh5XO7ilkh8oonU
-	 UyxAf/m3Derd4vsdFeJqRBB+E9jrCkY2NDD7e2Y+mTAtRuje50ZPHHOTLuMBBpcR9
-	 1hKUR3VfcymD94iIUM7YEMWPr6lkYfqekt0A5H6uYGAg3OolOXwJLYpkBHUTk21yV
-	 nOP+gLUheaq4gnFaPw==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MLQxX-1xtgeE03kJ-00PAzQ; Sun, 13
- Dec 2026 21:30:53 +0100
-Message-ID: <0529c9b1-7fbb-414f-85f3-92c9529ef52b@gmx.net>
-Date: Sun, 13 Dec 2026 21:30:49 +0100
+	Sun, 13 Dec 2026 20:38:56 +0000
+Received: by mail-oa1-x33.google.com with SMTP id 586e51a60fabf-46556b9e02cso1915824fac.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 12:38:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797194333; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UvFqjeNr1qaG51VgBXV5BduvCU0Sl5SSjWhRh8IkESJ8m/WRe0sMytrrLvV79GqkR+
+         /98t3D0OOQJK0el5/Sgu2lyGdElxgQULUyds2g3mygk3nkE4iGI0n3GAp3X0ZQLkDoDG
+         IgU8ZETp1KwSft7MmQZyBvafd56T4Y42erlvvi0peEMhoWXe3k+5p7dXs01NKkrgN56E
+         U+9qFRpNYybr6tbd88v3bGctjVi81AAFmOhg/OCU9/kQ3lIFZoxPdSwtk0hIJYt8Bh0e
+         NQldpa+cmivh5Rp6z316AHWaWD7CNzz+ruyHMpElu3dBYq5SAVNp/5wTtrMZza/1tJJq
+         bTiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=YhbDHRcbhN7huWM+BdmZCtRNQCxhuQqX9PzmUgaSADI=;
+        fh=GrKgSZWUS+x+Fvc2pGlUHb4sSka8KyDjlMUbqqPV7HQ=;
+        b=YlFHHtdI5AzOS5K5BG1NbjgO2ktpnmya1N6nDz0Yax85ky6/Xf5LES4ADN1tPp68TN
+         Z+kogDBKyjFxtMiFKiC4b/idNOqO3+oPrShlwCrofKPRH1EMsgUkDVRZLmtwAw/EL0wc
+         0475dgV0wKz6F5rk/Hw/UXV9EzxZL9SVWGtmky9ZA1u/L7ZNgRHxdGLWPNNFUW3D3ldJ
+         I0mPQcWtGLT6h0nXLbGJ5mHhWDyHDEof8iqBeJpimNsoMJwi5u0GUb1OlXUzX2p35+0e
+         iyT49uqpEnVPvdNi2rbFsy+tS0Xbf+1bhg/oh3idke4aMT/U3guMC5A+vlXYlWobwb2V
+         wRUA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797194333; x=1797799133; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YhbDHRcbhN7huWM+BdmZCtRNQCxhuQqX9PzmUgaSADI=;
+        b=tQC7aFb9I21eVwE5aK/Xzg8HGncyg7Ulp7dVwjuMWBJNYvok0tL7zNGIUIJDX+eQai
+         sHTqY86yhYe73myl3NCcE5MV8EkFqd7+/5bqKglQsCoG5DfWN8GLv49e3mpNBzAmNiO+
+         lcN5HCmGEZzPQ9LGDJVYbvRdVeJeXv0pGbmrrqXh0Lr95KlKx2Y3fvvdXOCuEANdbAqs
+         Nz8IuRHYFqSRWlQYFv0+52r8u+EPYJXji5SUF5trbwmaWYjbr0URBBgO6AqlvkNpFVXt
+         9b6KVnmJ2cbaAr2MHhHqCj/h0ZgZauEgAUQDsJg6naCK/BjdtSX0Iph08G15KTf7sJ8e
+         4iDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797194333; x=1797799133;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YhbDHRcbhN7huWM+BdmZCtRNQCxhuQqX9PzmUgaSADI=;
+        b=zFsGYEQk3jZenlRsc2wW2pbeN8bfsVslfVsMopdJz5/FEk9M8zbIdpztKhETraWSpE
+         U7aKoKZSeSsIoBur3TfkTRkfuLVv9PRD+50tHfQsVk91yMWwi1QeY+d9W/VM3KJ0tFQp
+         uudLv+7/7tbcCRhqmY3LnCXFXp5rxR+pFum25yWUeLLqY15kJhRVbXLcpph8C3/fRqXw
+         WJ6WQN7j4M35Eux1Prgykl9DAuxpAGQls8osxQq4CHM32sTn1WAGODRBeNFi+MlePs2v
+         WoveuRAiiacoxZ/EwwOLVnUVl+GkVe//Mu7bdyAmFRKwjaMgZXuyNt9Zd8Kbjpufo4BB
+         tY3g==
+X-Forwarded-Encrypted: i=1; AL+hErGW6xO3KglS2dR6Az1o+HG0bRmvh7IYsZnn8g3h8v4G41bfjKdqorVVderHkrOg8WYWyPb9bAnlnmb7nlwCdSOP@lists.infradead.org
+X-Gm-Message-State: APuU4Z9aq9Rn6/agY3LD4HstzsYiT27sPRQrq+1zYWu/W0exZIycYXzm
+	hUkZOMlcww84iaCJH87DcDe1JGuCnRC8PbrR0OEoX9OXWokbmLm9BuTPMcRuSBr/vf6OasfvcNx
+	q9hysfgAl3kBBSG+wg+0ZKgGPKxX9Vgk=
+X-Gm-Gg: AZFdTZecF3GaYg5+5GXfF0ngCjlfwfvwMJRdZtFPqIbY8kfWDDmnscsDDREMiWZ/60d
+	O+XWSUmGaN+J0RUU8NmHN54HRKP3j9gDzNqIQtWTXL1//fI/I2Ue13v3vCwWjJ3FaMYpKbMypcX
+	rj6KfrYpIEQHY8mC4jg2drbWGay4/SFy3LGRdZ/m+YeTgC6GYLuxhKVjrc/ApWa3T0fK0ijwT6Y
+	xVJZG+qTJLI265LPkBG8ltI+0yOOr7524U4G1i2DMhEn/7E7fbNyqppRZcvIUAa9YU9QXWEPzhm
+	1FSkH+eRIOOPYtxqyjWbxT2yMxzEa/xYUfKqi6+lQ0Z6xqg2B5oyTqF2GmZQFt2veTR7eZGEYHz
+	Ri75cRudvnUj4MjKnlMvVaI0jpb6ncV6hZRBVJ9p+jp7WixZjgOln2kuNfMdAv/dimnMJ0oOX3p
+	86Af589akKcwZL7ToDa/EKC8booavRZ7kP852+xXnO2/2387Y=
+X-Received: by 2002:a05:6871:331c:b0:4a7:20e8:8d1c with SMTP id
+ 586e51a60fabf-4fda8dd6b9amr4684744fac.27.1797194333509; Sun, 13 Dec 2026
+ 12:38:53 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] arm64: dts: broadcom: rpi-5: Enable RP1 ADC
-To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>,
- Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Stanimir Varbanov <svarbanov@suse.de>,
- Andrea della Porta <andrea.porta@suse.com>
-Cc: Phil Elwell <phil@raspberrypi.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org,
- devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
- Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-3-cheng-yang.chou@linux.dev>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261213171954.86438-3-cheng-yang.chou@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:88vnfugSQQbqvAtk+uRE1AGkWG03ncQ1+h6ZCSb9GM/OwX9JVxb
- cQJiFGCUle5Ecl8vkdTmOJfv3zO6VzO4CH1icU2SxSaQv5d+AqpAjMP5ENdlZNS/CRutPSg
- 3j/Q8wmt9YEliaYKPdwBRYndIkbU4w3sytldrRXh8hk2YLOYE8EfhbzQ07g+Zh2OJYOv5rb
- Wi3eO0OJWGL2o/OLwKd2Q==
-UI-OutboundReport: notjunk:1;M01:P0:e+9Fmt5x+y0=;t4wiAcRbO/UChVJM95xqWYGO3UX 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 ZJoiMJ8uxFuhq5Lbgw0eYKnC0cvMfgMZv6V7g==
+References: <20261213113411.2139181-1-wafgo01@gmail.com>
+In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Sun, 13 Dec 2026 12:38:17 -0800
+X-Gm-Features: Aa3M54pMmz8f2KgOIol09ARlmo0exh1LOuV-NH6vZ_In9QUdDlArCqQCjoT95_I
+Message-ID: <CABOQOSW5NmM6i3NanagqRQgHJAoNK7hQjVaU80V4BTT9n8f7yg@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-wireless@vger.kernel.org, 
+	Arend van Spriel <arend.vanspriel@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Ulf Hansson <ulfh@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	bcm-kernel-feedback-list@broadcom.com, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_123130_170271_8F189126 
-X-CRM114-Status: GOOD (  15.32  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261213_123855_002068_3B7D9E71 
+X-CRM114-Status: GOOD (  32.83  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,74 +126,188 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi,
 
-Am 13.12.26 um 18:19 schrieb Cheng-Yang Chou:
-> From: Stanimir Varbanov <svarbanov@suse.de>
+On Sun, 13 Dec 2026 at 12:33, Wadim Mueller <wafgo01@gmail.com> wrote:
 >
-> The RP1 ADC on the Raspberry Pi 5 takes its reference from the 3.3V
-> rail. Describe that rail as a fixed regulator and enable the ADC.
-according to [1] & [2] there are multiple 3.3V rails on the Raspberry Pi=
-=20
-5 PMIC. So we better use the exact name VREF_3V3. AFAIK the reason why=20
-we need to use a fixed regulator is that the PMIC is controlled by the=20
-VideoCore firmware. Please add this reason to the commit log or maybe=20
-even better as a comment in the devicetree.
+> This RFC adds brcmax, a new SoftMAC driver for the two 802.11ax d11
+> cores (rev 130) inside the Broadcom BCM47622 family. I use the BCM6755
+> in the ASUS RT-AX56U. Slice 0 is a 2x2 2.4 GHz core, slice 1 a 2x2
+> 5 GHz core. Both have an ACPHY rev 51 with a 20704 radio and sit on an
+> embedded bcma bus. There is no firmware CPU, the host runs the MAC
+> like brcmsmac does. The vendor uses the closed wl.ko.
+> I wrote the driver from reverse engineering of the vendor wl.ko
+> (disassembly) and from register dumps of the running vendor driver on
+I have something similar, but completely clean room, not sure if
+disassembly is going to be a problem.
+> the same board. No vendor source code was used.
+Very big patch, recommend splitting it into:
+
+1. pmb support
+2. bcma support
+- I have set of patches in
+https://github.com/openwrt/openwrt/pull/27323/changes/4d3fd7e6dee27e214276e145f0f855e48d082869
+3. small wifi driver.
+
+Naming wise, it doesn't use brcmutil and the structure looks very
+b43-like, recommend putting it out of brcm80211, and beside b43, maybe
+change the name to b67 like b43?
+
+> What works on both slices:
+> - AP mode with hardware beacons and station mode (one interface per
+>   slice)
+> - HT, VHT and HE-SU (AP only) rates with minstrel_ht, 80 MHz on 5 GHz
+> - A-MPDU TX, RX block ack, one TX fifo per access category
+> - hardware CCMP keys, multicast after the DTIM beacon
+> - channel change inside the band
+> - hardware TX power control with the mac80211 power limit
+> - monitor mode with the signal per frame
 >
-> Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-> Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-> ---
->   arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts | 13 +++++++++++++
->   1 file changed, 13 insertions(+)
+> Not done: HE and power save as a station, MU-MIMO, OFDMA,
+> beamforming, radar detection, scan of the other band (each slice has
+> one fixed band).
 >
-> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm=
-64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> index 75b262e292cd..e387d6df3d9b 100644
-> --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> @@ -16,6 +16,14 @@ / {
->   	aliases {
->   		ethernet0 =3D &rp1_eth;
->   	};
-> +
-> +	rp1_vdd_3v3: regulator-rp1-vdd-3v3 {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vdd-3v3";
-Please adjust the name (see above)
-
-Thanks
-
-[1] -=20
-https://github.com/schlae/cm5-reveng/blob/7fe61ca8/README.md?plain=3D1#L12=
-4
-[2] - https://rpi.dpetzel.info/pi5/pmic/
-> +		regulator-min-microvolt =3D <3300000>;
-> +		regulator-max-microvolt =3D <3300000>;
-> +		regulator-always-on;
-> +	};
->   };
->  =20
->   &pcie2 {
-> @@ -41,6 +49,11 @@ dev@0,0 {
->   	};
->   };
->  =20
-> +&rp1_adc {
-> +	vref-supply =3D <&rp1_vdd_3v3>;
-> +	status =3D "okay";
-> +};
-> +
->   &rp1_eth {
->   	assigned-clocks =3D <&rp1_clocks RP1_CLK_ETH_TSU>,
->   			  <&rp1_clocks RP1_CLK_ETH>;
-
+> I tested it on the RT-AX56U against an OpenWrt station (MT7981) with
+> WPA2. TCP through the router: 5 GHz HE80 2x2 about 375 Mbit/s up and
+> 275 Mbit/s down, 2.4 GHz HT20 about 98 / 85 Mbit/s. AP up/down,
+> rebind and kmemleak loops are clean.
+>
+> Firmware: the driver needs brcm/bcm47622-d11.bin. It holds the
+> microcode and initvals from the vendor wl.ko and the PHY and radio
+> init data of the vendor driver (as op lists for a small interpreter,
+> not as C tables). The format is described in ucode.c. I build the
+> file with my own scripts from the RT-AX56U firmware, but I can not
+> share it. Arend, would Broadcom be open to put it into linux-firmware?
+>
+> Questions for this RFC:
+> - Is a new driver below brcm80211/ fine, and the name brcmax?
+> - Is it ok to keep the PHY init data in the firmware file?
+>
+> Structure:
+> - 1-3: bcm-pmb power domains for the two WLAN slices
+> - 4-5: brcm,bus-axi binding to DT schema, BCM47622 WLAN subsystem
+> - 6-13: bcma support for the embedded WLAN bus and d11 rev 130
+> - 14-15: DT nodes. They apply on top of my series "ARM: bcmbca: Add
+>   BCM47622 and ASUS RT-AX56U" (v4), see the prerequisite IDs below.
+>   The other patches also apply to net-next.
+> - 16-25: the driver, split by file to make the review easier. It
+>   builds with the last patch.
+>
+> Wadim Mueller (25):
+>   pmdomain: bcm: bcm-pmb: Move SoC specific data into a struct
+>   dt-bindings: power: brcm,bcm-pmb: Add BCM47622
+>   pmdomain: bcm: bcm-pmb: Add BCM47622 WLAN domains
+>   dt-bindings: bus: Convert brcm,bus-axi to DT schema
+>   dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
+>   bcma: host_soc: Add support for an embedded WLAN bus
+>   bcma: Translate core addresses through the bus ranges
+>   bcma: scan: Fix core revisions of 128 and above
+>   bcma: scan: Skip cores with slave port at address 0
+>   bcma: Add BCM63178 chip ID
+>   bcma: Reset the second master wrapper
+>   bcma: core: Pulse FGC after reset on d11 rev 128 to 132
+>   bcma: host_soc: Add BCM47622 WLAN bus
+>   ARM: dts: broadcom: bcm47622: Add #address-cells to the GIC
+>   ARM: dts: broadcom: bcm47622: Add PMB and WLAN buses
+>   wifi: brcmax: add headers for the BCM47622 802.11ax driver
+>   wifi: brcmax: add core, firmware and microcode loading
+>   wifi: brcmax: add PHY and 20704 radio init
+>   wifi: brcmax: add RX calibrations and noise measurement
+>   wifi: brcmax: add TX power control
+>   wifi: brcmax: add DMA, buffer memory and RX status ring
+>   wifi: brcmax: add MAC control, beacons and keys
+>   wifi: brcmax: add TX path and rate entries
+>   wifi: brcmax: add mac80211 support and debugfs
+>   wifi: brcmax: add Kconfig, Makefile and MAINTAINERS entry
+>
+>  .../devicetree/bindings/bus/brcm,bus-axi.txt  |  53 -
+>  .../devicetree/bindings/bus/brcm,bus-axi.yaml | 161 +++
+>  .../bindings/power/brcm,bcm-pmb.yaml          |  11 +
+>  MAINTAINERS                                   |   7 +
+>  arch/arm/boot/dts/broadcom/bcm47622.dtsi      |  38 +
+>  .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    |   8 +
+>  drivers/bcma/Kconfig                          |   4 +-
+>  drivers/bcma/core.c                           |  91 +-
+>  drivers/bcma/driver_chipcommon.c              |   7 +-
+>  drivers/bcma/driver_chipcommon_pmu.c          |   3 +
+>  drivers/bcma/host_soc.c                       |  50 +
+>  drivers/bcma/main.c                           |  30 +-
+>  drivers/bcma/scan.c                           |  79 +-
+>  drivers/net/wireless/broadcom/Makefile        |   1 +
+>  .../net/wireless/broadcom/brcm80211/Kconfig   |  14 +
+>  .../net/wireless/broadcom/brcm80211/Makefile  |   1 +
+>  .../broadcom/brcm80211/brcmax/Makefile        |   6 +
+>  .../broadcom/brcm80211/brcmax/beacon.c        | 214 ++++
+>  .../wireless/broadcom/brcm80211/brcmax/bmc.c  | 177 ++++
+>  .../broadcom/brcm80211/brcmax/brcmax.h        | 441 ++++++++
+>  .../wireless/broadcom/brcm80211/brcmax/cal.c  | 705 +++++++++++++
+>  .../wireless/broadcom/brcm80211/brcmax/core.c | 233 +++++
+>  .../broadcom/brcm80211/brcmax/debugfs.c       | 269 +++++
+>  .../wireless/broadcom/brcm80211/brcmax/dma.c  | 219 ++++
+>  .../broadcom/brcm80211/brcmax/iqcal.c         | 396 +++++++
+>  .../wireless/broadcom/brcm80211/brcmax/key.c  | 122 +++
+>  .../wireless/broadcom/brcm80211/brcmax/mac.c  | 390 +++++++
+>  .../broadcom/brcm80211/brcmax/mac80211.c      | 737 +++++++++++++
+>  .../broadcom/brcm80211/brcmax/noise.c         | 316 ++++++
+>  .../wireless/broadcom/brcm80211/brcmax/phy.c  | 176 ++++
+>  .../broadcom/brcm80211/brcmax/phy_ac.c        | 321 ++++++
+>  .../broadcom/brcm80211/brcmax/radio20704.c    | 636 +++++++++++
+>  .../wireless/broadcom/brcm80211/brcmax/rate.c | 552 ++++++++++
+>  .../wireless/broadcom/brcm80211/brcmax/regs.h | 222 ++++
+>  .../broadcom/brcm80211/brcmax/rxhdr.h         |  54 +
+>  .../wireless/broadcom/brcm80211/brcmax/seq.c  | 313 ++++++
+>  .../wireless/broadcom/brcm80211/brcmax/shm.c  |  24 +
+>  .../wireless/broadcom/brcm80211/brcmax/sts.c  | 199 ++++
+>  .../wireless/broadcom/brcm80211/brcmax/tpc.c  | 457 ++++++++
+>  .../wireless/broadcom/brcm80211/brcmax/tx.c   | 987 ++++++++++++++++++
+>  .../broadcom/brcm80211/brcmax/ucode.c         | 204 ++++
+>  drivers/pmdomain/bcm/bcm-pmb.c                | 270 ++++-
+>  include/dt-bindings/soc/bcm-pmb.h             |   2 +
+>  include/linux/bcma/bcma.h                     |  15 +
+>  44 files changed, 9097 insertions(+), 118 deletions(-)
+>  delete mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.txt
+>  create mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/Makefile
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/beacon.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/bmc.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/cal.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/core.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/debugfs.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/dma.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/iqcal.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/key.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/mac.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/mac80211.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/noise.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/phy.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/phy_ac.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/radio20704.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rate.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/regs.h
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/seq.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/shm.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/sts.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tpc.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tx.c
+>  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/ucode.c
+>
+>
+> base-commit: 7e987df82b4e02d4c742dfdf4185593cc0536302
+> prerequisite-patch-id: fa57f49dce9a06e296351ad8cd6a8276cb335e6f
+> prerequisite-patch-id: 778e52b5260b8115cff2ab3ac419b666c9557a61
+> prerequisite-patch-id: 8fe12b26c9f4e791154653fe2a8549b65e7944ad
+> --
+> 2.56.1
+>
+>
 
