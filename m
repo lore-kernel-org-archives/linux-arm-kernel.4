@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D377606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:39:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51DEC606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bQpnMvGP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn5UG6/a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iN3fTq2E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cE4cJzOA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,92 +14,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ebuEIWcbDq/WaFbDQEaxO2eOPIYU0sx0GdXAOLLfsVU=; b=bQpnMvGPY1Xp+x6ytAYbIYkXUZ
-	dwIa6eZu6/JNnz3vNjglb+6Ne3efN+ZiCo0QwYAVgtDZHfhe7EtaS9CNYZhtOlAVteCxX+pO8YSVz
-	3nh16aNpAHKosaDkJ/hbQJ6izG+y6V6mU3Sy4LZXk8MCIa6i36t7k8gwuPJ31ljx5zUrQJJZg6srS
-	q2U9anQA/EQLy50EWYwXTScumyI8sW12IYNdVfr9Uqb22VZV/VNE+n7GNpWTdtTm9vUFv/GYQqnRH
-	YV+0wl+q/wbjU/IzKfUAZmXQ0xMkXDdRqB6TLDLdkNstvldpqmqma/eRDrUj6umK7hb3G7NS4M1lB
-	PwXJnwbA==;
+	bh=/T88+7A0GRo/hGBMTgbfTyehpGVs9PFz8akDcyS0d58=; b=iN3fTq2EI1yY6KNGX9Nz+NxZ1x
+	XgkY7XjpH0dPJKNiwJltElHjnwYOf7BZihkdI7BQjCAhsm21mvQUpRn4R2r5AjdNGAGvxaFFurSis
+	f28WddHMbfsyPQlBX3hzIPcELJpTLZicVtyET0uDx9OOdUzYkW1lMr9lCEwRkmg0vQcpZMMxhZJJU
+	gY6bxwPGViC420zWpuQt2F5j0Wrl5YXjGLI11jZkSRfoUIVlqXy6JCSham2WvoYnxwcb76aY9eYme
+	yqMvPyrEHMHC3iE5IQH4O9mYGM6Sr+3J+/YOZRHIPwO+TCUIztdlzfSse2danV9PobROHXmpsY++P
+	1yQwPCXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf7S-00000004Jq7-2uAA;
-	Sun, 13 Dec 2026 08:39:46 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcf7e-00000004KLZ-3dcW;
+	Sun, 13 Dec 2026 08:39:58 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf35-00000004ChN-1MEw;
-	Sun, 13 Dec 2026 08:35:15 +0000
+	id 1xcf37-00000004Ckc-31Z2;
+	Sun, 13 Dec 2026 08:35:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 976376187D;
-	Sun, 13 Dec 2026 08:35:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1D052618B8;
+	Sun, 13 Dec 2026 08:35:17 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150914;
-	b=fFa3Y5Quaowdm8wmO3SXjK17RomVvu9yyDMbb2eYxM/blNdweWlMcgTXIWFdVrsLZr2N
-	 6ZaD4YpCH8KatrNBWWUSq1W5ShbsEIzGp6a3KGsyUEcY0Uqv/QmbJRD57KGJxchFcWkLS
-	 zUWPBZLMdFdxOF69RUFiW+Wdq9MQo6i2P0wX2QWKrSTEkZnNijPth/c/BwTgR+YL7i2qp
-	 KuGW8K25YH1wwt6DSk9/GHKb5CsJGJQX8V2miFYxpem7WZ6uWHRCFdsIu07sCRkryPHea
-	 hjzFq8+B9hJ1/FaGXvWuvVMKmD2q7kpMWLC4I/+g3Vx8bh4DHkRgihQu+7KdZ40iOng==
+	t=1797150916;
+	b=VNNIj4jA+DSRh7E6SBe8E6TE38gh0Zp212VFpyBbBU6iAsXsdlqgLVZDPXptWzowl8da
+	 uq+tPJw35NCWdEkDThZh14V+LC2qkn77M8ZkWJnriOjMZ5yK3aKCXB5MpRWKtfHQ/WeV3
+	 kCVu+yAFrBpTc0inxa8uixn21H2p/b/8SYZ/CA4mxK9aJHilIfbMbV+OM1orS/UYQrQQk
+	 7bJZ537nJ1Ogf9Uay0YxvW0GSTRzKlasN9bwwoRSpOeTE2zl/aopoUlPD8dqisbVsSfdF
+	 d3xpHuQd2vxgpeZR79EiTNJfnuQ2T6OZQCVGRB+WdZRGWx47fACuUUqr0Q32rXxZgKQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150914;
+	c=relaxed/relaxed; t=1797150916;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ebuEIWcbDq/WaFbDQEaxO2eOPIYU0sx0GdXAOLLfsVU=;
-	b=P+Pb3ROhbWX5T2vNhE2mlR3JKdm/1T45LWYB7918+d9tM3s76/ej1tvi76/Bv3cUxG2h
-	 gfvowItYuCbj4h4wwL6sLPa6ZgN6k/gWrZGQ1HYErhkFQp/U0Uv04qQ8GoTkv3vCqcHSi
-	 034YQXtNzIq520PPBIb/5TWaB52s8YSsv4zHeFeUOlm+UF6NeBDod40HwsHSfBmpR4qsi
-	 Pe90NKLjOUQSHV58oXolucwEdCRHJH1qU2ojx+7A5VDjFPMPnIei739gtShzAw9+w4q2O
-	 fcTLGJ0KEAxQ8jlm3xL4NUJEPeeTBXyZ1Go5AZT4nI6duHYKxyQ6/1QOE8oVAE1lHag==
+	bh=/T88+7A0GRo/hGBMTgbfTyehpGVs9PFz8akDcyS0d58=;
+	b=cfiRWMTUDLE5CCCojxDYTCp5ei5JXQrc1wEdRN6wZI/sPIgho5abZnsTuSTGhb1P/QA4
+	 /mYRX+uIwz27ud0imCL5Y4W6ezqbMKmCFxxZmNSMnRAoAjVlbRhrKAW/qtlFDXtZVsP+Z
+	 Qg4zmVS7Ckvl81zHKH3UTo49dLsR2xFqu84tNKE4IFztBwnKB1P5EHk5BkW5xI6G43bE9
+	 teUXzQRzamsF+OBw0G2+djX8VI7x3cIdQzewELVYLs/OwEEgQrSL2PZD0CEkK6v4SfAeN
+	 3UFqo0WN35tlTwTslqtC9EfueyRKXF31Tx73qWtlFd4aLI1E+9wRRhDAIS4JN+hBp+A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A10091F01823;
-	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D932D1F01D5D;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150914;
-	bh=ebuEIWcbDq/WaFbDQEaxO2eOPIYU0sx0GdXAOLLfsVU=;
+	s=k20260515; t=1797150916;
+	bh=/T88+7A0GRo/hGBMTgbfTyehpGVs9PFz8akDcyS0d58=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mn5UG6/aYckacJHkiwRKmc3tv+iaYR1avePgWuLDY3isg2Zp7K/Rlu2cnr0SKgrzt
-	 PsjKjfZV08Ab8qWg6H/spoqSoS923TSg5jF85zmhaoKQr0YPBSEu2jcDZVaoU/y8pc
-	 qEqM9Oswxz59YE5yjjgK7TKHtR+SxswXee4KQ/1YJsfXgZKr4xX3UlIwk+r3M5fPzf
-	 bMA7RD8g4+sbDTiZoOraDZ4Wdw0kH4Dz2Sp2KwWd8p0QNnbMX5D+FWY/rPHn1XLC0x
-	 RqFOGi7HqTD6DvDT0ZVRrwmw+8LbEQZQPS7kfexnWu5uj2QW9MUwzX1vMKMRs3yqHw
-	 /KXyiMa2jRGxA==
+	b=cE4cJzOAkY4aVXWzxGyoZV+QfSX7GrGsef3L6S4LDQv2kAf7MF0y409aVT4+IiZon
+	 OrQGTUi33sRI2Tn5jILnFy7nh/L4wEIieOZwBneltwwh4dP/sG8QeCk9ypUX1yQgUo
+	 gJLQh1uDe+1R/Lx0h9vzQY8BDXon8gdduB4HDcPYSxHFqUHCBAmoMXzW8UxgyE6fAu
+	 Q3w8IO5gfG5JrvDrDjNusRqlYLBUYU2Q2WjcTMfMJlb5lVg+71+uvk5mOaq5aI6YGs
+	 Yao3FkebAXG3WCfNyiJyA6AQltZHK6neg9nk41omxEh459a4z6QFJWZ+eG5tw78+1Q
+	 uwTnRcKSSyQcg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2DA3D533D3;
-	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 68811533AD;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:58 +0530
-Subject: [PATCH 6/6] iio: common: Add the MediaTek SCP sensor hub
+Date: Sun, 13 Dec 2026 14:05:00 +0530
+Subject: [PATCH 2/6] leds: flash: Add Awinic AW36515
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-scp-v1-6-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-camera-v1-2-88d84cb310dc@yahoo.com>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=32572;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=14763;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=ml61eYJwfZXvTZVSqELVE0YZfwR26LWhYU2KUIe6ilQ=;
- b=ioM77W/XkHrkF6DtcJ/XMYQWSgpqOi/2H1t++8avqYqKTKDArL2R9mjWLbyUSTX8g9a90+AZ2
- nYJOiylamz7BcHjONhPeKI9LthbOyWBM4YbrmEPSviP/esodl4gZE09
+ bh=ZJ/4hsQx+B3u7rDQNidOIMcowAinq85sONGgxjJe96w=;
+ b=AVqXjKAxeJxtTMUkdLerdXTzi6dB0JZ4qfP8Y+GFqXeIgOiNO+l/BRwLSSDbNukoJrvZy7GYv
+ hfsDmhMVKkbB+jpFtztI8+QWtY1U7ZUrOPLa1osuRoJhiMGhB74hcV7
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -127,1147 +126,468 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-On MediaTek phone SoCs such as the MT6983 (Dimensity 9000), the sensors
-are connected to the SCP, and its firmware reads them. The samples come
-through rings in memory shared with the AP, and the sensors are
-configured with IPI messages.
-
-Add an IIO driver for the accelerometer, gyroscope, magnetometer, light,
-pressure, proximity and color sensors the firmware reports, with their
-mount matrices from the device tree.
+Add a driver for the Awinic AW36515 dual flash and torch LED controller.
+Both outputs are registered as flash LED class devices, and as V4L2
+flash sub-devices when V4L2 flash support is enabled.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                                        |    6 +
- drivers/iio/common/Kconfig                         |    1 +
- drivers/iio/common/Makefile                        |    1 +
- drivers/iio/common/mtk_scp_sensorhub/Kconfig       |   15 +
- drivers/iio/common/mtk_scp_sensorhub/Makefile      |    1 +
- .../common/mtk_scp_sensorhub/mtk_scp_sensorhub.c   | 1048 ++++++++++++++++++++
- 6 files changed, 1072 insertions(+)
+ MAINTAINERS                       |   7 +
+ drivers/leds/flash/Kconfig        |  14 ++
+ drivers/leds/flash/Makefile       |   1 +
+ drivers/leds/flash/leds-aw36515.c | 392 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 414 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 66693527f57c..250033b07168 100644
+index a6474e59d1e5..15b5979c59c1 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17462,6 +17462,12 @@ M:	Sean Wang <sean.wang@mediatek.com>
+@@ -4622,6 +4622,13 @@ L:	linux-media@vger.kernel.org
  S:	Maintained
- F:	drivers/char/hw_random/mtk-rng.c
+ F:	drivers/media/pci/hws/
  
-+MEDIATEK SCP SENSOR HUB DRIVER
++AWINIC AW36515 FLASH LED DRIVER
 +M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+L:	linux-iio@vger.kernel.org
++L:	linux-leds@vger.kernel.org
 +S:	Maintained
-+F:	drivers/iio/common/mtk_scp_sensorhub/
++F:	Documentation/devicetree/bindings/leds/awinic,aw36515.yaml
++F:	drivers/leds/flash/leds-aw36515.c
 +
- MEDIATEK SMI DRIVER
- M:	Yong Wu <yong.wu@mediatek.com>
- L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
-diff --git a/drivers/iio/common/Kconfig b/drivers/iio/common/Kconfig
-index 1ccb5ccf3706..73ea55309452 100644
---- a/drivers/iio/common/Kconfig
-+++ b/drivers/iio/common/Kconfig
-@@ -7,6 +7,7 @@ source "drivers/iio/common/cros_ec_sensors/Kconfig"
- source "drivers/iio/common/hid-sensors/Kconfig"
- source "drivers/iio/common/inv_sensors/Kconfig"
- source "drivers/iio/common/ms_sensors/Kconfig"
-+source "drivers/iio/common/mtk_scp_sensorhub/Kconfig"
- source "drivers/iio/common/scmi_sensors/Kconfig"
- source "drivers/iio/common/ssp_sensors/Kconfig"
- source "drivers/iio/common/st_sensors/Kconfig"
-diff --git a/drivers/iio/common/Makefile b/drivers/iio/common/Makefile
-index d3e952239a62..13f6de1ba1f4 100644
---- a/drivers/iio/common/Makefile
-+++ b/drivers/iio/common/Makefile
-@@ -12,6 +12,7 @@ obj-y += cros_ec_sensors/
- obj-y += hid-sensors/
- obj-y += inv_sensors/
- obj-y += ms_sensors/
-+obj-y += mtk_scp_sensorhub/
- obj-y += scmi_sensors/
- obj-y += ssp_sensors/
- obj-y += st_sensors/
-diff --git a/drivers/iio/common/mtk_scp_sensorhub/Kconfig b/drivers/iio/common/mtk_scp_sensorhub/Kconfig
-new file mode 100644
-index 000000000000..05534866c162
---- /dev/null
-+++ b/drivers/iio/common/mtk_scp_sensorhub/Kconfig
-@@ -0,0 +1,15 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config MTK_SCP_SENSORHUB
-+	tristate "MediaTek SCP sensor hub"
-+	depends on MTK_TINYSYS_SCP
-+	select IIO_BUFFER
-+	select IIO_KFIFO_BUF
+ AWINIC AW88399 HDA SIDE CODEC DRIVER
+ M:	Marco Giunta <marco_giunta@outlook.it>
+ L:	linux-sound@vger.kernel.org
+diff --git a/drivers/leds/flash/Kconfig b/drivers/leds/flash/Kconfig
+index 9b6dd3f1ffe8..36501f06da45 100644
+--- a/drivers/leds/flash/Kconfig
++++ b/drivers/leds/flash/Kconfig
+@@ -20,6 +20,20 @@ config LEDS_AS3645A
+ 	  controller. V4L2 flash API is provided as well if
+ 	  CONFIG_V4L2_FLASH_API is enabled.
+ 
++config LEDS_AW36515
++	tristate "LED support for the Awinic AW36515"
++	depends on I2C && OF && GPIOLIB
++	depends on V4L2_FLASH_LED_CLASS || !V4L2_FLASH_LED_CLASS
++	select REGMAP_I2C
 +	help
-+	  Say Y here to support the sensors (accelerometer, gyroscope, light,
-+	  proximity, ...) that MediaTek phone SoCs connect to the SCP
-+	  co-processor and expose through its "sensorhub" firmware protocol.
-+	  The sensor samples are read from rings in memory shared with the
-+	  SCP, and are made available as IIO buffers.
++	  Enable support for both LED outputs of the Awinic AW36515 flash
++	  and torch controller, controlled over I2C. The LEDs are registered
++	  as flash LED class devices, and as V4L2 flash sub-devices when
++	  V4L2 flash support is enabled.
 +
 +	  To compile this driver as a module, choose M here: the module will
-+	  be called mtk_scp_sensorhub.
-diff --git a/drivers/iio/common/mtk_scp_sensorhub/Makefile b/drivers/iio/common/mtk_scp_sensorhub/Makefile
++	  be called leds-aw36515.
++
+ config LEDS_KTD2692
+ 	tristate "LED support for Kinetic KTD2692 flash LED controller"
+ 	depends on OF
+diff --git a/drivers/leds/flash/Makefile b/drivers/leds/flash/Makefile
+index 44e6c1b4beb3..d387828dc9e8 100644
+--- a/drivers/leds/flash/Makefile
++++ b/drivers/leds/flash/Makefile
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
++obj-$(CONFIG_LEDS_AW36515)	+= leds-aw36515.o
+ 
+ obj-$(CONFIG_LEDS_MT6360)	+= leds-mt6360.o
+ obj-$(CONFIG_LEDS_MT6370_FLASH)	+= leds-mt6370-flash.o
+diff --git a/drivers/leds/flash/leds-aw36515.c b/drivers/leds/flash/leds-aw36515.c
 new file mode 100644
-index 000000000000..be96667f6ebf
+index 000000000000..6990e5d50983
 --- /dev/null
-+++ b/drivers/iio/common/mtk_scp_sensorhub/Makefile
-@@ -0,0 +1 @@
-+obj-$(CONFIG_MTK_SCP_SENSORHUB) += mtk_scp_sensorhub.o
-diff --git a/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c b/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c
-new file mode 100644
-index 000000000000..c5814a6b1af5
---- /dev/null
-+++ b/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c
-@@ -0,0 +1,1048 @@
++++ b/drivers/leds/flash/leds-aw36515.c
+@@ -0,0 +1,392 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * MediaTek SCP sensor hub (vendor "sensorhub 2.0" protocol).
++ * Awinic AW36515 dual flash LED controller
 + *
-+ * The physical sensors are owned by the SCP firmware.  The AP talks to it over
-+ * two IPI channel pairs: control commands (acked) and notifications.  Sample
-+ * data, the sensor list and other payloads go through ring buffers in a
-+ * shared DRAM carve-out whose addresses the AP hands to the firmware.
++ * Register programming is based on the downstream AW36515 driver,
++ * Copyright (c) 2021 Oplus.
 + */
 +
-+#include <linux/completion.h>
++#include <linux/bits.h>
 +#include <linux/delay.h>
-+#include <linux/iio/buffer.h>
-+#include <linux/iio/iio.h>
-+#include <linux/iio/kfifo_buf.h>
-+#include <linux/io.h>
-+#include <linux/kfifo.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/kernel.h>
++#include <linux/led-class-flash.h>
 +#include <linux/module.h>
 +#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/of_reserved_mem.h>
-+#include <linux/platform_device.h>
++#include <linux/pm.h>
 +#include <linux/property.h>
-+#include <linux/soc/mediatek/mtk-tinysys-scp.h>
-+#include <linux/workqueue.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++#include <media/v4l2-flash-led-class.h>
 +
-+/* control commands */
-+enum {
-+	SHUB_CTRL_DISABLE,
-+	SHUB_CTRL_ENABLE,
-+	SHUB_CTRL_FLUSH,
-+	SHUB_CTRL_CALI,
-+	SHUB_CTRL_CONFIG,
-+	SHUB_CTRL_SELF_TEST,
-+	SHUB_CTRL_ENABLE_RAW,
-+	SHUB_CTRL_DISABLE_RAW,
-+	SHUB_CTRL_MASK_NOTIFY,
-+	SHUB_CTRL_UNMASK_NOTIFY,
-+	SHUB_CTRL_TIMESYNC,
-+	SHUB_CTRL_SHARE_MEMORY,
-+	SHUB_CTRL_DEBUG,
-+	SHUB_CTRL_SET_ALS_PARAM,	/* vendor: display brightness + colour */
++#define AW36515_NUM_LEDS			2
++#define AW36515_REG_ENABLE		0x01
++#define AW36515_REG_FLASH_CURRENT	0x03
++#define AW36515_REG_TORCH_CURRENT	0x05
++#define AW36515_REG_TIMEOUT		0x08
++#define AW36515_REG_FLAGS		0x0a
++
++#define AW36515_MODE_TORCH		0x08
++#define AW36515_MODE_FLASH		0x0c
++#define AW36515_MODE_MASK		GENMASK(3, 2)
++#define AW36515_OUTPUT_MASK		GENMASK(1, 0)
++#define AW36515_TIMEOUT_MASK		GENMASK(4, 0)
++
++#define AW36515_FLAG_TIMEOUT		BIT(0)
++#define AW36515_FLAG_OVER_TEMP		BIT(2)
++#define AW36515_FLAG_SHORT		GENMASK(5, 4)
++
++#define AW36515_TORCH_MIN_UA		980U
++#define AW36515_TORCH_STEP_UA		1960U
++#define AW36515_TORCH_MAX_CODE		127U
++#define AW36515_FLASH_MIN_UA		3910U
++#define AW36515_FLASH_STEP_UA		7830U
++#define AW36515_FLASH_MAX_CODE		255U
++#define AW36515_TIMEOUT_STEP_US		200000U
++#define AW36515_TIMEOUT_MAX_US		1600000U
++
++struct aw36515;
++
++struct aw36515_led {
++	struct led_classdev_flash flash;
++	struct aw36515 *chip;
++	unsigned int index;
 +};
 +
-+/* notification commands */
-+enum {
-+	SHUB_NOTIFY_DATA,
-+	SHUB_NOTIFY_FULL,
-+	SHUB_NOTIFY_SUPER_DATA,
-+	SHUB_NOTIFY_SUPER_FULL,
-+	SHUB_NOTIFY_READY,
-+	SHUB_NOTIFY_LIST,
-+	SHUB_NOTIFY_DEBUG,
-+	SHUB_NOTIFY_CUSTOM,
-+	SHUB_NOTIFY_FAST_CUST,
++struct aw36515 {
++	struct regmap *regmap;
++	struct gpio_desc *enable_gpio;
++	struct mutex lock;	/* serializes the register updates of both LEDs */
++	struct aw36515_led leds[AW36515_NUM_LEDS];
 +};
 +
-+/* shared memory payload types */
-+enum {
-+	SHUB_SHM_DATA,
-+	SHUB_SHM_SUPER_DATA,
-+	SHUB_SHM_LIST,
-+	SHUB_SHM_DEBUG,
-+	SHUB_SHM_CUSTOM_W,
-+	SHUB_SHM_CUSTOM_R,
-+	SHUB_SHM_NUM,
-+};
-+
-+/* sample actions */
-+enum {
-+	SHUB_ACTION_DATA,
-+	SHUB_ACTION_FLUSH,
-+};
-+
-+/* Android sensor types */
-+#define SHUB_TYPE_ACCEL		1
-+#define SHUB_TYPE_MAGN		2
-+#define SHUB_TYPE_GYRO		4
-+#define SHUB_TYPE_LIGHT		5
-+#define SHUB_TYPE_PRESSURE	6
-+#define SHUB_TYPE_PROXIMITY	8
-+#define SHUB_TYPE_FRONT_CCT	95
-+#define SHUB_TYPE_COUNT		(U8_MAX + 1)
-+
-+struct shub_ctrl {
-+	u8 sequence;
-+	u8 sensor_type;
-+	u8 command;
-+	u8 length;
-+	u8 crc8;
-+	u8 pad[3];
-+	u8 data[56];
-+} __packed;
-+
-+struct shub_ack {
-+	u8 sequence;
-+	u8 sensor_type;
-+	u8 command;
-+	s8 ret_val;
-+	u8 crc8;
-+	u8 pad[3];
-+} __packed;
-+
-+struct shub_notify {
-+	u8 sequence;
-+	u8 sensor_type;
-+	u8 command;
-+	u8 length;
-+	u8 crc8;
-+	u8 pad[3];
-+	s32 value[5];
-+} __packed;
-+
-+struct shub_batch {
-+	s64 delay;
-+	s64 latency;
-+} __packed;
-+
-+/* the firmware places base_info[] right after available_num (offset 1) */
-+struct shub_shm_cfg {
-+	u8 available_num;
-+	struct {
-+		u8 payload_type;
-+		u8 pad[3];
-+		u32 payload_base;
-+	} __packed base_info[4];
-+} __packed __aligned(4);	/* 36 bytes, checked by the firmware */
-+
-+struct shub_shm_base {
-+	u32 rp;
-+	u32 wp;
-+	u32 buffer_size;
-+	u32 item_size;
-+	u8 data[];
-+} __packed;
-+
-+struct shub_data {
-+	u8 sensor_type;
-+	u8 action;
-+	u8 accuracy;
-+	u8 pad;
-+	s64 timestamp;
-+	s32 value[6];
-+} __packed;
-+
-+struct shub_super_data {
-+	struct shub_data data;
-+	s32 extra[10];
-+} __packed;
-+
-+struct shub_info {
-+	u8 sensor_type;
-+	u8 pad[3];
-+	u32 gain;
-+	char name[16];
-+	char vendor[16];
-+} __packed;
-+
-+struct shub_debug {
-+	u8 sensor_type;
-+	u8 pad[3];
-+	u32 written;
-+	u8 buffer[4032];
-+} __packed;
-+
-+struct shub_cmd {
-+	u8 command;
-+	u8 tx_len;
-+	u8 rx_len;
-+	u8 pad;
-+	s32 data[15];
-+} __packed;
-+
-+struct shub_ring {
-+	struct shub_shm_base *base;
-+	phys_addr_t phys;
-+	u32 size;
-+	u32 item_size;
-+	u32 wp;		/* last write position reported by the SCP */
-+};
-+
-+struct shub_data_pos {
-+	u32 wp;
-+	u8 ring;
-+};
-+
-+/* Placement of the shared buffers inside the scp_share carve-out */
-+struct shub_layout {
-+	u32 ofs[SHUB_SHM_NUM];
-+	u32 size[SHUB_SHM_NUM];
-+};
-+
-+static const struct shub_layout mt6983_layout = {
-+	.ofs  = { 0x44a700, 0x706700, 0x716700, 0x717700, 0x719700, 0x719800 },
-+	.size = { 0x100000, 0x10000,  0x1000,   0x2000,   0x100,    0x100 },
-+};
-+
-+static const u32 shub_item_size[SHUB_SHM_NUM] = {
-+	sizeof(struct shub_data), sizeof(struct shub_super_data),
-+	sizeof(struct shub_info), sizeof(struct shub_debug),
-+	sizeof(struct shub_cmd), sizeof(struct shub_cmd),
-+};
-+
-+struct shub;
-+
-+struct shub_sensor {
-+	struct shub *hub;
-+	struct iio_dev *indio;
-+	u8 type;
-+	u32 gain;
-+	char name[17];
-+	char vendor[17];
-+	struct mutex lock;	/* enable state */
-+	bool buffer_on;
-+	bool raw_on;
-+	u32 period_us;
-+	s32 last[6];
-+	bool have_sample;
-+	struct completion sample;
-+	struct delayed_work idle_work;
-+	struct iio_mount_matrix mount;
-+};
-+
-+struct shub {
-+	const struct shub_layout *layout;
-+	struct device *dev;
-+	struct mtk_tinysys_scp *scp;
-+	void *shm;
-+	phys_addr_t shm_phys;
-+	resource_size_t shm_size;
-+	struct shub_ring ring[SHUB_SHM_NUM];
-+
-+	struct mutex comm_lock;	/* one control transaction at a time */
-+	u8 seq;
-+	struct completion ack_done;
-+	struct shub_ack ack;
-+	struct completion ready_done;
-+	struct completion list_done;
-+	u32 list_wp;
-+
-+	struct notifier_block nb;
-+	struct work_struct boot_work;
-+	struct work_struct data_work;
-+	DECLARE_KFIFO(wp_fifo, struct shub_data_pos, 64);
-+	spinlock_t fifo_lock;	/* WP FIFO and data_ready */
-+	bool data_ready;
-+	bool booted;
-+
-+	struct shub_sensor *sensor[SHUB_TYPE_COUNT];
-+};
-+
-+static u8 shub_crc8(const u8 *p, unsigned int len)
++static int aw36515_torch_set(struct led_classdev *cdev, enum led_brightness brightness)
 +{
-+	static const u8 tbl[32] = {
-+		0x00, 0x5e, 0xbc, 0xe2, 0x61, 0x3f, 0xdd, 0x83,
-+		0xc2, 0x9c, 0x7e, 0x20, 0xa3, 0xfd, 0x1f, 0x41,
-+		0x00, 0x9d, 0x23, 0xbe, 0x46, 0xdb, 0x65, 0xf8,
-+		0x8c, 0x11, 0xaf, 0x32, 0xca, 0x57, 0xe9, 0x74,
-+	};
-+	u8 crc = 0;
-+
-+	while (len--) {
-+		crc ^= *p++;
-+		crc = tbl[crc & 0xf] ^ tbl[16 + (crc >> 4)];
-+	}
-+	return crc;
-+}
-+
-+static int shub_notify(struct shub *hub, u8 type, u8 cmd, s32 value,
-+		       u8 length)
-+{
-+	struct shub_notify n = {
-+		.sensor_type = type,
-+		.command = cmd,
-+		.length = length,
-+		.value[0] = value,
-+	};
++	struct aw36515_led *led = container_of(cdev, struct aw36515_led, flash.led_cdev);
++	struct aw36515 *chip = led->chip;
++	unsigned int channel = BIT(led->index);
++	unsigned int enabled, mask;
 +	int ret;
 +
-+	mutex_lock(&hub->comm_lock);
-+	n.sequence = hub->seq;
-+	n.crc8 = shub_crc8((u8 *)&n, 4);
-+	ret = mtk_tinysys_scp_ipi_send(hub->scp, MTK_SCP_IPI_OUT_SENSOR_NOTIFY,
-+				       &n, sizeof(n));
-+	if (!ret)
-+		hub->seq++;
-+	mutex_unlock(&hub->comm_lock);
-+	return ret;
-+}
++	guard(mutex)(&chip->lock);
 +
-+static int shub_ctrl(struct shub *hub, u8 type, u8 cmd, const void *data,
-+		     u8 length)
-+{
-+	struct shub_ctrl c = {
-+		.sensor_type = type,
-+		.command = cmd,
-+		.length = length,
-+	};
-+	int ret, retry;
-+
-+	if (length > sizeof(c.data))
-+		return -EINVAL;
-+	memcpy(c.data, data, length);
-+
-+	mutex_lock(&hub->comm_lock);
-+	for (retry = 0; retry < 3; retry++) {
-+		c.sequence = hub->seq++;
-+		c.crc8 = shub_crc8((u8 *)&c, 4);
-+		reinit_completion(&hub->ack_done);
-+		ret = mtk_tinysys_scp_ipi_send(hub->scp,
-+					       MTK_SCP_IPI_OUT_SENSOR_CTRL,
-+					       &c, 8 + length);
-+		if (ret)
-+			continue;
-+		if (!wait_for_completion_timeout(&hub->ack_done,
-+						 msecs_to_jiffies(200))) {
-+			ret = -ETIMEDOUT;
-+			continue;
-+		}
-+		if (hub->ack.sequence != c.sequence ||
-+		    hub->ack.sensor_type != type || hub->ack.command != cmd) {
-+			ret = -EPROTO;
-+			continue;
-+		}
-+		ret = hub->ack.ret_val < 0 ? -EREMOTEIO : 0;
-+		break;
-+	}
-+	mutex_unlock(&hub->comm_lock);
-+
++	ret = regmap_read(chip->regmap, AW36515_REG_ENABLE, &enabled);
 +	if (ret)
-+		dev_err(hub->dev, "ctrl type %u cmd %u failed: %d\n",
-+			type, cmd, ret);
-+	return ret;
-+}
++		return ret;
++	if ((enabled & AW36515_MODE_MASK) == AW36515_MODE_FLASH)
++		return brightness ? -EBUSY : 0;
 +
-+static void shub_ring_init(struct shub *hub, struct shub_ring *r, u32 ofs,
-+			   u32 size, u32 item_size)
-+{
-+	r->base = hub->shm + ofs;
-+	r->phys = hub->shm_phys + ofs;
-+	r->size = size;
-+	r->item_size = item_size;
-+	r->wp = 0;
-+	WRITE_ONCE(r->base->wp, 0);
-+	WRITE_ONCE(r->base->rp, 0);
-+	WRITE_ONCE(r->base->item_size, item_size);
-+	WRITE_ONCE(r->base->buffer_size,
-+		   (size - sizeof(*r->base)) / item_size * item_size);
-+	/* Publish the empty ring before the SCP is told where it is */
-+	wmb();
-+}
-+
-+static bool shub_rings_configured(struct shub *hub)
-+{
-+	const struct shub_layout *layout = hub->layout;
-+	unsigned int i;
-+
-+	for (i = 0; i < SHUB_SHM_NUM; i++) {
-+		struct shub_shm_base *base = hub->shm + layout->ofs[i];
-+		u32 item_size = shub_item_size[i];
-+		u32 capacity = rounddown(layout->size[i] - sizeof(*base), item_size);
-+
-+		if (READ_ONCE(base->item_size) != item_size ||
-+		    READ_ONCE(base->buffer_size) != capacity)
-+			return false;
-+	}
-+	return true;
-+}
-+
-+/* Read up to @count bytes of whole items between rp and the reported wp. */
-+static int shub_ring_read(struct shub_ring *r, void *buf, u32 count)
-+{
-+	u32 rp = READ_ONCE(r->base->rp);
-+	u32 size = READ_ONCE(r->base->buffer_size);
-+	u32 wp = r->wp, first, second;
-+
-+	if (wp == rp || size > r->size - sizeof(*r->base) ||
-+	    rp >= size || wp >= size ||
-+	    rp % r->item_size || wp % r->item_size)
-+		return 0;
-+	/* Read the items only after the write pointer that covers them */
-+	rmb();
-+	if (wp > rp) {
-+		first = wp - rp;
-+		second = 0;
-+	} else {
-+		first = size - rp;
-+		second = wp;
-+	}
-+	first = min(first, count);
-+	second = min(count - first, second);
-+	memcpy(buf, r->base->data + rp, first);
-+	memcpy(buf + first, r->base->data, second);
-+	/* Finish reading the items before the SCP may overwrite them */
-+	mb();
-+	WRITE_ONCE(r->base->rp, (rp + first + second) % size);
-+	return first + second;
-+}
-+
-+static void shub_handle_ack(void *priv, const void *data, unsigned int len)
-+{
-+	struct shub *hub = priv;
-+	const struct shub_ack *ack = data;
-+
-+	if (ack->crc8 != shub_crc8(data, 4)) {
-+		dev_err(hub->dev, "bad ack crc\n");
-+		return;
-+	}
-+	hub->ack = *ack;
-+	complete(&hub->ack_done);
-+}
-+
-+static void shub_handle_notify(void *priv, const void *data, unsigned int len)
-+{
-+	struct shub *hub = priv;
-+	const struct shub_notify *n = data;
-+	struct shub_data_pos pos;
-+	unsigned long flags;
-+
-+	if (n->crc8 != shub_crc8(data, 4)) {
-+		dev_err_ratelimited(hub->dev, "bad notify crc\n");
-+		return;
-+	}
-+
-+	switch (n->command) {
-+	case SHUB_NOTIFY_READY:
-+		complete(&hub->ready_done);
-+		break;
-+	case SHUB_NOTIFY_LIST:
-+		hub->list_wp = n->value[0];
-+		complete(&hub->list_done);
-+		break;
-+	case SHUB_NOTIFY_DATA:
-+	case SHUB_NOTIFY_FULL:
-+	case SHUB_NOTIFY_SUPER_DATA:
-+	case SHUB_NOTIFY_SUPER_FULL:
-+		pos.wp = n->value[0];
-+		pos.ring = n->command >= SHUB_NOTIFY_SUPER_DATA ?
-+			   SHUB_SHM_SUPER_DATA : SHUB_SHM_DATA;
-+		spin_lock_irqsave(&hub->fifo_lock, flags);
-+		if (hub->data_ready && kfifo_put(&hub->wp_fifo, pos))
-+			schedule_work(&hub->data_work);
-+		spin_unlock_irqrestore(&hub->fifo_lock, flags);
-+		break;
-+	default:
-+		dev_dbg(hub->dev, "notify cmd %u type %u\n", n->command,
-+			n->sensor_type);
-+		break;
-+	}
-+}
-+
-+static void shub_report(struct shub *hub, const struct shub_data *d)
-+{
-+	struct shub_sensor *s;
-+	struct {
-+		s32 v[ARRAY_SIZE(d->value)];
-+		aligned_s64 ts;
-+	} scan = {};
-+	int n;
-+
-+	if (d->action != SHUB_ACTION_DATA)
-+		return;
-+	s = hub->sensor[d->sensor_type];
-+	if (!s)
-+		return;
-+
-+	memcpy(s->last, d->value, sizeof(s->last));
-+	WRITE_ONCE(s->have_sample, true);
-+	complete_all(&s->sample);
-+
-+	if (READ_ONCE(s->buffer_on)) {
-+		n = s->indio->num_channels - 1;
-+		memcpy(scan.v, d->value, n * sizeof(s32));
-+		iio_push_to_buffers_with_ts(s->indio, &scan, sizeof(scan),
-+					    iio_get_time_ns(s->indio));
-+	}
-+}
-+
-+static void shub_data_work(struct work_struct *work)
-+{
-+	struct shub *hub = container_of(work, struct shub, data_work);
-+	u8 buf[16 * sizeof(struct shub_data)] __aligned(4);
-+	struct shub_data_pos pos;
-+	struct shub_ring *ring;
-+	unsigned int batch;
-+	unsigned long flags;
-+	int ret, i;
-+
-+	for (;;) {
-+		spin_lock_irqsave(&hub->fifo_lock, flags);
-+		ret = kfifo_get(&hub->wp_fifo, &pos);
-+		spin_unlock_irqrestore(&hub->fifo_lock, flags);
-+		if (!ret)
-+			break;
-+		ring = &hub->ring[pos.ring];
-+		ring->wp = pos.wp;
-+		batch = rounddown(sizeof(buf), ring->item_size);
-+		/* Extended samples begin with the same data as ordinary samples. */
-+		while ((ret = shub_ring_read(ring, buf, batch)) > 0)
-+			for (i = 0; i < ret; i += ring->item_size)
-+				shub_report(hub, (struct shub_data *)(buf + i));
-+	}
-+}
-+
-+static int shub_sensor_set(struct shub_sensor *s, bool on)
-+{
-+	struct shub_batch b = {
-+		.delay = (s64)s->period_us * NSEC_PER_USEC,
-+		.latency = 0,
-+	};
-+
-+	if (!on)
-+		return shub_ctrl(s->hub, s->type, SHUB_CTRL_DISABLE, NULL, 0);
-+	reinit_completion(&s->sample);
-+	return shub_ctrl(s->hub, s->type, SHUB_CTRL_ENABLE, &b, sizeof(b));
-+}
-+
-+static void shub_idle_work(struct work_struct *work)
-+{
-+	struct shub_sensor *s = container_of(to_delayed_work(work),
-+					     struct shub_sensor, idle_work);
-+
-+	mutex_lock(&s->lock);
-+	if (s->raw_on && !s->buffer_on)
-+		shub_sensor_set(s, false);
-+	s->raw_on = false;
-+	mutex_unlock(&s->lock);
-+}
-+
-+static int shub_read_sample(struct shub_sensor *s, int index, int *val)
-+{
-+	int ret = 0;
-+
-+	mutex_lock(&s->lock);
-+	if (!s->raw_on && !s->buffer_on) {
-+		WRITE_ONCE(s->have_sample, false);
-+		ret = shub_sensor_set(s, true);
++	mask = 0;
++	if ((enabled & AW36515_MODE_MASK) == AW36515_MODE_TORCH)
++		mask = enabled & AW36515_OUTPUT_MASK & ~channel;
++	if (brightness) {
++		ret = regmap_write(chip->regmap, AW36515_REG_TORCH_CURRENT + led->index,
++				   brightness - 1);
 +		if (ret)
-+			goto out;
-+		s->raw_on = true;
++			return ret;
++		mask |= channel;
 +	}
-+	s->raw_on = true;
-+	mod_delayed_work(system_dfl_wq, &s->idle_work, msecs_to_jiffies(5000));
-+	mutex_unlock(&s->lock);
 +
-+	if (!READ_ONCE(s->have_sample) &&
-+	    !wait_for_completion_timeout(&s->sample, msecs_to_jiffies(1500)))
-+		return -ETIMEDOUT;
-+	*val = s->last[index];
-+	return IIO_VAL_INT;
-+out:
-+	mutex_unlock(&s->lock);
-+	return ret;
++	return regmap_write(chip->regmap, AW36515_REG_ENABLE,
++			    mask ? AW36515_MODE_TORCH | mask : 0);
 +}
 +
-+static int shub_read_raw(struct iio_dev *indio, struct iio_chan_spec const *ch,
-+			 int *val, int *val2, long mask)
++static enum led_brightness aw36515_torch_get(struct led_classdev *cdev)
 +{
-+	struct shub_sensor *s = iio_priv(indio);
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW:
-+		return shub_read_sample(s, ch->scan_index, val);
-+	case IIO_CHAN_INFO_SCALE:
-+		*val = 1;
-+		*val2 = s->gain;
-+		switch (s->type) {
-+		case SHUB_TYPE_MAGN:		/* uT -> Gauss */
-+			*val2 *= 100;
-+			break;
-+		case SHUB_TYPE_PRESSURE:	/* hPa -> kPa */
-+			*val2 *= 10;
-+			break;
-+		}
-+		return IIO_VAL_FRACTIONAL;
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		*val = USEC_PER_SEC / s->period_us;
-+		*val2 = 0;
-+		return IIO_VAL_INT;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int shub_write_raw(struct iio_dev *indio, struct iio_chan_spec const *ch,
-+			  int val, int val2, long mask)
-+{
-+	struct shub_sensor *s = iio_priv(indio);
-+	int ret = 0;
-+
-+	if (mask != IIO_CHAN_INFO_SAMP_FREQ || val <= 0 || val > 500)
-+		return -EINVAL;
-+
-+	mutex_lock(&s->lock);
-+	s->period_us = USEC_PER_SEC / val;
-+	if (s->raw_on || s->buffer_on)
-+		ret = shub_sensor_set(s, true);
-+	mutex_unlock(&s->lock);
-+	return ret;
-+}
-+
-+static const struct iio_info shub_iio_info = {
-+	.read_raw = shub_read_raw,
-+	.write_raw = shub_write_raw,
-+};
-+
-+static int shub_buffer_postenable(struct iio_dev *indio)
-+{
-+	struct shub_sensor *s = iio_priv(indio);
-+	int ret = 0;
-+
-+	mutex_lock(&s->lock);
-+	if (!s->raw_on)
-+		ret = shub_sensor_set(s, true);
-+	if (!ret)
-+		WRITE_ONCE(s->buffer_on, true);
-+	mutex_unlock(&s->lock);
-+	return ret;
-+}
-+
-+static int shub_buffer_predisable(struct iio_dev *indio)
-+{
-+	struct shub_sensor *s = iio_priv(indio);
-+	int ret = 0;
-+
-+	mutex_lock(&s->lock);
-+	WRITE_ONCE(s->buffer_on, false);
-+	if (!s->raw_on)
-+		ret = shub_sensor_set(s, false);
-+	mutex_unlock(&s->lock);
-+	return ret;
-+}
-+
-+static const struct iio_buffer_setup_ops shub_buffer_ops = {
-+	.postenable = shub_buffer_postenable,
-+	.predisable = shub_buffer_predisable,
-+};
-+
-+static const struct iio_mount_matrix *
-+shub_get_mount_matrix(const struct iio_dev *indio,
-+		      const struct iio_chan_spec *chan)
-+{
-+	struct shub_sensor *s = iio_priv(indio);
-+
-+	return &s->mount;
-+}
-+
-+static const struct iio_chan_spec_ext_info shub_ext_info[] = {
-+	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, shub_get_mount_matrix),
-+	{ }
-+};
-+
-+/*
-+ * Under-display light sensor: the firmware subtracts the panel's own light
-+ * given the backlight level and the colour of the pixels above the sensor
-+ * (vendor kernel: every 440 ms). Write "<brightness> <r> <g> <b>".
-+ */
-+struct shub_als_param {
-+	s16 brightness;
-+	u8 pad[2];
-+	s16 rgb[3];
-+	u8 pad2[2];
-+} __packed;
-+
-+static ssize_t shub_write_display(struct iio_dev *indio, uintptr_t priv,
-+				  const struct iio_chan_spec *chan,
-+				  const char *buf, size_t len)
-+{
-+	struct shub_sensor *s = iio_priv(indio);
-+	struct shub_als_param p = {};
-+	int b, r, g, bl, ret;
-+
-+	if (sscanf(buf, "%d %d %d %d", &bl, &r, &g, &b) != 4)
-+		return -EINVAL;
-+	p.brightness = bl;
-+	p.rgb[0] = r;
-+	p.rgb[1] = g;
-+	p.rgb[2] = b;
-+	ret = shub_ctrl(s->hub, s->type, SHUB_CTRL_SET_ALS_PARAM, &p,
-+			sizeof(p));
-+	return ret ?: len;
-+}
-+
-+static const struct iio_chan_spec_ext_info shub_light_ext_info[] = {
-+	{
-+		.name = "display",
-+		.shared = IIO_SEPARATE,
-+		.write = shub_write_display,
-+	},
-+	{ }
-+};
-+
-+#define SHUB_CHAN(_type, _mod, _idx) {					\
-+	.type = _type,							\
-+	.modified = (_mod) != 0,					\
-+	.channel2 = _mod,						\
-+	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
-+	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),		\
-+	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
-+	.scan_index = _idx,						\
-+	.ext_info = (_mod) ? shub_ext_info :				\
-+		    (_type) == IIO_LIGHT ? shub_light_ext_info : NULL,	\
-+	.scan_type = {							\
-+		.sign = 's',						\
-+		.realbits = 32,						\
-+		.storagebits = 32,					\
-+		.endianness = IIO_CPU,					\
-+	},								\
-+}
-+
-+#define SHUB_XYZ(_type) {						\
-+	SHUB_CHAN(_type, IIO_MOD_X, 0),					\
-+	SHUB_CHAN(_type, IIO_MOD_Y, 1),					\
-+	SHUB_CHAN(_type, IIO_MOD_Z, 2),					\
-+	IIO_CHAN_SOFT_TIMESTAMP(3),					\
-+}
-+
-+static const struct iio_chan_spec shub_accel_chans[] = SHUB_XYZ(IIO_ACCEL);
-+static const struct iio_chan_spec shub_gyro_chans[] = SHUB_XYZ(IIO_ANGL_VEL);
-+static const struct iio_chan_spec shub_magn_chans[] = SHUB_XYZ(IIO_MAGN);
-+static const struct iio_chan_spec shub_light_chans[] = {
-+	SHUB_CHAN(IIO_LIGHT, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
-+};
-+
-+static const struct iio_chan_spec shub_pressure_chans[] = {
-+	SHUB_CHAN(IIO_PRESSURE, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
-+};
-+
-+static const struct iio_chan_spec shub_prox_chans[] = {
-+	SHUB_CHAN(IIO_PROXIMITY, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
-+};
-+
-+/* The TCS3408 color data contains red, green, blue, clear and wideband counts. */
-+static const struct iio_chan_spec shub_color_chans[] = {
-+	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_RED, 0),
-+	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_GREEN, 1),
-+	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_BLUE, 2),
-+	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_CLEAR, 3),
-+	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_BOTH, 4),
-+	IIO_CHAN_SOFT_TIMESTAMP(5),
-+};
-+
-+/* The SCP always reports all channels in a sample. */
-+static const unsigned long shub_scan_masks[][2] = {
-+	[1] = { BIT(0), 0 },
-+	[3] = { GENMASK(2, 0), 0 },
-+	[5] = { GENMASK(4, 0), 0 },
-+};
-+
-+static const struct {
-+	u8 type;
-+	const struct iio_chan_spec *chans;
-+	unsigned int num;
-+	u32 period_us;
-+	const char *suffix;
-+} shub_types[] = {
-+	{ SHUB_TYPE_ACCEL, shub_accel_chans, ARRAY_SIZE(shub_accel_chans), 20000, "accel" },
-+	{ SHUB_TYPE_GYRO, shub_gyro_chans, ARRAY_SIZE(shub_gyro_chans), 20000, "gyro" },
-+	{ SHUB_TYPE_MAGN, shub_magn_chans, ARRAY_SIZE(shub_magn_chans), 20000, "magn" },
-+	{ SHUB_TYPE_LIGHT, shub_light_chans, ARRAY_SIZE(shub_light_chans), 200000, "light" },
-+	{ SHUB_TYPE_PRESSURE, shub_pressure_chans, ARRAY_SIZE(shub_pressure_chans), 200000,
-+	  "pressure" },
-+	{ SHUB_TYPE_PROXIMITY, shub_prox_chans, ARRAY_SIZE(shub_prox_chans), 200000, "proximity" },
-+	{ SHUB_TYPE_FRONT_CCT, shub_color_chans, ARRAY_SIZE(shub_color_chans), 200000, "color" },
-+};
-+
-+static int shub_add_sensor(struct shub *hub, const struct shub_info *info)
-+{
-+	struct iio_dev *indio;
-+	struct shub_sensor *s;
-+	unsigned int i;
++	struct aw36515_led *led = container_of(cdev, struct aw36515_led, flash.led_cdev);
++	struct aw36515 *chip = led->chip;
++	unsigned int enabled, code;
 +	int ret;
 +
-+	for (i = 0; i < ARRAY_SIZE(shub_types); i++)
-+		if (shub_types[i].type == info->sensor_type)
-+			break;
-+	if (i == ARRAY_SIZE(shub_types) || hub->sensor[info->sensor_type])
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_ENABLE, &enabled);
++	if (ret)
++		return ret;
++	if ((enabled & AW36515_MODE_MASK) != AW36515_MODE_TORCH ||
++	    !(enabled & BIT(led->index)))
++		return LED_OFF;
++
++	ret = regmap_read(chip->regmap, AW36515_REG_TORCH_CURRENT + led->index, &code);
++	return ret ? ret : (int)(code & AW36515_TORCH_MAX_CODE) + 1;
++}
++
++static int aw36515_strobe_set(struct led_classdev_flash *flash, bool enable)
++{
++	struct aw36515_led *led = container_of(flash, struct aw36515_led, flash);
++	struct aw36515 *chip = led->chip;
++	unsigned int enabled, mode, timeout_us, timeout_code, current_code;
++	int ret;
++
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_ENABLE, &enabled);
++	if (ret)
++		return ret;
++	mode = enabled & AW36515_MODE_MASK;
++	if (enable && mode)
++		return -EBUSY;
++	if (!enable && (mode != AW36515_MODE_FLASH || !(enabled & BIT(led->index))))
 +		return 0;
 +
-+	indio = devm_iio_device_alloc(hub->dev, sizeof(*s));
-+	if (!indio)
-+		return -ENOMEM;
++	/* Timeout clears the mode bits and leaves the channel selection latched. */
++	ret = regmap_write(chip->regmap, AW36515_REG_ENABLE, 0);
++	if (ret || !enable)
++		return ret;
 +
-+	s = iio_priv(indio);
-+	s->hub = hub;
-+	s->indio = indio;
-+	s->type = info->sensor_type;
-+	s->gain = info->gain ?: 1;
-+	s->period_us = shub_types[i].period_us;
-+	strscpy(s->name, info->name, sizeof(s->name));
-+	strscpy(s->vendor, info->vendor, sizeof(s->vendor));
-+	mutex_init(&s->lock);
-+	init_completion(&s->sample);
-+	INIT_DELAYED_WORK(&s->idle_work, shub_idle_work);
-+
-+	/*
-+	 * "<suffix>-mount-matrix" on the sensor hub node; the firmware reports
-+	 * in the Android frame, which needs a rotation for Linux userspace.
-+	 */
-+	{
-+		char prop[32];
-+
-+		snprintf(prop, sizeof(prop), "%s-mount-matrix",
-+			 shub_types[i].suffix);
-+		ret = device_property_read_string_array(hub->dev, prop,
-+							s->mount.rotation,
-+							ARRAY_SIZE(s->mount.rotation));
-+		if (ret != ARRAY_SIZE(s->mount.rotation)) {
-+			static const char * const id[] = {
-+				"1", "0", "0", "0", "1", "0", "0", "0", "1" };
-+
-+			memcpy(s->mount.rotation, id, sizeof(id));
-+		}
-+	}
-+
-+	indio->name = devm_kasprintf(hub->dev, GFP_KERNEL, "scp-%s",
-+				     shub_types[i].suffix);
-+	indio->label = devm_kasprintf(hub->dev, GFP_KERNEL, "%s %s",
-+				      s->vendor, s->name);
-+	indio->info = &shub_iio_info;
-+	indio->channels = shub_types[i].chans;
-+	indio->num_channels = shub_types[i].num;
-+	indio->modes = INDIO_DIRECT_MODE;
-+	indio->available_scan_masks = shub_scan_masks[indio->num_channels - 1];
-+
-+	ret = devm_iio_kfifo_buffer_setup(hub->dev, indio, &shub_buffer_ops);
++	timeout_us = flash->timeout.val;
++	timeout_code = 0x07 + timeout_us / AW36515_TIMEOUT_STEP_US;
++	if (timeout_us == AW36515_TIMEOUT_STEP_US)
++		timeout_code = 0x04;
++	ret = regmap_update_bits(chip->regmap, AW36515_REG_TIMEOUT,
++				 AW36515_TIMEOUT_MASK, timeout_code);
 +	if (ret)
 +		return ret;
 +
-+	ret = devm_iio_device_register(hub->dev, indio);
++	current_code = (flash->brightness.val - AW36515_FLASH_MIN_UA) /
++		       AW36515_FLASH_STEP_UA;
++	ret = regmap_write(chip->regmap, AW36515_REG_FLASH_CURRENT + led->index, current_code);
 +	if (ret)
 +		return ret;
 +
-+	hub->sensor[s->type] = s;
++	return regmap_write(chip->regmap, AW36515_REG_ENABLE,
++			    AW36515_MODE_FLASH | BIT(led->index));
++}
++
++static int aw36515_strobe_get(struct led_classdev_flash *flash, bool *state)
++{
++	struct aw36515_led *led = container_of(flash, struct aw36515_led, flash);
++	struct aw36515 *chip = led->chip;
++	unsigned int enabled;
++	int ret;
++
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_ENABLE, &enabled);
++	if (ret)
++		return ret;
++	*state = (enabled & AW36515_MODE_MASK) == AW36515_MODE_FLASH &&
++		 enabled & BIT(led->index);
 +	return 0;
 +}
 +
-+static int shub_get_list(struct shub *hub)
++static int aw36515_fault_get(struct led_classdev_flash *flash, u32 *fault)
 +{
-+	struct shub_info info;
-+	int ret, n = 0;
-+
-+	WRITE_ONCE(hub->ring[SHUB_SHM_LIST].base->rp, 0);
-+	reinit_completion(&hub->list_done);
-+	ret = shub_notify(hub, 0, SHUB_NOTIFY_LIST, 0, 0);
-+	if (ret)
-+		return ret;
-+	if (!wait_for_completion_timeout(&hub->list_done,
-+					 msecs_to_jiffies(500)))
-+		return -ETIMEDOUT;
-+
-+	hub->ring[SHUB_SHM_LIST].wp = hub->list_wp;
-+	while (shub_ring_read(&hub->ring[SHUB_SHM_LIST], &info, sizeof(info)) == sizeof(info)) {
-+		if (!info.sensor_type || !info.gain)
-+			continue;
-+		info.name[15] = 0;
-+		info.vendor[15] = 0;
-+		dev_dbg(hub->dev, "sensor type %u: %s %s gain %u\n",
-+			info.sensor_type, info.vendor, info.name, info.gain);
-+		ret = shub_add_sensor(hub, &info);
-+		if (ret)
-+			dev_err(hub->dev, "type %u: %d\n", info.sensor_type, ret);
-+		n++;
-+	}
-+	return n;
-+}
-+
-+/* like the vendor driver: up to 4 payloads per message, in type order */
-+static int shub_send_shm_config(struct shub *hub)
-+{
-+	struct shub_shm_cfg cfg = {};
-+	unsigned int i;
++	struct aw36515_led *led = container_of(flash, struct aw36515_led, flash);
++	struct aw36515 *chip = led->chip;
++	unsigned int flags;
 +	int ret;
 +
-+	for (i = 0; i < SHUB_SHM_NUM; i++) {
-+		cfg.base_info[cfg.available_num].payload_type = i;
-+		cfg.base_info[cfg.available_num].payload_base =
-+			hub->ring[i].phys;
-+		cfg.available_num++;
-+		if (cfg.available_num == ARRAY_SIZE(cfg.base_info) ||
-+		    i == SHUB_SHM_NUM - 1) {
-+			ret = shub_ctrl(hub, 0, SHUB_CTRL_SHARE_MEMORY, &cfg,
-+					sizeof(cfg));
-+			if (ret)
-+				return ret;
-+			memset(&cfg, 0, sizeof(cfg));
-+		}
-+	}
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_FLAGS, &flags);
++	if (ret)
++		return ret;
++
++	*fault = 0;
++	if (flags & AW36515_FLAG_TIMEOUT)
++		*fault |= LED_FAULT_TIMEOUT;
++	if (flags & AW36515_FLAG_OVER_TEMP)
++		*fault |= LED_FAULT_OVER_TEMPERATURE;
++	if (flags & AW36515_FLAG_SHORT)
++		*fault |= LED_FAULT_SHORT_CIRCUIT;
++
 +	return 0;
 +}
 +
-+static void shub_boot_work(struct work_struct *work)
++/* The LED class stores the requested settings. Apply them when firing. */
++static int aw36515_pulse_setting(struct led_classdev_flash *flash, u32 value)
 +{
-+	struct shub *hub = container_of(work, struct shub, boot_work);
-+	const struct shub_layout *l = hub->layout;
-+	unsigned long flags;
-+	unsigned int i;
-+	int ret, try;
-+
-+	/* The SCP can still send data notifications while the AP rebinds. */
-+	spin_lock_irqsave(&hub->fifo_lock, flags);
-+	hub->data_ready = false;
-+	kfifo_reset(&hub->wp_fifo);
-+	spin_unlock_irqrestore(&hub->fifo_lock, flags);
-+	cancel_work_sync(&hub->data_work);
-+
-+	for (try = 0; try < 10; try++) {
-+		reinit_completion(&hub->ready_done);
-+		ret = shub_notify(hub, 0, SHUB_NOTIFY_READY, 0, 0);
-+		if (!ret && wait_for_completion_timeout(&hub->ready_done,
-+							msecs_to_jiffies(500)))
-+			break;
-+		ret = ret ?: -ETIMEDOUT;
-+	}
-+	if (ret && !(ret == -ETIMEDOUT && shub_rings_configured(hub))) {
-+		dev_err(hub->dev, "no ready reply from sensor hub: %d\n", ret);
-+		return;
-+	}
-+	if (ret)
-+		dev_dbg(hub->dev, "reconnecting to the running sensor hub\n");
-+
-+	for (i = 0; i < SHUB_SHM_NUM; i++)
-+		shub_ring_init(hub, &hub->ring[i], l->ofs[i], l->size[i],
-+			       shub_item_size[i]);
-+
-+	ret = shub_send_shm_config(hub);
-+	if (ret)
-+		return;
-+
-+	if (!hub->booted) {
-+		ret = shub_get_list(hub);
-+		if (ret < 0) {
-+			dev_err(hub->dev, "sensor list: %d\n", ret);
-+			return;
-+		}
-+		dev_dbg(hub->dev, "%d sensors\n", ret);
-+		hub->booted = true;
-+	}
-+
-+	spin_lock_irqsave(&hub->fifo_lock, flags);
-+	hub->data_ready = true;
-+	spin_unlock_irqrestore(&hub->fifo_lock, flags);
++	return 0;
 +}
 +
-+static int shub_scp_event(struct notifier_block *nb, unsigned long event,
-+			  void *data)
-+{
-+	struct shub *hub = container_of(nb, struct shub, nb);
++static const struct led_flash_ops aw36515_flash_ops = {
++	.flash_brightness_set = aw36515_pulse_setting,
++	.timeout_set = aw36515_pulse_setting,
++	.strobe_set = aw36515_strobe_set,
++	.strobe_get = aw36515_strobe_get,
++	.fault_get = aw36515_fault_get,
++};
 +
-+	if (event == MTK_SCP_EVENT_READY)
-+		schedule_work(&hub->boot_work);
-+	return NOTIFY_DONE;
++static const struct v4l2_flash_ops aw36515_v4l2_ops;
++
++static void aw36515_release_v4l2(void *flash)
++{
++	v4l2_flash_release(flash);
 +}
 +
-+static int shub_probe(struct platform_device *pdev)
++static int aw36515_register_led(struct device *dev, struct aw36515_led *led,
++				struct fwnode_handle *child)
 +{
-+	struct device *dev = &pdev->dev;
-+	const struct shub_layout *l = device_get_match_data(dev);
-+	struct resource res;
-+	struct shub *hub;
++	struct led_init_data init_data = { .fwnode = child };
++	struct v4l2_flash_config config = {};
++	struct led_classdev_flash *flash = &led->flash;
++	struct led_classdev *cdev = &flash->led_cdev;
++	struct v4l2_flash *v4l2_flash;
++	u32 torch_ua, flash_ua, timeout_us;
++	unsigned int torch_code, flash_code;
 +	int ret;
 +
-+	hub = devm_kzalloc(dev, sizeof(*hub), GFP_KERNEL);
-+	if (!hub)
-+		return -ENOMEM;
-+	hub->dev = dev;
-+	hub->layout = l;
++	if (fwnode_property_read_u32(child, "led-max-microamp", &torch_ua) ||
++	    fwnode_property_read_u32(child, "flash-max-microamp", &flash_ua) ||
++	    fwnode_property_read_u32(child, "flash-max-timeout-us", &timeout_us) ||
++	    torch_ua < AW36515_TORCH_MIN_UA || flash_ua < AW36515_FLASH_MIN_UA ||
++	    timeout_us < AW36515_TIMEOUT_STEP_US)
++		return dev_err_probe(dev, -EINVAL, "invalid limits for LED %u\n", led->index);
 +
-+	hub->scp = mtk_tinysys_scp_get(dev);
-+	if (IS_ERR(hub->scp))
-+		return dev_err_probe(dev, PTR_ERR(hub->scp), "no SCP\n");
++	torch_code = min((torch_ua - AW36515_TORCH_MIN_UA) / AW36515_TORCH_STEP_UA,
++			 AW36515_TORCH_MAX_CODE);
++	flash_code = min((flash_ua - AW36515_FLASH_MIN_UA) / AW36515_FLASH_STEP_UA,
++			 AW36515_FLASH_MAX_CODE);
++	flash_ua = AW36515_FLASH_MIN_UA + flash_code * AW36515_FLASH_STEP_UA;
++	timeout_us = rounddown(min(timeout_us, AW36515_TIMEOUT_MAX_US),
++			       AW36515_TIMEOUT_STEP_US);
 +
-+	ret = of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "no memory-region\n");
-+	hub->shm_phys = res.start;
-+	hub->shm_size = resource_size(&res);
-+	if (hub->shm_size < l->ofs[SHUB_SHM_NUM - 1] + l->size[SHUB_SHM_NUM - 1])
-+		return dev_err_probe(dev, -EINVAL, "memory-region too small\n");
-+	hub->shm = devm_memremap(dev, res.start, hub->shm_size, MEMREMAP_WC);
-+	if (IS_ERR(hub->shm))
-+		return PTR_ERR(hub->shm);
++	cdev->max_brightness = torch_code + 1;
++	cdev->brightness_set_blocking = aw36515_torch_set;
++	cdev->brightness_get = aw36515_torch_get;
++	cdev->flags = LED_DEV_CAP_FLASH | LED_CORE_SUSPENDRESUME;
++	flash->brightness = (struct led_flash_setting) {
++		.min = AW36515_FLASH_MIN_UA, .max = flash_ua,
++		.step = AW36515_FLASH_STEP_UA, .val = flash_ua,
++	};
++	flash->timeout = (struct led_flash_setting) {
++		.min = AW36515_TIMEOUT_STEP_US, .max = timeout_us,
++		.step = AW36515_TIMEOUT_STEP_US, .val = AW36515_TIMEOUT_STEP_US,
++	};
++	flash->ops = &aw36515_flash_ops;
 +
-+	mutex_init(&hub->comm_lock);
-+	init_completion(&hub->ack_done);
-+	init_completion(&hub->ready_done);
-+	init_completion(&hub->list_done);
-+	spin_lock_init(&hub->fifo_lock);
-+	INIT_KFIFO(hub->wp_fifo);
-+	INIT_WORK(&hub->boot_work, shub_boot_work);
-+	INIT_WORK(&hub->data_work, shub_data_work);
-+	platform_set_drvdata(pdev, hub);
-+
-+	ret = mtk_tinysys_scp_ipi_register(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL,
-+					   shub_handle_ack, hub);
++	ret = devm_led_classdev_flash_register_ext(dev, flash, &init_data);
 +	if (ret)
 +		return ret;
-+	ret = mtk_tinysys_scp_ipi_register(hub->scp,
-+					   MTK_SCP_IPI_IN_SENSOR_NOTIFY,
-+					   shub_handle_notify, hub);
++
++	strscpy(config.dev_name, dev_name(cdev->dev));
++	torch_ua = AW36515_TORCH_MIN_UA + torch_code * AW36515_TORCH_STEP_UA;
++	config.intensity = (struct led_flash_setting) {
++		.min = AW36515_TORCH_MIN_UA, .max = torch_ua,
++		.step = AW36515_TORCH_STEP_UA, .val = torch_ua,
++	};
++	config.flash_faults = LED_FAULT_TIMEOUT | LED_FAULT_OVER_TEMPERATURE |
++			      LED_FAULT_SHORT_CIRCUIT;
++	v4l2_flash = v4l2_flash_init(dev, child, flash, &aw36515_v4l2_ops, &config);
++	if (IS_ERR(v4l2_flash))
++		return PTR_ERR(v4l2_flash);
++
++	return devm_add_action_or_reset(dev, aw36515_release_v4l2, v4l2_flash);
++}
++
++static void aw36515_power_off(void *data)
++{
++	struct aw36515 *chip = data;
++
++	guard(mutex)(&chip->lock);
++
++	gpiod_set_value_cansleep(chip->enable_gpio, 0);
++}
++
++static int aw36515_power_on(struct aw36515 *chip)
++{
++	int ret;
++
++	gpiod_set_value_cansleep(chip->enable_gpio, 1);
++	fsleep(1000);
++	ret = regmap_write(chip->regmap, AW36515_REG_ENABLE, 0);
 +	if (ret)
-+		goto unregister_ctrl;
++		gpiod_set_value_cansleep(chip->enable_gpio, 0);
 +
-+	hub->nb.notifier_call = shub_scp_event;
-+	ret = mtk_tinysys_scp_register_notifier(hub->scp, &hub->nb);
-+	if (!ret)
-+		return 0;
-+
-+	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_NOTIFY);
-+unregister_ctrl:
-+	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL);
-+	cancel_work_sync(&hub->data_work);
 +	return ret;
 +}
 +
-+static void shub_remove(struct platform_device *pdev)
-+{
-+	struct shub *hub = platform_get_drvdata(pdev);
-+	unsigned int i;
++static const struct regmap_config aw36515_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = 0x0f,
++};
 +
-+	mtk_tinysys_scp_unregister_notifier(hub->scp, &hub->nb);
-+	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_NOTIFY);
-+	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL);
-+	cancel_work_sync(&hub->boot_work);
-+	cancel_work_sync(&hub->data_work);
-+	for (i = 0; i < SHUB_TYPE_COUNT; i++)
-+		if (hub->sensor[i])
-+			cancel_delayed_work_sync(&hub->sensor[i]->idle_work);
++static int aw36515_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct aw36515 *chip;
++	unsigned int seen = 0;
++	int ret;
++
++	chip = devm_kzalloc_obj(dev, *chip);
++	if (!chip)
++		return -ENOMEM;
++
++	mutex_init(&chip->lock);
++	chip->regmap = devm_regmap_init_i2c(client, &aw36515_regmap_config);
++	if (IS_ERR(chip->regmap))
++		return PTR_ERR(chip->regmap);
++
++	chip->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
++	if (IS_ERR(chip->enable_gpio))
++		return dev_err_probe(dev, PTR_ERR(chip->enable_gpio), "failed to get HWEN\n");
++
++	ret = aw36515_power_on(chip);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize the flash controller\n");
++	ret = devm_add_action_or_reset(dev, aw36515_power_off, chip);
++	if (ret)
++		return ret;
++
++	device_for_each_child_node_scoped(dev, child) {
++		unsigned int index;
++
++		ret = fwnode_property_read_u32(child, "reg", &index);
++		if (ret || index >= AW36515_NUM_LEDS || (seen & BIT(index)))
++			return dev_err_probe(dev, -EINVAL, "invalid LED index\n");
++
++		chip->leds[index].chip = chip;
++		chip->leds[index].index = index;
++		ret = aw36515_register_led(dev, &chip->leds[index], child);
++		if (ret)
++			return ret;
++		seen |= BIT(index);
++	}
++
++	if (!seen)
++		return dev_err_probe(dev, -EINVAL, "no flash LEDs described\n");
++
++	i2c_set_clientdata(client, chip);
++	return 0;
 +}
 +
-+static const struct of_device_id shub_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-scp-sensorhub", .data = &mt6983_layout },
++static int aw36515_suspend(struct device *dev)
++{
++	aw36515_power_off(dev_get_drvdata(dev));
++	return 0;
++}
++
++static int aw36515_resume(struct device *dev)
++{
++	return aw36515_power_on(dev_get_drvdata(dev));
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(aw36515_pm_ops, aw36515_suspend, aw36515_resume);
++
++static void aw36515_shutdown(struct i2c_client *client)
++{
++	aw36515_power_off(i2c_get_clientdata(client));
++}
++
++static const struct of_device_id aw36515_of_match[] = {
++	{ .compatible = "awinic,aw36515" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, shub_of_match);
++MODULE_DEVICE_TABLE(of, aw36515_of_match);
 +
-+static struct platform_driver shub_driver = {
-+	.probe = shub_probe,
-+	.remove = shub_remove,
++static struct i2c_driver aw36515_driver = {
 +	.driver = {
-+		.name = "mtk-scp-sensorhub",
-+		.of_match_table = shub_of_match,
++		.name = "aw36515",
++		.of_match_table = aw36515_of_match,
++		.pm = pm_sleep_ptr(&aw36515_pm_ops),
 +	},
++	.probe = aw36515_probe,
++	.shutdown = aw36515_shutdown,
 +};
-+module_platform_driver(shub_driver);
++module_i2c_driver(aw36515_driver);
 +
-+MODULE_DESCRIPTION("MediaTek SCP sensor hub IIO driver");
++MODULE_DESCRIPTION("Awinic AW36515 dual flash LED controller");
 +MODULE_LICENSE("GPL");
 
 -- 
