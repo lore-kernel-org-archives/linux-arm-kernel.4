@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B607F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D236606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fshF6pvr;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8UnO3CD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0NZNwtYn;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pblaLPPL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mUC6iLJIcJ3CbsPJr0yAGRv51PJy31d2XxYkZljL1JU=; b=fshF6pvr2+9/7S
-	/J3TF+9bYgYFYg1JEjbq+a3c4BtU37G2gLW/qsbMDaejG5ji4LwFXC0KVzZZx7vaOA9ynd22lNVhQ
-	I4PTK8vDy7x0wlqahA00VafC6lB7vvMNAD5sn/hAxw5qPlP5R+LpB3mozfwZvDwo2eED8D+A67ZW3
-	IkUFQaJyjRfKTYwrn8dPccUCZAeAqcGz4z0bE64q/kw9H4CJR0ZWGaa7REUIuR7itUv1M88L4jmwF
-	px8oo95dS190YX/e2KW9iUDRoHPNM+1ACuCN/JVKA3m7BnckJBQPQysSnXpQMyKgOa4WQNISLJmfv
-	ydoJuabyGIXQkTk2LmHg==;
+	List-Owner; bh=omGEbBluw//vbqWPnMeY2j7oy1AZcSVnKCfk7AyATHc=; b=0NZNwtYnmuqj3G
+	7GQ53KrFRz0do4vXPgcTVkBG9lUEPlmP+3peSFn46vnuvT49eEM5jRbc5whnh6h+xIq+H8eR0bBvP
+	M5HiPla/GI6eCLYEBwOpiKQ8Y47ExjzV6/Jiikj17FJPjJtVx4XMefNXv2FFf2dTkxhZ1YIUP6zRZ
+	g89KKId1lcdUlydWk2xuT+Funo5D+mK81WX6No1MdpQl2ia1wHJYHoKxK+mMVT8fYWtm+bHKDSHAu
+	2xLKqj6sggKwnNtLuhNKVacDHeqGqLdRjxUhFFzEn1Pcb5e1HZ2OsmdpiIrOQ2sHkbcRICZLMKOpk
+	UM+IFrADgwUdM3OZOzew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchs1-00000004kXo-2Te1;
-	Sun, 13 Dec 2026 11:36:01 +0000
-Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
+	id 1xchs5-00000004kd9-0cAj;
+	Sun, 13 Dec 2026 11:36:05 +0000
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchqw-00000004jJe-27i8
+	id 1xchr1-00000004jN5-1rCz
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 11:35:23 +0000
-Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c5588e01920so324323566b.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:34:53 -0800 (PST)
+	Sun, 13 Dec 2026 11:35:29 +0000
+Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c55e81a4f7aso230050466b.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:34:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161692; x=1797766492; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797161698; x=1797766498; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mUC6iLJIcJ3CbsPJr0yAGRv51PJy31d2XxYkZljL1JU=;
-        b=d8UnO3CDB06RSNuntw0Y6GhmkFPDuQnek4oV/BjzpxlRjoc+90R9ALKkyfB2Ci5qQn
-         gha+Mrp+BjqCTSw/Fx38EjpG6Dq8/p32IWoH9F8/AarrpeHpSSiUdUGgQr9ZTfJ6BKY8
-         7kiMLU4y7Qv75ALqbwB8Eoc/+n7jrj3i+CfhJ5iXUKH7JIUOFVUe+MlwhORh65P7YZVv
-         yJp8pDUbNHASxFBjMRsj2ZpYYVJh5riaQh63WORk9Nc8nIoJMR43bmuP6tpRgAwF4BeW
-         cLhzOHt4PVBrUHxk9/ZBTvWYHv/rjU0pPFZCoHybLeyXVpL1Uh+j6xPF3WLRDlGvIzBS
-         x9ZA==
+        bh=omGEbBluw//vbqWPnMeY2j7oy1AZcSVnKCfk7AyATHc=;
+        b=pblaLPPLNrviD8cRPLQGN/fjsZAgx8+1t8ffXhbKgdeAcR2//SdvBGgKs8+IAVH2+z
+         ZjGrLnXDOzSUJzp9G95TtvlR88+KhmskMVykZKBJK+CX+FJoX3Q6n0zup+9eMzyJft5/
+         bS9SUSSvOgmC0hvnb15KYQJoNgMIBrpY7V24qhp4WjuTv6qq6QOaN/e93L0kLWJ3db3k
+         1ES1fi/5FLGdOsFjt31esv+i6W4RxvyJC6ZazZWpYeRDIVhUYPknk15F4XBLQipkZ2gj
+         GhR7w/0tZOGTxi5yoLgbHnr2cV5yX0TDYS3qf5t0GTpTTmn7AFfaPG/aTVV638OBm0Tx
+         ngng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161692; x=1797766492;
+        d=1e100.net; s=20260707; t=1797161698; x=1797766498;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mUC6iLJIcJ3CbsPJr0yAGRv51PJy31d2XxYkZljL1JU=;
-        b=WgavpqjbzTH/3RtPE8R/bvlQwlpBrLN7BdT7XXXwNss0T81c5xGPou6WCIM+wFkQOL
-         JytyM8JcbapPuMiiF/VUrfIwVTLEk++OhEWEhS8Dh01CCrnvVRt1EoUqttYGhK3g+LMZ
-         pJugtXMhDnvYDJyFUXMvchJuiUoeI0WKNdvNLbbi047PiEuh+3mh7coOjVwyhsLw8JJ5
-         ThbQMp24pBYHaM8zVhv9rTJ32RCser6uG+kotEyNz1NJ1nHELOwUVTYaCWbvlA3SNvx1
-         CXdr7TqPTshOkS/0L75hj+wOvpyie6v8g337MiyNgwXLm26o/ji7qyA7JEFL9BJuAQFp
-         9hqg==
-X-Forwarded-Encrypted: i=1; AL+hErGvqtSd7ax/1tXQvAJhyYsqBAJxDmwrW4kauGMBUj4BBc6Uudx3y3vKTbjVVBltjTv6o6w7smnasbcmPPbejGpZ@lists.infradead.org
-X-Gm-Message-State: AB4q+uFJXL5fra61Lt1vHFgiV+TTzi0HO1aZMDJ6LG0Z+8SrF50tb7jy
-	VVt7j2cTV5kbPopf5jk3hWV3grdqOMlIEMRUc0Drd1TtSv9a0g6s6+jl
-X-Gm-Gg: AZFdTZdUEZ6a0I2sjVXjzAaYG2CyWcSJNF0TZAwU+DKW1coGAQ/+jBOMzpLZv4LX7gU
-	OS14m17wTcE0IhUuy+dxBrdjH3QRD3ZUUTHjkdsIIuo045FEg/2eiKuv5d1vPmlyEJtsWAFdrQo
-	uJ+ufOKXZWZIGVyym9v6RYog5W3n9H46xddWyo5o0xHuy3BX4ZVzEgLQ4UThYs9uoUnlnd4KpcW
-	qq+/ucxl6C+IjTicD64Wuxdw22+KwFgh2qM3FnFUpO5wQ8+8+R1+r5BLxiJtXjYmkUWxhArvG/p
-	L32bMHeLMMKEqyuNrKtDundVl4ticfXGPPjUP53g64WDfOOKtS96rNow6XMTm2Ze0+11dD8ckyE
-	FuzIbad6RKpcjGNAxaNQ8AoqFPbvstDurXiNSSlpM2bPF9tn5YxvHFmv6ukHx6y6B25i44ufeUo
-	7yuIRuEOXZdfXRDMSL1j/W30F7+/n1dXhIatm5dechS/v5GVqn+VH4cnWjYHCrW+HNH6DWobBNc
-	GS3WSn7+FTF8Za9w/xDr7H/+lS6jWH48rYJvquhmNFG91HrfZGX1qMUgPxfxaZsOX1eqYbX6cda
-	lnyeB8ggKWV6+5UNadrVOFyafXEowZVSevHkIp7HhRI/P5ODlcYlwVk8VK1bydcWYZ1o3UAp
-X-Received: by 2002:a17:906:e114:10b0:c55:c0e1:ef2a with SMTP id a640c23a62f3a-c55e9765e7dmr155720866b.24.1797161692159;
-        Sun, 13 Dec 2026 03:34:52 -0800 (PST)
-Received: from localhost (ip-084-119-181-099.um24.pools.vodafone-ip.de. [84.119.181.99])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017f96d8sm57499266b.66.2026.12.13.03.34.51
+        bh=omGEbBluw//vbqWPnMeY2j7oy1AZcSVnKCfk7AyATHc=;
+        b=UOUkhRR8pIfvQOw4zPZhl/BFeM9q8ZzJ/qnf36SvzZ6QgJIEsjyulW8kJcOVbAlHCR
+         6NO66Z2Mz8BNfb+KBqama6y5FcWHFtv+EfmcXq/PK+uK1twHE8QE/3d5qU+YIpFzbhqx
+         /ZCvAU7mQhWbDXOrFlGlzSj3/+U7MUQZC1tYz4h1B8qmvByr6hBH5En01VODAAObUFDs
+         dHxP3ZxjXxW2VVRLlizwqMkCOburhTC5noF0xQpmRWdtcr8UdkTbEaANkkOSBVEHeRmp
+         c6xiLQ5jL0/WpOW+I+9e1STcUjP4eGZ0epn6yjsWQ7lbbZtxND+rcygoGUtVhFXIJ1VN
+         BQNA==
+X-Forwarded-Encrypted: i=1; AL+hErH1+hAJm6cPNOmsoH4xkkbOVit+S7aq1UFjj9RKKrQdhZvMmJjAIeSv0LklU6hABY6/yT4qcE+rhZ9VXjWPPDmf@lists.infradead.org
+X-Gm-Message-State: AB4q+uHN9IwZ8a2WNlCmPb6xlmQV+5DpK4rMFHRd6m2hsLt89/C97Nwu
+	R1pTpStRQz3qHTrSvXYhMkoZFd0Q4gLr07OW4ztgkh70Qa+XnmiDx/Uw
+X-Gm-Gg: AZFdTZdhoBAUFCNyGwv7SOq7sM0hq+6HWcBWfd77mHVZ5lvYZs+4gVmquuSzlnm6UJt
+	d/9R9YezJzB0XzwAjgOnUhntuuwyDcjnuRR4nIPHhAydzu2PI4MSUXCq8sYFzloaxXT4mdveAmv
+	KUyV9h4H2BERkjIYYF80YgrnnP40dCcOD77h2hFNEmuJixwz4siaS9uJAvB/QZWo/MYR0gyqh5B
+	jV7G/eV2zA8+uest8RPZ9OiyEHSdmDeNcyqrPRtEW0sMFj+Q9tPeTDD1tSiB52yxZdB8MauxV0R
+	G6btfyPZNsZsy6dwAWumTDScJPzwjJfpOBArhfFcIWB/gbCRphOJor+kZJ5Wkhofu9lsPfKBGBe
+	7wlg0PsssPGcU0G73XHcfHyJXygou3UA4FCoxYXZ6EFdLVDPW23S5uKGyc44Z0Ucp+/zkHYh+4w
+	NiDHC+T+nEaEujm5qWT/uhU9uGSV/cO2p72Wjob6Vk+vFotbtjT8C+dH7sLLbg/iaY7fRYKTbpW
+	d90Ysg2pIHFY8oBVq1Y4wE0VqAW0NY6l8J19UT3DfcVYyXZSEFkqnz4RimQsdZcs4T0lc9n0SUg
+	Kyn26K0A16D160qtWmqA3eca7g==
+X-Received: by 2002:a05:6402:28c9:b0:6b8:7d2b:4dcb with SMTP id 4fb4d7f45d1cf-6c3c58f10a8mr1519575a12.14.1797161697387;
+        Sun, 13 Dec 2026 03:34:57 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c407a2dbf0sm1028073a12.0.2026.12.13.03.34.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:51 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:56 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -93,9 +93,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 19/25] wifi: brcmax: add RX calibrations and noise measurement
-Date: Sun, 13 Dec 2026 12:33:54 +0100
-Message-ID: <20261213113411.2139181-20-wafgo01@gmail.com>
+Subject: [RFC PATCH 23/25] wifi: brcmax: add TX path and rate entries
+Date: Sun, 13 Dec 2026 12:33:58 +0100
+Message-ID: <20261213113411.2139181-24-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -103,8 +103,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_033455_063549_077DE1A1 
-X-CRM114-Status: GOOD (  24.83  )
+X-CRM114-CacheID: sfid-20261213_033459_860756_77E57133 
+X-CRM114-Status: GOOD (  28.46  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,1453 +124,1568 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the AFE and DC offset cal, the RX IQ cal and the noise and RSSI
-measurement of the ucode.
+Add TX with one fifo per access category, A-MPDU in the ucode and the
+per station rate and link entries for minstrel_ht (HT, VHT and HE-SU
+rates).
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- .../wireless/broadcom/brcm80211/brcmax/cal.c  | 705 ++++++++++++++++++
- .../broadcom/brcm80211/brcmax/iqcal.c         | 396 ++++++++++
- .../broadcom/brcm80211/brcmax/noise.c         | 316 ++++++++
- 3 files changed, 1417 insertions(+)
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/cal.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/iqcal.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/noise.c
+ .../wireless/broadcom/brcm80211/brcmax/rate.c | 552 ++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/tx.c   | 987 ++++++++++++++++++
+ 2 files changed, 1539 insertions(+)
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rate.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tx.c
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/cal.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/cal.c
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/rate.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/rate.c
 new file mode 100644
-index 000000000000..f3360bc37497
+index 000000000000..cbf66f968796
 --- /dev/null
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/cal.c
-@@ -0,0 +1,705 @@
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/rate.c
+@@ -0,0 +1,552 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * RX init for AC PHY rev 51: RF sequencer, carrier search hold, AFE cal
-+ * and DC cal (idac and DC offset loops).
-+ *
-+ * The register setup of the cals is in the firmware file (SEQ_RX_S0/S1).
-+ * Mark ops split it into parts; the cal starts, pulses and polls between
-+ * the parts are done here.
++ * Rate entries for stations. Each station has two entries in the rate
++ * memory, one for the rates of mac80211 rate control and one for its
++ * probe frames. An entry holds up to four rate blocks. The ucode starts
++ * with block 0 and falls back to the next block after the short fallback
++ * limit, up to the block marked as last.
 + */
 +
 +#include <linux/bitfield.h>
-+#include <linux/delay.h>
++#include <linux/io.h>
 +#include <linux/iopoll.h>
-+#include <linux/lockdep.h>
++#include <linux/unaligned.h>
++#include <net/mac80211.h>
 +
 +#include "brcmax.h"
 +#include "regs.h"
 +
-+#define ACPHY_BBCONFIG		0x001
-+#define  BBCONFIG_RESETCCA	BIT(14)
-+#define ACPHY_CLASSIFIER	0x140
-+#define  CLASSIFIER_SEL		GENMASK(2, 0)
-+#define ACPHY_RXCORE_CLS	0x160
-+#define  RXCORE_CLS_MASK	GENMASK(3, 0)
-+#define ACPHY_DCC_CTL		0x164
-+#define  DCC_START		BIT(15)
-+#define ACPHY_DCC_MISC		0x180
-+#define  DCC_MISC_IDACC_OK	BIT(14)
-+#define ACPHY_CRS_HOLD		0x339
-+#define ACPHY_RFSEQ_MODE	0x400
-+#define  RFSEQ_MODE_OVR		(BIT(1) | BIT(0))
-+#define ACPHY_CORE_MASK		0x401
-+#define  CORE_MASK_RX		GENMASK(7, 4)
-+#define ACPHY_RFSEQ_TRIG	0x402
-+#define ACPHY_RFSEQ_STATUS	0x403
++#define RB_RTS_OFDM		BIT(0)
++#define RB_LAST			BIT(5)
++#define RB_RTS_RATE		GENMASK(11, 8)
 +
-+/* per core registers, core 1 is core 0 + 0x200 (PHY and radio) */
-+#define CORE_OFS(c)		((c) * 0x200)
-+#define ACPHY_CRS_CTL(c)	(0x6d4 + CORE_OFS(c))
-+#define ACPHY_DCC_EN(c)		(0x745 + CORE_OFS(c))
-+#define ACPHY_IDACC_CTL(c)	(0x754 + CORE_OFS(c))
-+#define ACPHY_IDACC_ST0(c)	(0x759 + CORE_OFS(c))
-+#define ACPHY_IDACC_ST1(c)	(0x75a + CORE_OFS(c))
-+#define ACPHY_ELNA_DC0(c)	(0x75b + CORE_OFS(c))
-+#define ACPHY_DCC_BW(c)		(0x7c1 + CORE_OFS(c))
-+#define ACPHY_DCC_CFG(c)	(0x7c7 + CORE_OFS(c))
-+#define ACPHY_DCOE_CTL(c)	(0x7cd + CORE_OFS(c))
-+#define ACPHY_DCC_SEL(c)	(0x7ce + CORE_OFS(c))
-+#define ACPHY_DCC_TBL_CTL(c)	(0x7cf + CORE_OFS(c))
-+#define  DCC_TBL_WR_DIS		BIT(12)
-+#define ACPHY_ELNA_DC1(c)	(0x7fb + CORE_OFS(c))
-+#define ACPHY_DCOE_ST(c, i)	(0x1760 + CORE_OFS(c) + (i))
-+#define ACPHY_ELNA_GAIN(c)	(0x1766 + CORE_OFS(c))
-+#define ACPHY_DCC_TBL(c, n)	(0x140 + 0x20 * (c) + (n))
++#define PC0_FT			GENMASK(2, 0)
++#define  FT_CCK			0
++#define  FT_OFDM		1
++#define  FT_HT			2
++#define  FT_VHT			3
++#define  FT_HE			4	/* bits 4:3 = 0: HE-SU */
++#define PC0_40			0x0040	/* always set by vendor */
++#define PC0_SHORTPRE		BIT(7)
++#define PC0_RATE		GENMASK(14, 8)
++#define PC2_CORES		0x0003
 +
-+#define RADIO_AFE_CTL(c)	(0x0a2 + CORE_OFS(c))
-+#define RADIO_AFE_CFG(c)	(0x0a3 + CORE_OFS(c))
-+#define RADIO_AFE_CLK(c)	(0x0a5 + CORE_OFS(c))
-+#define RADIO_AFE_ST(c)		(0x0c0 + CORE_OFS(c))
-+#define RADIO_LNA_DC(c)		(0x1f1 + CORE_OFS(c))
-+#define RADIO_TIA_DC(c)		(0x1f2 + CORE_OFS(c))
-+#define RADIO_TIA_DC2(c)	(0x1f6 + CORE_OFS(c))
++#define HTSIG1_CBW40		BIT(7)
++#define HTSIG3_FIXED		0x07	/* smoothing, not sounding, reserved */
++#define HTSIG3_SGI		BIT(7)
++#define VHTA1_BW		GENMASK(1, 0)
++#define VHTA1_FIXED		(BIT(2) | BIT(23))
++#define VHTA1_GID_AP		(63 << 4)
++#define VHTA1_NSTS		GENMASK(12, 10)
++#define VHTA2_SGI		BIT(0)
++/* HE-SU SIG-A of an AP in PLCP bytes 0..5, as vendor wlc_compute_he_plcp */
++#define HESIGA0_FIXED		0x03	/* HE-SU, beam change, DL */
++#define HESIGA0_MCS		GENMASK(6, 3)
++#define HESIGA1_FIXED		0x40	/* reserved bit */
++#define HESIGA2_BW		GENMASK(4, 3)
++#define HESIGA2_GI		GENMASK(6, 5)
++#define HESIGA2_NSTS0		BIT(7)
++#define HESIGA3_FIXED		0xfc	/* TXOP unspecified */
++#define HESIGA4_FIXED		0x01
++#define HESIGA4_LDPC		BIT(1)
++#define HESIGA5_FIXED		0x01
++#define HE_GI_2LTF_08		1
++#define HE_GI_2LTF_16		2
++#define VHTA2_MCS		GENMASK(7, 4)
++#define VHTA2_FIXED		BIT(9)
 +
-+#define BRCMAX_TBL_IQLOCAL	0x32
-+#define BRCMAX_RFSEQ_TRIES	20000		/* 10 us each, as vendor */
-+#define BRCMAX_AFECAL_TRIES	10
-+#define BRCMAX_AFECAL_POLLS	400		/* 10 us each, as vendor */
-+#define BRCMAX_DCC_TRIES	7
-+#define BRCMAX_DCC_WAIT		300		/* us, 20/40 MHz */
-+#define BRCMAX_DCC_WAIT_80	700
++#define PWR_UNUSED		0x7e	/* other bandwidths */
++#define BWFB_NONE		3	/* no dynamic bandwidth fallback */
 +
-+/* parts of SEQ_RX_S0/S1, between the mark ops */
-+enum {
-+	RX_AFE_HEAD = 1,	/* after resetcca */
-+	RX_AFE_CORE0,		/* after RX2TX, bbmult 0, cache save */
-+	RX_AFE_CORE1,
-+	RX_AFE_TAIL,		/* after TX2RX: txdac, overrides off */
-+	RX_DC_INIT,		/* phy_ac_dccal_init */
-+	RX_DC_TIA,		/* init_tia, DC cal head */
-+	RX_DC_HEAD0,
-+	RX_DC_HEAD1,
-+	RX_DC_DIG0,		/* digcorr_init core 0 */
-+	RX_DC_DIG0_B,
-+	RX_DC_DIG1,
-+	RX_DC_DIG1_B,
-+	RX_DC_TAIL,		/* bwspecific, presets */
-+};
++/* link entry */
++#define LE_BSS_ADD		BIT(5)	/* in byte 0, first write only */
++#define LE_VALID		BIT(7)	/* byte 1 */
++#define LE_AID_VALID		BIT(15)
++#define LE_KEY			4	/* le16: CCMP key of the link */
++#define LE_BW			6	/* byte: bandwidth of the station */
++#define LE_BW_MASK		GENMASK(4, 3)
 +
-+static const struct brcmax_fw_sect *brcmax_rx_seq(struct brcmax *bx)
++/* MAC request to the PSMx, parameters in SHMX */
++#define M_MACREQ_CMD		0x1c0
++#define  MACREQ_DONE		BIT(1)
++#define  MACREQ_CMD_UPD		1
++#define  MACREQ_CMD_ADD		9
++#define M_MACREQ_TYPE		0x1c2
++#define  MACREQ_TYPE_UPD	0
++#define  MACREQ_TYPE_ADD	7
++#define M_MACREQ_NPARAM		0x1c6
++#define M_MACREQ_PARAM		0x1c8
++#define M_LINK_UPD		0xf6	/* SHMX, set after a link write */
++
++#define OFDM_6M			0xb
++#define CCK_1M			10
++
++static u8 brcmax_ofdm_code(u16 bitrate)
 +{
-+	return &bx->fw[bx->slice ? BRCMAX_FW_SEQ_RX_S1 : BRCMAX_FW_SEQ_RX_S0];
-+}
++	static const struct {
++		u16 bitrate;
++		u8 code;
++	} t[] = {
++		{ 60, 0xb }, { 90, 0xf }, { 120, 0xa }, { 180, 0xe },
++		{ 240, 0x9 }, { 360, 0xd }, { 480, 0x8 }, { 540, 0xc },
++	};
++	int i;
 +
-+static int brcmax_rx_part(struct brcmax *bx, unsigned int part)
-+{
-+	return brcmax_seq_run_part(bx, brcmax_rx_seq(bx), part);
-+}
-+
-+static void brcmax_phy_pulse(struct brcmax *bx, u16 reg, u16 bit)
-+{
-+	brcmax_phy_mod(bx, reg, bit, bit);
-+	brcmax_phy_mod(bx, reg, bit, 0);
-+}
-+
-+static const struct {
-+	u16 trig;
-+	u16 done;
-+	const char *name;
-+} brcmax_rfseq_cmd[] = {
-+	[BRCMAX_RFSEQ_RX2TX] = { BIT(0), BIT(0), "rx2tx" },
-+	[BRCMAX_RFSEQ_TX2RX] = { BIT(1), BIT(1), "tx2rx" },
-+	[BRCMAX_RFSEQ_RESET2RX] = { BIT(5), BIT(5), "reset2rx" },
-+};
-+
-+int brcmax_rfseq(struct brcmax *bx, enum brcmax_rfseq cmd)
-+{
-+	u16 mode, stall, ctl, v;
-+	int ret;
-+
-+	lockdep_assert_held(&bx->lock);
-+	if (cmd >= ARRAY_SIZE(brcmax_rfseq_cmd))
-+		return -EINVAL;
-+
-+	mode = brcmax_phy_read(bx, ACPHY_RFSEQ_MODE);
-+	stall = brcmax_phy_read(bx, ACPHY_STALL_CTL);
-+	ctl = brcmax_r16(bx, D11_PHY_CTL);
-+
-+	brcmax_w16(bx, D11_PHY_CTL, PHY_CTL_CLK_EN | PHY_CTL_FORCE_CLK);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS | BIT(0),
-+		       ACPHY_STALL_DIS | BIT(0));
-+	udelay(1);
-+	brcmax_phy_mod(bx, ACPHY_RFSEQ_MODE, RFSEQ_MODE_OVR, RFSEQ_MODE_OVR);
-+	brcmax_phy_mod(bx, ACPHY_RFSEQ_TRIG, brcmax_rfseq_cmd[cmd].trig,
-+		       brcmax_rfseq_cmd[cmd].trig);
-+	ret = read_poll_timeout_atomic(brcmax_phy_read, v,
-+				       !(v & brcmax_rfseq_cmd[cmd].done), 10,
-+				       10 * BRCMAX_RFSEQ_TRIES, false, bx,
-+				       ACPHY_RFSEQ_STATUS);
-+
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS | BIT(0), stall);
-+	udelay(1);
-+	brcmax_w16(bx, D11_PHY_CTL, ctl);
-+	brcmax_phy_write(bx, ACPHY_RFSEQ_MODE, mode);
-+
-+	if (ret) {
-+		dev_err(&bx->core->dev, "rfseq %s timed out, status %#x\n",
-+			brcmax_rfseq_cmd[cmd].name, v);
-+		return -EIO;
-+	}
++	for (i = 0; i < ARRAY_SIZE(t); i++)
++		if (t[i].bitrate == bitrate)
++			return t[i].code;
 +	return 0;
 +}
 +
-+void brcmax_resetcca(struct brcmax *bx)
++/* power backoff in 0.5 dB steps; vendor: 6M 0, 1M 2.5 dB */
++static u8 brcmax_mcs_backoff(unsigned int mcs)
 +{
-+	u16 ctl;
++	static const u8 t[10] = { 0, 0, 0, 2, 2, 4, 4, 6, 8, 8 };
 +
-+	lockdep_assert_held(&bx->lock);
-+	ctl = brcmax_r16(bx, D11_PHY_CTL);
-+	if (!(ctl & PHY_CTL_CLK_EN))
-+		udelay(1);
-+	udelay(1);
-+	brcmax_w16(bx, D11_PHY_CTL, PHY_CTL_CLK_EN | PHY_CTL_FORCE_CLK);
-+	udelay(1);
-+	brcmax_phy_mod(bx, ACPHY_BBCONFIG, BBCONFIG_RESETCCA,
-+		       BBCONFIG_RESETCCA);
-+	udelay(1);
-+	brcmax_phy_mod(bx, ACPHY_BBCONFIG, BBCONFIG_RESETCCA, 0);
-+	fsleep(10);
-+	brcmax_w16(bx, D11_PHY_CTL, PHY_CTL_CLK_EN);
-+	udelay(2);
-+	brcmax_w16(bx, D11_PHY_CTL, ctl);
-+	brcmax_phy_mod(bx, ACPHY_RFSEQ_MODE, BIT(1), 0);
++	return t[min(mcs, 9U)];
 +}
 +
-+/* OFDM carrier sense enables of both cores */
-+static const u16 brcmax_ofdm_crs[] = {
-+	0x167d, 0x167c, 0x167f, 0x167e, 0x187d, 0x187c, 0x187f, 0x187e,
-+};
-+
-+/* Hold the PHY in carrier search during cals, nests like the vendor driver */
-+void brcmax_stay_in_cs(struct brcmax *bx, bool on)
++/*
++ * HE-SU with the MCS, NSS and bw of a VHT rate from minstrel_ht. 2xLTF with
++ * 0.8 us GI for SGI, else 1.6 us. The vendor driver uses LDPC above 20 MHz.
++ */
++static void brcmax_he_plcp(struct brcmax *bx, int mcs, int nss, u8 bw,
++			   bool sgi, u8 *b)
 +{
-+	unsigned int i, c;
++	b[2] = HESIGA0_FIXED | FIELD_PREP(HESIGA0_MCS, mcs);
++	b[3] = HESIGA1_FIXED | bx->he_color;
++	b[4] = FIELD_PREP(HESIGA2_BW, bw) |
++	       FIELD_PREP(HESIGA2_GI, sgi ? HE_GI_2LTF_08 : HE_GI_2LTF_16) |
++	       ((nss - 1) & 1 ? HESIGA2_NSTS0 : 0);
++	b[5] = HESIGA3_FIXED | (nss - 1) >> 1;
++	b[6] = HESIGA4_FIXED | (bw != BRCMAX_BW_20 ? HESIGA4_LDPC : 0);
++	b[7] = HESIGA5_FIXED;
++}
 +
-+	lockdep_assert_held(&bx->lock);
-+	if (on) {
-+		if (bx->cs_count++)
-+			return;
++/* one 32 byte rate block; false if the rate is not supported */
++static bool brcmax_rate_block(struct brcmax *bx,
++			      const struct ieee80211_tx_rate *r, bool he, u8 *b)
++{
++	u16 pc0, flags;
++	u8 p, code, bw;
++	u32 a1, a2;
++	int mcs, nss;
++
++	memset(b, 0, BRCMAX_RATE_BLK);
++	if (r->flags & IEEE80211_TX_RC_80_MHZ_WIDTH)
++		bw = BRCMAX_BW_80;
++	else if (r->flags & IEEE80211_TX_RC_40_MHZ_WIDTH)
++		bw = BRCMAX_BW_40;
++	else
++		bw = BRCMAX_BW_20;
++	if (r->flags & IEEE80211_TX_RC_VHT_MCS) {
++		mcs = ieee80211_rate_get_vht_mcs(r);
++		nss = ieee80211_rate_get_vht_nss(r);
++		if (mcs > 9 || nss < 1 || nss > BRCMAX_NCORES)
++			return false;
++		if (he) {
++			brcmax_he_plcp(bx, mcs, nss, bw,
++				       r->flags & IEEE80211_TX_RC_SHORT_GI, b);
++			pc0 = FT_HE | FIELD_PREP(PC0_RATE, (nss - 1) << 4 | mcs);
++			p = brcmax_mcs_backoff(mcs);
++			goto common;
++		}
++		a1 = VHTA1_FIXED | VHTA1_GID_AP | FIELD_PREP(VHTA1_BW, bw) |
++		     FIELD_PREP(VHTA1_NSTS, nss - 1);
++		a2 = VHTA2_FIXED | FIELD_PREP(VHTA2_MCS, mcs);
++		if (r->flags & IEEE80211_TX_RC_SHORT_GI)
++			a2 |= VHTA2_SGI;
++		b[2] = a1;
++		b[3] = a1 >> 8;
++		b[4] = a1 >> 16;
++		b[5] = a2;
++		b[6] = a2 >> 8;
++		pc0 = FT_VHT | FIELD_PREP(PC0_RATE, (nss - 1) << 4 | mcs);
++		p = brcmax_mcs_backoff(mcs);
++	} else if (r->flags & IEEE80211_TX_RC_MCS) {
++		mcs = r->idx;
++		if (mcs >= 8 * BRCMAX_NCORES)
++			return false;
++		b[2] = mcs;
++		if (bw == BRCMAX_BW_40)
++			b[2] |= HTSIG1_CBW40;
++		b[5] = HTSIG3_FIXED;
++		if (r->flags & IEEE80211_TX_RC_SHORT_GI)
++			b[5] |= HTSIG3_SGI;
++		pc0 = FT_HT | FIELD_PREP(PC0_RATE, mcs);
++		p = brcmax_mcs_backoff(mcs % 8);
 +	} else {
-+		if (WARN_ON_ONCE(!bx->cs_count) || --bx->cs_count)
-+			return;
-+	}
++		u16 br;
 +
-+	brcmax_phy_mod(bx, ACPHY_CLASSIFIER, CLASSIFIER_SEL,
-+		       on ? 4 : bx->slice ? 6 : 7);
-+	for (i = 0; i < ARRAY_SIZE(brcmax_ofdm_crs); i++)
-+		brcmax_phy_mod(bx, brcmax_ofdm_crs[i], BIT(4), on ? 0 : BIT(4));
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_phy_mod(bx, ACPHY_CRS_CTL(c), BIT(14),
-+			       on ? BIT(14) : 0);
-+	if (on) {
-+		bx->cs_save = brcmax_phy_read(bx, ACPHY_CRS_HOLD);
-+		brcmax_phy_write(bx, ACPHY_CRS_HOLD, 0);
-+	} else {
-+		brcmax_phy_write(bx, ACPHY_CRS_HOLD, bx->cs_save);
-+	}
-+}
-+
-+/* RF control and AFE overrides in RX state (all off but the RX defaults) */
-+static const struct {
-+	u16 reg;
-+	u16 val;
-+} brcmax_rfctrl_rx_ovr[] = {
-+	{ 0x720, 0 }, { 0x721, 0 }, { 0x725, 0x241 }, { 0x726, 0 },
-+	{ 0x728, 0x80 }, { 0x729, 0 }, { 0x739, 0x1 }, { 0x73a, 0x88 },
-+	{ 0x73e, 0 }, { 0x747, 0xc67f },
-+};
-+
-+void brcmax_rfctrl_rx(struct brcmax *bx)
-+{
-+	unsigned int i, c;
-+
-+	lockdep_assert_held(&bx->lock);
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		for (i = 0; i < ARRAY_SIZE(brcmax_rfctrl_rx_ovr); i++)
-+			brcmax_phy_write(bx, brcmax_rfctrl_rx_ovr[i].reg +
-+					 CORE_OFS(c),
-+					 brcmax_rfctrl_rx_ovr[i].val);
-+}
-+
-+/* TX baseband multiplier of each core, iqlocal table */
-+static const u16 brcmax_bbmult_off[BRCMAX_NCORES][2] = {
-+	{ 0x63, 0x73 }, { 0x67, 0x77 },
-+};
-+
-+/* radio registers the AFE cal setup changes (reg cache id 6) */
-+static const u16 brcmax_afecal_save[] = { 0xc2, 0x9f, 0x4c, 0x4d };
-+
-+/* Start the AFE cal of one core and wait for its done bits */
-+static int brcmax_afecal_core(struct brcmax *bx, unsigned int c)
-+{
-+	unsigned int t, p;
-+	u16 st = 0;
-+
-+	for (t = 0; t < BRCMAX_AFECAL_TRIES; t++) {
-+		if (t) {
-+			/* redo the clock setup, like the vendor driver */
-+			brcmax_radio_mod(bx, RADIO_AFE_CFG(c), BIT(8), 0);
-+			brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(3), 0);
-+			brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(2), 0);
-+			brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(9), 0);
-+			brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(7), 0);
-+			fsleep(100);
-+			brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(9), BIT(9));
-+			brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(7), BIT(7));
-+			fsleep(100);
-+			brcmax_radio_mod(bx, RADIO_AFE_CLK(c), 0x180, 0x180);
-+			brcmax_radio_mod(bx, RADIO_AFE_CLK(c), 0x18, 0x18);
-+			udelay(1);
-+		}
-+		brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(3), BIT(3));
-+		brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(2), BIT(2));
-+		udelay(5);
-+		for (p = 0; p <= BRCMAX_AFECAL_POLLS; p++) {
-+			if (p)
-+				usleep_range(10, 20);
-+			st = brcmax_radio_read(bx, RADIO_AFE_ST(c));
-+			if ((st & 0x6) == 0x6)
-+				goto done;
++		if (r->idx < 0 || r->idx >= bx->sband.n_bitrates)
++			return false;
++		br = bx->sband.bitrates[r->idx].bitrate;
++		code = brcmax_ofdm_code(br);
++		if (code) {
++			b[2] = code;
++			pc0 = FT_OFDM | FIELD_PREP(PC0_RATE, code);
++			p = 0;
++		} else {
++			/* CCK: the code is the rate in 100 kbit/s */
++			b[2] = br;
++			b[3] = 0x04;	/* locked clocks */
++			pc0 = FT_CCK | FIELD_PREP(PC0_RATE, br);
++			if (r->flags & IEEE80211_TX_RC_USE_SHORT_PREAMBLE)
++				pc0 |= PC0_SHORTPRE;
++			p = 5;
 +		}
 +	}
-+	/* the vendor driver marks the core and goes on */
-+	brcmax_radio_mod(bx, RADIO_AFE_CFG(c), BIT(9), BIT(9));
-+	dev_err(&bx->core->dev, "AFE cal core %u timed out, status %#x\n",
-+		c, st);
-+	st = 0;
-+done:
-+	if (st)
-+		brcmax_radio_mod(bx, RADIO_AFE_CFG(c), BIT(9), 0);
-+	brcmax_radio_mod(bx, RADIO_AFE_CFG(c), BIT(8), BIT(8));
-+	brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(1), 0);
-+	brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(3), 0);
-+	brcmax_radio_mod(bx, RADIO_AFE_CTL(c), BIT(2), 0);
-+	return st ? 0 : -ETIMEDOUT;
++common:
++	pc0 |= PC0_40;
++	p <<= 1;
++
++	/* RTS/CTS rate, not used without RTS */
++	if (bx->sband.band == NL80211_BAND_2GHZ)
++		flags = FIELD_PREP(RB_RTS_RATE, CCK_1M);
++	else
++		flags = FIELD_PREP(RB_RTS_RATE, OFDM_6M) | RB_RTS_OFDM;
++	put_unaligned_le16(flags, b);
++	put_unaligned_le16(pc0, b + 8);
++	b[10] = brcmax_phyctl1(bx->chanspec, bw);
++	put_unaligned_le16(PC2_CORES, b + 12);
++	b[14] = p;
++	b[15] = p;
++	b[16] = p;
++	b[17] = p;
++	/* power per bandwidth: 20/40/80/160 at +20, 20/40/80 at +26 */
++	memset(b + 20, PWR_UNUSED, 4);
++	b[20 + bw] = p;
++	put_unaligned_le16(BWFB_NONE, b + 24);
++	memset(b + 26, PWR_UNUSED, 6);
++	b[26 + 2 * bw] = p;
++	return true;
 +}
 +
-+/*
-+ * The cal runs in RX2TX state; the TX baseband multiplier is 0 before
-+ * that, so nothing is sent. -ETIMEDOUT: a core did not finish (the vendor goes
-+ * on), other errors are hard ones (e.g. -EIO from a stuck RFSeq).
-+ */
-+int brcmax_afecal(struct brcmax *bx)
++/* tx->lock held. Build the entry in the BME buffer and copy it at once. */
++static void brcmax_rate_entry_write(struct brcmax *bx, unsigned int idx,
++				    struct brcmax_rentry *e)
 +{
-+	u16 bbmult[BRCMAX_NCORES][2];
-+	u16 cache[BRCMAX_NCORES][ARRAY_SIZE(brcmax_afecal_save)];
-+	unsigned int c, i;
-+	int ret, back, err = 0;
++	u8 *m = bx->tx.bme_buf;
++	int i, n = 0;
 +
-+	lockdep_assert_held(&bx->lock);
-+	brcmax_resetcca(bx);
-+	ret = brcmax_rx_part(bx, RX_AFE_HEAD);
-+	if (ret)
-+		return ret;
-+
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		for (i = 0; i < 2; i++) {
-+			bbmult[c][i] = brcmax_tbl_read(bx, BRCMAX_TBL_IQLOCAL,
-+						       brcmax_bbmult_off[c][i],
-+						       16);
-+			brcmax_tbl_write(bx, BRCMAX_TBL_IQLOCAL,
-+					 brcmax_bbmult_off[c][i], 16, 0);
-+		}
-+	ret = brcmax_rfseq(bx, BRCMAX_RFSEQ_RX2TX);
-+	if (!ret) {
-+		for (c = 0; c < BRCMAX_NCORES; c++)
-+			for (i = 0; i < ARRAY_SIZE(brcmax_afecal_save); i++)
-+				cache[c][i] = brcmax_radio_read(bx, CORE_OFS(c) +
-+								brcmax_afecal_save[i]);
-+
-+		for (c = 0; c < BRCMAX_NCORES && !ret; c++) {
-+			ret = brcmax_rx_part(bx, RX_AFE_CORE0 + c);
-+			if (!ret)
-+				err = brcmax_afecal_core(bx, c) ?: err;
-+		}
-+
-+		for (c = 0; c < BRCMAX_NCORES; c++)
-+			for (i = 0; i < ARRAY_SIZE(brcmax_afecal_save); i++)
-+				brcmax_radio_write(bx, CORE_OFS(c) +
-+						   brcmax_afecal_save[i],
-+						   cache[c][i]);
-+	}
-+
-+	/* back to RX also after a failed RX2TX; if that fails, TX stays off */
-+	back = brcmax_rfseq(bx, BRCMAX_RFSEQ_TX2RX);
-+	if (back)
-+		return ret ?: back;
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		for (i = 0; i < 2; i++)
-+			brcmax_tbl_write(bx, BRCMAX_TBL_IQLOCAL,
-+					 brcmax_bbmult_off[c][i], 16,
-+					 bbmult[c][i]);
-+	if (ret)
-+		return ret;
-+	ret = brcmax_rx_part(bx, RX_AFE_TAIL);
-+	return ret ?: err;
-+}
-+
-+/*
-+ * Clear the DC cal tables (idac 0x141, dcoe 0x142, digital correction
-+ * 0x149) inside their write window. digcorr also clears 0x149.
-+ */
-+static void brcmax_dcc_tbl_clear(struct brcmax *bx, unsigned int c,
-+				 bool digcorr)
-+{
-+	static const u8 len[] = { [1] = 0x24, [2] = 0x18, [9] = 0x18 };
-+	unsigned int n, i;
-+
-+	brcmax_phy_mod(bx, ACPHY_DCC_TBL_CTL(c), DCC_TBL_WR_DIS, 0);
-+	for (n = 1; n < ARRAY_SIZE(len); n++) {
-+		if (!len[n] || (n == 9 && !digcorr))
-+			continue;
-+		for (i = 0; i < len[n]; i++)
-+			brcmax_tbl_write(bx, ACPHY_DCC_TBL(c, n), i, 32, 0);
-+	}
-+	brcmax_phy_mod(bx, ACPHY_DCC_TBL_CTL(c), DCC_TBL_WR_DIS,
-+		       DCC_TBL_WR_DIS);
-+}
-+
-+static void brcmax_dcc_start(struct brcmax *bx)
-+{
-+	brcmax_phy_mod(bx, ACPHY_DCC_CTL, DCC_START, DCC_START);
-+	fsleep(10);
-+	brcmax_phy_mod(bx, ACPHY_DCC_CTL, DCC_START, 0);
-+	fsleep(bx->bw == BRCMAX_BW_80 ? BRCMAX_DCC_WAIT_80 : BRCMAX_DCC_WAIT);
-+}
-+
-+static bool brcmax_idacc_done(struct brcmax *bx, unsigned int c)
-+{
-+	return brcmax_phy_read(bx, ACPHY_IDACC_ST0(c)) == 0xffff &&
-+	       (brcmax_phy_read(bx, ACPHY_IDACC_ST1(c)) & 0xff) == 0xff;
-+}
-+
-+static bool brcmax_dcoe_done(struct brcmax *bx, unsigned int c)
-+{
-+	return brcmax_phy_read(bx, ACPHY_DCOE_ST(c, 0)) == 0xffff &&
-+	       brcmax_phy_read(bx, ACPHY_DCOE_ST(c, 1)) == 0xffff &&
-+	       brcmax_phy_read(bx, ACPHY_DCOE_ST(c, 2)) == 0xf;
-+}
-+
-+/* idac cal: up to 7 runs until all cores report done */
-+static int brcmax_dcc_idacc(struct brcmax *bx)
-+{
-+	unsigned int c, t, done = 0;
-+
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		brcmax_phy_mod(bx, ACPHY_IDACC_CTL(c), BIT(4), BIT(4));
-+		brcmax_phy_mod(bx, ACPHY_DCC_SEL(c), BIT(0), 0);
-+	}
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		brcmax_phy_mod(bx, ACPHY_DCC_EN(c), BIT(2), BIT(2));
-+		brcmax_phy_mod(bx, ACPHY_DCC_EN(c), BIT(0), BIT(0));
-+		brcmax_phy_mod(bx, ACPHY_DCC_CFG(c), BIT(15), 0);
-+	}
-+	for (t = 0; t < BRCMAX_DCC_TRIES && done < BRCMAX_NCORES; t++) {
-+		for (c = 0; c < BRCMAX_NCORES; c++)
-+			brcmax_phy_pulse(bx, ACPHY_IDACC_CTL(c), BIT(0));
-+		brcmax_dcc_start(bx);
-+		for (c = 0, done = 0; c < BRCMAX_NCORES; c++) {
-+			if (brcmax_idacc_done(bx, c))
-+				done++;
-+			else if (t == BRCMAX_DCC_TRIES - 1)
-+				brcmax_phy_mod(bx, ACPHY_DCC_MISC,
-+					       DCC_MISC_IDACC_OK, 0);
-+		}
-+	}
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_phy_mod(bx, ACPHY_DCC_SEL(c), BIT(0), BIT(0));
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_phy_mod(bx, ACPHY_DCC_EN(c), BIT(0), 0);
-+
-+	if (done < BRCMAX_NCORES) {
-+		dev_warn(&bx->core->dev, "idac cal not done: %#x %#x / %#x %#x\n",
-+			 brcmax_phy_read(bx, ACPHY_IDACC_ST0(0)),
-+			 brcmax_phy_read(bx, ACPHY_IDACC_ST1(0)),
-+			 brcmax_phy_read(bx, ACPHY_IDACC_ST0(1)),
-+			 brcmax_phy_read(bx, ACPHY_IDACC_ST1(1)));
-+		return -ETIMEDOUT;
-+	}
-+	return 0;
-+}
-+
-+/* DC offset estimation: up to 7 runs until all cores report done */
-+static int brcmax_dcc_dcoe(struct brcmax *bx)
-+{
-+	unsigned int c, t, done = 0;
-+
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		brcmax_phy_mod(bx, ACPHY_IDACC_CTL(c), BIT(4), 0);
-+		brcmax_phy_mod(bx, ACPHY_DCC_SEL(c), BIT(0), BIT(0));
-+	}
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		/* 5 GHz only */
-+		if (bx->slice) {
-+			brcmax_radio_mod(bx, RADIO_LNA_DC(c), BIT(11), 0);
-+			brcmax_radio_mod(bx, RADIO_TIA_DC2(c), BIT(12),
-+					 BIT(12));
-+		}
-+		brcmax_radio_mod(bx, RADIO_TIA_DC(c), BIT(11), 0);
-+		brcmax_phy_mod(bx, ACPHY_DCC_EN(c), BIT(2), BIT(2));
-+		brcmax_phy_mod(bx, ACPHY_DCC_EN(c), BIT(0), BIT(0));
-+		brcmax_phy_mod(bx, ACPHY_DCC_CFG(c), BIT(15), 0);
-+	}
-+	for (t = 0; t < BRCMAX_DCC_TRIES && done < BRCMAX_NCORES; t++) {
-+		for (c = 0; c < BRCMAX_NCORES; c++)
-+			brcmax_phy_pulse(bx, ACPHY_DCOE_CTL(c), BIT(15));
-+		brcmax_dcc_start(bx);
-+		for (c = 0, done = 0; c < BRCMAX_NCORES; c++) {
-+			if (brcmax_dcoe_done(bx, c))
-+				done++;
-+			else if (t == BRCMAX_DCC_TRIES - 1)
-+				brcmax_phy_mod(bx, ACPHY_DCC_MISC,
-+					       DCC_MISC_IDACC_OK, 0);
-+		}
-+	}
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_phy_mod(bx, ACPHY_IDACC_CTL(c), BIT(4), BIT(4));
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		brcmax_radio_mod(bx, RADIO_TIA_DC2(c), BIT(12), 0);
-+		brcmax_radio_mod(bx, RADIO_TIA_DC(c), BIT(11), BIT(11));
-+		brcmax_phy_mod(bx, ACPHY_DCC_EN(c), BIT(0), 0);
-+	}
-+
-+	if (done < BRCMAX_NCORES) {
-+		dev_warn(&bx->core->dev, "DC offset cal not done: %#x %#x %#x / %#x %#x %#x\n",
-+			 brcmax_phy_read(bx, ACPHY_DCOE_ST(0, 0)),
-+			 brcmax_phy_read(bx, ACPHY_DCOE_ST(0, 1)),
-+			 brcmax_phy_read(bx, ACPHY_DCOE_ST(0, 2)),
-+			 brcmax_phy_read(bx, ACPHY_DCOE_ST(1, 0)),
-+			 brcmax_phy_read(bx, ACPHY_DCOE_ST(1, 1)),
-+			 brcmax_phy_read(bx, ACPHY_DCOE_ST(1, 2)));
-+		return -ETIMEDOUT;
-+	}
-+	return 0;
-+}
-+
-+/*
-+ * DC cal init and DC cal. A loop that does not finish is only reported,
-+ * the vendor also goes on then; the return value is -ETIMEDOUT in that case.
-+ * Order like the vendor driver: idacc, dcoe, eLNA preset, idacc.
-+ */
-+int brcmax_dccal(struct brcmax *bx)
-+{
-+	unsigned int c;
-+	int ret, err;
-+	u16 stall;
-+
-+	lockdep_assert_held(&bx->lock);
-+	ret = brcmax_rx_part(bx, RX_DC_INIT);
-+	if (ret)
-+		return ret;
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_dcc_tbl_clear(bx, c, false);
-+
-+	stall = brcmax_phy_read(bx, ACPHY_STALL_CTL);
-+	ret = brcmax_rx_part(bx, RX_DC_TIA);
-+	if (ret)
-+		goto out_stall;
-+	brcmax_stay_in_cs(bx, true);
-+
-+	for (c = 0; c < BRCMAX_NCORES && !ret; c++) {
-+		ret = brcmax_rx_part(bx, RX_DC_HEAD0 + c);
-+		brcmax_phy_pulse(bx, ACPHY_IDACC_CTL(c), BIT(0));
-+		brcmax_phy_pulse(bx, ACPHY_DCOE_CTL(c), BIT(15));
-+	}
-+	for (c = 0; c < BRCMAX_NCORES && !ret; c++) {
-+		ret = brcmax_rx_part(bx, RX_DC_DIG0 + 2 * c);
-+		if (ret)
++	memset(m, 0, BRCMAX_RATE_USED);
++	for (i = 0; i < e->n; i++) {
++		if (!brcmax_rate_block(bx, &e->r[i], e->he,
++				       m + 4 + i * BRCMAX_RATE_BLK))
 +			break;
-+		brcmax_phy_pulse(bx, ACPHY_DCOE_CTL(c), BIT(15));
-+		ret = brcmax_rx_part(bx, RX_DC_DIG0_B + 2 * c);
-+		brcmax_phy_pulse(bx, ACPHY_IDACC_CTL(c), BIT(0));
-+		brcmax_dcc_tbl_clear(bx, c, true);
++		n++;
 +	}
-+	ret = ret ?: brcmax_rx_part(bx, RX_DC_TAIL);
-+	if (ret)
-+		goto out;
-+
-+	err = brcmax_dcc_idacc(bx);
-+	err = brcmax_dcc_dcoe(bx) ?: err;
-+	/* both slices have an external LNA */
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		brcmax_phy_write(bx, ACPHY_ELNA_DC1(c), 0xe001);
-+		brcmax_phy_write(bx, ACPHY_ELNA_DC0(c), 0xe001);
-+		brcmax_phy_mod(bx, ACPHY_ELNA_GAIN(c), 0x7000, 0x1000);
-+		brcmax_radio_mod(bx, RADIO_TIA_DC(c), BIT(11), BIT(11));
-+	}
-+	err = brcmax_dcc_idacc(bx) ?: err;
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		brcmax_phy_mod(bx, ACPHY_DCC_CFG(c), BIT(15), BIT(15));
-+		brcmax_phy_mod(bx, ACPHY_IDACC_CTL(c), BIT(4), BIT(4));
-+		brcmax_phy_mod(bx, ACPHY_DCC_SEL(c), BIT(0), BIT(0));
-+		/* the cal runs with the 20 MHz value, like the vendor driver */
-+		if (bx->bw == BRCMAX_BW_80)
-+			brcmax_phy_mod(bx, ACPHY_DCC_BW(c), 0xff, 0x96);
-+	}
-+	ret = err;
-+out:
-+	brcmax_stay_in_cs(bx, false);
-+out_stall:
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, BIT(0), stall);
-+	return ret;
++	/* cut the chain before an unsupported rate */
++	e->n = n;
++	if (n)
++		m[4 + (n - 1) * BRCMAX_RATE_BLK] |= RB_LAST;
++	e->cnt = (e->cnt + 1) & 0xf;
++	m[0] = e->cnt;
++	brcmax_bme_copy(bx, idx * BRCMAX_RATE_LEN, BRCMAX_RATE_USED);
 +}
 +
-+/*
-+ * Enable all RX cores. The 2.4 GHz dump comes from the vendor driver in
-+ * RX chain power save (core 0 only); it calibrates with all cores.
-+ */
-+static void brcmax_rxcore_all(struct brcmax *bx)
++static bool brcmax_rates_equal(const struct brcmax_rentry *e,
++			       const struct ieee80211_tx_rate *r, int n)
 +{
-+	u16 mask = GENMASK(BRCMAX_NCORES - 1, 0);
++	int i;
 +
-+	brcmax_phy_mod(bx, ACPHY_RXCORE_CLS, RXCORE_CLS_MASK, mask);
-+	brcmax_phy_mod(bx, ACPHY_CORE_MASK, CORE_MASK_RX,
-+		       FIELD_PREP(CORE_MASK_RX, mask));
-+}
-+
-+/* RX path init after the PHY state is loaded, in vendor order */
-+int brcmax_rx_init(struct brcmax *bx)
-+{
-+	struct device *dev = &bx->core->dev;
-+	int ret;
-+
-+	lockdep_assert_held(&bx->lock);
-+	brcmax_rxcore_all(bx);
-+	brcmax_rfctrl_rx(bx);
-+	brcmax_stay_in_cs(bx, true);
-+
-+	ret = brcmax_afecal(bx);
-+	if (ret == -ETIMEDOUT)
-+		dev_warn(dev, "AFE cal incomplete, going on\n");
-+	else if (ret)
-+		goto out;
-+	ret = brcmax_dccal(bx);
-+	if (ret == -ETIMEDOUT)
-+		dev_warn(dev, "DC cal incomplete, going on\n");
-+	else if (ret)
-+		goto out;
-+
-+	brcmax_resetcca(bx);
-+	ret = brcmax_rfseq(bx, BRCMAX_RFSEQ_RESET2RX);
-+out:
-+	brcmax_stay_in_cs(bx, false);
-+	return ret;
-+}
-+
-+/*
-+ * Core-to-core sync with DAC clock sync, like the vendor driver
-+ * phy_ac_chanmgr_core2core_sync_setup(). Without it the TX FIFO
-+ * never starts and no RF goes out.
-+ */
-+#define ACPHY_C2C_SYNC		0x173
-+#define ACPHY_C2C_16B		0x16b
-+#define ACPHY_C2C_46A		0x46a
-+#define ACPHY_TXFARROW_CTL(c)	(0x601 + 0x200 * (c))
-+#define ACPHY_C2C_725(c)	(0x725 + 0x200 * (c))
-+#define ACPHY_C2C_739(c)	(0x739 + 0x200 * (c))
-+#define ACPHY_C2C_73A(c)	(0x73a + 0x200 * (c))
-+#define ACPHY_AFE_OVR(c)	(0x73e + 0x200 * (c))
-+#define RADIO_DAC_CLK		0x88
-+#define RADIO_DAC_SYNC		0x1f5
-+
-+static int brcmax_c2c_dac(struct brcmax *bx, bool en)
-+{
-+	u16 save[BRCMAX_NCORES];
-+	int c, ret;
-+
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		save[c] = brcmax_phy_read(bx, ACPHY_AFE_OVR(c)) &
-+			  (BIT(5) | BIT(12));
-+		brcmax_phy_mod(bx, ACPHY_AFE_OVR(c),
-+			       BIT(12) | BIT(5) | BIT(6) | BIT(7) | BIT(10),
-+			       BIT(12) | BIT(7) | BIT(10));
-+	}
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		u16 r = 0x200 * c;
-+
-+		if (!en) {
-+			brcmax_radio_mod(bx, r + RADIO_DAC_CLK, BIT(1), 0);
-+			brcmax_radio_mod(bx, r + RADIO_DAC_SYNC, BIT(13), 0);
-+			brcmax_radio_mod(bx, r + RADIO_DAC_CLK, BIT(8), 0);
-+			brcmax_radio_mod(bx, r + RADIO_DAC_SYNC, BIT(11), 0);
-+			brcmax_radio_mod(bx, r + RADIO_DAC_CLK, BIT(10), 0);
-+			brcmax_radio_mod(bx, r + RADIO_DAC_SYNC, BIT(7), 0);
-+			continue;
-+		}
-+		brcmax_radio_mod(bx, r + RADIO_DAC_SYNC, BIT(11), BIT(11));
-+		brcmax_radio_mod(bx, r + RADIO_DAC_CLK, BIT(8), BIT(8));
-+		ret = brcmax_rfseq(bx, BRCMAX_RFSEQ_RX2TX);
-+		fsleep(10);
-+		ret = ret ?: brcmax_rfseq(bx, BRCMAX_RFSEQ_TX2RX);
-+		if (ret)
-+			return ret;
-+		brcmax_radio_mod(bx, r + RADIO_DAC_SYNC, BIT(7), 0);
-+		brcmax_radio_mod(bx, r + RADIO_DAC_CLK, BIT(10), BIT(10));
-+		brcmax_radio_mod(bx, r + RADIO_DAC_SYNC, BIT(13), BIT(13));
-+		brcmax_radio_mod(bx, r + RADIO_DAC_CLK, BIT(1), BIT(1));
-+	}
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_phy_mod(bx, ACPHY_AFE_OVR(c),
-+			       BIT(5) | BIT(12) | BIT(6) | BIT(7) | BIT(10),
-+			       save[c]);
-+	return 0;
-+}
-+
-+static int brcmax_c2c_setup(struct brcmax *bx, bool en)
-+{
-+	u16 b725 = BIT(0) | BIT(9) | BIT(6), b601 = BIT(8) | BIT(10) | BIT(11);
-+	u16 b173 = BIT(4) | BIT(5) | BIT(7) | BIT(10) | BIT(9);
-+	int c, ret;
-+
-+	for (c = 0; c < BRCMAX_NCORES && en; c++) {
-+		brcmax_phy_mod(bx, ACPHY_C2C_739(c), BIT(0), BIT(0));
-+		brcmax_phy_mod(bx, ACPHY_C2C_73A(c), BIT(7) | BIT(3),
-+			       BIT(7) | BIT(3));
-+	}
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_phy_mod(bx, ACPHY_C2C_725(c), b725, en ? b725 : 0);
-+	if (en) {
-+		for (c = 0; c < BRCMAX_NCORES; c++)
-+			brcmax_phy_write(bx, ACPHY_AFE_OVR(c), 0x1c00);
-+		ret = brcmax_c2c_dac(bx, true);
-+		if (ret)
-+			return ret;
-+		for (c = 0; c < BRCMAX_NCORES; c++)
-+			brcmax_phy_write(bx, ACPHY_AFE_OVR(c), 0);
-+		brcmax_phy_mod(bx, ACPHY_C2C_16B, 0x1e0, 0x20);
-+	}
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_phy_mod(bx, ACPHY_TXFARROW_CTL(c), b601, en ? b601 : 0);
-+	brcmax_phy_mod(bx, ACPHY_C2C_SYNC, b173 | BIT(11), en ? b173 : 0);
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		brcmax_phy_mod(bx, ACPHY_TXFARROW_CTL(c), BIT(12) | BIT(7),
-+			       en ? 0 : BIT(12) | BIT(7));
-+	brcmax_phy_mod(bx, ACPHY_C2C_SYNC, BIT(6), en ? BIT(6) : 0);
-+	brcmax_phy_mod(bx, ACPHY_C2C_46A, 0x1e, 0x1e);
-+	if (!en) {
-+		u16 v = brcmax_phy_read(bx, ACPHY_STALL_CTL);
-+
-+		brcmax_phy_mod(bx, ACPHY_STALL_CTL, BIT(1), BIT(1));
-+		brcmax_resetcca(bx);
-+		brcmax_phy_mod(bx, ACPHY_STALL_CTL, BIT(1), v & BIT(1));
-+		ret = brcmax_c2c_dac(bx, false);
-+		if (ret)
-+			return ret;
-+		brcmax_phy_mod(bx, ACPHY_C2C_16B, 0x1e0, 0);
-+	}
-+	return 0;
-+}
-+
-+/* bx->lock held, MAC suspended or off */
-+int brcmax_c2c_sync(struct brcmax *bx)
-+{
-+	lockdep_assert_held(&bx->lock);
-+	return brcmax_c2c_setup(bx, false) ?: brcmax_c2c_setup(bx, true);
-+}
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/iqcal.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/iqcal.c
-new file mode 100644
-index 000000000000..e86035e2b315
---- /dev/null
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/iqcal.c
-@@ -0,0 +1,396 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * TX tone from the sample play buffer and RX IQ calibration.
-+ *
-+ * The RX IQ cal loops a +-1 MHz tone back from TX to RX inside the radio,
-+ * measures the I/Q power and correlation with rx_iq_est and writes the
-+ * amplitude/phase correction of each core.
-+ */
-+
-+#include <linux/cordic.h>
-+#include <linux/delay.h>
-+#include <linux/iopoll.h>
-+#include <linux/lockdep.h>
-+#include <linux/math64.h>
-+#include <linux/slab.h>
-+
-+#include "brcmax.h"
-+#include "regs.h"
-+
-+#define ACPHY_RFSEQ_MODE	0x400
-+#define ACPHY_RFSEQ_STATUS	0x403
-+#define ACPHY_TX_CTL		0x40f
-+#define ACPHY_SPB_CTL		0x460
-+#define  SPB_START		BIT(0)
-+#define  SPB_STOP		BIT(1)
-+#define  SPB_EN			BIT(9)
-+#define ACPHY_SPB_LOOPS		0x461
-+#define ACPHY_SPB_WAIT		0x462
-+#define ACPHY_SPB_DEPTH		0x463
-+#define ACPHY_SPB_STATUS	0x464
-+#define ACPHY_SPB_MODE		0x471
-+#define ACPHY_MAC_PLAY		0x382
-+#define ACPHY_RXIQ_A(c)		(0x6a0 + (c) * 0x200)
-+#define ACPHY_RXIQ_B(c)		(0x6a1 + (c) * 0x200)
-+
-+#define BRCMAX_TBL_SAMPLE	0x0e
-+#define BRCMAX_TBL_IQLOCAL	0x32
-+#define BRCMAX_SAMPLE_MAX	512
-+#define BRCMAX_TONE_FS		40		/* MHz, sample play rate */
-+#define BRCMAX_IQCAL_FREQ	1000		/* kHz */
-+#define BRCMAX_TONE_AMP_MAX	181		/* vendor cal amplitude */
-+#define BRCMAX_IQCAL_NSAMP	0x4000
-+#define BRCMAX_IQCAL_SNR	10	/* min. tone/noise power per tone */
-+#define BRCMAX_IQCAL_IMB	4	/* max. ratio of the +f/-f power */
-+#define BRCMAX_IQCAL_MAX	256		/* +-25 % of 1 << 10 */
-+
-+/* parts of SEQ_IQ_S0/S1, between the mark ops */
-+enum brcmax_iqcal_part {
-+	BRCMAX_IQ_PHY,		/* RF control overrides, PHY stalled */
-+	BRCMAX_IQ_RADIO,	/* radio loopback setup */
-+	BRCMAX_IQ_COEF,		/* RX IQ coefficients 0 and FDIQI off */
-+	BRCMAX_IQ_NPARTS,
-+};
-+
-+struct brcmax_iqcal_save {
-+	const struct brcmax_fw_sect *seq;
-+	u16 *val;			/* one per op of seq */
-+	unsigned int parts;		/* parts of seq done */
-+	u16 txiqlo[2][2];
-+	u16 stall, txctl;
-+};
-+
-+/* Number of samples for a whole number of tone periods, 0 if none fits */
-+static unsigned int brcmax_tone_nsamp(int freq_khz)
-+{
-+	unsigned int f = abs(freq_khz), fs = BRCMAX_TONE_FS * 1000, k, kmax;
-+
-+	if (!f)
-+		return BRCMAX_TONE_FS;
-+	kmax = (f << 9) / fs;
-+	for (k = 1; k <= kmax; k++)
-+		if (!(k * fs % f))
-+			return k * fs / f;
-+	return 0;
-+}
-+
-+static int brcmax_tone_load(struct brcmax *bx, int freq_khz, u16 amp)
-+{
-+	unsigned int n, i;
-+	u32 *buf;
-+
-+	n = brcmax_tone_nsamp(freq_khz);
-+	if (!n || n > BRCMAX_SAMPLE_MAX)
-+		return 0;
-+	buf = kmalloc_array(n, sizeof(*buf), GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < n; i++) {
-+		s64 deg = div_s64((s64)360 * freq_khz * i,
-+				  BRCMAX_TONE_FS * 1000);
-+		struct cordic_iq iq = cordic_calc_iq(deg % 360);
-+		s32 si = CORDIC_FLOAT(iq.i * amp);
-+		s32 sq = CORDIC_FLOAT(iq.q * amp);
-+
-+		buf[i] = (sq & 0x3ff) << 10 | (si & 0x3ff);
-+	}
++	if (e->n != n)
++		return false;
 +	for (i = 0; i < n; i++)
-+		brcmax_tbl_write(bx, BRCMAX_TBL_SAMPLE, i, 32, buf[i]);
-+	kfree(buf);
-+	return n;
++		if (e->r[i].idx != r[i].idx || e->r[i].flags != r[i].flags)
++			return false;
++	return true;
 +}
 +
 +/*
-+ * Loop a tone from the sample play buffer, like the vendor tx_tone (not MAC
-+ * based). It runs until brcmax_tx_tone_stop(), the caller has to stop it
-+ * within BRCMAX_TONE_MS_MAX.
++ * tx->lock held. Rate entry for a frame to an associated station, written
++ * if the rates from mac80211 changed. Returns the rate index for the TX
++ * header (the link index is the station index), or -1 for the fixed rate
++ * entry and link 63.
 + */
-+int brcmax_tx_tone(struct brcmax *bx, int freq_khz, u16 amp)
++int brcmax_rate_sel(struct brcmax *bx, struct ieee80211_sta *sta,
++		    struct ieee80211_tx_info *info, bool *vht)
 +{
-+	u16 stall, mode, v;
-+	int n, ret;
++	struct brcmax_sta *bs = (void *)sta->drv_priv;
++	struct ieee80211_tx_rate *r = info->control.rates;
++	struct brcmax_rentry *e;
++	unsigned int idx;
++	int i, n, k;
 +
-+	lockdep_assert_held(&bx->lock);
-+	if (bx->tone_on)
-+		return -EBUSY;
-+	if (amp > BRCMAX_TONE_AMP_MAX ||
-+	    abs(freq_khz) >= BRCMAX_TONE_FS * 1000 / 2)
-+		return -EINVAL;
-+
-+	bx->tone_pwrctl = brcmax_phy_read(bx, ACPHY_TXPWRCTRL);
-+	brcmax_phy_mod(bx, ACPHY_TXPWRCTRL, TXPWRCTRL_EN, 0);
-+	n = brcmax_tone_load(bx, freq_khz, amp);
-+	if (n <= 0) {
-+		brcmax_phy_write(bx, ACPHY_TXPWRCTRL, bx->tone_pwrctl);
-+		return n ?: -EINVAL;
++	if (!bs->linked)
++		return -1;
++	for (n = 0; n < BRCMAX_NRATES && r[n].idx >= 0 && r[n].count; n++)
++		;
++	if (!n)
++		return -1;
++	k = !!(info->flags & IEEE80211_TX_CTL_RATE_CTRL_PROBE);
++	e = &bs->ent[k];
++	idx = BRCMAX_STA_RIDX(bs->sid, k);
++	if (e->he != bs->he || !brcmax_rates_equal(e, r, n)) {
++		for (i = 0; i < n; i++)
++			e->r[i] = r[i];
++		e->n = n;
++		e->he = bs->he;
++		brcmax_rate_entry_write(bx, idx, e);
++		if (!e->n)
++			return -1;
 +	}
-+
-+	brcmax_stay_in_cs(bx, true);
-+	stall = brcmax_phy_read(bx, ACPHY_STALL_CTL);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, ACPHY_STALL_DIS);
-+	if (brcmax_phy_read(bx, ACPHY_SPB_CTL) & SPB_EN) {
-+		brcmax_phy_mod(bx, ACPHY_SPB_CTL, SPB_STOP, SPB_STOP);
-+		usleep_range(10, 20);
-+	}
-+	brcmax_phy_mod(bx, ACPHY_SPB_CTL, SPB_EN, SPB_EN);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, stall);
-+
-+	brcmax_phy_mod(bx, ACPHY_SPB_MODE, BIT(0), 0);
-+	brcmax_phy_write(bx, ACPHY_SPB_DEPTH, n - 1);
-+	brcmax_phy_write(bx, ACPHY_SPB_LOOPS, 0xffff);
-+	brcmax_phy_write(bx, ACPHY_SPB_WAIT, 0x3c);
-+
-+	mode = brcmax_phy_read(bx, ACPHY_RFSEQ_MODE);
-+	brcmax_phy_mod(bx, ACPHY_RFSEQ_MODE, BIT(0), BIT(0));
-+	if (brcmax_phy_read(bx, ACPHY_MAC_PLAY) & BIT(15)) {
-+		brcmax_phy_mod(bx, ACPHY_MAC_PLAY, GENMASK(15, 14), 0);
-+		usleep_range(20, 40);
-+	}
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, ACPHY_STALL_DIS);
-+	brcmax_phy_mod(bx, ACPHY_SPB_CTL, SPB_START, SPB_START);
-+	ret = read_poll_timeout_atomic(brcmax_phy_read, v, !(v & BIT(0)), 10,
-+				       1000, false, bx, ACPHY_RFSEQ_STATUS);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, stall);
-+	brcmax_phy_write(bx, ACPHY_RFSEQ_MODE, mode);
-+	brcmax_stay_in_cs(bx, false);
-+
-+	bx->tone_on = true;
-+	if (ret) {
-+		dev_err(&bx->core->dev, "tone: rx2tx timed out\n");
-+		brcmax_tx_tone_stop(bx);
-+		return -EIO;
-+	}
-+	return 0;
++	/* the ucode sends at most e->n rates, mac80211 sees the rest unused */
++	for (i = e->n; i < BRCMAX_NRATES; i++)
++		r[i].idx = -1;
++	*vht = r[0].flags & IEEE80211_TX_RC_VHT_MCS;
++	return idx;
 +}
 +
-+static int brcmax_tone_wait_idle(struct brcmax *bx)
++static int brcmax_macreq(struct brcmax *bx, u16 cmd, u16 type, u16 idx)
 +{
-+	u16 st;
-+
-+	return read_poll_timeout_atomic(brcmax_phy_read, st, !(st & 7), 10,
-+					1000, false, bx, ACPHY_SPB_STATUS);
-+}
-+
-+/* tone_on stays set if the sample play does not stop */
-+int brcmax_tx_tone_stop(struct brcmax *bx)
-+{
-+	u16 stall, st;
++	u32 v;
 +	int ret;
 +
-+	lockdep_assert_held(&bx->lock);
-+	if (!bx->tone_on)
-+		return 0;
-+
-+	st = brcmax_phy_read(bx, ACPHY_SPB_STATUS);
-+	stall = brcmax_phy_read(bx, ACPHY_STALL_CTL);
-+	if (st & BIT(0)) {
-+		brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS,
-+			       ACPHY_STALL_DIS);
-+		brcmax_phy_mod(bx, ACPHY_SPB_CTL, SPB_STOP, SPB_STOP);
-+		brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, stall);
-+	} else if (st & BIT(1)) {
-+		brcmax_phy_mod(bx, ACPHY_MAC_PLAY, BIT(15), 0);
-+	}
-+	ret = brcmax_tone_wait_idle(bx);
-+
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, ACPHY_STALL_DIS);
-+	brcmax_phy_mod(bx, ACPHY_SPB_CTL, SPB_EN, 0);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, stall);
-+	/* the enable bit off should stop it in any case */
++	ret = read_poll_timeout(brcmax_r32, v, !(v & MACREQ_BUSY), 10, 10000,
++				false, bx, D11_PSMX_MACREQ);
 +	if (ret)
-+		ret = brcmax_tone_wait_idle(bx);
-+	if (ret) {
-+		dev_err(&bx->core->dev, "tone: stop timed out (%#x)\n",
-+			brcmax_phy_read(bx, ACPHY_SPB_STATUS));
 +		return ret;
-+	}
-+	brcmax_resetcca(bx);
-+	brcmax_phy_write(bx, ACPHY_TXPWRCTRL, bx->tone_pwrctl);
-+	bx->tone_on = false;
-+	return 0;
-+}
-+
-+static const struct brcmax_fw_sect *brcmax_iqcal_seq(struct brcmax *bx)
-+{
-+	return &bx->fw[bx->slice ? BRCMAX_FW_SEQ_IQ_S1 : BRCMAX_FW_SEQ_IQ_S0];
-+}
-+
-+/*
-+ * Every register of the lists is saved before the write, so the restore
-+ * gives back the exact state, also the RX IQ coefficients.
-+ */
-+static int brcmax_iqcal_setup(struct brcmax *bx, struct brcmax_iqcal_save *s)
-+{
-+	unsigned int i, j;
-+	int ret;
-+
-+	for (i = 0; i < 2; i++)
-+		for (j = 0; j < 2; j++) {
-+			s->txiqlo[i][j] = brcmax_tbl_read(bx, BRCMAX_TBL_IQLOCAL,
-+							  0x60 + 4 * i + j, 16);
-+			brcmax_tbl_write(bx, BRCMAX_TBL_IQLOCAL,
-+					 0x60 + 4 * i + j, 16, 0);
-+		}
-+
-+	s->stall = brcmax_phy_read(bx, ACPHY_STALL_CTL);
-+	s->txctl = brcmax_phy_read(bx, ACPHY_TX_CTL);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, ACPHY_STALL_DIS);
-+	brcmax_phy_mod(bx, ACPHY_TX_CTL, BIT(9), 0);
-+	ret = brcmax_seq_run_save(bx, s->seq, BRCMAX_IQ_PHY, s->val);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, 0);
-+	for (s->parts = 0; !ret; ) {
-+		s->parts++;
-+		if (s->parts == BRCMAX_IQ_NPARTS)
-+			break;
-+		ret = brcmax_seq_run_save(bx, s->seq, s->parts, s->val);
-+	}
-+	return ret;
-+}
-+
-+/* with keep_coef the coefficients and FDIQI part is not undone */
-+static void brcmax_iqcal_restore(struct brcmax *bx,
-+				 const struct brcmax_iqcal_save *s,
-+				 bool keep_coef)
-+{
-+	unsigned int i, j;
-+
-+	if (s->parts > BRCMAX_IQ_COEF && !keep_coef)
-+		brcmax_seq_undo_part(bx, s->seq, BRCMAX_IQ_COEF, s->val);
-+	if (s->parts > BRCMAX_IQ_RADIO)
-+		brcmax_seq_undo_part(bx, s->seq, BRCMAX_IQ_RADIO, s->val);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS, ACPHY_STALL_DIS);
-+	if (s->parts > BRCMAX_IQ_PHY)
-+		brcmax_seq_undo_part(bx, s->seq, BRCMAX_IQ_PHY, s->val);
-+	brcmax_phy_write(bx, ACPHY_TX_CTL, s->txctl);
-+	brcmax_phy_write(bx, ACPHY_STALL_CTL, s->stall);
-+
-+	for (i = 0; i < 2; i++)
-+		for (j = 0; j < 2; j++)
-+			brcmax_tbl_write(bx, BRCMAX_TBL_IQLOCAL,
-+					 0x60 + 4 * i + j, 16, s->txiqlo[i][j]);
-+}
-+
-+/*
-+ * Correction from the averaged estimates, in 1 << 10 units:
-+ * a = -iq / ii, b = sqrt(qq / ii - a^2) - 1
-+ */
-+static int brcmax_iq_coeffs(struct device *dev, unsigned int c, s64 iq,
-+			    u64 ii, u64 qq, s16 *a, s16 *b)
-+{
-+	s64 sa, sb, t;
-+
-+	if (ii < 1000 || qq < 1000) {
-+		dev_warn(dev, "rxiqcal: core %u: no signal (%llu %llu)\n",
-+			 c, ii, qq);
++	brcmax_shm_write(bx, OBJADDR_SHMX, M_MACREQ_TYPE, type);
++	brcmax_shm_write(bx, OBJADDR_SHMX, M_MACREQ_NPARAM, 1);
++	brcmax_shm_write(bx, OBJADDR_SHMX, M_MACREQ_PARAM, idx);
++	brcmax_shm_write(bx, OBJADDR_SHMX, M_MACREQ_CMD, cmd);
++	/* parameters in SHMX before the request bit */
++	wmb();
++	brcmax_w32(bx, D11_PSMX_MACREQ, MACREQ_BUSY);
++	ret = read_poll_timeout(brcmax_r32, v, !(v & MACREQ_BUSY), 10, 10000,
++				false, bx, D11_PSMX_MACREQ);
++	if (ret)
++		return ret;
++	if (!(brcmax_shm_read(bx, OBJADDR_SHMX, M_MACREQ_CMD) & MACREQ_DONE))
 +		return -EIO;
-+	}
-+	sa = div64_s64(-iq * 1024 + (iq < 0 ? ii / 2 : -(s64)ii / 2), ii);
-+	t = div64_u64(qq << 20, ii) - sa * sa;
-+	sb = t > 0 ? (s64)int_sqrt64(t) - 1024 : -1024;
-+	if (abs(sa) > BRCMAX_IQCAL_MAX || abs(sb) > BRCMAX_IQCAL_MAX) {
-+		dev_warn(dev, "rxiqcal: core %u: a %lld b %lld out of range\n",
-+			 c, sa, sb);
-+		return -ERANGE;
-+	}
-+	*a = sa;
-+	*b = sb;
-+	return 0;
-+}
-+
-+/* tone power of each core and frequency against the noise floor */
-+static int brcmax_iqcal_check(struct device *dev, u64 floor,
-+			      const u64 pwr[2], unsigned int c)
-+{
-+	u64 lo = min(pwr[0], pwr[1]), hi = max(pwr[0], pwr[1]);
-+
-+	if (!floor) {
-+		dev_dbg(dev, "rxiqcal: core %u: no noise, ADC dead?\n", c);
-+		return -EIO;
-+	}
-+	if (lo < BRCMAX_IQCAL_SNR * floor || hi > BRCMAX_IQCAL_IMB * lo) {
-+		dev_dbg(dev, "rxiqcal: core %u: no tone (%llu %llu / %llu)\n",
-+			c, pwr[0], pwr[1], floor);
-+		return -EIO;
-+	}
 +	return 0;
 +}
 +
 +/*
-+ * MAC suspended. On any error the PHY and radio are as before, also the
-+ * old RX IQ coefficients.
++ * A-MPDU part of the link entry, for HT stations: max length exponent and
++ * MPDU count, per TID the block ack window, max duration and MPDU density.
++ * The ucode builds the aggregates with these limits.
 + */
-+int brcmax_rxiqcal(struct brcmax *bx)
-+{
-+	static const int freq[] = { BRCMAX_IQCAL_FREQ, -BRCMAX_IQCAL_FREQ };
-+	struct brcmax_iq_est est[BRCMAX_NCORES];
-+	struct device *dev = &bx->core->dev;
-+	struct brcmax_iqcal_save *s;
-+	s64 iq[BRCMAX_NCORES] = {};
-+	u64 ii[BRCMAX_NCORES] = {}, qq[BRCMAX_NCORES] = {};
-+	u64 floor[BRCMAX_NCORES], pwr[BRCMAX_NCORES][ARRAY_SIZE(freq)];
-+	s16 a[BRCMAX_NCORES], b[BRCMAX_NCORES];
-+	unsigned int f, c;
-+	int ret, err;
++#define LE_AMPDU_LIM		10
++#define  LE_AMPDU_EXP		GENMASK(5, 0)
++#define  LE_AMPDU_NMPDU		GENMASK(15, 6)
++#define LE_AMPDU_TID(tid)	(12 + 2 * (tid))
++#define LE_AMPDU_DUR		30
++#define LE_AMPDU_DENS		32
++#define LE_HE_29		29
++#define LE_HE_OMI2		54	/* copy of the HE word at LE_BW */
++#define  LE_HE_RXNSS		GENMASK(2, 0)
++#define  LE_HE_TXNSTS		GENMASK(8, 6)
++#define  LE_HE_NO_ERSU		BIT(9)
++#define  LE_HE_LDPC		BIT(14)
++#define LE_HE_PPE_16US		0xe38e38	/* at LE_AMPDU_DENS, 23:0 */
++#define BRCMAX_AMPDU_DUR	5416	/* us, vendor */
++#define BRCMAX_AMPDU_DENS	5	/* own minimum density code, 4 us */
 +
-+	lockdep_assert_held(&bx->lock);
-+	if (bx->tone_on)
-+		return -EBUSY;
-+	s = kzalloc_obj(*s);
-+	if (!s)
-+		return -ENOMEM;
-+	s->seq = brcmax_iqcal_seq(bx);
-+	s->val = kcalloc(s->seq->len / BRCMAX_OP_LEN, sizeof(*s->val),
-+			 GFP_KERNEL);
-+	if (!s->val) {
-+		kfree(s);
-+		return -ENOMEM;
++static void brcmax_link_fill(struct brcmax *bx, struct ieee80211_vif *vif,
++			     struct ieee80211_sta *sta, bool first, u8 *e)
++{
++	struct brcmax_sta *bs = (void *)sta->drv_priv;
++	const struct ieee80211_sta_ht_cap *ht = &sta->deflink.ht_cap;
++	const struct ieee80211_sta_vht_cap *vht = &sta->deflink.vht_cap;
++	const struct ieee80211_sta_he_cap *he = &sta->deflink.he_cap;
++	unsigned int exp, dens, tid;
++
++	memset(e, 0, BRCMAX_LINK_LEN);
++	e[0] = (vif->addr[5] & 0xf) | (first ? LE_BSS_ADD : 0);
++	e[1] = LE_VALID;
++	put_unaligned_le16(LE_AID_VALID | (sta->aid & 0xfff), e + 2);
++	put_unaligned_le16(bs->key_le, e + LE_KEY);
++	if (sta->deflink.bandwidth >= IEEE80211_STA_RX_BW_80)
++		e[LE_BW] = FIELD_PREP(LE_BW_MASK, BRCMAX_BW_80);
++	else if (sta->deflink.bandwidth == IEEE80211_STA_RX_BW_40)
++		e[LE_BW] = FIELD_PREP(LE_BW_MASK, BRCMAX_BW_40);
++	bs->he = he->has_he;
++	if (bs->he) {
++		u16 w = e[LE_BW];
++
++		w |= FIELD_PREP(LE_HE_RXNSS, sta->deflink.rx_nss - 1) |
++		     FIELD_PREP(LE_HE_TXNSTS, sta->deflink.rx_nss - 1) |
++		     LE_HE_NO_ERSU;
++		if (he->he_cap_elem.phy_cap_info[1] &
++		    IEEE80211_HE_PHY_CAP1_LDPC_CODING_IN_PAYLOAD)
++			w |= LE_HE_LDPC;
++		e[1] |= bx->he_color;
++		put_unaligned_le16(w, e + LE_BW);
++		put_unaligned_le16(w & 0xfff, e + LE_HE_OMI2);
++		e[LE_HE_29] = 1;
 +	}
++	if (!ht->ht_supported)
++		return;
 +
-+	brcmax_stay_in_cs(bx, true);
-+	brcmax_resetcca(bx);
-+	ret = brcmax_iqcal_setup(bx, s);
-+	if (!ret)
-+		ret = brcmax_rx_iq_est_raw(bx, BRCMAX_IQCAL_NSAMP, est);
-+	for (c = 0; c < BRCMAX_NCORES && !ret; c++)
-+		floor[c] = (u64)est[c].ii + est[c].qq;
-+
-+	for (f = 0; f < ARRAY_SIZE(freq) && !ret; f++) {
-+		ret = brcmax_tx_tone(bx, freq[f], BRCMAX_TONE_AMP_MAX);
-+		if (ret)
-+			break;
-+		ret = brcmax_rx_iq_est_raw(bx, BRCMAX_IQCAL_NSAMP, est);
-+		err = brcmax_tx_tone_stop(bx);
-+		ret = ret ?: err;
-+		for (c = 0; c < BRCMAX_NCORES && !ret; c++) {
-+			dev_dbg(dev, "rxiqcal: %d kHz core %u: iq %d ii %u qq %u\n",
-+				freq[f], c, est[c].iq, est[c].ii, est[c].qq);
-+			iq[c] += est[c].iq;
-+			ii[c] += est[c].ii;
-+			qq[c] += est[c].qq;
-+			pwr[c][f] = (u64)est[c].ii + est[c].qq;
-+		}
-+	}
-+	/* without a clear tone the estimate is only noise */
-+	for (c = 0; c < BRCMAX_NCORES && !ret; c++)
-+		ret = brcmax_iqcal_check(dev, floor[c], pwr[c], c);
-+	for (c = 0; c < BRCMAX_NCORES && !ret; c++)
-+		ret = brcmax_iq_coeffs(dev, c, iq[c], ii[c], qq[c], &a[c],
-+				       &b[c]);
-+
-+	brcmax_iqcal_restore(bx, s, !ret);
-+	if (!ret) {
-+		for (c = 0; c < BRCMAX_NCORES; c++) {
-+			brcmax_phy_write(bx, ACPHY_RXIQ_A(c), a[c] & 0x3ff);
-+			brcmax_phy_write(bx, ACPHY_RXIQ_B(c), b[c] & 0x3ff);
-+			dev_dbg(dev, "rxiqcal: core %u: a %d b %d\n", c, a[c],
-+				b[c]);
-+		}
-+	}
-+	ret = brcmax_rfseq(bx, BRCMAX_RFSEQ_RESET2RX) ?: ret;
-+	brcmax_resetcca(bx);
-+	brcmax_stay_in_cs(bx, false);
-+	kfree(s->val);
-+	kfree(s);
-+	return ret;
-+}
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/noise.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/noise.c
-new file mode 100644
-index 000000000000..d046bb551aaa
---- /dev/null
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/noise.c
-@@ -0,0 +1,316 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Noise and RSSI measurement.
-+ *
-+ * Noise: the ucode measures the noise power on MCMD_BG_NOISE and raises
-+ * MI_BG_NOISE when the result is in SHM. RSSI: the PHY IQ estimator
-+ * (rx_iq_est) gives the I and Q power per core over a number of samples.
-+ */
-+
-+#include <linux/delay.h>
-+#include <linux/iopoll.h>
-+#include <linux/lockdep.h>
-+#include <linux/log2.h>
-+
-+#include "brcmax.h"
-+#include "regs.h"
-+
-+#define ACPHY_IQEST_CTL		0x270
-+#define  IQEST_START		BIT(0)
-+#define  IQEST_MODE		BIT(1)
-+#define ACPHY_IQEST_WAIT	0x271
-+#define  IQEST_WAIT		GENMASK(9, 0)
-+#define ACPHY_IQEST_NSAMP	0x272
-+
-+#define CORE_OFS(c)		((c) * 0x200)
-+#define ACPHY_IQEST_IQ(c)	(0x6c0 + CORE_OFS(c))	/* lo, hi */
-+#define ACPHY_IQEST_IPWR(c)	(0x6c2 + CORE_OFS(c))
-+#define ACPHY_IQEST_QPWR(c)	(0x6c4 + CORE_OFS(c))
-+#define ACPHY_ADC_OVR0(c)	(0x725 + CORE_OFS(c))
-+#define ACPHY_ADC_CTL0(c)	(0x739 + CORE_OFS(c))
-+#define ACPHY_ADC_CTL1(c)	(0x73a + CORE_OFS(c))
-+
-+/* noise result: per core a 32 bit power sum, flags in the top bits */
-+#define M_NOISE_BASE		0x3b0
-+#define M_NOISE_WORDS		6
-+#define M_NOISE_LO(c)		(M_NOISE_BASE + 4 * (c))
-+#define M_NOISE_HI(c)		(M_NOISE_BASE + 4 * (c) + 2)
-+#define  NOISE_HI_FLAGS		GENMASK(15, 14)
-+#define  NOISE_HI_CORE0		BIT(15)	/* result is the core 0 value */
-+#define  NOISE_HI_OTHER		BIT(14)	/* the vendor keeps these apart */
-+
-+/* guessed MACSTAT counters (brcmsmac layout), SHM 0xe0 + 2 * index */
-+#define M_MACSTAT_RXSTRT	0x110
-+#define M_MACSTAT_RXBEACONOBSS	0x132
-+
-+#define BRCMAX_NOISE_SAMPLES	8		/* the vendor averages 8 */
-+#define BRCMAX_NOISE_BUDGET	1000		/* ms for all samples */
-+#define BRCMAX_NOISE_GAP	2000		/* us after a dropped one */
-+#define BRCMAX_NOISE_UNSET	(-101)
-+#define BRCMAX_PWR_OFS		115		/* 51 + 64, gain 0 */
-+#define BRCMAX_IQEST_NSAMP	1024		/* vendor: 1 << 10 */
-+#define BRCMAX_IQEST_WAIT	32
-+#define BRCMAX_RSSI_N		32
-+
-+/* board NVRAM values, later nvram.c */
-+struct brcmax_board_rx {
-+	s8 rxgainerr[BRCMAX_NCORES];
-+};
-+
-+static const struct brcmax_board_rx brcmax_board_rx[] = {
-+	{ .rxgainerr = { 0, 0 } },	/* 2ga */
-+	{ .rxgainerr = { 0, 0 } },	/* 5ga */
-+};
-+
-+/* 10 * log10 in steps of about 1 dB, like the vendor math_cmplx_computedB */
-+static int brcmax_db(u32 x)
-+{
-+	int msb, b1, b2;
-+
-+	if (x <= 1)
-+		return 0;
-+	msb = ilog2(x);
-+	b1 = (x >> (msb - 1)) & 1;
-+	b2 = msb > 1 ? (x >> (msb - 2)) & 1 : 0;
-+	return 3 * msb + 2 * b1 + b2;
-+}
-+
-+static int brcmax_pwr_dbm(struct brcmax *bx, unsigned int c, u32 pwr)
-+{
-+	return brcmax_db(pwr) - BRCMAX_PWR_OFS -
-+	       brcmax_board_rx[bx->slice].rxgainerr[c];
-+}
-+
-+void brcmax_noise_irq(struct brcmax *bx)
-+{
-+	complete(&bx->noise_done);
-+}
-+
-+/*
-+ * One ucode measurement, like the vendor: the result is the core 0 value if
-+ * flag bit 15 is set, else the highest core value. Results with bit 14
-+ * set or with all sums 0 are not used (-ENODATA).
-+ */
-+static int brcmax_noise_one(struct brcmax *bx, unsigned long timeout,
-+			    int dbm[BRCMAX_NCORES], int *res)
-+{
-+	u16 lo[BRCMAX_NCORES], hi[BRCMAX_NCORES];
-+	unsigned int c;
-+	u16 flags;
-+	u32 val;
-+
-+	reinit_completion(&bx->noise_done);
-+	for (c = 0; c < M_NOISE_WORDS; c++)
-+		brcmax_shm_write(bx, OBJADDR_SHM, M_NOISE_BASE + 2 * c, 0);
-+	brcmax_w32(bx, D11_MACCOMMAND, MCMD_BG_NOISE);
-+	if (!wait_for_completion_timeout(&bx->noise_done, timeout))
-+		return -ETIMEDOUT;
-+
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		lo[c] = brcmax_shm_read(bx, OBJADDR_SHM, M_NOISE_LO(c));
-+		hi[c] = brcmax_shm_read(bx, OBJADDR_SHM, M_NOISE_HI(c));
-+	}
-+	dev_dbg(&bx->core->dev, "noise shm %04x %04x %04x %04x\n",
-+		lo[0], hi[0], lo[1], hi[1]);
-+	flags = hi[0] & NOISE_HI_FLAGS;
-+	hi[0] &= ~NOISE_HI_FLAGS;
-+	if (flags & NOISE_HI_OTHER)
-+		return -ENODATA;
-+
-+	*res = BRCMAX_NOISE_UNSET;
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		val = lo[c] | (u32)hi[c] << 16;
-+		/* vendor: sum of 512 samples, rounded */
-+		dbm[c] = val ? brcmax_pwr_dbm(bx, c, (val >> 9) +
-+					      ((val >> 8) & 1)) :
-+			       BRCMAX_NOISE_UNSET;
-+		*res = max(*res, dbm[c]);
-+	}
-+	if (flags & NOISE_HI_CORE0)
-+		*res = dbm[0];
-+	return *res == BRCMAX_NOISE_UNSET ? -ENODATA : 0;
-+}
-+
-+/*
-+ * Up to 8 usable ucode measurements in 1 s. noise is the truncated mean of
-+ * the results, like the vendor ring for "wl noise"; core[] are the means
-+ * per core.
-+ */
-+int brcmax_noise_sample(struct brcmax *bx, s8 core[BRCMAX_NCORES], s8 *noise)
-+{
-+	unsigned long end = jiffies + msecs_to_jiffies(BRCMAX_NOISE_BUDGET);
-+	int sum[BRCMAX_NCORES] = {}, n[BRCMAX_NCORES] = {};
-+	int dbm[BRCMAX_NCORES];
-+	int res, nres = 0, sres = 0;
-+	int c, ret = 0;
-+
-+	lockdep_assert_held(&bx->lock);
-+	if (!(bx->maccontrol & MCTL_EN_MAC) || !(bx->intmask & MI_BG_NOISE))
-+		return -ENETDOWN;
-+
-+	while (nres < BRCMAX_NOISE_SAMPLES) {
-+		long left = (long)(end - jiffies);
-+
-+		if (left <= 0)
-+			break;
-+		ret = brcmax_noise_one(bx, left, dbm, &res);
-+		if (ret == -ENODATA) {
-+			usleep_range(BRCMAX_NOISE_GAP, 2 * BRCMAX_NOISE_GAP);
++	exp = IEEE80211_HT_MAX_AMPDU_FACTOR + ht->ampdu_factor;
++	if (vht->vht_supported)
++		exp = max(exp, IEEE80211_HT_MAX_AMPDU_FACTOR +
++			  u32_get_bits(vht->cap,
++				       IEEE80211_VHT_CAP_MAX_A_MPDU_LENGTH_EXPONENT_MASK));
++	put_unaligned_le16(FIELD_PREP(LE_AMPDU_EXP, exp) |
++			   FIELD_PREP(LE_AMPDU_NMPDU, BRCMAX_AMPDU_MAX),
++			   e + LE_AMPDU_LIM);
++	for (tid = 0; tid < IEEE80211_NUM_TIDS; tid++) {
++		if (!bs->ba_win[tid])
 +			continue;
-+		}
-+		if (ret)
-+			break;
-+		sres += res;
-+		nres++;
-+		for (c = 0; c < BRCMAX_NCORES; c++) {
-+			if (dbm[c] == BRCMAX_NOISE_UNSET)
-+				continue;
-+			sum[c] += dbm[c];
-+			n[c]++;
-+		}
++		e[LE_AMPDU_TID(tid)] = bs->ba_win[tid] - 1;
++		e[LE_AMPDU_TID(tid) + 1] = bs->ba_win[tid] - 1;
 +	}
-+	if (!nres)
-+		return ret ?: -ENODATA;
-+
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		core[c] = n[c] ? sum[c] / n[c] : BRCMAX_NOISE_UNSET;
-+	*noise = sres / nres;
-+	return 0;
++	put_unaligned_le16(BRCMAX_AMPDU_DUR, e + LE_AMPDU_DUR);
++	dens = max_t(unsigned int, BRCMAX_AMPDU_DENS, ht->ampdu_density);
++	put_unaligned_le32(BIT(24 + dens - 1) | (bs->he ? LE_HE_PPE_16US : 0),
++			   e + LE_AMPDU_DENS);
 +}
 +
-+static void brcmax_pulse_adc_reset(struct brcmax *bx)
++static void brcmax_link_copy(void __iomem *le, const u8 *e, unsigned int len)
 +{
-+	u16 save[BRCMAX_NCORES][3];
-+	int c;
++	unsigned int i;
 +
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		save[c][0] = brcmax_phy_read(bx, ACPHY_ADC_CTL0(c));
-+		brcmax_phy_write(bx, ACPHY_ADC_CTL0(c), save[c][0] | BIT(7));
-+		save[c][1] = brcmax_phy_read(bx, ACPHY_ADC_CTL1(c));
-+		brcmax_phy_write(bx, ACPHY_ADC_CTL1(c), save[c][1] | BIT(7));
-+		save[c][2] = brcmax_phy_read(bx, ACPHY_ADC_OVR0(c));
-+		brcmax_phy_write(bx, ACPHY_ADC_OVR0(c), save[c][2] | 0x204);
-+	}
-+	udelay(1);
-+	for (c = BRCMAX_NCORES - 1; c >= 0; c--) {
-+		brcmax_phy_write(bx, ACPHY_ADC_OVR0(c), save[c][2]);
-+		brcmax_phy_write(bx, ACPHY_ADC_CTL1(c), save[c][1]);
-+		brcmax_phy_write(bx, ACPHY_ADC_CTL0(c), save[c][0]);
-+	}
-+	udelay(1);
-+}
-+
-+static u32 brcmax_phy_read32(struct brcmax *bx, u16 reg)
-+{
-+	return brcmax_phy_read(bx, reg) |
-+	       (u32)brcmax_phy_read(bx, reg + 1) << 16;
-+}
-+
-+/* Raw I/Q power and correlation sums per core; MAC suspended */
-+int brcmax_rx_iq_est_raw(struct brcmax *bx, u16 nsamp,
-+			 struct brcmax_iq_est est[BRCMAX_NCORES])
-+{
-+	u16 ctl, wait, ns, stall, v;
-+	int c, ret;
-+
-+	lockdep_assert_held(&bx->lock);
-+	if (!nsamp)
-+		return -EINVAL;
-+
-+	ctl = brcmax_phy_read(bx, ACPHY_IQEST_CTL);
-+	wait = brcmax_phy_read(bx, ACPHY_IQEST_WAIT);
-+	ns = brcmax_phy_read(bx, ACPHY_IQEST_NSAMP);
-+
-+	brcmax_pulse_adc_reset(bx);
-+	brcmax_phy_write(bx, ACPHY_IQEST_NSAMP, nsamp);
-+	brcmax_phy_mod(bx, ACPHY_IQEST_WAIT, IQEST_WAIT, BRCMAX_IQEST_WAIT);
-+	brcmax_phy_mod(bx, ACPHY_IQEST_CTL, IQEST_MODE, 0);
-+
-+	stall = brcmax_phy_read(bx, ACPHY_STALL_CTL);
-+	brcmax_phy_write(bx, ACPHY_STALL_CTL, stall | ACPHY_STALL_DIS);
-+	brcmax_phy_mod(bx, ACPHY_IQEST_CTL, IQEST_START, IQEST_START);
-+	brcmax_phy_mod(bx, ACPHY_STALL_CTL, ACPHY_STALL_DIS,
-+		       stall & ACPHY_STALL_DIS);
-+
-+	ret = read_poll_timeout(brcmax_phy_read, v, !(v & IQEST_START), 10,
-+				10000, false, bx, ACPHY_IQEST_CTL);
-+	if (!ret) {
-+		for (c = 0; c < BRCMAX_NCORES; c++) {
-+			est[c].iq = brcmax_phy_read32(bx, ACPHY_IQEST_IQ(c));
-+			est[c].ii = brcmax_phy_read32(bx, ACPHY_IQEST_IPWR(c));
-+			est[c].qq = brcmax_phy_read32(bx, ACPHY_IQEST_QPWR(c));
-+		}
-+	}
-+
-+	brcmax_phy_write(bx, ACPHY_IQEST_NSAMP, ns);
-+	brcmax_phy_write(bx, ACPHY_IQEST_WAIT, wait);
-+	brcmax_phy_write(bx, ACPHY_IQEST_CTL, ctl & ~IQEST_START);
-+	return ret;
-+}
-+
-+/* pwr[c] = (I + Q power) / nsamp; MAC suspended */
-+int brcmax_rx_iq_est(struct brcmax *bx, u16 nsamp, u32 pwr[BRCMAX_NCORES])
-+{
-+	struct brcmax_iq_est est[BRCMAX_NCORES];
-+	int c, ret;
-+
-+	ret = brcmax_rx_iq_est_raw(bx, nsamp, est);
-+	if (ret)
-+		return ret;
-+	for (c = 0; c < BRCMAX_NCORES; c++)
-+		pwr[c] = (est[c].ii + est[c].qq) / nsamp;
-+	return 0;
++	for (i = 0; i < len; i += 4)
++		writel(get_unaligned_le32(e + i), le + i);
 +}
 +
 +/*
-+ * 32 estimates per core in carrier search (init gain, like the ucode noise
-+ * measurement). avg is the linear mean in dBm, max the strongest single
-+ * estimate. The MACSTAT counters are the increase since the last call.
++ * bx->lock held. Address match and link entry of an associated station,
++ * the same index as its rate entry, like the vendor driver.
 + */
-+int brcmax_rssi_get(struct brcmax *bx, struct brcmax_rssi *r)
++int brcmax_sta_link(struct brcmax *bx, struct ieee80211_vif *vif,
++		    struct ieee80211_sta *sta, bool on)
 +{
-+	u32 pwr[BRCMAX_NCORES], max[BRCMAX_NCORES] = {};
-+	u64 sum[BRCMAX_NCORES] = {};
-+	bool enabled;
-+	u16 strt, bcn;
-+	int i, c, ret;
++	struct brcmax_sta *bs = (void *)sta->drv_priv;
++	void __iomem *le = bx->tx.rlm + BRCMAX_LINK_MEM +
++			   bs->sid * BRCMAX_LINK_LEN;
++	bool enabled = bx->maccontrol & MCTL_EN_MAC;
++	u8 e[BRCMAX_LINK_LEN] = {};
++	unsigned long flags;
++	int ret = 0, err;
 +
 +	lockdep_assert_held(&bx->lock);
-+	enabled = bx->maccontrol & MCTL_EN_MAC;
++	if (!on) {
++		spin_lock_irqsave(&bx->tx.lock, flags);
++		bs->linked = false;
++		spin_unlock_irqrestore(&bx->tx.lock, flags);
++		memset(bs->ba_win, 0, sizeof(bs->ba_win));
++	}
 +	if (enabled) {
 +		ret = brcmax_mac_suspend(bx);
 +		if (ret)
 +			return ret;
 +	}
-+
-+	brcmax_stay_in_cs(bx, true);
-+	for (i = 0, ret = 0; i < BRCMAX_RSSI_N && !ret; i++) {
-+		ret = brcmax_rx_iq_est(bx, BRCMAX_IQEST_NSAMP, pwr);
-+		for (c = 0; c < BRCMAX_NCORES && !ret; c++) {
-+			sum[c] += pwr[c];
-+			max[c] = max(max[c], pwr[c]);
-+		}
-+	}
-+	brcmax_stay_in_cs(bx, false);
-+
-+	if (enabled) {
-+		int err = brcmax_mac_enable(bx);
-+
-+		ret = ret ?: err;
++	brcmax_amt_write(bx, bs->sid, sta->addr, on ? AMT_VALID | AMT_A2 : 0);
++	if (on) {
++		brcmax_w16(bx, D11_RLM_874, RLM_874_INIT | bs->sid);
++		ret = brcmax_macreq(bx, MACREQ_CMD_ADD, MACREQ_TYPE_ADD,
++				    bs->sid);
++		brcmax_link_fill(bx, vif, sta, true, e);
++	} else {
++		ret = brcmax_macreq(bx, MACREQ_CMD_UPD, MACREQ_TYPE_UPD, bs->sid);
 +	}
 +	if (ret)
-+		return ret;
-+
-+	for (c = 0; c < BRCMAX_NCORES; c++) {
-+		r->avg[c] = brcmax_pwr_dbm(bx, c,
-+					   div_u64(sum[c], BRCMAX_RSSI_N));
-+		r->max[c] = brcmax_pwr_dbm(bx, c, max[c]);
++		dev_err(&bx->core->dev, "MAC request for link %u failed: %d\n",
++			bs->sid, ret);
++	brcmax_link_copy(le, e, BRCMAX_LINK_LEN);
++	brcmax_shm_write(bx, OBJADDR_SHMX, M_LINK_UPD, 1);
++	if (enabled) {
++		err = brcmax_mac_enable(bx);
++		ret = ret ?: err;
 +	}
-+	strt = brcmax_shm_read(bx, OBJADDR_SHM, M_MACSTAT_RXSTRT);
-+	bcn = brcmax_shm_read(bx, OBJADDR_SHM, M_MACSTAT_RXBEACONOBSS);
-+	r->rxstrt = (u16)(strt - bx->macstat_rxstrt);
-+	r->rxbeaconobss = (u16)(bcn - bx->macstat_rxbeaconobss);
-+	bx->macstat_rxstrt = strt;
-+	bx->macstat_rxbeaconobss = bcn;
++	if (on && !ret) {
++		spin_lock_irqsave(&bx->tx.lock, flags);
++		bs->linked = true;
++		spin_unlock_irqrestore(&bx->tx.lock, flags);
++	}
++	return ret;
++}
++
++/*
++ * bx->lock held, MAC suspended. Update a valid link entry like the vendor: MAC
++ * request first, then the first 48 bytes.
++ */
++int brcmax_sta_link_upd(struct brcmax *bx, struct ieee80211_vif *vif,
++			struct ieee80211_sta *sta)
++{
++	struct brcmax_sta *bs = (void *)sta->drv_priv;
++	void __iomem *le = bx->tx.rlm + BRCMAX_LINK_MEM +
++			   bs->sid * BRCMAX_LINK_LEN;
++	u8 e[BRCMAX_LINK_LEN];
++	int ret;
++
++	ret = brcmax_macreq(bx, MACREQ_CMD_UPD, MACREQ_TYPE_UPD, bs->sid);
++	if (ret)
++		dev_err(&bx->core->dev, "MAC request for link %u failed: %d\n",
++			bs->sid, ret);
++	brcmax_link_fill(bx, vif, sta, false, e);
++	brcmax_link_copy(le, e, 48);
++	brcmax_shm_write(bx, OBJADDR_SHMX, M_LINK_UPD, 1);
++	return ret;
++}
++
++/* bx->lock held, MAC suspended: group key word of link 63 */
++void brcmax_link63_key(struct brcmax *bx, u16 key)
++{
++	void __iomem *le = bx->tx.rlm + BRCMAX_LINK_MEM +
++			   BRCMAX_RLM_IDX * BRCMAX_LINK_LEN;
++
++	writel(key, le + LE_KEY);
++	brcmax_shm_write(bx, OBJADDR_SHMX, M_LINK_UPD, 1);
++	bx->tx.link63_key = key;
++}
++
++/*
++ * bx->lock held. Set the TX block ack window of one TID (0 = no session)
++ * and update the link entry.
++ */
++int brcmax_sta_ba(struct brcmax *bx, struct ieee80211_vif *vif,
++		  struct ieee80211_sta *sta, u8 tid, u8 win)
++{
++	struct brcmax_sta *bs = (void *)sta->drv_priv;
++	bool enabled = bx->maccontrol & MCTL_EN_MAC;
++	int ret = 0, err;
++
++	lockdep_assert_held(&bx->lock);
++	if (tid >= IEEE80211_NUM_TIDS || win > BRCMAX_AMPDU_MAX)
++		return -EINVAL;
++	bs->ba_win[tid] = win;
++	if (!bs->linked)
++		return 0;
++	if (enabled) {
++		ret = brcmax_mac_suspend(bx);
++		if (ret)
++			return ret;
++	}
++	ret = brcmax_sta_link_upd(bx, vif, sta);
++	if (enabled) {
++		err = brcmax_mac_enable(bx);
++		ret = ret ?: err;
++	}
++	return ret;
++}
++
++/* bx->lock held */
++int brcmax_sta_add(struct brcmax *bx, struct ieee80211_sta *sta)
++{
++	struct brcmax_sta *bs = (void *)sta->drv_priv;
++	unsigned int sid;
++
++	lockdep_assert_held(&bx->lock);
++	/* index 0 is not used, rate index 0 in the TX header is special */
++	sid = find_next_zero_bit(bx->sta_map, BRCMAX_NSTA, 1);
++	if (sid >= BRCMAX_NSTA)
++		return -ENOSPC;
++	set_bit(sid, bx->sta_map);
++	memset(bs, 0, sizeof(*bs));
++	bs->sid = sid;
 +	return 0;
++}
++
++/* bx->lock held */
++void brcmax_sta_remove(struct brcmax *bx, struct ieee80211_sta *sta)
++{
++	struct brcmax_sta *bs = (void *)sta->drv_priv;
++
++	lockdep_assert_held(&bx->lock);
++	clear_bit(bs->sid, bx->sta_map);
++}
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/tx.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/tx.c
+new file mode 100644
+index 000000000000..7eeaa4296d4b
+--- /dev/null
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/tx.c
+@@ -0,0 +1,987 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * TX on the four AC fifos, one per mac80211 queue, and the BCMC fifo:
++ * while a station sleeps, mac80211 marks multicast frames to be sent after
++ * the DTIM beacon. They go to fifo 4, and at each DTIM TBTT the host tells
++ * the ucode the frame ID of the last one (like the vendor driver).
++ *
++ * Every TX fifo of d11 rev 130 has two indirect DMA rings on the same
++ * queue number: the data ring with the frame buffers and the AQM ring
++ * with one descriptor per frame. The AQM pointer write starts the frame.
++ * Completion comes from the TX status FIFO (MI_TFS), not from DMA IRQs.
++ */
++
++#include <linux/bitfield.h>
++#include <linux/dma-mapping.h>
++#include <linux/etherdevice.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/unaligned.h>
++#include <net/mac80211.h>
++
++#include "brcmax.h"
++#include "regs.h"
++
++#define BRCMAX_TX_RING_ALIGN	SZ_8K
++
++/* rate/link memory, offsets from the slice window (d11 core - 0x1000) */
++#define BRCMAX_RLM_OFF		0x8c0000
++#define BRCMAX_RLM_SIZE		0x11000
++
++/* TX status, rev 130 */
++#define TXS_VALID		BIT(0)
++#define TXS_INTERM		BIT(2)	/* intermediate A-MPDU status */
++#define TXS_SUPR		GENMASK(7, 4)
++#define TXS_NCONS		GENMASK(14, 8)	/* MPDUs of an A-MPDU status */
++#define TXS_ACK			BIT(15)
++#define TXS_FRAMEID		GENMASK(31, 16)
++#define TXS_FID_QUEUE		GENMASK(6, 0)
++#define TXS_FID_SEQ		GENMASK(15, 7)
++#define TXS_MAX			64	/* statuses per poll */
++#define TXS2_TRIES		GENMASK(7, 0)	/* word 2 */
++
++/* per AC retry word in SHM: short retry 3:0, short fallback limit 7:4 */
++#define M_AC_RETRY(ac)		(0x300 + 2 * (ac))
++#define  RETRY_SFBL		GENMASK(7, 4)
++
++/* TxD (rev 128 TX header) */
++#define TXD_LEN			32
++#define TXD_LOW			2
++#define TXD_HIGH		4
++#define TXD_CHANSPEC		8
++#define TXD_FRAMEID		10
++#define TXD_SEQCTL		12	/* header copy, for the block ack */
++#define TXD_FRAMELEN		14
++#define TXD_IVOFF		16
++#define TXD_LINK		22
++#define TXD_RATE		24
++
++#define TXL_ENCRYPT		0x0020	/* key from the link entry */
++#define TXL_AMPDU		0x0040
++#define TXL_IACK		0x0080	/* expect an ACK */
++#define TXL_IPMQ		0x0200	/* ignore PMQ */
++#define TXL_ASEQ		0x0800	/* ucode sets the sequence number */
++#define TXL_4000		0x4000	/* vendor always sets it, meaning unknown */
++#define TXH_FIXRATE		0x0002
++#define TXH_VHT			0x0004	/* first rate is VHT or HE */
++#define TXD_RATE_SLOT		GENMASK(13, 12)
++#define TXD_LINK_TID		GENMASK(15, 12)
++
++#define TOE_LEN			4
++#define TOE_FLAG		0x02
++#define TOE_EPOCH		0x02	/* byte 2 */
++#define TOE_MGMT		0x40
++#define TOE_CTRL		0x80
++
++/* dma64 TX */
++#define D64_CTRL1_SOF		BIT(31)
++#define D64_CTRL1_EOF		BIT(30)
++#define D64_CTRL1_IOC		BIT(29)
++/* burst 6, multiple outstanding reads 1, prefetch ctl 3, thresh 3 */
++#define BRCMAX_XMT_CONTROL	0x03780040
++#define D64_XC_XE		BIT(0)
++#define D64_XC_CS		BIT(9)
++#define D64_XC_PD		BIT(11)
++#define D64_XS0_XS		GENMASK(31, 28)
++
++/* AQM descriptor */
++#define AQM1_FIFO		GENMASK(27, 24)
++#define AQM1_NDESC		GENMASK(23, 20)
++#define AQM1_DESC		GENMASK(15, 0)
++#define AQM2_LEN		GENMASK(13, 0)
++#define AQM2_LONGHDR		BIT(19)
++#define AQM2_EPOCH		BIT(20)
++#define AQM2_MGMT		BIT(22)
++#define AQM2_CTRL		BIT(23)
++
++/* rate slots of the vendor rate entry 63 */
++#define BRCMAX_SLOT_CCK1	2	/* 1 Mbit/s CCK */
++#define BRCMAX_SLOT_OFDM6	3	/* 6 Mbit/s OFDM */
++
++/*
++ * BME: channel 2 of the M2M DMA core in register mode copies host memory
++ * to the rate memory. The CPU can write the rate memory only before the
++ * ucode first runs, the vendor driver always uses the BME.
++ */
++#define BCMA_CORE_M2MDMA	0x844
++#define BME_CTL0		0x280
++#define BME_CTL1		0x2a0
++#define  BME_CHAN_EN		BIT(0)
++#define  BME_CHAN_BURST		GENMASK_U32(20, 18)
++#define BME_SRC_CTL		0x284	/* write starts the copy */
++#define  BME_GO			BIT(31)
++#define  BME_SRC_DDR		BIT(14)
++#define  BME_LEN		GENMASK(12, 0)
++#define BME_SRC_LO		0x288
++#define BME_SRC_HI		0x28c
++#define BME_DST_CTL		0x2a4
++#define BME_DST_LO		0x2a8
++#define BME_DST_HI		0x2ac
++#define BME_RLM_BASE		0x848c0000	/* rate memory, backplane address */
++#define BME_BUF_LEN		256
++
++/* SHMX copy of the chanspec, SHM copy of PHY 0x1278 (td_sfo) at 80 MHz */
++#define MX_CHANSPEC		0x5a
++#define M_TDSFO			0x192
++
++/*
++ * Vendor rate entry 63 (rate blocks of 32 bytes, PhyCtl0 at +12, core mask
++ * at +16) and link entry 63. Only the first 33 words are non zero.
++ * PhyCtl1 of the 4 blocks (word 3 + 8 * n, bits 23:16) follows the
++ * chanspec, see brcmax_rate63_word().
++ */
++static const u32 brcmax_rate63[2][33] = {
++	{ 0x00000001, 0x4f070b21, 0x0101fc40, 0x00000044, 0x00000003, 0,
++	  0x7e7e7e00, 0x0c000003, 0x7e7e7e7e, 0x040a0a20, 0, 0x00000a40,
++	  0x0a0a0003, 0x00000a0a, 0x7e7e7e0a, 0x7e0a0003, 0x7e7e7e7e,
++	  0x040a0a20, 0, 0x00000a40, 0x0a0a0003, 0x00000a0a, 0x7e7e7e0a,
++	  0x7e0a0003, 0x7e7e7e7e, 0x000b0b21, 0, 0x00000b41, 0x00000003, 0,
++	  0x7e7e7e00, 0x0c000003, 0x7e7e7e7e },
++	{ 0x00000001, 0x62070b21, 0x0101fc40, 0x00000044, 0x00000003, 0,
++	  0x7e7e7e00, 0x0a000003, 0x7e7e7e7e, 0x000b0b21, 0, 0x00000b41,
++	  0x00000003, 0, 0x7e7e7e00, 0x0a000003, 0x7e7e7e7e, 0x000b0b21, 0,
++	  0x00000b41, 0x00000003, 0, 0x7e7e7e00, 0x0a000003, 0x7e7e7e7e,
++	  0x000b0b21, 0, 0x00000b41, 0x00000003, 0, 0x7e7e7e00, 0x0a000003,
++	  0x7e7e7e7e },
++};
++
++static const u32 brcmax_link63[2][2] = {
++	{ 0x80008000, 0x0000e025 },
++	{ 0x80008004, 0x0000e025 },
++};
++
++static struct device *brcmax_tx_dev(struct brcmax *bx)
++{
++	return bx->core->dma_dev;
++}
++
++/* mac80211 queue (IEEE80211_AC_*) to AC fifo: BK 0, BE 1, VI 2, VO 3 */
++static unsigned int brcmax_ac2fifo(unsigned int ac)
++{
++	return BRCMAX_NFIFO - 1 - ac;
++}
++
++static void brcmax_tx_qsel(struct brcmax *bx, unsigned int fifo)
++{
++	brcmax_w32(bx, D11_INDQSEL, BRCMAX_TX_QUEUE(fifo));
++}
++
++static void brcmax_tx_ring_free(struct brcmax *bx, struct brcmax_tx_ring *r)
++{
++	if (r->ring)
++		dma_free_coherent(brcmax_tx_dev(bx), BRCMAX_TX_RING_ALIGN,
++				  r->ring, r->ring_pa);
++	r->ring = NULL;
++}
++
++static int brcmax_tx_ring_alloc(struct brcmax *bx, struct brcmax_tx_ring *r)
++{
++	BUILD_BUG_ON(BRCMAX_NTXD * sizeof(*r->ring) > BRCMAX_TX_RING_ALIGN);
++	BUILD_BUG_ON(!is_power_of_2(BRCMAX_NTXD));
++	BUILD_BUG_ON(TOE_LEN + TXD_LEN != BRCMAX_TXHDR);
++
++	r->ring = dma_alloc_coherent(brcmax_tx_dev(bx), BRCMAX_TX_RING_ALIGN,
++				     &r->ring_pa, GFP_KERNEL);
++	if (!r->ring)
++		return -ENOMEM;
++	if (!IS_ALIGNED(r->ring_pa, BRCMAX_TX_RING_ALIGN) ||
++	    upper_32_bits(r->ring_pa)) {
++		dev_err(&bx->core->dev, "TX ring at %pad not usable\n",
++			&r->ring_pa);
++		brcmax_tx_ring_free(bx, r);
++		return -ENOMEM;
++	}
++	return 0;
++}
++
++/* tx->lock held; copy len bytes of tx->bme_buf to rate memory offset off */
++int brcmax_bme_copy(struct brcmax *bx, u32 off, unsigned int len)
++{
++	struct bcma_device *m2m = bx->tx.m2m;
++	u32 v;
++	int ret;
++
++	bcma_write32(m2m, BME_SRC_HI, 0);
++	bcma_write32(m2m, BME_DST_HI, 0);
++	bcma_write32(m2m, BME_DST_CTL, 0);
++	bcma_write32(m2m, BME_DST_LO, BME_RLM_BASE + off);
++	bcma_write32(m2m, BME_SRC_LO, lower_32_bits(bx->tx.bme_pa));
++	/* buffer in memory before the engine reads it */
++	wmb();
++	bcma_write32(m2m, BME_SRC_CTL, BME_GO | BME_SRC_DDR |
++		     FIELD_PREP(BME_LEN, len));
++	ret = read_poll_timeout_atomic(bcma_read32, v, !(v & BME_GO), 1, 1000,
++				       false, m2m, BME_SRC_CTL);
++	if (ret)
++		dev_err_ratelimited(&bx->core->dev, "BME copy timed out\n");
++	return ret;
++}
++
++static void brcmax_bme_init(struct brcmax *bx)
++{
++	struct bcma_device *m2m = bx->tx.m2m;
++
++	bcma_maskset32(m2m, BME_CTL0, ~BME_CHAN_BURST,
++		       FIELD_PREP(BME_CHAN_BURST, 2) | BME_CHAN_EN);
++	bcma_maskset32(m2m, BME_CTL1, ~BME_CHAN_BURST,
++		       FIELD_PREP(BME_CHAN_BURST, 2) | BME_CHAN_EN);
++}
++
++int brcmax_tx_alloc(struct brcmax *bx)
++{
++	struct brcmax_tx *tx = &bx->tx;
++	unsigned int f;
++	int ret;
++
++	spin_lock_init(&tx->lock);
++	tx->m2m = bcma_find_core(bx->core->bus, BCMA_CORE_M2MDMA);
++	if (!tx->m2m)
++		return -ENODEV;
++	if (!bcma_core_is_enabled(tx->m2m))
++		bcma_core_enable(tx->m2m, 0);
++	tx->bme_buf = dma_alloc_coherent(brcmax_tx_dev(bx), BME_BUF_LEN,
++					 &tx->bme_pa, GFP_KERNEL);
++	if (!tx->bme_buf)
++		return -ENOMEM;
++	if (upper_32_bits(tx->bme_pa)) {
++		ret = -ENOMEM;
++		goto err;
++	}
++	tx->rlm = ioremap(bx->core->addr - 0x1000 + BRCMAX_RLM_OFF,
++			  BRCMAX_RLM_SIZE);
++	if (!tx->rlm)
++		return -ENOMEM;
++	for (f = 0; f < BRCMAX_NTXFIFO; f++) {
++		ret = brcmax_tx_ring_alloc(bx, &tx->q[f].data);
++		if (ret)
++			goto err;
++		ret = brcmax_tx_ring_alloc(bx, &tx->q[f].aqm);
++		if (ret)
++			goto err;
++	}
++	return 0;
++err:
++	brcmax_tx_free(bx);
++	return ret;
++}
++
++/* DMA stopped */
++void brcmax_tx_free(struct brcmax *bx)
++{
++	struct brcmax_tx *tx = &bx->tx;
++	unsigned int f;
++
++	brcmax_tx_flush(bx);
++	for (f = 0; f < BRCMAX_NTXFIFO; f++) {
++		brcmax_tx_ring_free(bx, &tx->q[f].aqm);
++		brcmax_tx_ring_free(bx, &tx->q[f].data);
++	}
++	if (tx->rlm)
++		iounmap(tx->rlm);
++	tx->rlm = NULL;
++	if (tx->bme_buf)
++		dma_free_coherent(brcmax_tx_dev(bx), BME_BUF_LEN, tx->bme_buf,
++				  tx->bme_pa);
++	tx->bme_buf = NULL;
++}
++
++/* drop all frames that are still on the rings, DMA stopped */
++void brcmax_tx_flush(struct brcmax *bx)
++{
++	unsigned int f, i;
++
++	bx->tx.bcmc_fid = BRCMAX_FID_NONE;
++	for (f = 0; f < BRCMAX_NTXFIFO; f++) {
++		struct brcmax_txq *q = &bx->tx.q[f];
++
++		for (i = 0; i < BRCMAX_NTXD; i++) {
++			struct sk_buff *skb = q->skb[i];
++
++			if (!skb)
++				continue;
++			dma_unmap_single(brcmax_tx_dev(bx), q->skb_pa[i],
++					 skb->len, DMA_TO_DEVICE);
++			ieee80211_free_txskb(bx->hw, skb);
++			q->skb[i] = NULL;
++		}
++		q->txin = 0;
++		q->txout = 0;
++	}
++}
++
++static void brcmax_tx_ring_init(struct brcmax *bx, u16 ctl,
++				struct brcmax_tx_ring *r)
++{
++	memset(r->ring, 0, BRCMAX_NTXD * sizeof(*r->ring));
++	r->ring[BRCMAX_NTXD - 1].ctrl1 = cpu_to_le32(D64_CTRL1_EOT);
++	brcmax_w32(bx, ctl, BRCMAX_XMT_CONTROL);
++	brcmax_w32(bx, ctl + D64_ADDRLOW, lower_32_bits(r->ring_pa));
++	brcmax_w32(bx, ctl + D64_ADDRHIGH, 0);
++	brcmax_w32(bx, ctl, BRCMAX_XMT_CONTROL | D64_XC_XE | D64_XC_CS |
++		   D64_XC_PD);
++}
++
++#define RATE63_PC1_WORD(n)	(3 + 8 * (n))
++#define RATE63_PC1		GENMASK(23, 16)
++
++static u32 brcmax_rate63_word(struct brcmax *bx, unsigned int i)
++{
++	u32 v = brcmax_rate63[bx->slice][i];
++
++	if (i % 8 == RATE63_PC1_WORD(0))
++		v = (v & ~RATE63_PC1) |
++		    FIELD_PREP(RATE63_PC1,
++			       brcmax_phyctl1(bx->chanspec, BRCMAX_BW_20));
++	return v;
++}
++
++static void brcmax_rlm_init(struct brcmax *bx)
++{
++	static const u8 zero[ETH_ALEN];
++	void __iomem *rate = bx->tx.rlm + BRCMAX_RATE_MEM +
++			     BRCMAX_RLM_IDX * BRCMAX_RATE_LEN;
++	void __iomem *link = bx->tx.rlm + BRCMAX_LINK_MEM +
++			     BRCMAX_RLM_IDX * BRCMAX_LINK_LEN;
++	unsigned int i;
++
++	bx->tx.rate63_cnt = brcmax_rate63[bx->slice][0] & 0xf;
++	for (i = 0; i < BRCMAX_RATE_LEN / 4; i++)
++		writel(i < ARRAY_SIZE(brcmax_rate63[0]) ?
++		       brcmax_rate63_word(bx, i) : 0, rate + 4 * i);
++	for (i = 0; i < BRCMAX_LINK_LEN / 4; i++)
++		writel(i < ARRAY_SIZE(brcmax_link63[0]) ?
++		       brcmax_link63[bx->slice][i] : 0, link + 4 * i);
++	bx->tx.link63_key = brcmax_link63[bx->slice][1];
++	brcmax_w16(bx, D11_RLM_878, 0x002a);
++	brcmax_w16(bx, D11_RLM_87E, 0x0010);
++	brcmax_w16(bx, D11_RLM_874, 0x503f);
++	/* the address match table holds random data after power up */
++	for (i = 0; i < BRCMAX_NAMT; i++)
++		brcmax_amt_write(bx, i, zero, 0);
++}
++
++/* the chanspec and td_sfo copies of the ucode */
++static void brcmax_tx_shm_chanspec(struct brcmax *bx)
++{
++	u16 cs = bx->chanspec;
++
++	brcmax_shm_write(bx, OBJADDR_SHM, M_CUR_CHANSPEC, cs);
++	brcmax_shm_write(bx, OBJADDR_SHM, M_PHY_CHANSPEC, cs);
++	brcmax_shm_write(bx, OBJADDR_SHMX, MX_CHANSPEC, cs);
++	brcmax_shm_write(bx, OBJADDR_SHM, M_TDSFO, bx->bw == BRCMAX_BW_80 ?
++			 brcmax_phy_read(bx, ACPHY_TDSFO) : 0);
++}
++
++/*
++ * Values the vendor writes before the first MAC enable (bsinit, EDCF and IFS
++ * setup). The ucode suppresses every frame whose chanspec is not the one
++ * in SHM (BADCH).
++ */
++static void brcmax_tx_shm_init(struct brcmax *bx)
++{
++	static const u32 edcf[4][4] = {
++		{ 0x000f0000, 0x000f03ff, 0x00000007, 0x01000007 },
++		{ 0x000f0000, 0x000f003f, 0x00000003, 0x01000003 },
++		{ 0x00070bc0, 0x0007000f, 0x00000001, 0x01000001 },
++		{ 0x000305e0, 0x00030007, 0x00000001, 0x01000001 },
++	};
++	/*
++	 * 0x78 bit 5 turns on the ucode frame lifetime, 0x7c is the lifetime
++	 * (vendor value). With 0 every frame that waits for the medium
++	 * comes back with suppress reason EXPTIME.
++	 */
++	static const u16 shm[][2] = {
++		{ 0x5e, 0x0104 }, { 0x60, 0x10a1 }, { 0x78, 0x0060 },
++		{ 0x7c, 0x0320 }, { 0xd4, 0x0080 }, { 0x52, 0x000b },
++		{ 0x10, 9 }, { 0x5a, 0x0f0f },
++	};
++	/* IFS timing per bandwidth (wlc_bmac_upd_ifs) */
++	static const u16 ifs[][2][6] = {
++		[BRCMAX_BW_20] = {
++			{ 0x69a, 0x14e4, 0x680, 0x0101, 0x682, 0x0201 },
++			{ 0x69a, 0x04e4, 0x680, 0x2929, 0x682, 0x0229 },
++		},
++		[BRCMAX_BW_80] = {
++			{ 0x69a, 0x14e4, 0x680, 0x0d0d, 0x682, 0x020d },
++			{ 0x69a, 0x04e4, 0x680, 0x3434, 0x682, 0x0234 },
++		},
++	};
++	int i, j;
++
++	for (i = 0; i < ARRAY_SIZE(shm); i++)
++		brcmax_shm_write(bx, OBJADDR_SHM, shm[i][0], shm[i][1]);
++	for (i = 0; i < ARRAY_SIZE(edcf); i++)
++		for (j = 0; j < 4; j++) {
++			u16 off = M_EDCF_BLK(i) + j * 4;
++
++			brcmax_shm_write(bx, OBJADDR_SHM, off, edcf[i][j]);
++			brcmax_shm_write(bx, OBJADDR_SHM, off + 2,
++					 edcf[i][j] >> 16);
++		}
++	for (i = 0; i < 2; i++)
++		for (j = 0; j < 6; j += 2)
++			brcmax_w16(bx, ifs[bx->bw][i][j], ifs[bx->bw][i][j + 1]);
++	brcmax_w16(bx, 0x684, 0x0207);
++	brcmax_w16(bx, 0x6a2, 0x0f0f);
++	brcmax_w16(bx, 0x688, brcmax_r16(bx, 0x688) | 4);
++	brcmax_tx_shm_chanspec(bx);
++}
++
++/* MAC suspended, after a channel change */
++void brcmax_tx_chanspec(struct brcmax *bx)
++{
++	brcmax_tx_shm_chanspec(bx);
++}
++
++/*
++ * MAC enabled, after a channel change: PhyCtl1 of rate entry 63. The CPU
++ * cannot write the rate memory any more, so it goes via the BME.
++ */
++void brcmax_tx_rate63(struct brcmax *bx)
++{
++	struct brcmax_tx *tx = &bx->tx;
++	__le32 *m = (__le32 *)tx->bme_buf;
++	unsigned long flags;
++	unsigned int i;
++
++	spin_lock_irqsave(&tx->lock, flags);
++	memset(m, 0, BRCMAX_RATE_USED);
++	for (i = 0; i < ARRAY_SIZE(brcmax_rate63[0]); i++)
++		m[i] = cpu_to_le32(brcmax_rate63_word(bx, i));
++	/* byte 0 counts the changes; the ucode reloads the entry on a new value */
++	tx->rate63_cnt = (tx->rate63_cnt + 1) & 0xf;
++	m[0] = cpu_to_le32((le32_to_cpu(m[0]) & ~0xff) | tx->rate63_cnt);
++	brcmax_bme_copy(bx, BRCMAX_RATE_LEN * BRCMAX_RLM_IDX, BRCMAX_RATE_USED);
++	spin_unlock_irqrestore(&tx->lock, flags);
++}
++
++/* EDCF block of a fifo in SHM, 16 bit words (brcmsmac shm_acparams) */
++#define EDCF_TXOP		0
++#define EDCF_CWMIN		1
++#define EDCF_CWMAX		2
++#define EDCF_CWCUR		3
++#define EDCF_AIFS		4
++#define EDCF_BSLOTS		5
++#define EDCF_REGGAP		6
++#define EDCF_STATUS		7
++#define  EDCF_STATUS_NEWAC	BIT(8)
++
++/* bx->lock held; EDCA parameters of one mac80211 queue */
++int brcmax_tx_conf(struct brcmax *bx, unsigned int ac,
++		   const struct ieee80211_tx_queue_params *params)
++{
++	u16 off = M_EDCF_BLK(brcmax_ac2fifo(ac)), v[EDCF_STATUS + 1];
++	bool enabled = bx->maccontrol & MCTL_EN_MAC;
++	int ret = 0, i;
++
++	lockdep_assert_held(&bx->lock);
++	if (ac >= IEEE80211_NUM_ACS)
++		return -EINVAL;
++	/* TXOP limit in units of 32 us, the ucode wants us */
++	v[EDCF_TXOP] = min_t(u32, params->txop * 32, U16_MAX);
++	v[EDCF_CWMIN] = params->cw_min;
++	v[EDCF_CWMAX] = params->cw_max;
++	v[EDCF_CWCUR] = params->cw_min;
++	v[EDCF_AIFS] = params->aifs;
++	v[EDCF_BSLOTS] = 0;
++	v[EDCF_REGGAP] = params->aifs;
++	if (enabled) {
++		ret = brcmax_mac_suspend(bx);
++		if (ret)
++			return ret;
++	}
++	v[EDCF_STATUS] = brcmax_shm_read(bx, OBJADDR_SHM,
++					 off + 2 * EDCF_STATUS) |
++			 EDCF_STATUS_NEWAC;
++	for (i = 0; i < ARRAY_SIZE(v); i++)
++		brcmax_shm_write(bx, OBJADDR_SHM, off + 2 * i, v[i]);
++	if (enabled)
++		ret = brcmax_mac_enable(bx);
++	return ret;
++}
++
++/* MAC suspended, caller holds bx->lock */
++void brcmax_tx_init(struct brcmax *bx)
++{
++	struct brcmax_tx *tx = &bx->tx;
++	unsigned long flags;
++	unsigned int f;
++
++	spin_lock_irqsave(&tx->lock, flags);
++	brcmax_w32(bx, D11_TX_69C, 1);
++	tx->bcmc_fid = BRCMAX_FID_NONE;
++	for (f = 0; f < BRCMAX_NTXFIFO; f++) {
++		struct brcmax_txq *q = &tx->q[f];
++
++		brcmax_tx_qsel(bx, f);
++		brcmax_tx_ring_init(bx, D11_XMT_DATA, &q->data);
++		brcmax_w32(bx, D11_TX_940, 1);
++		brcmax_tx_ring_init(bx, D11_XMT_AQM, &q->aqm);
++		brcmax_w32(bx, D11_XMT_INTMASK, 0);
++		q->txin = 0;
++		q->txout = 0;
++		q->last_ampdu = false;
++	}
++	spin_unlock_irqrestore(&tx->lock, flags);
++
++	brcmax_bme_init(bx);
++	brcmax_rlm_init(bx);
++	brcmax_tx_shm_init(bx);
++	for (f = 0; f < BRCMAX_NFIFO; f++)
++		tx->q[f].sfbl = FIELD_GET(RETRY_SFBL,
++					  brcmax_shm_read(bx, OBJADDR_SHM,
++							  M_AC_RETRY(f))) ?: 1;
++	tx->q[BRCMAX_FIFO_BCMC].sfbl = 1;
++}
++
++static void brcmax_tx_aqm_stop(struct brcmax *bx)
++{
++	u32 v;
++
++	brcmax_w32(bx, D11_XMT_AQM, 0);
++	if (read_poll_timeout_atomic(brcmax_r32, v,
++				     FIELD_GET(D64_XS0_XS, v) ==
++				     D64_RS_DISABLED, 10, 10000, false, bx,
++				     D11_XMT_AQM + D64_STATUS0))
++		dev_err(&bx->core->dev, "TX AQM DMA did not stop, status %#x\n",
++			v);
++}
++
++/* MAC suspended */
++void brcmax_tx_reset(struct brcmax *bx)
++{
++	unsigned long flags;
++	unsigned int f;
++
++	spin_lock_irqsave(&bx->tx.lock, flags);
++	for (f = 0; f < BRCMAX_NTXFIFO; f++) {
++		brcmax_tx_qsel(bx, f);
++		brcmax_tx_aqm_stop(bx);
++		/* indirect data channel: no disabled status (vendor driver) */
++		brcmax_w32(bx, D11_XMT_DATA, 0);
++	}
++	spin_unlock_irqrestore(&bx->tx.lock, flags);
++}
++
++static void brcmax_tx_fill_txd(struct brcmax *bx, struct ieee80211_sta *sta,
++			       struct sk_buff *skb, unsigned int fifo,
++			       unsigned int idx, unsigned int mpdu_len)
++{
++	struct brcmax_txq *q = &bx->tx.q[fifo];
++	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
++	struct ieee80211_hdr *hdr = (void *)(skb->data + BRCMAX_TXHDR);
++	u8 *toe = skb->data, *d = skb->data + TOE_LEN;
++	u16 low = TXL_IPMQ | TXL_4000, high, rate, link;
++	bool vht = false;
++	int ridx;
++	u8 slot;
++
++	memset(toe, 0, BRCMAX_TXHDR);
++	toe[0] = TOE_FLAG;
++	if (ieee80211_is_mgmt(hdr->frame_control))
++		toe[1] = TOE_MGMT;
++	else if (ieee80211_is_ctl(hdr->frame_control))
++		toe[1] = TOE_CTRL;
++
++	if (!(info->flags & IEEE80211_TX_CTL_NO_ACK) &&
++	    !is_multicast_ether_addr(hdr->addr1))
++		low |= TXL_IACK;
++	if (info->flags & IEEE80211_TX_CTL_ASSIGN_SEQ)
++		low |= TXL_ASEQ;
++	/*
++	 * Only data frames with rates from rate control use the station
++	 * entry. Frames at the lowest rate (management, EAPOL) would change
++	 * the entry under frames still queued, so they use the fixed entry.
++	 */
++	ridx = -1;
++	if (sta && low & TXL_IACK && ieee80211_is_data(hdr->frame_control) &&
++	    !(info->flags & IEEE80211_TX_CTL_USE_MINRATE) &&
++	    !(info->control.flags & IEEE80211_TX_CTRL_PORT_CTRL_PROTO))
++		ridx = brcmax_rate_sel(bx, sta, info, &vht);
++	if (ridx >= 0 && info->flags & IEEE80211_TX_CTL_AMPDU) {
++		/*
++		 * The ucode joins A-MPDU frames with the same epoch. A new
++		 * epoch starts for another station or TID and when the
++		 * sequence numbers are not in a row. The aggregate uses the
++		 * rate entry of its first frame.
++		 */
++		u16 seq = IEEE80211_SEQ_TO_SN(le16_to_cpu(hdr->seq_ctrl));
++		u16 key = (ridx & 0x3f) | ieee80211_get_tid(hdr) << 8;
++
++		if (!q->last_ampdu || q->last_key != key ||
++		    seq != ((q->last_seq + 1) & IEEE80211_SN_MASK))
++			q->epoch = !q->epoch;
++		q->last_ampdu = true;
++		q->last_key = key;
++		q->last_seq = seq;
++		low |= TXL_AMPDU;
++		low &= ~TXL_ASEQ;
++		vht = false;	/* VHT single MPDU bit */
++		if (q->epoch)
++			toe[2] |= TOE_EPOCH;
++	} else {
++		q->last_ampdu = false;
++	}
++	if (ridx >= 0) {
++		/* start at block 0 of the station entry */
++		rate = ridx;
++		link = (ridx & 0x3f) | FIELD_PREP(TXD_LINK_TID,
++						  ieee80211_is_data_qos(hdr->frame_control) ?
++						  ieee80211_get_tid(hdr) : 0);
++		high = TXH_FIXRATE | (vht ? TXH_VHT : 0);
++		/* A-MPDU frames: the ucode walks the rate chain itself */
++		if (low & TXL_AMPDU)
++			high &= ~TXH_FIXRATE;
++	} else {
++		slot = bx->slice ? BRCMAX_SLOT_OFDM6 : BRCMAX_SLOT_CCK1;
++		rate = BRCMAX_RLM_IDX | FIELD_PREP(TXD_RATE_SLOT, slot);
++		link = BRCMAX_RLM_IDX;
++		high = TXH_FIXRATE;
++		/* the pairwise key is in the station's link entry */
++		if (sta && info->control.hw_key &&
++		    info->control.hw_key->flags & IEEE80211_KEY_FLAG_PAIRWISE)
++			link = ((struct brcmax_sta *)sta->drv_priv)->sid;
++	}
++	/* the ucode adds the MIC, it is not in the buffer */
++	if (info->control.hw_key) {
++		low |= TXL_ENCRYPT;
++		mpdu_len += info->control.hw_key->icv_len;
++	}
++
++	put_unaligned_le16(low, d + TXD_LOW);
++	put_unaligned_le16(high, d + TXD_HIGH);
++	put_unaligned_le16(bx->chanspec, d + TXD_CHANSPEC);
++	put_unaligned_le16(FIELD_PREP(TXS_FID_QUEUE, BRCMAX_TX_QUEUE(fifo)) |
++			   FIELD_PREP(TXS_FID_SEQ, idx), d + TXD_FRAMEID);
++	if (!(low & TXL_ASEQ))
++		put_unaligned_le16(le16_to_cpu(hdr->seq_ctrl), d + TXD_SEQCTL);
++	put_unaligned_le16(mpdu_len + FCS_LEN, d + TXD_FRAMELEN);
++	d[TXD_IVOFF] = ieee80211_hdrlen(hdr->frame_control);
++	put_unaligned_le16(link, d + TXD_LINK);
++	put_unaligned_le16(rate, d + TXD_RATE);
++}
++
++static unsigned int brcmax_tx_pending(struct brcmax_txq *q)
++{
++	return (q->txout - q->txin) & (BRCMAX_NTXD - 1);
++}
++
++/* any context; the frame is freed or owned by the ring afterwards */
++void brcmax_tx_frame(struct brcmax *bx, struct ieee80211_sta *sta,
++		     struct sk_buff *skb)
++{
++	struct brcmax_tx *tx = &bx->tx;
++	struct device *dev = brcmax_tx_dev(bx);
++	unsigned int ac = skb_get_queue_mapping(skb), fifo, mpdu_len, i;
++	struct brcmax_dma64dd *dd, *ad;
++	struct brcmax_txq *q;
++	unsigned long flags;
++	unsigned int aqm_fifo;
++	dma_addr_t pa;
++	u32 c2;
++
++	if (ac >= IEEE80211_NUM_ACS)
++		ac = IEEE80211_AC_BE;
++	fifo = brcmax_ac2fifo(ac);
++	if (IEEE80211_SKB_CB(skb)->flags & IEEE80211_TX_CTL_SEND_AFTER_DTIM)
++		fifo = BRCMAX_FIFO_BCMC;
++	/* the AQM fifo field of BCMC frames is BE, like the vendor driver */
++	aqm_fifo = fifo == BRCMAX_FIFO_BCMC ? brcmax_ac2fifo(IEEE80211_AC_BE) :
++					     fifo;
++	q = &tx->q[fifo];
++	mpdu_len = skb->len;
++	if (mpdu_len < sizeof(struct ieee80211_hdr_3addr) ||
++	    skb_cow_head(skb, BRCMAX_TXHDR))
++		goto drop;
++	skb_push(skb, BRCMAX_TXHDR);
++
++	spin_lock_irqsave(&tx->lock, flags);
++	/* one entry stays free, so a full ring is not seen as empty */
++	if (brcmax_tx_pending(q) >= BRCMAX_NTXD - 1) {
++		spin_unlock_irqrestore(&tx->lock, flags);
++		if (fifo != BRCMAX_FIFO_BCMC)
++			ieee80211_stop_queue(bx->hw, ac);
++		goto drop;
++	}
++	i = q->txout;
++	brcmax_tx_fill_txd(bx, sta, skb, fifo, i, mpdu_len);
++	pa = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
++	if (dma_mapping_error(dev, pa) || upper_32_bits(pa)) {
++		if (!dma_mapping_error(dev, pa))
++			dma_unmap_single(dev, pa, skb->len, DMA_TO_DEVICE);
++		spin_unlock_irqrestore(&tx->lock, flags);
++		goto drop;
++	}
++	q->skb[i] = skb;
++	q->skb_pa[i] = pa;
++
++	dd = &q->data.ring[i];
++	dd->ctrl1 = cpu_to_le32(D64_CTRL1_SOF | D64_CTRL1_EOF | D64_CTRL1_IOC |
++				(i == BRCMAX_NTXD - 1 ? D64_CTRL1_EOT : 0));
++	dd->ctrl2 = cpu_to_le32(FIELD_PREP(D64_CTRL2_BC, skb->len));
++	dd->addrlo = cpu_to_le32(lower_32_bits(pa));
++	dd->addrhi = 0;
++
++	c2 = FIELD_PREP(AQM2_LEN, mpdu_len) | AQM2_LONGHDR;
++	if (skb->data[2] & TOE_EPOCH)
++		c2 |= AQM2_EPOCH;
++	if (skb->data[1] & TOE_MGMT)
++		c2 |= AQM2_MGMT;
++	if (skb->data[1] & TOE_CTRL)
++		c2 |= AQM2_CTRL;
++	ad = &q->aqm.ring[i];
++	ad->ctrl1 = cpu_to_le32(D64_CTRL1_SOF | D64_CTRL1_EOF | D64_CTRL1_IOC |
++				(i == BRCMAX_NTXD - 1 ? D64_CTRL1_EOT : 0) |
++				FIELD_PREP(AQM1_FIFO, aqm_fifo) |
++				FIELD_PREP(AQM1_NDESC, 1) |
++				FIELD_PREP(AQM1_DESC,
++					   lower_32_bits(q->data.ring_pa) +
++					   i * sizeof(*dd)));
++	ad->ctrl2 = cpu_to_le32(c2);
++	ad->addrlo = cpu_to_le32(lower_32_bits(pa) + TOE_LEN);
++	ad->addrhi = 0;
++
++	q->txout = (i + 1) & (BRCMAX_NTXD - 1);
++	if (fifo == BRCMAX_FIFO_BCMC)
++		tx->bcmc_fid = get_unaligned_le16(skb->data + TOE_LEN +
++						  TXD_FRAMEID);
++	/* descriptors in memory before the HW sees the pointers */
++	wmb();
++	brcmax_tx_qsel(bx, fifo);
++	brcmax_w32(bx, D11_XMT_DATA + D64_PTR,
++		   lower_32_bits(q->data.ring_pa) + q->txout * sizeof(*dd));
++	brcmax_w32(bx, D11_XMT_AQM + D64_PTR,
++		   lower_32_bits(q->aqm.ring_pa) + q->txout * sizeof(*ad));
++	tx->frames++;
++	q->frames++;
++	if (fifo != BRCMAX_FIFO_BCMC &&
++	    brcmax_tx_pending(q) >= BRCMAX_NTXD - 2)
++		ieee80211_stop_queue(bx->hw, ac);
++	spin_unlock_irqrestore(&tx->lock, flags);
++	return;
++
++drop:
++	bx->txdrop++;
++	ieee80211_free_txskb(bx->hw, skb);
++}
++
++/*
++ * Status words 2 and 3, two rate blocks each: per block one byte MPDU
++ * transmissions, then one byte acked MPDUs.
++ */
++static unsigned int brcmax_txs_tx(const u32 *p1, unsigned int blk)
++{
++	return (p1[2 + blk / 2] >> (16 * (blk & 1))) & 0xff;
++}
++
++/*
++ * One status for a whole A-MPDU: ncons MPDUs from the oldest frame on, and
++ * an ack bitmap by position. The ucode did the retries; MPDUs without ack
++ * are dropped and mac80211 sends a block ack request after the last one.
++ */
++static void brcmax_tx_done_ampdu(struct brcmax *bx, struct brcmax_txq *q,
++				 const u32 *p1, const u32 *p2)
++{
++	struct brcmax_tx *tx = &bx->tx;
++	struct sk_buff *done[BRCMAX_AMPDU_MAX];
++	struct ieee80211_tx_info *info;
++	unsigned int n, k, i, acked, last, cnt;
++	unsigned long flags;
++	u64 bitmap;
++
++	bitmap = p2[1] | (u64)p2[2] << 32;
++	spin_lock_irqsave(&tx->lock, flags);
++	n = clamp_t(unsigned int, FIELD_GET(TXS_NCONS, p1[0]), 1,
++		    min_t(unsigned int, brcmax_tx_pending(q),
++			  BRCMAX_AMPDU_MAX));
++	if (FIELD_GET(TXS_SUPR, p1[0])) {
++		tx->suppressed++;
++		tx->supr[FIELD_GET(TXS_SUPR, p1[0])]++;
++		bitmap = 0;
++	}
++	for (k = 0; k < n; k++) {
++		i = q->txin;
++		done[k] = q->skb[i];
++		if (!done[k])
++			break;
++		q->skb[i] = NULL;
++		q->txin = (i + 1) & (BRCMAX_NTXD - 1);
++		dma_unmap_single(brcmax_tx_dev(bx), q->skb_pa[i],
++				 done[k]->len, DMA_TO_DEVICE);
++	}
++	n = k;
++	if (!n) {
++		tx->bad_status++;
++		spin_unlock_irqrestore(&tx->lock, flags);
++		return;
++	}
++	bitmap &= GENMASK_ULL(n - 1, 0);
++	acked = hweight64(bitmap);
++	tx->ampdu_status++;
++	tx->ampdu_mpdus += n;
++	tx->ampdu_acked += acked;
++	tx->acked += acked;
++	tx->noack += n - acked;
++	spin_unlock_irqrestore(&tx->lock, flags);
++
++	for (k = 0; k < n; k++) {
++		skb_pull(done[k], BRCMAX_TXHDR);
++		info = IEEE80211_SKB_CB(done[k]);
++		ieee80211_tx_info_clear_status(info);
++		if (bitmap & BIT_ULL(k))
++			info->flags |= IEEE80211_TX_STAT_ACK;
++		if (k == n - 1 && acked < n)
++			info->flags |= IEEE80211_TX_STAT_AMPDU_NO_BACK;
++		if (k == 0) {
++			/*
++			 * Rate control status on the first MPDU, with the
++			 * transmissions per rate block.
++			 */
++			info->flags |= IEEE80211_TX_STAT_AMPDU;
++			info->status.ampdu_len = n;
++			info->status.ampdu_ack_len = acked;
++			last = 0;
++			for (i = 0; i < BRCMAX_NRATES &&
++			     info->status.rates[i].idx >= 0; i++)
++				if (brcmax_txs_tx(p1, i))
++					last = i;
++			for (i = 0; i <= last; i++) {
++				cnt = brcmax_txs_tx(p1, i);
++				info->status.rates[i].count =
++					max(DIV_ROUND_UP(cnt, n), 1U);
++			}
++			if (last + 1 < IEEE80211_TX_MAX_RATES)
++				info->status.rates[last + 1].idx = -1;
++		}
++		ieee80211_tx_status_skb(bx->hw, done[k]);
++	}
++}
++
++static void brcmax_tx_done(struct brcmax *bx, const u32 *p1, const u32 *p2)
++{
++	struct brcmax_tx *tx = &bx->tx;
++	struct ieee80211_tx_info *info;
++	struct brcmax_txq *q;
++	struct sk_buff *skb;
++	u32 w0 = p1[0];
++	unsigned int i, fid = FIELD_GET(TXS_FRAMEID, w0), tries = 0, t;
++	unsigned int fifo = FIELD_GET(TXS_FID_QUEUE, fid) - BRCMAX_TX_QUEUE(0);
++	unsigned long flags;
++	bool fixed;
++	int last;
++
++	if (w0 & TXS_INTERM)
++		return;
++	spin_lock_irqsave(&tx->lock, flags);
++	if (fifo >= BRCMAX_NTXFIFO) {
++		tx->bad_status++;
++		spin_unlock_irqrestore(&tx->lock, flags);
++		return;
++	}
++	q = &tx->q[fifo];
++	i = q->txin;
++	skb = q->skb[i];
++	if (!skb || FIELD_GET(TXS_FID_SEQ, fid) != i) {
++		tx->bad_status++;
++		spin_unlock_irqrestore(&tx->lock, flags);
++		return;
++	}
++	if (get_unaligned_le16(skb->data + TOE_LEN + TXD_LOW) & TXL_AMPDU) {
++		spin_unlock_irqrestore(&tx->lock, flags);
++		brcmax_tx_done_ampdu(bx, q, p1, p2);
++		return;
++	}
++	q->skb[i] = NULL;
++	q->txin = (i + 1) & (BRCMAX_NTXD - 1);
++	dma_unmap_single(brcmax_tx_dev(bx), q->skb_pa[i], skb->len,
++			 DMA_TO_DEVICE);
++	fixed = (get_unaligned_le16(skb->data + TOE_LEN + TXD_RATE) &
++		 0xff) == BRCMAX_RLM_IDX;
++	tries = FIELD_GET(TXS2_TRIES, p1[2]);
++	if (FIELD_GET(TXS_SUPR, w0)) {
++		tx->suppressed++;
++		tx->supr[FIELD_GET(TXS_SUPR, w0)]++;
++	} else if (get_unaligned_le16(skb->data + TOE_LEN + TXD_LOW) &
++		   TXL_IACK) {
++		tx->tries[min(tries, 7U)]++;
++		if (w0 & TXS_ACK)
++			tx->acked++;
++		else
++			tx->noack++;
++	}
++	spin_unlock_irqrestore(&tx->lock, flags);
++
++	skb_pull(skb, BRCMAX_TXHDR);
++	info = IEEE80211_SKB_CB(skb);
++	ieee80211_tx_info_clear_status(info);
++	if (fixed) {
++		info->status.rates[0].idx = 0;
++		info->status.rates[0].count = max(tries, 1U);
++		info->status.rates[1].idx = -1;
++	} else {
++		/*
++		 * The status has only the total. Like vendor, assume the ucode
++		 * stays sfbl tries on each block and the rest on the last.
++		 */
++		last = -1;
++		for (i = 0; i < BRCMAX_NRATES && info->status.rates[i].idx >= 0 &&
++		     tries; i++) {
++			t = i + 1 < BRCMAX_NRATES &&
++			    info->status.rates[i + 1].idx >= 0 ?
++			    min(tries, q->sfbl) : tries;
++			info->status.rates[i].count = t;
++			tries -= t;
++			last = i;
++		}
++		if (last + 1 < IEEE80211_TX_MAX_RATES)
++			info->status.rates[last + 1].idx = -1;
++	}
++	if (!FIELD_GET(TXS_SUPR, w0) &&
++	    (w0 & TXS_ACK || info->flags & IEEE80211_TX_CTL_NO_ACK))
++		info->flags |= IEEE80211_TX_STAT_ACK;
++	ieee80211_tx_status_skb(bx->hw, skb);
++}
++
++/*
++ * Frame ID of the last BCMC frame posted since the last call, false if
++ * there is none.
++ */
++bool brcmax_tx_bcmc_take(struct brcmax *bx, u16 *fid)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&bx->tx.lock, flags);
++	*fid = bx->tx.bcmc_fid;
++	bx->tx.bcmc_fid = BRCMAX_FID_NONE;
++	spin_unlock_irqrestore(&bx->tx.lock, flags);
++	return *fid != BRCMAX_FID_NONE;
++}
++
++/* NAPI context: reclaim frames of all pending TX statuses */
++void brcmax_tx_status_poll(struct brcmax *bx)
++{
++	u32 p1[4], p2[4];
++	unsigned int f;
++	int n, i;
++
++	for (n = 0; n < TXS_MAX; n++) {
++		p1[0] = brcmax_r32(bx, D11_TXSTATUS);
++		if (p1[0] == ~0U || !(p1[0] & TXS_VALID))
++			break;
++		for (i = 1; i < 4; i++)
++			p1[i] = brcmax_r32(bx, D11_TXSTATUS + 4 * i);
++		/* a status has two packages, reading word 0 pops one */
++		for (i = 0; i < 4; i++)
++			p2[i] = brcmax_r32(bx, D11_TXSTATUS + 4 * i);
++		bx->tx.last_status[0] = p1[0];
++		bx->tx.last_status[1] = p1[1];
++		bx->tx.last_status[2] = p1[2];
++		bx->tx.last_status[3] = p2[0];
++		brcmax_tx_done(bx, p1, p2);
++	}
++	if (!n)
++		return;
++	for (f = 0; f < BRCMAX_NFIFO; f++)
++		if (brcmax_tx_pending(&bx->tx.q[f]) < BRCMAX_NTXD / 2)
++			ieee80211_wake_queue(bx->hw, BRCMAX_NFIFO - 1 - f);
 +}
 -- 
 2.56.1
