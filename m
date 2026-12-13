@@ -2,102 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A712606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 03:01:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08240606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 03:12:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K74bcKxq;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oNnihrR/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lCJLfLkF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEcjwPzw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yROPdgtUEkydMtGMGFqMuoHpVzmNmwPSMn08PVNqyco=; b=K74bcKxq6jcrPS
-	YcT0bVfURIRS2mXUi0AzEP0hAmnCFDX7EaFVYW+yMJ6bswhPs5d501X+c+epyGqiNnxc6M6ypPKtD
-	4rBn8MvfQa23FvH1r+tFDmyQxfDYJRPP2Tw3gkLP5PkmDtcQ5Kf6M03L7xu3lL1AZn+2azJQW+5IT
-	0ZwXg7Ow7VCx392dWUWhcwROG6U2RHv1WWQvgS+ERYG8/uAHWvb8alI2SO3A/7EALMkDUnOSoYnHm
-	F+q3izSV8rovkKTQ60bPAtSTQT3cPkmGntHYortPxZ54SB76sNTJx0eJJxt3xzLhzGgABDJg/LOiW
-	kz4xh8wIuvXfy82FwrZw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Y6eyriochvCFo1a4phwC38QVIH/jbLIkAOg7UXdfUG8=; b=lCJLfLkFP7A5unFWMSo6U5591m
+	6AR8JzpjiUjxDvacYvtL3gRuUitSyB1rUWPbXzmgdsG6SYL3UerV/GLmSyNFTwF8E2ip7MLnGez3W
+	V6VL7BiOmQnt3YhufQaSHOZ1fcUu+rbXAjL6nIW2hqY4HNN88Kh//RClIpHnGT/IAvJC7AfDrNrkD
+	QzCnHulknf2gKjEsC6bSOYeDOqSdBJmdwlf6QCJnHwbmHDsYc9kDbcFTjBuGHoEpt57v/t1T7zgFf
+	p8oS44mgeVuCb+io4V5bbI9S6YJ958AWTWwunviMTJieJcNpaWJoNPLWSc/E9g53Ztt0usRS6GRER
+	rvWVxHgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcZpg-00000003uLS-1jQ3;
-	Sun, 13 Dec 2026 03:01:04 +0000
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+	id 1xca11-00000003ubX-2Y8f;
+	Sun, 13 Dec 2026 03:12:47 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcZpc-00000003uKP-3Klz
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 03:01:02 +0000
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-386ab9ab619so3504519eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 19:01:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797130859; x=1797735659; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yROPdgtUEkydMtGMGFqMuoHpVzmNmwPSMn08PVNqyco=;
-        b=oNnihrR/V9I6cyHkxs1kTKknhpKfxj0gjJlDppqyWzW4ziOTKtLCF8fgz5s5N7FFUb
-         PBSZX449JJX2Z2Ev8X184ISNLbnDGDxnoPYcdDzt9pfZXbw9yF+SImjfqT9pvTDvn/ks
-         D4HR1XcFiA+it19fIC63Bau7BIiHTlS8g0s7O8GdioSm+j8LnABwlk2doEtho40OBiYS
-         aTqW7gnJQSDh7GREj3Ft3yBi8F29FZTyDOXEczc41VOuVkH5VAhiKKO/S4HY2SH/m54B
-         ZfEmiat/Bmm45zOQ93pJvFwNwL3lA9u72EeXIUYKOTBgHYx9wmqXWXPEDHk5vSofXm2w
-         dK9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797130859; x=1797735659;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yROPdgtUEkydMtGMGFqMuoHpVzmNmwPSMn08PVNqyco=;
-        b=i4DB+p+rOUodoCoW4UrszC8mkxoWWRM/AQkqxda9+aM7mjZOFxPhdF+sNEMHV0jKpr
-         X4Z1N3oPfjHWklRl9K51Mawpo+2kFIJgy3VTLOaGet2WyDWNlxdSvSIOvjjTTDlm3xZK
-         VClBGxVvLwEQGeZW4K5nxlFJj5ENE0pQtCUzdGybFRmuBqLlUL/yN+FWU+5rjofD27sk
-         qkWxdsbPZZnmDPJExOHSG8oYbYNkGBQQ7ULsmNcH6n8Yykmlquc/NkAGenz9FWcAZWmn
-         ovOCq3hdaNjZOWBPhuQJRBFae0pwSJmDPh2GR0X2Ll/tpnH+P/qONzKWS7a3f07wNCyY
-         Sw1w==
-X-Forwarded-Encrypted: i=1; AL+hErF08XxhqaWljfTyraQLbAiYKDaJeAEe1egMSm7Xb1SjCRJyk532Dl2l0Ldab4qqfRx5a9JGXW4qd/r3sGIjmUb1@lists.infradead.org
-X-Gm-Message-State: AB4q+uFgVfh8LLU4vqqvsz/+ZJvZnpriPWZmP9hhVbE4h2Sg7P+H/5yz
-	+sQMNQVr3yLi32DFTxS82DpNX1nbGfw59bC/tuNIsOea/pR6Cl6grUgk
-X-Gm-Gg: AZFdTZdxhZItfW27KcFvyNsoSignM0cMCmx/YfjbxFxlDFptn8KQdkio/fkF2ehCmyc
-	CJwMkeHKl6viAMUA/+rfK3uyNe5gzjXXCG73t5ZVXnGYhxBXvqKGUH0zy6tKjd0pW2Ie0QC0657
-	O+Zbr10DuPnrsG8yOjnQGLfx5rG6jCCM9ij7aITmZCxs71q1LUrW9gQCdwgN5OOOW92vrCJsQCc
-	ZMNNQegC7y5TSdX7gj0ORc/8tntYbsbAhpOrCPrCMTv2r7Li95/cjeBuOx1K8dpBtQPj2qGJA/b
-	NArqeOivUlZoknjNEUY90nnhxZZ5yNZlTmS1qQZq3pkJtnbxxcogiyKrJ0iJYWeAr797whkRLLZ
-	Trw80YPYM4K3lGnGfNFbVBwoaQSBPtGTBS8TpXlAM07TGhEM6VFY/CtKDKV01294WIPs2snxlJR
-	MMhdocUe1gjMk0ivYXis5FbhSLZvvJ1omY+s8H9TZXGgDANi3aUI/8QjlGcsU/IqlLLsZBMpDo2
-	ipEJs9dp192uerAp5JwBFJywmBHeN6sayw27yOkHfp++wAucH0xwdKIwKtSHTv4u+QVCm5zjamN
-	dTg+XwQa+hPUItQwtmbdnrtXxfq5hdVPHQ3YZnVbRaMCUp7mlwX1dw4voj/DCENtXCLvoj4brH0
-	=
-X-Received: by 2002:a05:7300:238e:b0:387:3248:15d4 with SMTP id 5a478bee46e88-389f61e2cf6mr3402616eec.4.1797130859321;
-        Sat, 12 Dec 2026 19:00:59 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm22393924eec.6.2026.12.12.19.00.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 19:00:58 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: rkvdec: disable the IRQ before releasing m2m_dev
-Date: Sun, 13 Dec 2026 03:00:47 +0000
-Message-ID: <20261213030049.1809090-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
-References: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
+	id 1xca10-00000003ubO-0Ilj;
+	Sun, 13 Dec 2026 03:12:46 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6073D4009C;
+	Sun, 13 Dec 2026 03:12:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6155D1F00936;
+	Sun, 13 Dec 2026 03:12:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797131565;
+	bh=Y6eyriochvCFo1a4phwC38QVIH/jbLIkAOg7UXdfUG8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GEcjwPzwVTqd8xzbkz8OltOK5JqVbVZKCtPDvQeQPcQ2CMKd5DdVA6BIB48EN9fCH
+	 Nu33/Iy6O9KaMmr0y2XH3pm//2G+854fIfncveYNl8w1UIdQuZbszGC8Z/iYQHDeiT
+	 kl/n+c8/7ylLCmSgG4yjS0bj5T4cJp2b2n7Y8yx/RumRQpFgc8Ibb/8hVWxk37qcM+
+	 6PcQ1xiDiJwHtRYAV0+VP7Wk7goTouZDaLsLiA9YhxtQatA73mSs6hJ9OG3/a8SWXx
+	 0JFzcAnpJosiq8C50w+kzr5J3r9+5zOq7kNBmv+LeW6xwmtYIL6HYw0mWm3AWYhcdW
+	 HszKPHBL0rERQ==
+Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
+ RTR frames
+From: netdev-bot+sashiko@kernel.org
+To: lee@kernel.org
+Cc: heiko@sntech.de, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ davem@davemloft.net, peter_hong@fintek.com.tw, waltje@uwalt.nl.mugnet.org,
+ akshay.bhat@timesys.com, akpm@linux-foundation.org,
+ andriy.shevchenko@intel.com, casey.fitzpatrick@timesys.com, chbe@kvaser.com,
+ 1579567540@qq.com, gregkh@linuxfoundation.org, henning.colliander@evidente.se,
+ jakob.unterwurzacher@theobroma-systems.com, extja@kvaser.com,
+ johan@kernel.org, kernel@pengutronix.de, support@kvaser.com,
+ loz@holmes.demon.co.uk, linux-can@vger.kernel.org, mkl@pengutronix.de,
+ martin.elshuber@theobroma-systems.com, max@enpas.org, socketcan@hartkopp.net,
+ paskripkin@gmail.com, pengpeng@iscas.ac.cn,
+ philipp.tomsich@theobroma-systems.com, rdunlap@infradead.org,
+ haas@ems-wuensche.com, mailhol@kernel.org, wg@grandegger.com, kuba@kernel.org
+Date: Sun, 13 Dec 2026 03:12:42 +0000
+Message-ID: <179713156289.3133.8725292172489727534@kernel.org>
+In-Reply-To: <20261211134857.3855305-3-lee@kernel.org>
+References: <20261211134857.3855305-3-lee@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_190100_836173_B44473DB 
-X-CRM114-Status: GOOD (  11.50  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,48 +79,140 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Hao,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-I ran this on real hardware: an RK3588 laptop, rkvdec on vdec0
-(VDPU381, fdc38000, the only rkvdec node bound there), v7.4-rc6
-(292ac9b693fa) plus the board's DT, rkvdec built as a module, decoding
-with FFmpeg and the out-of-tree v4l2-request hwaccel. That kernel has no
-KASAN, so I could not see the use-after-free itself. This only checks
-that the fix does no harm on the remove and re-probe paths:
+Low priority / nit picks for your consideration:
 
-- 5 unbind/bind cycles idle, 20 unbind/bind cycles each right after a
-  decode had ended, and 3 rmmod/insmod cycles the same way. All with no
-  job in flight: I did not unbind during a running decode, so the window
-  the patch closes was not exercised.
-- The decode after each idle re-probe, and after the last cycle of each
-  loop, gives the same frames (framemd5) as before. The rkvdec IRQ count
-  in /proc/interrupts rises with each of those decodes, so the unpaired
-  disable_irq() doesn't leave the line disabled for the next probe. The
-  kernel log stays clean. Stock v7.4-rc6 gives the same, as expected
-  without KASAN.
-- JCT-VC-HEVC_V1 conformance with the patch: 142/147, one stream at a
-  time, the same count and the same five failing streams as without it;
-  no timeouts.
+- [Low] The commit message for "can: can327: Validate DLC and skip
+  payload copy on RTR frames" blames the skb overflow in…
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com>
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch.
 
-One note for ordering: this doesn't apply cleanly on top of Detlev's
-multi-core v3 [1], which reworks the same remove path. There the IRQ
-belongs to each core device and the handler takes its context from the
-core (core->curr_ctx), not from v4l2_m2m_get_curr_priv(), so this fix
-would need redoing there; I haven't checked whether a similar window
-remains (code reading only, not tested).
+--
 
-[1] https://lore.kernel.org/all/20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com/
+can: can327: Validate DLC and skip payload copy on RTR frames
 
-Thanks,
-Weihong
+This patch rejects a DLC nibble in can327_parse_frame() for which
+hex_to_bin() returns a negative value. It clamps the DLC with
+can_cc_dlc2len() and skips the payload copy for RTR frames.
+
+Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
+
+> In can327_parse_frame(), elm->rxbuf[datastart - 2] may be a space
+> character (causing hex_to_bin() to return -1, which wraps to 255 in
+> u8 frame->len) or a hex digit above 8.  Because RTR frames bypass the
+> subsequent line-length check, the payload loop then writes up to 255
+> bytes into the 8-byte frame->data array, overflowing the skb.
+
+[Severity: Low]
+Is this description of the cause complete? Before this patch, non-RTR
+data frames could overflow frame->data[] as well.
+
+rxbuf is CAN327_SIZE_RXBUF (1024) bytes. can327_parse_rxbuf() only treats
+a line as garbage when it fills the whole buffer:
+
+    if (len == CAN327_SIZE_RXBUF) {
+
+So a line of up to 1023 characters can reach can327_parse_frame(). The
+only bound on the non-RTR path is:
+
+    if (!(frame->can_id & CAN_RTR_FLAG) &&
+        (hexlen < frame->len * 3 + datastart)) {
+
+When frame->len was 255, that bound is 771 for SFF and 779 for EFF. A
+long enough hex/space line passes it without any RTR involved. The loop
+then writes 255 bytes into the 8-byte frame->data[].
+
+DLC 'F' behaves the same way. frame->len is 15, the bound is 51, and a
+non-RTR line of 51 or more characters writes 15 bytes into data[8].
+
+The can_cc_dlc2len() clamp closes both paths, so the code change looks
+right. Could the commit message say that non-RTR frames were affected
+too, so stable and CVE triage get the impact right?
+
+> diff --git a/drivers/net/can/can327.c b/drivers/net/can/can327.c
+> index 90f5e35f3c8f9..74910ca2391db 100644
+> --- a/drivers/net/can/can327.c
+> +++ b/drivers/net/can/can327.c
+> @@ -460,7 +460,12 @@ static int can327_parse_frame(struct can327 *elm, size_t len)
+>  	 */
+>  
+>  	/* Read CAN data length */
+> -	frame->len = (hex_to_bin(elm->rxbuf[datastart - 2]) << 0);
+> +	i = hex_to_bin(elm->rxbuf[datastart - 2]);
+> +	if (i < 0) {
+> +		kfree_skb(skb);
+> +		return -ENODATA;
+> +	}
+> +	frame->len = can_cc_dlc2len(i);
+>  
+>  	/* Read CAN ID */
+>  	if (frame->can_id & CAN_EFF_FLAG) {
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch. The
+DLC nibble now gets a negative-result check, but the CAN ID nibbles
+right below still use unchecked hex_to_bin() results:
+
+    frame->can_id |= (hex_to_bin(elm->rxbuf[0]) << 8) |
+                     (hex_to_bin(elm->rxbuf[1]) << 4) |
+                     (hex_to_bin(elm->rxbuf[2]) << 0);
+
+The EFF branch does the same, with shifts of up to 28.
+
+The hexlen scan accepts ' ' anywhere. The SFF check only looks at
+rxbuf[3] and rxbuf[5], and the EFF check only at the fixed separator
+positions. So the digit positions can hold spaces, despite this comment:
+
+    /* From here on all chars up to buf[hexlen] are hex or spaces,
+     * at well-defined offsets.
+     */
+
+For example, the SFF line "    0 " passes every check. The ID becomes
+(-1 << 8) | (-1 << 4) | -1 = 0xFFFFFFFF, which sets CAN_EFF_FLAG,
+CAN_RTR_FLAG and CAN_ERR_FLAG.
+
+The bogus RTR bit skips the length check and the payload loop. Then
+can327_feed_frame_to_netdev() delivers the frame. Since CAN_ERR_FLAG is
+set, can_rcv_filter() in net/can/af_can.c routes it to error-frame
+listeners as a fake bus error.
+
+Would it make sense to reject negative hex_to_bin() results for the ID
+nibbles too? Left-shifting a negative int is also undefined behaviour.
+
+[ ... ]
+
+> @@ -507,10 +512,12 @@ static int can327_parse_frame(struct can327 *elm, size_t len)
+>  	}
+>  
+>  	/* Parse the data nibbles. */
+> -	for (i = 0; i < frame->len; i++) {
+> -		frame->data[i] =
+> -			(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
+> -			(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
+> +	if (!(frame->can_id & CAN_RTR_FLAG)) {
+> +		for (i = 0; i < frame->len; i++) {
+> +			frame->data[i] =
+> +				(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
+> +				(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
+> +		}
+>  	}
+
+The same pre-existing gap applies here. If a payload nibble position
+holds a space, hex_to_bin() returns -1. The stored byte is then 0xFF
+instead of the parse failing with -ENODATA. Should these nibbles be
+validated too?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211134857.3855305-1-lee%40kernel.org
 
