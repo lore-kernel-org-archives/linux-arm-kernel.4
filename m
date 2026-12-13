@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D40606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB40A606A339
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VU0M/erx;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P01Vpgeg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V62I5GdZ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BCFty07x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=; b=VU0M/erxZzOtF8
-	r0iZW6VgVJSyrYSBJsH3IEliKTRzFdB5CD+ulnr7yFlB/U96EJ3M4JLY86gvgl2kJ4dAslNTl4bb1
-	9//9IaveTNDEPve/lhCzAzrQIXPbWxHbNP7bNNj/u4yVqCWtU+93+Hr0HEI+CHqLYXtJl4VB0ORwu
-	ONJQfuIFqF9XFNNrzKXBmblgNZcAdlYuMT9mKIaeVsPP2Jve0pRWK6bp2hBn4q0RberHVO9d4m4og
-	3M+hWannFRPnZ1pPrlFtEpD8kB9H8V/NqdIf2auEyPemOupbfDwc8YgwqLYgLXWBDs6L7okI5QDoo
-	uWjDuTvy/NfcOHBsxBcA==;
+	List-Owner; bh=ZshtG840hQOHlVTM82nytesUIUlSRxycgNtEKNNe9KI=; b=V62I5GdZvIJl1u
+	7Egxuhn5DiPHyFT4WDZEi16tWEogwkBeymKj4L5b2bF5oKy/reMApP67VF1/fEZlKc9jZDzOrP+RA
+	XpQn2n/SHQm/GrmLtTcmZDgVZRYx2vyS1WxJ3oOQ1kM2YYVf4PkDZwgkOeIbcuNmEbhM4NsLvlDFk
+	IY7H9YxPLSw3TClTMFaKmBsbx6ffvwe0eaHN0ec9NLNuzoLoY2CjRA6BBTfv4p2FJ0A5eR4hUnhLx
+	N1PLamhgPiWEK57QvrFjphz1HohO9f5bLABcR8A1whCLlUcgJsFVFkWNMMMVuG0CRcnJYg6/W1GsC
+	1O/J+izmcH2UMwk1ZQSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchr5-00000004jU1-2gIb;
-	Sun, 13 Dec 2026 11:35:03 +0000
-Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
+	id 1xchr1-00000004jNu-2WMp;
+	Sun, 13 Dec 2026 11:34:59 +0000
+Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchqk-00000004j93-3uvX
+	id 1xchqZ-00000004ixg-3y1b
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 11:34:46 +0000
-Received: by mail-ej1-x62f.google.com with SMTP id a640c23a62f3a-c559cc3d4a9so396448466b.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:34:42 -0800 (PST)
+	Sun, 13 Dec 2026 11:34:33 +0000
+Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c55b2b09e44so367244666b.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:34:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161681; x=1797766481; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797161670; x=1797766470; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=;
-        b=P01VpgegTGyD2GMtwrnLNxngwEWbmK5EO2LRAWtj0odoqDJ5oJ7Cv0RKLp1SJUOChC
-         RKrWF1P+PXaUbDoCRSh3hAdbKGl5z5c6CT6J4uLvlsiGCjegB9rWkf+VtrIq+fJBCequ
-         X7UKBopEKe7V8IPaYyIOzxlEMIOsOrdXX2UkGemobZUn1rgzfyrsRBzr0AmlW+u5xlPm
-         yCeZ+Wp5bHT09bsySY6zc8lcz7s9gCAJB2IspoAwuueSkXSCS4VoqrQdDJbcgyXP1oc/
-         MY2LuPAvL3svaNoIJui+H04HHF+6S3nhCpPbX6QONiGhPZnVLAJfhfm6amQvkKC7WHgj
-         N50w==
+        bh=ZshtG840hQOHlVTM82nytesUIUlSRxycgNtEKNNe9KI=;
+        b=BCFty07xPZ2mLVJIIWiAtTsFuzADn9z+QlOIgR9CZD8kAOOl6miF/dhqQgohHiennF
+         pirdYq4hJwgATdoeYBCcjJ8Pq4FyuDJQxyDg+hOYBLkSFdmoeDYriF+qHFPgm+vB1a+g
+         tYQE2DCuoFz4tgTkKYPtOkBZz+ya3ue5UY33gPAlC7wjq7LrPwSK/rjx7k48+LPnPV/1
+         N5Kh1Sh1GBDJ1Sf5XL4KJIO0rhb8+Pl/Py8l9wuGTa61xkGnT6WPcZqHjSwCcae62Bh5
+         a7ocFX4qmxAgYpgOhZ2zlakJ/lXBZav6gdl0zcql7Vg/GF3ycLE1/wiBQEz+z+sk+rve
+         kynw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161681; x=1797766481;
+        d=1e100.net; s=20260707; t=1797161670; x=1797766470;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=;
-        b=CgN7vjxqY4PFsZ0JUYteEHDa4znYWUpMKgWZMrx/OWB3wQv/ZRagXZIigviX+C0Jt+
-         kAmCB1Gyyee48T0gKeEGJSa6CEBY6HjOJi+ctB6CRDCdXhSFLHyA6BNhDCIovqsdlHfT
-         8N+gYRkTWusnNz5D0bh2wFn8k68ZnH/q9jf9+EdtEEkA/03gsFh8yTDM+8hg00H8WuVc
-         tqk9TBylTvAopHRhaD3BXd2+p6A7P7zAgVYbTvS13fGr0EfhgUGBcRc6lpoViHIv/R2p
-         yPC5tKDXSK0AcXsFUQJNgkD3OMPEQ3iRbVE/ZyxlZtSuDyFXtJawpGYjzbsjtwuA3Qta
-         5XaA==
-X-Forwarded-Encrypted: i=1; AL+hErHQg9RJr64iI1bXHwgB0vXbPCaZJ1RoStxFrky/HRjFfiYeko8Byj0C5OY7UIwQr7l8+v0uZEHb1PKYn+QstuIp@lists.infradead.org
-X-Gm-Message-State: AB4q+uEt1jh0YhT+Gy9t24HO/UCujt4MntQwRNFb3+FPzpg/tIvDMp7j
-	VZpHAKBrUaITb6WlbTBw369z4TDbE83EmBeIszB3Duouf2I71P7Cbel2
-X-Gm-Gg: AZFdTZfBUoMmQAKqFEEHbqvfLWhxlGJ0wNeIvIBUnV0wXJskMaM8w0FzqLage+psTdb
-	FZfRjnPTjaiS1SCTgcizGzGLcLCjjcFJzVEN+7SRs3Ln0nLtJpRVCPIoTRlEFMvHisz8z0fk9Mw
-	MAQeMTrHCOtjErkjzlKkw7BPlnsxKBxPxQz0GVkPo/ldsLq/+MH3+aDVCixOE7P5UDPwIVmMWKy
-	HXUCi1iXucQTtz1B7hbUClquNIqLEChigkTw9aAeTkhTeWKvs6mZnoqNFO3VQCtP19c5Gzih737
-	LTp7NuIyDSmAiGlA++WCEVpstr80EnpT4sPrTw+NVJlg4mluIvAxK94GTrTzOU/3yuXIhAl846I
-	TWn/L+6JRsy6wpAUWhULaxEW1Uldlx3FantdCsRd8YSaHXTme8RAa4iXxoLMuzixWk0fs9y19ah
-	k4DFvyk3UjxHG+NsXznKAhyk1nYNIhbUfx00gBdHwLpsLO5VdNfAZbEqvcWkNzfG3wdiiLTxUij
-	6jb/3wceqv90ATwsI5buRrpQWQY1szoRhfjiWjBjcZXd4wm5c8m7uCUYperb7laiACnP6ErQaNG
-	c5OXRxO2ZLSJkPFYpP7m2tppj92+f1T1OzJf/Of1a5wiOqBI
-X-Received: by 2002:a17:907:d8e:b0:c50:d92b:6f40 with SMTP id a640c23a62f3a-c55edda78c8mr221303166b.20.1797161681064;
-        Sun, 13 Dec 2026 03:34:41 -0800 (PST)
+        bh=ZshtG840hQOHlVTM82nytesUIUlSRxycgNtEKNNe9KI=;
+        b=enuDMv7RJ1i0CerKhkIyIsxeH/iESm6RWgHZnX9GeICVE5VWH+zucRWE99u3ioLsTn
+         WkvmOMDTpw2Ut/5htQY0d3tw8lh6kLk+/vyymPW3/40PsUHoWZM5ztgI812EoQ5J2NLH
+         +EV5Yuv/jM3DVjfhIVeCypDco+ktj0SdC9KkJ0rk4c3n4GE/UWRh1GlKqggnzzioH9c+
+         tSBiNjt4zIXcSkXuAm9j1pchwvS2+i9iHx4KP4icCqSF+i4iwd3Hda643FWY4jVSsVsS
+         0xJ7/zz0itYjr7P0Vhw+ap26iOTIK91cP7eiAzGmD+MQFmkv5kmIZgFWhHV9hXqvoD4G
+         VEVw==
+X-Forwarded-Encrypted: i=1; AL+hErG+XaTWIb8ElqPyz+up9TuoFSy2QxkVI03pWG2+ghIYId/Uagu08Tg5RdMNzR2MFGe5PjE4jdz3jl7qMPylJhuh@lists.infradead.org
+X-Gm-Message-State: AB4q+uH1j8kUaMWm4Mh2gFIt2ZJROoOBCtoAg1pr8RANRZVxKZoJ2oKJ
+	JiF+JDFEJKeQGHKXjJMZGQrfFfnzTu04bWat8slR13Uwc4o13mrGUa5g
+X-Gm-Gg: AZFdTZeDXuUhSWkgGGzpmA9sANTUeS6zzD2/AQOnpLv6dAZYJOMG+EcusSrEjwh1CpI
+	TOTd3SKShDSqZoH9FiVm8Gq3IVPStl43J3YGdOkEf/94FQPKuam7GEJQLAtB7AisHJhf1DcR4uc
+	wdJrSwHywmjQ9pq9o+L2mpx38pdDMR5ZXjxccYoQ3DiqwU1TJLdgbxP6UpX2Qs36TMWl2+PkjoY
+	rLzZmUctadgtBO7YKhvdSqquq4hphKzTG1flG9F3IUoa9XYkhPEctSpvyhzOp8AK3/JUEZWMTf8
+	+tDIOh/KBph69KM/fY6X2VjaCawRbRdbPk3b5u9ICBIB+TJuwOhs0RTFcvG2/w0PofHP1kRSugI
+	+zeVhxjamJ6sOW33GTpp4cKN/iTi9XNmwMcFMrEwsolkdEqFDyZIYUcON1en7RsK0rAbLr49Fx4
+	vtEvVV18T8Q2Pzrn7RxFpWaTrs31Yc8pPnfYM3BnVLnxdvE6yXuBNnFQaRTS+qX9YfKJ5N/X+vr
+	dWYnw8aUuENzq6JW3XCV1bA/A25MNzkv3JXVrdA8X71gUoNX103PclRMHbHsz7Naq+BBSAz14Sd
+	1bkybipjxWaR/z2CVQ8N745Gj4Nn
+X-Received: by 2002:a17:906:794a:b0:c52:1547:76ae with SMTP id a640c23a62f3a-c55f3b63958mr205252366b.33.1797161669886;
+        Sun, 13 Dec 2026 03:34:29 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560181bb60sm56431466b.87.2026.12.13.03.34.40
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3d46sm57087566b.38.2026.12.13.03.34.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:40 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:29 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -93,9 +93,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 13/25] bcma: host_soc: Add BCM47622 WLAN bus
-Date: Sun, 13 Dec 2026 12:33:48 +0100
-Message-ID: <20261213113411.2139181-14-wafgo01@gmail.com>
+Subject: [RFC PATCH 07/25] bcma: Translate core addresses through the bus ranges
+Date: Sun, 13 Dec 2026 12:33:42 +0100
+Message-ID: <20261213113411.2139181-8-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -103,8 +103,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_033443_021214_858EB501 
-X-CRM114-Status: GOOD (  13.58  )
+X-CRM114-CacheID: sfid-20261213_033432_059988_486DBDC7 
+X-CRM114-Status: GOOD (  21.63  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,40 +124,165 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the brcm,bcm47622-wlan-axi compatible. It needs the ranges
-translation, the fixes for the core revision and the zero address, the
-chip ID and the reset changes from the earlier patches. Without them the
-scan of the bus fails or reads the wrong addresses, so this patch comes
-last.
+On the BCM47622 WLAN bus the enumeration ROM gives addresses of the
+internal bus (0x84000000), but the CPU sees the slice at 0x85000000 or
+0x86000000. Read the first ranges entry for this bus and translate the
+ROM, core and wrapper addresses before they are mapped. A core outside
+of the window is skipped.
+
+Other buses are not changed. Northstar also has ranges, but there the
+ROM already gives CPU addresses.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- drivers/bcma/host_soc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/bcma/host_soc.c   | 35 +++++++++++++++++++++++++++++
+ drivers/bcma/scan.c       | 47 +++++++++++++++++++++++++++++++++++++++
+ include/linux/bcma/bcma.h |  7 ++++++
+ 3 files changed, 89 insertions(+)
 
 diff --git a/drivers/bcma/host_soc.c b/drivers/bcma/host_soc.c
-index d42777b7df8f..069e5417e10c 100644
+index b40618a4fb43..d42777b7df8f 100644
 --- a/drivers/bcma/host_soc.c
 +++ b/drivers/bcma/host_soc.c
-@@ -170,6 +170,10 @@ struct bcma_host_soc_data {
- 	bool embedded_wlan;
- };
+@@ -205,6 +205,33 @@ int __init bcma_host_soc_init(struct bcma_soc *soc)
+ }
  
-+static const struct bcma_host_soc_data bcma_host_soc_bcm47622_wlan = {
-+	.embedded_wlan = true,
-+};
+ #ifdef CONFIG_OF
++static int bcma_host_soc_parse_ranges(struct bcma_bus *bus,
++				      struct device_node *np)
++{
++	struct of_range_parser parser;
++	struct of_range range;
++	int err;
 +
- int __init bcma_host_soc_register(struct bcma_soc *soc)
++	err = of_range_parser_init(&parser, np);
++	if (err)
++		return err;
++
++	/* Only the first entry maps the bus window */
++	if (!of_pci_range_parser_one(&parser, &range))
++		return -EINVAL;
++
++	if (range.cpu_addr == OF_BAD_ADDR || !range.cpu_addr ||
++	    range.bus_addr > U32_MAX || !range.size ||
++	    range.size > U32_MAX || range.cpu_addr + range.size - 1 > U32_MAX)
++		return -EINVAL;
++
++	bus->range_bus = range.bus_addr;
++	bus->range_cpu = range.cpu_addr;
++	bus->range_size = range.size;
++
++	return 0;
++}
++
+ static int bcma_host_soc_probe(struct platform_device *pdev)
  {
- 	struct bcma_bus *bus = &soc->bus;
-@@ -296,6 +300,7 @@ static void bcma_host_soc_remove(struct platform_device *pdev)
+ 	struct device *dev = &pdev->dev;
+@@ -233,6 +260,14 @@ static int bcma_host_soc_probe(struct platform_device *pdev)
+ 	if (data)
+ 		bus->embedded_wlan = data->embedded_wlan;
  
- static const struct of_device_id bcma_host_soc_of_match[] = {
- 	{ .compatible = "brcm,bus-axi", },
-+	{ .compatible = "brcm,bcm47622-wlan-axi", .data = &bcma_host_soc_bcm47622_wlan, },
- 	{},
- };
- MODULE_DEVICE_TABLE(of, bcma_host_soc_of_match);
++	if (bus->embedded_wlan) {
++		err = bcma_host_soc_parse_ranges(bus, np);
++		if (err) {
++			dev_err(dev, "invalid ranges: %d\n", err);
++			goto err_unmap_mmio;
++		}
++	}
++
+ 	/* Initialize struct, detect chip */
+ 	bcma_init_bus(bus);
+ 
+diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
+index 84742408a59c..a351c808f4d0 100644
+--- a/drivers/bcma/scan.c
++++ b/drivers/bcma/scan.c
+@@ -153,6 +153,45 @@ static void bcma_scan_switch_core(struct bcma_bus *bus, u32 addr)
+ 				       addr);
+ }
+ 
++/* Returns the CPU address, or 0 if addr is outside the bus window */
++static u32 bcma_scan_xlate(struct bcma_bus *bus, u32 addr)
++{
++	if (!bus->range_size)
++		return addr;
++	if (addr < bus->range_bus || addr - bus->range_bus >= bus->range_size)
++		return 0;
++	return addr - bus->range_bus + bus->range_cpu;
++}
++
++static int bcma_scan_xlate_core(struct bcma_bus *bus, struct bcma_device *core)
++{
++	int i;
++
++	core->addr = bcma_scan_xlate(bus, core->addr);
++	if (!core->addr)
++		goto out;
++
++	for (i = 0; i < ARRAY_SIZE(core->addr_s); i++) {
++		if (!core->addr_s[i])
++			continue;
++		core->addr_s[i] = bcma_scan_xlate(bus, core->addr_s[i]);
++		if (!core->addr_s[i])
++			goto out;
++	}
++
++	if (core->wrap) {
++		core->wrap = bcma_scan_xlate(bus, core->wrap);
++		if (!core->wrap)
++			goto out;
++	}
++
++	return 0;
++out:
++	bcma_warn(bus, "Core 0x%03X is outside of the bus window, skipping\n",
++		  core->id.id);
++	return -ENXIO;
++}
++
+ static u32 bcma_erom_get_ent(struct bcma_bus *bus, u32 __iomem **eromptr)
+ {
+ 	u32 ent = readl(*eromptr);
+@@ -419,6 +458,11 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
+ 		}
+ 	}
+ 	if (bus->hosttype == BCMA_HOSTTYPE_SOC) {
++		int err = bcma_scan_xlate_core(bus, core);
++
++		if (err)
++			return err;
++
+ 		core->io_addr = ioremap(core->addr, BCMA_CORE_SIZE);
+ 		if (!core->io_addr)
+ 			return -ENOMEM;
+@@ -466,6 +510,9 @@ int bcma_bus_scan(struct bcma_bus *bus)
+ 
+ 	erombase = bcma_scan_read32(bus, BCMA_CC_EROM);
+ 	if (bus->hosttype == BCMA_HOSTTYPE_SOC) {
++		erombase = bcma_scan_xlate(bus, erombase);
++		if (!erombase)
++			return -EINVAL;
+ 		eromptr = ioremap(erombase, BCMA_CORE_SIZE);
+ 		if (!eromptr)
+ 			return -ENOMEM;
+diff --git a/include/linux/bcma/bcma.h b/include/linux/bcma/bcma.h
+index f71e96b53121..b7e79176dd3b 100644
+--- a/include/linux/bcma/bcma.h
++++ b/include/linux/bcma/bcma.h
+@@ -348,6 +348,13 @@ struct bcma_bus {
+ 	 */
+ 	bool embedded_wlan;
+ 
++	/* BCMA_HOSTTYPE_SOC only: window to map EROM addresses to CPU
++	 * addresses, unused if range_size is 0.
++	 */
++	u32 range_bus;
++	u32 range_cpu;
++	u32 range_size;
++
+ 	struct bcma_chipinfo chipinfo;
+ 
+ 	struct bcma_boardinfo boardinfo;
 -- 
 2.56.1
 
