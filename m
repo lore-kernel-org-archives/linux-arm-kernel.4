@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B582606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9ED606B54A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kD4Kc+lk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzPoSjb1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2WzOa6a2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACdL3fqP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
@@ -14,92 +14,94 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4Ep8S5DYXRhxVtAaqR5reuTvPDn8n8F0Ef3/eLeBQjQ=; b=kD4Kc+lk0NbVYorXHqhodgkAtB
-	otzZnikwZWK3TgQl+K+EJXcs6YcMPROeR9kjgA1AwIaUBUasJPsAr2TIqDkWrt/97pqTWNpMkgOtB
-	bXlVFEC+IL02sNgJwnUaaEIDO7g6GEacP+x6oCI5q6jqQLBHxYvZQQaAIeXZA/anI9pCyd2H7eYyK
-	1m1vp9Ppa0xBV5FX89812tasoUsoZnEo2f5EciltKSPpToVte1Yhw8z1x1tXB8tKIw9POF3mPb4R0
-	okA5LKcphgNcmI2ZjHSH9dWqjMm7+Lxc9HDFvOyQ1VwvOjbFiIhntox5hjN9Llqo+xBYWpDTTGpjU
-	HIjTJIJg==;
+	bh=2dzaBliXARTcyz0rXgRUIU9ke5HVEcbbOq/+VshZ6fI=; b=2WzOa6a2oS87XvH9el5GuKNs85
+	rPJ4haBRtQidOCQSqIYcYSOb/KnbH4DZWGXKov3E8VzFMiHb6AEzIKHtdjzKmBdYG5FYbEsTHcyMt
+	S+Rv7lgaWmMxVxcTCE4q5rgloH3hlLJLZ/txe8J8QHusOzBQBed5jtDwigLHulkrA9L8o9+hPYTD2
+	DF+vxBop9nKcHHNClct+H2Wkax48qoLPfj7StaQEcerP7DeXyTC6QC07igS1yyRxz4Q7qyKIpwXP3
+	m7mhFIlA2aeIHhuL6gdvdTkERlH1pjwLqF+Ewn3nNJeK4ALiQ2faLw/eESygI24E2xLQzMUIUA+Fy
+	/d+c3X2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf24-00000004B0k-3HEZ;
-	Sun, 13 Dec 2026 08:34:12 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcf2N-00000004BQx-1h5B;
+	Sun, 13 Dec 2026 08:34:31 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf1T-00000004A95-32pH;
-	Sun, 13 Dec 2026 08:33:35 +0000
+	id 1xcf1Z-00000004AKK-0GOM;
+	Sun, 13 Dec 2026 08:33:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 59C64408F8;
-	Sun, 13 Dec 2026 08:33:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7BF18612B8;
+	Sun, 13 Dec 2026 08:33:40 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150815;
-	b=dRkSkEVeb2MxcvKqomPEKXLV8vleNTODHghDJqvDbTEgKsqCweCvOujlHhQ+Njg7zk9E
-	 OJ6GTVjeOAYuyC+jfWZDykek2NRn48fj4HEMOKsOocunuhiCdew0lEd5i2wHevsACsAf3
-	 pe0kXFhplBU4BlLvp1I2eZrDPxDxSkYCNm/W+z2cKtgVNM/G0mWsmBlXzX7PA5+OGDqOg
-	 lgOBcjPeEEdiqmPpsWY/mFfO9Hyh7DpGiTs4yKDAKrYVlnEigv48q15c1YYJVf+RFeYwz
-	 auTE8xu3pIHYwPYOdaDkAOozTiH2Rnj+ACs/BCJIVpVb584NfGyeu05jgyQQTwQXehg==
+	t=1797150820;
+	b=pHoW8NdPrC+2enXIaPWB4m3bPNjR1A1Rss4iVlqi7wRrGybejb34p8e5weYPzxwxBjj/
+	 6LAwoUNzwTjcjrpT8jcrSY978RkW72bAzGUadyoW0TW+1oHOiYw77zfv8DLrboTmCF1UT
+	 hYWJzSZgUUkjKKFrX608+aOfs/MPvQIgnQyXg7P7Two7iFu1kG5WzbTM+49N06bbamTl8
+	 ngRrq+suqfRnaXm/xGgVkJOrA3aZF4w+v8mBTQUJrbtWBtxrTVtRzoqxqJBU1QkC/9Tap
+	 y02nn/mHIqLM6TIHUCYaHS14oV35EhtnNzRLAVJFRldxaGo2MbXTndISlFE0zEpKgfg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150815;
+	c=relaxed/relaxed; t=1797150820;
 	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
 	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=4Ep8S5DYXRhxVtAaqR5reuTvPDn8n8F0Ef3/eLeBQjQ=;
-	b=pRhxd+l0X0dxyDslpFhcfYzkGX/cgc3eHzhFfMT96VVon42LngdRb1qAfHjqzLvXueLG
-	 hfntmJIbGYxgGilCDY7DjCzBXm8CGQpnpN7xD4s7SIIg+RYAdmQ2E/USBJBOAX3EO2AR9
-	 PjiY9UufpKlusbRa6XK5Y/5PvfISCNv3laKnMpAnH6TtT3NN+1HQNm3WJln+gl/U//MdE
-	 4WgO1VMCuJtu0qcfg7BevRZwP+NnQ/Bba5PDC8k3IlRo1ZStdQC19XlEp8n6y+8voT1Jl
-	 k68MY4b8jyKpX4vOCNciUXsCKwPuaWnuZ6gq3HoRP6hcI6UZ/ZzyHjD64m29dmbl1bQ==
+	bh=2dzaBliXARTcyz0rXgRUIU9ke5HVEcbbOq/+VshZ6fI=;
+	b=1nUUn4+RSosjLvjZe6zZuOc4k7/BqjPV3zQ2LmcNVHmpB9ezeVeMY8eCdbUeQHfJ7GAA
+	 FSb0H5p97TcKjUchKpPFkF82xTgvspxEuovN0ECCOyvqvjfdLqttC1domt8HA9igvnppM
+	 yA5tBfdhRqVwCTKteY0IFnFt0qU/aS8TyADE7ReMMQg+uoH30Cme+WQ6p563HHGpN1GQU
+	 O+JzGSJy6sd0vBMNZQsNqAnfLKFtSebhFS/Bs/I2ff0lWT0XV0G3Ttv2L0cCIy8I/zFDh
+	 r525zo7RYboIeuLK06V/NL+l8303Ps9FUhIyS7MSe/H+oF4n4FqF439JZBUymG+tTEw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A7EC31F01563;
-	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AC1811F01563;
+	Sun, 13 Dec 2026 08:33:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150815;
-	bh=4Ep8S5DYXRhxVtAaqR5reuTvPDn8n8F0Ef3/eLeBQjQ=;
+	s=k20260515; t=1797150820;
+	bh=2dzaBliXARTcyz0rXgRUIU9ke5HVEcbbOq/+VshZ6fI=;
 	h=From:Subject:Date:To:Cc:Reply-To;
-	b=kzPoSjb1Sbipjo89hSSQ2hu29ZiYPgQCv7ZZ5dddes8eaYQExFDSVf2ObxBbzOlzV
-	 AY8nGl9G9Sqm2dXo0ybQfCSSbnLBv/p5iHR5huMt6D2BZhybhpU8xQa+LO2b1yifaA
-	 cnPoZeR0Uz7x/obx3FqrkzC+koaBVNwQOz9UBSfJHf0RAy1XtQDkImow8DvjHe5Pny
-	 qFQzKVhxZPIl855CYj7/FVT5rdlPslFUVF7FfXCEt393wGkbvWPOD9EFk4eOh3ITm5
-	 sPVAJPB85euQdpr5BNo2XK2bM5DDwi+Nr7Wl0LzfysOCA8EO38NBbthspeldNVIs0R
-	 pmiclMzDCIlJw==
+	b=ACdL3fqPhAPqKFGSa6HGTW+98DlpGC3Ich1zH2w4EOm7vBwhFhHAQAgQpVkm5UdII
+	 Bu/J3ZnZF7g794UtWYvkY3k2drHsLNfJwdy0iw5/gV8xmFbU/8exxBuAsrkMmMXIAD
+	 Gvt+V/vqxbcehS/231+B+TQoA690TOVA3vGmDdg/CY8lSsG2fidqvstjFsTgXCcnrd
+	 9TTvKDVwhavMh53r++sSejWlcMuWpjmyJbvy2giCZDo3DQitR84Q3GiRu3844OtOxS
+	 wH+pU+uEO0b9QGXLIbQvqOzj4vb11WaY0L+2sLXPE9jum2jDHjv4yoIfw1jNBuqd1r
+	 QDmCBByMtVOgA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33051532BF;
-	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 364F0532BF;
+	Sun, 13 Dec 2026 08:33:39 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Subject: [PATCH 0/3] pinctrl: mediatek: Add MT6983
-Date: Sun, 13 Dec 2026 14:03:31 +0530
-Message-Id: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
+Subject: [PATCH 0/4] clk: mediatek: Add MT6983
+Date: Sun, 13 Dec 2026 14:03:37 +0530
+Message-Id: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAMBTG8VfRubaykZpXkYs5OzjSaENqeXfD5
- a++7x8hkGcK0GQRPJ0ceHUJMs8AJ+NGEmyTQRWqlkqWwrxzsbHD3S9CW1MRaSy0RUifzdPA19d
- ru9/h6GfC/Y3AfT/Fnn9KcQAAAA==
-X-Change-ID: 20261213-aries-pinctrl-9da4ee9c09dc
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqAIBAAvyJ7Tkijgr4SHVLX2goLrQjCv2d1n
+ GGYGwJ6wgANu8HjSYFWl0BkDPTYuwE5mcQgc1kJKQrevznXy8yNULUpk66shdRvHi1d36vtfg6
+ HmlDv7wBifAC3mkElbQAAAA==
+X-Change-ID: 20261213-aries-clk-d1b7d52616ff
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Eugen Hristev <ehristev@kernel.org>, 
+ Chun-Jie Chen <chun-jie.chen@mediatek.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150811; l=1306;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150817; l=2311;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=MQbEHdkks4e5hjOkze7CWdBjjhbuKduoYb3YuJY0zSk=;
- b=YIxGDevaaO9Ew/rQuHtr82zFR3ZlmEaaaUeyEzBqkChkQZ5Pwml6jt/mBA5C561H0BubccB+J
- tdun/Sh7dziDYICXCInvPP+9O4c7YxVTOEefqV3aiixXgJFfseAYRqU
+ bh=PbS2vVxyjkJhn1qB/iqDHqYj9L2quUmAJNi5t3RxK0g=;
+ b=BgrUiYFYo7fCjBdP4IO+m69JXRmB7FklmHNuKs1UHdYKYTwxXy6XI0NhFu7ARTypvJvXLsMGl
+ 1zGpOWLYJX8AHM9yNK2RPudMpul0jeWhLRieFN1z7Q5q4GptL10WOZZ
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -124,31 +126,47 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the pin controller of the MediaTek MT6983 (Dimensity 9000), as found
-on the OnePlus Pad. Its EINT instances aren't numbered contiguously, so
-the EINT tables are first sized by the highest instance index instead of
-their count.
+Add the clock controllers of the MediaTek MT6983 (Dimensity 9000): the
+PLLs, topckgen, VLP and infra/peri gates, then the I2C, UFS and audio
+controllers, and the display, camera and video codec subsystems.
 
 I used an LLM-based coding assistant to help write and split these
 patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-Venkat Yadlapati (3):
-      dt-bindings: pinctrl: mediatek,mt6895-pinctrl: Add MT6983
-      pinctrl: mediatek: eint: Size the instance tables by the highest index
-      pinctrl: mediatek: Add MT6983 pin controller driver
+Venkat Yadlapati (4):
+      dt-bindings: clock: mediatek: Add MT6983 clock controllers
+      clk: mediatek: Add MT6983 basic clock support
+      clk: mediatek: Add MT6983 I2C, UFS and audio clock controllers
+      clk: mediatek: Add MT6983 multimedia clock controllers
 
- .../bindings/pinctrl/mediatek,mt6895-pinctrl.yaml  |   11 +-
- drivers/pinctrl/mediatek/Kconfig                   |   12 +
- drivers/pinctrl/mediatek/Makefile                  |    1 +
- drivers/pinctrl/mediatek/mtk-eint.c                |    8 +-
- drivers/pinctrl/mediatek/pinctrl-mt6983.c          | 1590 +++++++++++
- drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h      | 2921 ++++++++++++++++++++
- 6 files changed, 4538 insertions(+), 5 deletions(-)
+ .../bindings/arm/mediatek/mediatek,audsys.yaml     |    1 +
+ .../bindings/clock/mediatek,mt6983-camsys.yaml     |   33 +
+ .../bindings/clock/mediatek,mt6983-vdecsys.yaml    |   37 +
+ .../bindings/clock/mediatek,mt6983-vencsys.yaml    |   46 +
+ .../bindings/clock/mediatek,mt8186-clock.yaml      |    7 +
+ .../bindings/clock/mediatek,mt8186-sys-clock.yaml  |    5 +
+ drivers/clk/mediatek/Kconfig                       |   82 ++
+ drivers/clk/mediatek/Makefile                      |   10 +
+ drivers/clk/mediatek/clk-mt6983-apmixedsys.c       |  130 ++
+ drivers/clk/mediatek/clk-mt6983-aud.c              |  131 ++
+ drivers/clk/mediatek/clk-mt6983-cam.c              |   60 +
+ drivers/clk/mediatek/clk-mt6983-disp.c             |  173 +++
+ drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c     |   84 ++
+ drivers/clk/mediatek/clk-mt6983-infra_ao.c         |  162 +++
+ drivers/clk/mediatek/clk-mt6983-peri_ao.c          |  170 +++
+ drivers/clk/mediatek/clk-mt6983-topckgen.c         | 1416 ++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-ufs.c              |   73 +
+ drivers/clk/mediatek/clk-mt6983-vdec.c             |  152 +++
+ drivers/clk/mediatek/clk-mt6983-venc.c             |   73 +
+ drivers/clk/mediatek/clk-mt6983-vlpckgen.c         |  247 ++++
+ include/dt-bindings/clock/mediatek,mt6983-clk.h    |  501 +++++++
+ include/dt-bindings/reset/mediatek,mt6983-resets.h |   20 +
+ 22 files changed, 3613 insertions(+)
 ---
 base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-pinctrl-9da4ee9c09dc
+change-id: 20261213-aries-clk-d1b7d52616ff
 
 Best regards,
 --  
