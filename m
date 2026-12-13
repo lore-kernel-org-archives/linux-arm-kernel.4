@@ -2,107 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D374B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 21:44:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0F2606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 21:47:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ks0g5042;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zi258J9G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z8XY/AnZ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=LPpX/p88
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=0WrgPqkGjQearrgzo+55z3lAGnnaPtSkTxU8G5i9pls=; b=Ks0g50425WWxdlSuyQxaazK3Y4
-	JraYX8J8XfCS6SpipnU4B0WtvXmpdxJwisH+16i+8Dl5POI8DLACsJeCDZoPmb8RLUR2IPqQnzoaD
-	F+3KHDzKnYNsYRXL1hOstt7ZoHzHD8dDoGcURXdHDM/6sf348CS9PRzOfQHXaLX/ACSEdciwPB50M
-	CpPzUnFQieGYN+8rVGmNxcRQ52LsMmRjmbMW0KT2oBvIkexe+HjNjyzK0d2NsnYiuXCxVPiIQjrQI
-	e08mJA/UvfYmrT3VXRFS9EU+pTK37jfGaq0KGIjt/2Y9HLSr17hbSU4wTpLq4tHUoEZEv8OWr6ct7
-	4KfeI35Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=4orgav1hA+u80x8oOLzcwKVCjj9rm7KK39rOUDZqung=; b=Z8XY/AnZwUHcdk
+	sywrkZSshLjUx3qbMFuQjqLW0b5K9oS4lyCQV1VorsgVwb8x+VqVu5bjxTMQu6t2koiu/XfxlOjcE
+	qFsgr5ohV2fVB/3P7atr1+wtGOgknkt/RP058JW5p8VKvBYyBziJbMfyVodDE2UxHEBGc5SQHUBII
+	zMl8+dzM94SI/6Rp2s/aiIxw4pvaZtn4dZgVfk0pP5Ik3zCBS7IywQ5eB6+sdnSBMbNhvXAtHhnSd
+	236Bv1wTxyZgSt1dOnEKEwEr7xcFmQpYMkhH6CfEz0rnca7e+IqXrbha9X6AgVgQd38I6yVwH+f7a
+	4UsoRZ2y9HXk9dfY4Wbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcrNA-00000005m64-0ZjL;
-	Sun, 13 Dec 2026 21:44:48 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcrPd-00000005mTk-3vsk;
+	Sun, 13 Dec 2026 21:47:22 +0000
+Received: from sender-op-o17.zoho.eu ([136.143.169.17])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcrMs-00000005lyE-2F0f
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 21:44:30 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EEC456193A;
-	Sun, 13 Dec 2026 21:44:29 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797198269;
-	b=DipjYBuALsQ0wcrzZ/ZgsG1SCYgesoEG2WmtBPXqRg44YWtbNTphO3wmEEUSmQ8SpHjp
-	 p/E91rQNJ0mb4Sq7me8E+fguG+rHyBvsRRq2mbqhFiS06ZMCGPTG55LhvB2CheVIxYAHx
-	 ftBFoVlZg0Of/Gf91/u5jq6vVIrFUVovjbRLxhDBfZxdjkl5Q1UHPDigHIbtzyIDaekWF
-	 jxIoxFphwf5kFfTl1EQyPNid7xBCrh8WCB22ew/yJGXrEglYOz1LNSefrU8LRLSYgkJQN
-	 c8muGxODJzZqC84DE/mZBObnUX8S5tBYRDRJcIsGVjt5alQxRwhWU2oGsd+IqXgl4Fw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797198269;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0WrgPqkGjQearrgzo+55z3lAGnnaPtSkTxU8G5i9pls=;
-	b=ynFcHivV/hT9a1vbzboFQ12YS7BubK4bYitLBw2ru37A2JY1DlBrMbwLD8vV8BUEaer4
-	 fp9M9nbSfcmr+t3dSr0FZgQrK+vw4IQLSRg+4jZ8HtbjFHDlNiuM+XfBbxXzjGxQdrWjd
-	 20QyrPhaujD+1dFQyAh10goN5DSpTbrOqHXvJH4BSCi7VNJYNDE/nZmyLG8BnHVtZCHFd
-	 t8xp6Y/exCC6MMrQXAshik/VWxS1IdtR2s5ExI/JQ+jRFn+z0zCU3qV9YvC39QbtEsxBe
-	 A+6euRYIFJIsjobasNFILaKTj6dbvspGNp1gwhYXZ6nMWqPnWy7xvM5j0TcVBF71dfg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32A4B1F0156A;
-	Sun, 13 Dec 2026 21:44:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198269;
-	bh=0WrgPqkGjQearrgzo+55z3lAGnnaPtSkTxU8G5i9pls=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Zi258J9Gp1yPZ31ZNEwV+5QZYZAj3SGsbHegym3oQHChflzqKtGE+8wL3qT4qXDsC
-	 lRokZ9NTjpDKWOfbBULVNOv023yS8q1eTNaDa3gkqfNqUqN74DaC+SXetxmpPeCa9n
-	 Fk8dfrPFnYZtjSPIOEnhjHkeSbplF4hJmuWFkNASVLMZD0nNko9PuOeSHvnp8QUX9e
-	 An1uKFzry3MF1tZJUamf8JOhvMM/ituEEs1y9vwOz6fYs6/jUp0Q+0K4DLtoAztAvQ
-	 NhvzIxny1+R1jIggQ4njnr4ncVeiyx3+cy8AuNTgIQVuIYLvH23lAFEZO9sdAqL0iR
-	 kReLaYoNc4XEQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B12C753708;
-	Sun, 13 Dec 2026 21:44:27 +0000 (UTC)
-From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 15:44:29 -0600
-Subject: [PATCH v4 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
+	id 1xcrPZ-00000005mTF-43il;
+	Sun, 13 Dec 2026 21:47:19 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797198421; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=I42gsFfBqz/gBCZvMpujfABwKD7uzeGHv+AutHzZTP2Ukm+gtlkVJoYXo7OOcKpYZ4bX9qzwBR+gXY5HSIs/aQt5eGP+HwcQkJufDnPUMBs2ROLrWoOR+DT6ge4l0xFO3z6T3ax7gYikD/ANljRMWqB+GiGD3tQ1FUCmLZWP3wI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797198421; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=4orgav1hA+u80x8oOLzcwKVCjj9rm7KK39rOUDZqung=; 
+	b=dl8vRRAV+anHgXzFAsy54Q1gw8UMLvKQOtA8vlfGdxHLNhMffc+lMdgAt/oXkdAfOgUqoriAqpFpwmWkstrsiawVHIHwcTxKivGNC2EtheRX2pdTlGKQ5PCu1hXQE5cgXPMtht2gZaSjFkREeats2GW7Cus9Os6TnajyEcUG3KY=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=LPpX/p88dToUENMp2+x2yBES+5FO9eeDNeJ1EqTFCrIStFK6ARxphkL8rcrper/1oWUg3oXSL8GSVDh8Hadb8EdL9WHQGw9EX1tBX2aQu7kaSsa3TmNk3Xx79ihx/HNvdeX+ggg9mP8CHYCcFjsawVXxrSKBFVI+spKT3bhnric=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=4orgav1hA+u80x8oOLzcwKVCjj9rm7KK39rOUDZqung=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 179719841744373.66706331203636;
+	Sun, 13 Dec 2026 22:46:57 +0100 (CET)
+Date: Sun, 13 Dec 2026 21:46:56 +0000
+From: Igor Velkov <iav@iav.lv>
+To: sashiko-reviews@lists.linux.dev
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, iav@iav.lv
+Subject: Re: [PATCH] serial: meson: Restore the port after hibernation
+Message-ID: <20261213-re-sashiko-meson-uart-pm-v1@iav.lv>
+In-Reply-To: <sashiko-outbox-267213@kernel.org>
+References: <20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv> <sashiko-outbox-267213@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-k5c-dt-v1-v4-4-9405dbdd8940@gmail.com>
-References: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
-In-Reply-To: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- Andre Przywara <andre.przywara@arm.com>, 
- Paul Kocialkowski <paulk@sys-base.io>, 
- Rajan Yadav <rajanyadav0307@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797198265; l=8595;
- i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=LOCBpLhn1dMxXNJhmoG90OO7kSA/YT8gUcx66IOLEu8=;
- b=oHSHSrCY+5MBMlNN2O61Oh8iLd+gdh0IV1BYk5VRLuvZf5pnmIWm75cGlJu8GU2Is/RLht1Q2
- VSVIcCSZFeqCY+8yEmwAMqt6vjkT5NyWn8aLJI6YBTQWoYrRkKXL+59
-X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
- pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
-X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
- auth_id=1391
-X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261213_134718_317978_240DEDBC 
+X-CRM114-Status: UNSURE (   5.78  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,336 +67,31 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: rajanyadav0307@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Rajan Yadav <rajanyadav0307@gmail.com>
+1 (startup() before the line settings): the serial core uses the same
+order on every open, uart_port_startup() calls startup() and then
+uart_change_line_settings(), and startup() set TX_INT_EN before this
+patch. Not changed here.
 
-The KickPi K5C is a Single Board Computer (SBC).
-It uses an Allwinner A133.
-Add a device tree for PCB V1.3.
+2 (clocks): pclk, xtal and baud stay enabled, as before. The kernel that
+loads the image enables them when it probes the UART. Gating them in
+suspend is a separate change.
 
-Features:
-- 2 GB DDR3, 8-bit eMMC (HS200), microSD (card detect on PF6)
-- the AXP707 PMIC, DCDC2 + DCDC3 in dual phase for CPU
-- HYM8563 RTC on I2C3 (PH12/PH13)
-- power input: 12V jack or USB-C (5V)
-- 2 USB-A ports are behind a USB hub, power switch on PL8
-- blue status LED on PL10
-- debug UART on PB9/PB10
+3 (TX after a restore with no_console_suspend): right, the core skips
+start_tx() there; queued bytes go out with the next write. Not changed
+here.
 
-The values come from board schematic V1.3.
-Checked them on the running board; register reads and the tests
-(eMMC, SD, USB, RTC, LED).
+4 (start_rx() on a closed console): right. v2 will touch AML_UART_MISC
+and RX_INT_EN only for an initialized port, and reset the RX FIFO and
+clear the error bits before enabling the interrupt.
 
-Not described yet:
-- Ethernet: V1.3 schematic shows a Realtek RTL8211F PHY;
-  this board has a Maxio MAE0621A-Q2C (PHY ID 0x7b744411);
-  so left out for now.
-- Wi-Fi/BT module on MMC1
-- USB data on the USB-C port (not yet tested)
-- RTC alarm interrupt
-- display, camera, audio, IR, fan, battery
-
-Suggested-by: Andre Przywara <andre.przywara@arm.com>
-Link: https://lore.kernel.org/all/d4d89cf9-884d-424b-927d-5b6692f50327@arm.com/
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
----
-Changes in v4:
-- DCDC6 node is dropped; it is redundant;
-  the comment is retained (Jernej)
-
-Anthropic's Claude Code (Opus 5.5) removed DCDC6 node,
-re-ran dtbs_check, a W=1 build and checkpatch.
-I reviewed the code line by line, ensuring correctness
-and purpose of change. I tested it on my K5C board.
-
-Changes in v3:
-- empty lines before the status were removed in
-  &i2c3, &mmc0, &mmc2, &uart0 and &usbphy as asked
-  by Andre
-- long comment on ALDO3 dropped;
-  PL supply shown as comment in &r_pio (Andre)
-- Andre's Reviewed-by was added
-
-Anthropic's Claude Code (Opus 5.5) removed the empty lines,
-moved ALDO3 comment into &r_pio, added Andre's Reviewed-by,
-re-ran dtbs_check, a W=1 build and checkpatch.
-I reviewed the code line by line, ensuring
-correctness and purpose of change.
-I tested it on my K5C board.
-
-Changes in v2:
-- rebased on next-20261127; DTS unchanged
-- dropped the AXP707/AXP803 explanation (Andre)
-- corrected Ethernet note: v1 only discussed Maxio PHY,
-  now it also says schematic's RTL8211F (Andre).
-- moved AI note below "---" line
-
-Anthropic's Claude Code (Opus 5.5) drafted board file and Makefile in v1
-from board schematic (V1.3), KickPi's documentation,
-vendor's device tree (only for reference values), board measurements.
-For v2 it rebased the patch onto next-20261127;
-ran dtbs_check, a W=1 build and checkpatch.
-I reviewed the code line by line, ensuring correctness and purpose
-of change. I tested it on my K5C board.
----
- arch/arm64/boot/dts/allwinner/Makefile             |   1 +
- .../boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts  | 223 +++++++++++++++++++++
- 2 files changed, 224 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index d1f768dd6461..43c347ce1300 100644
---- a/arch/arm64/boot/dts/allwinner/Makefile
-+++ b/arch/arm64/boot/dts/allwinner/Makefile
-@@ -25,6 +25,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a64-teres-i.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h64-remix-mini-pc.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a100-allwinner-perf1.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-helperboard.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-kickpi-k5c.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-liontron-h-a133l.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-teclast-p80.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h5-bananapi-m2-plus.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-new file mode 100644
-index 000000000000..c1af92467395
---- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-@@ -0,0 +1,223 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2026 Rajan Yadav <rajanyadav0307@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sun50i-a100.dtsi"
-+#include "sun50i-a100-cpu-opp.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/{
-+	model = "KickPi K5C";
-+	compatible = "kickpi,k5c", "allwinner,sun50i-a133";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led {
-+			function = LED_FUNCTION_STATUS;
-+			color = <LED_COLOR_ID_BLUE>;
-+			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>; /* PL10 */
-+		};
-+	};
-+
-+	reg_usb1_vbus: regulator-usb1-vbus {
-+		/* USB-A port power switch, also powers the on-board USB hub */
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&r_pio 0 8 GPIO_ACTIVE_HIGH>; /* PL8 */
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "usb1-vbus";
-+		vin-supply = <&reg_vcc5v>;
-+	};
-+
-+	reg_vcc5v: regulator-vcc5v {
-+		/* 5V rail, powered from the USB-C port or the 12V DC jack */
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "vcc-5v";
-+	};
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&reg_dcdc2>;
-+};
-+
-+&ehci1 {
-+	status = "okay";
-+};
-+
-+&i2c3 {
-+	pinctrl-0 = <&i2c3_ph_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+
-+	rtc@51 {
-+		compatible = "haoyu,hym8563";
-+		reg = <0x51>;
-+		#clock-cells = <0>;
-+	};
-+};
-+
-+&mmc0 {
-+	bus-width = <4>;
-+	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>; /* PF6 */
-+	disable-wp;
-+	vmmc-supply = <&reg_dcdc1>;
-+	status = "okay";
-+};
-+
-+&mmc2 {
-+	bus-width = <8>;
-+	cap-mmc-hw-reset;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	vmmc-supply = <&reg_dcdc1>;
-+	vqmmc-supply = <&reg_eldo1>;
-+	status = "okay";
-+};
-+
-+&ohci1 {
-+	status = "okay";
-+};
-+
-+&pio {
-+	vcc-pb-supply = <&reg_dcdc1>;
-+	vcc-pc-supply = <&reg_eldo1>;
-+	vcc-pd-supply = <&reg_dcdc1>;
-+	vcc-pe-supply = <&reg_dldo2>;
-+	vcc-pf-supply = <&reg_dcdc1>;
-+	vcc-pg-supply = <&reg_dldo1>;
-+	vcc-ph-supply = <&reg_dcdc1>;
-+};
-+
-+&r_i2c0 {
-+	status = "okay";
-+
-+	axp803: pmic@34 {
-+		compatible = "x-powers,axp803";
-+		reg = <0x34>;
-+		interrupt-parent = <&r_intc>;
-+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
-+	};
-+};
-+
-+&r_pio {
-+	/*
-+	 * PL0/PL1 are the I2C connection to the PMIC, so this would
-+	 * create a circular dependency:
-+	 * vcc-pl-supply = <&reg_aldo3>;
-+	 */
-+};
-+
-+#include "axp803.dtsi"
-+
-+&reg_aldo1 {
-+	/* AVCC, PLL and DRAM 1.8V */
-+	regulator-always-on;
-+	regulator-min-microvolt = <1800000>;
-+	regulator-max-microvolt = <1800000>;
-+	regulator-name = "vcc-pll-avcc";
-+};
-+
-+/* ALDO2 is for LPDDR and not used with the DDR3 on this board */
-+
-+&reg_aldo3 {
-+	regulator-always-on;
-+	regulator-min-microvolt = <3300000>;
-+	regulator-max-microvolt = <3300000>;
-+	regulator-name = "vcc-pl";
-+};
-+
-+&reg_dcdc1 {
-+	/* SoC I/O, USB analog, eMMC and SD card */
-+	regulator-always-on;
-+	regulator-min-microvolt = <3300000>;
-+	regulator-max-microvolt = <3300000>;
-+	regulator-name = "vcc-3v3";
-+};
-+
-+&reg_dcdc2 {
-+	regulator-always-on;
-+	regulator-min-microvolt = <810000>;
-+	regulator-max-microvolt = <1200000>;
-+	regulator-name = "vdd-cpux";
-+};
-+
-+/* DCDC3 runs in dual phase with DCDC2 for VDD-CPUX and has no node */
-+
-+&reg_dcdc4 {
-+	/* VDD-SYS, also used as VDD-USB */
-+	regulator-always-on;
-+	regulator-min-microvolt = <950000>;
-+	regulator-max-microvolt = <950000>;
-+	regulator-name = "vdd-sys";
-+};
-+
-+&reg_dcdc5 {
-+	/* DDR3 */
-+	regulator-always-on;
-+	regulator-min-microvolt = <1500000>;
-+	regulator-max-microvolt = <1500000>;
-+	regulator-name = "vcc-dram";
-+};
-+
-+/* DCDC6 is not connected */
-+
-+&reg_dldo1 {
-+	regulator-min-microvolt = <1800000>;
-+	regulator-max-microvolt = <1800000>;
-+	regulator-name = "vcc-pg";
-+};
-+
-+&reg_dldo2 {
-+	regulator-min-microvolt = <1800000>;
-+	regulator-max-microvolt = <1800000>;
-+	regulator-name = "vcc-pe";
-+};
-+
-+&reg_eldo1 {
-+	regulator-min-microvolt = <1800000>;
-+	regulator-max-microvolt = <1800000>;
-+	regulator-name = "vcc-pc";
-+};
-+
-+&reg_fldo1 {
-+	/* VDD-CPUS */
-+	regulator-always-on;
-+	regulator-min-microvolt = <900000>;
-+	regulator-max-microvolt = <900000>;
-+	regulator-name = "vdd-cpus";
-+};
-+
-+&uart0 {
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+};
-+
-+&usb_power_supply {
-+	status = "okay";
-+};
-+
-+&usbphy {
-+	usb1_vbus-supply = <&reg_usb1_vbus>;
-+	status = "okay";
-+};
-
--- 
-2.34.1
-
-
+5 (TX_EN): only startup() and the console setup write it, and nothing
+clears it; it read 1 after every restore here. Not changed.
 
