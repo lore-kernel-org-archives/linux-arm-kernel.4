@@ -2,72 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660A3606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B58606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FtUu6Kjh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBxBL578
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CC1rhwFt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCppkmcW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uKH7dmB47Wex9quxsQPkPX8A8wMjGm3b9Ht1xN3Ld64=; b=FtUu6KjhvizKoH
-	3BI4HU2ugJPAkmLI9HBjXJf/XXG8Am3r2rrK/ud8v/P10X87I8OgC3KKaxv5RvcQ5TYHUXpJyRNSh
-	1v8/9uYbIYrdTZb/OWoxO6oxbgmt2qJbIHEyVUMDCa5E2QTXjPujkIMu+vLSenxrliTBfEhf+WjsI
-	d2n3nxlUA35Z1eDRLcsvTPkSkGO2X4c+R121F9HIODgET7r3xtdGvxizpHqOakdNPr7dDu76QKyRi
-	/v4daZ1cfTN/b97eNWFs1z4fgXi93ZrKhAWiZmi77qh6uU8b8Pv/Ca8+OMcSmUvmx2aMrd5uFFgmV
-	56Dy0hy+5qNi/ZaWnRyQ==;
+	List-Owner; bh=QQNweqtEZmm4CLt62zYIfLKQc1KwlApGJm6eozyuO5U=; b=CC1rhwFttBClsX
+	ML6Rx8tcGqvZkXHxgx2fIrxN0sqJMslToUKkKFfVMmZop6Nt8UfBQxxfSo+47xxDRliTpTTnd7NUO
+	wZ5einwkj5GqoRJH2g5D+zVDWvubnsdq/17KDolIHCR0MJ9xanvo+qqcU2RFUYk1QxM2W5+R4pDMi
+	+rlKRhpET7E5dyqpjUJt5HMYFp6OQIQcmLLoxIIOTznoz12zsOXwIFGtOWUS5MPN0LPi0XBCiSvBT
+	jAkjH8CFNIx5GYoQIO8/GA2dfIoCnCHhvQqRjZfNO55108OIIRnHEKG6iwBarFCa4tIGT5lxANs30
+	SqsBZMdbS2gLJ00geXUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpzL-00000005do2-2nDC;
-	Sun, 13 Dec 2026 20:16:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcpzX-00000005drJ-3YGL;
+	Sun, 13 Dec 2026 20:16:19 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpzK-00000005dnu-3r9z
+	id 1xcpzM-00000005doU-3gij
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:06 +0000
+	Sun, 13 Dec 2026 20:16:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1638B6021D;
+	by sea.source.kernel.org (Postfix) with ESMTP id 62F82444C4;
+	Sun, 13 Dec 2026 20:16:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C5B1F00936;
 	Sun, 13 Dec 2026 20:16:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844F61F00936;
-	Sun, 13 Dec 2026 20:16:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192965;
-	bh=uKH7dmB47Wex9quxsQPkPX8A8wMjGm3b9Ht1xN3Ld64=;
+	s=k20260515; t=1797192968;
+	bh=QQNweqtEZmm4CLt62zYIfLKQc1KwlApGJm6eozyuO5U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UBxBL578UHCQWWDyDsX7N6eL9QFElA6sib5KsPNH2qpNZRyD9UZMEuDqWF8ohrFjy
-	 ye6KjapZSeHWPRywy1Ba3a87ipNXlvUH/G5wo+0tIjdwp4fhE98pCqwSgOdyCoGwvI
-	 iuk0jM/mWAhcLPV3quXBzm/2PMw+1cRDndWXrFUJNugMZJVgXXUxsSLEk5yPOe4V7G
-	 8zXO+bllEvSnqjiC/g2Lv47LqH/uVcdSY2O2umiq1xgWDvm8f8GQygHXmX8o1sqbnY
-	 8vqb0HlsRxdp47PyyumFQ3VbDHUrhKuiFQqYb28dP1uujNx2FnaFDERoYkFumeoDrL
-	 wx3+5fcaNNkYQ==
+	b=JCppkmcW4JNxGSLcppuu7kVqA7paQanaNa8+bMkmvCVMdT+xoC+EurPjacCx5/uKm
+	 qLe3ue3cgJGWBg++JhyicpY5CzMIcrkfc2WqQ5d8CBs+WL+L4wwR73ugmBCynBVFsy
+	 ZV2KBtGZIxb+DqmmdIvmB0KQGyocnJSGFJE3BxFR4KCEH4f59BDgY2Zf3KNtNmsdlc
+	 ibysQOQjN5yYNkE96smFcPsif9FZz+yu1uDtUCm/nwq5WD1dudHsCJ1q1w5iZcCaey
+	 ncqK1o57Iaa+fzQ/f1ub5qY9xq5YbXO0yXXGA9lfSNxW2AKFP/gepxGpwda8HYIgxq
+	 JH+TQriSjt9Lw==
 From: Will Deacon <will@kernel.org>
 To: linux-arm-kernel@lists.infradead.org,
-	Ada Couprie Diaz <ada.coupriediaz@arm.com>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
+	catalin.marinas@arm.com,
+	Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Barry Song <baohua@kernel.org>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Xu Kuohai <xukuohai@huaweicloud.com>,
-	Lucas Wei <lucaswei@google.com>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Mark Brown <broonie@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>
-Subject: Re: [PATCH v2 0/4] arm64: insn: fix sysreg encodings, simplify dependent code
-Date: Sun, 13 Dec 2026 20:15:27 +0000
-Message-ID: <179717785837.1312739.4771799855106149578.b4-ty@kernel.org>
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Daniel Cashman <dcashman@google.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH V2] arm64/mm: Limit ARCH_MMAP_RND_BITS_MAX to 23 for 42-bit VA
+Date: Sun, 13 Dec 2026 20:15:28 +0000
+Message-ID: <179717708881.1304689.16949579740498821694.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207175651.254449-1-ada.coupriediaz@arm.com>
-References: <20261207175651.254449-1-ada.coupriediaz@arm.com>
+In-Reply-To: <20261201034834.700673-1-anshuman.khandual@arm.com>
+References: <20261201034834.700673-1-anshuman.khandual@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -90,26 +82,23 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026 17:56:47 +0000, Ada Couprie Diaz wrote:
-> This series cleans up errors and duplication in the system register
-> encodings used in the insn framework, coming out of the discussion in [0].
-> See [v1] cover letter for more details.
+On Tue, 01 Dec 2026 09:18:34 +0530, Anshuman Khandual wrote:
+> Reduce ARCH_MMAP_RND_BITS_MAX from 27 to 23 for 42-bit VA configuration on
+> 64K base page size, which ensures randomization range remains within total
+> available user space.
 > 
-> This is a small v2 rebasing on for-next/sysreg and the small fixes
-> pointed out by Vladimir.
+> It follows (ARCH_MMAP_RND_BITS_MAX = VA_BITS - PAGE_SHIFT - 3), established
+> via the commit 8f0d3aa9de57 ("arm64: mm: support ARCH_MMAP_RND_BITS") which
+> got changed later in commit 51ecb29f7a65 ("arm64/mm: Define PTDESC_ORDER"),
+> rather erroneously. Revert back to that earlier comment but using the macro
+> PTDESC_ORDER instead.
 > 
 > [...]
 
-Applied to arm64 (for-next/sysregs), thanks!
+Applied to arm64 (for-next/misc), thanks!
 
-[1/4] arm64: sysreg: generate TPIDR, SP and DAIF encodings
-      https://git.kernel.org/arm64/c/fd27e0b4073f
-[2/4] arm64: insn: fix system register inconsistencies
-      https://git.kernel.org/arm64/c/12c0bf419a9d
-[3/4] arm64: insn: operate on MSR/MRS sysreg field via defines
-      https://git.kernel.org/arm64/c/cf31c887b6f8
-[4/4] arm64: insn: clean-up sysregs handling
-      https://git.kernel.org/arm64/c/327f7efad66e
+[1/1] arm64/mm: Limit ARCH_MMAP_RND_BITS_MAX to 23 for 42-bit VA
+      https://git.kernel.org/arm64/c/50d2da764041
 
 Cheers,
 -- 
