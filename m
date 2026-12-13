@@ -2,66 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C568C606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360F9606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jlaqyitS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwwlR8CH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ljyHMmBV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGiOy+Xq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GlMXzj8d9Jf04a/V/6chI/JrgLvNzH56vaMmP3lGjDU=; b=jlaqyitSgKMDUB
-	Pmmb3p2GFeaaQwVil/lGSmFQmz5T2V7XmP+npok81L+7lJNrFKqoiO4be0Vvx2y5M6kbDn8UeQYtM
-	Mqc0xnYVrxi4oiwaNsdzmyl2Wp122ekU6+6YR5Ug/DrtFfCXKGtwx9hzbWZuYRQevn90yuUpz3UUy
-	uMV7mCmBERZzyK5Sazib/8FRrAc97iEtJ0nSvoGRTwt4T14zIpuXnnUSSdUKB0FcGjW24iZKShAC7
-	MiU2GZU6IIKNha9GVlxoXBMySBIqmCHvlhmxehXpT7RfRj50SdYStUFKmKJiMknJU3K9tz//15g51
-	sxBXvXEBNZb6oCtvYEew==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Ebd+i0XkJ6wpP1MR7uPW4BSGP8aCBd6lYFsBaAClYFk=; b=ljyHMmBVTqD3f/cJvC8fEOU3NO
+	3bkX/Shct8ssf4KrKYVLdH376bv2oH4XFceJw06UxJn4llfnQbJpgefE1qD9bxb4Xc9WmkLbpNXxD
+	Wisb1tbS/GJ0Cin6lpH8PnjZqxR405C6d73aXvaDpox5htY4OjzAavh7CtFraWglObaChRE4bnDY4
+	QDHjfYWyIVzrxZWbISVuHaQ6weG8X9PHqBZ+0D0JfM5K3halfC5IF72U6tPnPlZA89EQQZ0dodPpO
+	gLol7393CqEIx4Xz73HtanYOvdcN/TkjQKouU9ntBLNOTirAjVJudJZtBqLn5POpV+puph3f8Aa1l
+	SAKL8vcw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmeV-00000005KXF-3gl9;
-	Sun, 13 Dec 2026 16:42:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcmej-00000005Ker-0o9Q;
+	Sun, 13 Dec 2026 16:42:37 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmeT-00000005KWl-42Mh;
-	Sun, 13 Dec 2026 16:42:21 +0000
+	id 1xcmeh-00000005KdM-494a
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 13 Dec 2026 16:42:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6B8B7430E4;
-	Sun, 13 Dec 2026 16:42:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A369E1F00936;
-	Sun, 13 Dec 2026 16:42:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0ED65609F7;
+	Sun, 13 Dec 2026 16:42:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8BFA1F01566;
+	Sun, 13 Dec 2026 16:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180141;
-	bh=GlMXzj8d9Jf04a/V/6chI/JrgLvNzH56vaMmP3lGjDU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BwwlR8CHq6eNcfMxaibovV9SMUMJ0Dy7MeimKMLM2irQAfUwE2oV84hyBjgJW0t45
-	 mk9y6SoO+5qrf/y9K4edRpof+PVqh6V00i3Nlh5MKrsi6meOY9Eipiyz+Up563i85G
-	 7KzGNOQq1ZUAzDY/RbJYiiZD8QFprNACCcl5kQreVjQi/hD3j1k+/CmZjGq7HbRDbv
-	 ZaQkqNAntjlIsn33z3pnIbqnnAXQbDO1tvcKqcxL2jv4hnvudx3KTqR5oEPfqmA98j
-	 D309T3LwFvYVXw8wS8UXrzMFPlpyZ5HUEDfF84Rv+uO6uFAEwiDvPagMXDpUl/vX7L
-	 SxcTgDZJrpPwA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Jianqun Xu <jay.xu@rock-chips.com>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 4/9] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
-Date: Sun, 13 Dec 2026 16:40:31 +0000
-Message-ID: <20261213164134.3360665-5-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213164134.3360665-1-lee@kernel.org>
-References: <20261213164134.3360665-1-lee@kernel.org>
+	s=k20260515; t=1797180154;
+	bh=Ebd+i0XkJ6wpP1MR7uPW4BSGP8aCBd6lYFsBaAClYFk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gGiOy+XqTI9ovVY9vuUE01MzLMvM8l82tyDRhCllg2ia/9W++2R4ZXcZwFbpbGAFD
+	 4puizVOAxaBQcQHADpAPxrp1zArGoNVK3D7edT0GlBROCskoJBGFsjIofzQb5CpMSy
+	 DU0K2Id+5tX9Nw0CfzP0J69aADmMAT+BVYTmUsbJ6coEetViKaIR2dnmUQzarSYQmn
+	 3jwzuaQX2+5egOvLk194nE8KtkRg+lDrlV/n/RnlpMh2iQsRr3KnKntXqrn036r1Bb
+	 2ZSCJ9VaqQXbYbPUiZHoITxx+cNF2B0zyXelClOxnAJ8tQilYkFXfPUL2ktIJCVIMz
+	 GcdKKBE5fhZsw==
+Date: Sun, 13 Dec 2026 16:42:28 +0000
+From: Will Deacon <will@kernel.org>
+To: Andrii Nakryiko <andrii@kernel.org>
+Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com, mark.rutland@arm.com,
+	linux-perf-users@vger.kernel.org, peterz@infradead.org,
+	jolsa@kernel.org, rostedt@goodmis.org,
+	Alexei Starovoitov <ast@kernel.org>
+Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+Message-ID: <ax7K9P47YsNEPQaO@willie-the-truck>
+References: <20261201230247.73877-1-andrii@kernel.org>
+ <20261201230247.73877-2-andrii@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201230247.73877-2-andrii@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,63 +72,83 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
-fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
-directly when the parent pinctrl node or device cannot be found,
-skipping the fail label that calls gpiochip_remove().
+On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
+> perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+> the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
+> that function's own frame record, whose saved LR is that same return
+> address. The arm64 unwinder reports regs->pc and then unwinds from the
+> frame record at x29, so the caller shows up twice at the top of every
+> kernel callchain built from perf_fetch_caller_regs(): tracepoint
+> events, software events emitted by __perf_sw_event_sched()
+> (context-switches, cgroup-switches, cpu-migrations), and
+> bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
+> tp_btf and fentry/fexit programs. E.g., for a tracepoint program
+> attached to sched_process_fork:
+> 
+>   __traceiter_sched_process_fork+0x44
+>   __traceiter_sched_process_fork+0x44
+>   kernel_clone+0x250
+>   ...
+> 
+> x86 tells such regs apart in perf_callchain_kernel() with
+> perf_hw_regs(): perf_arch_fetch_caller_regs() sets regs->flags to 0,
+> while hardware-saved RFLAGS always has X86_EFLAGS_FIXED set, and
+> regs->ip is not reported for regs that fail the check.
+> 
+> Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
+> exceptions taken from the kernel never have (the kernel runs in EL1h,
+> or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
+> to the frame record at x29 before reporting anything, so the unwind
+> starts from the LR saved there and regs->pc is not reported.
+> 
+> regs->pstate of software events emitted by __perf_sw_event_sched(),
+> which BPF perf_event programs see in bpf_perf_event_data::regs, changes
+> from PSR_MODE_EL1h to PSR_MODE_EL1t.
+> 
+> x86 had the same duplicate entry, fixed by commit 6d08340d1e35
+> ("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"").
+> 
+> Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kernel tracepoint events")
+> Suggested-by: Alexei Starovoitov <ast@kernel.org>
+> Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+> ---
+>  arch/arm64/include/asm/perf_event.h | 3 ++-
+>  arch/arm64/kernel/stacktrace.c      | 6 ++++++
+>  2 files changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/include/asm/perf_event.h b/arch/arm64/include/asm/perf_event.h
+> index ee45b4e77347..7c5ab65d0590 100644
+> --- a/arch/arm64/include/asm/perf_event.h
+> +++ b/arch/arm64/include/asm/perf_event.h
+> @@ -13,11 +13,12 @@
+>  #define perf_arch_bpf_user_pt_regs(regs) &regs->user_regs
+>  #endif
+>  
+> +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
+>  #define perf_arch_fetch_caller_regs(regs, __ip) { \
+>  	(regs)->pc = (__ip);    \
+>  	(regs)->regs[29] = (unsigned long) __builtin_frame_address(0); \
+>  	(regs)->sp = current_stack_pointer; \
+> -	(regs)->pstate = PSR_MODE_EL1h;	\
+> +	(regs)->pstate = PSR_MODE_EL1t;	\
+>  }
 
-Jump to the fail label on both error paths so the GPIO chip is properly
-unregistered on probe failure.
+Sorry, but I strongly oppose this hack. There is architectural significance
+to EL1h vs EL1t and it's likely to matter soon:
 
-Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
-Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
-Cc: stable@vger.kernel.org
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+https://lore.kernel.org/linux-arm-kernel/20260918161407.2300-21-will@kernel.org/
 
-v2 => v3:
- - Fold Reviewed-by from Linus Walleij
- - Rebase onto latest linux-next
+As I said before [1], the unwinder is fine here. Fix perf.
 
- drivers/gpio/gpio-rockchip.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Will
 
-diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
-index 25e46f5af8bb..1502661ad162 100644
---- a/drivers/gpio/gpio-rockchip.c
-+++ b/drivers/gpio/gpio-rockchip.c
-@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(struct rockchip_pin_bank *bank)
- 		struct device_node *pctlnp = of_get_parent(bank->of_node);
- 		struct pinctrl_dev *pctldev = NULL;
- 
--		if (!pctlnp)
--			return -ENODATA;
-+		if (!pctlnp) {
-+			ret = -ENODATA;
-+			goto fail;
-+		}
- 
- 		pctldev = of_pinctrl_get(pctlnp);
- 		of_node_put(pctlnp);
--		if (!pctldev)
--			return -ENODEV;
-+		if (!pctldev) {
-+			ret = -ENODEV;
-+			goto fail;
-+		}
- 
- 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
- 					     bank->pin_base, bank->nr_pins);
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+[1] https://lore.kernel.org/linux-arm-kernel/avxJjTWOp250aDYC@willie-the-truck/
 
