@@ -2,66 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FF6606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D47606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BuwgmD0/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGIQEK9c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AhYGVsVx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=le+9tOMJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JPt8UpLauNLHk37iq99hoxOoIVMa9sRtfIz/sS9OBOA=; b=BuwgmD0/nVMiYg
-	wF91fAnuXpjYgjiDCsbx8wh+30sxNWfyUqz0Awa98eNRQ1aPHCYsQlE+iwl40og2Uw0mBwUG7rgC6
-	Gy8tSBpokYT4ilt37WYFQzEI/KKBQtsvBffwWCTElOogQGmbErRTLHOeaIderLKA+mwcUqSbgYEfR
-	1oXIWt5AmDuAF9BbHqS/gpUgqAVPwey+T0XM2TBcIPV/I8HwAmCu4D0JJlM7TA1Uz66LRHW7n7pUv
-	QRx7W6VmCiHBfZef/XtyLspcwrxc1OuhOjUKIuNhAS+d7K+mkAQwNgyXZKZWAhUIWDmWC4KWwZt25
-	Fq+VHt0+JchkqI1wSIXg==;
+	List-Owner; bh=jq4ATbglaavLAwa8pTiRlNjT432jnXs52QDYcduWGrg=; b=AhYGVsVx77vL58
+	05dMxLSTLy/iA2hp5AEGpKS6k5OdjmXYWuV3PXsOSLxc2i0cm3pfrkDdDeTvjOX2GeveLU0Dbb6vj
+	y/l5hRyzXhOXhDtF6vn9ldpQlUWk/t2sorBMBzYiS4AtBTshVVwZ3p6n1apWRsxqJOvOHuTKOOaqz
+	lpApdc1VNUeqkZNnn7eK3pPcCU73GDiOSPnfCFqYKPYv8fYxKeFuqVt4wDHM7nbU76wM9Xo4pS34T
+	X4UQXQXT0rY+btREiwGwK5KsStBXnSF0rcPvRL+srErCQfYz8ISGs0IkINHs/N4C6p9J5Ed5cG3DR
+	K513v5WYGH2aWH+V378w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0L-00000005eKE-2uqx;
-	Sun, 13 Dec 2026 20:17:09 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcq0M-00000005eLl-17D2;
+	Sun, 13 Dec 2026 20:17:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpzZ-00000005duC-22u5
+	id 1xcpzk-00000005e30-0itd
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:21 +0000
+	Sun, 13 Dec 2026 20:16:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 352DF448B9;
-	Sun, 13 Dec 2026 20:16:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC7851F01562;
-	Sun, 13 Dec 2026 20:16:18 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9665D60110;
+	Sun, 13 Dec 2026 20:16:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6100E1F01562;
+	Sun, 13 Dec 2026 20:16:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192981;
-	bh=JPt8UpLauNLHk37iq99hoxOoIVMa9sRtfIz/sS9OBOA=;
+	s=k20260515; t=1797192991;
+	bh=jq4ATbglaavLAwa8pTiRlNjT432jnXs52QDYcduWGrg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IGIQEK9cuaXiwUah2USfgEYlypWyjGxfcqOggxXNUg3+4dHGATsPOqG3yrlPSgSVC
-	 wTp9LvhqeG/Ayt0e66NC3iSQAlbupGwTTUbrCfZtDtbXuUnFRc6koqtbHpBAAgY/cu
-	 L8Ah+nyq6v1icJzDucJWNVjREnkD6Fv+J8xdEml4PcFXmEZInZpzTarfg2KE1eb/5E
-	 Xqs0qzUpwCnDUnJSaTldWev5BxINKJWozr870XRQgLZ/RkXXg0dC1k8ybhedejGVcq
-	 Vcvj5JEQBDSFMgRo/q6bp+Ys59uTphA+o+2wtk5iGccCUosU3cC/fIAdVkCTPL2kjt
-	 k5PoDzOM3L2EQ==
+	b=le+9tOMJLSuQHItg6QVYr3Dk5Zyk/RH6xMt0N/YDhaVJsA7PKLNYA4w/joL+E6teS
+	 2YVXul8tN0fEkuRxCgPlxZamlWl4xsEiP9oD7BwgpJ+pUaGXUcpsRhlphqq/ayNF0b
+	 H4OwSjrLb8EYPDpqRlzUMbjeOaRqI+1rubabUqzC7mkNIqMztsrVWFC8uSTBYsMPh4
+	 VdlfbGLUutodU3oJ3XwoL/rSX7qQsIqc3TGpUV21bV+WB8CLm+cqwK0/uGn8R5mgWg
+	 EnctsgqTDE8o3UjDdL7vl8bKsJSe7EcLXWK/ColGgbQpHQJRid5/15w+IaCY/l7EUC
+	 McPWV369dSgfA==
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: mark.rutland@arm.com,
+To: Mark Rutland <mark.rutland@arm.com>,
+	Besar Wicaksono <bwicaksono@nvidia.com>,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Cc: catalin.marinas@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/10] arm64: sysreg: More input checks in the sysreg generator
-Date: Sun, 13 Dec 2026 20:15:32 +0000
-Message-ID: <179717376914.1227120.16369356227326222715.b4-ty@kernel.org>
+Subject: Re: [PATCH 0/2] perf/arm_cspmu: nvidia: Fix TGT address-filter handling
+Date: Sun, 13 Dec 2026 20:15:36 +0000
+Message-ID: <179717492473.1237815.8444471694670419709.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127074426.50739-1-fuad.tabba@linux.dev>
-References: <20261127074426.50739-1-fuad.tabba@linux.dev>
+In-Reply-To: <20261127071021.820833-1-jiangtianfeng@linux.alibaba.com>
+References: <20261127071021.820833-1-jiangtianfeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -84,39 +82,22 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 07:44:16 +0000, Fuad Tabba wrote:
-> Changes since v1 [1]:
->   - Split the TRFCR_ELx.TS change into its own patch. (Steffen)
->   - Reworded the leading-zero error message. (Steffen)
->   - Collected tags from Steffen and Mark Brown. (thanks!)
+On Fri, 27 Nov 2026 15:10:08 +0800, Jiangtian Feng wrote:
+> The Tegra410 PCIE-TGT implementation has two independent issues in its
+> address-filter handling.
 > 
-> After finding yet another bug in the sysreg file, I think it's time to
-> stop filling potholes and have the generator reject them instead.
+> First, an empty ACPI memory-resource list is accepted during probe,
+> leaving addr_filter_reg as NULL and allowing a later filter event to
+> perform an invalid MMIO access.
 > 
 > [...]
 
-Applied to arm64 (for-next/sysregs), thanks!
+Applied to arm64 (for-next/perf), thanks!
 
-[01/10] arm64: sysreg: Map MPAM1_EL12 to MPAM1_EL1
-        https://git.kernel.org/arm64/c/b9d1a90058c3
-[02/10] arm64: sysreg: Remove the dead range check from parse_bitdef()
-        https://git.kernel.org/arm64/c/90aaea0ef0f5
-[03/10] arm64: sysreg: Reject a Sysreg and a SysregFields with the same name
-        https://git.kernel.org/arm64/c/9fdfea7c3c1d
-[04/10] arm64: sysreg: Don't run the end-of-file checks after an error
-        https://git.kernel.org/arm64/c/315e94512d65
-[05/10] arm64: sysreg: Reject a Fields or Mapping line with an undefined target
-        https://git.kernel.org/arm64/c/fdf0725f8cc4
-[06/10] arm64: sysreg: Drop the leading zeros from the TRFCR_ELx.TS values
-        https://git.kernel.org/arm64/c/fec77beed8e7
-[07/10] arm64: sysreg: Reject an enum value not written at its field's width
-        https://git.kernel.org/arm64/c/905c2ebe7fc8
-[08/10] arm64: sysreg: Reject a macro name defined twice
-        https://git.kernel.org/arm64/c/34d0b0812280
-[09/10] arm64: sysreg: Reject an out-of-range register encoding
-        https://git.kernel.org/arm64/c/2d111e6cf995
-[10/10] arm64: sysreg: Reject a bit position written with a leading zero
-        https://git.kernel.org/arm64/c/e7d1f8c9ea5f
+[1/2] perf/arm_cspmu: nvidia: Reject missing TGT address-filter resource
+      https://git.kernel.org/arm64/c/83702fd23016
+[2/2] perf/arm_cspmu: nvidia: Fix TGT address-filter slot lifecycle
+      https://git.kernel.org/arm64/c/b8731c759b89
 
 Cheers,
 -- 
