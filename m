@@ -2,111 +2,147 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2923606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 19:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6E1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 19:26:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N1KdP+Lp;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=hKrrr3SP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UPYUuclI;
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=wdmvy7+O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pH5DUZuG930j+r/O4vv9MPjdmoJNQeOffd+TTOOrFY8=; b=N1KdP+LpXNaTV3
-	VNznkCqcgMspXMuHKba+7zTKJWHHoK5pWD6PR9Jzy5BY/D+lQdhTgb5DlDBgkHvv+AihZLQQjNvOC
-	iCTxGVfd6ttbCTre1ptazQ8pzjMg8ZkopDzY0nHfI4dP+5IYxyUzJzlbu/MSr853ZV9U7J2FtCXf1
-	MndF33pjhMLEpUepkm3zj8B4pQWHNNyOB8qXflxPrNHpoEXlsVW81qWK+c8d802Rnl4qhv6uXXCQ5
-	gg8+McbnRY/ohyf3esMTqEkz1l7Gkz6M+uWbRGL0MykLaShkZQ5YldL+33gECe4LszOaygb+l+lRd
-	HQjP6tIOvL8rFqqwj1tw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	References:From:Subject:Cc:To:Message-Id:Date:Content-Type:
+	Content-Transfer-Encoding:Reply-To:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=bKfjnwnogSSLm2ex7I6cGKQYg3W0lq4jlQvKFUvHdWg=; b=UPYUuclIdosbK6p9+lKBBEpTfV
+	XmkLvdZ/+DbGqUtdE+D84Gev+w89kRmG+9roJRtzvRMHF6TudLd4qqdrUg8uPhsVnLJVMS5ent4j8
+	lDEifxDyjTMGsRIhuiuGgxOCTkriw+tg3g36lmxvR4/LXMgXx37p4XiGanhCaqLs8mtAgKsNj33hn
+	b4JMd/k8AbYXJFCIKqKu6WLGHZxDu8AJb39UMjusXK9SKVeJaUjK9kIEu/u0dDywZ/1X0W+2TBL+k
+	jCoD4RfKtLB5f3D+2VZfynuFNo41ezF9Tbq3k0tfpTL4kNZYGZ90rVEyli+5nMX8zsW3EVIOQbxSl
+	uD/8lXZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcp04-00000005bMY-1Raz;
-	Sun, 13 Dec 2026 19:12:48 +0000
-Received: from mout.gmx.net ([212.227.17.20])
+	id 1xcpCn-00000005cET-3A4s;
+	Sun, 13 Dec 2026 19:25:57 +0000
+Received: from mail-uksouthazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c205::1] helo=LO3P265CU004.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcp01-00000005bM6-1XtV
+	id 1xcpCk-00000005cDT-1IZU
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 19:12:47 +0000
-DKIM2-Signature: i=1; m=1; t=1797189160;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=gmx.net;
- s=s31663417:rsa-sha256:M82OcuKjr3oM6625CtvUKrgs3uOl
-   8rkkwXbx9WHjOcnCoR8VWTswvHgsHGc9Qby4nLdw8Xlp6EV50YyV/f8ibtKXKL9ZdorRjX8CzdZ
-   DnVD3+UMLzHRHYSS/O8VWUDnXuAWmitFIwZ6R56S7PyXqDFnfpz9twvK57ISsSKalhwo4yjQl0m
-   k09xrHcvKeNuJU6t1Hj1wyudsUT/KTvf7SGqIg+E5fj0t+2MkBEj0k37SGaQzxu7GfaDEFLyBCL
-   Ugp63JztMXVwCD8nemTA38Lclij1WnSNH6RC1dijjYIOyL6R+XDtzRm7InNAp5RKSa9JmvbAuza
-   vZ+Oq8OhkPKinw==;
-Message-Instance: m=1;
- h=sha256:
-   MfTTwYcyycpEuVNWDkrg7Fj7KFlvwheorRfVorePiNI=:
-   1oeUnqyCYySiEiplYu6WvVMDtb+Y7dx15SIeMT1wgBg=,
-  sha512:
-   JFyvb6p3+wGCR9sQGw8vamN4AwvSZOBlKPfHJmOkYJZUtl9V+I4c3SAl+k+ngHYmKRoMIHPIqZqhgj8aYsgyCg==:
-   xPFLMkzI8QT2btts2MDdjOxO4zw9PWGyD/fAfTtIflZDKzY1kZD7nNZWHZm5W+rj/IcH5S4MsDV1TeAqOYwdgw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1797189140; x=1797793940; i=wahrenst@gmx.net;
-	bh=pH5DUZuG930j+r/O4vv9MPjdmoJNQeOffd+TTOOrFY8=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=hKrrr3SPo7QMt9rJmlCBYGTOpycMnGDBcwxoqJdog3r7rVekACredrEmpfaadNT7
-	 UJ6AxFYSSQ6omkJH2/hQXOHXCSvV7O/74aWb1vs1NloWtRXltUMTE2P8y6lqrvzlX
-	 MfSdfnnheoKlA/Wahfl4uXprwEnuS3dQmOGjcldOgVr5Mz7DDYwZtTWZbLEe93BIn
-	 g1xDWbkbAoxUqz7l8yhB9enyH3O+xFcBbDDRLexaYOhHN4FOWS5k8ux2TlStChShh
-	 AAoZaGjg9987Sc36tpa0wgh4jBUIDrxRAPXoZEiTYrl3Nf1/BHSfaKDnJaNpWFFrx
-	 6AZb/blZgtdoNAfcqA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MRCOK-1xorh2229k-00L3tv; Sun, 13
- Dec 2026 20:12:20 +0100
-Message-ID: <1854e2a5-a2dd-4aca-ac2a-2859bf8077b3@gmx.net>
-Date: Sun, 13 Dec 2026 20:12:17 +0100
+	Sun, 13 Dec 2026 19:25:56 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=e7fDOQT/jRj1KLM//80qAjRMcU/fM+tsIeug98is5nADPPCm7IOwAmcGKRxe1lmy50lU4fVH1kxN/9G2cHzJp533kgZYRNf3p3EyoGyYCd8AONNBtcbZV+TnoNRgDDRnGuHhy/0f8G8jIKixgVLiiqKj/Ktq+fhQEz8UXN8UZ0to4LZjPTmBKvNX/QoJcMktFRQ8i5yXC/mynQiFsqbrBJ6AC1YCGpeVNzlOiG1PBpmNEa0qjA0J0hSrbjij6fx+FoxT0yTS5QDnCpNj5jZACXfLexn4rTkFr8gSdJw2UA2hBnB3nXQ0i/kvXjBuH5j40tOOMO8l/IuvSrEDvH/SFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bKfjnwnogSSLm2ex7I6cGKQYg3W0lq4jlQvKFUvHdWg=;
+ b=Gp4n+XXY+butmy+W6rxM9fobSoLZmv0MBQTrgrpO7SnyM6P/oGLzWCAPL6e3kbkaSzm6YioVVn4Dc/BMa4dH15TcaL729giXtkWOgDGR7xdSrBl5UxnDDKuLIcPRLE1ZMuNUZi1W1XK3wfRACZzz22a7Omud52KNiZ6NDiUqBlPsUorwuRFL0ihTpwlv5JcUW2nRCVfSepZPcpxhQo0GG6k5IcxXh0rvYZFGowEu7pduQiAeZUSXUbzo91640AOqJtNyyXHsWbZ1Gnt4RG50O46R1C/KkVs4+mieNDFiXFuaUSiKZU2nlt71ECoBCZJG4y+oAMrmW5kxuTHRSHpALQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bKfjnwnogSSLm2ex7I6cGKQYg3W0lq4jlQvKFUvHdWg=;
+ b=wdmvy7+OnRwMSUUbLHXX3n+7+GaNxt7UwKpw8eow3S1EDDOieP1lkRnRYLQ69QOo/PFPnYJz3iFKtAunIOtiNdjIy/L6kVuri7+/cjLPjLGrXLYLNBwGb77QmLe9ZzcUBMZ2oKLx+Gvu3yFAPHIHB22an532crxUJkW1vKqaGhY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CW1P265MB8668.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:27e::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 19:25:47 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.014; Sun, 13 Dec 2026
+ 19:25:47 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 13 Dec 2026 19:25:45 +0000
+Message-Id: <DNJUNZEPZQD5.2F6T0H6OO9F56@garyguo.net>
+To: "FUJITA Tomonori" <tomo@flapping.org>, <ojeda@kernel.org>
+Cc: <a.hindborg@kernel.org>, <acourbot@nvidia.com>, <aliceryhl@google.com>,
+ <ardb@kernel.org>, <arnd@arndb.de>, <bjorn3_gh@protonmail.com>,
+ <boqun@kernel.org>, <chrisi.schrefl@gmail.com>, <dakr@kernel.org>,
+ <daniel.almeida@collabora.com>, <gary@garyguo.net>, <guptarud@gmail.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux@armlinux.org.uk>,
+ <lossin@kernel.org>, <tamird@kernel.org>, <tmgross@umich.edu>,
+ <work@onurozkan.dev>, <rust-for-linux@vger.kernel.org>,
+ <nathan@kernel.org>, <nsc@kernel.org>, <julianbraha@gmail.com>,
+ <linux-kbuild@vger.kernel.org>, "FUJITA Tomonori"
+ <fujita.tomonori@gmail.com>
+Subject: Re: [PATCH v3] rust: core_builtins: Implement __aeabi_uldivmod()
+ for arm
+From: "Gary Guo" <gary@garyguo.net>
+X-Mailer: aerc 0.22.0
+References: <20261213020849.311013-1-tomo@flapping.org>
+In-Reply-To: <20261213020849.311013-1-tomo@flapping.org>
+X-ClientProxiedBy: LO3P123CA0018.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:ba::23) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/4] dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
-To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>,
- Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Stanimir Varbanov <svarbanov@suse.de>,
- Andrea della Porta <andrea.porta@suse.com>
-Cc: Phil Elwell <phil@raspberrypi.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org,
- devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
- Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171445.85910-2-cheng-yang.chou@linux.dev>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261213171445.85910-2-cheng-yang.chou@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:1hedCS/C2r1r6lpIcbsf3etLHSG5rrFr0WOo6JrsxVQzBY3TbiV
- XhiXpvPqf70x8NE8WB9wHi0OOuB+stKREFRbVKYBKzat/cfRVoJghwRQG01xBEebZt9nkCG
- 2KtayL4RagaMqS0kta07UT18iWNqumpQ3KAFkLURGO06MHZ2JnzCb0WBKFdeZttvy89yvC3
- azXlQBNEEZcweokjW7oUg==
-UI-OutboundReport: notjunk:1;M01:P0:uQDNiYY9GsY=;o1IEzuRmHgIbrT+tuVGmF81vKC5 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 delhSh
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB8668:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6ae54116-5bfe-451c-1539-08df594ee369
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|10067099003|261102130727099003|56012099006|261102123227099003|261028144727099003|261009223027099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261021135927099003|261026121527099003|261026140227099003|6133799003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: MLUEkuiWfkzmBn/rYRW8O+h5CQDo9s9TZER9vs0BCIj4YnShkGOh5BIsSHB73+aHFlDO9GSZlECGez5aZwX8A+jCnVFBeWQk3dhmfpiDmNRDZe6m7RExeD6rAkZGlLGxzfdYXKH0UK1W6pD1v8k7r2IgtxuTUU7+2fnpkEyjKSJoWHQZCd/Y2vOH+KXQb0a2t4jj4OmO0J4+U98U4k77BHGCXexgLrcw2Jveac4GnSRLm2cePtWHoR7uXcos4bdOcBvLoqaO4TywVIRlIVZifiomSLFQ2dqHBl4h2h4olgy+nobZ/i8hpdXj9bYWg8E2d/u+UydaaJOOHR1GwdKRgGre0XC3cz6STzUylPd8jZcKVv8Igp+78ZPqbwI6J4WFO1vVR0PAsZzlTuIRtSQNhD/FYqYYukL0iBRN+YlcHXdax9mUTcDiejyMUMWlhCFa8pPFkaMa9yMypDgIHuZd4cBgU3JTZZdtlwimsXthvEqWg726D2cpXGRRvyX781F4vTbXNFMlPZArAR5bGfwbg4RHB96KhC0pc0uNaAUL2CkrLcPmVrRjpcKs7ScIXgmjEFOEv6mTMET2e4wTiNlvysRPY5oKMtghhc0TUfCbDYQtZzDa77nWssr1PE7U/Q06
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(10067099003)(261102130727099003)(56012099006)(261102123227099003)(261028144727099003)(261009223027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261021135927099003)(261026121527099003)(261026140227099003)(6133799003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NjREUDZPSkZ4MG4zazhFNXgwT2JUOHR2L2ZlSTVXdDU0a3NoSlk0b2d6dDMw?=
+ =?utf-8?B?R2pHYkN4b2tBTHlzOGJQY3pKNDRpKzBGVTdzbU1MRVBaVTEyYTh2THd0NDFt?=
+ =?utf-8?B?YzhLOUtKam1mSVljODJRN2xwcHFEalE2dElVMk9pdmFFZ3Q5VzJ5MERiTzFm?=
+ =?utf-8?B?UUorcVZiTk9QNzJZL1pwWGVoZDIzdW5FRTNxRW84V3lwekZwekZDRW5qd3RI?=
+ =?utf-8?B?RmdabldqelB6S1Rmejl3MXcxRWg4dkQrRDFqNVNsRXR2UU1RY0RnVXVLKy91?=
+ =?utf-8?B?NDdBaFlDRjViUjR0NS9HcU1JWDA5MEw2QU1jaUNEZWVjRjV4dFB0VCtFQUo4?=
+ =?utf-8?B?ekhkVzgvRVNtRmJTNXg2VzBiODQ2WEd2VHdZNEswTkhKNmZ3NjU4UHpGMEdB?=
+ =?utf-8?B?c0EzRklRc1V3R3UxQjdJMVdtdFN3Z1ZJbUpZTDVXK1IyOFU5OGl4Q2t3c2JW?=
+ =?utf-8?B?M1BiL2VQMVBFcituWDU3MmtGcllTSnh6UXRhamJubnByRlJYYTVHSGg4NmVY?=
+ =?utf-8?B?NzVMSEVOZjdWME9jK3MxRmxmeCtoTytNcTB2SlBudVorRDlsYmxmT3A0dHdR?=
+ =?utf-8?B?bFBVZkVnUytJT0h3ellGcE5CQUtYQk1DZWdaT2tKcHNtQlZ3VzZORGI2WlEw?=
+ =?utf-8?B?Nnk5ZzlyaVR1M05QczBKNXlGLzN5VC9lN1c3OGo5b0xsclorQ0MwMms3Z0lq?=
+ =?utf-8?B?TTF0MnhCODJFUlcyMVE2Z3ZPTUx4a3A0QUdodG43Ri9BOTJJa1dwdFBLNnBB?=
+ =?utf-8?B?TFFPOEFNMmVUcUMyUHJCSnJvL01UZ3BPVUxaK3hnVGdHVFlnR3NCUzBFWUQx?=
+ =?utf-8?B?OEhLWDlwS3lCTW5zbzc4NkRIRjFNRlg1S01IcnNtN0NDUmVpUVZYdHh2VkVm?=
+ =?utf-8?B?eVhtc0I0NHVZYnhzcHRnb1lSOUhkWFIvNXRpU2lBOHJyLzI5bkF4S1ZXZDhX?=
+ =?utf-8?B?OW0reFJBblJZblRKRU1DTXdhSHpTWjZOUU93ZVBBOWsvR291Rnd2SFExNEJM?=
+ =?utf-8?B?bC9DZzcxRytPZXhiYlM1VUJHU0d4Q0xoOG5hS3hZVVE2VTNsMnhDV2UzWm04?=
+ =?utf-8?B?ZVNxSkJkQXpqOEhiU3ZVQk1xYjJ3Q2wzYlN4NUYxTlBFUHh0dFJhZVZjK2o0?=
+ =?utf-8?B?aUtRMWRTSUJBWWFkRU5TT09waVIyTXVqUXE5SG1oMnVMaWZ4OU9KRmdsNHZj?=
+ =?utf-8?B?TmIxY2o5WXRzSEJTSDFwUTFRckJsTEV6aGRLekJsUk1xSlpON3E1SlpqVnNm?=
+ =?utf-8?B?RzVkdlV6MWZRNXlnNkYyZGhkbVZ2ZkR5UDlzZWU5cSs4RWdXR1dtS0w0cERG?=
+ =?utf-8?B?UXh5M3Z0S3FtTlFiRnZwb0R6djNGRmRiNjVnMzJ6dm5tdWY5STZLVlNhay9X?=
+ =?utf-8?B?UHo3cjV1WWhjelRoWkZVYm5Bc1M5TVBqeWIzdFpVTGgzNjR5dlFqSGpjYzQr?=
+ =?utf-8?B?MmdjVFVaZ3IrMUEvb1BmUTJJZDVuOE9UWGNpSWIzM0lIRGlkaU1IeXNoNnE2?=
+ =?utf-8?B?aDNGKzB4ZXRVaTI3cUVkM1htN2R2aUtBUG9ybGhOYzMyTzRRbVVrL0lGdGlN?=
+ =?utf-8?B?L0MvbnFWNS92V3pmNGUwTjdvbTB5VFRvQTVtaUtsWDljM2JKTEV0aEQ1eStO?=
+ =?utf-8?B?VmZWZjh2L0pqSk5WOWFWWHRrZURVMU5KSTNzcVc5cFhSbVZ3Z2FXR3ZYbWpY?=
+ =?utf-8?B?Q05XYjN3YjVscE1rTFF1MmdXczFPU2ErMHFYdi8zYTlsd1FTM2J2aGpZQTY0?=
+ =?utf-8?B?Vlc5b3UxOW1hSWo4K3dzRWo0S0dORFZlTVVtTWI4SGYyb204OTVHakUxN3Nj?=
+ =?utf-8?B?ZGRtNVRIRGI5bGJLalBYcVJEK2FONzVmbXg5TEZjeHczT05DME1jMjgxVndT?=
+ =?utf-8?B?dFpIbEhLTG44dUZNVy9TdXIxZHE4K1VScmRpbGlhaG9qSUtxZmxLeEVnZDNT?=
+ =?utf-8?B?emhuKzZQZG5Hek9IbWlFYWUwNDRPMEVaU3hhcGlGQ2ZVNkxuaTNPK0dRL25P?=
+ =?utf-8?B?ZUFlTzY4WTdsS05jSXhZQkRYNVJZQjRIdVRUa0lzWWpoZVYwb3BXOGk4U3hK?=
+ =?utf-8?B?dTNURlltVUhMMWhLdjNHUmt6S2lMZGdsSjV1UWMzdGxhMmlNdG40dWNLa2oz?=
+ =?utf-8?B?K041emhldG9HNG45ZngycmZzeUMxN0IyMEwyZUFIaUZpdGRGYy81b0h6Mkpn?=
+ =?utf-8?B?YWFWS2dNRE0rNEsrb3U4Y0NRNzJLbmV5QUYvc1FLeVZtVnhtQ0tQU2Z3WUxC?=
+ =?utf-8?B?YTA4SHJPQnlnQmRCWHE3TEFFU043dDZGWkI4SGdFRm56LzdlTkRkSS81UnFv?=
+ =?utf-8?B?RE4xekpLdW9zSmZWV2Y4eHRJRXNPQVpOeDFpZmcwMlJFbkxaUVphZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6ae54116-5bfe-451c-1539-08df594ee369
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 19:25:46.8830
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cErHmOsJ6vzvJQDl2jPHJ76wmQTFA7wxiGUIOkn54Woku+weZwIFr3MiDgbC4J71RDWkV6W57qweiS7uRk7fZQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB8668
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_111245_780890_B0BD67B0 
-X-CRM114-Status: GOOD (  20.21  )
+X-CRM114-CacheID: sfid-20261213_112554_503280_6B07ED3C 
+X-CRM114-Status: GOOD (  38.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,129 +154,190 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-Am 13.12.26 um 18:14 schrieb Cheng-Yang Chou:
-> From: Stanimir Varbanov <svarbanov@suse.de>
+On Sun Dec 13, 2026 at 2:08 AM GMT, FUJITA Tomonori wrote:
+> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 >
-> Add a binding for the ADC in the Raspberry Pi RP1 I/O controller, a
-> 12-bit SAR ADC with four external inputs and an internal temperature
-> sensor. The binding also describes the ADC interrupt and DMA request,
-> which a polling driver does not need.
+> On 32-bit ARM, core calls __aeabi_uldivmod() for u64 division, for
+> example to format integers. The kernel does not provide it, so the
+> calls from core are redirected to __rust__aeabi_uldivmod(), a stub
+> that panics. As a result, printing a u64 value of 1000 or more, such
+> as pr_info!("{}", 1000u64), crashes the kernel:
 >
-> What the external inputs connect to depends on the board, so the
-> binding includes #io-channel-cells, which lets a board describe devices
-> that consume them. The hwmon driver added next does not provide these
-> channels to other drivers, but an IIO driver could, without a change to
-> the binding.
+>   rust_kernel: panicked at rust/core_builtins.rs:92:1:
+>   __aeabi_uldivmod called: `u64` division/modulo should not be used
+>   ------------[ cut here ]------------
+>   kernel BUG at rust/helpers/bug.c:7!
+>   Internal error: Oops - BUG: 0 [#1] SMP ARM
 >
-> Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-> Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+> Implement __rust__aeabi_uldivmod() with div64_u64_rem(). Only calls
+> from core are redirected, so u64 division in kernel code still fails
+> to link, as in C. The ARM run-time ABI returns the quotient in {r0, r1}
+> and the remainder in {r2, r3}. A normal Rust function cannot return
+> values this way, so the function is a naked function written in
+> assembly.
+>
+> Naked functions were stabilized in Rust 1.88, and the attribute changed
+> from #[naked] to #[unsafe(naked)] at that time. The minimum Rust
+> version is 1.85, so add CONFIG_RUSTC_HAS_UNSAFE_NAKED to select the
+> attribute.
+>
+> Add two KUnit tests on ARM. One formats a u64 value. The other calls
+> __rust__aeabi_uldivmod() directly and checks the quotient, the
+> remainder and that r4 is restored. The assembly has no branches, so two
+> cases are enough. In the two cases, the high and the low halves of each
+> register pair are all non-zero at least once.
+>
+> Any 32-bit architecture has the same problem. Besides ARM, the only
+> 32-bit architecture that supports Rust is PPC32, where core calls
+> __udivdi3(). It is not fixed here.
+>
+> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+> Acked-by: Arnd Bergmann <arnd@arndb.de>
+> Fixes: ccb8ce526807 ("ARM: 9441/1: rust: Enable Rust support for ARMv7")
+> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
 > ---
->   .../bindings/hwmon/raspberrypi,rp1-adc.yaml   | 65 +++++++++++++++++++
->   MAINTAINERS                                   |  7 ++
->   2 files changed, 72 insertions(+)
->   create mode 100644 Documentation/devicetree/bindings/hwmon/raspberrypi=
-,rp1-adc.yaml
+> v3:
+> - Do not build test_aeabi_uldivmod() for rusttest. With an ARM config,
+>   it failed to compile on a non-ARM host (sashiko)
+> v2: https://lore.kernel.org/rust-for-linux/20261211120006.199386-1-tomo@f=
+lapping.org/
+> - Use a naked function instead of global_asm!, and use sym for
+>   div64_u64_rem() (Gary)
+> - Add a test that calls __rust__aeabi_uldivmod() directly (Miguel)
+> - Say in the commit message that any 32-bit architecture has the
+>   problem (Arnd)
+> v1: https://lore.kernel.org/rust-for-linux/20261210115726.68522-1-tomo@fl=
+apping.org/
 >
-> diff --git a/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc=
-.yaml b/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
-> new file mode 100644
-> index 000000000000..6756226c97ab
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
-> @@ -0,0 +1,65 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/hwmon/raspberrypi,rp1-adc.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>  rust/core_builtins.rs     | 64 ++++++++++++++++++++++++++++++--
+>  rust/kernel/fmt.rs        | 77 +++++++++++++++++++++++++++++++++++++++
+>  scripts/Kconfig.toolchain |  3 ++
+>  3 files changed, 141 insertions(+), 3 deletions(-)
+>
+> diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
+> index 5eaabff87601..2867228e6436 100644
+> --- a/rust/core_builtins.rs
+> +++ b/rust/core_builtins.rs
+> @@ -9,6 +9,10 @@
+>  //! runtime for simplicity to catch mistakes, instead of performing surg=
+ery
+>  //! on `core.o`.
+>  //!
+> +//! Some builtins need to be implemented instead of panicking. For insta=
+nce,
+> +//! on ARM, `core` uses `u64` division to format integers, so
+> +//! `__aeabi_uldivmod` is implemented here.
+> +//!
+>  //! The stubs are here and not in `compiler_builtins`, because the compi=
+ler
+>  //! would otherwise decide to convert calls to [`panic!`] into
+>  //! `core::intrinsics::abort`, i.e. a trap that would print no message -=
+- please
+> @@ -21,6 +25,9 @@
+>  //! not do this check for weak functions.
+> =20
+>  #![no_std]
+> +//
+> +// Stable since Rust 1.88.0.
+> +#![feature(naked_functions)]
+> =20
+>  macro_rules! define_panicking_intrinsics(
+>      ($reason: tt, { $($ident: ident, )* }) =3D> {
+> @@ -88,10 +95,61 @@ extern "C" fn $ident() {
+>      __aeabi_dcmpun,
+>  });
+> =20
+> +// `core` uses `u64` division, for example to format integers, and the k=
+ernel
+> +// does not provide `__aeabi_uldivmod`. Only calls from `core` are redir=
+ected
+> +// here (see `redirect-intrinsics` in `rust/Makefile`), so other code th=
+at uses
+> +// `u64` division still fails to link.
+> +//
+> +// `__aeabi_uldivmod` returns the quotient in r0:r1 and the remainder in=
+ r2:r3.
+> +// A normal `extern "C"` function cannot return a value this way, so it =
+is a
+> +// naked function written in assembly. It calls `div64_u64_rem()`.
+> +//
+> +// The `extern "C"` signature does not describe the real arguments and r=
+eturn
+> +// values. It is there because a naked function cannot use the Rust ABI.=
+ This
+> +// function is not meant to be called from Rust.
+> +//
+> +// TODO: Use `extern "custom"` once the minimum Rust version supports it=
+.
+>  #[cfg(target_arch =3D "arm")]
+> -define_panicking_intrinsics!("`u64` division/modulo should not be used",=
+ {
+> -    __aeabi_uldivmod,
+> -});
+> +#[cfg_attr(CONFIG_RUSTC_HAS_UNSAFE_NAKED, unsafe(naked))]
+> +#[cfg_attr(not(CONFIG_RUSTC_HAS_UNSAFE_NAKED), naked)]
+> +#[export_name =3D "__rust__aeabi_uldivmod"]
+> +// `naked_asm!` needs an `unsafe` block before Rust 1.88.
+> +#[allow(unused_unsafe)]
+> +extern "C" fn __aeabi_uldivmod() {
+
+unsafe extern "C" fn __aeabi_uldivmod()
+
+with this fixed:
+
+Reviewed-by: Gary Guo <gary@garyguo.net>
+
+> +    extern "C" {
+> +        fn div64_u64_rem(dividend: u64, divisor: u64, remainder: *mut u6=
+4) -> u64;
+> +    }
 > +
-> +title: Raspberry Pi RP1 ADC
-> +
-> +maintainers:
-> +  - Stanimir Varbanov <svarbanov@suse.de>
-> +  - Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-> +
-> +description: |
-> +  The RP1 ADC is a five input successive-approximation ADC with 12-bit
-> +  resolution (ENOB 9.5-bit) at 500kSPS. It has four external inputs
-> +  and one internal temperature sensor.
-> +
-> +properties:
-> +  compatible:
-> +    const: raspberrypi,rp1-adc
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    maxItems: 1
-> +
-> +  dmas:
-> +    maxItems: 1
-> +
-> +  dma-names:
-> +    items:
-> +      - const: rx
-> +
-> +  vref-supply:
-> +    description:
-> +      Reference voltage regulator 3.3V.
-> +
-> +  "#io-channel-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - clocks
-> +  - vref-supply
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    adc@400c8000 {
-> +      compatible =3D "raspberrypi,rp1-adc";
-> +      reg =3D <0x400c8000 0x4000>;
-> +      interrupts =3D <52 IRQ_TYPE_LEVEL_HIGH>;
-> +      clocks =3D <&rp1_clocks 30>;
-Please use the RP1_CLK_ADC define
-> +      vref-supply =3D <&rp1_vdd_3v3>;
-> +      #io-channel-cells =3D <1>;
-> +    };
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ffbaf454866b..be47745c7f22 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23461,6 +23461,13 @@ S:	Maintained
->   F:	Documentation/devicetree/bindings/media/raspberrypi,rp1-cfe.yaml
->   F:	drivers/media/platform/raspberrypi/rp1-cfe/
->  =20
-> +RASPBERRY PI RP1 ADC DRIVER
-> +M:	Stanimir Varbanov <svarbanov@suse.de>
-> +M:	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-> +L:	linux-hwmon@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
-> +
->   RASPBERRY PI RP1 PCI DRIVER
->   M:	Andrea della Porta <andrea.porta@suse.com>
->   S:	Maintained
+> +    // SAFETY:
+> +    // - The assembly follows the calling convention of `__aeabi_uldivmo=
+d`:
+> +    //   the arguments are in r0-r3, and the quotient and the remainder =
+are
+> +    //   returned in r0:r1 and r2:r3.
+> +    // - It only clobbers caller-saved registers. It saves and restores =
+r4 and
+> +    //   lr, and keeps sp 8-byte aligned.
+> +    // - `div64_u64_rem()` gets a pointer to a valid stack slot for the
+> +    //   remainder.
+> +    unsafe {
+> +        core::arch::naked_asm!(
+> +            ".fnstart",
+> +            ".save {{r4, lr}}",
+> +            "push {{r4, lr}}",
+> +            ".pad #16",
+> +            // div64_u64_rem() takes the pointer to the remainder as the=
+ third
+> +            // argument. r0-r3 hold the two u64 arguments, so it is pass=
+ed on the
+> +            // stack at [sp]. The remainder is stored at [sp, #8].
+> +            "sub sp, sp, #16",
+> +            "add r4, sp, #8",
+> +            "str r4, [sp]",
+> +            "bl {div64_u64_rem}",
+> +            "ldr r2, [sp, #8]",
+> +            "ldr r3, [sp, #12]",
+> +            "add sp, sp, #16",
+> +            "pop {{r4, pc}}",
+> +            ".fnend",
+> +            div64_u64_rem =3D sym div64_u64_rem,
+> +        )
+> +    }
+> +}
+> =20
+>  #[cfg(target_arch =3D "powerpc")]
+>  define_panicking_intrinsics!("`u64` division/modulo should not be used",=
+ {
 
 
