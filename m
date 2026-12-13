@@ -2,87 +2,137 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3425606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 01:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B26606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 02:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xFiIHxhq;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k1ed4gsq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=deiPVPm5;
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=PpOSEFkY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ffz4uzOE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=; b=xFiIHxhqqLOHws
-	pvPIysxXmvl/xWwW/qS6JOU+036sgEZPGu/9MQDPkX4tfKdVc+S+OfNUkshWNE//kw+1V4lERN6cR
-	f4zA5bDErS5NHj3znrNwo7RTnoGKyUqgJYGsiBwvNS5hcnPrGbhSo8bvmVuthoMatMqIC0XlnR0Qn
-	2M6Cy6Vn0P3RcGKtTj38sw5vxTvW+U2bNJ7f88RjACTS7K3/B6ElABDcfKORibv08pjRUpahsdrJI
-	L/ZiA81yUNGBWGj6AA7MH6b+3GqMAAMLcHnhl0pEm++pRCfOaRIoHkpJje/pYVGbTaJdAg26Qj5YD
-	8f7H/ihayTWdFnLeyRCA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=DQ+pz0sS1es0x+UeLTJQazAroOJuQoccD60DFC1kgD8=; b=deiPVPm5ue00TVZo+WUUuoGZM/
+	ruG4erI0SBq7X03HUE3QaShloBgrfWEv8FrZD8i1DSu2PiSm4DWhmXOOqIWUgEJfysCVhWks5ZBrV
+	kv2d976ympRsU2jhNpzYoSCiSVq5aS2jEiR64sjud0QpAtXtS1jsn6r25PETv0+eMGagJ2HVJNwMd
+	dOY7WN7+eIROfmXXesxvwi9IZ3PqKLWMJuAEHIba0AOXcDSV3p6ng+GR6Fxh+D/y20nVHgAOUjhwD
+	VJXNTvCf9MzztM9MoxPWsTDksWQ3t4dcCRdfkgLNn/afxX5UgznDLq8reV4PzTvdUPcrMEuSkoeL8
+	MI1McQIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYSF-00000003qwQ-0gXn;
-	Sun, 13 Dec 2026 01:32:47 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xcZ1k-00000003sQ4-3biF;
+	Sun, 13 Dec 2026 02:09:28 +0000
+Received: from fhigh-a8-smtp.messagingengine.com ([103.168.172.159])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYS9-00000003qs5-3rmK
+	id 1xcZ1h-00000003sPi-105p
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 01:32:43 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id D10544036F;
-	Sun, 13 Dec 2026 12:32:33 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797125553;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
-	b=k1ed4gsqM8WdLdc/DrgTEBKpKCexW4yo4sbzWWCWDUrvmjPBnwiuRabDwYbCt3jfulhQC1
-	x1wZZ/QGWnuM5j+Uxi0rGgserPHG8fUrPcYt5nhfqtmtC2jRC+HmD6Odhwjso8JYuCYSY4
-	N20xCHuuXYQYqrVXBoRHZ8HhP8L7zbBgbc35apw5Pn7JQXeHZ89UvG2hZjvxjFqw5GWP1s
-	CtphRLKXTbj8qI6vJAjqveD/X4i5+YkU3ZMe8UvJ2Kerrt89dK84K3OUQR/ENCCXPkzoM7
-	fnsgioyYuayfNwXzoR5fDt2dgWLX048mnQUHO2rjzrieNvIzbTgIfDi7VyL5kw==
-X-GPT-Reason: legitimate; the email is a technical software patch
-	notification that aligns perfectly with the personal mailbox
-	(alastair@d-silva.org) and the sender's identity (alastair@d-silva.org);
-	there are no marketing elements, urgency tactics, or suspicious
-	links; the content is a specific, technical description of a device
-	tree (dts) modification for an Allwinner sun60i-a733-cubie-a7z
-	board.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	devicetree@vger.kernel.org,
+	Sun, 13 Dec 2026 02:09:28 +0000
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id F05011400166
+	for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 21:09:20 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Sat, 12 Dec 2026 21:09:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1797127760; x=1797214160; bh=DQ+pz0sS1es0x+UeLTJQa
+	zAroOJuQoccD60DFC1kgD8=; b=PpOSEFkYRkY1j000VK3DK+shy6P4atrHKkZgI
+	5XUWy+CsPC4xYnEIRqq1tUEgJ4prlRxKGrmN4wZpklBiBPVZQ7UrZzFLvEOZ5wdT
+	dBHJ1OUcahFkUvES3SaxTtvkho3cWS7Z4gTFR++KXQzNkMQ36bd5oZ9iAlcOLukl
+	Qcf8/NAjkX04bVYDXaSd9KHdRKZ9AhRnd5G1M7rlidU++3Rn/6+eWrk3cZHZ+UQ+
+	FCfzHEHouPp8SwCkiQkTBnEWhKUU3NT2ilsSsSXleY5Y4c5h7ooZtm28+XaakNCd
+	Cg2eQqinnZUKRZXxkdJq3QflpLUJFSKUkfvrvp4hz1Uwd+I6Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797127760; x=1797214160; bh=DQ+pz0sS1es0x+UeLTJQazAroOJuQoccD60
+	DFC1kgD8=; b=ffz4uzOEfap9yP17JTx5PHexA6jCdmO9Mxzf3LD5KUfEsTehM5j
+	0ga86jklME6MDGdxHq8xF6GWlyfjyvOIMaGaZ79iOGFY1SA2YMdkgx8NRcQt/C2C
+	o7w3fngEw/GJk1knt5Y49aforKFfCJ7dl6RwtEgwW7SiQ8L4OXNe8TZs3x8SNL/9
+	cVpABdNRsl1nwKELZK2PVGPO5Hu5CocrwLdR7fVZCyuevFkbdZFwk3S9cyhpDTqi
+	gFYgC4hU6il3X43m1al3q7RykzXCCsvt0mlVeAJuIFE+igk5/uArwPx+75/Cs9CL
+	PPFqoOEXj/AC8qK61YueUvhYk5UEBrHyRZg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797127760; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:iQH+Wg29h6iBLIt1JmPt5dlQKSzhgldTmKsGWpixItB/4Ki
+	uXFs0+yH+QpTN4k5S2a5GQ1CayyjRJxNUkFIOmJJfTO8f+2ShKeqgrSnWatnp0Zk
+	nDZoXozbfJC7BUgZVYBLfVxoSmin7ihBe8giUg2dljAthQaMV8sEa7zu7lL0o4Jh
+	c3yg2SJyqII5dDgV5FUu+gy2SmZW/RtSZX+igZflY6wXWxuJO/MnIy6aEDuKFnKU
+	wndlEAPOoy7wkuYqGt4yVKnbUfTmYoI49GD5MIQOZiBK/4UQSQ4muYviyqF4UhMQ
+	uVa7cfcvxUYQI2cEV2sXWYNW+wUJzPEMDXuNRZQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:2VArxcuvLAmcpU9kPMYIgqeE5DKR395wVcc6n7/v6eE=:gFZLqcV3Cdo2qFCwOwXuYel5tQ0AOFBw8d5orzEni50=;
+X-ME-Sender: <xms:T_4da1UfpHBCJhYTFeTGvccBMomQnVxjBb9vkpj5a_An-X7JhWHsqg>
+    <xme:T_4daxvkBVsACzeAsLTpX9EZjiB90_W8g52qjebtFczJaipzk4dFErvnOuZgA-4Ap
+    X1rY5ULeTMm3YFLPFb0rTTgtF9IV-4qJ8HoRuco_id6bxcR1AMxzraZwA>
+X-ME-Received: <xmr:T_4da9OtoOeYk1kgTh5XkLtgNJGkgdPDT6kGgJeP3YlL9C_36QrA2fK5Mw5Tmj_JDGWCmE5yqQbnEnwsKPQ>
+X-ME-Proxy-Cause: dmFkZTGyQqHjAV2+FHyQDpbiyZzGu/WTDnu3lobUI2zOMy6lsl56Sot4WVcK3G01VPIf6t
+    /iXKDQ8p2L2QAL6HQ7+eBkfpgqja9O176ksK/5J+0h4FIlNrnBAcmgnjPFLymHACKK3Vcp
+    oP9d9zOywisBrpT5l7L2jD3J0/4iNSe8MEjVG+fI+OnG5iNCYuuHOfuOQ21GtQnGYrb3Br
+    O33Cjtammz17yZGqto3UEGSk9BUKzYEaSC/tW8zMfoQXvKr/e88GcKKHAbM0zLCYQ1eMc9
+    wzRdkWir1CadXVbHkBhkA/FLIcGbsSJf9zuxo8/3nuK2Qah13OH8JWobae1TW0pBqXwQPs
+    s5OjCY9pnk5ltIdlZjwi+NGpJK4E7GxMlRAS0l009JqjraJlbgHJV2jCyrPD/xnsqga2kp
+    cAfaiEJfoogaguIwtyqFhOL9aptsGaVrl3a2gestBZFKlrKmPVOsoEx5qy2YntRpDmMMi2
+    7T2KA6LWmKy3oaDvBuVHtguesExpXfxPZU6/qzdZu4iT9Z/q34Mv1h1bFxhwe4fLXBZcWq
+    KDaU3TX7l6rQGdnP23Z+Io4F75B7egyWO2Rr9aQ2pxz14GvzqKJi4UmGHvpTRdRq2sl79o
+    ONXd1bYimSP507dD7yoHbQUFfbuoAffBnMLxdgjd6UdMpKcdBexda8t5e/ow
+X-ME-Proxy: <xmx:T_4daxowdsdfTdXVj2S7mlCXOoLprF5rEDoYZwybhLNHObr4SAFPhw>
+    <xmx:T_4da_uHgP3ZIukBgBT_RipsQQuBP1l_0acLD0z6W4ErfstR4T7ccQ>
+    <xmx:T_4da5hduMitL56MlwqWW3uXF4lPbfsmX6pB1d7fpmyxHlcr1HI4iQ>
+    <xmx:T_4da73GIjctVqSdN9-zm8b0D6NKfZ86TDZT6pBTDw3CJJLEpdH0Nw>
+    <xmx:UP4da3ywjOlgXkqnaUKG6gOw7q1BB83SJW4BBkuf23rfoFnrupBXI71M>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 12 Dec 2026 21:09:14 -0500 (EST)
+From: FUJITA Tomonori <tomo@flapping.org>
+To: ojeda@kernel.org
+Cc: a.hindborg@kernel.org,
+	acourbot@nvidia.com,
+	aliceryhl@google.com,
+	ardb@kernel.org,
+	arnd@arndb.de,
+	bjorn3_gh@protonmail.com,
+	boqun@kernel.org,
+	chrisi.schrefl@gmail.com,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	gary@garyguo.net,
+	guptarud@gmail.com,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3 8/8] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
-Date: Sun, 13 Dec 2026 12:31:27 +1100
-Message-ID: <20261213013127.3204917-9-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261213013127.3204917-1-alastair@d-silva.org>
-References: <20261213013127.3204917-1-alastair@d-silva.org>
+	linux@armlinux.org.uk,
+	lossin@kernel.org,
+	tamird@kernel.org,
+	tmgross@umich.edu,
+	work@onurozkan.dev,
+	rust-for-linux@vger.kernel.org,
+	nathan@kernel.org,
+	nsc@kernel.org,
+	julianbraha@gmail.com,
+	linux-kbuild@vger.kernel.org,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>
+Subject: [PATCH v3] rust: core_builtins: Implement __aeabi_uldivmod() for arm
+Date: Sun, 13 Dec 2026 11:08:49 +0900
+Message-ID: <20261213020849.311013-1-tomo@flapping.org>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_173242_133577_A7AFADE1 
-X-CRM114-Status: UNSURE (   9.23  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261212_180925_773549_5C60795E 
+X-CRM114-Status: GOOD (  26.37  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,57 +144,263 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable usbphy, ehci1, and ohci1 for the onboard USB Wi-Fi/BT bus on the
-Radxa Cubie A7Z.
+From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+On 32-bit ARM, core calls __aeabi_uldivmod() for u64 division, for
+example to format integers. The kernel does not provide it, so the
+calls from core are redirected to __rust__aeabi_uldivmod(), a stub
+that panics. As a result, printing a u64 value of 1000 or more, such
+as pr_info!("{}", 1000u64), crashes the kernel:
+
+  rust_kernel: panicked at rust/core_builtins.rs:92:1:
+  __aeabi_uldivmod called: `u64` division/modulo should not be used
+  ------------[ cut here ]------------
+  kernel BUG at rust/helpers/bug.c:7!
+  Internal error: Oops - BUG: 0 [#1] SMP ARM
+
+Implement __rust__aeabi_uldivmod() with div64_u64_rem(). Only calls
+from core are redirected, so u64 division in kernel code still fails
+to link, as in C. The ARM run-time ABI returns the quotient in {r0, r1}
+and the remainder in {r2, r3}. A normal Rust function cannot return
+values this way, so the function is a naked function written in
+assembly.
+
+Naked functions were stabilized in Rust 1.88, and the attribute changed
+from #[naked] to #[unsafe(naked)] at that time. The minimum Rust
+version is 1.85, so add CONFIG_RUSTC_HAS_UNSAFE_NAKED to select the
+attribute.
+
+Add two KUnit tests on ARM. One formats a u64 value. The other calls
+__rust__aeabi_uldivmod() directly and checks the quotient, the
+remainder and that r4 is restored. The assembly has no branches, so two
+cases are enough. In the two cases, the high and the low halves of each
+register pair are all non-zero at least once.
+
+Any 32-bit architecture has the same problem. Besides ARM, the only
+32-bit architecture that supports Rust is PPC32, where core calls
+__udivdi3(). It is not fixed here.
+
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Acked-by: Arnd Bergmann <arnd@arndb.de>
+Fixes: ccb8ce526807 ("ARM: 9441/1: rust: Enable Rust support for ARMv7")
+Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
 ---
- .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts     | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+v3:
+- Do not build test_aeabi_uldivmod() for rusttest. With an ARM config,
+  it failed to compile on a non-ARM host (sashiko)
+v2: https://lore.kernel.org/rust-for-linux/20261211120006.199386-1-tomo@flapping.org/
+- Use a naked function instead of global_asm!, and use sym for
+  div64_u64_rem() (Gary)
+- Add a test that calls __rust__aeabi_uldivmod() directly (Miguel)
+- Say in the commit message that any 32-bit architecture has the
+  problem (Arnd)
+v1: https://lore.kernel.org/rust-for-linux/20261210115726.68522-1-tomo@flapping.org/
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 7db69cb83ddc..eba5d0d49631 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -99,6 +99,10 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
+ rust/core_builtins.rs     | 64 ++++++++++++++++++++++++++++++--
+ rust/kernel/fmt.rs        | 77 +++++++++++++++++++++++++++++++++++++++
+ scripts/Kconfig.toolchain |  3 ++
+ 3 files changed, 141 insertions(+), 3 deletions(-)
+
+diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
+index 5eaabff87601..2867228e6436 100644
+--- a/rust/core_builtins.rs
++++ b/rust/core_builtins.rs
+@@ -9,6 +9,10 @@
+ //! runtime for simplicity to catch mistakes, instead of performing surgery
+ //! on `core.o`.
+ //!
++//! Some builtins need to be implemented instead of panicking. For instance,
++//! on ARM, `core` uses `u64` division to format integers, so
++//! `__aeabi_uldivmod` is implemented here.
++//!
+ //! The stubs are here and not in `compiler_builtins`, because the compiler
+ //! would otherwise decide to convert calls to [`panic!`] into
+ //! `core::intrinsics::abort`, i.e. a trap that would print no message -- please
+@@ -21,6 +25,9 @@
+ //! not do this check for weak functions.
  
-+&ehci1 {
-+	status = "okay";
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -114,6 +118,10 @@ &mmc0 {
- 	status = "okay";
- };
+ #![no_std]
++//
++// Stable since Rust 1.88.0.
++#![feature(naked_functions)]
  
-+&ohci1 {
-+	status = "okay";
-+};
+ macro_rules! define_panicking_intrinsics(
+     ($reason: tt, { $($ident: ident, )* }) => {
+@@ -88,10 +95,61 @@ extern "C" fn $ident() {
+     __aeabi_dcmpun,
+ });
+ 
++// `core` uses `u64` division, for example to format integers, and the kernel
++// does not provide `__aeabi_uldivmod`. Only calls from `core` are redirected
++// here (see `redirect-intrinsics` in `rust/Makefile`), so other code that uses
++// `u64` division still fails to link.
++//
++// `__aeabi_uldivmod` returns the quotient in r0:r1 and the remainder in r2:r3.
++// A normal `extern "C"` function cannot return a value this way, so it is a
++// naked function written in assembly. It calls `div64_u64_rem()`.
++//
++// The `extern "C"` signature does not describe the real arguments and return
++// values. It is there because a naked function cannot use the Rust ABI. This
++// function is not meant to be called from Rust.
++//
++// TODO: Use `extern "custom"` once the minimum Rust version supports it.
+ #[cfg(target_arch = "arm")]
+-define_panicking_intrinsics!("`u64` division/modulo should not be used", {
+-    __aeabi_uldivmod,
+-});
++#[cfg_attr(CONFIG_RUSTC_HAS_UNSAFE_NAKED, unsafe(naked))]
++#[cfg_attr(not(CONFIG_RUSTC_HAS_UNSAFE_NAKED), naked)]
++#[export_name = "__rust__aeabi_uldivmod"]
++// `naked_asm!` needs an `unsafe` block before Rust 1.88.
++#[allow(unused_unsafe)]
++extern "C" fn __aeabi_uldivmod() {
++    extern "C" {
++        fn div64_u64_rem(dividend: u64, divisor: u64, remainder: *mut u64) -> u64;
++    }
 +
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
-@@ -338,3 +346,7 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pb_pins>;
- 	status = "okay";
- };
++    // SAFETY:
++    // - The assembly follows the calling convention of `__aeabi_uldivmod`:
++    //   the arguments are in r0-r3, and the quotient and the remainder are
++    //   returned in r0:r1 and r2:r3.
++    // - It only clobbers caller-saved registers. It saves and restores r4 and
++    //   lr, and keeps sp 8-byte aligned.
++    // - `div64_u64_rem()` gets a pointer to a valid stack slot for the
++    //   remainder.
++    unsafe {
++        core::arch::naked_asm!(
++            ".fnstart",
++            ".save {{r4, lr}}",
++            "push {{r4, lr}}",
++            ".pad #16",
++            // div64_u64_rem() takes the pointer to the remainder as the third
++            // argument. r0-r3 hold the two u64 arguments, so it is passed on the
++            // stack at [sp]. The remainder is stored at [sp, #8].
++            "sub sp, sp, #16",
++            "add r4, sp, #8",
++            "str r4, [sp]",
++            "bl {div64_u64_rem}",
++            "ldr r2, [sp, #8]",
++            "ldr r3, [sp, #12]",
++            "add sp, sp, #16",
++            "pop {{r4, pc}}",
++            ".fnend",
++            div64_u64_rem = sym div64_u64_rem,
++        )
++    }
++}
+ 
+ #[cfg(target_arch = "powerpc")]
+ define_panicking_intrinsics!("`u64` division/modulo should not be used", {
+diff --git a/rust/kernel/fmt.rs b/rust/kernel/fmt.rs
+index 29582b053ab1..2208228f281a 100644
+--- a/rust/kernel/fmt.rs
++++ b/rust/kernel/fmt.rs
+@@ -295,4 +295,81 @@ fn test_ptr_formatting() -> core::result::Result<(), crate::error::Error> {
+ 
+         Ok(())
+     }
 +
-+&usbphy {
-+	status = "okay";
-+};
++    // On 32-bit ARM, `core` formats `u64` with `__aeabi_uldivmod()`, which is
++    // implemented in `rust/core_builtins.rs`.
++    //
++    // TODO: Use `not(CONFIG_64BIT)` once PPC32 is fixed.
++    #[cfg(CONFIG_ARM)]
++    #[test]
++    fn test_u64_formatting() -> core::result::Result<(), crate::error::Error> {
++        let cstr = CString::try_from_fmt(fmt!("{}", u64::MAX))?;
++        assert_eq!(cstr.to_str()?, "18446744073709551615");
++
++        Ok(())
++    }
++
++    // Calls `__rust__aeabi_uldivmod()` directly to check that the assembly uses
++    // the right registers. The assembly has no branches. In the two cases, the
++    // high and the low halves of the dividend, the divisor, the quotient and
++    // the remainder are all non-zero at least once. The test also checks that
++    // r4, which the assembly uses, is restored.
++    //
++    // `rusttest` builds this crate for the host, so the test is skipped there.
++    #[cfg(all(CONFIG_ARM, not(testlib)))]
++    #[test]
++    fn test_aeabi_uldivmod() {
++        extern "C" {
++            // Not the real signature. It is only called from the assembly
++            // below.
++            fn __rust__aeabi_uldivmod();
++        }
++
++        const R4: u32 = 0x1357_9bdf;
++
++        // (dividend, divisor, quotient, remainder)
++        const CASES: [(u64, u64, u64, u64); 2] = [
++            // The divisor is less than 2^32, so the high half of the quotient
++            // is non-zero.
++            (
++                0xfedc_ba98_7654_3210,
++                0x0000_0000_1234_5678,
++                0x0000_000e_0000_0077,
++                0x0000_0000_0000_0048,
++            ),
++            // The divisor is 2^32 or more, so the high half of the remainder
++            // is non-zero.
++            (
++                0xfedc_ba98_7654_3210,
++                0x0000_00ab_cdef_0123,
++                0x0000_0000_017b_c2f9,
++                0x0000_0097_5b2e_9105,
++            ),
++        ];
++
++        for (dividend, divisor, quotient, remainder) in CASES {
++            let (q_lo, q_hi, r_lo, r_hi, r4): (u32, u32, u32, u32, u32);
++
++            // SAFETY: `__rust__aeabi_uldivmod()` takes the dividend in r0:r1
++            // and the divisor in r2:r3, and returns the quotient in r0:r1 and
++            // the remainder in r2:r3. `clobber_abi("C")` covers the other
++            // registers that the call can change.
++            unsafe {
++                core::arch::asm!(
++                    "bl {f}",
++                    f = sym __rust__aeabi_uldivmod,
++                    inout("r0") dividend as u32 => q_lo,
++                    inout("r1") (dividend >> 32) as u32 => q_hi,
++                    inout("r2") divisor as u32 => r_lo,
++                    inout("r3") (divisor >> 32) as u32 => r_hi,
++                    inout("r4") R4 => r4,
++                    clobber_abi("C"),
++                );
++            }
++
++            assert_eq!((u64::from(q_hi) << 32) | u64::from(q_lo), quotient);
++            assert_eq!((u64::from(r_hi) << 32) | u64::from(r_lo), remainder);
++            assert_eq!(r4, R4);
++        }
++    }
+ }
+diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
+index c25767b34e06..311344609413 100644
+--- a/scripts/Kconfig.toolchain
++++ b/scripts/Kconfig.toolchain
+@@ -281,6 +281,9 @@ config RUSTC_HAS_SPAN_FILE
+ config RUSTC_HAS_UNNECESSARY_TRANSMUTES
+ 	def_bool RUSTC_VERSION >= 108800
+ 
++config RUSTC_HAS_UNSAFE_NAKED
++	def_bool RUSTC_VERSION >= 108800
++
+ config RUSTC_HAS_FILE_WITH_NUL
+ 	def_bool RUSTC_VERSION >= 108900
+ 
+
+base-commit: 21227ca9c49b3755414b4cfc8e492538d1dee0a4
 -- 
-2.53.0
+2.43.0
 
 
