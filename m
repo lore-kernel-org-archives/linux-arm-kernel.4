@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F2C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9B6606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uXl2CCZI;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kx7PkwqJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dybM9CTv;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZR2yXmx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Sz4WKOFkkE4bJF2lK7/hVoXFVC1hLUdVjgzpoJphSJM=; b=uXl2CCZInlyA+I
-	fXTtHM/VbkFL+Q2XMBdNDmBx1aHynl+HTW5HZ4o87//7kOJoQpi6PMb1k9HaK6vYhPIwfEVTTQep/
-	dSd18Bzm8LkrSHDJbzP+DA/eQyZyB8Hc+8kjx0G7xNNHPZCCmo5P6tl3BAqNW1Yl6JV7hGbqoS6Cm
-	gE9JZh/spOWKizk2iB39+QwgaSjRgBiSri3uHNoEtpp1TXxzIYN37+HsI1PledhqIBeDntKihJW94
-	baIr9DkCLeMlRDJFVKA/Zs1N9czU1PfS2k9wDf3brrXFek3UxFSSHvZuvtLZEj+pgou8NapL8NxIy
-	yrX2LggGclcqkW2gfrTA==;
+	List-Owner; bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=; b=dybM9CTvBWmafe
+	4l2Sm6mRaVUkj3bVWT5OIGCCj/bEqSXyePgShPRpCBtMvBU0mRwOe3C+1CQDr5aKp7D4lDn6elqai
+	1QoQQoTUF+eKRfM4XBzR9b6VHfNZN+p/qx9ENTN/3jmySOyvqxP60JhTRK2ZBe9AxNDGtByCODFFG
+	sLp564eVkUBdgXg2SXfTaWl8Cr2MqIf89wofVaxKMrJBbV0BNbP5xJVlpFm6CnyrXhV1E+5KX+Zja
+	VbVS1r7FZdjDIhuWX8rI+NaYhVrQwHwnrZW93xIR2/Aox5wXv17/ANYBCudUJtTDO42j7jL5AUHLN
+	TNUVfNln7lhDF1pkQvtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchr1-00000004jOM-3mct;
-	Sun, 13 Dec 2026 11:34:59 +0000
-Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
+	id 1xchr5-00000004jTU-1c41;
+	Sun, 13 Dec 2026 11:35:03 +0000
+Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchqb-00000004izd-3ORv
+	id 1xchqk-00000004j80-01UW
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 11:34:34 +0000
-Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso2746110a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:34:33 -0800 (PST)
+	Sun, 13 Dec 2026 11:34:45 +0000
+Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c527383d51eso355959166b.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:34:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161672; x=1797766472; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797161680; x=1797766480; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Sz4WKOFkkE4bJF2lK7/hVoXFVC1hLUdVjgzpoJphSJM=;
-        b=kx7PkwqJkiuxyrIUKObNI2nxxbCeXXRC3BtZvreiirlqO3Fq88ga1w7gkupOwX+p22
-         mTAAzlpi/ieQS9pLA1eRp7zEqB8JTaMfMJotrVx8eR6tRcbp30g3TjzAN3AGEFBmWjXh
-         zV8+wSEcL9OYMKADgsqQ1rUsxtIyotXoPO9Kj2h0OvuTOyxtmMe0NXiyqiubhev2eRHK
-         Qgh7bntfwyKNflNlgmNX8D6Z3083G7vjswvkv+wHrwzLIxgthzATIuRafSVlxQC8jF8F
-         GjyqMp9QJY6ZFpychfwNhE8lHrZy+kKNQuQ7QtLLiuzLSmM4UTU9fwYzSLooVR0n0g97
-         Y6PA==
+        bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=;
+        b=zZR2yXmxbpijAgsyQomMLaEkNnbzQX+n8PtsZg4Dupeogofm7qktY1saTUUjWCybvL
+         vmu8NNdfM3KjfmPowAz1ZDNP/u5s8ECJIWDUCZpBze3nAgh2LZagr+dbr7WQQ10mCuil
+         b9OVeB/cDss7waFiKf5f1ALd51aJ6ZpuBLABFTiAuiWQnHC+90MQkpfIKBySha3BjRX1
+         BX+3+zicAFfMAKLHPjMD0c+jQTDUNhc1OwLqBH0g2C3/Pw+OlBWduoFXT1Kv+yc/41+R
+         gb/JDZ5bjWwxCmHUsSFzZ+GCoX7kuN3Wjz7WqT1V67II51X5HUH/RMUu6TXW61zzJ9kE
+         VUow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161672; x=1797766472;
+        d=1e100.net; s=20260707; t=1797161680; x=1797766480;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sz4WKOFkkE4bJF2lK7/hVoXFVC1hLUdVjgzpoJphSJM=;
-        b=BUPJtF9BVuxOstI8deJfrWNDAk6pNXcv27CCNZS+41Xz+P5Exb7kcESU1MBfJGc4lq
-         1k+MXK7jsy+W0fpCd5a+NpagBbSt1QCEih788jP9kfhrnosOwZQQHCW1neB+UaorZEuH
-         lxhtQfTQdvpyqACPjDbjYryBXIfGB0B8SeY63oKikE2QjMoU6bcrTkcy2FVecYw8M6an
-         O+lkG7mA5Ub1MttSD8cnnZ1nVt9dAkqJuEZv3dtR22Chw5jFpge5JlMzTbj1NIoMqNJD
-         Ind8s7tpUQ2OIAbEFE/H8tdfpDrWGRpso/tuImBpP2a3a3bGwHtQEPK6goKyRnev6cJF
-         uIVA==
-X-Forwarded-Encrypted: i=1; AL+hErFBJLPDfMi02f8ncsiB8NCfA/MWjEdItsNDrM5HNFWgVUhNECrsISZvMKxa6thHaM4T95sQa0l95L6Ah6wafcA5@lists.infradead.org
-X-Gm-Message-State: AB4q+uG8BXCyXAl5O18e81mUyK6rITmtEwcj5l/fAeFCDFtBCGUyd597
-	+azBJ0V7kTflsgqyMkU1aFZ7NUSC7hmFblzmgL2evdtDyxaNaG2XlpZB
-X-Gm-Gg: AZFdTZcR0XE5YoP2EBNxawA/1bJSF0E9+KMcUwyeIA5Tt14wlMmSCpYHkJatBD75Bq1
-	QfC4YlRoRBgH3xAcxFtluOhBTeRDAjwwRQWRyfLzkbKaj3GmCngoftfJHJAQekDigW63ty9oYQv
-	ZOKns5zyF7XXnwazcYrEj9YWTiGJYhMcbQaxGtw70pbiS+98LzYz3YoH4TVMhPNc8p/AkghBW/Y
-	ftuALsSKGBCu0m1ZmbYQaBEosGfvdcxqjy1ckmBIL/R9mbRne178NHPq+ySCq7zAMMyGKCzmzfa
-	l7a4dnb/uyoFo4CdPg2Ahi/FBIGBh2W/omNSwi062wbFPZGeae7mvpbYay+6BGoX2w8oOj0hBvf
-	RG33f2K1EwKOVpDfW6v4WMiMvcUrQ9kPlay567wsznq2jv1+YYeB+E2af5fOFHQ8PRR7Scj5QSu
-	n8jJkhA1L7sc43YqYkldDIYwg79/3JhLw3RoT0E3NQuhy02AR9oo3fMf8Vyob9h+DmBMZMRh/36
-	Tn5g+V+uo0sGYhTf0qlervtz71wp13WVUgD8yaZM+rQe3ynouC+7KWM1+idwaxYg0GauQaCkxHz
-	WQafKgLqHGzZvjrzZoTPE1Lrk8w=
-X-Received: by 2002:a05:6402:3711:b0:6bb:d63d:e312 with SMTP id 4fb4d7f45d1cf-6c3c58f11aemr1532113a12.10.1797161671509;
-        Sun, 13 Dec 2026 03:34:31 -0800 (PST)
+        bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=;
+        b=RJqJB733CieaXulZVpIawIYa71wV0k0PK2tKKCTkZ7b3eS5qa3wlIF89/jGDPz8744
+         3KFz9RZwUsyXYMf0W/4WOSKcuwLS8uD+6P4vARzVMleAFvUPBEPSg6lAbGesK3eQKX9B
+         seq9nHljiai7cSiFLiWpBNkObSDidS9H4KqeRRIXoj0nhIsawAUwljWynN7lcw/e2tdg
+         djbxiMx6eRbFUI/pz/BxBZ7jBUs/TvDYCOSmC85HERSC94X8+3pz+4rhROSCjvDVsf10
+         rQuHQk6rmZzw34CSEfd3x5eJWI0R7bmHLQTt3FOqrnLqd0ekP6wCF+rurfxOyl3KAP/C
+         C0fw==
+X-Forwarded-Encrypted: i=1; AL+hErGzAy9TNzCisV9aPJTWcZGFlv2lyk83qYnOxAms0fG30873YLLLYWdQoQ5bstpxn5OQQv98HagPES5fk+1X9Pdp@lists.infradead.org
+X-Gm-Message-State: AB4q+uG3jbnPWTMbVkJLf/2Cekoc69FxaCnbMZRzcdYSr3IZqxmHHdA4
+	32dNLBAQub8OaEbYOaH6HrCcLxTdh9r8ocx90TFUHfUqTLLBWUE8kzkw
+X-Gm-Gg: AZFdTZeCYq5ZSg1sVVQgsSLEAU8PMSrm8Ca07/FGSIHtG+6QdIeCNlaVXN6Eo9M2oGK
+	9+r/jprbxJs0ybHfQvGLDBceTB0CYMS2RfOh9RXoN+Xl9Y7xY+cccFRrA37s0sMD9ZnVisKjq9L
+	sOpdzQIwXuIaXwMDk/slmWbAsb0p1JK3uGrnDz61m1Sbhw1G3ef+9LWxjWpV/LTGQNLYDgMW8Lx
+	npxWoGGjW3kxTn+IAaMnTEp1K3R9IaN3vbyz5hmeON7FZdS0YkYOZFCBM+PvqZ1l2VN4HTG6A7A
+	8bwnbDNb5zqSnXGQuzZ+TxjFVlRbzvFj2SD4C1HsrHM73Q6RTYkgMLJhE73WswSBO7A7Iokh/JM
+	CgKc2eFji4TqM19QsGyyMeVD9bL+OzA/ct0HUKdEoQNsEsvUFwnJVK4l67SW5RMV0zRepBpaie9
+	phy6XrErCjCsWCKU5K8FTqY1SOVNUcYs9Q4mVIhkwxfajjTkdJvdofZAZVR2SffkJHc03osbcem
+	9thSlWufvcIxcdmqO1xJa9po4hFGnDR13Oo02FSpuan+RzJG8IRMU3gY5Pqk07F9mP2cfpTzodr
+	wNhRzggdRI4s3CXOMVfq5Xax1Ds=
+X-Received: by 2002:a17:907:5c7:b0:c55:64aa:921a with SMTP id a640c23a62f3a-c55e936c158mr301583866b.3.1797161680159;
+        Sun, 13 Dec 2026 03:34:40 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d5331cesm1036398a12.19.2026.12.13.03.34.30
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40db0ef8fsm947498a12.21.2026.12.13.03.34.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:30 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:39 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -93,9 +93,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 08/25] bcma: scan: Fix core revisions of 128 and above
-Date: Sun, 13 Dec 2026 12:33:43 +0100
-Message-ID: <20261213113411.2139181-9-wafgo01@gmail.com>
+Subject: [RFC PATCH 12/25] bcma: core: Pulse FGC after reset on d11 rev 128 to 132
+Date: Sun, 13 Dec 2026 12:33:47 +0100
+Message-ID: <20261213113411.2139181-13-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -103,8 +103,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_033433_887564_20E0ABA8 
-X-CRM114-Status: GOOD (  15.23  )
+X-CRM114-CacheID: sfid-20261213_033442_081857_F0E7511A 
+X-CRM114-Status: GOOD (  11.97  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,38 +124,61 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The EROM parser used the signed return value of bcma_erom_get_ci()
-to detect errors. A CIB with a core revision of 0x80 or more has bit 31
-set and looks like an error. The BCM47622 WLAN cores have revision 0x80
-or higher, so the scan failed with -EILSEQ on the first core. Compare
-with -ENOENT instead, which is the only error value.
+The vendor ai_core_reset() calls _ai_core_reset() for both master
+wrappers. For d11 cores rev 128 to 132 it clears force gated clock
+right after setting it, and pulses it again after the reset is
+released. Do the same on both wrappers.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- drivers/bcma/scan.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/bcma/core.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
-index a351c808f4d0..f764e7d1c573 100644
---- a/drivers/bcma/scan.c
-+++ b/drivers/bcma/scan.c
-@@ -318,14 +318,14 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
+diff --git a/drivers/bcma/core.c b/drivers/bcma/core.c
+index 1cda615a5a21..438a771f5bd3 100644
+--- a/drivers/bcma/core.c
++++ b/drivers/bcma/core.c
+@@ -80,19 +80,40 @@ void bcma_core_disable(struct bcma_device *core, u32 flags)
+ }
+ EXPORT_SYMBOL_GPL(bcma_core_disable);
  
- 	/* get CIs */
- 	cia = bcma_erom_get_ci(bus, eromptr);
--	if (cia < 0) {
-+	if (cia == -ENOENT) {
- 		bcma_erom_push_ent(eromptr);
- 		if (bcma_erom_is_end(bus, eromptr))
- 			return -ESPIPE;
- 		return -EILSEQ;
- 	}
- 	cib = bcma_erom_get_ci(bus, eromptr);
--	if (cib < 0)
-+	if (cib == -ENOENT)
- 		return -EILSEQ;
++/* d11 rev 128 to 132 need a short FGC pulse around the reset release */
++static bool bcma_core_needs_fgc_pulse(struct bcma_device *core)
++{
++	return core->id.id == BCMA_CORE_80211 &&
++	       core->id.rev >= 128 && core->id.rev <= 132;
++}
++
+ static void bcma_core_enable_wrap(struct bcma_device *core, bool second,
+ 				  u32 flags)
+ {
++	bool fgc_pulse = bcma_core_needs_fgc_pulse(core);
++
+ 	bcma_core_disable_wrap(core, second, flags);
  
- 	/* parse CIs */
+ 	bcma_wrap_write32(core, second, BCMA_IOCTL,
+ 			  BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
+ 	bcma_wrap_read32(core, second, BCMA_IOCTL);
++	if (fgc_pulse) {
++		udelay(1);
++		bcma_wrap_write32(core, second, BCMA_IOCTL,
++				  BCMA_IOCTL_CLK | flags);
++	}
+ 
+ 	bcma_wrap_write32(core, second, BCMA_RESET_CTL, 0);
+ 	bcma_wrap_read32(core, second, BCMA_RESET_CTL);
+ 	udelay(1);
+ 
++	if (fgc_pulse) {
++		bcma_wrap_write32(core, second, BCMA_IOCTL,
++				  BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
++		bcma_wrap_read32(core, second, BCMA_IOCTL);
++		udelay(1);
++	}
++
+ 	bcma_wrap_write32(core, second, BCMA_IOCTL, BCMA_IOCTL_CLK | flags);
+ 	bcma_wrap_read32(core, second, BCMA_IOCTL);
+ 	udelay(1);
 -- 
 2.56.1
 
