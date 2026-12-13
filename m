@@ -2,83 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E69606A688
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 00:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B959606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 00:52:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SfMVHTLO;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aqRcn5Ez
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nSb3GbtS;
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=loOP4J4U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=; b=SfMVHTLOQJTcaL07d12PwEw+Dg
-	MBGiPwzOg0mFCoM2Zuj+wY14vffd9/yILaK2R+bx1zJADnbNbk0Lencbfg0URfnoRq37KSMUeB3dy
-	rPFGCUvRlzeM32RtVpBQeJ7PpHn73u6upBarxkb1ml+vZMJrs/yZNAYcnU4LLkYmbCQpwhRvxUNyu
-	nKDjMp7f/nItSZR5knQpfOegQjCs3lxMsM4hnPhpC/4kueetGpsmGG3lrKfRHJyvaZKItSIJhzzu9
-	Dgz/q0UVksep9m4OjiZellT4bI6WBwfiOlalt7xM4fFvXRr8Kqei/6yRq3oHM2SS6eA7zMuIL4O6b
-	irmH3bGA==;
+	bh=UtI/s3zyk0WZ3Gjk1udt6bqtCvwbOpPIYK6Glk7R6Js=; b=nSb3GbtSg/QRb9qjeesblBRk4L
+	FAMYP6+AexWjggzTZV+TfIUcfV9qpqXzKlWi8UKYXGyVPC8Nb1yEC2rZkKIxQ0oYZRCe0eF8CNN8R
+	DFqcOZ4gVqieLLuB6FEAVtaw024n729OG2tNmcjst2QqiKFMQ0M++TGzYzk9bbBESGt4nYgdhVSiv
+	ce2SUHtKuU4qHo1adhWs9Q4jhfg1lWCShYe2tTPbUn1lJrScuoOm/b/8dVL6AeAbChzbdNdiYfLtT
+	VXDcFXovVlPhi/6nPVTiiOePUFjFSe/sywKoMHApzLe5YoxVOq1EwON2DgPv7FyrknL6onDzLyvQK
+	RlE3SL8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXMU-00000003mgs-0mtY;
-	Sun, 13 Dec 2026 00:22:46 +0000
-Received: from sender5-op-o11.zoho.com ([165.173.182.11])
+	id 1xcXpM-00000003o9L-12p4;
+	Sun, 13 Dec 2026 00:52:36 +0000
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXMP-00000003mcz-0bs4;
-	Sun, 13 Dec 2026 00:22:42 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797121311; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=PDsiaA/fEI5NDMiPNUa+zvRi+aN0oOkOHtID2YO1QI7TdbCG2Xz4/pJvVUKCOEKmllI2dMDTI7yLrqe2Nq5srOwqVJIHfuHzmOeeijbUzdtyGRHlPqKWR+42jZQxg8ZsFMIIoTEU3Bj5z0cNJa8UUW3bhR33HUa6keckdNgwDPE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797121311; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=; 
-	b=gBnD2TIqsT4f1aELKvpTPlPYwjA7oPTgwQlNa4r4+La8x3tg+4QfX++WEHMA/5FZFXeVH3Jlk6uyA0WdQOl9z0YoJf064otTiwaC7M2dy0ZOOZXryt4utHxYLXVhq/DT0zX81Cv4BMEmgLVXo3+mb12N0mkFgPQAnvovk5WvhKE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=aqRcn5EzQIZ/vKBXzU1mIBOTFCioPiyVgNACWq5HrmGhvEeWu6cm6OfPgW5Xu6HbLrkglJDRZP5eR7yhqYGP0nl1jJHM7+H/KEVhU+uIJ7m/heR5c5S9HRK1d9lWKENBwuRAOE0dSOC7Ic/Ih7J4Bn4V1hwxB85I9T6ZoX/LGZ0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797121308742292.430739688116;
-	Sat, 12 Dec 2026 16:21:48 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id D5AECDBA309; Sat, 12 Dec 2026 19:22:55 +0100 (CET)
-Date: Sat, 12 Dec 2026 19:22:55 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Sandy Huang <hjc@rock-chips.com>, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Andrzej Hajda <andrzej.hajda@intel.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
-	Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	kernel@collabora.com, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v12 16/23] drm/rockchip: dw_dp: Add system PM support
-Message-ID: <ax2P0PS8Jhbr-vey@saturn>
-References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
- <20261114-synopsys-dw-dp-improvements-v12-16-d42d3dc5bdd4@collabora.com>
- <20261122151518.GB2881876@killaraus.ideasonboard.com>
+	id 1xcXpJ-00000003o8x-1f24
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 13 Dec 2026 00:52:35 +0000
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f49818eafcso6944705ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 16:52:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797123152; x=1797727952; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UtI/s3zyk0WZ3Gjk1udt6bqtCvwbOpPIYK6Glk7R6Js=;
+        b=loOP4J4U7DwNZYWr+JWnMKvtDKWbahS75ecmAWi4CH8t5cxZuMFPlO2WhqqT79XuDB
+         LlPzj4qmZYMPS6O0N3G6Z5BRGeelaAivc1rf1npEqblqd/tQCo01g5FnTh7HRbpTQb0T
+         RQpL8M8w3iW2pF9mKpwOtMgvCOw5sLF0BJbAUJXC/8ImCPsj4ws3x0Cz8AmCRPVBDG0o
+         vI0IC5DNGqsvP+NLaQrgRkDvNm2hVekDHBaA3TDEBzw4UeWy/3YmJndIpSXzrNLfvxn8
+         24z16d9SvkOUy1WwLYxfwTJVK8wRgIL1kI6vVt6AC+s3cUeGdj+qYTzUgkWyKjD9JOGy
+         Zw4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797123152; x=1797727952;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UtI/s3zyk0WZ3Gjk1udt6bqtCvwbOpPIYK6Glk7R6Js=;
+        b=aVq3vGx7Ymgq0CEmyNMZtxAwaCsXIL2cZ5XfJeERzK3Q6KjCyrmMapqmgLjJ8NGpbX
+         V2PSvZBweHfAlaWCmwOb9Oxp4tbSfzLDwfnWumwpkuxHwy8uXKf9KcWQ2sdwZ523XdGK
+         fZv+4stOYqGH33zJR9wMoDL5Bjt86qzekaxmQnUsiKK5/ZPe/BP6HEC9Ti2e/BguJCS1
+         rk8QqlDE1LVZ+RwTcP6PDiheX4yMbbBKHeZxewqg1BDV0+JPpTOnrlgAtRKOyPDPNUv4
+         fAMyFlMEWYp+f5L66fUdaPYZ93LlVvDd9RLzD3yT657VC7sdRBKUZCspEzc2XWYN2N3U
+         uYHg==
+X-Forwarded-Encrypted: i=1; AL+hErE0nvFpTG2SDfWWcZ6tXfSxn0gQ9QN+zDP95pfncxofMxTacDxkvsGsR5ixeVzx2yApu41h7v/J26SFMNCZ3clF@lists.infradead.org
+X-Gm-Message-State: AB4q+uETHwyJkXpAE3duhWn3H0GRASXEVZ73oOOJPRVvDnc46G1MhkNR
+	5YkeLJWw98+YrR+Z1YdvjIh6o/WF++97QqsltXjfgJ3BlGFc5I4ryhtcr3q7e9/KI5A=
+X-Gm-Gg: AZFdTZcLSigwb+0odsAbvh63bDCgiLzsZB4NIs7S1dnDqaVcrBFIma77eV+ehM9zA55
+	qAEJ7GjULK6U8VsvVBvNeRO/glmCNq0wbMdfB2XRMqNu+dp3+cRkNCoiM9+6LqMVPejqe/nNfma
+	2t41CEc9SUBtDSolJiFm6PUiK3BmJ5TJIZZgawYoupCPbjHX2fJVaETFU4+GcABOUqr786uSCgq
+	/9lB1ef9TP1uR6140rSVw9q8FSuUA3lhKYtTH6mZ0BE/21uLabcKQpB8j1Ji1WR3LYbpYJHyP5P
+	mN5r00eT5B9mNoFXHZabMPPDBm486hHKx6HVMZj90MsyEIG4ONRnU3CeEzFC4Z84phI2m9EfTz9
+	kce4MD4QAZAjeTZ+6NhHlAF9X9hPi/zTxeVRayjuJK5lgCXFVjLCMbW+OLylRoLRelYSSDLeUIJ
+	qHm6T9YwE/ecczaSx9hwfeDzOu34VJFh4wLkzlCmWNviYXdZgZhaiLVlZl3eJTPyICMJQRXBAO4
+	ipKDptm9ePCCaJklSpRT6J3kLdYTm8yYAEsQhb7acRKNQ4JEemqFVOI5w/nOGzkpVCbBmaip4gU
+	8zTrwqhipo9EDERRb/VHdzB+ZYz5I2SdsBgD26pqB6npoEp9BS/5RFdLCU9uc4lEkSigr8iGPRW
+	wY1r/GG2y6NP7NeASlxKHzJZ6l1vmJCfIhbE=
+X-Received: by 2002:a17:90b:5186:b0:3ac:bc3d:6fe8 with SMTP id 98e67ed59e1d1-3b8e9fef551mr1610473a91.34.1797123151987;
+        Sat, 12 Dec 2026 16:52:31 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3ba213sm6396373a91.2.2026.12.12.16.52.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 16:52:31 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>
+Cc: Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Corey Minyard <corey@minyard.net>,
+	Joel Stanley <joel@jms.id.au>,
+	openbmc@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	openipmi-developer@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	"William A. Kennington III" <william@wkennington.com>
+Subject: [PATCH RESEND] ARM: dts: nuvoton: npcm7xx: Extend lpc_kcs reg size to cover KCS3IE
+Date: Sun, 13 Dec 2026 00:52:30 +0000
+Message-ID: <20261213005230.3679794-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4e5nf6lxujkjyte6"
-Content-Disposition: inline
-In-Reply-To: <20261122151518.GB2881876@killaraus.ideasonboard.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.98.2
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_162241_265261_6AB54254 
-X-CRM114-Status: GOOD (  22.06  )
-X-Spam-Score: -0.5 (/)
+X-CRM114-CacheID: sfid-20261212_165233_491164_BFEE2AAB 
+X-CRM114-Status: GOOD (  10.42  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,91 +113,83 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On NPCM7xx, the three KCS channels occupy even 8-bit register offsets
+from 0x0c (KCS1ST) through 0x40 (KCS3IE), with each channel spanning
+0x12 bytes (0x0c..0x1d, 0x1e..0x2f, 0x30..0x41) right before the BIOS
+POST code registers starting at 0x42.
 
---4e5nf6lxujkjyte6
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v12 16/23] drm/rockchip: dw_dp: Add system PM support
-MIME-Version: 1.0
+Because lpc_kcs@7000 sets reg-io-width = <1> with a 0x40-byte reg
+region, of_syscon_register() computes max_register = 0x3f. Every
+regmap access to KCS3IE (0x40) in kcs_bmc_npcm7xx then fails with
+-EIO, breaking channel 3 enable and quiesce.
 
-Hi,
+Extend the lpc_kcs reg, ranges, and child kcs1..kcs3 reg sizes from
+0x40 to 0x42 so KCS3IE falls within the syscon regmap range without
+overlapping the BIOS POST code registers at 0x42.
 
-On Sun, Nov 22, 2026 at 05:15:18PM +0200, Laurent Pinchart wrote:
-> On Sat, Nov 14, 2026 at 06:00:49AM +0100, Sebastian Reichel wrote:
-> > Explicitly suspend the DP controller when the system goes to sleep and
-> > more importantly resume it properly after system sleep exit to recover
-> > USB-C HPD register state, which is lost when the system goes to sleep.
->=20
-> When the system goes to sleep, the display controller should shut down
-> the whole pipeline in an orderly manner, and restart it when the system
-> wakes up. This should call dw_dp_link_disable() and
-> dw_dp_bridge_atomic_enable() respectively, which should in turn (with
-> patch 14/23 applied) runtime-suspend and resume the device. Why is there
-> a need for this patch ?
+Fixes: 77c72b33f0b3 ("ARM: dts: nuvoton: Add new device nodes")
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+Resending unchanged: the original mail bounced from Gmail recipients
+before SPF/DKIM/DMARC records were published for wkennington.com.
+Link: https://lore.kernel.org/r/20261208184213.4102611-1-william@wkennington.com
 
-dw_dp_link_disable() does not runtime PM disable. It does runtime PM
-_autosuspend_. So if the system suspends within 500ms afterwards the
-DP controller is still RPM resumed.
+ arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Greetings,
+diff --git a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
+index 83cd10b47..edd212272 100644
+--- a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
++++ b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
+@@ -293,16 +293,16 @@ apb {
+ 
+ 			lpc_kcs: lpc_kcs@7000 {
+ 				compatible = "nuvoton,npcm750-lpc-kcs", "simple-mfd", "syscon";
+-				reg = <0x7000 0x40>;
++				reg = <0x7000 0x42>;
+ 				reg-io-width = <1>;
+ 
+ 				#address-cells = <1>;
+ 				#size-cells = <1>;
+-				ranges = <0x0 0x7000 0x40>;
++				ranges = <0x0 0x7000 0x42>;
+ 
+ 				kcs1: kcs1@0 {
+ 					compatible = "nuvoton,npcm750-kcs-bmc";
+-					reg = <0x0 0x40>;
++					reg = <0x0 0x42>;
+ 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
+ 					kcs_chan = <1>;
+ 					status = "disabled";
+@@ -310,7 +310,7 @@ kcs1: kcs1@0 {
+ 
+ 				kcs2: kcs2@0 {
+ 					compatible = "nuvoton,npcm750-kcs-bmc";
+-					reg = <0x0 0x40>;
++					reg = <0x0 0x42>;
+ 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
+ 					kcs_chan = <2>;
+ 					status = "disabled";
+@@ -318,7 +318,7 @@ kcs2: kcs2@0 {
+ 
+ 				kcs3: kcs3@0 {
+ 					compatible = "nuvoton,npcm750-kcs-bmc";
+-					reg = <0x0 0x40>;
++					reg = <0x0 0x42>;
+ 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
+ 					kcs_chan = <3>;
+ 					status = "disabled";
 
--- Sebastian
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> > ---
-> >  drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 1 +
-> >  1 file changed, 1 insertion(+)
-> >=20
-> > diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/dr=
-m/rockchip/dw_dp-rockchip.c
-> > index 99d948a7c51f..4cfb40494379 100644
-> > --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-> > +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-> > @@ -269,6 +269,7 @@ static int dw_dp_rockchip_runtime_resume(struct dev=
-ice *dev)
-> > =20
-> >  static const struct dev_pm_ops dw_dp_pm_ops =3D {
-> >  	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime=
-_resume, NULL)
-> > +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_r=
-esume)
-> >  };
-> > =20
-> >  static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data =3D {
->=20
-> --=20
-> Regards,
->=20
-> Laurent Pinchart
-
---4e5nf6lxujkjyte6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdkP8ACgkQ2O7X88g7
-+pqDmg/+KjAApjWjtxdQ/PlFG7RC8pspeWAQL2NqrA59pvfS/Ni4GGMI3N1llKwR
-d7/dcHf4y7zshLPtwowbFxIEu2HYxrERdp2wSpFfMT5hT//b30keJZF2sl8OWD3Y
-B/ntxEZuf3pjfO7nO0a+Tx2L7nPpoel9L8re5JPoUN6DWhsNEnnQgDC6xxC2OvNo
-BF7L9HJpQSjeKIoitcF+3dGmhlVrl2BKoEVMoLUDu5A1/DxIHVG9aZXNo2A97qdL
-0eCaaNoWJAxvkttyZHinlJWqv5CKFNhoapucBFvtXoZXHjccN1j0RGwYLfr1pNlu
-/pYC13KdHH7QPQ3/nRKjSw/B5FCTwlCGCgp1cCfxsIpNoHmBsq93b/B2cD3IMTXc
-uQ/hzAFwpQa86Mu8eiKOKrollF6HGR7TJTCXOtpkrxRxfTA2OPqUbfC4A1cNUYC2
-Fvmag0oZ9tEaDZwOOAgbySZK34HaBzqXA+STToP67pOjFFSoyTfQ/MBDF0N3cBnA
-M+DgGkfrOJw5py51FRn3MfhhkjD4gsW+GFxtMEwrcccwHeKoN4S/bzVpF7KySiqa
-XguC5XTjRCQQtpCY5KuADwAi7T39K+fzCy4ts2W2UhaJOBYND6Dx/KFVVqnkgrPh
-ZUrcvu+ts2m/Eot8ks2PzViqkso4u4Oc5PN/L2tWdeWbf3vUHXM=
-=LQQx
------END PGP SIGNATURE-----
-
---4e5nf6lxujkjyte6--
 
