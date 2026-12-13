@@ -2,88 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54D3606A68E
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:35:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72DE606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:36:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zL8UEkQy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCN4qe66
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yaFP7nSr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D47cF5Je
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lu7/B0XaA8372aQm35aDOo0IrK4uYQOQFiv8TbCrkkM=; b=zL8UEkQyLPcAIHifhen4wE7OFd
-	CDnOfhxpEHo+SCVLCMIRU0L0QGWZQrwt0OlF2SI2St4G5b4PtcqxJkZgj5ryMFjTDTPTS1YPhp5QQ
-	tocJCd6qKFNaiFjh9ro/FAZ6HL9ch5xziEh7+70trtWU+pV/TfvEoXON/LhfVWeQqVwtxFIEGns2S
-	T8qb02qUWbPmqJwLEFqeZ3B4i0iOgscYr7w5CeH8Xch1j1N49HR7ATF79wbjRw/SrHJ2D3fJ+kF6X
-	m4bsYd5Rf/MjKegy92YtV+wbeWufe8YUeVbkAWAeRohYD9/iEyboan2+ULtxxVgyoOtdgJebsAWSL
-	IubgOcxg==;
+	bh=hpw1Yc4rgljvb3orFzAvSspP/GCwLnXYFDbe/N+JoOk=; b=yaFP7nSrf8RDo9qtc+SLEAFTyc
+	v8uqOoNMlgul2jPQp4fSYJvgPm+4qacRbZbB5QLC2MRHetSyIlpNsvlc5IhlhjztoNQXHed9hi4Ag
+	X0qYfjmupXzcxvm3FIZwIkmhw+tjjanES35TLf33k0zX4fWcA7wJnqTet89wwKtuQEGy9gp3HZTMh
+	+YYMeJZJWzdQQVJMQJBwtMn2SbSUVyom4bXO13sA0ri0Tw3B+etFX7F3soloFKd55iWePuqQj5Bc2
+	Shr8uAx+mdgqu5Li2W6fta7wnZVF4BwjQ7MyQeTxfTq0UCV0Qo4NHyjzvGW6hjs6d4yDuCaBcQj+W
+	eThSG61Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf3h-00000004DQx-3RJg;
-	Sun, 13 Dec 2026 08:35:53 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcf3m-00000004DWC-14KO;
+	Sun, 13 Dec 2026 08:35:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf1s-00000004AmN-1V82;
+	id 1xcf1s-00000004AmP-1jDP;
 	Sun, 13 Dec 2026 08:34:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A84A561345;
+	by tor.source.kernel.org (Postfix) with ESMTP id C04DE61410;
 	Sun, 13 Dec 2026 08:33:59 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797150839;
-	b=25FP8rWLrXNil2ffIzq1k7FMgl+exVQRm7WX+Qu8w4XtgqTOR25bV2aeifToWh68GZXz
-	 TNkQ2W26Yfg7Dcs+WWANem9CLLyHbcs8GLQaPe2wsTUUddEAzG363OFXvThXd7IYCNkiL
-	 s6BBeRsGtZgOHz6ng0Vo7mVGlnVm8cfFKFjjy9zVAPMKHAIen0XPMDF55cYYIhMdKt4Wi
-	 DODLrxNz4SxvmzwmSUabw++b4Qn47xn0yYSxHdqSUziDnGGAoPGrxccwv71GBfx1G+waO
-	 bwJWnEV8LeKIIX58CDpDH6SAeYpL2UtK5OcHr19DZjT1w1xlJV1Z05DPapSVX1HjYGQ==
+	b=2qfVQeRFxpRMXlkoXD1tGwtTp1xWAC4dyNoxEh0zQhKaMxYFq4ZCGtb1eipR3Rp2Hyw1
+	 +1onPSxSTudYBICuCmWe3iDtbMYW+w4bzKjaK1b1UILqm3Udg4Kfy3gdyuhRkvtOh6eQr
+	 lXG3AeuV0fDvTtGWLf/iCKlX6OR1YN9HDCvKz6LHcKgTUx/VJiKcs9OnOujNpdgDqzmZ3
+	 VjjfSbgahPsbS09KEZnu7jXOLA5UeZnG+O6vL+clnQz+2jcegHaQDDSM6x8Ac4c5/ow55
+	 yFw5PA6abB9hXmiAAHpg2yUrRE8VgJhIkYjqQHJj6c5OrW63Dw4QI6oawPL2ko0a65A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797150839;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=lu7/B0XaA8372aQm35aDOo0IrK4uYQOQFiv8TbCrkkM=;
-	b=E4HWIx9hU1EyFjJjOUsDFGyxYlKiTRWm8w7RsCDkJ6K4uyDe2BrnJRcelHW86igpu7Oo
-	 Z0/g56a16GLPvGkcOT35hotJczpo+xlWwXgNaObQqNUiXTAHVXMFfF/s5rC39zaEJiTIA
-	 Ro3lBoMpB3H4+dRyarFx3no1pWaNrXR0cMcFkNX3U0i4Oz+7waLDHBKbkP8vOgSIFa+60
-	 v+9wsGW0t1N+pgrtxr7a5T/GOuXCjhgeES2FZmTVwFZHpagC+9FmFbiAoE/1tHfS+V93z
-	 t2Uo4ykuzEEUkE3n0GntSblQBRjX8O0eCx/xa+xVF6Eia/PvpqzoYG0ofGwYSzwc/og==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hpw1Yc4rgljvb3orFzAvSspP/GCwLnXYFDbe/N+JoOk=;
+	b=1DRMQQ0qguDlZZ+PlAOZpNXByyR25yDK0AxmgfZe81JT1aw3O66Py3iXalr1dXKxbmSl
+	 H/AOZTJdKVJDJoR9gNR8tkoVysaxm2QQephdm4TkNINHldaVEqgGHu0/J2+hnhPUoGi3W
+	 ESONOecFHxUdbM4XitLmsuH6KmFcocmvae5iu6gQ3eSRRkdeLc6Jgdh3SsIlCrhCcxAB0
+	 9Q6xL/LjIWEwMm5FMackxXB8qmuK9HEpETnppj7qKmTKLibG/VdCduYqBUiQKi70A67RJ
+	 pX3/I9V22FrOjkD8LoC4jky0EsUSeUBiMHOmw5AdBAE6dhkzT4Ztucbx+WPQ2LPVgDA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D3A4B1F01563;
-	Sun, 13 Dec 2026 08:33:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 108751F01565;
+	Sun, 13 Dec 2026 08:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797150839;
-	bh=lu7/B0XaA8372aQm35aDOo0IrK4uYQOQFiv8TbCrkkM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=gCN4qe66UxpYog38oLnmlC7RXJh+2FAgKnWBCtjP+xtOpSzonzYMHFuojBkpsReJV
-	 oqD5ykdnOIquw8Ldu0hgrz1cG4y9liSZP2zWFzcTIFPxvtXX/wsXBnbUsfUQ6l2AD4
-	 95eJO5+nszMvy/9HIOzmiGrLocGYmadoDN3dQpRz67zVYipZOnlHAF5B1zP6+6Ib3F
-	 pTCSu3gBJIEBX1/y+FQER8dai/QRafsMtofq81ZFyFarFO8Es+yPQu1+lPVt0CapMU
-	 CFSHimP7vOss/l9S4q8z9kh5PLDYjPlZ7FtIjEQeyWkn4qvaQzVv3bM5cHU0ZJhfWK
-	 SUQqiFGCYFohA==
+	bh=hpw1Yc4rgljvb3orFzAvSspP/GCwLnXYFDbe/N+JoOk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=D47cF5JeR92hFFhz8fhqdirkBSQO1gGXXMYoKL7w6ZOpkHI13k4H9/NWUKnoC9Y3I
+	 CciwzwDN+Kt/mtdgwO6wMSDlGm7yvJtCFqW2p4scvRroiH5fEIqS9IsKg2xn9G/WuJ
+	 tkPLs7jGV/HO+AGE6BmO50hVneMMTJaeZDQZMcuYgdi+21W2WqfkmdoLKg1+2Jrpel
+	 jgAQb+DsmRyZp7KGvvmB/6V/sGFntIfXNkqfXQy0BYpWPBV8j4ajeKOCxfLTwSnkqi
+	 Z1iaH7dF6dBH/BwonDD4xByAiN9qKPT/UiS2MOfGvnPDhpZ/u802AbO43OERRM/qEI
+	 9H1xsHYNp+uRw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 60644532DA;
+	by lkml.kernel.org (Postfix) with ESMTP id 92F975330A;
 	Sun, 13 Dec 2026 08:33:58 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Subject: [PATCH 0/5] thermal: mediatek: lvts: Add MT6983
-Date: Sun, 13 Dec 2026 14:03:56 +0530
-Message-Id: <20261213-aries-thermal-v1-0-0629a8ab2e4b@yahoo.com>
+Date: Sun, 13 Dec 2026 14:03:57 +0530
+Subject: [PATCH 1/5] dt-bindings: thermal: mediatek: lvts: Add MT6983
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM3QpAMBjG8VvRe2xloym3IgfDg1e+2pBa7t1w+
- Kvn+XtysAxHReTJ4mTH6xIg44iawSw9BLfBpBKlpZKpMO9c7APsbCYBk7fIVZpB1xQ+m0XH19c
- rq9/uqEc0+xuh+34AQ6CConEAAAA=
-X-Change-ID: 20261213-aries-thermal-ea7de7234e6b
+Message-Id: <20261213-aries-thermal-v1-1-0629a8ab2e4b@yahoo.com>
+References: <20261213-aries-thermal-v1-0-0629a8ab2e4b@yahoo.com>
+In-Reply-To: <20261213-aries-thermal-v1-0-0629a8ab2e4b@yahoo.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
  Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
  Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
@@ -97,16 +94,17 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150837; l=1398;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150837; l=2701;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=rxMN3q9tHhNZABW96GGPQ9dC9KsdjezVGb+g4ERpgdI=;
- b=lBUqyGIJ+IWbmCnV8HmwbzOFXSXcPWFKvBM4oDBay9xLGZv4t6wPe1ztkZtY9WKs+QJjwnE/l
- UVLGQbghje0DdKaU1cZdTzi/oZHEqE2v0Dqq71Pj7daD0MtK7Ttn/V3
+ bh=Pzp8QofbeesVZkkiQ4Ip5GGLLt56cuFsBIVnZNv60AQ=;
+ b=ZtLaHpDo9bLDO9b+wqXYZ17sbf0plR5VY6EQ7GzW7K6sNt0XZ995aPf+cJ8m6F74vsK+Xvlym
+ J2s5OJoOacOAWOl1d4TnL5CE7DT5nW7bdizR1rzq1WxHkqNtci1gws5
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,38 +124,85 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the LVTS thermal sensors of the MediaTek MT6983 (Dimensity 9000).
-Its sensors use different temperature factors and its controllers
-have their own RC calibration data, so make both per sensor and per
-controller first.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The generic ADC thermal binding also gets #io-channel-cells, for the
-board NTCs read through the PMIC AUXADC.
+The MT6983 (Dimensity 9000) has two LVTS thermal controllers: one for
+the CPU clusters (MCU) and one for the GPU, APU, DRAM and SoC sensors
+(AP), like the MT8195.
 
-I used an LLM-based coding assistant to help write and split these
-patches. I reviewed every change and tested them on the OnePlus Pad.
+Add their compatibles and the indices of their sensors.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-Venkat Yadlapati (5):
-      dt-bindings: thermal: mediatek: lvts: Add MT6983
-      dt-bindings: thermal: generic-adc-thermal: Allow #io-channel-cells
-      thermal: mediatek: lvts: Make the temperature factor per sensor
-      thermal: mediatek: lvts: Support per controller RC calibration data
-      thermal: mediatek: lvts: Add MT6983 support
+ .../bindings/thermal/mediatek,lvts-thermal.yaml    |  4 +++
+ .../dt-bindings/thermal/mediatek,lvts-thermal.h    | 29 ++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
- .../bindings/thermal/generic-adc-thermal.yaml      |   3 +
- .../bindings/thermal/mediatek,lvts-thermal.yaml    |   4 +
- drivers/thermal/mediatek/lvts_thermal.c            | 281 ++++++++++++++++++++-
- .../dt-bindings/thermal/mediatek,lvts-thermal.h    |  29 +++
- 4 files changed, 308 insertions(+), 9 deletions(-)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-thermal-ea7de7234e6b
+diff --git a/Documentation/devicetree/bindings/thermal/mediatek,lvts-thermal.yaml b/Documentation/devicetree/bindings/thermal/mediatek,lvts-thermal.yaml
+index 29f431fcdcd5..5d2b3cbb9bfc 100644
+--- a/Documentation/devicetree/bindings/thermal/mediatek,lvts-thermal.yaml
++++ b/Documentation/devicetree/bindings/thermal/mediatek,lvts-thermal.yaml
+@@ -18,6 +18,8 @@ description: |
+ properties:
+   compatible:
+     enum:
++      - mediatek,mt6983-lvts-ap
++      - mediatek,mt6983-lvts-mcu
+       - mediatek,mt7987-lvts-ap
+       - mediatek,mt7988-lvts-ap
+       - mediatek,mt8186-lvts
+@@ -83,6 +85,8 @@ allOf:
+         compatible:
+           contains:
+             enum:
++              - mediatek,mt6983-lvts-ap
++              - mediatek,mt6983-lvts-mcu
+               - mediatek,mt8186-lvts
+               - mediatek,mt8195-lvts-ap
+               - mediatek,mt8195-lvts-mcu
+diff --git a/include/dt-bindings/thermal/mediatek,lvts-thermal.h b/include/dt-bindings/thermal/mediatek,lvts-thermal.h
+index 350f98178b26..858c5f75a824 100644
+--- a/include/dt-bindings/thermal/mediatek,lvts-thermal.h
++++ b/include/dt-bindings/thermal/mediatek,lvts-thermal.h
+@@ -10,6 +10,35 @@
+ #define MT7987_CPU		0
+ #define MT7987_ETH2P5G		1
+ 
++#define MT6983_MCU_MEDIUM_CPU0		0
++#define MT6983_MCU_MEDIUM_CPU1		1
++#define MT6983_MCU_MEDIUM_CPU2		2
++#define MT6983_MCU_MEDIUM_CPU3		3
++#define MT6983_MCU_MEDIUM_CPU4		4
++#define MT6983_MCU_BIG_CPU0		5
++#define MT6983_MCU_MEDIUM_CPU5		6
++#define MT6983_MCU_BIG_CPU1		7
++#define MT6983_MCU_LITTLE_CPU0		8
++#define MT6983_MCU_LITTLE_CPU1		9
++#define MT6983_MCU_LITTLE_CPU2		10
++#define MT6983_MCU_LITTLE_CPU3		11
++
++#define MT6983_AP_GPU0			0
++#define MT6983_AP_GPU1			1
++#define MT6983_AP_APU0			2
++#define MT6983_AP_APU1			3
++#define MT6983_AP_APU2			4
++#define MT6983_AP_APU3			5
++#define MT6983_AP_DRAM_CH2		6
++#define MT6983_AP_DRAM_CH0		7
++#define MT6983_AP_SOC_TOP		8
++#define MT6983_AP_DRAM_CH3		9
++#define MT6983_AP_DRAM_CH1		10
++#define MT6983_AP_SOC_MM		11
++#define MT6983_AP_MD0			12
++#define MT6983_AP_MD1			13
++#define MT6983_AP_MD2			14
++
+ #define MT7988_CPU_0		0
+ #define MT7988_CPU_1		1
+ #define MT7988_ETH2P5G_0	2
 
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
 
