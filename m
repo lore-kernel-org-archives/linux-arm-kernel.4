@@ -2,64 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E2F606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A82606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ybLqUIZ7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLxh0cn7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lo0uknuR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajrO6BiB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=G2HfT8oXxTFq9hOFOrNOq8FXRUs1qoXYmV0gFmvzXOg=; b=ybLqUIZ7nS+GCF
-	M32AKWYWx6A40/XLWgfzY4VPAxVEgUwhBPyEAp9n+AspkNicDaqQ5ghnAdKoagBgJmhKs1QDeYopp
-	rBkEW7iv0HeRmQO3NKRBOs4lG/BBXDaAZhrfmVXGj7nqOHfXkcKECkNl6PIIgv1cOYR5cSo//voes
-	6W9HI2+Lu8wxpBdefWSyZ1kG382HMc7LPlhy8I6nL2VBtgddQW7PegbjJFIU44f8z5jm3lUXSc6jr
-	VfLUA+yrMZd3xL8N3SnSDD8V4h2aVdC0RkCXcsLrRpEEXHgkzBdq9lEja1mtIJTC74dZ4nLoNCQaQ
-	ksHS5bSmTspBEbxDziUQ==;
+	List-Owner; bh=b5zjLyVIUW54qvrHyLPpXlafF/YEaCWopQ1i7rG0l2w=; b=lo0uknuR1/+8Dh
+	iTNuZ2uMUJz0hhSB5euNDwgOPK4Sa1dktLZ1usbdH9FL+pPO/gJ+Ih1lrTuXVYrFIZAESJ/+StHbL
+	XEoFZtp5+UW3ffeJ9S+h0kx2QQ9vN2XGrpiIv2pa14laukr9NiJEXa3IEKBJ8fHrs06WZ+3+/T1kF
+	Gf4mO7q0xJ/erxEOV/aXGhEEnLQ2Dq9GevDweeQ71tWhUmIpYJPBeSStpGwwyG10IyPOnS0n9mvCB
+	qLLbJOeoWtWWoOOWV28n6PHvK3QmlbpDmM7GouC1R+e1yZQFzVacJGeP0gq3k3nqSgzlOtXW8K+7T
+	+ewP4L0r7+qERzFERWAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0P-00000005eSx-0I8q;
-	Sun, 13 Dec 2026 20:17:13 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcq0N-00000005eQB-3Tbm;
+	Sun, 13 Dec 2026 20:17:11 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq02-00000005eEU-2xit
+	id 1xcpzx-00000005eBv-22E9
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:50 +0000
+	Sun, 13 Dec 2026 20:16:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7751A41B0F;
-	Sun, 13 Dec 2026 20:16:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4271F01562;
-	Sun, 13 Dec 2026 20:16:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4170242DC2;
+	Sun, 13 Dec 2026 20:16:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60F2C1F01568;
+	Sun, 13 Dec 2026 20:16:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193010;
-	bh=G2HfT8oXxTFq9hOFOrNOq8FXRUs1qoXYmV0gFmvzXOg=;
+	s=k20260515; t=1797193005;
+	bh=b5zjLyVIUW54qvrHyLPpXlafF/YEaCWopQ1i7rG0l2w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fLxh0cn7dstqMNG1L1BDdHxeub15GvCe74hmcZX/ZLEpt5Ln8EX2X34Buq1icTwc5
-	 0j4Ag+HHmLRECLHSpKUak07ZbQCPFt11nG/9Vh+xUnMbXNJaEwSFizewTfdMg6/FhO
-	 xdQq3lzFAFaxz0XCkWRW+IBS6o9MUMI+aS5smKFJa960i22em5SLaUyfwNIOSYhUlq
-	 1Y2IZGqyN06Vg261dS3UhcgSM1OcNEvXRp4PcgafGLdcf7fAIszWT3SGbxCRLapJX+
-	 3dpLHTbX7Y29EZySNeDDMbQ6hDJejL69Y2F38YJSBHvZ2KuVLKxxGSz4o163csSu9A
-	 /5/+cxzqkNNTw==
+	b=ajrO6BiB2dWoH527PHmHCNmzGf7t7ViDEliEj58litWbS82XJnJgCLHkvl6rkhbae
+	 mFDrr2RyFQAJzLKTXFIYvfJ/qhsDiasyRoaoqa+89otN9H5j84lca3lYul5LXIdHaz
+	 +sps/xlTnyVXcCG3opHmyHNIkz1Cg9NJ3o6r34EF0TCyPHZk1Z9gdrPpaOenlEV3p/
+	 5BNP4OO+9WxB+koreMs8FYfBCum8fRzkrK7KLeVIbHIdtgYmriL28LhrhprI7pRcFT
+	 3DYqsiFdEqM2ZmvA7Tr2R4Gz7k9fapDIKrLAsQl4WbMIQnvBjhj+4vCWWSOfZLB1wj
+	 3yJqC0u7BmBMA==
 From: Will Deacon <will@kernel.org>
-To: catalin.marinas@arm.com,
-	Nilay Vaish <nilayvaish@google.com>
-Cc: mark.rutland@arm.com,
+To: mark.rutland@arm.com,
+	agustinv@codeaurora.org,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: catalin.marinas@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	david@kernel.org,
-	yang@os.amperecomputing.com,
+	linux-arm-msm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
-Date: Sun, 13 Dec 2026 20:15:43 +0000
-Message-ID: <179717995830.1338142.14885347951125843536.b4-ty@kernel.org>
+	linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH] perf: qcom_l3_pmu: Remove CPU hotplug instances on probe failure
+Date: Sun, 13 Dec 2026 20:15:41 +0000
+Message-ID: <179717290416.1217405.3912579053536192823.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211002150.826553-1-nilayvaish@google.com>
-References: <20261211002150.826553-1-nilayvaish@google.com>
+In-Reply-To: <20261126-a35bb25eb5-u21-0@mail.sdu.edu.cn>
+References: <20261126-a35bb25eb5-u21-0@mail.sdu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -82,22 +81,20 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 16:21:50 -0800, Nilay Vaish wrote:
-> hugetlb keeps its MTE state in the folio flags only:
-> folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
-> leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
-> every page of a tagged hugetlb folio fall through to page_mte_tagged(),
-> which tests the per-page flag. That is false for every tail page, so
-> only the tags of the head page are saved and the tags of the rest of the
-> folio are lost across hibernation. page_mte_tagged() also warns when it
-> is called on a hugetlb page.
+On Thu, 26 Nov 2026 16:29:25 +0800, Guangshuo Li wrote:
+> If perf PMU registration fails after CPU hotplug setup, the hotplug
+> callbacks retain a pointer to freed device data. A completed probe also
+> lacks a corresponding removal path.
+> 
+> Remove the hotplug instance on failure and detach it before
+> unregistering the PMU on removal.
 > 
 > [...]
 
-Applied to arm64 (for-next/mm), thanks!
+Applied to arm64 (for-next/perf), thanks!
 
-[1/1] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
-      https://git.kernel.org/arm64/c/f7f07e6f9999
+[1/1] perf: qcom_l3_pmu: Remove CPU hotplug instances on probe failure
+      https://git.kernel.org/arm64/c/23a1ed0a30f8
 
 Cheers,
 -- 
