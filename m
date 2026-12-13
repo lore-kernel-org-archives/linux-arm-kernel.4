@@ -2,64 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36210606A698
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 10:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB56B606A699
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 10:06:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=muUA0Gs/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LX0jIZoD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0cA1VWAX1My7JSLOOhiNWqbJXn7EwlsboAx1kI8Zy58=; b=muUA0Gs/HxSF93
-	9n+om+7jTfrem+L8JVyRhX90ib+r/D1dZVwiSIMBa1AV/hq4RrtXC405D/17Z6N+XZerbwAnSYp2h
-	s7U8YcSmhHQsSrRey0aHuSyXeaNFZVR/0GDhTEAkSNK6zT2Pmh6IluIxTfScze5XGtNPsGh6dt1fc
-	31CUxykCiQeDtWoI4t1CFiwbA/fatvjdvhBh8MHoi1NMIk9FV4w3L6RBqHPBQ1PC6GLU9rEzVT8yC
-	iOTEv3UP9jP0+RoUri2ezLSNNsuqUMuWM5yj2k8Jl3hY5yit9zLM0MZIZLJZahnZvt294dg+ulkDD
-	sNaHAcEIy8rIw9nHNazA==;
+	List-Owner; bh=iOrsUCLrzK6n7CKxnfC/KURkPEKU5Jn9fLe/ESPNXgo=; b=LX0jIZoDzJuDI5
+	5rIZlefs6dCH4fD8EmiH58L0Q6IH2MpXxJFo3pU87Aa4aCDsEMcKt6kJo8UkBPb68HyxXHCGE0NwO
+	uF8rI907lEk1SELJBUTmzJVN4vB1dVWq4EXxMp4yRMprZn86t8l3/gkr+BdM/odwwZ4g5rvx7lRXX
+	KEAHQZPp6SS0qgKeIjiqsTIlByNKSrH6gEjMVDZiOMSUqQ5iD6DUW2RLIzUlqzUnTO7rriu4RSSsO
+	88gH9bh5l3+aDoI3SwsplLsWy9uMJEjA7TUKMyRN5+7D2tXnC5mnX/k12lCS5xElo/hEgr7/dodkv
+	2aJfqcYruOpAH31G61yQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgSH-00000004WRO-1Ivm;
-	Sun, 13 Dec 2026 10:05:21 +0000
-Received: from mail-wm1-f49.google.com ([209.85.128.49])
+	id 1xcgSM-00000004Wd3-23wk;
+	Sun, 13 Dec 2026 10:05:26 +0000
+Received: from mail-wm1-f53.google.com ([209.85.128.53])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRc-00000004VR2-1FKP
+	id 1xcgRf-00000004VWY-30dG
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:42 +0000
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so23298105e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 02:04:39 -0800 (PST)
+	Sun, 13 Dec 2026 10:04:49 +0000
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so6732935e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 02:04:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156278; x=1797761078;
+        d=1e100.net; s=20260707; t=1797156282; x=1797761082;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0cA1VWAX1My7JSLOOhiNWqbJXn7EwlsboAx1kI8Zy58=;
-        b=byLLPsvZ489bRFhBUbST7SaaN3sFJillOZjDSSyaKDynAeSTED7iqBOU0V46TdznF4
-         6i/q+wNexjv/an7gVANYU3T+PQ1xk0NT5KjLPJcz8GYTXKlN271DmWs0la38rgQLQsSD
-         GyXvWIuv9SlLFS/o7rE/Bbi+b+TrPDRGbxGzk44UlpqfzmQECNjmdmLzBKxlZQ/C8kjK
-         Jl8Sb+a7F8sF4+AJOFiYR9IH2tWnn50HP8DekqN6USRRcf3WpWOfF7en2uZKJM3b+WZ2
-         /jwhyKI5DGdhZv7RYzRHoQ2tEqTtOvpSAcxLZWJbwzKdRVU7w5kPeKfkOUO2xDfshdaW
-         jxUA==
-X-Forwarded-Encrypted: i=1; AL+hErGkqBgANJLu0PGyinYRLVQvOBMwwrDjAxM7TGxhJ+jf9xJ0TI+c0wP4JtwKbV589j9jqSJApXrppy2xw7bYqJly@lists.infradead.org
-X-Gm-Message-State: APuU4Z8SyZ7xfSgdxeGK9iaMZXg90DP/XsUVmdmUJuDejAb41fKGb3ic
-	9Cj8jdnr2FIOks9nsR3m34wbW40aGWtHFFEBX16U0cxB1DyboeYxqkI6
-X-Gm-Gg: AZFdTZdDN+WqawdsYwMEKrAixWgbPO199MT4qfIC69fDsFH1pdoUYjggjf0cwywR7qv
-	Wws7bv6FTqVXKLwmZBlmntdyjMWpE3i4tFvy/1XzdaY9j0qhcxxRYBTHV+AnZkwt+WsudCFcWqz
-	KZI8sCyqFefD1T1ltXFEi/UG+KkpIhO3pYA8SnMDIrO+GDteNP6yETsTANC4ID2l9kWrgGkjptC
-	s2Tlomr7+PWPl0cb7nTeE/KOs67+RRdusUbCgfrMam9PylcVXRbY1ZLbIlmsEw7M6OrR9srBhHj
-	8qkw7Qxygiv8jkxBEhz/7rfqsqy8zJCA/llGvkLqalO9pICq2eHgUxyLjWDKlTSEcznmpa11FCm
-	+CJqxu2qoaTsEpHsZEVqHMuXSZRP6Wv69poerTRLb/fEguZkRX1QmZr7md2ehbYi50GGyU1xNGw
-	Fg0U75sW+2etBFG4EQEMwJu2g905QEqhXhHkmQcb7ModTX1Dv3d8Gr/Le8ci+ahNuvD+YaDwcTr
-	cl1UeOqAjDYh9eXVcbtaOi0n3yiDgnum9+ooOdP88KPcuMEtRpUUWPd7Yow/af6G1JqgBP2P3ZI
-	/zEJIhf+O9l7aKrCtchpE7WEtOw01xp/4qgyKaWgtBPxzdO4Z7L8ZQ4DY9YczShUWtPtFQW/hr4
-	Z7yv5TUxhIsY9Dtq+9n96e37C
-X-Received: by 2002:a05:600c:4513:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bc368c02acmr58431775e9.31.1797156278542;
-        Sun, 13 Dec 2026 02:04:38 -0800 (PST)
+        bh=iOrsUCLrzK6n7CKxnfC/KURkPEKU5Jn9fLe/ESPNXgo=;
+        b=CP0fcVrFu1pXPVOQF1sNblA7l8ZULr/vdddc5KIR7HL/z/KD8ovgJiCQfxF1iQHaIs
+         czx6KMr5EvH+zFZGTeYgu3Zb5m3StGOml8z4F1GwUneS2zryh+yZ2wCpZGE7bflwRSXs
+         bZ9G5GE6YkCRjIUCpJfZOKrRGtf2ypPN9CXL1uIhJjOSoAgdjPrAsR8ztW3kLMRVl+uA
+         ibIWOiPpQPIVm5IWeubf9VKRJB2thCYMcj0Ev77h3khrlEQcS9lqg35J+oFFoOTiwWOC
+         Qhn/Ndlrrskd2YOYA1g9ahWssXfjXaL7d2ihUvm68N+u+lJQvECiYsypquUsKwWdgEIg
+         R2UQ==
+X-Forwarded-Encrypted: i=1; AL+hErExhr+/Y5MI30EyZWFwZn/7k4eOVast3azk0qj/Bvvm4VKdaWO0XJzH5rcbvcpmzECZoV0Llxn1bcSbPbT/P0nU@lists.infradead.org
+X-Gm-Message-State: APuU4Z9YF8SEKpM0BeCLVssx9WJa80cV0OcFZLrmmWIqWrnn/x3lEITT
+	CqsyU8j47qPL0fx3C/g/6+QcxcDv24mYW5E4mVjvXyt7LcOjJ+ztUy+2
+X-Gm-Gg: AZFdTZdH0gFtAmb5r4HE0hxgAq18CG63kP2+S75jjTc4Ggxm89IAASCBL5U12BoHryG
+	K8hTpDkgE4sMA37PHNrc6VArKXQ5Zpq4IIvDR04TzxGBTEWoIS3z/tyxiZOCSB7nHDZqZJQNTfX
+	Uq2djTLsNYPeh9eBFk9SNhATSCraVUBGhjCqLVWL/r8u06s2b5Avv4cPc41/OgiplsjPRqfZoTU
+	ieS0zU5+xCfdxzyLEKV5hKmuM0SW1hG9bvrvGsbpFJ0SoH1VHmApL5JOvGFdVxxCwaugKT+kzU3
+	/j4YboHgZfZnj5qP3Q4sFUZ5eg+l5TWQsMzNF5WYLVp6/Byx6NYw5D2XR1u9ORKCIRqOZmjIdYJ
+	jfnhQhiGVR+WZJVg42tKq5VoXp2gCOPDB0gcYnzuO5GwQS9ue3EYDjDPpO3PoViOhp+oEUw2SBi
+	XfgYrDJn8r+eDj9lDCWMkZrAUvfDMHLDbuNr7pf3uQaqeVBZADhcVMGnY6pPeJYfLdYTpYHOYvz
+	ZeFQywxUxgR0VxB9YDUO7nWLnk6jHCNXxNs8Uhb9xirjC57QMIcUYe/Ced7iXw11OmZ/SA7lsXk
+	8pUz+VKJMdnRWKKqo2Q0/48WTxASF+g+9wDMPeaP3gC2lW2SXtHpOj4wtk5hI9cndCM7El+1hHm
+	wh8dlFvK6kVNk7LCR6wMYEZSk
+X-Received: by 2002:a05:600c:a217:b0:4bc:3877:c85e with SMTP id 5b1f17b1804b1-4bc3877cacemr31716605e9.4.1797156281978;
+        Sun, 13 Dec 2026 02:04:41 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:37 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:41 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -91,9 +91,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 12/22] clk: meson: t7: add the video, VPU and HDMI TX clocks
-Date: Sun, 13 Dec 2026 10:04:11 +0000
-Message-ID: <20261213100421.907799-13-tanure@linux.com>
+Subject: [RFC PATCH 15/22] drm/meson: t7: add a cursor plane
+Date: Sun, 13 Dec 2026 10:04:14 +0000
+Message-ID: <20261213100421.907799-16-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -101,8 +101,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_020440_453434_B91FFEE2 
-X-CRM114-Status: GOOD (  16.56  )
+X-CRM114-CacheID: sfid-20261213_020444_545544_82A38DEC 
+X-CRM114-Status: GOOD (  21.00  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,497 +114,250 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The T7 peripheral clock driver does not describe the video clock tree,
-the VPU and VAPB clocks, or the HDMI transmitter clocks. A display
-driver then has to write these registers behind the clock framework.
-The framework sees the clocks as unused, shows wrong rates, and can
-gate them while the display uses them.
+Without a cursor plane, compositors draw the mouse pointer into the
+primary plane, so every pointer move redraws and flips a full frame.
 
-Add these clocks, so the display can set their rates and parents
-through the clock framework.
+Use OSD2 as a 256x256 cursor plane, on blend input 1. Blend input 3
+was tried first and made the whole screen black; the reason is not
+known. The bootloader leaves OSD2 dimmed to black, and the OSD2
+colour matrix must reorder RGB like the OSD1 one, otherwise the
+cursor shows wrong colours.
+
+A legacy cursor update does not wait for the previous flip, so a new
+flip event can replace one that is still pending; complete the older
+one then.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/clk/meson/Kconfig          |   1 +
- drivers/clk/meson/t7-peripherals.c | 415 +++++++++++++++++++++++++++++
- 2 files changed, 416 insertions(+)
+ drivers/gpu/drm/meson/meson_t7.h     | 18 +++++++-
+ drivers/gpu/drm/meson/meson_t7_drv.c | 61 ++++++++++++++++++++++++----
+ 2 files changed, 71 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/clk/meson/Kconfig b/drivers/clk/meson/Kconfig
-index 43de3653afc3..15f1c7086734 100644
---- a/drivers/clk/meson/Kconfig
-+++ b/drivers/clk/meson/Kconfig
-@@ -280,6 +280,7 @@ config COMMON_CLK_T7_PERIPHERALS
- 	select COMMON_CLK_MESON_REGMAP
- 	select COMMON_CLK_MESON_CLKC_UTILS
- 	select COMMON_CLK_MESON_DUALDIV
-+	select COMMON_CLK_MESON_VID_PLL_DIV
- 	imply COMMON_CLK_SCMI
- 	imply COMMON_CLK_T7_PLL
- 	help
-diff --git a/drivers/clk/meson/t7-peripherals.c b/drivers/clk/meson/t7-peripherals.c
-index 2f429ea86796..b219e2a026d0 100644
---- a/drivers/clk/meson/t7-peripherals.c
-+++ b/drivers/clk/meson/t7-peripherals.c
-@@ -9,6 +9,7 @@
- #include "clk-dualdiv.h"
- #include "clk-regmap.h"
- #include "meson-clkc-utils.h"
-+#include "vid-pll-div.h"
- #include <dt-bindings/clock/amlogic,t7-peripherals-clkc.h>
+diff --git a/drivers/gpu/drm/meson/meson_t7.h b/drivers/gpu/drm/meson/meson_t7.h
+index 9a6aec48a381..89b005bc1367 100644
+--- a/drivers/gpu/drm/meson/meson_t7.h
++++ b/drivers/gpu/drm/meson/meson_t7.h
+@@ -35,6 +35,17 @@ struct regmap;
+ #define VIU_OSD1_FIFO_CTRL_STAT		0x1a2b
+ #define VIU_OSD1_MALI_UNPACK_CTRL	0x1a2f
+ #define VIU_OSD2_CTRL_STAT		0x1a30
++#define VIU_OSD2_BLK0_CFG_W0		0x1a3b
++#define VIU_OSD2_BLK0_CFG_W1		0x1a3c
++#define VIU_OSD2_BLK0_CFG_W2		0x1a3d
++#define VIU_OSD2_BLK0_CFG_W3		0x1a3e
++#define VIU_OSD2_FIFO_CTRL_STAT		0x1a4b
++#define VIU_OSD2_CTRL_STAT2		0x1a4d
++#define VIU_OSD2_BLK0_CFG_W4		0x1a64
++#define VIU_OSD2_BLK1_CFG_W4		0x1a65
++#define VIU_OSD2_BLK2_CFG_W4		0x1a66
++#define VIU_OSD2_MALI_UNPACK_CTRL	0x1abd
++#define VIU_OSD2_DIMM_CTRL		0x1acf
+ #define VIU_OSD1_DIMM_CTRL		0x1adf
+ #define VIU_OSD3_CTRL_STAT		0x3d80
+ #define VIU_OSD4_CTRL_STAT		0x3dc0
+@@ -43,6 +54,7 @@ struct regmap;
+ #define MALI_AFBCD1_TOP_CTRL		0x1a55
+ #define MALI_AFBCD2_TOP_CTRL		0x1a56
+ #define VPP_OSD1_SCALE_CTRL		0x1a73
++#define VPP_OSD2_SCALE_CTRL		0x1a74
+ #define VPP_VD1_DSC_CTRL		0x1a83
+ #define VPP_VD2_DSC_CTRL		0x1a84
+ #define VPP_VD3_DSC_CTRL		0x1a85
+@@ -50,6 +62,8 @@ struct regmap;
+ #define VIU_OSD_BLEND_CTRL		0x39b0
+ #define VIU_OSD_BLEND_DIN0_SCOPE_H	0x39b1
+ #define VIU_OSD_BLEND_DIN0_SCOPE_V	0x39b2
++#define VIU_OSD_BLEND_DIN1_SCOPE_H	0x39b3
++#define VIU_OSD_BLEND_DIN1_SCOPE_V	0x39b4
+ #define VIU_OSD_BLEND_DUMMY_DATA0	0x39b9
+ #define VIU_OSD_BLEND_DUMMY_ALPHA	0x39ba
+ #define VIU_OSD_BLEND_BLEND0_SIZE	0x39bb
+@@ -59,6 +73,7 @@ struct regmap;
+ #define OSD1_HDR2_MATRIXO_EN_CTRL	0x38dc
  
- #define RTC_BY_OSCIN_CTRL0	0x8
-@@ -28,8 +29,19 @@
- #define DSPB_CLK_CTRL0		0xa0
- #define CLK12_24_CTRL		0xa8
- #define ANAKIN_CLK_CTRL		0xac
-+#define VID_CLK0_CTRL		0xc0
-+#define VID_CLK0_CTRL2		0xc4
-+#define VID_CLK0_DIV		0xc8
-+#define VIID_CLK0_DIV		0xcc
-+#define ENC0_HDMI_CLK_CTRL	0xd4
-+#define ENC_HDMI_CLK_CTRL	0xdc
-+#define HDMI_CLK_CTRL		0xe0
-+#define VPU_CLK_CTRL		0xe8
-+#define VAPBCLK_CTRL		0xfc
- #define MIPI_CSI_PHY_CLK_CTRL	0x10c
- #define MIPI_ISP_CLK_CTRL	0x110
-+#define HTX_CLK_CTRL0		0x11c
-+#define HTX_CLK_CTRL1		0x120
- #define TS_CLK_CTRL		0x158
- #define MALI_CLK_CTRL		0x15c
- #define ETH_CLK_CTRL		0x164
-@@ -46,6 +58,7 @@
- #define PWM_CLK_AO_GH_CTRL	0x1ac
- #define SPICC_CLK_CTRL1		0x1c0
- #define SPICC_CLK_CTRL2		0x1c4
-+#define HDMI_VID_PLL_CLK_DIV	0x204
+ #define T7_VPP_OSD_SC_CTRL0		0x5a08
++#define T7_OSD2_SC_CTRL0		0x5a48
  
- #define T7_COMP_SEL(_name, _reg, _shift, _mask, _pdata) \
- 	MESON_COMP_SEL(t7_, _name, _reg, _shift, _mask, _pdata, NULL, 0, 0)
-@@ -1023,6 +1036,347 @@ static T7_SYS_PCLK(sys_pwm_ab,		SYS_CLK_EN0_REG3, 7,	0);
- static T7_SYS_PCLK(sys_pwm_cd,		SYS_CLK_EN0_REG3, 8,	0);
- static T7_SYS_PCLK(sys_pwm_ef,		SYS_CLK_EN0_REG3, 9,	0);
+ /* VPP */
+ #define VPP_PREBLEND_H_SIZE		0x1d20
+@@ -75,6 +90,7 @@ struct regmap;
+ #define OSD1_BLEND_SRC_CTRL		0x1dfd
  
-+static struct clk_regmap t7_hdmi_vid_pll_div = {
-+	.data = &(struct meson_vid_pll_div_data){
-+		.val = {
-+			.reg_off = HDMI_VID_PLL_CLK_DIV,
-+			.shift   = 0,
-+			.width   = 15,
-+		},
-+		.preset = {
-+			.reg_off = HDMI_VID_PLL_CLK_DIV,
-+			.shift   = 15,
-+			.width   = 1,
-+		},
-+		.sel = {
-+			.reg_off = HDMI_VID_PLL_CLK_DIV,
-+			.shift   = 16,
-+			.width   = 2,
-+		},
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "hdmi_vid_pll_div",
-+		.ops = &meson_vid_pll_div_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "hdmi_pll",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
-+static struct clk_regmap t7_hdmi_vid_pll_sel = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = HDMI_VID_PLL_CLK_DIV,
-+		.mask = 0x1,
-+		.shift = 18,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "hdmi_vid_pll_sel",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_data = (const struct clk_parent_data []) {
-+			{ .hw = &t7_hdmi_vid_pll_div.hw },
-+			{ .fw_name = "hdmi_pll", },
-+		},
-+		.num_parents = 2,
-+		.flags = CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
-+
-+static struct clk_regmap t7_hdmi_vid_pll = {
-+	.data = &(struct clk_regmap_gate_data){
-+		.offset = HDMI_VID_PLL_CLK_DIV,
-+		.bit_idx = 19,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "hdmi_vid_pll",
-+		.ops = &clk_regmap_gate_ops,
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_hdmi_vid_pll_sel.hw
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+	},
-+};
-+
-+static struct clk_regmap t7_vid_pll_sel = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = HDMI_VID_PLL_CLK_DIV,
-+		.mask = 0x1,
-+		.shift = 24,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vid_pll_sel",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_data = (const struct clk_parent_data []) {
-+			{ .fw_name = "vid_pll0", },
-+			{ .hw = &t7_hdmi_vid_pll.hw },
-+		},
-+		.num_parents = 2,
-+		.flags = CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
-+
-+static const struct clk_parent_data t7_vclk_parents[] = {
-+	{ .hw = &t7_vid_pll_sel.hw },
-+	{ .fw_name = "gp0", },
-+	{ .fw_name = "hifi", },
-+	{ .fw_name = "mpll1", },
-+	{ .fw_name = "fdiv3", },
-+	{ .fw_name = "fdiv4", },
-+	{ .fw_name = "fdiv5", },
-+	{ .fw_name = "fdiv7", },
-+};
-+
-+static struct clk_regmap t7_vclk_sel = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = VID_CLK0_CTRL,
-+		.mask = 0x7,
-+		.shift = 16,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vclk_sel",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_data = t7_vclk_parents,
-+		.num_parents = ARRAY_SIZE(t7_vclk_parents),
-+		.flags = CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
-+
-+static struct clk_regmap t7_vclk_div = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = VID_CLK0_DIV,
-+		.shift = 0,
-+		.width = 8,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vclk_div",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_hws = (const struct clk_hw *[]) { &t7_vclk_sel.hw },
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+	},
-+};
-+
-+static struct clk_regmap t7_vclk = {
-+	.data = &(struct clk_regmap_gate_data){
-+		.offset = VID_CLK0_CTRL,
-+		.bit_idx = 19,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "vclk",
-+		.ops = &clk_regmap_gate_ops,
-+		.parent_hws = (const struct clk_hw *[]) { &t7_vclk_div.hw },
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+	},
-+};
-+
-+#define T7_VCLK_GATE(_name, _bit)					\
-+static struct clk_regmap t7_##_name = {					\
-+	.data = &(struct clk_regmap_gate_data){				\
-+		.offset = VID_CLK0_CTRL,				\
-+		.bit_idx = (_bit),					\
-+	},								\
-+	.hw.init = &(struct clk_init_data) {				\
-+		.name = #_name,						\
-+		.ops = &clk_regmap_gate_ops,				\
-+		.parent_hws = (const struct clk_hw *[]) { &t7_vclk.hw },\
-+		.num_parents = 1,					\
-+		.flags = CLK_SET_RATE_PARENT,				\
-+	},								\
-+}
-+
-+T7_VCLK_GATE(vclk_div1, 0);
-+T7_VCLK_GATE(vclk_div2_en, 1);
-+T7_VCLK_GATE(vclk_div4_en, 2);
-+T7_VCLK_GATE(vclk_div6_en, 3);
-+T7_VCLK_GATE(vclk_div12_en, 4);
-+
-+#define T7_VCLK_FIXED_DIV(_name, _div)					\
-+static struct clk_fixed_factor t7_##_name = {				\
-+	.mult = 1,							\
-+	.div = (_div),							\
-+	.hw.init = &(struct clk_init_data){				\
-+		.name = #_name,						\
-+		.ops = &clk_fixed_factor_ops,				\
-+		.parent_hws = (const struct clk_hw *[]) {		\
-+			&t7_##_name##_en.hw				\
-+		},							\
-+		.num_parents = 1,					\
-+		.flags = CLK_SET_RATE_PARENT,				\
-+	},								\
-+}
-+
-+T7_VCLK_FIXED_DIV(vclk_div2, 2);
-+T7_VCLK_FIXED_DIV(vclk_div4, 4);
-+T7_VCLK_FIXED_DIV(vclk_div6, 6);
-+T7_VCLK_FIXED_DIV(vclk_div12, 12);
-+
-+static const struct clk_hw *t7_vclk_div_hws[] = {
-+	&t7_vclk_div1.hw,
-+	&t7_vclk_div2.hw,
-+	&t7_vclk_div4.hw,
-+	&t7_vclk_div6.hw,
-+	&t7_vclk_div12.hw,
-+};
-+
-+#define T7_VCLK_LEAF(_name, _reg, _shift, _bit)				\
-+static struct clk_regmap t7_##_name##_sel = {				\
-+	.data = &(struct clk_regmap_mux_data){				\
-+		.offset = (_reg),					\
-+		.mask = 0xf,						\
-+		.shift = (_shift),					\
-+	},								\
-+	.hw.init = &(struct clk_init_data){				\
-+		.name = #_name "_sel",					\
-+		.ops = &clk_regmap_mux_ops,				\
-+		.parent_hws = t7_vclk_div_hws,				\
-+		.num_parents = ARRAY_SIZE(t7_vclk_div_hws),		\
-+		.flags = CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT,\
-+	},								\
-+};									\
-+static struct clk_regmap t7_##_name = {					\
-+	.data = &(struct clk_regmap_gate_data){				\
-+		.offset = VID_CLK0_CTRL2,				\
-+		.bit_idx = (_bit),					\
-+	},								\
-+	.hw.init = &(struct clk_init_data) {				\
-+		.name = #_name,						\
-+		.ops = &clk_regmap_gate_ops,				\
-+		.parent_hws = (const struct clk_hw *[]) {		\
-+			&t7_##_name##_sel.hw				\
-+		},							\
-+		.num_parents = 1,					\
-+		.flags = CLK_SET_RATE_PARENT,				\
-+	},								\
-+}
-+
-+T7_VCLK_LEAF(cts_encp, VID_CLK0_DIV, 24, 2);
-+T7_VCLK_LEAF(cts_encl, VIID_CLK0_DIV, 12, 3);
-+T7_VCLK_LEAF(hdmi_tx, HDMI_CLK_CTRL, 16, 5);
-+T7_VCLK_LEAF(hdmi_tx_fe, HDMI_CLK_CTRL, 20, 9);
-+T7_VCLK_LEAF(hdmi_tx_pnx, ENC0_HDMI_CLK_CTRL, 24, 10);
-+
-+/*
-+ * Last stage before the HDMI transmitter: a source select, a divider and a
-+ * gate for each of its pixel, front end and PNX clocks. Source 0 is the
-+ * encoder 0 clock above; the encoder 2 clocks are not described.
-+ */
-+#define T7_HDMITX_OUT(_name, _parent, _shift)				\
-+static const struct clk_parent_data t7_##_name##_parents[] = {		\
-+	{ .hw = &t7_##_parent.hw },					\
-+};									\
-+static MESON_COMP_SEL(t7_, _name, ENC_HDMI_CLK_CTRL, (_shift) + 5, 0x3,	\
-+		      t7_##_name##_parents, NULL, 0,			\
-+		      CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT);	\
-+static T7_COMP_DIV(_name, ENC_HDMI_CLK_CTRL, (_shift), 4);		\
-+static T7_COMP_GATE(_name, ENC_HDMI_CLK_CTRL, (_shift) + 4, 0)
-+
-+T7_HDMITX_OUT(hdmitx_pixel, hdmi_tx, 0);
-+T7_HDMITX_OUT(hdmitx_fe, hdmi_tx_fe, 8);
-+T7_HDMITX_OUT(hdmitx_pnx, hdmi_tx_pnx, 16);
-+
-+static const struct clk_parent_data t7_hdmitx_parents[] = {
-+	{ .fw_name = "xtal", },
-+	{ .fw_name = "fdiv4", },
-+	{ .fw_name = "fdiv3", },
-+	{ .fw_name = "fdiv5", },
-+};
-+
-+static MESON_COMP_SEL(t7_, hdmitx_sys, HDMI_CLK_CTRL, 9, 0x3, t7_hdmitx_parents,
-+		      NULL, 0, CLK_SET_RATE_NO_REPARENT);
-+static T7_COMP_DIV(hdmitx_sys, HDMI_CLK_CTRL, 0, 7);
-+static T7_COMP_GATE(hdmitx_sys, HDMI_CLK_CTRL, 8, 0);
-+
-+static MESON_COMP_SEL(t7_, hdmitx_prif, HTX_CLK_CTRL0, 9, 0x3, t7_hdmitx_parents,
-+		      NULL, 0, CLK_SET_RATE_NO_REPARENT);
-+static T7_COMP_DIV(hdmitx_prif, HTX_CLK_CTRL0, 0, 7);
-+static T7_COMP_GATE(hdmitx_prif, HTX_CLK_CTRL0, 8, 0);
-+
-+static MESON_COMP_SEL(t7_, hdmitx_200m, HTX_CLK_CTRL0, 25, 0x3, t7_hdmitx_parents,
-+		      NULL, 0, CLK_SET_RATE_NO_REPARENT);
-+static T7_COMP_DIV(hdmitx_200m, HTX_CLK_CTRL0, 16, 7);
-+static T7_COMP_GATE(hdmitx_200m, HTX_CLK_CTRL0, 24, 0);
-+
-+static MESON_COMP_SEL(t7_, hdmitx_aud, HTX_CLK_CTRL1, 9, 0x3, t7_hdmitx_parents,
-+		      NULL, 0, CLK_SET_RATE_NO_REPARENT);
-+static T7_COMP_DIV(hdmitx_aud, HTX_CLK_CTRL1, 0, 7);
-+static T7_COMP_GATE(hdmitx_aud, HTX_CLK_CTRL1, 8, 0);
-+
-+static const struct clk_parent_data t7_vpu_parents[] = {
-+	{ .fw_name = "fdiv3", },
-+	{ .fw_name = "fdiv4", },
-+	{ .fw_name = "fdiv5", },
-+	{ .fw_name = "fdiv7", },
-+	{ .fw_name = "mpll1", },
-+	{ .hw = &t7_vid_pll_sel.hw },
-+	{ .fw_name = "hifi", },
-+	{ .fw_name = "gp0", },
-+};
-+
-+static T7_COMP_SEL(vpu_0, VPU_CLK_CTRL, 9, 0x7, t7_vpu_parents);
-+static T7_COMP_DIV(vpu_0, VPU_CLK_CTRL, 0, 7);
-+static T7_COMP_GATE(vpu_0, VPU_CLK_CTRL, 8, CLK_SET_RATE_GATE);
-+
-+static T7_COMP_SEL(vpu_1, VPU_CLK_CTRL, 25, 0x7, t7_vpu_parents);
-+static T7_COMP_DIV(vpu_1, VPU_CLK_CTRL, 16, 7);
-+static T7_COMP_GATE(vpu_1, VPU_CLK_CTRL, 24, CLK_SET_RATE_GATE);
-+
-+static struct clk_regmap t7_vpu = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = VPU_CLK_CTRL,
-+		.mask = 0x1,
-+		.shift = 31,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vpu",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_vpu_0.hw,
-+			&t7_vpu_1.hw,
-+		},
-+		.num_parents = 2,
-+		.flags = CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
-+
-+static const struct clk_parent_data t7_vapb_parents[] = {
-+	{ .fw_name = "fdiv4", },
-+	{ .fw_name = "fdiv3", },
-+	{ .fw_name = "fdiv5", },
-+	{ .fw_name = "fdiv7", },
-+	{ .fw_name = "mpll1", },
-+	{ .hw = &t7_vid_pll_sel.hw },
-+	{ .fw_name = "mpll2", },
-+	{ .fw_name = "fdiv2p5", },
-+};
-+
-+static T7_COMP_SEL(vapb_0, VAPBCLK_CTRL, 9, 0x7, t7_vapb_parents);
-+static T7_COMP_DIV(vapb_0, VAPBCLK_CTRL, 0, 7);
-+static T7_COMP_GATE(vapb_0, VAPBCLK_CTRL, 8, CLK_SET_RATE_GATE);
-+
-+static T7_COMP_SEL(vapb_1, VAPBCLK_CTRL, 25, 0x7, t7_vapb_parents);
-+static T7_COMP_DIV(vapb_1, VAPBCLK_CTRL, 16, 7);
-+static T7_COMP_GATE(vapb_1, VAPBCLK_CTRL, 24, CLK_SET_RATE_GATE);
-+
-+static struct clk_regmap t7_vapb = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = VAPBCLK_CTRL,
-+		.mask = 0x1,
-+		.shift = 31,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vapb",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_vapb_0.hw,
-+			&t7_vapb_1.hw,
-+		},
-+		.num_parents = 2,
-+		.flags = CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
-+
- /* Array of all clocks registered by this provider */
- static struct clk_hw *t7_peripherals_hw_clks[] = {
- 	[CLKID_RTC_DUALDIV_IN]		= &t7_rtc_dualdiv_in.hw,
-@@ -1243,6 +1597,67 @@ static struct clk_hw *t7_peripherals_hw_clks[] = {
- 	[CLKID_SYS_PWM_AB]		= &t7_sys_pwm_ab.hw,
- 	[CLKID_SYS_PWM_CD]		= &t7_sys_pwm_cd.hw,
- 	[CLKID_SYS_PWM_EF]		= &t7_sys_pwm_ef.hw,
-+	[CLKID_HDMI_VID_PLL_DIV]	= &t7_hdmi_vid_pll_div.hw,
-+	[CLKID_HDMI_VID_PLL_SEL]	= &t7_hdmi_vid_pll_sel.hw,
-+	[CLKID_HDMI_VID_PLL]	= &t7_hdmi_vid_pll.hw,
-+	[CLKID_VID_PLL_SEL]	= &t7_vid_pll_sel.hw,
-+	[CLKID_VCLK_SEL]	= &t7_vclk_sel.hw,
-+	[CLKID_VCLK_DIV]	= &t7_vclk_div.hw,
-+	[CLKID_VCLK]		= &t7_vclk.hw,
-+	[CLKID_VCLK_DIV1]	= &t7_vclk_div1.hw,
-+	[CLKID_VCLK_DIV2_EN]	= &t7_vclk_div2_en.hw,
-+	[CLKID_VCLK_DIV4_EN]	= &t7_vclk_div4_en.hw,
-+	[CLKID_VCLK_DIV6_EN]	= &t7_vclk_div6_en.hw,
-+	[CLKID_VCLK_DIV12_EN]	= &t7_vclk_div12_en.hw,
-+	[CLKID_VCLK_DIV2]	= &t7_vclk_div2.hw,
-+	[CLKID_VCLK_DIV4]	= &t7_vclk_div4.hw,
-+	[CLKID_VCLK_DIV6]	= &t7_vclk_div6.hw,
-+	[CLKID_VCLK_DIV12]	= &t7_vclk_div12.hw,
-+	[CLKID_CTS_ENCP_SEL]	= &t7_cts_encp_sel.hw,
-+	[CLKID_CTS_ENCP]	= &t7_cts_encp.hw,
-+	[CLKID_HDMI_TX_SEL]	= &t7_hdmi_tx_sel.hw,
-+	[CLKID_HDMI_TX]		= &t7_hdmi_tx.hw,
-+	[CLKID_HDMI_TX_FE_SEL]	= &t7_hdmi_tx_fe_sel.hw,
-+	[CLKID_HDMI_TX_FE]	= &t7_hdmi_tx_fe.hw,
-+	[CLKID_HDMITX_SYS_SEL]	= &t7_hdmitx_sys_sel.hw,
-+	[CLKID_HDMITX_SYS_DIV]	= &t7_hdmitx_sys_div.hw,
-+	[CLKID_HDMITX_SYS]	= &t7_hdmitx_sys.hw,
-+	[CLKID_HDMITX_PRIF_SEL]	= &t7_hdmitx_prif_sel.hw,
-+	[CLKID_HDMITX_PRIF_DIV]	= &t7_hdmitx_prif_div.hw,
-+	[CLKID_HDMITX_PRIF]	= &t7_hdmitx_prif.hw,
-+	[CLKID_HDMITX_200M_SEL]	= &t7_hdmitx_200m_sel.hw,
-+	[CLKID_HDMITX_200M_DIV]	= &t7_hdmitx_200m_div.hw,
-+	[CLKID_HDMITX_200M]	= &t7_hdmitx_200m.hw,
-+	[CLKID_HDMITX_AUD_SEL]	= &t7_hdmitx_aud_sel.hw,
-+	[CLKID_HDMITX_AUD_DIV]	= &t7_hdmitx_aud_div.hw,
-+	[CLKID_HDMITX_AUD]	= &t7_hdmitx_aud.hw,
-+	[CLKID_VPU_0_SEL]	= &t7_vpu_0_sel.hw,
-+	[CLKID_VPU_0_DIV]	= &t7_vpu_0_div.hw,
-+	[CLKID_VPU_0]		= &t7_vpu_0.hw,
-+	[CLKID_VPU_1_SEL]	= &t7_vpu_1_sel.hw,
-+	[CLKID_VPU_1_DIV]	= &t7_vpu_1_div.hw,
-+	[CLKID_VPU_1]		= &t7_vpu_1.hw,
-+	[CLKID_VPU]		= &t7_vpu.hw,
-+	[CLKID_VAPB_0_SEL]	= &t7_vapb_0_sel.hw,
-+	[CLKID_VAPB_0_DIV]	= &t7_vapb_0_div.hw,
-+	[CLKID_VAPB_0]		= &t7_vapb_0.hw,
-+	[CLKID_VAPB_1_SEL]	= &t7_vapb_1_sel.hw,
-+	[CLKID_VAPB_1_DIV]	= &t7_vapb_1_div.hw,
-+	[CLKID_VAPB_1]		= &t7_vapb_1.hw,
-+	[CLKID_VAPB]		= &t7_vapb.hw,
-+	[CLKID_CTS_ENCL_SEL]	= &t7_cts_encl_sel.hw,
-+	[CLKID_CTS_ENCL]	= &t7_cts_encl.hw,
-+	[CLKID_HDMI_TX_PNX_SEL]	= &t7_hdmi_tx_pnx_sel.hw,
-+	[CLKID_HDMI_TX_PNX]	= &t7_hdmi_tx_pnx.hw,
-+	[CLKID_HDMITX_PIXEL_SEL]	= &t7_hdmitx_pixel_sel.hw,
-+	[CLKID_HDMITX_PIXEL_DIV]	= &t7_hdmitx_pixel_div.hw,
-+	[CLKID_HDMITX_PIXEL]	= &t7_hdmitx_pixel.hw,
-+	[CLKID_HDMITX_FE_SEL]	= &t7_hdmitx_fe_sel.hw,
-+	[CLKID_HDMITX_FE_DIV]	= &t7_hdmitx_fe_div.hw,
-+	[CLKID_HDMITX_FE]	= &t7_hdmitx_fe.hw,
-+	[CLKID_HDMITX_PNX_SEL]	= &t7_hdmitx_pnx_sel.hw,
-+	[CLKID_HDMITX_PNX_DIV]	= &t7_hdmitx_pnx_div.hw,
-+	[CLKID_HDMITX_PNX]	= &t7_hdmitx_pnx.hw,
+ #define VPP_WRAP_OSD1_MATRIX		0x3d60
++#define VPP_WRAP_OSD2_MATRIX		0x3d70
+ #define WRAP_MATRIX_COEF00_01		0x0
+ #define WRAP_MATRIX_COEF02_10		0x1
+ #define WRAP_MATRIX_COEF11_12		0x2
+@@ -216,7 +232,7 @@ struct t7_osd_state {
+ 	u32 scope_v;
  };
  
- static const struct meson_clkc_data t7_peripherals_data = {
+-#define T7_NUM_OSD	1
++#define T7_NUM_OSD	2
+ 
+ #define T7_NUM_VID_CLKS	5
+ 
+diff --git a/drivers/gpu/drm/meson/meson_t7_drv.c b/drivers/gpu/drm/meson/meson_t7_drv.c
+index c55f32c646d4..6d418046b0c1 100644
+--- a/drivers/gpu/drm/meson/meson_t7_drv.c
++++ b/drivers/gpu/drm/meson/meson_t7_drv.c
+@@ -58,6 +58,8 @@
+ #define OSD_BLEND_HOLD_LINES(n)		((u32)(n) << 29)
+ #define OSD_BLEND_SCOPE_NONE		0xffffffff
+ 
++#define T7_CURSOR_SIZE			256
++
+ #define VENC_INTCTRL_ENCP_VSYNC_EN	BIT(9)
+ 
+ #define OSD1_HDR2_TOP_EN		BIT(13)
+@@ -107,7 +109,27 @@ static const struct t7_osd t7_osd1 = {
+ 	.id = 0,
+ };
+ 
+-static const struct t7_osd *const t7_osds[T7_NUM_OSD] = { &t7_osd1 };
++static const struct t7_osd t7_osd2 = {
++	.ctrl_stat = VIU_OSD2_CTRL_STAT,
++	.ctrl_stat2 = VIU_OSD2_CTRL_STAT2,
++	.blk0_cfg_w0 = VIU_OSD2_BLK0_CFG_W0,
++	.blk0_cfg_w1 = VIU_OSD2_BLK0_CFG_W1,
++	.blk0_cfg_w2 = VIU_OSD2_BLK0_CFG_W2,
++	.blk0_cfg_w3 = VIU_OSD2_BLK0_CFG_W3,
++	.blk0_cfg_w4 = VIU_OSD2_BLK0_CFG_W4,
++	.blk1_cfg_w4 = VIU_OSD2_BLK1_CFG_W4,
++	.blk2_cfg_w4 = VIU_OSD2_BLK2_CFG_W4,
++	.fifo_ctrl_stat = VIU_OSD2_FIFO_CTRL_STAT,
++	.mali_unpack_ctrl = VIU_OSD2_MALI_UNPACK_CTRL,
++	.dimm_ctrl = VIU_OSD2_DIMM_CTRL,
++	.wrap = VPP_WRAP_OSD2_MATRIX,
++	.scope_h = VIU_OSD_BLEND_DIN1_SCOPE_H,
++	.scope_v = VIU_OSD_BLEND_DIN1_SCOPE_V,
++	.din = 1,
++	.id = 1,
++};
++
++static const struct t7_osd *const t7_osds[T7_NUM_OSD] = { &t7_osd1, &t7_osd2 };
+ 
+ static void t7_osd_disable(struct meson_t7_drm *t7, const struct t7_osd *osd)
+ {
+@@ -265,7 +287,9 @@ static void t7_vpp_init(struct meson_t7_drm *t7)
+ 	t7_vpu_bits(t7, MALI_AFBCD2_TOP_CTRL, 0, 20, 1);
+ 
+ 	t7_vpu_bits(t7, VPP_OSD1_SCALE_CTRL, 2, 0, 3);
++	t7_vpu_bits(t7, VPP_OSD2_SCALE_CTRL, 3, 0, 3);
+ 	t7_vpu_write(t7, T7_VPP_OSD_SC_CTRL0, 0);
++	t7_vpu_write(t7, T7_OSD2_SC_CTRL0, 0);
+ 
+ 	t7_osd1_hdr2_bypass(t7);
+ 	t7_osd_matrix_set(t7, false);
+@@ -280,10 +304,11 @@ static void t7_vpp_init(struct meson_t7_drm *t7)
+ 	t7_vpu_write(t7, VIU_OSD_BLEND_CTRL,
+ 		     OSD_BLEND_HOLD_LINES(4) | OSD_BLEND2_PREMULT |
+ 		     OSD_BLEND_DIN_MUX(0, 1) |
+-		     OSD_BLEND_DIN_MUX(1, OSD_BLEND_DIN_NONE) |
++		     OSD_BLEND_DIN_MUX(1, 2) |
+ 		     OSD_BLEND_DIN_MUX(2, OSD_BLEND_DIN_NONE) |
+ 		     OSD_BLEND_DIN_MUX(3, OSD_BLEND_DIN_NONE));
+ 	t7_osd_disable(t7, &t7_osd1);
++	t7_osd_disable(t7, &t7_osd2);
+ 	t7_vpu_write(t7, VIU_OSD_BLEND_DUMMY_DATA0, 0);
+ 	t7_vpu_write(t7, VIU_OSD_BLEND_DUMMY_ALPHA, 0);
+ 
+@@ -327,6 +352,7 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
+ 				 struct drm_atomic_commit *state)
+ {
+ 	struct drm_plane_state *ps = drm_atomic_get_new_plane_state(state, plane);
++	bool cursor = plane->type == DRM_PLANE_TYPE_CURSOR;
+ 	struct drm_crtc_state *cs = NULL;
+ 	int ret;
+ 
+@@ -334,8 +360,7 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
+ 		cs = drm_atomic_get_new_crtc_state(state, ps->crtc);
+ 
+ 	ret = drm_atomic_helper_check_plane_state(ps, cs, DRM_PLANE_NO_SCALING,
+-						  DRM_PLANE_NO_SCALING, false,
+-						  true);
++						  DRM_PLANE_NO_SCALING, cursor, true);
+ 	if (ret || !ps->visible)
+ 		return ret;
+ 
+@@ -343,6 +368,10 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
+ 	if (ps->fb->offsets[0] & 0xf || ps->fb->pitches[0] & 0xf)
+ 		return -EINVAL;
+ 
++	if (cursor && (drm_rect_width(&ps->src) >> 16 > T7_CURSOR_SIZE ||
++		       drm_rect_height(&ps->src) >> 16 > T7_CURSOR_SIZE))
++		return -EINVAL;
++
+ 	return 0;
+ }
+ 
+@@ -544,6 +573,7 @@ static void t7_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	drm_crtc_vblank_off(crtc);
+ 
++	t7_osd_disable(t7, &t7_osd2);
+ 	t7_osd_disable(t7, &t7_osd1);
+ 	t7_vpu_write(t7, VPU_HDMI_SETTING, 0);
+ 	t7_vpu_write(t7, ENCP_VIDEO_EN, 0);
+@@ -588,8 +618,16 @@ static void t7_crtc_atomic_flush(struct drm_crtc *crtc,
+ 		drm_crtc_vblank_put(crtc);
+ 	t7->vbl_held = true;
+ 
+-	if (event)
++	/*
++	 * A legacy cursor update does not wait for the previous flip, so an
++	 * older event can still be pending here. Its frame is replaced by
++	 * this one, so complete it now.
++	 */
++	if (event) {
++		if (t7->event)
++			drm_crtc_send_vblank_event(crtc, t7->event);
+ 		t7->event = event;
++	}
+ 	spin_unlock_irq(&crtc->dev->event_lock);
+ }
+ 
+@@ -893,7 +931,7 @@ static struct drm_plane *t7_plane_create(struct meson_t7_drm *t7,
+ static int t7_kms_init(struct meson_t7_drm *t7)
+ {
+ 	struct drm_device *drm = &t7->drm;
+-	struct drm_plane *primary;
++	struct drm_plane *primary, *cursor;
+ 	int ret;
+ 
+ 	ret = drmm_mode_config_init(drm);
+@@ -904,6 +942,8 @@ static int t7_kms_init(struct meson_t7_drm *t7)
+ 	drm->mode_config.min_height = 64;
+ 	drm->mode_config.max_width = 4096;
+ 	drm->mode_config.max_height = 4096;
++	drm->mode_config.cursor_width = T7_CURSOR_SIZE;
++	drm->mode_config.cursor_height = T7_CURSOR_SIZE;
+ 	drm->mode_config.funcs = &t7_mode_config_funcs;
+ 	drm->mode_config.helper_private = &t7_mode_config_helpers;
+ 
+@@ -913,7 +953,14 @@ static int t7_kms_init(struct meson_t7_drm *t7)
+ 	if (IS_ERR(primary))
+ 		return PTR_ERR(primary);
+ 
+-	ret = drmm_crtc_init_with_planes(drm, &t7->crtc, primary, NULL,
++	cursor = t7_plane_create(t7, &t7_osd2, DRM_PLANE_TYPE_CURSOR,
++				 BIT(DRM_MODE_BLEND_PIXEL_NONE) |
++				 BIT(DRM_MODE_BLEND_PREMULTI) |
++				 BIT(DRM_MODE_BLEND_COVERAGE));
++	if (IS_ERR(cursor))
++		return PTR_ERR(cursor);
++
++	ret = drmm_crtc_init_with_planes(drm, &t7->crtc, primary, cursor,
+ 					 &t7_crtc_funcs, "venc0");
+ 	if (ret)
+ 		return ret;
 -- 
 2.56.1
 
