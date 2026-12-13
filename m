@@ -2,108 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40504606A6A0
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D493606A69E
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SSDYQeKt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wU+eZfSm;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mTdH8AMV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KQOmj7h+JQpU093g9+Y25Yn1NX2xEHTXiXSFs64yfUc=; b=SSDYQeKtbTcNfy
-	ohmViXwQ8Ji2YGN50NMJ1QDxLhoD+bJD5orD1ycHM6XvLQxJw+AvqGQOmoNigZXsBaK5l+v+C77ka
-	Ydtr2Ix1Amw38/OmNovHaF3rREMUJ9gJ69MwvozsKglWmkJMyJmUnsHGfXCSOb9w7Y1YlxceFx8YX
-	ddI0z8mRXC4/Gvxaf7q35vqShcthaUecayWWgv6hhVpiye3qPeRkPZuggbRLue+260N5T1oS3iMLC
-	sFLja1csiG4axA8gPjQPkqaNiwz3wLdfSA9FzQLw66RYEKaVLlngBUYi/ZZjs7+2plKySnc0TWJhx
-	M6A62JXtAGq2ZWAAhOfA==;
+	List-Owner; bh=RntB3NryAVXd8qbKp+kFC4HBtdVe7BL0T5pryn0VUvw=; b=wU+eZfSmnN4ewY
+	/gEO9dPtKAQC0pPRQy2Ww/Bp8XA7kK4mQDQet6o9sTjVP/RlBSSO1K1OwKwMK6xfpI17Y4YRp2DMp
+	ZPliOvnAbG63k4A0xAoVRVc/tyylL+smBd7URQ/UiuIVRW05XJePwuFVyLn0dBCem37R9ixlUVWbK
+	7RRHHo0J8XaQocMPdS59gk2t8bciJbilOalLq3om3DjgBfGSVyvZ6zXd/LZummERtQSvAPfhPEXy7
+	LzCh6uZX3QVoL7UsrqOWakgG8+VnBCPcj1UYQeHMiR8mUq71uH3q+eHOw9RB0Y4rkW96pD2daEvZM
+	0kA+xCJla0hY7mrDMpdQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgSP-00000004WkJ-1CHX;
-	Sun, 13 Dec 2026 10:05:29 +0000
-Received: from mail-wm1-f43.google.com ([209.85.128.43])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRg-00000004VXm-30nz
+	id 1xcgSH-00000004WRl-2hQE;
+	Sun, 13 Dec 2026 10:05:21 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xcgRc-00000004VT6-3hn8
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:51 +0000
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so16370505e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 02:04:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156283; x=1797761083;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KQOmj7h+JQpU093g9+Y25Yn1NX2xEHTXiXSFs64yfUc=;
-        b=kuaOTf5WPrQjrpQUVn5dNxgp4Ybw0oZkTHF+ZLDeF0wwGK4TgQL6HJqQ0VvUpUVZvn
-         FvZisUpZKk9I3RIRJgjA9LvXp0rZDmi4IEUwqAoC8/WWHY8LIjKTUCQDV4FHYouANz+0
-         yN5XeMkS2aaL9drmtWkIGBrYiZmiuYa7aUyul7gx/hKGL4i/tYWOt08Rs252d6q2gieb
-         EGPkxV/+UKWBJ7pKfXwWQ42c3V2gF9j5zqPCabK/hN01XRn7lFtmbXH7yeqodndHHP+C
-         MHNSIOW2qRDXA7ioRlFbAzCOAIyP3CXJalOzCGYT5uO4fr5Xd7Stck2KE7nGidPXxnVf
-         G5nw==
-X-Forwarded-Encrypted: i=1; AL+hErGnGpmYXkumNVgffSTFNCcAq/p0fSi7mlZHmiCC2iRNAvIFGYdrx4kJ7aOwjztZixPONtgQ3Dscmsa5TCyD7jx/@lists.infradead.org
-X-Gm-Message-State: APuU4Z/7cPXsMpA5AqBvpgn1uTv8neY87WOgIlAvRxjsKaE0Hc78DNd1
-	EMv632Lp4oLBJOgqsuMOM/Jo/UdVwW+ClQsMWF9KMfuoXF+3aJxGlLzc
-X-Gm-Gg: AZFdTZcDV7MzU0n58qBLGgziO2ShJUKlZfAMn1r5lhYM1RQTwxi5iHSPgvhAkpoUlMQ
-	xbzOIGubI3u3+QQgy116hyczWU2vQe86uHnMqLFUgsTQz1aIvBd2ix7PfeOBqrbt1FRROwHGk4w
-	h9dGkQSEQns+U5Hb3YELrSTTncj/GejyTsgpCHxfy7nMNSU4cuvV9dVYSUuhICf2KT2Xm46AJ9g
-	RsFh49Fbv7blSzFY7U0bhSFgQZ7P9OFFWljKbgJgR6zCSMiCbQNUfSh12QEMyJPu0SWzh4I+Gq2
-	0c0CXf7TDopNkSkAs6ESLJ/mAUnGY08uiGn+ZKlDkFSTPhmWjKPPZBKTWQ0JQZBp4VaOjDQ58Cp
-	WP4qdg0+T5BnoXo9XCpbbpwdS2eAWBjrSqTfoBBvFbDHDoiz1V4dYSWqgTnSZHYe5If/MyN9yId
-	lUNCcowMDc+j2ronLRg2mfjHz0yrbxyKRZaK9SWb38p9pX1Z0czGvXrA5uOmvnmFdARZaB/Zo2R
-	uVy+KiIZcvu+1L0ZpcYP2vqZjPYDbMXppdOm1aBc6fqc/FAN3CFTjWe37+cUKxsk7Olx/RQjZIE
-	g4yaaouNg9HBZWACMxnDMN8spzqzNLKg1pPvfxDm7gh/R2JqXyAcMh+IY93GzfK9nlBJexKVTqp
-	WoKI5qhwPvXybbHrOxaodSTh3
-X-Received: by 2002:a05:600c:1d23:b0:4a6:44b:2593 with SMTP id 5b1f17b1804b1-4bc368cc6a6mr51800545e9.29.1797156282899;
-        Sun, 13 Dec 2026 02:04:42 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:42 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Lee Jones <lee@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>,
-	Jian Hu <jian.hu@amlogic.com>,
-	Jianxin Pan <jianxin.pan@amlogic.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	mfd@lists.linux.dev,
+	Sun, 13 Dec 2026 10:04:42 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C465B1476;
+	Sun, 13 Dec 2026 02:04:36 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DAC893F959;
+	Sun, 13 Dec 2026 02:04:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797156279; bh=9mdVNpseBXdZAv1wPOUYmpdj0usU8CjczN33G+0IO2U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=mTdH8AMVXMgQxk1jiQVoD95wmsxpxWwKz+8M5bK++ONHuSYFBNmIp4z5KFJtiaAx1
+	 XOWV/9MjjkM77hftyIwRQOfNydkHkaobxKzW+/25tEuHg4TczrpwnwYKwYAOJQIFQz
+	 NNXtRLDyHSmXMP35MGtoyrRfSlQ7rqHnSqQ3w9bA=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-phy@lists.infradead.org,
+	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 16/22] arm64: dts: amlogic: t7: describe the video clocks of the peripheral clock controller
-Date: Sun, 13 Dec 2026 10:04:15 +0000
-Message-ID: <20261213100421.907799-17-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+Date: Sun, 13 Dec 2026 10:00:42 +0000
+Message-Id: <20261213100043.741587-3-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261213100043.741587-1-justin.he@arm.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_020444_977383_9EC51B0F 
-X-CRM114-Status: GOOD (  11.44  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261213_020440_984096_3D226D07 
+X-CRM114-Status: UNSURE (   8.58  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,65 +81,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The peripheral clock controller node maps only part of the controller
-registers, and it does not have the HDMI PLL as an input. The video
-clock tree, the VPU clocks and the HDMI transmitter clocks are outside
-that range, so the clock driver cannot provide them to the display.
+A vCPU entering WFI with the IRS disabled does not request a doorbell.
+Enabling the IRS on another vCPU wakes the thread, but the block loop
+can put it back to sleep with the reload request still pending.
 
-Map the whole controller and add the HDMI PLL input.
+Let a vCPU in WFI leave the block loop on KVM_REQ_RELOAD_GICv5. Test
+the request here and leave it for check_vcpu_requests() to consume.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
+Fixes: 0829416d816e ("KVM: arm64: gic-v5: Set IRICHPPIDIS based on IRS enable state")
+Signed-off-by: Jia He <justin.he@arm.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ arch/arm64/kvm/arm.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index aacdd0db1ca2..bdc519a49aa2 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -268,7 +268,7 @@ apb4: bus@fe000000 {
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index a148e80d0aef..6b5587330ae7 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
+ {
+ 	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VSE);
  
- 			clkc_periphs: clock-controller@0 {
- 				compatible = "amlogic,t7-peripherals-clkc";
--				reg = <0x0 0x0 0x0 0x1c8>;
-+				reg = <0x0 0x0 0x0 0x208>;
- 				#clock-cells = <1>;
- 				clocks = <&xtal>,
- 					 <&scmi_clk CLKID_SYS_CLK>,
-@@ -284,7 +284,11 @@ clkc_periphs: clock-controller@0 {
- 					 <&gp1 CLKID_GP1_PLL>,
- 					 <&mpll CLKID_MPLL1>,
- 					 <&mpll CLKID_MPLL2>,
--					 <&mpll CLKID_MPLL3>;
-+					 <&mpll CLKID_MPLL3>,
-+					 <0>,
-+					 <0>,
-+					 <0>,
-+					 <&hdmi CLKID_HDMI_PLL>;
- 				clock-names = "xtal",
- 					      "sys",
- 					      "fix",
-@@ -299,7 +303,11 @@ clkc_periphs: clock-controller@0 {
- 					      "gp1",
- 					      "mpll1",
- 					      "mpll2",
--					      "mpll3";
-+					      "mpll3",
-+					      "ext_rmii",
-+					      "vid_pll0",
-+					      "ext_rtc",
-+					      "hdmi_pll";
- 			};
- 
- 			reset: reset-controller@2000 {
++	/* Leave WFI to reload the vPE after an IRS enable change. */
++	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
++		return vcpu_can_run(v);
++
+ 	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
+ 		      (kvm_timer_should_notify_user(v) ||
+ 		       kvm_pmu_should_notify_user(v)));
 -- 
-2.56.1
+2.34.1
 
 
