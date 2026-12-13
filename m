@@ -2,66 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2737606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 07:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3F4606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 07:47:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zqm2kaJx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1ARHuIj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DS4x8jJY;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=itm1Yk2I
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5GhiJPEZ/q2ATGuongbGSU+QpIP7/VtEC02PsWZ4cXY=; b=zqm2kaJx5WrXoCkgeGXgdk7XdS
-	nBmj1azDx1beOWPRKV8sIOreBVCse6TD1j7K5Q9iD/BbBIrO9vSrn8GJDaoroB/AUnlNlYRp6Y7Tc
-	/jRqJ3BzyOeV3KUeZ9yMJk3cFU2dtPKVQK+Im5hrJ1jk3+72b7uy28gVGsptViX98CvbuO4TcXkrA
-	T1hllmXlrZO+gR0wnHgZLi1UuZ9q39NO0eQtE9q/qYJGBb4bFjt7T78P4S6On5O5tyv8JBqNe0N5S
-	HOFhBuXFF8D7F2UD4SvuHRqPkNuBIxPV7oReObTXpTfLhyp4JtUEuWOsUd2Y9RUDxbScKn6w1R3ZP
-	v2XNYz2g==;
+	bh=2VSwukR/s/eoPVctNncyc396QW86iUGWuv6QG4zt9I4=; b=DS4x8jJY/YjZzaF//eo7LBEzgg
+	WzY407GPQwcrsT0LHncrkgTkQl6sADIZjENAVpBf1r3rgimru6nMGV2PGWQ3DdL9sBQeEs+u/r/Tk
+	jilVQ2qj36snxgrBE8NVEBxlakwSTGaMjrv1zzrpWCUBz8NZJeqoNNraG3fMsoOSAv/zSObkFsumL
+	siQYtTR3/E9C5SyfWwtILnPcfjxy6/r4yTjqE6Zamdhgikt0wy5tKUJCOU6kIdQFVHrb6S27iLabi
+	EDZEnD9aOMX0g6IRY6ZPRHrHOfbIvPLLlvzABqngCdoW9OcBkdnKJF4/M27U2h1cvM8TfPr9ii5zj
+	+6CNJ1zQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xceC1-000000043ae-1Qpq;
-	Sun, 13 Dec 2026 07:40:25 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xceIh-000000043lX-0xPp;
+	Sun, 13 Dec 2026 07:47:19 +0000
+Received: from m16.mail.163.com ([220.197.31.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xceBz-000000043aU-1NP7
+	id 1xceId-000000043kR-1r9T
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 07:40:23 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B1A1E60093;
-	Sun, 13 Dec 2026 07:40:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954F31F00936;
-	Sun, 13 Dec 2026 07:40:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797147621;
-	bh=5GhiJPEZ/q2ATGuongbGSU+QpIP7/VtEC02PsWZ4cXY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=O1ARHuIjmsa4qf5tTjAZYkT06CBRG/269KEBM/LuNoCDEecB/b1cCUEVfnD8VCFNT
-	 G6B7Db9O07mfkbJxV//w+kjbpCS0Xj7rZ3+ipYKrhARCpmJyXu7jyXbI5F2qk1L5jN
-	 SyAQ3VIAbH7tvByh2ym2sPThuYyOqbENMc5nwha5NrGhnHIRIOi4BYUjT4Mw6pyuB6
-	 s/WlQ8NDiyCsEs0LbbE8OeMnzdmrKxPpQYtb/2P6kvAEYhQ/9qTpW76wtoMwFrWQ+p
-	 vWGZer7DeWGKgDri3ezcv0AAuJ6PG3ilG/pN3iElJtyqXlrE/tgI2sSiNnj+d0JBk6
-	 r2qSSaqhe0aMw==
-Subject: Re: [PATCH net] net: sparx5: init PHC state before registering clocks
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
- daniel.machon@microchip.com, UNGLinuxDriver@microchip.com,
- richardcochran@gmail.com, quentin@q-lab.dev, horms@kernel.org,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 07:40:20 +0000
-Message-ID: <179714762012.3136.5757855222053264953@kernel.org>
-In-Reply-To: <20261212073921.3135573-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212073921.3135573-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Sun, 13 Dec 2026 07:47:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2V
+	SwukR/s/eoPVctNncyc396QW86iUGWuv6QG4zt9I4=; b=itm1Yk2IAZ6A/1q6Pl
+	7qLAk+3xYvtd0MPXLdvsXl0a9tp9WCx58Ftm/5xYarESJfDtYqR6n6Wj+eMoPXmb
+	YInomIW3PjzbOenA5V+riGfCcbr0mclyV6ah8dpL5TRo+/nkBqLXjQl6BQPCAnqd
+	r75Zold4azxHKqf8iF42XH3lU=
+Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD335FsTR5rbj+SOg--.63110S2;
+	Sun, 13 Dec 2026 15:46:52 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-pwm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pwm: mxs: Disable clock on invalid period divider
+Date: Sun, 13 Dec 2026 15:46:52 +0800
+Message-ID: <20261213074652.408-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD335FsTR5rbj+SOg--.63110S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4rtF43Cw45JF4UAw1UZFb_yoW8tr1fpF
+	WUGrWIvFWDXryI9anrZrZY9FnYv3yIvFWak3yrK3WYv3WayFyDWryrK3s2vFWSyF97Cr1x
+	Ar4IyFyUA3WUCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jrdb8UUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC9AzQvmseTWzUSQAA3f
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_234715_877902_608C5D8A 
+X-CRM114-Status: GOOD (  10.86  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,302 +79,78 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (4) · Medium: 1 · Low: 1 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch closes only the /dev/ptpN window.
-- [Low] The changelog presents a 'KASAN report on Linux 7.3.0' with a
-  call trace, but never says how the splat was produced.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but lan966x, the
-  sibling Microchip driver, has the same probe-ordering bug, and the…
-- [High] This problem wasn't introduced by this patch, but the tc-flower
-  stream-gate (PSFP) offload path reaches sparx5_ptp_gettime64() on a…
-- [High] This problem wasn't introduced by this patch, but if
-  registration fails part-way, PTP clocks are leaked and left pointing…
-- [High] This problem wasn't introduced by this patch, but
-  sparx5_ptp_irq_handler() takes ptp_ts_id_lock with a plain spin_lock()…
-- [Low] This problem wasn't introduced by this patch, but
-  sparx5_ptp_adjfine() writes PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS_SET(1 <<…
-
---
-
-net: sparx5: init PHC state before registering clocks
-
-This patch assigns phc->index and phc->sparx5 before ptp_clock_register()
-in sparx5_ptp_phc_init(). It also moves the ptp_clock_lock, ptp_ts_id_lock
-and ptp_lock initialisation ahead of the PHC registration loop in
-sparx5_ptp_init(), so that a clock_gettime() on a newly registered
-/dev/ptpN no longer finds a NULL phc->sparx5.
-
-> KASAN report on Linux 7.3.0:
-> 
->   BUG: KASAN: user-memory-access in sparx5_ptp_gettime64+0x45/0x370 [sparx5_switch]
->   Read of size 8 at addr 0000000000014940 by task trigger/89
->   Call Trace:
->    <TASK>
->    sparx5_ptp_gettime64+0x45/0x370 [sparx5_switch]
->    pc_clock_gettime+0x99/0xf0
->    __x64_sys_clock_gettime+0xda/0x160
-
-[ ... ]
-
-[Severity: Low]
-Could the changelog say how this splat was produced?
-
-The trace is from x86_64, but SPARX5_SWITCH depends on
-ARCH_SPARX5 || ARCH_LAN969X || COMPILE_TEST, and both of those are ARM64
-SoCs.
-
-The notes below the --- line say three things:
-
-  - the bug was found by static analysis
-  - the test environment was an out-of-tree stub
-  - the kernel under test was modified to widen the window after
-    ptp_clock_register()
-
-None of that will reach the git history.
-
-Documentation/process/researcher-guidelines.rst asks the commit log to say
-how the problem was found and how the change was build tested and run-time
-tested.
-
-Without that, a stable reader may assume this crash was reproduced on real
-hardware with an unmodified kernel.
-
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-> index 9f61692b243b7..e02f742812787 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-> @@ -596,13 +596,12 @@ static int sparx5_ptp_phc_init(struct sparx5 *sparx5,
->  	struct sparx5_phc *phc = &sparx5->phc[index];
->  
->  	phc->info = *clock_info;
-> +	phc->index = index;
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but phc->index feeds this
-expression in sparx5_ptp_adjfine():
-
-	spx5_rmw(PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS_SET(1 << BIT(phc->index)),
-		 PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS,
-		 sparx5, PTP_PTP_DOM_CFG);
-
-PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS is GENMASK(2, 0), with one bit per TOD
-domain. Was BIT(phc->index) intended here?
-
-As written, the values are:
-
-  - index 0 gives 0x2, which is domain 1's bit
-  - index 1 gives 0x4, which is domain 2's bit
-  - index 2 gives 0x10, which FIELD_PREP() quietly masks to 0 because the
-    value is not a compile-time constant
-
-So the domain being adjusted is never put into clock-config-disable while
-the two halves of PTP_CLK_PER_CFG(index, 0/1) are written. Another
-domain's bit is toggled instead.
-
-lan966x_ptp_adjfine() has the same expression.
-
-> +	phc->sparx5 = sparx5;
->  	phc->clock = ptp_clock_register(&phc->info, sparx5->dev);
-
-[Severity: High]
-This is a pre-existing issue, but does lan966x have the same ordering
-problem? This patch leaves it alone.
-
-lan966x_ptp_phc_init() still assigns the fields after registration:
-
-	phc->clock = ptp_clock_register(&phc->info, lan966x->dev);
-	if (IS_ERR(phc->clock))
-		return PTR_ERR(phc->clock);
-
-	phc->index = index;
-	phc->lan966x = lan966x;
-
-Also, lan966x_ptp_init() only calls spin_lock_init(&lan966x->ptp_clock_lock),
-spin_lock_init(&lan966x->ptp_ts_id_lock) and mutex_init(&lan966x->ptp_lock)
-after the loop has registered every PHC.
-
-A clock_gettime() on /dev/ptpN in that window would reach
-lan966x_ptp_gettime64(). That function loads phc->lan966x, which is still
-NULL, and calls spin_lock_irqsave(&lan966x->ptp_clock_lock, flags).
-
-The changelog says this came from a static analysis of probe ordering in
-network drivers. Would it make sense to fix lan966x as well, so stable
-gets both drivers?
-
-[ ... ]
-
-> @@ -657,16 +656,16 @@ int sparx5_ptp_init(struct sparx5 *sparx5)
->  	if (!sparx5->ptp)
->  		return 0;
-
-[Severity: High]
-This is a pre-existing issue, but what happens to the PHCs when this early
-return is taken?
-
-sparx5->ptp is only set when the optional "ptp" interrupt exists and
-SPX5_FEATURE_PTP is set. The DT binding allows leaving out the ptp
-interrupt. In that case phc[].sparx5 stays NULL and ptp_clock_lock is
-never initialised.
-
-SPX5_FEATURE_PSFP is still set on those targets. sparx5_tc_flower_replace()
-checks only that feature before it reaches the PTP clock:
-
-sparx5_tc_flower_replace()
-  sparx5_tc_flower_psfp_setup()
-    sparx5_psfp_sg_add()
-      sparx5_new_base_time()
-        sparx5_ptp_gettime64(&sparx5->phc[SPARX5_PHC_PORT].info, &ts)
-
-sparx5_ptp_gettime64() then dereferences phc->sparx5 == NULL. That is the
-same oops this patch targets, and a tc flower filter with a gate action is
-enough to trigger it.
-
-The other caller of sparx5_new_base_time(), sparx5_tas_enable(), has a
-guard:
-
-	/* The base time is taken from the PTP clock */
-	if (!sparx5->ptp)
-		return -EOPNOTSUPP;
-
-Should the PSFP path have the same check?
-
->  
-> +	spin_lock_init(&sparx5->ptp_clock_lock);
-> +	spin_lock_init(&sparx5->ptp_ts_id_lock);
-> +	mutex_init(&sparx5->ptp_lock);
-
-[Severity: Medium]
-Is this still too late for the PTP IRQ and RX timestamp paths?
-
-Earlier in sparx5_ptp_init(), before any of this state exists, the code
-does:
-
-	err = devm_request_threaded_irq(sparx5->dev, sparx5->ptp_irq,
-					NULL, ops->ptp_irq_handler,
-					IRQF_ONESHOT, "sparx5-ptp",
-					sparx5);
-	...
-	sparx5->ptp = 1;
-
-mchp_sparx5_probe() calls sparx5_frame_io_init() before
-sparx5_ptp_init(), so the xtr/fdma RX handlers may already be running.
-They are gated only by sparx5->ptp:
-
-sparx5_ptp_rxtstamp() {
-	if (!sparx5->ptp)
-		return;
-
-	phc = &sparx5->phc[SPARX5_PHC_PORT];
-	sparx5_ptp_gettime64(&phc->info, &ts);
-	...
-}
-
-A frame extracted between sparx5->ptp = 1 and the PHC loop would hit the
-NULL phc->sparx5 in sparx5_ptp_gettime64() and the uninitialised
-ptp_clock_lock.
-
-The IRQ path can hit the same problem if the two-step timestamp FIFO holds
-a stale entry at probe. That looks possible for three reasons:
-
-  - sparx5_ptp_deinit() never drains the FIFO
-  - the switch reset is optional and shared
-  - sparx5_init_switchcore() skips RAM init when CORE_ENA is already set
-
-In that case sparx5_ptp_irq_handler() or lan969x_ptp_irq_handler() can run
-as soon as the IRQ is requested. It would take ptp_ts_id_lock and
-ptp_clock_lock before they are initialised. It would also walk
-port->tx_skbs before the skb_queue_head_init() at the end of
-sparx5_ptp_init():
-
-		spin_lock_irqsave(&port->tx_skbs.lock, flags);
-		skb_queue_walk_safe(&port->tx_skbs, skb, skb_tmp) {
-
-With a zeroed sk_buff_head, skb starts as NULL. NULL is not equal to the
-queue head, so the loop body dereferences NULL.
-
-Would it be better to set up the locks, the phc->sparx5 and phc->index
-fields and tx_skbs, and to drain the FIFO, before
-devm_request_threaded_irq() and sparx5->ptp = 1?
-
-[Severity: High]
-This is a pre-existing issue, but is ptp_ts_id_lock taken safely with
-respect to softirqs?
-
-sparx5_ptp_irq_handler() is a pure threaded handler with a NULL primary
-handler, and irq_thread_fn() calls it without local_bh_disable(). It takes
-the lock with a plain spin_lock():
-
-		spin_lock(&sparx5->ptp_ts_id_lock);
-		sparx5->ptp_skbs--;
-		spin_unlock(&sparx5->ptp_ts_id_lock);
-
-The transmit path takes the same lock and can run from NET_TX softirq. One
-way to get there is when sparx5_ptp_txtstamp_request() returns -EBUSY and
-the skb is requeued:
-
-net_tx_action()
-  ...
-    sparx5_port_xmit_impl()
-      sparx5_ptp_txtstamp_request()
-        spin_lock_irqsave(&sparx5->ptp_ts_id_lock, flags);
-
-Suppose a hardirq arrives on the same CPU while the IRQ thread holds the
-lock. Softirqs run on irq_exit, and net_tx_action() can then spin on a
-lock this CPU already holds.
-
-lan969x_ptp_irq_handler() takes the same lock with spin_lock_irqsave().
-Should sparx5_ptp_irq_handler() do the same?
-
->  	for (i = 0; i < SPARX5_PHC_COUNT; ++i) {
->  		err = sparx5_ptp_phc_init(sparx5, i, &sparx5_ptp_clock_info);
->  		if (err)
->  			return err;
-
-[Severity: High]
-This is a pre-existing issue, but are the clocks registered in earlier
-iterations leaked when a later sparx5_ptp_phc_init() call fails?
-
-The commit message says "no failure path needs additional rollback". That
-holds for the moved assignments. However, this loop returns without
-unregistering phc[0..i-1], and mchp_sparx5_probe() skips
-sparx5_ptp_deinit():
-
-	err = sparx5_ptp_init(sparx5);
-	if (err) {
-		dev_err(sparx5->dev, "Failed to initialize PTP\n");
-		goto cleanup_frame_io;
-	}
-
-struct sparx5 is devm-allocated and embeds phc[].info, and
-ptp_clock_register() keeps that pointer in ptp->info. When probe fails,
-devres frees the struct, but /dev/ptp0 stays registered. A clock_gettime()
-on it would then call through ptp->info->gettime64 in freed memory.
-
-ptp_clock_unregister() does not handle an ERR_PTR. So the rollback would
-need to unregister only the indices that succeeded, rather than reuse
-sparx5_ptp_deinit().
-
-[ ... ]
-
+From: Yi Lu <amatri@whu.edu.cn>
+
+When a PWM channel is currently disabled, mxs_pwm_apply() calls
+clk_prepare_enable(mxs->clk) so that it can query the clock rate and
+program the hardware registers.
+
+If the requested state->period is too large for the maximum divider
+(PERIOD_CDIV_MAX), reachable for example via the PWM sysfs interface,
+the divider search loop returns -EINVAL without disabling mxs->clk,
+leaking a clock enable reference on every failed call.
+
+Track whether mxs_pwm_apply() enabled the clock and call
+clk_disable_unprepare(mxs->clk) before returning -EINVAL, while leaving
+the clock running if the PWM channel was already enabled prior to the
+call.
+
+Found by static analysis and compile-tested with CONFIG_COMPILE_TEST=y,
+CONFIG_OF=y, CONFIG_PWM=y, and CONFIG_PWM_MXS=m.
+
+Fixes: bf29c2ff82fd ("pwm: mxs: Implement ->apply()")
+Cc: stable@vger.kernel.org
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+ drivers/pwm/pwm-mxs.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pwm/pwm-mxs.c b/drivers/pwm/pwm-mxs.c
+index e1a3df6..a84ce79 100644
+--- a/drivers/pwm/pwm-mxs.c
++++ b/drivers/pwm/pwm-mxs.c
+@@ -50,6 +50,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 			 const struct pwm_state *state)
+ {
+ 	struct mxs_pwm_chip *mxs = to_mxs_pwm_chip(chip);
++	bool clk_enabled = false;
+ 	int ret, div = 0;
+ 	unsigned int period_cycles, duty_cycles;
+ 	unsigned long rate;
+@@ -65,6 +66,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 		ret = clk_prepare_enable(mxs->clk);
+ 		if (ret)
+ 			return ret;
++		clk_enabled = true;
+ 	}
+ 
+ 	if (!state->enabled && pwm_is_enabled(pwm))
+@@ -78,8 +80,11 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 		if (c < PERIOD_PERIOD_MAX)
+ 			break;
+ 		div++;
+-		if (div >= PERIOD_CDIV_MAX)
++		if (div >= PERIOD_CDIV_MAX) {
++			if (clk_enabled)
++				clk_disable_unprepare(mxs->clk);
+ 			return -EINVAL;
++		}
+ 	}
+ 
+ 	period_cycles = c;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212073921.3135573-1-yuanfuxie%40stu.pku.edu.cn
+2.43.0
+
 
