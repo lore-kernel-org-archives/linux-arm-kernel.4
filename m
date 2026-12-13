@@ -2,52 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45157606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 01:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FF4606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 01:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dR2HMbZv;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=1PZepqH7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d/cTPpT5;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Gwv1K+iQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EXayeNrXm53XQ2gbWapTcd1UeoK26XOCg53Obx2dBdA=; b=dR2HMbZvYOImCv
-	/vXTfDA85FmVy17GMWtcnQ7qoPDJxFUeWT3H76I5VP/WfzzGQnnx3htgQV2AhIJl/Kjeu7p9T4bPk
-	lFtCuab6POAxuQQA5LYscuhMlpEsHqEB4sp4OtjcG1/mGXWcfJ1fu02sG4Qzpt8wvJtI5X/j4Sagr
-	MXousv4F315fMlQEjV7Lh+DPxEYKKuxcKN0kN1YanXaOPNMV76rGseEu/Ug5sNnwqiQxitTOlJRyh
-	CXFxxjaBhknxpQ47IyoMfIHphSKRDCgd7aDIqLre/mbR/IkL42AUqfKtpBhEhHElN6UQLlNHRYEWq
-	hqSmFliuFdTId5Zj8/hw==;
+	List-Owner; bh=Q8bfElxRUr/gDo8oPtYVzHzk9ZI/H7xc29XmJh/0TyE=; b=d/cTPpT52nTFsh
+	HVxu3D7PHtZonogTjlnpwtJeTilD/YuBbjes/5Zol7ZoXeRVNh+w0I76TcP6efp5mNE98XfRBBEqv
+	0hRSREpg9a7WlOBCqkqmLS36RmQIzMsYdeU60/sYYxWEtvA91Iq6ENMfZUtBbUX8XF0pm1MVeHYvA
+	b63F37+TwiNdFHziOJF3zMvy74FI5mtCYCTI0Ccxy9msYpEqoVjxSafOr3+n1ykKyynZepO90cMYO
+	V8UwU3b+icN4UbjvdsMJw4US2tslu5h7JTekOOXefdNmfp6hyREZFi1gy0NVqyDU1sNF617qZ23co
+	Qe54rczG8WNaY4ceAHSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYRP-00000003qMt-2pQm;
-	Sun, 13 Dec 2026 01:31:56 +0000
+	id 1xcYRa-00000003qSL-1TYK;
+	Sun, 13 Dec 2026 01:32:06 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYRN-00000003qKd-1WqY
+	id 1xcYRX-00000003qQ3-2enx
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 01:31:54 +0000
+	Sun, 13 Dec 2026 01:32:05 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 375F840A9B;
-	Sun, 13 Dec 2026 12:31:44 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id B6D8840AE5;
+	Sun, 13 Dec 2026 12:31:51 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797125504;
+	t=1797125511;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EXayeNrXm53XQ2gbWapTcd1UeoK26XOCg53Obx2dBdA=;
-	b=1PZepqH7aTs87Cfl4im+11CVZW/gZhgfTHliLkIpEeRK37c+R2P/wirGaiYEf5UyWH42/X
-	gWVuCUJrxRR+k789Ur20Qs6q654UYdV4ae0g/xJDEf+JVyoBsyVdUueBGGpk2pfFR7iW+K
-	TWEjrH2QJ7Ctj9uTXkijZPlMR3RvJ6Ex7MFY8u50eHvswBMTg6rJJasSZc4AmDdYAlZpdU
-	ba+uqiLDQO/9HIBSk/jqVdJzjcP7uDJKrZiyHdThzV8MINMRhqRxhyBpRC/SzJeYSkRaCt
-	veEYRs21pK63D4tXU9pWP0A0q2lZsnzRwHTQI67lqiG9syP0voFbN83TMAHBtA==
-X-GPT-Reason: legitimate. This is a technical kernel patch submission
-	that perfectly aligns with the mailbox purpose (alastair@d-silva.org),
-	the sender's identity (alastair@d-silva.org) matches the From
-	and Reply-To domains, and the content is a standard "Signed-off-by" technical
-	commit with no marketing, urgency, or suspicious links.
+	bh=Q8bfElxRUr/gDo8oPtYVzHzk9ZI/H7xc29XmJh/0TyE=;
+	b=Gwv1K+iQ9Q8Hap7DX9LD0lM6a8Akzqa8J90xJ5R8rkjXYt1zdkXZhXjzxHDO3ajdATAbot
+	Wf+gw8API+Qd9BY0PLObbfLn9jEq8zeHa2vjl43IQONMQ5oDitdV3KFUKtPck5J225zCM0
+	6Mfg1n5KEgkVFdPF58axyWUQ/vx7LxGAdEmbuJisuRIXDCH6yP69y1nYPnABCti2Mtfx9z
+	9n3UC4rGii4mXW7yT68eICs8NYJnT8UyTzvt42Ji/gl1fgkZL8HcM0uFFldWKplfIQL7h6
+	w/Qz8VP1WHUSEhBAyicl1OQOlbDaA0LrJpejRWSqv54sIZLxYng9blSYJzvQ7Q==
+X-GPT-Reason: legitimate; This is a technical, non-marketing email
+	regarding a Linux kernel patch (usb: ohci-platform) that aligns
+	with the sender's domain (alastair@d-silva.org) and the recipient's
+	domain (alastair@d-silva.org), indicating a personal/professional
+	correspondence between known entities. There are no signs of urgency,
+	marketing copy, or phishing; the content is strictly functional
+	code-related information, and there are no URLs or suspicious calls
+	to action. The sender identity is consistent across the From and
+	Signed-off-by headers.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -68,9 +72,9 @@ Cc: Maxime Ripard <mripard@kernel.org>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3 2/8] usb: ehci-platform: Add Allwinner A733 support
-Date: Sun, 13 Dec 2026 12:31:21 +1100
-Message-ID: <20261213013127.3204917-3-alastair@d-silva.org>
+Subject: [PATCH v3 3/8] usb: ohci-platform: Add Allwinner A733 support
+Date: Sun, 13 Dec 2026 12:31:22 +1100
+Message-ID: <20261213013127.3204917-4-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261213013127.3204917-1-alastair@d-silva.org>
 References: <20261213013127.3204917-1-alastair@d-silva.org>
@@ -78,8 +82,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_173153_555370_53923EC3 
-X-CRM114-Status: GOOD (  10.60  )
+X-CRM114-CacheID: sfid-20261212_173203_828374_EA66A09B 
+X-CRM114-Status: GOOD (  10.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,38 +103,28 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Allwinner A733 EHCI controllers require five clocks (USB subsystem
-AHB, companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2
-MBUS DMA) and use the standalone allwinner,sun60i-a733-ehci compatible.
+The Allwinner A733 OHCI controllers use the standalone
+allwinner,sun60i-a733-ohci compatible.
 
-Increase EHCI_MAX_CLKS from 4 to 5 and match allwinner,sun60i-a733-ehci.
+Add allwinner,sun60i-a733-ohci to ohci_platform_ids.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- drivers/usb/host/ehci-platform.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/host/ohci-platform.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/usb/host/ehci-platform.c b/drivers/usb/host/ehci-platform.c
-index b749de080a1a..ca26dac579ff 100644
---- a/drivers/usb/host/ehci-platform.c
-+++ b/drivers/usb/host/ehci-platform.c
-@@ -40,7 +40,7 @@
- #include "ehci.h"
+diff --git a/drivers/usb/host/ohci-platform.c b/drivers/usb/host/ohci-platform.c
+index c2a90a4ed793..8fbdc3598f2f 100644
+--- a/drivers/usb/host/ohci-platform.c
++++ b/drivers/usb/host/ohci-platform.c
+@@ -334,6 +334,7 @@ static int ohci_platform_restore(struct device *dev)
+ #endif /* CONFIG_PM_SLEEP */
  
- #define DRIVER_DESC "EHCI generic platform driver"
--#define EHCI_MAX_CLKS 4
-+#define EHCI_MAX_CLKS 5
- #define hcd_to_ehci_priv(h) ((struct ehci_platform_priv *)hcd_to_ehci(h)->priv)
- 
- #define BCM_USB_FIFO_THRESHOLD	0x00800040
-@@ -509,6 +509,7 @@ static int __maybe_unused ehci_platform_resume(struct device *dev)
- }
- 
- static const struct of_device_id vt8500_ehci_ids[] = {
-+	{ .compatible = "allwinner,sun60i-a733-ehci", },
- 	{ .compatible = "via,vt8500-ehci", },
- 	{ .compatible = "wm,prizm-ehci", },
- 	{ .compatible = "generic-ehci", },
+ static const struct of_device_id ohci_platform_ids[] = {
++	{ .compatible = "allwinner,sun60i-a733-ohci", },
+ 	{ .compatible = "generic-ohci", },
+ 	{ .compatible = "cavium,octeon-6335-ohci", },
+ 	{ .compatible = "ti,ohci-omap3", },
 -- 
 2.53.0
 
