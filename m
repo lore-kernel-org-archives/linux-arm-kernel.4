@@ -2,66 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9AE606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 17:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D51606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 17:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G3ILeLMQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+glCzX8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nbhMecht;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgQt9hGv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UHZ4xJi7rV+G1tBaR0R7WlSL4VgWumAKVXzhPT8x93g=; b=G3ILeLMQO3VQwA
-	2ZUhAIl1c4kShpwVLbDYgnjrOxdcf6PFLc57vciWrbhAk+AnNWG5EQONZimAmSl4+Jrww1WC48JPO
-	G/9suHHGrUpSDxUhYyfp3ApxVC05yCJN4kh9RkELcpdUpHhMZSbPlT2B0UznLoTD7V/he6VE5Pj7l
-	L84MzqbBkt0N2BgE+q1EAKWNYXDLgf++Et4E28bgsgwZDhj15OXQAaX8hqCB25M7L0/M8Zeq+EMhd
-	C8HVafbMMs+PZG+jZpYRCzVHWEyG8mcP9/n8adWgmSjSD6xUPgHJn49R0kO1kMvNgYF5jcfNPuAqx
-	Xg1y/3lwr1agI5TY4c4g==;
+	List-Owner; bh=Yho7YDFGIcsO4eMbB6nUHN/844PinyvA5WTyIjnNfDU=; b=nbhMechtjlC4om
+	tyY9JuBSPAGmoDTkxZNpmESCIakxryJb4o43vUUqna9w5Y871upoexjayAfZAXDDdus/bUj8v6Mfd
+	VHAIdrmE5VdrNAbCGXRCwlMqW2RIDIzvMV+kt4X36v1WZS2bkPd+U+9yuNMLatlJjYiL3cpT2LEMc
+	ilPH317XKDJB2qSkGy4Ug34U6zB7rwcNvOVTjvtm7RYgISsAQAG+AZq9dfhSGrQ0nn3Iou04tQAWC
+	U0Zx6PcLyP2FoQqqEqXVUObwqp4LNCLsB9IFuy7H7FqO8NP9qRTza8tSkLHLk2bCOsF+YNxyjLCdn
+	n42P5gN7v062vGDQxB5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnHm-00000005Qpp-0aQt;
-	Sun, 13 Dec 2026 17:22:58 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcnXf-00000005S8B-1sxp;
+	Sun, 13 Dec 2026 17:39:23 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnHl-00000005QpR-0g98;
-	Sun, 13 Dec 2026 17:22:57 +0000
+	id 1xcnXd-00000005S81-3EF2
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 13 Dec 2026 17:39:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9843940913;
-	Sun, 13 Dec 2026 17:22:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B145E1F00936;
-	Sun, 13 Dec 2026 17:22:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 20F1742360;
+	Sun, 13 Dec 2026 17:39:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195131F00936;
+	Sun, 13 Dec 2026 17:39:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182576;
-	bh=UHZ4xJi7rV+G1tBaR0R7WlSL4VgWumAKVXzhPT8x93g=;
+	s=k20260515; t=1797183561;
+	bh=Yho7YDFGIcsO4eMbB6nUHN/844PinyvA5WTyIjnNfDU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V+glCzX86jMq/fb7WglYuFcTNs4XrUbGyXKqOlFvKuBJFuJItyH5ItamjF7sTZjPw
-	 r45wQfIHU6lIZ/KNsUDYGEpXic99KYx1ayimef3K1mipmESaZS/lJE79i/WW5BaNqG
-	 AIBvOcgf6TlS6tORr7xT/hkep0KaafbjZllkHJgXUwSmbNV8/9fFcwJZCqW6pdhSzE
-	 QQnPycDeEN56K6m1y0M7MKZ2Bxkt0kVYMESJ6bJ0YZq7Vnb8FcFXUBPhVBVZyVcD7y
-	 8iwsaa7TYQZ67kHYgbmtuA6UD8Yl6LCSstFfibzAa+BD6J/vno6crj2ajG3MAD8JC8
-	 DLUYt/ITTqPGQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	kernel@pengutronix.de,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Cunhao Lu <1579567540@qq.com>,
-	linux-can@vger.kernel.org,
+	b=QgQt9hGvuf1ogUiwsJGCRSq973knG53+v56lvKAfbQIZIdi9m7h4v0dJuqpk8pt9d
+	 HHFEWUjVvm1ZRazfOkZ7rKpcSeUEr24z+u8vZKxy4FeSbdQ1PbSF/r/12jM2XvCuGo
+	 3y5gdlSrz3t0OkSNUnvLOZRP1P7z14SkythUPM2nFhX1mrKToGluOI59QNKrK2/g6U
+	 0W18RE5hWuMOCwBgKJHPalCL1ZyIEaFwyOvsxVpdgPsEnGoy7JcjZtAakEXhQi0fyV
+	 9k7ml8NNzWRehaJelYmMv51NhtEMlGrZdUYJllHwPghlekNmADREOJgQ1gIQ/nPIzW
+	 JtIJDPYTcBPZg==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Pablo Mazzini <pmazzini@gmail.com>,
+	Han Gao <gaohan@iscas.ac.cn>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Norman Herms <dockseed@proton.me>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 01/10] can: rockchip_canfd: Initialise timestamp delayed work once in probe
-Date: Sun, 13 Dec 2026 17:21:18 +0000
-Message-ID: <20261213172231.3533738-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213172231.3533738-1-lee@kernel.org>
-References: <20261213172231.3533738-1-lee@kernel.org>
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-next@vger.kernel.org
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+Date: Sun, 13 Dec 2026 12:39:17 -0500
+Message-ID: <20261213173918.1574091-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -73,98 +84,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On bus-off in hardirq context, rkcanfd_chip_stop() calls the
-asynchronous cancel_delayed_work() on priv->timestamp.  If
-rkcanfd_timestamp_work() is concurrently executing and re-arms itself,
-subsequent bus-off recovery calls rkcanfd_timestamp_init() which runs
-INIT_DELAYED_WORK() on the active delayed work, corrupting the timer
-wheel.
+On Fri, Dec 11, 2026 at 02:03:45PM +0100, Linus Walleij wrote:
+> This v5 version applied for fixes!
 
-Initialise priv->timestamp once during probe via a new
-rkcanfd_timestamp_setup() helper, and stop any pending work
-synchronously at the start of rkcanfd_timestamp_init().
+88af039582e5 ("Merge branch 'devel' into for-next") resolves the
+conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
+per-controller IRQ register base") in sunxi_irq_base_reg() like this:
 
-Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
-Closes: https://sashiko.dev/#/bug/linux-57c7805f-a469-4fa0-8995-b51e7fafde50
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
+		IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+That adds IRQ_REGS_OFFSET twice, so on everything but the A733 layout
+the IRQ registers end up 0x200 too high. It should be:
 
- drivers/net/can/rockchip/rockchip_canfd-core.c      | 2 ++
- drivers/net/can/rockchip/rockchip_canfd-timestamp.c | 8 +++++++-
- drivers/net/can/rockchip/rockchip_canfd.h           | 1 +
- 3 files changed, 10 insertions(+), 1 deletion(-)
+	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
+	       hw_bank * IRQ_MEM_SIZE;
 
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
-index 37c1c22c40c9..3d9ef1bc0aa5 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-core.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
-@@ -929,6 +929,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
- 			priv->can.ctrlmode_supported |= CAN_CTRLMODE_FD;
- 	}
- 
-+	rkcanfd_timestamp_setup(priv);
-+
- 	err = can_rx_offload_add_manual(ndev, &priv->offload,
- 					RKCANFD_NAPI_WEIGHT);
- 	if (err)
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-index 72774cd2f94b..85562fa8f097 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-@@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
- 	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
- }
- 
-+void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv)
-+{
-+	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
-+}
-+
- void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- {
- 	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
-@@ -46,6 +51,8 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- 	u64 work_delay_ns;
- 	u64 max_cycles;
- 
-+	rkcanfd_timestamp_stop_sync(priv);
-+
- 	/* At the standard clock rate of 300Mhz on the rk3658, the 32
- 	 * bit timer overflows every 14s. This means that we have to
- 	 * poll it quite often to avoid missing a wrap around.
-@@ -73,7 +80,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- 	max_cycles = min(max_cycles, cc->mask);
- 	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
- 	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
--	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
- 
- 	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
- 		   priv->can.clock.freq / MEGA,
-diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
-index 95bea9bfd8a2..dabd0ca9e692 100644
---- a/drivers/net/can/rockchip/rockchip_canfd.h
-+++ b/drivers/net/can/rockchip/rockchip_canfd.h
-@@ -551,6 +551,7 @@ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
- 
- void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
- 			       struct sk_buff *skb, const u32 timestamp);
-+void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_start(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
+R_PIO on the H3, H5 and A64 has a 0x400 mapping at 0x1f02c00, so there
+the write that masks the IRQs in the probe lands on the next page.
+sun8i-h3-orangepi-pc in qemu with earlycon:
+
+  sun8i-h3-pinctrl 1c20800.pinctrl: initialized sunXi PIO driver
+  Unable to handle kernel paging request at virtual address f09ae010 when write
+  PC is at sunxi_pinctrl_init_with_flags+0xba8/0xbe4
+
+With the second form it probes both controllers and gets as far as
+mounting root.
+
+On real boards this is before the serial console is up. KernelCI has
+sun50i-a64-pine64-plus and sun50i-h5-libretech-all-h3-cc booting a tree
+that merges your for-next, and since Saturday both print nothing after
+"Starting kernel ...":
+
+https://files.kernelci.org/baseline-arm64-broonie-6b1de39d1849c4b872093cf9/log.txt.gz
+https://files.kernelci.org/baseline-arm64-broonie-6b1de3a61849c4b872093d00/log.txt.gz
+
+next-20261211 still has the older for-next, so linux-next gets this on
+Monday.
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Sasha
 
