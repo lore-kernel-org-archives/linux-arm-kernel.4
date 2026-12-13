@@ -2,109 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7209606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 06:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2737606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 07:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gAwyQQqq;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=CJvR7SI0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zqm2kaJx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1ARHuIj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PP6C054bjpUEkRhD5K/RNhxiHCDLbES4JDL0uqIinZA=; b=gAwyQQqqag5vOQn8qFdJ9Mn9tZ
-	BD6wLBnb1rOe5kvqdQ2Hbj5bsl8U3k6m5tZJLVZ5K8jASWbPrsPQzMIKLXzXPCLR1u9ktxlCv25RY
-	fhjpsMAOJQsV9HMC2F+jsat1kKFzGOEgpup1GcoGLXFLYD1ak+7+aHcN/QI91NmVBh5jV1Dgf4RD5
-	g1GASbPA3A048EdMRk+wRlg4zrpsNSlL+QMXc8osTen96Z6BJ/Drjam4/757UybIXI/r19/Hkt7v3
-	R3R0eSVNOkD3Xl0npNa4FIvhlb0KZnQeg/nRJsF0mA/InSS1GM2By/aUzXmnfuTQ+3tgmamsUac9l
-	VSPsXP+w==;
+	bh=5GhiJPEZ/q2ATGuongbGSU+QpIP7/VtEC02PsWZ4cXY=; b=zqm2kaJx5WrXoCkgeGXgdk7XdS
+	nBmj1azDx1beOWPRKV8sIOreBVCse6TD1j7K5Q9iD/BbBIrO9vSrn8GJDaoroB/AUnlNlYRp6Y7Tc
+	/jRqJ3BzyOeV3KUeZ9yMJk3cFU2dtPKVQK+Im5hrJ1jk3+72b7uy28gVGsptViX98CvbuO4TcXkrA
+	T1hllmXlrZO+gR0wnHgZLi1UuZ9q39NO0eQtE9q/qYJGBb4bFjt7T78P4S6On5O5tyv8JBqNe0N5S
+	HOFhBuXFF8D7F2UD4SvuHRqPkNuBIxPV7oReObTXpTfLhyp4JtUEuWOsUd2Y9RUDxbScKn6w1R3ZP
+	v2XNYz2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcdPj-000000042Bf-28mH;
-	Sun, 13 Dec 2026 06:50:31 +0000
-Received: from mail-pj1-x1062.google.com ([2607:f8b0:4864:20::1062])
+	id 1xceC1-000000043ae-1Qpq;
+	Sun, 13 Dec 2026 07:40:25 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcdPf-000000042B7-3zJr
+	id 1xceBz-000000043aU-1NP7
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 06:50:29 +0000
-Received: by mail-pj1-x1062.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso1070019a91.2
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 22:50:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797144627; x=1797749427;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PP6C054bjpUEkRhD5K/RNhxiHCDLbES4JDL0uqIinZA=;
-        b=ofzBiUadPfzQCsIu9x0fBxE+FbIfZH98sjNYTR749Dwjpeh+hR14g23owbGxI5TJmv
-         mYAPhOZR8MxdugGaeDm3BTtKlF5DLBOqm0gzGS/hH0Klh364rm9/T0G97N/J1SqOoylV
-         ttkB4wDQdfZlzKfrY+dS18RgBghfFEVs+eaGHvHTGMk5QTwkhNdt4mZYkhfjXM+nuQNN
-         yvSB/8WNq6yTI/LErc6DGBqyJ63OCLOcc+dJ1RsY5w4k0F0FlZ2BVavD/H+dRkA+Ykse
-         jvY3JG4TWJnJCWePfpWiyA7Zz4BUjjc7DASPLlFvNGgi32fEvc7KTKvxwdfG894JLcJg
-         o4fg==
-X-Gm-Message-State: AB4q+uEnezAL1IeZqtiQBGSrsXeHqwE6ehC9d9oIWMX58dUMrdwmb8pH
-	bCpsl2Fj2dvUQfRZsoF4pT6eFPCIF1b1mbI6vvhz4Ig758QGuWMM3ZfNw5qAD63OfjFu8Z8n+sP
-	bfXIX+zKuPdpSCvOSfIRJkraD42PIKiKTkyjJTiDrgZ1czcjDdWOTAiqTopwf2qs+hPQFm5uj3C
-	/G0zW10v0LWtAMA2fhXCyR1Q7SE+Bv4DZV+oyPjBUx9rd5BrCPTfv0dkYGtrs0fudlcsZGteqc6
-	tWtUhhuBpOEM6rhWaaG4hmXSUEUfho=
-X-Gm-Gg: AZFdTZeMbmLKpGUBkYRai2u2tcZAZEvpOxygb0HhFN7mZbKhq0admATWgdhE+rBCeAj
-	Sv9m6I52wkUeUoWFj1rCivpP90Q4/UHnSNwslXN22JJkaVnbfN/l1v9HNfCQiGGbofZoyvjhn/5
-	Ht0T6+9aXPmV1h0S1BWnNEv4HIDZp/gxUe+Jj3Sf2lXkZOBLd2q3tgnXIAi55ncRhG2osWNvE4y
-	AigcBuT2r2/egA0uHxMnIv/s6W7Ayh0q3Q+M5PAipWBQcwWUBMeyzsH3dKKdIrgWmcVb+yjKM18
-	F/abVSClGyJGQb6Byel8EVv8VIrZTXsKgvY0db2Fd78V2CcpoekQ/eMGribfNpaXN89hSzlW89l
-	9jgB4za5Lg3ffPyhAMAdfOybI1sK8wA27zIzsD8dunM+9QK2PTJDGOL5LtdNh
-X-Received: by 2002:a17:90b:58cc:b0:3b8:9cbd:355c with SMTP id 98e67ed59e1d1-3b8ea024638mr2175360a91.52.1797144626829;
-        Sat, 12 Dec 2026 22:50:26 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bf38498bsm3399220a91.5.2026.12.12.22.50.26
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sat, 12 Dec 2026 22:50:26 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b4ed72293aso31511527b3.2
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 22:50:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797144625; x=1797749425; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PP6C054bjpUEkRhD5K/RNhxiHCDLbES4JDL0uqIinZA=;
-        b=CJvR7SI0uzqH4yh08Ek+i2bA+ZjdnrWTTa5ODDsOZZcOXx+yEogWoIisuf3JOHWaC0
-         7itJddub6Sdh+o8H9ajbsW0zqw5Ih8j6/Ne/U393VAG/l84zZmYoqvIJX8ZpUvgRWLlw
-         hpanbtTHPilLeSBmFg2yL5lsaw5Kz3lxmC/e8=
-X-Received: by 2002:a05:690c:698b:b0:8b7:84cb:c0c5 with SMTP id 00721157ae682-8b784cbcc66mr1586587b3.110.1797144625245;
-        Sat, 12 Dec 2026 22:50:25 -0800 (PST)
-X-Received: by 2002:a05:690c:698b:b0:8b7:84cb:c0c5 with SMTP id
- 00721157ae682-8b784cbcc66mr1586487b3.110.1797144624942; Sat, 12 Dec 2026
- 22:50:24 -0800 (PST)
+	Sun, 13 Dec 2026 07:40:23 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B1A1E60093;
+	Sun, 13 Dec 2026 07:40:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954F31F00936;
+	Sun, 13 Dec 2026 07:40:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797147621;
+	bh=5GhiJPEZ/q2ATGuongbGSU+QpIP7/VtEC02PsWZ4cXY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=O1ARHuIjmsa4qf5tTjAZYkT06CBRG/269KEBM/LuNoCDEecB/b1cCUEVfnD8VCFNT
+	 G6B7Db9O07mfkbJxV//w+kjbpCS0Xj7rZ3+ipYKrhARCpmJyXu7jyXbI5F2qk1L5jN
+	 SyAQ3VIAbH7tvByh2ym2sPThuYyOqbENMc5nwha5NrGhnHIRIOi4BYUjT4Mw6pyuB6
+	 s/WlQ8NDiyCsEs0LbbE8OeMnzdmrKxPpQYtb/2P6kvAEYhQ/9qTpW76wtoMwFrWQ+p
+	 vWGZer7DeWGKgDri3ezcv0AAuJ6PG3ilG/pN3iElJtyqXlrE/tgI2sSiNnj+d0JBk6
+	 r2qSSaqhe0aMw==
+Subject: Re: [PATCH net] net: sparx5: init PHC state before registering clocks
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
+ daniel.machon@microchip.com, UNGLinuxDriver@microchip.com,
+ richardcochran@gmail.com, quentin@q-lab.dev, horms@kernel.org,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 07:40:20 +0000
+Message-ID: <179714762012.3136.5757855222053264953@kernel.org>
+In-Reply-To: <20261212073921.3135573-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212073921.3135573-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261212125311.1494299-1-wafgo01@gmail.com> <20261212125311.1494299-3-wafgo01@gmail.com>
-In-Reply-To: <20261212125311.1494299-3-wafgo01@gmail.com>
-From: William Zhang <william.zhang@broadcom.com>
-Date: Sat, 12 Dec 2026 22:50:12 -0800
-X-Gm-Features: Aa3M54rvctBgPPt9zA94NuAdp2GP8CTAOB3HtD8CFyEB8Y0ew49baVETZJuJUE0
-Message-ID: <CAHi4H7GFw3UPk4EG=WtQJLHbFpSzBb_s-EJkn2QO=sopLKb9Ww@mail.gmail.com>
-Subject: Re: [PATCH v4 2/3] ARM: dts: broadcom: bcm47622: Add watchdog and MDIO
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
-	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="00000000000002823906627e57f9"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_225028_038337_CEF29009 
-X-CRM114-Status: GOOD (  17.17  )
-X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,169 +72,302 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00000000000002823906627e57f9
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Sat, Dec 12, 2026 at 4:53=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> w=
-rote:
->
-> Add the watchdog and the MDIO controller. The watchdog is a separate
-> block at 0x480, like on the other BCMBCA SoCs. Reboot is done by the
-> watchdog.
->
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
->  arch/arm/boot/dts/broadcom/bcm47622.dtsi | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
->
-> diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts=
-/broadcom/bcm47622.dtsi
-> index 485863f9c420..acaa19bc858d 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-> +++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-> @@ -102,6 +102,14 @@ psci {
->                 method =3D "smc";
->         };
->
-> +       mdio: mdio@80411300 {
-> +               compatible =3D "brcm,unimac-mdio";
-> +               reg =3D <0x80411300 0x10>;
-> +               #address-cells =3D <1>;
-> +               #size-cells =3D <0>;
-> +               status =3D "disabled";
-> +       };
-> +
->         axi@81000000 {
->                 compatible =3D "simple-bus";
->                 #address-cells =3D <1>;
-> @@ -126,6 +134,11 @@ bus@ff800000 {
->                 #size-cells =3D <1>;
->                 ranges =3D <0 0xff800000 0x800000>;
->
-> +               watchdog@480 {
-> +                       compatible =3D "brcm,bcm6345-wdt";
-> +                       reg =3D <0x480 0x10>;
-> +               };
-> +
->                 hsspi: spi@1000 {
->                         #address-cells =3D <1>;
->                         #size-cells =3D <0>;
-> --
-> 2.56.1
->
-Reviewed-by: William Zhang <william.zhang@broadcom.com>
+Critical: 0 · High: 0 (4) · Medium: 1 · Low: 1 (1)
 
---00000000000002823906627e57f9
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-MIIVXQYJKoZIhvcNAQcCoIIVTjCCFUoCAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
-ghLKMIIGqDCCBJCgAwIBAgIQfofDCS7XZu8vIeKo0KeY9DANBgkqhkiG9w0BAQwFADBMMSAwHgYD
-VQQLExdHbG9iYWxTaWduIFJvb3QgQ0EgLSBSNjETMBEGA1UEChMKR2xvYmFsU2lnbjETMBEGA1UE
-AxMKR2xvYmFsU2lnbjAeFw0yMzA0MTkwMzUzNTNaFw0yOTA0MTkwMDAwMDBaMFIxCzAJBgNVBAYT
-AkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBS
-NiBTTUlNRSBDQSAyMDIzMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwjAEbSkPcSyn
-26Zn9VtoE/xBvzYmNW29bW1pJZ7jrzKwPJm/GakCvy0IIgObMsx9bpFaq30X1kEJZnLUzuE1/hlc
-hatYqyORVBeHlv5V0QRSXY4faR0dCkIhXhoGknZ2O0bUJithcN1IsEADNizZ1AJIaWsWbQ4tYEYj
-ytEdvfkxz1WtX3SjtecZR+9wLJLt6HNa4sC//QKdjyfr/NhDCzYrdIzAssoXFnp4t+HcMyQTrj0r
-pD8KkPj96sy9axzegLbzte7wgTHbWBeJGp0sKg7BAu+G0Rk6teO1yPd75arbCvfY/NaRRQHk6tmG
-71gpLdB1ZhP9IcNYyeTKXIgfMh2tVK9DnXGaksYCyi6WisJa1Oa+poUroX2ESXO6o03lVxiA1xyf
-G8lUzpUNZonGVrUjhG5+MdY16/6b0uKejZCLbgu6HLPvIyqdTb9XqF4XWWKu+OMDs/rWyQ64v3mv
-Sa0te5Q5tchm4m9K0Pe9LlIKBk/gsgfaOHJDp4hYx4wocDr8DeCZe5d5wCFkxoGc1ckM8ZoMgpUc
-4pgkQE5ShxYMmKbPvNRPa5YFzbFtcFn5RMr1Mju8gt8J0c+dxYco2hi7dEW391KKxGhv7MJBcc+0
-x3FFTnmhU+5t6+CnkKMlrmzyaoeVryRTvOiH4FnTNHtVKUYDsCM0CLDdMNgoxgkCAwEAAaOCAX4w
-ggF6MA4GA1UdDwEB/wQEAwIBhjBMBgNVHSUERTBDBggrBgEFBQcDAgYIKwYBBQUHAwQGCisGAQQB
-gjcUAgIGCisGAQQBgjcKAwwGCisGAQQBgjcKAwQGCSsGAQQBgjcVBjASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBQAKTaeXHq6D68tUC3boCOFGLCgkjAfBgNVHSMEGDAWgBSubAWjkxPioufi
-1xzWx/B/yGdToDB7BggrBgEFBQcBAQRvMG0wLgYIKwYBBQUHMAGGImh0dHA6Ly9vY3NwMi5nbG9i
-YWxzaWduLmNvbS9yb290cjYwOwYIKwYBBQUHMAKGL2h0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5j
-b20vY2FjZXJ0L3Jvb3QtcjYuY3J0MDYGA1UdHwQvMC0wK6ApoCeGJWh0dHA6Ly9jcmwuZ2xvYmFs
-c2lnbi5jb20vcm9vdC1yNi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUAA4IC
-AQCRkUdr1aIDRmkNI5jx5ggapGUThq0KcM2dzpMu314mJne8yKVXwzfKBtqbBjbUNMODnBkhvZcn
-bHUStur2/nt1tP3ee8KyNhYxzv4DkI0NbV93JChXipfsan7YjdfEk5vI2Fq+wpbGALyyWBgfy79Y
-IgbYWATB158tvEh5UO8kpGpjY95xv+070X3FYuGyeZyIvao26mN872FuxRxYhNLwGHIy38N9ASa1
-Q3BTNKSrHrZngadofHglG5W3TMFR11JOEOAUHhUgpbVVvgCYgGA6dSX0y5z7k3rXVyjFOs7KBSXr
-dJPKadpl4vqYphH7+P40nzBRcxJHrv5FeXlTrb+drjyXNjZSCmzfkOuCqPspBuJ7vab0/9oeNERg
-nz6SLCjLKcDXbMbKcRXgNhFBlzN4OUBqieSBXk80w2Nzx12KvNj758WavxOsXIbX0Zxwo1h3uw75
-AI2v8qwFWXNclO8qW2VXoq6kihWpeiuvDmFfSAwRLxwwIjgUuzG9SaQ+pOomuaC7QTKWMI0hL0b4
-mEPq9GsPPQq1UmwkcYFJ/Z4I93DZuKcXmKMmuANTS6wxwIEw8Q5MQ6y9fbJxGEOgOgYL4QIqNULb
-5CYPnt2LeiIiEnh8Uuh8tawqSjnR0h7Bv5q4mgo3L1Z9QQuexUntWD96t4o0q1jXWLyrpgP7Zcnu
-CzCCBYMwggNroAMCAQICDkXmuwODM8OFZUjm/0VRMA0GCSqGSIb3DQEBDAUAMEwxIDAeBgNVBAsT
-F0dsb2JhbFNpZ24gUm9vdCBDQSAtIFI2MRMwEQYDVQQKEwpHbG9iYWxTaWduMRMwEQYDVQQDEwpH
-bG9iYWxTaWduMB4XDTE0MTIxMDAwMDAwMFoXDTM0MTIxMDAwMDAwMFowTDEgMB4GA1UECxMXR2xv
-YmFsU2lnbiBSb290IENBIC0gUjYxEzARBgNVBAoTCkdsb2JhbFNpZ24xEzARBgNVBAMTCkdsb2Jh
-bFNpZ24wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCVB+hzymb57BTKezz3DQjxtEUL
-LIK0SMbrWzyug7hBkjMUpG9/6SrMxrCIa8W2idHGsv8UzlEUIexK3RtaxtaH7k06FQbtZGYLkoDK
-RN5zlE7zp4l/T3hjCMgSUG1CZi9NuXkoTVIaihqAtxmBDn7EirxkTCEcQ2jXPTyKxbJm1ZCatzEG
-xb7ibTIGph75ueuqo7i/voJjUNDwGInf5A959eqiHyrScC5757yTu21T4kh8jBAHOP9msndhfuDq
-jDyqtKT285VKEgdt/Yyyic/QoGF3yFh0sNQjOvddOsqi250J3l1ELZDxgc1Xkvp+vFAEYzTfa5MY
-vms2sjnkrCQ2t/DvthwTV5O23rL44oW3c6K4NapF8uCdNqFvVIrxclZuLojFUUJEFZTuo8U4lptO
-TloLR/MGNkl3MLxxN+Wm7CEIdfzmYRY/d9XZkZeECmzUAk10wBTt/Tn7g/JeFKEEsAvp/u6P4W4L
-sgizYWYJarEGOmWWWcDwNf3J2iiNGhGHcIEKqJp1HZ46hgUAntuA1iX53AWeJ1lMdjlb6vmlodiD
-D9H/3zAR+YXPM0j1ym1kFCx6WE/TSwhJxZVkGmMOeT31s4zKWK2cQkV5bg6HGVxUsWW2v4yb3BPp
-DW+4LtxnbsmLEbWEFIoAGXCDeZGXkdQaJ783HjIH2BRjPChMrwIDAQABo2MwYTAOBgNVHQ8BAf8E
-BAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUrmwFo5MT4qLn4tcc1sfwf8hnU6AwHwYD
-VR0jBBgwFoAUrmwFo5MT4qLn4tcc1sfwf8hnU6AwDQYJKoZIhvcNAQEMBQADggIBAIMl7ejR/ZVS
-zZ7ABKCRaeZc0ITe3K2iT+hHeNZlmKlbqDyHfAKK0W63FnPmX8BUmNV0vsHN4hGRrSMYPd3hckSW
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGkzCCBHug
-AwIBAgIMPaigUjJ79aI7cqBlMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYxOTEzNTIwOVoXDTI3MDYyMDEzNTIwOVowgdoxCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzEOMAwGA1UEBBMFWmhhbmcxEDAOBgNVBCoTB1dpbGxpYW0xFjAUBgNVBAoTDUJST0FEQ09N
-IElOQy4xIzAhBgNVBAMMGndpbGxpYW0uemhhbmdAYnJvYWRjb20uY29tMSkwJwYJKoZIhvcNAQkB
-Fhp3aWxsaWFtLnpoYW5nQGJyb2FkY29tLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoC
-ggEBALBa4WsRxbnpowbqT9/K1B0+Fmm/xDtPPHKbcdL+yvZ2PemlfcBwapeHvbu53TO6TTBCtmSi
-PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
-48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
-/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
-6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
-VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
-HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
-7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
-w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
-fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
-4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
-nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
-TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
-drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
-TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
-/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
-WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
-BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
-IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-YeuG57P/d5js3otqqWj3dpG4Xo0IaGtbFXMePX4+4pAwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjEzMDY1MDI1WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
-AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEADjmUMTHq4eDQEWCD/La8LfNNg7sa3QFS18rF
-HzABssGDD6ksust801LC2Tbi9VxRcrs7FQHG89aOxjA5F0VExhh+FEGlxTucNHlCKY0ZC3RF8c6v
-SC73bMLLY5pWCd88jMybQV5slrg6boA1STPD97t7DHCFA60wrD6pBaU0UE1wsSoqg/q3yb7zN3ec
-W0/6JQzy7yxkz74QJVAPfipenYpwepRRIJqwZ+vJazRfTwE/RJVvCFQW0okMrmNKvRp6qL+1MIO3
-G3++UaUbjGChalKxkQucyVxvoZ7EQejO9NaH7CF/Ny5W4kqRYLjH9FF1q6loJw8Ub07LH3Ut7uhn
-OQ==
---00000000000002823906627e57f9--
+- [Medium] The patch closes only the /dev/ptpN window.
+- [Low] The changelog presents a 'KASAN report on Linux 7.3.0' with a
+  call trace, but never says how the splat was produced.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but lan966x, the
+  sibling Microchip driver, has the same probe-ordering bug, and the…
+- [High] This problem wasn't introduced by this patch, but the tc-flower
+  stream-gate (PSFP) offload path reaches sparx5_ptp_gettime64() on a…
+- [High] This problem wasn't introduced by this patch, but if
+  registration fails part-way, PTP clocks are leaked and left pointing…
+- [High] This problem wasn't introduced by this patch, but
+  sparx5_ptp_irq_handler() takes ptp_ts_id_lock with a plain spin_lock()…
+- [Low] This problem wasn't introduced by this patch, but
+  sparx5_ptp_adjfine() writes PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS_SET(1 <<…
+
+--
+
+net: sparx5: init PHC state before registering clocks
+
+This patch assigns phc->index and phc->sparx5 before ptp_clock_register()
+in sparx5_ptp_phc_init(). It also moves the ptp_clock_lock, ptp_ts_id_lock
+and ptp_lock initialisation ahead of the PHC registration loop in
+sparx5_ptp_init(), so that a clock_gettime() on a newly registered
+/dev/ptpN no longer finds a NULL phc->sparx5.
+
+> KASAN report on Linux 7.3.0:
+> 
+>   BUG: KASAN: user-memory-access in sparx5_ptp_gettime64+0x45/0x370 [sparx5_switch]
+>   Read of size 8 at addr 0000000000014940 by task trigger/89
+>   Call Trace:
+>    <TASK>
+>    sparx5_ptp_gettime64+0x45/0x370 [sparx5_switch]
+>    pc_clock_gettime+0x99/0xf0
+>    __x64_sys_clock_gettime+0xda/0x160
+
+[ ... ]
+
+[Severity: Low]
+Could the changelog say how this splat was produced?
+
+The trace is from x86_64, but SPARX5_SWITCH depends on
+ARCH_SPARX5 || ARCH_LAN969X || COMPILE_TEST, and both of those are ARM64
+SoCs.
+
+The notes below the --- line say three things:
+
+  - the bug was found by static analysis
+  - the test environment was an out-of-tree stub
+  - the kernel under test was modified to widen the window after
+    ptp_clock_register()
+
+None of that will reach the git history.
+
+Documentation/process/researcher-guidelines.rst asks the commit log to say
+how the problem was found and how the change was build tested and run-time
+tested.
+
+Without that, a stable reader may assume this crash was reproduced on real
+hardware with an unmodified kernel.
+
+> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
+> index 9f61692b243b7..e02f742812787 100644
+> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
+> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
+> @@ -596,13 +596,12 @@ static int sparx5_ptp_phc_init(struct sparx5 *sparx5,
+>  	struct sparx5_phc *phc = &sparx5->phc[index];
+>  
+>  	phc->info = *clock_info;
+> +	phc->index = index;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but phc->index feeds this
+expression in sparx5_ptp_adjfine():
+
+	spx5_rmw(PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS_SET(1 << BIT(phc->index)),
+		 PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS,
+		 sparx5, PTP_PTP_DOM_CFG);
+
+PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS is GENMASK(2, 0), with one bit per TOD
+domain. Was BIT(phc->index) intended here?
+
+As written, the values are:
+
+  - index 0 gives 0x2, which is domain 1's bit
+  - index 1 gives 0x4, which is domain 2's bit
+  - index 2 gives 0x10, which FIELD_PREP() quietly masks to 0 because the
+    value is not a compile-time constant
+
+So the domain being adjusted is never put into clock-config-disable while
+the two halves of PTP_CLK_PER_CFG(index, 0/1) are written. Another
+domain's bit is toggled instead.
+
+lan966x_ptp_adjfine() has the same expression.
+
+> +	phc->sparx5 = sparx5;
+>  	phc->clock = ptp_clock_register(&phc->info, sparx5->dev);
+
+[Severity: High]
+This is a pre-existing issue, but does lan966x have the same ordering
+problem? This patch leaves it alone.
+
+lan966x_ptp_phc_init() still assigns the fields after registration:
+
+	phc->clock = ptp_clock_register(&phc->info, lan966x->dev);
+	if (IS_ERR(phc->clock))
+		return PTR_ERR(phc->clock);
+
+	phc->index = index;
+	phc->lan966x = lan966x;
+
+Also, lan966x_ptp_init() only calls spin_lock_init(&lan966x->ptp_clock_lock),
+spin_lock_init(&lan966x->ptp_ts_id_lock) and mutex_init(&lan966x->ptp_lock)
+after the loop has registered every PHC.
+
+A clock_gettime() on /dev/ptpN in that window would reach
+lan966x_ptp_gettime64(). That function loads phc->lan966x, which is still
+NULL, and calls spin_lock_irqsave(&lan966x->ptp_clock_lock, flags).
+
+The changelog says this came from a static analysis of probe ordering in
+network drivers. Would it make sense to fix lan966x as well, so stable
+gets both drivers?
+
+[ ... ]
+
+> @@ -657,16 +656,16 @@ int sparx5_ptp_init(struct sparx5 *sparx5)
+>  	if (!sparx5->ptp)
+>  		return 0;
+
+[Severity: High]
+This is a pre-existing issue, but what happens to the PHCs when this early
+return is taken?
+
+sparx5->ptp is only set when the optional "ptp" interrupt exists and
+SPX5_FEATURE_PTP is set. The DT binding allows leaving out the ptp
+interrupt. In that case phc[].sparx5 stays NULL and ptp_clock_lock is
+never initialised.
+
+SPX5_FEATURE_PSFP is still set on those targets. sparx5_tc_flower_replace()
+checks only that feature before it reaches the PTP clock:
+
+sparx5_tc_flower_replace()
+  sparx5_tc_flower_psfp_setup()
+    sparx5_psfp_sg_add()
+      sparx5_new_base_time()
+        sparx5_ptp_gettime64(&sparx5->phc[SPARX5_PHC_PORT].info, &ts)
+
+sparx5_ptp_gettime64() then dereferences phc->sparx5 == NULL. That is the
+same oops this patch targets, and a tc flower filter with a gate action is
+enough to trigger it.
+
+The other caller of sparx5_new_base_time(), sparx5_tas_enable(), has a
+guard:
+
+	/* The base time is taken from the PTP clock */
+	if (!sparx5->ptp)
+		return -EOPNOTSUPP;
+
+Should the PSFP path have the same check?
+
+>  
+> +	spin_lock_init(&sparx5->ptp_clock_lock);
+> +	spin_lock_init(&sparx5->ptp_ts_id_lock);
+> +	mutex_init(&sparx5->ptp_lock);
+
+[Severity: Medium]
+Is this still too late for the PTP IRQ and RX timestamp paths?
+
+Earlier in sparx5_ptp_init(), before any of this state exists, the code
+does:
+
+	err = devm_request_threaded_irq(sparx5->dev, sparx5->ptp_irq,
+					NULL, ops->ptp_irq_handler,
+					IRQF_ONESHOT, "sparx5-ptp",
+					sparx5);
+	...
+	sparx5->ptp = 1;
+
+mchp_sparx5_probe() calls sparx5_frame_io_init() before
+sparx5_ptp_init(), so the xtr/fdma RX handlers may already be running.
+They are gated only by sparx5->ptp:
+
+sparx5_ptp_rxtstamp() {
+	if (!sparx5->ptp)
+		return;
+
+	phc = &sparx5->phc[SPARX5_PHC_PORT];
+	sparx5_ptp_gettime64(&phc->info, &ts);
+	...
+}
+
+A frame extracted between sparx5->ptp = 1 and the PHC loop would hit the
+NULL phc->sparx5 in sparx5_ptp_gettime64() and the uninitialised
+ptp_clock_lock.
+
+The IRQ path can hit the same problem if the two-step timestamp FIFO holds
+a stale entry at probe. That looks possible for three reasons:
+
+  - sparx5_ptp_deinit() never drains the FIFO
+  - the switch reset is optional and shared
+  - sparx5_init_switchcore() skips RAM init when CORE_ENA is already set
+
+In that case sparx5_ptp_irq_handler() or lan969x_ptp_irq_handler() can run
+as soon as the IRQ is requested. It would take ptp_ts_id_lock and
+ptp_clock_lock before they are initialised. It would also walk
+port->tx_skbs before the skb_queue_head_init() at the end of
+sparx5_ptp_init():
+
+		spin_lock_irqsave(&port->tx_skbs.lock, flags);
+		skb_queue_walk_safe(&port->tx_skbs, skb, skb_tmp) {
+
+With a zeroed sk_buff_head, skb starts as NULL. NULL is not equal to the
+queue head, so the loop body dereferences NULL.
+
+Would it be better to set up the locks, the phc->sparx5 and phc->index
+fields and tx_skbs, and to drain the FIFO, before
+devm_request_threaded_irq() and sparx5->ptp = 1?
+
+[Severity: High]
+This is a pre-existing issue, but is ptp_ts_id_lock taken safely with
+respect to softirqs?
+
+sparx5_ptp_irq_handler() is a pure threaded handler with a NULL primary
+handler, and irq_thread_fn() calls it without local_bh_disable(). It takes
+the lock with a plain spin_lock():
+
+		spin_lock(&sparx5->ptp_ts_id_lock);
+		sparx5->ptp_skbs--;
+		spin_unlock(&sparx5->ptp_ts_id_lock);
+
+The transmit path takes the same lock and can run from NET_TX softirq. One
+way to get there is when sparx5_ptp_txtstamp_request() returns -EBUSY and
+the skb is requeued:
+
+net_tx_action()
+  ...
+    sparx5_port_xmit_impl()
+      sparx5_ptp_txtstamp_request()
+        spin_lock_irqsave(&sparx5->ptp_ts_id_lock, flags);
+
+Suppose a hardirq arrives on the same CPU while the IRQ thread holds the
+lock. Softirqs run on irq_exit, and net_tx_action() can then spin on a
+lock this CPU already holds.
+
+lan969x_ptp_irq_handler() takes the same lock with spin_lock_irqsave().
+Should sparx5_ptp_irq_handler() do the same?
+
+>  	for (i = 0; i < SPARX5_PHC_COUNT; ++i) {
+>  		err = sparx5_ptp_phc_init(sparx5, i, &sparx5_ptp_clock_info);
+>  		if (err)
+>  			return err;
+
+[Severity: High]
+This is a pre-existing issue, but are the clocks registered in earlier
+iterations leaked when a later sparx5_ptp_phc_init() call fails?
+
+The commit message says "no failure path needs additional rollback". That
+holds for the moved assignments. However, this loop returns without
+unregistering phc[0..i-1], and mchp_sparx5_probe() skips
+sparx5_ptp_deinit():
+
+	err = sparx5_ptp_init(sparx5);
+	if (err) {
+		dev_err(sparx5->dev, "Failed to initialize PTP\n");
+		goto cleanup_frame_io;
+	}
+
+struct sparx5 is devm-allocated and embeds phc[].info, and
+ptp_clock_register() keeps that pointer in ptp->info. When probe fails,
+devres frees the struct, but /dev/ptp0 stays registered. A clock_gettime()
+on it would then call through ptp->info->gettime64 in freed memory.
+
+ptp_clock_unregister() does not handle an ERR_PTR. So the rollback would
+need to unregister only the indices that succeeded, rather than reuse
+sparx5_ptp_deinit().
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212073921.3135573-1-yuanfuxie%40stu.pku.edu.cn
 
