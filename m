@@ -2,64 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02045606A6A5
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E0E606A692
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=voFxLNbE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VhoWjq4f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rwKaC4A05Om1BI7AiAqT/2GEeC3o0ats6ZF/uIQ7ytw=; b=voFxLNbEKw3lRj
-	4Z9OTHCcoeGG4JD6MnXznrOFrS6VHpfhDwUPXkg/Yk5y4OcFJnxWj30GyKHD6yXLiuk7tPtyRpZke
-	bJAyC6QIQJ0auqljw6vOIEpkv9B2e9bFxk48PvoZOi5JLyQgQHGlu/xNz6Nq9QJbWUsa0UKuHzRSu
-	wl1PeMK+3pBzQcmfKcTZhnYiiQc4g/J8/jFHxfREV8SUQphF2+tOqRXPkkU4QQB6aKON9esBAdLXo
-	ZvDOZO7pRNkTLUXTOFgoTu18tYbs9iZa7U45lvopYmlpr+3jOvEtm5emU8SS42QGCv86nynCuD1oO
-	nxRXeSaRkkvwC8Iq5lTw==;
+	List-Owner; bh=t+Qpk1dtAgAhwhFNonRwqVGT5IoADahoiY8sa2Ede9s=; b=VhoWjq4fwmCbWF
+	h8YE/6XkcyyX9LEcTaXF0WitFPEPTeDB1u5dGnGIW5aMhud+mAC1R9rzjpizUN8EbLJ9PjaR3KfXW
+	9dpza3lcWqm6KW+EcZX8PPDo3QkQpdu7UraqZVyFYU29echXx80v13IOqF2CO2DE9FKzyqrSFgEfJ
+	w73g/9XluFC4ZIFVWku3cKMFNzi90rf0N3Mksf7NIp/ZNg5vJhn8tOD6zxGly4bpitD1dL2EJo6xF
+	ti1040dpmfuAiarvn6duIZHlfEI0JN2TtI96R30sHfT8R6wtAzkXsRNwR7JgGqMgKcdDumEQIARoH
+	NiobwVOvCrZeTIn73gGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgSA-00000004WF9-23aH;
-	Sun, 13 Dec 2026 10:05:14 +0000
-Received: from mail-wm1-f54.google.com ([209.85.128.54])
+	id 1xcgSE-00000004WMm-29Kw;
+	Sun, 13 Dec 2026 10:05:18 +0000
+Received: from mail-wm1-f42.google.com ([209.85.128.42])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRW-00000004VHH-3KuW
+	id 1xcgRb-00000004VOR-0hGt
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:36 +0000
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc368896a1so7772125e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 02:04:34 -0800 (PST)
+	Sun, 13 Dec 2026 10:04:40 +0000
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc36c77d2cso5764945e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 02:04:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156273; x=1797761073;
+        d=1e100.net; s=20260707; t=1797156277; x=1797761077;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rwKaC4A05Om1BI7AiAqT/2GEeC3o0ats6ZF/uIQ7ytw=;
-        b=TBfo5FS2DEYLgkR7PfPgji2+u0gkf6uuiV9lZY+10o/gVzUUZHyj4bN5uFBCPgbVJn
-         bkFmnJRsD49uC8thjDRFv+EE94P9l7khIz3XWMO6tPmkO7XtyBYJG9kOgv2KR/3ARzPb
-         da2gLAWViDvsxaL+c83jNjJFg5RlA0W8w6+e7aVsu23RBMUP0RitcIjWyAvG6dpDt3Hm
-         y2lNnE/spDWszK01lXYiB7L7mU3G1UfbIjXQLJqm7/z+HOJmmhpS2814WAs42swm93AV
-         9tLEQVxMbDsxePeTkCqHwIT4Da69mgXlSLVPNqnsn2XRaDxHUGnsRr8ICfcfpBXsslsh
-         4A3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGMtlrRxm7lTAIoBefBuaNruZv/RCb8ZHeYVwbZ9QoEcUNKPKKiJ756CvESz168hmsppT7cfZGrpXasrYfiWV3y@lists.infradead.org
-X-Gm-Message-State: APuU4Z/I2jQ79iq2reUTBFkwAHudYMGa7lbI8As4xItM3sFvOnKsJbJ2
-	FljNxTZ3aOzsGo/ROVXo7SCQPesJkOXN8gli9uk/5DrDcIZ1JCZtdqjs
-X-Gm-Gg: AZFdTZeBVzgAbYLl6oNm0RpC9Uhv76UI/56rWWGTj3Okr7PB4OODE6jnWptgWv8diub
-	s4skCVOzsDrpbGaPqheAKgQT738lMw8FUOlhaoDUHZiJX++rU5l70Kaprhk1a4g+lquhDL2i2H1
-	2jPaALm0PuXlHjoJxOsJwigHYYi2XOx1QnXTI6s+lNLS9QYJlRq7nxrDpSPY8g2LW+QnF1BSIa7
-	lp/4yu88kFMFylzPxMUdRq9gkvzXYRG/rUc34Rtb8lmXvI5mq2cKlGjGG97PDW9WIW755y1QyM/
-	J3xHsy4lxcppC4kMuqIyPaGwDDWmJ4zdv9SMjnNy0ptPvLtkhGXC2v5ORJ3yTQH1Y32pHrrWV2R
-	A7hjo2NVSjhiUyteNRuRV06/EeNnXcFWMcO4YAW+889cWjNNvuJplPg4pEftSySn2i/rdMMWcYX
-	6gTLP/53RzV2yMXoUstVs1BSAh1rK34k1r2GWsVtIxR80FRfJM2TXeOP8wWr7rZuG36EjMjPJNQ
-	TGBMwGDfH+aNWkiZQZtiPvGu77o2mn53yM9Y7d8oZyqMiSwMLt39Jf4IjQKPB3wtvKtchcAFP0J
-	rgvX3fBflobKKN9OrN+1Amayj0cEFScqSz3JY25phM1HcvLrn+BmhCfNYsTDzS4C5HKRAV0Hmp2
-	EuSYlFVf/lTx3LcfjlKJ5Q3w8Z21bYEDghiJM12mSSIKWWw==
-X-Received: by 2002:a05:600c:4e91:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bc34d25218mr63311145e9.16.1797156272991;
-        Sun, 13 Dec 2026 02:04:32 -0800 (PST)
+        bh=t+Qpk1dtAgAhwhFNonRwqVGT5IoADahoiY8sa2Ede9s=;
+        b=X3PHq+mUzOiOYPEyOu0IaU1lmQmTk1+I2LileHwkXc/4XSNHCdqZi932Gu41So9Gro
+         su6/vPC8gglHuhecmG9pR7LFm6+BiRqWSFPuDRysinuQX884VwApNt3EgqjUQyR6viaJ
+         Y0B3wIwcZP7EsVE5mCmuO1DMJ0KxaMm079QrTMzHtC9bS6sX+woq95NxHgZrKPCy3Rye
+         Byj8gGns2Mvqv8H7PEaYCWMKs0dEOtmK2Z7pgB7uaMYrm30Z6gqpm15+vuVZyduYa4Pv
+         7j1IJ0ggJ6JuhQW9Hi3MS0WDULXYey/eTmrcbRwc0XkI6MkYZxGwNPtoBykmWjkTdJUD
+         AwBQ==
+X-Forwarded-Encrypted: i=1; AL+hErEphj6w02DCuPgfbWAFHLKLERfCgo4uk8UcMXPkQcxAk54qY+eBTsqjjBoRKWkVJhPtDC42+l5uLMK7Z24qFKOK@lists.infradead.org
+X-Gm-Message-State: APuU4Z/11735MqXCRIZkDRR1PmO2FDSATpSK26iaZNNN2H5nXgubYRXt
+	fQpAulV0NBjl2qGcw5u/UDES4AYgvI+xq4bBYs9SfnhmbhKZAqS6pPI+
+X-Gm-Gg: AZFdTZeK/6MKZJOIpTO7a+w+RTg7pK2Q+QSsotqNnGpp8mB8ir1mJS1AFo6y0+UeNHa
+	51+/u5wfZjoaPBH8xSSrvngguXa+dLIFG8Mtp4gye29JiOiAaieatdJe9pAYa2opYB2FgCgLpQl
+	hMZ7lAoCRhbij1ln4K/55q9vp8hVeAk5HHwvvCHTj2Frc4oq+LacgtKwWdJU/1gsGmLLNvf+hqa
+	ADW164gXW5DMS1RHWrq8s1rlpgpILYgOXzxmBpcetAdS12aFLUKYb7ZuJkjWLAbn05sKoi9R1yX
+	7ePoMJq6TxT83ZxV3Qk92erEvMNXOn/2OV/e0fgGjfxqmcLrZB+BlAthhh1K/3a+Z3tsxPDI8UN
+	sU4MTublhuCK5SczMyOzY6bHpQt+48wt9IhQMoh3wRtL+0rxbJn1ZAKbGgtyopOYaM7hPcWNk7m
+	y0A6+1IBXwd2lwbEzaGZZFgnwoahX3/5L42w1qB7ZoYJP84HKkPnlv5lLh2EOH/JG9iWbaFiNeK
+	DwWBG22WAeifbmJuGui0lO2cEEkec0+Did2tFPsHIYTd3OwINrznsnAhMZp3cKFTCPHTUIQ8PrF
+	m+E66/ugHYGYGH5CogpGLB0XaB2UZdk/iqJWD7UmLkXi8rb0MoNxUJAP9cyUvWcJdxkyyIRl1TW
+	18Kig8gO4iPowEUJdLJoKmdxg
+X-Received: by 2002:a05:600c:c0c8:b0:4bc:3aff:57b5 with SMTP id 5b1f17b1804b1-4bc3aff58d4mr23793915e9.6.1797156277357;
+        Sun, 13 Dec 2026 02:04:37 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.31
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:32 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:36 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -91,9 +91,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 07/22] dt-bindings: clock: amlogic,t7-pll-clkc: add the second HDMI PLL output divider
-Date: Sun, 13 Dec 2026 10:04:06 +0000
-Message-ID: <20261213100421.907799-8-tanure@linux.com>
+Subject: [RFC PATCH 11/22] clk: meson: vid-pll-div: add rate setting
+Date: Sun, 13 Dec 2026 10:04:10 +0000
+Message-ID: <20261213100421.907799-12-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -101,8 +101,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_020434_893218_05C7405C 
-X-CRM114-Status: GOOD (  10.99  )
+X-CRM114-CacheID: sfid-20261213_020439_281282_6D05EDEE 
+X-CRM114-Status: GOOD (  16.28  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,29 +121,119 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The T7 HDMI PLL has three output dividers in series, but the clock IDs
-only cover two of them. The clock driver needs an ID for each clock it
-registers, so it cannot describe the second divider.
+The video PLL divider only has read-only clock operations. The clock
+framework cannot change it, so a display that needs another divider for
+a new pixel clock keeps the one the bootloader set, and gets a wrong
+pixel clock.
 
-Add an ID for it.
+Add operations that pick the closest divider from the table and program
+it. The current read-only users do not change.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- include/dt-bindings/clock/amlogic,t7-pll-clkc.h | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/clk/meson/vid-pll-div.c | 66 +++++++++++++++++++++++++++++++++
+ drivers/clk/meson/vid-pll-div.h |  2 +
+ 2 files changed, 68 insertions(+)
 
-diff --git a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-index e2481f2f1163..25107d720d6e 100644
---- a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-+++ b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-@@ -39,6 +39,7 @@
- #define CLKID_HDMI_PLL_DCO	0
- #define CLKID_HDMI_PLL_OD	1
- #define CLKID_HDMI_PLL		2
-+#define CLKID_HDMI_PLL_OD2	3
+diff --git a/drivers/clk/meson/vid-pll-div.c b/drivers/clk/meson/vid-pll-div.c
+index 2a3cdbe6d86a..be36d04d6cf2 100644
+--- a/drivers/clk/meson/vid-pll-div.c
++++ b/drivers/clk/meson/vid-pll-div.c
+@@ -5,6 +5,7 @@
+  */
  
- /* MCLK */
- #define CLKID_MCLK_PLL_DCO	0
+ #include <linux/clk-provider.h>
++#include <linux/math.h>
+ #include <linux/module.h>
+ 
+ #include "clk-regmap.h"
+@@ -95,6 +96,71 @@ const struct clk_ops meson_vid_pll_div_ro_ops = {
+ };
+ EXPORT_SYMBOL_NS_GPL(meson_vid_pll_div_ro_ops, "CLK_MESON");
+ 
++static const struct vid_pll_div *
++meson_vid_pll_div_best(unsigned long rate, unsigned long parent_rate)
++{
++	const struct vid_pll_div *best = NULL;
++	unsigned long best_diff = ULONG_MAX;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(vid_pll_div_table); i++) {
++		const struct vid_pll_div *div = &vid_pll_div_table[i];
++		unsigned long r = DIV_ROUND_UP_ULL((u64)parent_rate * div->multiplier,
++						   div->divider);
++		unsigned long diff = abs_diff(r, rate);
++
++		if (diff < best_diff) {
++			best_diff = diff;
++			best = div;
++		}
++	}
++
++	return best;
++}
++
++static int meson_vid_pll_div_determine_rate(struct clk_hw *hw,
++					    struct clk_rate_request *req)
++{
++	const struct vid_pll_div *div;
++
++	div = meson_vid_pll_div_best(req->rate, req->best_parent_rate);
++	if (!div)
++		return -EINVAL;
++
++	req->rate = DIV_ROUND_UP_ULL((u64)req->best_parent_rate * div->multiplier,
++				     div->divider);
++
++	return 0;
++}
++
++static int meson_vid_pll_div_set_rate(struct clk_hw *hw, unsigned long rate,
++				      unsigned long parent_rate)
++{
++	struct clk_regmap *clk = to_clk_regmap(hw);
++	struct meson_vid_pll_div_data *pll_div = meson_vid_pll_div_data(clk);
++	const struct vid_pll_div *div;
++
++	div = meson_vid_pll_div_best(rate, parent_rate);
++	if (!div)
++		return -EINVAL;
++
++	meson_parm_write(clk->map, &pll_div->preset, 0);
++	meson_parm_write(clk->map, &pll_div->val, div->shift_val);
++	meson_parm_write(clk->map, &pll_div->preset, 1);
++	meson_parm_write(clk->map, &pll_div->sel, div->shift_sel);
++	meson_parm_write(clk->map, &pll_div->preset, 0);
++
++	return 0;
++}
++
++const struct clk_ops meson_vid_pll_div_ops = {
++	.init		= clk_regmap_init,
++	.recalc_rate	= meson_vid_pll_div_recalc_rate,
++	.determine_rate	= meson_vid_pll_div_determine_rate,
++	.set_rate	= meson_vid_pll_div_set_rate,
++};
++EXPORT_SYMBOL_NS_GPL(meson_vid_pll_div_ops, "CLK_MESON");
++
+ MODULE_DESCRIPTION("Amlogic video pll divider driver");
+ MODULE_AUTHOR("Neil Armstrong <narmstrong@baylibre.com>");
+ MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/meson/vid-pll-div.h b/drivers/clk/meson/vid-pll-div.h
+index c0128e33ccf9..d6f0313e5791 100644
+--- a/drivers/clk/meson/vid-pll-div.h
++++ b/drivers/clk/meson/vid-pll-div.h
+@@ -13,8 +13,10 @@
+ struct meson_vid_pll_div_data {
+ 	struct parm val;
+ 	struct parm sel;
++	struct parm preset;
+ };
+ 
+ extern const struct clk_ops meson_vid_pll_div_ro_ops;
++extern const struct clk_ops meson_vid_pll_div_ops;
+ 
+ #endif /* __MESON_VID_PLL_DIV_H */
 -- 
 2.56.1
 
