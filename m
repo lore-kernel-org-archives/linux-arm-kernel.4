@@ -2,101 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C874D606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 14:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20703606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 14:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zdBcgtqg;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltxGTByp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eejl74NQ;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mALlSU6T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=u5qk7G6gupFSmk2rKgUhRKFx1Rd0Iohlf3xtEcUe+4s=; b=zdBcgtqgHqsoo3
-	EN3vO7VkYRoiAocotvZkltwfcbDxZGAWJTkXIfOAfTcRgCEoRR/gGBMNVRqR3S1YyIPRNkrHHMuOh
-	dC/3mxJllIctrWJ/hKn+1JuPUUB3dG0HRpbjXG+xbJQOGxkB5J8K7yPjtdbUalwguUPu5JwlzN8U3
-	DSl8oHVgTJaOltplaZPSO0I6NlDbttcJPu8SNZmeuvgQQRACztmGo8NkKV0XJEy59FoqeMCuU3NFq
-	kHdyjjVc7S9OQArqWCv8b05v45T5iKizVbI8GWXxw3y2pQ457KpAKI4ZJvcWzikk4YlBdjh0ixhjC
-	Asry8xmdCRMLXgQBMlsQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=3QjokmJGYzBClkH/JPSF2ZWFPT4vhxwOR5rstZEIWk0=; b=eejl74NQqLAXoUqDVLf6imPtpe
+	/Xy6260/EuwcTIbURetkWFaU8aBdICYf8bdugUMUgNEhhxNHUK5lQRWC9MalkowHIwOyrvclSB2SM
+	naTOUpzO9gzjImJywo/SqTEZXW2Pxk2Gq6BeSqTVhB9c6nNg2DmYMvSU55wGLfYJcN6iSOdb/LgCg
+	sYr1WAw5Zzov1tZUGR4obIVPtRgvxrnVBPuJN2iMY12N/OOGyJzne6PzOSTXBgWzPpNvrcPzlad7X
+	ZPToJDiBbdLX9mAwPNsBCDiDoe59qfSNoHXzSMzI8EO90cbch1BlAqydpoaCZsSLv9zr1A37dQLfF
+	Y4cKDxHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckEq-0000000549B-0gK1;
-	Sun, 13 Dec 2026 14:07:44 +0000
-Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
+	id 1xckJn-000000054ei-07Eg;
+	Sun, 13 Dec 2026 14:12:51 +0000
+Received: from mgamail.intel.com ([198.175.65.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckEn-0000000548Q-048m
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 14:07:43 +0000
-Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1052911a91.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 06:07:40 -0800 (PST)
+	id 1xckJk-000000054e5-3PER;
+	Sun, 13 Dec 2026 14:12:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797170860; x=1797775660; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u5qk7G6gupFSmk2rKgUhRKFx1Rd0Iohlf3xtEcUe+4s=;
-        b=ltxGTByplfqQl0r46+KNOtw/Z6ZiT2L06xjWDGc8SL06e+W+6jYmB+ONJk5ThM/Zlb
-         HXDerfqboQNHoSsO1If6PheSCqIDH36WwpeUB/SAX9skYlBBAfX9LzdCc5XaE9PNkwBv
-         Db3yIPeQ2WdeiLtcJ2qV5beuPnlAHpwB2lLXJPywxSQFhmYvOiYjEMVmFJxB8/3/8Zov
-         QY58TVk0ictHEZ2WTDAVKV2nanb1rMBa/WItiN7/582+Y78oOt1+Wc36MmB2rvvIv8T9
-         6Y/0s14fOadUBadBp7XRKz6bfMgkGQgyOKqvk9KKAw3fkx60z5nsJm1WUARHnGYusqHr
-         J6kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797170860; x=1797775660;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u5qk7G6gupFSmk2rKgUhRKFx1Rd0Iohlf3xtEcUe+4s=;
-        b=hOdIEkLCrD8EUYq4Ao4iIUIm8W0R7z7SMd4PBDOmJsi5cAeUE8yc14zfz2wDtragtT
-         pg7I1LO9y2vi6M+lJsAY56PjsawVaLeuoUJc87g4mWw5zs1JLQ8MvZXzRa2A01uHMkjG
-         67RfXUhD4i/f67TawLK7XfoPn5UM7rc8oxeC+ktBxQJNemRz/cdKXnsPIk7aeHPvybRk
-         D5wzNfO4TqR1/SBi3AOLRurgZkt4RW1LkC19gI2iUXMZC+UWSmv7rLNU9u2efI9pHxEZ
-         kxd1m1Cq2aFjNbowd7rEQmaOY5xxsxUib337mSetjtGXnexgnODYzDjvQiNQDzGOnOfu
-         goTw==
-X-Forwarded-Encrypted: i=1; AL+hErF4GqUchD9MeJ47kIWgZPpy2XoM55o1OYTPEmYS6TpoZnUFrHOH7qlBxHErDqyAhW7rGCPeyCtDv4gXt/BgaafR@lists.infradead.org
-X-Gm-Message-State: AB4q+uF13jx981DWlU+mb/QBN0w/XboGzhEQHAJGZrI97lKppJSKj5TF
-	G8XeD3r4yNBx+tsfZHtMnYPPB7X1dywThoa5zj9x20pylmJV1iuAAp/+
-X-Gm-Gg: AZFdTZfiZMUoFJVReEvxUTum1CTrgwkE8AEZQpmQz3eCbUwRIAPI7lGJyp58UXLoIw1
-	ZiGGwVg3VN6zua5p4SOMdAu76R83piZ0Uds8X6VIfleSaKGdHh1tx72O4v5lXYcbEzDNK6WlwWk
-	N0GFPQH7crdHwI01+EwpbNWG2duEugnkfXg0TPiya4ERMG4p1zeHgSKXXPkn0yFSLx/CZUztqZ/
-	cUw18kUGuFgbNqHTgukVOHmUuG3hXhrA7xfy+aeQY6dxd/lS3IpVVK11ekt4rBqYXmxOThxfmT/
-	TRAwZ2wilJ62EHP/vKWWmksoZPUQmZBDsOFvuV6tTg9/VlJDEdUDLBGEd66zTqDLCIWiz29CTl9
-	+yXSTAxsSJlqnQphOqvFwl0zBdlMHE00qdv2g2CgYZC7lhyiqfnGrc8qnTnrv1VGIJA2xRyn8v2
-	zn8mtBeMp7o+6V91fP2MHY5O8MDnhxNTxTcRWy4y3B3MyXLVp563vUX5xd7OyBaUZ/WAKoyoMlw
-	bJFLKsVJTSdUv/xkPSNhEFEiLFmeY3PUfXlm6WQd/f+SY1SweK6cYIe4D9HA3H8e9ZroUCQwmsb
-	TiYEYmkVgjbwHmzlnDxaX43nmsQDVvbqWTIbB0yr/ddTh4zg10GK4f8+K404XYMPP5qiH20f625
-	+OQ==
-X-Received: by 2002:a17:90b:4d01:b0:3ac:adce:60ad with SMTP id 98e67ed59e1d1-3b8e0647c76mr2960541a91.22.1797170860144;
-        Sun, 13 Dec 2026 06:07:40 -0800 (PST)
-Received: from 192.168.0.11 ([2001:e68:5474:eac4:d039:4f6f:f988:cf5a])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8c6ce177esm11120100a91.13.2026.12.13.06.07.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 06:07:38 -0800 (PST)
-From: Dracen W <dracen1111@gmail.com>
-To: Ilia Snezhkov <iasnezhkov@gmail.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797171169; x=1828707169;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3QjokmJGYzBClkH/JPSF2ZWFPT4vhxwOR5rstZEIWk0=;
+  b=mALlSU6TarNDnWxTqEiYGAAQtgwRG/m15oLrAO9HbmyNRzd+R+PUE9hT
+   v5IPDdsLiYwj4hGXBxOhXMujPIvExk8CeRYAYkfRPMprSzzw7ksD49kNW
+   GOTZUWDcP/VCI67pNi4bKamljhk4CYDfizXOpogmM++aMc+QlmtaMc0y7
+   Zalm012PBv38qrKP/YwLJnn2muW1liSySjwGk6exWzo1f5KT67zjJEOZQ
+   2LzRcymE45Ug/weTrSWSilyy1/2NIlE1aMvFDlkP/QAbQmNCD1AVXukeI
+   XzsWBsSTUgKgCuD4CgfXFnUNeBpswJR/sQ+vvpeHpnCcIeQlzeneNcZJc
+   w==;
+X-CSE-ConnectionGUID: y9FZKqSYQIiVsaUHd21BrA==
+X-CSE-MsgGUID: nHs1GpYoQquU+B9FVzGhhA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6218612"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6218612"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:12:48 -0800
+X-CSE-ConnectionGUID: 1XMdm4EuR3u4kOvSF8rHHg==
+X-CSE-MsgGUID: WBebZDAzR++VFbkzoSjhHw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16271649"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:12:41 -0800
+Date: Sun, 13 Dec 2026 16:12:39 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-input@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Dracen W <dracen1111@gmail.com>
-Subject: Re: [PATCH 1/2] Input: mtk-pmic-keys - fix MT6358 long-press reset bits
-Date: Sun, 13 Dec 2026 22:06:51 +0800
-Message-ID: <20261213140651.20702-1-dracen1111@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261126000706.15649-2-iasnezhkov@gmail.com>
-References: <20261126000706.15649-2-iasnezhkov@gmail.com>
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 05/11] mfd: Add MediaTek MT6375 SubPMIC
+Message-ID: <ax6n1xr5QT8N3IYC@ashevche-desk.local>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+ <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_060741_058789_DEED5DE8 
-X-CRM114-Status: UNSURE (   6.08  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261213_061248_921303_7E195C7A 
+X-CRM114-Status: GOOD (  22.61  )
+X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,20 +103,155 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ilia,
+On Sun, Dec 13, 2026 at 02:04:28PM +0530, Venkat Yadlapati via B4 Relay wrote:
+> 
+> The MediaTek MT6375 SubPMIC answers on six I2C addresses, one per
+> register bank. Register addresses are 16 bit for its function drivers:
+> the high byte selects the bank and the low byte the register in it, and
+> bank 0xf2 is the second page of the Type-C controller registers, which
+> take a 16 bit address on the Type-C client.
+> 
+> Add the core driver, which provides that regmap, and the interrupt
+> controller for the charger, ADC and Type-C interrupts, and registers the
+> ADC, charger, fuel gauge and Type-C functions.
 
-Compile-tested and verified on real MT6768 + MT6358 hardware (Xiaomi Redmi
-Note 9 / merlin) running mainline Linux with mediatek,long-press-mode = <1>
-and power-off-time-sec = <0>: holding Power reliably triggers a hardware
-reset across cold reboots.
+...
 
-Tested-by: Dracen W <dracen1111@gmail.com>
+> +config MFD_MT6375
+> +	tristate "MediaTek MT6375 SubPMIC"
+> +	select MFD_CORE
+> +	select REGMAP
+> +	select REGMAP_IRQ
+> +	depends on I2C && OF
+
+Is OF used anyhow? Then why not in conjunction with COMPILE_TEST?
+
+> +	help
+> +	  Say Y or M here to support the MediaTek MT6375 SubPMIC, an I2C power
+> +	  management IC with a battery charger, a fuel gauge, a USB Type-C
+> +	  port controller and an ADC. This driver provides the register
+> +	  access and the interrupt controller shared by its function drivers.
+
+...
+
+> +#include <linux/bitfield.h>
+> +#include <linux/i2c.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/module.h>
+
+> +#include <linux/of.h>
+
+Not used?
+
+> +#include <linux/regmap.h>
+
+The above doesn't follow IWYU principle. The code uses bits.g
+
+...
+
+> +enum {
+> +	MT6375_BANK_TCPC,
+> +	MT6375_BANK_PMU,
+> +	MT6375_BANK_BM,
+> +	MT6375_BANK_HK1,
+> +	MT6375_BANK_HK2,
+> +	MT6375_BANK_TM,
+
+> +	MT6375_NUM_BANKS,
+
+No trailing comma for a terminator.
+
+> +};
+
+...
+
+> +static int mt6375_regmap_read(void *context, const void *reg_buf,
+> +			      size_t reg_size, void *val_buf, size_t val_size)
+
+Wrap logically
+
+static int mt6375_regmap_read(void *context, const void *reg_buf, size_t reg_size,
+			      void *val_buf, size_t val_size)
+
+> +{
+> +	struct mt6375_info *info = context;
+> +	const u8 *reg = reg_buf;
+> +	struct i2c_client *client = mt6375_bank_client(info, reg[0]);
+
+Split assignment. This type is hard to maintain. Always split assignments that
+are validated later on.
+
+> +	struct i2c_msg msgs[2];
+
+Reversed xmas tree order?
+
+> +	int ret;
+> +
+> +	if (!client)
+> +		return -EINVAL;
+> +
+> +	if (reg[0] != MT6375_BANK_TCPC_RT2) {
+> +		ret = i2c_smbus_read_i2c_block_data(client, reg[1], val_size,
+> +						    val_buf);
+
+Make it a single line, it's fine.
+
+> +		if (ret < 0)
+> +			return ret;
+> +		return ret == val_size ? 0 : -EIO;
+
+Unroll this ternary.
+
+> +	}
+> +
+> +	/* The second Type-C page takes the full 16 bit address */
+> +	msgs[0].addr = client->addr;
+> +	msgs[0].flags = 0;
+> +	msgs[0].len = 2;
+> +	msgs[0].buf = (u8 *)reg;
+> +	msgs[1].addr = client->addr;
+> +	msgs[1].flags = I2C_M_RD;
+> +	msgs[1].len = val_size;
+> +	msgs[1].buf = val_buf;
+> +
+> +	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
+> +	if (ret < 0)
+> +		return ret;
+> +	return ret == ARRAY_SIZE(msgs) ? 0 : -EIO;
+
+Ditto.
+
+> +}
+
+...
+
+> +static int mt6375_regmap_write(void *context, const void *data, size_t count)
+
+Same comments as per above.
+
+...
+
+> +static const struct regmap_config mt6375_regmap_config = {
+> +	.reg_bits = 16,
+> +	.val_bits = 8,
+> +	.reg_format_endian = REGMAP_ENDIAN_BIG,
+> +	.max_register = MT6375_REG_MAX,
+
+No cache? Why?
+
+> +};
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
 
