@@ -2,68 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB46606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E2F606A331
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H83DQ1ST;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YniW2prZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i0oUi+Cf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcX1DPOI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=; b=H83DQ1STJxQ+yI
-	jHGqcrD9LCV+GaDpU26F6QlnsnAkeFQmSOZNCa4XJLUKyH+BDk4C/p7Zt4b4PAlRpT2UEQHSwdZfk
-	Z/DCIT/zlLSnnv84jZhuVKFkE+luD7Hbi4AC0ga225uBtfO57TbRYi3I+WdK/HAP55ktwNfkF7xtA
-	XqFlJBzQEbiKCV3aB3xXuI/6ny9awW8xzc4xYqzRywNlbCEVprImKuYmQ4whggTWvo6jI3EJq1B8k
-	2gB/STORP/Lccy1eUikRLpGZRpJP/ysIqKC5L1/+6e2DjYyEzn9k/KQ4zwWO+uXhg4Pm33/BXug9U
-	LjnRxJ9jwyOE8x6hZVCQ==;
+	List-Owner; bh=JwUfGjY/ChaTxBhbQOpln68pv69DI7I0o/xSDXHRLIs=; b=i0oUi+CfQ8bobp
+	NKP2gRaLh6zbra93xk7dqZl84mlHttrzgSvvffwcFqLwiDMvw5sjQNSKWAZXieFGViG4YGdJEFORq
+	88dCzvBlt/NZ5gbqoZmopI9UKPGKH2RXwSmCFpr0k3uuWP6+RS/zI2VWoIpnn2ZoyzfUlqWJq2e3h
+	3q5wO3ErO7CUlv5p8G7TLtmAQSxLA/ZcIAJ/RZ1c8JgajsXuurcw2mY6ornOh6ZCvT5bEACBhb2Rw
+	dciEcbnafa5nPFnFsyCi1/E9YWRGy8CroPIiBzuu5rhpCos57SPU9tLz04W0nIvqbvl/+n/fLlKGy
+	HQ0yqlm87+S+R1uqlrmA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0T-00000005eb8-1Y4q;
-	Sun, 13 Dec 2026 20:17:17 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcq0Q-00000005eWX-2CDj;
+	Sun, 13 Dec 2026 20:17:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0I-00000005eIm-3OQ3
+	id 1xcq09-00000005eGW-1pcB
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:17:06 +0000
+	Sun, 13 Dec 2026 20:16:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4194E60D8E;
-	Sun, 13 Dec 2026 20:17:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B371F00936;
-	Sun, 13 Dec 2026 20:17:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 34CEE44E33;
+	Sun, 13 Dec 2026 20:16:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C60761F01569;
+	Sun, 13 Dec 2026 20:16:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193026;
-	bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=;
+	s=k20260515; t=1797193017;
+	bh=JwUfGjY/ChaTxBhbQOpln68pv69DI7I0o/xSDXHRLIs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YniW2prZojv70UKBFFJAT8rtFaMYz/O360SNhGiCUxkc0qkMwWmo02xrKuyz+EflY
-	 bDf6pku09F3dK88ZgnjgmgF6476ku/TZpvU68I5F/VgtHby8ggnTubFQZMyYekvnZc
-	 lQOok+2F2taGR0y6iG7fVtfe268fpGlNRu8JZyQaFWCEyZtnZITtlZylTQkpX4Rn7Z
-	 eJRAexnjCDErw0xDYxOaLrOH6vo4/DbIXVI4OiY7CegBLmdo3TYxk8mmb5f0NdP9TM
-	 M9voul3KkzGEGYWvnMD7OpjJHGTNxvdKV8Pj2GOltfeoySLu0RlmuzLm/QFZtPcLa6
-	 VbjT3GrWo5y7Q==
+	b=NcX1DPOIbQxjXhQKt9qFo7chy1+C1ts28MNc/c7EE5iB4OPpF9Hhnn+hqfHKitQnW
+	 JK8/x8isBUKlwOU3SexvTdAnBVncfePb1K9e4U5jgheftapxB1INyhV7A2CiJ6h7bN
+	 gey+RzfG9QuRhHvKMCVLt7YLbvEkL5RZpob0KIIiT258eY+rykzn3m0G8T6exw2c0P
+	 oPc2yxJM0n7UyREivHGAs+WGqIOsiNv5qHJePP5B4MY32NG+V1hktqhjGyytjFoAnO
+	 0ZD7OtetONdbrX1QPSDVe+aplO94Go1N/udpRbc7HLl/v/Jx8gkd++tzqGkY+KO9jA
+	 k7R1r5aSIgR3A==
 From: Will Deacon <will@kernel.org>
 To: Catalin Marinas <catalin.marinas@arm.com>,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Cc: mark.rutland@arm.com,
-	kernel-team@android.com,
+	Mark Rutland <mark.rutland@arm.com>,
+	=?UTF-8?q?Pierre-Cl=C3=A9ment=20Tosi?= <ptosi@google.com>
+Cc: kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	James Clark <james.clark@linaro.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] arm64: perf: Drop the example the userspace counter section points at
-Date: Sun, 13 Dec 2026 20:15:49 +0000
-Message-ID: <179717210341.1162557.13528579365801891116.b4-ty@kernel.org>
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] arm64: cpufeature: Mark GMID_EL1.BS as FTR_EXACT
+Date: Sun, 13 Dec 2026 20:15:46 +0000
+Message-ID: <179717860305.1320772.1545329952091628522.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261125100357.1937729-1-takano32@gmail.com>
-References: <20261111034432.2020955-1-takano32@gmail.com> <20261125100357.1937729-1-takano32@gmail.com>
+In-Reply-To: <20261208-gmid-bs-exact-v1-1-a3aef6ff4131@google.com>
+References: <20261208-gmid-bs-exact-v1-1-a3aef6ff4131@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -86,25 +78,22 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 25 Nov 2026 10:03:57 +0000, TAKANO Mitsuhiro wrote:
-> Documentation/arch/arm64/perf.rst points at
-> tools/perf/arch/arm64/tests/user-events.c, in the text and in the link
-> target, but that file is not in the tree and no commit in the history
-> leading to this base has added one.
+On Tue, 08 Dec 2026 16:01:17 +0100, Pierre-Clément Tosi wrote:
+> As STGM writes to naturally aligned (4 << BS)-byte blocks, if software
+> running on heterogeneous systems were to use the sanitized value of this
+> field on the CPUs with larger BS, it would inadvertently write outside
+> of its intended region, potentially causing corruption or unexpected
+> faults.
 > 
-> The section already describes how to use the libperf helpers and points at
-> tools/lib/perf/tests/test-evsel.c as the example, so the sentence that
-> sends the reader elsewhere is redundant.  Remove it and the link target
-> rather than pointing at another test, and give the commands to build and
-> run that example in the How-to section, next to the reference it belongs
-> to.
+> Similarly, FTR_HIGHER_SAFE would cause software to skip over blocks on
+> cores with smaller BS, an equally incorrect behavior.
 > 
 > [...]
 
-Applied to arm64 (for-next/docs), thanks!
+Applied to arm64 (for-next/cpufeature), thanks!
 
-[1/1] arm64: perf: Drop the example the userspace counter section points at
-      https://git.kernel.org/arm64/c/0cd91072f367
+[1/1] arm64: cpufeature: Mark GMID_EL1.BS as FTR_EXACT
+      https://git.kernel.org/arm64/c/f5c50f9babcc
 
 Cheers,
 -- 
