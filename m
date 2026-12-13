@@ -2,107 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B292C606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177AF606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:33:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x3/sfwiG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz465NZ1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qovljOn1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9kN82DP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=; b=x3/sfwiGWzCzK1lwQA0bcvzpBN
-	l47+zsj/P4k5brjXZM1W3Hc56GUySE52Srqp4LWOiWo453MdwV0Eky0y25GPs5jpRCoDALRDoAP3c
-	v9Ajkao3K5uvjJI9FoMfbxCME7KQQtyIHc5aGpJLlgmXlkF98D2xdcqcnpNu66XPnX7GaIPPpBftk
-	D+fYGV3YmEYkbZ1TuKKL4M/Tk26Sz9futWgyWaFw1qAU2B71CSYw75oy8ZB7bB840SELFI7/SdTIk
-	SuTH+dPrCbiGDVwMQiXJaPiMwzBvD8HibfFGiV4p98o7IeR9fc7AL0iOUnmnLgDUB5a5IkbF0D1n+
-	K/5R3R3A==;
+	bh=3v381EnAsFLzdmk5uXc2DjZ+cOz+UqoV79xzHAFuyDY=; b=qovljOn1Tm0WpX8j4kP1wzMNwj
+	PdI7DZcsltkKS4QGPbzh/l1G1wM4B+1olHtiSL81BSaGsqg00xzz7n9lT0ForwlBexKk1hID79AWE
+	hxKTnexcme0UIsVkMWg84dNr6OwLK4ELXq+VbrO0G4pVZD1YqjmwPvv6wM6t4Hbrmi1R7FVXz+tv1
+	hLqFPfdQFVfJ0JifBL59MQX+RPU1UL82a88SpE38rlgG8FCOe51DY1z0Abdu04qjC3HmgFpk/GRiT
+	xxouEaK5R03WmKxGg0ujYHdWwlT2GWEop93r/y+YpJVMWqLmrlLzzWGdFQr5C7/A1MKJi7P6cd2jq
+	Famdc4hQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf0m-0000000494H-35rA;
-	Sun, 13 Dec 2026 08:32:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcf0s-0000000496w-01lT;
+	Sun, 13 Dec 2026 08:32:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf0k-0000000493u-3kIQ;
-	Sun, 13 Dec 2026 08:32:51 +0000
+	id 1xcf0o-0000000495B-2nsd
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 13 Dec 2026 08:32:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 30446446E8;
-	Sun, 13 Dec 2026 08:32:50 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150770;
-	b=cR/vLSnQGTn6Uww6vuXoxhEWnzi7QqLcd3eK9eRXFHZrWOtmwoktNGl95mVXEflM9m6s
-	 cCzteFAQYDyn5w4ySInH4u4aP0V+xZi9iGrNq2TV1HKMO2pOaIvrvwbGOwLB8Hc5XAyuj
-	 oY7eEfN3Ix46Lquere+/0dLnn5rkgAw4xEmxwwNTd2abwHIzsb5d0R1I+jJN4LmgA4cdO
-	 lTyAW7hRMh4yz/nz6qi1pnxGJdzVR/Z34qvMwr0AWCja0974nFATP6lIJSd/28mPepPJI
-	 ZbOwierCPiVw97dcwZicb04UAwPtEEVGlQTuMBJqdZfOcxqLoMFncrNxBCXKxTdhPEQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150770;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
-	b=e6V17+eZlcSL9nMRw6+Jce5KlS1wS/tgkeo1YjrvJQQNawH1JmqkjPC6XzqqFNozqjeR
-	 jhk/1+pfIBW/nIPFovUw3yldkPPqrJqUrEPClAb1uz1X/KblYOHCxLRVFb16WPX5DX9fm
-	 k6/vZXSQ/f0MFY0RQIb7RVheoZFokb4SVP/vIiNiNb57QZaxt+6rG5hi13TY/e2BVjWxY
-	 ExWJB+VYwDU3zxE72HREjLTvHNh5oxoEXYxs0jqbFk/pPXXn/VrAMKGIhZ4GYBuZ4enlg
-	 fkDAPkRpxN+71513n4QtfCCJelpBcoUphcmyla2Y/lmwQhwGcSq/R9+G3fiiX06Mxig==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 81E451F00936;
-	Sun, 13 Dec 2026 08:32:49 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E8CB160F15
+	for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 08:32:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A721F01571
+	for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 08:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150770;
-	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Yz465NZ1PUtMBpOdflvXXNuEIhrDcgCkf9vE945yWeNhBGpPUPOJinIdSqVN80syV
-	 G6HKoWN+tw2iLky9RZhhbuV0KAQo4tCdBiFDoOTYCLHUVwHFB24Dg53rlmQrPcqTKm
-	 ksGy5quUUCG3Mbr6NxDihofZFKPi+zEaEZq8Tloz2DCSci+N7WISI/nPCHwWR8Bpoo
-	 DIaCsY9N8pkThDn+xWJQn6gAG3hi+vPGia0lkCa9xIRVMvK9rnjKIZpXzreGlI8zxu
-	 dVYVBWJ5mud7QxpfR5s7uENUmFls8oWZ18NLeV/mzzBLhoqkDSoh2Wla+X+NrufuyA
-	 xKuHFB4Le+xvA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D374453277;
-	Sun, 13 Dec 2026 08:32:48 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:02:48 +0530
-Subject: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem
- device
+	s=k20260515; t=1797150773;
+	bh=3v381EnAsFLzdmk5uXc2DjZ+cOz+UqoV79xzHAFuyDY=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=f9kN82DPknqQBcS0FBgvzT7d6AfUy3CMoP/ZQ0Jx2S5nO87wDt5+UwJ3+jaCB9GRn
+	 ezM96ep9wW0kELvIkCWDOFu2P4cjbgAR0PskiFrHoPJiWMwsuanPTCPePK73SOsGnR
+	 XHoUEK/gik6aML9QtsHr2SzznqTe1XlbWyGL4O8FkOsBxHEbdezkrIsQNIyK/o5A6K
+	 QXdOlrtxjI/qmizEmogB0tNtrG2C47zAD+PtSwRs/cSMnMGKvELu/tq8EWYJ5KPdYM
+	 rqTXRYdy/hQLOk0o7sAth3zIFEN3MY99QM6DYoGu5KF9f/jMiK9GGp/QlpHlGJN8dD
+	 Rldafjl8w9u6g==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso24423301fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 00:32:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFZ3H90wtDehmGhXTriJf3Co057z5R38R5aT0zZMCIV6tRqQnk5JhRciidmUoLC5KhrmTBannaxhRwjhStdJ6S2@lists.infradead.org
+X-Gm-Message-State: AB4q+uHQPiTTwR/66VQgOh9vs4cS18DWMo7+Pw5rspjSN3c0tbX5HcwD
+	p3uGcRyS4Jv6Ms6gINhJUw5g3rRXcY3kgZIHaITuO+7clhiw1GHEVe4lNO8VpCxej/nt7QGIxZM
+	oSTT7Nu4iPpNQpOdzACTT1zl1Koq+Kt0=
+X-Received: by 2002:a05:651c:1a0b:b0:3b0:2733:a9c4 with SMTP id
+ 38308e7fff4ca-3b4c2f1f522mr8081721fa.27.1797150772129; Sun, 13 Dec 2026
+ 00:32:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAMBTG8VfRuXZqG5O8ilwYB0dttCEl7264/
- NX3/S8I5JkCVMkFng4OvLgImSbQTa0bCbmPBiVUIZXMsH3naIcR3WHJopFaCy1MKfoc4mv1NPD
- 5Fevmd9jNTN32ZuC+H53BtVFzAAAA
-X-Change-ID: 20261213-aries-mfg-nvmem-b155050b80d4
-To: Ulf Hansson <ulfh@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150767; l=1605;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=yTFVyAgwDqf1IiMSwgKACLt8KvhMYXQJDOHnSIqc+38=;
- b=h+r1s1/8nyg8DY5+DFuE2eQ3Jfvtyr/RrTnqcyh8cT8XSs5/QVqtF0tyo29AzNQxUlrTG5Sct
- 3EVn+hvMjeHCHYmnbsEdGV9THZ4S8rbsMv9ZK0iRt6G92CHI9eByc0a
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Content-Transfer-Encoding: 7bit
+References: <20261208145335.2357050-3-wens@kernel.org> <179695259757.3148.4726490611016151098@kernel.org>
+In-Reply-To: <179695259757.3148.4726490611016151098@kernel.org>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sun, 13 Dec 2026 16:32:38 +0800
+X-Gmail-Original-Message-ID: <CAGb2v66nExkSCeT1z6iY+NcW9bBiKR3xq==Puhwwne89=F87Dw@mail.gmail.com>
+X-Gm-Features: Aa3M54ppU3-d1U_PrWts-PaTUhpvoqSllnp6iuQtKdsdPEeGuki26FIi9UdfC7g
+Message-ID: <CAGb2v66nExkSCeT1z6iY+NcW9bBiKR3xq==Puhwwne89=F87Dw@mail.gmail.com>
+Subject: Re: [PATCH net 2/2] net: stmmac: align BUF_SIZE_8KiB to 16 bytes
+ within 13-bit descriptor field
+To: netdev-bot+sashiko@kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	aiyengar1990@gmail.com, james.hilliard1@gmail.com, 
+	lorenzo.bianconi@oss.qualcomm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,60 +81,136 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: venkat.yadlapati@yahoo.com
+Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On Fri, Dec 11, 2026 at 9:29=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] Chain mode with enhanced descriptors: for MTU 8151..8162 this
+>   patch now gives a 16KiB RX buffer size that the descriptors cannot=E2=
+=80=A6
+>
+> --
+>
+> net: stmmac: align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor fie=
+ld
+>
+> This commit changes BUF_SIZE_8KiB from 8188 to 8176. The goal is an RX
+> buffer size that is a multiple of 16 bytes, as 64-bit and 128-bit
+> DesignWare MAC DMA buses require, while still fitting in the 13-bit
+> enhanced descriptor RBS1/RBS2 field.
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net=
+/ethernet/stmicro/stmmac/common.h
+> > index aa0f6c1f4bfb8..b534a7da9e02c 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> > @@ -521,7 +521,7 @@ struct dma_features {
+> >
+> >  /* RX Buffer size must be multiple of 4/8/16 bytes */
+> >  #define BUF_SIZE_16KiB 16368
+> > -#define BUF_SIZE_8KiB 8188
+> > +#define BUF_SIZE_8KiB 8176
+>
+> [Severity: High]
+> BUF_SIZE_8KiB is also the 8KiB/16KiB cut-off in stmmac_set_bfsize().
+> Does lowering it give a 16KiB dma_buf_sz in chain mode with enhanced
+> descriptors, which the descriptors cannot hold?
+>
+> stmmac_setup_dma_desc() uses len =3D mtu + 26. chain_mode_ops has no
+> set_16kib_bfsize callback, so stmmac_set_16kib_bfsize() returns -EINVAL
+> and the size comes from stmmac_set_bfsize():
+>
+> stmmac_set_bfsize() {
+>         if (len > BUF_SIZE_8KiB)
+>                 ret =3D BUF_SIZE_16KiB;
+>         ...
+> }
+>
+> With this change, MTUs 8151..8162 (len 8177..8188) now get
+> dma_buf_sz =3D 16368. Before the patch they got 8188.
+>
+> enh_desc_init_rx_desc() still caps the hardware buffer at 8176. In chain
+> mode it only sets the chained bit, because des3 holds the next-descriptor
+> pointer and there is no buffer 2:
+>
+>         bfsize1 =3D min(bfsize, BUF_SIZE_8KiB);
+>         p->des1 |=3D cpu_to_le32(bfsize1 & ERDES1_BUFFER1_SIZE_MASK);
+>
+>         if (descriptor_mode =3D=3D STMMAC_CHAIN_MODE)
+>                 ehn_desc_rx_set_on_chain(p);
+>
+> A received frame longer than 8176 bytes then spans two descriptors.
+> stmmac_rx_buf1_len() reports dma_buf_sz on the first one:
+>
+>         if (status & rx_not_ls)
+>                 return priv->dma_conf.dma_buf_sz;
+>
+> So stmmac_rx() calls skb_put(skb, 16368), but the hardware only wrote
+> 8176 bytes.
+>
+> On the last descriptor, len (16368) is greater than plen. The
+> subtraction in stmmac_rx_buf1_len() wraps, and it returns 16368 again:
+>
+>         return min_t(unsigned int, priv->dma_conf.dma_buf_sz, plen - len)=
+;
+>
+> stmmac_rx_buf2_len() has a plen > len guard, but this path does not.
+> skb_add_rx_frag() then attaches another 16368 bytes.
+>
+> The skb ends up about 32KiB long. Roughly 8KiB of never-written
+> page_pool memory sits between the two real halves of the frame.
 
-The nvmem device is registered with a size of 4 bytes, but its only cell,
-the shader present mask, is at offset 0xd8 of the shared memory. The
-nvmem core then refuses to read the cell with -ERANGE.
+Multi-descriptor RX is broken anyway. If a frame is split over two descript=
+ors
+it currently gets dropped by the driver. I plan to send patches to support
+multi-descriptor RX.
 
-Make the nvmem device cover the shared memory, as its read callback
-already expects.
+> With RX checksum offload, stmmac_rx() still sets CHECKSUM_UNNECESSARY
+> from the hardware status. Could this deliver corrupted payload and stale
+> page_pool or kernel memory to sockets and AF_PACKET, or forward it out
+> of the host, without detection?
+>
+> Chain mode with enhanced descriptors and MTU > 8162 (for example 9000)
+> already appears to be broken the same way. This patch adds the
+> 8151..8162 window, where dma_buf_sz and RBS1 used to match at 8188.
+>
+> The commit message only discusses the buffer size value. It does not
+> mention that the 8KiB/16KiB cut-off moves.
+>
+> Would it make sense to cap bfsize at BUF_SIZE_8KiB in
+> stmmac_setup_dma_desc() for chain mode with enhanced descriptors? Another
 
-Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_present as nvmem cell")
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
----
-The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem device,
-so panthor's read of it fails with -ERANGE.
+Yes. Will do so in v2.
 
-Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
+pw-bot: cr
 
-I used an LLM-based coding assistant to help write and split this patch.
-I reviewed every change and tested it on the OnePlus Pad.
----
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-index a52e71b3912a..e6e4be81016c 100644
---- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-+++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-@@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
- 	config.dev = dev;
- 	config.read_only = true;
- 	config.priv = mfg;
--	config.size = 4;
-+	config.size = mfg->shared_mem_size;
- 	config.word_size = 4;
- 
- 	nvdev = devm_nvmem_register(dev, &config);
-
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-mfg-nvmem-b155050b80d4
-
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-
-
+> option is for stmmac_rx_buf1_len() to use the per-descriptor hardware
+> buffer size and to guard plen - len the way stmmac_rx_buf2_len() does.
+> >  #define BUF_SIZE_4KiB 4096
+> >  #define BUF_SIZE_2KiB 2032
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261208145335.2357050-1-wens%40kernel.org
 
