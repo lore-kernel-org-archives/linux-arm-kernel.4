@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B41A606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E02F606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mow4Aax7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrkSzfEf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BfqoJw45;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1em0DLL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BQcFJCKPIyNPKckRq9KFsiPRGVeGKVf2vcHoxygiyhU=; b=mow4Aax75xKj9jwmaJwWhZVhxu
-	d0g5tDV6N6BpXDX/WudJpkyOr6LV7RrMLlKhf8reNyTpQ4XSiL03UHuDdET3k6Ev2j3pmrGDGfoRv
-	Y1GRaiUSH3YX98ZINzEflm6ssGERekBqtp3eC3wvleLMX8vpeCGYN/nUIh68xk2+j1MN3tD2O+8hF
-	fQPJ4RLvBVj0he5w6mkf9RPcF7/diCERnMHyEv5S0HGGsh+H+G155muOrDJ/vnp1PKTgWEe6VibJL
-	oE9+SCy7Gpjj7LnWfetKdZoHXGm9fGLRPyCNaZWseGVXDfOIdciNoS8r1lvWWPe7CcS0XywsZ1tP1
-	uXQyOkaA==;
+	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=; b=BfqoJw45I3Uc3eCjooIZ+nWI5K
+	mc/z1WPWUxyXclpc8AJqmxI2wPOtSYCkZTXjQcXl0BWse5BF+ShYBaMWWOHC7iTCYH+QzcHKwMAS3
+	3F2weElU7WL8lIE+tgbpPCHieVaGdTubBi2OlPXmFaLGwYdEEfxesvnvNUmKni6pvx6sR6BVY+ZMY
+	2LC0NFszQrFOHJhp+SVaziA/StZGrdb73X6PmoYWdUSh9dl4xtms562eo8ykl3Pkqe7auYzKB8a4i
+	AREEuD35y7ZCNBHkhXuBqVCang0zhfUc4ChcU/OH926EiQI2hKdIzC6gNm0j5p5nI5jB0EdPU7+5F
+	sXGozm1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf50-00000004FS7-2JaL;
+	id 1xcf51-00000004FTY-2oBL;
 	Sun, 13 Dec 2026 08:37:15 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf2A-00000004B9I-1OpB;
+	id 1xcf2A-00000004B9Z-1xWA;
 	Sun, 13 Dec 2026 08:34:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AC36F61543;
+	by tor.source.kernel.org (Postfix) with ESMTP id E0EC46183F;
 	Sun, 13 Dec 2026 08:34:17 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797150857;
-	b=qszwXy7RPBshckFYl5tqlymKEQ0zLljVFc6DVpbSzVhLzRPQU6MI8eO0otwBlawa8r4I
-	 c4g9gBNFaxhlfN9e0/DxDYvT0GqJkJ+MD8QZZP1ogGWF3n3DmLSQ0i2phD/UyAohAejmu
-	 Kn1QJc5gRSdUrAvFQ2oaL5WyU5k7GLNG9XkQW2lR9sl5Kl9hSmVTySm5nvUPMaSLqtPmW
-	 MOkr6wvXm6oroFScDxdjZ59eQppgatR/TG4PVyWIkUoOT23jl/HfoO1IDxIJrMikQ6AvO
-	 I2hiPM969JcCweb3+FDEbxS8bEr8rRwu3wPDbIJ/cSym5VYO+pM1Vy6l9z+UKja1ncA==
+	b=hmVh7qgxkH3fhQQhWwdEEGCSAdz3X31ingVk1G+hlXdOlges1NGesdusF4aZ/s1TFvaP
+	 6goV8mfs0Xl1XV7u4B/ekvFrQ89Ulx1mRQwZlqJuvwx2BosfdCsMJpaIaedY7L9wbtCLm
+	 /6GjJT+WPNVb/rI3V/dvPF9w1qJVxzfu8l5HFc75CqWJHNNpFldkIc/4XDxaMBFZN35dZ
+	 nw4V9bykwqI+68AyVz27Blp+PlbTmSFlVly9wl7oGoOV3Reupb0yicOQ59qKgQ44Wr9X7
+	 yaq3W/bU667cabbiWPZ5//LpMvDAzWVasQDv0LSrx2n5P6uxD4E/CFwF0XB0NHlFZww==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797150857;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BQcFJCKPIyNPKckRq9KFsiPRGVeGKVf2vcHoxygiyhU=;
-	b=Q4NgvkFwmUWek+TT8I98AKfOQSJIu3whfNSp3IHvpJvZeLRduFY22j/pL1y0jgxx95eU
-	 R4j9wc/HT9H/TrjynC9YW1AyP3t9K1kqCvq3SrYSK7eNW13Rpb0ioP5rlz7kD1HyiV2l4
-	 xGchcNv3BsYHsCPHmxHfv/pJKHO+SJK9BDIeGg9lgGhcA43LqmIvTNDlMA6MDAIccKDCY
-	 vRg7oVXGliCjusNM7D39Cnyxibsun1cQGhNK57cRX6nlcS7nqaRhgKb5dL9gbi672o6gh
-	 iyIxvkYm1FYmbPac9qnJiFH6aXDMXFErBvy9FJF1k58wC5iykD835ooLm6Y7H3tKnyQ==
+	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=;
+	b=L6jnJQVpIzMylDSeaw7hy5rtrrp/PPtgu1u8hytspat7zJwQdTRq+fmq5SKfApxBOXHl
+	 U2ELR1nm0hs4s0bQeJHM1QBAjjs9BMtPcCWXh8N15xEbQLM7LIFAmRlalW7HDpEhXWcsm
+	 MRmVp6jRetcGj3diY4kq7sbHJHlH80IowSG1j6gKs0VGfRZHc4pUJGmVB+t4VCTdoNV0r
+	 kGxoj9FjcJaObmQQnVJU4BMgeMN9FX7FyiV00+WtIxATg1UAq7TVU3e3UClh/jUYrG/1g
+	 9DOGH6IYKRH9inJ2E/0UrumFPJ3k5xs72ksTWeVS92fpQkcKWhfMYQjuxJtIeTjFhPw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 679FE1F01570;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C5E11F01812;
 	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797150857;
-	bh=BQcFJCKPIyNPKckRq9KFsiPRGVeGKVf2vcHoxygiyhU=;
+	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SrkSzfEfBJrqmmQm+qWbplZTJfUTTW5/+1KS1/20krrXWuUxoQqf4gqfckqk3VoJt
-	 lSjoR3GLqHyllPm537SucGauazqjZDGoKkBxXG3uN9HkLof7FEwWMRY0+cWXDeUaFu
-	 biOVJHluGdOqRXfPaQMHjyxFLbAPXZqHApZFUe69sGaNAZY6EB0olIm8TLcnwFys8a
-	 3qcPBt+mZgntqkJtw6Xoms+wjZZfVV0pKJT64vUsnOrFTxal2qzDOUh50KRasGsqjH
-	 mMSav1oWqlabhrJ4xH9XsUhQ9X5hVvQ9peb45PS0nTEkaEKERqVw6bBMojnIV2+/iw
-	 9zAzkR//MlszQ==
+	b=O1em0DLLzAiWqjGRVFh1mn+dTR1ZkC8zkr98Epl0/bNoEVZuGeBcTxZD1KIkTJ9z3
+	 zB4dmX27Dhhx3Q3XI3OBw62EFo/gmkIqiM2c629nGR2uNCwQWVQscCEbo2jwaa7mOb
+	 aqve45/iXy1deB2dq2JDEPuItL2TdohqQU/Sp2j+/frPa1mkgXLV64Xera1Pg+yQUd
+	 EhlsrCWQnnJwryxmEYlkksiHD+0hI1b/CHcHo/owOKGIpqcjcbW6EKJzTu7BPiMC/Y
+	 JnlsrDqaJlh57OPoQ3LB7jNrCpdb6988EtPWUvm5Aysu2+CMLGTdmBWe1YZr1YWMwJ
+	 sKn4JbgPFTHTg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E912F5333D;
-	Sun, 13 Dec 2026 08:34:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 281B453348;
+	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:16 +0530
-Subject: [PATCH 2/4] rtc: mt6397: Allow other spare bytes
+Date: Sun, 13 Dec 2026 14:04:17 +0530
+Subject: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-rtc-v1-2-f47b95696e4f@yahoo.com>
+Message-Id: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
 References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
 In-Reply-To: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
@@ -93,11 +93,11 @@ Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150854; l=5912;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150854; l=6295;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=elsVdw+l5lKkhYJAlbmoZHzBnfjaEkS/97d6VJjb8qg=;
- b=SY3RySfPYRKJgiQCNhT2MF3n038d5YxW//F6M+7r/3Ae8g6bwmuu2lUjBAf+GMBIlmqjEnYxH
- Vud8ta/c73+Bf04bB1CjerqagyIdps6frf7GJASlXpKgvZWEck6ONOD
+ bh=ufNvR+n0n6Co6eNf6R5fA8E8e8QZVNjTqI22dhctPAw=;
+ b=AQgtaHbpKtn72qQrWvvXcgzh4eG2BSQwPNwAMvcY/jEURWlvQTcRlQZq3B22Hrxg5R8MJL+Xj
+ XE8QIo6mFmGBCubyUSMT9DJ8CqJLWI3fc/z3gSejD8B4wlNdaNHg26v
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -125,190 +125,168 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The nvmem cells of the RTC are the spare bits of the alarm registers.
-Other PMICs keep their battery backed bytes in dedicated registers,
-which may need a key sequence written before each value.
+The MT6685 RTC differs from the MT6397 family in a few ways:
+- its year counter starts in 1968, as set by the vendor software that may
+  share it, instead of 1900;
+- the alarm status in BBPU must be reset before the next alarm can fire;
+- in one-shot mode, the alarm enable is cleared before the alarm
+  interrupt status latches, so the alarm never raises an interrupt.
 
-Describe the spare bytes as register, mask and key, and allow the SoC
-data to give its own. Only commit the alarm registers when a spare byte
-lives in one of them.
+Add SoC data for these.
 
 No functional change for the existing PMICs.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/rtc/rtc-mt6397.c       | 76 +++++++++++++++++++++++++++++++-----------
- include/linux/mfd/mt6397/rtc.h | 11 ++++++
- 2 files changed, 67 insertions(+), 20 deletions(-)
+ drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
+ include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
+ 2 files changed, 51 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index ab402f9f85c3..5bac0836f4fe 100644
+index 5bac0836f4fe..840617635640 100644
 --- a/drivers/rtc/rtc-mt6397.c
 +++ b/drivers/rtc/rtc-mt6397.c
-@@ -249,32 +249,49 @@ static const struct rtc_class_ops mtk_rtc_ops = {
-  * The spare byte of each of these registers, in the order a board addresses
-  * them as RTC_NEW_SPARE0 to RTC_NEW_SPARE3.
-  */
--static const u32 mtk_rtc_spare_reg[] = {
--	RTC_AL_HOU, RTC_AL_DOM, RTC_AL_DOW, RTC_AL_MTH,
-+static const struct mtk_rtc_spare mtk_rtc_alarm_spares[] = {
-+	{ .reg = RTC_AL_HOU, .mask = RTC_SPARE_MASK },
-+	{ .reg = RTC_AL_DOM, .mask = RTC_SPARE_MASK },
-+	{ .reg = RTC_AL_DOW, .mask = RTC_SPARE_MASK },
-+	{ .reg = RTC_AL_MTH, .mask = RTC_SPARE_MASK },
- };
+@@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
+ 	return ret;
+ }
  
-+static const struct mtk_rtc_spare *mtk_rtc_spares(struct mt6397_rtc *rtc,
-+						  unsigned int *num)
++static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
 +{
-+	if (rtc->data->spares) {
-+		*num = rtc->data->num_spares;
-+		return rtc->data->spares;
-+	}
++	int ret;
 +
-+	*num = ARRAY_SIZE(mtk_rtc_alarm_spares);
-+	return mtk_rtc_alarm_spares;
++	if (!rtc->data->reset_alarm_status)
++		return 0;
++
++	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
++			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
++	if (ret)
++		return ret;
++
++	return mtk_rtc_write_trigger(rtc);
 +}
 +
- static int mtk_rtc_nvram_read(void *priv, unsigned int offset, void *val,
- 			      size_t bytes)
+ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
  {
- 	struct mt6397_rtc *rtc = priv;
-+	const struct mtk_rtc_spare *spares;
-+	unsigned int num;
- 	u8 *buf = val;
- 	u32 data;
- 	int ret = 0;
+ 	struct mt6397_rtc *rtc = data;
+@@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
+ 		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
+ 				 irqen) == 0)
+ 			mtk_rtc_write_trigger(rtc);
++		mtk_rtc_reset_alarm_status(rtc);
+ 		mutex_unlock(&rtc->lock);
  
--	if (offset >= ARRAY_SIZE(mtk_rtc_spare_reg) ||
--	    bytes > ARRAY_SIZE(mtk_rtc_spare_reg) - offset)
-+	spares = mtk_rtc_spares(rtc, &num);
-+	if (offset >= num || bytes > num - offset)
- 		return -EINVAL;
+ 		return IRQ_HANDLED;
+@@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
+ 	tm->tm_mday = data[RTC_OFFSET_DOM];
+ 	tm->tm_wday = data[RTC_OFFSET_DOW];
+ 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
+-	tm->tm_year = data[RTC_OFFSET_YEAR];
++	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
+ 
+ 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
+ exit:
+@@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	data[RTC_OFFSET_DOM] = tm->tm_mday;
+ 	data[RTC_OFFSET_DOW] = tm->tm_wday;
+ 	data[RTC_OFFSET_MTH] = tm->tm_mon;
+-	data[RTC_OFFSET_YEAR] = tm->tm_year;
++	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
  
  	mutex_lock(&rtc->lock);
+ 	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
+@@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
+ 	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
+ 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
+-	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
++	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
++		      rtc->data->year_offset;
  
- 	while (bytes--) {
--		ret = regmap_read(rtc->regmap,
--				  rtc->addr_base + mtk_rtc_spare_reg[offset++],
--				  &data);
-+		const struct mtk_rtc_spare *sp = &spares[offset++];
+ 	tm->tm_mon--;
+ 
+@@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
+ 				(tm->tm_mon & RTC_AL_MTH_MASK));
+ 	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
+-				(tm->tm_year & RTC_AL_YEA_MASK));
++				((tm->tm_year - rtc->data->year_offset) &
++				 RTC_AL_YEA_MASK));
+ 
+ 	if (alm->enabled) {
+ 		ret = regmap_bulk_write(rtc->regmap,
+@@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 		ret = regmap_update_bits(rtc->regmap,
+ 					 rtc->addr_base + RTC_IRQ_EN,
+ 					 RTC_IRQ_EN_ONESHOT_AL,
+-					 RTC_IRQ_EN_ONESHOT_AL);
++					 rtc->data->alarm_no_oneshot ?
++					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
+ 		if (ret < 0)
+ 			goto exit;
+ 	} else {
+@@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	rtc->regmap = mt6397_chip->regmap;
+ 	mutex_init(&rtc->lock);
+ 
++	ret = mtk_rtc_reset_alarm_status(rtc);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
 +
-+		ret = regmap_read(rtc->regmap, rtc->addr_base + sp->reg, &data);
- 		if (ret)
- 			break;
+ 	platform_set_drvdata(pdev, rtc);
  
--		*buf++ = FIELD_GET(RTC_SPARE_MASK, data);
-+		*buf++ = (data & sp->mask) >> __ffs(sp->mask);
- 	}
+ 	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
+@@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	device_init_wakeup(&pdev->dev, true);
  
- 	mutex_unlock(&rtc->lock);
-@@ -286,31 +303,48 @@ static int mtk_rtc_nvram_write(void *priv, unsigned int offset, void *val,
- 			       size_t bytes)
- {
- 	struct mt6397_rtc *rtc = priv;
-+	const struct mtk_rtc_spare *spares;
-+	bool trigger = false;
-+	unsigned int num, i;
- 	u8 *buf = val;
- 	int ret = 0;
+ 	rtc->rtc_dev->ops = &mtk_rtc_ops;
+-	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
+-	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
+-	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
+-	rtc->rtc_dev->set_start_time = true;
++	if (rtc->data->year_offset) {
++		/* 7 bit year counter starting in 1900 + year_offset */
++		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
++						   1, 1, 0, 0, 0);
++		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
++						   12, 31, 23, 59, 59);
++	} else {
++		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
++		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
++		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
++		rtc->rtc_dev->set_start_time = true;
++	}
  
--	if (offset >= ARRAY_SIZE(mtk_rtc_spare_reg) ||
--	    bytes > ARRAY_SIZE(mtk_rtc_spare_reg) - offset)
-+	spares = mtk_rtc_spares(rtc, &num);
-+	if (offset >= num || bytes > num - offset)
- 		return -EINVAL;
- 
- 	mutex_lock(&rtc->lock);
- 
- 	while (bytes--) {
--		ret = regmap_update_bits(rtc->regmap,
--					 rtc->addr_base + mtk_rtc_spare_reg[offset++],
--					 RTC_SPARE_MASK,
--					 FIELD_PREP(RTC_SPARE_MASK, *buf++));
-+		const struct mtk_rtc_spare *sp = &spares[offset++];
-+
-+		if (sp->key[0] || sp->key[1] || sp->key[2]) {
-+			for (i = 0; i < ARRAY_SIZE(sp->key); i++) {
-+				ret = regmap_write(rtc->regmap,
-+						   rtc->addr_base + sp->reg,
-+						   sp->key[i]);
-+				if (ret)
-+					goto out;
-+			}
-+		} else {
-+			trigger = true;
-+		}
-+
-+		ret = regmap_update_bits(rtc->regmap, rtc->addr_base + sp->reg,
-+					 sp->mask,
-+					 (u32)*buf++ << __ffs(sp->mask));
- 		if (ret)
- 			goto out;
- 	}
- 
- 	/*
--	 * None of it reaches the always-on domain until the write trigger,
--	 * which commits every pending alarm register at once -- so this runs
--	 * under the same lock the alarm paths take, rather than landing in
--	 * the middle of one of them.
-+	 * The alarm register bytes do not reach the always-on domain until
-+	 * the write trigger, which commits every pending alarm register at
-+	 * once -- so this runs under the same lock the alarm paths take,
-+	 * rather than landing in the middle of one of them.
- 	 */
--	ret = mtk_rtc_write_trigger(rtc);
-+	if (trigger)
-+		ret = mtk_rtc_write_trigger(rtc);
- out:
- 	mutex_unlock(&rtc->lock);
- 
-@@ -325,11 +359,11 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 		.name = "mt6397_rtc_spare",
- 		.word_size = 1,
- 		.stride = 1,
--		.size = ARRAY_SIZE(mtk_rtc_spare_reg),
- 		.type = NVMEM_TYPE_BATTERY_BACKED,
- 		.reg_read = mtk_rtc_nvram_read,
- 		.reg_write = mtk_rtc_nvram_write,
- 	};
-+	unsigned int num_spares;
- 	struct mt6397_rtc *rtc;
- 	int ret;
- 
-@@ -381,6 +415,8 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	nvmem_cfg.priv = rtc;
-+	mtk_rtc_spares(rtc, &num_spares);
-+	nvmem_cfg.size = num_spares;
- 
- 	return devm_rtc_nvmem_register(rtc->rtc_dev, &nvmem_cfg);
- }
+ 	ret = devm_rtc_register_device(rtc->rtc_dev);
+ 	if (ret)
 diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-index f4da579ec638..0f43ae61af52 100644
+index 0f43ae61af52..019e473d6b09 100644
 --- a/include/linux/mfd/mt6397/rtc.h
 +++ b/include/linux/mfd/mt6397/rtc.h
-@@ -70,8 +70,19 @@
- #define MTK_RTC_POLL_DELAY_US  10
- #define MTK_RTC_POLL_TIMEOUT   (jiffies_to_usecs(HZ))
+@@ -15,6 +15,8 @@
+ #include <linux/rtc.h>
  
-+/* A byte of battery backed storage */
-+struct mtk_rtc_spare {
-+	u32                     reg;
-+	u32                     mask;
-+	/* Written to the register before each value, if not all zero */
-+	u16                     key[3];
-+};
-+
+ #define RTC_BBPU               0x0000
++#define RTC_BBPU_PWREN         BIT(0)
++#define RTC_BBPU_RESET_AL      BIT(3)
+ #define RTC_BBPU_CBUSY         BIT(6)
+ #define RTC_BBPU_KEY            (0x43 << 8)
+ 
+@@ -80,6 +82,15 @@ struct mtk_rtc_spare {
+ 
  struct mtk_rtc_data {
  	u32                     wrtgr;
-+	/* Spare bytes, if not the ones of the alarm registers */
-+	const struct mtk_rtc_spare *spares;
-+	unsigned int            num_spares;
- };
- 
- struct mt6397_rtc {
++	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
++	int                     year_offset;
++	/* The alarm status in BBPU must be reset before the next alarm */
++	bool                    reset_alarm_status;
++	/*
++	 * In one-shot mode the alarm enable is cleared before the alarm
++	 * interrupt status is latched, so no interrupt is ever raised
++	 */
++	bool                    alarm_no_oneshot;
+ 	/* Spare bytes, if not the ones of the alarm registers */
+ 	const struct mtk_rtc_spare *spares;
+ 	unsigned int            num_spares;
 
 -- 
 2.56.1
