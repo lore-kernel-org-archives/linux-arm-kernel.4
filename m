@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2069C60A2605
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078CF60A5BCD
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fnA1HfS8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYz2zmUX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dw9fWVPc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQLUNQnI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oKnDom8yyaPzKb2b1VpBQQKhBaGzLkKfEfRdfbhFqI8=; b=fnA1HfS8Tcj62DH6h5cRv8kt6J
-	u3TpdJZqq9sSjrfWFxzrcr87z4gYwqY/2XSs7jV1gJX78VN2ckIINC3jWKGd9wWYZF1tHCKeAQYEO
-	xuq4O3+zWgZ0Trq/hQQ/vddbVxVA5SBJBBQqfSSMf8O+1gJfKWAUfUbkm+WKPwOMf71/uPjZojXsm
-	GJBXzd21XwJpaADFPi1f20m+4uF5HmzlQm8+2lEzfPKMxPdV4jehzz8r7KlyxJMG92wsMjBojPqC+
-	dvvhyyO5V45xtsWwgdHoiYjopvGJSxKbVgf3Ml5ePTBQLwH9B/NFwu/EPStVes5HST3F7TEXBnVay
-	3BUabW4w==;
+	bh=82cd/dIRnQsUaFSvyeGn+az7XHpyuoqAB6vG3wUfbEs=; b=Dw9fWVPc2o58tuw0eTBU8Wj/EO
+	66XneXb3zJxK85HDug/5rCjWXFJ3jI1HsL//CV0xYCq8dNXTmbXyN1RGi2g8asFpPJGdiU4+cuJ9l
+	T1ShAd6buf56R62/32COjFf503d1+cLJfaoKsOh3NcqB01k/GdQ1pDsI9UAcoXML07WKsSTfbWXDy
+	2yPZE2bqLV7MItq45cuUcfbU8kPz9reItC4kC12k/y3m6qrzuNvdK2/pRppuELvAc8IpxmwsIgoSX
+	IJEn8yi45NThSEpoRPfDdQukbPBIeu1DmUFDYXsqbTQPIvhxFo0lJ00rCumSbjcWOeUKF789u4x5R
+	Myfse7MA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf12-000000049D3-1MaA;
-	Sun, 13 Dec 2026 08:33:08 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcf13-000000049Fo-2VqZ;
+	Sun, 13 Dec 2026 08:33:10 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf0u-0000000498m-25Q0;
-	Sun, 13 Dec 2026 08:33:00 +0000
+	id 1xcf0v-0000000499D-1E6m;
+	Sun, 13 Dec 2026 08:33:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4312743696;
-	Sun, 13 Dec 2026 08:33:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 07A8A44DEB;
+	Sun, 13 Dec 2026 08:33:01 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797150780;
-	b=FiC2NWoNHjH4n/VoaJ2c4+vttxIKOABK296TC2pbDZoTG8fn4z6VP40JfxS1GMPUGNOY
-	 K4kCxpnxAFogtPyWFV3OF9e9panmgMVJUYs4MDpdtBamU1iLS5g2Cqe/6nemEkdPIPTeY
-	 zJON+VOoxWZOt+5j904fTM8aT7BBEIVJklDnP+jrOTI7k0IwX5PlWgCAkspFf0eDbcfpC
-	 gNi+wKy2WDWAfle6DQ0RmH08eO0l7nsxn84V3j3/FVtAf/PkpYdXSrJBIC55bPTr1pjmq
-	 4f8buHfSkUN8OjfKufXdkIoXtDqp9apxBFBuPUiPwFlsrxRA0iyl2g4Vm7Tb7zNzqLQ==
+	b=SgYk4G744uu9KqeCSO/reknm1zlfWJSrvR889a7TRzLjsSx4rIL4PX+VsxY8h2Q+qAJw
+	 5mhz9n7gsJrHphRM/yCpxYiTxz/oFh8C5FdUGaQbz1dML7V4FeJRe8xtCyvhoC49We5F5
+	 rTCFcBlOWJ1oplQNTao93pCcM0ksTJX8x/tGWmaQwUT8wzo82vxm8eWG1j/orHtkIJMOk
+	 w/rrM3GIVK59Lqy43fjND3At1VVH3yKmYOBujYVSaEipIG/+bkvp9zCfL9WiNPQdAyUCc
+	 HCUZYv+tfYMHN3jTQRt23MxdHJidyNDsua5EjNCbFbc2J2di7Y7JWFs9cpxBjZ1aPRg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797150780;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oKnDom8yyaPzKb2b1VpBQQKhBaGzLkKfEfRdfbhFqI8=;
-	b=vFvIrtx8j5fbg4ji/xfiNdvdwFv/5NQ1nmBO92L8I4I5I9LYY+KzEMS72A5TGil3bBgX
-	 D5RoMr1J/52jIB/iafWn5iuqv8mWaTRBgEtoOSD4fEk6i3n/ZKI3TvaOASk20l8ijl7a3
-	 rSpwB+oXX91nIHG2QPKleuOzNRlmDSlGwgCDyDDVSNv4J+LjLxavxDjnvZaZYxwjDcxax
-	 VbDnqk65YvOIja6tFPCH7gwgm/8jCIJqf/dBVelBS3msDb9ZWv9xBV1XUnCA97BoIcBmC
-	 qcs1FhdzKUoxb7Noo3mInqr/jxFgcoUULAX5d2mMtG1gn8biD5jqNl5AADKqpdQr7JA==
+	bh=82cd/dIRnQsUaFSvyeGn+az7XHpyuoqAB6vG3wUfbEs=;
+	b=DEGMugpkbXprBl4mjtboQICV4KnHPATs4QKGMI9XCigtfRfhrpvSoA/Da5dGVG46cSBP
+	 9wZUU1xyB6Aqh2rj3VgoIEeIIR7Q6eFExhgZjlRFndV9ZIADFDgOuaqWSbmkV4I6ISw05
+	 ay1Uxhe3ekCFA2b6nm86Nx8Fpyy9Q1hLT94pdYIQCED0JiHFr0UEFGFoMLXMoVmMQUbJn
+	 DeENfdqd7mbpqhh+buojQWHYkn5qbRUdQjZJHVZgU+GdlFrKQsIRXs7TZB8itcT5dLZw8
+	 gDU2kzMYn9JrOgDaK0VqZU+x7i/rkhLHyOe21o5g/IgAckPotYTal+mRJh2cTtE0w0g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3060C1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 68E721F01567;
 	Sun, 13 Dec 2026 08:32:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797150780;
-	bh=oKnDom8yyaPzKb2b1VpBQQKhBaGzLkKfEfRdfbhFqI8=;
+	bh=82cd/dIRnQsUaFSvyeGn+az7XHpyuoqAB6vG3wUfbEs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YYz2zmUXzsuHaUeIfw4Xg4QFYD5bvDOwSA5J+DETzebnmtWh4s3Vvh7Q5isNDCBot
-	 WGLQrQhVimNDAobkJYtLrYWl4bTwnREY09mIrWB8l2BSNeSDWxORjq0vGy6IqeMXOK
-	 dXLdYPUz/diMYjcHIRRnmPpyVLgHxMyxom9mGbmimEldt1za6fpW46PI4QeVFgRpdD
-	 +VP8okf8hxubKHF0TcZJmKmgYPNtZyJEwwrbR5vua0QDRwini/rlZXMTuDUd5GKGlp
-	 KcHmv0ZTcIqL1J61irKRFYAHTKNzvMDC9LGwknsFMcjneJJ4haa5CRvigULJzuWVDN
-	 Yb2kzxOpWvTIQ==
+	b=EQLUNQnIo8zad8CjkTYGDseKe+cSP5iRsJKyFIySwknMTqgGvo+fvHeoEf45NsN46
+	 9y+SLI/UF99DUhEKhQ0x/KQrEYBONzYf94SjCJ/SNnmZDwbsgHIKzZUj9Q8VMBMm/D
+	 fsvrzdMzgENze2+NdDjM0qsYNEpzWXrUap0iqTIGtgCofH9US2c/8cn7/JjziWgYwB
+	 aHjOWWYWgXoLXMGst55e4plwPDPUmGnCUPUSMaQ51hEYaH44Jz8nZWyHELnXcv1eWM
+	 dgRaUDPd+mk74/ZLK3NKtzioF5wnAlgkoFHj3y5ePpAeV1FLM/cWfcTMiNjUtx/BRf
+	 J5aLfeHTKmqxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AE43753281;
+	by lkml.kernel.org (Postfix) with ESMTP id DDE9553285;
 	Sun, 13 Dec 2026 08:32:58 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:02:58 +0530
-Subject: [PATCH 2/4] iio: adc: mt6359-auxadc: Fix the MT6363 and MT6373 VIN
- result register
+Date: Sun, 13 Dec 2026 14:02:59 +0530
+Subject: [PATCH 3/4] iio: adc: mt6359-auxadc: Fix the MT6373 buck
+ temperature registers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-auxadc-fixes-v1-2-36cddec191d3@yahoo.com>
+Message-Id: <20261213-aries-auxadc-fixes-v1-3-36cddec191d3@yahoo.com>
 References: <20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com>
 In-Reply-To: <20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -94,11 +94,11 @@ Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
  Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150777; l=3367;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150777; l=1376;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=Y2caGHsNtrv1gJnbPF49M838kDMbQAo2xW3aNG6xFhw=;
- b=YMmMMtoXKD40Z86RzqKyhm5TqMWwNTuSDQPJP7705+69pSoXTbgqjuctB5GGPZ4kHlk+SsdeG
- 0ldaYnpS3IvARWsl4eArtDGEzBg12vaZPdQmHXKOI+mEF60IptnWsxi
+ bh=ehImO+vRU5jgc5NRGPcJqYymLKcrG2VytCNuOGWFrgI=;
+ b=F4rDF8UdAZdr8s8IS3Pp7S4VAmqS2njelkTia5or1C8TO5F/6XDjEhOYuWicjr9nDob81A37i
+ A+NMtURWE/0CdJQXFpVv+GCk/gs9pAr0QxLYmNVZHZpanT8c3HLHRuW
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -126,66 +126,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The result of the VIN channels is in ADC12, at 0x10d2, that is 37
-registers past ADC0, not 45.
+The VCORE, VPROC and VGPU temperatures of the MT6373 are 30 to 32
+registers past ADC0, not at the MT6363 offsets.
 
-Fixes: d6f49313272b ("iio: adc: mt6359: Add support for MediaTek MT6363 PMIC AUXADC")
 Fixes: 1a4deda6c68f ("iio: adc: mt6359: Add support for MediaTek MT6373 PMIC AUXADC")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/iio/adc/mt6359-auxadc.c | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ drivers/iio/adc/mt6359-auxadc.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/iio/adc/mt6359-auxadc.c b/drivers/iio/adc/mt6359-auxadc.c
-index 8fc7ba4d76b6..f9286038dc6f 100644
+index f9286038dc6f..ed78cde4d087 100644
 --- a/drivers/iio/adc/mt6359-auxadc.c
 +++ b/drivers/iio/adc/mt6359-auxadc.c
-@@ -48,6 +48,7 @@
+@@ -416,9 +416,9 @@ static const u16 mt6363_auxadc_regs[] = {
  
- #define MT6363_EXT_CHAN_MASK		GENMASK(2, 0)
- #define MT6363_EXT_PURES_MASK		GENMASK(4, 3)
-+#define MT6363_VIN_ADC_OFFSET		37	/* ADC12 low byte at 0x10d2 */
-   #define MT6363_PULLUP_RES_100K	0
-   #define MT6363_PULLUP_RES_30K		1
-   #define MT6363_PULLUP_RES_OPEN	3
-@@ -360,13 +361,13 @@ static const struct iio_chan_spec mt6363_auxadc_channels[] = {
- 	MTK_PMIC_IIO_CHAN(MT6363, vgpu_temp, VGPU_TEMP, 40, 12, IIO_VOLTAGE),
- 
- 	/* For VIN, ADC12 holds the result depending on which GPIO was activated */
--	MTK_PMIC_IIO_CHAN(MT6363, in1_v, VIN1, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in2_v, VIN2, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in3_v, VIN3, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in4_v, VIN4, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in5_v, VIN5, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in6_v, VIN6, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in7_v, VIN7, 45, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in1_v, VIN1, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in2_v, VIN2, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in3_v, VIN3, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in4_v, VIN4, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in5_v, VIN5, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in6_v, VIN6, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in7_v, VIN7, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
- };
- 
- static const struct mtk_pmic_auxadc_chan mt6363_auxadc_ch_desc[] = {
-@@ -420,11 +421,11 @@ static const struct iio_chan_spec mt6373_auxadc_channels[] = {
- 	MTK_PMIC_IIO_CHAN(MT6363, vgpu_temp, VGPU_TEMP, 40, 12, IIO_TEMP),
+ static const struct iio_chan_spec mt6373_auxadc_channels[] = {
+ 	MTK_PMIC_IIO_CHAN(MT6363, chip_temp, CHIP_TEMP, 4, 12, IIO_TEMP),
+-	MTK_PMIC_IIO_CHAN(MT6363, vcore_temp, VCORE_TEMP, 38, 12, IIO_TEMP),
+-	MTK_PMIC_IIO_CHAN(MT6363, vproc_temp, VPROC_TEMP, 39, 12, IIO_TEMP),
+-	MTK_PMIC_IIO_CHAN(MT6363, vgpu_temp, VGPU_TEMP, 40, 12, IIO_TEMP),
++	MTK_PMIC_IIO_CHAN(MT6363, vcore_temp, VCORE_TEMP, 30, 12, IIO_TEMP),
++	MTK_PMIC_IIO_CHAN(MT6363, vproc_temp, VPROC_TEMP, 31, 12, IIO_TEMP),
++	MTK_PMIC_IIO_CHAN(MT6363, vgpu_temp, VGPU_TEMP, 32, 12, IIO_TEMP),
  
  	/* For VIN, ADC12 holds the result depending on which GPIO was activated */
--	MTK_PMIC_IIO_CHAN(MT6363, in1_v, VIN1, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in2_v, VIN2, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in3_v, VIN3, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in4_v, VIN4, 45, 15, IIO_VOLTAGE),
--	MTK_PMIC_IIO_CHAN(MT6363, in5_v, VIN5, 45, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in1_v, VIN1, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in2_v, VIN2, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in3_v, VIN3, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in4_v, VIN4, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
-+	MTK_PMIC_IIO_CHAN(MT6363, in5_v, VIN5, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
- };
- 
- static const struct mtk_pmic_auxadc_chan mt6373_auxadc_ch_desc[] = {
+ 	MTK_PMIC_IIO_CHAN(MT6363, in1_v, VIN1, MT6363_VIN_ADC_OFFSET, 15, IIO_VOLTAGE),
 
 -- 
 2.56.1
