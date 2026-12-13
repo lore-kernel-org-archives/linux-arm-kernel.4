@@ -2,117 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED412606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 09:34:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6723D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 09:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KqeMoC8E;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=A7frNsl4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LIpi6Rxb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy1sYuhK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5EFQfinBI2DsQ1ZQWGbpYJETC8Y7k/C6lNLHi3WjYzY=; b=KqeMoC8E80CmEg
-	w/1Q89VkWHGYXlD8NI3iftfruXm84bqIFNLIYPh3dwYGnv06HLKw8FX2qQfS/aNd1XfgyDb13Gmvd
-	u6YfFpLF65BYDFS9eiq1L3h0Og8lwls8FkDLficGBVxwEEeRquLLcafWdTDBvhzGixzP4QPqs9s4T
-	YLMYCm+r1W9LlB3TxOxg+6dlnKnmzFqBy2WlFyBmXC30GK5jyt4UiGw/Vzu35lNpgb227lfhDOmjR
-	uinievNYyIzD/mXL+N2/p1Ul6CM03DFEeV/bHt6Q2rBQCalCnACLmkZ6T2suaQuiwOjsnJXrxnvfu
-	oSVD5MOcYlJgkGLR8mNw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=JOBMnOb4nD1+GLJzYCqI0HDiIZtHoM+XqOjNx6g3+Pw=; b=LIpi6RxbIBP9MKR/GHoWZV9mX8
+	WZlOxgoGyA6VUuTAS0bnHK2sSDKOlGyjfxcmkPP8FZs8lhLmvFqRuUWr3JOxiBztEIWZmhxVvKM1V
+	1/MdYLV7H500OdxfSudIi2+pjzPrDOG/1eP5Y1lzRKneX4+6dYfg3UwxqGe5saxiqOt98QDubaEcv
+	yaPcn/cLQAU63qcl45xVmZSSaQeYsRHd7GrQbc0RZYLc9SXA6UGIP/Pe7cHBa/xXqO8NnbYWV/o28
+	dKoj4yrvU+y9vi2NgeuSE6rtTvPmmyZx9qP+ZeTLfSoh+iHcKpKkOQvLL51M3Y3w8LUcoC2+vZidZ
+	7gFbnlIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcfyF-00000004Rxk-3iAC;
-	Sun, 13 Dec 2026 09:34:19 +0000
-Received: from sonic303-20.consmr.mail.sg3.yahoo.com ([106.10.242.37])
+	id 1xcg5a-00000004TB1-0Rpi;
+	Sun, 13 Dec 2026 09:41:54 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcfxl-00000004RiN-0x0o
+	id 1xcg5Y-00000004TAe-2xQS
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 09:33:51 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154427; bh=5EFQfinBI2DsQ1ZQWGbpYJETC8Y7k/C6lNLHi3WjYzY=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=A7frNsl4KmsF74MEtMSZTw/lr1DaHD2H5D28lMsRnIbXV4hnXT65zhiEH4zZX6v4mbZ+43TOV6+
- b0jR54RF1JzYtcPUnXJd9gJ+kVXfr69FH3/v+ASC+Yp7KliBX8zpChI1j+Z8G/sgZe5TRSjxPKJ0b
- V6V8Np3HF3b9thKX0dYsIaK0sDLB8dQ9dBcpUlAvNBMo5Iolcuf7BGbOtZC6j4ejgAzPTjhIGFS62
- GzKGcHLxr1zZwlA3Xi+4jvaNUwM20cGum4qKWkBrJWrr5emzrnGSA0xt0VSbK5MzFORzQsXwzxjWo
- DDDkOn3uzQ8LVlzKcMYF10iUYD7qN+xx6C6g==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154427; bh=DSACPDS4APpG72vY9IbL9H2VuJgx3umxvSHElEvs/oN=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=fupnxdQe8crooau59ZcsBCteqYF
- QyW2XA42urdGgKYc+PdlG5J0HVRGM+JfJYi1gt8V6SICxPOXma9jm37W1HWnvz4H3ikG0K8ZVXu+g
- 8UkT+bq7kev7TqRqykW7uNiLI7dyq7tOJhKVKiG0vHjewzNzWMsPtDtJIjj+MLsalfJr3ttijwd56
- US5YqglbSP0ukdm/eVsqbcxDXCIYYhJQz+cQ1MUEaHCkroZUombWyotnz8RbgVPViDbkOHlmtmXla
- jb3FUP/963sNtTTue0rwsWN3sqNBnuX6BYEIXwsGQ4ugoR43QkJJD1HVAUXCqhh26k9DTdJwBNtp1
- a4iPTQw==
-X-YMail-OSG: mT2WTtoVM1lN67ROgTtErtGt58fgfWhn7S5Qs_EqggwdMSDOOBASnIlQmvi82bU
- LVUSY45JtxdpCylg_xx5klucZTCDXy9k1NvYB4UQApVqC9xoRpEAgcYBc_UGV.UAOaSvTMn23VpS
- PcOHaCkyynRmWOkU0vKiNsyV.P2Xp.E9jEDLqmqXBPywY8C8gRv5IQu_6Cfsu8srbCPR4jmW.3l6
- 4AdIc_pdjlnGFpZHz3he65rg3q_EK5GnP_f4ATXcW6s8lwu2SEa4e0r9skwjAjlKtUGzvDdeIAT_
- v.ZOil8h7fWXbNMeY2R1vYFXJ0fY13ewiIWM787WNTKHDAAecZYiW7...FLyHI5jvzX2PR0nib_I
- kiO0cChLn15kD3iJfHc_pMn0vpdprBe3o3uTM5jTH3x8CUHtY51PA_pLTMpiA5effjpcEqo4NB6B
- NNe6qHilIOffC_WsqpezlsBKnuUjstLLp_0UzDVnBgCDNMxnv4nVD.k.DoF5rbbtRGkcMS5zHVoI
- 0tOsu3hSB.lYm8Z3sMTMTk6JVJhI8zjMSRyykoF.08qKkFfiOtXxx8.9k54.vYWddcIYlNChbeVq
- aDvGAWtydZcab1VCcZg28Q7C5517CsShr_dYlmxV7vkfm3dQuwc7wht7gIBJQgmkYvLGEa1FSK3O
- RqKVdSUs4k33ar4nwlaRjrH5LtMiqFLxQkJV8F05829oMWwbIhOkPp8T9Bpm2PAwom29QTvPtIFs
- vSrPXW4Jnpm1_ic2MCmUAZ5T4zIlmImArQYjwXumd3ePTuMZl.tU3I7Jswcz2M_tTpRiOWhv0JI8
- YvvcGqu9Oh1Ee4mFXnic8tOyCykC.hob.U8fdD2ZpedHqhveOSFSpPWFjhhcpz_YxwhC7WNZhK5O
- rv1qCwS_AnNvyq2d556xrAueJIMss4t2C06DF.VB7siW0tlJIz8yzz_nSoAOJXUiqLGK0LhrThU6
- XMFEsEOs8YtPPVADI7IbzW2NQtOwoCxNProNfG1udRPqZdlWzjBOZmMFWqADYtTtDN0sgCu69W02
- r1iwgwTuNU9JWP28Ny4jDZIGmwpUN_ThBuXs4wfBSOOhrSkFxwFM63SuSZEvt2h0K.KLbb9Ech49
- MznvAkkFUAnS1StMFFa.PvrzQkpIW5dzecHxqe2CIqMPAzNYmIq6.oetS.0om8Nxzh3TrUsgTB5v
- OJXS0Tm43xQ7BhdAUDzQCxY3NrvjhN7dE63D4FjvtIlL_iuN3fbyAosz2zfwXkzT1BcSesWfXeMN
- b0gfjaoyvu6p6jPzlaNVPvp_HjDFEXWnsiDakut_OC2vgST1Et74U77yEwpjirpl.0S5UXKiJMr2
- ld2E8vDNerjRiq.rIflTy8dAztlnKkWsK_5T9zlEtLbVJ7Rk3Ev.wOJQKDwtQYgRq_OTyk8_I1Wg
- cjuOsenR1b9LIvZ01eGhcocugmH5RAs5eU446NCCeDISPiuSuvxXY.0hp1Fquwwe1fkhr75s6qAt
- Pn3zQyWwXqN9r3GsjdEL.tdTfoYtRqxg122KzAVA6nDLSjzgfS8da3WRBfRlO7nxvPVg7dM.kylv
- PyEm6077wAS7jfdj6VwQ8zv0iWMbAZu2Avi8o9zfWtowgRDx5uxQAppf8WBo_R5Ixx6kZx1BrqGJ
- 5hxm6SmpZpFI520w4XsgK1GoAnNmyNj8.RavNUbpVxL0uD62CQ6tiiNXSRKf0qqLWQ4GzhDRYRSG
- ctVvhRd5rATrfP5lkubpzXHez3ebLYIdh6h00s.93MsPlyKQGrsYV8gxcmWZRxrUIi20dID6Sjeb
- IyAkGFUSW.SpO1VzECyENO8b6pY45JJhJ9PjgOLZ42.wXiwYMY1HHlw9lDYQFRgmqspI5ek4_w3i
- tKhP5xvZfTnnSwSTIB0C475t.B6nC4DC990x_zJTrzyefALtQ8PmH3txvSEFkRiLJRA1jNqCwEH9
- tx8qATQS8by0k.6OYCjZAQcPicrOs38qK2ql3__kk9NjP8FUUnyuCPLY4lSF.MG33Lk82gS4Xk.r
- pBkF8188P.SGZRqpEpuSNfA23aiG1pBgtexEDGJEFJQIYl0BUFuxxRAY9tcMyddfvHCGNc5OqC.B
- CLCsA65OCJG5ViXPsFCJWFQCd4Q4P1qxmzLTmNUh7NhK3b_pMnmyNGSNlvEq04Z8iZkhJrvcauB5
- 3rv54S6rFnmYZhOhk0SW5V6t954oI9F0qk6urlO4tSuBVqPxhAJQGYVlzZuufaEUX.1FSfkcRx1X
- aKJZWIDIOWyaA9ODYKRwU7voTK6UgHhTO1YAOELxIMkGJ2wVry_TnislDpw--
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: e3c1edcf-abe5-4974-af12-e86338bfe244
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:47 +0000
-Received: by hermes--production-sg3-5ff9d6888d-pz7qd (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 0ea24f6cb3d648deb4c18e364a5ecd26;
-          Sun, 13 Dec 2026 09:33:42 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
-Date: Sun, 13 Dec 2026 15:03:21 +0530
-Message-ID: <20261213093327.1123580-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
-References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
+	Sun, 13 Dec 2026 09:41:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C897960120;
+	Sun, 13 Dec 2026 09:41:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5ED1F00936;
+	Sun, 13 Dec 2026 09:41:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797154911;
+	bh=JOBMnOb4nD1+GLJzYCqI0HDiIZtHoM+XqOjNx6g3+Pw=;
+	h=Date:From:To:Cc:Subject;
+	b=oy1sYuhKxo2R0JJznIh7D3JVQUR9YA8Aiu1wSG7CA5Pcmysp1YIhjVS0EHEgVUstx
+	 y7PDHhrcdAXW5F4ZdZ8fhuy+UccGchhVP/HszegN0OBu0YonMpJsnMG7FzPCUGtyRH
+	 QO4iAYIQWke04dAZmATpaCctcue8KuSN75JLLAtlRS0ix+QBCTIJ6k4pZiqBgU1Dgw
+	 dfbfknhmF3EMCI1o5MxXhID5vGQHDs2z/trwwu4O2cRr75oyuCXktrK9kxgK79hQmw
+	 Kqrt0lgFR7V7yxdpu7pFW1qNIbrygNMagdj/MpB2iurzC05AClwllQ0GM1G+1EmZ22
+	 nyVt++Qwo8DiQ==
+Date: Sun, 13 Dec 2026 17:41:47 +0800
+From: Chen-Yu Tsai <wens@kernel.org>
+To: soc@kernel.org
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL] Allwinner device tree changes for 7.5
+Message-ID: <ax5oW1ggS9xOpUb0@home.wens.tw>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_013349_602676_E64DE476 
-X-CRM114-Status: GOOD (  12.93  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="9VYyOaRIJqjyKfVs"
+Content-Disposition: inline
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,41 +67,109 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Roman,
 
-On Sun, Dec 13, 2026 at 09:17 UTC, Roman Vivchar wrote:
-> This is the wrong layer to handle this. Nearly every mediatek mobile SoC
-> since early mt67xx (and even some mt65xx!) has this exact issue, including
-> many MUSB-based SoCs. Adding workaround in MTU3 doesn't fix the problem
-> properly.
->
-> This should be handled at the PHY level instead. Take a look at the T-PHY
-> draft [1] and check if XSPHY has similar way to force role.
+--9VYyOaRIJqjyKfVs
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thanks, that makes sense. I followed the MediaTek downstream driver,
-which forces VBUS in the MTU3 device MAC (U3D_MISC_CTRL) for this, but
-I agree a fix in the PHY would cover the MUSB SoCs as well.
+This is a follow-up pull request containing initial support for the
+Allwinner A733 SoC.
 
-The XS-PHY has the same U2PHYDTM1 register as the T-PHY (the driver
-already uses its FORCE_IDDIG and RG_VBUSVALID/AVALID bits), so I'll try
-your approach there: force VBUSVALID/AVALID/BVALID and clear SESSEND
-when the role switch sets the PHY to device or host mode, and let the
-OTG mode drop the forced values when the Type-C controller reports no
-attachment. If the device MAC then sees the session end by itself, most
-of the MTU3 changes in this patch should go away.
+The following changes since commit 36f8ec4c77f60c9303e96a8063d55ac467697648:
 
-Is your T-PHY patch going to be posted soon? I'd like the XS-PHY change
-to follow the same scheme (a per-SoC flag in the platform data rather
-than a DT property), and to point at it in v2.
+  arm64: dts: allwinner: h6: orangepi: Move ALDO3 to Orange Pi 3 and 3 LTS (2026-12-11 01:30:46 +0800)
 
-Thanks,
-Venkat
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-dt-for-7.5-2
+
+for you to fetch changes up to 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349:
+
+  arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller (2026-12-11 02:16:08 +0800)
+
+----------------------------------------------------------------
+Allwinner device tree changes - part 2
+
+Initial device tree for the A733 with clocks, resets, power domains,
+pin controllers, UART, I2C, MMC and RTC available.
+
+Three boards based on the A733 gain initial support:
+- Radxa Cubie A7A
+- Radxa Cubie A7S
+- Radxa Cubie A7Z
+
+----------------------------------------------------------------
+Alastair D'Silva (1):
+      arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller
+
+Andre Przywara (1):
+      arm64: dts: allwinner: add Radxa Cubie A7A board
+
+Chen-Yu Tsai (1):
+      Merge branch 'sunxi/shared-dt-ids-for-7.5' into HEAD
+
+Enzo Adriano (3):
+      dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
+      arm64: dts: allwinner: add A733 SoC description
+      arm64: dts: allwinner: add Radxa Cubie A7S board
+
+Junhui Liu (1):
+      dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
+
+Vinicius Pedrosa (2):
+      dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
+      arm64: dts: allwinner: add Radxa Cubie A7Z board
+
+ Documentation/devicetree/bindings/arm/sunxi.yaml   |   8 +
+ .../bindings/clock/allwinner,sun60i-a733-ccu.yaml  | 107 ++++
+ .../bindings/serial/snps-dw-apb-uart.yaml          |   1 +
+ arch/arm64/boot/dts/allwinner/Makefile             |   3 +
+ .../boot/dts/allwinner/sun60i-a733-cubie-a7a.dts   | 379 ++++++++++++
+ .../boot/dts/allwinner/sun60i-a733-cubie-a7s.dts   | 328 ++++++++++
+ .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts   | 340 +++++++++++
+ arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi     | 678 +++++++++++++++++++++
+ .../dt-bindings/clock/allwinner,sun60i-a733-ccu.h  | 291 +++++++++
+ .../clock/allwinner,sun60i-a733-r-ccu.h            |  38 ++
+ .../dt-bindings/reset/allwinner,sun60i-a733-ccu.h  | 129 ++++
+ .../reset/allwinner,sun60i-a733-r-ccu.h            |  23 +
+ 12 files changed, 2325 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+ create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
+ create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h
+ create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-ccu.h
+ create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h
+
+--9VYyOaRIJqjyKfVs
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE2nN1m/hhnkhOWjtHOJpUIZwPJDAFAmseaFsACgkQOJpUIZwP
+JDCBbA/+PZHzAqQu6eUqsmxGHvGkX/kLwQC0TlvhRIkyY+HgYcGjSDE90xgsF6Z4
+0NkLDYlJ0x/qBG8f1pT9Z7B02rJy6n4HQNdwnBDScwC2/sP1KzCp4yGd3B6Tmlhg
+3MvWhjzuFktG7MYAgd0e6f07Uq+C7TazHyCYYZVhEA+F4Ad3wgtNmpZMReM1v/bN
+CVWD99+6l1np6ndczdRaVefhbdGL07KAnLao/7Dq4t0filH3UQEHCUDoNjGmMMZo
+VCb/7UAkDDG6ZIQN9f19swPREtLpYPs21feHPUMOK2La+dbKb1HzPc6xMGtI9b0N
+LQRjztWI0VwMVBsZKwbLWXKa1bXTjD1dhFnfo0L8VBmpqtW678i34g5YcGvgLiRa
+eIkAME1L7jUOdAr5b0dRaQCcEjJkpcwlPHloVjrQtkWaI8uJGe5w1YTcB1usSMxS
+zaBHAXxDzertW5bFhXXDfOuJ3uwSCKfCbXYRoMfqOiXYdVhSWemyguVCmSyInPka
+Saj3xgH4g8IwcGkjjwfE0p8CXURjmlaxyi75vMrrmvbMIEa+pjz0Wqo8AH1OR6Yc
+L7BtVyWCqH2De7Jd5Qo8irT9dX9nzHnLLYye6n/09LosDlz8NKOkjkF9+Xf6UVJ+
+bknv+K5fMviid7Y8ZoMBneUyzfk9JJEN4Edps4J2f/07zhKZoSU=
+=eX2y
+-----END PGP SIGNATURE-----
+
+--9VYyOaRIJqjyKfVs--
 
