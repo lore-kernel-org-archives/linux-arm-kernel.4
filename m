@@ -2,66 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360F9606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3736606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:49:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ljyHMmBV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGiOy+Xq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H3E0Itwc;
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ko81lKy/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Ebd+i0XkJ6wpP1MR7uPW4BSGP8aCBd6lYFsBaAClYFk=; b=ljyHMmBVTqD3f/cJvC8fEOU3NO
-	3bkX/Shct8ssf4KrKYVLdH376bv2oH4XFceJw06UxJn4llfnQbJpgefE1qD9bxb4Xc9WmkLbpNXxD
-	Wisb1tbS/GJ0Cin6lpH8PnjZqxR405C6d73aXvaDpox5htY4OjzAavh7CtFraWglObaChRE4bnDY4
-	QDHjfYWyIVzrxZWbISVuHaQ6weG8X9PHqBZ+0D0JfM5K3halfC5IF72U6tPnPlZA89EQQZ0dodPpO
-	gLol7393CqEIx4Xz73HtanYOvdcN/TkjQKouU9ntBLNOTirAjVJudJZtBqLn5POpV+puph3f8Aa1l
-	SAKL8vcw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=jlGoO2c4aLrnJyRMk13+Ynn68wwkfRmR8X9S1G16IWY=; b=H3E0ItwciGKq3r
+	XguJqesKvI31MbyX0FsIkWQkQy2Rs8G/qcVCYrB4HSKQGLFOsCFiMsjnjnyUvR10IFnceF8AkOt2H
+	ZqGeT4VVqghHG/WPWAQg5vs4J2xOHsnplE4oB2ZkGsvEjaDVTzOkAJGKRiYCQbIv/1wYzs7od/SOZ
+	i/Q2aL7iVxQOE60TxzcVs73dll6gdmRRD7vMJZWEiD1oJMDp+Wy/DEjC8GJ5kfCDIUQ/TNy/kT3cR
+	H3pGBLAXezntrCbM9JctJI/eTAW94xBTDc0qvDkctJswi3Csu4aHTs2DyS5IIPpwWK3JQPJFkL3ax
+	L4mclFBcWKr6IritxGeQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmej-00000005Ker-0o9Q;
-	Sun, 13 Dec 2026 16:42:37 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcmkv-00000005L8Q-3mQ2;
+	Sun, 13 Dec 2026 16:49:01 +0000
+Received: from sonic303-21.consmr.mail.sg3.yahoo.com ([106.10.242.38])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmeh-00000005KdM-494a
+	id 1xcmkt-00000005L7m-1rmO
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 16:42:36 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0ED65609F7;
-	Sun, 13 Dec 2026 16:42:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8BFA1F01566;
-	Sun, 13 Dec 2026 16:42:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180154;
-	bh=Ebd+i0XkJ6wpP1MR7uPW4BSGP8aCBd6lYFsBaAClYFk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gGiOy+XqTI9ovVY9vuUE01MzLMvM8l82tyDRhCllg2ia/9W++2R4ZXcZwFbpbGAFD
-	 4puizVOAxaBQcQHADpAPxrp1zArGoNVK3D7edT0GlBROCskoJBGFsjIofzQb5CpMSy
-	 DU0K2Id+5tX9Nw0CfzP0J69aADmMAT+BVYTmUsbJ6coEetViKaIR2dnmUQzarSYQmn
-	 3jwzuaQX2+5egOvLk194nE8KtkRg+lDrlV/n/RnlpMh2iQsRr3KnKntXqrn036r1Bb
-	 2ZSCJ9VaqQXbYbPUiZHoITxx+cNF2B0zyXelClOxnAJ8tQilYkFXfPUL2ktIJCVIMz
-	 GcdKKBE5fhZsw==
-Date: Sun, 13 Dec 2026 16:42:28 +0000
-From: Will Deacon <will@kernel.org>
-To: Andrii Nakryiko <andrii@kernel.org>
-Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	catalin.marinas@arm.com, mark.rutland@arm.com,
-	linux-perf-users@vger.kernel.org, peterz@infradead.org,
-	jolsa@kernel.org, rostedt@goodmis.org,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
- twice in caller-regs callchains
-Message-ID: <ax7K9P47YsNEPQaO@willie-the-truck>
-References: <20261201230247.73877-1-andrii@kernel.org>
- <20261201230247.73877-2-andrii@kernel.org>
+	Sun, 13 Dec 2026 16:49:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797180535; bh=jlGoO2c4aLrnJyRMk13+Ynn68wwkfRmR8X9S1G16IWY=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=ko81lKy/QMrIsvJNTCHulErpaZw2Nl1L/UNBDNisuNWfMKnYQpBDu9cxb3Q51xJwMJ+6WyReTmq
+ mxHABwj8w+jQk3evzpc8D0+EUpHBLqu6xY0n+fdtPJdQ3xfdL/KXpYnX/56GR0atipOkYJNzmgEXf
+ tvaJh76P7tfztsoiGFAMZEJQVvCcxVVXIC92FoYvNkrY4FWQsjBnAC4CJU69L6OXDMa7yQJryWNMK
+ 2BE7Z4sCedrPuYhps+JWLgmvdXKJvhYC0afyrymvw3SGBAZ769dc4uyinp1pInpf4pUy+Rvz9Wum1
+ 5PHtsUNWlbuqN05ElbLBvEI2zpCl6d+/xu9g==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797180535; bh=zx/5GBv55GN6BXn4jAfRCrmLoXdadFSb3FD5biwYv6N=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=lWtzcXhjRAXux+pcPhk/oU8vvzV
+ a419bJxqNlIIKD3bz/n0cTW8Q7zrIoyI1/ebsdiIUPF45TjQsb7ubRFjgN9BxGPM0SuruYiVjpTO9
+ LgXgXquPjPxC7UD8HzYLpYJffDw6ztaDwHzu3RifS65/4+4tt52sFSM0R2ZXtgURfoUuvRMCi6YRX
+ W0t+cmT6v1eYD6qxVfLYVKvGn2hsZnX1ANd7n1oeufnpr1Zu6iuZ/ioDHt4jLxiATgfRKYnz95hdB
+ cKhNQ2G3GcoJ/XbhV7APUZXOJjj4xmeSahmHgqUQQjgu29PXEFt8GPQ2gST0gMKkAcTA/5wbY800s
+ 65gQbPw==
+X-YMail-OSG: ioLkkh8VM1kPqqmi23ayJzBKfKy4cyBuu2Lwryl3FxOFo6u46UJL4BJl3Qjywl7
+ KDnvnASilPGyEZq4UySfXRvkfhPOmhWMnS79WgThvYoB_y5dab27_8SXzb0Z2NWcRU96hiq43Upi
+ RE3KXjw7aEUsZTdGTkG6v0.IPfLo9g43en.lpeUAo1JTxK0U6FiJcot.f8yHfH3aU7B2yhaG5sGV
+ 8aWqnq6gx.y1gQgedbPuiLpcmhI824uyJGZVy8TYRO3tbGQXFPM5Lq7blr3Q9XsbRaA83D3gVd1t
+ 8z0jvOleJCYB2iGGogUJUxtkzMHGAF6ieOeE8n6oiClayMNCN628NxTAkfy6PUo2jTyjwko9nxfd
+ oAYq8WV1TqUA82HKb.AVPTuu7FX7cnb5Mk7DhJK2PshqffJSIfDvGzDhJyEv.siPwRYFDUM2v7_4
+ 0fVnHx_krwnEptZyAc0VosWEUWaINyTAEqs7Y2NgbzJoI5ZwfEdoR2vBdbQcRgR6YSLrhGUEtwy5
+ Wd2OMhekNb6BW0q4mABLVWCRo.jfgCy9jQfJNMkubWsO4Cmb0Gcsw96S7J1IkF98nIuHNTRK1tYT
+ BNPWKEiIKP7YuILeJhqm9EL5Gs6Tbx22czrDLs1gPWLB6spw_8PMVj2cfXh1f81cAyrSw3Tb9HKE
+ 09QW0rVi5izu4D6DiyaeFz1itUn08CKwWihSNeHmIoG4Hl_zWJPeH_UvBa.kpDHWONxZ0bxBrANG
+ rzg.mDbyXK8wKd9EkdQhuJF5Ok0VjV7E0luzmoDRifKKdDSYTvLjm48Ym9E4JPaamHGRjEyNFbV9
+ 1A2ue0Fj790XmTIvvGr4Ba79O_9q96GbkLQn9xjfSr81oJTDNb1C4WM9ZKH0rS_v5P2GOS4f5j5A
+ 5gZ8RnIFRiLAOmwe6yqCtSbvtCLuMpkkkdSUI00nOBh0zM9hu_1Zma4FcyAcKRWMIX1GoZRe_rNV
+ EnCB4reAx2mdcQSTA70YPOx7.zd5Jg5iD7fpXWaSS8.JCd.Ny1wJTayaMYF5LvnfvobFr3gnywsp
+ 2kBtUqoQbuINATzbmZfziTvzKkKLjFUqORBve.wu9pLDBUkJxCFk7sAdLlszgQTqFPHHYX6u2oQq
+ C4vzv3s.MuiXoKiap9Bv_Y0DnFkniupfL0FlQQHSOJFulpgIqzznUhJN2Mam4Z6kBUXTBx4WSQS2
+ eR_GUL2C1mokQRamSlIRvPhMgE7pA4Y3zAwZB6RD8fucyFfMN8DZDuoZRY9tU1ksyPZdB.ojtAEu
+ ZFoiXlRJZg1YpcEEgrqRbemHQPaLB9JZmdxC7kJltkkjd8ckCLKaLmxzOdXE1jITzskRRKiUuBz7
+ eiMUzG9SHPb51Nk76Jj4JHCsUlbV4YjkKuTnDqgbw4biETHZHqKK1ZUcIqyFOHrpHmMJYOMFBU3r
+ PbKb8SVz_ORJx1YhC3nEEvujIlEEOk.WosRa3kQ5eqsOXdi4uSI11KzpGF0cxlGm3FDLbD91Exlx
+ 1oCzPTQNDROal.lebeSTUBKqsquQLykcXTMje27gG6AVGDgtC8BAYhAqN46NXUy2ek8SB01HI6pv
+ kvnIsL7zVjQK7O1D79qoVhE8YqL1h2jVtPvsa0YhjsOZvCvau0ZEq7W8g1AMKCAmYtvSiPBWmwst
+ MSVw4Q4phi7bcRbftgNY1cdg3TYeaEY64iP8O3VnCqQCFzXZGbMXkIhIaxf4Px.Jh3BByAw7LuHV
+ CcDvTFRtPhpEPbhsQsgH.6VqE.K63NoNgPgxC6bqTWKHJe8bqWU0Qm52P8t7diwpywLHw3ksu1wM
+ GgoahA.3IJ2MhY70y9fC4NYZ_.IGjMlXyJ6PonTVdVMKHqFGf5BJZIWYBHIf2cjCP5QJpnG_uSdC
+ A_zTp7Qsb8mtxub6lURty_FELiBlUzVo0TDxL5QtZ.yrrc3f.J1s2.A3YCmm_JjEugI52BNI2u.k
+ 110KydMXKDCEVXEjkqFZl7xVZAIxCpIB0hbfCXZDebobKDyB8fA_5QM05lyjerPRb0KshRMNUVUu
+ GhuEDH_FQoR0juYQGYzQBI90dt1xIacQUYfnDmVvBwByMI9dRkv8KJDpu99Ryv4DE5DuSxik3oJL
+ Sjpw124_ANWShNhUpRwaU0v_bp636SUXn4Uz6aNoGpYqNw0qMOWcUBGwzehf.5ftx_P.3nVT5Hg8
+ DnR340fazneQiKhuzlaX2G3QxUG8Yen8ScjV3pi4olwduFhL2EaMNwo.E.KnEPcdXIqIdQuVwRhk
+ S3Gxvdr6NCYv76eiXOzFZUg9KCq3Ldc5H.4bV4RBvzW2lPpOOWU_7FlI-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: aac4cc84-dcb5-4b7c-a9c6-83d4c2b2a6f1
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 16:48:55 +0000
+Received: by hermes--production-sg3-5ff9d6888d-hldtj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 86d44f48b88d5bce05bb5a5f771d69fe;
+          Sun, 13 Dec 2026 16:48:53 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Qii Wang <qii.wang@mediatek.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Hsin-Yi Wang <hsinyi@chromium.org>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: mediatek: fix probe when vbus supply exists in subnode
+Date: Sun, 13 Dec 2026 22:18:36 +0530
+Message-ID: <20261213164841.2270904-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261121-6768-i2c-v1-1-98d51691fd8d@protonmail.com>
+References: <20261121-6768-i2c-v1-1-98d51691fd8d@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201230247.73877-2-andrii@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261213_084859_681193_6BD60CDE 
+X-CRM114-Status: UNSURE (   5.36  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,83 +119,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
-> perf_arch_fetch_caller_regs() sets regs->pc to the return address of
-> the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
-> that function's own frame record, whose saved LR is that same return
-> address. The arm64 unwinder reports regs->pc and then unwinds from the
-> frame record at x29, so the caller shows up twice at the top of every
-> kernel callchain built from perf_fetch_caller_regs(): tracepoint
-> events, software events emitted by __perf_sw_event_sched()
-> (context-switches, cgroup-switches, cpu-migrations), and
-> bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
-> tp_btf and fentry/fexit programs. E.g., for a tracepoint program
-> attached to sched_process_fork:
-> 
->   __traceiter_sched_process_fork+0x44
->   __traceiter_sched_process_fork+0x44
->   kernel_clone+0x250
->   ...
-> 
-> x86 tells such regs apart in perf_callchain_kernel() with
-> perf_hw_regs(): perf_arch_fetch_caller_regs() sets regs->flags to 0,
-> while hardware-saved RFLAGS always has X86_EFLAGS_FIXED set, and
-> regs->ip is not reported for regs that fail the check.
-> 
-> Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
-> exceptions taken from the kernel never have (the kernel runs in EL1h,
-> or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
-> to the frame record at x29 before reporting anything, so the unwind
-> starts from the LR saved there and regs->pc is not reported.
-> 
-> regs->pstate of software events emitted by __perf_sw_event_sched(),
-> which BPF perf_event programs see in bpf_perf_event_data::regs, changes
-> from PSR_MODE_EL1h to PSR_MODE_EL1t.
-> 
-> x86 had the same duplicate entry, fixed by commit 6d08340d1e35
-> ("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"").
-> 
-> Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kernel tracepoint events")
-> Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-> ---
->  arch/arm64/include/asm/perf_event.h | 3 ++-
->  arch/arm64/kernel/stacktrace.c      | 6 ++++++
->  2 files changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/include/asm/perf_event.h b/arch/arm64/include/asm/perf_event.h
-> index ee45b4e77347..7c5ab65d0590 100644
-> --- a/arch/arm64/include/asm/perf_event.h
-> +++ b/arch/arm64/include/asm/perf_event.h
-> @@ -13,11 +13,12 @@
->  #define perf_arch_bpf_user_pt_regs(regs) &regs->user_regs
->  #endif
->  
-> +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
->  #define perf_arch_fetch_caller_regs(regs, __ip) { \
->  	(regs)->pc = (__ip);    \
->  	(regs)->regs[29] = (unsigned long) __builtin_frame_address(0); \
->  	(regs)->sp = current_stack_pointer; \
-> -	(regs)->pstate = PSR_MODE_EL1h;	\
-> +	(regs)->pstate = PSR_MODE_EL1t;	\
->  }
+On Sat, Nov 21, 2026 at 18:20 +0200, Roman Vivchar wrote:
+> fix probe when vbus supply exists in subnode
 
-Sorry, but I strongly oppose this hack. There is architectural significance
-to EL1h vs EL1t and it's likely to matter soon:
+Tested on the OnePlus Pad (MT6983), where the MT6375 Type-C port
+controller on i2c5 has a connector child node with vbus-supply. Without
+this patch the I2C controller takes the connector's VBUS regulator and
+its probe defers forever; with it, the bus probes, and the Type-C port,
+charging and OTG host work.
 
-https://lore.kernel.org/linux-arm-kernel/20260918161407.2300-21-will@kernel.org/
+Tested-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-As I said before [1], the unwinder is fine here. Fix perf.
-
-Will
-
-[1] https://lore.kernel.org/linux-arm-kernel/avxJjTWOp250aDYC@willie-the-truck/
+Thanks,
+Venkat
 
