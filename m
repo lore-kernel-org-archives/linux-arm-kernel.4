@@ -2,68 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC40E606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 13:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA4B606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 13:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RUm/yfx3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpMjnbJY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=18doPIDR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViK6afL9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0vjwo1pEYxmDNzaemSVYQtfXEGabNHlzLn6jQvn9v4A=; b=RUm/yfx3OVp6+K
-	rHpeNCyxKnQo4SQNbrY7ysQ9qgkVl7j8wEgg9XwLRtPMu8z2d0ol1KicutT5BaTxjb5UHCF+WjTCW
-	l+GLsTtgn7fFLHsHhflLXsa6Y/eehtEFRKkoDBuXDhmG5ABetI/BjqijJoij8cGv/RIrwNC7j8GRg
-	SLEqc0Kc1M6LPG+ZG7tlRsWk0Bawc+LFmtWkKdAJKF2NpOIIvE81URH4jZB9J84z2MFeplS1tQQFd
-	eSvSaLSA3be/Gpv+/ofW9Idii7HlZea+DASIKMIHiUrjkVGKn6D1GrKdZrYEtuwDqfmWUBBXfzn0P
-	5Mq+qu9hhFU/O74YcLpg==;
+	List-Owner; bh=9+g2Z+7lGUlLB8wCgXilAZ6roXC/GuR53B/TlYZAkuc=; b=18doPIDRL8xwv8
+	EU3ArR8GVrNL5HHS/AzmUxDYca4XAzdqrgVr0/su6ILu0OgxBksMstp3zCdRTS/HkZzeIT4NpefL8
+	XFowdIOcfcHmVX138S/eVxgnMlqhZqK+7frMeo0raMFGay4FVvqQNneuO/nxLRZK0OFhG9nsFJkxu
+	ZtWvu5hN6ioFTpuOHTdNaP2FjcM82oNXTb3N5wllsygcta18JC4/T6WIkwv/fi6JZ8U74ixSVWfuL
+	zCToZHtPSugUGzTEPA/iOF8Yf77Ss2+3QCyOPNUcQnGR14t3LMmc4lCIs7Zg1P0zis0UKUEwdYT+K
+	gEAbLYPNXWFEvkhYJPaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjXj-00000004xfQ-0BgO;
+	id 1xcjXj-00000004xfb-0XHP;
 	Sun, 13 Dec 2026 13:23:11 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjXf-00000004xeg-1PU0
+	id 1xcjXh-00000004xfB-1T0Y
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 13:23:07 +0000
+	Sun, 13 Dec 2026 13:23:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 520FB60A52;
+	by sea.source.kernel.org (Postfix) with ESMTP id 2077E4374C;
+	Sun, 13 Dec 2026 13:23:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FB9A1F00936;
 	Sun, 13 Dec 2026 13:23:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 495FA1F00936;
-	Sun, 13 Dec 2026 13:23:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168186;
-	bh=0vjwo1pEYxmDNzaemSVYQtfXEGabNHlzLn6jQvn9v4A=;
+	s=k20260515; t=1797168189;
+	bh=9+g2Z+7lGUlLB8wCgXilAZ6roXC/GuR53B/TlYZAkuc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cpMjnbJYlMd926WHJdjatUJdgFTdkW4O3oq0KfaQWHPrNtlyIFbWryyMgbzjy7hUa
-	 yybGGE68TIJpLHEwkeP5TBFy3dX+rqUrUfQl/Tb7oBy08t68sRF3f71jWt7agB3BkP
-	 2fdF0UU52hQN02FG0cbTgzWSrwOljKCJJPGH2EVRGcXCGhHAfw1KK/YZPdUsUHdDPz
-	 KfoKWW8d1BkLPFaP3OkjDBIB/nOkwJfGI3lxss9REx7hGzadZHIL2BK4ZuMBV9iNdH
-	 GKngP65ePESnACARii0Blv9d5YlRmA+fp62Y7NBqQpSr9qTDe6Qf2uQHIvypKwq0cY
-	 hEYYSIFispFxw==
+	b=ViK6afL9cC9DMlRfc1uegzE/QimP+/dTaSQf6PR8ntoWhqEXBhYe1MgrxnA737GWu
+	 8Hvt0pZs84l7UB7kK/uLQHqE7f2tWVbqCEfBYzuZXPDdQnrLIfKMgLFRQjtdG/P2OE
+	 Oztbt0z44wEbXqach75vRa2+JF+FpBFmlr/Q12kB+2XRwoSVXCtRtt18CI8hXIv2L9
+	 kWl3ZxXG8ENc+TyLQ4wglru7T9sUpUvpvsblVJo6CBxjPBE7vuASYTmDOamPmYLrDJ
+	 myBFolXa/IykV0l/VS2XqVisqtd2rC7vZyxlip3x42Ues6peLlUpDF76xXi7kP3ILm
+	 IIo5U8Ftg/nwQ==
 From: Will Deacon <will@kernel.org>
-To: Ben Horgan <ben.horgan@arm.com>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	kernel-team@android.com,
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	shechenglong <shechenglong@xfusion.com>,
+	Jonathan Marek <jonathan@marek.ca>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Jinqian Yang <yangjinqian1@huawei.com>,
+	Thorsten Blum <blum@kernel.org>
+Cc: kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	james.morse@arm.com,
-	reinette.chatre@intel.com,
-	fenghuay@nvidia.com,
-	tan.shaopeng@jp.fujitsu.com,
-	jic23@kernel.org,
-	gshan@redhat.com,
-	andre.przywara@arm.com,
-	srivathsa.rao@oss.qualcomm.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 00/10] MPAM changes for v7.5
-Date: Sun, 13 Dec 2026 13:22:33 +0000
-Message-ID: <179711461697.3222599.10271228267861381235.b4-ty@kernel.org>
+	Zenghui Yu <zenghui.yu@linux.dev>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: proton-pack: Remove redundant fallthrough statements
+Date: Sun, 13 Dec 2026 13:22:34 +0000
+Message-ID: <179710141548.2798471.12305244637060104822.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208163130.1840164-1-ben.horgan@arm.com>
-References: <20261208163130.1840164-1-ben.horgan@arm.com>
+In-Reply-To: <20261106005952.1369-3-blum@kernel.org>
+References: <20261106005952.1369-3-blum@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -86,40 +84,16 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 16:31:20 +0000, Ben Horgan wrote:
-> Apart from the final patch this is a collection of non-urgent fixes.
+On Fri, 06 Nov 2026 01:59:52 +0100, Thorsten Blum wrote:
+> Consecutive switch labels do not need fallthrough statements. Remove the
+> redundant statements.
 > 
-> Simplify the enabling of MPAM by keeping an atomic count of the
-> number of MSC probed rather than repeatedly iterating through all the
-> MSCs.
 > 
-> Fix a couple of off-by-one errors in range checking and some CDP
-> errors but keep CDP behind CONFIG_EXPERT. Additionally, fix the error
-> handling for CSU monitor allocation and the mon_sel_lock.
-> 
-> [...]
 
-Applied (without patch 9) to arm64 (for-next/mpam), thanks!
+Applied to arm64 (for-next/misc), thanks!
 
-[01/10] arm_mpam: resctrl: return monitor allocation errors as error pointers
-        https://git.kernel.org/arm64/c/cc36d7815d7c
-[02/10] arm_mpam: avoid hour-long timeout on invalid ACPI table entry
-        https://git.kernel.org/arm64/c/f70ef34e7be1
-[03/10] arm_mpam: Fix the RIS index range check in mpam_ris_create_locked
-        https://git.kernel.org/arm64/c/4f3eecbb246f
-[04/10] arm_mpam: Fix MSC MMIO window size off-by-one with resource_size()
-        https://git.kernel.org/arm64/c/00e43637905c
-[05/10] arm_mpam: resctrl: Leave CDP off when there are too few PARTIDs
-        https://git.kernel.org/arm64/c/607e4e41e82a
-[06/10] arm_mpam: resctrl: Only enable CDP on a resource that supports it
-        https://git.kernel.org/arm64/c/b67d391724a4
-[07/10] arm_mpam: resctrl: Limit num_rmids to the CLOSIDs in use
-        https://git.kernel.org/arm64/c/711046e92a07
-[08/10] arm_mpam: resctrl: Choose the mbm monitor index using the cntr_id from resctrl
-        https://git.kernel.org/arm64/c/ec10964da59b
-
-[10/10] arm_mpam: Use an atomic counter to schedule mpam_enable_once()
-        https://git.kernel.org/arm64/c/5bccc6f0d41c
+[1/1] arm64: proton-pack: Remove redundant fallthrough statements
+      https://git.kernel.org/arm64/c/296a279b0867
 
 Cheers,
 -- 
