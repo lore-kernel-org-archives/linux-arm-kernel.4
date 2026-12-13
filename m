@@ -2,70 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D8C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB46606A330
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QULSLPD3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HynSoOJH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H83DQ1ST;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YniW2prZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QVKtjkM2BKrvHiyHNSDo7mHhE2J7vR75PsTmGSnPmVQ=; b=QULSLPD3iSQS6r
-	L338iWuNs7xiwoLP14kdWnIvLEY8O3hJvojmwzXAYwINUfy4TOK6i43+wNrFVD38mXEF56sMr2Uui
-	cIqsPFEHub4NHb88YKZvxwBgipW+NyZQlzCplcmuqkI3TLHFdDFP9Zg0gEQh7OkM3oSBuOP4ZMs7b
-	DlGoh37545uOUg34ElfsH9d2ZJibdFv1cm9GVNy4QQslUPXOJI0xTjhLeRiNTL5gIsmjpZHviiiya
-	QCgO3QvREwNeDot7uGllzJ3ZimOZ/odWBZb+OaKc1lXfFfwTxJ7pM8lZBbWPdwQ9qQKJXcZavlY1+
-	YJTWvZ25uLMEs/pt8FhQ==;
+	List-Owner; bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=; b=H83DQ1STJxQ+yI
+	jHGqcrD9LCV+GaDpU26F6QlnsnAkeFQmSOZNCa4XJLUKyH+BDk4C/p7Zt4b4PAlRpT2UEQHSwdZfk
+	Z/DCIT/zlLSnnv84jZhuVKFkE+luD7Hbi4AC0ga225uBtfO57TbRYi3I+WdK/HAP55ktwNfkF7xtA
+	XqFlJBzQEbiKCV3aB3xXuI/6ny9awW8xzc4xYqzRywNlbCEVprImKuYmQ4whggTWvo6jI3EJq1B8k
+	2gB/STORP/Lccy1eUikRLpGZRpJP/ysIqKC5L1/+6e2DjYyEzn9k/KQ4zwWO+uXhg4Pm33/BXug9U
+	LjnRxJ9jwyOE8x6hZVCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0Q-00000005eX8-3DdW;
-	Sun, 13 Dec 2026 20:17:14 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcq0T-00000005eb8-1Y4q;
+	Sun, 13 Dec 2026 20:17:17 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0C-00000005eHM-3jEf
+	id 1xcq0I-00000005eIm-3OQ3
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:17:00 +0000
+	Sun, 13 Dec 2026 20:17:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A14E14391F;
-	Sun, 13 Dec 2026 20:17:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3FA91F01563;
-	Sun, 13 Dec 2026 20:16:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4194E60D8E;
+	Sun, 13 Dec 2026 20:17:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B371F00936;
+	Sun, 13 Dec 2026 20:17:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193020;
-	bh=QVKtjkM2BKrvHiyHNSDo7mHhE2J7vR75PsTmGSnPmVQ=;
+	s=k20260515; t=1797193026;
+	bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HynSoOJHNqbCYYA+XyQyIN9CMY+v3bcJ/AvETAdG0ERIeeIffS2DV/NGJI+/GhZnh
-	 9tex5BLn167R5qPv4B2PoHCDXjS8rjgys+HK4hdZh7ZdBS49xNJ+FYjTVfqwi4LHVE
-	 ublZeQk0xhJ+GQbFEZ1D/2fVXC64WGPDnXcVzd+48uEcNDbEBfV/kAAIKJHrsrPT/c
-	 RRe9HN/WfdgTaUOEzOIlP/S1IHzWTGLowmW2yT/fTzugFjieNGAkYHXyq4kk+gMqMO
-	 mdFKbBMuILlgmUld/tqVdoM4hoEuAmxMwPtKhFc7E7ycB1CGaWhfUnlSFplw3/ki2D
-	 eOwJZv8N528FQ==
+	b=YniW2prZojv70UKBFFJAT8rtFaMYz/O360SNhGiCUxkc0qkMwWmo02xrKuyz+EflY
+	 bDf6pku09F3dK88ZgnjgmgF6476ku/TZpvU68I5F/VgtHby8ggnTubFQZMyYekvnZc
+	 lQOok+2F2taGR0y6iG7fVtfe268fpGlNRu8JZyQaFWCEyZtnZITtlZylTQkpX4Rn7Z
+	 eJRAexnjCDErw0xDYxOaLrOH6vo4/DbIXVI4OiY7CegBLmdo3TYxk8mmb5f0NdP9TM
+	 M9voul3KkzGEGYWvnMD7OpjJHGTNxvdKV8Pj2GOltfeoySLu0RlmuzLm/QFZtPcLa6
+	 VbjT3GrWo5y7Q==
 From: Will Deacon <will@kernel.org>
-To: mark.rutland@arm.com,
-	anshuman.khandual@arm.com,
-	robh@kernel.org,
-	Sawan H N <sawan.n@oss.qualcomm.com>
-Cc: catalin.marinas@arm.com,
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	TAKANO Mitsuhiro <takano32@gmail.com>
+Cc: mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	James Clark <james.clark@linaro.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
 	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	ganapatrao.kulkarni@oss.qualcomm.com,
-	trilok.soni@oss.qualcomm.com,
-	ashok.raj@oss.qualcomm.com,
-	jonathan.cameron@oss.qualcomm.com,
-	stable@vger.kernel.org,
-	Leo Yan <leo.yan@arm.com>
-Subject: Re: [PATCH v2] perf/arm_brbe: fix shift-out-of-bounds in brbinf_get_cycles()
-Date: Sun, 13 Dec 2026 20:15:47 +0000
-Message-ID: <179717924356.1329555.16023789613538087943.b4-ty@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] arm64: perf: Drop the example the userspace counter section points at
+Date: Sun, 13 Dec 2026 20:15:49 +0000
+Message-ID: <179717210341.1162557.13528579365801891116.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210052104.4141021-1-sawan.n@oss.qualcomm.com>
-References: <20261210052104.4141021-1-sawan.n@oss.qualcomm.com>
+In-Reply-To: <20261125100357.1937729-1-takano32@gmail.com>
+References: <20261111034432.2020955-1-takano32@gmail.com> <20261125100357.1937729-1-takano32@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -88,22 +86,25 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 10:51:04 +0530, Sawan H N wrote:
-> brbinf_get_cycles() computes (mant | 0x100) << (exp - 1) in a u32, but
-> CC_EXP is a 6-bit field, so the shift can reach 62. Shifting by 32 or
-> more is undefined: UBSAN reports it during "perf record -j any", and
-> in practice the shift count wraps, so exp == 33 yields a tiny cycle
-> count instead of a saturated one.
+On Wed, 25 Nov 2026 10:03:57 +0000, TAKANO Mitsuhiro wrote:
+> Documentation/arch/arm64/perf.rst points at
+> tools/perf/arch/arm64/tests/user-events.c, in the text and in the link
+> target, but that file is not in the tree and no commit in the history
+> leading to this base has added one.
 > 
->     UBSAN: shift-out-of-bounds in drivers/perf/arm_brbe.c:200:26
->     shift exponent 62 is too large for 32-bit type 'unsigned int'
+> The section already describes how to use the libperf helpers and points at
+> tools/lib/perf/tests/test-evsel.c as the example, so the sentence that
+> sends the reader elsewhere is redundant.  Remove it and the link target
+> rather than pointing at another test, and give the commands to build and
+> run that example in the How-to section, next to the reference it belongs
+> to.
 > 
 > [...]
 
-Applied to arm64 (for-next/perf), thanks!
+Applied to arm64 (for-next/docs), thanks!
 
-[1/1] perf/arm_brbe: fix shift-out-of-bounds in brbinf_get_cycles()
-      https://git.kernel.org/arm64/c/1c1db82745b7
+[1/1] arm64: perf: Drop the example the userspace counter section points at
+      https://git.kernel.org/arm64/c/0cd91072f367
 
 Cheers,
 -- 
