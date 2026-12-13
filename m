@@ -2,86 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136F560A5BFC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB9F606A69A
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EWaGMGLM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQqdf6Be
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rjYsEZWL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lTMdZgVl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+Ma4x9/1dPNICHjGVO1tT9G7iOjhxQu8dJIXF71r3/M=; b=EWaGMGLMPcQio9lLwgg67xF2PS
-	Xvn/BXjkDuuBuMRJqXmF4qg4QtmJp1K4KOkv9VzolBiO3/pAqelTI7UoKVQDq5ok5hB6N1VtfioHC
-	9k7gljgaPTV6e2h4XdDiEihPASKprX8DpGJRecIYC4YdkwEZSfGtyVRzQjZ9ysVY2ZvIiuNhOeSxz
-	CvbI8oUz1E+GWM6uAAcDcACzycBLdciSH/yKm148w8rvcJJ2gY6pTYBJmcRQoOcXpISt8gAWOhRRv
-	zrtDn+dilr11ExYU+lC1+uGRmzXdZHIyx9tl7Jrm8OEIqR7n1wM8ZsbywOTME43IudMi2CPRP0Sw8
-	c+7iL+FQ==;
+	bh=f/Orv9uvzlCjcxMvc68cGr9Ewyem6BYvZdNhWYfQFRQ=; b=rjYsEZWLUb9z1a36RwluDMVQzi
+	H3sK0hTcCX2GXjxmhYuvZXmQlOEyEQdm34ci7c6Dk1Yh4+S+ZTJYtUZ4BZpQ8ZIkEN0kU9SieWtlG
+	gFlHtcQLustL0MJlRuB89zgwLrDrj4Xc5zL18SbXew06h1LDcvLceEoztlEdGnpyhpLBfmPI94FUu
+	NiRZ/ht576aqLj0jySDGoHHbbIGMc4+JRXtPx0i+wHZwn9XuKr7SQLuud/9gkVlPEZUkkOrRGUofr
+	ISmESOyg19ZWeaVE774797FcjN452B7KSuTo8QZiHAiWJ5KPtaFQvkVBdufBp/q1X7OXREzhidWRI
+	bSUyeIGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf16-000000049MH-1OfU;
-	Sun, 13 Dec 2026 08:33:12 +0000
+	id 1xcf15-000000049J3-041w;
+	Sun, 13 Dec 2026 08:33:11 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf0y-000000049Am-1iCN;
+	id 1xcf0y-000000049Al-0w9t;
 	Sun, 13 Dec 2026 08:33:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2E4C9408F8;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0081B43696;
 	Sun, 13 Dec 2026 08:33:04 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150784;
-	b=jJEAdEK45RloQaXr1n6Q46hetLnn23hIwLctGpMkUfYegTnXaDTELJjf4r8QYcPDY+S6
-	 QyskNH1Zs1wJ93YItXNvHg3ZApg7QQifUsXEqu10J/MjtlG5SX2qyyh/eW0pFoZGGkPqg
-	 IMLATckmzOmYvCd+7lxzXSq4afO0TJp7WDF+GdpDEyKbkpYKswG8VNaeeusbb1bwjQO4Z
-	 aUOHHp7mEV1zqoDUjj4QzAnHGajAcx1kiOtKLKirYWi9RuofX5PS3XIAPITf04I4NOohx
-	 SmDFU6o06oAwAXaWzFqLri1GZ+FUrR/KNwObHUhbkxUc+eaOW2Ax8ofwKLaiKrwdUqg==
+	t=1797150783;
+	b=rLZO/80nUE8FuOFPV0v6pxBhwoYyEHPcnTT3xMo72GKZGPNJTLPUPf8hIvb2wb9fqy4t
+	 8FmORn0ePCBTSeHiE/5MuJDj3NEiUuJu9q0afyEcvMIDpWQRsfOPLgydISiS78s3cK4+o
+	 mkjX/ZaiWDDc2JINI23luBY1HCcxI+IlJ3d7l78FlNBlUdZfv9jtHbOb/Bn149VybmS4U
+	 7kHNZNK2QlZkZGibdhDDnp7fapsJbvlRXWlS4ANiZ2VQFuJWS2iOn9y486FPGhleUeQU9
+	 EEah9Zz4eTA9p+9uvqshlq20LMcXC6WVRAE5SaZAsIWEJe16DY0f9mVnOa0DsaZvKag==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150784;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+Ma4x9/1dPNICHjGVO1tT9G7iOjhxQu8dJIXF71r3/M=;
-	b=HZow5PAa3e8VKA2JXjje3NK7diQ749JzQcCFMCYJGUGfQ8L+qbjecT462BrQwhuNOBvR
-	 GT1iPiwV+uXyKqqi6u4kNt8xZn3LZBtfhAT5CVdAs6/o13yAj6htYcBE+dWEPb/Mw0ro8
-	 EE6AI4vYv2pHQyf5D53lIBEd0XKsDMlKQyZH5kSvG9BOJw8YJiVTHI5yWEHhBS3G2BLxr
-	 y6gxWFscKPdskstd9HaOwcfdUCJia3vKzEQ2LHrOA3x5WRHQL/Mau31ttcvLhDhafOIOK
-	 DYxQaxyXRCrpzD2lA6LBHGtJ0Sas1SPN+ayHWA1F8ivUVI6uqbqwZ4yRUrajMLpoKAQ==
+	c=relaxed/relaxed; t=1797150783;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=f/Orv9uvzlCjcxMvc68cGr9Ewyem6BYvZdNhWYfQFRQ=;
+	b=BWKe7POl4HzaemrLFAnc26jNQrCl6uEv6o1BNUxrZnYPV03GrgxlxbMKTheCBdt4reVP
+	 ZdVAWuwHjgM124Lj2VjRhF6yeMPsQOJuwPcfzw2Y0wRakXVzQabIlAjnbmra7+Xp1e3+F
+	 t/xHSNmHm0N7A2NZ2l+J2HgJNO0gpWT/L0XkL8Cr/dljUGCpUT/mcPg3x2OyJbxvm4odX
+	 M0WBqPCp1fvbWmIyGH58RTPZSZXHO+/YlgomDtJCTac2e0I4EQf2rY+eMIwmJmcp4984n
+	 AexQOyEgBgBOQOJuu1y1Xy7+XLHCOVujCckoT+zLFAgc3XWgnlWFHZ5eKsfAEpQ7jmg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8D36F1F01569;
+	by smtp.kernel.org (Postfix) with ESMTPS id 65A001F01576;
 	Sun, 13 Dec 2026 08:33:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150784;
-	bh=+Ma4x9/1dPNICHjGVO1tT9G7iOjhxQu8dJIXF71r3/M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RQqdf6BeLnF9QnhEaXvSWuN4xZPB0u042IM5Vp1fG8cUGIC1G7W3oRl9KXB3WL/LC
-	 LKeoolGaKX6dxSvpHsgKyKz0EXQLW9B7iN9T2h98UAWBN7EMvK7NhXYIUpbOpKgdYv
-	 RVp6Tp/kjzTnp007p6CZ8hAzMdVHJ9MUHq9xFoXQG2Xqq45pgAEpc2tSF9KfchBT4U
-	 sQFRhOrl0ZLBnswPxasDXl+WS4/TyRzfQfDVmyo+C0ajj5I/fJQkloCsQyYn47PaF/
-	 NULU9O8B3V9cMXxsCJZXpcw6f6EsacwGUNeK7+BkkmSWuyUyk3r5w4uggz2b766cMZ
-	 TdGBHcns/EbGA==
+	s=k20260515; t=1797150783;
+	bh=f/Orv9uvzlCjcxMvc68cGr9Ewyem6BYvZdNhWYfQFRQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=lTMdZgVl07+aD12V5nAxhbdcw8/G25EsR9wPh8+1OGNko5AzQfgoszsAJ3GIt2iEu
+	 xcfKScsZym1t/ANVKRc9/nB+zvRGNF25kO1IRDPYkR0ISpoMboVw6ovoS4+opFAFSA
+	 iNho2KjUt2DNK04sA9/o8lBgen6iz7kdZjZ1NWtB22iRxfRSWL5GBM0q6JHOjAzKcK
+	 QNE1XnawunmBTbEm+PDJhpRr2mswkMc2EWJxs/R/9QBwpDJSs86D5Q1ta6ET1jFlc9
+	 wOWM9Kj4/2R6GIxYxOm9hLtavhd+LtKJ9lxHvXor8eeyvfP17IxTJ/mdEVVIOGVWvh
+	 roQu1ojXffm2w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1B2095328D;
-	Sun, 13 Dec 2026 08:33:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E0BF953277;
+	Sun, 13 Dec 2026 08:33:02 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:02 +0530
-Subject: [PATCH 1/4] mailbox: mtk-vcp-mailbox: Clear the interrupt before
- delivering the message
+Subject: [PATCH 0/4] mailbox: mtk-vcp-mailbox: Fixes for the SCP and VCP
+ mailbox
+Date: Sun, 13 Dec 2026 14:03:01 +0530
+Message-Id: <20261213-aries-vcp-mbox-fixes-v1-0-1718fed60012@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-vcp-mbox-fixes-v1-1-1718fed60012@yahoo.com>
-References: <20261213-aries-vcp-mbox-fixes-v1-0-1718fed60012@yahoo.com>
-In-Reply-To: <20261213-aries-vcp-mbox-fixes-v1-0-1718fed60012@yahoo.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSQqDQBAF0KtIrVOQ6kYRryIutP1qBRzoTkQQ7
+ 54yWT7+cFJCVCSqspMidk26LgZ5ZBSmdhnB2pvJPV0hTjy3d533sPHcrQcPehgLj7yXElJ6kE2
+ 3iF9gy7r5O326F8L7/qLr+gLx58hgeAAAAA==
+X-Change-ID: 20261213-aries-vcp-mbox-fixes-63e5d18e183e
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -90,17 +93,16 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150781; l=1573;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150781; l=1147;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=htCOc2+yAX30Gsv9MiFZFqenAeZvAE1aJJhuOG6qPh8=;
- b=9KT4+F/5vHNHPEg8yt62Rl59JwGyvqoG1C8rBsfjMz1K104fc5x7a8O+2OYlvEgZXGNpmak70
- EEkFuyjJSnwDFUGPglzQdMcBb8RkVBhfMxiXWnIVNW4MF1f53tdqjkP
+ bh=6jA/Uq1BoYwsyksWLZGBCRRnmxVMuXt8+1cVIC0W8Qo=;
+ b=jkuW8/SKXfE6UxUDbreuZBZ6AxMD29vReNq0tl+TspzUEWeCMDGTAed5Lsedfw1O/BgM3Zvaj
+ dbsRNy6K9TeCxdLhoam/a+1vNehUmtuZ87D81lu0GNWbPNptXlaZNIc
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,51 +122,32 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Fixes found while using this mailbox for the SCP and VCP of the MediaTek
+MT6983 (Dimensity 9000), on the OnePlus Pad: a lost interrupt race, a
+bounds check mixing words and bytes, a TX done poll that spins, and an
+interrupt delivered before any client is bound.
 
-The interrupt is cleared after the client callback returns. A client may
-reply from the callback, and the firmware may then answer on the same
-bit before it is cleared: that interrupt is then lost.
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
-Clear the interrupt once the message is copied, before delivering it,
-and don't deliver anything when no interrupt is pending.
-
-Fixes: b562abd95672 ("mailbox: mediatek: Add mtk-vcp-mailbox driver")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/mailbox/mtk-vcp-mailbox.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Venkat Yadlapati (4):
+      mailbox: mtk-vcp-mailbox: Clear the interrupt before delivering the message
+      mailbox: mtk-vcp-mailbox: Fix the message bounds check
+      mailbox: mtk-vcp-mailbox: Set the TX done poll period
+      mailbox: mtk-vcp-mailbox: Enable the interrupt with the channel
 
-diff --git a/drivers/mailbox/mtk-vcp-mailbox.c b/drivers/mailbox/mtk-vcp-mailbox.c
-index fa1f7117393b..0732767b906b 100644
---- a/drivers/mailbox/mtk-vcp-mailbox.c
-+++ b/drivers/mailbox/mtk-vcp-mailbox.c
-@@ -34,14 +34,19 @@ static irqreturn_t mtk_vcp_mbox_irq_thread(int irq, void *data)
- 
- 	/* get irq status */
- 	priv->ipi_recv.irq_status = readl(priv->base + priv->cfg->clr_out);
-+	if (!priv->ipi_recv.irq_status)
-+		return IRQ_NONE;
- 
- 	__ioread32_copy(priv->ipi_recv.msg, priv->base,
- 			MTK_VCP_MBOX_SLOT_MAX_SIZE / 4);
- 
--	mbox_chan_received_data(&priv->chans, &priv->ipi_recv);
--
--	/* clear irq status */
-+	/*
-+	 * A client can reply as soon as it gets the message: clear the
-+	 * interrupt before the firmware can send the next message on it.
-+	 */
- 	writel(priv->ipi_recv.irq_status, priv->base + priv->cfg->clr_out);
-+	readl(priv->base + priv->cfg->clr_out);
-+	mbox_chan_received_data(&priv->chans, &priv->ipi_recv);
- 
- 	return IRQ_HANDLED;
- }
+ drivers/mailbox/mtk-vcp-mailbox.c       | 53 ++++++++++++++++++++++++---------
+ include/linux/mailbox/mtk-vcp-mailbox.h |  4 +--
+ 2 files changed, 41 insertions(+), 16 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-vcp-mbox-fixes-63e5d18e183e
 
--- 
-2.56.1
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
 
