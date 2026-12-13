@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52179606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A49606A32E
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:41:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pl/iwfsc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=La4iyEqx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xQQaqVyt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpkLLXbF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,94 +14,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=83B4nWK7OcuazI2Da9yTb+8+15FAyf8qZqsPtAdC1zI=; b=pl/iwfscefnCzerbZvHuAeWC6c
-	qtyVbn3+toqHBJLt9vv/aUZEcP8l77C6y/9fiKnxzEM/w1DjlUWEi26kz8Rxx84PtRFBIlvA7S32e
-	plhaebtw1y0QIiyhA0fSDJbxWYCTR8nFRqSRhCx8kRzysucFORz21oY4llAmi0uvR6XvF+y2znMIs
-	K3jr2jV7QDkw+ofhVrlh52I2saPJSCkSc2JJztMXb+xgd7iq1EtJRnsC4nHxidLflyb7UHKXxRBf/
-	Zx2qCU3h7obvlnzlh70CdTbPnSTEBNex1j5PGupewUnnOaxq4WFA6qHZ+6FxM8b8lp+SGYlttK+T6
-	B2208kxg==;
+	bh=EWZ6dhA5xe3e3ax/nboT5rkvH7q5+ugPGr4av9vMN8k=; b=xQQaqVytz3NorhmdlT4O18Yw+D
+	6QkeXcOWNJFQmjB0yMyslr2USGV5a/K2QeQ6JNxLDtf+ZMYfvru4wvt+K4L13NPqNhz+DaT8StyGw
+	rJWYCWycnJD5rjlGXIEP8Gm+0XZvraJG8GWlGpSJhqZL7tq9htSi/60qgQploezhV+UJZGIlXjgbj
+	56h2FD5Ij3JPgt4xIur9BQ9wCRcoTFbBCFStrLig7U3+uc6qjOui1wPoYH7GacPW4mOAst+DvMhUY
+	hO9980eSEVlAQwlksjlJ7uw0H9i1aLa5D2St+GYceNQzoW4/O7stsMJxWiyKUAZhjUOU49XWn2uIL
+	u/eFM+aA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf8q-00000004LVF-24Yc;
-	Sun, 13 Dec 2026 08:41:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcf8r-00000004LW5-0BcV;
+	Sun, 13 Dec 2026 08:41:13 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf39-00000004Cn4-3bED;
-	Sun, 13 Dec 2026 08:35:19 +0000
+	id 1xcf1z-00000004AtO-3jcA;
+	Sun, 13 Dec 2026 08:34:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3F52C6143E;
-	Sun, 13 Dec 2026 08:35:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C5E8E45025;
+	Sun, 13 Dec 2026 08:34:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150919;
-	b=mdTHpmRH/lzsjnt0TgipGZVpHr0M+FNbciqVyQoLg1zKknPlLnk9GyO6rK1P+YrnvdZM
-	 ef/Djf+LdJaJpHCRgwWOxSJZbziIbASzNcNyOHAOFl2eLaUS5Q4iRv1hMDmu+c/fpzFeP
-	 VnYj/HZSAGyZL6Um7aqL2JxstfTT0SxubBSIWW9CT2KugkEtdcSOws3ZkByEpf6+LF6xz
-	 l+MRlw6iGw7JdjBKTQ2VeZ/vW0xrRB4ciLSq7TiKjHitH9mk6dShsgZDoYBaxAuyShFRk
-	 I0CzJUYxRP7FssnAO6HzF/orl/XLq+S+eGfyrC//pmg96of2PkctrCXgTo9vZt1S/TA==
+	t=1797150847;
+	b=CAJ2EjtTPlwWcw6dfjQyUMvzL8Bi0DMROqynryP0hNFM0Sb6nLWK0dGjv9tUY+Iy2G43
+	 VeQwazMbpfimSQlqkpK9iV6Rg6Jiybz4PCj7bFJLjbgmYS3CV92jbqei1UNI+izvF/iW5
+	 T4qgjxDzxUqMW1ApLDNNDIw0C9nHPtK6So+d5WDj+7q+sY9L06B/DX9sZe3fI2ByIIWNo
+	 B8Fpy2GBajb3F7wrhB6rggwKURxFjeIMkIUy4ihvWFZivwheBTuM+85WtUQ7H4qHrNkeg
+	 deIwzGoe7XgDg5lH4aNk7vyuCR3bXklcrAF+0ri0D9oPMdUlF91/161AiLruhHZyGMQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150919;
+	c=relaxed/relaxed; t=1797150847;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=83B4nWK7OcuazI2Da9yTb+8+15FAyf8qZqsPtAdC1zI=;
-	b=z9VGl/nRe0I7R9a9hHX4yvC2KHblvr6LZiJx5cH9Fghbc050JrQXXbFqmomKwDfLDrdU
-	 hcY9WCPI4fCeuk+Vc95g/nwzxT8N6IdtUCb2qwRvH3O0/yb4/jxqHVGWcgU/MEUODtBOy
-	 Mn1QQX3nJ41PRe/PI7Y9QL1CfQ+e+V0n60Pvkz3SROSofBRIwDf6L0EJ/pmPlbI2Pt+Y8
-	 VHKniu4Pk8mwX1XK9MTceCEtBL00nS7/as6YRbOoP8Wwwo8IWXDLFBCZwAiP2+nouWeP4
-	 WUIVVwW5aTIDdzznF9pS+LLOrRV69BpLanKAsaNHd4lSX8dCZzQiLwieMLQtQuv9sQA==
+	bh=EWZ6dhA5xe3e3ax/nboT5rkvH7q5+ugPGr4av9vMN8k=;
+	b=wbtpaI9OpUjci7rZi5xor/h1E1zehWgdVBgSbMId6MsPb3LI0lnR5iGgLlglD+fUuur+
+	 tA7/+KCQszvsHGi7p83U/p6aM3NuosPmFn2T0f0+DKqczkV9wYBRVSWaowpaW5o2leqhS
+	 Sv6lNOdrC97AT6NSzqWucQUq5XQf/YYIwr3uTDi+Y48SGSMfuLak8/+J5hwxJs5Dczpzb
+	 KrTq58luakYOPu5SRbVDlMsoBaSsHF+T9XNHqm+L3V+b7VKAe7z02QNMsT5Ai2Hu+a7z3
+	 pNvQChnj+WjL+4IwnRPTIG9doZZOUWSDyISQ9zIAUSgtb02QzJznstaYT4z8Qodqf8g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A75E41F01D67;
-	Sun, 13 Dec 2026 08:35:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F9F61F0157A;
+	Sun, 13 Dec 2026 08:34:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150919;
-	bh=83B4nWK7OcuazI2Da9yTb+8+15FAyf8qZqsPtAdC1zI=;
+	s=k20260515; t=1797150847;
+	bh=EWZ6dhA5xe3e3ax/nboT5rkvH7q5+ugPGr4av9vMN8k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=La4iyEqxnOvhMDOb8c/ZzpCjWzKj5Zk/IO9OpfnAeOV7H7nqIpY4oxYVFd78rN7vN
-	 m4o39w+gpfJ/zIPexYL8886Vrwr/jx5BeIZMzRpUNo82EwAaacmE8y7QCs+vekVx1d
-	 fyyz/V31Qs/19rOLwFC7EebmIcK+AznILaS7GCIvYPhgHMzPwwrq4DmwJQTRnmi5xX
-	 1c/T/Yk3LK5EONYSAl0MoUdqijDLGdMuByqsgIY/GBS9ThND8JZMGBM57Mn091mHne
-	 wSrqqYmeqlycBSl/CKDq3jn0IS0ptTtN0oRUUxD9mdAL9t6wqKDbg4+yeE+A8kEpgl
-	 dzkja3oI0NEpA==
+	b=bpkLLXbFt4hw3qGZssNoEF1CmU9ABfx905vFQ9HlZFm3yZybYIR46pk7MaQgzO4zZ
+	 f0lpIhxSLBmnFu//yIgHNWx873yXKlHhkVw0yeAP+rx5ZWUegfm0IcgRrgKpnzT3Mv
+	 iarxqqgp/QEjaqj/uvGe1hlLlQhd+9VdXAjc/TsSeNHWYn+JhY2lz4kTFuAUVHK6xM
+	 sIt7L9BLyywQt1k5/a5H7JiFt/kGbiVGzzC7vJE2uHgIGXB4OjO0CNDkPK71a4DR4s
+	 p1BdY2V+RoV+TFGc9T+mmF3wn8Q8EFvqjqczCd8/2g+5gucstJKxdjlUWVqyfFgF7I
+	 3ItRgqEs215Sw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 374D253401;
-	Sun, 13 Dec 2026 08:35:09 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9C6F75332D;
+	Sun, 13 Dec 2026 08:34:05 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:05:12 +0530
-Subject: [PATCH 7/7] media: mediatek: vcodec: Add the MT6983 VCP encoder
+Date: Sun, 13 Dec 2026 14:04:08 +0530
+Subject: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-vcp-v1-7-29d691be3039@yahoo.com>
-References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
-In-Reply-To: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+Message-Id: <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+In-Reply-To: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sumit Semwal <sumits@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, 
- Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
- Yunfei Dong <yunfei.dong@mediatek.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150905; l=17879;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150842; l=12519;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=jvJvjmA/caPI7pwIIAMKtLBD6NxZlJgzB1ioxNOmbFA=;
- b=JszygGcQNgLvum7EiR6ADGAknSdmdklDsYbJLqDMCjwZGSAsv6KmeJJs/koWFVd9LSmbRAVlr
- pTL6WXSXKiWB/lifkDK+2NW6cXLzFOFseRCzS0Gj9Nz9PStBRW8MImS
+ bh=VZlZcWn/JgK9DsVMy5LXdAQTZgJwQ0oIlhE1MTlOEbc=;
+ b=TAFBzZ2+gTw6oMOaz7ZpvLTYmBPkDSgH0qUjZh0B+FD05THuwWEa5+AKgCKy2RSXXEcVzL8vL
+ Lt8o+tq3X84CeCOupo1BRlg1HOaH0NnAz55NQlU2CWXhGJifPcOarDi
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -129,507 +126,366 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-On the MT6983 (Dimensity 9000), the video encoder is programmed by the
-VCP firmware. Add an encoder backend for it, registered by the VCP
-driver, which also provides the device for DMA. The CPU copies the
-H.264 parameter sets into the capture buffer, so userptr buffers aren't
-supported there.
+On the OnePlus Pad (MT6983), VBUS isn't wired to the controller: the
+MT6375 PMIC senses it, and its Type-C port controller reports the
+attachment through the USB role switch. Without VBUS, the device MAC
+never sees a session, and leaving it in device mode while nothing is
+attached keeps the controller and its PHY powered.
+
+With mediatek,force-vbus, force VBUS valid in the device MAC while it
+works as a device, and start or stop the gadget session on the role
+switch requests instead: USB_ROLE_NONE now really stops the device
+controller, after the gadget driver has finished its disconnect, which
+it may need the controller for. The role switch callback does this
+synchronously, so TCPM can't use the connector again before the gadget
+is detached, and the role starts as NONE until TCPM reports an
+attachment.
+
+Also skip the gadget suspend and resume handling while the device
+controller is stopped.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                                        |   1 +
- .../mediatek/vcodec/common/mtk_vcodec_util.h       |   3 +
- .../platform/mediatek/vcodec/encoder/Makefile      |   1 +
- .../mediatek/vcodec/encoder/mtk_vcodec_enc.c       |  13 +-
- .../mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c   |  61 ++++++-
- .../mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h   |   3 +
- .../platform/mediatek/vcodec/encoder/venc_drv_if.c |  10 +-
- .../platform/mediatek/vcodec/encoder/venc_drv_if.h |   1 +
- .../platform/mediatek/vcodec/encoder/venc_vcp_if.c | 176 +++++++++++++++++++++
- 9 files changed, 259 insertions(+), 10 deletions(-)
+ drivers/usb/mtu3/mtu3.h        |  5 +++
+ drivers/usb/mtu3/mtu3_core.c   | 23 ++++++++---
+ drivers/usb/mtu3/mtu3_dr.c     | 87 ++++++++++++++++++++++++++++++++----------
+ drivers/usb/mtu3/mtu3_gadget.c | 35 ++++++++++++++++-
+ drivers/usb/mtu3/mtu3_plat.c   |  1 +
+ 5 files changed, 124 insertions(+), 27 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9b62ae36eaa9..3cb6dbe7eccf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17409,6 +17409,7 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml
- F:	Documentation/devicetree/bindings/media/mediatek,mt6983-venc.yaml
- F:	drivers/media/platform/mediatek/mtk-vcp-vdec*
-+F:	drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c
+diff --git a/drivers/usb/mtu3/mtu3.h b/drivers/usb/mtu3/mtu3.h
+index afb4822b211b..5efff8860d5e 100644
+--- a/drivers/usb/mtu3/mtu3.h
++++ b/drivers/usb/mtu3/mtu3.h
+@@ -241,6 +241,8 @@ struct otg_switch_mtk {
+  *		but when use dual-role mode, can't disable u2port0
+  * @u3p_dis_msk: mask of disabling usb3 ports, for example, bit0==1 to
+  *		disable u3port0, bit1==1 to disable u3port1,... etc
++ * @force_vbus: VBUS is not wired to the controller (e.g. sensed by a PMIC),
++ *		force it valid in device mode
+  * @dbgfs_root: only used when supports manual dual-role switch via debugfs
+  * @uwk_en: it's true when supports remote wakeup in host mode
+  * @uwk: syscon including usb wakeup glue layer between SSUSB IP and SPM
+@@ -266,6 +268,7 @@ struct ssusb_mtk {
+ 	int u3_ports;
+ 	int u2p_dis_msk;
+ 	int u3p_dis_msk;
++	bool force_vbus;
+ 	struct dentry *dbgfs_root;
+ 	/* usb wakeup for host mode */
+ 	bool uwk_en;
+@@ -452,6 +455,8 @@ void mtu3_gadget_reset(struct mtu3 *mtu);
+ void mtu3_gadget_suspend(struct mtu3 *mtu);
+ void mtu3_gadget_resume(struct mtu3 *mtu);
+ void mtu3_gadget_disconnect(struct mtu3 *mtu);
++void mtu3_gadget_start_session(struct mtu3 *mtu);
++void mtu3_gadget_stop_session(struct mtu3 *mtu);
  
- MEDIATEK MT76 WIRELESS LAN DRIVER
- M:	Felix Fietkau <nbd@nbd.name>
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_util.h b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_util.h
-index 85f615cdd4d3..f1f97b210855 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_util.h
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_util.h
-@@ -14,10 +14,13 @@
- #define MTK_DBG_VCODEC_STR "[MTK_VCODEC]"
- #define MTK_DBG_V4L2_STR "[MTK_V4L2]"
+ irqreturn_t mtu3_ep0_isr(struct mtu3 *mtu);
+ extern const struct usb_ep_ops mtu3_ep0_ops;
+diff --git a/drivers/usb/mtu3/mtu3_core.c b/drivers/usb/mtu3/mtu3_core.c
+index f8ba8fa7736a..07247af2d4c5 100644
+--- a/drivers/usb/mtu3/mtu3_core.c
++++ b/drivers/usb/mtu3/mtu3_core.c
+@@ -150,12 +150,24 @@ static void mtu3_dev_power_on(struct mtu3 *mtu)
+ 		mtu3_clrbits(ibase, SSUSB_U3_CTRL(0), SSUSB_U3_PORT_PDN);
  
-+struct dma_buf;
+ 	mtu3_clrbits(ibase, SSUSB_U2_CTRL(0), SSUSB_U2_PORT_PDN);
 +
- struct mtk_vcodec_mem {
- 	size_t size;
- 	void *va;
- 	dma_addr_t dma_addr;
-+	struct dma_buf *dmabuf;
- };
++	if (mtu->ssusb->force_vbus) {
++		/* Select the device MAC's forced VBUS instead of the OTG input. */
++		mtu3_clrbits(ibase, SSUSB_U2_CTRL(0), SSUSB_U2_PORT_OTG_SEL);
++		mtu3_setbits(mtu->mac_base, U3D_MISC_CTRL, VBUS_FRC_EN | VBUS_ON);
++	}
+ }
  
- struct mtk_vcodec_fb {
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/Makefile b/drivers/media/platform/mediatek/vcodec/encoder/Makefile
-index e621b5b7e5e6..a389dd9a923b 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/Makefile
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/Makefile
-@@ -9,3 +9,4 @@ mtk-vcodec-enc-y := venc/venc_vp8_if.o \
- 		mtk_vcodec_enc_pm.o \
- 		venc_drv_if.o \
- 		venc_vpu_if.o \
-+		venc_vcp_if.o
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
-index 0d4e94463685..f20830800abc 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
-@@ -225,7 +225,10 @@ static int vidioc_venc_querycap(struct file *file, void *priv,
- 	int platform_name = mtk_vcodec_enc_get_chip_name(ctx);
+ static void mtu3_dev_power_down(struct mtu3 *mtu)
+ {
+ 	void __iomem *ibase = mtu->ippc_base;
  
- 	strscpy(cap->driver, dev->driver->name, sizeof(cap->driver));
--	snprintf(cap->card, sizeof(cap->card), "MT%d video encoder", platform_name);
-+	if (ctx->dev->venc_pdata->uses_vcp)
-+		strscpy(cap->card, "MediaTek VCP encoder", sizeof(cap->card));
-+	else
-+		snprintf(cap->card, sizeof(cap->card), "MT%d video encoder", platform_name);
++	if (mtu->ssusb->force_vbus) {
++		if (mtu->ssusb->dr_mode == USB_DR_MODE_OTG)
++			mtu3_setbits(ibase, SSUSB_U2_CTRL(0), SSUSB_U2_PORT_OTG_SEL);
++		mtu3_clrbits(mtu->mac_base, U3D_MISC_CTRL, VBUS_FRC_EN | VBUS_ON);
++	}
++
+ 	if (mtu->u3_capable)
+ 		mtu3_setbits(ibase, SSUSB_U3_CTRL(0), SSUSB_U3_PORT_PDN);
+ 
+@@ -376,7 +388,7 @@ void mtu3_stop(struct mtu3 *mtu)
+ 
+ 	mtu3_intr_disable(mtu);
+ 
+-	if (mtu->softconnect)
++	if (mtu->pullup)
+ 		mtu3_dev_on_off(mtu, 0);
+ 
+ 	mtu->is_active = 0;
+@@ -660,7 +672,6 @@ static void mtu3_regs_init(struct mtu3 *mtu)
+ 
+ 	/* U2/U3 detected by HW */
+ 	mtu3_writel(mbase, U3D_DEVICE_CONF, 0);
+-	/* vbus detected by HW */
+ 	mtu3_clrbits(mbase, U3D_MISC_CTRL, VBUS_FRC_EN | VBUS_ON);
+ 	/* use new QMU format when HW version >= 0x1003 */
+ 	if (mtu->gen2cp)
+@@ -1020,11 +1031,11 @@ bool ssusb_gadget_ip_sleep_check(struct ssusb_mtk *ssusb)
+ 	struct mtu3 *mtu = ssusb->u3d;
+ 
+ 	/* host only, should wait for ip sleep */
+-	if (!mtu)
++	if (!mtu || !mtu->is_active)
+ 		return true;
+ 
+ 	/* device is started and pullup D+, ip can sleep */
+-	if (mtu->is_active && mtu->pullup)
++	if (mtu->pullup)
+ 		return true;
+ 
+ 	/* ip can't sleep if not pullup D+ when support device mode */
+@@ -1035,7 +1046,7 @@ int ssusb_gadget_suspend(struct ssusb_mtk *ssusb, pm_message_t msg)
+ {
+ 	struct mtu3 *mtu = ssusb->u3d;
+ 
+-	if (!mtu->gadget_driver)
++	if (!mtu->gadget_driver || !mtu->is_active)
+ 		return 0;
+ 
+ 	/* Prevent runtime suspend when active connection exists */
+@@ -1056,7 +1067,7 @@ int ssusb_gadget_resume(struct ssusb_mtk *ssusb, pm_message_t msg)
+ {
+ 	struct mtu3 *mtu = ssusb->u3d;
+ 
+-	if (!mtu->gadget_driver)
++	if (!mtu->gadget_driver || !mtu->is_active)
+ 		return 0;
+ 
+ 	mtu3_dev_resume(mtu);
+diff --git a/drivers/usb/mtu3/mtu3_dr.c b/drivers/usb/mtu3/mtu3_dr.c
+index 262922057b13..2a257ba4f895 100644
+--- a/drivers/usb/mtu3/mtu3_dr.c
++++ b/drivers/usb/mtu3/mtu3_dr.c
+@@ -125,18 +125,25 @@ int ssusb_set_vbus(struct otg_switch_mtk *otg_sx, int is_on)
+ 	return 0;
+ }
+ 
+-static void ssusb_mode_sw_work(struct work_struct *work)
++static enum usb_role ssusb_current_role(struct ssusb_mtk *ssusb)
+ {
+-	struct otg_switch_mtk *otg_sx =
+-		container_of(work, struct otg_switch_mtk, dr_work);
+-	struct ssusb_mtk *ssusb = otg_sx_to_ssusb(otg_sx);
+-	struct mtu3 *mtu = ssusb->u3d;
+-	enum usb_role desired_role = otg_sx->desired_role;
+-	enum usb_role current_role;
++	if (ssusb->is_host)
++		return USB_ROLE_HOST;
++	if (ssusb->force_vbus && ssusb->otg_switch.role_sw_used &&
++	    !ssusb->u3d->is_active)
++		return USB_ROLE_NONE;
++	return USB_ROLE_DEVICE;
++}
+ 
+-	current_role = ssusb->is_host ? USB_ROLE_HOST : USB_ROLE_DEVICE;
++static int ssusb_switch_role(struct ssusb_mtk *ssusb, enum usb_role desired_role)
++{
++	struct otg_switch_mtk *otg_sx = &ssusb->otg_switch;
++	struct mtu3 *mtu = ssusb->u3d;
++	enum usb_role current_role = ssusb_current_role(ssusb);
++	bool external_vbus = ssusb->force_vbus && otg_sx->role_sw_used;
++	int ret;
+ 
+-	if (desired_role == USB_ROLE_NONE) {
++	if (desired_role == USB_ROLE_NONE && !external_vbus) {
+ 		/* the default mode is host as probe does */
+ 		desired_role = USB_ROLE_HOST;
+ 		if (otg_sx->default_role == USB_ROLE_DEVICE)
+@@ -144,32 +151,58 @@ static void ssusb_mode_sw_work(struct work_struct *work)
+ 	}
+ 
+ 	if (current_role == desired_role)
+-		return;
++		return 0;
+ 
+ 	dev_dbg(ssusb->dev, "set role : %s\n", usb_role_string(desired_role));
+ 	mtu3_dbg_trace(ssusb->dev, "set role : %s", usb_role_string(desired_role));
+-	pm_runtime_get_sync(ssusb->dev);
++	ret = pm_runtime_resume_and_get(ssusb->dev);
++	if (ret < 0)
++		return ret;
++
++	if (external_vbus && current_role == USB_ROLE_DEVICE)
++		mtu3_gadget_stop_session(mtu);
+ 
+ 	switch (desired_role) {
+ 	case USB_ROLE_HOST:
+ 		ssusb_set_force_mode(ssusb, MTU3_DR_FORCE_HOST);
+-		mtu3_stop(mtu);
++		if (!external_vbus)
++			mtu3_stop(mtu);
+ 		switch_port_to_host(ssusb);
+ 		ssusb_set_vbus(otg_sx, 1);
+ 		ssusb->is_host = true;
+ 		break;
+ 	case USB_ROLE_DEVICE:
+-		ssusb_set_force_mode(ssusb, MTU3_DR_FORCE_DEVICE);
+-		ssusb->is_host = false;
+-		ssusb_set_vbus(otg_sx, 0);
+-		switch_port_to_device(ssusb);
+-		mtu3_start(mtu);
+-		break;
+ 	case USB_ROLE_NONE:
++		if (current_role == USB_ROLE_HOST) {
++			ssusb_set_force_mode(ssusb, MTU3_DR_FORCE_DEVICE);
++			ssusb->is_host = false;
++			ssusb_set_vbus(otg_sx, 0);
++			if (external_vbus)
++				mtu3_clrbits(ssusb->mac_base, U3D_POWER_MANAGEMENT,
++					     SOFT_CONN);
++			switch_port_to_device(ssusb);
++			if (desired_role == USB_ROLE_NONE)
++				mtu3_stop(mtu);
++		}
++		if (desired_role == USB_ROLE_DEVICE && external_vbus)
++			mtu3_gadget_start_session(mtu);
++		else if (desired_role == USB_ROLE_DEVICE)
++			mtu3_start(mtu);
++		break;
+ 	default:
+ 		dev_err(ssusb->dev, "invalid role\n");
++		ret = -EINVAL;
+ 	}
+ 	pm_runtime_put(ssusb->dev);
++	return ret;
++}
++
++static void ssusb_mode_sw_work(struct work_struct *work)
++{
++	struct otg_switch_mtk *otg_sx =
++		container_of(work, struct otg_switch_mtk, dr_work);
++
++	ssusb_switch_role(otg_sx_to_ssusb(otg_sx), otg_sx->desired_role);
+ }
+ 
+ static void ssusb_set_mode(struct otg_switch_mtk *otg_sx, enum usb_role role)
+@@ -263,6 +296,10 @@ static int ssusb_role_sw_set(struct usb_role_switch *sw, enum usb_role role)
+ 	struct ssusb_mtk *ssusb = usb_role_switch_get_drvdata(sw);
+ 	struct otg_switch_mtk *otg_sx = &ssusb->otg_switch;
+ 
++	/* Finish detaching the gadget before TCPM uses the connector again. */
++	if (ssusb->force_vbus)
++		return ssusb_switch_role(ssusb, role);
++
+ 	ssusb_set_mode(otg_sx, role);
+ 
+ 	return 0;
+@@ -272,7 +309,7 @@ static enum usb_role ssusb_role_sw_get(struct usb_role_switch *sw)
+ {
+ 	struct ssusb_mtk *ssusb = usb_role_switch_get_drvdata(sw);
+ 
+-	return ssusb->is_host ? USB_ROLE_HOST : USB_ROLE_DEVICE;
++	return ssusb_current_role(ssusb);
+ }
+ 
+ static int ssusb_role_sw_register(struct otg_switch_mtk *otg_sx)
+@@ -281,6 +318,7 @@ static int ssusb_role_sw_register(struct otg_switch_mtk *otg_sx)
+ 	struct ssusb_mtk *ssusb = otg_sx_to_ssusb(otg_sx);
+ 	struct device *dev = ssusb->dev;
+ 	enum usb_dr_mode mode;
++	int ret;
+ 
+ 	if (!otg_sx->role_sw_used)
+ 		return 0;
+@@ -291,6 +329,14 @@ static int ssusb_role_sw_register(struct otg_switch_mtk *otg_sx)
+ 	else
+ 		otg_sx->default_role = USB_ROLE_HOST;
+ 
++	/* With externally sensed VBUS, wait for a real attach from TCPM. */
++	if (ssusb->force_vbus) {
++		usb_udc_vbus_handler_sync(&ssusb->u3d->g, false);
++		ret = ssusb_switch_role(ssusb, USB_ROLE_NONE);
++		if (ret)
++			return ret;
++	}
++
+ 	role_sx_desc.set = ssusb_role_sw_set;
+ 	role_sx_desc.get = ssusb_role_sw_get;
+ 	role_sx_desc.fwnode = dev_fwnode(dev);
+@@ -300,7 +346,8 @@ static int ssusb_role_sw_register(struct otg_switch_mtk *otg_sx)
+ 	if (IS_ERR(otg_sx->role_sw))
+ 		return PTR_ERR(otg_sx->role_sw);
+ 
+-	ssusb_set_mode(otg_sx, otg_sx->default_role);
++	if (!ssusb->force_vbus)
++		ssusb_set_mode(otg_sx, otg_sx->default_role);
  
  	return 0;
  }
-@@ -1015,6 +1018,7 @@ static int mtk_venc_encode_header(void *priv)
- 	bs_buf.va = vb2_plane_vaddr(&dst_buf->vb2_buf, 0);
- 	bs_buf.dma_addr = vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0);
- 	bs_buf.size = (size_t)dst_buf->vb2_buf.planes[0].length;
-+	bs_buf.dmabuf = dst_buf->vb2_buf.planes[0].dbuf;
+diff --git a/drivers/usb/mtu3/mtu3_gadget.c b/drivers/usb/mtu3/mtu3_gadget.c
+index 8ac244d40afd..4c008ad13d17 100644
+--- a/drivers/usb/mtu3/mtu3_gadget.c
++++ b/drivers/usb/mtu3/mtu3_gadget.c
+@@ -590,7 +590,9 @@ static int mtu3_gadget_stop(struct usb_gadget *g)
  
- 	mtk_v4l2_venc_dbg(1, ctx,
- 			  "[%d] buf id=%d va=0x%p dma_addr=0x%llx size=%zu",
-@@ -1161,6 +1165,7 @@ static void mtk_venc_worker(struct work_struct *work)
- 	bs_buf.va = vb2_plane_vaddr(&dst_buf->vb2_buf, 0);
- 	bs_buf.dma_addr = vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0);
- 	bs_buf.size = (size_t)dst_buf->vb2_buf.planes[0].length;
-+	bs_buf.dmabuf = dst_buf->vb2_buf.planes[0].dbuf;
+ 	spin_lock_irqsave(&mtu->lock, flags);
  
- 	mtk_v4l2_venc_dbg(2, ctx,
- 			  "Framebuf PA=%llx Size=0x%zx;PA=0x%llx Size=0x%zx;PA=0x%llx Size=%zu",
-@@ -1380,7 +1385,7 @@ int mtk_vcodec_enc_queue_init(void *priv, struct vb2_queue *src_vq,
- 	src_vq->mem_ops		= &vb2_dma_contig_memops;
- 	src_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
- 	src_vq->lock		= &ctx->q_mutex;
--	src_vq->dev		= &ctx->dev->plat_dev->dev;
-+	src_vq->dev		= ctx->dev->dma_dev;
+-	stop_activity(mtu);
++	if (mtu->is_active)
++		stop_activity(mtu);
++	mtu->softconnect = 0;
+ 	mtu->gadget_driver = NULL;
  
- 	ret = vb2_queue_init(src_vq);
- 	if (ret)
-@@ -1388,13 +1393,15 @@ int mtk_vcodec_enc_queue_init(void *priv, struct vb2_queue *src_vq,
- 
- 	dst_vq->type		= V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
- 	dst_vq->io_modes	= VB2_DMABUF | VB2_MMAP | VB2_USERPTR;
-+	if (ctx->dev->venc_pdata->uses_vcp)
-+		dst_vq->io_modes &= ~VB2_USERPTR; /* The CPU copies the SPS/PPS. */
- 	dst_vq->drv_priv	= ctx;
- 	dst_vq->buf_struct_size = sizeof(struct v4l2_m2m_buffer);
- 	dst_vq->ops		= &mtk_venc_vb2_ops;
- 	dst_vq->mem_ops		= &vb2_dma_contig_memops;
- 	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
- 	dst_vq->lock		= &ctx->q_mutex;
--	dst_vq->dev		= &ctx->dev->plat_dev->dev;
-+	dst_vq->dev		= ctx->dev->dma_dev;
- 
- 	return vb2_queue_init(dst_vq);
+ 	if (mtu->ssusb->dr_mode == USB_DR_MODE_PERIPHERAL)
+@@ -649,6 +651,37 @@ static void mtu3_state_reset(struct mtu3 *mtu)
+ 	mtu->test_mode = false;
  }
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
-index 1ddc610e841f..88cf292af73b 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
-@@ -12,6 +12,7 @@
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+#include <linux/soc/mediatek/mtk-vcp.h>
- #include <media/v4l2-event.h>
- #include <media/v4l2-mem2mem.h>
- #include <media/videobuf2-dma-contig.h>
-@@ -154,7 +155,7 @@ static int fops_vcodec_open(struct file *file)
- 	ctx->empty_flush_buf.vb.vb2_buf.vb2_queue = src_vq;
- 	mtk_vcodec_enc_set_default_params(ctx);
  
--	if (v4l2_fh_is_singular(&ctx->fh)) {
-+	if (dev->fw_handler && v4l2_fh_is_singular(&ctx->fh)) {
- 		/*
- 		 * load fireware to checks if it was loaded already and
- 		 * does nothing in that case
-@@ -241,6 +242,11 @@ static const struct v4l2_file_operations mtk_vcodec_fops = {
- 	.mmap		= v4l2_m2m_fop_mmap,
- };
- 
-+static void mtk_vcodec_put_dma_dev(void *data)
++void mtu3_gadget_start_session(struct mtu3 *mtu)
 +{
-+	put_device(data);
++	unsigned long flags;
++
++	spin_lock_irqsave(&mtu->lock, flags);
++	mtu3_start(mtu);
++	spin_unlock_irqrestore(&mtu->lock, flags);
++
++	usb_udc_vbus_handler_sync(&mtu->g, true);
 +}
 +
- static int mtk_vcodec_probe(struct platform_device *pdev)
++void mtu3_gadget_stop_session(struct mtu3 *mtu)
++{
++	unsigned long flags;
++
++	/* Gadget functions may disable endpoints in their disconnect callback. */
++	disable_irq(mtu->irq);
++	usb_udc_vbus_handler_sync(&mtu->g, false);
++
++	spin_lock_irqsave(&mtu->lock, flags);
++	mtu->connected = false;
++	mtu->g.speed = USB_SPEED_UNKNOWN;
++	stop_activity(mtu);
++	mtu3_state_reset(mtu);
++	usb_gadget_set_state(&mtu->g, USB_STATE_NOTATTACHED);
++	mtu3_stop(mtu);
++	spin_unlock_irqrestore(&mtu->lock, flags);
++
++	enable_irq(mtu->irq);
++}
++
+ static void init_hw_ep(struct mtu3 *mtu, struct mtu3_ep *mep,
+ 		u32 epnum, u32 is_in)
  {
- 	struct mtk_vcodec_enc_dev *dev;
-@@ -255,7 +261,24 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
+diff --git a/drivers/usb/mtu3/mtu3_plat.c b/drivers/usb/mtu3/mtu3_plat.c
+index 3e8fc6064610..cb4c9f320ae3 100644
+--- a/drivers/usb/mtu3/mtu3_plat.c
++++ b/drivers/usb/mtu3/mtu3_plat.c
+@@ -272,6 +272,7 @@ static int get_ssusb_rscs(struct platform_device *pdev, struct ssusb_mtk *ssusb)
+ 		ssusb->dr_mode = USB_DR_MODE_OTG;
  
- 	INIT_LIST_HEAD(&dev->ctx_list);
- 	dev->plat_dev = pdev;
-+	dev->dma_dev = &pdev->dev;
- 	spin_lock_init(&dev->dev_ctx_lock);
-+	dev->venc_pdata = of_device_get_match_data(&pdev->dev);
-+	if (pdev->id_entry)
-+		dev->venc_pdata = (const void *)pdev->id_entry->driver_data;
-+	if (!dev->venc_pdata)
-+		return -EINVAL;
-+
-+	if (IS_REACHABLE(CONFIG_MTK_VCP) && dev->venc_pdata->uses_vcp) {
-+		dev->dma_dev = mtk_vcp_venc_get_dma_dev(pdev->dev.parent);
-+		if (IS_ERR(dev->dma_dev))
-+			return dev_err_probe(&pdev->dev, PTR_ERR(dev->dma_dev),
-+					     "getting the VCP encoder DMA device\n");
-+		ret = devm_add_action_or_reset(&pdev->dev, mtk_vcodec_put_dma_dev, dev->dma_dev);
-+		if (ret)
-+			return ret;
-+		goto register_v4l2;
-+	}
+ 	of_property_read_u32(node, "mediatek,u3p-dis-msk", &ssusb->u3p_dis_msk);
++	ssusb->force_vbus = of_property_read_bool(node, "mediatek,force-vbus");
  
- 	if (!of_property_read_u32(pdev->dev.of_node, "mediatek,vpu",
- 				  &rproc_phandle)) {
-@@ -273,7 +296,6 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
- 	if (IS_ERR(dev->fw_handler))
- 		return PTR_ERR(dev->fw_handler);
- 
--	dev->venc_pdata = of_device_get_match_data(&pdev->dev);
- 	ret = mtk_vcodec_init_enc_clk(dev);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "[MTK VCODEC] Failed to get mtk vcodec clock source!");
-@@ -307,6 +329,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
- 		goto err_res;
- 	}
- 
-+register_v4l2:
- 	mutex_init(&dev->enc_mutex);
- 	mutex_init(&dev->dev_mutex);
- 	spin_lock_init(&dev->irqlock);
-@@ -380,9 +403,11 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
- err_enc_alloc:
- 	v4l2_device_unregister(&dev->v4l2_dev);
- err_res:
--	pm_runtime_disable(dev->pm.dev);
-+	if (dev->pm.dev)
-+		pm_runtime_disable(dev->pm.dev);
- err_enc_pm:
--	mtk_vcodec_fw_release(dev->fw_handler);
-+	if (dev->fw_handler)
-+		mtk_vcodec_fw_release(dev->fw_handler);
- 	return ret;
- }
- 
-@@ -464,6 +489,25 @@ static const struct of_device_id mtk_vcodec_enc_match[] = {
- };
- MODULE_DEVICE_TABLE(of, mtk_vcodec_enc_match);
- 
-+#if IS_REACHABLE(CONFIG_MTK_VCP)
-+static const struct mtk_vcodec_enc_pdata mt6983_vcp_pdata = {
-+	.capture_formats = mtk_video_formats_capture_h264,
-+	.num_capture_formats = ARRAY_SIZE(mtk_video_formats_capture_h264),
-+	.output_formats = mtk_video_formats_output,
-+	.num_output_formats = ARRAY_SIZE(mtk_video_formats_output),
-+	.min_bitrate = 64,
-+	.max_bitrate = 40000000,
-+	.core_id = VENC_SYS,
-+	.uses_vcp = true,
-+};
-+
-+static const struct platform_device_id mtk_vcodec_enc_ids[] = {
-+	{ MTK_VCP_VENC_DEVICE_NAME, (kernel_ulong_t)&mt6983_vcp_pdata },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, mtk_vcodec_enc_ids);
-+#endif
-+
- static void mtk_vcodec_enc_remove(struct platform_device *pdev)
- {
- 	struct mtk_vcodec_enc_dev *dev = platform_get_drvdata(pdev);
-@@ -477,13 +521,18 @@ static void mtk_vcodec_enc_remove(struct platform_device *pdev)
- 
- 	mtk_vcodec_dbgfs_deinit(&dev->dbgfs);
- 	v4l2_device_unregister(&dev->v4l2_dev);
--	pm_runtime_disable(dev->pm.dev);
--	mtk_vcodec_fw_release(dev->fw_handler);
-+	if (dev->pm.dev)
-+		pm_runtime_disable(dev->pm.dev);
-+	if (dev->fw_handler)
-+		mtk_vcodec_fw_release(dev->fw_handler);
- }
- 
- static struct platform_driver mtk_vcodec_enc_driver = {
- 	.probe	= mtk_vcodec_probe,
- 	.remove = mtk_vcodec_enc_remove,
-+#if IS_REACHABLE(CONFIG_MTK_VCP)
-+	.id_table = mtk_vcodec_enc_ids,
-+#endif
- 	.driver	= {
- 		.name	= MTK_VCODEC_ENC_NAME,
- 		.of_match_table = mtk_vcodec_enc_match,
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h
-index 0cddfa13594f..f2d3e1b1aa50 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h
-@@ -29,6 +29,7 @@
-  * @num_output_formats: number of entries in output_formats
-  * @core_id: stand for h264 or vp8 encode index
-  * @uses_34bit: whether the encoder uses 34-bit iova
-+ * @uses_vcp: whether the VCP backend manages the encoder hardware
-  */
- struct mtk_vcodec_enc_pdata {
- 	bool uses_ext;
-@@ -40,6 +41,7 @@ struct mtk_vcodec_enc_pdata {
- 	size_t num_output_formats;
- 	u8 core_id;
- 	bool uses_34bit;
-+	bool uses_vcp;
- };
- 
- /*
-@@ -194,6 +196,7 @@ struct mtk_vcodec_enc_dev {
- 
- 	struct v4l2_m2m_dev *m2m_dev_enc;
- 	struct platform_device *plat_dev;
-+	struct device *dma_dev;
- 	struct list_head ctx_list;
- 	struct mtk_vcodec_enc_ctx *curr_ctx;
- 
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc_drv_if.c b/drivers/media/platform/mediatek/vcodec/encoder/venc_drv_if.c
-index e83747b8d69a..c8a186bca7b0 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/venc_drv_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/venc_drv_if.c
-@@ -25,7 +25,10 @@ int venc_if_init(struct mtk_vcodec_enc_ctx *ctx, unsigned int fourcc)
- 		ctx->enc_if = &venc_vp8_if;
- 		break;
- 	case V4L2_PIX_FMT_H264:
--		ctx->enc_if = &venc_h264_if;
-+		if (IS_REACHABLE(CONFIG_MTK_VCP) && ctx->dev->venc_pdata->uses_vcp)
-+			ctx->enc_if = &venc_vcp_if;
-+		else
-+			ctx->enc_if = &venc_h264_if;
- 		break;
- 	default:
- 		return -EINVAL;
-@@ -60,6 +63,11 @@ int venc_if_encode(struct mtk_vcodec_enc_ctx *ctx,
- 
- 	mtk_venc_lock(ctx);
- 
-+	if (ctx->dev->venc_pdata->uses_vcp) {
-+		ret = ctx->enc_if->encode(ctx->drv_handle, opt, frm_buf, bs_buf, result);
-+		goto venc_if_encode_pw_on_err;
-+	}
-+
- 	spin_lock_irqsave(&ctx->dev->irqlock, flags);
- 	ctx->dev->curr_ctx = ctx;
- 	spin_unlock_irqrestore(&ctx->dev->irqlock, flags);
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc_drv_if.h b/drivers/media/platform/mediatek/vcodec/encoder/venc_drv_if.h
-index 889440a436b6..874ed2d3a55c 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/venc_drv_if.h
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/venc_drv_if.h
-@@ -124,6 +124,7 @@ struct venc_done_result {
- 
- extern const struct venc_common_if venc_h264_if;
- extern const struct venc_common_if venc_vp8_if;
-+extern const struct venc_common_if venc_vcp_if;
- 
- /*
-  * venc_if_init - Create the driver handle
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c b/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c
-new file mode 100644
-index 000000000000..d640e5c18931
---- /dev/null
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c
-@@ -0,0 +1,176 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <linux/dma-buf.h>
-+#include <linux/module.h>
-+#include <linux/slab.h>
-+#include <linux/soc/mediatek/mtk-vcp.h>
-+
-+#include "venc_drv_base.h"
-+
-+#if IS_REACHABLE(CONFIG_MTK_VCP)
-+
-+#define VENC_VCP_BITSTREAM_ALIGN	128
-+
-+struct venc_vcp_instance {
-+	struct mtk_vcp_venc_session *session;
-+	unsigned int planes;
-+	bool prepend_header;
-+};
-+
-+static int venc_vcp_init(struct mtk_vcodec_enc_ctx *ctx)
-+{
-+	struct venc_vcp_instance *inst;
-+	struct device *vcp = ctx->dev->plat_dev->dev.parent;
-+	int ret;
-+
-+	inst = kzalloc_obj(*inst);
-+	if (!inst)
-+		return -ENOMEM;
-+
-+	inst->session = mtk_vcp_venc_open(vcp);
-+	if (IS_ERR(inst->session)) {
-+		ret = PTR_ERR(inst->session);
-+		kfree(inst);
-+		return ret;
-+	}
-+
-+	ctx->drv_handle = inst;
-+	return 0;
-+}
-+
-+static int venc_vcp_set_param(void *handle, enum venc_set_param_type type,
-+			      struct venc_enc_param *param)
-+{
-+	struct venc_vcp_instance *inst = handle;
-+	struct mtk_vcp_venc_settings settings;
-+	u32 value;
-+
-+	switch (type) {
-+	case VENC_SET_PARAM_ENC:
-+		settings = (struct mtk_vcp_venc_settings) {
-+			.format = param->input_yuv_fmt,
-+			.width = param->width,
-+			.height = param->height,
-+			.buffer_width = param->buf_width,
-+			.buffer_height = param->buf_height,
-+			.bitrate = param->bitrate,
-+			.framerate = max_t(u32, param->frm_rate, 1),
-+			.gop_size = param->gop_size,
-+			.intra_period = param->intra_period,
-+			.profile = param->h264_profile,
-+			.level = param->h264_level,
-+		};
-+		inst->planes = (settings.format == VENC_YUV_FORMAT_NV12 ||
-+				settings.format == VENC_YUV_FORMAT_NV21) ? 2 : 3;
-+		inst->prepend_header = false;
-+		return mtk_vcp_venc_setup(inst->session, &settings);
-+	case VENC_SET_PARAM_PREPEND_HEADER:
-+		inst->prepend_header = true;
-+		return 0;
-+	case VENC_SET_PARAM_FORCE_INTRA:
-+	case VENC_SET_PARAM_SKIP_FRAME:
-+		return mtk_vcp_venc_update(inst->session, type, 0, false);
-+	case VENC_SET_PARAM_ADJUST_BITRATE:
-+		value = param->bitrate;
-+		break;
-+	case VENC_SET_PARAM_ADJUST_FRAMERATE:
-+		value = max_t(u32, param->frm_rate, 1);
-+		break;
-+	case VENC_SET_PARAM_GOP_SIZE:
-+		value = param->gop_size;
-+		break;
-+	case VENC_SET_PARAM_INTRA_PERIOD:
-+		value = param->intra_period;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+	return mtk_vcp_venc_update(inst->session, type, value, true);
-+}
-+
-+static int venc_vcp_copy_header(struct mtk_vcodec_mem *bs, const void *header,
-+				u32 bytes, u32 prefix)
-+{
-+	int ret;
-+
-+	if (bs->dmabuf) {
-+		ret = dma_buf_begin_cpu_access(bs->dmabuf, DMA_BIDIRECTIONAL);
-+		if (ret)
-+			return ret;
-+	}
-+	memcpy(bs->va, header, bytes);
-+	/* Annex B permits trailing zero bytes before the next start code. */
-+	memset(bs->va + bytes, 0, prefix - bytes);
-+	if (bs->dmabuf)
-+		return dma_buf_end_cpu_access(bs->dmabuf, DMA_BIDIRECTIONAL);
-+	return 0;
-+}
-+
-+static int venc_vcp_encode(void *handle, enum venc_start_opt opt,
-+			   struct venc_frm_buf *frame, struct mtk_vcodec_mem *bs,
-+			   struct venc_done_result *result)
-+{
-+	struct venc_vcp_instance *inst = handle;
-+	bool frame_mode = opt == VENC_START_OPT_ENCODE_FRAME;
-+	dma_addr_t input[MTK_VCODEC_MAX_PLANES];
-+	u32 sizes[MTK_VCODEC_MAX_PLANES];
-+	const void *header = NULL;
-+	u32 header_size, prefix = 0;
-+	unsigned int i;
-+	int ret;
-+
-+	if (!frame_mode && opt != VENC_START_OPT_ENCODE_SEQUENCE_HEADER)
-+		return -EINVAL;
-+	if (!frame_mode || inst->prepend_header) {
-+		if (!bs->va)
-+			return -EFAULT;
-+		ret = mtk_vcp_venc_encode_header(inst->session, &header, &header_size);
-+		if (ret)
-+			return ret;
-+		prefix = frame_mode ? ALIGN(header_size, VENC_VCP_BITSTREAM_ALIGN) : header_size;
-+		if (prefix > bs->size || (frame_mode && prefix == bs->size))
-+			return -ENOSPC;
-+	}
-+	if (frame_mode) {
-+		for (i = 0; i < inst->planes; i++) {
-+			input[i] = frame->fb_addr[i].dma_addr;
-+			sizes[i] = frame->fb_addr[i].size;
-+		}
-+		ret = mtk_vcp_venc_encode(inst->session, input, sizes, inst->planes,
-+					  bs->dma_addr + prefix, bs->size - prefix,
-+					  &result->bs_size, &result->is_key_frm);
-+		if (ret)
-+			return ret;
-+	} else {
-+		result->bs_size = 0;
-+		result->is_key_frm = false;
-+	}
-+	if (header) {
-+		ret = venc_vcp_copy_header(bs, header, header_size, prefix);
-+		if (ret)
-+			return ret;
-+		result->bs_size += prefix;
-+		inst->prepend_header = false;
-+	}
-+
-+	return 0;
-+}
-+
-+static int venc_vcp_deinit(void *handle)
-+{
-+	struct venc_vcp_instance *inst = handle;
-+
-+	mtk_vcp_venc_close(inst->session);
-+	kfree(inst);
-+	return 0;
-+}
-+
-+const struct venc_common_if venc_vcp_if = {
-+	.init = venc_vcp_init,
-+	.encode = venc_vcp_encode,
-+	.set_param = venc_vcp_set_param,
-+	.deinit = venc_vcp_deinit,
-+};
-+
-+MODULE_IMPORT_NS("DMA_BUF");
-+
-+#endif
+ 	if (ssusb->dr_mode == USB_DR_MODE_PERIPHERAL)
+ 		goto out;
 
 -- 
 2.56.1
