@@ -2,67 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE307606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9088606A6A0
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 13:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oPbcPX1H;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JT/5wUt2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vpB9b9iD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojfE9nPf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Xa7s4FgMcnTmKypNW5Z+39Uhd8o+GUXW7bnWnhC4z3s=; b=oPbcPX1HNxjdDt
-	t4ePsMM8G6np63UcltjpEAGtIaKcuYp0T8CF3o9oTgYPctaXiaOvgE73BREjmo6HSCGc6/IiNCGqf
-	8tEv9ZE5FK69c5UiWCCBoDQBVERnmwXFeJaaigIpFyALSv72Gk8qn3n66C3kCeiq11RO0HcgLFZnS
-	2HuUrNfzBA7g40JTh0+mGq6/V+PRsFgjTfqm2bUCxJEqkFok9mV2VWIl5QIZYdMMRphp+2v6Mdb2x
-	o5xC97Y++TR6Bb270dOPc9QZjBiQiM2Lt8GdyuHjeSJqyEEVx1kzKrPT/wJoRGsg/YzWkLvOO2xze
-	20kzfuGC4Qrg7eVmFcZA==;
+	List-Owner; bh=dEoSQHu4f2mJKO4WTidDy11gBzL9Z18dFSsZ+90TpL4=; b=vpB9b9iDLsbnwN
+	fdfTM+hsdBDSvi75TQP4AtZTliH+lwR0OpkWuFfmzLI7QeQSSV0RqF1C+1F5gmrkx9ocI6LQiiDHw
+	rZi0AEQITUI7sBQub4P2TdZlM3G8OZf3Ps4IatQM9+HN2ivz6cdVqGKbbP1HqFkyDNGxaFkc6nKjI
+	cTzm+HTHYTkJcNdHQDpk6Cnhnvuri3ATF9V/K9Vn8y4W8vIx3RLSrsFlGCC2L35by8UhucoAfHTxS
+	4IdEMdsPNWWqUkUzas3Bz9IZ2OAkm53z1D2Xl/lVO28JLDXxOhhdN/764o8QR+29ddpF6rFyI0eYN
+	jJE07kBnQPYjboVp0g5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjYI-00000004y4i-2LRE;
+	id 1xcjYI-00000004y5i-3bVv;
 	Sun, 13 Dec 2026 13:23:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjY5-00000004xux-2cNd
+	id 1xcjY9-00000004xy0-2wO7
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 13:23:33 +0000
+	Sun, 13 Dec 2026 13:23:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 632BD42A96;
+	by tor.source.kernel.org (Postfix) with ESMTP id 29B136123F;
+	Sun, 13 Dec 2026 13:23:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE471F0156D;
 	Sun, 13 Dec 2026 13:23:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C638D1F0156D;
-	Sun, 13 Dec 2026 13:23:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168213;
-	bh=Xa7s4FgMcnTmKypNW5Z+39Uhd8o+GUXW7bnWnhC4z3s=;
+	s=k20260515; t=1797168215;
+	bh=dEoSQHu4f2mJKO4WTidDy11gBzL9Z18dFSsZ+90TpL4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JT/5wUt2Xl8KpqSAdFUaYo0GstVGgh7/uXIj8cqcRbCgXLNzlIy7KM+ug70WjS2Hp
-	 8fqozluWC6kK6qQdKtPK+3VgXj0cE/kZCiUcR6FUhzfSJcZxLVTe2WnrWMeu9so1aN
-	 E8SSIUJE1ZT6pVi25dR6VqPg4eL9TW4wQr+awcZh2jyrp2ei59P4p2J1X87rhR1idQ
-	 rR5tDx6z8BrkL11dQc1WeM2XP9of7ALvJxlH+4bsGcXfDFyfKxKrrw8rFIhCqmhhHQ
-	 6oljKcS7xB27yKWbcSU/cFhaSMEaUBkAmTY3M8TK6lElpsptli1E0k18k7JwsSY9i6
-	 CGMUgZZmZvQdA==
+	b=ojfE9nPfJRagwzPb4P7TLFCknM5UiO8YQI+IRWClxZC+gXTL2yVDMyniNdfVMdJ+S
+	 CWyUGcN5FVIOFs0tlODZrYIKyqNZIDTqfWiFTdxqRRqdTbyxLNz2GbzKnjmZUMETe1
+	 GAdDw1EPZNGw/O/ZgdMf6g09SiEpdD7eiMYzZ8vSexZpbPp7gKWWnt4BGIcI08Lwro
+	 pIx9mA6ZEGxrCdeA9DmM6lt4I1wWRpieF8FrOO+wpVX2WIO3+scAAHx3Be6Q9JoKOu
+	 sR4nXJjFl69ZrUHcFgcRV8/3TfXbbIo+u0Z11Cqzpjl5agKz/r0WJvBXhTOSsdzu+d
+	 j3yMCMzFE0lzQ==
 From: Will Deacon <will@kernel.org>
-To: linux-arm-kernel@lists.infradead.org,
-	Kevin Brodsky <kevin.brodsky@arm.com>
+To: Ji Sheng Teoh <jisheng.teoh@starfivetech.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>,
-	Mark Brown <broonie@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] Add test for atomic uaccess with permission overlay
-Date: Sun, 13 Dec 2026 13:22:43 +0000
-Message-ID: <179711346586.3162941.2347505045027959429.b4-ty@kernel.org>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] perf: starfive: Fix potential per-CPU memory leak on probe failure
+Date: Sun, 13 Dec 2026 13:22:44 +0000
+Message-ID: <179711016910.3130200.9292157172352121501.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261119-poe_futex-v3-0-0baeb0aee0d9@arm.com>
-References: <20261119-poe_futex-v3-0-0baeb0aee0d9@arm.com>
+In-Reply-To: <20261111-e5624093d6-perf-starfive@mail.sdu.edu.cn>
+References: <20261111-e5624093d6-perf-starfive@mail.sdu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -85,24 +82,21 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 19 Nov 2026 10:56:17 +0000, Kevin Brodsky wrote:
-> POE is not currently enabled at EL1, but my series [1] protecting
-> page tables does exactly that, and it has revealed an interesting
-> issue.
+On Wed, 11 Nov 2026 20:23:16 +0800, Guangshuo Li wrote:
+> The per-CPU hardware events remain allocated when a later probe step
+> fails, although the device-managed PMU structure is released.
 > 
-> Regular uaccess uses unprivileged loads/stores, which have overlays
-> applied and are checked against the user's POR_EL0 as intended (same
-> restrictions as when accessing memory from userspace). In some
-> cases, such as atomic operations when FEAT_LSUI isn't available, we
-> need to use privileged L/S with PAN disabled instead; overlays are
-> not applied in that case.
+> Allocate the events with devm_alloc_percpu() so failed probing releases
+> them after the interrupt handlers have been removed.
+> 
+> This issue was found by our static analysis tool under development.
 > 
 > [...]
 
-Applied new selftest to arm64 (for-next/selftests), thanks!
+Applied to arm64 (for-next/perf), thanks!
 
-[2/2] kselftest/arm64: Add test for atomic futex uaccess with POE
-      https://git.kernel.org/arm64/c/8883e24372ec
+[1/1] perf: starfive: Fix potential per-CPU memory leak on probe failure
+      https://git.kernel.org/arm64/c/243776f9c143
 
 Cheers,
 -- 
