@@ -2,110 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B648606A690
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:51:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FE7606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XFJnJhIt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=do3Cmo7i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SulPjIb1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPnnYvp1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7zV+RNIOngf9YO/9USFD6epCa8TNMVI5ImWMuU5mtF4=; b=XFJnJhItZUTTByrniMCd7Ua4U9
-	4wDc9bsQv2GC43Iiy5NNso+g6VrVJWiayhA7CJJRWtL9SP37fsO4EVsBLOCV6Ijhw3jtnv2BBgNNj
-	cUrp6IWK9t3/HmwTJ/2P/dkB/KhSvSKRZLsF49yLh+IO9cSz49eYxvPqjqCPOMHm8XmZ0TmimOfOu
-	mdXmPGWwrA8fuoK2cQkJFApP0gGAr84DmnwgSkoFJlh38mDwMqfCY0t0LBaHl9hYmjUFoMjA4wCkk
-	Sm+HZlsRTN/C3dVOX49bh7Re2oTt1XILcoVKjoX+tEMSJQaJG/KUtPqOB7wJhUmSJ+qu+Dwk+DSIb
-	g2lVk68Q==;
+	bh=1gbArwow0KULVN4k+HLzrb38KAfViM0g8YVzfZ0hTKs=; b=SulPjIb1R9CqHNt4rjpoFRyhyw
+	MSMryF1P95KqVGHep9A2YuJnyVhqcChQaiO2AEiGz5LR90Exj849mF16I6fZb5kmB37FbOHZSo5XN
+	0LUN0PI2Kqx5JyDQV6uZpEp12/1xT/6cym++qDS71RjzYImprz95EamLIFmD5e6bZvxF3DWux2B9r
+	gT8tcPh+hbRyNs46Y+/RZyQSWoazH+2ucVHz7Jg1HCf9AhJJSs2WAW3rkQlLVR7VNdD0ez6rSFCUI
+	2Wi+IaYp+fubEoqsdL5+wQLlQmEiPKeKCHPD9j1JedlJUXCBcL3UuMZWuiWEUcY3Q+xYgQdj0msr4
+	/W0aR8ag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmn6-00000005MV2-3rTR;
-	Sun, 13 Dec 2026 16:51:16 +0000
+	id 1xcmnS-00000005N0E-2rvK;
+	Sun, 13 Dec 2026 16:51:38 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmmj-00000005Lge-2VCq;
-	Sun, 13 Dec 2026 16:50:53 +0000
+	id 1xcmmo-00000005Lsq-30XF;
+	Sun, 13 Dec 2026 16:50:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 02CEC61DC1;
-	Sun, 13 Dec 2026 16:50:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 097D461D8B;
+	Sun, 13 Dec 2026 16:50:58 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180652;
-	b=woWzHmN5eohLa8KDflrcHCj0X/jSda/Iu5LKVjZJskZ4ZB1Nar9GbUbkmUl+VDAc4Jf2
-	 p9YGxPJkYguSMgEytpTHixRY4PVBOMakoY+27ueu5QUV1JDy7adHYsOLJsg8V2nvMZqhr
-	 V8xWS/8CLDIBhJ9+0rAtdbTgb3gNGczHQbdiv1p9A5kD1Slv6ky9T+/AN3QGPqqVwSX4c
-	 K55dOu9YuW2GfrcsTImigmtrGkY4wdDA3yA06X7s07cvzFAhyAkHUHKqtro7oNfJU8hX1
-	 4QR3s0yUinQzNaqREObnNMBawsUETVKhQJc9VBPaUGD2FC0x17rT26QUWAwkCW3fPTw==
+	t=1797180657;
+	b=zdGeeUbO4bbo5iwostqGetQ3QY6QLifFvcJW9pSG2AW1QvI4NNY+3Cci4laTTMQQcwvs
+	 mvAF/32AdjLqXtGMai/TPCf2m9cJ5t9KYYehMhY+KhUcursNURXbE9RVzqJJb2i8KOlYM
+	 jmuvcZaeviZzWALEmrsaygT9vkSf9M755yzLm59WAGUJnZzo6PWrOXaDFjILqJZ/0Om15
+	 rl1eR8dtT+G00JxEycGAkC2Aux7hnEc3LuchxLEppeXezBT6KL5lCCZiW5Q3bJVKOCWMv
+	 wQuzaL1VmVwUbi2gJJjY2WX8IShbc/ZolhywVRjIYtHnMqpeBEzi/btB+fr6weUQpvw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180652;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7zV+RNIOngf9YO/9USFD6epCa8TNMVI5ImWMuU5mtF4=;
-	b=gLW0d0hYC9aRavIpEuIDWxLMx7sLHw8I1QdU+xlSjrsCuu55CaBMyyflwy/96XvAPf0e
-	 P8kFDt3SNkYjiK4DEZ3jZGgINUywQiDvbH61GcN3XXLaiSi71f/lnDB24gu2cvNwehglr
-	 X24fdRBvialQGiVjZNbYttc6DapANdgFYYwc8tBO/rVtCymGzYrPISzLMN/8taDm2qZZi
-	 m3KQX8fo+BeOFTSjsj/g+WwYek7UUekynmVNS9JQ6vfT4loFg5XDkUf3yN2RBrXFNHN2g
-	 ZQ962lgycmqFmfMcOZOQOgaIe9ZKmAVL9hn+4pJ1IyHTCW++tzdDHIZNkXcf99xXImg==
+	c=relaxed/relaxed; t=1797180657;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1gbArwow0KULVN4k+HLzrb38KAfViM0g8YVzfZ0hTKs=;
+	b=fTXr30v2D6cLie0gFa+CbT3hIj75T+4LjnHUncFI0ucAo9e7vl667YEmOY2/od+7c+Nz
+	 yOkNCc4JELiAgD86PPmaWS9TUnVdR0pdGqLJvEewKc2KwHVkZItTEUUSVxv4GnceLEHBH
+	 tIUt1HToRAAxK4afDud3DwYmpSZCRMDC+luWoNbMxIwHMI8DRfZ7KzUvbzDk9Hwz1SARh
+	 ZUReJ3dAR2LOuv5Q6bsGez9zWIcFilnGGEVN8dSUmp1FOKd6XhxywQojV9O7sFGkQMXz0
+	 Ub0mW4NoQ7jCgnmm2wmOCq3Gxz0etNYpol8wssCoGFcWadYusXGraEcNDxilfWQgTog==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ECD6D1F0180E;
-	Sun, 13 Dec 2026 16:50:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4DDA31F0156A;
+	Sun, 13 Dec 2026 16:50:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180652;
-	bh=7zV+RNIOngf9YO/9USFD6epCa8TNMVI5ImWMuU5mtF4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=do3Cmo7iiuT5wavS7ioNzQpxwHVI6C6rQu2pYDjAcEGibvf7Dk5RTV73ZDLPH5eEQ
-	 i7G/gU78ADOtqDKdkf1Zv2D9klBsiCKVkXUSRtszUfvrA8uMnO5fBCkqcn/OiVwdwX
-	 m0B04rNa/7y/K08IPUx6IfOb0B/pL/B1u+4KkzT3jhW/GnqV8ZVU7F760q+RW3ev5u
-	 ajDNoXourOjAeLn7GLs8x02MsH20GjUcwUCFYGOLXYtp2MTnjIgVnKXl23nHMIT6Lb
-	 Ox4tyd7e5MK9eo+nABNq/NBfIc/+miqaF+2uEUBtminCZk7h923mrDQJADfxWzK3xK
-	 RLJev2avHuKHQ==
+	s=k20260515; t=1797180657;
+	bh=1gbArwow0KULVN4k+HLzrb38KAfViM0g8YVzfZ0hTKs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bPnnYvp10ZA+YxAJtcJN1QCjusrocI9ivACfVpav7P1pFZSal2GHQaIyh6zyaFmQH
+	 xp8jWRBn3Iyq312H8Gc/KJSbHEhop6GJqXb7S7O0hWO/xsjm9auH97+CLm+RjwhsJs
+	 vBt+WTUu0G2fGoxazy146H+rKMfmk4qM/VYebJhN9fJUhr2hkO3VC+CR6n1ZNKBQ+5
+	 xoDoRbB2zOuOAXysS5X5FLh5phHaUviKTj0ijGCEIhOrnDbN1f4c9aBQ561AtJgZFL
+	 23exY9vTOVVE6zIhRuILHEpr3DU1R7775HgLCbkJGoqCu0hhMgby7QgvCdz08EoeSJ
+	 Sggak1DBkn4Dg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 46297535C5;
-	Sun, 13 Dec 2026 16:50:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D1C4253596;
+	Sun, 13 Dec 2026 16:50:54 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Subject: [PATCH v2 00/12] Add the MediaTek MT6375 subPMIC
 Date: Sun, 13 Dec 2026 22:20:51 +0530
-Subject: [PATCH v2 5/5] usb: mtu3: Set the USB2 PHY mode with the role on
- MT6983
+Message-Id: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-usb-v2-5-0ed499698d2f@yahoo.com>
-References: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
-In-Reply-To: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0JmbU2naBFX3sOwwHawYwIlLRIJ6
+ d2luHb5kvffXyFSYIpwLVYINHNkP2ygDgUY1w5PEmw3BiWVRoWlaLMu+kmX1VmYSuMJlTXUIWy
+ TMVDHnz13b34c348XmSk3suE4Tj4s+9+M2fuTnlFIQaa2ymrd1Rd5W1rn/dH4HpqU0hdTEfRqu
+ gAAAA==
+X-Change-ID: 20261213-aries-mt6375-c761412dcef1
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180646; l=6515;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=5614;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=Bp5iZCxDbV575CdmG1cBR8lkHnebsic0Wg0hj36QuR4=;
- b=jAw+BK5DzClQ3sCLLpsd9KLSHT9XDgmcAjsQUHqJq3vsVxz7JLK5ftGNT88CDQryL6iY/DVth
- zawCIvdUNSpC9VhuUN6IjJgK52Ara0g6ccoly79Ch/HMzjYoCZamaPL
+ bh=s8AyPq5Uzbtdjcxhm52brZSSwDmOwjFCN33pySH35D8=;
+ b=iKnt5Y2PbEc4ucWZ2DeXnYQ6bp91wRh9dlEAeBk5Lrmyw20zbApRec57pdS/REw529mUjE+S+
+ YZ0QNJS/wDoCRYwSlFb56MeLPkX2JwQxc7eem9e6ny6ohI2s/9nbphW
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,188 +133,109 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+The MT6375 is the charger and USB Type-C companion PMIC of MediaTek
+MT6983 boards such as the OnePlus Pad: buck charger, fuel gauge, ADC and
+TCPC with BC1.2 detection. Add bindings and drivers for them, the BC1.2
+detection submode of the MediaTek XS-PHY that the TCPC uses, and let
+TCPM run BC1.2 detection through the port controller.
 
-The MT6983 XS-PHY needs its ID signal forced to match the role, and
-with mediatek,force-vbus its session signals as well, which its
-.set_mode() callback does.
+On the OnePlus Pad the TCPC sits on an I2C bus whose controller has a
+vbus-supply child property for the connector. It needs Roman's patch
+"i2c: mediatek: fix probe when vbus supply exists in subnode":
+https://lore.kernel.org/r/20261121-6768-i2c-v1-1-98d51691fd8d@protonmail.com
 
-On MT6983, set the PHY mode on each role switch request, including the
-ones that don't change the controller role: OTG mode without a role, so
-that the device MAC sees the end of the session, and host or device
-mode otherwise. Also set it at probe when the controller has a single
-role.
+Tested on the OnePlus Pad: charging from a PC (SDP, 500 mA) and from a
+wall charger (DCP, 1.5 A), the battery level and status, OTG host and
+gadget mode.
+
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/usb/mtu3/mtu3.h      |  5 +++++
- drivers/usb/mtu3/mtu3_dr.c   | 19 +++++++++++++++++--
- drivers/usb/mtu3/mtu3_plat.c | 25 +++++++++++++++++++++++++
- 3 files changed, 47 insertions(+), 2 deletions(-)
+Changes in v2:
+- mfd: drop the OF dependency, only the of_device_id table is needed;
+  mod_devicetable.h instead of of.h, and include what is used (Andy).
+- mfd: terminator, wrapping and error message fixes in the read and
+  write paths, irq_base 0, interrupts acked before they are unmasked
+  (Andy, Sashiko).
+- mfd: no regmap cache, with a comment why: most registers the function
+  drivers use are volatile (Type-C alert and status, ADC results, gauge
+  counters, interrupt status), and the few control registers are rarely
+  written, so a cache would mostly be a long volatile list over the six
+  banks (Andy). I can switch to a maple cache with a volatile table if
+  that is preferred.
+- adc: includes fixed (array_size.h, device.h, dev_printk.h, errno.h,
+  mod_devicetable.h, types.h; fwnode.h instead of the unused
+  property.h), MILLI, Kconfig text (Andy).
+- adc: the VBAT monitor is read through its own enable bit and report
+  register instead of a one-shot conversion, and timeouts are returned
+  for all other channels. The ignored timeout came from the downstream
+  driver, where it returned stale results after a real timeout (Andy).
+- charger: OTG boost and online state under a lock, limits from the
+  monitored battery at registration, AICR updates from TCPM (Sashiko).
+- gauge: battery data set before registration, optional shunt resistor
+  with a 1.0 default, thermistor properties renamed
+  mediatek,thermistor-*-ohms, status refreshed when the charger input
+  changes (Sashiko, testing).
+- tcpci: VBUS from the connector vbus-supply; the workaround for the I2C
+  controller taking that regulator is dropped in favour of Roman's I2C
+  fix (see the dependency above) (Roman).
+- tcpci: ALERT_MASK cleared until the interrupt is requested and on
+  remove (Sashiko).
+- tcpm: BC1.2 result applied once PD is done or found absent.
+- New 9/12: "phy: mediatek: xsphy: Add a BC1.2 detection submode",
+  moved here from the MT6983 USB series (Sashiko).
+- Link to v1: https://patch.msgid.link/20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com
 
-diff --git a/drivers/usb/mtu3/mtu3.h b/drivers/usb/mtu3/mtu3.h
-index afb4822b211b..bf2b6ad00351 100644
---- a/drivers/usb/mtu3/mtu3.h
-+++ b/drivers/usb/mtu3/mtu3.h
-@@ -241,6 +241,7 @@ struct otg_switch_mtk {
-  *		but when use dual-role mode, can't disable u2port0
-  * @u3p_dis_msk: mask of disabling usb3 ports, for example, bit0==1 to
-  *		disable u3port0, bit1==1 to disable u3port1,... etc
-+ * @set_phy_mode: set the USB2 PHY mode with the role
-  * @dbgfs_root: only used when supports manual dual-role switch via debugfs
-  * @uwk_en: it's true when supports remote wakeup in host mode
-  * @uwk: syscon including usb wakeup glue layer between SSUSB IP and SPM
-@@ -266,6 +267,7 @@ struct ssusb_mtk {
- 	int u3_ports;
- 	int u2p_dis_msk;
- 	int u3p_dis_msk;
-+	bool set_phy_mode;
- 	struct dentry *dbgfs_root;
- 	/* usb wakeup for host mode */
- 	bool uwk_en;
-@@ -318,9 +320,11 @@ static inline struct ssusb_mtk *dev_to_ssusb(struct device *dev)
- /**
-  * struct mtu3_platform_data - platform data for the driver.
-  * @fifo_single_slot: the IP can handle only one buffer for bulk transfers
-+ * @set_phy_mode: the USB2 PHY needs its mode set with the role
-  */
- struct mtu3_platform_data {
- 	bool fifo_single_slot;
-+	bool set_phy_mode;
- };
- 
- /**
-@@ -433,6 +437,7 @@ static inline void mtu3_clrbits(void __iomem *base, u32 offset, u32 bits)
- }
- 
- int ssusb_check_clocks(struct ssusb_mtk *ssusb, u32 ex_clks);
-+void ssusb_set_phy_mode(struct ssusb_mtk *ssusb, enum phy_mode mode);
- struct usb_request *mtu3_alloc_request(struct usb_ep *ep, gfp_t gfp_flags);
- void mtu3_free_request(struct usb_ep *ep, struct usb_request *req);
- void mtu3_req_complete(struct mtu3_ep *mep,
-diff --git a/drivers/usb/mtu3/mtu3_dr.c b/drivers/usb/mtu3/mtu3_dr.c
-index 262922057b13..4b6b1a1a7139 100644
---- a/drivers/usb/mtu3/mtu3_dr.c
-+++ b/drivers/usb/mtu3/mtu3_dr.c
-@@ -136,6 +136,21 @@ static void ssusb_mode_sw_work(struct work_struct *work)
- 
- 	current_role = ssusb->is_host ? USB_ROLE_HOST : USB_ROLE_DEVICE;
- 
-+	if (pm_runtime_resume_and_get(ssusb->dev) < 0)
-+		return;
-+
-+	/*
-+	 * Without a role, put the PHY back in OTG mode. A PHY whose VBUS input
-+	 * isn't wired then reports the end of the session, which the device MAC
-+	 * sees as VBUS dropping.
-+	 */
-+	if (desired_role == USB_ROLE_NONE)
-+		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_OTG);
-+	else if (desired_role == USB_ROLE_HOST)
-+		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_HOST);
-+	else
-+		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_DEVICE);
-+
- 	if (desired_role == USB_ROLE_NONE) {
- 		/* the default mode is host as probe does */
- 		desired_role = USB_ROLE_HOST;
-@@ -144,11 +159,10 @@ static void ssusb_mode_sw_work(struct work_struct *work)
- 	}
- 
- 	if (current_role == desired_role)
--		return;
-+		goto out;
- 
- 	dev_dbg(ssusb->dev, "set role : %s\n", usb_role_string(desired_role));
- 	mtu3_dbg_trace(ssusb->dev, "set role : %s", usb_role_string(desired_role));
--	pm_runtime_get_sync(ssusb->dev);
- 
- 	switch (desired_role) {
- 	case USB_ROLE_HOST:
-@@ -169,6 +183,7 @@ static void ssusb_mode_sw_work(struct work_struct *work)
- 	default:
- 		dev_err(ssusb->dev, "invalid role\n");
- 	}
-+out:
- 	pm_runtime_put(ssusb->dev);
- }
- 
-diff --git a/drivers/usb/mtu3/mtu3_plat.c b/drivers/usb/mtu3/mtu3_plat.c
-index 3e8fc6064610..22d95e32c565 100644
---- a/drivers/usb/mtu3/mtu3_plat.c
-+++ b/drivers/usb/mtu3/mtu3_plat.c
-@@ -128,6 +128,19 @@ static void ssusb_phy_power_off(struct ssusb_mtk *ssusb)
- 		phy_power_off(ssusb->phys[i]);
- }
- 
-+/* Set the mode of the USB2 PHY, on SoCs where it needs it */
-+void ssusb_set_phy_mode(struct ssusb_mtk *ssusb, enum phy_mode mode)
-+{
-+	int ret;
-+
-+	if (!ssusb->set_phy_mode || !ssusb->num_phys)
-+		return;
-+
-+	ret = phy_set_mode(ssusb->phys[0], mode);
-+	if (ret)
-+		dev_warn(ssusb->dev, "failed to set USB2 PHY mode: %d\n", ret);
-+}
-+
- static int ssusb_rscs_init(struct ssusb_mtk *ssusb)
- {
- 	int ret = 0;
-@@ -326,6 +339,7 @@ static int get_ssusb_rscs(struct platform_device *pdev, struct ssusb_mtk *ssusb)
- 
- static int mtu3_probe(struct platform_device *pdev)
- {
-+	const struct mtu3_platform_data *pdata;
- 	struct device_node *node = pdev->dev.of_node;
- 	struct device *dev = &pdev->dev;
- 	struct ssusb_mtk *ssusb;
-@@ -345,6 +359,9 @@ static int mtu3_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, ssusb);
- 	ssusb->dev = dev;
- 
-+	pdata = device_get_match_data(dev);
-+	ssusb->set_phy_mode = pdata && pdata->set_phy_mode;
-+
- 	ret = get_ssusb_rscs(pdev, ssusb);
- 	if (ret)
- 		return ret;
-@@ -392,6 +409,7 @@ static int mtu3_probe(struct platform_device *pdev)
- 
- 	switch (ssusb->dr_mode) {
- 	case USB_DR_MODE_PERIPHERAL:
-+		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_DEVICE);
- 		ret = ssusb_gadget_init(ssusb);
- 		if (ret) {
- 			dev_err(dev, "failed to initialize gadget\n");
-@@ -399,6 +417,7 @@ static int mtu3_probe(struct platform_device *pdev)
- 		}
- 		break;
- 	case USB_DR_MODE_HOST:
-+		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_HOST);
- 		ret = ssusb_host_init(ssusb, node);
- 		if (ret) {
- 			dev_err(dev, "failed to initialize host\n");
-@@ -620,8 +639,14 @@ static const struct mtu3_platform_data mt8173_platform_data = {
- 	.fifo_single_slot = false,
- };
- 
-+static const struct mtu3_platform_data mt6983_platform_data = {
-+	.fifo_single_slot = false,
-+	.set_phy_mode = true,
-+};
-+
- static const struct of_device_id mtu3_of_match[] = {
- 	{ .compatible = "mediatek,mt6595-mtu3", .data = &mt6595_platform_data },
-+	{ .compatible = "mediatek,mt6983-mtu3", .data = &mt6983_platform_data },
- 	{ .compatible = "mediatek,mt8173-mtu3", .data = &mt8173_platform_data },
- 	{ .compatible = "mediatek,mtu3", .data = &mt8173_platform_data },
- 	{},
+---
+Venkat Yadlapati (12):
+      dt-bindings: power: supply: Add MediaTek MT6375 charger
+      dt-bindings: power: supply: Add MediaTek MT6375 fuel gauge
+      dt-bindings: usb: Add MediaTek MT6375 Type-C port controller
+      dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+      mfd: mt6375: Add MediaTek MT6375 SubPMIC
+      iio: adc: Add MediaTek MT6375 ADC
+      power: supply: Add MediaTek MT6375 charger
+      power: supply: Add MediaTek MT6375 fuel gauge
+      phy: mediatek: xsphy: Add a BC1.2 detection submode
+      usb: typec: tcpm: Support BC1.2 charger detection
+      usb: typec: tcpci: Pass the BC1.2 operations through
+      usb: typec: tcpci: Add MediaTek MT6375 driver
 
--- 
-2.56.1
+ .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++
+ .../power/supply/mediatek,mt6375-charger.yaml      |  47 ++
+ .../power/supply/mediatek,mt6375-gauge.yaml        | 106 ++++
+ .../bindings/usb/mediatek,mt6375-tcpc.yaml         |  66 ++
+ MAINTAINERS                                        |  13 +
+ drivers/iio/adc/Kconfig                            |   9 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/mt6375-adc.c                       | 313 +++++++++
+ drivers/mfd/Kconfig                                |  12 +
+ drivers/mfd/Makefile                               |   1 +
+ drivers/mfd/mt6375.c                               | 279 ++++++++
+ drivers/phy/mediatek/phy-mtk-xsphy.c               |  16 +
+ drivers/power/supply/Kconfig                       |  18 +
+ drivers/power/supply/Makefile                      |   2 +
+ drivers/power/supply/mt6375-charger.c              | 503 +++++++++++++++
+ drivers/power/supply/mt6375-gauge.c                | 702 +++++++++++++++++++++
+ drivers/usb/typec/tcpm/Kconfig                     |   9 +
+ drivers/usb/typec/tcpm/Makefile                    |   1 +
+ drivers/usb/typec/tcpm/tcpci.c                     |  19 +
+ drivers/usb/typec/tcpm/tcpci_mt6375.c              | 394 ++++++++++++
+ drivers/usb/typec/tcpm/tcpm.c                      | 126 +++-
+ include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 +
+ include/linux/phy/phy.h                            |   3 +
+ include/linux/usb/tcpci.h                          |   6 +
+ include/linux/usb/tcpm.h                           |  11 +
+ 25 files changed, 2827 insertions(+), 3 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-mt6375-c761412dcef1
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
 
