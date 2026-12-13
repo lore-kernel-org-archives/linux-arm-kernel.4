@@ -2,109 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29DC606C7FF
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879AE60A3837
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GDuKBzYb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2I+aXHD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sKtcgVfT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNb0AwrN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KWPDFqBWwUr7s2HdiLN2la4i8u3Z9dmaBrUnkIpAfrs=; b=GDuKBzYb4AlZm83+gxBC3CEpX4
-	Dk2FefhnTjtdsoEeGFSOPEAPcKZPoCdiiCT9+J0Ki28hurGRhhAk3ZtStmn2g+ur8WpgIShyOGu5P
-	3fcK0zLPLzJKrnvVh6Au/l30oYQPchj3eQ1WCHQ+hRT48b52ZpV4xfFmgRylMUrqLT8CayDGgslQZ
-	8KHoUYqNa0yY9W3GVwBHl4SdMvS+DdkjtHREm4Sd0/x2q2hyV1KKA0GoYU+lgbbDgI/O7x5WRUNJd
-	F0rleUrRRRPOQppC6q+Z1SlBsfyVNbCoXMrVn5tiZKJQa+TNqykKpmBN+C6Aq1FyLzdfnjueZMtTZ
-	pFfrJadA==;
+	bh=PcSD09R2h4pPTwiss1p+yW7HWQZwjUK2oq/VlKo7T28=; b=sKtcgVfTDwtO9KgKb4HUFO7lXA
+	VX34BDnaQiZjmPqRJtOACIJZllJ92TfIT4B5zrpr+8DyL3wbUkznQ8X6H3bMrkFeEgX6DZ8OC+6eN
+	P0bUdQiYLo8VfcRkwDo51KLftULeOULXPRTuYo7zVHh9EDa5yYFY5CVT+gazK8hNIW1YUZ8ExM96r
+	1DJ5MQ6+Ped8jDg1PNRiQPEZApFHiNp/miq4sgFv0B7FdH8JYicAbsXtAWXb1euzB8YmA9RUxtbx3
+	8llZsqiWDffR/dVs/njIRuLsy0LbrvI9KnAFVJVqAU9RW6JL4lDqvy6U1e71UzJg/xNBX6nQ1MfTk
+	5O9NhhJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmmn-00000005LqE-10wY;
-	Sun, 13 Dec 2026 16:50:57 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcmmz-00000005MET-0pOv;
+	Sun, 13 Dec 2026 16:51:09 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmme-00000005LXh-2GJ7;
-	Sun, 13 Dec 2026 16:50:48 +0000
+	id 1xcmmf-00000005LZE-3As9;
+	Sun, 13 Dec 2026 16:50:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E348C61DEA;
-	Sun, 13 Dec 2026 16:50:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 81261404D2;
+	Sun, 13 Dec 2026 16:50:49 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180647;
-	b=WO2Kertg4BTs8dhW7Z0T60CFdczT4GN7Fo6bxhyupVkhYll2rH66bhoPdX9CGsI2WqFn
-	 GB2y0wjSJ91Bm8gMvn9FRMI6V4OtFe2IMKfCtPSx2NS3YedtY8diayhVl0v2v3OCpcINa
-	 McV/vicUI5ENhz1weW95BOvvF4qu/DPFlblTs3MkBc3p2xAS3d4Nyo8VcPe8/3i+t2E9H
-	 IXe1f8TKy59zsEh8OiZW9o4zr66cxzsu6OnHa8ZXC5Br/cuvHuROF8EFgGv9W4L6k/JFn
-	 oPrELUysCgxx+/0WVOnzLilxesDS+cK7dFdKrOnxAg176bXPn313lvWdZIPSoP3blMw==
+	t=1797180649;
+	b=1N5tZkkkHXqM1HJS4Az3V2ET3M5w/JV9ppgWY4U/8ZBeWMxc+i0iH+c+Zj8UJqda60Aw
+	 LzPF4aShI07lkJy+GPycYrCFYfHJynLOcBQ9eiZ1mDnVs4fDid9vLa8U7w6nP2UgMpma/
+	 JVfki+6bxdzHFhxrNk6U49Ip6BRe4H3WHPnGZj9GNFoYZbLOUQpsuP9o/TwBf8yppOuLG
+	 ZONOpMcMH/6wEMj8IA+KxYAZ7SfBe5mUxMoDvJUQj70opGi6Urhwehu3g0rVQrSUXOnaS
+	 WXUGlzBsra2fsp8Srs/nMaMvZAoI9rr9oJE7b7Hha7bVfr39k9u0h5BgvmVy8pl3Wsg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180647;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KWPDFqBWwUr7s2HdiLN2la4i8u3Z9dmaBrUnkIpAfrs=;
-	b=Qg0sO9cAFQQyA/zhSnqeO5IlQyQMtO3B+Z9HW+ojCXeY6En2ebSGcS1bVLY+lm6ZulO+
-	 0/Gq5YRymLgpBjkEg+fxGurRoInojhThVy0rw1gLk6eYYcSywlWgs1S3XHTFkSke9WRIL
-	 LFbaSDg9IH/nmGkAeNIn9CfkwFLUiMNFHcNsjepocxugQVJNoaP3seCi+zw+hsgdIuztc
-	 wmwexhArEqnTDl9Q94GhtlN8CoMmIOCANiTMJbl1oYky/cuZpWXxkTabD7mYwTi3A4Cy/
-	 mB5PdYKwHf9cwl/Enh1b55ObAcXZA2mbJUIKICUj5lgh6FoODXdzCSrJkkIvNsRKxSg==
+	c=relaxed/relaxed; t=1797180649;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PcSD09R2h4pPTwiss1p+yW7HWQZwjUK2oq/VlKo7T28=;
+	b=xCV0dsiKv/e0rI//uYcN9lUCrvVED7r4N349jFI45cwyDA1wSWoDLqAEuYutPmfgKUIH
+	 d0BILaaMdgoi0veP/Gbt3QSy1oZ7kcydE15dAHIbNfrXpj8E2/qvCWnGq0+okynnXdhOV
+	 KtlcxfVI7rGIvvgwAHAICQ36inQunGLdH0ZbUU3ImKDxLnNNj7H+vBV0bEbOJa9oPOhSY
+	 VJ776FFSk/Cpmp/X/t3FmTS1hRtb3ZzF7sOfOeJEi5ZqdZsynzerlxfY45rrJ7sHShV0T
+	 aZ03yjIk4fS2eDc9OzsO4Bnmq2mOA16dQzrHOjGsnE9R33/UNg+ZOguoTjn0YOQZipQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 063E61F0157A;
-	Sun, 13 Dec 2026 16:50:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B03931F01565;
+	Sun, 13 Dec 2026 16:50:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180647;
-	bh=KWPDFqBWwUr7s2HdiLN2la4i8u3Z9dmaBrUnkIpAfrs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E2I+aXHDXyzYHb6mQe5dAHhwEBlDoj2x8u5TiCj1CP0W08voaC/B+NKWH6KHI8QXz
-	 5PKU5znLIuABuaZB7JP8/JmHn352RLmYJLU57asBAmwVkj5DePmgLf4EdrsTQm+Cj/
-	 z5o5pNYvGWbp9dLr54zlza3rAsrUeSM/Ha0zs2Ka+O4zJMeNCj+iKDfgZ+7PDkW4CE
-	 jURSTRcgmunfpRv8U6uQ7Qi3i1A9HiDB7Qn/LG5S5f4qkqdqyzzlhn6LI2NQoalSaB
-	 7YWV6F6g5/KTy466AgOvACmS0nIz9Igx2u4r40DTI5kGXWlDCn+czIITZPdTyNM+eO
-	 qYSqFJhhd+p1w==
+	s=k20260515; t=1797180649;
+	bh=PcSD09R2h4pPTwiss1p+yW7HWQZwjUK2oq/VlKo7T28=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=CNb0AwrNiR8n40eKLf8ASytfbAZl/yCTpHS3Burvl25asG4b2L3VdwUxtcCP9MVlT
+	 xoVMOO9uuoyGdN1EnK+niJJnbpR+URWjaD23tfhy3e7vXtXbUgPDqKI9+yERFj4Cl3
+	 /rKScO+pd47jJzHLIuJzzVWvVpHNMcGX+a8YHNMJEVBuchH9sL80gnHUUVZb+7KGiv
+	 3XH7Ct0BYDdhbIn6ddiixm9RpJIzv7dIiGCJzhkMLleYSI5mWKOA1GSZS4UXuejdzR
+	 bIxg/n66v+thIcwzpmU/xcaCf3TpwSurKwaxTnF9knNDJN5GV6bw3vqTvN1ifSzINi
+	 XytA4UeTz7FQw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 53BCE535A8;
-	Sun, 13 Dec 2026 16:50:44 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3E47653596;
+	Sun, 13 Dec 2026 16:50:48 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:44 +0530
-Subject: [PATCH v2 2/5] iio: adc: mt6359-auxadc: Fix the MT6363 VIN input
- select register
+Subject: [PATCH v2 0/5] usb: mtu3, phy: xsphy: Add MT6983
+Date: Sun, 13 Dec 2026 22:20:46 +0530
+Message-Id: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-auxadc-fixes-v2-2-ff69f02bb14d@yahoo.com>
-References: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
-In-Reply-To: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NSwrCMBQAr1Le2idJKim68h6li3xebQQbSdpgK
+ bm7Sd26HBhmdogUHEW4NTsESi46PxcQpwbMpOYHobOFQTAhueAtqqrjGjXylsnxqrSxFwPFfwc
+ a3edo9cOP46qfZJYaqMbk4uLDdswSr96/buLIUHaSGVKdtprdNzV5fzb+BUPO+QtSrYyqtAAAA
+ A==
+X-Change-ID: 20261213-aries-usb-1306f9abcd4c
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
- Jonathan Cameron <jic23@kernel.org>
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180642; l=1070;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180646; l=2897;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=hU2bb3Jie1LzibKyokjCdJWCYKMwA8U2GLo02Zo3lDs=;
- b=Oy3qqdrOBBdnTxZe3EgZy3zX2P+48y5Pl9fEnSLVAMzzZmruIYGhSNPcKX3s42U/ZzM0h9OCH
- 4kKuMg5PMYvBeFGvVvtecClDeJJCBI2aIfNo6HfhS64myKuuA2EfWzC
+ bh=Rex2QYGvkD3/H/wsglFDm2KCm9Ihj8F3gouZbmnVxCI=;
+ b=zfnVyl53/dM7c9+fZoXWCSH2n6PrIvjDvvMCZlUm+FrSv3oysXnzCkiPYDmm/VRN5/6NheNvL
+ Sy+1XsuVDWrBHbngg88AxprddqzWuTHUSvvIEB7NvscEPpXDvFeaAI3
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,37 +127,64 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+USB for the MediaTek MT6983 (Dimensity 9000) on the OnePlus Pad: xHCI
+and MTU3 controllers, and the XS-PHY.
 
-The VIN channels select their input in PMIC_AUXADC_SDMADC_CON0, which is
-missing from the register table of the MT6363 and MT6373. The table ends
-before that index, so reading a VIN channel reads the register address
-from past the end of the array, and writes the input select and pull-up
-to whatever register that happens to be.
+On the OnePlus Pad, VBUS is only sensed by the MT6375 Type-C port
+controller and ID isn't wired, so the session signals of the USB2 port
+have to come from the PHY. As Roman suggested for v1, the XS-PHY now
+forces them from its mode on ports marked mediatek,force-vbus, and MTU3
+sets the PHY mode with each role, OTG without a role, which the device
+MAC sees as the end of the session.
 
-Add the register.
+Tested on the OnePlus Pad: gadget mode on a PC, unplug and replug, OTG
+host with a USB stick, and a wall charger (no gadget session).
 
-Fixes: d6f49313272b ("iio: adc: mt6359: Add support for MediaTek MT6363 PMIC AUXADC")
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
+
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/iio/adc/mt6359-auxadc.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Rework after Roman's review: the session comes from the PHY instead
+  of MTU3. Dropped "usb: gadget: udc: Add a synchronous VBUS handler"
+  and "usb: mtu3: Support VBUS sensed outside the controller", and the
+  mediatek,force-vbus property of mtu3.
+- New: mediatek,force-vbus on the XS-PHY USB2 port (3/5), the XS-PHY
+  forces the session signals from its mode (4/5), and MTU3 sets the PHY
+  mode with each role on MT6983 (5/5).
+- mediatek,force-vbus is a DT property of the port rather than a per-SoC
+  flag (Roman): the MT6983 still has VBUSVALID (GPIO77, VBUSVALID_1P on
+  GPIO76) and IDDIG (GPIO10, 20, 21, 79, 172, 187, 224) pin functions,
+  but the OnePlus Pad muxes none of them, and only the MT6375 sees VBUS.
+  So whether the port needs it depends on the board.
+- Moved "phy: mediatek: xsphy: Add a BC1.2 detection submode" to the
+  MT6375 series, whose Type-C driver uses it (Sashiko).
+- Link to v1: https://patch.msgid.link/20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com
 
-diff --git a/drivers/iio/adc/mt6359-auxadc.c b/drivers/iio/adc/mt6359-auxadc.c
-index 180159f3ce52..d15f78d7645f 100644
---- a/drivers/iio/adc/mt6359-auxadc.c
-+++ b/drivers/iio/adc/mt6359-auxadc.c
-@@ -408,6 +408,7 @@ static const u16 mt6363_auxadc_regs[] = {
- 	[PMIC_AUXADC_RQST1]	= 0x1109,
- 	[PMIC_AUXADC_RQST3]	= 0x110c,
- 	[PMIC_AUXADC_ADC0]	= 0x1088,
-+	[PMIC_AUXADC_SDMADC_CON0] = 0x11c4,
- 	[PMIC_AUXADC_IMP0]	= 0x1208,
- 	[PMIC_AUXADC_IMP1]	= 0x1209,
- };
+---
+Venkat Yadlapati (5):
+      dt-bindings: usb: mediatek: Add MT6983 xHCI and MTU3
+      dt-bindings: phy: mediatek,xsphy: Add MT6983
+      dt-bindings: phy: mediatek,xsphy: Add mediatek,force-vbus
+      phy: mediatek: xsphy: Force the session on ports without VBUS and ID
+      usb: mtu3: Set the USB2 PHY mode with the role on MT6983
 
--- 
-2.56.1
+ .../devicetree/bindings/phy/mediatek,xsphy.yaml    |   8 ++
+ .../devicetree/bindings/usb/mediatek,mtk-xhci.yaml |   1 +
+ .../devicetree/bindings/usb/mediatek,mtu3.yaml     |   1 +
+ drivers/phy/mediatek/phy-mtk-xsphy.c               | 102 +++++++++++++++------
+ drivers/usb/mtu3/mtu3.h                            |   5 +
+ drivers/usb/mtu3/mtu3_dr.c                         |  19 +++-
+ drivers/usb/mtu3/mtu3_plat.c                       |  25 +++++
+ 7 files changed, 129 insertions(+), 32 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-usb-1306f9abcd4c
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
 
