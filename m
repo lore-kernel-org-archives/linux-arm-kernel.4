@@ -2,68 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3769A606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:27:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0706A606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LtqVaFPk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBWe4bnF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VBYOmz09;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcTe4T/H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=g2YR+TThvlmiriKu3P3SQh/uEHzqOtVbJh2SoR0qUqM=; b=LtqVaFPku7LLdB
-	J1jP8vIVxI512bUrGwQzYJ5xrxmXMgviwKOThDGprAp0VOG569EASh+zzppJpW3xEjioFKWEj5+ys
-	E0i1xM0HCfn8Uunq04/peX6tQ/S8Gm3T57F5Lt3bNl/U7xeRCoFcjJVaZ+sgCNJIecJX8VzgO9T5g
-	t2e84PxrS6BUpd2yfLpc1DPHxsXRWKx6j9vOPk8XJ0VTi0ef3WfmWUCK4MeX72Vi1XeI/qX02PHcH
-	6qBVhQ5Cbu/o/TQ5zIE6LCAnI9esD6WmIhKPNwK5guONOLo/b4w4tXFv6fKDDWyWZWTjgWXOjF/cy
-	E6NKWzIcbD5doiEW1Keg==;
+	List-Owner; bh=PyJN1Fr2KJDLpRlajb+gFi5bMI/VDjWODZsaj+BCOJo=; b=VBYOmz09hF01H1
+	3rAK6zQZfjqH92n/Mf4mlbnhw65/snFIkSPF7BdBwr6YBH3M7+0CBd5K4ILTPMus2fzzDxA/oR9HQ
+	iamd15S5cS9vXiBXcNQsCriA6EP8gJ/wwohnkAXelhHoPJTv7XBmh/yM0LppSnkVrEWocCQ9NtLCQ
+	gySGlOIJP1KW5Stwpc4BBcuh77ONyE1H3+TVA3uzdpOrZ2CLQT6vOAL4M1bPgkYt2jJyqJ2ds/bZr
+	2UoXYXICATdbCJXjGNHiIjfdyepduE8NsZdBYn8OQy0Hfcgk+r/Ri+cBU8YEjV65X+v+4+Ub3v24P
+	kOz/n1g29+ZvBQb8ugNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmQO-00000005JCo-00w9;
-	Sun, 13 Dec 2026 16:27:48 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcmQm-00000005JJ5-0RC1;
+	Sun, 13 Dec 2026 16:28:12 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmQM-00000005JCW-3nYr
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 16:27:46 +0000
+	id 1xcmQk-00000005JIP-3c60;
+	Sun, 13 Dec 2026 16:28:10 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 513EE43F30;
-	Sun, 13 Dec 2026 16:27:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876D91F01565;
-	Sun, 13 Dec 2026 16:27:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2B3D361D17;
+	Sun, 13 Dec 2026 16:28:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5761F01562;
+	Sun, 13 Dec 2026 16:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179266;
-	bh=g2YR+TThvlmiriKu3P3SQh/uEHzqOtVbJh2SoR0qUqM=;
+	s=k20260515; t=1797179289;
+	bh=PyJN1Fr2KJDLpRlajb+gFi5bMI/VDjWODZsaj+BCOJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iBWe4bnFYFKrfgBYPtu6UBpLx7zFnrcB8fYtyJAPoXkmhjivu9mYBCG1FUVjnlcHx
-	 WodLNv/wkkNZFz+tXzlUswOn4zTRRQzmyRk6x89zR0j7aF9TV9r1sHW9VCymtnjqwp
-	 +TDH2e/05OqvJIo3KXU12RL6K+hueqbLMtgNlUiO9q6BJpJyvSTCwAIfnxGnkPVDAa
-	 KGVdHPWTnJePT+DW8OXWlfCq6NWDUCA/5nMxe5izJ79BKPj5dUBnxzbgHOSALuTo4p
-	 QV1HUwdVaLfySlSbGRf8t/dF/+j7rT8luao/t3/7qmzaA852HKbIBAIVt+NpYKoYxg
-	 k4qD3eLoluFng==
+	b=BcTe4T/Hzt92NUGD+MfssAjpSD/eeE2KLeYDDBYBohXnWf7t/QrpfIBLyvwFHh7IC
+	 ItRrRRnFlI+DM4pBg9WAuVH+ymhS+M3SSmDq8koJNLjl/wIfb8XdA9X5Sh3fUi75pX
+	 sme+gveRrbjWlF2OxZhZGk6mD9c0U2+abW4wQoS6sw6GAveubFtu5gWRjL8glI7SlF
+	 EiqqL3rHMRYUJFkrkoKvGRXdtkkNSqPFRlrS+CiooxvFAQRfJABJnKe7ZZw/SPu2i6
+	 9fHXXFOtgNtcr4YTEZftmOg6oD2iZtFNf3Hmrqu/waJRXQ89tFYPEI7n6qSbqdtuau
+	 9izDV1fUMrEjQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Minghuan Lian <minghuan.Lian@nxp.com>,
-	Mingkai Hu <mingkai.hu@nxp.com>,
-	Roy Zang <roy.zang@nxp.com>,
+	Ryder Lee <ryder.lee@mediatek.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	linuxppc-dev@lists.ozlabs.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Honghui Zhang <honghui.zhang@mediatek.com>,
 	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 07/11] PCI: layerscape: Read populated phandle argument instead of uninitialised stack slot
-Date: Sun, 13 Dec 2026 16:25:03 +0000
-Message-ID: <20261213162627.3282537-8-lee@kernel.org>
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 10/11] PCI: mediatek: Tear down port IRQs and domains on probe failure
+Date: Sun, 13 Dec 2026 16:25:06 +0000
+Message-ID: <20261213162627.3282537-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
 References: <20261213162627.3282537-1-lee@kernel.org>
@@ -88,16 +85,19 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ls_pcie_probe() passes arg_count == 1 to
-syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-and then assigns pcie->index from the uninitialised stack element
-index[1].
+mtk_pcie_setup_irq() creates the INTx and MSI IRQ domains before
+calling platform_get_irq(), leaking those domains if IRQ lookup fails,
+and mtk_pcie_probe() omits mtk_pcie_irq_teardown() on the
+put_resources error path, leaving chained handlers and IRQ domains
+pointing to devm-freed port structures.
 
-Replace u32 index[2] with a single u32 index and assign pcie->index
-from it.
+Fetch port->irq before creating the IRQ domains, guard port->irq > 0
+with synchronize_rcu() between clearing the chained handler and handler
+data in mtk_pcie_irq_teardown_port(), and invoke
+mtk_pcie_irq_teardown() on the probe error path.
 
-Fixes: 149fc35734e5 ("PCI: layerscape: Use syscon_regmap_lookup_by_phandle_args")
-Closes: https://sashiko.dev/#/bug/linux-8ffdafa5-5a21-45d2-be37-1b51f2bf47a8
+Fixes: b099631df160 ("PCI: mediatek: Add controller support for MT2712 and MT7622")
+Closes: https://sashiko.dev/#/bug/linux-883b688b-ee6e-4096-8297-7bb6fe1df17b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -105,38 +105,117 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/pci/controller/dwc/pci-layerscape.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/pci/controller/pcie-mediatek.c | 41 +++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-index ddc1868b7f0e..8b2e9d819768 100644
---- a/drivers/pci/controller/dwc/pci-layerscape.c
-+++ b/drivers/pci/controller/dwc/pci-layerscape.c
-@@ -325,7 +325,7 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 	struct dw_pcie *pci;
- 	struct ls_pcie *pcie;
- 	struct resource *dbi_base;
--	u32 index[2];
-+	u32 index;
+diff --git a/drivers/pci/controller/pcie-mediatek.c b/drivers/pci/controller/pcie-mediatek.c
+index 788396fe9c43..c205737fe419 100644
+--- a/drivers/pci/controller/pcie-mediatek.c
++++ b/drivers/pci/controller/pcie-mediatek.c
+@@ -542,7 +542,11 @@ static void mtk_pcie_enable_msi(struct mtk_pcie_port *port)
  
- 	pcie = devm_kzalloc_obj(dev, *pcie);
- 	if (!pcie)
-@@ -354,13 +354,13 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 		pcie->scfg =
- 			syscon_regmap_lookup_by_phandle_args(dev->of_node,
- 							     "fsl,pcie-scfg", 1,
--							     index);
-+							     &index);
- 		if (IS_ERR(pcie->scfg)) {
- 			dev_err(dev, "No syscfg phandle specified\n");
- 			return PTR_ERR(pcie->scfg);
- 		}
+ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
+ {
+-	irq_set_chained_handler_and_data(port->irq, NULL, NULL);
++	if (port->irq > 0) {
++		irq_set_chained_handler(port->irq, NULL);
++		synchronize_rcu();
++		irq_set_handler_data(port->irq, NULL);
++	}
  
--		pcie->index = index[1];
-+		pcie->index = index;
+ 	if (port->irq_domain)
+ 		irq_domain_remove(port->irq_domain);
+@@ -552,7 +556,8 @@ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
+ 			irq_domain_remove(port->inner_domain);
  	}
  
- 	if (!ls_pcie_is_bridge(pcie))
+-	irq_dispose_mapping(port->irq);
++	if (port->irq > 0)
++		irq_dispose_mapping(port->irq);
+ }
+ 
+ static void mtk_pcie_irq_teardown(struct mtk_pcie *pcie)
+@@ -658,12 +663,6 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	int err;
+ 
+-	err = mtk_pcie_init_irq_domain(port, node);
+-	if (err) {
+-		dev_err(dev, "failed to init PCIe IRQ domain\n");
+-		return err;
+-	}
+-
+ 	if (of_property_present(dev->of_node, "interrupt-names"))
+ 		port->irq = platform_get_irq_byname(pdev, "pcie_irq");
+ 	else
+@@ -672,6 +671,12 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
+ 	if (port->irq < 0)
+ 		return port->irq;
+ 
++	err = mtk_pcie_init_irq_domain(port, node);
++	if (err) {
++		dev_err(dev, "failed to init PCIe IRQ domain\n");
++		return err;
++	}
++
+ 	irq_set_chained_handler_and_data(port->irq,
+ 					 mtk_pcie_intr_handler, port);
+ 
+@@ -1262,24 +1267,26 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
+ 	if (slot < 0) {
+ 		for_each_available_child_of_node_scoped(node, child) {
+ 			err = of_pci_get_devfn(child);
+-			if (err < 0)
+-				return dev_err_probe(dev, err, "failed to get devfn\n");
++			if (err < 0) {
++				err = dev_err_probe(dev, err, "failed to get devfn\n");
++				goto err_irq_teardown;
++			}
+ 
+ 			slot = PCI_SLOT(err);
+ 
+ 			err = mtk_pcie_parse_port(pcie, child, slot);
+ 			if (err)
+-				return err;
++				goto err_irq_teardown;
+ 		}
+ 	} else {
+ 		err = mtk_pcie_parse_port(pcie, node, slot);
+ 		if (err)
+-			return err;
++			goto err_irq_teardown;
+ 	}
+ 
+ 	err = mtk_pcie_subsys_powerup(pcie);
+ 	if (err)
+-		return err;
++		goto err_irq_teardown;
+ 
+ 	/* enable each port, and then check link status */
+ 	list_for_each_entry_safe(port, tmp, &pcie->ports, list) {
+@@ -1295,6 +1302,10 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
+ 		mtk_pcie_subsys_powerdown(pcie);
+ 
+ 	return 0;
++
++err_irq_teardown:
++	mtk_pcie_irq_teardown(pcie);
++	return err;
+ }
+ 
+ static int mtk_pcie_probe(struct platform_device *pdev)
+@@ -1337,8 +1348,10 @@ static int mtk_pcie_probe(struct platform_device *pdev)
+ 	return 0;
+ 
+ put_resources:
+-	if (!list_empty(&pcie->ports))
++	if (!list_empty(&pcie->ports)) {
++		mtk_pcie_irq_teardown(pcie);
+ 		mtk_pcie_put_resources(pcie);
++	}
+ 
+ 	return err;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
