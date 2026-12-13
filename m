@@ -2,62 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4417606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C27A606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xxVdexrn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFVBy3Ms
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OFr44n3E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAxSgVB0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=81vyUf1RvqdYU+Xwqy0JzQW6oDF9p6ceNHxCSHgeAyE=; b=xxVdexrnaME7f/
-	J4ILAw+21NpNpW8mDTd5Z35QTRyedv8++l0t9ZxozuEGWw13wIgb290zvc0VtFTHJGUjko97zz1sw
-	CQLvGu8qnNd89+4IoIfYsXoQI7kLOeB/ysJPoimvXDRvUZ2Q171rciBZup3DpO7RAcHNmJjDGownh
-	PYTF+5D4u3ix1FtQB7ytIb0fJkJxQuhbICz8bZ7ZU42Cnkl8e20Cl2YwYHNJWDN6sjOVsBTbL8fgo
-	NAeIqxdDUrwB87UZzHqTde9XyFbeDCrFSqEjUrdWMt9G+auJjeC5DxMKv8RbpxuSQz+NHGmht1KoJ
-	MmsvrGwJ9RrPPIJu1m3g==;
+	List-Owner; bh=97qmU8e5hBy+4UqlzJAFdXidvQZSGo5ODvqgWRbYhR4=; b=OFr44n3EON1jF5
+	LrgTRjg8mL5TbsKpizOzKlIey7qKEuSBBzb0bElBqDyWWb9hqt1/cPH2FqL1dgDes/NIGkw6+nSNG
+	39PRY7uuX32wnZAbZTlUtlWEUbR86VprjkVssuA4dfnM3sJ0Uy+OiXuD0lew6EqpxxSARsPWB4k6b
+	Xk1IkJBswLxk349AUAwBovleb7E6Z8gJ/nMRS9XwcoxVwaJ3HhhsdRejuN3zfvLr63F4NehNZ12V0
+	0/ECVLU2llZ01vZxXwSBzDtmvyH4qQbKHjKQGEjhTf8cWuvriJKuljBYF3KonZkW3xSuplNtwICnQ
+	vENfSOmGqsP+nKvLuETw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0N-00000005ePG-1I2D;
-	Sun, 13 Dec 2026 20:17:11 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcq0M-00000005eMh-2D1E;
+	Sun, 13 Dec 2026 20:17:10 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpzv-00000005eB7-0mwu
+	id 1xcpzq-00000005e89-15aE
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:43 +0000
+	Sun, 13 Dec 2026 20:16:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EB989410EB;
-	Sun, 13 Dec 2026 20:16:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7D11F00936;
-	Sun, 13 Dec 2026 20:16:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B1014609FE;
+	Sun, 13 Dec 2026 20:16:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71391F01562;
+	Sun, 13 Dec 2026 20:16:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193002;
-	bh=81vyUf1RvqdYU+Xwqy0JzQW6oDF9p6ceNHxCSHgeAyE=;
+	s=k20260515; t=1797192997;
+	bh=97qmU8e5hBy+4UqlzJAFdXidvQZSGo5ODvqgWRbYhR4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kFVBy3MsC0N8Vom8if9sNOTKFZwphjjlCaxKuRVXGdbGUFy0nQaU4mI5Jv57nZvXx
-	 vjtTFpsGSVO7/5//DTJnhi3FTkkpqV2+Z3zxEkvLuBtGB5JOPvypoZyG++uJe7Is0k
-	 IK+kMMBjWRh+wvAEvoFqcEy7LLSxmU+NRCN3MPQ/Y8XhMG3NkBdjhNXf97y4RPPsjr
-	 HAmQ95ATh8yNm1nwaZ2BKOXqbKamRRPmLacXmrCaYsYXuiCmEXC6FPUUXH5AflvUD3
-	 zE55phygNHXQQ7l3UcMhaRsZSgxJn2o8gulCPofcUvkh+gCFz0m3jE7QzV43jCC0WI
-	 1lj9vrLzyxI2w==
+	b=hAxSgVB08KyRGZVgEfEZqF71dsPVbbbMdw284Tt08NnBxXv2NhbuKr03OTh3Qbpvc
+	 SKZwi1WlzVopupnYhZD7zt7PMhyy7FIUgfF5RyGBGLPODKwVQLPJM3dyDmGvcb1cGB
+	 UVAXhjhVxPLAxqfprGsWCDbZGOwCjA1s/pVZoTMNf/idOrySVPNZGOJ2zLG6kANh+8
+	 zlZuJqEFbTcSxX/Y/jS6yF37hd0jB6vB+xiyLW0DPJCoHpT00+D+NdI+YsQ5KQVs5D
+	 C0wjkioTvVwpLYl/8oGUaPwMHx+b+Og6V18A9rnY3BkoDImXbypepD9nYi9bCRKohr
+	 es9plQm4NZNBA==
 From: Will Deacon <will@kernel.org>
-To: Robin Murphy <robin.murphy@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Leo Yan <leo.yan@arm.com>
-Cc: catalin.marinas@arm.com,
+To: catalin.marinas@arm.com,
+	Ping Li <leeonion.muyu@gmail.com>
+Cc: mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v2] perf/arm-cmn: Terminate the discovered node array
-Date: Sun, 13 Dec 2026 20:15:40 +0000
-Message-ID: <179717768832.1310991.18103888036243579605.b4-ty@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: boot: handle all compressed image formats on install
+Date: Sun, 13 Dec 2026 20:15:38 +0000
+Message-ID: <179717940225.1330944.3732323018532656639.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207-b4-arm_cmn_fix_node_sentinel-v2-1-a0214c47d880@arm.com>
-References: <20261207-b4-arm_cmn_fix_node_sentinel-v2-1-a0214c47d880@arm.com>
+In-Reply-To: <20261119041945.3624785-1-leeonion.muyu@gmail.com>
+References: <20261119041945.3624785-1-leeonion.muyu@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -80,21 +79,21 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026 12:31:54 +0000, Leo Yan wrote:
-> Discovery writes a child's type into the next free entry before deciding
-> whether to keep it. If the last type written belongs to a skipped child,
-> the entry retains a nonzero type, so node walks can run past the end of
-> the array.
+On Thu, 19 Nov 2026 12:19:45 +0800, Ping Li wrote:
+> "make install" installs the kernel as vmlinuz-<version> or
+> vmlinux-<version> depending on whether the image is compressed,
+> but install.sh only recognizes Image.gz and vmlinuz.efi as
+> compressed.  Any other compressed image that can be built and
+> selected via KBUILD_IMAGE, e.g.:
 > 
-> Clear cmn->dns[cmn->num_dns] after the resize attempt so that node walks
-> encounter a zero type immediately after the last retained node.
+>   make KBUILD_IMAGE=arch/arm64/boot/Image.lz4 install
 > 
 > [...]
 
-Applied to arm64 (for-next/perf), thanks!
+Applied to arm64 (for-next/boot), thanks!
 
-[1/1] perf/arm-cmn: Terminate the discovered node array
-      https://git.kernel.org/arm64/c/194677382222
+[1/1] arm64: boot: handle all compressed image formats on install
+      https://git.kernel.org/arm64/c/8aea7ef6d6d6
 
 Cheers,
 -- 
