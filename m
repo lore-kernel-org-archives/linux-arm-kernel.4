@@ -2,102 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81AB5606C42F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C180B606A687
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D4kmtfDn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWMDD2w9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vB+d3wOf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=heB0rKVK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=; b=D4kmtfDns7iSCZCHasNP3Uv+t2
-	mVYlWNbyCsQPw/pVuci92PZ3xATcsYX9dLLsdd488ba9c+6feeoC3EnPDz6w43YBWw2sO+fyOsAl4
-	NNQFALCHzgmJPYeWt0WLK03ZWGWEII9Q+V+irADfWowsF4kks6XS/Gdzq6BpyZgzHTMt8a5McgYXG
-	/SogbPdu0XvYI/40325Q5yT4xkwsxehwQXc4rZgs6Ucg6pfpTn+f8L4cNf0Ncxe1BajilDPquyxMO
-	wmGDqP+gtPZCA+M8Mm7zpu1q+o6jGFyfL4f/SXQLCBUx4odS97xRc9VxHkkNWnAvIbBxn+9mSv6UY
-	/AC92z0w==;
+	bh=1w4httlSeiu8UstLrxDq53VyoC1fjccuM2/zG78KNNA=; b=vB+d3wOfiCdSk3IFqHVmHK+z94
+	HY4E+zlkh1z3dTqnoxEkrud4etUA6KGe7zxndQmp4wkv14QZgGDyfhasuDm3Adv/6XkcpxFItAePM
+	SsEtyhs6Y2DCceqQt7Tq/TmSdW3Z6Js+s5u5uhv1raK6isu95tvvB07pUq4VcVCjhJH4uWHWAbPjI
+	q+G/4kXa42wa/oaG0KnN7mpLFve728nK2VEepyiW0T8+NKsryTEH2O4S9phkoTKFF4NeyvHgk9Khp
+	Z6ivAFNC71MIiv2GmASEd73fE8RW/4/hK+iPxo9yaBYahL1n+q+TWTllHgcnB7W1zCWUuDVvLzZAT
+	fEQG3L+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf25-00000004B2A-2K1o;
-	Sun, 13 Dec 2026 08:34:13 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcf24-00000004B0A-1UBK;
+	Sun, 13 Dec 2026 08:34:12 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf1V-00000004ABa-0IkJ;
-	Sun, 13 Dec 2026 08:33:37 +0000
+	id 1xcf1P-000000049z6-1GoG;
+	Sun, 13 Dec 2026 08:33:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6C5A140761;
-	Sun, 13 Dec 2026 08:33:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CE52540712;
+	Sun, 13 Dec 2026 08:33:30 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150816;
-	b=xt9JrXnlXGOAH79FewFpca8uNGvFKznZL5MjB9edYsRJ21qxU73eGNr2aswv+1bmyCYR
-	 O3vpduV9nhkuGkyscnPTFXCy6l4ydOzQfeVb/FZTnEHfGEwec2qNbbOwLWg9v4D5dnTpQ
-	 RjTJd6LXdPQL+Hm12bMxvOFd/YBAky6Ls00OeUEwf8E/4hDJU4cd+0eyj/jCtT7VChiXA
-	 Rp1koonZDzRpiDGnygSyXrLZDc9BUGdgJz9OXjE5wETl21jmpo3Ml9c8W7ZzrhBz6q/V/
-	 kWju+EZjU5kB4qe+lV0RJMXiF9QB2KlbyxPmvU0XgJUVJIQZvw+wwRHR8LV+dSim9ug==
+	t=1797150810;
+	b=wkW3WJgFSxZX+FrhocPqrl70ZVifpuEaiV/ZILVZocDP9gNDBquj8tBXtXs8iG/BGvOB
+	 A6gD3oVAG6ajHAneEv60KwAuOYQ+mMZH78c9kVE/z6doTdcOhqO68VBcE5gN7ZVbiFlhM
+	 xjKjlcU/t59tFOE1sekcoATUTsJHlOvfwk074VVNkqLTeYQWfTOzElzLBqotLpjJg1+fg
+	 y2wwz3tir73eH0953IL5QnrLpJdTlPa3euSmjm67I77qYSftYsBF58a8KE7TEwst3VCt+
+	 FFEcgdn1+0DNC1JgHVN1s+Di41K9yWveundn+gANrHR3SiPMmOYyPdp0Ke0gHhuLGOg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150816;
+	c=relaxed/relaxed; t=1797150810;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
-	b=RVMZTc1Y9zpjEdkucHdMjKbgNtI3YjXnyQu8BODAtgX0vKWvjzFtarzjghEgqxyJQBLr
-	 PmZNu81JY2CBh1gwzGURu/A/ZoTv4/xc5RMbZnacN6zgl3QaX12Cs7NlSPefMPwtS0T+8
-	 VIybl1B+s7TiBEeTszmwBx8eAUkW++FqUeW8GrhthoBhKU/oRPfV5+sIs4V5+98viJpqc
-	 VEcY0AGi0cUbenkRsMbWi+Zp1VVihGBiPYXHoIOcX0i5VPPp0u+Qm/HtFbW6sKDaJXUGa
-	 abBs8V4WeselSjmZ9C4XblVXmxvcG9qjYJkKhgyqosrge+Il02Ec88YlscKAVyMIKdA==
+	bh=1w4httlSeiu8UstLrxDq53VyoC1fjccuM2/zG78KNNA=;
+	b=ZyhQ/pSAp4Ld6YDT2RFzISL1gu+P6n4eDvoEkAv/UAsj17HbTW9QK+R9Paos27dD9Qng
+	 sZ6O8Pf1DcDs071METJBXb8EvDCHFrCsG1q6x7tryEYXTs54To0p6TCy4jhG/ut9qDqkj
+	 QJNyYaDnIfLBeHECmA4p0/dFOOLk0oI33kB+T6BQbGEtJ6/q1EUEnsBE8FuNzGUg4tQns
+	 cIxPrCMu7VrlF8kGDk+rbH27F9Oaoo7eLpCzdGQmjl/YoyAa7IXDss0ChDO/l6alf9SGe
+	 xege/6IaqSxTrPub3fIvqlRoaJuKJVr0FYXo72scWi9T0ldr/es9og5Xr6FJFdzh0hg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1731B1F0157F;
-	Sun, 13 Dec 2026 08:33:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2F73F1F01801;
+	Sun, 13 Dec 2026 08:33:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150816;
-	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CWMDD2w9lbXoavwSME7H0phpVTMcR2wWsbQZ9O7W9bB6prL/S9Sl5nXGItfgQGyZe
-	 xHN2IL3qAooBkiHms4gf+1lUrnfG01BNuzgRSByJhOmO49sUgnia4BdhJFJjiIlMEc
-	 8Xnylknb5pPGAjQjE3kHVIaEnZPL+07O51Q+CvgpmQOmaVC1OX8/qDLmlVNkcVWmG6
-	 9GHU4I5a2BMOvz2GvPnHTbSzCWF8LdruHbgR12aRoDH9qcXFZVynL+W4RMXghJWbc+
-	 cPuKJooIxykt69vo89Zzitp/asuNFhf7CIZq4571R9T9Sh50bNQIulanolA1Sq2/SP
-	 FPdOrMtyRcRmA==
+	s=k20260515; t=1797150810;
+	bh=1w4httlSeiu8UstLrxDq53VyoC1fjccuM2/zG78KNNA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=heB0rKVKMYAaJ4qlX1PEnRjrdVvCStAAY1hso07qf5+86+EFP4GCiAbTjJsF98SzH
+	 S3Igcmf0xHzARXp3HA2VYti+JKefp6/enFTvFBATtNxR+nglwBgBB+XIAVfkR3/YZB
+	 DDUeGOUIwZMWG3bwKd0egx1mlkWvtDzFsfcoElQcysuKQ6aKlr5pA6AXc6vZjSC9nf
+	 jukvBfM1VtWUs6Qg0+b94NAN0UIFIQVLtDNZ+yzv2p784PKg+5qwy7mrt8exwvcjoS
+	 iAHyCxHJTdDwZZnSBGDx71X+T7z1JU/Ash9OEGvvBV5ua39YJey3fxAnxMIrgaWR4c
+	 9hN363LLE++2Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 982DC532C6;
-	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AF42E53245;
+	Sun, 13 Dec 2026 08:33:29 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:33 +0530
-Subject: [PATCH 2/3] pinctrl: mediatek: eint: Size the instance tables by
- the highest index
+Date: Sun, 13 Dec 2026 14:03:29 +0530
+Subject: [PATCH] dt-bindings: cpufreq: mediatek-hw: Allow three performance
+ domains
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pinctrl-v1-2-1fa6a7131699@yahoo.com>
-References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
-In-Reply-To: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqAIBSF4a3EHSekPZC2Eg3MrnUbmGlFEO09r
+ eEH5/w3BPSEAdrsBo8nBVptBM8z0LOyEzIao0EUouGCl0ylOdPuMB43ZhopBlXVpeQa4sd5NHR
+ 9va7/HY5hQb2nCDzPC+xLL51xAAAA
+X-Change-ID: 20261213-aries-cpufreq-f682ba45381c
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ Hector Yuan <hector.yuan@mediatek.com>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150811; l=1418;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150808; l=1188;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=c6ovbZRRW+/AAYDjfkDsw03l1pZ1t67hPZDfsDQa06g=;
- b=NNCpo73lsjl1okP+eOYeHVcLitL6xYmx9hO3qkUkvWZjfni8qAgcForL0EqiAsLvtaQaa8X/m
- k3ZolKETLBnCP8KdQlQrNanlpzhgc0UeVYxCfxHSVk4FqnP1Lg6ap6g
+ bh=u+Qv0YysBcWNapU55ArRpWiGeF3o9LtIo+VtX60qKQM=;
+ b=pz+TDrPXAjVbyL66Cj6AnyT7fwxE5ffKeCMA4yDmn2y9psgAzEo5Jw/QLT7oyTdmeXjwZ4x4S
+ x+vNo2A2J8rDIWz6OWUXJWaXa8k55qK3gAV8aoE2/NVfpV6zyssGtTh
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -125,42 +129,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-mtk_eint_do_init() sizes the per-instance pin tables by counting the pins
-of each EINT instance. That assumes the indices within an instance are
-contiguous, which they are not on the MT6983: its instance 4 has eleven
-pins, with indices up to 17. The pin_list entries of the highest indices
-are then written past the end of their table.
+The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
+Cortex-A710 and Cortex-X2, each with its own frequency domain and its
+own register range in the CPUFREQ hardware.
 
-Size each table by the highest index used in the instance instead. Nothing
-changes on the SoCs whose indices are contiguous.
+Raise the maximum number of register ranges to three.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pinctrl/mediatek/mtk-eint.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediatek/mtk-eint.c
-index 1ee1ec309f38..18a9f3796ae9 100644
---- a/drivers/pinctrl/mediatek/mtk-eint.c
-+++ b/drivers/pinctrl/mediatek/mtk-eint.c
-@@ -557,7 +557,13 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
- 			inst = eint->pins[i].instance;
- 			if (inst >= eint->nbase)
- 				continue;
--			eint->base_pin_num[inst]++;
-+			/*
-+			 * The indices within an instance are not necessarily
-+			 * contiguous, size the per-instance tables by the
-+			 * highest one.
-+			 */
-+			eint->base_pin_num[inst] = max_t(u16, eint->base_pin_num[inst],
-+							 eint->pins[i].index + 1);
- 		}
- 	} else {
- 		size = eint->hw->ap_num * sizeof(struct mtk_eint_pin);
+diff --git a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
+index d0aecde2b89b..3cb32c1a84b8 100644
+--- a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
++++ b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
+@@ -20,7 +20,7 @@ properties:
+ 
+   reg:
+     minItems: 1
+-    maxItems: 2
++    maxItems: 3
+     description:
+       Addresses and sizes for the memory of the HW bases in
+       each frequency domain. Each entry corresponds to
 
--- 
-2.56.1
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-cpufreq-f682ba45381c
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
 
