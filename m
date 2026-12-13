@@ -2,98 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9057C606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3FB606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D+FlYopH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VjMYAwQE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GusHw+40
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QejjYcu5OHLFF9Kd3g5XtIaMErZGUBVF7h/gqY0ikCE=; b=D+FlYopH6OJMCK
-	2U0XobflhN7xL7QpoJHcVqPNN0DGPttsEkqTeqhjdZIspnMkLj5xUs0HFOEwFhxPlgLbMbfYCvEKw
-	v31+M1F3uZd0zCvcK6MrcjRszbcJR80pryJW8R9U3QVVkKVJSnTCOhTPby3B8TdMfSw9ZMc6YGD5h
-	7raqwwxaTG5sBrMDcD52UzokL9reOPHyY+UICFVxNMYBiH8AIgS+0Qf5afnMphpPSW7/cq7IpTgdA
-	bYji/yGKH8kD42kGls7BDwS8GAorRAuMyvViD4oN9l4Kuex6D1d4alVoRwfsZzhmo08cWryzHGHzQ
-	z4nHQJ2s+kpihLQwSvAA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cLWrRlobzlbwIFmeeAmrVNN2SMrd+FCCgDV5fEfxsBE=; b=VjMYAwQEJU+VIfveQVuQwjr6FP
+	r6CmyrBBuBRlhXYSJ+kbkklvJrhkQ/RLjQRG56EHHYMHaYiYu2blmdlrlC9/ZsDCjhd3+eH8nvi96
+	NrQbyBji1jdfaHd2REhVaE4IuXqqsy46P48H0yDUtRohAWx+FsdPgOO3g9q4wdxIaMIcFJO9R+1Z6
+	z+cHJIHcTaCI0W2foFL+D+/9Jbubfs8mt0NKZoYC63Y+sQiLq2lKgztUsvheOEMAg9/0dm7cVmdNX
+	CxHrN+gqounQy1B4wxlTerZYAJXzKLcmZCmdAQa3CR+VLmT56z9cyA8RoYtd/BYqnA7KIxHq51l+h
+	SzF6QRyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchiY-00000004hh6-29rY;
-	Sun, 13 Dec 2026 11:26:14 +0000
-Received: from mail-wr1-f51.google.com ([209.85.221.51])
+	id 1xchih-00000004hnC-32VU;
+	Sun, 13 Dec 2026 11:26:23 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchhg-00000004gbd-3X3L
+	id 1xchid-00000004hku-2tLn
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 11:25:23 +0000
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1662587f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:25:20 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161119; x=1797765919;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QejjYcu5OHLFF9Kd3g5XtIaMErZGUBVF7h/gqY0ikCE=;
-        b=X+GjAik1qsgL4bsApcGIrJHtPhABjDQqowbT3FjYFSRts3E5o/yKiopXhcla8jYXmk
-         tFJs0+zeAUxF5N+sTbXRbkZiZnAIEjE9vXkOAIUMEoDK8eSUDcIcyYy1fpgaIUllrSYJ
-         77c2752S+cMkVg4HoTMqbmxSofMW8JtLn1PEclJJafKT6wCisosewgHj1RcBtykl7K9Z
-         YLW80P3ZQegVlj9oYmFgn6QHi8ECmI3bECxqRrTg822dzbM1rGpDoq0TZ4uxH5W7s+8t
-         iSNNGWjxMWwGl0PHXIHhHPjDe7HT1V68rv7vmC0rfcQK1i0TW+4ZCAJR6S1aBEffPRjz
-         RIaA==
-X-Forwarded-Encrypted: i=1; AL+hErHEQxV/T6hpPFzTpwc6ae2z3+ZJJ/FHl4VSCz/S2ejDjAK9us7bxIeBPh/9f7BA4x2EEyjtosCOt3PhYJmUKEOF@lists.infradead.org
-X-Gm-Message-State: AB4q+uFbCv6ABR8oPMWiF04wzMP0M/oErreW5NTdQ2cNK/jWSGmrAskN
-	/MrI7zCOb0prbrjCFAG9JokGRmmpOsbcetGKVZJ7jnzIiCyIW3OGrcvq
-X-Gm-Gg: AZFdTZcinO2WQmrIxZB1dqGLz5GPGrtxiWNzFIfBrDXqF2zA6C0K5mjLcHLiL4prGUn
-	585cAamw0YuiRhjgVYLIMaV2HKI+rpsTGaR8RzGsg+ysvV8yVf7he2VwNxBRBrq6XXb198eYybq
-	xCOOyp/ijP8hCBWTxJeKv7MejgTUF+jAGKGo34ihNMcrUOuizf/u18btZUfcYny77gCIxfz/lBw
-	jDnau6jrEviRswyCLlLS4KFXJ+OtXG/H0xQCSszV3s/wKEb4T7Ye1K0TesQK4nZusftdyzgocbU
-	0tG7CaaAm7tRpoE+I3pmszy4NEgDnQXjIY6hLzWn2afT8w+n3OjQL+ghbHP/uXUa93vdMWnKFEF
-	yv4qNREzz6vMhrO4DiRaJs9a3ix+DJgj7oRd1mKxVhDdX+WPv9pG9uGfxjtBWHHk1gUueZjR2Qu
-	GQ3l0+1SZ9kiO4sFf+RhyoCBLeDTfVmqZInMAZGKA0lILieQRtVWXLQbYFp4y9P1WhqNePuz9UE
-	y0SZbbPzNGc+Y90ndd087T5i5pGEF2mrvUbMecTl+zVtKW1FR08zN0YV7qQjcb/lb/kfKhooJJh
-	96VEp1QMFoJUH9x1dKSnu8v9yHgDVaimDxZP3Gl+u7Qvq9lRGwauj5Beor2KgH6gpg7ozGsAnE4
-	ze8MgIuy1UDzFf6ub1rE9b65b
-X-Received: by 2002:a05:6000:2506:b0:48d:ff71:dd87 with SMTP id ffacd0b85a97d-4e4e54927a9mr7485079f8f.17.1797161118869;
-        Sun, 13 Dec 2026 03:25:18 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:25:18 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
+	Sun, 13 Dec 2026 11:26:19 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5DC41410E4;
+	Sun, 13 Dec 2026 11:26:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AB71F00936;
+	Sun, 13 Dec 2026 11:26:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797161179;
+	bh=cLWrRlobzlbwIFmeeAmrVNN2SMrd+FCCgDV5fEfxsBE=;
+	h=From:To:Cc:Subject:Date;
+	b=GusHw+40JWYH0ujeFpQ6QmqSx8G8aBZpikcEawQs33NkbjhZniHKSB10O4OMpgYq+
+	 PNiW+b+4SPn72MKSgfDxlIf5hKTF2ZJdS7oLlaP1EvDfod+rxDt0Wi42Si+hKb5C7q
+	 mgtyJxSgv+xpSGVrMVYoxVAtRScZx9O/WQDOLrLwcHSA2or9TxjC4B6FZQJYmQWmhn
+	 NxClTBxzlUEpc8vj+YUxmyjfuHIdUCJCFUyJeMzuGumTcRF+G/BQ0++HUtb9hlJREG
+	 UdXuiZuF2ZteGKOFSeWFsP3PcwgxDE98euB4QFVeHJKLs/n12G8qYDFGxsHKgmu5Cx
+	 9xIh/y7clGHcA==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 09/10] clk: meson: t7: add a rate table to the PCIe PLL
-Date: Sun, 13 Dec 2026 11:25:08 +0000
-Message-ID: <20261213112510.961141-10-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213112510.961141-1-tanure@linux.com>
-References: <20261213112510.961141-1-tanure@linux.com>
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Subject: [PATCH net v2 0/2] net: stmmac: Align DMA buffer sizes to 16 bytes
+Date: Sun, 13 Dec 2026 19:26:04 +0800
+Message-ID: <20261213112607.477267-1-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_032520_997470_66A51326 
-X-CRM114-Status: GOOD (  14.70  )
-X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,54 +75,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PCIe PLL of the Amlogic T7 has no list of the rates it supports,
-so every request to set its rate, or the rate of a clock below it,
-fails. A device tree that asks for the 100MHz PCIe reference clock
-with assigned-clock-rates gets an error in the boot log when the
-bootloader left the PLL at another rate. When the PLL is off at boot,
-the request is ignored without a message.
+Hi,
 
-The PLL runs at a single setting, written when it is enabled.
-Describe that setting, as the G12A PCIe PLL does.
+This is v2 of the two standalone fixes aligning BUF_SIZE_2KiB and
+BUF_SIZE_8KiB to 16 bytes so RX buffer sizes fit within their respective
+descriptor fields and satisfy the 4/8/16-byte DMA bus-width alignment
+requirement across all DWMAC cores.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- drivers/clk/meson/t7-pll.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Patch 1 aligns BUF_SIZE_2KiB to 2032 (2048 - 16), drops the unaligned
+2047 workaround in ndesc_init_rx_desc(), removes the broken RBS2
+programming in ndesc_rx_set_on_ring() (where RDES3 never has a valid
+buffer 2 address for normal descriptors), caps dma_buf_sz to
+BUF_SIZE_2KiB for normal descriptors, and keeps ring-mode TX buffer 1
+at FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) (2047).
 
-diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
-index 0a622f45fa36..029bde5d13ee 100644
---- a/drivers/clk/meson/t7-pll.c
-+++ b/drivers/clk/meson/t7-pll.c
-@@ -312,6 +312,12 @@ static const struct reg_sequence t7_pcie_pll_init_regs[] = {
- 	{ .reg = PCIEPLL_CTRL2,	.def = 0x00001000 }
- };
- 
-+/* Keep a single entry table for recalc/round_rate() ops */
-+static const struct pll_params_table t7_pcie_pll_table[] = {
-+	PLL_PARAMS(200, 1),
-+	{0, 0},
-+};
-+
- static struct clk_regmap t7_pcie_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -339,6 +345,7 @@ static struct clk_regmap t7_pcie_pll_dco = {
- 			.shift   = 29,
- 			.width   = 1,
- 		},
-+		.table = t7_pcie_pll_table,
- 		.init_regs = t7_pcie_pll_init_regs,
- 		.init_count = ARRAY_SIZE(t7_pcie_pll_init_regs),
- 	},
+Patch 2 aligns BUF_SIZE_8KiB to 8176 (8192 - 16) (also ensuring
+enhanced ring-mode dual-buffer 16 KiB RX stays within BUF_SIZE_16KiB:
+2 * 8176 = 16352 <= 16368) and caps dma_buf_sz to BUF_SIZE_8KiB for
+enhanced descriptors in chain mode so MTU 8151..8162 does not allocate
+unused 16 KiB buffers.
+
+Changes since v1:
+- Patch 1: remove broken RBS2 programming in ndesc_rx_set_on_ring() and
+  cap dma_buf_sz to BUF_SIZE_2KiB for normal descriptors in
+  stmmac_setup_dma_desc() (fixes Sashiko critical finding on ring-mode
+  RX DMA to uninitialized RDES3).
+- Patch 1: keep norm_set_tx_desc_len_on_ring() at
+  FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) (2047) instead of BUF_SIZE_2KiB
+  (fixes Sashiko finding on ring-mode TX spilling 2033..2047 B buffers
+  into uninitialized TDES3).
+- Patch 1: drop inaccurate chain_mode.c/ring_mode.c TX overflow claim
+  from the commit message, clarify that ring-mode RX buffer 2 for normal
+  descriptors was already broken, and document the 2033..2044 B
+  single-descriptor RX trade-off.
+- Patch 2: cap dma_buf_sz to BUF_SIZE_8KiB for enhanced descriptors in
+  chain mode in stmmac_setup_dma_desc(), note the dual-buffer 16 KiB
+  fit (2 * 8176 <= 16368), and document the 8177..8188 B chain-mode RX
+  trade-off.
+- Tighten commit-message wording on 64/128-bit alignment behavior to
+  match the cited DWMAC 3.x manuals directly.
+- Drop Maxime's Reviewed-by tags due to the code changes in v2.
+- Leave macro naming/style cleanups (per David Laight's comments) for a
+  possible follow-up outside these fixes; BUF_SIZE_4KiB (4096) does not
+  need to be changed as it is already 16-byte aligned and is an
+  intermediate step rather than a descriptor bitfield limit.
+- Link to v1: https://lore.kernel.org/r/20261208145335.2357050-1-wens@kernel.org
+
+Further plans:
+These two patches remain prerequisites for follow-up net-next work
+adding full multi-descriptor RX/TX jumbo frame support (and FIFO
+fallback handling) for normal- and enhanced-descriptor cores (including
+dwmac-sun8i), along with a few smaller standalone fixes. Note that the
+dev->mtu live-reopen fix and James Hilliard's RX checksum capability fix
+mentioned in v1 have since been applied. See the v1 cover letter above
+for the full background and overlap discussion.
+
+Testing:
+- Standalone testing with only these two patches (plus the now-merged
+  dev->mtu reopen fix):
+  - Rockchip RK3328 (ROCK Pi E, DWMAC1000 v3.50a, ring mode, normal
+    descriptors): verified RDES1 = 0x800007f0 (RBS1 = 2032, RBS2 = 0,
+    RDES3 = 0) across MTU 2000..2022, byte-exact ring-mode TX across
+    2028..2036 B Ethernet frames, clean RX pass up to 2032 B (w/ FCS)
+    and clean rx_length drops above 2032 B with zero DMA/IOMMU errors.
+  - Allwinner H616 (Orange Pi Zero 2, dwmac-sun8i, chain mode, normal
+    descriptors): verified RDES1 = 0x010007f0 (2032 B) at MTU 2022,
+    lossless RX up to 2032 B (w/ FCS) with clean rx_length drops above
+    2032 B, and byte-exact TX up to dwmac-sun8i's default 2048 B TX
+    frame limit (2044 B Ethernet + 4 B FCS).
+  - Rockchip RK3566 (Quartz64 Model B, DWMAC4/5): verified RX UDP across
+    MTU 1500/2000/2020/6000/8155/9000, TX UDP at MTU 6000/8155, and
+    bidirectional 32 MiB SHA-256 TCP at MTU 9000.
+- Full-stack testing on additional SoCs (Allwinner H6/H618/T527,
+  Rockchip RK3399/RK3568, Amlogic S905D3) and W=1 C=1 compile checks on
+  arm and arm64. Enhanced descriptors were compile-tested only.
+
+
+Thanks
+ChenYu
+
+
+Chen-Yu Tsai (2):
+  net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor
+    field
+  net: stmmac: align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor
+    field
+
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  4 +--
+ .../net/ethernet/stmicro/stmmac/descs_com.h   | 12 ++------
+ .../net/ethernet/stmicro/stmmac/norm_desc.c   |  4 +--
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 28 +++++++++++++++----
+ 4 files changed, 28 insertions(+), 20 deletions(-)
+
 -- 
-2.56.1
+2.53.0
 
 
