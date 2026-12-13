@@ -2,66 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7E4606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 02:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FF4606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 02:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tqm20tfg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8N/tABz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HePhGVee;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Y3hraZN1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cYSk00tOgYgQTfC2f2zCc/iM9um/rNHNAa56qcUfmy8=; b=Tqm20tfgpgZFpy
-	otW4qN+2ZPVfCCl2ONfnHtx8PSk0g7oCx0aEniTdzkuOH4K/G9wmotOt8O83Ik4UlMcvUGm2JHaux
-	HPgZ6vSw09ChIbY1Q8A8UuaJWrG2UfMtIr1ye9VFS144f+PMZ6DmgFLqcBB0DXQ7hdnSyIiMeikg1
-	q6Hg5SmcdKEFj1zJUzn6jYtTalaCJsq4Y3te5ClwlT4w75jZY8aOFByhDxZSWofzmCEj0uVLisp7E
-	PYcY8AJXWsbS24t3s6Phok+ZhFk3ipY5b+RXWmWS2K8LYDiNho66paXRlcI0o1DUBTRq9v5RZNrVU
-	CbH8KGi9WCUfKz8/5hrw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=oe0IPfergo28wwCI+t1i7LJd8CVburteSwIdpGJMgoE=; b=HePhGVeet+3OMOBUSHG3+WyLDP
+	WsGQywBfoYYygS3Oiy2E9/AxXiuCi2mprRrxtADfqVWSuXJQqgqrrW7lgtUz6KK23Nrn0yFxPI/Fx
+	Xl3IViZtiHEydMj5FVxjq6G1XVdRwsdWwq2tienkFqEtJssiTqi+EsKgGGuF2jPcqA7rtSHSBHP5x
+	5wVvqvgjSFReu778FqqVaNoygHZeoYI5ktCprS2eVuXONrkz7Az04CF/H5w5YP8k0tJ52rhA1RBKQ
+	hr9Jrm40VwRRE4r0lHqRVV+Z3ES3qekfWhWnIDBtbC4CPBT8Cu3pDU4Wh0XsE0vb7ZVmbP8EjtOc/
+	sa2GDljw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcZLo-00000003tCB-3S03;
-	Sun, 13 Dec 2026 02:30:12 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcZME-00000003tHC-008k;
+	Sun, 13 Dec 2026 02:30:38 +0000
+Received: from m16.mail.163.com ([220.197.31.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcZLn-00000003tBk-0fw6
+	id 1xcZMA-00000003tFu-0SvW
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 02:30:11 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 87CEA4488A;
-	Sun, 13 Dec 2026 02:30:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688391F01562;
-	Sun, 13 Dec 2026 02:30:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129010;
-	bh=cYSk00tOgYgQTfC2f2zCc/iM9um/rNHNAa56qcUfmy8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Y8N/tABzSTYE7rX1RzQ7X4xyB7VMK1eZ+ogAQUJ1f12dTL6Y08ul2YsIlOGxR8q37
-	 7Cnb/6gJpEsCt52ZyBvp25Rqy5dk5Qu0PHChec9+sYGCmcIfZEmP1uEUbgD+lJT7xz
-	 jJKAq6eBGJqjVtzByzy/F8ShNDN5fTXZ76H2Ozka8bUFH5lm14xqlURBzxIoTXa+wM
-	 MgkHClhBCb3eppJv6uSQ4IL0pXZ5LD8YPcKSFu2uYx1s5Iw2ept5/x4stEGsoXd5kz
-	 bcTqGWuUe5cwN1DxEYWXN5NOcuitCQWxZP4T2agmOVdKNHNQVx+6tVxlNqRNLZLeuz
-	 9njkJgL319Y8Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59C093808236;
-	Sun, 13 Dec 2026 02:30:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	Sun, 13 Dec 2026 02:30:36 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=oe
+	0IPfergo28wwCI+t1i7LJd8CVburteSwIdpGJMgoE=; b=Y3hraZN1Ad1k6pFxP9
+	6QrzJ4w+boT1JUzGnNFOF4Vse3veApxu9sKmtSdo7ADaEjKZqSK4x7KfiHstavJL
+	5inAAtwYCugxNBmBE/dIjBywWL3CEIidNOcxpg4Y8SOSUHa1v2/W09BjkTc6MGyO
+	KRG2nHwMlp4KxRgtxbO7U4LOQ=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3f+Y1Ax5rUzVDNw--.52309S2;
+	Sun, 13 Dec 2026 10:30:14 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] media: s5p-jpeg: fix zero-sized downscale rectangle
+Date: Sun, 13 Dec 2026 10:30:13 +0800
+Message-ID: <20261213023013.36-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: stmmac: enable the XGMAC CSR parity checker
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179712900914.1592911.2220139850601437810.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:09 +0000
-References: <20261207080058.1529334-1-zxyan0222@gmail.com>
-In-Reply-To: <20261207080058.1529334-1-zxyan0222@gmail.com>
-To: Zxyan Zhu <zxyan0222@gmail.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
+X-CM-TRANSID: _____wD3f+Y1Ax5rUzVDNw--.52309S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWw4xtFWDZrWxXr4rWw4rKrg_yoWrGr17pa
+	1fKF9IgF4DW3yIvrsrXw47XFWYgr95JFW0gFWxCa42kFW5ury0yryjga4DuF4DG39YyF4F
+	vr10kryUCa4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j0zuAUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hYwbmseAzYNsAAA3b
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_183035_158429_EAAE669F 
+X-CRM114-Status: GOOD (  18.91  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,39 +73,106 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+exynos3250_jpeg_try_downscale() divides the source size by the width and
+height of the rectangle it is given:
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+	w_ratio = ctx->out_q.w / r->width;
+	h_ratio = ctx->out_q.h / r->height;
 
-On Mon,  7 Dec 2026 16:00:58 +0800 you wrote:
-> DWC_xgmac protects the safety-relevant control registers with parity:
-> parity is generated for each write to the protected CSRs and validated
-> on application reads and on a periodic safety read.  A mismatch is
-> reported through the CPI bit of MAC_DPP_FSM_Interrupt_Status, which
-> the driver already logs when it handles MAC safety interrupts.
-> 
-> The feature is selected by DWCXG_ASP_ALL, so it is present in every
-> ASP configuration that reaches this point (0x1/0x2/0x3); the EASP-only
-> configuration (ASP 0x4) has already returned above.
-> 
-> [...]
+It has two callers on Exynos3250/compatible (hw3250_compat, which also
+covers Exynos5420) decoders, and both can hand it a zero dimension.
 
-Here is the summary with links:
-  - [net-next] net: stmmac: enable the XGMAC CSR parity checker
-    https://git.kernel.org/netdev/net-next/c/e944fe7062b1
+VIDIOC_S_SELECTION(V4L2_SEL_TGT_COMPOSE) passes the userspace rectangle
+unchecked, so a zero width or height divides by zero.
 
-You are awesome, thank you!
+s5p_jpeg_s_fmt() on the CAPTURE queue with V4L2_PIX_FMT_YUV420 and
+ctx->scale_factor > 2 builds a rectangle of out_q.w/2 x out_q.h/2.
+out_q.w/h are zero until a JPEG header has been parsed (the context is
+zero-allocated and scale_factor starts at 8), and the header parser
+accepts a width or height of 0 or 1.  A plain S_FMT(YUV420) right after
+open() therefore reaches the same zero division without any S_SELECTION
+call.
+
+Reject a zero-sized rectangle with -ERANGE at the top of
+exynos3250_jpeg_try_downscale(), before any context state is modified.
+This is the error returned for an invalid VIDIOC_S_SELECTION rectangle.
+
+In s5p_jpeg_s_fmt(), do not fail the ioctl after it has already updated
+the queue state.  When out_q is not known yet, cap scale_factor at 2,
+which is the limit this block exists to enforce.  Otherwise the helper is
+called with a non-zero rectangle and cannot fail.
+
+Fixes: 3246fdaa0ac2 ("[media] s5p-jpeg: Add support for Exynos3250 SoC")
+Fixes: 5a71671af372 ("[media] s5p-jpeg: Prevent erroneous downscaling for Exynos3250 SoC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v3:
+ - Also cover the internal call from s5p_jpeg_s_fmt(), which can pass a
+   zero-sized rectangle before the JPEG header is parsed (Andrzej).
+ - Keep S_FMT successful in that case and cap the scale factor instead
+   of returning -ERANGE after the queue state has already changed.
+v2:
+ - Return -ERANGE instead of -EINVAL (Andrzej).
+---
+ .../platform/samsung/s5p-jpeg/jpeg-core.c     | 27 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+index 7670cc7..18dcfbd 100644
+--- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
++++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+@@ -1657,9 +1657,22 @@ static int s5p_jpeg_s_fmt(struct s5p_jpeg_ctx *ct, struct v4l2_format *f)
+ 	    ct->jpeg->variant->hw3250_compat &&
+ 	    pix->pixelformat == V4L2_PIX_FMT_YUV420 &&
+ 	    ct->scale_factor > 2) {
+-		scale_rect.width = ct->out_q.w / 2;
+-		scale_rect.height = ct->out_q.h / 2;
+-		exynos3250_jpeg_try_downscale(ct, &scale_rect);
++		if (ct->out_q.w < 2 || ct->out_q.h < 2) {
++			/*
++			 * The JPEG header has not been parsed yet (or it
++			 * describes a degenerate 1-pixel image), so there is
++			 * no source size to derive a compose rectangle from.
++			 * Just cap the ratio; the downscale helper would
++			 * otherwise be handed a zero-sized rectangle.
++			 */
++			ct->scale_factor = 2;
++		} else {
++			scale_rect.width = ct->out_q.w / 2;
++			scale_rect.height = ct->out_q.h / 2;
++			/* Cannot fail: both dimensions are at least 1. */
++			WARN_ON_ONCE(exynos3250_jpeg_try_downscale(ct,
++								   &scale_rect));
++		}
+ 	}
+ 
+ 	return 0;
+@@ -1703,6 +1716,14 @@ static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
+ {
+ 	int w_ratio, h_ratio, scale_factor, cur_ratio, i;
+ 
++	/*
++	 * r comes straight from userspace via VIDIOC_S_SELECTION.  Reject a
++	 * zero-sized rectangle before dividing by it and before touching any
++	 * context state.
++	 */
++	if (!r->width || !r->height)
++		return -ERANGE;
++
+ 	w_ratio = ctx->out_q.w / r->width;
+ 	h_ratio = ctx->out_q.h / r->height;
+ 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.53.0
 
 
