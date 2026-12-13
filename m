@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EBF5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E85606A32E
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:41:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DxKojHGM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFQaXfLu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=If/O3xdN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkMh0YBj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,90 +14,94 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2SwFxMSCeHIWCFd4y3cop0dECvcJqL/gjz1oS5+OMNI=; b=DxKojHGMCRDhwApXXeSF+M02m6
-	gnCxuv190PXrhWCOQt3O+RfzvXrm1kT+tzREZaJ6DREE/IhVMOQdMiPX3TS3G4FGTQUv8vIsiWa9v
-	VpSF3Lz1KBecU8wStTw3l5nkjK/cIJARn+ZHqphVTI+fs60gXUjvYxDAWTRagi91D37SWBAwhXann
-	3//28YAxeJ/BhiLGJPBcoK10Rrs9OrGKiwJO5nsiHAV+SICaijhf6OyOkhFJFy2npQv9V9wjTWW3t
-	r9EyZlL6y3F5bX7BY5XlkmW4nSycUpMAB00bHe7IJkT0cEQSyARNa/XnIxP+lEBmVMpn5dMIuqT6Z
-	QZCnrd8w==;
+	bh=1R38aJu5VWs7soJPx5/dglHpe9DzxoMw2b0h+SZKFeo=; b=If/O3xdNdzBaWGPATWubByXSdU
+	DsIt8S8fsoxoijZTWTtu/iPwFq6vFht5mTgJ/XjOvNkp1C4gmw4sxW0HQK98ydQXnsi04j1LNB0kA
+	qN1rJTPBnyyEGbMxPTPdbMAh48ax1T8HBHL+tGQ+b23QIU+LUPQC2QPAKxpWjyHdUYOGoFgwuEHDZ
+	DrAoOa7Ud5uQzO7HyNk85SCcYfyrqeGHJIRYkldXPnP3qPvC9qANNALmBDJp1OMkgrBAccgeoykv2
+	R0DuUM4vTYLXQvppOOciz0/NtVkvZTdyDgo4gqq9Bs7PsP9t96FcJUhKo6qx7oggGD9b0QtaTl0xt
+	ceskgFjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf8p-00000004LUF-3H82;
-	Sun, 13 Dec 2026 08:41:11 +0000
+	id 1xcf8q-00000004LUs-14IM;
+	Sun, 13 Dec 2026 08:41:12 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf2E-00000004BHe-3WxD;
-	Sun, 13 Dec 2026 08:34:22 +0000
+	id 1xcf36-00000004Cip-0tK9;
+	Sun, 13 Dec 2026 08:35:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 760BA4507A;
-	Sun, 13 Dec 2026 08:34:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DA1D34511F;
+	Sun, 13 Dec 2026 08:35:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150862;
-	b=egF/RXWhAxz2nsivTZ4YHrKsqrVWpC68yiVIohdwO97f58ildN6R/k4klOCt98zAk22v
-	 mrz3HxMtEGZ6ILfuh/tEW/PaAnt6Q2OTvhOTfrwNjXmeGvI7WKPqYsycv2iWzjgyy1Yv6
-	 QJTL6nFT9fS4VXIpS7hxaaGGZ1XtSuuG9HEqzvMiswRg8C9X17ivJh3t62WsO6J5BR369
-	 L3TZflzx1KLJdBkiEKKs6FkfptQRx7nQvYd8WVu1RtZByeSbRSe63O+ar1l+6PVwt+08L
-	 +5BOMYylSrCqNrj1V2JvZ06ys6DQr+JXZ4y+mCOeHSIF6l9dd/cJz8TJICis2YQd6Gg==
+	t=1797150915;
+	b=QJwrB4kcVJ+0il65k+uHkZB3X99Zw5acDuura3vAvlMr8TOaMkkU9TuobZ02CQwKkjT/
+	 d8B/GXTpjtHISM3O4FE7ptSMBCBK/rwkiftm1e42m7YkTJHWWh1cnyOPHQ4jrRJBnvYrT
+	 4sbBkKmFd3Rs9Z1+QctZVJNIqMQnK1ebdxxfgEiKldXy6SHTB07royWhXMADVD9g2u2Ep
+	 fTS/68NCj2nZ0L2KQ+RZZE3Ntuh5RM6OrqQwaab9UrCnFW7zkBVx05R4tvBGE3wNfqvcY
+	 K+4qygvvCDf+HJy242xhvhyn2sQ8qQH573h4s3ttHbF2tfl1ujsbxP616CfLBDlOvmg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150862;
+	c=relaxed/relaxed; t=1797150915;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2SwFxMSCeHIWCFd4y3cop0dECvcJqL/gjz1oS5+OMNI=;
-	b=ueKBCI0mpK107mvq4q/kdnCkbR4sBqjHEFuqY1zPGZgKiD4B3jCcwckfBF5bVxK+ztnv
-	 Oh5dqJU8ZBoXvH6/Fkaa6rYc2egnvDi5X84xfyyjmr3CJO3Qu64+qIjWHUazDq4oR7Xiv
-	 3mM8UX7BZbN7ECvoSjf+oAUFwMzJsMtyNbk79yX4kjthKW3x7S7y0PtOn6BXVczq6Yh14
-	 II7sVv4MIpNNgqw9Vy2ZMPwk0uGZHspjOTiyelziAgmasTzr3/eSvr5JecZIC/utV1SKv
-	 ZhXD8NLCYW6LdsEbVKkTtuQCj5Z9NFwwl9JO+G+TTYu9JgS1yIqbFZgTlq4YcXNq7Bg==
+	bh=1R38aJu5VWs7soJPx5/dglHpe9DzxoMw2b0h+SZKFeo=;
+	b=wU/pf10/dILCHpt5c4vBR07qXhPDp1tcVBPzHUw2RYZltqVMMUB8WMW/6XhgZx1a1+Uf
+	 q7unT0RWXDNTyGaH6UBW+90/NTffRcAXXxgWl8fYjOMzUfAc3tCgvv+EuoahXQMV+VjYp
+	 u3mLnqgMFJE8qpY64PFf1RjSxSP70nyApDquv6ZeLLaL3UAuudKk88M3Jl/Baro4G4q5j
+	 lm5md3dWfmajZsdXKK0exrNBmzi0VPu8RzeBpkx8a+hdM/AJaa6ZJnMg1n+Q4rJXmrsVc
+	 QQxF9DN5wdfUh+FxRKzituLBWWXRbwP+XqvAJois2FlQDkb1iDHd2uyywmn66+EQ9uA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1028B1F01569;
-	Sun, 13 Dec 2026 08:34:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 69AEF1F01570;
+	Sun, 13 Dec 2026 08:35:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150862;
-	bh=2SwFxMSCeHIWCFd4y3cop0dECvcJqL/gjz1oS5+OMNI=;
+	s=k20260515; t=1797150915;
+	bh=1R38aJu5VWs7soJPx5/dglHpe9DzxoMw2b0h+SZKFeo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BFQaXfLu+4xDUtt67PSdJLVAoOHt5qBlWdwIm8qNmzX34DoiTQJgwNfnHVJmc4Kfd
-	 C24jIC/OZbUFGiSF2cqV8EFcQK2usu40WlBKrGgBRGojvXEO/hE9A0wAsNkJ6EpVyt
-	 f4i1Pw48VeiMxAbYyXy553J3jG0nS7g6roYv+/nrQykRFNbbHQilzJ91Pt6Vm8KDxO
-	 lV9dmqfN19+xKKJp5qyK2zUIT6Q1ZshbT9i60ak5bYuNQElfs7XT1dDUt9d72fGhX7
-	 nvopnyW8M1dYSqFXx4+LMCC6k2ZGcQEZFPVgbHWaX3EWE1285EPM22H6TOrameHUna
-	 CFm1+RmUJw9Rg==
+	b=hkMh0YBjaJAqnIhg+X6knUZZ80Z346N94e7BX1cxs5ZghMvu3RTAxo9FM9gFp0/T2
+	 bPXBdomz4/sFWNblHhJfJQPQ787kTOlGPR8CCOnxRUyjnH4kx0k1WQTJEaFC/ciA+k
+	 MRHydM3Fy9TdLk2xENqtg1KycsBBRz2gWuYXXlKiE+r5bPfAHcaoIE/wil3MY3ftIs
+	 XFFBMb995WYxMokgn7n5G4NYxnRzcSrmb4nxqlP7JClsX6qoYEyeMl64RYDNI141H3
+	 hVdNouceh543wx6u0O1s6yeXSk9Yb3OOF49UTE/1aTpVeUDEz/43X2i1b94XghDF4y
+	 Q22wSikq/f9GA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9226F5334C;
-	Sun, 13 Dec 2026 08:34:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EB954533EF;
+	Sun, 13 Dec 2026 08:35:07 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:20 +0530
-Subject: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by the
- interrupt
+Date: Sun, 13 Dec 2026 14:05:06 +0530
+Subject: [PATCH 1/7] media: v4l2: Add the MediaTek MT21S tiled NV12 format
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
-References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
-In-Reply-To: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+Message-Id: <20261213-aries-vcp-v1-1-29d691be3039@yahoo.com>
+References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+In-Reply-To: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Chen Zhong <chen.zhong@mediatek.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ Sumit Semwal <sumits@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, 
+ Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
+ Yunfei Dong <yunfei.dong@mediatek.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org, 
+ linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150858; l=1599;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150905; l=3333;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=2qgfb/up7q3jxQpMeiff6R42qLPLYEwYo7XVu6lQ+xM=;
- b=DG8ZqrUn89f4z3W0IRcVdDaAc6t71Yxi0QmZ6YIYHi7z059HKku0Iy8exIidjGn9wTH3IAqzK
- bnAbxrjIcc+DvmHhsCiJOnQP9RSnNu2/4fu5zp9GxpW4/JSARB97VXd
+ bh=2dQ7SJU3W8XllBMWt196lwlj4rOa0+zbpkE61bsaaZY=;
+ b=1wI8gSypynDZ+eF9QGyn+SvU9CND47v7rSWHzmWstVCwKgCGodgFc/FAjijMWziHrtW9czWG/
+ LfJiI1JyGexC6nssmiyt6dq+AyM0lJHqsYH6+YInDet4elQ1XUCzhVp
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -125,47 +129,64 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-With separate press and release interrupts, the interrupt already says
-what happened. The debounced status read back may have changed again by
-the time the threaded handler runs, which is likely on a slow bus such
-as SPMI, and a quick press is then reported as two releases or two
-presses.
-
-Use the interrupt when there is a release interrupt.
+The video decoder of the MT6983 writes the tiles of V4L2_PIX_FMT_MM21
+in a single memory plane, with the chroma tiles after the luma ones.
+Add a format for it.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/input/keyboard/mtk-pmic-keys.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst | 5 +++++
+ drivers/media/v4l2-core/v4l2-ioctl.c                        | 1 +
+ include/uapi/linux/videodev2.h                              | 1 +
+ 3 files changed, 7 insertions(+)
 
-diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
-index 6f14318f3b87..401e7143185e 100644
---- a/drivers/input/keyboard/mtk-pmic-keys.c
-+++ b/drivers/input/keyboard/mtk-pmic-keys.c
-@@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread(int irq, void *data)
- 	struct mtk_pmic_keys_info *info = data;
- 	u32 key_deb, pressed;
+diff --git a/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst b/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
+index 0631919bd667..5a38f4683ac8 100644
+--- a/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
++++ b/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
+@@ -376,6 +376,7 @@ with no padding between each component. A group of 4 components are stored over
+ .. _V4L2-PIX-FMT-NV12M-8L128:
+ .. _V4L2-PIX-FMT-NV12-8L128:
+ .. _V4L2-PIX-FMT-MM21:
++.. _V4L2-PIX-FMT-MT21S:
  
--	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
--
--	key_deb &= info->regs->deb_mask;
--
--	pressed = !key_deb;
-+	/*
-+	 * With separate press and release interrupts the interrupt tells
-+	 * what happened; the debounced status may already have changed again
-+	 * by the time a slow bus (SPMI) gets to read it.
-+	 */
-+	if (info->irq_r > 0) {
-+		pressed = irq == info->irq;
-+	} else {
-+		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
-+		key_deb &= info->regs->deb_mask;
-+		pressed = !key_deb;
-+	}
+ Tiled NV12
+ ----------
+@@ -445,6 +446,10 @@ image height must be aligned to a multiple of 32. The number of luma and chroma
+ tiles are identical, even though the tile size differ. The image is formed of
+ two non-contiguous planes.
  
- 	input_report_key(info->keys->input_dev, info->keycode, pressed);
- 	input_sync(info->keys->input_dev);
++``V4L2_PIX_FMT_MT21S`` stores the same tiles as ``V4L2_PIX_FMT_MM21`` in
++one memory plane. The chroma tiles start at ``bytesperline * height``,
++where ``height`` is the aligned capture height from the format ioctl.
++The compose rectangle gives the visible portion of the frame.
+ 
+ .. _V4L2-PIX-FMT-NV15-4L4:
+ .. _V4L2-PIX-FMT-NV12M-10BE-8L128:
+diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
+index b7d248ab7db2..6f86572020e3 100644
+--- a/drivers/media/v4l2-core/v4l2-ioctl.c
++++ b/drivers/media/v4l2-core/v4l2-ioctl.c
+@@ -1444,6 +1444,7 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
+ 	case V4L2_PIX_FMT_CIT_YYVYUY:	descr = "GSPCA CIT YYVYUY"; break;
+ 	case V4L2_PIX_FMT_KONICA420:	descr = "GSPCA KONICA420"; break;
+ 	case V4L2_PIX_FMT_MM21:		descr = "Mediatek 8-bit Block Format"; break;
++	case V4L2_PIX_FMT_MT21S:	descr = "MediaTek Tiled NV12"; break;
+ 	case V4L2_PIX_FMT_HSV24:	descr = "24-bit HSV 8-8-8"; break;
+ 	case V4L2_PIX_FMT_HSV32:	descr = "32-bit XHSV 8-8-8-8"; break;
+ 	case V4L2_SDR_FMT_CU8:		descr = "Complex U8"; break;
+diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
+index 5373dba640fa..e974d08b00d9 100644
+--- a/include/uapi/linux/videodev2.h
++++ b/include/uapi/linux/videodev2.h
+@@ -813,6 +813,7 @@ struct v4l2_pix_format {
+ #define V4L2_PIX_FMT_Z16      v4l2_fourcc('Z', '1', '6', ' ') /* Depth data 16-bit */
+ #define V4L2_PIX_FMT_MT21C    v4l2_fourcc('M', 'T', '2', '1') /* Mediatek compressed block mode  */
+ #define V4L2_PIX_FMT_MM21     v4l2_fourcc('M', 'M', '2', '1') /* Mediatek 8-bit block mode, two non-contiguous planes */
++#define V4L2_PIX_FMT_MT21S    v4l2_fourcc('M', '2', '1', 'S') /* MM21, one plane */
+ #define V4L2_PIX_FMT_MT2110T  v4l2_fourcc('M', 'T', '2', 'T') /* Mediatek 10-bit block tile mode */
+ #define V4L2_PIX_FMT_MT2110R  v4l2_fourcc('M', 'T', '2', 'R') /* Mediatek 10-bit block raster mode */
+ #define V4L2_PIX_FMT_INZI     v4l2_fourcc('I', 'N', 'Z', 'I') /* Intel Planar Greyscale 10-bit and Depth 16-bit */
 
 -- 
 2.56.1
