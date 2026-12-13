@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0DD606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 23:45:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97620606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 23:45:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eH692Mjw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BA75mP2H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LHAVlUpR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hekEsqHR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+oTBwXiPDjSA22I1lBalpSs9XjVCG6zLyN9J/7XSlMg=; b=eH692MjwZIqfDwUABtp36Kew9U
-	4VS4bZpSHkgt3sy25tiig9gvRciT04zYjot4v06VlIh0U3DO6RLJQRoRdzsJPCp3pOBwOi8mZYGUq
-	WfZqfeHSCs/6gTJIuy05L1cG1pXvC67Cr8rBDafIp9PLLI4fcyR8215ZDFXH2wczaGF47CQpxUH6b
-	SWVDCzEr3TP+KbzytUw0gfXdEmC96NMim6qkgjRw/jP5Sm6MLdvX8TcktveakzLBVyQ1iAKyYwvQA
-	RQVdbj7Krpf45x1JZVJtTMJfB2J2GmrL+/5ttsV7he89kcvMMYgOyCWyC/UkvSYiAxuMY06WDnomH
-	qKeZjV8g==;
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=; b=LHAVlUpR8nAofbVYoJgD+u0zrJ
+	klnvH3yMuhxrOepfvXiEbD3LPog/6AT6dLg8W5scS15zT7LmmihvIg2thSapWIrOlylddZsG8ZTF/
+	ekVai1FJ0S4kEf8STc82ISrymwMfU7ISwpVErqe/Oof0S58ai7kCvXyDCbKS9HGsSxA5W/2sEaYOu
+	2nhJ+nRSnNop/UBOhOo2xFT8fyxneJpK9IP4Nqu6zJR5RHAP0P6MQsiinJB2wK7AOovN455ftUNYP
+	n4ttdf8WqlDufaiOkJ2KMnpSWdsbdu52IUmbt1w/F6CT3hT2+GqYrXHuGOqQF4PaBnYNPGETN/X+I
+	2CYFPHNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xctFQ-00000005rcK-1bCa;
-	Sun, 13 Dec 2026 23:44:56 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xctFl-00000005rrz-1pMz;
+	Sun, 13 Dec 2026 23:45:17 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xctFP-00000005rbr-1fqT;
-	Sun, 13 Dec 2026 23:44:55 +0000
+	id 1xctFQ-00000005rcM-2YJ6;
+	Sun, 13 Dec 2026 23:44:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AF5FA43DF9;
-	Sun, 13 Dec 2026 23:44:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 500BB41ACF;
+	Sun, 13 Dec 2026 23:44:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797205494;
-	b=iEBXVPyTRrJhvPmac/hZkgmM29sk+th7dMqZf8/UfJ4PNZN2AKukY3WVlHRXZk+m4fOT
-	 qL5PYT5ayWsUoA7+8NYqv1Q5Sj+igTYWZ7q7NzLUrXYgbFnuaeixUzKbd6k3JY3+dzX91
-	 krULsnWjgcNyH8O3Npv5EBpGglVVMDsC75IkZ0VxWhtrdXvTYMT6ehloD6n/adioJhgmj
-	 uPCMUcqQwqZ7epN8kPhKYYMdXD63AOH9JRKQ8G0HDfEOoRAFr6NwYuo+K2JfClqD8lskB
-	 R12YM09XL4CXDeD5pkjI4R9H+McigRD1GQQ/K5B61V7uOlXgOImgG6j44koz24eRvAA==
+	t=1797205496;
+	b=lSKxg0NfBFJoPuSfCbsd28AufmJnU5Ncpe2cSb90SRVPgK/1ZpPrLtPK3s8f7g7t/Ap0
+	 Q3aYETaiG2OMpaHrhJm5YJfPRuLDh9iehDzgSBBmAKSmFOP6ylohPvqGmGk8XHWXf6SiF
+	 SXMp89ZUtZ3NZVU5KKz1sITkuWKievEg6Gun4B/KVEvdfD5jZQLDjAT1/QtcwhyJw3X3c
+	 /0zqf9leCfGaKQo333vG9iaQtz/dXACzivsqGgMQ95B7dAD3ZRUOfvmG7CXfSWgU168ir
+	 2ygRFJCfW324q+dUKdqEtnDiHyjU930rZoGle8NAsiIUxowluuHiohnZ8PXAANUWZXA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797205494;
+	c=relaxed/relaxed; t=1797205496;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+oTBwXiPDjSA22I1lBalpSs9XjVCG6zLyN9J/7XSlMg=;
-	b=xvTTZlQdQSdQE608IUH4E15Svb+edltPBQ6243KysdEew4z/8IDdeIgzIYG2jH+IK0mv
-	 +aOujqsBPmLewCPWvNIJUzg6cxQJW6cedHOFoG2mGl633T6tPMoZfyrZzWGrHNDaFRnHz
-	 OQd4VWZxWOywIJsvZ09oVwi6QhwmJOVKFT/HZYPTyV7akYK95ycCYwutPmClgI7XnSeA4
-	 KTGFjpqY7JqosVOI9F2yuhYwj+8ZfzlY12+l5tcHrSxivEKOZEWu4mHprsTYAWAWMYO0p
-	 FvX50Ou+6aPfjkSJz6D7DFgMIO4uJXMP+PfwvK4qgs/4hM5JsocTmxpzB8wqbjheOCQ==
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=;
+	b=2omLsL0LzNYKhOo6DOrhO5B+cdK8bX33U1Y4RFRagMOMP5VYNQNSHV8s0DUI3Tigj+om
+	 JN0zxdEhjBt8VUB6yDRzvduNbCFc5ENerqkqmyLi8wLBfGrWoa7nxUIqo6Rx2Qe32eDIL
+	 YdjUEQuaF/J5AqiKrWc10mH8aieBuCi5ZQoF8DOTuesiOOO9ZDnn8Nqvykukxo+HL7a+d
+	 GgVRvwZUzXBLl9ulJOBqXq/ffc3lVpzos8I8kgiKTtrrXrTMYEceqpvM4eZeiiJ5gNm8F
+	 a84Rm8Sfbp/w4Ks87gculCzWD391fv2y3o214QrtImYj2yprkRuwo6Gk8GOjuBvpxIA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 74B781F01563;
-	Sun, 13 Dec 2026 23:44:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C2421F01569;
+	Sun, 13 Dec 2026 23:44:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205494;
-	bh=+oTBwXiPDjSA22I1lBalpSs9XjVCG6zLyN9J/7XSlMg=;
+	s=k20260515; t=1797205496;
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BA75mP2HSP8ZkJ/mqUKR7wTFMhYiR/HCD4UlCsYlFDexTnHVrGa8t4Qw7SvQVXyyT
-	 875Ja6vtHxoCLRe6Rur+/b8vOsmbGSMp0JbqG+f4nLc633jq8KtF53B+Dxzy9r9SKz
-	 1bbZRlLfxVUi36mOXIWFcdJcGd3yPkoXjV9pFOKtEe7wRogQFkHD4AyNAmdwUHwiDX
-	 voCO7Kmld+eDeNl+AxMLTj4/7+XJEaqXxJNM/DGtsqqeIGeOuXPqDKkBvNbFYr01g5
-	 r4ifIHyvLJ6Zp+MYwdXYXkb7eR+xJ6AGACcTuUQJC8lCR84wMsyqdZvcn0eurCsp3F
-	 uPZZD5M0fko4Q==
+	b=hekEsqHRE7RLqAJczY2/kv1ZN41ou/pvzo3d6SMCRsMwIPwovKp6fgi5NrdVDekRd
+	 Zgl4i5DI4Kf3/qHTbMQ09nRR+O0IWSSMiqH+iut39NNlJszF2o1MpA1rBY7qr7y4PM
+	 EssGc3dPdKHB77teu1zL79f3XzdAQ6oBxr5DgJls2y4HR9sI831mkTC/zRiqj/p7bH
+	 QI4GJtx34vx8baPNZeieSOipGf7bOKQ8ktW5x80sWaqOBPdSiyW5nX4MhUd+jhEDzM
+	 CMFR3dhDpZZVrHU65QV4k/xJdUk/q18ruWTL7bf09Ke9YhGjUdfWGKj9XJzdr5vqaE
+	 sTNNiQ9a+nRzg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EF58E5377F;
-	Sun, 13 Dec 2026 23:44:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0BF985379A;
+	Sun, 13 Dec 2026 23:44:54 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 23:44:50 +0000
-Subject: [PATCH RFC net-next v5 1/8] net: phy: add a driver for the MT7620
- embedded PHYs
+Date: Sun, 13 Dec 2026 23:44:55 +0000
+Subject: [PATCH RFC net-next v5 6/8] net: dsa: mt7530: select MAC, MDIO and
+ TC operations from chip data
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com>
+Message-Id: <20261213-mt7620-dsa-rfc-draft-20261208-v5-6-04f79bebed10@gmail.com>
 References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
 In-Reply-To: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -103,11 +103,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205491; l=7964;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205491; l=6661;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=RqvgC1+wGCZteWxSFJAHUJ9JCK9eb+xmLwT2QTtprzQ=;
- b=/8GiXCn2kNXdk+vseG1JzuNs/IJxsw8PQGNufK44Qf25zGIcL9eaEvC7ERpH5GPvO/SLYRw0H
- Ajwr277Hq+uCD0wGWeu+gVAV5N9w7IerXBKlnMV9en1AITW963LOu5n
+ bh=l5+N+To5doEtOU+ZFA6T0KLbrL6o7aIxnA68h2IaV7Y=;
+ b=Om0dkYXeibblZ0+0C4TBQqKxlTrtttLSxcBulZNReC6gUmah/W8TchMgvdXWbQeHkLinKkYy8
+ jcKrHcsjljqBqipOJSaXcndzY8VOAf0ZzcA9QoOHjFRwSXJl8BgCV62
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -135,255 +135,200 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
-tuning values that depends on the SoC package, written partly to global
-registers behind PHY address 1 and partly to each PHY.
+Let each chip entry name its phylink MAC operations, the function that
+sets up the internal MDIO bus together with its interrupt source, and
+its traffic control handler, instead of wiring the common ones in
+unconditionally.
 
-Serialize package tuning with the package lock and mark it complete
-only after successful programming. A later initialization can retry
-after an MDIO error. Hold the bus lock across page selection, tuning
-and restoration. Use phylib paged accessors for the per-port settings
-and identify the package from the SoC information.
+mt7530_setup_mdio() now sets up the interrupt controller before it
+registers the bus, as mt753x_setup() did, and all existing switches
+use it.
 
-The tuning values come from the Ralink initialisation sequence used by
-OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
-
-The ID matches the PHYs observed on an MT7620A ECO 6; other revisions
-have not been verified.
-
-OpenAI Codex (GPT-6) assisted with the implementation, tests and
-changelog in response to Sashiko review.
+No functional change intended.
 
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- MAINTAINERS                            |   1 +
- drivers/net/phy/mediatek/Kconfig       |  10 ++
- drivers/net/phy/mediatek/Makefile      |   1 +
- drivers/net/phy/mediatek/mt7620-ephy.c | 173 +++++++++++++++++++++++++++++++++
- 4 files changed, 185 insertions(+)
+ drivers/net/dsa/mt7530.c | 52 ++++++++++++++++++++++++++++++++++++++++--------
+ drivers/net/dsa/mt7530.h |  7 +++++++
+ 2 files changed, 51 insertions(+), 8 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c2ea536541a3..1ac12680208d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17054,6 +17054,7 @@ M:	Qingfang Deng <dqfext@gmail.com>
- M:	SkyLake Huang <SkyLake.Huang@mediatek.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	drivers/net/phy/mediatek/mt7620-ephy.c
- F:	drivers/net/phy/mediatek/mtk-2p5ge.c
- F:	drivers/net/phy/mediatek/mtk-ge-soc.c
- F:	drivers/net/phy/mediatek/mtk-phy-lib.c
-diff --git a/drivers/net/phy/mediatek/Kconfig b/drivers/net/phy/mediatek/Kconfig
-index 3b9cf82c0cb2..5bec73ec6491 100644
---- a/drivers/net/phy/mediatek/Kconfig
-+++ b/drivers/net/phy/mediatek/Kconfig
-@@ -21,6 +21,16 @@ config MEDIATEK_GE_PHY
- 	  common operations with MediaTek SoC built-in Gigabit
- 	  Ethernet PHYs.
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index f7f799ee2dc9..c175e00326f3 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -2330,7 +2330,7 @@ mt7530_free_mdio_irq(struct mt7530_priv *priv)
+ }
  
-+config MT7620_EPHY
-+	tristate "MediaTek MT7620 Fast Ethernet PHYs"
-+	depends on SOC_MT7620 || COMPILE_TEST
-+	select PHY_PACKAGE
-+	help
-+	  Support for the five integrated Fast Ethernet PHYs in MT7620.
-+	  The driver configures shared analog registers and per-port tuning,
-+	  selected by the SoC package reported by the MT7620 SoC information
-+	  driver.
-+
- config MEDIATEK_FE_SOC_PHY
- 	tristate "MediaTek SoC Fast Ethernet PHYs"
- 	depends on SOC_MT7620 || COMPILE_TEST
-diff --git a/drivers/net/phy/mediatek/Makefile b/drivers/net/phy/mediatek/Makefile
-index 6f9cacf7f906..4980f085ab9c 100644
---- a/drivers/net/phy/mediatek/Makefile
-+++ b/drivers/net/phy/mediatek/Makefile
-@@ -3,4 +3,5 @@ obj-$(CONFIG_MEDIATEK_2P5GE_PHY)	+= mtk-2p5ge.o
- obj-$(CONFIG_MEDIATEK_FE_SOC_PHY)	+= mtk-fe-soc.o
- obj-$(CONFIG_MEDIATEK_GE_PHY)		+= mtk-ge.o
- obj-$(CONFIG_MEDIATEK_GE_SOC_PHY)	+= mtk-ge-soc.o
-+obj-$(CONFIG_MT7620_EPHY)		+= mt7620-ephy.o
- obj-$(CONFIG_MTK_NET_PHYLIB)		+= mtk-phy-lib.o
-diff --git a/drivers/net/phy/mediatek/mt7620-ephy.c b/drivers/net/phy/mediatek/mt7620-ephy.c
-new file mode 100644
-index 000000000000..bc1e84ad0bed
---- /dev/null
-+++ b/drivers/net/phy/mediatek/mt7620-ephy.c
-@@ -0,0 +1,173 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek MT7620 integrated Fast Ethernet PHYs.
-+ * Tuning values from the Ralink initialization sequence used by OpenWrt
-+ * gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
-+ */
-+#include <linux/module.h>
-+#include <linux/phy.h>
-+#include <linux/sys_soc.h>
-+
-+#include "../phylib.h"
-+
-+#define MT7620_PHY_ID		0x03a29400
-+#define MT7620_PHY_PAGE		0x1f
-+
-+struct mt7620_ephy_shared {
-+	bool bga;
-+	bool init_done;
-+};
-+
-+static const struct {
-+	u16 page;
-+	u8 reg;
-+	u16 bga;
-+	u16 qfn;
-+} mt7620_ephy_tuning[] = {
-+	{ 0x4000, 17, 0x7444, 0x7444 },
-+	{ 0x4000, 19, 0x0114, 0x0117 },
-+	{ 0x4000, 22, 0x10cf, 0x10cf },
-+	{ 0x4000, 25, 0x6212, 0x6212 },
-+	{ 0x4000, 26, 0x0777, 0x0777 },
-+	{ 0x4000, 29, 0x4000, 0x4000 },
-+	{ 0x4000, 28, 0xc077, 0xc077 },
-+	{ 0x4000, 24, 0x0000, 0x0000 },
-+	{ 0x3000, 17, 0x4838, 0x4838 },
-+	{ 0x2000, 21, 0x0515, 0x0517 },
-+	{ 0x2000, 22, 0x0053, 0x0fd2 },
-+	{ 0x2000, 23, 0x00bf, 0x00bf },
-+	{ 0x2000, 24, 0x0aaf, 0x0aab },
-+	{ 0x2000, 25, 0x0fad, 0x00ae },
-+	{ 0x2000, 26, 0x0fc1, 0x0fff },
-+	{ 0x1000, 17, 0xe7f8, 0xe7f8 },
-+};
-+
-+static const u16 mt7620_ephy_local[] = {
-+	0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313,
-+};
-+
-+static int mt7620_ephy_read_page(struct phy_device *phydev)
+ static int
+-mt7530_setup_mdio(struct mt7530_priv *priv)
++mt7530_register_mdio(struct mt7530_priv *priv)
+ {
+ 	struct device_node *mnp, *np = priv->dev->of_node;
+ 	struct dsa_switch *ds = priv->ds;
+@@ -2378,6 +2378,17 @@ mt7530_setup_mdio(struct mt7530_priv *priv)
+ 	return ret;
+ }
+ 
++static int mt7530_setup_mdio(struct mt7530_priv *priv)
 +{
-+	return __phy_read(phydev, MT7620_PHY_PAGE);
-+}
-+
-+static int mt7620_ephy_write_page(struct phy_device *phydev, int page)
-+{
-+	return __phy_write(phydev, MT7620_PHY_PAGE, page);
-+}
-+
-+static int mt7620_ephy_init_shared(struct phy_device *phydev)
-+{
-+	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
-+	int i, oldpage, ret, restore;
-+
-+	/* Global analog registers are accessed through PHY address 1. Keep
-+	 * the bus locked across page selection, tuning and page restoration.
-+	 */
-+	phy_lock_mdio_bus(phydev);
-+	oldpage = __phy_package_read(phydev, 1, MT7620_PHY_PAGE);
-+	if (oldpage < 0) {
-+		ret = oldpage;
-+		goto unlock;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(mt7620_ephy_tuning); i++) {
-+		ret = __phy_package_write(phydev, 1, MT7620_PHY_PAGE,
-+					  mt7620_ephy_tuning[i].page);
-+		if (ret)
-+			break;
-+		ret = __phy_package_write(phydev, 1, mt7620_ephy_tuning[i].reg,
-+					  shared->bga ? mt7620_ephy_tuning[i].bga :
-+					  mt7620_ephy_tuning[i].qfn);
-+		if (ret)
-+			break;
-+	}
-+
-+	restore = __phy_package_write(phydev, 1, MT7620_PHY_PAGE, oldpage);
-+	if (!ret)
-+		ret = restore;
-+unlock:
-+	phy_unlock_mdio_bus(phydev);
-+	return ret;
-+}
-+
-+static int mt7620_ephy_config_init(struct phy_device *phydev)
-+{
-+	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
-+	int addr = phydev->mdio.addr;
-+	int ret = 0;
-+
-+	if (addr >= ARRAY_SIZE(mt7620_ephy_local))
-+		return -EINVAL;
-+
-+	/* Leave shared tuning retryable after an MDIO error. */
-+	phy_package_lock(phydev);
-+	if (!shared->init_done) {
-+		ret = mt7620_ephy_init_shared(phydev);
-+		if (!ret)
-+			shared->init_done = true;
-+	}
-+	phy_package_unlock(phydev);
-+	if (ret)
-+		return ret;
-+
-+	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
-+	if (ret)
-+		return ret;
-+
-+	return phy_write_paged(phydev, 0xa000, 16, mt7620_ephy_local[addr]);
-+}
-+
-+static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
-+	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
-+	{ .family = "Ralink", .soc_id = "mt7620n" },
-+	{ }
-+};
-+
-+static int mt7620_ephy_probe(struct phy_device *phydev)
-+{
-+	const struct soc_device_attribute *soc;
-+	struct mt7620_ephy_shared *shared;
 +	int ret;
 +
-+	soc = soc_device_match(mt7620_ephy_soc_match);
-+	if (!soc)
-+		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
-+				     "MT7620 SoC identification unavailable\n");
-+
-+	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
-+				    sizeof(*shared));
++	ret = mt7530_setup_irq(priv);
 +	if (ret)
 +		return ret;
 +
-+	shared = phy_package_get_priv(phydev);
-+	phy_package_lock(phydev);
-+	shared->bga = !!soc->data;
-+	phy_package_unlock(phydev);
-+
-+	return 0;
++	return mt7530_register_mdio(priv);
 +}
 +
-+static struct phy_driver mt7620_ephy_drivers[] = {
-+	{
-+		PHY_ID_MATCH_MODEL(MT7620_PHY_ID),
-+		.name		= "MediaTek MT7620 PHY",
-+		.flags		= PHY_IS_INTERNAL,
-+		.probe		= mt7620_ephy_probe,
-+		.config_init	= mt7620_ephy_config_init,
-+		.read_page	= mt7620_ephy_read_page,
-+		.write_page	= mt7620_ephy_write_page,
-+		.suspend	= genphy_suspend,
-+		.resume		= genphy_resume,
-+	},
-+};
-+module_phy_driver(mt7620_ephy_drivers);
+ static int
+ mt7530_setup(struct dsa_switch *ds)
+ {
+@@ -3204,11 +3215,7 @@ mt753x_setup(struct dsa_switch *ds)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = mt7530_setup_irq(priv);
+-	if (ret)
+-		return ret;
+-
+-	ret = mt7530_setup_mdio(priv);
++	ret = priv->info->setup_mdio(priv);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -3362,7 +3369,7 @@ static int mt753x_tc_setup_qdisc_tbf(struct dsa_switch *ds, int port,
+ 	return 0;
+ }
+ 
+-static int mt753x_setup_tc(struct dsa_switch *ds, int port,
++static int mt7530_setup_tc(struct dsa_switch *ds, int port,
+ 			   enum tc_setup_type type, void *type_data)
+ {
+ 	switch (type) {
+@@ -3373,6 +3380,14 @@ static int mt753x_setup_tc(struct dsa_switch *ds, int port,
+ 	}
+ }
+ 
++static int mt753x_setup_tc(struct dsa_switch *ds, int port,
++			   enum tc_setup_type type, void *type_data)
++{
++	struct mt7530_priv *priv = ds->priv;
 +
-+static const struct mdio_device_id mt7620_ephy_tbl[] = {
-+	{ PHY_ID_MATCH_MODEL(MT7620_PHY_ID) },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(mdio, mt7620_ephy_tbl);
++	return priv->info->setup_tc(ds, port, type, type_data);
++}
 +
-+MODULE_DESCRIPTION("MediaTek MT7620 Fast Ethernet PHY driver");
-+MODULE_LICENSE("GPL");
+ static int mt7988_setup(struct dsa_switch *ds)
+ {
+ 	struct mt7530_priv *priv = ds->priv;
+@@ -3454,6 +3469,9 @@ static const struct phylink_mac_ops mt753x_phylink_mac_ops = {
+ const struct mt753x_info mt753x_table[] = {
+ 	[ID_MT7621] = {
+ 		.id = ID_MT7621,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3472,6 +3490,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7530] = {
+ 		.id = ID_MT7530,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3490,6 +3511,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7531] = {
+ 		.id = ID_MT7531,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3509,6 +3533,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7988] = {
+ 		.id = ID_MT7988,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3527,6 +3554,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_EN7581] = {
+ 		.id = ID_EN7581,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3545,6 +3575,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_AN7583] = {
+ 		.id = ID_AN7583,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3563,6 +3596,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_EN7528] = {
+ 		.id = ID_EN7528,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3604,7 +3640,7 @@ mt7530_probe_common(struct mt7530_priv *priv)
+ 	priv->dev = dev;
+ 	priv->ds->priv = priv;
+ 	priv->ds->ops = &mt7530_switch_ops;
+-	priv->ds->phylink_mac_ops = &mt753x_phylink_mac_ops;
++	priv->ds->phylink_mac_ops = priv->info->phylink_mac_ops;
+ 	mutex_init(&priv->reg_mutex);
+ 	spin_lock_init(&priv->stats_lock);
+ 	INIT_DELAYED_WORK(&priv->stats_work, mt7530_stats_poll);
+diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
+index f326ca936f24..2c7fe588ebb6 100644
+--- a/drivers/net/dsa/mt7530.h
++++ b/drivers/net/dsa/mt7530.h
+@@ -858,8 +858,11 @@ struct mt753x_pcs {
+  * @tag_protocol:	CPU port tagging protocol
+  * @tag_len:		In-band CPU port tag length
+  * @cpu_vlan_egress:	VLAN egress mode of the CPU port
++ * @phylink_mac_ops:	MAC link management operations
+  * @lpi_capabilities:	Speeds with supported transmit LPI
+  * @pcs_ops:		Holding the pointer to the MAC PCS operations structure
++ * @setup_tc:		Optional hardware traffic control operations
++ * @setup_mdio:		Register the internal MDIO bus and its interrupt source
+  * @sw_setup:		Holding the handler to a device initialization
+  * @phy_read_c22:	Holding the way reading PHY port using C22
+  * @phy_write_c22:	Holding the way writing PHY port using C22
+@@ -879,9 +882,13 @@ struct mt753x_info {
+ 	u8 tag_len;
+ 	u8 cpu_vlan_egress;
+ 
++	const struct phylink_mac_ops *phylink_mac_ops;
+ 	unsigned long lpi_capabilities;
+ 	const struct phylink_pcs_ops *pcs_ops;
+ 
++	int (*setup_tc)(struct dsa_switch *ds, int port,
++			enum tc_setup_type type, void *type_data);
++	int (*setup_mdio)(struct mt7530_priv *priv);
+ 	int (*sw_setup)(struct dsa_switch *ds);
+ 	int (*phy_read_c22)(struct mt7530_priv *priv, int port, int regnum);
+ 	int (*phy_write_c22)(struct mt7530_priv *priv, int port, int regnum,
 
 -- 
 2.53.0
