@@ -2,120 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AB1606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 00:11:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E3AF606A697
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 00:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wha47uh7;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=t/irW3jE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MdOtcKnD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDQs5O9d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=I7OpKlg2KEjizT33XRCqMYtbTEbDZJ+7RTD9pEPm3gc=; b=Wha47uh7Y0OQfx
-	nqe0FzNVX8fLBallzg1dKMEoiLbYeGl7J2z4yoS4YGmMC1Yr4iosPmDmpvLvubYhLZu72OZuFazKk
-	S2XCz6tmuISYGKau7LTJ4PeHUs6aJoX5MfRQ6k4lk+FGJJBYI5YScDfBRxVitzA0ifaRqb80YkAuF
-	1QLp+lX9B9dt3vxYZsdq5uIMIbVjanR7IlGqwfKzZRcpjc/yBU+LSVDABQKKHy9fw+eKlX9JQc8/D
-	LELP86Y67nQ4qAfE3hMbeBCk9ETW6cR2TrZc+F3917HAS6vSBk6a11vOW+KN2+Xme+0Bv08GwW0iO
-	PpSu5DxaNEO+1PACJTTw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vhJP1dg88v6LEzECK6pvZgy7h7fhhHj40poY/pCDVxk=; b=MdOtcKnD7nesqnVgXDs1qkX/ls
+	3iil8iRgFqpKYse/jiaCEP0ZR1hZSVzuRrmMrhdGjEeTQLtfL8eLZYgtcnqWs62t2IY+kamj7DCp9
+	EjxN6gixCF8qywZbLmyKg77loqBX2x9Cue3MWj60vDP1yL1/2fx/63xlY3IcSynKawwvPLMcxg+8F
+	vknUXQT92sKIWtyBpDF/OxwvaZmUz3UbTQ9LGGLnjRv0qIdxNdQDySSX9DiGVQPB7OV9zPoTs0PSf
+	tXRrdLZEw8sEJeavIH6fq6+XfOgiRCirtcRMf+QjuDrfpJVcGNVk6APjG/18n6bCEUy4OaI71t5Mt
+	etyehltg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXBD-00000003lTY-27Co;
-	Sun, 13 Dec 2026 00:11:07 +0000
-Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
+	id 1xcXI1-00000003lbO-1jDo;
+	Sun, 13 Dec 2026 00:18:09 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXB8-00000003lSQ-2wDm
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 00:11:05 +0000
-Received: by mail-yw1-x1130.google.com with SMTP id 00721157ae682-8b4d5e645d1so13216917b3.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 16:11:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797120661; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SFwdHFI7VGAzJogWz7oZevmHb+l3mv4PVGghbE4E8F6gDx3FnJpPEU5fVOFJXwYTWi
-         pPG+NtOzwqX6DHRN+TB9oWNSef2/jEHHggcPepxBgGbZOMTI8d0DD7ZETsEf83xmvkJl
-         xoy+rytjERR81Jh/E+BjYUPw5E3zUxOjHm95PrDe4aJXl9s6JEdFzL5UiF7JsAlJHVbr
-         dxVdq8+d7vJjDuHb7BQP4KN+exV2e0Ch2jjnRUYh8mtFWoRyg/hMde7p5uJQg4OGkTIw
-         RF/AcuUtC8+ViM4Thlw2rdBQko0juimeAy6FsM2nR9zu0WPc1hqb1RDxWdMAt3ZrhmdZ
-         bURQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=I7OpKlg2KEjizT33XRCqMYtbTEbDZJ+7RTD9pEPm3gc=;
-        fh=GPvDpiRwpjheFBA6Igoyye1EquSLjAfsUwz5qvjh9Do=;
-        b=KSJbW0AiZ9ps3rr+TgVg/0Beu6A+SfpG9sCmW1nQRrew+xgST4pc9a/Hlwh1ZybDK8
-         9w3wZbjDDiA0EVBqeYm4198ptqpW7SlvtHRCA7UXHbFVw3Fjh/n5chzxzojQFZdKOy0F
-         bcaJtC98JGvuBUvsbLBs//muqnA+jDBS5NhmtLHwmyAZ6JT0G7sNh8JJcoo0vEFZayJR
-         rhmf8KxaVXfoAf6Hw35QxdtfAkeBDlG2fIxLcYIaOvMHvWQEOXrqsyLVKXdf0ytAVkYs
-         5LCNZI2tZBXNF4S4zQcLh7hD7KlmQc/0BHBrbMrfx4WvSQR2BsEMBYCDbwOWtiL8ZYjO
-         cRGA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797120661; x=1797725461; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I7OpKlg2KEjizT33XRCqMYtbTEbDZJ+7RTD9pEPm3gc=;
-        b=t/irW3jEbZJQ2u3Cw7+wLmSimQ+XEDP7ZM2sqwz4BvTvyxbWOR7AKqrarcLlo+ndAF
-         9txf+b3YzmCulP1aevxcZlf9kK+siEMQ6S3K9klupwucKAu72a91edcq7C+heqDx+M5F
-         UK4U7+Fi79yk1DuWFl5zq8dW1ui/YvheLvNh7Xr+XfuhtSDOipbg9IqUihz+IpUWfPLy
-         T4eurTgVMfudJPOVLDwXlwrjJvnn8IICsrnPjDbDlNSnDWCSAWhp9Hp/VPpHffnHB7mm
-         W53OfwJfAi/X3xnCWhXlbpxXfFty2fnZPAiT8eCxZAQyIh7wt54Y5gQLz3ka6/pJLJcv
-         M0qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797120661; x=1797725461;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I7OpKlg2KEjizT33XRCqMYtbTEbDZJ+7RTD9pEPm3gc=;
-        b=Aa7Ffmxggx9AgbzIOPuS3LFft0fLepzosC1RTmyYUac/aY+f33NaMO/fEEO8Dzlns9
-         kMhDdp8K+w70RH4GgB5rpBREbsxqRQVX4znldJgYIOMiN9/FoRZnUJWVEUxhQeipe5QP
-         fh8hS0yM68/ftI6NlCWMS0BKzjb8ztza2ErmMy5A/PdlQHMcvQEIolgFRtCm4GTs1iqI
-         ssEbadE8rWm4xys97ye+LDJNm1SUIiST1fYtN8lb0wgU+wpvU7oSsPH+yUmKJZyrpBpU
-         gxzDrSFAru36VW67pUaD+WbOrEKWLmBqQ4L/sL6HhPALS3csTLNPEAR/BmeC2Ec5W5GX
-         +V3g==
-X-Forwarded-Encrypted: i=1; AL+hErGEuWuYZ4KRKCBjJoTf4r9Ep/p1ojUL35t9HLKTzy4AS/VOsm30Ihq+fi61aDCsqhhJT+usjOsiFszdLNcYLn3C@lists.infradead.org
-X-Gm-Message-State: AB4q+uH/VZDIWzC1+V4+y7wMENd5CEBIYlA0MUN2pQp2+ugJzqTsVYGD
-	Rynfm6tuopzQh4JhC30JIxTxicpg2Mx9KApAytNO3SEHXu18PDCp8E803OvwaGoXEZiAmtKLkKY
-	rk9WeQXYly/ei86LVAc7n59u3Sl3oyjqjcg==
-X-Gm-Gg: AZFdTZdvZ6BPL8pz4G7ttaUD1Gp4UuRTkN6RWFgz3/LcKaaL2kapIgrHk65zAt6jFgH
-	pGDN6MRwRn2KXAypr1Uxcamh4SSVvH4g3llUndpnGKfL2PEgr6Td8iakcDvFfL8CGiUrfa3txER
-	g8an3Ep59loinlZ8JRx7uVZ4mSrvRv5zp3pJ3BcNIjcllUoqJr3hHVEQUyzMGCtEy4yAmm+rmVp
-	pgklvBQHHZM8Bu+5dOdg731n2t5J6bFm6ZK79PCo4c2RuVdqQgwAO4oNXLIK5Sh5iVZ+IkoQCpV
-	rD0KVkOLEKRstKjOC6lINU9e+TjV2VoCJZkjp9whxtDQ1OjeFj2bi5ahS+Q436uEX9k8DQkv6ER
-	+luOzWAWeEO5DvEAQqmUAaOCdDujvwpJOPiTxElesxExqPWbQ/uIwk7qwiFE0lgWPZsTT6w==
-X-Received: by 2002:a05:690c:6d81:b0:8b1:368b:391f with SMTP id
- 00721157ae682-8b772760955mr11136917b3.61.1797120660667; Sat, 12 Dec 2026
- 16:11:00 -0800 (PST)
+	id 1xcXI0-00000003lb4-2XA0;
+	Sun, 13 Dec 2026 00:18:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0F3344398D;
+	Sun, 13 Dec 2026 00:18:08 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797121087;
+	b=JLinuNZZ/HU1Uc89w6IBzDeDkEUBYJt0dcESwWk+Kw6Q5PYM6ivpbziBgpAjtD/vhM7/
+	 ajWcJyyPYOIVgH48/HprVipt+xSpgK+F5NUxfaDCBalIckLXtCfOI+DIlAHW484kfP2LZ
+	 R7bE4U/BqKD+PbV+cG00Ci6tNopwT7Fwm7UnY35CTm0kRrseRy4nkXfKGFYgewj+hEoqV
+	 tImSF0dGHvjdCYLenZkrrw/8ixk4I983sDlN1I6FbWPujB4OI7URZxNA2V1XN8zaMj2cr
+	 KKtUUXXSGe3J0EEW746HGJAQfEqZVza6SvSHeDTn8dO6kR/LFWv6XQx9pP/U4WuiD3g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797121087;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=vhJP1dg88v6LEzECK6pvZgy7h7fhhHj40poY/pCDVxk=;
+	b=X+Lc2wn2UxM3UqSnpY3uoNsEjOQ/y6BkGTOWaPD0TCUaj12EPQpy+FJ5O0Oy0+v6ngm4
+	 Syrz7N0ODLw9OhZhld+rO4NFhruKsDqxxs8DOfDcooL8NTZe7tmhQAQjp3G3P/n7J2VqM
+	 WetO+i0WYdd41iL06bU5u77BtrrhkazjbQAiF8+XkbN3kH5+S1+E2+mib4oqIIfD5aXJ3
+	 Hbz7pGUs8NhBTCrO/Zxwabj1DgAS67eOdDvbCaJfL7QwByEwNOolJqdGwgjARgDSuyHG+
+	 rxSYsBJrGs6rcA8NYiVJDtB3OyKzFypfWyj5IOD3w3vJv+iL3fycEWnl4rpOBWUloTQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 28BCA1F01562;
+	Sun, 13 Dec 2026 00:18:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797121087;
+	bh=vhJP1dg88v6LEzECK6pvZgy7h7fhhHj40poY/pCDVxk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KDQs5O9dv2bB0fxPl8q/PCkFelO3j+oOW+OKb4gsxRXt1q9aAX11z7KE1iAH/V3r4
+	 uxoypsDuoCyWnVhmjQbVQIOdksSBlWTIjxzCkzj27fRQOWzUkJJ9USKFJb8BJy9iVl
+	 8i4iEmP4vKGMKQhIU0AQrnZmIE9YUynTSNNNAgT2L+Kmwydt626g5kvQyuSa4YHrg3
+	 Jo/BB9Yzzz1O4jiRjEOZZT0Phw4JTVA/RPCl7ewnoyDYKjhp40h6lZtFSu5D98EYgo
+	 B+79F1BqrZZtyfyY1R4tFORddCnLM3WVjdOhYSiuUOy4YdTowc6Z8FfeC4N2Q5VGS8
+	 +t1/xQZVwVurA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A84735313E;
+	Sun, 13 Dec 2026 00:18:06 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH RFC net-next v5 0/6] net: ethernet: mtk_eth_soc: add
+ support for the MT7620A/N frame engine
+Date: Sun, 13 Dec 2026 00:17:56 +0000
+Message-Id: <20261213-mt7620-ethernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr> <20261201-meson-drm-create-hdmitx-phy-v6-5-5ccdf57a6cf5@aliel.fr>
-In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-5-5ccdf57a6cf5@aliel.fr>
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Date: Sun, 13 Dec 2026 01:10:50 +0100
-X-Gm-Features: Aa3M54pH6cKjaepHrXYnZrWUbFekFUpT-h89r_ytCVZsFn7RqKchrjKqAjqiEbQ
-Message-ID: <CAFBinCD0DrA_pb8gGDSdNKDHDbXfUYG1eo0Si70pdFY7tfbaoQ@mail.gmail.com>
-Subject: Re: [PATCH v6 05/13] phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM
- and G12A support
-To: linux-kernel-dev@aliel.fr
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
-	dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_161103_721641_70325B09 
-X-CRM114-Status: GOOD (  18.87  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42SzU4rMQyFX6WaNali58dJhdCVrnQfgC1ikUkcO
+ ohpe2dCBUJ9dzIDQkNZlKVj+7N9Tt6akYeOx2azemsGPnZjt9/VwFytmrgNuwcWXapxgxItoHS
+ iL2RRCi5bHnZcxJCj+Eq64Egqoy1701TEYeDcvcz4u+b239/pbWra8Utp7j8Kxuf2kWOZhkzpb
+ TeW/fA6L3SEufF3s48gpNC61WggWbbpz0Mfuqd13PfzqCMuYf4CDCuMCXQEZ1RKdA5TCxjICzB
+ VYdkrNJ4MeBnOYXoJgwswXWE+UtRgMpLLS9jpQ9KB/z9XJ8un8G0YWdR835XNyqGxMlBkU69SQ
+ db7bAsAqNlBTs46pjYbPXnR8ziG+QtsVtfnwh1SH8S03nfRWpacdK4ltHDgZv4NocTtDOOqBnM
+ CaXzIViuXpnI2ypmUlUX2lgxH+2MJIG+91UQG9RpRISlag3SA6H11nlBrQmWXk+9Pp3cFmvmD5
+ wIAAA==
+X-Change-ID: 20261208-mt7620-ethernet-rfc-20261208-8a8703546e95
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Russell King <linux@armlinux.org.uk>, Sean Wang <sean.wang@mediatek.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, 
+ Nelson Chang <nelson.chang@mediatek.com>, Ho Jie Feng <hjf3108@gmail.com>, 
+ Alex Guo <alexguo1023@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797121085; l=5421;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=9FYcnap/eGRpIrVZ/sCZE/mrpXuhwiAiXv2d0YuXY/k=;
+ b=X5xo7mEEs3xA3eUYzaKphcCpwNvmr8pTa/MzXXHuY3mQxoW2D+gAopnPeAdXudrZmLatqd/7d
+ e7Wg7zffm2wCPpk2RMAYrDUxlx3gFwvzdX0JR0G+1SzLQ7HURSi9CC3
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,56 +125,117 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ronald,
+The MT7620A/N frame engine uses legacy PDMA descriptors and a single
+internal link to the switch. The first three patches address issues in
+the shared driver. The last three add the binding, the frame engine
+and CPU GDM1 statistics. MT7620 does not use WED, HW LRO or multiple
+MACs. I would appreciate feedback on splitting out the shared fixes
+and on the teardown ordering on systems with WED clients.
 
-thanks for your great work!
+The base is net-next 82560a7ce5dd with the three PDMA fixes [1], the
+required-clock mask fix [2] from the RT3883 series and the MAC probe
+cleanup [3], in that order. Patch 2 touches the probe paths changed
+by [2] and [3], and patch 3 builds on [3].
 
-On Tue, Dec 1, 2026 at 9:13=E2=80=AFPM Ronald Claveau via B4 Relay
-<devnull+linux-kernel-dev.aliel.fr@kernel.org> wrote:
->
-> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
->
-> Extend the Meson8 HDMI TX PHY driver for the HDMI TX PHY found on
-> Amlogic GXBB, GXL, GXM and G12A SoCs. The PHY is controlled through
-> the HHI_HDMI_PHY_CNTL0..5 registers of the same HHI system controller,
-> but differs in the analog settings, in the CNTL1 enable bits
-> (FIFO enable and FIFO write enable on GXBB and newer) and in the
-> presence of CNTL3 to CNTL5. On Meson8, the PHY node is a child of the
-> HHI syscon, so the regmap is still obtained from the parent syscon.
-> GXBB, GXL, GXM and G12A are instead probed as auxiliary devices
-> created by the meson-gx-hhi-sysctrl driver.
->
-> To support this, move the Meson8 hardcoded values into per-SoC match
-> data (register init values, rate table and maximum TMDS character
-> rate). The TMDS clock is now only requested on Meson8, the only SoC
-> where it is needed.
-A while back Neil has shared a diagram with me which explains the
-whole video clock hierarchy. I'm not sure if I can share it, but in my
-words:
-- HDMI PLL is the root of all clocks relevant for video signals
-- the HDMI pixel clock is derived from it (via OD1, OD2, OD3, VID_PLL,
-VCLK, ...)
-- ENCP HDMI feeds video data to the HDMI controller
-- HDMI controller creates TMDS packets
-- at the same time HDMI PLL OD2 is the TMDS clock which feeds the HDMI PHY
-- HDMI PHY receives the TMDS packets from the HDMI controller and
-sends it out over the wire
+I booted this series from RAM on a ZBT WE826-T2 (MT7620A rev 2 ECO 6)
+with the board patches, SoC support and DSA RFC v4 [4]. LAN1 and WAN
+passed bidirectional traffic with RX checksumming off and on. For
+each setting the UDP socket received all three valid IPv4 datagrams
+and none of the three with a bad checksum. The netdev rx-csum-bad
+counter increased by three each time. Repeated ethtool -S reads
+returned the switch CPU port counters. The MAC counters remained
+stable while the interface was down. A separate diagnostic build
+confirmed the RX checksum decision before GRO on the same board.
 
-So my understanding is that HDMI PHY's TMDS input is still present on
-the newer SoCs.
-That doesn't mean that we have to use it at all: even on Meson8/8b/8m2
-we can omit requesting/enabling it since it's implicitly requested and
-enabled through the HDMI pixel clock tree.
+I unbound the switch, then unbound and rebound the Ethernet driver
+with the conduit up and down. Both ports worked after rebinding.
+Bridge forwarding, FDB learning and VLAN isolation passed. This board
+cannot exercise the shared DMA teardown across multiple MACs, WED
+or HW LRO. I did not run kernel selftests.
 
+OpenAI Codex (GPT-6) helped trace the review findings, implement
+the driver changes, prepare the commit messages and run the tests.
+
+[1] https://patchwork.kernel.org/series/1237192/
+[2] https://lore.kernel.org/r/20261205172152.3142989-8-hjf3108@gmail.com
+[3] https://lore.kernel.org/r/179696477524.2232737.1081229942572447236@gmail.com
+[4] https://patchwork.kernel.org/series/1241446/
+
+---
+Changes in v5:
+- Keep RX checksumming enabled for programmed HW LRO flows and check
+  the active features before adding a rule.
+- Serialize WED hardware lookup with teardown. Publish WED after all
+  MACs have registered.
+- Unregister all MACs as a group before releasing the IRQs and NAPI.
+- Report checksum errors through netdev qstats (rx-csum-bad).
+- Describe how the issues were found and what was tested. The LRO,
+  WED, multi-MAC and statistics changes follow Sashiko's review.
+- Link to v4: https://patch.msgid.link/20261211-mt7620-ethernet-rfc-20261208-v4-0-9c7c415f278f@gmail.com
+
+Changes in v4:
+- Rebase on current net-next and describe the public prerequisites.
+- Use Alex Guo's posted v2 probe cleanup.
+- Include the RX checksum feature check and MAC teardown before the
+  binding and MT7620 support. Disable and drain the monitor and reset
+  workers before unregistering the MACs.
+- Link to v3: https://lore.kernel.org/r/20261210-mt7620-ethernet-rfc-20261208-v3-0-f9325975190a@gmail.com
+
+Changes in v3:
+- Constrain the interrupt name and rule out unrelated MT7620 resources.
+- Use the integrated-switch phylink ops and avoid the NETSYS status
+  register on RX. Use the zero-initialized PDMA TX destination.
+- Balance clocks and runtime PM on probe failure. Preserve DMA mappings
+  until reset succeeds and program the three-bit GDMA1 destination.
+- Use standard link and MAC statistics. Keep only the checksum error
+  count private and serve statistics readers from the cached totals.
+- Link to v2: https://patch.msgid.link/20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com
+
+Changes in v2:
+- Use maxItems: 1 for MT7620 reset-names. The common list already
+  specifies "fe" in the first position (Conor Dooley).
+- Shorten two comments and wrap the maximum RX length call to address
+  the netdev checkpatch warnings.
+- Link to v1: https://patch.msgid.link/20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com
+
+---
+Gleb Pesin (6):
+      net: ethernet: mtk_eth_soc: honour the RX checksum feature flag
+      net: ethernet: mtk_wed: serialize hardware lookup with teardown
+      net: ethernet: mtk_eth_soc: unregister the MACs together on removal
+      dt-bindings: net: mediatek,net: add the MT7620 frame engine
+      net: ethernet: mtk_eth_soc: add the MT7620A/N frame engine
+      net: ethernet: mtk_eth_soc: report MT7620 CPU GDM1 statistics
+
+ .../devicetree/bindings/net/mediatek,net.yaml      |  55 ++-
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c        | 545 +++++++++++++++++----
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h        |   9 +
+ drivers/net/ethernet/mediatek/mtk_wed.c            |  11 +-
+ 4 files changed, 512 insertions(+), 108 deletions(-)
+---
+base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
+change-id: 20261208-mt7620-ethernet-rfc-20261208-8a8703546e95
+prerequisite-message-id: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+prerequisite-patch-id: efc6e57c5d10296fe37ff4a0e75e02fdd9f4fc1a
+prerequisite-patch-id: 8c2861e231267247e1c92facc4f5a886251e3fe4
+prerequisite-patch-id: 95d9279c2fca034932767eb14e44e09f005e6e98
+prerequisite-patch-id: ef93eed1059af6438d627de5385df362e9675ec6
+prerequisite-message-id: <179696477524.2232737.1081229942572447236@gmail.com>
+prerequisite-patch-id: 9cb3729316ed811c6025c3df5c192cab59912daf
 
 Best regards,
-Martin
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
+
 
