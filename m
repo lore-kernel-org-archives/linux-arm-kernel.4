@@ -2,106 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC108606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 15:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BDA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 15:34:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p9jaq3FH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5vIlY0S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yh+CaGgQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opK3mySr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YjFa1nm5UdVaB1mpks+SCudYw/9qyrWcfTYMtuCHZy8=; b=p9jaq3FH1mSXeX4AnyF1RiXbzk
-	mltkI48IdVnZo2ghDtKF0J/fexxcF7mrSjkK+Ais0aqPFyFWPpKs8gVSTXEbC2848HGNHUoDmpVD1
-	yi0OMRn/CMESoVjB4RP1Ftn722cHc8W2DpwuVXtxVGfuZhU2rkbRywvrAYaR10TsHzHG+cVGKE/Ma
-	UnYxfFoZB0jD/01WPhjEm/VfSW0HMan79peAk6Cq/PUsuShxHs4PRKlselnAa5NVEDL5vhccCXHmq
-	XMUGT4X8nTxWpBLgZPbfayQ1Tg/G7HfRrTxhXGzvTmD+hS5rT5bdvebi0UOu0X9SPq4bgbCMbSmax
-	cpGBwfKQ==;
+	bh=NnFsCy+/RJif0/1TW3S++2HKRzKvU6/L/9esGb7AnEA=; b=Yh+CaGgQ4QajzA5LrD+Xqg9rZX
+	hCO46rYSr5uwKMQm+gthsTLGmUXnYXPqh4vKhfIrn55iKNTjiNsOA/1gMAHbiVLT3tg744d5iKkBQ
+	zqYH+6UvGAzQJGeh7634+YLw35caPYs2Nsrw02LunKR25e+aVgX4ek7CdmRAjOcap5pNVMjU1OGaP
+	MIjsCTi3/xX1BGLb2SvQXh5VMbnFCXP/83sVurHndFara+8bZC+3uv2hSFy0tGHHIMaYM4EurB6b5
+	n7u2flD66PYhwGEYMkvbjgpGOeHdgdaw6d77NMFV3FXP2IbYcRnxlCwCi5zOCO9pIubqoOCs9ES2D
+	E7Euv52Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xclTG-00000005Dax-1GyL;
-	Sun, 13 Dec 2026 15:26:42 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xclaG-00000005F3I-1yrW;
+	Sun, 13 Dec 2026 15:33:56 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xclT4-00000005DMe-09ha;
-	Sun, 13 Dec 2026 15:26:30 +0000
+	id 1xclaE-00000005F31-2riI
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 13 Dec 2026 15:33:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AAB2361419;
-	Sun, 13 Dec 2026 15:26:27 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797175587;
-	b=p4+A0HxDV2Jc6JtZOQKgV1/CtiZJXq27OsrPgjvBHuWVL5SBtAnvckbztYC3COeRTALu
-	 JSKbJqWnIAl6SOw9vmZ5plqYzzfftHvgdQUoCWGlNbU9qzPEAWC9NmVT5BDkHGRz+FJCF
-	 uB5pIss+FTCVmAqMgn+M5YXXQ37AsZYJ22gTZfK21bGA6UIzjrGlVb/hgaxOVviKGnwVB
-	 NBTvhFC35Wt1tOGgZSMYozG7//YGlLC4MUHbyXzBZO38IKEMNmHN99jjKf5Bg3Ay6Pwu6
-	 +cwMdnQs+w/efgkF2HyKD4Jxe1HvTo7z+TZjFmg5ilm5PFSVht7wOgD+Nfjypi9Qcvg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797175587;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YjFa1nm5UdVaB1mpks+SCudYw/9qyrWcfTYMtuCHZy8=;
-	b=yyTLnr5r0C/Wt3MzGY9xxhK2IZiivIktXVmhfhjuMfjRoDAbc3ELcb1AQAKpjUJ7ahuH
-	 +GhvqPm0IC2gigiD8RjaRbs0GQWPpavGNqCMkfklWrma03OsetZQYIT/qNDnBx/yScSND
-	 tYusEoIddpcTTKUhEoREwSX106jSEv7gw8KfPeJ0yPV1NBqurSDEJgT5n/81ZmH4Whd0F
-	 uRmYxqzPY32TzdPUL18A+JYP73dQ/zvLWqc+0loY4x8NoLVRYXS2DO3nCkoKxOqZXEQkB
-	 dBL5rS8smwiCeu8QEVJs5/JeX4xu39Jjm6TLdAKv8rnsvA4G0PTjDlRYx9mbJrTkInQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B44C91F01568;
-	Sun, 13 Dec 2026 15:26:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BC6BE6120E;
+	Sun, 13 Dec 2026 15:33:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718FE1F00936;
+	Sun, 13 Dec 2026 15:33:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175587;
-	bh=YjFa1nm5UdVaB1mpks+SCudYw/9qyrWcfTYMtuCHZy8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=G5vIlY0SKJkh8nhRbe+y0p5lzMjfNYbPS7SNa13C1wjYJWHIA6aA/7gdQ3DRGmPOm
-	 cbbBXjBG75UAj1+MWrGtmFYBtPmdzPgx9SbqfVtNL/ctcb2b5eCRWZ5/OfAqMZCNlR
-	 bzTxngEwEQ9QHeUbVDTcJWdzjACNAtkpVzucCGuruMbBppN27nfEBWwseuDH5zZ7ur
-	 u90zvNl2QEmIfNUnbt35PqIdhpIwrjTv7+cwsKPU4Ho70jRqLFA+dC0GVBQovY60Cr
-	 G41Bu6fPx+jPm1joWisjFO7XsEPTLmAPWRqi3mNT65jRopFoLSmLofu63QGib1h+FX
-	 +Jgy4O9fvlyNQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 43FAE5354B;
-	Sun, 13 Dec 2026 15:26:25 +0000 (UTC)
-From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Date: Sun, 13 Dec 2026 15:26:12 +0000
-Subject: [PATCH 4/5] pmdomain: mediatek: Add support for MT6797
+	s=k20260515; t=1797176033;
+	bh=NnFsCy+/RJif0/1TW3S++2HKRzKvU6/L/9esGb7AnEA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=opK3mySrNr7nkPzEgNGjmFd1B3kHhxYP1PCHfVSriLccYVMWIDM5QDW4GS0qn3MLJ
+	 s9ll3A5Xqd3OF33lMJT21lCEEIMA6E2fG6gTNrI95m0mkozXXXzAULz/LoPFsRF94i
+	 FoIYOMnQFiXr8OkbZiEWcSBwHv+drZ3unbjUGWOlnY1rw6H8sHV2PF50KnZ0M0W7a4
+	 9ZIOLBOGUtmjZJTdFdOlWjdoxbcn3dlDY/3beVE8WpBZqzVUpdmlHBdXSgWPzqIuLD
+	 p7UsD51jD2hAzNoApnE5z1GxYKsbxLNEc/lhfh5UxMjHULwLcxS4+na8KlKR+murO8
+	 P2xCLK2ScgD3g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xclaA-0000000ApMs-47HO;
+	Sun, 13 Dec 2026 15:33:51 +0000
+Date: Sun, 13 Dec 2026 15:37:46 +0000
+Message-ID: <878q1tnqd1.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
+In-Reply-To: <20261213100043.741587-2-justin.he@arm.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-2-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
-References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
-In-Reply-To: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>
-Cc: Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
- linux-pm@vger.kernel.org, Ben Grisdale <bengris32@protonmail.ch>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797175583; l=7824;
- i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=huKEWqPSANBGTPsi6Q2AbcFqZ+fgmzpo9TDqsj76S0A=;
- b=5jit8VXCLkrXS0fBr5Z57kt+8q1mI8UFpVWdhM9vlay8/L23xr9rNcqtV9KCjgtAj1eE5/oDB
- h9b8rQkS9n9AlPyL864b3QpzAhzIqWSEmwV7tNLIPeJ/gpEPwfj8KOv
-X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
- pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
-X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
- auth_id=1233
-X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, sascha.bischoff@arm.com, lpieralisi@kernel.org, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,241 +91,43 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: bengris32@protonmail.ch
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ben Grisdale <bengris32@protonmail.ch>
+On Sun, 13 Dec 2026 10:00:41 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
+> descriptor lock under the runqueue lock. The descriptor shares a lockdep
+> class with device IRQs. An affinity change on a bnxt IRQ can queue
 
-Define the MT6797 power domains for the mtk-pm-domains driver.
+What is a "bnxt IRQ"?
 
-Compared to the legacy mtk-scpsys driver, this also adds the MFG and
-MFG_COREx domains. The MFG_COREx domains have their SRAM power-down
-bits in their own control registers, while their ACK bits, along with
-the SRAM power-down and ACK bits for the main MFG domain, reside in a
-shared MFG_SRAM_CON register.
+> notifier work under its descriptor lock, closing this cycle in lockdep:
+> 
+>   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
+> 
+> The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
+> their own lockdep class in kvm_irq_init().
 
-The MFG domains are kept off by default because MFG and MFG_ASYNC
-require the VGPU and GPU SRAM supplies, which are not yet supported
-in the tree. Later patches will add MTK_SCPD_DOMAIN_SUPPLY to these
-domains together with their regulators, but for now they are left
-without it so that the driver can still probe on existing boards.
+Honestly, this commit message makes no sense. What is the relationship
+between taking the PPI desc_lock to clear the active state and some
+random device IRQ changing affinity? Why is it something that needs to
+change in the KVM subsystem? Why aren't other GIC implementations
+affected?
 
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
----
- drivers/pmdomain/mediatek/mt6797-pm-domains.h | 170 ++++++++++++++++++++++++++
- drivers/pmdomain/mediatek/mtk-pm-domains.c    |   5 +
- 2 files changed, 175 insertions(+)
+This is the sort of discussion I expect to see in a commit message. It
+has to justify the change you are making, and I see none of that.
 
-diff --git a/drivers/pmdomain/mediatek/mt6797-pm-domains.h b/drivers/pmdomain/mediatek/mt6797-pm-domains.h
-new file mode 100644
-index 000000000000..8062a444d77a
---- /dev/null
-+++ b/drivers/pmdomain/mediatek/mt6797-pm-domains.h
-@@ -0,0 +1,170 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2026 Ben Grisdale <bengris32@protonmail.ch>
-+ */
-+
-+#ifndef __SOC_MEDIATEK_MT6797_PM_DOMAINS_H
-+#define __SOC_MEDIATEK_MT6797_PM_DOMAINS_H
-+
-+#include "mtk-pm-domains.h"
-+#include <dt-bindings/power/mt6797-power.h>
-+
-+#define MT6797_SPM_PWR_STATUS		0x0180
-+#define MT6797_SPM_PWR_STATUS_2ND	0x0184
-+
-+#define MT6797_SPM_VDE_PWR_CON		0x0300
-+#define MT6797_SPM_VEN_PWR_CON		0x0304
-+#define MT6797_SPM_ISP_PWR_CON		0x0308
-+#define MT6797_SPM_DIS_PWR_CON		0x030c
-+#define MT6797_SPM_MJC_PWR_CON		0x0310
-+#define MT6797_SPM_AUDIO_PWR_CON	0x0314
-+#define MT6797_SPM_MFG_ASYNC_PWR_CON	0x0334
-+#define MT6797_SPM_MFG_PWR_CON		0x0338
-+#define MT6797_SPM_MFG_SRAM_CON		0x033c
-+#define MT6797_SPM_MFG_CORE0_PWR_CON	0x0340
-+#define MT6797_SPM_MFG_CORE1_PWR_CON	0x0344
-+#define MT6797_SPM_MFG_CORE2_PWR_CON	0x0348
-+#define MT6797_SPM_MFG_CORE3_PWR_CON	0x034c
-+
-+/*
-+ * MT6797 power domain support
-+ */
-+static enum scpsys_bus_prot_block scpsys_bus_prot_blocks_mt6797[] = {
-+	BUS_PROT_BLOCK_INFRA
-+};
-+
-+static const struct scpsys_domain_data scpsys_domain_data_mt6797[] = {
-+	[MT6797_POWER_DOMAIN_VDEC] = {
-+		.name = "vdec",
-+		.sta_mask = BIT(7),
-+		.ctl_offs = MT6797_SPM_VDE_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(8, 8),
-+		.sram_pdn_ack_bits = GENMASK(12, 12),
-+	},
-+	[MT6797_POWER_DOMAIN_VENC] = {
-+		.name = "venc",
-+		.sta_mask = BIT(21),
-+		.ctl_offs = MT6797_SPM_VEN_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(11, 8),
-+		.sram_pdn_ack_bits = GENMASK(15, 12),
-+	},
-+	[MT6797_POWER_DOMAIN_ISP] = {
-+		.name = "isp",
-+		.sta_mask = BIT(5),
-+		.ctl_offs = MT6797_SPM_ISP_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(9, 8),
-+		.sram_pdn_ack_bits = GENMASK(13, 12),
-+	},
-+	[MT6797_POWER_DOMAIN_MM] = {
-+		.name = "mm",
-+		.sta_mask = BIT(3),
-+		.ctl_offs = MT6797_SPM_DIS_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(8, 8),
-+		.sram_pdn_ack_bits = GENMASK(12, 12),
-+		.bp_cfg = {
-+			BUS_PROT_INFRA_UPDATE_TOPAXI(MT8173_TOP_AXI_PROT_EN_MM_M0 |
-+						     MT8173_TOP_AXI_PROT_EN_MM_M1),
-+		},
-+	},
-+	[MT6797_POWER_DOMAIN_AUDIO] = {
-+		.name = "audio",
-+		.sta_mask = BIT(24),
-+		.ctl_offs = MT6797_SPM_AUDIO_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(11, 8),
-+		.sram_pdn_ack_bits = GENMASK(15, 12),
-+	},
-+	[MT6797_POWER_DOMAIN_MFG_ASYNC] = {
-+		.name = "mfg_async",
-+		.sta_mask = BIT(13),
-+		.ctl_offs = MT6797_SPM_MFG_ASYNC_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = 0,
-+		.sram_pdn_ack_bits = 0,
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6797_POWER_DOMAIN_MFG] = {
-+		.name = "mfg",
-+		.sta_mask = BIT(12),
-+		.ctl_offs = MT6797_SPM_MFG_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(1, 0),
-+		.sram_pdn_ack_bits = GENMASK(17, 16),
-+		.sram_pdn_offs = MT6797_SPM_MFG_SRAM_CON,
-+		.sram_pdn_ack_offs = MT6797_SPM_MFG_SRAM_CON,
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6797_POWER_DOMAIN_MFG_CORE0] = {
-+		.name = "mfg_core0",
-+		.sta_mask = BIT(11),
-+		.ctl_offs = MT6797_SPM_MFG_CORE0_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(8, 8),
-+		.sram_pdn_ack_bits = GENMASK(20, 20),
-+		.sram_pdn_ack_offs = MT6797_SPM_MFG_SRAM_CON,
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6797_POWER_DOMAIN_MFG_CORE1] = {
-+		.name = "mfg_core1",
-+		.sta_mask = BIT(10),
-+		.ctl_offs = MT6797_SPM_MFG_CORE1_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(8, 8),
-+		.sram_pdn_ack_bits = GENMASK(21, 21),
-+		.sram_pdn_ack_offs = MT6797_SPM_MFG_SRAM_CON,
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6797_POWER_DOMAIN_MFG_CORE2] = {
-+		.name = "mfg_core2",
-+		.sta_mask = BIT(9),
-+		.ctl_offs = MT6797_SPM_MFG_CORE2_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(8, 8),
-+		.sram_pdn_ack_bits = GENMASK(22, 22),
-+		.sram_pdn_ack_offs = MT6797_SPM_MFG_SRAM_CON,
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6797_POWER_DOMAIN_MFG_CORE3] = {
-+		.name = "mfg_core3",
-+		.sta_mask = BIT(8),
-+		.ctl_offs = MT6797_SPM_MFG_CORE3_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(8, 8),
-+		.sram_pdn_ack_bits = GENMASK(23, 23),
-+		.sram_pdn_ack_offs = MT6797_SPM_MFG_SRAM_CON,
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6797_POWER_DOMAIN_MJC] = {
-+		.name = "mjc",
-+		.sta_mask = BIT(20),
-+		.ctl_offs = MT6797_SPM_MJC_PWR_CON,
-+		.pwr_sta_offs = MT6797_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6797_SPM_PWR_STATUS_2ND,
-+		.sram_pdn_bits = GENMASK(8, 8),
-+		.sram_pdn_ack_bits = GENMASK(12, 12),
-+	},
-+};
-+
-+static const struct scpsys_soc_data mt6797_scpsys_data = {
-+	.domains_data = scpsys_domain_data_mt6797,
-+	.num_domains = ARRAY_SIZE(scpsys_domain_data_mt6797),
-+	.bus_prot_blocks = scpsys_bus_prot_blocks_mt6797,
-+	.num_bus_prot_blocks = ARRAY_SIZE(scpsys_bus_prot_blocks_mt6797),
-+};
-+
-+#endif /* __SOC_MEDIATEK_MT6797_PM_DOMAINS_H */
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 034c9c2e99c9..11c858167b91 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -20,6 +20,7 @@
- 
- #include "mt6735-pm-domains.h"
- #include "mt6795-pm-domains.h"
-+#include "mt6797-pm-domains.h"
- #include "mt6858-pm-domains.h"
- #include "mt6893-pm-domains.h"
- #include "mt8167-pm-domains.h"
-@@ -1293,6 +1294,10 @@ static const struct of_device_id scpsys_of_match[] = {
- 		.compatible = "mediatek,mt6795-power-controller",
- 		.data = &mt6795_scpsys_data,
- 	},
-+	{
-+		.compatible = "mediatek,mt6797-power-controller",
-+		.data = &mt6797_scpsys_data,
-+	},
- 	{
- 		.compatible = "mediatek,mt6858-power-controller",
- 		.data = &mt6858_scpsys_data,
+Thanks,
+
+	M.
 
 -- 
-2.56.0
-
-
+Jazz isn't dead. It just smells funny.
 
