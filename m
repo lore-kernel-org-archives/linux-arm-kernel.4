@@ -2,60 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A829A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FF6606A32F
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CWAUmhVQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQD41oXC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BuwgmD0/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGIQEK9c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GF9jHm7gjfUUzERFbFvn+504dZVbU6k356hvL9G3M8A=; b=CWAUmhVQXWR5zW
-	z98c17IiB/gBigOpw8aBH5kgkoRsgi5bWq/KhuzhAnQN1ek4nf0RrSOWa7gaJByE6bmz2cGhoaOp1
-	xSkOg9jZVXAP2x1INfKQUJSp115WaEqlYFsWiuuzCmgTVcPs5gNOk3zIuYRZDCcVxH1ZBLJ4POO5v
-	3wSwwaBHq6RnPA6hqAxBroIn5bd7x5wr8bj/V0vF4dGcpbIKZvvhYBK2vynITr95/trZxqbfaI66/
-	BmIHrzLDcowqUXHBT3phHBYPSJmH4+ws0m0M9Mm/TraBK5rX1NxgrtC5g5xySbN/epPtPUHV9FCB6
-	ODfcMWaH2n7o46+1+RLQ==;
+	List-Owner; bh=JPt8UpLauNLHk37iq99hoxOoIVMa9sRtfIz/sS9OBOA=; b=BuwgmD0/nVMiYg
+	wF91fAnuXpjYgjiDCsbx8wh+30sxNWfyUqz0Awa98eNRQ1aPHCYsQlE+iwl40og2Uw0mBwUG7rgC6
+	Gy8tSBpokYT4ilt37WYFQzEI/KKBQtsvBffwWCTElOogQGmbErRTLHOeaIderLKA+mwcUqSbgYEfR
+	1oXIWt5AmDuAF9BbHqS/gpUgqAVPwey+T0XM2TBcIPV/I8HwAmCu4D0JJlM7TA1Uz66LRHW7n7pUv
+	QRx7W6VmCiHBfZef/XtyLspcwrxc1OuhOjUKIuNhAS+d7K+mkAQwNgyXZKZWAhUIWDmWC4KWwZt25
+	Fq+VHt0+JchkqI1wSIXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0L-00000005eKZ-3fIG;
+	id 1xcq0L-00000005eKE-2uqx;
 	Sun, 13 Dec 2026 20:17:09 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpze-00000005dxy-1h4X
+	id 1xcpzZ-00000005duC-22u5
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:26 +0000
+	Sun, 13 Dec 2026 20:16:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 29E70448CA;
-	Sun, 13 Dec 2026 20:16:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1B0C1F01563;
-	Sun, 13 Dec 2026 20:16:24 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 352DF448B9;
+	Sun, 13 Dec 2026 20:16:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC7851F01562;
+	Sun, 13 Dec 2026 20:16:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192986;
-	bh=GF9jHm7gjfUUzERFbFvn+504dZVbU6k356hvL9G3M8A=;
+	s=k20260515; t=1797192981;
+	bh=JPt8UpLauNLHk37iq99hoxOoIVMa9sRtfIz/sS9OBOA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iQD41oXCkNgTLoJXpLie89liIZbcxwQxwJJsAWD5SLbocteIxtBwgRmLcCLooHF1U
-	 fC7UtTlCPJNdhfnXekrWwwZ24dMhdFcILFNBukFOnXE2FXOCsjg5IDPGPq8VBzPDSa
-	 yMpJfsDDmmLwM8R0Gi7skgR3+HfTjeZm45rCtr/dO8zGrUqYbO27SOFK4a2Mrr9zOf
-	 zwxelYzBltTd85yqRa9o4aTdTyG7XSz8CqkZCrYbFcZbdOae/03/1wl8Iq0OlxAfnE
-	 NO3IGtvkMSAgp8888vEce9LUE0IbtK7HbAyTu7KGRgLCayF0HwZt1U+YfuWG5qENFy
-	 8bzdG1PGgucjA==
+	b=IGIQEK9cuaXiwUah2USfgEYlypWyjGxfcqOggxXNUg3+4dHGATsPOqG3yrlPSgSVC
+	 wTp9LvhqeG/Ayt0e66NC3iSQAlbupGwTTUbrCfZtDtbXuUnFRc6koqtbHpBAAgY/cu
+	 L8Ah+nyq6v1icJzDucJWNVjREnkD6Fv+J8xdEml4PcFXmEZInZpzTarfg2KE1eb/5E
+	 Xqs0qzUpwCnDUnJSaTldWev5BxINKJWozr870XRQgLZ/RkXXg0dC1k8ybhedejGVcq
+	 Vcvj5JEQBDSFMgRo/q6bp+Ys59uTphA+o+2wtk5iGccCUosU3cC/fIAdVkCTPL2kjt
+	 k5PoDzOM3L2EQ==
 From: Will Deacon <will@kernel.org>
 To: Catalin Marinas <catalin.marinas@arm.com>,
-	Pengpeng Hou <hppiscas@163.com>
+	Fuad Tabba <fuad.tabba@linux.dev>
 Cc: mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] arm64: move CFLAGS_REMOVE_insn.o to arch/arm64/lib/Makefile
-Date: Sun, 13 Dec 2026 20:15:34 +0000
-Message-ID: <179717697808.1289022.7531944153941850440.b4-ty@kernel.org>
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 00/10] arm64: sysreg: More input checks in the sysreg generator
+Date: Sun, 13 Dec 2026 20:15:32 +0000
+Message-ID: <179717376914.1227120.16369356227326222715.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179634970118.74470.1923533876716280169@163.com>
-References: <179634970118.74470.1923533876716280169@163.com>
+In-Reply-To: <20261127074426.50739-1-fuad.tabba@linux.dev>
+References: <20261127074426.50739-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -78,22 +84,39 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 04 Dec 2026 10:01:41 +0800, Pengpeng Hou wrote:
-> The ftrace exclusion for insn.o is in arch/arm64/kernel, but the
-> instruction encoding object is now built in arch/arm64/lib.
-> Object-specific flag removal is evaluated in the directory building the
-> object.
+On Fri, 27 Nov 2026 07:44:16 +0000, Fuad Tabba wrote:
+> Changes since v1 [1]:
+>   - Split the TRFCR_ELx.TS change into its own patch. (Steffen)
+>   - Reworded the leading-zero error message. (Steffen)
+>   - Collected tags from Steffen and Mark Brown. (thanks!)
 > 
-> Move the rule to the lib Makefile. This addresses the stale rule; it
-> does not establish that a particular tracing recursion has been
-> observed.
+> After finding yet another bug in the sysreg file, I think it's time to
+> stop filling potholes and have the generator reject them instead.
 > 
 > [...]
 
-Applied to arm64 (for-next/misc), thanks!
+Applied to arm64 (for-next/sysregs), thanks!
 
-[1/1] arm64: move CFLAGS_REMOVE_insn.o to arch/arm64/lib/Makefile
-      https://git.kernel.org/arm64/c/237dd877ea59
+[01/10] arm64: sysreg: Map MPAM1_EL12 to MPAM1_EL1
+        https://git.kernel.org/arm64/c/b9d1a90058c3
+[02/10] arm64: sysreg: Remove the dead range check from parse_bitdef()
+        https://git.kernel.org/arm64/c/90aaea0ef0f5
+[03/10] arm64: sysreg: Reject a Sysreg and a SysregFields with the same name
+        https://git.kernel.org/arm64/c/9fdfea7c3c1d
+[04/10] arm64: sysreg: Don't run the end-of-file checks after an error
+        https://git.kernel.org/arm64/c/315e94512d65
+[05/10] arm64: sysreg: Reject a Fields or Mapping line with an undefined target
+        https://git.kernel.org/arm64/c/fdf0725f8cc4
+[06/10] arm64: sysreg: Drop the leading zeros from the TRFCR_ELx.TS values
+        https://git.kernel.org/arm64/c/fec77beed8e7
+[07/10] arm64: sysreg: Reject an enum value not written at its field's width
+        https://git.kernel.org/arm64/c/905c2ebe7fc8
+[08/10] arm64: sysreg: Reject a macro name defined twice
+        https://git.kernel.org/arm64/c/34d0b0812280
+[09/10] arm64: sysreg: Reject an out-of-range register encoding
+        https://git.kernel.org/arm64/c/2d111e6cf995
+[10/10] arm64: sysreg: Reject a bit position written with a leading zero
+        https://git.kernel.org/arm64/c/e7d1f8c9ea5f
 
 Cheers,
 -- 
