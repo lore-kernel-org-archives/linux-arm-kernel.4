@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08240606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 03:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7907E606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 03:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lCJLfLkF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEcjwPzw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t8DYTzgp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqXX3xNv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Y6eyriochvCFo1a4phwC38QVIH/jbLIkAOg7UXdfUG8=; b=lCJLfLkFP7A5unFWMSo6U5591m
-	6AR8JzpjiUjxDvacYvtL3gRuUitSyB1rUWPbXzmgdsG6SYL3UerV/GLmSyNFTwF8E2ip7MLnGez3W
-	V6VL7BiOmQnt3YhufQaSHOZ1fcUu+rbXAjL6nIW2hqY4HNN88Kh//RClIpHnGT/IAvJC7AfDrNrkD
-	QzCnHulknf2gKjEsC6bSOYeDOqSdBJmdwlf6QCJnHwbmHDsYc9kDbcFTjBuGHoEpt57v/t1T7zgFf
-	p8oS44mgeVuCb+io4V5bbI9S6YJ958AWTWwunviMTJieJcNpaWJoNPLWSc/E9g53Ztt0usRS6GRER
-	rvWVxHgA==;
+	bh=sXdrNUaS7He5FBru8pOIx7BD9fflj2IKriFr3dBEX6c=; b=t8DYTzgpkCIdzHzhw969zX8IP/
+	eb3MOq/Gq4oZS+Hi6BmQFoFcCbje3EaFkRL14gEUk7FVMSi9oSAfhtP7ze1xozUyHTDtYuL+HClm9
+	DQAWiOAQbTUo6MEUBkV2jLCJ7niLNMQJ3DTzGszeb6n+GY7/utlH6yH2qZoWt53A2n8vhqYOqUv01
+	fT6HV7UQhlfz8SpoM5i56KE80pw8TtveuZGnpt+4roLCwtZsV3JExb38YQldA/Z6SjFqRdeQHfNmK
+	11HPdJfnP+NI3TxkKZooBgsZ40DWukVvKJxFTcdaleaGFO1PXq0GosDU0rPRrYsKrEsDnriwXi5qV
+	tzwPmbnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xca11-00000003ubX-2Y8f;
-	Sun, 13 Dec 2026 03:12:47 +0000
+	id 1xca15-00000003udB-3GCb;
+	Sun, 13 Dec 2026 03:12:51 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xca10-00000003ubO-0Ilj;
-	Sun, 13 Dec 2026 03:12:46 +0000
+	id 1xca13-00000003ubu-0jsx;
+	Sun, 13 Dec 2026 03:12:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6073D4009C;
+	by sea.source.kernel.org (Postfix) with ESMTP id EA64644EB3;
+	Sun, 13 Dec 2026 03:12:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E149B1F01566;
 	Sun, 13 Dec 2026 03:12:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6155D1F00936;
-	Sun, 13 Dec 2026 03:12:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797131565;
-	bh=Y6eyriochvCFo1a4phwC38QVIH/jbLIkAOg7UXdfUG8=;
+	s=k20260515; t=1797131567;
+	bh=sXdrNUaS7He5FBru8pOIx7BD9fflj2IKriFr3dBEX6c=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GEcjwPzwVTqd8xzbkz8OltOK5JqVbVZKCtPDvQeQPcQ2CMKd5DdVA6BIB48EN9fCH
-	 Nu33/Iy6O9KaMmr0y2XH3pm//2G+854fIfncveYNl8w1UIdQuZbszGC8Z/iYQHDeiT
-	 kl/n+c8/7ylLCmSgG4yjS0bj5T4cJp2b2n7Y8yx/RumRQpFgc8Ibb/8hVWxk37qcM+
-	 6PcQ1xiDiJwHtRYAV0+VP7Wk7goTouZDaLsLiA9YhxtQatA73mSs6hJ9OG3/a8SWXx
-	 0JFzcAnpJosiq8C50w+kzr5J3r9+5zOq7kNBmv+LeW6xwmtYIL6HYw0mWm3AWYhcdW
-	 HszKPHBL0rERQ==
-Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
- RTR frames
+	b=SqXX3xNvaQuJuuekK4jTv7/Fq9b0/9hhuZmR8oeOrJvGwv0gm9BrBLMJWeMLBN+rB
+	 h0bbtZsq/UIDGDE3o58FsugdZRar6a0V5bPqA97TlReluK0hL9W/W/BxqeapKorbYw
+	 AHW0+8bRVfQ0dg5Wv9vf6+X4j6xB3l6/m/gMcvQkFonJzlq1AfeC78rc1F57uYO52Q
+	 w8MS04ggpmy0Awvmc8Kkux3o9mWuodSeGyjHsRPGGyW59NWwF+UakGIGnuC+s2Mnaw
+	 qtfjgKtMxaHgh5XaT8KtO2jdBl8y25rdBLQZYFflte6xr6oD4/eNbBE7ncFtZyc2PO
+	 Ji0u428vPS73g==
+Subject: Re: [PATCH 03/10] can: hi311x: Hold hi3110_lock across CAN_MODE_START
+ in hi3110_do_set_mode()
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: heiko@sntech.de, linux-arm-kernel@lists.infradead.org,
@@ -60,11 +60,11 @@ Cc: heiko@sntech.de, linux-arm-kernel@lists.infradead.org,
  paskripkin@gmail.com, pengpeng@iscas.ac.cn,
  philipp.tomsich@theobroma-systems.com, rdunlap@infradead.org,
  haas@ems-wuensche.com, mailhol@kernel.org, wg@grandegger.com, kuba@kernel.org
-Date: Sun, 13 Dec 2026 03:12:42 +0000
-Message-ID: <179713156289.3133.8725292172489727534@kernel.org>
-In-Reply-To: <20261211134857.3855305-3-lee@kernel.org>
-References: <20261211134857.3855305-3-lee@kernel.org>
-X-sashiko-severity: Low
+Date: Sun, 13 Dec 2026 03:12:45 +0000
+Message-ID: <179713156544.3133.11605914883845061457@kernel.org>
+In-Reply-To: <20261211134857.3855305-4-lee@kernel.org>
+References: <20261211134857.3855305-4-lee@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -86,132 +86,249 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 (3) · Medium: 1 · Low: 0
 
-- [Low] The commit message for "can: can327: Validate DLC and skip
-  payload copy on RTR frames" blames the skb overflow in…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message covers only the new hi3110_lock in
+  hi3110_do_set_mode(), but the patch makes two more behavioural changes…
 
 Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch.
+- [High] This problem wasn't introduced by this patch, but mcp251x, the
+  driver hi311x was derived from, has the same double-free that this…
+- [High] This problem wasn't introduced by this patch, but the bus-off
+  restart path still has an unsynchronized use-after-free/double free of…
+- [High] This problem wasn't introduced by this patch, but the
+  hi3110_open() error path can deadlock.
 
 --
 
-can: can327: Validate DLC and skip payload copy on RTR frames
+can: hi311x: Hold hi3110_lock across CAN_MODE_START in hi3110_do_set_mode()
 
-This patch rejects a DLC nibble in can327_parse_frame() for which
-hex_to_bin() returns a negative value. It clamps the DLC with
-can_cc_dlc2len() and skips the payload copy for RTR frames.
+This patch takes priv->hi3110_lock around hi3110_clean() and the restart
+state updates in hi3110_do_set_mode(). The goal is to stop a double-free
+of priv->tx_skb that races with hi3110_tx_work_handler(). It also moves
+close_candev() after free_irq() in hi3110_stop(), and after
+mutex_unlock() in the hi3110_open() error path.
 
-Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
+Closes: https://sashiko.dev/#/bug/linux-5c2b4914-3107-4f02-ac3f-e3a852de8e89
 
-> In can327_parse_frame(), elm->rxbuf[datastart - 2] may be a space
-> character (causing hex_to_bin() to return -1, which wraps to 255 in
-> u8 frame->len) or a hex digit above 8.  Because RTR frames bypass the
-> subsequent line-length check, the payload loop then writes up to 255
-> bytes into the 8-byte frame->data array, overflowing the skb.
-
-[Severity: Low]
-Is this description of the cause complete? Before this patch, non-RTR
-data frames could overflow frame->data[] as well.
-
-rxbuf is CAN327_SIZE_RXBUF (1024) bytes. can327_parse_rxbuf() only treats
-a line as garbage when it fills the whole buffer:
-
-    if (len == CAN327_SIZE_RXBUF) {
-
-So a line of up to 1023 characters can reach can327_parse_frame(). The
-only bound on the non-RTR path is:
-
-    if (!(frame->can_id & CAN_RTR_FLAG) &&
-        (hexlen < frame->len * 3 + datastart)) {
-
-When frame->len was 255, that bound is 771 for SFF and 779 for EFF. A
-long enough hex/space line passes it without any RTR involved. The loop
-then writes 255 bytes into the 8-byte frame->data[].
-
-DLC 'F' behaves the same way. frame->len is 15, the bound is 51, and a
-non-RTR line of 51 or more characters writes 15 bytes into data[8].
-
-The can_cc_dlc2len() clamp closes both paths, so the code change looks
-right. Could the commit message say that non-RTR frames were affected
-too, so stable and CVE triage get the impact right?
-
-> diff --git a/drivers/net/can/can327.c b/drivers/net/can/can327.c
-> index 90f5e35f3c8f9..74910ca2391db 100644
-> --- a/drivers/net/can/can327.c
-> +++ b/drivers/net/can/can327.c
-> @@ -460,7 +460,12 @@ static int can327_parse_frame(struct can327 *elm, size_t len)
->  	 */
+> diff --git a/drivers/net/can/spi/hi311x.c b/drivers/net/can/spi/hi311x.c
+> index ae90e6716de5b..00d4715838937 100644
+> --- a/drivers/net/can/spi/hi311x.c
+> +++ b/drivers/net/can/spi/hi311x.c
+> @@ -388,12 +388,14 @@ static int hi3110_do_set_mode(struct net_device *net, enum can_mode mode)
 >  
->  	/* Read CAN data length */
-> -	frame->len = (hex_to_bin(elm->rxbuf[datastart - 2]) << 0);
-> +	i = hex_to_bin(elm->rxbuf[datastart - 2]);
-> +	if (i < 0) {
-> +		kfree_skb(skb);
-> +		return -ENODATA;
-> +	}
-> +	frame->len = can_cc_dlc2len(i);
+>  	switch (mode) {
+>  	case CAN_MODE_START:
+> +		mutex_lock(&priv->hi3110_lock);
+>  		hi3110_clean(net);
+>  		/* We have to delay work since SPI I/O may sleep */
+>  		priv->can.state = CAN_STATE_ERROR_ACTIVE;
+>  		priv->restart_tx = 1;
+>  		if (priv->can.restart_ms == 0)
+>  			priv->after_suspend = HI3110_AFTER_SUSPEND_RESTART;
+> +		mutex_unlock(&priv->hi3110_lock);
+
+[Severity: High]
+This is a pre-existing issue, but does the new lock here cover the
+echo_skb[0] flush that happens earlier in the same restart sequence?
+
+can_restart() in drivers/net/can/dev/dev.c flushes the echo skbs without
+hi3110_lock, and only then calls do_set_mode():
+
+drivers/net/can/dev/dev.c:can_restart() {
+    ...
+	/* No synchronization needed because the device is bus-off and
+	 * no messages can come in or go out.
+	 */
+	can_flush_echo_skb(dev);
+    ...
+	err = priv->do_set_mode(dev, CAN_MODE_START);
+    ...
+}
+
+When restart_ms != 0, hi3110_can_ist() keeps running after can_bus_off()
+schedules the restart. This is because force_quit is only set when
+restart_ms == 0:
+
+drivers/net/can/spi/hi311x.c:hi3110_can_ist() {
+    ...
+				can_bus_off(net);
+				if (priv->can.restart_ms == 0) {
+					priv->force_quit = 1;
+					hi3110_hw_sleep(spi);
+					break;
+				}
+    ...
+		if (priv->tx_busy && statf & HI3110_STAT_TXMTY) {
+			net->stats.tx_packets++;
+			net->stats.tx_bytes += can_get_echo_skb(net, 0, NULL);
+    ...
+}
+
+Suppose the IST handles a TX completion under hi3110_lock while
+can_restart_work()->can_restart()->can_flush_echo_skb() runs on another
+CPU. Can both of them see the same non-NULL echo_skb[0]?
+
+CPU1 (IST, holds hi3110_lock)
+can_get_echo_skb(net, 0, NULL)
+    reads echo_skb[0], uses it, passes it to netif_rx()
+
+CPU2 (restart work, no lock)
+can_flush_echo_skb()
+    kfree_skb(priv->echo_skb[0]);
+    priv->echo_skb[0] = NULL;
+
+That would be a use-after-free or double free of the echo skb.
+
+The lock added in hi3110_do_set_mode() only protects the
+can_free_echo_skb() call inside hi3110_clean(). That call runs after the
+core flush.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but mcp251x, the driver
+hi311x was derived from, appears to have the same tx_skb double-free.
+
+mcp251x_do_set_mode() calls mcp251x_clean() without priv->mcp_lock:
+
+drivers/net/can/spi/mcp251x.c:mcp251x_do_set_mode() {
+    ...
+	case CAN_MODE_START:
+		mcp251x_clean(net);
+    ...
+}
+
+mcp251x_tx_work_handler() calls the same helper under the lock:
+
+drivers/net/can/spi/mcp251x.c:mcp251x_tx_work_handler() {
+	mutex_lock(&priv->mcp_lock);
+	if (priv->tx_skb) {
+		if (priv->can.state == CAN_STATE_BUS_OFF) {
+			mcp251x_clean(net);
+    ...
+}
+
+mcp251x_clean() is identical to hi3110_clean(). On the non-bus-off
+path, the handler also passes tx_skb to can_put_echo_skb() and then
+clears it.
+
+If can_restart() runs while tx_work is processing a pending tx_skb, can
+both paths free the same priv->tx_skb, or race on echo_skb[0]?
+
+Should mcp251x get a matching fix? That fix would also need the
+close_candev() reordering done here, because mcp251x_open() calls
+close_candev() under mcp_lock:
+
+drivers/net/can/spi/mcp251x.c:mcp251x_open() {
+    ...
+out_close_candev:
+	close_candev(net);
+	mutex_unlock(&priv->mcp_lock);
+    ...
+}
+
+>  		queue_work(priv->wq, &priv->restart_work);
+>  		break;
+>  	default:
+> @@ -540,10 +542,9 @@ static int hi3110_stop(struct net_device *net)
+>  	struct hi3110_priv *priv = netdev_priv(net);
+>  	struct spi_device *spi = priv->spi;
 >  
->  	/* Read CAN ID */
->  	if (frame->can_id & CAN_EFF_FLAG) {
+> -	close_candev(net);
+> -
+>  	priv->force_quit = 1;
+>  	free_irq(spi->irq, priv);
+> +	close_candev(net);
 
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch. The
-DLC nibble now gets a negative-result check, but the CAN ID nibbles
-right below still use unchecked hex_to_bin() results:
+[Severity: Medium]
+The commit message only describes the new hi3110_lock in
+hi3110_do_set_mode(). Could it also cover this hunk and the
+hi3110_open() error path hunk below?
 
-    frame->can_id |= (hex_to_bin(elm->rxbuf[0]) << 8) |
-                     (hex_to_bin(elm->rxbuf[1]) << 4) |
-                     (hex_to_bin(elm->rxbuf[2]) << 0);
+In this hunk, close_candev() now runs after force_quit is set and after
+free_irq(). As a result, the IST can no longer re-arm can.restart_work
+through can_bus_off() after cancel_delayed_work_sync() has cancelled it.
 
-The EFF branch does the same, with shifts of up to 28.
+In hi3110_open(), close_candev() moves outside hi3110_lock. The main
+change seems to require this:
 
-The hexlen scan accepts ' ' anywhere. The SFF check only looks at
-rxbuf[3] and rxbuf[5], and the EFF check only at the fixed separator
-positions. So the digit positions can hold spaces, despite this comment:
+close_candev()
+    cancel_delayed_work_sync() on can_priv->restart_work
+        waits for can_restart()
+            priv->do_set_mode()
+                hi3110_do_set_mode()
+                    mutex_lock(&priv->hi3110_lock)
 
-    /* From here on all chars up to buf[hexlen] are hex or spaces,
-     * at well-defined offsets.
-     */
+With this patch, calling close_candev() while holding hi3110_lock could
+deadlock.
 
-For example, the SFF line "    0 " passes every check. The ID becomes
-(-1 << 8) | (-1 << 4) | -1 = 0xFFFFFFFF, which sets CAN_EFF_FLAG,
-CAN_RTR_FLAG and CAN_ERR_FLAG.
+This patch is tagged for stable. Would it help to say that these hunks
+are required by the locking change? Otherwise they might be dropped as
+optional cleanups during backporting.
 
-The bogus RTR bit skips the length check and the payload loop. Then
-can327_feed_frame_to_netdev() delivers the frame. Since CAN_ERR_FLAG is
-set, can_rcv_filter() in net/can/af_can.c routes it to error-frame
-listeners as a fake bus error.
-
-Would it make sense to reject negative hex_to_bin() results for the ID
-nibbles too? Left-shifting a negative int is also undefined behaviour.
-
-[ ... ]
-
-> @@ -507,10 +512,12 @@ static int can327_parse_frame(struct can327 *elm, size_t len)
->  	}
 >  
->  	/* Parse the data nibbles. */
-> -	for (i = 0; i < frame->len; i++) {
-> -		frame->data[i] =
-> -			(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
-> -			(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
-> +	if (!(frame->can_id & CAN_RTR_FLAG)) {
-> +		for (i = 0; i < frame->len; i++) {
-> +			frame->data[i] =
-> +				(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
-> +				(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
-> +		}
->  	}
+>  	mutex_lock(&priv->hi3110_lock);
+>  
+> @@ -792,8 +793,8 @@ static int hi3110_open(struct net_device *net)
+>   out_close:
+>  	hi3110_power_enable(priv->transceiver, 0);
+>   out_close_candev:
+> -	close_candev(net);
+>  	mutex_unlock(&priv->hi3110_lock);
+> +	close_candev(net);
 
-The same pre-existing gap applies here. If a payload nibble position
-holds a space, hex_to_bin() returns -1. The stored byte is then 0xFF
-instead of the parse failing with -ENODATA. Should these nibbles be
-validated too?
+[Severity: High]
+This is a pre-existing issue, but can the out_free_irq path just above
+this hunk deadlock?
+
+drivers/net/can/spi/hi311x.c:hi3110_open() {
+    ...
+ out_free_irq:
+	free_irq(spi->irq, priv);
+	hi3110_hw_sleep(spi);
+ out_close:
+	hi3110_power_enable(priv->transceiver, 0);
+ out_close_candev:
+	mutex_unlock(&priv->hi3110_lock);
+    ...
+}
+
+free_irq() is called while hi3110_lock is still held. hi3110_can_ist()
+takes that lock unconditionally on entry:
+
+drivers/net/can/spi/hi311x.c:hi3110_can_ist() {
+    ...
+	mutex_lock(&priv->hi3110_lock);
+    ...
+}
+
+Suppose hi3110_hw_reset() or hi3110_set_normal_mode() fails after
+request_threaded_irq(), and the IRQ fires in that window, for example
+after hi3110_set_normal_mode() enables INTE. The IRQ thread then blocks
+on the mutex. free_irq() waits for that thread to finish, which never
+happens.
+
+This runs under rtnl_lock from ndo_open, so the hang would block all
+network configuration on the system.
+
+mcp251x_open() already handles this case. It sets force_quit and calls
+free_irq() only after mutex_unlock(), with a comment noting that calling
+it under the lock would deadlock.
+
+Since this patch already reworks this error path, would it make sense
+to do the same here?
+
+>  	return ret;
+>  }
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211134857.3855305-1-lee%40kernel.org
