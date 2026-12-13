@@ -2,108 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1237C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:08:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660A3606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XEp561wT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6zCeTys
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FtUu6Kjh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBxBL578
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=; b=XEp561wTWRJqwTMdlkSrDpXUXX
-	HbDdMHAUGdnDsuJlpJuymzBOxl6Og8+dJaWlxUzHR39UJPrBb2cW4ubkD1cOkz3K4xHRwYNJXMIh1
-	2oVq120kQh0qiI/7x3/of1hZORxO8uhERhywQStSZ9LJlulCkrIKABNF0pWEK8py8yaNGR0CyXJzs
-	P7R2S9CpUnwxGYRBwbinAl58p7EFN4vev6xqFP3/pZhCyd2V4evycuOZitmEvYvGBxMpInbrtK1x8
-	uhkm4TpVpdM3FxI3T2lS9/gAv/ZKJzAr00kSTDrjX4jPOhLCB3Es65OBwyKT9ccbVbPX7Iqh65aIp
-	cO4/uBaQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=uKH7dmB47Wex9quxsQPkPX8A8wMjGm3b9Ht1xN3Ld64=; b=FtUu6KjhvizKoH
+	3BI4HU2ugJPAkmLI9HBjXJf/XXG8Am3r2rrK/ud8v/P10X87I8OgC3KKaxv5RvcQ5TYHUXpJyRNSh
+	1v8/9uYbIYrdTZb/OWoxO6oxbgmt2qJbIHEyVUMDCa5E2QTXjPujkIMu+vLSenxrliTBfEhf+WjsI
+	d2n3nxlUA35Z1eDRLcsvTPkSkGO2X4c+R121F9HIODgET7r3xtdGvxizpHqOakdNPr7dDu76QKyRi
+	/v4daZ1cfTN/b97eNWFs1z4fgXi93ZrKhAWiZmi77qh6uU8b8Pv/Ca8+OMcSmUvmx2aMrd5uFFgmV
+	56Dy0hy+5qNi/ZaWnRyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcprc-00000005dcZ-3wEG;
-	Sun, 13 Dec 2026 20:08:08 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcpzL-00000005do2-2nDC;
+	Sun, 13 Dec 2026 20:16:07 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpra-00000005dcI-3IHv;
-	Sun, 13 Dec 2026 20:08:06 +0000
+	id 1xcpzK-00000005dnu-3r9z
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 13 Dec 2026 20:16:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D0182601C8;
-	Sun, 13 Dec 2026 20:08:05 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797192485;
-	b=DDWjfbp7VTycY6Sbe1LZtSK9jll2t7U2NzGViy3sJb341QWTRisZrIkCPhUmrrttAuh9
-	 TX3xgnyMAF9ks5dENSuhg4iz8ht/3ijLeoymVCDeenTgyYWw5mF48RAYNeh9/DzJaoTvw
-	 KOpoGjKs9jS9rJIQAuuOofc+/+04tJIc8l7TFKenOsdY5jb7jMJDrgR9Cuqop97rWOhul
-	 vD1b5o6HkCaS2ijEZDsbAjGHlS1eBjP1rVxmv1YQVulbpE0AZFSOpdOoXwEljNTviTuon
-	 xuiySNUaAcy3PYj/reTNjpeAwgsMMVbb4oyYPHaRiSVcw/QhRoAiZX+JNJbh01wx8Yg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797192485;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
-	b=Wy6QCMKZmCQnCp3GxCfjOyZppc2UkiBMIVfNmGKUOTpwKFkXRoXWmBzAYe3j9kGFqcv2
-	 poH6C+5yirYZPsmpGlhod4zibFyabWRRoUsnI+BL4h+r5JvXkEKM2RG9qDZuvI11TgamU
-	 PGIZD1PqyEI9QIdCmBUYUNgOHgsyJJAkGUZrTS1Yz5RYVuoH0OgHQm+AGnjNW3PpUUF7a
-	 nb3B0jW5UDLQjt1zelPvfYAU822nVh/ODrcaWelVuFFZq5TNu/pRaN8UengTrzFO+5CDc
-	 LC7WGUbdJwlnUcpRVNrykE7nQUxYnEOQf3zP2hnDIP/f9xBxJ7ZxOPgkFjmEOjiYKDw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E292C1F00936;
-	Sun, 13 Dec 2026 20:08:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1638B6021D;
+	Sun, 13 Dec 2026 20:16:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844F61F00936;
+	Sun, 13 Dec 2026 20:16:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192485;
-	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=I6zCeTysjLCghyg/tcIVIYZVofeQ3OJ8/tZcoBzym78J5oQwIyWI14rxN8O0G3VcI
-	 0hAwsg5XJmR83xhXQ4EMIkoE9iEehlOj/ZA/ssxIX8fWGa6zfyuqXe/C7zxlwDcLsB
-	 YRSeycLOBpfCHpvQZ8EqDgtMSbTno6M52VAocYLJ/ueZHsNtOLJ11tZBTcr5EdXyZk
-	 J+7T8Zbs80FgTYZz8oSG2Y0x9oSjG9YLLPeQCZ788qJplj6XumAMR6/4pcotsaQdoL
-	 9UhaNReQsvSQkPdrrzZDmokmsy3DvJL2JPPJ/f3EYxukDcKGq1Vn6g6dUxMxsxeuee
-	 Ylv3ad0Dezn7w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 68A6553674;
-	Sun, 13 Dec 2026 20:08:04 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Sun, 13 Dec 2026 20:08:00 +0000
-Subject: [PATCH] serial: meson: Restore the port after hibernation
+	s=k20260515; t=1797192965;
+	bh=uKH7dmB47Wex9quxsQPkPX8A8wMjGm3b9Ht1xN3Ld64=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UBxBL578UHCQWWDyDsX7N6eL9QFElA6sib5KsPNH2qpNZRyD9UZMEuDqWF8ohrFjy
+	 ye6KjapZSeHWPRywy1Ba3a87ipNXlvUH/G5wo+0tIjdwp4fhE98pCqwSgOdyCoGwvI
+	 iuk0jM/mWAhcLPV3quXBzm/2PMw+1cRDndWXrFUJNugMZJVgXXUxsSLEk5yPOe4V7G
+	 8zXO+bllEvSnqjiC/g2Lv47LqH/uVcdSY2O2umiq1xgWDvm8f8GQygHXmX8o1sqbnY
+	 8vqb0HlsRxdp47PyyumFQ3VbDHUrhKuiFQqYb28dP1uujNx2FnaFDERoYkFumeoDrL
+	 wx3+5fcaNNkYQ==
+From: Will Deacon <will@kernel.org>
+To: linux-arm-kernel@lists.infradead.org,
+	Ada Couprie Diaz <ada.coupriediaz@arm.com>
+Cc: catalin.marinas@arm.com,
+	mark.rutland@arm.com,
+	kernel-team@android.com,
+	Will Deacon <will@kernel.org>,
+	Barry Song <baohua@kernel.org>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Xu Kuohai <xukuohai@huaweicloud.com>,
+	Lucas Wei <lucaswei@google.com>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Mark Brown <broonie@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>
+Subject: Re: [PATCH v2 0/4] arm64: insn: fix sysreg encodings, simplify dependent code
+Date: Sun, 13 Dec 2026 20:15:27 +0000
+Message-ID: <179717785837.1312739.4771799855106149578.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207175651.254449-1-ada.coupriediaz@arm.com>
+References: <20261207175651.254449-1-ada.coupriediaz@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBtI7f8q0SJrqlmooRWBdPek5
- bd4L0IgzxSgzyJ4ujmwswkiz2DeJ7sR8pIMspC1kEKhLtFQcBavyZ94GNRtJTu1lFo0NaTs8LT
- y8y+H8X0/DVjCjGIAAAA=
-X-Change-ID: 20261213-b4-meson-uart-pm-b85293d4b176
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3282; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=f3k/Sp+/7McplGhM5HUwts8YZ5e1nez6+fDbfN9ORxY=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlyv5UNv/nYnkz6IJWUtbnAgvGmsuR1nn+WL4yV9UKrt
- MtWM+Z2lLIwiHExyIopskw4pHErY8nVv/4e5g9g5rAygQxh4OIUgIl0+DAy9NzfOj+5suhZX2fS
- /D1rIiI+eKpH9uZkvM3vNV3GnHJiOiPDlJJnTz7wvWapqyyqLVW6eGyffoO2pr6R1IFEwWLZ/QF
- sAA==
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,113 +81,41 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+On Mon, 07 Dec 2026 17:56:47 +0000, Ada Couprie Diaz wrote:
+> This series cleans up errors and duplication in the system register
+> encodings used in the insn framework, coming out of the discussion in [0].
+> See [v1] cover letter for more details.
+> 
+> This is a small v2 rebasing on for-next/sysreg and the small fixes
+> pointed out by Vladimir.
+> 
+> [...]
 
-meson_uart has no system sleep callbacks, so after resume from
-hibernation the UART registers stay as the kernel that loaded the
-image left them. On ODROID-HC4 that kernel does not open ttyAML0:
-AML_UART_CONTROL has RX_INT_EN and TX_INT_EN cleared, and
-AML_UART_MISC keeps an RX interrupt threshold of 15 bytes, which the
-driver never sets. The console prints, but input, SysRq included, is
-lost.
+Applied to arm64 (for-next/sysregs), thanks!
 
-Suspend and resume the ports with uart_suspend_port() and
-uart_resume_port(). With no_console_suspend the serial core resumes
-the console with set_termios() and start_rx() only, so add a
-start_rx() that writes AML_UART_MISC as startup() does and enables
-the receiver and its interrupt.
+[1/4] arm64: sysreg: generate TPIDR, SP and DAIF encodings
+      https://git.kernel.org/arm64/c/fd27e0b4073f
+[2/4] arm64: insn: fix system register inconsistencies
+      https://git.kernel.org/arm64/c/12c0bf419a9d
+[3/4] arm64: insn: operate on MSR/MRS sysreg field via defines
+      https://git.kernel.org/arm64/c/cf31c887b6f8
+[4/4] arm64: insn: clean-up sysregs handling
+      https://git.kernel.org/arm64/c/327f7efad66e
 
-Tested on the ODROID-HC4 console: input works after 5 of 5
-hibernation cycles with no_console_suspend and 3 of 3 without it,
-0 of 4 before. s2idle and deep pass, 3 of 3 each.
-
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/tty/serial/meson_uart.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
-
-diff --git a/drivers/tty/serial/meson_uart.c b/drivers/tty/serial/meson_uart.c
-index 03faa39de51a..7cfe8acbbbe2 100644
---- a/drivers/tty/serial/meson_uart.c
-+++ b/drivers/tty/serial/meson_uart.c
-@@ -122,6 +122,19 @@ static void meson_uart_stop_rx(struct uart_port *port)
- 	writel(val, port->membase + AML_UART_CONTROL);
- }
- 
-+static void meson_uart_start_rx(struct uart_port *port)
-+{
-+	u32 val;
-+
-+	/* A hibernation restore leaves these as the boot stages set them */
-+	writel(AML_UART_RECV_IRQ(1) | AML_UART_XMIT_IRQ(port->fifosize / 2),
-+	       port->membase + AML_UART_MISC);
-+
-+	val = readl(port->membase + AML_UART_CONTROL);
-+	val |= AML_UART_RX_EN | AML_UART_RX_INT_EN;
-+	writel(val, port->membase + AML_UART_CONTROL);
-+}
-+
- static void meson_uart_shutdown(struct uart_port *port)
- {
- 	unsigned long flags;
-@@ -516,6 +529,7 @@ static const struct uart_ops meson_uart_ops = {
- 	.start_tx	= meson_uart_start_tx,
- 	.stop_tx	= meson_uart_stop_tx,
- 	.stop_rx	= meson_uart_stop_rx,
-+	.start_rx	= meson_uart_start_rx,
- 	.startup	= meson_uart_startup,
- 	.shutdown	= meson_uart_shutdown,
- 	.set_termios	= meson_uart_set_termios,
-@@ -805,6 +819,23 @@ static void meson_uart_remove(struct platform_device *pdev)
- 	uart_unregister_driver(uart_driver);
- }
- 
-+static int meson_uart_suspend(struct device *dev)
-+{
-+	struct uart_port *port = dev_get_drvdata(dev);
-+
-+	return uart_suspend_port(meson_uart_current(port->private_data), port);
-+}
-+
-+static int meson_uart_resume(struct device *dev)
-+{
-+	struct uart_port *port = dev_get_drvdata(dev);
-+
-+	return uart_resume_port(meson_uart_current(port->private_data), port);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(meson_uart_pm_ops, meson_uart_suspend,
-+				meson_uart_resume);
-+
- static struct meson_uart_data meson_g12a_uart_data = {
- 	.has_xtal_div2 = true,
- };
-@@ -846,6 +877,7 @@ static  struct platform_driver meson_uart_platform_driver = {
- 	.driver		= {
- 		.name		= "meson_uart",
- 		.of_match_table	= meson_uart_dt_match,
-+		.pm		= pm_sleep_ptr(&meson_uart_pm_ops),
- 	},
- };
- 
-
----
-base-commit: 9fad79584d4dfea535eb3c43a83d2ed639a6537f
-change-id: 20261213-b4-meson-uart-pm-b85293d4b176
-
-Best regards,
+Cheers,
 -- 
-Igor Velkov <iav@iav.lv>
+Will
 
-
+https://fixes.arm64.dev
+https://next.arm64.dev
+https://will.arm64.dev
 
