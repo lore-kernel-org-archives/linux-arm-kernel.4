@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 198EE606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 03:13:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA95606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 03:13:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ywk+xRdc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRtTpyYz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IqOrqRFg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9sK3Ufc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=abaxXIYlhYe5Qigk6l94qRjnL4/YYoYS7Gh1WNSa4Lc=; b=Ywk+xRdcKa0AiYi2cNhjoXtCXJ
-	x09B6lxEo2hMNq+iXT7PhiHjb0Ztr6r5tqLVbSocmn/L5+CZWCHeY/ugxqmvpImu/goljuvVh1nE/
-	5/Y/gTqfE3Zua83kH/WtkJvkkvnh/EWzSeLWvQ54cLr3bxMzAkaM1sa7HwLVPZpnUkMIgI5PAc1u2
-	4nn8tuYkrWRCEvAlySyVkBlRw+/H/a5hPzYTR/Ur/XXb1AFbOktivQPlv3nUoW/RfSkwj1VeXRl3o
-	RgiY8oMhACEIJwy3x5nAPcBVgeSCMQzz0FEpy9WA1DVXNd6jSOyel882VbLeHu0tEuvbZVt5z3Szz
-	BZtPNG+w==;
+	bh=+tP+t58z7To2LkP88pCzQVIzFVJ8czgHAF4seYxBdRo=; b=IqOrqRFgXycm5WVxYOAW/p45Dw
+	5bPnvXilioVGeGkhxP1Hgh4rMlfxbm+Dhw/vlAV7XxfSILygryBFwcnDoQ1c3eutmHOjZJZMOB9PC
+	Gt/x1OELEtKgB7+ktvqL+jJWWI/smiyETGqQ7Rz22S+i1cuO3nMprh9fajxT3k+/lFCDchSxulHdb
+	R8m/yekuVpp4dS7l8AgIetTx+EFFFhzF996Mcs4uwsfgyv5mzVSdzsiSsRkOIdrJW+WhDcsvy4NAm
+	wgGoMLFJuKumU2usY7bIsuv/j3TrIUilwTM3ma/GxBKUOMtdozAFsx9TswtnYvvjxpAJnXrjmrhqJ
+	E7gbTgFA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xca19-00000003ufk-42Bp;
-	Sun, 13 Dec 2026 03:12:55 +0000
+	id 1xca1E-00000003ujt-1aqH;
+	Sun, 13 Dec 2026 03:13:00 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xca14-00000003uck-3ejU;
-	Sun, 13 Dec 2026 03:12:50 +0000
+	id 1xca17-00000003ueI-1pTy;
+	Sun, 13 Dec 2026 03:12:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 870504504E;
-	Sun, 13 Dec 2026 03:12:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A2E31F01565;
-	Sun, 13 Dec 2026 03:12:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 31F6345072;
+	Sun, 13 Dec 2026 03:12:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18E7E1F01566;
+	Sun, 13 Dec 2026 03:12:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797131570;
-	bh=abaxXIYlhYe5Qigk6l94qRjnL4/YYoYS7Gh1WNSa4Lc=;
+	s=k20260515; t=1797131573;
+	bh=+tP+t58z7To2LkP88pCzQVIzFVJ8czgHAF4seYxBdRo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LRtTpyYz+CFbBSn6vsz9tiqZFIDQpOXdbaqQRsclrU6a2xGa6xYPoXPcvMGA0ACwq
-	 D15dtO8izP+G+FWr9lqynmAdchqfMFeHKGaTdjwLUdEGEsDD39kafJ913sPm3Nk00u
-	 QddJ7pvo4eT+JQcLHbpvOnh8e54s1qN29lwb8GLENnbcYttlzDMQAWC+Aqp8F0fxB5
-	 USGkT37GBW+FxkaNS4SVAGTY60MWlN9BQqk8oEpe8Rv9ngoAI/iyMkzcTMhm3qyUS9
-	 WJO3VwjjTNtkvbg44TUSQIJkhclHOTSd/6cpaT7v6dYDKd9eQt16EzE88xYjJ7V8Rx
-	 AVnO5SXeXAuEg==
-Subject: Re: [PATCH 05/10] can: f81604: Cancel clear_reg_work on
- f81604_start() failure
+	b=M9sK3UfcivRMjEOi1V57oMBpgbEAkvZTqTnt46+CC7DISrD2n+KBh41EWy+XARe2G
+	 kev3BNi30XceReQmRyTy2EsPCv5+9uvgcX859Z7VsNz1z/MsSTw5Lo6O4iemzPz8Ay
+	 dHl7bGLr1o3XKgMRc6cTvH/Qv+xUrGdAGjJ7d5IZvTGsDxN9HgxuUT3tLCC64r5TRy
+	 BK6+SQLpi5Ms7BSP3VYI3mSVBfGAQpT7SP6+Fb4xTFUD6AtO5QBaQOB6/pZlud63lU
+	 YUrbY5OjYHaN+MHTUokuEkjdLVteqOVZdKGA6KThvIW+S1czO4uRlTIIeJUzW9jjQI
+	 aeSNc/Eq1WBKA==
+Subject: Re: [PATCH 06/10] can: f81604: Cancel clear_reg_work after
+ unregistering URBs on close
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: heiko@sntech.de, linux-arm-kernel@lists.infradead.org,
@@ -60,11 +60,11 @@ Cc: heiko@sntech.de, linux-arm-kernel@lists.infradead.org,
  paskripkin@gmail.com, pengpeng@iscas.ac.cn,
  philipp.tomsich@theobroma-systems.com, rdunlap@infradead.org,
  haas@ems-wuensche.com, mailhol@kernel.org, wg@grandegger.com, kuba@kernel.org
-Date: Sun, 13 Dec 2026 03:12:48 +0000
-Message-ID: <179713156802.3133.17547772447516849723@kernel.org>
-In-Reply-To: <20261211134857.3855305-6-lee@kernel.org>
-References: <20261211134857.3855305-6-lee@kernel.org>
-X-sashiko-severity: Low
+Date: Sun, 13 Dec 2026 03:12:50 +0000
+Message-ID: <179713157061.3133.6285979617074631840@kernel.org>
+In-Reply-To: <20261211134857.3855305-7-lee@kernel.org>
+References: <20261211134857.3855305-7-lee@kernel.org>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -86,138 +86,142 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-- [Low] Discarded under the series rule.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but every bus-off
-  recovery adds another full set of URBs.
-- [Medium] This problem wasn't introduced by this patch, but when
-  f81604_set_normal_mode() fails, the error branch in f81604_start()…
+- [High] This problem wasn't introduced by this patch, but there is a
+  data race on priv->echo_skb[0] during close that can double-free an…
 
 --
 
-can: f81604: Cancel clear_reg_work on f81604_start() failure
+can: f81604: Cancel clear_reg_work after unregistering URBs on close
 
-This patch adds a cancel_work_sync() of priv->clear_reg_work to the
-f81604_set_normal_mode() error path in f81604_start(). The call comes after
-the URBs have been killed. The goal is to stop a pending clear_reg_work from
-running after disconnect has freed the device.
+This commit moves cancel_work_sync(&priv->clear_reg_work) in
+f81604_close() so that it runs after f81604_unregister_urbs(). The goal
+is to stop interrupt URB completions from re-queueing clear_reg_work
+after it has been cancelled, which would lead to a use-after-free on
+disconnect.
+
+Closes: https://sashiko.dev/#/bug/linux-43317392-772f-4843-b4cf-d8287de05750
 
 > diff --git a/drivers/net/can/usb/f81604.c b/drivers/net/can/usb/f81604.c
-> index fa14b6839e053..4c3e22110a190 100644
+> index 4c3e22110a190..f5b29752e3537 100644
 > --- a/drivers/net/can/usb/f81604.c
 > +++ b/drivers/net/can/usb/f81604.c
-> @@ -826,6 +826,7 @@ static int f81604_start(struct net_device *netdev)
->  	ret = f81604_set_normal_mode(priv);
->  	if (ret) {
->  		f81604_unregister_urbs(priv);
-> +		cancel_work_sync(&priv->clear_reg_work);
-
-[Severity: Low]
-This error path kills the URBs first and then cancels the work, which looks
-right. Should f81604_close() use the same order? At this commit it still
-cancels the work before it kills the URBs:
-
-drivers/net/can/usb/f81604.c:f81604_close() {
-    ...
-	netif_stop_queue(netdev);
-	cancel_work_sync(&priv->clear_reg_work);
-	close_candev(netdev);
-
-	f81604_unregister_urbs(priv);
-    ...
-}
-
-The interrupt URB can complete between cancel_work_sync() and
-f81604_unregister_urbs(). If it does, f81604_read_int_callback() calls
-f81604_handle_can_bus_errors(), which can queue the work again:
-
-	if (priv->clear_flags)
-		schedule_work(&priv->clear_reg_work);
-
-f81604_disconnect() then calls unregister_netdev() and free_candev(). That
-frees priv while clear_reg_work may still be queued.
-
-The commit message only claims to fix the start failure path. The next
-patch in the series, "can: f81604: Cancel clear_reg_work after unregistering
-URBs on close", moves cancel_work_sync() after f81604_unregister_urbs(), so
-this race is gone by the end of the series.
-
->  		return ret;
->  	}
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should this error path also
-put the controller back into reset mode?
-
-f81604_set_normal_mode() can fail after the chip has already left reset:
-
-	if ((tmp & F81604_SJA1000_MOD_RM) == 0) {
-		priv->can.state = CAN_STATE_ERROR_ACTIVE;
-		...
-		return f81604_sja1000_write(priv, F81604_SJA1000_IER,
-					    ier);
-	}
-
-If that IER write fails, the chip stays in operating mode and can.state is
-left at CAN_STATE_ERROR_ACTIVE. On the -EPERM path, the last MOD write in
-the retry loop is never read back either.
-
-f81604_close() starts with f81604_set_reset_mode(), but this branch has no
-equivalent step. Can the controller stay active on the bus, ACKing frames
-and taking part in error signalling, while open or restart reports failure?
-
-The next f81604_start() calls f81604_set_reset_mode() first, so the state
-recovers on the next open.
-
+> @@ -1078,10 +1078,10 @@ static int f81604_close(struct net_device *netdev)
+>  	f81604_set_reset_mode(priv);
 >  
+>  	netif_stop_queue(netdev);
+> -	cancel_work_sync(&priv->clear_reg_work);
+>  	close_candev(netdev);
+>  
+>  	f81604_unregister_urbs(priv);
+> +	cancel_work_sync(&priv->clear_reg_work);
 
 [Severity: High]
-This isn't a bug introduced by this patch, but does every bus-off restart
-add another full set of URBs to priv->urbs_anchor?
 
-f81604_set_mode() is the do_set_mode hook. can_restart() calls it from
-restart_work when restart-ms > 0, and from a manual "ip link set canX type
-can restart":
+Is this fix complete? close_candev() still runs before
+f81604_unregister_urbs(), and close_candev() is the call that cancels
+priv->can.restart_work:
 
-can_restart()
-  f81604_set_mode(CAN_MODE_START)
-    f81604_start()
-      f81604_register_urbs()
+close_candev()
+    cancel_delayed_work_sync(&priv->restart_work);
+    can_flush_echo_skb(dev);
 
-f81604_start() calls f81604_register_urbs() unconditionally. Nothing on the
-bus-off path kills the URBs submitted at open time. can_bus_off() only
-turns the carrier off and schedules restart_work.
-f81604_read_bulk_callback() and f81604_read_int_callback() keep
-resubmitting whatever the CAN state is:
+The interrupt URB is still live between those two calls. Suppose it
+completes with F81604_SJA1000_IRQ_EI set in isrc and
+F81604_SJA1000_SR_BS set in sr. Then f81604_handle_can_bus_errors()
+computes CAN_STATE_BUS_OFF. That differs from the CAN_STATE_STOPPED
+which f81604_set_reset_mode() just stored:
 
-resubmit_urb:
-	usb_anchor_urb(urb, &priv->urbs_anchor);
-	ret = usb_submit_urb(urb, GFP_ATOMIC);
+	if (can_state != priv->can.state) {
+		...
+		if (can_state == CAN_STATE_BUS_OFF)
+			can_bus_off(netdev);
+	}
 
-So each restart allocates and submits another F81604_MAX_RX_URBS bulk-in
-URBs with their buffers, plus another interrupt URB with int_data. These are
-only released by usb_kill_anchored_urbs() at close or disconnect.
+If restart_ms is set, can_bus_off() re-arms the work that
+close_candev() just cancelled:
 
-Events are not processed twice, because each extra interrupt URB on the
-endpoint receives a different transfer. The problem is that the URBs keep
-piling up.
+	if (priv->restart_ms)
+		schedule_delayed_work(&priv->restart_work,
+				      msecs_to_jiffies(priv->restart_ms));
 
-If a bus keeps going bus-off with restart-ms set, can memory and host
-controller queue usage grow without bound while the interface stays up?
+Nothing cancels restart_work after that. f81604_disconnect() only calls
+unregister_netdev() and free_candev(), and ndo_stop is not called again
+on an interface that is already down.
 
-If a later restart fails, this error branch (and the one in
-f81604_register_urbs()) kills every anchored URB, including the ones from
-open time. Would the interface then stay up with no RX or interrupt URBs?
+If the device is disconnected before the timer fires,
+can_restart_work() runs against the freed netdev private area.
 
-Nothing later in the series changes f81604_set_mode() or f81604_start() in
-this respect.
+If the timer fires first, can_restart() calls
+priv->do_set_mode(dev, CAN_MODE_START) without checking
+netif_running():
+
+can_restart_work()
+  can_restart()
+    f81604_set_mode(CAN_MODE_START)
+      f81604_start()
+        f81604_register_urbs()
+
+That resubmits the interrupt URBs on a closed interface. Those URBs can
+call schedule_work(&priv->clear_reg_work) after f81604_close() has
+already run cancel_work_sync(). Wouldn't a later disconnect then hit
+the same clear_reg_work use-after-free that this commit describes?
+
+The interrupt payload comes from the USB device. Disabling IER in
+f81604_set_reset_mode() does not stop a report that is already in
+flight.
+
+Could f81604_unregister_urbs() be called before close_candev(), with
+cancel_work_sync(&priv->clear_reg_work) after it? With that order, no
+URB completion could re-arm either restart_work or clear_reg_work.
+Later patches in the series don't change f81604.c, so this window is
+still open at the end of the series.
+
+[Severity: High]
+
+This is a pre-existing issue, but can close_candev() here double-free
+echo_skb[0]?
+
+close_candev()->can_flush_echo_skb() runs while the interrupt URB and
+any in-flight bulk-out URB are still submitted. The flush checks, frees
+and clears the slot without a lock:
+
+	for (i = 0; i < priv->echo_skb_max; i++) {
+		if (priv->echo_skb[i]) {
+			kfree_skb(priv->echo_skb[i]);
+			priv->echo_skb[i] = NULL;
+
+At the same time, URB completion context can consume the same slot:
+
+  - f81604_read_int_callback()->f81604_handle_tx() calls
+    can_get_echo_skb(netdev, 0, NULL), or can_free_echo_skb(netdev, 0,
+    NULL) in one-shot mode.
+
+  - f81604_write_bulk_callback() calls can_free_echo_skb(netdev, 0,
+    NULL) for any error status other than -ENOENT, -ECONNRESET or
+    -ESHUTDOWN, for example -EPIPE.
+
+If both sides see echo_skb[0] as non-NULL before either one clears it,
+the skb could be freed twice, or freed while netif_rx() is still using
+it.
+
+The reordering suggested above, with f81604_unregister_urbs() before
+close_candev(), would also close this window.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211134857.3855305-1-lee%40kernel.org
