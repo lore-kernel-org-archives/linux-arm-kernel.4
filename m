@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD15B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 01:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AF9606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 01:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jShe9cZT;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=brKngsf6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZyPINW23;
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=YFqzE+x+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QzWJ4aPzK0xCRKASwRVLHtzfSFXf3yuvT5PLnLvyyFg=; b=jShe9cZTKlIK/3
-	CKl6IVCPOyqiRJxD7CIm684BTeO+s0mfG6sk1FVJqpfhcc2OVhqz+YKbDuWdItUzR7sh6fcFhF9hT
-	3kLOIrp5FTMBM2xj4Z5sIAZgOHWevWjysUpYYpTbSS7bgdDk4uAyO+F6NvdBePYhQsT5Tb/knh2tG
-	y+h7JiGXGmhVg6WZwI7y8YT0UefOtwRfGrz3aiZTB689ZNGTvvKDXPN7dYyqIV6meXBK8A5Buslsu
-	6639Ngx5GIDJt9tQL3PK678H6WYWZV5jMcRKPNylg9etqgwq/WfaEdTenucEVsrMOaW3hDhTwJ3aN
-	95AsO9xybXMT/3ay2peA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HkfLnPxcSVkk8koBgQLft/YZH9vb/uYMBiK1P1uu7BU=; b=ZyPINW23T4rqKHhRMpVC2qKiym
+	CGXBt2JgHmI2RYR+4+jtdBjNzMB7J7bWzKBbq3eSExKdOwxQlEbYPem/RlAp1p1OBkKA7+uMedhQU
+	kGOFgfPaZdC6wvHqfXzp/xt9aMmVE2eQl/uP1tmeyhgUCh4R/x+O3Y4fm+EGLi0XQsBxF2eQ1H2oU
+	rsAWORuJ6OWjh1z1PphtC8xyoKiiwVysAWpAu0u6Dzb9T2bEf5sq9M4OhWdUqtdy6sEBmjZmXIYm0
+	OAdK4v9gGGnjmhu49Cc4uDS46QQzTYzUScC1diKZ4SB2ByGYxUVe0EzhAmAKp/WHKfX5fdjsS5doC
+	POlP6jvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXza-00000003odK-2u7H;
+	id 1xcXza-00000003od9-2XlF;
 	Sun, 13 Dec 2026 01:03:10 +0000
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXzY-00000003ocA-1kOz
+	id 1xcXzX-00000003obu-23UA
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 01:03:09 +0000
-Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f037bc348dso17828655ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 17:03:08 -0800 (PST)
+	Sun, 13 Dec 2026 01:03:08 +0000
+Received: by mail-pl1-x62c.google.com with SMTP id d9443c01a7336-2f046b0adc0so12575915ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 17:03:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797123787; x=1797728587; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QzWJ4aPzK0xCRKASwRVLHtzfSFXf3yuvT5PLnLvyyFg=;
-        b=brKngsf6x7dA2f6ifaVTlgXT1dqBkMXmwgc1zMkns1ARlXbh9WrqLw8Xr9CpJopfPI
-         kohQrrKIuyrfGbuwp953iCsZhuyf96VbSlLZgQgDU5OsTs4+y3BgJknjvOWpSilUlhD0
-         VxFsK4d1BXAQyWIYq9vzZSy6PZOmavBmjPsngkfhIhN/QKqFoQPOAiWvdHW/EiTovQ/3
-         Z4824Y4QFpMf4vd5wWudXdVbuY5xe1SqwXCcyzvb86/wbHnaKJQm4uIF2fDLdv+RK3dr
-         56yMqPCVLBp/U9tr4NJ2GKQUq/maeG/+sQr3z43cPhmU/QCeQZXu/XqCx+jcbhEr26z5
-         4k8Q==
+        d=wkennington.com; s=google; t=1797123786; x=1797728586; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HkfLnPxcSVkk8koBgQLft/YZH9vb/uYMBiK1P1uu7BU=;
+        b=YFqzE+x+lOJKwWaYWB2bQ/LzPBZYnhIAfPxoMa7Xt4CYXOhjfncC2D/oRIOCJMzXwL
+         gNWc2VhgKuxW86bcyeWe8y4JQfil9x8JSFO2WFNHC7/CH1ePqovHkVFH3IdiQgNNJplW
+         OWVqdsMiEtGPOGxPl0MOeuiTZ7itps1QElEL6WTEmbaj6fvWKMPHS1VZmIMMdydc9CDQ
+         2ZK/Suka9D4xjudW72+Lxwg7jRVCT3mXlBTp3NF6UFwaiOQUY8WxCATlLlgl1ez/E0ky
+         M8H4o0NnOGC+lxTATf5CpXgtVIwty7VxBKe/chVNdsVCAjK99UwdXW3tThMuz0jp386t
+         5YUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797123787; x=1797728587;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QzWJ4aPzK0xCRKASwRVLHtzfSFXf3yuvT5PLnLvyyFg=;
-        b=K4h7DhqV1A8fLwL3BXCzidFP6dctlmaT4r7V+L7E/Ax8oB+kos2jGNYcOWtfBHGVo2
-         oatBLsIcSfQj71JC4P1A0Mz1ocHvPcgByYm5wQmptnrgUVOv0LDG5PXEgP7lGky/guPC
-         wzU6C2OcNPXY3Eg1DyGBPJeEQO92kCHvtGRIf+u4ASht5yKZrhovL3NUbE6ZRwziPiUk
-         NI266WaMbH8XxH5DLzO6guXJZV9N0fyrhiE0G6sBitJcqufuTHZdGdssRf0QWhhL3w8m
-         4650Gh9bqCcHBTzrwnfnQHJzdm/MCGG95yraovKiu7jYjA9SllOVIBsknVAzNAs+BzVo
-         M1iQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+xdf3PBM6UR/VF0LNjjqSD3L55hLrvxl/nvrQbOwnWSTd+D9C5LsAqnp14pazPXQitOHO0TOBAh7odM/9X2xc@lists.infradead.org
-X-Gm-Message-State: AB4q+uE+8aORLm+tqzkQpj1hqLWWJduR7O3Ih+vcPewf1JBmezEYKJrT
-	gzPB9TD2kuACIG0W1ORSjKVlYZqaCMBioJcDDUJZE5mJejPfcrWnqk1x9NwQqUuTnwI=
-X-Gm-Gg: AZFdTZd7pMuNP1MQiQt1W0BHuFa37n5jN6vUK3J/ktRvJWxhLW+uH4jn2jeZM0XwoBZ
-	Wp6YcM+aw2NmatndoNvDokqLiM870VYi9Z7aVrkL3Rs+CBXf1383DdXt+Hi7+fYNsENComHUhaH
-	lTGdtumDMsvk1RSc2fFMf4RZOruVagACv1FV8yj3Gat860rwXhEDIb9wgD172S44LVD9oLWg3KW
-	RchV6Vt1cZglu+JuVD+p2KtUl5CKJLN61s+9kTWOuXrJevjLb58wu2rFCFPx5H3wXoykLbNrtyD
-	gFwPHmmph4vZdfqq5m3Au2s8Yn0l7PxAXDesRpAnKfrEKBWgjTLwHi1Em+fhCj6lSkAHAc6oBgX
-	6NQv6iHVRN0OdMgwmZgOfIviqOR/uffyhzSkCXFMfhniSOCqWPp6sApbQfK1P8dHvvn0fZIDC88
-	1mm4UTtd+7Y/8GXc3oDNCQ9V2fJZwHHQ3rP93j/+y74jqfUER2WRoDZ4SWNOM6Sa4p5u/9PMn1D
-	C4TsQjsbzmbBR+cH0Ka3oBs+Z51/RyjJ28LVUg9BUmc0H2WjM5BEoQXCcWJA8ZFyoEqLblyZ9nF
-	K7YBSULOjyZjnHMIVyOdutL+nR+ECvop0jW0g9pD7UxBPukPxVIywQbgwoNKuFJ107AtTtDtf6U
-	EI5C65s5H190sYC0s16Ly2QKs11oysAN03Nk=
-X-Received: by 2002:a17:903:1a8e:b0:2f0:6b8c:deac with SMTP id d9443c01a7336-2f49f38af5cmr24054485ad.4.1797123787454;
-        Sat, 12 Dec 2026 17:03:07 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f63sm9830005ad.12.2026.12.12.17.03.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        d=1e100.net; s=20260707; t=1797123786; x=1797728586;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HkfLnPxcSVkk8koBgQLft/YZH9vb/uYMBiK1P1uu7BU=;
+        b=TojJtxeGOnmovJtKfAL7V7p+EcK5Zvvnbxvx2VOtgXyXz+eNHWZoRdDAmJy89sx0hh
+         hQvegAWDUAHgTzf0dYI/YhnwWV5NrXpKnjcWO+/wZ3XPH1TGx0jpA8HKigFnugCTpan6
+         msCI9EbyjzIayBemlIi8OFQ/T3/H4VPZxpOvL5amjdQ6xy5UUM/LfxRkHaVXi21xHbBC
+         q1NF0dYKEbjPQw/88/D6w8ZvZ9UqvsiZwk1krkUx6UQBaVh2OY2arov39BaLJkBuX7Lj
+         Ei468f89ByHh8CavZWPs1ECw+c5ep4C3M6A6K5wPDXzwCsPp/K4iaRywbvemLyViaA3w
+         vPLg==
+X-Forwarded-Encrypted: i=1; AL+hErGjECdLNms6PuPUQa1PWrFR8D/RuSukm5dnly9uD/TqLQg7OLD3zTAimHj4ZE+tHfrAfqh0FsDKQFrH4FkEaS3R@lists.infradead.org
+X-Gm-Message-State: AB4q+uFvYS3JKLmdE+dAw0IgHPyXPMBPEJyKckLpr+V8nz3H4YN3vg0d
+	jZA7VlR7hu8U3EGIcoJMZ/llYIg6gZqRc/0944XKgt/h9Cj/6vf6hLvJa1KQsH9Uyt0=
+X-Gm-Gg: AZFdTZdAMTHvNSpXUYX1LEVbB01dF1lGk4QH2TE+7i2icU7LMmCM5YaUNAQLdjJYxpj
+	pycMeSztOd0Rg8e1RErNYAmaJtJCPJyMe7RFuWV5zw76e3jqF42KT5RBR3i9Nubxn44fwjuy5GL
+	nn0Y1GcYcO5MJLSDtAacH7JqkEvxuLMM0P1YLSCJVDtmvxn44HtU0O+J/DWd1DhbQxHkVT8cApx
+	hsmOOyUTX18ixtCNdZQlNKKN0M8+AInIW9TnCPJETduklw0GVcbYvmPe+wwrnzarGmel2X7dh6e
+	N+4dHoQmuhz1+nvY3+OBssyF4eeoy0dJowMSJ5s6wtOUexmPqMXKm1LIUO2/0iHoKGvuY2pMUfe
+	6IyFWyR2jzfELS9wzO2e9TZ1ByFev2H5jrMUl5nq2L6BQ+3L8fspPz7lyhdrFRVyc7bnNnn27Nf
+	FHA27phiQCL8RM284x9JDB8Y31jncvg9HGeXsmgVymA7I6zDTAIRNajOmRCF/16gj5czIaUUIhu
+	cAnBY73igOs0HqMJ4T9g2HJxDIm/Yq9mZRtREHnrd3e9cNNwf4vExD4HaH5t4fIEP/yfsvekM6K
+	2ns9myc/igVDxYi3ZkZtobWjxxCgPVWksurZ+IRsyp9Yuz7DG9zAbqLRclpAeQhUzw63TpmHr+J
+	cVXGMfiQe7rg13w==
+X-Received: by 2002:a17:903:285:b0:2ef:cf88:25e1 with SMTP id d9443c01a7336-2f49f38b217mr20128505ad.5.1797123786359;
         Sat, 12 Dec 2026 17:03:06 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f63sm9830005ad.12.2026.12.12.17.03.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 17:03:05 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Corey Minyard <corey@minyard.net>
 Cc: Joel Stanley <joel@jms.id.au>,
@@ -91,18 +91,16 @@ Cc: Joel Stanley <joel@jms.id.au>,
 	openbmc@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	"William A. Kennington III" <william@wkennington.com>
-Subject: [PATCH v2 1/5] ipmi: kcs_bmc: Initialize device state before requesting shared IRQ
-Date: Sun, 13 Dec 2026 01:03:00 +0000
-Message-ID: <06c75c6fad17eec3b6b1322ebcd2fc0b72234d09.1796936388.git.william@wkennington.com>
+Subject: [PATCH v2 0/5] ipmi: kcs_bmc: Fix probe, remove, and unbind handling
+Date: Sun, 13 Dec 2026 01:02:59 +0000
+Message-ID: <cover.1796936388.git.william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <cover.1796936388.git.william@wkennington.com>
-References: <cover.1796936388.git.william@wkennington.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_170308_458787_7383EA1C 
-X-CRM114-Status: GOOD (  12.93  )
+X-CRM114-CacheID: sfid-20261212_170307_536745_198673E8 
+X-CRM114-Status: GOOD (  19.14  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,96 +112,115 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Both kcs_bmc_npcm7xx and kcs_bmc_aspeed request their shared IRQ before
-calling kcs_bmc_add_device(), which currently initializes kcs_bmc->lock
-and kcs_bmc->client. A shared interrupt arriving in that window enters
-kcs_bmc_handle_event() against an uninitialized spinlock, while moving
-kcs_bmc_add_device() ahead of IRQ setup instead exposes client chardevs
-before the IRQ is ready.
+This series fixes probe, remove, and unbind handling in the BMC-side KCS
+drivers. The problems were found while making it possible to unbind the
+NPCM KCS device at runtime and have the hardware stay quiet afterwards.
 
-Extract kcs_bmc_init_device() to initialize kcs_bmc->lock and clear
-kcs_bmc->client once before requesting IRQs in both device drivers.
+Patches 1 and 2 fix the kcs_bmc core. Both device drivers request their
+shared IRQ before kcs_bmc_add_device() initializes kcs_bmc->lock, and a
+failed client add_device() leaves the device on kcs_bmc_devices with
+earlier clients still registered against memory that devres then frees.
 
-Fixes: 7cafff991e32 ("ipmi: kcs_bmc: Decouple the IPMI chardev from the core")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
- drivers/char/ipmi/kcs_bmc.c         | 10 +++++++---
- drivers/char/ipmi/kcs_bmc_aspeed.c  |  1 +
- drivers/char/ipmi/kcs_bmc_device.h  |  1 +
- drivers/char/ipmi/kcs_bmc_npcm7xx.c |  1 +
- 4 files changed, 10 insertions(+), 3 deletions(-)
+Patch 3 fixes the Aspeed probe ordering, adds the missing unwind when
+kcs_bmc_add_device() fails, and keeps the OBE polling timer from being
+re-armed after teardown.
 
-diff --git a/drivers/char/ipmi/kcs_bmc.c b/drivers/char/ipmi/kcs_bmc.c
-index 8b1161d51..c821b1979 100644
---- a/drivers/char/ipmi/kcs_bmc.c
-+++ b/drivers/char/ipmi/kcs_bmc.c
-@@ -101,15 +101,19 @@ void kcs_bmc_disable_device(struct kcs_bmc_device *kcs_bmc, struct kcs_bmc_clien
- }
- EXPORT_SYMBOL(kcs_bmc_disable_device);
- 
-+void kcs_bmc_init_device(struct kcs_bmc_device *kcs_bmc)
-+{
-+	spin_lock_init(&kcs_bmc->lock);
-+	kcs_bmc->client = NULL;
-+}
-+EXPORT_SYMBOL(kcs_bmc_init_device);
-+
- int kcs_bmc_add_device(struct kcs_bmc_device *kcs_bmc)
- {
- 	struct kcs_bmc_driver *drv;
- 	int error = 0;
- 	int rc;
- 
--	spin_lock_init(&kcs_bmc->lock);
--	kcs_bmc->client = NULL;
--
- 	mutex_lock(&kcs_bmc_lock);
- 	list_add(&kcs_bmc->entry, &kcs_bmc_devices);
- 	list_for_each_entry(drv, &kcs_bmc_drivers, entry) {
-diff --git a/drivers/char/ipmi/kcs_bmc_aspeed.c b/drivers/char/ipmi/kcs_bmc_aspeed.c
-index c99e6ac64..5c1ce4eec 100644
---- a/drivers/char/ipmi/kcs_bmc_aspeed.c
-+++ b/drivers/char/ipmi/kcs_bmc_aspeed.c
-@@ -595,6 +595,7 @@ static int aspeed_kcs_probe(struct platform_device *pdev)
- 	kcs_bmc->channel = channel;
- 	kcs_bmc->ioreg = ast_kcs_bmc_ioregs[channel - 1];
- 	kcs_bmc->ops = &aspeed_kcs_ops;
-+	kcs_bmc_init_device(kcs_bmc);
- 
- 	priv->map = syscon_node_to_regmap(pdev->dev.parent->of_node);
- 	if (IS_ERR(priv->map)) {
-diff --git a/drivers/char/ipmi/kcs_bmc_device.h b/drivers/char/ipmi/kcs_bmc_device.h
-index 17c572f25..f4f0d92a8 100644
---- a/drivers/char/ipmi/kcs_bmc_device.h
-+++ b/drivers/char/ipmi/kcs_bmc_device.h
-@@ -15,6 +15,7 @@ struct kcs_bmc_device_ops {
- 	void (*io_updateb)(struct kcs_bmc_device *kcs_bmc, u32 reg, u8 mask, u8 b);
- };
- 
-+void kcs_bmc_init_device(struct kcs_bmc_device *kcs_bmc);
- irqreturn_t kcs_bmc_handle_event(struct kcs_bmc_device *kcs_bmc);
- int kcs_bmc_add_device(struct kcs_bmc_device *kcs_bmc);
- void kcs_bmc_remove_device(struct kcs_bmc_device *kcs_bmc);
-diff --git a/drivers/char/ipmi/kcs_bmc_npcm7xx.c b/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-index 75c2efd91..7f8c8b09f 100644
---- a/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-+++ b/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-@@ -195,6 +195,7 @@ static int npcm7xx_kcs_probe(struct platform_device *pdev)
- 	kcs_bmc->ioreg.odr = priv->reg->dob;
- 	kcs_bmc->ioreg.str = priv->reg->sts;
- 	kcs_bmc->ops = &npcm7xx_kcs_ops;
-+	kcs_bmc_init_device(kcs_bmc);
- 
- 	platform_set_drvdata(pdev, priv);
- 
+Patch 4 makes the NPCM driver quiesce the whole channel (KCSnCTL, KCSnIE,
+KCSnIC, KCSnST, and a pending KCSnDI byte) before requesting the IRQ and
+on teardown.
+
+Patch 5 fixes a use-after-free in kcs_bmc_cdev_ipmi. remove_device()
+frees the client state right after misc_deregister(), which does not
+wait for open file descriptors, so a process holding /dev/ipmi-kcsN open
+across an unbind keeps operating on freed memory. The state is now
+refcounted, and file operations return -ENODEV once the device is gone.
+
+Changes in v2:
+- Patch 2: move the unwind out of the loop to an error label after the
+  success return, and add the missing newline to the error message.
+- Patch 3: drop the explicit devm_free_irq() from the teardown helper
+  and let devres free the IRQ. Check obe.remove under obe.lock before
+  arming the OBE timer in aspeed_kcs_irq_mask_update(), so a caller that
+  arrives after teardown cannot restart it. Reword the commit message,
+  which made the IRQ free read like a leak fix.
+- Patch 4: drop both explicit devm_free_irq() calls (Corey). Say in the
+  KCSnIC comment why SMIPOL is written as 1 instead of preserved.
+- Patch 5: mask the device's IBF and OBE events under priv->lock before
+  clearing priv->active in release() and remove_device(). In v1 a host
+  byte that arrived between dropping priv->lock and
+  kcs_bmc_disable_device() left the level-triggered IBF interrupt
+  enabled while the event handler no longer read IDR. With the host
+  writing the data port continuously and close()/unbind running on the
+  CPU that takes the interrupt, the kernel reported "nobody cared" and
+  disabled the shared IRQ line.
+- Patch 5: rate-limit the oversized read message (Corey), note in
+  open() that misc_mtx serializes it against misc_deregister(), and
+  reword the dev_mutex comment.
+- Patch 1 is unchanged.
+- v1: https://lore.kernel.org/r/cover.1796754196.git.william@wkennington.com
+
+Testing: v2 was booted on an arm32 NPCM730G BMC on v7.4-rc6 (base
+36727e33dc6a), where KCS channel 1 shares its IRQ with npcm7xx-lpc-bpc:
+- Host IPMI traffic over /dev/ipmi-kcs1 works before and after
+  unbind/rebind.
+- Sysfs unbind clears KCS1CTL IBFIE/OBEIE and KCS1IE, leaves KCS1IC at
+  SMIPOL with inactive outputs, puts KCS1ST in ERROR_STATE with SMS_ATN
+  cleared, and detaches the shared IRQ handler while npcm7xx-lpc-bpc
+  stays registered. A host request while unbound times out with no BMC
+  interrupts.
+- With the host writing the data port in a loop and the BMC side pinned
+  to the CPU that takes the interrupt, 5000 open/close cycles and 50
+  open/unbind/close/bind cycles complete with the IRQ line still
+  enabled, and host IPMI works afterwards.
+- kcs_bmc_cdev_ipmi with the host powered off: -EBUSY on second open,
+  -EINTR on a signal-interrupted read(), ioctls, unbind while the device
+  is open (blocked read() wakes with -ENODEV, blocked poll() wakes with
+  POLLHUP|POLLERR, later read/write/ioctl return -ENODEV, close() and
+  rebind work), and 20 concurrent close()/unbind + rebind cycles.
+- With a test-only hook that fails the first or the second client
+  add_device() call (kcs_bmc_cdev_ipmi and kcs_bmc_serio built in),
+  binding the device fails with -ENOMEM, the client that was already
+  added is removed again, no chardev or IRQ handler is left behind, the
+  KCS registers match their state after an unbind, and the device is no
+  longer on kcs_bmc_devices. 50 failed binds in a row report nothing
+  with CONFIG_DEBUG_LIST=y, and a normal bind works afterwards.
+
+The v1 failure that the patch 5 change fixes was reproduced on a 5.15
+backport of v1 on NPCM730G (arm32) and NPCM845 (arm64) boards. A 5.15
+backport of v2 passes the same tests on both.
+
+Patch 3 (kcs_bmc_aspeed) is build-tested only, so testing on Aspeed
+hardware would be appreciated.
+
+The lpc_kcs devicetree region problem mentioned in v1 (KCS3IE one byte
+past the syscon regmap range on NPCM7xx) was posted separately:
+https://lore.kernel.org/r/20261213005230.3679794-1-william@wkennington.com
+
+William A. Kennington III (5):
+  ipmi: kcs_bmc: Initialize device state before requesting shared IRQ
+  ipmi: kcs_bmc: Roll back registration on kcs_bmc_add_device() failure
+  ipmi: kcs_bmc_aspeed: Mask IRQs before request and unwind probe
+    failure
+  ipmi: kcs_bmc_npcm7xx: Quiesce hardware fully on probe and remove
+  ipmi: kcs_bmc_cdev_ipmi: Refcount state across open files on remove
+
+ drivers/char/ipmi/kcs_bmc.c           |  31 +++--
+ drivers/char/ipmi/kcs_bmc_aspeed.c    |  49 ++++---
+ drivers/char/ipmi/kcs_bmc_cdev_ipmi.c | 180 ++++++++++++++++++++++----
+ drivers/char/ipmi/kcs_bmc_device.h    |   1 +
+ drivers/char/ipmi/kcs_bmc_npcm7xx.c   |  70 ++++++++--
+ 5 files changed, 267 insertions(+), 64 deletions(-)
+
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
