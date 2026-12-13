@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D93B60A5BCF
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136F560A5BFC
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BobjGOzC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxFJzr+C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EWaGMGLM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQqdf6Be
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,91 +14,87 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SvbERpHKRZAg9Cv4v0roby9RqBjnwRRPoEJ+EMisvKo=; b=BobjGOzCJluJHFaSo7SeYFmQQh
-	kC/r4d3BpyYLuQPmne01MyN5O5QvOD7tQZOJo0yOuSMChAAq1vmpE6TlsDB9MGO20MaIad9jDqj9D
-	PUtxfhU+YWoW2dpLhTZY/qIOH1HutX4DE6/CaKJiQDV6TtBOqFVxsD6WIvp1tKoJlAegYT9tPgUG7
-	qJlnaPo/3jz3i1ClemhiT0TwVcZl+Mf3uF6TDaEvCQ17ob3NkcGagm7B5Hu5pMurbLOcFGcy0vMT/
-	kC61dztiCPVXieHwXtVk7KVNURp2LfUkPobkyLonZpLe1oZg+viAxCxnJwM9rtLkOURwXZ5H1yxCx
-	X7rjB7nw==;
+	bh=+Ma4x9/1dPNICHjGVO1tT9G7iOjhxQu8dJIXF71r3/M=; b=EWaGMGLMPcQio9lLwgg67xF2PS
+	Xvn/BXjkDuuBuMRJqXmF4qg4QtmJp1K4KOkv9VzolBiO3/pAqelTI7UoKVQDq5ok5hB6N1VtfioHC
+	9k7gljgaPTV6e2h4XdDiEihPASKprX8DpGJRecIYC4YdkwEZSfGtyVRzQjZ9ysVY2ZvIiuNhOeSxz
+	CvbI8oUz1E+GWM6uAAcDcACzycBLdciSH/yKm148w8rvcJJ2gY6pTYBJmcRQoOcXpISt8gAWOhRRv
+	zrtDn+dilr11ExYU+lC1+uGRmzXdZHIyx9tl7Jrm8OEIqR7n1wM8ZsbywOTME43IudMi2CPRP0Sw8
+	c+7iL+FQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf14-000000049H6-1D7I;
-	Sun, 13 Dec 2026 08:33:10 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcf16-000000049MH-1OfU;
+	Sun, 13 Dec 2026 08:33:12 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf0v-00000004998-17uj;
-	Sun, 13 Dec 2026 08:33:01 +0000
+	id 1xcf0y-000000049Am-1iCN;
+	Sun, 13 Dec 2026 08:33:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CDB7D44D83;
-	Sun, 13 Dec 2026 08:33:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2E4C9408F8;
+	Sun, 13 Dec 2026 08:33:04 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150780;
-	b=suOO6/LvMuZUc5SlAmzRD9WvFsPl+LEdRU9qS5yDiB5JRqo9fCTj5T/jtB1yq8JX7W+C
-	 hkKZYUZeQTOSI/OEhxUoxqXB6Splm7L8uxfYw9/1v5gR7y7Nzd2M/XEXkNa8putFtUU5r
-	 22COIoQZpVCLsrC+zLZEvUx+LMQBZi5xw4Ib3n7v3K85fEnTCZCsRT/TtiF8sZCdwXo52
-	 YkfVQTmtmdVTOGqskPsWTYEs8/v7z0KLo9yH0yqAKQ3aCBHivngC+L60ZGVOhoIKRDy38
-	 NwaLlFIyCdtpMtg9XPrZE1ZLECw2HBNWg9TqeUyxqBdnF6k1ylp3CE5P+gYPxbraQ0Q==
+	t=1797150784;
+	b=jJEAdEK45RloQaXr1n6Q46hetLnn23hIwLctGpMkUfYegTnXaDTELJjf4r8QYcPDY+S6
+	 QyskNH1Zs1wJ93YItXNvHg3ZApg7QQifUsXEqu10J/MjtlG5SX2qyyh/eW0pFoZGGkPqg
+	 IMLATckmzOmYvCd+7lxzXSq4afO0TJp7WDF+GdpDEyKbkpYKswG8VNaeeusbb1bwjQO4Z
+	 aUOHHp7mEV1zqoDUjj4QzAnHGajAcx1kiOtKLKirYWi9RuofX5PS3XIAPITf04I4NOohx
+	 SmDFU6o06oAwAXaWzFqLri1GZ+FUrR/KNwObHUhbkxUc+eaOW2Ax8ofwKLaiKrwdUqg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150780;
+	c=relaxed/relaxed; t=1797150784;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SvbERpHKRZAg9Cv4v0roby9RqBjnwRRPoEJ+EMisvKo=;
-	b=UuUlS96AQckxpJHrKN1jK0jvtK+YFKzYM1jl8E3GXtw3mBdwRYomdRxJ87l6QebQAtBH
-	 BgezKcUwklhcgWL8XP/rb7bM85sE37w+k0/IpATbB24SUnMAICNwqioQ5OfgpV6DF4Btk
-	 0wRxalzyNeqGJ2bHRhRSv7qwISOdHkR+pInACJ1AaZcnLT/cm9DtPS4whKLIcazt54tKq
-	 BgKhowbjvubITBeu7/5KNxOTKwC/eVkJ6xuNRzkpYQdffw/kHpJ7fx2H8OvHNgQxAOy3L
-	 8vCljjIdCR/znTn9RZUk9EcUwXDJhk9ioU+HkAWQbz1bHn1sK2XaN6fyzsgw62w4fiA==
+	bh=+Ma4x9/1dPNICHjGVO1tT9G7iOjhxQu8dJIXF71r3/M=;
+	b=HZow5PAa3e8VKA2JXjje3NK7diQ749JzQcCFMCYJGUGfQ8L+qbjecT462BrQwhuNOBvR
+	 GT1iPiwV+uXyKqqi6u4kNt8xZn3LZBtfhAT5CVdAs6/o13yAj6htYcBE+dWEPb/Mw0ro8
+	 EE6AI4vYv2pHQyf5D53lIBEd0XKsDMlKQyZH5kSvG9BOJw8YJiVTHI5yWEHhBS3G2BLxr
+	 y6gxWFscKPdskstd9HaOwcfdUCJia3vKzEQ2LHrOA3x5WRHQL/Mau31ttcvLhDhafOIOK
+	 DYxQaxyXRCrpzD2lA6LBHGtJ0Sas1SPN+ayHWA1F8ivUVI6uqbqwZ4yRUrajMLpoKAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 01ADD1F0156C;
-	Sun, 13 Dec 2026 08:32:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8D36F1F01569;
+	Sun, 13 Dec 2026 08:33:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150780;
-	bh=SvbERpHKRZAg9Cv4v0roby9RqBjnwRRPoEJ+EMisvKo=;
+	s=k20260515; t=1797150784;
+	bh=+Ma4x9/1dPNICHjGVO1tT9G7iOjhxQu8dJIXF71r3/M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TxFJzr+CJoHBmNLa8BIlBHCDMIlREAby4ttZxfERBaXR6xWh6JcMf3ggl+3bJpaqU
-	 18vq7VqKZExhG6KC6/1YjfQOjrKT7wxauvlh4LWSTj/KardnvLOHMYPn8hAO3wiLag
-	 PZVsSg38bJms0YK0YgkPqso1N3dGXACqyL37eJ05kRJ+Sb8V7Ii9u7/uUSrCCxHG4Z
-	 MQ56t1wYl6IGR7e77zDl9pjqSwdtyx2YXme0k4/0J/cg4dRS+ZpeXjpQYHltiWHUdt
-	 JG5pAfBCkmhqRmEIXcu5k//GnW5MEuBZZFsqcWKv1nLs685L1x4ND9dRfPzg8REE93
-	 NVsczBMqEFLIg==
+	b=RQqdf6BeLnF9QnhEaXvSWuN4xZPB0u042IM5Vp1fG8cUGIC1G7W3oRl9KXB3WL/LC
+	 LKeoolGaKX6dxSvpHsgKyKz0EXQLW9B7iN9T2h98UAWBN7EMvK7NhXYIUpbOpKgdYv
+	 RVp6Tp/kjzTnp007p6CZ8hAzMdVHJ9MUHq9xFoXQG2Xqq45pgAEpc2tSF9KfchBT4U
+	 sQFRhOrl0ZLBnswPxasDXl+WS4/TyRzfQfDVmyo+C0ajj5I/fJQkloCsQyYn47PaF/
+	 NULU9O8B3V9cMXxsCJZXpcw6f6EsacwGUNeK7+BkkmSWuyUyk3r5w4uggz2b766cMZ
+	 TdGBHcns/EbGA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7F8325327D;
-	Sun, 13 Dec 2026 08:32:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1B2095328D;
+	Sun, 13 Dec 2026 08:33:03 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:02:57 +0530
-Subject: [PATCH 1/4] iio: adc: mt6359-auxadc: Fix the MT6363 VIN input
- select register
+Date: Sun, 13 Dec 2026 14:03:02 +0530
+Subject: [PATCH 1/4] mailbox: mtk-vcp-mailbox: Clear the interrupt before
+ delivering the message
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-auxadc-fixes-v1-1-36cddec191d3@yahoo.com>
-References: <20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com>
-In-Reply-To: <20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
+Message-Id: <20261213-aries-vcp-mbox-fixes-v1-1-1718fed60012@yahoo.com>
+References: <20261213-aries-vcp-mbox-fixes-v1-0-1718fed60012@yahoo.com>
+In-Reply-To: <20261213-aries-vcp-mbox-fixes-v1-0-1718fed60012@yahoo.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
- Jonathan Cameron <jic23@kernel.org>
+ Jjian Zhou <jjian.zhou@mediatek.com>, Chen-Yu Tsai <wenst@chromium.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150777; l=960;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150781; l=1573;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=OE5qfX0N6KYTLwZdUsD2D1+I3GSefbrgCvpOu96cIZ8=;
- b=PB2qdelGnE6NlL796dffAzf6fik9Le2SMYjCvwhYOxlE2t41y6jMWxjYsElxC3aoBxGebLtAv
- 40B/Rl/GGHXA9d9pw1bXbwWkXZCUZD6ZDfFqdmgyVDmeYg3uLDLVtH3
+ bh=htCOc2+yAX30Gsv9MiFZFqenAeZvAE1aJJhuOG6qPh8=;
+ b=9KT4+F/5vHNHPEg8yt62Rl59JwGyvqoG1C8rBsfjMz1K104fc5x7a8O+2OYlvEgZXGNpmak70
+ EEkFuyjJSnwDFUGPglzQdMcBb8RkVBhfMxiXWnIVNW4MF1f53tdqjkP
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -126,31 +122,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The VIN channels select their input in PMIC_AUXADC_SDMADC_CON0, which is
-missing from the register table of the MT6363 and MT6373. Reading a VIN
-channel then writes the input select and pull-up to register 0 of the
-PMIC.
+The interrupt is cleared after the client callback returns. A client may
+reply from the callback, and the firmware may then answer on the same
+bit before it is cleared: that interrupt is then lost.
 
-Add the register.
+Clear the interrupt once the message is copied, before delivering it,
+and don't deliver anything when no interrupt is pending.
 
-Fixes: d6f49313272b ("iio: adc: mt6359: Add support for MediaTek MT6363 PMIC AUXADC")
+Fixes: b562abd95672 ("mailbox: mediatek: Add mtk-vcp-mailbox driver")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/iio/adc/mt6359-auxadc.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/mailbox/mtk-vcp-mailbox.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/iio/adc/mt6359-auxadc.c b/drivers/iio/adc/mt6359-auxadc.c
-index 433af32a9381..8fc7ba4d76b6 100644
---- a/drivers/iio/adc/mt6359-auxadc.c
-+++ b/drivers/iio/adc/mt6359-auxadc.c
-@@ -408,6 +408,7 @@ static const u16 mt6363_auxadc_regs[] = {
- 	[PMIC_AUXADC_RQST1]	= 0x1109,
- 	[PMIC_AUXADC_RQST3]	= 0x110c,
- 	[PMIC_AUXADC_ADC0]	= 0x1088,
-+	[PMIC_AUXADC_SDMADC_CON0] = 0x11c4,
- 	[PMIC_AUXADC_IMP0]	= 0x1208,
- 	[PMIC_AUXADC_IMP1]	= 0x1209,
- };
+diff --git a/drivers/mailbox/mtk-vcp-mailbox.c b/drivers/mailbox/mtk-vcp-mailbox.c
+index fa1f7117393b..0732767b906b 100644
+--- a/drivers/mailbox/mtk-vcp-mailbox.c
++++ b/drivers/mailbox/mtk-vcp-mailbox.c
+@@ -34,14 +34,19 @@ static irqreturn_t mtk_vcp_mbox_irq_thread(int irq, void *data)
+ 
+ 	/* get irq status */
+ 	priv->ipi_recv.irq_status = readl(priv->base + priv->cfg->clr_out);
++	if (!priv->ipi_recv.irq_status)
++		return IRQ_NONE;
+ 
+ 	__ioread32_copy(priv->ipi_recv.msg, priv->base,
+ 			MTK_VCP_MBOX_SLOT_MAX_SIZE / 4);
+ 
+-	mbox_chan_received_data(&priv->chans, &priv->ipi_recv);
+-
+-	/* clear irq status */
++	/*
++	 * A client can reply as soon as it gets the message: clear the
++	 * interrupt before the firmware can send the next message on it.
++	 */
+ 	writel(priv->ipi_recv.irq_status, priv->base + priv->cfg->clr_out);
++	readl(priv->base + priv->cfg->clr_out);
++	mbox_chan_received_data(&priv->chans, &priv->ipi_recv);
+ 
+ 	return IRQ_HANDLED;
+ }
 
 -- 
 2.56.1
