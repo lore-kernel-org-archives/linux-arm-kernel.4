@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA38606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F05606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:52:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ub+kYNMc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+L6cc/+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G9acOkxN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7BeQra4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=I43ihZVyM6M+2Hptr0teehfILDspE9LzU2zb+9LjLcw=; b=ub+kYNMccprQ4NljrLqXPZjH8w
-	4E/GvswZNz9JJu/77+u3Tu/e6fwC9QcwSgpEtJg9J12kCVEGv5qBbXL1myocom3zhrF2mZYsSGTMl
-	p61fPXZ7cx7QMpfR/IRthzPZdLiWYwaXNoYyuDygrxBucTlbDDnP3fze6T+Jwsfi6glP9Fu8IsgnT
-	+eEk1RPk/fdq1Si+mW4pO9AkQD6i2KXJZ83lu0BR68q3M7oRU+mGrW3acy7Rdp89DX9QT09jNWqNq
-	EPeEcJhrjXvg7HdZ8H22m8JM5u9NJRantftqEAdzTcvV1jxnctg7fgJtUrNAKRAfsvhCjOhQNsJgD
-	0RfHlBUQ==;
+	bh=YaAJrevMgGaQ8qCiLCYRxSSyOxzR5re3qTbpSweEUi0=; b=G9acOkxNWfwj14ls9j1/gHlb3Y
+	1qrf8zfO5DHH9NRGe3OZTa5rWONKju+2QjUrgRrl5/GXpjIFd5y6tYAlM1AQHI4sJkXHBVr5ZOdQP
+	h3kI59WhfpgVDXAworS7TeFfHVPpMBvMxQPkLuA6k/h4VSI9Z1qAvriK9UTi/LxLgFKXgqqqoyX2e
+	wGdJkeItYB+YJZdEksFxyxlqcZyfDolp4Fc5OWDUkI4F7tfFU9MkGiEAvfLOv30c0YVZjkgOO+D9p
+	rdWaWjtfbEKRskcok2EKCO/Jckh4JpsHp4Y/uDXP6kUGDQahmVT+ZMNKgo5NiE9rfZsYA7vumcWPv
+	lEtW0etw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmng-00000005NKd-3iHt;
-	Sun, 13 Dec 2026 16:51:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcmni-00000005NNi-0ilk;
+	Sun, 13 Dec 2026 16:51:54 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmmr-00000005M0s-3g39;
-	Sun, 13 Dec 2026 16:51:01 +0000
+	id 1xcmmt-00000005M4x-3cmb;
+	Sun, 13 Dec 2026 16:51:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6F00E4442A;
-	Sun, 13 Dec 2026 16:51:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3E6D4609F7;
+	Sun, 13 Dec 2026 16:51:03 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180661;
-	b=aGuQDQKg6Xt9Cyj5orWk6UICMwZnBO1lFm+AqTiWfcOETFvDiJ/O2wZaLyqa+ibhdWi3
-	 fKeBo+WkG0X2mtu0jevtV4Lx2ejtgOFqlzg3DhtF1i1dg0rTSm+RHuaYEYMAsNTqZ2DQD
-	 SXiN5/H0xiMRGHqMXDVJhupEmh6bHw4C6yr0Qn51v0QDfwmr/5iHxeQY0wAHKTx1lbGxE
-	 C0EYyQn+cR//B7UbJgWjAA9pSjTzUjVAS88WF87A/j5mGxAVgo2s/8vDddMt6N7d3ZYpS
-	 TzkX4QxkdMGPnWufC8vBUe7eVB01hklPs130cXorIThgGDgOO3tAr1r+SFW5Dgrw/Ow==
+	t=1797180663;
+	b=M5+/9SvR8MePU07835hkrUt3BqzvKKukC3bReSAu0TiyX0pXaL4p34tctsGr9PbZKsRg
+	 1HsShObzQwrHM7xPrPsN7JdjZKd3omxmaY/nM5rPSBotCfILtdgPkQ8ls24h0DH0GjypD
+	 P7d7xfJKVX0DTYVWIuw31fFyt/DBL+Y9kmK+o/5yqJZz6Z5qUl5I4zu62K796giaup6uK
+	 jR9lsqOwSMCfbUW3cBxpv78rbOUCMwjbpi1O5nfvvQ3j9nUGlAhcqw9EHvA4jFwl/rbR2
+	 uG2PRn4sVP7BuW2JEdDC26UhF3PpqY0L90HVW46Ux5TiYsnkqwy+V+5O6MdRPHxlrcQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180661;
+	c=relaxed/relaxed; t=1797180663;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I43ihZVyM6M+2Hptr0teehfILDspE9LzU2zb+9LjLcw=;
-	b=2V8JK7s9bVP7M4SJl527JbdUPBBZJWH2i19cMvsyD9R8ysIMipbceAZijSORdHf6EBaf
-	 YAcPTANfFFHD3NnFCOWcrE5y8YlJuZEEhG/scTsUF1Nk21GoVl7o0g96Cc//IFdNg4Rzg
-	 xNFHHBKNzDfp/fqflb6hObpefNjEJkqRcK4nG9xVhpbuOimKVTVNYdoPLOnYp3SA/VFmr
-	 1C74NO6GWoLdN+bn5GWJtZhGy8sp7rVka5RSgnIesEMtXKvCcxfXIItRwZwceOonzJq9f
-	 K/80CsMKwD29c2dDd3N4wqbI0FW/JL3qf6FZnNWABKoTDsS3J35flDDrPXclnxMA8Og==
+	bh=YaAJrevMgGaQ8qCiLCYRxSSyOxzR5re3qTbpSweEUi0=;
+	b=j2x/Ip1NVKHSpaVvcPsXFBAE82TnZW8dYENU6noXvk6mgBrj4zrUcSQGdu63t3hf5pYu
+	 LAFVg99XRfCUjZnyhuqjqirArpTVX90NZlf9F3s5dGmo4c+Tt233CaaW8DvNpT/LKbzTG
+	 v8EzRKFKqrjH//0BDKHMLuJQBirrPldrMyfDXjjA0lWgyczlryEdbkWMLrZWrs1jzuKkh
+	 I/vaqNsRk6s6QA9ncdje0M8NhXAXccbYEwUh1b3xOBhUI74pjaI9XTvbxD/py/+3GLgZC
+	 l/Vd0Ap32GdqQX27bBlLRkAWB4DTwH0HNJHKYSH/IYmH7Wm5XXRjSIKrwN3WU6xhoyw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BD7821F0157D;
-	Sun, 13 Dec 2026 16:50:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DADF1F01569;
+	Sun, 13 Dec 2026 16:50:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180661;
-	bh=I43ihZVyM6M+2Hptr0teehfILDspE9LzU2zb+9LjLcw=;
+	s=k20260515; t=1797180663;
+	bh=YaAJrevMgGaQ8qCiLCYRxSSyOxzR5re3qTbpSweEUi0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k+L6cc/+8m0NgOuw/ogP4EXUKhbatwNEIX72MhCnzeAyiEreP0C5UtSBbOWfNfkS9
-	 /as/czbqUutahdRTPOI9Pp1wAO9CILjN33uQSH0ja5WcFN6Y86ddHzXESilsEFkmkg
-	 bayX2VC4KaEIW8hOymTyHPEtI3CK9cdMT/LxR6DRc9pbBZArFuktrCEemfRnU+gdAS
-	 j2KzeQi+TA9wOyT0CQcKSkYS1MDDL/2HrKUsxZRpJmA3P388BzvGvEbgh7b4fp/ZCG
-	 7ZLjvfb0e1d0GVksDQxAj1sSRvi8rJlFasQe7IVU8mR/tWMDXaseeU42MbLKxn1c/K
-	 oOferTQfxpUXQ==
+	b=c7BeQra4weCw1hVGI5mayfOTdg17zAMPi8Imo2pbibjql5I1qbtJfHpVDooUbG9nq
+	 RLOeZk7ajGU4QPtHpMgfvpRhA47EOAtFLyJwtKzBPYrFrpFrJohQivGn1W6O8NtWSl
+	 eLApCXUY0wPW4xlLaycvDcA0ziptyfug2AU/fLF/ObD7YGp/cShcXWqLVxbp/PihO6
+	 claJ532AK4qtzAaNrVMNDXdn4aqi2JfQ8yI52XxRlTwcTy9z6jMEohgBT7oyzcAUXm
+	 aGUXJWzOoo9BrIVcbaUzvwuf0kJWYvKT2QFxRbqznB/SdDhebY8o3ut9zD2+bnAKR0
+	 i86RyYzGxPl7w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4C4E0535C1;
-	Sun, 13 Dec 2026 16:50:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EC7E6535EB;
+	Sun, 13 Dec 2026 16:50:56 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:53 +0530
-Subject: [PATCH v2 02/12] dt-bindings: power: supply: Add MediaTek MT6375
- fuel gauge
+Date: Sun, 13 Dec 2026 22:21:01 +0530
+Subject: [PATCH v2 10/12] usb: typec: tcpm: Support BC1.2 charger detection
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v2-2-622da5156ad6@yahoo.com>
+Message-Id: <20261213-aries-mt6375-v2-10-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -101,11 +100,11 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=4154;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=9925;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=up5BJvftLAm5nRIdlRQc3eZK0VdggovVyms096Ko2y8=;
- b=RpzJp1kXJbcOF00WRL70uVFd6ENRHZuOfaznw9eA0a71ZcaVXT3gTf8xP4Y1FcjsYZ1Zi66ar
- P2UEXlQZyRiBGkuTtEMpUq9busl1UB5lTa7z+kR0bvcUFt0gtL1RBmQ
+ bh=3uLcoEHDWajMqd7zaDM+7HH4iEzENyZABf+I3zu5yHM=;
+ b=CGFY1SWBwoiuOXy/c45uhQ9WZju2fvfZNh9gABW21CTFLINj1fQhFHukrTo0AKDjUvDUfoRsb
+ zjJhRePB30YBOAQSR6cBaXRrs//XjsanihVe1pEy/nGFNrCTFNtQiB9
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -133,133 +132,264 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the binding of the fuel gauge of the MediaTek MT6375 SubPMIC.
+When a Type-C source only advertises the default USB current, BC1.2 can
+tell a dedicated or charging downstream port, which allow 1.5 A, from a
+standard one. Some port controllers have a BC1.2 detector, which has to
+own the USB2 data lines during the detection.
 
-It counts the battery charge through a shunt resistor, and reads the
-battery voltage and NTC thermistor with the MT6375 ADC. Boards can
-calibrate the current measurement, and describe the NTC with its bias
-resistors and its resistance curve, as the vendor does.
-
-The state of charge can be kept in an NVMEM cell across reboots, as the
-gauge only knows the charge that flowed since it was last cleared.
+Add optional start_bc12 and stop_bc12 port controller operations. When
+the port attaches as a sink and device with default Rp, TCPM starts the
+detection and keeps the USB data role off until it has a result, then
+reports the port type and current limit in its power supply, and
+connects the USB device role, unless the port is a dedicated charger.
+The detection is stopped when the port detaches, when PD takes over, or
+when the port is unregistered.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../power/supply/mediatek,mt6375-gauge.yaml        | 106 +++++++++++++++++++++
- 1 file changed, 106 insertions(+)
+ drivers/usb/typec/tcpm/tcpm.c | 126 +++++++++++++++++++++++++++++++++++++++++-
+ include/linux/usb/tcpm.h      |  11 ++++
+ 2 files changed, 134 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/power/supply/mediatek,mt6375-gauge.yaml b/Documentation/devicetree/bindings/power/supply/mediatek,mt6375-gauge.yaml
-new file mode 100644
-index 000000000000..b7f2f1adea7a
---- /dev/null
-+++ b/Documentation/devicetree/bindings/power/supply/mediatek,mt6375-gauge.yaml
-@@ -0,0 +1,106 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/power/supply/mediatek,mt6375-gauge.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index b95946d42162..4fcd138496fb 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -516,6 +516,8 @@ struct tcpm_port {
+ 	bool vbus_never_low;
+ 	bool vbus_source;
+ 	bool vbus_charge;
++	bool bc12_running;
++	enum power_supply_usb_type bc12_type;
+ 
+ 	bool op_vsafe5v;
+ 
+@@ -536,6 +538,7 @@ struct tcpm_port {
+ 	u32 pd_events;
+ 
+ 	struct kthread_work event_work;
++	struct kthread_delayed_work bc12_work;
+ 	struct hrtimer state_machine_timer;
+ 	struct kthread_work state_machine;
+ 	struct hrtimer vdm_state_machine_timer;
+@@ -1285,6 +1288,11 @@ static u32 tcpm_get_current_limit(struct tcpm_port *port)
+ 		limit = 3000;
+ 		break;
+ 	case TYPEC_CC_RP_DEF:
++		if (port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP ||
++		    port->bc12_type == POWER_SUPPLY_USB_TYPE_CDP)
++			return 1500;
++		if (port->bc12_type != POWER_SUPPLY_USB_TYPE_UNKNOWN)
++			return 500;
+ 		if (port->tcpc->get_current_limit)
+ 			limit = port->tcpc->get_current_limit(port->tcpc);
+ 		else
+@@ -1357,6 +1365,10 @@ static int tcpm_set_roles(struct tcpm_port *port, bool attached, int state,
+ 		}
+ 	}
+ 
++	if (role == TYPEC_SINK && usb_role == USB_ROLE_DEVICE &&
++	    (port->bc12_running || port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP))
++		usb_role = USB_ROLE_NONE;
 +
-+title: MediaTek MT6375 fuel gauge
+ 	ret = tcpm_mux_set(port, state, usb_role, orientation);
+ 	if (ret < 0)
+ 		return ret;
+@@ -5185,8 +5197,83 @@ static void tcpm_partner_source_caps_reset(struct tcpm_port *port)
+ 	port->spr_avs_data.active = false;
+ }
+ 
++static int tcpm_stop_bc12(struct tcpm_port *port)
++{
++	if (!port->bc12_running)
++		return 0;
 +
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++	port->bc12_running = false;
 +
-+description:
-+  Coulomb counter fuel gauge of the MediaTek MT6375 SubPMIC. It measures
-+  the battery current through a shunt resistor, and the battery voltage and
-+  NTC thermistor with the MT6375 ADC.
++	return port->tcpc->stop_bc12(port->tcpc);
++}
 +
-+allOf:
-+  - $ref: power-supply.yaml#
++/*
++ * Stop BC1.2 detection and use its result, unless a PD source was found
++ * meanwhile, then give the data lines back to USB unless the port is a
++ * dedicated charger: it was kept off them while BC1.2 ran or found one.
++ */
++static void tcpm_finish_bc12(struct tcpm_port *port)
++{
++	bool was_running = port->bc12_running;
++	bool data_off = was_running ||
++			port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP;
++	int type, ret;
++	u32 ma;
 +
-+properties:
-+  compatible:
-+    const: mediatek,mt6375-gauge
++	if (!data_off)
++		return;
 +
-+  io-channels:
-+    items:
-+      - description: battery voltage
-+      - description: battery NTC thermistor voltage
-+      - description: reference voltage of the battery NTC thermistor
++	type = tcpm_stop_bc12(port);
++	if (type < 0)
++		tcpm_log_force(port, "BC1.2 detection failed: %d", type);
 +
-+  io-channel-names:
-+    items:
-+      - const: vbat
-+      - const: baton
-+      - const: bif-vref
++	if (port->pd_capable) {
++		port->bc12_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
++	} else if (was_running) {
++		/* Unknown or failed: keep the default Rp current handling */
++		port->bc12_type = type > 0 ? type : POWER_SUPPLY_USB_TYPE_UNKNOWN;
++		port->usb_type = type > 0 ? type : POWER_SUPPLY_USB_TYPE_C;
++		if (port->vbus_charge) {
++			ma = tcpm_get_current_limit(port);
++			if (port->slow_charger_loop && port->state != SNK_READY)
++				ma = min_t(u32, ma, PD_P_SNK_STDBY_MW / 5);
++			tcpm_set_current_limit(port, ma, 5000);
++		} else {
++			power_supply_changed(port->psy);
++		}
++	}
 +
-+  monitored-battery: true
++	if (port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP || !port->attached ||
++	    port->pwr_role != TYPEC_SINK || port->data_role != TYPEC_DEVICE ||
++	    tcpm_port_is_disconnected(port))
++		return;
 +
-+  shunt-resistor-micro-ohms:
-+    description:
-+      Resistance of the battery current sense resistor, when it differs from
-+      the one the bootloader set the gauge gain for.
-+    maximum: 100000
++	ret = tcpm_mux_set(port, TYPEC_STATE_USB, USB_ROLE_DEVICE,
++			   typec_get_orientation(port->typec_port));
++	if (ret)
++		tcpm_log_force(port, "Failed to enable USB data after BC1.2: %d", ret);
++}
 +
-+  mediatek,current-calibration-permille:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description:
-+      Board specific scaling of the measured battery current, in units of
-+      1/1000.
-+    minimum: 500
-+    maximum: 1500
-+    default: 1000
++static void tcpm_bc12_work(struct kthread_work *work)
++{
++	struct tcpm_port *port = container_of(work, struct tcpm_port, bc12_work.work);
 +
-+  nvmem-cells:
-+    maxItems: 1
-+    description:
-+      Battery state of charge in percent, kept across reboots in memory that
-+      survives them.
++	guard(mutex)(&port->lock);
 +
-+  nvmem-cell-names:
-+    const: state-of-charge
++	/*
++	 * With a PD source, wait for the contract: switching the USB role can
++	 * take longer than PD allows for a response. SNK_READY requeues this.
++	 */
++	if (port->pd_capable && port->state != SNK_READY)
++		return;
 +
-+  mediatek,thermistor-pullup-ohms:
-+    description: Pull-up resistor from the reference voltage to the NTC.
-+    minimum: 1
++	tcpm_finish_bc12(port);
++}
 +
-+  mediatek,thermistor-parallel-ohms:
-+    description: Resistor in parallel with the NTC.
-+    minimum: 1
+ static void tcpm_reset_port(struct tcpm_port *port)
+ {
++	tcpm_stop_bc12(port);
++	port->bc12_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
+ 	tcpm_enable_auto_vbus_discharge(port, false);
+ 	port->in_ams = false;
+ 	port->ams = NONE_AMS;
+@@ -5254,6 +5341,9 @@ static void tcpm_src_detach(struct tcpm_port *port)
+ 
+ static int tcpm_snk_attach(struct tcpm_port *port)
+ {
++	enum typec_data_role data = tcpm_data_role_for_sink(port);
++	enum typec_cc_status cc;
++	int bc12_ms = 0;
+ 	int ret;
+ 
+ 	if (port->attached)
+@@ -5266,10 +5356,26 @@ static int tcpm_snk_attach(struct tcpm_port *port)
+ 
+ 	tcpm_enable_auto_vbus_discharge(port, true);
+ 
+-	ret = tcpm_set_roles(port, true, TYPEC_STATE_USB,
+-			     TYPEC_SINK, tcpm_data_role_for_sink(port));
+-	if (ret < 0)
++	cc = port->polarity == TYPEC_POLARITY_CC1 ? port->cc1 : port->cc2;
++	if (READ_ONCE(port->registered) && port->tcpc->start_bc12 &&
++	    data == TYPEC_DEVICE && cc == TYPEC_CC_RP_DEF) {
++		bc12_ms = port->tcpc->start_bc12(port->tcpc);
++		if (bc12_ms < 0)
++			tcpm_log_force(port, "Failed to start BC1.2 detection: %d",
++				       bc12_ms);
++		port->bc12_running = bc12_ms > 0;
++	}
 +
-+  mediatek,thermistor-ground-micro-ohms:
-+    description:
-+      Resistance of the ground return between the NTC and the gauge, which
-+      the gauge subtracts from the measured NTC resistance.
++	ret = tcpm_set_roles(port, true, TYPEC_STATE_USB, TYPEC_SINK, data);
++	if (ret < 0) {
++		tcpm_stop_bc12(port);
+ 		return ret;
++	}
 +
-+  mediatek,thermistor-resistance-table:
-+    $ref: /schemas/types.yaml#/definitions/int32-matrix
-+    description:
-+      Battery NTC resistance curve, as pairs of a temperature in 1/10 degree
-+      Celsius and the NTC resistance in ohms at that temperature, in
-+      ascending order of temperature.
-+    minItems: 2
-+    items:
-+      items:
-+        - description: temperature in 1/10 degree Celsius
-+        - description: resistance in ohms
-+          minimum: 1
-+
-+required:
-+  - compatible
-+  - io-channels
-+  - io-channel-names
-+  - monitored-battery
-+
-+dependentRequired:
-+  nvmem-cells:
-+    - nvmem-cell-names
-+  mediatek,thermistor-resistance-table:
-+    - mediatek,thermistor-pullup-ohms
-+  mediatek,thermistor-pullup-ohms:
-+    - mediatek,thermistor-resistance-table
-+  mediatek,thermistor-parallel-ohms:
-+    - mediatek,thermistor-resistance-table
-+  mediatek,thermistor-ground-micro-ohms:
-+    - mediatek,thermistor-resistance-table
-+
-+unevaluatedProperties: false
++	/* Leave the gadget disconnected while PD proceeds on the CC pins. */
++	if (port->bc12_running)
++		kthread_mod_delayed_work(port->wq, &port->bc12_work,
++					 msecs_to_jiffies(bc12_ms));
+ 
+ 	port->pd_capable = false;
+ 
+@@ -6040,6 +6146,11 @@ static void run_state_machine(struct tcpm_port *port)
+ 		if (port->pd_capable && port->source_caps[0] & PDO_FIXED_DUAL_ROLE)
+ 			mod_enable_frs_delayed_work(port, 0);
+ 		tcpm_aug_supply_req_complete(port, port->aug_supply_req_status);
++		/* BC1.2 detection waits for the end of a PD negotiation */
++		if (port->pd_capable &&
++		    (port->bc12_running ||
++		     port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP))
++			kthread_mod_delayed_work(port->wq, &port->bc12_work, 0);
+ 
+ 		if (port->ams != NONE_AMS)
+ 			tcpm_ams_finish(port);
+@@ -8860,6 +8971,10 @@ static int devm_tcpm_psy_register(struct tcpm_port *port)
+ 				   BIT(POWER_SUPPLY_USB_TYPE_PD_PPS) |
+ 				   BIT(POWER_SUPPLY_USB_TYPE_PD_PPS_SPR_AVS) |
+ 				   BIT(POWER_SUPPLY_USB_TYPE_PD_SPR_AVS);
++	if (port->tcpc->start_bc12)
++		port->psy_desc.usb_types |= BIT(POWER_SUPPLY_USB_TYPE_SDP) |
++					    BIT(POWER_SUPPLY_USB_TYPE_CDP) |
++					    BIT(POWER_SUPPLY_USB_TYPE_DCP);
+ 	port->psy_desc.properties = tcpm_psy_props;
+ 	port->psy_desc.num_properties = ARRAY_SIZE(tcpm_psy_props);
+ 	port->psy_desc.get_property = tcpm_psy_get_prop;
+@@ -8939,6 +9054,7 @@ struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc)
+ 	kthread_init_work(&port->state_machine, tcpm_state_machine_work);
+ 	kthread_init_work(&port->vdm_state_machine, vdm_state_machine_work);
+ 	kthread_init_work(&port->event_work, tcpm_pd_event_handler);
++	kthread_init_delayed_work(&port->bc12_work, tcpm_bc12_work);
+ 	kthread_init_work(&port->enable_frs, tcpm_enable_frs_work);
+ 	kthread_init_work(&port->vdm_discovery_work, tcpm_vdm_discovery_work);
+ 	hrtimer_setup(&port->state_machine_timer, state_machine_timer_handler, CLOCK_MONOTONIC,
+@@ -9048,6 +9164,10 @@ void tcpm_unregister_port(struct tcpm_port *port)
+ 	int i;
+ 
+ 	port->registered = false;
++	mutex_lock(&port->lock);
++	tcpm_stop_bc12(port);
++	mutex_unlock(&port->lock);
++	kthread_cancel_delayed_work_sync(&port->bc12_work);
+ 	/*
+ 	 * A timer handler that saw port->registered still set may queue
+ 	 * work: wait for it before the worker goes away. Works that run
+diff --git a/include/linux/usb/tcpm.h b/include/linux/usb/tcpm.h
+index 93079450bba0..9e428d0943d6 100644
+--- a/include/linux/usb/tcpm.h
++++ b/include/linux/usb/tcpm.h
+@@ -65,6 +65,15 @@ enum tcpm_transmit_type {
+  *		current-limit detection method for the cc=Rp-def case.
+  *		For example, some tcpcs may include BC1.2 charger detection
+  *		and use that in this case.
++ * @start_bc12:
++ *		Optional; starts BC1.2 detection with USB data disconnected
++ *		when attaching as a sink with default Rp. Returns the time in
++ *		ms before checking the result, 0 if detection was not
++ *		started, or a negative error.
++ * @stop_bc12:
++ *		Required with start_bc12. Stops detection and returns a
++ *		POWER_SUPPLY_USB_TYPE_SDP, CDP, DCP, or UNKNOWN result, or a
++ *		negative error. USB data comes back with the next USB role.
+  * @set_cc:	Called to set value of CC pins
+  * @apply_rc:	Optional; Needed to move TCPCI based chipset to APPLY_RC state
+  *		as stated by the TCPCI specification.
+@@ -137,6 +146,8 @@ struct tcpc_dev {
+ 	int (*init)(struct tcpc_dev *dev);
+ 	int (*get_vbus)(struct tcpc_dev *dev);
+ 	int (*get_current_limit)(struct tcpc_dev *dev);
++	int (*start_bc12)(struct tcpc_dev *dev);
++	int (*stop_bc12)(struct tcpc_dev *dev);
+ 	int (*set_cc)(struct tcpc_dev *dev, enum typec_cc_status cc);
+ 	int (*apply_rc)(struct tcpc_dev *dev, enum typec_cc_status cc,
+ 			enum typec_cc_polarity polarity);
 
 -- 
 2.56.1
