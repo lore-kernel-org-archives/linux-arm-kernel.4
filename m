@@ -2,68 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D73F606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCC9606A330
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:16:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fWfLyY9j;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDCMCN+Q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rod/WO22;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=UYLQWlU8B4XIkYEDMU6Dkj96Zml9aBn/frxf8A8mOW4=; b=fWfLyY9jCphh/jPEs6Cj3CWJf5
-	COdA9mzEmhQl0Nyp4Xmezqa48WWiPF+vX497ZyImErotn9V02JS66EJw6z30vCagzleA/c4OWhBwl
-	vC59Mg5X3Y2XItTxngFsoxdzs7tlVgjWPCSma5iqwGC04bMc2+BLwwDq1fLBuV0IYSWOfYA4YXqin
-	0KcdkXWrRmTVuU45O6F+nnF3K6cpRftWfkuApNIR0lJk2kflwa40/Q9xHLFu3hrwyxnKx5+ddMtH3
-	PL41g+7YbTK+fU8Cc3gyJX0WvH7OjfKN4SYjBCPUCvtfSFJz4LfRMbg7EhWSQNTKWdcn2jmFutZ01
-	0e5Sw1XA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=; b=rod/WO22YRKHOf
+	CjgqjGxCICdDOIU2qNwjC7HJHvSvj1Ge2N7z6HG0x+IpY2B/q7LVuYOwuPqzY1XwN5MHXtqGliqTz
+	WWPSea+cmcw5Upny609gfEHhlRy/6rwV/EYPNIrwKBhuBTcBOD0WVfZQ88Tu5M6ueeUrO4oTim5+u
+	Ekaos0sN/rF779ahYaVRztQPl2tYMdht3dWjfGq4bFvmTvym+ledu9R0sqjoXyZj8GswXjsyHMKm8
+	4B9S3OlNspay5m4GKXW5cP+bWxb7D5pvU33Y/Ktaf241Mu/64k07lzLzXLhfj5rbouscIICHgz7nk
+	GWjz2CxBWzZmXkcYasRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpzY-00000005dre-0Vzn;
+	id 1xcpzY-00000005ds0-16Dp;
 	Sun, 13 Dec 2026 20:16:20 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpzS-00000005dpb-1AIx
+	id 1xcpzT-00000005dpn-3ZTS
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:14 +0000
+	Sun, 13 Dec 2026 20:16:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B95806021D;
-	Sun, 13 Dec 2026 20:16:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36161F00936;
+	by tor.source.kernel.org (Postfix) with ESMTP id 4E008609FE;
+	Sun, 13 Dec 2026 20:16:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BA41F01562;
 	Sun, 13 Dec 2026 20:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192973;
-	bh=UYLQWlU8B4XIkYEDMU6Dkj96Zml9aBn/frxf8A8mOW4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MDCMCN+Qzou9UCRkGkg+yYRdg2EBgzsaRX/VE99/3dwjfgjmb4i5zHQvVW3DRgDam
-	 xlYg4iPOElEh/cnLWws0GhBLTivMW/BjR7xZ+5cUxr8wD8X40+CjdqmBpezsYsSIR0
-	 /QCKSN4cN2SyDS6JnJ5uj7ZULWs1EP3W0IxYL96w/urvXi5buQ25/rXPZE4R3sXd8a
-	 NoQRuljVmb/MeJM17x0s+ylEjj9GTbI9UQWn1/6GsHhPojxFUS++h5t1mybexxnOSy
-	 4peztLfDoeRbT6BJSrbJhG10/y2wW8jhJf1dl0Bo+BPgE+ekwMWWA+X5F7O1ANi/kI
-	 I9KU8oC/dRB+A==
-Date: Sun, 13 Dec 2026 20:16:08 +0000
+	s=k20260515; t=1797192975;
+	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iOJYFc2uMomrIMqG/htsk8+yKIKfdk/P8/9uxgUtKxnAHz419Q4NMj37WjWbxY3EB
+	 tpASgeWrGLs0bVEntB91I2G+bd/qxq9Mf7OjFwCr0etSR7xJjOmQJ0VbGddlr/vr9m
+	 ycnFYUsT0W68CTuNZUqjBfGbVpAbo79fjexyY2bw8PVRsCSPBEecn0n66mlGe6hMFk
+	 mdf7tqNlnP87ZLa3loyOl7iR7mIEWDOmhe80GeWkcNsXbvkQ5vAZxx6lP3rhLoAt3m
+	 77UUowwvsAhYjZHMsvZoNSJnEZVPdyjCJrJmhA++JQgOq+GOMZ8jeV8bYxE5w499OA
+	 YwIrT65HZ0OqQ==
 From: Will Deacon <will@kernel.org>
-To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Brown <broonie@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
+To: linux-kernel@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: catalin.marinas@arm.com,
+	mark.rutland@arm.com,
+	kernel-team@android.com,
+	Will Deacon <will@kernel.org>,
+	Hauke Mehrtens <hauke@hauke-m.de>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/1] selftests/arm64: GCS must survive io_uring SQPOLL
- worker exit
-Message-ID: <ax79COjyauYh-aWI@willie-the-truck>
-References: <179330742036.2531571.12603232226357262067.b4-ty@b4>
- <20261030170046.439736-1-ivanrwcm25@gmail.com>
- <20261030170046.439736-2-ivanrwcm25@gmail.com>
+	linux-doc@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] Support for BCM5301X AXI trace PMUs
+Date: Sun, 13 Dec 2026 20:15:30 +0000
+Message-ID: <179717813087.1315691.7510570354150056155.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
+References: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261030170046.439736-2-ivanrwcm25@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,36 +85,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Oct 30, 2026 at 02:00:46PM -0300, Iván Ezequiel Rodriguez wrote:
-> SQPOLL threads are create_io_thread() workers (args->fn + CLONE_VM).
-> They inherit GCS tracking via arch_dup_task_struct(); without
-> gcs_reset_thread() their exit runs gcs_free() on the parent's stack.
+On Tue, 27 Oct 2026 10:51:21 -0700, Florian Fainelli wrote:
+> This patch series adds support for the BCM5301x PMUs which are AXI trace
+> engines present in the chip.
 > 
-> Create a SQPOLL ring, wait for iou-sqp-* to appear and leave
-> /proc/self/task (close only queues async teardown), then check the
-> parent ss VMA count is unchanged. QEMU: pass with the reset, SIGSEGV
-> without it.
+> Changes in v2:
 > 
-> Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-> ---
->  tools/testing/selftests/arm64/gcs/Makefile    |   2 +-
->  .../selftests/arm64/gcs/gcs-uring-worker.c    | 254 ++++++++++++++++++
->  2 files changed, 255 insertions(+), 1 deletion(-)
->  create mode 100644 tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
+> - addressed Sashiko's review by adding the appropriate title length and
+>   group validation
+> 
+> [...]
 
+Applied bindings and driver to arm64 (for-next/perf), thanks!
 
-I couldn't persuade b4 to extract this from the thread, but I've picked
-it up in the arm64 tree.
+[1/3] dt-bindings: perf: Describe the Broadcom BCM5301X AXI PMU
+      https://git.kernel.org/arm64/c/246e76ff5257
+[2/3] perf: Add Broadcom BCM5301X AXI Trace Module counters
+      https://git.kernel.org/arm64/c/0cfc11c6c689
 
-Thanks,
-
+Cheers,
+-- 
 Will
+
+https://fixes.arm64.dev
+https://next.arm64.dev
+https://will.arm64.dev
 
