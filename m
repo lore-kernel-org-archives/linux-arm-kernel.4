@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9B6606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D40606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 11:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dybM9CTv;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZR2yXmx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VU0M/erx;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P01Vpgeg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=; b=dybM9CTvBWmafe
-	4l2Sm6mRaVUkj3bVWT5OIGCCj/bEqSXyePgShPRpCBtMvBU0mRwOe3C+1CQDr5aKp7D4lDn6elqai
-	1QoQQoTUF+eKRfM4XBzR9b6VHfNZN+p/qx9ENTN/3jmySOyvqxP60JhTRK2ZBe9AxNDGtByCODFFG
-	sLp564eVkUBdgXg2SXfTaWl8Cr2MqIf89wofVaxKMrJBbV0BNbP5xJVlpFm6CnyrXhV1E+5KX+Zja
-	VbVS1r7FZdjDIhuWX8rI+NaYhVrQwHwnrZW93xIR2/Aox5wXv17/ANYBCudUJtTDO42j7jL5AUHLN
-	TNUVfNln7lhDF1pkQvtA==;
+	List-Owner; bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=; b=VU0M/erxZzOtF8
+	r0iZW6VgVJSyrYSBJsH3IEliKTRzFdB5CD+ulnr7yFlB/U96EJ3M4JLY86gvgl2kJ4dAslNTl4bb1
+	9//9IaveTNDEPve/lhCzAzrQIXPbWxHbNP7bNNj/u4yVqCWtU+93+Hr0HEI+CHqLYXtJl4VB0ORwu
+	ONJQfuIFqF9XFNNrzKXBmblgNZcAdlYuMT9mKIaeVsPP2Jve0pRWK6bp2hBn4q0RberHVO9d4m4og
+	3M+hWannFRPnZ1pPrlFtEpD8kB9H8V/NqdIf2auEyPemOupbfDwc8YgwqLYgLXWBDs6L7okI5QDoo
+	uWjDuTvy/NfcOHBsxBcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchr5-00000004jTU-1c41;
+	id 1xchr5-00000004jU1-2gIb;
 	Sun, 13 Dec 2026 11:35:03 +0000
-Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
+Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchqk-00000004j80-01UW
+	id 1xchqk-00000004j93-3uvX
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 11:34:45 +0000
-Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c527383d51eso355959166b.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:34:41 -0800 (PST)
+	Sun, 13 Dec 2026 11:34:46 +0000
+Received: by mail-ej1-x62f.google.com with SMTP id a640c23a62f3a-c559cc3d4a9so396448466b.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 03:34:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161680; x=1797766480; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797161681; x=1797766481; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=;
-        b=zZR2yXmxbpijAgsyQomMLaEkNnbzQX+n8PtsZg4Dupeogofm7qktY1saTUUjWCybvL
-         vmu8NNdfM3KjfmPowAz1ZDNP/u5s8ECJIWDUCZpBze3nAgh2LZagr+dbr7WQQ10mCuil
-         b9OVeB/cDss7waFiKf5f1ALd51aJ6ZpuBLABFTiAuiWQnHC+90MQkpfIKBySha3BjRX1
-         BX+3+zicAFfMAKLHPjMD0c+jQTDUNhc1OwLqBH0g2C3/Pw+OlBWduoFXT1Kv+yc/41+R
-         gb/JDZ5bjWwxCmHUsSFzZ+GCoX7kuN3Wjz7WqT1V67II51X5HUH/RMUu6TXW61zzJ9kE
-         VUow==
+        bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=;
+        b=P01VpgegTGyD2GMtwrnLNxngwEWbmK5EO2LRAWtj0odoqDJ5oJ7Cv0RKLp1SJUOChC
+         RKrWF1P+PXaUbDoCRSh3hAdbKGl5z5c6CT6J4uLvlsiGCjegB9rWkf+VtrIq+fJBCequ
+         X7UKBopEKe7V8IPaYyIOzxlEMIOsOrdXX2UkGemobZUn1rgzfyrsRBzr0AmlW+u5xlPm
+         yCeZ+Wp5bHT09bsySY6zc8lcz7s9gCAJB2IspoAwuueSkXSCS4VoqrQdDJbcgyXP1oc/
+         MY2LuPAvL3svaNoIJui+H04HHF+6S3nhCpPbX6QONiGhPZnVLAJfhfm6amQvkKC7WHgj
+         N50w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161680; x=1797766480;
+        d=1e100.net; s=20260707; t=1797161681; x=1797766481;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=;
-        b=RJqJB733CieaXulZVpIawIYa71wV0k0PK2tKKCTkZ7b3eS5qa3wlIF89/jGDPz8744
-         3KFz9RZwUsyXYMf0W/4WOSKcuwLS8uD+6P4vARzVMleAFvUPBEPSg6lAbGesK3eQKX9B
-         seq9nHljiai7cSiFLiWpBNkObSDidS9H4KqeRRIXoj0nhIsawAUwljWynN7lcw/e2tdg
-         djbxiMx6eRbFUI/pz/BxBZ7jBUs/TvDYCOSmC85HERSC94X8+3pz+4rhROSCjvDVsf10
-         rQuHQk6rmZzw34CSEfd3x5eJWI0R7bmHLQTt3FOqrnLqd0ekP6wCF+rurfxOyl3KAP/C
-         C0fw==
-X-Forwarded-Encrypted: i=1; AL+hErGzAy9TNzCisV9aPJTWcZGFlv2lyk83qYnOxAms0fG30873YLLLYWdQoQ5bstpxn5OQQv98HagPES5fk+1X9Pdp@lists.infradead.org
-X-Gm-Message-State: AB4q+uG3jbnPWTMbVkJLf/2Cekoc69FxaCnbMZRzcdYSr3IZqxmHHdA4
-	32dNLBAQub8OaEbYOaH6HrCcLxTdh9r8ocx90TFUHfUqTLLBWUE8kzkw
-X-Gm-Gg: AZFdTZeCYq5ZSg1sVVQgsSLEAU8PMSrm8Ca07/FGSIHtG+6QdIeCNlaVXN6Eo9M2oGK
-	9+r/jprbxJs0ybHfQvGLDBceTB0CYMS2RfOh9RXoN+Xl9Y7xY+cccFRrA37s0sMD9ZnVisKjq9L
-	sOpdzQIwXuIaXwMDk/slmWbAsb0p1JK3uGrnDz61m1Sbhw1G3ef+9LWxjWpV/LTGQNLYDgMW8Lx
-	npxWoGGjW3kxTn+IAaMnTEp1K3R9IaN3vbyz5hmeON7FZdS0YkYOZFCBM+PvqZ1l2VN4HTG6A7A
-	8bwnbDNb5zqSnXGQuzZ+TxjFVlRbzvFj2SD4C1HsrHM73Q6RTYkgMLJhE73WswSBO7A7Iokh/JM
-	CgKc2eFji4TqM19QsGyyMeVD9bL+OzA/ct0HUKdEoQNsEsvUFwnJVK4l67SW5RMV0zRepBpaie9
-	phy6XrErCjCsWCKU5K8FTqY1SOVNUcYs9Q4mVIhkwxfajjTkdJvdofZAZVR2SffkJHc03osbcem
-	9thSlWufvcIxcdmqO1xJa9po4hFGnDR13Oo02FSpuan+RzJG8IRMU3gY5Pqk07F9mP2cfpTzodr
-	wNhRzggdRI4s3CXOMVfq5Xax1Ds=
-X-Received: by 2002:a17:907:5c7:b0:c55:64aa:921a with SMTP id a640c23a62f3a-c55e936c158mr301583866b.3.1797161680159;
-        Sun, 13 Dec 2026 03:34:40 -0800 (PST)
+        bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=;
+        b=CgN7vjxqY4PFsZ0JUYteEHDa4znYWUpMKgWZMrx/OWB3wQv/ZRagXZIigviX+C0Jt+
+         kAmCB1Gyyee48T0gKeEGJSa6CEBY6HjOJi+ctB6CRDCdXhSFLHyA6BNhDCIovqsdlHfT
+         8N+gYRkTWusnNz5D0bh2wFn8k68ZnH/q9jf9+EdtEEkA/03gsFh8yTDM+8hg00H8WuVc
+         tqk9TBylTvAopHRhaD3BXd2+p6A7P7zAgVYbTvS13fGr0EfhgUGBcRc6lpoViHIv/R2p
+         yPC5tKDXSK0AcXsFUQJNgkD3OMPEQ3iRbVE/ZyxlZtSuDyFXtJawpGYjzbsjtwuA3Qta
+         5XaA==
+X-Forwarded-Encrypted: i=1; AL+hErHQg9RJr64iI1bXHwgB0vXbPCaZJ1RoStxFrky/HRjFfiYeko8Byj0C5OY7UIwQr7l8+v0uZEHb1PKYn+QstuIp@lists.infradead.org
+X-Gm-Message-State: AB4q+uEt1jh0YhT+Gy9t24HO/UCujt4MntQwRNFb3+FPzpg/tIvDMp7j
+	VZpHAKBrUaITb6WlbTBw369z4TDbE83EmBeIszB3Duouf2I71P7Cbel2
+X-Gm-Gg: AZFdTZfBUoMmQAKqFEEHbqvfLWhxlGJ0wNeIvIBUnV0wXJskMaM8w0FzqLage+psTdb
+	FZfRjnPTjaiS1SCTgcizGzGLcLCjjcFJzVEN+7SRs3Ln0nLtJpRVCPIoTRlEFMvHisz8z0fk9Mw
+	MAQeMTrHCOtjErkjzlKkw7BPlnsxKBxPxQz0GVkPo/ldsLq/+MH3+aDVCixOE7P5UDPwIVmMWKy
+	HXUCi1iXucQTtz1B7hbUClquNIqLEChigkTw9aAeTkhTeWKvs6mZnoqNFO3VQCtP19c5Gzih737
+	LTp7NuIyDSmAiGlA++WCEVpstr80EnpT4sPrTw+NVJlg4mluIvAxK94GTrTzOU/3yuXIhAl846I
+	TWn/L+6JRsy6wpAUWhULaxEW1Uldlx3FantdCsRd8YSaHXTme8RAa4iXxoLMuzixWk0fs9y19ah
+	k4DFvyk3UjxHG+NsXznKAhyk1nYNIhbUfx00gBdHwLpsLO5VdNfAZbEqvcWkNzfG3wdiiLTxUij
+	6jb/3wceqv90ATwsI5buRrpQWQY1szoRhfjiWjBjcZXd4wm5c8m7uCUYperb7laiACnP6ErQaNG
+	c5OXRxO2ZLSJkPFYpP7m2tppj92+f1T1OzJf/Of1a5wiOqBI
+X-Received: by 2002:a17:907:d8e:b0:c50:d92b:6f40 with SMTP id a640c23a62f3a-c55edda78c8mr221303166b.20.1797161681064;
+        Sun, 13 Dec 2026 03:34:41 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40db0ef8fsm947498a12.21.2026.12.13.03.34.39
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560181bb60sm56431466b.87.2026.12.13.03.34.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:39 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:40 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -93,9 +93,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 12/25] bcma: core: Pulse FGC after reset on d11 rev 128 to 132
-Date: Sun, 13 Dec 2026 12:33:47 +0100
-Message-ID: <20261213113411.2139181-13-wafgo01@gmail.com>
+Subject: [RFC PATCH 13/25] bcma: host_soc: Add BCM47622 WLAN bus
+Date: Sun, 13 Dec 2026 12:33:48 +0100
+Message-ID: <20261213113411.2139181-14-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -103,8 +103,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_033442_081857_F0E7511A 
-X-CRM114-Status: GOOD (  11.97  )
+X-CRM114-CacheID: sfid-20261213_033443_021214_858EB501 
+X-CRM114-Status: GOOD (  13.58  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,61 +124,40 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The vendor ai_core_reset() calls _ai_core_reset() for both master
-wrappers. For d11 cores rev 128 to 132 it clears force gated clock
-right after setting it, and pulses it again after the reset is
-released. Do the same on both wrappers.
+Add the brcm,bcm47622-wlan-axi compatible. It needs the ranges
+translation, the fixes for the core revision and the zero address, the
+chip ID and the reset changes from the earlier patches. Without them the
+scan of the bus fails or reads the wrong addresses, so this patch comes
+last.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- drivers/bcma/core.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/bcma/host_soc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/bcma/core.c b/drivers/bcma/core.c
-index 1cda615a5a21..438a771f5bd3 100644
---- a/drivers/bcma/core.c
-+++ b/drivers/bcma/core.c
-@@ -80,19 +80,40 @@ void bcma_core_disable(struct bcma_device *core, u32 flags)
- }
- EXPORT_SYMBOL_GPL(bcma_core_disable);
+diff --git a/drivers/bcma/host_soc.c b/drivers/bcma/host_soc.c
+index d42777b7df8f..069e5417e10c 100644
+--- a/drivers/bcma/host_soc.c
++++ b/drivers/bcma/host_soc.c
+@@ -170,6 +170,10 @@ struct bcma_host_soc_data {
+ 	bool embedded_wlan;
+ };
  
-+/* d11 rev 128 to 132 need a short FGC pulse around the reset release */
-+static bool bcma_core_needs_fgc_pulse(struct bcma_device *core)
-+{
-+	return core->id.id == BCMA_CORE_80211 &&
-+	       core->id.rev >= 128 && core->id.rev <= 132;
-+}
++static const struct bcma_host_soc_data bcma_host_soc_bcm47622_wlan = {
++	.embedded_wlan = true,
++};
 +
- static void bcma_core_enable_wrap(struct bcma_device *core, bool second,
- 				  u32 flags)
+ int __init bcma_host_soc_register(struct bcma_soc *soc)
  {
-+	bool fgc_pulse = bcma_core_needs_fgc_pulse(core);
-+
- 	bcma_core_disable_wrap(core, second, flags);
+ 	struct bcma_bus *bus = &soc->bus;
+@@ -296,6 +300,7 @@ static void bcma_host_soc_remove(struct platform_device *pdev)
  
- 	bcma_wrap_write32(core, second, BCMA_IOCTL,
- 			  BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
- 	bcma_wrap_read32(core, second, BCMA_IOCTL);
-+	if (fgc_pulse) {
-+		udelay(1);
-+		bcma_wrap_write32(core, second, BCMA_IOCTL,
-+				  BCMA_IOCTL_CLK | flags);
-+	}
- 
- 	bcma_wrap_write32(core, second, BCMA_RESET_CTL, 0);
- 	bcma_wrap_read32(core, second, BCMA_RESET_CTL);
- 	udelay(1);
- 
-+	if (fgc_pulse) {
-+		bcma_wrap_write32(core, second, BCMA_IOCTL,
-+				  BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
-+		bcma_wrap_read32(core, second, BCMA_IOCTL);
-+		udelay(1);
-+	}
-+
- 	bcma_wrap_write32(core, second, BCMA_IOCTL, BCMA_IOCTL_CLK | flags);
- 	bcma_wrap_read32(core, second, BCMA_IOCTL);
- 	udelay(1);
+ static const struct of_device_id bcma_host_soc_of_match[] = {
+ 	{ .compatible = "brcm,bus-axi", },
++	{ .compatible = "brcm,bcm47622-wlan-axi", .data = &bcma_host_soc_bcm47622_wlan, },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, bcma_host_soc_of_match);
 -- 
 2.56.1
 
