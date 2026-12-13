@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80AC4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5E1606A325
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 01:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2HsDZNab;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Gezjzp97
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c/2OG1cv;
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=nEu7YGHC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NNYzGCzzCp7Bpc4TCrNEqrIqI+uFnHBnSQNFD0PdjSs=; b=2HsDZNabhD+xp9
-	CqlvPkM8OHjGCKiiuK559/VQiFZh8Gafp/alKVQWzQAUr0xiOhjHMpf9ivSx9kaRcp3kaYKIWGsGp
-	sjFFkl8+VDnbbpjDOFDqQR/bZ3WEmLgtNU48OInhcQ4M3OJuDBeg7YbNNyoGI5cxLvpEajKvEwjs/
-	j3c8GIDzqeZBf271f7ukVwkpRdmInJGtToWx8lgFtncZb/vYQZPmq6nyL/UZeUx7kPAhpIQjJhBOA
-	CFF/eybleMzfTYkepgUv6uWnAHxK9O1qB+jfJyG31L4vcCQmNTZbbehCBP6eN86U+TD6bKK2GrG7u
-	8TOR9OUG1OLdkh7hxfaQ==;
+	List-Owner; bh=07lOWLTbHgMNamA0eJ/A7pjgAP7ePLc7gYht0kGtu2o=; b=c/2OG1cv0/CiLc
+	0crtalNNt/2qsIb7fGRu9X2o0vzr8Eo6v+DmIFxul+E9NpbB+5MhPTEPmRCrjXgRgKr9Ij//kuzrU
+	l5bpIzZsBiI4QfDb1sJ8egdpqGpOJRV3w4/OkmfG7mhcFGzikPYQLhBdsk8H+wERcu51vRgkD7/A9
+	Wrnm5s/2WJPYsBityn/U0Iy5f16aRYj2HKQK85pi5vT/FJT+DRMdROSiLUkKd9H7mngRsc6nwf/8P
+	7TJWiQnaomtnk4fOLFjKb6f9wLTNip4+ONzH97+QFmIq8mWrZzn058rd17rWele9Yi44dQZ6L90nO
+	byTyieAqqmYIL6wmb7VQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXzl-00000003ohk-1aKJ;
+	id 1xcXzl-00000003oiA-2HCO;
 	Sun, 13 Dec 2026 01:03:21 +0000
-Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531])
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXzb-00000003od8-01Hd
+	id 1xcXzc-00000003oeD-1jDP
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 01:03:12 +0000
-Received: by mail-pg1-x531.google.com with SMTP id 41be03b00d2f7-ce1b586179dso116199a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 17:03:10 -0800 (PST)
+	Sun, 13 Dec 2026 01:03:14 +0000
+Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f0213202fdso12509085ad.3
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 17:03:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797123790; x=1797728590; darn=lists.infradead.org;
+        d=wkennington.com; s=google; t=1797123791; x=1797728591; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NNYzGCzzCp7Bpc4TCrNEqrIqI+uFnHBnSQNFD0PdjSs=;
-        b=Gezjzp97adCi4VtuLOITOMueg7jWLeId27cUhsdmgkKm5NUBUITOnx31rwBoyqnf5I
-         hIFmcsWrsoa2vy1vutJorsBMAF9/DcQ8u/U69yn2ItYVhY4999orPbZ5pOp+9+g/5dab
-         Ejfina0TRH2Du3BzgTWo3XNVLmo90+pdrROXj0eOs4MokMx/JQH+6Zfwrb9i7/T2YWgu
-         l4/GpsmG/vTT9bQIzM5tCtW5MOPu7tuDyW2vwJMsb/Yt50dKGH/Nbh9S8EohqDLJTG6E
-         JMx0VcMpb9Bv1aak8KDR/E2rt6uh9uA2aMyVE2/yDU+Jso23i5r5Jg/plCU2yIxI8d+g
-         JTfA==
+        bh=07lOWLTbHgMNamA0eJ/A7pjgAP7ePLc7gYht0kGtu2o=;
+        b=nEu7YGHCN87tugthFUSconSIIchYhQcrM74SsAvE10VBPZp/5I/Qvzup2cMTdXrjBj
+         auOTY9neSFyXc10USyS+VQrOw1jObzmJmAUOyapqzcy3ELvI0lqbDqqC+UU7k/pk2152
+         xxemmqaS4DjP/MXzlHtpOzLMPXzdFhSpLFtl+mm5gnsEwZSqtvmmHWbO9CnQmss7sFvf
+         PR0kYgS5SnnYfBASDMZn1uaJBCM08xQTjrVQWxZTqfyG1NNAQm8kiU+Qqw/m5AOfFRqb
+         dw8EicsmtNOQ3ky5FP6pTswfuSr6RhJcxl39++Rj7WShaipR3dWYQScSQ8WaEwEHe9Ly
+         H6wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797123790; x=1797728590;
+        d=1e100.net; s=20260707; t=1797123791; x=1797728591;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NNYzGCzzCp7Bpc4TCrNEqrIqI+uFnHBnSQNFD0PdjSs=;
-        b=BSc7QlebI1WVhoIyNG88f4ll/Q85OaQH5zoSFhtaYrcSmbJSDJyysVhz8JZ2coE9TS
-         j/Nc+DQ8NjglPK3XYSkyfgk+6Ze9pnu6ZcWnSvC/ige/KOVEIkUFdY+JDqIqUTAdCHj3
-         F2a/kiQGtT6NsL7Y05KqWhNvr2AdpANY8TRdHyVzlvd9eTUCopIJicy5QGhF2jou9LuJ
-         JHs6pA/vtNA123RVFFe12Et4I77hi2wLPDSYg9DIb+gZlN6Z4vMWUVM0vhW1D5+iuwmd
-         yomZWCA592YSnyhMRLAEasRUakRmNtD42R9b9OXZyX/PP3TLbt2OxvQP8dPDTxs7tJEt
-         X/4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHAEKmoXfRrPOa4rSp/O1QSjE5ZHMPc4zONs3MxIdn+rkWDdJbr+H+oNMvbmpGwlXYzglVM+9g4/ys8lWJNTweu@lists.infradead.org
-X-Gm-Message-State: AB4q+uERpNUcEgKKtkU5YSv2U2pyiLrToRRRIOQaXM0cf011mhHt4hoe
-	6ALvVydnrBhStLDFQw+oPqnkFIwT6UCb6qxST8J3N7METiGI2usbvgsKo0gsgBQGcmk=
-X-Gm-Gg: AZFdTZeJNPL/vaYV/qMfsn6MAMO/Y9x3GmlAtucVurlMgvv06z7ax/MWPG5kBd1QyAQ
-	8cygeAowJ/E/jmshSOOHWg1ShBEVaEezxc5eZLlVBbZ8rjHKuZHqzBlidu43abBHcSekZ3N4Jpd
-	cBUfyp7qqSeffQI2b54tZb+UIAj8AVdfzr7KeseJUjDIv4naKcr6hZQ2aYAYWLdpMSAk6s6r18W
-	ChMtkFNJo6cthvV6Zan+LZ16flZHJXksHauNbhPQmILohj238h00oa6bFvrjB47brD4Q5KzChUu
-	9VP2AFccAthVyRDXI4q5aKVj6WWcm3CsLgsHrQN4D3+Fc5M6s5GddTgMszpGhfhiXAM/1LQ7Y0D
-	q0Fw5v7ekYB45177wvhgsWFo+rbIhJV3szP7VOCdqHMqyXNSWQRVMYFvBcouHQejuq61qUq9GAf
-	RxCCVmSs9sdsypZPSRHrgbCcMNPuMR5Q5eXivif+vYJf5UFy2LUL2SqnIOmaRFuQEA8La6tJPHe
-	Ro9gX2MulgA/fOm+xHL0W699/Ulx91TlsRVU1So8MbL6ATWqknNcZr3cDV4unMBkkj3EKEDomPI
-	kZt3PYEMSqsxOLJ3pWa0f38nmDqnOLEWf2KKjzn8K8fN8b3ZrEz3iKauLDDQ5vnGJLMOEcpDX8n
-	49mhKFc/snGx+UQj2UU43nvCh1No05NeHqnc=
-X-Received: by 2002:a17:903:458e:b0:2e5:41d6:178c with SMTP id d9443c01a7336-2f49ace7d4bmr23900975ad.33.1797123790045;
-        Sat, 12 Dec 2026 17:03:10 -0800 (PST)
+        bh=07lOWLTbHgMNamA0eJ/A7pjgAP7ePLc7gYht0kGtu2o=;
+        b=0Xkj7ybj/643/H7+ksUefB+ImCtrN3MQABI9z9jb8Xt93nzCZd43SohXN2EAkXeULT
+         zB7nMTnD1pjpFk+3J5o2oqElo+8+zmkTrppCb1O0422k1oOpoRq+d0AsbPWhjDo5T0sz
+         tqWCw8gO4u5IO9Y8hqQUTElIlf6C5O7YAUXBf1b0h9lde7QyxUC4xGTzd+ZHzLYaFPhR
+         fQFHnDQBkxrIZzasMQLoO6oTVt7qjYlGeCgpCrHp+MlwiVLqmbp/Sy7Lem0mkk+vWh+s
+         LR6EYXcf1jCACUVeYQb9JyOsFqpMWR7aypxnonuSb11rGuoYrOybGoC2VKFvaGA/4DZg
+         SfjA==
+X-Forwarded-Encrypted: i=1; AL+hErEf6V4PpFs1dprlhCPHuRl9CwAa8qR5CQr3QvdJDuGQvDeW9AXhy9DvUQshfFMdrmHZwb2kFvpffs7pyG+2C9pu@lists.infradead.org
+X-Gm-Message-State: AB4q+uG8rrke/4Ayd2XWQA2vwekRvb9Q4VA4CuYtJ/HlU/eq0oDLHkcE
+	bLDuev6jtkacvPC1n31NFuqulADGyneHwLNl8SOTi2TYqr9zQj7JEhG2V2z2BXxBKFM=
+X-Gm-Gg: AZFdTZePc8/S3krz4//81yyAMI8gHUiyWVnlQkGmczKHQkwLSdC2Wu8SonL9Qg6XT7w
+	03xEWT9DCaYLEnwd9EpG+LSK5w6Tg4PnhUevA3lR5VPu2VvmbSu9dE7EdpqFOb435wg5WcZn0nc
+	nJ3MY7dNL1Nn1r7O+6MhbxwGRR6YHjDRXHNszw52qdud21JE6EcYcR7/4jWXBhBIM/eLVbwREAN
+	oZrX1y6STe7FhH97CvuOE4ol46Deaus/5DLPBAarRE0P0tTP38rWJ4Qr78oOVjrdfT6jcywloLm
+	dUuGzM7OHoBMDhbQx98ipFg3wBpSeyYke52dCw+39j2QrZ0FgpgvZgaOV+QhPMGNH9xmGUGjlnI
+	yzxOX5ynuNmB2R1JceCVFr7BnBFKXopXSqleuJ7qnDvtfc3abIjbWN+aVN4HNx0ZKgOrzfJJZTi
+	JOr6kVQL8O/SMkslu8H1yRRFhaOPL/ZZGTVntWlEZZYuaxVRLzLS3c4miFuh/twCuO/ZAeAZxBg
+	fRkPv/KXBAeiAY/kk8bQc7YDFzA0j+1HRaVuEUwKXVlCvwK2jjnfMUN4a1P9EIGQLoXcm3nthV3
+	6Sj+zRndU57tLQlPRL+8LK+CAmFp+FpBXiyhXf94xmioJRfKgaycTsBFgW1tRDvY6T5E3+lLK7j
+	51cFpVKVs1MjR380=
+X-Received: by 2002:a17:902:f60b:b0:2f0:25ea:8fb9 with SMTP id d9443c01a7336-2f49f5797fcmr22760045ad.13.1797123791425;
+        Sat, 12 Dec 2026 17:03:11 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f63sm9830005ad.12.2026.12.12.17.03.09
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f63sm9830005ad.12.2026.12.12.17.03.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 17:03:09 -0800 (PST)
+        Sat, 12 Dec 2026 17:03:10 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Corey Minyard <corey@minyard.net>
 Cc: Joel Stanley <joel@jms.id.au>,
@@ -91,9 +91,9 @@ Cc: Joel Stanley <joel@jms.id.au>,
 	openbmc@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	"William A. Kennington III" <william@wkennington.com>
-Subject: [PATCH v2 4/5] ipmi: kcs_bmc_npcm7xx: Quiesce hardware fully on probe and remove
-Date: Sun, 13 Dec 2026 01:03:03 +0000
-Message-ID: <9a7ef18eec201c46b44ae4f2911947c06ae14c17.1796936388.git.william@wkennington.com>
+Subject: [PATCH v2 5/5] ipmi: kcs_bmc_cdev_ipmi: Refcount state across open files on remove
+Date: Sun, 13 Dec 2026 01:03:04 +0000
+Message-ID: <4bc57c386d2d71ad98d7d5531a0df58c8eca8701.1796936388.git.william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <cover.1796936388.git.william@wkennington.com>
 References: <cover.1796936388.git.william@wkennington.com>
@@ -101,8 +101,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_170311_318359_9C9C093C 
-X-CRM114-Status: GOOD (  18.59  )
+X-CRM114-CacheID: sfid-20261212_170312_581425_7E47C277 
+X-CRM114-Status: GOOD (  21.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,188 +122,369 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-npcm7xx_kcs_probe() currently requests the shared IRQ before masking
-core IBF/OBE interrupts and leaves the channel enabled if
-kcs_bmc_add_device() fails. In addition, both probe and remove only
-clear IBFIE/OBEIE in KCSnCTL and IRQE/HIRQE in KCSnIE, leaving host
-SMI/SCI enables, HSTA, direct interrupt control latches in KCSnIC,
-KCSnST state flags, and any buffered byte in KCSnDI behind from the
-bootloader or prior binding.
+kcs_bmc_ipmi_remove_device() calls misc_deregister() and immediately
+frees priv and its buffers via devm_kfree(), even if userspace still
+holds an open file descriptor. misc_deregister() does not wait for open
+files, so subsequent read(), write(), poll(), ioctl(), or release()
+calls use freed priv memory and a dangling kcs_bmc_device pointer.
+kcs_bmc_ipmi_release() also calls kcs_bmc_ipmi_force_abort() without
+priv->lock, racing with IRQ handling.
 
-Add npcm7xx_kcs_hw_quiesce() to mask IBFIE/OBEIE while preserving
-SCIPOL, clear SMIE/SCIE/IRQE before zeroing KCSnIE (per the NPCM
-programming notes for HSMIE/HSCIE), write KCS_IC_SMIPOL directly to
-KCSnIC without RMW because reading SCIB/SMIB/IRQB returns live signal
-levels, place KCSnST into ERROR_STATE with SMS_ATN cleared, and drain a
-pending input byte from KCSnDI when IBF is set. Call it before
-requesting the shared IRQ on probe, and after kcs_bmc_add_device()
-failure or kcs_bmc_remove_device() on teardown.
+Move priv, its buffers, and miscdev.name off devres onto a struct kref
+acquired in open() (serialized against misc_deregister() by misc_mtx)
+and released in release(), add_device() error paths, and
+remove_device(). Serialize open(), release(), and remove_device()
+hardware teardown with a dedicated dev_mutex, and gate IRQ event
+processing on priv->active under priv->lock so release() aborts under
+priv->lock and remove_device() clears priv->active and priv->client.dev
+under priv->lock before kcs_bmc_disable_device() releases exclusive
+kcs_bmc->client ownership to peer clients such as kcs_bmc_serio. Mask
+the device's IBF and OBE events under priv->lock before clearing
+priv->active, so a level-triggered IBF interrupt cannot fire unserviced
+between dropping priv->lock and kcs_bmc_disable_device(). On removal,
+wake blocked readers and pollers, return -ENODEV from read(), write(),
+and ioctl(), and report EPOLLHUP | EPOLLERR from poll().
 
-Fixes: 28651e6c4237 ("ipmi: kcs_bmc: Allow clients to control KCS IRQ state")
+Fixes: d4e7ac68f771 ("ipmi: kcs_bmc: Strip private client data from struct kcs_bmc")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/char/ipmi/kcs_bmc_npcm7xx.c | 69 ++++++++++++++++++++++++-----
- 1 file changed, 59 insertions(+), 10 deletions(-)
+ drivers/char/ipmi/kcs_bmc_cdev_ipmi.c | 180 ++++++++++++++++++++++----
+ 1 file changed, 153 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/char/ipmi/kcs_bmc_npcm7xx.c b/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-index 7f8c8b09f..34b5f624b 100644
---- a/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-+++ b/drivers/char/ipmi/kcs_bmc_npcm7xx.c
-@@ -7,6 +7,7 @@
- #define pr_fmt(fmt) "nuvoton-kcs-bmc: " fmt
- 
- #include <linux/atomic.h>
-+#include <linux/bits.h>
+diff --git a/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c b/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
+index b303d5929..2e1d3e574 100644
+--- a/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
++++ b/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
+@@ -8,6 +8,7 @@
  #include <linux/errno.h>
- #include <linux/interrupt.h>
  #include <linux/io.h>
-@@ -25,6 +26,10 @@
- #define KCS1ST		0x0C
- #define KCS2ST		0x1E
- #define KCS3ST		0x30
-+#define    KCS_ST_STATE_MASK	GENMASK(7, 6)
-+#define    KCS_ST_STATE_ERROR	GENMASK(7, 6)
-+#define    KCS_ST_SMS_ATN	BIT(2)
-+#define    KCS_ST_IBF		BIT(1)
+ #include <linux/ipmi_bmc.h>
++#include <linux/kref.h>
+ #include <linux/list.h>
+ #include <linux/miscdevice.h>
+ #include <linux/module.h>
+@@ -68,10 +69,12 @@ enum kcs_ipmi_errors {
  
- #define KCS1DO		0x0E
- #define KCS2DO		0x20
-@@ -40,10 +45,17 @@
- #define    KCS_CTL_IBFIE	BIT(0)
- #define    KCS_CTL_OBEIE	BIT(1)
+ struct kcs_bmc_ipmi {
+ 	struct list_head entry;
++	struct kref refcount;
  
-+#define KCS1IC		0x1A
-+#define KCS2IC		0x2C
-+#define KCS3IC		0x3E
-+#define    KCS_IC_SMIPOL	BIT(6)
-+
- #define KCS1IE		0x1C
- #define KCS2IE		0x2E
- #define KCS3IE		0x40
- #define    KCS_IE_IRQE          BIT(0)
-+#define    KCS_IE_SCIE          BIT(1)
-+#define    KCS_IE_SMIE          BIT(2)
- #define    KCS_IE_HIRQE         BIT(3)
+ 	struct kcs_bmc_client client;
  
- /*
-@@ -55,6 +67,7 @@
-  * dob: KCS Channel n Data Out Buffer Register (KCSnDO).
-  * dib: KCS Channel n Data In Buffer Register (KCSnDI).
-  * ctl: KCS Channel n Control Register (KCSnCTL).
-+ * ic : KCS Channel n Interrupt Control Register (KCSnIC).
-  * ie : KCS Channel n  Interrupt Enable Register (KCSnIE).
-  */
- struct npcm7xx_kcs_reg {
-@@ -62,6 +75,7 @@ struct npcm7xx_kcs_reg {
- 	u32 dob;
- 	u32 dib;
- 	u32 ctl;
-+	u32 ic;
- 	u32 ie;
+ 	spinlock_t lock;
++	bool active;
+ 
+ 	enum kcs_ipmi_phases phase;
+ 	enum kcs_ipmi_errors error;
+@@ -86,6 +89,11 @@ struct kcs_bmc_ipmi {
+ 	u8  *data_out;
+ 
+ 	struct mutex mutex;
++	/*
++	 * Serializes open/release/remove ownership changes; unlike @mutex,
++	 * never held across user copies.
++	 */
++	struct mutex dev_mutex;
+ 	u8 *kbuffer;
+ 
+ 	struct miscdevice miscdev;
+@@ -268,6 +276,10 @@ static irqreturn_t kcs_bmc_ipmi_event(struct kcs_bmc_client *client)
+ 		return IRQ_NONE;
+ 
+ 	spin_lock(&priv->lock);
++	if (!priv->active) {
++		spin_unlock(&priv->lock);
++		return IRQ_NONE;
++	}
+ 
+ 	status = kcs_bmc_read_status(client->dev);
+ 	if (status & KCS_STATUS_IBF) {
+@@ -290,16 +302,69 @@ static const struct kcs_bmc_client_ops kcs_bmc_ipmi_client_ops = {
+ 	.event = kcs_bmc_ipmi_event,
  };
  
-@@ -74,9 +88,9 @@ struct npcm7xx_kcs_bmc {
- };
- 
- static const struct npcm7xx_kcs_reg npcm7xx_kcs_reg_tbl[KCS_CHANNEL_MAX] = {
--	{ .sts = KCS1ST, .dob = KCS1DO, .dib = KCS1DI, .ctl = KCS1CTL, .ie = KCS1IE },
--	{ .sts = KCS2ST, .dob = KCS2DO, .dib = KCS2DI, .ctl = KCS2CTL, .ie = KCS2IE },
--	{ .sts = KCS3ST, .dob = KCS3DO, .dib = KCS3DI, .ctl = KCS3CTL, .ie = KCS3IE },
-+	{ .sts = KCS1ST, .dob = KCS1DO, .dib = KCS1DI, .ctl = KCS1CTL, .ic = KCS1IC, .ie = KCS1IE },
-+	{ .sts = KCS2ST, .dob = KCS2DO, .dib = KCS2DI, .ctl = KCS2CTL, .ic = KCS2IC, .ie = KCS2IE },
-+	{ .sts = KCS3ST, .dob = KCS3DO, .dib = KCS3DI, .ctl = KCS3CTL, .ic = KCS3IC, .ie = KCS3IE },
- };
- 
- static inline struct npcm7xx_kcs_bmc *to_npcm7xx_kcs_bmc(struct kcs_bmc_device *kcs_bmc)
-@@ -114,12 +128,12 @@ static void npcm7xx_kcs_updateb(struct kcs_bmc_device *kcs_bmc, u32 reg, u8 mask
- 	WARN(rc != 0, "regmap_update_bits() failed: %d\n", rc);
- }
- 
--static void npcm7xx_kcs_enable_channel(struct kcs_bmc_device *kcs_bmc, bool enable)
-+static void npcm7xx_kcs_enable_channel(struct kcs_bmc_device *kcs_bmc)
- {
- 	struct npcm7xx_kcs_bmc *priv = to_npcm7xx_kcs_bmc(kcs_bmc);
- 
- 	regmap_update_bits(priv->map, priv->reg->ie, KCS_IE_IRQE | KCS_IE_HIRQE,
--			   enable ? KCS_IE_IRQE | KCS_IE_HIRQE : 0);
-+			   KCS_IE_IRQE | KCS_IE_HIRQE);
- }
- 
- static void npcm7xx_kcs_irq_mask_update(struct kcs_bmc_device *kcs_bmc, u8 mask, u8 state)
-@@ -135,6 +149,41 @@ static void npcm7xx_kcs_irq_mask_update(struct kcs_bmc_device *kcs_bmc, u8 mask,
- 				   !!(state & KCS_BMC_EVENT_TYPE_IBF) * KCS_CTL_IBFIE);
- }
- 
-+static void npcm7xx_kcs_hw_quiesce(struct npcm7xx_kcs_bmc *priv)
++static void kcs_bmc_ipmi_free(struct kref *ref)
 +{
-+	u32 val;
++	struct kcs_bmc_ipmi *priv = container_of(ref, struct kcs_bmc_ipmi, refcount);
 +
-+	/* Mask core IBF/OBE interrupts while preserving SCIPOL */
-+	regmap_update_bits(priv->map, priv->reg->ctl,
-+			   KCS_CTL_IBFIE | KCS_CTL_OBEIE, 0);
-+
-+	/*
-+	 * Clear host interrupt output enables before clearing HSMIE/HSCIE,
-+	 * as required by the NPCM KCSnIE programming notes, then clear the
-+	 * remaining host control bits (including HIRQE and HSTA).
-+	 */
-+	regmap_update_bits(priv->map, priv->reg->ie,
-+			   KCS_IE_SMIE | KCS_IE_SCIE | KCS_IE_IRQE, 0);
-+	regmap_write(priv->map, priv->reg->ie, 0);
-+
-+	/*
-+	 * Clear PLMM and the direct output latches. Write SMIPOL as 1 rather
-+	 * than preserving it: the NPCM7xx and NPCM8xx datasheets say it should
-+	 * always be 1, which is also its reset value. Avoid RMW because reading
-+	 * SCIB, SMIB, and IRQB returns live levels.
-+	 */
-+	regmap_write(priv->map, priv->reg->ic, KCS_IC_SMIPOL);
-+
-+	/* Put channel into ERROR_STATE (0b11) and clear SMS_ATN */
-+	regmap_update_bits(priv->map, priv->reg->sts,
-+			   KCS_ST_STATE_MASK | KCS_ST_SMS_ATN,
-+			   KCS_ST_STATE_ERROR);
-+
-+	/* Drain any pending input byte to clear IBF */
-+	if (!regmap_read(priv->map, priv->reg->sts, &val) && (val & KCS_ST_IBF))
-+		regmap_read(priv->map, priv->reg->dib, &val);
++	mutex_destroy(&priv->dev_mutex);
++	mutex_destroy(&priv->mutex);
++	kfree(priv->miscdev.name);
++	kfree(priv->kbuffer);
++	kfree(priv->data_out);
++	kfree(priv->data_in);
++	kfree(priv);
 +}
 +
- static irqreturn_t npcm7xx_kcs_irq(int irq, void *arg)
+ static inline struct kcs_bmc_ipmi *to_kcs_bmc(struct file *filp)
  {
- 	struct kcs_bmc_device *kcs_bmc = arg;
-@@ -199,16 +248,18 @@ static int npcm7xx_kcs_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, priv);
- 
-+	npcm7xx_kcs_hw_quiesce(priv);
-+
- 	rc = npcm7xx_kcs_config_irq(kcs_bmc, pdev);
- 	if (rc)
- 		return rc;
- 
--	npcm7xx_kcs_irq_mask_update(kcs_bmc, (KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE), 0);
--	npcm7xx_kcs_enable_channel(kcs_bmc, true);
-+	npcm7xx_kcs_enable_channel(kcs_bmc);
- 
- 	rc = kcs_bmc_add_device(kcs_bmc);
- 	if (rc) {
- 		dev_warn(&pdev->dev, "Failed to register channel %d: %d\n", kcs_bmc->channel, rc);
-+		npcm7xx_kcs_hw_quiesce(priv);
- 		return rc;
- 	}
- 
-@@ -225,9 +276,7 @@ static void npcm7xx_kcs_remove(struct platform_device *pdev)
- 	struct kcs_bmc_device *kcs_bmc = &priv->kcs_bmc;
- 
- 	kcs_bmc_remove_device(kcs_bmc);
--
--	npcm7xx_kcs_enable_channel(kcs_bmc, false);
--	npcm7xx_kcs_irq_mask_update(kcs_bmc, (KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE), 0);
-+	npcm7xx_kcs_hw_quiesce(priv);
+ 	return container_of(filp->private_data, struct kcs_bmc_ipmi, miscdev);
  }
  
- static const struct of_device_id npcm_kcs_bmc_match[] = {
++/*
++ * Stop servicing events for a device this client currently owns. Mask the
++ * device's events before clearing priv->active: once it is clear,
++ * kcs_bmc_ipmi_event() no longer reads IDR, so a level-triggered IBF
++ * interrupt left enabled until kcs_bmc_disable_device() would fire
++ * unserviced. The caller holds priv->lock.
++ */
++static void kcs_bmc_ipmi_deactivate(struct kcs_bmc_ipmi *priv)
++{
++	kcs_bmc_update_event_mask(priv->client.dev,
++				  KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE, 0);
++	priv->active = false;
++}
++
+ static int kcs_bmc_ipmi_open(struct inode *inode, struct file *filp)
+ {
+ 	struct kcs_bmc_ipmi *priv = to_kcs_bmc(filp);
++	int rc;
+ 
+-	return kcs_bmc_enable_device(priv->client.dev, &priv->client);
++	/*
++	 * misc_open() holds misc_mtx across ->open(), which serializes against
++	 * misc_deregister() in kcs_bmc_ipmi_remove_device(). The base reference
++	 * is therefore still held and priv->client.dev is still set here.
++	 */
++	mutex_lock(&priv->dev_mutex);
++	if (priv->active) {
++		mutex_unlock(&priv->dev_mutex);
++		return -EBUSY;
++	}
++
++	spin_lock_irq(&priv->lock);
++	priv->active = true;
++	spin_unlock_irq(&priv->lock);
++
++	rc = kcs_bmc_enable_device(priv->client.dev, &priv->client);
++	if (rc) {
++		spin_lock_irq(&priv->lock);
++		priv->active = false;
++		spin_unlock_irq(&priv->lock);
++	} else {
++		kref_get(&priv->refcount);
++	}
++	mutex_unlock(&priv->dev_mutex);
++
++	return rc;
+ }
+ 
+ static __poll_t kcs_bmc_ipmi_poll(struct file *filp, poll_table *wait)
+@@ -310,13 +375,26 @@ static __poll_t kcs_bmc_ipmi_poll(struct file *filp, poll_table *wait)
+ 	poll_wait(filp, &priv->queue, wait);
+ 
+ 	spin_lock_irq(&priv->lock);
+-	if (priv->data_in_avail)
++	if (!priv->client.dev)
++		mask |= EPOLLHUP | EPOLLERR;
++	else if (priv->data_in_avail)
+ 		mask |= EPOLLIN;
+ 	spin_unlock_irq(&priv->lock);
+ 
+ 	return mask;
+ }
+ 
++static bool kcs_bmc_ipmi_read_ready(struct kcs_bmc_ipmi *priv)
++{
++	bool ready;
++
++	spin_lock_irq(&priv->lock);
++	ready = priv->data_in_avail || !priv->client.dev;
++	spin_unlock_irq(&priv->lock);
++
++	return ready;
++}
++
+ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
+ 			    size_t count, loff_t *ppos)
+ {
+@@ -325,13 +403,21 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
+ 	size_t data_len;
+ 	ssize_t ret;
+ 
+-	if (!(filp->f_flags & O_NONBLOCK))
+-		wait_event_interruptible(priv->queue,
+-					 priv->data_in_avail);
++	if (!(filp->f_flags & O_NONBLOCK)) {
++		ret = wait_event_interruptible(priv->queue,
++					       kcs_bmc_ipmi_read_ready(priv));
++		if (ret)
++			return ret;
++	}
+ 
+ 	mutex_lock(&priv->mutex);
+ 
+ 	spin_lock_irq(&priv->lock);
++	if (!priv->client.dev) {
++		spin_unlock_irq(&priv->lock);
++		ret = -ENODEV;
++		goto out_unlock;
++	}
+ 	data_avail = priv->data_in_avail;
+ 	if (data_avail) {
+ 		data_len = priv->data_in_idx;
+@@ -345,14 +431,22 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
+ 	}
+ 
+ 	if (count < data_len) {
+-		pr_err("channel=%u with too large data : %zu\n",
+-			priv->client.dev->channel, data_len);
++		u32 channel = 0;
+ 
+ 		spin_lock_irq(&priv->lock);
+-		kcs_bmc_ipmi_force_abort(priv);
++		if (priv->client.dev) {
++			channel = priv->client.dev->channel;
++			kcs_bmc_ipmi_force_abort(priv);
++			ret = -EOVERFLOW;
++		} else {
++			ret = -ENODEV;
++		}
+ 		spin_unlock_irq(&priv->lock);
+ 
+-		ret = -EOVERFLOW;
++		if (ret == -EOVERFLOW)
++			pr_err_ratelimited("channel=%u with too large data : %zu\n",
++					   channel, data_len);
++
+ 		goto out_unlock;
+ 	}
+ 
+@@ -364,7 +458,9 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
+ 	ret = data_len;
+ 
+ 	spin_lock_irq(&priv->lock);
+-	if (priv->phase == KCS_PHASE_WRITE_DONE) {
++	if (!priv->client.dev) {
++		ret = -ENODEV;
++	} else if (priv->phase == KCS_PHASE_WRITE_DONE) {
+ 		priv->phase = KCS_PHASE_WAIT_READ;
+ 		priv->data_in_avail = false;
+ 		priv->data_in_idx = 0;
+@@ -397,7 +493,9 @@ static ssize_t kcs_bmc_ipmi_write(struct file *filp, const char __user *buf,
+ 	}
+ 
+ 	spin_lock_irq(&priv->lock);
+-	if (priv->phase == KCS_PHASE_WAIT_READ) {
++	if (!priv->client.dev) {
++		ret = -ENODEV;
++	} else if (priv->phase == KCS_PHASE_WAIT_READ) {
+ 		priv->phase = KCS_PHASE_READ;
+ 		priv->data_out_idx = 1;
+ 		priv->data_out_len = count;
+@@ -422,6 +520,10 @@ static long kcs_bmc_ipmi_ioctl(struct file *filp, unsigned int cmd,
+ 	long ret = 0;
+ 
+ 	spin_lock_irq(&priv->lock);
++	if (!priv->client.dev) {
++		spin_unlock_irq(&priv->lock);
++		return -ENODEV;
++	}
+ 
+ 	switch (cmd) {
+ 	case IPMI_BMC_IOCTL_SET_SMS_ATN:
+@@ -450,8 +552,17 @@ static int kcs_bmc_ipmi_release(struct inode *inode, struct file *filp)
+ {
+ 	struct kcs_bmc_ipmi *priv = to_kcs_bmc(filp);
+ 
+-	kcs_bmc_ipmi_force_abort(priv);
+-	kcs_bmc_disable_device(priv->client.dev, &priv->client);
++	mutex_lock(&priv->dev_mutex);
++	if (priv->client.dev) {
++		spin_lock_irq(&priv->lock);
++		kcs_bmc_ipmi_deactivate(priv);
++		kcs_bmc_ipmi_force_abort(priv);
++		spin_unlock_irq(&priv->lock);
++		kcs_bmc_disable_device(priv->client.dev, &priv->client);
++	}
++	mutex_unlock(&priv->dev_mutex);
++
++	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
+ 
+ 	return 0;
+ }
+@@ -474,33 +585,37 @@ static int kcs_bmc_ipmi_add_device(struct kcs_bmc_device *kcs_bmc)
+ 	struct kcs_bmc_ipmi *priv;
+ 	int rc;
+ 
+-	priv = devm_kzalloc_obj(kcs_bmc->dev, *priv);
++	priv = kzalloc_obj(*priv);
+ 	if (!priv)
+ 		return -ENOMEM;
+ 
++	kref_init(&priv->refcount);
+ 	spin_lock_init(&priv->lock);
+ 	mutex_init(&priv->mutex);
++	mutex_init(&priv->dev_mutex);
+ 
+ 	init_waitqueue_head(&priv->queue);
+ 
+ 	priv->client.dev = kcs_bmc;
+ 	priv->client.ops = &kcs_bmc_ipmi_client_ops;
+-	priv->data_in = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
+-	priv->data_out = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
+-	priv->kbuffer = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
++	priv->data_in = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
++	priv->data_out = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
++	priv->kbuffer = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
+ 
+ 	priv->miscdev.minor = MISC_DYNAMIC_MINOR;
+-	priv->miscdev.name = devm_kasprintf(kcs_bmc->dev, GFP_KERNEL, "%s%u", DEVICE_NAME,
+-					   kcs_bmc->channel);
+-	if (!priv->data_in || !priv->data_out || !priv->kbuffer || !priv->miscdev.name)
+-		return -EINVAL;
++	priv->miscdev.name = kasprintf(GFP_KERNEL, "%s%u", DEVICE_NAME,
++				       kcs_bmc->channel);
++	if (!priv->data_in || !priv->data_out || !priv->kbuffer || !priv->miscdev.name) {
++		rc = -ENOMEM;
++		goto err_put;
++	}
+ 
+ 	priv->miscdev.fops = &kcs_bmc_ipmi_fops;
+ 
+ 	rc = misc_register(&priv->miscdev);
+ 	if (rc) {
+ 		dev_err(kcs_bmc->dev, "Unable to register device: %d\n", rc);
+-		return rc;
++		goto err_put;
+ 	}
+ 
+ 	spin_lock_irq(&kcs_bmc_ipmi_instances_lock);
+@@ -510,6 +625,10 @@ static int kcs_bmc_ipmi_add_device(struct kcs_bmc_device *kcs_bmc)
+ 	dev_info(kcs_bmc->dev, "Initialised IPMI client for channel %d", kcs_bmc->channel);
+ 
+ 	return 0;
++
++err_put:
++	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
++	return rc;
+ }
+ 
+ static int kcs_bmc_ipmi_remove_device(struct kcs_bmc_device *kcs_bmc)
+@@ -530,11 +649,18 @@ static int kcs_bmc_ipmi_remove_device(struct kcs_bmc_device *kcs_bmc)
+ 		return -ENODEV;
+ 
+ 	misc_deregister(&priv->miscdev);
+-	kcs_bmc_disable_device(priv->client.dev, &priv->client);
+-	devm_kfree(kcs_bmc->dev, priv->kbuffer);
+-	devm_kfree(kcs_bmc->dev, priv->data_out);
+-	devm_kfree(kcs_bmc->dev, priv->data_in);
+-	devm_kfree(kcs_bmc->dev, priv);
++
++	mutex_lock(&priv->dev_mutex);
++	spin_lock_irq(&priv->lock);
++	if (priv->active)
++		kcs_bmc_ipmi_deactivate(priv);
++	priv->client.dev = NULL;
++	spin_unlock_irq(&priv->lock);
++	kcs_bmc_disable_device(kcs_bmc, &priv->client);
++	mutex_unlock(&priv->dev_mutex);
++
++	wake_up_all(&priv->queue);
++	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
+ 
+ 	return 0;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
