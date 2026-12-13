@@ -2,76 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649D9606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 22:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F931606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 23:12:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g53/8JOZ;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wPKRqxnp;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BUJsi//I
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=; b=g53/8JOZoVSC7ovWlVqqrITyya
-	P8T3evowVtyR5ypng0eWruwfwUifqk/3m+lNa9f7rS+2qtSvqDr0hJbw3b5iNs7+mummu2H6QxLy7
-	mfpm95pI+6uiFzORuwOVBt3MOe+a32sf/HbGiETRxgAGIjK7SDPVKb7IXEWWD7U0kc5tqK/fTqMJw
-	JBNpgPcOcLyf9eyikaYILk7PwL//FwRfV8iYqVcbBQvjThPIVdgBsLhBuQru0+6Mnzj492keTS8tJ
-	jEcUTseVA0yK/O3k0e145b2fNgsAn1qmXMH0N9Cx0ZFFlB9chE6aYqccLccdyw2aQ7qnF9PhO6Cy1
-	Y/p+56Fg==;
+	bh=slVJIrhVMNcqBiREEunfYF/MQvmdcx7FLnxg9c99NyQ=; b=wPKRqxnpJ7ZtdPTPSI7U5YEJtG
+	4sdYrTxXt1IyLeo/XqDo0+eEExiFKe3KwsAZq9Wfvb44x1OMN1/yqZGkvHDvDn/7CQZx64ASLDJhP
+	QKgYexUHHKjgxlZrd1oddKiuzD4nBNMcx/HZAJbdABOQKrVXJETdsgyMTPXHCIK1d3WT5niLuvSQM
+	FJXdgetGUlaFGNsxFF7zSb0RLjAkSiZv2vY5a+OZwUs/338FFZ5UVO9LOk9Ny+tOCCIwqEw1rddha
+	/g007wJYeae+LFEb4YXiWNO2knqQhowaJPZxjWFvn1u5OLTslr8KVMjbvWEStONWCTy3uKNrWAVZP
+	t6umxFMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcsEo-00000005oas-0cxK;
-	Sun, 13 Dec 2026 22:40:14 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcsEk-00000005oa6-1epu
+	id 1xcsjQ-00000005pgz-0kKL;
+	Sun, 13 Dec 2026 23:11:52 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xcsjM-00000005pge-2Xva
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 22:40:12 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 145BF1A1A8A;
-	Sun, 13 Dec 2026 22:40:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CBD3E60887;
-	Sun, 13 Dec 2026 22:40:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 85C0211ED2ACB;
-	Sun, 13 Dec 2026 23:39:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797201605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
-	b=F7cdbxHozzX+jNY0cDhhoV/FH6Tu0mcTh/VQEuxP/tAPDZjm7f92mDN2kRjCv5dJELzLjW
-	fcDXwixUT/eljwRqkYJB8iCEjRJtaGlSsVMkOISI++vzmjw7eFzrNWCE+CjG4qgGuPcd8J
-	rSGxwRIAvqIrSUhX7gzfGoYwpzNld4WoiZZyl+piZ+BBC/1DlZlUfXXr4ufUAF0Obi1N5r
-	t7UXMVTSsdN0I2cZcGt+VgxTErgBGQY0X6A3cVR9JbREokuCIPvuzwzTTOU4y22NfT14uS
-	BBqxVWXI5VJDS2bfXUJhatO2QcfdcWIpzEVJfquPrNS+PWx0HNpxvXii4JZbJg==
-Date: Sun, 13 Dec 2026 23:39:58 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Eddie Huang <eddie.huang@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, Lee Jones <lee@kernel.org>,
-	linux-rtc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
-Message-ID: <20261213223958f0b42b34@mail.local>
-References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
- <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
+	Sun, 13 Dec 2026 23:11:50 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4EE4C143D;
+	Sun, 13 Dec 2026 15:11:42 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 369593F632;
+	Sun, 13 Dec 2026 15:11:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797203505; bh=QnDTIAEowDH42FAqMXkrHH1T6gkWx+SKbdkKR5Pt0ZU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=BUJsi//Iye97U7EF9KAalxIwBxHpUt/J3p/ORH5QQKWUujLGt2ASojNieCzk49H49
+	 KlJn/TwPqjyPvvFrf+EgAT8VgP+5r7fcCH5ukqfkHNt1rV9noIzTJ5eyoigu9B36JR
+	 JvIRU2OpFhfmqyEoGyqqujKVYbYdDjRiuVQe7YsI=
+Date: Sun, 13 Dec 2026 23:11:40 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Will Deacon <will@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com, mark.rutland@arm.com,
+	akpm@linux-foundation.org, david@kernel.org,
+	pasha.tatashin@soleen.com, ryan.roberts@arm.com,
+	rmclure@linux.ibm.com, baolin.wang@linux.alibaba.com,
+	kevin.brodsky@arm.com, kas@kernel.org, anshuman.khandual@arm.com
+Subject: Re: [PATCH v2] arm64: mm: clarify necessity of isb() in
+ emit_pte_barriers()'s comments
+Message-ID: <ax8mLFtmppyYr6kE@e129823.arm.com>
+References: <20261209163139.3418804-1-yeoreum.yun@arm.com>
+ <ax79ZUAkFJOi4cwp@willie-the-truck>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ax79ZUAkFJOi4cwp@willie-the-truck>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_144010_761901_F1060F77 
-X-CRM114-Status: GOOD (  31.25  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261213_151148_929344_D4FD3540 
+X-CRM114-Status: GOOD (  26.26  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,187 +78,81 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 13/12/2026 14:04:17+0530, Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On Sun, Dec 13, 2026 at 08:17:41PM +0000, Will Deacon wrote:
+> On Wed, Dec 09, 2026 at 04:31:38PM +0000, Yeoreum Yun wrote:
+> > The dsb() in emit_pte_barriers() makes the pte store visible to the
+> > table walker. However, without FEAT_ETS2, address translation for a
+> > subsequent data access may occur speculatively before the dsb() completes,
+> > potentially observing the old invalid PTE according to
+> > Arm ARM DDI0487 M.d:
+> > 
+> >   B2.6.9 Data Synchronization Barrier
+> >   ...
+> >   In addition, no instruction that appears in program order after the DSB
+> >   instruction can alter any state of the system or perform any part of
+> >   its functionality until the DSB completes other than:
+> >   ...
+> >     - If FEAT_ETS2 is not implemented, translating any virtual addresses of
+> >       instructions that generate Explicit Memory Effects.
+> >   ...
+> > 
+> > Document this behavior and reference Arm ARM DDI0487 M.d, B2.6.9 to
+> > clarify why the dsb() alone is insufficient to prevent a spurious fault.
+> > 
+> > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+> > ---
+> > from v1 to v2:
+> >   - rebased to v7.4-rc6
+> >   - clarify that isb() are still required even with ETS2 for instruction fetch.
+> >   - Link to v1: https://lore.kernel.org/all/20261125183805.1188848-1-yeoreum.yun@arm.com/
+> > ---
+> >  arch/arm64/include/asm/pgtable.h | 8 +++++++-
+> >  1 file changed, 7 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> > index a474c9fb485ad..36b5d799b0692 100644
+> > --- a/arch/arm64/include/asm/pgtable.h
+> > +++ b/arch/arm64/include/asm/pgtable.h
+> > @@ -45,7 +45,13 @@ static inline void emit_pte_barriers(void)
+> >  	/*
+> >  	 * These barriers are emitted under certain conditions after a pte entry
+> >  	 * was modified (see e.g. __set_pte_complete()). The dsb makes the store
+> > -	 * visible to the table walker. The isb ensures that any previous
+> > +	 * visible to the table walker.
+> > +	 * However, without FEAT_ETS2, address translation for a subsequent
+> > +	 * data access and instruction fetches may occur speculatively before
+> > +	 * the dsb() completes (see Arm ARM DDI0487 M.d, B2.6.9).
+> > +	 * With FEAT_ETS2, this remains possible for instruction fetches,
+> > +	 * but not for data access (see ARM ARM DDI0487 M.d, B2.6.7
+> > +	 * ETS-ordered-before or DSB-ordered-before). The isb ensures that any previous
+> >  	 * speculative "invalid translation" marker that is in the CPU's
+> >  	 * pipeline gets cleared, so that any access to that address after
+> >  	 * setting the pte to valid won't cause a spurious fault. If the thread
 > 
-> The MT6685 RTC differs from the MT6397 family in a few ways:
-> - its year counter starts in 1968, as set by the vendor software that may
->   share it, instead of 1900;
-> - the alarm status in BBPU must be reset before the next alarm can fire;
-> - in one-shot mode, the alarm enable is cleared before the alarm
->   interrupt status latches, so the alarm never raises an interrupt.
-> 
-> Add SoC data for these.
-> 
-> No functional change for the existing PMICs.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
->  include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
->  2 files changed, 51 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-> index 5bac0836f4fe..840617635640 100644
-> --- a/drivers/rtc/rtc-mt6397.c
-> +++ b/drivers/rtc/rtc-mt6397.c
-> @@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
->  	return ret;
->  }
->  
-> +static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
-> +{
-> +	int ret;
-> +
-> +	if (!rtc->data->reset_alarm_status)
-> +		return 0;
-> +
-> +	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
-> +			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return mtk_rtc_write_trigger(rtc);
-> +}
-> +
->  static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
->  {
->  	struct mt6397_rtc *rtc = data;
-> @@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
->  		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
->  				 irqen) == 0)
->  			mtk_rtc_write_trigger(rtc);
-> +		mtk_rtc_reset_alarm_status(rtc);
->  		mutex_unlock(&rtc->lock);
->  
->  		return IRQ_HANDLED;
-> @@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
->  	tm->tm_mday = data[RTC_OFFSET_DOM];
->  	tm->tm_wday = data[RTC_OFFSET_DOW];
->  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
-> -	tm->tm_year = data[RTC_OFFSET_YEAR];
-> +	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
+> I think this makes the comment more confusing, to be honest. The section
+> of text you quote in the commit message is about Explicit Memory Effects,
+> whereas instruction fetches are Implicit.
 
-No, use start-year in your device tree.
+Yes, the passage quoted in the commit message concerns address
+translation for explicit memory accesses. I referred to B2.6.9 to
+explain that, without FEAT_ETS2, such translation may occur
+speculatively before the DSB completes.
 
->  
->  	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
->  exit:
-> @@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
->  	data[RTC_OFFSET_DOM] = tm->tm_mday;
->  	data[RTC_OFFSET_DOW] = tm->tm_wday;
->  	data[RTC_OFFSET_MTH] = tm->tm_mon;
-> -	data[RTC_OFFSET_YEAR] = tm->tm_year;
-> +	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
->  
->  	mutex_lock(&rtc->lock);
->  	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
-> @@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
->  	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
->  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
-> -	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
-> +	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
-> +		      rtc->data->year_offset;
->  
->  	tm->tm_mon--;
->  
-> @@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
->  				(tm->tm_mon & RTC_AL_MTH_MASK));
->  	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
-> -				(tm->tm_year & RTC_AL_YEA_MASK));
-> +				((tm->tm_year - rtc->data->year_offset) &
-> +				 RTC_AL_YEA_MASK));
->  
->  	if (alm->enabled) {
->  		ret = regmap_bulk_write(rtc->regmap,
-> @@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  		ret = regmap_update_bits(rtc->regmap,
->  					 rtc->addr_base + RTC_IRQ_EN,
->  					 RTC_IRQ_EN_ONESHOT_AL,
-> -					 RTC_IRQ_EN_ONESHOT_AL);
-> +					 rtc->data->alarm_no_oneshot ?
-> +					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
->  		if (ret < 0)
->  			goto exit;
->  	} else {
-> @@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
->  	rtc->regmap = mt6397_chip->regmap;
->  	mutex_init(&rtc->lock);
->  
-> +	ret = mtk_rtc_reset_alarm_status(rtc);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
-> +
->  	platform_set_drvdata(pdev, rtc);
->  
->  	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
-> @@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
->  	device_init_wakeup(&pdev->dev, true);
->  
->  	rtc->rtc_dev->ops = &mtk_rtc_ops;
-> -	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-> -	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-> -	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-> -	rtc->rtc_dev->set_start_time = true;
-> +	if (rtc->data->year_offset) {
-> +		/* 7 bit year counter starting in 1900 + year_offset */
-> +		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
-> +						   1, 1, 0, 0, 0);
-> +		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
-> +						   12, 31, 23, 59, 59);
-> +	} else {
-> +		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-> +		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-> +		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-> +		rtc->rtc_dev->set_start_time = true;
-> +	}
->  
->  	ret = devm_rtc_register_device(rtc->rtc_dev);
->  	if (ret)
-> diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-> index 0f43ae61af52..019e473d6b09 100644
-> --- a/include/linux/mfd/mt6397/rtc.h
-> +++ b/include/linux/mfd/mt6397/rtc.h
-> @@ -15,6 +15,8 @@
->  #include <linux/rtc.h>
->  
->  #define RTC_BBPU               0x0000
-> +#define RTC_BBPU_PWREN         BIT(0)
-> +#define RTC_BBPU_RESET_AL      BIT(3)
->  #define RTC_BBPU_CBUSY         BIT(6)
->  #define RTC_BBPU_KEY            (0x43 << 8)
->  
-> @@ -80,6 +82,15 @@ struct mtk_rtc_spare {
->  
->  struct mtk_rtc_data {
->  	u32                     wrtgr;
-> +	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
-> +	int                     year_offset;
-> +	/* The alarm status in BBPU must be reset before the next alarm */
-> +	bool                    reset_alarm_status;
-> +	/*
-> +	 * In one-shot mode the alarm enable is cleared before the alarm
-> +	 * interrupt status is latched, so no interrupt is ever raised
-> +	 */
-> +	bool                    alarm_no_oneshot;
->  	/* Spare bytes, if not the ones of the alarm registers */
->  	const struct mtk_rtc_spare *spares;
->  	unsigned int            num_spares;
+For instruction fetches, the comment refers separately to the notes
+under “ETS-ordered-before” and “DSB-ordered-before”.
+
 > 
-> -- 
-> 2.56.1
-> 
-> 
+> I suggest we leave the comment alone, as I don't have much interest in
+> trying to paraphrase the Arm ARM.
+
+Okay. Thanks.
 
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Sincerely,
+Yeoreum Yun
 
