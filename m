@@ -2,64 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96D7606A689
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BF1606A6B6
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1HYC11AU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dkgEu38r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ev8aKZ1+BmtZjh//Ay5jgqu2QkLr/Ka7xMgrWdwT0Uc=; b=1HYC11AUMZnxZA
-	nJZbhlOwEUPC0FL/I0SvrD7Al4nBHT1BeheHVGT27uXtLVSuhXId5sgDAnQxl5z/qJ+cokXw39006
-	nKG8FdbUWfdcPloj1QcOMPfFZkR2X2wX4pmvcZymPSy9FZj7F+1fJwMocsahwL6ENAwfF6f6oRQVC
-	zhws4M0r0A49Spqz/292m5cYq/pxuCEoXrRTz6d6CII8Vgg8xCWcQnbp82Cs0MFOdvrrMy9DkpD9O
-	1FD6P+3y/MuzuJLq27TwSzJYy2cnmQRmdS0dxQ9p0bltEW7pNYOMkdze+zODsRfINeP2NXtN6mSfr
-	6V31oeE+hCoQ1E53SyaQ==;
+	List-Owner; bh=ld2EVjszuDjAL0CXULv2izihqkE2nbLNmLBM9QPIIgM=; b=dkgEu38r1O0t1a
+	Jawx6muZBG71MlFo7LHhiSeHrwrI4WveCejgwDUyN6Q6sSvHxPvMRdDz9Q3QK1W8xpf/yflDEXk3F
+	3Gi90S6/e4Cgbhw2lqLCCnTwEcZPnczwNl6EGgZGLvTOkHj/HtO716bedB7WxdjR31GeP5z9/Umzf
+	HpZtnCCXsH4jTGe9rHIY7ERAWmUr2VenofYUH2ataYPqBisQ1yUWIx413XVFK3AlnUPGWAMEAdDRp
+	7CI6fdLwIIbDvy71gFEgMdC8Dyr6S2cvDcoDPOfx225ZHcRiTccR2ubFtuImIF/xIYAPfQlcT/k/9
+	rySxZRbt2yuosOOuONfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRZ-00000004VMj-0xpU;
-	Sun, 13 Dec 2026 10:04:37 +0000
-Received: from mail-wr1-f46.google.com ([209.85.221.46])
+	id 1xcgRf-00000004VXL-1V3B;
+	Sun, 13 Dec 2026 10:04:43 +0000
+Received: from mail-wm1-f51.google.com ([209.85.128.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRQ-00000004VAO-3LUF
+	id 1xcgRS-00000004VC2-28q9
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:30 +0000
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1464848f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 02:04:28 -0800 (PST)
+	Sun, 13 Dec 2026 10:04:31 +0000
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc36c77d2cso5764295e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 02:04:30 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156267; x=1797761067;
+        d=1e100.net; s=20260707; t=1797156269; x=1797761069;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ev8aKZ1+BmtZjh//Ay5jgqu2QkLr/Ka7xMgrWdwT0Uc=;
-        b=TMJk/LDO5NlVz9vrsvunoYbX5R6VetqUjnKzjjkrBUGfSZSL4kD6fa2gPzoikxH9PD
-         DQWHyxhAKBvh3FrjZduvRHjfLiSN5soSJlV8o+iRZBP8CLzlnKCwtTYyP3Ak5fFW42r0
-         2T65oC+FVP42mX8f6FABtF79gY1TVFEUvGA4VY30PYJb3gkhOZHaR/nZ1yvZVTvFY5BZ
-         MqPbpisTy1590s7pAOoT4l24x8RXGbWEm3W2f8z0WaMQlTnqpn5qNle1iIEvdEg5qd47
-         Meyk+qs6GNtf0U+K7vHH4patWmksD3CxZ1gpu2W2Q/wAO+Rvf4pQ9F4+P3gIpKl8esZv
-         R8Hg==
-X-Forwarded-Encrypted: i=1; AL+hErEmdrDv6T0Th78GsAECR/SjL4DZXX/vtmQfkJ+ZeG45cHG7MqMI1Q+9URp6WjgS3pwuzBYEdRKJ6pE6lwu/52qb@lists.infradead.org
-X-Gm-Message-State: APuU4Z9bK8JxMeHbduOeDlYhNzjgDI1oz8yzts7GSi3NfhyUKDeMzscD
-	HQgXI5RqEa5wnBHuO5Z3q32W23GiKfb9V/PUJAlrA1/K/0n0DGg4wanD
-X-Gm-Gg: AZFdTZeWBQHw/SI0vNjakIrajyhA19mM6nrbCKGVPyLvM36CJ2Kf2hshtkTIhdEybSb
-	XlTIXw6f5rBbsfPT/XBRzo06j7JpcU8mFIa64bwNQXNV2Mg8Ij3d6m3T2rRHT4mtb/hXfEphnRz
-	ETltMWG2RjG5aU9tVbDKUbVlZwBLFSWfc6Lc451Rc7QvEP/uuve78xYI5qT6rkpaE6uQKQj9d6Q
-	Jxdwd2m7C1lV/P0pgg2ehWbHmFt55/oDbOENKmjnfcfGiRlvq34v61TYkXr4xlCtC0ZHd1fLK5s
-	WXJIQR2UsCFsFJ2OzWPlbQuRz2kbaoMn8mkqUMfTrxycl8m01uHQAKzNBuLKOLmcbTi0p1B73Ea
-	JYfN3M1T2aNaTEY2y5aUCDMKznhqoFcbwnek3ifTRrbri/dLXT6HjrGoL3BeelqHQMuBDIT08LZ
-	9mDFs8waV/Uoifon2SnOFJL5bkaKU9umMSM7RU/LOy00/1Ja/LE4OhqbLFbE317kLChp3Xx37Fr
-	VecWAjYv4XREpH7u4Ezc6VaAFL/TuBpsLb8+Fb23kvf5hyXos9NJcOTzq5rciQTe2sC1ZOpObCY
-	uy0rDTt5/sxCTfTVSI3vtOnq/zBL8mQEt2HfzSefail+2qOTqTBBXv2uUB5YpchyaEo6I2xBBL4
-	+XHDnKnzVXpPJAUpjhw0ObGCa
-X-Received: by 2002:a05:600c:b90:b0:4bc:29f5:f2b9 with SMTP id 5b1f17b1804b1-4bc368a49a1mr52692125e9.15.1797156266632;
-        Sun, 13 Dec 2026 02:04:26 -0800 (PST)
+        bh=ld2EVjszuDjAL0CXULv2izihqkE2nbLNmLBM9QPIIgM=;
+        b=XSZFvo3Gd1uBkOMedjJZnbJdchqlx4s1zlNYdPgy2osGiAK3AIzO2S9J7LYgtBI7ka
+         7htd0DbfbxE068KO13O6j/3OGfEW6OEyqiDnOLB/YRS03wa129Ay8MLbyLiXLevGZS3a
+         m6Sn/YnYF71KRhFe6z1HAHIs4BUkXidJuYKwqiegtQzuI5ys8kTPnDslzTBXJjZeR9BA
+         LvzKTYsVau4WEVm1pMsp19ZGqY2k+Yic1p4y6hFb/bjaQwDRcA7JlhUkh7+euvYf2nYI
+         9miASH4Q9GkuHvsNIz81CGZ3VGUWwmnW9lYLnZ42TcIlnNj9W7jinDiG+SgycBwbwR2t
+         3Lzg==
+X-Forwarded-Encrypted: i=1; AL+hErEoPG9jJyB+6bXILrcll9GxEqR0D7Bvz6bjBO6sikN0RBmvK6lmrELg+ZQvExm4PZRuXlIi6iQr6ZjfBFQ2vTwl@lists.infradead.org
+X-Gm-Message-State: APuU4Z+t8gx5HZYzz163SGjkvcAXHHobdtoB88wq+kcX3fGTvi89CgCa
+	vKQe1NyXoem55H/ASuYQkyjaZ7Zox1qdX/BS8Ug3ltTWCQc6FhurE/Ty
+X-Gm-Gg: AZFdTZcomcG69Ze6ZfkiCS/q/jW3AMKdIxzrdgO7B6ueZcunrV2oaDOi7/PgRBiydjK
+	6F+bFUHLiVryDrIxOupXIY2t2x0gD7HJiRs0t8JW3scrOmgDPGFAIeOWJRbWIGCisWfSZ99QfbP
+	mpaPhMLMLCgW2ToK1iJZU7HtvRgwh7IhgTuDkCCzm2ryWN+snYYcyXt/h9ErkntwfltKIXlU5vn
+	dz7VY0XXCQSHxyeEoDn5hiA1ZR+AJ4h8EUT94KHIylo1rnaEK8u2KrXh5UlxCemgj53T/9REK0R
+	fWwphRyTy+CR6/cQiJycEI0HfQdR+5QzFCLvrLWv3U7Bt4eAsSJJnJLDjZBLWYceh/4KKlftcFV
+	rbD/4UeLpzPmwlbAqWsINTewUrGPYRZYCfUE851wWSt2zneqYcWQ3pZrtwzhPOJMUD2YH98/joW
+	mLih0HHROx/JZdy8o1siIxuFcD6HLBNW8OV8laAkV/jSN+LY2SgN8a5R6hmVw2q3jPPTEr8ipWI
+	Nzui3wrrqWDHMO7av2+m3gtZPvSVXZ2ADOGbbsKU8CP/k0eyc2PC5z6pSKFcpWI7s2PmAnaVUTU
+	RsHshTP1wvZg1CNLCLjsabxxQcTp7p0lnbYtk1omSDhpEBnPjjxKNqqt2hI/89BZvRC74ZiwvYY
+	Ihkrg5Gqz+196NvNfIcOkYDg0
+X-Received: by 2002:a05:600c:8887:b0:4bc:39e5:cdd1 with SMTP id 5b1f17b1804b1-4bc39e5d217mr28081225e9.5.1797156268790;
+        Sun, 13 Dec 2026 02:04:28 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:26 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:28 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -91,9 +91,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 01/22] firmware: meson_sm: add the HDMI TX encoder routing command
-Date: Sun, 13 Dec 2026 10:04:00 +0000
-Message-ID: <20261213100421.907799-2-tanure@linux.com>
+Subject: [RFC PATCH 03/22] dt-bindings: power: amlogic,meson-sec-pwrc: add the T7 power controller phandle
+Date: Sun, 13 Dec 2026 10:04:02 +0000
+Message-ID: <20261213100421.907799-4-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -101,8 +101,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_020428_833964_6331EA8D 
-X-CRM114-Status: GOOD (  11.50  )
+X-CRM114-CacheID: sfid-20261213_020430_575805_8628816F 
+X-CRM114-Status: GOOD (  12.48  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,42 +121,53 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the T7, the selection of the video encoder that feeds the HDMI
-transmitter is made by a secure monitor call; the Amlogic vendor
-kernel does it this way. The firmware names the call for HDCP. Add it
-to the GXBB command table, which the T7 also uses, so display drivers
-reach it through meson_sm_call() rather than with a raw SMC call.
+On the T7, the secure firmware switches the power domains on and off,
+but it does not touch the memory power-down bits of the domains. These
+bits are in the power controller registers. While they stay set, the
+memories of the HDMI transmitter are off, and the transmitter does not
+work even with its power domain on.
+
+Add an optional phandle to the power controller, so that the power
+domain driver can switch these bits. Only the T7 accepts it.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/firmware/meson/meson_sm.c       | 1 +
- include/linux/firmware/meson/meson_sm.h | 1 +
- 2 files changed, 2 insertions(+)
+ .../bindings/power/amlogic,meson-sec-pwrc.yaml | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/drivers/firmware/meson/meson_sm.c b/drivers/firmware/meson/meson_sm.c
-index 36ef089f7146..c47918ae1495 100644
---- a/drivers/firmware/meson/meson_sm.c
-+++ b/drivers/firmware/meson/meson_sm.c
-@@ -49,6 +49,7 @@ static const struct meson_sm_chip gxbb_chip = {
- 		CMD(SM_A1_PWRC_SET,		0x82000093),
- 		CMD(SM_A1_PWRC_GET,		0x82000095),
- 		CMD(SM_LOAD_VIDEO_FW,		0xb200000f),
-+		CMD(SM_HDCPTX_IOOPR,		0x820000ab),
- 		{ /* sentinel */ },
- 	},
- };
-diff --git a/include/linux/firmware/meson/meson_sm.h b/include/linux/firmware/meson/meson_sm.h
-index 3b90b49d0552..cf48453a1bb0 100644
---- a/include/linux/firmware/meson/meson_sm.h
-+++ b/include/linux/firmware/meson/meson_sm.h
-@@ -16,6 +16,7 @@ enum {
- 	SM_A1_PWRC_SET,
- 	SM_A1_PWRC_GET,
- 	SM_LOAD_VIDEO_FW,
-+	SM_HDCPTX_IOOPR,
- };
+diff --git a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
+index e608a0c75961..a28455910532 100644
+--- a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
++++ b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
+@@ -32,10 +32,28 @@ properties:
+   "#power-domain-cells":
+     const: 1
  
- struct meson_sm_firmware;
++  amlogic,pwrctrl:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Power controller registers that hold the memory power-down bits of
++      the domains. The secure firmware switches the domains, but leaves
++      these bits to the kernel.
++
+ required:
+   - compatible
+   - "#power-domain-cells"
+ 
++allOf:
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              const: amlogic,t7-pwrc
++    then:
++      properties:
++        amlogic,pwrctrl: false
++
+ additionalProperties: false
+ 
+ examples:
 -- 
 2.56.1
 
