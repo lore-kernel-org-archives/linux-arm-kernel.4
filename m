@@ -2,66 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FF4606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 02:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A712606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 03:01:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HePhGVee;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Y3hraZN1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K74bcKxq;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oNnihrR/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=oe0IPfergo28wwCI+t1i7LJd8CVburteSwIdpGJMgoE=; b=HePhGVeet+3OMOBUSHG3+WyLDP
-	WsGQywBfoYYygS3Oiy2E9/AxXiuCi2mprRrxtADfqVWSuXJQqgqrrW7lgtUz6KK23Nrn0yFxPI/Fx
-	Xl3IViZtiHEydMj5FVxjq6G1XVdRwsdWwq2tienkFqEtJssiTqi+EsKgGGuF2jPcqA7rtSHSBHP5x
-	5wVvqvgjSFReu778FqqVaNoygHZeoYI5ktCprS2eVuXONrkz7Az04CF/H5w5YP8k0tJ52rhA1RBKQ
-	hr9Jrm40VwRRE4r0lHqRVV+Z3ES3qekfWhWnIDBtbC4CPBT8Cu3pDU4Wh0XsE0vb7ZVmbP8EjtOc/
-	sa2GDljw==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=yROPdgtUEkydMtGMGFqMuoHpVzmNmwPSMn08PVNqyco=; b=K74bcKxq6jcrPS
+	YcT0bVfURIRS2mXUi0AzEP0hAmnCFDX7EaFVYW+yMJ6bswhPs5d501X+c+epyGqiNnxc6M6ypPKtD
+	4rBn8MvfQa23FvH1r+tFDmyQxfDYJRPP2Tw3gkLP5PkmDtcQ5Kf6M03L7xu3lL1AZn+2azJQW+5IT
+	0ZwXg7Ow7VCx392dWUWhcwROG6U2RHv1WWQvgS+ERYG8/uAHWvb8alI2SO3A/7EALMkDUnOSoYnHm
+	F+q3izSV8rovkKTQ60bPAtSTQT3cPkmGntHYortPxZ54SB76sNTJx0eJJxt3xzLhzGgABDJg/LOiW
+	kz4xh8wIuvXfy82FwrZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcZME-00000003tHC-008k;
-	Sun, 13 Dec 2026 02:30:38 +0000
-Received: from m16.mail.163.com ([220.197.31.4])
+	id 1xcZpg-00000003uLS-1jQ3;
+	Sun, 13 Dec 2026 03:01:04 +0000
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcZMA-00000003tFu-0SvW
+	id 1xcZpc-00000003uKP-3Klz
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 02:30:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=oe
-	0IPfergo28wwCI+t1i7LJd8CVburteSwIdpGJMgoE=; b=Y3hraZN1Ad1k6pFxP9
-	6QrzJ4w+boT1JUzGnNFOF4Vse3veApxu9sKmtSdo7ADaEjKZqSK4x7KfiHstavJL
-	5inAAtwYCugxNBmBE/dIjBywWL3CEIidNOcxpg4Y8SOSUHa1v2/W09BjkTc6MGyO
-	KRG2nHwMlp4KxRgtxbO7U4LOQ=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3f+Y1Ax5rUzVDNw--.52309S2;
-	Sun, 13 Dec 2026 10:30:14 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sun, 13 Dec 2026 03:01:02 +0000
+Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-386ab9ab619so3504519eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 12 Dec 2026 19:01:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797130859; x=1797735659; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yROPdgtUEkydMtGMGFqMuoHpVzmNmwPSMn08PVNqyco=;
+        b=oNnihrR/V9I6cyHkxs1kTKknhpKfxj0gjJlDppqyWzW4ziOTKtLCF8fgz5s5N7FFUb
+         PBSZX449JJX2Z2Ev8X184ISNLbnDGDxnoPYcdDzt9pfZXbw9yF+SImjfqT9pvTDvn/ks
+         D4HR1XcFiA+it19fIC63Bau7BIiHTlS8g0s7O8GdioSm+j8LnABwlk2doEtho40OBiYS
+         aTqW7gnJQSDh7GREj3Ft3yBi8F29FZTyDOXEczc41VOuVkH5VAhiKKO/S4HY2SH/m54B
+         ZfEmiat/Bmm45zOQ93pJvFwNwL3lA9u72EeXIUYKOTBgHYx9wmqXWXPEDHk5vSofXm2w
+         dK9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797130859; x=1797735659;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yROPdgtUEkydMtGMGFqMuoHpVzmNmwPSMn08PVNqyco=;
+        b=i4DB+p+rOUodoCoW4UrszC8mkxoWWRM/AQkqxda9+aM7mjZOFxPhdF+sNEMHV0jKpr
+         X4Z1N3oPfjHWklRl9K51Mawpo+2kFIJgy3VTLOaGet2WyDWNlxdSvSIOvjjTTDlm3xZK
+         VClBGxVvLwEQGeZW4K5nxlFJj5ENE0pQtCUzdGybFRmuBqLlUL/yN+FWU+5rjofD27sk
+         qkWxdsbPZZnmDPJExOHSG8oYbYNkGBQQ7ULsmNcH6n8Yykmlquc/NkAGenz9FWcAZWmn
+         ovOCq3hdaNjZOWBPhuQJRBFae0pwSJmDPh2GR0X2Ll/tpnH+P/qONzKWS7a3f07wNCyY
+         Sw1w==
+X-Forwarded-Encrypted: i=1; AL+hErF08XxhqaWljfTyraQLbAiYKDaJeAEe1egMSm7Xb1SjCRJyk532Dl2l0Ldab4qqfRx5a9JGXW4qd/r3sGIjmUb1@lists.infradead.org
+X-Gm-Message-State: AB4q+uFgVfh8LLU4vqqvsz/+ZJvZnpriPWZmP9hhVbE4h2Sg7P+H/5yz
+	+sQMNQVr3yLi32DFTxS82DpNX1nbGfw59bC/tuNIsOea/pR6Cl6grUgk
+X-Gm-Gg: AZFdTZdxhZItfW27KcFvyNsoSignM0cMCmx/YfjbxFxlDFptn8KQdkio/fkF2ehCmyc
+	CJwMkeHKl6viAMUA/+rfK3uyNe5gzjXXCG73t5ZVXnGYhxBXvqKGUH0zy6tKjd0pW2Ie0QC0657
+	O+Zbr10DuPnrsG8yOjnQGLfx5rG6jCCM9ij7aITmZCxs71q1LUrW9gQCdwgN5OOOW92vrCJsQCc
+	ZMNNQegC7y5TSdX7gj0ORc/8tntYbsbAhpOrCPrCMTv2r7Li95/cjeBuOx1K8dpBtQPj2qGJA/b
+	NArqeOivUlZoknjNEUY90nnhxZZ5yNZlTmS1qQZq3pkJtnbxxcogiyKrJ0iJYWeAr797whkRLLZ
+	Trw80YPYM4K3lGnGfNFbVBwoaQSBPtGTBS8TpXlAM07TGhEM6VFY/CtKDKV01294WIPs2snxlJR
+	MMhdocUe1gjMk0ivYXis5FbhSLZvvJ1omY+s8H9TZXGgDANi3aUI/8QjlGcsU/IqlLLsZBMpDo2
+	ipEJs9dp192uerAp5JwBFJywmBHeN6sayw27yOkHfp++wAucH0xwdKIwKtSHTv4u+QVCm5zjamN
+	dTg+XwQa+hPUItQwtmbdnrtXxfq5hdVPHQ3YZnVbRaMCUp7mlwX1dw4voj/DCENtXCLvoj4brH0
+	=
+X-Received: by 2002:a05:7300:238e:b0:387:3248:15d4 with SMTP id 5a478bee46e88-389f61e2cf6mr3402616eec.4.1797130859321;
+        Sat, 12 Dec 2026 19:00:59 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm22393924eec.6.2026.12.12.19.00.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 19:00:58 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] media: s5p-jpeg: fix zero-sized downscale rectangle
-Date: Sun, 13 Dec 2026 10:30:13 +0800
-Message-ID: <20261213023013.36-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: rkvdec: disable the IRQ before releasing m2m_dev
+Date: Sun, 13 Dec 2026 03:00:47 +0000
+Message-ID: <20261213030049.1809090-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
+References: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3f+Y1Ax5rUzVDNw--.52309S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWw4xtFWDZrWxXr4rWw4rKrg_yoWrGr17pa
-	1fKF9IgF4DW3yIvrsrXw47XFWYgr95JFW0gFWxCa42kFW5ury0yryjga4DuF4DG39YyF4F
-	vr10kryUCa4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j0zuAUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hYwbmseAzYNsAAA3b
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_183035_158429_EAAE669F 
-X-CRM114-Status: GOOD (  18.91  )
+X-CRM114-CacheID: sfid-20261212_190100_836173_B44473DB 
+X-CRM114-Status: GOOD (  11.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -73,106 +108,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-exynos3250_jpeg_try_downscale() divides the source size by the width and
-height of the rectangle it is given:
+Hi Hao,
 
-	w_ratio = ctx->out_q.w / r->width;
-	h_ratio = ctx->out_q.h / r->height;
+I ran this on real hardware: an RK3588 laptop, rkvdec on vdec0
+(VDPU381, fdc38000, the only rkvdec node bound there), v7.4-rc6
+(292ac9b693fa) plus the board's DT, rkvdec built as a module, decoding
+with FFmpeg and the out-of-tree v4l2-request hwaccel. That kernel has no
+KASAN, so I could not see the use-after-free itself. This only checks
+that the fix does no harm on the remove and re-probe paths:
 
-It has two callers on Exynos3250/compatible (hw3250_compat, which also
-covers Exynos5420) decoders, and both can hand it a zero dimension.
+- 5 unbind/bind cycles idle, 20 unbind/bind cycles each right after a
+  decode had ended, and 3 rmmod/insmod cycles the same way. All with no
+  job in flight: I did not unbind during a running decode, so the window
+  the patch closes was not exercised.
+- The decode after each idle re-probe, and after the last cycle of each
+  loop, gives the same frames (framemd5) as before. The rkvdec IRQ count
+  in /proc/interrupts rises with each of those decodes, so the unpaired
+  disable_irq() doesn't leave the line disabled for the next probe. The
+  kernel log stays clean. Stock v7.4-rc6 gives the same, as expected
+  without KASAN.
+- JCT-VC-HEVC_V1 conformance with the patch: 142/147, one stream at a
+  time, the same count and the same five failing streams as without it;
+  no timeouts.
 
-VIDIOC_S_SELECTION(V4L2_SEL_TGT_COMPOSE) passes the userspace rectangle
-unchecked, so a zero width or height divides by zero.
+Tested-by: Weihong Guan <weihong.guan@gmail.com>
 
-s5p_jpeg_s_fmt() on the CAPTURE queue with V4L2_PIX_FMT_YUV420 and
-ctx->scale_factor > 2 builds a rectangle of out_q.w/2 x out_q.h/2.
-out_q.w/h are zero until a JPEG header has been parsed (the context is
-zero-allocated and scale_factor starts at 8), and the header parser
-accepts a width or height of 0 or 1.  A plain S_FMT(YUV420) right after
-open() therefore reaches the same zero division without any S_SELECTION
-call.
+One note for ordering: this doesn't apply cleanly on top of Detlev's
+multi-core v3 [1], which reworks the same remove path. There the IRQ
+belongs to each core device and the handler takes its context from the
+core (core->curr_ctx), not from v4l2_m2m_get_curr_priv(), so this fix
+would need redoing there; I haven't checked whether a similar window
+remains (code reading only, not tested).
 
-Reject a zero-sized rectangle with -ERANGE at the top of
-exynos3250_jpeg_try_downscale(), before any context state is modified.
-This is the error returned for an invalid VIDIOC_S_SELECTION rectangle.
+[1] https://lore.kernel.org/all/20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com/
 
-In s5p_jpeg_s_fmt(), do not fail the ioctl after it has already updated
-the queue state.  When out_q is not known yet, cap scale_factor at 2,
-which is the limit this block exists to enforce.  Otherwise the helper is
-called with a non-zero rectangle and cannot fail.
-
-Fixes: 3246fdaa0ac2 ("[media] s5p-jpeg: Add support for Exynos3250 SoC")
-Fixes: 5a71671af372 ("[media] s5p-jpeg: Prevent erroneous downscaling for Exynos3250 SoC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
-v3:
- - Also cover the internal call from s5p_jpeg_s_fmt(), which can pass a
-   zero-sized rectangle before the JPEG header is parsed (Andrzej).
- - Keep S_FMT successful in that case and cap the scale factor instead
-   of returning -ERANGE after the queue state has already changed.
-v2:
- - Return -ERANGE instead of -EINVAL (Andrzej).
----
- .../platform/samsung/s5p-jpeg/jpeg-core.c     | 27 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-index 7670cc7..18dcfbd 100644
---- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-+++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-@@ -1657,9 +1657,22 @@ static int s5p_jpeg_s_fmt(struct s5p_jpeg_ctx *ct, struct v4l2_format *f)
- 	    ct->jpeg->variant->hw3250_compat &&
- 	    pix->pixelformat == V4L2_PIX_FMT_YUV420 &&
- 	    ct->scale_factor > 2) {
--		scale_rect.width = ct->out_q.w / 2;
--		scale_rect.height = ct->out_q.h / 2;
--		exynos3250_jpeg_try_downscale(ct, &scale_rect);
-+		if (ct->out_q.w < 2 || ct->out_q.h < 2) {
-+			/*
-+			 * The JPEG header has not been parsed yet (or it
-+			 * describes a degenerate 1-pixel image), so there is
-+			 * no source size to derive a compose rectangle from.
-+			 * Just cap the ratio; the downscale helper would
-+			 * otherwise be handed a zero-sized rectangle.
-+			 */
-+			ct->scale_factor = 2;
-+		} else {
-+			scale_rect.width = ct->out_q.w / 2;
-+			scale_rect.height = ct->out_q.h / 2;
-+			/* Cannot fail: both dimensions are at least 1. */
-+			WARN_ON_ONCE(exynos3250_jpeg_try_downscale(ct,
-+								   &scale_rect));
-+		}
- 	}
- 
- 	return 0;
-@@ -1703,6 +1716,14 @@ static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
- {
- 	int w_ratio, h_ratio, scale_factor, cur_ratio, i;
- 
-+	/*
-+	 * r comes straight from userspace via VIDIOC_S_SELECTION.  Reject a
-+	 * zero-sized rectangle before dividing by it and before touching any
-+	 * context state.
-+	 */
-+	if (!r->width || !r->height)
-+		return -ERANGE;
-+
- 	w_ratio = ctx->out_q.w / r->width;
- 	h_ratio = ctx->out_q.h / r->height;
- 
--- 
-2.53.0
-
+Thanks,
+Weihong
 
