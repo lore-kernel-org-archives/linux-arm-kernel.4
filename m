@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00AAF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5846B606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:51:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TipVKFQh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG8dUCNq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A1gEXqUD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/FzUDgG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tNLcWmIwX5ktMtbudti5kOJFu8bfHLf95xUFssAuTX8=; b=TipVKFQhsYuBt63U34i0PlOWpI
-	rxWHvB2m9uaoM/sCC3KCoiDBWlrmvnY9Cu7XMcqSusKUPrUxVfBE70MQ/qWuiz4bhdQP+iFV+KPsR
-	ec+McZyGbR/zzfL+LXkcGL22Km6ybSyu9APzdfGPXUVo5BQvchF7ceDmud1RA+5/NxN6hdZZclrIp
-	izlu6+u+JxryD/lw50MF/T/F/7J3dkUUefvewzkoXnt3WUN5XibsDqyMvGJkdZDsKCZwoRe5f+pgm
-	DoG4H6ov/Oyyl7stFNGKULac7GpTz5Z9ba2WDBd/QFqZIPsXsHIqxyeyHrHD4brBEyJjPgbOdkHWO
-	xK9yVJIg==;
+	bh=Ij+ZEAE6uLRkDnUUg9MLGWHhR2IKFsV1pWarKpXfQhY=; b=A1gEXqUDFrFN9iA12Vi7LUhS95
+	Fmp4YixIuWrEKb7tez6jbZkC//Dcb6gbtEFuHUcagUa+KEfpEvQ2erpr/lHdgpJaQSu2RiWDaSZ14
+	bB5tuGkawBKiJLn6btRcEVYIC8s6rE5iBVB4+k9RtiU61C4xqF05JKaImbZRc6n4MTso7xZO9PKwA
+	saSrBEfnl2QO14QWpQqwZ3l/1SJgAAsUzzehtzAkxTbL6QScPIeDo86+DJnxlFOrhxdeZD6eJAtFQ
+	xXO0OyMkW/pG66lKy2gY/5BM6JwX3OOEdl5x2BqDcp1SOzUUkkfMFS3Um6Ss7O1smJPIm9jn7NvUj
+	YLB/Q/Ug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmnZ-00000005N9V-3PqF;
-	Sun, 13 Dec 2026 16:51:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcmna-00000005N9s-03Ne;
+	Sun, 13 Dec 2026 16:51:46 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmmo-00000005Lrf-1JL8;
-	Sun, 13 Dec 2026 16:50:58 +0000
+	id 1xcmmq-00000005LwQ-2wa5;
+	Sun, 13 Dec 2026 16:51:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 913A961E25;
-	Sun, 13 Dec 2026 16:50:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5991F61E9D;
+	Sun, 13 Dec 2026 16:50:59 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180657;
-	b=z7BsQhgwybBptVSlpWwlj5MsJDzoF5nCbfUp+3OhEp1QlD59At4unlR7QT21l2eXzOsI
-	 n9LwuCeNT0LSUytF8vXWW16cwAOQDcu4s8tq98d+wzL7YMb/mxt5BhJZzgBmi/5BUFXeD
-	 UjQwgwQSBxnTcWhcpz45mj86NIExhAUAuUuESaWqcJTR6t/6SQlYZyYSCOv3om5QLw2Tm
-	 XRGwzAH3xG+h9iy3cqbLCvQ86UKn+9NH+TZDpx8SllZZTCvLhDATGyBUZPl8Bs8s7wCrS
-	 xUNlSAgYkUGXN/SGaHA3Fj8VCsRfNB6bX3HqEAjh/MlbOSCW3P/yy76018k4nTuCufg==
+	t=1797180659;
+	b=s74LPyWUFHAyUVHJJf0U04wOil+cBPPC5Opj7pTpLCSBL69gs5A4ukZfsRjS8aKIZtg9
+	 abC6as+g8cFWE4gnyXnGuqajH3X0eRpNh2P2Tu6RNGd02pvSFhy62CNQ0yJMP4vWYnagQ
+	 ovdIBwmMNSfTmV+bTnVlIaEkBU4D7J81loLDuU9tVF9Zuk+0c6aXJXIUvdmXt748cYPKp
+	 rHBPeEfvvl0OoB848FVR9qlqVGAAwJvaKjhivKep/+68hyRznoKs5qzR50wapjLI93ZXL
+	 zZNDveWmcoTmV6HNesrWLTlW9Q65l8cBYpJP65GO2G9dK8wrrqY2xkttWV4uxBA5hwA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180657;
+	c=relaxed/relaxed; t=1797180659;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tNLcWmIwX5ktMtbudti5kOJFu8bfHLf95xUFssAuTX8=;
-	b=vqMKZPuc/OTrnZ5W+mSSiEZ9SovWm7xNraIXS3UaktbjlYHCxCvJw8RbOJv4fX6knBB0
-	 5uP/aW/upgtd8Q0NqSwV9qH+YRmnAuMnoPam52zPQrByHBIr1fp3IPyGrXnbp8wCzrZO4
-	 fxSbi7gOg8gCw7EFz5QWqqLbo5p8sTyw03Jtx5aZrpFCz9K9jRI9B23ia4rxggiRmNYB1
-	 E7J7j+jMsOBdPCZxyxMHQcD/MNuSumWVyG/M51VI/z+OKKlvdskhRPngWn+fptkoynPkS
-	 bxP3t2zzYQu48guO1ao2528utHI5YnwmuGDpbdIKc7RCBaKkwYqabKWexPWXW95ko4Q==
+	bh=Ij+ZEAE6uLRkDnUUg9MLGWHhR2IKFsV1pWarKpXfQhY=;
+	b=PqGRXoClfGHo9swxh57wfqwencK5y+rT00FjayjlHd975tdOu8gyY0dJ9wOQ7Ss6ZqR4
+	 HDjatX8dCa83QhD3+hsWJOB3elVXNaBkrJXMgX9o17aiJ12vWyLMpu0ldtBexqELzeNfr
+	 S1pv78HE2OtZ4hF1/bg0srimMun36/RhXDVsn21rvhdyAseEQBVmu/3XDt+ZPNCI7pArW
+	 Xshw+qyYyhlAd2suUfJ+za42XUjgNwMgGHoX3vtFAfp4P7YgHSDKj1+hZ3we1TyujV2CB
+	 rG+U67zS8MkEbZnqU/8My/K2sGGT36ySbrrd6KxKWGh+xDc9BTfBg9LOZNOL5o2KF4g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8386A1F01565;
-	Sun, 13 Dec 2026 16:50:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 00CAC1F0156D;
+	Sun, 13 Dec 2026 16:50:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180657;
-	bh=tNLcWmIwX5ktMtbudti5kOJFu8bfHLf95xUFssAuTX8=;
+	s=k20260515; t=1797180659;
+	bh=Ij+ZEAE6uLRkDnUUg9MLGWHhR2IKFsV1pWarKpXfQhY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dG8dUCNqNIuYKItg0ocriSG8gUPtVfYMu9vXxtSPtX8SfKZ8gwl78/stMTACt0s3Y
-	 JhpsBDeBS9rM6DkBdiWidlfXtTmQU/dTVbJLr5fxgn82XMyxGBep/S8FIw9LKEpBMi
-	 dGcyh0k6Hz9ZEQwx9ODK8UHl4v0GTJOVKozQpJ2jZVTfk1lyxiTmwg5JyqkpCxcyR/
-	 5VU0lUhIAQzGJ/2sIaPyv+nj3EfnHPbGBvThy/KrjRBnsHkn7dHi+FRHASDnpLoAiy
-	 Pkb0txvIFHlSep5ibGUiQ4p1RetHBq3LB9Un97iykMpAmXIA+61aOVA5tli79LTEpk
-	 S1pnt5myesvyg==
+	b=M/FzUDgG1k+OkWsiFjYsIhdvbY2p7bwGQrFJofimz5CfZVaAxMGQVVzU2cSSa5JTy
+	 zN0rRHybcP9EnfN8jy1FljPKZ3ahbh3rw89c0MGmCiRrKbifJoKOX5l/vGFQFQFo+O
+	 xyZaftXOI1PaFmq/U28LDiw7Qz/A08Muqh8PJa2Hve1h42/7DLyqoHDjr7cOrusJ2u
+	 4s5aKYm+tW+FPz87e5e9At3+zbwTXfT4HipFcuWElv5zVQs06N3VO5vkSexDrf08/R
+	 u+LSHiZTioy0ayzGox82416LZTqoO2dClpCcnLBKp/eYbDq3I8pi+dT7pVD75aMLzV
+	 /Utrt81IzoOLg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 134DD535C5;
+	by lkml.kernel.org (Postfix) with ESMTP id 7FE8B535CF;
 	Sun, 13 Dec 2026 16:50:55 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:52 +0530
-Subject: [PATCH v2 01/12] dt-bindings: power: supply: Add MediaTek MT6375
- charger
+Date: Sun, 13 Dec 2026 22:20:54 +0530
+Subject: [PATCH v2 03/12] dt-bindings: usb: Add MediaTek MT6375 Type-C port
+ controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v2-1-622da5156ad6@yahoo.com>
+Message-Id: <20261213-aries-mt6375-v2-3-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -101,11 +101,11 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=1795;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=2244;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=ZRvLOM9kHPOVVeB+3mz1OqsAzz189axSfcRCA5LlsAw=;
- b=01Ywyujv89RwJ4t/ggaCl/UWWGwL1aQuTNNQ9t1/nrRuuUhfIRyU4vKOeCOd3GAOIWhvGj1lF
- WL14IAcGW9sCqSTxjJbZ+CL+kktliT3pvA3SOg56f8ainOhROpU3SJb
+ bh=GssE/gNRULLqLzsxE/ekZ0QCUEU70wib+Ins0H/qs1M=;
+ b=zo5CmcZxxLsFL1nrxjbcmmnLEPM4pNq3c4gK9v35dFCxyDN8ntV1U5w8yPHYHxCaoSgE4kpNc
+ H6AJ1Tmla/rAS/I8hGsUax6CFkxR8i03pdeW2zDq+2bI40mlZ9UvyTy
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -133,67 +133,90 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the binding of the switching battery charger of the MediaTek MT6375
-SubPMIC, which also provides the USB OTG VBUS boost.
+Add the binding of the USB Type-C and Power Delivery port controller of
+the MediaTek MT6375 SubPMIC.
+
+Its BC1.2 charger detector shares the USB2 data lines with the USB PHY,
+which has to hand them over during the detection, so the PHY is
+referenced from the port controller.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../power/supply/mediatek,mt6375-charger.yaml      | 47 ++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
+ .../bindings/usb/mediatek,mt6375-tcpc.yaml         | 66 ++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/power/supply/mediatek,mt6375-charger.yaml b/Documentation/devicetree/bindings/power/supply/mediatek,mt6375-charger.yaml
+diff --git a/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
 new file mode 100644
-index 000000000000..cd192c587efd
+index 000000000000..94a3acb35e7d
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/power/supply/mediatek,mt6375-charger.yaml
-@@ -0,0 +1,47 @@
++++ b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
+@@ -0,0 +1,66 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/power/supply/mediatek,mt6375-charger.yaml#
++$id: http://devicetree.org/schemas/usb/mediatek,mt6375-tcpc.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: MediaTek MT6375 battery charger
++title: MediaTek MT6375 USB Type-C port controller
 +
 +maintainers:
 +  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 +
 +description:
-+  Switching battery charger of the MediaTek MT6375 SubPMIC, with a boost
-+  supplying VBUS for USB OTG.
-+
-+allOf:
-+  - $ref: power-supply.yaml#
++  TCPCI compliant USB Type-C and Power Delivery port controller of the
++  MediaTek MT6375 SubPMIC, with a BC1.2 charger detector on the USB2 data
++  lines.
 +
 +properties:
 +  compatible:
-+    const: mediatek,mt6375-charger
++    const: mediatek,mt6375-tcpc
 +
 +  interrupts:
++    minItems: 1
 +    items:
-+      - description: charger input power good
-+      - description: charger input detached
++      - description: Type-C and Power Delivery events
++      - description: BC1.2 charger detection done
 +
 +  interrupt-names:
++    minItems: 1
 +    items:
-+      - const: pwr-rdy
-+      - const: detach
++      - const: pd
++      - const: bc12-done
 +
-+  monitored-battery: true
++  phys:
++    maxItems: 1
++    description:
++      USB2 PHY, which hands the data lines over to the BC1.2 detector
++      during charger detection.
 +
-+  usb-otg-vbus-regulator:
++  phy-names:
++    const: usb2
++
++  connector:
 +    type: object
-+    description: OTG boost regulator supplying VBUS.
-+    $ref: /schemas/regulator/regulator.yaml#
++    $ref: /schemas/connector/usb-connector.yaml#
 +    unevaluatedProperties: false
++
++dependentRequired:
++  phys: [ phy-names ]
 +
 +required:
 +  - compatible
 +  - interrupts
 +  - interrupt-names
-+  - monitored-battery
++  - connector
 +
-+unevaluatedProperties: false
++if:
++  required:
++    - phys
++then:
++  properties:
++    interrupts:
++      minItems: 2
++    interrupt-names:
++      minItems: 2
++
++additionalProperties: false
 
 -- 
 2.56.1
