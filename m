@@ -2,59 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A463606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADA3606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ua9vg5Wv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir4sfY9K
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AyxS27wH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZxITZ6A
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=OVjbZzM4F6HhYUJpZ1M2LSVReGucU9TrpVNewP2F93g=; b=Ua9vg5Wveu/7uxcgHo8yHvxeRr
-	xxg9/wVdxKNJhJ6ecT1npkkDYzfg5BWGhQFhK+zyo5WmqmF7WSoNNBeKEIopBZqnAkZBGgGUYrxhp
-	+T8bdNe4czbRi/KzZ4ItZcBY8T1c6O70OpI0Pc+x9ujd2xcQFz+qXeqC1U7UO/R2oVJWtuG+OOc5B
-	LYVXDTb+iU5Z+omDGQlKlghxpGO0Es4a5injOxp77j8Dze1KRBVikHN4CiVw4hWsfhqqT+csmrNoe
-	P6tskKxpoFg4G2r1nO2zISxynGx1p89r6+PJ6oiH8TCeBIrckAh5TE6XLOaDdaBCfJLWAwLFIJeH3
-	vqzYjTwg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=W573m/Qr/od5ZnEPoFcSCmRhV2byaQqU8FClp6RJQ0U=; b=AyxS27wHCQOr2g
+	BhL95sNgcStWjz0Xy/84b+VjXwN+E6cKBaIYbE+nlg4wHo467ASvoWzDiHGuEe2apYTNSDcCqH50i
+	t9tepqHx2eko03WOy7hSN3ttQbtjEilHkAOrkJHI1OilvnxE6Rq4XFmOmacQ5kStPCIuJruA1a96r
+	cjr04FYOUqKpmuVlaJGGVPhtYI0wTnNjmJm6jVP8sNGOSRZChmvSkYpCzpZBNvcV0QVyCEn6lwXsd
+	5PaLMef2zl/0BWmg5l0XqjLEw4PV4SrjhMnV8t2JOYwpE+Ax3nyhFQHtDMYsVgBYntGW6X4MI3lyT
+	AupBKlIpnuPhTcwy9UTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0M-00000005eMI-1en2;
-	Sun, 13 Dec 2026 20:17:10 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcq0L-00000005eKP-3I2A;
+	Sun, 13 Dec 2026 20:17:09 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpzn-00000005e6p-3QJg
+	id 1xcpzd-00000005dwc-0VnB
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:35 +0000
+	Sun, 13 Dec 2026 20:16:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8DCD344DAD;
-	Sun, 13 Dec 2026 20:16:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B671F01566;
-	Sun, 13 Dec 2026 20:16:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8F04C6021D;
+	Sun, 13 Dec 2026 20:16:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1B91F01562;
+	Sun, 13 Dec 2026 20:16:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192995;
-	bh=OVjbZzM4F6HhYUJpZ1M2LSVReGucU9TrpVNewP2F93g=;
+	s=k20260515; t=1797192984;
+	bh=W573m/Qr/od5ZnEPoFcSCmRhV2byaQqU8FClp6RJQ0U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ir4sfY9KpQ4dLs9beurZ+kRfvONuUxaDcNxPvlfT7Xqh6v7tvoV6Jhhgwo/HpNyKt
-	 +E2CDSnRU7jcR3du3z9xabuTiyyVbb2dawTEJwe0o1ZzfO275jYAkBYtEMY8I4jfr+
-	 MXOiNH/yR+TBAF55xld9of8+0HOZpBys/CwGQ2QTYNkvnrgKMiZ8qPI5zbmD5JwzFK
-	 i2LiNmNlv1wqMvYP7RYUwrG3zv9m67CJRKNb/Ho3tZiGdKr6jeOv2PqGiDD9U8jLaV
-	 lC22Nvy0/zCXpT9E0UIKzRM+bat0gGxqp6+2rj9WZKaQ9YehtAWYEoNNKLrYGSRMa+
-	 KZOjngUOhopNA==
+	b=MZxITZ6AMWUqX5wLGV8TUNKswJRLECCyY1dAwd8QiE2xz/DuneQXS83FSlVTz9FIb
+	 pHba6iEZzj+hIsK6XA1TzW4RoisHxgVxTicBT9SMQ39Gzkw4xv4ISJErt0yTn+AqOK
+	 v5AwLGnOjoe17x3W6YodeF+pGgBiG9msmwBk8StW/e3Qt63OtDVoU3nRPxfCEGzfHH
+	 nVvtLZSZfWEkb5a77wXvcMeJ+ip0Y8omOlfSRftdbvJD5yuv/zF5neq58Ol+x8dWVv
+	 wOD8QT1HMeMRwH7/307bnh6lJ2vwZnBJ6cvqje8wZ24Gm23+WHea5pJiw4sG+XkkKZ
+	 wyJIXk47vZ1WQ==
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	James Morse <james.morse@arm.com>,
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Subject: Re: [PATCH 0/2] firmware: arm_sdei: Fix NMI backtrace lockups on idle CPUs
-Date: Sun, 13 Dec 2026 20:15:37 +0000
-Message-ID: <179717256420.1213599.7828754536228041342.b4-ty@kernel.org>
+To: catalin.marinas@arm.com,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: mark.rutland@arm.com,
+	kernel-team@android.com,
+	Will Deacon <will@kernel.org>,
+	maz@kernel.org,
+	oupton@kernel.org,
+	joey.gouly@arm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	anshuman.khandual@arm.com,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: Use symbolic constants for the ccmp NZCV immediates
+Date: Sun, 13 Dec 2026 20:15:33 +0000
+Message-ID: <179717356342.1224812.15581201049677870613.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261124194707.1030653-1-kas@kernel.org>
-References: <20261124194707.1030653-1-kas@kernel.org>
+In-Reply-To: <20261127084101.295792-1-fuad.tabba@linux.dev>
+References: <20261127084101.295792-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -68,33 +77,30 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Cc: Yin Fengwei <fengwei_yin@linux.alibaba.com>, kernel-team@meta.com, Vladimir Murzin <vladimir.murzin@arm.com>, kernel-team@android.com, Jinjie Ruan <ruanjinjie@huawei.com>, Cong Wang <cwang@multikernel.io>, Liao Chang <liaochang1@huawei.com>, Doug Anderson <dianders@chromium.org>, linux-kernel@vger.kernel.org, Ashok Raj <ashok.raj@oss.qualcomm.com>, linux-arm-kernel@lists.infradead.org, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Pengjie Zhang <zhangpengjie2@huawei.com>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 24 Nov 2026 19:47:03 +0000, Kiryl Shutsemau (Meta) wrote:
-> The SDEI NMI backtrace signals event 0 to every other CPU, including the
-> ones in a power-down idle state, where the kernel has SDEI masked. TF-A
-> acknowledges the SGI behind event 0 on a masked PE and never ends it,
-> and the PE takes no Non-secure interrupt again. Jinjie hit it on a
-> 384-CPU HIP12, where one sysrq-l locked up the machine.
+On Fri, 27 Nov 2026 08:41:01 +0000, Fuad Tabba wrote:
+> The ccmp instructions in the EL2 setup code, reset_pmuserenr_el0 and
+> the hyp vectors give the flags to set when their condition fails as a
+> raw NZCV immediate, #4 or #8. Which condition that leaves true for the
+> branch that follows has to be worked out from the pseudocode each time.
 > 
-> Patch 1 keeps event 0 away from masked PEs. Patch 2 sends the regular
-> backtrace IPI to the CPUs that SDEI refused, which wakes them.
+> Define CCMP_NZCV_EQ and CCMP_NZCV_LT from the PSR bits, named for the
+> condition each leaves true, and pass those instead.
 > 
 > [...]
 
-Applied to arm64 (for-next/sdei), thanks!
+Applied to arm64 (for-next/insn), thanks!
 
-[1/2] firmware: arm_sdei: Do not signal event 0 to a masked PE
-      https://git.kernel.org/arm64/c/5d5d43296078
-[2/2] firmware: arm_sdei_nmi: Send the backtrace IPI to CPUs with SDEI masked
-      https://git.kernel.org/arm64/c/f9b4bfee3114
+[1/1] arm64: Use symbolic constants for the ccmp NZCV immediates
+      https://git.kernel.org/arm64/c/6e01c589890a
 
 Cheers,
 -- 
