@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BDA606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 15:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B1A606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 15:37:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yh+CaGgQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opK3mySr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AuIKbRVD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkFEUpuS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NnFsCy+/RJif0/1TW3S++2HKRzKvU6/L/9esGb7AnEA=; b=Yh+CaGgQ4QajzA5LrD+Xqg9rZX
-	hCO46rYSr5uwKMQm+gthsTLGmUXnYXPqh4vKhfIrn55iKNTjiNsOA/1gMAHbiVLT3tg744d5iKkBQ
-	zqYH+6UvGAzQJGeh7634+YLw35caPYs2Nsrw02LunKR25e+aVgX4ek7CdmRAjOcap5pNVMjU1OGaP
-	MIjsCTi3/xX1BGLb2SvQXh5VMbnFCXP/83sVurHndFara+8bZC+3uv2hSFy0tGHHIMaYM4EurB6b5
-	n7u2flD66PYhwGEYMkvbjgpGOeHdgdaw6d77NMFV3FXP2IbYcRnxlCwCi5zOCO9pIubqoOCs9ES2D
-	E7Euv52Q==;
+	bh=oG6N4eERZgNFJOH6RJkCV/s+44VDEsy/R9UuysPsJ9A=; b=AuIKbRVDSOMdOU9DSHBVsJHSXU
+	fzoRpH/SrFVUt109+F8bDih4KUPEukcoMl7Wlx3h8wfnY1p+p5QAdxViT9MRUm3aVO4hpj8sAik1c
+	5xhr564bFox+E7+OO//cAw07kT+QeAJfWy1Id2vMy35kBeoYIfDRkcQAQHfKK60mNDLA+Bwgqc5L2
+	O3WNOxZlvqlB1Bey6B3tP4hBlwyD+4dKBFg7Dxkb76JLQgrFNrH4eWna8gr67WHueDXc9+tMrsxw/
+	uDXU2awvMRpPpDU3AoQoh/VmLCDapxFMUS1vPrcOz6VR/HAC3vehD5D1Ha49bu7jgI6W76RteOPTT
+	1ZTetZ2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xclaG-00000005F3I-1yrW;
-	Sun, 13 Dec 2026 15:33:56 +0000
+	id 1xcldz-00000005FR9-1VJn;
+	Sun, 13 Dec 2026 15:37:47 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xclaE-00000005F31-2riI
+	id 1xcldx-00000005FR0-2qSq
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 15:33:54 +0000
+	Sun, 13 Dec 2026 15:37:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BC6BE6120E;
-	Sun, 13 Dec 2026 15:33:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718FE1F00936;
-	Sun, 13 Dec 2026 15:33:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BA9A460D4A;
+	Sun, 13 Dec 2026 15:37:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707871F00936;
+	Sun, 13 Dec 2026 15:37:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176033;
-	bh=NnFsCy+/RJif0/1TW3S++2HKRzKvU6/L/9esGb7AnEA=;
+	s=k20260515; t=1797176263;
+	bh=oG6N4eERZgNFJOH6RJkCV/s+44VDEsy/R9UuysPsJ9A=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=opK3mySrNr7nkPzEgNGjmFd1B3kHhxYP1PCHfVSriLccYVMWIDM5QDW4GS0qn3MLJ
-	 s9ll3A5Xqd3OF33lMJT21lCEEIMA6E2fG6gTNrI95m0mkozXXXzAULz/LoPFsRF94i
-	 FoIYOMnQFiXr8OkbZiEWcSBwHv+drZ3unbjUGWOlnY1rw6H8sHV2PF50KnZ0M0W7a4
-	 9ZIOLBOGUtmjZJTdFdOlWjdoxbcn3dlDY/3beVE8WpBZqzVUpdmlHBdXSgWPzqIuLD
-	 p7UsD51jD2hAzNoApnE5z1GxYKsbxLNEc/lhfh5UxMjHULwLcxS4+na8KlKR+murO8
-	 P2xCLK2ScgD3g==
+	b=TkFEUpuSQVnPOkG3UNDtfTPnXnVYF2lVlVM/bvubFxkGT/c09zDfq+sbX/AmBLfKr
+	 V5GMkp1Fsg/82O3eKv+9rYJTJPwSl+lOVQmQ9CebkJLJAfUP1DZYWEXZAhGz1Yy5aK
+	 o+8gcqoQX7MXhL94n8E4L/MOsBAPJY1slpvlVAEZSAMTjFFHJErDEP6LL4HVuORNEN
+	 7dSbmEqc/+UT7h3pFkl/aSDcV9S8y4RobYr9Yyt1KVbPdvGqavspnTxp95CBnpT3lP
+	 Zu6KP7zai1SraT0+Tni2P0U26uXSxlXTUkBJgWlZm3BeTx23Qz+R6pOWvWeKfX6QEw
+	 FmMerEHBp1TKA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xclaA-0000000ApMs-47HO;
-	Sun, 13 Dec 2026 15:33:51 +0000
-Date: Sun, 13 Dec 2026 15:37:46 +0000
-Message-ID: <878q1tnqd1.wl-maz@kernel.org>
+	id 1xcldt-0000000ApOm-2BIM;
+	Sun, 13 Dec 2026 15:37:41 +0000
+Date: Sun, 13 Dec 2026 15:41:36 +0000
+Message-ID: <877bhdnq6n.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Jia He <justin.he@arm.com>
 Cc: Oliver Upton <oupton@kernel.org>,
@@ -68,10 +68,10 @@ Cc: Oliver Upton <oupton@kernel.org>,
 	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
-In-Reply-To: <20261213100043.741587-2-justin.he@arm.com>
+Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+In-Reply-To: <20261213100043.741587-3-justin.he@arm.com>
 References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-2-justin.he@arm.com>
+	<20261213100043.741587-3-justin.he@arm.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -92,39 +92,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 13 Dec 2026 10:00:41 +0000,
+On Sun, 13 Dec 2026 10:00:42 +0000,
 Jia He <justin.he@arm.com> wrote:
 > 
-> For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
-> descriptor lock under the runqueue lock. The descriptor shares a lockdep
-> class with device IRQs. An affinity change on a bnxt IRQ can queue
-
-What is a "bnxt IRQ"?
-
-> notifier work under its descriptor lock, closing this cycle in lockdep:
+> A vCPU entering WFI with the IRS disabled does not request a doorbell.
+> Enabling the IRS on another vCPU wakes the thread, but the block loop
+> can put it back to sleep with the reload request still pending.
 > 
->   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
+> Let a vCPU in WFI leave the block loop on KVM_REQ_RELOAD_GICv5. Test
+> the request here and leave it for check_vcpu_requests() to consume.
 > 
-> The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
-> their own lockdep class in kvm_irq_init().
+> Fixes: 0829416d816e ("KVM: arm64: gic-v5: Set IRICHPPIDIS based on IRS enable state")
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  arch/arm64/kvm/arm.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index a148e80d0aef..6b5587330ae7 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
+>  {
+>  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VSE);
+>  
+> +	/* Leave WFI to reload the vPE after an IRS enable change. */
+> +	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
+> +		return vcpu_can_run(v);
+> +
+>  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
+>  		      (kvm_timer_should_notify_user(v) ||
+>  		       kvm_pmu_should_notify_user(v)));
 
-Honestly, this commit message makes no sense. What is the relationship
-between taking the PPI desc_lock to clear the active state and some
-random device IRQ changing affinity? Why is it something that needs to
-change in the KVM subsystem? Why aren't other GIC implementations
-affected?
-
-This is the sort of discussion I expect to see in a commit message. It
-has to justify the change you are making, and I see none of that.
-
-Thanks,
+Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+doesn't seem to require this stuff. Or does it?
 
 	M.
 
