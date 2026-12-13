@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A44606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40541606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2gv0zDOH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ng+QnJNA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dneZuO3r;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWw3mvip
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,93 +14,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=py4oT1SgTCwIZmY9nCOx8TrjzZrheRdb+9Jo8bOfSFA=; b=2gv0zDOH8HeApTFB4hNY++A/QC
-	fAiOp24Wzx7RYHZJRS1my1D2I1ZPgr7HIatMcnCqBxiL+OKpoLMIOluMD0RmSyO8Ieo+llDijmEL1
-	VW93ie6SUjgraSO7HHISbBg44w9FoMfsLYJMgjImxVK2lQHOsTDcE4sb75ookE+t7t/9gR2AWCcpI
-	01AiFCSipob3cHqiQLfTGZv03B1rzPEfrM/FgUdivXOCmktICEqVq/IhCJnbi4RWlPgaVHe/Rpd/5
-	hIzK/jI3ZmJIsyTk1pBX7VETxWq30+vHwWTPHLRWiMfeFKlNMpMSRBO9DsXKcYlnjNLfDFirlslBI
-	/xJIyIPg==;
+	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=; b=dneZuO3royxQkBX717f0WAOdEy
+	RJIUSUHyY/0cahwK/BIcSOnRjPs4Y/aMWdx3A1VIvjL7/4C/Gd2RY+C6ZwbFLXpIrpWyinGE5HrJH
+	HcVra9ugMQbENDxv4m2YvvO+q/UJ8c7MZZdUwZQI2AVCb+QsZT1EbYScWeRubHwGQ+XmQSWSbFgax
+	wZIEjt8ESyMvT2CkKfDRKLq/ha1r4NicXsYdi2sO0Gdv5hISdkuWJpNrmlnK4BHvIK+/Ol1S2jKGu
+	JM6qqSTXfjteCw8r48C0yEM+fHr+uutEmm1UgoyGMLtWKR3c66EzCM8eEYJ/pwKKJ8cg+IvLsm8t5
+	F4NFLZGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf77-00000004IvB-2M6C;
-	Sun, 13 Dec 2026 08:39:25 +0000
+	id 1xcf79-00000004J11-34Oy;
+	Sun, 13 Dec 2026 08:39:27 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf2q-00000004CJQ-1kG6;
-	Sun, 13 Dec 2026 08:35:00 +0000
+	id 1xcf2r-00000004CLM-1gRy;
+	Sun, 13 Dec 2026 08:35:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 20DFA450EC;
-	Sun, 13 Dec 2026 08:35:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1CEAC43F1F;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150900;
-	b=Vv/q9T42B/LdQdcKEn1f0GC/lD6KsDP/V1ihDOTONHT0VcnrD2PrQtDSH+UhUI7ndiIk
-	 xsBTWWfMNtpIk+M5xDASGaUkoYgJXq5+nP05uhvy7kKrSedhcwU8jEFlvzkvKelo53lLB
-	 Gks8JRwEyItNuOpKqI66fHAGboKUCtloIDAB4qhbT30pibzEIpdnzdvvKBxdKk+vRtHcL
-	 qD2LcjcPHTm6dS8A8xfWhdWY3X7LWdUKlg1UrNmEbwKYneA1JngvXgjBRbopiz1l9ng9N
-	 h6NKHEuXoZtCQtLY08Gi5CsEjJ92j8V/kSN0Nugl38hapEzD0VpIcI3xoxpTvKXd/yg==
+	t=1797150901;
+	b=j43OUtmU5+yV1wyWfGaiIoXxGMuBhC1uythBY3TVizbaK5Us82FrqtqcGNlMvS7RSQFU
+	 vXNSko5JGAoL8f4F/zrc1ePcuQIkzJ+xHD8TrZpBVxdhVyzG++WdGlFvaFKnCoIVHI8G0
+	 uvTtjkyejrIILu3ZEtaoFpUCnUxdMHzx7TN7LNW4mummB+WY40f9lggULyvyaFJUgOB2T
+	 c8YFsetR0n9QEFWssCI8bwWbWQqyqsawoUcraoM0UhRYVTfvCNVXGr1TDC3PjZ/G7TJdp
+	 9aPSJYkVEA78seSHA++/UPvDE03ur5208CV8qkwZGH1QI9MmvcwNt8XYbLuwXWEJCig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150900;
+	c=relaxed/relaxed; t=1797150901;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=py4oT1SgTCwIZmY9nCOx8TrjzZrheRdb+9Jo8bOfSFA=;
-	b=BpDfim/8KVyPi0gGYkWqiDRj3tsBqH82UqGSkoJJsvh9xFMsYI1kpFmhE81W5zG6hF8q
-	 RRk1m7ifdFZXAxmt6nROjozB2Mvi/BABKilolTz4PwbeRugw0eUP6slZIaJLNyYEs/m4t
-	 +a3faeL2xupDdmFEnlhH37A6kJXWeoHnk7nj1OkKspcq3ElnyMyNL+eItrUnYUQxJbRQk
-	 hCBnqvfQcPJR41U0vtvVW6rl6Fo+1bJgqIfluPbhCR8Jtt3ps/wCWu2/YfNEIO3TW0Is0
-	 xUCW29HSwbHHpdM73kO3SCehmfJtTw4KcoFDgdUHabXEsD6RHiLmngqVzIX9Ck/WdMQ==
+	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=;
+	b=j7CNjUKWo1Noy3aqB/P/5H1dgRe3MfBm/kUv4AQM1VZyFCV5oR0YObUeF0A62nqCVaXX
+	 J18fw6w7a6zW0jvTuZwbk/HLKIOp4nYFkzIUuJyheDz8Fh2+hkVqqiQZJS1Kxp7E7Wyvh
+	 2zT3rFa6D60rolIR6RCXIBAqLL5FmpT5p5CJl+W2VwMalpGan9h3wykAOa3kYBS1sgoq+
+	 Eptm1vLtT6Sana10z2/cK7hIovMrHanJCP8BHyCziiW1GdnWU//ccOJMyhIW2M/++BjDI
+	 i2/uNIbYpkmjYhjqVfDxnaMsDOSAzCJkMpexE0peZKY61iIO2wohKbShgK/8yv3DvXg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 314B71F01577;
-	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 19AF41F01D63;
+	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797150900;
-	bh=py4oT1SgTCwIZmY9nCOx8TrjzZrheRdb+9Jo8bOfSFA=;
+	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ng+QnJNAi+IaI1Zp+yLHdt7x+xTOjTUX8kFqdnLTAxHNpjv+iLtE1ifIbeYma3aQe
-	 vn6UYx3466OYZsbL6REOmYmMmYf4+Y4lc2Kk35tNYM/Jcjm2sIVTUV36Tn9RFmWFxW
-	 GDKm45NFqlGZKpzA/zaZYspOoRYavAvOyQeLB9Pu5KkVSezPL+KZazL2N41QanQodR
-	 73kDUK5L5Gqcb66Z/6eu0LlzBQO4BnN26mIdtnPI2ivsSXehNtt7OX+jEFK8sPlWaY
-	 KelE09H1VAjCum3EE/U38Pzh3S77EfSMEXIiihw+ekN/wFiDonS0IzduD7s1ExA4G1
-	 z8NogtZHv59rg==
+	b=EWw3mvipydwW7ufM/2d+N73EtkwWSfNcqELu03A81BBjqIt4c7dngZRaWj0hpG3rK
+	 ogxso43EEEC0y+y4B9ZTGk6E2TmuuCPXVtQT7BLtMoCWtwi8fMjyYfQsOC9l1pOOfn
+	 Jzqa+NLX0QR+qKtQWEEbN5+5cquexIFT4C160zmfNs3AREUXXkYSgos6M1q2he1jqo
+	 ofvzwQ/z4kJQQZVSMiUO9cTPEIDE/aYUXz4+uaf3p01XjpTaNE28QTDs0+5TSbV1w9
+	 pt+mzWKRyh+wGcyicP3NQa+5IA0Rl2bPgkxKoA+birkdL3Vm2t9T1MFFASqnU4KH2m
+	 dRWosFvWWrSMQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B270F533CC;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9B90F533AD;
+	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:56 +0530
-Subject: [PATCH 4/6] dt-bindings: soc: mediatek: Add the MT6983 MCUPM
- timesync
+Date: Sun, 13 Dec 2026 14:04:50 +0530
+Subject: [PATCH 06/11] ASoC: mediatek: mt8192: Allow a private regmap
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-scp-v1-4-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-audio-v1-6-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=1699;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=3748;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=W1j/gLnUWsfGqteHmxHoJY5GJ6LDypHMp71X/CDLBAM=;
- b=6HLaoSotwyUNdYXhY0WQaH2g90UQlKleX3B0409C+uoTt1v1CGoxy13Z6lcqYkNenFaXZzEct
- s2D1k7yGZmWAmdpVSvHp07R/HFDlfZRTfr95Q1IiDgHOWfCPZveCQg3
+ bh=b3akyuJ1nSinxKNLHERpsA3EmTH5QpHTEWLwWfuepkE=;
+ b=RaYnkIFXWfm+ER1W4hjUR/g4/AtvnQnTGgjmKXOPPpRCXvieXcfcWkKq8AqLahsQqtaT5qBM1
+ wF7KxOAjBP2DUG5J4olPh7P8uEKuzxZ06IWS4PBmbEn3FBcIn6wbe2b
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -128,57 +126,101 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The CPU power management microcontroller (MCUPM) of the MT6983
-(Dimensity 9000) needs the kernel timer reference, in a shared SRAM
-area, before CPU idle is used.
+The AFE shares the syscon regmap of its parent audsys node, and attaches
+its register cache to it. On MT6983 the audsys clock gates live in the
+same register space and are written through that regmap: with the cache
+in cache only mode while the AFE is suspended, the gate writes done
+while resuming are swallowed.
+
+Allow the AFE to map the registers and create its own MMIO regmap
+instead.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../mediatek/mediatek,mt6983-mcupm-timesync.yaml   | 36 ++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ sound/soc/mediatek/mt8192/mt8192-afe-common.h |  2 ++
+ sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    | 42 ++++++++++++++++++++++-----
+ 2 files changed, 37 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml
-new file mode 100644
-index 000000000000..ea89fba181b8
---- /dev/null
-+++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml
-@@ -0,0 +1,36 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
+index cb22de200276..c9ef63e25d16 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
+@@ -133,12 +133,14 @@ struct clk;
+  * @max_register: highest AFE register
+  * @has_audiosys_reset: the AFE has an "audiosys" reset
+  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
++ * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
+  */
+ struct mt8192_afe_data {
+ 	unsigned int memif_enable_reg;
+ 	unsigned int max_register;
+ 	bool has_audiosys_reset;
+ 	bool has_infra_dcm;
++	bool own_regmap;
+ };
+ 
+ struct mt8192_afe_private {
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+index ca955a02005b..042499929322 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+@@ -2168,6 +2168,11 @@ static const struct mt8192_afe_data mt8192_afe_data = {
+ 	.has_infra_dcm = true,
+ };
+ 
++static void mt8192_afe_iounmap(void *base)
++{
++	iounmap(base);
++}
 +
-+title: MediaTek MT6983 CPU power management microcontroller timer mailbox
+ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ {
+ 	struct mtk_base_afe *afe;
+@@ -2227,14 +2232,37 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	regmap_config.max_register = afe_priv->data->max_register;
+ 	regmap_config.num_reg_defaults_raw = afe_priv->data->max_register;
+ 
+-	afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
+-	if (IS_ERR(afe->regmap))
+-		return dev_err_probe(dev, PTR_ERR(afe->regmap),
+-				     "could not get regmap from parent");
++	if (afe_priv->data->own_regmap) {
++		/*
++		 * The audsys clock gates live in this register space and are
++		 * written through the syscon regmap of the parent. Keep our
++		 * cache out of that regmap: in cache only mode it would
++		 * swallow the gate writes done while resuming.
++		 */
++		afe->base_addr = of_iomap(dev->parent->of_node, 0);
++		if (!afe->base_addr)
++			return dev_err_probe(dev, -ENOMEM, "could not map registers\n");
 +
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++		ret = devm_add_action_or_reset(dev, mt8192_afe_iounmap,
++					       afe->base_addr);
++		if (ret)
++			return ret;
+ 
+-	ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
++		afe->regmap = devm_regmap_init_mmio(dev, afe->base_addr,
++						    &regmap_config);
++		if (IS_ERR(afe->regmap))
++			return dev_err_probe(dev, PTR_ERR(afe->regmap),
++					     "regmap init fail\n");
++	} else {
++		afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
++		if (IS_ERR(afe->regmap))
++			return dev_err_probe(dev, PTR_ERR(afe->regmap),
++					     "could not get regmap from parent");
 +
-+description:
-+  The MT6983 CPU power management microcontroller uses a dedicated mailbox
-+  window to correlate the ARM architectural counter with the host kernel's
-+  timer reference. The firmware waits for the first reference during CPU idle
-+  initialization.
-+
-+properties:
-+  compatible:
-+    const: mediatek,mt6983-mcupm-timesync
-+
-+  reg:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    mcupm@c0afdb0 {
-+        compatible = "mediatek,mt6983-mcupm-timesync";
-+        reg = <0x0c0afdb0 0x10>;
-+    };
++		ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
++		if (ret)
++			return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
++	}
+ 
+ 	/* enable clock for regcache get default value from hw */
+ 	afe_priv->pm_runtime_bypass_reg_ctl = true;
 
 -- 
 2.56.1
