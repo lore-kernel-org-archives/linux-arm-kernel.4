@@ -2,148 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAFB3606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 13:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73782606A6A1
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 13:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZJbvorho;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SfLcFaUh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M1/gNcL1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c/vsrVlv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J55yIkum
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=; b=ZJbvorho8CskqC
-	B1NatpUad8E+6mkSkAguQwOn4m1cz4SVvZC3uwP1VMjnTjbE8+M1Yp18dM+QEuy9zksqv/hxwkPOl
-	J//v7X9siTObRWs3Nfha2syzm5f9zgSB7IMHnePZrYSO+GHOYyEGcxUbu8Bf0x8ylfxYMqO5dGiF5
-	N2fz/RWkT6eZtz7vLIZ7M2eGyGijq6S+qAntMMuKapxUtJPshxJK9iPoipMkkdvhO+wpbaUuel2fh
-	rw/6CpFn0T8JDXS2w73OnKmWwwGBlL5M0I0nJQ35zxrvIqnWQdgx+P7fgZQ1VHl/+gMLnGEd2rWzo
-	IjERqMxD6sZL1dDzCWNg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=; b=c/vsrVlvPnYtelCK6V6WpAruup
+	G98gRhRTiuas/cYrpCiFdP6dnUaCZQcvYkCsv7axW/JwQkgyfVtW+2UF0I1ItxNHIS/jTwpMPObkq
+	LKJXM7LSU3nlCts7j/2anYSRWG1tD1PyeOg2bAFmCesv6Ci0bS8DJFcFxQTl28VTAHfYaDqN9TC3w
+	woptqFk/uGHaqs5kDr/qrSKUThjuHSE2QQtJEfLX1bksUZV0X7zcyIWOwzghYGeZYLvPfyc2q3lRX
+	w3txU7WCFwpmYEA64lYVVozUrCFc0iqkvThbaRPvS0/jd+KpwhmpUSh6M5b5yomHBPnzF/BhWiZeV
+	axcbcudQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjvt-0000000517g-4BvM;
-	Sun, 13 Dec 2026 13:48:10 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xcjwe-000000051G4-1DVY;
+	Sun, 13 Dec 2026 13:48:56 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjvr-0000000516y-09yP
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 13:48:08 +0000
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaOl33100636
-	for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 13:48:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=; b=SfLcFaUhOqFmkwhI
-	Od8JL33IMP5UAnO6rXxKaGhEIj6fY0mBmS/du/0L8jE+s9+aF1Jmx9U3p1YfShNY
-	eMW2lxgwvyB41xobenXYAymX8NMMrPoi0FicaUjIVArMSjZniEkehjPTp3AAW71k
-	BOSu7WnL0FavsnXC1b2CAnDjxwzL1lpAEs+4ht0WTmYIi+F7b1CMkVtyOUh8qD52
-	JtS25SOZSIQJUedEjlLyQUIN8x68hioieO3ABR/7HolfDViPzcCX2u+5GDhx6QBT
-	oo5cWcfjkZg+3Vk3GMtfbzI080uOVbw9S1AcW9JapsvPFJYja/XPv4bwAdvjAqn1
-	T6oFIA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjntsc5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 13:48:05 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so1327573a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 05:48:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797169685; x=1797774485; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=;
-        b=M1/gNcL1lklrjDPWj5Q1gZR27AiVOyH0VY9rsH/q+Buena3xcQeaxcI707cun0abFn
-         GTch2O5zKEwATcrLjoHx2CvWP0ADxJ7kk6rqokj+qTuBjwpLxI/xpHGcf9Mey6xutByt
-         ObEj7O4UN78pvUYs/4IPfNfBTREyQG+wZR4ekcqQpuN1g7N79DCX2oZ5Tu9O4/tui5N0
-         hERDVmz1NKlvtm4pfFLgOBKNOymdbg7Zdhc2yhKaz17kZC/81sFCsm7qwwYk1+WCHlGm
-         7ozkBfKbcvXTmuKywFUV+CsRu9wbxwlWewrADEtm398RO90qYI9jplphGvxHuN6ml0DS
-         t2QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797169685; x=1797774485;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=;
-        b=q0khMdE9BdJ2KAeExlmvDDhsJ0pzTp/ET9XyZA1Tat88VKmt9qNQW1yLB2+hZk4Q+9
-         tzopEDg5c7/jNTOU6QpCD3ZdvR+9am4ckznMgA1/4iDnQADXZ5c6dhuoUDKkuql/QjxO
-         yJJffLxnPJuL39XHLepNLpOgYH0pcd3jcWf5SGABcALR4iaZKKD4WHlRAwk4Vy+Ggc4Z
-         p3l/tcAwksANOUBPpFGJOn+qesYR5S+umRODLXXXsexDlLTWRpaY4MIhDvIuVKlp4IeF
-         drrs96wMJijCyvZ7OqMzsHhp/RPvDCxDHR+uoiFEBVnZ7LKzA1hrSVtVFWd8zuie2mZF
-         +SLQ==
-X-Forwarded-Encrypted: i=1; AL+hErGIa6O08BR/CdUqwSBRGsiHxwBerGh3YWEHphgEjlYWxbC7aO/N4757troMkrEDVO7H5WCsjZm4K0PgjjUa5wOT@lists.infradead.org
-X-Gm-Message-State: AB4q+uHiYg//lLkxLk1XSe9m/kG4sDEgezSkTep4oiIp8FzfnCdR06Dw
-	1EHkDh2IeINbHWTnibaqlpgWoZT473xCFvqo32jJxvvh1oEaoabgfU6+gO+BdSlMgxFyYNJWhLX
-	d1K5+jB2OlbrT3cndEGW0q6kx6LDENu2pgyDtizZ9HDgUhoyi2wZBg+sMLtIChnwQM8iSQ/fc+h
-	RfDA==
-X-Gm-Gg: AZFdTZfAdr6Ib0FJt6zFTCpox8Fuw6R2zVklG+USdsoLvD/eW4J4UnvOMHqzkEqZ8eK
-	6U+9VYyd5ay4Lqg52dor2XSQ7/PFnSRBllXXUI7DIe1C7p/KaNgEESimC0stYWy+3sHVOWQ/ins
-	btkFelM9upNpJ/n4EyZibw6D/6LHaHpEP/aa0jNN+Iusuj9/bN/ELRnfKgU2hLjD2Jrh0+bam5R
-	7wz9/g46EoBXN+P4gJnDOFXbE4/3cGH1oYFMt1yY4YtBdkItUxBC1Xfhlp1SIE4vaiTi+SbjOba
-	KZQuzQn6FI//W0H9jBvn5kksfbqkJoTyiGBigWHcOGEiuTlDhjSIplrNfvz79Zo1jYrgGtfRk/I
-	vShekeO8FToLJC//Kc32WSgRpp6VLvD0tQ2eMqcyaJAk6Mq0fpUcmuL3ruqBV8KkwetpNrVFTm5
-	pdOvyb/J1sRxj88/ojA9/L2GG7mRmBz5w=
-X-Received: by 2002:a17:90b:33c5:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b8ea00fa36mr2527396a91.21.1797169684908;
-        Sun, 13 Dec 2026 05:48:04 -0800 (PST)
-X-Received: by 2002:a17:90b:33c5:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b8ea00fa36mr2527361a91.21.1797169684283;
-        Sun, 13 Dec 2026 05:48:04 -0800 (PST)
-Received: from [10.133.33.27] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm12169409a91.15.2026.12.13.05.48.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 05:48:03 -0800 (PST)
-Message-ID: <43677024-a156-4aab-a069-0b058302f02f@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 21:47:58 +0800
+	id 1xcjwc-000000051Eo-3IE6;
+	Sun, 13 Dec 2026 13:48:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 286BA611C4;
+	Sun, 13 Dec 2026 13:48:54 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797169733;
+	b=aViJ17JroN5qAgP/uBeSgKZB1qBi4TxgVhwS32nL58BLEjdcgr5QmQnMEZs/wurzW4lN
+	 DwnVVA6s7787GtNnFg7uIep1rMAMTpovBrbdHTDnYvz3e3lb2A6pmoNkfkcTRZybMjdxA
+	 c1HjhxnjCUXmInpaQd0TAUWZbY02h5Ohn4v8erz0TVRz3lCNzIJlpr8aLBaiNUJ61VkdG
+	 G3HO+1NTZVMZEEX4c+1XKy1J6yNRRoF4uwlMh4JqU0GmRc19iMs4uysaEjjq8eky0NARr
+	 NNB6FS9n3ySh8VRKBg6dW1eSOLkXW6sqV8bPVW1FwJB5rINaKOzlTESG1DbAXcNYAPQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797169733;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=;
+	b=qSo42ME877C3Ff1IfDlQ2bY4+yYc9BeT1EO++Y/jPmcKiuMOqZQME1oe+AH3aqc3lrNR
+	 gaOxYoXumRfn7GvP+DqoGxF055WVoLQXUF5GKfWVkTGs+efq+q1i5poJkoiTUx4jDKni2
+	 vWfT7YWK1PwdTTC6hmnBKOQRlQht246bUKF0Iz/f2+IZqgWCSQAtsnEhdf8pVFkkuppI8
+	 VlZHwoJwpyKAGAG7kN/DYCUXygHLgAzVtjq7wIBFl2o155UQpqrdjcr27uLkTqQQ+52rX
+	 XpI8c/Eme1Wg2OPaVoDHkfApcRUATj56qY28fWweT44z57Twr8uVxncvmL8H198XcPQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 49F861F00936;
+	Sun, 13 Dec 2026 13:48:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797169733;
+	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=J55yIkumzNOvKD0TCSKaelfUuyafrAHkLfc+SAAqhYHzt6xQMOkYT3oZLdDt9TxLk
+	 Qn1AX4idflk2rdItCfYvKn6oSpQYBHaRTLrUMlJQOQ1ceoEeTRpYUN6FnDNb1pLrMV
+	 OgUw28wQliOG2sgscnAoHeV46j9SgeG3NF9zlV3sKQCTCBuEjCLXOy/iWS1ejzJsO2
+	 g/QwQsHR3HvEu2eBwP8n2dl5gFUzM/ikaqn9CSMat8NCBjNyMQX4TwVnv/oySFBbca
+	 ilyB0+CVX211hFiBM2B1mfB5eXCIKirn0XigJ3SSLVBRum90e9zMvoOc8wyi/AaBre
+	 Sb6ct4QL/A9Hw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CCCE9534D3;
+	Sun, 13 Dec 2026 13:48:52 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Sun, 13 Dec 2026 08:48:52 -0500
+Subject: [PATCH wireless 1/6] wifi: mt76: usb: do not mark the end of an
+ empty RX sg list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq: apple-soc: release args.np after of_iomap()
-To: Junlin Li <junlin_0118@163.com>, Sven Peter <sven@kernel.org>,
-        Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261212105501.82997-1-junlin_0118@163.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261212105501.82997-1-junlin_0118@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-b4-disp-dc649372-v1-1-3dd14fffb92b@proton.me>
+References: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
+In-Reply-To: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
+To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Peter Chiu <chui-hao.chiu@mediatek.com>, 
+ YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-kernel@vger.kernel.org, 
+ linux-wireless@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169731; l=2251;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=eCawb6S1lp5l1kAjqVSSgxHbe2V1IC6kHbQt1PZ0BQI=;
+ b=kkoxa12SQLEoIk0tbBkCTNVQE4k6mnLGWSyPGP330nmsuYP/AwJkRY4o0pMl6ZMA1CcrOxJjx
+ y38oyyNnFa2DpF4za6B8RDoZhkeDrD0NbjCydWy9fi7TE6FlpKMIyH5
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA1MyBTYWx0ZWRfXxylUsQEiiksq
- E4spbPe9VLKjZTEXdllBeFiVGoZavwzQ1zfQQp1MQwFq7Qwp/f34UqWXRF1WM/dXkl4QgCmr5rS
- k+/s6tQDo2i5McMbdlWFp7ooglLbwe7qkam0BvQkh0SZsHow8AJ8VyC07Rfa6UIYX5jK19Xgaeh
- qlhhd+2JTIMsbNViWBAD3aeF9PfLaZaJ3A5lSTkHibLxN8el8ZN9wVAHRH/aTpEuhpWmKlpqsck
- 6llMwu02LEJkxEL5GHOo8AQHJiX3lEBisU5SSVqX0XeD2EiXRSzR3fL1aPKIEELGjTeyHCE5Anx
- hU7COMqwLC6fOvjvyz5hBpy9CKyZLIfqx3mlrXIeo2NMc0/g5Heed+Ex3U7m4MKHRAXcNQwwUZi
- DabwJIXT2ZEUS5sxg4X8bf1Asj8N/4eOsMf7HGt33076gRRXifM585JW5YTfqfVcjl6bUU07Pvc
- zfHMo4wt4MUsjhnzXyQ==
-X-Proofpoint-GUID: 5rP3Y9q_ZxIuw78JIf1NAH1_4CEm8bbZ
-X-Proofpoint-ORIG-GUID: 5rP3Y9q_ZxIuw78JIf1NAH1_4CEm8bbZ
-X-Authority-Analysis: v=2.4 cv=V/joQuni c=1 sm=1 tr=0 ts=6b1ea215 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=Byx-y9mGAAAA:8 a=EUspDBNiAAAA:8 a=exTuIojHiOOF71P7otcA:9
- a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA1MyBTYWx0ZWRfX+Rdcg7ygbGgU
- zagDPZ2+1sr8N7ojAbWfZomzBP9nTOlHSnGWSyxh0OxktoakRSdusRuKA8hO+cd91KUfX8d1PRX
- 0Ox6QIhHXLlrdhjtdtkGJB8iNFnFdBg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 impostorscore=0 priorityscore=1501 spamscore=0
- bulkscore=0 suspectscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130053
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_054807_086839_F19EFAC9 
-X-CRM114-Status: GOOD (  19.97  )
-X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,71 +112,69 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/12/2026 6:55 PM, Junlin Li wrote:
-> apple_soc_cpufreq_find_cluster() drops its reference to args.np via
-> of_node_put() right after of_match_node(), then passes the same node
-> pointer to of_iomap(args.np, 0).
-> 
-> Keep the reference until after of_iomap() returns, releasing it on both
-> the !match error path and after mapping.
-> 
-> LLM assistance was used for code review.
-> Runtime testing was not performed due to lack of the required hardware.
-> 
-> Fixes: 6286bbb40576 ("cpufreq: apple-soc: Add new driver to control Apple SoC CPU P-states")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Junlin Li <junlin_0118@163.com>
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Looks right to me.
+mt76u_fill_rx_sg() ends by marking the last entry of the sg list. When
+the first allocation fails, the list is empty: sg_init_marker() is
+called with a count of 0 and, since the count is unsigned, marks entry
+UINT_MAX. On 64-bit that is a write far outside the URB. On 32-bit the
+index wraps to the entry before the list, which is the end of the same
+struct urb. It happens when the RX URBs are allocated at probe and when
+a URB of the main RX queue is refilled.
 
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Skip the marker when the list is empty. The function still returns
+-ENOMEM, and probe then fails with that error.
 
-Just a note:
-The node should come from the boot DT and stay in
-the live tree, so the early put cannot free it and there is no
-user-visible effect today.
+Fixes: b40b15e1521f ("mt76: add usb support to mt76 layer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Test setup as in the cover letter. With scatter-gather on and one page
+allocation of the first fill made to fail (fail_page_alloc with a stack
+filter on mt76u_alloc_queues(), then again with a test hook):
 
+  before: probe ends in a page fault with the instruction pointer in
+          mt76u_refill_rx() (mt76u_fill_rx_sg() is inlined there).
+          With the hook the fault address was checked: it is the KASAN
+          shadow of urb->sg + 0xffffffff * 32
+  after:  probe fails with -ENOMEM and prints nothing else
 
-> ---
->   drivers/cpufreq/apple-soc-cpufreq.c | 6 ++++--
->   1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/apple-soc-cpufreq.c b/drivers/cpufreq/apple-soc-cpufreq.c
-> index 7c50ce74f..63332f8bf 100644
-> --- a/drivers/cpufreq/apple-soc-cpufreq.c
-> +++ b/drivers/cpufreq/apple-soc-cpufreq.c
-> @@ -220,13 +220,15 @@ static int apple_soc_cpufreq_find_cluster(struct cpufreq_policy *policy,
->   		return ret;
->   
->   	match = of_match_node(apple_soc_cpufreq_of_match, args.np);
-> -	of_node_put(args.np);
-> -	if (!match)
-> +	if (!match) {
-> +		of_node_put(args.np);
->   		return -ENODEV;
-> +	}
->   
->   	*info = match->data;
->   
->   	*reg_base = of_iomap(args.np, 0);
-> +	of_node_put(args.np);
->   	if (!*reg_base)
->   		return -ENOMEM;
->   
-> 
-> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+Before the patch, the same fault happens at run time, when the first
+buffer of a refill cannot be allocated. Without scatter-gather, the
+function is not used and probe fails with -ENOMEM before and after.
 
+The 32-bit case is from reading the code; nothing 32-bit was run.
+---
+ drivers/net/wireless/mediatek/mt76/usb.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
+index f6464315e374..5da342d21a42 100644
+--- a/drivers/net/wireless/mediatek/mt76/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/usb.c
+@@ -361,7 +361,8 @@ mt76u_fill_rx_sg(struct mt76_dev *dev, struct mt76_queue *q, struct urb *urb,
+ 
+ 	urb->num_sgs = max_t(int, i, urb->num_sgs);
+ 	urb->transfer_buffer_length = urb->num_sgs * q->buf_size;
+-	sg_init_marker(urb->sg, urb->num_sgs);
++	if (urb->num_sgs)
++		sg_init_marker(urb->sg, urb->num_sgs);
+ 
+ 	return i ? : -ENOMEM;
+ }
 
 -- 
-Thx and BRs,
-Zhongqiu Han
+2.56.1
+
+
 
