@@ -2,61 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C27A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D056606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OFr44n3E;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAxSgVB0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kvq3tfrX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmQa3mOc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=97qmU8e5hBy+4UqlzJAFdXidvQZSGo5ODvqgWRbYhR4=; b=OFr44n3EON1jF5
-	LrgTRjg8mL5TbsKpizOzKlIey7qKEuSBBzb0bElBqDyWWb9hqt1/cPH2FqL1dgDes/NIGkw6+nSNG
-	39PRY7uuX32wnZAbZTlUtlWEUbR86VprjkVssuA4dfnM3sJ0Uy+OiXuD0lew6EqpxxSARsPWB4k6b
-	Xk1IkJBswLxk349AUAwBovleb7E6Z8gJ/nMRS9XwcoxVwaJ3HhhsdRejuN3zfvLr63F4NehNZ12V0
-	0/ECVLU2llZ01vZxXwSBzDtmvyH4qQbKHjKQGEjhTf8cWuvriJKuljBYF3KonZkW3xSuplNtwICnQ
-	vENfSOmGqsP+nKvLuETw==;
+	List-Owner; bh=FW4Y7N77+kYd7Vdm/bwVaM5OI0QyleZO4aneNACjaXk=; b=Kvq3tfrXRlDhs8
+	50c/JE/TQLgll/PHiIeF6DarN4QlspfhwwinsUgiPnHLYGtxeWTH/hnF08Fk6A59Ncq0qkrS4tSOU
+	Y7DoVIbjQcuu/5gJN/v6LZDrrhFvIUZMmK4GKDDGG7EOgEVPVRw0ymG7eRMaLH4Hbqk5DUCBw96Vx
+	sKd6JyKCm/NvwE6GEHE26be6nqcZ/AZ5rBrFe2aqfTYI17hsK27KYd7NKgR97OHAUZBp/rJkDiyAb
+	fQYjA8neHxZXl+NO7PREmiROwvHcxABqL79O14LnKluqaGYRhaZfTf8CvAs7OHyrxq84AQNAUO5a6
+	QosIP+uWEoT4G1BVQeoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0M-00000005eMh-2D1E;
-	Sun, 13 Dec 2026 20:17:10 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcq0O-00000005eQg-05zW;
+	Sun, 13 Dec 2026 20:17:12 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcpzq-00000005e89-15aE
+	id 1xcq00-00000005eDS-2zPd
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:38 +0000
+	Sun, 13 Dec 2026 20:16:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B1014609FE;
-	Sun, 13 Dec 2026 20:16:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71391F01562;
-	Sun, 13 Dec 2026 20:16:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2A71A60D8E;
+	Sun, 13 Dec 2026 20:16:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3381F01565;
+	Sun, 13 Dec 2026 20:16:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192997;
-	bh=97qmU8e5hBy+4UqlzJAFdXidvQZSGo5ODvqgWRbYhR4=;
+	s=k20260515; t=1797193007;
+	bh=FW4Y7N77+kYd7Vdm/bwVaM5OI0QyleZO4aneNACjaXk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hAxSgVB08KyRGZVgEfEZqF71dsPVbbbMdw284Tt08NnBxXv2NhbuKr03OTh3Qbpvc
-	 SKZwi1WlzVopupnYhZD7zt7PMhyy7FIUgfF5RyGBGLPODKwVQLPJM3dyDmGvcb1cGB
-	 UVAXhjhVxPLAxqfprGsWCDbZGOwCjA1s/pVZoTMNf/idOrySVPNZGOJ2zLG6kANh+8
-	 zlZuJqEFbTcSxX/Y/jS6yF37hd0jB6vB+xiyLW0DPJCoHpT00+D+NdI+YsQ5KQVs5D
-	 C0wjkioTvVwpLYl/8oGUaPwMHx+b+Og6V18A9rnY3BkoDImXbypepD9nYi9bCRKohr
-	 es9plQm4NZNBA==
+	b=jmQa3mOcD4G0kHfJ2Wr3AsIhQSZGC8+wL6cOQ9KZpF+zru9b1eCvN1V2mUxPF9d//
+	 HlduXg7LSMjKB3hGPpK7Ii+uSylcxHstyWtJ2ToeCYpV/eTXgBswYN6b0EX9rinitv
+	 egOM3/zpAVtaroTqbhA4/ywQNIN4tFF3D3VX/iGuZvW7PqU3GzqQc4tWVdY5Cyrqvt
+	 gq1f+82fJh3PuLahlW2oVYExQ9A0BoohH1qZ9QxbV+oDHadzX5jnA7x0XNYhwRfsuZ
+	 QFxZ61Fp5iQdTHd/n4fM8Swf9KE79p6+C6D4CKdGgKZznhsuZXCBSNUBCGJJ7Yx6sT
+	 xCRyqe8bcPSXw==
 From: Will Deacon <will@kernel.org>
 To: catalin.marinas@arm.com,
-	Ping Li <leeonion.muyu@gmail.com>
+	shuah@kernel.org,
+	Long Wei <longwei27@huawei.com>
 Cc: mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
+	broonie@kernel.org,
+	kevin.brodsky@arm.com,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: boot: handle all compressed image formats on install
-Date: Sun, 13 Dec 2026 20:15:38 +0000
-Message-ID: <179717940225.1330944.3732323018532656639.b4-ty@kernel.org>
+	linux-kselftest@vger.kernel.org,
+	hewenliang4@huawei.com
+Subject: Re: [PATCH] selftests/arm64: signal: fix inverted feature mask in diagnostics
+Date: Sun, 13 Dec 2026 20:15:42 +0000
+Message-ID: <179717327784.1220835.15506589780180184584.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261119041945.3624785-1-leeonion.muyu@gmail.com>
-References: <20261119041945.3624785-1-leeonion.muyu@gmail.com>
+In-Reply-To: <20261114081013.964933-1-longwei27@huawei.com>
+References: <20261114081013.964933-1-longwei27@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -79,21 +83,23 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 19 Nov 2026 12:19:45 +0800, Ping Li wrote:
-> "make install" installs the kernel as vmlinuz-<version> or
-> vmlinux-<version> depending on whether the image is compressed,
-> but install.sh only recognizes Image.gz and vmlinuz.efi as
-> compressed.  Any other compressed image that can be built and
-> selected via KBUILD_IMAGE, e.g.:
+On Sat, 14 Nov 2026 16:10:13 +0800, Long Wei wrote:
+> When a testcase is skipped because an incompatible CPU feature is
+> present, test_init() reports the feature set with:
 > 
->   make KBUILD_IMAGE=arch/arm64/boot/Image.lz4 install
+>         feats_incompatible & ~feats_supported
+> 
+> That is the set of incompatible features which are *not* supported,
+> i.e. always empty, instead of the incompatible features which actually
+> triggered the skip.  As a result the diagnostic prints an empty list and
+> gives no hint about why the test was skipped.
 > 
 > [...]
 
-Applied to arm64 (for-next/boot), thanks!
+Applied to arm64 (for-next/selftests), thanks!
 
-[1/1] arm64: boot: handle all compressed image formats on install
-      https://git.kernel.org/arm64/c/8aea7ef6d6d6
+[1/1] selftests/arm64: signal: fix inverted feature mask in diagnostics
+      https://git.kernel.org/arm64/c/a324c2911f8b
 
 Cheers,
 -- 
