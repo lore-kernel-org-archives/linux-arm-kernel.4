@@ -2,66 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF7BC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFF0606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YZzPtIiD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHotqles
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nu+la8jb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqGM9KqB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TabfWEwbUh1DuGZUtNHgRFqVS43AjDuftbxJWB8Vk2U=; b=YZzPtIiDIqtX7i
-	tUTiXfvgQzmebSVj7PKCdrLzpMhLubFQUoHDwH4FcdE7Off2AB3liNnsilKhNdG8P+7oE/yhmbUpE
-	a7oTdTgqJPzOxd14w7EHJ93aSxT8ArzPrFktvZ7PjLMNVXCpm32eeSR3DmTwu/6jkAkks0K6K53Bt
-	PahgZY6nqAFEgG/g7+49s+6qO7Ai/cnCveA4+qhX3abQBNf163/KiN7sMBvxIKcz32yrdN5R+GkiD
-	NFBLipFSWRV6i39N+DmrU00L7/ggTz1XzH24PjXX76rfOFS4pycKBp9AIu5q2nJv0d7iue4vroxlr
-	ma2F13i/nNjaiIsKdwxg==;
+	List-Owner; bh=RDUCNEPGLZsiJ6EfktYBRPrCEq7YlyMHgjvTQvOeXyQ=; b=nu+la8jbAe+7WI
+	DSixBA3EEZ+VWziwavGJVNHH0LaQeWYOV2wlN8zH4zislCz1zsG7R3QF2MPRg08pSBx8poE+kJZEw
+	LLpjAHm/oGotQK/hIIKqQlZNnf4Y5aw8N/lLJDI5sNqG9fYHR0TfgJrifhLDmNYscrri3vOibVFNB
+	6vvhesCcbmqB8JLnZ0fkkbKlJd7yS6wBQAeO8x/kVYBIj5hp+06kIKYX0HlRevmUu06RdkoTnHtEq
+	PwWANdtcQ45nVzTa/6DVL+soBS2QhfXZaDb7BLEiBQJeUcOmfsc1ustCMq9XHMNXP3ZU8pU6aXeVn
+	XHxKbqwS+n9K1Tp1uEKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq1c-00000005gJH-3uYo;
-	Sun, 13 Dec 2026 20:18:28 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcq1d-00000005gJT-0IJv;
+	Sun, 13 Dec 2026 20:18:29 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0R-00000005eYV-2SDj
+	id 1xcq0U-00000005eeV-0JWh
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:17:17 +0000
+	Sun, 13 Dec 2026 20:17:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 02BFC612E6;
+	by sea.source.kernel.org (Postfix) with ESMTP id BF75A416E0;
+	Sun, 13 Dec 2026 20:17:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA101F0157E;
 	Sun, 13 Dec 2026 20:17:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4251F0156A;
-	Sun, 13 Dec 2026 20:17:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193034;
-	bh=TabfWEwbUh1DuGZUtNHgRFqVS43AjDuftbxJWB8Vk2U=;
+	s=k20260515; t=1797193037;
+	bh=RDUCNEPGLZsiJ6EfktYBRPrCEq7YlyMHgjvTQvOeXyQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gHotqlesoeABpWZFcI4UrdT1NYVa0h1O1QSJcn3GjSrqX5Xa045zHUhJbVbqdJ8O7
-	 6xTpkXi7DkukeFQjs1nq509H4xbQ2PsUH5Hlsrp1dqRCX45IO54xYQjp+g6stwSwLX
-	 lgGEe3QCDQLuTXV2zu35NgdOzDDL7xlfp8CcFhp7DxcP76sINj6pjvkVvO8EfhGcJZ
-	 gGR55vX7toOyKJY6Z2stL7rp61uthTsu1nNoEglWBr/kUiFjUr8NBLa+qAxXzamn1F
-	 1Q0LILvT/nhVuwXx6SGkZQMz+ED3ctWynaoWEgsZpbWRzxKm/dxOwhmTsYEuqlMgPo
-	 uEnl4pbo/qjOw==
+	b=MqGM9KqB/TUCE/iV5DKOSvk2zTzVFGHQtnnwn1z4Qw1OA4p8mBgqD6MTOuz3nRaUQ
+	 doNE2bwzHWe8W727xsePjmautBTATefOgkS4YSh/lQBQCoJvqLSdTFDIMnXJCGSFd9
+	 zgTX0WEeTFOMdl+koEJP3TExpzUhPEJXCcaP8kDYkEUeNcH28ri1cR2uYwya0mz62D
+	 kA2xOceHcqlydWoY+xvMcgmsw68nFo2thjIgyfMOT8lIiyHRAt9X0svGnxfS8alExK
+	 aSMTPahr9pq0IrgBHSEgqbC1mfVdCx89di2S8y+EKlJoqi+Ak+Zu/Gi3TCbwgFed8j
+	 IG/4jQT5L3mFQ==
 From: Will Deacon <will@kernel.org>
-To: Frank.li@nxp.com,
-	mark.rutland@arm.com,
-	Xu Yang <xu.yang_2@oss.nxp.com>
+To: linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Zenghui Yu <yuzenghui@huawei.com>
 Cc: catalin.marinas@arm.com,
+	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	imx@lists.linux.dev
-Subject: Re: [PATCH v2] perf: imx9_perf: correct event IDs for counters 9 and 10
-Date: Sun, 13 Dec 2026 20:15:53 +0000
-Message-ID: <179717514201.1239793.13277101280933010077.b4-ty@kernel.org>
+	lpieralisi@kernel.org,
+	guohanjun@huawei.com,
+	sudeep.holla@kernel.org,
+	rafael@kernel.org,
+	lenb@kernel.org,
+	wangzhigang17@huawei.com
+Subject: Re: [PATCH v2] ACPI/IORT: Use the correct ITS node in iort_pmsi_get_msi_info()
+Date: Sun, 13 Dec 2026 20:15:54 +0000
+Message-ID: <179717465605.1234666.5206260292928632884.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202101309.3362388-1-xu.yang_2@oss.nxp.com>
-References: <20261202101309.3362388-1-xu.yang_2@oss.nxp.com>
+In-Reply-To: <20261201021048.568-1-yuzenghui@huawei.com>
+References: <20261201021048.568-1-yuzenghui@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -84,20 +85,20 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 18:13:09 +0800, Xu Yang wrote:
-> The event IDs of several events for counters 9 and 10 were derived from
-> an earlier RM revision that contained incorrect values.
+On Tue, 01 Dec 2026 10:10:48 +0800, Zenghui Yu wrote:
+> The helper reads the ITS identifier from @node->node_data (the device's own
+> IORT node) instead of the ITS node. The value contains random bits, so
+> platform MSI setup can fail or program a wrong translate frame.
 > 
-> Update the driver to use the corrected event IDs from the latest i.MX93
-> and i.MX95 RM Rev 7.0.
+> Use @parent->node_data, as iort_msi_xlate() already does.
 > 
 > 
 > [...]
 
-Applied to arm64 (for-next/perf), thanks!
+Applied to arm64 (for-next/acpi), thanks!
 
-[1/1] perf: imx9_perf: correct event IDs for counters 9 and 10
-      https://git.kernel.org/arm64/c/e8914949c062
+[1/1] ACPI/IORT: Use the correct ITS node in iort_pmsi_get_msi_info()
+      https://git.kernel.org/arm64/c/2062fcd0acc2
 
 Cheers,
 -- 
