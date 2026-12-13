@@ -2,63 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD9D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 06:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26B8606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 06:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z20eNpb3;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mk2C8zxu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e3Tcmzq8;
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=R/7oKF8c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Subject:Cc
-	:To:From:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KYFK4gcgIooUrPTvD2j+AhoGY+zDBFGe5Yrqnkrmfx4=; b=Z20eNpb3ODTgh3yEq/ZP1BmYrj
-	SnOaAoPc2/uLff0LrjdpzWSlhqAzcN3f03ge00dHSDPee+hxjB/fu1iLfJ53hGWu2Y1e+3THB7cKA
-	95UpKJjBatELH0po7Dy350T92rI8Z4xhw2MOqqUVJuVKwzW3FamV/HVzNdhbVsnt3Bju+k7s56osi
-	yR5ScjIj4RYWJQCfA+7YN5gnGsd3z6m/SSySRKu87TxfZgHSJZczUkoY2tucdNeYvef0UmcElhR4X
-	+Qm/TvrhdgiMwmV8/647zVV4olmWwsbvHXuAZiYj3e19sp8+XbJ+/NE1om1bfUOqrKMOdYngrEPmI
-	EEQAqihA==;
+	bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=; b=e3Tcmzq833Q2ni219o/+cFbiX6
+	CXr9jXXeRAeOgnhUGNY3Cob6/95OqDIutGKD6oRzc3y6VFtYTSdLq04SswXMKE5931h+Di4su0oLv
+	tUIW5u2AY+TSa70AXtO0oeuz04lphxf2sz2nQq3wcApscNKpN5PF2rHG9jFslMoGXqWykJEuvNzCM
+	3CoD50wvYhJydZQGJ9zt9O/r7UD6FWFWp/wPRbp+uOZ7mzYu9khnhm1uH7c5Tv7LpUkUihWh3eINt
+	IXVy2artuoQLR46Jm6B5oQAxB0hSva+jRGaE4Nw+cN+t0EEEiTMy3+eIibFq8epDd5NgcaPBPsXBH
+	N8OptbMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcd45-00000004133-3Osg;
-	Sun, 13 Dec 2026 06:28:09 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xcdHT-000000041sX-0ixz;
+	Sun, 13 Dec 2026 06:41:59 +0000
+Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcd43-0000000412i-1RJg
+	id 1xcdHP-000000041rR-3Uya
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 06:28:08 +0000
-Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E1EA0229;
-	Sun, 13 Dec 2026 07:25:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797143118;
-	bh=Z64Eu4CU0GKj+fFrC8iXauZxrfJg2+QejKRY5FmhLbw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=mk2C8zxuaZqrIluFJwEjqGg3/QwpA50gen5S3z8PRybainBoqWwwIV1w6eRNMf9pi
-	 nzxTBhu6lbtnUtu5DjNWLqhRqEgak8RO/TS76gmkwX6OyaFsikB/gnLtOReezTVIJE
-	 Shzwb+qzaV1xYqVUMVUMtJIPKwqIV5PqwD/6EkLI=
-Message-ID: <750ec25f3882ac13cad7fd7129851abc@killaraus.ideasonboard.com>
-From: laurent.pinchart@ideasonboard.com
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: Frank.Li@nxp.com, martink@posteo.de, rmfrfs@gmail.com, kernel@puri.sm,
- bod@kernel.org, mchehab@kernel.org, s.hauer@pengutronix.de,
- kernel@pengutronix.de, festevam@gmail.com, imx@lists.linux.dev,
- linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Wanhui Fu <fuwh1120@163.com>
-Subject: Re: [PATCH] media: imx7-media-csi: Fix video device leak on
- registration failure
-Date: Sun, 13 Dec 2026 15:27:56 +0900
-In-Reply-To: <20261213055104.940957-1-fuwh1120@163.com>
-References: <20261213055104.940957-1-fuwh1120@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	Sun, 13 Dec 2026 06:41:57 +0000
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8801640E00DC;
+	Sun, 13 Dec 2026 06:41:48 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id EXJFmNiEDy-u; Sun, 13 Dec 2026 06:41:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797144105; bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=R/7oKF8cS1RtfsSucgLu4JvzuxPEkP1OrVly/N+d0UteagGWsaoe8mW6zSLJFZO0F
+	 pIV6R152QxAoDod3Ao6Zf3knZJOZW2oeGRBjJ8KQP6u6gkTwWJk5risIM7OlgLaq+8
+	 nsla4Vi35aIRMgAMZYiquyvp3Z5N13qh6NR/QKtVw45tEgPBEqsPIA32NIKLOMSoc8
+	 92KIMX/IMszYOYD9nAyJcqZUDWSxn+Dxg+h0cHhquUmLO50Lq7gE3hEobOkxFFnJVV
+	 lDtagrV1OfHF9w6pz1VulJAdF43MFxc3b1nKqVokqdkIM/j4ZvQKdZczkxuwTAD1m0
+	 qqfENw+50dvZ/bPTR2nnqebnv5mWz5sN78kFx9eheVSGKx/I8KpvKxmwu0RGRa/qUC
+	 /bFeIaglP4n/RpB/ASV4am0SJo3rHEHQD8z1qI/MxBoDgEOKWhL06LKMTphXxXjX1h
+	 VXljA/uw3PZ44kF1AZBMmFZyqIfx9dMxeS5l1lciWtD4rFuxRJCMV8bFuvj30d4au2
+	 B1gXGQwoxR1CcqBRBwbsz03wsQFImLAVJKhajE6vNeXH73srYaZs74hlUI71iFcSc2
+	 OJzqmGvEGw6Dv5IcweQ7SFLHOLuqXHYJrx7Pqkl6lAlNjHNqqUCv3Aix5J6b+zLIDS
+	 abdQehNnL2VtfX8qrXXpjpIc=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 618AB40E00B8;
+	Sun, 13 Dec 2026 06:41:02 +0000 (UTC)
+Date: Sat, 12 Dec 2026 22:40:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5acxr5ra33.fsf@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_222807_610014_0B81F9BF 
-X-CRM114-Status: GOOD (  18.35  )
+X-CRM114-CacheID: sfid-20261212_224156_392998_384B5CA5 
+X-CRM114-Status: GOOD (  10.22  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -70,77 +119,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
+> The followup discussion suggsted always zeroing in the backend as the
+> simpler approach, with a separate API for content-preserving sharing if
+> needed.
 
-This is an automated reply.
+What about those who do not have to or do not need to or want to pay the perf
+cost of zeroing memory?
 
-You have sent a patch or bug report that appears to have been generated
-by an LLM. The commit message, code and/or problem description show
-little to no real understanding of the issue and changes being proposed,
-and lacks adequate testing on real hardware.
+We don't shove mandatory and unnecessary perf overhead down the throat of
+callers no matter how much you talk procedurals here.
 
-Such patches or reports require a large amount of work to handle. They
-rely on maintainers to propose - and often even implement - a proper
-design. The probability that the author will learn from the experience
-to improve their future contributions is close to zero.
+Yes, it should be a very simple explanation why you absolutely must clear
+decrypted memory unconditionally. However, all I have received are some
+handwavy pointers to some threads...
 
-As a result, to make good use of maintainer time and keep the kernel
-development process sustainable, your contribution has been rejected.
+So NAK.
 
-If you believe the change you proposed is important, take time to study
-the problem, learn, and develop a solution without AI assistance.
-Answering this e-mail or generating a new version of a patch by feeding
-this reply to an LLM will only result in your e-mails being ignored.
+-- 
+Regards/Gruss,
+    Boris.
 
-Please note that if your patch attempted to address an important
-problem, maintainers or other contributors can submit and merge a
-similar or entirely different fix without crediting you.
-
-Your contributions to the Linux kernel will be welcome if you genuinely
-desire to invest your time and learn. If you however persist wasting
-maintainer and reviewer time, your e-mail address will be added to my
-block list.
-
-Thank you,
-
-Laurent's mail bot
-
-On Sun, 13 Dec 2026 13:51:04 +0800, Wanhui Fu <fuwh1120@163.com> wrote:
-> If video_register_device() fails, the release callback is not called
-> and the video device allocated in imx7_csi_video_init() is leaked.
->=20
-> Call video_device_release() only if video_register_device() fails.
-> If media_create_pad_link() fails, imx7_csi_video_register() already
-> calls video_unregister_device().
->=20
-> Found it by a self-developed static analysis tool and compile-test passed.
->=20
-> Fixes: 05f634040c0d ("media: staging/imx7: add imx7 CSI subdev driver")
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
-> ---
->  drivers/media/platform/nxp/imx7-media-csi.c | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/media/platform/nxp/imx7-media-csi.c b/drivers/media/pl=
-atform/nxp/imx7-media-csi.c
-> index c6eb4cd5b0b5..3e084f2ffff3 100644
-> --- a/drivers/media/platform/nxp/imx7-media-csi.c
-> +++ b/drivers/media/platform/nxp/imx7-media-csi.c
-> @@ -1615,6 +1615,7 @@ static int imx7_csi_video_register(struct imx7_csi *c=
-si)
->  	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
->  	if (ret) {
->  		dev_err(csi->dev, "Failed to register video device\n");
-> +		video_device_release(vdev);
->  		return ret;
->  	}
-> =20
+https://people.kernel.org/tglx/notes-about-netiquette
 
