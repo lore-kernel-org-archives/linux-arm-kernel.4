@@ -2,70 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0706A606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:28:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28807606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VBYOmz09;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcTe4T/H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BKiG0g6m;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hflk9G6K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PyJN1Fr2KJDLpRlajb+gFi5bMI/VDjWODZsaj+BCOJo=; b=VBYOmz09hF01H1
-	3rAK6zQZfjqH92n/Mf4mlbnhw65/snFIkSPF7BdBwr6YBH3M7+0CBd5K4ILTPMus2fzzDxA/oR9HQ
-	iamd15S5cS9vXiBXcNQsCriA6EP8gJ/wwohnkAXelhHoPJTv7XBmh/yM0LppSnkVrEWocCQ9NtLCQ
-	gySGlOIJP1KW5Stwpc4BBcuh77ONyE1H3+TVA3uzdpOrZ2CLQT6vOAL4M1bPgkYt2jJyqJ2ds/bZr
-	2UoXYXICATdbCJXjGNHiIjfdyepduE8NsZdBYn8OQy0Hfcgk+r/Ri+cBU8YEjV65X+v+4+Ub3v24P
-	kOz/n1g29+ZvBQb8ugNg==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mTmNb33MZXzYGskwlPWTr2V//g+uHosgcNKmCLEXz7w=; b=BKiG0g6mynItvHtZTQzP7N3aQh
+	aCNrKBG6tpteNND5x4Eee1GRDisYRxzooE5LFnYDBhUFMo7VsSjSAM6HSjoRDWDinNKrawgkU29Zh
+	brtrGcbJ1fJ3Cz0HeCWY5dzd9Kbwkx4+be59DxROTYgpDRW8EpdXLd0r1fhFuolr2u4S3sCN38kbf
+	yN06Ie6eyjddIo4wlYwZnCr7n00AGSuIhAnnpUaUlFHbpMNLfLJVc36QXPgwiQn5sW6ewabeSULq5
+	CnO2osgLHgntHFTjrYHl/ZpVAYABaEErsIOlykeGkWzIuX9u5VoUveQbNIQ17ysLUqLzhLp+3FnC5
+	rnq+nx6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmQm-00000005JJ5-0RC1;
-	Sun, 13 Dec 2026 16:28:12 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcmds-00000005KMX-17eR;
+	Sun, 13 Dec 2026 16:41:44 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmQk-00000005JIP-3c60;
-	Sun, 13 Dec 2026 16:28:10 +0000
+	id 1xcmdq-00000005KMK-3N6u;
+	Sun, 13 Dec 2026 16:41:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2B3D361D17;
-	Sun, 13 Dec 2026 16:28:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5761F01562;
-	Sun, 13 Dec 2026 16:28:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 45D9740F16;
+	Sun, 13 Dec 2026 16:41:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A47A1F00936;
+	Sun, 13 Dec 2026 16:41:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179289;
-	bh=PyJN1Fr2KJDLpRlajb+gFi5bMI/VDjWODZsaj+BCOJo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BcTe4T/Hzt92NUGD+MfssAjpSD/eeE2KLeYDDBYBohXnWf7t/QrpfIBLyvwFHh7IC
-	 ItRrRRnFlI+DM4pBg9WAuVH+ymhS+M3SSmDq8koJNLjl/wIfb8XdA9X5Sh3fUi75pX
-	 sme+gveRrbjWlF2OxZhZGk6mD9c0U2+abW4wQoS6sw6GAveubFtu5gWRjL8glI7SlF
-	 EiqqL3rHMRYUJFkrkoKvGRXdtkkNSqPFRlrS+CiooxvFAQRfJABJnKe7ZZw/SPu2i6
-	 9fHXXFOtgNtcr4YTEZftmOg6oD2iZtFNf3Hmrqu/waJRXQ89tFYPEI7n6qSbqdtuau
-	 9izDV1fUMrEjQ==
+	s=k20260515; t=1797180102;
+	bh=mTmNb33MZXzYGskwlPWTr2V//g+uHosgcNKmCLEXz7w=;
+	h=From:To:Cc:Subject:Date;
+	b=hflk9G6K2zFfaY2T0/kFN2AHL2uba4g8ygx0z/NDw6J8uacWw5pD9lHsrhvlN9KUc
+	 uPJzXJugVgzaztONYAY0bPALvkG57aUgrJ2xLapghuiZN5AXdaOGYebLagXp0Kovg4
+	 nR4hXQSGG8S3z46/XHC9Bfba0zwCP2ioS5VLHP1JJAuWUTuSPA/gH/UQRtwbRTwisf
+	 tViF8yQC4c57Za5lvdRunn68YQ9GD7BEbN4qCwbkLh/ySdybYtgOCsnUT9nFCUSqgt
+	 RhsHjuxkU7s97lVIIy4TQN8u3tMpXxgylTlwjuJSWsD47rB7A3lFEwUCiRn3uRRPyA
+	 rKM/YsX4lUzNQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Honghui Zhang <honghui.zhang@mediatek.com>,
-	linux-pci@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 10/11] PCI: mediatek: Tear down port IRQs and domains on probe failure
-Date: Sun, 13 Dec 2026 16:25:06 +0000
-Message-ID: <20261213162627.3282537-11-lee@kernel.org>
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"Software, Inc" <source@mvista.com>,
+	Alex Marginean <alexandru.marginean@nxp.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Breathitt Gray <vilhelm.gray@gmail.com>,
+	Grygorii Strashko <grygorii.strashko@ti.com>,
+	Jan Kotas <jank@cadence.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Jason Cooper <jason@lakedaemon.net>,
+	Jianqun Xu <jay.xu@rock-chips.com>,
+	Keerthy <j-keerthy@ti.com>,
+	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	Mary Strodl <mstrodl@csh.rit.edu>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Michael Walle <michael@walle.cc>,
+	Mika Westerberg <westeri@kernel.org>,
+	Peter Korsgaard <jacmet@sunsite.dk>,
+	Rosen Penev <rosenp@gmail.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Song Hui <hui.song_1@nxp.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	William Breathitt Gray <wbg@kernel.org>
+Subject: [PATCH v3 0/9] gpio: Fix lifetime, bounds, DMA buffer, and IRQ teardown bugs
+Date: Sun, 13 Dec 2026 16:40:27 +0000
+Message-ID: <20261213164134.3360665-1-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
-References: <20261213162627.3282537-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,145 +95,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_pcie_setup_irq() creates the INTx and MSI IRQ domains before
-calling platform_get_irq(), leaking those domains if IRQ lookup fails,
-and mtk_pcie_probe() omits mtk_pcie_irq_teardown() on the
-put_resources error path, leaving chained handlers and IRQ domains
-pointing to devm-freed port structures.
+These issues were reported by Sashiko.
 
-Fetch port->irq before creating the IRQ domains, guard port->irq > 0
-with synchronize_rcu() between clearing the chained handler and handler
-data in mtk_pcie_irq_teardown_port(), and invoke
-mtk_pcie_irq_teardown() on the probe error path.
+This series addresses nine Critical and High severity reports across
+gpiolib and GPIO drivers, rebased onto linux-next.  The fixes cover
+bank-count validation in davinci, gpio_device refcounting in
+gpiolib-acpi, chained IRQ teardown in mvebu, pin-range error unwind in
+rockchip, fastpath bitmap sizing in gpiolib, suspend context embedding
+in mlxbf2, IRQ masking on remove in mpc8xxx, DMA-safe write buffers in
+mpsse, and COS_ENABLE_RISING bit definition in pcie-idio-24.
 
-Fixes: b099631df160 ("PCI: mediatek: Add controller support for MT2712 and MT7622")
-Closes: https://sashiko.dev/#/bug/linux-883b688b-ee6e-4096-8297-7bb6fe1df17b
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+v2 => v3:
+ - Rebase onto latest linux-next
+ - Fold Reviewed-by tags from Linus Walleij on rockchip (patch 4),
+   mlxbf2 (patch 6), and mpsse (patch 8)
+ - gpiolib (patch 5): extract the five fastpath checks into a shared
+   gpio_array_fastpath_valid() helper used by both get and set array
+   paths, as suggested by Bartosz Golaszewski
 
 v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+ - Rebase onto latest linux-next
+ - Address v1 review feedback across mvebu, gpiolib-acpi, and mpc8xxx
 
- drivers/pci/controller/pcie-mediatek.c | 41 +++++++++++++++++---------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+Cc: "Software, Inc" <source@mvista.com>
+Cc: Alex Marginean <alexandru.marginean@nxp.com>
+Cc: Andrew Lunn <andrew@lunn.ch>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Breathitt Gray <vilhelm.gray@gmail.com>
+Cc: Grygorii Strashko <grygorii.strashko@ti.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Jan Kotas <jank@cadence.com>
+Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
+Cc: Jason Cooper <jason@lakedaemon.net>
+Cc: Jianqun Xu <jay.xu@rock-chips.com>
+Cc: Keerthy <j-keerthy@ti.com>
+Cc: Laurentiu Tudor <Laurentiu.Tudor@nxp.com>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-gpio@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Mary Strodl <mstrodl@csh.rit.edu>
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>
+Cc: Michael Walle <michael@walle.cc>
+Cc: Mika Westerberg <westeri@kernel.org>
+Cc: Peter Korsgaard <jacmet@sunsite.dk>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+Cc: Song Hui <hui.song_1@nxp.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+Cc: William Breathitt Gray <wbg@kernel.org>
 
-diff --git a/drivers/pci/controller/pcie-mediatek.c b/drivers/pci/controller/pcie-mediatek.c
-index 788396fe9c43..c205737fe419 100644
---- a/drivers/pci/controller/pcie-mediatek.c
-+++ b/drivers/pci/controller/pcie-mediatek.c
-@@ -542,7 +542,11 @@ static void mtk_pcie_enable_msi(struct mtk_pcie_port *port)
- 
- static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
- {
--	irq_set_chained_handler_and_data(port->irq, NULL, NULL);
-+	if (port->irq > 0) {
-+		irq_set_chained_handler(port->irq, NULL);
-+		synchronize_rcu();
-+		irq_set_handler_data(port->irq, NULL);
-+	}
- 
- 	if (port->irq_domain)
- 		irq_domain_remove(port->irq_domain);
-@@ -552,7 +556,8 @@ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
- 			irq_domain_remove(port->inner_domain);
- 	}
- 
--	irq_dispose_mapping(port->irq);
-+	if (port->irq > 0)
-+		irq_dispose_mapping(port->irq);
- }
- 
- static void mtk_pcie_irq_teardown(struct mtk_pcie *pcie)
-@@ -658,12 +663,6 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
- 	struct platform_device *pdev = to_platform_device(dev);
- 	int err;
- 
--	err = mtk_pcie_init_irq_domain(port, node);
--	if (err) {
--		dev_err(dev, "failed to init PCIe IRQ domain\n");
--		return err;
--	}
--
- 	if (of_property_present(dev->of_node, "interrupt-names"))
- 		port->irq = platform_get_irq_byname(pdev, "pcie_irq");
- 	else
-@@ -672,6 +671,12 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
- 	if (port->irq < 0)
- 		return port->irq;
- 
-+	err = mtk_pcie_init_irq_domain(port, node);
-+	if (err) {
-+		dev_err(dev, "failed to init PCIe IRQ domain\n");
-+		return err;
-+	}
-+
- 	irq_set_chained_handler_and_data(port->irq,
- 					 mtk_pcie_intr_handler, port);
- 
-@@ -1262,24 +1267,26 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
- 	if (slot < 0) {
- 		for_each_available_child_of_node_scoped(node, child) {
- 			err = of_pci_get_devfn(child);
--			if (err < 0)
--				return dev_err_probe(dev, err, "failed to get devfn\n");
-+			if (err < 0) {
-+				err = dev_err_probe(dev, err, "failed to get devfn\n");
-+				goto err_irq_teardown;
-+			}
- 
- 			slot = PCI_SLOT(err);
- 
- 			err = mtk_pcie_parse_port(pcie, child, slot);
- 			if (err)
--				return err;
-+				goto err_irq_teardown;
- 		}
- 	} else {
- 		err = mtk_pcie_parse_port(pcie, node, slot);
- 		if (err)
--			return err;
-+			goto err_irq_teardown;
- 	}
- 
- 	err = mtk_pcie_subsys_powerup(pcie);
- 	if (err)
--		return err;
-+		goto err_irq_teardown;
- 
- 	/* enable each port, and then check link status */
- 	list_for_each_entry_safe(port, tmp, &pcie->ports, list) {
-@@ -1295,6 +1302,10 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
- 		mtk_pcie_subsys_powerdown(pcie);
- 
- 	return 0;
-+
-+err_irq_teardown:
-+	mtk_pcie_irq_teardown(pcie);
-+	return err;
- }
- 
- static int mtk_pcie_probe(struct platform_device *pdev)
-@@ -1337,8 +1348,10 @@ static int mtk_pcie_probe(struct platform_device *pdev)
- 	return 0;
- 
- put_resources:
--	if (!list_empty(&pcie->ports))
-+	if (!list_empty(&pcie->ports)) {
-+		mtk_pcie_irq_teardown(pcie);
- 		mtk_pcie_put_resources(pcie);
-+	}
- 
- 	return err;
- }
+Lee Jones (9):
+  gpio: davinci: Validate ngpio against MAX_REGS_BANKS in
+    davinci_gpio_probe()
+  gpiolib: acpi: Hold gpio_device reference in
+    acpi_dev_gpio_irq_wake_get_by()
+  gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
+  gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+  gpiolib: Avoid undersized array bitmap in set fastpath
+  gpio: mlxbf2: Embed context save registers to prevent suspend NULL
+    dereference
+  gpio: mpc8xxx: Drop stale remove callback and mask IRQs before
+    free_irq()
+  gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
+  gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
+
+ drivers/gpio/gpio-davinci.c      |   6 +-
+ drivers/gpio/gpio-mlxbf2.c       |  14 ++--
+ drivers/gpio/gpio-mpc8xxx.c      |  54 ++++++++++------
+ drivers/gpio/gpio-mpsse.c        |  12 ++--
+ drivers/gpio/gpio-mvebu.c        | 108 ++++++++++++++++++++-----------
+ drivers/gpio/gpio-pcie-idio-24.c |   2 +-
+ drivers/gpio/gpio-rockchip.c     |  12 ++--
+ drivers/gpio/gpiolib-acpi-core.c |  15 +++--
+ drivers/gpio/gpiolib.c           |  48 ++++++++------
+ drivers/gpio/gpiolib.h           |   2 +
+ 10 files changed, 174 insertions(+), 99 deletions(-)
+
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
