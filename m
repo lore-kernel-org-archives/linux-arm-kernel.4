@@ -2,68 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E408606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E2F606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 20:17:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gae54u2n;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOJ+Lxj8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ybLqUIZ7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLxh0cn7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EbW2BGnnPHDFw5RHryi8dSolUt4032hRzsKfqgvtwCI=; b=gae54u2nXyYzvZ
-	bxLnyHbsWz8QYASxnCNKUYgIFH7U4zgNH1BbO39dwx8mjs72x3KyvtQTvBJgx1DK9CH183ma6Fdd1
-	bGrgi25SZB+TFpE3+89VdkD93vIOnzVYWfSYIRg0sMefdNH3D/jUVS0dtuhk4QcUuSpJR0BYYby88
-	SvmlttHIXw2Y/GhYbXTRHb/LMDR6yL1BqjiLAM/Boz/cXXFAoCr+uokVimB0LVO3f0RklGpIOX11o
-	uLCJpIke2S2SWFWEOoX/84kXGVIZPUZCXK0aOd5DWjGKzeroTES9XmtzEFnWEKzmZCTee08KlPgtZ
-	Qe5K5qVy6qhLzn8aNM2w==;
+	List-Owner; bh=G2HfT8oXxTFq9hOFOrNOq8FXRUs1qoXYmV0gFmvzXOg=; b=ybLqUIZ7nS+GCF
+	M32AKWYWx6A40/XLWgfzY4VPAxVEgUwhBPyEAp9n+AspkNicDaqQ5ghnAdKoagBgJmhKs1QDeYopp
+	rBkEW7iv0HeRmQO3NKRBOs4lG/BBXDaAZhrfmVXGj7nqOHfXkcKECkNl6PIIgv1cOYR5cSo//voes
+	6W9HI2+Lu8wxpBdefWSyZ1kG382HMc7LPlhy8I6nL2VBtgddQW7PegbjJFIU44f8z5jm3lUXSc6jr
+	VfLUA+yrMZd3xL8N3SnSDD8V4h2aVdC0RkCXcsLrRpEEXHgkzBdq9lEja1mtIJTC74dZ4nLoNCQaQ
+	ksHS5bSmTspBEbxDziUQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq0P-00000005eTq-1oGn;
+	id 1xcq0P-00000005eSx-0I8q;
 	Sun, 13 Dec 2026 20:17:13 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcq05-00000005eEr-3O8I
+	id 1xcq02-00000005eEU-2xit
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 20:16:53 +0000
+	Sun, 13 Dec 2026 20:16:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8FAAE4482E;
-	Sun, 13 Dec 2026 20:16:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9811F00936;
+	by sea.source.kernel.org (Postfix) with ESMTP id 7751A41B0F;
 	Sun, 13 Dec 2026 20:16:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4271F01562;
+	Sun, 13 Dec 2026 20:16:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193013;
-	bh=EbW2BGnnPHDFw5RHryi8dSolUt4032hRzsKfqgvtwCI=;
+	s=k20260515; t=1797193010;
+	bh=G2HfT8oXxTFq9hOFOrNOq8FXRUs1qoXYmV0gFmvzXOg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OOJ+Lxj8nk7r7YDjYPG4U1nk+ETC/1fmXkt5ORl4C8df4sgyXgGa/BSn2iec9YoOg
-	 tZzK9hEOAibJAMnlZZ9ZTp90Vw4ZQl0823lVP2V0P8QRFBGMAfGC0UIh2hdigu6tP0
-	 5tDPhpZgSyHeM4EfNZMkvCfAcz/DVNdvCJqyidWTuKHnuPxiqsY/DqOun9rcJYhv2q
-	 g/f/hZS+FQ9LgyI7qgbL23FxOvKZ0RwLXcQsqbWGxJVyEWhYUHg5eTiayCLOBi7R8W
-	 gEf7OWmjoppNvOboo77GgauF3lt+ZeMzq2iz7np3J66dXouzSmeb17jEQKzmZV/gnZ
-	 bPWU84R5ruq0A==
+	b=fLxh0cn7dstqMNG1L1BDdHxeub15GvCe74hmcZX/ZLEpt5Ln8EX2X34Buq1icTwc5
+	 0j4Ag+HHmLRECLHSpKUak07ZbQCPFt11nG/9Vh+xUnMbXNJaEwSFizewTfdMg6/FhO
+	 xdQq3lzFAFaxz0XCkWRW+IBS6o9MUMI+aS5smKFJa960i22em5SLaUyfwNIOSYhUlq
+	 1Y2IZGqyN06Vg261dS3UhcgSM1OcNEvXRp4PcgafGLdcf7fAIszWT3SGbxCRLapJX+
+	 3dpLHTbX7Y29EZySNeDDMbQ6hDJejL69Y2F38YJSBHvZ2KuVLKxxGSz4o163csSu9A
+	 /5/+cxzqkNNTw==
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Nirjhar Roy <nirjhar.roy@oss.qualcomm.com>
-Cc: kernel-team@android.com,
+To: catalin.marinas@arm.com,
+	Nilay Vaish <nilayvaish@google.com>
+Cc: mark.rutland@arm.com,
+	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Gavin Shan <gshan@redhat.com>,
-	Linu Cherian <linu.cherian@arm.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
+	david@kernel.org,
+	yang@os.amperecomputing.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	ganapatrao.kulkarni@oss.qualcomm.com,
-	jonathan.cameron@oss.qualcomm.com,
-	trilok.soni@oss.qualcomm.com,
-	ashok.raj@oss.qualcomm.com
-Subject: Re: [PATCH 0/2] arm64: Add Qualcomm Oryon-104 to BBML3 allowlist
-Date: Sun, 13 Dec 2026 20:15:44 +0000
-Message-ID: <179717882111.1323724.13345929717068403775.b4-ty@kernel.org>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
+Date: Sun, 13 Dec 2026 20:15:43 +0000
+Message-ID: <179717995830.1338142.14885347951125843536.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796810195.git.nirjhar.roy@oss.qualcomm.com>
-References: <cover.1796810195.git.nirjhar.roy@oss.qualcomm.com>
+In-Reply-To: <20261211002150.826553-1-nilayvaish@google.com>
+References: <20261211002150.826553-1-nilayvaish@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -86,25 +82,22 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026 15:30:52 +0530, Nirjhar Roy wrote:
-> Qualcomm Oryon-104 implements BBML3 feature. However, Oryon-104 does not
-> advertise this support through ID_AA64MMFR2_EL1.
-> 
-> This series adds the necessary MIDR definitions for Oryon-104 and adds it
-> to the BBML3 allowlist used in the C1000 data center SoC.
-> 
-> Nirjhar Roy (2):
->   arm64: cputype: Add Qualcomm Oryon-104 definitions
->   arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
+On Thu, 10 Dec 2026 16:21:50 -0800, Nilay Vaish wrote:
+> hugetlb keeps its MTE state in the folio flags only:
+> folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
+> leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
+> every page of a tagged hugetlb folio fall through to page_mte_tagged(),
+> which tests the per-page flag. That is false for every tail page, so
+> only the tags of the head page are saved and the tags of the rest of the
+> folio are lost across hibernation. page_mte_tagged() also warns when it
+> is called on a hugetlb page.
 > 
 > [...]
 
-Applied to arm64 (for-next/cpufeature), thanks!
+Applied to arm64 (for-next/mm), thanks!
 
-[1/2] arm64: cputype: Add Qualcomm Oryon-104 definitions
-      https://git.kernel.org/arm64/c/6f3e066b9058
-[2/2] arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
-      https://git.kernel.org/arm64/c/55e408b64cb4
+[1/1] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
+      https://git.kernel.org/arm64/c/f7f07e6f9999
 
 Cheers,
 -- 
