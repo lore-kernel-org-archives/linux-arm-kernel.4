@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A49606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0487E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 08:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xQQaqVyt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpkLLXbF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=49Cdd6OA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK/yzJwn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,91 +14,102 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EWZ6dhA5xe3e3ax/nboT5rkvH7q5+ugPGr4av9vMN8k=; b=xQQaqVytz3NorhmdlT4O18Yw+D
-	6QkeXcOWNJFQmjB0yMyslr2USGV5a/K2QeQ6JNxLDtf+ZMYfvru4wvt+K4L13NPqNhz+DaT8StyGw
-	rJWYCWycnJD5rjlGXIEP8Gm+0XZvraJG8GWlGpSJhqZL7tq9htSi/60qgQploezhV+UJZGIlXjgbj
-	56h2FD5Ij3JPgt4xIur9BQ9wCRcoTFbBCFStrLig7U3+uc6qjOui1wPoYH7GacPW4mOAst+DvMhUY
-	hO9980eSEVlAQwlksjlJ7uw0H9i1aLa5D2St+GYceNQzoW4/O7stsMJxWiyKUAZhjUOU49XWn2uIL
-	u/eFM+aA==;
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=; b=49Cdd6OAiyBcUw+pEjdz3psox0
+	sv2ySKXumeEMTA/VXTWllrW1GYGMVkkV3ZTmg8NJyAoMeEZKnGo9gDm/dpv3YcVe8uWpp3Rd20mNn
+	FrgrQeuDL2d0cw961rW8KesPAunBvi0Mx0yHCXFVkjxwPbtWIJhBsQLwx0TRNnznQglFAJZIyBQP6
+	5YYoI7VBrlIFg9MGZcdHFZVARsr56DPR1hQ5Fv6FXrJNvO4DyPZPKWRjW0XpCNWWEggtB5Sh92p3q
+	JAZBxFnwkAOA0WW1TNmqdqBLvtmqH/AoV6GQOtnUTntrV4PpZZVdW5J3GSPyR4DvIaM49MCKqMi8w
+	vlA361BA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf8r-00000004LW5-0BcV;
-	Sun, 13 Dec 2026 08:41:13 +0000
+	id 1xcf8q-00000004LUb-0PES;
+	Sun, 13 Dec 2026 08:41:12 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf1z-00000004AtO-3jcA;
-	Sun, 13 Dec 2026 08:34:07 +0000
+	id 1xcf2j-00000004C9u-3O1F;
+	Sun, 13 Dec 2026 08:34:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C5E8E45025;
-	Sun, 13 Dec 2026 08:34:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7CA4C45087;
+	Sun, 13 Dec 2026 08:34:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150847;
-	b=CAJ2EjtTPlwWcw6dfjQyUMvzL8Bi0DMROqynryP0hNFM0Sb6nLWK0dGjv9tUY+Iy2G43
-	 VeQwazMbpfimSQlqkpK9iV6Rg6Jiybz4PCj7bFJLjbgmYS3CV92jbqei1UNI+izvF/iW5
-	 T4qgjxDzxUqMW1ApLDNNDIw0C9nHPtK6So+d5WDj+7q+sY9L06B/DX9sZe3fI2ByIIWNo
-	 B8Fpy2GBajb3F7wrhB6rggwKURxFjeIMkIUy4ihvWFZivwheBTuM+85WtUQ7H4qHrNkeg
-	 deIwzGoe7XgDg5lH4aNk7vyuCR3bXklcrAF+0ri0D9oPMdUlF91/161AiLruhHZyGMQ==
+	t=1797150893;
+	b=S6AvrEux/DTaGekw3NCS6RiyinQIksqOmT/9X8LWmKCodJwG14FMR+DaFvx3ftD5uHgH
+	 EDN3v7ESA59ntHk2GDDOsYvOOWzbqChusDZvO0MI+HBnGexPcazBfNZmra45UwQQPHmMp
+	 q/i/yyeOmoFPfGtuIhYBfGZn6X5dRkf41lSaq+LCBTBGQir/hkku6M8gTqKpBI/Kpjbyh
+	 fO6Cs9yOa9VPe+gfx2jPRuSx+cDclB1QGHxy/u3LyKg5lwHh7O2rbvSQeDInbFBFGfes6
+	 PC9Wwf+bvHtkJO/nRuloEPC2i8wlgr/2qLqlvIrVH3pQh4gRyZtL9cVyM2RrdAUrISQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150847;
+	c=relaxed/relaxed; t=1797150893;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EWZ6dhA5xe3e3ax/nboT5rkvH7q5+ugPGr4av9vMN8k=;
-	b=wbtpaI9OpUjci7rZi5xor/h1E1zehWgdVBgSbMId6MsPb3LI0lnR5iGgLlglD+fUuur+
-	 tA7/+KCQszvsHGi7p83U/p6aM3NuosPmFn2T0f0+DKqczkV9wYBRVSWaowpaW5o2leqhS
-	 Sv6lNOdrC97AT6NSzqWucQUq5XQf/YYIwr3uTDi+Y48SGSMfuLak8/+J5hwxJs5Dczpzb
-	 KrTq58luakYOPu5SRbVDlMsoBaSsHF+T9XNHqm+L3V+b7VKAe7z02QNMsT5Ai2Hu+a7z3
-	 pNvQChnj+WjL+4IwnRPTIG9doZZOUWSDyISQ9zIAUSgtb02QzJznstaYT4z8Qodqf8g==
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
+	b=n5uwB05SBjbLeQTYuVxb078Rco3W90lsYfKR56U554zG2Z/3/YtZY0OIeM6GJG1SL6a1
+	 5gWG3s/Awm0Y1X6cCmCoE6SM7l0OMrAOG6sBn6cEfNOoChZTvYvHGs8CMTUK+Jb8sEzoN
+	 rbeZdz3+stdC6NrMTg7IpnaCjhzOD9FalY81BOhErRtKrWh1RTK9TPKH3joEWCRWfmXCU
+	 vi5ZPXAYaUMbRhCem/Ayq97rnd/oNllxC5RbtfzUE11C+eHJ7TMXbCy8azFPMKQDN/lWA
+	 i5mxXb6l3b3g9gNN4Nde7O0AUMhuCXsT0Pdg3iovI3F9PGYBaWzQQ6U22dYR0hKyxsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F9F61F0157A;
-	Sun, 13 Dec 2026 08:34:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A68351F01811;
+	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150847;
-	bh=EWZ6dhA5xe3e3ax/nboT5rkvH7q5+ugPGr4av9vMN8k=;
+	s=k20260515; t=1797150893;
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bpkLLXbFt4hw3qGZssNoEF1CmU9ABfx905vFQ9HlZFm3yZybYIR46pk7MaQgzO4zZ
-	 f0lpIhxSLBmnFu//yIgHNWx873yXKlHhkVw0yeAP+rx5ZWUegfm0IcgRrgKpnzT3Mv
-	 iarxqqgp/QEjaqj/uvGe1hlLlQhd+9VdXAjc/TsSeNHWYn+JhY2lz4kTFuAUVHK6xM
-	 sIt7L9BLyywQt1k5/a5H7JiFt/kGbiVGzzC7vJE2uHgIGXB4OjO0CNDkPK71a4DR4s
-	 p1BdY2V+RoV+TFGc9T+mmF3wn8Q8EFvqjqczCd8/2g+5gucstJKxdjlUWVqyfFgF7I
-	 3ItRgqEs215Sw==
+	b=DK/yzJwnAOvTAfeQ9/bSxtGOYjbz2vfZfR9j2ZX5OcMZ066mmwybuuosNqydrYQgl
+	 S64Z74nu679YYmKNogJIuL9FdcVZAdC0SQpOt3slsw01RrHnC7+LXZjP5w8zhCxXNq
+	 EkqXT4zBgX+b5C/+UdqU99arVvUceOYHxq6t2LSUzowH6YFJw3N0/qHfFlbtljm4Xd
+	 w3GfP8gNTHTEt/gH1DXB6+NcsPuV/1q3PHGUlLBtbfEYH86IMunHaoQYOMRwY4oyAP
+	 3uWmdRfTr/pulgaAGAitCEf9qWi+AQ4lcaFh2bhutQ+TdlkQHJpWetNasY5LymHNjq
+	 ooLBInnQ6CdUw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C6F75332D;
-	Sun, 13 Dec 2026 08:34:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9176253396;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:08 +0530
-Subject: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
+Date: Sun, 13 Dec 2026 14:04:42 +0530
+Subject: [PATCH 5/6] pmdomain: mediatek: mtk-mfg: Move the firmware ABI to
+ the variant
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com>
-References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
-In-Reply-To: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+Message-Id: <20261213-aries-gpu-v1-5-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150842; l=12519;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=6373;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=VZlZcWn/JgK9DsVMy5LXdAQTZgJwQ0oIlhE1MTlOEbc=;
- b=TAFBzZ2+gTw6oMOaz7ZpvLTYmBPkDSgH0qUjZh0B+FD05THuwWEa5+AKgCKy2RSXXEcVzL8vL
- Lt8o+tq3X84CeCOupo1BRlg1HOaH0NnAz55NQlU2CWXhGJifPcOarDi
+ bh=V03GPXKV98FeMt5/6pnTU7iJGMZvZ6TKsSmCZ+LvwUw=;
+ b=2B72ytGLcJlieIUVIZGHPwvfwcgj/ZwB1Jdc5XUg2DlzLXDhjhTGJL/2Hgg6Ggue2D0r6TXtk
+ Z7o6xYc8b3nAfVAzZKoU7M/kawwhZjLexALk48akWxsmETvpQp1hRle
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -126,366 +137,179 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-On the OnePlus Pad (MT6983), VBUS isn't wired to the controller: the
-MT6375 PMIC senses it, and its Type-C port controller reports the
-attachment through the USB role switch. Without VBUS, the device MAC
-never sees a session, and leaving it in device mode while nothing is
-attached keeps the controller and its PHY powered.
+Older GPUEB firmware, as on the MT6983, has a different IPI message
+format and command set, and a different shared memory layout.
 
-With mediatek,force-vbus, force VBUS valid in the device MAC while it
-works as a device, and start or stop the gadget session on the role
-switch requests instead: USB_ROLE_NONE now really stops the device
-controller, after the gadget driver has finished its disconnect, which
-it may need the controller for. The role switch callback does this
-synchronously, so TCPM can't use the connector again before the gadget
-is detached, and the role starts as NONE until TCPM reports an
-attachment.
+Move the IPI commands and the shared memory offsets to the variant data,
+and factor out sending an IPI and waiting for its reply. Also clear a
+reply that arrived after its request timed out before sending the next
+request, so that it isn't taken for the reply to that one.
 
-Also skip the gadget suspend and resume handling while the device
-controller is stopped.
+No functional change otherwise.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/usb/mtu3/mtu3.h        |  5 +++
- drivers/usb/mtu3/mtu3_core.c   | 23 ++++++++---
- drivers/usb/mtu3/mtu3_dr.c     | 87 ++++++++++++++++++++++++++++++++----------
- drivers/usb/mtu3/mtu3_gadget.c | 35 ++++++++++++++++-
- drivers/usb/mtu3/mtu3_plat.c   |  1 +
- 5 files changed, 124 insertions(+), 27 deletions(-)
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 72 +++++++++++++++++++++-------
+ 1 file changed, 56 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/usb/mtu3/mtu3.h b/drivers/usb/mtu3/mtu3.h
-index afb4822b211b..5efff8860d5e 100644
---- a/drivers/usb/mtu3/mtu3.h
-+++ b/drivers/usb/mtu3/mtu3.h
-@@ -241,6 +241,8 @@ struct otg_switch_mtk {
-  *		but when use dual-role mode, can't disable u2port0
-  * @u3p_dis_msk: mask of disabling usb3 ports, for example, bit0==1 to
-  *		disable u3port0, bit1==1 to disable u3port1,... etc
-+ * @force_vbus: VBUS is not wired to the controller (e.g. sensed by a PMIC),
-+ *		force it valid in device mode
-  * @dbgfs_root: only used when supports manual dual-role switch via debugfs
-  * @uwk_en: it's true when supports remote wakeup in host mode
-  * @uwk: syscon including usb wakeup glue layer between SSUSB IP and SPM
-@@ -266,6 +268,7 @@ struct ssusb_mtk {
- 	int u3_ports;
- 	int u2p_dis_msk;
- 	int u3p_dis_msk;
-+	bool force_vbus;
- 	struct dentry *dbgfs_root;
- 	/* usb wakeup for host mode */
- 	bool uwk_en;
-@@ -452,6 +455,8 @@ void mtu3_gadget_reset(struct mtu3 *mtu);
- void mtu3_gadget_suspend(struct mtu3 *mtu);
- void mtu3_gadget_resume(struct mtu3 *mtu);
- void mtu3_gadget_disconnect(struct mtu3 *mtu);
-+void mtu3_gadget_start_session(struct mtu3 *mtu);
-+void mtu3_gadget_stop_session(struct mtu3 *mtu);
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index a52e71b3912a..8607da69caf4 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -284,7 +284,19 @@ struct mtk_mfg_variant {
+ 	unsigned int num_regulators;
+ 	/** @turbo_below: opp indices below this value are considered turbo */
+ 	unsigned int turbo_below;
++	/** @ipi_timeout_ms: how long to wait for a GPUEB reply */
++	unsigned int ipi_timeout_ms;
++	/** @reg_freq_gpu: shared memory offset of current GPU freq in kHz */
++	u16 reg_freq_gpu;
++	/** @reg_freq_stack: shared memory offset of current stack freq in kHz */
++	u16 reg_freq_stack;
++	/** @reg_shader_present: shared memory offset of the shader core mask */
++	u16 reg_shader_present;
+ 	int (*init)(struct mtk_mfg *mfg);
++	int (*init_shared_mem)(struct mtk_mfg *mfg);
++	int (*read_opp_tables)(struct mtk_mfg *mfg);
++	int (*power_control)(struct mtk_mfg *mfg, bool enabled);
++	int (*set_oppidx)(struct mtk_mfg *mfg, unsigned int opp_idx);
+ };
  
- irqreturn_t mtu3_ep0_isr(struct mtu3 *mtu);
- extern const struct usb_ep_ops mtu3_ep0_ops;
-diff --git a/drivers/usb/mtu3/mtu3_core.c b/drivers/usb/mtu3/mtu3_core.c
-index f8ba8fa7736a..07247af2d4c5 100644
---- a/drivers/usb/mtu3/mtu3_core.c
-+++ b/drivers/usb/mtu3/mtu3_core.c
-@@ -150,12 +150,24 @@ static void mtu3_dev_power_on(struct mtu3 *mtu)
- 		mtu3_clrbits(ibase, SSUSB_U3_CTRL(0), SSUSB_U3_PORT_PDN);
+ static inline struct mtk_mfg *mtk_mfg_from_genpd(struct generic_pm_domain *pd)
+@@ -307,7 +319,7 @@ static unsigned long mtk_mfg_recalc_rate_gpu(struct clk_hw *hw,
+ {
+ 	struct mtk_mfg *mfg = container_of(hw, struct mtk_mfg, clk_core_hw);
  
- 	mtu3_clrbits(ibase, SSUSB_U2_CTRL(0), SSUSB_U2_PORT_PDN);
-+
-+	if (mtu->ssusb->force_vbus) {
-+		/* Select the device MAC's forced VBUS instead of the OTG input. */
-+		mtu3_clrbits(ibase, SSUSB_U2_CTRL(0), SSUSB_U2_PORT_OTG_SEL);
-+		mtu3_setbits(mtu->mac_base, U3D_MISC_CTRL, VBUS_FRC_EN | VBUS_ON);
-+	}
+-	return readl(mfg->shared_mem + GF_REG_FREQ_OUT_GPU) * HZ_PER_KHZ;
++	return readl(mfg->shared_mem + mfg->variant->reg_freq_gpu) * HZ_PER_KHZ;
  }
  
- static void mtu3_dev_power_down(struct mtu3 *mtu)
+ static unsigned long mtk_mfg_recalc_rate_stack(struct clk_hw *hw,
+@@ -315,7 +327,7 @@ static unsigned long mtk_mfg_recalc_rate_stack(struct clk_hw *hw,
  {
- 	void __iomem *ibase = mtu->ippc_base;
+ 	struct mtk_mfg *mfg = container_of(hw, struct mtk_mfg, clk_stack_hw);
  
-+	if (mtu->ssusb->force_vbus) {
-+		if (mtu->ssusb->dr_mode == USB_DR_MODE_OTG)
-+			mtu3_setbits(ibase, SSUSB_U2_CTRL(0), SSUSB_U2_PORT_OTG_SEL);
-+		mtu3_clrbits(mtu->mac_base, U3D_MISC_CTRL, VBUS_FRC_EN | VBUS_ON);
-+	}
-+
- 	if (mtu->u3_capable)
- 		mtu3_setbits(ibase, SSUSB_U3_CTRL(0), SSUSB_U3_PORT_PDN);
+-	return readl(mfg->shared_mem + GF_REG_FREQ_OUT_STK) * HZ_PER_KHZ;
++	return readl(mfg->shared_mem + mfg->variant->reg_freq_stack) * HZ_PER_KHZ;
+ }
  
-@@ -376,7 +388,7 @@ void mtu3_stop(struct mtu3 *mtu)
- 
- 	mtu3_intr_disable(mtu);
- 
--	if (mtu->softconnect)
-+	if (mtu->pullup)
- 		mtu3_dev_on_off(mtu, 0);
- 
- 	mtu->is_active = 0;
-@@ -660,7 +672,6 @@ static void mtu3_regs_init(struct mtu3 *mtu)
- 
- 	/* U2/U3 detected by HW */
- 	mtu3_writel(mbase, U3D_DEVICE_CONF, 0);
--	/* vbus detected by HW */
- 	mtu3_clrbits(mbase, U3D_MISC_CTRL, VBUS_FRC_EN | VBUS_ON);
- 	/* use new QMU format when HW version >= 0x1003 */
- 	if (mtu->gen2cp)
-@@ -1020,11 +1031,11 @@ bool ssusb_gadget_ip_sleep_check(struct ssusb_mtk *ssusb)
- 	struct mtu3 *mtu = ssusb->u3d;
- 
- 	/* host only, should wait for ip sleep */
--	if (!mtu)
-+	if (!mtu || !mtu->is_active)
- 		return true;
- 
- 	/* device is started and pullup D+, ip can sleep */
--	if (mtu->is_active && mtu->pullup)
-+	if (mtu->pullup)
- 		return true;
- 
- 	/* ip can't sleep if not pullup D+ when support device mode */
-@@ -1035,7 +1046,7 @@ int ssusb_gadget_suspend(struct ssusb_mtk *ssusb, pm_message_t msg)
- {
- 	struct mtu3 *mtu = ssusb->u3d;
- 
--	if (!mtu->gadget_driver)
-+	if (!mtu->gadget_driver || !mtu->is_active)
- 		return 0;
- 
- 	/* Prevent runtime suspend when active connection exists */
-@@ -1056,7 +1067,7 @@ int ssusb_gadget_resume(struct ssusb_mtk *ssusb, pm_message_t msg)
- {
- 	struct mtu3 *mtu = ssusb->u3d;
- 
--	if (!mtu->gadget_driver)
-+	if (!mtu->gadget_driver || !mtu->is_active)
- 		return 0;
- 
- 	mtu3_dev_resume(mtu);
-diff --git a/drivers/usb/mtu3/mtu3_dr.c b/drivers/usb/mtu3/mtu3_dr.c
-index 262922057b13..2a257ba4f895 100644
---- a/drivers/usb/mtu3/mtu3_dr.c
-+++ b/drivers/usb/mtu3/mtu3_dr.c
-@@ -125,18 +125,25 @@ int ssusb_set_vbus(struct otg_switch_mtk *otg_sx, int is_on)
+ static const struct clk_ops mtk_mfg_clk_gpu_ops = {
+@@ -420,6 +432,33 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
  	return 0;
  }
  
--static void ssusb_mode_sw_work(struct work_struct *work)
-+static enum usb_role ssusb_current_role(struct ssusb_mtk *ssusb)
- {
--	struct otg_switch_mtk *otg_sx =
--		container_of(work, struct otg_switch_mtk, dr_work);
--	struct ssusb_mtk *ssusb = otg_sx_to_ssusb(otg_sx);
--	struct mtu3 *mtu = ssusb->u3d;
--	enum usb_role desired_role = otg_sx->desired_role;
--	enum usb_role current_role;
-+	if (ssusb->is_host)
-+		return USB_ROLE_HOST;
-+	if (ssusb->force_vbus && ssusb->otg_switch.role_sw_used &&
-+	    !ssusb->u3d->is_active)
-+		return USB_ROLE_NONE;
-+	return USB_ROLE_DEVICE;
-+}
- 
--	current_role = ssusb->is_host ? USB_ROLE_HOST : USB_ROLE_DEVICE;
-+static int ssusb_switch_role(struct ssusb_mtk *ssusb, enum usb_role desired_role)
++/* Send @msg on the gpufreq channel and wait for the reply to land in rx_data */
++static int mtk_mfg_ipi_xfer(struct mtk_mfg *mfg, void *msg)
 +{
-+	struct otg_switch_mtk *otg_sx = &ssusb->otg_switch;
-+	struct mtu3 *mtu = ssusb->u3d;
-+	enum usb_role current_role = ssusb_current_role(ssusb);
-+	bool external_vbus = ssusb->force_vbus && otg_sx->role_sw_used;
++	struct device *dev = &mfg->pdev->dev;
++	unsigned long wait;
 +	int ret;
- 
--	if (desired_role == USB_ROLE_NONE) {
-+	if (desired_role == USB_ROLE_NONE && !external_vbus) {
- 		/* the default mode is host as probe does */
- 		desired_role = USB_ROLE_HOST;
- 		if (otg_sx->default_role == USB_ROLE_DEVICE)
-@@ -144,32 +151,58 @@ static void ssusb_mode_sw_work(struct work_struct *work)
- 	}
- 
- 	if (current_role == desired_role)
--		return;
-+		return 0;
- 
- 	dev_dbg(ssusb->dev, "set role : %s\n", usb_role_string(desired_role));
- 	mtu3_dbg_trace(ssusb->dev, "set role : %s", usb_role_string(desired_role));
--	pm_runtime_get_sync(ssusb->dev);
-+	ret = pm_runtime_resume_and_get(ssusb->dev);
-+	if (ret < 0)
++
++	/*
++	 * A reply that arrived after a previous request timed out has already
++	 * completed rx_done: don't take it for the reply to this one.
++	 */
++	reinit_completion(&mfg->gf_mbox->rx_done);
++
++	ret = mbox_send_message(mfg->gf_mbox->ch, msg);
++	if (ret < 0) {
++		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
 +		return ret;
-+
-+	if (external_vbus && current_role == USB_ROLE_DEVICE)
-+		mtu3_gadget_stop_session(mtu);
- 
- 	switch (desired_role) {
- 	case USB_ROLE_HOST:
- 		ssusb_set_force_mode(ssusb, MTU3_DR_FORCE_HOST);
--		mtu3_stop(mtu);
-+		if (!external_vbus)
-+			mtu3_stop(mtu);
- 		switch_port_to_host(ssusb);
- 		ssusb_set_vbus(otg_sx, 1);
- 		ssusb->is_host = true;
- 		break;
- 	case USB_ROLE_DEVICE:
--		ssusb_set_force_mode(ssusb, MTU3_DR_FORCE_DEVICE);
--		ssusb->is_host = false;
--		ssusb_set_vbus(otg_sx, 0);
--		switch_port_to_device(ssusb);
--		mtu3_start(mtu);
--		break;
- 	case USB_ROLE_NONE:
-+		if (current_role == USB_ROLE_HOST) {
-+			ssusb_set_force_mode(ssusb, MTU3_DR_FORCE_DEVICE);
-+			ssusb->is_host = false;
-+			ssusb_set_vbus(otg_sx, 0);
-+			if (external_vbus)
-+				mtu3_clrbits(ssusb->mac_base, U3D_POWER_MANAGEMENT,
-+					     SOFT_CONN);
-+			switch_port_to_device(ssusb);
-+			if (desired_role == USB_ROLE_NONE)
-+				mtu3_stop(mtu);
-+		}
-+		if (desired_role == USB_ROLE_DEVICE && external_vbus)
-+			mtu3_gadget_start_session(mtu);
-+		else if (desired_role == USB_ROLE_DEVICE)
-+			mtu3_start(mtu);
-+		break;
- 	default:
- 		dev_err(ssusb->dev, "invalid role\n");
-+		ret = -EINVAL;
- 	}
- 	pm_runtime_put(ssusb->dev);
-+	return ret;
-+}
-+
-+static void ssusb_mode_sw_work(struct work_struct *work)
-+{
-+	struct otg_switch_mtk *otg_sx =
-+		container_of(work, struct otg_switch_mtk, dr_work);
-+
-+	ssusb_switch_role(otg_sx_to_ssusb(otg_sx), otg_sx->desired_role);
- }
- 
- static void ssusb_set_mode(struct otg_switch_mtk *otg_sx, enum usb_role role)
-@@ -263,6 +296,10 @@ static int ssusb_role_sw_set(struct usb_role_switch *sw, enum usb_role role)
- 	struct ssusb_mtk *ssusb = usb_role_switch_get_drvdata(sw);
- 	struct otg_switch_mtk *otg_sx = &ssusb->otg_switch;
- 
-+	/* Finish detaching the gadget before TCPM uses the connector again. */
-+	if (ssusb->force_vbus)
-+		return ssusb_switch_role(ssusb, role);
-+
- 	ssusb_set_mode(otg_sx, role);
- 
- 	return 0;
-@@ -272,7 +309,7 @@ static enum usb_role ssusb_role_sw_get(struct usb_role_switch *sw)
- {
- 	struct ssusb_mtk *ssusb = usb_role_switch_get_drvdata(sw);
- 
--	return ssusb->is_host ? USB_ROLE_HOST : USB_ROLE_DEVICE;
-+	return ssusb_current_role(ssusb);
- }
- 
- static int ssusb_role_sw_register(struct otg_switch_mtk *otg_sx)
-@@ -281,6 +318,7 @@ static int ssusb_role_sw_register(struct otg_switch_mtk *otg_sx)
- 	struct ssusb_mtk *ssusb = otg_sx_to_ssusb(otg_sx);
- 	struct device *dev = ssusb->dev;
- 	enum usb_dr_mode mode;
-+	int ret;
- 
- 	if (!otg_sx->role_sw_used)
- 		return 0;
-@@ -291,6 +329,14 @@ static int ssusb_role_sw_register(struct otg_switch_mtk *otg_sx)
- 	else
- 		otg_sx->default_role = USB_ROLE_HOST;
- 
-+	/* With externally sensed VBUS, wait for a real attach from TCPM. */
-+	if (ssusb->force_vbus) {
-+		usb_udc_vbus_handler_sync(&ssusb->u3d->g, false);
-+		ret = ssusb_switch_role(ssusb, USB_ROLE_NONE);
-+		if (ret)
-+			return ret;
 +	}
 +
- 	role_sx_desc.set = ssusb_role_sw_set;
- 	role_sx_desc.get = ssusb_role_sw_get;
- 	role_sx_desc.fwnode = dev_fwnode(dev);
-@@ -300,7 +346,8 @@ static int ssusb_role_sw_register(struct otg_switch_mtk *otg_sx)
- 	if (IS_ERR(otg_sx->role_sw))
- 		return PTR_ERR(otg_sx->role_sw);
- 
--	ssusb_set_mode(otg_sx, otg_sx->default_role);
-+	if (!ssusb->force_vbus)
-+		ssusb_set_mode(otg_sx, otg_sx->default_role);
- 
- 	return 0;
- }
-diff --git a/drivers/usb/mtu3/mtu3_gadget.c b/drivers/usb/mtu3/mtu3_gadget.c
-index 8ac244d40afd..4c008ad13d17 100644
---- a/drivers/usb/mtu3/mtu3_gadget.c
-+++ b/drivers/usb/mtu3/mtu3_gadget.c
-@@ -590,7 +590,9 @@ static int mtu3_gadget_stop(struct usb_gadget *g)
- 
- 	spin_lock_irqsave(&mtu->lock, flags);
- 
--	stop_activity(mtu);
-+	if (mtu->is_active)
-+		stop_activity(mtu);
-+	mtu->softconnect = 0;
- 	mtu->gadget_driver = NULL;
- 
- 	if (mtu->ssusb->dr_mode == USB_DR_MODE_PERIPHERAL)
-@@ -649,6 +651,37 @@ static void mtu3_state_reset(struct mtu3 *mtu)
- 	mtu->test_mode = false;
- }
- 
-+void mtu3_gadget_start_session(struct mtu3 *mtu)
-+{
-+	unsigned long flags;
++	wait = wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
++					   msecs_to_jiffies(mfg->variant->ipi_timeout_ms));
++	if (!wait)
++		return -ETIMEDOUT;
 +
-+	spin_lock_irqsave(&mtu->lock, flags);
-+	mtu3_start(mtu);
-+	spin_unlock_irqrestore(&mtu->lock, flags);
-+
-+	usb_udc_vbus_handler_sync(&mtu->g, true);
++	return 0;
 +}
 +
-+void mtu3_gadget_stop_session(struct mtu3 *mtu)
-+{
-+	unsigned long flags;
-+
-+	/* Gadget functions may disable endpoints in their disconnect callback. */
-+	disable_irq(mtu->irq);
-+	usb_udc_vbus_handler_sync(&mtu->g, false);
-+
-+	spin_lock_irqsave(&mtu->lock, flags);
-+	mtu->connected = false;
-+	mtu->g.speed = USB_SPEED_UNKNOWN;
-+	stop_activity(mtu);
-+	mtu3_state_reset(mtu);
-+	usb_gadget_set_state(&mtu->g, USB_STATE_NOTATTACHED);
-+	mtu3_stop(mtu);
-+	spin_unlock_irqrestore(&mtu->lock, flags);
-+
-+	enable_irq(mtu->irq);
-+}
-+
- static void init_hw_ep(struct mtu3 *mtu, struct mtu3_ep *mep,
- 		u32 epnum, u32 is_in)
+ /**
+  * mtk_mfg_send_ipi - synchronously send an IPI message on the gpufreq channel
+  * @mfg: pointer to this driver instance's private &struct mtk_mfg
+@@ -434,20 +473,13 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
+ static int mtk_mfg_send_ipi(struct mtk_mfg *mfg, struct mtk_mfg_ipi_msg *msg)
  {
-diff --git a/drivers/usb/mtu3/mtu3_plat.c b/drivers/usb/mtu3/mtu3_plat.c
-index 3e8fc6064610..cb4c9f320ae3 100644
---- a/drivers/usb/mtu3/mtu3_plat.c
-+++ b/drivers/usb/mtu3/mtu3_plat.c
-@@ -272,6 +272,7 @@ static int get_ssusb_rscs(struct platform_device *pdev, struct ssusb_mtk *ssusb)
- 		ssusb->dr_mode = USB_DR_MODE_OTG;
+ 	struct device *dev = &mfg->pdev->dev;
+-	unsigned long wait;
+ 	int ret;
  
- 	of_property_read_u32(node, "mediatek,u3p-dis-msk", &ssusb->u3p_dis_msk);
-+	ssusb->force_vbus = of_property_read_bool(node, "mediatek,force-vbus");
+ 	msg->magic = mfg->ipi_magic;
  
- 	if (ssusb->dr_mode == USB_DR_MODE_PERIPHERAL)
- 		goto out;
+-	ret = mbox_send_message(mfg->gf_mbox->ch, msg);
+-	if (ret < 0) {
+-		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
++	ret = mtk_mfg_ipi_xfer(mfg, msg);
++	if (ret)
+ 		return ret;
+-	}
+-
+-	wait = wait_for_completion_timeout(&mfg->gf_mbox->rx_done, msecs_to_jiffies(500));
+-	if (!wait)
+-		return -ETIMEDOUT;
+ 
+ 	msg = mfg->gf_mbox->rx_data;
+ 
+@@ -624,7 +656,15 @@ static const struct mtk_mfg_variant mtk_mfg_mt8196_variant = {
+ 	.regulator_names = mtk_mfg_mt8196_regulators,
+ 	.num_regulators = ARRAY_SIZE(mtk_mfg_mt8196_regulators),
+ 	.turbo_below = 7,
++	.ipi_timeout_ms = 500,
++	.reg_freq_gpu = GF_REG_FREQ_OUT_GPU,
++	.reg_freq_stack = GF_REG_FREQ_OUT_STK,
++	.reg_shader_present = GF_REG_SHADER_PRESENT,
+ 	.init = mtk_mfg_mt8196_init,
++	.init_shared_mem = mtk_mfg_init_shared_mem,
++	.read_opp_tables = mtk_mfg_read_opp_tables,
++	.power_control = mtk_mfg_power_control,
++	.set_oppidx = mtk_mfg_set_oppidx,
+ };
+ 
+ static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+@@ -724,7 +764,7 @@ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
+ 
+ 	mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
+ 
+-	ret = mtk_mfg_power_control(mfg, true);
++	ret = mfg->variant->power_control(mfg, true);
+ 	if (ret)
+ 		goto err_eb_off;
+ 
+@@ -756,7 +796,7 @@ static int mtk_mfg_power_off(struct generic_pm_domain *pd)
+ 	struct device *dev = &mfg->pdev->dev;
+ 	int ret;
+ 
+-	ret = mtk_mfg_power_control(mfg, false);
++	ret = mfg->variant->power_control(mfg, false);
+ 	if (ret) {
+ 		dev_err(dev, "power_control failed: %pe\n", ERR_PTR(ret));
+ 		return ret;
+@@ -896,7 +936,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
+ 		return dev_err_probe(dev, PTR_ERR(nvdev), "Couldn't register nvmem provider\n");
+ 
+ 	cell.name = "shader-present";
+-	cell.offset = GF_REG_SHADER_PRESENT;
++	cell.offset = mfg->variant->reg_shader_present;
+ 	cell.bytes = 4;
+ 	cell.np = of_get_child_by_name(dev->of_node, cell.name);
+ 
+@@ -1006,13 +1046,13 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ 		goto err_free_mbox;
+ 	}
+ 
+-	ret = mtk_mfg_init_shared_mem(mfg);
++	ret = data->init_shared_mem(mfg);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "Couldn't initialize EB shared memory\n");
+ 		goto err_power_off;
+ 	}
+ 
+-	ret = mtk_mfg_read_opp_tables(mfg);
++	ret = data->read_opp_tables(mfg);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "Error reading OPP tables from EB\n");
+ 		goto err_power_off;
 
 -- 
 2.56.1
