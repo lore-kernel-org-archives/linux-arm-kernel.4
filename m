@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720DA606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9429606A680
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 13:49:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eGuY3BtG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATLDjpfG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SvKz1bFe;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwE7LA7i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=smgvsZesGFhSLwHQx/qnbkWxhMDP91ykp5yXSALN2No=; b=eGuY3BtGsKvinXO4f3AGe2O0Ih
-	XA/iCB6M0vQScCHlksCvJnrS6UG9vp+z6sJdRXVjtYOsEbEfxTqIDodhtAnsP9zji65RyMF2bTRg5
-	EDvqFTy8c4feapZoGB586KRREWbE4UTRBJNCjYdoLT+CFOgEEID0s4SqwqIF6aU8rpo1rxNv70u4s
-	r+DptaQOPHnucOaOx6fbm7KJd0jYf+Ckr/CHckGj1kAal0DAsjp1XGT4jhi/dztSGsNbknJdgSIiv
-	JS/G71d88V5CgdzYrliQYzZz9RN2QeysUm5378mMQZO2RQJlJxlf9EtnKhh21zFgCQzpVhNE/6g5l
-	TdhxNq+g==;
+	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=; b=SvKz1bFeCb7m8Lw2I6yUxEJ8Qx
+	kbKUzAjq6MRLKYhyMfPSEd2um8/Me7hS4YwkWLcHmPzidHedp8dJ5++bOoRjY/rmWGmdm0qTKVqWH
+	uv3Yj+qcIVwEmpUK/ECpRDDhVPC5JAGeqI/mQpn/l9yHYkAlcQWhUDt4nMaQRXcU9eNrEgFwp+Il8
+	Dp3wHjt+ZUdY7rJeqmhFcVmAmQMRtK2XGyx4n+3LYm9IEbqja5Xzkw2iBL7ZFWxcj4Wn1gWptwh2Q
+	q+NNpunz4yBMDH3xJaccgmH3ngoMs2ywzpB2JnzMdhdBhqGVyMWHNJnqyjvRRW4IAnLE4fPhwox58
+	aluledig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjwy-000000051Xq-0RSN;
+	id 1xcjwy-000000051Yo-2Ftx;
 	Sun, 13 Dec 2026 13:49:16 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjwe-000000051GF-2vml;
-	Sun, 13 Dec 2026 13:48:56 +0000
+	id 1xcjwf-000000051Fj-039S;
+	Sun, 13 Dec 2026 13:48:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5E5C14503B;
-	Sun, 13 Dec 2026 13:48:56 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BB8AB61295;
+	Sun, 13 Dec 2026 13:48:55 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797169736;
-	b=2AKC2bF69zihlnhDioT194sLJLtuBc8Le4Su6wdKrfE8W7g/iRhTbWaizM2E4DbvWz3z
-	 UeQvrUb433GAPNfx3i36o7f/m/2ERZYo7T1BRZk94pQ9f+U0tO+O4QFrHvFkBiDodKCNA
-	 O8n3zMvNHvZiJ3kFE2d123483Qo8UpGfb66FUilFPxOvX16XMotKviuOLTLsH+pMh55v0
-	 jw0FXqSOfDYeccq128GYuD6wGdFzpwOmZHvFTbdpSX02KAVEPPw9jBdndKX6NFC/3Hom6
-	 MMf5BW9aH4FZI+jPCMrnVkCDwT0kAzZjIpVF8tDy9/Tg7LUdFvAOUzU8mkdtQ4wwHEw==
+	t=1797169735;
+	b=tZkhXS9XArMjBehaDI6Xp+3R5TVz8fiWKL18tqLdS7Fa8SPTbcMpjWI3nWCYNCC9vPaO
+	 8zCXwPxRXR5dufRObWIP318qnBrHHgLJDacXobLVUtSmHSPu7Uu5fJYQ/LhO3yiz3fgEJ
+	 12jADOTDjnqXvBjvVvEpFK4vkNyNzawFhmSGgb3LKk1607ZMe5k4rZTk/mJhv8b6ghuJM
+	 zevjT7m/MAC2Hx8KAVuBE2CQrvHE4aV3vyhajoRV864voEnRYsGCk+URpMRDLhlDxMVH4
+	 8fbVQn89WVC5Rybugp005i1kWH3/aDRNechs0vYKYcmxUdQZ4z20fkDpbBviUkdjp9A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797169736;
+	c=relaxed/relaxed; t=1797169735;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=smgvsZesGFhSLwHQx/qnbkWxhMDP91ykp5yXSALN2No=;
-	b=VIO3XZJE7P8vbuMBZuUeha1KRX1jdH93uD1BzSD/p0dwgXoBd+/CRE63/2h5VIjRI0uj
-	 N24lcG/vZrtdLf+Pzj3SuqanSphc0pan7e2f0mu4WcACqgcPx7jhsBU/RPIrg774ATdlM
-	 pl8g8Yv3AMKChIiQLFJ6V171CUTnvJilertN3A9vaXbyNGdEL8mo3S4TzmeLl118c+STD
-	 ZTI0B07/zYUx5UiL4JFFm57nlnD/QRgtZvH+hYxWarsVM/JxUin6jIn3qKb4Tlgyxwa77
-	 pFAqQy6MuLJM2iDqXe/djDvMRAzsqVlGgc4iStbBPYQ7iXhjkND/2L+dkX+ioB+3WlQ==
+	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=;
+	b=VAb2P6hdWut2rCv6NHziD/GJUDGi/QB7131PfwRhkbTKS2D8HBcV7aX5SZzeyBXW6VZD
+	 BBgiMsAAiUvvxQKzE506HrAfzU8+DXB4a6sXkg5RUA/q5PvqXIR9QmQA0zLTpTHet3bu8
+	 0fDtm+QcSW4o3EquiDY4KcvPSpQ4+wpmABkSaqKcbHwxmN+WgICudCsChnrMPoWugiyA6
+	 VTt+6X+9ocsIjK36122PdkiHWYZ9CxIFOtxTMpNIVF6r+H8Ed8Z3XcnGvBYL7pyLTQcOl
+	 KS0aL7PSiDFex/rFB/h8F4gPvg4gFqfutvFJra8aH8sIePRcJzKhRS8LKRuTeAZ1STw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DDBDC1F01567;
+	by smtp.kernel.org (Postfix) with ESMTPS id 785A01F01563;
 	Sun, 13 Dec 2026 13:48:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797169736;
-	bh=smgvsZesGFhSLwHQx/qnbkWxhMDP91ykp5yXSALN2No=;
+	s=k20260515; t=1797169735;
+	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ATLDjpfGmxIIQXbUQYLjBT3dFWjQC6BB9mDHH9kkBi1wIdLGfCGloSUZ0rcEizvx2
-	 nMyUoXkgX3N/9236HApSZta9pUYW1K+7SqkxZreKrF2rXaBqeuKpcHntDgq+wMvtBI
-	 CKKDYUBfcfsszberyJVwNKHy/AgyYsWAyiOglDK2IOD1KNDn0KU7wbCJuhFihvpbEO
-	 hPvxXig9EOMO4nsH3uIYgsg9ts4SXRQrA8dKtGfz8W0yEZNPKj57RhDkofLckIEfVf
-	 OrbNf0dm13gjVn/ihYT1KrrkOl39VTxFh+sToDzd2uGTEDeg87iR58QDM2kSlWrE/n
-	 a6XT2+ARGxxyg==
+	b=MwE7LA7itvaYHmoMkzQ7D4auOWrF7EjRoqWKzcrO/Lb1zenNKq+xEJduzF0zcZKPY
+	 hA2ARjBvXQw5pFEMQFoGsmt1RkD215g2e0DzapZbUIoGABNzKlrdFHScoiOsadoVb1
+	 eokCEgCk/m1/2CfDkTM8PxHk8GdpKwIr2/rFR2mohJfD15nNkbomW1/EzMTiXp6x5T
+	 kFIccSht+wwWwV7ll6OynyO0zRw8VoOsGhcsD2qTF5kyNoq4WIdRrkwPVpwBVhboa3
+	 +kjMYo0uTtmXhvCSipcowQkfyjip5R7NevdbfqVpMCE5Ls2g6qgFE1/NZcTjG2K+73
+	 ooopUuVP4gaow==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6D163534E3;
+	by lkml.kernel.org (Postfix) with ESMTP id 08E6D534DB;
 	Sun, 13 Dec 2026 13:48:53 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 13 Dec 2026 08:48:55 -0500
-Subject: [PATCH wireless 4/6] wifi: mt76: usb: retry a refused RX submit
- from a timer
+Date: Sun, 13 Dec 2026 08:48:53 -0500
+Subject: [PATCH wireless 2/6] wifi: mt76: usb: do not lose an RX URB when
+ no buffer can be allocated
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-disp-dc649372-v1-4-3dd14fffb92b@proton.me>
+Message-Id: <20261213-b4-disp-dc649372-v1-2-3dd14fffb92b@proton.me>
 References: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
 In-Reply-To: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
 To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
@@ -92,11 +92,11 @@ Cc: Peter Chiu <chui-hao.chiu@mediatek.com>,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169731; l=5669;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169731; l=7025;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=jh/auE67zyNIRtG60uFf3CvD1AifxNeZo5Yzxiv1W0Y=;
- b=mMwJ9Tuoc5pQ73QGNza1UoSWaWOd9BH1dRiBusCaRd3Kq8+akObWMh6snAqy++NBJ+zFaUKPj
- WyMaJK7lAWDDObiOXLZZz3xpbo01Zxrij3Q1AWMZGMDZVNn8Xwz4ZFb
+ bh=G6SGZSENO7hOezSHmRM/94iHc3IB1YWf+G04jOBEOto=;
+ b=Qps8i5zpm1Q5xWOPPzu0b7TEh6Ds6v5DoXGz16dCftDASYpCYwMdWHC+1Rl9euT6WEmx7/UPQ
+ L+3DV5X6VpJBBZ2kT7vLZK37Blba/zr2whHSQn3Bw/4WcAgRgs8XGHh
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -124,137 +124,208 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-An RX URB that usb_submit_urb() refused waits at the tail of its queue
-for the next completion, and so do the completed URBs behind it. On a
-quiet link that can be long. On a busy one the error may outlast the
-URBs in flight: there is then no next completion, and RX stops until
-mt76u_resume_rx() runs, on a chip reset or a resume. A queue has 128
-URBs with one frame each: at 20000 frames per second the other 127 have
-all completed after about 6 ms.
+mt76u_process_rx_queue() gives the buffers of a completed URB to the
+skb and only then allocates new ones. That allocation is atomic and can
+fail. The loop then ends with the URB off the queue and not submitted
+again, so its slot never completes: the next completion that reaches
+the slot triggers the "rx urb mismatch" warning, and that URB and every
+later one are dropped without being submitted again. RX is dead from
+then on. When the URBs are submitted again, by the chip reset that
+mt7921u and mt7925u run after an MCU timeout or by a resume, the URB
+without a buffer goes out too: the host controller gets a NULL transfer
+buffer, or with scatter-gather the driver reads the frame through NULL.
 
-After -ENOMEM or -EAGAIN, which can go away, arm a timer for the next
-tick to run the RX queues again. mt76u_stop_rx() shuts the timer down
-before waiting for the poll, so a poll that is still running cannot
-arm it again, and mt76u_resume_rx() sets it up again.
+Allocate the new buffers before the skb is built. With no memory, drop
+the frame and submit the URB again with the buffers it has.
 
 Fixes: b40b15e1521f ("mt76: add usb support to mt76 layer")
-Cc: stable@vger.kernel.org # 7.3.x
+Cc: stable@vger.kernel.org
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-Test setup as in the cover letter, HZ=1000.
+Test setup as in the cover letter, with kasan.fault=panic and a hook
+that makes one buffer allocation fail.
 
-One submit refused with -ENOMEM and no traffic after it: with 1/6 to
-3/6, the URB is still waiting 200 ms later (127 in flight); with this
-patch, it is in flight again (128). Five -EAGAIN in a row: five
-retries, 128 in flight 200 ms later. On the MCU queue the timer wakes
-the rx worker, with the same result. 300 submits refused during 300
-frames: with 1/6 to 3/6, RX stops and the chip is reset; with this
-patch, 300 of 300 are delivered and there is no reset. -EPERM and
--ENODEV arm nothing.
+Before, without scatter-gather: one entry is left without a buffer and
+127 URBs are in flight. After 127 more completions, "rx urb mismatch"
+is printed once and nothing is delivered any more. The next MCU command
+times out (the model sends its MCU responses on the data endpoint,
+which is what mt792xu_dma_rx_evt_ep4() asks the chip for), the chip
+reset submits the URBs again, and KASAN reports a null-ptr-deref write
+in dummy_timer(), where the host controller copies into the URB's
+buffer.
+Before, with scatter-gather and 1/6: the same up to the reset, and then
+a general protection fault (KASAN: null-ptr-deref) in
+mt76u_process_rx_queue().
 
-Stop and resume while the error lasts: after mt76u_stop_rx() returns,
-the queue is not run again (the count of refused submits is the same
-300 ms later), and after mt76u_resume_rx() the timer works again. With
-the timer_shutdown_sync() taken out, the count keeps rising after the
-stop. With the timer_setup() in mt76u_resume_rx() taken out, the timer
-is dead after the first stop. An unbind while every submit is refused
-returns at once.
+After: the frame is dropped and no URB is lost. In every case run (no
+scatter-gather, scatter-gather, a burst of 300 frames, the second
+buffer of a two-buffer frame, a failed skb allocation), the frames
+delivered are the frames sent minus the dropped ones, 128 URBs are in
+flight at every reading, there is no "rx urb mismatch", and no page of
+the pool is outstanding after an unbind. Where an MCU command was sent
+(the first three cases), it gets its response.
 
-An error that does not go away, held for 10 s: 4866 retries (about one
-every two ticks), 21 "rx urb submit failed: -11" lines and 2 "callbacks
-suppressed" lines, 20 ms of CPU for the NAPI thread (0.20%), no stall
-warning, mt76u_stop_rx() in that state takes 20 ms, and when the error
-ends, every frame the device had sent is delivered. So the patch adds
-no backoff.
+Two things change besides the fix. The old partial refill left a URB
+with a shorter sg list for good; now the list keeps its size, and the
+part of mt76u_fill_rx_sg() that put the cut-off buffers back is no
+longer reached. And the dropped frame can be the response to an MCU
+command, on either RX queue. Measured with the whole series and the
+dropped response on the MCU queue: that command fails with -ETIMEDOUT
+after 3 s, the driver resets the chip, and 128 URBs are in flight on
+both queues again within another 2 s; a second "ip link set up" works
+and frames are delivered.
 
-The stable tag names 7.3.x because the timer schedules the USB NAPI,
-which is new in v7.3 (5323d3e50c20). Before that the rx worker runs
-both queues and usb.c has no NAPI to schedule.
+A dropped frame is not counted or logged; the mmio path does the same
+when napi_build_skb() fails.
+
+A URB that usb_submit_urb() refuses still leaves the queue; that is
+not changed here.
 ---
- drivers/net/wireless/mediatek/mt76/mt76.h |  1 +
- drivers/net/wireless/mediatek/mt76/usb.c  | 26 +++++++++++++++++++++++---
- 2 files changed, 24 insertions(+), 3 deletions(-)
+ drivers/net/wireless/mediatek/mt76/usb.c | 92 ++++++++++++++++++++++++--------
+ 1 file changed, 69 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
-index 9e851dea71d9..9e7a1a583c91 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76.h
-@@ -668,6 +668,7 @@ struct mt76_usb {
- 
- 	struct mt76_worker status_worker;
- 	struct mt76_worker rx_worker;
-+	struct timer_list rx_retry;
- 
- 	struct work_struct stat_work;
- 
 diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
-index 7dda45ed5cbc..007e804c8292 100644
+index 5da342d21a42..670f525be5f2 100644
 --- a/drivers/net/wireless/mediatek/mt76/usb.c
 +++ b/drivers/net/wireless/mediatek/mt76/usb.c
-@@ -675,9 +675,19 @@ mt76u_submit_rx_buf(struct mt76_dev *dev, enum mt76_rxq_id qid,
- 	return usb_submit_urb(urb, GFP_ATOMIC);
+@@ -526,48 +526,100 @@ mt76u_build_rx_skb(struct mt76_dev *dev, void *data,
+ 	return skb;
  }
  
-+static void mt76u_rx_retry(struct timer_list *t)
++/* Get the buffers that replace the ones a frame is about to take */
+ static int
+-mt76u_process_rx_entry(struct mt76_dev *dev, struct urb *urb,
+-		       int buf_size)
++mt76u_rx_get_bufs(struct mt76_queue *q, void **bufs, int nbufs)
 +{
-+	struct mt76_usb *usb = timer_container_of(usb, t, rx_retry);
-+	struct mt76_dev *dev = container_of(usb, struct mt76_dev, usb);
++	int i, offset;
 +
-+	napi_schedule(&dev->napi[MT_RXQ_MAIN]);
-+	mt76_worker_schedule(&usb->rx_worker);
++	for (i = 0; i < nbufs; i++) {
++		bufs[i] = mt76_get_page_pool_buf(q, &offset, q->buf_size);
++		if (!bufs[i])
++			goto error;
++	}
++
++	return 0;
++
++error:
++	while (i--)
++		mt76_put_page_pool_buf(bufs[i], false);
++
++	return -ENOMEM;
 +}
 +
- /* q->head waits for a URB that was not submitted, so it has to go out before
-  * the ones behind it. Put it back at the tail with nothing left to parse; the
-- * next completion runs the queue again.
-+ * next completion runs the queue again, or the timer when the error is one
-+ * that can go away.
-  */
- static void
- mt76u_requeue_rx_entry(struct mt76_dev *dev, struct mt76_queue *q,
-@@ -696,6 +706,9 @@ mt76u_requeue_rx_entry(struct mt76_dev *dev, struct mt76_queue *q,
- 	q->tail = (q->tail + q->ndesc - 1) % q->ndesc;
- 	q->queued++;
- 	spin_unlock_irqrestore(&q->lock, flags);
++static void
++mt76u_rx_set_bufs(struct mt76_queue *q, struct urb *urb, void **bufs,
++		  int nbufs)
++{
++	int i;
 +
-+	if (err == -ENOMEM || err == -EAGAIN)
-+		mod_timer(&dev->usb.rx_retry, jiffies + 1);
- }
++	if (!urb->num_sgs) {
++		urb->transfer_buffer = bufs[0];
++		return;
++	}
++
++	for (i = 0; i < nbufs; i++) {
++		struct page *page = virt_to_head_page(bufs[i]);
++
++		sg_set_page(&urb->sg[i], page, q->buf_size,
++			    bufs[i] - page_address(page));
++	}
++}
++
++static void
++mt76u_process_rx_entry(struct mt76_dev *dev, struct mt76_queue *q,
++		       struct urb *urb)
+ {
+ 	u8 *data = urb->num_sgs ? sg_virt(&urb->sg[0]) : urb->transfer_buffer;
+ 	int data_len = urb->num_sgs ? urb->sg[0].length : urb->actual_length;
+ 	int len, nsgs = 1, head_room, drv_flags = dev->drv->drv_flags;
++	void *bufs[MT_RX_SG_MAX_SIZE];
++	int i, rem;
+ 	struct sk_buff *skb;
  
- static void
-@@ -846,9 +859,12 @@ void mt76u_stop_rx(struct mt76_dev *dev)
+ 	if (!test_bit(MT76_STATE_INITIALIZED, &dev->phy.state))
+-		return 0;
++		return;
+ 
+ 	len = mt76u_get_rx_entry_len(dev, data, urb->actual_length);
+ 	if (len < 0)
+-		return 0;
++		return;
+ 
+ 	head_room = drv_flags & MT_DRV_RX_DMA_HDR ? 0 : MT_DMA_HDR_LEN;
+ 	data_len = min_t(int, len, data_len - head_room);
+ 
+ 	if (len == data_len &&
+ 	    dev->drv->rx_check && !dev->drv->rx_check(dev, data, data_len))
+-		return 0;
++		return;
+ 
+-	skb = mt76u_build_rx_skb(dev, data, data_len, buf_size);
+-	if (!skb)
+-		return 0;
++	/* The skb takes the buffers that hold the frame. Get the new ones
++	 * first: with no memory, drop the frame and keep the URB's buffers.
++	 */
++	for (rem = len - data_len; rem > 0 && nsgs < urb->num_sgs; nsgs++)
++		rem -= min_t(int, rem, urb->sg[nsgs].length);
++
++	if (mt76u_rx_get_bufs(q, bufs, nsgs))
++		return;
++
++	skb = mt76u_build_rx_skb(dev, data, data_len, q->buf_size);
++	if (!skb) {
++		for (i = 0; i < nsgs; i++)
++			mt76_put_page_pool_buf(bufs[i], false);
++		return;
++	}
+ 
+ 	len -= data_len;
+-	while (len > 0 && nsgs < urb->num_sgs) {
+-		data_len = min_t(int, len, urb->sg[nsgs].length);
++	for (i = 1; i < nsgs; i++) {
++		data_len = min_t(int, len, urb->sg[i].length);
+ 		skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+-				sg_page(&urb->sg[nsgs]),
+-				urb->sg[nsgs].offset, data_len,
+-				buf_size);
++				sg_page(&urb->sg[i]), urb->sg[i].offset,
++				data_len, q->buf_size);
+ 		len -= data_len;
+-		nsgs++;
  	}
  
- 	/* The MAIN queue napi stays enabled for the device lifetime. The URBs
--	 * are now poisoned, so mt76u_complete_rx() can no longer reschedule it;
--	 * just drain any in-flight poll before the caller frees or resets.
-+	 * are now poisoned, so mt76u_complete_rx() can no longer reschedule it,
-+	 * and after the shutdown the retry timer cannot either, nor can a poll
-+	 * arm the timer again; just drain any in-flight poll before the caller
-+	 * frees or resets.
- 	 */
-+	timer_shutdown_sync(&dev->usb.rx_retry);
- 	if (dev->napi_dev)
- 		napi_synchronize(&dev->napi[MT_RXQ_MAIN]);
- }
-@@ -858,6 +874,9 @@ int mt76u_resume_rx(struct mt76_dev *dev)
- {
- 	int i;
- 
-+	/* mt76u_stop_rx() shut the timer down */
-+	timer_setup(&dev->usb.rx_retry, mt76u_rx_retry, 0);
++	mt76u_rx_set_bufs(q, urb, bufs, nsgs);
 +
- 	mt76_for_each_q_rx(dev, i) {
- 		struct mt76_queue *q = &dev->q_rx[i];
- 		int err, j;
-@@ -1229,6 +1248,7 @@ int __mt76u_init(struct mt76_dev *dev, struct usb_interface *intf,
- 	int err;
+ 	skb_mark_for_recycle(skb);
+ 	dev->drv->rx_skb(dev, MT_RXQ_MAIN, skb, NULL);
+-
+-	return nsgs;
+ }
  
- 	INIT_WORK(&usb->stat_work, mt76u_tx_status_data);
-+	timer_setup(&usb->rx_retry, mt76u_rx_retry, 0);
+ static void mt76u_complete_rx(struct urb *urb)
+@@ -625,19 +677,13 @@ mt76u_process_rx_queue(struct mt76_dev *dev, struct mt76_queue *q)
+ {
+ 	int qid = q - &dev->q_rx[MT_RXQ_MAIN];
+ 	struct urb *urb;
+-	int err, count;
  
- 	usb->data_len = usb_maxpacket(udev, usb_sndctrlpipe(udev, 0));
- 	if (usb->data_len < 32)
+ 	while (true) {
+ 		urb = mt76u_get_next_rx_entry(q);
+ 		if (!urb)
+ 			break;
+ 
+-		count = mt76u_process_rx_entry(dev, urb, q->buf_size);
+-		if (count > 0) {
+-			err = mt76u_refill_rx(dev, q, urb, count);
+-			if (err < 0)
+-				break;
+-		}
++		mt76u_process_rx_entry(dev, q, urb);
+ 		mt76u_submit_rx_buf(dev, qid, urb);
+ 	}
+ }
 
 -- 
 2.56.1
