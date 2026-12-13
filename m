@@ -2,118 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9591B606A6A8
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 17:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A834606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 17:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uCcJZUex;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfvSe2pv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C/w96f7D;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XqF5/r53
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Eiy250lWAMcb46uNTOpE9yrwtJ7YKyM+2V+QvtveDDM=; b=uCcJZUex7IhOnHrxXuiOfNfR7T
-	2d2AT48+3UW5YiXIZ6650pBKNtV4VmI0iCftwyoNrZGT/Tjbi+0t7ZVApFk1OPdZh4dxY8/thwqKP
-	nmUARn9SqUMddc6hup0TRTUpOtYIXkHMLTZVHMIvtp83kaqMUwzjFTOfv/pa4+1LLJhczWX5AuXLv
-	QwUa2gjkAlBvUgEwSMc1jSnonQdaLAp4nwtePJB61dNeWgPBmfqmv0Cb43jw/DV37MNSWHqFKILAp
-	WK7DLdzmSs8h2PGEKxCTP6/A+GruIXbpiZ90CjLLOl/Fgh+5/C/r5G9oomMDkUi5nQfZPiAwznMsv
-	21ylBkjQ==;
+	bh=9Qy3FJhx4hIEgd0qkNbNagU5wK5yvTUM7XnxdJiPrF8=; b=C/w96f7DmLL1OYAZKQn32yuXUE
+	0LdyEUrGgPQWTIjqAJWjW7DCoH/J7ZAXMrYBjOURDJdJ5j6XnIGsEv5bG2bV7W30xkM0OVrTyyImx
+	Qn7ZnEI00/nG8MLjAGKdkYtiiU4Vy1gX0Y5Rzv0UiW82q7FqwE6OF6EiFx046Wo8MwRcWlpXtrZ/D
+	145VtC6p4X9VdHXca5VNCyujFmmd6qhrtHHJcAtBpHhXP1j7rGeEpJ1UKe/TX87XXsUCXwtsBL/uv
+	aNidSiSaFVseRcFbSIw4soJ+hhw6pJ0vzE8cz08vv2X9zljZyxv4DTWEmMNJNT5OtODzcrUDjKvhu
+	OKKcI+sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnjw-00000005Tor-285u;
-	Sun, 13 Dec 2026 17:52:04 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcnlP-00000005UEj-0rGH;
+	Sun, 13 Dec 2026 17:53:35 +0000
+Received: from mail-eastus2azlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c110::1] helo=BN1PR04CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnju-00000005ToB-36Kt
+	id 1xcnlN-00000005UDn-01v6
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 17:52:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1D15145069;
-	Sun, 13 Dec 2026 17:52:02 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797184322;
-	b=QasOVi2flkMen7bPXZOt5NsOGoCjXokxTA++3xHxlCX+gYiRqgFLoHyLYHLDXk4smeEu
-	 fPazcklF5UoI6tnHVr+w3VSzbUwb/34AxPhlY6k6/usSS1opfnsvZGze+tEXhDHmPTArV
-	 RkSdar4DrnbYIwa/zQvzPWgP0pAdNpi58TAQskmzGAZS7naat0fjTO3uCFbcjbXFCSs/E
-	 qKrunyZ9B/lvSovlNDyLoV0oy7Yr84jKPQRoQobDdJ26U2W+6I2GA2XpxvrQk8POWoSip
-	 AT2LO7fTNVEKJXs1SCxAN4vpG/OOTeebpPHrCzjGxs1So0TNXuC0D2T0tEngp24Axzw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797184322;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Eiy250lWAMcb46uNTOpE9yrwtJ7YKyM+2V+QvtveDDM=;
-	b=s7K6a5fOUxoCNqjQ6twJehgygehih9dxglxfzTzeV0cqFsXJ2Fp7UqLpMLx+dTtcEXO+
-	 d16IwfjNQzeFHz6kGNlA3AnJP1ym4SzY2gp4UyVuroKhQexsFyk4rT++3jzwF195nvzcv
-	 /67HMZbxHkXD17jHhJkPPGESHUJrwCOdaIPg+3A2O8nExPZlPLpfR+RICE2QxoFm5HsjX
-	 DNfkKIiU6hu3kDbi5GWhvc1NvGd4vg1twU/YWNBOI2bL8/xq1x9psBSyKCQp2mJ/01lvV
-	 7WJ2t4bDm6Mff5NBjIpEReGoxnYPr4KbY+LHX2RMwVYcanquQZCpG41YYRCeitbhbzQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 55F161F0156F;
-	Sun, 13 Dec 2026 17:52:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184321;
-	bh=Eiy250lWAMcb46uNTOpE9yrwtJ7YKyM+2V+QvtveDDM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PfvSe2pv+FVuW+sSMGAq3RSnc5sgbydXtqW7zT2QRQEuuRnHBIfv0IV6HTkEMTbpK
-	 plIttLSjaLHpE9opg22siD74Yt0AoED2DDd7I4pg600Iz80cTiQNs9Cixke+HgQ0FP
-	 QbX/dFFjwS6CoJHKpg6sPMjCoLdlEMj8uyyWhCtsu+k/s87zzzMKdHM52SP80NXTIC
-	 1zwd8LaPNq7nTI/lcWoHXVm4T3fVCH/qLRzgHrzb2sOnDeKaiPakNT18lncINUicn1
-	 +BVUFYINAAqg5SRMCye8ZkfMR2CCa9v/pPq66fIjBPoZOYs1Dx96Hw9LcJ2UWd6unt
-	 J5S0g7BNVstsg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D9E7353611;
-	Sun, 13 Dec 2026 17:52:00 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH net-next v16 0/3] Add Cortina Systems CS7542 network engine
- support
-Date: Sun, 13 Dec 2026 20:51:59 +0300
-Message-Id: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
+	Sun, 13 Dec 2026 17:53:34 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VrTYxCUE/d+ijmrmoZbJ3UhjcR/eZSj3hnEdX4iNsg6/gCHw6Vxfm9M3ir/W2UZb1/r+5Jlkf7lwvuOlxjzps8tUPn3gtGvhn8Qau1EXcBLrI+NbaWQ82D7zAZqIsd0DNyHCyME6tAyKSWqmnpXhHKIwiB0ReL/bdzb19s2QPTzMDtvu/Ky/7B8xwFRXIGbwj8OZ/NQVwiKrDYF5CzTs3+036LDOI7CdTR6QJYlIPdUIi1JFA1ZPqmDEPmn1H9ZI2OJI47E31q8uY0Qnrh/NUwcYcLkt+def3GpwtDCAZVCIKEJPh1RXWPKxjfAnKhuvehkJCNYOA1q3LQ/+zbMAMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=9Qy3FJhx4hIEgd0qkNbNagU5wK5yvTUM7XnxdJiPrF8=;
+ b=PQ+x6hzvK/v94z5R0dfS3RWx7KJwafN6rl8pQeDpNtTzs8ybz64g7JtX3lsh/b5WVqt8/8RbTuzu0HtxGAGC3Mzf6kwIkqcV78tjhevMjwyFR6azH0GSlHkO52UjzOD7ebv85MgeDj5cYC5b1OAk95cGCg3xIVPZl7WPGgTLEc4Z7w908NnEsLH21rA8RsZOw4DPNg5ehocASHEUsvLCj9P/Um6sNRNIn8ougKm0yG65aBCW+5d+Bn5Ar+XsQknUSLJskIWiPMx2EstKk8rRUqR3Uz+HdLlvTbhLiT9baRnZ7qaB5WeDnrLEOPQCd5La53vvwPojfExtIx035JQu9g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=codeconstruct.com.au
+ smtp.mailfrom=nvidia.com; dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=nvidia.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=9Qy3FJhx4hIEgd0qkNbNagU5wK5yvTUM7XnxdJiPrF8=;
+ b=XqF5/r53BlMGiPZEtGiNjSGXQ/zXfgcroAfxDJ/q+zNvjuFSdQhY+YCX+4E6zkpMBcO4vMvQ5T90TBg2DB5CyB/zSejO+3pnbi6rZAlrZ6kjOwtlXXbPsOml+ko6KKiZgpCj9bpMZFuqEDakIAZxiK4NT6EXcrpm9l2L8L8pCnYB4xp0ULCaJQEiMYCfgBxOT3Nhp8oEbM14pmgsmTOs025DRQo4ZAeZe+3Q7gTHiLW0MnbvqEmx/lJQ62SnFaxH7Ot/ddMjGTp0AHs1G/WkE/Y5SqmJJvQof5xSWkNg7HeYZa9MzuF1qILkN66sFM63cyZEXazaS5L4c2hPWQ4SpQ==
+Received: from BLAPR03CA0020.namprd03.prod.outlook.com (2603:10b6:208:32b::25)
+ by DS7PR12MB6311.namprd12.prod.outlook.com (2603:10b6:8:94::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 13 Dec
+ 2026 17:53:20 +0000
+Received: from BN2PEPF0000A892.namprd04.prod.outlook.com
+ (2603:10b6:208:32b:cafe::28) by BLAPR03CA0020.outlook.office365.com
+ (2603:10b6:208:32b::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Sun,
+ 13 Dec 2026 17:53:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ BN2PEPF0000A892.mail.protection.outlook.com (10.167.248.184) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 17:53:19 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 09:53:07 -0800
+Received: from nvidia.com (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 09:53:05 -0800
+From: Jacky Huang <jackyhuang@nvidia.com>
+To: Andrew Jeffery <andrew@codeconstruct.com.au>, Joel Stanley
+	<joel@jms.id.au>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andrew Lunn
+	<andrew@lunn.ch>
+CC: Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>,
+	<devicetree@vger.kernel.org>, <linux-aspeed@lists.ozlabs.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<openbmc@lists.ozlabs.org>, <jackyhuang@nvidia.com>
+Subject: [PATCH v6 0/2] ARM: dts: aspeed: Add NVIDIA VR-NVL BMC support
+Date: Mon, 14 Dec 2026 02:52:22 +0900
+Message-ID: <20261213175224.479259-1-jackyhuang@nvidia.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33TS27bMBAG4KsYWlcFh+8xiqD3KLogh8NYRWw3k
- mIkCHz3UmqKshLRpfj4OOT8eu8mHgeeuuPhvRv5NkzD9VI+wH46dHQKl0fuh1QGOimkBZCqj7q
- nyRkte55PPF547g0SmBTJseOubPw5ch5eV/Vbtyy48Ovcff89M73EH0zzYn6sHfn5pRw8f2yIY
- eKerufzMB8PwajISRhwUepApDShkFqzB7LOZAw5WGHsQp15msJa8PHwZa1XCv+n2Oltouulv7l
- e9KgjqWi8Reu/Pp7D8PS5nPewVngapvk6vq0PcoO1oP9d/QbFyyka9iSTEZW3cjdZE6ZJyEIkw
- UGR5aic2RKqJmyTUIUoHTBJOckQ05bQNeGahC4EB508JcsZdhcxfwkpoEmYQggSDjOSjxC3hK0
- J2SRsIYInQGE4B8xbwtVEuyNufQsMNmcXCe2W8DWhm4QvhI5WGmLM7OWWwJpoNxUL4XPMjpUCH
- XZNBVEb7a6CWJLhfEDSWMKBOwRqpN1XWBJKgbPnFDQGtUNkjWAbWTKqfMm4RC1BwA6pQlrm28i
- SUiFNzBlt+aP3iK6RdsZgyalEI5VXJala7JA6qNBOGSxJRRdy8iJnGf95k/v9/guDNhxuFwUAA
- A==
-X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
- Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
- Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797184319; l=5048;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=IgiV1Y/B1ZMMXTDsbuE3uMPrneVaE309bYqHbwbqDy0=;
- b=O65koX+xgvmz2j71nmtJ7nlgf2xwn3++BdLaZxqiCIJ/sPBUdFq3Hh6Hfl+5bykV04TXSS/lq
- FhJAoRZdOG7BKzWXIhJlyEN9SfNkQz6OvZC2idOWs9Tzvu4PeWFwABD
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN2PEPF0000A892:EE_|DS7PR12MB6311:EE_
+X-MS-Office365-Filtering-Correlation-Id: 544cbad4-02eb-4081-e7fe-08df5941f934
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|1800799024|23010399003|56012099006|11063799006|13003099007|18002099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|261022105027099003|261022075727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: P/un9+1/E3zDyXRf+MCiLW31vYbWGVVfgZPWKeu8MGdYDBYayXE4tTXQOnmYjNSMbTk5lHWrXXnVssxjhDBcDzKDtOKlt+E3Xoq17ZLRziYpFCjAuWEvCvauAIp6jItsyPyF28wrcvvxSD/3lx20o5jOCe94IKimTTi8dvOqNZrWmcYsHOB/nokK6Kg5g9c4wtmlC2q0jKfC2fwFVwR9pUlwZ/8tjWjIRoa3kif5AVqKnLpJ7EGLK3RMxy6HeWsvjvm+hcrRmaY9F2OM2syJtxqxCai/oTjNR/RWY/kE0yjf5X5BxhrHS+KR++hrLaLUQ/GUMjIQkAXQXxVGsCTb/x6SJHBLgdp2fkTCFfKfjdpsQM8B4D2AXJb59AinUA1LqCBoNUNvUXGhyW2k5u15cTxndqvwtf5AkhzwGQaM9M6XuaZPQlb9MWtILbH/+knHrVpR+Q/IKOksP/qKr2DlpQwQDJjdLOKlhpQpqnpQqCpYjkVk1QQkwFKEZuDJ/HSK84ZpduVZvx1Jmc/TlaH1KnNizJFR0331FW3F1IpE4njkQIzPWcXPLhkd2HPJX06Y5rkWuxLs8FjAldZOqLRGhS42o/G/uFQCf22RC7cD+yhmuqwxCDEaQAstX3kmuBDd/yvqI4xoGpZqJudtvQ34g3rnK43HfGsGfGwaDBRlQbyFBDH4e6BMN9vIlAXr7RgvF+o0Srnh1wC8nEhba3qAVA==
+X-Forefront-Antispam-Report: CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(1800799024)(23010399003)(56012099006)(11063799006)(13003099007)(18002099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(261022105027099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: uK1K/1Kkt1D1QT4Z4UsxP4D/cWWxqcsmOQ3IaxCWroVlMPMTCMGtC6CP2hAbutn4RSObRjuCT5GNrKCAlixNvV9WUihe9XSeLvWkxNKEBRRUMbRaqbRFtBBrqdTTvuf4WpaFAYdtlfPIvr1dIEAFybvUjpmBmc90H1yhmNpdkMjCmuurXQ+XtHjZLkNKOihJXZ33kc2O0i41BKyqGCO1EWIrR0Pw/C8+E8W5kLRXxcF0dOQge+L5cgtCdUi7Ai3k3WYJc51/XApuk0eoddiIa9pWgcPjLGLmGAz2i9JSh4V/0k8Lm0kO/GheWEwuEUZ+UrOwJIOuw854AeLFN5+3BeW76v/EsdRFpycP4teHDKpWxWebnHL0fU1DhkXsNinb3iXzN7QRMqDNB+erYLkux5tR2ePw7CLf4QLz6uoT6/ZksYt1b5Z+jDV3TjwFz2Ep
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 17:53:19.6971
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 544cbad4-02eb-4081-e7fe-08df5941f934
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A892.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6311
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261213_095333_063365_F5283C31 
+X-CRM114-Status: GOOD (  11.32  )
+X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,7 +128,6 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -133,99 +137,53 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for the three GMACs in the Cortina CS7542
-network engine. It depends on the reset IDs and provider in CS7542
-global-controls v7.
+NVIDIA Vera Rubin NVL72 is a rack-scale platform for AI training and
+inference. Its compute trays combine Vera CPUs and Rubin GPUs within
+a rack-wide NVLink fabric. This series adds the board compatible and
+device tree for the ASPEED AST2600 BMC that manages each compute tray.
 
-On Almond+ I got 128 out of 128 TCP replies over LAN1 at 1 Gbit/s
-before unbinding the switch and network engine and another 128 out
-of 128 after rebinding both. The sampled TX pointers matched and the
-queue manager reported an empty address FIFO and no pending flush.
-The test did not cover a stuck DMA engine. Both fixed links reported
-RX pause and the MAC settings agreed. I did not inject pause frames.
+Changes in v6:
+- Replace deprecated LED labels with function properties.
+- Drop the unused 16 MiB framebuffer CMA pool.
+- Remove the redundant status property from flash@0.
 
-Changes in v16:
-- Describe all 14 interrupts and retain the three-interrupt layout.
-  Limit port numbers to 0 through 2 and clarify the shared reset.
-- Preserve GMAC drive strength and wait for FE memory initialization.
-- Disable TX skb sharing, clear RX pages before their first mapping
-  and give each RX pool lock its own cache line.
-- Wait once per RX producer snapshot and keep the same boundary
-  across NAPI polls so later arrivals cannot shorten the wait.
-- Drain TX before stopping the last MAC. Check the queues and queue
-  manager before reset. Retain mappings if shutdown fails.
-- Let phylink resolve RX pause on full-duplex fixed links with an
-  asymmetric-only partner. Keep TX pause disabled.
-- Reviews:
-  https://lore.kernel.org/netdev/sashiko-outbox-266875@kernel.org/
-  https://lore.kernel.org/netdev/179717527748.3136.17904285689990900818@kernel.org/
-  https://lore.kernel.org/netdev/179717527587.3136.4918588885641847150@kernel.org/
-- Link to v15: https://patch.msgid.link/20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3@gmail.com
+Changes in v5:
+- Use the standard OpenBMC 64 MiB flash layout.
+- Add USB compatible strings, I2C buses and SMA GPIO expanders.
+- Add the NCT3018Y RTC.
+- Update GPIO line names and array length.
 
-Changes in v15:
-- Use one lock per RX pool to claim buffers and hand them back to
-  the queue manager. Keep a shared lock for the FIFO and refill lists.
-- Defer RX tail and ownership retries with a per-port timer. Preserve
-  the settling time for DMA and report the actual NAPI work done.
-- Add MODULE_AUTHOR() and keep review links in the cover letter.
-- Review: https://lore.kernel.org/netdev/sashiko-outbox-265579@kernel.org/
-- Link to v14: https://patch.msgid.link/20261211-b4-cs7542-ethernet-v14-0-2952383cd640@gmail.com
+Changes in v4:
+- Update property and node ordering, spacing and line wrapping.
 
-Changes in v14:
-- Drop the RESET_CONTROLLER Kconfig dependency following Philipp
-  Zabel's review. Probe continues to require the seven exclusive reset
-  controls. The ARM module also builds with reset support disabled.
-- Follow DT property order in the binding and example, and separate
-  the fixed-link node from the preceding property.
-- Expedite an already pending RX refill when the batch budget is
-  exhausted. Keep the existing retry when the hardware FIFO is full.
-- Preserve the DDR tail settle delay and limit it to once per NAPI
-  poll. Repoll before waiting on a second tail.
-- Link to v13: https://patch.msgid.link/20261210-b4-cs7542-ethernet-v13-0-025bff965171@gmail.com
+Changes in v3:
+- Reword the &mac0 comment per Andrew Lunn's feedback.
 
-Changes in v13:
-- Refer to global-controls v7 in the binding and describe hardware.
-- Gate the driver on CS7542 or COMPILE_TEST.
-- Verify RX buffer ownership before claiming an RX descriptor and
-  require rebinding if ownership cannot be established.
-- Let phylink handle carrier and fixed-link GPIO. Apply RX-only PAUSE
-  to full-duplex asymmetric fixed links in the MAC.
-- Preserve the unused QM MTU field and document the XRAM and VOQ setup.
-- Recheck the XRAM tail before completing NAPI, batch QM FIFO refills
-  and keep RX interrupt coalescing disabled.
+Changes in v2:
+- Correct the compatible of the PDB I/O expander at 0x75 from
+  nxp,pca9555 to nxp,pca9539 to match the actual part.
+- Pick up Acked-by from Krzysztof Kozlowski on the binding.
+- Pick up Reviewed-by from Andrew Lunn on the &mac0 and &mdio0 nodes.
 
-Series dependencies: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
-Review: https://lore.kernel.org/netdev/c6ff9d655a384d2d8d0a1932fbf45306656f4f8f.camel@pengutronix.de/
+v5: https://lore.kernel.org/all/20261213160505.441064-1-jackyhuang@nvidia.com/
+v4: https://lore.kernel.org/all/20260728085640.1001890-1-jackyhuang@nvidia.com/
+v3: https://lore.kernel.org/all/20260710054849.3178747-1-jackyhuang@nvidia.com/
+v2: https://lore.kernel.org/all/20260706101526.2556226-1-jackyhuang@nvidia.com/
+v1: https://lore.kernel.org/all/20260702165524.2168091-1-jackyhuang@nvidia.com/
 
----
-Fil Dunsky (3):
-      dt-bindings: net: Add Cortina CS7542 network engine
-      net: cortina: Add CS7542 CPU network datapath
-      MAINTAINERS: Add CS7542 network engine support
+Jacky Huang (2):
+  dt-bindings: arm: aspeed: Add NVIDIA VR-NVL BMC
+  ARM: dts: aspeed: Add NVIDIA VR-NVL BMC
 
- .../bindings/net/cortina,cs7542-ethernet.yaml      |  212 ++
- MAINTAINERS                                        |    7 +
- drivers/net/ethernet/cortina/Kconfig               |   14 +
- drivers/net/ethernet/cortina/Makefile              |    3 +
- drivers/net/ethernet/cortina/cs752x_fe.c           |  477 +++++
- drivers/net/ethernet/cortina/cs752x_ne.c           | 2225 ++++++++++++++++++++
- drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
- drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  690 ++++++
- 8 files changed, 3641 insertions(+)
----
-base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
-change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
-prerequisite-message-id: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
-prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
-prerequisite-patch-id: 3a72bfb97a8b8d54a532e67116fac24ef8e4cddf
-prerequisite-patch-id: ba09f70c0f7c0acf2fe012c5ef8e06a05710657a
-prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
-prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
-prerequisite-patch-id: dc663ae1878ed0321a83eb8062ecf4fc379f122b
+ .../bindings/arm/aspeed/aspeed.yaml           |    1 +
+ arch/arm/boot/dts/aspeed/Makefile             |    1 +
+ .../aspeed/aspeed-bmc-nvidia-vr-nvl-bmc.dts   | 1647 +++++++++++++++++
+ 3 files changed, 1649 insertions(+)
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-nvidia-vr-nvl-bmc.dts
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
 
+base-commit: 5b5aef54019395591f2dd98b2fd60c947b8840b1
+-- 
+2.43.0
 
 
