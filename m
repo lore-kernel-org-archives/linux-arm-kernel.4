@@ -2,85 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FC3606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 06:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD9D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 06:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m4Kmj52W;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=OucyUz1I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z20eNpb3;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mk2C8zxu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Subject:Cc
+	:To:From:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KCb4oqCecZxvdb9uB9oh8ilI1wkVc+SkhYKTNdnTeqE=; b=m4Kmj52WGMusavePjZzdFrhguZ
-	Pa4fGm3UXKB1352NyoTFlXGp+l71uhW2olY4qKfcFug4LMGGiJXjplQX9jkBbY2lfa9ZTqPw61yBA
-	NkTKHXvBXi2ORy4gk1fN0/3X/E+cVMPzbDSAVJAgEjTOUScLNfnTD5OLtGAase1bI6MIICpxnvfEL
-	tVvzUO1FlS0YH8neP4quX5rzQajKQ6Y2sbiX6J0qeeO44GoH/FJtiKHEb0Hh821Uz298IUB526+2B
-	GfXGiPcP+sbcyZi6yx+R1ozo8cveqrGO5wa96XUZeC9IRM867gDsaQK5pkPwgQLV6skqQ+E4T0USU
-	ksYUgiUg==;
+	bh=KYFK4gcgIooUrPTvD2j+AhoGY+zDBFGe5Yrqnkrmfx4=; b=Z20eNpb3ODTgh3yEq/ZP1BmYrj
+	SnOaAoPc2/uLff0LrjdpzWSlhqAzcN3f03ge00dHSDPee+hxjB/fu1iLfJ53hGWu2Y1e+3THB7cKA
+	95UpKJjBatELH0po7Dy350T92rI8Z4xhw2MOqqUVJuVKwzW3FamV/HVzNdhbVsnt3Bju+k7s56osi
+	yR5ScjIj4RYWJQCfA+7YN5gnGsd3z6m/SSySRKu87TxfZgHSJZczUkoY2tucdNeYvef0UmcElhR4X
+	+Qm/TvrhdgiMwmV8/647zVV4olmWwsbvHXuAZiYj3e19sp8+XbJ+/NE1om1bfUOqrKMOdYngrEPmI
+	EEQAqihA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xccxQ-000000040YB-3OBX;
-	Sun, 13 Dec 2026 06:21:16 +0000
+	id 1xcd45-00000004133-3Osg;
+	Sun, 13 Dec 2026 06:28:09 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xccxN-000000040Xj-09tX;
-	Sun, 13 Dec 2026 06:21:14 +0000
+	id 1xcd43-0000000412i-1RJg
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 13 Dec 2026 06:28:08 +0000
 Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 66D2D229;
-	Sun, 13 Dec 2026 07:18:22 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E1EA0229;
+	Sun, 13 Dec 2026 07:25:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797142703;
-	bh=m8hKTHEYk0J85kIvVc2qx6nFb5Otqq+46aw0yDI5opc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OucyUz1IlGzYUGmBjL+DWn68IAGbSq1YnHhx8iJk94BNA2FEEvsk/pgbJ68eNzKQh
-	 Vyj3phne5lfeKUXxO+3wu5AhkMFgrZCyz5Y3NF7IcXTsLSTcl/3OVr4HKUnxfhOzNn
-	 MyINFAy8ijEvSby8LSyTZXQpNA7utpB+bRxMPuvA=
-Date: Sun, 13 Dec 2026 15:21:05 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Sandy Huang <hjc@rock-chips.com>,
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Alexey Charkov <alchark@flipper.net>,
-	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
-	Igor Paunovic <royalnet026@gmail.com>
-Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
- support
-Message-ID: <20261213062105.GE2111496@killaraus.ideasonboard.com>
-References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
- <20261114-synopsys-dw-dp-improvements-v12-14-d42d3dc5bdd4@collabora.com>
- <20261122152148.GC2881876@killaraus.ideasonboard.com>
- <ax2LoOcb78ToHyfo@saturn>
+	s=mail; t=1797143118;
+	bh=Z64Eu4CU0GKj+fFrC8iXauZxrfJg2+QejKRY5FmhLbw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=mk2C8zxuaZqrIluFJwEjqGg3/QwpA50gen5S3z8PRybainBoqWwwIV1w6eRNMf9pi
+	 nzxTBhu6lbtnUtu5DjNWLqhRqEgak8RO/TS76gmkwX6OyaFsikB/gnLtOReezTVIJE
+	 Shzwb+qzaV1xYqVUMVUMtJIPKwqIV5PqwD/6EkLI=
+Message-ID: <750ec25f3882ac13cad7fd7129851abc@killaraus.ideasonboard.com>
+From: laurent.pinchart@ideasonboard.com
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: Frank.Li@nxp.com, martink@posteo.de, rmfrfs@gmail.com, kernel@puri.sm,
+ bod@kernel.org, mchehab@kernel.org, s.hauer@pengutronix.de,
+ kernel@pengutronix.de, festevam@gmail.com, imx@lists.linux.dev,
+ linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Wanhui Fu <fuwh1120@163.com>
+Subject: Re: [PATCH] media: imx7-media-csi: Fix video device leak on
+ registration failure
+Date: Sun, 13 Dec 2026 15:27:56 +0900
+In-Reply-To: <20261213055104.940957-1-fuwh1120@163.com>
+References: <20261213055104.940957-1-fuwh1120@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <ax2LoOcb78ToHyfo@saturn>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_222113_266885_6018AFB6 
-X-CRM114-Status: GOOD (  39.52  )
+X-CRM114-CacheID: sfid-20261212_222807_610014_0B81F9BF 
+X-CRM114-Status: GOOD (  18.35  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,146 +78,69 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastian,
+Hello,
 
-On Sat, Dec 12, 2026 at 07:14:50PM +0100, Sebastian Reichel wrote:
-> On Sun, Nov 22, 2026 at 05:21:48PM +0200, Laurent Pinchart wrote:
-> > On Sat, Nov 14, 2026 at 06:00:47AM +0100, Sebastian Reichel wrote:
-> > > Add runtime PM stubs to the Synopsys DesignWare DisplayPort bridge
-> > > driver. Support is not enabled automatically and must be hooked up
-> > > in the platform specific glue code.
-> > > 
-> > > The early bits of the dw_dp_probe function are split into a new
-> > > function called dw_dp_alloc, so that the platform driver can assign
-> > > it before running dw_dp_probe. This is necessary because the runtime
-> > > PM resume/suspend events land at the platform driver and must be
-> > > forwarded to the helper once runtime PM is enabled in the middle
-> > > of the probe function.
-> > > 
-> > > Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-> > > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> > > ---
-> > >  drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 207 +++++++++++++++++++++++++-----
-> > >  drivers/gpu/drm/rockchip/dw_dp-rockchip.c |   8 +-
-> > >  include/drm/bridge/dw_dp.h                |   7 +-
-> > >  3 files changed, 187 insertions(+), 35 deletions(-)
-> > > 
-> > > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> > > index b4eed4d0a520..4d61ca8f0174 100644
-> > > --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> > > +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> > > @@ -329,6 +329,9 @@ struct dw_dp {
-> > >  	struct dw_dp_plat_data plat_data;
-> > >  	struct drm_bridge *next_bridge;
-> > >  	u8 pixel_mode;
-> > > +	bool usbc_mode;
-> > > +	bool usbc_hpd;
-> > > +	bool pm_active;
-> > >  
-> > >  	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
-> > >  };
-> > > @@ -1466,6 +1469,11 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
-> > >  	if (WARN_ON(msg->size > 16))
-> > >  		return -E2BIG;
-> > >  
-> > > +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
-> > > +	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
-> > > +	if (ret)
-> > > +		return ret;
-> > > +
-> > >  	reinit_completion(&dp->complete);
-> > >  
-> > >  	switch (msg->request & ~DP_AUX_I2C_MOT) {
-> > > @@ -1681,6 +1689,13 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
-> > >  	struct drm_connector_state *conn_state;
-> > >  	int ret;
-> > >  
-> > > +	ret = pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
-> > 
-> > What's wrong with the usual pm_runtime_resume_and_get() (which
-> > does not set RPM_TRANSPARENT)?
-> 
-> I wrote the bridge layer in a way that it works with or without
-> runtime PM support.
+This is an automated reply.
 
-Is it worth the complexity ? Do you expect a need to run this driver on
-!CONFIG_PM platforms ?
+You have sent a patch or bug report that appears to have been generated
+by an LLM. The commit message, code and/or problem description show
+little to no real understanding of the issue and changes being proposed,
+and lacks adequate testing on real hardware.
 
-> It is only enabled when the platform sets
-> plat_data.autosuspend_delay. The RPM_TRANSPARENT means that the
-> call succeeds when RPM is not enabled instead of failing with
-> -EACCESS.
-> 
-> Note that the helpers like PM_RUNTIME_ACQUIRE_AUTOSUSPEND do
-> the same. So RPM_TRANSPARENT is used throughout the driver and
-> not just here.
-> 
-> > The pm_active logic seems overly complicated. Runtime PM is
-> > reference-counted, if you need more than get/put, please explain
-> > why.
-> 
-> The complexity is due to atomic_enable being void and me not simply
-> ignoring the failed state and running into SErrors as a follow-up.
+Such patches or reports require a large amount of work to handle. They
+rely on maintainers to propose - and often even implement - a proper
+design. The probability that the author will learn from the experience
+to improve their future contributions is close to zero.
 
-Have you encountered that ?
+As a result, to make good use of maintainer time and keep the kernel
+development process sustainable, your contribution has been rejected.
 
-If .atomic_enable() being void causes complexity across drivers, then a
-core change would be a better solution.
+If you believe the change you proposed is important, take time to study
+the problem, learn, and develop a solution without AI assistance.
+Answering this e-mail or generating a new version of a patch by feeding
+this reply to an LLM will only result in your e-mails being ignored.
 
-> See also Dmitry Baryshkov's talk at LPC:
-> 
-> https://www.youtube.com/watch?v=5Ell3CpdCr4
-> 
-> > > +	if (ret) {
-> > > +		dev_err(dp->dev, "runtime PM failure\n");
-> > > +		return;
-> > > +	}
-> > > +	dp->pm_active = true;
-> > > +
-> 
-> [...]
-> 
-> > > @@ -2208,39 +2283,67 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
-> > >  	dp->rstc = devm_reset_control_get(dev, NULL);
-> > >  	if (IS_ERR(dp->rstc)) {
-> > >  		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n");
-> > > -		return ERR_CAST(dp->rstc);
-> > > +		return PTR_ERR(dp->rstc);
-> > >  	}
-> > >  
-> > >  	dp->irq = platform_get_irq(pdev, 0);
-> > >  	if (dp->irq < 0)
-> > > -		return ERR_PTR(dp->irq);
-> > > +		return dp->irq;
-> > >  
-> > >  	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
-> > >  					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
-> > >  	if (ret)
-> > > -		return ERR_PTR(ret);
-> > > +		return ret;
-> > > +
-> > > +	/*
-> > > +	 * Disable IRQ a second time; this ensures the interrupt is only
-> > > +	 * enabled when the bridge is attached AND runtime PM is enabled.
-> > 
-> > I's quite unusual to disable interrupts manually when runtime-suspending
-> > a device. Please explain why this is needed.
-> 
-> It ensures there are no issues with spurious interrupts. Running the
-> interrupt handler while the device is runtime suspended is a safe
-> way into an SError. FWIW I don't expect any spurious interrupts to
-> arrive, but it's also not very expensive to handle it in an
-> always-safe manner.
+Please note that if your patch attempted to address an important
+problem, maintainers or other contributors can submit and merge a
+similar or entirely different fix without crediting you.
 
-Please document that somewhere then.
+Your contributions to the Linux kernel will be welcome if you genuinely
+desire to invest your time and learn. If you however persist wasting
+maintainer and reviewer time, your e-mail address will be added to my
+block list.
 
-> > > +	 * Also register a devm action to restore the correct balance during
-> > > +	 * device removal.
-> > > +	 */
-> > > +	disable_irq(dp->irq);
+Thank you,
 
--- 
-Regards,
+Laurent's mail bot
 
-Laurent Pinchart
+On Sun, 13 Dec 2026 13:51:04 +0800, Wanhui Fu <fuwh1120@163.com> wrote:
+> If video_register_device() fails, the release callback is not called
+> and the video device allocated in imx7_csi_video_init() is leaked.
+>=20
+> Call video_device_release() only if video_register_device() fails.
+> If media_create_pad_link() fails, imx7_csi_video_register() already
+> calls video_unregister_device().
+>=20
+> Found it by a self-developed static analysis tool and compile-test passed.
+>=20
+> Fixes: 05f634040c0d ("media: staging/imx7: add imx7 CSI subdev driver")
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+> ---
+>  drivers/media/platform/nxp/imx7-media-csi.c | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/media/platform/nxp/imx7-media-csi.c b/drivers/media/pl=
+atform/nxp/imx7-media-csi.c
+> index c6eb4cd5b0b5..3e084f2ffff3 100644
+> --- a/drivers/media/platform/nxp/imx7-media-csi.c
+> +++ b/drivers/media/platform/nxp/imx7-media-csi.c
+> @@ -1615,6 +1615,7 @@ static int imx7_csi_video_register(struct imx7_csi *c=
+si)
+>  	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+>  	if (ret) {
+>  		dev_err(csi->dev, "Failed to register video device\n");
+> +		video_device_release(vdev);
+>  		return ret;
+>  	}
+> =20
 
