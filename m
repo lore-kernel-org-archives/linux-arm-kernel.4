@@ -2,86 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B1A606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 15:37:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBC4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 15:44:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AuIKbRVD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkFEUpuS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wGGmlvSH;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kB2LkJ+b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oG6N4eERZgNFJOH6RJkCV/s+44VDEsy/R9UuysPsJ9A=; b=AuIKbRVDSOMdOU9DSHBVsJHSXU
-	fzoRpH/SrFVUt109+F8bDih4KUPEukcoMl7Wlx3h8wfnY1p+p5QAdxViT9MRUm3aVO4hpj8sAik1c
-	5xhr564bFox+E7+OO//cAw07kT+QeAJfWy1Id2vMy35kBeoYIfDRkcQAQHfKK60mNDLA+Bwgqc5L2
-	O3WNOxZlvqlB1Bey6B3tP4hBlwyD+4dKBFg7Dxkb76JLQgrFNrH4eWna8gr67WHueDXc9+tMrsxw/
-	uDXU2awvMRpPpDU3AoQoh/VmLCDapxFMUS1vPrcOz6VR/HAC3vehD5D1Ha49bu7jgI6W76RteOPTT
-	1ZTetZ2g==;
+	bh=jyU1gY/aXQ3Uw2MSZkwzs8rdw66dHIcpAal9UIezAJ0=; b=wGGmlvSHos5jwS/BoUdfMVyvQP
+	cWusq217n0Ax9hYfNsTTv3KI2/CoMB1jVEDKcKFox8piA+pYvGFW0b16JoJR8rnO5DRd0cQzNQIyn
+	y3HlOYgrZRid/tspKtV+dVixBfH2hd/u+sHaxaFTdwnhajUIBVZbwzMQND2eq//Nz7N9Flwwl+Si3
+	pwPVaIWHRmlKKczWuxb87TCmNEfZ18tAmqPhPW6Vt2BHQHMDVYS8yulTs0TvPhx54LrC2iqRx7q2h
+	J8MxaHVUm1SWckN9vYyNJFmPiNxol18ASSI1NU+E25W2giFETTKb11hGFeTq7UgTIv2yr5bjeaGWG
+	bnRDwGuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcldz-00000005FR9-1VJn;
-	Sun, 13 Dec 2026 15:37:47 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xclkb-00000005FgY-0dxJ;
+	Sun, 13 Dec 2026 15:44:37 +0000
+Received: from mgamail.intel.com ([192.198.163.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcldx-00000005FR0-2qSq
+	id 1xclkY-00000005FgC-1qbe
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 15:37:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BA9A460D4A;
-	Sun, 13 Dec 2026 15:37:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707871F00936;
-	Sun, 13 Dec 2026 15:37:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176263;
-	bh=oG6N4eERZgNFJOH6RJkCV/s+44VDEsy/R9UuysPsJ9A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=TkFEUpuSQVnPOkG3UNDtfTPnXnVYF2lVlVM/bvubFxkGT/c09zDfq+sbX/AmBLfKr
-	 V5GMkp1Fsg/82O3eKv+9rYJTJPwSl+lOVQmQ9CebkJLJAfUP1DZYWEXZAhGz1Yy5aK
-	 o+8gcqoQX7MXhL94n8E4L/MOsBAPJY1slpvlVAEZSAMTjFFHJErDEP6LL4HVuORNEN
-	 7dSbmEqc/+UT7h3pFkl/aSDcV9S8y4RobYr9Yyt1KVbPdvGqavspnTxp95CBnpT3lP
-	 Zu6KP7zai1SraT0+Tni2P0U26uXSxlXTUkBJgWlZm3BeTx23Qz+R6pOWvWeKfX6QEw
-	 FmMerEHBp1TKA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xcldt-0000000ApOm-2BIM;
-	Sun, 13 Dec 2026 15:37:41 +0000
-Date: Sun, 13 Dec 2026 15:41:36 +0000
-Message-ID: <877bhdnq6n.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
-In-Reply-To: <20261213100043.741587-3-justin.he@arm.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-3-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Sun, 13 Dec 2026 15:44:35 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797176674; x=1828712674;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=W76OQfLuhvrc9ahtG943XsDQ6Af3afqQ8VziRaT/GIE=;
+  b=kB2LkJ+bwL8FDh+mmJQBB9c35retZdL5Nz7xB0AR0lkDCoaq6XlAV+T9
+   LzTqR0ZdfH9O5SX3rzPjxX6HN50YMC/wQSVZMJOeS6EB3CtrjfseDzPMu
+   h3/AtgMEtKHBDFmrRdn2FBOPEmWggCAEb+UCu3wX7hWevkiPz9nZXqsnh
+   5nZYd0fNOWlY3WNxAQC47gh6AcKMUMtO0H6ocr7frXtRYToHWSI0YvjvU
+   LzNoxVTysaSBKQzLx8B3pENUC+e4ymCLBSPLluIyBtoLLgpEdCSdoYyXq
+   BE1Srt1CV+Vg8JXTvCsY3bz+SEYh0n/gO5ESx3Wq2hprZIRieEKW2a8Sf
+   g==;
+X-CSE-ConnectionGUID: fzshXc9xQuCTF3yz+9ACVw==
+X-CSE-MsgGUID: XAScIsXdTN65c4lMpjCsMw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="545671"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="545671"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 07:44:33 -0800
+X-CSE-ConnectionGUID: j0/tqQHMRvKcOuaqSu4nSg==
+X-CSE-MsgGUID: 1uHhgzH2R8u7Dl8nXXzA7g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16849075"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 13 Dec 2026 07:44:32 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xclkT-000000002ZR-2IgO;
+	Sun, 13 Dec 2026 15:44:29 +0000
+Date: Sun, 13 Dec 2026 16:43:44 +0100
+From: kernel test robot <lkp@intel.com>
+To: =?utf-8?Q?"Iv=C3=A1n?= Ezequiel Rodriguez" <ivanrwcm25@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ Will Deacon <will@kernel.org>, Mark Brown <broonie@kernel.org>
+Subject: [arm64:for-next/selftests 11/13]
+ usr/include/linux/io_uring.h:865:9: error: expected specifier-qualifier-list
+ before '__DECLARE_FLEX_ARRAY'
+Message-ID: <20261213164226.arke3T0x-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, sascha.bischoff@arm.com, lpieralisi@kernel.org, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261213_074434_494523_7932AD05 
+X-CRM114-Status: UNSURE (   6.99  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,51 +87,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 13 Dec 2026 10:00:42 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> A vCPU entering WFI with the IRS disabled does not request a doorbell.
-> Enabling the IRS on another vCPU wakes the thread, but the block loop
-> can put it back to sleep with the reload request still pending.
-> 
-> Let a vCPU in WFI leave the block loop on KVM_REQ_RELOAD_GICv5. Test
-> the request here and leave it for check_vcpu_requests() to consume.
-> 
-> Fixes: 0829416d816e ("KVM: arm64: gic-v5: Set IRICHPPIDIS based on IRS enable state")
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/kvm/arm.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index a148e80d0aef..6b5587330ae7 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
->  {
->  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VSE);
->  
-> +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> +	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
-> +		return vcpu_can_run(v);
-> +
->  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
->  		      (kvm_timer_should_notify_user(v) ||
->  		       kvm_pmu_should_notify_user(v)));
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-next/selftests
+head:   8883e24372eccbdea6487b0737f3d4e4ee7800e0
+commit: e2c22fcab26af2070c95f7ae2899b47b052c4c54 [11/13] selftests/arm64: GCS must survive io_uring SQPOLL worker exit
+config: arm64-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261213/20261213164226.arke3T0x-lkp@intel.com/config)
+compiler: aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213164226.arke3T0x-lkp@intel.com/reproduce)
 
-Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-doesn't seem to require this stuff. Or does it?
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213164226.arke3T0x-lkp@intel.com/
 
-	M.
+Note: the arm64/for-next/selftests HEAD 8883e24372eccbdea6487b0737f3d4e4ee7800e0 builds fine.
+      It only hurts bisectability.
+
+All errors (new ones prefixed by >>):
+
+   In file included from gcs-uring-worker.c:20:
+>> usr/include/linux/io_uring.h:865:9: error: expected specifier-qualifier-list before '__DECLARE_FLEX_ARRAY'
+     865 |         __DECLARE_FLEX_ARRAY(struct io_uring_restriction, restrictions);
+         |         ^~~~~~~~~~~~~~~~~~~~
+   usr/include/linux/io_uring.h:906:17: error: expected specifier-qualifier-list before '__DECLARE_FLEX_ARRAY'
+     906 |                 __DECLARE_FLEX_ARRAY(struct io_uring_buf, bufs);
+         |                 ^~~~~~~~~~~~~~~~~~~~
 
 -- 
-Jazz isn't dead. It just smells funny.
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
