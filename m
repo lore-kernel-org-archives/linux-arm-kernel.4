@@ -2,75 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78676606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3769A606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 13 Dec 2026 16:27:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iok2ID5B;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIsKomEq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LtqVaFPk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBWe4bnF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=leLRawasiEwvFHYmWRZfXxvIV+GCviuXJMmBGSjIgVo=; b=iok2ID5BQJB4OB4BgPf9KuDxfc
-	7xMaMa2UcIATkTphPVLkQeShYGI8z53lzg/+IBtNyeGkzKg0JDybQXfiTHLn5zJYuJ2R55ueOXS5B
-	iBXwPT1eBcM0HwHq8FK64D9sszpv1uyyz+A0LHa5p3zE7DvQxUG3BfoRoJk6PakYZVbLgHtEbiQr8
-	vm9ZOoJqHiJOwpniZItLm0ltL4SxSYDNqTz+teGR5A5rH6JQzU6+jakA+au/9Ud4vubXGopPWYbrz
-	IT1X1DTXN+Wv83iSNBDe26waBNkTD2BeN4mrre8Z/+6M8UXXbfFem2zj/ezhH3reWXy7qhAN7EnTx
-	QFnPTDZQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=g2YR+TThvlmiriKu3P3SQh/uEHzqOtVbJh2SoR0qUqM=; b=LtqVaFPku7LLdB
+	J1jP8vIVxI512bUrGwQzYJ5xrxmXMgviwKOThDGprAp0VOG569EASh+zzppJpW3xEjioFKWEj5+ys
+	E0i1xM0HCfn8Uunq04/peX6tQ/S8Gm3T57F5Lt3bNl/U7xeRCoFcjJVaZ+sgCNJIecJX8VzgO9T5g
+	t2e84PxrS6BUpd2yfLpc1DPHxsXRWKx6j9vOPk8XJ0VTi0ef3WfmWUCK4MeX72Vi1XeI/qX02PHcH
+	6qBVhQ5Cbu/o/TQ5zIE6LCAnI9esD6WmIhKPNwK5guONOLo/b4w4tXFv6fKDDWyWZWTjgWXOjF/cy
+	E6NKWzIcbD5doiEW1Keg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcm8Z-00000005HpC-244x;
-	Sun, 13 Dec 2026 16:09:23 +0000
+	id 1xcmQO-00000005JCo-00w9;
+	Sun, 13 Dec 2026 16:27:48 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcm8W-00000005Hov-2vM2
+	id 1xcmQM-00000005JCW-3nYr
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 13 Dec 2026 16:09:21 +0000
+	Sun, 13 Dec 2026 16:27:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2C1CA448F4
-	for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 16:09:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D90B1F01563
-	for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 16:09:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 513EE43F30;
+	Sun, 13 Dec 2026 16:27:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876D91F01565;
+	Sun, 13 Dec 2026 16:27:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178160;
-	bh=leLRawasiEwvFHYmWRZfXxvIV+GCviuXJMmBGSjIgVo=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=aIsKomEqyysaFJRsH3VF9gi96GGuhzx0ogmcozDL0pvjLHDazMW0nGUljTgiIqMc9
-	 3cfjvsseaptv6jpTt27fvejY/uY1qYgCfz/V4Warg4CvQxxhX/EpEaDzciuvEDn0GH
-	 fIZxMOYMk9RiwaGGwOQASTmpMmsnmltScG5Gl45I8Ygbzjq5dMnaK0UaN3xgBSk0Cz
-	 aHPbBl8BYUileSkeNg+DaBmJDDX8oT74/PoG/0TfeUe+pLTnzno4+KOMSCEuzKMKRR
-	 1mIx+F7IxKrzAOU96HONn6QuNlush7xOgGf7I9u1dLLvz5M0+OINUXWckAGDF4/1AR
-	 6VV1c/PMzdoFg==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b0399a8e99so20626911fa.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 08:09:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG11iKjWcAkKPtqxYYYtzlCzx5r4Qrx8xlpm8SImQ3KvDv7kawWx5q+YD8NnY/39fCqVWhmbphRiXBYxSMiuZjj@lists.infradead.org
-X-Gm-Message-State: AB4q+uGpvf8tH4tRI9HOe2K7WmeFatQM9V4m8bkkX3J4qz5GfKmFJMJv
-	tivDY96dfzkuEsTcvgHGPKvh2ll3JJ0m7fjPmZxc7kLnbL6AjLI6cYaAmUbWUzJqQIybIHi4Yfg
-	QC+CtlNgNYcuO3KNSX24Cicjz9AXeOsI=
-X-Received: by 2002:a05:651c:25cf:20b0:3b4:7f1a:d09a with SMTP id
- 38308e7fff4ca-3b47f1ad289mr6828151fa.18.1797178158535; Sun, 13 Dec 2026
- 08:09:18 -0800 (PST)
+	s=k20260515; t=1797179266;
+	bh=g2YR+TThvlmiriKu3P3SQh/uEHzqOtVbJh2SoR0qUqM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iBWe4bnFYFKrfgBYPtu6UBpLx7zFnrcB8fYtyJAPoXkmhjivu9mYBCG1FUVjnlcHx
+	 WodLNv/wkkNZFz+tXzlUswOn4zTRRQzmyRk6x89zR0j7aF9TV9r1sHW9VCymtnjqwp
+	 +TDH2e/05OqvJIo3KXU12RL6K+hueqbLMtgNlUiO9q6BJpJyvSTCwAIfnxGnkPVDAa
+	 KGVdHPWTnJePT+DW8OXWlfCq6NWDUCA/5nMxe5izJ79BKPj5dUBnxzbgHOSALuTo4p
+	 QV1HUwdVaLfySlSbGRf8t/dF/+j7rT8luao/t3/7qmzaA852HKbIBAIVt+NpYKoYxg
+	 k4qD3eLoluFng==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Minghuan Lian <minghuan.Lian@nxp.com>,
+	Mingkai Hu <mingkai.hu@nxp.com>,
+	Roy Zang <roy.zang@nxp.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	imx@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 07/11] PCI: layerscape: Read populated phandle argument instead of uninitialised stack slot
+Date: Sun, 13 Dec 2026 16:25:03 +0000
+Message-ID: <20261213162627.3282537-8-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
+References: <20261213162627.3282537-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261213160241.3094679-1-lee@kernel.org> <20261213160241.3094679-8-lee@kernel.org>
-In-Reply-To: <20261213160241.3094679-8-lee@kernel.org>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Mon, 14 Dec 2026 00:09:04 +0800
-X-Gmail-Original-Message-ID: <CAGb2v6645PO9cjsjUp1Ya3nVtTfzhkWMson46xrVGWSiBtHqRA@mail.gmail.com>
-X-Gm-Features: Aa3M54rdiP6W1uH-By79gGSKqCrFo3gdaA8d51Gjt2LjLvC5ww4nZXEyRrItbF4
-Message-ID: <CAGb2v6645PO9cjsjUp1Ya3nVtTfzhkWMson46xrVGWSiBtHqRA@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] mailbox: sun6i-msgbox: Synchronise IRQ during
- channel shutdown
-To: Lee Jones <lee@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,33 +79,65 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 12:04=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
->
-> sun6i_msgbox_shutdown() disables the channel receive interrupt and
-> immediately flushes the receive FIFO and returns to mbox_free_channel()
-> without waiting for an already-executing sun6i_msgbox_irq() on another
-> CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
-> the FIFO, and the ISR can invoke mbox_chan_received_data() after the
-> client is torn down.
->
-> Read back LOCAL_IRQ_EN_REG to flush the posted write and call
-> synchronize_irq(mbox->irq) after disabling the channel receive
-> interrupt and before flushing the FIFO.
->
-> Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-> Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd=
-2f9
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+ls_pcie_probe() passes arg_count == 1 to
+syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
+and then assigns pcie->index from the uninitialised stack element
+index[1].
 
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+Replace u32 index[2] with a single u32 index and assign pcie->index
+from it.
+
+Fixes: 149fc35734e5 ("PCI: layerscape: Use syscon_regmap_lookup_by_phandle_args")
+Closes: https://sashiko.dev/#/bug/linux-8ffdafa5-5a21-45d2-be37-1b51f2bf47a8
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+
+v1 => v2:
+ - Rebase onto latest linux-next (no functional change)
+
+ drivers/pci/controller/dwc/pci-layerscape.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
+index ddc1868b7f0e..8b2e9d819768 100644
+--- a/drivers/pci/controller/dwc/pci-layerscape.c
++++ b/drivers/pci/controller/dwc/pci-layerscape.c
+@@ -325,7 +325,7 @@ static int ls_pcie_probe(struct platform_device *pdev)
+ 	struct dw_pcie *pci;
+ 	struct ls_pcie *pcie;
+ 	struct resource *dbi_base;
+-	u32 index[2];
++	u32 index;
+ 
+ 	pcie = devm_kzalloc_obj(dev, *pcie);
+ 	if (!pcie)
+@@ -354,13 +354,13 @@ static int ls_pcie_probe(struct platform_device *pdev)
+ 		pcie->scfg =
+ 			syscon_regmap_lookup_by_phandle_args(dev->of_node,
+ 							     "fsl,pcie-scfg", 1,
+-							     index);
++							     &index);
+ 		if (IS_ERR(pcie->scfg)) {
+ 			dev_err(dev, "No syscfg phandle specified\n");
+ 			return PTR_ERR(pcie->scfg);
+ 		}
+ 
+-		pcie->index = index[1];
++		pcie->index = index;
+ 	}
+ 
+ 	if (!ls_pcie_is_bridge(pcie))
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
 
