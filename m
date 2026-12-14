@@ -2,60 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5E460A3836
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0B7606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:55:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v+HBBq7n;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=52twEmXv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M1P2t09W;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CAnhydaR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lh4P8IFw/D3a9Wj8NbD12VDjUoBU7mXbNcuR4WZUztE=; b=v+HBBq7nV9ARVcfmpLizVdIwK6
-	LoBdph5ssI0ZSrwalAo0o8cRWbcluB/F17xfr76Dsbqls1HjTmR4BGusA5W4m4A9rpSQCXgKnPrQl
-	YiWvDLhdPmtQit+gxA+eQ7N/hC97zmc1XspnBL78CZCQ6QO76TUfpX0ghTrDhprZ7qUPzBint5T2D
-	jJvHEbXchBoZZgUODKTnVCPJGIfPwnf422u75zcempDAUUOvGX6jorD7XvOcd56gS397LErFl4N77
-	lsHh9s7aaWQpM8ExBaF0hY9GSPaMa74GN1w7vkwa4ryX0fvkcLxu8DeQKEGmHVQF07kJQDhtZMpkU
-	mIHs6j9w==;
+	bh=hrUoRAYeRm8Ns3yzDRv92bj1D92v4r/6XiTOpw1nBf0=; b=M1P2t09WgGDMzGFHaGnYHJ6wRl
+	xv1EJ92u/5B68zdCrBXcDooDyFNoN/nj7zo5oeRT8s8V2xjXD3vcAHShIZHULg0sh77hclRRdENEK
+	8NPK2v9ZSuezKf5ECf7OTZOdbbiqSsl4C+lBGjFaAfyoymrGwX9uy8HAP/pJ172bTaJ1O6ZkkDh9X
+	Qpb+oEQrcMsG1c1uLVTDiCeu63I1C66uRCu98sFX9QkJ47b5BMy5D1XqjslQfODFaJX2IGhe5MWSY
+	XwoJCuGDTRGiW4ZfoIfpN0rzR/nKLw2xUuXyUNrs2DQ5j/1tOl8anr9Kz7LH5nu2TAACwVUNTqIQG
+	xKgbexEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5an-00000007Xy2-2jt2;
+	id 1xd5an-00000007XyN-3WDs;
 	Mon, 14 Dec 2026 12:55:49 +0000
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+Received: from canpmsgout07.his.huawei.com ([113.46.200.222])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5aj-00000007XtE-15o8
+	id 1xd5aj-00000007XtS-3S18
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 12:55:48 +0000
+	Mon, 14 Dec 2026 12:55:49 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=lh4P8IFw/D3a9Wj8NbD12VDjUoBU7mXbNcuR4WZUztE=;
-	b=52twEmXvukJ5zAozQg4iDULDYozdjApJwu/9afjhUTcu0ljHecanFvRYXJEubJcT9cYbIKDCn
-	wpt3FWSJ61+j00ry3U3pN+D157JkeeOGsMv3tTk/yW9MT4HRsJxRZh0uklsUXZ6E79T0mY7JR90
-	N9gwjhMXyokqNc2pux99I0A=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vl6BQcz1K9C2;
-	Mon, 14 Dec 2026 20:54:07 +0800 (CST)
+	bh=hrUoRAYeRm8Ns3yzDRv92bj1D92v4r/6XiTOpw1nBf0=;
+	b=CAnhydaRG4VUYrjgkfqSmKa8ynf5maStw7CFJpfNXRrdxofM/Nlk8mG8uJaF/KwNkWZLnyh1n
+	Z9veVf6jLXal/vTMsaonWUEyCAAjJIjnYHX+8iMLmOaSOWCA4ZUBNSax2ErEGhMNNnsmgmEcEcw
+	ONuqY+q0O5TyDB+WuBjUwrA=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vf3QfnzLlv6;
+	Mon, 14 Dec 2026 20:54:02 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0A0444056C;
-	Mon, 14 Dec 2026 20:55:39 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 3244E40563;
+	Mon, 14 Dec 2026 20:55:40 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 20:55:38 +0800
+ 2026 20:55:39 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<fenghuay@nvidia.com>, <tony.luck@intel.com>, <Dave.Martin@arm.com>,
 	<babu.moger@amd.com>, <fustini@kernel.org>, <x86@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v11 0/9] arm_mpam: Introduce Narrow-PARTID feature
-Date: Mon, 14 Dec 2026 20:55:38 +0800
-Message-ID: <20261214125548.532139-1-ruanjinjie@huawei.com>
+Subject: [PATCH v11 2/9] arm_mpam: Add a helper to check a PARTID is in a CLOSID
+Date: Mon, 14 Dec 2026 20:55:40 +0800
+Message-ID: <20261214125548.532139-3-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214125548.532139-1-ruanjinjie@huawei.com>
+References: <20261214125548.532139-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -63,8 +65,9 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_045546_954590_60A87DC3 
-X-CRM114-Status: GOOD (  14.53  )
+X-CRM114-CacheID: sfid-20261214_045546_943072_BE959E91 
+X-CRM114-Status: UNSURE (   9.43  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,130 +81,59 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In ARM MPAM, a monitoring group is defined by a (PARTID, PMG) pair.
-However, many production platforms implement only a single PMG bit,
-limiting the total number of monitoring groups long before the request
-PARTID space is exhausted.
+match_closid() turns the request PARTID of a task into the CLOSID it
+belongs to, with an open-coded CDP special case.
 
-Platforms with "PARTID narrowing" mitigate this by mapping multiple
-request PARTIDs onto a single internal PARTID. The internal PARTID
-dictates the control group configuration, while each individual request
-PARTID functions as an independent monitoring group. This decouples
-control and monitoring allocation, allowing more monitoring groups
-than the PMG constraint normally permits.
+Move it into resctrl_partid_in_closid(), so PARTID narrowing can be
+put in one place.
 
-Using request PARTIDs beyond the internal range is only safe when no MPAM
-class loses a non-aliasing control. While aliasing controls (e.g., cache
-portion bitmaps) can be safely replicated across request PARTIDs,
-non-aliasing controls (e.g., cache capacity) are additive and cannot.
+No functional change.
 
-To ensure safety, this series implements a completely static grouping
-policy evaluated once before resctrl_init(). If any class contains
-non-aliasing controls without narrowing capabilities, the expansion
-is bypassed. This infrastructure remains completely transparent
-to user-space.
+Cc: James Morse <james.morse@arm.com>
+Cc: Ben Horgan <ben.horgan@arm.com>
+Cc: Reinette Chatre <reinette.chatre@intel.com>
+Cc: Fenghua Yu <fenghuay@nvidia.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ drivers/resctrl/mpam_resctrl.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-This series is based on v7.4-rc6.
-
-This patch set is organized as follows:
-- Patches 1-2: Preparatory helpers, no functional change
-- Patch 3: Track the internal and request PARTID limits per class
-- Patches 4-5: Driver-side modulo interleaving and a flat global RMID
-- Patch 6: Identify the non-aliasing controls
-- Patch 7: Use the request PARTIDs beyond the internal range
-- Patch 8: Derive the PARTID mapping from setup-time constants
-- Patch 9: KUnit tests for the narrow-PARTID  helpers
-
-This series is also available at:
-	https://github.com/ruanjinjie-eng/linux/commits/narrow_partid_v11
-
-Testing
-=======
-
-Verified on QEMU with the MPAM narrowing model [1]. The QEMU model exposes
-64 request PARTIDs that narrow onto 32 internal PARTIDs with a single
-PMG, so the extra request PARTIDs double the number of monitoring groups:
-
-	mpam:mpam_resctrl_configure_partids: PARTIDs: monitor=64 closid=32 extra=1
-	MPAM enabled with 64 PARTIDs and 1 PMGs
-
-Re-tested on v7.4-rc6 with [2]:
-- Resctrl mounts with num_closids=32 and num_rmids=64 (extra request
-  PARTIDs in use).
-- CDP reduces these to 16 and 32, L3DATA/L3CODE schemata write and read
-  back correctly, and resctrl is remounted after CDP.
-- A monitoring group with a background write workload accumulates
-  mbm_total_bytes across the read interval (~20 GB/2 s), and the
-  host-side check sees the guest's schemata in the emulated MSC registers.
-- KUnit: 159/159 pass.
-
-[1]: https://lore.kernel.org/all/20261208035813.3983305-1-ruanjinjie@huawei.com/
-[2]: https://github.com/ruanjinjie-eng/mpam_testcase/tree/qemu
-
-Changes in v11
-- Drop the bugfix patches, submitted as seperate bug fix series.
-- Derive the PARTID mapping from setup-time constants (James)
-- Add a terminology section for request and internal PARTIDs (James)
-- Treat a zero partid_max as a valid 0-based limit, start the vMSC limits
-  at the min() identity (sashiko).
-- Step through a control group's request PARTIDs when writing its
-  configuration.
-- Translate a request PARTID to its internal PARTID before halving it
-  for CDP (sashiko).
-- Record why priority is aliasing control and proportional stride is
-  not (James)
-- Check the CLOSID count when enabling CDP (sashiko)
-- Inspect the RIS for non-aliasing controls, require the request range to
-  exceed the internal one (sashiko)
-- Disable expansion without a usable monitor, and clear the PARTID
-  map on setup errors (sashiko).
-- Initialise request PARTIDs beyond the control groups when the expansion
-  is blocked.
-- KUnit tests save and restore the live PARTID map, cover CDP with extra
-  request PARTIDs, use the setup-time constants, and enable the MPAM
-  driver in .kunitconfig.
-- v10: https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
-
-Previous Versions
-=================
-
-    v9: https://lore.kernel.org/all/20261012082ei.com/
-    v8: https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei.com/
-    v7: https://lore.kernel.org/all/20260317132ei.com/
-    v6: https://lore.kernel.org/all/20250222112448.2438586-1-zengheng4@huawei.com/
-    v5: https://lore.kernel.org/all/20250217031ei.com/
-RFC-v4: https://lore.kernel.org/all/20250104101224.873926-1-zengheng4@huawei.com/
-RFC-v3: https://lore.kernel.org/all/20241207092ei.com/
-RFC-v2: https://lore.kernel.org/all/20241119135104.595630-1-zengheng4@huawei.com/
-RFC-v1: https://lore.kernel.org/all/20241114135i.com/
-
-Jinjie Ruan (9):
-  arm_mpam: resctrl: Add resctrl_closid_rmid_to_partid_pmg() helper
-  arm_mpam: Add a helper to check a PARTID is in a CLOSID
-  arm_mpam: Track the PARTID and internal PARTID limits per class
-  arm_mpam: Divide the PARTIDs between the control groups
-  arm_mpam: resctrl: Map resctrl RMIDs onto the request PARTIDs
-  arm_mpam: Identify the non-aliasing controls
-  arm_mpam: Use the request PARTIDs beyond the internal range
-  arm_mpam: Derive the PARTID mapping from setup-time constants
-  arm_mpam: resctrl: Add kunit tests for narrow PARTID helpers
-
- drivers/resctrl/.kunitconfig        |   5 +
- drivers/resctrl/mpam_devices.c      | 166 ++++++++-
- drivers/resctrl/mpam_internal.h     |  48 +++
- drivers/resctrl/mpam_resctrl.c      | 359 ++++++++++++++++--
- drivers/resctrl/test_mpam_devices.c |   3 +
- drivers/resctrl/test_mpam_resctrl.c | 560 ++++++++++++++++++++++++++++
- fs/resctrl/monitor.c                |  14 +-
- 7 files changed, 1090 insertions(+), 65 deletions(-)
- create mode 100644 drivers/resctrl/.kunitconfig
-
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 8271219d4787..d12c105d3c34 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -352,15 +352,20 @@ void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
+ 	mpam_set_task_partid_pmg(tsk, partid_d, partid_i, pmg_d, pmg_i);
+ }
+ 
++static bool resctrl_partid_in_closid(u16 partid, u32 closid)
++{
++	if (cdp_enabled)
++		partid >>= 1;
++
++	return partid == closid;
++}
++
+ bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
+ {
+ 	u64 regval = mpam_get_regval(tsk);
+-	u32 tsk_closid = FIELD_GET(MPAM0_EL1_PARTID_D, regval);
+-
+-	if (cdp_enabled)
+-		tsk_closid >>= 1;
++	u32 tsk_partid = FIELD_GET(MPAM0_EL1_PARTID_D, regval);
+ 
+-	return tsk_closid == closid;
++	return resctrl_partid_in_closid(tsk_partid, closid);
+ }
+ 
+ /* The task's pmg is not unique, the partid must be considered too */
 -- 
 2.34.1
 
