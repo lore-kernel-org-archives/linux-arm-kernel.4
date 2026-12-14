@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5695E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E4C606A327
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 10:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g5K8FpI+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=uer6eiYp;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=fE4k+m7M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4bLxJpJF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hE47wlBM;
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=oPbH/L17
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kh5iS5KzKkaKIvCYRbkfyLc7a+UYp/BQ2IhCxGNi0oo=; b=g5K8FpI+eybxBR
-	pjGm5LBtaD3zLJPKE/XyYNDpEonxZgmuGZgKAVLTV+r0WR+Ve8kATQXtKXPTC1HuslCKbsXSMBpGw
-	0iGKWfB9YwKjL/1Qrvi3s0eZt06o5XxHB15bdtNe1c2whxU6Rs0/HXrCFbpiIHYR4k5Sz3TwEUBYp
-	GVNg6LH/44vpD/yDYIoaSHPj1QKFtw7veYQf8a/6nKEg+r6RltkkbFNgZU2AXOriCvmsV2+AVLd3r
-	YqX0FAi773ESSRpu5Pz8lr3iBVjgLaQEOtNsLJnJEymE5D9jpBJzFEwpH9LBZgmVFOBtScEmopMAi
-	1HsEPznLKb6CRFR9KUGg==;
+	List-Owner; bh=uX76pXl1XMU44XJZ46mhL9Z2VTLRYX33RmSaSzE62fo=; b=4bLxJpJFtYVcc8
+	Y6BMBDdXsq/3X7xvv9zXz/JVspIZTNhrIArDxxj+/pqd8t1zyzqWaCq0AD8gBf5k7/Gg9pb3X1ekw
+	sLgBkWF0kqC2wM2PKpnPMxbTIipDxJp/hrDjQd5wgaCnJkv6L0RRWENiX9mryksQ3a73rhTZp/dBT
+	vodQrlpFPJAzwX79Z12IMoxhN1Bb8lQnvtOGPzMb8a4oQLnnkUmQtL7E05+hMNUiXfV7Hthkf0fvD
+	eW2DnFbQ5VwJ3w8lAjwYxqXmoNsIjX0OB064Qc2t2aOUnlrbF4+U9NbzIwreex2DXhXisHw6TPahY
+	ApwsMCHcskLKoH1YnfMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3l4-00000007EEf-0dYI;
+	id 1xd3l4-00000007EF3-1K6F;
 	Mon, 14 Dec 2026 10:58:18 +0000
 Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3kI-00000007DdO-3CEA
+	id 1xd3kJ-00000007Dea-2wcL
 	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 14 Dec 2026 10:57:30 +0000
+	Mon, 14 Dec 2026 10:57:31 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=kh5iS5KzKkaKIvCYRbkfyLc7a+UYp/BQ2IhCxGNi0oo=; b=uer6eiYpvaV4v2MPPsZfpeQH7f
-	InWq+tDwckQJ4IM14mXPlNbUel7uxcgVBBB/aAZ8KkrLgiP+M+HyjngiPAc4Iu+f9g3/FQXPKnqB0
-	TB80STodCDA7ErSJpYNiHhjFiB/esb/pv4uZDoPQcbNqIn0/n79WFfjv+p/PrsiwWROmoRCFVHO5q
-	cndaz8s1McCZZdNTGd4bONR0zU+1f/FYMPSilSgI618FP1EVcChWIksQe9VYyWebt5wndiGz3c4WE
-	AuMrLxbSNx2Wf2v0AExcUxbyQOh2ZmUxSDnz+97WH6LvOwapJNax13JojBg5LJp9mWXypyLltsEBv
-	DhjnHNvw==;
+	bh=uX76pXl1XMU44XJZ46mhL9Z2VTLRYX33RmSaSzE62fo=; b=hE47wlBMAiz9QDhEyQWxGQWmnI
+	GxI04CEVJAHskHRKY7OfYc5gXBvnzvvJHxSQojv3hiKd7OqkzWczIvTplm88z5O/Z6CDV6kHCQIj4
+	0Z7ky0sSoPD7fMnHmsvEGzIbkMq5pQTuOESU17wODPm8aQec24Wg0BVrVLdLClxPg/ZJS4MQ99N35
+	iAFyqJS/VOZFvQLPJzykm5tsuxlFm2xg9ThyafnOr1uHh/DREOKgy5V0HUK7xGOfM1LZt75D6CV+/
+	prVMJFXXT8LFTZdAXI3Ko5opRQxWLTW4CSrEHCTzFb2nGHt2rSATmVzrWtuCkK916sGxkzNOwwCFc
+	Bv/HdXwg==;
 Received: from smtp.cixtech.com ([140.207.15.114])
 	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3kE-0000000FdIK-2DAw
+	id 1xd3kF-0000000FdIJ-0w9u
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 10:57:29 +0000
+	Mon, 14 Dec 2026 10:57:30 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797245929;
-	bh=kh5iS5KzKkaKIvCYRbkfyLc7a+UYp/BQ2IhCxGNi0oo=;
+	s=smtp-int; t=1797245930;
+	bh=uX76pXl1XMU44XJZ46mhL9Z2VTLRYX33RmSaSzE62fo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=fE4k+m7M1OeUb+evnEKQuhuX5qmEqveeTHHdAtS5ChLl/u/vJU6z72fwnSrzfbqbH
-	 7vZnJO0W0D9A1dNJcsyhsZ/rWO42Paoyk7QO9X8kTvtODjoV99ldJKYLkPhIwMbrga
-	 smEXz3sPioAf1r4pW5o5MOcBmWI6YWn6CWW//LLWFpqfKrXD4PWmAgSmtKX1hZIhZ/
-	 NGLuEon1snjJMXNOf7o00zG7NkIh+pAOyCtnvJUrTpxcmDtOsTEcKrT+XX4o9vs8oq
-	 iWgly/ZWLpd00jmarPVLDaKKudf7UPwf69QMWCzjFjyE16pNzNaBQd/pRXDT4QOxmz
-	 kvQudGmpDOcHw==
+	b=oPbH/L17uolR0Gd1NnxNRER4xYwdhIpc+4u5cFT/dhu5TV8jQZQyB4QOfBl1E7w3e
+	 E42pxd8tI+ELeI/L77566QV3N3W2tjjE0ZFGJDGZwjI7BgreKCv/2NRL2yR71ypM9K
+	 7mDWgDmgdfpNn0nJXdsR9fDwgbhuyNKDLDzJiw3sx6XEdRoqLsj7U5qQbin8GIJVTF
+	 yRmp2gZHv08L6pqoUJabbjFuKB3DIfHODVYdO5Oep9Z7HMjW3tdkd2Aqg3qcdIlUez
+	 4vG3dr21SEJliE0izQpUPGYIvccpzkGiWAIyZrLPHf9N+K8ASmVaUpxKwXMogGRTYv
+	 8Vu9DFu3JcqvA==
 From: Jelly Jia <jelly.jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -67,9 +67,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com
-Subject: [PATCH v8 11/15] dmaengine: arm-dma350: Configure peripheral transfers
-Date: Mon, 14 Dec 2026 18:56:28 +0800
-Message-ID: <20261214105632.1938335-12-jelly.jia@cixtech.com>
+Subject: [PATCH v8 12/15] dmaengine: arm-dma350: Add slave scatter-gather transfers
+Date: Mon, 14 Dec 2026 18:56:29 +0800
+Message-ID: <20261214105632.1938335-13-jelly.jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
@@ -77,8 +77,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_105727_032981_206B90BA 
-X-CRM114-Status: GOOD (  17.23  )
+X-CRM114-CacheID: sfid-20261214_105727_716986_B3786A2C 
+X-CRM114-Status: GOOD (  22.10  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,262 +100,257 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-DMA-350 channels differ in trigger and bus-width support. Validate slave
-configuration against each channel and register an OF request-line
-translator which considers only registered, trigger-capable channels.
+Add peripheral scatter-gather commands using the configured request,
+bus width and burst length. Keep the first single-entry command embedded
+in the descriptor and allocate linked commands from the coherent pool
+for multi-entry transfers.
 
-Map peripheral resource addresses during device_config(), not on each
-preparation. Retain the physical-to-DMA resource translation and keep a
-reference to each mapped configuration while prepared descriptors use
-it, so reconfiguration cannot invalidate their addresses.
-
-Reject zero burst lengths for configured directions. Release mappings
-on the last configuration reference, including failed setup and channel
-release. Slave transfer callbacks are added in the following changes.
+Retain the mapped configuration for each descriptor, validate alignment
+and representable command lengths, and calculate residue from the
+hardware link pointer and remaining transfer size. Load the initial
+command through MMIO and publish links with the channel-enable writel.
 
 Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- drivers/dma/arm-dma350.c | 208 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 208 insertions(+)
+ drivers/dma/arm-dma350.c | 349 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 332 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index 0144b6ed8f8d..67a101bed236 100644
+index 67a101bed236..dea89099aa3f 100644
 --- a/drivers/dma/arm-dma350.c
 +++ b/drivers/dma/arm-dma350.c
-@@ -12,9 +12,14 @@
- #include <linux/dmapool.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
-+#include <linux/kref.h>
-+#include <linux/limits.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/of_dma.h>
-+#include <linux/overflow.h>
- #include <linux/platform_device.h>
-+#include <linux/scatterlist.h>
- #include <linux/slab.h>
- 
- #include "dmaengine.h"
-@@ -202,12 +207,21 @@ struct d350_hw_cmd {
- 	dma_addr_t dma;
+@@ -116,6 +116,10 @@
+ #define CH_FILLVAL		0x38
+ #define CH_SRCTRIGINCFG		0x4c
+ #define CH_DESTRIGINCFG		0x50
++#define CH_TRIGINCFG_BLKSIZE	GENMASK(23, 16)
++#define CH_TRIGINCFG_MODE	GENMASK(11, 10)
++#define CH_TRIGINCFG_TYPE	GENMASK(9, 8)
++#define CH_TRIGINCFG_SEL	GENMASK(7, 0)
+ #define CH_LINKATTR		0x70
+ #define CH_LINK_SHAREATTR	GENMASK(9, 8)
+ #define CH_LINK_MEMATTR		GENMASK(7, 0)
+@@ -175,6 +179,18 @@ enum ch_ctrl_xtype {
+ 	CH_CTRL_XTYPE_FILL = 3
  };
  
-+struct d350_peripheral_config {
-+	struct kref ref;
-+	struct device *dev;
-+	struct dma_slave_config slave;
-+	dma_addr_t src_dma;
-+	dma_addr_t dst_dma;
++enum ch_trigincfg_mode {
++	CH_TRIGINCFG_MODE_COMMAND = 0,
++	CH_TRIGINCFG_MODE_DMA_FC = 2,
++	CH_TRIGINCFG_MODE_PERIPH_FC = 3
 +};
 +
- struct d350_desc {
- 	struct virt_dma_desc vd;
- 	union {
++enum ch_trigincfg_type {
++	CH_TRIGINCFG_TYPE_SW = 0,
++	CH_TRIGINCFG_TYPE_HW = 2,
++	CH_TRIGINCFG_TYPE_INTERNAL = 3
++};
++
+ enum ch_cfg_shareattr {
+ 	SHAREATTR_NSH = 0,
+ 	SHAREATTR_OSH = 2,
+@@ -221,6 +237,7 @@ struct d350_desc {
  		u32 command[16];
  		struct d350_slave_cmd slave;
  	};
-+	struct d350_peripheral_config *config;
++	enum dma_transfer_direction direction;
+ 	struct d350_peripheral_config *config;
  	size_t ncmds;
  	size_t bytes;
- 	u8 tsz;
-@@ -222,10 +236,12 @@ struct d350_chan {
- 	enum dma_status status;
- 	dma_cookie_t cookie;
- 	u32 residue;
-+	u32 req;
- 	u8 tsz;
- 	bool has_trig;
- 	bool has_wrap;
- 	bool coherent;
-+	struct d350_peripheral_config *config;
- };
- 
- struct d350 {
-@@ -251,6 +267,28 @@ static inline struct d350_desc *to_d350_desc(struct virt_dma_desc *vd)
- 	return container_of(vd, struct d350_desc, vd);
- }
- 
-+static void d350_config_release(struct kref *ref)
-+{
-+	struct d350_peripheral_config *config;
-+	struct dma_slave_config *slave;
-+
-+	config = container_of(ref, struct d350_peripheral_config, ref);
-+	slave = &config->slave;
-+	if (slave->src_addr_width)
-+		dma_unmap_resource(config->dev, config->src_dma,
-+				   slave->src_addr_width, DMA_TO_DEVICE, 0);
-+	if (slave->dst_addr_width)
-+		dma_unmap_resource(config->dev, config->dst_dma,
-+				   slave->dst_addr_width, DMA_FROM_DEVICE, 0);
-+	kfree(config);
-+}
-+
-+static void d350_config_put(struct d350_peripheral_config *config)
-+{
-+	if (config)
-+		kref_put(&config->ref, d350_config_release);
-+}
-+
- static void d350_free_cmds(struct d350 *dmac, struct d350_desc *desc)
- {
- 	size_t i;
-@@ -267,10 +305,160 @@ static void d350_desc_free(struct virt_dma_desc *vd)
- 	struct d350_desc *desc = to_d350_desc(vd);
- 	struct d350 *dmac = d350_chan_to_dmac(to_d350_chan(vd->tx.chan));
- 
-+	d350_config_put(desc->config);
- 	d350_free_cmds(dmac, desc);
+@@ -310,6 +327,26 @@ static void d350_desc_free(struct virt_dma_desc *vd)
  	kfree(desc);
  }
  
-+static bool d350_buswidth_supported(u32 widths, enum dma_slave_buswidth width)
++static int d350_alloc_cmds(struct dma_chan *dchan, struct d350_desc *desc,
++			   size_t ncmds)
 +{
-+	return width < BITS_PER_TYPE(widths) && (widths & BIT(width));
-+}
++	struct d350 *dmac = d350_chan_to_dmac(to_d350_chan(dchan));
++	size_t i;
 +
-+static bool d350_slave_supported(struct d350_chan *dch)
-+{
-+	return dch->has_trig && d350_chan_to_dmac(dch)->nreq > 0;
-+}
-+
-+static u32 d350_chan_widths(struct d350_chan *dch)
-+{
-+	struct dma_device *dma = dch->vc.chan.device;
-+	u32 widths = dma->src_addr_widths | dma->dst_addr_widths;
-+
-+	return widths & GENMASK(min_t(unsigned int, BIT(dch->tsz),
-+				     BITS_PER_TYPE(widths) - 1), 1);
-+}
-+
-+static void d350_device_caps(struct dma_chan *chan, struct dma_slave_caps *caps)
-+{
-+	struct d350_chan *dch = to_d350_chan(chan);
-+	u32 widths = d350_chan_widths(dch);
-+
-+	caps->src_addr_widths &= widths;
-+	caps->dst_addr_widths &= widths;
-+	if (!d350_slave_supported(dch))
-+		caps->directions &= ~(BIT(DMA_MEM_TO_DEV) | BIT(DMA_DEV_TO_MEM));
-+}
-+
-+static int d350_check_slave_config(struct d350_chan *dch,
-+				   struct dma_slave_config *config)
-+{
-+	u32 maxburst = FIELD_MAX(CH_CFG_MAXBURSTLEN) + 1;
-+	u32 widths = d350_chan_widths(dch);
-+
-+	if (!d350_slave_supported(dch))
-+		return -EOPNOTSUPP;
-+
-+	/* The unused direction may leave its bus width unspecified. */
-+	if ((config->src_addr_width != DMA_SLAVE_BUSWIDTH_UNDEFINED &&
-+	     !d350_buswidth_supported(widths, config->src_addr_width)) ||
-+	    (config->dst_addr_width != DMA_SLAVE_BUSWIDTH_UNDEFINED &&
-+	     !d350_buswidth_supported(widths, config->dst_addr_width)))
-+		return -EINVAL;
-+
-+	if (config->src_maxburst > maxburst ||
-+	    config->dst_maxburst > maxburst)
-+		return -EINVAL;
-+	if ((config->src_addr_width && !config->src_maxburst) ||
-+	    (config->dst_addr_width && !config->dst_maxburst))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int d350_device_config(struct dma_chan *chan,
-+			      struct dma_slave_config *config)
-+{
-+	struct d350_chan *dch = to_d350_chan(chan);
-+	struct dma_device *dma = chan->device;
-+	struct d350_peripheral_config *old;
-+	struct d350_peripheral_config *new;
-+	int ret;
-+
-+	ret = d350_check_slave_config(dch, config);
-+	if (ret) {
-+		dev_err(dma->dev, "invalid slave configuration\n");
-+		return ret;
-+	}
-+
-+	new = kzalloc_obj(*new, GFP_NOWAIT);
-+	if (!new)
-+		return -ENOMEM;
-+	new->dev = dma->dev;
-+	if (config->src_addr_width) {
-+		new->src_dma = dma_map_resource(dma->dev, config->src_addr,
-+						config->src_addr_width,
-+						DMA_TO_DEVICE, 0);
-+		if (dma_mapping_error(dma->dev, new->src_dma))
-+			goto err_free_config;
-+	}
-+	if (config->dst_addr_width) {
-+		new->dst_dma = dma_map_resource(dma->dev, config->dst_addr,
-+						config->dst_addr_width,
-+						DMA_FROM_DEVICE, 0);
-+		if (dma_mapping_error(dma->dev, new->dst_dma))
-+			goto err_unmap_src;
-+	}
-+	new->slave = *config;
-+	kref_init(&new->ref);
-+
-+	/* Prepared descriptors retain the mappings of their configuration. */
-+	scoped_guard(spinlock_irqsave, &dch->vc.lock) {
-+		old = dch->config;
-+		dch->config = new;
-+	}
-+	d350_config_put(old);
-+
-+	return 0;
-+
-+err_unmap_src:
-+	if (config->src_addr_width)
-+		dma_unmap_resource(dma->dev, new->src_dma,
-+				   config->src_addr_width, DMA_TO_DEVICE, 0);
-+err_free_config:
-+	kfree(new);
-+	return -ENOMEM;
-+}
-+
-+static struct dma_chan *d350_of_xlate(struct of_phandle_args *dma_spec,
-+				      struct of_dma *ofdma)
-+{
-+	struct d350 *dmac = ofdma->of_dma_data;
-+	struct d350_chan *dch;
-+	struct dma_chan *chan;
-+	struct dma_chan *candidate;
-+	u32 req;
-+
-+	if (dma_spec->args_count != 1) {
-+		dev_err(dmac->dma.dev, "dma phandle must have one argument\n");
-+		return NULL;
-+	}
-+
-+	req = dma_spec->args[0];
-+	if (req >= dmac->nreq) {
-+		dev_err(dmac->dma.dev, "invalid DMA request %u, have %d\n",
-+			req, dmac->nreq);
-+		return NULL;
-+	}
-+
-+	/* Only registered channels are eligible, including with a channel mask. */
-+	list_for_each_entry(candidate, &dmac->dma.channels, device_node) {
-+		dch = to_d350_chan(candidate);
-+		if (!dch->has_trig)
-+			continue;
-+
-+		chan = dma_get_slave_channel(candidate);
-+		if (chan) {
-+			dch->req = req;
-+			return chan;
++	desc->ncmds = ncmds;
++	for (i = 0; i < ncmds; i++) {
++		desc->cmds[i].cmd = dma_pool_alloc(dmac->cmd_pool, GFP_NOWAIT,
++						   &desc->cmds[i].dma);
++		if (!desc->cmds[i].cmd) {
++			d350_free_cmds(dmac, desc);
++			desc->ncmds = 0;
++			return -ENOMEM;
 +		}
 +	}
 +
-+	dev_err(dmac->dma.dev, "no free channel with trigger support\n");
++	return 0;
++}
++
+ static bool d350_buswidth_supported(u32 widths, enum dma_slave_buswidth width)
+ {
+ 	return width < BITS_PER_TYPE(widths) && (widths & BIT(width));
+@@ -459,6 +496,172 @@ static struct dma_chan *d350_of_xlate(struct of_phandle_args *dma_spec,
+ 	return NULL;
+ }
+ 
++static u32 d350_device_transcfg(u32 maxburst)
++{
++	return FIELD_PREP(CH_CFG_MAXBURSTLEN, maxburst - 1) |
++	       FIELD_PREP(CH_CFG_SHAREATTR, SHAREATTR_OSH) |
++	       FIELD_PREP(CH_CFG_MEMATTR, MEMATTR_DEVICE);
++}
++
++static int d350_slave_params(struct d350_chan *dch,
++			     struct d350_desc *desc, dma_addr_t *dev_dma_addr,
++			     enum dma_slave_buswidth *width, u32 *maxburst)
++{
++	struct dma_slave_config *config;
++
++	scoped_guard(spinlock_irqsave, &dch->vc.lock) {
++		desc->config = dch->config;
++		if (desc->config)
++			kref_get(&desc->config->ref);
++	}
++
++	if (!desc->config || dch->req >= d350_chan_to_dmac(dch)->nreq)
++		return -EINVAL;
++	config = &desc->config->slave;
++
++	if (desc->direction == DMA_MEM_TO_DEV) {
++		*dev_dma_addr = desc->config->dst_dma;
++		*width = config->dst_addr_width;
++		*maxburst = config->dst_maxburst;
++	} else if (desc->direction == DMA_DEV_TO_MEM) {
++		*dev_dma_addr = desc->config->src_dma;
++		*width = config->src_addr_width;
++		*maxburst = config->src_maxburst;
++	} else {
++		return -EINVAL;
++	}
++
++	return *width && *maxburst ? 0 : -EINVAL;
++}
++
++static void d350_fill_slave_cmd(struct d350_chan *dch, struct d350_desc *desc,
++				struct d350_slave_cmd *cmd,
++				dma_addr_t mem, dma_addr_t dev_dma_addr,
++				size_t len, bool link, dma_addr_t link_addr,
++				enum dma_transfer_direction direction,
++				enum dma_slave_buswidth width, u32 maxburst,
++				enum ch_ctrl_donetype donetype)
++{
++	bool mem_to_dev = direction == DMA_MEM_TO_DEV;
++	dma_addr_t src_addr = mem_to_dev ? mem : dev_dma_addr;
++	dma_addr_t dst_addr = mem_to_dev ? dev_dma_addr : mem;
++	u16 xsize;
++	u16 xsizehi;
++	u32 devcfg;
++	u32 memcfg;
++	u32 trigcfg;
++	u32 header;
++	u32 ctrl;
++
++	desc->tsz = __ffs(width);
++	xsize = lower_16_bits(len >> desc->tsz);
++	xsizehi = upper_16_bits(len >> desc->tsz);
++	devcfg = d350_device_transcfg(maxburst);
++	memcfg = dch->coherent ? TRANSCFG_WB : TRANSCFG_NC;
++
++	trigcfg = FIELD_PREP(CH_TRIGINCFG_BLKSIZE, maxburst - 1) |
++		  FIELD_PREP(CH_TRIGINCFG_MODE, CH_TRIGINCFG_MODE_PERIPH_FC) |
++		  FIELD_PREP(CH_TRIGINCFG_TYPE, CH_TRIGINCFG_TYPE_HW) |
++		  FIELD_PREP(CH_TRIGINCFG_SEL, dch->req);
++
++	header = LINK_CTRL | LINK_SRCADDR | LINK_SRCADDRHI | LINK_DESADDR |
++		 LINK_DESADDRHI | LINK_XSIZE | LINK_XSIZEHI | LINK_SRCTRANSCFG |
++		 LINK_DESTRANSCFG | LINK_XADDRINC | LINK_LINKADDR |
++		 LINK_LINKADDRHI |
++		 (mem_to_dev ? LINK_DESTRIGINCFG : LINK_SRCTRIGINCFG);
++	ctrl = (mem_to_dev ? CH_CTRL_USEDESTRIGIN : CH_CTRL_USESRCTRIGIN) |
++	       FIELD_PREP(CH_CTRL_TRANSIZE, desc->tsz) |
++	       FIELD_PREP(CH_CTRL_XTYPE, CH_CTRL_XTYPE_CONTINUE) |
++	       FIELD_PREP(CH_CTRL_DONETYPE, donetype);
++
++	cmd->header = cpu_to_le32(header);
++	cmd->ctrl = cpu_to_le32(ctrl);
++	cmd->src_addr = cpu_to_le64(src_addr);
++	cmd->dst_addr = cpu_to_le64(dst_addr);
++	cmd->xsize = cpu_to_le32(FIELD_PREP(CH_XY_SRC, xsize) |
++			       FIELD_PREP(CH_XY_DES, xsize));
++	cmd->xsizehi = cpu_to_le32(FIELD_PREP(CH_XY_SRC, xsizehi) |
++				 FIELD_PREP(CH_XY_DES, xsizehi));
++	cmd->src_transcfg = cpu_to_le32(mem_to_dev ? memcfg : devcfg);
++	cmd->dst_transcfg = cpu_to_le32(mem_to_dev ? devcfg : memcfg);
++	cmd->xaddrinc = cpu_to_le32(mem_to_dev ?
++		FIELD_PREP(CH_XY_SRC, 1) : FIELD_PREP(CH_XY_DES, 1));
++	cmd->trigincfg = cpu_to_le32(trigcfg);
++	cmd->link_addr = cpu_to_le64(link_addr | (link ? CH_LINKADDR_EN : 0));
++}
++
++static struct dma_async_tx_descriptor *
++d350_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
++		   unsigned int sg_len,
++		   enum dma_transfer_direction direction,
++		   unsigned long flags, void *context)
++{
++	struct d350_chan *dch = to_d350_chan(dchan);
++	enum dma_slave_buswidth width;
++	struct d350_desc *desc;
++	dma_addr_t dev_dma_addr;
++	dma_addr_t mem;
++	struct scatterlist *sg;
++	u32 maxburst;
++	size_t len;
++	int i;
++
++	if (unlikely(!is_slave_direction(direction) || !sg_len))
++		return NULL;
++
++	desc = kzalloc(struct_size(desc, cmds, sg_len > 1 ? sg_len : 0),
++		       GFP_NOWAIT);
++	if (!desc)
++		return NULL;
++
++	desc->direction = direction;
++	if (d350_slave_params(dch, desc, &dev_dma_addr, &width, &maxburst))
++		goto err_free_desc;
++
++	if (sg_len > 1 && d350_alloc_cmds(dchan, desc, sg_len))
++		goto err_free_desc;
++
++	for_each_sg(sgl, sg, sg_len, i) {
++		enum ch_ctrl_donetype donetype = CH_CTRL_DONETYPE_CMD;
++		dma_addr_t link_addr = 0;
++		bool link = false;
++		struct d350_slave_cmd *cmd = &desc->slave;
++
++		mem = sg_dma_address(sg);
++		len = sg_dma_len(sg);
++		if (!len || (len >> __ffs(width)) > U32_MAX ||
++		    !IS_ALIGNED(len | mem | dev_dma_addr, width))
++			goto err_free_cmds;
++
++		if (sg_len > 1) {
++			cmd = desc->cmds[i].cmd;
++			if (i < sg_len - 1) {
++				link = true;
++				link_addr = desc->cmds[i + 1].dma;
++				donetype = CH_CTRL_DONETYPE_NONE;
++			}
++		}
++
++		if (check_add_overflow(desc->bytes, len, &desc->bytes) ||
++		    desc->bytes > U32_MAX)
++			goto err_free_cmds;
++
++		d350_fill_slave_cmd(dch, desc, cmd, mem, dev_dma_addr, len,
++				    link, link_addr, direction, width, maxburst,
++				    donetype);
++	}
++
++	return vchan_tx_prep(&dch->vc, &desc->vd, flags);
++
++err_free_cmds:
++	d350_free_cmds(d350_chan_to_dmac(dch), desc);
++err_free_desc:
++	d350_config_put(desc->config);
++	kfree(desc);
 +
 +	return NULL;
 +}
@@ -363,61 +358,202 @@ index 0144b6ed8f8d..67a101bed236 100644
  static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
  		dma_addr_t dest, dma_addr_t src, size_t len, unsigned long flags)
  {
-@@ -617,6 +805,7 @@ static int d350_alloc_chan_resources(struct dma_chan *chan)
- static void d350_free_chan_resources(struct dma_chan *chan)
- {
- 	struct d350_chan *dch = to_d350_chan(chan);
-+	struct d350_peripheral_config *config;
- 
- 	writel_relaxed(0, dch->base + CH_INTREN);
- 	d350_terminate_all(chan);
-@@ -625,6 +814,13 @@ static void d350_free_chan_resources(struct dma_chan *chan)
- 	free_irq(dch->irq, dch);
- 	vchan_synchronize(&dch->vc);
- 	vchan_free_chan_resources(&dch->vc);
-+
-+	scoped_guard(spinlock_irqsave, &dch->vc.lock) {
-+		dch->req = U32_MAX;
-+		config = dch->config;
-+		dch->config = NULL;
-+	}
-+	d350_config_put(config);
+@@ -585,6 +788,75 @@ static u32 d350_get_residue(struct d350_chan *dch)
+ 	return res << dch->desc->tsz;
  }
  
- static int d350_probe(struct platform_device *pdev)
-@@ -691,6 +887,8 @@ static int d350_probe(struct platform_device *pdev)
- 	dmac->dma.device_synchronize = d350_synchronize;
- 	dmac->dma.device_tx_status = d350_tx_status;
- 	dmac->dma.device_issue_pending = d350_issue_pending;
-+	dmac->dma.device_config = d350_device_config;
-+	dmac->dma.device_caps = d350_device_caps;
- 	INIT_LIST_HEAD(&dmac->dma.channels);
++static u32 d350_get_sg_residue(struct d350_chan *dch)
++{
++	struct d350_desc *desc = dch->desc;
++	size_t cmd = 0;
++	size_t i;
++	u32 linkaddr;
++	u32 linkaddrhi;
++	u32 hi_new;
++	u32 lo_new;
++	u32 residue;
++	u64 next_cmd;
++	int retries = 3;
++
++	if (!desc->ncmds)
++		return d350_get_residue(dch);
++
++	/*
++	 * CH_LINKADDR points at the next command. Match it against the command
++	 * array to find the command currently executing, then add every later
++	 * command which has not started yet.
++	 */
++	/* The channel may step the link pointer between the two reads */
++	hi_new = readl_relaxed(dch->base + CH_LINKADDRHI);
++	do {
++		linkaddrhi = hi_new;
++		linkaddr = readl_relaxed(dch->base + CH_LINKADDR);
++		hi_new = readl_relaxed(dch->base + CH_LINKADDRHI);
++	} while (linkaddrhi != hi_new && --retries);
++
++	next_cmd = (linkaddr & ~CH_LINKADDR_EN) | ((u64)linkaddrhi << 32);
++
++	if (!next_cmd) {
++		cmd = desc->ncmds - 1;
++	} else {
++		for (i = 1; i < desc->ncmds; i++) {
++			if (next_cmd == desc->cmds[i].dma) {
++				cmd = i - 1;
++				break;
++			}
++		}
++		if (i == desc->ncmds)
++			return dch->residue;
++	}
++
++	residue = d350_get_residue(dch);
++
++	/*
++	 * If the channel stepped to the next command while CH_XSIZE was read,
++	 * the size belongs to the command which just finished and the sum below
++	 * would count the bytes left in it twice. Keep the residue from the last
++	 * completion in that case.
++	 */
++	hi_new = readl_relaxed(dch->base + CH_LINKADDRHI);
++	lo_new = readl_relaxed(dch->base + CH_LINKADDR);
++	if (hi_new != linkaddrhi || lo_new != linkaddr)
++		return dch->residue;
++
++	for (i = cmd + 1; i < desc->ncmds; i++) {
++		const struct d350_slave_cmd *cmd = desc->cmds[i].cmd;
++		u32 count;
++
++		count = FIELD_GET(CH_XY_DES, le32_to_cpu(cmd->xsize));
++		count |= FIELD_GET(CH_XY_DES, le32_to_cpu(cmd->xsizehi)) << 16;
++		residue += (u64)count << desc->tsz;
++	}
++
++	return residue;
++}
++
+ static int d350_terminate_all(struct dma_chan *chan)
+ {
+ 	struct d350_chan *dch = to_d350_chan(chan);
+@@ -650,7 +922,7 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
+ 		if (cookie == dch->cookie) {
+ 			status = dch->status;
+ 			if (status == DMA_IN_PROGRESS || status == DMA_PAUSED)
+-				dch->residue = d350_get_residue(dch);
++				dch->residue = d350_get_sg_residue(dch);
+ 			residue = dch->residue;
+ 		} else {
+ 			vd = vchan_find_desc(&dch->vc, cookie);
+@@ -667,22 +939,10 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
+ 	return status;
+ }
  
- 	reg = readl_relaxed(base + DMANSECCTRL + NSEC_CTRL);
-@@ -730,6 +928,8 @@ static int d350_probe(struct platform_device *pdev)
- 		writel_relaxed(reg, dch->base + CH_LINKATTR);
+-static void d350_start_next(struct d350_chan *dch)
++static void d350_load_mem_cmd(struct d350_chan *dch)
+ {
+-	u32 hdr, *reg;
+-
+-	/* Preserve the failed cookie's status until the channel is terminated. */
+-	if (dch->status == DMA_ERROR)
+-		return;
+-
+-	dch->desc = to_d350_desc(vchan_next_desc(&dch->vc));
+-	if (!dch->desc)
+-		return;
+-
+-	list_del(&dch->desc->vd.node);
+-	dch->status = DMA_IN_PROGRESS;
+-	dch->cookie = dch->desc->vd.tx.cookie;
+-	dch->residue = d350_desc_bytes(dch->desc);
++	u32 *reg;
++	u32 hdr;
  
- 		dch->coherent = coherent;
-+		/* Request line 0 is valid, so it cannot mean unconfigured. */
-+		dch->req = U32_MAX;
+ 	hdr = dch->desc->command[0];
+ 	reg = &dch->desc->command[1];
+@@ -721,6 +981,55 @@ static void d350_start_next(struct d350_chan *dch)
+ 		writel_relaxed(*reg++, dch->base + CH_LINKADDR);
+ 	if (hdr & LINK_LINKADDRHI)
+ 		writel_relaxed(*reg++, dch->base + CH_LINKADDRHI);
++}
++
++static void d350_write_addr(struct d350_chan *dch, u32 reg, u64 addr)
++{
++	writel_relaxed(lower_32_bits(addr), dch->base + reg);
++	writel_relaxed(upper_32_bits(addr), dch->base + reg + sizeof(u32));
++}
++
++static void d350_load_slave_cmd(struct d350_chan *dch)
++{
++	struct d350_desc *desc = dch->desc;
++	const struct d350_slave_cmd *cmd;
++	u32 trig_reg;
++
++	cmd = desc->ncmds ? desc->cmds[0].cmd : &desc->slave;
++	trig_reg = desc->direction == DMA_MEM_TO_DEV ?
++		   CH_DESTRIGINCFG : CH_SRCTRIGINCFG;
++
++	writel_relaxed(le32_to_cpu(cmd->ctrl), dch->base + CH_CTRL);
++	d350_write_addr(dch, CH_SRCADDR, le64_to_cpu(cmd->src_addr));
++	d350_write_addr(dch, CH_DESADDR, le64_to_cpu(cmd->dst_addr));
++	writel_relaxed(le32_to_cpu(cmd->xsize), dch->base + CH_XSIZE);
++	writel_relaxed(le32_to_cpu(cmd->xsizehi), dch->base + CH_XSIZEHI);
++	writel_relaxed(le32_to_cpu(cmd->src_transcfg), dch->base + CH_SRCTRANSCFG);
++	writel_relaxed(le32_to_cpu(cmd->dst_transcfg), dch->base + CH_DESTRANSCFG);
++	writel_relaxed(le32_to_cpu(cmd->xaddrinc), dch->base + CH_XADDRINC);
++	writel_relaxed(le32_to_cpu(cmd->trigincfg), dch->base + trig_reg);
++	d350_write_addr(dch, CH_LINKADDR, le64_to_cpu(cmd->link_addr));
++}
++
++static void d350_start_next(struct d350_chan *dch)
++{
++	/* Preserve the failed cookie's status until the channel is terminated. */
++	if (dch->status == DMA_ERROR)
++		return;
++
++	dch->desc = to_d350_desc(vchan_next_desc(&dch->vc));
++	if (!dch->desc)
++		return;
++
++	list_del(&dch->desc->vd.node);
++	dch->status = DMA_IN_PROGRESS;
++	dch->cookie = dch->desc->vd.tx.cookie;
++	dch->residue = d350_desc_bytes(dch->desc);
++
++	if (is_slave_direction(dch->desc->direction))
++		d350_load_slave_cmd(dch);
++	else
++		d350_load_mem_cmd(dch);
+ 
+ 	writel(CH_CMD_ENABLE, dch->base + CH_CMD);
+ }
+@@ -773,7 +1082,7 @@ static irqreturn_t d350_irq(int irq, void *data)
+ 		else
+ 			vd->tx_result.result = DMA_TRANS_ABORTED;
+ 
+-		residue = d350_get_residue(dch);
++		residue = d350_get_sg_residue(dch);
+ 		vd->tx_result.residue = residue;
+ 		dch->status = DMA_ERROR;
+ 		dch->residue = residue;
+@@ -881,6 +1190,7 @@ static int d350_probe(struct platform_device *pdev)
+ 	dmac->dma.device_free_chan_resources = d350_free_chan_resources;
+ 	dma_cap_set(DMA_MEMCPY, dmac->dma.cap_mask);
+ 	dmac->dma.device_prep_dma_memcpy = d350_prep_memcpy;
++	dmac->dma.device_prep_slave_sg = d350_prep_slave_sg;
+ 	dmac->dma.device_pause = d350_pause;
+ 	dmac->dma.device_resume = d350_resume;
+ 	dmac->dma.device_terminate_all = d350_terminate_all;
+@@ -933,6 +1243,11 @@ static int d350_probe(struct platform_device *pdev)
  		dch->vc.desc_free = d350_desc_free;
  		vchan_init(&dch->vc, &dmac->dma);
  
-@@ -746,6 +946,14 @@ static int d350_probe(struct platform_device *pdev)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to register DMA device\n");
++		if (d350_slave_supported(dch)) {
++			dma_cap_set(DMA_SLAVE, dmac->dma.cap_mask);
++			dmac->dma.directions |= BIT(DMA_MEM_TO_DEV) |
++						BIT(DMA_DEV_TO_MEM);
++		}
+ 	}
  
-+	if (dev->of_node) {
-+		ret = devm_of_dma_controller_register(dev, dev->of_node,
-+						      d350_of_xlate, dmac);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "Failed to register OF DMA controller\n");
-+	}
-+
- 	return 0;
- }
- 
+ 	if (memset) {
 -- 
 2.54.0
 
