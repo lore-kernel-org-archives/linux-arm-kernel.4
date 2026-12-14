@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5D2608A7B9
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A4E606DEF2
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ac2izVVF;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O8fDHFW6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YCRW3v53;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asm/73MI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,61 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kTFl0rY9vLnprEFnn8l9zZy5uPniMsk/yf+BxQqhfYo=; b=ac2izVVFhqcnviP+GZcGVAsw4/
-	w6LYb2Na0Yogt8BzT1DIfBEPaw0hjuMlvg5bBzqSN+FvsAE31m0CVrXe1DDoe69irA9cK3yH7HZj8
-	XUiBKHqB5vG0hvKwN5Hkl7/PyAwuZdE3E3HACP8tgE4wjLbAKuUY6Svuf31J9vnG5xf8MR2Qqcd1E
-	T7XI7gue4yrr2lIpeAHrgEa4OhmtzYp4Dk/0AZiTmMtOb6jJedRQfKtKcbVje0/eQN1DGqyhX2AsS
-	/n9hYaO4p6oTdOOjDSZmF15JvtUmCwClP8HWwhjjr/3ykL/BT77lTqVZ0dKShLS+3p1cmnVmzEHf9
-	EDBrOSKw==;
+	bh=suSpurSVVvs+sI80Fl8P3vpNEooX0td2s+rFjRM0ze8=; b=YCRW3v53Xq3I6ZqFTRozGBUFSM
+	ztL3wxBmwVkNNZx9LZmlGkafUXOa5uKfrz9Ip+cZmCI0nib2VebWHvedMGnDYLhUIJGy65lJNUcQ0
+	0k+97jsSQA5R1ZvWt/pf9KdOaEcD1LlYbKDTbWzeAMduKwXT02eW5d2xbQg+7lfd2X5Jo9uJ0SYLU
+	SXiU2jOg/10FTvKhqWK8/LLRWuQ3ioaoScWJuuiC/5YEOJBUTYjoUGdp7FUfgDy7p9U+Pxq7pFw/J
+	WsJXPplk6WC+QxNKo1qLr1ZA2PBt46lYl8pKT2jbD3tutoKyitox0YZO86Eln3UFz5MzDsmJP8LO9
+	r8koTYVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22s-00000006ox0-31UJ;
-	Mon, 14 Dec 2026 09:08:35 +0000
-Received: from out-29.mta1.migadu.com ([2001:41d0:203:375::1d] helo=mta1.migadu.com)
+	id 1xd23F-00000006pcf-1EwI;
+	Mon, 14 Dec 2026 09:08:57 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22N-00000006np3-1HwG
+	id 1xd22Q-00000006o2b-3KSP
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 09:08:08 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=TI7gmIyxhWICaE/3y1sDg3tKURJPX1qBB8kJpJAWB0A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797239279; v=1; x=1797844079;
- b=O8fDHFW67g4fLIhTm5hfZvFJaEUCP7HmmBS4emj1U8fJ6nDBROEprpOU3zbs2G9xsjhQfmmW
- 9CAcmJNOKtfl9kyV4lAk9TngpCU2zLAOOe08ky+ODEYFPXXh2G7v+ter7t++fZdHcUioe4URU+j
- OVhQFt31KbET5q1sldeJ6cek=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 1001adcd8b9e88b0;
-	Mon, 14 Dec 2026 09:07:59 +0000
-X-Mizu-Trace-ID: 1001adcd8b9e88b0
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 10:07:56 +0100
-From: Richard Leitner <richard.leitner@linux.dev>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Peng Fan <peng.fan@oss.nxp.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>, linux-remoteproc@vger.kernel.org, 
-	Lee Jones <lee@kernel.org>, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, weinshec@holodeck2.de, stable@vger.kernel.org, 
-	richard.leitner@linux.dev
-Subject: Re: [PATCH] remoteproc: imx_rproc: revert channel freeing order in
- imx_rproc_free_mbox
-Message-ID: <ax-xZk8uih_LITbm@bombadil>
-References: <20261110-imx-rproc-free-mbox-v1-1-3e33ff98570d@linux.dev>
- <avMgJNyGez2Eyr3a@nxa18884-linux-1.ap.freescale.net>
- <awPmc_4VFkcpW0C_@bombadil>
- <CANLsYkx=M_TXN10qAcQC0be065TYnzfOae6E8ss-9DTj9MzogA@mail.gmail.com>
- <awaAMLAk8HJz9T7W@bombadil>
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 79BC241922;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99FA1F02824;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239282;
+	bh=suSpurSVVvs+sI80Fl8P3vpNEooX0td2s+rFjRM0ze8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Asm/73MIfaXeyqrv7T7QDNeQOmUGGZ5zD+yUlH9GZrb4CD+trrE9BH5X+SziGzQqd
+	 kUL5HULMXzqzgvg+Bb4+flx+os+BcF4Y66EU31plRM/nlAAKmkx3p30ZQte97rxV0a
+	 UbuSLUL7SH6tJmhwxwKfUT3M2LsdWZzxJYHLRwwFapUJoA2sUfCaCHs5ixaln/VJne
+	 KhdZq4bRPv1WRkkSDh1+kH05b0f9WQ3+BWf/9/oB7aFYhw8pZXaHnWSlhUTbYfGIMl
+	 IaH6hEc2LkkIy8QJUdeS38uZgZx7HB8SNnMTzii11h84JZ/4xEZkZdkZpkl0HrgpNX
+	 u+LxUFN4DqjqA==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-media@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>, Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Subject: Re: [PATCH] media: s5p-jpeg: manage the m2m device lifetime with
+ devres
+Message-ID: <20261214-miraculous-grinning-junglefowl-daa4d1@quoll>
+References: <20261212092640.2752140-1-haojiang@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <awaAMLAk8HJz9T7W@bombadil>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_010803_619512_CF68E6BF 
-X-CRM114-Status: GOOD (  26.19  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20261212092640.2752140-1-haojiang@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,112 +70,114 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
 
-Just a friendly reminder for this fix. Maybe we could still fit it in the 7.4
-release?
+On Sat, 12 Dec 2026 17:26:40 +0800, Hao Jiang wrote:
+> s5p_jpeg_remove() releases the mem2mem device with v4l2_m2m_release()
+> while the interrupt handler registered by devm_request_irq() in
+> s5p_jpeg_probe() is still installed.  The devres action that removes the
+> handler runs only after ->remove() returns, so an interrupt delivered
+> between the kfree() in v4l2_m2m_release() and the end of
+> s5p_jpeg_remove() executes exynos3250_jpeg_irq() ->
+> v4l2_m2m_get_curr_priv() -> spin_lock_irqsave(&m2m_dev->job_spinlock)
+> on freed memory.  The window is only a few microseconds wide, which is
+> why the race is not observed in normal operation.
+> 
+> The handler stays registered for the whole of ->remove(), so any
+> interrupt that is taken on the device during that time will run it.  A
+> KASAN report obtained on Linux 7.4-rc6 is included below.
+> 
+> Fix this by putting the mem2mem device lifetime under devres: initialise it
+> with v4l2_m2m_init() before devm_request_irq() and register
+> v4l2_m2m_release() with devm_add_action_or_reset().  Devres actions are run
+> in reverse order of registration, so the interrupt handler installed
+> afterwards is removed first and v4l2_m2m_release() runs only after it.  The
+> manual v4l2_m2m_release() calls in s5p_jpeg_remove() and in the probe error
+> paths are dropped, and the m2m_init_rollback label is no longer needed;
+> devm_add_action_or_reset() also releases the mem2mem device if probe fails
+> after it has been created.
+> 
+> Fixes: c781e4a565a6 ("[media] media/platform: convert drivers to use the new vb2_queue dev field")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> ---
+> Tested in QEMU on Linux 7.4-rc6 (x86-64, CONFIG_KASAN=y,
+> CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING=y) with this patch applied to
+> the unmodified s5p-jpeg driver; only the test environment was modified.  The
+> removal window is held open by a kretprobe in the test environment only, so
+> that the race is deterministic.  Without the patch the KASAN report below
+> appears in 4/4 runs; with this patch the window is still widened after
+> v4l2_m2m_release() and 9 fake interrupts are still injected inside it, but
+> no KASAN report and no warning appears.  Probe and unbind complete normally.
+> A reproducer is available privately on request.
+> 
+> [    9.186351] ==================================================================
+> [    9.186358] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.186377] Read of size 1 at addr ffff88800c08da30 by task s5p_jpeg_env_ki/79
+> [    9.186433] Call Trace:
+> [    9.186439]  <IRQ>
+> [    9.186565]  __kasan_check_byte+0x3a/0x50
+> [    9.186580]  lock_acquire+0x106/0x2f0
+> [    9.186617]  _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.186675]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [    9.186720]  exynos3250_jpeg_irq+0xe3/0x390 [s5p_jpeg]
+> [    9.186833]  handle_simple_irq+0xda/0x100
+> [    9.186861]  irq_work_single+0x94/0x110
+> [    9.186920]  sysvec_irq_work+0x6b/0x80
+> [    9.186933]  </IRQ>
+> ...
+> [    9.187361] Allocated by task 80:
+> [    9.187415]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [    9.187457]  s5p_jpeg_probe+0x206/0x8b0 [s5p_jpeg]
+> ...
+> [    9.187669] Freed by task 90:
+> [    9.187720]  kfree+0x31f/0x500
+> [    9.187731]  s5p_jpeg_remove+0x83/0x120 [s5p_jpeg]
+> [    9.187778]  unbind_store+0xac/0xb0
+> ...
+> [    9.187851] The buggy address belongs to the object at ffff88800c08d800
+> [    9.187851]  which belongs to the cache kmalloc-1k of size 1024
+> [    9.187861] The buggy address is located 560 bytes inside of
+> [    9.187861]  freed 1024-byte region [ffff88800c08d800, ffff88800c08dc00)
+> 
+>  drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c | 32 ++++++++++++++++++--------------
+>  1 file changed, 18 insertions(+), 14 deletions(-)
 
-Or is there something still blocking this to get merged?
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-Thanks & regards;rl
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-On Wed, Nov 25, 2026 at 07:32:58AM +0100, Richard Leitner wrote:
-> On Mon, Nov 23, 2026 at 08:11:04AM -0600, Mathieu Poirier wrote:
-> > On Mon, 23 Nov 2026 at 01:09, Richard Leitner <richard.leitner@linux.dev> wrote:
-> > >
-> > > On Tue, Nov 10, 2026 at 09:46:12PM +0800, Peng Fan wrote:
-> > > > On Tue, Nov 10, 2026 at 01:29:08PM +0100, Richard Leitner wrote:
-> > > > >The imx_rproc driver is affected by a race condition in the shutdown
-> > > > >ordering in imx_rproc_free_mbox(). A received message might cause a
-> > > > >virtqueue_kick resulting in tx_ch access. When imx_rproc_free_mbox() is
-> > > > >triggered between the if (!priv->tx_ch) check and the mbox_send_message()
-> > > > >call in the imx_rproc_kick() function the mbox_send_message() then tries
-> > > > >to dereference a NULL pointer on the tx_ch (as seen in the call trace
-> > > > >below).
-> > > > >
-> > > > >Therefore fix this behaviour by first freeing the rx channel, so no new
-> > > > >messages are received and therefore no kicking on tx_ch can happen.
-> > > > >Afterwards release the tx channel.
-> > > > >
-> > > > >This problem was encountered on a fleet of i.MX8MP devices on about 1 in
-> > > > >500 system shutdowns, resulting in Oops below. This Oops was recorded
-> > > > >from a v7.3.0 kernel before the work-queue removal.
-> > > > >
-> > > > >    remoteproc remoteproc0: stopped remote processor imx8mp-cm7
-> > > > >    Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
-> > > > >    Internal error: Oops: 0000000096000004 [#1]  SMP
-> > > > >    CPU: 0 UID: 0 PID: 32710 Comm: kworker/0:1 Not tainted 7.3.0-XXX #1 PREEMPT
-> > > > >    Hardware name: XXX (DT)
-> > > > >    Workqueue: imx8mp-cm7 imx_rproc_vq_work [imx_rproc]
-> > > > >    pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-> > > > >    pc : mbox_send_message+0x8c/0x178
-> > > > >    lr : mbox_send_message+0x88/0x178
-> > > > >    sp : ffff8000897f3b70
-> > > > >    x29: ffff8000897f3b70 x28: ffff80007a07b248 x27: ffff0000d90e1a20
-> > > > >    x26: ffff80007a07b328 x25: ffff0000c1d31300 x24: ffff0000d90e1a40
-> > > > >    x23: 0000000000000001 x22: 0000000000000005 x21: ffff8000897f3ba4
-> > > > >    x20: 000000000000000b x19: ffff0000c1b24240 x18: 0000000000000000
-> > > > >    x17: ffff80006a453000 x16: ffff800081ac8000 x15: 0000000000000000
-> > > > >    x14: 0000000000000040 x13: 0000000000000228 x12: ffff0000c115a3e8
-> > > > >    x11: 0000000000000000 x10: 0000000000000001 x9 : ffff800080cd6570
-> > > > >    x8 : ffff8000897f3ba0 x7 : 0000000000000002 x6 : 0000000000000000
-> > > > >    x5 : 000000000000000c x4 : 0000000004400000 x3 : 0000000000000000
-> > > > >    x2 : 0000000000000000 x1 : ffff0000cb268000 x0 : 0000000000000000
-> > > > >    Call trace:
-> > > > >     mbox_send_message+0x8c/0x178 (P)
-> > > > >     imx_rproc_kick+0x50/0xc0 [imx_rproc]
-> > > > >     rproc_virtio_notify+0x3c/0xa0
-> > > > >     virtqueue_kick+0x4c/0x68
-> > > > >     rpmsg_recv_done+0x224/0x658 [virtio_rpmsg_bus]
-> > > > >     vring_interrupt+0xbc/0x158
-> > > > >     rproc_vq_interrupt+0x40/0xb0
-> > > > >     imx_rproc_notified_idr_cb+0x20/0x40 [imx_rproc]
-> > > > >     idr_for_each+0x74/0x100
-> > > > >     imx_rproc_vq_work+0x2c/0x40 [imx_rproc]
-> > > > >     process_one_work+0x194/0x520
-> > > > >     worker_thread+0x19c/0x320
-> > > > >     kthread+0x134/0x148
-> > > > >     ret_from_fork+0x10/0x20
-> > > > >    Code: 37f80574 aa1303e0 97ffff39 f9400a60 (39402001)
-> > > > >
-> > > > >Fixes: 99b142cf7191 ("remoteproc: imx_rproc: Request mbox channel later")
-> > > > >Cc: stable@vger.kernel.org
-> > > > >Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
-> > > >
-> > > > LGTM:
-> > > >
-> > > > Reviewed-by: Peng Fan <peng.fan@nxp.com>
-> > > >
-> > > > BTW: would you plan to fix the other issue that sashiko reported
-> > > > regarding imx_rproc_xtr_mbox_init()?
-> > >
-> > > Thanks for the review and sorry for the late reply.
-> > >
-> > > Sure. Should this be a separate patch or added to a v2 of this series?
-> > >
-> > 
-> > Please send another revision with the fix.
-> 
-> As Peng pointed out, the sashiko finding is handled by a series from Lee.
-> 
-> See: https://lore.kernel.org/lkml/20261123172140.3547896-6-lee@kernel.org/
-> 
-> Therefore I will not send a v2 of this one. Please pick this patch (v1),
-> ideally as a fix for the next 7.4-rc. Thanks! :-)
-> 
-> regards;rl
-> 
-> > 
-> > > regards;rl
-> > >
-> > > >
-> > > > Regards
-> > > > Peng
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
+
 
