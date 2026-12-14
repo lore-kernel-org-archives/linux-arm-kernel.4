@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A4E606DEF2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3B2606DEF5
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YCRW3v53;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asm/73MI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pVzotbnZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=napr3eWk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,52 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=suSpurSVVvs+sI80Fl8P3vpNEooX0td2s+rFjRM0ze8=; b=YCRW3v53Xq3I6ZqFTRozGBUFSM
-	ztL3wxBmwVkNNZx9LZmlGkafUXOa5uKfrz9Ip+cZmCI0nib2VebWHvedMGnDYLhUIJGy65lJNUcQ0
-	0k+97jsSQA5R1ZvWt/pf9KdOaEcD1LlYbKDTbWzeAMduKwXT02eW5d2xbQg+7lfd2X5Jo9uJ0SYLU
-	SXiU2jOg/10FTvKhqWK8/LLRWuQ3ioaoScWJuuiC/5YEOJBUTYjoUGdp7FUfgDy7p9U+Pxq7pFw/J
-	WsJXPplk6WC+QxNKo1qLr1ZA2PBt46lYl8pKT2jbD3tutoKyitox0YZO86Eln3UFz5MzDsmJP8LO9
-	r8koTYVg==;
+	bh=tiL1s6nAHOtpq/Tl67DR/sQyruPWhjZmbA0SPz68SG4=; b=pVzotbnZ1LiwT4OENsUpZnFSgv
+	SURXsdD2teADpmpI4bHkAj8UkiqB862gae+CLILmUfZ5aROMfIfOtfTh7giT6k49bbUiv7EzQeZDx
+	Yqfg6vZ7sjlvyXLO1sFiP28R8vRkPqlkEa61QCqnRb46MlNi58Wy4dbSFw9Y8v8X4s5crJl8Ii5WN
+	whPyg/XM9juoHCM1O5WAgv4sFFnE++YRKjq67iLFNn3xJQ/NTgptn7YIR8xNOAGpy7YAhf0ZPkrMS
+	rtcs+L2FOOR+mpxDyRyo6+kFz5rPqvwfKMH0QTQhSJZ5+M8K4gNPCk2G06raGBqpPKa0RMgaOp8d3
+	mwR21HNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd23F-00000006pcf-1EwI;
-	Mon, 14 Dec 2026 09:08:57 +0000
+	id 1xd23E-00000006pcB-3tus;
+	Mon, 14 Dec 2026 09:08:56 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22Q-00000006o2b-3KSP
-	for linux-arm-kernel@lists.infradead.org;
+	id 1xd22R-00000006o3N-2sCk;
 	Mon, 14 Dec 2026 09:08:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 79BC241922;
+	by sea.source.kernel.org (Postfix) with ESMTP id E8D27452A3;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99FA1F02824;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2870B1F02828;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239282;
-	bh=suSpurSVVvs+sI80Fl8P3vpNEooX0td2s+rFjRM0ze8=;
+	bh=tiL1s6nAHOtpq/Tl67DR/sQyruPWhjZmbA0SPz68SG4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Asm/73MIfaXeyqrv7T7QDNeQOmUGGZ5zD+yUlH9GZrb4CD+trrE9BH5X+SziGzQqd
-	 kUL5HULMXzqzgvg+Bb4+flx+os+BcF4Y66EU31plRM/nlAAKmkx3p30ZQte97rxV0a
-	 UbuSLUL7SH6tJmhwxwKfUT3M2LsdWZzxJYHLRwwFapUJoA2sUfCaCHs5ixaln/VJne
-	 KhdZq4bRPv1WRkkSDh1+kH05b0f9WQ3+BWf/9/oB7aFYhw8pZXaHnWSlhUTbYfGIMl
-	 IaH6hEc2LkkIy8QJUdeS38uZgZx7HB8SNnMTzii11h84JZ/4xEZkZdkZpkl0HrgpNX
-	 u+LxUFN4DqjqA==
+	b=napr3eWk8gAaDWBwIDnUphGir/ghqX84/7JzFvA99mr8uP1twBjuTaHViQAluk+2y
+	 E0L5A+czr3p47bWDvsbbfnkJaL35al3FSOFiacqgTs1jomcTsa6kU0g6AGtteZmiG0
+	 EYc9/92g1sIEKRlDZRxbziU+rathCua6VPTFcPXHR4IDqecFo4nT9POvbQKYos80R2
+	 B2lfrIcn0ZVrcTzna3NQch+gqwzmyArTn7jyWQwGr0/suVmRAkbFBJ2yV8ocTbo8Hm
+	 r/xjyyy42q6pqKlW0jp+H2I31fFu9VNWhSDUdrMsPEz3c15R6CMRjs3dUUTvgRI5H+
+	 5zej/TP6RNS2g==
 Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-media@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>, Jacek Anaszewski <jacek.anaszewski@gmail.com>
-Subject: Re: [PATCH] media: s5p-jpeg: manage the m2m device lifetime with
- devres
-Message-ID: <20261214-miraculous-grinning-junglefowl-daa4d1@quoll>
-References: <20261212092640.2752140-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: sre@kernel.org, linux-kernel@vger.kernel.org, 
+	andy.shevchenko@gmail.com, linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+	matthias.bgg@gmail.com, linux-mediatek@lists.infradead.org, 
+	angelogioacchino.delregno@collabora.com, stable@vger.kernel.org, chiaen_wu@richtek.com
+Subject: Re: [PATCH] power: supply: mt6370-charger: Init attach_lock before
+ registering psy
+Message-ID: <20261214-russet-oriole-from-saturn-64ced2@quoll>
+References: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092640.2752140-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,76 +78,69 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 17:26:40 +0800, Hao Jiang wrote:
-> s5p_jpeg_remove() releases the mem2mem device with v4l2_m2m_release()
-> while the interrupt handler registered by devm_request_irq() in
-> s5p_jpeg_probe() is still installed.  The devres action that removes the
-> handler runs only after ->remove() returns, so an interrupt delivered
-> between the kfree() in v4l2_m2m_release() and the end of
-> s5p_jpeg_remove() executes exynos3250_jpeg_irq() ->
-> v4l2_m2m_get_curr_priv() -> spin_lock_irqsave(&m2m_dev->job_spinlock)
-> on freed memory.  The window is only a few microseconds wide, which is
-> why the race is not observed in normal operation.
+On Sat, 12 Dec 2026 15:41:12 +0800, Yuanfu Xie wrote:
+> mt6370_chg_probe() calls mt6370_chg_init_psy(), which registers the
+> power supply device, before devm_mutex_init() initializes
+> priv->attach_lock. Once devm_power_supply_register() returns, the psy
+> device is visible in /sys/class/power_supply/ and psy->use_cnt > 0, so
+> a read of the "online" attribute reaches mt6370_chg_get_online(), which
+> executes mutex_lock(&priv->attach_lock) on a mutex that is still all
+> zeroes from the devm_kzalloc_obj() allocation. With CONFIG_DEBUG_MUTEXES
+> this triggers DEBUG_LOCKS_WARN_ON(lock->magic != lock) in
+> __mutex_lock(). On a kernel without the debug options the read is
+> silently unlocked, and a write to "online" (root-writable) in the same
+> window calls queue_work(priv->wq, ...) while priv->wq is still NULL.
 > 
-> The handler stays registered for the whole of ->remove(), so any
-> interrupt that is taken on the device during that time will run it.  A
-> KASAN report obtained on Linux 7.4-rc6 is included below.
+> The warning below is from a Linux 7.4.0-rc6 QEMU guest with
+> CONFIG_DEBUG_MUTEXES=y, CONFIG_PROVE_LOCKING=y and KASAN, with the
+> driver built unchanged as a module and the device created by a stub
+> platform device; a helper module held the window open for 1 s by
+> pausing the return of devm_power_supply_register() while an
+> unprivileged read of the "online" attribute landed inside it:
 > 
-> Fix this by putting the mem2mem device lifetime under devres: initialise it
-> with v4l2_m2m_init() before devm_request_irq() and register
-> v4l2_m2m_release() with devm_add_action_or_reset().  Devres actions are run
-> in reverse order of registration, so the interrupt handler installed
-> afterwards is removed first and v4l2_m2m_release() runs only after it.  The
-> manual v4l2_m2m_release() calls in s5p_jpeg_remove() and in the probe error
-> paths are dropped, and the m2m_init_rollback label is no longer needed;
-> devm_add_action_or_reset() also releases the mem2mem device if probe fails
-> after it has been created.
+>  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa5d/0x1510, CPU#1: cat/87
+>  Call Trace:
+>   <TASK>
+>   mt6370_chg_get_property+0xbc/0x500 [mt6370_charger]
+>   ? __power_supply_get_property.part.0+0x87/0x260
+>   power_supply_get_property+0x78/0xc0
+>   power_supply_format_property+0x165/0x570
+>   dev_attr_show+0x3b/0x90
+>   sysfs_kf_seq_show+0x129/0x1b0
+>   seq_read_iter+0x2a3/0x7d0
+>   </TASK>
 > 
-> Fixes: c781e4a565a6 ("[media] media/platform: convert drivers to use the new vb2_queue dev field")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Move the psy registration after the attach_lock, workqueue and delayed
+> work initialization so that the lock and the workqueue are ready before
+> the device becomes visible. Registering the psy last would also make
+> devres unregister it first on the failure and unbind paths, while
+> devm_work_autocancel() cancels bc12_work later, and bc12_work calls
+> power_supply_changed(priv->psy). Add a devm action after the psy
+> registration that cancels bc12_work, so the work is quiesced before the
+> psy is unregistered. The moved block only depends on priv, and on the
+> failure exits between the old and the new position the psy has not been
+> registered yet, so no other error path changes.
+> 
+> Fixes: 233cb8a47d65 ("power: supply: mt6370: Add MediaTek MT6370 charger driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (x86-64, CONFIG_KASAN=y,
-> CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING=y) with this patch applied to
-> the unmodified s5p-jpeg driver; only the test environment was modified.  The
-> removal window is held open by a kretprobe in the test environment only, so
-> that the race is deterministic.  Without the patch the KASAN report below
-> appears in 4/4 runs; with this patch the window is still widened after
-> v4l2_m2m_release() and 9 fake interrupts are still injected inside it, but
-> no KASAN report and no warning appears.  Probe and unbind complete normally.
-> A reproducer is available privately on request.
+>  drivers/power/supply/mt6370-charger.c | 19 +++++++++++++++----
+>  1 file changed, 15 insertions(+), 4 deletions(-)
 > 
-> [    9.186351] ==================================================================
-> [    9.186358] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.186377] Read of size 1 at addr ffff88800c08da30 by task s5p_jpeg_env_ki/79
-> [    9.186433] Call Trace:
-> [    9.186439]  <IRQ>
-> [    9.186565]  __kasan_check_byte+0x3a/0x50
-> [    9.186580]  lock_acquire+0x106/0x2f0
-> [    9.186617]  _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.186675]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [    9.186720]  exynos3250_jpeg_irq+0xe3/0x390 [s5p_jpeg]
-> [    9.186833]  handle_simple_irq+0xda/0x100
-> [    9.186861]  irq_work_single+0x94/0x110
-> [    9.186920]  sysvec_irq_work+0x6b/0x80
-> [    9.186933]  </IRQ>
-> ...
-> [    9.187361] Allocated by task 80:
-> [    9.187415]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [    9.187457]  s5p_jpeg_probe+0x206/0x8b0 [s5p_jpeg]
-> ...
-> [    9.187669] Freed by task 90:
-> [    9.187720]  kfree+0x31f/0x500
-> [    9.187731]  s5p_jpeg_remove+0x83/0x120 [s5p_jpeg]
-> [    9.187778]  unbind_store+0xac/0xb0
-> ...
-> [    9.187851] The buggy address belongs to the object at ffff88800c08d800
-> [    9.187851]  which belongs to the cache kmalloc-1k of size 1024
-> [    9.187861] The buggy address is located 560 bytes inside of
-> [    9.187861]  freed 1024-byte region [ffff88800c08d800, ffff88800c08dc00)
+> Tested on a Linux 7.4-rc6 kernel with CONFIG_DEBUG_MUTEXES=y,
+> CONFIG_PROVE_LOCKING=y and KASAN, with the driver built unchanged as a
+> module and the device created by a stub platform device. Reading the
+> "online" attribute inside the window after devm_power_supply_register()
+> returned produced the warning shown above in 4/4 runs without this
+> patch; with this patch applied, the same run produced no warning 1/1.
+> These runs used a kprobe_widen helper module to hold the window open
+> for 1 s; the natural window is the few instructions between
+> devm_power_supply_register() returning and devm_mutex_init(), and the
+> unwidened case was not demonstrated. On torvalds/master this patch was
+> only applied with git am and checked with checkpatch.pl --strict.
 > 
->  drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c | 32 ++++++++++++++++++--------------
->  1 file changed, 18 insertions(+), 14 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
