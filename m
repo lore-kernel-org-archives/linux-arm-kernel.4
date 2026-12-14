@@ -2,149 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28555606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 23:07:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE5E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 23:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W2xj4nM9;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FrlS3AWL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dCidzL8M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u7kODQ0u;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KWqFe32S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=BEbYDn1VEqhCBYlLCzElzPVkxFae1pIPqmIkJZl9TJw=; b=W2xj4nM9Qi62p/weyzJZysL67N
-	adXZcf4dNqYysX4Q3CVqEHIKu7WhkqXf3mx31tbdujGAAIQDFLSrL92WPJuEas3mzDC+PQdDSP5t8
-	cGkc4i2dThl0IJiW9aQaihmozm/Ac11zrxnWNLIUjZ/u+2K3Oxt9Znll7FP6Aw4C0M0X6AIh+KocM
-	dHrSCZV9qvOzWpjBzP5JT6LaGgir/KcspwjWPVh5FsESIH5HE40ykyi1M5cz6goSXCUCtmDJjW3Fu
-	pPPOFVy48Gutol2wRHSybqHvrhQufwankbwjOHKmw6xLnMZIhddJ8iN1Rptm2qwT33Tjc52a2cXPo
-	al3CN3Eg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OJZp9roR6x8FHmkXopzqGfnhz3RSVwT+QVTSPRoTSZ4=; b=u7kODQ0uwya9Wa
+	0kSIrEu+AAigWriZK6P/1y4gsnrdYfVkZraVrB71wPeMgr7j4erYAdCPwK+hPLgSIr834FQ1CwMvr
+	BV1qplRmRcKcrY7ckcb1fllJ1ftjUvphERY29G6D+ZvY4OvBIDV5emifhk6+OIYJ73Ix7yxhFnQ/r
+	tqfV2QBv9g7mynQS2rKKbqYhi7d1WWM4TL+VMnENU2GWwdko3uxjqZ1KKEBjGWRcUa0InHLIhrQpr
+	kwXRnGBReSDTIzT/xto8T9ufRQ+iWbiGVlViNvEYxYUnfMEy+mf7ivclZ8+l/HFNaGKBE7TOyLvSJ
+	f3qt3KEVppVCXltx0FOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdF8M-000000097JN-3n98;
-	Mon, 14 Dec 2026 23:07:06 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xdF9A-000000097OG-0agF;
+	Mon, 14 Dec 2026 23:07:56 +0000
+Received: from mail-dl1-x1231.google.com ([2607:f8b0:4864:20::1231])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdF8J-000000097Iy-2zYF
+	id 1xdF97-000000097Nm-3pRv
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 23:07:05 +0000
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6v101319641
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 23:07:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=BEbYDn1VEqhCBYlLCzElzPVk
-	xFae1pIPqmIkJZl9TJw=; b=FrlS3AWLHwy789kXP42jfRjVeV0AImwmAC77aUps
-	mLDw0i8z2ZhFzBfan+koaVwI6No3E1D8Rv4jfFzkxx5oHMLFNYT8yt9gCNFl1vLc
-	WlfKep53rO8dQ90Dud2cpms1GGk59unZ2eXA2ydrL0Rs1R0fHoY2cbrIeNe6m3ok
-	w2hpCCZnfloIcjK8cHMlT6loTLWaE5btYkKwdh25NC7PilR2LKfMmThhJX0rAI4+
-	5a512Kir+5nYhU3tF6RVQD+Quu84IpRIX5AIxZ5COCX8wfzn0ywdjL5/T+oSmpKV
-	zlFza6KqxCGV8JUSFWII8Kz3vrgDrL/A8oDKtsUHDBMiiw==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegcjxar-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 23:07:02 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386c3309469so125006eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 15:07:02 -0800 (PST)
+	Mon, 14 Dec 2026 23:07:55 +0000
+Received: by mail-dl1-x1231.google.com with SMTP id a92af1059eb24-1b589050416so238676c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 15:07:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797289672; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gHSX+QJekduTdyxJgBcIG81MFGRKhbu83WThFKrdAUVWrqLk6TxMSc4LN7hbDeYVIP
+         Evq0qyab/2fEhJ2OhPMyZwHew4Gih21SmpaR9+MBN2kRWf+KKfND+RpKr4daFT9m3MxC
+         ntvVDb6iC4GGYVExhKPMBQUXQQmprxzZZd4wh+6JTU9lFX/jUB6ooiiAgRth6cYaAmIz
+         AbzAlnPi/hCJNW7+vvcZ0CNJgfhheDApz5SmEUzXoMhyGvPDtGd0nfS5/Xfwu+lyOOhc
+         nP3hiLDu0wChyq0Wn5oeNAtcf87AiWLBV9qwOkiwa2m+QPZcIQK1lx2SUk3eqkZCWy6s
+         lAXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=OJZp9roR6x8FHmkXopzqGfnhz3RSVwT+QVTSPRoTSZ4=;
+        fh=otvivKaXVxaJscLdbGrnukLayyG5avx9FJJLQCPLNX4=;
+        b=OgOmP/RmsrR3hwAjne5tQFBJz8yVuSCZIdqgrvj2R85q2rHZiNH6qdVCNaA2xzAkqf
+         ah5sv5+VgoevLjRD/jXo+xKFpoll4GVeeQyf0mgbjQu1ea4mmlPE60ofQvWzztN/WBVr
+         iHWvAKmEmZ7JQoGDJNlxC2dCsSo4SAHfJreCSiVHMWLjiyFmifYiZu/tA7HtSdTG0Y/q
+         832uyDEtp+DKOsWdqlFXD35aovzetPNq5HFJIE1fav2d8hkGtsO5Xhc2nZevyfWL64Hr
+         39XYtvvs/uWkVNLyMXA8iUQQjA5T1bY7vNC5SXOUQzCZXlL8x92CMT5Wpj2/Kw0XC1bd
+         byaw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797289622; x=1797894422; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1797289672; x=1797894472; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BEbYDn1VEqhCBYlLCzElzPVkxFae1pIPqmIkJZl9TJw=;
-        b=dCidzL8MTXOL6UDIgZ+WVwwsW2M8V8AZu8xzgtUe6rUmbnAxApLccOEZsT9R2fCFAW
-         YKlIoRFx2IbB4OeynbhMKBFWlr+Sp91e7xG93EnjRyI50pydg/0zA+Ki01dDxc/epUUs
-         VxPf6/UCeKuaqq/j5jUon4Cmk5Pd1CHuRdUyiwqIAiFyK6BRf0c7nXX3oTjdmSkgCD0R
-         GipaBunJiB0aUHP/w135U/xD0La5Ta7H5ikib1bDyRHSFg/9YYWylZrwDo5ZOnnuNKJ+
-         qq9kb5OQt1hwLhVcSGycl6yzP+0D3NPdjHnSv4bwJbdXdSmtoiUDiIXvhbLwpzQGKK2y
-         LRMg==
+        bh=OJZp9roR6x8FHmkXopzqGfnhz3RSVwT+QVTSPRoTSZ4=;
+        b=KWqFe32SH5q8yAMR2F8wk5H826IYXef6SrKJmvnoxkB4qaakxdHINQjtPenlySfP5N
+         P9dT6fk+X4EiH2cAhNqcvw5VSih6OVx08NtPzDiDh9nSy4lLCcLaQ7krmbFsOSPy8pD8
+         lztit6S7+NN3rT2FSJTVZZ7jaCmbkzz9FFjRIZL0DDnrqNrcrWnB4dBQXKUk0MH6Ws/G
+         nw71Yt1dcSXgAsYQuKqyYsuVamRlUhblFptvbb5EJJZp9PkG2t5AYIwvbYz4B70I95zN
+         5xi72UTw4Oy2mQfEPx8Vjp+N5pSED3mn3f2m5kaYRB+6O9PZGrit2vDIB5NZ2CLNWXi6
+         MLBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797289622; x=1797894422;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797289672; x=1797894472;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BEbYDn1VEqhCBYlLCzElzPVkxFae1pIPqmIkJZl9TJw=;
-        b=2zqrjK2hq1nWf9r21GVwFD3XcbBnfvm345y2plBfCrDqfefoP9+ER1vZbFRNP8Sqkm
-         XjUeyzymHsXbQzsvgqiMgOyRfF6Cqsub60Su8zmJrqleqEKRI7Xk+opo1jacRIJqbfp0
-         qG6yBvanMt11FzaNd4uk6Ljtt97okoOa+3ERPMR0xqkQvli0nZ+f5gAex/85dcWfyLhy
-         FRBDr2B1a/7jHJXmTzfBMZwkXH8tPGH51WtohWd5pNfxhqdq2zCiQTTI60fl7ZYcwmxd
-         aAaFUAujyFh+ga/xdqV178tQ+Aiblqti5prh0xTNfnHe2KSehadoh/XJsTqdrxnVYqvp
-         NDCg==
-X-Forwarded-Encrypted: i=1; AL+hErGoQKuKUuYrmxo4Oxr868RwzUHu3rzXvmJz2wF8iS7ku46R/5GBRtuPWllKff0xBhoG/OnAtfei+jnb9VX5ECJb@lists.infradead.org
-X-Gm-Message-State: AB4q+uGXrxdWSzcODcPoL91qN76TzSG8SsvhNIZBBS5gfdc6fXsKPLf2
-	fhXCVOCVpgX01mGzy90aZ4NpeBP5Jj6kkkNmKabR4Y7fLmDeV461AxTiulUN1vxsqpgQ+eBdLYs
-	TS/T/ZOLWmcmZKMohEQrI4ieNb8vGeASzYr0tmVVhwN8Mnl8UrB9teYQBKzVWMlK3J4M8P6LZ1E
-	JAZQ==
-X-Gm-Gg: AZFdTZdk01v7L6IXcbE2+IqhSqrxrHhOWXCfQOq3R8CI2TOnc/4VIT2cKJkv5ljhD0r
-	QcDdinz12Z/u+TnCP/FCfzvFyz5IRwPI0OacqaoLYr9luo4XNpT513lE/ACywnUt+IMdinrmrpg
-	JaHyDv/vLkhwTTLSovMGdZ5gN805fq0grXZ0McCibWFmlW2CeDeFWghgdUpF11ywY69MQKexUAP
-	fX7xlVDUc4tTLUCF5oP6npIs3wKCKhRqYTJSl0MuU5qu9MTEV4JnTpXhpP64bLOsxtUuQNYEX2s
-	Q1kwTaD9T2yvqblcd+5xKc0gvLrEIRH5Q7MVnGdSmkYKyYOkHGyxEpUlEe4STi8c7ebJxgR2fLq
-	KkVD6IIETfMxyjowj0bvVYnSUTQ1EkX79xc5T3CgC5PIo0+1D1mt5YAFOlExB1Y5cX6swTDIwhi
-	zyh/gIJmNxxNA0dlsLVJZkoA==
-X-Received: by 2002:a05:7301:5f04:b0:387:3248:15d4 with SMTP id 5a478bee46e88-38a4074c756mr268644eec.4.1797289621487;
-        Mon, 14 Dec 2026 15:07:01 -0800 (PST)
-X-Received: by 2002:a05:7301:5f04:b0:387:3248:15d4 with SMTP id 5a478bee46e88-38a4074c756mr268613eec.4.1797289620821;
-        Mon, 14 Dec 2026 15:07:00 -0800 (PST)
-Received: from hu-ashoraj-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a60b81sm100940eec.22.2026.12.14.15.06.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:07:00 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:06:57 -0800
-From: Ashok Raj <ashok.raj@oss.qualcomm.com>
-To: Vladimir Murzin <vladimir.murzin@arm.com>
-Cc: Jinjie Ruan <ruanjinjie@huawei.com>, linux-arm-kernel@lists.infradead.org,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        lpieralisi@kernel.org, liaochang1@huawei.com, maz@kernel.org,
-        kas@kernel.org, Ashok Raj <ashok.raj@oss.qualcomm.com>
-Subject: Re: [PATCH v3 06/44] arm64: smp: Prefer hardware NMI over SDEI NMI
-Message-ID: <ayB2kVUGPiXKpWok@hu-ashoraj-lv.qualcomm.com>
-References: <20261130155506.118408-1-vladimir.murzin@arm.com>
- <20261130155506.118408-7-vladimir.murzin@arm.com>
- <98742f45-9079-402d-8e22-51639b8af7ec@huawei.com>
- <d62b1534-9c06-4b8b-a08e-090a3a9ad155@arm.com>
- <axbyPmJcQVsBsXJ1@hu-ashoraj-lv.qualcomm.com>
- <2ab419b6-6867-4ee2-b8e1-528769966bae@arm.com>
+        bh=OJZp9roR6x8FHmkXopzqGfnhz3RSVwT+QVTSPRoTSZ4=;
+        b=SkGMUtjD1cezaf0pDT1EPujeau87Qq5p2h2DP8MDhk8a36KuDPwevUbccUi3kZLpfE
+         9FB86ZMXBlDlTpXSj42KOELnXT3jAs+CRFf8dlr/BNc+jFYwUz0tNksPzPLeEOXGrEf0
+         +7l0K8rXKJQelssKXCItekQadZj/xMavcORrvpBaIyaH2O3c1NEf0ysoNtP6fqv4L/aE
+         OA3KSvpdoRv3VMjN4cPGxArFkCxCxebFrzAsPE6CKZgr1oq0mpo29FIqsT56Ojjybhzz
+         FzcrfJS7WRrn5WxiFN4T1ws08zNPixaC6qZvJBlbJFHGSUkPPxCf32gMV3WPQt2F8wbP
+         nAUg==
+X-Forwarded-Encrypted: i=1; AL+hErGp9i91TbKusK+w91sjeezxw+1fucfjQ7xLra4h8neCmpd7jQzbgjCxJFQhag8/SmCZrxt6faQpaFpfFMfq13Ge@lists.infradead.org
+X-Gm-Message-State: APuU4Z+kiw6iGSjnwTfI7M/QU/OUXfbetYfgpUxVdsiLEIfgVniNXk4X
+	v1XFG7ZxZ1smHUhKf0eh622avW3/MyT8BgBPgrUoMnP+3dnel4L7cZwgUgc4VaySvm3SboSqZ2F
+	L7cv+uXf1JvMEOnkluh/C7eEwixay3aIVE4M5kwwF
+X-Gm-Gg: AZFdTZeypbzNU9rjq+3LLZZi7dpxDTet50yFP/cKd9dJ1/nL+pWDartxZ+dDGlk7gW8
+	3h1rqv02atRJQrYYQb7Pb7OFNSeLQA9bw8ipqz9Cf0v+37jquKkqUBsrcg01UIxYv9UU7ip0L4+
+	m7HG+R/qR8W+vnLv1xRV4ICPfHnO+v2shJT5LWQBA3rmiwbFng3Lr9aEcY2i0+DkdG9fpEndoxl
+	QMeZDCy85koTMntZow4NHfCLEEljPvUh5ZVip2vnVbXQdAKDxsG1q70fq0Xy66pIIueYtXWAmNw
+	vwL3OYPRGugQHZhiFbGIAio0ApBozBLeZmkAdLEyDCEWxjAPqIGBjy0Q5i7LpgNovApndUFoT8+
+	GlcfBhNLvFqKlqFZkWUSn7X31cKdqJtYOm+M1ZjEoBIE0g3VwvcOWzqOd
+X-Received: by 2002:a05:701b:240e:b0:1b6:2c3f:d952 with SMTP id
+ a92af1059eb24-1b62c3fda7emr4929753c88.7.1797289671392; Mon, 14 Dec 2026
+ 15:07:51 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <2ab419b6-6867-4ee2-b8e1-528769966bae@arm.com>
-X-Proofpoint-GUID: 5VpgfzJpmFp2X23-alL0Hz9AMwoqqpd5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA5MiBTYWx0ZWRfX30pZqGP+0xop
- Ze2e/X978u6GfHAKg7uh+8qLNcsT+NFY1SHnMqooDRXADZsFGODyaLOty0Ti7h2vMYe3petgNQ0
- UbjEG1vbP4Pn8uQKX2R1GG/iCaiP2vyjqcGddbu6KDIStYhbSl1dhPyTbIXlFjrAsBFgbxBO7kJ
- 0k45mu+LtOWHCRAK0mvATaex1L7aSmykTwW4VFxTFJ/a8C0e7+VoxM+n/brNEKDI21HgBRXd6Py
- nHCi0IUweCAH8Nc8ao0+eWctJ17clBxhQOH8HOVOMnjcJ/HxcRlb0yrSCJdCAQ1OYyy6M5hW1yH
- ec4BY1JsuXMy7bBgQ16JMXs4gGLiwg8GFd/0lJap9CFg1hM0K49dIHTN9MqiJTRQt//Pc2mQu6f
- TJ3VF03Aj68H3sGfxgpuy5yr9GfJKVugHhIZ2dg7ntUwU9d0+XIj/yHtIMGFKh/FcEQkumdIVgC
- 0dEkUUrMg45FgSFSQmw==
-X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b207696 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=bDn1bQtxGeHOGAxvqzMA:9
- a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: 5VpgfzJpmFp2X23-alL0Hz9AMwoqqpd5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA5MiBTYWx0ZWRfX1hLP95Bsc76i
- Qqy4iIUksT3CN5LG0P4VjdAqDL7rA/qg42R2nIyBtXWs+SLu4UBEZ8wOhADxQvYO6uZexuYasSt
- LwIKa9glwiNn5PksJezlLOz8CVUaXWc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
- priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140092
+References: <20261208003233.2129953-1-ctshao@google.com> <MW4PR12MB6777AD04945DDCFFD7B6530FA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
+In-Reply-To: <MW4PR12MB6777AD04945DDCFFD7B6530FA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
+From: Chun-Tse Shao <ctshao@google.com>
+Date: Mon, 14 Dec 2026 15:07:14 -0800
+X-Gm-Features: Aa3M54rPZ-RvnPjEitC53twFchgQfIcdBC4kxVsd-QTYscZNBV6qNyCX-tCdUwk
+Message-ID: <CAJpZYjWMi2MZEg1d_DaOqhhG0_y+h-PUNGRZimoTkBttV9Gqfw@mail.gmail.com>
+Subject: Re: [PATCH] perf vendor events arm64: Add Tegra410 UCF SLC read
+ hit/miss metrics
+To: Besar Wicaksono <bwicaksono@nvidia.com>
+Cc: Stephane Eranian <eranian@google.com>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, John Garry <john.garry@linux.dev>, 
+	Will Deacon <will@kernel.org>, James Clark <james.clark@linaro.org>, 
+	Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@linux.dev>, 
+	"linux-perf-users@vger.kernel.org" <linux-perf-users@vger.kernel.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Matt Ochs <mochs@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_150703_778590_AC786045 
-X-CRM114-Status: GOOD (  20.62  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261214_150753_963500_1EE3F031 
+X-CRM114-Status: GOOD (  28.75  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -155,58 +126,159 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 10:29:34AM +0000, Vladimir Murzin wrote:
-> On 12/7/26 17:51, Ashok Raj wrote:
-> > On Thu, Dec 03, 2026 at 01:56:56PM +0000, Vladimir Murzin wrote:
-> >>>> +static bool arm64_nmi_trigger_cpumask_backtrace(const cpumask_t *mask, int exclude_cpu)
-> >>>> +{
-> >>>> +	if (!ipi_is_nmi(raw_smp_processor_id(), IPI_CPU_BACKTRACE))
-> >>>> +		return false;
-> >>> If ipi_is_nmi is true, it can be either a FEAT_NMI or a pseudo NMI,
-> >>> does what you call hardware NMI include pseudo-NMI?
-> >> Yes. By "hardware NMI" I mean anything that can make request_nmi()
-> >> succeed, which includes both FEAT_NMI and pseudo-NMI.
-> >>
-> >> IIUC, SDEI NMI is intended for systems where hardware NMI is
-> >> unavailable or disabled. If request_nmi() succeeds, for example
-> >> because pseudo-NMI is enabled, we prefer that path.
-> >>
-> > I read it maybe differently. 
-> > 
-> > Why can't SDEI_NMI superseed pesudo-NMI when present and enaabled? 
-> > in order of priority to pick preferred NMI path.
-> > 
-> > FEAT_NMI > SDEI_NMI > pseudo-NMI?
-> > 
-> > 
-> 
-> Well, it looks like pseudo-NMI+SDEI-NMI combo is uncommon in reality [1]:
-> 
->  * users of SDEI-NMI do not enable pseudo-NMI
->  * users of pseudo-NMI might be questioning why they got SDEI-NMI
-> 
-> so such combo unlikely be very well tested, people could discover bugs
-> at the most inappropriate time, say, when system has been behaving
-> unhealthy.
-> 
-> The same applies to FEAT_NMI+SDEI-NMI as well.
-> 
-> We do not mix FEAT_NMI and pseudo-NMI, so not having SDEI-NMI into mix
-> seems aligned with that.
-> 
-> [1] https://lore.kernel.org/linux-arm-kernel/20261203055916.44468-1-leeonion.muyu@gmail.com/
+On Mon, Dec 14, 2026 at 9:10=E2=80=AFAM Besar Wicaksono <bwicaksono@nvidia.=
+com> wrote:
+>
+>
+>
+> > -----Original Message-----
+> > From: Chun-Tse Shao <ctshao@google.com>
+> > Sent: Tuesday, December 8, 2026 12:33 AM
+> > To: Peter Zijlstra <peterz@infradead.org>; Ingo Molnar
+> > <mingo@redhat.com>; Arnaldo Carvalho de Melo <acme@kernel.org>;
+> > Namhyung Kim <namhyung@kernel.org>; Ian Rogers
+> > <irogers@google.com>
+> > Cc: Besar Wicaksono <bwicaksono@nvidia.com>; Stephane Eranian
+> > <eranian@google.com>; Mark Rutland <mark.rutland@arm.com>;
+> > Alexander Shishkin <alexander.shishkin@linux.intel.com>; Jiri Olsa
+> > <jolsa@kernel.org>; Adrian Hunter <adrian.hunter@intel.com>; John Garry
+> > <john.garry@linux.dev>; Will Deacon <will@kernel.org>; James Clark
+> > <james.clark@linaro.org>; Mike Leach <mike.leach@arm.com>; Leo Yan
+> > <leo.yan@linux.dev>; linux-perf-users@vger.kernel.org; linux-arm-
+> > kernel@lists.infradead.org; linux-kernel@vger.kernel.org; Chun-Tse Shao
+> > <ctshao@google.com>
+> > Subject: [PATCH] perf vendor events arm64: Add Tegra410 UCF SLC read
+> > hit/miss metrics
+> >
+> >
+> > Add L3 (System Level Cache, SLC) read access rate, hit rate, and miss
+> > rate metrics to NVIDIA Tegra410's uncore-ucf.json using
+> > UCF_SLC_ACCESS_RD
+> > and UCF_SLC_HIT_RD. On Tegra410, the SLC in the Unified Coherence Fabri=
+c
+> > (UCF) serves as the per-socket unified L3 cache.
+> >
+> > The metrics are placed in MetricGroup "UCF_SLC;l3":
+> >
+> >   ucf_slc_rd_accesses: L3 (SLC) read accesses per second.
+> >   ucf_slc_rd_hit_rate: L3 (SLC) read hit rate (%).
+> >   ucf_slc_rd_miss_rate: L3 (SLC) read miss rate (%).
+> >
+> > Clamp the denominator of ucf_slc_rd_hit_rate and ucf_slc_rd_miss_rate t=
+o
+> > max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD) so hit rate stays <=3D 100% and
+> > miss
+> > rate stays >=3D 0% under counter multiplexing or boundary skew, while
+> > keeping ucf_slc_rd_accesses on the single event UCF_SLC_ACCESS_RD.
+> >
+> > Signed-off-by: Chun-Tse Shao <ctshao@google.com>
+> > ---
+> >  .../arch/arm64/nvidia/t410/uncore-ucf.json    | 27
+> > +++++++++++++++++++
+> >  1 file changed, 27 insertions(+)
+> >
+> > diff --git a/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-
+> > ucf.json b/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-
+> > ucf.json
+> > index 9cb964f7c53d..8df2498da49b 100644
+> > --- a/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json
+> > +++ b/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json
+> > @@ -760,5 +760,32 @@
+> >          "BriefDescription": "Average SLC-to-memory write bandwidth for
+> > remote memory, for traffic initiated by a remote socket.",
+> >          "PublicDescription": "Average SLC-to-memory write bandwidth fo=
+r
+> > remote memory, for traffic initiated by a remote socket. Includes write=
+-
+> > backs, attributed as described for UCF_SLC_WB. Data-bearing snoop
+> > responses to evictions by a home SLC in another socket or a connected
+> > GPU's GL2 are not counted (see UCF_SLC_WB).",
+> >          "Unit": "nvidia_ucf_pmu_"
+> > +    },
+> > +    {
+> > +        "MetricName": "ucf_slc_rd_accesses",
+>
+> This can be read as a count. How about ucf_slc_rd_access_rate?
+>
+> > +        "MetricGroup": "UCF_SLC;l3",
+> > +        "MetricExpr": "d_ratio(UCF_SLC_ACCESS_RD, duration_time)",
+> > +        "ScaleUnit": "1accesses per sec",
+>
+> Could we use "1requests per sec" to match the description below?
+>
+> > +        "BriefDescription": "Average L3 (SLC) read accesses per second=
+.",
+> > +        "PublicDescription": "Average L3 (System Level Cache, SLC) rea=
+d
+> > accesses per second across all sources and destinations. On Tegra410, t=
+he
+> > SLC in the UCF serves as the per-socket unified L3 cache.",
+>
+> Both descriptions can be read as accesses made by the SLC. May I suggest:
+>
+>   Brief: "Average rate of inbound read requests to the SLC (L3 cache)."
+>   Public: "Average rate of inbound read requests to the SLC (L3 cache), i=
+n
+>   requests per second, across...
+>
+> The other two metrics have the same ambiguity. Maybe rephrase it with:
+> "Percentage of inbound read requests across all sources and
+> destinations that hit/miss the SLC (L3 cache) ..."
+>
+> > +        "Unit": "nvidia_ucf_pmu_"
+> > +    },
+> > +    {
+> > +        "MetricName": "ucf_slc_rd_hit_rate",
+> > +        "MetricGroup": "UCF_SLC;l3",
+> > +        "MetricExpr": "d_ratio(UCF_SLC_HIT_RD, max(UCF_SLC_ACCESS_RD,
+> > UCF_SLC_HIT_RD))",
+> > +        "ScaleUnit": "100%",
+> > +        "BriefDescription": "L3 (SLC) read hit rate.",
+> > +        "PublicDescription": "Percentage of L3 (System Level Cache, SL=
+C) read
+> > requests across all sources and destinations that hit in the SLC's L3 c=
+ache or
+> > in a peer requester cache.",
+> > +        "Unit": "nvidia_ucf_pmu_"
+> > +    },
+> > +    {
+> > +        "MetricName": "ucf_slc_rd_miss_rate",
+> > +        "MetricGroup": "UCF_SLC;l3",
+> > +        "MetricExpr": "d_ratio(max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD) =
+-
+> > UCF_SLC_HIT_RD, max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD))",
+> > +        "ScaleUnit": "100%",
+> > +        "BriefDescription": "L3 (SLC) read miss rate.",
+> > +        "PublicDescription": "Percentage of L3 (System Level Cache, SL=
+C) read
+> > requests across all sources and destinations that miss in the SLC's L3 =
+cache
+> > and peer requester caches.",
+> > +        "Unit": "nvidia_ucf_pmu_"
+> >      }
+>
+> Since hit/miss are percentages, how about replacing "rate" with "ratio", =
+i.e
+> ucf_slc_rd_hit_ratio and ucf_slc_rd_miss_ratio?
+> And on the brief description, e.g: "Hit ratio of inbound read requests to=
+ the SLC..."
+>
+> Regards,
+> Besar
 
-That seems to make sense.. 
-
--- 
-/ashok.raj
-ashok.raj@oss.qualcomm.com
-Qualcomm Inc
+Thanks for your review, Besar. Please check the v2 patch:
+lore.kernel.org/20261214230214.1487114-1-ctshao@google.com/
+>
+> >  ]
+> > --
+> > 2.56.1.987.g2ec0ab4260-goog
+>
 
