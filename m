@@ -2,88 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFF1606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:58:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729EE606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Biknl3Gp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iA2+/a9d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qh9T8GnM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN/0M/V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7A+F69l0I/JOe2JxLlmUjADU2jZASG1SorD4R3YDo18=; b=Biknl3Gpq2uMcQ0h9Qc0/Oa+WG
-	w3B60Y+bRObNM+aCb5Blp25Ixw4k8mKrcipzKETr6oKbV/ScYe2/sMBxNWkpMlLWaAOpaXaUxcuwz
-	Cx2GQLcIWV6tyxI9J4r9O0nny0WdT8Cu/2gOyCL+OaOgM26/e4Bz/SfFEE6AFNol8m/g6PMfVwo/S
-	qDuaigqKR2A6RMJ72hKtlgRu2hiQC6rkMnFFi+Umsbwbt7V+IgAdKpuRTAR6T+oa66v8JxcVB+vep
-	nOgscJB9jpFkRicYUmtkA+Tj/eEVxDNtj9r1r+Vt8lASDFBO8kgL+eGyKMpo0AjUS1LBPSF/bFsPR
-	VkublR4A==;
+	bh=1vfVBHSYxTfdzzQjb3xmvx3nJ681z6RiQNasm4ky/z0=; b=qh9T8GnMvPp2NZOYWFEgG/Gv9r
+	c8OiWYFKvSa8Om1tXn2Ok6dGQ+spPdP/4OnrX0Wu9K4dd6jrsQtNq33ZTq5eaIYewyId1p3by0phY
+	zHSoqOdh1TliMy9+pCqYO4WD3t0GYGVyjzXmg/TLUBGqt/+pqypww63T4LZKTb43RXgdmyDuhiLtD
+	GFRrY9qbbH0We4Hz/NQ0AUZ35qvwuXlBDA2eAbMZ/2qFPgFdMW/4C2juN7CPBJYHih9FdXIHXirs4
+	X6FNx6tSdbY2j3gFbBZNtFEHUyyCB2i6KbbJopMblP09OyBlVlIcISK+2mdGLcX5ZGNdNfy2kqYgc
+	6pdb6VyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9N5-00000008Isd-3CON;
-	Mon, 14 Dec 2026 16:57:55 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd9N6-00000008ItZ-08nq;
+	Mon, 14 Dec 2026 16:57:56 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9N4-00000008Irw-3b45;
-	Mon, 14 Dec 2026 16:57:54 +0000
+	id 1xd9N5-00000008IsF-1cPK;
+	Mon, 14 Dec 2026 16:57:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 51DDE61ED6;
-	Mon, 14 Dec 2026 16:57:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2962040219;
+	Mon, 14 Dec 2026 16:57:55 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797267474;
-	b=0wnlw4g6z/N1uy5oP46ucp+e96fuI0INEDO6F1QVd4gW2Hr6MURTq43i+cV2Dp5KgALl
-	 wTAm0lMSuKllYc1qOSioe92V+Z24JCoByPO8ALvQSdlUA/HggKH1EvmDgBeaDTs6snRT5
-	 zuJnIA6a/l/rGnPROmj1XDchRY8D2zT+6aEU5ALka8Gx/SmguVagQoDdqP75yZJW2vexQ
-	 kyRQR+i9QZZJaqxWF1nN+BsOukD8fCPYjpBqxJfUsWMupiY5BztkCUNTzOFbISUpNwIt+
-	 wlbIM96i5Q789H08hIbgvCIHnXt0dkmYW9xipgY58qyjOlTbrSW6Ky+cdGbE43r7Pkw==
+	t=1797267475;
+	b=YxPT3ccITrLh48b8sK+mA0R0ZD9TPeXfHjeoyIkFzFDBhN+6iXZM7wsbNk358e9Ic1lO
+	 RfuKP/OZYam2iOewHSInFoa6KC68wxxwnzkv89Zr2TdK9hheblv3C3FMJnAX8uFu1dxeE
+	 +rSpi/67hrrqrcUCxQfWTE4IWRG2ZO3cRRYiVJ7dF9NRnKdfnLpdW+2Ky3GUG7DaDbnDM
+	 NbTaR6omdhKNLYbHxexqD/iscDErmYGYi+4sk3mITdhMyTYiaeiNKiTSISHULfmu6pG54
+	 jYOjmiFV0VgCHHOQYLBx1QBNOLPXI/cUSmjBgxKkL8Mm90rZYYNTUkZ0Jm4ALwRUUXg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797267474;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=7A+F69l0I/JOe2JxLlmUjADU2jZASG1SorD4R3YDo18=;
-	b=dDSv0XquuZ1wQqTAIzUTA0jCcf+FYVmx6hIFOqC1w/EWnvJRnO3rvdlXj0vbl9EltvN6
-	 eZmkBhlYhwMTTAR+lWowh8bw9HiXULceg+eJwyO2LlyT8wgFuxZHVnjiXQB/seo0bgg0C
-	 jVw9P/VDcCmqSiaRL/j3GvWC9tDk5SoYv1mCEWVsoOEooOYjMZwtR5jJvWBQmqXkXpJTm
-	 s6lFj83kAPytM3fpVKSbDeE7eHsJQzRncYkpWJiqSyAlcXWQl6SCUUkpbbbZl70j3l1Ae
-	 m6tYJsPmT9z+EG79vVUh9ntVjASkfXjWD3vk3DizIv7PI4nNkCzn067Zgy5GmnbSdBQ==
+	c=relaxed/relaxed; t=1797267475;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1vfVBHSYxTfdzzQjb3xmvx3nJ681z6RiQNasm4ky/z0=;
+	b=aiL+6OihgPvmLEACI8/v6qv89Pjin4HNC00evDCp9qL8o5N6aH1mIk38Ki7d9PKN+T6V
+	 FK5JWKg13DFt9PTHa744riTIO7ZT3gTcyH3BKh5bGuzmjapOnhBRzk72zhJVW6jz2+CPe
+	 5bBDD27KjBVYP9Jf1eLAU1jqifo0KxYwTvyb+ZVQGqsgkM04gvphHnT3vB2NNUx3/1PLT
+	 LMiB5y4ebcwp0RwKSNmnQEydd+betgLT5PYAb0KvsxgmrLRkxImhKBfBzmysKVT0cyPHa
+	 1Z/4T+mVwdGSjzo5pKwckg3FbP+XAK4pfQjcLcBoJLj58nJ4eez2nhPFc3bdyhlD6qg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3DB231F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id E09C91F01566;
 	Mon, 14 Dec 2026 16:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267474;
-	bh=7A+F69l0I/JOe2JxLlmUjADU2jZASG1SorD4R3YDo18=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=iA2+/a9dT3FcEAxB+Fo0FoW/elKmi3AzP3l1Q2lVJshQU/Fb7/Ni3qfUAFP+oqhGG
-	 OUaHey1zuCnZSIuwTjKQLNRlbZFgt9aogipsPSOLrraXldH/tlIugWXdfuOXiK18Yu
-	 Gj9dEzJkItqZ070x3PIVBf0Q7W4rOSNzf3qlCvbD+12yVoAVaX6AoSgi6tdn9J3NUf
-	 cG2N+13gNqQL0A74HEnhOT+5BHH1de/PJnRgFSRs3z6wCx8XvJW1+z6pcLJawYANpo
-	 JYbsaVMJa5y5k/HXjKsAyudcKjeo+rgsr+DGbUNxFsUeRBcN8QmFAm0Ar+2hj6MYOW
-	 mu5V86AXTvmOg==
+	s=k20260515; t=1797267475;
+	bh=1vfVBHSYxTfdzzQjb3xmvx3nJ681z6RiQNasm4ky/z0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HpN/0M/V/sp8T9R78CRMmy0xygEdXs2M+OkucEDLhrTBxlkFArvZEeJprL07OZBMM
+	 4LDrR1m5TG6KymgfEwujb6PCFAp+7UFM6IEUPNOfPYbEXRwWe9RUA+aWKj0EWhpmuu
+	 HeviXB8mcpA8+dx4NeNhedqGlQrHTA4+B42HQvjzSvN2Jhd8BOnraB4M1mebpMcp43
+	 GezX0t97ZsVkAQWM1XQFSmxJ0MfkwwhX4eGaPj8ZKiTssVnENIK5dP40/rc3UXr3ZS
+	 dtVl8VMmXMQ9TF1NEz38JHs+ABJK3UWdsst2H/CNMCnOINDyUhwXJCn9D/7QHvQPx6
+	 UP9kWpzOdcbHQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4C4053C6D;
-	Mon, 14 Dec 2026 16:57:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6ADF653C75;
+	Mon, 14 Dec 2026 16:57:53 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Subject: [PATCH mt76 0/4] wifi: mt76: LED, page pool and USB reset fixes
-Date: Mon, 14 Dec 2026 11:57:51 -0500
-Message-Id: <20261214-b4-disp-5716648d-v1-0-1a1f97cb997e@proton.me>
+Date: Mon, 14 Dec 2026 11:57:54 -0500
+Subject: [PATCH mt76 3/4] wifi: mt76: mt792x: do not reset the USB device
+ during a system sleep
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ6CMBAFf4W8s5vYUhf0V4yHQlddE5F00ZAQ/
- p2qx5lkZoFJVjGcqgVZPmr6Ggq4XYX+HoebkKbC8HvPzrtAXaCkNtKhccyhTSRHDlFaqevIKNm
- Y5arzb3nGc2oYl7+1d/eQfvresK4bTNKYtXoAAAA=
-X-Change-ID: 20261214-b4-disp-5716648d-e964ae8e33a6
+Message-Id: <20261214-b4-disp-5716648d-v1-3-1a1f97cb997e@proton.me>
+References: <20261214-b4-disp-5716648d-v1-0-1a1f97cb997e@proton.me>
+In-Reply-To: <20261214-b4-disp-5716648d-v1-0-1a1f97cb997e@proton.me>
 To: Lorenzo Bianconi <lorenzo@kernel.org>, 
  Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>
 Cc: linux-arm-kernel@lists.infradead.org, 
@@ -94,16 +92,17 @@ Cc: linux-arm-kernel@lists.infradead.org,
  Matthias Brugger <matthias.bgg@gmail.com>, 
  Sean Wang <sean.wang@mediatek.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267471; l=4076;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267471; l=6420;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=C68qKcQEEOBUrf4WrsKt20fU0eZP6Ew3HBSFUT7jG8A=;
- b=2eNpBb5Gr+cNuLVTL/9hwE6r5pIeyeSVim6cqhjr1TyIViTzDrF2z6YBUcBXg4uUfce22g5Rm
- q07SiDwpojnAIbgP8gm31AO4nkLO0QhKoDd2/rcCafUK7fy1M8V3xDZ
+ bh=dHkMvEpPvyU8K5A1vfDQ177VAo/DA/dEeFbexFswNNQ=;
+ b=BYE1vDAA9labEkAwDuQ25Bvw2VuWpxzKuwSOA/zvWxVUjuYR47YnbajDdpiPZC28ONL/tZQbQ
+ +NwOBuPKNO2BGYbAySYujrW/E+NR+dl7E0vWBWFuFvXukXK8cObDo64
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,91 +114,136 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Four fixes on the mt76 tree (b46b0a6506b6). They came out of reviewing
-and testing the USB RX series [1] and the USB teardown series [2]:
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-  1/4  when ieee80211_register_hw() fails, the LED class device is
-       freed while it is still registered
-  2/4  a USB RX queue's page pool leaks when the entry array cannot be
-       allocated
-  3/4  mt792x USB: a device reset queued during a system sleep can be
-       lost, and then the device does not come back
-  4/4  on a hung USB bus, MCU commands are still sent, each can wait
-       3 s for an answer, and the init work goes through all its tries
+A control request that keeps failing marks the bus hung and queues a
+USB device reset. During a system sleep, that reset can be lost. When
+the request fails in the chip reset queued by a failed suspend, the
+device is suspended, and usb_lock_device_for_reset() refuses a
+suspended device. When it fails in the resume callback, the PM core
+holds the device lock while the callback runs, and
+usb_lock_device_for_reset() gives up after 1 s. The callback runs
+longer than that when the chip does not answer the HIF resume command
+either. Nothing queues another reset, so the bus stays marked hung and
+every register access is a no-op from then on.
 
-1/4 and 2/4 stand alone. 4/4 should go in only after 3/4. With 4/4,
-the resume callback returns at once on a hung bus. The reset that the
-callback queued then gets the device lock and unbinds the driver while
-the system is still resuming. With 3/4, that reset waits for the end
-of the sleep.
+When the reset does get the lock, it unbinds the driver while the
+system is still resuming. wiphy_unregister() calls device_del() on the
+wiphy device with the RTNL held. The PM core holds that device's lock
+while wiphy_resume() waits for the RTNL, so the two can deadlock.
 
-For mt76x2u and mt76x0u, the tree keeps a reset out of the resume in
-another way: a failed resume sets needs_binding, and their control
-request timeout handler queues no reset while the resume callback runs
-("wifi: mt76: mt76x2u, mt76x0u: rebind the driver when resume fails").
-3/4 keeps the USB device reset that mt792x uses and makes it wait for
-the end of the sleep.
+Queue the reset work on the freezable workqueue, so it runs after the
+system sleep is over. Outside a system sleep, nothing changes.
 
-Tested on mt76 0519add28b3a, with a software model of the MT7921U
-(raw_gadget on dummy_hcd) under KASAN. Each patch was run alone, and
-the four were run together, stacked with the two RX follow-ups ("wifi:
-mt76: usb: two fixes on top of the RX series"). For each patch, a test
-build that undoes or narrows the fix with one edit was also run, to
-see the test fail. The allocation failures in 1/4 and 2/4 come from
-failslab with its stack filter. For the system sleep tests, the VM is
-suspended with pm_test set to "devices". A modified copy of dummy_hcd
-keeps the port connected through the sleep, the model's process is not
-frozen, and the model stops answering at a chosen point. Each patch's
-notes, below its --- line, give the before and after results. With
-every mt76 driver built as a module (139 objects, x86_64), the mt76
-directory compiles with W=1 and passes sparse (C=2) without a warning,
-before and after the series.
-
-The tests ran before the mt76 tree moved to b46b0a6506b6. The four
-patches are rebased on it with no change. The main cases in the four
-notes were run again there: the LED after a failed
-ieee80211_register_hw(), the allocation sweep, the three system sleep
-cases and the two hung-bus cases. "After" in these runs is the four
-stacked with the two RX follow-ups and with "wifi: mt76: usb: keep MCU
-queue frames off the main RX list"; no patch was run alone there. The
-results are the same. The W=1 and sparse check was run again there on
-that stack, also without a warning.
-
-Not tested: a real adapter under these failures. mt7921u sets no LED
-callback, so 1/4 was run with a test-only one set in mt7921u_probe();
-the drivers that do register an LED were checked by reading only. For
-3/4 and 4/4, mt7925u shares the code and was checked by reading only.
-
-[1] https://lore.kernel.org/all/20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me/
-[2] https://lore.kernel.org/all/20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me/
-
+Fixes: 161596f033e8 ("wifi: mt76: mt7921u: escalate broken USB transport to device reset")
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-Bryam Vargas (4):
-      wifi: mt76: unregister the LED when ieee80211_register_hw() fails
-      wifi: mt76: usb: destroy the page pool when the RX entry allocation fails
-      wifi: mt76: mt792x: do not reset the USB device during a system sleep
-      wifi: mt76: do not send MCU commands on a hung USB bus
+Test setup as in the cover letter. "Before" is mt76 0519add28b3a,
+"after" adds this patch. Each case was also run with a test build that
+queues the work on system_long_wq (same result as "before"), and with
+4/4 on top (same result as "after"). With 4/4 on top, the model in the
+third case was set to stop answering MCU commands too.
 
- drivers/net/wireless/mediatek/mt76/mac80211.c   | 10 ++++++++--
- drivers/net/wireless/mediatek/mt76/mcu.c        |  3 ++-
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c |  9 +++++++--
- drivers/net/wireless/mediatek/mt76/usb.c        |  5 ++++-
- 4 files changed, 21 insertions(+), 6 deletions(-)
+A system sleep (s2idle, pm_test "devices"), three cases:
+
+  the model does not answer the suspend command, and the suspend
+  callback fails with -110:
+      before:  the chip reset queued by the failed suspend runs while
+               the device is suspended. Its first register read fails
+               with -EHOSTUNREACH, the bus is marked hung and the USB
+               reset is queued; usb_lock_device_for_reset() returns
+               -EHOSTUNREACH. No port reset in the 70 s after the
+               resume, and the chip id register reads 0
+      after:   the reset work calls usb_lock_device_for_reset() 0.05 ms
+               after "Restarting tasks: Starting". It returns 0, the
+               port is reset, the driver probes again and the new
+               interface reads the chip id
+
+  the model answers the suspend command, and after that it answers no
+  vendor request and no MCU command. The first vendor request in the
+  resume callback times out, the bus is marked hung, the reset is
+  queued, and the callback then waits 3 s for the HIF resume command:
+      before:  usb_lock_device_for_reset() returns -EBUSY 1.008 s after
+               the reset was queued. No port reset in the next 60 s,
+               and the chip id register reads 0
+      after:   the reset runs after the tasks are restarted, and the
+               device comes back as above
+
+  the model stops answering only vendor requests, so the callback
+  returns 1 ms after it queued the reset. A test hook holds the PM
+  core's thread for 5 s at the start of wiphy_resume():
+      before:  the reset work gets the device lock and unbinds the
+               driver. It blocks in device_del(), called from
+               wiphy_unregister(). After the 5 s, the PM core's thread
+               blocks on the first lock in wiphy_resume(). The resume
+               does not finish (the test's watchdog fires after 90 s
+               and shows both tasks blocked)
+      after:   the reset runs after the tasks are restarted, the
+               resume finishes, and the device comes back
+
+In the second case, mac80211 cannot start the driver again in the
+resume, and wiphy_resume() gives two warnings: "Hardware became
+unavailable upon resume" in ieee80211_reconfig(), and the warning in
+drv_stop() when the interface is then closed. Both happen before and
+after this patch.
+
+I could not reproduce the deadlock without the hook. I ran the last
+case 20 times with no hook and without this patch: 5 times on mt76
+0519add28b3a, and 15 on wireless-next cf8d283d5db6 (5 of them with
+pm_async off). Each time, the reset work got the device lock about
+16 ms after it was queued, wiphy_resume() had returned by then, and
+the device came back. With hold times of 10, 30, 100 and 300 ms
+instead of 5 s (3 runs each, on wireless-next), 10 ms gave no
+deadlock, and 30 ms and longer deadlocked every time.
+
+What this patch does not change: the chip reset queued by a failed
+suspend still runs during the sleep and marks the bus hung there (seen
+in the first case, before and after). The next two are by reading, not
+run. A reset that finds the device lock held for over 1 s outside a
+sleep is still dropped. And only mt76's own work waits for the thaw,
+so if this work handed a reset to usb_queue_reset_device() just before
+the freeze, that reset runs as before.
+
+Outside a system sleep, the freezable workqueue runs the work as
+before. The two 4/4 cases queue the reset with no sleep (at probe, and
+with the interface up). They were also run with this patch alone: the
+port is reset and the driver probes again, as before.
 ---
-base-commit: b46b0a6506b6880c791b38c115ee236fcba2d65d
-change-id: 20261214-b4-disp-5716648d-e964ae8e33a6
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+index 4d4933601655..32ab9139527d 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+@@ -36,9 +36,14 @@ static void mt792xu_reset_work(struct work_struct *work)
+ 
+ static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
+ {
+-	/* schedule_work() fails once the teardown has disabled the work */
++	/* Use the freezable workqueue so that the reset does not run during
++	 * a system sleep: a suspended device is not reset, and until the
++	 * resume is over, the PM core holds the locks that the reset and its
++	 * unbind need. queue_work() fails once the teardown has disabled
++	 * the work.
++	 */
+ 	if (!atomic_xchg(&dev->usb_reset_pending, 1) &&
+-	    schedule_work(&dev->usb_reset_work))
++	    queue_work(system_freezable_wq, &dev->usb_reset_work))
+ 		dev_warn(dev->mt76.dev,
+ 			 "USB transport access failed (%d), queueing device reset\n",
+ 			 err);
+
+-- 
+2.56.1
 
 
 
