@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4DA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE99A606A31D
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s20VgWIW;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gg6DtR36
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MeGZITvI;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FN6vCXdn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PzKAigd74WHqWsgYgA5OcyjSdVILavwcb39L9iB75Qc=; b=s20VgWIWcK5eS+
-	IZvy7RzvtWCQ82AlGhAkFom1bcszM2nls2oO+Vi4oTFgkDHHaH4MTCzc2ZH7qcyyQ4mdBQgkNmOsN
-	YvMu9KWAOPQPSkJnk3EV5WrVmCUPbEXlS6P51lXi+ccliCCToT2HjubvU7hDE5U9xauufGJkrhwcm
-	IOIIQV7WJKV8MjLba18yc9mhJ+yy4/1+VkwnkjYOtRBVzlu5rpHlhO0KzOlkeTnWXUPkiK0Y9ceTt
-	fFQxdoyngeDjkVUY6ZkbeZq93QthNOLB51pwK9Kb23L17tuPB1RK2qBwMYKJwT4pu8gsjSZp33J20
-	RpwvZNKV2vF++ijHSHug==;
+	List-Owner; bh=QiCizsWT/rvNUbedXpZVKhtzs8DVoFKfnlQIbPZuOZ8=; b=MeGZITvI2n4Ax0
+	Q8BvNKsLrgWwog+5HuzshtDCZj+tW/iWKG4Ij4NgUZFbCj0eUfzfoyOrmSgivcgG5f4Ofs+vnlwcc
+	kTP4Z3Xz2nadoH7k+M1l+DG0kearvuQmouBT4reKm12PdeH1du7mWwhweXnKUy2eq4Seq+g2DymkJ
+	qEB7oZq8ypdMULwqUK49ErmfU93aVXMP09wbXnfDUCrJ9oaZKKhYmuBViBSuf/Vz1bfZtyMBNJ7lI
+	/FJMjecfx32+XWANXoigxKT8j2opTnpi9uAd+l1OxmOa0igvf5Ev083aqbqw1E/4rB7UG8WbLxMfl
+	ZUTDx/SCOwxBCugXLadg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Uu-00000006x8K-3VE3;
-	Mon, 14 Dec 2026 09:37:32 +0000
-Received: from out-161.mta1.migadu.com ([2001:41d0:203:375::a1] helo=mta1.migadu.com)
+	id 1xd2Uv-00000006x9f-2XHH;
+	Mon, 14 Dec 2026 09:37:33 +0000
+Received: from out-230.mta0.migadu.com ([91.218.175.230] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Uk-00000006wxm-0YCW
+	id 1xd2Un-00000006x2N-3764
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:37:25 +0000
+	Mon, 14 Dec 2026 09:37:31 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=QGjRo4TNSbo09QnRQISZxxYcA8u5b58Cqxc140JTFPY=;
+DKIM-Signature: a=rsa-sha256; bh=uUbSameyyjYb3lGrQ/CuLIWFdLlTtzzbyFFAQ49hyAA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797241039; v=1; x=1797845839;
- b=gg6DtR36/h0+Oj7NjmiGlUOttNFFBx/SItQDkwP3bH6XhVZgMQtH6V4B5iAisPpyo8V8PEED
- GhsQR1vNZ4FmcI9cEGU0x333nMXS+k7ALfnS0OI8LeEOj0BWCVsDESfEGxPagtoWu9OVSOjFuK8
- WuadQ8cQwix/52+lt0t3Fmis=
+ t=1797241043; v=1; x=1797845843;
+ b=FN6vCXdnpAQPRXzxAvOvmK03kr5nzQc9g5wrI0RcoKwZ2UVZqFrR6GsPMVpQVMu/Oiky8NJG
+ pQ3b1g3V3pHNTMc5RJGYE1nPtQ/gOpbbIAVE/uXUEAVPikn4ftOjdpPOc35zyOovVq/CkQUbV6w
+ kocdfZ3BUFqlTfiCgrxn71Tg=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id f2b908e7ceb8dc34;
-	Mon, 14 Dec 2026 09:37:19 +0000
-X-Mizu-Trace-ID: f2b908e7ceb8dc34
+Received: by smtp.migadu.com with ESMTPS id f3d67036739f4f53;
+	Mon, 14 Dec 2026 09:37:22 +0000
+X-Mizu-Trace-ID: f3d67036739f4f53
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 10/18] KVM: arm64: selftests: Add pkvm_smccc hypercall test
-Date: Mon, 14 Dec 2026 09:36:16 +0000
-Message-ID: <20261214093625.3652669-11-fuad.tabba@linux.dev>
+Subject: [PATCH v4 13/18] KVM: arm64: selftests: Add pkvm_irq interrupt test
+Date: Mon, 14 Dec 2026 09:36:19 +0000
+Message-ID: <20261214093625.3652669-14-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
@@ -73,9 +73,9 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_013722_432934_E4DFBFD2 
-X-CRM114-Status: GOOD (  15.77  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_013726_042754_EE4B9275 
+X-CRM114-Status: GOOD (  19.45  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,139 +94,279 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-EL2 handles a protected guest's SMCCC calls other than PSCI rather than
-forward them to the host. The vendor-hyp feature bitmap advertises only
-FEATURES and the three memory calls.
+The host emulates a protected guest's vGIC, so EL2 copies the list
+registers to and from the host each time the host runs the vCPU. EL2
+also keeps the guest's virtual timer state, which the host can't change.
 
-Check SMCCC_VERSION, the vendor-hyp UID and feature bitmap, that the
-calls EL2 doesn't implement (FF-A, TRNG, an unknown function) return
-NOT_SUPPORTED, and that an SMC makes the guest take an UNDEF.
+Check that the virtual timer's PPI is delivered once, with CVAL and CTL
+kept across exits, that SGIs pass between two vCPUs, and that the timer
+wakes a vCPU in WFI.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++++++++++++++++
- 2 files changed, 117 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ tools/testing/selftests/kvm/Makefile.kvm     |   1 +
+ tools/testing/selftests/kvm/arm64/pkvm_irq.c | 257 +++++++++++++++++++
+ 2 files changed, 258 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_irq.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index b70bb4a8740df..c41be01a2f27d 100644
+index ec1f1a3011e48..2bd18282de15a 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -193,6 +193,7 @@ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
+@@ -192,6 +192,7 @@ TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
+ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
  TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
++TEST_GEN_PROGS_arm64 += arm64/pkvm_irq
  TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
  TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
- TEST_GEN_PROGS_arm64 += arm64/psci_test
- TEST_GEN_PROGS_arm64 += arm64/sea_to_user
- TEST_GEN_PROGS_arm64 += arm64/set_id_regs
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_smccc.c b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_irq.c b/tools/testing/selftests/kvm/arm64/pkvm_irq.c
 new file mode 100644
-index 0000000000000..0bc8d7d2f8773
+index 0000000000000..c96a5515649e8
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
-@@ -0,0 +1,116 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_irq.c
+@@ -0,0 +1,257 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_smccc - the SMCCC calls EL2 handles for a protected VM, and an SMC from the guest.
++ * pkvm_irq - the virtual timer's PPI and SGIs in a protected VM.
 + *
-+ * Copyright (C) 2025 Google LLC
++ * Copyright (C) 2026 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
 +
-+#include <linux/arm-smccc.h>
-+#include <linux/bits.h>
++#include <pthread.h>
 +
++#include <linux/bitfield.h>
++#include <linux/psci.h>
++#include <asm/cputype.h>
++
++#include "arch_timer.h"
++#include "gic.h"
++#include "gic_v3.h"
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+/* The vendor-hyp feature bitmap EL2 advertises to protected guests. */
-+#define KVM_FEATURES (					\
-+	BIT(ARM_SMCCC_KVM_FUNC_FEATURES) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_HYP_MEMINFO) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_MEM_SHARE) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_MEM_UNSHARE))
++#define TIMER_MS	10
++#define NR_EXITS	16
++#define SGI_ROUNDS	16
 +
-+#define FFA_VERSION_FUNC_ID						\
-+	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_32,	\
-+			   ARM_SMCCC_OWNER_STANDARD, 0x63)
-+#define FFA_VERSION_1_0		BIT(16)
++#define SGI_PING	1
++#define SGI_PONG	2
 +
-+/* An unallocated vendor-hyp function id. */
-+#define UNKNOWN_FUNC_ID							\
-+	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_64,	\
-+			   ARM_SMCCC_OWNER_VENDOR_HYP, 30)
++static u32 vtimer_irq;
++static u64 boot_entry;
++static u64 vcpu_mpidr[2];
++static u64 vcpu_ctx[2];
 +
-+extern unsigned char smc_insn;
++static u32 irqs[2];
++static u32 last_intid[2];
++static u32 ready;
 +
-+static volatile u64 undef_pc;
-+
-+static void guest_code(void)
++static void guest_irq_handler(struct ex_regs *regs)
 +{
-+	struct arm_smccc_res res;
-+	unsigned long ret;
++	u32 intid = gic_get_and_ack_irq();
++	u32 cpu = guest_get_vcpuid();
 +
-+	pkvm_guest_init();
++	if (intid == IAR_SPURIOUS)
++		return;
 +
-+	/* The vendor-hyp calls require SMCCC 1.1. */
-+	ret = pkvm_hvc(ARM_SMCCC_VERSION_FUNC_ID, 0, 0, 0);
-+	__GUEST_ASSERT((s32)ret >= ARM_SMCCC_VERSION_1_1, "SMCCC_VERSION 0x%lx", ret);
-+
-+	smccc_hvc(ARM_SMCCC_VENDOR_HYP_CALL_UID_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
-+	GUEST_ASSERT_EQ(res.a0, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_0);
-+	GUEST_ASSERT_EQ(res.a1, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_1);
-+	GUEST_ASSERT_EQ(res.a2, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_2);
-+	GUEST_ASSERT_EQ(res.a3, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_3);
-+
-+	smccc_hvc(ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
-+	GUEST_ASSERT_EQ(res.a0, KVM_FEATURES);
-+	GUEST_ASSERT_EQ(res.a1, 0);
-+	GUEST_ASSERT_EQ(res.a2, 0);
-+	GUEST_ASSERT_EQ(res.a3, 0);
-+
-+	/* EL2 returns NOT_SUPPORTED for a call it doesn't implement, rather than forward it. */
-+	ret = pkvm_hvc(FFA_VERSION_FUNC_ID, FFA_VERSION_1_0, 0, 0);
-+	GUEST_ASSERT_EQ(ret, SMCCC_RET_NOT_SUPPORTED);
-+	GUEST_ASSERT_EQ(pkvm_hvc(ARM_SMCCC_TRNG_VERSION, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
-+	GUEST_ASSERT_EQ(pkvm_hvc(UNKNOWN_FUNC_ID, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
-+
-+	GUEST_DONE();
-+}
-+
-+static void undef_handler(struct ex_regs *regs)
-+{
-+	undef_pc = regs->pc;
-+	regs->pc += 4;
-+}
-+
-+/* EL2 injects an UNDEF for a protected guest's SMC. */
-+static void guest_smc(void)
-+{
-+	pkvm_guest_init();
-+
-+	{
-+		register u64 x0 asm("x0") = ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID;
-+
-+		asm volatile("smc_insn: smc #0" : "+r"(x0) : : "x1", "x2", "x3", "memory");
++	if (intid == vtimer_irq) {
++		__GUEST_ASSERT(timer_get_ctl(VIRTUAL) & CTL_ISTATUS, "CNTV_CTL 0x%x",
++			       timer_get_ctl(VIRTUAL));
++		GUEST_ASSERT(timer_get_cntct(VIRTUAL) >= timer_get_cval(VIRTUAL));
++		/* Mask the timer before the EOI, or its level-sensitive PPI is taken again. */
++		timer_set_ctl(VIRTUAL, CTL_IMASK);
 +	}
-+	GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn);
++
++	WRITE_ONCE(last_intid[cpu], intid);
++	gic_set_eoi(intid);
++	WRITE_ONCE(irqs[cpu], irqs[cpu] + 1);
++}
++
++static void guest_irq_init(unsigned int nr_cpus)
++{
++	local_irq_disable();
++	pkvm_guest_init();
++	gic_init(GIC_V3, nr_cpus);
++}
++
++static u64 start_vtimer(void)
++{
++	u64 cval = timer_get_cntct(VIRTUAL) + msec_to_cycles(TIMER_MS);
++
++	gic_irq_enable(vtimer_irq);
++	timer_set_cval(VIRTUAL, cval);
++	timer_set_ctl(VIRTUAL, CTL_ENABLE);
++	return cval;
++}
++
++static void guest_vtimer(void)
++{
++	u64 cval;
++	int i;
++
++	guest_irq_init(1);
++	cval = start_vtimer();
++
++	/* Exit before the timer fires, then with its interrupt pending and IRQs disabled. */
++	for (i = 0; i < NR_EXITS; i++)
++		GUEST_SYNC(i);
++	pkvm_guest_wait_until(timer_get_ctl(VIRTUAL) & CTL_ISTATUS);
++	for (i = 0; i < NR_EXITS; i++)
++		GUEST_SYNC(i);
++
++	GUEST_ASSERT_EQ(timer_get_cval(VIRTUAL), cval);
++	GUEST_ASSERT_EQ(timer_get_ctl(VIRTUAL), CTL_ENABLE | CTL_ISTATUS);
++	GUEST_ASSERT_EQ(READ_ONCE(irqs[0]), 0);
++
++	local_irq_enable();
++	pkvm_guest_wait_until(READ_ONCE(irqs[0]));
++
++	/* The EOI must reach the host, or it presents the interrupt again. */
++	for (i = 0; i < NR_EXITS; i++)
++		GUEST_SYNC(i);
++	local_irq_disable();
++
++	GUEST_ASSERT_EQ(READ_ONCE(irqs[0]), 1);
++	GUEST_ASSERT_EQ(READ_ONCE(last_intid[0]), vtimer_irq);
 +	GUEST_DONE();
 +}
 +
-+static void run_guest(void *guest_code, bool smc)
++static void send_sgi(int id, u32 intid)
++{
++	u64 mpidr = vcpu_mpidr[id];
++
++	/* The target reads irqs[] and last_intid[] once it has taken the SGI. */
++	dsb(ishst);
++	write_sysreg_s(FIELD_PREP(ICC_SGI1R_SGI_ID_MASK, intid) |
++		       FIELD_PREP(ICC_SGI1R_AFFINITY_1_MASK, MPIDR_AFFINITY_LEVEL(mpidr, 1)) |
++		       FIELD_PREP(ICC_SGI1R_TARGET_LIST_MASK, BIT(MPIDR_AFFINITY_LEVEL(mpidr, 0))),
++		       SYS_ICC_SGI1R_EL1);
++	isb();
++}
++
++static void guest_sgi_primary(void)
++{
++	u32 k;
++
++	guest_irq_init(2);
++	gic_irq_enable(SGI_PONG);
++
++	GUEST_ASSERT_EQ(pkvm_hvc(PSCI_0_2_FN64_CPU_ON, vcpu_mpidr[1], boot_entry, vcpu_ctx[1]),
++			PSCI_RET_SUCCESS);
++	pkvm_guest_wait_until(READ_ONCE(ready));
++
++	local_irq_enable();
++	for (k = 1; k <= SGI_ROUNDS; k++) {
++		send_sgi(1, SGI_PING);
++
++		pkvm_guest_wait_until(READ_ONCE(irqs[0]) >= k);
++		/* vCPU 1 sends PONG only once it has taken PING, so both have been taken. */
++		GUEST_ASSERT_EQ(READ_ONCE(irqs[0]), k);
++		GUEST_ASSERT_EQ(READ_ONCE(irqs[1]), k);
++		GUEST_ASSERT_EQ(READ_ONCE(last_intid[0]), SGI_PONG);
++		GUEST_ASSERT_EQ(READ_ONCE(last_intid[1]), SGI_PING);
++	}
++	local_irq_disable();
++
++	GUEST_DONE();
++}
++
++/* The primary's guest_irq_init() set up ucall and the distributor. */
++static void guest_sgi_secondary(void)
++{
++	u32 k;
++
++	gic_init(GIC_V3, 2);
++	gic_irq_enable(SGI_PING);
++	local_irq_enable();
++	WRITE_ONCE(ready, 1);
++
++	for (k = 1; k <= SGI_ROUNDS; k++) {
++		pkvm_guest_wait_until(READ_ONCE(irqs[1]) >= k);
++		send_sgi(0, SGI_PONG);
++	}
++	local_irq_disable();
++
++	GUEST_DONE();
++}
++
++static void guest_wfi(void)
++{
++	guest_irq_init(1);
++	start_vtimer();
++
++	/* WFI can complete before the timer fires, so wait in it until the handler has run. */
++	while (!READ_ONCE(irqs[0])) {
++		wfi();
++		local_irq_enable();
++		isb(); /* handle IRQ */
++		local_irq_disable();
++	}
++
++	GUEST_ASSERT_EQ(READ_ONCE(irqs[0]), 1);
++	GUEST_ASSERT_EQ(READ_ONCE(last_intid[0]), vtimer_irq);
++	GUEST_DONE();
++}
++
++static void irq_vm_setup(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
++{
++	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq_handler);
++	write_guest_global(vm, vtimer_irq, vcpu_get_vtimer_irq(vcpu));
++}
++
++static void test_one_vcpu(void *guest_code)
 +{
 +	struct kvm_vcpu *vcpu;
 +	struct kvm_vm *vm;
 +
 +	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_code);
-+	if (smc)
-+		vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_UNKNOWN, undef_handler);
++	irq_vm_setup(vm, vcpu);
++
 +	pkvm_run_loop(vcpu, NULL);
++
++	kvm_vm_free(vm);
++}
++
++static void wire_mpidr(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
++{
++	u64 mpidr = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MPIDR_EL1));
++
++	write_guest_global(vm, vcpu_mpidr[vcpu->id], mpidr & MPIDR_HWID_BITMASK);
++}
++
++static void *vcpu_thread(void *vcpu)
++{
++	pkvm_run_loop(vcpu, NULL);
++	return NULL;
++}
++
++static void test_sgi(void)
++{
++	struct kvm_vcpu *vcpus[2];
++	pthread_t thread;
++	struct kvm_vm *vm;
++	gpa_t ctx;
++
++	vm = pkvm_vm_create(2, 0, vcpus);
++	irq_vm_setup(vm, vcpus[0]);
++
++	pkvm_vcpu_setup_boot(vcpus[0], guest_sgi_primary);
++	wire_mpidr(vm, vcpus[0]);
++	wire_mpidr(vm, vcpus[1]);
++	write_guest_global(vm, boot_entry, pkvm_idmap_gpa(vm));
++	ctx = pkvm_vcpu_setup_boot_secondary(vcpus[1], guest_sgi_secondary);
++	write_guest_global(vm, vcpu_ctx[1], ctx);
++
++	kvm_pthread_create(&thread, NULL, vcpu_thread, vcpus[1]);
++	pkvm_run_loop(vcpus[0], NULL);
++	kvm_pthread_join(thread, NULL);
++
 +	kvm_vm_free(vm);
 +}
 +
@@ -235,13 +375,14 @@ index 0000000000000..0bc8d7d2f8773
 +	TEST_REQUIRE(pkvm_supported());
 +
 +	ksft_print_header();
-+	ksft_set_plan(2);
++	ksft_set_plan(3);
 +
-+	run_guest(guest_code, false);
-+	ksft_test_result_pass("SMCCC surface\n");
-+
-+	run_guest(guest_smc, true);
-+	ksft_test_result_pass("SMC takes an UNDEF\n");
++	test_one_vcpu(guest_vtimer);
++	ksft_test_result_pass("virtual timer PPI across exits\n");
++	test_sgi();
++	ksft_test_result_pass("SGIs between two vCPUs: %d rounds\n", SGI_ROUNDS);
++	test_one_vcpu(guest_wfi);
++	ksft_test_result_pass("the virtual timer wakes a vCPU waiting in WFI\n");
 +
 +	ksft_finished();
 +}
