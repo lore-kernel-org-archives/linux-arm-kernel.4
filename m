@@ -2,105 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B24606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:24:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA40606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:28:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SmXggC0C;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=O4pYmK+h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yY1/koiM;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=m2AOaFxN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cxbZ1FoBIziW/pB75VJxWViVoPq5ysUzP2Qd+GzgB3A=; b=SmXggC0CFYH9G0
-	13xCQwfdWRkO5FAbIP8oVDqLwBnKnk5Qb3tVDPIkf/kX1WasCO7vQ6n+R169mJQskCsOn+Rdts2yu
-	e9wPYdPFoYJTNPFOwb7ErjrmS0noo8oEtPawnnHCkQKNny7XbqppERq6ecZO5/WLygoJ9dKvCXj5Z
-	AcVajNHpULNdjnTDoHxgq3erOWYA/+vFFLb50WjB52rSJlfPMALgXV408znbrFW4xIcosXRhJY4To
-	hw3z2PbrrBE/at3a+i+Thwi1DwTVuF5AUpzHwb/aatOy12UugasLwynpN5oAAlXuB4coAlY7UmRxj
-	HRDOp8vnRmcFtB2820vQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=; b=yY1/koiMaGrPTYp8VIeGCgXlIg
+	vVi3BVncvsUq71X3pplUooEZ0OPTWfAnlCc8rKPhzSOtDFWE+PJTCPHoXFvqzWR2sFrWOyF1w/0lt
+	Cff95/9ZMHHxlMbflVrNBmgl6EFerEQ+tt1v3/pqckXwIzihKG/pRrQ4StukORJu9/ADgba7v6sCg
+	m+E++VpMOdWTnTQjnG4K3XLuu5ahKrJnkosRfTqJj/EN/9NQws9FBFmxf8X5lBXBRIGTL4ucrtaRu
+	ZZ/mIro6dS4nvN0bP6WNfcU5qsji6LxDN+79puI4WPyYPpOP20IRUo6EanxedHbOdu0e3WrZNTStW
+	VESIOVLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8qf-00000008B9x-3S5Y;
-	Mon, 14 Dec 2026 16:24:25 +0000
-Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
+	id 1xd8uQ-00000008Bhx-1bzm;
+	Mon, 14 Dec 2026 16:28:18 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8qd-00000008B8M-24IN
+	id 1xd8uO-00000008Bh5-1yxM
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 16:24:25 +0000
-Received: by mail-ed1-x52b.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso338637a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 08:24:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1797265461; x=1797870261; darn=lists.infradead.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cxbZ1FoBIziW/pB75VJxWViVoPq5ysUzP2Qd+GzgB3A=;
-        b=O4pYmK+h4qOPCIVMUlMbmLwXIi+rw/Gx8ge2lgZvyL8FYlit8wL3ZFKValnBypT2Bj
-         9NDdBmoSyl2yLa3FM3jKyQlY0838ncUSV8QI4fx1v3ywlKsH2JfBG1bqaZHjfJygtQjv
-         Ti1TZcbQaW09ZUpvxIYwtgdh/xWcXq+G456S4h5L9nYgQZmBhaoNTO1CCRSQomOGNMdf
-         upECvXDTTlJ2/h4iT36+PboShdCVCjrhyUvGJCRiVTl0Qq1o6LGqTRa6YbTdlZMyGIbr
-         lU/0l/qy2SiEw4b5phYyl8PcVKqAqmdYpTLFxULDlKPKXtKjh+lrcVqUUjkJbpbBU7Oe
-         OkTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797265461; x=1797870261;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cxbZ1FoBIziW/pB75VJxWViVoPq5ysUzP2Qd+GzgB3A=;
-        b=cs+lZtHWulJhqXcyUUbexH3Dos+OyKIqiX3CakxzeJlzwqE6icuKqpWRs4vdZInFhY
-         k42m4l712GHkqBAyDNIGdQvptNwiEMEVbBljwHN1cb6L/UicGkvdJH+4no6RM18WYNNF
-         ZH2l0XayvdoCIhseqdSG9MMaOcMxW3pGoJZWQtVZqf7pMbWrSZg1mX712wPyhxENewQh
-         I35QSp9ZwfE5JaddWU5L1ek13ZO0yaI1JAS4oOhcncObcXcu1/wOyCEqZE9D9X5yNfge
-         h+pLQKFIelzvL6L123ifQj/FXO/UEoIWY95LtTPOZVPOTirhJ+WfwJ1anZdbOXN+oqGi
-         ZMpQ==
-X-Forwarded-Encrypted: i=1; AL+hErGfKAY8ilFyW7sy1oEGWYJFhuOEwAxSisk0CCFwv4NXrJqgEMaS3+Y17fgLFIn0z/UNeHo1wQcmzhzLg1iTidFh@lists.infradead.org
-X-Gm-Message-State: AB4q+uEbSWwbYtDSDicJLujZy4kgAt0cRrGtu7G+Vq7Nf6dW9wQnrzo8
-	+9+wnhJoydRotEb987MtLvy+vatylQSp1w7PeHrxOguey20MkBEOvJMl7Ks0T8xboDE=
-X-Gm-Gg: AZFdTZeAO46zRD9pRJG3CU9AknqSKd/xbD/L95gvjb/jcId2e2xL+aDc+y/k/41i3DD
-	z16TxsFsBmSZfVzQHK36BTnIx0jwjkscVdak6NPjxJ2PnFzoitoxWLI2iKah9/7mlbiwI1Y68Ub
-	SPtE/hTvojy73mL/376cMAiICdNQI0kNZ5gmSR2D05DTPQMh3ngOAOOI/cVwS7HT1Gn53h02by7
-	puoND8zQsxkts5mPJI6fs2e08BmYHQEY+RjgTN1WXwl13wWVAexBT9P84E59+jiv8YKV+E8M9Am
-	gWWi4r/7OYxPHxkFuDqB8clDrpEgdyZZo146ZuDVvyJIy8iRpjFOIKBM8FfyjVXRVu/eFSiOEyE
-	EXjOLZhEyizk9KjW+6K7ouX6c+LdvNBgZLwbfSY5vHs/OTiiwd1aSkCpF4gN//BQOiI5FxcWr9q
-	nWa9tLdziavdAtkGDcDpitnC6+KaA7qZq3PoPilprsMnQ4abKsw1Gfvge1DsmVKEwTrWshEjWFY
-	5GBD6OYC+t9vRlTahkGo2gRmGPKuenJxw0OrAEnVfW0lJgfmg1LPTa4UNqzUC8i9s//J5jtclWB
-	KlfekSrNNaqWgG2/Y3UN83hrKIvWQPJiZOdGdDR4T9keDyQXRmpDJT7iU0GUeKTPa0IBPJhQ7HT
-	bBdmsBCUe8hjORkMa6tc=
-X-Received: by 2002:a05:6402:3716:b0:6c7:30df:f58 with SMTP id 4fb4d7f45d1cf-6c7624021cfmr496592a12.7.1797265460310;
-        Mon, 14 Dec 2026 08:24:20 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d5331dcsm2349255a12.18.2026.12.14.08.24.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 08:24:19 -0800 (PST)
+	Mon, 14 Dec 2026 16:28:17 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=INwde6QdZ77NT3v1v4/FwzSUhZQ8YS9N4f8xYUR5kqmIqEALYUiuKfbBpFC87LiR6ki9q1YEoxNXAG4ojc89dUjFbcasqyH49qTvyk7K2n0BJAU30FW1nhMTiRpivFj2SMsYJCeoUGlVFOh20aCY47ZImge3PxXWjVlzh6jV4+AQ0Q6t+yxpyhC0kqPAXZU4FTWdBSly3nNX6PfswHROtiau+eS0g6WxmYSvJ1CHVb3LeOzmauQqY6vq/a1IAgNcrgzYtHe22iFOiBSwdm7kSMgMf7ck2dRdixJaYBvxXQQnnWgdxAcXo4oFiMaHUuwko8lOVADPUP0QX/geyRZHhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=;
+ b=VI5257HwUkV2g1VchxMrYXUIuqSKGoZyoB1n1aemenTUoRmHv+R8VtdXeE0Gt1L9M+UFAPhJheNpmvRrBk0SJJZ1myOjCJE3IvtpIIv5utH6Kpzvm6moMfxJtejA7vSH5iV1EKYel+3msCeXij9NYpLZsULRIjWQhlurnCvqvAS1l+D4MBQzO6yd9+AmQk0lzBofF3FmK2WKY5jzKWQwfx/ULyHnTo+/RThY2PiAUENpuQhJWcLkB0Sx2MAiLizw3PbZVKspx/GEg1jLNSYopFF+lbsWtiiZTRNoZ0ICqDeJSfi3DlewMRYXd9OP8Hh5DskI6Pu8oMWJJpN/iMwh4Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=;
+ b=m2AOaFxNlYAtSnQbrUaoUjp5L8/hjhSvngJzH9YVOnF+Zj5JoF+sznq2NQOfWazH7z7lL7zHSLVPzAmA1pu6JsTOd1YgPGAcBYGGa8d2CDSuHBYo7yWsStxEsVh+GC5aG+xcV8Knoa8ReZot+jCRTNLNJoHQGKocIRi7UaDNIttL3sYxBm40BwnhGEUjz2JCBu+BMyjC/a2C9rsNlz0FydmYPzigZGbVLwwSzg7uLfC5NDTcrFBJL1wCO8bCRCkosZkfsihdukDDqjvDIxNXfMzkHtHiMotER0BfTyeANtnt/eRMX4Kx4Nmyj5O5AriVtQva6xo/AcqB9+ztSXWiEQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM0PR04MB6900.eurprd04.prod.outlook.com (2603:10a6:208:17d::10)
+ by DB9PR04MB8155.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 16:28:07 +0000
+Received: from AM0PR04MB6900.eurprd04.prod.outlook.com
+ ([fe80::7fda:8431:ca1b:b023]) by AM0PR04MB6900.eurprd04.prod.outlook.com
+ ([fe80::7fda:8431:ca1b:b023%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 16:28:07 +0000
+Date: Mon, 14 Dec 2026 18:28:02 +0200
+From: Vladimir Oltean <vladimir.oltean@nxp.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Gregory Clement <gregory.clement@bootlin.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, 
+	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Christophe Leroy <christophe.leroy@csgroup.eu>, 
+	Herve Codina <herve.codina@bootlin.com>, Florian Fainelli <f.fainelli@gmail.com>, 
+	=?utf-8?B?S8O2cnk=?= Maincent <kory.maincent@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	=?utf-8?Q?Nicol=C3=B2?= Veronese <nicveronese@gmail.com>, Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com, 
+	Daniel Golle <daniel@makrotopia.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
+	Frank Wunderlich <frank.wunderlich@linux.dev>, Pietro Ameruoso <p.ameruoso@live.it>, 
+	Aleksei Sviridkin <f@lex.la>
+Subject: Re: [PATCH net-next 02/12] net: phy: Introduce phy_mux, a MII
+ multiplexer representation
+Message-ID: <ayAX7Ez3dl1UGSiH@lxl00025.wbi.nxp.com>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+X-ClientProxiedBy: AS4P189CA0055.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:659::22) To AM0PR04MB6900.eurprd04.prod.outlook.com
+ (2603:10a6:208:17d::10)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 17:24:18 +0100
-Message-Id: <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
-Cc: <linux-arm-msm@vger.kernel.org>, <iommu@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for
- instances on MSM8974
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Luca Weiss" <luca.weiss@fairphone.com>,
- =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>, "Dmitry
- Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Joerg Roedel (AMD)"
- <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy"
- <robin.murphy@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Konrad Dybcio" <konradybcio@kernel.org>, "Rob Clark"
- <robin.clark@oss.qualcomm.com>, "Bjorn Andersson" <andersson@kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com> <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com> <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
-In-Reply-To: <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|DB9PR04MB8155:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: e19b5fa0-914f-4d3c-bf9f-8987b9a43813
+request-id: fead9200-3fff-4979-fad3-08df59ff3c5b
+X-MS-Office365-Filtering-Correlation-Id: fead9200-3fff-4979-fad3-08df59ff3c5b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|7416014|376014|5023799004|56012099006|11063799006|4143699003|3023799007|18002099003|22082099003|261022075727099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 48Hx+I7EadtXNpBJ+m7BGMUVW+3GLA3IiobtwHTvsrFY2Yq7wOzwEo2y5YpdeHXoUV+B2eKkxweuKdGbsaghB5jkVG/O6fS9r3tWmZx89EfFH9x9T+nfrQz2602zZkwxi7Wd/8/7mPcz1JZDdXmCGOa03Lc+P1viT0NAS3sNDiR9I/qiTf/iJSp3nbkN3Q9CQKbdmio0+Q61ZRSIjJHuRXGjaCL2n9kgS9OuDBlU9WdEIBy6ZabUgzClJEKZ2vA4yyl92fwiKFSRZl5gDfWofXfJz1FpIJ2Z9SOPil4h1MSdKo5f+YJJI4ovNq51VNX87qwE2aEQ7jPSXLzwX2ZKhpbzy+CHaZcaq3aTbWCTJFQoVv9VWtQap4HWQlCLQk8a6Eglcfc+O/VnUeaYyaZIL46Pu5eWwVkcPiMo6DrfkBbwiFSiEiT71Xi+doJUAb4qcHtg6DPr9Jfu8KtodPqWaXszWX3978VcZ2mcGJFngKXVsu2xJLlpETpcUu3/US4Mr6xJgMI0VnGdRA7aRlI/b8jHpFFWJrchOEVXq/ryr+8l6Qe7T36l6HOl7UlsU3c77+vaBCYg1p9z8+2gZOpCzFGpS4Y1hN6z/98XVhtbXQtCNjhC/Tfo3hkXKu4Fmjwc5jGqBARiWhDj3WhLDBOo6hsMkZduau+tGH1plIAH+lI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(7416014)(376014)(5023799004)(56012099006)(11063799006)(4143699003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?iKw+VAVYs3F8yeBYBnBazO3I1ISNmanWv+yPqjaAsJhUfMG4MGISXZpn/VFw?=
+ =?us-ascii?Q?LBD1swQdzloPIKH5pc9d03DWhFgSrsgixZVy+uvSOc9fq9qfrPwk1sihy0kJ?=
+ =?us-ascii?Q?YCw3LN6fk110D/8CIrYn8N1R7cqXO0h0T3b/Re4TC48aAb2lscIG9UWnaBVn?=
+ =?us-ascii?Q?W5Q/YI0jQ3RkwoF4CJZk177Coe8QFfooH0NjdYZcCF30zvoNl8TGKY2qhqhe?=
+ =?us-ascii?Q?DNtI5ZCGeee8XL5gMDcSEXv10dXp/KwkNVu9mxmpy92FYZdRyEfZj2JRMMoI?=
+ =?us-ascii?Q?DsmaCGk60yrSr1dQy78ycakO6cvSIk60odvxf/dq5cvTT2SYwtnn7XBAEnXJ?=
+ =?us-ascii?Q?n8ubxZdHqTVMxznzE7MLvD/JTjpg+foH6HQLmw7F+BPOv4hGgF53lTVpc3qU?=
+ =?us-ascii?Q?YnWRsbicavFt1ucHengKm6bh1TUpZ94sdcsQvwAWEP/nqP3mPfnVKQWxMGob?=
+ =?us-ascii?Q?imAIab1/Yi9V3BSWK/ZStgxgRrfNR5XnUBX2Yx7YZLMgY2u6WQK1sE5efWPe?=
+ =?us-ascii?Q?OlARF1KtBWC4cMEtXKD6UCnbPzdWEmVn+GEuqm44VmD4wq7UI+0Kw6KpPxMf?=
+ =?us-ascii?Q?wcsBZf1PYOvXqelrV1V8qGB08uIkmQM8ObzjSqOdrRs1IC6kGMC1jULSb8/v?=
+ =?us-ascii?Q?ltMKIAljiA3HzYt3JrJp2ovIBbTQo0gPtQGIW1Wvppl9qtC1C49bL/IFnZTr?=
+ =?us-ascii?Q?qU2yeX85hgbjt5nY7ibxQrSW8eD7dmQFdJb1OW7ymd4ih+liaOGuPR3tKZED?=
+ =?us-ascii?Q?xyL1cL+MWGotaNwQvRsWNd4Xx58ziEh/kv1srkgNCyHTeaesw52yIVp3J5rs?=
+ =?us-ascii?Q?A1EVl1Dh+Q9pErZyIKXf4FW3JPllMFDJxSbyWxV7c62VIg6gQuhuJwA14Plt?=
+ =?us-ascii?Q?1JG2tO4xVo5B2wyJ4w7XnGT1nHZ9WClGnu1UktNT6dDkUwB6c9sCyF2bLzXF?=
+ =?us-ascii?Q?j+6BZjDe1rIwuLYUqUslOd+mmjI8MVLvbB7suiW8+R3K7SGpEfcgUt4l8C7T?=
+ =?us-ascii?Q?sT62WW17xxy4oSSBlwVpUVgS03AsC3V5fWVALZgAzIUh7gGmGrh9lPEXfnJO?=
+ =?us-ascii?Q?fqnOON587fP7PfZznRO2bulSluQ6/nk3TKyu3QfPkgLlN3WxRjKja+IkXGvv?=
+ =?us-ascii?Q?wFwIEPLBrBbMnvSysmzEGuz9JoScRjYHb+KkmKsxuuebttNZav0bpyEdebDA?=
+ =?us-ascii?Q?DT0LnVqID8Z03F/00SBzbfZ316bAWd4QPuhfJLnaFb7dZY5n/oM8kdM3x2YB?=
+ =?us-ascii?Q?GYFQYi6nVev4h2OEwPdPSEC5cdji/zdzo2evvVkVsgRTz5T9X8KBn1PBGNP+?=
+ =?us-ascii?Q?hBpnHMR4II4p90Wqs5pjJCoYSRS1tgEL1avtjS+pePaFP/RbDfRHpUqhWOnd?=
+ =?us-ascii?Q?QlNF5F24haEawAjuhKjXpHHzqu1HuaoXQ8q+H7eDnKjJuTsuLCOJlgEdQ/vr?=
+ =?us-ascii?Q?m4Uq2iS2NJa16/c+yrEPd1P8IDqQYqAuSXsf1StAyAZLZIXDqNM6jxKkrNSz?=
+ =?us-ascii?Q?fTuj+Beirwi2ufVKfZlH/I3hO1nNNOnhgTFXieJeuI74VXepSZScNHJpEEIs?=
+ =?us-ascii?Q?4qq4FoSd7Hh1qASa7su+Fg50QdFR1/OVLTtflEBWhMSRE33POGDXYjCUNjBs?=
+ =?us-ascii?Q?3XaNiWbAkpbm/6Jm9/voq4q15rLQN8PRINLmFpXFUqiSz6rwnVqfZmUZF8vO?=
+ =?us-ascii?Q?/ZOGvG+dSzppsCs3HwSPY42XHkTAtfruTR4f2wlmn3sRf6I6yqhzjrlTCBAK?=
+ =?us-ascii?Q?7cKuCfJ+oA=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fead9200-3fff-4979-fad3-08df59ff3c5b
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6900.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:28:07.6338
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: y25Wix7fT+hxcd1sz3DfxJ6cZ93axLy5TA3Q9sqzQPzTdRiRZtNnNcjQ9O34rSv5GDvcAWU5vuJPZA5VGF/BuQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8155
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_082423_580453_98008584 
-X-CRM114-Status: GOOD (  27.20  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_082816_530227_8FB7904F 
+X-CRM114-Status: GOOD (  20.67  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,169 +154,55 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
-> On Thu Oct 15, 2026 at 9:59 PM CEST, Micha=C5=82 Szczepaniak wrote:
->> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
->>
->>> Qualcomm MSM8974 platform has five SMMU instances, used by display, GPU=
-,
->>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
->>
->> Hi Dmitry,
->>
->> sorry to barge in but I just wanted to let you know that I=C2=A0
->> gave this series a try on the Motorola Moto X 2014 (victara,
->> MSM8974PRO-AC, PM8941 + PM8841) on top of v7.3-rc7 with the
->> msm8974-mainline patches and "clk: qcom: mmcc-msm8974: add
->> GENPD_FLAG_NO_STAY_ON".
->>
->> Display (command mode panel) works through the MDP IOMMU. The GPU
->> works too: the Sailfish OS compositor renders on freedreno (Mesa
->> 25.1.8) through the GPU IOMMU, and I don't see the reboot reported
->> on FP2. I tried 3D acceleration, and it works without issues.
->
-> Could you please share your kernel branch, .config and kernel cmdline?
->
-> Even trying on exactly v7.3-rc7 with the changes I hit the same issue
->
-> [   63.961164] msm_mdp fd900100.display-controller: [drm:adreno_request_f=
-w [msm]] loaded qcom/a330_pm4.fw from new location
-> [   63.963249] msm_mdp fd900100.display-controller: [drm:adreno_request_f=
-w [msm]] loaded qcom/a330_pfp.fw from new location
-> [   64.963997] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting =
-to drain ringbuffer 0 rptr/wptr =3D 20/12
-> (and then many many kernel errors on screen, but USB is already dead
-> apparently)
->
-> I'm essentially on a branch with these commits:
->
->
-> * ARM: dts: qcom: msm8974: add MDSS reset
-> * clk: qcom: mmcc-msm8974: add GENPD_FLAG_NO_STAY_ON
->
-> * dt-bindings: iommu: qcom,iommu: document the MSM8974 IOMMUs
-> * iommu: arm-smmu: add global register definitions used by the QSMMU
-> * iommu: qcom_iommu: extract context bank programming into a helper
-> * iommu: qcom_iommu: support the short-descriptor pagetable format
-> * iommu: qcom_iommu: handle the SMMU global register space
-> * iommu: qcom_iommu: support non-TZ-managed instances
-> * iommu: qcom_iommu: restore context bank state after power collapse
-> * iommu: qcom_iommu: halt the micro-MMU while programming context banks
-> * iommu: qcom_iommu: allow faulting transactions to terminate
-> * iommu: qcom_iommu: program BFP (prefetch) settings
-> * iommu: qcom_iommu: add the MSM8974 instances
-> * ARM: dts: qcom: msm8974: add the IOMMUs
->
-> Kernel cmdline being "cma=3D256m console=3Dtty0"
->
-> @Dmitry: I still need to try your suggestion... didn't have much time
-> for this platform lately :(
+Hi Maxime,
 
-Quick self-update: tried with this diff that I made a while ago and it
-works much much better! When starting up kmscube there's still a hang
-but after it works.
+On Fri, Dec 04, 2026 at 12:06:11PM +0100, Maxime Chevallier wrote:
+> The implementation of combo-port and multi-PHY interfaces can be done
+> either by having the MAC's MII interface muxed to 2 different
+> destinations, or by having a PHY with 2 outputs.
+> 
+> Let's introduce a framework to deal with the first case: muxing the MII
+> bus. Here again, we can mux it with different techniques:
+> 
+>  - A Mux block in the SoC, after the MAC, MMIO-mapped like we have on
+>    banana Pi R4 for example
+> 
+>  - A gpio-driven Mux, can be some high speed analog switch for example.
+>    Here again, we have 2 options:
+>     - The switch can be controlled by Linux
+>     - The switch is controlled through another means, that's the case
+>       for Turris Omnia for example, the control pin is tied to the SFP
+>       cage's mod_def0 pin that indicates if a module is present
+> 
+>  - No mux at all, the mux is just the MII going to 2 PHYs, one of them
+>    needing to isolate its MII.
+> 
+> The plan is to support all these cases, with the uAPI interface being
+> phy_port as it'll also allow supporting phy-driven muxes.
+> 
+> Introduce the framework for the muxes, named phy_mux, for now without
+> users, they'll be added in the next commits.
+> 
+> The mux is represented in DT, and is parsed using the fwnode logic.
+> 
+> A mux has multiple "ports" represented by "struct phy_mux_port", that
+> correspond to the PHY-side MII busses, only one of these can be active
+> at any given time.
+> 
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> ---
 
-[   73.036926] msm_mdp fd900100.display-controller: [drm:adreno_request_fw =
-[msm]] loaded qcom/a330_pm4.fw from new location
-[   73.039219] msm_mdp fd900100.display-controller: [drm:adreno_request_fw =
-[msm]] loaded qcom/a330_pfp.fw from new location
-[   76.074606] msm_mdp fd900100.display-controller: [drm:hangcheck_handler =
-[msm]] *ERROR* 03030002: hangcheck detected gpu lockup rb 0!
-[   76.075349] msm_mdp fd900100.display-controller: [drm:hangcheck_handler =
-[msm]] *ERROR* 03030002:     completed fence: 4294967041
-[   76.075909] msm_mdp fd900100.display-controller: [drm:hangcheck_handler =
-[msm]] *ERROR* 03030002:     submitted fence: 4294967042
-[   76.076523] msm_mdp fd900100.display-controller: [drm:recover_worker [ms=
-m]] *ERROR* 03030002: hangcheck recover!
-[   76.077620] msm_mdp fd900100.display-controller: [drm:recover_worker [ms=
-m]] *ERROR* 03030002: offending task: kmscube (kmscube)
-[   76.080391] revision: 330 (03030002)
-[   76.080516] rb 0: fence:    -254/-254
-[   76.080630] rptr:     32
-[   76.080722] rb wptr:  32
-[   76.080811] CP_SCRATCH_REG0: 0
-[   76.080908] CP_SCRATCH_REG1: 0
-[   76.081005] CP_SCRATCH_REG2: 4294967041
-[   76.081108] CP_SCRATCH_REG3: 0
-[   76.081198] CP_SCRATCH_REG4: 0
-[   76.081291] CP_SCRATCH_REG5: 0
-[   76.081381] CP_SCRATCH_REG6: 0
-[   76.081469] CP_SCRATCH_REG7: 0
-[   77.074557] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting to=
- drain ringbuffer 0 rptr/wptr =3D 0/20
+This isn't really a comment about the code, but I'm preemptively worried
+about a naming clash with the Generic PHY subsystem. A problem which,
+AFAIK, exists there, is that a Generic PHY (like SerDes lane) can be
+connected to one of several consumers in the same SoC. When that is
+addressed, I suspect the "phy_mux" name will also come up there :)
 
-
-Rendered 0 frames in 2.910409 sec (0.000000 fps)
-Rendered 113 frames in 2.000039 sec (56.498899 fps)
-Rendered 227 frames in 4.000177 sec (56.747482 fps)
-Rendered 341 frames in 6.000311 sec (56.830383 fps)
-Rendered 455 frames in 8.000458 sec (56.871746 fps)
-Rendered 569 frames in 10.000594 sec (56.896619 fps)
-
-This behavior actually reminds me a lot of the IOMMU branch I had
-somewhat working some years ago, every time kmscube starts, there's a
-hang but after it works solid.
-
-Regards
-Luca
-
-Diff I currently have - will try tomorrow or so to figure out which part
-is the good part.
-
-diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974pro-fairphone-fp2.dts b/arc=
-h/arm/boot/dts/qcom/qcom-msm8974pro-fairphone-fp2.dts
-index 34c60437551a..130c35990972 100644
---- a/arch/arm/boot/dts/qcom/qcom-msm8974pro-fairphone-fp2.dts
-+++ b/arch/arm/boot/dts/qcom/qcom-msm8974pro-fairphone-fp2.dts
-@@ -84,6 +84,11 @@ vreg_vph_pwr: vreg-vph-pwr {
-=20
- 		regulator-always-on;
- 	};
-+
-+	foo {
-+		compatible =3D "foobar";
-+		power-domains =3D <&rpmpd MSM8974_VDDGFX>;
-+	};
- };
-=20
- &blsp1_i2c2 {
-diff --git a/drivers/clk/qcom/mmcc-msm8974.c b/drivers/clk/qcom/mmcc-msm897=
-4.c
-index b04885864baf..1a902230d138 100644
---- a/drivers/clk/qcom/mmcc-msm8974.c
-+++ b/drivers/clk/qcom/mmcc-msm8974.c
-@@ -2400,6 +2400,7 @@ static struct gdsc oxili_gdsc =3D {
- 		.name =3D "oxili",
- 	},
- 	.pwrsts =3D PWRSTS_OFF_ON,
-+	.flags =3D ALWAYS_ON,
- };
-=20
- static struct gdsc oxilicx_gdsc =3D {
-@@ -2409,6 +2410,7 @@ static struct gdsc oxilicx_gdsc =3D {
- 	},
- 	.parent =3D &oxili_gdsc.pd,
- 	.pwrsts =3D PWRSTS_OFF_ON,
-+	.flags =3D ALWAYS_ON,
- };
-=20
- static struct gdsc oxili_cx_gdsc_msm8226 =3D {
-
-
->
-> Regards
-> Luca
->
->>
->> Hope that helps!
->>
->> Thanks,
->> Micha=C5=82
-
-
+Could your data structure be renamed mii_mux without losing any of its
+intended scope?
 
