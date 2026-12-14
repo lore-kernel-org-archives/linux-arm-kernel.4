@@ -2,67 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8293606A6AE
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:11:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4513606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PgdvYdL5;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Fup+UIgD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UrpML4ji;
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=I9zoFhh3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wYVzSvBuIeeLQ756o4BOdMiOEaiiA4kri7B/tJeUJss=; b=PgdvYdL5sCV16eAeCOQlpoTaek
-	nDuy/5y8b3Gay0u5auZHqNX5ur2hB4rgyuGOFzRCXAx6VsTNAlvJxyzUVTEb+uccGfwycMvoLkpJ1
-	RMfm038BfICVD6+OhQV4WSgVNx2z5D0gClTArWnyCn/DmhCFUqSBBuIkUn/4794oZX91fwPn2c0e1
-	Kt+0DQe1T9UFqAUd/xF/HQWJVGvFXeJMf2lSI7PKqsAjhtvbveroTg/nqpSL3pWDZXyqoXv0+ymlu
-	V0EEzP7X/y1pjbDRHkbSi8pfdwaqK2ByDeyLTz398Aiezijmf8+8ETiSkNcfdHFWCb5jYA1S1q2pF
-	qJI00tog==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=xGWWoYRbFYXqTinlFDdnAOJ1opuU6OzSjxtYLyQ2O4M=; b=UrpML4jiyxg2A8
+	zhYp4wQtGro2RsANodDVIuPRrtqC8ohMPYLxK/TPKQQau+Qyk3L//ermU/UhpKsDzuq3FQHlrAYQ5
+	TrHomrkR2i4zh0hVgbj742jljmW0fLWbpMnKdXhJYopgXlKJQsCXnMHahRVtAPhFxPXDvqIMuZzBt
+	ul42L13Kf7Kw9/6yk+x8ncUFQbzKDh8Qru4G5ngDsyf2GDkP9Pra7USdi55kFvzX6dnG5ay/BQ1Z5
+	zswexVFHQ5dGrtbfzaFZ584xjH+h5LrZI7sE3bGOf8HPqHDs4j2T5p3a/bP7fWRMg1fY/SMIoduOt
+	ZBQgians1HzQt2keD13Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd19a-00000006dR4-0cVw;
-	Mon, 14 Dec 2026 08:11:26 +0000
-Received: from out30-130.freemail.mail.aliyun.com ([115.124.30.130])
+	id 1xd1Bh-00000006dgE-2EwQ;
+	Mon, 14 Dec 2026 08:13:37 +0000
+Received: from smtpcmd0641.aruba.it ([62.149.156.41])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd19W-00000006dQZ-0phL
+	id 1xd1Be-00000006dfV-0fvc
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 08:11:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797235876; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=wYVzSvBuIeeLQ756o4BOdMiOEaiiA4kri7B/tJeUJss=;
-	b=Fup+UIgDquw0YDSLJ3ray0RCn8lD8X1RNMOHoSkwBYwatk5JT5EE0+tFJnCzrYocW5zWni0JJvIcTDoDDUmcuQY0P5/G1rgm1gX/c4JBiScz9PtBUA2+aUftoB4N2DfgXmwsEzIJJVwgu/6Rb8tb28uYAhbF3rYqVXScdwty7Pk=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R931e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=23;SR=0;TI=SMTPD_---0XH8rVhb_1797235867;
-Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XH8rVhb_1797235867 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:11:15 +0800
-From: "Huang, Ying" <ying.huang@linux.alibaba.com>
-To: Jinjiang Tu <tujinjiang@huawei.com>
-Cc: <catalin.marinas@arm.com>,  <will@kernel.org>,  <mark.rutland@arm.com>,
-  <david@kernel.org>,  <liam@infradead.org>,  <vbabka@kernel.org>,
-  <rppt@kernel.org>,  <mhocko@suse.com>,  <akpm@linux-foundation.org>,
-  <ryan.roberts@arm.com>,  <andrew+kernel@donnellan.id.au>,
-  <rmclure@linux.ibm.com>,  <baolin.wang@linux.alibaba.com>,
-  <kevin.brodsky@arm.com>,  <tj@kernel.org>,  <kas@kernel.org>,
-  <anshuman.khandual@arm.com>,  <linu.cherian@arm.com>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-mm@kvack.org>,
-  <wangkefeng.wang@huawei.com>,  <sunnanyong@huawei.com>
-Subject: Re: [PATCH] mm: fix excessive TLB flush for spurious PMD faults
-In-Reply-To: <20261214064307.465223-1-tujinjiang@huawei.com> (Jinjiang Tu's
-	message of "Mon, 14 Dec 2026 14:43:07 +0800")
-References: <20261214064307.465223-1-tujinjiang@huawei.com>
-Date: Mon, 14 Dec 2026 16:11:06 +0800
-Message-ID: <87ik0wgu3p.fsf@DESKTOP-5N7EMDA>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	Mon, 14 Dec 2026 08:13:36 +0000
+Received: from DELL-MOBILE03.ad.smart.it ([94.34.125.0])
+	by Aruba SMTP with ESMTPSA
+	id d1BZxpIQ4NNN9d1BZxT9RQ; Mon, 14 Dec 2026 09:13:30 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
+	t=1797236010; bh=cQEU4hdWHpcQuP6zXC5kK9p5ZdhwckVVuNbtvRcqEjU=;
+	h=Date:From:To:Subject:MIME-Version:Content-Type;
+	b=I9zoFhh3B3++dcevtCIpx2LKuCtblY1q0p1VuLm94HX6OV0sUi0Ghi7voGIJscBdz
+	 Q0W43mPIwiKJKy9I9SNGVN4sxCQAZxl74zo9aH+Ln/4qZNP4sy1orORLp9SoAiITOd
+	 p3QAELd76Gx553r+T1Jj4Y+JSTm8AiYMnPuPfX94CjSSN2khuhpMYt/AVx+s1ano2M
+	 MtJE8XCbuxRxHUQW8E8sVyXmab0/bTQTpNh5Hde9ot9Ypexrz905BBYW42T2Zbbxwx
+	 oH6oo6P2JiXH9NoDuFKOh/Iml+GIfr7PNwcsbO+lg5AezgImwadGKOLDiU32UKHJc+
+	 yzaZl0UZezyjw==
+Date: Mon, 14 Dec 2026 09:13:28 +0100
+From: Alessio Ferri <alessio.ferri@mythread.it>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: anand.gore@broadcom.com, arend.vanspriel@broadcom.com,
+ bcm-kernel-feedback-list@broadcom.com, brcm80211-dev-list.pdl@broadcom.com,
+ brcm80211@lists.linux.dev, conor+dt@kernel.org, devicetree@vger.kernel.org,
+ florian.fainelli@broadcom.com, johannes@sipsolutions.net,
+ krzk+dt@kernel.org, kursad.oney@broadcom.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-wireless@vger.kernel.org, robh@kernel.org,
+ ulfh@kernel.org, william.zhang@broadcom.com, zajec5@gmail.com
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+Message-ID: <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+In-Reply-To: <20261214072724.2754410-1-wafgo01@gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com>
+	<20261213165920.492db17b@fedora>
+	<20261214072724.2754410-1-wafgo01@gmail.com>
+X-Mailer: Claws Mail 4.2.0 (GTK 3.24.41; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ascii
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+X-CMAE-Envelope: MS4xfLGZKuNJtpdx0T6R49H+ZRwavbJjQ08lU8EtTxI9jm4eC+L4YGUtnStk6F9PkitUj3X/OuzfB5I3GlDw7vzxHNNJnmrFoaY9NZXRgKZVku41Y1LnGdlF
+ wYaRi4XfT/u+DNYjzwopNW/SSRkeY5ER3JZcj5QhaOvXqv5ItAFR67Uw5bwSgGMVCkWmwTP8q114923AI5Hxvunw9xgY5kb2xumqHkW4LirGmXKuW59t3t8F
+ SWj42evtI9KoKBO0pvrHEn+xJGfmFWVxrMrAU99xnT/1JVRCk/u1eaTfQKUnYEl4tecBSASWmLYIa1cKze62Z6uoGLsb0bsF7B5Kw2qTVrrE2wcBt/o+bTV6
+ Sgj6gj+2tUZ7fv1dt5gz6cn6PGcHTUmxkJ3kCnCnARpNunSJfcrRGStuvvMTkChMtjv9AZYidZL2BQ+b5BrZHp7pF2SO+G5FrXAn7Mps6e7iI4tXt0oEske9
+ FPhvruMvP7rXUvGmgU+Ev1muMEelM9MHvuUr6SzVNxBpcQK5GcknuoufV41JAOIUsLxx14hDTf/JEAFIs4P5nrpBhdu4hGwTi0S7TigLF3BiQhCBOS11O0Ab
+ CClVNEbQFOMwipkLPFe5UcXe3oetyBTUm96qAryvLV1+rytNdCWATXox2mbVorlM5lvykNavkhFfPa7p4AIWMibNidugKRCGdg/QAYepdxXTHUNOhJbKWsGA
+ d2K1/T6NVcCzP9WnzaK84sYV+kXDQfo5vzPlkLyp7kK1zU3eOhAb7T5ifTl/I1mlUmeeR6hE35I3ukyx8+XsBeHd4wPzwoAMRxNMkav0/siKMY0sA9KbL7fJ
+ 0/eUqo9U+DC/3NZwtOEyqpu/I0Xh49uLvZ8/XS+IAhPku4z38H6aL06sHyOCOG4TakUCRwhR3WFxW+U9zwGY0Bhuv/09GEdItIRR1+XYL7yMrPsx/di9jf+H
+ vY7dng==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_001122_930850_9C78B5C0 
-X-CRM114-Status: GOOD (  18.30  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261214_001334_656882_50E014E4 
+X-CRM114-Status: GOOD (  23.28  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,76 +86,86 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, Jinjiang,
+On Mon, 14 Dec 2026 08:27:21 +0100
+Wadim Mueller <wafgo01@gmail.com> wrote:
 
-Thanks for your patch!
+> Hi Alessio,
+>=20
+> On Sun, 13 Dec 2026 16:59:20 +0100, Alessio Ferri wrote:
+> > if you share a mmio trace (or a mmio-like trace) from the
+> > proprietary wl with me plus your nvram, I can try to generate the
+> > proper calibration code, so it will actually works on other
+> > devices. =20
+>=20
+> Thanks, this sounds very useful. Before I collect data, some
+> questions:
+>=20
+> - What exactly do you need in the trace? Every register write in order
+>   (addr, value, read or write) from wl load up to "radio up", and
+> again for one channel change? Or also the PHY table and radio accesses
+>   (they go through indirect address/data registers)?
 
-Jinjiang Tu <tujinjiang@huawei.com> writes:
+=46rom insmod wl to wl up with bss out, some rounds of perical, and wl
+down.
 
-> On arm64, flush_tlb_fix_spurious_fault_pmd() is meant to flush the TLB for
-> the PMD containing vmf->address, but it may actually flush the TLB of the
-> nearby PMD as well.
->
-> vmf->address is guaranteed to be PAGE-aligned, but not necessarily
-> PMD-aligned. flush_tlb_fix_spurious_fault_pmd() flushes
-> [address, address + PMD_SIZE) with PMD_SIZE stride. __flush_tlb_range()
-> rounds the start down and rounds the end up to the stride, so the flush
-> covers two PMDs whenever the address is not PMD-aligned.
->
-> Pass vmf->address & PMD_MASK to flush_tlb_fix_spurious_fault_pmd() instead,
-> so the flush covers only the PMD that contains the faulting address.
->
-> Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
-> Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
-> ---
->  arch/arm64/include/asm/pgtable.h | 2 +-
->  mm/memory.c                      | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-> index a474c9fb485a..5e2abdb2f370 100644
-> --- a/arch/arm64/include/asm/pgtable.h
-> +++ b/arch/arm64/include/asm/pgtable.h
-> @@ -104,7 +104,7 @@ static inline void arch_leave_lazy_mmu_mode(void)
->  	__flush_tlb_page(vma, address, TLBF_NOBROADCAST | TLBF_NONOTIFY)
->  
->  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
-> -	__flush_tlb_range(vma, address, address + PMD_SIZE, PMD_SIZE, 2,	\
-> +	__flush_tlb_range(vma, address, (address) + PMD_SIZE, PMD_SIZE, 2,	\
->  			  TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
->  
->  #ifdef CONFIG_ARM64_PA_BITS_52
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 7d09749c2676..981265266eaa 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -6625,7 +6625,7 @@ static void fix_spurious_fault(struct vm_fault *vmf,
->  			flush_tlb_fix_spurious_fault(vmf->vma, vmf->address,
->  						     vmf->pte);
->  		else
-> -			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address,
-> +			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address & PMD_MASK,
->  							 vmf->pmd);
->  	}
->  }
+> - How did you trace on bcm4352/4360? I guess mmiotrace on x86 with
+>   PCIe. Here the d11 cores are inside an ARM SoC and wl.ko is a closed
+>   module for a 4.1 kernel, so there is no mmiotrace. I would need to
+>   hook the vendor register accessors myself. If you have a tool for
+>   this, please tell me.
 
-Is it better to restrict the change in arch/arm64?  That is, something
-like below,
+No, I piled up hacks until I had a working mmio tracer for northstar
+routers and bmips routers. I don't have desktop bcm4360 or bcm4352.
 
-#define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
-	__flush_tlb_range(vma, (address) & PMD_MASK, ((address) + PMD_SIZE) & PMD_MASK, \
-                          PMD_SIZE, 2, TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
+https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-t=
+rap
 
----
-Best Regards,
-Huang, Ying
+Probably need some adapting for kernel 4.1, because I did it for kernel
+4.4, but I can help you.
+
+> - Today I have register, PHY table and radio dumps of the running
+>   vendor driver after init and per channel, not a write trace. Is this
+>   already enough for a first step?
+
+Not enough, I need to recreate a virtual chip that wl can drive.=20
+I have a virtual D11 core interpreter. For northstar I created a
+virtual wifi chip from the traces, I'll create an equivalent from
+your board and trace, then proceed to change one read that wl does at
+time, observe the change in output and diff against the "baseline"
+(your original mmio trace in this case). I scripted this already, so it
+is automated, I can let it run on my PC for an hour or two and it
+generates output.tsv. Output tsv can be used to fit the formulas and
+find masks, polls, and so on, without ever looking at wl code. In fact,
+I never look at wl code and was able to fix a large number of broadcom
+wifi chips already.
+
+https://github.com/aleferri/b43-tools/tree/vchip
+
+> - Which NVRAM values do you use? I can send the WLAN related part
+>   (pa*, rxgains, tssi, etc.) off-list, without secrets.
+
+Which kind of secrets your nvram contains? I plant all values on the
+fake router board for wl to read them.
+
+>=20
+> And where is your code for bcm4352/4360, so I can see how you turn
+> the trace into calibration code?
+
+https://github.com/aleferri/b43-next
+
+Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
+initial AX support, using some of the tools I described.
+
+>=20
+> Thanks,
+> Wadim
+
 
