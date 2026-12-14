@@ -2,103 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA846606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:47:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F495606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Yzq/SsB;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pDSPgDSI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2Lo6za17;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2gY4/xG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=; b=1Yzq/SsBpeN60w
-	6CVJQcxWZWaPmFX8Py60Vhj80o3QtAU5p8bCgazmEzye4hy8PjeCxfB9yqlM96Dc0cKbVihgq0tUc
-	TLA9kmn5iA+S1nMfd0XUet+j+sp0PeJ9ae/uvPfZlN3axFzllYZBYTSFy9csNDW4/dlO6fSocHrlP
-	YQMihELbFLnhf43ozmc3odnQFrB7xAnwytMnSS0N9vQvQbdpF0JsXm31jdm/Jl7lABhs6b6HYo8K/
-	atL+0oBTJXSOM259LZ0A3QG1i+BVo0pclD3ixFTW/xXDsGSFcVIYHaKbmJ/hhUYUoZDkp2rso4j4K
-	FTKEmCqzPZ94d/QhQ4Eg==;
+	List-Owner; bh=EeRW8kWOeq4ckx2LwrpIB47d7dlprSAoYs82N7By03E=; b=2Lo6za17IVcPQ5
+	hnhB+UrLZd3WmAUx8D+1ULhWiv5/0dnj2XjBHhQqV5Jjx55pfs6wBrUOfwedoASXV68oS53PDLqlM
+	gFOAmcdh4GTHJYXX4tvxeaZJdBlm0g6PLzDIOC4tSX7cmEpGtLYKFHaGkDXs4S2nycwPdLJSPQ5XJ
+	xMS2hdvWZ2hswt8yOrpC6CV9aL9RDK+dCzeKmyO0UN35nmIXMkrfZfDlRpbfzgRn3DR3oGbiYcn7q
+	4jZ7wahOMiq4c4iicoHFWaO0Ivs9vPOOqwyG7pHcVRA8bgCnGl2XPDA9D3f+QVpI88wRJpqQYl0p3
+	HDVZYWNyihfNXP/yt8kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0mF-00000006Xns-3E3W;
-	Mon, 14 Dec 2026 07:47:19 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xd0mO-00000006XvN-0GyI;
+	Mon, 14 Dec 2026 07:47:28 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0mB-00000006Xia-39fu
+	id 1xd0mH-00000006Xoc-2pfW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:47:17 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so3789495e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 23:47:15 -0800 (PST)
+	Mon, 14 Dec 2026 07:47:23 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso32291055e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 23:47:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797234434; x=1797839234; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
-        b=pDSPgDSIPbtGhVrcM5P2BXEz6zBSAdHeZu4H3DrU/sXJI1KjS10QPpjixSAu95W8w/
-         eWXdYaL+KOddgclIFrmse2+dyW9+up7mGfC62XKARRXFlKOBgfq5KpprGifKIBlg7cmr
-         YCd06WCxsJ8/rZGkW0667YT7jS6yhQB6Lr4pCrkzxhcJq+aKG/Q3sLJdnd46h7G8ghBq
-         nRx9yQej3rW5W5+6bytWk2BjmrFBUzq7Rljy49A/F3H2ZbqlMtc3X8cc7G2vab8BC1wI
-         Qw7tXE4AUMu3nq6gCveQt3/yuHtzeEqaSP0/8EORm3DUYDD5smt8K7tY4aX3Rk5FLVOz
-         ajIw==
+        d=gmail.com; s=20260707; t=1797234440; x=1797839240; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EeRW8kWOeq4ckx2LwrpIB47d7dlprSAoYs82N7By03E=;
+        b=d2gY4/xGp87mnlyaP/mGBxWeGRlnV66b/FTrDy40gG/dCPxk+mldrHu6fruc6OKt05
+         9pxZqlZKZxkuUR8eC19RXkO8dxpk7uGSsGT2pxNKVnXUYfQakCl/pMOuA5pASgu/H3Zq
+         BsnxYNqRLNQDd9albaAP1/r2EbLULPizUzgvo92rzMl6NU+zbWoD9wW4CkRihljU6SG0
+         0zkdDNqQl/h3Dm3+Eiv1drJPpwXWCNxBhs06vpPDo+Kp7R/rdFhy4TQELxqjctDMppy2
+         SzkfwnnMM30bHmGrBQJ9YmeUZKd4EMJ+olW0n3iQzLSo209PvTWYGHtwGAeF3mMOYGMP
+         YbRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234434; x=1797839234;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
-        b=AiySCQ1dnFgGcBPDwPZZiV8oWeyNYsEy8W2hyomHFnLofh4N9MkjFNElXvIyI7ru3V
-         Ai5ss6eZIWRX5qMvMDDaIvHwCv9JWyYnFGE4uK8xObnNQ3ZaxSnzVrBERGPg3msbmhd2
-         8T2u6qZ4fMmAFCRSrQw7bgW+teZXHB2vaym8nYQJ5NLDM8J0tKz0qDYRY9hTfqhnOf24
-         BK+uS/0zEEYJEymp+eviQK9HzEF7AGn+GI3d0mxRawXWba4VmvLdgeG31qmbb43xZqhq
-         MHiyScjFJYt1d/Is0/Muzr0/B2mY6Nmmxf4mnDb8QbNoi8FoIbgits4L87mcZ8wSg1JM
-         W7EA==
-X-Gm-Message-State: APuU4Z/ObKUhE83jGjGnorcv6Ug2uI2n6Ab1IwWSnd91lRxvYj3OqFzB
-	ra9Lg1Esg/GmgKcjY9lew6c9teTl+Yrl+xVwoSaIV0M2pomhv3A8wIDe
-X-Gm-Gg: AZFdTZfjBUUtE/HwaQ4O9TZGl7q1nRfnTaVB45ZtKaLwx9Noym3whccYH3O8OSbZsvb
-	gpVM5q0vkB9aBels7G4/7DvfM7i3j0AtEJ630RLWdTUIlHAabvDhL0RrC7DJl5Vk3tVsAiX0wGH
-	oRm4X4Wlpv/rwU5/XHy3ohI89lv86yTgIJDmhQU54bvAn6b+hWfyV3VVnsB1paOfqFE5Jv0gL7W
-	xoE1TIMjqbGzvWOIBZodfFdN+fcFR77FIWQI25dR43G89xlMMzkNNzp5qaTL2ID9FpuC0gxPUt8
-	lm/ErBujGq/8f72tjYne90IsGvJpebXug/tUTZz5vTM1P5SryEUNe4OBILHH+/K/txIYrFKeraE
-	2c39k3Z0FpKNBzepMcW9Wd7uWdHQBNKJnbs3s3epEAJE2QHjNQNoJKl8G0WduT6hDT27m9EMV5K
-	0/KWBMr9ioN/pPntiGtG8iNF6BtMS9cPT2skBfw79lxRWSzTgIWHe+veyz05DX+6jH6dDtkuxn9
-	G8UASJV1RVAR8h7TZe8je6j/jTStBx1gxrPrCCEX6iTj/1x15jmQTCviWP7nVgLm75sa2NklNe5
-	Ekt7L0hXyuPJFPynzMd2lS7eVI/5NYrFm/76tljkvMvQxT3fO7ZjQ8qfScF8SlUSpZCFqZCzydn
-	lOTxz0qdXxAb5DZ8W0eECINrHuzS9bE1TEpPu/08MGQVyuxuRBYTHIhat660UFOwPGVXyKuO/rl
-	XbsbHwfXua8u9TaQQZ
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr82879145e9.20.1797234433644;
-        Sun, 13 Dec 2026 23:47:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797234440; x=1797839240;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EeRW8kWOeq4ckx2LwrpIB47d7dlprSAoYs82N7By03E=;
+        b=TGTNQpMbSk7YviNK374/jpuM5OaMoXJmdh9z2PZCl7sCM2H+r7KdXMooWvR5zET8L1
+         813yfhzFtNlQ1fllkFnu4q8chjUnrwTnZUmjfy/XEowIHrkmPb7RJoP66bD4vaeqG1va
+         XKbgKCTlNcZxHnHdNAxozuUrdA/nbKcZaM0UYVs1MSvPfPGtN91s7hkBQ18fwplwzXCE
+         7vFbod91pa/cTfBX4DiWNk6iEj/coApz3eVCbwE4H/KqYd6/FPylMWY+1QPdffVjR271
+         2HVUVoeEcweDOZVCqTACrZuKkWzIcIAJXPFOiXbX2GCv6gaSr5fY1ETR8m5IUqKliWWN
+         u/iw==
+X-Forwarded-Encrypted: i=1; AL+hErGiCw/m/bBscnUawkSeS1uFFhSuRMqQEB6VRmK7wDfRlhHXHVEDvLofcI8iznYg7eh9w6dHMD70bzrJAr2wSeeE@lists.infradead.org
+X-Gm-Message-State: APuU4Z/1SA3S9ZWRtn4ADyjgivdAEcxsXPVvhtF3ET+VB/hYx2Papl1a
+	oYAw3zjsDyN0IJB8MkD3Mw3ysoi6clbt0kzpIi9+8N9O3xF+kfRkjy0/4bT1XMF6byg=
+X-Gm-Gg: AZFdTZfDGdtMIGus7k+Q+Zs0hChLoackMlUvwSY68qExAWOSmjxwZ578nSjRbqasXGt
+	uXllu0yuK7/ih7BEAqk3UA5gyza/9uOS3LdNnquoFPjcvUR2VtB+Da9CirwFfcV1VL4dt+hwfx1
+	jK2O1ba1gQPPVi/uerW5hbD0A+45GujuzoYJn1n4TEVkYrFTFJRfwnEZv+r3524XnhgsYHp9cl7
+	1opeAr4fvy5EhB7X7WAabl/dGTyUTGvUpRz/AYQzyCV6qXdCAIr8Q3l/WNhcJIwaCPKeEud0ApZ
+	XKh820qa/QBIMmyHSI85G0dPAwe7qYYFgHsHLFVTCQc++Q3ZHKm4KF4aKcaMFS1o03xkBEQ28yK
+	KHfdoi34aX2WiFtNtzk8oM7CU3he2aQheh8ZMcB2vc30HRd10QhYRMTgdpokA0ebfE4dgKj5Z66
+	Z9wIx1/XBQ9k5YgKOLFB9u2QNaDh3Lazd16KSQDe5Hf98osuGC6+90VQd97lHmT9Y0hAVDEplOq
+	jYoCarYSCrl8lHg4DDSTtshe5XYfo1x987hyYSGzbs73/CyGyDWYNOwRPPbkumlfTUr60pBDMcC
+	XeC1RCuQZ9u10adDS+fx/U1DFls2ROr3UZ3XGQPH2EXf3do6eHAJVULtAEMgDgiGXjQRc6/j+5X
+	DPi+Df+xDfzeKTmmuuoNzikgtqIUNL+aSQFeUpBzZZrF+VPetq+UXW+Ni++6bLy/JAEmyRM77w2
+	Un8pgooBYkXvvobbkT
+X-Received: by 2002:a05:600c:4f41:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc368888cemr100293805e9.19.1797234439510;
+        Sun, 13 Dec 2026 23:47:19 -0800 (PST)
 Received: from navid-pc ([2a01:4b00:a856:6220::a10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091ecsm8644186f8f.9.2026.12.13.23.47.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469bf6sm214598555e9.3.2026.12.13.23.47.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:47:13 -0800 (PST)
+        Sun, 13 Dec 2026 23:47:19 -0800 (PST)
 From: Navid Ghahremani <ghahramani.navid@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: linux-arm-kernel@lists.infradead.org,
+To: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
+Cc: stefandoesinger@gmail.com,
+	linux-arm-kernel@lists.infradead.org,
 	arnd@arndb.de,
-	stefandoesinger@gmail.com,
-	krzk@kernel.org,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH v2 15/24] net: mdio: Add ZTE ZX279128S MDIO controller
-Date: Mon, 14 Dec 2026 07:47:12 +0000
-Message-ID: <20261214074712.1277898-1-ghahramani.navid@gmail.com>
+	krzk@kernel.org
+Subject: Re: [PATCH v2 00/24] ARM: zte: Add support for Sanechips ZX279128S and ZTE ZXHN H3600
+Date: Mon, 14 Dec 2026 07:47:18 +0000
+Message-ID: <20261214074718.1278248-1-ghahramani.navid@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <595371a9-6b7b-4ad9-985e-66f0e659f4a1@lunn.ch>
-References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <20261014072109.1759502-16-ghahramani.navid@gmail.com> <595371a9-6b7b-4ad9-985e-66f0e659f4a1@lunn.ch>
+In-Reply-To: <20261119103738.3525992-1-isasmendi.agus@gmail.com>
+References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <20261106190828.3823287-1-isasmendi.agus@gmail.com> <taToYWqTRsyGXzOXNcd5Qw@gmail.com> <20261110153522.1620088-1-isasmendi.agus@gmail.com> <20261113003635.3664249-1-ghahramani.navid@gmail.com> <20261119103738.3525992-1-isasmendi.agus@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_234715_982845_C0F8581E 
-X-CRM114-Status: GOOD (  10.95  )
+X-CRM114-CacheID: sfid-20261213_234721_728623_2B13AE94 
+X-CRM114-Status: GOOD (  16.91  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,30 +113,47 @@ X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andrew,
+Hi Agustin,
 
-A follow-up on the MDC clock. I measured what I could, but I have not
-looked at MDC on the wire yet.
+Sorry for the late answer. I lost one of my H3600 units to a short
+circuit and had to find another one to finish the code and the tests,
+so everything took longer than I planned. I have a unit on my desk for
+testing again now.
 
-The 100 MHz work clock really is four times the 25 MHz one. With the
-UART divisor left alone, switching the UART clock mux from 25 to
-100 MHz moved the baud rate that decodes cleanly from 115200 to 460800.
+Agustin Santiago wrote:
+> The stock kernel makes the PCIe DMA hardware-coherent: in
+> zx279128_init_machine it writes
+>
+>   0x00a20080 = 0x40000001, 0x00a20084 = 0xbfffffff,
+>   0x00a20078 = 0x00a20088 = 0x1f0f1f0f, 0x00a20000 = 0x0d000000
 
-For MDIO I held the bus lock and read register 2 of the PHY at address
-8 in batches of 1000, polling the start and done bits directly. With
-the LSP1 divider field at 39, the median read took 29.484 microseconds
-with command bit 12 clear and 29.486 with it set. With the divider at
-79 both took 58.722 microseconds. The PHY ID 0x84b9 read back the same
-every time. The driver itself is a bit slower, because it polls every
-10 microseconds. Afterwards I put the divider and command registers
-back and unloaded the test module.
+Nice find, the numbers show it is worth having. I will try the writes
+with dma-coherent on the PCIe nodes on my unit, with md5 checked
+transfers like you did.
 
-So doubling the divider doubles the read time, and bit 12 makes no
-difference. The old comment that calls bit 12 an MDC divider looks
-wrong. 100 MHz divided by 40 would give 2.5 MHz, but the read time
-alone does not prove that, because I do not know how much of it is the
-frame and how much is the controller. I will say that in the driver
-and measure MDC on the wire before I send the networking series again.
+For mainline the writes need a home. Do you know which block sits at
+0x00a20000? If it belongs to the PCIe side, the host driver could do
+them when the node is dma-coherent.
+
+> I can send it to you.
+
+Yes please. A small hook in mt76 fits the OpenWrt PR much better than
+my version. I will run it with the same config read loops plus Wi-Fi
+and Ethernet traffic, then again with the coherent writes on top, and
+send you the results.
+
+Your BMU fix also cleared up a problem in my homelab. An H3600 that I
+used as a switch there still ran a build from before the fix. The
+machines behind it got frames whose length did not match the packet
+inside, and some of their own frames came back. I put that unit on my
+desk and let its CPU forward traffic between two LAN ports for 10
+minutes on each build. The old one gave 7,996 frames with the wrong
+length out of 8.1 million, the one with your fix gave none out of 8.4
+million. The echoed frames did not show up on the desk with either
+build.
+
+I will keep the coherent ring in mind for your WLAN offload RFC too
+and send my comments on it once I have run it on this unit.
 
 Best regards,
 Navid
