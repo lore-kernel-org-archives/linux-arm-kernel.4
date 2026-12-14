@@ -2,122 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1357F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DAA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rpeP7rvu;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mfIhhht0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xNp6uXom;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKM1UEwf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7DGRBmz0/V48o8yOWaJJ2o/W+Wjbn0Rs265mt6P6njs=; b=rpeP7rvuhAutB2
-	OSPfcUEefRyvvfn2tvEdO3cWzQxniY06o9zK0nIbPKlUnR4yvPcjrMYDSwB6NIib3RG5jcGqt9lGg
-	6rVauhme/BKewuVyPM0hE8Iw7ux56Z5l1m3n/OW5cjW3Xi4GJkEkfUrrFYGcdQMJxfqi4kz5X0wjC
-	csWsFKDb+NjxkeiCPbv6Lm5Oq8qBBcepUeaTBts6usdHaoDfo3apwFnCfRgZbEJ03lAEIEwuOYwge
-	e7DBD1akNtLdjPkyhBQWhTrP9xfcVyvu9hkkf8+FyESeughCudZEukIm0mDRcsVvRliXZzYzmy2Or
-	FaNoc7t6cwjWpqcOpqkw==;
+	List-Owner; bh=kX8Q/fKpT2zfVhN2mPPNJWj7Az+0fpx5Vj8GmbwCc5M=; b=xNp6uXomTm7R39
+	5Mbx4vUUfpJiIQP9r5PF0XXGOvhunsxshZ6K0fh+l8VbXkUO9oArJQPqPAzijEa8TiBJHMdIxt2TP
+	mRn3XsyApetiI/+wpvO+QIOFihacwo+KlUgIpqdQSTI06VJ+xoO7xRa5sW1EneWOrfWS8lawWKnbY
+	jty1GpxgDt7Jgbvnj/+YLWyneXpuue+cBPrWezmfSsFOKmHjXEShGCndtdFeBDJ6do5MMsEczofSd
+	vQa4OYLQBygRP8WMENGc8bb/9gc3wHZLiPdj1bJjWj8pRYgwudk7yq4ZamzcVWaGOiEzE/+kc+ZyR
+	uHZPjrzHH83M1aQSj3qw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCtB-00000008tQK-20Fg;
-	Mon, 14 Dec 2026 20:43:17 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xdCtP-00000008taL-3Rl5;
+	Mon, 14 Dec 2026 20:43:31 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCt4-00000008tMv-3lCx
+	id 1xdCtC-00000008tRj-2Hbp
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 20:43:12 +0000
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJUlTv1241719;
-	Mon, 14 Dec 2026 20:42:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=7DGRBmz0/V48o8yOW
-	aJJ2o/W+Wjbn0Rs265mt6P6njs=; b=mfIhhht0x+ocJqZ8crQirbfKPxgbpDzkW
-	avTtJ+YdMGEddjy4I5Vt3vR+dLHeKtTWhHmsw0TRcCZXsWB6l4FjXGsc67WqZXe8
-	V7KCLvdoItq/pcA830sriJgInKH9OJL6aN7aBQhmOLP/DxFF5Lz0pvAZg52DCtXv
-	fbAe9tBi9hOoxA81w/GSuHnr52hsF8o/+iUrdbhK2TzvI1GBLW+fcZo//nWHEDPq
-	QGuzDBtQD3f9nYmgaL/LzVunp3sUQdhlUySlNINlfAUf8G/SxsN2sbTGoyw3ec6+
-	aZhdHYJYscIDjlC3Yqspu6OJ/LehS//7Ix5NsHm9bHAA2aQsVSMCw==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfk03x-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 20:42:58 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJJKqH225893;
-	Mon, 14 Dec 2026 20:42:57 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtgef6v-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 20:42:57 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEKgtZB9306938
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 20:42:56 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C265558057;
-	Mon, 14 Dec 2026 20:42:55 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 73F5A58059;
-	Mon, 14 Dec 2026 20:42:55 +0000 (GMT)
-Received: from tuxmaker.boeblingen.de.ibm.com (unknown [9.87.85.9])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 14 Dec 2026 20:42:55 +0000 (GMT)
-Received: by tuxmaker.boeblingen.de.ibm.com (Postfix, from userid 55390)
-	id 3DE0A161580; Mon, 14 Dec 2026 21:42:54 +0100 (CET)
-From: Sven Schnelle <svens@linux.ibm.com>
-To: Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-        Sudeep Holla <sudeep.holla@kernel.org>,
-        Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org,
-        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org,
-        Sven Schnelle <svens@linux.ibm.com>
-Subject: [PATCH v3 1/3] iommu: sva: allow SVA without PASID
-Date: Mon, 14 Dec 2026 21:42:44 +0100
-Message-ID: <20261214204250.1165227-2-svens@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214204250.1165227-1-svens@linux.ibm.com>
-References: <20261214204250.1165227-1-svens@linux.ibm.com>
+	Mon, 14 Dec 2026 20:43:18 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EFF1D44154;
+	Mon, 14 Dec 2026 20:43:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CCB91F01808;
+	Mon, 14 Dec 2026 20:43:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797280997;
+	bh=kX8Q/fKpT2zfVhN2mPPNJWj7Az+0fpx5Vj8GmbwCc5M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PKM1UEwfT5LxY44uWJivH+FOnGi1u8Ra3+I6Tk4oW/8u5FaBPYCeT54q2wYb9IeBe
+	 FGw9TMbCm4VF/orhnLAwJRoOIxbTW0FAFmOH1FBXOJKj05+seJAh9DoAIbF7dmU9yq
+	 7JrNQnsVJF0E9jyE+n7U2EogMGmcSERGdpwKCeY+itldj+lTjrydArZa4OxlHaMjxw
+	 66f4ZoK09gEKkf3L2G9Ml/DMy+uBSM9zDDHMY9b5Ttmd+AX1lCP5F5SN/h8FHQvhSz
+	 5qhmX4VRSiyqemWbV2OzSYmxDdbjQDxxAKj8LKj1tfU1iNc/GdR81S6kC699uYZQWd
+	 P+PpzpBH437xg==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Michael Walle <mwalle@kernel.org>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Petar Stepanovic <pstepanovic@axiado.com>,
+	SriNavmani A <srinavmani@axiado.com>,
+	Prasad Bolisetty <pbolisetty@axiado.com>,
+	Tzu-Hao Wei <twei@axiado.com>,
+	Karthikeyan Mitran <kmitran@axiado.com>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Lee Jones <lee@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Long Zhao <longzhao@ambarella.com>,
+	Joseph Telaak <joseph@telaak.dev>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v4 12/14] gpio: 104-idi-48: create the regmap-irq chip from the gpio-regmap callback
+Date: Mon, 14 Dec 2026 15:43:11 -0500
+Message-ID: <20261214204312.368866-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214093925.367529-13-mwalle@kernel.org>
+References: <20261214093925.367529-13-mwalle@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=392; i=wbg@kernel.org; h=from:subject; bh=R5WaHihm/uptKLBJwZbi+sAqaqrJbvk9XA3+O3hmNb4=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNkKIRdYnsw9c/pJxnfDvvop06w5j636yf3+8p6dDnPTK n2mfJN27ShlYRDjYpAVU2TpNT9798ElVY0fL+Zvg5nDygQyhIGLUwAmMt2e4Z/O5ryq+B61vTnf k790NU1651+8t8nv17NSueMH9tjETRdnZJh7MaWzR+X42QxWx22feVY3rdJtqTs3o2fNNsU6MT+ +T/wA
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: Ft69BCApb69NGrHM_0CB_ieY42P089xq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4MSBTYWx0ZWRfX+wgGAPUpxnpH
- YNa+ZHgJkjluZ21DKwHIVm3KCqWWuNWZYStkCCcEF2uSp8vFZwFMlDaUGvy/ZGo2Xv5WBrCQPBk
- b3DOS7oaz+eckqS6/1X3dvuSAMTlHug=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4MSBTYWx0ZWRfX8F2RWeIMJ1m3
- OZNDIrbRkKzX/U03xJLLLmH8ycP9sQztLBXl3Utl/xClgG0J1qnH1JdZr6FnApwUq3w8r7EF6O9
- QpfVIPJbadbXo13RnWSbjVo+nNyMNp/yn3Qy/tePGv+vrrOMJ6jkBGCHQEd/fCFlDkMF8fAVIuT
- p242dG1vreeba6wU/UNFya3UwIsSAywVC+3XF6XSvUF2XiYOKbh1wqPwwx2iVFeeKHuQmucd/jt
- Z+CjN9XaetFCNIXK7JANclEencJhlhhr/Vhw2+yCWSdMQxzOjWCYxtTRwuGhFH7SvwFU3BvfcEQ
- W8g9eFGc14MrsSC9tYXCaVEvosKT1t55QOj/xCEjqYRuJ2i9z1hrxq/btDdUHN8NlofMp10tm70
- aWpd5wiCkoCVI3SYI54VzEwp3pKaxVxJbYuHHzI1dlNRV1O708GeQ3R5936UUdITDGqAIW1Rxl8
- UozJAvzzZIrlX4N0yFg==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b2054d2 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=KLbBlA4IYUuR1QsM6LUA:9
-X-Proofpoint-GUID: Ft69BCApb69NGrHM_0CB_ieY42P089xq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140081
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_124311_062866_31806B17 
-X-CRM114-Status: GOOD (  28.08  )
-X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,150 +81,21 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arnd Bergmann <arnd@arndb.de>
+On Mon, Dec 14, 2026 at 10:39:20AM +0100, Michael Walle wrote:
+> Use the new gpio_regmap_add_irq_chip_nolock() helper to create the
+> regmap-irq domain. Use the _nolock() variant to keep the current
+> behavior.
+> 
+> Signed-off-by: Michael Walle <mwalle@kernel.org>
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-On devices that are tightly integrated with the CPU and use the regular
-page tables for synchronous commands, the PASID is ignored and the
-actual ASID is used in its place, on Arm CPUs this is in TTBR0_EL1.
-
-Create a new iommu_sva_bind_device_no_iommu() interface that lets device
-drivers install an iommu_mm object in an mm for such devices.
-
-As before, multiple SVA devices can be used by the same process as long
-as all of them are able to use the same PASID. When a device without
-an IOMMU enables SVA, the process will still allocate a PASID that can
-be used for any other devices accessed by the same process after a
-successful call to iommu_sva_bind_device().
-
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
-Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
----
- drivers/iommu/iommu-sva.c | 33 ++++++++++++++++++++++++++++++++-
- drivers/iommu/iommu.c     | 21 ++++++++++++++-------
- include/linux/iommu.h     |  8 ++++++++
- 3 files changed, 54 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/iommu/iommu-sva.c b/drivers/iommu/iommu-sva.c
-index 9827cb804363..cf837fd1cc3e 100644
---- a/drivers/iommu/iommu-sva.c
-+++ b/drivers/iommu/iommu-sva.c
-@@ -29,7 +29,7 @@ static struct iommu_mm_data *iommu_alloc_mm_data(struct mm_struct *mm, struct de
- 	iommu_mm = mm->iommu_mm;
- 	/* Is a PASID already associated with this mm? */
- 	if (iommu_mm) {
--		if (iommu_mm->pasid >= dev->iommu->max_pasids)
-+		if (dev->iommu && iommu_mm->pasid >= dev->iommu->max_pasids)
- 			return ERR_PTR(-EOVERFLOW);
- 		return iommu_mm;
- 	}
-@@ -156,6 +156,37 @@ struct iommu_sva *iommu_sva_bind_device(struct device *dev, struct mm_struct *mm
- }
- EXPORT_SYMBOL_GPL(iommu_sva_bind_device);
- 
-+/**
-+ * iommu_sva_bind_device_no_iommu() - Bind a process address space to a device without iommu
-+ * @dev: the device
-+ * @mm: the mm to bind, caller must hold a reference to mm_users
-+ *
-+ * Allow the use of shared virtual addressing on devices that transparently
-+ * use the CPU's page table instead of an IOMMU. A global PASID is allocated
-+ * in case the same process uses another device with an IOMMU later.
-+ *
-+ * Must be called from a driver that owns the device, typically from
-+ * ->mmap_prepare() or ->ioctl(). The iommu_mm is permanently bound to the
-+ * mm and does not need to be freed separately.
-+ *
-+ * On error, returns a negative error number, or zero on success.
-+ */
-+int iommu_sva_bind_device_no_iommu(struct device *dev, struct mm_struct *mm)
-+{
-+	struct iommu_mm_data *iommu_mm;
-+
-+	if (dev->iommu_group)
-+		return -EINVAL;
-+
-+	mutex_lock(&iommu_sva_lock);
-+	/* Allocate mm->iommu_mm->pasid if necessary. */
-+	iommu_mm = iommu_alloc_mm_data(mm, dev);
-+	mutex_unlock(&iommu_sva_lock);
-+
-+	return PTR_ERR_OR_ZERO(iommu_mm);
-+}
-+EXPORT_SYMBOL_GPL(iommu_sva_bind_device_no_iommu);
-+
- /**
-  * iommu_sva_unbind_device() - Remove a bond created with iommu_sva_bind_device
-  * @handle: the handle returned by iommu_sva_bind_device()
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index b486b8bbd1fc..1470bb9c1ca8 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -3827,17 +3827,24 @@ EXPORT_SYMBOL_GPL(iommu_detach_device_pasid);
- ioasid_t iommu_alloc_global_pasid(struct device *dev)
- {
- 	int ret;
-+	unsigned int max_pasid;
- 
--	/* max_pasids == 0 means that the device does not support PASID */
--	if (!dev->iommu->max_pasids)
-+	if (!dev->iommu) {
-+		/* no IOMMU but capable of enqcmd/st64bv0: pick any PASID */
-+		max_pasid = IOMMU_PASID_INVALID - 1;
-+	} else if (dev->iommu->max_pasids) {
-+		/*
-+		 * max_pasids is set up by vendor driver based on number of
-+		 * PASID bits supported but the IDA allocation is inclusive.
-+		 */
-+		max_pasid = dev->iommu->max_pasids - 1;
-+	} else {
-+		/* max_pasids == 0 means that the device does not support PASID */
- 		return IOMMU_PASID_INVALID;
-+	}
- 
--	/*
--	 * max_pasids is set up by vendor driver based on number of PASID bits
--	 * supported but the IDA allocation is inclusive.
--	 */
- 	ret = ida_alloc_range(&iommu_global_pasid_ida, IOMMU_FIRST_GLOBAL_PASID,
--			      dev->iommu->max_pasids - 1, GFP_KERNEL);
-+			      max_pasid, GFP_KERNEL);
- 	return ret < 0 ? IOMMU_PASID_INVALID : ret;
- }
- EXPORT_SYMBOL_GPL(iommu_alloc_global_pasid);
-diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-index ef5043752a36..64aaec87b671 100644
---- a/include/linux/iommu.h
-+++ b/include/linux/iommu.h
-@@ -1663,6 +1663,8 @@ static inline u32 mm_get_enqcmd_pasid(struct mm_struct *mm)
- void mm_pasid_drop(struct mm_struct *mm);
- struct iommu_sva *iommu_sva_bind_device(struct device *dev,
- 					struct mm_struct *mm);
-+int iommu_sva_bind_device_no_iommu(struct device *dev,
-+				   struct mm_struct *mm);
- void iommu_sva_unbind_device(struct iommu_sva *handle);
- u32 iommu_sva_get_pasid(struct iommu_sva *handle);
- void iommu_sva_invalidate_kva_range(unsigned long start, unsigned long end);
-@@ -1673,6 +1675,12 @@ iommu_sva_bind_device(struct device *dev, struct mm_struct *mm)
- 	return ERR_PTR(-ENODEV);
- }
- 
-+static inline int iommu_sva_bind_device_no_iommu(struct device *dev,
-+						 struct mm_struct *mm)
-+{
-+	return -ENODEV;
-+}
-+
- static inline void iommu_sva_unbind_device(struct iommu_sva *handle)
- {
- }
--- 
-2.56.1
-
+Acked-by: William Breathitt Gray <wbg@kernel.org>
 
