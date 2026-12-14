@@ -2,103 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2068606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB60D60A380A
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 02:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KRW34gs7;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UvMGD10T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IZxCmpMA;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcFL/J71
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Kz1ZIVfu5g2mJXPJzyL2MYY/orppNNBzi98NnjErXis=; b=KRW34gs79OWE+V
-	G+wjiUvhLPTLo8+PQAndFUvmztKiEtmx4UTn+0SW6HJeRF6LQ47RJ5jmeu9NCXW5ji8RM7c1ZrFco
-	Hc2GrBk/ftdWgaPOHsySOjydmcLdAdTGdDrQcG4LIR9Rq5oiQqR6a7+vCwRBJjapSUQqJKz7Umg6G
-	RWbImP0SPEtXk5hdAClryzvYjjKP4Jkpo3JnY+9UaKqAqL+XOSs/HThz2Ykn+njKU7RCye7M1fYjj
-	B8qZGKJqLYw1nX5COkC7lIk3Kbn8uEt2rvzRGDecfDEHVcXcd9wRXoJX/gkRsR+16pFoXIruYPH1V
-	VUP9GqiNUfaV1wfQNXLA==;
+	List-Owner; bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=; b=IZxCmpMAS9X4Li
+	H0uiPr+wceL7q96GqtRWhhhlcUrahpQ4+td6VLBZ1MDi5q38XNw3tSG/zI58GJsxmgr7mchtY2/yS
+	1N4RY6+XYPauT9mXVZTpt3scblnI7DOKJzxwZrdS9aRmsHbFVQyC/aUoUsSDHuRl8hr9mBPmWsAER
+	dhVUtr2ZyTmsimTIU5W4FFqtLcVF7HOSN2PicDej7rsOHwO4Kh1noYC6Ef2lFeBkpXtgXSmmsivfR
+	6ccBr+sevvwI+tI8CZsO7ImyqCiB4XEixxTFwvqrACICc6f0XQxyUOLPW6vVjECPBJf8YLXnQo+6g
+	GUp1qcOooLqK/DR9Blhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvdU-0000000612W-0e55;
+	id 1xcvdU-0000000613R-1u9C;
 	Mon, 14 Dec 2026 02:17:56 +0000
-Received: from mail-oa1-x29.google.com ([2001:4860:4864:20::29])
+Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvdF-000000060pa-3veX
+	id 1xcvdI-000000060tY-3UUq
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 02:17:43 +0000
-Received: by mail-oa1-x29.google.com with SMTP id 586e51a60fabf-4a85c656c58so1436754fac.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 18:17:41 -0800 (PST)
+	Mon, 14 Dec 2026 02:17:46 +0000
+Received: by mail-ot1-x332.google.com with SMTP id 46e09a7af769-843b6f8e2c7so3166302a34.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 18:17:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214661; x=1797819461; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797214664; x=1797819464; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Kz1ZIVfu5g2mJXPJzyL2MYY/orppNNBzi98NnjErXis=;
-        b=UvMGD10TW8/HbbSZ2LxYNOlMHe/SputStOPqBzDRJ0B6F1Q5AbihgcJGHePEb3queS
-         3u/U4RIlqrtn5M++iqehci88EjAhCK1xysxz3Kx2mj5d8xU00qJmq6VhoraYVgBb4e60
-         qWTMR0/U0UMcH7ZH0wSq+nCHO+TPeL433zfDt/I+k2lZe9RAM5uuXZB7hLIswM2azpak
-         QBmmT56HA8HBEkCDj949ny7UzvJC9IaodPim2e0jApsawRLGaEU01XC66ocFEKGywlIQ
-         zHvkEtvCNrhzGcD0X/iTS4fxE4B+VFzbaPLpO8NTffDeEEVQbmZe5NXBBP0GIna1B52o
-         2Awg==
+        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
+        b=YcFL/J71L3gOSTvCxdCjJj2uWrVf8bd7f9Iw//uuKD3oWPaVa7jI1SWfFUlIqVbphO
+         O0qlgRa3FyI0fDMsHmDvabY6jFKn9ew29OaQKkp1ONfNPHJDm/TwvsHzNCPo0RuHlIcX
+         oRtGZ5XnPEgrPZFm3iaZSsc7QCO4h/QX5D3T+9Wohj8VptJOloSdgZklTRPLih4KDm6E
+         yglKmEsuh+muEpsRga5FzpEwrwEPkDpyK6c53pxB3hqPPwU6UeEqmDpMlTzXt8tHyhX0
+         2CeiJKxScVk5IBW+7UvG48kLoqVJjZsmSVnMd2zzKir8SyG7HEoWEIM+YWuwpR0aplEp
+         PDjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214661; x=1797819461;
+        d=1e100.net; s=20260707; t=1797214664; x=1797819464;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Kz1ZIVfu5g2mJXPJzyL2MYY/orppNNBzi98NnjErXis=;
-        b=IIdBCevsrBTvMtmLdDQD2xursG1z6Jeh0/8knmhX9W5ojFLFBqdGzbJnQHXLz2SDYu
-         jmHTOjT/k86TFRn2HUGaK6ijTQ/d7zfyGd7VGAlDG9UGO8OA6QqCldikTVW93y3Djbft
-         8YlQPSntwqCKna5PKnaXFx4N9ntH2dbMzK//foM+fdlZ+Ebq/68RUs/SHME8i0fqOp1u
-         QvFqqzRqZ0KP6wZYQ/pnrdn0bqeLL387XAjpORoGk9nFYXJJyypGMD30jTuFDDm5O+Jo
-         P9km+BOYJumLzB8lxczje3TCCw7aQL0wcUGPJ1THRpGSoEI4BKISG9s1k9//F57qTFBZ
-         2OKg==
-X-Forwarded-Encrypted: i=1; AL+hErEebmGe6AmmXWtrKrWS9o8ItAtZyZ71705OY5Ot8MwTqjLSSwa3OfDPZ3fXo+FPYt09EjEUWc0kreIJd/xmPhF9@lists.infradead.org
-X-Gm-Message-State: APuU4Z9KK93Q1s6sVfIwsb6xNpmbvZYXm2fWgFgBaG5MeMB53PoKMeBn
-	a1j8BudaXb8xDpjNAM2VWsljgtjGmLEIttqrq9c3ht5nKm8tc3Ril/cV
-X-Gm-Gg: AZFdTZcFAp7Ez8zB7/XE0p9HvIS9PsELsR8g6QdC5FUeM6K3LjkaA8dGgzWgLcfT2NK
-	GKi1ig8vUi9/1phFzydGzhrAwTWRzFd79eMQkYFZJ4aYwhYX1wiC0sGBLqcgQ9HSb8s9MmwVfJS
-	OMc7DN5thCTsCSF2L7cf2QHdyDE4iBAYzV/9Gnw4k+2ScioIoCkmLpnXJtKw/BWNxTP+Wm5xaBq
-	eE9g5v+1E5iVcrMyWcXUfrNublygrheGJD3zwcAwHGSDixbeYZqN2zTK1BKj3XhEI0UT/e+Rgec
-	9CgB0Krxm4scCml8PLYEnVkG1iDw7OUx4pEnGWOOIgcpjj4gG//NrJjsNHEh1VDeAPMlRM81b/U
-	H/QkZsCBGGLivHEx8YxYOm3YrOX6sgclQCwLf9QDy5rpwUe0iVkZNWSFZxG+M1d0jvSRIjbIvUC
-	Q1zZ2bpGiFLHvyueNp+r1FgbZfNz/P1vQwvDgIRpe9daAbeot1IqJsoLxyjcupWY224sBM94iwt
-	YCsNa7/fDU+YGF0K+Xb8Dr8vyJuMaWuxCOvVhixpddreT8Cos3ZYIb+5iWCZp8sGLOMhsFSbe3j
-	2X63Ba5vhp/NSL4L17rEZJcyZ2vOjbw+728WzyvngU3iDsaHUmEwQcRjjS7sCpU1idv8w95bFfd
-	Udhq0w51PNobZBQTcPHt1yslFWSh5drHlHICGxzgFG21y0UcwzrSfGq0qa+2Ggvm2WtL7rbnvwt
-	zYn+lrjr8qAEMiIkfmKdFibf6+8HRt4OLgLRm20AkmwG4JWdhsZGGl6lrX/OxKL55Wpuf1R9rdl
-	sv2KH6NLELuvUgkSkq7tihX
-X-Received: by 2002:a05:6870:9e07:b0:4ad:5cf0:aad8 with SMTP id 586e51a60fabf-4fe248c12aemr6221195fac.3.1797214660985;
-        Sun, 13 Dec 2026 18:17:40 -0800 (PST)
+        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
+        b=Rqq4cAx3reSvBmcaCmbvxPk/iMrBHA/H21JErLmdY6TX7yy5gzuDp8s1W+/Dcs/PQ6
+         Jq4/kFcTkdGa8osRHFf9HtJb5pxNHyIikA8e6zZf0JltFBf30Gp2O4+CNqset+NKj++y
+         CbYL4JYkYunwDJ/0up+Boxin0Le1GfAwTRs5+dNuGCmL4sYoUVgFwDO1Gwdv8R6fMKhG
+         jewZvd5+ZfYpDClkSZ27IQOWe1S3hYd6qylhm7xY7btLlX89SaYkbzHlkyKxrayhi+W4
+         r4E/XhkcpWAjz9Nxa5cR+NmVeBJeLSijdTAjb3Lt9dRGKW6iz8OEKHW90aU7HVOVDkPa
+         7b+A==
+X-Forwarded-Encrypted: i=1; AL+hErFGKvy34w7cxSSBB+xmtYaXk5DlK6RQnPz3IlfSQMy+x3NQbtP4uMZALS1wMQWj6hg8rwEpIRbbe8P8vwWs6s4i@lists.infradead.org
+X-Gm-Message-State: APuU4Z+VcPMKNy8baj3KCRB8lyRYgsJiuuukDcmyye1DV75vvl30rE0e
+	NFSiL3z0uVYbYbT96TkyD0HsmJpMvxDnJR+dHzBkfYKxYlBqm6K3/+Dv
+X-Gm-Gg: AZFdTZcrqFsRls7DPd6tNV+XqIbYKFa2Ct/zlfp7ceFLCAd9NTG2Y9kofMkeQoQGH1d
+	NFt3NPbZYN4wUYR2YCKfwbIDsgBLa+1tYgvPnEs3/0smbIQnqnTrTOimcCF1YvkZo9HDq6GxhIO
+	8QgmtmVdrzUV3P6CKm9tdyheDOOaT297tCz2gZKPQn/SRm8+5o16pWO2eL8FafWeSOCTWa2wzI9
+	0FZk6MsxZLvr1S3aNiUtGJjV13vV4w/ACQJnooRceYdpKWH99JRodldCROMshLaS4wF5waPDDUY
+	s4yboyiUCdfZMTI8wXX121HFhEi5EvVEFkHKyMuw/u94NT9NoDE1O0IK5sFWqT6ZQYsR3t/wu0B
+	ALN87LuNqwfJSIGqVt6+KO9+FSb+TPOAFJ50jXXPYxwCHfDarfi9BmlNSKYZpX478O+kLfusQv5
+	90rpdfpUYWlqCEC5jEO3V5n/zAEi155Egtg7lTA8iGLg7WnVdbRtQIn0fGV7KChTpbivFvHdH//
+	U/FZkSSdWISrFKB0p2+pWA9NsUORc2uHbCLQlRxqQKafV/ePpJWhPoQ3dfk6mugVcMofJ3XEwng
+	F5DqWBBod1o6r9dcdwtATOU6RwL8KwrUIpeVMXMgZwfGbbdpea6eRvzwqr71Z6UOFgUSknE0zkJ
+	rigs/KySCLNtURBs1l8tWYlcin33YfU+Z3RVHFggO/7WxQGUgnjSbeEm/ab0XJe9FxSadl3psMF
+	HlkKjqLmDhqlQPq8WPiYZyPHA2H3inKqNOok8WX8q7KoSj3+ZPifPTTwzQG6CPUbYcFHoPvQLCr
+	V4=
+X-Received: by 2002:a05:6820:2016:b0:71b:7deb:6531 with SMTP id 006d021491bc7-71c623939famr5296834eaf.22.1797214663706;
+        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.40
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:17:40 -0800 (PST)
+        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 13 Dec 2026 19:17:10 -0700
-Subject: [PATCH v3 11/19] i2c: cadence: Restore dividers only for a
- prepared clock increase
+Date: Sun, 13 Dec 2026 19:17:12 -0700
+Subject: [PATCH v3 13/19] i2c: rk3x: Restore dividers only for a prepared
+ clock increase
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-submit-clk-parent-abort-v1-v3-11-c1028917ac0d@gmail.com>
+Message-Id: <20261213-submit-clk-parent-abort-v1-v3-13-c1028917ac0d@gmail.com>
 References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
 In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Wolfram Sang <wsa@kernel.org>, 
- Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
- linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org
+ Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
+ Max Schwarz <max.schwarz@online.de>, linux-arm-kernel@lists.infradead.org, 
+ linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_181742_033975_C67F54BF 
-X-CRM114-Status: GOOD (  18.49  )
+X-CRM114-CacheID: sfid-20261213_181744_933066_13209DA9 
+X-CRM114-Status: GOOD (  17.63  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,118 +118,86 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If the controller rejects a faster input clock or an earlier notifier
-vetoes the change, the abort handler can still rewrite the control
-register. Writing the cached value can clear HOLD during a repeated
-start or replace the live slave configuration with master settings.
+When a clock rate increase is vetoed before the controller programs
+its dividers, ABORT still enables the peripheral clock and rewrites
+the tuning and divider registers. An earlier notifier may have vetoed
+the change, or this driver may have rejected the proposed timings.
 
-Reserve the change before installing the faster clock's dividers and
-release the reservation if the calculation fails. Restore the old
-dividers only on the matching abort. If the controller has suspended
-in the meantime, restore the cached dividers for runtime resume.
+Record the change only after validating the timings and before
+programming the new dividers. Restore the old settings only for its
+matching ABORT. Keep an enclosing change's dividers in place across
+nested notifications.
 
-Fixes: 8b51a8e64443 ("i2c: cadence: Implement save restore")
-Cc: Michal Simek <michal.simek@amd.com>
+Fixes: 249051f49907 ("i2c: rk3x: handle dynamic clock rate changes correctly")
 Cc: Andi Shyti <andi.shyti@kernel.org>
 Cc: Wolfram Sang <wsa@kernel.org>
-Cc: Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Doug Anderson <dianders@chromium.org>
+Cc: Max Schwarz <max.schwarz@online.de>
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-i2c@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/i2c/busses/i2c-cadence.c | 38 +++++++++++++++++++++++++++-----------
- 1 file changed, 27 insertions(+), 11 deletions(-)
+ drivers/i2c/busses/i2c-rk3x.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
-index 0c6887da47d1..36735b55c5ff 100644
---- a/drivers/i2c/busses/i2c-cadence.c
-+++ b/drivers/i2c/busses/i2c-cadence.c
-@@ -180,6 +180,7 @@ enum cdns_i2c_slave_state {
-  * @bus_hold_flag:	Flag used in repeated start for clearing HOLD bit
-  * @clk:		Pointer to struct clk
-  * @clk_rate_change_nb:	Notifier block for clock rate changes
-+ * @clk_guard:		Clock change that installed temporary dividers
-  * @reset:		Reset control for the device
-  * @quirks:		flag for broken hold bit usage in r1p10
-  * @ctrl_reg:		Cached value of the control register.
-@@ -210,6 +211,7 @@ struct cdns_i2c {
- 	unsigned int bus_hold_flag;
+diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
+index 9ec3beced9f9..7adeba691168 100644
+--- a/drivers/i2c/busses/i2c-rk3x.c
++++ b/drivers/i2c/busses/i2c-rk3x.c
+@@ -179,6 +179,7 @@ struct rk3x_i2c_soc_data {
+  * @clk: function clk for rk3399 or function & Bus clks for others
+  * @pclk: Bus clk for rk3399
+  * @clk_rate_nb: i2c clk rate change notify
++ * @clk_guard: clock change that installed temporary dividers
+  * @irq: irq number
+  * @t: I2C known timing information
+  * @lock: spinlock for the i2c bus
+@@ -202,6 +203,7 @@ struct rk3x_i2c {
  	struct clk *clk;
- 	struct notifier_block clk_rate_change_nb;
+ 	struct clk *pclk;
+ 	struct notifier_block clk_rate_nb;
 +	struct clk_notifier_guard clk_guard;
- 	struct reset_control *reset;
- 	u32 quirks;
- 	u32 ctrl_reg;
-@@ -1330,7 +1332,9 @@ static int cdns_i2c_setclk(unsigned long clk_in, struct cdns_i2c *id)
- 	ctrl_reg |= ((div_a << CDNS_I2C_CR_DIVA_SHIFT) |
- 			(div_b << CDNS_I2C_CR_DIVB_SHIFT));
- 	id->ctrl_reg = ctrl_reg;
--	cdns_i2c_writereg(ctrl_reg, CDNS_I2C_CR_OFFSET);
-+	/* A suspend between PRE and ABORT leaves the write to runtime resume. */
-+	if (!pm_runtime_suspended(id->dev))
-+		cdns_i2c_writereg(ctrl_reg, CDNS_I2C_CR_OFFSET);
- #if IS_ENABLED(CONFIG_I2C_SLAVE)
- 	id->ctrl_reg_diva_divb = ctrl_reg & (CDNS_I2C_CR_DIVA_MASK |
- 				 CDNS_I2C_CR_DIVB_MASK);
-@@ -1360,9 +1364,6 @@ static int cdns_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 	struct clk_notifier_data *ndata = data;
- 	struct cdns_i2c *id = to_cdns_i2c(nb);
+ 	int irq;
  
--	if (pm_runtime_suspended(id->dev))
--		return NOTIFY_OK;
--
+ 	/* Settings */
+@@ -932,6 +934,9 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
+ 
  	switch (event) {
  	case PRE_RATE_CHANGE:
- 	{
-@@ -1371,28 +1372,43 @@ static int cdns_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 		unsigned int div_a, div_b;
- 		int ret;
- 
--		ret = cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b);
-+		if (pm_runtime_suspended(id->dev))
-+			return NOTIFY_OK;
++		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
++			return NOTIFY_STOP;
 +
-+		if (input_clk > ndata->old_rate) {
-+			if (!clk_notifier_prepare(&id->clk_guard, ndata))
-+				return NOTIFY_STOP;
-+
-+			ret = cdns_i2c_setclk(input_clk, id);
-+			if (ret)
-+				clk_notifier_complete(&id->clk_guard, ndata);
-+		} else {
-+			if (clk_notifier_is_prepared(&id->clk_guard, ndata))
-+				return NOTIFY_STOP;
-+
-+			ret = cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b);
-+		}
- 		if (ret) {
- 			dev_warn(id->adap.dev.parent,
- 					"clock rate change rejected\n");
+ 		/*
+ 		 * Try the calculation (but don't store the result) ahead of
+ 		 * time to see if we need to block the clock change.  Timings
+@@ -942,18 +947,24 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
  			return NOTIFY_STOP;
- 		}
  
--		/* scale up */
+ 		/* scale up */
 -		if (ndata->new_rate > ndata->old_rate)
--			cdns_i2c_setclk(ndata->new_rate, id);
--
++		if (ndata->new_rate > ndata->old_rate) {
++			if (!clk_notifier_prepare(&i2c->clk_guard, ndata))
++				return NOTIFY_STOP;
+ 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
++		}
+ 
  		return NOTIFY_OK;
- 	}
  	case POST_RATE_CHANGE:
-+		clk_notifier_complete(&id->clk_guard, ndata);
-+		if (clk_notifier_is_prepared(&id->clk_guard, ndata) ||
-+		    pm_runtime_suspended(id->dev))
++		clk_notifier_complete(&i2c->clk_guard, ndata);
++		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
 +			return NOTIFY_OK;
 +
- 		id->input_clk = ndata->new_rate;
  		/* scale down */
  		if (ndata->new_rate < ndata->old_rate)
- 			cdns_i2c_setclk(ndata->new_rate, id);
+ 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
  		return NOTIFY_OK;
  	case ABORT_RATE_CHANGE:
 -		/* scale up */
 -		if (ndata->new_rate > ndata->old_rate)
-+		if (clk_notifier_complete(&id->clk_guard, ndata))
- 			cdns_i2c_setclk(ndata->old_rate, id);
++		if (clk_notifier_complete(&i2c->clk_guard, ndata))
+ 			rk3x_i2c_adapt_div(i2c, ndata->old_rate);
  		return NOTIFY_OK;
  	default:
 
