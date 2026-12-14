@@ -2,77 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A650606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2A5606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:15:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IJQInFDa;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=v7HJW9pA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DGY5h3Ye;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XQ6wWO4E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:CC:To:Subject:From:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BM7jMJL+46K9VBgAqJ8mjaRXJrFSDZ8Mcuz2uyJjWYM=; b=IJQInFDagMYOcY
-	SwNrQWsSAzE9OqzSpMg/wJCSIacQ77vQ4H6wQlunISnYBovzEbMh+ow71TEEA4BPnwAb+y6omBxKM
-	pero6JAv0CMlLJs1215RvB6M8UGm/9YWYWIDWYFADCMswPPwLwvZH/WEtMp+ZD1UfFkPWbeVa7/p0
-	lkYRr8euKzfNYOyYDlSoeVVxuGTNPyPXbbudwoipWN4yRBz6/+ExyE/LlDDd+qXtTPT2rdW11I7Lp
-	TtsnkVEzttYMF7ka5ZgGtRkZM77BqLkqwfY6ZX5PO3t/1yz00YIfsiPNsBztIDFRdMDLBQuzYjshq
-	KkFb45n/9IbnrAcHxjhA==;
+	List-Owner; bh=h8E8cIN0gpCE8CcxPIdNvuE1+bC4Zxah5yrBKTYWoY0=; b=DGY5h3YeFJy9Xs
+	6eJBdKbGP0UPUKd/+g7nPHrG5TEFRngsEQ4iuyEHK7+g6M8NaLA9ax6eFV7YH98GvYiQM8rAZW+66
+	vRhfotOQRZtbpEKsTo9dDaVhZu27AjcevEZN4YFLpkS/KDKhOryDz+Q1qD4YyO5SR3/5WsBxzJmCZ
+	3ztNhmDSx00m7vdsnrwY+PnNm16uxDJPiICm4A5Uhv3KaJG7QJU52QbiaU8+JGl0WaxRCCKaBzNiG
+	mKr/n/mhC6+XAdJpvNj8pwY72h0qjE++juWMpXZM5qlgrd3yTgzXIm8DD9BwrT0QBCDT1UV49Oo2V
+	gTwImDngONgM/B0mshsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7ij-0000000807C-0W0c;
-	Mon, 14 Dec 2026 15:12:09 +0000
-Received: from 10.mo545.mail-out.ovh.net ([87.98.138.33])
+	id 1xd7le-000000080LZ-2bCc;
+	Mon, 14 Dec 2026 15:15:10 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7ie-0000000805a-2B1T
+	id 1xd7lb-000000080Ky-3m2O
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:12:07 +0000
-Received: from ex.mail.ovh.net (unknown [10.111.182.86])
-	by mo545.mail-out.ovh.net (Postfix) with SMTP id 4jp3Yp3Hb1zB5pj;
-	Mon, 14 Dec 2026 15:11:58 +0000 (UTC)
-Message-ID: <848a712e-c957-4bbd-a278-96c7eead57bb@aliel.fr>
-Date: Mon, 14 Dec 2026 16:11:56 +0100
+	Mon, 14 Dec 2026 15:15:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797261305;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=h8E8cIN0gpCE8CcxPIdNvuE1+bC4Zxah5yrBKTYWoY0=;
+	b=XQ6wWO4EeSuj4Scyivn09GaHQT5eRJ8chxTzb/ZuYyD7jSvYPDBffcsAewBZjF89QQg5ce
+	mLe2gR5fHTv9xjxjhOTlyrbBHUstNR2Qbm8U8s1WNoU8uYMeIeNsooTuOBSSAkWrYm1nZJ
+	rC7TU+WVUVa386M+EZ7Clt8jh0kCeGw=
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com
+ [74.125.82.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-359-e-XPIzB3NSaXGRp_tspDjA-1; Mon, 14 Dec 2026 15:15:02 +0000
+X-MC-Unique: e-XPIzB3NSaXGRp_tspDjA-1
+X-Mimecast-MFC-AGG-ID: e-XPIzB3NSaXGRp_tspDjA_1797261302
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f27b91so4050735c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 07:15:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797261301; x=1797866101;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h8E8cIN0gpCE8CcxPIdNvuE1+bC4Zxah5yrBKTYWoY0=;
+        b=wFbd5pur5KJs5x7mODG6SECRuoHBEY0ABXPUpHQjXKJLYXhoNx9lt8UNyvECEx+8rK
+         rZEB5HgnBTELW/w0fMAgf5q3yeOlZRGVMSochvL7e7CW4/JRCpgsuo2fel2b1NRnSG8p
+         WgUAW73h4HDRh2XmI+iqGFaIXyH2knBoEz69rrlj0l9rsbUpkZf4bdB4jBkRGBLfb1gn
+         yan+sgz5IcXwnM8CZGXUnR7VJ3ghrEuoVUl0T0XtXzN/btlkoyDgWqXMEXtG5mXwggU2
+         f9pQj/jVLA4loGjTmEohzHKijXLtt/NSlNSDtVYw3pUkmql933Ka8Wae1d6kS2O5nszr
+         pFGw==
+X-Forwarded-Encrypted: i=1; AL+hErFdU+O2uipWLQRXNPm1/DOcJzdM5qc6xL9FXAtuHDFKfHfm69Nlk5B0i0crwBHrJo3YGp6BhqSFi+lkVwBDEz+u@lists.infradead.org
+X-Gm-Message-State: AB4q+uFTw2UeQrLINJHThZoqAcTiqpW+6DU0jNl8sv0uoTi1CveqIqPb
+	+UW4+xrZCRDWPuxwlmOtQ4tIXPCgXVl2HWBisE/32U4Qwozqm0efIl+W4C3GZZGWhj1PD52dqHO
+	25RGyOPkRdrG28Zbfi8V1L9iJzYjYVeDURcI8fRXlqK69nlM5QTfSJRoLl8PDNEZatOlHX5da7i
+	f5qLCK14fQTus5YxMRbdkHZkhLh+QsGn4SUcqg2BgqUUTlimPWYRY=
+X-Gm-Gg: AZFdTZc61gn+dKNdI37/McJjt41VbI/eS7VwPuJGccW/euCHpcMdBSfaDHV6M72/3Uv
+	Iug2rG3KScOO3StnI8ARtyjratYaWp5LsVHNQHhWPqaKTHEw0FFFlMtE6flJ+5QbpUa160OuYju
+	n9H9hGBDPxZJXaviJgIeLPnM4Osx4dqZXhkuW0ti8EPjyA9x1RU+QMR5WD194EucuNjr8=
+X-Received: by 2002:a05:7301:1f01:b0:389:ab49:60cf with SMTP id 5a478bee46e88-389fc98a332mr7166522eec.30.1797261301525;
+        Mon, 14 Dec 2026 07:15:01 -0800 (PST)
+X-Received: by 2002:a05:7301:1f01:b0:389:ab49:60cf with SMTP id
+ 5a478bee46e88-389fc98a332mr7166503eec.30.1797261300839; Mon, 14 Dec 2026
+ 07:15:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Subject: Re: [PATCH RFC/RFT v2 04/18] clk: meson: gxbb: enable rate setting
- for HDMI PLL
-To: Chuan Liu <chuan.liu@amlogic.com>
-CC: <linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>, Neil
- Armstrong <neil.armstrong@linaro.org>, Jerome Brunet <jbrunet@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Kevin
- Hilman <khilman@baylibre.com>, Martin Blumenstingl
-	<martin.blumenstingl@googlemail.com>, Jian Hu <jian.hu@amlogic.com>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
-	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
- <20261212-aml_pll_clock-v2-4-e23b60e8a3d8@aliel.fr>
- <c786ce18-b296-4908-9e39-9fdd03d55ef3@amlogic.com>
-Content-Language: en-US
-In-Reply-To: <c786ce18-b296-4908-9e39-9fdd03d55ef3@amlogic.com>
+References: <CAL2CeByu46f48j8O9=237fvhpPUCsKjOZkFuuHU3xrr3wVF5Eg@mail.gmail.com>
+ <20261126161526.1745191-1-jhladky@redhat.com> <179717324358.1220243.9439684244441016182.b4-ty@kernel.org>
+In-Reply-To: <179717324358.1220243.9439684244441016182.b4-ty@kernel.org>
+From: Jirka Hladky <jhladky@redhat.com>
+Date: Mon, 14 Dec 2026 16:14:47 +0100
+X-Gm-Features: Aa3M54riM25WzMuux-k3CjEZccVusbkHAezp6Zm0D-4S3bUtyPc8zGDy-RLaKiA
+Message-ID: <CAE4VaGDYcAWRrBbmdTJU=hduJ0XNgY0y1aqp6aMR=XwY59Tbgw@mail.gmail.com>
+Subject: Re: [PATCH v4] arm64: clear_user: keep alignment padding out of the
+ zeroing loop
+To: Will Deacon <will@kernel.org>
+Cc: catalin.marinas@arm.com, mark.rutland@arm.com, kernel-team@android.com, 
+	kristina.martsenko@arm.com, luyang@redhat.com, dockseed@proton.me, 
+	jmario@redhat.com, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: TgrOaxKY9GGYin_TgSATsoe03L_R_r9x79hb7nljiNg_1797261302
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: CAS7.indiv.local (172.16.1.7) To DAG11EX2.indiv.local
- (172.16.2.112)
-DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
- c=relaxed/relaxed; t=1797261118; h=from:to:subject:date;
- bh=/JNpKHud3Y5c/uQPMiz68CUwh8XjV9P6g71jlafshdI=;
- b=v7HJW9pAyE98eFHX+GGAJSmA0n4iZrcH4G25tJ3TBxzUzkisCHkDR4crVjNm0M//jK1fxCJqy9621jaI4CA84DWe/KJcxovkmI40wwrI4iagsHa1Uv6vf5sWcGhtfBQQiXpEmAvfbhD5DuYiFd3UgROqlolRRjKzTcayHHNegFwrY/+D8ES4fThDgVDVX3rABkUw/H9IxuTu3sZSLSGsW3V4xe2YwazB3nrSr8gB5Ic7DUfK1ZPKmjTCS9g+kVmPN+uBNKNerG2Hec0W67bjigJk6X9lvq0ehsquRJq61jB9Yridp8HvAxODNJOF7pRQ26adTuPdwH45/lYM5lIy1w==
-x-ovh-tracer-id: 522136084394413550
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGCMuz7nK50TLwOtXpMflkIQfBlgmAfOJK4l97eWyWIYh7sl9Fsi3BvVirSdpKfrMDQF07X5UbfVgailDn0JBN4Fxd1a4RrKHC+rW1G4wMN1JgWsbru/QY2h6f7Wr3F0rUkbVOp5FBupSYEvAJIzqW5JGDsvV9FHjSALYg9h254H7LsSwEZJM0Of0ckWuFVIWnjMc4L8gnCpwFF2cgkaRJtHn2DkD5GlhvSs6g1lbtdtUkUSAicSbR13kW2bJheIPlQVrG2xFvq9KGPACzHmRtWPZPomokG8CblFUIBDwekBWPKplR8Rfb+w4admzww+Y+igJ6m3/y4pfsE6YNW7yMamlNOnU1qRadGmC+/p2yH2Vul91LrP/JbJgDk+7cwdvgp6K6K28KRknraUohaBo7Sd3Wm412at2yuywL/fgdEg+38ZRH4RuRv7SqgBQnK4uKknl0A3LU8Hq2WVTtP5DVJen5jXbAZdZgSHcc8mwGTtkKR4faUc/4C2k3sWntGgs+Sk3vVPUkPGtFl9n5hMr3d9e/rwJ3NKzBJzPrs8/daPMzvkOkIuwvNWgvNvcdi/E2/itrLXbxAZ+r+rIyiHYy0yjCaIxGGniiCR7zv5BQcka/tGH+OvOU8NzEtVCVWCkuxRVsBhWKoFpBlCJQWr1LT7r9j4QOQ03fG9xMZgUQwFA
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_071204_700129_A1CA1BD6 
-X-CRM114-Status: GOOD (  16.68  )
-X-Spam-Score: -1.7 (-)
+X-CRM114-CacheID: sfid-20261214_071508_009102_7FC04C6A 
+X-CRM114-Status: UNSURE (   9.36  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,94 +108,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 15:12, Chuan Liu wrote:
-
-Hi Chuan,
-
-Thank you for your feedback and your help on this series.
-
-> Hi Ronald,
->=20
-> On 12/13/2026 4:45 AM, Ronald Claveau wrote:
->> Currently, the GXBB HDMI PLL and its output dividers are registered
->> with read-only operations, leaving HDMI clock configuration to the
->> display driver via direct register writes.
->>
->> Configure the multiplier range, initialization register sequence, and
->> `frac_mode` parameter for `gxbb_hdmi_pll_dco`, and switch it along with
->> the `hdmi_pll_od`, `hdmi_pll_od2`, and `hdmi_pll` dividers from read-onl=
-y
->> to read-write clock ops.
->>
->> Also drop `CLK_SET_RATE_PARENT` from the output dividers so they can
->> scale independently without always propagating rate changes up to the
->> DCO.
->>
->> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
->> ---
->> =C2=A0 drivers/clk/meson/gxbb.c | 37 +++++++++++++++++++++++++++++------=
---
->> =C2=A0 1 file changed, 29 insertions(+), 8 deletions(-)
->>
->> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
->> index 69ba06c367f2..e33d35505692 100644
->> --- a/drivers/clk/meson/gxbb.c
->> +++ b/drivers/clk/meson/gxbb.c
->> @@ -233,6 +233,18 @@ static struct clk_regmap gxbb_hdmi_prediv =3D {
->> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
->> =C2=A0 };
->> =C2=A0 +static const struct pll_mult_range gxbb_hdmi_pll_mult_range =3D =
-{
->> +=C2=A0=C2=A0=C2=A0 .min =3D 53,
->> +=C2=A0=C2=A0=C2=A0 .max =3D 123,
->=20
-> Could you share where you got this parameter from? I may not be very
-> familiar with the background of these older SoCs, but the information I
-> have shows that the HDMI_PLL_DCO frequency range constraint for GXBB and
-> GXL is 3 GHz to 6 GHz. Converted here, it should be:
-> =C2=A0 .min =3D 125,
-> =C2=A0 .max =3D 250, /* HDMI PLL supports fractional, so 249 might be mor=
-e
-> appropriate here */
->=20
-
-The values come from meson_hdmi_pll_validate_params() in the DRM driver,
-where they are documented as "empiric supported min/max dividers". On
-GXBB, the DCO parent in CCF is hdmi_prediv, fed by hdmi_pll_pre_mult
-(fixed factor x2 on the 24 MHz xtal), so the DCO input is 48 MHz, which
-matches meson_hdmi_pll_get_m() ("The GXBB PLL has a /2 pre-multiplier").
-53..123 therefore gives 2.54..5.90 GHz. On GXL there is no
-pre-multiplier, the parent is the 24 MHz xtal, and the DRM range is
-106..247 (2.54..5.93 GHz).
-
->> +};
->> +
->> +static const struct reg_sequence gxbb_hdmi_pll_init_regs[] =3D {
->> +=C2=A0=C2=A0=C2=A0 { .reg =3D HHI_HDMI_PLL_CNTL3, .def =3D 0x0d5c5091 }=
-,
->> +=C2=A0=C2=A0=C2=A0 { .reg =3D HHI_HDMI_PLL_CNTL4, .def =3D 0x801da72c }=
-,
->> +=C2=A0=C2=A0=C2=A0 { .reg =3D HHI_HDMI_PLL_CNTL5, .def =3D 0x71486980 }=
-,
->> +=C2=A0=C2=A0=C2=A0 { .reg =3D HHI_HDMI_PLL_CNTL6, .def =3D 0x00000e55 }=
-,
->=20
-> Also the default timing of PLL configuration here is different from the
-> documentation I got.
->=20
-
-The values come from meson_hdmi_pll_set_params() and are the same in
-meson_venci_cvbs_clock_config().
-
---=20
-Best regards,
-Ronald
+On Sun, Dec 13, 2026 at 9:16=E2=80=AFPM Will Deacon <will@kernel.org> wrote=
+:
+>
+> On Thu, 26 Nov 2026 17:15:26 +0100, Jirka Hladky wrote:
+> > Commit fe59e0358d9b ("arm64: lib: Use MOPS for usercopy routines")
+> > restructured __arch_clear_user() and moved the loop alignment inside
+> > the function. In doing so, the loop label ended up in front of its
+> > own alignment directive:
+> >
+> >       1:      .p2align 4
+> >       USER(9f, sttr   xzr, [x0])
+> >       add     x0, x0, #8
+> >       subs    x1, x1, #8
+> >       b.hi    1b
+> >
+> > [...]
+>
+> Applied to arm64 (for-next/misc), thanks!
+>
+Thanks, Will! Glad to see it picked up, looking forward to the stable backp=
+orts.
 
