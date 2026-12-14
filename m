@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93503606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 23:38:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3C3606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 23:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EWF0H+UQ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=O+HhCANX;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=npOon3RM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gQmdHh8y;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=TlbvETs+;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=diY+DQcf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -15,79 +15,79 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Lme5GqeQf5PYSlGbaQ0V8tTLhFkAaxy38Gz2PHtcqe4=; b=EWF0H+UQsWEStoo+QamDlP14oO
-	6Cc5g+2LKKgcKiDSLCeDffhb722Hv6kxsmLFYp3tc70u/0PVjBBjTzdZZaJ/DiCXgh7IiOcZxTKm4
-	M15LZmohAQZZi4AGHJVYuSNiDlsyDoAw3cyrSZx5QqBwRrqJ7zKaSnLcE42oekWoDZWG90eUzgGS6
-	uXMcaQzzTTGIoIrSH0wjEPnM2QfAVlSn+R+bIqZOHLFAewOcWfJfyad8jXekKVWayjzFw/5Q2SwKq
-	nQDrBZWWXQWrHRk4bK5p0Zp5XkqTN2sWUwKIKrcPFzNHsfEAZR72035OhhO2zLA/ihvOIpT5VgF8m
-	5vLXDlLw==;
+	bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=; b=gQmdHh8yLnpRyroQTRUhKtOQ+N
+	/3hj08PT90pN2wrjQ1P4ATNNB4q5KDz9C5tnsxjt2WOZaE9IrnG3UNwjfddv6XjN7YfgOSROM4YdO
+	fAKiMG52NixtKwpddFICowaLgLuav/3NpVRlG25s+0g08j8AKCpD7bFJjUkNrDa89gq6PBoVsh0ot
+	fv/MzlNDOOKDCuh1yEm6VQLoQ5c/t8qcARJ1+SaSe1J6QmJO3DmO+PFPLrBNUxtSVH1g7ydI7K6E7
+	qg8kp31YIe2I6OMpNxJvqtCKUS+ijWWxiabbWa5DAh8v4k8Tw/TsRiXiVIgVuKxpD3sLxzJkwbi82
+	DR2cawSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFce-00000009CQW-1Pc5;
-	Mon, 14 Dec 2026 23:38:24 +0000
+	id 1xdFcn-00000009Cbr-43u4;
+	Mon, 14 Dec 2026 23:38:34 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFbh-00000009Awd-1p5P
+	id 1xdFbj-00000009Az3-10ty
 	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 14 Dec 2026 23:37:25 +0000
+	Mon, 14 Dec 2026 23:37:27 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Content-Type:Cc:To:From:Subject:
 	Message-ID:References:Mime-Version:In-Reply-To:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Lme5GqeQf5PYSlGbaQ0V8tTLhFkAaxy38Gz2PHtcqe4=; b=O+HhCANXvPy3ECyM5aqqpYACNZ
-	knyEdu0TIqJYZvTz36gdDWfCKpdFunn1kv+fs7bA4Hh9IBSB8fQA73L++uVwD8Yy2/R4Wde9cMqVG
-	A0j5fmHc3IMgwIuXhNu5Swl3JEMWBt/Jg3pgAnbRC36z5mmhl9nus3KDM2X1Cuz1QHKmsbir/B827
-	2xf+WwL6yAO3i5tUx7MACKdqWp5MLQm2PflrWlX1qIyoo9m4P3/PSQpgcpqQj5uO3lVBrkEyR482t
-	KVe3RKTfXv7XawfKmHf3byBhfJbCYJI6Td4JEQLqkPbDmFkuwPBKOrkii5V2WdzsyFVeSl8pdzbzc
-	+Esl35iQ==;
-Received: from mail-ot1-x348.google.com ([2607:f8b0:4864:20::348])
+	bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=; b=TlbvETs+8q3gQRSaicRg+sBkmj
+	d7qoTbkerTtryVrfmb3uSY3+itZi1DCovCrxgSPTpfoCDh7sQ1CcMAiATxeF3lk5zHUZMhNzjUpzY
+	CX5PnBIlTx7VjfNGe6KxrVGkAYn+hvyI0+rHNmS+YqOavdzhjV1olOxoVJNfCxPWM8lvMJj4w5Hqt
+	8Do9EJ5sQVeONdGcgGtEwUlpfmjfW2jyzP6PD5FxK1f8vPGOYZWQuMckgTYwlBabxCcCAA3nJafho
+	zcE3BB8uw/2/GrMjBieweqW3sEx7SHnWyr0ul77axsAnwqfqDn4Bh3GOS2NArNYLxNrXz6q0vLJ9A
+	4UStitCQ==;
+Received: from mail-dl1-f71.google.com ([74.125.82.71])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFbd-000000058N9-0xAm
+	id 1xdFbf-000000058Nv-3ApP
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 23:37:22 +0000
-Received: by mail-ot1-x348.google.com with SMTP id 46e09a7af769-85f37d25fa3so100354a34.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 15:37:19 -0800 (PST)
+	Mon, 14 Dec 2026 23:37:25 +0000
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b56c696405so415092c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 15:37:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291438; x=1797896238; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797291440; x=1797896240; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Lme5GqeQf5PYSlGbaQ0V8tTLhFkAaxy38Gz2PHtcqe4=;
-        b=npOon3RMnjScWCkLQXSYxC4/wlmu0/HC7qIOiVxipr/aBsSoR25sTfb/BdCQkalIB1
-         sV04Qur4tabsEM5uq/2kpW7pR+Gv+GfFXJQV+quEkU+dxjoOUZMMFB5TuGVaHyYJd1Ne
-         WlbHDzckA/x0Rpj3a/sZvcVpAJVYaQHaSIs+XmERx9Y6j4jTg+DFvy56ye04gML+kSMY
-         gepAWY7EeuZtS70EFD7AjN68GYNcZwy2G3Eh5bUvcobBijzFe6uhE32hQGNLmSrj5HSH
-         PSKwhryvr6bNOL3K43MjWS1jfvlihC8N4pMNpPokyjM90StgH6knNBBlySGhVNLipyOy
-         ZOzw==
+        bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=;
+        b=diY+DQcfttM4Yb3IiyJaZ5bITRg/qgVHdoh6lfX6M0ZxeDHp2HNN9Y9Wx9JUO/n9xC
+         rmCTeqYSbuUmQTPvTf2YJnkfkuWtM8boew0X/uKC6ua7SbLtl77IT+1hddAj63Ehdvs/
+         MVRNkF62pKzRkN1J3hfXkbAnO8hwz48x0s2S3cu3ODYAX1KWELeExwGQ7Qv50KEVfjf1
+         CReC3pFJ5eFcFUIKWXsP93u6f48zRCrace7DCnyaXgOKAVY2DPv2ndg2dCehzu6xo5Zv
+         bboNqVAp6m1mNxIKSiOOjwAjLUp2Da8Owgc5xZz4Qc4LyCO3Tl5sAGW1jEeCkR1o0wI2
+         hgpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291438; x=1797896238;
+        d=1e100.net; s=20260707; t=1797291440; x=1797896240;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Lme5GqeQf5PYSlGbaQ0V8tTLhFkAaxy38Gz2PHtcqe4=;
-        b=KTeMsWYD9n7FpOAoSwF2yJyj6EjgwxLIwXxkwpxuidgjCBe6VhPPI9YyE7NG2hC/4y
-         i0PlK2+A0Secnf4plXzrULACLT3lHCqYgMypFzNT0ai8uyXGpmsWFbl9/j13VEWU1wJM
-         7zBLU/FFcFfRsGGBYYTBGuFr4Exunt86rnl19JfL3rG3YUfy7SzmtNGFD/RTvh+IA34q
-         d2yX0I2NfVLqqANRFYSzZouOkFQQ/0f42V+h0mAKJmxj2A8MAUqd788kZA90MPSKJbc0
-         L5VLfF5m5FHe4FimIuFooJL0NgBz0PlCAy2BoLOaE4eKHLcNbfBFciRcsZG5pUmelcrh
-         JERQ==
-X-Forwarded-Encrypted: i=1; AL+hErGEi9+Q7yJnOpbs7DQzeaLErnJwAf0b9b2nuZIGQzOvLz/yJeLQdWndUv8hK0AB7EpPflCagTPuZ17I9xcG6V02@lists.infradead.org
-X-Gm-Message-State: APuU4Z9oRjzfpWR+Pkd5QxvUCn1268vXwuSO95O0oql4yBC9Sfg6Qz5M
-	iOSsrnlfdOC+vLwhafjgBaXjCXrlIreTaQQ3Ys7nUzY0L7tw5hiCQXuCS4NwwwxpyHbZ3xghtK8
-	5Nf/MFVZJOA==
-X-Received: from oocjp20-n2.prod.google.com ([2002:a05:6820:a714:20b0:70b:9242:11d4])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a4a:e907:0:b0:71a:f390:ae50
- with SMTP id 006d021491bc7-71c624f5eeamr7230743eaf.84.1797291437863; Mon, 14
- Dec 2026 15:37:17 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:36:27 -0800
+        bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=;
+        b=VG5TsmfkeDSwz3OPwgu8zCOXRmV89arkVCHQtmW6x/38pEn5ulBM4UwJ5TPtIixfDs
+         XE7FjS/X3biYknQI28sH80A/PRFuAQJavc1FyTk13O/6YbMYdwaDf0fD/Den/RzYoprL
+         kM1YWUsONfMnwKFMTmwGGAilrun9O8NbMgqAhgsdPXO0jR0gWFVj9Zk1vDXW7dKto2tC
+         795zQgSY6tKqstLdkj0aosPB00gkrAQ+5xJ9qDcTbTmXlIFHvkQn0/xt5VXls6RC/6oI
+         TOi2kE4jtUmGNzCORdS3/1zZUwK81+z/YPvJmh3+pLRFbXfRmr5tYlHY73ZqetXQ8dAC
+         TitQ==
+X-Forwarded-Encrypted: i=1; AL+hErEKJ8kbLRTMME3r3TqaT5DBuE+WHEoJb5F4ZJ+M818TlSLLYW9ku2i/sAoowEOUzzsz/GdLdiI99S7XIRFcD4w2@lists.infradead.org
+X-Gm-Message-State: APuU4Z+AJ4CmKex+NvUELVbkyzgZYE9D9PJ/U7v8QFnqXVbWMy5n5U6X
+	Pt5Ya45sOmw67CV/w3TPX047xKkrxA/Q2GSY1Lw0HOSTXftw2X0mUOQaORPG+sDwtqghCQHLldn
+	rUF/a8oggtg==
+X-Received: from dlbbo35.prod.google.com ([2002:a05:7022:43a3:b0:1b5:b49b:ce13])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:8148:20b0:1b2:559b:67ed
+ with SMTP id a92af1059eb24-1b783c1f6a3mr151441c88.26.1797291439444; Mon, 14
+ Dec 2026 15:37:19 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:36:28 -0800
 In-Reply-To: <20261214233628.2800829-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261214233628.2800829-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233628.2800829-15-irogers@google.com>
-Subject: [RFC PATCH v4 14/15] selftests/perf_events: Enable FDE-less PLT stub
- test on s390
+Message-ID: <20261214233628.2800829-16-irogers@google.com>
+Subject: [RFC PATCH v4 15/15] MAINTAINERS: Add Minimal DWARF CFI stack
+ unwinding entry
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
@@ -105,8 +105,8 @@ Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_233721_325769_C43BD213 
-X-CRM114-Status: GOOD (  11.18  )
+X-CRM114-CacheID: sfid-20261214_233723_702186_D51604AE 
+X-CRM114-Status: GOOD (  10.52  )
 X-Spam-Score: -7.6 (-------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,79 +126,49 @@ X-Spam-Status: No, score=-27.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable HAVE_PLT_STUB_TEST on __s390x__ in unwind_user_cfi.c by adding
-synthetic canonical 64-bit s390x .plt and .plt0 stubs lacking .eh_frame
-FDEs and clobbering the preferred frame pointer (r11) in
-cfi_plt_caller().  This exercises signal-interrupted PLT stub recovery
-via s390's unwind_user_cfi_plt_frame() hook.
+Add a MAINTAINERS entry for Minimal DWARF CFI stack unwinding covering
+the core .eh_frame / .eh_frame_hdr bytecode interpreter and KUnit tests,
+the user-space PT_GNU_EH_FRAME VMA unwinder, and the deferred user-space
+CFI kselftest.
+
+Also add arch/*/include/asm/unwind_user*.h to USERSPACE STACK UNWINDING
+so architectural unwind_user headers on x86, arm64, riscv, s390, and
+future ports are routed to the user-space unwinding maintainers.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../selftests/perf_events/unwind_user_cfi.c   | 30 +++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-index d67eea2346de..d8574eca1be6 100644
---- a/tools/testing/selftests/perf_events/unwind_user_cfi.c
-+++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-@@ -4,7 +4,7 @@
-  *
-  * Verifies that deferred user-space stack unwinding (PERF_RECORD_CALLCHAIN_DEFERRED)
-  * accurately walks user callchains compiled with -fomit-frame-pointer across:
-- *   1. Standard SP-based frames with the frame-pointer register (%rbp / x29 / s0)
-+ *   1. Standard SP-based frames with the frame-pointer register (%rbp / x29 / s0 / r11)
-  *      explicitly clobbered to defeat FP unwinding
-  *   2. Dynamic alloca()/VLA FP-based frames (DW_CFA_def_cfa_register)
-  *   3. 64-byte aligned stack-realigned frames (DRAP on x86-64)
-@@ -157,7 +157,7 @@ static __always_inline uintptr_t caller_return_ip(void)
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index aa5ea0090cb6..efab106fe510 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -9487,6 +9487,16 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
+ F:	drivers/media/usb/dvb-usb-v2/dvb_usb*
+ F:	drivers/media/usb/dvb-usb-v2/usb_urb.c
  
- #if defined(__x86_64__) || defined(__i386__) || defined(__aarch64__) || \
--	defined(__riscv)
-+	defined(__riscv) || defined(__s390x__)
- #define HAVE_PLT_STUB_TEST 1
- 
- static uintptr_t expect_ip_plt_main;
-@@ -256,6 +256,30 @@ asm(
- 	".option pop\n"
- 	".popsection\n"
- );
-+#elif defined(__s390x__)
-+asm(
-+	".pushsection .text\n"
-+	".p2align 4\n"
-+	"plt_test_ret:\n"
-+	"br %r14\n"
-+	".p2align 4\n"
-+	"plt_test_plt0:\n"
-+	"stg %r1, 56(%r15)\n"
-+	"larl %r1, plt_test_got\n"
-+	"mvc 48(8,%r15), 8(%r1)\n"
-+	"lg %r1, 16(%r1)\n"
-+	"br %r1\n"
-+	".p2align 4\n"
-+	"plt_test_stub:\n"
-+	"larl %r1, plt_test_got\n"
-+	"lg %r1, 0(%r1)\n"
-+	"br %r1\n"
-+	"basr %r1, %r0\n"
-+	"lgf %r1, 12(%r1)\n"
-+	"jg plt_test_plt0\n"
-+	".long 0\n"
-+	".popsection\n"
-+);
- #endif
- 
- static volatile sig_atomic_t plt_sigsegv_hits;
-@@ -286,6 +310,8 @@ static int cfi_plt_caller(int x)
- 	register long bad_fp asm("x29") = 0x2468ace0L + x;
- #elif defined(__riscv)
- 	register long bad_fp asm("s0") = 0x2468ace0L + x;
-+#elif defined(__s390x__)
-+	register long bad_fp asm("r11") = 0x2468ace0L + x;
- #else
- 	long bad_fp = 0x2468ace0L + x;
- #endif
++DWARF CFI STACK UNWINDING
++M:	Ian Rogers <irogers@google.com>
++L:	linux-trace-kernel@vger.kernel.org
++L:	linux-kernel@vger.kernel.org
++S:	Maintained
++F:	include/linux/unwind_dwarf_cfi.h
++F:	kernel/unwind/dwarf_cfi*.c
++F:	kernel/unwind/user_cfi.c
++F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
++
+ DYNAMIC DEBUG
+ M:	Jason Baron <jbaron@akamai.com>
+ M:	Jim Cromie <jim.cromie@gmail.com>
+@@ -29280,6 +29290,7 @@ USERSPACE STACK UNWINDING
+ M:	Josh Poimboeuf <jpoimboe@kernel.org>
+ M:	Steven Rostedt <rostedt@goodmis.org>
+ S:	Maintained
++F:	arch/*/include/asm/unwind_user*.h
+ F:	include/asm-generic/unwind_user*.h
+ F:	include/linux/unwind*.h
+ F:	kernel/unwind/
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
