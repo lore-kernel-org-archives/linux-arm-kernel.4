@@ -2,81 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB5E606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07FB606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zWxi4w7a;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fURYJyZy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uLSc0qZq;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQKf2nUY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; b=zWxi4w7a8k9bHwVPWBopjrzdLk
-	N6XtsFp8qQmxhkj+wKw5U7FqIhGNDR8fhy3yRbsAiPlO7X36wWq/gfIphd+re0V7zSEQaUFGn8mKx
-	rL2YrX2ONyz+/WdYlmb3lgrOpI4NtFd5fHygUkl9flAeDEdI9X1pWsUafinZGYLwbyc1vMiTUIxCZ
-	BHqCEvBy6xGPymn6vonU9dilQURHOzQ0djt6yVw5BCg/aHRalTqRnM261Q9iQGy9ArhOASpa7LW6B
-	91Sif+0CB87c+eDr3s7BBOZNOFd7omZK3tyw/+O4YPg4SYDfBgi05FRpzD/+iW1WifcErVi1oGpu3
-	7oOl/Azw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=; b=uLSc0qZqiCorWo
+	7lMHpIaYqYozBUG/aeoq9fouKIG9Z+RRe7VZGzMcfYIdeqO4uNvhNPizWTt/SXpc39H4E4o4rUJiC
+	Drix/r0HyWdjVbJmYX6TXP7dhxWOJGRia67b9VSM1Ewr1Owx+/NZTKOPRDq50A87Y8blw2i+mzoxP
+	QFglbvp6a5yg84XCxRLWYj1xtMA/7rgeT5c3VaAb3dZlpLN1xPIIhSC2ArsAJ6KVnQOcvMBpzcQXD
+	mWW6Imhhthlsk8HBB0w0NulZF2cF9EyLE3TyFI9//kdJyTh61putzQEbI8r3VFmAG9A+hYanuBRWk
+	13jGaostKEIwFWC0FyAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5pP-00000007bDY-1CM1;
-	Mon, 14 Dec 2026 13:10:55 +0000
-Received: from sender5-op-o10.zoho.com ([165.173.182.10])
+	id 1xd5pa-00000007bH5-2785;
+	Mon, 14 Dec 2026 13:11:06 +0000
+Received: from mail-lf1-x129.google.com ([2a00:1450:4864:20::129])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5pM-00000007bD5-33Cl;
-	Mon, 14 Dec 2026 13:10:54 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797253828; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=BMKBD9YRULbR+ROBc4UP9mFhqjjI5AR1MatXnX5BCQdmCqlZoRbfa3ztFF7o+HBzF2kE3E7nGeI1W7ynTkZDmFWML08QcqyGmJyPH119dO9nsWolA5KbEDHgHCC4pI5Ih8zEucUBlRPM2BgCM08Cr/EVP6dpGUu72miNPfmOWGk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797253828; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; 
-	b=mt/aCcTF6BMArpf9RLyZlinz9n1kxiI67ZzxPE007Idrqgd1TEdPYAanLWPqW5mw8o6ZxiO88bWD2dw3jhEX8HU0l5DmJmSqSncS+tD2FWyiI3v/7zidreFhZea2OpENrEOo8hji4Rp35Qw8CEr+/XtcitC2z5AANQ9fJgoXfgg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=fURYJyZyNcEqiylYmV/q5vMDAyveVzrrVpN6sEL/SBGV/P+e8juAtar6Vgw8r1JMzUgAvJJev6WnR1r+cCFXeyBcsxUG7HWEBKO5l1Q3pnbne6akGma7oOmS25qHc0Jhwf0p0MrcI+1XMriosAb8bDDPR3A9cqquSWRpZ1qG3xo=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179725382182692.28022129855913;
-	Mon, 14 Dec 2026 05:10:21 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>,
- Alice Ryhl <aliceryhl@google.com>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jassi Brar <jassisinghbrar@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
- venkat.yadlapati@yahoo.com
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-pm@vger.kernel.org, phone-devel@vger.kernel.org,
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Subject: Re: [PATCH 4/6] mailbox: mtk-gpueb: Add MT6983
-Date: Mon, 14 Dec 2026 14:10:14 +0100
-Message-ID: <qhn7ZEQzRCS9-5EpNT3AGA@collabora.com>
-In-Reply-To: <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
- <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
+	id 1xd5pY-00000007bGH-1htD
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 13:11:05 +0000
+Received: by mail-lf1-x129.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso2326901e87.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 05:11:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797253862; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sora7oycfs/uFWJayr3Q1kpQLbQqZFtazpd6ivuQuvPbKrCJCaQuBGrV0RebQZHwKd
+         GcGfwpsv+BhsCbpXtzgpJ765PZrSTJWq21h/aDIlWq865BKsUoI0crhrLLPBHusCFOql
+         mg3wUSZqUjCk/f6U6FUu6+1r4tpskRxy5EVH34IZ9yQK2O0YcuseIqZ8ac51ZF1lNMJB
+         pF/NbFLZP2VeMdJpEFadFSVI/Msi5R4LUmP0v1KI7SrrGKawmPG/8OFCnYtk7tGjzC78
+         E7pbMZTyWVkEUCv9EOpN8KzxRbNClemYjj2xYJzbZyxPK0uyVYdvc9U/1KEwoaLNwmf8
+         mXiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
+        fh=4m4642asdqmXQfTr0hCIwYp6NbHTLNh/k71J9Hnhsy0=;
+        b=h1NGcJSvpupmdOC5h1wQ1F8D4RMsOi+NbngDOVehLbhZhpWp9Y/LZm469LFcx0ahmQ
+         7KpjycPRg6vgqTVxj2fr7O3PkrRRmNYueye9KmpQ4GXdKbR0TEUfSc81Dr5Pum2n9qBv
+         HN/JQjYyYMPhTJBGRrZOotnDPgOSEGPauz+QY4gUCglFPMsnIl3nWieLFdzfhH48tCK1
+         rpQNdoY4M+YM77gx9IXoXkByLMS7Zq+foJ1c0RhpKviD5wvMfFMoixJx00tXfyXIgJUZ
+         WLizb01hgwTzBVzyTmdJZKpwP8u9z2FVVCaaEDoZ4zFROB1NtoH+cw6tWWISbyFP0Ug+
+         oi5Q==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797253862; x=1797858662; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
+        b=FQKf2nUYu7BGzr2YnaTMzAP/+OKtAZUP67CAtAwuBON6Ra00DR00gqpeBmgSX+hqae
+         4O7iACjWhHs1PWanFCphLjSECrFrUrmtgzz4fDRhh9Rf0TeT8yLESujoKBnMD7LZKdST
+         w7PX+jwsiWzxfuW7QxR5KEPgrTx23F9AGiIKEHPDee9nM4tVEVjjdiOVi7/s2yqk+EJJ
+         a331uKuDXEEOcWx3PaoE3TJbeoE9z5SB7GSqqcGJ+W9mbs7gKxmGuKsy4fyXLajzKW3o
+         ZHKACDueW6MZPL+jm0Xzvh0SRkhVtBXmOI4N/bpfp6VYM1mRAX7HhWVrp021b3ZGfJ7m
+         2SzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797253862; x=1797858662;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zw2ufzOFwgzJn220hhMPAsr0gYpuERXI3qqyKd9qeDI=;
+        b=bztLoBhk3XAF1i/intFz1Xuf3I38285f6jGwo5EsNnGtcbDa3LWmcg0WmNFKmHqOX8
+         l8B/Nrh2ZhooYUk0btJCF34zZEmTBLcfgZWpD6von0Wsn3QTinQexvhcnabp5gvxUqrP
+         OXmnZzUj5MfX4Gf5miKZSO1x38E3lfnFh899L12C2bbqRBaIFiNtFEKfuPDDa7hZOndH
+         04NqXRzqVCfD2E3nJlbkbBulU+Vp1QSri/xZt30yeU3D2O7kDADRUUumqA2XXhXwZYCB
+         u7x4O8LjabY9yJXBNjWb9qYi8h1Pp73ksxgZNs+9y/77vxN5TorwCq2yCRfdY8y5BXMo
+         +e5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHZjPOSSnLhdQvvRn5UxM5QRSsZYlGfCFK5fUcwAINNZ8ABc/4o3tzoES0SfE+x4kqvsjeXsrxH51rBZAdSS5Do@lists.infradead.org
+X-Gm-Message-State: AB4q+uGkMgQwi5RhSqKJ4LFrlUGN80PE1VFr+h+F100nLsnRGPo9zEn4
+	HbBPXoDv6I8vNtfIvY2ARmoJP+6s1Zy+pTr9GsPV5XyrQiIOo+R0rBZKpYJcaeBtoDGvV6r3GiU
+	r6r6NC9w+VEZ6TP0HHxbRwGUP0unCGs8=
+X-Gm-Gg: AZFdTZd/Cr00YlZAAnw4RZu7WIYwJ83/6fTpV2UOrh2jUlqxYq2JdSGhCmlpacJVbiZ
+	a3A5Gu/NnY3lDfdhOIBGQgvKPlyadoc5u2bmXokf/LY3LgCRe0cwIFmKUe7/wfybVt80+2XhYE8
+	pxmExgrQjQvv+ht7bhCiEce9W+9xLy7zrdn58IlXhV2lZ0v8gxv3/oIiOO6EXXj5zAty42Fx+ea
+	3aScFpV55e+hgPKGyb2J6pk9hu2L+dDPSoa8TvsfhTNFd7dsdym2gkoPJO7sEHrLdFy7gNYgWkZ
+	6N9R+Wq74ZoLeWEukZEznNnbUkoHXqRiMJbnQNizD3jcUmVVgtCGOujHlsdkK6tpNiJe98hkee3
+	H2Ra8dwn+FiFVRFEaF+ERmATrTrgUd0w0bDGqKG3dVRuGZr4TCkzpGxc5TtGoLazwOlIRuysLqr
+	vIQUV8MSgP688soLMz5ZxMdteAmg==
+X-Received: by 2002:a05:6512:124a:b0:5c3:94a3:883c with SMTP id
+ 2adb3069b0e04-5c51836048bmr1650657e87.4.1797253861539; Mon, 14 Dec 2026
+ 05:11:01 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+References: <20261211151831.898287-1-festevam@gmail.com> <20261212084842.1569261-1-peng.fan@oss.nxp.com>
+In-Reply-To: <20261212084842.1569261-1-peng.fan@oss.nxp.com>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Mon, 14 Dec 2026 10:10:50 -0300
+X-Gm-Features: Aa3M54qA2x0a4PkUjFjLr9u9cVgd_jRVSZkYSpoKZhxi4tSOKCmpGO6Buqq8Yyg
+Message-ID: <CAOMZO5Ae==w4TtAEfy97VfuH_p3=VXKO_sgrQCnzMzn1nO-0XQ@mail.gmail.com>
+Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select
+ as <1>
+To: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+Cc: Frank.Li@nxp.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, stefano.r@variscite.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_051052_841546_84C92BDA 
-X-CRM114-Status: GOOD (  23.49  )
+X-CRM114-CacheID: sfid-20261214_051104_466755_47D9D833 
+X-CRM114-Status: UNSURE (   9.06  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,115 +121,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, 13 December 2026 09:34:41 Central European Standard Time Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> Add the GPUEB mailbox of the MT6983 (Dimensity 9000), with the channel
-> layout of its firmware. Its clock isn't controlled by the kernel, so make
-> the clock optional.
-> 
-> The GPU power domain waits for GPUEB replies in the noirq suspend and
-> resume phases: keep the interrupt enabled during suspend on MT6983.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  drivers/mailbox/mtk-gpueb-mailbox.c | 26 ++++++++++++++++++++++++--
->  1 file changed, 24 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
-> index cb5d830f760a..34d229ef5746 100644
-> --- a/drivers/mailbox/mtk-gpueb-mailbox.c
-> +++ b/drivers/mailbox/mtk-gpueb-mailbox.c
-> @@ -75,6 +75,7 @@ struct mtk_gpueb_mbox_chan_desc {
->  };
->  
->  struct mtk_gpueb_mbox_variant {
-> +	bool irq_no_suspend;
->  	const u8 num_channels;
->  	const struct mtk_gpueb_mbox_chan_desc channels[] __counted_by(num_channels);
->  };
-> @@ -150,6 +151,7 @@ static int mtk_gpueb_mbox_send_data(struct mbox_chan *chan, void *data)
->  static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
->  {
->  	struct mtk_gpueb_mbox_chan *ch = chan->con_priv;
-> +	unsigned long irq_flags = IRQF_SHARED | IRQF_ONESHOT;
->  	int ret;
->  
->  	atomic_set(&ch->rx_status, 0);
-> @@ -163,8 +165,12 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
->  
->  	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
->  
-> +	/* The GPU power domain waits for GPUEB replies in the noirq phases. */
-> +	if (ch->ebm->v->irq_no_suspend)
-> +		irq_flags |= IRQF_NO_SUSPEND;
-> +
->  	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
-> -					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
-> +					mtk_gpueb_mbox_thread, irq_flags,
->  					ch->full_name, ch);
->  	if (ret) {
->  		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
-> @@ -224,7 +230,7 @@ static int mtk_gpueb_mbox_probe(struct platform_device *pdev)
->  	if (ebm->irq < 0)
->  		return ebm->irq;
->  
-> -	ebm->clk = devm_clk_get_prepared(ebm->dev, NULL);
-> +	ebm->clk = devm_clk_get_optional_prepared(ebm->dev, NULL);
+Hi Peng,
 
-No, absolutely not.
+On Sat, Dec 12, 2026 at 5:52=E2=80=AFAM Peng Fan (OSS) <peng.fan@oss.nxp.co=
+m> wrote:
 
-Let me explain your patch to you, since you're just nodding along to
-your LLM's output with none of the capacity to critically evaluate its
-output:
+> Per the schematic [1] [2], this board is not using 25Mhz for phy XI/XO.
+> unless I checked wrong schematic, otherwise this property and the
+> rmii_ref_clk should be dropped. The XI is driven by SOC TX_CLK 125MHz.
+>
+> Stefano may help confirm.
+>
+> [1] https://variscite.com/wp-content/uploads/2019/07/Concerto-Board-Schem=
+atics-VAR-SOM-6UL.pdf
+> [2] https://variscite.com/wp-content/uploads/2017/12/VAR-6ULCustomboard-S=
+chematics.pdf
+>
+> Same to enet2.
 
-1. your clock tree definition is incomplete
-2. you depend on the clock either implicitly being on from before Linux
-   starts, or being turned on by a different user
-3. your move is then to make the clock optional for *all* users of this
-   driver
+That's a valid point. RMII is driven by 50MHz, not 125 MHz, though.
 
-This is garbage, and I'm not even going to waste my time looking into
-the irq_no_suspend thing.
+Stefano, please confirm.
 
->  	if (IS_ERR(ebm->clk))
->  		return dev_err_probe(ebm->dev, PTR_ERR(ebm->clk),
->  				     "Failed to get 'eb' clock\n");
-> @@ -298,7 +304,23 @@ static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt8196 = {
->  	},
->  };
->  
-> +static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt6983 = {
-> +	.irq_no_suspend = true,
-> +	.num_channels = 8,
-> +	.channels = {
-> +		{ "fast-dvfs-event", 0, 0x0000, 16, 0x00ac, 16 },
-> +		{ "gpufreq",         1, 0x0010, 32, 0x00bc, 32 },
-> +		{ "sleep",           2, 0x0030, 12, 0x00dc,  4 },
-> +		{ "timer",           3, 0x003c, 12, 0x00e0,  4 },
-> +		{ "fhctl",           4, 0x0048, 36, 0x00e4,  4 },
-> +		{ "ccf",             5, 0x006c, 16, 0x00e8, 16 },
-> +		{ "gpumpu",          6, 0x007c, 24, 0x00f8,  4 },
-> +		{ "fast-dvfs",       7, 0x0094, 24, 0x00fc, 24 },
-> +	},
-> +};
-> +
->  static const struct of_device_id mtk_gpueb_mbox_of_ids[] = {
-> +	{ .compatible = "mediatek,mt6983-gpueb-mbox", .data = &mtk_gpueb_mbox_mt6983 },
->  	{ .compatible = "mediatek,mt8196-gpueb-mbox", .data = &mtk_gpueb_mbox_mt8196 },
->  	{ /* Sentinel */ }
->  };
-> 
-> 
-
-
-
-
+Thanks
 
