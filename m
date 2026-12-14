@@ -2,79 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8983606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D89606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I6NWT5Mb;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xvOCYbJt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iq31L9gt;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gl8Pct9X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f3QrUcxS4EyjtlHUzLUQ4vdo/nzW18mXEV3CibnlcLs=; b=I6NWT5MbROHsjozWHmRXreC97A
-	cnvHh5B3zNMASvCxO4zFPb14IODr5plA15OeqHi5cKAh7S6EjDVEzJkfmtoRH9mHHwKSu5x6F746X
-	9NkFIsGu4CfX60IoRKaHKaUCZmYT4f8dDpxBWmZXP8Cc5hXAcBR3rroTO7s1nec0VDAc/nZ6CzEj6
-	cl4y7DTXS+6FSRVfMXKmwC4FrSnDwAUgTRLRzt8t2DRO1Qp9uQBRdGg8cY+yy1iUfRK1uxSVtbFDt
-	WvY/rtFYQK3k0lsxs5gV3bsFfpD5z6yqS9BPc7MQ1j6x1NdzTRJthU7cBFh4+dzC077cOK8/uevdl
-	jRH3GEDw==;
+	bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=; b=iq31L9gtOqV2J08qOC0kpCKkeL
+	MexY5EY5kDaSQPWw4b+6dj8g1g8MJ0RqWRS98uZDKmSwUsPZ6tI5M4aJ4gLn+RVhACNxs4eZ79a2Z
+	L7s1vvNnzmB+kveYfEB3DtfDVEs+V6rYJ50+Y4Xdl0Yu+jbzfv7VSts6TWViimJXzKyRYJ65HfrvU
+	9ZWiYBmnCs1XwMdkqeZdpvcivjPviay/V64vvv/5XXpjhTnHCAuoMGnE7aHg1nADMsos5rgq+KSdr
+	xW/C7a7a0Nd15dfKErsFvR/W/dqbrA43se0R/wvl1jJVDu7kq+xA57w8MLE+rIMHXYBs+zTGtIKC6
+	eiuuWIAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0tm-00000006aPu-20Zg;
-	Mon, 14 Dec 2026 07:55:06 +0000
-Received: from out-148.mta0.migadu.com ([2001:41d0:1004:224b::94] helo=mta0.migadu.com)
+	id 1xd11I-00000006baa-2Q3a;
+	Mon, 14 Dec 2026 08:02:52 +0000
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0tf-00000006aMS-0NYk
+	id 1xd11F-00000006bYz-1i2u
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:55:05 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=f3QrUcxS4EyjtlHUzLUQ4vdo/nzW18mXEV3CibnlcLs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797234894; v=1; x=1797839694;
- b=xvOCYbJtb4bXViVaP7W/O9Xoo8clDqQ3A73VwTR1hv2teAS/xxtTbnXgcuIWfdCu8AlsbxyE
- EREFU+RgOChhyRARPOxKgDkzIJYhVFUJ+zow9/oYm86I0/cr9hziYmH7bKOxBssP/8/6KOSQXtw
- wpfkSv7y1YLRveeqbySeADR0=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 659b85479ee53401;
-	Mon, 14 Dec 2026 07:54:54 +0000
-X-Mizu-Trace-ID: 659b85479ee53401
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso8565e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 23:54:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEh+Hf9Smadzlp+G+3jReKFKJ6GBNhKSwPupOQOH3IiJl25K9q0h4kv7KZfXnUU+K3MUy6IJy3FAafWwbFzBk2L@lists.infradead.org
-X-Gm-Message-State: AB4q+uGr2AXYgXNgK3E+lJ8pNLj0tCJ919J0B3HOKgvTGhfUcMLgE4Z1
-	8ZvrqD5TdVV3tf2a+W/jXQx6R7V8kinR5494OiAQ/tnQQU/QDac7C7xezCU1Yz9fgYarrPTVcBF
-	mf1kIuftyW4/Y9PdLfGRzpvgkMv+TbLtXtHURbJa4
-X-Received: by 2002:a05:6512:308e:b0:5c3:858a:6fcc with SMTP id
- 2adb3069b0e04-5c5133957famr107511e87.29.1797234889685; Sun, 13 Dec 2026
- 23:54:49 -0800 (PST)
+	Mon, 14 Dec 2026 08:02:51 +0000
+Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1746330f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 00:02:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797235367; x=1797840167; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=;
+        b=gl8Pct9XLd1pOnbptBAxNaFJwO8csGoJKWTj8XKmENuNFeTElbj+muUDuftHvv4n90
+         AryS7/BgSY9FAv+EsMyTk2SZ4iewdCVTmwQ+55VF3H7lq2U+WKifwRIf1g/jApaZxgVB
+         YkSdMBXhG5zB3OV8qu8VO5IaMI+MNZ4kMZQrGHdoizX3LPYRr9VFuNc1T93IgcS8UHh8
+         nXyQ53TduAtXFsRobr9YQ1mE3jrP/qoxypLoJWwIgbfZmt8Qbrarn6p596vvzfEdiUPq
+         i5rMlrtM+wSWMwUEcV5yf9o3Nac5E34wVAwLyqvs6ZVlV7/6ESmzal/y57mhzfxQh5NO
+         xwTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797235367; x=1797840167;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=;
+        b=DhzP9cGsisbMXWv4U40b0hPqy9u4eDYXDZesDcJQA3jizjbNY/EGC50Cm1PWDNYTSY
+         omHtyVCg371LNk706GizBmYR1Ou47+IxIvoLGaYaAZQMNNE+wwgBLOKfFqL1uCckNmAG
+         2s7B+ydtpcCP6/PtzsAZnbXKNYCAszx1XQbW7VL2NJ5SNpQwqJyVsH7acDHkO4Er016j
+         d8ArM86iv1Ml06wFmYyrnZrMlpuu1shbQMGBDK84kgmlkhPwjSfU49V4Xkn2m6E2ION1
+         aflKcrfrwcoY/9oWLXuYfPzKPiIQQrqUll/s6M+uJf8dN2rhtV455BeGgRLaGmf1xU7S
+         5V9A==
+X-Forwarded-Encrypted: i=1; AL+hErHbqeQMBLMgOHc/zT8XKiCXO0mmpLx8IZCmULvXqtxodq+57/oFNY8MEC55oSBll2hGXmGCy2jpdwI5C1lBWszh@lists.infradead.org
+X-Gm-Message-State: APuU4Z9H2n6lGAOb990IShsjL2UqUB188ipi88Khivj0L56hQU5n438n
+	dh1fzt7cl5hub6e6Q2+qpp/A560uas5JphBV8YDd4t8bviCXjBw8OciZSPZvzs6niwY=
+X-Gm-Gg: AZFdTZcHof+fiL/oi9TgcvPD+cJDXonGWgJDSqx/9yzMBHvc1K7WqaFtV4rMFE4DpBU
+	lNBMTZWDrkTe08jKuxyuwtFgx2BID5VBV0e3cMNzXvthAUC9IwKitvGttMJdbBueL/OMgTRWJvg
+	xQbI/+fG7NUE2MmXFUr3EKkA1xFc43TmUlQdhTyliEnK34dZEP+zxnjaCsdPT2iYgNhdRGtHTal
+	4GUrowIG2NvY0u+LV7+sIXpHElXmNpmzGzDdDTmVwWSInZ4qmEUXwRo/v1i93z3KDEzOBlsCIaB
+	CDWTf1RmeP9fnWjNeUBbmCtyRUxggrHxgCGo/B6DxZttjcg5izQRWFfwvyQEWlYNC0yFxV5xp5Y
+	4WvKcNoeEMxbwrQdJCYe5zV95KTFp47C5WFZKXJMQtqw7eqXFarwS0V8v/C2CdPjAoa7p+cmIRd
+	7d68sOoA5+YifqJE2z5hHVxzxhGccvULhYpXGK2+39+ffzNEV+zEo4yEwH5v9XMX4vzG3BQcI3v
+	7meO9lGiJO5dV8FFhpFB3WgK1UGiW86HoszGMc1oUo4Tnwv4k7pyHiuK97JYm/uXwPg/HnFIhl6
+	zk0hLkWuQgsECPhhRWgoELMLcCdB9E2CGxiG2f3QvAVqsJpLSLApIOm0IgizzThNsFGMcV+7vOW
+	U4Ro0MIfCucHXU8D1c3ntVlF8r9i7VrGYJP6qEIGLv/EozwJQHhnuUZQmi9iN
+X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr57152335e9.26.1797235367230;
+        Mon, 14 Dec 2026 00:02:47 -0800 (PST)
+Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7824d4sm224379535e9.7.2026.12.14.00.02.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:02:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:02:45 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Daniel Palmer <daniel@thingy.jp>, Romain Perier <romain.perier@gmail.com>, 
+	linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
+Message-ID: <ax-gSPRxs7ciTZ1M@monoceros>
+References: <20261211153336.1657776-1-angelo.compagnucci@gmail.com>
+ <20261211153336.1657776-2-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209082612.248647-1-fuad.tabba@linux.dev> <axpsPsUK67f2h7HA@google.com>
- <axx4FRMNEwMseO3Q@willie-the-truck>
-In-Reply-To: <axx4FRMNEwMseO3Q@willie-the-truck>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Mon, 14 Dec 2026 07:54:13 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTzgWUNkoB3vcqabjLxWmTHqfo2VV7P3mgbvoWkAw0MBfA@mail.gmail.com>
-X-Gm-Features: Aa3M54oUIVADluQFfmgMRS2hFpRfn9U01DwuMEqxlr7y6K_JxC8MaRTw75_SOeU
-Message-ID: <CA+EHjTzgWUNkoB3vcqabjLxWmTHqfo2VV7P3mgbvoWkAw0MBfA@mail.gmail.com>
-Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
- page on -ENOMEM
-To: Will Deacon <will@kernel.org>
-Cc: Vincent Donnefort <vdonnefort@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Mark Rutland <mark.rutland@arm.com>, 
-	Quentin Perret <qperret@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="cc6cfdivsyxy7bhp"
+Content-Disposition: inline
+In-Reply-To: <20261211153336.1657776-2-angelo.compagnucci@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_235459_361270_CC48AF1F 
-X-CRM114-Status: GOOD (  23.97  )
+X-CRM114-CacheID: sfid-20261214_000249_473795_9D95CC75 
+X-CRM114-Status: GOOD (  32.91  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,45 +108,163 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 at 22:24, Will Deacon <will@kernel.org> wrote:
->
-> On Thu, Dec 10, 2026 at 09:09:18AM +0000, Vincent Donnefort wrote:
-> > On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
-> > > KVM resolves a protected VM's stage-2 fault by taking a long-term pin
-> > > on the page and donating it to the guest. For a page in CMA or
-> > > ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
-> > > drops the pin to do so. However, if another vCPU's pin_user_pages()
-> > > holds its pin on the same folio, the migration fails and
-> > > pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
-> > > That vCPU's KVM_RUN then fails.
-> > >
-> > > Rather than return to the guest to take the fault again, which would
-> > > repeat for as long as something else holds a reference to the page,
-> > > retry the call once under the mmap write lock. Other vCPUs make the call
-> > > under the mmap read lock, so they are kept out of pin_user_pages()
-> > > during the retry. A second -ENOMEM fails KVM_RUN as before.
-> >
-> > It feels like we might as well take the write lock directly? The hypervisor
-> > abort path is serialized anyway.
->
-> Is it? It really shouldn't be, so I'd rather fix that than make it worse.
-> Which serialisation are you referring to?
->
-> > Alternatively, I am not sure I understand why return -EAGAIN isn't a good
-> > solution either?
->
-> Yes, I think that's a better fix. If the VMM tries to map pinned memory
-> into a protected guest (e.g. Fuad's pipe example), then the vCPU is going
-> to stop making progress when it tries to fault it in, but that's on the
-> VMM and the system itself is fine.
 
-Ack.
-/fuad
+--cc6cfdivsyxy7bhp
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 2/2] clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
+MIME-Version: 1.0
+
+Hello,
+
+On Fri, Dec 11, 2026 at 04:33:36PM +0100, Angelo Compagnucci wrote:
+> Add a driver for the clock generator (CLKGEN) of the SigmaStar SSD201
+> and SSD202D. The register layout comes from the SigmaStar vendor kernel.
+>=20
+> - Each clock is a gate and a mux in a 16-bit register. Register it as a
+>   composite of the generic mux and gate.
+> - The gate bit is set to stop the clock.
+> - Some mux inputs are MPLL outputs divided by a fixed factor inside the
+>   block. Register them as fixed factor clocks.
+> - Two or three clocks share each register, so one lock covers all of
+>   them.
+>=20
+> The CPU, bus and memory clocks of the block are not registered. The
+> boot loader sets them up, and gating them would hang the SoC.
+>=20
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+>  drivers/clk/mstar/Kconfig              |   8 ++
+>  drivers/clk/mstar/Makefile             |   1 +
+>  drivers/clk/mstar/clk-ssd20xd-clkgen.c | 192 +++++++++++++++++++++++++
+>  3 files changed, 201 insertions(+)
+>  create mode 100644 drivers/clk/mstar/clk-ssd20xd-clkgen.c
+>=20
+> diff --git a/drivers/clk/mstar/Kconfig b/drivers/clk/mstar/Kconfig
+> index b9bcb5e028141..b9e9194263559 100644
+> --- a/drivers/clk/mstar/Kconfig
+> +++ b/drivers/clk/mstar/Kconfig
+> @@ -14,3 +14,11 @@ config MSTAR_MSC313_MPLL
+>  	help
+>  	  Support for the MPLL PLL and dividers block present on
+>  	  MStar/Sigmastar SoCs.
+> +
+> +config SSTAR_SSD20XD_CLKGEN
+> +	bool "SigmaStar SSD20xD CLKGEN driver"
+
+This cannot be tristate?
+
+> +	depends on ARCH_MSTARV7 || COMPILE_TEST
+> +	default ARCH_MSTARV7
+> +	help
+> +	  Support for the clock generator of the SigmaStar SSD201 and
+> +	  SSD202D. It makes the clocks of most peripherals.
+
+s/makes/provides/ ?
+
+> [...]
+> diff --git a/drivers/clk/mstar/clk-ssd20xd-clkgen.c b/drivers/clk/mstar/c=
+lk-ssd20xd-clkgen.c
+> new file mode 100644
+> index 0000000000000..d857861601c40
+> --- /dev/null
+> +++ b/drivers/clk/mstar/clk-ssd20xd-clkgen.c
+> @@ -0,0 +1,192 @@
+> [...]
+> +#include <linux/array_size.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk-provider.h>
+> +#include <linux/device.h>
+> +#include <linux/err.h>
+> +#include <linux/io.h>
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/overflow.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/spinlock.h>
+
+Please don't include <linux/mod_devicetable.h>,
+<linux/platform_device.h> already gives you of_device_id with less
+unused build dependencies.
+
+> +#include <dt-bindings/clock/sstar,ssd20xd-clkgen.h>
+> +
+> +/* Input clocks, in the order of the binding */
+> +enum {
+> +	IN_XTAL,
+> +	IN_MPLL_432,
+> +	IN_MPLL_288,
+> +	IN_MPLL_216,
+> +	IN_MPLL_172,
+> +	IN_MPLL_144,
+> +	IN_MPLL_123,
+> +	IN_MPLL_86,
+> +};
+> +
+> +/* Fixed dividers of the block */
+> +enum {
+> +	DIV_MPLL_288_2,
+> +	DIV_MPLL_288_4,
+> +	DIV_MPLL_216_2,
+> +	DIV_MPLL_216_4,
+> +	DIV_NUM
+> +};
+
+For my gusto these names are too generic.
+drivers/spi/spi-amlogic-spisg.c also has a DIV_NUM, so looking at a line
+
+	struct clk_hw *div_hws[DIV_NUM];
+
+makes me wonder if DIV_NUM is a global constant and jumping to its
+definition might also confuse your (or my) editor and pick up the spi
+one. If you ask me, add a driver specific prefix to all these names.
+Also applies to P_IN, UART_PARENTS et al below.
+
+> +struct ssd20xd_div {
+> +	const char *name;
+> +	u8 parent;
+> +	u8 div;
+> +};
+> [...]
+> +static struct platform_driver ssd20xd_clkgen_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "ssd20xd-clkgen",
+> +		.of_match_table =3D ssd20xd_clkgen_of_match,
+> +		.suppress_bind_attrs =3D true,
+
+IMHO setting .suppress_bind_attrs =3D true should always have a comment
+about why this is set. None of the few reasons I'm aware applies here.
+
+> +	},
+> +	.probe =3D ssd20xd_clkgen_probe,
+> +};
+> +builtin_platform_driver(ssd20xd_clkgen_driver);
+
+Best regards
+Uwe
+
+--cc6cfdivsyxy7bhp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfoqEACgkQj4D7WH0S
+/k6ypgf/b5ZmKxDkI6WuH7z1+pmXS728JFp5BL8plVf0EA1nHohYp/5c+TIi0uZU
+GsQEUmGg3Q+9Pm/sxcDIWXZmNNM9evd3Ze/d1sTMvthHe8ATrI1AihHMN/Dd/62f
+PDpkvAVRDfZL7mdsloNGwi8Z5H+uy6YFM+g3q1tH8oTID8ysr9dl0FigIcp5eSk1
+Frn5I0J6thOiRvZh4mK6uKj8xYDpq2IE0lYPz2MekaxkBBIjJ89ILBwXUqxmPsv7
+BEBwpjNIuVGQd2IH8gICqnspEXxaeHCHSpWCWliJ0AUdLax93SNhLc1yn2bMyJC1
+ak0Eu1x67py6NtjXeiDQSaPJArymxA==
+=khLs
+-----END PGP SIGNATURE-----
+
+--cc6cfdivsyxy7bhp--
 
