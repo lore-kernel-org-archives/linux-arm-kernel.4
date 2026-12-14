@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5C86078ED2
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076916080BAD
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u2sHS4oQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h1x3FnHt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVYXwrN7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=; b=u2sHS4oQQGSk/nuB8tb5M1LpVU
-	G5HGB9BqqcLKYZMBEeWp15dkGuUvSiPFzm/BEk3Ok9PYC62dF9QWf/oAwImGzIpS1a4pN2BNRe/HP
-	SzxTSMm/V1Q0mNGEjYL2ma9+4rLZf1Yizqf6YxVx7sgAWUBNceivK/EIvVmXI4IYCh5YjEBe+yoUS
-	3YqGZfdDfK/+OuTNRhKBuIDhgGJ1M+IDRd9Vkc3qmOxsyQHYmimuF3ctpZx8zUORklqThv6ZCNb6B
-	C7UeK4VgEmr8Pisfx/HK8NxjHvykIT4PvJ6nScoeSYpO94FROvFrxtQOlrxcQMQDldh77ZlKWBLju
-	4KdtVUHg==;
+	bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=; b=h1x3FnHtXhzARX61UaCcqpN2Zi
+	EhYuYbMxBBDiSqRCPUyZg/B+YWm2I37Ihjn0rFueh1PmQfPn7VftAiMmUeg3rcyH0F9v42SDNTlvc
+	+f+ozOZ5b3Qw8HcYP/Htl4qvE7NyO3uae3bAPizywH8OPxrs9ugmvrPYzwaA1bOwN/SL0+8PjRSh2
+	rWt9sF3pm8XxViySEgcU2u2PzkAv2/X6JYWvZKONh97ZLJ7cDgWF/m4mjUMrw3ySwiAypUXnhkvhy
+	D2Grh20wnwzmOyiKqvxBdbEhsk9VHPkHBavQQjfqjIMkoYqlgnX0aNMpu5dg5sDNw68WVOZIJt1aJ
+	Z3zaQndg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22M-00000006nub-3xHZ;
-	Mon, 14 Dec 2026 09:08:02 +0000
+	id 1xd22c-00000006oN6-1sRK;
+	Mon, 14 Dec 2026 09:08:18 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22J-00000006nnu-0VfB
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:07:59 +0000
+	id 1xd22J-00000006nnu-40VG;
+	Mon, 14 Dec 2026 09:08:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 94094431F5;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB581F01801;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0E0614531B;
+	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326C21F01823;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239277;
-	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
+	bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c6dbaXazNY7d2Fh1dAr2EHI+WkV8/e2mz8JYETIdb5IpAJrteWN9EW8EIMd3zVcQR
-	 S3rWhFC3FWhmsVSIwJCntPJNgVJQ6lx3lJQfw3SQyBdzm2dUMyqC6NKCFmfDRIhpDj
-	 1Ee+G2ReS3ACdkWWkTmhVuoUkrbxwPBvazzqzA/Hu0bxRt3HdNzk1pmlVIuBwXHfNF
-	 K5vi7bYR9wiRR2tFhWndzoHP0KrdbKJpmio9/s71kc1goYoioZyRh+VSHHTjHyfU96
-	 sCpyEYeLMWUUC8EDPE/dnCdGy9BDjkL7PPaDEArfki7wDVn2ZAovdrQV1OaYt5lBGx
-	 S1fieE+8/R9cQ==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=SVYXwrN7Aj+ymkylpYz/TZMhtW00glgQH6Ix/VmUf+a0Gl4mESaYoQ1xhkIAzpbNs
+	 GIQb+nWBdE7Y56T+ZKnbm+8KPsxRIxodabiQ++Fp/BOgcb3Hhy0irpHAnZatpRtbjL
+	 S9SU6JJiBBfIVy8cQaiaVjbsC4bd+w843lxWgvSE250V7XXK7js13ThHLeC7x9oIdo
+	 XXdPKGbVSLgtQyPaIMCJ6OzA2BhE4oHKDxZ1ucslO27JWM+6du2Lc+hkUFllCFU+6Y
+	 1y8ysmO1QV5S3Q9Rd05eTM2g/0YlufHLxcdqXPr3o6f6oVmPPEmVWgQaO6uzs4KUMs
+	 Aw05btaFXZa9A==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux@roeck-us.net, linux-aspeed@lists.ozlabs.org, 
-	linux-hwmon@vger.kernel.org, andrew@codeconstruct.com.au, 
-	linux-arm-kernel@lists.infradead.org, c_mykolak@mellanox.com, linux-kernel@vger.kernel.org, 
-	ryan_chen@aspeedtech.com, joel@jms.id.au, stable@vger.kernel.org, 
-	billy_tsai@aspeedtech.com
-Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
- publishing
-Message-ID: <20261214-tan-hornet-of-fragrance-f1ff4b@quoll>
-References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Maxime Ripard <mripard@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Kevin Hilman <khilman@baylibre.com>, dri-devel@lists.freedesktop.org, 
+	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
+ drm_bridge_add()
+Message-ID: <20261214-powerful-axolotl-of-energy-2bab08@quoll>
+References: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,54 +81,72 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 12:19:15 +0800, Yuanfu Xie wrote:
-> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-> core with devm_thermal_of_child_cooling_device_register() before assigning
-> cdev->priv and cdev->pwm_port.  The registration reaches
-> thermal_cooling_device_add() and completes device_add(), so
-> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-> cdev->priv is still NULL: cdev is a zeroed devm allocation
-> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-> dereferences cdev->priv to store the fan control value and crashes:
+On Sat, 12 Dec 2026 23:05:41 +0800, Yuanfu Xie wrote:
+> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
+> driver private data: drm_bridge_add() runs at
+> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
+> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
+> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
+> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
+> ->priv is NULL until the assignment.
 > 
->   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
->   Write of size 1 at addr 000000000000004e by task sh/81
+> drm_bridge_add() links the bridge into the global bridge_list and
+> releases bridge_lock before it returns, so from that point a concurrent
+> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
+> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
+> priv->drm with no check in between; an atomic_disable() would likewise
+> read priv->compat.  A callback that runs while ->priv is still NULL
+> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
+> dies in the oops.
 > 
->   Call Trace:
->    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
->    cur_state_store+0xe1/0x140
->    kernfs_fop_write_iter+0x1f3/0x2b0
->    vfs_write+0x5fd/0x7d0
->    ksys_write+0xc9/0x160
+> A v7.3 KASAN kernel with the unmodified driver, with a test module
+> looking the bridge up from another CPU and calling get_modes() inside
+> the window held open by a kretprobe for 1000 ms:
 > 
-> The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-> pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-> uninitialized priv pointer.
+>  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
+>  Read of size 8 at addr 0000000000000038 by task repro/81
+>  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
+>   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000038
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Move the two assignments ahead of the registration call.  They depend
-> only on the function arguments, not on the registration result, and no
-> failure path between them needs to undo them, so this only removes the
-> window without changing any other behavior.
+> No in-tree caller reaches this bridge inside the window: the CVBS
+> bridge's consumers are created later in the same probe
+> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
+> becomes reachable through atomic commit paths only after
+> drm_dev_register().  The window itself is two statements of probe
+> time; the report above was produced by an out-of-tree, root-loadable
+> test module that looks the bridge up and calls get_modes(), with a
+> kretprobe widening the window for testing.
 > 
-> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
-> Cc: stable@vger.kernel.org
+> Assign ->priv before drm_bridge_add() so that the bridge is only
+> published once its private pointer is set.
+> 
+> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa, KASAN): with the unmodified
-> driver, a write to cur_state during the probe window crashed in 3/3
-> runs with the null-ptr-deref above; with this patch applied, the same
-> trigger succeeded in 2/2 runs and no splat appeared.  The window is a
-> few instructions of driver code on real hardware, so in the reproducer
-> it was widened to 1000 ms with a kretprobe module on
-> devm_thermal_of_child_cooling_device_register() and the device was
-> injected through a device tree stub; the target driver itself was
-> never modified.  The patch also applies cleanly to torvalds/master
-> b83b037f934e and to the mirror master e844957d (no runtime test
-> there).  A reproducer is available on request.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> the meson modules built from the unmodified v7.3 sources and bound to
+> stub platform devices (no Meson hardware in the guest): a test module
+> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
+> and called .get_modes inside the window held open by a kretprobe for
+> 1000 ms after drm_bridge_add(), producing the report above in 3/3
+> runs.  With this patch applied, the same flow gave no report in 1/1
+> run and the callback returned normally.  The probe order is the same
+> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
+> is clean once the submitter's Signed-off-by line is added.
 > 
->  drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
+> A reproducer is available privately on request.
+> 
+>  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
