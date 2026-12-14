@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F18A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1676D606A329
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D8ZMw3X/;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=cXvic5DO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F3kDW2sA;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=C2UzQDIX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,47 +14,47 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Lc7GBQRB8oXuFKRWwayzPdqrCW6yZd9FyasWqFErXH0=; b=D8ZMw3X/B1bmgzs4eaziVLTz4d
-	oHfpC6vF/FAuImeE1bFtzj5980TdXG8i+GJ2Gghn0dE8soA9WE/+uK+INUdwiSP18FLpslnkMiEGx
-	D03tvJf8BvLfSST3JmdQ6taQzSegkE9JTek2eeCP/AFgB0a43HorWctb3YxpNnyAked0icB2LK/NC
-	mVUiw6kBWwEmMmvO2qNZ0SGLn9pE5j57ur7scmRYD59OwyU62hJHPBnr1IrhQ30rXXHL1LWpCF1P+
-	ZUMQPnKyQWp2ey5ToWJEnNAOWRD2gNuIMm+JhSiXa4vo8uwwOd0d9r0KW5tVnZ2sx+2nwDQK0BcbB
-	t7knM3Pw==;
+	bh=i9s097le7X7o/p7l1897rpsdIffDhBF9pAtnPpoLcvE=; b=F3kDW2sAds0mZuxCJjhQJ/B6j7
+	0cDxdkfyPfFeIg+Tq0lAva8G6upu/wSZgAtaM0dl/oJgInlPJk2g5ICN3luUTFj7Zh7c1LlIEp6MU
+	yOL2s/ldg3ilm2eNpaFBX7+RziygaxGWBFvkhTinu8HWk/Nx5fOxAAUTCzZ5Dkf+244UBBVCoUcmU
+	pNnRsUBl9gG72SmY4Dj6p8LrYuf72lkKLHWryTapbNWxc6IGiSRBL+pu2XmM/CtLM9H4CY/6s+G9s
+	QE5LFTEpV/Ok84OUb2m4lbhxPuFWeGezrBRDmbZo1WMXsnsFwwCDJKuAwSomQP32WS5UXmfWQjdqm
+	Uru9EAtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5b3-00000007Y8U-1Cgz;
-	Mon, 14 Dec 2026 12:56:05 +0000
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+	id 1xd5b4-00000007YBK-3Ebd;
+	Mon, 14 Dec 2026 12:56:06 +0000
+Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5ak-00000007XuU-3W6p
+	id 1xd5am-00000007Xtu-0PWF
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 12:55:50 +0000
+	Mon, 14 Dec 2026 12:55:51 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=Lc7GBQRB8oXuFKRWwayzPdqrCW6yZd9FyasWqFErXH0=;
-	b=cXvic5DORQJkbdRk4AbC5E9R72O73FoHs4+TR2jUDpbO2MaK0XAEvWBNGGSl95QVUZQi22pwa
-	eR9o29ZO2A2gAB5nLs/dNGi7hahT8oO2MukEvzLxMjRGjluUMkg8JQjTahV8VkXdQhbVeOxxd0v
-	QElXrvmcPZXs2XWg3fS4+Jk=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vs0hM9z1K9Cm;
-	Mon, 14 Dec 2026 20:54:13 +0800 (CST)
+	bh=i9s097le7X7o/p7l1897rpsdIffDhBF9pAtnPpoLcvE=;
+	b=C2UzQDIXIT0jOkPaihZzDqB+nTyodb3NU45oASmJqOaFO1ifa6N5O7rbC4Dfru30aWWxDTjzX
+	U/TrcGfXBs+o8VOVbYND8bsffuDOY8zSJVAZi1xdIbtobABYWU4lbjxArYdCKN3ezhAmWphV2Pm
+	fK4CjURsLOVHOmGkNR3NMYQ=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vn6xDdzRhQQ;
+	Mon, 14 Dec 2026 20:54:09 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4559C40586;
-	Mon, 14 Dec 2026 20:55:44 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id EBECC4058B;
+	Mon, 14 Dec 2026 20:55:41 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 20:55:43 +0800
+ 2026 20:55:41 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<fenghuay@nvidia.com>, <tony.luck@intel.com>, <Dave.Martin@arm.com>,
 	<babu.moger@amd.com>, <fustini@kernel.org>, <x86@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v11 8/9] arm_mpam: Derive the PARTID mapping from setup-time constants
-Date: Mon, 14 Dec 2026 20:55:47 +0800
-Message-ID: <20261214125548.532139-10-ruanjinjie@huawei.com>
+Subject: [PATCH v11 5/9] arm_mpam: Map resctrl RMIDs onto the request PARTIDs
+Date: Mon, 14 Dec 2026 20:55:43 +0800
+Message-ID: <20261214125548.532139-6-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214125548.532139-1-ruanjinjie@huawei.com>
 References: <20261214125548.532139-1-ruanjinjie@huawei.com>
@@ -65,8 +65,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_045547_317486_21FFCDBA 
-X-CRM114-Status: GOOD (  21.93  )
+X-CRM114-CacheID: sfid-20261214_045548_485223_257ED5F6 
+X-CRM114-Status: GOOD (  23.56  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,228 +86,170 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-resctrl_arch_rmid_idx_decode() and resctrl_partid_in_closid() test CDP
-and the extra request PARTIDs directly, so the mapping is scattered
-over the monitoring and task paths. CDP changes what a CLOSID means,
-which shouldn't be part of the RMID index logic.
+The current RMID encoding assumes one PARTID per CLOSID, which limits
+the number of monitoring groups to the CLOSID count. With the extra
+request PARTIDs, make the RMID a flat monitoring index.
 
-Calculate the translation when the PARTID split is chosen and whenever
-CDP changes: the number of allocatable monitoring groups, how a group
-wraps onto a control group, and how many internal PARTIDs a control
-group owns. The hot paths then reduce a group or request PARTID with
-the same arithmetic:
+When those PARTIDs are active, the task's PARTID and PMG are derived
+from the RMID by modulo division; otherwise the legacy 1:1 mapping is
+kept. No functional change yet, as resctrl_using_extra_partids is false.
 
-	CLOSID = (request PARTID % resctrl_num_closid) / partids_per_closid
-	CLOSID = monitoring group % closid_mod
+The allocator picks a free RMID for a CLOSID by comparing the index
+the free RMID has with the index it would have with the requesting
+CLOSID. With the flat monitoring index the encoded values no longer
+depend on the CLOSID, so the comparison accepts every free RMID, and
+the allocator hands a control group an RMID that belongs to another
+control group's request PARTIDs. Compare the CLOSID the free RMID was
+decoded with instead: x86, where the RMID is independent of the
+CLOSID, keeps taking the first free RMID.
 
-The constants live in one struct with a single writer, which also
-hands the grouping to mpam_devices.c, so the driver's map and the
-decode arithmetic cannot drift apart. Dropping the grouping resets the
-translation to its identity defaults. The RMID entries are re-decoded
-by setup_rmid_lru_list() once the mount options are known, so they
-follow the same arithmetic as the hot paths.
-
+Cc: James Morse <james.morse@arm.com>
+Cc: Ben Horgan <ben.horgan@arm.com>
+Cc: Reinette Chatre <reinette.chatre@intel.com>
+Cc: Fenghua Yu <fenghuay@nvidia.com>
 Suggested-by: James Morse <james.morse@arm.com>
+Link: https://lore.kernel.org/all/2944b506-a462-42f8-95cf-404241fb27f0@arm.com/
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- drivers/resctrl/mpam_resctrl.c | 109 ++++++++++++++++++++++++---------
- 1 file changed, 81 insertions(+), 28 deletions(-)
+v10 -> v11:
+- Translate a request PARTID to its internal PARTID before halving it
+  for CDP.
+- Replace the resctrl_arch_rmid_idx_match() arch hook of v10 and the
+  allocator's index comparison with a comparison of the CLOSID the
+  free RMID was decoded with.
+---
+ drivers/resctrl/mpam_resctrl.c | 60 ++++++++++++++++++++++++++++------
+ fs/resctrl/monitor.c           | 14 +++-----
+ 2 files changed, 54 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 14cbf4140462..341d3a0c4adf 100644
+index 2860ddd94440..199869016b56 100644
 --- a/drivers/resctrl/mpam_resctrl.c
 +++ b/drivers/resctrl/mpam_resctrl.c
-@@ -68,6 +68,69 @@ static u32 resctrl_num_partid = 1;
- /* If resctrl is leveraging extra request PARTIDs for monitoring. */
- static bool resctrl_using_extra_partids;
+@@ -62,6 +62,9 @@ static DEFINE_MUTEX(domain_list_lock);
+  */
+ static bool cdp_enabled;
  
-+/*
-+ * Maps the flat monitoring index and a request PARTID onto a CLOSID, so the
-+ * hot paths only do arithmetic:
-+ *
-+ *	CLOSID = (request PARTID % resctrl_num_closid) / partids_per_closid
-+ *	CLOSID = monitoring group % closid_mod
-+ *
-+ * The RMIDs stay dependent on the CLOSID allocator: the flat index decodes
-+ * to exactly one control group and the allocator only hands a group the
-+ * RMIDs that map to it, so CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID stays set.
-+ *
-+ * resctrl_update_partid_translation() is the only writer. It runs at setup
-+ * and when CDP changes, both under rdtgroup_mutex, which the readers also
-+ * hold, so no lock is needed here. A reader added without that mutex must
-+ * use READ_ONCE().
-+ */
-+struct resctrl_partid_translation {
-+	u32 partids_per_closid;	/* 2 with CDP, 1 otherwise */
-+	u32 num_mon_groups;
-+	u32 closid_mod;
-+};
-+
-+static struct resctrl_partid_translation partid_translation = {
-+	.partids_per_closid = 1,
-+	.num_mon_groups = 1,
-+	.closid_mod = 1,
-+};
-+
-+/* Hand the grouping to mpam_devices.c, which programs it into the MSCs. */
-+static void resctrl_update_partid_translation(void)
-+{
-+	struct resctrl_partid_translation *t = &partid_translation;
-+	u32 num_partid = (u32)mpam_partid_max + 1;
-+
-+	t->partids_per_closid = cdp_enabled ? 2 : 1;
-+
-+	if (resctrl_using_extra_partids) {
-+		/*
-+		 * A monitoring group is one request PARTID, or a (data, code)
-+		 * pair of them with CDP. Leave room for every request PARTID
-+		 * of a group, and wrap the group onto the control group that
-+		 * owns its internal PARTID.
-+		 */
-+		t->num_mon_groups = num_partid / t->partids_per_closid;
-+		t->closid_mod = resctrl_num_closid / t->partids_per_closid;
-+	} else {
-+		t->num_mon_groups = resctrl_num_closid;
-+		t->closid_mod = resctrl_num_closid;
-+	}
-+
-+	mpam_partid_map_init(resctrl_num_partid, resctrl_num_closid);
-+}
-+
-+/* resctrl is gone: the driver falls back to the 1:1 mapping. */
-+static void resctrl_forget_partid_translation(void)
-+{
-+	mpam_partid_map_exit();
-+	resctrl_using_extra_partids = false;
-+	partid_translation.partids_per_closid = 1;
-+	partid_translation.num_mon_groups = 1;
-+	partid_translation.closid_mod = 1;
-+}
++/* If resctrl is leveraging extra request PARTIDs for monitoring. */
++static bool resctrl_using_extra_partids;
 +
  /*
   * We use cacheinfo to discover the size of the caches and their id. cacheinfo
   * populates this from a device_initcall(). mpam_resctrl_setup() must wait.
-@@ -244,6 +307,9 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
- 	else
- 		l3->mon.num_rmid = resctrl_arch_system_num_rmid_idx();
+@@ -279,8 +282,26 @@ u32 resctrl_arch_system_num_rmid_idx(void)
+ 	return (mpam_pmg_max + 1) * (mpam_partid_max + 1);
+ }
  
-+	/* CDP changes what a CLOSID means. */
-+	resctrl_update_partid_translation();
++/*
++ * The monitoring group and PMG a flat RMID maps onto. The group's
++ * request PARTID is the group index, or the (data, code) pair of
++ * request PARTIDs 2*grp and 2*grp+1 with CDP.
++ */
++static u16 resctrl_rmid_to_grp(u32 rmid)
++{
++	return rmid / (mpam_pmg_max + 1);
++}
 +
- 	/* The mbw_max feature can't hide cdp as it's a per-partid maximum. */
- 	if (cdp_enabled && !mpam_resctrl_controls[RDT_RESOURCE_MBA].cdp_enabled)
- 		mpam_resctrl_controls[RDT_RESOURCE_MBA].resctrl_res.alloc_capable = false;
-@@ -320,7 +386,7 @@ u32 resctrl_arch_rmid_idx_encode(u32 closid, u32 rmid)
- 
- void resctrl_arch_rmid_idx_decode(u32 idx, u32 *closid, u32 *rmid)
++static u8 resctrl_rmid_to_pmg(u32 rmid)
++{
++	return rmid % (mpam_pmg_max + 1);
++}
++
+ u32 resctrl_arch_rmid_idx_encode(u32 closid, u32 rmid)
  {
--	u32 grp, num_mon_groups, closid_mod;
-+	u32 grp;
++	if (resctrl_using_extra_partids)
++		return rmid;
++
+ 	return closid * (mpam_pmg_max + 1) + rmid;
+ }
  
- 	if (!resctrl_using_extra_partids) {
- 		*closid = idx / (mpam_pmg_max + 1);
-@@ -331,21 +397,13 @@ void resctrl_arch_rmid_idx_decode(u32 idx, u32 *closid, u32 *rmid)
- 	grp = resctrl_rmid_to_grp(idx);
- 	*rmid = idx;
+@@ -301,21 +322,32 @@ static void resctrl_closid_rmid_to_partid_pmg(u32 closid, u32 rmid,
+ 					      u32 *partid_d, u32 *partid_i,
+ 					      u8 *pmg_d, u8 *pmg_i)
+ {
++	u16 grp = closid;
++	u8 pmg = rmid;
++
+ 	WARN_ON_ONCE(closid > U16_MAX);
+-	WARN_ON_ONCE(rmid > U8_MAX);
++	WARN_ON_ONCE(!resctrl_using_extra_partids && rmid > U8_MAX);
  
--	if (!cdp_enabled) {
--		*closid = mpam_partid_to_intpartid(grp);
--		return;
--	}
--
- 	/*
- 	 * With CDP a control group owns a (data, code) pair of request
- 	 * PARTIDs, so only the lower half of the monitoring groups can
- 	 * form a pair.
- 	 */
--	num_mon_groups = resctrl_num_partid / 2;
--	closid_mod = resctrl_num_closid / 2;
--
--	if (grp < num_mon_groups) {
--		*closid = grp % closid_mod;
-+	if (grp < partid_translation.num_mon_groups) {
-+		*closid = grp % partid_translation.closid_mod;
++	/*
++	 * With the extra request PARTIDs the task's PARTID and PMG come from
++	 * the flat RMID, which is the monitoring group's index.
++	 */
++	if (resctrl_using_extra_partids) {
++		grp = resctrl_rmid_to_grp(rmid);
++		pmg = resctrl_rmid_to_pmg(rmid);
++	}
++
++	/*
++	 * When CDP is enabled, resctrl halves the closid range and we use
++	 * odd/even partid for one closid.
++	 */
+ 	if (!cdp_enabled) {
+-		*partid_d = *partid_i = closid;
+-		*pmg_d = *pmg_i = rmid;
++		*partid_d = *partid_i = grp;
  	} else {
- 		/* Never matches a target CLOSID. */
- 		*closid = resctrl_num_closid - 1;
-@@ -427,18 +485,14 @@ void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
+-		/*
+-		 * When CDP is enabled, resctrl halves the closid range and we
+-		 * use odd/even partid for one closid.
+-		 */
+-		*partid_d = resctrl_get_config_index(closid, CDP_DATA);
+-		*partid_i = resctrl_get_config_index(closid, CDP_CODE);
+-		*pmg_d = *pmg_i = rmid;
++		*partid_d = resctrl_get_config_index(grp, CDP_DATA);
++		*partid_i = resctrl_get_config_index(grp, CDP_CODE);
+ 	}
++	*pmg_d = *pmg_i = pmg;
+ }
+ 
+ void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 rmid)
+@@ -354,6 +386,14 @@ void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
  
  static bool resctrl_partid_in_closid(u16 partid, u32 closid)
  {
-+	u32 grp = partid % resctrl_num_closid;
++	/*
++	 * Translate the request PARTID to its internal PARTID first, then
++	 * halve it for CDP. Doing it the other way round wraps the upper
++	 * odd internal PARTIDs and maps them to the wrong control group.
++	 */
++	if (resctrl_using_extra_partids)
++		partid = mpam_partid_to_intpartid(partid);
 +
- 	/*
--	 * Translate the request PARTID to its internal PARTID first, then
--	 * halve it for CDP. Doing it the other way round wraps the upper
--	 * odd internal PARTIDs and maps them to the wrong control group.
-+	 * A control group owns the request PARTIDs whose internal PARTID
-+	 * is either half of the group's (data, code) pair, reduced with
-+	 * the same setup-time arithmetic as the RMID decoding.
- 	 */
--	if (resctrl_using_extra_partids)
--		partid = mpam_partid_to_intpartid(partid);
+ 	if (cdp_enabled)
+ 		partid >>= 1;
+ 
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index 9d796c55ad5a..ce21a923968a 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -236,20 +236,14 @@ bool has_busy_rmid(struct rdt_l3_mon_domain *d)
+ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
+ {
+ 	struct rmid_entry *itr;
+-	u32 itr_idx, cmp_idx;
+ 
+ 	list_for_each_entry(itr, &rmid_free_lru, list) {
+ 		/*
+-		 * Get the index of this free RMID, and the index it would need
+-		 * to be if it were used with this CLOSID.
+-		 * If the CLOSID is irrelevant on this architecture, the two
+-		 * index values are always the same on every entry and thus the
+-		 * very first entry will be returned.
++		 * Any free RMID fits unless the RMID depends on the
++		 * CLOSID: then it must be one decoded with this CLOSID.
+ 		 */
+-		itr_idx = resctrl_arch_rmid_idx_encode(itr->closid, itr->rmid);
+-		cmp_idx = resctrl_arch_rmid_idx_encode(closid, itr->rmid);
 -
--	if (cdp_enabled)
--		partid >>= 1;
--
--	return partid == closid;
-+	return grp / partid_translation.partids_per_closid == closid;
- }
- 
- bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
-@@ -2050,7 +2104,7 @@ static void mpam_resctrl_configure_partids(void)
- 		resctrl_num_partid = num_closid;
+-		if (itr_idx == cmp_idx)
++		if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID) ||
++		    itr->closid == closid)
+ 			return itr;
  	}
  
--	mpam_partid_map_init(resctrl_num_partid, resctrl_num_closid);
-+	resctrl_update_partid_translation();
- 
- 	pr_debug("PARTIDs: monitor=%u closid=%u extra=%u\n",
- 		 resctrl_num_partid, resctrl_num_closid,
-@@ -2115,7 +2169,7 @@ int mpam_resctrl_setup(void)
- 	if (resctrl_using_extra_partids && !resctrl_arch_mon_capable()) {
- 		resctrl_using_extra_partids = false;
- 		resctrl_num_partid = resctrl_num_closid;
--		mpam_partid_map_init(resctrl_num_partid, resctrl_num_closid);
-+		resctrl_update_partid_translation();
- 	}
- 
- 	cpus_read_unlock();
-@@ -2123,13 +2177,13 @@ int mpam_resctrl_setup(void)
- 	if (!resctrl_arch_alloc_capable() && !resctrl_arch_mon_capable()) {
- 		pr_debug("No alloc(%u) or monitor(%u) found - resctrl not supported\n",
- 			 resctrl_arch_alloc_capable(), resctrl_arch_mon_capable());
--		mpam_partid_map_exit();
-+		resctrl_forget_partid_translation();
- 		return -EOPNOTSUPP;
- 	}
- 
- 	err = resctrl_init();
- 	if (err) {
--		mpam_partid_map_exit();
-+		resctrl_forget_partid_translation();
- 		return err;
- 	}
- 
-@@ -2140,7 +2194,7 @@ int mpam_resctrl_setup(void)
- internal_error:
- 	cpus_read_unlock();
- 	/* mpam_disable() resets the RIS with the 1:1 mapping. */
--	mpam_partid_map_exit();
-+	resctrl_forget_partid_translation();
- 	pr_debug("Internal error %d - resctrl not supported\n", err);
- 	return err;
- }
-@@ -2153,8 +2207,7 @@ void mpam_resctrl_exit(void)
- 	WRITE_ONCE(resctrl_enabled, false);
- 	resctrl_exit();
- 
--	/* resctrl is gone: forget how the PARTIDs were grouped. */
--	mpam_partid_map_exit();
-+	resctrl_forget_partid_translation();
- }
- 
- static void mpam_resctrl_teardown_mon(struct mpam_resctrl_mon *mon, struct mpam_class *class)
 -- 
 2.34.1
 
