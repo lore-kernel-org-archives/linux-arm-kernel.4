@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB65606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CAB606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XbpzGWGi;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=amhIOjeB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HAGib3b0;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Lk5tcW8E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rD8bJ5XbVEShz0G9ObtSBk1K10tQ+AHOxDWFDZA1jJc=; b=XbpzGWGi4eAd64
-	WMfiULvlQkNcPpr9qlemWIQkQv4SXYXgtTAd2qXB87QuGzpdR8LusIYYoDW8ktSLfCJyTwBVtn/jZ
-	MHO6LID4TOryfWwSMmfCfIwf3wHGCd43GNeB73d8ZRnJHTFYHd19pK3wgA4u7Fe//nLFHzkgR1MF1
-	BLU8DrBV6jxiDkYM6vxIJELJ+fvlPMKN6vmLkLbTUkbE/7XdQQYJqFjur5TsglfqCCXulHOiWOcKQ
-	dP5YW2XBF7KJgKQymD65TYWlmku9nC7lzXv1nymH2nRXZll1Fl3Mf8vXa2SKKmlLWfIxuAsQV08TN
-	PA4FNaZ6iwbjEmu/woNw==;
+	List-Owner; bh=TsCdiyvaWsE1Do0jLbS3o82GrZX41DgpRUK27PuDM/U=; b=HAGib3b00TXNiz
+	LYKaG9hzLzqwpPOME+vDNIZzBUtIq+/BHyctO++IJfnAuBrdN/O00eNhjVnvbr9L/k0yVVs1yQO1N
+	Z/luSAO17zFORHCNXMUxMo+SjD9bxy0FFPvQqqLSZRzYtnFwY8ygpasqwb5LzuzYU/DtFMl928xXf
+	yyb9jvAUlUK0twVrC4uU9n79tqdF86un9iBDBGxCsnUeMX6ZqRpG1lSgWOnzdgZ0wneYDSq4vReAK
+	Q1o1CwiX1feW6+21kk+bHX3rLEGDuqkLvUHaYvg/yS+FkE5nK409sKY07LaCdv58oe85JcF+bUFb4
+	Y1vKZD/vb6c/fupA3Oqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd98G-00000008EZp-2bhI;
-	Mon, 14 Dec 2026 16:42:36 +0000
+	id 1xd98H-00000008Eab-158g;
+	Mon, 14 Dec 2026 16:42:37 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd984-00000008EQl-0keW
+	id 1xd989-00000008EUh-2Xar
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 16:42:26 +0000
+	Mon, 14 Dec 2026 16:42:30 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 76A401758;
-	Mon, 14 Dec 2026 08:42:20 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 29D0C1476;
+	Mon, 14 Dec 2026 08:42:26 -0800 (PST)
 Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9EE743F628;
-	Mon, 14 Dec 2026 08:42:20 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4EA823F628;
+	Mon, 14 Dec 2026 08:42:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266543; bh=w6LaWodhvj1C7UHYdOY4pJAiJsTDw/6pELN6fz1rc3A=;
+	t=1797266548; bh=aKMlRgAIeYOoSzTtRjpoblHnFgxqG+nulwLsNuEJpgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=amhIOjeBP1v4nmVghI94DboO0lcIJ+DyiEtQkYUVveVsqJuws44kFW8QcpFT/qwNM
-	 V7sCxVREjpMm7uoVPX7S2Lky/PANEP4JqsQumR4KKaYwe2GUs2r6F42RCwYlHxg93x
-	 4QBP3R32HkYzKTVb5z6J1fiCx65a8UWDh+quToTE=
+	b=Lk5tcW8ExesP0fgLjR9kxxFVPYTmNXIFMn/y+DPnHD2yq3F19amKkpQbr+RBAtjJU
+	 mI08xVXwbjlEas9Zl5/lwJyWF3AmV0Mf0AB8zaUIdhgAHiHSbkK0xf0sHjpOk6drPS
+	 a4fkL7cQDjy8I89rZJpDMLRdsWzIzB5dGtvcFq5g=
 From: Ryan Roberts <ryan.roberts@arm.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -61,9 +61,9 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mm@kvack.org,
 	stable@vger.kernel.org
-Subject: [PATCH v1 04/14] mm: synchronize pending TLB flushes before installing fault mappings
-Date: Mon, 14 Dec 2026 16:41:44 +0000
-Message-ID: <20261214164156.176202-5-ryan.roberts@arm.com>
+Subject: [PATCH v1 06/14] mm/userfaultfd: synchronize pending TLB flushes at fill and move destinations
+Date: Mon, 14 Dec 2026 16:41:46 +0000
+Message-ID: <20261214164156.176202-7-ryan.roberts@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
 References: <20261214164156.176202-1-ryan.roberts@arm.com>
@@ -71,8 +71,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_084224_318370_A696B121 
-X-CRM114-Status: GOOD (  20.54  )
+X-CRM114-CacheID: sfid-20261214_084229_745577_FC9B40E4 
+X-CRM114-Status: GOOD (  16.62  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,192 +87,175 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Page-cache invalidation can clear a file PTE and drop the PTL before its
-mmu_gather flushes. If the old folio is removed from the cache, a read
-fault can install a different folio at the same address. The
-pending-flush check for private write faults does not cover that read.
-
-MADV_DONTNEED can likewise leave an empty slot with its old translation
-still cached. An anonymous fault can fill it with a new folio or the
-zero page. File faults, including fault-around, can fill several PTEs,
-and both file and anonymous faults can install a huge PMD. The page and
-PFN insertion helpers also serve fault handlers, including device DAX,
-that can refill a cleared PTE, PMD or PUD.
+MADV_DONTNEED can clear a destination PTE/PMD and drop the PTL while its
+mmu_gather still has a flush pending. Userfaultfd can race to install a
+supplied page or the zero page in the empty PTE/PMD.
 
 These races can violate arm64's BBM requirement (see R_WHZWS, Arm ARM
 DDI 0487 M.c, D8.17.1). It is understood that other architectures are
 immune.
 
-Add sync_tlb_flush_for_bbm_range() for callers that have a VMA and know
-the extent of the replacement. If the arch opts in, flush the extent if
-the VMA has any pending tlb flushes.
+Call sync_tlb_flush_for_bbm_range() in these paths. If the arch opts in,
+flush the extent if the VMA has any pending tlb flushes.
 
-Fixes: 58d0ba578bc3 ("arm64: TLB maintenance functionality")
+Do this for a moved swap entry too: a later swap-in or swapoff can make
+the destination present without flushing the translation that preceded
+the move.
+
+Fixes: ad465cae96b4 ("userfaultfd: UFFDIO_COPY and UFFDIO_ZEROPAGE")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 ---
- include/linux/mm_inline.h | 26 ++++++++++++++++++++++++++
- mm/huge_memory.c          |  4 ++++
- mm/memory.c               | 16 ++++++++++------
- 3 files changed, 40 insertions(+), 6 deletions(-)
+ mm/huge_memory.c |  1 +
+ mm/internal.h    |  5 +++--
+ mm/rmap.c        |  6 ++++--
+ mm/userfaultfd.c | 20 ++++++++++++++------
+ 4 files changed, 22 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 7009d24f7e1b..89b54b880f20 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -834,6 +834,9 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
-  * architectures requiring break-before-make, flush the whole mm before setting
-  * replacement ptes if the mm has a pending invalidation.
-  *
-+ * Prefer sync_tlb_flush_for_bbm_range() if the caller has the vma and knows
-+ * the range.
-+ *
-  * Context: The caller must hold the page-table lock protecting the entries
-  * until the replacement is installed.
-  */
-@@ -845,6 +848,29 @@ static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
- #endif
- }
- 
-+/**
-+ * sync_tlb_flush_for_bbm_range() - Synchronize a range for break-before-make
-+ * @vma: VMA containing the range.
-+ * @start: First virtual address in the range.
-+ * @size: Size of the range in bytes.
-+ *
-+ * A non-present page-table entry can still have a cached translation if the
-+ * thread that cleared it dropped the page-table lock before flushing. On
-+ * architectures requiring break-before-make, flush the range before setting
-+ * replacement ptes if the vma has a pending invalidation.
-+ *
-+ * Context: The caller must hold the page-table lock protecting the entries
-+ * until the replacement is installed.
-+ */
-+static inline void sync_tlb_flush_for_bbm_range(struct vm_area_struct *vma,
-+						unsigned long start, unsigned long size)
-+{
-+#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
-+	if (unlikely(mm_tlb_flush_pending(vma->vm_mm)))
-+		flush_tlb_range(vma, start, start + size);
-+#endif
-+}
-+
- #ifdef CONFIG_MMU
- /*
-  * Computes the pte marker to copy from the given source entry into dst_vma.
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index ea700c7cfd06..a683a08c4357 100644
+index a683a08c4357..e233ff3d4330 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -1458,6 +1458,7 @@ static vm_fault_t __do_huge_pmd_anonymous_page(struct vm_fault *vmf)
- 			return ret;
- 		}
- 		pgtable_trans_huge_deposit(vma->vm_mm, vmf->pmd, pgtable);
-+		sync_tlb_flush_for_bbm_range(vma, haddr, HPAGE_PMD_SIZE);
- 		map_anon_folio_pmd_pf(folio, vmf->pmd, vma, haddr);
- 		mm_inc_nr_ptes(vma->vm_mm);
- 		spin_unlock(vmf->ptl);
-@@ -1557,6 +1558,7 @@ static void set_huge_zero_folio(pgtable_t pgtable, struct mm_struct *mm,
- 	entry = folio_mk_pmd(zero_folio, vma->vm_page_prot);
- 	entry = pmd_mkspecial(entry);
- 	pgtable_trans_huge_deposit(mm, pmd, pgtable);
-+	sync_tlb_flush_for_bbm_range(vma, haddr, HPAGE_PMD_SIZE);
- 	set_pmd_at(mm, haddr, pmd, entry);
- 	mm_inc_nr_ptes(mm);
+@@ -3052,6 +3052,7 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
+ 		_dst_pmd = pmd_mkuffd(_dst_pmd);
+ 	}
+ 
++	sync_tlb_flush_for_bbm_range(dst_vma, dst_addr, HPAGE_PMD_SIZE);
+ 	set_pmd_at(mm, dst_addr, dst_pmd, _dst_pmd);
+ 
+ 	src_pgtable = pgtable_trans_huge_withdraw(mm, src_pmd);
+diff --git a/mm/internal.h b/mm/internal.h
+index cb8bcac72f4f..fe1d51c631f8 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -1242,7 +1242,7 @@ extern struct workqueue_struct *mm_percpu_wq;
+ void try_to_unmap_flush(void);
+ bool try_to_unmap_flush_pending(void);
+ void try_to_unmap_flush_dirty(void);
+-void flush_tlb_batched_pending(struct mm_struct *mm);
++bool flush_tlb_batched_pending(struct mm_struct *mm);
+ #else
+ static inline void try_to_unmap_flush(void)
+ {
+@@ -1254,8 +1254,9 @@ static inline bool try_to_unmap_flush_pending(void)
+ static inline void try_to_unmap_flush_dirty(void)
+ {
  }
-@@ -1701,6 +1703,7 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
- 		pgtable = NULL;
- 	}
+-static inline void flush_tlb_batched_pending(struct mm_struct *mm)
++static inline bool flush_tlb_batched_pending(struct mm_struct *mm)
+ {
++	return false;
+ }
+ #endif /* CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH */
  
-+	sync_tlb_flush_for_bbm_range(vma, addr, HPAGE_PMD_SIZE);
- 	set_pmd_at(mm, addr, pmd, entry);
- 	update_mmu_cache_pmd(vma, addr, pmd);
+diff --git a/mm/rmap.c b/mm/rmap.c
+index 93355f076854..7fb38703faa2 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -802,8 +802,9 @@ static bool should_defer_flush(struct mm_struct *mm, enum ttu_flags flags)
+  * This must be called under the PTL so that an access to the batch counters
+  * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronize
+  * via the PTL.
++ * Returns true if this call flushed the entire mm.
+  */
+-void flush_tlb_batched_pending(struct mm_struct *mm)
++bool flush_tlb_batched_pending(struct mm_struct *mm)
+ {
+ 	/*
+ 	 * Read flushed before pending. Pairs with atomic_set_release() in
+@@ -813,7 +814,7 @@ void flush_tlb_batched_pending(struct mm_struct *mm)
+ 	const int pending = atomic_read(&mm->tlb_flush_batch_pending);
  
-@@ -1835,6 +1838,7 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
- 		entry = pud_mkyoung(pud_mkdirty(entry));
- 		entry = maybe_pud_mkwrite(entry, vma);
- 	}
-+	sync_tlb_flush_for_bbm_range(vma, addr, HPAGE_PUD_SIZE);
- 	set_pud_at(mm, addr, pud, entry);
- 	update_mmu_cache_pud(vma, addr, pud);
- out_unlock:
-diff --git a/mm/memory.c b/mm/memory.c
-index 20a4b10a374e..03bd72826301 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -2551,6 +2551,7 @@ static int insert_page_into_pte_locked(struct vm_area_struct *vma, pte_t *pte,
- 		inc_mm_counter(vma->vm_mm, mm_counter_file(folio));
- 		folio_add_file_rmap_pte(folio, page, vma);
- 	}
+ 	if (pending == flushed)
+-		return;
++		return false;
+ 
+ 	flush_tlb_mm(mm);
+ 	/*
+@@ -822,6 +823,7 @@ void flush_tlb_batched_pending(struct mm_struct *mm)
+ 	 * flush.
+ 	 */
+ 	atomic_set(&mm->tlb_flush_batch_flushed, pending);
++	return true;
+ }
+ #else
+ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index cad4af2e46eb..c2015ddcbe00 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -321,16 +321,21 @@ static bool mfill_file_over_size(struct vm_area_struct *dst_vma,
+ 	return offset >= max_off;
+ }
+ 
+-static void mfill_sync_tlb(struct vm_area_struct *vma, bool page_in_cache)
++static void mfill_sync_tlb(struct vm_area_struct *vma, unsigned long addr,
++			   bool page_in_cache)
+ {
+ 	/*
+ 	 * Reclaim can unmap a shmem folio and defer its TLB flush. A private
+ 	 * UFFDIO_COPY or UFFDIO_ZEROPAGE bypasses that folio's lock. Flush
+ 	 * before mapping the anonymous copy or the zero page so CPUs cannot
+-	 * still read the old folio through a cached translation.
++	 * still read the old folio through a cached translation. The full-mm
++	 * flush also covers any pending BBM invalidation at addr.
+ 	 */
+-	if (!page_in_cache && vma->vm_file)
+-		flush_tlb_batched_pending(vma->vm_mm);
++	if (!page_in_cache && vma->vm_file &&
++	    flush_tlb_batched_pending(vma->vm_mm))
++		return;
++
 +	sync_tlb_flush_for_bbm_range(vma, addr, PAGE_SIZE);
- 	set_pte_at(vma->vm_mm, addr, pte, pteval);
- 	return 0;
  }
-@@ -2953,6 +2954,7 @@ static vm_fault_t insert_pfn(struct vm_area_struct *vma, unsigned long addr,
- 	/* Ok, finally just insert the thing.. */
- 	entry = pte_mkspecial(pfn_pte(pfn, prot));
  
-+	sync_tlb_flush_for_bbm_range(vma, addr, PAGE_SIZE);
- 	set_pte_at(mm, addr, pte, entry);
- 	update_mmu_cache(vma, addr, pte); /* XXX: why not for insert_page? */
+ /*
+@@ -407,7 +412,7 @@ static int mfill_atomic_install_pte(pmd_t *dst_pmd,
+ 	 */
+ 	inc_mm_counter(dst_mm, mm_counter(folio));
  
-@@ -5617,9 +5619,9 @@ static vm_fault_t do_anonymous_page(struct vm_fault *vmf)
+-	mfill_sync_tlb(dst_vma, page_in_cache);
++	mfill_sync_tlb(dst_vma, dst_addr, page_in_cache);
+ 	set_pte_at(dst_mm, dst_addr, dst_pte, _dst_pte);
+ 
+ 	if (page_in_cache)
+@@ -662,7 +667,7 @@ static int mfill_atomic_pte_zeropage(struct mfill_state *state)
+ 		goto out_unlock;
+ 	}
+ 
+-	mfill_sync_tlb(dst_vma, false);
++	mfill_sync_tlb(dst_vma, dst_addr, false);
+ 	set_pte_at(dst_vma->vm_mm, dst_addr, dst_pte, _dst_pte);
+ 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
+ 	ret = 0;
+@@ -1345,6 +1350,7 @@ static long move_present_ptes(struct mm_struct *mm,
+ 			orig_dst_pte = pte_mkuffd(orig_dst_pte);
  		}
- 		if (vmf_orig_pte_uffd_wp(vmf))
- 			entry = pte_mkuffd(entry);
--		set_pte_at(vma->vm_mm, addr, vmf->pte, entry);
  
--		/* No need to invalidate - it was non-present before */
-+		sync_tlb_flush_for_bbm_range(vma, addr, PAGE_SIZE);
-+		set_pte_at(vma->vm_mm, addr, vmf->pte, entry);
- 		update_mmu_cache(vma, addr, vmf->pte);
- 		goto unlock;
++		sync_tlb_flush_for_bbm_range(dst_vma, dst_addr, PAGE_SIZE);
+ 		set_pte_at(mm, dst_addr, dst_pte, orig_dst_pte);
+ 
+ 		src_addr += PAGE_SIZE;
+@@ -1434,6 +1440,7 @@ static int move_swap_pte(struct mm_struct *mm, struct vm_area_struct *dst_vma,
+ 	/* Re-arm RWP on the moved swap entry if dst_vma is RWP-registered. */
+ 	if (userfaultfd_rwp(dst_vma))
+ 		orig_src_pte = pte_swp_mkuffd(orig_src_pte);
++	sync_tlb_flush_for_bbm_range(dst_vma, dst_addr, PAGE_SIZE);
+ 	set_pte_at(mm, dst_addr, dst_pte, orig_src_pte);
+ 	double_pt_unlock(dst_ptl, src_ptl);
+ 
+@@ -1474,6 +1481,7 @@ static int move_zeropage_pte(struct mm_struct *mm,
  	}
-@@ -5666,6 +5668,7 @@ static vm_fault_t do_anonymous_page(struct vm_fault *vmf)
- 		folio_put(folio);
- 		return handle_userfault(vmf, VM_UFFD_MISSING);
- 	}
-+	sync_tlb_flush_for_bbm_range(vma, addr, nr_pages * PAGE_SIZE);
- 	map_anon_folio_pte_pf(folio, vmf->pte, vma, addr,
- 			      vmf_orig_pte_uffd_wp(vmf));
- unlock:
-@@ -5863,8 +5866,8 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
- 	if (arch_needs_pgtable_deposit())
- 		deposit_prealloc_pte(vmf);
  
-+	sync_tlb_flush_for_bbm_range(vma, haddr, HPAGE_PMD_SIZE);
- 	set_pmd_at(vma->vm_mm, haddr, vmf->pmd, entry);
--
- 	update_mmu_cache_pmd(vma, haddr, vmf->pmd);
- 
- 	/* fault is handled */
-@@ -5924,7 +5927,8 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
- 		VM_BUG_ON_FOLIO(nr != 1, folio);
- 		/*
- 		 * Concurrent zapping might have dropped the PTL but not flushed
--		 * the TLB yet. Flush before installing a new folio.
-+		 * the TLB yet. Flush before installing a new folio. This also
-+		 * covers BBM so no need to call sync_tlb_flush_for_bbm_range().
- 		 */
- 		if (mm_tlb_flush_pending(vma->vm_mm))
- 			flush_tlb_page(vma, addr);
-@@ -5932,10 +5936,10 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
- 		folio_add_lru_vma(folio, vma);
- 	} else {
- 		folio_add_file_rmap_ptes(folio, page, nr, vma);
-+		sync_tlb_flush_for_bbm_range(vma, addr, nr * PAGE_SIZE);
- 	}
--	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
- 
--	/* no need to invalidate: a not-present page won't be cached */
-+	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
- 	update_mmu_cache_range(vmf, vma, addr, vmf->pte, nr);
- }
+ 	ptep_clear_flush(src_vma, src_addr, src_pte);
++	sync_tlb_flush_for_bbm_range(dst_vma, dst_addr, PAGE_SIZE);
+ 	set_pte_at(mm, dst_addr, dst_pte, zero_pte);
+ 	double_pt_unlock(dst_ptl, src_ptl);
  
 -- 
 2.43.0
