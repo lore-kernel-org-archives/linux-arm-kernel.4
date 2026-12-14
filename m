@@ -2,114 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61636606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FD6606A336
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 05:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nLYrdwNF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXKz9YzS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WeTKb++4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGK/P6AO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pn2J9mLAReYQZVkWoWzKeLAZ9m/p3966oyg00ddxjG0=; b=nLYrdwNFdAqt6lTseGV2DpEWk8
-	Nt9IbcjQ2Gtj0cd0gXfFjihRicAqy8U2M6mZ3P+tk5paTo3u2vdqZ22cWDuhFWzmk0/FUhzehmhet
-	XXnNrTQuFerb+OvgLINBJ0JNh9cUSQyGoT6v8S7i3Fza5ZvGkPkrNj6cFXf3P4oUUX+sFG4zbMhap
-	vvW4IjjP7MaPu7YV1IFYrXBoewFx7Uy9zQkIAlnw75BzkOH/dVKh4reyboxiLtiLbWs29C4EPYLER
-	sjn+BjUCCc0xfKw2gmGC0gHdSdUwMucMa4rYBZHh3rGsokuV6cFIFPgczD5NbwGL0TJ9tLxYH9EUD
-	p4be0ecg==;
+	bh=kr3Tud2w8eB1mYhg+6j3l7VAhHFOkDPrNahbI4f3J+E=; b=WeTKb++4+pDcWck2RE2oQHZtkd
+	kGXj5O/Dvym8bfVKC3mPEk3VR7TBQP9Evn2ezkALqXqSaqUDU9wbTWHdotCpzSR9fNI7M05VBkm1b
+	mzLquplPipv/B0pA0X/HNSt62ewMEQry92C7xNQWz+YVcIBMkm9gHg4vcVJn6zJmqO1L9GsKm18H4
+	4MiTYzhY4Lh0wEHBMQ8R4UpLfVS0qCwyuZOr5MS3qnZdGbCrip53Hkh9gU/0WIXPpOfPHz8lL8SKS
+	IFDUpLpqt93x8RgFjj8lrraqx/FqkiHQkZvr33TNsbj6xD2DxQsE/o3YvpmgFHstaQfxY8+x7ElnB
+	MigN38dg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcyGH-00000006Dq7-2R16;
-	Mon, 14 Dec 2026 05:06:09 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcyGI-00000006Drn-0gHl;
+	Mon, 14 Dec 2026 05:06:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcyGD-00000006Dmj-3Aqp
+	id 1xcyGG-00000006DnF-1OK7
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 05:06:05 +0000
+	Mon, 14 Dec 2026 05:06:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 740EC437BD;
-	Mon, 14 Dec 2026 05:06:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C34A660CFD;
+	Mon, 14 Dec 2026 05:06:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797224765;
-	b=YqmJjDRad9vbaDVYWhQ3rgVjg+02mndxiPCXcOiDyaQQaaGwz1ybpA3B4uSZGEvXpRex
-	 HMkd3EpRPRuUcgNjW9FoAmmWfIsbyeRlrwSo8j6KedGw4iKz5PNm/opZHrQ3cAUKWbXwc
-	 oc0d7Wi6U/CjpRiCMHrQz7rgjCh3/Qv03AAIEJFgKNCfKXqFP+le3OI6ueyuMq6fSmXWr
-	 SxrPRoRefDoy/dD3f1gk/VbpxeITdZ7Es/RnX8OJkBime+2LXN7bcwtdFDPWi0Kvo2b+f
-	 TJq9KXW8sr9pP1EDlch0xT9TD8+Jg0hEtp85YnQgLa2Q/ESt2NRGjvI7+p4m8hk8Dtw==
+	t=1797224767;
+	b=jYB9TUHQ7RL6JKlF7TmqCBzESlm0CMrUHl7v+TvJIFC5R3Qpp11yC3p718hpoDJb3pNT
+	 j+TPRBipQCipixQAesBN4dbhXZVz84l2qCTDXGWaXH4Go8PqXU/MA8YB/BhfatkFclBv1
+	 gIQZUG3ry5NQN9u1yv5INoiqfazfy8KXjbwIMjY/U3Ma0ppoq+NuZK5lfG48kY0sDTeDu
+	 692EWO2QkGACJJ5D7ly0ils+7YlDUo+Z89kcsO0WT43xU6ob4YR0EkKz1oXm2Q3pm1Xtx
+	 ehingfEsY32Fc+n7SCkTykzWtao2dXSIQ18Qzkh2xa98hhbkLS2xeab/p3dKDtz/0UQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797224765;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pn2J9mLAReYQZVkWoWzKeLAZ9m/p3966oyg00ddxjG0=;
-	b=L48YrGJNm1qVF3tVWp6juahsFm4bHznGpjyym667r5uVHWB8Q4eG/3F812A79E6EKfwU
-	 LumcBJ2jmNJKp1eQVRFqf1h5QpBSfZI9ZuEJ1YMAyvvvc8Hy3t5HBuDm7OgbLDEwyQiQm
-	 QZjcyduo+7xMAkEjE91EMEO//Ai5opn+Ta0vQpcFC67OsBF14ZuLR7SnJrpuOHWBiZqxv
-	 dHqv3ptVfV73T+KhbPSmIZ/d3zoWWjY2wueupVBrCfvGESxPexHDBQt2T4eh9ZESu6UVg
-	 U88/kFKVH2fXadvNWnwLQo8mozxnP9odvssfMdc0CcYgDrKvmbhsFIFNiMrR0qKaRxg==
+	c=relaxed/relaxed; t=1797224767;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=kr3Tud2w8eB1mYhg+6j3l7VAhHFOkDPrNahbI4f3J+E=;
+	b=Wl1Ts44kRO+lTupzBMO6zyjHfsPw/g4T4DSPduCO8+Qo87U2yfVqqCzjd/NriKTdDrm3
+	 txKaCVrAhE37Uo/mc/SUFZiDPLtTe/O5oS/eoJPTYOEgdUKaMETDT1DQ340AsdUryVLFH
+	 DB/ExXNaQyq/FB8zNmbXERY4A9AxZhoJNl7r5S/caAugQaxjBojMG/bV7EUGQTp8aNFly
+	 lGk8308tFKsyu++bxJdHT+3DIhTcRXs/CE/fr2nmuF2XVzXgFoRSO5azkOJYgaV+QuiSh
+	 N4m+ELtbvqLUJT2Kijoe+a1E2kX+ulXw/y/XuuVcdCA8qgmYAzIh01muXTLDwEKJJLw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 629C71F01579;
-	Mon, 14 Dec 2026 05:06:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8FDD11F01D7F;
+	Mon, 14 Dec 2026 05:06:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797224765;
-	bh=pn2J9mLAReYQZVkWoWzKeLAZ9m/p3966oyg00ddxjG0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BXKz9YzScBO1szD8jICcQvEQd2oBOAfNAyf5htff+XIXDoAXmsCH/8lD40oQ5Ufga
-	 pzbXM07HEWynxcpK7VjXoAVBVfuFKQ4i5eaqMrtHHWKZ+67jytaB4/4qHfCFGzJdrI
-	 8iK5GMPZqV7gIhqrPkyKO4iIsaaZelLXK98asJHhXstwDuKrTzDGTJ74IeK4SD9zJw
-	 juCym2W3Bgu9PPXd8f+3/xqTkAI4DNeuzjyDt2ub6DUKrwA6FNCEzLXNcF2DCAJgeV
-	 IdG3yRlGm+sobvuKNUcjWHj21viJmhZhZ7YN3MCaCdr4KvaBqaFtV7sbj/n9C6w7nO
-	 KYq2AbNpxBN2Q==
+	s=k20260515; t=1797224767;
+	bh=kr3Tud2w8eB1mYhg+6j3l7VAhHFOkDPrNahbI4f3J+E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=AGK/P6AO3poWRcPhp4w8psjHG+eAgvjNx4+VkXLB8CStR+QH3TXU0nH4eaCYq9Z6e
+	 Nokwqe7wwOKUQvpd5aH1trmH5eRUHCZdFJpX1+z47ye0Y59qwjAGIIDEzUlmtSh0bN
+	 1eEeRVZazthNxTLuePGRXPXKaPee4o7IH7QLtRgaw5azkqoKf4h9NsHt1X5BP9sIZQ
+	 QP37uTlvjf9kglizu5kwVwKXheGZeak9Vi+1kUmyRpKDXx1F/0f8o+m1/IISJdn0yY
+	 0vL6KBjCxv6nDkk81eh9KLb4B07JwWGN0/gBzkYcW9srN7s6SWdHSvRMgLRWrze6U6
+	 0qtc19YjhKLTg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0E25253967;
-	Mon, 14 Dec 2026 05:06:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 18ADC53945;
+	Mon, 14 Dec 2026 05:06:05 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 08:06:04 +0300
-Subject: [PATCH v11 09/10] ARM: multi_v7_defconfig: Enable Cortina Systems
- CS75xx support
+Subject: [PATCH v4 0/3] hwrng: Add Cortina Systems CS7542 TRNG support
+Date: Mon, 14 Dec 2026 08:06:03 +0300
+Message-Id: <20261214-b4-cs7542-trng-v4-0-c713bc231b9d@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-cs75xx-v11-9-982af5114756@gmail.com>
-References: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
-In-Reply-To: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Russell King <linux@armlinux.org.uk>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Drew Fustini <fustini@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- Jason Li <jason.li@cortina-access.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- soc@lists.linux.dev
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNQQ6CMBQE0KuYrq3p/61IXXkP44KWD9QImBYJx
+ nB3C5pINC4nmTfzYIG8o8D2qwfz1Lvg2iYGtV4xW2VNSdzlMTMUmACg5EZxG3ZbhbzzTckhA6M
+ LsLnUyCK6eircMA8eT68cbuZMtptWpkblQtf6+/zYw9T7O94DF1xjrovCEm0lHMo6c5eNbWs2j
+ fe45OqHY+QCNGq5M0oZ+ubyw1Ho2Q7D28po42WapkQJ5WJpx3F8Ah08v6M5AQAA
+X-Change-ID: 20261123-b4-cs7542-trng-1a1b9f1cd392
+To: Olivia Mackall <olivia@selenic.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-crypto@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224756; l=1079;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224764; l=2112;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=J9GrnGX6ZppaMRa/VOl8JLgsMHhZoC0M0mgwU5KD9vg=;
- b=fwkgMefMuCY4S3qLFBCT+Rh+O0WDioN5LfnizY4Ab1mJn/OyGfPfieo7unBtsTJQEfBE4vDWj
- dtjzHjOxIOGCtocnGZY8ll9DWrTXzZHEScdft2NDgNQSDfJiTW0cHjy
+ bh=hJwmsYJO1JKIFRJMjOECQZ+ryKBDFKAaX5qo+ne03kk=;
+ b=TxFr9+gfa077HOo1GtDB3k8VdMZM8lhwN/C92F9pbMSopEdmh+UKxXU/WMAhzL9n45w4JrZu/
+ BVJRBRPQGILDSZRrTdR80NjTftcVzcNn7hlbYpL+0XK7Su6YI7Vx7Qe
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,49 +115,61 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+This series adds the binding and driver for the hardware random
+number generator on the Cortina CS7542 A1. The series applies independently
+of the CS75xx platform and clock patches. The board DT must provide
+a phandle to the global syscon for the driver to probe.
 
-Enable the Cortina Systems CS75xx platform and its UART driver with
-console support, as used on the Securifi Almond+ router.
+Changes since v3
+- Finish any outstanding GEN_NEW before requesting a reseed.
+- Keep an unfinished reseed pending for the next operation.
+- Sleep between polls on blocking reads. For nonblocking reads,
+  check the status once and retain the request if it is still busy.
+- Move the MAINTAINERS entry under Cortina Systems to avoid a
+  conflict with the new ARM platform entry.
+- Add module authorship and rebase on v7.4-rc7.
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+I built the ARM driver on v7.4-rc7. On an earlier build I tested 64
+transitions from a busy GEN_NEW request through initialization to
+subsequent reads on the Almond+. I also read from /dev/hwrng.
+The reseed timeout was tested with a register model.
+
+I tested this driver in a v7.4-rc6 RAM boot on the Almond+ with the
+local board DT. In 64 iterations, a nonblocking read of /dev/hwrng
+returned EAGAIN and the following blocking read returned all 64
+requested bytes. This exercise covered the userspace read path.
+
+OpenAI Codex assisted with the changes and tests.
+
+Previous revision: https://lore.kernel.org/all/20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com/
+
 ---
- arch/arm/configs/multi_v7_defconfig | 3 +++
- 1 file changed, 3 insertions(+)
+Fil Dunsky (3):
+      dt-bindings: rng: Add Cortina Systems CS7542 TRNG
+      hwrng: Add Cortina Systems CS7542 TRNG driver
+      MAINTAINERS: Add Cortina Systems CS7542 TRNG support
 
-diff --git a/arch/arm/configs/multi_v7_defconfig b/arch/arm/configs/multi_v7_defconfig
-index 069d5a49f01c..23f14435998c 100644
---- a/arch/arm/configs/multi_v7_defconfig
-+++ b/arch/arm/configs/multi_v7_defconfig
-@@ -45,6 +45,7 @@ CONFIG_MACH_BERLIN_BG2CD=y
- CONFIG_MACH_BERLIN_BG2Q=y
- CONFIG_ARCH_DIGICOLOR=y
- CONFIG_ARCH_EXYNOS=y
-+CONFIG_ARCH_CORTINA_ACCESS=y
- CONFIG_ARCH_HIGHBANK=y
- CONFIG_ARCH_HISI=y
- CONFIG_ARCH_HI3xxx=y
-@@ -396,6 +397,8 @@ CONFIG_SERIAL_FSL_LPUART=y
- CONFIG_SERIAL_FSL_LPUART_CONSOLE=y
- CONFIG_SERIAL_CONEXANT_DIGICOLOR=y
- CONFIG_SERIAL_CONEXANT_DIGICOLOR_CONSOLE=y
-+CONFIG_SERIAL_CORTINA=y
-+CONFIG_SERIAL_CORTINA_CONSOLE=y
- CONFIG_SERIAL_ST_ASC=y
- CONFIG_SERIAL_ST_ASC_CONSOLE=y
- CONFIG_SERIAL_STM32=y
+ .../bindings/rng/cortina,cs7542-trng.yaml          |  43 +++++
+ MAINTAINERS                                        |   7 +
+ drivers/char/hw_random/Kconfig                     |  11 ++
+ drivers/char/hw_random/Makefile                    |   1 +
+ drivers/char/hw_random/cs75xx-trng.c               | 200 +++++++++++++++++++++
+ 5 files changed, 262 insertions(+)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261123-b4-cs7542-trng-1a1b9f1cd392
 
--- 
-2.53.0
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
 
