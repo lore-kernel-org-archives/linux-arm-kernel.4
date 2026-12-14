@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B2A606AF28
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E150B606A69E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XS27Kl/d;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbp1Qk5V
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yWsTH6RE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLw/02XN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GDP+o2XhJEQQ66sp75uXJno+wcdasmM7lc5kgbkVLVI=; b=XS27Kl/d8ESSN1zdFDcuIY9o9i
-	S3qqk1i6h1aIVqS4wQQVPisiJ45rbFXaE1Eiwv/biwMLd+tJhdavL6F5s16VYCVFgamnKXkOitU+m
-	bVAEyDZl6/oUesjes19mHc67bLNvUIe6tsacg9H/2SksAc/iKrh3807bUcBctmty0RFh3YuWwP+LJ
-	MSGLbnR62gg3ODtzj+ZtpehLdL2jK505PTz5bEdnK2++1OhJAkjNZQfjuxnkwzQDPpD4In6w3gGVm
-	IAdW/I71iA/lkofJ8o/LiFJnHEclGJ4x3+gSnsns+c4h+j7ZwZXme8khf7Ds04LDYfAP0urBBek0W
-	iWlRIwIg==;
+	bh=22NgxZ/ZPkZRBB6Kp+KkAi3CrycQml0wVEgV2NR9bVg=; b=yWsTH6RELrpbrRfjoZGMo+pt3E
+	Pk0gCxfAqKe8ZTG1nBF7rVKk3odJe9GRrwhEf3kU449ED3p6ow8oKYRZ5m0mv7GgMWGvCjeWCGQ8b
+	wQ+PZgXQqFAlnCxzGplm4Fe8Ulxwrn+iu5XeisKjCcrIOFFuD84CijR3UBLUkFh7517dZBKzRiuoS
+	+j6382EKeQqw2CbX8kVwyn++pMuFEeLxtwBEM/MpwW91k5Z7juexyy0x607OLmgFWUJOFjCLDO5C7
+	E/74NF//ez5d6iGCDWmdBxpf92P/JKxhsmEVvEYWHVd9701pgc6JcWwW75YLb/YNWypD/od9JNjnq
+	vkshjw2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd23N-00000006pqG-3zBo;
-	Mon, 14 Dec 2026 09:09:05 +0000
+	id 1xd23Q-00000006pvy-0L8j;
+	Mon, 14 Dec 2026 09:09:08 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22U-00000006o0r-2T30
+	id 1xd22W-00000006o9q-19FS
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:08:10 +0000
+	Mon, 14 Dec 2026 09:08:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C02B245436;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26ED1F0283A;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 32E54402A7;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B71F01D68;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239284;
-	bh=GDP+o2XhJEQQ66sp75uXJno+wcdasmM7lc5kgbkVLVI=;
+	s=k20260515; t=1797239286;
+	bh=22NgxZ/ZPkZRBB6Kp+KkAi3CrycQml0wVEgV2NR9bVg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mbp1Qk5V/j7nCsne2hN+5wgRLmRyAO5nt8IQ2ga6Wy8bnS0DxFxhidp9Dp59nddXi
-	 Yu2wnCTMwwzdPHhjruWUCnFl803k+G2jastoa0Zh2SgHmLQeLWDXL6B4qYJgKcTWS6
-	 tl1iCrVUJ4yPVAoFnfSxaIesBgaMeqr2KOb7Y2VPSffkC2O70QLPbM7EEz/ZqxhUm3
-	 KHkBENDNB9Yg14TBOETDF2kJfFsRy7clTdhKqZejZdvSfs+7kjX/gqcHszKqo0oY1L
-	 fz/OexdekAGduHqWy5Tn8vEGrL15vCmqhqpQp/084uvOWNKkY+VsyTM6MiZh1z9uNT
-	 lmO57hM5DNMJw==
-Date: Mon, 14 Dec 2026 10:08:01 +0100
+	b=KLw/02XNwZ9IC5Y6hhmIIuVhlA02JEcK/VP4W3uzNA+0weWpQPcQo52QfhFjH+mHd
+	 hl2uiJOovXGoBJROCsqACU7vIqWCajeNzE3VtQJLCmtjqO6y7gYkkXjF+JwHgz+TN5
+	 +UMPzl4AkfsaWDdBPkdFOnbM4KN844KOwifoio//9GlzZ/49kM1QFDV+5fJNGkYQus
+	 hY4B5YO0dU8BIn2+NghLNCCm/UPvxV5a6EGnqkT/qqCE77yRolQ0BkDVuXvTxmFYIS
+	 dd/Apt02juY6Uj6Csp7RHcaS7vOrdnaFJBLeC1djqroDp8Di8hB8BSId55t3UTDgsS
+	 uieKDfvxSj6ag==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, Mark Brown <broonie@kernel.org>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Takashi Iwai <tiwai@suse.com>, 
-	Michal Simek <michal.simek@amd.com>, linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
-Message-ID: <20261214-rampant-humble-hamster-001aca@quoll>
-References: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, andriy.shevchenko@linux.intel.com, 
+	stable@vger.kernel.org, jakub.turek@elsta.tech, soren.brinkmann@xilinx.com, 
+	kees+treewide@kernel.org, jirislaby@kernel.org, michal.simek@amd.com, 
+	linux-serial@vger.kernel.org, linux-arm-kernel@lists.infradead.org, gregkh@linuxfoundation.org
+Subject: Re: [PATCH] serial: xilinx_uartps: register clk notifier after port
+ setup
+Message-ID: <20261214-bird-of-strange-imagination-0a7f2b@quoll>
+References: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,78 +79,69 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 11:42:45 +0800, Yuanfu Xie wrote:
-> xlnx_spdif_probe() requests the receive interrupt handler before it
-> initializes the wait queue that handler wakes:
+On Fri, 11 Dec 2026 22:53:42 +0800, Yuanfu Xie wrote:
+> cdns_uart_probe() publishes the clock rate-change callback before the
+> port pointer it uses exists: clk_notifier_register() is called at
+> drivers/tty/serial/xilinx_uartps.c:1754, while
+> 	cdns_uart_data->port = port;
+> only happens at :1784 (master 07aa4b02beee).  The callback resolves the
+> driver data with to_cdns_uart(nb) and dereferences the port at once, so
+> a rate change on uartclk delivered in that window runs with
+> cdns_uart->port == NULL.
 > 
-> 	ret = devm_request_irq(dev, ret, xlnx_spdifrx_irq_handler, 0,
-> 			       "XLNX_SPDIF_RX", ctx);
-> 	if (ret)
-> 		return ret;
-> 	init_waitqueue_head(&ctx->chsts_q);
+> cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
+> event; that load faults as a NULL pointer dereference at offset 0x1c4
+> (offsetof(struct uart_port, suspended)) and kills the task running the
+> notifier chain.
 > 
-> ctx comes from devm_kzalloc_obj(), so chsts_q is all zero until
-> init_waitqueue_head() runs.  Once devm_request_irq() has returned the
-> action is installed and unmasked, so an interrupt arriving in that
-> window runs xlnx_spdifrx_irq_handler() with an uninitialized queue.
-> The handler calls wake_up_interruptible(&ctx->chsts_q) when the device
-> reports a channel-status change, and __wake_up_common() dereferences
-> chsts_q.head.next, which is still NULL, at address 0.
+> Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
+> stub clock whose rate is changed in that window:
 > 
-> A device that reports a channel-status change right after probe starts,
-> for example because its interrupt enable and status were left set by
-> the bootloader or a previous kernel, turns this into a NULL pointer
-> dereference in interrupt context.
+>  BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
+>  Read of size 1 at addr 00000000000001c4 by task repro/83
+>  CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
+>   notifier_call_chain+0x5d/0x1e0
+>   __clk_notify+0xe4/0x140
+>   clk_propagate_rate_change+0xf9/0x110
+>   clk_set_rate+0x48/0xa0
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 00000000000001c4
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Trace from a v7.3 KASAN test kernel, driver module built from unmodified
-> v7.3 source.  A test module registers the platform device, keeps the status
-> register reporting a channel-status change, and delivers the interrupt
-> through the IRQ core while probe is held after devm_request_irq().  The
-> interrupt is raised from a kernel thread in the test, so the frames below
-> show the injection path; the same test run with the interrupt raised from
-> hardirq context ends in "Kernel panic - not syncing: Fatal exception in
-> interrupt":
+> Move the clk_notifier_register() call after uart_add_one_port() has
+> succeeded, so the callback cannot run before cdns_uart->port is set.
+> The registration only warns and continues on failure, so no later
+> failure path needs to unregister; the err_out_clk_notifier label and
+> its clk_notifier_unregister() are removed, and the two failure exits
+> that previously jumped there now go straight to err_out_clk_disable.
 > 
->   BUG: spinlock bad magic on CPU#1, repro/79
->    lock: 0xffff88800af7bd58, .magic: 00000000, .owner: <none>/-1...
->   Call Trace:
->    <TASK>
->    _raw_spin_lock_irqsave+0x48/0x60
->    __wake_up+0x21/0x60
->    xlnx_spdifrx_irq_handler+0x88/0xa0 [snd_soc_xlnx_spdif]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_simple_irq+0xdf/0x100
->    handle_irq_desc+0x60/0x80
->    generic_handle_irq_safe+0x4c/0x60
->    fire_fn+0xe1/0x180 [spdif_stim]
->    </TASK>
->   BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
->   Read of size 8 at addr 0000000000000000 by task repro/79
->   BUG: kernel NULL pointer dereference, address: 0000000000000000
-> 
-> chsts_q is at context + 32 and its head.next at context + 96; both are zero
-> until init_waitqueue_head() runs.
-> 
-> Move init_waitqueue_head() before devm_request_irq().  The queue is the
-> only state the handler touches that is not set up earlier; it does not
-> depend on any later probe step, and the failure path needs no change
-> because init_waitqueue_head() cannot fail.
-> 
-> Fixes: b1d2a4cca20c ("ASoC: xlnx: add SPDIF audio driver")
+> Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  sound/soc/xilinx/xlnx_spdif.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, the driver
-> built from unmodified v7.3 source and a test module registering the platform
-> device: the report above appeared in 4/4 runs.  With this patch applied, the
-> same test produced no report in 1/1 run and the handler returned normally.
-> On v7.3 the patched driver builds with no new warnings with W=1, checkpatch
-> --strict is clean, and the patch applies to master b3b75d4f18c4.
+> Tested in a QEMU guest on a v7.4-rc6 kernel with KASAN and lockdep
+> (CONFIG_COMMON_CLK=y), with the xilinx_uartps module built from the
+> unmodified source bound to a stub clock and platform device from a
+> test module; a kretprobe test module holds the probe thread after
+> clk_notifier_register() and the stub module's thread calls
+> clk_set_rate() on the stub clock inside that window: the NULL
+> dereference in cdns_uart_clk_notifier_cb() reproduced in 3/3 runs;
+> with this patch applied, no NULL dereference in 1/1 run (that run
+> still hits a separate bug introduced by the same commit, a division
+> by zero in cdns_uart_calc_baud_divs() with cdns_uart->baud == 0,
+> left for a separate fix).  checkpatch --strict: no errors or
+> warnings, one CHECK on the alignment of the moved block, left
+> unchanged.  The patch applies to master 07aa4b02beee.
 > 
 > A reproducer is available privately on request.
+> 
+>  drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
+>  1 file changed, 10 insertions(+), 14 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
