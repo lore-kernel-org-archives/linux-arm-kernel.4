@@ -2,109 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05F8606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 19:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39F9606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 19:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r42GG85k;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=C1XJxlLv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hTHG+8sY;
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=SbyKkefI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=nFblm2j+Kx4auxWONWnfVn9N+wpd1UA6eG2Ab9bzvl8=; b=r42GG85kWPKgRHERvWFujjsBxb
-	gxE3SXrbf/lGkqhDBBBs/8/+q7ApEzcxrHibQZ7GGAwgynkOO4Ql/15zKYbWrAAl7vMkcngyFAT+I
-	V3DrPMJSgoQIY7GILW3NcKLjamB1LSmoRG07jKsbpqfv8OIdY0oxoaj5EJR9Ikz4uqcADyGxP+Hf/
-	bDFWrYUgiqmlHpbUy3MB0j1Ly9wqPM19qnQLY96PoA7TXKuGl09Lxv4Ead5mb6YTgvJDoyEGa/s+Y
-	nYgMNddcOFRWtfqdUNfvZicpBrAlKhgdzC3mKe+6kblt+huOGE5nTQ6pWOnkHkdYsTgJAEgEQ2T9q
-	1A2ofrDw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=DnAhocW++Zrls4Q2mU800/cZYOfgLkZryIUfASWG3ow=; b=hTHG+8sYNhbbse
+	32QNbP+ESceUJwVkZlC7B6d12O/JJjGecIlL3GMwDOHY6WB4bKk7KlLt2DDLPHJuff6QY5avsOkuk
+	qSq1iidKCsGhVSUeF/z7jqdYOToxryN8ijfeMfhaWj0Ue1ftcjbn0oKuSuvye78hd8A4ODDjdnqaj
+	DJZJPFLGATtzOWI2MlTBXS31IFE72BS9Roi5VnafMUhTdz5wby2I2aeusBIS8vN5MRxyAyRkG4pem
+	cuJge8MKGgC/QkXbLaw+BAo5Po+cfrB/wwzJs9diTNBJ/LlY/CYDLKCXgf0D+ZaSTGZKN05UHGcH5
+	7eY9atXmuSgJPg6MSbGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBgR-00000008iVp-1P0j;
-	Mon, 14 Dec 2026 19:26:03 +0000
-Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
+	id 1xdBhE-00000008ids-2Wti;
+	Mon, 14 Dec 2026 19:26:52 +0000
+Received: from mout.gmx.net ([212.227.15.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBgO-00000008iUq-1bPz
+	id 1xdBhA-00000008id5-3jrm
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 19:26:02 +0000
-Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c55d67e5a29so572148366b.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:25:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797276358; x=1797881158; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nFblm2j+Kx4auxWONWnfVn9N+wpd1UA6eG2Ab9bzvl8=;
-        b=C1XJxlLvkh2WmxGyw6tV6XrU/nx796PC6TbnU/9qdQyYzQ2mOHCnd2iUcUDejlQ8Wk
-         38p8MMDvDbv/VwV79O9SvPU1RgMCdMR3lWGuhKTPHn9OkKm7jMv4Dv0opEvFI6NOo87L
-         faQ/r7H0SF4if6FW213pUmu3q5eEm/DJm9ZqE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276358; x=1797881158;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nFblm2j+Kx4auxWONWnfVn9N+wpd1UA6eG2Ab9bzvl8=;
-        b=JVi/XM+62wqPmlRNqJR8xWzDEV6Atf4HhjiR/SshoqBotUgJI4TrU8Tm+mZC5v2Rjf
-         UNvpUUpx30XDBg6fxbrS2qo/d1Ld3i8LP9yZlSO/lmgQ6amhzzOJXc6d14SZeMl7NZPI
-         /jODPCDf2ZmX3qi0x/AoKauq10DzNXBG9qgaD92S9B3L+++16fvzR9gP2qzsA6KME200
-         wKTjsrlTXyeEGL9wmOf7C/03uqpYiKo/ez3CvjPyWOGNs8tuVJxFRZwgXLSZxzhLEIjG
-         qAVTFBApOK7uhAAULRMTd3fRqk6Q5HYAtJuYm/CIhFUA5+LwhNWiQWfsA/FttngUpDCT
-         SjTg==
-X-Forwarded-Encrypted: i=1; AL+hErFxRharhMi5XRpHKYHRwHpy17Ov5m9XnZ0K6FgfikzDMLXlbHq5m/6CIumOpNQZIGXxgFi2gCGDIOu3oGi7ie5S@lists.infradead.org
-X-Gm-Message-State: APuU4Z+l6qLSjPl4rflGkQFG68f5s4jakgja9DHI33E+FDxYgifqbapR
-	W0M+s8HhchUSXUpEPXBWWYOM4HWOMxuxA7wQL6Fkulu3QQJyj6BcaV/PUheHPKu5eg11lIZW6Du
-	ipG6qBUnK
-X-Gm-Gg: AZFdTZe6diUh/YRDizZDQlcGWlhZu1P1/sro91Q23wjBQhSQGZofNtUc2IMYDDvjRSf
-	2eKp1Gu1kWH8O7SkFdZpFev1ewBIgmFIZWXkdi7iIWqG7r1VyO1+Q5ItBpz8BPKY2/IURPuV45x
-	nj+5r/aelheL+ZfbIgmodvpN7GAIqlBTy4x+wGkwyIePY+9Rh+65t/zSZLeIi7mwudBgPzyPRbY
-	Piaas7PDTRZ1OXfxZh31H1c8uPwU5xAP0nqwvCY6OrCnw3UWkVSVBru4DBAY/+3HJi/JGqgJNiW
-	qkKunqeiGR+t5g2Ggfk9VlotIX3gDTg2VRzzpFeGL5Cof6oAtrzcAHk8lrNeM2vZGLmbpr2zvQ2
-	R8UttpJLgI4eeBmcpTOHqHoCZmHpBzjg6hNU4P8GFNwpZ/rCyW7Z86kUGIgyLtw85IEzgQ3dQKY
-	G2xjOu1YHqZEpFtnz9IdmWqlVHMdAUhcZBDbhIafY+LcygROUn7qVhFATct9yyyHIG6/r+h2uON
-	wZUy3YYPow1fQsHGgswKgDT9pjVraWxeajX/5EoGGw0zKUbGQ7Llw00VfRGE32xhwU+Ef/5cz40
-	eYbxxxQ2FcAWtGBTSoDZq98ZXh58+cv/ncTkgIh7EcjSgFqvyaoVii/NyuV8GHveVAwgFAEhBVS
-	zzjVZOZa2yXUh8Q==
-X-Received: by 2002:a17:907:3e1a:b0:c34:e9fe:82ed with SMTP id a640c23a62f3a-c564b369ab0mr1502166b.28.1797276357802;
-        Mon, 14 Dec 2026 11:25:57 -0800 (PST)
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com. [209.85.221.41])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56018074cesm217404866b.79.2026.12.14.11.25.57
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 11:25:57 -0800 (PST)
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2256272f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:25:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEU14ark1u9PyQjqbzlthJAPL9rwXrdmxcmjz5wa/xj3qW1Jvr91ore52rN6irS4Le/L1evYLWEW/PYMysl9twY@lists.infradead.org
-X-Received: by 2002:a05:600c:4704:b0:4bb:e306:b046 with SMTP id
- 5b1f17b1804b1-4bc34d696f7mr150957895e9.27.1797276356627; Mon, 14 Dec 2026
- 11:25:56 -0800 (PST)
+	Mon, 14 Dec 2026 19:26:51 +0000
+DKIM2-Signature: i=1; m=1; t=1797276402;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:P9AygwGY5O0aX9OIr/JsfcEkfjRl
+   tsTRdH0N6wWsAN2N3madf4gWZ75uqYkx9hMffMIsc57Y8GWaumL4Z/Tc3Swmxrk7322AYJrg9xC
+   fYzYQ6F45HbYg2VK8Z8+5vm+UKMJ45TJqppOq7/UjMZnY93bwjnV2IdgPH1wQle6Jr0vTTlEbiF
+   NpUmcZp1HLYk9jcWKFKBo0pJg81Vs3AwZpgyAOWiDVGduEibSuPbYMUrNbH2r29w9a84YQgurzo
+   jMnYw96GDAzw+ciBd6SGNQJRXcsbf8GF1KWHMz+G8hnBrQ49kGlVlUdTttQTfwXXmSEvf6t3oHw
+   cEM/eNT9AF6/cQ==;
+Message-Instance: m=1;
+ h=sha256:
+   uX1H/ufcX0cuNcCLJsHgutrpSolYXGKBYfSSfLd3Jvg=:
+   DnAhocW++Zrls4Q2mU800/cZYOfgLkZryIUfASWG3ow=,
+  sha512:
+   MR8AF5Eb1DASIXFGnAmNyYFwD3O6wKAGN3EFJTpI5VwG5Q+HVFwXTkn/slhWBh8chF2fTB491JHqZHxKJXKKOQ==:
+   68B6Fyy8/e4JlYQQ0xRE72XcJ5E+VmmiN4x9xKHZqX7qUrxe6SlooepwBXj2XJ8f3touvD987OgNgiJctCOdxg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1797276384; x=1797881184; i=wahrenst@gmx.net;
+	bh=DnAhocW++Zrls4Q2mU800/cZYOfgLkZryIUfASWG3ow=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=SbyKkefIa+zrfK1zcymzFbfRf8EnwX2UsFBlJ8cDIPwIr3wATiGAJ1ymkLe36E74
+	 Nlv7hy+2uNagAmRr+Kr72t/pZe/idIK5NS8N/1ZyRXYOx3gh3cqSZ/v77rEkmhv+I
+	 1E5G25/0R/Z/xmVvttoa8DsEpdhlvaocgEeTZCMfq/lBzBe9Ro02tR5R0H2MRoYIj
+	 kMWwnIEsR4p75FG2vzHWS8qNEI9niX8gncd9I/VHfmvx9Z6h9+7JThR2bY/b+5iHe
+	 2dt/6kVHTdPWCb5nwsJvhHWzM69+Cb1rdZNZmvxPl79tbMUXcZ+h147cbAmP+u7dj
+	 ynAtroeu7Z9om41Bpg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1M3DJv-1xgmBe3p5Z-003bXm; Mon, 14
+ Dec 2026 20:26:24 +0100
+Message-ID: <73c687a9-ea4d-4cc8-a2c1-7ed1e4a3b594@gmx.net>
+Date: Mon, 14 Dec 2026 20:26:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211025619.3129204-1-dianders@chromium.org>
- <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid> <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
-In-Reply-To: <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
-From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 14 Dec 2026 11:25:45 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=WMaJm+brn6XhR_EdfJ_6YKDVrBchmOJmHei0Gv54eOqQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rQjrjpWkfCgMy4ggdRXfGH71_co82Yu8GYrUptY0DvI4MscxiON-aGNFE
-Message-ID: <CAD=FV=WMaJm+brn6XhR_EdfJ_6YKDVrBchmOJmHei0Gv54eOqQ@mail.gmail.com>
-Subject: Re: [PATCH v4 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox driver
-To: Tudor Ambarus <tudor.ambarus@linaro.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Joonwon Kang <joonwonkang@google.com>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	Brian Norris <briannorris@chromium.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Kees Cook <kees@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	Juan Yescas <jyescas@google.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
+To: Guenter Roeck <linux@roeck-us.net>,
+ Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Stanimir Varbanov <svarbanov@suse.de>,
+ Andrea della Porta <andrea.porta@suse.com>,
+ Phil Elwell <phil@raspberrypi.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org,
+ Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+ Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com,
+ Jonathan Bell <jonathan@raspberrypi.com>
+References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
+ <20261213171954.86438-1-cheng-yang.chou@linux.dev>
+ <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
+ <20261214155220.1137@ccyhp.duckdns.org>
+ <f4651a65-cd71-49da-9a17-b23ef9d6dd29@gmx.net>
+ <d77a3995-f0c2-46f1-8598-1a5a7723e37c@roeck-us.net>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <d77a3995-f0c2-46f1-8598-1a5a7723e37c@roeck-us.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:/X4m4Qtm6kFZKmlNuN2ME6VS+pJyzDkAou4VvfU0N1RZuTR2Jyx
+ enjGyBKxMn+/FXRHa6rGFH0ymQOcIE3FU7k6LUByHW7oqD0lNjqyuu2VFXcb2uKQ3KOqvt6
+ nU3i7mBFuBcumkLZ+JggwGNwZfGRk9J7oDJnon74MJGfO/kPe11fjKEYmP7e/UP2mj6Q1KN
+ pNiazjdwmEY0979GHsqig==
+UI-OutboundReport: notjunk:1;M01:P0:wesn+kAph7A=;ank5HT3/7WhHXy9vp55J3fbnZzl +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 rCrNYAwxn5dR5zF
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_112600_490227_E5C40D52 
-X-CRM114-Status: GOOD (  29.68  )
-X-Spam-Score: -3.7 (---)
+X-CRM114-CacheID: sfid-20261214_112649_309982_F45AA748 
+X-CRM114-Status: GOOD (  22.90  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,100 +124,117 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tudor,
+Hi,
 
-On Fri, Dec 11, 2026 at 8:29 AM Tudor Ambarus <tudor.ambarus@linaro.org> wrote:
+Am 14.12.26 um 19:23 schrieb Guenter Roeck:
+> On 12/14/26 10:13, Stefan Wahren wrote:
+>> Hi Cheng-Yang,
+>>
+>> Am 14.12.26 um 09:28 schrieb Cheng-Yang Chou:
+>>> Hi Stefan,
+>>>
+>>> On Sun, Dec 13, 2026 at 09:16:59PM +0100, Stefan Wahren wrote:
+>>> [...]
+>>>>> +++ b/Documentation/hwmon/rp1-adc.rst
+>>>>> @@ -0,0 +1,35 @@
+>>>>> +.. SPDX-License-Identifier: GPL-2.0
+>>>>> +
+>>>>> +Kernel driver rp1-adc
+>>>>> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>>>> +
+>>>>> +Supported chips:
+>>>>> +
+>>>>> +=C2=A0 * Raspberry Pi RP1 (on the Raspberry Pi 5)
+>>>>> +
+>>>>> +=C2=A0=C2=A0=C2=A0 Prefix: 'rp1_adc'
+>>>>> +
+>>>>> +=C2=A0=C2=A0=C2=A0 Datasheet:=20
+>>>>> https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf
+>>>>> +
+>>>>> +Authors:
+>>>>> +
+>>>>> +=C2=A0 - Phil Elwell <phil@raspberrypi.com>
+>>>>> +=C2=A0 - Stanimir Varbanov <svarbanov@suse.de>
+>>>>> +
+>>>>> +Description
+>>>>> +-----------
+>>>>> +
+>>>>> +The RP1 I/O controller contains a successive-approximation ADC=20
+>>>>> with 12-bit
+>>>>> +resolution (ENOB 9.5 bits) at 500 kSPS. It has four external=20
+>>>>> inputs and an
+>>>>> +internal temperature sensor. Each reading starts a single=20
+>>>>> conversion, scaled
+>>>>> +by the voltage of the vref supply.
+>>>>> +
+>>>>> +Sysfs entries
+>>>>> +-------------
+>>>>> +
+>>>>> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=20
+>>>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+>>>>> +in[0-3]_input=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Voltage of =
+ADC input ain0 to ain3 in millivolts
+>>>>> +in[0-3]_label=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "ain0" to "=
+ain3"
+>>>> It would be nice to document somewhere if and to which signal ain0=20
+>>>> ... 3 is
+>>>> connected on a Raspberry Pi 5.
+>>> Well, i couldn't find this in any public document. On my rpi5, ain0 an=
+d
+>>> ain1 read steady values (about 1.47V and 2.59V), and ain2 and ain3=20
+>>> drift
+>>> as if they were not connected.
+>>>
+>>> Phil, or other rpi folks, do you know what ain0 and ain1 are connected
+>>> to? If that can be shared, i will add it to doc, thanks.
+>> please slow down before sending a new series, I don't think the new=20
+>> series has a chance to hit v7.5. We should give them a realistic=20
+>> amount of time to answer.
+>>
+>> Since ain2 and ain3 are not connected, I think this driver should be=20
+>> an IIO ADC driver and we should map the really wired channels in the=20
+>> board device tree:
+>>
+>> =C2=A0=C2=A0 =C2=A0 iio-hwmon {
+>> =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 compatible =3D "iio-hwmon";
+>> =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 io-channels =3D <&rp1_adc 0>, ...
+>> =C2=A0=C2=A0 =C2=A0 };
+>>
+>> AFAIU a hwmon driver should know about the function of its channels.=20
+>> This doesn't seem to be the case here. This also refers to this older=
+=20
+>> discussion [1].
+>>
 >
-> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+> Does it ? Why ? Many hwmon drivers are chip drivers, and the driver
+> has no clue what its sensor pins are connected to. The question is
+> if a chip is typically used for hardware monitoring, not what
+> specifically it is connected to.
 >
-> A few comments below, none blocking.
+> There may be reasons for making this an iio driver if it is known
+> that the ADC inputs are (or may be) not associated with hardware
+> monitoring, but your argument, without context, is just bogus, sorry.
+Okay, I'm sorry for the confusion; I misunderstood. From my=20
+understanding the chip is used for hardware monitoring and the 4 analog=20
+channels are not general purpose.
+
+But shouldn't the driver avoid exposing unconnected ADC channels?
+
+I'm not aware, how to achieve this without io-channels.
+
+Best regards
 >
-> > +static int goog_mba_rxq_send_data(struct mbox_chan *chan, void *msg)
-> > +{
-> > + struct goog_mbox_info *goog_mbox = chan->con_priv;
-> > +
-> > + dev_err_ratelimited(goog_mbox->mba->dev,
-> > +    "%pfwP: Cannot TX on RX-only queued mailbox\n",
-> > +    goog_mbox->mbox.fwnode);
-> > + return -EINVAL;
->
-> maybe -EOPNOTSUPP?
+> Guenter
 
-Makes sense, switched to `-EOPNOTSUPP` in v5.
-
-
-> Either way the client never sees it: msg_submit() treats every
-> send_data() error as "retry later", so a refused message stays at the
-> head of the channel's queue, no tx_done() is called, and a blocking
-> mbox_send_message() only returns -ETIME after the timeout.
->
-> I think the core should fail messages the controller can never send:
-> keep retrying -EBUSY, plus -EAGAIN and -ENOSPC which some controllers
-> use for a full queue, but drop the message on any other error, report
-> the error through tx_done() and a blocking mbox_send_message(), and go
-> on with the next queued message. I can send a patch if that sounds
-> useful.
-
-Yes, that sounds useful. Right now a permanent error from `send_data()`
-silently stalls the channel (blocking sends just hit `-ETIME`, and
-non-blocking sends get no completion at all), so failing non-transient
-errors back to the client and moving on would be much cleaner.
-
-
-> > + /* Start with all interrupts disabled and cleared */
-> > + writel(0x0, goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_CONFIG);
-> > + writel(GOOG_MBA_CLIENT_IRQ_STATUS_MSG_INT | GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT,
-> > +       goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_STATUS);
-> Sashiko flagged this on v3 and again on v4 (part 4 of
-> https://sashiko.dev/#/patchset/20261211025619.3129204-1-dianders@chromium.org):
-> the startup ops deliberately don't clear MSG_INT so pending RX messages
-> aren't lost, but probe does, acking a message the remote posted before
-> probe without reading it. Clear only ACK_INT here?
-
-Right, clearing `MSG_INT` here was defeating the startup logic for any
-message posted before probe. Changed `goog_mba_mbox_init()` in v5 to
-clear only `GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT` (interrupts stay
-disabled in `CLIENT_IRQ_CONFIG` and via `IRQF_NO_AUTOEN`, and TX queue
-mode keeps `MSG_INT` masked in both hardware and software).
-
-Odd that I never got the Sashiko review in my email. Maybe Jassi has
-it turned off for the mailbox subsystem? Thanks for pointing me at it!
-
-
-> > diff --git a/include/linux/mailbox/goog-mba-message.h b/include/linux/mailbox/goog-mba-message.h
->
-> > + * 2. Queued RX mode (google,rx-queue-payload-words):
-> > + *    Exposes a single receive-only channel backed by a hardware circular queue
-> > + *    of fixed-size slots. TX is not supported (send_data() returns -EINVAL).
-> cut
->
-> > + *  completion before sending regular messages; violating either ordering
-> > + *  requirement triggers a one-time kernel warning and returns -EBUSY
-> > + *  from send_data(). Setting @init on a non-queued mailbox is rejected
-> > + *  by send_data() with -EINVAL.
-> The comments might let the reader think that the core does something with
-> the failed, but it's not the case as per my goog_mba_rxq_send_data()
-> comment.
->
-> Maybe add a short paragraph on the overview and refer to it from both places,
-> e.g:
->  * Refused messages: a message the driver cannot accept (TX on an RX queue,
->  * @init misuse, wrong payload size) is a client bug. The refusal is not
->  * reported through mbox_send_message() or tx_done(): the mailbox core keeps
->  * the message queued on the channel and may still transmit it later.
-
-Added a "Refused messages" paragraph to the file overview in
-`goog-mba-message.h` for v5 and pointed both places at it.
-
-Thanks for all the thorough reviews and the R-b!
-
--Doug
 
