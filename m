@@ -2,70 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D0E8606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:18:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6C8606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LBYKqhf+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kz4Uku58
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MuDxyM5z;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8mT+ket
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZiXM/PPeXuPfoHGr1VF5+L7yWVgXVdFw9+VyhC6g70g=; b=LBYKqhf+lurvSV
-	LVTt1LytlJBZqkd3BRrFPCO4HOarcUkeZJcA4jzcol26r2oijUmJJ88foUc17wlB/dZkxFsgsPOLt
-	LiYOhw4n3QVzbVPXAl10u9nD/V4UTN6u0zlMccJl4BR3/K6ch7gbxk5L/yGz6W8aKWMRCN8JXV1Uf
-	ZZTA4z/0t+PiyV5FrZY7NqCGkelCYggwa+Zm5exePoQE32pOs0kaEm2g1oZayYqVsSSpmBVT64Uxb
-	K4AgF4XHbREZA+45RgdC4MLuiLMcWs1VtiuWd6CS2/31vT42o4bWezloMkG2pioK1ZYc521FEDFpZ
-	UWJ0qboEqMTwRlkK+2bA==;
+	List-Owner; bh=l794tUeEsRU1XbU2mUfIO/1qEzF5RqG5NrhsLkEaa6Y=; b=MuDxyM5zhwlk33
+	gGuWfTweyxDUDHdemCdcQmXLX+3e/AM8IPpHjWMEk1Dsad2K2VXPwD71y2DjmhWQ03qj6OhKOr9Rf
+	R0Z72u3odChPf3ZLvwiunemlHz7ibqTiVuCJb3aIb2qJMddf6cNZvkm6Zd1nhpoSHCBmUDkUD9zN5
+	pklKzoFxvN/W5LbwrH5E4Dawm3AAd43LItB1iIKhNlaimXeNipAwlAMDQ6WY+je0+Y/lFSQe4ufEI
+	ezVGqUNRvxR70cmfhqxneKlVOE++ieFoUQO4/yRflRWsl9rrGaHxuGGDhYaAcJu3EhzP7UDcKzMxO
+	8Y9OmSlpZBUqjBLxX4Ag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7oP-0000000814P-2p0K;
+	id 1xd7oP-0000000814j-3bfp;
 	Mon, 14 Dec 2026 15:18:01 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7oD-000000080yB-3odP
+	id 1xd7oH-0000000810Q-1Y2B
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:17:49 +0000
+	Mon, 14 Dec 2026 15:17:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A6F5E454A7;
+	by sea.source.kernel.org (Postfix) with ESMTP id 222F740B7A;
+	Mon, 14 Dec 2026 15:17:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2754D1F01564;
 	Mon, 14 Dec 2026 15:17:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85B831F00936;
-	Mon, 14 Dec 2026 15:17:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261469;
-	bh=ZiXM/PPeXuPfoHGr1VF5+L7yWVgXVdFw9+VyhC6g70g=;
+	s=k20260515; t=1797261473;
+	bh=l794tUeEsRU1XbU2mUfIO/1qEzF5RqG5NrhsLkEaa6Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kz4Uku58UIjDOlcdiC5vW6V3pdZuto3Wua3jViCZUaCGNuM6ux4ElPTDonANAlX6d
-	 Uhyz2WJctYLtiHPB4n/B3IiMbQQVe2N+SBRdURXEQTE4cjkr8DXqrbX/R/xC38uJCy
-	 oLggt9AyndlZ8dxft0Ya7Uw/Y4XbCnVt4GTXuwH4fWByWYG9q8cTtGvfmhaGx78bo4
-	 m1NA7ElE1K/WsIRw2xNI6gk2si+SF7DWips0n+UE5T2oQw7hwQoO1NGM2/Ziet5dWs
-	 dhFIFRMAN2cjGpxKf3sc6hpM/MsbSJ9M+ECos3dft73eZbVgcwqJrrXzhqrqBo+KKA
-	 ZlvDw/svCAu+A==
+	b=L8mT+kets6YotIq4tYcyIJjuAAMwBir6OJwapryt+vO+oAT/13XzsJpf/0ivyihWV
+	 cOjMgrLIPRhLsIrJhPIuIitIihKeIXtwRaJEZGqze67uFTcvAZdw++Bls0zMvw/L2p
+	 cARtRyd3W75Ne7LpSkmqgsSA5nIEwVK0rC7RbmaKQayy+mRXQ0iKMWMM1ifRrfjs1/
+	 KHuYbpFPS2I5xTaqL2+PxLg+rwTL5aX0q101N7l+KeYHImuZilhbOOvwP2SkUyvzcj
+	 60k8bJglPabcAoaVHD8GiRz1loHnLRK6w2wzwknSRkzn3UYjAiWoTVcjMFE0rdET48
+	 jy14cv00AJ6CQ==
 From: Will Deacon <will@kernel.org>
-To: Thierry Reding <thierry.reding@kernel.org>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Elkin Cruz <elkin@google.com>
+To: robin.clark@oss.qualcomm.com,
+	konrad.dybcio@oss.qualcomm.com,
+	dmitry.baryshkov@oss.qualcomm.com,
+	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-tegra@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	robin.murphy@arm.com,
+	joro@8bytes.org,
+	jroedel@suse.de,
+	sibi.sankar@oss.qualcomm.com,
 	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	irogers@google.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] iommu/arm-smmu: Fix use-after-free in nvidia_smmu_impl_init()
-Date: Mon, 14 Dec 2026 15:16:55 +0000
-Message-ID: <179725297705.409056.6526943561746484205.b4-ty@kernel.org>
+	linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 2/5] iommu/qcom: Invalidate the same range on every context bank
+Date: Mon, 14 Dec 2026 15:16:56 +0000
+Message-ID: <179725258834.354827.672428306400202039.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261125222433.1442338-1-elkin@google.com>
-References: <20261125222433.1442338-1-elkin@google.com>
+In-Reply-To: <20261130114810.770296-1-gopikrishna.garmidi@oss.qualcomm.com>
+References: <20261130114810.770296-1-gopikrishna.garmidi@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -88,20 +87,20 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 25 Nov 2026 22:24:33 +0000, Elkin Cruz wrote:
-> In nvidia_smmu_impl_init(), smmu is reallocated with devm_krealloc() to
-> embed it within struct nvidia_smmu. When devm_krealloc() moves the
-> allocation, the old smmu pointer is freed, leaving nvidia_smmu->bases[0]
-> dereferencing the invalid pointer.
-> 
-> Read base from nvidia_smmu->smmu.base instead of the stale smmu pointer.
+On Mon, 30 Nov 2026 03:48:10 -0800, Gopikrishna Garmidi wrote:
+> qcom_iommu_tlb_inv_range_nosync() loops over the contexts of the
+> domain's fwspec, but updates its iova argument inside the loop: it ORs
+> the first context's ASID into it and advances it by the invalidated
+> size. The next context then starts from the end of the range with the
+> previous ASID masked off and re-ORed, so it invalidates
+> [iova + size, iova + 2 * size) instead of [iova, iova + size).
 > 
 > [...]
 
 Applied to iommu (arm/smmu/updates), thanks!
 
-[1/1] iommu/arm-smmu: Fix use-after-free in nvidia_smmu_impl_init()
-      https://git.kernel.org/iommu/c/ec3b07fdc601
+[2/5] iommu/qcom: Invalidate the same range on every context bank
+      https://git.kernel.org/iommu/c/24cf32a594af
 
 Cheers,
 -- 
