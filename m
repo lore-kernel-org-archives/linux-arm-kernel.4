@@ -2,64 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09D3C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:58:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F15606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lJwYzRwN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXrqZ0LH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gesrCVui;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IegBp0q+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=VFKAxR+rUlbq34AcV9MdmyfXhgH8ONSdyryu5aNMJYE=; b=lJwYzRwN6w9CSevFra+zry9Hz7
-	95r7cAyHckgaQrS98HODynlvXDbKoFm6dhKrBG+H1kVMrkIA7L+5wynKO79DeTxZg8fqepgIko5rE
-	HYNgYrMJ7TNlMiNihR/mgv8IP06cJRUjMtKwTTdJboIozqR9naRPymHwNMglNB57bassKP+V5KTUt
-	vmjPLhUteqe05YedcRZtQHFq8+0AHee0dOVE0/n0AC2enr9VAYi8p0UhzvxYGsUxjFNOUpLj1njOx
-	H5GaSBpPzwj19Wi/EgtxTsN4EL1lp5G1aESupdP6wsZt2QVl5QUymLeyrZOAaZf/mRicty8sh9g4c
-	VA3YCOtQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=iN3S5Jbzv5AZt3R7Zf6aABIq6SpHGpCp9qK7T3uiZyw=; b=gesrCVuiNzuED8
+	Hgs5MDC9BrB16guPWP8AYtdNfQlSu1YtvZWMXvbXMQXElSRMvjzYaoDmkHkPMxcUf7Bjqvv7YO3zs
+	08f0qvqufiHKX3W/ZNEQT9ffNABOd9/6rTD4hwbJfw7Qai2R3M7qmQN3a1E27Kya9wy19EqcBEBpo
+	SOKkdmG9TkpC3DbtE8EjCC7u1ZaqY+y0bAuLG7T2/emXuN0HAtKIuR7NqTrUy/1dqxKp2nNM/yiD0
+	+bQ+Osb/GY0HGKjoEswwZa12/JSpvM635BlMc2SoOhBHPgNCcgRiwoU9zuyLQMXv+Wvcw6PmGw9GR
+	L9WRDN7ueFM8GQUYArnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQEy-0000000AGrr-0PFj;
-	Tue, 15 Dec 2026 10:58:40 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdQG7-0000000AH2j-1Wtt;
+	Tue, 15 Dec 2026 10:59:51 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQEx-0000000AGrF-0gyE
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 10:58:39 +0000
+	id 1xdQG5-0000000AH2Y-3rTr;
+	Tue, 15 Dec 2026 10:59:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3DB57605C6
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 10:58:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A65B1F00936;
-	Tue, 15 Dec 2026 10:58:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5D5D040820;
+	Tue, 15 Dec 2026 10:59:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05A411F00936;
+	Tue, 15 Dec 2026 10:59:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797332317;
-	bh=VFKAxR+rUlbq34AcV9MdmyfXhgH8ONSdyryu5aNMJYE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VXrqZ0LH2OTz6YE71BVUiu/sbYOG1VaUAu+k0PrbmqG2ltyc0yWZDVkptxv51GIgj
-	 x+/ij2uOPxncfhkKxg3pJ7OGR3jWNJF/TVCmLR+I436vBrVSPbtCMRXMx2rDYL5HPc
-	 76zF7jusoDexIRu56Tmncd3IIZ+2U4CqMygP+VwBiaDeFAYJrvWsWHZDQWpuiVpGRq
-	 aBx25hK8ckZ9n80/U1LAfGqNf/Y2KH/2o92Gqqgy8UDDKgtXHK+UqsjGBST/W12Js4
-	 FeavSInosR1clSaxdmL4Ra3rCHXUp0M2wvgeR23XxqvKhpcqcgP+w/GD06cKfUd7Kl
-	 UAhxLJEqolVqQ==
-Date: Tue, 15 Dec 2026 16:28:33 +0530
-From: Vinod Koul <vkoul@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	dmaengine@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH] dmaengine: ste_dma40: Keep prepared descriptors across
- termination
-Message-ID: <ayEdWROaGiR1rSVY@parshuram>
-References: <20261104-dma40-fixes-v1-1-48c5180f5210@kernel.org>
- <CAD++jLmuWeOp3mBGtbJsXpiD8cMgBSw6fVzuhF7-KVs-D8Gf6g@mail.gmail.com>
+	s=k20260515; t=1797332389;
+	bh=iN3S5Jbzv5AZt3R7Zf6aABIq6SpHGpCp9qK7T3uiZyw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=IegBp0q+upXqvr90BQkVCv88TKMi/W4LL7JQ1+HEFdG+AVy9iJNCLrF8kt5Fibn0h
+	 ldt0S2LIQNcCP8lCgOHJOUhpSOm/U97IF/ecCCDtf3Cmx37PitxVltCygJj6p7iInJ
+	 HcNh7ytCOOv7XPY5RxpFH5/Nnv4SJ+ACy55mYBm3OpuXBdHCuj1DSzqxIXRdkz9t2/
+	 LoRCOLZsVejyWoXLDr0ugR43Qz37pSWe2sZc6AE/wWUt7wGWO4NMkZsyiBz1syMYNe
+	 3XzgqpuFk80Xq5u7gQV+jtguW4syBcDWjNQsgkWZ/9ixiA2O+z1MMNJvqKURlh+9iT
+	 kskr8uEsArw2g==
+From: Mark Brown <broonie@kernel.org>
+To: ansuelsmth@gmail.com, lgirdwood@gmail.com, perex@perex.cz, 
+ tiwai@suse.com, liruijian <li.richking@gmail.com>
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ phucduc.bui@gmail.com, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org
+In-Reply-To: <20261209083801.73985-1-li.richking@gmail.com>
+References: <20261209083801.73985-1-li.richking@gmail.com>
+Subject: Re: [PATCH] ASoC: airoha: fix DAI node reference leak on
+ an7581-wm8960 probe
+Message-Id: <179727047926.34690.1870191551455328978.b4-ty@b4>
+Date: Mon, 14 Dec 2026 17:47:59 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jLmuWeOp3mBGtbJsXpiD8cMgBSw6fVzuhF7-KVs-D8Gf6g@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1143; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Pj/uX27WUPFnThShp0Px+TYhzk2dXSkvMRHtd2MRiA0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVZRfItLZ3Vq+zm/th4QtLzUvuhnWF13nq0sLmnFYrZ
+ NTXXf6po5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABM5fIzhn7LodZ0oH3OB4ycU
+ mk8U1J5l5ueRv/uqtuj5WdXONzv8zzEyvJp021+ok/nN6R+9ZdsdPh2JVL7VIb6+baE3m0bTWjs
+ WdgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,47 +78,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 08-12-26, 01:20, Linus Walleij wrote:
-> Hi Vinod,
-> 
-> On Wed, Nov 4, 2026 at 10:28 PM Linus Walleij <linusw@kernel.org> wrote:
-> 
-> > MMCI can prepare the next request while the current DMA transfer is
-> > running. If the current request fails, its error handler terminates the
-> > channel before the next descriptor has been submitted.
-> >
-> > d40_term_all() frees that descriptor from prepare_queue, although MMCI
-> > still holds its pointer. Submitting it later accesses freed memory in
-> > d40_tx_submit(). A reported crash writes to 0x104 through a list pointer
-> > containing LIST_POISON1, which is consistent with this sequence.
-> >
-> > Termination only cancels transfers that have been submitted. Leave
-> > prepared descriptors on prepare_queue so the client can still submit
-> > them, and release any remaining prepared descriptors when the channel
-> > resources are freed. Keep tracking them so abandoned descriptors are
-> > reclaimed at channel teardown.
-> >
-> > Fixes: 82babbb361f2 ("dmaengine/ste_dma40: fix memory leak due to prepared descriptors")
-> > Signed-off-by: Linus Walleij <linusw@kernel.org>
-> 
-> Could you apply this patch?
+On Wed, 09 Dec 2026 16:38:01 +0800, liruijian wrote:
+> ASoC: airoha: fix DAI node reference leak on an7581-wm8960 probe
 
-Done
+Applied to
 
-> 
-> It's not necessary to put into fixes at this point, it should just
-> go in before the other patch I have floating,
-> "[PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA SRAM"
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Okay, thanks
+Thanks!
 
--- 
-~Vinod
+[1/1] ASoC: airoha: fix DAI node reference leak on an7581-wm8960 probe
+      https://git.kernel.org/broonie/sound/c/f54fe38fbfe9
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
 
