@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E841606DDB7
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F91606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M4ffA7cn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX92JTIa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1ZAiaiIq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGPdhDpu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,51 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=77YW2hhuQ5AvdIprT6cqIX981BgtT9MVOqa+9OSNVBw=; b=M4ffA7cnCyTYD/mRa1eSiOiuwy
-	CkioFDiDCCESuZmlVK+n0vzTER0NO7hT6w5qNfLvkf1SdrvHt21MwSqQoxSNEnNN5x2v/dWBzSU5p
-	13OigsHS4r9K8sACuOefvH/Zd/g+J/OazAWmz6s9Yb8FxR32scCCqYY8FZ86uzrhA0SVbAQ2/j1eh
-	iqaEcZr73UtGAXubPRvcG22sramNfJjoUfUcRwWdohiri2XMhaGU/e5XE8x/haHRErHGSAUwclgr1
-	96hFh7XJACOI5PAYRR2AovWm6jtGBK6Q+65LGouLPSuMXOYTxxjmOiSQLEFnWV36Hk5cDyn655Zst
-	nnAnkEEA==;
+	bh=GwPH6cxQHaFq64FkPfQU6/oM4T/X4N99MSzM0ZkA22g=; b=1ZAiaiIqB/SMlZeFdtgoX6PgZx
+	PvWzpjIZAiFT8apoZb3Ww91bpw+SELEA0zF2qiLyDVbhmO1q7Z56Ybqct3Qq7zQi8gJSLeUguz0h6
+	0kqi7m89GHyXzS9JmmKmiGUz+E5XO2ehYX2j+3iUzFbG9rVJUfzU47H1L2Qeo+nS/7cdBQRb/dp6e
+	59nOxzjps6TE13um0wsITYaW9nb11frrwZRJRJF/Mz/90uNYKT0Yn/59moT8LlGa6kbbYUgXT1Tqr
+	hKTUoz69B1xb0lPkYrznf6m92OkBXV4vrO3uJKCP/Mc8RNB56EVhMhtQmybTSyqxY8MsAVya31cb/
+	j2Zp5WVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22D-00000006nks-0vrW;
-	Mon, 14 Dec 2026 09:07:53 +0000
+	id 1xd22K-00000006npH-1fuz;
+	Mon, 14 Dec 2026 09:08:00 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22B-00000006nkK-2Qcs
+	id 1xd22C-00000006nkh-3zf9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:07:51 +0000
+	Mon, 14 Dec 2026 09:07:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3B15945255;
+	by sea.source.kernel.org (Postfix) with ESMTP id 66E0745276;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0F51F0156B;
 	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688541F01566;
-	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239271;
-	bh=77YW2hhuQ5AvdIprT6cqIX981BgtT9MVOqa+9OSNVBw=;
+	s=k20260515; t=1797239272;
+	bh=GwPH6cxQHaFq64FkPfQU6/oM4T/X4N99MSzM0ZkA22g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kX92JTIapskMF9fgIKHeMgPpWLEy83VyNBwZUyDVAPx06kxvg2vXwUAkDZGKSOYl1
-	 uHEoPa+JoCI/Q7iz48QWaLq3NMVBZFZaSXON5OzI1fgemZ9c/QViLCOVUKcQ//+ps0
-	 h7jLc6kpBRi+x9DytADY1dW0Rl80noYddVIUcuqasi22drj1k6v7k1Q0F2aXgWf4/5
-	 CCudDoZxDiIUmVdL0vyIyb5DnREPKvr8/P2Dxs9D7BUw3YAephESkbgwtsQi0BB0JA
-	 F1mjcZvJDjRf7ihNIYTJDXe10Zv0mf/hBLl506UYdIyZ0X6FBT9A2ulNmkcFO41ayQ
-	 xp2l6RluPRSxw==
-Date: Mon, 14 Dec 2026 10:07:48 +0100
+	b=AGPdhDpuzmyPbUDt20ce/7mqRIB/MTEZi8KRN7hJn8ik8umoXGraWbkTfeGDmPZys
+	 6AYW2ZpUGgP3fB1NEOmlinpadoWptob0C/leRZVxij9Qt0MlxTxJLMiSqE1xmI1DUE
+	 V/u89dAxJVNxzFjlVQnm5cMIqsogwYu3UNw8H7JNg7Bixh5b7kiZQA2qMR09srX5bi
+	 /EDrotMZDErwkctURzsSsOmQas5sHIUhfZtsVsPolKpCQaH+LBvkbDbkONrPqpHPG4
+	 k1jnOsMpmBa3WppvrY/4mY2NbidmSJBp4RLnGMeOSjgSfcI97iHW30bgMZWyp8Fl35
+	 j5EhjoRUHnPDQ==
+Date: Mon, 14 Dec 2026 10:07:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>, 
-	Linus Walleij <linusw@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] pinctrl: st: install the irq mux handler after the GPIO
- banks
-Message-ID: <20261214-fictional-inquisitive-chowchow-fa6876@quoll>
-References: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, 
+	Thomas Zimmermann <tzimmermann@suse.de>, linux-arm-kernel@lists.infradead.org, 
+	dri-devel@lists.freedesktop.org, David Airlie <airlied@gmail.com>, stable@vger.kernel.org, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Maxime Ripard <mripard@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+	Michal Simek <michal.simek@amd.com>
+Subject: Re: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
+Message-ID: <20261214-pragmatic-black-eagle-baaaac@quoll>
+References: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,30 +80,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 14 Dec 2026 16:29:19 +0800, Yuanfu Xie wrote:
-> st_pctl_probe_dt() installs st_gpio_irqmux_handler() for the shared
-> GPIO interrupt before the loop that maps each bank and initializes its
-> lock, and irq_set_chained_handler_and_data() activates the parent
-> interrupt before returning.  A bank interrupt left pending by the
-> firmware then runs __gpio_irq_handler() with a NULL bank base and a
-> zeroed lock, and the fault in hard IRQ context panics the kernel.
+On Mon, 14 Dec 2026 16:29:22 +0800, Yuanfu Xie wrote:
+> snd_soc_register_card() overwrites the DP device's driver data with the
+> snd_soc_card while it exposes the ALSA control and PCM devices, so the
+> volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
+> fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
+> wrong object while the card is being registered.
 > 
-> Install the handler after all GPIO banks have been registered.
+> Store the dpsub backpointer in the card's private data and read it back
+> from component->card and rtd->card in the callbacks instead.
 > 
-> Fixes: 727b0f71a56d ("pinctrl: st: Add Interrupt support")
+> Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > 
 > Compile-tested (default and W=1) with the patch on v7.3
-> (c03c1a14507d); the patched object builds without new warnings.  The
-> patch applies to v7.4-rc6 (292ac9b693fa) and to the master snapshot
-> b3b75d4f18c4.  No runtime test was possible: the driver is built-in
-> only and needs an STiH407 device tree, which the x86 test kernels do
-> not have.  checkpatch --strict is clean.
+> (c03c1a14507d), with the required ASoC and clock options enabled; no
+> new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
+> master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
+> shared test kernel cannot link the module, and reaching
+> zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
+> DMA.  checkpatch --strict is clean.
 > 
->  drivers/pinctrl/pinctrl-st.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
+>  drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
+>  1 file changed, 11 insertions(+), 10 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
