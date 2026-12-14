@@ -2,70 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4CF606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E293606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hZx4TiIS;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=auhod76l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LRvoXgVY;
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hoolepBP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dm7+UhnVRGV36kexsDCKOPVZpuVV2ARS4HdUqM0oTQQ=; b=hZx4TiIStjWd3Y
-	dibmeQzDGmk+WWLBfiVPB+uNeBwK1RrgxA1CjLnrtFlePgXFx8ta6ditHOmPywBINGT6neeWPVMrk
-	I+BTs9xB2V6iel5vJHdbrgEiWSPlW7ZdAeg3xJh9Ah8/xrjOz91E4eJW5y00dubPBvY7EDYD1gH1X
-	1zS62BiWrXxP5L+tx6yxznJp+rdQBC18txcClahIdDhbu57PXxjfevuzikkMjlHHXdOzrjp1jADrg
-	1Rus0tKj5WfkBTxit3dbz9Flf1VGh4Vt/FFIZAnT/t7dM8BwgSs+8llp1AcBzqwAAdSiiGaKZNdUF
-	K0+xH7Ceh9PnDkjY83DA==;
+	List-Owner; bh=V5yRIhLDBtFZcEIraw5t6Q1ShLPZAAvG/C/vQIFCR3c=; b=LRvoXgVY82OGRM
+	YRWB8MB/sypPXzPmjRvqq9BjKoKmfGpd2V95L8L4pPKmnaJS2N1lEmkLovJaSuqXgY+pAs4j8S9QO
+	4LQN85qBH5h6tSnf0CwDWLC4npV9xbQ1qP68A+VEjVGCOCi1RjkiAqnnLaYCW5FpBeakUuGWu7zRg
+	DZb9c2SQFeZni4oFEtekPYY0tRdrXhHElv59kh/EMvvkKozxlRdEhwcaOs8sAe/IfQS4NpDGWeLgf
+	5PYIOuRlhbZdYvZiWtN0HNE69sz6uHpOey0FHTKUkcJWu5IS9fDGIuhgyufO1cii9oh2LvO7lJs5J
+	M8KVUWMruez0ki6ZHfHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5tC-00000007ddU-0lqk;
-	Mon, 14 Dec 2026 13:14:50 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5t9-00000007dcP-179Z
+	id 1xd5y1-00000007eJ2-4BVv;
+	Mon, 14 Dec 2026 13:19:50 +0000
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd5xy-00000007eIg-3Pyh
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 13:14:48 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B1719143D;
-	Mon, 14 Dec 2026 05:14:41 -0800 (PST)
-Received: from [10.57.36.41] (unknown [10.57.36.41])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A7D9D3F632;
-	Mon, 14 Dec 2026 05:14:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797254084; bh=v3m6TAs4g3AlRCT39DFW/R6M1cDDBGxjDX1+FpX+Vhk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=auhod76lsrND90pmFsuZFwpnkNsodbBqAx+tM94HBOE5g4YtDzgdaL9VAOsjyT9I2
-	 o3v1H7hB3AORX7oKZzEZMAa4SMt03S53goA0w80p0PEKObEkTVwRUrMXmBzFEd/BGb
-	 CiHuq0cjaPsJhfxn2VWYH4DDGbspdpE8KOuyxh5E=
-Message-ID: <03649a18-bd3d-4055-8552-d6d47a3b4337@arm.com>
-Date: Mon, 14 Dec 2026 13:14:39 +0000
+	Mon, 14 Dec 2026 13:19:48 +0000
+Received: by mail-pf1-x429.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so1239679b3a.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 05:19:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797254385; x=1797859185; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V5yRIhLDBtFZcEIraw5t6Q1ShLPZAAvG/C/vQIFCR3c=;
+        b=hoolepBPKE+ZNGU0gQCnwnxfKcRXpcn0upbrEk42JZ/ynHwtxjMJRxvFCvgkEdmcEz
+         n3DSod9Ohf0kbm6PFIE2nk8AQzdXYERm1M+31X0e339noetq1YsF2l7pFO+s3uafNr+2
+         ZITuqaUIpDfhxpUchpKNCaQPWXleNH1prlHvDOvhSAp5Hhvg8K9wpbjlBpethQj29IHR
+         rVEBkXYPs6R11X2YpME5NI0Ag2nopFdDIq0iqPG1nqlqzZf3nDEX0MCN51m+nDxPplKu
+         gdf1jYMMPcrKFfVRlHG0xLSZTY2q7OlEVyC0NWD9W1pLmHMyIeFm0Qj4guDyj5hpcecB
+         f6yA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797254385; x=1797859185;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V5yRIhLDBtFZcEIraw5t6Q1ShLPZAAvG/C/vQIFCR3c=;
+        b=TlvF5fiACODXr1jCFHRvc6/8JCC9faLsI4vM3WnfWRW/3LaL/uJIsY0MdY9EqjUNA4
+         ZlGyAd0jk4Mv5nLwqWTMg0V6LScQfa7qAs0Mc/kP3XgDr1WqbX42kI+q//Vj5uKe7yrj
+         xFFNaK9NxHkMNo6vC/1UvyBCpx4RA2hRrWc+b4YEOn+pqhBzwjQj0M8T2G1pkvlHgkQ4
+         k95S83Er4hGi7wUtjaVOuiWetnT1WIu+nWEMte9fy1R6riCmK8avmwLhWUfc4rYa3S9I
+         GmrpvofrKDdUgT49DNZUu4KuPgn3ZhsYEFqHexqxwFwB2T+tccLKUOGuyF09cEyLxguv
+         sVyw==
+X-Forwarded-Encrypted: i=1; AL+hErHYEegDfDwKJ1QgRVlXWPFJAp+1zoZC3/AofrwU/xBS8Kl/TAn5wItLuUW7nkT2Sn6PwF5IkJoCzG+88h7mLy5S@lists.infradead.org
+X-Gm-Message-State: AB4q+uEx4B0VuwffSnoordnssxL+uqEabhYNTBJCvfh2jMMEen1pPDWb
+	4ISNkikV7cJo6eIBUvS7u0zvy87cu3mCYFSSbNBQaXXe32GD/6/J2/HpkepC6sNAC3WUUjFHqvw
+	59tcbOghjbWk=
+X-Gm-Gg: AZFdTZeGT8jyBv6buZ+LCKaoRT9sKkXZTk7j6TEhLccjp66Zic07oxTuesON+o7geYY
+	1ztY7Ow9dkAhxlrza0fSnMl+2ot+frRRQwnDWvAZ8x+ouePB2VhzklZYuly2WY5sIMqjnMU+3m9
+	Pco9ZdXUsVsGKuqgzrBwrD0KUJc1otgIN66sxXKrPcVQ3x6dfC/pm+i9Ev4dsIVLsS1KZGV0Zqy
+	Vwdsis6fGhTm/OIjBgZnIXnLo5QvGuSGmAsIw+eihwQsCNAg+h2bxk/ZIQi8JdfDhO6MhqstLTI
+	w5Q4v9TmpZc8dUvjWmxuToboGJJmdWF9op7gMBcbdTXmm1lbTokZGAnyORqHmwgsxd4VC5dMNPL
+	t/QY7oTrCzoxnD/szXKkR4Lmi3pwvvlp9E2Ci/XyM3IbFOb3D9FmeuGQY5rpCoFsQQmhAWSUivU
+	WCzu0xWsLLqcl5YjmKHT3EOCGlqeh4IXMYAIB+IYf3H0ZPCOiKfpyyosyMl2a2uaI3KkdqbtMXK
+	imJqgOUI1SWByAkwT1rUryksR9nIuzLIfloHTCrskzPhtUNkjp0drGzjLB1UEZSmlxLwAv/I2w7
+	lLC/4ZmhaRpjOjpFxvYFhv5BHJKPwlj2qi5/fdtIs4+ZAnUWBYg8XldgdJ7TS77IfyoeqW12CY3
+	AquLB2cEj0XyF1yDA4SM=
+X-Received: by 2002:a17:90b:4d01:b0:3ac:adce:60ad with SMTP id 98e67ed59e1d1-3b8e0647c76mr4842848a91.22.1797254385371;
+        Mon, 14 Dec 2026 05:19:45 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm18042445a91.0.2026.12.14.05.19.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 05:19:44 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	zxyan0222@gmail.com,
+	rohan.g.thomas@altera.com,
+	muhammad.nazim.amirul.nazle.asmade@altera.com,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next v2] net: stmmac: dwmac-socfpga: complete cross-timestamp on ATSNS
+Date: Mon, 14 Dec 2026 20:19:39 +0700
+Message-ID: <20261214131939.1293092-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179725183259.3136.10270169650369868891@kernel.org>
+References: <20261211123621.939253-1-jjc@jclark.com> <179725183259.3136.10270169650369868891@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] iommu/exynos: Handle PAGE faults on v1-v3 SysMMUs
- without fault handlers
-To: Young-Jun Hong <nirvanahyj@gmail.com>
-Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261212035537.4056442-1-nirvanahyj@gmail.com_quarantine>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261212035537.4056442-1-nirvanahyj@gmail.com_quarantine>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_051447_413056_3BB3C8FF 
-X-CRM114-Status: GOOD (  48.77  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261214_051946_948787_0DCC4FA7 
+X-CRM114-Status: GOOD (  11.49  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,324 +113,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-12 3:55 am, Young-Jun Hong wrote:
-> From: Young-Jun Hong <nirvanah@nirvanahyj.com>
-> 
-> Several Exynos media and graphics drivers use SysMMUs without
-> installing an IOMMU fault handler. On v1-v3 SysMMUs, a PAGE fault from
-> such a device currently escalates into a system-wide panic.
+> Could this interleaving happen?
 
-Why not just remove the panic()? Most other IOMMU drivers log that an 
-unexpected fault occurred and move on with their lives; maybe the client 
-device/driver will now be unhappy, but in tersm of protecting the rest 
-of the system, the IOMMU has merely done its job. Does the SysMMU 
-hardware lack the ability to simply abort the client transaction?
+Yes, in principle, once the handler drains the FIFO on XGMAC (see
+below), but this patch neither causes nor widens it.
 
-> On Exynos5422 this was reproduced on the v3.3 SysMMU at 13e90000
-> during 1080p-to-720p NV12 conversion. The immediate cause was a GSC
-> buffer-selection bug, which is fixed separately, but the resulting
-> PAGE fault still panicked the entire system.
-> 
-> Simply leaving the SysMMU blocked is not sufficient. About 45 seconds
-> later the system reports failed GSC power-domain shutdowns, then stops
-> making progress until the watchdog eventually reboots the board.
-> Simply unblocking it is not sufficient either: in our test the fault
-> was raised again at once (the log rate limiter suppressed 82
-> messages), and the board again ended with failed power-domain
-> shutdowns and a watchdog reboot.
-> 
-> Instead, install a scratch mapping for handler-less PAGE faults on
-> v1-v3 SysMMUs. The scratch page is initially zero-filled and writable.
-> Faulting reads and writes are redirected to this shared page.
+When stmmac_enable() disables a channel, it clears
+STMMAC_FLAG_EXT_SNAPSHOT_EN under aux_ts_lock without waiting for a
+handler that already saw the flag set to finish draining the FIFO.
 
-IIRC pagetables may be shared between multiple SysMMU instances, so how 
-would this work for a write fault on a read-only page that someone else 
-is still legitimately reading?
+That gap is in common code, not specific to XGMAC: on GMAC4,
+timestamp_interrupt() has the same window against intel_crosststamp()
+if it entered before the disable and already passed both flag checks.
 
-Thanks,
-Robin.
+> The race seems to become reachable once "net: stmmac: xgmac: deliver
+> external timestamp events" makes the handler read
+> XGMAC_TIMESTAMP_STATUS.
 
-> After installing the mapping, the handler invalidates TLB state,
-> clears all pending fault bits, and unblocks the SysMMU. Clearing only
-> bit 0 is not sufficient because a later bit 7 interrupt can trigger a
-> synchronous external abort when the fault-address register is read.
-> 
-> To keep the fault path usable from interrupt context, the handler uses
-> only a trylock on pgtablelock and allocates second-level tables with
-> GFP_ATOMIC. If trylock fails, the SysMMU is unblocked without installing
-> a mapping and a later fault retries the recovery path. When a valid
-> mapping is later installed for the same IOVA, the scratch mapping is
-> replaced and all client TLBs are invalidated.
-> 
-> Testing was performed on Exynos5422 using the original GSC fault
-> scenario rather than synthetic fault injection. After a PAGE fault,
-> the output MD5 matched the pre-fault result in 12/12 runs.
-> 
-> Correct replacement of scratch mappings was verified separately. A
-> fault-free conversion completed successfully after overwriting a scratch
-> mapping with a normal mapping in 3/3 tests, and an instrumented test
-> kernel observed 81 scratch-to-normal mapping replacements through the
-> DMA-IOMMU path, plus 20 for 1 MiB section mappings made directly by a
-> test hook.
-> 
-> The implementation also handled simultaneous faults from GSC0 and GSC1
-> while GPU workloads were running. On a debug kernel containing the
-> final implementation, lockdep and DMA_API_DEBUG reported no issues
-> while handling the reproduced GSC fault scenario.
-> In separate stress tests using an instrumented kernel, 1691 handled
-> faults completed without atomic-context, RCU or BUG reports. One
-> lockdep warning was observed and triggered by a dma-debug report
-> that the accompanying DMA unmap fix eliminates.
-> No slab leaks were observed and 12 module reload cycles completed
-> successfully.
-> 
-> The fault remains visible through a new ratelimited dev_err() report,
-> rather than terminating the system.
-> 
-> This approach has limitations. The reproduced fault came from GSC on a
-> v3.3 SysMMU; older v1.x/v2.x and v3.2 implementations share the same
-> code path but were not tested directly. Device detach scenarios were
-> not tested. Validation was performed on a 6.12.55-based kernel, while
-> 7.4-rc1 has only been build-tested.
-> 
-> The scratch page is also shared between devices. As a result, data
-> written by one bus master could be observed later by another bus
-> master, creating a potential information disclosure issue.
-> 
-> The code and this changelog were generated with Claude Code (Anthropic),
-> a coding assistant; I designed the experiments, reviewed the generated
-> changes, and verified the results on hardware.
-> 
-> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
-> ---
-> RFC questions:
-> 
-> 1. Is avoiding a board-wide panic for PAGE faults on handler-less
->     v1-v3 SysMMUs an acceptable direction, or should such faults remain
->     fatal?
-> 
-> 2. Would it be preferable to require individual drivers to install
->     fault handlers instead of providing a generic fallback in the
->     Exynos IOMMU driver?
-> 
-> 3. The fallback uses a shared scratch page. Data written by one bus
->     master could later be read by another bus master. Is this acceptable,
->     or would a different recovery mechanism be preferred?
-> 
-> 4. If the overall approach is not acceptable, what alternative would
->     be preferred for systems that still use devices without fault
->     handlers?
-> 
->   drivers/iommu/exynos-iommu.c | 113 +++++++++++++++++++++++++++++++++--
->   1 file changed, 107 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-> index 0d2e2a7986bb..93078c6f58de 100644
-> --- a/drivers/iommu/exynos-iommu.c
-> +++ b/drivers/iommu/exynos-iommu.c
-> @@ -579,19 +579,87 @@ static void show_fault_information(struct sysmmu_drvdata *data,
->   	}
->   }
->   
-> +/*
-> + * A master whose domain has no fault handler cannot recover from a page fault:
-> + * stalling it (the System MMU stays blocked) hangs the bus when its power domain
-> + * is turned off, and plain unblocking faults again at once. Map the faulting page
-> + * to a scratch page instead, so that the transaction completes. The page is
-> + * zeroed once and shared by all System MMUs: data a master writes there stays
-> + * and can be read by a later faulting access. The map path replaces such entries.
-> + */
-> +static void *scratch_page;
-> +static phys_addr_t scratch_page_phys;
-> +
-> +static bool lv2ent_scratch(sysmmu_pte_t *pent)
-> +{
-> +	return scratch_page && lv2ent_small(pent) &&
-> +	       spage_phys(pent) == scratch_page_phys;
-> +}
-> +
-> +static inline void exynos_iommu_set_pte(sysmmu_pte_t *ent, sysmmu_pte_t val);
-> +static void exynos_iommu_tlb_invalidate_entry(struct exynos_iommu_domain *domain,
-> +					      sysmmu_iova_t iova, size_t size);
-> +
-> +/* Called with data->lock held. Returns 0, -EBUSY (retry) or another -errno. */
-> +static int sysmmu_map_scratch_page(struct sysmmu_drvdata *data, sysmmu_iova_t iova)
-> +{
-> +	struct exynos_iommu_domain *domain = data->domain;
-> +	sysmmu_pte_t *sent, *pent;
-> +	int ret = 0;
-> +
-> +	/* the map path takes pgtablelock before data->lock */
-> +	if (!spin_trylock(&domain->pgtablelock))
-> +		return -EBUSY;
-> +
-> +	sent = section_entry(domain->pgtable, iova);
-> +	if (lv1ent_section(sent)) {
-> +		ret = -EEXIST;
-> +		goto out;
-> +	}
-> +	if (lv1ent_fault(sent)) {
-> +		dma_addr_t handle;
-> +
-> +		pent = kmem_cache_zalloc(lv2table_kmem_cache, GFP_ATOMIC);
-> +		if (!pent) {
-> +			ret = -ENOMEM;
-> +			goto out;
-> +		}
-> +		handle = dma_map_single(dma_dev, pent, LV2TABLE_SIZE, DMA_TO_DEVICE);
-> +		if (dma_mapping_error(dma_dev, handle)) {
-> +			kmem_cache_free(lv2table_kmem_cache, pent);
-> +			ret = -ENOMEM;
-> +			goto out;
-> +		}
-> +		kmemleak_ignore(pent);
-> +		exynos_iommu_set_pte(sent, mk_lv1ent_page(virt_to_phys(pent)));
-> +		domain->lv2entcnt[lv1ent_offset(iova)] = NUM_LV2ENTRIES;
-> +	}
-> +	pent = page_entry(sent, iova);
-> +	if (lv2ent_fault(pent))
-> +		exynos_iommu_set_pte(pent,
-> +				     mk_lv2ent_spage(scratch_page_phys,
-> +						     IOMMU_READ | IOMMU_WRITE));
-> +out:
-> +	spin_unlock(&domain->pgtablelock);
-> +	return ret;
-> +}
-> +
->   static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
->   {
->   	struct sysmmu_drvdata *data = dev_id;
->   	unsigned int itype;
->   	struct sysmmu_fault fault;
->   	int ret = -ENOSYS;
-> +	u32 status, clear;
->   
->   	WARN_ON(!data->active);
->   
->   	spin_lock(&data->lock);
->   	clk_enable(data->clk_master);
->   
-> -	itype = __ffs(readl(SYSMMU_REG(data, int_status)));
-> +	status = readl(SYSMMU_REG(data, int_status));
-> +	itype = __ffs(status);
-> +	clear = 1 << itype;
->   	ret = data->variant->get_fault_info(data, itype, &fault);
->   	if (ret) {
->   		dev_err(data->sysmmu, "Unhandled interrupt bit %u\n", itype);
-> @@ -602,12 +670,28 @@ static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
->   	if (data->domain) {
->   		ret = report_iommu_fault(&data->domain->domain, data->master,
->   					 fault.addr, fault.type);
-> +		/* v1-v3 PAGE fault without a handler: use the scratch page */
-> +		if (ret && MMU_MAJ_VER(data->version) < 5 && itype == 0 &&
-> +		    scratch_page) {
-> +			ret = sysmmu_map_scratch_page(data, fault.addr);
-> +			if (!ret)
-> +				__sysmmu_tlb_invalidate_entry(data, fault.addr, 1);
-> +			if (!ret || ret == -EBUSY) {
-> +				dev_err_ratelimited(data->sysmmu,
-> +						    "%s: unhandled fault at %#x mapped to the scratch page%s\n",
-> +						    dev_name(data->master), fault.addr,
-> +						    ret ? " later (page table busy)" : "");
-> +				ret = 0;
-> +				/* the other pending bits belong to the same transaction */
-> +				clear = status;
-> +			}
-> +		}
->   	}
->   	if (ret)
->   		panic("Unrecoverable System MMU Fault!");
->   
->   out:
-> -	writel(1 << itype, SYSMMU_REG(data, int_clear));
-> +	writel(clear, SYSMMU_REG(data, int_clear));
->   
->   	/* SysMMU is in blocked state when interrupt occurred */
->   	sysmmu_unblock(data);
-> @@ -1209,7 +1293,7 @@ static int lv2set_page(sysmmu_pte_t *pent, phys_addr_t paddr, size_t size,
->   		       int prot, short *pgcnt)
->   {
->   	if (size == SPAGE_SIZE) {
-> -		if (WARN_ON(!lv2ent_fault(pent)))
-> +		if (WARN_ON(!lv2ent_fault(pent) && !lv2ent_scratch(pent)))
->   			return -EADDRINUSE;
->   
->   		exynos_iommu_set_pte(pent, mk_lv2ent_spage(paddr, prot));
-> @@ -1222,7 +1306,7 @@ static int lv2set_page(sysmmu_pte_t *pent, phys_addr_t paddr, size_t size,
->   					sizeof(*pent) * SPAGES_PER_LPAGE,
->   					DMA_TO_DEVICE);
->   		for (i = 0; i < SPAGES_PER_LPAGE; i++, pent++) {
-> -			if (WARN_ON(!lv2ent_fault(pent))) {
-> +			if (WARN_ON(!lv2ent_fault(pent) && !lv2ent_scratch(pent))) {
->   				if (i > 0)
->   					memset(pent - i, 0, sizeof(*pent) * i);
->   				return -EADDRINUSE;
-> @@ -1274,6 +1358,8 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
->   	sysmmu_iova_t iova = (sysmmu_iova_t)l_iova;
->   	unsigned long flags;
->   	int ret = -ENOMEM;
-> +	bool had_scratch = false;
-> +	size_t off;
->   
->   	BUG_ON(domain->pgtable == NULL);
->   	prot &= SYSMMU_SUPPORTED_PROT_BITS;
-> @@ -1283,6 +1369,9 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
->   	entry = section_entry(domain->pgtable, iova);
->   
->   	if (size == SECT_SIZE) {
-> +		if (lv1ent_page(entry))
-> +			for (off = 0; off < NUM_LV2ENTRIES; off++)
-> +				had_scratch |= lv2ent_scratch(page_entry(entry, 0) + off);
->   		ret = lv1set_section(domain, entry, iova, paddr, prot,
->   				     &domain->lv2entcnt[lv1ent_offset(iova)]);
->   	} else {
-> @@ -1291,11 +1380,14 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
->   		pent = alloc_lv2entry(domain, entry, iova,
->   				      &domain->lv2entcnt[lv1ent_offset(iova)]);
->   
-> -		if (IS_ERR(pent))
-> +		if (IS_ERR(pent)) {
->   			ret = PTR_ERR(pent);
-> -		else
-> +		} else {
-> +			for (off = 0; off < size / SPAGE_SIZE; off++)
-> +				had_scratch |= lv2ent_scratch(pent + off);
->   			ret = lv2set_page(pent, paddr, size, prot,
->   				       &domain->lv2entcnt[lv1ent_offset(iova)]);
-> +		}
->   	}
->   
->   	if (ret)
-> @@ -1304,6 +1396,11 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
->   	else
->   		*mapped = size;
->   
-> +	/* scratch entries replaced: drop their cached translations */
-> +	if (!ret && had_scratch)
-> +		for (off = 0; off < size; off += SPAGE_SIZE)
-> +			exynos_iommu_tlb_invalidate_entry(domain, iova + off, SPAGE_SIZE);
-> +
->   	spin_unlock_irqrestore(&domain->pgtablelock, flags);
->   
->   	return ret;
-> @@ -1546,6 +1643,10 @@ static int __init exynos_iommu_init(void)
->   		goto err_zero_lv2;
->   	}
->   
-> +	scratch_page = (void *)get_zeroed_page(GFP_KERNEL);
-> +	if (scratch_page)
-> +		scratch_page_phys = virt_to_phys(scratch_page);
-> +
->   	ret = platform_driver_register(&exynos_sysmmu_driver);
->   	if (ret) {
->   		pr_err("%s: Failed to register driver\n", __func__);
+Yes. In net-next today the handler reads 0xb20, so it never drains the
+FIFO on XGMAC. Once that series is applied, the window exists with or
+without this patch.
 
+> The cover letter also mentions a separate fix to the generic aux
+> snapshot handler, to be sent by Zxyan Zhu. Will that fix close this
+> window, or does the handler also need to be serialized against
+> smtg_crosststamp()?
+
+Zhu's patch does not close it: it only checks that the PTP_ACR channel
+mask is non-zero before ilog2(). An in-flight handler can still read
+PTP_ACR before stmmac_enable() clears the mask, or after
+smtg_crosststamp() arms its internal trigger.
+
+Nothing is needed in smtg_crosststamp(), which now holds aux_ts_lock
+throughout. A separate fix in common code should serialise the handler
+with the disable path in stmmac_enable() before aux_ts_lock is
+released, covering smtg_crosststamp() and intel_crosststamp() alike.
+
+James
 
