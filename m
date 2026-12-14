@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1E460A3826
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C9460A2601
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hi6abX4u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bt/DN5DM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zwmU3Q+L;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHdwh7e0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=udO2g5iieN/47pKr/Nl846aC/A+1EJxpCvWGuqHW6wk=; b=Hi6abX4uhh47oe
-	kNSLjuuh24ol0DYcLF6G46lSN4gMFz8rrq/WTEXRCm2ZlDsSLtmHdyxmDUPBGUfOVCToA2ekYb6MN
-	1TeEgLMxxTsvycKz7/dOptXjqt1OenYC9TjQm/iK4XBgc0BSEDABVLV6NEEdHUJ3PSsx/cNyRQvOt
-	+kBvS/4pRCPbFpr0B4Zu3ZOCa/EWsJuplypG502L5oTSw/n0pGIN2RuJX6u18TUTLVG/aa7rDeJCv
-	jmu5YGAVa9mXIWDKDui9+TzN1zJYhxVXt1lfAySV53jMIFTtfYcydS0wQkhCsoxRRxQvnfesxh/ZC
-	ln/3gy0r4ejPdqhLr4sA==;
+	List-Owner; bh=pAFUjC8Rly8OA8x8l6X2kFz+7Yf3WfFO5KOTYzjiz8M=; b=zwmU3Q+LbaA05T
+	Wj1RIjHIbLVAfjWugyJtotozLExn2k6sPI4U17liNlrWzbGC2pETZ3gT81z5FUqhgC3RkkaZ/grLj
+	Ec2pHDfWw8e94eXrz9UXGqxdepWkQbq3Ne5UNZ0QWa8TBlWCzU231N9h+AhpwfVPupEETBjwh8pM9
+	sS1J1dg3QqCNEd4WyHo79TwwmnJDJhPF63AWAuf0aHXbXyfihH9AN/SVY75GHaLyKlNKkw2Vnk+Qi
+	4Wy/7hC7JK1hZiSDr5HjO1yDvuKAYrRoyvA7Q+rXO5VdquMmfB+1Xd/OBvGxqXOlcfq2+VhDJ1myV
+	XtYgnvl06OSd7C0nfLoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0UX-00000006Qvu-0esP;
+	id 1xd0UX-00000006Qxd-2moU;
 	Mon, 14 Dec 2026 07:29:01 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0UT-00000006Qtg-04Ny
+	id 1xd0UV-00000006QuY-0kTg
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:28:57 +0000
+	Mon, 14 Dec 2026 07:28:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C2E13436AF;
-	Mon, 14 Dec 2026 07:28:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23FF21F0156B;
-	Mon, 14 Dec 2026 07:28:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E95EC44F64;
+	Mon, 14 Dec 2026 07:28:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AC231F0156F;
+	Mon, 14 Dec 2026 07:28:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233336;
-	bh=udO2g5iieN/47pKr/Nl846aC/A+1EJxpCvWGuqHW6wk=;
+	s=k20260515; t=1797233338;
+	bh=pAFUjC8Rly8OA8x8l6X2kFz+7Yf3WfFO5KOTYzjiz8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bt/DN5DMPtVHxF3d4a0+/2ZapN5ArRSF7sYO9CF8rUXhwTu7mHk9UoIztWzvNj6yD
-	 dAFGk9hUOoMhT8Otks4djLehCmATn32JNub9zk5mZe8eVDI3uPbG3BqqfD0VE/ck5v
-	 tyJ/PU8pd2SpVsd/8CtC2Jm1b3VCYODvDrxxFnW074eOB+dkW8vn1znELFbrU4wImQ
-	 JovDkFIIF3/oSGAJox38oDQGgI8KlQNe7VN1VKZ0hTecXQMc+j85ih7OFKmN0j3DXx
-	 82yrI/yhkYmPZ6r0H5JQafGceTWHkAXxGmd9aCI+Ts4O/PkVeTs9h0nzDOtC6Sy6Ai
-	 3pIsQALBHi1mQ==
+	b=OHdwh7e0NH6Dj39knUTNLC1e2TOXg1aGRzUWcWqs/DQ/XoLjnqQEXlQbiQYU35JcK
+	 kZAVLmRveeGthCm7LDLU7IeN819b8GxNNpso0OlyUARWtudvGNjHkAvUa2XuLsH+If
+	 axivnWK8USfy0MIZm97iN3j2FHasmsEX0y4kHRQ9jaKti8mrXM3EVg+Jq/H9qQZ+6m
+	 uoj6BqKe8MuMs2j68axFHf9rWMocH8ujPaFoDIQlcBwKnojzGJPp4pI1VVz4RAMV2W
+	 aNxSmjnB8snMJsSLDhaNMfMPejrpxHYogAL6NNaC45T9XqCYM6+zzOgd/bycp6e7Be
+	 hc5iCE3Pccv1Q==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 04/22] arm64: Fix EFI linking with -fdata-sections
-Date: Sun, 13 Dec 2026 23:27:56 -0800
-Message-ID: <edcc0886152239b174458a34789321e0413940d6.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 07/22] arm64: Annotate special section entries
+Date: Sun, 13 Dec 2026 23:27:59 -0800
+Message-ID: <8df33945a9f4f967a2299e1ae86cee8d51549828.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -86,30 +86,348 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When building with -fdata-sections, the .init.bss section gets split up
-into a bunch of .init.bss.<var> sections.  Make sure they get linked
-into .init.data.
+In preparation for adding arm64 support for "objtool klp checksum/diff"
+to enable livepatch module generation, annotate special section entries.
 
-Acked-by: Song Liu <song@kernel.org>
-Reviewed-by: Miroslav Benes <mbenes@suse.cz>
+This will allow objtool to determine the size and location of the
+entries and to extract them when needed.
+
+A new ANNOTATE_DATA_SPECIAL_END annotation is added to mark the end of
+special data blocks, which is needed because arm64's replacement
+instructions are emitted in .text rather than .altinstr_replacement, so
+there's otherwise no way to determine where the last replacement block
+ends.
+
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- arch/arm64/kernel/vmlinux.lds.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/include/asm/alternative-macros.h | 27 ++++++++++++++++-----
+ arch/arm64/include/asm/asm-bug.h            |  2 ++
+ arch/arm64/include/asm/asm-extable.h        | 21 ++++++++++------
+ arch/arm64/include/asm/jump_label.h         |  2 ++
+ arch/arm64/kernel/asm-offsets.c             |  5 ++++
+ include/linux/annotate.h                    | 14 ++++++++++-
+ include/linux/objtool_types.h               |  1 +
+ tools/include/linux/objtool_types.h         |  1 +
+ tools/objtool/klp-diff.c                    |  5 +++-
+ 9 files changed, 62 insertions(+), 16 deletions(-)
 
-diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
-index c95243a8b24ec..402e3d3fd0b4a 100644
---- a/arch/arm64/kernel/vmlinux.lds.S
-+++ b/arch/arm64/kernel/vmlinux.lds.S
-@@ -289,7 +289,7 @@ SECTIONS
- 		INIT_CALLS
- 		CON_INITCALL
- 		INIT_RAM_FS
--		*(.init.altinstructions .init.bss)	/* from the EFI stub */
-+		*(.init.altinstructions .init.bss .init.bss.*)	/* from the EFI stub */
- 	}
- 	.exit.data : {
- 		EXIT_DATA
+diff --git a/arch/arm64/include/asm/alternative-macros.h b/arch/arm64/include/asm/alternative-macros.h
+index ee75a2f1a575f..3aaa9724bdbb5 100644
+--- a/arch/arm64/include/asm/alternative-macros.h
++++ b/arch/arm64/include/asm/alternative-macros.h
+@@ -3,11 +3,16 @@
+ #define __ASM_ALTERNATIVE_MACROS_H
+ 
+ #include <linux/const.h>
++#include <linux/annotate.h>
+ #include <vdso/bits.h>
+ 
+ #include <asm/cpucaps.h>
+ #include <asm/insn-def.h>
+ 
++#ifndef COMPILE_OFFSETS
++#include <asm/asm-offsets.h>
++#endif
++
+ /*
+  * Binutils 2.27.0 can't handle a 'UL' suffix on constants, so for the assembly
+  * macros below we must use we must use `(1 << ARM64_CB_SHIFT)`.
+@@ -57,22 +62,26 @@
+ 	"661:\n\t"							\
+ 	oldinstr "\n"							\
+ 	"662:\n"							\
+-	".pushsection .altinstructions,\"a\"\n"				\
++	".pushsection .altinstructions,\"aM\", @progbits, "		\
++		      __stringify(ALT_INSTR_SIZE) "\n"			\
+ 	ALTINSTR_ENTRY(cpucap)						\
+ 	".popsection\n"							\
+ 	".subsection 1\n"						\
++	ANNOTATE_DATA_SPECIAL "\n"					\
+ 	"663:\n\t"							\
+ 	newinstr "\n"							\
+ 	"664:\n\t"							\
+ 	".org	. - (664b-663b) + (662b-661b)\n\t"			\
+ 	".org	. - (662b-661b) + (664b-663b)\n\t"			\
++	ANNOTATE_DATA_SPECIAL_END "\n\t"					\
+ 	".previous\n"							\
+ 
+ #define __ALTERNATIVE_CB(oldinstr, cpucap, cb)				\
+ 	"661:\n\t"							\
+ 	oldinstr "\n"							\
+ 	"662:\n"							\
+-	".pushsection .altinstructions,\"a\"\n"				\
++	".pushsection .altinstructions,\"aM\", @progbits, "		\
++		      __stringify(ALT_INSTR_SIZE) "\n"			\
+ 	ALTINSTR_ENTRY_CB(cpucap, cb)					\
+ 	".popsection\n"							\
+ 	"663:\n\t"							\
+@@ -97,13 +106,15 @@
+ 
+ .macro alternative_insn insn1, insn2, cap
+ 661:	\insn1
+-662:	.pushsection .altinstructions, "a"
++662:	.pushsection .altinstructions, "aM", @progbits, ALT_INSTR_SIZE
+ 	altinstruction_entry 661b, 663f, \cap, 662b-661b, 664f-663f
+ 	.popsection
+ 	.subsection 1
++	ANNOTATE_DATA_SPECIAL
+ 663:	\insn2
+ 664:	.org	. - (664b-663b) + (662b-661b)
+ 	.org	. - (662b-661b) + (664b-663b)
++	ANNOTATE_DATA_SPECIAL_END
+ 	.previous
+ .endm
+ 
+@@ -131,7 +142,7 @@
+  */
+ .macro alternative_if_not cap
+ 	.set .Lasm_alt_mode, 0
+-	.pushsection .altinstructions, "a"
++	.pushsection .altinstructions, "aM", @progbits, ALT_INSTR_SIZE
+ 	altinstruction_entry 661f, 663f, \cap, 662f-661f, 664f-663f
+ 	.popsection
+ 661:
+@@ -139,17 +150,18 @@
+ 
+ .macro alternative_if cap
+ 	.set .Lasm_alt_mode, 1
+-	.pushsection .altinstructions, "a"
++	.pushsection .altinstructions, "aM", @progbits, ALT_INSTR_SIZE
+ 	altinstruction_entry 663f, 661f, \cap, 664f-663f, 662f-661f
+ 	.popsection
+ 	.subsection 1
+ 	.align 2	/* So GAS knows label 661 is suitably aligned */
++	ANNOTATE_DATA_SPECIAL
+ 661:
+ .endm
+ 
+ .macro alternative_cb cap, cb
+ 	.set .Lasm_alt_mode, 0
+-	.pushsection .altinstructions, "a"
++	.pushsection .altinstructions, "aM", @progbits, ALT_INSTR_SIZE
+ 	altinstruction_entry 661f, \cb, (1 << ARM64_CB_SHIFT) | \cap, 662f-661f, 0
+ 	.popsection
+ 661:
+@@ -162,7 +174,9 @@
+ 662:
+ 	.if .Lasm_alt_mode==0
+ 	.subsection 1
++	ANNOTATE_DATA_SPECIAL
+ 	.else
++	ANNOTATE_DATA_SPECIAL_END
+ 	.previous
+ 	.endif
+ 663:
+@@ -176,6 +190,7 @@
+ 	.org	. - (664b-663b) + (662b-661b)
+ 	.org	. - (662b-661b) + (664b-663b)
+ 	.if .Lasm_alt_mode==0
++	ANNOTATE_DATA_SPECIAL_END
+ 	.previous
+ 	.endif
+ .endm
+diff --git a/arch/arm64/include/asm/asm-bug.h b/arch/arm64/include/asm/asm-bug.h
+index a5f13801b7840..22e1a9df9851d 100644
+--- a/arch/arm64/include/asm/asm-bug.h
++++ b/arch/arm64/include/asm/asm-bug.h
+@@ -5,6 +5,7 @@
+  */
+ #define __ASM_ASM_BUG_H
+ 
++#include <linux/annotate.h>
+ #include <asm/brk-imm.h>
+ 
+ #ifdef CONFIG_DEBUG_BUGVERBOSE
+@@ -24,6 +25,7 @@
+ #define __BUG_ENTRY_START				\
+ 		.pushsection __bug_table,"aw";		\
+ 		.align 2;				\
++		__ANNOTATE_DATA_SPECIAL;		\
+ 	14470:	.long 14471f - .;			\
+ 
+ #define __BUG_ENTRY_END					\
+diff --git a/arch/arm64/include/asm/asm-extable.h b/arch/arm64/include/asm/asm-extable.h
+index d67e2fdd1aee5..e81700edbb936 100644
+--- a/arch/arm64/include/asm/asm-extable.h
++++ b/arch/arm64/include/asm/asm-extable.h
+@@ -5,6 +5,10 @@
+ #include <linux/bits.h>
+ #include <asm/gpr-num.h>
+ 
++#ifndef COMPILE_OFFSETS
++#include <asm/asm-offsets.h>
++#endif
++
+ #define EX_TYPE_NONE			0
+ #define EX_TYPE_BPF			1
+ #define EX_TYPE_UACCESS_ERR_ZERO	2
+@@ -29,13 +33,13 @@
+ 
+ #ifdef __ASSEMBLER__
+ 
+-#define __ASM_EXTABLE_RAW(insn, fixup, type, data)	\
+-	.pushsection	__ex_table, "a";		\
+-	.align		2;				\
+-	.long		((insn) - .);			\
+-	.long		((fixup) - .);			\
+-	.short		(type);				\
+-	.short		(data);				\
++#define __ASM_EXTABLE_RAW(insn, fixup, type, data)			\
++	.pushsection	__ex_table, "aM", @progbits, EXTABLE_SIZE;	\
++	.align		2;						\
++	.long		((insn) - .);					\
++	.long		((fixup) - .);					\
++	.short		(type);						\
++	.short		(data);						\
+ 	.popsection;
+ 
+ #define EX_DATA_REG(reg, gpr)	\
+@@ -82,7 +86,8 @@
+ #include <linux/stringify.h>
+ 
+ #define __ASM_EXTABLE_RAW(insn, fixup, type, data)	\
+-	".pushsection	__ex_table, \"a\"\n"		\
++	".pushsection	__ex_table, \"aM\", @progbits, "\
++			__stringify(EXTABLE_SIZE) "\n"	\
+ 	".align		2\n"				\
+ 	".long		((" insn ") - .)\n"		\
+ 	".long		((" fixup ") - .)\n"		\
+diff --git a/arch/arm64/include/asm/jump_label.h b/arch/arm64/include/asm/jump_label.h
+index 0cb211d3607d3..4dacb28641d72 100644
+--- a/arch/arm64/include/asm/jump_label.h
++++ b/arch/arm64/include/asm/jump_label.h
+@@ -11,6 +11,7 @@
+ #ifndef __ASSEMBLER__
+ 
+ #include <linux/types.h>
++#include <linux/annotate.h>
+ #include <asm/insn.h>
+ 
+ #define HAVE_JUMP_LABEL_BATCH
+@@ -19,6 +20,7 @@
+ #define JUMP_TABLE_ENTRY(key, label)			\
+ 	".pushsection	__jump_table, \"aw\"\n\t"	\
+ 	".align		3\n\t"				\
++	ANNOTATE_DATA_SPECIAL "\n\t"			\
+ 	".long		1b - ., " label " - .\n\t"	\
+ 	".quad		" key " - .\n\t"		\
+ 	".popsection\n\t"
+diff --git a/arch/arm64/kernel/asm-offsets.c b/arch/arm64/kernel/asm-offsets.c
+index ae9afeb0dfbfe..20c60fa6b4d62 100644
+--- a/arch/arm64/kernel/asm-offsets.c
++++ b/arch/arm64/kernel/asm-offsets.c
+@@ -23,6 +23,8 @@
+ #include <asm/suspend.h>
+ #include <linux/kbuild.h>
+ #include <linux/arm-smccc.h>
++#include <asm/alternative.h>
++#include <asm/extable.h>
+ 
+ int main(void)
+ {
+@@ -186,5 +188,8 @@ int main(void)
+ #endif
+   DEFINE(PIE_E0_ASM, PIE_E0);
+   DEFINE(PIE_E1_ASM, PIE_E1);
++  BLANK();
++  DEFINE(ALT_INSTR_SIZE,		sizeof(struct alt_instr));
++  DEFINE(EXTABLE_SIZE,			sizeof(struct exception_table_entry));
+   return 0;
+ }
+diff --git a/include/linux/annotate.h b/include/linux/annotate.h
+index 2f1599c9e5732..7f5aa15f353d6 100644
+--- a/include/linux/annotate.h
++++ b/include/linux/annotate.h
+@@ -3,6 +3,7 @@
+ #define _LINUX_ANNOTATE_H
+ 
+ #include <linux/objtool_types.h>
++#include <linux/stringify.h>
+ 
+ #ifdef CONFIG_OBJTOOL
+ 
+@@ -11,6 +12,10 @@
+ 	.long label - ., type;						\
+ 	.popsection
+ 
++#define __ASM_ANNOTATE_DATA(type)					\
++912:									\
++	__ASM_ANNOTATE(.discard.annotate_data, 912b, type)
++
+ #ifndef __ASSEMBLY__
+ 
+ #define ASM_ANNOTATE_LABEL(label, type)					\
+@@ -39,6 +44,9 @@
+ #endif /* __ASSEMBLY__ */
+ 
+ #else /* !CONFIG_OBJTOOL */
++
++#define __ASM_ANNOTATE_DATA(type)
++
+ #ifndef __ASSEMBLY__
+ #define ASM_ANNOTATE_LABEL(label, type) ""
+ #define ASM_ANNOTATE(type)
+@@ -106,10 +114,12 @@
+ #define ANNOTATE_NOCFI_SYM(sym)		asm(ASM_ANNOTATE_LABEL(sym, ANNOTYPE_NOCFI))
+ 
+ /*
+- * Annotate a special section entry.  This emables livepatch module generation
++ * Annotate a special section entry.  This enables livepatch module generation
+  * to find and extract individual special section entries as needed.
+  */
+ #define ANNOTATE_DATA_SPECIAL		ASM_ANNOTATE_DATA(ANNOTYPE_DATA_SPECIAL)
++#define __ANNOTATE_DATA_SPECIAL		__ASM_ANNOTATE_DATA(ANNOTYPE_DATA_SPECIAL)
++#define ANNOTATE_DATA_SPECIAL_END	ASM_ANNOTATE_DATA(ANNOTYPE_DATA_SPECIAL_END)
+ 
+ #else /* __ASSEMBLY__ */
+ #define ANNOTATE_NOENDBR		ANNOTATE type=ANNOTYPE_NOENDBR
+@@ -122,6 +132,8 @@
+ #define ANNOTATE_REACHABLE		ANNOTATE type=ANNOTYPE_REACHABLE
+ #define ANNOTATE_NOCFI_SYM		ANNOTATE type=ANNOTYPE_NOCFI
+ #define ANNOTATE_DATA_SPECIAL		ANNOTATE_DATA type=ANNOTYPE_DATA_SPECIAL
++#define __ANNOTATE_DATA_SPECIAL		__ASM_ANNOTATE_DATA(ANNOTYPE_DATA_SPECIAL)
++#define ANNOTATE_DATA_SPECIAL_END	ANNOTATE_DATA type=ANNOTYPE_DATA_SPECIAL_END
+ #endif /* __ASSEMBLY__ */
+ 
+ #endif /* _LINUX_ANNOTATE_H */
+diff --git a/include/linux/objtool_types.h b/include/linux/objtool_types.h
+index c24e9ea392696..8cb793e1a5ab8 100644
+--- a/include/linux/objtool_types.h
++++ b/include/linux/objtool_types.h
+@@ -68,5 +68,6 @@ struct unwind_hint {
+ #define ANNOTYPE_NOCFI			9
+ 
+ #define ANNOTYPE_DATA_SPECIAL		1
++#define ANNOTYPE_DATA_SPECIAL_END	2
+ 
+ #endif /* _LINUX_OBJTOOL_TYPES_H */
+diff --git a/tools/include/linux/objtool_types.h b/tools/include/linux/objtool_types.h
+index c24e9ea392696..8cb793e1a5ab8 100644
+--- a/tools/include/linux/objtool_types.h
++++ b/tools/include/linux/objtool_types.h
+@@ -68,5 +68,6 @@ struct unwind_hint {
+ #define ANNOTYPE_NOCFI			9
+ 
+ #define ANNOTYPE_DATA_SPECIAL		1
++#define ANNOTYPE_DATA_SPECIAL_END	2
+ 
+ #endif /* _LINUX_OBJTOOL_TYPES_H */
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index 95d0d86666d7a..e7ebbc153addd 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -1777,7 +1777,10 @@ static int create_fake_symbols(struct elf *elf)
+ 		 */
+ 		next_reloc = reloc;
+ 		for_each_reloc_continue(sec->rsec, next_reloc) {
+-			if (annotype(elf, sec, next_reloc) != ANNOTYPE_DATA_SPECIAL ||
++			unsigned int next_type = annotype(elf, sec, next_reloc);
++
++			if ((next_type != ANNOTYPE_DATA_SPECIAL &&
++			     next_type != ANNOTYPE_DATA_SPECIAL_END) ||
+ 			    next_reloc->sym->sec != reloc->sym->sec)
+ 				continue;
+ 
 -- 
 2.56.1
 
