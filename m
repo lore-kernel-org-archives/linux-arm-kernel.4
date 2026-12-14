@@ -2,78 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB23F606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01ACD606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:25:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AlWoOofN;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Av+ebLUv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ayy6TK3I;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gz5opTUo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=k5w2830g5MX6qcGBsZdPPOQ9Kgiz5udpMr9nJpNHBKM=; b=AlWoOofNocM9iW
-	vr4PZF5yoADgW9z6vrD+XBq+2pMdyaqFkYow++XnRUr8gXVhOIr/mxreH1vN1H+mD8Brmeq98rQUh
-	N09UMl020ox2lejbyDwPo2S12ATpaiQl137XQGUHhPbpN0eBiXYNQ7XDpG68glXdusVbg2A4BSm9O
-	4ffqklo2dVwjZiNPKGhD3u5KWpvbXkW9Irm48jyJVLs2AFJw6tVvRrvcZaNpNK7AxS+A64hcFx9hY
-	q5NN6m6XHoRgTJ/CcSCaYvhCt4UZFTZ+v70Y3UIw+bo/YenmtVUQu/QCgUitqYreBYYV5K2RduUdZ
-	npqInoE38b9Hpt8928zw==;
+	List-Owner; bh=tXoLYAi6ghE8NArOqp2nFk67X9N33VQtWghDfKEjG+0=; b=Ayy6TK3IetrATm
+	r9en7BGFsDX1p930hvfeEswBVkchGq+WJFMNdJ9yKtQ06+cvM8nc3DjjjEX1Nqih3Q5ji9lJFP/O7
+	I4ylHMpCGX4CViuBeX1T5KfK8yKv/JhdUUSkGWAjAHq9ZJUuq5h6oo4DRnDr0qT2HO/YqlcON29Bc
+	pxxn9swPFGJgs2LkYzJ0WtToZdwakNGYq+KGZQ4VPtVx+Yaqd4XqGLss60f77Tb4nQamjSJx8O5Xo
+	WoPBvQ/u0Sjn/5fK3orH6MLnTT2L6mrwp6mMV89xAUbldZVCCBDXtTerhUkOYFXJqKK3f/BQXRRm5
+	VLQ2EqhNPDA4s/qs1+8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDO4-00000008xZH-3A5H;
-	Mon, 14 Dec 2026 21:15:12 +0000
-Received: from mx3.molgen.mpg.de ([141.14.17.11])
+	id 1xdDXr-00000008y0f-2l9a;
+	Mon, 14 Dec 2026 21:25:19 +0000
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDO2-00000008xYt-0FEy
+	id 1xdDXo-00000008xzz-2I6M
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 21:15:11 +0000
-Received: from abreu (ip-095-090-243-030.vkd79.pools.vodafone-ip.de [95.90.243.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id E49894C5E4F566;
-	Mon, 14 Dec 2026 22:13:35 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
+	Mon, 14 Dec 2026 21:25:17 +0000
+Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-386bd881d39so8277001eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 13:25:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797283515; x=1797888315; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tXoLYAi6ghE8NArOqp2nFk67X9N33VQtWghDfKEjG+0=;
+        b=Gz5opTUoeHO982kxMVrqo4VHWCaPKFAcLtBBNwbNM1bC/OUKukAJXDHrdlrPvZcxd8
+         65or911g3SK07WCnb+GGlpBWlOVBhhaZQhRM3qzlRW66eqxWbh5sHvcwxjGp/NXLJCaL
+         h7mYgNmsQ8228dcdN67ORjeY8rqjYuaVE41k5R4/R0ku6xuWHbUK9w3GETohqPZW4JvO
+         31oV2JQ1EZXN5JuqX2z4iaSznRdNBvo+NDAKED38miqr3C/+eCSqfuSn2kHPssNAuzpo
+         li/uG5XDcXdGjN90OnDk26A+mtsg9o7PIxDk3UfTqpYpRFm3bS192SbIwcu4RSiP+wVm
+         RlIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283515; x=1797888315;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tXoLYAi6ghE8NArOqp2nFk67X9N33VQtWghDfKEjG+0=;
+        b=pWzAPsVFf2DDP7izQ3NQuUS/gg6e6aWWwgbanDp6SZ99JHGD3UBcCLtt3eUJ+sW1Mi
+         GSRNxG9VaFy6oG5MiWVPcm9dm52Kbd6lO0d9oz3YW2qs3yeMVX3MjzmBMJWShaTp1yxH
+         JhA5+UeKd6jvp2lrAg/ra8vBzQz2HmmmWrnFWObCK5njrrtQgPgdz6TzXa8PfbkK4+Dt
+         UnJnwOQpNIJHjsmUHs7BZeSgI3oKAVzixL/Sv8A8OfZbEP6Y3MRHAHqoIZwwjc//VQ2n
+         r6yPkoXvd2Gm/D8B0OuzNqO+iMxWickY5/J7uuY1FvpnOLW4Nj4gjvqrllcfSB89XtQw
+         AW6w==
+X-Forwarded-Encrypted: i=1; AL+hErGSy+EYEAtELpWtMh7kKL2TH4pz+iwthwY1quXUgWKyvQbfyeiVVyJ8ZQDedu3i6vrOFYSQ6JcZqeS1cdFT4BOW@lists.infradead.org
+X-Gm-Message-State: AB4q+uFlq9UIxJLCUEUylaIuppLN93t/dSvCwFB4/gv1n/1koc+FauD+
+	tlz1yhVzhvt+tLoUlwzDL9pmzkgPnCBPpLzV/UDlkY2mSeG78dfWl7M8
+X-Gm-Gg: AZFdTZcNQ7Y/CnlTJdUVv/1euWr1Re0NrvRgcPrfHbItd0RCDm4lqx6xcLcNXX934uj
+	pnrMWrGYElDzX2fwddzhQmn1Q9CYx516/ncXJpmMx0jGj9qL+kdbBufuiKKaIlSojf/1oIv69Cv
+	t4R+g2+fdb4Hb0KuYldVsW9G8dh9+6ybW62FIyE4jLkgHukx4xPd5elu4SPjPx9h3FV2TCYG1nD
+	h9u+78YobXp6JZlzdgbyrUyBIH7dTgTQhU07LEWCWLlgjvLAZqMBkuLO4+uwlIlyIH1O7edtZB6
+	AEXKJnyAHTLkaO6RNLfOLIbTahkQGsvTI9T5lbbZhjquL5OaMUVz7jRwL6morH56y6AEsuJ6pFi
+	DzamFFmrj6Hr5e5LZKRCEyVu8Q9a0cRDAQtAqY8itjMhjZWRcr41G90KMQ81dRLx6VxgWHeF1/X
+	10gJ4QUTDZ5rN/P//zOThD2q6mJVUTA6o9b/vYeAKe1qMC9AQbHdDwjtKpnHxlq9W64LI1Gpu5/
+	zrfIit+JSLdWRPgwzANN6oTJ8JklvqnvSWEFzYUAeMec7FEWiSI0+/3307eiNR8pwH9k3S3PBrg
+	p23qo2HHY/xrXJHFhMe5OyDfroQq1cXjkyltPY7475RoA4EUeCAIReaV9TXzY74WEXYMQscegZY
+	1ATSYOta5Br4wC6H7p8q0SA==
+X-Received: by 2002:a05:7301:619c:10b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38a3dcd17d2mr440232eec.31.1797283515032;
+        Mon, 14 Dec 2026 13:25:15 -0800 (PST)
+Received: from localhost.localdomain ([177.37.182.76])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm30827605eec.28.2026.12.14.13.25.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:25:14 -0800 (PST)
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	David Virag <virag.david003@gmail.com>,
-	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
-	linux-watchdog@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH v2 3/3] arm64: dts: exynos: exynos7885: Add the watchdogs
-Date: Mon, 14 Dec 2026 22:12:01 +0100
-Message-ID: <20261214211201.1020786-8-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
-References: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/8] Add Allwinner A733 USB 2.0 host support
+Date: Mon, 14 Dec 2026 18:25:13 -0300
+Message-ID: <20261214212513.6929-1-paulojjj@gmail.com>
+X-Mailer: git-send-email 2.54.1
+In-Reply-To: <20261213013127.3204917-1-alastair@d-silva.org>
+References: <20261213013127.3204917-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1797282816; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=k5w2830g5MX6qcGBsZdPPOQ9Kgiz5udpMr9nJpNHBKM=; 
-	b=Av+ebLUvIfikstaQeoR+RMhfIKIY4Phh9dl/yxDCUPcgLAJhw1Nbdn4bbEbTha4KFAnLm3MrlNIq
-	IdMzqsfJ/UYNEL5CoUVxO3tC+lN93wieWPil7hZ5Lj3u3lFAJ8ys0W447UWTiygl5QGtVg0r2HkrPb
-	CUQd4EyIBpNK3IB8OSo1tn5oN77bF9GeEwJGvtZ95vmatyNlgtDHNkbF4MIgQagu/Sr/DndPvAEwkg
-	9zCvoeO4stQUcj6g0bohLCAOCMPjL1lL0iHfPJl5WLa9Rd8mVVd7YPIZfPR2ch+ZIOny97sLrQj9gJ
-	Y90kuOmjrtNcWiaWbMOI9+BceF3Py+2Q==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_131510_475729_37A236FC 
-X-CRM114-Status: GOOD (  11.17  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261214_132516_592381_F8DD3BF5 
+X-CRM114-Status: GOOD (  11.25  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,76 +118,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the two watchdogs, at 0x10050000 (cluster 0) and 0x10060000
-(cluster 1), disabled by default like on Exynos850. The cluster 1 one
-follows Samsung’s vendor device tree for the SoC (SPI 233,
-WDT_CLUSTER1 gate, OSCCLK as counter clock). The vendor device tree
-does not describe the cluster 0 one; its address and SPI 232 were
-probed on the SM-T510, where its interrupt becomes pending when it
-expires with interrupts enabled, and its clock is the WDT_CLUSTER0
-gate.
+On Sun, 13 Dec 2026 12:31:19 +1100, Alastair D'Silva wrote:
+> This series adds USB 2.0 host support (EHCI and OHCI) for the Allwinner
+> A733 (sun60i-a733) SoC and enables USB1 on the Xunlong OrangePi 4 Pro
+> and Radxa Cubie A7A, A7S, and A7Z.
 
-Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510), whose
-device tree enables both: each resets the SoC 60 s after an unexpected
-close of its /dev/watchdog device.
+I booted patches 1-4 and 6 on a Radxa Cubie A7A (V1.10), on top of
+v7.4-rc6 + sunxi/for-next (c9700803) + Vinicius' sun4i-usb v4 and the
+other A733 series this needs.
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+- A USB 2.0 flash drive in the lower USB-A port enumerates on ehci1 at
+  480M, with no enumeration errors on ehci1/ohci1 and no
+  clk_ignore_unused, on 3 warm boots.
+- 150 ehci1/ohci1 unbind/rebind cycles: the drive came back at 480M
+  every time.
+- With ehci1 and ohci1 unbound, mbus-msi-lite2 drops to an enable count
+  of 0 and usb1-vbus is disabled (PL2 reads low); both come back on
+  rebind. So the host controllers do hold the clock, and 6/8 switches
+  the port's VBUS.
+- PL2 for the lower port matches the board schematic (V1.10, page 14:
+  USB0-DRVVBUS -> SGM2576 -> VBUS of the lower USB-A port, whose USB 2.0
+  pair is USB1).
 
-Notes:
-    Changes in v2:
-    - Add the cluster 0 watchdog at 0x10050000 (SPI 232, WDT_CLUSTER0),
-      label watchdog_cl0 and watchdog_cl1 (Sashiko).
-    
-    Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the probe of the cluster 0 watchdog, the change, the commit message, the schema checks and the test runs on the SM-T510.
+Not tested: cold boots, a full/low-speed device on ohci1, and the
+A7S/A7Z/OrangePi patches.
 
- arch/arm64/boot/dts/exynos/exynos7885.dtsi | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/exynos/exynos7885.dtsi b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-index 6b994b487107e..d0405946fac7a 100644
---- a/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-+++ b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-@@ -222,6 +222,30 @@ cmu_peri: clock-controller@10010000 {
- 				      "dout_peri_usi2";
- 		};
- 
-+		watchdog_cl0: watchdog@10050000 {
-+			compatible = "samsung,exynos7885-wdt";
-+			reg = <0x10050000 0x100>;
-+			interrupts = <GIC_SPI 232 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cmu_peri CLK_GOUT_WDT0_PCLK>, <&oscclk>;
-+			clock-names = "watchdog", "watchdog_src";
-+			samsung,syscon-phandle = <&pmu_system_controller>;
-+			samsung,cluster-index = <0>;
-+
-+			status = "disabled";
-+		};
-+
-+		watchdog_cl1: watchdog@10060000 {
-+			compatible = "samsung,exynos7885-wdt";
-+			reg = <0x10060000 0x100>;
-+			interrupts = <GIC_SPI 233 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cmu_peri CLK_GOUT_WDT1_PCLK>, <&oscclk>;
-+			clock-names = "watchdog", "watchdog_src";
-+			samsung,syscon-phandle = <&pmu_system_controller>;
-+			samsung,cluster-index = <1>;
-+
-+			status = "disabled";
-+		};
-+
- 		cmu_core: clock-controller@12000000 {
- 			compatible = "samsung,exynos7885-cmu-core";
- 			reg = <0x12000000 0x8000>;
--- 
-2.54.0
-
+For patches 1-4 and 6:
+Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7A
 
