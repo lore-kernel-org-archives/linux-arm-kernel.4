@@ -2,96 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BDF60A5BE5
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 23:38:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BD8606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 23:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HUNWiCBp;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J8a/JOpE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1+2jyxXV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh1yRao5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QaZM27MAIjQEVQamGHsqmp1tfSzNd6tBL3xOB45B+jM=; b=HUNWiCBpj0qFTBX5i6vUILaFCB
-	q76hspxyyJwrf8ZMV2+psa3zuUtkAjENYHqiFNYDdPNHxnBomKXy5azLdRKur4FzeS+oYEr/rmYap
-	cKI/lTksBlVLpP//6zPB0lncjyUfzgXxK3RIo+Gmtn6V7hueKTGeKN1f3KmpHYxUkxZCohevNcTks
-	EVM6v9X5riB7YKdj2f1jMTE6A5+cikYWU8pbIQ/LZKB+dl3vvP6XPGXiLENWJEk0lW0CxlABK60nP
-	KYDZB0hea1Z4YG1D2q5xnknFwh6YCCEpJKtyJIJGPWAsUF/diqfckcNAlVj8Igt5xghuVE+Yn6d9g
-	uDoqbeCA==;
+	bh=SqYMW8pGiaGUAcb6PzarBi31xW2IEEsW/XSYSdC0YdM=; b=1+2jyxXVt04JdH6n0lztxZqPuE
+	lI+68OSfp5d+TpH99kNYwCyCLBjbilOE0P+HKjzL+lUBJeC8SO5X7xj18K+XVejo09qhHCB1kxswl
+	9FJADC0laOyHRXB73GeCTitQ40yszM1lEQXXwAf253NCprGI5yugNIBB8lkpqsu6XJ1KMpgFzu/ra
+	NITsZgDE/bBCW2uOakygwGuKX3x9zea8e5LqFbmDJgjNcVLjQcLjPceUpWbQ8kKQm/sMiELqGNvL8
+	4LbE3HaIsOPrhJ9nEZ6Hfm8IG9dMiSDu5CNAsn523lejGV23H9KOWSpPwq5CNkqbV7IGpbsdFsgOs
+	c22ROGLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFd1-00000009Cp8-0Qcp;
-	Mon, 14 Dec 2026 23:38:47 +0000
-Received: from mail-ot1-x345.google.com ([2607:f8b0:4864:20::345])
+	id 1xdFe8-00000009Deq-3bHe;
+	Mon, 14 Dec 2026 23:39:56 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFbX-00000009AjP-30ys
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 23:37:20 +0000
-Received: by mail-ot1-x345.google.com with SMTP id 46e09a7af769-86441c37a0bso103947a34.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 15:37:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291434; x=1797896234; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QaZM27MAIjQEVQamGHsqmp1tfSzNd6tBL3xOB45B+jM=;
-        b=J8a/JOpEcdXUFakQUBIXYGd+QlS7A0diOClf5S41PLXyjCq3pWDtzLBNi7OwoO9a05
-         EzuHTC5VTtSLVyVEj4+0SX/13kP8G6QiX+pxZ/8CwP//xJWw9mh0f41T9RmVyTF/VsZQ
-         wpiFELSsDQeyv/JDcUxKv38PGO/XnnJ164f98ZBWmC9SK8Z+5Flt9EgVZl7i2zlCxvEM
-         TO+ezBHiM3FzJWyOjvS85NizO9/qB38XgFxvh4xOz+WNYFuJq/o2JyQWydp6B7ywEP6O
-         t09LPAberUQRqLzFLErUBdxOmXphDHo/TUwNQNismMKcsalAthVpApQfV+g1UEc2vRh4
-         1MzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291434; x=1797896234;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QaZM27MAIjQEVQamGHsqmp1tfSzNd6tBL3xOB45B+jM=;
-        b=UTZaG8MZgxupPC6ERB0zBjCwj41xwihjkCxYUr6r51yfsWrwz3R2ivaPRlpE1ZGlWZ
-         Ag9xo7i6ofVMRqg1nqrWRS+JNhYKCXLO2YjQaMZJPDVBgUG6gamXuj3InOX+wDYuuLh1
-         s6G7e9a83PeBCwTlbkTq96l7X883PZmht0hnxu+ZkQBuMwuCQjiMCq7WiWAWc5riHk7t
-         dF/WbI10DE7cAbmeqJ+HZjKL4S7s/GOG5v8x/0wjKlInjiCzj+65DjHgIirVwzRHB15J
-         BXNnSyDAHdPbqMBj8AxPODizmbZGoYH6Dm5QdQi8fmgbwHrFqH+U9ULuE84m03stLfx3
-         Sitw==
-X-Forwarded-Encrypted: i=1; AL+hErHu7dS2NBWmy145G4p1xjc0wympnndBy4mSy/FRF6J6pTgDhnZiVX42Q4UZYvBxjpZdYahbQuFp9J9r+P2OFmN9@lists.infradead.org
-X-Gm-Message-State: APuU4Z/fLmc5oXlP48TeMz7Xm2oc+LzC4LRIrbH70W4Yi9UvdNAPr4NT
-	hF+VDlLPNFVcqt6Ijc3AJFpMz2GoiNe31O2cD21vKEOoNz03nqHzwaabj0JUzAqxRa6NNFRihl1
-	V79wnPD1z8Q==
-X-Received: from oobbr21.prod.google.com ([2002:a05:6820:1a55:b0:702:d6d6:74d9])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1396:b0:71a:ec65:1cbf
- with SMTP id 006d021491bc7-71c623935cfmr7266644eaf.24.1797291433872; Mon, 14
- Dec 2026 15:37:13 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:36:26 -0800
-In-Reply-To: <20261214233628.2800829-1-irogers@google.com>
+	id 1xdFe6-00000009Dav-2q9H;
+	Mon, 14 Dec 2026 23:39:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0B7AD414D1;
+	Mon, 14 Dec 2026 23:39:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CD151F01805;
+	Mon, 14 Dec 2026 23:39:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797291593;
+	bh=SqYMW8pGiaGUAcb6PzarBi31xW2IEEsW/XSYSdC0YdM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hh1yRao5iuxKbJcrN6+fI27hv3tCI6rkvfwYsbK2pIEBuyNjpOM4sjUxEBxRN6nHA
+	 qAHEm2PQY61fdq03Atl/S+fWId1wicjCFaH64Xo1FASWZRKI8neOyTIel9SbhahU3M
+	 r9qdh8ODpnSi7ckXBO2KmjEftXNsqHJIdtWt3F9IitRcu/IJ02Mxs+vuNZIa74X/ut
+	 5027lePN/F2STsyJ4yNzkCnljZBjHwzrEi3gplFUSTPOcowERSQEMJtU4kQbCXgcGS
+	 KmPyA0GYU+7QvdyTg7b9a8YUGoHhT++i50fqK7u65IRc4vhFOlUwPL8Jx+MTyPl4zN
+	 EJqV66YOtzpXA==
+Date: Tue, 15 Dec 2026 00:39:47 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+ <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+ <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+ <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+ <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261214233628.2800829-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233628.2800829-14-irogers@google.com>
-Subject: [RFC PATCH v4 13/15] selftests/perf_events: Support s390 in
- unwind_user_cfi test
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
-	dylanbhatch@google.com
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
-	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
-	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
-	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
-	linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
-	shuah@kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, wnliu@google.com, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_153715_817112_0E6F197F 
-X-CRM114-Status: GOOD (  10.75  )
-X-Spam-Score: -9.5 (---------)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,52 +79,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jens Remus <jremus@linux.ibm.com>
+On Mon, Dec 14, 2026 at 03:36:00PM -0800, Linus Torvalds wrote:
+> On Mon, 14 Dec 2026 at 15:13, Christian Brauner <brauner@kernel.org> wrote:
+> >
+> > On Mon, Dec 14, 2026 at 03:08:56PM -0800, Linus Torvalds wrote:
+> > > Look what it also points out based on reading your notes:
+> > >
+> > >  - exec_update_lock: proc_ns_readlink() copies the name out with
+> > > readlink_copy() while holding the target's exec_update_lock. name[] is
+> > > already a stack buffer, so the fix is to move one line after
+> > > up_read(). Christian's planned lockdep marking of this lock would
+> >
+> > I already fixed that.
+> 
+> Yeah, the point was not that it was a bug - the point was that the
+> tool ended up able to flag it.
 
-Enable the Minimal DWARF CFI deferred user unwinding selftest on s390.
-The s390 64-bit (s390x) ELF ABI only designates r11 as "preferred" frame
-pointer, so clobber r11 in cfi_clobber_fp().
-
-The JIT frame-pointer stub sub-test is not applicable, since it relies
-on a standard frame-pointer record, which s390 does not have.
-
-Signed-off-by: Jens Remus <jremus@linux.ibm.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/testing/selftests/perf_events/unwind_user_cfi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-index 0a6ccdf29683..d67eea2346de 100644
---- a/tools/testing/selftests/perf_events/unwind_user_cfi.c
-+++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-@@ -457,6 +457,8 @@ static int cfi_clobber_fp(int x)
- 	register long bad_fp asm("x29") = 0x13579bdfL + x;
- #elif defined(__riscv)
- 	register long bad_fp asm("s0") = 0x13579bdfL + x;
-+#elif defined(__s390x__)
-+	register long bad_fp asm("r11") = 0x13579bdfL + x;
- #else
- 	long bad_fp = 0x13579bdfL + x;
- #endif
-@@ -510,7 +512,7 @@ int main(void)
- 	ksft_print_header();
- 
- #if !defined(__x86_64__) && !defined(__i386__) && !defined(__aarch64__) && \
--	!defined(__arm__) && !defined(__riscv)
-+	!defined(__arm__) && !defined(__riscv) && !defined(__s390x__)
- 	ksft_exit_skip("Architecture lacks Minimal DWARF CFI user unwind support\n");
- #endif
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Right, nice.
 
