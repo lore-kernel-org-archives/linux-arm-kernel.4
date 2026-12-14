@@ -2,113 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF507606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1AA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D6q+a5er;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYRWzD+j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SkdKGE6t;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epXjgKnX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eePOg+LatBBf7ws+WYeH2QHWakPRAjQwvoG6qgGN57E=; b=D6q+a5erHaGH0Kpv8tlfJ+3U7q
-	Pbtqs+tQRAt1eeTAVuIAgrvHz+TJU13w7puK4wP7zd6SBEe6Bb1Fg7EHRo94gwkSszPgKNurpyFaG
-	BAFfOXHEEIhl/XHLJUBbXr8T4ggwIweG55He4MD1zYNVTtin1OvwLZJ+4QHtExuZ0BZXx88rUQbcf
-	LfHr2sPvhLm73up+GPeE217gLtRb8cItKyXse8lk5NsWVptlpxy69BfA/W1gKZ8SYBHJaoYHZ8mXi
-	hbIn8CWFZVREONe8lYaJvPg2ushGEoZtgGHj/qzg73EWnkRzkl+vrM1D7DYXDaWl1nzliJVnqsYfp
-	CwQTvUBQ==;
+	bh=M2VNBhg8gdcXhW0LXtHqaBKHBoyA9j3MbfsNEyQq8P4=; b=SkdKGE6tIj63gfOoFIbrlpb7dQ
+	UAPeLdKdaVjMLt853JjszQJIhWBT7eiDYrre7s6CKRdcMyK5PGhSPd8vI9bWC+wPeA1crCOM53Cxr
+	Nw7DSlU/h/5EggbzDuUu5YC4Hecx3WeitdNuQIxcl+CZsxK+fKvEyww+g9SdQDMCa8Q2hwMKt+1Km
+	g9TFB13WWdklxeuK8i5at3tchSxaKSra8msOBu6ctlgbe66y0vLzjPXh+UG19gE39o9qEDQhJUg/Z
+	JaslruwJvBr3iI3jFLCVW8dt0f8WG4jnL9sdHbjjSEwRIzbgxjViTXnAu1YnpJox55NbITYRk2oL3
+	u8gt5h7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Gb-00000006t2m-11RM;
-	Mon, 14 Dec 2026 09:22:45 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xd2HE-00000006tNI-3s4n;
+	Mon, 14 Dec 2026 09:23:24 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2GZ-00000006t2E-0iSp
+	id 1xd2HD-00000006tMD-1BXU
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:22:43 +0000
+	Mon, 14 Dec 2026 09:23:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9C816430DC;
-	Mon, 14 Dec 2026 09:22:42 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797240162;
-	b=3pNREW9CdDyx5Q+yk1HhA9mBTOV0mKfH2elE7CSGJpQiuj+TBDhHkj98JRAWYrVaz22I
-	 Rk4TUZzgxjdXT9zYHsvut14OUI8aTM8RZha/tgc1yIulCiKAOMQlTlYVtsPD7F0IiVtpv
-	 X1UKSkIrV+CpA+T1S8hQEWmvtf7gR1hxJi7B/EnDsiNz+DIKvG6ysT+9tzjkK2u39PFN5
-	 qzuu6k9Wz15XxeCxBhtGloJ/x3HYfCmgcoEbT8n/x2jslowhlV/qh7Hy5BcrJmM8UOlSU
-	 t9a6SgPM6Su6NkNXcwPezvbOzbKrz4i8h5sTNyH7a8qc39+KFMYMgsVuoKyORBfYbEA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797240162;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=eePOg+LatBBf7ws+WYeH2QHWakPRAjQwvoG6qgGN57E=;
-	b=Q7QPXl216xdv3lG7QUSkNOBk7lia69cvuBuXM0U2UcQfr5drJr4jlOTRKSwAnyY6Z5nQ
-	 ZAUC4frza1ViLPqfuflfMK20f09g4lrGDVSlRs1M63jgGRxJg2Iw4JmMXxxW/M1nYD2gn
-	 DJAzF63Ya3VruyUg91CwBcb8IQcHc3g5CJxvagECpTT/1v/jUqozgWVnMKQcHq1CjyAiD
-	 P2jHIpUTZuX5GkfRm6N4k2LzSkz8aPsZMuIEShSx6SszSsZf4ugUQS+5zEmPCvv8lm2SC
-	 00gXMS3pPa5NB2pzwjer2oIe5G2MViu7WFTkOfWkK7xkuhy/KRsHl7X6gOngOtTT62A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C84C41F01563;
-	Mon, 14 Dec 2026 09:22:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9020261EED;
+	Mon, 14 Dec 2026 09:23:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6C91F00936;
+	Mon, 14 Dec 2026 09:23:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240162;
-	bh=eePOg+LatBBf7ws+WYeH2QHWakPRAjQwvoG6qgGN57E=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=DYRWzD+j5FVFVY+xr77xYyZY06xOLORHrkdCwfF/zOkLt0Qx/mcvgWjlFrhqPbDP8
-	 bxBfdGkm+1gPmvpxS/RZJdfivG4sPEPVEzeFYr7cSuQ7Vnc+D/I/3vSN8U3I+vlp52
-	 wKYJ9K1y+xROs1iJMAXlmhnK/qBa1eduBoVRtplIjWn6j4510F5lr0kVowSypf7n9n
-	 m1qRFCm3GzLnuJJqxh1hEGflyJzfHNQ6ma9XXJUkgeHQjj8SzCkh4Mny3Y0N7xSrLL
-	 xVY1EZUPCuyTRm2cyzmMDQNSvccpIGpU97RU8FiNJy+BwoyOzYE273WHal3Pxl4Gyz
-	 ZJIVZ24aZv8fQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2D1DB53AB4;
-	Mon, 14 Dec 2026 09:22:41 +0000 (UTC)
-From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
-Subject: [PATCH v5 0/3] KVM: arm64: Require RAS support and fix guest
- RAS/MTE state
-Date: Mon, 14 Dec 2026 17:22:35 +0800
-Message-Id: <20261214-kvmarm-resend-v2-20261208-v5-0-1c651d25174b@qq.com>
+	s=k20260515; t=1797240202;
+	bh=M2VNBhg8gdcXhW0LXtHqaBKHBoyA9j3MbfsNEyQq8P4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=epXjgKnXOJ2a4+7xsDhZRB63/U4JQLKChEGrN7n0pTgD4aSfTVCrXOj0IYaxhHDcG
+	 NwF32T74kJd9WRaknYiy4QtcWT0tsHZcnW9fW/1xk94RKSFtuk6GoN0oKUfZoIRN1C
+	 0oQVRndNa/dzadQDhxFsRIKsYMe7RTQZG7lFWdSnqDG4eMX26y0cLi8q2YH4cPJIyB
+	 Hy0mg/LAKE272js4+TSa3N3i6seKYOpLagggoXdFbpXmWy5u66mKU6qDZCzr9JE9Ya
+	 5BAihxDz5lR+5z3HOyML3Rjuco6no7aBD3alJtTv8GboAr2j4qVPCe1XISDLglQy0J
+	 Ti14JpT3UkY2g==
+Date: Mon, 14 Dec 2026 10:23:18 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Daniel Palmer <daniel@thingy.jp>, 
+	Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-watchdog@vger.kernel.org, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: watchdog: add the MStar M7642 watchdog
+Message-ID: <20261214-premium-ethereal-oyster-dbc5ac@quoll>
+References: <20261210085155.7-1-emfox@debian.org>
+ <20261210085155.7-2-emfox@debian.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFy1H2sC/43OQQ7CIBAF0KsY1mIACxRX3sO4oDBYYtoqGKJpe
- nehiY1uGnd8GN6fEUUIHiI6bEYUIPnohz4Hvt0g0+r+AtjbnBEjTFBGanxNnQ4dDhChtzgxvLw
- YUNw2lmjHOMr/bwGcf8726ZxzoyPgJujetEVMHJebMtn6+BjCa14isTL/6VMrfflMsOVC1I1VU
- ih6vN93ZuhQKUv7v5l9Zpzj3ElnqCTqh6m+GErXmCozmoC0UmmhDVmYaZre5pPqQGcBAAA=
-X-Change-ID: 20261208-kvmarm-resend-v2-20261208-ce95dbd0af25
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Cornelia Huck <cohuck@redhat.com>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
- Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
- kvmarm@lists.linux.dev, stable@vger.kernel.org, 
- Minhang Zhang <zhangminhang@kylinos.cn>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797240159; l=2133;
- i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
- bh=W123xVHuxngvkUszRWkFULosIq/qFXaVwucMSV5/71M=;
- b=ac0XQYcO0G8OPnLo8vbcrxSCIZfhsGz9Q/hBb5ZPcgpHVbSlRfD3PQFwafFaPdA2xNIK764AF
- n0ShiF52IqeCXOUr77VxYorqQFkTmqjcEzNK5zBPLUfTIksKbtuzWUC
-X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
- pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
-X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
- with auth_id=1795
-X-Original-From: Minhang Zhang <sesame_h@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210085155.7-2-emfox@debian.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,62 +71,26 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: sesame_h@qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series makes KVM select ARM64_RAS_EXTN, clears the guest's view
-of DISR_EL1 when RAS is hidden, and fixes ID_AA64PFR1_EL1 restore for
-VMs without MTE on hosts that lack asynchronous tag check faults.
+On Thu, Dec 10, 2026 at 04:51:54PM +0800, Emfox Zhou wrote:
+> The watchdog built into the MStar M7642 (MediaTek MT9652) TV SoC runs off
+> the 12 MHz crystal; the timeout is a 32-bit tick count split across two
+> 16-bit registers and the current count cannot be read back.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> ---
 
-Changes since v4
-- Patch 1 adds a Fixes tag for the commit that gated the TEA and TERR
-  traps on ARM64_HAS_RAS_EXTN and links to the original report. Marc's
-  code and description are unchanged.
-- Patch 2 follows Marc's suggestion to skip VDISR_EL2 accesses for the
-  nVHE host and simplify the nested vSError checks. The Fixes tag now
-  points to 18fbc24707db, which introduced the state selection logic.
-- Patch 3 is unchanged apart from the Tested-by tag.
-- v4: https://lore.kernel.org/r/20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com
-
-Thanks to Fuad for testing and reviewing v4. His tags are retained on
-patches 1 and 3. They are not carried over to patch 2 because its host
-path has changed. Guest runtime testing of the revised patch remains
-pending.
-
-The series was built for arch/arm64/kvm/ with ARM64_MTE enabled and
-disabled. Configuration checks confirmed that ARM64_RAS_EXTN is forced
-on when KVM is enabled and can remain disabled when KVM is disabled.
-Local tests using the extracted save and restore helpers with mock
-registers covered 2048 combinations, including host and guest contexts.
-v5 has not yet been run in a guest, and migration has not been tested.
-AI assistance was used for analysis and implementation.
-
----
-Marc Zyngier (1):
-      KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
-
-Minhang Zhang (2):
-      KVM: arm64: Clear the guest's view of DISR_EL1 when RAS is hidden
-      KVM: arm64: Only clamp MTE_frac when the VM has MTE
-
- arch/arm64/kvm/Kconfig                     |  1 +
- arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 15 ++++++++-------
- arch/arm64/kvm/sys_regs.c                  |  3 ++-
- 3 files changed, 11 insertions(+), 8 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261208-kvmarm-resend-v2-20261208-ce95dbd0af25
+Except build failures, please also address somehow Sashiko reports. Let
+us know if something is unclear.
 
 Best regards,
--- 
-Minhang Zhang <zhangminhang@kylinos.cn>
-
+Krzysztof
 
 
