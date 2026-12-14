@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775E7606DF27
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCF1606F0C7
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aBmTxxuB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbfazFNi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qbfCVAYy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/ALTBec
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,55 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+HcOzHWKAXD29XFIKx7JP8fyqTjKyu5Em8d8mPggAqU=; b=aBmTxxuBZ6pGK2Pa4W4z210z4H
-	1bBYL4RGALGvo1kmSq9LdiiaGCWjijRy9/nhKxtK2pUcPKD5c2HtG4KSMqDIJAqkRz9ZlXTqhas4P
-	Voq/rcugBnNrW2yRGMTUOg900yLpXojYeOAK9KlXo+2omyigMmeQQiaXxAfAQQYcsENDNzVffBJJJ
-	0tr+H2xhNocpsIiqVEoBIhfN6v4q8wh7FgfXIqbBplPrulfT3kDrSkzYtlvlrKtGJ1VihG1kozLCI
-	+K2E/XY707OytpjGUrHEaR9BvjJaVIR9HhAtT4YAw95DxSq/Cfb88515gcm3Zac/av8m2gCoSblmB
-	axtMC1hw==;
+	bh=7kiVqeNxfnosXpy7sr5BkQHtNTc6HY84T8llMwydg9g=; b=qbfCVAYyR1BngjZffsQyCTl3Ij
+	jcELon+0p8IGCThwztpYIJzi+FHsIRpJqIloLtuU0Nl9McgwUm8sUIs4OcYma/zQFfbmi9pkLjEVs
+	bdaY44zCcBUK78wb3dSm36y6cxY9sarNWuMSErLl9z0avn/uBjxyTGiQNvjAH+LgUcFSQ26yWYkg8
+	e9RhrvREUGo029T06huK3e/cUg+hbN4jwqIpt3zdPT9h1U9wy9laxz9CGFT5XLwXsySoG2syg9qti
+	JTxtcwboIanJTEXRN2q6bJRjeY/51npDD+3wbFVeZNFePGRngI3BYZ0wIpgUETP50VwqTfgtl+T1F
+	SRBKj3LA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd23G-00000006pfA-3J6D;
+	id 1xd23H-00000006pgH-36Vu;
 	Mon, 14 Dec 2026 09:08:59 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22S-00000006o2E-2g27
+	id 1xd22Q-00000006o0r-0tgX
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:08:08 +0000
+	Mon, 14 Dec 2026 09:08:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 94BC645353;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C409D1F02839;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0E2E745362;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4174B1F02822;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=+HcOzHWKAXD29XFIKx7JP8fyqTjKyu5Em8d8mPggAqU=;
+	s=k20260515; t=1797239281;
+	bh=7kiVqeNxfnosXpy7sr5BkQHtNTc6HY84T8llMwydg9g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BbfazFNi70K/NGg3lkLfN40B62PrZPN+/5wqEAtCfFSKxUkxcR/v5jqklGRGPZLB1
-	 /i/PfzDRW+8xQ3jmZhn+5/jNFFCw1mAVEHOQKOS8AdhVuLjfPbDKxJ+7fOFycEeC1O
-	 sdCjlsIC2GkXeZqpTQKbRgyFF8TWbQfpovLfyHieIbEeuZStVp4nfNQAdQ8Aa+qAeV
-	 2iXu5qlLwxpf8njKiX32wQznoDp3HnKRwoz8fDdUlKJFfCde0giJBR3qV3KAe4hPwx
-	 a10nkIeL4vDiZ9ibd6kc3C8oHO8CBbTAb4meZnD83ioQvfp5MGM7DETnBppH5whXKb
-	 pcXLewS0Bt8Eg==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=l/ALTBecyZLc+Szq0EBbfp3Rl/INH/H0t2fEtVyb5pXQu/Vx8DPF5oybWHU2NyvbD
+	 o35Qc1RO9CIWLOTE1WDQzE+AFVI3TICt8NXRWf8M6g5udBjf715b208nGzrgoTBYxy
+	 pJykiqKAxU3S5TZy3eRvYvNEiTzMD/cmXuT3VvR5VYuGVqX2/8CvhzKfT64Sn37tue
+	 DR8y57tCatpmDtSrJbcMxqjHTHfSJhjQZbGXvbag8en/KUUAEi29SXD31AXJBRpAhj
+	 vvpGFj4ZtfvfeoKBfrmSO+mvmbnQSJ7qllepbjLQM3wYtJSFvyA1eeFn44pSz0XLBj
+	 C5QTIrFXacsKg==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Paolo Abeni <pabeni@redhat.com>, 
-	Steen Hegelund <Steen.Hegelund@microchip.com>, netdev@vger.kernel.org, 
-	Daniel Machon <daniel.machon@microchip.com>, linux-kernel@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, UNGLinuxDriver@microchip.com, 
-	Quentin Freimanis <quentin@q-lab.dev>, linux-arm-kernel@lists.infradead.org, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org, 
-	"David S . Miller" <davem@davemloft.net>
-Subject: Re: [PATCH net] net: sparx5: set up the injection timer before
- register_netdev()
-Message-ID: <20261214-groovy-bumblebee-of-bloom-0e4861@quoll>
-References: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, linux-sunxi@lists.linux.dev, 
+	Samuel Holland <samuel@sholland.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>
+Subject: Re: [PATCH] media: sun8i-rotate: manage the m2m device lifetime with
+ devres
+Message-ID: <20261214-thoughtful-axolotl-of-realization-dbbe1b@quoll>
+References: <20261212092749.2752630-1-haojiang@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212092749.2752630-1-haojiang@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,74 +79,73 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 12:41:29 +0800, Yuanfu Xie wrote:
-> sparx5_register_netdevs() publishes each port netdev with
-> register_netdev() and only then calls sparx5_port_inj_timer_setup(),
-> which runs hrtimer_setup() on port->inj_timer.  register_netdev()
-> releases the rtnl mutex before returning, so once it has returned the
-> netdev is visible and the port can be brought up and used from
-> userspace while the hrtimer is still all zero: port->inj_timer comes
-> from the zeroed netdev private area and nothing else initializes it.
+On Sat, 12 Dec 2026 17:27:49 +0800, Hao Jiang wrote:
+> rotate_remove() frees dev->m2m_dev with v4l2_m2m_release() while the
+> interrupt handler is still installed.  v4l2_m2m_release() is only a
+> kfree() of the struct v4l2_m2m_dev, but the rotate_irq handler registered
+> by devm_request_irq() in rotate_probe() stays in the genirq action chain
+> until devres_release_all() runs after rotate_remove() returns.  If an
+> interrupt arrives in that window, rotate_irq() calls
+> v4l2_m2m_get_curr_priv(dev->m2m_dev) and takes m2m_dev->job_spinlock, so
+> it reads the freed m2m device structure.  The video device is
+> unregistered after the same free as well.
 > 
-> In that window, a transmit that fills the injection queue hits the
-> QS_INJ_STATUS watermark in sparx5_inject() and calls
-> hrtimer_start() on the uninitialized timer
-> (drivers/net/ethernet/microchip/sparx5/sparx5_packet.c:223).  On a
-> kernel without CONFIG_DEBUG_OBJECTS_TIMERS this dereferences the NULL
-> timer->base in hrtimer_start_range_ns() and oopses; with debugobjects
-> enabled it reports "ODEBUG: assert_init not available ... object type:
-> hrtimer hint: 0x0" and fixes the object up with a stub timer.  The
-> watermark path is only taken with manual injection (fdma_irq <= 0,
-> e.g. no "fdma" interrupt in the device tree).
+> KASAN reports a slab-use-after-free in rotate_irq() when the driver is
+> unbound; an excerpt is included below the --- line.  It was reproduced on
+> 7.4-rc6 with CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, using a stub
+> platform device that supplies the clocks, reset controller, MMIO page and
+> interrupt, and raises one interrupt during the teardown window.  The
+> unbind produces the report 3 of 3 times without this patch; with the
+> patch applied the same interrupt does not reach rotate_irq() and no
+> report appears (1 of 1 boot).
 > 
-> Trace from a v7.3 QEMU guest with CONFIG_DEBUG_OBJECTS_TIMERS=y,
-> running the unmodified sparx5 driver as an out-of-tree module: a
-> kretprobe held the probe for 2 s right after register_netdev() while
-> a packet generator drove the xmit path during the hold, and the
-> following appeared in 3/3 runs:
+> Create the m2m device before the interrupt is requested, and release it
+> through devres instead of explicitly in remove(): call v4l2_m2m_init()
+> before devm_request_irq() and hand v4l2_m2m_release() to
+> devm_add_action_or_reset().  Devres actions run in reverse order of
+> registration, so the IRQ action installed afterwards is released first
+> and v4l2_m2m_release() runs only after the interrupt handler has been
+> removed.  The explicit v4l2_m2m_release() in rotate_remove() is gone, and
+> so is the err_video rollback path that only existed for a
+> v4l2_m2m_init() failure: devm_add_action_or_reset() also releases the m2m
+> device when probe fails after it has been created.  No explicit
+> free_irq()/devm_free_irq() is needed, so the IRQ stays owned by devres.
 > 
->  ODEBUG: assert_init not available (active state 0) object: ...
->  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, CPU#1: kworker/1:2/58
->  Call Trace:
->   <TASK>
->   debug_object_assert_init+0x1c2/0x250
->   hrtimer_start_range_ns+0x34/0x110
->   sparx5_port_xmit_impl+0x681/0x6e0 [sparx5_switch]
->   dev_hard_start_xmit+0xd5/0x3a0
->   sch_direct_xmit+0x182/0x420
->   </TASK>
-> 
-> Move sparx5_port_inj_timer_setup() in front of register_netdev().  The
-> setup only takes the timer address and a static callback, so it does
-> not depend on anything register_netdev() does; the failure path is
-> unchanged because a timer that has not been started needs no
-> cancellation.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Fixes: f3cad2611a77 ("net: sparx5: add hostmode with phylink support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: d77182ada3d4 ("media: sun8i: Add Allwinner A83T Rotate driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN, lockdep and
-> CONFIG_DEBUG_OBJECTS_TIMERS=y, with the sparx5 driver built from the
-> unmodified source as an out-of-tree module, bound to a test platform
-> device with a hand-built device node and stubbed memory-mapped
-> registers.  A kretprobe held the probe for 2 s right after
-> register_netdev() and a packet generator drove the xmit path during
-> the hold: the ODEBUG report and the WARNING above appeared in 3/3
-> runs.  With this patch applied the same test gave no report in 1/1 run
-> and the injection timer was only started after being set up.  The
-> natural window without the kretprobe hold was not attempted.
-> checkpatch --strict is clean apart from a false-positive unknown
-> commit id warning for the Fixes: tag.  The order is the same on master
-> b3b75d4f18c4, where the patch applies.
+> Tested in QEMU on 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_DEBUG_LOCK_ALLOC=y, CONFIG_LOCKDEP=y) with sun8i-rotate built
+> from the 7.4-rc6 source and a stub platform device that provides the
+> OF node, clocks, reset controller, MMIO page and interrupt.  Unbinding
+> the driver gives the report below 3 of 3 times without this patch.
+> With this patch applied the same test still reaches the injection point
+> after v4l2_m2m_release() and still injects the fake interrupt, but the
+> handler never runs and no report appears in 1 of 1 boot.
 > 
 > A reproducer is available privately on request.
 > 
+> [   10.813951] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   10.813961] Read of size 1 at addr ffff88800c07d230 by task swapper/1/0
+> [   10.813970] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [   10.813982] Call Trace:
+> [   10.813984]  <IRQ>
+> [   10.814066]  _raw_spin_lock_irqsave+0x3b/0x60
+> [   10.814070]  ? v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [   10.814092]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [   10.814112]  rotate_irq+0x25/0x140 [sun8i_rotate]
+> [   10.814289] Allocated by task 80:
+> [   10.814306]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   10.814320]  rotate_probe+0x3d8/0x570 [sun8i_rotate]
+> [   10.814411] Freed by task 89:
+> [   10.814428]  kfree+0x31f/0x500
+> [   10.814432]  rotate_remove+0x3a/0x60 [sun8i_rotate]
+> [   10.814442]  unbind_store+0xac/0xb0
+> [   10.814535] sun8i-rotate sun8i-rotate: Instance released before the end of transaction
+> 
+>  .../platform/sunxi/sun8i-rotate/sun8i_rotate.c     |   27 +++++++++++---------
+>  1 file changed, 15 insertions(+), 12 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
