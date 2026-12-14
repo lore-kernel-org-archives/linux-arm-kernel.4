@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C43606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:26:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF1F606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n9SrFSIa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qfur8Epi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p6uVj0Ia;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixeaBJoz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,50 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XdmDua7tLw1OWGcRvZplwRUsMlDGzNM6qlWnfbJRAaA=; b=n9SrFSIaH8OCLerhgHNldWSiKQ
-	flOV2NUVlKk3h71N3uC6TUmymrgUN4aFhHWJbbJBC/vVnJoAyU28bSr+VMSQLQUeHposHw18j2SAT
-	I6Ur0wpVT8oAg1VG0onpd/gv9XIlOqaqm/TexGapvGCxkey+OOC7mO1MKSRxmTXjhJ19EptZsjj9p
-	4LEFkyLN4Ob8NT3TAQrwQNtHz8SG3meoAwtXJHUQpLHtF8YMvYscZOlTgAotYDv8cewrOkTXj/pGC
-	YdHPeHf3i8lEo+ojeXO6gSJ9ri0qOaucotcjVKhvAeVd8L/mc2Y/xLIECyJDKGWw3iQaS3S28mzCU
-	8CozE28Q==;
+	bh=ZxYKvgKWQiM+Jrl6TONA17pkzwTiIOiWf4PZT5up5qs=; b=p6uVj0Ia4P7TrfgjzyETEL/sEG
+	6WMfqgd7+9RZCdFYXvXvP8JUZNh3x2yxvpVlsMoIYsWlDJzZhnF7XpbzorK/NjYRVP2hXfCCxKFXF
+	PyvxnZhsNVw554Yy1fT+u/CH2Hh+dJP3fCvobm+YMU40trh2WI758+jOkbcgKdW9QufyNK0mNmv+D
+	EtUGGf4HQYV3GSFWXVEz6prjm6g9+jdpP6qYtPg6+ShC0/gVwCm966OY+k1d5QYZqBKeosGynRa3E
+	8wo8aEEpZ0Uyd6aNDvABJlrUKm6edPMfHuQnfC2K9ruVc9tw+gp086TJPgSJHbfGBNF/y+h0vQh7Y
+	B6eH3U0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEUV-000000092cH-1Ocd;
-	Mon, 14 Dec 2026 22:25:55 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdEVS-000000092lN-2Knm;
+	Mon, 14 Dec 2026 22:26:54 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEUU-000000092c9-0aQk
+	id 1xdEVR-000000092lF-3dSk
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 22:25:54 +0000
+	Mon, 14 Dec 2026 22:26:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 87BFD44257;
-	Mon, 14 Dec 2026 22:25:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B22401F00936;
-	Mon, 14 Dec 2026 22:25:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1059760DE7;
+	Mon, 14 Dec 2026 22:26:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A6B1F00936;
+	Mon, 14 Dec 2026 22:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287153;
-	bh=XdmDua7tLw1OWGcRvZplwRUsMlDGzNM6qlWnfbJRAaA=;
+	s=k20260515; t=1797287212;
+	bh=ZxYKvgKWQiM+Jrl6TONA17pkzwTiIOiWf4PZT5up5qs=;
 	h=From:To:Cc:Subject:Date;
-	b=Qfur8Epi2R+06QFEiJxjwtDf54bswJB/Z+nqc35ItKd5HYOEkJmlIoBLAl9Cxr6CC
-	 4jDmEVxklH7YBoL7tddTaeYjmiKASO4Yq4KR+/eGeZ+wfSqE6ueb7VOAE2lNM6gM/y
-	 WcU8LL6hznf4/9Px2eu1r55uLPCHbsIV96rXfbohywAxyssp8/3uQKXFQvw3pz2IGg
-	 YNQNHtnnrzXOLhuG0Ea67YMiu2krAYpLxLd4PyCXQAQArb3ze8Uuc2gCNLBX/bvdSC
-	 1Sn6RFmaViE/8YyekJ35jZQSyyf6e24x3ZyeGuAHvsEmol+8C8HOiwPPRYhLAOpw9a
-	 yfrpbZLmV02TQ==
+	b=ixeaBJoznwqP5DqxATC2yZdyo/fuevY9p3xnE2hYqM97iiQR6T7G1Zl1bhD+fZ0Pv
+	 HZz0bVQ1YPacMIZnhIhf3SKhMEzp+sYs1+pZ80AO95rP4vgdq+QDJpQktfbQFwq4mF
+	 j/n4pVj1xP62qX24iiQLzdfe9d2YqFwi3SI4lsxsyMP3HtmERl1H2MGKSlkC8Q6t39
+	 PqVB7QsiaHE+uhV0rG4yTHHrpbkdT3h4XBHdwZdFb1bhXsPPZtcs/bCuYsCBj2d0I/
+	 lgL/mksvt77J/vhdP8zFvFmfKKVsKm9cp/BcmAZ02jzyy4g2E0740nYv0zjdNl7Jgk
+	 Gv1cB5FkkIsjA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: arm@kernel.org,
-	soc@kernel.org
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-clk@vger.kernel.org
 Cc: linux-arm-msm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	Lorenzo Golluscio <gollusciolorenzo@gmail.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
 	Sreeshankar K <sreeshankar0910@gmail.com>,
-	Xilin Wu <sophon@radxa.com>
-Subject: [GIT PULL] More Qualcomm driver updates for v7.5
-Date: Mon, 14 Dec 2026 16:25:49 -0600
-Message-ID: <20261214222550.1458062-1-andersson@kernel.org>
+	Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+	Yong Zhang <zy349931@163.com>
+Subject: [GIT PULL] More Qualcomm clock updates for v7.5
+Date: Mon, 14 Dec 2026 16:26:48 -0600
+Message-ID: <20261214222649.1458224-1-andersson@kernel.org>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -81,65 +80,55 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-The following changes since commit 584226828529dcf48627161c0f89d170fbb33c37:
+The following changes since commit 75fb3114613c6f05b3662deccd4b34746b958e67:
 
-  soc: qcom: pd-mapper: Add support for Qualcomm Maili pd-mapper (2026-12-09 12:48:52 -0600)
+  clk: qcom: apss-ipq5424: fix 'ipa' typos (2026-12-09 13:11:01 -0600)
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-drivers-for-7.5-3
+  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-clk-for-7.5-2
 
-for you to fetch changes up to 6a303ed5f5d03d367491956d2c0cc996df75ef0a:
+for you to fetch changes up to ed1e900a76e022c96be0cbd9254bec998db1fdd3:
 
-  dt-bindings: firmware: qcom,scm: Document SM7250 SCM (2026-12-13 21:48:46 -0600)
-
-----------------------------------------------------------------
-More Qualcomm driver updates for v7.5
-
-Recognize the Nord-based IQ10800MD used on the Dragonwing IQ10 RRD
-board, and distinguish the Nord SA8797P from the QAM8797P and QAM8397P
-Snapdragon Ride modules in socinfo.
-
-Enable EFI variable access through QSEECOM on the Radxa Dragon Q6A.
-Preserve VMIDs 32 and above in the SCM memory ownership bitmap so
-memory assigned to those VMs can be assigned back. Let PAS callers
-initialize a context in caller-provided storage without allocating it.
-
-Install the GPR receive callback before client probe so synchronous
-commands issued during probe can receive their replies. Drain APR/GPR
-receive work on device removal to prevent callbacks from accessing
-freed device state.
-
-Document the SM7250 SCM compatible in the DeviceTree binding.
+  clk: qcom: Add Global Clock Controller (GCC) driver for SM7250 (2026-12-13 21:41:42 -0600)
 
 ----------------------------------------------------------------
-Lorenzo Golluscio (2):
-      soc: qcom: apr: Install GPR callback before client probe
-      soc: qcom: apr: Flush RX workqueue on device removal
+More Qualcomm clock updates for v7.5
 
-Mukesh Ojha (1):
-      firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated context
+Add the SM7250 Global Clock Controller and fix camera interconnect
+power collapse and display clock probe issues.
 
-Ramon Jesus Miranda (1):
-      firmware: qcom: scm: Keep VMIDs >= 32 in qcom_scm_assign_mem()
+- Add the SM7250 Global Clock Controller driver and Device Tree
+  binding for clocks, resets, and power domains.
+- Keep the multimedia interconnect voted on while the TITAN_TOP
+  camera power domain is active on Eliza and SM8750. Prevent a stuck
+  power collapse from causing subsequent RPMh bandwidth requests to
+  time out.
+- Leave the MDP clock source unparked at probe on SM8550, SM8650,
+  and SAR2130P to avoid a spurious clock enable failure while the
+  display PLL is being reconfigured.
 
-Shawn Guo (2):
-      soc: qcom: socinfo: Correct SoC ID for Nord SA8797P
-      soc: qcom: socinfo: Add SoC ID for IQ10800MD
+----------------------------------------------------------------
+Sreeshankar K (2):
+      dt-bindings: clock: Add SM7250 global clock controller
+      clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
 
-Sreeshankar K (1):
-      dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+Wenmeng Liu (2):
+      clk: qcom: camcc-sm8750: Declare icc path dependency for TITAN_TOP_GDSC
+      clk: qcom: camcc-eliza: Declare icc path dependency for TITAN_TOP_GDSC
 
-Xilin Wu (1):
-      firmware: qcom: scm: Allow QSEECOM for Radxa Dragon Q6A
+Yong Zhang (1):
+      clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
 
- .../devicetree/bindings/firmware/qcom,scm.yaml     |  1 +
- drivers/firmware/qcom/qcom_pas.c                   | 26 +++++++++++++++++----
- drivers/firmware/qcom/qcom_scm.c                   |  7 +++---
- drivers/soc/qcom/apr.c                             | 27 +++++++++++++++++-----
- drivers/soc/qcom/mdt_loader.c                      |  4 ++--
- drivers/soc/qcom/socinfo.c                         |  4 +++-
- include/linux/firmware/qcom/qcom_pas.h             |  2 ++
- include/linux/soc/qcom/socinfo.h                   |  4 +++-
- 8 files changed, 58 insertions(+), 17 deletions(-)
+ .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |   13 +-
+ drivers/clk/qcom/Kconfig                           |   10 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/camcc-eliza.c                     |    6 +
+ drivers/clk/qcom/camcc-sm8750.c                    |    6 +
+ drivers/clk/qcom/dispcc-sm8550.c                   |    2 +-
+ drivers/clk/qcom/gcc-sm7250.c                      | 2277 ++++++++++++++++++++
+ include/dt-bindings/clock/qcom,sm7250-gcc.h        |  163 ++
+ 8 files changed, 2473 insertions(+), 5 deletions(-)
+ create mode 100644 drivers/clk/qcom/gcc-sm7250.c
+ create mode 100644 include/dt-bindings/clock/qcom,sm7250-gcc.h
 
