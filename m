@@ -2,103 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B380606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F36FC606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rh8htNsq;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHL+q5x+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xrtvGk7B;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qucG+g7s
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6+omB8mX9+Je7d66/M0aIBGzKbW8sVZti0YbNAZU2I8=; b=rh8htNsq6CvAj4KD/zHpuHkH+r
-	z6SfG/6ELknYlAhBa3d3QfzE6tHiCHEtOt+ytN1ruRj9zs6NfO+T4XcoF9HWDmaJmP8RUFDVtq9v2
-	E8DLwMawcWQBZ3DiiCs5Qwvaaw1teCWGajkYXtai81Tt79GwrX9kaWDdSI+OtrPxhlOespOKGVKmc
-	K8Ug1H/I6lB1fqs3P5zayARSn5PxZZEM+QzCdQoZVI1YeHBVMREu0qP91emVZY/6pr+92HBh4opnP
-	MriDTYaKjHgeXzLXR4r3dutLdpEhLSeMjSJXe2sTt2ahukhNf2iiBwiDWYQ4HuCSx+o6xHxaZ806Z
-	20zM7ULw==;
+	bh=zzw94Rsf3XspCngBi6GcqkqTs0m9OsUtw0w3DjYZ7Os=; b=xrtvGk7BuHR+OMY1FRoQk/dOBg
+	D18Eu6Zxeh8Us8tL3nQAiWQ1LWJI4bXiHCm3fG9YA+SwXJxLHDjJJYcXOeP1H0kEKSQ68L/Dqjtdm
+	mpXQj8f8z9/WObEuZ9qYCcdNvPQ+x4MwYqidi7N8MxPSuzdLqL3AYeBEuQXjpBYsYN6u+g7vvfu/Y
+	BV1N7dXRYQ0PgsUuh0fTR+LD4r9sv1Cd9stLOO+180mPvxEnEjC89oSwOC6ui1DiXAp1jvvQdb+cW
+	w4rdGsV/2mSzImkSR5l06HlkpZFbD2kqrx+r++qyXw/ogqkg5dh6465hBOmV0itWJcehaH57gK8B4
+	hpfalWLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0rx-00000006ZkK-2K9L;
-	Mon, 14 Dec 2026 07:53:14 +0000
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	id 1xd0sY-00000006Zt8-0bXd;
+	Mon, 14 Dec 2026 07:53:50 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0rv-00000006Zis-1Ltv
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:53:12 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bc36889656so11962145e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 23:53:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797234789; x=1797839589; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6+omB8mX9+Je7d66/M0aIBGzKbW8sVZti0YbNAZU2I8=;
-        b=BHL+q5x+3VyDLZCSiKonMYhWKEglNRTMiBsqDxska1rn5MavSt/lizBCDBpPl3f5L8
-         C4kJ5lMOxy9iX50p15pz9bxyXk1EJUXbRpCYqRxt4grXwOAtGu3UPVhtPj0KzX3mkJyn
-         +nYNsKTSHA4g+Kdi3230Z3eqr0GncpZFivmZkQIlYIfjeXZEJ1DAvW16H5JX3x7/OmEq
-         p3OiIIdOao+UWb2LyKagABm9FPByshvD5TBmHXoH98mSaIWCbO/lvMLUfO67TIe1Klz7
-         aU7aqNgv87ZK2f5n8+4zD7/BWbHf5j63V06qY3uXTJbMcjTLDtm5lo5JlrII0fY3czT3
-         0tcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234789; x=1797839589;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=6+omB8mX9+Je7d66/M0aIBGzKbW8sVZti0YbNAZU2I8=;
-        b=k2G6IsPjYrE7pL7Oo/ZzYF4+UhwWc2WBl1v2p1NvWzC7LeusSvF3MKAR0TVW+4f82b
-         YIcukNWeOpiwtxbwHru4R5mpP1zRIUXUWlER4gJuL6jYYrCqNyX0CtatOuHJ+PIuUDmZ
-         6QGoV0OweNM0pGgJPIuGyFDmQG//wVbp62xEU+k9nzeLeVYWCMb5GT+D3CSzRcxAba2S
-         REhx3zjeCM+RkW3zFAONA7+3wClHNUUVIMZNOi5TxF07zJc4dxnfbv5LC3YpotqL3Xne
-         bAqZftbYqzEOUw4fHnw9ZuwMZKeN3jrMeZ/fZZ4I3wdOSeQTut8C2sIMS+8gypjVDFiM
-         XWbw==
-X-Gm-Message-State: APuU4Z/5aQK1Gf5DoU1d6aPL14uRO4/6esI3wS3u36a+Ap2g42VAY2vz
-	xVUgfjpXABsa5XPC8qBm6K+sRL7HC9ceKB5ybp5fwE934u90YZ/Hqp0H
-X-Gm-Gg: AZFdTZcCgxIlZX7/x+2qnF4agNrDHLN/FlfxO6D+WP3RgclNbsffY7MqexNzBq/Ds2Y
-	D60zWGIhzmcuo8bh3gZdVB12U/g5A3AtdG8yCQKbhnacu3K/Dh6uvKW7u89KDQP6k6L+8obhCpT
-	4uOHdwYbyjLYvcVCcQtX25+ZIIqopJ3kTTVYauOxpyiYoFRGpD5Y9edS8SGbkdP6ILaFvc37Xyw
-	LQVetIuX0QdfdrsW6RgNAKjO6r57mKzanq/vqjpfsT09rAUGkPHay22/2sJvkNLMFbXtvYGaE3H
-	aiRxK2+sdZfGxr4g/5GBKSFFBfr0GHqhozy+n6qd3RqJ7gmsFFySbLgjyFZTUt6oBp5jkD4DkbW
-	VR89i7Tg18ItjbYktHAPZJne9h6aBQePnuYBCrHL/MNpFD+6E7pMm44MPFCNvlxiCmlnssxS7JX
-	FwN8kf0yRkQxUKa4m1J05WWg4eMwY0iwIrSk85PTDjJ/BK0ZvKqiP84dn/oZvOSxlxmg9vAbeLN
-	SgIPrCGfARP8mAiB5Z+wI/w3YBMV8NGryB8x/wwArzRMXTdOOSIHOLtlWcg5urwN6xGbH0x6+Ye
-	MM1heISq2G+tETzK3b6EAUpc71vlao20I6WUXgSnaC7v6AXMUfP8sw==
-X-Received: by 2002:a05:600d:82f1:b0:4bc:2434:ccba with SMTP id 5b1f17b1804b1-4bc36876038mr96387825e9.5.1797234788980;
-        Sun, 13 Dec 2026 23:53:08 -0800 (PST)
-Received: from [127.0.1.1] ([130.61.107.245])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c20941asm8405100f8f.12.2026.12.13.23.53.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:53:08 -0800 (PST)
-From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-Date: Mon, 14 Dec 2026 10:53:06 +0300
-Subject: [PATCH] clk: samsung: exynos850: keep APM RTC PCLK always on
+	id 1xd0sV-00000006Zro-0tkm;
+	Mon, 14 Dec 2026 07:53:48 +0000
+X-UUID: 796a9cf6f79311f1a36277631523a8d6-20261214
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=zzw94Rsf3XspCngBi6GcqkqTs0m9OsUtw0w3DjYZ7Os=;
+	b=qucG+g7sETJRPht77lAB4/PzGHodWdH/zFksj3oNJ0+CGEyzYCpkpOkLfdjDhr+04k9rw11ODwJiVGjl4OOAjiohOL3BcbEdsm2U5744/Y9Np2DhCGGsqJHOgjMM8X6t8tUWcgxpG1cFzN8pjKE/DgDtmmy+GEijALagXmxx0B4=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:63337ecd-16a6-45ef-8779-7487800afac1,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:eaebc765-4590-48ff-b272-d50ba242e6dc,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
+	ent:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 796a9cf6f79311f1a36277631523a8d6-20261214
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 254648285; Mon, 14 Dec 2026 00:53:39 -0700
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 14 Dec 2026 15:53:36 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 14 Dec 2026 15:53:36 +0800
+Message-ID: <1897ff48cbbf0c73ca079076b4eb757c7b1e4fc8.camel@mediatek.com>
+Subject: Re: [PATCH v13 04/15] ufs: unipro: Add TX/RX FSM state attributes
+From: Peter Wang <peter.wang@mediatek.com>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
+	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
+	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
+	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
+	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
+	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
+ Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
+	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
+	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
+	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>,
+	"Frank Li" <Frank.Li@nxp.com>
+Date: Mon, 14 Dec 2026 15:53:36 +0800
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-4-9c196a0a00a8@oss.nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+	 <20261211-b4-ufs-s32n7-v13-4-9c196a0a00a8@oss.nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDQAxFryJZG5gZrBavIi40xjatjDJRUcS7d
- 7TL9/nvHaAchBXK5IDAq6iMPoJNE6B341+M0kUGZ1xunc2Qhi/ytvtRnw+DYSacrikzXVvEEzW
- 2gChPgXvZ7nBV/1mX9sM0XzU4zx+bqH2AegAAAA==
-X-Change-ID: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
-To: Sam Protsenko <semen.protsenko@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-X-Mailer: b4 0.16.0
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_235311_381820_7D2F9290 
-X-CRM114-Status: GOOD (  12.94  )
+X-CRM114-CacheID: sfid-20261213_235347_263203_B15AB80C 
+X-CRM114-Status: GOOD (  10.09  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,59 +107,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The APM (ACPM) firmware on Exynos850 reads the RTC tick counter (RTC
-CURTICCNT) over APB in its handler for coprocessor MIF requests, i.e.
-whenever WLBT, GNSS, CP or CHUB power up. The s3c-rtc driver gates
-gout_rtc_pclk after probe, and with the gate off that APB read never
-completes: the Cortex-M in the APM stalls without a fault and the SoC is
-warm-reset about one second later by the APM watchdog. The firmware is a
-consumer the kernel cannot see.
+On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
+> Add TX_FSM_STATE and RX_FSM_STATE to include/ufs/unipro.h, as these
+> are
+> UniPro M-PHY attribute definitions rather than host controller
+> specific
+> ones.
+>=20
+> Remove the duplicated local definitions from the HiSilicon, Qualcomm
+> and
+> DesignWare UFS headers, and update the HiSilicon, Qualcomm and AMD
+> Versal2
+> users accordingly.
+>=20
+> This also prepares for using these definitions in a subsequent
+> commit.
+>=20
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+> ---
 
-Mark the clock CLK_IS_CRITICAL, as is already done for the APM I3C PCLK
-and the APM PMU ALIVE PCLK.
-
-Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
----
- drivers/clk/samsung/clk-exynos850.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/clk/samsung/clk-exynos850.c b/drivers/clk/samsung/clk-exynos850.c
-index ebcdde93bd4..51784eb0e84 100644
---- a/drivers/clk/samsung/clk-exynos850.c
-+++ b/drivers/clk/samsung/clk-exynos850.c
-@@ -681,8 +681,16 @@ static const struct samsung_gate_clock apm_gate_clks[] __initconst = {
- 	GATE(CLK_GOUT_CLKCMU_CHUB_BUS, "gout_clkcmu_chub_bus",
- 	     "mout_clkcmu_chub_bus",
- 	     CLK_CON_GAT_GATE_CLKCMU_CHUB_BUS, 21, 0, 0),
-+	/*
-+	 * The ACPM firmware reads the RTC tick counter (CURTICCNT) over APB in
-+	 * its handler for coprocessor (WLBT/GNSS/CP/CHUB) MIF requests. rtc-s3c
-+	 * gates gout_rtc_pclk after probe; with it off that APB read never
-+	 * completes and the Cortex-M in the APM stalls, resetting the SoC about
-+	 * one second after any coprocessor power-up. Keep the gate on; the
-+	 * firmware is a consumer the kernel cannot see.
-+	 */
- 	GATE(CLK_GOUT_RTC_PCLK, "gout_rtc_pclk", "dout_apm_bus",
--	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, 0, 0),
-+	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, CLK_IS_CRITICAL, 0),
- 	GATE(CLK_GOUT_TOP_RTC_PCLK, "gout_top_rtc_pclk", "dout_apm_bus",
- 	     CLK_CON_GAT_GOUT_APM_APBIF_TOP_RTC_PCLK, 21, 0, 0),
- 	/* TODO: Should be dealt with or enabled in PMIC ACPM driver */
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
-
-Best regards,
---  
-Adil Hüsrev Tepe <tadilhusrev@gmail.com>
-
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 
