@@ -2,46 +2,46 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB39606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59986606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AcvCD9CZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQaZFGfO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t4/Ww3MH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCQzy1VO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gTA34eHlG+DbOtlGZi/FcWKkNU1Y2Og6bTe2OBYwHpg=; b=AcvCD9CZD3QCLN
-	aqmVfqfCtvdps2lryU11/PvHBSc2CFsEG2hkZFWAv++miUdwDDvIqnkY0aLZDC6D/tt7WVP9yCAfd
-	h3Avybw7/Iaxe99cHMikrGQF4QouBvW3q9jW9ewtNXyLtrgtErkTjmNJqgdH7vcuZqiP0HGVGkeXv
-	S8nVLKm9/dgRSPxnW9KkU79R+XrbUKAWR1Vy8Ou5SS2piQSX1G801vwxpmU6d8j+YHvnhNlbRhAeV
-	K7ecGnAdOFRtE8827WAdGF3Hb8z71j1FS8evVTGxspztiAowHd2dJst8P8E7kmuv8vBKumA/FZTsS
-	pLbXwr/5MFfbxeLzdmdg==;
+	List-Owner; bh=tRVesMTqSTMDJR1U3JkSlgUMKi7QtBlGaUnLAXnTqUE=; b=t4/Ww3MHjD+CZf
+	T2x3IwKelAeY3lwuxXZ4q4c3IqXweBnOFqmR5uXJPaaoKzAewSFYfRLDdQjtk/5Q3a3n67t8TOW2U
+	BbJk6NF5uTXknv0uTs0w68GgAUprngjdEqFQF7bUb+/DtObBYTQb5nw5OKa2M/ZweX8opJpc3v4KP
+	HVI5NTxK/0RsyWimHckvsVmyUoTiSh6ocKwnY02rqPGkC5dow6wYJPSVLQ7IgBF5z1hrv+HAl7jGL
+	vjeZgmbAkJ0VQXNeCGXbz2rMUtxuzKoqLlYef6OrARnd4WuOLY4CXx+EtX+Pa7rcMacdiGxriCQhw
+	iHQiFLRfwhXTKpXjelmA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7no-000000080fu-283w;
-	Mon, 14 Dec 2026 15:17:24 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd7o0-000000080my-0XGz;
+	Mon, 14 Dec 2026 15:17:36 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7nm-000000080fI-44cZ;
-	Mon, 14 Dec 2026 15:17:22 +0000
+	id 1xd7nr-000000080hF-2LHX;
+	Mon, 14 Dec 2026 15:17:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 53DE242E18;
+	by sea.source.kernel.org (Postfix) with ESMTP id F1BDB45359;
+	Mon, 14 Dec 2026 15:17:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA511F00936;
 	Mon, 14 Dec 2026 15:17:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7601F00936;
-	Mon, 14 Dec 2026 15:17:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261442;
-	bh=gTA34eHlG+DbOtlGZi/FcWKkNU1Y2Og6bTe2OBYwHpg=;
+	s=k20260515; t=1797261446;
+	bh=tRVesMTqSTMDJR1U3JkSlgUMKi7QtBlGaUnLAXnTqUE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZQaZFGfOqjdg8gItzB91asJjJCwog5+6mLzEwd1tq6mBPvwb6Rmmn/jCGvop+mOe7
-	 g0vXG7HwiBaf0m6/VGWKCec9mWMpDXqTMBf7XHLfo/Fa8R75EIf4m2yKT7OcQtAoy3
-	 BUPiH1YB5w7Wt03SqTggAw9pHCkGxVBsHCnuSUrFyjf4b7Wm3RmpyF5EtD7ie6xnE/
-	 BwRnQ42Mj+A1a+Z/Ga4RhekiJnuz5sIRw7rpHyJ1P4xmw+k1f+EE0U4EtlKXfPXXgw
-	 adXCCkDWFuWI103I1VDK3jMJl8JJNQNXiR3SjQne+yUiedr5BOBqXVW4VAVmN5bdhq
-	 UM2tQeKC/Lqow==
+	b=MCQzy1VOzx16stN5GFoFXqf6tzS1VAt/LiOg29pMadfPwB4GdC323r9XHyTAw48ex
+	 t+76wo6B5WOLFlBu8A29/PGvlRfeOvgSNcS1n+05BWyI3bKEFlhcErQFCCAvtn1wzK
+	 3Qh6T2ZjMvt0tCl7Ccfjfcxmk2c5XcBBNnPhNNW0MC+z00c/FsnY4iSAaTJbBuCZrh
+	 TcH7NkxOSmetILjvdczUZxFPJTV+Nf0sP0dur1dXtMR2xCifxunAsLnmkqPSywOswa
+	 z3NQaB3mMXPnzwfy1XB3MDKo2BsS9yDeh7/0x+TqSJAMNK7TnPxxHDoXTv2SUTM1Rr
+	 PDfaG74EKwHQw==
 From: Will Deacon <will@kernel.org>
 To: Robin Murphy <robin.murphy@arm.com>,
 	"Joerg Roedel (AMD)" <joro@8bytes.org>,
@@ -66,8 +66,8 @@ Cc: catalin.marinas@arm.com,
 	Simon Xue <xxm@rock-chips.com>,
 	Finley Xiao <finley.xiao@rock-chips.com>
 Subject: Re: [PATCH v5 0/3] iommu/arm-smmu-v3: Keep the clock of the RK3588 PCIe SMMU running
-Date: Mon, 14 Dec 2026 15:16:48 +0000
-Message-ID: <179725330311.413545.4305146269202991082.b4-ty@kernel.org>
+Date: Mon, 14 Dec 2026 15:16:49 +0000
+Message-ID: <179725338036.414699.12424626884559808222.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
 References: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
@@ -104,10 +104,10 @@ On Thu, 10 Dec 2026 20:14:32 +0000, Arun Iyengar wrote:
 > 
 > [...]
 
-Applied bindings change to iommu (arm/smmu/bindings), thanks!
+Applied driver change to iommu (arm/smmu/updates), thanks!
 
-[1/3] dt-bindings: iommu: arm,smmu-v3: Allow a clock and a reset
-      https://git.kernel.org/iommu/c/e0060b7dbb9b
+[2/3] iommu/arm-smmu-v3: Enable an optional clock
+      https://git.kernel.org/iommu/c/a5435849d1c2
 
 Cheers,
 -- 
