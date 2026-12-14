@@ -2,119 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEAA606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 19:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B933606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 19:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ETifGf8W;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G07XwVA9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=usVnr4PF;
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=FyyeYV1N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
+	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
+	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LuRCviUNCrCBd/P5QAdE6L+W2g5CQBhzM57n0vec1Kw=; b=ETifGf8WiZrOwk
-	NrpNZSNVIE4tC2rxU1cdvw4gU32xidkHOTdG2zBmOcQKn5Pcheu1DCf0bhgf4ZOYJwcvTp8EOQhPT
-	z8lGlFiVT7IhHjyzFhQ7+TeVyOKsl0D9cmofUukv1n8LDHQZSsZgMi35nqEmDFE+6/pvszozjzWXX
-	pQx83zorwKk+A4nyp2W56Z89uM91vRxgq/rMRMDm7r7/fCqm6zXeqC7/ThNg5wVfUvXhR3G977l3G
-	gFfattqKvjxIX1EimJ24KD3DjOQT7IauIAo5vux58wWsdRRHt8e5mM4VRJ9Z8UpOc8QJGCxuaui8k
-	6uf9XvRYslzpWnPi2qhA==;
+	List-Owner; bh=ecfEd10IhXL7j6j5pKjBLNPqp0WsvG6g3qsKDgNOcW8=; b=usVnr4PFKtF9Tb
+	/9sDm17SNXbCE4BgOISaYo1tkjemmmEiSyeIxnsy+yyiykvwGnyegMZ6oSwW3nNClA+4KQiXAwT2C
+	icCkPNBSTx/MyU+nJ6BBQjsGAl7+ZeDfjZ4CyFsifQu1edGHMR81erR1q2klAa1M2W143eEj/UAJZ
+	eReYQWrC0no9Ggr1eGy/HmRPW95B74KkXiNtU/T5FXOgbv1NjiJBg+oBHYJEW43jzOatDcg7sI9jE
+	j+cjPe8ywkos/JOERx7oMmrG+Zumgy9f95khluG9E3RFleuR5ZLYDTXZL9Z26bMg/96cV9Y2hX4E0
+	70M4nRwqVPEeQpDytrkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBpI-00000008jXb-0FvM;
-	Mon, 14 Dec 2026 19:35:12 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdBrk-00000008jsZ-1xDF;
+	Mon, 14 Dec 2026 19:37:44 +0000
+Received: from out-237.mta1.migadu.com ([2001:41d0:203:375::ed] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBpG-00000008jXQ-3yjf
+	id 1xdBrg-00000008jrT-1RxZ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 19:35:11 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5239D44171;
-	Mon, 14 Dec 2026 19:35:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A7B1F01567;
-	Mon, 14 Dec 2026 19:35:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276910;
-	bh=LuRCviUNCrCBd/P5QAdE6L+W2g5CQBhzM57n0vec1Kw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=G07XwVA9fDo2n5xgDocgtVvjiBGs24+v97bSwgsFk/4+g52lUxdNjY82fNKQB1+i+
-	 T+P2cMJuN2eBgRHUDcx2x0Fe5DS1Vtz5VzFx0Wx15MENlHrvJdhExOvaLIC8UCbGRD
-	 paKYYPilL3224XTxW36ied/ZoUcRPC0mZRVg5r2LAz8KrPzyXLXt0Z5En3g1mGxuJu
-	 R6RlFGCHQn+ZizT5PWq9gur+kYizckghvpGo7TzQyFQ7YhixC5zD0gBM6OTGEk4Bc4
-	 rss/1Op90NFxaXBUHb5U5NeMpfvSQvPnWU+0vrHhmh2d3qmofVu3KDUjLzq9njt/ig
-	 hK/ycVnKMZGaw==
-Message-ID: <0f86e4c8-4c40-46f8-a161-ff0ec27b813e@kernel.org>
-Date: Mon, 14 Dec 2026 20:35:02 +0100
+	Mon, 14 Dec 2026 19:37:42 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=MGRH2hItojPFfBogn14gjyWc70pSUhaeMo8pBuLi4ZE=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797277055; v=1; x=1797881855;
+ b=FyyeYV1N2saz8ynSlduKYU+gZ0cqkA97SPJBjJjK5Q9czivxxxaq2jo/FfpXNVQgD+O2XPAG
+ W8Sx7XBYeGs4T9QeaR4gLFMUvPU2e94snUZDgDlj7BYwxnC6hb8ftpXQSOCciPW82yqeREmd7kk
+ JgcJaxZ/s/DbTUzuBywAE5VtqDRD441Ve/8nEVVwDWxbvUhmwkpPxheltnQLLRLYY5KFf4Pxlhs
+ G7RL6FTMzqXgcRhMPsQRRaX4ATG59zZmKbd+pE/h+QlhHAT4ZBcVi7DznWVQZzlVIWRTQQG5QZh
+ v0he2Dk0+968o7owz6Uf4O2Ouni6W1cLAzDuWrjA0U3zA==
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id ec08098184bcd29a;
+	Mon, 14 Dec 2026 19:37:35 +0000
+X-Mizu-Trace-ID: ec08098184bcd29a
+X-Migadu-Flow: FLOW_OUT
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
- installing page tables
-To: Ryan Roberts <ryan.roberts@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-4-ryan.roberts@arm.com>
- <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
- <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 20:37:30 +0100
+Message-Id: <DNKPJIU2W7IB.188WHHJWDJE88@cknow-tech.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
+ <kernel@collabora.com>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sebastian Reichel"
+ <sebastian.reichel@collabora.com>, "Heiko Stuebner" <heiko@sntech.de>,
+ "Andi Shyti" <andi.shyti@kernel.org>, "Wolfram Sang" <wsa@kernel.org>,
+ "Jensen Huang" <jensenhuang@friendlyarm.com>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com> <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com> <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
+In-Reply-To: <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_113741_080791_222B9112 
+X-CRM114-Status: GOOD (  16.82  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,186 +75,98 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 18:17, Ryan Roberts wrote:
-> On 14/12/2026 16:57, David Hildenbrand (Arm) wrote:
->> On 12/14/26 17:41, Ryan Roberts wrote:
->>> A PMD may be none while translations through its previous entry are
->>> still cached. Zapping a huge PMD can leave its invalidation in an
->>> mmu_gather after dropping the PMD lock. Reclaiming an empty PTE table
->>> can similarly clear the PMD and defer the invalidation. Either way,
->>> pmd_install() can acquire the lock and link a new PTE table before the
->>> old translations have been invalidated.
+On Sat Dec 12, 2026 at 8:45 PM CET, Diederik de Haas wrote:
+> On Sat Dec 12, 2026 at 6:39 PM CET, Diederik de Haas wrote:
+>> On Fri Nov 27, 2026 at 1:33 PM CET, Sebastian Reichel wrote:
+>>> On the RK3576 Sige5 during shutdown the following trace appears on
+>>> kernels with multi-core support and lockdep enabled:
 >>>
->>> For most architectures, this is not a problem (actually in general it
->>> could lead to loss of coherency if different CPUs transiently translate
->>> the same VA to different PAs, but I think the only way this particular
->>> race can be triggered is via a syscall (e.g. MADV_DONTNEED) which
->>> doesn't guarantee coherency if user space concurrently accesses the
->>> memory the syscall is operating on).
+>>> ...
 >>>
->>> But arm64 requires break-before-make (BBM) here (see R_WHZWS, Arm ARM
->>> DDI 0487 M.c, D8.17.1).
->>>
->>> Introduce ARCH_NEEDS_TLB_FLUSH_FOR_BBM and sync_tlb_flush_for_bbm(). If
->>> the arch opts in, flush the mm if it has any pending tlb flushes when we
->>> install the table. Apply the same check when linking a PMD table on
->>> architectures that can zap a transparent huge PUD.
->>>
->>> This could have been done more optimally if pmd_install() had the VMA
->>> and VA, but it's a lot of churn to add those, so let's live with
->>> flushing the whole mm here, on the assumption that installing a PTE
->>> table is fairly rare, and racing a concurrent flush is even rarer.
->>>
->>> Fixes: af07484863e0 ("ARM64: mm: THP support.")
->>> Cc: <stable@vger.kernel.org>
->>> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+>>> Cc: stable@vger.kernel.org
+>>> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on po=
+ll")
+>>> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+>>
+>> In an entirely different context (I think) I tested this patch:
+>> https://lore.kernel.org/linux-rockchip/DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-=
+tech.com/
+>>
+>> So this patch seems to fix a poweroff issue I had on 7.4 on my NanoPi-R5=
+S,
+>> so feel free to include:
+>>
+>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
+>
+> I just replied to my above linked mail: I did similar tests on NanoPC-T6 =
+Plus
+> and either reverting 128115b520c6 or applying this patch also resolved th=
+e
+> poweroff issue I had with my NanoPC-T6 Plus.
+> So AFAIC, you can add that to the Tested-by device list.
+
+I'm retracting my Tested-by tag for both devices.
+
+I build a 7.4-rc7 kernel *with* this patch and poweroff does NOT power off
+either my NanoPC-T6 Plus nor my NanoPi-R5S.
+In the REGRESSION thread, I explicitly mentioned that I did NOT have UEFI
+enabled on my NanoPi-R5S. On IRC I posted the following:
+
+  On my NanoPi-R5S I see in dmesg ``efi: UEFI not found.`` and ``EFI servic=
+es
+  will not be available.``. But on my NanoPC-T6 Plus dmesg has these: ``efi=
+:
+  EFI v2.11 by Das U-Boot``, ``efi: RTPROP=3D0xecb99040 SMBIOS 3.0=3D0xedf6=
+9000
+  INITRD=3D0xecb6c040 RNG=3D0xecb6b040 MEMRESERVE=3D0xecb6a040``, ``Remappi=
+ng and
+  enabling EFI services.`` and ``efivars: Registered efivars operations``
+
+But when I just tested that 7.4-rc7 kernel on my NanoPi-R5S, poweroff did
+NOT work ... and now I do have EFI services enabled ?!?
+I did NOT change my bootloader, so it's a mystery to me how this can happen=
+.
+
+In any case, this makes my testing unreliable and this patch alone is NOT
+sufficient to fix the poweroff problem since commit 128115b520c6.=20
+
+Sorry for the noise.
+
 >>> ---
->>>  arch/Kconfig              |  8 ++++++++
->>>  include/linux/mm_inline.h | 24 ++++++++++++++++++++++++
->>>  mm/memory.c               |  3 +++
->>>  3 files changed, 35 insertions(+)
+>>>  drivers/i2c/busses/i2c-rk3x.c | 2 +-
+>>>  1 file changed, 1 insertion(+), 1 deletion(-)
 >>>
->>> diff --git a/arch/Kconfig b/arch/Kconfig
->>> index 1163736de1f9..d06e2e264a05 100644
->>> --- a/arch/Kconfig
->>> +++ b/arch/Kconfig
->>> @@ -1110,6 +1110,14 @@ config HAVE_ARCH_HUGE_VMALLOC
->>>  	depends on HAVE_ARCH_HUGE_VMAP
->>>  	bool
->>>  
->>> +config ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>> +	bool
->>> +	help
->>> +	  For architectures like arm64, which require break-before-make
->>> +	  semantics when changing a page-table entry. This ensures any pending
->>> +	  TLB invalidation is completed before installing a replacement present
->>> +	  page-table entry.
->>> +
->>>  config ARCH_WANT_HUGE_PMD_SHARE
->>>  	bool
->>>  
->>> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
->>> index 034575d7c5ea..7009d24f7e1b 100644
->>> --- a/include/linux/mm_inline.h
->>> +++ b/include/linux/mm_inline.h
->>> @@ -11,6 +11,10 @@
->>>  #include <linux/leafops.h>
->>>  #include <linux/page_idle.h>
->>>  
->>> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>> +#include <asm/tlbflush.h>
->>> +#endif
->>> +
->>>  /**
->>>   * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
->>>   * @folio: The folio to test.
->>> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
->>>  	return atomic_read(&mm->tlb_flush_pending) > 1;
->>>  }
->>>  
->>> +/**
->>> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-before-make
->>> + * @mm: Address space.
->>> + *
->>> + * A non-present page-table entry can still have a cached translation if the
->>> + * thread that cleared it dropped the page-table lock before flushing. On
->>> + * architectures requiring break-before-make, flush the whole mm before setting
->>> + * replacement ptes if the mm has a pending invalidation.
->>> + *
->>> + * Context: The caller must hold the page-table lock protecting the entries
->>> + * until the replacement is installed.
->>> + */
->>> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
->>> +{
->>> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>> +	if (unlikely(mm_tlb_flush_pending(mm)))
->>> +		flush_tlb_mm(mm);
->>> +#endif
->>> +}
->>> +
->>>  #ifdef CONFIG_MMU
->>>  /*
->>>   * Computes the pte marker to copy from the given source entry into dst_vma.
->>> diff --git a/mm/memory.c b/mm/memory.c
->>> index bf132a3bef2e..20a4b10a374e 100644
->>> --- a/mm/memory.c
->>> +++ b/mm/memory.c
->>> @@ -427,6 +427,7 @@ void pmd_install(struct mm_struct *mm, pmd_t *pmd, pgtable_t *pte)
->>>  	spinlock_t *ptl = pmd_lock(mm, pmd);
->>>  
->>>  	if (likely(pmd_none(*pmd))) {	/* Has another populated it ? */
->>> +		sync_tlb_flush_for_bbm(mm);
->>>  		mm_inc_nr_ptes(mm);
->>>  		/*
->>>  		 * Ensure all pte setup (eg. pte page lock and page clearing) are
->>> @@ -7181,6 +7182,8 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
->>>  
->>>  	ptl = pud_lock(mm, pud);
->>>  	if (!pud_present(*pud)) {
->>> +		if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD))
->>> +			sync_tlb_flush_for_bbm(mm);
->>>  		mm_inc_nr_pmds(mm);
->>>  		smp_wmb(); /* See comment in pmd_install() */
->>>  		pud_populate(mm, pud, new);
->>
->> I don't enjoy us having to throw that in at magical places. Can't we somehow
->> have that closer to where the magic happens? (pud_populate etc)
-> 
-> pud_populate() is called from lots of places where the race can't happen and
-> given this path has to do a full mm flush (there is no VA), I thought that was
-> best avoided.
+>>> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3=
+x.c
+>>> index 9ec3beced9f9..a07c60ab07b4 100644
+>>> --- a/drivers/i2c/busses/i2c-rk3x.c
+>>> +++ b/drivers/i2c/busses/i2c-rk3x.c
+>>> @@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i2c_adapte=
+r *adap,
+>>>  			time_left =3D wait_event_timeout(i2c->wait, !i2c->busy,
+>>>  						       msecs_to_jiffies(WAIT_TIMEOUT));
+>>>  		} else {
+>>> -			disable_irq(i2c->irq);
+>>> +			disable_irq_nosync(i2c->irq);
+>>>  			rk3x_i2c_start(i2c);
+>>> =20
+>>>  			time_left =3D rk3x_i2c_wait_xfer_poll(i2c);
+>>>
+>>> ---
+>>> base-commit: eeb63983deb23d68ddc47e5d1944a7d64acdaf22
+>>> change-id: 20261127-rk3x-atomic-transfer-fix-23f2d43c38b6
+>>>
+>>> Best regards,
+>>> -- =20
+>>> Sebastian Reichel <sebastian.reichel@collabora.com>
 
-Hm. Maybe we need a new set of helpers that wrap this and clearly document why
-it is required, maybe?
 
-Right now it's really magic where we have to use it. And people will easily get
-this wrong.
-
-> 
->>
->> Same applies to the other patches: Isn't set_pte_at etc the right place for that?
-> 
-> I don't love it either, but set_pte_at is defined as set_ptes(..., 1), and as
-> per my cover letter, putting it in set_ptes() has a number of drawbacks - the
-> main one being that it is circular; mprotect, mremap and split huge page, all
-> call set_ptes() while in an mmu_gather section which guarantees that we always
-> flush.
-> 
-> I tried special casing those call sites with set_ptes_bbm_safe() but that's
-> pretty ugly too, and still doesn't cover some cases in mremap.
-
-Its all pretty ugly.
-
-> 
-> I can share that alternative implementation if you want to take a look?
-> 
-> From cover letter:
->   I initially tried burying this in arm64's set_ptes(), but it introduces
->   circular dependencies since there are a number of cases where set_ptes() is
->   called while inside a mmu_gather section. I tried working around that but
->   didn't manage to resolve all the performance regressions.
-> 
->   So I ended up introducing sync_tlb_flush_for_bbm[_range](). The upside is that
->   it removes the circular dependencies, we only do the check (and conditional
->   flush) on paths where it really is needed, and since it takes a vma, we can
->   optimize by tracking pending flushes per-vma. The downside is that the calls
->   need to be sprinkled through the core-mm.
-> 
-> If you have any better ideas, I'm all ears!
-
-Maybe also for the setting part we need some proper helper functions that wrap
-both operations, and clearly document when/how/why they are used?
-
--- 
-Cheers,
-
-David
 
