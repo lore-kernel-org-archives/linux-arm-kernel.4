@@ -2,154 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B05606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C31606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:05:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xUOD5XIH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=F0S3CpWZ;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=lWoI+mK8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QbYtgfyU;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=EUosjDdU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kD6Rz9Gos/E+Kz5nJUljOrPtKzKHSgBaZ7ucSHKnf1o=; b=xUOD5XIHbVAiP3q3+stdgmG+PC
-	Bf9RCDnZw1XgUwfEbIaHSMo05aTozdZ5MHmCrN4MyA2Znaq5ePRO0cfW9G+xQt3WCDTetrqvcxv0B
-	+jQKlp36yv0oQfh3/gqMTo9OJjbT9EegueBeRQTHYKup7SVpuUfv3xlWGMZOtlNgtVkrlF/X+FGot
-	yUZB5rWYDIHEWLGW/ZB98sCr+5xpTVsli10d38N2TaKeAUd/Ba/3H94UGjolTV+V8ZAYGFS+3cnh6
-	9EJXvmVIRdo86AvWpendfhTkYera8/fSaUyliXAFvGY9P/qOsaZ0LQ/OuYOXhhvtBqGkr90EflsOn
-	dhoIT32A==;
+	bh=ewa5qO5ePL1nJao0MI4pkhucL+84zAJcZX6VN2nALfw=; b=QbYtgfyUZyKaW8fzuc3kV5Qwm7
+	Ag6fA23LRN9eL+B5g0JsszbSmciaTYGFBAdG/ZWVEQStcGnedt+xdz2r3AlGR36kmSjmkhYGsTuso
+	sK5g/aNE5+KtBFGEyPL9uOragpaFaf+cuROEdjh8dsWsph9obL8q/sPldj2G6EgFzVmvnlYjJr5I5
+	bl6TmuJDLzM73Tv7VQNA4v+C70Dn4Dge1BuCXSZ8Kngrze/npYrwgqz2lPuuzMoAPUAgEzrjbv6N1
+	GJFG7FkCx0CusVoufpBu80HZc0PmEQ6LbiwYOGlaC2M46ZcB7E5fB/YhFpgb2hLf/Rv//fzXuRoHK
+	kKYeM5sw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7au-00000007xjG-2nsb;
-	Mon, 14 Dec 2026 15:04:04 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xd7c4-00000007xxI-0IPe;
+	Mon, 14 Dec 2026 15:05:16 +0000
+Received: from mail-ej1-f52.google.com ([209.85.218.52])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7at-00000007xiP-0SDX
-	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 14 Dec 2026 15:04:03 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=MIME-Version:In-Reply-To:Content-Type:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=kD6Rz9Gos/E+Kz5nJUljOrPtKzKHSgBaZ7ucSHKnf1o=; b=F0S3CpWZleqFuVvWQE9lNd9y0D
-	fdZMubXNnZbqCQ0LOljGE53mABREAGP4GTyVgu+fnGuNklIWF81jue0TADkUtUN4i1ymlO1giirSh
-	kreL3Tshd0sgz+wWgiJMuKH1kzzU8gbyDa6anRazxxkw2a8NqvYed0QXe+BDAyYtd4ygj6Kxf1rWw
-	0p5kfDN/uq6XEkMbG49tWwDLmzonZ+3Mw028A9AYBvQLr9dbWHEpC9it5e3p/mMecmZAFgnWK5c2J
-	EhFTSwN/bWFfJ1KF2D3jAT2Lsanrqw+wYh3mqeZt770X4eAQn5SsNxhyoc6Z33U5DodyxRt+xT5ZT
-	FqGgnHHw==;
-Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7aq-00000004lLL-1z2e
+	id 1xd7c1-00000007xw1-0Qcu
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:04:02 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e/h0Px5gn2iKbcUg4n5A0foa3SQphIi7Wie+JRGrrnZ02TjP6e53cg7d2HSU6iaivJy/Le5RA/pT3wXIzh0MbubZtyU+9sUuYsH7psFm3lr/EZ7lv3Lu6jYj/F6M1lPz8iKjlmiV1NLKgnTD5JJqrD0W60FcRK8tWc91cYmF9sw/3F7GiK7yuW0zCS72J/XieUUEdMkX3L/aOyJv7icLErKrXw7Wsl1T4/wuPLISWhiiDIqosUn3135b7ZRnLxTUnd0lvEqsUHfvL/iY1InCDv1aprjSSwqiUEjZgMX/E2umrVnoXtpzgSCQH1/dEHkHls4LFW6JSiq4XsGYcXfM+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kD6Rz9Gos/E+Kz5nJUljOrPtKzKHSgBaZ7ucSHKnf1o=;
- b=JD0bxWBR5mejlkVYZskVc2pj4U9C9G0RsRs00J9clgfX5XlAORGisnim2u3BEzf0G+Pc1hAvjdG+CWTD486UoH3ELvIxsVOf1Za1gniHQOFBoS6oS84B+hkLyUrkSRbGh3pRd8zdwX0tqyEqM3YcekzEpLbuBmMi4acWEW/5jWc9UtPE2jgznqQBjF/IfFzRhH0ORiv+HQHIiTmLVHczxbOsN65Trt2UrQEGWtblpAXt7RrxRI6ZqoS0WbDMNKhBvXK6iCfTsBVkj6jApumoxQtqRgfo5Tx3afKqtduOENHFa2AmzUQjj6QqseXR53OSWVjSOsmZSdIxFvDjiyU6Ag==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kD6Rz9Gos/E+Kz5nJUljOrPtKzKHSgBaZ7ucSHKnf1o=;
- b=lWoI+mK87Lf4aUPbgMtzcU8lwoNIKb+fY2rftEqANZSvtdWRhEpvPu/Ljm5lpFyXzRoD1sM2IBBmZA2rzZNn7FHysZFmPZF0gEQOqIj36hpAzLMz0gX2aXtVpuSqB1Jx/3mHdNwJbTFH1sbKbEka8/iW//KLJuJdW7jXrzLcyIEeTVB08/dBv3dtOj4J2R5Iel6sIYFrVew+mXuwngAjXqf3GKttz3DUlkV5eqHb5bqm9ANB/IUUwyvffyPvmNvhSVdGRT5kzKsSiklmY/LfMWEiICorYCS1nQ+krfEeXzb564oris06wWv4fWf5fPwkwgHf0kASegAMObbanvI5fQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM9PR04MB8988.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 15:03:54 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 15:03:54 +0000
-Date: Mon, 14 Dec 2026 09:03:46 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-Cc: Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, stable@vger.kernel.org,
-	linux-clk@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] clk: imx95-blk-ctl: Fix runtime PM and APB clock
- handling on probe errors
-Message-ID: <ayAFUulRJIt4VAib@SMW015318>
-References: <20261214-imx95-blk-ctl-fixes-v1-0-7470d3fd7879@oss.nxp.com>
- <20261214-imx95-blk-ctl-fixes-v1-1-7470d3fd7879@oss.nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-imx95-blk-ctl-fixes-v1-1-7470d3fd7879@oss.nxp.com>
-X-ClientProxiedBy: CPH2EPF00000139.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::615) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Mon, 14 Dec 2026 15:05:14 +0000
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55ae474103so506945066b.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 07:05:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1797260710; x=1797865510; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ewa5qO5ePL1nJao0MI4pkhucL+84zAJcZX6VN2nALfw=;
+        b=EUosjDdU7A0+23m8iyKIDYVnKevpdm7kyEgXdKGUOZFHERejXUCOC9zKxF0Jg9DRBR
+         cvwnH7T7XJg3elvsMdfT38fQ2Ey6lrWKJtz/AA8jmFVllWUC7U/g4/kVKxw0QLUo5WWl
+         lqnG8NkvkLjVTQaPymlRw00wlxi5Tn0jzRREP+R3ZRohutehQFV3NlWBofaSNaemA8HL
+         SX7fVKSDW6+VkE6zqSdmCvsK/s60n+aRVHqJR2mzwZ+1rYE8I7k7+N0zqHPPn55QA6gE
+         jjvAInYkFV8HNXpuExl2Iz1nkA4cLsGv12deCY8WwMKh81b8vpfAkf10/YULrCODkqdU
+         plOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797260710; x=1797865510;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ewa5qO5ePL1nJao0MI4pkhucL+84zAJcZX6VN2nALfw=;
+        b=zhyXkEQJ3W/EKDO89OGl5ujqQ3vd4EPqhi54fvryITBvz1o9JasRPiVXj7pCutByIh
+         Dc37klxyAY1DEjH1xIpmP/jJiuME9meDWJ+Ly6nh4SZLV7IsDUeMUAaU2gnxcMk0qgZ9
+         b6I7kLIqO1UGfC6Vu0OQrc5n2BpPFlN30skpE9ZGjJo0kshpe9Q+KiElt32pOMzh1RuO
+         PQkyyH6CrOfsEo8RXcFEQKRFPozKXGGy1yW9DERQK8+gXc95hZXodgr1PdZ9M678I+n1
+         PHCaCXQHbPP1/qgq0LjcoEXiKrjp6UA1lf54//wCSbg6neYoWKzBYU6a3vTo1L+dlZZB
+         WyaA==
+X-Forwarded-Encrypted: i=1; AL+hErEtF2qQzItBms11ZD0GWjUC1ARlkXiyDfliJkyExVrFvd5t1KNC0Fe0ilKmpHJDGc1Us4b/zhHXZE4G7VTti7QC@lists.infradead.org
+X-Gm-Message-State: AB4q+uFeOD+38EqiGAUo7Uke3u/mSXrS7Kz9OOvHliujaAttjiko6hS0
+	JE/cAAAmPIu+2ccAnXfQ1wMpN14kTCEWfQQYOaGuynAB5DGsIamcpaqgYKcrrOyGNTU=
+X-Gm-Gg: AZFdTZf8vdNGSkxl1iYYWD/IEnW/+8hik7L8Y9VgaqQcxamXOMfP733oWqLJ4GdcbDt
+	5zBGTOEBqCYPxhxOwCtbeQ/amk601GVuLSD8H+uW0vN45ecyW6qwztF5Xgb5tvh8y/EqkoJUjsE
+	9x8rXiexG/sC3eAp/Fiu7OJt3jTwO9WoR2IaDdO3NePPpxr6i0QrWpxmHUrNz37aw1gUqeu5IV2
+	ykTG6g0+1TEMBMXZhC/qBJKmRZVm4ERxB08566r0YlwOjQxAFuzd3AgSfIP7OhJdsCtHTFPcmyu
+	JJyS5jyxRfFogvSlXTDTrJqXtU6oZSEOtt9m8f7FVcW1veTiGdVgcr4icqfrTtmod5LlsyhBo7d
+	viCfFGfhw8GL5al8b/3PfmK6YausTo8QjAKuc8H4V2LuR/yVduhlUDmbD+TDyv0h6G65bivNN1m
+	aKm5yisNAH51yzmNwPRXqKrQ6Ke5jMIoPNQTR72r9voEzYmp1/8jFxkctvXaG+JjDpEHjMlnP5z
+	/Y/yhAQwsG8Wi/WNnKZ1K+vdKMbnvy9Dz6TCwooAde5go+Om5JvJTh6eTl6CHHvXOWOV8A4eOXd
+	xoLtXAQCa1mqMZWL9/6h
+X-Received: by 2002:a17:907:6611:b0:c42:102f:15df with SMTP id a640c23a62f3a-c55f382619emr397054266b.8.1797260709662;
+        Mon, 14 Dec 2026 07:05:09 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d2616casm10777277f8f.50.2026.12.14.07.05.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 07:05:09 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Date: Mon, 14 Dec 2026 18:05:01 +0300
+Subject: [PATCH] KVM: arm64: vgic-v2: Don't emulate GICV accesses for a VM
+ without a vgic
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB8988:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 396f3f3c-49fc-412e-8001-57edb43cea1f
-request-id: 9640d1dc-1cfb-40f9-9448-08df59f37880
-X-MS-Office365-Filtering-Correlation-Id: 9640d1dc-1cfb-40f9-9448-08df59f37880
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|7416014|18002099003|22082099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: EL+pBNcGonup1HKxpOXS3t/oxlYAtbw3Aw+PETZNZ19Nnk7D9kEfjGoJ3QuLagwQ7YNyyFR0FhECsM5ypwcAWa0H3y69QG7PcB7T6E/D1FpfKWqzfuQ1k8tC5IJNrSTipUc/dUdJTXi4N/9y3s+oZI/T0iLbndY5Ulj8ulyi0PM6gUOB48lQf2dwps+/pI2ePSlmA2sx+OJ9OuLGg3K8ZpNE7OyrgY/DLQ3gVeUQptVzyHJGWfO+yxvwpn91Ej8LhAy1uLA5dPk8OAQ3IAYlrO2AAQjmmsdPBn5w6aUt1xT7WbJRDcX1T6/yDdMdZeHbLsRRFRDqzi7X0OHIHDA93QOtLBoIjIEv2M2h1OaPY0hftsRh9jOULxdjB5CET1UqDgZg/wVj6Eiz6xFiT8htsZRPz7bursanehz/9j8acyFRBdLFQFIqdl+dtyZBtwNmWYLIlaOHmGBjaQQIe3qbZxcNP2tHLvtbShkcRWcYarW23l/cz6uHx1gJjBUVx207qPnTTidYACA3yUQvKQbeE3ToJLoKNm2yRc/YqbvhUr+7T/9R1vr3Vv2CZVSoKHPOH/s9bv0sUlL6xitTXW0Unkj9iybn1cfYqokfSymxb70cRNf0OCUgGnxE+ToiODfZz6Zpf/4FecZ3klF1zGKigxZTPqOWpEbbq+JZGzfq7M8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(7416014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Xr2fjefkxdSUq8gq2iGMdqBn0Rl4KnenLn6JBxkolqH2DbIQMSep7gKGT/6g?=
- =?us-ascii?Q?nqBjFFLRePcQ1Ihvy3kmye8cc4OSJwCZHCcVysKlxYIg5eYXjHxWGxWiDYO3?=
- =?us-ascii?Q?aD5AO5ywPlEIydp9BQFG66q3F7fXJCL36uBkUNIyvX0k95x6hF3z8gdTVyoh?=
- =?us-ascii?Q?SQ3xbsP3c4mI6oOReje6n4+lswYBz0Fi50NTnfiZC3tKHHrJ1Uu80VVdXgkV?=
- =?us-ascii?Q?wwl3ZrZhZoC1MfH9WYtEnM+eDfklI2ScwhIaC4LhX33vgOPvj0O4Jcns/G+D?=
- =?us-ascii?Q?ODJSG03d7PtydOnICN1HK4FUcoxHGdlq4gqfHy7deHx1NnzzCOBsqKSlsQ1m?=
- =?us-ascii?Q?o+tMg7mvZHoBMJ8gcEsday+tBfB6xg2SaU/T8Ol8xA0LVTbIER27hTQvqT3R?=
- =?us-ascii?Q?cAptaInc9YBrUK+CFPAnftQwQOkYAK3vFRa4Z+rjlUy6CnC59It20u0w7T0o?=
- =?us-ascii?Q?Hls39M6RrV05LIMFvkVApcP1IfhhtOHyC7cYj69QPMY9vcxbeleFeGSLSg4u?=
- =?us-ascii?Q?jqzExmGbKYoP34s6hYS87RGP+Qd70mq91+bzo64EQF1+lXdWWsvfDC8PxMwT?=
- =?us-ascii?Q?mZwxh3GlBdl/n9yPj6zXPWlJVwhxCxtEk/JkIMrUWJQAO+6UVPCQf+jmTzyg?=
- =?us-ascii?Q?b1k9jJFl3wujUMPhrhHBkKhzdlptyAwU7HVKObF/NOlUtnY0/NZEro+Pogkf?=
- =?us-ascii?Q?RappkdTnKV1cUmPR1rHkQDKoyJcxkUpprY6OZTvsPn5/NBuumIccMXWZ0tlb?=
- =?us-ascii?Q?NASNqX0Vi3MbgtMmj/cgUOo3qsPICKeSo9a/sFLsN5nOfyBfSK/AWfW7s+sF?=
- =?us-ascii?Q?KQdLAFv7ytoDOCK51fskhgqJV18Mg8klZfER+/9GB+z3scoO7AulSW4E60TO?=
- =?us-ascii?Q?kJ9P2GZYPhlJZRez2EJzCHavl94mEbaqojCyKoh4LHELWirxMuc+x0BTVZaH?=
- =?us-ascii?Q?oYXd8Dxd5zXAGLA+6UrMBSfd2gRH8Eoff35/bdK+JGh3IkkLPRdTe2FsSF2T?=
- =?us-ascii?Q?15W0ICtcpu2EB6K5BOEFIeNUBaiEy2g8uMXk+ioxEvLJw8MbsDSfQAyT+Qct?=
- =?us-ascii?Q?m3TpMoYciUgBB1/JNpyp1sumTcGDnmaiRfNTx9MsqMGEeMt/ocDWIjyzlERQ?=
- =?us-ascii?Q?e/UnXkS/S2qWkLI2awg16GWyxrSZB3xOHUFH+Y3xJk4sRpUIRlSgbfh+jaMv?=
- =?us-ascii?Q?jozSagX5x4J9QGCndebyH2BRK8nToBiFmnyLzMZxyuycpmkC8K+iDMO0g2gh?=
- =?us-ascii?Q?KZd+xR5hj2DXE6oLECgrSDiPVkFbDrP/03tcLGv/sK8rahCUDBbsKyabFE5L?=
- =?us-ascii?Q?RW8007tINFUu/476AsZOpFQqUykRz5GBkMQHRtamW5PpotANtmYWOMMjCeuP?=
- =?us-ascii?Q?73slTu0SQBjkGbCJNn+AXrILyNQSu8wMM3BKBNpoeAFyvc+0hgGGlaICpWyq?=
- =?us-ascii?Q?2aqw9mS8fFF0+/tQ+e3XIgvpEumkjWIiC6qzacI8Q9kzlB9z3rSOzsJP9Rg8?=
- =?us-ascii?Q?lMChrhR2+cu0yhem8KtPOG2lfsG4MMVtbpUOctHsDC+fszvW6sTh6cTh2T9H?=
- =?us-ascii?Q?pP/HBpl8RgRn4BQHJ3+BgBONiBx0XwitmUh6NqcbJ83wQhh7rUwtSUqFUoNL?=
- =?us-ascii?Q?eOlVc9+Ulg9rCF3CY3Jz1uTF0niRAlOB1FcuYQCSfpylHF1vrIT0Po/NNIXa?=
- =?us-ascii?Q?El3nhntzMVQzSuUhxpfzaHE8WHaLdADhWd3Umx04hp66BT94kqXaNezanlsp?=
- =?us-ascii?Q?RxfgPTFvMnrSvYGyP8M690kSWrahqePtgPsUXCr89zrMSKDFfjUA?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9640d1dc-1cfb-40f9-9448-08df59f37880
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:03:54.6018
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EjCCjmKGxPY+iTQtty+eqbbZBv7wkScsZDtwM6ZIUUDe63FpQT8AqQOmHMVOYlkwntKl4p1N4bwp/Vg5fy4Q3hUzPDz9vCqQJj9/rhbmS3XOUWPzdS4ycPuRK+kKxx1o
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8988
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-vgic-v2-proxy-v1-1-8d79c1ff3305@pereq.eu>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WMQQ7CMAwEv1L5jCXiVlTiK4hDkrqtOaSVDVFR1
+ b+TwImTNd7d2cFYhQ2uzQ7KWUyWVMCdGoizTxOjDIWBznRx5DrMk0TMhKsu2xuHnlpqY1+ug7J
+ ZlUfZvr7b/cf2Cg+OzyqpjeCNMahPca6vf10N4Tg+GafQapYAAAA=
+X-Change-ID: 20261214-vgic-v2-proxy-d72323c7d721
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Christoffer Dall <christoffer.dall@linaro.org>
+Cc: Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ stable@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
+X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_150400_436023_19835EC3 
-X-CRM114-Status: GOOD (  22.10  )
-X-Spam-Score: 0.9 (/)
+X-CRM114-CacheID: sfid-20261214_070513_184181_D1E92ADE 
+X-CRM114-Status: GOOD (  13.73  )
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -160,98 +113,63 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 02:49:26PM +0000, Laurentiu Palcu wrote:
-> imx95_bc_probe() prepares and enables the APB clock first, but none of
-> its error paths release it: a failed devm_kzalloc_flex(), a failed
-> devm_of_platform_populate() for instances without match data, and every
-> path to the cleanup label return with the clock still prepared and
-> enabled. The cleanup path also leaks the runtime PM usage count taken by
-> pm_runtime_resume_and_get().
->
-> The return values of devm_pm_runtime_enable() and
-> pm_runtime_resume_and_get() are ignored as well. If the latter fails, it
-> has already dropped the usage count, so the pm_runtime_put_sync() at the
-> end of probe triggers a "Runtime PM usage count underflow!" warning. If
-> devm_pm_runtime_enable() fails to add its devres action, runtime PM is
-> disabled again and the device silently probes without it.
->
-> Check both return values, drop the runtime PM reference in the cleanup
-> path and disable and unprepare the APB clock on all error paths.
->
-> Fixes: 5224b189462f ("clk: imx: add i.MX95 BLK CTL clk driver")
-> Fixes: b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous abort")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-> ---
->  drivers/clk/imx/clk-imx95-blk-ctl.c | 28 ++++++++++++++++++++++------
->  1 file changed, 22 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/clk/imx/clk-imx95-blk-ctl.c b/drivers/clk/imx/clk-imx95-blk-ctl.c
-> index 84b6609343b15..d377273f2b6d2 100644
-> --- a/drivers/clk/imx/clk-imx95-blk-ctl.c
-> +++ b/drivers/clk/imx/clk-imx95-blk-ctl.c
-> @@ -394,17 +394,28 @@ static int imx95_bc_probe(struct platform_device *pdev)
->  	}
->
->  	bc->pdata = of_device_get_match_data(dev);
-> -	if (!bc->pdata)
-> -		return devm_of_platform_populate(dev);
-> +	if (!bc->pdata) {
-> +		ret = devm_of_platform_populate(dev);
-> +		if (ret)
-> +			clk_disable_unprepare(bc->clk_apb)i;
+The __vgic_v2_perform_cpuif_access() function needs to test for if
+guests have a GICv2, just like how __vgic_v3_perform_cpuif_access()
+tests for if you have a GICv3.
 
-You already use goto
+It's pretty hard to call this function without a GICv2.  You need a
+GICv2 host whose GICV region isn't page aligned.  For example, a
+64K-page host booted with ACPI.  Then you would have to run QEMU with
+kernel-irqchip=off.  A configuration configured this way prints a
+warning in dmesg:
 
-goto disable_apb
+GICV region size/alignment is unsafe, using trapping (reduced performance)
 
-Frank
-> +		return ret;
-> +	}
->
->  	clk_hw_data = devm_kzalloc_flex(dev, *clk_hw_data, hws,
->  					bc->pdata->num_clks);
-> -	if (!clk_hw_data)
-> -		return -ENOMEM;
-> +	if (!clk_hw_data) {
-> +		ret = -ENOMEM;
-> +		goto disable_apb;
-> +	}
->
->  	if (bc->pdata->rpm_enabled) {
-> -		devm_pm_runtime_enable(&pdev->dev);
-> -		pm_runtime_resume_and_get(&pdev->dev);
-> +		ret = devm_pm_runtime_enable(&pdev->dev);
-> +		if (ret)
-> +			goto disable_apb;
-> +
-> +		ret = pm_runtime_resume_and_get(&pdev->dev);
-> +		if (ret)
-> +			goto disable_apb;
->  	}
->
->  	clk_hw_data->num = bc->pdata->num_clks;
-> @@ -462,6 +473,11 @@ static int imx95_bc_probe(struct platform_device *pdev)
->  		clk_hw_unregister(hws[i]);
->  	}
->
-> +	if (pm_runtime_enabled(bc->dev))
-> +		pm_runtime_put_sync(&pdev->dev);
-> +disable_apb:
-> +	clk_disable_unprepare(bc->clk_apb);
-> +
->  	return ret;
->  }
->
->
-> --
-> 2.53.0
->
+In that configuration u32 reads and writes to the first 4k page of
+flash go to GICV registers.  Instruction fetches work so the firmware
+can still execute from that page, only reads and writes are affected.
+
+Our formal verification flags this as a bug because the vcpu can read
+a few things left by the previous VM: the GICV_CTLR, GICV_PMR and
+GICV_BPR settings and the active priorities.  It's not a huge deal but
+it's easy enough to fix.
+
+Fixes: bf8feb39642b ("arm64: KVM: vgic-v2: Add GICV access from HYP")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+ arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c b/arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c
+index f0605836821e..fe931c6b8817 100644
+--- a/arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c
++++ b/arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c
+@@ -42,6 +42,9 @@ int __vgic_v2_perform_cpuif_access(struct kvm_vcpu *vcpu)
+ 	void __iomem *addr;
+ 	int rd;
+ 
++	if (vgic->vgic_model != KVM_DEV_TYPE_ARM_VGIC_V2)
++		return 0;
++
+ 	/* Build the full address */
+ 	fault_ipa  = kvm_vcpu_get_fault_ipa(vcpu);
+ 	fault_ipa |= FAR_TO_FIPA_OFFSET(kvm_vcpu_get_hfar(vcpu));
+
+---
+base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+change-id: 20261214-vgic-v2-proxy-d72323c7d721
+
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
+
 
