@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F91606A68A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2D56077674
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1ZAiaiIq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGPdhDpu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=43UDbjA0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GwPH6cxQHaFq64FkPfQU6/oM4T/X4N99MSzM0ZkA22g=; b=1ZAiaiIqB/SMlZeFdtgoX6PgZx
-	PvWzpjIZAiFT8apoZb3Ww91bpw+SELEA0zF2qiLyDVbhmO1q7Z56Ybqct3Qq7zQi8gJSLeUguz0h6
-	0kqi7m89GHyXzS9JmmKmiGUz+E5XO2ehYX2j+3iUzFbG9rVJUfzU47H1L2Qeo+nS/7cdBQRb/dp6e
-	59nOxzjps6TE13um0wsITYaW9nb11frrwZRJRJF/Mz/90uNYKT0Yn/59moT8LlGa6kbbYUgXT1Tqr
-	hKTUoz69B1xb0lPkYrznf6m92OkBXV4vrO3uJKCP/Mc8RNB56EVhMhtQmybTSyqxY8MsAVya31cb/
-	j2Zp5WVA==;
+	bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=; b=43UDbjA09AR1zn3xdPsYYzbRt4
+	yjePPbljJs+4NWEsdT5MeJFkXOHYTehCXmLKh/4+DFlB0lwGa9/5N+fXhmGZ0F6bImME3CYXoebge
+	FUfEVT+JrXBEehItfAQXcsnzRz0W3T2hMoQtWPTCvHxe4MFXlLT7ub4X3UoOkuqTy9b8U48EVZrb2
+	4TZLfxTDOa/HYDpsAj3Si+CTXlwBWjsHhfmXVwcd0Y2rz3ogkkPieyznifwldbEojKX5nTHdj8JoI
+	o9KataMqA8zkS41YeNQmcm6x1Gz573DhNzIapmHfoBC1of+HO835KFW6t1zXzcUgIBVbiHKkw2VJF
+	6i8Qo5qA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22K-00000006npH-1fuz;
+	id 1xd22K-00000006nq2-359p;
 	Mon, 14 Dec 2026 09:08:00 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22C-00000006nkh-3zf9
+	id 1xd22D-00000006nl4-24Xz
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 09:07:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 66E0745276;
+	by sea.source.kernel.org (Postfix) with ESMTP id E3CDC4528B;
 	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0F51F0156B;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B431F01566;
 	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239272;
-	bh=GwPH6cxQHaFq64FkPfQU6/oM4T/X4N99MSzM0ZkA22g=;
+	bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AGPdhDpuzmyPbUDt20ce/7mqRIB/MTEZi8KRN7hJn8ik8umoXGraWbkTfeGDmPZys
-	 6AYW2ZpUGgP3fB1NEOmlinpadoWptob0C/leRZVxij9Qt0MlxTxJLMiSqE1xmI1DUE
-	 V/u89dAxJVNxzFjlVQnm5cMIqsogwYu3UNw8H7JNg7Bixh5b7kiZQA2qMR09srX5bi
-	 /EDrotMZDErwkctURzsSsOmQas5sHIUhfZtsVsPolKpCQaH+LBvkbDbkONrPqpHPG4
-	 k1jnOsMpmBa3WppvrY/4mY2NbidmSJBp4RLnGMeOSjgSfcI97iHW30bgMZWyp8Fl35
-	 j5EhjoRUHnPDQ==
-Date: Mon, 14 Dec 2026 10:07:49 +0100
+	b=dhHqTZ0GXIvpcUJvrhSIQrxr9lsAoZD9IwsA+/9d2d3fNw3CAFsT758Px92Y+hcLL
+	 sEEBO2TKXlAUYDb/vU7Wv6ltRxsPIwrMjwKKlhZ17dsmvK9eig//0lCkjZkd1+sr/Z
+	 73414ON4DexaH9CVhUW0EGe236Xc+h7YEm0TTtMXS95jf24kXftdoZT1ks75BLc8xs
+	 tM1OTkL4qB9kUZMrBNHSjWc75QnBKqFpI03xjGcPSJ0c+wpbm1mOciLTzaDDIOOHfT
+	 fO06rkDZTWFUwxOq396Lre4cGVyD09mwmIkN2Vm9lzO4Uod+gDINeI9kZE6pvHYi93
+	 4moqnqpp6hCpQ==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, 
-	Thomas Zimmermann <tzimmermann@suse.de>, linux-arm-kernel@lists.infradead.org, 
-	dri-devel@lists.freedesktop.org, David Airlie <airlied@gmail.com>, stable@vger.kernel.org, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Maxime Ripard <mripard@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
-	Michal Simek <michal.simek@amd.com>
-Subject: Re: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
-Message-ID: <20261214-pragmatic-black-eagle-baaaac@quoll>
-References: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Alexey Charkov <alchark@gmail.com>, Thomas Fourier <fourier.thomas@gmail.com>, 
+	stable@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+	Helge Deller <deller@gmx.de>
+Subject: Re: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the
+ IRQ
+Message-ID: <20261214-bold-flawless-ibis-29dbcb@quoll>
+References: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,31 +79,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 14 Dec 2026 16:29:22 +0800, Yuanfu Xie wrote:
-> snd_soc_register_card() overwrites the DP device's driver data with the
-> snd_soc_card while it exposes the ALSA control and PCM devices, so the
-> volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
-> fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
-> wrong object while the card is being registered.
+On Mon, 14 Dec 2026 16:28:56 +0800, Yuanfu Xie wrote:
+> vt8500lcd_probe() requests the LCD interrupt with request_irq() before
+> init_waitqueue_head() initializes fbi->wait, and probe never masks or
+> clears the LCDC interrupt status, so an interrupt left pending by the
+> bootloader reaches vt8500lcd_handle_irq() while the wait queue is
+> still zeroed.  wake_up_interruptible() then treats head.next == NULL
+> as a list entry and crashes in hard IRQ context even when no task is
+> waiting.
 > 
-> Store the dpsub backpointer in the card's private data and read it back
-> from component->card and rtd->card in the callbacks instead.
+> Initialize the wait queue before the IRQ is requested; it is embedded
+> and has nothing to release, so the later error paths need no changes.
 > 
-> Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
+> Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > 
-> Compile-tested (default and W=1) with the patch on v7.3
-> (c03c1a14507d), with the required ASoC and clock options enabled; no
-> new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
-> master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
-> shared test kernel cannot link the module, and reaching
-> zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
-> DMA.  checkpatch --strict is clean.
+> Compile-tested with the ARM cross toolchain (gcc 13,
+> vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
+> configurations; the patched object builds without warnings, and the
+> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
+> VT8500 hardware was not possible.  checkpatch --strict is clean.
 > 
->  drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
->  1 file changed, 11 insertions(+), 10 deletions(-)
+>  drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
