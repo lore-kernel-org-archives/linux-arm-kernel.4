@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9BA8606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:13:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2721606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:13:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fQRmWcqy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAxcRUrW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dnSg012H;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cviL/Qqg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:Reply-To:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,90 +14,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UGRySnGT6iZdPiZitJhLWsXn0Mo2oHPR9AdQGeEUaO4=; b=fQRmWcqykWnbnX8+2WySVIUeh6
-	hU0P1MDG5JXBja3Vcp2+RisbWQ5hMgnpCpdIMalJZNl1cJLMznhSVZgJcKjWbGThTWDls8yn2mJhh
-	M5azSXIXtOUsIlKdj4sfapQNEQ9jJQk+mIAs+52BXHKjVXWH8PCB83Gn84AR24UG5YNO3wxDc0a/z
-	fxN913vpmEwx5zQrZoJLyHE9oeRxImAJeQTDw3a4xMwaYdGPNFGe8GLJ6WeBR72WcRIPZrvyf/DXp
-	VqcwNfwEAID6iYiX1Ia/4yw7HAcVpVSXYPTFNfdAsvySYODZ/GAQu5XXbac6tBuPQ4hnZcc/H1f8n
-	R0G20s/g==;
+	bh=S1gwuo9tpWR3UN3YYDqF8OHfHKM1PvbkX866xQvy4+A=; b=dnSg012HM9GlD9ddd9c2yD0u3a
+	JI8r8GGuHVTKZu0lG4SFpYhSZffD5P3NcjLC2UB4DBBpiuIbXd95WmvpdBW6DtLXUBVVGHtkeLnbo
+	DXeKlvqh2+1UOHuPxjRh6mbd/a0mo4YVfd4HG82M3YNnRb3GX8UzTKvP2zqolvt4Q/KHEEQVuBU+8
+	B2PYPMR0Rm762jSjrYd5qO9Byg42YViPR8oH8cT5svVkjY5zbB1PNkd0ifVxlgMRmLhLt/FzV34Im
+	QGspdb2a8C6UZzN9M1xc+RW2yD0Dm9QZiiiTH/q/nGdRQdgUWhE0zZrjUJ23BIxnfgx0NPwhW0wr/
+	5WLHRkZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5rh-00000007cyR-2ZBk;
+	id 1xd5rh-00000007cxG-0jqx;
 	Mon, 14 Dec 2026 13:13:17 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5rg-00000007cwR-2280
+	id 1xd5rg-00000007cw0-0bxO
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 13:13:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3ECB845112;
-	Mon, 14 Dec 2026 13:13:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6A7B461FEE;
+	Mon, 14 Dec 2026 13:13:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797253996;
-	b=kA8D0o11BNQ5Qvm5vAQZtyu0h3adXIIIpHF1SfgEfSYaO5YirPd2s4kWS3iXcyZkm/N8
-	 aqh9o+SZZ4LVTjmBrytcxBF5hupVRuRgB8o/j3PlPByZLa//ORa5N0zPYjUOVGyCXw6Ko
-	 ID8f5Va2symFWfAeY99TaAnFfBUdz1HPWRolXT1kJ89zgKoGjK/I8GJpWgTeKLgvwSWx2
-	 jhaiuyC0Vn//X/XSz0zjIsIvQNuu2BdmhdlXc9axI5ebkiJ64DU7XSQzSUki4s0pqW/St
-	 xDy+iXY+57kDuDpngINqHDbXp4lfMNk857+wlNIvUPhRrCov9DPlY0FKu9T95qAmuOQ==
+	t=1797253995;
+	b=BG+tvKjwiODHOiDtlXRux9p860baTSFhf81W/1pTqq8CRIqc0QAhnDETEX9oqhqZ3fcu
+	 0xCE8Q+gVzHxlzDnmMFyTPD3Oh9DZoWm5tkPMSNy3FpMO8zyN8rECSGctEs+se6uayi/W
+	 86vr2MkNgNgHxFgu27zhNWOmPSEK/oVONX272kiphnjRZm4eUCBhHCZpFAjfYfysW+tvN
+	 WNy7pMTkFR9snU+E6oLajhfF6b1LJtSu26ldQsAa3DDL0sRl/0FBcCnWp0Ko397T+ks3z
+	 XA4SgsNgNcmCKS6IBeaPE2ZNStBkr5WVsu1qg4V9rYCZXmvcybcKZB4PVXGupp8nSQA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797253996;
+	c=relaxed/relaxed; t=1797253995;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UGRySnGT6iZdPiZitJhLWsXn0Mo2oHPR9AdQGeEUaO4=;
-	b=js/QaD9Tt0zRogzBppO6VcPpY9I3xUFbw0jssJTktlqUDyN23wdBk+03aikl5GgtyKut
-	 8vD0T41/77x0QTTMus3H3ubGmA8c1Xckrc4VLF9PXjxcO7+rRJ55KEB7+Du2kBMFu5n67
-	 4x2PmjLpp/+5vNjrjByxMm+skW87JqON4yxlM85DFp0126ocGGuBwKbal9EqVajXR5MOK
-	 vT4BfPUHmwpV4SlePuM77tPRFlnz9ZeFv/JSgKeDJtOts0ZQ1mf9o294SRkmP0kNpHADT
-	 J0jmGsayDj8DS9RO91wETj8h1cg4G8hxEYswEUt+s5i9JjTs+ltSjuOLPJk20F5rdcA==
+	bh=S1gwuo9tpWR3UN3YYDqF8OHfHKM1PvbkX866xQvy4+A=;
+	b=PPEIEug8TiP4oAqprO/DGhqBesFjHP+yF/Re/ZWWWS7bN2pPsxaM1B4GfkOiR6yrcWJC
+	 8g9nAXSKY8z0JkHoSfJCArXltGwzQAKsGaj+TlunSm32ENO4NyfNO8VmDaqoWMQ5DV4Br
+	 p6MVqFUufCln4OfJaxAfXYhYKdyiBq3cwVOMmKPNhr7T0rIQGy6LZj/rfcPc5g3LaOrCK
+	 bCNui73OiJTGzmRdhFVUhqcGiBm2lve77+evT4dAPw83hTvxD3QOiSs1Ex1kzHS4cJbZw
+	 ocsxZc1g/QBXzIk3mqUm8E0Drzmn3KsNHAJlHjkG8rbyljNIr8QJp+zOfyrEZBXKQVg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E5D381F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 50B9E1F01564;
 	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253996;
-	bh=UGRySnGT6iZdPiZitJhLWsXn0Mo2oHPR9AdQGeEUaO4=;
+	s=k20260515; t=1797253995;
+	bh=S1gwuo9tpWR3UN3YYDqF8OHfHKM1PvbkX866xQvy4+A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LAxcRUrWJpEK1DzBBFc71gufkxV4FZ0B+qttXJ+kHgRbn3RNfU+untG1XzBEu2ExS
-	 6NljeU2GMz0094ECesVT4nYgKiPAgki0ho81BQdvZOjnbAxZyMNdmjJjP+9KE6hO5+
-	 3nkZ3i5CY0wbIXZwXoQQOaVj6yvBkLiPilY+rwtjZ/ucGjnLo4t6YZ2c80zq3btWPm
-	 4oT1wnREwW6LSabFuiZrRPXd1ffNFrbghpx5VrdNR1oIU1iMSX3TDWEIRwh+o6rbnr
-	 NvJbGvZs1FZlwy+3IGx+Gzzs21FPoR5D42hBojfSVPQAXaOI8BkLScRVe3IIlYtIMk
-	 vpmqvxA5r5xPQ==
+	b=cviL/QqgPqp9BZ416ZVih3swolzpz0P1K78xXyydoUk52BOfsCshDw1JKlp6sCGsF
+	 tve4KP8ew7OduyHljRnXH/DbEke4BXajNJ5bmjA+lhuIqEap04kT0fQ/BlxKuk/yqs
+	 4IA17wUUXyzGmXcR1uj22qLnwcV0xEGxaRUBJst14kbjIFbMqNxjcex5eAtPPpRUFm
+	 KFcRspj7nG2KLu9O50ndL3J3v2LLlw1IXJdc4JBGZAtcoERuWlVwBc8YL0uOZ4x6kp
+	 1XJXCUwK0P4BPXw+3j1cDOqbiyEP1VS3iVLfKzWBPGIGJxtVYuufDAZTnCE9xrJLtN
+	 i2iG30ObhkMbg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7109A53BAE;
-	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CCFAA53BA2;
+	Mon, 14 Dec 2026 13:13:13 +0000 (UTC)
 From: Keno Fischer via B4 Relay <devnull+keno.chroniton.ai@kernel.org>
-Date: Mon, 14 Dec 2026 14:12:54 +0100
-Subject: [PATCH 5/5] arm64: hw_breakpoint: Fix ptrace/perf single-step
- sharing state machine
+Date: Mon, 14 Dec 2026 14:12:51 +0100
+Subject: [PATCH 2/5] arm64: hw_breakpoint: Don't report the breakpoint
+ step-over as a single-step
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-arm64-hwbp-stepover-v1-5-2f2edb5d42d7@chroniton.ai>
+Message-Id: <20261214-arm64-hwbp-stepover-v1-2-2f2edb5d42d7@chroniton.ai>
 References: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
 In-Reply-To: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
 To: Oleg Nesterov <oleg@redhat.com>, 
  Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
  Mark Rutland <mark.rutland@arm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797253992; l=6290;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797253992; l=3686;
  i=keno@chroniton.ai; s=20261214; h=from:subject:message-id;
- bh=ZAS2tbdLlPgMlG1W/qlPPxiBICMSo0toCtzjN02UJ8M=;
- b=LbgyHx67rNq7VFtaYrdClXSAqGGACKHBYXuNWWODf9pcs8FNKg/ceqD/kYQsYtwBR4xG49Jtb
- jzXjN743d8nDvE1sZoG/mlGAcFF2cL+olXzO3FWjUs7XBPz7wsGSTx4
+ bh=kzfHQTkZlBCIrU8X9cF62U94zkbxAWmMxbnJxCtWWbw=;
+ b=lnByUlcXdnIpcdqb/Yge+0C+idCTPhoTu2BZH2z5vz+Wz0nRoz8BQdxqp6yEWwDbgRV2sb/il
+ XbVwKU9I38RDB8+cO9t7NiQ1CVBrjQ297kYEPfIRhe+Cw+E7klWw2Pk
 X-Developer-Key: i=keno@chroniton.ai; a=ed25519;
  pk=KjEiwaNJgeWLS1gEXqQYLmnszRyj3qni2eUBY9tlSNo=
 X-Endpoint-Received: by B4 Relay for keno@chroniton.ai/20261214 with
  auth_id=1871
 X-Original-From: Keno Fischer <keno@chroniton.ai>
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,165 +119,99 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Keno Fischer <keno@chroniton.ai>
 
-ptrace and perf both use the hardware single-stepping functionality.
-There is existing state in place to share the single-step if a perf
-break/watchpoint triggers while a ptrace singlestep is in progress,
-but this state machine misses the opposite case where the ptrace stop
-happens second (e.g. due to a trapping instruction or a signal).
-At such a stop, a non-single-stepping ptrace continue would cancel
-perf's in-progress single step and thus continue the task with
-breakpoints and/or watchpoints disabled. Conversely a PTRACE_SINGLESTEP
-from such a stop would not be reported to the ptracer.
+Several places in the kernel assume that TIF_SINGLESTEP means a ptrace
+singlestep. However, this is not true. The perf subsystem single-steps
+over instructions that triggered break- and watchpoints. The result
+is unexpected behavior.
+For example, a perf breakpoint on an svc instruction would trigger
+an unexpected ptrace stop (for traced children) or potentially
+kill the process with an unhandled SIGTRAP (for untraced children).
+Guard the appropriate conditions to only trigger when the single
+stepping is done for ptrace reasons.
 
-Fix this by performing the hardware single-step regardless if either
-ptrace or perf want it (and keeping track which state we're in).
-The second commit in the series ensured that such perf-only
-singlesteps don't accidentally get reported as ptrace singlesteps.
-
-Fixes: 478fcb2cdb23 ("arm64: Debugging support")
+Fixes: ac2081cdc4d9 ("arm64: ptrace: Consistently use pseudo-singlestep exceptions")
 Cc: stable@vger.kernel.org
-Reported-by: 毛凡 <tybb1992@gmail.com>
-Closes: https://lore.kernel.org/all/CACVv+F25oZ3J6-NTT+MVGxrtj=3h=zruOP0onB6Nafq7SdC6Ag@mail.gmail.com/
 Signed-off-by: Keno Fischer <keno@chroniton.ai>
 ---
- arch/arm64/include/asm/debug-monitors.h |  7 +++++++
- arch/arm64/include/asm/processor.h      |  4 ++--
- arch/arm64/kernel/debug-monitors.c      | 14 ++++++++++++--
- arch/arm64/kernel/hw_breakpoint.c       | 29 ++++++++++++++++++++++++-----
- 4 files changed, 45 insertions(+), 9 deletions(-)
+ arch/arm64/include/asm/debug-monitors.h |  6 ++++++
+ arch/arm64/kernel/hw_breakpoint.c       | 12 ++++++++++++
+ arch/arm64/kernel/ptrace.c              |  2 +-
+ arch/arm64/kernel/signal.c              |  4 +++-
+ 4 files changed, 22 insertions(+), 2 deletions(-)
 
 diff --git a/arch/arm64/include/asm/debug-monitors.h b/arch/arm64/include/asm/debug-monitors.h
-index d9ff9fe47167..5fb6178cc5e0 100644
+index 8d5f92418838..64c6a1d4f20c 100644
 --- a/arch/arm64/include/asm/debug-monitors.h
 +++ b/arch/arm64/include/asm/debug-monitors.h
-@@ -81,6 +81,7 @@ void kernel_fastforward_single_step(struct pt_regs *regs);
+@@ -79,11 +79,17 @@ void kernel_fastforward_single_step(struct pt_regs *regs);
+ 
+ #ifdef CONFIG_HAVE_HW_BREAKPOINT
  bool try_step_suspended_breakpoints(struct pt_regs *regs);
- bool hw_breakpoint_step_completed(struct task_struct *task);
- bool hw_breakpoint_step_only(struct task_struct *tsk);
-+bool hw_breakpoint_step_set_user(struct task_struct *tsk, bool step);
++bool hw_breakpoint_step_only(struct task_struct *tsk);
  #else
  static inline bool try_step_suspended_breakpoints(struct pt_regs *regs)
- {
-@@ -96,6 +97,12 @@ static inline bool hw_breakpoint_step_only(struct task_struct *tsk)
  {
  	return false;
  }
 +
-+static inline bool hw_breakpoint_step_set_user(struct task_struct *tsk,
-+					       bool step)
++static inline bool hw_breakpoint_step_only(struct task_struct *tsk)
 +{
 +	return false;
 +}
  #endif
  
  bool try_handle_aarch32_break(struct pt_regs *regs);
-diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/processor.h
-index 481f1999f7c1..2486e6860843 100644
---- a/arch/arm64/include/asm/processor.h
-+++ b/arch/arm64/include/asm/processor.h
-@@ -107,8 +107,8 @@ extern phys_addr_t arm64_dma_phys_limit;
- 
- struct debug_info {
- #ifdef CONFIG_HAVE_HW_BREAKPOINT
--	/* Have we suspended stepping by a debugger? */
--	int			suspended_step;
-+	/* Is the step over a breakpoint also a single-step to report? */
-+	int			also_user_step;
- 	/* Allow breakpoints and watchpoints to be disabled for this thread. */
- 	int			bps_disabled;
- 	int			wps_disabled;
-diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
-index 222399138902..f17dad067b19 100644
---- a/arch/arm64/kernel/debug-monitors.c
-+++ b/arch/arm64/kernel/debug-monitors.c
-@@ -382,13 +382,23 @@ void user_enable_single_step(struct task_struct *task)
- {
- 	struct thread_info *ti = task_thread_info(task);
- 
--	if (!test_and_set_ti_thread_flag(ti, TIF_SINGLESTEP))
-+	if (!test_and_set_ti_thread_flag(ti, TIF_SINGLESTEP)) {
- 		set_regs_spsr_ss(task_pt_regs(task));
-+	} else if (hw_breakpoint_step_only(task)) {
-+		/*
-+		 * We were already stepping over a hardware
-+		 * break/watchpoint. The handling for that runs
-+		 * first, so it needs to know that we also want this
-+		 * single step.
-+		 */
-+		hw_breakpoint_step_set_user(task, true);
-+	}
- }
- NOKPROBE_SYMBOL(user_enable_single_step);
- 
- void user_disable_single_step(struct task_struct *task)
- {
--	clear_ti_thread_flag(task_thread_info(task), TIF_SINGLESTEP);
-+	if (!hw_breakpoint_step_set_user(task, false))
-+		clear_ti_thread_flag(task_thread_info(task), TIF_SINGLESTEP);
- }
- NOKPROBE_SYMBOL(user_disable_single_step);
 diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index e2b5acb72ec5..d60d1e65d7af 100644
+index 32b38967433e..6b4891efd8f3 100644
 --- a/arch/arm64/kernel/hw_breakpoint.c
 +++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -701,7 +701,7 @@ void do_breakpoint(unsigned long esr, struct pt_regs *regs)
- 			return;
- 
- 		if (test_thread_flag(TIF_SINGLESTEP))
--			debug_info->suspended_step = 1;
-+			debug_info->also_user_step = 1;
- 		else
- 			user_enable_single_step(current);
- 	} else {
-@@ -849,7 +849,7 @@ void do_watchpoint(unsigned long addr, unsigned long esr, struct pt_regs *regs)
- 			return;
- 
- 		if (test_thread_flag(TIF_SINGLESTEP))
--			debug_info->suspended_step = 1;
-+			debug_info->also_user_step = 1;
- 		else
- 			user_enable_single_step(current);
- 	} else {
-@@ -898,8 +898,8 @@ static bool finish_user_step_over(struct task_struct *task)
- 	if (!stepping_over)
- 		return false;
- 
--	if (debug_info->suspended_step) {
--		debug_info->suspended_step = 0;
-+	if (debug_info->also_user_step) {
-+		debug_info->also_user_step = 0;
- 		return false;
- 	}
- 
-@@ -974,8 +974,27 @@ bool hw_breakpoint_step_only(struct task_struct *tsk)
- 	struct debug_info *debug_info = &tsk->thread.debug;
- 
- 	return (debug_info->bps_disabled || debug_info->wps_disabled) &&
--	       !debug_info->suspended_step;
-+	       !debug_info->also_user_step;
+@@ -926,6 +926,18 @@ bool try_step_suspended_breakpoints(struct pt_regs *regs)
  }
-+NOKPROBE_SYMBOL(hw_breakpoint_step_only);
-+
+ NOKPROBE_SYMBOL(try_step_suspended_breakpoints);
+ 
 +/*
-+ * ptrace and uprobes must not cancel the step over a breakpoint or
-+ * watchpoint, which would leave the task's breakpoints or watchpoints
-+ * disabled, only change whether the step is reported as a single-step.
-+ * Returns false if @tsk isn't stepping over a breakpoint or watchpoint.
++ * Is @tsk single-stepping only to step over a breakpoint or watchpoint that
++ * do_breakpoint() or do_watchpoint() suspended?
 + */
-+bool hw_breakpoint_step_set_user(struct task_struct *tsk, bool step)
++bool hw_breakpoint_step_only(struct task_struct *tsk)
 +{
 +	struct debug_info *debug_info = &tsk->thread.debug;
 +
-+	if (!debug_info->bps_disabled && !debug_info->wps_disabled)
-+		return false;
-+
-+	debug_info->also_user_step = step;
-+	return true;
++	return (debug_info->bps_disabled || debug_info->wps_disabled) &&
++	       !debug_info->suspended_step;
 +}
-+NOKPROBE_SYMBOL(hw_breakpoint_step_set_user);
- 
++
  /*
   * Context-switcher for restoring suspended CPU-bound breakpoints.
+  *
+diff --git a/arch/arm64/kernel/ptrace.c b/arch/arm64/kernel/ptrace.c
+index 673db7aa0141..5951b87ec19e 100644
+--- a/arch/arm64/kernel/ptrace.c
++++ b/arch/arm64/kernel/ptrace.c
+@@ -2494,7 +2494,7 @@ void syscall_trace_exit(struct pt_regs *regs)
+ 	if (flags & _TIF_SYSCALL_TRACEPOINT)
+ 		trace_sys_exit(regs, syscall_get_return_value(current, regs));
+ 
+-	if (flags & _TIF_SINGLESTEP)
++	if ((flags & _TIF_SINGLESTEP) && !hw_breakpoint_step_only(current))
+ 		report_syscall_exit_step(regs);
+ 	else if (flags & _TIF_SYSCALL_TRACE)
+ 		report_syscall_exit(regs);
+diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+index 80398ac83c3b..b8f736cb39d1 100644
+--- a/arch/arm64/kernel/signal.c
++++ b/arch/arm64/kernel/signal.c
+@@ -1597,7 +1597,9 @@ static void handle_signal(struct ksignal *ksig, struct pt_regs *regs)
+ 	ret |= !valid_user_regs(&regs->user_regs, current);
+ 
+ 	/* Step into the signal handler if we are stepping */
+-	signal_setup_done(ret, ksig, test_thread_flag(TIF_SINGLESTEP));
++	signal_setup_done(ret, ksig,
++			  test_thread_flag(TIF_SINGLESTEP) &&
++			  !hw_breakpoint_step_only(current));
+ }
+ 
+ /*
 
 -- 
 2.53.0
