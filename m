@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7895606A697
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF07606A693
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T353y3wa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuOYVUYu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rq6ungIh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV6MLBCn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=; b=T353y3waFucCrt
-	3gNBdF3ed+fvMIl4XWbk0WmHrOMqAaXIEnnLBgouMY7Wjxs1aSIY7BcvH3wFYgVhlSpXN9prUdncy
-	VDLhsRAgPdCNARtxmoGb/Qvxxk71CxTSV70139MoooQWtQTlAmBfORgSi9aqJZU7a/9w3MuS3EndW
-	n29nDGZdpyI5M9rWoe/q4GKgXivZiULlYiNs5GbAwIuUkCxwqTkEN6/4HFKIAeJE3k4u6hCbfM2op
-	W0Eg8kUlV/YjZE2VXPd+iuSMvsfTXQbbYwN8IqwPLjnRaPk6mdkYA53bwoN6sCgp11IkD7TJE60Hd
-	1ZrUX6LefbwWVkoF33Pg==;
+	List-Owner; bh=r03+nZ4rT69PrC4YCEzy8ds/aYBtL7OBCnbPpOH2y/U=; b=Rq6ungIhuiMbwV
+	pY3sc6qgKNi6FwHQu4x1K9VcXYnIgDmiTU7XBrwyiJrJFzJgv7ZS/MF4D/LAvH3hhKz4eg+luQjOO
+	rmQG0yZyGdlUWyvyGOj1FTs4SJJnCDBVR8yx0XdcETY1JrhhbqIVN6ElN8b3AOaB9xX1icOYNq7NP
+	IrtXzCpj43aY8YkYLqc1pOt85KDXnNGIDXgt4A32zHN7iFMNMQaUiVwOzrHEwaNolcm9aS6ZB0iZn
+	tx1zgRgdosC5CYhJGAHpWO+3P2o/n9DzbNy0dfQITC78048+ZNfW/UTdQ+SeqyJ1YUlqxzJueOO8z
+	Hgsn3NbrS5ipjLSb/daw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0Ve-00000006S8t-34Yd;
+	id 1xd0Ve-00000006S96-3WYe;
 	Mon, 14 Dec 2026 07:30:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0Ud-00000006R3t-1WwL
+	id 1xd0Ue-00000006R5R-2Rj3
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:29:07 +0000
+	Mon, 14 Dec 2026 07:29:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 208E0450F4;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0810261CD4;
+	Mon, 14 Dec 2026 07:29:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF711F01568;
 	Mon, 14 Dec 2026 07:29:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751821F0156E;
-	Mon, 14 Dec 2026 07:29:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797233347;
-	bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=;
+	bh=r03+nZ4rT69PrC4YCEzy8ds/aYBtL7OBCnbPpOH2y/U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LuOYVUYu/QP8hp4hkjAkvGSgph5LclB7mKjXojIERGR5RZXgGtJOMLPpNKFU5WXY8
-	 t9g7/ED4BPBmStA1hYD2SQKuN4EHxhcHfSGizSGhynzBBL0yj2AKY71FSmN5juHTpM
-	 Ho7LXdj9LSb3jsB4xH8xP4kZF/7ME05Z+2Cx8DRLNNZRrfQgBCYel49fseMfldRK7g
-	 6OULstVJBYVcG+EHuJKfvhnOHeBOxbCy/jYZZeBMRSJEqypBEREwisravy6FVrC+a5
-	 KfISm/yPo2byY+YkVCnd0gnbmaeBc3TP+U59SkQ0kQ6kSou7A4Bl5Nh++6nJgPchQW
-	 Q5/IWRMbvXLIA==
+	b=HV6MLBCnFlWOHOhxE7ZNWtGwH0z1oQpmHZ3Q9K2F3eGx2vAgqm83twdEL9HPzLdNs
+	 YynNdhvE9YYaBBwAYsa5DRadMaJttI113Q9UoYQKM7MhglawDvfTCyziufvuVVfRsj
+	 XSonl+GRzd/Ocpet8Au5AN1sqKQZ5QRAXJhwQimmtofZGRIVoX7o943P/mD0o0GuZv
+	 vOI7nDK1xiMxIh5j2KDMgZcZiO8ITuQ6rTXsL8jZSNzX7bMFMqF9t9+9cnV56OSDOt
+	 xXZdWiurKL2482eXhQ+ScYghl5NvSz0rOEQPXoszoYKB7c16q8eAS1cA/6pzhdXQEn
+	 YF2GnEz8Vbm+A==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 18/22] objtool/klp: Don't correlate arm64 mapping symbols
-Date: Sun, 13 Dec 2026 23:28:10 -0800
-Message-ID: <ed576313f93a6eee0d55ff02318f5f08568b0d50.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 19/22] objtool/klp: Clone inline alternative replacements
+Date: Sun, 13 Dec 2026 23:28:11 -0800
+Message-ID: <99696689f204ffd4cd83f5a2d03f4c75b9ca35bf.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -86,30 +86,230 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ARM64 ELF files contain mapping symbols ($d, $x, $a, etc.) which mark
-transitions between code and data.  There are thousands of them per
-object file, all sharing the same few names.
+Unlike x86-64, arm64 places alternative replacement instructions in
+.text, immediately after the affected function.
 
-They aren't "real" symbols so there's no need to correlate them.
+So if the replacement instructions have PC-relative branches without
+relocations, their offsets relative to the function have to remain
+constant.
 
-Acked-by: Song Liu <song@kernel.org>
+Achieve that by cloning the function's alternative replacements
+immediately after cloning the function itself.
+
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/klp-diff.c | 1 +
- 1 file changed, 1 insertion(+)
+ tools/objtool/elf.c                 |  9 ++---
+ tools/objtool/include/objtool/elf.h |  6 +++-
+ tools/objtool/klp-diff.c            | 54 ++++++++++++++++++++++++-----
+ tools/objtool/klp-symid.c           |  2 +-
+ 4 files changed, 57 insertions(+), 14 deletions(-)
 
+diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+index 0eed690cb2b55..6ac6a8589df50 100644
+--- a/tools/objtool/elf.c
++++ b/tools/objtool/elf.c
+@@ -1431,14 +1431,15 @@ int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
+ 		return -1;
+ 	}
+ 
+-	data = elf_add_data(elf, strtab, str, strlen(str) + 1);
++	data = elf_add_data(elf, strtab, str, strlen(str) + 1, true);
+ 	if (!data)
+ 		return -1;
+ 
+ 	return data - strtab->data->d_buf;
+ }
+ 
+-void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_t size)
++void *elf_add_data(struct elf *elf, struct section *sec, const void *data,
++		   size_t size, bool align)
+ {
+ 	unsigned long offset, size_old, size_new, alloc_size_old, alloc_size_new;
+ 	Elf_Scn *s;
+@@ -1465,7 +1466,7 @@ void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_
+ 	}
+ 
+ 	size_old = sec->data->d_size;
+-	offset = ALIGN(size_old, sec->sh.sh_addralign);
++	offset = ALIGN(size_old, align ? sec->sh.sh_addralign : 1);
+ 	size_new = offset + size;
+ 
+ 	if (!sec->data_overallocated)
+@@ -1608,7 +1609,7 @@ static int elf_alloc_reloc(struct elf *elf, struct section *rsec)
+ 	unsigned long nr_alloc_old = 0, nr_alloc_new;
+ 	struct symbol *sym;
+ 
+-	if (!elf_add_data(elf, rsec, NULL, elf_rela_size(elf)))
++	if (!elf_add_data(elf, rsec, NULL, elf_rela_size(elf), true))
+ 		return -1;
+ 
+ 	rsec->data->d_type = ELF_T_RELA;
+diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
+index 91a216b7a47fd..53b1031464c3c 100644
+--- a/tools/objtool/include/objtool/elf.h
++++ b/tools/objtool/include/objtool/elf.h
+@@ -108,6 +108,7 @@ struct symbol {
+ 	u8 dont_correlate    : 1;
+ 	u8 fake		     : 1;
+ 	u8 traceable	     : 1;
++	u8 unalign	     : 1;
+ 	struct list_head pv_target;
+ 	struct reloc *relocs;
+ 	struct section *group_sec;
+@@ -188,7 +189,7 @@ struct symbol *elf_create_symbol(struct elf *elf, const char *name,
+ struct symbol *elf_create_section_symbol(struct elf *elf, struct section *sec);
+ 
+ void *elf_add_data(struct elf *elf, struct section *sec, const void *data,
+-		   size_t size);
++		   size_t size, bool align);
+ 
+ int elf_find_string(struct elf *elf, struct section *strtab, const char *str);
+ int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
+@@ -534,6 +535,9 @@ static inline void set_sym_next_reloc(struct reloc *reloc, struct reloc *next)
+ #define sec_for_each_sym_from(sec, sym)					\
+ 	list_for_each_entry_from(sym, &sec->symbol_list, list)
+ 
++#define sec_for_each_sym_continue(sec, sym)				\
++	list_for_each_entry_continue(sym, &sec->symbol_list, list)
++
+ #define sec_prev_sym(sym)						\
+ 	sym->sec && sym->list.prev != &sym->sec->symbol_list ?		\
+ 	list_prev_entry(sym, list) : NULL
 diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index 6c15222864a73..54dedc4f34f53 100644
+index 54dedc4f34f53..ba7b8da8c1d41 100644
 --- a/tools/objtool/klp-diff.c
 +++ b/tools/objtool/klp-diff.c
-@@ -547,6 +547,7 @@ static bool dont_correlate(struct symbol *sym)
- 	       is_prefix_func(sym) ||
- 	       is_uncorrelated_static_local(sym) ||
- 	       is_local_label(sym) ||
-+	       is_mapping_sym(sym) ||
- 	       is_string_sec(sym->sec) ||
- 	       is_anonymous_rodata(sym) ||
- 	       is_initcall_sym(sym) ||
+@@ -1014,8 +1014,9 @@ static int clone_sym_relocs(struct elfs *e, struct symbol *patched_sym);
+ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym,
+ 				     bool data_too)
+ {
+-	struct section *out_sec = NULL;
+ 	unsigned long offset = 0, pfx_size = 0;
++	bool align = !patched_sym->unalign;
++	struct section *out_sec = NULL;
+ 	struct symbol *out_sym;
+ 
+ 	if (data_too && !is_undef_sym(patched_sym)) {
+@@ -1041,7 +1042,7 @@ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym
+ 		}
+ 
+ 		if (!is_sec_sym(patched_sym))
+-			offset = ALIGN(sec_size(out_sec), out_sec->sh.sh_addralign);
++			offset = ALIGN(sec_size(out_sec), align ? out_sec->sh.sh_addralign : 1);
+ 
+ 		if (patched_sym->len || is_sec_sym(patched_sym)) {
+ 			void *data = NULL;
+@@ -1059,7 +1060,7 @@ static struct symbol *__clone_symbol(struct elf *elf, struct symbol *patched_sym
+ 			else
+ 				size = patched_sym->len + pfx_size;
+ 
+-			if (!elf_add_data(elf, out_sec, data, size))
++			if (!elf_add_data(elf, out_sec, data, size, align))
+ 				return NULL;
+ 
+ 			offset += pfx_size;
+@@ -1101,6 +1102,37 @@ static const char *sym_bind(struct symbol *sym)
+ 	}
+ }
+ 
++static struct symbol *clone_symbol(struct elfs *e, struct symbol *patched_sym,
++				   bool data_too);
++
++/*
++ * For arm64 alternatives, the replacement instructions come immediately after
++ * the function.  Clone any such blocks of instructions in place to preserve
++ * their offsets relative to the function in case they have hard-coded PC
++ * relative branches.
++ */
++static int clone_inline_alternatives(struct elfs *e, struct symbol *patched_sym)
++{
++	struct symbol *next;
++
++	if (!__is_defined(ARCH_HAS_INLINE_ALTS) || !is_func_sym(patched_sym))
++		return 0;
++
++	next = patched_sym;
++	sec_for_each_sym_continue(patched_sym->sec, next) {
++		if (next->offset < (patched_sym->offset + patched_sym->len) ||
++		    is_mapping_sym(next))
++			continue;
++		if (!next->fake)
++			break;
++		next->unalign = 1;
++		if (!clone_symbol(e, next, true))
++			return -1;
++	}
++
++	return 0;
++}
++
+ /*
+  * Copy a symbol to the output object, optionally including its data and
+  * relocations.
+@@ -1125,7 +1157,13 @@ static struct symbol *clone_symbol(struct elfs *e, struct symbol *patched_sym,
+ 	if (!__clone_symbol(e->out, patched_sym, data_too))
+ 		return NULL;
+ 
+-	if (data_too && clone_sym_relocs(e, patched_sym))
++	if (!data_too || is_undef_sym(patched_sym))
++		return patched_sym->clone;
++
++	if (clone_sym_relocs(e, patched_sym))
++		return NULL;
++
++	if (clone_inline_alternatives(e, patched_sym))
+ 		return NULL;
+ 
+ 	return patched_sym->clone;
+@@ -1635,7 +1673,7 @@ static int clone_reloc_klp(struct elfs *e, struct reloc *patched_reloc,
+ 	memset(&klp_reloc, 0, sizeof(klp_reloc));
+ 
+ 	klp_reloc.type = reloc_type(patched_reloc);
+-	if (!elf_add_data(e->out, klp_relocs, &klp_reloc, sizeof(klp_reloc)))
++	if (!elf_add_data(e->out, klp_relocs, &klp_reloc, sizeof(klp_reloc), true))
+ 		return -1;
+ 
+ 	/* klp_reloc.offset */
+@@ -2214,7 +2252,7 @@ static int create_klp_sections(struct elfs *e)
+ 		return -1;
+ 
+ 	/* allocate klp_object_ext */
+-	obj_data = elf_add_data(e->out, obj_sec, NULL, obj_size);
++	obj_data = elf_add_data(e->out, obj_sec, NULL, obj_size, true);
+ 	if (!obj_data)
+ 		return -1;
+ 
+@@ -2249,7 +2287,7 @@ static int create_klp_sections(struct elfs *e)
+ 			continue;
+ 
+ 		/* allocate klp_func_ext */
+-		func_data = elf_add_data(e->out, funcs_sec, NULL, func_size);
++		func_data = elf_add_data(e->out, funcs_sec, NULL, func_size, true);
+ 		if (!func_data)
+ 			return -1;
+ 
+@@ -2395,7 +2433,7 @@ static int copy_import_ns(struct elfs *e)
+ 			}
+ 		}
+ 
+-		if (!elf_add_data(e->out, out_sec, import_ns, strlen(import_ns) + 1))
++		if (!elf_add_data(e->out, out_sec, import_ns, strlen(import_ns) + 1, true))
+ 			return -1;
+ 	}
+ 
+diff --git a/tools/objtool/klp-symid.c b/tools/objtool/klp-symid.c
+index b19f76dff13e9..1bdb8e4516e8f 100644
+--- a/tools/objtool/klp-symid.c
++++ b/tools/objtool/klp-symid.c
+@@ -96,7 +96,7 @@ int klp_create_symid_sections(struct objtool_file *file)
+ 	if (!sec)
+ 		return -1;
+ 
+-	symids = elf_add_data(elf, sec, NULL, nr * sizeof(struct klp_symid));
++	symids = elf_add_data(elf, sec, NULL, nr * sizeof(struct klp_symid), true);
+ 	if (!symids)
+ 		return -1;
+ 
 -- 
 2.56.1
 
