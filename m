@@ -2,68 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1816B606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20773606A331
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jirVPel/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkaio0b+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U+4jNLHA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFcRSx6n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wFlFy+mj3mC0YDtqQLpLogtfE0OQG1UGNKWycgbwRRU=; b=jirVPel/Jlo8dV
-	2HwwuBAoyQvz1yjDuD6YlQWM/cfKrA+zS/Y8NJ3i3KsGlVRCtPxpcwFKy2zyfn/X/2DJPJIfdJzDu
-	DTaJS2UrjGVVn2EMQ06gf+EZ5PWbrpzWyXrh2xlBydkU1cHaLEKQ6jsbgnLVZfWDbYn10iN1kvBei
-	Nvt6UyvOC4G6Hu/pi/1tKh2KCLrOVS/wMWCeKOR5kKutfqtcd5jl6z1bGVEbqBZSScQOqI4CRG/GL
-	Uqv8K0V635PCVPe6FKhBsTnpbZ0noCUQ3y2qkyRyti2NCM8yGcdnq+t+DihZDkNyHiTGayIQ0r+J+
-	Ks/oteTtma6H7/XOwf1Q==;
+	List-Owner; bh=IJbgkhOmeYB4stPsuh64L4t23ZSjMK9QHG1HDwc50go=; b=U+4jNLHAzcJJMD
+	7WbDgOkFWYMZigizJ91nG2OCl+nbr0yz0MOnSDWe9LIoSkjsSSUeTW6T4bbXoijSE8ng00fBweEiv
+	p7BRbf7SYFhQ/YE3wk0gDGzjYLcDRtAnb1FU3khvsrlJQVsKpcUu0RNJeNxkkMYhJmcFEQk8NYDJO
+	gKPf42aqz9FVkg0QxMTPA+LmNTN1mhomb9LR5pyX5n2ECrmCgoJL9L1WT1BY331AGi93IciVAGOTo
+	nPyH76hL0z6slRQwJL9vs5hVuQ5sVVuTixPE1125SOTt3mOfwXibXnoE8brHNGE35bZtwW6yNXcHh
+	q305PD9mQ4gGHtYaSkzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7px-000000081vS-3OgV;
-	Mon, 14 Dec 2026 15:19:37 +0000
+	id 1xd7py-000000081wd-1Hvl;
+	Mon, 14 Dec 2026 15:19:38 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7ov-000000081av-2K54
+	id 1xd7p8-000000081hT-0tYX
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:18:33 +0000
+	Mon, 14 Dec 2026 15:18:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 496934367B;
-	Mon, 14 Dec 2026 15:18:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB5A1F01570;
-	Mon, 14 Dec 2026 15:18:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F287545066;
+	Mon, 14 Dec 2026 15:18:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8236A1F0156B;
+	Mon, 14 Dec 2026 15:18:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261513;
-	bh=wFlFy+mj3mC0YDtqQLpLogtfE0OQG1UGNKWycgbwRRU=;
+	s=k20260515; t=1797261525;
+	bh=IJbgkhOmeYB4stPsuh64L4t23ZSjMK9QHG1HDwc50go=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mkaio0b+3Izxu5M6R92WE4PTO1WlYU2kJintiHviC0TPhbg/Qc56j1Yy4fUnGj7Xl
-	 NW3HnH4ULXO2ZcFIIK7+LT5gRFyQ+a2LHAvTZecIM4p70+l1yrvJ42IBY1y9JaEXhY
-	 z7LB1ShUO5NAISjNxH5avpqkIcbCH1DQhnlYt2/40AvMvcsD3oeZxfXD+qVnNk3271
-	 Hw9fvKQ2Lg55/cA9OKo/gEKqshQoKYAyyT7wHJBaup1fgJlMqio0HcA0L17YNEcjAk
-	 V9t/WJX9mlK8DQRBHE8N8O98Jqou6CFCIqOZs8i4NgKvP//3d0pHw0jCrDS/3qhzm6
-	 tGxebUhxfNurg==
+	b=cFcRSx6n2RSnoe/2yHeZX/HiCXm/62DQ+zs5hn4CmlKxWg+dlrHdqb/n6qQd8+7JZ
+	 veVnCvbo8ZxPuQunYbW0xBE38YEDl0LwkH753p9AgLyYcsAiM52abgE9yf1wzut+TM
+	 uLg9lf2svY6uhKM6alLIJsLi57Xr45XNhpi0kXba6HO7i4HkwSLs9okCuVGVXgb4tC
+	 o1HsMzD+XNS9i+XfRjh27otpaTJQwy0+gjzj75gXxPTQPNwLnj5D/K3O7lBvOHr+z+
+	 fRsbk+kAEaiTw4I2qlXk+dSjfBP3UwLph28tZafkZS5JSv0AWzJpuH2gxs1cHqAiYx
+	 nJdDJ+ilxGk/g==
 From: Will Deacon <will@kernel.org>
-To: iommu@lists.linux.dev,
-	Rob Clark <robin.clark@oss.qualcomm.com>
+To: Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Xuheng Li <xuheng@cs.columbia.edu>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	freedreno@lists.freedesktop.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Mostafa Saleh <smostafa@google.com>,
 	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Robin Murphy <robin.murphy@arm.com>
-Subject: Re: [PATCH 0/2] iommu/qcom+msm: Use identity domain for display/GPU
-Date: Mon, 14 Dec 2026 15:17:05 +0000
-Message-ID: <179725181517.344239.3629707910087543482.b4-ty@kernel.org>
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v2] iommu/arm-smmu-v3: Invalidate a new level-1 stream table descriptor
+Date: Mon, 14 Dec 2026 15:17:09 +0000
+Message-ID: <179724955660.322018.212562909212699569.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261029212344.346069-1-robin.clark@oss.qualcomm.com>
-References: <20261029212344.346069-1-robin.clark@oss.qualcomm.com>
+In-Reply-To: <20261110-smmu-l1std-cfgi-v2-1-dabcae9a593c@cs.columbia.edu>
+References: <20261110-smmu-l1std-cfgi-v2-1-dabcae9a593c@cs.columbia.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -86,28 +84,23 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 29 Oct 2026 14:23:41 -0700, Rob Clark wrote:
-> Similar to what is already done in arm-smmu-qcom, match display and GPU
-> compatible strings to pick identity domain type for them.
+On Tue, 10 Nov 2026 15:16:19 +0000, Xuheng Li wrote:
+> arm_smmu_init_l2_strtab() allocates a level-2 stream table when the first
+> master in its range is added, and makes the level-1 descriptor valid. It
+> issues no invalidation, and the attach that follows sends only the leaf
+> form of CMD_CFGI_STE.
 > 
-> So far, we have an "evil twin" domain kicking around after drm/msm
-> attaches it's own domain.  Until now, that has been relatively harmless.
-> But it becomes a problem with [1] when we start using sg_dma_len()/
-> sg_dma_address() for setting up mappings.  Which is required to avoid
-> problems with CONFIG_DMABUF_DEBUG (dma_buf_wrap_sg_table()).
+> IHI 0070 5.1.1 requires the non-leaf form of CMD_CFGI_STE when an L1STD
+> changes, including when an inactive descriptor with Span == 0 becomes
+> active. An SMMU that cached the inactive descriptor can keep terminating
+> the master's transactions as if its StreamID were invalid.
 > 
 > [...]
 
-Argh, this caused me quite some grief as it conflicts with ("iommu/qcom:
-Use identity default domains for the MSM GPU and display") by adding the
-same stuff in a different part of the file. You even reviewed that one :/
+Applied to iommu (arm/smmu/updates), thanks!
 
-Anyway, I think I untangled it all after running into the build failure.
-
-Applied SMMU change to iommu (arm/smmu/updates), thanks!
-
-[1/2] iommu/qcom: Use identity domain for GPU and display
-      https://git.kernel.org/iommu/c/76c5490c99a7
+[1/1] iommu/arm-smmu-v3: Invalidate a new level-1 stream table descriptor
+      https://git.kernel.org/iommu/c/074498002da6
 
 Cheers,
 -- 
