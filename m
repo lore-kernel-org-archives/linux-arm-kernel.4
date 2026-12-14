@@ -2,64 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED99606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE13606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yNoEy68S;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ioK/5fld
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uLBXGh7o;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=oKhJWqJX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ILcYe14l5yyBzaYqgXcz5oNi8DJ9LSlHuKzuImhvgfA=; b=yNoEy68SZ/ji2Q
-	fsiXoFhvzYqgaU5eMR/jtkexqbPm2tl4EZi/vbGrak5FxLVcb5U9geegsXypfo3uNAGSx9u/mqBvp
-	XXVfHW7CRKV2aUjGfPxS09SfKDhtVakA7GtEIeoUikr6t4ZnwQnMMIYbr6W0Z1swVeZr4EgnjNFN3
-	VGTFQbUWnaAZikjJzRpeKtSwpJBAwPPJSBWiGhjBXts38pgvIQUIqS5dwn3NVt519mSAus2ZE8qpv
-	W0G8WjbTgklnoJj5m/vWIvO0HaUOfyD7gpw+GYl1j4krqMCXtEuc55Re3/7yscGiQRjS2m9+XZ/iY
-	Dpsox42WRlEJfI2coVoQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=kwZxBVgFeCKmPriMQDJvercigdr//X6gjSyi0UlVJnU=; b=uLBXGh7oWGb0WE+jXoVvDSvIjm
+	TkTfq80tYkI+GzZIJ3VWzUxL969xkYTh8kJFN+R7UAsWkcXuaSW2WUON7uU3t2L7Fi04RZHkCPuC5
+	cnyHNqDwpdWGXppo8vRYb8Ddc2I+L2Xl5P6T9kC4ITxsXfOk6fqVjGhUJ/frPqbLuu6kFod5UoB1X
+	3Oy9Vw/rCqyhG6wiJoS7mqPSX00NjlAeClGZQidFm8jxqBv8Xexq8VcaavWP0D5eJ1F0Hi1+ybxa6
+	vUSnGPiZrOnm2td3EH5ta4uEKmexgnmgXVjG80SyOmhKe3DdiwzXfr+YyH/CmpLRK7IirpiHIgFoN
+	7Cb+05Hw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4eP-00000007R1o-0f5O;
-	Mon, 14 Dec 2026 11:55:29 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4eM-00000007R1G-26SW
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 11:55:28 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F12A1143D;
-	Mon, 14 Dec 2026 03:55:22 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.92.49])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D73323F632;
-	Mon, 14 Dec 2026 03:55:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797249325; bh=blEMxjt2p70qJ2d7EZM9gwcmzncDDJGI16foOQAgmkc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ioK/5fld6H7NW08Nf/fKg2VtKQmGukZEC9Tf4Vlgndn3auAyHicnp2W0Ia77P8m7T
-	 VMBwH44YKeBd8pFpim7MKc68BxdA9xPPkRGKgKmjFvdJ+kupEPqDGmfcCY71TTLKxA
-	 Don4M18QFSX19Nxai7CE2alBjilLkx6yMtfggaVo=
-Message-ID: <7370fe25-b780-4468-996c-d5ba7aa2c5a5@arm.com>
-Date: Mon, 14 Dec 2026 11:55:21 +0000
+	id 1xd4i0-00000007RFE-2pis;
+	Mon, 14 Dec 2026 11:59:12 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd4hx-00000007RDt-2Ivf;
+	Mon, 14 Dec 2026 11:59:10 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797249547;
+	bh=mFA+F7G7zaSrzurFR52P5paM2RVtqlVgqtVgmGTfzJM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=oKhJWqJXQn510SXJhLom61S9YlofwJzDHZRs1ABiCHXspDSuEbkgTyRiWbaVQfGw9
+	 lWqMkwZSggvauoj9D+bXmcdQBTZbdMfVuCyqeQhkLQDaQn2jefaULRZRVuydaL75fp
+	 CsPQGBxYROf0dolWC96+HtvPncn6/Db+vhoNAtcG93Nxd9Vp87nQiRFZ6dpkipkdPF
+	 uS8K6+bC2CWt7867trg97TkqaGENGOHByPRZqB5uW+c5TxLdYRzmOIh00bWcMUrVQk
+	 g9C7Ze5dl/CirsuZRSV4v0G1Ff1Bx/rSq40+PWjrndyOxTvcrAwMm3tz/T6sVnuxYE
+	 ab/3C5HWI+VLA==
+Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A954C17E034E;
+	Mon, 14 Dec 2026 12:59:06 +0100 (CET)
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: tglx@kernel.org
+Cc: radu@rendec.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-hardening@vger.kernel.org,
+	kernel@collabora.com
+Subject: [PATCH v2 0/2] Introduce MediaTek VDisp Interrupt Crossbar driver
+Date: Mon, 14 Dec 2026 12:59:00 +0100
+Message-ID: <20261214115902.1974147-1-angelogioacchino.delregno@collabora.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: arm_mpam: memory-side bandwidth QoS questions
-To: leeonion.muyu@gmail.com, James Morse <james.morse@arm.com>
-Cc: Reinette Chatre <reinette.chatre@intel.com>,
- Fenghua Yu <fenghuay@nvidia.com>, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <20261209113209.2440430-1-leeonion.muyu@gmail.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261209113209.2440430-1-leeonion.muyu@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_035526_646532_F1707A97 
-X-CRM114-Status: GOOD (  35.02  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261214_035909_752236_FF8D910A 
+X-CRM114-Status: GOOD (  13.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,133 +82,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ping,
-
-On 09/12/2026 11:32, leeonion.muyu@gmail.com wrote:
-> From: Ping Li <leeonion.muyu@gmail.com>
-> 
-> Hi Ben, Hi James,
-> 
-> Four questions about resctrl's memory bandwidth interfaces and
-> tooling, from a platform we are bringing up with five DSU clusters
-> (each with its own L3) and ten DDR-side QoS MSCs (memory-side).
-> The real DRAM bandwidth is around 600GB/s; each DDR MSC sits on an
-> interconnect port whose theoretical maximum is 512GB/s, and traffic
-> spreads roughly evenly across the ten ports.
-> 
-> 1. MBA granularity through resctrl
-> 
-> MPAM's MBW_MAX is a 16-bit fraction of the bandwidth at the MSC's
-> location, but resctrl's MBA schema is a percentage, so the finest
-> step userspace can express is 1%. On our platform this is coarse in
-> absolute terms: one schemata step fans out to all ten MSCs and
-> represents 1% of each port's theoretical maximum, i.e.
-> 512GB/s * 1% * 10 = 51.2GB/s - about a twelfth of the real
-> bandwidth budget.
-> 
-> We understand the percentage ABI is x86 heritage, and on x86 mba_sc
-> gives userspace an absolute MB/s target by steering the same
-> percentage knob underneath - the driver does not enable it for MPAM
-> today. Is finer granularity, or an absolute bandwidth target, for
-> memory-side resources something that has been discussed or planned?
-
-Finer granularity, yes. Reinette's Generic Schemata Changes[1] introduce a native control mode where the precision is
-that of the hardware. For MPAM the native MB_L3_MAX control will be a more precise version of MB.
-
-For absolute bandwidth there's a series[2] but not sure if this is useful enough to justify inclusion yet. Please let me
-know if you have view.
-
-> 
-> 2. The MBM overflow worker period
-> 
-> Our monitors are 44-bit. A 31-bit monitor at 10GB/s wraps well
-> within the 1s period, so the worker is clearly needed there. For
-> 44-bit the wrap interval depends on the traffic rate: about 29
-> minutes at 10GB/s, but only ~34s at the 512GB/s port maximum, so
-> the largest safe period has to be derived from the worst case
-> rather than the expected rate - for our hardware that would be
-> ~10s, a 10x improvement rather than 30 minutes. For 63-bit
-> counters, 2^63 bytes is about 200 days even at the port maximum,
-> so the overflow worker cannot serve any purpose. Since the sticky
-> OFLOW_STATUS bit only reports "at least one overflow since the last
-> clear", whatever period is chosen has to stay a safe fraction of
-> the worst-case wrap interval for the counter width.
-> 
-> Is making the overflow worker's period depend on the counter width
-> something you would consider - a longer period for 44-bit monitors,
-> and no worker at all for 63-bit ones?
-
-Hmmm, I'd certainly consider having them off for 63bit monitors. I'm not keen on an automatic lengthening on the period
-for 44-bit monitors although maybe some way of having the user configure the period would be ok. I'm also happy to have
-support for overflow interrupts in the driver with the overflow handler off.
-
-> 
-> 3. User-space tooling
-> 
-> On x86, intel-cmt-cat's pqos provides a friendly interface over
-> resctrl: monitoring views per core and per process, and allocation
-> control. 
-
-What's stopping this work on arm64?
-
-On arm64 we are not aware of an equivalent - today we
-> read the mon_data files with scripts. The kernel's resctrl
-> selftests have grown some architecture guards but still assume
-> CLFLUSH and CPUID in places, so they do not run on arm64 as-is
-> either. 
-
-Richard has been doing some work to stop requiring the CLFLUSH and CPUID e.g [3].
-
-Are there plans for user-space tooling for MPAM systems,
-> whether porting the existing tests and tools or something new?
-
-I'm not aware of any non-test tooling plans. It would be good to improve the testing. I intend to do some work in that
-direction but mainly on the kunittest side. There's a lot to do so any help is appreciated. One particular gap in the
-resctrl selftests is testing for the mbm assignment interface.
-
-> 
-> 4. Multiple DSUs and multiple DDR MSCs
-> 
-> We currently run a single-DSU, single-DDR-MSC bring-up
-> configuration, which works. From reading the code, as far as we
-> can tell the full topology is not supported today:
-> topology_matches_l3() requires each of a class's components to
-> have the same CPU mask as the corresponding L3, and
-> traffic_matches_l3() requires exactly one L3 for a
-> MPAM_CLASS_MEMORY ("There is more than one L3"). Neither
-> mpam_resctrl_pick_mba() nor mpam_resctrl_pick_counters() then
-> selects the DDR class, so neither the bandwidth limits nor the
-> monitoring would be exposed. We plan to verify this on hardware.
-> 
-> Is a multi-L3 system with memory-side MSCs within the intended
-> scope of MPAM's resctrl support?
-
-Yes but not quite yet. This will come from Fenghua's numa node support [4] which relies on Reinette's generic schemata
-changes[1].
+Changes in v2:
+ - Fixed structure members code style (tabs)
+ - Clarified description of return value of irq_mtk_vdisp_find_free_slot()
+ - Remvoed spinlocks from domain_alloc, domain_free
+ - Added check for nr_irqs != 1 in domain_alloc, domain_free
+ - Rewritten irq_mtk_vdisp_resume function
+ - Migrated to devm_irq_domain_instantiate()
+   - Now uses irq_domain_info's .init(), .exit() functions to register
+     and unregister syscore ops
+   - Moved interrupt selection registers zeroing and crossbar start
+     at domain init time
+   - Added disablement of crossbar at domain exit time
+ - Migrated to be a module_platform_driver
+ - Removed static irq_mtk_disp pointer as not needed anymore (and should
+   never been there in the first place anyway)
 
 
-[1] https://lore.kernel.org/all/b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com/
-[2] https://lore.kernel.org/all/20261130032447.3400694-1-ruanjinjie@huawei.com/
-[3] https://lore.kernel.org/all/20261114140108.36954-1-icheng@nvidia.com/
-[4] https://lore.kernel.org/all/20261109212427.1409204-1-fenghuay@nvidia.com/
+This adds support for the Interrupt Crossbar IP found in the multimedia
+portion of newer MediaTek SoCs, like the MT8196 Kompanio Ultra 910,
+MT6991 Dimensity 9400, MT8894 Genio Pro 5100 (as having exactly the
+same crossbar IP), and MT6993 Dimensity 9500 (which should have the
+same IP, but can't verify as I don't have this hardware, so this is
+effectively left out of the advertised support, but still saying it
+here for anyone potentially interested in that).
 
-Thanks,
+This crossbar is mainly used for routing interrupts from the Display
+Controller, but also supports some IRQs for the Media Data Path 3 IP
+and potentially others (especially on future SoCs).
 
-Ben
+The vdisp interrupt crossbar driver (and binding, as in, was used in
+a real and practically final devicetree) was tested on the MT8196/8894
+SoC, on an Acer Chromebook Plus Spin 514, and also on a MediaTek Genio
+Pro 5100 board.
 
-> 
-> Our understanding of MPAM and resctrl here is still incomplete - if
-> there are holes in the above, please point them out.
-> 
-> Thanks,
-> Ping
+AngeloGioacchino Del Regno (2):
+  dt-bindings: interrupt-controller: Add MediaTek VDisp IRQ Crossbar
+  irqchip: Add support for the MediaTek VDisp Interrupt Crossbar
+
+ .../mediatek,mt8196-vdisp-irq.yaml            |  55 +++
+ drivers/irqchip/Kconfig                       |  15 +
+ drivers/irqchip/Makefile                      |   1 +
+ drivers/irqchip/irq-mtk-vdisp.c               | 398 ++++++++++++++++++
+ 4 files changed, 469 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/interrupt-controller/mediatek,mt8196-vdisp-irq.yaml
+ create mode 100644 drivers/irqchip/irq-mtk-vdisp.c
+
+-- 
+2.56.1
 
 
