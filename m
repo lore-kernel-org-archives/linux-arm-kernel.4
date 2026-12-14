@@ -2,71 +2,138 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDA3606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 17:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF15606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 17:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mi2Dva24;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REkZ75pV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rdig3s/D;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C3ClgDK+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bhszOkyao41iYzVlzoQHIW7r8UdxnbjHIdK4TugKBr0=; b=mi2Dva242f8uNKvermMHGeleP3
-	dr5O9SzHVbTe5SuYlDfQTNDUx8H/3be0DQubbZmpxnb8ZZxD12yA91txvnf1MEQMHFAc15l0I3uT5
-	r9+v2z5c41Jdh5Ba5oU8Pw+N/yDaU4OzhLz6CNz0X8EvELF6Z8NB+8lXFvg9A0GJpDwdv0G8ZFAqs
-	FLyHpwuSa46xfCUOHBQAZTMlC1zVxT9bbzJASlMuCh7fgIhCrhtyNVG8lfLpqdr5z4AfeKAUrO1aX
-	2cCzzr0onp0wuD9hfFB1kVAC564KZwZIqqPU9OjMNJWOgWXey8l6x6COJJy156SXxi1oYhi4albkS
-	QQMeT+Iw==;
+	bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=; b=Rdig3s/DUHx2+ApR6fh3IWri9J
+	ckk8p710inD6aIvnOKTGZcwsDuONBBM5aRT6X9WZbuwtMpJM+Up6Pv/8QBoCpLMnxjqaAzvZIyzbd
+	w/8Yctj2P+6eyw/8EYtzSPtOXudEC7up0STkv2HU3VoJmwe8w0Z12gdsJszc5WGVRe/OzLeis938A
+	W2+cFlKdznKKusjF3T3DFN+MyDQVIGXkavDprtygxTgmssHnlA9Wk+F14ofR7uvjYS55HPetIg4Q5
+	gnKwRXN5VwXQ28PmYWWZ3NkG8F5TrMOP49DeW0gTmDmk0dZHjMFykoMWVb1b0slI3N79OxEYXR9m6
+	bZdtzPQA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9wF-00000008OAX-0xyv;
-	Mon, 14 Dec 2026 17:34:15 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xdA01-00000008ORY-0MRz;
+	Mon, 14 Dec 2026 17:38:09 +0000
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9wC-00000008O9x-1qaG
+	id 1xd9zx-00000008ORC-2TGa
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 17:34:14 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=bh
-	szOkyao41iYzVlzoQHIW7r8UdxnbjHIdK4TugKBr0=; b=REkZ75pVbbGczNchpj
-	q5636vGYWFhl31HBMGM7iry8iNmQKpt60Wif9uF1Qs9KFWtJx5rv3elfyRRh8yDk
-	ETGeprsch0sef8uZT5GcaRYOlZ1Qi4p+P5cZOOC9RPGHEKlM0huzw0lIKnCZUEqV
-	Hz6Mxu8K8Ntk7vyezzIRajtXk=
-Received: from iymb-virtual-machine.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHl_xsKCBrt2u7OA--.13278S4;
-	Tue, 15 Dec 2026 01:33:33 +0800 (CST)
-From: iymbai@163.com
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bai Yuanming <iymbai@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] arm64: hw_breakpoint: Fix single-stepping for per-cpu events
-Date: Tue, 15 Dec 2026 01:33:32 +0800
-Message-Id: <20261214173332.7-1-iymbai@163.com>
-X-Mailer: git-send-email 2.34.1
+	Mon, 14 Dec 2026 17:38:06 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=phWRa4QyLG/Xwx/dzteXWmDEQpe7KR4JwHeEOpL7kY3vTRbXlG5NLi+3gaQJv5SkCQ/9/ryil8yPFd5JqiLcxdvFsvESPXmg75Wb2Fxxiw97JCMCTBt4qICGXEX13w0tHofcgHWL2yv+ntvoZbDsj87yGql02gwfEx1LPekvVveq2FmE5Rcl56JiAQTzo5D4TVuAKZo8arBcpI30JVQqUhUfjav2xIaSt7Jx71ZDmSPAPxbH2mp/mMZ8II3d3WsHbSdfJMGHS3DQlMMNtxXSfKl8Lhz6IIWWh1yS2K2fLHnBmBZPDw4ztFASlOhnLETsecjOalqJTMEK0+RaYZzUeA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=;
+ b=vMCFa0Hm9CtHzVFXdmvsojQYkE+turkw96y6UY8+sTkCyNkqQDCSfuj27ad5d1AP8Pyq0Ox17zlzF71/IpzvkOPPRgGNcLjksd7ulvxaB1NjVVQkpPis9kz2qfhPHmdV//tM4ZXOEqZO/aXva7uSueQecSR0Danaa2G/ihhc4n7IN0r22vq8vDAWlVBbDO45m4gcVtPbHK3fQFXI0gxkpXEXka1ZIYc2jtyImm7+WrChrDdu80bm8wHy9fnbc9sA6jvKSOZtMQFCgsiR8fDt8iorwPPUDHt23quq9NCkXFarQNLJzXoVNP3M4ukk0+0UFfp4twMXTDxkMSJMrncK9g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=;
+ b=C3ClgDK+W0OGxG7MguJTzarkApvhPB6/n+wmVuzGH9VfJCmQX37r8rut2eqJuF1X5mWJ/qxmcKW6O0FD5vpPpMe9/PP8NqreKxZCFt0Fq1kxhPCPGESMtALwaLrz1TqoCaQGQSgSCj4rEm+Zn6M/MuWhCnSzOZNlR1bNw6biflqAn/q38R9ICn7a3OWXfFHkZ4HNjyV3okaifF3aIZKz9045CDKnmfTk9B882m8V4oFIgMmRByMtv9ahfKE5rqkebiDd3G2zHiAb9/KSNxuL41il/YLh5rw6t9o7c/KLCUHs4kuaBh9J4bfBKXcm7SeXUlraMb0jibSgF7A0zIxLqg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by OSKPR04MB11317.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 17:37:27 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 17:37:27 +0000
+Date: Mon, 14 Dec 2026 11:37:17 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Tomas Paukrt <tomaspaukrt@email.cz>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Radu Solea <radu.solea@nxp.com>,
+	Franck LENORMAND <franck.lenormand@nxp.com>,
+	Leonard Crestez <cdleonard@gmail.com>, linux-crypto@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/6] crypto: mxs-dcp - Process AES requests without a
+ kernel thread
+Message-ID: <ayApTbzJoreVfEJD@SMW015318>
+References: <20261213231310.397182-1-tomaspaukrt@email.cz>
+ <20261213231310.397182-5-tomaspaukrt@email.cz>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213231310.397182-5-tomaspaukrt@email.cz>
+X-ClientProxiedBy: PH8P221CA0031.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:346::7) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDHl_xsKCBrt2u7OA--.13278S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr45KF1ktr15CFy8JF47urg_yoW7Zrykpr
-	ZIvrnYyr4DGry29wnIvw1jyF13Cws7ZrW5KF1kt3yFy34Y9ry3WF4kW345JrW5Cr97Xa4Y
-	yrWjqFy8ZFWUZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEv38UUUUUU=
-X-CM-SenderInfo: xl1putrl6rljoofrz/xtbC+g0I12sgKG3yVQAA3B
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|OSKPR04MB11317:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4d63f1d7-0bd9-4c3f-98e6-537bcb281ff4
+request-id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
+X-MS-Office365-Filtering-Correlation-Id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|19092799006|23010399003|366016|56012099006|11063799006|4143699003|18002099003|22082099003|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: X5i2yRdShnhnMQ2OAYfaybdhNhAwS0ymAllUh80K+wjug+F2WSxw/Uh71UffteyOcLpZebKmeCqw5ROaEylKE7uzHyDz+Nrm8GZOWheyileCHYpEI5++WosjbOI66r+nvPs22E3LdKen4vX2ZaBY7ef3l6mkr9MiO1saqJPCXSD2lMqGHKEV/UoKcoIvSdluSZ1BIeyMf3w8GBebYubRqQD6XnlJjw6ZiwKC/Ku0h4Gby7wYjc/0mvwLzrcGU170Pb3w2vmKh8v8nQ5CLiB71Et4J43thd+w0v+G7CQuWLpxUq8jMd18/Z4i2DdZzrxF+JdDnp0/GswWdOf/VieKoaG9EITB0hsucCtoU5+wZeMFedaOkdwFgjdbrnQbBjy7t/A2xIbwpo+LlPY/q9odDOO1u3m1lY5PoSCEOxu42eRmqfjhuTw1Ae4xinFg1Iu0rYG8fMSkzDk6eVYjvaT5rILnmBJVmzEoMLEwaiL9hL5g6z/L0d+1LbiMQHCRFGcpejEH3OOEgo9yyC7dGqp7iHW6v7ZxeS8B57C+chSOzqjlQA9Q5fA69o5WWEhFqJReJ5ADrKY3WsKU6udIX9CYs2X4R0mLT1GhD1VmCvp1RRx+LNNSHQxdIcABHQd+5lBdr+izC+Wr3B4iVx+gAe7V+cbOrPuSzmvQHWMLar3ehCM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(19092799006)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?TpQu9vfo+QFfC+qgnGBTWpzhtBtqdSR6Sc4AXn48tLnpmi5QqAvPv6XkHLDs?=
+ =?us-ascii?Q?OZyyjoLWgf5jqIK7jqYdDWnWMSgaUwU/YcsfSu6xsqkYcMsv2Bt4+c9yvrmQ?=
+ =?us-ascii?Q?UPhPOOGE+Im7wGbyLiYWDC44Tjf+bGBTD37lyeM8Zm7pHkzjWgCX870xruzy?=
+ =?us-ascii?Q?T2V1CbkgrwMKTNYjGg32vXTyT5M8pvgBgqx6BrdnATcdgHHB8gbdF9QJp9qK?=
+ =?us-ascii?Q?MuIx9rvPNQj9oiO++3LT39Zsbgf+a4t40ZmAfD2Nemgw3Wh447rAgF3Lsz6L?=
+ =?us-ascii?Q?J+6iy7o2uXiKXN6YZrLL6ls3SvDamgv6hHhS+dJcfZnskQ4TvDUOGZdZd8uF?=
+ =?us-ascii?Q?24V6pXWxd0juGkaOIHkWqlBGq251P16fFCbe3X2PBhkNtwnP7GYbhjy+rmQU?=
+ =?us-ascii?Q?XTVAsB91GQnfp/RYRfZNbI4vPgodZXOXIp1tc127PmcgojkHpBZ/MTM2E/Qp?=
+ =?us-ascii?Q?OR88nm3wgvsaZVOZBnRC6s4wzPywjoVv7DGpP9saUzfUqNOd4Po79Q7qNPol?=
+ =?us-ascii?Q?08FhuZlggokOLGjUWs1phQowCCouAS4+3ypWAGN+eYePCAGAIjYXDApOur19?=
+ =?us-ascii?Q?oMbwv9skY6CPTzYPImlrny1SZAVJgB8tEdIOFJctwUC4jFkFSlf60j4fXkOU?=
+ =?us-ascii?Q?ZsJCXpv1PCtOiLJI/nwN2ii8BcBtCT60kfn9MwGEkacWT7Z7f6yClvc9z6Cw?=
+ =?us-ascii?Q?AGbhPTrXP3y16AsKUPhAkIkM41yGxmBBwkNFwjelyvCH//R44eLPtSJs6IHT?=
+ =?us-ascii?Q?LSR0yD3Ao+EeLA+qmDJfB8FAce48bkZTbacp5w3tJDUQ1IlsPhAw0fgpcU30?=
+ =?us-ascii?Q?wlH59mcNQEKwYUdnx67rTKWwYqMEPIup4dkLKzIHQARG2LdzzFqE1x8Jy+1B?=
+ =?us-ascii?Q?bccU+7q7dFHzs6jiGr5VJlUOmGSWfnkyVX+1ifE9y3QTFpivWmvQ1zpZaWdV?=
+ =?us-ascii?Q?qDGtUnfOeM5GdJ9DoEwiTsSiWHpY52zHBpO8SXHZK8Dcpl8BS/cVEKr2b1Xh?=
+ =?us-ascii?Q?LbSRJ7SgbBZz+mja/sjkAD6F+iNikqB1LOTY0oxEV6R0klRc3RX5a5jaSfUa?=
+ =?us-ascii?Q?H8grfaTltT0y1csuIdUnnMsmsMBs5tzPi7+RDjtewWpSTLoC0wOa4HHj0YC0?=
+ =?us-ascii?Q?cB+9zkr5387uvSBL8wfAiuSEj6mp3UtZQMm8wDDbbwVzFhonF2PlnAxEPLrm?=
+ =?us-ascii?Q?ZHeeKLoSPGNeAkhdNddiqbNueeWAMCG3fqDRp4GLLeP1w6tgSypZOROFsaHO?=
+ =?us-ascii?Q?vioel8JmsNGKS3qXQpGzLQl1qzEfUx1Xns+4WjCJpFuI7W04iXNDGhJXX0BV?=
+ =?us-ascii?Q?d+Q3Hbi9Gg0YMdw765OJWJ8iTJwNpOsluggL0xHEvgRXGpwZGPKzlFrRHGBm?=
+ =?us-ascii?Q?CdT0c4ONjEH7DKeStWDRWsQ2Atl6gVT5Xd8eI1NOZCiRS5gFVP3b0NHLiZyi?=
+ =?us-ascii?Q?yvClnTBlujO9q6+ZUlHghR4ccgCylBHeb4NWqeEqxqfqK3mn0xT71vuxJDRy?=
+ =?us-ascii?Q?/VYX2C8CFnvrjn/Wh/NNn+VzfxpQN6JsdH1wQ+qmpe2xhF3ldzU6RqLYEMB6?=
+ =?us-ascii?Q?s/24TpRf+K3i+pOhu0GUAn17fdezWgsCPPDZSLG8eo//fJJNSGVyD+fHjSe6?=
+ =?us-ascii?Q?MyxyHFjfyDhjYf8AsOEdTDn8sQV4+iWRzCijowJIj8TEh1nwz3S2uCTZKk8i?=
+ =?us-ascii?Q?3EEaBDwbrDjKCZamiUBU9FptbSYg2LOYvLooFZ8TjRXW8voxXBsmTYnESnBp?=
+ =?us-ascii?Q?kNoIMcchl7M4j7JccWep3NriWt6dbyAnMo5yHJeCtkLidK/hf8hb?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:37:26.9887
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 64UG+K8wJAw/IocY6ZLKf0dHxAsuad4xqWCWJ+Bp+zywbLJm8Nok+PZfd1iIgaGQgUE0ACVB5TwINvm6wPGKFz19e7zTXSZ5l1f3qSzjQJ887fQ+bbgtMwl8hIVChAhN
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR04MB11317
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_093412_952688_E16AF438 
-X-CRM114-Status: GOOD (  19.17  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_093805_655076_59692500 
+X-CRM114-Status: GOOD (  25.48  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,125 +144,76 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bai Yuanming <iymbai@163.com>
+On Mon, Dec 14, 2026 at 12:11:30AM +0100, Tomas Paukrt wrote:
+> [You don't often get email from tomaspaukrt@email.cz. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> Each AES request is handed over to the kernel thread of the AES channel,
+> which copies the data to the bounce buffer, starts the transfer, sleeps
+> until the interrupt arrives and completes the request. This costs at
+> least two context switches per transfer, and the hardware is idle while
+> the thread wakes up and prepares the next transfer.
+>
+> Start a request directly from the context of the caller if the channel
+> is idle, otherwise queue it. The interrupt handler only schedules a BH
+> work item, which processes the result of the transfer, starts the next
+> transfer of the channel and completes the request after the lock has
+> been released. A timer detects a lost interrupt after one second, as
+> before. The status of the channel is not cleared before each transfer
+> any more, as a channel does not recover from an error without a reset
+> of the block anyway.
+>
+> Prepare up to two transfers per channel in slots, which contain the
+> descriptor and the payload, so that the next transfer is started as
+> soon as the previous one has finished, before its result is processed.
+> The data is copied between the scatterlists and the bounce buffers with
+> scatter walks. Requests whose length is not a multiple of the block
+> size are rejected before they are queued.
+>
+> One lock protects all channels now. The hash channel still uses its
+> kernel thread. The block is reset when the driver is removed or the
+> probe fails, so that the hardware is stopped before the timer and the
+> work item are cancelled, and a failed probe clears the global pointer
+> to the device.
+>
+> Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
+> ---
+>  drivers/crypto/mxs-dcp.c | 586 ++++++++++++++++++++++++++-------------
+>  1 file changed, 389 insertions(+), 197 deletions(-)
+>
+> diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
+> index 25d3e5c1862d..e029864bf5e6 100644
+> --- a/drivers/crypto/mxs-dcp.c
+> +++ b/drivers/crypto/mxs-dcp.c
+> @@ -15,6 +15,8 @@
+>  #include <linux/platform_device.h>
+>  #include <linux/stmp_device.h>
+>  #include <linux/clk.h>
+> +#include <linux/timer.h>
+> +#include <linux/workqueue.h>
+>  #include <soc/fsl/dcp.h>
+>
+>  #include <crypto/aes.h>
+> @@ -28,6 +30,11 @@
+>  #define DCP_BUF_SZ     PAGE_SIZE
+>  #define DCP_SHA_PAY_SZ  64
+>
+> +/* Number of transfers prepared in advance for each channel. */
+> +#define DCP_NR_SLOTS   2
 
-Per-cpu kernel watchpoints (hw.target == NULL), created via
-perf_event_create_kernel_counter() with a custom overflow handler, receive
-no single-step recovery: every hit re-executes the watched instruction,
-pinning the task in an exception storm. perf_event_alloc() sets hw.target
-only when a task is supplied, so a NULL target marks a per-cpu event.
+why 2 here, I remember dcp support dymatic append new request.
 
-do_breakpoint() and watchpoint_report() only take a step for
-is_default_overflow_handler() -- the default overflow handler path, used
-by perf_event_open() and kernel counters without a custom callback.
-watchpoint_report() also steps when a kernel-mode uaccess hits an EL0
-watchpoint, since userspace cannot step that access. A custom overflow
-handler cannot perform the step itself: recovery needs private
-hw_breakpoint.c helpers, and perf core does not single-step breakpoint
-events.
+> +
+> +#define DCP_TIMEOUT    msecs_to_jiffies(1000)
+> +
 
-The in-tree samples/hw_breakpoint/data_breakpoint.c registers a per-cpu
-watchpoint via register_wide_hw_breakpoint() with a custom handler. On
-v6.19 (qemu-system-aarch64 TCG, -M virt, 2 CPUs), loading it with
-"insmod data_breakpoint.ko ksym=dirty_writeback_interval" (the default
-ksym=jiffies fails because __symbol_get() only accepts GPL-only symbols)
-and writing the watched kernel unsigned int via
-"echo 600 > /proc/sys/vm/dirty_writeback_centisecs" freezes PID 1: at
-least 14,640 handler reports were visible while printk dropped 6,799,364
-messages; the host timeout reaped the VM at 239.6 s, 208 s after the
-first hit. With the patch, the same write produces 3 hits, each followed
-by a managed single step, and returns.
+Need unit for macro
 
-A per-cpu counter module quantifies this. Unpatched, 1,738,484 watchpoint
-hits make no store progress, and the first "alive" marker appears only
-37.8 s after start--after our harness left its test sequence and entered
-teardown, so it is an artifact rather than recovery. Patched, 100,000
-stores complete in 3.3 s with 100,449 watchpoint hits (about 1.004 per
-store), each followed by a framework-managed single step. The unpatched
-PASS line is likewise a teardown artifact; the userspace default-handler
-control passes in both runs.
-
-The fix extends the default handler's stepping policy to per-cpu events:
-per-cpu events have no userspace/ptrace consumer to manage stepping, so the
-framework steps them. Per-task events (notably ptrace/GDB custom-handler
-breakpoints) keep their existing semantics, and default-handler events are
-unaffected.
-
-do_breakpoint() has the same gate and gets the same change, though it was
-not separately reproduced: hw_breakpoint_arch_parse() rejects per-task EL1
-breakpoints, so for custom-handler EL1 execute breakpoints the per-cpu case
-is the only reachable one and needs the same stepping. In
-do_watchpoint(), a later match overwrites step with '=' rather than OR-ing
-it; that pre-existing limitation is out of scope for this patch.
-
-A 2017 series by Pratyush Anand gated stepping on
-is_default_overflow_handler(bp) ||
-(!user_mode(regs) && bp->overflow_handler). It was not merged because
-changing the handler policy breaks userspace such as GDB, and Mark
-Rutland objected to keying on regs, suggesting an event flag. Keying on
-!hw.target instead keeps GDB's per-task events out of scope. A 2023
-BPF-only fix (d11a69873d9a, "hw_breakpoint: fix single-stepping when
-using bpf_overflow_handler") added uses_default_overflow_handler(),
-removed in 2024 by 76f6d5884582; current kernels are back to the gate
-whose current form (1879445dfa7b, v4.7) is an equivalent rename of the
-original !bp->overflow_handler test.
-
-For custom overflow handlers the gate is unchanged since v3.7. This patch
-is arm64-only; arch/arm has the same gate but is not addressed or
-reproduced here. It applies directly to v6.1 and v6.12; v6.6 still uses
-uses_default_overflow_handler() from the BPF fix, so its backport must
-replace is_default_overflow_handler() with that helper to avoid
-regressing BPF single-stepping.
-
-Fixes: 478fcb2cdb23 ("arm64: Debugging support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bai Yuanming <iymbai@163.com>
----
- arch/arm64/kernel/hw_breakpoint.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index ab76b36..5f6f2e5 100644
---- a/arch/arm64/kernel/hw_breakpoint.c
-+++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -655,7 +655,12 @@ void do_breakpoint(unsigned long esr, struct pt_regs *regs)
- 		perf_bp_event(bp, regs);
- 
- 		/* Do we need to handle the stepping? */
--		if (is_default_overflow_handler(bp))
-+		/*
-+		 * Per-cpu events (no task target) have no userspace/ptrace
-+		 * consumer to manage stepping, so the framework must step
-+		 * them as it does for the default handler.
-+		 */
-+		if (is_default_overflow_handler(bp) || !bp->hw.target)
- 			step = 1;
- unlock:
- 		rcu_read_unlock();
-@@ -732,7 +737,12 @@ static u64 get_distance_from_watchpoint(unsigned long addr, u64 val,
- static int watchpoint_report(struct perf_event *wp, unsigned long addr,
- 			     struct pt_regs *regs)
- {
--	int step = is_default_overflow_handler(wp);
-+	/*
-+	 * Per-cpu events (no task target) have no userspace/ptrace
-+	 * consumer to manage stepping, so the framework must step
-+	 * them as it does for the default handler.
-+	 */
-+	int step = is_default_overflow_handler(wp) || !wp->hw.target;
- 	struct arch_hw_breakpoint *info = counter_arch_bp(wp);
- 
- 	info->trigger = addr;
--- 
-1.8.3.1
-
+Frank
 
