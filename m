@@ -2,138 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF15606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 17:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B77C606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 17:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rdig3s/D;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C3ClgDK+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qcf7PZ7M;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN3p7bAq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=; b=Rdig3s/DUHx2+ApR6fh3IWri9J
-	ckk8p710inD6aIvnOKTGZcwsDuONBBM5aRT6X9WZbuwtMpJM+Up6Pv/8QBoCpLMnxjqaAzvZIyzbd
-	w/8Yctj2P+6eyw/8EYtzSPtOXudEC7up0STkv2HU3VoJmwe8w0Z12gdsJszc5WGVRe/OzLeis938A
-	W2+cFlKdznKKusjF3T3DFN+MyDQVIGXkavDprtygxTgmssHnlA9Wk+F14ofR7uvjYS55HPetIg4Q5
-	gnKwRXN5VwXQ28PmYWWZ3NkG8F5TrMOP49DeW0gTmDmk0dZHjMFykoMWVb1b0slI3N79OxEYXR9m6
-	bZdtzPQA==;
+	bh=C4KuaJJACd8UKmdlyetZVOdpVlUzGlTmZWM7QIlM0Pc=; b=qcf7PZ7MMRYel3U3OfFzkIYe7b
+	LIY8LFX9H8WlLsJgmDyOKyeIK1/oe7h93FLQIdWuJbsQk3Jc/NioDB8wCXCB+U60JWi0I1o+Z3JzW
+	rGb4s1dLI81rzXDMsE0dLngHHQX8Kc0nVsPC1fbsgONBKsQm2GndTPs/R+fu8qrTL0paG9sYiiFLT
+	XQ5ycowOznm3wQ7nKxGT/BSbRjsZh4gLJ5BbqMq2Wv0DXo0zIC2DKb7vPcRCrazl1LmUxJhlpZDV+
+	mwTOHw6iBlSb6fzfiTNDyAoU888FF7flq3Nz13Zl92fbiuZuSGZrWNqOtsP5HFrmV7l2TzGwQza71
+	TGWld/jQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdA01-00000008ORY-0MRz;
-	Mon, 14 Dec 2026 17:38:09 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xdA0G-00000008OU3-0moz;
+	Mon, 14 Dec 2026 17:38:24 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9zx-00000008ORC-2TGa
+	id 1xdA0F-00000008OTi-1c3K
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 17:38:06 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=phWRa4QyLG/Xwx/dzteXWmDEQpe7KR4JwHeEOpL7kY3vTRbXlG5NLi+3gaQJv5SkCQ/9/ryil8yPFd5JqiLcxdvFsvESPXmg75Wb2Fxxiw97JCMCTBt4qICGXEX13w0tHofcgHWL2yv+ntvoZbDsj87yGql02gwfEx1LPekvVveq2FmE5Rcl56JiAQTzo5D4TVuAKZo8arBcpI30JVQqUhUfjav2xIaSt7Jx71ZDmSPAPxbH2mp/mMZ8II3d3WsHbSdfJMGHS3DQlMMNtxXSfKl8Lhz6IIWWh1yS2K2fLHnBmBZPDw4ztFASlOhnLETsecjOalqJTMEK0+RaYZzUeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=;
- b=vMCFa0Hm9CtHzVFXdmvsojQYkE+turkw96y6UY8+sTkCyNkqQDCSfuj27ad5d1AP8Pyq0Ox17zlzF71/IpzvkOPPRgGNcLjksd7ulvxaB1NjVVQkpPis9kz2qfhPHmdV//tM4ZXOEqZO/aXva7uSueQecSR0Danaa2G/ihhc4n7IN0r22vq8vDAWlVBbDO45m4gcVtPbHK3fQFXI0gxkpXEXka1ZIYc2jtyImm7+WrChrDdu80bm8wHy9fnbc9sA6jvKSOZtMQFCgsiR8fDt8iorwPPUDHt23quq9NCkXFarQNLJzXoVNP3M4ukk0+0UFfp4twMXTDxkMSJMrncK9g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dWm0j2/WQLx08EJHEBMHeb7zoOpk1NT9t2YSZII72Io=;
- b=C3ClgDK+W0OGxG7MguJTzarkApvhPB6/n+wmVuzGH9VfJCmQX37r8rut2eqJuF1X5mWJ/qxmcKW6O0FD5vpPpMe9/PP8NqreKxZCFt0Fq1kxhPCPGESMtALwaLrz1TqoCaQGQSgSCj4rEm+Zn6M/MuWhCnSzOZNlR1bNw6biflqAn/q38R9ICn7a3OWXfFHkZ4HNjyV3okaifF3aIZKz9045CDKnmfTk9B882m8V4oFIgMmRByMtv9ahfKE5rqkebiDd3G2zHiAb9/KSNxuL41il/YLh5rw6t9o7c/KLCUHs4kuaBh9J4bfBKXcm7SeXUlraMb0jibSgF7A0zIxLqg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by OSKPR04MB11317.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 17:37:27 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 17:37:27 +0000
-Date: Mon, 14 Dec 2026 11:37:17 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Tomas Paukrt <tomaspaukrt@email.cz>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	Mon, 14 Dec 2026 17:38:23 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3E6F661B5E;
+	Mon, 14 Dec 2026 17:38:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCFD1F00936;
+	Mon, 14 Dec 2026 17:38:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797269901;
+	bh=C4KuaJJACd8UKmdlyetZVOdpVlUzGlTmZWM7QIlM0Pc=;
+	h=From:To:Cc:Subject:Date;
+	b=FN3p7bAqeZjcUuPdFQnWir16ChCVg5toe8+ToUzCzM1cbZ8cjRmjkVdxXqxpFM/Fq
+	 rvA8T1CH6yKH63QeN7Y5zn75KUQy2LRJxvfwpKYdHP9wmlsW1TEU27tthjO/gUxyv2
+	 uKOv6P1jk1GoJ0QMBe4raHSVJaqLpSqRqBlo8oXRad0ucDY/pFtNfKABucJZg5JImX
+	 PAT/b5s/T7CZlQIDWsXdtJUoLu8VfqriRrP/VxZlpNRY12rLPd2GdX2/OrYx895F9A
+	 W0DWmwwEuP3D3p//nzaNAphxggYc2HBc7v9xgs3TeYheQWK6XifIFxPc3CmroN9MIA
+	 OdrzXKxLfW8EQ==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Radu Solea <radu.solea@nxp.com>,
-	Franck LENORMAND <franck.lenormand@nxp.com>,
-	Leonard Crestez <cdleonard@gmail.com>, linux-crypto@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/6] crypto: mxs-dcp - Process AES requests without a
- kernel thread
-Message-ID: <ayApTbzJoreVfEJD@SMW015318>
-References: <20261213231310.397182-1-tomaspaukrt@email.cz>
- <20261213231310.397182-5-tomaspaukrt@email.cz>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213231310.397182-5-tomaspaukrt@email.cz>
-X-ClientProxiedBy: PH8P221CA0031.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:346::7) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	netdev@vger.kernel.org,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	LABBE Corentin <clabbe.montjoie@gmail.com>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>
+Subject: [PATCH net 0/6] net: stmmac: Fix DMA threshold mode and TX underflow handling
+Date: Tue, 15 Dec 2026 01:38:08 +0800
+Message-ID: <20261214173815.1457826-1-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|OSKPR04MB11317:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4d63f1d7-0bd9-4c3f-98e6-537bcb281ff4
-request-id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
-X-MS-Office365-Filtering-Correlation-Id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|19092799006|23010399003|366016|56012099006|11063799006|4143699003|18002099003|22082099003|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: X5i2yRdShnhnMQ2OAYfaybdhNhAwS0ymAllUh80K+wjug+F2WSxw/Uh71UffteyOcLpZebKmeCqw5ROaEylKE7uzHyDz+Nrm8GZOWheyileCHYpEI5++WosjbOI66r+nvPs22E3LdKen4vX2ZaBY7ef3l6mkr9MiO1saqJPCXSD2lMqGHKEV/UoKcoIvSdluSZ1BIeyMf3w8GBebYubRqQD6XnlJjw6ZiwKC/Ku0h4Gby7wYjc/0mvwLzrcGU170Pb3w2vmKh8v8nQ5CLiB71Et4J43thd+w0v+G7CQuWLpxUq8jMd18/Z4i2DdZzrxF+JdDnp0/GswWdOf/VieKoaG9EITB0hsucCtoU5+wZeMFedaOkdwFgjdbrnQbBjy7t/A2xIbwpo+LlPY/q9odDOO1u3m1lY5PoSCEOxu42eRmqfjhuTw1Ae4xinFg1Iu0rYG8fMSkzDk6eVYjvaT5rILnmBJVmzEoMLEwaiL9hL5g6z/L0d+1LbiMQHCRFGcpejEH3OOEgo9yyC7dGqp7iHW6v7ZxeS8B57C+chSOzqjlQA9Q5fA69o5WWEhFqJReJ5ADrKY3WsKU6udIX9CYs2X4R0mLT1GhD1VmCvp1RRx+LNNSHQxdIcABHQd+5lBdr+izC+Wr3B4iVx+gAe7V+cbOrPuSzmvQHWMLar3ehCM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(19092799006)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?TpQu9vfo+QFfC+qgnGBTWpzhtBtqdSR6Sc4AXn48tLnpmi5QqAvPv6XkHLDs?=
- =?us-ascii?Q?OZyyjoLWgf5jqIK7jqYdDWnWMSgaUwU/YcsfSu6xsqkYcMsv2Bt4+c9yvrmQ?=
- =?us-ascii?Q?UPhPOOGE+Im7wGbyLiYWDC44Tjf+bGBTD37lyeM8Zm7pHkzjWgCX870xruzy?=
- =?us-ascii?Q?T2V1CbkgrwMKTNYjGg32vXTyT5M8pvgBgqx6BrdnATcdgHHB8gbdF9QJp9qK?=
- =?us-ascii?Q?MuIx9rvPNQj9oiO++3LT39Zsbgf+a4t40ZmAfD2Nemgw3Wh447rAgF3Lsz6L?=
- =?us-ascii?Q?J+6iy7o2uXiKXN6YZrLL6ls3SvDamgv6hHhS+dJcfZnskQ4TvDUOGZdZd8uF?=
- =?us-ascii?Q?24V6pXWxd0juGkaOIHkWqlBGq251P16fFCbe3X2PBhkNtwnP7GYbhjy+rmQU?=
- =?us-ascii?Q?XTVAsB91GQnfp/RYRfZNbI4vPgodZXOXIp1tc127PmcgojkHpBZ/MTM2E/Qp?=
- =?us-ascii?Q?OR88nm3wgvsaZVOZBnRC6s4wzPywjoVv7DGpP9saUzfUqNOd4Po79Q7qNPol?=
- =?us-ascii?Q?08FhuZlggokOLGjUWs1phQowCCouAS4+3ypWAGN+eYePCAGAIjYXDApOur19?=
- =?us-ascii?Q?oMbwv9skY6CPTzYPImlrny1SZAVJgB8tEdIOFJctwUC4jFkFSlf60j4fXkOU?=
- =?us-ascii?Q?ZsJCXpv1PCtOiLJI/nwN2ii8BcBtCT60kfn9MwGEkacWT7Z7f6yClvc9z6Cw?=
- =?us-ascii?Q?AGbhPTrXP3y16AsKUPhAkIkM41yGxmBBwkNFwjelyvCH//R44eLPtSJs6IHT?=
- =?us-ascii?Q?LSR0yD3Ao+EeLA+qmDJfB8FAce48bkZTbacp5w3tJDUQ1IlsPhAw0fgpcU30?=
- =?us-ascii?Q?wlH59mcNQEKwYUdnx67rTKWwYqMEPIup4dkLKzIHQARG2LdzzFqE1x8Jy+1B?=
- =?us-ascii?Q?bccU+7q7dFHzs6jiGr5VJlUOmGSWfnkyVX+1ifE9y3QTFpivWmvQ1zpZaWdV?=
- =?us-ascii?Q?qDGtUnfOeM5GdJ9DoEwiTsSiWHpY52zHBpO8SXHZK8Dcpl8BS/cVEKr2b1Xh?=
- =?us-ascii?Q?LbSRJ7SgbBZz+mja/sjkAD6F+iNikqB1LOTY0oxEV6R0klRc3RX5a5jaSfUa?=
- =?us-ascii?Q?H8grfaTltT0y1csuIdUnnMsmsMBs5tzPi7+RDjtewWpSTLoC0wOa4HHj0YC0?=
- =?us-ascii?Q?cB+9zkr5387uvSBL8wfAiuSEj6mp3UtZQMm8wDDbbwVzFhonF2PlnAxEPLrm?=
- =?us-ascii?Q?ZHeeKLoSPGNeAkhdNddiqbNueeWAMCG3fqDRp4GLLeP1w6tgSypZOROFsaHO?=
- =?us-ascii?Q?vioel8JmsNGKS3qXQpGzLQl1qzEfUx1Xns+4WjCJpFuI7W04iXNDGhJXX0BV?=
- =?us-ascii?Q?d+Q3Hbi9Gg0YMdw765OJWJ8iTJwNpOsluggL0xHEvgRXGpwZGPKzlFrRHGBm?=
- =?us-ascii?Q?CdT0c4ONjEH7DKeStWDRWsQ2Atl6gVT5Xd8eI1NOZCiRS5gFVP3b0NHLiZyi?=
- =?us-ascii?Q?yvClnTBlujO9q6+ZUlHghR4ccgCylBHeb4NWqeEqxqfqK3mn0xT71vuxJDRy?=
- =?us-ascii?Q?/VYX2C8CFnvrjn/Wh/NNn+VzfxpQN6JsdH1wQ+qmpe2xhF3ldzU6RqLYEMB6?=
- =?us-ascii?Q?s/24TpRf+K3i+pOhu0GUAn17fdezWgsCPPDZSLG8eo//fJJNSGVyD+fHjSe6?=
- =?us-ascii?Q?MyxyHFjfyDhjYf8AsOEdTDn8sQV4+iWRzCijowJIj8TEh1nwz3S2uCTZKk8i?=
- =?us-ascii?Q?3EEaBDwbrDjKCZamiUBU9FptbSYg2LOYvLooFZ8TjRXW8voxXBsmTYnESnBp?=
- =?us-ascii?Q?kNoIMcchl7M4j7JccWep3NriWt6dbyAnMo5yHJeCtkLidK/hf8hb?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2e2fc5f7-0246-42a5-7dde-08df5a08eb84
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:37:26.9887
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 64UG+K8wJAw/IocY6ZLKf0dHxAsuad4xqWCWJ+Bp+zywbLJm8Nok+PZfd1iIgaGQgUE0ACVB5TwINvm6wPGKFz19e7zTXSZ5l1f3qSzjQJ887fQ+bbgtMwl8hIVChAhN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR04MB11317
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_093805_655076_59692500 
-X-CRM114-Status: GOOD (  25.48  )
-X-Spam-Score: 0.0 (/)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,76 +78,126 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 12:11:30AM +0100, Tomas Paukrt wrote:
-> [You don't often get email from tomaspaukrt@email.cz. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> Each AES request is handed over to the kernel thread of the AES channel,
-> which copies the data to the bounce buffer, starts the transfer, sleeps
-> until the interrupt arrives and completes the request. This costs at
-> least two context switches per transfer, and the hardware is idle while
-> the thread wakes up and prepares the next transfer.
->
-> Start a request directly from the context of the caller if the channel
-> is idle, otherwise queue it. The interrupt handler only schedules a BH
-> work item, which processes the result of the transfer, starts the next
-> transfer of the channel and completes the request after the lock has
-> been released. A timer detects a lost interrupt after one second, as
-> before. The status of the channel is not cleared before each transfer
-> any more, as a channel does not recover from an error without a reset
-> of the block anyway.
->
-> Prepare up to two transfers per channel in slots, which contain the
-> descriptor and the payload, so that the next transfer is started as
-> soon as the previous one has finished, before its result is processed.
-> The data is copied between the scatterlists and the bounce buffers with
-> scatter walks. Requests whose length is not a multiple of the block
-> size are rejected before they are queued.
->
-> One lock protects all channels now. The hash channel still uses its
-> kernel thread. The block is reset when the driver is removed or the
-> probe fails, so that the hardware is stopped before the timer and the
-> work item are cancelled, and a failed probe clears the global pointer
-> to the device.
->
-> Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
-> ---
->  drivers/crypto/mxs-dcp.c | 586 ++++++++++++++++++++++++++-------------
->  1 file changed, 389 insertions(+), 197 deletions(-)
->
-> diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-> index 25d3e5c1862d..e029864bf5e6 100644
-> --- a/drivers/crypto/mxs-dcp.c
-> +++ b/drivers/crypto/mxs-dcp.c
-> @@ -15,6 +15,8 @@
->  #include <linux/platform_device.h>
->  #include <linux/stmp_device.h>
->  #include <linux/clk.h>
-> +#include <linux/timer.h>
-> +#include <linux/workqueue.h>
->  #include <soc/fsl/dcp.h>
->
->  #include <crypto/aes.h>
-> @@ -28,6 +30,11 @@
->  #define DCP_BUF_SZ     PAGE_SIZE
->  #define DCP_SHA_PAY_SZ  64
->
-> +/* Number of transfers prepared in advance for each channel. */
-> +#define DCP_NR_SLOTS   2
+Hi,
 
-why 2 here, I remember dcp support dymatic append new request.
+This series fixes six DMA threshold-mode and TX underflow handling bugs
+in stmmac and dwmac-sun8i found while developing and testing jumbo frame
+and cut-through / threshold DMA support:
 
-> +
-> +#define DCP_TIMEOUT    msecs_to_jiffies(1000)
-> +
+- Patch 1 moves the force_thresh_dma_mode TX checksum offload disable
+  outside `if (priv->hw_cap_support)` in stmmac_hw_init(), so cores
+  without a hardware DMA capability register (such as dwmac-sun8i) do
+  not keep TX checksum offload enabled in threshold mode (which breaks
+  all outbound TCP/UDP traffic).
+- Patch 2 (by Arun Iyengar, picked up from [1] with added discovery and
+  test notes) fixes the swapped EMAC_RX_TH_32 / EMAC_RX_TH_64 bitfield
+  encodings in dwmac-sun8i.
+- Patch 3 fixes the strict `<` threshold comparisons and missing `else`
+  clamps in dwmac-sun8i's RX/TX DMA operation mode helpers, which
+  shifted exact boundary values up by one step and wrapped maximum
+  thresholds (128 B RX / 256 B TX) back to 64 B.
+- Patch 4 calls stmmac_enable_dma_transmission() at the end of
+  stmmac_bump_dma_threshold() (including when tx_threshold > 256) so TX
+  DMA exits SUSPEND after a TX FIFO underflow instead of stalling queued
+  descriptors until a later packet or TCP RTO fires.
+- Patch 5 renames mac_device_info::irq_ctrl_lock to reg_lock, passes
+  struct stmmac_priv * to the enable_dma_transmission DMA op, serializes
+  all live EMAC_RX_CTL1 / EMAC_TX_CTL1 read-modify-writes in
+  dwmac-sun8i, and guards sun8i_dwmac_enable_dma_transmission() on
+  EMAC_TX_DMA_EN so a racing poll demand cannot restart stopped TX DMA.
+- Patch 6 unmasks EMAC_TX_UNDERFLOW_INT in dwmac-sun8i and returns
+  tx_hard_error_bump_tc on TX underflow instead of tearing down and
+  flushing the TX ring via stmmac_tx_err() at a stuck 64 B threshold.
 
-Need unit for macro
+Base & merge notes:
+- Based on linux-next's pending-fixes (7d241b547281, which includes
+  net-7.4-rc7 and is identical to netdev/net main at
+  commit 035e85510185 ("macvlan: reset conntrack on broadcast delivery")
+  under drivers/net/ethernet/stmicro/stmmac/; verified clean git am -3
+  on netdev/net main).
+- Hardware testing was performed standalone on next-20261211
+  (b9e6e52465c9), then trivially cherry-picked onto pending-fixes (only
+  an include-block context adjustment in Patch 5) and re-verified with
+  W=1 C=1 compile/sparse checks on arm and arm64.
+- Expected merge conflict with net-next:
+  - drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c: trivial include
+    conflict at the top of the file between <linux/bitfield.h> (added in
+    net-next commit 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause
+    frames when the RX FIFO fills")) and <linux/cleanup.h> (Patch 5) --
+    keep both in alphabetical order. The remaining net-next changes in
+    dwmac-sun8i.c (including commit fa54bbfafb9e ("net: stmmac:
+    dwmac-sun8i: set the RX FIFO flow control in the RX mode setup") in
+    sun8i_dwmac_dma_operation_mode_rx()) auto-merge cleanly within the
+    reg_lock guard.
 
-Frank
+Overlap notes:
+- Patch 2 is picked up from Arun Iyengar's earlier jumbo-frame series [1]
+  so the dwmac-sun8i threshold fixes can land together cleanly.
+- Patch 5 intentionally uses the same `reg_lock` name as James Hilliard's
+  complementary net-next series [2] (which serializes EMAC_RX_CTL0 /
+  EMAC_RX_CTL1 updates in dwmac-sun8i) to minimize merge conflict.
+
+Reproduction & testing summary:
+- Patches 1, 2, 3, 4, and 6 were all reproduced at runtime on real
+  hardware (see per-patch commit messages and footers):
+  - Patch 1: broken outbound TCP/UDP (SSH timeout while ICMP worked) on
+    Allwinner H618 with snps,force_thresh_dma_mode.
+  - Patches 2 & 3: inverted/shifted/wrapped EMAC_RX_CTL1 and
+    EMAC_TX_CTL1 encodings via ethtool -d tc sweeps on Allwinner H616.
+  - Patch 4: live A/B reproduction on Rockchip RK3328 (ROC-RK3328-CC,
+    1 Gbps DWMAC1000) sending finite 32 KiB TCP bursts to Orange Pi 5
+    Plus (non-stmmac peer) -- 208.5 ms TCP RTO stall (TcpExtTCPTimeouts
+    0 -> 1) on unpatched next-20261211 vs. 0 stalls across 3 hardware TX
+    underflows with Patch 4 applied.
+  - Patch 6: repeated TX underflows triggering stmmac_tx_err() without
+    bumping q0_tx_threshold on Allwinner H616.
+- Patch 5 fixes a theoretical hard-IRQ vs. TX/suspend/XSK RMW race found
+  by AI code review audit.
+- Full series hardware-tested standalone on next-20261211 (b9e6e52465c9)
+  on Allwinner H616 (Orange Pi Zero 2, both default store-and-forward
+  mode and snps,force_thresh_dma_mode), Rockchip RK3328 (ROCK Pi E,
+  DWMAC1000 forced threshold mode), and Rockchip RK3568 (ROCK 3A,
+  DWMAC4/5 MTU 9000 store-and-forward mode).
+
+[1] https://lore.kernel.org/r/20261112-sun8i-emac-jumbo-v2-1-aca0cf23cf17@gmail.com
+[2] https://lore.kernel.org/r/20261207-submit-sun8i-rxall-v1-v5-4-218cf8d99913@gmail.com
+
+Thanks
+ChenYu
+
+Arun Iyengar (1):
+  net: stmmac: dwmac-sun8i: Fix the RX_TH threshold encoding
+
+Chen-Yu Tsai (5):
+  net: stmmac: Disable TX checksum offload in forced threshold DMA mode
+  net: stmmac: dwmac-sun8i: Fix DMA RX/TX threshold comparisons
+  net: stmmac: Resume TX DMA after underflow in
+    stmmac_bump_dma_threshold()
+  net: stmmac: dwmac-sun8i: Serialize RX/TX DMA control updates
+  net: stmmac: dwmac-sun8i: Bump TX threshold on TX underflow
+
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  6 +-
+ .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 56 +++++++++++--------
+ .../ethernet/stmicro/stmmac/dwmac1000_core.c  |  4 +-
+ .../net/ethernet/stmicro/stmmac/dwmac4_core.c |  4 +-
+ .../net/ethernet/stmicro/stmmac/dwmac_dma.h   |  3 +-
+ .../net/ethernet/stmicro/stmmac/dwmac_lib.c   |  3 +-
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   |  4 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.c    |  2 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.h    |  5 +-
+ .../net/ethernet/stmicro/stmmac/stmmac_fpe.c  |  4 +-
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 19 +++++--
+ 11 files changed, 63 insertions(+), 47 deletions(-)
+
+-- 
+2.53.0
+
 
