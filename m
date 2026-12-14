@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2BC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC7D606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G1zhPErP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUbrfAiG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tnA/cZua;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPfFcdIl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,60 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1J/vMEWUFs4BpgsqPeeSbUmd6M5u9IT375gnZR+VLyo=; b=G1zhPErPbGaKS/CQT0iSx1yJfV
-	KRZ5Twu/ko8VPSM+rcOvmUYhQ1AabV5eaDRz+Z/blgFCk2Q4cuXuXhRAlraed59towlJA7dLLsyxO
-	JsaTj61Ba8u1Bm+kCVnTAQ8ijOhdYPo1T+XfJjRw42Rh/NWlkAqB40h3X4sl2+OcVvF58ERH8Uezf
-	EGXmZRneuDU6Jc1g1yyJeN24bDSX7THxK93a4BPpIk/49JSjUfT/d7xrgFSiFEqzhrSXGoHUa+N9o
-	3iCxnM1UKSf6Ch3ZqjnVzIES55uhnPHuMXHAq2CNShniJthk5OPMnrXZWe0enV79I1ivpLQQnzFgf
-	e7YPo2WQ==;
+	bh=dY3gsewRBRZrFnUrDBp51Ttk1YNWMH8gp9UGDVFkBuw=; b=tnA/cZuaqFqKjQRU6vgfiVd6wm
+	yyyFgM1lliCZvKMvf8bRZVJNQmxikBU+49qeW/9C1P0kNiICDG0HtK/rl8jI+ZOreExN5acY/eAU6
+	zRcM/ghBs+X0ZtxtIw4upq7TyMOZJYQYDELjJTrDVdYGwJpWSDGEjcU0BrFhCS46Kl/qOFBEH/xdJ
+	dpdYxnUbCqV2ghUmDXGNxR7fJLIuIo4FU0h58jkqz5HgQcKbXrFnOPHuXvrmt48412N2b7Ppynewn
+	O/NvZ0GYRe6rbzSPeeyvFaiHseH+XYzXkP12xhLYZBHA7qwsG0SQ262uQv97lHufD2I8akpSsnSR9
+	3Pc+FOjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3pt-00000007FMB-3Mr2;
-	Mon, 14 Dec 2026 11:03:17 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd3te-00000007FeW-1XU5;
+	Mon, 14 Dec 2026 11:07:10 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3pb-00000007FIN-3ehM
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 11:02:59 +0000
+	id 1xd3td-00000007FeM-1bPj;
+	Mon, 14 Dec 2026 11:07:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 37EFA62095;
-	Mon, 14 Dec 2026 11:02:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134CD1F01563;
-	Mon, 14 Dec 2026 11:02:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0E56144915;
+	Mon, 14 Dec 2026 11:07:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42F201F00936;
+	Mon, 14 Dec 2026 11:07:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246178;
-	bh=1J/vMEWUFs4BpgsqPeeSbUmd6M5u9IT375gnZR+VLyo=;
+	s=k20260515; t=1797246428;
+	bh=dY3gsewRBRZrFnUrDBp51Ttk1YNWMH8gp9UGDVFkBuw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EUbrfAiGJKb1bGtBTlIjWBE9CsGTFEZe4YMUJaNQg6/BqiRo8kbCZWD3Ak4dJs9XM
-	 hbidVJn2OPibYuKxzc6ON95g6RHMA5JkZh4MP/tuL5WVPdclTYVlLEVmzo2Y6zIg0G
-	 M1qmrUXx6KI2HWTJJU92VSklfW6zfhWHch7c62djW4hi0hKDHgne/9rfH2JSnG+Q9V
-	 NED5Ae6qfN9kvBBI7Rlm19AGy2jwQXK4an7kYMqvzcAtmBSbt3U3vyobyj4PVCXfLJ
-	 ZNvrhtnSbYgRmOJrae+EvhAm0uHQz7jUNgI+LsiGXcLaNWqLT1VVbx8tAWxhapidsN
-	 AOb7cKyOrnaFA==
-Date: Mon, 14 Dec 2026 11:02:52 +0000
-From: Will Deacon <will@kernel.org>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
-	ardb@kernel.org
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Message-ID: <ax_M3Ienu9ewumSO@willie-the-truck>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+	b=SPfFcdIlEdCafqWakrWJYx62F2MHwa5p9tCk3NmSwoXf5olG/arbHOARuEORJOFZ/
+	 NU1y7v9VGlf0JIg7Ut6hh9nytfEuTnM1ZpTTp4iYyEQvpvMHltLHZ1U1tMGE5EBgHk
+	 Smns6NEOkW7mzM9glQRVnJzuB3q3JIIPRwPzCmChNmiDL5oG5Zcv78jkXJzp94qu3F
+	 6XDUPYxDzbiGJfFrOHTfX9BmbkgOspTUQ7HTt0BmOLxgFJCpcQwnuOKtWcyOqAje1U
+	 9xRNmiiyAmg5gmhuXa1Asrpm9Jd9E4VZp3nPeaCsnA+nI2NizhWIHY0kJUgKNt8hNI
+	 XJociQ0KPLhpA==
+Date: Mon, 14 Dec 2026 12:07:06 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: arm-soc <arm@kernel.org>, soc <soc@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, matthias.bgg@gmail.com
+Subject: Re: [GIT,PULL,1/2] MediaTek ARM64 Device Tree updates for v7.5
+Message-ID: <20261214-pompous-kickass-shrimp-3dba48@quoll>
+References: <20261201100951.13041-1-angelogioacchino.delregno@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+In-Reply-To: <20261201100951.13041-1-angelogioacchino.delregno@collabora.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,29 +68,35 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 11:28:01PM -0800, Josh Poimboeuf wrote:
-> Data embedded in .text pollutes i-cache and confuses objtool and other
-> tools that try to disassemble it.  Move it to .rodata.
-
-Sounds like an objtool problem to me... Can it handle compiler-generated
-literal pools? What about kcfi hashes?
-
-Which tools apart from objtool get "confused"? What actually goes wrong?
-
+On Tue, Dec 01, 2026 at 11:09:45AM +0100, AngeloGioacchino Del Regno wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
-> Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
-> ---
->  lib/crypto/arm64/sha2-armv8.pl | 18 ++++++++++++------
->  1 file changed, 12 insertions(+), 6 deletions(-)
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git tags/mtk-dts64-for-v7.5
+> 
+> for you to fetch changes up to c9b3683042200620c60d4b89c4a95628f676d9c4:
+> 
+>   arm64: dts: mediatek: Move watchdog disable external reset to chromebooks (2026-11-24 15:28:36 +0100)
+> 
+> ----------------------------------------------------------------
+> MediaTek ARM64 DeviceTree updates
+> 
+> This mainly fixes a couple of issues in the currently supported
+> MediaTek SoC and device(s) devicetrees, and starts adding some
+> support for one new machine; in particular:
 
-Worth noting that this perl script is inherited from openssl, so it
-would be nice to avoid changing if it possible.
+Thanks, applied
 
-Will
+Best regards,
+Krzysztof
+
 
