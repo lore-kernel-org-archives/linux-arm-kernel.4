@@ -2,137 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9886606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56368606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ss0eyd4o;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=2TnghB6w;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wc2ojGhh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yYMTcCCw;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wlm3Ky0m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qTj9q6XcGyP1rMWgebvmvgvOrtv84ZQ7/ExSHXSFTa0=; b=Ss0eyd4ok8VKN/LgIZe4bjdhp4
-	w2966J2WPcj93nSwhVA0r6ZACVBx7bko0TQgYu/ZGQ3ck3dgSqaxznXx0xbC8RvEbFdaQ9fy3J9q/
-	WWSNO7x48kcHsV9Wd6u6ZgRxdfjyKYaq19oX+2mNqcx/0ybvUN1pY8QPWib4qyzqPCSm6hZAzty7S
-	LGeBGWiIuj01Oq9g5cEB8pTDz0qhL5p+DfoVXLE05EJUWZ8iSqoLaOs7A8JJmjPVpjz9VGPm7AL6C
-	KbgOj7U/eNVkgAVHrK89rKZKWuz1MUcGe9o6gIat1cvqICa3VirXnUEAODT9/ieGQdhDgBzI+WDEj
-	RGjFD+bw==;
+	bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=; b=yYMTcCCw6KLk0W0rvx8oXeFqt+
+	FxJ9r1Dq+4/CcWWKeTc8HJE4fbqziCBfELpe7yuuC9EKBq0X/VLoi8g/HEvnhM+8OB52uIo6W4oVW
+	SBa07UOLffq82p3ztJ8CAIwro4dVYFlBTRFM8YepYj0YIAF5tKATY9fS1WVc37m+2qPiOg7IT7CuF
+	ufRE0a2mYZT0yfCHoKMNYKBEB8DnopICM6DmuNK38VpSmGgUd+IFy1lr6XAXOSqIBQ9pYUU5Zfflu
+	vXx+j4h4KF2GvSmhltHKcYvmVh2040wPzPg4hcibYJLKeCvrMPxuxnnOgO9rCcGCmMe0R3KrGZqYv
+	H4RHQXHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEGX-000000091Rd-0Co8;
-	Mon, 14 Dec 2026 22:11:29 +0000
-Received: from fhigh-a4-smtp.messagingengine.com ([103.168.172.155])
+	id 1xdEGl-000000091Vo-1CtR;
+	Mon, 14 Dec 2026 22:11:43 +0000
+Received: from mail-dl1-x122f.google.com ([2607:f8b0:4864:20::122f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEGT-000000091Qy-0BEI
+	id 1xdEGi-000000091UE-3PAZ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 22:11:27 +0000
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 9A5C9140022C
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 17:11:22 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Mon, 14 Dec 2026 17:11:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1797286282; x=1797372682; bh=qTj9q6XcGyP1rMWgebvmv
-	gvOrtv84ZQ7/ExSHXSFTa0=; b=2TnghB6w8iuV14x6Q444c7CaigBApMzO+bzLk
-	3ejUFt6vPMdG1JpvBaaeTODW2bjlv0kEPw8ZrqU+2zYaYVpN7iu8FqxXJaE9upC5
-	GAmbbx6hZJZTkByJnpRgTtlAXl5l+jAyHS8E6PieP9tvpcVUBpY9LLHx3Px2YPtI
-	uGzwKdDOjq0ogvV7aXov6WKzIy35ywyUa24WirjklpuD09hwX1qtnASYSHL2h7aj
-	8hapuPpr068Q2ZpSgd7bRa+b0ntaP12p5z78/X0PP+DQfaaj3keBnlrWXXYe3vJw
-	Hi33Eek+z16Z4BXMjiM/FLosMTMO8f4vCmYTBSobTkH4AFAoA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797286282; x=1797372682; bh=qTj9q6XcGyP1rMWgebvmvgvOrtv84ZQ7/Ex
-	SHXSFTa0=; b=wc2ojGhhbBE8xDiO96UZLF/GPYRjM/uFLX5ohxsw+WfxJqo/zQy
-	IE6z9L6cNUevKS0jCUl8QxCyCqR2fjfo5srouNXSUNNi+uMH4G9rGStTyVNHHsi2
-	6YChbdUOMXRoTe+xPrqQD0D6ymqKp5fTa0LIgfv1x4PEmsUuT8DAwjFJSxlYKI6f
-	tAISXbx0AQ8dho/IsUWWwkXYbNexLRCPPuEd0X+hkKI2Ood2mmdx1gKu6eEyIr9H
-	Et5RhdHE2PDmpJbB7bGNFyBiptWmXfYAGfhy26vq/Q3yd4NarURhdY6uwuT3YEKI
-	J9Rw4vGT32+PtZCl/QD2fL5NxT598SGuP2w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797286282; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:WAUVJNYwkJ2XHbbjmfaBE6kcVVIsEVPJ/wQCMZ1Aj3sezK1
-	GVJrXYMarv8f7HLlSvsYQoC0ZrLOXgox7YofTSO0O3aVBHI4qY+inwuI5xMj5dtL
-	M/vM8BEmZas2V6WyJlPTlQ6yvLY7XXIhiI6diRVfau6gI4/hslRXJSQ1Jip00zsH
-	NNiQ+pkrYVL2alagafMXg3a0MZv0F7/tpvwgNxC10baZZH6HxvFGJuZ/xW4Kfg2I
-	FFTFz6RwR42U2kAdon24vLV4Nr2/lmFVwtqwddftYo+XkaZjpbnhciTjtXjgG/j6
-	HCgez/6+3vKm1EW6vNos9NGKBzSms84YhZx8nhA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:94c8qkDQ1TIRH+JV+4QfPkb0vRxt5hkIySk0sYIOT18=:VR/WhydkJ7UIBfE5ba2lbhtCPlO5vPx2BSkOL37zfm0=;
-X-ME-Sender: <xms:iWkga7GR2kdTfGbVBQ1LAgxgndYBaE_DZvpmrJW6I_wZp6tRTjFAaQ>
-    <xme:iWkga0c9wxzaiphUI3g3RZXkaq6lMt2-3AsJlgumrfTzJH_PZrv1tNvykZU-4szgf
-    xLTdSXU42BatY3AE-FJGroFCnaiwTsVXzS5xMtcgikyB8x_uxunfMl2>
-X-ME-Received: <xmr:iWkga48t7d9oavlpl8LD8jN6tpob458J7o_7Sqwc8UiVll_FiwRPEsCFepTIGXhdkxplpcV5Ef4NPAgQ-9Y>
-X-ME-Proxy-Cause: dmFkZTFL+rgX9HLUWGeFw2XleiKg19vHwQhrEDCTezme/3d349YkeUrF/yNCedEvnxIYXH
-    qKfC19T1CArYri7+TBybqcAyz6NY6RoMUClgtitXRsnCSBU9wmZAiCpmST04J2MfQ0M5OB
-    TiG7LWcftzGI9vPRR+x4TFohYxKZ8bSjhqrKOaTOy9sIp0yLLs3uZWEW2D6CKqCVW6wUBe
-    VEosuTT8lX0PP5xBqoWCjzep/noSFcfZzOr7NaD/Nu3Qdjk5kngZ5zMl0oZJe7EvTbvBc1
-    4rt6q5Nm6c2Cn31uwN1X1OmA5mOrIgfpkyTio2HwOEmNf1NY4X+his8e8iIAFDLCmTIrZT
-    H7wZk5s6uYOzig6nDi66gvYAJmafdQ+Mq28hEIVMkhKSqm9Tj385URkJqSZ1R0mYyGMSDH
-    lj4Qhjp9U20uxH8WwpxqJBdLdT/UQveVAIjpN2WI+iRM9LSMBbLEdl9J/Mj6f34nkQMjXu
-    uXrLJ2eWtedGezNegFPzjA3vBpCuDAqA7wMFz0kg/3c88zyGQlNSJp8ZCDASgb1DBJ3fLw
-    LPJHkTow8taIOW6cT5JgexZFqojdVCFmEGh4biAQiwzXuUkc/KDsWYpV5LmvkuuHAWZZ43
-    OwSJ5GZMuv39V75ERWSoLiU7Qzan1WWh3aHbvxM+vuLFkvbjAAIRbTGWnO3w
-X-ME-Proxy: <xmx:iWkgayZ7GwRI7vS-0O1qCTMay8rTBYbErcR_Hf_Bj57DPQn-t23GCQ>
-    <xmx:iWkgaxdEXuhXqivsjHt1rnNiId3jRxbjgzdeNxGSdbTLr0emO4TOyQ>
-    <xmx:iWkga4Sd8rGc6Ts92XqB7or1eo6zIukkpJOUscMDZixx0nm798i67g>
-    <xmx:iWkgazkG7m9ehyu6Pom39GkyheR87MlzyFbYLiY0zu3NCkowD6KI2Q>
-    <xmx:imkga0j6fdUi2o8Ajx1pPKIbvrgBggON-OjTBWVNcW75QZhkvXCIppg7>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 17:11:16 -0500 (EST)
-From: FUJITA Tomonori <tomo@flapping.org>
-To: ojeda@kernel.org
-Cc: a.hindborg@kernel.org,
-	acourbot@nvidia.com,
-	aliceryhl@google.com,
-	ardb@kernel.org,
-	arnd@arndb.de,
-	bjorn3_gh@protonmail.com,
-	boqun@kernel.org,
-	chrisi.schrefl@gmail.com,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	gary@garyguo.net,
-	guptarud@gmail.com,
-	julianbraha@gmail.com,
+	Mon, 14 Dec 2026 22:11:42 +0000
+Received: by mail-dl1-x122f.google.com with SMTP id a92af1059eb24-1b546061d58so204863c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 14:11:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797286300; x=1797891100; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=;
+        b=wlm3Ky0mLGjzhiUy0TJ9ecUKczD2CJ/sfWFIz5/GPMM4a50f0Pa63orpa1Rmlj8VwN
+         KDPHeCFqqCvuGNSZugr6oVz1W6FtlItCryI4oM+RuWjghLBImrdrzE7I+MVYeq5xI02C
+         XjaYQEmipCUSskyhJoEbdw3zeqfaJ7knmjfZT+dikFhncsdPoj8GJosTO1m88Pg8VI1t
+         HUfIaWpKxyFDNRYcFZ43/EyVeMUhzUr/MVQXf0qTUWCiaHmuBfLdPhUln0mCi9d+V/QI
+         FGXKPNKS1prSrA3S+LxMqVSzVqlUn1TqKeP0m3BpFVwWjUS4CRzG7FVCf9kpISd/KqCZ
+         Oi7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797286300; x=1797891100;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=;
+        b=Iq87v/lYyGhN37KH8oX5aIba8tBf0DJz9vNvBpd/txLQ+nag9esjvqPbLDQxVZmpL2
+         DY4AtRiOaoVAv5PkjvHxNWk1AP3a6BCDResswcubM+cT6y2UAmgugUrFtWQF9BifJX9/
+         xfL3ohwkda15oBHKbLVZKdhy0wRoDk1a2/lt0GMNUbpO27WnFpwONp4k9S57W8nUTiX5
+         xSy+r9p+ISavcto+28yFr44JcO80aX3aQRH9qSyb/lodUvlc1P33gijnTOPVbG+jAdiZ
+         c3Jqwe4oh4rT0vhPFJ+2BYBemjBtoh/YuyMb6A3vkM8hzeDHJ6uwlNteP+cjnek9oFZA
+         ViZg==
+X-Forwarded-Encrypted: i=1; AL+hErFh29knpEzPmkMqtX2izmNG6AK8ihXx/cVlRVZv6Zg7nKwYSX6awIomBkXmpxdzzEDSdpDvH4XD0i+30VUtDDuM@lists.infradead.org
+X-Gm-Message-State: APuU4Z/gU4W3UAuq/dp7jh8OC1GnBOPdiLSYMUmTePm06n806uKQtveZ
+	TcnLMNrlALT/ysAqivhK1HEajM2C5AyMraObBn/vE09Y0znqIG8ABdX4VFCcz5P1wV8=
+X-Gm-Gg: AZFdTZdFSBopoIUVttEzgjYFjSCncyfaXVgbnLE+uXAg+mwig03lpiDJNylwooPP4mr
+	GHZlVrDek/67C8HZr204T6y1zQgRtPJRHegRI+880mcnsYw+KPzq1BQVwoVsHHEyeeyBWUmFen6
+	8+iqnP+1IV1rxZmdunuMQbo6gfYJPPioGpVA5CDrPYr//OaSjex0vo21MTmNcgZLvmTLIf2pC6u
+	+Ampi+a4uD5Vh6xinYKZk+upbsiXVD49D1UH/SIV16rsr20xAMYErmra7S70gtguhIBtS48whLp
+	LwpnC288lWyY4YbSreo/2l02fDkXwRIQhJl1087OiQzrnXC9/oub1KoksCiDgVOLfcYONcLVMmV
+	0JgBcysGaA4RGC5D25KA4EiaQNcL1w5vKRG30wdIdP2URy2MBeV1xSdOzPR2JxkA1l40W9alS58
+	77IU72+HjJRuhejogpIox/jF2ypp2YbweTwpPnBU+HPTWm/bsNdn/yUX7JAZRqMZ2hz22XJvWa7
+	yYFrgcUXW/04n2BWM0N6dPCPluGAulbJ36yThIHbz5W+YFnrlkHO91O7s1lDa6qjQLZKql9lokE
+	Wujm2rEiwAl7E7+dm0K6u4oN8eNDJ7Kmn0Fzta8kBOSm85vaJIH6W9zg3aHACDYa6ruPl+iBYqp
+	kJDfGwkOUnF9CJEEcIi7UYQ==
+X-Received: by 2002:a05:701b:465f:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1b62529ee36mr5553551c88.19.1797286299802;
+        Mon, 14 Dec 2026 14:11:39 -0800 (PST)
+Received: from localhost.localdomain ([177.37.182.76])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm27162302c88.2.2026.12.14.14.11.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 14:11:39 -0800 (PST)
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux@armlinux.org.uk,
-	lossin@kernel.org,
-	nathan@kernel.org,
-	nsc@kernel.org,
-	tamird@kernel.org,
-	tmgross@umich.edu,
-	work@onurozkan.dev,
-	linux-kbuild@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>
-Subject: [PATCH v1] rust: fmt: Test u64 formatting with {:.3e} on ARM
-Date: Tue, 15 Dec 2026 07:10:10 +0900
-Message-ID: <20261214221010.1165306-1-tomo@flapping.org>
-X-Mailer: git-send-email 2.43.0
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] arm64: dts: allwinner: sun60i-a733: Add watchdog node
+Date: Mon, 14 Dec 2026 19:11:38 -0300
+Message-ID: <20261214221138.17409-1-paulojjj@gmail.com>
+X-Mailer: git-send-email 2.54.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_141125_280058_14633DDE 
-X-CRM114-Status: GOOD (  10.22  )
+X-CRM114-CacheID: sfid-20261214_141140_853063_85996657 
+X-CRM114-Status: GOOD (  10.80  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -144,58 +111,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Add the watchdog at 0x02050000. The address and interrupt (SPI 106) come
+from the vendor BSP device tree. The vendor driver programs this block
+with the same register layout as the A523 watchdog (control 0x0c, config
+0x10, mode 0x14, key 0x16aa), so the A523 compatible is the fallback.
 
-With recent Rust versions (e.g. 1.100), core does not call
-__aeabi_uldivmod() to format a u64 value with {}, so
-test_u64_formatting passes even with the old stub that panics. core
-still calls it for {:.3e} when it rounds the value, for example for
-u64::MAX.
+Tested on a Radxa Cubie A7A: systemd's runtime watchdog drives it, the
+board keeps running while the watchdog is pinged with a 10 s timeout,
+and it resets 9-10 s after the pings stop.
 
-Add a {:.3e} case so that the test calls __aeabi_uldivmod() with recent
-Rust versions too.
-
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://lore.kernel.org/rust-for-linux/CANiq72kK9jwN1CO9He08znuXbSPJcK7h5G4RM9=Y9wijcBF0AA@mail.gmail.com/
-Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 ---
- rust/kernel/fmt.rs | 6 ++++++
- 1 file changed, 6 insertions(+)
+The compatible was added to the binding by Nguyen Minh Tien's patch,
+applied by Guenter Roeck for the watchdog tree:
+https://lore.kernel.org/r/20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog
+Without it, dtbs_check reports the compatible as undocumented; with it
+applied locally, dtbs_check shows no warning for this node.
 
-diff --git a/rust/kernel/fmt.rs b/rust/kernel/fmt.rs
-index 2208228f281a..e77238975b9e 100644
---- a/rust/kernel/fmt.rs
-+++ b/rust/kernel/fmt.rs
-@@ -299,6 +299,9 @@ fn test_ptr_formatting() -> core::result::Result<(), crate::error::Error> {
-     // On 32-bit ARM, `core` formats `u64` with `__aeabi_uldivmod()`, which is
-     // implemented in `rust/core_builtins.rs`.
-     //
-+    // With recent Rust versions, `core` does not call it for `{}`, but still
-+    // calls it for `{:.3e}` when it rounds the value.
-+    //
-     // TODO: Use `not(CONFIG_64BIT)` once PPC32 is fixed.
-     #[cfg(CONFIG_ARM)]
-     #[test]
-@@ -306,6 +309,9 @@ fn test_u64_formatting() -> core::result::Result<(), crate::error::Error> {
-         let cstr = CString::try_from_fmt(fmt!("{}", u64::MAX))?;
-         assert_eq!(cstr.to_str()?, "18446744073709551615");
+The same node (address, interrupt, clocks) is in the A733 dtsi of
+Alastair's U-Boot series, so Cc'ing him in case he planned to post it.
+
+Tested on v7.4-rc6 + sunxi/for-next (c9700803), with the A733 series
+this board needs. Patch based on sunxi/dt-for-7.5.
+
+ arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index e22223797..1bb30bd6d 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -214,6 +214,15 @@ ccu: clock-controller@2002000 {
+ 			#reset-cells = <1>;
+ 		};
  
-+        let cstr = CString::try_from_fmt(fmt!("{:.3e}", u64::MAX))?;
-+        assert_eq!(cstr.to_str()?, "1.845e19");
++		wdt: watchdog@2050000 {
++			compatible = "allwinner,sun60i-a733-wdt",
++				     "allwinner,sun55i-a523-wdt";
++			reg = <0x02050000 0x20>;
++			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&hosc>, <&rtc CLK_OSC32K>;
++			clock-names = "hosc", "losc";
++		};
 +
-         Ok(())
-     }
- 
+ 		uart0: serial@2500000 {
+ 			compatible = "allwinner,sun60i-a733-uart",
+ 				     "snps,dw-apb-uart";
 
-base-commit: 2ec69d94f8c9dc1a56bd29053cbe3918378455c6
+base-commit: 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349
 -- 
-2.43.0
+2.54.1
 
 
