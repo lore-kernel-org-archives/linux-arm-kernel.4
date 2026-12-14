@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F3E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAF6606A32F
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:12:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hzIbhPbW;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YMUi8upp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bhUHKltp;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Wp31+GUT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=aOTG9NQo9Yj0EN0Imb7t7NTm0n3DDX/n4CBFTyD20Ec=; b=hzIbhPbWFcmHDc
-	1nNbgBsnwDJpNq1AbHgTgKteIrG0zc7ObxwU7XRAtPI5lSf2eiaBZJajsalydnIjEHAMU4hTVsit+
-	QDhKeadEk3VWlnV7uNwu598yIRM48OjSnSC8cj1I69OOySRtNqD8eRNac0Wf+ttXU+UXdDP+lWfjB
-	kDMadeFwamXvlM53WXGIh9YCs2AHg0aCKiCPB4VGXmm8WLTAMDt8+hDchh+3APt2mEkbsvx7PQ7W7
-	M55hV90oIM4THivNKeJL4agHZrgtwpAAx52YNaMGs1JsFg1K1y6FlG1phfMwLJpBC5elB5X1svwLQ
-	XKeLPDdfEwRSet9Z4W1w==;
+	List-Owner; bh=Keb6XIu0lN2zv5xkZ/xqwMKvMqKU58iReZ4TNq8yAEc=; b=bhUHKltpD/FKYc
+	7ctHDxxs+UR9tcySySozPCPa9ZTQmMPKnjr/yTA2jfRKwYKUcx4F/t3LbZKbhtlr2i3csAEUqJcVR
+	3DKzVtc+rbnY74q1LGTOZhELzL+AidbvZ6smYFY6CWBd7jYVQapm7K5IGz4YBGuepoqLUf4nKprS4
+	csrjouABcTTRSvBLffHthQkMLZjDEfY5lamGIZ+QPLKE32Rq2Q21hgflDH0PYZ1xopSI+JwFvWnWm
+	8Ri3rMjjLF7obZwvq2yYfxGG0pMGVwIPUJn1QTlLBMVo4eqWNzRuQwQV62JvFdQlcbunbL9XjPGsA
+	DupZR4y++qFQUE/Up3rA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5qW-00000007c9f-1Oh5;
+	id 1xd5qW-00000007cAE-2rPO;
 	Mon, 14 Dec 2026 13:12:04 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5q8-00000007bei-1fax
+	id 1xd5qF-00000007bp9-1fh0
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 13:11:42 +0000
+	Mon, 14 Dec 2026 13:11:49 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 428621688;
-	Mon, 14 Dec 2026 05:11:37 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 910431758;
+	Mon, 14 Dec 2026 05:11:43 -0800 (PST)
 Received: from e121740.manchester.arm.com (e121740.arm.com [10.33.8.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2686A3F632;
-	Mon, 14 Dec 2026 05:11:37 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9C2423F632;
+	Mon, 14 Dec 2026 05:11:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797253899; bh=e2fy0oldGOkrDlJbHep0RBgrpVzQjLM3litjx6v7ue4=;
+	t=1797253906; bh=1IFrnk2lkL3V0mwKkAA8EL1T71RbPwEgv1451r2ZpuY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=YMUi8upppz4FvySEpycwf6JQSjEENYkpG+AxwrvCMYBWkmqiO2Nzhhcii5K4cV1wJ
-	 x4464otbJcTWU02Pz8Zrupy7xFRAk8iI3KcH0oFgdJrZ0Ib4JsJV+Nxwf2K8PsKHxB
-	 trrn4kzL9mnQboV2rQwz6BhcpforXkIo+P30anMU=
+	b=Wp31+GUTFPD2A/qKB1YCxmWxrk1F7FfJhiOVY+HoRUDPRJ6fmS40HhvKufWzim8GY
+	 8tp5GY15Crz5i1ohpJBXglcgWG6lDh2AXwMR7ZDe8RJGOxvKt3nzHBxSysdZysM05b
+	 okuyUCejHVQNYWlERzn4WKNJJ/D9zgbowaxUhpdE=
 From: Philip Radford <philip.radford@arm.com>
 To: linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
@@ -56,11 +56,10 @@ Cc: sudeep.holla@arm.com,
 	dan.carpenter@linaro.org,
 	d-gole@ti.com,
 	souvik.chakravarty@arm.com,
-	Cristian Marussi <cristian.marussi@arm.com>,
 	Philip Radford <philip.radford@arm.com>
-Subject: [PATCH v11 09/14] include: trace: Add new parameter to trace_scmi_fc_call
-Date: Mon, 14 Dec 2026 13:10:47 +0000
-Message-Id: <20261214131052.272954-10-philip.radford@arm.com>
+Subject: [PATCH v11 11/14] firmware: arm_scmi: add Powercap MAI get/set support
+Date: Mon, 14 Dec 2026 13:10:49 +0000
+Message-Id: <20261214131052.272954-12-philip.radford@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214131052.272954-1-philip.radford@arm.com>
 References: <20261214131052.272954-1-philip.radford@arm.com>
@@ -68,8 +67,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_051140_527515_268783A9 
-X-CRM114-Status: GOOD (  10.74  )
+X-CRM114-CacheID: sfid-20261214_051147_596293_A8A39040 
+X-CRM114-Status: GOOD (  18.98  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,154 +88,324 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Cristian Marussi <cristian.marussi@arm.com>
+Add support for Power Measurement Averaging Interval (MAI) get and set
+operations to the SCMI powercap protocol driver. Extends scmi_powercap_info
+to store MAI configuration and implement MAI get/set via xfer and optional
+fast-channel support.
 
-Since SCMIv4.0 some of the supported Fastchannels can be configured using
-an additional parameter like CPL_ID or Capability_ID.
-
-Add equivalent support in the SCMI fastchannel traces to printout also such
-parameter and fix all the existent call sites.
-
-When such parameter is not used, it will simply show up as zero.
-
-Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
 Signed-off-by: Philip Radford <philip.radford@arm.com>
 ---
- drivers/firmware/arm_scmi/perf.c     |  8 ++++----
- drivers/firmware/arm_scmi/powercap.c | 12 +++++++-----
- include/trace/events/scmi.h          | 12 +++++++-----
- 3 files changed, 18 insertions(+), 14 deletions(-)
+V10->V11
+- Removed restriction of scmi_powercap_interval_validate by checking if
+  mai_config was true
+- Removed duplication of flags and notify_powercap_measurement_change
+  assignment
+- Fixed typo and documentation error in scmi_protocol.h
+- Added additional validation to scmi_powercap_measurements_interval_get()
+V9->V10
+- use interval-specific validation for MAI values
+- allow all-zero MAI values to mean the platform did not report the interval
+- moved Powercap fastchannel firmware CPL identifier fix to fastchannel
+  support patch
+---
+ drivers/firmware/arm_scmi/powercap.c | 182 +++++++++++++++++++++++----
+ include/linux/scmi_protocol.h        |  18 +++
+ 2 files changed, 178 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/firmware/arm_scmi/perf.c b/drivers/firmware/arm_scmi/perf.c
-index d420f41da14f..cf5e456d829b 100644
---- a/drivers/firmware/arm_scmi/perf.c
-+++ b/drivers/firmware/arm_scmi/perf.c
-@@ -552,7 +552,7 @@ static int __scmi_perf_limits_set(const struct scmi_protocol_handle *ph,
- 		struct scmi_fc_info *fci = &dom->fc_info[PERF_FC_LIMIT];
- 
- 		trace_scmi_fc_call(SCMI_PROTOCOL_PERF, PERF_LIMITS_SET,
--				   dom->id, min_perf, max_perf);
-+				   dom->id, 0, min_perf, max_perf);
- 		iowrite32(max_perf, fci->set_addr);
- 		iowrite32(min_perf, fci->set_addr + 4);
- 		ph->hops->fastchannel_db_ring(fci->set_db);
-@@ -636,7 +636,7 @@ static int __scmi_perf_limits_get(const struct scmi_protocol_handle *ph,
- 		*max_perf = ioread32(fci->get_addr);
- 		*min_perf = ioread32(fci->get_addr + 4);
- 		trace_scmi_fc_call(SCMI_PROTOCOL_PERF, PERF_LIMITS_GET,
--				   dom->id, *min_perf, *max_perf);
-+				   dom->id, 0, *min_perf, *max_perf);
- 		return 0;
- 	}
- 
-@@ -706,7 +706,7 @@ static int __scmi_perf_level_set(const struct scmi_protocol_handle *ph,
- 		struct scmi_fc_info *fci = &dom->fc_info[PERF_FC_LEVEL];
- 
- 		trace_scmi_fc_call(SCMI_PROTOCOL_PERF, PERF_LEVEL_SET,
--				   dom->id, level, 0);
-+				   dom->id, 0, level, 0);
- 		iowrite32(level, fci->set_addr);
- 		ph->hops->fastchannel_db_ring(fci->set_db);
- 		return 0;
-@@ -769,7 +769,7 @@ static int __scmi_perf_level_get(const struct scmi_protocol_handle *ph,
- 	if (dom->fc_info && dom->fc_info[PERF_FC_LEVEL].get_addr) {
- 		*level = ioread32(dom->fc_info[PERF_FC_LEVEL].get_addr);
- 		trace_scmi_fc_call(SCMI_PROTOCOL_PERF, PERF_LEVEL_GET,
--				   dom->id, *level, 0);
-+				   dom->id, 0, *level, 0);
- 		return 0;
- 	}
- 
 diff --git a/drivers/firmware/arm_scmi/powercap.c b/drivers/firmware/arm_scmi/powercap.c
-index 80535d48b519..1ae9ad5f2e8c 100644
+index 1ae9ad5f2e8c..5fc7d0103643 100644
 --- a/drivers/firmware/arm_scmi/powercap.c
 +++ b/drivers/firmware/arm_scmi/powercap.c
-@@ -651,7 +651,7 @@ static int __scmi_powercap_cap_get(const struct scmi_protocol_handle *ph,
- 	    dom->cpli[cpl_id].fc_info[POWERCAP_FC_CAP].get_addr) {
- 		*power_cap = ioread32(dom->cpli[cpl_id].fc_info[POWERCAP_FC_CAP].get_addr);
- 		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_CAP_GET,
--				   dom->id, *power_cap, 0);
-+				   dom->id, cpl_id, *power_cap, 0);
- 		return 0;
+@@ -440,11 +440,33 @@ scmi_powercap_domain_attrs_process(const struct scmi_protocol_handle *ph,
+ 		dom_info->notify_powercap_measurement_change =
+ 			SUPPORTS_POWERCAP_MEASUREMENTS_CHANGE_NOTIFY(flags);
+ 
++	strscpy(dom_info->name, resp->name, SCMI_SHORT_NAME_MAX_SIZE);
++
++	if (PROTOCOL_REV_MAJOR(ph->version) >= 0x3) {
++		struct scmi_msg_resp_powercap_domain_attributes_v3 *resp_v3 = r;
++
++		dom_info->mai_config = SUPPORTS_POWERCAP_MAI_CONFIGURATION(flags);
++		dom_info->min_mai = le32_to_cpu(resp_v3->min_mai);
++		dom_info->max_mai = le32_to_cpu(resp_v3->max_mai);
++		dom_info->mai_step = le32_to_cpu(resp_v3->mai_step);
++
++		ret = scmi_powercap_interval_validate(dom_info->min_mai,
++						      dom_info->max_mai,
++						      dom_info->mai_step,
++						      &dom_info->mai_config);
++
++		if (ret) {
++			dev_warn(ph->dev, "Platform reported invalid MAI config for domain %d - %s\n",
++				 dom_info->id, dom_info->name);
++
++			return ret;
++		}
++	}
++
+ 	dom_info->extended_names = SUPPORTS_EXTENDED_NAMES(flags);
+ 
+ 	dom_info->async_powercap_cap_set =
+ 		SUPPORTS_ASYNC_POWERCAP_CAP_SET(flags);
+-
+ 	dom_info->powercap_monitoring =
+ 		SUPPORTS_POWERCAP_MONITORING(flags);
+ 	dom_info->powercap_scale_mw =
+@@ -454,8 +476,6 @@ scmi_powercap_domain_attrs_process(const struct scmi_protocol_handle *ph,
+ 	dom_info->fastchannels =
+ 		SUPPORTS_POWERCAP_FASTCHANNELS(flags);
+ 
+-	strscpy(dom_info->name, resp->name, SCMI_SHORT_NAME_MAX_SIZE);
+-
+ 	dom_info->sustainable_power =
+ 		le32_to_cpu(resp->sustainable_power);
+ 	dom_info->accuracy = le32_to_cpu(resp->accuracy);
+@@ -1146,6 +1166,115 @@ static int scmi_powercap_cap_enable_get(const struct scmi_protocol_handle *ph,
+ 	return 0;
+ }
+ 
++static int scmi_powercap_xfer_mai_get(const struct scmi_protocol_handle *ph,
++				      u32 domain_id, u32 *mai)
++{
++	int ret;
++	struct scmi_xfer *t;
++
++	ret = ph->xops->xfer_get_init(ph, POWERCAP_MAI_GET, sizeof(u32),
++				      sizeof(u32), &t);
++
++	if (ret)
++		return ret;
++
++	put_unaligned_le32(domain_id, t->tx.buf);
++
++	ret = ph->xops->do_xfer(ph, t);
++	if (!ret)
++		*mai = get_unaligned_le32(t->rx.buf);
++
++	ph->xops->xfer_put(ph, t);
++	return ret;
++}
++
++static int scmi_powercap_xfer_mai_set(const struct scmi_protocol_handle *ph,
++				      u32 domain_id, u32 mai)
++{
++	int ret;
++	struct scmi_xfer *t;
++	struct scmi_msg_powercap_cap_or_pai_set *msg;
++
++	ret = ph->xops->xfer_get_init(ph, POWERCAP_MAI_SET, sizeof(*msg),
++				      0, &t);
++	if (ret)
++		return ret;
++
++	msg = t->tx.buf;
++	msg->domain_id = cpu_to_le32(domain_id);
++	msg->flags = cpu_to_le32(0);
++	msg->value = cpu_to_le32(mai);
++
++	ret = ph->xops->do_xfer(ph, t);
++
++	ph->xops->xfer_put(ph, t);
++	return ret;
++}
++
++static int
++scmi_powercap_measurements_interval_get(const struct scmi_protocol_handle *ph,
++					u32 domain_id,
++					u32 *val)
++{
++	const struct scmi_powercap_info *pc;
++	struct scmi_fc_info *fci;
++
++	if (!val)
++		return -EINVAL;
++
++	if (PROTOCOL_REV_MAJOR(ph->version) < 0x3)
++		return -EOPNOTSUPP;
++
++	pc = scmi_powercap_dom_info_get(ph, domain_id);
++	if (!pc)
++		return -EINVAL;
++
++	if (!pc->powercap_monitoring)
++		return -EINVAL;
++
++	fci = pc->cpli[CPL0].fc_info;
++	if (fci && fci[POWERCAP_FC_MAI].get_addr) {
++		*val = ioread32(fci[POWERCAP_FC_MAI].get_addr);
++		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_MAI_GET,
++				   domain_id, 0, *val, 0);
++		return 0;
++	}
++
++	return scmi_powercap_xfer_mai_get(ph, domain_id, val);
++}
++
++static int
++scmi_powercap_measurements_interval_set(const struct scmi_protocol_handle *ph,
++					u32 domain_id,
++					u32 val)
++{
++	const struct scmi_powercap_info *pc;
++	struct scmi_fc_info *fci;
++
++	if (PROTOCOL_REV_MAJOR(ph->version) < 0x3)
++		return -EOPNOTSUPP;
++
++	pc = scmi_powercap_dom_info_get(ph, domain_id);
++	if (!pc)
++		return -EINVAL;
++
++	if (!pc->powercap_monitoring)
++		return -EINVAL;
++
++	if (!pc->mai_config || !val || val < pc->min_mai || val > pc->max_mai)
++		return -EINVAL;
++
++	fci = pc->cpli[CPL0].fc_info;
++	if (fci && fci[POWERCAP_FC_MAI].set_addr) {
++		iowrite32(val, fci[POWERCAP_FC_MAI].set_addr);
++		ph->hops->fastchannel_db_ring(fci[POWERCAP_FC_MAI].set_db);
++		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_MAI_SET, domain_id, 0, val, 0);
++		return 0;
++	}
++
++	return scmi_powercap_xfer_mai_set(ph, domain_id, val);
++}
++
+ static const struct scmi_powercap_proto_ops powercap_proto_ops = {
+ 	.num_domains_get = scmi_powercap_num_domains_get,
+ 	.info_get = scmi_powercap_dom_info_get,
+@@ -1158,6 +1287,8 @@ static const struct scmi_powercap_proto_ops powercap_proto_ops = {
+ 	.measurements_get = scmi_powercap_measurements_get,
+ 	.measurements_threshold_set = scmi_powercap_measurements_threshold_set,
+ 	.measurements_threshold_get = scmi_powercap_measurements_threshold_get,
++	.measurements_interval_get = scmi_powercap_measurements_interval_get,
++	.measurements_interval_set = scmi_powercap_measurements_interval_set,
+ };
+ 
+ static void scmi_powercap_domain_init_fc(const struct scmi_protocol_handle *ph,
+@@ -1167,14 +1298,13 @@ static void scmi_powercap_domain_init_fc(const struct scmi_protocol_handle *ph,
+ 
+ 	for (int id = 0; id < dom_info->num_cpli; id++) {
+ 		struct scmi_fc_info *fc;
+-		u32 *cpl_id, zero_cpl_id = 0;
++		u32 *cpl_id;
+ 		u32 cpl_fw_id = dom_info->cpli[id].id;
+ 
+ 		fc = devm_kcalloc(ph->dev, POWERCAP_FC_MAX, sizeof(*fc), GFP_KERNEL);
+ 		if (!fc)
+ 			return;
+ 
+-		/* NOTE THAT when num_cpli == 1 the arg *cpl_id is 0 */
+ 		cpl_id = (PROTOCOL_REV_MAJOR(ph->version) >= 0x3) ? &cpl_fw_id : NULL;
+ 
+ 		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
+@@ -1202,29 +1332,37 @@ static void scmi_powercap_domain_init_fc(const struct scmi_protocol_handle *ph,
+ 						dom_info->id, cpl_id,
+ 						&fc[POWERCAP_FC_XAI].get_addr, NULL,
+ 						&fc[POWERCAP_FC_XAI].rate_limit);
+-			ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
+-							POWERCAP_MAI_SET, 4,
+-							dom_info->id, &zero_cpl_id,
+-							&fc[POWERCAP_FC_MAI].set_addr,
+-							&fc[POWERCAP_FC_MAI].set_db,
+-							&fc[POWERCAP_FC_MAI].rate_limit);
+ 
+-			ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
+-							POWERCAP_MAI_GET, 4,
+-							dom_info->id, &zero_cpl_id,
+-							&fc[POWERCAP_FC_MAI].get_addr, NULL,
+-							&fc[POWERCAP_FC_MAI].rate_limit);
+-
+-			ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
+-							POWERCAP_MEASUREMENTS_GET, 4,
+-							dom_info->id, &zero_cpl_id,
+-							&fc[POWERCAP_FC_MEASUREMENT].get_addr, NULL,
+-							&fc[POWERCAP_FC_MEASUREMENT].rate_limit);
+ 		}
+ 
+ 		dom_info->cpli[id].fc_info = fc;
  	}
  
-@@ -784,7 +784,7 @@ static int __scmi_powercap_cap_set(const struct scmi_protocol_handle *ph,
- 		iowrite32(power_cap, fci->set_addr);
- 		ph->hops->fastchannel_db_ring(fci->set_db);
- 		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_CAP_SET,
--				   domain_id, power_cap, 0);
-+				   domain_id, cpl_id, power_cap, 0);
- 		ret = 0;
- 	} else {
- 		ret = pi->xfer_cap_set(ph, pc, cpl_id, power_cap, ignore_dresp);
-@@ -893,7 +893,8 @@ static int scmi_powercap_avg_interval_get(const struct scmi_protocol_handle *ph,
- 			POWERCAP_PAI_GET : POWERCAP_CAI_GET;
++	if (PROTOCOL_REV_MAJOR(ph->version) >= 0x3) {
++		u32 zero_cpl_id = 0;
++
++		fc_cpl0 = dom_info->cpli[CPL0].fc_info;
++
++		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
++					   POWERCAP_MAI_SET, 4,
++					   dom_info->id, &zero_cpl_id,
++					   &fc_cpl0[POWERCAP_FC_MAI].set_addr,
++					   &fc_cpl0[POWERCAP_FC_MAI].set_db,
++					   &fc_cpl0[POWERCAP_FC_MAI].rate_limit);
++
++		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
++					   POWERCAP_MAI_GET, 4,
++					   dom_info->id, &zero_cpl_id,
++					   &fc_cpl0[POWERCAP_FC_MAI].get_addr, NULL,
++					   &fc_cpl0[POWERCAP_FC_MAI].rate_limit);
++
++		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
++					   POWERCAP_MEASUREMENTS_GET, 4,
++					   dom_info->id, &zero_cpl_id,
++					   &fc_cpl0[POWERCAP_FC_MEASUREMENT].get_addr, NULL,
++					   &fc_cpl0[POWERCAP_FC_MEASUREMENT].rate_limit);
++	}
++
+ 	if (PROTOCOL_REV_MAJOR(ph->version) < 0x3) {
+ 		fc_cpl0 = dom_info->cpli[CPL0].fc_info;
+ 		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
+diff --git a/include/linux/scmi_protocol.h b/include/linux/scmi_protocol.h
+index a827cdafc179..e5768b7001d6 100644
+--- a/include/linux/scmi_protocol.h
++++ b/include/linux/scmi_protocol.h
+@@ -662,6 +662,12 @@ struct scmi_powercap_cpl_info {
+  *		       reports power data on an abstract linear scale.
+  * @extended_names: Support for long names.
+  * @fastchannels: Support for at least one fastchannel,
++ * @mai_config: MAI configuration support.
++ * @min_mai: Minimum supported Power Measurement Averaging Interval in
++ *			microseconds.
++ * @max_mai: Maximum supported Power Measurement Averaging Interval in
++ *			microseconds.
++ * @mai_step: Step size between supported MAI values in microseconds.
+  * @name: name assigned to the Powercap Domain by platform.
+  * @sustainable_power: Maximum sustainable power consumption for this domain
+  *		       under normal conditions.
+@@ -683,6 +689,10 @@ struct scmi_powercap_info {
+ 	bool powercap_scale_uw;
+ 	bool extended_names;
+ 	bool fastchannels;
++	bool mai_config;
++	u32 min_mai;
++	u32 max_mai;
++	u32 mai_step;
+ 	char name[SCMI_MAX_STR_SIZE];
+ 	unsigned int sustainable_power;
+ 	unsigned int accuracy;
+@@ -743,6 +753,10 @@ struct scmi_powercap_info {
+  * @measurements_threshold_get: get the currently configured low and high power
+  *				thresholds used when registering callbacks for
+  *				notification POWERCAP_MEASUREMENTS_NOTIFY.
++ * @measurements_interval_get: get the current Power Measurement Averaging
++ *				Interval (MAI) value for the specified domain.
++ * @measurements_interval_set: set the Power Measurement Averaging Interval
++ *				(MAI) value for the specified domain.
+  */
+ struct scmi_powercap_proto_ops {
+ 	int (*num_domains_get)(const struct scmi_protocol_handle *ph);
+@@ -768,6 +782,10 @@ struct scmi_powercap_proto_ops {
+ 	int (*measurements_threshold_get)(const struct scmi_protocol_handle *ph,
+ 					  u32 domain_id, u32 *power_thresh_low,
+ 					  u32 *power_thresh_high);
++	int (*measurements_interval_get)(const struct scmi_protocol_handle *ph,
++					 u32 domain_id, u32 *val);
++	int (*measurements_interval_set)(const struct scmi_protocol_handle *ph,
++					 u32 domain_id, u32 val);
+ };
  
- 		*val = ioread32(dom->cpli[cpl_id].fc_info[POWERCAP_FC_XAI].get_addr);
--		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, trace_cmd, domain_id, *val, 0);
-+		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, trace_cmd, domain_id,
-+				   cpl_id, *val, 0);
- 		return 0;
- 	}
- 
-@@ -966,7 +967,8 @@ static int scmi_powercap_avg_interval_set(const struct scmi_protocol_handle *ph,
- 			POWERCAP_PAI_SET : POWERCAP_CAI_SET;
- 		struct scmi_fc_info *fci = &pc->cpli[cpl_id].fc_info[POWERCAP_FC_XAI];
- 
--		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, trace_cmd, domain_id, ivl, 0);
-+		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, trace_cmd, domain_id,
-+				   cpl_id, ivl, 0);
- 		iowrite32(ivl, fci->set_addr);
- 		ph->hops->fastchannel_db_ring(fci->set_db);
- 		return 0;
-@@ -1019,7 +1021,7 @@ static int scmi_powercap_measurements_get(const struct scmi_protocol_handle *ph,
- 		/* See SCMIv4.0 3.10.2 - Payload is 32bit ONLY avg_power */
- 		*avg_ivl = 0;
- 		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_MEASUREMENTS_GET,
--				   pc->id, *avg_power, *avg_ivl);
-+				   pc->id, 0, *avg_power, *avg_ivl);
- 		return 0;
- 	}
- 
-diff --git a/include/trace/events/scmi.h b/include/trace/events/scmi.h
-index b421c253df00..f15fdb246f01 100644
---- a/include/trace/events/scmi.h
-+++ b/include/trace/events/scmi.h
-@@ -8,13 +8,14 @@
- #include <linux/tracepoint.h>
- 
- TRACE_EVENT(scmi_fc_call,
--	TP_PROTO(u8 protocol_id, u8 msg_id, u32 res_id, u32 val1, u32 val2),
--	TP_ARGS(protocol_id, msg_id, res_id, val1, val2),
-+	TP_PROTO(u8 protocol_id, u8 msg_id, u32 res_id, u32 sub_id, u32 val1, u32 val2),
-+	TP_ARGS(protocol_id, msg_id, res_id, sub_id, val1, val2),
- 
- 	TP_STRUCT__entry(
- 		__field(u8, protocol_id)
- 		__field(u8, msg_id)
- 		__field(u32, res_id)
-+		__field(u32, sub_id)
- 		__field(u32, val1)
- 		__field(u32, val2)
- 	),
-@@ -23,13 +24,14 @@ TRACE_EVENT(scmi_fc_call,
- 		__entry->protocol_id = protocol_id;
- 		__entry->msg_id = msg_id;
- 		__entry->res_id = res_id;
-+		__entry->sub_id = sub_id;
- 		__entry->val1 = val1;
- 		__entry->val2 = val2;
- 	),
- 
--	TP_printk("pt=%02X msg_id=%02X res_id:%u vals=%u:%u",
--		__entry->protocol_id, __entry->msg_id,
--		__entry->res_id, __entry->val1, __entry->val2)
-+	TP_printk("pt=%02X msg_id=%02X res_id:%u sub_id:%u vals=%u:%u",
-+		  __entry->protocol_id, __entry->msg_id,
-+		  __entry->res_id, __entry->sub_id, __entry->val1, __entry->val2)
- );
- 
- TRACE_EVENT(scmi_xfer_begin,
+ enum scmi_pinctrl_selector_type {
 -- 
 2.34.1
 
