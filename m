@@ -2,118 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F812606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 19:24:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05F8606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 19:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TKgAfw4S;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EYEfTRDy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r42GG85k;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=C1XJxlLv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=erxgSyKpSmY2FS165deWrvExkMaWDjK+wTY9/ZBaOjk=; b=TKgAfw4S3a+KGD
-	6gS5DIVBTLQBwZ56hOL05EaI+jc+mf6AX0NNlYICXCrMyuocK8v7OMkjRbBvYJ4LymBIw45Sjou2f
-	ChOycTd6zMeE5v4CZ6UcwNgS3w2RIyeacS0eisdVxJlzbY5Pg+x+VkuqW0F6vIzZnLwCxy1Vl/fpe
-	vIvFaY6uiccNJxrdsRKG+q2F3IUT/XqxIKHm5XD41MsartqBqP3ZSOAPmA8flmZgovakpJkGQYaAI
-	7N3JfXjoPCykkQDvd6iYo1eewDziE60dHuKLL9sTThjldvO+ovH2vavbo5TktFhYCZiflna+EqEe6
-	4Izq/A1wlaA0FwLHbQgw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=nFblm2j+Kx4auxWONWnfVn9N+wpd1UA6eG2Ab9bzvl8=; b=r42GG85kWPKgRHERvWFujjsBxb
+	gxE3SXrbf/lGkqhDBBBs/8/+q7ApEzcxrHibQZ7GGAwgynkOO4Ql/15zKYbWrAAl7vMkcngyFAT+I
+	V3DrPMJSgoQIY7GILW3NcKLjamB1LSmoRG07jKsbpqfv8OIdY0oxoaj5EJR9Ikz4uqcADyGxP+Hf/
+	bDFWrYUgiqmlHpbUy3MB0j1Ly9wqPM19qnQLY96PoA7TXKuGl09Lxv4Ead5mb6YTgvJDoyEGa/s+Y
+	nYgMNddcOFRWtfqdUNfvZicpBrAlKhgdzC3mKe+6kblt+huOGE5nTQ6pWOnkHkdYsTgJAEgEQ2T9q
+	1A2ofrDw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBeu-00000008iAJ-3tkO;
-	Mon, 14 Dec 2026 19:24:28 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xdBgR-00000008iVp-1P0j;
+	Mon, 14 Dec 2026 19:26:03 +0000
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBei-00000008i6G-33jQ
+	id 1xdBgO-00000008iUq-1bPz
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 19:24:18 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4a42b34e930so2776861f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:24:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276254; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LJDelXE9CeYXRY5G3Txmr2jMZhxD9LGfbgCRcF1JzkUNSTeQmVcIcHWatvzzDu/rbX
-         iRqTgGCtftHyVadflWc3PKlB8Ew9tKSt0Va3HFnKkHLZG4/xbme/lcu+DqHTaYcoJyLP
-         4zmqQ2lgV8RbOBJCWDLICVtURP4RR13Q1zY4rgQkbtHfVkfgalAHCUKuR38zNP5s8RK3
-         WkjXmp5XaWwGg7g6cmAs2lPkvnsu9eXzmt3b/ZeQpi7e45Blq+4t6LROP2xO+9mqh/mF
-         f+abZxQ4maUwuyBBqFfBB/ObllDLIdrMEVuVgGYq3JYr5t/avVvdppVIpiDgDdhYW4U9
-         FWoQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=erxgSyKpSmY2FS165deWrvExkMaWDjK+wTY9/ZBaOjk=;
-        fh=vtKwolnxwWHpCWM+d/BIrIB64BRkar6RI1BTEWD5WxE=;
-        b=J1L5qd0ofs+yPENQuIe41plkH+jMhGJSh5h+U1fumRo0BtnIPHGQy36FS5v1XmfT/o
-         eR7yciSE0w0CAPV3CTMNs8w21RIZCov6zLob8mSxlFGmdAFjC+3MJp5chrtcQlxsaJFm
-         f4y6PLoviCAr2EBvFIwcIVdHM8K6ogqCQFn3Ol3HQiUDX0eFhPI6Y30Dqx498VBrmnZq
-         2TiQ/N8XgFWpFDLTCheg113babg2lW63uZKLzZ0mgk+ZZ5sahhOtNr4HKKZ+CSRZ17rl
-         qPHUWdv6iVc1kxdKVLyHDOJUuOyKVuSv3hfewVPfoE3wx0QPW7uvHshmqj5fsSWMMStO
-         lRng==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Mon, 14 Dec 2026 19:26:02 +0000
+Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c55d67e5a29so572148366b.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:25:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276254; x=1797881054; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=erxgSyKpSmY2FS165deWrvExkMaWDjK+wTY9/ZBaOjk=;
-        b=EYEfTRDy+jdr33F2DUZlrGTlT3VGNm0b1H+zFHyugAkEnD3swPRFUEQgeJ41vAuggY
-         Gu4r1PjTtRomRZqcPSLLGI0DceL+R0n/LxgIIx5wBnDdxHKWVZpbFF9zS0NcOg/NTQjd
-         +HmDIeqcA4BDDEm/Qz/RC0Ee/mEp2u6WbIkAJ7XGX2/gyIiFpTwiIx7MDYOsRonSuuRL
-         gankqNtbNRwet8mSZciph5tzNchWWFW2CJauqzx6gNEOW3q1SsavtnbfBRkRvgLFXDw3
-         P/TtuPZMznHhglT4/Zfu6I8+0ZU1Rr0BQxmhlYoIelZHa3CCF9cwz63AL3A2rfW2ah7s
-         xt/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276254; x=1797881054;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=chromium.org; s=google; t=1797276358; x=1797881158; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=erxgSyKpSmY2FS165deWrvExkMaWDjK+wTY9/ZBaOjk=;
-        b=Z1OUSr5duO/KVKM4J5RtlEb2Zf7+UlJK1B/kddZMV8mubobjVjxQlveFTtNZIzf+Wy
-         jLotakN0eW81MNpHrpXGnnLNgTtKGwrJYaUwImM8NLb1KYoeylNLf7h0GpM0AiR/zXf9
-         UmdMkr4xoFkbYaen/NznhTCJZMeiESHR3EPUCK4OyzchP/j2m9g/qkSZAGQ0mlY4VcIi
-         vGbOg8j+Jrc0ipjykET6bpb3UUVU3OX+vTK8bMpgeYK1QP8CzaYDJyn4nonGGglnJRV3
-         j1QDd2WJ4FcEwu3np4cuLmWxwIHegoI1tgvhwzhQVewWDazJfXreq/K83x9FPACnmCWb
-         OBRA==
-X-Forwarded-Encrypted: i=1; AL+hErEn6KVVdMfVq0w96llw8AxZlHRG8djMGSkbe54kqxJMOd/EMmiHOrNpwFluqdX55OJdXMjIoN2dac1FaD9m6Vyd@lists.infradead.org
-X-Gm-Message-State: AB4q+uFrbIdD37sBXdOz1vgybgJYsjUgMv26XhYwV/3mjZXoqVpl1Ceq
-	du2alDpwPTCs7+AVo6C6whlIs8PEPxNrhnQmanZFFY2AH2nC8FvFhWt6J7Y5RAFb9nzcUDmR23P
-	XpgA/o3zLNCUWiEcvH0ghhRG5VhoHe8M=
-X-Gm-Gg: AZFdTZeM2qXjYZpTlkF4Bh4vxlXXucv69cxCtQlGcCnM1yT/JWkf83wFqwz+OCCndEt
-	315D9kL7h9dikuUo9Rbk67k1dG6cbpGSvCRX4MkwoxvEEd9hI3dyGS5mpHPLnrq57/569/HEtcT
-	FhBe8G7n7jwkyok9uWaW3HqCygHKrJm4kS8M6RNOdzlW1bh2Bl7okZ6buRps71tfCGO1GTDc++M
-	US6LO7ginvbsbVq5rr8O1CgXIeKYD4taicJqM8rs/LyALEgfXruREEew3Ml1qX00b4QSBKC3Q7g
-	qPYv29uPzvTbUXvvdVGVs+crESjdNTTPxAJ/WIRpffGJhMgSoFcn58YfrVEjCSmoEt+MD4yySPa
-	Mf18LPezR/qgB27RmTgEiYYvgQNm2Zes67Gk0Uwp6CgakVrgv7DqbQ6sxkHyauJ4F5jV0tjJ4Ul
-	a4l4dhfYpXWKYPdjE=
-X-Received: by 2002:a05:6000:299c:20b0:4aa:f8a3:3cf6 with SMTP id
- ffacd0b85a97d-4e4e6010926mr10676377f8f.30.1797276253966; Mon, 14 Dec 2026
- 11:24:13 -0800 (PST)
+        bh=nFblm2j+Kx4auxWONWnfVn9N+wpd1UA6eG2Ab9bzvl8=;
+        b=C1XJxlLvkh2WmxGyw6tV6XrU/nx796PC6TbnU/9qdQyYzQ2mOHCnd2iUcUDejlQ8Wk
+         38p8MMDvDbv/VwV79O9SvPU1RgMCdMR3lWGuhKTPHn9OkKm7jMv4Dv0opEvFI6NOo87L
+         faQ/r7H0SF4if6FW213pUmu3q5eEm/DJm9ZqE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797276358; x=1797881158;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nFblm2j+Kx4auxWONWnfVn9N+wpd1UA6eG2Ab9bzvl8=;
+        b=JVi/XM+62wqPmlRNqJR8xWzDEV6Atf4HhjiR/SshoqBotUgJI4TrU8Tm+mZC5v2Rjf
+         UNvpUUpx30XDBg6fxbrS2qo/d1Ld3i8LP9yZlSO/lmgQ6amhzzOJXc6d14SZeMl7NZPI
+         /jODPCDf2ZmX3qi0x/AoKauq10DzNXBG9qgaD92S9B3L+++16fvzR9gP2qzsA6KME200
+         wKTjsrlTXyeEGL9wmOf7C/03uqpYiKo/ez3CvjPyWOGNs8tuVJxFRZwgXLSZxzhLEIjG
+         qAVTFBApOK7uhAAULRMTd3fRqk6Q5HYAtJuYm/CIhFUA5+LwhNWiQWfsA/FttngUpDCT
+         SjTg==
+X-Forwarded-Encrypted: i=1; AL+hErFxRharhMi5XRpHKYHRwHpy17Ov5m9XnZ0K6FgfikzDMLXlbHq5m/6CIumOpNQZIGXxgFi2gCGDIOu3oGi7ie5S@lists.infradead.org
+X-Gm-Message-State: APuU4Z+l6qLSjPl4rflGkQFG68f5s4jakgja9DHI33E+FDxYgifqbapR
+	W0M+s8HhchUSXUpEPXBWWYOM4HWOMxuxA7wQL6Fkulu3QQJyj6BcaV/PUheHPKu5eg11lIZW6Du
+	ipG6qBUnK
+X-Gm-Gg: AZFdTZe6diUh/YRDizZDQlcGWlhZu1P1/sro91Q23wjBQhSQGZofNtUc2IMYDDvjRSf
+	2eKp1Gu1kWH8O7SkFdZpFev1ewBIgmFIZWXkdi7iIWqG7r1VyO1+Q5ItBpz8BPKY2/IURPuV45x
+	nj+5r/aelheL+ZfbIgmodvpN7GAIqlBTy4x+wGkwyIePY+9Rh+65t/zSZLeIi7mwudBgPzyPRbY
+	Piaas7PDTRZ1OXfxZh31H1c8uPwU5xAP0nqwvCY6OrCnw3UWkVSVBru4DBAY/+3HJi/JGqgJNiW
+	qkKunqeiGR+t5g2Ggfk9VlotIX3gDTg2VRzzpFeGL5Cof6oAtrzcAHk8lrNeM2vZGLmbpr2zvQ2
+	R8UttpJLgI4eeBmcpTOHqHoCZmHpBzjg6hNU4P8GFNwpZ/rCyW7Z86kUGIgyLtw85IEzgQ3dQKY
+	G2xjOu1YHqZEpFtnz9IdmWqlVHMdAUhcZBDbhIafY+LcygROUn7qVhFATct9yyyHIG6/r+h2uON
+	wZUy3YYPow1fQsHGgswKgDT9pjVraWxeajX/5EoGGw0zKUbGQ7Llw00VfRGE32xhwU+Ef/5cz40
+	eYbxxxQ2FcAWtGBTSoDZq98ZXh58+cv/ncTkgIh7EcjSgFqvyaoVii/NyuV8GHveVAwgFAEhBVS
+	zzjVZOZa2yXUh8Q==
+X-Received: by 2002:a17:907:3e1a:b0:c34:e9fe:82ed with SMTP id a640c23a62f3a-c564b369ab0mr1502166b.28.1797276357802;
+        Mon, 14 Dec 2026 11:25:57 -0800 (PST)
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com. [209.85.221.41])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56018074cesm217404866b.79.2026.12.14.11.25.57
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 11:25:57 -0800 (PST)
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2256272f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:25:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEU14ark1u9PyQjqbzlthJAPL9rwXrdmxcmjz5wa/xj3qW1Jvr91ore52rN6irS4Le/L1evYLWEW/PYMysl9twY@lists.infradead.org
+X-Received: by 2002:a05:600c:4704:b0:4bb:e306:b046 with SMTP id
+ 5b1f17b1804b1-4bc34d696f7mr150957895e9.27.1797276356627; Mon, 14 Dec 2026
+ 11:25:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com> <179725897422.3136.14641696732595368036@kernel.org>
-In-Reply-To: <179725897422.3136.14641696732595368036@kernel.org>
-From: Wong Steve <shyckless@gmail.com>
-Date: Tue, 15 Dec 2026 03:24:01 +0800
-X-Gm-Features: Aa3M54pCBRuyRZZ0MNdV8lzUzNz82jN-YUH-EtatlXZzHbcS_lIHk2_lOaoJTIY
-Message-ID: <CA+X8SdjBrYJECsOYyEyEu6xU09UYHyjNQTxjqbb=JCKZijxvKw@mail.gmail.com>
-Subject: Re: [PATCH net] net: stmmac: dwmac-tegra: Disable clocks if reset
- deassert fails in resume
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, edumazet@kernel.org, andrew+netdev@lunn.ch, 
-	p.zabel@pengutronix.de, pabeni@redhat.com, mcoquelin.stm32@gmail.com, 
-	kuba@kernel.org, jonathanh@nvidia.com, thierry.reding@kernel.org, 
-	davem@davemloft.net, alexandre.torgue@foss.st.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-tegra@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	james.hilliard1@gmail.com, netdev@vger.kernel.org
+References: <20261211025619.3129204-1-dianders@chromium.org>
+ <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid> <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
+In-Reply-To: <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
+From: Doug Anderson <dianders@chromium.org>
+Date: Mon, 14 Dec 2026 11:25:45 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=WMaJm+brn6XhR_EdfJ_6YKDVrBchmOJmHei0Gv54eOqQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rQjrjpWkfCgMy4ggdRXfGH71_co82Yu8GYrUptY0DvI4MscxiON-aGNFE
+Message-ID: <CAD=FV=WMaJm+brn6XhR_EdfJ_6YKDVrBchmOJmHei0Gv54eOqQ@mail.gmail.com>
+Subject: Re: [PATCH v4 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox driver
+To: Tudor Ambarus <tudor.ambarus@linaro.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Joonwon Kang <joonwonkang@google.com>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	Brian Norris <briannorris@chromium.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Kees Cook <kees@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	Juan Yescas <jyescas@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_112416_857293_4753C72A 
-X-CRM114-Status: GOOD (  34.74  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_112600_490227_E5C40D52 
+X-CRM114-Status: GOOD (  29.68  )
+X-Spam-Score: -3.7 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,148 +115,100 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
- Hi,
+Hi Tudor,
 
-  Please do not apply this patch.
+On Fri, Dec 11, 2026 at 8:29 AM Tudor Ambarus <tudor.ambarus@linaro.org> wrote:
+>
+> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+>
+> A few comments below, none blocking.
+>
+> > +static int goog_mba_rxq_send_data(struct mbox_chan *chan, void *msg)
+> > +{
+> > + struct goog_mbox_info *goog_mbox = chan->con_priv;
+> > +
+> > + dev_err_ratelimited(goog_mbox->mba->dev,
+> > +    "%pfwP: Cannot TX on RX-only queued mailbox\n",
+> > +    goog_mbox->mbox.fwnode);
+> > + return -EINVAL;
+>
+> maybe -EOPNOTSUPP?
 
-  Sashiko pointed out a problem on v1 that also applies to v2. When the
-  system resume callback fails, the device is still treated as resumed,
-  so the next tegra_mgbe_suspend() or tegra_mgbe_remove() disables the
-  clocks again. Without this patch, the clock counts stay balanced on
-  this path.
-
-  Sorry for the noise.
+Makes sense, switched to `-EOPNOTSUPP` in v5.
 
 
-  Best regards,
-  Suyuan
+> Either way the client never sees it: msg_submit() treats every
+> send_data() error as "retry later", so a refused message stays at the
+> head of the channel's queue, no tx_done() is called, and a blocking
+> mbox_send_message() only returns -ETIME after the timeout.
+>
+> I think the core should fail messages the controller can never send:
+> keep retrying -EBUSY, plus -EAGAIN and -ENOSPC which some controllers
+> use for a full queue, but drop the message on any other error, report
+> the error through tx_done() and a blocking mbox_send_message(), and go
+> on with the next queued message. I can send a patch if that sounds
+> useful.
 
-<netdev-bot+sashiko@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8814=E6=97=
-=A5=E5=91=A8=E4=B8=80 22:36=E5=86=99=E9=81=93=EF=BC=9A
+Yes, that sounds useful. Right now a permanent error from `send_data()`
+silently stalls the channel (blocking sends just hit `-ETIME`, and
+non-blocking sends get no completion at all), so failing non-transient
+errors back to the client and moving on would be much cleaner.
+
+
+> > + /* Start with all interrupts disabled and cleared */
+> > + writel(0x0, goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_CONFIG);
+> > + writel(GOOG_MBA_CLIENT_IRQ_STATUS_MSG_INT | GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT,
+> > +       goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_STATUS);
+> Sashiko flagged this on v3 and again on v4 (part 4 of
+> https://sashiko.dev/#/patchset/20261211025619.3129204-1-dianders@chromium.org):
+> the startup ops deliberately don't clear MSG_INT so pending RX messages
+> aren't lost, but probe does, acking a message the remote posted before
+> probe without reading it. Clear only ACK_INT here?
+
+Right, clearing `MSG_INT` here was defeating the startup logic for any
+message posted before probe. Changed `goog_mba_mbox_init()` in v5 to
+clear only `GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT` (interrupts stay
+disabled in `CLIENT_IRQ_CONFIG` and via `IRQF_NO_AUTOEN`, and TX queue
+mode keeps `MSG_INT` masked in both hardware and software).
+
+Odd that I never got the Sashiko review in my email. Maybe Jassi has
+it turned off for the mailbox subsystem? Thanks for pointing me at it!
+
+
+> > diff --git a/include/linux/mailbox/goog-mba-message.h b/include/linux/mailbox/goog-mba-message.h
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
+> > + * 2. Queued RX mode (google,rx-queue-payload-words):
+> > + *    Exposes a single receive-only channel backed by a hardware circular queue
+> > + *    of fixed-size slots. TX is not supported (send_data() returns -EINVAL).
+> cut
 >
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+> > + *  completion before sending regular messages; violating either ordering
+> > + *  requirement triggers a one-time kernel warning and returns -EBUSY
+> > + *  from send_data(). Setting @init on a non-queued mailbox is rejected
+> > + *  by send_data() with -EINVAL.
+> The comments might let the reader think that the core does something with
+> the failed, but it's not the case as per my goog_mba_rxq_send_data()
+> comment.
 >
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The patch adds clk_bulk_disable_unprepare() to the
->   reset_control_deassert() failure path of tegra_mgbe_resume()=E2=80=A6
->
-> --
->
-> net: stmmac: dwmac-tegra: Disable clocks if reset deassert fails in resum=
-e
->
-> This patch adds a clk_bulk_disable_unprepare() call to the error path in
-> tegra_mgbe_resume() that runs when reset_control_deassert() fails. It
-> follows the cleanup already done on the TX lane timeout and
-> stmmac_resume() failure paths.
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> > index f786b6ce4480a..102faa960d0ca 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> > @@ -79,8 +79,10 @@ static int __maybe_unused tegra_mgbe_resume(struct d=
-evice *dev)
-> >               return err;
-> >
-> >       err =3D reset_control_deassert(mgbe->rst_mac);
-> > -     if (err < 0)
-> > +     if (err < 0) {
-> > +             clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->c=
-lks);
->
-> [Severity: Medium]
-> Can this cause the MGBE clocks to be disabled twice?
->
-> If the resume callback fails, device_resume() in drivers/base/power/main.=
-c
-> has already cleared dev->power.is_suspended. It logs the error, and the
-> device stays bound and is treated as resumed. Nothing in the driver
-> records that the clocks are now off.
->
-> On the next system suspend, tegra_mgbe_suspend() disables the clocks
-> again without checking their state:
->
-> tegra_mgbe_suspend() {
->         err =3D stmmac_suspend(dev);
->         if (err)
->                 return err;
->
->         clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
->         ...
-> }
->
-> tegra_mgbe_remove() does the same on unbind:
->
-> tegra_mgbe_remove() {
->         clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
->
->         stmmac_pltfr_remove(pdev);
-> }
->
-> Before this patch, a failed deassert left the enable and prepare counts
-> at 1. The next suspend or remove() brought them back to 0, so the counts
-> stayed balanced.
->
-> With this patch, the error path already drops the counts to 0. The later
-> suspend or remove() would then hit these warnings in drivers/clk/clk.c
-> for every entry in mgbe_clks:
->
-> clk_core_disable():
->         if (WARN(core->enable_count =3D=3D 0, "%s already disabled\n", co=
-re->name))
->                 return;
->
-> clk_core_unprepare():
->         if (WARN(core->prepare_count =3D=3D 0, "%s already unprepared\n",=
- core->name))
->                 return;
->
-> netif_running() is also still true at that point. So the next
-> tegra_mgbe_suspend()->stmmac_suspend() would access MAC and DMA registers
-> (stmmac_stop_all_dma(), stmmac_mac_set() or stmmac_pmt()) while the clock=
-s
-> are gated.
->
-> The commit message says:
->
->     The later error paths in the same function (the TX lane timeout and a
->     failed stmmac_resume()) already call clk_bulk_disable_unprepare(), so
->     the clocks stay enabled only on this one path.
->
-> Don't those two paths have the same problem with tegra_mgbe_suspend() and
-> tegra_mgbe_remove()? If so, this patch copies that pattern and adds a
-> third path into it.
->
-> Would it make sense to track whether the clocks are enabled? Another
-> option would be for suspend() and remove() to skip the disable after a
-> failed resume.
->
-> >               return err;
-> > +     }
-> >
-> >       /* Enable common interrupt at wrapper level */
-> >       writel(MAC_SBD_INTR, mgbe->regs + MGBE_WRAP_COMMON_INTR_ENABLE);
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261210-dwmac-tegra-v1-1-59cafddab58b%40gmail.com
+> Maybe add a short paragraph on the overview and refer to it from both places,
+> e.g:
+>  * Refused messages: a message the driver cannot accept (TX on an RX queue,
+>  * @init misuse, wrong payload size) is a client bug. The refusal is not
+>  * reported through mbox_send_message() or tx_done(): the mailbox core keeps
+>  * the message queued on the channel and may still transmit it later.
+
+Added a "Refused messages" paragraph to the file overview in
+`goog-mba-message.h` for v5 and pointed both places at it.
+
+Thanks for all the thorough reviews and the R-b!
+
+-Doug
 
