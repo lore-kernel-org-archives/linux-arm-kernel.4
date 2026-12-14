@@ -2,42 +2,42 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD1B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 10:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F50E606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 10:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pB9vIeyj;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=S9pv2NHa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A6DBUlZO;
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=L+/5j/48
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Nr3Pvw3sX34nJvto6p1uTIxEiM9W1OQJfMUU3P0fc6s=; b=pB9vIeyjcV9Z/G
-	Wm+s+kctvQBm9UT6acBBp/KJ6fRM+wXAXmlUyGmV5LxRL2eqplh3Mz8Vj/XRFQSPjGkI7Emm/Y5O9
-	62M4Qg41+sXS3vfHfNR1KsUWS4dDl4vL9CROLmVzDsP4mSYFddOqHGAOTtYsm97Pd4LPBHFw6gUTV
-	n8BqpIoA5eI9rmpzTmfwZ3R7BqgPQ8+lu5GZtaVHNG6YZCjofBFxqpK+B6hKtZ0isDY8IQTa48XyY
-	EPjVYWst4iCiJqdw7X+spHDPZz25s2SxoPLXttNNYs9La4OPn99G7i978ZceuR5e02345DEYuoBHC
-	lJfVMn6waJ78f7IrYoHw==;
+	List-Owner; bh=UPi3PkNnwuYQS0bf2NTmTkDlviGMEkspZHbkjH2FkxY=; b=A6DBUlZODusVpm
+	NJzAAbzRFV6b36w0n+K6i1h2reuSjEKG1PPeG7nI/Hi3A9lgnrjbQVvMR7UP/ji71ffnYZOzXEhdc
+	9xbw83sgR32ROwL14sHE7gss7dXsciMxGCk9FsJrVn9IozkeAZhExhTLHBvaJzTPVekHXPGixABT6
+	hah8+7QbiVm8/3AZnQ7XAfk86KAX5Wjg6EvjWR2Chq0N5ee5voryDLf+vk55RdyYVsUooPa3D8Vk4
+	4N+gdiAOWYwauGSwY5J+q9SW2S08qPCqwWnoK4fSJe1mzqBrHZpG3LpKla0zld/Yx9XHkyAfVFgPl
+	4UdBrkvWI00oAXrAUTEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3jx-00000007D6Z-3JOp;
-	Mon, 14 Dec 2026 10:57:09 +0000
+	id 1xd3jy-00000007D7s-2uSG;
+	Mon, 14 Dec 2026 10:57:10 +0000
 Received: from smtp.cixtech.com ([140.207.15.114])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3jn-00000007CtW-3DOa
+	id 1xd3jo-00000007CuA-0SG5
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 10:57:02 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797245928;
-	bh=Nr3Pvw3sX34nJvto6p1uTIxEiM9W1OQJfMUU3P0fc6s=;
+	s=smtp-int; t=1797245931;
+	bh=UPi3PkNnwuYQS0bf2NTmTkDlviGMEkspZHbkjH2FkxY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=S9pv2NHa0/C09lvVYnQY0LioznkU0JeAOVvLivuVoloNZZLYKX9M6fauvt1fsNuCi
-	 Dbu4y7ExBDScAPNT82CWXhwaRV0ZP228a9nUFQVU6WSOPArLJoOUJ9NZ6sM/Xpk7bC
-	 a5HqfrNOxvKRSM6NqHtywQMbVgipNLnodk/GtIS7ptqHkXyq8cTBW+MtB/MUEmrnIY
-	 +HD9yy5/Miovnop2wOpqp/UUJAuGmbgX7lX1QX3KuEWnWTRtE47cwF7C9/NQDSZfC5
-	 rPfCikpl3Eg5f431SqfxGqL3VkeLrO4otVP1t6wxBIHQESFixKYQlgVf7KezPyqVCe
-	 /u3li0hmN+rtA==
+	b=L+/5j/48uVyOSbXbMVWjZQAPnIuIajSlKrKHQeIXa5T2miJsIdI7eguZHbUrpt9N5
+	 6mvij3HuQv0s4nFS4LfyOZ9j1HKU7/1f2iQa8MVcTslTch9DY+fdZIVVvaAx6lkRVW
+	 84QW4xqSXepMvkMrDNaHQciT1ykUbm6vBm88LGDi17LJfNscXLICa7rv/8xw3OS5zO
+	 +9A4x7JXVt5jPwrN+DkQtDPuLhYDo13IAYDcd3+s0kT3gckw41pjS7hFmO6Nylo9sq
+	 u4qZjKLCnGgnqzVeh/wsf1zUeqVEc8Klrxe4suYzQ8UjTagKgapMDVdELjRCXPaSz/
+	 c0EN+eqLjVMVw==
 From: Jelly Jia <jelly.jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -51,9 +51,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com
-Subject: [PATCH v8 10/15] dmaengine: arm-dma350: Add linked-command pool infrastructure
-Date: Mon, 14 Dec 2026 18:56:27 +0800
-Message-ID: <20261214105632.1938335-11-jelly.jia@cixtech.com>
+Subject: [PATCH v8 14/15] dt-bindings: dma: arm,dma-350: Describe the CIX Sky1 integration
+Date: Mon, 14 Dec 2026 18:56:31 +0800
+Message-ID: <20261214105632.1938335-15-jelly.jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
@@ -61,8 +61,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_025700_147519_D1A366DA 
-X-CRM114-Status: GOOD (  15.96  )
+X-CRM114-CacheID: sfid-20261214_025700_391958_D9028B5F 
+X-CRM114-Status: UNSURE (   7.99  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,158 +85,77 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-Peripheral command links are fetched by the DMA engine rather than
-loaded only by the CPU. Describe their little-endian layout explicitly
-and provide a coherent pool with cacheline-aligned allocations.
+DMA-350 integrations may gate the controller with a bus clock or hold it
+in reset. Describe these standard resources on the DMA controller node.
 
-Embed the command-address metadata in a flexible descriptor array to
-avoid a second metadata allocation. Keep CPU-loaded memcpy and memset
-commands in native byte order. Hardware command buffers remain separate
-coherent pool allocations.
+Add the CIX Sky1 compatible with an arm,dma-350 fallback. Sky1 requires
+a bus clock for both its FCH and AUDSS instances, while only the AUDSS
+instance provides a reset. Require clocks for the Sky1 compatible and
+keep resets optional.
 
-This prepares allocation and release without advertising slave support.
+Both resources remain optional for the generic compatible alone, so
+existing device trees remain valid.
 
-Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- drivers/dma/arm-dma350.c | 63 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 60 insertions(+), 3 deletions(-)
+ .../devicetree/bindings/dma/arm,dma-350.yaml  | 30 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index 271e014d0a19..0144b6ed8f8d 100644
---- a/drivers/dma/arm-dma350.c
-+++ b/drivers/dma/arm-dma350.c
-@@ -3,14 +3,19 @@
- // Arm DMA-350 driver
+diff --git a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
+index 429f682f15d8..eab3b31aeba7 100644
+--- a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
++++ b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
+@@ -9,12 +9,13 @@ title: Arm CoreLink DMA-350 Controller
+ maintainers:
+   - Robin Murphy <robin.murphy@arm.com>
  
- #include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/byteorder/generic.h>
-+#include <linux/cache.h>
- #include <linux/cleanup.h>
- #include <linux/dma-mapping.h>
- #include <linux/dmaengine.h>
-+#include <linux/dmapool.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/slab.h>
+-allOf:
+-  - $ref: dma-controller.yaml#
+-
+ properties:
+   compatible:
+-    const: arm,dma-350
++    oneOf:
++      - const: arm,dma-350
++      - items:
++          - const: cix,sky1-dma350
++          - const: arm,dma-350
  
- #include "dmaengine.h"
- #include "virt-dma.h"
-@@ -177,11 +182,36 @@ enum ch_cfg_memattr {
- 	MEMATTR_WB = 0xff
- };
+   reg:
+     items:
+@@ -36,9 +37,30 @@ properties:
+     const: 1
+     description: The cell is the trigger input number
  
-+/* Register-update words in the order selected by the slave header. */
-+struct d350_slave_cmd {
-+	__le32 header;
-+	__le32 ctrl;
-+	__le64 src_addr;
-+	__le64 dst_addr;
-+	__le32 xsize;
-+	__le32 xsizehi;
-+	__le32 src_transcfg;
-+	__le32 dst_transcfg;
-+	__le32 xaddrinc;
-+	__le32 trigincfg;
-+	__le64 link_addr;
-+} __packed;
++  clocks:
++    maxItems: 1
++    description:
++      Bus clock, where the integration gates the controller clock.
 +
-+struct d350_hw_cmd {
-+	struct d350_slave_cmd *cmd;
-+	dma_addr_t dma;
-+};
++  resets:
++    maxItems: 1
++    description:
++      Optional reset line, where the integration exposes one.
 +
- struct d350_desc {
- 	struct virt_dma_desc vd;
--	u32 command[16];
-+	union {
-+		u32 command[16];
-+		struct d350_slave_cmd slave;
-+	};
-+	size_t ncmds;
- 	size_t bytes;
- 	u8 tsz;
-+	struct d350_hw_cmd cmds[] __counted_by(ncmds);
- };
+ required:
+   - compatible
+   - reg
+   - interrupts
  
- struct d350_chan {
-@@ -200,6 +230,7 @@ struct d350_chan {
- 
- struct d350 {
- 	struct dma_device dma;
-+	struct dma_pool *cmd_pool;
- 	int nchan;
- 	int nreq;
- 	struct d350_chan channels[] __counted_by(nchan);
-@@ -210,14 +241,34 @@ static inline struct d350_chan *to_d350_chan(struct dma_chan *chan)
- 	return container_of(chan, struct d350_chan, vc.chan);
- }
- 
-+static inline struct d350 *d350_chan_to_dmac(struct d350_chan *dch)
-+{
-+	return container_of(dch->vc.chan.device, struct d350, dma);
-+}
++allOf:
++  - $ref: dma-controller.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: cix,sky1-dma350
++    then:
++      required:
++        - clocks
 +
- static inline struct d350_desc *to_d350_desc(struct virt_dma_desc *vd)
- {
- 	return container_of(vd, struct d350_desc, vd);
- }
- 
-+static void d350_free_cmds(struct d350 *dmac, struct d350_desc *desc)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < desc->ncmds; i++) {
-+		if (desc->cmds[i].cmd)
-+			dma_pool_free(dmac->cmd_pool, desc->cmds[i].cmd,
-+				      desc->cmds[i].dma);
-+	}
-+}
-+
- static void d350_desc_free(struct virt_dma_desc *vd)
- {
--	kfree(to_d350_desc(vd));
-+	struct d350_desc *desc = to_d350_desc(vd);
-+	struct d350 *dmac = d350_chan_to_dmac(to_d350_chan(vd->tx.chan));
-+
-+	d350_free_cmds(dmac, desc);
-+	kfree(desc);
- }
- 
- static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
-@@ -611,6 +662,11 @@ static int d350_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	dmac->nchan = nchan;
-+	dmac->cmd_pool = dmam_pool_create("dma350-cmd", dev,
-+					  sizeof(struct d350_slave_cmd),
-+					  SMP_CACHE_BYTES, 0);
-+	if (!dmac->cmd_pool)
-+		return -ENOMEM;
- 
- 	reg = readl_relaxed(base + DMAINFO + DMA_BUILDCFG1);
- 	dmac->nreq = FIELD_GET(DMA_CFG_NUM_TRIGGER_IN, reg);
-@@ -641,7 +697,7 @@ static int d350_probe(struct platform_device *pdev)
- 	writel_relaxed(reg | INTREN_ANYCHINTR_EN,
- 		       base + DMANSECCTRL + NSEC_CTRL);
- 
--	/* Would be nice to have per-channel caps for this... */
-+	/* Advertise memset only if every usable channel supports wrap. */
- 	memset = true;
- 	for (int i = 0; i < nchan; i++) {
- 		struct d350_chan *dch = &dmac->channels[i];
-@@ -676,6 +732,7 @@ static int d350_probe(struct platform_device *pdev)
- 		dch->coherent = coherent;
- 		dch->vc.desc_free = d350_desc_free;
- 		vchan_init(&dch->vc, &dmac->dma);
-+
- 	}
- 
- 	if (memset) {
+ unevaluatedProperties: false
 -- 
 2.54.0
 
