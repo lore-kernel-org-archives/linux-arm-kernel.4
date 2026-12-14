@@ -2,95 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79172606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AD5606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:26:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jKv8AsQJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvApoaF3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4FQwZRtS;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=VGSzRWAy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ne6hdWN/TpcC9lw1GpXiuJ10NHnjXrR1KrgoKOHAq3A=; b=jKv8AsQJOlEG3j
-	j8fva4toqvVEllY0hmsKPJ7Qn69BRv6OIXnsoErHAn8SjhF+cOXVwcWcpa8/UoNTkhOYGnNCf9h+8
-	usNjKqevSSalc5ozxFSBl5j8DP0vL7EXsgVh/VskKsBaR+2/kHmq7+rJy3LRwiTy6PcExeXs19/L8
-	W9A7AFHxRMCtX718XM0TqHQZlGSNblSeOUb7V5J5UkNBKlDj/a++BVFX0OJPM0IBGtIjOJtYg3D0x
-	cN4E/kXftwou0GmwmNn7kFV8KKBNKwkmDvxLD11T9EpD5h8GtbwI+Jf8qhUuGU4S9ZBWAybb4ePR0
-	Pnqh7nhx2mflOwgpd/NQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XJi+Xea5GBLR6ad+QfdbcoHeQ7oODRZ+GBOJqblMasI=; b=4FQwZRtS9CT4PfS222KCTY880+
+	mSXFp0c3oT6QLwVASb2ndqDgoFJXLNbRvWnZytoKBtlOmil20AivZ1W6euB3enmM1AcBggGr4+UZ/
+	nBnZ/ToqAHF9Kvzm050ackVmUP0w8F/2iYPL8sdLgs2gE4H7P5SpUlE5u7w6g9ijKc7RkaLQhpRjG
+	Qt4FNGLFkXujlxrsJqyqNbXulLc210IZZxqGlJ9n/9/4o5rQpWl/mnsdb4+dPsM5tyyfrDwZ93qP1
+	PLBsmDSkN4sn1tyURkQBSS5cSMe7iccJUjxeZTmSy/WUA+zKIRTrDT7pvqt7uzBl6J0h6SC5Ackn1
+	umjIeWRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4xX-00000007SLi-2qzJ;
-	Mon, 14 Dec 2026 12:15:15 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xd587-00000007TCh-2f8I;
+	Mon, 14 Dec 2026 12:26:11 +0000
+Received: from sender5-op-o14.zoho.com ([165.173.182.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4xV-00000007SLa-3VV2
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 12:15:14 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3D162405B8;
-	Mon, 14 Dec 2026 12:15:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 457431F01565;
-	Mon, 14 Dec 2026 12:15:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797250513;
-	bh=ne6hdWN/TpcC9lw1GpXiuJ10NHnjXrR1KrgoKOHAq3A=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=TvApoaF38n58ZY5rQtMhi3Sxhg1Bx04L3wYGRpDKMot1NDHJFVXulbk4NMkxX5pL8
-	 7xKpBA+y27x63HNRMkLt92IyK9cS3XGQF8KY89MSqrOuDM1KDXhAG8BgNAtR79MWdU
-	 y8B2LzoCPGyAj5Lh3yMvi/KSspty+r1c7z7w6oRppqS4/d1Rf/rDmBWHX0NXV7TXeg
-	 UF4B4+DJyJaDjPZxaGRJgMDSgq5ERLyEv6mhcnzHG7JdGer+DKAaJ+88aXCcP8NxCZ
-	 s4p7lYaRvBw2VM3blkV1BDJkD+jE+GtW0gvqWUwQpR0SZucM1GKBMltMq+/GS7u48X
-	 yaT1h43LdHKvg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 7B4DA198003A;
-	Mon, 14 Dec 2026 07:15:09 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 07:15:09 -0500
-X-ME-Sender: <xms:yt0fa3N_IYhTrKP8LJruNj9EhFvgSB8TcAGrMGUrTG2I65o4iNJXwg>
-    <xme:yt0fa8xpVyJAQKY83J-LWEsVTyLzsCBcoU3Hv4DfK_oe2gyWHly977nXq1mW7K9Yw
-    5FhP7nk4XWqw81hctyCD8gyQOEYvlRVcDUj_j-GumYfs9Tzln3spmdn>
-X-ME-Proxy-Cause: dmFkZTGAipk/qQ7VxfdJuP2vckKcVetqbq5J0ukG3uDS1CniwsJGG+TOlQqLopFpzPIdXk
-    NAaMrJb8KCSZxSyJ4iseUPd25aXz0unXSWOkuPOYbUsxrR6lcvvZ1O2JmD6w+VEZj7H1Zw
-    /rSmCBvseAF/tel6c72ZgkOHEPIYKlLUo7uPlD6Hd1/jv7GWGwbTTTr160LKpyLgvdruhg
-    vPM1XNbFoZu5pLBtrMR546SH8/1sn5dgoNTG187SYDGJ2iRB5+MRcOCnMB9cMELP8ad2XO
-    YAalfuoKrmtaJRu+oOBXN8EnLsHo+j8iQhXuiwRb+edKdZV4gYGNwylMABlf4XFhc5GoTE
-    rk0G4IX/f+6JalKf8MXmomO6CFA7imSHZ2mOY/Anai097JUy5HHFAR+1s45L5ybPyH2swT
-    QDULadjzGepRp4rPECFPR4eUMRKZ5duz2CD83sD6GB92lG/mav6hwyuh8/uI/7jfdYPp+C
-    T0suGOLph2tp4MBwRcBQypdA6BhiNjoXn2QqZOccEwAB8aup0HVLevCA+jledB0fFSCU8W
-    y/6x6iM7E5Uxr6JfgLukmUeLNXKjlo9L17D1GA+e6y1EJ72MAseWwbod7+wB117U8Mf/Nf
-    btwX4jDVyaxYeUYvjdzdd5q8vzGhTmzSXj0NzplNsTPjpHzW3aRHWmZJONaQ
-X-ME-Proxy: <xmx:zd0fa92ClX1Bw2wGAkqgNkBU3tMP9dJ-4_RrJ8ny4g4o5Z0Qg-ox1g>
-    <xmx:zd0fa8D87RnDRZWKsOoTZnZFehoGOpuOY2zpDc7xTe_mBYzpm7vB7A>
-    <xmx:zd0fa1EnD3IzQxrmQzfXauD-IJRjdukJntsDKvNEQIBneXbN3Ovw9g>
-    <xmx:zd0faxThVb_RhJCU0DOO9iZwfaRtHLd-Au8CtB9NnG55kpNKiK8iBw>
-    <xmx:zd0fa8MfKChtel-G41tFmhIEJDX7y_0pfFWIw9HX-lHcrJlpF0N6XG_->
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 22B61F80096; Mon, 14 Dec 2026 07:15:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	id 1xd585-00000007TBi-2qoY;
+	Mon, 14 Dec 2026 12:26:11 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797251162; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=CEwNI6Wqtjtzgm2KQLcTOCyBkPl50XA0osL5nnyMjh1JURTkGFclmkdfXoEgk9TW55q8qH0BEKiY7SM6SaGroXZTRLzrOoFofaNZxTZHzx6BzZrKaBT3iLymd7bCIpUS+rthfgBwaTxk1t8uOSk3yLs6oUeuA9o+mE4D5h94YJ4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797251162; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=XJi+Xea5GBLR6ad+QfdbcoHeQ7oODRZ+GBOJqblMasI=; 
+	b=b05r/Unjeuj5PEG9g/5lk/1n9WWqkRS4rhW7Q463KQaIy9AGpMvL1Nhr+T5v0ibDqn5GRe5DSS+kmO7eYYmif0bXXHeSZxWCVbBVOFfvZ1gU1xGLkgbdk7CSBc2kiFUfN+aPHKfjg//bu9Wf82NNLL3O+eh1xvb51aF1EV3cETc=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=VGSzRWAyeIyWulPAEgfoR8/VYSQcEqtqZgXklZ0KIBcIja93j/5IeH5usT2TCa3AAwXRZvCMwsumTn+J3uIGNu4hlFAxvW+etTJiN73BZeljJF2OTtNlE2CoHRK42H9Vu+VfKRLdFv7/itAjqVSsXU6/FWsnf/xsWgbt9RJ1OSQ=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=XJi+Xea5GBLR6ad+QfdbcoHeQ7oODRZ+GBOJqblMasI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797251159762988.5825279971237;
+	Mon, 14 Dec 2026 04:25:59 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ venkat.yadlapati@yahoo.com
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
+Date: Mon, 14 Dec 2026 13:25:54 +0100
+Message-ID: <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
+In-Reply-To: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
+References: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:14:45 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Josh Poimboeuf" <jpoimboe@kernel.org>, x86@kernel.org,
- "Jason A . Donenfeld" <Jason@zx2c4.com>, "Eric Biggers" <ebiggers@kernel.org>
-Cc: linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
- linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
- "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
- "Herbert Xu" <herbert@gondor.apana.org.au>,
- "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
-Message-Id: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
-In-Reply-To: <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_042609_782236_60438A07 
+X-CRM114-Status: GOOD (  21.97  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,50 +72,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-(cc the other libcrypto co-maintainers)
+On Sunday, 13 December 2026 09:32:48 Central European Standard Time Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> The nvmem device is registered with a size of 4 bytes, but its only cell,
+> the shader present mask, is at offset 0xd8 of the shared memory. The
+> nvmem core then refuses to read the cell with -ERANGE.
 
-Full thread for this patch starts at
-3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
+I don't see how this worked for me but wouldn't work for you, so
+I'm pretty sure the difference here is that your DT is doing
+something differently.
 
-On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
-> Data embedded in .text pollutes i-cache and confuses objtool and other
-> tools that try to disassemble it.  Move it to .rodata.
->
+Plus, I don't see how you can get -ERANGE from a read from the
+nvmem cell. nvmem_reg_read and its children don't have it,
+and I don't see it in its parents either, e.g. nvmem_device_read.
 
-I agree with the patch in principle but this justification is bogus.
+So please elaborate what's going on here, because currently this
+looks like a sensible-sounding but incorrect change.
 
-The data object in question is 64-byte aligned, so it never shares an
-I-cache line with actual code.
+> 
+> Make the nvmem device cover the shared memory, as its read callback
+> already expects.
+> 
+> Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_present as nvmem cell")
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+> The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem device,
+> so panthor's read of it fails with -ERANGE.
+> 
+> Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
+> 
+> I used an LLM-based coding assistant to help write and split this patch.
+> I reviewed every change and tested it on the OnePlus Pad.
+> ---
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> index a52e71b3912a..e6e4be81016c 100644
+> --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> @@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
+>  	config.dev = dev;
+>  	config.read_only = true;
+>  	config.priv = mfg;
+> -	config.size = 4;
+> +	config.size = mfg->shared_mem_size;
+>  	config.word_size = 4;
+>  
+>  	nvdev = devm_nvmem_register(dev, &config);
+> 
+> ---
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> change-id: 20261213-aries-mfg-nvmem-b155050b80d4
+> 
+> Best regards,
+> --  
+> Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> 
+> 
 
-As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
-that mark code and data regions in executable sections. Teaching
-objtool to parse those seems like a more future proof approach here,
-rather than tweaking the code to placate the tool (which is something
-we should really stop doing imho).
-
-However, I do agree that explicitly putting data in a code section
-like this driver does is something that should be avoided, for the
-mere reason that it does not *need* to be there (and who knows
-which instructions those SHA constants disassemble to).
-
-As Will points out, touching the perlasm we incorporate from
-OpenSSL/Cryptogams is best avoided in general, but there is prior
-art for tweaks such as this one, so I don't think that is a
-showstopper here.
-
-Given that this code is incorporated into the same module that
-carries the generic fallback (since the SHA-2 instructions are
-optional in the architecture), we might just as well replace
-those references with sha256_K[]/sha512_K[] (assuming Eric is on
-board with that) and move the #ifndef __KERNEL__ to the module's
-own tables are omitted from the build.
 
 
 
