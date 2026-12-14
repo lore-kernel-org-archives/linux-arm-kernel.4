@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5614560846D8
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB143606BF6C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3nXQZRFN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhPxFsuY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQFQRqHQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86KJo2s
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,56 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8Zu37hep6L7PiqJ/4Fbwd7VYxsB18ynYhWlsdnkkvpE=; b=3nXQZRFN+zbEv0uUh4aJuznHuo
-	Ct+g7IM1aJ9w2VyHtC/FX/NLqnzLeZdCNI6xKNRE6sT/mzS4z9pWXWF8gFJlOWRGF+Ga3M6sE23I/
-	SArqxEgoETb9fmIa0sgBKezuVuaDptxE8P4t/RDTa43YoGTmbXmB2KLIIYuDN8Z+Jhh80zUjCer5h
-	X3toEJyQX81qTeYU7asEz+an188tAexDyisjK2QK9SY32alcNap0azpaT6aWPCV8FbLbgK3cMX85h
-	KX/5AtKxkINSpc31SlM0Bruy8RAMQYhAHVo9awnHEhHVpgwlmhVQiJGDl3B2GUPquB5mw2XQieoM/
-	zBtJB5sQ==;
+	bh=SkCdbeAMRFpS7r252pHrj7w33lyUrnePdOvRJEtljPQ=; b=uQFQRqHQtYER+9lwbVO+rsXm99
+	EdhHLJv8Cl5gHLa0q0PkheVbLBsqIcAnJSRBxYmNAhDzCYLdCcua/C0IqyFCJ65N9CVMCu8YCiYd5
+	BTjclY5OKZ6Gtcu/jWwy57OZJ1n4WvZq5FcnYrAXYGaGrwMecFMShpTFgGsRdEkO8BT29ODgWyDGy
+	dnx39xdKvTFFpTVu8H4y0yuh4cddAgg573dSRs3VR6x6cm9knNaIf+X+u1mYk9F4WVpinrX4AdIJL
+	N9on3vYOUFyyumJc55fiQWKvWCOCVlMYO3UIoHQwdubH/UJGDCgxDmPZAzByLxu3Y4uLeFajNTTvh
+	6xgecoqA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22i-00000006oYv-1gfB;
-	Mon, 14 Dec 2026 09:08:24 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd22j-00000006oat-1xeB;
+	Mon, 14 Dec 2026 09:08:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22O-00000006nxP-12Yh
+	id 1xd22Q-00000006o11-0IVM
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:08:04 +0000
+	Mon, 14 Dec 2026 09:08:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 671CF43522;
+	by sea.source.kernel.org (Postfix) with ESMTP id 56922442DB;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C55971F02812;
 	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A80331F0180E;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=8Zu37hep6L7PiqJ/4Fbwd7VYxsB18ynYhWlsdnkkvpE=;
+	s=k20260515; t=1797239281;
+	bh=SkCdbeAMRFpS7r252pHrj7w33lyUrnePdOvRJEtljPQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FhPxFsuYCOJlzl6SirJeiUw9Uo4PbptCMAH4z9VA92GNmKGXltm1GGJmqg+ffvA2M
-	 G0R19LgVEB94ur+AgzVyALd7SasYXfDblh9M8MPJM1xusel9+kyn+kLiWzElYeew+d
-	 i4BcFCmgwUut38xDU6H8V7s8XIe73gKlxGHXp/o5M7eW8//6eety54El8jqDqNrrAm
-	 5Ig+qE37a/YuhsqOzp+bTgFxNhES7U7nX6T+63B1cdtvyzTrOTDLipzz7Gk/dEGWa1
-	 HSo9HNV7c5Zi6Q/6B4nWpkBao+4NljY6IfuTT2VPOBbLTo6b5+tHsw357mROXVpBLQ
-	 pPa9O+LGfc/rA==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=H86KJo2sLe3pw/J37sNZ0hSyv+0V7glCz2H1pRpuNq+ljLB88sCVAAUDH0yxTq0VY
+	 HaA/k1tT/H+H8ypihPL2YUlpTsvA+IcYnWhPgNRdTbCzKFip5krfJzV/LH1UR0diwx
+	 6/BPDIH04cI029B0rlaA1wrMmQXRWc3s2EXZgY+3Tn+CXMTobEf994jS9JgFv2PykG
+	 2GEFmGkEs6/2/b6kWagpWLBduOK+X+Ya6KQWccRnWV5seV3Hdu3xeYYl9qeCn4t1+p
+	 e7+BHEZ4e38lZcR9V1ScUWblfEf4sWoZ0Bb/j9yUqfINuwggDo0tY+0kxndNIW0dg4
+	 I6GMUUzpVtdHw==
+Date: Mon, 14 Dec 2026 10:07:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linuxppc-dev@lists.ozlabs.org, Frank Li <Frank.Li@nxp.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Mark Brown <broonie@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-arm-kernel@lists.infradead.org, 
-	Shengjiu Wang <shengjiu.wang@gmail.com>, linux-kernel@vger.kernel.org, Xiubo Li <Xiubo.Lee@gmail.com>, 
-	Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, imx@lists.linux.dev, 
-	linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Takashi Iwai <tiwai@suse.com>
-Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: fix workqueue use-after-free on
- unbind
-Message-ID: <20261214-mellow-hypersonic-oarfish-c02cdc@quoll>
-References: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
+Cc: Mark Brown <broonie@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Alain Volmat <alain.volmat@foss.st.com>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-spi@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Subject: Re: [PATCH] spi: stm32: disable the IRQ before releasing the DMA
+ channels
+Message-ID: <20261214-industrious-red-bear-9bbeef@quoll>
+References: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,66 +80,80 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 17:29:52 +0800, Hao Jiang wrote:
-> imx_rpmsg_pcm_remove() destroys the workqueue that probe() allocated while
-> the ASoC component registered by devm_snd_soc_register_component() is still
-> registered.  The component is only unregistered by devres after remove()
-> returns, and that unregistration leads to snd_soc_unbind_card() and then
-> snd_card_disconnect_sync(), which waits until all open PCM file descriptors
-> are closed.  If userspace closes the PCM descriptor in that window,
-> imx_rpmsg_pcm_hw_free() calls flush_workqueue() on the workqueue that
-> remove() has already destroyed, so the freed workqueue structure is read
-> again; the flush then continues and dereferences it once more in
-> flush_workqueue_prep_pwqs().
+On Sat, 12 Dec 2026 17:28:55 +0800, Hao Jiang wrote:
+> stm32_spi_remove() releases the DMA channels while the threaded interrupt
+> handler registered by probe is still active: devm_request_threaded_irq() is
+> only unwound by the devres release that runs after ->remove() returns. An
+> interrupt that arrives between dma_release_channel(ctrl->dma_tx) and that
+> release still reaches stm32h7_spi_irq_thread() -> stm32h7_spi_disable(), which
+> calls dmaengine_terminate_async(spi->dma_tx) and dereferences the released
+> struct dma_chan. On a provider that drops its per-channel resources or the
+> channel object in device_free_chan_resources(), this is a slab-use-after-free.
 > 
-> The problem reproduces on 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y: the
-> report below was printed on 3 of 3 boots while the platform device was
-> unbound with a PCM descriptor held open.  The allocation stack shows
-> __alloc_workqueue() called from imx_rpmsg_pcm_probe(), and the object is
-> freed through the pool_workqueue release worker of destroy_workqueue(),
-> which is the only destruction path of that workqueue.
+> Reproduced on Linux 7.4-rc6 built with CONFIG_KASAN=y: the threaded handler
+> runs after dma_release_channel() has returned, with the IRQ still registered.
 > 
-> Unregister the component before destroying the workqueue.  With
-> snd_soc_unregister_component(&pdev->dev) the component is removed from the
-> card while rpmsg_wq is still alive, so any hw_free() that the card teardown
-> has to wait for flushes a live workqueue, and destroy_workqueue() runs
-> afterwards.  The devres action installed by
-> devm_snd_soc_register_component() still runs later, but the component is no
-> longer found then and the call becomes a no-op, so the component is not
-> unregistered twice.  The probe failure path needs no change because no
-> component has been registered there.
+> Stop the interrupt before the DMA channels are released: in
+> stm32_spi_remove(), after spi_unregister_controller() has returned, after
+> spi->cfg->disable() and the runtime PM calls, and immediately before the
+> dma_release_channel() calls, disable the IRQ on spi->irq.  The disable is
+> deliberately after spi_unregister_controller(): that call unregisters the
+> child SPI devices, and their ->remove() callbacks may still perform SPI
+> transfers which wait for completion from this threaded handler
+> (spi_transfer_wait() waits up to len * 8 / speed_hz * 2 + 200 ms);
+> disabling the IRQ earlier would make such transfers time out.  The DMA
+> channels are still valid between spi_unregister_controller() and the
+> first dma_release_channel(), so the handler can run safely there.  The
+> handler stays registered with devm_request_threaded_irq(), so
+> devres_release_all() still releases it after remove() returns;
+> disable_irq() keeps stm32h7_spi_irq_thread() from being invoked while the
+> DMA channels are going away and waits for a hardirq or threaded handler
+> that is already running.  No explicit free_irq() is needed.
 > 
-> Fixes: 3c00eceb2a53 ("ASoC: imx-pcm-rpmsg: Add platform driver for audio base on rpmsg")
+> 
+> Fixes: 6f486556abe3 ("spi: stm32: renaming of spi_master into spi_controller")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-> CONFIG_DEBUG_OBJECTS_WORK=y, CONFIG_LOCKDEP=y).  Without this change the
-> KASAN report appears in 3/3 boots; with this change the same steps complete
-> with no KASAN report in 2/2 boots and the guest shuts down normally.
-> A reproducer is available privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_KASAN_INLINE unset,
+> CONFIG_DEBUG_SHIRQ=y, SMP). The DMA channel and its provider are modelled
+> by a test module because QEMU has no STM32 DMA controller; the spi-stm32
+> driver itself is unmodified. Without the patch the KASAN report appears in
+> 5/5 runs; with disable_irq() placed after spi_unregister_controller() and
+> before the first dma_release_channel() the same test shows no KASAN report
+> in 1/1 run and completes normally, while the remove() window is still
+> widened and the fake interrupt is still raised every 150 ms inside it (the
+> interrupts are discarded because the IRQ is disabled); the handler is still
+> entered during remove before the disable point. Builds with zero new
+> warnings and checkpatch.pl --no-tree --terse is clean. A reproducer is
+> available privately on request.
 > 
-> [   14.930786] BUG: KASAN: slab-use-after-free in touch_wq_lockdep_map+0x1a/0xd0
-> [   14.930825] Read of size 8 at addr ffff88800c21e170 by task reproducer/91
-> [   14.930888] Call Trace:
-> [   14.931016]  touch_wq_lockdep_map+0x1a/0xd0
-> [   14.931032]  __flush_workqueue+0xdc/0x860
-> [   14.931158]  imx_rpmsg_pcm_hw_free+0x3a/0x50 [imx_pcm_rpmsg]
-> [   14.931179]  snd_soc_pcm_component_hw_free+0xd7/0x150
-> [   14.931217]  soc_pcm_hw_clean+0x186/0x2a0
-> [   14.931248]  snd_pcm_release_substream.part.0+0x15d/0x180
-> [   14.931288]  __fput+0x1f1/0x4b0
-> [   14.931351]  __x64_sys_close+0x50/0x90
-> [   14.931491] Allocated by task 82:
-> [   14.931545]  __alloc_workqueue+0x78/0xb40
-> [   14.931569]  imx_rpmsg_pcm_probe+0x86/0x2d0 [imx_pcm_rpmsg]
-> [   14.931817] Freed by task 0:
-> [   14.931868]  kfree+0x31f/0x500
-> [   14.931879]  rcu_core+0x3f8/0xdc0
-> [   14.931991]  pwq_release_workfn+0x444/0x610
 > 
->  sound/soc/fsl/imx-pcm-rpmsg.c | 1 +
->  1 file changed, 1 insertion(+)
+> Default model, the freed per-channel resource is touched from the driver's
+> threaded handler (the report function is the test DMA provider callback):
+> 
+> Frames marked [test_env] in the reports below are from the test helper
+> module that models the missing hardware; they are not part of the driver
+> under test.
+> 
+> [    9.920091] BUG: KASAN: slab-use-after-free in terminate_all+0x47/0x60 [test_env]
+> [    9.920114] Write of size 4 at addr ffff88800beaca00 by task irq/26-spi_stm3/81
+> [    9.920332]  stm32h7_spi_disable+0xc0/0x1a0 [spi_stm32]
+> [    9.920360]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
+> [    9.920909]  dma_chan_put+0x196/0x210
+> [    9.920924]  dma_release_channel+0x60/0x150
+> [    9.920940]  stm32_spi_remove+0xdf/0x180 [spi_stm32]
+> 
+> When the provider frees the struct dma_chan itself, the report is in the
+> driver:
+> [   10.279893] BUG: KASAN: slab-use-after-free in stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
+> [   10.279922] Read of size 8 at addr ffff888007d40840 by task irq/26-spi_stm3/81
+> [   10.280134]  stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
+> [   10.280161]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
+> 
+>  drivers/spi/spi-stm32.c |    3 +++
+>  1 file changed, 3 insertions(+)
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
