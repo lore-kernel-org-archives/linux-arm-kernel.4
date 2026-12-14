@@ -2,114 +2,163 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0B2606E7C1
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 14:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385D1606AB6A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 14:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YGcAqePY;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=M5Nu2Atb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2zgwOmec;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HQcW86TX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cWKwYE+X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rNRYI08FzaNuM/l71qTB0F6DLL4ZwuKNCSQFXc7zXjI=; b=YGcAqePY5n75BirpIb0dJfzZEv
-	m9YRkJ8OAtBGgkvFGbLgtoJHikAB3bg+iLpZtp3ZMTsOcIiGU7wJHCbbJeuowJbP9UCM/w0AzNo4h
-	RvOuCpN7unCMu1AGiQVNYZF2AgZW8PCpw9AJNnP2RNSD1UD1LrfnP9LshEIwi20Id81Aluu2NIyb8
-	jvIkZ9SzazGtYy3rsT/cAzN8PwZCl8I2yuC8/psIjof0Yy8YrYtJPxIazfAuITunn0TosvWPaI4Uz
-	aeyATa7iPfRQyahvDkctju8bQSQs7hKnMvl1q/DWtyJB1H2YuncHl4TMI961JP4p3gGp+QAbowTAm
-	/+84EIlw==;
+	bh=ypUGd0rikbsXB+8zAwiK2Z/Fsqfwuy65xHQVhJvMoIw=; b=2zgwOmecmkySULM8UwSTNgLxPP
+	pElpInuRAVLFkZPdSGSZtj1sUIaMjGwvtXQMAbLHJn6gFU47o5EBg9HyOjzb1icULICfoTAjDdbpp
+	ipwPHOmdrJK9dBVCG/EWnKWYg0OWYLcHtdTzRUWqJh9LG3RNAz1NagNZB9/MUbY2D7Ea+w7arlcpg
+	KuU7OmM+n7XY55iQtbDa0cgw+YlveF0xm7p9ejeU740JRIon4fpbGej/CxMUSmSCCQ7RBXR/NXTeE
+	MbGNyO/5M0PoQSdcUH2j0DB9T7HWmHMGpkJZFnSLiygKWis1IlvW2vjyafjRWwGnM6TC5RZyKHn8c
+	F+8WD28g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7Lc-00000007sXF-00Q3;
-	Mon, 14 Dec 2026 14:48:16 +0000
-Received: from mail-eastusazlp17011000f.outbound.protection.outlook.com ([2a01:111:f403:c100::f] helo=BL2PR02CU003.outbound.protection.outlook.com)
+	id 1xd7Lj-00000007sZm-0XC2;
+	Mon, 14 Dec 2026 14:48:23 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7LV-00000007sTz-1qMK
+	id 1xd7Lf-00000007sXr-0rjt
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 14:48:11 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HT4IPiZPoyMnlCrfzbmBmUgCMpCMQ3VeGxQM8VRXENAVfWHW+89xscygw9br8YmDW8+EzI7WAWW5RPU+MHnZcqUFFZN4EFe44vGaakeP1EFPWvTHaK4pHw60ChbnLL8J+9eGcdbhfuLYr75bubbL9A7X+zr8ABtYA8dkIOUvOeBUQofd0/lSBCiac9VraZ4LC2IIaVlBQC6quGxsBKciqY7KboenWtr2V64B4RpajmwXdvA5Z9WMl1WKVvKS8ffR9wMG3Lc+nUU6Q9jKcCjecr2Lgir4wjDsHMm9e+u1fRbzH1MqEOHgJDsMLYMFZthhcLBnQep6wd7lmg7TEgHukA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rNRYI08FzaNuM/l71qTB0F6DLL4ZwuKNCSQFXc7zXjI=;
- b=SojZrnWoIGZud6Bky4It8Bty1YWPvBDdgkgl2Q9crqi0n7ayG/Wll3nq3JHbrNdOPvB7XKpb1Wf2tIQkwDgKivglT1wEMyHxHc64GpX4XZXgaqxHeZxH0ZfcxOiB6FbacIciMjZohBv3qjYZJHFMg2swXCczzzqWjlqyphUAorJ+Cr4ZvmP246DVLQgmMxsH6dkWWUNRHOGSrPl90UUVSfRY+v1aUPn7VkbJ/ryJyL3ABmn5yvIbqRTKWIcO28DHZU/NnG+LkI3u2sYvB9aafZC/c8Z0g+RFSwWPx09cylKOQBNxhONnLDYm91VnRZ8SptkPLiArcWfhOz5SBSFG8A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rNRYI08FzaNuM/l71qTB0F6DLL4ZwuKNCSQFXc7zXjI=;
- b=M5Nu2AtbYT/Bpb5xPfDEdTX1VCmQlxKdTmUWPr9seUj7Tj/AnqYQxw7HQ89wYPSN8vbLMFiybQaG0Id8wemkSrfM3XEx2GbkyQdPfskMV7eZDc+iOrfkVTEV0DfK2M94gxKlB7r2J0MX90oPZG2IkwiD3i5+PxKAsat7J2zumWU=
-Received: from MW4PR04CA0245.namprd04.prod.outlook.com (2603:10b6:303:88::10)
- by BL3PR12MB6524.namprd12.prod.outlook.com (2603:10b6:208:38c::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 14:48:00 +0000
-Received: from CO1PEPF00018861.namprd02.prod.outlook.com
- (2603:10b6:303:88:cafe::10) by MW4PR04CA0245.outlook.office365.com
- (2603:10b6:303:88::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 14:48:00 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CO1PEPF00018861.mail.protection.outlook.com (10.167.249.250) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 14:48:00 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 08:47:58 -0600
-Received: from xhdsneeli40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 08:47:55 -0600
-From: Srinivas Neeli <srinivas.neeli@amd.com>
-To: <radhey.shyam.pandey@amd.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <michal.simek@amd.com>, <horms@kernel.org>
-CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <git@amd.com>
-Subject: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length from residue in dmaengine path
-Date: Mon, 14 Dec 2026 20:17:54 +0530
-Message-ID: <20261214144754.501532-1-srinivas.neeli@amd.com>
-X-Mailer: git-send-email 2.43.0
+	Mon, 14 Dec 2026 14:48:20 +0000
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjsM82324252
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 14:48:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=ypUGd0rikbsXB+8zAwiK2Z/F
+	sqfwuy65xHQVhJvMoIw=; b=HQcW86TXvo9P/EXoQhvxO1HlL9R83UVOxZoV5SOT
+	nLZ2nwTzzc2oiX1GMml3Ui74FtKxgRSq/0YKVQOUSZ1u1tfvCI27YL61du2txWOP
+	eWpgsx1iAyw7mlTQ0uk93iB4I1t27rRi8RFXpUjBua7lobJstAeOfpBG2EdTofuH
+	n2m8lL9ltRELz90+ka82PQJ/MPnBR/CXPegZGb6vVZlobSeU9I6CPEnAIWV166e8
+	UYpDeXcBh+NYvL9pLgdzz/0W54il3lnzZnnbQPF0nMHbBVAKw03TzGso2nSTpTn/
+	kjgG04Tk91XnJ1ZCa0qeLYQ+3IxTrR3wBn6Q7XP7kBMmiQ==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw1ewx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 14:48:17 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e3d18c5d8bso4073639b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 06:48:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797259697; x=1797864497; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ypUGd0rikbsXB+8zAwiK2Z/Fsqfwuy65xHQVhJvMoIw=;
+        b=cWKwYE+XjOQv1iWmMjmWGfqLlppAXcq6XBKKpr5TotACatvtVwCODZ9PlRXqJDOibN
+         Yx9rEPkLyLoq587/rFsXbc7wSo/iHGlM3RvXVNfxF+OfQdFmavNZgpS0NU6i8kzeMSBU
+         ykVGHrWNb708j4U/3TScUQCx/p7G1Rr1IFWwG8fKNGbnqNAtShkj49lo3vofGk/xooPL
+         SfEMXu7AskFl9MeWS6tb68fY2dpQpkY7s8YNo6MECMASTbUpOQXNmnKgHP715a37QPbr
+         uKT2X2WaGNKCRjFoWsQyHF15b+fhXtWlSHAZls8E3l9gdbqJdsrITr5r5XNYxIIHbBAH
+         tDtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797259697; x=1797864497;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ypUGd0rikbsXB+8zAwiK2Z/Fsqfwuy65xHQVhJvMoIw=;
+        b=sEqGI1m4YscvCsGRZ7S0Uc8tGhh7p/6wvu8j7jdV8oysnH2qTnDrmFn6I0CoNdRMxe
+         hBHAPqhXrL+cRLoxltn5QMgzoB/tvYf4NRrzg0tK295McZW71/WFPwNSlVIoWDieTg5O
+         xXgbKebzC+bhCdqvq4wiQf1cN+29VVNq01s/EYA80fqc38QLXQG6l2BNqcFBT5StOWby
+         2xO6rxAhrjr4biFMdnLoLcns6iEr2XS+AOg0RVYg/UUomZzMldSrSGTpisQKnUekf13Q
+         r7aANkmL+eUl4wNt+Z6NRbaPFeVhKabIG/89WeiimJMhzOTyw2cH760ePQvuEGH8sn4K
+         xeWA==
+X-Forwarded-Encrypted: i=1; AL+hErH3qbaly97552NxPwnROoYWGsOvmd+z7W/TlFsk4nDnI2Rb91S7SycXSWlVZqso94bI15LVRWLEe7eETSpIALAQ@lists.infradead.org
+X-Gm-Message-State: AB4q+uFX5sfF4Aqpl1WpEB8E1X2DDY7YDBDANE9blB8SOA/WS+d1RQJp
+	9XZjI0DDVU403WXZhXzGFasoABcWRZMWqYzEAWByqTy1CdzmMaxTN7VVfc6f+maXf1BrdfAsusu
+	R+wbToYDfiLRtRfxh5wD1KBWUsxjeTdul7LkmVmKH5gLtmlJ9gTigKl7dn9pVzIrzvD/sXuEMra
+	VNXQ==
+X-Gm-Gg: AZFdTZdKcP33pYN6so/vOtJ81NLuY7HYZjbZ8JftvIk5NlLYoPhYoimWueo+TZoKGCZ
+	o47PROa5t3N72EOYEuwaHzVGbMUB96rCXr68/iv1sVgPYwS5iubwBzwEiHt440bIX/b+SU1E7wq
+	66bLDhkgSfoqLVZfLE3kdzTdQZ8GkPSVZLxhvH5ZXOzX+/9nciL2Gd5ZoHWW5tGXjXedsaQq9jV
+	IE/713jpkjSI4yXA651W5/E0uU8UxUBIAgPm5EmX0oFJGnXV1G3+l6H69gQBY13aEW0p03auAZP
+	Gu7oXG+2hjTMbYVEop8rwuvwA8smslGGWpJX/+iSCuz9TtOkzMlWVKeGpAHKWqSbzXakIpKq8i4
+	T6/H0+yTtehpgR5Joayp9pq0tCyYZyV23bOFGRxFkHazDnkOUC4rr1qWAONofvcI=
+X-Received: by 2002:a05:6a00:1301:b0:8e9:3df2:d542 with SMTP id d2e1a72fcca58-8e9e9fe7a60mr5212468b3a.14.1797259697151;
+        Mon, 14 Dec 2026 06:48:17 -0800 (PST)
+X-Received: by 2002:a05:6a00:1301:b0:8e9:3df2:d542 with SMTP id d2e1a72fcca58-8e9e9fe7a60mr5212404b3a.14.1797259696472;
+        Mon, 14 Dec 2026 06:48:16 -0800 (PST)
+Received: from oss.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4564a883sm3845732b3a.47.2026.12.14.06.48.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:48:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 20:18:06 +0530
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
+        Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+        netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next v4 03/10] dt-bindings: net: qcom,ethqos: add
+ qcom,shikra-ethqos compatible
+Message-ID: <ayABprw8u0XkM2rf@oss.qualcomm.com>
+References: <20261117-shikra_ethernet-v4-0-c41902e5f2fa@oss.qualcomm.com>
+ <20261117-shikra_ethernet-v4-3-c41902e5f2fa@oss.qualcomm.com>
+ <20261118190745.GA198891-robh@kernel.org>
+ <awLTl77S5Pj0Maok@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018861:EE_|BL3PR12MB6524:EE_
-X-MS-Office365-Filtering-Correlation-Id: 04365a74-5221-4cfe-eb2a-08df59f13fd5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261009223027099003|6133799003|11063799006|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: TQ2AA40FLY8jj58EjF1vV4Rc6TSTMEIXh9Md8S28L2RecftkPwjFi3KbouHP8LSSEWwcUDzGk9NHVjJrys6wFOXhhmysrsd8oKRibBVYqdOxXJ2b7FV4aKDS3zAk3aXr3Ox9FzEGg01Sy041sb7ja/Hmawrhd9wgcd/1xIgG5r/GK7sFonocOSVhjuHoQ4th0xTHBfwxHc0S6r6yoCBotwGTqFJ+lYJOQP6yQIbJY5arivuBF+hNomyd3b5xw2DX0fKSR2S6zr+9XtevH9W6VJeT0sf9OR3jNr9qRre3kT3sfZnBZb4MiTshwzbu0DFTx4bMjNKATTtjUp1EZgvl3WPxdPvkdfecq9AFizahaVNKqkJIcDQXR+WmwONGJL1Aqucpkj5pWa5QsTAS5fjIGilfuhgdxU97iZinIiTipLGFS2KfQgYc6lU1LTGp/mws8RO+OZW/InA7kgn5XKKoqKUhDv4467MB6D+bm3StithwO1qHgBoG2scyyhhaZPMlQh3RuAWo8NhBIzc7U4/uAydCObAUKcYIAI6HqVYNlJlKUblAhD08Wa7w9P3vby/ooqK10w95Cv/KR6AFXxIIEwg0tmkaRrLs4xNBjmi5gx8m0E8w3q9c1ldEhAotkt++eM9IPjBWwLChkV7dxXOv2A==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261009223027099003)(6133799003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: L5XPKSgBttyqbOmBqELDHsmyFKSD55fm8PSU40gP7VLSvfAquNpc4HyiECJ/ast+U6wheMsLBRkAXU1PGsUuFu/0WX6OirSsw8hnDT3aR6sUcDnNMCMGJOTqfwwcvpNIKS2l4vpDECnKPvUxtG87TrMFftp9QFaxNmraZ0GY0EoX7XehhmwTMHfX54W4lAbggffKZoQ6Fy8X2X1jHFFc4OkXFoyS8Bzu/p6eqI/HY6YTyoljzMPB7O8vYJNqFBgJ/1DldT2U9REbsQh6KRbRqYCTvI5ZnEPaur8hRaqbpksG1QddPCa5y0ezbcjNoAvpAHXk9hfUqj+85Jkf0CJlb1/1FNC4uooyWpx0KXLXGIGhdMDQoVH6sDaAxtxwyTJRO5MMKWLSMa4LsGMwAKmIH0DkB23Q7eZAFZeC5CxR+ImG0GisGFJGnk/fWzQudHfI
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:48:00.1529
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04365a74-5221-4cfe-eb2a-08df59f13fd5
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CO1PEPF00018861.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6524
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awLTl77S5Pj0Maok@oss.qualcomm.com>
+X-Proofpoint-GUID: ax_g0r9KHQ_L8l6GbKHS9blConKJr0gv
+X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b2001b1 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=zJRZ7n9hHp0yZA7PVPgA:9 a=CjuIK1q_8ugA:10
+ a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-ORIG-GUID: ax_g0r9KHQ_L8l6GbKHS9blConKJr0gv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OCBTYWx0ZWRfX7K11oPOchOal
+ qtmg38QzQWsDDVBcRD5b1t1nw2tBQ3TdwHeOBUuhmd/7b+CMOq32HHYTv4ts4ZX/+mTm+AtVIZ3
+ Z9AubyYawaQmQccilVhektQdq6IUTUMYrHWofHeRe7+oupuFsx/nOw9NMAOBZQLPQdlJB5d5y/8
+ FWLQyDsI393RGRM/eFZp2uY2iyMzChmZiZh0LL9HUNQVoN/oVK2dsOn9M8Vj7Yg47bq/V73cFlc
+ +B93p5G7zr6GfPq0QsEBVH4v1en8Rn28XKwAniq+nW4hWC3eWRsX0hKEg8sS963Xy3LYhgVec/e
+ CuijsZ8vbjWm4GnpVoP4nz9HtPdXF/zHlkQ6b+dnhE5KDpifckY0Cuop62coHfCcuAJa5MSm0n9
+ 0qpHyy3NcxoYy5YfuxPIwwMWO5cfdh0OoWokp9nSBh2GnOiEUYfPtit7ss+WFybmfDN18ZEjiYF
+ CU98jtvWun6vgKGSnjg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OCBTYWx0ZWRfX5KKN1RzI1TAe
+ QykG7stzp17zGjnDOJ8JspickK9/eMv8mQgKZ3lKJMiVSTvxFC25yeS0tTIYb8Gw6R4EuGSN5q8
+ bcbI11qiljzX5lHUiwSmjrUnsguip0c=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140058
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_064809_534137_BEA174D3 
-X-CRM114-Status: GOOD (  18.98  )
-X-Spam-Score: -3.7 (---)
+X-CRM114-CacheID: sfid-20261214_064819_266158_3B9F3560 
+X-CRM114-Status: GOOD (  30.95  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,111 +169,105 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The dmaengine RX path derived the received frame length from the descriptor
-APP metadata. That only works when the optional AXI4-Stream status/control
-interface is present, because the hardware populates the APP fields solely
-when that interface is enabled. On designs without it the length read back
-is invalid.
+On Sun, Nov 22, 2026 at 05:06:01PM +0530, Mohd Ayaan Anwar wrote:
+> On Wed, Nov 18, 2026 at 01:07:45PM -0600, Rob Herring wrote:
+> > On Tue, Nov 17, 2026 at 02:15:23PM +0530, Mohd Ayaan Anwar wrote:
+> > > Shikra's EMAC requires two additional clocks for NOC interconnect
+> > > access (axi-noc, pcie-tile-axi-noc) beyond the standard four, and an
+> > > OPP table with required-opps to vote VDD_CX to SVS when the NOC clocks
+> > > are enabled.
+> > > 
+> > > Add qcom,shikra-ethqos to the compatible enum and use an if/else
+> > > block to constrain Shikra to exactly six clocks and require
+> > > operating-points-v2 and power-domains, while leaving existing
+> > > compatibles unchanged.
+> > > 
+> > > Add the relevant compatible to the binding document for snps,dwmac as
+> > > well.
+> > > 
+> > > Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+> > > ---
+> > > v4: moved operating-points description to the top-level, and added
+> > > power-domains as a required property for Shikra.
+> > > ---
+> > >  .../devicetree/bindings/net/qcom,ethqos.yaml       | 54 ++++++++++++++++++++--
+> > >  .../devicetree/bindings/net/snps,dwmac.yaml        |  2 +
+> > >  2 files changed, 52 insertions(+), 4 deletions(-)
+> > > 
+> > > diff --git a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> > > index ef520f810577..6bd4bded650a 100644
+> > > --- a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> > > +++ b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> > > @@ -14,9 +14,6 @@ description:
+> > >    dwmmac based Qualcomm ethernet devices which support Gigabit
+> > >    ethernet (version v2.3.0 and onwards).
+> > >  
+> > > -allOf:
+> > > -  - $ref: snps,dwmac.yaml#
+> > > -
+> > >  properties:
+> > >    compatible:
+> > >      oneOf:
+> > > @@ -32,6 +29,7 @@ properties:
+> > >            - qcom,qcs404-ethqos
+> > >            - qcom,sa8775p-ethqos
+> > >            - qcom,sc8280xp-ethqos
+> > > +          - qcom,shikra-ethqos
+> > >            - qcom,sm8150-ethqos
+> > >  
+> > >    reg:
+> > > @@ -57,9 +55,11 @@ properties:
+> > >        - const: sfty
+> > >  
+> > >    clocks:
+> > > -    maxItems: 4
+> > > +    minItems: 4
+> > > +    maxItems: 6
+> > >  
+> > >    clock-names:
+> > > +    minItems: 4
+> > >      items:
+> > >        - const: stmmaceth
+> > >        - const: pclk
+> > > @@ -67,6 +67,8 @@ properties:
+> > >        - enum:
+> > >            - rgmii
+> > >            - phyaux
+> > > +      - const: axi-noc
+> > > +      - const: pcie-tile-axi-noc
+> > 
+> > These sound like inter-connect clocks. Shouldn't they be controlled by 
+> > a interconnect driver?
+> 
+> On other platforms, yes, the EMAC AXI clock is only a gate, and the
+> interconnect provider scales its rate along with the NoC.
+> 
+> However, on Shikra, the EMAC AXI path is fed by a dedicated GCC RCG:
+> 
+>   gcc_emac0_axi_clk_src (RCG)
+>     +- gcc_emac0_axi_clk              "stmmaceth"
+>     +- gcc_emac0_axi_sys_noc_clk      "axi-noc"
+>     +- gcc_pcie_tile_axi_sys_noc_clk  "pcie-tile-axi-noc"
+> 
+> This RCG is outside the Shikra interconnect provider's control.
+> EMAC DMA does not work unless all three clocks stay enabled, so the
+> EMAC has to hold them and also scale their frequency for the line rate.
+> 
+> I am hoping that I understood your question correctly, please let me
+> know if you were asking something else.
+> 
 
-The AXI DMA engine already reports how many bytes it wrote into the buffer
-through the standard dmaengine residue mechanism. Compute the RX frame
-length as the posted buffer length minus result->residue, which is
-independent of the status/control interface.
+I will send out a new version with this explanation in the commit
+message shortly (along with the other suggested changes), hope that is
+fine.
 
-Drop the descriptor metadata lookup, which was only used for this purpose.
-Detect a failed transfer from dmaengine_result.result instead of the
-metadata pointer return value, and remove the now unused LEN_APP macro.
-
-The transmit path is unaffected. It still passes APP metadata for checksum
-offload and derives its length from the skb.
-
-Fixes: 6a91b846af85 ("net: axienet: Introduce dmaengine support")
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Reviewed-by: Suraj Gupta <suraj.gupta2@amd.com>
-Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
----
-Changes in v3:
-- Drop the "including multi-descriptor frames" claim from the commit
-  message. This patch only removes the RX length dependency on the
-  APP words, which are not populated when the AXI4-Stream
-  status/control interface is absent. RX frames spanning multiple
-  BDs in one dmaengine descriptor are not handled correctly by the
-  existing code either. That pre-existing issue will be addressed in
-  a separate series.
-- No functional change from v2.
-
-Changes in v2:
-- Refresh the patch against next-20261120 to address the reported
-  git am failure. No intended change to the RX logic.
-base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-
-Apply failure reported in:
-https://lore.kernel.org/lkml/20261123140311.GB31322@horms.kernel.org/
-
-This patch was originally posted as part of the MCDMA series and can
-be applied independently of the other patches in that series.
-https://lore.kernel.org/lkml/20260818174151.1608971-4-srinivas.neeli@amd.com/
----
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index 7e83c4b5f193..5b4998e2ca14 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -55,7 +55,6 @@
- #define TX_BD_NUM_MAX			4096
- #define RX_BD_NUM_MAX			4096
- #define DMA_NUM_APP_WORDS		5
--#define LEN_APP				4
- #define RX_BUF_NUM_DEFAULT		128
- 
- /* Must be shorter than length of ethtool_drvinfo.driver field to fit */
-@@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
- static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
- {
- 	struct skbuf_dma_descriptor *skbuf_dma;
--	size_t meta_len, meta_max_len, rx_len;
- 	struct axienet_local *lp = data;
- 	struct sk_buff *skb;
--	u32 *app_metadata;
-+	size_t rx_len;
- 	int i;
- 
- 	skbuf_dma = axienet_get_rx_desc(lp, lp->rx_ring_tail++);
- 	skb = skbuf_dma->skb;
--	app_metadata = dmaengine_desc_get_metadata_ptr(skbuf_dma->desc, &meta_len,
--						       &meta_max_len);
- 	dma_unmap_single(lp->dev, skbuf_dma->dma_address, lp->max_frm_size,
- 			 DMA_FROM_DEVICE);
- 	skbuf_dma->skb = NULL;
- 
--	if (IS_ERR(app_metadata)) {
-+	if (result->result != DMA_TRANS_NOERROR) {
- 		if (net_ratelimit())
--			netdev_err(lp->ndev, "Failed to get RX metadata pointer\n");
-+			netdev_err(lp->ndev, "RX DMA transfer failed\n");
- 		dev_kfree_skb_any(skb);
- 		lp->ndev->stats.rx_dropped++;
- 		goto rx_submit;
- 	}
- 
--	/* TODO: Derive app word index programmatically */
--	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
-+	/* Actual length = posted buffer length - residue. */
-+	rx_len = lp->max_frm_size - result->residue;
- 	skb_put(skb, rx_len);
- 	skb->protocol = eth_type_trans(skb, lp->ndev);
- 	skb->ip_summed = CHECKSUM_NONE;
--- 
-2.43.0
-
+	Ayaan
 
