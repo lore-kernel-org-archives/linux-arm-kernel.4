@@ -2,75 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7B7606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A28606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:37:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ROTCbeSf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKNHvyuy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QrsMc3h2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQUWMKIl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=P6mRB4sqM+ElEkupLtfILykxFa07JsKVpJdYhp54Au0=; b=ROTCbeSfthsOlW
-	8KezHnJc9stvm4pxPe5afWnfza1ZOgcR+QcjGx7nnX7uaU1MA8G3E+0VvdKgHHG452qstEN8+h42h
-	Hf80QSnci+iTHaiQrOQ1cZfdaqCx8LeS4EcrCBX8b1FUp+0ocOv3cE9ttoLexAzERF8zY4biHxrL3
-	BB78vq9R8bDE5Sfk8egDLOG/krvnpDVPrEFReSYFBUpOn1lg4E3PAfilPMHdBYz5CCSZm5CsXGisL
-	4zcI5C3ddX7zM43rQTbm2/sIx6RgH8wtfIpjmTIpkXEMdCvnNfE9lF6Vf4A76aechEZ57aQmf8QEO
-	a7Lwk9asU16ETHeylUmA==;
+	List-Owner; bh=A157f+DZlVa1g2LycB4dp+rXutg8iXV0dt2MVKoXQDY=; b=QrsMc3h29Ah1Yz
+	v44DXV4r2MoeCdz3Oal5t1KKhZoFqoUjEJ8J7T33oHjXI3fo4kWKtzVXDtbxpqTcJybT3tbfK+46D
+	3lUUzuhPPNAaj9cgFm5vgFjx777D0VmzUWJR+kqaq/fDn5V6A7hZK7XWsahAWhruXJYv/V9vQXp4+
+	NV3jRgCffRo6tf/c5jdw5sQV3SZOq0OStrmgvhkb4W+1N9C8Q6Qn80R1ZZRlBttMvoUHIfPM6YOY/
+	co+vc7irw3YGyaoPhmTF4sTUSf1bxaY++ke3L7Yu6ymI5AylqjSAV27AW9TK0MQUZZZNjbZMEw8Z/
+	JdRACuDG8TCy7uMI5Alg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCnq-00000008re8-34hw;
-	Mon, 14 Dec 2026 20:37:46 +0000
+	id 1xdCnv-00000008rgB-3nKq;
+	Mon, 14 Dec 2026 20:37:51 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCno-00000008rdW-0f1G
+	id 1xdCnq-00000008re7-3Os0
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 20:37:44 +0000
+	Mon, 14 Dec 2026 20:37:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D5919447FC;
-	Mon, 14 Dec 2026 20:37:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B931F01564;
-	Mon, 14 Dec 2026 20:37:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 82328408E7;
+	Mon, 14 Dec 2026 20:37:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CBE41F01566;
+	Mon, 14 Dec 2026 20:37:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280663;
-	bh=P6mRB4sqM+ElEkupLtfILykxFa07JsKVpJdYhp54Au0=;
+	s=k20260515; t=1797280666;
+	bh=A157f+DZlVa1g2LycB4dp+rXutg8iXV0dt2MVKoXQDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OKNHvyuywlAghzKtgeJzkJBVmX54mITqLBylAbjE4JSIgwKVSVLzPscDDiFuQ01Dc
-	 NUxH65ExhVoP6PlwbpNIPpyrr5OzygbM+pa7PH8+L/JmjgiH+6JdY/yfr7fimPms3j
-	 NuN1fbf1HUDPzynon9ViGYaZSlnQtXzTa9QMCPr/DU6qFuhyhzjKY+QQf6mk1/1LSk
-	 PXmy/zav6itSNzbPVUP/meIOR/YE+JvWeylRBBHspn2KRXQgmo+r5mdg8bIIJxAu5D
-	 PDwJ85bBVAHChB/6hQKj7yeIHtsRdlyfiTDZ0TVJP+TGjUDRKCKcMghuj4Nednp1gk
-	 64ZhvpgcMB3kQ==
+	b=TQUWMKIl/TYNBqgEUSAIb8vYIJGDZ8L94fPMOp7qZkhoitnVGEi95MYQJ0vyqcq1Z
+	 Yg07DhGDHSxXgwbNj5iNIPS6D7UXABg/wDj6Voo0yN8uI3CLICogUXMsYMllTRSUFc
+	 az0PnZQP/d7kxi/D9/9JeZxaXpnVXikoX9JQjSMOyH1+CrN3jyJhwGD7xPmsEGVcml
+	 FMOqh9jAsTDyRC5UDoYh/q8YcqkLCSfsCVazjLoKvI5E3d0R9x7azCZicg/o43a3gN
+	 0O6Xtx0jfFYR8AI+VvGzHISu3ZPuG9o+zQn05Rtx5OdK/ZEq4LmtOTxL/7o1lft1a5
+	 hyCpgvfwVHhRQ==
 From: Will Deacon <will@kernel.org>
 To: linux-arm-kernel@lists.infradead.org,
-	Ada Couprie Diaz <ada.coupriediaz@arm.com>
+	Beata Michalska <beata.michalska@arm.com>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Marc Zyngier <maz@kernel.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Breno Leitao <leitao@debian.org>,
-	Jinjie Ruan <ruanjinjie@huawei.com>,
-	Doug Anderson <dianders@chromium.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Huth <thuth@redhat.com>,
-	Dawei Li <dawei.li@linux.dev>,
-	mrigendrachaubey <mrigendra.chaubey@gmail.com>,
-	kernel-team@meta.com,
+	Vladimir.Murzin@arm.com,
+	christian.loehle@arm.com,
+	suzuki.poulose@arm.com,
+	xuewen.yan94@gmail.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] arm64: sdei: fix entry edge cases, pseudo-NMI
-Date: Mon, 14 Dec 2026 20:37:23 +0000
-Message-ID: <179727139403.4173063.14392148628616078193.b4-ty@kernel.org>
+Subject: Re: [PATCH v2 0/3] arm64: errata: Update AMU workarounds
+Date: Mon, 14 Dec 2026 20:37:24 +0000
+Message-ID: <179727119956.4171064.2289305485240615024.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261123171557.140944-1-ada.coupriediaz@arm.com>
-References: <20261123171557.140944-1-ada.coupriediaz@arm.com>
+In-Reply-To: <20261112191211.3336725-1-beata.michalska@arm.com>
+References: <20261112191211.3336725-1-beata.michalska@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -93,27 +83,18 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 23 Nov 2026 17:15:54 +0000, Ada Couprie Diaz wrote:
-> This v3 has a few small fixes and commit message clarifications.
-> More details in the [v1] cover.
+On Thu, 12 Nov 2026 20:12:06 +0100, Beata Michalska wrote:
+> This short series updates errata for AMU core & const counters.
+> The last patch in the series tries to optimize a bit the paired
+> readings of both counters, so that the workaround checks do not
+> skew the results. It is also intentionally the last one, as it
+> will not apply on older stable kernels.
 > 
-> As discussed in [0], SDEI entry has a number of remaining issues.
-> This small series aims to fix the biggest potential issues :
->  - Patch 1 : with KVM in VHE, VBAR_EL1 might not be correct
->  - Patch 2 : PMR was not handled at all when using pseudo-NMI
->  - Patch 3 : very early SDEI interrupt on non-boot hotplugged CPU
->      might end up with `current == NULL`
-> 
-> [...]
 
-Applied to arm64 (for-next/stragglers), thanks!
+Applied last patch to arm64 (for-next/stragglers), thanks!
 
-[1/3] arm64: entry: sdei: always set VBAR_EL1 on SDEI entry
-      https://git.kernel.org/arm64/c/39bc9df3c4b0
-[2/3] arm64: entry: sdei: save and restore PMR for pseudo-NMI
-      https://git.kernel.org/arm64/c/716a75ccc04f
-[3/3] arm64: head: set __entry_task along with task setup
-      https://git.kernel.org/arm64/c/107c0fa2e3e2
+[3/3] arm64: topology: Reduce the skew for AMU feedback counter sampling
+      https://git.kernel.org/arm64/c/8fc24d32a371
 
 Cheers,
 -- 
