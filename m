@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A036606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 18:14:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51398606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 18:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ZsXjI/2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmi4DeA6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R0BxNGPZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joF34vnP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1x9S0nwKpvkB/EI+WkFlTBzRj9Lp6Jsgpu9G9GP3+JY=; b=4ZsXjI/2VKDHSxI8UahKQszVEs
-	swI72Joyb2oNdtCSThGBzZPm+5kHZJ3xNgRujV0nsL+ihj6fGCXANrMKxxSaLRIVISOsEFgXGQ1u0
-	/4stOzYG8Q6u6aOsV7xFvVvmoU2R+0a5FQOu7yH6/qpJ0P7+BlEgqMHb97WyKLy5xuMbydV07jboZ
-	+SY4OtpBmwYmNQWs6iuElynOxWuUNqok8evfErsd5AYIq61CW1appMVol/3f+5BRW0iZu4m8HwDPO
-	VVheBjKpf+bfasg3fUQ1kNYWpJNqWhI6IxFnxbj+XE+Yqq18W3Z62DBLNcueBg5oz4RCNfDTA2FSF
-	G0NByXBA==;
+	bh=bLcr2EGeunCT3flJMwjZ52SDRT3eSSTdhnWytWhvzh4=; b=R0BxNGPZIK3YRgxk1bV5DtSuwM
+	B5r6Xu/gByD9HFj8X2wYqobEeRNn14YY+YJw76f9NrlQ9W3waGZNDPMeehmOWX3k/H0/ogm8fYh7Q
+	q4Xjdgbrc6DBkXa9XaXgbUbp/NcT+BUNG7hvmUBXO/EzhOJlFGdvHgrjyDD/5MzLTTuhRZuY0bRVT
+	12bxUP6Ed05kAdxO14/Ti7qUwCJPDwHd9VAVCPeqIg+LfrsyLoqU6xCaoVjaOVUFmwcAuihPmsdLg
+	S5GgXg4KBuwtwk1iAw6qeQV1vutUo0CB4+Y6wl5j70+NEHzhqQrWnA74iSBsbBaxDDXsElPWzfEH4
+	zp6lcAEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAZR-00000008Tsi-2924;
-	Mon, 14 Dec 2026 18:14:45 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdAbg-00000008UHp-0WnH;
+	Mon, 14 Dec 2026 18:17:04 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAZQ-00000008TsM-0HqL
+	id 1xdAbe-00000008UHc-2zxs
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 18:14:44 +0000
+	Mon, 14 Dec 2026 18:17:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2D3566235D;
-	Mon, 14 Dec 2026 18:14:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1BC1F00936;
-	Mon, 14 Dec 2026 18:14:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BF77661D0E;
+	Mon, 14 Dec 2026 18:17:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E051F01564;
+	Mon, 14 Dec 2026 18:16:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797272082;
-	bh=1x9S0nwKpvkB/EI+WkFlTBzRj9Lp6Jsgpu9G9GP3+JY=;
+	s=k20260515; t=1797272221;
+	bh=bLcr2EGeunCT3flJMwjZ52SDRT3eSSTdhnWytWhvzh4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qmi4DeA6ABQthB/0GYweHFe6wYNklQ2EM2IWOe4T+jcoi3YYsO86D97qSX6IMg+26
-	 6sfpesyr10o3eX1vyQ2fFLOKEKbwL5DA1Nv5zBbJSZegIrV1sCs5MbLC9S1wG7hTdG
-	 uBHSon06ZEeKAyLQEIasxlJRojxRJq0aqu6n8IRSZo9VLAhyKyUHfeZWM592ADPEmb
-	 HXhCO1DcQGiLYNbRk7ehT3Yr7pYo8mcjf+2iORIMJMWbq91DnRBS2jMdehfmKDjaJh
-	 X4IKrrkO90k1L4sbarjHX20irtC/e9RXpXAdjQSfU+b1a12XG8HjIjSjxrPUHiNSdb
-	 PFOBTr31Dp1Vw==
-Date: Mon, 14 Dec 2026 18:14:37 +0000
+	b=joF34vnPtbG9eZXhFjP+Oa7A3kH51lom2rGAq2XefMiHFt8MwkISIEPOAAl9hbGeP
+	 AzaVI6wVERhLC33vJ3PHfz5Zzu/A6dE0D0sN7Y3rOlU3K870oz7LHJcLWR2EWdh0aa
+	 hwyyk7e9vb4ZrnVyAypDHYnvR4NXVq/4jC64WSSAKgQm81raK8z8fWuPYIs/Nn8oBT
+	 zHQh7BXGQJ6M1GwDz+zv3SgOxukrROCK0AnmG+oqMCd0i1blTFeePoceKoW3lvANEk
+	 O++XVkproFSaNbwOyh6o8fA7/Tm3gXw8nVHGYEg+X/OsnUIVukwVP8/qK8QCIdMgHE
+	 AKpzaikup3Xww==
+Date: Mon, 14 Dec 2026 18:16:54 +0000
 From: Will Deacon <will@kernel.org>
-To: Ayubjon Qosimov <ayubjon@amazon.de>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, nh-open-source@amazon.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: hw_breakpoint: Reset the debug registers on all
- CPUs at once
-Message-ID: <ayAyDSul0dkNIYY9@willie-the-truck>
-References: <20261204183014.79514-1-ayubjon@amazon.de>
+To: Srirangan Madhavan <smadhavan@nvidia.com>
+Cc: Conor Dooley <conor@kernel.org>, mark.rutland@arm.com,
+	lpieralisi@kernel.org, sudeep.holla@kernel.org, jic23@kernel.org,
+	catalin.marinas@arm.com, andre.przywara@arm.com,
+	aneesh.kumar@kernel.org, Souvik.Chakravarty@arm.com,
+	treding@nvidia.com, jonathanh@nvidia.com, bence.csokas@arm.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v5 2/2] cache: add SMCCC-backed cache invalidate provider
+Message-ID: <ayAylhX3Y6nUOp_b@willie-the-truck>
+References: <20261021224557.1827361-1-smadhavan@nvidia.com>
+ <20261021224557.1827361-3-smadhavan@nvidia.com>
+ <20261029-feline-monastery-07bf67308136@spud>
+ <3f6f1b81-a696-465d-9a6a-9531aca16a2c@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204183014.79514-1-ayubjon@amazon.de>
+In-Reply-To: <3f6f1b81-a696-465d-9a6a-9531aca16a2c@nvidia.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,87 +76,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 06:30:14PM +0000, Ayubjon Qosimov wrote:
-> arch_hw_breakpoint_init() runs after SMP bringup, so cpuhp_setup_state()
-> invokes hw_breakpoint_reset() on each online CPU in turn: it kicks that
-> CPU's hotplug thread and waits for it to finish before moving on to the
-> next one. The time grows linearly with the number of CPUs, and most of
-> it is spent where accesses to the debug registers trap to a hypervisor:
-> in a 96-vCPU KVM guest the initcall takes about 1.0 ms, around 10 us
-> per CPU.
+On Tue, Dec 08, 2026 at 11:36:50AM -0800, Srirangan Madhavan wrote:
+> On 10/29/26 4:21 PM, Conor Dooley wrote:
+> > I acked this on v3, but I don't see it here or a reason for why it
+> > isn't. Ultimately, you're only harming yourself but still.
+> > 
+> > 
+> > Unless the arm64 guys pipe up and expect me to take this,
+> > Acked-by: Conor Dooley<conor.dooley@microchip.com>
+> > because it's so tied to arm architectural stuff.
+> > 
+> > Cheers,
+> > Conor.
 > 
-> This is on the boot path of a kernel started by kexec with Kexec
-> HandOver for a live update (Documentation/core-api/liveupdate.rst),
-> where the preserved workloads stay paused until the new kernel is up.
+> Hi Conor,
 > 
-> Reset the online CPUs with a single on_each_cpu() call instead, so that
-> they all run the reset at the same time, with interrupts disabled as in
-> the STARTING callback, and register the callback for CPUs that come up
-> later with cpuhp_setup_state_nocalls_cpuslocked(). With the hotplug
-> lock held across both, no CPU can come up in between and every online
-> CPU is past the STARTING states, so the same CPUs are reset as before.
+> I'm sorry about that, and apologies for the slow reply. I dropped the tags
+> on patch 2 in v4 because moving it onto the SMCCC bus changed how the
+> provider is discovered and probed. The v4 cover letter noted that, but it
+> didn't name your ack and v5 didn't carry the note forward. Thanks for acking
+> it again, I'll carry it from now on.
 > 
-> In the 96-vCPU KVM guest on a Graviton4 host, arch_hw_breakpoint_init()
-> goes from about 1.0 ms to 0.085 ms (13 boots each).
-> 
-> Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
-> ---
-> The same could be done for every STARTING state in the CPU hotplug core,
-> since STARTING callbacks cannot fail. I kept the change local to this
-> file, but can look at kernel/cpu.c instead if that is preferred.
-> ---
->  arch/arm64/kernel/hw_breakpoint.c | 18 +++++++++++++++---
->  1 file changed, 15 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-> index 32b38967433e..7d54e2f35cf7 100644
-> --- a/arch/arm64/kernel/hw_breakpoint.c
-> +++ b/arch/arm64/kernel/hw_breakpoint.c
-> @@ -1003,6 +1003,11 @@ static int hw_breakpoint_reset(unsigned int cpu)
->  	return 0;
->  }
->  
-> +static void __init hw_breakpoint_reset_ipi(void *unused)
-> +{
-> +	hw_breakpoint_reset(smp_processor_id());
-> +}
-> +
->  /*
->   * One-time initialisation.
->   */
-> @@ -1019,10 +1024,17 @@ static int __init arch_hw_breakpoint_init(void)
->  	/*
->  	 * Reset the breakpoint resources. We assume that a halting
->  	 * debugger will leave the world in a nice state for us.
-> +	 *
-> +	 * The online CPUs are reset here, the ones that come up later by the
-> +	 * hotplug callback. Holding the hotplug lock keeps a CPU from coming
-> +	 * up in between.
->  	 */
-> -	ret = cpuhp_setup_state(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
-> -			  "perf/arm64/hw_breakpoint:starting",
-> -			  hw_breakpoint_reset, NULL);
-> +	cpus_read_lock();
-> +	on_each_cpu(hw_breakpoint_reset_ipi, NULL, 1);
-> +	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
-> +						   "perf/arm64/hw_breakpoint:starting",
-> +						   hw_breakpoint_reset, NULL);
-> +	cpus_read_unlock();
+> Will, Catalin: Conor would prefer this to go through arm64, since it is tied
+> to the Arm SMCCC interface, and the SMCCC bus it uses came in through the
+> arm64 tree. Would you be able to take both patches?
+> Let me know which route is better and I'll follow.
 
-I don't think drivers should be second-guessing the core hotplug logic
-like this. Maybe you want something more like:
-
-https://lore.kernel.org/r/20261212124607.1623011-9-ssengar@linux.microsoft.com
-
-?
+I'm not taking this without an ack from the Arm side. I hate that this
+spec exists, but if Arm want it implemented then they need to review the
+code.
 
 Will
 
