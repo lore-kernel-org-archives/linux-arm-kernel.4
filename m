@@ -2,68 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E8D8606A6A8
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580C4606A681
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:21:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sMoSatcP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nVqr8dxF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nDsnBaLs;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=fflbsSgD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xRsopmNdnQc0hj2Y6XlzpLPIHQqrX0Un4QXfWuUkfZo=; b=sMoSatcPkRh996cFbpNIWo+1Kg
-	++418v/h8IHIiflRGBa2Dg9ZHaqwJoo10j/F4vmusvZTQKmufVIM/Kn296HucwSKaB65ntpyPk3Qq
-	8vyQJ2VCsqMH2U23O26AMrheud3q7wuufxWcsNn+XrSKMNhWmHSeY9euIfXQAyTvKLCslSxaizgkY
-	oOCieTSmhEuLsP6Dq6Gnsd/SxopuR/0ZGw0Ipfsya69zzpqeE9nZNmVpIWVNhjPiJsPcR7DcQnkCn
-	kaymmVjm2EGNbLpjj07qOtg60ZUIvldMVy47hwv+4LfOgkZvfYbQoEb5cV5dQaXw4qV1z96aafYtj
-	/dJCNX8A==;
+	bh=BI3c3pFcmHzPE2eeuarLi9p6N+M2U+IXlG77dB1HebM=; b=nDsnBaLsiZL7AxYKrkC262cFtz
+	56+oDSht21nHImFPpVBtrl+qjp2gNOZGrhSMArBiRBRkERMfCuzu1cmsrrF0jXV/jjE6bG+YC+8o9
+	B5hjQUDXbD/XLTy1kQjspjafmuQ7cZNvq1b4R4B940dMvRXT8ElKTa2iDMVnju9Nn2oUgE8YwSY44
+	MFOGtsP4WtsZgnQvXcoztzNO1Z9OfrN4qPMUrTyiGnA8HJ7t0tyoK5gVFMaLvj5sDDuJtdpDH+Tp2
+	vFA0ojbvBROYVS7pNeQTrzumSH+b56uEdm0we1Hc8WdQsYCgBv+lmLksGdTmugk0ZlI+voHlr1Pyk
+	me3+5wKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd45V-00000007K7Z-46fn;
-	Mon, 14 Dec 2026 11:19:25 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd47R-00000007KdB-1nG8;
+	Mon, 14 Dec 2026 11:21:25 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd45T-00000007K66-433D
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 11:19:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F105162060;
-	Mon, 14 Dec 2026 11:19:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE90B1F00936;
-	Mon, 14 Dec 2026 11:19:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247162;
-	bh=xRsopmNdnQc0hj2Y6XlzpLPIHQqrX0Un4QXfWuUkfZo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nVqr8dxFcvlx3wR6Vpn8Wy3hFR8QBPncdZhIeQ9kn7XeloxaOD0jHExzsBs2vzr0J
-	 R7lUu6atZ+Bsw57MxNWo5zec7yp9gbe6Exs5lzrS23dtOJp0sxRr5l+BlLjb1SXdQq
-	 c19sVSxQrGot1tEJaFNEUvf7kB4G8V/5Vf50V1DTf4FhA+taFuLvZOQKqCDb6RJ4dM
-	 4NLVTJe9njsGpBmpVoWQbwkFQv2r+KWTvDIbULcHV5FZia3Rm067VtEqO6GOyNsX/s
-	 rMwZ+WGioQxCJg9C1kvkYVqKtBGcbZN/QpVRD8DZUlJJYsTqDWqxfc99JKSvlK60W5
-	 UVe49td4HIytw==
-Subject: Re: [PATCH net] net: stmmac: xgmac: fix flexible PPS outputs 1-3
- before core 3.20
-From: netdev-bot+sashiko@kernel.org
-To: jjc@jclark.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 0x1207@gmail.com,
- fancer.lancer@gmail.com, jacob.e.keller@intel.com,
- lorenzo.bianconi@oss.qualcomm.com, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Date: Mon, 14 Dec 2026 11:19:21 +0000
-Message-ID: <179724716145.3136.6036174580239834977@kernel.org>
-In-Reply-To: <20261210111619.874604-1-jjc@jclark.com>
-References: <20261210111619.874604-1-jjc@jclark.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xd47P-00000007Kd4-3pCC
+	for linux-arm-kernel@bombadil.infradead.org;
+	Mon, 14 Dec 2026 11:21:23 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=BI3c3pFcmHzPE2eeuarLi9p6N+M2U+IXlG77dB1HebM=; b=fflbsSgDyV0k1QgGO7e1eDScVL
+	g4wLr4lLKdj8uQoYTUPhbUeM480o8CaGoy5j/1hJ39FzjTJbCvVsvUGImrfuv98P3iCvtnKe6EM3n
+	wMYNvcF7fn87UdlWdqISJqnt8Cgp0t+CHxVHRp8EUDpHfXwyisbQyTc89aTrK7/LRHC1lEDoAs6T3
+	t6DBRR5pwPsHUYzQyAaIq9RB82HiLgLQgER/V7PvuX/bC6cOrYiUV+5wd+wjhILjhWZjYQPdvJ+Dt
+	itbKhstLxsbfzHXm7UWpYFcgd21YIZtjihICrAPl8Qpcuca78H11oz1Bx8QXbwnPm4FtU0pxYhuJf
+	7srV40MQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd47O-00000004aU3-04FD;
+	Mon, 14 Dec 2026 11:21:22 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id E3CF0300454; Mon, 14 Dec 2026 12:21:20 +0100 (CET)
+Date: Mon, 14 Dec 2026 12:21:20 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Will Deacon <will@kernel.org>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, x86@kernel.org,
+	linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
+	ardb@kernel.org
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Message-ID: <20261214112120.GQ2668804@noisy.programming.kicks-ass.net>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+ <ax_M3Ienu9ewumSO@willie-the-truck>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax_M3Ienu9ewumSO@willie-the-truck>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,135 +79,31 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Mon, Dec 14, 2026 at 11:02:52AM +0000, Will Deacon wrote:
+> On Sun, Dec 13, 2026 at 11:28:01PM -0800, Josh Poimboeuf wrote:
+> > Data embedded in .text pollutes i-cache and confuses objtool and other
+> > tools that try to disassemble it.  Move it to .rodata.
+> 
+> Sounds like an objtool problem to me... Can it handle compiler-generated
+> literal pools? What about kcfi hashes?
+> 
+> Which tools apart from objtool get "confused"? What actually goes wrong?
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+So objtool does a linear disassemble of the entire section; it expects
+everything to be a valid instruction.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+How do things like objdump and friends know what is an instruction and
+what is data on arm64? Are they 'guided' by the symbol table, or is
+there extra magic?
 
-- [Medium] In dwxgmac2_flex_pps_config()
-  (drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c), PPSEN0 is put…
-- [Medium] On XGMAC cores before 3.20, if PPSEN0 is clear, disabling
-  output 1-3 returns success but the output keeps pulsing.
-- [Low] On XGMAC cores before 3.20, enabling periodic output 1, 2 or 3 in
-  dwxgmac2_flex_pps_config() now clears XGMAC_PPSx_MASK(0) and sets…
-
---
-
-net: stmmac: xgmac: fix flexible PPS outputs 1-3 before core 3.20
-
-On XGMAC cores before 3.20, PPSEN0 switches every PPS output between
-fixed and flexible mode, and PPSEN1-3 are read-only. Since db456d90a4c1,
-enabling outputs 1-3 has left them stuck at fixed 1 PPS. This patch
-changes dwxgmac2_flex_pps_config() so that, on those cores, enabling
-outputs 1-3 clears output 0's field and sets PPSEN0.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index c43e8c597a09c..aff2db4139bad 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -1181,16 +1181,27 @@ static int dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
-
-[ ... ]
-
->  	val |= XGMAC_PPSENx(index);
-> +	if (index && !(val & XGMAC_PPSENx(0))) {
-
-[Severity: Medium]
-This handling only runs on the enable path. Can the disable path still
-hit the problem the commit message describes?
-
-Earlier in dwxgmac2_flex_pps_config(), the disable branch returns before
-it reaches this code:
-
-	if (!enable) {
-		val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
-		val |= XGMAC_PPSENx(index);
-		writel(val, ioaddr + XGMAC_PPS_CONTROL);
-		return 0;
-	}
-
-On a pre-3.20 core, XGMAC_PPSENx(index) is read-only 0 for index 1-3.
-PPSEN0 keeps whatever value was read back from the register.
-
-According to the commit message, every output carries the PPSCTRL0
-fixed mode signal while PPSEN0 is clear. PPSEN0 is clear after boot, and
-after a MAC reset clears MAC_PPS_CONTROL.
-
-In that state, would a PTP_PEROUT_REQUEST with on=0 for output 1 return
-0 while the pin keeps putting out 1 PPS? The path is:
-
-stmmac_enable()->stmmac_flex_pps_config()->dwxgmac2_flex_pps_config()
-
-with enable == false.
-
-The commit message's diagnosis, "sets only the requested output's PPSEN
-bit, so outputs 1-3 stay in fixed mode", seems to fit this branch too.
-Should the same PPSEN0 handling be applied before the STOP command is
-written?
-
-> +		u32 version = readl(ioaddr + GMAC4_VERSION);
-> +
-> +		if (FIELD_GET(DWMAC_USERVER, version) == DWXGMAC_ID &&
-> +		    FIELD_GET(DWMAC_SNPSVER, version) < DWXGMAC_CORE_3_20) {
-
-[Severity: Medium]
-Does this check leave XLGMAC uncovered? dwxlgmac2_ops also uses this
-function:
-
-	.flex_pps_config = dwxgmac2_flex_pps_config,
-
-hwif.c matches XLGMAC with .dev_id = DWXLGMAC_ID (0x27). That means the
-USERVER == DWXGMAC_ID test is never true on XLGMAC.
-
-Before db456d90a4c1, the enable path set XGMAC_PPSEN0 for every index on
-both XGMAC and XLGMAC. That commit changed both to
-XGMAC_PPSENx(index). This fix restores PPSEN0 only on XGMAC.
-
-Suppose XLGMAC's MAC_PPS_Control works like pre-3.20 XGMAC, with only
-PPSEN0 writable and acting as the global fixed/flexible switch. Would
-outputs 1-3 on XLGMAC then still put out 1 PPS after this patch?
-
-Was XLGMAC checked and found to be unaffected? If so, could the commit
-message or the comment say so?
-
-> +			val &= ~XGMAC_PPSx_MASK(0);
-> +			val |= XGMAC_PPSENx(0);
-
-[Severity: Low]
-This isn't a bug, since PPSEN0 is a single global switch and the driver
-always set it before db456d90a4c1. It does have a visible effect that the
-commit message leaves out, though.
-
-Enabling output 1-3 now stops the default fixed 1 PPS signal on output 0.
-The code comment says "PPS0 is then stopped", but the commit message only
-describes the register write.
-
-Nothing clears PPSEN0 again later. Disabling index 0 sets
-XGMAC_PPSENx(0) again, and disabling index 1-3 keeps the PPSEN0 bit read
-back from the register. So PPS0 stays stopped until a MAC reset, or until
-output 0 is programmed explicitly.
-
-Could the commit message mention this for boards that use the default
-PPS0 1 PPS signal, and for stable backports?
-
-> +		}
-> +	}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210111619.874604-1-jjc%40jclark.com
+Gemini seems to suggest AArgh64 ELF has "$x" and "$d"
+STB_LOCAL,STT_NOTYPE symbols denoting start of eXecutable and Data
+regions. So we'd need to honour those symbols while iterating the
+section I suppose and toggle between X/D state.
 
