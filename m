@@ -2,54 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4550E606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B581E606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PXbYDRDN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFRnPv/d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GGMVqhkS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3z/ThcI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0hdxFK586xvNZbow32L3YGxme9RbYzEBIE+FXiLTdcA=; b=PXbYDRDNVOaM0D
-	6yUfbVTcPGC4H1Np5s/7FyT519f7k3Etqn62aSYtrJLeFpAQ6p/fawZoRI/QNX9xnc5o0HcOPjhMb
-	gSXCnt0Sa0mwa4SnGFiBGvhnKKapkXbNP1Ff8p/k84dMwHRauaFl8Z2SSaxuPGkxWZll690WX3XIm
-	Jd6aj0ScpLhUQt3/bh4zun6NiWYeooUddMPfgF3if90KJh2rk9qJ4gkeoQY23ZCA64w1NgsBB3/A4
-	lODd+GIcBryHH38tdobAkZnPh0rOntKdAtK6fqiGCfQkiu9LrpwGi3ZEJD8ZSXW7udLCrHvefSHw6
-	UaPW6U0MMjUGsNsxlILA==;
+	List-Owner; bh=xQjxCMceSRQB0JNxkEqN916qTMK7NOQZmUaObf2xaMA=; b=GGMVqhkSSoqksm
+	5TGByrO9KkKjg3c0S20NgDIE4VgI3LB85bwxkNxdO7hPzLv3fIuC1Ghr3FDfsgHpZ5lO4VZB6uohn
+	bpiAQ+P8zQjwZzmu2YB/4sSIT3Vtm1ViKQ8ZHA1sx0CH4f3RzPp7IHtIauN9etZGeNNHGrn8cnzVv
+	YcAhjRf6bKej5/qPmcOrwFGDHSoVOc4c9VxZi0NVKZyTmr77yw4KkzM2ZnzDSFOq6VzxR2g1XI0N9
+	pTPxiRuknHSAGStBu46AhUgx/4lta29SgbgNGtNwr5VC+z6bZFLfxzbZLpRzYq10yXR2cm1WoEKJs
+	xJug2IwkVIIG8A8433+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAxY-00000008c3T-3NCw;
-	Mon, 14 Dec 2026 18:39:40 +0000
+	id 1xdAxZ-00000008c4C-1q5K;
+	Mon, 14 Dec 2026 18:39:41 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAxM-00000008bfn-0QWJ;
-	Mon, 14 Dec 2026 18:39:28 +0000
+	id 1xdAxR-00000008bpH-0TQi;
+	Mon, 14 Dec 2026 18:39:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D2A3344ED6;
-	Mon, 14 Dec 2026 18:39:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A20DE1F00936;
-	Mon, 14 Dec 2026 18:39:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CFAE141290;
+	Mon, 14 Dec 2026 18:39:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3011B1F00936;
+	Mon, 14 Dec 2026 18:39:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273567;
-	bh=0hdxFK586xvNZbow32L3YGxme9RbYzEBIE+FXiLTdcA=;
+	s=k20260515; t=1797273572;
+	bh=xQjxCMceSRQB0JNxkEqN916qTMK7NOQZmUaObf2xaMA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jFRnPv/dCvYdgKlWRpcyv1H0bl5OFWkcDlcMwne4bYpt8B0e1w5Tv9XpKOOqTGBt+
-	 JvFKns3qMjjbjlFUc5KX2i081SAfAydAmwBz0Ehxxcex2k/IDNeQOhx0FvdLkflio5
-	 zHVig9NL7YiMT4b8DQjZJ5QnceE4THK351R63KePqNWyd+uD741qM9xhjo7tlAgPPP
-	 T2uYCdBlFHCk8yyHDEw6EsaQfN5hju819o+18kJUo0lUVJJmjSAIVqsHk/vBklykF5
-	 OKuTW6cgrp9iCgAuJFo4TKFQpIglRf+kNncgLdugFLG9dKRMzquMNaLOzdB1bmPN6V
-	 sh20R7QICr5iQ==
+	b=k3z/ThcItSbKQtVmYCPhzcfXk+uyhvBB++WhKUazRqbG33p5FeaP030JGIWX5wE0K
+	 aZAMwlzIJyCvIgeG4fea+VZW8pHaPDoz5oICC+XF+EdjceoykFv8uCCXmJ7Mm2TvHT
+	 zGpzG9Tb7D5LF+zMjjDBeXPYPgSDtrgUQx0KJwHp77CSDbIbbKIH6FD4yPFD88kDP/
+	 vMVlH66ju1WbY07qIO6EJx09C2sblNeJWw2FJ9Nuhkju4uUccnXgSb5CPxppmO5tWW
+	 Fq8QnY65h+n+KW2MxAl+zo62BW00sy6p39FGHjzLZwmXNqqUyKegv0bX+x8bqCD2EF
+	 KMCepJyLlEHnQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 19:38:20 +0100
-Subject: [PATCH RFC 07/10] lockdep: add lockdep_set_nofault()
+Date: Mon, 14 Dec 2026 19:38:21 +0100
+Subject: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-lockdep-nofault-v1-7-0c9180dc78a5@kernel.org>
+Message-Id: <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
 References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
@@ -63,20 +63,20 @@ Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>,
  bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5119; i=brauner@kernel.org;
- h=from:subject:message-id; bh=S800kD6L08/dWcrcO1ZaZD6bsAziHpedhNxTeBlDW0I=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDe0GEumfSBGfkco1BLzkH4VzoJrTXvKiNMo1
- hcNQfnAac+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3tAAKCRCOsFbVPuyx
- LShJD/0bZKs+XaMr5EyWMrBqFjA1H8wE+gjZ4EKE6oLUX69Zr6kSshZh0QOVlKq9LX24UN1kk+V
- VXbGRmxenc5q47DWwS+yjzmIkw+f5gMErnORswrn89DY3IOQz8QRqvb/4Psh8JfG5TcnMB9HkL7
- Wc+yBG+NkF4SptOvPh/U9hfHPC6vwh/ulXAJ6X28bqmCNlSthFoaWIcrdDfNjO6Bo9Km7RTsfbd
- xafIGT7AJnmZcitWd6IUu0IJZeMwDF0o5kT8URD2wEVOvbc8ictygSGDD8qAmUpiEa1/Q7aN3zN
- FHpJ26trGFDRzvJqbmCc4pnnCynKFxJ2qNfHxws/KdlLr47uGHNQF0vwVOwrYpbttO04o2PDEpM
- oRpMilEq5gok7XWs7OS9zsrtlonXWyYDWMIQprSxXnaSJ5jjQn3ac3xtwmdsKQJ937Kd8QXwSP6
- B07mwTcbCINgdsWu85ZXR7BOhjbw3TvWTvVyrP8TbWvzSudvQ8vaQKyi14ws5exIqHNc60cmkW+
- 7a4hEWH5wzZWKnxswjOivRH+aDRxbD2jpS7Oz/0vIeQ0YxhQagyRZBFpK5MGzMU5qBLC7cstrXp
- 1zbGdIHrSDyeo5mQfjypd2kpsQYURF0BjVsh2aOXfQQvnr9LNHC/J66x7p54mI8VRo56XP8eV6O
- YeJaS06vKxgKFuQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1023; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=nkZtUlzQ7tVh4uMAJ7AnlOOhomRKTAeuInDhI9hnRcY=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDe1nEo8IBHx9+Hon962YPiNMP77bHlQoG+yv
+ v643GGBUniJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3tQAKCRCOsFbVPuyx
+ LV2tD/93t2ORdKSBvaUs1Q4AtmQEZJ0QyIAmEWOzAgbEhEyOyo1zz1ARlyT71b3uChm1NxYxnLY
+ E7jEYfmXdUXtXnsoQAq1XcMeY2gY2/rRWTVC1XKFz2H0Wlfh3Z9FrcpAfDYOPhvbOhlvIErFJs6
+ A0HP7BBdc+Tcf59i00SbxaaTNgzE3FBieOA6dZevaoWqUoZO7f9s9Xw32ZEhKPcOoAWI3aAg1bG
+ YSqw2LXt2VAXhoJOHuAAbWPCiQ5HDeH3tF7a+bcDxQaHujuKp02zBGLOX4+M7AHfxzQr2m3+NmI
+ xzyzixz6tTOc04usZq1aVmc6carGioX1hh4YuaZ2VYV1SXiadXCejNelujPqz9xuyzb+BWWDM04
+ RjuyZsxaZyORKdMenWE8NARLzuENYg8pIGoPvLWkARTIeQoaj2n/C6Jk2QUX2RXgg0haq5QLb6Z
+ cjooy70i6bwkpQjFkEikvibpklCxQ+xyUhWEeBhD3L6Jiq0Wh2LR84CSX60iA71kBzbQt4jwnwK
+ GjJ81e++OZEUHkTVGl8WwVCHLe9oSspMoZoFVcoJ2lj1lt1Hf4rdB3ZVFoNHhkA4JssA1X7d+ZH
+ h/C1y2IVjHhlNSb52OkzA4gRQCsVQZqcKoxJnVUr+XabPX5Fz9pt3b+1VTWJoSq+JV5u3uY6/Tn
+ YhKSdtUEMvkjLkQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -97,138 +97,32 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add lockdep_set_wait_type() to change the wait type of a lock before
-it is used and lockdep_set_nofault() on top of it. A lock that is
-marked with lockdep_set_nofault() is a sleeping lock that doesn't
-allow page faults while it is held:
+might_fault() takes mmap_lock for lockdep and so does everything else
+that may fault in user memory, e.g., gup. And whoever waits for
+mmap_lock may wait for as long as a page fault of another task takes.
 
-	mutex_init(&foo->lock);
-	lockdep_set_nofault(&foo->lock);
-
-Other sleeping locks can still be taken under it. A lock that needs
-LD_WAIT_FAULT can't and lockdep reports an invalid wait context.
-
-The lock class copies the wait types when it is registered. So
-lockdep_set_wait_type() has to be called before the first lock of the
-class is taken, just like lockdep_set_class(). lockdep_set_nofault()
-also updates the classes that are registered already so that it
-doesn't matter whether a lock of the class was taken or passed to
-lock_set_cmp_fn() before.
+Give mmap_lock LD_WAIT_FAULT as its wait type. Lockdep now complains
+when mmap_lock is taken or might_fault() is called under a lock that
+was marked with lockdep_set_nofault().
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- include/linux/lockdep.h  | 33 +++++++++++++++++++++++++++++++++
- kernel/locking/lockdep.c | 32 ++++++++++++++++++++++++++++++++
- 2 files changed, 65 insertions(+)
+ kernel/fork.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/linux/lockdep.h b/include/linux/lockdep.h
-index a6451ecbbe9a..82efceabf36b 100644
---- a/include/linux/lockdep.h
-+++ b/include/linux/lockdep.h
-@@ -127,6 +127,7 @@ extern void lockdep_unregister_key(struct lock_class_key *key);
- 
- extern void lockdep_init_map_type(struct lockdep_map *lock, const char *name,
- 	struct lock_class_key *key, int subclass, u8 inner, u8 outer, u8 lock_type);
-+extern void lockdep_set_lock_nofault(struct lockdep_map *lock);
- 
- static inline void
- lockdep_init_map_waits(struct lockdep_map *lock, const char *name,
-@@ -148,6 +149,12 @@ static inline void lockdep_init_map(struct lockdep_map *lock, const char *name,
- 	lockdep_init_map_wait(lock, name, key, subclass, LD_WAIT_INV);
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 8b108ed37152..4ddea7118c6e 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1083,6 +1083,8 @@ static void mm_init_uprobes_state(struct mm_struct *mm)
+ static void mmap_init_lock(struct mm_struct *mm)
+ {
+ 	init_rwsem(&mm->mmap_lock);
++	/* Waiting for mmap_lock can take as long as a page fault. */
++	lockdep_set_wait_type(&mm->mmap_lock, LD_WAIT_FAULT);
+ 	mm_lock_seqcount_init(mm);
+ 	rcuwait_init(&mm->vma_writer_wait);
  }
- 
-+static inline void lockdep_set_lock_wait_type(struct lockdep_map *lock, u8 type)
-+{
-+	lock->wait_type_inner = type;
-+	lock->wait_type_outer = type;
-+}
-+
- /*
-  * Reinitialize a lock key - for cases where there is special locking or
-  * special initialization of locks so that the validator gets the scope
-@@ -199,6 +206,30 @@ static inline void lockdep_init_map(struct lockdep_map *lock, const char *name,
- #define lockdep_set_notrack_class(lock) \
- 	lockdep_set_class_and_name(lock, &__lockdep_no_track__, #lock)
- 
-+/**
-+ * lockdep_set_wait_type: change the wait type of a given lock
-+ * @lock: Lock to mark
-+ * @type: Wait type the lock needs to be taken and has while it is held
-+ *
-+ * The lock class copies the wait type when the first lock of the class is
-+ * taken. Like lockdep_set_class() this has to happen before that.
-+ */
-+#define lockdep_set_wait_type(lock, type) \
-+	lockdep_set_lock_wait_type(&(lock)->dep_map, type)
-+
-+/**
-+ * lockdep_set_nofault: disallow page faults while a given lock is held
-+ * @lock: Lock to mark
-+ *
-+ * A page fault can sleep for as long as userspace wants it to. Mark sleeping
-+ * locks that must not be held for that long. Lockdep will complain when
-+ * mmap_lock is taken or might_fault() is called while the lock is held. Other
-+ * sleeping locks can still be taken under it. Lock classes that are
-+ * registered already are updated too.
-+ */
-+#define lockdep_set_nofault(lock) \
-+	lockdep_set_lock_nofault(&(lock)->dep_map)
-+
- /*
-  * Compare locking classes
-  */
-@@ -360,6 +391,8 @@ static inline void lockdep_set_selftest_task(struct task_struct *task)
- 
- #define lockdep_set_novalidate_class(lock) do { } while (0)
- #define lockdep_set_notrack_class(lock) do { } while (0)
-+#define lockdep_set_wait_type(lock, type) do { } while (0)
-+#define lockdep_set_nofault(lock) do { } while (0)
- 
- /*
-  * We don't define lockdep_match_class() and lockdep_match_key() for !LOCKDEP
-diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
-index c3dc84a7cef2..f86768f33666 100644
---- a/kernel/locking/lockdep.c
-+++ b/kernel/locking/lockdep.c
-@@ -5040,6 +5040,38 @@ void lockdep_init_map_type(struct lockdep_map *lock, const char *name,
- }
- EXPORT_SYMBOL_GPL(lockdep_init_map_type);
- 
-+/**
-+ * lockdep_set_lock_nofault - disallow page faults while a lock is held
-+ * @lock: lock to mark
-+ *
-+ * A lock class copies the wait types of the first lock that is taken. Update
-+ * the classes that are registered already so that it doesn't matter whether
-+ * a lock of the class has been used before.
-+ */
-+void lockdep_set_lock_nofault(struct lockdep_map *lock)
-+{
-+	unsigned long flags;
-+
-+	lockdep_set_lock_wait_type(lock, LD_WAIT_SLEEP);
-+
-+	if (unlikely(!debug_locks))
-+		return;
-+
-+	raw_local_irq_save(flags);
-+	lockdep_recursion_inc();
-+	for (int i = 0; i < MAX_LOCKDEP_SUBCLASSES; i++) {
-+		struct lock_class *class = look_up_lock_class(lock, i);
-+
-+		if (class) {
-+			class->wait_type_inner = LD_WAIT_SLEEP;
-+			class->wait_type_outer = LD_WAIT_SLEEP;
-+		}
-+	}
-+	lockdep_recursion_finish();
-+	raw_local_irq_restore(flags);
-+}
-+EXPORT_SYMBOL_GPL(lockdep_set_lock_nofault);
-+
- struct lock_class_key __lockdep_no_validate__;
- EXPORT_SYMBOL_GPL(__lockdep_no_validate__);
- 
 
 -- 
 2.53.0
