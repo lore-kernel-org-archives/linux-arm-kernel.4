@@ -2,122 +2,138 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAA0606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A98606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vlergD2H;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I8/EUcZg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y2+AEKJN;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AE+YAb+e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=itLwFLq1m72csJZS5/mQVo8Qf9EVkPVlYWubt9Jl4DU=; b=vlergD2H8qRobS
-	ZHnCWiFEyvdDyzLd0xAjA7wrsGiMogKIh7JhyP2peq0uFIX/dtODl8/NP2NGVGALa3spjsH6t6Eqm
-	GpeGqheCEs8HFbXMcHwGLsNtLF7QUHkQu+qgPsduG3tnLwOnc0u5FcH7B2WsHv+Lqy7QGtJGEIJ7d
-	xRTGWynU7A3UcxZsNoft8E8X5PMrGe2rEnfHrHa2lK6jwsHib/D1ZjoDPnIyKVa9Etzin+vWkjEFn
-	QOqQwUJbrpqzFdUsI2+eumkDQOn6ExTHp3zrCooB+I7WF/3FvRJkvoxQUpYs3UrZaDiBpsBbQV4LR
-	pwbtFPakUrv0/FDzluXA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=KSaFZ1nFA49wnri4n3zh0+pysX6mmj+8OwYLVM5XmE8=; b=Y2+AEKJNbx9bRSk1lW4hHKXbsS
+	gBvu3u4JbSXhhxNN8XOXp1v2kW0f6NFkGV+IgNN6fWUroFNUjjmfNNXmTk5QtYg8VKaQt2/AtF7wQ
+	Wf88OXDt33bjW+lfU6w0rqTRyhQeZfYzqE1sLGGbgd318L8OXbhkL7+Kc6h/wcMqOHJ5k8RsgFbJ9
+	4FJKx+3jtylwNMp9mGxP3fobWUGUrVqNb7khOBQ23omay/LiNeOESyL71WyQPS6+uG7GHBctNkDNj
+	jYkpM7mnl8lZNgP8BlvQ8VPZ48SbqMbOt/vilb1VxJ2Y6Gh40ox+gz/53eE28WuTiU3GWyStC3zyU
+	boPg0sfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6UZ-00000007ken-3wha;
-	Mon, 14 Dec 2026 13:53:27 +0000
-Received: from mail-lf1-x134.google.com ([2a00:1450:4864:20::134])
+	id 1xd6V3-00000007kos-0E6J;
+	Mon, 14 Dec 2026 13:53:57 +0000
+Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6UX-00000007kdm-3wFm
+	id 1xd6V1-00000007kns-1sVw
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 13:53:27 +0000
-Received: by mail-lf1-x134.google.com with SMTP id 2adb3069b0e04-5c00c727a26so194632e87.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 05:53:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797256404; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LGiOcK/Es0gqd+qKmNC6V4ASMMwZqJXLjwz99kbCCUGUVyNGyn85NLcPUzWnSM2Mco
-         y/9Mxdi+DhIl8Eb+UR3efeH2oS3ofwMKXxu12cBLp8KPN1Zh6Rq+eQElvcSdb0JbYYEQ
-         VxUQI2iR5dj82Tzvm/wl3uyyJ3BNt3yfp+gNTADka7lV1YCkg7Xfc6Mc4klxpEH7ttwL
-         uLoJWgi6j4vfgbfaO1M+NbIsHbF0o4kqBIEqwfgAUyWslGRQ4fUH6X46YSAYlMuXcbPn
-         Ath8Tcmj1S6N0+nkLksXRb9WHtHRGdmWmNX+IIBEZyswffGN8QP1STmOp9F5UNpJj3uH
-         d5qQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=itLwFLq1m72csJZS5/mQVo8Qf9EVkPVlYWubt9Jl4DU=;
-        fh=JpVuFf9tLjYe67kTzYVrh4j2hcKGx2an2djsUrYISeo=;
-        b=TMI06T5JPJJ6nXrqriiMKtVF+hapFMYJQgyiVscXbuOqVFPSTPaOZJdIeB6I0qlUQz
-         omvr58WGN/IhTXNrYCQAy9lj61TxHb8nH1LJEbG+uufduEdhgHYclcPWlU0H/Cor4cIP
-         YYWqBWo/8KqeDK6gUuY4bp7bJ79gjBgfEj4W0a98oQQAkSLdqhTkKXzLNTZMMC1F//sP
-         jf58tdagrivDuIjs1DVfOSqauDJ9Ksvz5C7Zm8cXreO4mDSuT8SeSQV4O99PKP0kaYtt
-         mOLpSv0YaNuxy72ThIZZ2zsR6t77USclu7V6k8vY2fkfhFRpEYpwSZ6lCY7VQqCqoxlA
-         zn0A==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797256404; x=1797861204; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=itLwFLq1m72csJZS5/mQVo8Qf9EVkPVlYWubt9Jl4DU=;
-        b=I8/EUcZgB2jMumc4GoSiMh9j+DCPM5hCuyzSocf8XoBVfjqiWoHtoileuQXgNjzAMs
-         Cy5lohjB3a3d8RauK+aRbHvxT/pwBrBWL14lxmkSTI/1ECl/M6oB8bh9a9yXEjRYv8Nj
-         JjJqEBQi1uHU39AJgbXYhIVh8v4/cnARjgjeoy9Ob0O38Er2LM3/CYExyDjPNkHY1Bk2
-         nP1x6eGaW58/ZBvEIbHyMZ7Uao8l2BYWXgrhWtn8ohWSj0a7GFiCNbY8y78+u6bhzJKW
-         qnldCPNO0aTl8CCe5xjNIrsnXCYugk1dzDqy6DJe5CpTLhuRU9iil+b1fmIH3s9QNShu
-         OoiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256404; x=1797861204;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=itLwFLq1m72csJZS5/mQVo8Qf9EVkPVlYWubt9Jl4DU=;
-        b=T43JMuQn58huTvbXQaBIMlBw1wi2oT2yRVGYJra/J0M0/AkwY8X9z4dPw6swIwgZ5f
-         tyyg6NGmWxbRSqvzt2wLnSKpnFmo8+9P1TPGq1qDRIFY9ecciltHDQUequIewVjLPzgX
-         dPWr43OVFLqTtsH6NMNViTILugH/LLzYNb6Xf98i/N8FspjBtBNk5ocZoKCOrUrm24yO
-         wfY1Q6FyO2Pol7DswWQ4N6JyNLr+bRZPlmXwEBwPfAzNM355vSpJvPz/chTfzMgGNtLm
-         sa9Wte9ScwpZyGOEolNg+SWG8C3/uxGgu2Silroj/Dan7+DonHG/DJlfiARPG+/Kmli7
-         4rLw==
-X-Forwarded-Encrypted: i=1; AL+hErEIVkVcwu9jVhkKXke0ArCoHUSpMmIpWfKk/DCkHelEsejMvaPCbJ/O/VSQyUgqtBbIzqLfcyIY3AM4zCTu17Ue@lists.infradead.org
-X-Gm-Message-State: AB4q+uFLpa/OqAWeg5hUBacWYiJrfb6B8vj2ZTQTs94q8NoZMU6iC34W
-	q3XdAlZb3RyGbsAP+aiwqY4U5NbkVVOJZOr4XkTWbBAVbAER464sdLbBncJhMFl+UlFrcInS0YQ
-	PUN0DO+3jvjgAFLhmub+gdrngqqCuDqI=
-X-Gm-Gg: AZFdTZcvYwZ78j+eqOBA/fur9T0UgEgG6X9NF3F+Y0Nwq9oIfQ1LyLROZtnfX5CkuvQ
-	gGedU7Njsmt7AJfykWGS1FWfpTwNH+vblCMkRfwxORfrN/OVwkQ2jiBrMj8pzYgbTZCgpLg6n2s
-	rQHElXNdFUIYLBB5f1MqTcux3qJvstzI4w6ZeqFRKjkcDVe8pggvObToS5ORUjSAqTThg2l1fSZ
-	6Z/CVbr5+sC3HzCNPyoQ7TE3VVQjUk1aokp7NOum7bB6hWdyAwybLnA1fqVd9LxCoh9BgxSXRiV
-	3uD6Jbg7lfuKyrIqgUBCjh8N5krQzCKkHbHLlUlMDUhmgKag9G7dPcaWxHRj06Yx+gKpu0GMl7F
-	FK7oaCbtP+h/LHGZs/i9zMYtWtib4ppYjERhdKfuUzujXQFfhQFIzR8SkLpHCJpa8WNqKuQ4vkq
-	PrjPhzUOQVGLV4Jjf4ox2HTA3cl94+W92M8eItqSX4TFevqj3/N0XXVmNFQMypGzyl+eFm/nJi+
-	sEOz8WujVk5rXz+qBUhlovgjYE+z9GhJoOmoDRjGoa+O16RNW7hxekETqy9An7wZ+BcXCxS
-X-Received: by 2002:a05:6512:61d1:10b0:5c5:1bdc:eb52 with SMTP id
- 2adb3069b0e04-5c51bdcec2emr1106648e87.2.1797256403621; Mon, 14 Dec 2026
- 05:53:23 -0800 (PST)
+	Mon, 14 Dec 2026 13:53:56 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b3aJqvoOZ3K4LwAejSucd89rY6H5blXrJcoKIGJydREDniXDvCpEfRpBw5JI3apcN1YKGNxyq+zi26e3X+ccoXJo5kPtNDIlgNhiHyWD8jxJEXNWwUUcr8XYcL+2PTnmi1G6qdgcTwMEfqsyM3MjFuUYwLzxnI+LJN46Z6GQ8ZFZLBmPVNRV2rAZPtBJwm4qZOd8oQF7Ac/mBuacoH+EGexK1UGoSBg8tyArlrshbqeifEM1VkhDC8lGzKVFvI/LDQna6mlAKafwzbF2cbQdCr5grVsm+NoGz2+fTxzngej9ejSbNbXucj+Tc6KuRiUyz1VkbuhiU6M3iauOQSulhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KSaFZ1nFA49wnri4n3zh0+pysX6mmj+8OwYLVM5XmE8=;
+ b=tgyOhi7Mgn4Uub9imonU4Q51dpzOhrFhMF9WRC06dp2a3PKj8eXfIBKSfA8JORfxMJpihPcjShlySHovKZntNK9ZSf1AIhSe1oHNAKkGHzL1gzwsOx9TE/Voi46fONYsRsDUd6PtKooE8+UneruyBO0X9jD76Nsc46iiiIbqNW46UuXacpRw2fd1iPUIMDdyxbDYiiv+71wNlhmZAxqGrnxpacDeMEOESW9wIaW3mLRw7K2E9RthVNoIG0u9qYTPOS3VKff3InELnKiG0qwuU5kGNREuJvCFfK+OGiXRrHVUCGxxsXMHjCGmI0BB3zhaGmwNSfbso7k9ZqdyItq9Hg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KSaFZ1nFA49wnri4n3zh0+pysX6mmj+8OwYLVM5XmE8=;
+ b=AE+YAb+eMN9s0F02cEV/POyOx2Lz1+StncliqxbUJznyPR7ui1LrQTtYU4JTZ6ITYX6SPoEG9bk9D8tmwmi6hRWWj2UoP5jhBCnCMHf4n1q8pqC7XhBDn5s4skHPGcpWdgRgLc4Bzsi1kF7KzlCXORBbqZxi5Hjttsu3mUTkHwoXwymjFGG39N6GGdwly+5MhA6OxGJxxs0nlTbapcwff/PUy3xgv+XIOGomsEgIgbSp7B2a7pJJ9mKc4vWYpode7mblBipYidEHOPSNe8K8xULUVJSkIBImDNnfx0fU0S775KXIPQkBuYe4W+NZEb5zBHqkL4sKTy8BiCutCSGY1A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com (2603:10a6:5:3c::17) by
+ GVQPR04MB658120.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec 2026
+ 13:53:49 +0000
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e]) by DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 13:53:48 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"Jiwei . Fu" <jiwei.fu@nxp.com>,
+	LnxRevLi@nxp.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH] arm64: dts: imx93: extend NPU SRAM to 384 KiB
+Date: Mon, 14 Dec 2026 15:53:37 +0200
+Message-ID: <20261214135337.2117379-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR3P281CA0024.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:1c::15) To DB7PR04MB4474.eurprd04.prod.outlook.com
+ (2603:10a6:5:3c::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214021223.716905-1-tomo@flapping.org> <CANiq72kK9jwN1CO9He08znuXbSPJcK7h5G4RM9=Y9wijcBF0AA@mail.gmail.com>
- <20261214.224608.1872085532016545707.tomo@flapping.org>
-In-Reply-To: <20261214.224608.1872085532016545707.tomo@flapping.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 14 Dec 2026 14:53:12 +0100
-X-Gm-Features: Aa3M54qZvNlKwbn0wGFVwtBqCx2g4QAe7MWHV5DBcaP9-2x1vhMLYmm_GWz87C8
-Message-ID: <CANiq72n_na7naaKEzyfLc_+hxMebD+oDtLCYneZ2_kyY5nJv6Q@mail.gmail.com>
-Subject: Re: [PATCH v4] rust: core_builtins: Implement __aeabi_uldivmod() for arm
-To: FUJITA Tomonori <tomo@flapping.org>
-Cc: linux@armlinux.org.uk, ardb@kernel.org, chrisi.schrefl@gmail.com, 
-	ojeda@kernel.org, a.hindborg@kernel.org, acourbot@nvidia.com, 
-	aliceryhl@google.com, arnd@arndb.de, bjorn3_gh@protonmail.com, 
-	boqun@kernel.org, dakr@kernel.org, daniel.almeida@collabora.com, 
-	gary@garyguo.net, guptarud@gmail.com, julianbraha@gmail.com, 
-	lossin@kernel.org, nathan@kernel.org, nsc@kernel.org, tamird@kernel.org, 
-	tmgross@umich.edu, work@onurozkan.dev, linux-kbuild@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, fujita.tomonori@gmail.com, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4474:EE_|GVQPR04MB658120:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 50b8a2bf-b2aa-4649-b139-dbd8e0ad7314
+request-id: 50cc4702-ce71-48f6-649a-08df59e9ad65
+X-MS-Office365-Filtering-Correlation-Id: 50cc4702-ce71-48f6-649a-08df59e9ad65
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|23010399003|366016|56012099006|11063799006|261009223027099003|6133799003|18002099003|261102123227099003|261021121427099003|261022075727099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: DMgKKKCzcRl3+SjVMd5X0Xh+MxbxNgOO2S+rOk+hpUBLx9CTpF/ROi0uMYutrm6E0wvnaodoPYy+ebcgz9x++guMLzMg1H+Tzr+PuuvcJqo7jVy0pbrw1wKp7SOdiSWZ31BH4cnQkKQTdT5oZQ0vWI9FDQFfHW3kACc4p1xWlfZ0CUlwx4HFY7rG4QBerfraQlKqIY6IqtczY6wrn9XFeaUPitoLJeWHOb0AehdvP9sY7VCXZC2w50K7ST8gNIlfuIEUQl1uqrU0xy5fYNKLwrvjmVb+FQdr0pN9ivG/T21MvX3Tb7bLJcvlHIoWQWJoVEgRGt2qQrb4hIrjuYDpB1XT+13G6SqFwCNgVU/XwPlg+n70NvpbnrA26TM0rYmsnFnDEAyqixvTsgy+kOoMrqU6IRefbXX8Q+mGr7WhnkhGafvrYqWarBvgZBsGIG+LMxlsMWcCQrdu+exKRdQBfuquIB9XTDmoPrdHIJ5j3EPS1TevpVh522cbZcESTpNI8lDcNTkpKjk06eykaGd8SqjjKlqCQAox1ktsHCVKyj3wyl3gPfGr8lCpWu5GZxro1uLZnX6VSEzsQkV8XsgbiBWE2S5aYReE2xgwQ8wpVmMIebMaV4c05t5gv5a2Bu6/BOTITS6ztDxBc95jiffgBvlxygrRSHncwP8MhOn30u8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(6133799003)(18002099003)(261102123227099003)(261021121427099003)(261022075727099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?p44ribK0IFA+x9f/VNkOZ/x1T8g0T+O3HmiwIWBJL0/VcxLxwAQiiWIeLvkU?=
+ =?us-ascii?Q?EhAotAtDutoBSCDngAwVQT7FoDI62l7aban6lfPnP9lnkDY7O8O4IIc+7PqY?=
+ =?us-ascii?Q?iUi9oU9D52TsaJrlu//bNwqEvZUrNjMig4gNARODpcJ/Gk68egAUNiKq/tJ2?=
+ =?us-ascii?Q?UD35J3R56D9XlwduJYwdYSnIRFfQbpQMCAIq1HZfdv7LgJq4yL62Ee0sY9dJ?=
+ =?us-ascii?Q?VIS+7iCgwk/0N4ILBnxLWwv+mM+O9c7LTnaJ11U/Sp+31T059wm7NA2dOX9N?=
+ =?us-ascii?Q?CxcJqZ0efzadw5f/BJ1U+IGvj2CYCju0I2Re8rlRcKanqmLW50+YNirOpPG+?=
+ =?us-ascii?Q?apFuOcwkDDoKLbPG3GNho99zRM15sHc+O7SZ5+mrQz02099LXw6GTiljOQ8M?=
+ =?us-ascii?Q?eH4NZ3+ed9MMP2YLi2DnTNX5cb0qub2NsZCz9UBBYKcEG15uvNyGimSS5qjo?=
+ =?us-ascii?Q?E/X2zpjtwpfr6mMiXCUrgAOt3R7ELXQrNWF/5Gc3EQDFvEfNFMdgZ4lU7Exx?=
+ =?us-ascii?Q?rpwZ1eRky/68R8yPlncYiOQFA7VFQaYL4s8C7+Ul1Nsnp/3tMTcOpY1NFc51?=
+ =?us-ascii?Q?Z5LizqhpDOXnqJMJzA7jRj4wUHDfill+4gwZPTppaP2xp3RNGos6moce0Ox3?=
+ =?us-ascii?Q?9OOaBjmsi3oer7oXR/+UycZ8pmu5PnW9QbcCL3NT9FjanWYVStkDeXfob1lG?=
+ =?us-ascii?Q?+CfFoOo/MTI/ZvgWoguLmz2DmmMnaoXe1pomOyJNjuz1jNMYEkLdbdRnNCCZ?=
+ =?us-ascii?Q?oSC27p6NaKsfeh8TTUYID6lCmhpTuHxXk5v/50oL+fVlBe5ZGUwRgFCcqZQj?=
+ =?us-ascii?Q?0xdGdGedUV0wBUasxMEKg9JwybVvBzK5C4IjanUtrfciJZsYM39zoWstt4Il?=
+ =?us-ascii?Q?9I/GXXhLFzKGigEMct4murN/Gk2Q/7NIvSTq1qcuVMHNbMUd1Qm4GoExrvaE?=
+ =?us-ascii?Q?DX0fdckQBluXG4y2zocqFoWUFeJblC7afRuJ8sO7H/3joeu5H4UK0+vLYpe8?=
+ =?us-ascii?Q?YV6WyDRt5ILK54zgW8wmzKabL9lP6ZP6WQBEc7lSNbthTtlmHMZg+I//ZxnW?=
+ =?us-ascii?Q?RzYHtr5Z0Sgbm1HnZ65eQHXeLJTdV4hqxPTIeTHiHKpTqcPkbRIy7BeW22tE?=
+ =?us-ascii?Q?3TfKJWztx7Fbm8gBYcrdqVHdQdXEaD9IegGXs+lno32vldWRyZCWVs7HtREs?=
+ =?us-ascii?Q?IQQwOMbMonEJYQG+PPbXE1VBkLrPd/t97FCKYOf4RPh/xKw+QynQpdD6ELJ8?=
+ =?us-ascii?Q?jh+2vs17xRRcfgINkaw+Z27nwHyQlrjXkplon+b2/HHL5xdh3xsCMSI4o5ml?=
+ =?us-ascii?Q?nIBcigkDjLAF1/Sp7bG5EmL96fAOEQtemleL6rzx896QYthf6arFwlaPyZ38?=
+ =?us-ascii?Q?GFJGDX9gVj8/QFQsVwpv9tKyOr3PQz+mSDofMFesM69UD5uxbGvLWidr0rkv?=
+ =?us-ascii?Q?VAwCVb3Eo2NiIU4Jio69bOfJcXSh8hK20zPcytrQIhakGAmBEc5YTSQZXhn6?=
+ =?us-ascii?Q?X51LJsS+LcjgQUTK7tr5LMsofBesq7icLjrqM/BinKXgPYVh1+fhuzWOibvI?=
+ =?us-ascii?Q?4B8JHU8KzwheF1AtZd1YoNPqHoT0kntUBBIc2s8gGcbHn3nVYI3kRQeQG2V0?=
+ =?us-ascii?Q?UQPwo+AyKMUU8ht0NYIQ+JC+dkFH5HPRSFbCnCLTaS9c7OyIDoOuOgskj3WQ?=
+ =?us-ascii?Q?OWCEb9NTOI2hYjaAgm7PysCbzuhdACQpsev3oNvF9llNJjsQNJhVjGGXWOu2?=
+ =?us-ascii?Q?a9nVOUoA5g=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 50cc4702-ce71-48f6-649a-08df59e9ad65
+X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4474.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:53:48.3063
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sQPGz0YqMLn4591I8dRLq9QJHkh1N9CVSjaFAOMQbSeV2sIagBbV5d6lqCWhFLh6mZfvverfSfj2Ep61QASCvg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVQPR04MB658120
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_055325_995746_1E27D4CB 
-X-CRM114-Status: UNSURE (   8.50  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_055355_507771_0C593486 
+X-CRM114-Status: GOOD (  12.45  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,26 +144,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 2:46=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
- wrote:
->
-> Right. With recent Rust versions, core does not call
-> __aeabi_uldivmod() to print an integer with `{}`. If you want a test
-> with `{:.3e}`, I can send a patch.
+From: "Jiwei.Fu" <jiwei.fu@nxp.com>
 
-No rush, of course, i.e. we get it covered at the moment one way or
-another. If it was the other way around (old versions instead of new
-ones) we wouldn't care, I guess.
+The i.MX93 has 640 KiB of OCRAM at 0x20480000. The sram node used by
+the Ethos-U65 NPU only describes the first 96 KiB, which is the boot ROM
+reserved area shown in the reference manual. The ROM data there can be
+reused once boot has completed.
 
-Thanks!
+TF-A places BL31 at 0x204e0000 and its TRDC configuration grants the
+non-secure world access to the first 24 OCRAM blocks of 16 KiB, i.e.
+0x20480000 - 0x204dffff. That is 384 KiB that Linux can use without
+overlapping the secure firmware.
 
-Cheers,
-Miguel
+Extend the sram node to 0x60000 so the NPU can use the whole region.
+
+Signed-off-by: Jiwei.Fu <jiwei.fu@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+ arch/arm64/boot/dts/freescale/imx93.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/freescale/imx93.dtsi b/arch/arm64/boot/dts/freescale/imx93.dtsi
+index e926b6360a9d1..a6d4c391e6e57 100644
+--- a/arch/arm64/boot/dts/freescale/imx93.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx93.dtsi
+@@ -62,10 +62,10 @@ npu@4a900000 {
+ 
+ 	sram: sram@20480000 {
+ 		compatible = "mmio-sram";
+-		reg = <0x0 0x20480000 0x0 0x18000>;
++		reg = <0x0 0x20480000 0x0 0x60000>;
+ 		#address-cells = <1>;
+ 		#size-cells = <1>;
+-		ranges = <0x0 0x0 0x20480000 0x18000>;
++		ranges = <0x0 0x0 0x20480000 0x60000>;
+ 	};
+ };
+ 
+-- 
+2.53.0
+
 
