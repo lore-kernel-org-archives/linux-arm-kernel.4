@@ -2,104 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEFDE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:32:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DF9606A331
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f3/xtRG2;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fXZ+JuzU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wVLHtqam;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QId15AVW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Ccl6O302Gf7Wxu6CszMK2g/1p93YQ2pJOpcSfXAMwsU=; b=f3/xtRG24ekRGenfinKN6NXNy5
-	AvDaYzmWpxOz+H6/Q711wc0dmrSiqT9pSB4bcbIGAGXMv6UmJZruqXSeBkl4phjMjFuPtvXGXUDEA
-	xSZZZv1ST2Y4uRNCGvvByfhtDNMNdr1b/uBxg9QXAKouL/KCgax5RbvvFGxLyvFRbz+2UdiEPa75i
-	IFaQfxgOfKVfmn/lFHmZpYbrpgoonORDyKp7f1anY9VU9XIYZUoUgNVAxoBRbQWmgRTXBr69qGxrZ
-	b+8mjnMtKwVJGGkld65iuTw6d4eZ2YIwvNYvuOAPpYMTrHD750CUO9LCRSlKPAgi/E9r7HImnfTaj
-	snnGacFg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=soKKBGA5MFRglaRBhLwEcQtS4Zm75JxYe4GqU+EhvLs=; b=wVLHtqamJJq8A2
+	QFJ2nG4zCZB6RnRp8WyG96BKHM/cs3XRImPaoGN+yK93FaBznN2n9jrmtfUN3SMCRcQh/IJbNai0P
+	jYKs221h+hll3CWImSiHbowK1plXJ3j1rhIIgEsmkOoS7tSEBoIMvCdrXXZh8b6UGAHKst1IVExGJ
+	cr8d0D/fOA/FN6JkfCzgHTOLZeI58GbiqBK4U5/Y0SRCH4A/Hkpv6JIRXV8Iw6vxE0Obu45Nk/CnR
+	au2Dq4w0XUtQVkcTzrQreV5zCiWPnCbhhswUdeXV7NXfnD+sDc+03hdR10kIHrz+OmAHl7avaHrBg
+	O9bmL8adSWYTmT4695vg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd828-000000084B9-3g8C;
-	Mon, 14 Dec 2026 15:32:12 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+	id 1xd82E-000000084EL-42v9;
+	Mon, 14 Dec 2026 15:32:19 +0000
+Received: from mail-yw1-x112e.google.com ([2607:f8b0:4864:20::112e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd826-000000084AZ-0WCp
+	id 1xd82C-000000084CH-2wCq
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:32:11 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bd7ee932ffso39285e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 07:32:08 -0800 (PST)
+	Mon, 14 Dec 2026 15:32:18 +0000
+Received: by mail-yw1-x112e.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so24028347b3.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 07:32:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797262327; x=1797867127; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ccl6O302Gf7Wxu6CszMK2g/1p93YQ2pJOpcSfXAMwsU=;
-        b=fXZ+JuzUQDrZCMIpBPJuUdHGkePTT4NaEG7V72XHFzZkXcBMK+1dFVPbW4EfEVhyjE
-         idK0kGWrwB1hxMqtnr9yJsKMLSuUSWuUbyRPmbgMhGMONYin8gkMmyCrmBVbzoxDtJbT
-         h4m8VJ0gW4Ee9CyatH6qOKjDaDfInaVe7xnyB0+2S/tPrhNPqB7wsxdJ4Qmk3629/xES
-         o6Bpca8P1n31zaehGC8hGSYy4RagWpvgZhSDBtCrZhwCj6X8mGzH7v5bO3AjIgMxyyyN
-         WjJZ7qC8DyWR4EGQhwpH9szTQVIrjlzN+D+IlnUnCowUrvKFgVG8I2wC169vyhush+YD
-         uXbQ==
+        d=baylibre.com; s=google; t=1797262335; x=1797867135; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=soKKBGA5MFRglaRBhLwEcQtS4Zm75JxYe4GqU+EhvLs=;
+        b=QId15AVWvHydlG0rJvZzd/dvB6l/Bz/sZQVosaZe7ZcLnnUkVbwcSzEEYleksbkfs7
+         8IyZ4Gvy2D8/M5n0nzVtpUc4MCVORaS4YCiga1T4T5BeZccETRiMvoo0hTlFc3F/dMht
+         FbjiEwRgtSTJVEaCPSjKusneS2bfLooippd7UndjM4UYvjEWyt2308w9E5axFKWgxLAt
+         W3j1HcJJDdDi63g6Hl0pSOL/tSPD2Yd7HbVv0kr6y5yMy8MbqIJwJ1wUReh4SidbQalN
+         2kOIV7c4kn+rTKmJU/S3vr7RVdfZ2CLBjeNj1XT2jhzZ2GfmsoSETne44wnplQglEl0X
+         Me+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262327; x=1797867127;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797262335; x=1797867135;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ccl6O302Gf7Wxu6CszMK2g/1p93YQ2pJOpcSfXAMwsU=;
-        b=izS6rufGsUqAI2rnOUdYFVr1jIAWMF48VG2beRJfseAZS0uC7Xh6NzeGpk20UazXvx
-         tXFTFDw7VRAzbVEntN59qBvAmtmOWGFyl3XN9Ylw/Grml1Z96BbfEEL4JEBulX6CyhQ8
-         UVKb83GFxtPVVCTKbbtmoRIc5vR4ZQsEbV7NCOhBLC3IHK/dp6ZijlBlLlLU2Uf4KM3o
-         aK9RqTrCBVUc5wD5r1zTXjbXKn30VF29c72GAzbwJdiOkosRzsAP/ohAhgx9NPTcwl80
-         s4Kw/s+gVuu1W8m7QnD6vTOt50NXXc4moFZzIo/SgTco1iBnqMI1ehmTR/BPU6elh7NQ
-         qEOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGDivkTryx0eNDw0SGxQq8hutcjhu0FpN3KrogckJl08uXrgUanWzGKa69ZffChJkif7MvCNtgVJcj8TR8X1zW7@lists.infradead.org
-X-Gm-Message-State: APuU4Z9Xzg65RVS8m2pte5UDtrU9e7ZmCXuxTynhBbG2kDCcxdGdqrmK
-	R+o4ZgUrCe3p9/nGowrUOA3QIUQJTxNWQOzpke6l/Xr4hHgOPbEQzcTJ6tvmASVHJg==
-X-Gm-Gg: AZFdTZceqcfvupxXCEkOZWeUzuxeB7dHBgdyZ3npeYOV04ngbOSQ5YGzmudtlrufKDj
-	+uTOn9mjPDy1yWxyVTxs+fwtbqitoKd1dlLDmLtaDOefSVGzhRPWJNfXP0TWFXXswfPIGDqsqdL
-	x4MYxGIdqRzc9SPBzhNk2bHJOw/0U5fGoleyHTOiPIh6zyHVXzaU05FEhD1zwUxNkDrDGds1Vwg
-	n2W6paFp/tOiSfP0y/G0E8x+39gxO2UywT8d7v+5cUW5m8Rd+yFjbOM8lrpi0cOptWWW1xzr+eV
-	nz3Cojhzdfw7dSTyxh++Atk96WlSian5yvpTDn+vZHAALS2fSenEhRcOZ3yMMu9jyxY/MzrgVOl
-	FYI1KAoGWtb0RpH/Y3KFxCkL8TH4N8uyIz/XfEflRI/6f3Kmvsv8pus1DUEULAjlSdfUkUQ7VzL
-	4gsG7ZeRCIkJ1x9YH+iv6FNcswqBy+g91bF3RTXSdwwe6xBqFMEOwOKCXkVB+lJHYzbGH0K7XOd
-	qVEttoyv0Str7az3w4nmNlact5qnQ3TE/DXYaVHe84UX2kIifyfO0FOxEsVRsiekXJVDDEaNlTA
-	IWkMQDiSkU5XoC5fVApY1p7POXs3LmlQccFGUe0mD/q+1MhERT52imBsfFtaqbr0VIwmIIoYXmi
-	OSckH7HZ5tyCgS/3h
-X-Received: by 2002:a05:600c:2301:b0:4bd:83a8:a028 with SMTP id 5b1f17b1804b1-4bd83a8aaa0mr358755e9.3.1797262326812;
-        Mon, 14 Dec 2026 07:32:06 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d97cfsm11007774f8f.27.2026.12.14.07.32.05
+        bh=soKKBGA5MFRglaRBhLwEcQtS4Zm75JxYe4GqU+EhvLs=;
+        b=BETspJeY+Rq+lcd+7odNDVuBZmY/4OXZcIVfJYRm7N66XDpqFs+flf0LmtCGKmx9Hg
+         mLOtuy8+uckseDUuhp9JiTOSWVrxLgvlukjesbc3fQM35oGe6H0QD1DN5wzup5ZXNxX9
+         mlUy/Ot9tFhZcfEjTLk4kEsinqpFw2g8eIebOhPcTiCMKvYtFrQygydNMQrp+Iwpijw0
+         uS/G6d7b2l+C8EDtZPb4km5k+hTmOSl5dOXezZhPbTNhXAAYz9AfODW9+qB/ZWNIKwnn
+         zezeIoO36zmLNDJdSQ01d7s1vpum4vgX1VICGmqPVlDvQSTqRgFIucwMwpPPvAfjQYzc
+         /2vQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpSVuHYSJN+aGbuMngBODPIyvr2hfdB6SU1fbdPc0HXMiP7nM17mBE9i7bPOW72h9brNcYEXRjSw/U0rkAxxqW@lists.infradead.org
+X-Gm-Message-State: AB4q+uG39G2NywBI8hc/RVBhbqYtN1v+uGPU1atxvIJajUYVHBBX+jdI
+	oJuU7Eueday6ZC8bqp0QKEJFZ4iC0VxzgF3kv9Go726id5RuF3bP1XglycOcgphxsqo=
+X-Gm-Gg: AZFdTZcbQIZHxIiPT9hwmpLIOB9RcQ9Zqf4MAQuLOXPmixOmoAl4T/VR3kM5FT1Z1cp
+	uD8Lw9dYvesScH8YXikeGC2JdY+q05i4wP54559yAXB3jJOtcWRy2h5f2ATFCdhi/ibBDaW850z
+	Hb9psecmugKLpL8HUVR0oO5zcH4/RQZlqfa3YfiWorWeEmOkGovft9ARfsFlkeKbUrEObciZxKa
+	aFAWOca/Dx8TRs4NsQid5VIgwnZ0TReChpA7ryYnWQ9BmHLlE856mXWc9w7T7L8ujjj4+V9qrn9
+	nKF8+ExyEcj+XzSRH4Rcrd7ZtFJkydfIbegrkdkvL0t1VjK+jw9jdLsgnkujQw17sXlEhS6lrgW
+	P8ygpd+lyLfk1k2udJr5qA97Ab+LAQztV3ZND8NwRLX4061UiO6e/po4J7zfFhqX180GA2q3lhX
+	6VugE5D5KxE8RXl/SHDWYK5b5cCasf4joIfNr2Db4NY/qIyB/a0vyLUP/vMorKZDrECYT4ZV699
+	5Nw5ONdOoeLhtcmnDA+95IssUgdmOo4OBrBmETrow+X1ICKBsdud8zJ8Di9/ipin/I955jIXiUc
+	cmShMSqJjjP5vJKGmEzQKAaE8jDfm7uK
+X-Received: by 2002:a05:690c:e3c2:b0:8b4:cd96:e2e1 with SMTP id 00721157ae682-8b7724be622mr35224727b3.3.1797262335529;
+        Mon, 14 Dec 2026 07:32:15 -0800 (PST)
+Received: from [10.0.0.41] ([2001:1308:2636:dc00:b270:c094:9396:69b2])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b77b848b3dsm26515837b3.35.2026.12.14.07.32.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:32:05 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:32:01 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Seongjun Hong <hsj0512@snu.ac.kr>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] iommu/io-pgtable-arm: align next walk address to
- large page size
-Message-ID: <ayAL8U98ZlW3hDkT@google.com>
-References: <20261026-iommu-arm-fix-missing-dirty-pages-v1-0-115b6b1cc0f5@snu.ac.kr>
- <20261026-iommu-arm-fix-missing-dirty-pages-v1-1-115b6b1cc0f5@snu.ac.kr>
+        Mon, 14 Dec 2026 07:32:15 -0800 (PST)
+From: Daniel Drake <ddrake@baylibre.com>
+Date: Mon, 14 Dec 2026 11:32:10 -0400
+Subject: [PATCH v2 1/2] arm64: dts: amlogic: meson-sm1: Fix the NPU
+ interrupt
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261026-iommu-arm-fix-missing-dirty-pages-v1-1-115b6b1cc0f5@snu.ac.kr>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-vim3l-npu-dts-v2-1-5d6f92845a08@baylibre.com>
+References: <20261214-vim3l-npu-dts-v2-0-5d6f92845a08@baylibre.com>
+In-Reply-To: <20261214-vim3l-npu-dts-v2-0-5d6f92845a08@baylibre.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Daniel Drake <ddrake@baylibre.com>
+X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_073210_207268_829C559D 
-X-CRM114-Status: GOOD (  21.13  )
-X-Spam-Score: -14.2 (--------------)
+X-CRM114-CacheID: sfid-20261214_073216_757805_9C114901 
+X-CRM114-Status: GOOD (  10.25  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,66 +106,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Oct 26, 2026 at 01:36:43PM +0000, Seongjun Hong wrote:
-> Align down walk_data->addr before the increment by page size to prevent
-> the missing dirty pages on IOMMU_HWPT_GET_DIRTY_BITMAP ioctl.
-> 
-> As Commit e21952d72b47 ("iommufd/iova_bitmap: Ensure that iova_bitmap_set()
-> handles the full IOVA") mentioned, the requested iova range can begin in
-> the middle of the large page (e.g., 2MB page block). So incrementing walk
-> address by large page size (e.g., 2M) could bypass next dirty'd small pages.
-> 
-> Fixes: 4fe88fd8b4ae ("iommu/io-pgtable-arm: Add read_and_clear_dirty() support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Seongjun Hong <hsj0512@snu.ac.kr>
+On SM1 the NPU interrupt is SPI 186, as confirmed in the Khadas VIM3L
+vendor device tree (mesonsm1.dtsi in khadas-vims-5.15.y).
 
-I believe the fix is correct, but I wonder if it is better to pass the
-IOVA to the visit() function instead of computing it twice.
+Override the interrupts property accordingly. This fixes interrupts on
+the SM1 NPU and allows NPU jobs to run to completion on Khadas VIM3L.
 
-Otherwise:
-Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Fixes: 18b542e544d3 ("arm64: dts: Add DT node for the VIPNano-QI on the A311D")
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Daniel Drake <ddrake@baylibre.com>
+---
+ arch/arm64/boot/dts/amlogic/meson-sm1.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks,
-Mostafa
+diff --git a/arch/arm64/boot/dts/amlogic/meson-sm1.dtsi b/arch/arm64/boot/dts/amlogic/meson-sm1.dtsi
+index 8f5b850b1774..dae336d5f820 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-sm1.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-sm1.dtsi
+@@ -587,5 +587,6 @@ &usb {
+ };
+ 
+ &npu {
++	interrupts = <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>;
+ 	power-domains = <&pwrc PWRC_SM1_NNA_ID>;
+ };
 
-> ---
->  drivers/iommu/io-pgtable-arm.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
-> index 476c0e25631a..01c3f9cd5d9c 100644
-> --- a/drivers/iommu/io-pgtable-arm.c
-> +++ b/drivers/iommu/io-pgtable-arm.c
-> @@ -821,7 +821,7 @@ static int io_pgtable_visit(struct arm_lpae_io_pgtable *data,
->  		return ret;
->  
->  	if (iopte_leaf(pte, lvl, iop->fmt)) {
-> -		walk_data->addr += size;
-> +		walk_data->addr = ALIGN_DOWN(walk_data->addr, size) + size;
->  		return 0;
->  	}
->  
-> @@ -868,7 +868,9 @@ static int visit_dirty(struct io_pgtable_walk_data *walk_data, int lvl,
->  		return 0;
->  
->  	if (iopte_writeable_dirty(*ptep)) {
-> -		iommu_dirty_bitmap_record(dirty, walk_data->addr, size);
-> +		u64 iova = ALIGN_DOWN(walk_data->addr, size);
-> +
-> +		iommu_dirty_bitmap_record(dirty, iova, size);
->  		if (!(walk_data->flags & IOMMU_DIRTY_NO_CLEAR))
->  			iopte_set_writeable_clean(ptep);
->  	}
-> 
-> -- 
-> 2.43.0
-> 
+-- 
+2.56.1
+
 
