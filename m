@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7AA606B5B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4FDF606BF93
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wqR3xOG8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnDeh1Lv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aCEiHnjt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIjLC7iy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,54 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cs1zFd01PKM2857d4QAz1eHHW6W5Jtys9xgjllLJpAE=; b=wqR3xOG8Uhv+kJMo3/geoWWLGb
-	qMCgYb7zsYluuH0b3VStCQSSzCusO7S2cHMjojRcE4tbwLcab/PPVvOPp/80YlEMLHym6CtRu0yo3
-	YIKSQ8ixTKM7rG8wivR5IpkQT1tXrzGnFh5tuuVM5PyDHv6F1hLNWr7ISqVh5lOJzXG6GDF+3tVBV
-	m9Kl5KOQGBTWkqjYmo58sd4iIFpOjXEzGm2aJ90qP3UhwLc73UsD71dgOfgHWBVsYMgq8IZcLNGof
-	rZrIKT/vJCLvu7a995qlq4Iwsv7Esrr1ApohexZya7j6m4RLep4mT5S0dBKV6s1/utOhUOr0xLZGH
-	RaSbPAJA==;
+	bh=DIg472nG3wynBKP4ERMHPmFt/tBlsr8birYxWosKRqA=; b=aCEiHnjt524Nto90f6ZsQZtLja
+	zSybji/YQ2VbsBfh61PTw71NZJUeud1/H8l4mX3TqYahs4Jhx0AlDEanMION7HGAeRNa9fHcDvkTm
+	ZDBKKLFrh/NuQs8foc5f+VdErNdtnpqBaLreH+hDR7GTQ9aoTqybB9yIdJmfqHi4nQyxNQPS6k+Op
+	m8mTfqV9Hh19qbYq5w7Uegfai8M/NS9/8oBmspyZEMQyeNrxJkBeo4EGeXp26f6vl2rP2WgOLgLnp
+	PMmPrI5jz2C62ImNxanNr6wDHxK5MQIfULC1sYynNEAsj/kQR+Zsat4zijPxxckchxDXFYK6HqZTD
+	zmeZO7qQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22f-00000006oTb-3BBn;
-	Mon, 14 Dec 2026 09:08:21 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd22g-00000006oV5-2CYa;
+	Mon, 14 Dec 2026 09:08:22 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22L-00000006nnu-1FOl;
-	Mon, 14 Dec 2026 09:08:01 +0000
+	id 1xd22N-00000006nu0-0fnp
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 09:08:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D6DDC439DC;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8BF61F01D7E;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 60B8761EE1;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0D01F01D63;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=cs1zFd01PKM2857d4QAz1eHHW6W5Jtys9xgjllLJpAE=;
+	s=k20260515; t=1797239282;
+	bh=DIg472nG3wynBKP4ERMHPmFt/tBlsr8birYxWosKRqA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EnDeh1LvFyG9Ya9DaDNpaZwnexIKTDNst9uD5Bo53AA1kAVqgDa37MzolFm8QH4MO
-	 0QV/SO2s/U4kymRUcBCawOhc5qkfEbo/hLFLGyvgz04crOo1uTKtsTSUs1M8dQRN90
-	 +Fv10gE2FhdKbf4kiNDZEbMj2QJ/h+c1e1UBiJFKJn2aAV/zVbSZWRSgVQNJnKmu6K
-	 BCFwsIbF+ybrf3LUOPNZNszt0iJkMzWEm+Mn8iaRVeB4+t+6PxsY9t6Z5Pqrd7GZ+z
-	 QE52kMP9yi9eJ7+7ZsHvtsqpsURNVJor3KNVzKixzm8CxyyesLJ7MKfy9h+DXFgUuV
-	 GlJ00/EmWUpOg==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+	b=RIjLC7iyPGeehAC7MnMAPj58JQ11IybU8/f2/7ghxT8s77PFiLkWTmhQapD4q3m4o
+	 Htarns5dGSiu7DunqEiuqNlcmvdQ6+MqcMj6XSoP+SapJ59YRNyiJ8dceCMSb4Q3oY
+	 rrHUfZ9Lt3xmnTM74fCUVMDyRmncQ6521Ifi8xQOf3T7KYIxlugDUZa965z8+trdHG
+	 vL6UWOg4IHlJepgHPl5gDsvwsMEajaL+c5N8nhFPXwtTsF0EMJii4WXJ2O0BbL43s8
+	 k4h0HEvkAkEBSsz8LOB51funLKJx4+sld56y3WmIiXvZTg6h23Rft4NB5WKS3mD2WW
+	 VXN5XjAwMjr6w==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, David Airlie <airlied@gmail.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
-	Kevin Hilman <khilman@baylibre.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
- drm_bridge_add()
-Message-ID: <20261214-chivalrous-cherubic-parakeet-cc23b0@quoll>
-References: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Samuel Holland <samuel@sholland.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	linux-media@vger.kernel.org, linux-sunxi@lists.linux.dev, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>
+Subject: Re: [PATCH] media: sun8i-di: manage the m2m device lifetime with
+ devres
+Message-ID: <20261214-rough-sapphire-kingfisher-228b69@quoll>
+References: <20261212092742.2752613-1-haojiang@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212092742.2752613-1-haojiang@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,73 +80,92 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:02:10 +0800, Yuanfu Xie wrote:
-> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
-> driver private data: drm_bridge_add() runs at
-> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
-> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
-> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
-> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
-> ->priv is NULL until the assignment.
+On Sat, 12 Dec 2026 17:27:42 +0800, Hao Jiang wrote:
+> deinterlace_remove() frees the m2m device before the interrupt handler is
+> unregistered:
 > 
-> drm_bridge_add() links the bridge into the global bridge_list and
-> releases bridge_lock before it returns, so from that point a concurrent
-> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
-> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
-> priv->drm with no check in between; an atomic_disable() would likewise
-> read priv->compat.  A callback that runs while ->priv is still NULL
-> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
-> dies in the oops.
+> 	v4l2_m2m_release(dev->m2m_dev);
+> 	video_unregister_device(&dev->vfd);
+> 	v4l2_device_unregister(&dev->v4l2_dev);
 > 
-> A v7.3 KASAN kernel with the unmodified driver, with a test module
-> looking the bridge up from another CPU and calling get_modes() inside
-> the window held open by a kretprobe for 1000 ms:
+> v4l2_m2m_release() is a plain kfree() of struct v4l2_m2m_dev. The handler
+> installed by devm_request_irq() in deinterlace_probe() stays requested
+> until deinterlace_remove() returns and the driver core runs
+> devres_release_all(). An interrupt delivered in that window reaches
+> deinterlace_irq(), whose first statement is
 > 
->  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->  Read of size 8 at addr 0000000000000038 by task repro/81
->  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000038
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 	ctx = v4l2_m2m_get_curr_priv(dev->m2m_dev);
 > 
-> No in-tree caller reaches this bridge inside the window: the CVBS
-> bridge's consumers are created later in the same probe
-> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
-> becomes reachable through atomic commit paths only after
-> drm_dev_register().  The window itself is two statements of probe
-> time; the report above was produced by an out-of-tree, root-loadable
-> test module that looks the bridge up and calls get_modes(), with a
-> kretprobe widening the window for testing.
+> and v4l2_m2m_get_curr_priv() takes
+> spin_lock_irqsave(&m2m_dev->job_spinlock) on the freed object. The window
+> does not depend on userspace using the device: the m2m device is
+> dereferenced before the if (!ctx) check, so one interrupt during removal
+> is enough.
 > 
-> Assign ->priv before drm_bridge_add() so that the bridge is only
-> published once its private pointer is set.
+> The KASAN report below was captured on 7.4-rc6 in QEMU, and the same
+> report reproduces on current mainline (07aa4b02beee). Without the patch
+> it reproduces in 3/3 runs on 7.4-rc6; with the patch applied the same
+> test produces no report in 1/1 run. The faulting address is 0x230 bytes
+> into the freed kmalloc-1k object, i.e. the lockdep map of job_spinlock
+> (job_spinlock is at m2m_dev+0x218), and the allocation and free stacks
+> point at v4l2_m2m_init() from deinterlace_probe() and kfree() from
+> deinterlace_remove().
 > 
-> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Create the m2m device before the interrupt is requested, and release it
+> through devres instead of explicitly in remove(): call v4l2_m2m_init()
+> before devm_request_irq() and hand v4l2_m2m_release() to
+> devm_add_action_or_reset(). Devres actions run in reverse order of
+> registration, so the IRQ action installed afterwards is released first
+> and v4l2_m2m_release() runs only after the interrupt handler has been
+> removed. The explicit v4l2_m2m_release() in deinterlace_remove() is gone,
+> and so is the err_video rollback path that only existed for a
+> v4l2_m2m_init() failure: devm_add_action_or_reset() also releases the m2m
+> device when probe fails after it has been created. No explicit
+> free_irq()/devm_free_irq() is needed, so the IRQ stays owned by devres.
+> 
+> Fixes: a4260ea49547 ("media: sun4i: Add H3 deinterlace driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> the meson modules built from the unmodified v7.3 sources and bound to
-> stub platform devices (no Meson hardware in the guest): a test module
-> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
-> and called .get_modes inside the window held open by a kretprobe for
-> 1000 ms after drm_bridge_add(), producing the report above in 3/3
-> runs.  With this patch applied, the same flow gave no report in 1/1
-> run and the callback returned normally.  The probe order is the same
-> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
-> is clean once the submitter's Signed-off-by line is added.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_LOCKDEP=y and CONFIG_DEBUG_SPINLOCK=y. The sun8i-di module under
+> test was unmodified; only the test environment was added (a stub
+> platform device supplying MMIO, IRQ, clock and reset resources). In the
+> test environment only, the removal window was widened with a kretprobe.
+> Without the patch the KASAN report appears in 3/3 runs on 7.4-rc6 and in
+> 1/1 run on mainline. With this patch applied the same test still opens
+> the window and still injects the fake interrupt after
+> v4l2_m2m_release(), but no KASAN report and no warning appears and the
+> unbind completes normally (1/1 run on 7.4-rc6). A run without widening
+> also hit the same report once. A reproducer is available privately on
+> request.
 > 
-> A reproducer is available privately on request.
+> [    9.144889] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.144907] Read of size 1 at addr ffff88800bacea30 by task repro/81
+> [    9.144964] Call Trace:
+> [    9.144971]  <IRQ>
+> ...
+> [    9.145157]  _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.145234]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [    9.145296]  deinterlace_irq+0x27/0x210 [sun8i_di]
+> ...
+> Allocated by task 82:
+> [    9.145942]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [    9.145983]  deinterlace_probe+0x41d/0x5e0 [sun8i_di]
+> ...
+> Freed by task 92:
+> [    9.146238]  kfree+0x31f/0x500
+> [    9.146249]  deinterlace_remove+0x3a/0x60 [sun8i_di]
+> [    9.146278]  unbind_store+0xac/0xb0
+> ...
+> [    9.146352] The buggy address belongs to the object at ffff88800bace800
+> [    9.146352]  which belongs to the cache kmalloc-1k of size 1024
+> [    9.146361] The buggy address is located 560 bytes inside of
+> [    9.146361]  freed 1024-byte region [ffff88800bace800, ffff88800bacec00)
 > 
->  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
+>  drivers/media/platform/sunxi/sun8i-di/sun8i-di.c |   27 ++++++++++++----------
+>  1 file changed, 15 insertions(+), 12 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
