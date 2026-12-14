@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC3F606F0C3
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775E7606DF27
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LFie+lTK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4n5MAU8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aBmTxxuB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbfazFNi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,52 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gC6maBNKBUG8biKyTDpCqMzyGtYVSHPRMv6bgWjDp/0=; b=LFie+lTK2oxkE+dRukE7u5xwHA
-	MytWoCWIWQep00VK5SKRJS2JWwh3NbAOREmqlR6GO3VUZoCMvyaXRYhQc+Lit08loMpEsL40USA8m
-	PK+1j2cpY0xJBLW17KCKgDXY9NwlQo+Fa9Gx4tFDKHs5DXge34x3rnEy6SYXuFoutlswkJciks3GB
-	lPJa7AU4hFtlLOyRErMUeR+jbxtKp0yU/L1OSZEYYz4GJN/lngwQ42zR4nHQkLPDfiLJSgqiVVJK2
-	rS+y8RWCC2zcrSXdTkNqX77y9Qf8J0oE7X0QLJ11lmF9aVOdyk+nt8oRCHdlxEGXWdoFg/rBMQmAU
-	QyoHE5hg==;
+	bh=+HcOzHWKAXD29XFIKx7JP8fyqTjKyu5Em8d8mPggAqU=; b=aBmTxxuBZ6pGK2Pa4W4z210z4H
+	1bBYL4RGALGvo1kmSq9LdiiaGCWjijRy9/nhKxtK2pUcPKD5c2HtG4KSMqDIJAqkRz9ZlXTqhas4P
+	Voq/rcugBnNrW2yRGMTUOg900yLpXojYeOAK9KlXo+2omyigMmeQQiaXxAfAQQYcsENDNzVffBJJJ
+	0tr+H2xhNocpsIiqVEoBIhfN6v4q8wh7FgfXIqbBplPrulfT3kDrSkzYtlvlrKtGJ1VihG1kozLCI
+	+K2E/XY707OytpjGUrHEaR9BvjJaVIR9HhAtT4YAw95DxSq/Cfb88515gcm3Zac/av8m2gCoSblmB
+	axtMC1hw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd23G-00000006peQ-0ihg;
-	Mon, 14 Dec 2026 09:08:58 +0000
+	id 1xd23G-00000006pfA-3J6D;
+	Mon, 14 Dec 2026 09:08:59 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22S-00000006o0r-2Iz3
+	id 1xd22S-00000006o2E-2g27
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 09:08:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9437D45317;
+	by sea.source.kernel.org (Postfix) with ESMTP id 94BC645353;
 	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8A51F02838;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C409D1F02839;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239283;
-	bh=gC6maBNKBUG8biKyTDpCqMzyGtYVSHPRMv6bgWjDp/0=;
+	bh=+HcOzHWKAXD29XFIKx7JP8fyqTjKyu5Em8d8mPggAqU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F4n5MAU8t236Ed09VJvQAJ4GO7bGsimK67BWQlKhcF14SjnADm9HXPYNNuYm0q/Uy
-	 8X+7ISgVZ7gWKwHbNaUxKUElyydN7KIZslSBTUuxHMpklH8Zb4CDqUFjBd0ksr8lTN
-	 f5zWQ2FqMEOwWBpzf5LIWjpCE5OYmqm7mdO6CObIjgv0uc0ez541kSh7aPdryfytLt
-	 DGYlPCvnICoZJjb+WnmRJ/gC3t14U/5jbClBeRyGoLEAALZCAKQ+vAYW43yxgq+s1C
-	 gmWP8zkr1Bg/ALLMpdNNWS7PojJ5uY8OBUgJ2ew18dy68NrqE3s+ORuSjl+35uSiP8
-	 SdMqTtcFJpwhg==
+	b=BbfazFNi70K/NGg3lkLfN40B62PrZPN+/5wqEAtCfFSKxUkxcR/v5jqklGRGPZLB1
+	 /i/PfzDRW+8xQ3jmZhn+5/jNFFCw1mAVEHOQKOS8AdhVuLjfPbDKxJ+7fOFycEeC1O
+	 sdCjlsIC2GkXeZqpTQKbRgyFF8TWbQfpovLfyHieIbEeuZStVp4nfNQAdQ8Aa+qAeV
+	 2iXu5qlLwxpf8njKiX32wQznoDp3HnKRwoz8fDdUlKJFfCde0giJBR3qV3KAe4hPwx
+	 a10nkIeL4vDiZ9ibd6kc3C8oHO8CBbTAb4meZnD83ioQvfp5MGM7DETnBppH5whXKb
+	 pcXLewS0Bt8Eg==
 Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org, 
-	stable@vger.kernel.org, Masahiro Yamada <yamada.masahiro@socionext.com>, 
-	linux-arm-kernel@lists.infradead.org, Kunihiko Hayashi <hayashi.kunihiko@socionext.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Frank Li <Frank.Li@kernel.org>
-Subject: Re: [PATCH] dmaengine: uniphier-mdmac: init channel before
- requesting IRQ
-Message-ID: <20261214-whimsical-marten-of-enhancement-3b7cd0@quoll>
-References: <20261212044239.2937843-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Paolo Abeni <pabeni@redhat.com>, 
+	Steen Hegelund <Steen.Hegelund@microchip.com>, netdev@vger.kernel.org, 
+	Daniel Machon <daniel.machon@microchip.com>, linux-kernel@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, UNGLinuxDriver@microchip.com, 
+	Quentin Freimanis <quentin@q-lab.dev>, linux-arm-kernel@lists.infradead.org, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org, 
+	"David S . Miller" <davem@davemloft.net>
+Subject: Re: [PATCH net] net: sparx5: set up the injection timer before
+ register_netdev()
+Message-ID: <20261214-groovy-bumblebee-of-bloom-0e4861@quoll>
+References: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044239.2937843-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,73 +82,73 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 12:42:38 +0800, Yuanfu Xie wrote:
-> uniphier_mdmac_chan_init() calls devm_request_irq() for the channel
-> interrupt (drivers/dma/uniphier-mdmac.c:365, master 07aa4b02beee)
-> before mc->reg_ch_base is assigned (:371) and before vchan_init()
-> initializes mc->vc.lock (:375).  __setup_irq() puts the new action on
-> the shared action chain and enables the interrupt line before it
-> returns (kernel/irq/manage.c irq_startup() and *old_ptr = new), so an
-> interrupt asserted on the line while devm_request_irq() is still in
-> progress runs uniphier_mdmac_interrupt() with mc->vc.lock all zeros
-> and mc->reg_ch_base == NULL.  The handler takes spin_lock(&mc->vc.lock)
-> unconditionally (:182) and then reads mc->reg_ch_base +
-> UNIPHIER_MDMAC_CH_IRQ_DET (:184), which dereferences address 0x1c.
+On Sat, 12 Dec 2026 12:41:29 +0800, Yuanfu Xie wrote:
+> sparx5_register_netdevs() publishes each port netdev with
+> register_netdev() and only then calls sparx5_port_inj_timer_setup(),
+> which runs hrtimer_setup() on port->inj_timer.  register_netdev()
+> releases the rtnl mutex before returning, so once it has returned the
+> netdev is visible and the port can be brought up and used from
+> userspace while the hrtimer is still all zero: port->inj_timer comes
+> from the zeroed netdev private area and nothing else initializes it.
 > 
->  BUG: kernel NULL pointer dereference, address: 000000000000001c
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->  CPU: 1 UID: 0 PID: 83 Comm: sh Tainted: G           O        7.3.0
->  RIP: 0010:uniphier_mdmac_interrupt+0x3f/0x250 [uniphier_mdmac]
->  CR2: 000000000000001c
+> In that window, a transmit that fills the injection queue hits the
+> QS_INJ_STATUS watermark in sparx5_inject() and calls
+> hrtimer_start() on the uninitialized timer
+> (drivers/net/ethernet/microchip/sparx5/sparx5_packet.c:223).  On a
+> kernel without CONFIG_DEBUG_OBJECTS_TIMERS this dereferences the NULL
+> timer->base in hrtimer_start_range_ns() and oopses; with debugobjects
+> enabled it reports "ODEBUG: assert_init not available ... object type:
+> hrtimer hint: 0x0" and fixes the object up with a stub timer.  The
+> watermark path is only taken with manual injection (fdma_irq <= 0,
+> e.g. no "fdma" interrupt in the device tree).
+> 
+> Trace from a v7.3 QEMU guest with CONFIG_DEBUG_OBJECTS_TIMERS=y,
+> running the unmodified sparx5 driver as an out-of-tree module: a
+> kretprobe held the probe for 2 s right after register_netdev() while
+> a packet generator drove the xmit path during the hold, and the
+> following appeared in 3/3 runs:
+> 
+>  ODEBUG: assert_init not available (active state 0) object: ...
+>  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, CPU#1: kworker/1:2/58
 >  Call Trace:
 >   <TASK>
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   ...
+>   debug_object_assert_init+0x1c2/0x250
+>   hrtimer_start_range_ns+0x34/0x110
+>   sparx5_port_xmit_impl+0x681/0x6e0 [sparx5_switch]
+>   dev_hard_start_xmit+0xd5/0x3a0
+>   sch_direct_xmit+0x182/0x420
 >   </TASK>
 > 
-> mc is one of the channels of mdev, which comes from
-> devm_kzalloc_flex() and is zeroed, so both fields are zero during the
-> window.  Some channels share a single interrupt line and every channel
-> line is requested with IRQF_SHARED, so an interrupt asserted on such a
-> line during probe hits the window.
+> Move sparx5_port_inj_timer_setup() in front of register_netdev().  The
+> setup only takes the timer address and a static callback, so it does
+> not depend on anything register_netdev() does; the failure path is
+> unchanged because a timer that has not been started needs no
+> cancellation.
 > 
-> uniphier_mdmac_chan_init() only depends on mdev, mdev->reg_base and
-> mdev->ddev, all of which are ready before it is called, so initialize
-> mc->mdev, mc->reg_ch_base, mc->chan_id, mc->vc.desc_free and call
-> vchan_init() first, and request the IRQ last.  If devm_request_irq()
-> fails after vchan_init(), the channel has not been registered with
-> dma_async_device_register() yet, so no additional rollback is needed;
-> irq and memory are released by devres as before.
+> Found by a static analysis of probe() ordering in network drivers.
 > 
-> Fixes: 32e74aabebc8 ("dmaengine: uniphier-mdmac: add UniPhier MIO DMAC driver")
+> Fixes: f3cad2611a77 ("net: sparx5: add hostmode with phylink support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep,
-> CONFIG_UNIPHIER_MDMAC=m, with the driver module built from unmodified
-> sources.  The natural window is only the few microseconds between
-> __setup_irq() and the assignments above, so the test widens it: a test
-> module arms a kretprobe that busy-waits 3 s in register_irq_proc (the
-> tail of devm_request_irq()), a stub module registers a platform device
-> named "uniphier-mio-dmac" backed by a reserved RAM page so the driver
-> probes, and another stub raises a private virtual IRQ from process
-> context on a second CPU while the probe thread is held, as an asserted
-> interrupt on the shared line would.  With the unmodified driver the
-> handler crashed as shown above in 6/6 runs.  With this patch applied,
-> the handler ran through the same window without an oops in 1/1 run;
-> the injection stub itself produces two unrelated warnings in this
-> setup (kernel/irq/handle.c:214 "handler enabled interrupts" and
-> entry-common.h:292 "syscall left IRQs disabled"), which are absent
-> without the stub.  The order is unchanged on master
-> 07aa4b02beee, where the patch applies; checkpatch --strict is clean.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN, lockdep and
+> CONFIG_DEBUG_OBJECTS_TIMERS=y, with the sparx5 driver built from the
+> unmodified source as an out-of-tree module, bound to a test platform
+> device with a hand-built device node and stubbed memory-mapped
+> registers.  A kretprobe held the probe for 2 s right after
+> register_netdev() and a packet generator drove the xmit path during
+> the hold: the ODEBUG report and the WARNING above appeared in 3/3
+> runs.  With this patch applied the same test gave no report in 1/1 run
+> and the injection timer was only started after being set up.  The
+> natural window without the kretprobe hold was not attempted.
+> checkpatch --strict is clean apart from a false-positive unknown
+> commit id warning for the Fixes: tag.  The order is the same on master
+> b3b75d4f18c4, where the patch applies.
 > 
 > A reproducer is available privately on request.
-> 
->  drivers/dma/uniphier-mdmac.c | 10 ++++------
->  1 file changed, 4 insertions(+), 6 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
