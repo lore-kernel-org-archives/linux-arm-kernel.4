@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670DD606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D5B606A33F
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 05:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CNufzM9B;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdhLCAG/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hSBZNkz/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiTqMLl4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,96 +14,87 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ralv9dGVbGSaD3WqGSD3JQ/Oxd0LbItpNQNoYcLVbKc=; b=CNufzM9Btus9tCvVImt0PXs+R4
-	MvXINsOaK9kvY/sDUK/G5Fiu4xFRk0/mA6HYKYOvaUPE51XZW8kdwynuE0GLWewG4bIYvS1nfw5N7
-	oDLMXVHFm5aPq5mNNNUG70c4MVlZpMzDcVFncbaE4acoUrbIYtk1/qOjZpU9Bz7scDAgX/H/4+SpX
-	/E3AAy8mJL5snf35xx2fYKrLBK7omX3nVNPsuY8zHW4c5TQiFen00f4hgUYWjgDFHGIco4wPGW1Kt
-	9ppPDlbhVLOUwyhyfXKM/W+de1ev7FrgXq0soOmeAQsEyNlZMZWjqdJb5jgs+C/bqScgv9B/MFmpn
-	vLmXl5Uw==;
+	bh=QRyJ8A7fL1PlzFN1CiYHLVqaP3TyUEsUAcYNMFwA1KI=; b=hSBZNkz/Vwyxz2CaJKfPARPCtC
+	xUBxNg+imUC19fqxZMmK84qN0oYB9P8tztw+sy0/neDbICt+M82ZKHoFtcXyHXmJdG4PsEOYkb2tl
+	padltjwmTvNias3zKVI+g1MhDR/SNg1rIBFBjX+OGbQvlnTN5aohE1S4EyRvOiYCMUuluZQu4AMJ5
+	aEN2lPEBd7L8gmLHpcMho9fIDOHEu5I+KBd31y+aWbt9d8NXTf1dLIRrhU9mcbhDOJlWAoJLOrIEM
+	jXaiNfE4l7pSkdV6AL6U90uXeQIybV6W5EmgYDnEddzaXsZNK1gK4qs0ivPdlsNUsELhE2ebV0KFB
+	4jupZR3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcyGG-00000006DoC-3xLi;
-	Mon, 14 Dec 2026 05:06:08 +0000
+	id 1xcyGJ-00000006DtB-1nTE;
+	Mon, 14 Dec 2026 05:06:11 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcyGA-00000006Dld-1KjC
+	id 1xcyGH-00000006Doe-1GFf
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 05:06:02 +0000
+	Mon, 14 Dec 2026 05:06:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 15EDA44D98;
-	Mon, 14 Dec 2026 05:06:02 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0E1A444F99;
+	Mon, 14 Dec 2026 05:06:09 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797224761;
-	b=10WbiQFcw1B++hNOpD8XxeBN0hmSIThxzh6RpnOsRlEkq2FmivZ+k88iG/2XcfZ8I3nj
-	 JRUx94s5YG/NN98RsotCdA5hAi8Y3IQTU3sMZP8hjopJTNAmcbkCVpVhPTrWSQYMoYZqD
-	 5+4gFo7/WKv8ZtQhwqDxYbpV34vgD86tINa19+EaNJNW6tuLbszjTtyekBprktqUnnxYC
-	 VQBbcLPmhvCMIoJ+htL1Ja6Qwh1KjFiE9fnvcXbfJiZcEHJI/UAck2W5Ae6jwRP8Pem3I
-	 wiWlNrLESsywhkS/Cs/4nR21ol/ofz71dZo9+ThlhjJG/yFighByJxuuoFOQn/3ZJiA==
+	t=1797224768;
+	b=Y2cvw8KSo9NJf+eaaQIkmgu/5YBCO3G6N3cb8tqNwCPaUsvieMlQI04LVG2xQvqhXihQ
+	 DAgjcBSJY4hr9PAgHFWHD3ZDkxfsEOl8Mo8BAzLnmM40hVOTJ2gMCjHM8Nnese8BNr1TA
+	 mZWB0sowqO9zyc/UFmMuSDgXVF+OaPVTmmWzKu2/63gVzV9e+oCdNSkIkVhlLeFaDhpm1
+	 G3S6tG4Ot6vje802Eyvgo9g2RjHEpJrwZ3J5CCumSyuEooRfrtIoGJ+rK5+Qdme/qcn/2
+	 NhnoNgNpxr2MaYy7N+xaEt5ihkN5ijY/UFx8TqlW8N6SEyISdoYquysMFuqj7SPKD4w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797224761;
+	c=relaxed/relaxed; t=1797224768;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ralv9dGVbGSaD3WqGSD3JQ/Oxd0LbItpNQNoYcLVbKc=;
-	b=r76LUOTqLl3Z5qwdfDytZvg8rsqEZeWBWmTu39QKqyJREYXk+JKc+d1Ui15jf79hXeIx
-	 K1t6WWMDGd507olH7Cwhcf/+S8csaE7s3sf3JgofKhQUC4PgcGi3zIchO8cWJENIfNzpP
-	 el3hWSlNpjWdH2wFgRhOJYR/ohUQB2ZdVoJk7TGpOGjjcSWKABolkAy5h5zJlGW6hTTYx
-	 hvouuYqSyArDOWT4h6Tq6RZasntW7UiZejdoBSc/v/EMITwjCzOjkwOGfDmspiQtN5s/S
-	 4qdh9IoMDJc1KVjAcjbd65fPHZsNRCrzZJua01GJzJ23a7o3SsWBhHLdBjCWlwvUdtg==
+	bh=QRyJ8A7fL1PlzFN1CiYHLVqaP3TyUEsUAcYNMFwA1KI=;
+	b=a7xMngpDoz+JSQekaxdUmKQF3X6/HRY/TvPZeWojEpgvLtinDWitPViNOC0gUkkjTI/Q
+	 29g6y6USnnwdqAsUKXTNtWlwSJ59PctDXv6ZTp1kFsx+NirwUlUZt1i/UqBAxmzWhFcOp
+	 gWpAHkmYIVl0wbdovci01wm31o8ziQb5KPtZljsaQgh6uOPNqXKS1OJ7SWEr/JM5idE0a
+	 QP4+woJwSSPSuLiavZ1xAwRz6mSWWqvQxtgGvUaQ+0BbybAmlub6gMneIzhbCJFuieblw
+	 jKGZLUT9OY0AujiP4c8a36b4pns4NoZyfuUk1qQHa4mtgdoUnYnyIL4SSr6snfc5j+g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 751B71F01567;
-	Mon, 14 Dec 2026 05:05:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 003841F01D7E;
+	Mon, 14 Dec 2026 05:06:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797224761;
-	bh=Ralv9dGVbGSaD3WqGSD3JQ/Oxd0LbItpNQNoYcLVbKc=;
+	s=k20260515; t=1797224768;
+	bh=QRyJ8A7fL1PlzFN1CiYHLVqaP3TyUEsUAcYNMFwA1KI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GdhLCAG/jnlmH5oPRNPiS7ndH+1NzVtqPM/HxYpL+3giDlbe7PabcYO26Glpginom
-	 ngrOuXCUrti8O5hmwic9klsbyT6HhJ4bTKp9vS1RE9xaVa0G2PXNmrcx9YTustTNsQ
-	 siCpMlpsJts/gZulaAJix8/1I0YJK0rh6AAS/kQVyZSk2Da7sxqB9GCHdyQQ33j8Kf
-	 yGK2G+dCpTNFMb9gl+1fQo4yXHtCQ/ttqLx46nwo2f1KYpluhRrmSHILQvlrsgYDkK
-	 xVicGILfdxqVTXTuAAzYsxIHswiOhC2kJ58WSrpsLilyO8NyKvHg/shBuWOt9+zziS
-	 Cch/vtr32VsUQ==
+	b=oiTqMLl4Je79Sksb5zWjBkLAm+LeRnO2jGL1GNBYEhDZq5awwMTr8jgxCEfyIVwtI
+	 gGEsCNYYfF401C5UyuFrM6Po+yVg+eCER1QdhhjO84+0fVl2t4X9TfB5EU1DIg+Ja+
+	 7pd6H0My8oIf2kPm4LtdGf/ILgp8WZE1mG6Y73cdBekGcesVXfQlY6hv2pbvMCGqcJ
+	 jfzRfEiRfWvoDLpt8hew8E0/p/5hNntlfk0Wfl0NduigXezMMCL8Psw3rUlwolWaCN
+	 wuKjE+V9u9lUAXR5q6b2gEwrDTmOzAsHk+vfwZL5bVAlysCcjMhvSDswO33LpMyKXj
+	 g0zIm1vY9ujmg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EB54E53954;
-	Mon, 14 Dec 2026 05:05:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7A58B53958;
+	Mon, 14 Dec 2026 05:06:05 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 08:05:59 +0300
-Subject: [PATCH v11 04/10] ARM: goldengate: Add support for the CS75xx SoC
- family
+Date: Mon, 14 Dec 2026 08:06:05 +0300
+Subject: [PATCH v4 2/3] hwrng: Add Cortina Systems CS7542 TRNG driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-cs75xx-v11-4-982af5114756@gmail.com>
-References: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
-In-Reply-To: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Russell King <linux@armlinux.org.uk>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Drew Fustini <fustini@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- Jason Li <jason.li@cortina-access.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- soc@lists.linux.dev
+Message-Id: <20261214-b4-cs7542-trng-v4-2-c713bc231b9d@gmail.com>
+References: <20261214-b4-cs7542-trng-v4-0-c713bc231b9d@gmail.com>
+In-Reply-To: <20261214-b4-cs7542-trng-v4-0-c713bc231b9d@gmail.com>
+To: Olivia Mackall <olivia@selenic.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-crypto@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224756; l=6178;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224764; l=7917;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=ojUzksXJ5WWKBj4NIRCe/aVFdoXCvJldyi5E0xrRuhs=;
- b=fEgOOkCFZ9i4wbPRcvmuIlrGwMctPeR+qHg49V6ir3hR8HdGYxKncnmI9dobySeeVDp2pofAy
- CO6hNWUQiehB46Km7fbTYPne506ojME1yfgPBMNNT7rNO7ghf1Ggsjq
+ bh=WS/iuylYNJjKI3JpqyYQqck9EHqNFY363Fe0ScQOTZY=;
+ b=XR2JSqH+JeCbLA+CBD6+PPn9C2TEeZnHrxTDBNruxLYX+B33yDjida7rk0CEBUVHFHQw8NRv3
+ ksgK8Uj7eLADMVjp2cIoM1OLtgyzGz7H17LU/60LSICbJtswJIIVyIb
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -131,180 +122,264 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-The Cortina Systems CS75xx ("Goldengate G2") are network processors
-with two Cortex-A9 cores, an SCU, GIC, the Cortex-A9 global and private
-timers and a PL310 L2 cache controller. The family includes at least
-the CS7522 and the CS7542; the CS7542 is used, among others, in the
-Securifi Almond+ router.
+Adapt the OpenWrt implementation to use a syscon regmap for the shared
+scratch bit. Bound polling and retain a pending request across
+nonblocking calls instead of entering a blocking poll when wait=false.
+Handle partial output and wipe the temporary data on error paths.
 
-Apart from the vendor this has little in common with the Cortina
-Systems Gemini (SL3516/CS3516) supported by mach-gemini: Gemini is a
-single ARMv4 FA526 with Faraday peripherals (FTINTC010, FTTMR010,
-FTGPIO010, a 16550 UART) built for ARCH_MULTI_V4, while the CS75xx is
-an ARMv7 MPCore whose UART, GPIO, interrupt controller and NAND
-controller are different blocks. It therefore gets its own directory,
-named after the Goldengate codename like in the vendor kernel. The
-Kconfig symbol, ARCH_CORTINA_ACCESS, covers the whole family and is
-named after Cortina Access, which last sold these chips and also makes
-the newer 64-bit parts.
+Retain the existing OpenWrt entropy quality setting of 512 for review.
+Hardware output smoke tests do not establish an entropy estimate.
 
-The generic DT machine is sufficient for the platform, so only the SMP
-bring-up needs code: the bootloader parks the secondary core in a WFI
-loop that polls a global software register, so boot it by writing the
-physical address of secondary_startup to the register named by the
-cpu-release-addr property and sending it a wakeup IPI.
+Restrict hardware reseeding to the documented CS7542 A1 revision, using
+identification bits read through the global syscon before registration.
+The vendor driver avoids ring reseeding on A0 for erratum 28891; its
+RTC/timer-derived nonce workaround is not a replacement entropy source.
+Propagate identification errors and reject unsupported revisions.
 
-The CPU is a Cortex-A9 r2p1, so select the errata workarounds that apply
-to that revision and can be enabled on a multiplatform kernel. The PL310
-is r3p1-50rel0 (CACHE_ID 0x410000c7), select the workaround for its
-erratum 769419 as well.
-
-Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- arch/arm/Kconfig                   |  2 ++
- arch/arm/Makefile                  |  1 +
- arch/arm/mach-goldengate/Kconfig   | 19 ++++++++++
- arch/arm/mach-goldengate/Makefile  |  2 ++
- arch/arm/mach-goldengate/platsmp.c | 72 ++++++++++++++++++++++++++++++++++++++
- 5 files changed, 96 insertions(+)
+ drivers/char/hw_random/Kconfig       |  11 ++
+ drivers/char/hw_random/Makefile      |   1 +
+ drivers/char/hw_random/cs75xx-trng.c | 200 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 212 insertions(+)
 
-diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
-index 0cc289a7184a..87ff65256481 100644
---- a/arch/arm/Kconfig
-+++ b/arch/arm/Kconfig
-@@ -391,6 +391,8 @@ source "arch/arm/mach-footbridge/Kconfig"
+diff --git a/drivers/char/hw_random/Kconfig b/drivers/char/hw_random/Kconfig
+index d3108991c251..1c6a3f9f89cb 100644
+--- a/drivers/char/hw_random/Kconfig
++++ b/drivers/char/hw_random/Kconfig
+@@ -648,6 +648,17 @@ config HW_RANDOM_QCOM
+ 	  To compile this driver as a module, choose M here. The
+ 	  module will be called qcom-rng. If unsure, say N.
  
- source "arch/arm/mach-gemini/Kconfig"
- 
-+source "arch/arm/mach-goldengate/Kconfig"
 +
- source "arch/arm/mach-highbank/Kconfig"
- 
- source "arch/arm/mach-hisi/Kconfig"
-diff --git a/arch/arm/Makefile b/arch/arm/Makefile
-index 573813ef5e77..21d7a443cf7a 100644
---- a/arch/arm/Makefile
-+++ b/arch/arm/Makefile
-@@ -187,6 +187,7 @@ machine-$(CONFIG_ARCH_DOVE)		+= dove
- machine-$(CONFIG_ARCH_EXYNOS)		+= exynos
- machine-$(CONFIG_ARCH_FOOTBRIDGE)	+= footbridge
- machine-$(CONFIG_ARCH_GEMINI)		+= gemini
-+machine-$(CONFIG_ARCH_CORTINA_ACCESS)	+= goldengate
- machine-$(CONFIG_ARCH_HIGHBANK)		+= highbank
- machine-$(CONFIG_ARCH_HISI)		+= hisi
- machine-$(CONFIG_ARCH_IXP4XX)		+= ixp4xx
-diff --git a/arch/arm/mach-goldengate/Kconfig b/arch/arm/mach-goldengate/Kconfig
-new file mode 100644
-index 000000000000..302e248419f6
---- /dev/null
-+++ b/arch/arm/mach-goldengate/Kconfig
-@@ -0,0 +1,19 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config ARCH_CORTINA_ACCESS
-+	bool "Cortina Systems CS75xx (Goldengate G2)"
-+	depends on ARCH_MULTI_V7
-+	select ARM_ERRATA_754322
-+	select ARM_ERRATA_764369 if SMP
-+	select ARM_GIC
-+	select ARM_GLOBAL_TIMER
-+	select CACHE_L2X0
-+	select CLKSRC_ARM_GLOBAL_TIMER_SCHED_CLOCK
-+	select HAVE_ARM_SCU if SMP
-+	select HAVE_ARM_TWD if SMP
-+	select PL310_ERRATA_769419
++config HW_RANDOM_CS75XX
++	tristate "Cortina Systems CS7542 random number generator"
++	depends on OF && HAS_IOMEM
++	select MFD_SYSCON
 +	help
-+	  Support for the Cortina Systems CS75xx (Goldengate G2) family of
-+	  network processors, such as the CS7542 used in the Securifi
-+	  Almond+ router. These SoCs have two Cortex-A9 cores with a PL310
-+	  L2 cache controller, a packet processing engine, PCIe, NAND and
-+	  the usual low speed peripherals.
-diff --git a/arch/arm/mach-goldengate/Makefile b/arch/arm/mach-goldengate/Makefile
++	  Support the Elliptic random number generator in the CS7542 SoC.
++	  Access the shared global control block through a syscon regmap.
++	  Provide polled reads through the hardware RNG framework.
++	  The module will be named cs75xx-trng.
++
+ endif # HW_RANDOM
+ 
+ config UML_RANDOM
+diff --git a/drivers/char/hw_random/Makefile b/drivers/char/hw_random/Makefile
+index 8fce2aa6cf7d..b7b5fdaa72f0 100644
+--- a/drivers/char/hw_random/Makefile
++++ b/drivers/char/hw_random/Makefile
+@@ -55,3 +55,4 @@ obj-$(CONFIG_HW_RANDOM_ROCKCHIP) += rockchip-rng.o
+ obj-$(CONFIG_HW_RANDOM_JH7110) += jh7110-trng.o
+ obj-$(CONFIG_HW_RANDOM_XILINX) += xilinx-trng.o
+ obj-$(CONFIG_HW_RANDOM_QCOM) += qcom-rng.o
++obj-$(CONFIG_HW_RANDOM_CS75XX)		+= cs75xx-trng.o
+diff --git a/drivers/char/hw_random/cs75xx-trng.c b/drivers/char/hw_random/cs75xx-trng.c
 new file mode 100644
-index 000000000000..b839201c9802
+index 000000000000..f8b175c2685e
 --- /dev/null
-+++ b/arch/arm/mach-goldengate/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_SMP)	+= platsmp.o
-diff --git a/arch/arm/mach-goldengate/platsmp.c b/arch/arm/mach-goldengate/platsmp.c
-new file mode 100644
-index 000000000000..d9285297bf67
---- /dev/null
-+++ b/arch/arm/mach-goldengate/platsmp.c
-@@ -0,0 +1,72 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/drivers/char/hw_random/cs75xx-trng.c
+@@ -0,0 +1,200 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * SMP support for the Cortina Systems CS75xx SoCs
++ * Cortina CS75xx (Goldengate) true random number generator
 + *
-+ * The bootloader parks the secondary core in a WFI loop that polls a
-+ * global software register and jumps to the address found there once it
-+ * becomes non-zero. The register is described by the cpu-release-addr
-+ * property of the secondary CPU node.
++ * The block is an Elliptic TRNG: control at 0x00, interrupt status at 0x04,
++ * interrupt enable at 0x08 and four data words from 0x10. A new value is
++ * requested with GEN_NEW and is ready when the DONE status bit is set.
++ * The vendor driver also sets bit 5 of the GLOBAL_SCRATCH register before
++ * using the block, so does this one.
 + */
 +
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/hw_random.h>
 +#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/mfd/syscon.h>
 +#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/smp.h>
-+#include <asm/smp_plat.h>
-+#include <asm/smp_scu.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
 +
-+static int cs75xx_boot_secondary(unsigned int cpu, struct task_struct *idle)
++#define TRNG_CTRL		0x00
++#define TRNG_CTRL_GEN_NEW	BIT(0)
++#define TRNG_CTRL_RESEED	BIT(31)
++#define TRNG_IRQ_STAT		0x04
++#define TRNG_IRQ_EN		0x08
++#define TRNG_IRQ_DONE		BIT(27)
++#define TRNG_DATA		0x10
++#define TRNG_WORDS		4
++
++#define GLOBAL_JTAG_ID		0x00
++#define GLOBAL_JTAG_ID_SOC	GENMASK(15, 12)
++#define GLOBAL_JTAG_ID_CS7542_A1	8
++
++#define GLOBAL_SCRATCH		0xc0
++#define GLOBAL_SCRATCH_TRNG	BIT(5)
++
++#define TRNG_POLL_US		10
++#define TRNG_TIMEOUT_US		10000
++
++struct cs75xx_trng {
++	struct hwrng rng;
++	void __iomem *base;
++	struct regmap *global;
++	bool pending;
++};
++
++static int cs75xx_trng_wait(struct cs75xx_trng *t)
 +{
-+	struct device_node *np;
-+	void __iomem *release;
-+	u64 addr;
++	u32 val;
 +	int ret;
 +
-+	np = of_get_cpu_node(cpu, NULL);
-+	if (!np)
-+		return -ENODEV;
++	ret = readl_poll_timeout(t->base + TRNG_IRQ_STAT, val,
++				 val & TRNG_IRQ_DONE, TRNG_POLL_US, TRNG_TIMEOUT_US);
++	if (!ret)
++		writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
++	return ret;
++}
 +
-+	ret = of_property_read_u64(np, "cpu-release-addr", &addr);
-+	of_node_put(np);
-+	if (ret) {
-+		pr_err("CPU%u: missing cpu-release-addr\n", cpu);
++static int cs75xx_trng_init(struct hwrng *rng)
++{
++	struct cs75xx_trng *t = container_of(rng, struct cs75xx_trng, rng);
++	int ret;
++
++	ret = regmap_update_bits(t->global, GLOBAL_SCRATCH,
++				 GLOBAL_SCRATCH_TRNG, GLOBAL_SCRATCH_TRNG);
++	if (ret)
 +		return ret;
++	/* Reselection can follow a read or a reseed which is still busy. */
++	if (t->pending) {
++		ret = cs75xx_trng_wait(t);
++		if (ret)
++			return ret;
 +	}
 +
-+	release = ioremap(addr, sizeof(u32));
-+	if (!release)
-+		return -ENOMEM;
++	writel(0, t->base + TRNG_IRQ_EN);
++	writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
++	t->pending = true;
++	writel(TRNG_CTRL_RESEED, t->base + TRNG_CTRL);
++	ret = cs75xx_trng_wait(t);
++	if (!ret)
++		t->pending = false;
++	return ret;
++}
 +
-+	writel(__pa_symbol(secondary_startup), release);
-+	iounmap(release);
++static int cs75xx_trng_read(struct hwrng *rng, void *buf, size_t max, bool wait)
++{
++	struct cs75xx_trng *t = container_of(rng, struct cs75xx_trng, rng);
++	u32 data[TRNG_WORDS];
++	size_t done = 0;
++	int i, ret;
 +
-+	/* The secondary core waits in WFI, wake it up */
-+	dsb_sev();
-+	arch_send_wakeup_ipi_mask(cpumask_of(cpu));
++	while (done < max) {
++		size_t n = min(max - done, sizeof(data));
++
++		if (!t->pending) {
++			writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
++			writel(TRNG_CTRL_GEN_NEW, t->base + TRNG_CTRL);
++			t->pending = true;
++		}
++
++		if (wait) {
++			ret = cs75xx_trng_wait(t);
++		} else {
++			if (!(readl(t->base + TRNG_IRQ_STAT) & TRNG_IRQ_DONE))
++				break;
++			writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
++			ret = 0;
++		}
++		if (ret) {
++			memzero_explicit(data, sizeof(data));
++			return done ? done : ret;
++		}
++
++		t->pending = false;
++		for (i = 0; i < TRNG_WORDS; i++)
++			data[i] = readl(t->base + TRNG_DATA + 4 * i);
++		memcpy((u8 *)buf + done, data, n);
++		done += n;
++
++		if (!wait)
++			break;
++	}
++
++	memzero_explicit(data, sizeof(data));
++	return done;
++}
++
++/* A0 ring reseeding is affected by vendor erratum 28891. Do not replace
++ * the entropy source with the vendor's RTC/timer-derived nonce workaround.
++ */
++static int cs75xx_trng_check_revision(struct device *dev, struct regmap *global)
++{
++	u32 id;
++	int ret;
++
++	ret = regmap_read(global, GLOBAL_JTAG_ID, &id);
++	if (ret)
++		return dev_err_probe(dev, ret, "cannot read SoC revision\n");
++
++	if (FIELD_GET(GLOBAL_JTAG_ID_SOC, id) != GLOBAL_JTAG_ID_CS7542_A1)
++		return dev_err_probe(dev, -ENODEV,
++				     "hardware reseeding requires CS7542 A1\n");
 +
 +	return 0;
 +}
 +
-+static void __init cs75xx_smp_prepare_cpus(unsigned int max_cpus)
++static int cs75xx_trng_probe(struct platform_device *pdev)
 +{
-+	struct device_node *np;
-+	void __iomem *scu_base;
++	struct device *dev = &pdev->dev;
++	struct cs75xx_trng *t;
++	int ret;
 +
-+	np = of_find_compatible_node(NULL, NULL, "arm,cortex-a9-scu");
-+	scu_base = of_iomap(np, 0);
-+	of_node_put(np);
-+	if (!scu_base) {
-+		pr_err("failed to map SCU\n");
-+		return;
-+	}
++	t = devm_kzalloc(dev, sizeof(*t), GFP_KERNEL);
++	if (!t)
++		return -ENOMEM;
 +
-+	scu_enable(scu_base);
-+	iounmap(scu_base);
++	t->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(t->base))
++		return PTR_ERR(t->base);
++
++	t->global = syscon_regmap_lookup_by_phandle(dev->of_node,
++						    "cortina,syscon");
++	if (IS_ERR(t->global))
++		return dev_err_probe(dev, PTR_ERR(t->global),
++				     "cannot get global control regmap\n");
++
++	ret = cs75xx_trng_check_revision(dev, t->global);
++	if (ret)
++		return ret;
++
++	t->rng.name = dev_name(dev);
++	t->rng.init = cs75xx_trng_init;
++	t->rng.read = cs75xx_trng_read;
++	t->rng.quality = 512;
++
++	return devm_hwrng_register(dev, &t->rng);
 +}
 +
-+static const struct smp_operations cs75xx_smp_ops __initconst = {
-+	.smp_prepare_cpus	= cs75xx_smp_prepare_cpus,
-+	.smp_boot_secondary	= cs75xx_boot_secondary,
++static const struct of_device_id cs75xx_trng_of_match[] = {
++	{ .compatible = "cortina,cs7542-trng" },
++	{ }
 +};
++MODULE_DEVICE_TABLE(of, cs75xx_trng_of_match);
 +
-+CPU_METHOD_OF_DECLARE(cs7542_smp, "cortina,cs7542-smp", &cs75xx_smp_ops);
++static struct platform_driver cs75xx_trng_driver = {
++	.probe = cs75xx_trng_probe,
++	.driver = {
++		.name = "cs75xx-trng",
++		.of_match_table = cs75xx_trng_of_match,
++	},
++};
++module_platform_driver(cs75xx_trng_driver);
++
++MODULE_AUTHOR("Fil Dunsky <filipp.dunsky@gmail.com>");
++MODULE_DESCRIPTION("Cortina CS75xx TRNG driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.53.0
