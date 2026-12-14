@@ -2,79 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE3E6606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 01:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2716606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 01:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OGmTkwoT;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=clrLKOuR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dua12vcK;
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=oArNAZCB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Message-Id:MIME-Version:To:Date:Subject:From:Reply-To:Cc:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wBE2ToVfI1khbSR+cSfvnZqY9u6NCQhtTAIOUKhAZKs=; b=OGmTkwoTalTfQ8R9zYkeIkvUT9
-	QWsmKpgiOOf90Rk2KfzuvcslIkwcLGBs+4Hay9piMwpIUzK6/p5ACXkkyqPR+vvMsukdzbjynqi5R
-	9kgiuT277IepLHt0pwk76BU5NKLoaPyrBZNCaeeKaPNYMC0G4+xHVo3RSzw90EzeTcxoKEKKsvnOS
-	xkNMiCotHcudRSkHdRg2VvRqo9sFjwKng9gzWR6qv0+izYrHVnAHyMuKUp8daxLdvFVLDM2K+oNJ1
-	HvSl2KrQMPKQy9Rc4tovYj2T9YNnfsXq2KiQzsHfJKYxlKobQzfxobzwVBM4itiPK7YOPpQ7uC4IN
-	10BVD+Fw==;
+	bh=BfophsFleQt5CjhAU5xLHGBd7Pyu/cqEwS8nh4eHFo8=; b=dua12vcKc2aHNejExtzk0WS0pS
+	+I2b+lt3j8mz12onJx4HjIUtKEwN8pfJMofG4Bzf/9W8UXC7LXhaVhcG+lKdbTLoCmqZMudHl0Hpz
+	d02aqhbO2S6NGFmPU6DF4dGJBu6B21ZiBGeuyz7up35fbpYGquS26vxePh4q6Rr9v6gXX3ZKRh0V2
+	XVxHR3vaZ/NxCV+ItGtlDDLSD2rQ8f0WlNpOtVLol8ZXzioAvSzErj7nJNUxgX/0KSuGWmMs1VNPd
+	WqSiU19C953gjTSN6t9Uc0eUpNwiHzJLuZy0ys2fRzX7sFmOMovhRxsAg3Gu6oKMpyehzKPbCd7tq
+	GgLj4TEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcuSK-00000005vYW-3T42;
-	Mon, 14 Dec 2026 01:02:20 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+	id 1xcuc2-00000005vq5-3zjf;
+	Mon, 14 Dec 2026 01:12:22 +0000
+Received: from esa4.hc1455-7.c3s2.iphmx.com ([68.232.139.117])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcuSH-00000005vY9-3C2o
+	id 1xcubz-00000005vpe-3eK3
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 01:02:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797210135;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=wBE2ToVfI1khbSR+cSfvnZqY9u6NCQhtTAIOUKhAZKs=;
-	b=clrLKOuRWUq2+hQaob8zsj4BQeABq/xl5tSV+fuK+gr8VPf8QPfItOQo1HVAfOZS61AZpG
-	A8KRRe0OOuegp1XYBB6ZlphA9lSLwt9S+uli1bDK/74d7UEktB+9/GoCLA/1zgnGTBsGNq
-	Gz8hQyQ8VQXbWz1ZevcHYSXCmJFP1ws=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-303-XoGA2aUuP7ipyFzbhltZNA-1; Mon,
- 14 Dec 2026 01:02:11 +0000
-X-MC-Unique: XoGA2aUuP7ipyFzbhltZNA-1
-X-Mimecast-MFC-AGG-ID: XoGA2aUuP7ipyFzbhltZNA_1797210130
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	Mon, 14 Dec 2026 01:12:21 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797210739; x=1828746739;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ECtg+pSn1y2PyzEapStvgT5Qi0io3QI1fcEadPJ5e3I=;
+  b=oArNAZCBTBlVMClqEcrcJPXEyQAUV6To7K5F50WWWwSmH5MnWxUxlFmG
+   oj4RahSzL7MFq6yJpCC2I9+xEuSnvhLv2u35nSXyIdplckbs5pXuEqjKJ
+   NmvvXYKW3FFz0VVAezIGxGmtdV4dv909O9Fg5n85iq5shFOZETFV7SOih
+   09qV5O4E7dqSNfpyYcYuJtx9T2YbUebexQzDzFN2IHPSoJ4ouuCfW3mhL
+   lRktOjQ85zHmo2DKcLkqWAq9PrSGdfqwQrbk+BOxk6aajJEQE3em3gxAU
+   MdqxUkPVWKVGLvM5mr1oju+R5i1ZKWgLiN3GnAMy2U1O50SIahqwCJ2lR
+   Q==;
+X-CSE-ConnectionGUID: PpbwG+dFQFWfBW5r/Y943g==
+X-CSE-MsgGUID: 6nhI/cxQQI2NhrHF+LkxHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="264827741"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
+   d="scan'208";a="264827741"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa4.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:12:16 +0900
+Received: from az2uksmgm2.o.css.fujitsu.com (unknown [10.151.22.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 96616180048E;
-	Mon, 14 Dec 2026 01:02:09 +0000 (UTC)
-Received: from [172.20.205.219] (unknown [10.30.45.122])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 09AF51956086;
-	Mon, 14 Dec 2026 01:02:08 +0000 (UTC)
-From: cki-project@redhat.com
-Subject: =?utf-8?b?4pyF?= PASS: Test report for for-kernelci (7.4.0-rc6,
- upstream-arm-next, 9d2e6959)
-Date: Mon, 14 Dec 2026 01:02:08 -0000
-To: linux-arm-kernel@lists.infradead.org, will@kernel.org,
- catalin.marinas@arm.com
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 23842C0035A
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 01:12:16 +0000 (UTC)
+Received: from az2uksmom1.o.css.fujitsu.com (unknown [10.151.22.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id D86C1180025E
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 01:12:15 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
+	by az2uksmom1.o.css.fujitsu.com (Postfix) with SMTP id 1471618001EC;
+	Mon, 14 Dec 2026 01:12:06 +0000 (UTC)
+Date: Mon, 14 Dec 2026 10:12:06 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms
+Message-ID: <ax9CKfjyCwJQ0Ihu@FCCLS0092175.localdomain>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-9-steven.price@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Message-Id: <12835.126121320021100189@us-mta-303.us.mimecast.lan>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: nnZh-Qi9MYeC87fG5Glknueyj__-BOrm0cE1NIWoE00_1797210130
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210110722.31693-9-steven.price@arm.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_170217_963810_B5EC247F 
-X-CRM114-Status: UNSURE (   6.65  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -3.8 (---)
+X-CRM114-CacheID: sfid-20261213_171220_426743_AD0EBDD4 
+X-CRM114-Status: GOOD (  13.14  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,69 +105,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, we tested your kernel and here are the results:
+On 12/10 11:07, Steven Price wrote:
+> Define kvm_arch_has_private_mem() so generic KVM recognizes Realm VMs as
+> supporting private memory. This also enables gmem_in_place_conversion
+> for arm64. Guest_memfd slots are therefore marked gmem-only even for
+> non-Realm VMs, but non-Realm private-memory requests fail the VM check.
+> 
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-    Overall result: PASSED
-             Merge: OK
-           Compile: OK
-              Test: OK
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-Tested-by: CKI Project <cki-project@redhat.com>
-
-Kernel information:
-    Commit message: Merge branch 'for-next/core' into for-kernelci
-
-You can find all the details about the test run at
-    https://datawarehouse.cki-project.org/kcidb/checkouts/redhat:3193130247
-
-One or more kernel tests failed:
-    We also see the following known issues which are not related to your ch=
-anges:
-        Issue: [rawhide] denied  { unlink } for  pid=3D1 comm=3D"systemd" n=
-ame=3D"io.systemd.PTYBroker" dev=3D"tmpfs" ino=3D809 scontext=3Dsystem_u:sy=
-stem_r:init_t:s0 tcontext=3Dsystem_u:object_r:systemd_varlink_registry_t:s0=
- tclass=3Dlnk_file permissive=3D1
-            URL: https://redhat-internal.slack.com/archives/C04EX425HP1/p17=
-96634729717249
-            Affected tests:
-                Boot test [aarch64]
-                Reboot test [aarch64]
-        Issue: [upstream] Hardware - Firmware test suite - auto-waive failu=
-res
-            URL: https://gitlab.com/cki-project/infrastructure/-/issues/779
-            Affected tests:
-                Hardware - Firmware test suite [aarch64]
-        Issue: selinux-policy: serge-testsuite: Client ioctl BINDER_WRITE_R=
-EAD error: Invalid argument
-            URL: https://lore.kernel.org/selinux/CAAUqJDt1pXQ2KVBvMoMiDrzz8=
-ishonqhQ0nnQLEppot4nmv9Bw@mail.gmail.com/T/
-            Affected tests:
-                selinux-policy: serge-testsuite [aarch64]
-
-
-
-If you find a failure unrelated to your changes, please ask the test mainta=
-iner to review it.
-This will prevent the failures from being incorrectly reported in the futur=
-e.
-
-Please reply to this email if you have any questions about the tests that w=
-e
-ran or if you have any suggestions on how to make future tests more effecti=
-ve.
-
-        ,-.   ,-.
-       ( C ) ( K )  Continuous
-        `-',-.`-'   Kernel
-          ( I )     Integration
-           `-'
-___________________________________________________________________________=
-___
-
+> 
+> ---
+> Changes since v4:
+> - Split private-memory capability advertisement from Realm memslot checks.
+> ---
+>  arch/arm64/include/asm/kvm_host.h | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 3ddeddfacd06..55673d08e3eb 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+>  
+>  #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
+>  
+> +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
+> +
+>  #define kvm_has_mte(kvm)					\
+>  	(system_supports_mte() &&				\
+>  	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+> -- 
+> 2.43.0
+> 
 
