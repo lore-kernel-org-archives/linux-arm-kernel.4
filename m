@@ -2,151 +2,161 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54C14606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 05:18:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2E3606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 05:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sFaPNv/G;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DlaqC5NA;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B/fX7QZ3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KQFbQWfj;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bhHfWFQz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=B64aMkX1W3MLCDfpwoBhqh3DNT4suq5xvnlOCkXZPG4=; b=sFaPNv/GGuckGk
-	f3f19uNQKlUg7RbGp8gf8SwpVNkmCgf8SwL1k+SVtmeALyZu6KYVMzt3t5u6t7E4Lfmi22Ry+dwd7
-	4YUi4yHTV2Da4oN1eRMy8PQwv+goZp+nqU4+fTcb+iCakewfphBUxrmet/cfV6boIsEFNQTPUbASp
-	9oTDyNXojkhFXeceTYkrdRXCCv0Hwy1eQDPubi9MOXxUsJywtAjDc5hRAmtYNu4Nfq8/RwCj+4DR8
-	ANxgr/y9Ku2x242dTbO4H0T1lJYMzdhk/G7w6ybJ6fGl+8ILL0OtAXvogGuBnJr8R2AuCF0WXPfuP
-	s+CBng/YIij4Dm+IqHfg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=uZCurrXQzTmiEiYJIjYhpXSaQEyIUwXIuav0kutNujg=; b=KQFbQWfjns8OcerM7DXJ41BFYj
+	fLlA4SD8Wy8SC6pzBCNmlpzsoPHSuD0VH6jFTPtdHXZrJj9JUAWH7JZma22VaWz7Mpp+g8sCf6OCY
+	DIc4WKj8YAj6ygBeLLt5CgwKC2UQlomm5KpixFQM2Rkv4anYTkl6oaB+MeeitJ9+u/iwV/ai8O7Or
+	Ojn/8fxGhx/J43p/ouWiBGJE3eFMA5/zWEYMxzWJ0bNMmHHILHmEi+wyNhjWHnKP4ywFl+ohwFnwm
+	NQo9H6U1e14WCQuPo3dvBWWHUTlhV2cqpUQDI9wmkR2BmuSUbLI2gmLNdmUKbErGjvlSEtqcX82GH
+	k/FTyVBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcyRo-00000006FIy-0fdG;
-	Mon, 14 Dec 2026 05:18:04 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xcyln-00000006Grc-1rjV;
+	Mon, 14 Dec 2026 05:38:43 +0000
+Received: from mail-northcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c105::7] helo=CH4PR04CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcyRl-00000006FIZ-0vE9
+	id 1xcylk-00000006GrA-0PIi
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 05:18:02 +0000
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fEeN967924
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 05:18:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	B64aMkX1W3MLCDfpwoBhqh3DNT4suq5xvnlOCkXZPG4=; b=DlaqC5NA6ULNhTkT
-	DBWr5gm6s14lLV3IjWcZev0WyUqN3SqK3P14V/BraWXihs8e0+FKFBERmp5WI4cN
-	bmRqphQKutO+SVBXluJXEayKnoNYaHv7Hg2tPK/fh9fT75aArbIfOAInymcsSWzK
-	wfS6mvGwnJv9/AQmM6aGUpI7tS6Yxe7STDFYfMGnTn+h1C2FbWrlnznaj1+nlce4
-	eXde1+DdcWKNUH69mUlMR4ef6Wb1Kxw5+XK/FBf7TNXP0TOpGudnhe+xDkjuxdiO
-	HTVbIigjxbHacN7ie3A7YbMagd+hegKppovUVChNsLbJgE7fCTytMky/ROTvAa5T
-	eD5p2Q==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykvceyc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 05:17:59 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdd97f89731so1325215a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 21:17:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797225479; x=1797830279; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B64aMkX1W3MLCDfpwoBhqh3DNT4suq5xvnlOCkXZPG4=;
-        b=B/fX7QZ38C4kms6ERI4CcnT9dX5zOmgwdNZGWhK8ww5u2lEhi54I1EyOeEbLd/Fsst
-         mdz3p/fVornOX8rYvWER1RP+wNgv8Zqn4pNErPC0NWIYH029iKbFpd1Ws2+VKUU93iDe
-         qZUsjlN5zjnmoiUVwMAUPI5N5ewXGFudqoogmk1K9zMi0YXaZdlB3aRl2p1gYWkYSG4f
-         sLH0V3dnVhqnDKXikiytqF6pk7bISIudBanw9OrrpPOifxfUHkCM5jsVHsthSUp6dSIw
-         ev6ocddEtubaZ3ggu+uA4CWwgsJE947lRf5s8NBIdrUAhzos4luaFav24aE9LPespWTb
-         u6Fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797225479; x=1797830279;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B64aMkX1W3MLCDfpwoBhqh3DNT4suq5xvnlOCkXZPG4=;
-        b=EpGFdq+Qs3enltIbNr0oL0olswAszsuxJ/czwM/M5oecvtrMvvc+J3cfAV3DqzUgQd
-         Wd8G5lBhkJHYuGRo9N8bDQLxbRYOXroCWoMvEsUdAVLQNkOLINKMzS18kAMU5OuEMZd1
-         6XPnQ1mxGRaFy6XiU5y2rQKVULmogVbUre8tg5kYz2hEM2gjmnKtmtFDxrMXYUsKdF9a
-         iUoxKbn0mDbqzv3iTaG67rvJXGaKelhbxqlm42ZGR9wVnBXpUymiAhaXxULP0NcWLJ1Y
-         kgAlR1IqnXJX0iCbDPoutzlVeYC11SKMwgiWxCu6MusezqTE1+OZ19BkuqTO5nyJBYhK
-         0ENA==
-X-Forwarded-Encrypted: i=1; AL+hErFaz1C/wx8kClYqYnyoEFJzm9msy+WRQ0ViUFSPC72ZizoPpJ6VvIATT3d9M5l+xRw2vHCbOp1oo2R++5r1xC2y@lists.infradead.org
-X-Gm-Message-State: AB4q+uHf55EfDLEpjJLIhTk+agAXMPh5AKBov7cs1uoOU5ZUyeso24TX
-	WANg3CMBm7U9damE7wY1DLgzAeXEOMNCxQ4Sy53L9q79U4BgRJ5qOozcVJvpND0xjaliuO4KNhq
-	PC7ezp7anDTqfcCGAK+To747CaiN40KlHhWoNJabAukHc9aQz9GBcXZ0ktU9wBr5HXNKcExSi/m
-	1Itg==
-X-Gm-Gg: AZFdTZdrooHTPbBpAJj4HffYBdDiU2rbvdOB+fv9WCkzv5vb2GHxbQflwHVi4eB+Jrn
-	e7sEriYoJc5MxyWFaoPNHToRxTolPMxljq2YVq2n8MjciBkguc4Qr1NH5VGTeqnXKX+Ozm0xDeN
-	INPwFqQ1aXecVbTmAVifxdwmQUQYQRi8+hKAL+KaS7goaXWtoDamxS0Uls2dlT/oO/c2FOKpSVf
-	rDW9OLtqES0+GJhm0jrEapAWL3eCK1HRRYyItUgtYwuW623+GeVwdgFlWwH5NW67XcZEqvJLBNv
-	yySQrvaRShU8zMxUKGMJJJepEdqP1clsMrZgWQjb+B8bY0SwEyX47+iiTB3XKH5nch/21ookRNa
-	nBCsZT+Yc3aFerSoCFISnoJjJ6bGUiuwfCYVeKGgklhikr7xg9AmpAvOr6h0SX/5UZ0P2sfsi9u
-	lfj4o=
-X-Received: by 2002:a17:903:37cc:b0:2f0:48d4:f2e0 with SMTP id d9443c01a7336-2f49a93b6femr37896105ad.40.1797225478789;
-        Sun, 13 Dec 2026 21:17:58 -0800 (PST)
-X-Received: by 2002:a17:903:37cc:b0:2f0:48d4:f2e0 with SMTP id d9443c01a7336-2f49a93b6femr37895855ad.40.1797225478313;
-        Sun, 13 Dec 2026 21:17:58 -0800 (PST)
-Received: from [192.168.0.115] ([49.207.208.213])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d614ebsm30904785ad.5.2026.12.13.21.17.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 21:17:58 -0800 (PST)
-Message-ID: <42fa7ddd-8e5c-4669-8747-02c596d2e4df@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 10:47:53 +0530
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	Mon, 14 Dec 2026 05:38:42 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UC8LCh8SL9kcyJgNJggTqrglAPPFrbRvUU9QEbYOBIKYP6T+MpHtbRx1itTlvsAbJ3DqLKTdL1yOIDn03UsBER70lo/pOQN9hfLsa5QmHG16RiftiO6lj2Whmuh4Qfrb1xq0XQWpUd2dWBuWIa7yS1LZMbJn5BvOKWjGQB+rU2EFbJgvZJ57kl/uumQKkgqEUqcKon1zy7b9mfTe7NTE8XNn5tf1SDDBabdHEp+SRHK/lbR6a1jc6FdohSx8EJhBEOmAIaA4I7hhnHUMRLMTCTxQlO2Boi13zvx74Wkght6r2gK1FqwhkqcNCJG5v/4wpC+zZwLs9IRpvQMgie5XhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uZCurrXQzTmiEiYJIjYhpXSaQEyIUwXIuav0kutNujg=;
+ b=ibg94Gu/tw9WMHTdQ9RcLZ2GNsiAzn6dDLp0dSGSP9+28VfKO9NT0PCX4ek8V8AYz9EVZTwaF5F6e5sFOHtZPRoG/VoBrTchru0aucreWp0Zk+P8tR8x6Lpj24O4bAqIu1jHjRKteYOkCYLfsxYSREOyNo3qU0uHohQNp8fq+ifAeYH2lCDnLa+NASfVkzA8BYJ1mIE4WJKTTAEHKLhfCigY78bSM9C6nzVNtOWavtwa5Qf4PAvPAHGLDr4ZoCLEH42e5nK6Hl2CuyEaTSkNH4b5PCoR0oRonswXKvP39Kh/Ordpx/CRVlE2Jn0mz5xUin/aWd1cZfC+BTqAzA0Asw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uZCurrXQzTmiEiYJIjYhpXSaQEyIUwXIuav0kutNujg=;
+ b=bhHfWFQzQvpw+w9KYms7fwwOWsxaNUhlswnb+prjTgRPpdgZCGONbFVVBAzYzj//eAun4aYTZgQ6alttqwZ3H4+Uqs7OA5pwMfrQX/MN7Tv4uuCjLpN0CxRH4flAv4cyQ6OhO3MQeWI9ZoNAJCkFea4opb5dO2mSe9lGW2yGY8Y=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CH1PPFDAD84AB72.namprd12.prod.outlook.com
+ (2603:10b6:61f:fc00::627) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 05:38:33 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 05:38:33 +0000
+Message-ID: <d3e6a6b0-1aa1-46a4-bf7e-d46d6e8a3d47@amd.com>
+Date: Mon, 14 Dec 2026 16:38:21 +1100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] arm64: Add Qualcomm Oryon-104 to BBML3 allowlist
-To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
-        Mark Rutland <mark.rutland@arm.com>
-Cc: kernel-team@android.com, Gavin Shan <gshan@redhat.com>,
-        Linu Cherian <linu.cherian@arm.com>,
-        Anshuman Khandual <anshuman.khandual@arm.com>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        ganapatrao.kulkarni@oss.qualcomm.com,
-        jonathan.cameron@oss.qualcomm.com, trilok.soni@oss.qualcomm.com,
-        ashok.raj@oss.qualcomm.com
-References: <cover.1796810195.git.nirjhar.roy@oss.qualcomm.com>
- <179717882111.1323724.13345929717068403775.b4-ty@kernel.org>
+Subject: Re: [PATCH v10 06/18] iommufd/device: Associate KVM file pointer with
+ iommufd_device
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev, Jason Gunthorpe <jgg@nvidia.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-7-aneesh.kumar@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
 Content-Language: en-US
-From: Nirjhar Roy <nirjhar.roy@oss.qualcomm.com>
-In-Reply-To: <179717882111.1323724.13345929717068403775.b4-ty@kernel.org>
+In-Reply-To: <20261125081121.379481-7-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyMCBTYWx0ZWRfXyiIiodzVHtu9
- T4eK45pQvVLjkIotb5HrR5sFsRs8yeSCUkjfEcHRd+MBcawe3ZQZ/vdjOov7Y3aJftB/nx8Zb7f
- TTSOIXo7YctUhFRqS+5TjlIUApw+Pwc=
-X-Authority-Analysis: v=2.4 cv=c/8+0h9l c=1 sm=1 tr=0 ts=6b1f7c07 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=PGTNQdCSINhP00+Y77g0jA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=TSx57482dFlDNRLwo1EA:9 a=QEXdDO2ut3YA:10
- a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-ORIG-GUID: fciK6PPoq3TEJRQew5QGB-3GosPEN2eH
-X-Proofpoint-GUID: fciK6PPoq3TEJRQew5QGB-3GosPEN2eH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyMCBTYWx0ZWRfX1RZtaiPdXCHd
- 1tr9LHKzoS1cJTZ30b44hQqOupyRrjq4nEgf8qYJAE174QdDl3O0THkiWjFfwU6mmrkE59RK79P
- U52mqruOo8pXuAbwZruzFrcVXN0di/bIcKKD4kAWpvZhg7SiXDAynKfyT+HuHzUCeX+Zn3L3POF
- /FJNgYqEzWviiQTyWSR3Wux3EeAJ+H7Bmv0vFJGQSfexwKTXJVaAsAgAMqF0NCou+FKYaQoIUkc
- sM/v2TMvz+Rh+eb/qSKGWQEjvpR/smBqY8AOsDQt3kIRJzRfXrdAWxJkehUb635eTBUzBSBemLy
- /PTDJbk3XReMS97GgnM01rnp4ptOF68qy7fKr0JysFfYthp6PNaLiKNHQUc7vHl7n+EozsbNYLJ
- 0PL5srgKIeyYJ7lw0Oi9Fc1wGrIZ46kS3IgAZPAb3VoR8BWvmYOLLpik/3UUKC2qRmJz3tp3AGQ
- ywrKOAjRoa6iBvofjDQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140020
+X-ClientProxiedBy: SY8P300CA0013.AUSP300.PROD.OUTLOOK.COM
+ (2603:10c6:10:29d::6) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH1PPFDAD84AB72:EE_
+X-MS-Office365-Filtering-Correlation-Id: 86d11161-65c4-4cc8-50f5-08df59a47ddb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|366016|23010399003|11063799006|56012099006|4143699003|3023799007|18002099003|22082099003|261022075727099003|261022105027099003|261026140227099003|261028144727099003|261021135927099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: sPfkCCEZ3YBd3N5r61PJR7NYbfmcD20uycDI50buLlYFJVQVL+rmCwVskO3jLLpE2N9zRVZjM0mGls8JvMOG7OB//ZpH96zbEq9bhhgX1Cad0jHwS8dpE+3Zs9r5NiY1lX08bMlKwgVIzs0BqekueM1tTqqzflcyH8CbK6D8l+LEiJMPUTXoUg7/0lW6Clfi8jU2QYZYDWR4z21bwBxZKtCJwAQMY4q62W7Se1EvuL/UShk0rNPbZshiBM8ZZC92jstuh47Y/zJHDRpUtZu/AOB70ra8ccevrAZAycXwgHn2CC4PKs3HRc0fsEaPvvWFXv8MfKT9xsCS+LWgH/sZ/8eLWQBE8WmVKWC9QzGdX5AGnCtP82RXGlJd/RZyy1DFA/yjkhZL+GX/U26gBEdFy0NfaUKPgerFmjML+3H4j9EZdzJiy3HtVbbxNBaJBntg6BJNszwJArJ2oF9+kly/6E3zUXXaAq3L6XlEf9r4PNcBREXcqBQ6xvcYvmw1Uy7GNCSB+z5Hq1AVSI/3IfkLpU4hGv0VKzryqj83FxKeJJwrF3Ay0dfu8JJX9PwnZYaNCo7NK4VDMVMcPOpje/4e8f09eofpmqJQcVSn11I3uShr021JESqNU03aqGg7IObED0nF/HtnXTww7tpPx3ubQgkd8esOYHONg/V5xTcSeeA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021135927099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UDlkZEYwenA3VEtYTFh1ZjBYc2RsMm5TREJadTZob1FJVWNWd1ppcCt4S001?=
+ =?utf-8?B?cXdOczNJYmJncGNkU3YvdjZGNDdHejlsSjJkRG1QaGdibXFHb2tUa25GUXVW?=
+ =?utf-8?B?UkJOcG5PTHp2L2hleHBBY3dKVXZqYzhKTmljTTlFeTVMVmFZK0p5dFpnQVU2?=
+ =?utf-8?B?cXRRQ0Qrc0xOb0pMdk5TdlRQbVNjNlZtZjFZTERTcUVyczM4OERQbGpydEQw?=
+ =?utf-8?B?WnhiY0ZwZEpoT2UxblJrR3lFT2RNUVkyNTBBd1hDNzk0bk9tRnlqb1lUSDlH?=
+ =?utf-8?B?dnVPU1RSQVVUSFlqbVdiWE5UMGRkbVpaV0FmVzlsTDl5MTc0Qms0QmhzSnlK?=
+ =?utf-8?B?cVNlSDVhaVJzcUlmemljR0ZvK3RjcUNOSVN4MHQwZ1A1czBjZzNRVnBzWG83?=
+ =?utf-8?B?RFpBT1ZTdXZ6RUF0L1RMTnJTUlZ1YnNEampBS1l0SWdyR0RCbTRYWDR0Q25w?=
+ =?utf-8?B?cmQxVnlMeis5N0N5QTZvdC8zRUFqd0lQdkdsR3ZHVjkwWEhBU3ZiRGdpVnNr?=
+ =?utf-8?B?bURuRmxIZHV5S0ppcDVIY3ZTeUhLSUxlV2s0ejlFVExFck5yVi9Hb1Y5TXFR?=
+ =?utf-8?B?dCtqMndqTDBobWFmYUdVVkppR2FIRGpNQVpuNkYwaEFFd2F0enJJVGJlNmsx?=
+ =?utf-8?B?bVdPWG1rZysyaERPcGVtNGMzWGxoeTNoZ21aNVZYZW5hZVdrTXdDNUNjaWl1?=
+ =?utf-8?B?OG90WlluV1dObzBybFNZaGN3eG93REFwNE9PQnBVTkVOQ21xc0NLWS95M3RX?=
+ =?utf-8?B?eC9CUWRJdzhBVUFBUUlGNnMrSDg3SzJpbW5hWTR6SWM4Z0szYzY5Q3NwT3da?=
+ =?utf-8?B?VUdRQUZGenhQMndkNXlidmpEQmNDV01xeVZyL0cxUzRDeGJIaDhEVjVvd1BF?=
+ =?utf-8?B?YVRJbWE5dkoyUHloTlcyamQ0MTNUYXhoaEl0WkFjemo4dUQyU3BhRHVYQkVt?=
+ =?utf-8?B?UzdLSUJxQXlSYXNaMmtvM1lnNVVvMit6Y1hZRkt6d0lmVnRuMmd1WmE1V0t4?=
+ =?utf-8?B?MzlabTg0cGdZOUFZbzdScnlzZDMxU1o1SklEaGJMUDFUd1lXVDI0N21qWUlK?=
+ =?utf-8?B?Yzh1ajdqMGQ0c1A3UksxUFFlZVdkajBFb2IxU3N1RjRmYUw4VTFFemJVa0NQ?=
+ =?utf-8?B?WUdFZk5zLzh4Z2dDLzNCQ0l4cnlKUk51QnJwcG05YUN4WXJVazU0cUpiV3VN?=
+ =?utf-8?B?VDYvYkxZZGtBTW5qK3VsaEhabEZmY3dNS0w2amRzamllSVRiSzM0RW9iRWxp?=
+ =?utf-8?B?RnhnUUFZSHp2UWhnTjAxNi8wbTlBZ1pOQTdoaEFKa08vQXRIcG5ITVN0K1lw?=
+ =?utf-8?B?RHBUS09vYXd0UVpJaXgvT0EwNmtuQmRsTSt5OFgzWUZab3VRbml0dm53NmE0?=
+ =?utf-8?B?cVNSeUFWLzBtdVFvbytjYlFnT3MvUjVuZDFPTjlYdzBiYTMxZTZnSDYvcTZ4?=
+ =?utf-8?B?aitBZG5BZFRpbVF6NnpGRlhEK2w1dGxSU3VhaXQ5TFBiZ1FFbGIzNGgvcnJt?=
+ =?utf-8?B?K21Ta0tEOXk4U1FrcnpMbWJPWUNnMndRbVc0TWplQU1oNnBZbXg3NnpOVXFY?=
+ =?utf-8?B?ZWJWZHNtay9wd0Z4ekVpa0tPRlRTYmZzeXZCb0sxdjhOVW1ZcUVwZHZxczdi?=
+ =?utf-8?B?VEJyUk5sL1pkNVI2REFBUUNRRHRRNGdDdFZWWU50Rlp0eTdOcDlQN2V3eG1h?=
+ =?utf-8?B?SG9YQlpQWWMvc0Zrc2dRbzFoVlljcndyUmN3M211NnBpMGZBZnhRUFhWVHhB?=
+ =?utf-8?B?Z1A5VnEzNk41Wis4S2NzVkhvMlIzOEhOaEQ2b2RXTVZiN2JpdlRwOHhuckdw?=
+ =?utf-8?B?amY0K2ltT2pOL1ZvVVEyZDNaZ2RIa21Ebnl4SjJWcXBNU0tjS2JHWmI5eXk0?=
+ =?utf-8?B?UmRHTDRQK2hQU1dTbWNPQVJuWXlrR2tuRE90OG5TSGxDYTk2bmZmaTJHQmNG?=
+ =?utf-8?B?Qm9ic0hxNEVIYkxTeTFUN3A3SWU1YWpOK1g1cmRnelpoWFE5dnN4NUlySyts?=
+ =?utf-8?B?L0NRbnZma3ZFaUd5N2pnRk40OWtFb1hBZW1rUVRZWlRJaVZBamJHOXY4MEpJ?=
+ =?utf-8?B?cURXTXRXUDlmYVZ0bVpYNzE1MXJMeGdqZEo5cU9lb25UTm9KZjd3WlB4NURH?=
+ =?utf-8?B?VDVBU3hxbkFrWHhWYktHcEFUK2crSXpaVms2REpTc00wUWJPQkVSWmswU3VQ?=
+ =?utf-8?B?RGxqTUY2YTJaUHNySDhlUk1DcmdWVVVvbHA2VTNHQnFManpHcWxma0kvRHE5?=
+ =?utf-8?B?SVR2cGZCeHFzNUZVZnNIWXQ0RCtzUnU5b3ZzcFVuRmR1Znl6aU9ITGlsbU5I?=
+ =?utf-8?B?MkhXempCczJ3ajd1eTIvdWRRZDBJcmxqWEtQS09xVHZwaGxJMUR1UT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 86d11161-65c4-4cc8-50f5-08df59a47ddb
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 05:38:33.3669
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: H3gQK6ha97OEnq6nsPWX+XJke/vWs5ShdrmSu84uMVYqq6vBspIMJDcuwQkvTqWg8N3tOYFVLVJwVbh3bULUew==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPFDAD84AB72
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_211801_290474_42883F36 
-X-CRM114-Status: GOOD (  11.89  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261213_213840_272304_40F0D3BF 
+X-CRM114-Status: GOOD (  26.64  )
+X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -157,40 +167,145 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
+> From: Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>
+> 
+> TSM vDevice support needs access to the KVM associated with a VFIO device
+> after the device has been bound to iommufd.
+> 
+> Extend iommufd_device_bind() to accept the device's KVM file and store it
+> in the iommufd_device. The KVM file reference is owned by VFIO and is
+> already held for the duration of the device open path.
+> 
+> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+> Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+> Signed-off-by: Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>
+> [nicolinc: fix build error in iommufd_test_mock_domain()]
+> Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
+> [aneesh.kumar: Switch to use kvm_file]
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Kevin Tian <kevin.tian@intel.com>
+> Cc: Joerg Roedel <joro@8bytes.org>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Alex Williamson <alex@shazbot.org>
+> Cc: iommu@lists.linux.dev
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   drivers/iommu/iommufd/device.c          | 7 ++++++-
+>   drivers/iommu/iommufd/iommufd_private.h | 2 ++
+>   drivers/iommu/iommufd/selftest.c        | 2 +-
+>   drivers/vfio/iommufd.c                  | 3 ++-
+>   include/linux/iommufd.h                 | 4 +++-
+>   5 files changed, 14 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
+> index 1b0bdf57ac8a..935f42616a65 100644
+> --- a/drivers/iommu/iommufd/device.c
+> +++ b/drivers/iommu/iommufd/device.c
+> @@ -295,6 +295,7 @@ static int iommufd_bind_noiommu(struct iommufd_device *idev)
+>    * iommufd_device_bind - Bind a physical device to an iommu fd
+>    * @ictx: iommufd file descriptor
+>    * @dev: Pointer to a physical device struct
+> + * @kvm_file: VM file if device belongs to a KVM VM
+>    * @id: Output ID number to return to userspace for this device
+>    *
+>    * A successful bind establishes an ownership over the device and returns
+> @@ -308,7 +309,9 @@ static int iommufd_bind_noiommu(struct iommufd_device *idev)
+>    * The caller must undo this with iommufd_device_unbind()
+>    */
+>   struct iommufd_device *iommufd_device_bind(struct iommufd_ctx *ictx,
+> -					   struct device *dev, u32 *id)
+> +					   struct device *dev,
+> +					   struct file *kvm_file,
+> +					   u32 *id)
+>   {
+>   	struct iommufd_device *idev;
+>   	int rc;
+> @@ -319,6 +322,8 @@ struct iommufd_device *iommufd_device_bind(struct iommufd_ctx *ictx,
+>   
+>   	idev->ictx = ictx;
+>   	idev->dev = dev;
+> +	/* VFIO holds the file reference while the device is open. */
 
 
-On 14/12/2026 01:45, Will Deacon wrote:
-> On Wed, 09 Dec 2026 15:30:52 +0530, Nirjhar Roy wrote:
->> Qualcomm Oryon-104 implements BBML3 feature. However, Oryon-104 does not
->> advertise this support through ID_AA64MMFR2_EL1.
->>
->> This series adds the necessary MIDR definitions for Oryon-104 and adds it
->> to the BBML3 allowlist used in the C1000 data center SoC.
->>
->> Nirjhar Roy (2):
->>    arm64: cputype: Add Qualcomm Oryon-104 definitions
->>    arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
->>
->> [...]
-> 
-> Applied to arm64 (for-next/cpufeature), thanks!
+This seems to be tue but annoying - here whether kvm_file!=NULL or not depends entirely on the userspace (QEMU) which must call KVM_DEV_VFIO_FILE_ADD and VFIO_DEVICE_BIND_IOMMUFD and if it does not... things will keep working until something requires KVM in IOMMUFD and fails in rather weird way. Or it is totally okay?
 
-Thank you.
---NR
-> 
-> [1/2] arm64: cputype: Add Qualcomm Oryon-104 definitions
->        https://git.kernel.org/arm64/c/6f3e066b9058
-> [2/2] arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
->        https://git.kernel.org/arm64/c/55e408b64cb4
-> 
-> Cheers,
+Anyway, for the patch itself
+
+Tested-by: Alexey Kardashevskiy <aik@amd.com>
+Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+
+
+> +	idev->kvm_file = kvm_file;
+>   
+>   	if (!iommufd_device_is_noiommu(idev))
+>   		rc = iommufd_bind_iommu(idev);
+> diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
+> index eb2e85b27e42..25236caf554a 100644
+> --- a/drivers/iommu/iommufd/iommufd_private.h
+> +++ b/drivers/iommu/iommufd/iommufd_private.h
+> @@ -509,6 +509,8 @@ struct iommufd_device {
+>   	struct list_head group_item;
+>   	/* always the physical device */
+>   	struct device *dev;
+> +	/* VM file if available */
+> +	struct file *kvm_file;
+>   	bool enforce_cache_coherency;
+>   	struct iommufd_vdevice *vdev;
+>   	bool destroying;
+> diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
+> index 25387969ab75..b17cca7096b6 100644
+> --- a/drivers/iommu/iommufd/selftest.c
+> +++ b/drivers/iommu/iommufd/selftest.c
+> @@ -1071,7 +1071,7 @@ static int iommufd_test_mock_domain(struct iommufd_ucmd *ucmd,
+>   		goto out_sobj;
+>   	}
+>   
+> -	idev = iommufd_device_bind(ucmd->ictx, &sobj->idev.mock_dev->dev,
+> +	idev = iommufd_device_bind(ucmd->ictx, &sobj->idev.mock_dev->dev, NULL,
+>   				   &idev_id);
+>   	if (IS_ERR(idev)) {
+>   		rc = PTR_ERR(idev);
+> diff --git a/drivers/vfio/iommufd.c b/drivers/vfio/iommufd.c
+> index e9893d34d07b..3beb1b1bae36 100644
+> --- a/drivers/vfio/iommufd.c
+> +++ b/drivers/vfio/iommufd.c
+> @@ -123,7 +123,8 @@ int vfio_iommufd_physical_bind(struct vfio_device *vdev,
+>   {
+>   	struct iommufd_device *idev;
+>   
+> -	idev = iommufd_device_bind(ictx, vdev->dev, out_device_id);
+> +	idev = iommufd_device_bind(ictx, vdev->dev, vdev->kvm,
+> +				   out_device_id);
+>   	if (IS_ERR(idev))
+>   		return PTR_ERR(idev);
+>   	vdev->iommufd_device = idev;
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index 3087f5b2def8..b03ce0187454 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -59,7 +59,9 @@ struct iommufd_object {
+>   };
+>   
+>   struct iommufd_device *iommufd_device_bind(struct iommufd_ctx *ictx,
+> -					   struct device *dev, u32 *id);
+> +					   struct device *dev,
+> +					   struct file *kvm_file,
+> +					   u32 *id);
+>   void iommufd_device_unbind(struct iommufd_device *idev);
+>   
+>   int iommufd_device_attach(struct iommufd_device *idev, ioasid_t pasid,
+
+-- 
+Alexey
 
 
