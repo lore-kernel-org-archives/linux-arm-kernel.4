@@ -2,100 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E078606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89B0606A32C
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FYVe7hus;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dwwi914n
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cir338DE;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=LqaJE2o7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:
+	Subject:To:From:CC:Message-ID:Date:Content-Type:Content-Transfer-Encoding:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=; b=FYVe7husUKGieF
-	W24Pzm61zHjv9mTLd/pbRTQZkt4gAmyF3m2cjuCuyWTXeLX2gpbs8MhZtTtXHQUGx+xEwV6hfksAD
-	B1Ad5D1IWfLda6vZ7eJ27QYIln8VmWLMXH4Adpdb5Gn8/UMqXPv3nug7UPLVi2++9v1pgPerdEMC2
-	l2DJPjmMQw+vdqd47e1klHKk/gQlg6+iQZTjuJuiY+hJN2WxUVmvKVJ/+odYoWOS3phBDt/ZDtvxW
-	7mxKORXDRtQbQFARR3t2rpGzIjrO250ej31tSJjIlTPU3Q82vxu1rC/mdMtOyE5g+QrA9oY9XNKUl
-	64gzo6gOIsRLZf972xsQ==;
+	List-Owner; bh=7mxPhhWoAKod0eXnj9UCMiv0M8JnGJ+JOujR2PyYaco=; b=cir338DEVN8+tv
+	Yd+0LMhMWexF015H6S5nI5vEh/3suhaPLul2yrWZMVRX5/iUG9QDc1h+FYzJaOTSZvvlhMsmd8alM
+	z/qYa3Qos9h+lKMf7mMohyaPhtcZVIt+GoXMpWqNUqrGIRarUVpOSCQu7oeeNEA9lLzrp1MANLV+9
+	MadgmoyJwJhYrJJrRnFv8TsS0dnyO9fPYE8LfKdlu6MlUGxGd/REDgI8F+3lwxFFvb+5ms4dgnrTo
+	OUIl4vHcUrWVbfBql9V9o/A9iwVv8rcsooGv74uGjwQ0NUmJCZo2AXb9PgFrYysqxHqFtxn7RLxLt
+	v/UlMNUibw/xL21nTv3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5iA-00000007aFk-1LOq;
+	id 1xd5iA-00000007aG2-28fL;
 	Mon, 14 Dec 2026 13:03:26 +0000
-Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5i2-00000007aB7-4Aj0
+	id 1xd5i4-00000007aCn-42p1
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 13:03:22 +0000
-Received: by mail-pl1-x632.google.com with SMTP id d9443c01a7336-2f4b1592265so9652685ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 05:03:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253398; x=1797858198; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=;
-        b=Dwwi914nA2m1iagJdo5dNaWThtXewpzM2aYBcrfqbvBrpeeGn4LD+Gog6t4hAegmkZ
-         fx9/s7jqvHuFMtN2RwDd5beZJfFs6mUaGevQBVpo7JBwXCzDGtWDvEn6YwbjcNK60LtH
-         PWcN83PHZYeqlCVKWychQjyHaE1F18fsAr+aozAIXsWOuDUDQcacugrBbFOn42Gx00ok
-         ayCoisjuDE0uS5NEqxWC+CZQrRssCS8fL8s4w/gGA8T1LQKw3Kkr0YsCg5UBNKxFcI+G
-         BPpPGWO9e3WVSIRNkNEe76p55gK7NfdePZWZCbva18hIM9LGxKYbpr7io9TMedu6rEz6
-         Gm5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253398; x=1797858198;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=;
-        b=ySaKipd6R8HAQLoM/Jah5pFclnWZrvLjs0brc5f6xCFarl0wyVQr/tLH4LS05HXw8V
-         NoX0XsMjwAylTGXQHJuPIwi5M83J2i6WFqV7t0iO1wec9TOcy17eTyprdBGZ/Kcl/nx0
-         EzXQ/Dtlr11TJkUrsNg593mK8Brq01+zhA28QEcDNz2KO4eFWyCfwfUjvr9nSnzohL2U
-         HKOr2qUc3vFzFt5bbeaRarcgORjVw6Yhm+PG6cBF8XDf/94OJBsF3Xr1BejbvJnW3fNz
-         Yur/VZiJhBh4FPd8fqu9DEqatGzqblYIgNoN/bsPEiyeeTDD2uq6mJVe/A4EtOyhcK0w
-         hfiA==
-X-Forwarded-Encrypted: i=1; AL+hErFx5EJSqQgLAWVEB88YBLvNv4hDqPpFdGP3XqtNRgItiqWyobX86VMczvHkkutq8SHro+FPw2PnAKkVXS3iUllE@lists.infradead.org
-X-Gm-Message-State: AB4q+uHktFbDH78bem9BdScmST4zUTHrYEJ7NaZdZ9G6Hsw3hjw0NlCK
-	hCMOyDDKvR7rCEZkdL4+pJwe4aj64rhygh8VI7VP3SfAl4YrzdCcPRRw
-X-Gm-Gg: AZFdTZcp33PkB76CLOZMAlxu9quB0xa7WI/3MHyF/HyLr2Wf60KyEvjj91aizcCzm8J
-	4nHiXH6yh7MvEEGVvnFJ3Wt6vaCUCaHwRpnZNKQukpUWJUAsBS6iLJTgOgtxmiJhm7FDf33pN2l
-	S8Y3bMpILHqvWHOyY0sIuhvDhHY3cAw4LUrv/qd6c/CzHgktc+iT+CZc5EIsOXTLrAY+tYdJLqD
-	9qIutmNSwzYwqQoHBJqT+dKL+qrGcPIK+cCedveaZOFMmhkqUmIZGbRfFeB7lzuBdEOAKxJoe68
-	WgnVRNIaotayKxuitLyd9Z2352ejvnRoZMEhgNjVhPSlspDchtGhWXHil0ZVitXyMDaL7RJbAaM
-	OGnmxYRa7iqPicOK5cgcVTmNjGuQOj6zjK69/GDXcXlWlvaGz7MgFivPiw1EHrq4upXATOuxk72
-	9N6GPqp3F7F6kNLlyj4H8LKkKBRoTBgoDhiLLQqAkepEtMi6pihK7vv5tzYJprrtISzFiOqMwCs
-	9M2ZkclfkmzNAuTOnZoy4H3PBtLYEFA/JufoXxmbINd1av9p0E3x+MqkYHKn2ZEt4NLvPJYLzCy
-	aXdsTasIBhNlS0QlsJsG6p/RU1c=
-X-Received: by 2002:a17:903:32c5:b0:2ef:e864:e0fe with SMTP id d9443c01a7336-2f49f528743mr50776435ad.25.1797253397709;
-        Mon, 14 Dec 2026 05:03:17 -0800 (PST)
-Received: from [127.0.1.1] ([182.220.65.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.03.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:03:16 -0800 (PST)
-From: Chanho Park <parkch98@gmail.com>
-Date: Mon, 14 Dec 2026 22:02:51 +0900
-Subject: [PATCH 6/6] scsi: ufs: exynos: Fix Auto v9 PCS lane programming
+	Mon, 14 Dec 2026 13:03:24 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797253400; x=1828789400;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   cc:from:to:subject:references:in-reply-to;
+  bh=3+e61I/9Kdvo23NG5S0bZILw6qft4I2JFjcP+is2ccQ=;
+  b=LqaJE2o7kYs6Nu0eGR7pAVh1rGa1XNte1nOUD+V0VEKkgJcxLM2lmZtQ
+   tA2F8m8LQlOtwfYcL1zuWU3vZ1ghJ3zsDBZ79dhk644bHNIEQ+r2YU9BE
+   MN+Fd53rvfpWgVnvLMcDkLxgAIsm/Ka69DvifuSStVvi01uAwpzJKT4qX
+   X15EDqpFZHiSKUcidsxqNKXNOLmj/kim1ofvLvvGrsXYY9dfSAMWeq6q2
+   Ts8cQ38aVyRu5EWp3Z3BGHUbRrKl3rJ2yfS7BkKMH4EN2SNtomnguiZff
+   R0s9sinY5pT+CcatQshQ8crlmlDqX/iOHy4rneSzZxk6cV2oyNPzOp6DP
+   w==;
+X-CSE-ConnectionGUID: JKeKF8y3SLWUX+qU8c666g==
+X-CSE-MsgGUID: kjGI46TgTQCNzLbdns99ow==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="78873278"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 06:03:19 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 06:03:18 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Mon, 14 Dec 2026 06:03:18 -0700
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-exynosautov9-ufs-host-v1-6-e191348a384b@gmail.com>
-References: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
-In-Reply-To: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
-Cc: Peter Griffin <peter.griffin@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Bart Van Assche <bvanassche@acm.org>, 
- linux-scsi@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Chanho Park <parkch98@gmail.com>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2026 14:03:17 +0100
+Message-ID: <DNKH5OI56JDW.DK124I73VOBG@microchip.com>
+CC: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
+	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Horatiu Vultur
+	<horatiu.vultur@microchip.com>, <linux-arm-kernel@lists.infradead.org>,
+	<netdev@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Matthieu Baerts <matttbe@kernel.org>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH net-next v2 03/10] net: microchip: vcap: index rule ids
+ with an xarray
+X-Mailer: aerc 0.21.0
+References: <20261210-sparx5-l3-fib-tracking-v2-0-a267d9b3606a@microchip.com> <20261210-sparx5-l3-fib-tracking-v2-3-a267d9b3606a@microchip.com> <6bccea72-6f2e-4f98-a495-b73ca804775a@kernel.org>
+In-Reply-To: <6bccea72-6f2e-4f98-a495-b73ca804775a@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_050319_173322_BB043878 
-X-CRM114-Status: GOOD (  14.89  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261214_050321_239809_9FFB998E 
+X-CRM114-Status: GOOD (  19.23  )
+X-Spam-Score: -6.0 (------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,189 +93,129 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The physical Auto v9 host uses standard M-PHY selectors. With the
-broken RX selector quirk set, the RX loop sends local DME_SET
-commands with selectors 0 and 1 instead of 4 and 5 on a two-lane
-link. Drop the quirk for this host so the existing lane loops select
-the appropriate RX and TX lanes.
+On Fri Dec 11, 2026 at 11:21 AM CET, Matthieu Baerts wrote:
+> Hi Jens,
+>
+> On 10/12/2026 15:00, Jens Emil Schulz =C3=98stergaard wrote:
+>> vcap_alloc_rule() picks a rule id by probing ids from 1 and walking the
+>> rule lists of every VCAP instance for each probe, so one allocation is
+>> quadratic in the number of installed rules. Every lookup by id walks the
+>> same lists.
+>>=20
+>> The id is picked in one vcap lock section and the rule is put on its lis=
+t
+>> in another, in vcap_add_rule(). Only listed rules are checked, so two
+>> allocations in between get the same id. All current callers hold RTNL, s=
+o
+>> this does not happen today. The sparx5 LPM rules that follow are
+>> allocated from a workqueue without RTNL.
+>>=20
+>> Keep the rule ids in an xarray in struct vcap_control. vcap_alloc_rule()
+>> reserves the id with xa_alloc(), or xa_insert() for an id given by the
+>> caller, and the slot holds the caller's rule as a tagged pointer.
+>> vcap_insert_rule() stores the installed copy in the slot, and lookups
+>> skip tagged entries, so they only find installed rules. The API copies
+>> rules, so the caller's rule, the installed copy and decoded copies share
+>> an id. vcap_free_rule() releases the slot with xa_cmpxchg(), only when i=
+t
+>> frees the rule that the slot holds.
+>>=20
+>> xa_alloc() returns the lowest free id, so the assigned ids are unchanged=
+.
+>> They are capped at INT_MAX, as vcap_lookup_rule_by_cookie() returns an i=
+d
+>> as an int. An id given by the caller that is in use now fails with
+>> -EEXIST instead of -EINVAL.
+>>=20
+>> Add a kunit test of the id lifecycle.
+>
+> (...)
+>
+>> diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c b/driv=
+ers/net/ethernet/microchip/vcap/vcap_api_kunit.c
+>> index 675289001a00..4e833577ddee 100644
+>> --- a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
+>> +++ b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
+>> @@ -234,6 +234,7 @@ static void vcap_test_api_init(struct vcap_admin *ad=
+min)
+>>  	/* Initialize the shared objects */
+>>  	INIT_LIST_HEAD(&test_vctrl.list);
+>>  	mutex_init(&test_vctrl.lock);
+>> +	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
+>>  	INIT_LIST_HEAD(&admin->list);
+>>  	INIT_LIST_HEAD(&admin->rules);
+>>  	INIT_LIST_HEAD(&admin->enabled);
+>> @@ -1690,6 +1691,64 @@ static void vcap_api_rule_insert_reverse_order_te=
+st(struct kunit *test)
+>>  	vcap_del_rule(&test_vctrl, &test_netdev, 200);
+>>  }
+>> =20
+>> +static void vcap_api_rule_id_test(struct kunit *test)
+>> +{
+>> +	static u32 keydata[32] =3D {};
+>> +	static u32 mskdata[32] =3D {};
+>> +	static u32 actdata[32] =3D {};
+>> +
+>> +	struct vcap_admin admin =3D {
+>> +		.vtype =3D VCAP_TYPE_IS0,
+>> +		.first_cid =3D 10000,
+>> +		.last_cid =3D 19999,
+>> +		.lookups =3D 4,
+>> +		.last_valid_addr =3D 3071,
+>> +		.first_valid_addr =3D 0,
+>> +		.last_used_addr =3D 3072,
+>> +		.cache =3D {
+>> +			.keystream =3D keydata,
+>> +			.maskstream =3D mskdata,
+>> +			.actionstream =3D actdata,
+>> +		},
+>> +	};
+>> +	struct vcap_rule *rule, *copy;
+>> +
+>> +	vcap_test_api_init(&admin);
+>> +
+>> +	rule =3D vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_Q=
+OS,
+>> +			       10, 100);
+>> +	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
+>> +	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
+>> +	KUNIT_EXPECT_EQ(test, -ENOENT,
+>> +			PTR_ERR(vcap_get_rule(&test_vctrl, 100)));
+>> +	KUNIT_EXPECT_EQ(test, -EEXIST,
+>> +			PTR_ERR(vcap_alloc_rule(&test_vctrl, &test_netdev,
+>> +						10000, VCAP_USER_QOS, 10,
+>> +						100)));
+>
+> Coccicheck is complaining about the PTR_ERR comparisons:
+>
+>   drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c:1723:3-10: WARNING=
+: Consider using %pe to print PTR_ERR()
+>   drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c:1725:3-10: WARNING=
+: Consider using %pe to print PTR_ERR()
+>
+> https://netdev-ctrl.bots.linux.dev/build/cocci/results/948949/
+>
+> Is it possible to avoid that (using a temp variable?), please?
 
-Round the PCS clock period to the nearest nanosecond, with ties
-rounded down. At 166562500 Hz, rounding up programs 7 ns instead of
-6 ns. Calculate the line-reset counts using 64-bit arithmetic.
+Yes, in v3 the result of PTR_ERR() goes to a local variable
+first, and KUNIT_EXPECT_EQ() compares that. ptr_err_to_pe.cocci reports
+nothing for the series after the change.
 
-The PCS override is shared by all lanes on the host. Link recovery
-can run during resume, so hold the host's PHY lock while the
-override is open. On a DME error, stop programming lanes, attempt
-to close the override and return the first error.
+>
+> I think it would be cleaner than adding exceptions just for that.
+>
+> pw-bot: cr
+>
+> Cheers,
+> Matt
 
-Fixes: cc52e15397cc ("scsi: ufs: ufs-exynos: Support ExynosAuto v9 UFS")
-Signed-off-by: Chanho Park <parkch98@gmail.com>
----
- drivers/ufs/host/ufs-exynos.c | 118 +++++++++++++++++++++++++++++-------------
- 1 file changed, 81 insertions(+), 37 deletions(-)
-
-diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-index 0424edede80d..030457e6365c 100644
---- a/drivers/ufs/host/ufs-exynos.c
-+++ b/drivers/ufs/host/ufs-exynos.c
-@@ -295,58 +295,103 @@ static int exynos_ufs_get_available_lanes(struct exynos_ufs *ufs)
- 	return 0;
- }
- 
--static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
-+static int exynosauto_ufs_config_pcs(struct exynos_ufs *ufs)
- {
- 	struct ufs_hba *hba = ufs->hba;
--	int i, ret;
--	u32 tx_line_reset_period, rx_line_reset_period;
--
--	ret = exynos_ufs_get_available_lanes(ufs);
--	if (ret)
--		return ret;
-+	u32 tx_line_reset_period, rx_line_reset_period, period;
-+	int i, ret, err;
- 
--	rx_line_reset_period = (RX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
--	tx_line_reset_period = (TX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
--
--	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
-+	/* The V9 PCS period rounds half-nanosecond ties down. */
-+	period = (NSEC_PER_SEC + (ufs->mclk_rate - 1) / 2) / ufs->mclk_rate;
-+	rx_line_reset_period = div_u64((u64)RX_LINE_RESET_TIME * ufs->mclk_rate, USEC_PER_SEC);
-+	tx_line_reset_period = div_u64((u64)TX_LINE_RESET_TIME * ufs->mclk_rate, USEC_PER_SEC);
- 
--	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
-+	/* Keep another link startup from closing the override mid-sequence. */
-+	guard(mutex)(&ufs->phy_lock);
-+	ret = ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
-+	if (ret)
-+		goto disable_override;
- 	for_each_ufs_rx_lane(ufs, i) {
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD, i),
--			       DIV_ROUND_UP(NSEC_PER_SEC, ufs->mclk_rate));
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD_EN, i), 0x0);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD, i),
-+				     period);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD_EN, i), 0x0);
-+		if (ret)
-+			goto disable_override;
- 
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE2, i),
--			       (rx_line_reset_period >> 16) & 0xFF);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE1, i),
--			       (rx_line_reset_period >> 8) & 0xFF);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE0, i),
--			       (rx_line_reset_period) & 0xFF);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE2, i),
-+				     (rx_line_reset_period >> 16) & 0xFF);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE1, i),
-+				     (rx_line_reset_period >> 8) & 0xFF);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE0, i),
-+				     (rx_line_reset_period) & 0xFF);
-+		if (ret)
-+			goto disable_override;
- 
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x2f, i), 0x79);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x84, i), 0x1);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x25, i), 0xf6);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x2f, i), 0x79);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x84, i), 0x1);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x25, i), 0xf6);
-+		if (ret)
-+			goto disable_override;
- 	}
- 
- 	for_each_ufs_tx_lane(ufs, i) {
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD, i),
--			       DIV_ROUND_UP(NSEC_PER_SEC, ufs->mclk_rate));
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD, i),
-+				     period);
-+		if (ret)
-+			goto disable_override;
- 		/* Not to affect VND_TX_LINERESET_PVALUE to VND_TX_CLK_PRD */
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD_EN, i),
--			       0x02);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD_EN, i),
-+				     0x02);
-+		if (ret)
-+			goto disable_override;
- 
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE2, i),
--			       (tx_line_reset_period >> 16) & 0xFF);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE1, i),
--			       (tx_line_reset_period >> 8) & 0xFF);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE0, i),
--			       (tx_line_reset_period) & 0xFF);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE2, i),
-+				     (tx_line_reset_period >> 16) & 0xFF);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE1, i),
-+				     (tx_line_reset_period >> 8) & 0xFF);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE0, i),
-+				     (tx_line_reset_period) & 0xFF);
-+		if (ret)
-+			goto disable_override;
- 
- 		/* TX PWM Gear Capability / PWM_G1_ONLY */
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x04, i), 0x1);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x04, i), 0x1);
-+		if (ret)
-+			goto disable_override;
- 	}
- 
--	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x0);
-+disable_override:
-+	err = ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x0);
-+	return ret ? ret : err;
-+}
-+
-+static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
-+{
-+	struct ufs_hba *hba = ufs->hba;
-+	int ret;
-+
-+	ret = exynos_ufs_get_available_lanes(ufs);
-+	if (ret)
-+		return ret;
-+
-+	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
-+	ret = exynosauto_ufs_config_pcs(ufs);
-+	if (ret)
-+		return ret;
- 
- 	ufshcd_dme_set(hba, UIC_ARG_MIB(PA_LOCAL_TX_LCC_ENABLE), 0x0);
- 
-@@ -2261,7 +2306,6 @@ static const struct exynos_ufs_drv_data exynosauto_ufs_drvs = {
- 				  UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING,
- 	.opts			= EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL |
- 				  EXYNOS_UFS_OPT_SKIP_CONFIG_PHY_ATTR |
--				  EXYNOS_UFS_OPT_BROKEN_RX_SEL_IDX |
- 				  EXYNOS_UFS_OPT_NO_RX_SYNC_MASK |
- 				  EXYNOS_UFS_OPT_HCI_NEEDS_CORE_CLK,
- 	.iocc_mask		= UFS_EXYNOSAUTO_SHARABLE,
-
--- 
-2.43.0
-
+Thanks,
+Emil
 
