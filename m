@@ -2,133 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A134606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:45:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F9B606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZsUm3vsP;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wX2CA0VL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yDkOwUmL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwaGBDm/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xMRBncVf3kkJ4MHH2F4TiX5vwWWJLx1eTxgfEUmINkw=; b=ZsUm3vsP8hrFrQg9SeS1y7vyly
-	TOY/s1jCLgkuTvfv7aWyFTmzc1ly5D3+D/z6LwKjbybKENUfuLqkc2wgHQoKMeKvWPseC9l6FjbtG
-	JPHEYAJNCQyROIFTN7vZLLC8ghJSrmeEGNAXrCL3lNuuavH4iw8tiXjIWPOZPbY6J0KLVUTCywLdg
-	9VeKJziFkoeJZT4SjCPJqhY4ftqq3E303Mmqz50BSfbCDnOcisgXDg97Zqzg44QShHA+fIOiB+cQH
-	Q0tNnbrUDIY6r1hu7TeHz3XO6gIyZ+aBbyysFdwWOxv5TC4MMFhSG9C+2OFb3+WgnDevxDVxHZEdf
-	5ouPR8aw==;
+	bh=0KveJvt7uS34+FGQTkO4rZGp5Bg3onfdBI1wflzgKEQ=; b=yDkOwUmLbZxl+Gsx8D+naLR8dz
+	pm2uD4ekrYT716ASjTwKBEaYrRildNjOuFQrYLXCiF6JTo5nyZu0NiTFvFfvXTl/Avg8ma1WUHSSF
+	oadChVUCeKFsEv2PVe5IUIuEOI3o5seZvykBMPOCFMu8aSM+Q+SIkJidtwWLAIuSwMcl5gqNpSKzG
+	P/eLwOLztjaaOfVd90RRNYrIx6wSRwaFPzP7gQixtBB2dsHiNAVNPy3vHEZJ3XfFbt+v/X5MHgoSd
+	pXUNeg2hEJH1iSOU/xclJMr9xiUPVaqjV+3cuWP6ETbbljiUn/n2kXpdg3rDu34GlCO7vaUnAc8uP
+	d7/Gg0Wg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9B5-00000008Fz6-0Hxz;
-	Mon, 14 Dec 2026 16:45:31 +0000
-Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
+	id 1xd9Ch-00000008GCZ-0eDc;
+	Mon, 14 Dec 2026 16:47:11 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9B2-00000008Fyg-155Q
+	id 1xd9Cf-00000008GC5-2dmm
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 16:45:29 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P3SNLhQTdiHAenOiPP7jAy6nXJo4pqOnK9CgJzL+4H2+u7ceg9QzuBiwzlSBifP7I1mQN+7wwv+5T7WoqWmnNmkEzPpviNHb498Rk2uP6/4JcRCSkEYdGHp/tbyZ6b+tQSsBekXlstt0Xtf+WpWf715xsmfmW/xusM5KOJBVfUFhhwDCV0KIvCVb960v8kR5Ofz4lMWe8BHFbkEh69XrqVQ5g7vqtwvCgr7AgzFwa2MX1AoCTpQM3zJ83kWhmedppxYibz2WaujpgjNQCTzwLlaD+BpSBIaC/Vddb0ki1NBVRh2K0RUDGxHxnEdvGuXQB6wyuJv7zoSBDwJx1yCdtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xMRBncVf3kkJ4MHH2F4TiX5vwWWJLx1eTxgfEUmINkw=;
- b=Jfrs0O/djnpEIIWKf5OZ1aqhnHZx0sbWA49KNAXWKpKDeY3GgO72LNjFmGIUuVWyjzyTPQ9kJOM9jyJsWg+ibIm9qb5CrB1eEqE+U0V59cugIesuCGSK76fZH7qDr7EI2Lfme1EbafJ9Ruc/YEJWgOsqhlzYs/T6NyuB6FTvMxF/hK5dBipucALSygdx8MVvRjC5JTvgSNn8eIQb+A11q7riGnC+BNrdkH5ZmFRnSODBn7WdzbsY6RQFKhb+MWJ26Kih/tm+hoZtOwHf+5QKXhxJT/2i+X73xAlv7MZ66AsvW32TEAKznuQC6pM9VdwFezXt4kuNRWYKaNtEwzLrow==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xMRBncVf3kkJ4MHH2F4TiX5vwWWJLx1eTxgfEUmINkw=;
- b=wX2CA0VLFnghxSh0V4sLvRN+Dj8/Bciww9D4P9kqg1j2KXjq+7pjjI0DcjAlQGodDPiKfzavrv55JNWm6Ra+/ukTVfDPWIck5Z4worjbSAtm0fFRvc7hhXO9LxlrQs0sZsQ7P2636ok4HvCX7SBYULz9fEzinMK6bhEMyploXOBuRF5qFdEsncGAMwSCE+mi5Ry+0PJ30LK068RzTg21b/gTj0S37W1jilQjTVTSoTzmhT3mzZ9N1QBD96oP5xTeUjpeI+1goYnTe5qn6lCe7XX9jRD0BT3OsIcxw6feFCiL3F4BeoARuy4ZpP3bQEjIrgq8KCC3CAFQN24yBeS2og==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU4PR04MB11984.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 16:45:21 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 16:45:21 +0000
-Date: Mon, 14 Dec 2026 10:45:14 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Jelly Jia <jelly.jia@cixtech.com>
-Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com,
-	devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 13/15] dmaengine: arm-dma350: Add cyclic transfers
-Message-ID: <ayAdGlh57jx9dEh7@SMW015318>
-References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
- <20261214105632.1938335-14-jelly.jia@cixtech.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214105632.1938335-14-jelly.jia@cixtech.com>
-X-ClientProxiedBy: CPH0EPF000005E5.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::63b) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Mon, 14 Dec 2026 16:47:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 160E343F84;
+	Mon, 14 Dec 2026 16:47:09 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797266829;
+	b=X4jEzu/nug0N6uzkk8B8ccjm9oZwTxYrFejOv4OBBggmpk1GXMgN1rqzR28CkK8ZNb3Q
+	 tFH3rgWt+e4ZxETLcsMelSTPr35VYFoNbtdxvFxCM9bOuESqhCizUU/zupgbUJgoS2RwK
+	 u7liLZy3gUmRf+MEHuzLrEyasbbO/WWdw5WmEaAkR5L9USoUSmWvy+7ALelYKteTEgBTg
+	 nSvTSuDHXLBZJ2BOwzyX93u0w8BSeWoihnFftI15EoA6mZEKdgWn1O1+4Et89qICNoYTH
+	 zLA2I5+cJ3rAcrbekSqotjsAyYmWuvBhBI0VFZNArxKFiWgl6lw9v9+i72/Iq7Hbr9Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797266829;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0KveJvt7uS34+FGQTkO4rZGp5Bg3onfdBI1wflzgKEQ=;
+	b=BciuwsTKEnT692daZgJYHbAf8TIvjcwq7MDNgzy/pM4ZpOl9Su9CK1VxHWsPqyde6+ip
+	 h3qd4m86qAcxI+4KckrCrCSS4A/1mwkWHCRLVONE1I7G2iPjDFLgulO0tmwsIRA9ITt/6
+	 AsobOib9uCtro5NOkpbRMQRmWqhIsHuD+KsL+i3AM5t8T0YZy737N8uj1scB45dFcTtnP
+	 +RyJ197d2nVvFgP4nGkkCz2es3IrMBqpsrypL3vpgWm/mrFDl98JovaSnUdRPM8CwDHes
+	 1qM1TaOCLizAztlNlbgwAq/2XxJX/HWd0NYmNDAR7yhmDv0JppZW+cNeXAPXlCYBQpg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 69D841F01566;
+	Mon, 14 Dec 2026 16:47:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797266828;
+	bh=0KveJvt7uS34+FGQTkO4rZGp5Bg3onfdBI1wflzgKEQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BwaGBDm/aFByNfOPYKIwh6lxN8Q5A2xc5Uog7rY33UUHDWQOA+qLnbMsFYAXIPAjg
+	 a60Jx8X5t8MqduYLw2irbVB0/mvZnWvi8xmsKjSNg12ATDHUg7P0OG8mls4+WMV7jp
+	 OH06g+w5IMF9Qg4Ibpvo1EBM+6J7oB2aAEuKSe/qj9S+Bg86o8qjcUqOunGzUdA+qP
+	 fhCLXNy2HChhnd6snu9ss2CufzqHgufD3CwtCmmyfKxZX5bJSCODUBM1P3P6tQ6185
+	 C+NbfjMulccKdIb+jwJ7Cj9bm9/omV7Ktg8slARVxjlGiPenZCwBh9cSPcCDMlSuHC
+	 ec9zT0dXHgzNQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C333153C43;
+	Mon, 14 Dec 2026 16:47:07 +0000 (UTC)
+From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] usb: musb: sunxi: Fix unbinding and rebinding
+Date: Mon, 14 Dec 2026 10:47:06 -0600
+Message-Id: <20261214-musb-sunxi-unbind-v2-0-a763be8ed68b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB11984:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 0a25b991-e525-4789-b2e1-13f94b2ab9ee
-request-id: 9ced25d3-b603-4d2d-a701-08df5a01a489
-X-MS-Office365-Filtering-Correlation-Id: 9ced25d3-b603-4d2d-a701-08df5a01a489
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|19092799006|18002099003|22082099003|10067099003|261022113327099003|261022075727099003|261021135927099003|261021121427099003|261022115727099003|261021123027099003|261022105027099003|261026135527099003|261021133027099003|261021130227099003|261026121527099003|261026130827099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|6133799003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: /RCKXeh4y2SYj+w7VVkxD+Ufatv9wqzHLRQ5G2LTbyX6XUs0UJAYWMrXpk87Btk6Q2Kd6rUvjcLW6lEyDBV5DAGXb1k9440WIMk5afVAMWmRyO0WmLPA84tp0w0ZwzRme3DtgkTZ/7qatixcBqEj13ZT3C2eYSnuMmTIBLepZNQFkydlkTuUbX76x6meuXJDbgrpST95H/RKgi0XmUTUA+uOUwcMOnhtib9Ah0LaOUwPuePKGzhfls85owpBNiDw1Qri/lE2zq83tW0OrIliUkA/C484kFJfdrhqwl9a3a56YEc1+9nqFAo30+LPGfGoVw1Gj+iowwlIDpP698cXrn/UFVK6aScSUTKI7AilF56tLTel5b59YkDvcSPaZ7uLjIxwSu2McyFOO/T0ZTlcnPM6bgAOL2uSRylINY5JatN+Kd5M316plv6SR+hpALiFpe4fw8btPTMLEZn4vHWdUBCXNYzN6HvxV+lb+EpfTNmJE1G/FTIwNMEgbyTd10HTQv8Cu9Rta+9uJc7r4yle2oXKe0S1AcaPGHGjQq1M9RIpWdtj8wG2lAHRr2oOq7uFu1ufmCJSaWtmy9ds4vz5h0ZgfedWcnkJHduWbSdhMSv6mv2IpPh9BxhLtofv2yPw
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(261022113327099003)(261022075727099003)(261021135927099003)(261021121427099003)(261022115727099003)(261021123027099003)(261022105027099003)(261026135527099003)(261021133027099003)(261021130227099003)(261026121527099003)(261026130827099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?VL4EQlq26/0U2pSgMazMNaGKt6XuH7jrj6IVMP9BoRMH1P3UjhJlO4CWN23k?=
- =?us-ascii?Q?nAvYKEz5hQKnnpqw2dJYONbMCSyBqkWLcFrL2khH+YyCwkFrbgyZGRvynKSQ?=
- =?us-ascii?Q?d0kwWYCtDHiK/Mwekm39zVKd23B59REDnwfQnkURVeF/k3yOmkmgQB8j+G9u?=
- =?us-ascii?Q?LTpIsbTRYyaK3PJMBc67mPc/3QFhDbzca6NeMwlGn7tuCBUiPmoeSU5C4QbU?=
- =?us-ascii?Q?AX84djNFNcrZjokAAC4aeDUWyiukNN1P8KLjDrfpSBDdsoAPdtyPC14LY4PD?=
- =?us-ascii?Q?CB8EySrf90FV6Jh/VpTm8QwEaLFgcGflABh4EmBjVz3nmHM+pxlF3+NljBU7?=
- =?us-ascii?Q?EuE4NpAzCcPmo8UfQLOgJe7AbPOUOmlMxr7hZt/l3zgusDKsAsXm9r5RNy5S?=
- =?us-ascii?Q?2CvrDQOD1krAGSqhcn/XkxAcgjfYuRQKX9mz81sfM/PA6xP+kE3c5KITsti/?=
- =?us-ascii?Q?3KZeU43l1q3ae+CCXwwJrRm88cSfdB7l80J7udF1VF1VSfz8itjn9DMlLa7v?=
- =?us-ascii?Q?EgC6tC68BHc3SslMjPA4De90XN8rVK2ueYsr0C34TcbtOagdqNY+2hpawpbn?=
- =?us-ascii?Q?JTWD6HHxH+p0UlSMcwMqhpp8qboQbD3h1a5G2pAuTi2fFRGfyHfaj0P0RpNC?=
- =?us-ascii?Q?z5OD/LCJTT1kxN+YF6mHm3j+n3ilidoZRyz3YrNuTWu5+okFJwSb8kjJ2N2P?=
- =?us-ascii?Q?LjhRXeJuOjXFQ0uDoe4bGASW7QqOSXBXP/qkVfm2dLUdz3aqwA04kc7+ggTd?=
- =?us-ascii?Q?BdI5LMqwcazWCVnrRrjypPWBicml7MKgU6cvNqPWYAUURBW9yjbu1amQo0tx?=
- =?us-ascii?Q?Igh0UeMF1Owt84dgI7CnVM3YzUuRBlxJ1QiMOEl6vJ6d5N96vngG2hn59hd0?=
- =?us-ascii?Q?MqUCVqXV0/lNVjXOKBdm3w4V4pe5k1ryHn2mDYvfVVnDI938x+zhq0TRB7Cr?=
- =?us-ascii?Q?OzD4wCbZM/LeRuL0+rzNddaUR4ssdRBbDM8UvoV0kWDiXkgHI+ei3WzYklle?=
- =?us-ascii?Q?HRj+sdkeeyeOXqPAbCsSquDkfJ1Q7mUK2t4mFNA9fXG79kplXD/38heKV0ew?=
- =?us-ascii?Q?XB5o6k5/OPM8Nl/nerfKtR/SORI88HfmtlhBfjopHZEkCqS2ClK1HyZn1KA6?=
- =?us-ascii?Q?pUDBbcmuzfCNprHZB4beC/rRqM12MUv1vk/BPY6YkImJ2be7cR07AdISFB0F?=
- =?us-ascii?Q?SUt30e/pZ8Tj4ZtlK0m8J+4x0zyf3mAD4JmKs67EWoVLHGSkf21ptOqx7t8O?=
- =?us-ascii?Q?vtg6dcZb2Bp/RJT04eB2+A4JFSFER5pt08uy1M3K2E7cTvPkwnEt9l+sWiiH?=
- =?us-ascii?Q?EJW2U4YyuJ2VbHM99+txxVFIe4jAXtY29DGbWPwQUQuxP81DMKxRQ2t1Cidr?=
- =?us-ascii?Q?IW4XCPRnRjOL/a533QhCGe0a9nGCXHlHrBGyrBllbVtD6XR5X6nrzLyfQzrd?=
- =?us-ascii?Q?EsCwUt0K1ORDfapAAo90Usly9SfGaYItDuf2T2DV6DIuI2oPZVhwR6MTvuE3?=
- =?us-ascii?Q?w7PsFpWas52LMDfucZWnpFMqWA5QjeqyVgldSdM+PsRP1STdkHAI8jRAINHl?=
- =?us-ascii?Q?R3wHGoBA8A5lMlYbB0InUgluRce6jBHfZVu65CM6tN1UxpqjMjAzLBnJzpip?=
- =?us-ascii?Q?GJyFf/1qb7v36/bG0fKQQnmGqutevvBu4eW8pcffIsw1GUs6Hj6BQawAFNHu?=
- =?us-ascii?Q?GIK3IRxSEZQuPOsr0uEd6eSnIB5kqsM3dTsHeiFopFUv06C3Z0JmY3P2zszE?=
- =?us-ascii?Q?JxYoX/YFvlAYGzTzwwO/mlVXMOysEKCdy+I9yo1DwEQhDKxCJZv/?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9ced25d3-b603-4d2d-a701-08df5a01a489
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:45:21.4389
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PTEOWA7iSL9k/veBa6noip9sl5qSmThaKl1a7s7LRCgHMdwRCF9nZ23Q8/xk4oKH5CdebAx77/qbl53j3wpp5VXkayTyEEcCfkNz+gYyyrdWZvkfJRlM4LgD4TUNV3HD
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB11984
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_084528_441365_0C513FCE 
-X-CRM114-Status: GOOD (  25.86  )
-X-Spam-Score: 0.0 (/)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIodIGsC/32Nyw6CMBBFf4XM2jFtU5G48j8Mi76AMVJMhxIM4
+ d8F3Ls8ybnnLsAhUWC4FQukMBHTEDdQpwJcZ2IbkPzGoIQqpZQC+8wWOceZMEdL0aMyVnvhS+u
+ uJWy7dwoNzUfzUf+Ys30GN+6h3eiIxyF9jtNJ7t6//iRRoK+UvFS6cdroe9sbep3d0EO9rusXX
+ nJcV8QAAAA=
+X-Change-ID: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: regressions@lists.linux.dev, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Maxime Ripard <mripard@kernel.org>, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Rajan Yadav <rajanyadav0307@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797266827; l=1562;
+ i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=sXCbEeIQr6xdiuH5Z572vJzvcvU0xNsdF5PNAaFrJoI=;
+ b=KLqJk69/skPc0D9y5WTlnmaWW33L9yIw3uILLwUTIiWm0YFpZCm+/FC3ut7Q4Eg2SMyxCgAYN
+ yAxATcWOuCBA9vBhpBfJQtLB0vAaK5KpevNz/YcwviRa7ZK/CsQ5OFX
+X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
+ pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
+X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
+ auth_id=1391
+X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,261 +114,55 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: rajanyadav0307@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 06:56:30PM +0800, Jelly Jia wrote:
-> From: Jelly Jia <Jelly.Jia@cixtech.com>
->
-> Build a coherent command ring for a peripheral buffer and report period
-> completion through virt-dma cyclic callbacks. Derive residue from the
-> hardware link pointer instead of counting interrupts, since completions
-> can coalesce.
->
-> Validate period and buffer lengths before constructing the ring and
-> retain the descriptor's mapped peripheral configuration until release.
-> Terminate an errored cyclic descriptor without completing it as ordinary
-> queued work.
->
-> Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
-> Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
-> ---
->  drivers/dma/arm-dma350.c | 152 ++++++++++++++++++++++++++++++++++++---
->  1 file changed, 143 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-> index dea89099aa3f..2baa6b7a1dee 100644
-> --- a/drivers/dma/arm-dma350.c
-> +++ b/drivers/dma/arm-dma350.c
-> @@ -241,7 +241,10 @@ struct d350_desc {
->  	struct d350_peripheral_config *config;
->  	size_t ncmds;
->  	size_t bytes;
-> +	size_t period_len;
-> +	size_t periods;
->  	u8 tsz;
-> +	bool cyclic;
->  	struct d350_hw_cmd cmds[] __counted_by(ncmds);
->  };
->
-> @@ -662,6 +665,59 @@ d350_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
->  	return NULL;
->  }
->
-> +static struct dma_async_tx_descriptor *
-> +d350_prep_dma_cyclic(struct dma_chan *dchan, dma_addr_t buf_addr,
-> +		     size_t buf_len, size_t period_len,
-> +		     enum dma_transfer_direction direction, unsigned long flags)
-> +{
-> +	struct d350_chan *dch = to_d350_chan(dchan);
-> +	struct d350_desc *desc;
-> +	dma_addr_t dev_dma_addr;
-> +	enum dma_slave_buswidth width;
-> +	size_t period;
-> +	u32 maxburst;
-> +
-> +	if (!buf_len || !period_len || buf_len % period_len ||
+This series fixes two bugs in the sunxi musb glue:
 
-Move these 3 check to dmaengine.h to avoid each dma engine drivers to check
-it.
+1. Unbinding the glue gives a use-after-free in devm_usb_phy_release(),
+   a regression since v6.12 (commit 498dbd9aea20). Patch 1 fixes it the
+   same way as the mediatek fix, commit 9e849380e3f8 in usb-next.
 
-> +	    buf_len > U32_MAX || !is_slave_direction(direction))
-> +		return NULL;
-> +
-> +	desc = kzalloc(struct_size(desc, cmds, buf_len / period_len), GFP_NOWAIT);
-> +	if (!desc)
-> +		return NULL;
+2. Binding the musb-hdrc child again fails with -EEXIST, because the
+   extcon notifier is not unregistered when the child unbinds. Patch 2
+   fixes it.
 
-kzalloc_flex()
+Tested on a KickPi K5C (Allwinner A133) with v7.4-rc1 and KASAN.
+Patch 2 was only tested on top of patch 1.
 
-Frank
+Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+---
+Changes in v2:
+- Patch 2: also cancel glue->work on the init error path (Sashiko).
+- Rewrote the commit messages; moved the AI notes below the ---.
+- Dropped the mediatek.c note; commit 9e849380e3f8 fixed it.
+- Link to v1: https://patch.msgid.link/20261110-musb-sunxi-unbind-v1-0-d821584fc4a4@gmail.com
 
-> +
-> +	desc->direction = direction;
-> +	if (d350_slave_params(dch, desc, &dev_dma_addr, &width, &maxburst))
-> +		goto err_free_desc;
-> +
-> +	if (!IS_ALIGNED(buf_addr | dev_dma_addr | period_len, width))
-> +		goto err_free_desc;
-> +
-> +	desc->bytes = buf_len;
-> +	desc->period_len = period_len;
-> +	desc->periods = buf_len / period_len;
-> +	desc->cyclic = true;
-> +
-> +	if (d350_alloc_cmds(dchan, desc, desc->periods))
-> +		goto err_free_desc;
-> +
-> +	for (period = 0; period < desc->periods; period++) {
-> +		dma_addr_t mem = buf_addr + period * period_len;
-> +		dma_addr_t next = desc->cmds[(period + 1) % desc->periods].dma;
-> +
-> +		d350_fill_slave_cmd(dch, desc, desc->cmds[period].cmd, mem,
-> +				    dev_dma_addr, period_len, true, next,
-> +				    direction, width, maxburst, CH_CTRL_DONETYPE_CMD);
-> +	}
-> +
-> +	return vchan_tx_prep(&dch->vc, &desc->vd, flags);
-> +
-> +err_free_desc:
-> +	d350_config_put(desc->config);
-> +	kfree(desc);
-> +
-> +	return NULL;
-> +}
-> +
->  static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
->  		dma_addr_t dest, dma_addr_t src, size_t len, unsigned long flags)
->  {
-> @@ -908,6 +964,74 @@ static u32 d350_desc_bytes(struct d350_desc *desc)
->  	return desc->bytes;
->  }
->
-> +static u32 d350_get_cyclic_residue(struct d350_chan *dch)
-> +{
-> +	struct d350_desc *desc = dch->desc;
-> +	size_t period;
-> +	size_t next;
-> +	u32 linkaddr;
-> +	u32 linkaddrhi;
-> +	u32 xsize;
-> +	u32 xsizehi;
-> +	u32 hi_new;
-> +	u32 lo_new;
-> +	u64 next_cmd;
-> +	u64 remaining;
-> +	int retries = 3;
-> +
-> +	/*
-> +	 * Locate the current period from the next command's address rather than
-> +	 * counting interrupts, since multiple period completions may share a
-> +	 * pending DONE interrupt.
-> +	 */
-> +	do {
-> +		linkaddrhi = readl_relaxed(dch->base + CH_LINKADDRHI);
-> +		linkaddr = readl_relaxed(dch->base + CH_LINKADDR);
-> +		hi_new = readl_relaxed(dch->base + CH_LINKADDRHI);
-> +		if (linkaddrhi != hi_new)
-> +			continue;
-> +
-> +		xsizehi = readl_relaxed(dch->base + CH_XSIZEHI);
-> +		xsize = readl_relaxed(dch->base + CH_XSIZE);
-> +		hi_new = readl_relaxed(dch->base + CH_XSIZEHI);
-> +		if (xsizehi != hi_new)
-> +			continue;
-> +
-> +		/* Retry if the link changed while reading the remaining size. */
-> +		lo_new = readl_relaxed(dch->base + CH_LINKADDR);
-> +		hi_new = readl_relaxed(dch->base + CH_LINKADDRHI);
-> +		if (linkaddrhi != hi_new || linkaddr != lo_new)
-> +			continue;
-> +
-> +		next_cmd = (linkaddr & ~CH_LINKADDR_EN) |
-> +			   ((u64)linkaddrhi << 32);
-> +		for (next = 0; next < desc->periods; next++)
-> +			if (next_cmd == desc->cmds[next].dma)
-> +				break;
-> +		if (next == desc->periods)
-> +			continue;
-> +
-> +		remaining = FIELD_GET(CH_XY_DES, xsize) |
-> +			    ((u64)FIELD_GET(CH_XY_DES, xsizehi) << 16);
-> +		remaining <<= desc->tsz;
-> +		if (remaining > desc->period_len)
-> +			continue;
-> +
-> +		period = next ? next - 1 : desc->periods - 1;
-> +		return desc->bytes - (period + 1) * desc->period_len + remaining;
-> +	} while (--retries);
-> +
-> +	return dch->residue;
-> +}
-> +
-> +static u32 d350_get_active_residue(struct d350_chan *dch)
-> +{
-> +	if (dch->desc->cyclic)
-> +		return d350_get_cyclic_residue(dch);
-> +
-> +	return d350_get_sg_residue(dch);
-> +}
-> +
->  static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie,
->  				      struct dma_tx_state *state)
->  {
-> @@ -922,7 +1046,7 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
->  		if (cookie == dch->cookie) {
->  			status = dch->status;
->  			if (status == DMA_IN_PROGRESS || status == DMA_PAUSED)
-> -				dch->residue = d350_get_sg_residue(dch);
-> +				dch->residue = d350_get_active_residue(dch);
->  			residue = dch->residue;
->  		} else {
->  			vd = vchan_find_desc(&dch->vc, cookie);
-> @@ -1049,7 +1173,7 @@ static irqreturn_t d350_irq(int irq, void *data)
->  	struct d350_chan *dch = data;
->  	struct virt_dma_desc *vd;
->  	struct d350_desc *desc;
-> -	u32 residue;
-> +	u32 residue = 0;
->  	u32 ch_status;
->  	u32 irq_status;
->  	u32 errinfo = 0;
-> @@ -1082,18 +1206,26 @@ static irqreturn_t d350_irq(int irq, void *data)
->  		else
->  			vd->tx_result.result = DMA_TRANS_ABORTED;
->
-> -		residue = d350_get_sg_residue(dch);
-> +		residue = d350_get_active_residue(dch);
->  		vd->tx_result.residue = residue;
->  		dch->status = DMA_ERROR;
->  		dch->residue = residue;
->  		dch->desc = NULL;
-> -		vchan_cookie_complete(vd);
-> +		if (desc->cyclic)
-> +			vchan_terminate_vdesc(vd);
-> +		else
-> +			vchan_cookie_complete(vd);
->  	} else {
-> -		dch->status = DMA_COMPLETE;
-> -		dch->residue = 0;
-> -		dch->desc = NULL;
-> -		vchan_cookie_complete(vd);
-> -		d350_start_next(dch);
-> +		if (desc->cyclic) {
-> +			dch->residue = d350_get_cyclic_residue(dch);
-> +			vchan_cyclic_callback(vd);
-> +		} else {
-> +			dch->status = DMA_COMPLETE;
-> +			dch->residue = 0;
-> +			dch->desc = NULL;
-> +			vchan_cookie_complete(vd);
-> +			d350_start_next(dch);
-> +		}
->  	}
->
->  	return IRQ_HANDLED;
-> @@ -1191,6 +1323,7 @@ static int d350_probe(struct platform_device *pdev)
->  	dma_cap_set(DMA_MEMCPY, dmac->dma.cap_mask);
->  	dmac->dma.device_prep_dma_memcpy = d350_prep_memcpy;
->  	dmac->dma.device_prep_slave_sg = d350_prep_slave_sg;
-> +	dmac->dma.device_prep_dma_cyclic = d350_prep_dma_cyclic;
->  	dmac->dma.device_pause = d350_pause;
->  	dmac->dma.device_resume = d350_resume;
->  	dmac->dma.device_terminate_all = d350_terminate_all;
-> @@ -1245,6 +1378,7 @@ static int d350_probe(struct platform_device *pdev)
->
->  		if (d350_slave_supported(dch)) {
->  			dma_cap_set(DMA_SLAVE, dmac->dma.cap_mask);
-> +			dma_cap_set(DMA_CYCLIC, dmac->dma.cap_mask);
->  			dmac->dma.directions |= BIT(DMA_MEM_TO_DEV) |
->  						BIT(DMA_DEV_TO_MEM);
->  		}
-> --
-> 2.54.0
->
+I used Claude Code (Anthropic, Opus 5.5) on this series.
+It found the causes, wrote the fixes and the tests.
+I reviewed the code and ran the tests on my K5C.
+
+---
+Rajan Yadav (2):
+      usb: musb: sunxi: Unregister the generic PHY after dropping its reference
+      usb: musb: sunxi: Unregister the extcon notifier in sunxi_musb_exit()
+
+ drivers/usb/musb/sunxi.c | 47 +++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 35 insertions(+), 12 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
+
+Best regards,
+--  
+Rajan Yadav <rajanyadav0307@gmail.com>
+
+
 
