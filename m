@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FB0606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FC1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zVw3XOGR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEDfgssN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sblFI3I2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rkba3BD0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=; b=zVw3XOGRoR8yja
-	fsu2D7qaTRnAIQJXNzx/JVmEwfS1yM7QL6fkpLMfKXXekLZDBj0fQOWptb5NZipUNjbSTieXEF80f
-	zRDhf2A0kRl3SKICbd0DMp2Gq8NBXa4y4LMhVnMDP56zBW9cxAMTwog12DuzwDPSY0G/FSFFfX9US
-	sORJu0EX9qUSKnjXcNML84HyAtsWfFWXsVkCRpMlXNILKTWs5JcCz0oUM4tcoB/ALZSF2nKabmxxh
-	DFMUyHUXNSXLTVovg8jRD00V03Ih/pHdrwtIRU1rZfAnMGjlcFmxk7uK+xLBx+yjAzvVvV1i6vGQq
-	GByvaMNU35wn40zVDcQA==;
+	List-Owner; bh=vH4t7itht61TSBwb1KYFkQHrxjmxljyuXwYgQTskgJc=; b=sblFI3I2ZG3wh6
+	a6SEFjgMQdPXkaMkwN5YfdkzycfsQSOL5DQKPO9AKpNo7CjAPK6mJWDo/516AKNISQ4ts/DXR24dQ
+	8WaU4Yjm09sOA8lagc7wV0AzZjk9oBAzh7SRqCKtaam7ydho2uXxw/wYLRarMGb9II5DlutskMWBs
+	i9m1nMCKnEZPvVOwI8MIELkMB0h3rWMyMIPcV6CwXxxF4UoXv7YBYRrWiekN3IN922CVmKUmwiukJ
+	eSWPbB7Vdac2UZ8mRJIbEKZAKM7E9ZsC0zp2lcMGjgu2x6l5dYBQDmUY6Mj/3HCYPN+xKZVLHr1hD
+	FrcBD64wK9rc9exnaSlQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0WS-00000006T0U-3cPT;
-	Mon, 14 Dec 2026 07:31:00 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xd0WU-00000006T4L-2ij9;
+	Mon, 14 Dec 2026 07:31:02 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0Ub-00000006R1b-1Tiw
+	id 1xd0Un-00000006RGz-0kyb
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:29:05 +0000
+	Mon, 14 Dec 2026 07:29:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 121434504D;
-	Mon, 14 Dec 2026 07:29:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1B81F01824;
-	Mon, 14 Dec 2026 07:29:04 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EA53543D04;
+	Mon, 14 Dec 2026 07:29:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521621F01565;
+	Mon, 14 Dec 2026 07:29:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233344;
-	bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=;
+	s=k20260515; t=1797233356;
+	bh=vH4t7itht61TSBwb1KYFkQHrxjmxljyuXwYgQTskgJc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YEDfgssN0LT74CzqZJDk3Vt/rqpM2AKODu52j8IWAMFr5i8nzssIgWXU+vtsltq8C
-	 MC5rtiV283ic9yfRrAK3BIH9jCQdq5+LLnE1VJZCdF8VRtNVzSX3A3gqS0YhcBEUUk
-	 vdT64ZkT0RDNJHcodYEeWFE0SBb2fld3xpowMI9nZfE/6aW8/AfIfO96y7ZbrYSAaR
-	 df1OVg/5IhtYKqSD5DOQnaaMepVrBwizmaDcFem72rLm9BVKnb8xgk0pZNUnJK8C88
-	 VYbVTlzZPPokJug9hCgP7EQCXCDidZtjVSjQBh7DX20HXb2s/GOHD7JGi5ZsObp2FL
-	 LRS9JLPoTlADQ==
+	b=Rkba3BD0UTF0Egz5JsXe5wbP0y6WSyJNW5srWMO5qhUbU0boLbm1JYp8lmvOr5slB
+	 +UEOWAdkX0LFDT1HlUwkDU+Gt7jzCAuXI/7/vM7o6PPFVGGg5Bi+3959Lo/lcr8IFc
+	 AtXTgVKb3uBwUo59RoZO5aodBk9u0Sr1GGpP4m6iPoDTrmvN6o1MsSCEKJLYFOEYWJ
+	 SoemzsjE4k+nMfwocfnt0zvlvxI0WbYAjEt5vDgcUw7tr5/FwRZ0wDM5uNPGVeE+5q
+	 eACTOgw8kQQlgG2swxSXGYw5ZG3heXs30fF00LRLF+ZGZ5hlQmAjFtoLWKfLUmNsQy
+	 KLZrQd1Nn/qKQ==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 15/22] objtool: Prevent kCFI hashes from being decoded as instructions
-Date: Sun, 13 Dec 2026 23:28:07 -0800
-Message-ID: <9fbf28099385484207d2b92d6d2a53b63a1bfaa3.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Date: Sun, 13 Dec 2026 23:28:24 -0800
+Message-ID: <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -85,103 +85,83 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+Message-ID: <20261214072824.-eKzR9v5PtVeRRopVxFd7ESS5Re68dZIPobKowDXB_Q@z>
 
-On arm64 with CONFIG_CFI=y, Clang places a 4-byte kCFI type hash
-immediately before each address-taken function entry.  Since these
-hashes are in the text section, objtool tries to decode them, leading to
-unpredictable results (e.g., ""unannotated intra-function call").
+Data embedded in .text pollutes i-cache and confuses objtool and other
+tools that try to disassemble it.  Move it to .rodata.
 
-arm64 toolchains use mapping symbols to annotate boundaries between code
-and data.  Use those to just mark such "instructions" as NOP so objtool
-ignores them.
-
-Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/check.c               | 14 ++++++++++++++
- tools/objtool/include/objtool/elf.h | 23 +++++++++++++++++++++++
- 2 files changed, 37 insertions(+)
+ lib/crypto/arm64/sha2-armv8.pl | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 59cf39ced21fe..16bd06c3cd571 100644
---- a/tools/objtool/check.c
-+++ b/tools/objtool/check.c
-@@ -437,6 +437,8 @@ static int decode_instructions(struct objtool_file *file)
+diff --git a/lib/crypto/arm64/sha2-armv8.pl b/lib/crypto/arm64/sha2-armv8.pl
+index 35ec9ae99fe16..e0ee2d5367e72 100644
+--- a/lib/crypto/arm64/sha2-armv8.pl
++++ b/lib/crypto/arm64/sha2-armv8.pl
+@@ -207,12 +207,13 @@ $func:
+ ___
+ $code.=<<___	if ($SZ==4);
+ #ifndef	__KERNEL__
++	adrp	x17,.LOPENSSL_armcap_P
++	add	x17,x17,:lo12:.LOPENSSL_armcap_P
+ # ifdef	__ILP32__
+-	ldrsw	x16,.LOPENSSL_armcap_P
++	ldrsw	x16,[x17]
+ # else
+-	ldr	x16,.LOPENSSL_armcap_P
++	ldr	x16,[x17]
+ # endif
+-	adr	x17,.LOPENSSL_armcap_P
+ 	add	x16,x16,x17
+ 	ldr	w16,[x16]
+ 	tst	w16,#ARMV8_SHA256
+@@ -237,7 +238,8 @@ $code.=<<___;
+ 	ldp	$E,$F,[$ctx,#4*$SZ]
+ 	add	$num,$inp,$num,lsl#`log(16*$SZ)/log(2)`	// end of input
+ 	ldp	$G,$H,[$ctx,#6*$SZ]
+-	adr	$Ktbl,.LK$BITS
++	adrp	$Ktbl,.LK$BITS
++	add	$Ktbl,$Ktbl,:lo12:.LK$BITS
+ 	stp	$ctx,$num,[x29,#96]
  
- 	for_each_sec(file->elf, sec) {
- 		struct instruction *insns = NULL;
-+		struct symbol *map_sym;
-+		bool is_data = false;
- 		u8 prev_len = 0;
- 		u8 idx = 0;
+ .Loop:
+@@ -286,6 +288,7 @@ $code.=<<___;
+ 	ret
+ .size	$func,.-$func
  
-@@ -463,6 +465,8 @@ static int decode_instructions(struct objtool_file *file)
- 		if (!strcmp(sec->name, ".init.text") && !opts.module)
- 			sec->init = true;
++.pushsection .rodata
+ .align	6
+ .type	.LK$BITS,%object
+ .LK$BITS:
+@@ -365,6 +368,7 @@ $code.=<<___;
+ #endif
+ .asciz	"SHA$BITS block transform for ARMv8, CRYPTOGAMS by <appro\@openssl.org>"
+ .align	2
++.popsection
+ ___
  
-+		map_sym = list_first_entry(&sec->symbol_list, struct symbol, list);
-+
- 		for (offset = 0; offset < sec_size(sec); offset += insn->len) {
- 			if (!insns || idx == INSN_CHUNK_MAX) {
- 				insns = calloc(INSN_CHUNK_SIZE, sizeof(*insn));
-@@ -487,6 +491,16 @@ static int decode_instructions(struct objtool_file *file)
+ if ($SZ==4) {
+@@ -385,7 +389,8 @@ sha256_block_armv8:
+ 	add		x29,sp,#0
  
- 			prev_len = insn->len;
+ 	ld1.32		{$ABCD,$EFGH},[$ctx]
+-	adr		$Ktbl,.LK256
++	adrp		$Ktbl,.LK256
++	add		$Ktbl,$Ktbl,:lo12:.LK256
  
-+			/* Use mapping symbols to skip data in text sections */
-+			sec_for_each_sym_from(sec, map_sym) {
-+				if (map_sym->offset > offset)
-+					break;
-+				if (is_mapping_sym(map_sym))
-+					is_data = is_data_mapping_sym(map_sym);
-+			}
-+			if (is_data)
-+				insn->type = INSN_NOP;
-+
- 			/*
- 			 * By default, "ud2" is a dead end unless otherwise
- 			 * annotated, because GCC 7 inserts it for certain
-diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
-index 34572d8fccc6b..6dfb695ec2df9 100644
---- a/tools/objtool/include/objtool/elf.h
-+++ b/tools/objtool/include/objtool/elf.h
-@@ -297,6 +297,26 @@ static inline bool is_notype_sym(struct symbol *sym)
- 	return sym->type == STT_NOTYPE;
- }
+ .Loop_hw:
+ 	ld1		{@MSG[0]-@MSG[3]},[$inp],#64
+@@ -648,7 +653,8 @@ sha256_block_neon:
+ 	mov	x29, sp
+ 	sub	sp,sp,#16*4
  
-+/*
-+ * ARM64 mapping symbols ($d, $x, $a, __pi_$d, etc) which mark transitions
-+ * between code and data.
-+ */
-+static inline bool is_mapping_sym(struct symbol *sym)
-+{
-+	return is_notype_sym(sym) && strchr(sym->name, '$');
-+}
-+
-+static inline bool is_data_mapping_sym(struct symbol *sym)
-+{
-+	const char *dollar;
-+
-+	if (!is_notype_sym(sym))
-+		return false;
-+
-+	dollar = strchr(sym->name, '$');
-+	return dollar && dollar[1] == 'd';
-+}
-+
- static inline bool is_global_sym(struct symbol *sym)
- {
- 	return sym->bind == STB_GLOBAL;
-@@ -509,6 +529,9 @@ static inline void set_sym_next_reloc(struct reloc *reloc, struct reloc *next)
- #define sec_for_each_sym(sec, sym)					\
- 	list_for_each_entry(sym, &sec->symbol_list, list)
+-	adr	$Ktbl,.LK256
++	adrp	$Ktbl,.LK256
++	add	$Ktbl,$Ktbl,:lo12:.LK256
+ 	add	$num,$inp,$num,lsl#6	// len to point at the end of inp
  
-+#define sec_for_each_sym_from(sec, sym)					\
-+	list_for_each_entry_from(sym, &sec->symbol_list, list)
-+
- #define sec_prev_sym(sym)						\
- 	sym->sec && sym->list.prev != &sym->sec->symbol_list ?		\
- 	list_prev_entry(sym, list) : NULL
+ 	ld1.8	{@X[0]},[$inp], #16
 -- 
 2.56.1
 
