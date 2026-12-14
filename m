@@ -2,34 +2,35 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88EF0606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C34606A684
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 02:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aji7zwbA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ERp3MUnb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SCsIXghD3fy1N4AKsju64DfU1bB9a+7VA8UZePJtBwM=; b=aji7zwbAZQ+Tab
-	aUdtjVM6TXiExK1WpfFCaEjHCilgYheJLlFmZ3Z8XOAbnsiI2z7GUQ9yDDcmJUC9xcuRrgDvYZtFQ
-	7PItU2uqL5CfmEPhJQcYlxM3fAPtXEVZc34tE/aK31v958146o+fxQxXYlUm+34MvNLXnqHDgbNl2
-	ry9iQpy3WPtPIp7zkx+jJ+p1AYmNBND95r52+BuTPzT1jlt/EnbRJx7GMgRe/fZjgeogFkIdjm+do
-	hRUdLNaElqzBj0agB1RfnVDHBWnfalSTTRNE8ImexNZcKR83D1gRTazeGhD1Z2gFZJI3DyVJEpY8n
-	3tCQ5aHn0vAp40mpFV8w==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=7CdSaB2a2IAwY27ipYR1GbTwNMtynRY9KoIN9DYykJo=; b=ERp3MUnbJ+C6C0ezhujNB6aeVW
+	M5wjstKeWI750Bo1oMKnJGSME6YxcBge2c5K5qBvdJJD3Q0bUDKGPeF+DOjzHrhIcrDQRwFJmxcES
+	2LIEMk4MlK1dTwGjJKSxKvzKnDzhRpE79jUbN8W12lWO/JbOqjjcswjEgzfPjktJ9GUdvRDd/7SOj
+	WXUHgIZnTBynLqHuNTQpYmVuYJecIjrLmnzJPoreUne+VUPyr/rj/4JtxJzZcbGytVI+tcWwbwP0a
+	g1tNc7ovvMZWVwQvfvJfnAig86pyeoXsTEARZms7MNtzAHVvBm2WPnWPUQbJhfryAB7Uh6fYV3lp5
+	hXatmo1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvcA-000000060Mf-0yEy;
+	id 1xcvcA-000000060Mp-2L5y;
 	Mon, 14 Dec 2026 02:16:34 +0000
-Received: from out28-121.mail.aliyun.com ([115.124.28.121])
+Received: from out28-53.mail.aliyun.com ([115.124.28.53])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvc7-000000060La-375U;
+	id 1xcvc7-000000060LX-1KwD;
 	Mon, 14 Dec 2026 02:16:33 +0000
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.2101424|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00221578-0.000296395-0.997488;FP=14794307250485331621|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kNCzON2_1797214582;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzON2_1797214582 cluster:ay29)
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.07919353|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00317827-0.000156856-0.996665;FP=16713864537548091361|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kNCzOK5_1797214580;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzOK5_1797214580 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 10:16:23 +0800
+          Mon, 14 Dec 2026 10:16:20 +0800
 From: Xiaolei Wang <wangxiaolei01@kaihong.com>
 To: andrea.porta@suse.com,
 	linusw@kernel.org,
@@ -42,20 +43,17 @@ To: andrea.porta@suse.com,
 Cc: linux-gpio@vger.kernel.org,
 	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
-Date: Mon, 14 Dec 2026 02:16:16 +0000
-Message-Id: <20261214021616.959177-3-wangxiaolei01@kaihong.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] pinctrl: rp1: fix RT sleep and clean up map freeing
+Date: Mon, 14 Dec 2026 02:16:14 +0000
+Message-Id: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
-References: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_181631_928622_8F8678F8 
-X-CRM114-Status: GOOD (  10.12  )
+X-CRM114-CacheID: sfid-20261213_181631_534802_50503E3A 
+X-CRM114-Status: GOOD (  13.10  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,66 +73,76 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The rp1 driver open-codes a dt_free_map callback that frees the config
-arrays of pinctrl maps and the map array itself.  This duplicates
-pinctrl_utils_free_map(), which the pinctrl core already provides for
-exactly this purpose.
+This series contains two independent changes to the RP1 pinctrl driver:
+a fix for a real PREEMPT_RT bug, and a cleanup that removes duplicated
+code and a small leak.  They do not depend on each other.
 
-The local copy only handles CONFIGS_PIN maps.  Because the driver can
-delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
-maps may also be produced, and their config arrays would be leaked by
-the open-coded version.  The core helper handles both types, so using
-it removes the duplicate code and closes that leak at the same time.
+Patch 1 makes the gpio, RIO and pads regmaps use raw spinlocks.  The
+gpio irq_chip callbacks run in atomic context -- irq_set_type() is
+called with the irq descriptor's raw spinlock held, and the driver
+itself disables preemption and interrupts while touching the registers.
+The gpio chip is also declared non-sleeping, so ->get(), ->set(),
+->get_direction() and ->set_config() can run in atomic context as well:
+the first three reach the RIO regmap, and ->set_config() ends up in the
+pinconf callbacks that program the pads regmap.  On PREEMPT_RT all three
+regmaps use the default spinlock_t, which becomes a sleepable
+rt_spin_lock, so writing a register field from those contexts sleeps
+and triggers "sleeping function called from invalid context".
 
-Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
-Cc: stable@vger.kernel.org
+The rio regmap needs the same treatment.  The gpio chip is declared
+.can_sleep = false, so ->get, ->set and ->get_direction may be called from
+atomic context, and none of those paths touch the gpio regmap at all:
+they go through rp1_get_value(), rp1_set_value(), rp1_get_dir() and
+rp1_set_dir(), which reach the rio registers via regmap_field_read() /
+regmap_field_write(), so the same sleepable rt_spin_lock applies.
+
+Patch 2 replaces the open-coded dt_free_map callback with the core
+pinctrl_utils_free_map() helper.  The local copy only frees config
+arrays of CONFIGS_PIN maps, but the driver may also produce CONFIGS_GROUP
+maps through the generic pinconf DT parser; their config arrays would be
+leaked.  The core helper handles both types and removes the duplicate
+code.
+
+The RT bug was reproduced on a Raspberry Pi 5 with a PREEMPT_RT kernel
+by requesting an edge-triggered GPIO line from userspace.  A full read
+of the pinctrl debugfs "pins" file (all 54 pins) produces no warnings.
+
+This patch was initially drafted with AI assistance and has been
+reviewed and modified by me.
+
 Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
 ---
- drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+Changes in v4:
+- Patch 1 also switches the pads regmap to a raw spinlock, so all three
+  regmaps (GPIO, RIO and pads) are now converted.
 
-diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index 507c6005ed53..bf990b9dd7b1 100644
---- a/drivers/pinctrl/pinctrl-rp1.c
-+++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
- 		   irq, irq_type_names[pin->irq_type]);
- }
- 
--static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
--				 struct pinctrl_map *maps, unsigned int num_maps)
--{
--	int i;
--
--	for (i = 0; i < num_maps; i++)
--		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
--			kfree(maps[i].data.configs.configs);
--
--	kfree(maps);
--}
--
- static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
- 				    struct device_node *np, u32 pin, u32 fnum,
- 				    struct pinctrl_map *maps,
-@@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
- 	return 0;
- 
- out:
--	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
-+	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
- 	return err;
- }
- 
-@@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
- 	.get_group_pins = rp1_pctl_get_group_pins,
- 	.pin_dbg_show = rp1_pctl_pin_dbg_show,
- 	.dt_node_to_map = rp1_pctl_dt_node_to_map,
--	.dt_free_map = rp1_pctl_dt_free_map,
-+	.dt_free_map = pinctrl_utils_free_map,
- };
- 
- static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
+Changes in v3:
+- Patch 1: also switch the rio regmap to a raw spinlock, as Andrea della
+  Porta pointed out: the non-sleeping gpio callbacks read and write the
+  rio registers, not the gpio ones.  The subject and the commit message
+  were updated accordingly, and the commit message now states explicitly
+  why the pads regmap is left unchanged.
+- Patch 2: unchanged since v2.
+
+Changes in v2:
+- Patch 1: unchanged since v1.
+- Patch 2: add the missing Fixes tag, which the automated Sashiko
+  review flagged as a low severity issue:
+  https://sashiko.dev/#/patchset/20261126035420.1836760-1-wangxiaolei01@kaihong.com?part=2
+  The CONFIGS_GROUP config arrays are allocated by the generic pinconf
+  DT parser, so the leak dates back to the commit that introduced this
+  driver's open-coded dt_free_map callback.  No other change.
+
+Link to v1: https://lore.kernel.org/all/20261126035420.1836760-1-wangxiaolei01@kaihong.com/
+
+
+Xiaolei Wang (2):
+  pinctrl: rp1: use raw spinlocks for the GPIO, RIO and pads regmaps
+  pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
+
+ drivers/pinctrl/pinctrl-rp1.c | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
+
 -- 
 2.34.1
 
