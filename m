@@ -2,164 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9662606A69C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926AE606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nhAkCQdY;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kp9VZ8Ha;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E8bNefTM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lyrChlJ9;
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=Rr1nrwr5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wr2D6hDT0Olo8ILy1egZLE+GSjMdgw6qtBJ3N5YK/A4=; b=nhAkCQdYZYZTYP
-	m5mtjc/8TrqROQBP1ggGWu04eadHrqi1LpPWXp8rM3dQTJFk0lMni6THJGKXivScEUlHhB8GT85tu
-	vT3VetAExbRzxr0oxq9DYEV43c4dNkA2smN4w/i4g1I35+nCuBy9bK//qh2mm/6v+5lB4TEYfPdmP
-	rBPIR01szaXO9PYdP6lIHJ77+JWhssnXct5ZTKdJDrnQHaRat/7sLI1sxSKCuQjFQljNtSO7CiWM7
-	5I3GBX8DaR8eBYMgusw1az2ONrRoViyDWxHECuvQWlQkNXkfks1I6ZVJaMC9/N46RpR2oIpBdFZea
-	FNx1ikEFpjVdMm9ytoXw==;
+	List-Owner; bh=a42XNpUud1piDtIuv43Jz1G35epmmfuLj8y9SseKjEo=; b=lyrChlJ9FZmvJn
+	QzWsD/OdpDv70n/Y/Ry7H482AseUDRxbN6ufQlggiyVBasYH4JapnVTA9Y+LZJ8uC/Njhqg4WSaWt
+	acolWHTPvZZQlSXc8PCC8SJgdZBagBXS61X7moftj0iHykm6hrA58Xy19NHYwzXNTkoY1FRkGJsAm
+	2oo/fwB2+g1forBAdSurjW6FJxyuyGlL8Z0nwfztlOiv4asXvlBBs6fM1mtRwq+fJ0iEWEQcmrH9p
+	hNB4GBatS3zewIaFbLeUlj6pvq6gocXlQSInGTdf/eR7Y1nqDpnakC2vfLtntb5Gqqd2RBBP2iFMW
+	bTZX/X2VT3plZwgYaxvg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd400-00000007Ipn-2Otv;
-	Mon, 14 Dec 2026 11:13:44 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xd43s-00000007JOJ-28Z5;
+	Mon, 14 Dec 2026 11:17:44 +0000
+Received: from smtpcmd0641.aruba.it ([62.149.156.41])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3zx-00000007IpL-3xgS
+	id 1xd43m-00000007JNV-3Fit
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 11:13:43 +0000
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEB3eNI1047370
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:13:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wr2D6hDT0Olo8ILy1egZLE+GSjMdgw6qtBJ3N5YK/A4=; b=kp9VZ8HabGxDZRuS
-	CJ6kwK5YIZwTwAcnpSt6ToZeJ8B1MynaSX1wOgPpHbmbZPLZrl1tyHNE0ZP+hyBU
-	sJ5tF7pEpv28pvr/6zbVITl+0dOJX/G6EiukmmQykyWo4eZncKs7eoCo3qysAWpk
-	DtXDQhmf+2svW/Z3XfBxGybz39TojfGxnYFpkrzWmR3qsPWw8d0ktYzI802z7Rhr
-	mWO6hOmCCxY8P86UmDFCs/ahDtTUsc+tUw0B1VGLn3eCZo2tdiPwL+rkGm9djOLS
-	wKoYPNMLPaljC7uBBtNH6600EHd9swzH8UKagHyQ80LuBvLsM2C8X5sWZy+WxhKo
-	Zv95RA==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8gr1h1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:13:41 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc2c798d76so141945137.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 03:13:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797246820; x=1797851620; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wr2D6hDT0Olo8ILy1egZLE+GSjMdgw6qtBJ3N5YK/A4=;
-        b=E8bNefTMSTsmsLUuBs+Q4+I+nRhI7vtt4ypVHkMiU0dYg/7/y7ZNduYn+YWn2wHVZf
-         ZB04b6NNpz8kZGRVBHtC4VBkxEzFyqH8FnyrrP3LBZgogvSmWkBusiMaZK4LITLbLeKH
-         Jci0CkXMYsvcQzc7r169uYGYHtQC2jHuGsv8IItJ2wufhQGIwkxlxLpEXdYn9T1WWw14
-         /tuqA8FVRJcZnikePI4PKpnNDefsFkJ64tmAKpFuFVkiECPC6n1+X/w1udp+2oejWuu5
-         qlgagnEE+cIypEX/AlJ2Pzq4Pt+JD7Uc+BF8AaArD4IvYXzwNwpSU3k8X06UCGNOypHu
-         ybOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797246820; x=1797851620;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wr2D6hDT0Olo8ILy1egZLE+GSjMdgw6qtBJ3N5YK/A4=;
-        b=ZodfoqEPhXzyMAWSdUBV8Q9sbph3hoSHlhwMP5xfxVQc94l9y+iccSVVL1ufKQ8RHV
-         cMjdWrtQgUuziMtsUf+uViPaqfqOenS/cjj3jLUXEwJnu/slfc5Z4KuYzY6aS8AcRlB4
-         36ZXvdb3mo9klgIXW1SnNKrmSLbDWKa/gLCA5na8v0r4VjUmsvEXe2Nsv9O7hfh+DX8I
-         XUBKu+oxrHdI239Cwb+QhuZpwHZEDtUiOfEovbyUO/RdlSYQ92vduu6qa2Frh/QJxyLR
-         F31bcfIyrYOEbXQnJwRdBPo4nSOqtxtUpKtCps48Uc6ob+CR9oOSlwp4tQYMkpJ2Zto8
-         QaNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOsdwD9epfr5htpQdJAwi4xcQ51wghabgTVFF2T7HPR8ezxEqnbVmP0yP/ZNCKVr64JsXMEZA/BvLL4di5oDs8@lists.infradead.org
-X-Gm-Message-State: AB4q+uEV+bVCv7PVM+lj9O4vjVn4kG53Tl4AZ41LnLUZfkYxtwccPKjD
-	51S8oRbXnKx0o+AG9G7mlVlVAhhxpOynwZcxLsYiRlypzRrWL9OJ+3MBdfQ8z1UGxwwqDzgeAmq
-	z40M2vIGGBv1sxMSNLbzVjDmzNzUwp5VZWWqVGhLW6sXD/BXTIyvAOAxKoJ3/hio/P5csPTmz6x
-	LylA==
-X-Gm-Gg: AZFdTZfzGKLIOXJM9MJypjkE3queMRuJk2usAi6OLcOrldLv4NPYw7UzFUk7jTueDum
-	Nx3dYv/sD2Q7n0lqdVWZ9ydpkTLXi/wMcIiL6fQH+LRZQjq6O48FExGjzhu+ZRJxM5VauZeJuHw
-	AkxyXSrRKEkPbLJ/ImM2rqBCn4CJcSBi/M5jmdi2qCRtF0kJDg1RLD7m2FpfPGtz+AkvSLv9oFy
-	ZX4f59TixJwaBWrnKDwPQrnksG6ONTYx7w0LDDgTGE0MrIkfTxE5hqquMO1aA6cmy3sUz2vgQZQ
-	FBpavwPo7aIre8+PEfVaawl2i7twQIhvomJGrIlnwN+RD3joWGjlVsH9KnD8MqcaE1djXA7dC1q
-	q6oZz4j9QDkhuT+JPY/KgCvJ5bxv/JRdlWXf+RV5ylGEdSDEigt+HTOFiCZU1iuvgOJFod5I=
-X-Received: by 2002:a05:6122:c107:b0:5f0:3828:11f with SMTP id 71dfb90a1353d-5f17c966a52mr3191117e0c.2.1797246820077;
-        Mon, 14 Dec 2026 03:13:40 -0800 (PST)
-X-Received: by 2002:a05:6122:c107:b0:5f0:3828:11f with SMTP id 71dfb90a1353d-5f17c966a52mr3191093e0c.2.1797246819583;
-        Mon, 14 Dec 2026 03:13:39 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b6d35sm169988766b.52.2026.12.14.03.13.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:13:38 -0800 (PST)
-Message-ID: <716a7ff2-b4cb-4d5e-b23c-7417d66cfdc5@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 12:13:36 +0100
+	Mon, 14 Dec 2026 11:17:43 +0000
+Received: from DELL-MOBILE03.ad.smart.it ([94.34.125.0])
+	by Aruba SMTP with ESMTPSA
+	id d43ixrs84NNN9d43ixV9wm; Mon, 14 Dec 2026 12:17:35 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
+	t=1797247055; bh=o8y6dv1RUBNM9xPbPQiw2XCAJySkjSHcGnS0ZDKF5kA=;
+	h=Date:From:To:Subject:MIME-Version:Content-Type;
+	b=Rr1nrwr5QfxfW72xsgKJcUpLkW0FQRqGe6X7+tjcV9tkk8nxYLzAdfPMPpxcZelCl
+	 ZF4Z5zbDK+PMtHrnpgdkrYvaL7afBi5X24MAWoaYViGFN9akTEU4B+okAglq+MfM0J
+	 Q4gqIB+7Xi0rgF/LtK7QU47YX6PBpUoVPv9t8mCqnGFBXMvEf9CqIUa1k1HD2iTNCr
+	 16IPInRkQe2rFoLl3xS6QVzu/p6rrD7tmRUUal5OltM3CNXcCSq3/Nn5TQcRzPM2MJ
+	 jhu/NKUo1Rkm6a/YPEY6GB44sJQz+I9y5y7FEissyVf9VCUf+Fig3yeFEzfLoHUukX
+	 +frw/vgEQ56KA==
+Date: Mon, 14 Dec 2026 12:17:33 +0100
+From: Alessio Ferri <alessio.ferri@mythread.it>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: Jie Feng <hjf3108@gmail.com>, anand.gore@broadcom.com,
+ arend.vanspriel@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
+ brcm80211-dev-list.pdl@broadcom.com, brcm80211@lists.linux.dev,
+ conor+dt@kernel.org, devicetree@vger.kernel.org,
+ florian.fainelli@broadcom.com, johannes@sipsolutions.net,
+ krzk+dt@kernel.org, kursad.oney@broadcom.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-wireless@vger.kernel.org, robh@kernel.org,
+ ulfh@kernel.org, william.zhang@broadcom.com, zajec5@gmail.com
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+Message-ID: <20261214121733.71d6013e@DELL-MOBILE03.ad.smart.it>
+In-Reply-To: <20261214104148.2958113-1-wafgo01@gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com>
+	<20261213165920.492db17b@fedora>
+	<20261214072724.2754410-1-wafgo01@gmail.com>
+	<20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+	<20261214104148.2958113-1-wafgo01@gmail.com>
+X-Mailer: Claws Mail 4.2.0 (GTK 3.24.41; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
- sc7180-trogdor.fitconfig FIT config file
-To: Doug Anderson <dianders@chromium.org>, Michal Simek <michal.simek@amd.com>
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org,
-        Julius Werner <jwerner@chromium.org>,
-        =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
-        linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>,
-        Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org,
-        Tudor Ambarus <tudor.ambarus@linaro.org>,
-        Chen-Yu Tsai <wenst@chromium.org>, Will Deacon <will@kernel.org>,
-        Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org,
-        Saravana Kannan <saravanak@kernel.org>,
-        Brian Norris <briannorris@chromium.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        cros-qcom-dts-watchers@chromium.org
-References: <20261113210918.356261-1-dianders@chromium.org>
- <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid>
- <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
- <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX/zkVjsWdveJM
- FBcWNG+ST9TAG5KBTn1g+9aKBaBqgjcwOu/nEwOIFe2NZ1uFDPY09Q5JHZf5WvePsmOYVwwVJ4t
- sJOjqH3kVnstlwlLXsq1tLSN9W3mBs+cwIlBUs4zaRdUE1S5BAqzRmT0hc4boBxRej9eFvfdmv3
- m/tzSbe1hNmZghl7wp3mNJmznSkFb65c0iru+Osz4Ytcj1rm1WEYmyTm2m8swMZNmlpHirGg8Aw
- b0H1dK0r89ydn0GO7sBorINT5E8+Bxv9grLoxdfVnASg/uuwwvquOtsCecGsQfZsb4qWwu3J6RN
- ZLC/bP1XR1MNU4vc92Ji0irgRc3c4SqJu1Husz6Q0NHIDb8S6PV4zl2CAiK4DSDZoMKPlNDyQ4B
- kzSH9hookOoFdXsv87DlMcHkbhMQRZE+L2MH3JTTyGW4PaLDct4TRno+E2t7y4pvRHiONC416N0
- Z8amkqr4KM9rhzAK+Iw==
-X-Proofpoint-GUID: b-X9copnV98F16RuwgkN48BfYSjJmLsA
-X-Proofpoint-ORIG-GUID: b-X9copnV98F16RuwgkN48BfYSjJmLsA
-X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b1fcf65 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=cm27Pg_UAAAA:8 a=jDBUbZaDFEpTUDD5nVEA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX1FzLeclBx+qT
- r8cEYhKPiV07vEwx2ZlNCjMQYFWaw5SvtAkbMnanyaOrS44M5jH8gF708phTUs5Gl8/x3L/sx3C
- ocBBNzKvwhG4e21oOTzF90g2k5B2qQw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
- impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140043
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfAD3CX0nGJaU4a65oLqiDxrI+cK/T4BxAm7so8oIUbPC2mJ6tXVXLjeP2SLr7Xaw9XdcMvl4o8Z/L99jOmfnNy4KHC6J0w5Der0MTuPQfIWIoKjZGee5
+ PQhUya+Ce555Oqr05hR+G/sAx4gunUKGF9ICQt2H14HbNNgSDJehwyBmUrmeUTAJskDShrL6/vIA4N+fjxfSkNPY6S7cpeBr1YUU5Y++yhFIO27as8aL8was
+ Z1q0rEj59Xqb+tAah9R9ZkliaoPLS3ACFQFCqqUjLQKOVVGVnvxPU2pd4pNgAt8iZiesioVkRaeBDNk/WJCBExjCIRP3BFhynlS5z2NKTilfnwWRFTE8RoII
+ AUEPwjtEr3iXjfh+CHc3vUe5mKemzE2YolpDVFLrV8NeQhgao5rljiIzcc4/aMMe95rkuMHI7Jd0xK3T+A/0e2YEMjLp+T+NtTgIZNDolIBY93aMwPJI8ezQ
+ G+Zdyldk099pzz/6Uf6lGH4LAr/WuJ6dDXNbv2FSm6+h9iEfssmkZJmp+aMMtvkN5XLvIiAGZobIJAkpjXtJ0hS3f3n6T7IKpKJApQjImsXuC/9OOv/PjPYi
+ vrP8z1f2ehgRTgtDUnT9D/xWDvveE/PGRTBieGLJBuxQqE2Bap6OSjdWUOVu7SPITG3VUi+TPsQi78LKh6fiTi69qPqfsDi03kNcOgjG3aykSrMpmAm7kXlu
+ jAqjyHQudDkiimqItI0XbcH2ogcRGo+A4RuP7rWJ8pXvzPTDFseiVtoAiNn2nXcW+PqnXgL3JruGjxrGTX3l9OTBwG7vAt6uC8wTEgwB8YW8FwLvLbG0YiQj
+ qLPAhd1avg29/qH59ruTD5+AtNCaUZ0mDcKnE2Pv4ABFiG/XYx+IbUFDrxT/h5Ec7tsbQMQZoffYeBZDQ0ZOSwHNRj5aowUC+VYKnc+1ovbkShjOjKxga3eN
+ DQW1sxyNeEwbNYfl4jVjaZq0mxM=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_031341_990975_03F4EF79 
-X-CRM114-Status: GOOD (  17.89  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261214_031740_111602_AE293C2D 
+X-CRM114-Status: GOOD (  27.29  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -172,54 +91,82 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 11:48 PM, Doug Anderson wrote:
-> Konrad,
-> 
-> On Fri, Nov 27, 2026 at 4:13 AM Konrad Dybcio
-> <konrad.dybcio@oss.qualcomm.com> wrote:
->>
->> On 11/13/26 10:09 PM, Douglas Anderson wrote:
->>> Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
->>> SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
->>> FIT image to be built with:
->>>
->>>   make \
->>>     FIT_CONFIG=qcom/sc7180-trogdor.fitconfig \
->>>     FIT_COMPRESSION=lz4 \
->>>     FIT_FACTOR_DTBS=1 \
->>>     image.fit
->>>
->>> Having an in-tree `.fitconfig` configuration file for Trogdor produces a
->>> FIT image matching what downstream ChromeOS build scripts
->>> programmatically generate, makes it easy to use `fdtfactor` on the
->>> Trogdor kernel image, serves as a template for future Chromebooks (which
->>> could encode board/SKU matching metadata in configuration match subnodes
->>> rather than combinatorial `compatible` strings), and helps community
->>> users building upstream kernels for `sc7180-trogdor` devices.
->>>
->>> Signed-off-by: Douglas Anderson <dianders@chromium.org>
->>> ---
->>
->> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> 
-> Thanks for the Ack! One thing I just realized is that I messed up and
-> totally disregarded Michal's feedback from v1 [1], where he said:
-> 
->> I would consider in this case to put it to any folder. There are a lot of
->> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMHO better
->> structure.
-> 
-> I don't have a strong opinion either way. Do you? If I put it in a
-> sub-folder, do you have an opinion of what you'd like it called?
+On Mon, 14 Dec 2026 11:41:48 +0100
+Wadim Mueller <wafgo01@gmail.com> wrote:
 
-I'm not quite sure what's the subfolder supposed to do here - just
-hold the ITS file?
+> Hi Alessio,
+> 
+> (Cc Jie, see the b67 question at the end.)
+> 
+> On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
+> > From insmod wl to wl up with bss out, some rounds of perical, and wl
+> > down.  
+> 
+> Ok.
+> 
+> > https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
+> >
+> > Probably need some adapting for kernel 4.1, because I did it for
+> > kernel 4.4, but I can help you.  
+> 
+> Thanks, I will try the ARM build. What I see in the vendor 4.1 config
+> for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
+> no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
+> through /dev/mem, but the module can read it from the kernel itself
+> and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
+> A32 emulator should fit. The d11 cores are not behind PCI, both slices
+> sit on an embedded backplane, so I will use win_phys= with the two
+> slice windows. I will report back when the self-test passes.
+> 
+> > Not enough, I need to recreate a virtual chip that wl can drive.  
+> 
+> Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
+> cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
+> ucode). Would you model the SoC like your bcm4708 machine, or put the
+> cores behind a fake PCI device? And does the PSM interpreter already
+> handle the rev 130 ucode?
 
-Konrad
+I would put the core behind a fake PCI device, the emulated hardware
+should resemble the real thing.
+
+> 
+> > Which kind of secrets your nvram contains? I plant all values on the
+> > fake router board for wl to read them.  
+> 
+> MAC addresses, the WPS PIN, the admin password and the old SSIDs with
+> passphrases. I will replace these with dummy values and send you the
+> rest as it is, off-list.
+
+Ok, you can drop or fake all of this parts, just hand me the keys empty
+or with fake data.
+
+> 
+> > Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
+> > initial AX support, using some of the tools I described.  
+> 
+> I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is
+> for the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
+> much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
+> similar" you wrote about? On which board did you test it, and how does
+> it work today?
+> 
+> Upstream will not take two drivers for the same core, and I do not
+> want to compete with you. I would prefer to work on one driver
+> together. I can test b67 on my RT-AX56U and compare with brcmax, if
+> you tell me where the b67-bcma tree is. Then we can see what to keep
+> from each.
+
+By the way, when I wrote to you yesterday, I didn't know that Jie had a
+PR ready.
+
+> 
+> Thanks,
+> Wadim
+
 
