@@ -2,82 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83869606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F78D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:55:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UqwqMD65;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZpCgzuPb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EVPLSIJa;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UaSvrmEF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kIjvR1X/gNViSLeMHSP9uj2IV2oCq09c7gPo6NeTzxw=; b=UqwqMD65il5cGD
-	hg0e17JrpHOEkJW1E8YGDQSZQ59/jtumr0bNMd4uLqEy4SYI5Jle9bdEJpH0wjlATOqpn8bSNS7N9
-	YSjGlfBl66/RhXbjENUiODb1lvKTQNvo3rCVvJtyPxbN+195xnBTyXqWTRY7537Kz5SUU2gUs5xz9
-	3V+EsVbIjJyhBOpzUmkgJW2jkXaHrPRQhE6iTD3rqNWvBhJ1V5oUW9V9ng+sOyVOjwIcwf6UO3HUM
-	WaPPvy3pXwGgn4lt4nBK7xfg+4kLF9nbwG7b+Z83tUQHiBCYzF8sLx0W+XJc1MZpSO+sZs0BZHQQN
-	nUteBH9gevHTXrikEwSQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2JV37ljody40dnjWPpbTyBTAiUspN3TqEj+rlMYcbU8=; b=EVPLSIJaRm9qj6bUpFSCnD+5dL
+	nD5+jBN0CtQkrKuozY/QzJwrQ+lbOXjb/dL2llaJQDxVRGj3b4LO2+w2DnJaTxv3xzVotZMnimxFf
+	meh884utK643sBZ/K+EYQp0Ghr6jf0dJMYx2O1RN1KMzn/y2JYbfhIzqu1gPol2kQTa+29GHmq7Gn
+	cVxV3BPl347JSIvCnqgUvOcz2O9e8ISzBL3yRTTsl8oOYy7m8TsCTTXwa3lX3WZbH+3FbtG+3WLlf
+	RvJPh1g9a0ag4/QssUqhbxPYKdyruUIPoGMHpbqExwCbHEhXjXbsjaWU4SrgNLKk/zuWEQfQYMX7N
+	oVviu4dg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEv2-000000095sv-2QKl;
-	Mon, 14 Dec 2026 22:53:20 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdEwt-00000009675-0daE;
+	Mon, 14 Dec 2026 22:55:15 +0000
+Received: from mgamail.intel.com ([192.198.163.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEv0-000000095se-2RH0;
-	Mon, 14 Dec 2026 22:53:18 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4D0B760BFB;
-	Mon, 14 Dec 2026 22:53:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636011F01566;
-	Mon, 14 Dec 2026 22:53:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288797;
-	bh=kIjvR1X/gNViSLeMHSP9uj2IV2oCq09c7gPo6NeTzxw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ZpCgzuPbTTIO+dMQh4aOrigocDH5iN/APs4HmppZpKRbNvR9PNg1741QkhA0ja8EK
-	 7fAIyBqbjawQSQPutdYzH7mhEioPbRqAZRyVBivpUNYmk7DRingyUovCsRXMgZGdan
-	 m1SVkVUyDP0eL3GYCNcYLMurSXLMC6tYtJoELSa9odB/w95A7KJex76fiuvM/9PLnv
-	 Iu8ogrfrZLqSgp2QxqTQwxIO9HhXHUBgWj5nmnXf6ZpXVW8yIpimuqxKt7KMRbcYh4
-	 KwSXH3PG8Wy354e930Ep4Z/X4DLj86m4MF8JdBFt4TR6ROSfXsn3uKZeScZ4pWD8MP
-	 vXsZOfCtZ5Lyw==
-From: Srinivas Kandagatla <srini@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Anatolij Gustschin <agust@denx.de>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Carlo Caione <carlo@endlessm.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
- Dan Carpenter <error27@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>, 
- Etienne Carriere <etienne.carriere@linaro.org>, 
- Freeman Liu <freeman.liu@spreadtrum.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Joy Chakraborty <joychakr@google.com>, 
- Kevin Hilman <khilman@baylibre.com>, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Maxime Ripard <mripard@kernel.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Patrick Delaunay <patrick.delaunay@foss.st.com>, 
- Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
-References: <20261210134717.2443039-1-lee@kernel.org>
-Subject: Re: [PATCH v2 0/9] nvmem: Fix Critical and High issues reported by
- Sashiko
-Message-Id: <179728879220.421093.3878366255626818055.b4-ty@kernel.org>
-Date: Mon, 14 Dec 2026 22:53:12 +0000
+	id 1xdEwp-0000000966Y-35aS;
+	Mon, 14 Dec 2026 22:55:13 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797288912; x=1828824912;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nNPkN20I6KhdfmrOqbhd1ZaSe40YMCSCWvJRLOvJ7z8=;
+  b=UaSvrmEFZY/AJm5Wx2dLMXQNGLybYG8aPm+Ae3wfzJw1VuHuXxyOBwza
+   5VPIt1cKIRGm8Bk2Ky7Q+laDk1Ky+dCRyDI6nGxnDYopyYD1qpHZzFXDn
+   YV9XpCMr4baWGaLh3Qc6ZSAhms5CDnWNCTg3EHJhjtFBRzQF+iWDzA1gr
+   F+GcA0xn1d7+hvSDVOBM/OegbIcHxRZRcSzj7ti0tL9GpeN7BppO0Dvit
+   /vxnlF39ZgvtRBhxMRkHzsmwjIr0aIdLfP6iI7Dm/5Mn9my+FmVGBvyor
+   uuKstMX3bbDcl5pl28//9s8ug0sjMm02zXLO8Q9DidniZB9ADM4IpgcfC
+   g==;
+X-CSE-ConnectionGUID: ioRjxzhFS7e6tfz2h9rJFw==
+X-CSE-MsgGUID: W2032HxLS6y8R9AIYWhY7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1093352"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="1093352"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 14:55:11 -0800
+X-CSE-ConnectionGUID: 0qT+6e6iRh2seTUc1BQ71g==
+X-CSE-MsgGUID: iYSSksGVS5i5cYBB5Mskiw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16590604"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 14:55:07 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdEwh-00000000Hsf-3Qxb;
+	Mon, 14 Dec 2026 22:55:03 +0000
+Date: Tue, 15 Dec 2026 06:54:13 +0800
+From: kernel test robot <lkp@intel.com>
+To: Justin Yeh <justin.yeh@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-media@vger.kernel.org, Fish Wu <fish.wu@mediatek.com>,
+	Bo Kong <bo.kong@mediatek.com>,
+	Project_Global_Chrome_Upstream_Group@mediatek.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
+Subject: Re: [PATCH v7 2/5] media: platform: mediatek: Add MT8188 AIE face
+ detection driver
+Message-ID: <20261215064327.1iuX85gV-lkp@intel.com>
+References: <20261209130227.1089985-3-justin.yeh@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209130227.1089985-3-justin.yeh@mediatek.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_145511_844581_3D7C2BDC 
+X-CRM114-Status: GOOD (  10.60  )
+X-Spam-Score: -3.7 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,50 +98,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Justin,
 
-On Thu, 10 Dec 2026 13:46:20 +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This series addresses nine Critical and High severity reports across
-> nvmem core and provider drivers, rebased onto linux-next (which carries
-> the clean char-misc-next nvmem tree).  The fixes cover Amlogic Meson
-> SMC size and short-transfer validation, nvmem sysfs attr read
-> underflow, Spreadtrum partial-write OOB reads, multi-byte bit offset
-> and word-aligned cell writes in nvmem core, 93xx46 alignment, locking,
-> and DMA-safe command buffers, and STM32 OP-TEE session teardown.
-> 
-> [...]
+kernel test robot noticed the following build warnings:
 
-Applied, thanks!
+[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
 
-[1/9] nvmem: meson-efuse: Reject negative or zero SMC size in meson_efuse_probe()
-      commit: 2acc090dad0e350b6c4af0f432f812939d05ad26
-[2/9] nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
-      commit: 2bdbc3500fe96789eb9360b9738a71cde00dc5ab
-[3/9] nvmem: sprd: Avoid out-of-bounds read on partial writes in sprd_efuse_raw_prog()
-      commit: 708608d43ebb06311e7f72e5e52e1986b3d263c5
-[4/9] nvmem: core: Handle multi-byte bit offsets in nvmem_cell_prepare_write_buffer()
-      commit: 135bc3e339c9d82acd5ec657c60bf94eba6bdc06
-[5/9] nvmem: eeprom_93xx46: Reject unaligned writes on 16-bit devices
-      commit: faecf6833113be7e513b42c0283b1914bbd4c7aa
-[6/9] nvmem: eeprom_93xx46: Hold device lock across erase/write enable sequences
-      commit: 03b12f9cc2b5f952dba0a9cabe80674858da6e27
-[7/9] nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
-      commit: 2a5fc36b55ee02795534fbbd9451abbc1cb1d4bc
-[8/9] nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
-      commit: 95b8bfa5001288da1eb52ddf689a00ea4fa05677
-[9/9] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
-      commit: 63b268a54b726430b613a61fd1582d8b20edfe3d
+url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261209-210203
+base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
+patch link:    https://lore.kernel.org/r/20261209130227.1089985-3-justin.yeh%40mediatek.com
+patch subject: [PATCH v7 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
+config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215064327.1iuX85gV-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215064327.1iuX85gV-lkp@intel.com/reproduce)
 
-Best regards,
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215064327.1iuX85gV-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:1256:23: warning: variable 'aie_debugfs_dump' set but not used [-Wunused-but-set-global]
+    1256 | static struct dentry *aie_debugfs_dump, *aie_debugfs_trigger,
+         |                       ^
+>> drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:1256:42: warning: variable 'aie_debugfs_trigger' set but not used [-Wunused-but-set-global]
+    1256 | static struct dentry *aie_debugfs_dump, *aie_debugfs_trigger,
+         |                                          ^
+>> drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:1257:3: warning: variable 'aie_debugfs_srcdata' set but not used [-Wunused-but-set-global]
+    1257 |         *aie_debugfs_srcdata, *aie_debugfs_dstdata, *aie_debugfs_root;
+         |          ^
+>> drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:1257:25: warning: variable 'aie_debugfs_dstdata' set but not used [-Wunused-but-set-global]
+    1257 |         *aie_debugfs_srcdata, *aie_debugfs_dstdata, *aie_debugfs_root;
+         |                                ^
+   4 warnings generated.
+
+
+vim +/aie_debugfs_dump +1256 drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c
+
+  1255	
+> 1256	static struct dentry *aie_debugfs_dump, *aie_debugfs_trigger,
+> 1257		*aie_debugfs_srcdata, *aie_debugfs_dstdata, *aie_debugfs_root;
+  1258	#endif
+  1259	
+
 -- 
-Srinivas Kandagatla <srini@kernel.org>
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
