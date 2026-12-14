@@ -2,136 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3D0606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 18:56:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24420606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 18:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i0NuYxqA;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gHXkxFam
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DZleaRfr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV70GrGc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+FxoQY8qSjtXUhvvEnppAjYG29ints4G1ddqArW2cEA=; b=i0NuYxqAx0n+QGVOLPGb3abzg5
-	YwLRO80xPrXcWWhfk7V1F0S+w4r7JHUFn13PWdgzQPDt5c633nSLGMlPPB4JP2tvdKImU1CSHUduV
-	yrpWXdh4+5rvFOIzY05IEhg6gfU+BOkNyx0snfVddxwZhPXa6/5OK6tYjtMBt7bNl4zQooR9kQmve
-	ugixmItwhs3Xh2d7d6nQlv9yj/vtF7fr1nj+7Nt5rBE9kgO/cP/6zJZgjN0eEPeqfjr5NSObY6jZt
-	y/aZY+qAnsS81US0weVFnZm5nieyVQEaRMdrwdY1Ok+Y3VgriS5IWKSvsG70njASjU3NVe5Gilrwl
-	zkE40aQg==;
+	bh=SOVU6PjBpOB8Mfwt5IV49INf39jfhgKt3CWv/oFAPJ8=; b=DZleaRfrZ8srIP+P4Lhc60JzRi
+	9zdY1BNJpeY9m9GRIIjyU3fN/Wemd146rM95+BzTCdcAx5PgXvuNc7HrhSck6/otk9U/OfZqt5/J1
+	CsrOAPN1064nuLnLmuzIgT9daEKxajUQVjkXcWgpsnj/q3QzKbP0mcpL1KqE7DxggZKHksN7JL2wR
+	YIhU3tZpcE5WUiy0DgWri/hOvIWDk8rawUirZRyPMe4Bg/RJc7zDXt+DCOuCgg7dzt8hIiF9586CA
+	h9/Rp8cRQe9Nm9bGB3+G5iO1hvgbWKVdAbbssJ4KGRjaNf9jm/CdiiGW0CH+UNG9fueAk3L5TmtoP
+	Sx2pGubQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBDG-00000008fPp-1fA7;
-	Mon, 14 Dec 2026 18:55:54 +0000
-Received: from mail-westeuropeazon11013021.outbound.protection.outlook.com ([52.101.72.21] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xdBER-00000008fkP-0T9y;
+	Mon, 14 Dec 2026 18:57:07 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBDC-00000008fPP-3XZs
+	id 1xdBEP-00000008fk9-3GqO
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 18:55:53 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=L7bXw33q+zJMf65JtOTftggwJkv4k++u+ogZj6T9DY2ccezkIxQlAFDyyiPhzfK9u+SnBZYdbjPylBBBodi9qBi6YG4h9VSheNBvX1o6pALKB4WVUnoScp9I6DVZ0N8XD7cZot+WcAUbP2jYZFzdeu9PwhoWFMiJnLw2+yveY65uTKHHgXHyF/rKYESzV/X20hczwOBbpwyoXeuW8Tfb8OJEi5Z4gedr0sgfwxmZdKfKdcpIYYQS/hBdB41Mm+4JuEIqfuicO3aPL0jYobml4vuT46GjXnPvNy2x5EHb04YSOvNLo8oLya/h2sk5Q6enWFUHM35UnGeJWk3UytSR1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+FxoQY8qSjtXUhvvEnppAjYG29ints4G1ddqArW2cEA=;
- b=hbk2R+LoT1r/cMyb6GxWaV+KaKQRRp0yFphnEVVZgfQfUaZguCRqV2uZXqigZNJoBjFlL6nILbfamf3nA2r2MxmpwajWabbAwtfIV/Vqi58l0l5X1aHkJBRr8ZgzhH+Ixzj2lbFa+h90wg1L49Yua5M7RM67Td/86VpgIfNiqtEh3j1Z2ydEJiFgGGgXhJmkLcHwdZHId/qYU7Xw9woDd3AwQnZs5AHqmBUVOuwpD50hHb3qSw/m3HCyV+/QyiOmpJchqm3TlUf0pBIa0ympfYuZVx0mBDoYRwWENM99Mf9CdYFITGSKiMxJ9q0K5kvAul7CUpgcAFPdIbdK5fKL/g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+FxoQY8qSjtXUhvvEnppAjYG29ints4G1ddqArW2cEA=;
- b=gHXkxFamV2jqIG6+/Od4rth1i7tzyBcfr5tbEomsUXVQU4umrD5PWSmoVm9IkDEFlL3NW8ldWuO9MVW27jZaL/yX7z+6x8o3X1FsfXfwEbMYWZ9EQHZ5sfomd1bi0fue8ozimir/uQleOSDPDJuiQJnoO6X8V9A+qVHJyCvPnMxvWwrSIHhgXG+qIlIbpEwTw16ThvC9I9atyawbScKr+Kv7B7YW52pkL2/D5hkWYN0La9NrfRp09kqDiIRsTs378au2zpkw3rebUZSj5Z6+nW6tpwiCHFLKNw/t4YMajF55wdMxIM4K9tx59aMbzr6aH2hmFKkpLyFjCmHVvbeBgg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB12153.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 18:55:47 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 18:55:46 +0000
-Date: Mon, 14 Dec 2026 12:55:39 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Yi Lu <cod2643377464@163.com>
-Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, linux-pwm@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pwm: mxs: Disable clock on invalid period divider
-Message-ID: <ayA7q2U2QdtEeEBR@SMW015318>
-References: <20261213074652.408-1-cod2643377464@163.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213074652.408-1-cod2643377464@163.com>
-X-ClientProxiedBy: CPH1EPF00000547.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::645) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Mon, 14 Dec 2026 18:57:05 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 88775601D9;
+	Mon, 14 Dec 2026 18:57:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36F31F00936;
+	Mon, 14 Dec 2026 18:57:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797274624;
+	bh=SOVU6PjBpOB8Mfwt5IV49INf39jfhgKt3CWv/oFAPJ8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LV70GrGcO+UhYk5Wf1jmgLdasga2PF3SyxvrAOdAD9qQiLBTE32xb9CbhVuho2xdF
+	 odBDa9sUMGKdlX+RUa5kPnaQYnv96TnxLGN1RNF+YL0YkHUaKEwmiTqRxot1ArvOF2
+	 qTZOKwC8O16TrZnQO4EALPY+eJhrsTF+G7BQKfPxIcR6QOoYaMqC+8mblYcejrMHi1
+	 LeM7IqBQbxrFWMxyRsZeP2NhfyI6EVQh68kX2xhhMDUEinBnFVn/78dic2UtHlQgFm
+	 rZhHfHAKeNi+JXubP8NArIYw7skdxcToxhrKCc5MM5YC9nPlIW/mDm1ckNLTORKm/s
+	 msueDoAJ9fQsw==
+Date: Mon, 14 Dec 2026 12:57:01 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Marek Vasut <marex@nabladev.com>
+Cc: devicetree@vger.kernel.org, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-usb@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH v2 1/2] dt-bindings: usb: generic-ohci: Restrict
+ access-controllers to ST STM32MP2 SoC
+Message-ID: <179727462141.1480785.13940464962214081007.robh@kernel.org>
+References: <20261212180757.160633-1-marex@nabladev.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB12153:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7798885d-0107-4d00-b3f3-5624911f4f0d
-request-id: 63a86aa7-36c9-490a-56fd-08df5a13dcdb
-X-MS-Office365-Filtering-Correlation-Id: 63a86aa7-36c9-490a-56fd-08df5a13dcdb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|7416014|376014|1800799024|23010399003|366016|11063799006|56012099006|22082099003|18002099003|260925021911599003|260925022911599003|260925021311599003|261022075727099003|261021123027099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|261022105027099003|261021121427099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: HYzbjjh4ryB1zd3IuxpOGIbd8TDH6HOoOorkRrbJgVmJZ1ZV9MhUj+7lVi3bZbPCvy0/YHf9HRl/iexU4Fg6pkw+4iN9RymZDOuKN/8rpMiLkPMQIFly1CwN9YqHTebDy9JoeLlTXmug56c5LBbJmKci7MI2qDpBC6BMTonXZm864o9o/GfnjwVK0OYUjOhIWImwquOnT87q+p+j9yorB7P1HtlcvtFoVK4X0tPTlaDkblogxWVMmqUfu+kziNn/QAwka5PwvtYHcp0eShaaL2F5lp7RDeuqqFgUS3/l/nl5ERv8td5MeE6JW6R2H03ZdZw3kNTp1/rGr4pz9iEw9PHhZ7+JX8aAmpKLbFF0gwd1HEGEGzalkGMZSW2dB6zBfaWw5UUVSoIIAImhviDF4UWMowgi/Gm8VCp54ee9z8glWFBlCaBxUkZNAKnf2deYZvPDPIrjg22gHVF31JEKPYAldBXMuPxTxwcMK5ySvUeBsutOt0rtXXy2znWPm8T1NfYAkLSoBD9LMTMFTJqII43OlkklPPL+HGt4UAQcSx2UKwJXdShqd4E5/ie1QT/S4Nvr0HK/FRUl/JzYR81ZflaBSNpTouGlIMjT7K12gZScttrVMNLCPmf9ShUXk1TaofxzMD6am5aOij7G4N/vAOtXq1EkQModXYA2fVBYIH4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(22082099003)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(261022075727099003)(261021123027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(261022105027099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+wIv78T/Fi7TDKauDXVGcbVMY3I/Hs3rMKf9yc40P/pxygPYYCBdUyWS8hAi?=
- =?us-ascii?Q?weTsbaogclvBW7cex655hvSWB3G7imOC46r9ROx8rphxvroCYt1nB4JnCUJB?=
- =?us-ascii?Q?kvKu0gO4WXiWp7u7/zpvqv3VNmayR0swwXzERNJtyR3wJinwJsd5BJq/vDMs?=
- =?us-ascii?Q?qjPvB6fCB9GrRX9Wx693qcsypC4HiaJKjiAn1xgAgLRVywaA28Sf+Jgwtg/6?=
- =?us-ascii?Q?Bym1bMK3Z2iW0fiiFqbErC9HRroQLi9OkaremDquvLwugrNPmx1OP2Or8JnA?=
- =?us-ascii?Q?iPmgbx2aRc2okP4CmqatFjjRqf6ga6N3WqJxMMHRC7yK+eTI4mukUy4YyKuO?=
- =?us-ascii?Q?ZFlwurBxzloMBdtCXyCVkteCMXzKzAWvCIrLftlNviKyCSI9b9P2w2b1Lpvq?=
- =?us-ascii?Q?XaGB5qt5826lwE+2Dph4Asp/AVfcHsp8gtHZBV3b0cxdp2Wxo+3Nxqq3ybGT?=
- =?us-ascii?Q?aSI/7aNj5Rs7knZRUqeIfqJSzjRBgwxwAhzWuuNtg5Diad+nYZ4lRSUHf9CY?=
- =?us-ascii?Q?r5C26F95TBabrwhVp0G7/2ymz2jTFyU9V1N8aOzV1FycnyCZV6vrbePawxrG?=
- =?us-ascii?Q?FxyPWmxO7P8LcSQMUbvY2ouK8WO+ZQR8AbbTLfqaLYxG6+B7JYjj0z4ylgen?=
- =?us-ascii?Q?BxxzW7phAOuY0ZM+5okqmttDRECmhgZKnkOthlr7yVi+BVIdlUlY+SPuHP8+?=
- =?us-ascii?Q?1R124x6b7praHXWU43M4PJlU7MLzrKlXkFMmww2DVOy7euUZ9JlGuTSPnZhr?=
- =?us-ascii?Q?FJB4rmuOTxWyRR9BHJnZ9NV4yMu9qcQPq27J+GwtEnp4bFoJVqfK8HMfliBk?=
- =?us-ascii?Q?8d3UXVhYcKzKzCwLni0NRzBupg40HzKYlmYoQW8jD0syD34SPxJCb2jcM/1Z?=
- =?us-ascii?Q?QdNRfZwkRuRNL+JF98NcOTMCzVqdg7dJfyGjlMB402GOhLLMsx8JMEugwGJl?=
- =?us-ascii?Q?FfXeInA6pcVxxxxIdWJBQ/FEkyMnV7v8jLwokxXUFBDLKyzPQF8sOK+r9rvN?=
- =?us-ascii?Q?VbdY6XGoh2Aw2CcJHRlvKuH0gE2r4EwJpiTZ01FNKyX0g68bi5wzS9qDg0yL?=
- =?us-ascii?Q?PVdyE1j15vxh5PAPFyy5PEB4JlaZwxRfRp8FNyGHA5H4ATm8t3P/oY5GOEIv?=
- =?us-ascii?Q?F4SOHN8KQb4eDu0E9OmeZp5M9tsXTew0w6pHbycAkPD9NE0myoFHedeHradK?=
- =?us-ascii?Q?gbFu7LQUBf1VbOYsAGO8++hX0S/q4rsWefhLn7jMaemfNQvgexcUcdDpAxH5?=
- =?us-ascii?Q?pxCgrzqqEgOtiIeuyO3bHkD884txgDnS4n74wzSmtYHcieAcvdY8tN2rlgUz?=
- =?us-ascii?Q?NS4lDOCp/+DyPG/g1mV4QrjA927gW1bo5gExCY6jyMa1Ptdv4tS8Ar5MWZDp?=
- =?us-ascii?Q?7lSCSLz61B07fLll+smTBfRo5yfkKu6WpDPFDfPfm4waWXScU58tyMacdJ1c?=
- =?us-ascii?Q?nv1NcyOvQSFe7HnZ/jhkQPbk1e1CeoceYhvdfamNlPOBDrG08Zs2zJeecVSg?=
- =?us-ascii?Q?mArpYGuJwdRn7XghEj+J7zEaJrJcGV4e0TKa8HBhDeyH7xJOjzlAf7MI+b5D?=
- =?us-ascii?Q?0Kfu/7j0CtmyyIggkNgzVxPmT7wpUy0xXThjFD5jUmh83NIPYpONGOVWSuLF?=
- =?us-ascii?Q?Lv1n4TfU7lxqAa6JeYn7mfa8TYrhSFTf0ADZwfMGM/x8haBgcJbANQd/8epM?=
- =?us-ascii?Q?uW5vJO0gRMXzgNWjOfo2Jl5SUjeeipeNUz7eMUIuEa1lvaU2+zxv61JK4blk?=
- =?us-ascii?Q?i+jMoitsVtH9LApNIcieiNGnpaC2LBMAtvzDy+Z0Vw8OAQOq4NRE?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63a86aa7-36c9-490a-56fd-08df5a13dcdb
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 18:55:46.8496
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qBuircJYQ7B+XxE0I13PVfn0S75sbO4zfLuiAO7yPFZrvPHUmZB00+i0ss4YQV9osRk3OIjZGfBExc3GUL798u/kvOk3DscAA6LJQtJnlqx7wtxdwN1E9wU+5dXIznf4
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12153
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_105550_895462_58997342 
-X-CRM114-Status: GOOD (  20.57  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212180757.160633-1-marex@nabladev.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -142,89 +74,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 03:46:52PM +0800, Yi Lu wrote:
-> [You don't often get email from cod2643377464@163.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> From: Yi Lu <amatri@whu.edu.cn>
->
-> When a PWM channel is currently disabled, mxs_pwm_apply() calls
-> clk_prepare_enable(mxs->clk) so that it can query the clock rate and
-> program the hardware registers.
->
-> If the requested state->period is too large for the maximum divider
-> (PERIOD_CDIV_MAX), reachable for example via the PWM sysfs interface,
-> the divider search loop returns -EINVAL without disabling mxs->clk,
-> leaking a clock enable reference on every failed call.
->
-> Track whether mxs_pwm_apply() enabled the clock and call
-> clk_disable_unprepare(mxs->clk) before returning -EINVAL, while leaving
-> the clock running if the PWM channel was already enabled prior to the
-> call.
->
-> Found by static analysis and compile-tested with CONFIG_COMPILE_TEST=y,
-> CONFIG_OF=y, CONFIG_PWM=y, and CONFIG_PWM_MXS=m.
->
-> Fixes: bf29c2ff82fd ("pwm: mxs: Implement ->apply()")
-> Cc: stable@vger.kernel.org
-> Reported-by: Jing Chen <chenjing@whu.edu.cn>
-> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+
+On Sat, 12 Dec 2026 19:07:39 +0100, Marek Vasut wrote:
+> Tighten the access-controllers DT property availability, restrict it
+> only to ST STM32MP2 SoC, which is currently the only known user of it.
+> Once more users start using access-controllers, the restriction can be
+> losened here.
+> 
+> Signed-off-by: Marek Vasut <marex@nabladev.com>
 > ---
->  drivers/pwm/pwm-mxs.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/pwm/pwm-mxs.c b/drivers/pwm/pwm-mxs.c
-> index e1a3df6..a84ce79 100644
-> --- a/drivers/pwm/pwm-mxs.c
-> +++ b/drivers/pwm/pwm-mxs.c
-> @@ -50,6 +50,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
->                          const struct pwm_state *state)
->  {
->         struct mxs_pwm_chip *mxs = to_mxs_pwm_chip(chip);
-> +       bool clk_enabled = false;
->         int ret, div = 0;
->         unsigned int period_cycles, duty_cycles;
->         unsigned long rate;
-> @@ -65,6 +66,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
->                 ret = clk_prepare_enable(mxs->clk);
->                 if (ret)
->                         return ret;
-> +               clk_enabled = true;
->         }
->
->         if (!state->enabled && pwm_is_enabled(pwm))
-> @@ -78,8 +80,11 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
->                 if (c < PERIOD_PERIOD_MAX)
->                         break;
->                 div++;
-> -               if (div >= PERIOD_CDIV_MAX)
-> +               if (div >= PERIOD_CDIV_MAX) {
-> +                       if (clk_enabled)
-> +                               clk_disable_unprepare(mxs->clk);
+> Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+> Cc: Conor Dooley <conor+dt@kernel.org>
+> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+> Cc: Rob Herring <robh@kernel.org>
+> Cc: devicetree@vger.kernel.org
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-stm32@st-md-mailman.stormreply.com
+> Cc: linux-usb@vger.kernel.org
+> ---
+> V2: Rebase on next-20261211
+> ---
+>  Documentation/devicetree/bindings/usb/generic-ohci.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
 
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-suppose check stat->enabled should be enough
-
-if (!state->enabled)
-	clk_disable_unprepare(mxs->clk);
-
-Frank
-
->                         return -EINVAL;
-> +               }
->         }
->
->         period_cycles = c;
-> --
-> 2.43.0
->
->
 
