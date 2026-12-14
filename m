@@ -2,42 +2,42 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5E3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B7C606A31D
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 10:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bNDV18ya;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=DK4Sk8F3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aLW190ff;
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Fiax8QOG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SLeqQhoG7HTV9fQuRqjCb618kU7y+gFHno2lCJHAX6U=; b=bNDV18yan/VdUw
-	GKWKntLagfaIlYGG2QfvpJGQ/PP/nvxDYhbBA3vhlTyhcxOLPlUhGNG99BczDlHtHOwI5czLBZjY2
-	rzdGL24gUe8RvVXkvMRdQooXizD1jFUxfeb7ZeD+tLI0LRuveVYcEZ57IgR8QCwGMUbnoXAINvg0o
-	G3mz7MtdGwRZAkw7qXY5j5SbCrUIbRyhsiql9Bzqsn+hKnr/s7NhyEXUPyrZT0bG0LBbcLcvT1axj
-	MWwWzb99iBVw3mVOoBfklPrcZMuzIkG1njbTFh574WTVjNXgUKnO0M4hdKFOw6GVyyMXTh0hLXCvo
-	yHKUoGZOe3Flfc3j0SWA==;
+	List-Owner; bh=9ZGZpFQ+jxq78nzpIAXQHv8BxLjE6gQpUWNYO4Iw5HM=; b=aLW190ffAHmZPr
+	Vroair1Mje+8xbPoOZYP8LPi5wXEj1H7RTz4hM9U1BWHJiv5P6NWND58eKdObmslZBmjxuJOnl5K3
+	Zhk39BUGzz0VxiqxqagIdQkYPuhvPGJwsFiKSaYYmmNSho1bAYTkKCBjcpjQSc6su96y/+XKYQ2Xw
+	DtqW33qAzbfF2dvtjWP8zqcSdEH9zvgDuK9c3GknqzJENRghOLkf3chL5XkkKYazifYXzTRYq1gPA
+	3huqStoyGJl1tCJEt5AzSUPUMfYOwzpEmMQeedP2b7fLcezwqSoLaV3Jm4NTTuBiJ2N8gEgGNI787
+	tDeh239pe+/j/izBjI0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3jv-00000007D3L-3FSC;
-	Mon, 14 Dec 2026 10:57:07 +0000
+	id 1xd3ju-00000007D0q-2tcq;
+	Mon, 14 Dec 2026 10:57:06 +0000
 Received: from smtp.cixtech.com ([140.207.15.114])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3jm-00000007CsY-1dlZ
+	id 1xd3ji-00000007CmF-0lxI
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 10:57:00 +0000
+	Mon, 14 Dec 2026 10:56:57 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797245919;
-	bh=SLeqQhoG7HTV9fQuRqjCb618kU7y+gFHno2lCJHAX6U=;
+	s=smtp-int; t=1797245918;
+	bh=9ZGZpFQ+jxq78nzpIAXQHv8BxLjE6gQpUWNYO4Iw5HM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DK4Sk8F3HO8Sq2vcycbekHaLvt13PQQnUsHdfIlIiYEe2SXkdaphuvbl03ck8MO1/
-	 6HGS+eeKvPPLfGu6kOaFdn9N6hFOesjHDl0+ZbErFTkIYJ4UTPUfTrGqzraOxABjyM
-	 10okxmc5yXLM9LfrZTuhVDIUO/F50QjAgQ1J5/ozMxJwQlf58Loor9qqyAVqh73WNw
-	 JOqi9ZHZBIwaayk0le6yQBrJXGRHgYBxmtwx4DMSfirTz841eFz+80IeAVccCi1Gkr
-	 9s1x3WmGtYva0ccX/GjN107KYpqw/moHLaHPa+F/cqQJ1aRbQ9d3wDeqSDZxVSQdeE
-	 Aad0hNNugJVeQ==
+	b=Fiax8QOGXEZraq3tlslluiwI1XPsay6WHmOIkw5AAQXPBbquhLKhvb7ztBvh4V+Li
+	 CTKDxhEZ4laH1js4AFszVimYqeQzZ8Mw0w3mT9nLx9ABqJgnQUj81KEyorTSziyYAG
+	 TPX4WgYCdP4+jL6TafGXay05hLntcHGdWjowFZcM0fFgYDQ4FwrJS2UzsiFdIjLeNc
+	 OCZLpx9EO6OctAmMmzCW37vED0ohLDQxAFcJtlNjXywMIGd9xlxPSeIys/rcGz4fpn
+	 3/rl6pJZJc/cid1hOUebEq/Ti5Hl/p9payYqynadwdjPT2EbVplHaP2TZeSnhaYsUS
+	 YB9yk9OBPxCZw==
 From: Jelly Jia <jelly.jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -51,9 +51,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com
-Subject: [PATCH v8 06/15] dmaengine: virt-dma: Find submitted descriptors by cookie
-Date: Mon, 14 Dec 2026 18:56:23 +0800
-Message-ID: <20261214105632.1938335-7-jelly.jia@cixtech.com>
+Subject: [PATCH v8 04/15] dmaengine: arm-dma350: Initialize channel coherency
+Date: Mon, 14 Dec 2026 18:56:21 +0800
+Message-ID: <20261214105632.1938335-5-jelly.jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
@@ -61,8 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_025658_611646_6AE149A9 
-X-CRM114-Status: UNSURE (   8.34  )
+X-CRM114-CacheID: sfid-20261214_025654_887650_D8B408E1 
+X-CRM114-Status: UNSURE (   8.38  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -85,35 +85,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-Submitted descriptors have a valid cookie before issue_pending() moves
-them to the issued list. Searching only issued work makes drivers miss
-queued transactions when reporting their status.
+Command preparation chooses memory attributes from dch->coherent, but probe
+only uses the device's coherency for the command-link attributes. The zero-
+initialized channel field therefore selects noncoherent memory attributes
+even for a coherent controller.
 
-Search both queues in the common helper rather than duplicating the
-submitted-queue lookup in individual drivers.
+Initialize each usable channel's coherency from the DMA device attribute.
 
-Fixes: fe045874aaf4 ("dmaengine: virt-dma: vchan_find_desc()")
-Link: https://lore.kernel.org/axMSOE878y14TYUM@SMW015318/
+Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- drivers/dma/virt-dma.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/dma/arm-dma350.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/dma/virt-dma.c b/drivers/dma/virt-dma.c
-index 7961172a780d..05a32a907958 100644
---- a/drivers/dma/virt-dma.c
-+++ b/drivers/dma/virt-dma.c
-@@ -72,6 +72,10 @@ struct virt_dma_desc *vchan_find_desc(struct virt_dma_chan *vc,
- 		if (vd->tx.cookie == cookie)
- 			return vd;
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 8f1146086754..78253460d241 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -625,6 +625,7 @@ static int d350_probe(struct platform_device *pdev)
+ 		reg |= FIELD_PREP(CH_LINK_MEMATTR, coherent ? MEMATTR_WB : MEMATTR_NC);
+ 		writel_relaxed(reg, dch->base + CH_LINKATTR);
  
-+	list_for_each_entry(vd, &vc->desc_submitted, node)
-+		if (vd->tx.cookie == cookie)
-+			return vd;
-+
- 	return NULL;
- }
- EXPORT_SYMBOL_GPL(vchan_find_desc);
++		dch->coherent = coherent;
+ 		dch->vc.desc_free = d350_desc_free;
+ 		vchan_init(&dch->vc, &dmac->dma);
+ 	}
 -- 
 2.54.0
 
