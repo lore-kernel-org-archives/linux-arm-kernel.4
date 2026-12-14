@@ -2,110 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1644606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:09:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8293606A6AE
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:11:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z2LutG4F;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4r5Td5l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PgdvYdL5;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Fup+UIgD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=; b=Z2LutG4FT85e/F
-	73vaVoVJ0EG1o0cLQ95X20tm8ne0P4JoeWN652nYHwia10JNYdRjmAJin+Doh1VloGdPFYCZTC6dO
-	S37sPQKFWgqSXnn62OYEOw6fJOR6i2wjxJPUFhRgnW9Mitd5j9nVRqJhYztXb102M5eVUZry/eXXE
-	suQhfyRYNa0YGs2Gh6AcnS2Lx7gO61Jskg0XUWmwyZUKw6jzW5GRwylzyRhTfykOjvC3ccmaWH6J+
-	PlXs+/wzVx987YHi16O2hw4ztYzCaPAeX/BqziPMtk9VNu+o4nX8sCFD5CIve5jYF8Gw6uZTOVRQT
-	sAIg2EYp//ihr5hXTYUA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wYVzSvBuIeeLQ756o4BOdMiOEaiiA4kri7B/tJeUJss=; b=PgdvYdL5sCV16eAeCOQlpoTaek
+	nDuy/5y8b3Gay0u5auZHqNX5ur2hB4rgyuGOFzRCXAx6VsTNAlvJxyzUVTEb+uccGfwycMvoLkpJ1
+	RMfm038BfICVD6+OhQV4WSgVNx2z5D0gClTArWnyCn/DmhCFUqSBBuIkUn/4794oZX91fwPn2c0e1
+	Kt+0DQe1T9UFqAUd/xF/HQWJVGvFXeJMf2lSI7PKqsAjhtvbveroTg/nqpSL3pWDZXyqoXv0+ymlu
+	V0EEzP7X/y1pjbDRHkbSi8pfdwaqK2ByDeyLTz398Aiezijmf8+8ETiSkNcfdHFWCb5jYA1S1q2pF
+	qJI00tog==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd185-00000006d4R-3GN1;
-	Mon, 14 Dec 2026 08:09:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd19a-00000006dR4-0cVw;
+	Mon, 14 Dec 2026 08:11:26 +0000
+Received: from out30-130.freemail.mail.aliyun.com ([115.124.30.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd183-00000006d3T-45Xd;
-	Mon, 14 Dec 2026 08:09:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5B6624473A;
-	Mon, 14 Dec 2026 08:09:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F2A1F00936;
-	Mon, 14 Dec 2026 08:09:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797235791;
-	bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=f4r5Td5lFMRNSb+j7dSSvnzXHQu0WJ1NucIJVJHPKHLXeQEiMd1TAc/zYRUHIEt1r
-	 tn+UueSFtQum5yMPw9MSMl382IxXe3T2DCOCSg79szJZAFbW/f6RuG9nwZ2jSp4sbM
-	 n+P0ZETgZ3OD5lyAQ9JOny3zq/OXqr5IpOt6TWsxtAPAIo7eIW90d89EQkcQNm694B
-	 se1eYbz+t1buHxzNwtHgzAzJ2er2xh8qE+mZdcCTCBLgnEneM6QVKBJUuPjsDMOAD/
-	 D1Cs6lXqgRNDJfSegt7OSJMAX1NbPjPMQiFbs/Gj1nrCCUJREnPD1dxpaWH0R7mQwe
-	 5qOKMej7wFpJw==
-Message-ID: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
-Date: Mon, 14 Dec 2026 09:09:44 +0100
+	id 1xd19W-00000006dQZ-0phL
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 08:11:24 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797235876; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=wYVzSvBuIeeLQ756o4BOdMiOEaiiA4kri7B/tJeUJss=;
+	b=Fup+UIgDquw0YDSLJ3ray0RCn8lD8X1RNMOHoSkwBYwatk5JT5EE0+tFJnCzrYocW5zWni0JJvIcTDoDDUmcuQY0P5/G1rgm1gX/c4JBiScz9PtBUA2+aUftoB4N2DfgXmwsEzIJJVwgu/6Rb8tb28uYAhbF3rYqVXScdwty7Pk=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R931e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=23;SR=0;TI=SMTPD_---0XH8rVhb_1797235867;
+Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XH8rVhb_1797235867 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 16:11:15 +0800
+From: "Huang, Ying" <ying.huang@linux.alibaba.com>
+To: Jinjiang Tu <tujinjiang@huawei.com>
+Cc: <catalin.marinas@arm.com>,  <will@kernel.org>,  <mark.rutland@arm.com>,
+  <david@kernel.org>,  <liam@infradead.org>,  <vbabka@kernel.org>,
+  <rppt@kernel.org>,  <mhocko@suse.com>,  <akpm@linux-foundation.org>,
+  <ryan.roberts@arm.com>,  <andrew+kernel@donnellan.id.au>,
+  <rmclure@linux.ibm.com>,  <baolin.wang@linux.alibaba.com>,
+  <kevin.brodsky@arm.com>,  <tj@kernel.org>,  <kas@kernel.org>,
+  <anshuman.khandual@arm.com>,  <linu.cherian@arm.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mm@kvack.org>,
+  <wangkefeng.wang@huawei.com>,  <sunnanyong@huawei.com>
+Subject: Re: [PATCH] mm: fix excessive TLB flush for spurious PMD faults
+In-Reply-To: <20261214064307.465223-1-tujinjiang@huawei.com> (Jinjiang Tu's
+	message of "Mon, 14 Dec 2026 14:43:07 +0800")
+References: <20261214064307.465223-1-tujinjiang@huawei.com>
+Date: Mon, 14 Dec 2026 16:11:06 +0800
+Message-ID: <87ik0wgu3p.fsf@DESKTOP-5N7EMDA>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
-To: venkat.yadlapati@yahoo.com, Yong Wu <yong.wu@mediatek.com>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- iommu@lists.linux.dev, phone-devel@vger.kernel.org
-References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ascii
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_001122_930850_9C78B5C0 
+X-CRM114-Status: GOOD (  18.30  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,25 +73,76 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 13/12/2026 09:34, Venkat Yadlapati via B4 Relay wrote:
-> Add the SMI and the multimedia IOMMU of the MediaTek MT6983 (Dimensity
-> 9000).
-> 
-> I used an LLM-based coding assistant to help write and split these
-> patches. I reviewed every change and tested them on the OnePlus Pad.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Hi, Jinjiang,
 
-Any reason why two subsystems are clamped together into one patchset?
+Thanks for your patch!
 
-Best regards,
-Krzysztof
+Jinjiang Tu <tujinjiang@huawei.com> writes:
+
+> On arm64, flush_tlb_fix_spurious_fault_pmd() is meant to flush the TLB for
+> the PMD containing vmf->address, but it may actually flush the TLB of the
+> nearby PMD as well.
+>
+> vmf->address is guaranteed to be PAGE-aligned, but not necessarily
+> PMD-aligned. flush_tlb_fix_spurious_fault_pmd() flushes
+> [address, address + PMD_SIZE) with PMD_SIZE stride. __flush_tlb_range()
+> rounds the start down and rounds the end up to the stride, so the flush
+> covers two PMDs whenever the address is not PMD-aligned.
+>
+> Pass vmf->address & PMD_MASK to flush_tlb_fix_spurious_fault_pmd() instead,
+> so the flush covers only the PMD that contains the faulting address.
+>
+> Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
+> Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
+> ---
+>  arch/arm64/include/asm/pgtable.h | 2 +-
+>  mm/memory.c                      | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> index a474c9fb485a..5e2abdb2f370 100644
+> --- a/arch/arm64/include/asm/pgtable.h
+> +++ b/arch/arm64/include/asm/pgtable.h
+> @@ -104,7 +104,7 @@ static inline void arch_leave_lazy_mmu_mode(void)
+>  	__flush_tlb_page(vma, address, TLBF_NOBROADCAST | TLBF_NONOTIFY)
+>  
+>  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
+> -	__flush_tlb_range(vma, address, address + PMD_SIZE, PMD_SIZE, 2,	\
+> +	__flush_tlb_range(vma, address, (address) + PMD_SIZE, PMD_SIZE, 2,	\
+>  			  TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
+>  
+>  #ifdef CONFIG_ARM64_PA_BITS_52
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 7d09749c2676..981265266eaa 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -6625,7 +6625,7 @@ static void fix_spurious_fault(struct vm_fault *vmf,
+>  			flush_tlb_fix_spurious_fault(vmf->vma, vmf->address,
+>  						     vmf->pte);
+>  		else
+> -			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address,
+> +			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address & PMD_MASK,
+>  							 vmf->pmd);
+>  	}
+>  }
+
+Is it better to restrict the change in arch/arm64?  That is, something
+like below,
+
+#define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
+	__flush_tlb_range(vma, (address) & PMD_MASK, ((address) + PMD_SIZE) & PMD_MASK, \
+                          PMD_SIZE, 2, TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
+
+---
+Best Regards,
+Huang, Ying
 
