@@ -2,98 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F495606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D07E606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2Lo6za17;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2gY4/xG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W9wxpDt5;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=q/QtNexx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EeRW8kWOeq4ckx2LwrpIB47d7dlprSAoYs82N7By03E=; b=2Lo6za17IVcPQ5
-	hnhB+UrLZd3WmAUx8D+1ULhWiv5/0dnj2XjBHhQqV5Jjx55pfs6wBrUOfwedoASXV68oS53PDLqlM
-	gFOAmcdh4GTHJYXX4tvxeaZJdBlm0g6PLzDIOC4tSX7cmEpGtLYKFHaGkDXs4S2nycwPdLJSPQ5XJ
-	xMS2hdvWZ2hswt8yOrpC6CV9aL9RDK+dCzeKmyO0UN35nmIXMkrfZfDlRpbfzgRn3DR3oGbiYcn7q
-	4jZ7wahOMiq4c4iicoHFWaO0Ivs9vPOOqwyG7pHcVRA8bgCnGl2XPDA9D3f+QVpI88wRJpqQYl0p3
-	HDVZYWNyihfNXP/yt8kg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=BUH5eY+56ODFJEnJocPqZh/VlyI6xA06FCgrtQXzkSE=; b=W9wxpDt5SQFy0osbi7GP7Msqbu
+	4hwLALRhlz1fYs50PCrj9JE3FOGZCVWmF0YYhztyfS+utNAE6OlgzxtOeduGdtl3G2344gYGG5qgl
+	HwQV4/36BKHAnemwtymmMlqV25tKI18h61gFkoTj9UKfWaQCPOf5Ah95238T1d9bC3DhSwms4LKDc
+	xTZ9BvM/oOOjhUGkXMU+9t5hexFxMZTCuyEzHuApOrDXnBJoEHnC9juuHYkYSFwsbyxGD5YnJnyi1
+	2EInmgaRycdSh0pPqJJC4qpvhLc2ywSgFAnoNMqRvoW6UFtj9Tsb2KXi2Ct9Yik9pyKOKvoPfrLjQ
+	EByNDWDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0mO-00000006XvN-0GyI;
-	Mon, 14 Dec 2026 07:47:28 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xd0mo-00000006Y9z-0pY0;
+	Mon, 14 Dec 2026 07:47:54 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0mH-00000006Xoc-2pfW
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:47:23 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso32291055e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 23:47:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797234440; x=1797839240; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EeRW8kWOeq4ckx2LwrpIB47d7dlprSAoYs82N7By03E=;
-        b=d2gY4/xGp87mnlyaP/mGBxWeGRlnV66b/FTrDy40gG/dCPxk+mldrHu6fruc6OKt05
-         9pxZqlZKZxkuUR8eC19RXkO8dxpk7uGSsGT2pxNKVnXUYfQakCl/pMOuA5pASgu/H3Zq
-         BsnxYNqRLNQDd9albaAP1/r2EbLULPizUzgvo92rzMl6NU+zbWoD9wW4CkRihljU6SG0
-         0zkdDNqQl/h3Dm3+Eiv1drJPpwXWCNxBhs06vpPDo+Kp7R/rdFhy4TQELxqjctDMppy2
-         SzkfwnnMM30bHmGrBQJ9YmeUZKd4EMJ+olW0n3iQzLSo209PvTWYGHtwGAeF3mMOYGMP
-         YbRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234440; x=1797839240;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EeRW8kWOeq4ckx2LwrpIB47d7dlprSAoYs82N7By03E=;
-        b=TGTNQpMbSk7YviNK374/jpuM5OaMoXJmdh9z2PZCl7sCM2H+r7KdXMooWvR5zET8L1
-         813yfhzFtNlQ1fllkFnu4q8chjUnrwTnZUmjfy/XEowIHrkmPb7RJoP66bD4vaeqG1va
-         XKbgKCTlNcZxHnHdNAxozuUrdA/nbKcZaM0UYVs1MSvPfPGtN91s7hkBQ18fwplwzXCE
-         7vFbod91pa/cTfBX4DiWNk6iEj/coApz3eVCbwE4H/KqYd6/FPylMWY+1QPdffVjR271
-         2HVUVoeEcweDOZVCqTACrZuKkWzIcIAJXPFOiXbX2GCv6gaSr5fY1ETR8m5IUqKliWWN
-         u/iw==
-X-Forwarded-Encrypted: i=1; AL+hErGiCw/m/bBscnUawkSeS1uFFhSuRMqQEB6VRmK7wDfRlhHXHVEDvLofcI8iznYg7eh9w6dHMD70bzrJAr2wSeeE@lists.infradead.org
-X-Gm-Message-State: APuU4Z/1SA3S9ZWRtn4ADyjgivdAEcxsXPVvhtF3ET+VB/hYx2Papl1a
-	oYAw3zjsDyN0IJB8MkD3Mw3ysoi6clbt0kzpIi9+8N9O3xF+kfRkjy0/4bT1XMF6byg=
-X-Gm-Gg: AZFdTZfDGdtMIGus7k+Q+Zs0hChLoackMlUvwSY68qExAWOSmjxwZ578nSjRbqasXGt
-	uXllu0yuK7/ih7BEAqk3UA5gyza/9uOS3LdNnquoFPjcvUR2VtB+Da9CirwFfcV1VL4dt+hwfx1
-	jK2O1ba1gQPPVi/uerW5hbD0A+45GujuzoYJn1n4TEVkYrFTFJRfwnEZv+r3524XnhgsYHp9cl7
-	1opeAr4fvy5EhB7X7WAabl/dGTyUTGvUpRz/AYQzyCV6qXdCAIr8Q3l/WNhcJIwaCPKeEud0ApZ
-	XKh820qa/QBIMmyHSI85G0dPAwe7qYYFgHsHLFVTCQc++Q3ZHKm4KF4aKcaMFS1o03xkBEQ28yK
-	KHfdoi34aX2WiFtNtzk8oM7CU3he2aQheh8ZMcB2vc30HRd10QhYRMTgdpokA0ebfE4dgKj5Z66
-	Z9wIx1/XBQ9k5YgKOLFB9u2QNaDh3Lazd16KSQDe5Hf98osuGC6+90VQd97lHmT9Y0hAVDEplOq
-	jYoCarYSCrl8lHg4DDSTtshe5XYfo1x987hyYSGzbs73/CyGyDWYNOwRPPbkumlfTUr60pBDMcC
-	XeC1RCuQZ9u10adDS+fx/U1DFls2ROr3UZ3XGQPH2EXf3do6eHAJVULtAEMgDgiGXjQRc6/j+5X
-	DPi+Df+xDfzeKTmmuuoNzikgtqIUNL+aSQFeUpBzZZrF+VPetq+UXW+Ni++6bLy/JAEmyRM77w2
-	Un8pgooBYkXvvobbkT
-X-Received: by 2002:a05:600c:4f41:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc368888cemr100293805e9.19.1797234439510;
-        Sun, 13 Dec 2026 23:47:19 -0800 (PST)
-Received: from navid-pc ([2a01:4b00:a856:6220::a10])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469bf6sm214598555e9.3.2026.12.13.23.47.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:47:19 -0800 (PST)
-From: Navid Ghahremani <ghahramani.navid@gmail.com>
-To: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
-Cc: stefandoesinger@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	arnd@arndb.de,
-	krzk@kernel.org
-Subject: Re: [PATCH v2 00/24] ARM: zte: Add support for Sanechips ZX279128S and ZTE ZXHN H3600
-Date: Mon, 14 Dec 2026 07:47:18 +0000
-Message-ID: <20261214074718.1278248-1-ghahramani.navid@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261119103738.3525992-1-isasmendi.agus@gmail.com>
-References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <20261106190828.3823287-1-isasmendi.agus@gmail.com> <taToYWqTRsyGXzOXNcd5Qw@gmail.com> <20261110153522.1620088-1-isasmendi.agus@gmail.com> <20261113003635.3664249-1-ghahramani.navid@gmail.com> <20261119103738.3525992-1-isasmendi.agus@gmail.com>
+	id 1xd0ml-00000006Y7F-0tpt;
+	Mon, 14 Dec 2026 07:47:52 +0000
+X-UUID: a4827e64f79211f1a170bf5142e12a73-20261214
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=BUH5eY+56ODFJEnJocPqZh/VlyI6xA06FCgrtQXzkSE=;
+	b=q/QtNexxXZSWbX5Uowa2cg6j8WzNK7kcisnvI9MvXZpXOczTBQntqhDKlhZNbywL3sPZtCR/em4IYV7rtKSo7kcrlNvjGloickykz4zYqZI3BcAnJp0ZK/HypNh9PNyJLT4ciQPmAZPTsGcz2LpkwDMw190/G5uq+Mf9WHcnS2o=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:1701b143-ca51-48d2-8fdb-4f8b0715a54f,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:c9d3c5cc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
+	ent:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a4827e64f79211f1a170bf5142e12a73-20261214
+Received: from mtkmbs10n2.mediatek.inc [(172.21.101.183)] by mailgw02.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1774455108; Mon, 14 Dec 2026 00:47:42 -0700
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 14 Dec 2026 15:47:39 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 14 Dec 2026 15:47:39 +0800
+Message-ID: <f52dcc63abb3497de3097c8cd2bd676cd15481fb.camel@mediatek.com>
+Subject: Re: [PATCH v13 01/15] ufs: core: Return a negative errno from WLUN
+ suspend/resume
+From: Peter Wang <peter.wang@mediatek.com>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
+	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
+	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
+	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
+	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
+	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
+ Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
+	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
+	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
+	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>
+Date: Mon, 14 Dec 2026 15:47:39 +0800
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-1-9c196a0a00a8@oss.nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+	 <20261211-b4-ufs-s32n7-v13-1-9c196a0a00a8@oss.nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_234721_728623_2B13AE94 
-X-CRM114-Status: GOOD (  16.91  )
+X-CRM114-CacheID: sfid-20261213_234751_286841_F6627E78 
+X-CRM114-Status: GOOD (  11.68  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,56 +107,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Agustin,
+On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
+> __ufshcd_wl_suspend() and __ufshcd_wl_resume() may return a positive
+> result
+> code, e.g. from ufshcd_link_startup() when DME link startup fails
+> while
+> restoring the link.
+>=20
+> The runtime PM core treats any non-zero value as a failure of the
+> WLUN,
+> but rpm_get_suppliers() only checks for a negative value. The LUs
+> consuming the WLUN are thus reported as resumed and receive I/O while
+> the WLUN is still suspended.
+>=20
+> Convert positive values to -EIO, as ufshcd_init() already does.
+> Do the same in __ufshcd_wl_suspend() for consistency, so that callers
+> always get a negative errno.
+>=20
+> Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for
+> wlun")
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+> ---
 
-Sorry for the late answer. I lost one of my H3600 units to a short
-circuit and had to find another one to finish the code and the tests,
-so everything took longer than I planned. I have a unit on my desk for
-testing again now.
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 
-Agustin Santiago wrote:
-> The stock kernel makes the PCIe DMA hardware-coherent: in
-> zx279128_init_machine it writes
->
->   0x00a20080 = 0x40000001, 0x00a20084 = 0xbfffffff,
->   0x00a20078 = 0x00a20088 = 0x1f0f1f0f, 0x00a20000 = 0x0d000000
-
-Nice find, the numbers show it is worth having. I will try the writes
-with dma-coherent on the PCIe nodes on my unit, with md5 checked
-transfers like you did.
-
-For mainline the writes need a home. Do you know which block sits at
-0x00a20000? If it belongs to the PCIe side, the host driver could do
-them when the node is dma-coherent.
-
-> I can send it to you.
-
-Yes please. A small hook in mt76 fits the OpenWrt PR much better than
-my version. I will run it with the same config read loops plus Wi-Fi
-and Ethernet traffic, then again with the coherent writes on top, and
-send you the results.
-
-Your BMU fix also cleared up a problem in my homelab. An H3600 that I
-used as a switch there still ran a build from before the fix. The
-machines behind it got frames whose length did not match the packet
-inside, and some of their own frames came back. I put that unit on my
-desk and let its CPU forward traffic between two LAN ports for 10
-minutes on each build. The old one gave 7,996 frames with the wrong
-length out of 8.1 million, the one with your fix gave none out of 8.4
-million. The echoed frames did not show up on the desk with either
-build.
-
-I will keep the coherent ring in mind for your WLAN offload RFC too
-and send my comments on it once I have run it on this unit.
-
-Best regards,
-Navid
 
