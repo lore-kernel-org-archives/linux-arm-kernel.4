@@ -2,73 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D968D606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1644606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:09:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jCYIFnhS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGSdAG9j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z2LutG4F;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4r5Td5l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:
-	Subject:To:From:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=oQRClMatjU/pDzKnljoCtOy74rtIWWoL3eYdFAXuiaM=; b=jCYIFnhSKN+o7LGxWaCAT+H1Tt
-	v015awLfgByojRx0npLbtuPJaVABG7LDleR+5R5IsgHUNcPhiKlJMATs725CnOPlXw6cfWW+yJFLU
-	isw+k86Rp74uEpe1yt3cAsTeLjgewkrvbpUdl0poRltFhoF5aT2yQknnfYaJiJVdLFvsp1/z2oBzP
-	mvuQF+EagTdqDXNi25NZ87rAllHOO6O7qdjk316mzFI3ID+sBnbqhA6mxktJJsz0d0tCtAGA0Pi/c
-	bdd1uAxWHZ3JU5PeGh1pVYBsTJbh+Av0DErPAFVF/+3ERFBanS5+B8BUKw9UBxV1V0JoduJdYiHH5
-	TDTRGvjw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=; b=Z2LutG4FT85e/F
+	73vaVoVJ0EG1o0cLQ95X20tm8ne0P4JoeWN652nYHwia10JNYdRjmAJin+Doh1VloGdPFYCZTC6dO
+	S37sPQKFWgqSXnn62OYEOw6fJOR6i2wjxJPUFhRgnW9Mitd5j9nVRqJhYztXb102M5eVUZry/eXXE
+	suQhfyRYNa0YGs2Gh6AcnS2Lx7gO61Jskg0XUWmwyZUKw6jzW5GRwylzyRhTfykOjvC3ccmaWH6J+
+	PlXs+/wzVx987YHi16O2hw4ztYzCaPAeX/BqziPMtk9VNu+o4nX8sCFD5CIve5jYF8Gw6uZTOVRQT
+	sAIg2EYp//ihr5hXTYUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd12m-00000006c3a-407F;
-	Mon, 14 Dec 2026 08:04:24 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xd185-00000006d4R-3GN1;
+	Mon, 14 Dec 2026 08:09:53 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd12k-00000006c2t-3eUJ
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 08:04:22 +0000
+	id 1xd183-00000006d3T-45Xd;
+	Mon, 14 Dec 2026 08:09:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 3E4A242B35;
-	Mon, 14 Dec 2026 08:04:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 811A31F00936;
-	Mon, 14 Dec 2026 08:04:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B6624473A;
+	Mon, 14 Dec 2026 08:09:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F2A1F00936;
+	Mon, 14 Dec 2026 08:09:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797235462;
-	bh=oQRClMatjU/pDzKnljoCtOy74rtIWWoL3eYdFAXuiaM=;
-	h=Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=TGSdAG9j0Fvvg9P7MC9zmyiHHojsZcR3OSOMm53x+AP5qnobnWyZ92NaiDsEUHtDM
-	 Vz2Ml1UFNNEwCoOZvhnAZ1xYl4ZLQ092SLuZm9M/WhyEnZdMqmS/spOafy3GmSBebZ
-	 UVB9Y4X9i996Mr5Y0jcl+g33Q26DPXXYZewXmel8DOE6LPWl+i/p/7aL2lHhIirQd1
-	 8re/axWh1GOuJxyrLhtuvWGnxAxFAv536D5vAmiMiP0o6Cmu1P7a+6XStQXqNQVcAD
-	 wMCV4yhFX/QuNZjgH81ga8EYInyg+nFAyIgRiySB0pyseDnVILIPCBwuSgM8a2/Gir
-	 m95Asp3Qm9h1w==
+	s=k20260515; t=1797235791;
+	bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=f4r5Td5lFMRNSb+j7dSSvnzXHQu0WJ1NucIJVJHPKHLXeQEiMd1TAc/zYRUHIEt1r
+	 tn+UueSFtQum5yMPw9MSMl382IxXe3T2DCOCSg79szJZAFbW/f6RuG9nwZ2jSp4sbM
+	 n+P0ZETgZ3OD5lyAQ9JOny3zq/OXqr5IpOt6TWsxtAPAIo7eIW90d89EQkcQNm694B
+	 se1eYbz+t1buHxzNwtHgzAzJ2er2xh8qE+mZdcCTCBLgnEneM6QVKBJUuPjsDMOAD/
+	 D1Cs6lXqgRNDJfSegt7OSJMAX1NbPjPMQiFbs/Gj1nrCCUJREnPD1dxpaWH0R7mQwe
+	 5qOKMej7wFpJw==
+Message-ID: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
+Date: Mon, 14 Dec 2026 09:09:44 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=00c4b0ad10b4a677a05a14fcaca31280d40be21b72918b2c39cc4b09ac2e;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 14 Dec 2026 09:04:18 +0100
-Message-Id: <DNKASRC6Z54Y.MPBXYMCMCK68@kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Linus Walleij" <linusw@kernel.org>
-Subject: Re: [PATCH v3 03/14] gpio: regmap: add callbacks to handle IRQ
- domains
-Cc: "William Breathitt Gray" <wbg@kernel.org>, "Bartosz Golaszewski"
- <brgl@kernel.org>, "Petar Stepanovic" <pstepanovic@axiado.com>, "SriNavmani
- A" <srinavmani@axiado.com>, "Prasad Bolisetty" <pbolisetty@axiado.com>,
- "Tzu-Hao Wei" <twei@axiado.com>, "Karthikeyan Mitran" <kmitran@axiado.com>,
- "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>, "Lee Jones"
- <lee@kernel.org>, "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>,
- "Long Zhao" <longzhao@ambarella.com>, "Joseph Telaak" <joseph@telaak.dev>,
- <linux-gpio@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, "Long
- Zhao" <zl020895@163.com>
-X-Mailer: aerc 0.20.0
-References: <20261209155314.2686390-1-mwalle@kernel.org>
- <20261209155314.2686390-4-mwalle@kernel.org>
- <CAD++jLmx=xYwdsvbuMMvZ_knweMm2MQ3iwZyGvKbwb-6eEWbvA@mail.gmail.com>
-In-Reply-To: <CAD++jLmx=xYwdsvbuMMvZ_knweMm2MQ3iwZyGvKbwb-6eEWbvA@mail.gmail.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
+To: venkat.yadlapati@yahoo.com, Yong Wu <yong.wu@mediatek.com>,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ iommu@lists.linux.dev, phone-devel@vger.kernel.org
+References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,72 +116,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00c4b0ad10b4a677a05a14fcaca31280d40be21b72918b2c39cc4b09ac2e
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On 13/12/2026 09:34, Venkat Yadlapati via B4 Relay wrote:
+> Add the SMI and the multimedia IOMMU of the MediaTek MT6983 (Dimensity
+> 9000).
+> 
+> I used an LLM-based coding assistant to help write and split these
+> patches. I reviewed every change and tested them on the OnePlus Pad.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Hi Linus,
+Any reason why two subsystems are clamped together into one patchset?
 
-On Thu Dec 10, 2026 at 11:36 PM CET, Linus Walleij wrote:
-> thanks for your patch!
->
-> On Wed, Dec 9, 2026 at 4:53=E2=80=AFPM Michael Walle <mwalle@kernel.org> =
-wrote:
->
->> @@ -545,6 +556,16 @@ struct gpio_regmap *gpio_regmap_register(const stru=
-ct gpio_regmap_config *config
->>         if (ret < 0)
->>                 goto err_free_bitmap_output;
->>
->
-> Maybe insert a check here like this:
->
-> if (config->irq_domain && config->create_irq_domain) {
->      pr_err("passed a domain and also asked to create one?\n");
->      return -EINVAL;
-> }
-
-The check is added few hunks above - except for the error message.
-I'm a bit reluctant to add the error message because it would be the
-only check that yells ;)
-
--michael
-
->
->
->> +       irq_domain =3D config->irq_domain;
->> +
->> +       if (config->create_irq_domain) {
->> +               irq_domain =3D config->create_irq_domain(gpio);
->> +               ret =3D PTR_ERR_OR_ZERO(irq_domain);
->> +               if (ret)
->> +                       goto err_remove_gpiochip;
->> +               gpio->remove_irq_domain =3D config->remove_irq_domain;
->> +       }
->
->
-> Yours,
-> Linus Walleij
-
-
---00c4b0ad10b4a677a05a14fcaca31280d40be21b72918b2c39cc4b09ac2e
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCax+jAhIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/jrMAGAr6PA/YFYst1QbfYN+WDYvx8ykVe0GK5U
-/tM5tLs/rcV5c66qUSKTxSVO7p7iYqxRAYDb0VaszUdfA8YgM++RA8j6+rT50cxg
-tMlcVuzLmptmDwTbNeFKMj/WU+KPUziY4o4=
-=AiG6
------END PGP SIGNATURE-----
-
---00c4b0ad10b4a677a05a14fcaca31280d40be21b72918b2c39cc4b09ac2e--
+Best regards,
+Krzysztof
 
