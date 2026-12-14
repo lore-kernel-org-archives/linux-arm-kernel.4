@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB77606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:31:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF93606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pkhAiuUl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcpThVZ1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1DhfTrm3;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kx2KFB/G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=; b=pkhAiuUlN7seUw
-	0c/320a225XIMaF2xENUCGI57WoHpPt4twgXAwSzo1vY5b0T6ihRh5Q9Dn/3GbpF6l1J4w/fdbB/0
-	OK5yHikruwzgwQKqJZyqEv47wN7tKtzo8ar/+/7JZQVLQ6RFy9CD7EEzNOjGkSBRBNhIm30CnN8cS
-	R8E+kovi9x34khLPBaRmg4v8VU8ZxLQ17m5+CrPErK3xg8Ay+StbosQ04bsAdLW167ekmci5kBnLF
-	XTfukR05hvawH4ud3/qWM/KCjsFA3kAQBHIfPYiACfArhDZUeBZi1VeoJRsZZH5Pqhe8vbjbOedmX
-	fUCs+0EN+JwpFIAA4RRQ==;
+	List-Owner; bh=nsJhLUutQPWL8Ijz+TYGPqMfIoAwME0w7cI3KFDvguo=; b=1DhfTrm311UhWF
+	2IdYqKRFscVZ3wNwX2oj/d1rse9lbmW8OgUA3GcSWlo3uVG84IKR4KEz9Z1H004ZUCccalUJC48s0
+	KHgnFkzJP/9vW1Ht1Auyb1Gk1Wz/3abUSuXf4zZoF50jMmQB6y5Q57zLLqeSRCm8Btu0yF1TfH/XX
+	QwNqR5NBb0L86X0v5d+mhIr1Qkryho+clLaTGi+MRbxXWAHMnY3NCxMXV2KEgHrHIj1QcH2X5zn6J
+	HgJMAv13WXPBh6dyS+84EP9mXlf1cZl2nxqgXZ1fBLomziIdtpDOit8mUjQ8tgGyJyia81uktImt6
+	HdzNLQ2/mjwkfqnwmA0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0WZ-00000006TCI-0qaG;
+	id 1xd0WZ-00000006TDX-2gw6;
 	Mon, 14 Dec 2026 07:31:07 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0Ur-00000006RJV-14Jm
+	id 1xd0Ur-00000006RJM-0Pj0
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 07:29:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 050EA42422;
-	Mon, 14 Dec 2026 07:29:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60FCF1F01576;
+	by tor.source.kernel.org (Postfix) with ESMTP id 844A861915;
 	Mon, 14 Dec 2026 07:29:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0F3B1F01572;
+	Mon, 14 Dec 2026 07:29:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797233360;
-	bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=;
+	bh=nsJhLUutQPWL8Ijz+TYGPqMfIoAwME0w7cI3KFDvguo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OcpThVZ1S+v5tNh8IpX6F06sID1l6mV+e+OpBcYQfAhrrdrUqaDsfeHjrQFahqcli
-	 0Nk+o+hlSBhXnol7rTUb+lKiayWvad68BRL4CRsCIVpaiNBTuXEqxJxYGVV992zfVX
-	 VGHZFlFOo1OYdnCKN1NAB0qtw5LURacgdvOa22XhAaOMWS50fTUUTGE6ET5GuUzEoa
-	 OxJtL3QHgRIjcfTr/gea5UU8dSbl51Ue5nJ4L+O0TJvRRFXzv26L80K4nB4DQTwEja
-	 GUGH1dJRAiBdyas5M+ZaKIbDlbo3E0i8RswCZP6dknFZib1m/t28y3pOeKbp3nr8J6
-	 aRyUVl2bKKhjA==
+	b=kx2KFB/GbQySVc+J9syMS/E3sYW6LFektuWKNcz9qI+fAf2bUgFi2ML+CPaxsxrdG
+	 y9GJQ4ulUj7u6AletT1SceCB4AYGVB12HjRwy07iPFMJHUu0qdnCVa/mwVI1ezPYre
+	 tQPBAtfYLEZcZsOKBO3n1wZfAIZL5d6+zspBwJSSJLz/RqDxpPA+fs33U3gUZIAR9t
+	 rHTp+wCPBXPdqrhdj/Q0JMOoFsYyKYRZBDETj155I40gSlqs46RrlY7ZC8n/IRhaK5
+	 2qh2+M6dre8Oxvt2e0dhBLsE8+Ih4+i6a1kB4t9uxpApiBEXhp/1hMBRQf8lzpEt3f
+	 GAN47R6OuNqzw==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 15/22] objtool: Prevent kCFI hashes from being decoded as instructions
-Date: Sun, 13 Dec 2026 23:28:30 -0800
-Message-ID: <9fbf28099385484207d2b92d6d2a53b63a1bfaa3.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 14/22] objtool: Reuse string references
+Date: Sun, 13 Dec 2026 23:28:29 -0800
+Message-ID: <250e72a3868f6302566a9b41f8bcca6499a98e24.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -85,104 +85,113 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-Message-ID: <20261214072830.hrx0mohlMgWRR6mho60yNi_IL9IhQc6RcZQ0iGezNUM@z>
+Message-ID: <20261214072829.9imwcjm5OEh8fTGgAD07LRFwqOLkR7ZfksfHozrU2Qo@z>
 
-On arm64 with CONFIG_CFI=y, Clang places a 4-byte kCFI type hash
-immediately before each address-taken function entry.  Since these
-hashes are in the text section, objtool tries to decode them, leading to
-unpredictable results (e.g., ""unannotated intra-function call").
+For duplicate strings, elf_add_string() just blindly adds duplicates.
 
-arm64 toolchains use mapping symbols to annotate boundaries between code
-and data.  Use those to just mark such "instructions" as NOP so objtool
-ignores them.
+That can be a problem for arm64 which often uses two consecutive
+instructions (and corresponding relocations) to put an address into a
+register, like:
+
+  d8:   90000001        adrp    x1, 0 <meminfo_proc_show>       d8: R_AARCH64_ADR_PREL_PG_HI21  .rodata.meminfo_proc_show.str1.8
+  dc:   91000021        add     x1, x1, #0x0    dc: R_AARCH64_ADD_ABS_LO12_NC   .rodata.meminfo_proc_show.str1.8
+
+Referencing two different addresses in the ADRP+ADD pair would corrupt
+the memory access.  Avoid that by detecting and reusing duplicates when
+cloning string relocs.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/check.c               | 14 ++++++++++++++
- tools/objtool/include/objtool/elf.h | 23 +++++++++++++++++++++++
- 2 files changed, 37 insertions(+)
+ tools/objtool/elf.c                 | 34 ++++++++++++++++++++++++-----
+ tools/objtool/include/objtool/elf.h |  3 ++-
+ tools/objtool/klp-diff.c            |  4 +++-
+ 3 files changed, 33 insertions(+), 8 deletions(-)
 
-diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 59cf39ced21fe..16bd06c3cd571 100644
---- a/tools/objtool/check.c
-+++ b/tools/objtool/check.c
-@@ -437,6 +437,8 @@ static int decode_instructions(struct objtool_file *file)
- 
- 	for_each_sec(file->elf, sec) {
- 		struct instruction *insns = NULL;
-+		struct symbol *map_sym;
-+		bool is_data = false;
- 		u8 prev_len = 0;
- 		u8 idx = 0;
- 
-@@ -463,6 +465,8 @@ static int decode_instructions(struct objtool_file *file)
- 		if (!strcmp(sec->name, ".init.text") && !opts.module)
- 			sec->init = true;
- 
-+		map_sym = list_first_entry(&sec->symbol_list, struct symbol, list);
-+
- 		for (offset = 0; offset < sec_size(sec); offset += insn->len) {
- 			if (!insns || idx == INSN_CHUNK_MAX) {
- 				insns = calloc(INSN_CHUNK_SIZE, sizeof(*insn));
-@@ -487,6 +491,16 @@ static int decode_instructions(struct objtool_file *file)
- 
- 			prev_len = insn->len;
- 
-+			/* Use mapping symbols to skip data in text sections */
-+			sec_for_each_sym_from(sec, map_sym) {
-+				if (map_sym->offset > offset)
-+					break;
-+				if (is_mapping_sym(map_sym))
-+					is_data = is_data_mapping_sym(map_sym);
-+			}
-+			if (is_data)
-+				insn->type = INSN_NOP;
-+
- 			/*
- 			 * By default, "ud2" is a dead end unless otherwise
- 			 * annotated, because GCC 7 inserts it for certain
-diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
-index 34572d8fccc6b..6dfb695ec2df9 100644
---- a/tools/objtool/include/objtool/elf.h
-+++ b/tools/objtool/include/objtool/elf.h
-@@ -297,6 +297,26 @@ static inline bool is_notype_sym(struct symbol *sym)
- 	return sym->type == STT_NOTYPE;
+diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+index 8bf225d70d918..f7dda8ce95d23 100644
+--- a/tools/objtool/elf.c
++++ b/tools/objtool/elf.c
+@@ -1379,9 +1379,32 @@ struct elf *elf_create_file(GElf_Ehdr *ehdr, const char *name)
+ 	return elf;
  }
  
-+/*
-+ * ARM64 mapping symbols ($d, $x, $a, __pi_$d, etc) which mark transitions
-+ * between code and data.
-+ */
-+static inline bool is_mapping_sym(struct symbol *sym)
-+{
-+	return is_notype_sym(sym) && strchr(sym->name, '$');
-+}
-+
-+static inline bool is_data_mapping_sym(struct symbol *sym)
-+{
-+	const char *dollar;
-+
-+	if (!is_notype_sym(sym))
-+		return false;
-+
-+	dollar = strchr(sym->name, '$');
-+	return dollar && dollar[1] == 'd';
-+}
-+
- static inline bool is_global_sym(struct symbol *sym)
+-unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
++int elf_find_string(struct elf *elf, struct section *strtab, const char *str)
  {
- 	return sym->bind == STB_GLOBAL;
-@@ -509,6 +529,9 @@ static inline void set_sym_next_reloc(struct reloc *reloc, struct reloc *next)
- #define sec_for_each_sym(sec, sym)					\
- 	list_for_each_entry(sym, &sec->symbol_list, list)
- 
-+#define sec_for_each_sym_from(sec, sym)					\
-+	list_for_each_entry_from(sym, &sec->symbol_list, list)
+-	unsigned int offset;
++	char *d_buf;
++	int i;
 +
- #define sec_prev_sym(sym)						\
- 	sym->sec && sym->list.prev != &sym->sec->symbol_list ?		\
- 	list_prev_entry(sym, list) : NULL
++	if (!strtab->data)
++		return -1;
++
++	d_buf = strtab->data->d_buf;
++
++	for (i = 0; i < strtab->data->d_size; i += strlen(d_buf + i) + 1) {
++		if (!strcmp(d_buf + i, str))
++			return i;
++	}
++
++	return -1;
++}
++
++/*
++ * Add a static string to the strtab section.
++ *
++ * Returns string offset on success, -1 on error.
++ */
++int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
++{
++	void *data;
+ 
+ 	if (!strtab)
+ 		strtab = find_section_by_name(elf, ".strtab");
+@@ -1395,12 +1418,11 @@ unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char
+ 		return -1;
+ 	}
+ 
+-	offset = ALIGN(sec_size(strtab), strtab->sh.sh_addralign);
+-
+-	if (!elf_add_data(elf, strtab, str, strlen(str) + 1))
++	data = elf_add_data(elf, strtab, str, strlen(str) + 1);
++	if (!data)
+ 		return -1;
+ 
+-	return offset;
++	return data - strtab->data->d_buf;
+ }
+ 
+ void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_t size)
+diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
+index 092c7c8baaa04..34572d8fccc6b 100644
+--- a/tools/objtool/include/objtool/elf.h
++++ b/tools/objtool/include/objtool/elf.h
+@@ -189,7 +189,8 @@ struct symbol *elf_create_section_symbol(struct elf *elf, struct section *sec);
+ void *elf_add_data(struct elf *elf, struct section *sec, const void *data,
+ 		   size_t size);
+ 
+-unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
++int elf_find_string(struct elf *elf, struct section *strtab, const char *str);
++int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
+ 
+ struct reloc *elf_create_reloc(struct elf *elf, struct section *sec,
+ 			       unsigned long offset, struct symbol *sym,
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index e7ebbc153addd..b5010ac738dd9 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -1593,7 +1593,9 @@ static int clone_reloc(struct elfs *e, struct reloc *patched_reloc,
+ 
+ 		__dbg_clone("\"%s\"", escape_str(str));
+ 
+-		addend = elf_add_string(e->out, out_sym->sec, str);
++		addend = elf_find_string(e->out, out_sym->sec, str);
++		if (addend == -1)
++			addend = elf_add_string(e->out, out_sym->sec, str);
+ 		if (addend == -1)
+ 			return -1;
+ 	}
 -- 
 2.56.1
 
