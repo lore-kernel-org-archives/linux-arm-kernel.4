@@ -2,106 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 119A5606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E20606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:29:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BYIEzpG4;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=IHd7rXmb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GiECoSHr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxO6NNmd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=yBKZAptKUODIjJYOvXC6O5xqVwdK6ebWvCsU2khR/U4=; b=BYIEzpG4t62/q8eA4pNyYoymZ5
-	78/JKKIyktuMFqFINo07CJKY82P1zuHDLu84iMs4CJGlRmXhRO1vJMiejNn148fn1Rq+l1OD0Dbhn
-	vlBPaYm9EB9rdnoZ9XQGQvBk8A5m84CGMBO1uiyOG9eXeIwX1UWMFH5ysjXpPJbx8rb4qlsf5++TT
-	If9ZMx74UvNoo4UNzQ0H+5bPb7rZVslTFUWlEBKaWC3wmX3cNJR/a1RqF8E2s5FZJ3sW4sIbq6z8V
-	NWspgWVHWvCB7Xck8zfbdKsLBVD/N/Jd+si0mxUZbmMOyJHIm9dIerw33OK/YsIVxFupZ75gScqdb
-	r1gUmSqA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=jZI80+xjycIrkt2fTq7YcibMt/LuGgregSItjza9+p4=; b=GiECoSHrvNXo0+
+	uiSbbTM1vvKK9NjWc8kSJJlII7nfwAhDhlWqQia6QUzvNS9crRfDmBb3gIr9su9GKKniee+XDI+I+
+	FgTv6+p/zcmjD23CDR5KWaoi9LbNEZNkMMi6yB0SWtUHjrbEYrNc86AHApfgtbMdewPI/dCraE5jB
+	EoDgqbsZm01VoZBq9RONBg18n2nsFXm4cm457kGD7sEIkEZwyelLYgKRtue5mdMckHu0YV9+H/Kkq
+	5C0mCT4YjhKuy3s+y3chO3eGtZsTmvZyIlXH5PvHkxhSa/tyJAe2d52rUyrLef5XYzdlhkKjFPwUA
+	PxCiaFMyNGUh15nCEfvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEVe-000000092pL-2klH;
-	Mon, 14 Dec 2026 22:27:06 +0000
-Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
+	id 1xdEXr-000000093DG-0cbd;
+	Mon, 14 Dec 2026 22:29:23 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEVb-000000092n7-0M2t
+	id 1xdEXp-000000093D4-3ncP
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 22:27:05 +0000
-Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c55e785b41fso20626066b.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 14:27:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797287221; x=1797892021; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yBKZAptKUODIjJYOvXC6O5xqVwdK6ebWvCsU2khR/U4=;
-        b=IHd7rXmbak4qs/7VjkTmM2+EO6jtYAaYd8BcexDdmm1b0MjnVd1DgoIT3PzdfwLF9Z
-         IrTcuH+sO7GfngbzgTxr6+SGD9dVMEFUuEoVRkYRWDM6M8gDXDU6Weegx9dryiJnGFaX
-         SNac+Q+tEQGmGPvgIXF2jZIp5MsNAtg4DBUcc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287221; x=1797892021;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yBKZAptKUODIjJYOvXC6O5xqVwdK6ebWvCsU2khR/U4=;
-        b=SC+N9LwP6VxgLALU6A6uoZ2MAtNjfwcaXv1mQM9iHcR1Hh6Gx5EYzqwvqOICNcFJK0
-         ALcSBHz58qHlxkIia49t15p9+ABm2Ed0KB04P3Afy+JYEFTKCUI1qTeMkAtPGW8I7pli
-         ISexAuDsCEmFnMJnZM9XQZXX0QzfkPYncJSm4ReNAKw/od07AljwuSv7mMv44EavErKA
-         qYGN+ec8SPpXyz4OG1Kvsau0fBntiTD1sB0g1r1ZtKmqdULaIcrksdmixF+nStWQTVGh
-         ysiVB6QM8CnkXPFoTD3CQjza4BrnxnVsw6053xMwdTuu/5SC+mL6khTNuMrTPIXlmsf1
-         RH3Q==
-X-Forwarded-Encrypted: i=1; AL+hErFjQk/qCSY7Pm/wIHtJg9r6R5U0JX9KcRr6vaTvbN+uQ+c5vH6MldM7gsiXVbl48gXS3UngmYPhI7PtpQnwI3Y8@lists.infradead.org
-X-Gm-Message-State: AB4q+uFcKcB8Wkh6Feg+W65SuJdPQNkTDlW4MLCJXSGz3drvgz34xv3e
-	qknOFBA1ihD5nOw1sS4Uym1X9KrLFfgcJFmjPB2SVif2MORNlzGbz/uUwOKB/Zfxg+Mevgm11pO
-	80cipVZM=
-X-Gm-Gg: AZFdTZcYspYHnkVG7V+EndN2/sjBOkRS7PK5XHFhtvLEsG+Mav8Hdl1qu/Q6YtUQIpT
-	MJqB9CCr95UmNQy6B5J4JhAnehefFqbG5oytc3HKepmv2LkBvyUSzHZcBcNoxez+iseSGH1IUDT
-	uEp6QiNkUUMejHjIJ32Wg06exNN2hWK9lfYe0Xuw1psrlsnaD+eKySmInq5JG9+6gkMCSty8gCz
-	QTv9DwcHeY0xFXmHPqP7vdhQNASpLzNsQpN+o7Xp2ej2HEH1vOHkxbDzvtpbppoToMQu6waLqhZ
-	TGeWtUwQy08begVTdDG4CG6pQi0PlBNZK0kkg6ILkQYSZfefd+y4/WTYla/yRd+eSKxDaakaute
-	ogRcsamENPXbTdej80iImjvVnXudsgjv7wQRGyL3tdG78bGnI29y+K/+oDQfAclV8PRIlNhEINS
-	KLrJAMRfklXi2HVGV8vWrZgtUqnZkuuvxldPLaVZ9GPmN3FAH4vyLNTrpKJ2E3S9gm99h3ns1rN
-	aC8i+g0YE+8JZdSzUGIy6qS8GvV8odtCegvUsuDnlpzS3EycS5Q+/4iQpFwOABlQbEZxpt5yoXB
-	cPq5PPZkWPAYz3kE8ISnPAK2ehwSEBchlYcSs1rW4H5C7QPwBH2mabP6zot14AS0Dy8elN5R3lZ
-	7fRI=
-X-Received: by 2002:a17:907:cd07:b0:c50:a7c8:9541 with SMTP id a640c23a62f3a-c564b009671mr34569866b.2.1797287220671;
-        Mon, 14 Dec 2026 14:27:00 -0800 (PST)
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com. [209.85.208.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3cc0sm233495566b.33.2026.12.14.14.26.59
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 14:26:59 -0800 (PST)
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so4453352a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 14:26:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFWKpr7saBoNJApcn0Bf8Rw3URvb3u8bcr1vm6eyR0yr7NeJKiri35nmLwyv9NN9cQ55NtxpS3d9XjRO/06kgkG@lists.infradead.org
-X-Received: by 2002:a05:6402:1951:b0:6bd:304b:8cbe with SMTP id
- 4fb4d7f45d1cf-6c7fa0b31a9mr33197a12.22.1797287219724; Mon, 14 Dec 2026
- 14:26:59 -0800 (PST)
+	Mon, 14 Dec 2026 22:29:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 51D0D44453
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 22:29:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FF31F01565
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 22:29:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797287361;
+	bh=jZI80+xjycIrkt2fTq7YcibMt/LuGgregSItjza9+p4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UxO6NNmdka79On4Kty0FaMuxgukQV7v440T73I/qMqObQFz3MsnaWR3VqHrr3z9/4
+	 Hm8RsO+v6WYQr9EHJe0JWCAibOx2ewIZXuq+NXWtmkc9VY/+AWHFsGeGQPVnB9JElF
+	 MWOw6pOMMCsZQie36ulXRSoIK4LUmah2tbB3oswRWj8CmKkPlvAoIs7UEHlIXJeb+W
+	 AwJBnZ1is4jhjEpJt4zOE7UwzK6VupNCdO2I4BZ5YeBJO6cfcFteAj/CCeQcba/1H0
+	 Wxrr/Wpc8WL7l/ttK95B5F6f3LasdhqpWEGj7FLCbpjxsIkOrs0enh11YLXt7cqd53
+	 Ll7z+zy74QQDw==
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94b067cc4bdso17753985a.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 14:29:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFYlr3kmTnec8ypspce9DyQZdDAesFWUFzyHpYrEN5ynYI+IN+q86GYWd/3ZVU1Mb9qFUv8PKgObLxUUn94XMeI@lists.infradead.org
+X-Gm-Message-State: APuU4Z/9iUePTH024TdFtO8yuK8BKEa9F0IxMh/DSRiOCKP4v+IIhUBv
+	TW6DlVYstRxTzU0Osux+b0ruewh25e/ZYgOtwrHtcEPF74a5eW64spwWhI4DvQ+AUwRoj/2BY4H
+	1u8K/q2ZWZm97xVIOzOZiTC+64BslAr8=
+X-Received: by 2002:a05:620a:2313:20b0:93c:c96c:a5a8 with SMTP id
+ af79cd13be357-94caea1ffc9mr29725885a.53.1797287360474; Mon, 14 Dec 2026
+ 14:29:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com> <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
-In-Reply-To: <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 14 Dec 2026 14:26:43 -0800
-X-Gmail-Original-Message-ID: <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
-X-Gm-Features: Aa3M54pZPBhSkGwSiRWJA-OiIimz5LoQfy7cPs-pdhNU1cGf-yN56xeBODGFOg0
-Message-ID: <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
-	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
+In-Reply-To: <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 15 Dec 2026 06:29:07 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wZFARtw3rNtqCbN7dzt=vPUeM3sWeLfLz-hGTg4+Q18Q@mail.gmail.com>
+X-Gm-Features: Aa3M54q7TRsB9ybuDw9p-NpfLrOiI2oE0FV4XE7ssExUSJrxN4Pbh0CoQD2Zr8k
+Message-ID: <CAGsJ_4wZFARtw3rNtqCbN7dzt=vPUeM3sWeLfLz-hGTg4+Q18Q@mail.gmail.com>
+Subject: Re: [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_142703_639247_2311A08C 
-X-CRM114-Status: GOOD (  15.19  )
-X-Spam-Score: -2.0 (--)
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,36 +85,73 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 at 12:53, Christian Brauner <brauner@kernel.org> wrote:
+On Fri, Dec 11, 2026 at 3:21=E2=80=AFPM Hongfeng Chen
+<chenhongfeng0212@gmail.com> wrote:
 >
-> It would be great if we could get this. But I have zero idea how likely
-> it is that this gets done in a workable state in a reasonable amount of
-> time and I'm swamped enough as it is.
+> From: Hongfeng Chen <hongfengchen@xiaomi.com>
+>
+> When munmap() unmaps the swapped-out pages, their swap slots are freed
+> as contiguous ranges:
+>
+>   zap_nonpresent_ptes()                /* contiguous swap PTEs */
+>     swap_put_entries_direct()          /* contiguous slots */
+>       swap_put_entries_cluster()       /* contiguous slots, one cluster *=
+/
+>         __swap_cluster_free_entries()  /* contiguous freeable slots */
+>           swap_range_free()            /* (offset, nr) */
+>
+> swap_range_free() then notifies zram one slot at a time, and zram
+> calls zs_free() for each slot.  Each zs_free() that empties a zspage
+> frees it and updates pool->pages_allocated on its own.
+>
+> Add zs_free_batch() to free up to ZS_FREE_BATCH_MAX (64) handles in one
+> call.  Empty zspages are freed together after the last class lock is
+> dropped, with one pool->pages_allocated update.
+>
+> Move freeing one object into __zs_free_one(), shared by zs_free() and
+> zs_free_batch().
+>
+> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+[...]
 
-I've wanted a "specialized cscope for the kernel that knows to follow
-indirect branches" anyway.
+> +#if ZS_OBJ_CLASS_BITS > 0
+> +static __always_inline void zs_prefetch_obj(struct zs_pool *pool,
+> +                                           const struct zs_handle *handl=
+e)
+> +{
+> +       unsigned long obj =3D handle_to_obj(handle);
+> +       struct size_class *class =3D pool->size_class[obj_to_class_idx(ob=
+j)];
+> +       struct zpdesc *zpdesc;
+> +       unsigned int idx;
+> +
+> +       obj_to_location(obj, &zpdesc, &idx);
+> +       prefetch(zpdesc);
+> +       prefetchw(page_address(zpdesc_page(zpdesc)) +
+> +                 offset_in_page(class->size * idx));
+> +}
+> +#else
+> +static inline void zs_prefetch_obj(struct zs_pool *pool,
+> +                                  const struct zs_handle *handle) { }
+> +#endif
 
-Something that is more of a text grepping tool than a compiler, so
-that it generates call chain graphs that are independent of
-architecture and config options.
+Please avoid this kind of microarchitectural optimization unless you
+have separate performance data to justify it. If it does provide a
+measurable benefit, it should be a separate patch.
 
-I asked claude to prototype something, with your "user copies under
-namespace_sem" as a first hacky trial.
+If we drop the prefetch optimization from this patch, does Yosry's
+patchset [1] already cover all the remaining optimizations?
 
-I'm expressly limiting it to our normal "operation structures" kind of
-model for indirect branches: not trying to do anything truly generic,
-but something that recognizes our common "VFS function pointer" kind
-of patterns.
+[1] https://lore.kernel.org/all/20261211163954.2782889-1-yosry@kernel.org/
 
-No guarantees. But I feel this is the perfect kind of thing for our
-automated overlords to help with before they kill us all.
-
-           Linus
+Thanks,
+Barry
 
