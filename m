@@ -2,91 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6697D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0285D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mEzEeVNC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VbKxRYpX;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ucyfvGv1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=; b=mEzEeVNCldB0JW0jzoL/iZx/OB
-	GLmegLIywhdcav08h3xTm9Kopni3O6XivIk3iC6PVdsR57GcA/cWJiuQX4eHUMasC+NOZEuiPxeFQ
-	M7dASEjT9mi6mPW6MUIFTMtpa60BNSbNGa3rpWfOSIztJ+pP6qoNr8hlx3ZZfpVIMwAkIMvt7NBYL
-	Ig9A2Z4G2d6+/IwZRN0xQjGxetYK4S9SFNT/SMYD+Sy1k4/il96qwKkdF7XcUPb00Zr9elQ4SxNuC
-	YT9BG7GaPF+OErywVljTeQSxCbrStmGh9DYLPFweOITLsxngPrxqU9L2K7QtTQA5PkF+9W3eFI8Xc
-	+4n3aJMw==;
+	bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=; b=VbKxRYpX6rJSgEsjtgpgexdBYd
+	GeROTNjspXVnH28Q+tPPYPWR1uWjcMkBweA/xXAiwYR8gchdPrr9x9RogZH3shu49DveHWaCtEBXH
+	lUIH7icSfl3C4qi6I3IesRR1Qj1ocO/tvv1xv/W+OXtyojXPOAy/A7zIo+zkjpF3dqfe+IpeYVPD9
+	RqfHyviojx8eeLXrw4bsIa2S2DatwZmtG8moP/dqTEW2iOYiHI0d9FpcdW2nbAqmNFb3Tl/p/VSRY
+	SzkElfYD3613qGayR1WFqtbvAB+0zBisDBgVM7CyyWCzRfUTQK+vJ+hxRAYX4RVWUcS+P3p/lgWGg
+	6nxCRzHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCRH-00000008owG-0l6z;
-	Mon, 14 Dec 2026 20:14:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdCSZ-00000008p8W-3Amv;
+	Mon, 14 Dec 2026 20:15:47 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCRF-00000008ow8-3qhx
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 20:14:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EC3EB60D90;
-	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9421F00936;
-	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279264;
-	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DgBvn7vo2T/tGEPrm4bEr3pJUGeVa7H5eq71QjqzHDWecj4xQhNLZrGhzlOZInRi2
-	 F4prs5lC/Y2UyauJytKtrkyW18hc+Gi3CBEEK0Qf405piBTPfgTHZzFfjzlQcjPPV9
-	 51j2q6vJXwcecCb+UG98WVPoZywO4lr+xfBdu7bdVcAsV0pMqdw2iQURS72LVBMzDa
-	 w/YzHqTrkQQ7o+AL71LocLzKIcrqij1bOqbWsC/EYgcOyqz232XVb80a74YAnxTDKm
-	 IEfhmNJ2Gb3NjYpDywqEmmSWsPYkgPcRw7mJ69qSQdi63IStNSfvGxPbwAfbkO7GCA
-	 nKALR8iFkJLCQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdCRC-0000000BNTb-2go2;
-	Mon, 14 Dec 2026 20:14:22 +0000
-Date: Mon, 14 Dec 2026 20:18:18 +0000
-Message-ID: <875wwvobud.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	Jintack Lim <jintack.lim@linaro.org>,
-	Leonardo Bras <leo.bras@arm.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Yanan Wang <wangyanan55@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault
-In-Reply-To: <ax_5V6wh9zQuTesm@gremlin>
-References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-	<ax_5V6wh9zQuTesm@gremlin>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	id 1xdCSW-00000008p7l-1ehe;
+	Mon, 14 Dec 2026 20:15:46 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2F4F4C0A2BE;
+	Mon, 14 Dec 2026 20:15:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8074B60223;
+	Mon, 14 Dec 2026 20:15:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3C5B3103C1A31;
+	Mon, 14 Dec 2026 21:15:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797279334; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=;
+	b=ucyfvGv1bUDSYz14ToYiunGXlXdBWdRQcjXVdqV7d5Qmu4LHk/EI15/iB9Ht8UILeWpCaF
+	EDUhw+JKIwtmC23htWYklDL8Z1ZZ3XUk1ZQ+J2aphSp66aJmHlraNkCMUSqdv2fyawEs25
+	r1Qjfb6QfZ5VHu8qnof3BBgn1pV9ht/fjndoHLgTXKDc4GZI3nZzYKpiF6CPn5wjDDTppY
+	AGhTZvPJitraWtu7w6tc3lD2lTu4bZeMwJmxb/CRkE6b3Y3fZvEBOQSFpW1TDhEwIxG6HZ
+	GRE5/AsRpe2xqaRLYTJpWMW6tItD6iCb/RKczq536aa1I5gBGddlpUn+P6qw+Q==
+Date: Mon, 14 Dec 2026 21:15:27 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	"tbevis@amazon.com" <tbevis@amazon.com>,
+	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggdjMgMDEv?= =?utf-8?B?MTBd?=
+ dt-bindings: i3c: Document generic bus timing properties
+Message-ID: <202612142015278a7a867e@mail.local>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+ <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
+ <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
+ <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+ <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
+ <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: ljs@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, jintack.lim@linaro.org, leo.bras@arm.com, weilin.chang@arm.com, wangyanan55@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, usama.arif@linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_121544_608037_67F19B84 
+X-CRM114-Status: GOOD (  18.23  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,22 +99,40 @@ X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 14:39:11 +0000,
-"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+On 14/12/2026 15:04:47-0500, Frank Li wrote:
+> On Mon, Dec 14, 2026 at 08:48:38AM +0100, Shulzhenko, Oleksandr wrote:
+> > On 12/11/2026 8:34 PM, Frank Li wrote:
+> > > On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
+> > > > On 12/11/2026, Shulzhenko, Oleksandr wrote:
+> > > > > Hi, would you mind submitting this binding separately?
+> > > >
+> > > > Sure. I'll post it on its own, with Frank's Reviewed-by and the
+> > > > description style fix he asked for, and Cc you. The AST2700 series will
+> > > > then depend on it.
+> > >
+> > > Needn't post it single one if not other person depend on that.
+> > >
+> > > Frank
+> > >
+> >
+> > Hi Frank,
+> >
+> > I would like to submit the patchset for implementing the same properties in
+> > the DW master driver. Since this particular binding was reviewed, and HCI
+> > submission may take more time I asked Billy to submit the binding
+> > separately.
+> >
+> > Would you prefer that the binding remain part of the original HCI patchset,
+> > or is submitting it separately appropriate in this case?
 > 
-> A gentle ping on this one! :)
-> 
-> There's an existing bug fixed here (and no measurable cost), and Usama's
-> patch [0] relies on this (it happens to make the bug that this fixes far
-> easier to hit).
+> I think alex can handle it this time. Next time, combined in HCI patch set.
+> Alex can take partial if need.
 
-Please see [1], and specially the last paragraph. I mean every single
-word of it.
+Either are fine, but it is still missing an ack of the DT maintainers.
 
-	M.
-
-[1] https://lore.kernel.org/r/20261211135514.2777344-1-maz@kernel.org
 
 -- 
-Jazz isn't dead. It just smells funny.
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
