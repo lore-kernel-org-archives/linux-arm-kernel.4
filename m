@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC25F606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:06:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1602606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:07:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jPCeIZOZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xn5l/9GG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wdCm6sk9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elxQF2To
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,61 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2gwUrbyu7c75hha//7J2wZD3NmeIaZsiMUD9EtszSBg=; b=jPCeIZOZxBprmLFAUQjXKpPq4S
-	Y/pJMYhiQnx3GpFhYht5h1jEve6aOwg/vZeYIsHIRGd1elyqWpKq9cMoZC6aLlgXZa3kdFTpwDAnr
-	TeT66wzlEKW6EJluNjE37TG0qxYNRwjGNIKxjokojfbmlO4XpqW/CamtYkqPB7NOy8cc4YMfMLRXT
-	H+4+oBaXSsyVXzvIUeGyMRSNygtVXTiom+dTieF8tGyQyAbvTAIQJpqRB5pny7IOc6AnlCBm9vLnd
-	Lib7FOgIFrxAIn7jzJYh9ZkSGJjlySlD8K7VWsXdd1RS7ErmlUgRXgNRecwrPhSnhENDFuAL1i9WU
-	s3Kd6uWg==;
+	bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=; b=wdCm6sk9xqhA9RULkPx9HRsyQ4
+	0nBL5PdUDaL+v4y8eRordfmnEOgjmPe4BaaT4Wn6fqh/bTITPglmTOqc2RZ0YE+gaCVR8A3Zz9nTg
+	iWIuI4kvNQwC9UqsW5gSIufYb0TxJcn9CERs4JLLnN63OIEvxbg3dEb/bWfK7KztYgA0vlOpmUJvL
+	KqLV50bMQ26KcGOw5GNmHmob+D9BLWEFcIU3hwJ/EIodYxjk+Nu06xySy1b2V+MJRXcyt0l+uHzeH
+	tfKq3ECzGADidxViZunno0sypjI1kC5akFq0v9m4Asc9IIV0kFIxSh6OKxHxNO8qxqBreCIlnmjZV
+	U/OaHKyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8ZY-000000088Tn-3G28;
-	Mon, 14 Dec 2026 16:06:44 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd8Zw-000000088bJ-3m7O;
+	Mon, 14 Dec 2026 16:07:08 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8ZX-000000088TU-3gag
+	id 1xd8Zv-000000088bA-3CKu
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 16:06:44 +0000
+	Mon, 14 Dec 2026 16:07:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EE11460D7E;
-	Mon, 14 Dec 2026 16:06:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E121F00936;
-	Mon, 14 Dec 2026 16:06:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 814E8406C4;
+	Mon, 14 Dec 2026 16:07:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB781F01565;
+	Mon, 14 Dec 2026 16:07:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264402;
-	bh=2gwUrbyu7c75hha//7J2wZD3NmeIaZsiMUD9EtszSBg=;
+	s=k20260515; t=1797264427;
+	bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xn5l/9GGYwLNTEka23DK1cOx/J3OkAX9voHGMSx2FdU6la1aK7IYeqow5YH9lKBxs
-	 boKP3oZRfHEUsvU5HDlwkZQlirc26lSlwznQBNR41iK269qjD4KOVso1JiYSjGWY4a
-	 4LAjfnZykpi7Pa3RYyeHBXclExEVLtuFFyebPmspDsWOW0GTDGdUptU8cEwzGOO/Bh
-	 k9Harr8H4kQz77z7XZCS18AzBq6EOv4Kz38QGLKlX709F6t6eF7qpbvvvPJz0Ybv5p
-	 X+yefNPjymkHYBjJmOOJwG2o66dDYV2JzBN5V3relSIxZxP3U8tlybyLjPGmDMXxaF
-	 GVBC0STMgMr9g==
-Date: Mon, 14 Dec 2026 16:06:37 +0000
+	b=elxQF2TojaDQEPBgtGInE0GPq4zkLl0ZkoYWsNrvREO3vF287emtMeiqL8if1G+J7
+	 saSp46KYF/bcTSljY732wmR8rPke6aQ9L9QtK9ip1fI39pgTzRZw+olZRuAp8A95yp
+	 uMlEu7jEnCSVJCGQEom5XHnFtFInQmC3OIUmB59KMPVqheUi/1y52Z+AsLm3ybknYb
+	 AkNxl8Ek5gvkFj1zdDb/hLfVasUNG9EnQy44JuAsI5/lh+79z2PL7fAMgDZ9dNaHw8
+	 NfYmqfniBXAffdljGV8KChuLVW7JhcWwBHVRVHTSCtl33vnNAcZl2SxAbtmRNw2EYH
+	 M7JsnJApS3NxQ==
+Date: Mon, 14 Dec 2026 16:06:59 +0000
 From: Will Deacon <will@kernel.org>
-To: Young-Jun Hong <nirvanah@nirvanahyj.com>
-Cc: stable@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] iommu/io-pgtable-arm: use inner shareable for Mali
- LPAE on a non-coherent GPU
-Message-ID: <ayAUDT-JMKQjWHBn@willie-the-truck>
-References: <20261106054210.2893230-1-nirvanah@nirvanahyj.com>
- <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com,
+	liviu.dudau@arm.com, robin.murphy@arm.com, joro@8bytes.org,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	gary.yang@cixtech.com, fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com, aliceryhl@google.com,
+	p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
+	karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com
+Subject: Re: [PATCH v4 1/6] iommu/io-pgtable-arm: Support PBHA bits for
+ AArch64 stage-1 PTEs
+Message-ID: <ayAUI5iDhXGD_vRi@willie-the-truck>
+References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+ <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
+In-Reply-To: <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,57 +87,35 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 06, 2026 at 02:41:48PM +0900, Young-Jun Hong wrote:
-> io-pgtable marks every ARM_MALI_LPAE PTE outer shareable (SH = 2). Outer
-> shareability is only meaningful when the GPU sits behind a coherent
-> interconnect, i.e. when the page-table walk is coherent (cfg.coherent_walk,
-> which panfrost sets from the dma-coherent DT property). The vendor kbase
-> driver on a non-coherent Exynos 5422 (COHERENCY_NONE) never uses outer
-> shareable: its PTEs are non-shareable or inner shareable.
+On Tue, Dec 08, 2026 at 05:44:15PM +0800, Cunyuan Liu wrote:
+> ARMv8.2 AArch64 stage-1 page table entries provide a 4-bit Page-Based
+> Hardware Attributes (PBHA) field in bits [62:59].
 > 
-> On Exynos 5422 (Mali-T628 MP6, ARMv7 LPAE, not IO-coherent) the outer
-> shareable attribute hangs the whole SoC when a large GPU buffer is first
-> used under GPU bandwidth load and memory pressure: 0 of 22 runs survived
-> with SH = 2, 3 of 3 with inner shareable. Non-shareable also avoids the
-> hang but breaks global atomics between the two core groups, so use inner
-> shareable for a non-coherent Mali; coherent configurations are unchanged.
-> Sustained GPU copy bandwidth also rises from 6.3 to 7.7 GB/s.
+> Mali CSF GPUs (drm/panthor) use ARM_64_LPAE_S1 page tables and can use
+> PBHA together with GPU SYSC_PBHA_OVERRIDE registers to control the
+> system-level cache (SLC) policy per mapping. On SoCs such as CIX Sky1,
+> display and other bus masters cannot access the SLC, so GPU mappings of
+> imported dma-bufs need to bypass the SLC while keeping GPU L2 caching
+> enabled. Clearing IOMMU_CACHE would also disable GPU L2 caching, so
+> PBHA is needed to override only the SLC policy.
 > 
-> Tested on Samsung ARTIK 10 (Exynos 5422) with panfrost and Mesa Rusticl:
-> hang reproducer clean, OpenCL accuracy suite 96/96, no GPU faults over
-> several days of use.
+> Add IO_PGTABLE_QUIRK_ARM_PBHA for ARM_64_LPAE_S1 (rejecting it on
+> ARM_32_LPAE_S1) and define IO_PGTABLE_ARM_PBHA() and
+> IO_PGTABLE_ARM_PBHA_MASK in <linux/io-pgtable.h>. Reject non-zero PBHA
+> bits in arm_lpae_map_pages() when IO_PGTABLE_QUIRK_ARM_PBHA is not set.
+> Keep these definitions in <linux/io-pgtable.h> instead of
+> <linux/iommu.h> because PBHA is an ARM-specific page table attribute
+> used directly by io-pgtable users.
 > 
-> The analysis, the code and this changelog were produced with Claude
-> Code (Anthropic), a coding assistant.
-> 
-> Fixes: 7618e4790982 ("iommu/io-pgtable-arm: Improve attribute handling")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
 > ---
->  drivers/iommu/io-pgtable-arm.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
-> index 476c0e25631a..0e7b2edd9ca1 100644
-> --- a/drivers/iommu/io-pgtable-arm.c
-> +++ b/drivers/iommu/io-pgtable-arm.c
-> @@ -565,6 +565,13 @@ static arm_lpae_iopte arm_lpae_prot_to_pte(struct arm_lpae_io_pgtable *data,
->  	 */
->  	if (prot & IOMMU_CACHE && data->iop.fmt != ARM_MALI_LPAE)
->  		pte |= ARM_LPAE_PTE_SH_IS;
-> +	else if (data->iop.fmt == ARM_MALI_LPAE && !data->iop.cfg.coherent_walk)
-> +		/*
-> +		 * A non-coherent Mali must not mark its accesses outer
-> +		 * shareable; inner shareable keeps atomics consistent across
-> +		 * its core groups.
-> +		 */
-> +		pte |= ARM_LPAE_PTE_SH_IS;
->  	else
->  		pte |= ARM_LPAE_PTE_SH_OS;
+>  drivers/iommu/io-pgtable-arm.c | 21 ++++++++++++++++++++-
+>  include/linux/io-pgtable.h     | 13 +++++++++++++
+>  2 files changed, 33 insertions(+), 1 deletion(-)
 
-It would be great to have somebody more familiar with Mali take a look
-at this. It doesn't make sense to me from an architectural perspective,
-but when did we ever let that get in the way of a GPU driver?
+We can't really support PBHA, as we don't have a clue what the bits end
+up doing and, even if we did, it would be an SoC-specific property that
+would need to be described somehow by firmware.
 
 Will
 
