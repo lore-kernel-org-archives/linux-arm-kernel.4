@@ -2,86 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0285D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:15:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65099606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:20:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VbKxRYpX;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ucyfvGv1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HlBsRf6l;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3Wo0ueH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=; b=VbKxRYpX6rJSgEsjtgpgexdBYd
-	GeROTNjspXVnH28Q+tPPYPWR1uWjcMkBweA/xXAiwYR8gchdPrr9x9RogZH3shu49DveHWaCtEBXH
-	lUIH7icSfl3C4qi6I3IesRR1Qj1ocO/tvv1xv/W+OXtyojXPOAy/A7zIo+zkjpF3dqfe+IpeYVPD9
-	RqfHyviojx8eeLXrw4bsIa2S2DatwZmtG8moP/dqTEW2iOYiHI0d9FpcdW2nbAqmNFb3Tl/p/VSRY
-	SzkElfYD3613qGayR1WFqtbvAB+0zBisDBgVM7CyyWCzRfUTQK+vJ+hxRAYX4RVWUcS+P3p/lgWGg
-	6nxCRzHg==;
+	bh=tGIDUK5Abowsh4MKNmYqISWBrC6UGCKWP7q+MzHH5Dc=; b=HlBsRf6l8XLhJzZzIDiU3rM9Qd
+	+pcbaS3AHpa6P/Rgb1eVN1yyQE3zVlyi9GcXiBEWgU7ABMqE58VSCG4OHZFukTpv+bhB079kIw0rw
+	Rusx5+NPLMoT1vtVTR5KhmOJxIrxzHdGE80Xm2UxzWaFoMSyneCHzT+xznOb3kHwrTBKbRwsNz3x7
+	TayPFZLqG2MBMPruBF664++/XpByM3GMvTnVb4ekVBS+pKGt/RZhwXPtFlckI2rOgmDr1pDgoskEm
+	+2y1NGIz4SqrL+CFHoDYq42bms1mGcfR2TRAZ53ZfoZbe3FuNGK9Q4ML9KZ0xbdUKsEsLrVyU8WNT
+	QttH0t3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCSZ-00000008p8W-3Amv;
-	Mon, 14 Dec 2026 20:15:47 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xdCXV-00000008pQi-1wyU;
+	Mon, 14 Dec 2026 20:20:53 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCSW-00000008p7l-1ehe;
-	Mon, 14 Dec 2026 20:15:46 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2F4F4C0A2BE;
-	Mon, 14 Dec 2026 20:15:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8074B60223;
-	Mon, 14 Dec 2026 20:15:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3C5B3103C1A31;
-	Mon, 14 Dec 2026 21:15:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797279334; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=;
-	b=ucyfvGv1bUDSYz14ToYiunGXlXdBWdRQcjXVdqV7d5Qmu4LHk/EI15/iB9Ht8UILeWpCaF
-	EDUhw+JKIwtmC23htWYklDL8Z1ZZ3XUk1ZQ+J2aphSp66aJmHlraNkCMUSqdv2fyawEs25
-	r1Qjfb6QfZ5VHu8qnof3BBgn1pV9ht/fjndoHLgTXKDc4GZI3nZzYKpiF6CPn5wjDDTppY
-	AGhTZvPJitraWtu7w6tc3lD2lTu4bZeMwJmxb/CRkE6b3Y3fZvEBOQSFpW1TDhEwIxG6HZ
-	GRE5/AsRpe2xqaRLYTJpWMW6tItD6iCb/RKczq536aa1I5gBGddlpUn+P6qw+Q==
-Date: Mon, 14 Dec 2026 21:15:27 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>, Frank Li <Frank.Li@nxp.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	"tbevis@amazon.com" <tbevis@amazon.com>,
-	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggdjMgMDEv?= =?utf-8?B?MTBd?=
- dt-bindings: i3c: Document generic bus timing properties
-Message-ID: <202612142015278a7a867e@mail.local>
-References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
- <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
- <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
- <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
- <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
- <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
- <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
+	id 1xdCXT-00000008pQc-3r8c
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 20:20:51 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6949B43F2B;
+	Mon, 14 Dec 2026 20:20:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2E31F00936;
+	Mon, 14 Dec 2026 20:20:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797279651;
+	bh=tGIDUK5Abowsh4MKNmYqISWBrC6UGCKWP7q+MzHH5Dc=;
+	h=From:To:Cc:Subject:Date;
+	b=E3Wo0ueHOpwGTFznn10wCVC0GypPZZcycw75X4rXs0mS8QSKhKgeZTd662afv95xW
+	 rnrDzExZ0uMi2pW9kMz6EQup7W6iHwMkXQhnkTSmBJNfYdqaHn8ovCMhy7cBH9nVHW
+	 OqIe2mZGxySneN4tTP54pXxiOKILKqACj8W6/ahltPQuEorJsyHdl9zGok4E2wJjbA
+	 FxzFT//HceNhinWxGwApm4KSKRQ6RgwRj9yIlukakYjcNp6dCOgUoWjPwa+EMk5aSD
+	 Od5zx7icAG/sNM9b7m+jzfv+hGgmBTr3v/++xPp2yaoHbfQWC1I7CNL0wI/8d4d84g
+	 8hIzwxgMEscpQ==
+From: Andrii Nakryiko <andrii@kernel.org>
+To: bpf@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	linux-perf-users@vger.kernel.org,
+	peterz@infradead.org,
+	jolsa@kernel.org,
+	rostedt@goodmis.org,
+	Andrii Nakryiko <andrii@kernel.org>
+Subject: [PATCH bpf-next v4 0/3] Fix duplicate caller frame in arm64 stack traces
+Date: Mon, 14 Dec 2026 12:20:46 -0800
+Message-ID: <20261214202049.2647021-1-andrii@kernel.org>
+X-Mailer: git-send-email 2.53.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_121544_608037_67F19B84 
-X-CRM114-Status: GOOD (  18.23  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,47 +72,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14/12/2026 15:04:47-0500, Frank Li wrote:
-> On Mon, Dec 14, 2026 at 08:48:38AM +0100, Shulzhenko, Oleksandr wrote:
-> > On 12/11/2026 8:34 PM, Frank Li wrote:
-> > > On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
-> > > > On 12/11/2026, Shulzhenko, Oleksandr wrote:
-> > > > > Hi, would you mind submitting this binding separately?
-> > > >
-> > > > Sure. I'll post it on its own, with Frank's Reviewed-by and the
-> > > > description style fix he asked for, and Cc you. The AST2700 series will
-> > > > then depend on it.
-> > >
-> > > Needn't post it single one if not other person depend on that.
-> > >
-> > > Frank
-> > >
-> >
-> > Hi Frank,
-> >
-> > I would like to submit the patchset for implementing the same properties in
-> > the DW master driver. Since this particular binding was reviewed, and HCI
-> > submission may take more time I asked Billy to submit the binding
-> > separately.
-> >
-> > Would you prefer that the binding remain part of the original HCI patchset,
-> > or is submitting it separately appropriate in this case?
-> 
-> I think alex can handle it this time. Next time, combined in HCI patch set.
-> Alex can take partial if need.
+On arm64 the caller is reported twice when the kernel builds a callchain for
+the current task from regs filled by perf_fetch_caller_regs(), instead of regs
+saved by a real exception. There was a similar problem on x86-64, but it was
+since fixed. Now it's time for arm64.
 
-Either are fine, but it is still missing an ack of the DT maintainers.
+Patch 1 has the fix, patches 2-3 add BPF selftests for this.
 
+I'm targeting bpf-next because of BPF selftests and to have BPF CI test
+everything. Patch 1 doesn't have to go through bpf-next, but it's simple enough,
+so if arm64 folks are ok with that, please ack and then we'll land everything
+in one go into bpf-next.
+
+v3->v4:
+  - v3 marked these regs with PSR_MODE_EL1t and skipped regs->pc in
+    kunwind_stack_walk(), but PSR_MODE_EL1t has architectural significance
+    and can't be used as a marker; as suggested [0], filter out the
+    duplicate in perf_callchain_kernel() instead, by dropping the second
+    entry reported by the unwinder if it is the same as regs->pc;
+
+  [0] https://lore.kernel.org/bpf/ax7K9P47YsNEPQaO@willie-the-truck/
+
+v2->v3:
+  - skip the duplicate leaf for PSR_MODE_EL1t regs in kunwind_stack_walk()
+    by stepping to the frame record at x29, instead of dropping it in
+    perf_callchain_kernel(); perf_callchain.c is not changed anymore (Alexei);
+
+v1->v2:
+  - keep __builtin_frame_address(0) in perf_arch_fetch_caller_regs(), mark
+    these regs with PSR_MODE_EL1t instead, and have perf_callchain_kernel()
+    skip the duplicate leaf regs->pc for them, like x86 does with
+    perf_hw_regs() (Will);
+
+v3: https://lore.kernel.org/bpf/20261201230247.73877-1-andrii@kernel.org/
+v2: https://lore.kernel.org/bpf/20261119000112.2377949-1-andrii@kernel.org/
+v1: https://lore.kernel.org/bpf/20261114001846.873499-1-andrii@kernel.org/
+
+Andrii Nakryiko (3):
+  arm64: perf: Don't report the caller twice in caller-regs callchains
+  selftests/bpf: Add stacktrace_ips test for tracepoint
+  selftests/bpf: Run stacktrace_ips raw_tp, tp and fentry tests on arm64
+
+ arch/arm64/kernel/perf_callchain.c            | 19 +++++-
+ .../selftests/bpf/prog_tests/stacktrace_ips.c | 67 ++++++++++++++++++-
+ .../selftests/bpf/progs/stacktrace_ips.c      | 18 ++++-
+ 3 files changed, 98 insertions(+), 6 deletions(-)
 
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.53.1-Meta
+
 
