@@ -2,108 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10668606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:46:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA569606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 22:47:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cRZexIS9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWNlWmuR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kkOI9QWI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+EEcTHO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=; b=cRZexIS9McqiKOZPDUONvZVm5G
-	Wct7o0y6AKB4glbOSR9w8IPwhJFcM68e/z+DmOCrkiQDFNgd1Wfz3cGAiyukwYiJ4TowJBVo8lCT3
-	f4ahLtavyBEQGU0MNWCE0ou0XIjZ5NAM4iCF1sscH3gRq/DR03dNpDTqburAE/eke9Xym3GVy14Uh
-	Tj8bboDB8oIJdnSrpdhuMIVaXMQpuRaE0EaIua7A2EI4Aul7lQ/FsUEcbKqeGK/oa7ArNKZxH6rh7
-	WOeuLrXII9oZKIc/nKLUdl6Ob/dSeXroL178BhcUcR0G4U7jVeYQD8DZmbNx+qf4HrO0OLS/Ehus/
-	DdohI1dA==;
+	bh=d5PVrNvx1dXZqRy4/i9mXuF/j4DTZnTtc1L9BV0W7aE=; b=kkOI9QWIsXTUjGp3Dn/Zhs7JD3
+	qA/dIndB9fSYrBdp7M7BTYodudr2/jh/yFN40wTjCkjUOB3HSXrXfLM8aT/CULg0OXFtbwBGV0tdR
+	+H4BeWPBLpwoWWY7oddejyHgKiaee4FoAVSvpWroGm009TV80/MwZApn5QFnkPqKIx7F9tmHyZlsX
+	ppeEQu8WT4VsMibtd0uxbtw9xqSeavooX9zInguTwlUrOCrn4Bn/7mOGZyThrkzZttwU7pwTWplgX
+	DN3s9k2TNLyC7oa8vsHysdGm0IyYkbOmO0tdizP9K2+ZWKIi+UluPwLk9dxHPYHyVKSV1xCYSo3Ew
+	VEFDz5Lg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEoL-000000095Ul-2XEZ;
-	Mon, 14 Dec 2026 22:46:25 +0000
+	id 1xdEpC-000000095cr-3Oqq;
+	Mon, 14 Dec 2026 22:47:18 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEoJ-000000095UO-0lzf;
-	Mon, 14 Dec 2026 22:46:23 +0000
+	id 1xdEpA-000000095cY-2wmy;
+	Mon, 14 Dec 2026 22:47:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5EED461D88;
-	Mon, 14 Dec 2026 22:46:22 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797288382;
-	b=p8V1QweTwer5K+gtSHw2jh55y6868p+Jzwscg/aeZe2ETuCqov+Y+2EhP81cbCM127/b
-	 NzzHyEfh+DtwzzhOUb7TQ5YfqfvAUDkzbzDyx/eUjwISUr1jcb2Qtjkszy2kEiWzcb7MF
-	 XZPg3VflkW13AIHNB3P/SoL0gCcnCbeTUQ0ulfNUuikzXZydmL6FmPRUgqXtV6ivqnjD0
-	 GdPp0PePYiKmNGpGvIxc9a033VTxJazCBCdXYbDAUzh4hOxkk6AcTVJmvsUv+3B9wmU4V
-	 s0PW5h/B79tEQ9uxBgl6sbRS8P4vtxj8bJC0cYYAZRZdwUQqLIIKJs2HYHZ9hm2P0Iw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797288382;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=;
-	b=jeXnbX9hk5alziv4Jfc0njR23ssXb7hLMKDm2npNlTaJDgUxtkQGXxWfWx2Gznk7gMHf
-	 JgWqs5i4YAJA77QQvesZVADwn0FdBkC7bIFD0UaleW9Ojkn6VCV95JVBmGrEULWhfLKn/
-	 D0p4vLT16S1j6WKl6QaaAaTJd1qpSjuF/8tCiBXXqXk6T6stAFPatfMpHCtzymbvfar+P
-	 87T1Aqvp7ksVQ6O2oa9CojgelQmf19UTpvl4i1NcsoesIJ3U625dqTfaz7jAw9YjrCaik
-	 jihmOcbd/MTZ9aPyMSmGjXr3VIyK7Wt6WTqHPGK9H+wHJAY6T5QwkOyWnS5Ypm7ewHw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9B40F1F00936;
-	Mon, 14 Dec 2026 22:46:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 29E526023B;
+	Mon, 14 Dec 2026 22:47:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 188FF1F00936;
+	Mon, 14 Dec 2026 22:47:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288382;
-	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=oWNlWmuRvLNpw3U/r+/zc9xds7VhoytD/1cI9t+Wk8qqKlw4NUCXyk8FQB+0wfjoG
-	 VV1/grlDL41IEYFhq/SNPrycV3JVUyUiW+33gXiWCvJpPw+FJ8cKb7NzOfrApyhs6g
-	 XSsEYZ9olYodEOWhioz4om2zHfD6q41JOFA1nOoU1k8vWuWG+C98eZNKRyuzqrzk7j
-	 biKgehNHUUVChQEhkakTf77ayqQXDE2WCzzB3FvDcZSVh4/Zhbm5xYv/rFdHOG2gxB
-	 1WlJ0PKeaFuAm8LHIf8AChaCE5On+IFUmMOi1o6lOKRSupYQmDR+h6f4pRRSpPGssV
-	 Dvf9xj+Ygfwwg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C74153D92;
-	Mon, 14 Dec 2026 22:46:21 +0000 (UTC)
-From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 01:46:20 +0300
-Subject: [PATCH] rtc: mt6397: Add alarm_irq_enable()
+	s=k20260515; t=1797288435;
+	bh=d5PVrNvx1dXZqRy4/i9mXuF/j4DTZnTtc1L9BV0W7aE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d+EEcTHOaY/wBe+Nw7vPgyCQwLOWj8rUC7GZpnZG73+xjSLI8h/mQQzFWPuo7PfTv
+	 Qc7LUFTslU6viPRnSC0XWbZqxioUBXPAKRStT886FsIy3d12SrIHsSZezuCofxw9Lj
+	 hsF52Sd0CaBCETsrUC163omENLzePBOX6YshifuQAfQiOycRl96tUe4TqhiI6V1ozJ
+	 KVVtN/cAN0kIEKnoxX6U5mtBqA79dboZE4RCxWLSyJdDsBT00iEuPmPAzLJePpyFvn
+	 PCEYOv4sIn3jkhnYqUkzY2GVfIs8L1L2bfFAHAvXkenytuDKvI40p7pK/LItrirysE
+	 7GZ2I82cQh4fA==
+Date: Mon, 14 Dec 2026 23:47:11 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Wolfram Sang <wsa@kernel.org>, 
+	Jensen Huang <jensenhuang@friendlyarm.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-i2c@vger.kernel.org, kernel@collabora.com, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+Message-ID: <ayBx3ADXCZ459bfE@zenone.zhora.eu>
+References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-rtc-mt6397-alarm-off-v1-1-9e06fe9bb62a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTsJLbQGr2JclGGKYwTMtBoTw
- t2psnyL/1dIrMIJLtUKyh9JsswF5lQB3cM8MspQDLa23ljjUDPhlH3TnTE8g064xIiucX3o2Pm
- WCEr6Uo7y/W+vt8Pp3T+Y8u8F27YDJGvjvXgAAAA=
-X-Change-ID: 20261215-rtc-mt6397-alarm-off-535ba9e564cc
-To: Eddie Huang <eddie.huang@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Karp Arabachyan <karpacho8@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288380; l=2776;
- i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=Ln0nRp769/FJS6tHA1bmtFzIW0sRvby85asT7bAM4s8=;
- b=L5TkBTtTemKvvvvzl0dLc5ZDYtPW4TPMGm5q3jhOq/9gnFt3pGaxOvWIM7M/w3KJ5nr9qxrlz
- BwPRXlT3GtKDKbCK4Dj3cjtBAcC/fRbnLkufA56YTP5q1j36QL5avKQ
-X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
- pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
-X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
- auth_id=1881
-X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,95 +67,53 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: karpacho8@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Karp Arabachyan <karpacho8@gmail.com>
+Hi Sebastian,
 
-The driver has no alarm_irq_enable() callback, so the RTC core cannot
-disable the alarm: writing 0 to wakealarm, the RTC_AIE_OFF ioctl and
-the removal of the last RTC timer all leave the alarm armed in the
-PMIC, and a cancelled alarm still fires.
+On Fri, Nov 27, 2026 at 01:33:05PM +0100, Sebastian Reichel wrote:
+> On the RK3576 Sige5 during shutdown the following trace appears on
+> kernels with multi-core support and lockdep enabled:
+> 
+> [  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
+> ...
+> [  167.963902] Hardware name: ArmSoM Sige5 (DT)
+> ...
+> [  167.972228] Call trace:
+> [  167.972445]  irq_work_sync+0xe8/0xf8 (P)
+> [  167.972796]  disable_irq+0x44/0x60
+> [  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
+> [  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
+> [  167.973925]  __i2c_transfer+0x180/0x9d8
+> [  167.974269]  i2c_transfer+0xc4/0x180
+> [  167.974589]  regmap_i2c_read+0x64/0xc0
+> [  167.974924]  _regmap_raw_read+0x120/0x468
+> [  167.975283]  _regmap_bus_read+0x4c/0xa8
+> [  167.975626]  _regmap_read+0x6c/0x260
+> [  167.975945]  _regmap_update_bits+0x104/0x160
+> [  167.976325]  regmap_update_bits_base+0x5c/0x90
+> [  167.976720]  rk808_power_off+0x70/0x110
+> ...
+> 
+> Avoid waiting for a handler from another CPU to finish to fix the
+> problem. At shutdown time this won't happen as the other CPUs are
+> already stopped. Apart from that disable_irq_nosync() still prevents new
+> invocations of the handler, which is what avoids the spinlock recursion.
+> A handler already running on another CPU is serialized against the poll
+> loop via i2c->lock.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll")
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-Add the callback. It sets or clears the one-shot alarm interrupt
-enable bits and commits them with the write trigger, as
-mtk_rtc_set_alarm() does.
+pushed to i2c/i2c-fixes.
 
-Fixes: fc2979118f3f ("rtc: mediatek: Add MT6397 RTC driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
----
-Found on a Samsung Galaxy A13 (SM-A137F, MediaTek MT6768 with the
-MT6358 PMIC) while adding power-on alarm support for it, by reading the
-driver and the RTC core: rtc_alarm_disable() does nothing without this
-callback. With the patch, after a wakealarm is set and then cleared
-with `echo 0 > /sys/class/rtc/rtc0/wakealarm`, /proc/driver/rtc shows
-"alarm_IRQ: no".
-
-Tested on v7.3 on the phone. Rebased onto next-20261214, where it
-builds without new warnings with W=1 (arm64) and passes checkpatch
---strict.
-
-How this patch was made: the fix comes from my port of Linux to this
-phone, whose code Claude (an AI coding assistant by Anthropic) and I
-write together. I decided what to fix and how, and tested the fix on
-the phone. The version posted here is Claude's work: Claude brought it
-to upstream standards, rebased it onto linux-next, checked the facts
-against the driver and the RTC core and wrote this message. I have
-read the code and I am responsible for it.
----
- drivers/rtc/rtc-mt6397.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index ab402f9f8..9061b5505 100644
---- a/drivers/rtc/rtc-mt6397.c
-+++ b/drivers/rtc/rtc-mt6397.c
-@@ -238,11 +238,28 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	return ret;
- }
- 
-+static int mtk_rtc_alarm_irq_enable(struct device *dev, unsigned int enabled)
-+{
-+	struct mt6397_rtc *rtc = dev_get_drvdata(dev);
-+	int ret;
-+
-+	mutex_lock(&rtc->lock);
-+	ret = regmap_update_bits(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
-+				 RTC_IRQ_EN_ONESHOT_AL,
-+				 enabled ? RTC_IRQ_EN_ONESHOT_AL : 0);
-+	if (!ret)
-+		ret = mtk_rtc_write_trigger(rtc);
-+	mutex_unlock(&rtc->lock);
-+
-+	return ret;
-+}
-+
- static const struct rtc_class_ops mtk_rtc_ops = {
- 	.read_time  = mtk_rtc_read_time,
- 	.set_time   = mtk_rtc_set_time,
- 	.read_alarm = mtk_rtc_read_alarm,
- 	.set_alarm  = mtk_rtc_set_alarm,
-+	.alarm_irq_enable = mtk_rtc_alarm_irq_enable,
- };
- 
- /*
-
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-rtc-mt6397-alarm-off-535ba9e564cc
-
-Best regards,
---  
-Karp Arabachyan <karpacho8@gmail.com>
-
-
+Thanks,
+Andi
 
