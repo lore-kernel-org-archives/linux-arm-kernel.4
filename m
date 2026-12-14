@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A050460A3828
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:29:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0311C606A69B
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rmWegfr5;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fx1nLUiR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z5Yt4Vj4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVgYt6RZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NsSRKS8hUrdYVoP5tfWe8WD2eEXqp4jWYPD79l2b23I=; b=rmWegfr52Grz4C
-	gh8YKS0srmbNI1Vv236vZGC+VCdHfcB/c1oxwqnvciJsRhav2LoDhsMYwVp8SwcKFmLAdimnSjolt
-	Dkg/j5ssSwoOtDtabeMhy0LcJxpqsYMAPFSAq9+QAmr3RGbC9LkqIg3dhY++DdQKAdnxlCwFV6r+3
-	34kcezzG9sfdegaP6blzJGkL6Q5zK0Z8i4/lpTnURnsZOwo+hhInxyL1UicbuI/UMn1Xzc6UXTJ4U
-	/Isw0S/KgeFVZto2iGlN0EPTf3F79CZ56JMiU0fHSWj9sq/ymPfl28YpXXoILznXT730lGjMZCJdK
-	Ceq8NTMxIo9XpEkWWYHQ==;
+	List-Owner; bh=qIKsrc7lq52p9w5yh3CcncTLUUwcHoz0jgq+E4o0PWM=; b=Z5Yt4Vj4Ofnytd
+	XqO18ORb+sYkDHJcnvrWRBjiCO96cjTwgALf2qDemMSVVNz9AnZhzDVaIjEruGdXvhxiKamIKDp46
+	HNw5yPEWH0BhbousVM+RXr7iSoBHj5zWdl7r/ZRX3885ZRbc5wUoyyLeo+/l9NmN63yp1RDvKGaVV
+	PL9mnJmbMYaHjBOtrs7ns13KumzV2DY+aLbc1pVypD3bYWf64XMDvq35wjcAj6WW1JcPdGDbQCqYI
+	V2hjvBNIc2BJ4yQs0LygilHB+/V2pROraLQJ3XiXYAYo3uVLSop6hnIL3vrGoLv8LbsLnj1py+Cdk
+	aCsUr9xuqhS/MK1+rfNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0UW-00000006Quz-28KH;
+	id 1xd0UW-00000006QvY-3xsc;
 	Mon, 14 Dec 2026 07:29:00 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0UR-00000006Qsy-1R8W
+	id 1xd0US-00000006QtE-1pjp
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:28:55 +0000
+	Mon, 14 Dec 2026 07:28:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B112944908;
+	by tor.source.kernel.org (Postfix) with ESMTP id 93C7D61CD4;
+	Mon, 14 Dec 2026 07:28:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBE611F0156C;
 	Mon, 14 Dec 2026 07:28:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052AD1F01565;
-	Mon, 14 Dec 2026 07:28:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233334;
-	bh=NsSRKS8hUrdYVoP5tfWe8WD2eEXqp4jWYPD79l2b23I=;
+	s=k20260515; t=1797233335;
+	bh=qIKsrc7lq52p9w5yh3CcncTLUUwcHoz0jgq+E4o0PWM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fx1nLUiRAELMlPna/ddNFh7t26fh325gBkqiUWATUBv7q7NNbTmLl3LXepomBO6B6
-	 xlOtub/pRRxzZscErAoo5lSaUN1S1vzQtY3lGjopjTSBfTbWlRly07kAwReDbk9StP
-	 +vS5IXISn6V4tF2VKwdvDy4D5hM8CS+FIXC+JFqwTV0ODrfBDtEV/ZsHW4uTE6g0Ea
-	 eCogMwPQet+UfdVi0J611PGo6SKhL4NiONAE2D0Qzf4/qU2+9MUKFGUBM/HoPFGNK0
-	 UT8V+hDy1GHRFRIIxLYw0FoXbTCZxiqLwTPzwtiiwsMNiUxQl0uElqOt3+1pzQQ9UW
-	 s3wqkkX+8ecLA==
+	b=CVgYt6RZeRSAe1IWKyz8O0Ry0X/7eMutOfRoLWqJ6cc2/JsFoZyhOTWQz8a4Wfa0t
+	 qFe0sQZsKVHVYF6OVSHd8lbc59FCSd7ojD36R++eh67vWSi/Mkmkythk4L0tmOzsCp
+	 GkdsumXJ4jj2z/VgnqSIQn4pAhTW3E8NwoFuFtRaO1NIZdtoCX6Pg15vQwJtY98Ga1
+	 GJN3v2IP23aezxvQE2z93bB5OA7W7t0pTWLnB7BPTSezcAQVbLdh9n9YJ+gyhOlbO4
+	 PXNh0WHfde6Rlj5IKHvY6PZmG5TGUX+w1IrM4WZjVnalT4ue5zEtG9Qoq6oDdBztVE
+	 oIhVCQmcfnjdA==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 01/22] klp-build: Reject patches to init/*.c
-Date: Sun, 13 Dec 2026 23:27:53 -0800
-Message-ID: <51f6fbccb28d8123b2691fbf5d4630628a890f0f.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 02/22] objtool/klp: Fix abs_and_addressable test for arm64
+Date: Sun, 13 Dec 2026 23:27:54 -0800
+Message-ID: <1f486e765fbd09fd5f4168576e909d4005945f06.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -86,32 +86,50 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-init/Makefile hard-codes -fno-function-sections and -fno-data-sections,
-overriding the klp-build flags needed for patch generation.
+On arm64, the abs_and_addressable test fails to build with Clang:
 
-Don't allow any changes to those files; being init code they aren't
-really patchable anyway.
+  error: fixup value out of range
 
-Acked-by: Song Liu <song@kernel.org>
-Acked-by: Miroslav Benes <mbenes@suse.cz>
+The code reference to the absolute symbol becomes adrp/add.  GNU as
+emits a relocation for it, but Clang's integrated assembler tries to
+resolve it at assembly time and can't encode it.
+
+Drop the code reference for Clang on arm64.
+
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- scripts/livepatch/klp-build | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../tests/generic/fixtures/abs_and_addressable.c      | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/scripts/livepatch/klp-build b/scripts/livepatch/klp-build
-index 1fd405d43ef43..a303a15c4d2e7 100755
---- a/scripts/livepatch/klp-build
-+++ b/scripts/livepatch/klp-build
-@@ -378,7 +378,7 @@ check_unsupported_patches() {
+diff --git a/tools/objtool/tests/generic/fixtures/abs_and_addressable.c b/tools/objtool/tests/generic/fixtures/abs_and_addressable.c
+index 6392ff99af421..2f8171411f960 100644
+--- a/tools/objtool/tests/generic/fixtures/abs_and_addressable.c
++++ b/tools/objtool/tests/generic/fixtures/abs_and_addressable.c
+@@ -25,6 +25,13 @@ extern char abs_sym[];
+ __asm__(".globl abs_sym\n"
+ 	".set abs_sym, 0x1234\n");
  
- 		for file in "${files[@]}"; do
- 			case "$file" in
--				lib/*|*/vdso/*|*/realmode/rm/*|*.S)
-+				lib/*|*/vdso/*|*/realmode/rm/*|init/*|*.S)
- 					die "${patch}: unsupported patch to $file"
- 					;;
- 			esac
++#if defined(__aarch64__) && defined(__clang__)
++/* Clang arm64 assembler can't handle adrp to an absolute symbol */
++#define ABS_REF	0
++#else
++#define ABS_REF	((int)(long)abs_sym)
++#endif
++
+ int helper(int x);
+ int helper(int x) { return x + 1; }
+ 
+@@ -37,8 +44,8 @@ __asm__(".pushsection .discard.addressable, \"aw\"\n"
+ int target(int x)
+ {
+ #ifdef PATCHED
+-	return helper(x) + (int)(long)abs_sym + 1;
++	return helper(x) + ABS_REF + 1;
+ #else
+-	return helper(x) + (int)(long)abs_sym;
++	return helper(x) + ABS_REF;
+ #endif
+ }
 -- 
 2.56.1
 
