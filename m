@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816CA606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686A8606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fi+M6dxG;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=blsysGHn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dhWVMIrU;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Sg5MLhL0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=p4hI9ITDnSWdYctlJTNURO8mgtHYy68kWmoZjQ59Djo=; b=fi+M6dxG1JL6vF
-	S0SV01+knRPzucD0GB5fCPXa8I9YeTukCIjqZcc5ngO8sKrpJmV3xfaPQlV1d1d8dTIR++8uXXF7v
-	yOD11sD1CJX6B/eXdFzlHWV/udiHRLAcbv75oLl5OUCquuJrKhdxHaR3wxkn/7wsYLS4+wOZMGMKb
-	D0NDVo2VOmQJWjJ56gPleeu4ZBTIINyeI5OfylOKSf9W+THJobunKvGp7ScWWRnAFLqT/b+hXhJgl
-	7PXeYnIAwoogdZxQ5tBs4YOAFJ/8LftKrPw8Hc9SVl0sgifIePdgl+RAUYaidMaA2TdMZeYkRo9PO
-	RwqBNgAbNWrUsyHrVDzQ==;
+	List-Owner; bh=ZLsdT7FnRASmWRiu+PFF3kCA4LSa3A5RIoPWEqnx794=; b=dhWVMIrUtooGZ3
+	qx2u+bEil18h17zmb7YpkKu/fZZeygueVHsdN3HMJeoGfvFoZz6nZLTkr8LgT9EX7vSGKyy6dOrZw
+	jOCRdli/DRm0apJWJsFicwpWQkCeR/HlaErVd8qR+dR09Ovl5rlUkEetzteF07YwHd8Ud+Gtpmj1z
+	sppG3KBd2oguAX+yK02vOmmEKv7x+AbWQkE3S/L0A4aD2IhKjdSmUJq9wjCTKxGp1bXGOMpTls01u
+	3zR+gm0Nxr9AbJspz3qhj2Ljm4nA7hibFWPtGM3OJkXgDzsEOQGcw994y1ByFDih5XQluMc7v+hDb
+	mjHUZE1fJAMZ5SHgvQ2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd98m-00000008F5m-0RCx;
-	Mon, 14 Dec 2026 16:43:08 +0000
+	id 1xd98l-00000008F4q-34Sk;
+	Mon, 14 Dec 2026 16:43:07 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd98S-00000008Ej3-3t9E
+	id 1xd98N-00000008Ej3-3MGQ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 16:42:50 +0000
+	Mon, 14 Dec 2026 16:42:47 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C1FCE1476;
-	Mon, 14 Dec 2026 08:42:45 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 39B591758;
+	Mon, 14 Dec 2026 08:42:40 -0800 (PST)
 Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0F5113F628;
-	Mon, 14 Dec 2026 08:42:45 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5F7693F628;
+	Mon, 14 Dec 2026 08:42:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266568; bh=i2cltmateJWSW0NaoNqPzlOOtq3O8T/JzYtR8BfXnDo=;
+	t=1797266562; bh=sim9CiESVIFodaa5VauJYk/eVngkZfnozSZF+G8NNuQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=blsysGHnP8vJrz0PSXqcC1t6RUQxeoohdnTMVypprb26Vy2hAaZMHydXhzag36FGE
-	 g6mOWIR+2UuzniR2zSaGHBzl5JptmW0ZXtsQnN0FHdY9yPvH0DmpbWwyB4Nf8xEB/J
-	 MFzzZrzfFf5YXGWxMT2G6bZE3r8ZjQXYo8Q0bcTw=
+	b=Sg5MLhL0+pud7jsEbpJS+L/dVAwZHGQca/6hhJ6OdNW8IlgQ23bL7cbrkMHkDeE9b
+	 TVgVruK6a69Nk02cM9OjllVjJ5AuCgaz5HfFqqJb0DfBijU7BXyK0caZoV1q+KU8aZ
+	 IeyTOE7LXVjGcSXVD/tgGjHhXMx6N7Xa4DlIlW60=
 From: Ryan Roberts <ryan.roberts@arm.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -59,10 +59,11 @@ To: Catalin Marinas <catalin.marinas@arm.com>,
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org
-Subject: [PATCH v1 13/14] mm: Document the TLB invalidation requirement for set_ptes()
-Date: Mon, 14 Dec 2026 16:41:53 +0000
-Message-ID: <20261214164156.176202-14-ryan.roberts@arm.com>
+	linux-mm@kvack.org,
+	stable@vger.kernel.org
+Subject: [PATCH v1 11/14] arm64/mm: Preserve contiguous PTE layout on reclaim rollback
+Date: Mon, 14 Dec 2026 16:41:51 +0000
+Message-ID: <20261214164156.176202-12-ryan.roberts@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
 References: <20261214164156.176202-1-ryan.roberts@arm.com>
@@ -70,8 +71,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_084249_041877_0997068D 
-X-CRM114-Status: GOOD (  11.93  )
+X-CRM114-CacheID: sfid-20261214_084243_970934_4570A94C 
+X-CRM114-Status: GOOD (  14.74  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,53 +87,88 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Non-present entries can still have cached translations. Document the
-caller's responsibility to complete the required TLB invalidation before
-installing a replacement on architectures that require
-break-before-make.
+Reclaim can reinstall an aligned batch of ordinary PTEs as contiguous
+PTEs without invalidating the old translations.
 
+For example, on a system with 4K pages and without BBML3, a task caches
+a 4K translation for one page of an aligned 64K lazyfree folio mapped
+with ordinary PTEs. The system enters reclaim (either via vmscan or
+MADV_PAGEOUT). try_to_unmap_one() clears all 16 PTEs, then rolls back
+because the folio has an extra reference. set_ptes() reinstalls the
+mapping as a contiguous block while the old 4K translation is still
+cached. When the task resumes, a TLB miss on another page in the block
+can fill a 64K translation that overlaps the cached 4K translation.
+
+Preserve the old layout on rollback. After unfolding any partial edge
+blocks, have the clear sample PTE_CONT from the first whole block, if
+one exists. Restore whole contiguous blocks and write ordinary PTEs
+directly for a batch with no contiguous blocks left. The restore can
+then reuse any cached translations without an extra TLB invalidation.
+
+Fixes: 354dffd29575c ("mm: support batched unmap for lazyfree large folios during reclamation")
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 ---
- arch/arm64/mm/contpte.c | 5 ++---
- include/linux/pgtable.h | 4 +++-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ arch/arm64/include/asm/pgtable.h | 10 ++++++++++
+ arch/arm64/mm/contpte.c          | 18 +++++++++++++++++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
 
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index 8bd036b379f1..a7bced9b9b8f 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -1713,6 +1713,16 @@ static __always_inline void set_ptes(struct mm_struct *mm, unsigned long addr,
+ 	}
+ }
+ 
++#define restore_ptes restore_ptes
++static __always_inline void restore_ptes(struct mm_struct *mm, unsigned long addr,
++				pte_t *ptep, pte_t pte, unsigned int nr)
++{
++	if (pte_valid_cont(pte))
++		contpte_set_ptes(mm, addr, ptep, pte, nr);
++	else
++		__set_ptes(mm, addr, ptep, pte, nr);
++}
++
+ static inline void pte_clear(struct mm_struct *mm,
+ 				unsigned long addr, pte_t *ptep)
+ {
 diff --git a/arch/arm64/mm/contpte.c b/arch/arm64/mm/contpte.c
-index fc5ee8c0dd04..bf31c5a03b85 100644
+index be78d8602e51..a00a724c63a0 100644
 --- a/arch/arm64/mm/contpte.c
 +++ b/arch/arm64/mm/contpte.c
-@@ -453,9 +453,8 @@ void contpte_set_ptes(struct mm_struct *mm, unsigned long addr,
- 	pgprot_t prot;
+@@ -501,8 +501,24 @@ pte_t contpte_get_and_clear_full_ptes(struct mm_struct *mm,
+ 				unsigned long addr, pte_t *ptep,
+ 				unsigned int nr, int full)
+ {
++	unsigned long first = ALIGN(addr, CONT_PTE_SIZE);
++	unsigned long end = addr + nr * PAGE_SIZE;
++	bool cont = false;
++	pte_t pte;
++
+ 	contpte_try_unfold_partial(mm, addr, ptep, nr);
+-	return __get_and_clear_full_ptes(mm, addr, ptep, nr, full);
++
++	/*
++	 * Whole blocks in a restorable batch have the same PTE_CONT value.
++	 * Sample the first whole block to record the layout left by unfolding.
++	 */
++	if (first < ALIGN_DOWN(end, CONT_PTE_SIZE)) {
++		pte = __ptep_get(ptep + PFN_DOWN(first - addr));
++		cont = pte_valid_cont(pte);
++	}
++
++	pte = __get_and_clear_full_ptes(mm, addr, ptep, nr, full);
++	return cont ? pte_mkcont(pte) : pte_mknoncont(pte);
+ }
+ EXPORT_SYMBOL_GPL(contpte_get_and_clear_full_ptes);
  
- 	/*
--	 * The set_ptes() spec guarantees that when nr > 1, the initial state of
--	 * all ptes is not-present. Therefore we never need to unfold or
--	 * otherwise invalidate a range before we set the new ptes.
-+	 * The destination PTEs must be non-present. The caller handles any
-+	 * TLB invalidation required before installing the new layout.
- 	 *
- 	 * For present-invalid PTEs, preserve PTE_CONT for whole blocks so later
- 	 * updates can invalidate any stale contiguous TLB entries. Create new
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index 231567806650..7193790f4362 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -450,7 +450,9 @@ static inline pte_t pte_advance_pfn(pte_t pte, unsigned long nr)
-  *
-  * When nr==1, initial state of pte may be present or not present, and new state
-  * may be present or not present. When nr>1, initial state of all ptes must be
-- * not present, and new state must be present.
-+ * not present, and new state must be present. On architectures that require
-+ * break-before-make, the caller must ensure that any TLB invalidation required
-+ * for the replacement has completed before calling set_ptes().
-  *
-  * May be overridden by the architecture, or the architecture can define
-  * set_pte() and PFN_PTE_SHIFT.
 -- 
 2.43.0
 
