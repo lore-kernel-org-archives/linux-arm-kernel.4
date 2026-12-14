@@ -2,80 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DCE606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3299C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:38:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DRkhqiTK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=In0Kcxxs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NJ10u5XO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvDk7WfP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ysAK0UXYzDLXdyPbYZdwafYbUKkzi113JN+oWxq4vSg=; b=DRkhqiTKq5u5sJ
-	ozrUWuaAg5kssOwU3vJXB5CIZhTNfzEhojJATQfP+xEVRWAcpM8C4I5DqfgbOGdIUs1U7Fn0ufMHd
-	QerxHWV1zul8NqvxUQV2CqzOo9M7eu2Rbt+lQvKm0u/u50PiqhbRBojM26wLLi6OqB1TojkC4VweR
-	7Unu886vf/DqI3Uc5XT9iXJkaU9qY8Ze358asJyrg95a9ze2fBlzDIPIa+J6whKwBFNFqreVXqw/5
-	BwRYTqbKGlN33IxVYJNgI1LcypKpleMbjopo1A4B4jvJ1Q+EriyjfxFdqCKgLS0vATa4UCoigWbr/
-	B9FcgKlgSgJ3Gpu1obCw==;
+	List-Owner; bh=G0+ydhkJlJfHtT9dRhklGd7mdRgMd/eKF4y7uyR6dkI=; b=NJ10u5XO8reS0X
+	rhNeJF6uRVU6GrqN9oGzQD4WK4Di2INVC/zjbqRdWOiPQ1fSGwed/p+9zfhlXOIJ1Cyrs9Gh43nDN
+	+rUcgO5PNIhsfBOzMhVb/4+9Aj48ZoQ40XPO/Dmf1FUSDfw/Yym9Eu5z+LCFKE+9X5JdQvtAcGOcz
+	Uy8bdEKz5uzV5MFb2Y0dnEGIARKLRBKA6usTDbg1TxHzKC2+09upLrDpl66Q3HX6mChOMKGXxM5o5
+	ST2z7bOuvUAEW13w8gs+By1g8gUQNVlajBuLIVQ556UljbknBc3khWru64prX8pgdUIUMbn2R7gQ9
+	OV6EnvHY9dJ9EcsyNW9Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCoO-00000008s4L-3QQr;
-	Mon, 14 Dec 2026 20:38:20 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdCoP-00000008s4q-0EaU;
+	Mon, 14 Dec 2026 20:38:21 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCoA-00000008rtI-0qEe
+	id 1xdCoE-00000008rxj-3Kl4
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 20:38:06 +0000
+	Mon, 14 Dec 2026 20:38:10 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A0CCE6142F;
-	Mon, 14 Dec 2026 20:38:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF721F00936;
-	Mon, 14 Dec 2026 20:38:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 798134170F;
+	Mon, 14 Dec 2026 20:38:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117371F01565;
+	Mon, 14 Dec 2026 20:38:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280685;
-	bh=ysAK0UXYzDLXdyPbYZdwafYbUKkzi113JN+oWxq4vSg=;
+	s=k20260515; t=1797280690;
+	bh=G0+ydhkJlJfHtT9dRhklGd7mdRgMd/eKF4y7uyR6dkI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=In0KcxxsAa5hkp/sIBtwMsbmJFRwLvJmKmKYA4s4nkf6xSRcqbJdyZzO4vhhGMsAk
-	 2iF71yyXZwh+KhjdGCTHBY6RPvWQdSysAuncAyVcitBtRbXzXCdp59TAmnpfeuJ2Ft
-	 Yxs5qOFXMfWbzPQkoTDWNqLM2NYK9NfztyzqWV0O0KBnxJ7bi6GZehHtfkiYZI3bFP
-	 SHDeScwSZg4ekdyVn+lF8ZYtMfGGCazlaBHw/d8OLQRGaA8t4D7bmXC51T7a50OVD7
-	 s4JNVgpRgKV7+4laEsztKTuKlVwJEeye7LaDrjswNYFhg8Hb9nfABYJCnqJ1ood/oj
-	 UNtEoRCwAbI4A==
+	b=NvDk7WfPyvODgf1WsgEXjXxB2sigOujoHQFq/IDbZO0yzJOhtxMm8SuA2Pz/RzrNM
+	 zcxGv0gIN5ZFjH1mVRi/7LBcDqZCTaCckLK4HEcsGUkDqFgRRz453rgf8kvxgc/K6p
+	 9sn3hn1KzlE/iEaYyYjaB7+bzWrMJ92iZJFUG/qy0CCZPeUZmwUUlDRakR5k8+NCNd
+	 5Krq/zxKPYuu3dW4ts/KIWyuOF722ZyY2Ci95T97GraqVcZGx+d4oOUqHd6BhPCsdT
+	 ngu1yFoDLQ0JTDkl2md8XGtQ4nOgq17YyyvDeY+TnwGByQ2AQ8m+z/dTVqXu4WpIvN
+	 fCWCUXs5dYNVw==
 From: Will Deacon <will@kernel.org>
-To: catalin.marinas@arm.com,
+To: linux-arm-kernel@lists.infradead.org,
+	Vladimir Murzin <vladimir.murzin@arm.com>
+Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
-	oleg@redhat.com,
-	shuah@kernel.org,
-	kees@kernel.org,
-	luto@amacapital.net,
-	wad@chromium.org,
-	peterz@infradead.org,
-	ada.coupriediaz@arm.com,
-	linusw@kernel.org,
-	kevin.brodsky@arm.com,
-	anshuman.khandual@arm.com,
-	thuth@redhat.com,
-	james.morse@arm.com,
-	yeoreum.yun@arm.com,
-	vladimir.murzin@arm.com,
-	broonie@kernel.org,
-	ryan.roberts@arm.com,
-	liqiang01@kylinos.cn,
-	mathieu.desnoyers@efficios.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: kernel-team@android.com,
-	Will Deacon <will@kernel.org>
-Subject: Re: [PATCH v21 00/15] arm64: entry: Convert to Generic Entry
-Date: Mon, 14 Dec 2026 20:37:29 +0000
-Message-ID: <179727323586.54263.7007415632310764428.b4-ty@kernel.org>
+	kernel-team@android.com,
+	Will Deacon <will@kernel.org>,
+	lpieralisi@kernel.org,
+	ruanjinjie@huawei.com,
+	liaochang1@huawei.com,
+	ashok.raj@oss.qualcomm.com,
+	maz@kernel.org,
+	kas@kernel.org
+Subject: Re: [PATCH v3 00/44] arm64: Add support for FEAT_NMI
+Date: Mon, 14 Dec 2026 20:37:31 +0000
+Message-ID: <179727258023.4186874.7549641869044083280.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261111114225.3977243-1-ruanjinjie@huawei.com>
-References: <20261111114225.3977243-1-ruanjinjie@huawei.com>
+In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
+References: <20261130155506.118408-1-vladimir.murzin@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -98,21 +84,29 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 11 Nov 2026 19:42:10 +0800, Jinjie Ruan wrote:
-> This series converts arm64 to the generic entry infrastructure.
+On Mon, 30 Nov 2026 15:54:22 +0000, Vladimir Murzin wrote:
+> FEAT_NMI provides an architected mechanism for supporting non-maskable
+> interrupts (NMIs) and less-masked interrupts (LMIs).
 > 
-> Currently, architectures such as x86, RISC-V, LoongArch, PowerPC and
-> S390 use generic entry, which significantly reduces maintenance burden
-> and improves code elegance.  arm64 already adopted generic IRQ entry
-> in commit b3cf07851b6c ("arm64: entry: Switch to generic IRQ entry"),
-> making it the right time to complete the conversion.
+> Since we already support pseudo-NMIs via priority masking, introducing
+> another flavour of NMI on top of the existing infrastructure could
+> easily become messy, making the code harder to follow and reason
+> about.
 > 
 > [...]
 
-Applied new selftests to arm64 (for-next/selftests), thanks!
+Applied some of the prep patches to arm64 (for-next/nmi-prep), thanks!
 
-[15/15] selftests/arm64: Add ptrace single-step and rseq syscall-exit tests
-        https://git.kernel.org/arm64/c/344b57a4f763
+[02/44] arm64: acpi: Drop redundant IRQ state check from apei_claim_sea()
+        https://git.kernel.org/arm64/c/1403af42d130
+[03/44] arm64: Clarify initial unmasking of DAIF bits
+        https://git.kernel.org/arm64/c/3357918b46a7
+[04/44] arm64: smp: Abstract SGI and LPI operations
+        https://git.kernel.org/arm64/c/872faf9edb7e
+[05/44] arm64: smp: Fall back to IRQ when IPI NMI request fails
+        https://git.kernel.org/arm64/c/5e726f926cf6
+[06/44] arm64: smp: Prefer hardware NMI over SDEI NMI
+        https://git.kernel.org/arm64/c/2b1baaf92974
 
 Cheers,
 -- 
