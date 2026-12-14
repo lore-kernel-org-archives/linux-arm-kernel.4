@@ -2,130 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE70606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF5D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p4F0Ig5t;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=hx9tu293;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pUWZ1+lE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IIHI2EcB;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fw9x0LCq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Mime-Version:References:In-Reply-To:From:Subject:Cc:To:
-	Message-Id:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=YXG+rEJECb9Xzbn/FbPJCjB+BuMCqrCvS7np7I56aFs=; b=p4F0Ig5tQQDKHZbwKrp1Ko0nDR
-	zBvOgXW0Jl9sWfhfbMd79olF5VoX9JeIA/XQYHFhF+JSDIgPmxYLifRt1dCDTcdENnLwn7h0lg4ro
-	sZDGYHOTLw2PHrq3yHEl9DB1B7mMhCabtysm4+l1pq29s896pW08FL2LQ8d0bKZPLau3XqMm13ljm
-	eApdVWDxunmGliL7wrGrH9J4dXr6i6UEgMlmh5jiTkl+EFuAGq9A8oIAOqnNaQzG6dPuex0+WGkhf
-	AadkiaOf9qI0aGwGZNxRZfiulxSNlu79zRf2w40a+JxnW2ZggKBRAqj54r51s/3DcNGb6Qx0VEaqQ
-	QLuJvnaQ==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=gVXVjIoZTsikjzYbtgGubn9EVYrFZ8rrGBvFpYwL9fA=; b=IIHI2EcBicqEao
+	iWThHG3SOZpUUVuwAJPzqMK8NXNreDW7ezkCCDo6yxQaPO1+YKqxWsiWGZkck57Eu6Iw962nQLyBP
+	samS0PO2uVgdd2WO0IBP+S7rpmTFkr3P/0RmXieGnmSFuMzN4sPKEpLwSZxvtVlpDFqGsmg05/bPJ
+	6O3V3kWUmduz4GnJ3W4h1Hw1P+Gs8X3B3hAB9iFfx+dVbsTmAwpNxiHsDMhYoRdmOUIaep912UXdJ
+	b63PE+vaP2cO9CQfSu7yD0yFRpmWhHuz65ERDU3QG60ETkSVjZS0TtLWKHvIb5A/8KDLnYfp9RDp4
+	QFEx7+5RsJY6sYvV+Lqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6Nj-00000007jIh-2NmP;
-	Mon, 14 Dec 2026 13:46:23 +0000
-Received: from fout-a6-smtp.messagingengine.com ([103.168.172.149])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6Ng-00000007jI7-2iAO
+	id 1xd6Sd-00000007k5E-2HxU;
+	Mon, 14 Dec 2026 13:51:27 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd6Sa-00000007k4J-0nzd
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 13:46:22 +0000
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 9F712EC0301
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 08:46:18 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 08:46:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797255977;
-	 x=1797342377; bh=YXG+rEJECb9Xzbn/FbPJCjB+BuMCqrCvS7np7I56aFs=; b=
-	hx9tu2935t1rE7jKtwwwOD8HkzymmXgdJtCocnk2Ncix+HDE1QGAP6M0ajF0p/os
-	v4+tBIOns3MoTXVoL+jZEpMJVa+ZJtPOEmMEIB/64gFcEql86dwVhsOoiATSVjNJ
-	T6grWvHCcTeZuz6ZMEtqo0yWz1w00MM9bDqaswf11+u2tKqUlJQw5fk5WZmjyH8w
-	xuX4rZKtOckm1iBR8+geIDHOo/yqic1u5Efqnujm+Sdw+94YQbpnoiJmUh003zEx
-	aHCp8dOIISzmqPmVDuGJ/hkV1CGlhkbExUoCkJXOAlkqdYL1FOIsO9RRwAJ2ZV1l
-	EK2u+J0P5gg6oEoQhZ6HmQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797255977; x=
-	1797342377; bh=YXG+rEJECb9Xzbn/FbPJCjB+BuMCqrCvS7np7I56aFs=; b=p
-	UWZ1+lEB7vUwcI6KOnXyNWssrz3A2jHhm7+M2Ox2/cl4f3K5pAyLQABPzGdeaZhy
-	wogn1mCJa7Wi+ehR5RoeJsc2TMlyJLMy130t95SpphmXC4O2lTtmiSxcypCDI5dc
-	pWKq2lBSj2Qd8G+QIGTlI/gzDHStXh/TRLz55ng899FeXkJOHF8bKug0WqadizCu
-	bwEE+IJAMGND/rhNqw8aIkaMHCR3ZtVQlUN7JJFXt9txpbyQIYCa9Y7gf8YzJZL5
-	My+Pr/Jo6CoRnasSMtPs/F7YMqbf0xhK1dZFj/TQS5/Z6Ue7+4xklWGA2dJVD/WS
-	OG4XC8z5B/XN5lU8Agnqw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797255977; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:N6lKsH6QCPkbHl1Rue4HGCgUJvhTuOn1qCtrrA2+1hbR3FE
-	AyXDP9Z5H5gHYyECkoon9eiNWuoGIhzMDsf5R5jB19Ni4nITOzfauDAcyaB5rOul
-	V/F0p5hYhT0NF/e3qASII5jT9DCKtcB36a1SgI1heGvR2ZFQkj2j+QsTyxcGzE3O
-	IDZAvMa27jIHnq077sZ9rOLvtUAAWgRxj/na14+MuLQjPkurU/w9bcC/MucPTwF+
-	XUv40r2aHnH7Pw2msvapPXXTn44gUFPgltDmPe13/ZnIt7b90717TTNIkm8i3Cse
-	BfmuAobdglQ86/YKJALvdOWmBLFva2Xn/enuCDg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:dXNuZq3WecfiH/2e9iHp7SbLWWLAC0eQQYW3vBs9sCg=:YXG+rEJECb9Xzbn/FbPJCjB+BuMCqrCvS7np7I56aFs=;
-X-ME-Sender: <xms:KfMfa4tRzbW-oK5B7Dm8RcSygziD71NeyifMuECzoPXylie-cLMsDA>
-    <xme:KfMfa90yFwCPP7IeN9yGI9pzpQID6KvoXT0GMFgtjoePIJOano4WhOpsS-v6JuvL5
-    bvA3X4y5GuAscODXX1d1GPYtuwYspGP_fyN3UaeAWwNtLHuOeTRkone>
-X-ME-Received: <xmr:KfMfa1-OE5ZCpNCFwVtddQwPxFtFo9UwICxBA5CErVsOlU66r-2lOd1cE4-WgVlVtMOUuVgv8z7uJ78tTle4a1q1>
-X-ME-Proxy-Cause: dmFkZTFFJNa6XfRRwTs9cNOb1MFQ9RcvC+Wz1C9Eo6crSC56fPpSLpXiuyjCddWcNfI56N
-    gYDC8kqfyuU2PaKzD+bzCSTgDI8fBq0xdfxVczTo8oKk39qIFYba/0JeigjdjzrTCQqKfU
-    BzHBTPsa8XRHJ4kQKt7eaMBVpxJ8tF3RNc24OkvkuY32wl0ofN4kqyoqqSorhTD+KHITyY
-    GAFgCGq7AJTJgWIDxNhiAOgWS/ehzx9Y3L1Jw4cesqFvXJdkRTSch1NnkpAbhU+9d1/LMU
-    b2/t0k9NkdCaLv6FBriC+JNZHSI59k8H1HWdrBsBSrZbwUuNpV8fNF4dsDcallNTVu6DZa
-    BFLebdGshIXIzuhbuqWloA7H98zV3IrasovqDtINGYiSa1h/tApprwScoZ+u22dzUIVzK0
-    9XbH29LLv2v291ORvBz2QpdjP823Ul13vdWFithbXc/A5AwTjNkKKXyDFalaB0jF1K94LC
-    MGj1VbUB3GwGbyKb/OGhyjLrm1id6tnz7XJYgO757xbzUlA2zU8mSU4FNdZDrShdO7UjX7
-    vi7iI91vQDVh2AMBeHhjxesE1j0QgFitZKs+H73CBVoWgiX1r+rn5g4V8ZAmiIF9nna7SU
-    4bGoUKn0p+wEzyaLAz01WtqanjRDefP5hkULGgE3CGHjWmIu7EDiAUt14j3g
-X-ME-Proxy: <xmx:KfMfazAqLwvXPssaweYtWVUKJr70KrW2ecsZ8YOLIJk7GFstWgSxzA>
-    <xmx:KfMfa7B_DfFP64Zmxp7oQGbD-4HFUOeAWiHbLIT-1CfF9nKP7eISUQ>
-    <xmx:KfMfazLdxl3kY-Ix5E5eV1CU4YbzLuG1dWVPbYd2HLB8OUgHIVUbPA>
-    <xmx:KfMfa1TEcILufc0wB8WioHqTJDY34BcRlJ08mmTCDMYOCH-a2s8Vhg>
-    <xmx:KfMfa7ui_IpXV5PBaGfFgpPJSsxulInYNzdOtBMmbAp62HudkH5M53Ew>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 08:46:11 -0500 (EST)
-Date: Mon, 14 Dec 2026 22:46:08 +0900 (JST)
-Message-Id: <20261214.224608.1872085532016545707.tomo@flapping.org>
-To: miguel.ojeda.sandonis@gmail.com
-Cc: tomo@flapping.org, linux@armlinux.org.uk, ardb@kernel.org,
- chrisi.schrefl@gmail.com, ojeda@kernel.org, a.hindborg@kernel.org,
- acourbot@nvidia.com, aliceryhl@google.com, arnd@arndb.de,
- bjorn3_gh@protonmail.com, boqun@kernel.org, dakr@kernel.org,
- daniel.almeida@collabora.com, gary@garyguo.net, guptarud@gmail.com,
- julianbraha@gmail.com, lossin@kernel.org, nathan@kernel.org,
- nsc@kernel.org, tamird@kernel.org, tmgross@umich.edu, work@onurozkan.dev,
- linux-kbuild@vger.kernel.org, rust-for-linux@vger.kernel.org,
- fujita.tomonori@gmail.com, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4] rust: core_builtins: Implement __aeabi_uldivmod()
- for arm
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <CANiq72kK9jwN1CO9He08znuXbSPJcK7h5G4RM9=Y9wijcBF0AA@mail.gmail.com>
-References: <20261214021223.716905-1-tomo@flapping.org>
-	<CANiq72kK9jwN1CO9He08znuXbSPJcK7h5G4RM9=Y9wijcBF0AA@mail.gmail.com>
+	Mon, 14 Dec 2026 13:51:25 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 332AB143D;
+	Mon, 14 Dec 2026 05:51:18 -0800 (PST)
+Received: from [10.57.34.193] (unknown [10.57.34.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 608563F632;
+	Mon, 14 Dec 2026 05:51:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797256280; bh=kXu6UuvrpTCnO5jR5gkjxe+5ghvj4HBn2Wtkknqvzpw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Fw9x0LCqLRe6/J7jGvWZO1/uH9PI8waXpnIdTItS/jieml1ZrlG2zFJvgC0GNDkRi
+	 ENy1MsZfcM2nizg7uh0R1QxiofsIzdoWUnv+rg7zOQGmX1gsi/7tKqKnD5eMidJn8z
+	 C7chBue1wmwAj3HMEJAIs9PuZacBHR7dWjSWoRgc=
+Message-ID: <381ee90f-1589-46aa-acc2-a7f09a719240@arm.com>
+Date: Mon, 14 Dec 2026 13:51:14 +0000
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-7-steven.price@arm.com>
+ <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
+ <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_054620_881982_F6DA3FC4 
-X-CRM114-Status: UNSURE (   6.53  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_055124_746429_6BE4499A 
+X-CRM114-Status: GOOD (  24.92  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -136,21 +85,137 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 14:23:41 +0100
-Miguel Ojeda <miguel.ojeda.sandonis@gmail.com> wrote:
+On 14/12/2026 09:26, Suzuki K Poulose wrote:
+> On 14/12/2026 03:19, Kohei Enju wrote:
+>> Hi Steve,
+>>
+>> I have some questions on realm_destroy_rtt_level(). I'm still getting
+>> familiar with this series, so apologies if I've misunderstood anything.
+>>
+>> On 12/10 11:07, Steven Price wrote:
+>>> [...]
+>>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+>>> +                   unsigned long start, unsigned long end)
+>>> +{
+>>> +    ssize_t map_size;
+>>> +    unsigned long next_addr;
+>>> +
+>>> +    if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
+>>> +        return -EINVAL;
+>>> +
+>>> +    map_size = kvm_granule_size(level - 1);
+>>> +    if (WARN_ON(!IS_ALIGNED(start, map_size)))
+>>> +        return -EINVAL;
+>>> +
+>>> +    for (unsigned long addr = start; addr < end; addr = next_addr) {
+>>> +        phys_addr_t rtt_granule;
+>>> +        long ret;
+>>> +        unsigned long align_addr = ALIGN(addr, map_size);
+>>> +
+>>> +        next_addr = ALIGN(addr + 1, map_size);
+>>> +
+>>> +        if (next_addr > end || align_addr != addr) {
+>>
+>> Can either of these conditions ever be true?
+>>
+>> The initial call covers the entire IPA space, and both start and end are
+>> aligned to kvm_granule_size(realm->start_level). Recursive calls also
+>> cover an entire parent entry, and the top address returned by
+>> RMI_RTT_DESTROY should preserve the required alignment.
+>>
+>> Could we check that end is aligned as well as start on entry and drop
+>> this partial-range handling?
+> 
+> That is a good suggestion. I believe this was originally written
+> for "unmapping" the shared mappings by destroying the RTTs ;-) and
+> thus the checks.
 
-> By the way, with recent Rust versions (e.g. 1.100.1),
-> `test_u64_formatting` passes even with the old panicking way. `{:.3e}`
-> seems to work.
+As Suzuki says this was originally a much more generic function. Given
+it's now exclusively for tearing down the whole address space we don't
+need these checks and can simplify things. Thanks for the suggestion.
 
-Right. With recent Rust versions, core does not call
-__aeabi_uldivmod() to print an integer with `{}`. If you want a test
-with `{:.3e}`, I can send a patch.
+>>
+>>> +            /*
+>>> +             * The target range is smaller than what this level
+>>> +             * covers, recurse deeper.
+>>> +             */
+>>> +            ret = realm_destroy_rtt_level(realm, level + 1, addr,
+>>> +                              min(next_addr, end));
+>>> +            if (ret)
+>>> +                return ret;
+>>> +            if (next_addr >= end)
+>>> +                break;
+>>> +            continue;
+>>> +        }
+>>> +
+>>> +        ret = realm_rtt_destroy(realm, addr, level,
+>>> +                    &rtt_granule, &next_addr);
+>>> +        if (ret < 0)
+>>> +            return ret;
+>>> +
+>>> +        switch (RMI_RESULT_STATUS(ret)) {
+>>> +        case RMI_SUCCESS:
+>>> +            free_rtt(rtt_granule);
+>>> +            break;
+>>> +        case RMI_ERROR_RTT:
+>>> +            if (next_addr > addr) {
+>>> +                /* Missing RTT, skip */
+>>> +                break;
+>>> +            }
+>>> +            /*
+>>> +             * We destroy the RTT range for the full IPA space,
+>>> +             * after everything is unmapped. Also we descend down
+>>> +             * only if we cannot destroy a top level RTT. Thus RMM
+>>> +             * must be able to walk to the requested level. e.g., a
+>>> +             * block mapping exists at L1 or L2.
+>>> +             */
+>>> +            if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
+>>> +                return -EBUSY;
+>>
+>> Can a shared block mapping still be present here?
+>> kvm_realm_unmap_stage2_all() only unmaps private mappings.
+>>
+>> Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
+>> RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
+>> so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
+>> block, the walk finds a block rather than a table at L2.
+>>
+>> As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
+>> not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
+>> with level 2 and top == addr, causing the WARN_ON() above.
+>>
+>> Does it make sense to skip such shared block mappings here and continue
+>> looking for child RTTs?
+> 
+> Good point. That is a valid scenario. But I think, ideally we should
+> relax this in the RMM spec for RMI_RTT_DESTROY for "unprotected IPA"
+> space, as there is no RTT to be destroyed *and* a MAPPED_NS RTTE doesn't
+> contribute to the parent RTT liveness.
+> 
+> YPSLW in RMM-v2.0-beta4:
+> 
+> "An RTT is live if, for any of its entries, the RTTE state is any of the
+> following:
+> • RTTE_DATA
+> • RTTE_NARCH_DEV
+> • RTTE_TABLE
+> • VSMMU
+> "
+> 
+> That said, we should skip such entries, only for the "unprotected IPA"
+> for now and retain the WARN_ON() for protected entries.
+
+I'll update the code to skip shared blocks.
+
+Thanks,
+Steve
+
 
