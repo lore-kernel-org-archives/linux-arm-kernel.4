@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99186606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4731606A682
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dMLuY56o;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DXKVIoo8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DezfpEm5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MiNbQfLs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=t+JG17WqHZXCp1we0WFwJUxB6sJFyiEkvp5bWNW+kvM=; b=dMLuY56oqqjsFM4u5r3F63AUcF
-	/++YRGflB8dUYQJ+ukdfBIn9xH/vlmJWVxIMtZoBSVBDyGClnIVpfcGnAlfjr9yxDzITm8AeUpHcj
-	BNAHiyKX2PIxgz/SAWdzx7nkqUwqBA5PXflwudtwGkZPFPizDwhqP8TGuAm3N3VrmlRxRqaEFvKj1
-	LkVviCIu0Krn8mddot9BcvNfzO0eCWWCeSyWRfx3ZE6sBHWonD502cZkiRPXOc41jtt8HqZdSvouN
-	krz6Od10iXeAVt2SVHSDb6cdWBr7RoeTbg9PDG7R0zo7EZXwOfBtB7KsikpL/x+f2a+DIX1xwMJRT
-	/KzMq9rA==;
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=VvhQTDCBIu9fx7X8IFhoVNnAt7tZpmm/LzgWjmj09fo=; b=DezfpEm5VhdtBO
+	M48w6IAkhueIsum1guz0tc7nVRFokXznFQK6CupPri42v+3SFOPQhy88zH26wb2e0U4NX0n7dYRv7
+	WPqZs7olKxKaexh4mP56VuyJEmgnG4XRpppwnTnwzAvvdrQfLVFpvw3Fg61KjPpv3w071oSej6825
+	A+JxEORQXCU4tCjNKdzEiaZNxVVLjf9gTMD5Dehi3/cNa51yfntp4SizPs2LUCdOAIt93EV6OHp+Y
+	7VSu38QMlSwNPfNsU7rlA48eUBrhL+3q8tfG55ad0DPpJGeLJlSi59UVyRUlMxtcmeeKvFt2/hvZn
+	v4ynQiRWaiGG+ItdnlYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9Cx-00000008GLq-2ONP;
+	id 1xd9Cx-00000008GM0-2m17;
 	Mon, 14 Dec 2026 16:47:27 +0000
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9Cn-00000008GFF-2BNo
+	id 1xd9Cp-00000008GHJ-1MCs
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 16:47:18 +0000
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-38a2dca7d39so908483eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 08:47:16 -0800 (PST)
+	Mon, 14 Dec 2026 16:47:20 +0000
+Received: by mail-dy1-x1331.google.com with SMTP id 5a478bee46e88-38a18d15c4cso1866172eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 08:47:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797266836; x=1797871636; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t+JG17WqHZXCp1we0WFwJUxB6sJFyiEkvp5bWNW+kvM=;
-        b=DXKVIoo8va6ztGmh9EZH+UW+Caih1vnx97IuhOFH46zhN3+WNqr+YmacxVeq/dbQCL
-         wYIZognrYhqSWV8u1Q/qzFJuDOPul4BZWnOE0m0g1A0SSO64cS/JG9KIVgkEFNo2fnat
-         8k5C5sTJyN+ntWpTM68f5Ullwx23gtlL2tBneDffJi93bYr/PF46gYBpYqz5r14O3QIa
-         G03r/+bZ1ghCwk+Qa4knvMJbYo6afCCh5lx1vWCMmoStbpTJW5OpMorTZ7e6LOGPO+yl
-         FJesIxqALfGvUt70BlOnOwcajHUpTlr1m2O45fq9taMMlcBuok9swCKS71NRyd3KU5+G
-         FxAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797266836; x=1797871636;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797266838; x=1797871638; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=t+JG17WqHZXCp1we0WFwJUxB6sJFyiEkvp5bWNW+kvM=;
-        b=r+jLij03RqkfKJU0WEnwG/2dXlOuFjtjVz2fcxmykZg9bg4713dgDTndIryjukMonf
-         f8YHAReDMjOgeMiUzxgx8VwS6wF8r/NmIPbowobmzeUJx8ZR3wIzW+TJVqfRF4VqUczh
-         maNJ5aqASBR8xXkzzVHQTk5JFIw4lTDiismrF0RnVn5t/UfPRMPi/efxGYBelAIAR7nQ
-         8kGCYtbXY46lgn2r9YuifUIjzCuA9hN6dcjtMkGmiwhLMfpU0zhpLMdiV2aZpCnV49xF
-         0dPpLiw/WB5G9nyfxV83/G4OrWXrmqX1h4IMnfK2fT8D39tPQJqQ5U4ndXJfmNJL9krO
-         zy2A==
-X-Forwarded-Encrypted: i=1; AL+hErGQuFFXXJN/9+4Oc7thfjWdzfwnat5wzOG75RVed43kl3E5XmPtg6J55wvNy98zGDAY2pEXFKLvPh1ZltiJX2lS@lists.infradead.org
-X-Gm-Message-State: AB4q+uGN9a4Du345cVW7Z2O7jNYYBKS+6ANIVmA+1XwDhtt/kvAYhwT3
-	bYlNCGsxdsiSWdeB3blRhfj3l0V4pi9dJH3xlJLBAa5qlIktTi0vFyY5OsGlxta0
-X-Gm-Gg: AZFdTZdn+rdUsURCKeUysTQ1NQy9dI7fCtZPlhM0uMJX3bxRs1NGAjwawjSwJneG6Yw
-	FDEfRpkY92rSyYfoofIUVJ2VpuSsRstKklts9OQskB/LixNsUrugJHwIERu+s3BSZ/U/2cGG2fA
-	jxpD+JM9kgRW/PMQq4HLmKXB850dAwQCByQw9u5dADMBlIJluX3dpPeXXQ39YsRztZke9CGY5eQ
-	JaE0LUnMYaGfsxp0jnXd63kWRmDsd5SnMIbbFm4Q98ToBHtzWT1K2cw4f5hCKihBBMMPi6cTF4u
-	8Lm1rl4XtwFo4OJz5U82dVWhMhhAbQ3ZStHlC+yPqpvXxshpFgeahrQ5ERIAxayQiSkjI8365FJ
-	wWdPfvqg09kooP7oDkhQklLl4nFDYDxyPl7fHrfBWunMutdaOFr0ejCqKFhyCKbooK4QrDfPQg2
-	7p2XzDL9a2RuMysmy2ywAAggl4RQtWwtnJCIWG/6xo0iAEZB4EwUeZTePaisFJIAHd2LKbHgskM
-	UYqtEay5hZMWpu5fYpRKCpx65Ti80dW6E5LeHnYaIbiwUvBGnCwXd/qgi0FGRX0vU9b1cTf5/nF
-	YGs5w8Qsd5vXZU7Srv3co2s=
-X-Received: by 2002:a05:7300:7f9f:b0:383:729:cabe with SMTP id 5a478bee46e88-389fc94be1emr6789479eec.19.1797266835863;
-        Mon, 14 Dec 2026 08:47:15 -0800 (PST)
+        bh=VvhQTDCBIu9fx7X8IFhoVNnAt7tZpmm/LzgWjmj09fo=;
+        b=MiNbQfLsvs4lDbjbTpoN7HHL8iwuF5BlR6JsdRxVFdFge4BDLCnybqmQrgBZvZyyWJ
+         ROMQJKyFbEb5WsxFQPX4+qRkQx4IIPtFCZPlZcTDVsuSbTOclpxzLzflspfLfMYv7xEb
+         CKyC2VF74V+hpIWUk3CW1yTcV0JqlcFG1VyIFHh0mhaswK0pNd8GMKTOZ6npeEn9sKjl
+         3YpW2lcTqVJ3oCensDzNYtbgoUfU+SbgsFZmA139Ma778msqQNe3/IabJ+BIqfS/q7bk
+         hZD/mSeYgg9shihP18Nmfo/NGuGzEudrdvInieF3trjNwkXwf3gCd3Lu/fT5Aeftw+ec
+         Fg2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797266838; x=1797871638;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VvhQTDCBIu9fx7X8IFhoVNnAt7tZpmm/LzgWjmj09fo=;
+        b=AKjR6M0o8xqtWS6kt/aoNLw+DShq5Vm3ZKKZYlfbtkTjqVwFO7q61Q0jCJ9yDKfhUM
+         ocGo59JGo4ac3nsYjpCPQyRD+odxxPopzkAdGGJPdJCNI46SKKL52Egsy/RYxvtGLVRz
+         jo5+ddLGy7MLkDbN6/oVmG6pZ0lCdvHXukUbE1l9IGj/RwxGHq08rD5fRywgHtY9xqf8
+         HvlzRORo17oD2QplXi0n4OhFe4vYBKpCxqitPhPbRxPkKNVzbQ0tPtAc+4yQ8DDjnRqX
+         Ud240xKbvdWFfJ5TYxMg7EiqhUMwNFuQCyT0wrbqZbPFq6pSYXVP+zAOjQpJCNfyfzPr
+         6g3g==
+X-Forwarded-Encrypted: i=1; AL+hErH/r0AXtsTREWC1mIRzSDQDrj/CJ8dg+YdOOAchWgLB9eIa71n4XRMDdwTieNvAkQQeQlHMOGw8nIjFXsXKCu9i@lists.infradead.org
+X-Gm-Message-State: AB4q+uFj7Zbo8+Yu9LguSoMFUR9fHiqQ6H10iL6w1AkKnjbAgoOEi1NS
+	9AL23to0GbgNNmMm94K2aT17V9pQ20x4DE8SsC73nEd9VKAVtGz56iHpbUE2imv8
+X-Gm-Gg: AZFdTZdJ+sOM88995+O6z/L6dT8l1tVC7o5iDIuCLhEUUtRkVZjo38w29qCCYKObL0F
+	mezf50VUJWh3NF7QwI48hy5yRxHGlQeWXdJDUhapr6e8+We0reqjFPng4LMuAX7lvsf4b0MQ0Po
+	t5VGTggMvI5SxZV4LXU9vUUZfqpyGa3xf5oBstDx7OUC7jDlXUVkHkjLVrTuH4xjs9sK+aA99GY
+	s6IF+d+RlQceyny/3VpUdzwzdR20wnvs+tLuFMl6HP8oT4msM3dzAGSSeWSYf5CD3ctNEIFUvHR
+	DAI8Er+hLen/kAqB3RvYVcCmpHEWHMjqLUVcHtqnNppfscXuRyaCmsmxW/CcMzsKvLcgd4GsnPj
+	2a3cwGPTO00/3ZJz6rSWEe06l+RKp8uqv8ZQZFLxEL4dV7xDN01HC/51imMnk2h82yYKHvrc7MP
+	nivsN/Lojo1JeRvZyYPUtNzop+OUVGy57O0KNcnBvDzK4urdZnBgARdxmFi31m4Vwu7a+hwLRi5
+	RMR/jT6TKIREihxxJZhF5z1vjUO2iEYe5PYX4vYSF2U+dNzKDYRzQM/Xtt/cF5x3F/RE3lkVdlN
+	u9KDmYD2NM53DMzPDwH1tYI=
+X-Received: by 2002:a05:7301:fa08:b0:387:7179:2219 with SMTP id 5a478bee46e88-389f645e2e7mr9813009eec.33.1797266838154;
+        Mon, 14 Dec 2026 08:47:18 -0800 (PST)
 Received: from unix.. ([181.229.23.179])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm32052519eec.4.2026.12.14.08.47.13
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm32052519eec.4.2026.12.14.08.47.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 08:47:15 -0800 (PST)
+        Mon, 14 Dec 2026 08:47:17 -0800 (PST)
 From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>
@@ -82,18 +82,19 @@ Cc: Mark Brown <broonie@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/1] selftests/arm64: GCS must survive io_uring SQPOLL worker exit
-Date: Mon, 14 Dec 2026 13:47:10 -0300
-Message-ID: <20261214164711.300805-1-ivanrwcm25@gmail.com>
+Subject: [PATCH v2 1/1] selftests/arm64: GCS must survive io_uring SQPOLL worker exit
+Date: Mon, 14 Dec 2026 13:47:11 -0300
+Message-ID: <20261214164711.300805-2-ivanrwcm25@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214164711.300805-1-ivanrwcm25@gmail.com>
+References: <20261214164711.300805-1-ivanrwcm25@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_084717_561051_F8EBFB3F 
-X-CRM114-Status: UNSURE (   8.32  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261214_084719_376214_B018F970 
+X-CRM114-Status: GOOD (  22.36  )
 X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,31 +106,314 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Same test as v1. Include linux/stddef.h before io_uring.h.
+SQPOLL threads are create_io_thread() workers (args->fn + CLONE_VM).
+They inherit GCS tracking via arch_dup_task_struct(); without
+gcs_reset_thread() their exit runs gcs_free() on the parent's stack.
 
-arm64 kselftests compile with -I tools/include ahead of the installed
-uapi headers. io_uring.h then includes tools/include/linux/types.h,
-which does not define __DECLARE_FLEX_ARRAY. That is the build break on
-arm64/for-next/selftests. This replaces e2c22fcab26a.
+Create a SQPOLL ring, wait for iou-sqp-* to appear and leave
+/proc/self/task (close only queues async teardown), then check the
+parent ss VMA count is unchanged. QEMU: pass with the reset, SIGSEGV
+without it.
+
+Include linux/stddef.h before io_uring.h. The arm64 kselftest build
+uses tools/include/linux/types.h, which does not define
+__DECLARE_FLEX_ARRAY.
+
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+---
+Changes in v2:
+- Include linux/stddef.h before io_uring.h (kernel test robot).
 
 v1: https://lore.kernel.org/all/20261030170046.439736-1-ivanrwcm25@gmail.com/
-
-Iván Ezequiel Rodriguez (1):
-  selftests/arm64: GCS must survive io_uring SQPOLL worker exit
 
  tools/testing/selftests/arm64/gcs/Makefile    |   2 +-
  .../selftests/arm64/gcs/gcs-uring-worker.c    | 256 ++++++++++++++++++
  2 files changed, 257 insertions(+), 1 deletion(-)
  create mode 100644 tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
 
+diff --git a/tools/testing/selftests/arm64/gcs/Makefile b/tools/testing/selftests/arm64/gcs/Makefile
+index f1365eea31c9..a427041f8cd1 100644
+--- a/tools/testing/selftests/arm64/gcs/Makefile
++++ b/tools/testing/selftests/arm64/gcs/Makefile
+@@ -7,7 +7,7 @@
+ #
+ 
+ TEST_GEN_PROGS := basic-gcs libc-gcs gcs-locking gcs-stress gcspushm gcsstr \
+-		  gcs-clone-pidfd
++		  gcs-clone-pidfd gcs-uring-worker
+ TEST_GEN_PROGS_EXTENDED := gcs-stress-thread
+ 
+ LDLIBS+=-lpthread
+diff --git a/tools/testing/selftests/arm64/gcs/gcs-uring-worker.c b/tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
+new file mode 100644
+index 000000000000..d28781da9394
+--- /dev/null
++++ b/tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
+@@ -0,0 +1,256 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * io_uring SQPOLL uses create_io_thread() (args->fn + CLONE_VM) and
++ * inherits GCS tracking via arch_dup_task_struct(). Without
++ * gcs_reset_thread() on that path, worker exit runs deactivate_mm()
++ * -> gcs_free() and unmaps the parent's GCS.
++ *
++ * close(2) on the ring only queues teardown; wait for the iou-sqp-*
++ * thread to leave /proc/self/task so gcs_free() has finished before
++ * counting VMAs.
++ *
++ * After enabling GCS, do not return from main() through libc frames
++ * that were pushed before enable.
++ */
++#define _GNU_SOURCE
++
++#include <dirent.h>
++#include <errno.h>
++#include <fcntl.h>
++/* tools/include/linux/types.h does not define __DECLARE_FLEX_ARRAY. */
++#include <linux/stddef.h>
++#include <linux/io_uring.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/auxv.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++#include <asm/hwcap.h>
++
++#include "kselftest.h"
++#include "gcs-util.h"
++
++#ifndef HWCAP_GCS
++#define HWCAP_GCS			(1UL << 32)
++#endif
++
++#ifndef __NR_io_uring_setup
++#define __NR_io_uring_setup		425
++#endif
++#ifndef __NR_io_uring_enter
++#define __NR_io_uring_enter		426
++#endif
++
++#define SQPOLL_WAIT_MS			5000
++
++struct uring {
++	int fd;
++	struct io_uring_params params;
++	void *sq;
++	size_t sq_len;
++	struct io_uring_sqe *sqes;
++	size_t sqes_len;
++};
++
++static int count_ss_vmas(void)
++{
++	FILE *f;
++	char line[256];
++	int vmas = 0;
++
++	f = fopen("/proc/self/smaps", "r");
++	if (!f)
++		ksft_exit_fail_msg("fopen /proc/self/smaps: %s\n",
++				   strerror(errno));
++
++	while (fgets(line, sizeof(line), f)) {
++		if (!strncmp(line, "VmFlags:", 8) && strstr(line, " ss"))
++			vmas++;
++	}
++	fclose(f);
++	return vmas;
++}
++
++static bool has_iou_sqp(void)
++{
++	DIR *d;
++	struct dirent *de;
++	char path[96], comm[32];
++	int fd, n;
++	bool found = false;
++
++	d = opendir("/proc/self/task");
++	if (!d)
++		return false;
++
++	while ((de = readdir(d))) {
++		if (de->d_name[0] < '1' || de->d_name[0] > '9')
++			continue;
++		if (snprintf(path, sizeof(path), "/proc/self/task/%s/comm",
++			     de->d_name) >= (int)sizeof(path))
++			continue;
++		fd = open(path, O_RDONLY);
++		if (fd < 0)
++			continue;
++		n = read(fd, comm, sizeof(comm) - 1);
++		close(fd);
++		if (n <= 0)
++			continue;
++		comm[n] = '\0';
++		if (!strncmp(comm, "iou-sqp-", 8)) {
++			found = true;
++			break;
++		}
++	}
++	closedir(d);
++	return found;
++}
++
++static int wait_iou_sqp(bool want, int timeout_ms)
++{
++	int slept = 0;
++
++	while (has_iou_sqp() != want) {
++		if (slept >= timeout_ms)
++			return -ETIMEDOUT;
++		usleep(1000);
++		slept++;
++	}
++	return 0;
++}
++
++static void uring_close(struct uring *r)
++{
++	if (r->sqes && r->sqes != MAP_FAILED) {
++		munmap(r->sqes, r->sqes_len);
++		r->sqes = MAP_FAILED;
++	}
++	if (r->sq && r->sq != MAP_FAILED) {
++		munmap(r->sq, r->sq_len);
++		r->sq = MAP_FAILED;
++	}
++	if (r->fd >= 0) {
++		close(r->fd);
++		r->fd = -1;
++	}
++}
++
++static int uring_sqpoll_open(struct uring *r)
++{
++	size_t cq_len;
++	int ret;
++
++	memset(r, 0, sizeof(*r));
++	r->fd = -1;
++	r->sq = MAP_FAILED;
++	r->sqes = MAP_FAILED;
++
++	r->params.flags = IORING_SETUP_SQPOLL;
++	r->params.sq_thread_idle = 100;
++	r->fd = syscall(__NR_io_uring_setup, 8, &r->params);
++	if (r->fd < 0)
++		return -errno;
++
++	if (!(r->params.features & IORING_FEAT_SINGLE_MMAP)) {
++		ret = -EOPNOTSUPP;
++		goto err;
++	}
++
++	r->sq_len = r->params.sq_off.array +
++		    r->params.sq_entries * sizeof(unsigned int);
++	cq_len = r->params.cq_off.cqes +
++		 r->params.cq_entries * sizeof(struct io_uring_cqe);
++	if (cq_len > r->sq_len)
++		r->sq_len = cq_len;
++
++	r->sq = mmap(NULL, r->sq_len, PROT_READ | PROT_WRITE,
++		     MAP_SHARED | MAP_POPULATE, r->fd, IORING_OFF_SQ_RING);
++	if (r->sq == MAP_FAILED) {
++		ret = -errno;
++		goto err;
++	}
++
++	r->sqes_len = r->params.sq_entries * sizeof(struct io_uring_sqe);
++	r->sqes = mmap(NULL, r->sqes_len, PROT_READ | PROT_WRITE,
++		       MAP_SHARED | MAP_POPULATE, r->fd, IORING_OFF_SQES);
++	if (r->sqes == MAP_FAILED) {
++		ret = -errno;
++		goto err;
++	}
++
++	return 0;
++err:
++	uring_close(r);
++	return ret;
++}
++
++int main(void)
++{
++	struct uring ring;
++	unsigned long gcs_mode;
++	long rc;
++	int vmas0, vmas1;
++
++	ksft_print_header();
++
++	if (!(getauxval(AT_HWCAP) & HWCAP_GCS))
++		ksft_exit_skip("GCS not supported\n");
++
++	rc = my_syscall2(__NR_prctl, PR_GET_SHADOW_STACK_STATUS, &gcs_mode);
++	if (rc)
++		ksft_exit_fail_msg("PR_GET_SHADOW_STACK_STATUS: %ld\n", rc);
++
++	if (!(gcs_mode & PR_SHADOW_STACK_ENABLE)) {
++		rc = my_syscall2(__NR_prctl, PR_SET_SHADOW_STACK_STATUS,
++				 PR_SHADOW_STACK_ENABLE);
++		if (rc == -EOPNOTSUPP || rc == -EINVAL || rc == -EBUSY)
++			ksft_exit_skip("cannot enable GCS: %ld\n", rc);
++		if (rc)
++			ksft_exit_fail_msg("PR_SET_SHADOW_STACK_STATUS: %ld\n",
++					   rc);
++	}
++
++	rc = uring_sqpoll_open(&ring);
++	if (rc == -ENOSYS || rc == -EINVAL || rc == -EPERM ||
++	    rc == -EOPNOTSUPP || rc == -EACCES)
++		ksft_exit_skip("io_uring SQPOLL unavailable: %s\n",
++			       strerror(-rc));
++	if (rc)
++		ksft_exit_fail_msg("io_uring_setup SQPOLL: %s\n",
++				   strerror(-rc));
++
++	rc = syscall(__NR_io_uring_enter, ring.fd, 0, 0,
++		     IORING_ENTER_SQ_WAKEUP, NULL, 0);
++	if (rc < 0)
++		ksft_exit_fail_msg("io_uring_enter SQ_WAKEUP: %s\n",
++				   strerror(errno));
++
++	if (wait_iou_sqp(true, SQPOLL_WAIT_MS)) {
++		uring_close(&ring);
++		ksft_exit_fail_msg("SQPOLL thread did not appear\n");
++	}
++
++	vmas0 = count_ss_vmas();
++	if (vmas0 < 1) {
++		uring_close(&ring);
++		ksft_exit_fail_msg("expected a GCS VMA before worker exit\n");
++	}
++
++	ksft_set_plan(1);
++
++	uring_close(&ring);
++
++	if (wait_iou_sqp(false, SQPOLL_WAIT_MS))
++		ksft_exit_fail_msg("SQPOLL thread did not exit\n");
++
++	vmas1 = count_ss_vmas();
++	ksft_test_result(vmas1 == vmas0,
++			 "parent GCS VMA survives SQPOLL exit (%d -> %d)\n",
++			 vmas0, vmas1);
++
++	ksft_finished();
++}
 -- 
 2.43.0
 
