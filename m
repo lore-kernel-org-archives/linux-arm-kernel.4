@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7422A606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:50:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6828606A68C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F1+YHJbr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OipoAx7q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aZOF0r/z;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6xj8BwH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,57 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Pp8UQ4xDWfJHH8EoIOpcldHmLFL7Q6NWvZKjcnikdh8=; b=F1+YHJbrd43KtDcA5MrOQeXdbi
-	HhgoImbUpGscXp3b5sYwhp7ETQ0nCGtnYR+W9iCv1v/RLNZATgnYfWwL5leiQy531EcfH6HtU+AVk
-	R1iFh8IhVezJ/Gt3V51SMqM8mmV6tl0480uIt4tjSjEbMSfONjyI66lm1yLJSNsNHYjDmOkenvk2I
-	fe9zTLwQWC0E6Fifj3FNHE3WL25POWGyIEQfKYSHOIMT2SKUsCzT/PxT9FMLnsVYMjAkop9FVT/t1
-	B7ZQkW1JbPtlwMDRjWkWftW33D9b/TDkjkjlsMMLk2cf2EByUlKgPKa2MchOmBWEwMocemldC0zGT
-	lWN9XxhA==;
+	bh=foTvaFFqBk53HoKXoQjNbEcDhWbrlSlY0Up572Zbb4E=; b=aZOF0r/zcrab1jm5iArk0F67Lq
+	eK2B5qBBrkjM2J9iGUOLCRJEs67BcZM60xoF+G7N+EJ1jpgaRSt/GHX+eX8Rlwd1QOvV1+Z5qI11P
+	seZnhL8Kkec42z9X/8NjVlm/8REACCWXIaSOv3waCdhXJqt5i9dnc3wc1lFLGdNBwyXlyPhWHSVMC
+	u74+vDHsJVCOIqcjt+nZrv4l1K1HKKn24lUFai8d6zH3FruzHZfO0ETOeob+sc3jDn928Wbi+ToNb
+	b3eeK0xmT1/ED0zt32UpV5V/8wknhzEB3XhPKfJ4kq4TPG0AybeiZHtCed5vAyh6p8C/Ff1yrYOP/
+	magxxSHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCzl-00000008uRu-0yB1;
-	Mon, 14 Dec 2026 20:50:05 +0000
+	id 1xdD2p-00000008umz-2jmd;
+	Mon, 14 Dec 2026 20:53:15 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCzj-00000008uRg-41dc
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 20:50:04 +0000
+	id 1xdD2o-00000008umo-1AyW;
+	Mon, 14 Dec 2026 20:53:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2CE3260F34;
-	Mon, 14 Dec 2026 20:50:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E5F1F00936;
-	Mon, 14 Dec 2026 20:50:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9C31460F34;
+	Mon, 14 Dec 2026 20:53:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEEC1F01565;
+	Mon, 14 Dec 2026 20:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797281402;
-	bh=Pp8UQ4xDWfJHH8EoIOpcldHmLFL7Q6NWvZKjcnikdh8=;
+	s=k20260515; t=1797281593;
+	bh=foTvaFFqBk53HoKXoQjNbEcDhWbrlSlY0Up572Zbb4E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OipoAx7qcEfqjqYo+jLV/OScK+f++J8OELvYM2fVrOccmxiyCCDyDj3Fxy1OVw9es
-	 o1U9cTRD3PxJsD3o0eVqI1pBMhrojdrCkz0cVu9gQ2R2EhqQFidk4ZNGHzMIXkt8VT
-	 zHxONbWGBPcxFcsV02fwj/hlcYxKDn7abK/LZNbWfLc/GFTjfcSrBga05kvm6k5DsU
-	 kKjKNeL0gE45I3OnS1lZtP575U0ArCtwUZe6CBybJTALzakaphCBSD7GeSA3G/3ohN
-	 7rEa4OojhjIxM1sYfsntNTiNBGw+Mj2LYb80nvYgVEsk5wwx68OMK03xY+0zyf3Wz/
-	 UDTHE1kXWmOLw==
-Date: Mon, 14 Dec 2026 12:50:00 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: x86@kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>, 
-	Eric Biggers <ebiggers@kernel.org>, linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
-	Song Liu <song@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	Mark Rutland <mark.rutland@arm.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Message-ID: <ayBGqsQXvSn9X1B_@jpoimboe>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
- <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+	b=G6xj8BwHsYOmvr8zwfU7oBjTT73LHuWM8TYA0g65xE6A/mgaza/ppGGyMmbYr9WN2
+	 rXoZiQL8u0hEfIOdG9kYAHfKIGQDv0T0sjJFBjads33+AIk2npzCdKpKSe9r96u+o+
+	 snw7hg68UQ25c/d0ZXHRyCoLhXwRPN1B4l8h7DTvSnIFqN5WId00dI/uIop5w3BiXa
+	 dtjOAZrTNacrkT7qqIA+m8NfuQERPBZBBeGinLNy0rQv3DVkNGOH3ES+dX50MdpoXr
+	 QQ15eQqz/Pl1Cir1DuJ3OVkYSx4NvoyWuftHS2+V6uI9OGdl1P68oJbPUjtBcxu2Pi
+	 eKivZUEpFeurw==
+Date: Mon, 14 Dec 2026 21:53:07 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+In-Reply-To: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,56 +80,50 @@ X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
-> (cc the other libcrypto co-maintainers)
-> 
-> Full thread for this patch starts at
-> 3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
-> 
-> On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
-> > Data embedded in .text pollutes i-cache and confuses objtool and other
-> > tools that try to disassemble it.  Move it to .rodata.
+On Mon, Dec 14, 2026 at 10:52:39AM -0800, Linus Torvalds wrote:
+> On Mon, 14 Dec 2026 at 10:39, Christian Brauner <brauner@kernel.org> wrote:
 > >
+> > I'm not attached to how we solve this. This was the most obvious
+> > approach to me but I'm not a lockdep expert. So guidance welcome.
 > 
-> I agree with the patch in principle but this justification is bogus.
+> Honestly, I'd prefer something that works on a source code level
+> rather than with lockdep.
 > 
-> The data object in question is 64-byte aligned, so it never shares an
-> I-cache line with actual code.
+> Don't get me wrong - lockdep has been an integral part to getting our
+> lock ordering working at all, but at the same time the whole "test at
+> runtime" has always been a source of serious holes in the coverage
+> because it only gets those common paths that actually get test
+> coverage.
 > 
-> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
-> that mark code and data regions in executable sections. Teaching
-> objtool to parse those seems like a more future proof approach here,
-
-In fact, patch 15 already does that (so technically this one isn't
-needed I believe)
-
-> rather than tweaking the code to placate the tool (which is something
-> we should really stop doing imho).
-
-This was not "placating the tool", this was intended to improve the code
-(bogus as the justification may have been).
-
-> However, I do agree that explicitly putting data in a code section
-> like this driver does is something that should be avoided, for the
-> mere reason that it does not *need* to be there (and who knows
-> which instructions those SHA constants disassemble to).
+> So it would be really nice to have some *static* checks that don't
+> depend on particular hardware or configurations.
 > 
-> As Will points out, touching the perlasm we incorporate from
-> OpenSSL/Cryptogams is best avoided in general, but there is prior
-> art for tweaks such as this one, so I don't think that is a
-> showstopper here.
+> The whole "lockdep didn't know about X" is just one random example of
+> that kind of lack of coverage.
 > 
-> Given that this code is incorporated into the same module that
-> carries the generic fallback (since the SHA-2 instructions are
-> optional in the architecture), we might just as well replace
-> those references with sha256_K[]/sha512_K[] (assuming Eric is on
-> board with that) and move the #ifndef __KERNEL__ to the module's
-> own tables are omitted from the build.
+> I wonder if we could have our automated friend simply build a full map
+> of "this functions XYZZY calls functions A, B and C while holdsing
+> locks X, Y and Z", and then just generate a complete lock map across
+> all architectures (and all drivers).
+> 
+> And then statically see "look, function Q  does a user access, and it
+> was called from P -> R, and P took lock X which you should *not* be
+> holding over a user access".
+> 
+> It wouldn't have to cover all locks - you wanted to mark the
+> particular locks you wanted checked anyway.
+> 
+> Hmm? Wouldn't it be nice to also catch those random ioctl calls that
+> nobody actually tests because they are special cases that are only
+> used for some odd thing that isn't run on the test servers?
 
-This code expects the data to be NULL-terminated, so unless we tweak the
-perlasm algorithms, we'd need to change sha256_K[] and sha512_K[] to be
-NULL-terminated (which should be fine AFAICT).
+It would be great if we could get this. But I have zero idea how likely
+it is that this gets done in a workable state in a reasonable amount of
+time and I'm swamped enough as it is.
 
--- 
-Josh
+So can we maybe do this in the interim? It's very painful to chase after
+people introducing more of these issues. And syzbot and so on is pretty
+good at excercising even rather odd cases. I would gladly take a
+heuristic know and will happily git rm -rf it as soon as we have
+something as pleasant as you describe.
 
