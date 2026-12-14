@@ -2,115 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E88606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 18:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BCA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LOjQJSOX;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fil9y5LB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sNnO1T/e;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bug08enB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5OF8Fx2vtaiwMa+e4GW35M4Cgw8vKXOT27CqOHsuibs=; b=LOjQJSOXYd7tnx
-	Or7H+n7SkfCvGVtVyx5Mu6S+ZHxob6he5raI9tDcTAGnat8NJQjmWCtZru25MaDzN895Eza/Y2gpf
-	OuXsiyhV0XuCPONVP1X6mgD+cZfQCkwbHhhW09m4DSBkMYkPXLW2WiS6kK5qSj/xXtcOMKy+UX1Mt
-	uIHjEtzbUhkxC2nMn+z1wmF42WmAyCuRNpzj4LR1IaY4R9UgvvatSNQJTbTyWR9xVfrdjs2EmlD4b
-	eGbMFjWEXrowWbhq+Q1Z2kta8n3OvxgtVEsHi41LKc+uOF7oPsiDbZa32dEBo4I0qCuaqgVJ2dFb3
-	pFtqyGlmsJsXbi7SuGcQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=U6T5d5WegADc8pcoV1EsM3531d0yE/TN1HWIiy1hX4g=; b=sNnO1T/eIBWI5uWkPhzV1OjISV
+	hGuVNLBcuzSUc95mPZOOyoeqLLGRweY+alGUtrR54pLmSXBqLu5lSXYTgi1wvJHlgp+ySp7FS+hWR
+	2nZnf3itaedbScjeLVTSKitT4evqQBO6qBuWBZy0ejHkY64ZH+9UmBxHVho1AJk9rTFmei6ktYuvw
+	impDjLScR/JZlyP0tFO4iyeiKzok1K1hHPpMyG4J11jkol9Vjdyx87jG38HZrz0S3Yys/UFcs8h1x
+	ZP5x93kJj8sAUFWBrPteIk643IHZMYZfnCiIMgcic8AvQqHztfxnaz4VXzIBK9ekeBSnq2WP78Tbf
+	TdY/2UOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAuT-00000008aap-2OpZ;
-	Mon, 14 Dec 2026 18:36:29 +0000
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+	id 1xdAws-00000008b7j-2H9D;
+	Mon, 14 Dec 2026 18:38:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAuQ-00000008aZf-0x22
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 18:36:27 +0000
-Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2222921f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 10:36:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797273383; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hsMlF85CbRuZMs8NAUwWrCiYA7GPzzpHftCKuJ9jFYW02xjYmDCebBIfdfsATcq4LN
-         BzmHwWYb6TaBF4jfdzbZreCCVQjir+KQ+J6w8Lv0s0uw3N2SkPZvZicsn8vfMAKlnPq+
-         RrXb4bwi2S2pJdMyNt+ryJugz6WV6/k7VZ81rUd4S1ALsC2L/8JZW5B7TBPGLGny0lsI
-         3M3WlvX62ykItnYdoHkUPUIhE1KpIPrDo46rp7RwBab5RYNIi9JbkUbITjORoZVSJ9Uf
-         udww82UgheRkMosYDKPhmJGvoOmUql3f2i+Y8xFay8nKNBMsSCwXMUsUp6TrYK7Ck1ay
-         MPAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5OF8Fx2vtaiwMa+e4GW35M4Cgw8vKXOT27CqOHsuibs=;
-        fh=QZaIFXNuY3WJFin/hCA/QsV8IMSz3fTQNwUSGUA0ICg=;
-        b=bcLr72b+GN/MzvISzVDWpuKyNDd/98GrQ/y5nzw6LqL8CZgKdKptr1814z5itkKUDO
-         wu3yut9TSMdFybYCMN/8+QuKblFiQLuSD9nVQJNMKNljSIhIMQORgLWZ/jc4xtqa7xxN
-         NKjUEGfCYYgNbuM8Q5L4Kn8Yd4Dh2n7AtRFzaiI6gXR590r1qIiE+Rj7myI4xyMMTIUN
-         kJsW6Dor6xlsm4Z5ysEIbtYqFzlGqNtIKWrjvJ/8f590OMT1AQYO1VmOh5IBS3byvuzM
-         avg5HntJkO+bzKk6AEnDi3wcpx/n2UBuiDR2jk35FH8akd6nbYM6Rx1B/Au9DgFPVfS6
-         gL2w==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797273383; x=1797878183; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5OF8Fx2vtaiwMa+e4GW35M4Cgw8vKXOT27CqOHsuibs=;
-        b=fil9y5LBw72B5MTmnTtqn4V4ds6+S7lPzlsW9vNiY8EBCE4B6Fvi6ht3IEeF9qBs1b
-         OUGfD+V8DrBW/wXz/GXQXNbRfn+Y1kQtaNutlMvEzyTrh6oCFL5b0xL1Yia3bZqE21pF
-         QLUyUWwrbDqgk31eWyDkWY2Qn3ed3QyseS08GR7XZajztOfR3RB/DLuG5YRVTJlPRRdK
-         BJtj91zgM+PScUAiKZF5Q8RC3jmhDVFOnw8KB23QeWpKIkgBw4JPGv3wMk5gO/GpgX71
-         umnE1eC1gXLDpbMa+V0tmtpE9kN8IUP9bvLjg3ahYQ20ZNN8QhX4wgg7bB1rWCVW/MAX
-         U1mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273383; x=1797878183;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5OF8Fx2vtaiwMa+e4GW35M4Cgw8vKXOT27CqOHsuibs=;
-        b=QuP7eaKigOI9wB14IKnVqQEYY/o9smOFc/XsuPRQqhxjOYcSZ7aT/EgG9fg5RSkvI1
-         B1XlioWfU9rSfNSgf7HYQklDa2MVNWeq2fH4q+XjGwWp43JdfB/XwEn8Ek4qh3/qW24A
-         G/GmSRXdFPqheMpKm8cTQGPUp9SHg7ebJ+vYTxEIEnwo1JPmD9hWAEE1m+92xXAXwdag
-         zId01LDpiIyfamlaU88ChS4p6bHO02jnUTdbEZw8Q2jKD40Zhzm2df4HQb4Fj0u2fq/F
-         3LqA2qlc8ITjTqS/BmNtQc6bCsQ+Da1F5j3fZLPSdr9lzm6ksD6W63K7DEAmXb6aGG+R
-         W1sg==
-X-Gm-Message-State: AB4q+uGewjIr7Fq5e038XgkcAjx8sj4PZGDqgETMvErw4Snp+PlNL1Km
-	uL9ZTLGg89LX+GieQcB5YsmWfAGewT+PqpOCKBp2xwU8sDgzpAliKMD/eStWbmCgb1NHjebHI5Q
-	xy22lSSyPv+VsauhXuc3mmWoz1G9HZlmCc4sRcKtD
-X-Gm-Gg: AZFdTZei/iwvjIL3QMoJu/QiU51y810tXTyFxD/ZpstiUdOJfdP546Ie+lgZJB5mLxe
-	yfkSYLWV9OeXXkhnU8qvmOA9yQPlklwAMIKsPbAKaP2JbyST5wqozK1ofEbgBbsBi+Km5mp0hH1
-	EtVX8KS7xRy18plxgIWOpUtwgy9cfLNcm7YKSCtYZWfzLWZ5TB35ytvrw2/IIpKzRx/c6rA54Eo
-	E8VPwoUNjyEf8b9nncNXLNvm9yv1B/odpFv88bI4/bW6OknGgQEa8+IwMrQDpS87mNSmQNK3BJV
-	c3fv+bqd7r3TvlDzp1Zlydoh+FuOZewfONs+u5IKBtDYwiTMqRJIVHIQvSin3iaMRpNF65rJ9d6
-	Paz6Kn4MnzRS4pv4cKjC1GWqTvDAbm/nFdE4mp9BDX6xpPUIK5GYtt9ZFKOaBnAsR1ep4+jyeSy
-	gmMHqheb9V8rqmvUCunxsFUxNz2zUa87j32om1bqTIyEe34XiBSg5panOwRzNWigD3olZmD7V23
-	8OnmtQ1NMJ6UmSBDBHOyiyH+y20fQks7DAdK8ICw+Bz5bayCuzEN9FL5wNVrGTVwy+uXkjr11Ir
-	FiQEhyE=
-X-Received: by 2002:a05:6000:178d:b0:4a9:b6e8:7c6 with SMTP id
- ffacd0b85a97d-4e4e37d7f04mr12863690f8f.8.1797273382665; Mon, 14 Dec 2026
- 10:36:22 -0800 (PST)
+	id 1xdAwr-00000008b7H-1gYZ;
+	Mon, 14 Dec 2026 18:38:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id ADBE760E15;
+	Mon, 14 Dec 2026 18:38:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821B01F00936;
+	Mon, 14 Dec 2026 18:38:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797273536;
+	bh=U6T5d5WegADc8pcoV1EsM3531d0yE/TN1HWIiy1hX4g=;
+	h=From:Subject:Date:To:Cc;
+	b=Bug08enBIDnNfS/7NUFZ+gIBLKJ0d0RgM7x9vU6RGUEIjf1zW2sYBu1n0oFXVle0F
+	 qI1D8EvkEokalJhVaQmeOSZB6ma5EBs4nhbqNIg2ZaADv9cNtOy0fRQuHYw3gqf0zj
+	 Yg/fohlDeFAUgQzd6CisCRkCliWald7Q6j54STe5/9N32pll1Kzr51z995zMRojF8J
+	 uRGALzcYDaFPNimNw8ogdSttqBWxrqSo4+DeBYZRvJs6D/Ak0u6S3NjBWhul7dXls0
+	 Zs5G6a60PVah6V7JMLSB99bIiHhVq8TqMHPasb+v19p3ThvBQ/9AP3RqOTV6DTDq69
+	 QS0PvrdH+GsiQ==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Date: Mon, 14 Dec 2026 19:38:13 +0100
+Message-Id: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119165825.1793558-5-ardb+git@google.com> <179717124097.1154171.9527270251860732445.b4-ty@kernel.org>
-In-Reply-To: <179717124097.1154171.9527270251860732445.b4-ty@kernel.org>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Mon, 14 Dec 2026 10:36:09 -0800
-X-Gm-Features: Aa3M54rt3Iz17GTHkpI6cTADU2TMaVgMQXnRkLNh4jP4DlnWx37mSSeBUV_0iM0
-Message-ID: <CAKwvOdmOj9Z4mnhctDTAMpWfqxRa0B_60mgSeAvoscq8h+OXKQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] arm64: Combine module .init.text with .text
-To: Will Deacon <will@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, Ard Biesheuvel <ardb+git@google.com>, 
-	catalin.marinas@arm.com, mark.rutland@arm.com, kernel-team@android.com, 
-	Ard Biesheuvel <ardb@kernel.org>, Mark Brown <broonie@kernel.org>, 
-	Josh Poimboeuf <jpoimboe@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_103626_279887_B440E7D1 
-X-CRM114-Status: GOOD (  17.29  )
-X-Spam-Score: -17.2 (-----------------)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y3MwQrCMBAE0F8pe3ZDE0XBq+AH9Coeks3WxpakJ
+ K0Kpf9uoj3OMPMWSBwdJzhXC0R+ueSCz0HuKqBO+wejszmDqtVRKnnAd4g9DoF6yyP60Op5mHB
+ vTopMTVYqA/k6Rm7d58feoLle4P4v02yeTFMBy8zoxGii9tSVqtBio8VGi7KBdf0CBHb42KkAA
+ AA=
+X-Change-ID: 20261214-work-lockdep-nofault-3b72cb0cd12b
+To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+ linux-fsdevel@vger.kernel.org
+Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, 
+ linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+ x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+ linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5552; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=lISwbvhQm8vVw0E+vDFLSSehofV9MYEV6X/S0yJgIcg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDeoXROGg2fW7e1OUojRVP/6A9L2jzbVDHX5o
+ nP2tc8LD7uJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3qAAKCRCOsFbVPuyx
+ LUVoEACTCzMuU+TSs5Vmnj0eOxaRZRUTX9m0NEznDJwV8r/89Qheqtbx4EKxhEvRpjl53L59DIN
+ MDQgDOSHRiN2x3ZfJrkrhNt3SGPOm6559EH7nenGbj0F5RqqEzrDWJXCvacWywE9eNeV/vFECcz
+ Z96zySDgB8gU1+RhSO/IhHD2Yj/N8qLkr6AktHJsw++TQy1zv3vAU+g5CPKKdUcR9VOJuUUPOBf
+ Nvi30ckF+an7Q4s7tk/fzBHqMq7CeSCCd7btoQaD/ZYPc7jTetcof2w67sDpL6IP16+JkftGMmF
+ fTpO6fz94QUYbHWv6akFu1AI8sY4TQpq6Fkes0oRFWzQQ1fTsAhvEP9RmE52+n/+iiPm3XoPVa0
+ s/KSVYLwquUaPgG1zR7F6jd7u/AQj2EZxv76wo0EZZxMPEXs1lAVVHyX95xHabVG4sAXgwfwQbS
+ GQSTYfOUqX9bgnWaisQCKgLuebO+vt4CeDi6h0CRSUmf3zO6WtxapO3z02rCKn+DKHyPeDZfJIZ
+ 5jDio+0oMC9KhtsFNZwvMllImtxVRRl5x+GRxwpH9Vo4GJu5wCnEuX11WoVKEKwynp3El9BqSk4
+ ytFm/SWVIR0lRUH/Hist1tr2iNGeIki+PdGClKfgoKC7dEZK60XmAT+rouaiOSTbj2Ish6bptOX
+ 280eAvbRqJYRY9w==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,58 +94,135 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 12:16=E2=80=AFPM Will Deacon <will@kernel.org> wrot=
-e:
->
-> On Thu, 19 Nov 2026 17:58:26 +0100, Ard Biesheuvel wrote:
-> > This is a follow-up to "arm64: Implement support for BTI veneers" [0]
-> > which adds support to the module loader for indirect calls to functions
-> > that were emitted by the compiler without a BTI landing pad.
-> >
-> > This series takes the ppc approach, and simply combines .init.text with
-> > .text when loading modules, so that cross-section calls in the same
-> > module (which may originate in the same compilation unit) can never go
-> > out of direct branching range.
-> >
-> > [...]
->
-> Applied to arm64 (for-next/cpufeature), thanks!
->
-> [1/3] arm64: module: Keep executable init sections in the core text regio=
-n
->       https://git.kernel.org/arm64/c/3f657d9ca96a
-> [2/3] arm64: Re-enable kernel BTI for compatible linkers
->       https://git.kernel.org/arm64/c/be280b69579f
+Hey,
 
-> If you'd like to join Nick on his "rock fetching quest" to figure out
-which linkers are usable, you can start with the links below. Godspeed!
+I'm not attached to how we solve this. This was the most obvious
+approach to me but I'm not a lockdep expert. So guidance welcome.
 
-Cheeky, though I did point out that ld.bfd 2.41 probably has the fix;
-https://lore.kernel.org/linux-arm-kernel/CAKwvOd=3DTE0kseZoJRaJwc8wrzxpjJkM=
-MKZH=3DoFz_ugHS4O6-vg@mail.gmail.com/
+A page fault on user memory can take arbitrary amounts of time. If the
+memory is backed by a FUSE filesystem or registered with userfaultfd the
+fault only returns when userspace wants it to. A dead NFS server does
+the same. A lock that's held across such a fault is held just as long
+and everyone who needs it is blocked.
 
-> [3/3] arm64: module: Revert separate init PLT and init ftrace trampoline
->       https://git.kernel.org/arm64/c/81364f31db69
->
-> Cheers,
-> --
-> Will
->
-> https://fixes.arm64.dev
-> https://next.arm64.dev
-> https://will.arm64.dev
+We've fixed the same bug over and over by moving the copy outside of
+the lock:
 
+- commit 5820f140edef ("userns: move user access out of the mutex")
+- commit 0da74120c534 ("selinux: move user accesses in selinuxfs out of
+  locked regions")
+- commit a3fdd924d88c ("net/smc: fix sleep-inside-lock in
+  __smc_setsockopt() causing local DoS")
 
+The list really goes on. vfs-7.5.procfs and the recent getdents series
+deal with the same bug class.
 
---=20
-Thanks,
-~Nick Desaulniers
+Currently we have to go and remember which locks must never be held
+across a page fault and nothing notices when we don't. So let's teach
+lockdep about it.
+
+I want to mark a bunch of locks that way that simply should never ever
+be taken across page faults. And we have seen that bug over and over.
+I want to add infrastructure to start enforcing this. For the VFS it is
+especially crucial but there's other kernel consumers as well.
+
+might_fault() already takes mmap_lock for lockdep and the wait types
+make sure that a mutex isn't taken under a spinlock. So add a wait type
+for page faults above LD_WAIT_SLEEP. Taking mmap_lock needs it and
+sleeping locks still allow it while they're held. A lock that's marked
+with lockdep_set_nofault() doesn't:
+
+	mutex_init(&foo->lock);
+	lockdep_set_nofault(&foo->lock);
+
+Other sleeping locks can still be taken while it's held. But if
+mmap_lock is taken or might_fault() is called lockdep reports an
+invalid wait context:
+
+	[ BUG: Invalid wait context ]
+	foo/123 is trying to lock:
+	(&mm->mmap_lock){++++}-{5:5}, at: __might_fault+0x3f/0x90
+	locks held by foo/123: 1
+	 #0: (&foo->lock){+.+.}-{4:4}, at: foo_write+0x42/0x100
+
+Lockdep doesn't see all page faults though:
+
+(1) The unsafe user access helpers don't call might_fault() on x86,
+    arm64 and riscv. So user accesses between user_access_begin() and
+    user_access_end() are invisible to lockdep. powerpc already does
+    this. Do the same everywhere else.
+
+(2) A page fault in kernel mode takes mmap_lock with
+    mmap_read_trylock() and lockdep skips its checks for that. So call
+    might_lock_read() first.
+
+Both are compiled out unless PROVE_LOCKING or DEBUG_ATOMIC_SLEEP is
+set.
+
+This also marks namespace_sem. It's a single lock for the whole system.
+Every mount operation takes it and so does anything that walks the
+mount tree: mount(), umount(), move_mount(), pivot_root(),
+unshare(CLONE_NEWNS), statmount(), listmount() and /proc/<pid>/mount*.
+A page fault while it's held would block all of them. statmount() and
+listmount() copy to userspace after they dropped it (cf. commit
+cb54ef4f050e ("fs: don't copy to userspace under namespace semaphore"))
+and seq_read_iter() copies after ->stop(). So let lockdep enforce that.
+
+I'd like to mark exec_update_lock next. We really shouldn't take any
+page fault while holding it. exec takes it for writing while it
+switches the mm and the credentials. Most of /proc/<pid>/,
+perf_event_open(), kcmp(), pidfd_getfd(), process_vm_readv() and
+friends take it for reading. A page fault while it's held stalls exec
+of that process and, once exec waits for it, everyone who looks at the
+process. It was added in the first place because cred_guard_mutex was
+held over waits for userspace, page faults included (cf. commit
+eea9673250db ("exec: Add exec_update_mutex to replace
+cred_guard_mutex")).
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Christian Brauner (10):
+      uaccess: add might_fault() to user_access_begin()
+      x86/uaccess: add might_fault() to user_access_begin()
+      arm64: uaccess: add might_fault() to user_access_begin()
+      riscv/uaccess: add might_fault() to user_access_begin()
+      mm: tell lockdep about page faults in kernel mode
+      lockdep: add a wait type for page faults
+      lockdep: add lockdep_set_nofault()
+      mm: give mmap_lock the page fault wait type
+      lockdep/selftests: test the page fault wait type
+      namespace: don't allow page faults under namespace_sem
+
+ arch/arm64/include/asm/uaccess.h  |   1 +
+ arch/riscv/include/asm/uaccess.h  |   1 +
+ arch/x86/include/asm/uaccess.h    |   1 +
+ arch/x86/include/asm/uaccess_64.h |   1 +
+ fs/namespace.c                    |   2 +
+ include/linux/lockdep.h           |  33 ++++++++
+ include/linux/lockdep_types.h     |   1 +
+ include/linux/mutex.h             |   3 +-
+ include/linux/rtmutex.h           |   3 +-
+ include/linux/rwsem.h             |   3 +-
+ include/linux/uaccess.h           |   9 ++-
+ include/linux/ww_mutex.h          |   5 +-
+ kernel/fork.c                     |   2 +
+ kernel/locking/lockdep.c          |  32 ++++++++
+ kernel/locking/mutex.c            |   3 +-
+ kernel/locking/rtmutex_api.c      |   6 +-
+ kernel/locking/rwsem.c            |   6 +-
+ lib/locking-selftest.c            | 162 ++++++++++++++++++++++++++++++++++++++
+ mm/mmap_lock.c                    |   4 +
+ 19 files changed, 267 insertions(+), 11 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261214-work-lockdep-nofault-3b72cb0cd12b
+
 
