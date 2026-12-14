@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC5B606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:31:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8119B606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:31:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VNs7kRRY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfDYcbTI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N6n/Ifuj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVbKbY4E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=; b=VNs7kRRYgYaDoY
-	E73YJZhCX2pQypQK81gEjZOu0zkZbRo/49s3xpAzTQeXGvmH4aXyh12VeUIYZzCc4IeHLgYdM2E1O
-	Yy5M8keIfzjKGxwAZuW6zKf4cEnYCDXtd0CQzob5ODbgk8gn/Q1Y6OPjYV4uqvkqz+sEss9+PSh5i
-	qX0tUusM+bMstNlBV1bQ+h/gl6NZGKzkSrT1icppYVfzPE5p4oFlGgW4md3DhN8w+MdICNMQsNdqn
-	H0ttxcCpUOKlvD6Av604VjbQDCM4LidGEL8ZBgTsKEbSf2APkYkc9rKNUzcDb4sq2LrKjfkj4CSld
-	iTfosE3C3vGiU0XLErrg==;
+	List-Owner; bh=Cqngn2W6CRWMqznKrSRambPyAb7kQO/7Mn/6JvjwWOo=; b=N6n/IfujV+payb
+	PoaHAqZaIEsfQIaretTG2rJhf250n485zfjfsBsrbAnEGYiPOjVV488itCOpWzwt9Kgr+nKAxjhMi
+	DOXFMsHW0CoCeMESsCBD6vecRjHGsJsZBvzhbB+v8SCTsuk/e68zmtFya8VIfwhcjX2Zx44tURtHd
+	YOloksoI+pfqYp0GOeEPNgHVBbUQQoIVjPXTy0KU52WXoQpy3TSLEMRLQ33w/06bm7QlVkkuw0vVP
+	h7pxUdVbjqO2js0lA5kMat85GtLGakpRsQtKBJDa9JmakqC7yAQeEsVt5L8no+XSiI5euU/mlrlZR
+	V1NeCH1ZLVLKvbVbaeqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0Wb-00000006TIV-3GMC;
-	Mon, 14 Dec 2026 07:31:09 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xd0Wf-00000006TUA-2jkD;
+	Mon, 14 Dec 2026 07:31:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0Ut-00000006RL3-1N8w
+	id 1xd0Uv-00000006RNN-3b7B
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:29:23 +0000
+	Mon, 14 Dec 2026 07:29:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 18DFE4094A;
-	Mon, 14 Dec 2026 07:29:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70C131F01564;
-	Mon, 14 Dec 2026 07:29:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4E8C761CE1;
+	Mon, 14 Dec 2026 07:29:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782001F01564;
+	Mon, 14 Dec 2026 07:29:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233363;
-	bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=;
+	s=k20260515; t=1797233365;
+	bh=Cqngn2W6CRWMqznKrSRambPyAb7kQO/7Mn/6JvjwWOo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OfDYcbTIL2I3QDobrhkvAi7dMb2ucesbpxuJnMA/m0dwmUhb+HkMNpyXaevzwPgYv
-	 yYQOwwfYkFQqL9wgMd5YKwgdj+4Kbz00seqxFhviFBZ1qmIyQkJ4APWEBhYGDJw99P
-	 nMDBvet4JE77bQUpmnoik01EeuAaS4tPPOaJPGMRwMCxHVT83S8CiT2NLY9CBt70ei
-	 0btpkCLbuyYywqxai35OfhgiUk1gp8CKCRx69leRmecVAc1nzp7lnf96r4R0siIET7
-	 glOJ2IISUjvn0k8NtGHRWx4o1g17BdJTIySJmh29cYN951sUmK8Y02BJqOtGpgThwQ
-	 /SWZx1EhJT58A==
+	b=kVbKbY4ERwX4huSshKFuEbW4PFua8UNECoBQ6MEluJij3xRjtnicfkaLM8cy6rC4U
+	 2H3qjElm4EK2MAE5Sn2nKXx7igQzqOGJ7bDE5sx/9kxRWhg54w5r88YBa5MXRwkW3L
+	 Cm0N2PPKwdq0FVd8UlWRHmmECA/H3dUz/buA/zOeA+FiTbnNaKicZnvVTnOT5jqNdp
+	 ZOjjVa53OSGsBttYEZ2bg7NmLef9bkG4BFuayjx/KLgdW15M+WzbvORT0Q9dk6NaHS
+	 mx1Klb3MLgdWGZKp68TaC5Etoxv+YtJlzcmq02Hy78+EF5zssnh5WrozhbzHb+hHsC
+	 XRW+XhmvJPm6w==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 18/22] objtool/klp: Don't correlate arm64 mapping symbols
-Date: Sun, 13 Dec 2026 23:28:33 -0800
-Message-ID: <ed576313f93a6eee0d55ff02318f5f08568b0d50.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 21/22] klp-build: Support cross-compilation
+Date: Sun, 13 Dec 2026 23:28:36 -0800
+Message-ID: <7d948a61ef2f091df6aa00e78fc88043cd18a569.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -85,32 +85,64 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-Message-ID: <20261214072833.1x8en9gSznoI-89HBzcDZGChBdsspPzNWYkzgy_kv0E@z>
+Message-ID: <20261214072836.oIvkpwe9gZiXcc010DeZ4FtfKQHprCQ4on3IuZex6Gk@z>
 
-ARM64 ELF files contain mapping symbols ($d, $x, $a, etc.) which mark
-transitions between code and data.  There are thousands of them per
-object file, all sharing the same few names.
-
-They aren't "real" symbols so there's no need to correlate them.
+Add support for cross-compilation.  The user must export ARCH, and
+either CROSS_COMPILE or LLVM as needed.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/klp-diff.c | 1 +
- 1 file changed, 1 insertion(+)
+ scripts/livepatch/klp-build | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index 6c15222864a73..54dedc4f34f53 100644
---- a/tools/objtool/klp-diff.c
-+++ b/tools/objtool/klp-diff.c
-@@ -547,6 +547,7 @@ static bool dont_correlate(struct symbol *sym)
- 	       is_prefix_func(sym) ||
- 	       is_uncorrelated_static_local(sym) ||
- 	       is_local_label(sym) ||
-+	       is_mapping_sym(sym) ||
- 	       is_string_sec(sym->sec) ||
- 	       is_anonymous_rodata(sym) ||
- 	       is_initcall_sym(sym) ||
+diff --git a/scripts/livepatch/klp-build b/scripts/livepatch/klp-build
+index a303a15c4d2e7..5c453e683b2cc 100755
+--- a/scripts/livepatch/klp-build
++++ b/scripts/livepatch/klp-build
+@@ -448,6 +448,25 @@ validate_patches() {
+ 	revert_patches
+ }
+ 
++cross_compile_init() {
++	if [[ -v LLVM && -n "$LLVM" ]]; then
++		local prefix=""
++		local suffix=""
++
++		if [[ "$LLVM" == */ ]]; then
++			# LLVM=/path/to/bin/
++			prefix="$LLVM"
++		elif [[ "$LLVM" == -* ]]; then
++			# LLVM=-14
++			suffix="$LLVM"
++		fi
++
++		OBJCOPY="${prefix}llvm-objcopy${suffix}"
++	else
++		OBJCOPY="${CROSS_COMPILE:-}objcopy"
++	fi
++}
++
+ do_init() {
+ 	# We're not yet smart enough to handle anything other than in-tree
+ 	# builds in pwd.
+@@ -478,6 +497,7 @@ do_init() {
+ 	validate_config
+ 	set_module_name
+ 	set_kernelversion
++	cross_compile_init
+ }
+ 
+ # Refresh the patch hunk headers, specifically the line numbers and counts.
+@@ -894,7 +914,7 @@ build_patch_module() {
+ 	cp -f "$kmod_file" "$kmod_file.orig"
+ 
+ 	# Work around issue where slight .config change makes corrupt BTF
+-	objcopy --remove-section=.BTF "$kmod_file"
++	"$OBJCOPY" --remove-section=.BTF "$kmod_file"
+ 
+ 	# Fix (and work around) linker wreckage for klp syms / relocs
+ 	"$OBJTOOL" klp post-link "$kmod_file" || die "objtool klp post-link failed"
 -- 
 2.56.1
 
