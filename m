@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F38F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBF7606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C22b89FY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdNQEP24
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q/2VvL+K;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mp3a1fGD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AnFRXkg357YQEgd0zIPgOGvppBNEWlplC/6X6FHOMaA=; b=C22b89FYvkX8px
-	8+8NyKEJRJoQnoYdh4T1OKRMKZ14dm//VKjRgIB4ObeExMgeDN712wR0X9oEFctCDu+owoUf7+jMJ
-	+CZE9T4Qzw0wc/1DIBS4fLDAHDN4+F8lxq1Ocpvkr/mJUjbvVJJdQvUm4EdJJo0dG5nQyA0UVhgq1
-	c0VWxLhoNS8eY1l1FO983pXpMlJkVc/rPStWMe2YKdZEuZUiZzGcq8Fc1rBG+4LV0pZ+Cx+S5Gi/D
-	biC3/32KzWQ7EL8CWipzftEiqkVeRfv6XK20fIcFJLLLKGEKE/0Yegd/Y2v0057au1WA1KSbH02QI
-	zRfvRgpheUtB94p4m4Jg==;
+	List-Owner; bh=Ypenab2kdoT/pE/jUkNpfZMlunovzelgS5HADpWOlSU=; b=q/2VvL+K0iBtdn
+	PBIg1Gk791v9kF47VRlXQt0RQLTFE+aSTkNkxjrS27q1MMUZvP01a3yEkvc2hgsWb2BUVu0hdPcuC
+	bThG/kX1/x53+DMVmMW2fu66xp7ZWAXPZOImTymFTvKrifS2bMPX3fIMaEFC9a3NHFUU1gORUoJaC
+	kaEEcRQRWYi9sUV4yzXRO9xvGzJFFf8jQiZCx+js4pAS8q95vyhklyil1N8izJwQ8/tYeId9jfZXJ
+	M6buGgTvkffAZhJzdwcJ28wjlEHHAxQJ1VPZXv0tfNPeBAtOo5cmCG+FkpVrKNWEApt3UVJ+ZkSID
+	hdRUNzH5JvpG/Vm6Gnrw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2XO-00000006yZZ-2NuS;
+	id 1xd2XO-00000006yZj-2wti;
 	Mon, 14 Dec 2026 09:40:06 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2XH-00000006yWO-3CCP
+	id 1xd2XL-00000006yYQ-40On
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:39:59 +0000
+	Mon, 14 Dec 2026 09:40:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 77C8243F99;
+	by sea.source.kernel.org (Postfix) with ESMTP id AF3EB4401B;
+	Mon, 14 Dec 2026 09:40:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCDBE1F01564;
 	Mon, 14 Dec 2026 09:39:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E441F01564;
-	Mon, 14 Dec 2026 09:39:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241199;
-	bh=AnFRXkg357YQEgd0zIPgOGvppBNEWlplC/6X6FHOMaA=;
+	s=k20260515; t=1797241203;
+	bh=Ypenab2kdoT/pE/jUkNpfZMlunovzelgS5HADpWOlSU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jdNQEP24gz3M+azyuAdlRLQ4DFTGsWRJdtXeDCLGF+6qKN/2LSan7jUGUsO6J3yXA
-	 LTsZtNpilLAdolGc/e83tGFdwSvC77zVVItyzBrXWwbEL4LG1iMDidBmAjUl2fQ+FI
-	 S0PRcbi7POYj4Gr6VYFoEqhIy+lSr/+cRZRFVpOa8By836cox6TnYm6Q+gpqoWVACd
-	 q2AI2PPGwd2/cHzEgamdk5UnZhs/kUpQExrM8JWC0yxtLnm4fBhTu7ApGtTODMGRvk
-	 Ea/3hGHzsCElh4d4wgUGIqIGBIXzo632kf2DtrcoREwuw0GtEgDtKCDuV6uMFzC6/b
-	 oNln8tAjpgHLQ==
+	b=Mp3a1fGDt8wBjeAPa4Uz0B1fv2q09Bs0dB/TpotHxGLGEBflatacrVPoyet4S45NT
+	 Tg0KAT2d+T/cKXZol20dABrjb8fcGgJ9KxkLEtqXwDDeCX0VI+dprQVfhLcuiZ+keG
+	 0PD5zgrCcIclk2qnl8L8s5O+YjHIkPH9buE5G87JkfwlDOP9e34eSJgRl0USLDCm0c
+	 qaq4woGtcN5LRjQU7obQFpa2VjATempdQYkNl1N8qeimGp9LoJJolG8BUbcIPmO31D
+	 KjUIie4clTib5VfeDcGcfGDzIGcY3EEH69T+vo7oCT+pFhcC/l+4dJ5Sb+RVSgnHfE
+	 GZRjJHPMQqrSQ==
 From: Michael Walle <mwalle@kernel.org>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -59,10 +59,11 @@ To: William Breathitt Gray <wbg@kernel.org>,
 	Long Zhao <longzhao@ambarella.com>,
 	Joseph Telaak <joseph@telaak.dev>
 Cc: linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v4 02/14] gpio: regmap: remove gpiochip before tearing down irqchip
-Date: Mon, 14 Dec 2026 10:39:10 +0100
-Message-ID: <20261214093925.367529-3-mwalle@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	Long Zhao <zl020895@163.com>
+Subject: [PATCH v4 03/14] gpio: regmap: add callbacks to handle IRQ domains
+Date: Mon, 14 Dec 2026 10:39:11 +0100
+Message-ID: <20261214093925.367529-4-mwalle@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093925.367529-1-mwalle@kernel.org>
 References: <20261214093925.367529-1-mwalle@kernel.org>
@@ -87,47 +88,144 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Long Zhao <longzhao@ambarella.com>
+At the moment, an IRQ domain is attached via config->irq_domain.
+This means, that it has to be created before the gpio_regmap_register()
+call. The callbacks of the IRQ domain might use the gpio_regmap_*_irq()
+functions. Consumers can already use the domain as soon as it is
+created and this creates a small window where the callbacks dereference
+a NULL pointer.
 
-gpiochip_remove() calls acpi_gpiochip_free_interrupts() and
-gpiod_free_irqs(). Both still need the irq domain.
-regmap_del_irq_chip() removes that domain, so remove the
-gpiochip first.
+To fix this, create a new create_irq_domain() callback, that is called
+after the gpio_chip is added.
 
-Fixes: 553b75d4bfe9 ("gpio: regmap: Allow to allocate regmap-irq device")
-Signed-off-by: Long Zhao <longzhao@ambarella.com>
+Also add a remove_irq_domain() callback, which is called after the
+gpio_chip is removed and before the gpio_regmap is freed. It is supposed
+to dispose the IRQ mappings and remove the domain.
+
+Also ordering of the resources matter, so we forbid any device managed
+resource handling. Any resources allocated in the create_irq_domain()
+callback has to be freed manually in the remove_irq_domain() callback.
+
 Signed-off-by: Michael Walle <mwalle@kernel.org>
+Tested-by: Joseph Telaak <joseph@telaak.dev>
+Tested-by: Petar Stepanovic <pstepanovic@axiado.com>
+Tested-by: Long Zhao <zl020895@163.com>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/gpio/gpio-regmap.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-regmap.c  | 30 ++++++++++++++++++++++++++++--
+ include/linux/gpio/regmap.h | 15 ++++++++++++++-
+ 2 files changed, 42 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-index 65e87177baf0..c04b79da5cdb 100644
+index c04b79da5cdb..bda0bc572e3e 100644
 --- a/drivers/gpio/gpio-regmap.c
 +++ b/drivers/gpio/gpio-regmap.c
-@@ -593,12 +593,19 @@ EXPORT_SYMBOL_GPL(gpio_regmap_register);
-  */
- void gpio_regmap_unregister(struct gpio_regmap *gpio)
- {
-+	/*
-+	 * gpiochip_remove() runs acpi_gpiochip_free_interrupts() and
-+	 * gpiod_free_irqs(). Both still need the irq domain.
-+	 * regmap_del_irq_chip() removes that domain, so remove the
-+	 * gpiochip first.
-+	 */
-+	gpiochip_remove(&gpio->gpio_chip);
+@@ -39,6 +39,9 @@ struct gpio_regmap {
+ 	unsigned long *fixed_direction_mask;
+ 	unsigned long *fixed_direction_output;
+ 
++	/* create_irq_domain() is only used during .probe() */
++	void (*remove_irq_domain)(struct gpio_regmap *gpio);
++
+ #ifdef CONFIG_REGMAP_IRQ
+ 	int regmap_irq_line;
+ 	struct regmap_irq_chip_data *irq_chip_data;
+@@ -454,6 +457,14 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
+ 	if (config->reg_dir_out_base && config->reg_dir_in_base)
+ 		return ERR_PTR(-EINVAL);
+ 
++	/* there is only one way to provide an IRQ domain */
++	if (config->create_irq_domain && config->irq_domain)
++		return ERR_PTR(-EINVAL);
++#ifdef CONFIG_REGMAP_IRQ
++	if (config->create_irq_domain && config->regmap_irq_chip)
++		return ERR_PTR(-EINVAL);
++#endif
++
+ 	gpio = kzalloc_obj(*gpio);
+ 	if (!gpio)
+ 		return ERR_PTR(-ENOMEM);
+@@ -545,6 +556,16 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
+ 	if (ret < 0)
+ 		goto err_free_bitmap_output;
+ 
++	irq_domain = config->irq_domain;
++
++	if (config->create_irq_domain) {
++		irq_domain = config->create_irq_domain(gpio);
++		ret = PTR_ERR_OR_ZERO(irq_domain);
++		if (ret)
++			goto err_remove_gpiochip;
++		gpio->remove_irq_domain = config->remove_irq_domain;
++	}
++
+ #ifdef CONFIG_REGMAP_IRQ
+ 	if (config->regmap_irq_chip) {
+ 		gpio->regmap_irq_line = config->regmap_irq_line;
+@@ -558,9 +579,8 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
+ 			goto err_remove_gpiochip;
+ 
+ 		irq_domain = regmap_irq_get_domain(gpio->irq_chip_data);
+-	} else
++	}
+ #endif
+-	irq_domain = config->irq_domain;
+ 
+ 	if (irq_domain) {
+ 		ret = gpiochip_irqchip_add_domain(chip, irq_domain);
+@@ -573,6 +593,9 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
+ err_remove_gpiochip:
+ 	gpiochip_remove(chip);
+ 
++	if (gpio->remove_irq_domain)
++		gpio->remove_irq_domain(gpio);
 +
  #ifdef CONFIG_REGMAP_IRQ
  	if (gpio->irq_chip_data)
  		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
- #endif
+@@ -601,6 +624,9 @@ void gpio_regmap_unregister(struct gpio_regmap *gpio)
+ 	 */
+ 	gpiochip_remove(&gpio->gpio_chip);
  
--	gpiochip_remove(&gpio->gpio_chip);
- 	bitmap_free(gpio->fixed_direction_output);
- 	bitmap_free(gpio->fixed_direction_mask);
- 	kfree(gpio);
++	if (gpio->remove_irq_domain)
++		gpio->remove_irq_domain(gpio);
++
+ #ifdef CONFIG_REGMAP_IRQ
+ 	if (gpio->irq_chip_data)
+ 		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
+diff --git a/include/linux/gpio/regmap.h b/include/linux/gpio/regmap.h
+index 6fe0877717cb..dee5f8d2c48c 100644
+--- a/include/linux/gpio/regmap.h
++++ b/include/linux/gpio/regmap.h
+@@ -62,7 +62,18 @@ enum gpio_regmap_operation {
+  *			same type, dat, set, etc) are not consecutive.
+  * @ngpio_per_reg:	(Optional) Number of GPIOs per register
+  * @irq_domain:		(Optional) IRQ domain if the controller is
+- *			interrupt-capable
++ *			interrupt-capable. Cannot be used together with the
++ *			gpio_regmap_*_irq() callbacks. Use @create_irq_domain
++ *			instead.
++ * @create_irq_domain:	(Optional) Callback to create the IRQ domain in the
++ *			controller driver. Called after the gpio_chip is added
++ *			so the gpio_regmap_*_irq() have a valid gpio_regmap
++ *			pointer. Do NOT use any resource managed allocations in
++ *			this callback.
++ *			Mutually exclusive with @irq_domain and @regmap_irq_chip.
++ * @remove_irq_domain:	(Optional) Callback to remove the IRQ domain created in
++ *			the .create_irq_domain() callback. Dispose any IRQ
++ *			mappings, remove the IRQ domain and free any resources.
+  * @fixed_direction_mask:
+  *			(Optional) Bitmap representing the GPIO lines that
+  *			make use of the @fixed_direction_output list to
+@@ -133,6 +144,8 @@ struct gpio_regmap_config {
+ 	int reg_stride;
+ 	int ngpio_per_reg;
+ 	struct irq_domain *irq_domain;
++	struct irq_domain *(*create_irq_domain)(struct gpio_regmap *gpio);
++	void (*remove_irq_domain)(struct gpio_regmap *gpio);
+ 	unsigned long *fixed_direction_mask;
+ 	unsigned long *fixed_direction_output;
+ 
 -- 
 2.47.3
 
