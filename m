@@ -2,72 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CC5606A680
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A85606A6AC
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=furTONpm;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aCbbVtMc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zjCagYlO;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=F+DIclSd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bSfiWHKvU0s/tTaLeeRDQC1YGn1V2tqTrG1vuwoyMgg=; b=furTONpmm2UuB7
-	UAxwZBiPSoqRR2JuP6XYup98IPRRqSIXH8TWrIFjL3rysnbwK+QplpusM8MZbCQXHvTVPcrYr0quO
-	hsbfl8iOWE9XEKEWZk32dveTHBkvuvpvjqQw20eJ7gQYN8ydsS6VIZm0I+48QRi7x++VYFpNJPqHF
-	FOKGRs1eYNQDSKH6THhYPivy08TIuJgZpws7JHD6UzPUMLlCPcZ62xJWknQGxy33Er32H7IbF8mmx
-	O08IsiRBD06CVROhS4/3Z24rjDsuTN5l95pv5WhEdncVilwuUIo5izRvxgF7GULKU75b+eFpvJk0v
-	7ndNPcLMgKQ+46srAKnQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=3y8YZoxYxVKzJtKwDQByqxmBSfaJNN1Xu9OYH3MRczc=; b=zjCagYlOj4yook/Ms+l6CqiH90
+	8pnQNndGlDnxw3O/OUpjQc2JhpoTJcpf7rN2EwugCuujHsFe6u/d8jexaJ/UnmFAG/qSEnIX1IWqC
+	rWzN7qT2nG+GuwQbrZl1/+/PjJJB1LtiIuW7ghA9vo90z0Mrnhxw0rAJKAaas32M2NXlsnl70tH81
+	vn052SHduTsr6VCNZc3HeiNAtBaYAKdKvPH+BmFD+6IcNh2+PVZFWd6PdSsg6b9dydotaHympQBZv
+	bGTbSjq5Cxd//LLnOiGV6IKfOJCb+n9Ov4tofEHVL4mEvCaudhUtiRv1ScYsr7H5b6r1SI+pym352
+	CSs4vpZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5Zv-00000007Xey-0r7D;
-	Mon, 14 Dec 2026 12:54:55 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xd5an-00000007Xxs-2DKc;
+	Mon, 14 Dec 2026 12:55:49 +0000
+Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5Zs-00000007XeP-1IPn;
-	Mon, 14 Dec 2026 12:54:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797252889;
-	bh=JoRaBq9a95phrnboD8rtOMU4ySink3Tk95tmc/r4oME=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=aCbbVtMcKArFTFQoMX3gzN2kQr7V/WbKZCgBfAM+lZCfO4n1B+Lv2hht6hbLbXYRS
-	 lZ9gL80BKhYii8zUa9X/pFlMcnhz3jHdhMwr66OtACEeD24l/9JjaItStGkDXfG2n3
-	 eRRv2nasGzmS0uJNEq0OOWPHIgsiiL3ebewTFTUrkLGNpctKBtdC92wpkeF2D9r4gv
-	 JOkShIw/9HYOIrNXm1vuxAsRCvsmkLhaG2ULnjw7ppOdzhhjgwXCRy89SpTmM1/oYD
-	 3WXQNOZvGOTiDulcC1KQ45Yn+ouO/TQrxp4vghjanL9OwwA7AH6AAAu3gUX7h4qlA0
-	 Ugczmi9tApIFQ==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 632DE17E04C7;
-	Mon, 14 Dec 2026 13:54:49 +0100 (CET)
-Message-ID: <baa6f2ca-42ce-4356-b2cc-b446045fd7cf@collabora.com>
-Date: Mon, 14 Dec 2026 13:54:48 +0100
+	id 1xd5aj-00000007Xu1-2OEZ
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 12:55:48 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=3y8YZoxYxVKzJtKwDQByqxmBSfaJNN1Xu9OYH3MRczc=;
+	b=F+DIclSdW2gAVhz0e9d8rlSKqN6NMxXopvDR5tiDPfzjCTQ8g5C1dqvKqJG51QwXzsRAoTrrY
+	o0li9T/urLgwyMFoUGyzh5ekeC1YQigNrPyNuF79AQq9W+zkXmX4hDHfRfUZV1Phkt+oQe7KYnY
+	htxMJqXo6SsAAwliMo6HPhc=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vq6sxdz1K9C2;
+	Mon, 14 Dec 2026 20:54:11 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 21EEA40586;
+	Mon, 14 Dec 2026 20:55:43 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 20:55:42 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
+	<fenghuay@nvidia.com>, <tony.luck@intel.com>, <Dave.Martin@arm.com>,
+	<babu.moger@amd.com>, <fustini@kernel.org>, <x86@kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH v11 6/9] arm_mpam: Identify the non-aliasing controls
+Date: Mon, 14 Dec 2026 20:55:45 +0800
+Message-ID: <20261214125548.532139-8-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214125548.532139-1-ruanjinjie@huawei.com>
+References: <20261214125548.532139-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 2/2] regulator: Add support for MediaTek MT6373 SPMI
- PMIC Regulators
-To: Mark Brown <broonie@kernel.org>
-Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, matthias.bgg@gmail.com, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
-References: <20261210101219.9931-1-angelogioacchino.delregno@collabora.com>
- <20261210101219.9931-3-angelogioacchino.delregno@collabora.com>
- <179691144690.176092.17471848872421729253.b4-review@b4>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <179691144690.176092.17471848872421729253.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_045452_534678_BC94F5E4 
-X-CRM114-Status: GOOD (  24.07  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_045546_954514_69DDCF70 
+X-CRM114-Status: GOOD (  12.17  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,127 +78,78 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 15:04, Mark Brown wrote:
->> Add a driver for the regulators found on the MediaTek MT6373 PMIC,
->> fully controlled by SPMI interface.
->> This PMIC regulates voltage with input range of 2.6-5.0V, and features
->> 10 buck converters and 21 LDOs.
->>
->> This PMIC is usually found on board designs using the MT6991 or
->> MT8196 SoC, in combination with the MT6363 PMIC.
->>
->> Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
->> ---
->>   drivers/regulator/Kconfig                  |  10 +
->>   drivers/regulator/Makefile                 |   1 +
->>   drivers/regulator/mt6373-regulator.c       | 759 +++++++++++++++++++++
->>   include/linux/regulator/mt6373-regulator.h | 155 +++++
->>   4 files changed, 925 insertions(+)
->>   create mode 100644 drivers/regulator/mt6373-regulator.c
->>   create mode 100644 include/linux/regulator/mt6373-regulator.h
->>
->> diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
->> index 390d109ad932..b5eef6aab6ef 100644
->> --- a/drivers/regulator/Kconfig
->> +++ b/drivers/regulator/Kconfig
->> @@ -1014,6 +1014,16 @@ config REGULATOR_MT6370
->>   	  This driver supports the control for DisplayBias voltages and one
->>   	  general purpose LDO which is commonly used to drive the vibrator.
->>   
->> +config REGULATOR_MT6373
->> +	tristate "MT6373 SPMI PMIC regulator driver"
->> +	depends on SPMI
->> +	select REGMAP_SPMI
-> 
-> You also need IRQ_DOMIN for irq_create_fwspec_mapping() and
-> irq_find_host().
+A non-aliasing control can't be presented by writing the same value to
+several PARTIDs, because its value is additive. This will be used to
+decide whether the extra request PARTIDs can be used for monitoring.
 
-Whoops. Right.
+A control that aliases shares the resource, so the same value in each
+PARTID keeps its meaning. PARTIDs that narrow onto one internal PARTID
+are configured as one.
 
-> 
->> +static inline unsigned int mt6373_map_mode(unsigned int mode)
->> +{
->> +	switch (mode) {
->> +	case MT6373_REGULATOR_MODE_NORMAL:
->> +		return REGULATOR_MODE_NORMAL;
->> +	case MT6373_REGULATOR_MODE_FCCM:
->> +		return REGULATOR_MODE_FAST;
->> +	case MT6373_REGULATOR_MODE_LP:
->> +		return REGULATOR_MODE_IDLE;
->> +	case MT6373_REGULATOR_MODE_ULP:
->> +		return REGULATOR_MODE_STANDBY;
-> 
-> set_mode() doesn't implement _STANDBY?
-> 
+Cc: James Morse <james.morse@arm.com>
+Cc: Ben Horgan <ben.horgan@arm.com>
+Cc: Reinette Chatre <reinette.chatre@intel.com>
+Cc: Fenghua Yu <fenghuay@nvidia.com>
+Suggested-by: James Morse <james.morse@arm.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+v10 -> v11:
+- Record why priority is an aliasing control with the spec references
+  (IHI 0099 9.6.15 and 5.2.10), and why proportional stride is not
+  (v8 review).
+---
+ drivers/resctrl/mpam_internal.h | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-I forgot to remove it, thanks - initial plan was to support that but then I
-realized that I don't actually have enough information to confidently enable
-support for that, so... removed in v14 - both here and in bindings.
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index 4873baf581de..40742634ac42 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -277,6 +277,35 @@ struct mpam_props {
+ #define mpam_set_feature(_feat, x)	__set_bit(_feat, (x)->features)
+ #define mpam_clear_feature(_feat, x)	__clear_bit(_feat, (x)->features)
+ 
++/*
++ * A non-aliasing control (e.g. a cache capacity) can't be presented by
++ * writing the same value to several PARTIDs: its value is additive, two 50%
++ * values add up to 100%. An aliasing control (e.g. a cache portion bitmap)
++ * shares the resource, so the same value written to each PARTID keeps its
++ * meaning.
++ *
++ * Priority is aliasing: MPAMCFG_PRI holds a priority value applied to the
++ * requests attributed to the selected PARTID (IHI 0099 9.6.15). Priority
++ * resolves conflicting requests but "does not directly affect the allocation
++ * of memory system resources" (5.2.10), so two request PARTIDs with the same
++ * priority are peers. Writing the same priority to every request PARTID of a
++ * control group doesn't make the group's requests any more important than
++ * one PARTID with that priority.
++ * Proportional stride is not aliasing: it divides bandwidth between the
++ * PARTIDs, so duplicating a stride changes each PARTID's share.
++ */
++static inline bool
++mpam_props_has_non_aliasing_controls(const struct mpam_props *props)
++{
++	return mpam_has_feature(mpam_feat_mbw_max, props) ||
++	       mpam_has_feature(mpam_feat_mbw_min, props) ||
++	       mpam_has_feature(mpam_feat_mbw_prop, props) ||
++	       mpam_has_feature(mpam_feat_cmax_cmax, props) ||
++	       mpam_has_feature(mpam_feat_cmax_cmin, props) ||
++	       mpam_has_feature(mpam_feat_cmax_cassoc, props) ||
++	       mpam_has_feature(mpam_feat_cmax_softlim, props);
++}
++
+ /* Workaround bits for msc->quirks */
+ enum mpam_device_quirks {
+ 	T241_SCRUB_SHADOW_REGS,
+-- 
+2.34.1
 
->> +static int mt6373_vmch_eint_enable(struct regulator_dev *rdev)
->> +{
->> +	const struct regulator_desc *rdesc = rdev->desc;
->> +	int ret;
->> +
->> +	/* Handle pulldown/pullup here as this needs to be set before power enable */
->> +	ret = regmap_update_bits(rdev->regmap,
->> +				 MT6373_PMIC_RG_LDO_VMCH_EINT_ADDR,
->> +				 MT6373_PMIC_RG_LDO_VMCH_EINT_POL_BIT,
->> +				 rdev->constraints->pull_down ?
->> +				 MT6373_PMIC_RG_LDO_VMCH_EINT_POL_BIT : 0);
-> 
-> This looks like it's setting an interrupt polarity - why is that keyed
-> off a pull down?
-> 
-
-Because I genuinely thought that this was controlling regulator pull down, but
-thanks for spotting that because, upon further inspection, that register write
-was here to fixup a wrong register default value.
-
-Besides, this regulator being documented in the datasheet as the one for vmmc
-that also controls detection (internally to the pmic) and being used as such in
-all of the smartphones, chromebook and genio boards makes it safe to apply the
-correct default polarity bit unconditionally - and I'll do just that.
-
-Sorry about the overlook.
-
->> +static int mt6373_buck_write_secure(struct regmap *map, u16 reg, u16 mask, u16 val)
->> +{
->> +	u16 key;
-> 
-> This isn't used, it should warn and fail to build.
-> 
-
-Yeah, locally it doesn't fail to build - but I missed that, fixed for v14.
-
->> +static int mt6373_set_ocp(struct regulator_dev *rdev, int lim, int severity, bool enable)
->> +{
->> +	struct mt6373_regulator_info *info = rdev_get_drvdata(rdev);
->> +
->> +	/* MT6373 supports only enabling protection and does not support limits */
->> +	if (lim || severity != REGULATOR_SEVERITY_PROT || !enable)
->> +		return -EINVAL;
-> 
-> -EOPNOTSUPP
-> 
->> +static const struct of_device_id mt6373_regulator_match[] = {
->> +	{ .compatible = "mediatek,mt6373-regulator" },
->> +	{ /* sentinel */ }
->> +};
-> 
-> MODULE_DEVICE_TABLE()
-> 
-
-Both also fixed for v14.
-
-Thanks,
-Angelo
 
