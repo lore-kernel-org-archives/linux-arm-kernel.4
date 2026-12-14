@@ -2,66 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AD5606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:26:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E16606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4FQwZRtS;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=VGSzRWAy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xu60kBG+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPUgKhEF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XJi+Xea5GBLR6ad+QfdbcoHeQ7oODRZ+GBOJqblMasI=; b=4FQwZRtS9CT4PfS222KCTY880+
-	mSXFp0c3oT6QLwVASb2ndqDgoFJXLNbRvWnZytoKBtlOmil20AivZ1W6euB3enmM1AcBggGr4+UZ/
-	nBnZ/ToqAHF9Kvzm050ackVmUP0w8F/2iYPL8sdLgs2gE4H7P5SpUlE5u7w6g9ijKc7RkaLQhpRjG
-	Qt4FNGLFkXujlxrsJqyqNbXulLc210IZZxqGlJ9n/9/4o5rQpWl/mnsdb4+dPsM5tyyfrDwZ93qP1
-	PLBsmDSkN4sn1tyURkQBSS5cSMe7iccJUjxeZTmSy/WUA+zKIRTrDT7pvqt7uzBl6J0h6SC5Ackn1
-	umjIeWRQ==;
+	bh=GHjl31XMheO1tsQ2gNI9LmFBH/Lj9/Ye9kPKci3AB5E=; b=Xu60kBG+DQeeFqq1TMauy49qaa
+	+hxAPeZYUeqpMkuznXveRAYWlnXiToETkr/sejHWsDI+KKO9xxRDrZFSznN3zw9BjyBa/vL808OXB
+	PPTr3mvGIta1Rp85rp253MDrqHVE45/+D4IYDGKhqo9hhPVXdCNi/RQH5L6/SsrCcsGeXvlPienBN
+	9jyUv/6hKCM63y+WcZ8GYMrE8XbhaqA5d6MdTIe6kAJQd5+MiZbUCSGDQwqYCuEh5+cj2hajBSceZ
+	+YRsASBeUNZwoeNjx1nHc0a3q8hUzEh54mNlYZ1YCvpYIXrAUvt8ZtZEqr8LBavcsBXG5gfNk4rgw
+	rc1fmsCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd587-00000007TCh-2f8I;
-	Mon, 14 Dec 2026 12:26:11 +0000
-Received: from sender5-op-o14.zoho.com ([165.173.182.14])
+	id 1xd58g-00000007TNG-0JZg;
+	Mon, 14 Dec 2026 12:26:46 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd585-00000007TBi-2qoY;
-	Mon, 14 Dec 2026 12:26:11 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797251162; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=CEwNI6Wqtjtzgm2KQLcTOCyBkPl50XA0osL5nnyMjh1JURTkGFclmkdfXoEgk9TW55q8qH0BEKiY7SM6SaGroXZTRLzrOoFofaNZxTZHzx6BzZrKaBT3iLymd7bCIpUS+rthfgBwaTxk1t8uOSk3yLs6oUeuA9o+mE4D5h94YJ4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797251162; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XJi+Xea5GBLR6ad+QfdbcoHeQ7oODRZ+GBOJqblMasI=; 
-	b=b05r/Unjeuj5PEG9g/5lk/1n9WWqkRS4rhW7Q463KQaIy9AGpMvL1Nhr+T5v0ibDqn5GRe5DSS+kmO7eYYmif0bXXHeSZxWCVbBVOFfvZ1gU1xGLkgbdk7CSBc2kiFUfN+aPHKfjg//bu9Wf82NNLL3O+eh1xvb51aF1EV3cETc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=VGSzRWAyeIyWulPAEgfoR8/VYSQcEqtqZgXklZ0KIBcIja93j/5IeH5usT2TCa3AAwXRZvCMwsumTn+J3uIGNu4hlFAxvW+etTJiN73BZeljJF2OTtNlE2CoHRK42H9Vu+VfKRLdFv7/itAjqVSsXU6/FWsnf/xsWgbt9RJ1OSQ=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=XJi+Xea5GBLR6ad+QfdbcoHeQ7oODRZ+GBOJqblMasI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797251159762988.5825279971237;
-	Mon, 14 Dec 2026 04:25:59 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- venkat.yadlapati@yahoo.com
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Subject: Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
-Date: Mon, 14 Dec 2026 13:25:54 +0100
-Message-ID: <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
-In-Reply-To: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
-References: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
+	id 1xd58e-00000007TMm-0fhJ
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 12:26:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 383F260224;
+	Mon, 14 Dec 2026 12:26:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1F21F00936;
+	Mon, 14 Dec 2026 12:26:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797251202;
+	bh=GHjl31XMheO1tsQ2gNI9LmFBH/Lj9/Ye9kPKci3AB5E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dPUgKhEFo1gT38HZnSNUg8OOowkIapM3qjaIwaEE0W6x6Qpl7CNrM5P3L27gRtKQ8
+	 fKGg4f8mlXF+SVNDq8xg/xLNId+218PsIvw+gA4XcQSJ7OM2FUlweCDkz9nkY/vx/y
+	 eYkDIEr/NV11zN9ypZBCScmVBXcicZhCvjiq7aZ32MPR9rhtYkw5iLxSa/TuMQl2E2
+	 7qdaMLC0oDXA6v9Me/YI9dvZqiQV1gL4VHUpG7XQYId0nIV6hO8wE3HLaCrWK/63Ns
+	 5FAQTgtqWWTp/FVUk9qUnorJ+c4g6NCDRFdhNZzTzp9W5Iqo6zktYgxZNlqVT5KlJV
+	 nUeM59vrHjV5A==
+Date: Mon, 14 Dec 2026 13:26:39 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: "Thakkar, Devarsh" <devarsht@ti.com>
+Cc: Javier Martinez Canillas <javierm@redhat.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	"Menon, Nishanth" <nm@ti.com>, "Raghavendra, Vignesh" <vigneshr@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, 
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, LiangCheng Wang <zaq14760@gmail.com>, 
+	"SAHU, JEEVAN KUMAR" <j-sahu@ti.com>, "Hegde, Yogesh" <y-hegde@ti.com>, 
+	"Sadik, Shaik Mahammed" <s-sadik@ti.com>, "Bajjuri, Praneeth" <praneeth@ti.com>
+Subject: Re: [PATCH v3 00/14] Add DRM driver for Solomon SSD16xx e-paper
+ display controllers
+Message-ID: <ax-zZGuTCiZkyrHR@houat>
+References: <20261019213726.4145532-1-devarsht@ti.com>
+ <xlv1o6bweu88.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ <avMWcdpHuf8CX41p@houat>
+ <ff738606-0ca7-44d9-8389-43bafd624b9e@ti.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_042609_782236_60438A07 
-X-CRM114-Status: GOOD (  21.97  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="yixk55pbflpeu7mp"
+Content-Disposition: inline
+In-Reply-To: <ff738606-0ca7-44d9-8389-43bafd624b9e@ti.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,75 +81,175 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, 13 December 2026 09:32:48 Central European Standard Time Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> The nvmem device is registered with a size of 4 bytes, but its only cell,
-> the shader present mask, is at offset 0xd8 of the shared memory. The
-> nvmem core then refuses to read the cell with -ERANGE.
 
-I don't see how this worked for me but wouldn't work for you, so
-I'm pretty sure the difference here is that your DT is doing
-something differently.
+--yixk55pbflpeu7mp
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v3 00/14] Add DRM driver for Solomon SSD16xx e-paper
+ display controllers
+MIME-Version: 1.0
 
-Plus, I don't see how you can get -ERANGE from a read from the
-nvmem cell. nvmem_reg_read and its children don't have it,
-and I don't see it in its parents either, e.g. nvmem_device_read.
+On Thu, Nov 19, 2026 at 05:23:58PM +0000, Thakkar, Devarsh wrote:
+> Hi Maxime, Javier,
+>=20
+> On 11/10/2026 6:35 PM, Maxime Ripard wrote:
+> > On Tue, Nov 10, 2026 at 01:39:19PM +0100, Javier Martinez Canillas wrot=
+e:
+> >> Devarsh Thakkar <devarsht@ti.com> writes:
+> >>
+> >> Hello Devarsh,
+>=20
+> [...]
+>=20
+> >>
+> >> [...]
+> >>
+> >>>   drm/solomon: ssd16xx: Expose refresh mode as plane property
+> >>>   drm/solomon: ssd16xx: Expose color mode as plane property
+> >>>   drm/solomon: ssd16xx: Expose session management as plane properties
+> >>
+> >> There is a fundmental issue with these 3 patches. They are adding cust=
+om
+> >> device-specific plane properties, but the KMS/DRM subsystem requires a=
+ll
+> >> KMS properties to be generic and standardized:
+> >>
+> >> https://docs.kernel.org/gpu/drm-kms.html#requirements
+> >=20
+> > And with an established open-source project using it.
+> >=20
+>=20
+> Thanks for the review, and agreed on the requirements. I will drop
+> the three property patches from v4 and use fixed per-panel defaults,
+> so v4 adds no new uAPI.
+>=20
+> I would also like your guidance on how to make these properties generic,
+> in particular on the open-source user-space requirement.
 
-So please elaborate what's going on here, because currently this
-looks like a sensible-sounding but incorrect change.
+The opensource user-space requirement is not only for generic
+properties, it's for any property.
 
-> 
-> Make the nvmem device cover the shared memory, as its read callback
-> already expects.
-> 
-> Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_present as nvmem cell")
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
-> The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem device,
-> so panthor's read of it fails with -ERANGE.
-> 
-> Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
-> 
-> I used an LLM-based coding assistant to help write and split this patch.
-> I reviewed every change and tested it on the OnePlus Pad.
-> ---
->  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-> index a52e71b3912a..e6e4be81016c 100644
-> --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-> +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-> @@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
->  	config.dev = dev;
->  	config.read_only = true;
->  	config.priv = mfg;
-> -	config.size = 4;
-> +	config.size = mfg->shared_mem_size;
->  	config.word_size = 4;
->  
->  	nvdev = devm_nvmem_register(dev, &config);
-> 
-> ---
-> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-> change-id: 20261213-aries-mfg-nvmem-b155050b80d4
-> 
-> Best regards,
-> --  
-> Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> 
-> 
+> To my knowledge, no display server or compositor targets e-paper today.
+> Users write standalone applications that drive the panel through KMS,
+> and ours are being built on LVGL [1], an MIT-licensed embedded GUI
+> library. I see that its upstream DRM backend already uses atomic commits
+> and sets plane and CRTC properties, so supporting a generic e-paper
+> property there should be feasible.
+>=20
+>   1. Would support in the upstream LVGL DRM backend be an acceptable
+>      open-source user?
 
+You probably might not like it, but I don't think a library would be
+enough here. To draw a parallel, we're not asking for QT or GTK PRs,
+we're asking for KWin or Mutter PRs. It's really about where the logic
+to use that property fully is, and it probably won't be in a library.
 
+It's also some kind of a grey area, so it's a discussion worth having I
+think, and I wouldn't consider my sole opinion here final.
 
+>   2. Would a generic e-paper refresh mode property, created by a
+>      core helper and decoded by the core, be acceptable in principle?
+>      I would start with the refresh mode alone.
 
+It's pretty much the same discussion. If we have some user-space
+software driving it, on principle, it would be totally ok for me.
+
+>   3. Would a CRTC property be the right object? A refresh drives
+>      the whole panel with one waveform after the planes are composed,
+>      so with more than one plane a per-plane mode could conflict
+>      within one commit? Though in general i have seen single plane
+> epaper panels only.
+>=20
+> Some background: I should have mentioned in the commit messages that
+> we brought up this topic at this year's Display Next Hackfest too, where
+> I presented on e-paper refresh modes and how parts of them could be
+> generalized in a common helper.
+
+Has it been recorded? Every time I had to discuss epaper over the years,
+I was feeling uneasy because it looks like it's completely different
+=66rom an operation pov, and I have a hard time wrapping my head around
+what it would mean exactly, and how it could break every user-space not
+specifically meant for it.
+
+> Similar to drm_crtc_create_scaling_filter_property(), we can create
+> a helper the driver passes a default and the modes its panel supports,
+>=20
+>         drm_crtc_create_epaper_refresh_property(crtc,
+>                         DRM_EPAPER_REFRESH_PARTIAL,  /* default */
+>                         BIT(DRM_EPAPER_REFRESH_PARTIAL) |
+>                         BIT(DRM_EPAPER_REFRESH_FULL) |
+>                         BIT(DRM_EPAPER_REFRESH_FAST));
+>=20
+> and the core creates an "epaper_refresh" enum property limited to
+> those modes, and decodes it into the CRTC state, as it does for
+> the scaling filter property today.
+>=20
+> I have since written up an update of those slides in [2]. It goes
+> through each v3 property and its use cases, and covers which ones we
+> think can be generic and which should stay driver internal at least for
+> now. To summarize, for now the generic candidates are as below:
+>=20
+>   - refresh mode per update (partial / full / fast); the driver
+>     declares the subset its panel supports
+>   - refresh mode for the first frame of a new DRM master
+>   - clearing the panel when a new master opens, when it closes
+>     (including a crash), and on CRTC disable. A bistable panel
+>     otherwise keeps the last image.
+>=20
+> These depend on the application rather than the panel. For example,
+> a boarding-pass kiosk must erase the passenger's details on exit,
+> while a conference badge should keep the name shown.
+>=20
+> I see similar choices exist outside SSD16xx, so in future if new epaper
+> drivers are added they may benefit with these generic properties too.
+>=20
+> For e.g., The Waveshare reference drivers have separate full / fast /
+> partial update calls [3], and NXP's downstream EPDC driver takes a
+> waveform and a partial / full mode with each update [4]. The out-of-tree
+> rockchip_ebc driver uses partial updates for each frame and a global
+> refresh otherwise, and the PineNote tree adds a private ioctl to request
+> one global refresh [5].
+>=20
+> Could you please share your opinion on this ?
+
+Yeah... it's exactly what I was saying above :)
+
+For the refresh rate itself, it doesn't look that different from VRR.
+And for the Image on DPMS off, I wonder if we couldn't tie that into the
+panel self-refresh infrastructure which sounds somewhat similar.
+
+The first frame of a session case, the image when a new app starts have
+always been handled by the compositor so far in KMS, and I don't see a
+reason to change that.
+
+For the image after the app exists, we always had the expectation that
+the session would close and the device would be disabled in KMS.
+
+I guess part of that issue is that you don't have a compositor that
+always run, and maybe that's your issue right there. Having one always
+running would solve both of these issues.
+
+Maxime
+
+--yixk55pbflpeu7mp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCax/geAAKCRAnX84Zoj2+
+djQXAX4wIEN/MB0QsMMBPdyQocecwc6nEuWq1KDYsJAuJflXNr3GTrELdimNbTYm
+6pDShC0Bf2vS2SVVJstKkWwH+c1iqM2XGpKB7jUwhb9TqQDNR7NttZJJBllWzpHC
+WtvjoMx+HQ==
+=6OU5
+-----END PGP SIGNATURE-----
+
+--yixk55pbflpeu7mp--
 
