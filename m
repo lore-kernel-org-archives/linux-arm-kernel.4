@@ -2,62 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85EB606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:08:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C796606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:08:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d2y+rPN6;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GyiZmqS2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pv1IapI0;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=DF48O35P
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ymID8oqHCFAIWyYfqk6ucVD1Jsgmc6jMBtt8WzDyRFw=; b=d2y+rPN6D6fEdjflHA5/zpssy0
-	mukKDHDCHRBFlr9t2LxxOTuvXQoXkLiGrBXAozicYVfUU38NbLagcXNvW5hAqABLuy3v1HGVgaX8F
-	Jf1lwrYoAapLvODkPNFHg7nQdPrGYddph47GvlwIukgfSRtuL9JfJoaxXPDm/v9oITR1uz3k7N6ag
-	jWRsjF+fGrrk3K7VLDxtSxHGLM4yBz5H+CAAA3A3gTn6xMHJ881UQpPtvHowE0zUR32yAjXeWjmU2
-	H0hgjBMltmjyFIoXK6OX5iRkFDz+g8bRYkKxwVortGcAa7SILOI7o8Sl6bsLccQ8PCBKjwdYGgft5
-	GaBBqgdg==;
+	bh=JzqLcSONZtsYsifm6CkmJv5E0npeYifoJWE8da3A6ZA=; b=Pv1IapI0EX2NaounFEHBmcDYWT
+	QRg84ozowOmUZR3HPLT6Pnyen9z6N/+gHTdGc3971anmYLn9wrPmj0DpNekZTIQIYyzi7AkTp0ITX
+	/EKvVsLj1WNO3q2hIhUXGa022uVrX7dQnJhcMhjU4JF2LDA5k+8FYu1WUptdqfZ+sKhz8J5UnEww8
+	ErsnmVm4NvCLMlYCbQ7t5PbJfBZnTDXvz08ifHlhdeZiropV3mPtQoRwglXMvz5pQofQf5lpou3FV
+	X4ny91Y5Kxr8U0xh09vTDBBP8+uTHIWvdRasi9ToKkjghP2eaL2zFeb/YdBOSjZ9xGQA3FYBwt9/M
+	xGexgVHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7ex-00000007ykI-2f3V;
-	Mon, 14 Dec 2026 15:08:15 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7eu-00000007yhN-0HKr
+	id 1xd7fD-00000007yvj-3ptt;
+	Mon, 14 Dec 2026 15:08:31 +0000
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd7ev-00000007ygM-2E1w
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:08:13 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C1905143D;
-	Mon, 14 Dec 2026 07:08:08 -0800 (PST)
-Received: from e142021.fritz.box (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0323E3F632;
-	Mon, 14 Dec 2026 07:08:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797260891; bh=eXLo4l00IuxcldPkqFxylRH7Wps8yF41ZAkJADgaRHA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GyiZmqS2fSx43lkp7PJWoKJSsIEahyKoYgV2fonE6M5Kn5zTU3Pt3peOf5KP38E76
-	 5IJp8oi3pfJqYWc0Yi/KT1QNx5d1gmjjPnvKGJ0S53Ag0HXiPi8TiGvmBoTYVQRkz7
-	 OrVaPwbnkt84e3q1Am51mtKJdkq/VDHPbRP8tpyA=
-From: Andre Przywara <andre.przywara@arm.com>
-To: Mark Rutland <mark.rutland@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>
-Subject: [PATCH v6 6/6] firmware: smccc: lfa: add sysfs ABI documentation
-Date: Mon, 14 Dec 2026 16:07:33 +0100
-Message-ID: <20261214150734.984329-7-andre.przywara@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214150734.984329-1-andre.przywara@arm.com>
-References: <20261214150734.984329-1-andre.przywara@arm.com>
+	Mon, 14 Dec 2026 15:08:14 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=y8IEQXTmtXeWmRvqnrsrH7YkYOfhZUNWLoYxA8Cz3A/hbU1XAbYn/PSVvY57Ldz4eSEMJid4LFk/BF5VDQa4KrMrOeVtalajiQSangOz6wsQpXg6aM6AfenyOyRxnqeIQfeNXNk6z8BjVjz+aqY3zHKEIYNFxjuen0G6ZZlJ3dXpjHjO22MWfUW7P+p0F2CLGRhsS8Jmmhlfgoz8GermQ0miStVTm6s7A8J/bKERa36MsLseYp3b1UhpK189y1Iib8hpZAz8w3hFUbSFAceQI5hWQDuc7PHpfKN81Aiq683EziOzZzDSBQXMxnZ2UiyrrR3Y1v2mRrP0t0QDZdQb2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JzqLcSONZtsYsifm6CkmJv5E0npeYifoJWE8da3A6ZA=;
+ b=GsR2CoBXEDpNt4GWBfLb2YJo4xxtWFmjJ3Y0MnRJlVnIeEkwgY/ljY8/gWd/tgJOwIrOcmOi72Tx9oV2/l4K4o8kWfQQKX93Dn4NQssa1Mx8intigYVEUCYN23vkZLY6vZL/dAjIOonT7Qp1XFO3sP8GIAKAFVD1rEZ5SVYoKOdIpwZzZqUrl15GYF1NuiEWLdhGeRwP/v+/aKpdpnkPFv9hWh3gwhOPZzEZYwDO+/aEzxeZ8i0Vv2pOtkzo7zFm+r0MB6uEMabxRz2LiT1JkP/k9SHvR0GfYVjqhStRUv+4CDoi1I6UnRnkD871vcoUBim2CrilDDQaYXrgmyV+ew==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JzqLcSONZtsYsifm6CkmJv5E0npeYifoJWE8da3A6ZA=;
+ b=DF48O35PyJLkW2otkkChXd9IeGwlDqwfPLMY5lRpsPmyBha4duMl9YP0gCg3tx4XtIFDTPBBPfZBbkOd9Q25HiojNK6p6gHmolq2t6Wign6mwsSODMOnLXf1mwW9YZwh7lPJpKlctSp6Xf3f//Qmw8pEXXrBS1MWB0+O/KpVfM+tHhj1O/nAdcRDk77MvmYwQdvTIQFmBPYK/sHQWrqlZm81VJFv3uhG+GAaf9NcawfgKz8vsR+NyW6NZtSsozwXnFT1PYPyPlBzwOxk9W6q2utFOo65+JXqOgQINgLzozFhImiJ0ZaBdXzAjP3jpxXHDYKtwLW6/fNxn4zDeDN02A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM9PR04MB8988.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 15:07:08 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 15:07:08 +0000
+Date: Mon, 14 Dec 2026 09:07:00 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, stable@vger.kernel.org,
+	linux-clk@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] clk: imx95-blk-ctl: Don't take prepare_lock in
+ runtime PM callbacks
+Message-ID: <ayAGFOTM5NX84IrY@SMW015318>
+References: <20261214-imx95-blk-ctl-fixes-v1-0-7470d3fd7879@oss.nxp.com>
+ <20261214-imx95-blk-ctl-fixes-v1-2-7470d3fd7879@oss.nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-imx95-blk-ctl-fixes-v1-2-7470d3fd7879@oss.nxp.com>
+X-ClientProxiedBy: CPBP307CA0001.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB8988:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5942c5fb-9789-4e9e-a304-6c18a5f0eeb9
+request-id: 1fdd5fd6-b302-4e73-09ae-08df59f3ebd8
+X-MS-Office365-Filtering-Correlation-Id: 1fdd5fd6-b302-4e73-09ae-08df59f3ebd8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|7416014|18002099003|22082099003|10067099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|6133799003|56012099006|5023799004|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: J84FjzC6+X/UUCA8u7yqXoMX0ApZhIuo1xAFZsChIjdIKtYY1f5rCRHCXJKdsj9AE/SobsrQNZ2QSi+mwanwqEoOhHnEO9dw0LdWTD10xV1i0iUj5tf1yK8MPtLp+0fZSFVyUOF+kwduj8Un37JC9N+C8ZDwoIRRaRf7nGtNiy6nh/XU1lV1Le2mm+cT9HdDWBhusQJ78dmXZ0rINuSjk4QgZiJk2HgYetWl0VIEnwt3zQHkdMTOCCd12aicfBjuX+yg0DZfP6e1lvLuISvDJUyoG7443bEJ2dsJrHEDKT6vmvMZ+hBzZ+iroewedwiL+RAjiQrbMnJcRgHvSJn2xK5E0UfRm07xwbyuwIkUK1SND7JE10nfjIb9UX+NGbKM97w6liCzemAuH1Um8HbHLdgvm2wQJJZyRrcMYGc0iQ2VA+UkY/frMT2QQ3Qhuif3J9bcuEhDZU8/6GfJdTs1IbDgGnsEN4/7hVJOREczvU53WrGnASD1MbvitUXP2aDI+663QNaJNTCuSrXbq0iragHZVAf22eNhm5og5o2zeppoIAFT5mzNs0LGKM8RLAkzY9xq2CGyQdz8mEPtP5c+T/ZnVl5UUPrabH3D8XMRucH1GNjr4d8wihRPdeQGbEPO
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(7416014)(18002099003)(22082099003)(10067099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(5023799004)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?eEXCO7XLCIYGUCgFAgJcNDJLmgxHX6QfHCG7M0xVKoq3ftzctlgmio92QCvQ?=
+ =?us-ascii?Q?9oDkNI/1hT+xQiF4ScaJ7+TTqsjAdqr2m1tZe8ISP33wP8z4ewfCSNRMdTwv?=
+ =?us-ascii?Q?prO6SNgaKUm4VJ6YYZEoBfpR7coTRtnNv68Nv2vvra1zY3pWZ+WZ3LEiNGOQ?=
+ =?us-ascii?Q?O36msmtA+MfxXfFRYfHMzu3kepN1mAmxmEuOz+zyLyMPXaxrsmO4ci2q+p0K?=
+ =?us-ascii?Q?GYOb90rOwX+2DwjxWMSk1oFhXBjyykNC15UsiQnJBbp/qt2pgLLWMIx57ZTF?=
+ =?us-ascii?Q?rfaE2IuMcGenKvuhKgCVIZK+JX/DjD4aKnAmHj6L8jnWNZHbAtdV6H+4+9J7?=
+ =?us-ascii?Q?frCktvqy+aO+4yT9pIf5YOA7k7mONrliJPYBGeRv+3lIeF7pp3XuBR5FWz4o?=
+ =?us-ascii?Q?9wgo9FSUgsWK5xSExx1hUur5WHr6KXq4453S+dH6QfB/csBcZL18ZdcHB8QL?=
+ =?us-ascii?Q?zzN2mapcRKc73e41saMdxRHlwMGOqzVz6V5vmesCWcsap1qkZ1ABxsC9jR0v?=
+ =?us-ascii?Q?6A64zq0a/L5RM4RfMSxrU1gTFUTPHhfEqgAFXygm+iTq8FsIfqdvQhpDWVmB?=
+ =?us-ascii?Q?TaOhIFnxBkGilklUMtp/CkyapfTWPW7au5Ez/rfsItqq/wbPUsqw02reoK31?=
+ =?us-ascii?Q?Lp2xORKBJrbX6xG16mjHBUWLm59YmzvXCZje2Eqp185ZaAK+PqenkKJHpIJs?=
+ =?us-ascii?Q?2a0OaEqMBZv3pMgIqHC6399RCn+c+ifn5N0DB2dzycknr4g2y1PQA26kUCAB?=
+ =?us-ascii?Q?p6gh/98FCXDaS6BfKu68LfYvWQ8sNoA88dg+hwuVydRVGZ7ed+im33ivWGFo?=
+ =?us-ascii?Q?fAs/l0P91YBVpWp6lab+sHTi2bu5Fy2nHlqfzoiFKKr0QmU3v04vW1UhE+k6?=
+ =?us-ascii?Q?Gi3cej/d6ENhq6/wsnTUxf2AyEHxZD4I/CwK8qhbLhpBnUC+LreQDewG7GZN?=
+ =?us-ascii?Q?+8DJxi69pfmrrcjXMjUTXI5F2YIGSlYAAoNP0DR0YKmACsa+M3n1ZhOHrtg2?=
+ =?us-ascii?Q?7bTrEC8J+r1QEGEM0udq5uEPMEbPRJHPUgtJRFEhhR35ACfmMdpGIhzMSTXs?=
+ =?us-ascii?Q?tsOqr0YkKv75t1LfeKVUZbkO95fofmI+u7oWq1xGZMOMAfehznTT9louooGv?=
+ =?us-ascii?Q?gxvVNbo+MDVNudrkwqRtRuLcC7LVO8Un9f1/eeqJ//30Pzu+yv/RFcpXuOVs?=
+ =?us-ascii?Q?xN/i5V414wdtWiYObWhb12Uzqpg7B6GxnmL6Op/Wa0lg9obOKplNORefcUE2?=
+ =?us-ascii?Q?/QtKKSlh/4iLKOekASogwsN/znOVEZNOxJRfdX71zbBXA2KRsRm+wjRSFSfw?=
+ =?us-ascii?Q?jjaFirEd0RYhjnshQL1Buzaym/v4DRVF+YAuYZ1V7a5FIOyUnL1xibIRDOmS?=
+ =?us-ascii?Q?ZLI9R/6YHqb9irW5Q0wZGuyJ/VskCk0j1l3ztHUfLB50gkzc5huLnfdpgmHN?=
+ =?us-ascii?Q?yLEd6dULPF6rrZww3jB8/PuVFxiBVUijWfYOux3z9nLy7sbe3/Jb+GPGBkgE?=
+ =?us-ascii?Q?y1xhCOZjSB2n2o3eRE0iNda60h4xifXDxPvPxZmKpHERJdbm81Rmd9TH/YUT?=
+ =?us-ascii?Q?ZQoJUn0vfF0yOEPSBHkQ7DV/+uAFvjKRscLRJyt9smjn5sO4gbq/DxXwoYk9?=
+ =?us-ascii?Q?KINbx2ST6xDbRhvDTfGLPZx3fLnwlK/i1GKawKXFYPjeLW+9wCr+5QJBPZQc?=
+ =?us-ascii?Q?pxT+tRfLM5+UZ7aK2oOscO4axcCzKG/7A5FitSfV26phhSRoYXOFXZ1sl9gJ?=
+ =?us-ascii?Q?/okozs+mbECgXROAdAFSBUXcFmrOl6NVWIkytLJyCywTbu43r/wa?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1fdd5fd6-b302-4e73-09ae-08df59f3ebd8
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:07:08.1039
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Wf69N6+pnfcHDpo22GLQfAVOrIJrdixEip7PhvHjoo1Dw57fu4+MvIdi89EAJ7wpneidZF5VnAqYA+dzYvzbi/XE0q2vboJqzrUREdf513eBjMAj72AqG+aYRV/yDsMw
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8988
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_070812_184266_F80BE2C6 
-X-CRM114-Status: GOOD (  21.29  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261214_070813_715902_82DFB495 
+X-CRM114-Status: GOOD (  36.81  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,136 +144,231 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Cc: Conor Dooley <conor+dt@kernel.org>, vsethi@nvidia.com, Salman Nabi <salman.nabi@arm.com>, Rob Herring <robh@kernel.org>, Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, Varun Wadekar <vwadekar@nvidia.com>, linux-kernel@vger.kernel.org, Trilok Soni <trilokkumar.soni@oss.qualcomm.com>, devicetree@vger.kernel.org, Nirmoy Das <nirmoyd@nvidia.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the sysfs attribute files as exported by the LFA driver.
+On Mon, Dec 14, 2026 at 02:49:27PM +0000, Laurentiu Palcu wrote:
+> The clk core runtime resumes clock provider devices with the global
+> prepare_lock held (clk_core_prepare(), clk_core_set_rate_nolock(),
+> clk_change_rate(), ...), and rpm_resume() waits for a transition of the
 
-Signed-off-by: Andre Przywara <andre.przywara@arm.com>
----
- Documentation/ABI/testing/sysfs-firmware-lfa | 106 +++++++++++++++++++
- 1 file changed, 106 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-firmware-lfa
+Add Miquel Raynal (who try to solve clock global lock problem)
 
-diff --git a/Documentation/ABI/testing/sysfs-firmware-lfa b/Documentation/ABI/testing/sysfs-firmware-lfa
-new file mode 100644
-index 0000000000000..4e93a1aea91f7
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-firmware-lfa
-@@ -0,0 +1,106 @@
-+What:		/sys/firmware/lfa
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		The Arm Live Firmware Activation (LFA) spec describes an
-+		interface between platform firmware (an agent) and any user
-+		on the non-secure side (like the Linux kernel) to activate
-+		pending firmware updates at runtime. The actual firmware
-+		update would be provided independently (out-of-band, or
-+		via any existing explicit firmware update mechanism), then,
-+		if supported, can be activated immediately, without rebooting
-+		the system.
-+		This directory contains one subdirectory for each of the LFA
-+		capable firmware components supported by the agent, identified
-+		by its UUID. Within each directory, the same set of sysfs files
-+		provides access to the properties and actions for this
-+		particular firmware component.
-+
-+What:		/sys/firmware/lfa/<UUID>/activate
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(WO) Write a boolean 'true' value to trigger the
-+		activation of that firmware component. An update must be
-+		pending for this to be successful.
-+
-+What:		/sys/firmware/lfa/<UUID>/activation_capable
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(RO) A boolean value to show whether this firmware component is
-+		capable of being activated.
-+
-+What:		/sys/firmware/lfa/<UUID>/activation_pending
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(RO) A boolean value to show whether this firmware component
-+		has an updated image ready to be activated.
-+
-+What:		/sys/firmware/lfa/<UUID>/auto_activate
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(RW) Write a boolean 'true' value to allow this firmware
-+		component to be automatically activated once a new firmware
-+		update becomes available ("pending"). This depends on a working
-+		notification scheme, for instance via an ACPI notification
-+		or an interrupt to notify the kernel.
-+
-+What:		/sys/firmware/lfa/<UUID>/cancel
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(WO) Write a boolean 'true' value to cancel a recently
-+		triggered activation, if that has not finished yet.
-+
-+What:		/sys/firmware/lfa/<UUID>/cpu_rendezvous
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(RO) A boolean value to show whether this component requires
-+		a CPU rendezvous in firmware to be activated. If true, this
-+		means all CPUs will enter the firmware during the activation
-+		process, so will not be able to execute kernel code or
-+		handle interrupts for a brief moment.
-+
-+What:		/sys/firmware/lfa/<UUID>/current_version
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(RO) Shows the currently running version of that firmware
-+		component, as reported by the agent (if supported).
-+
-+What:		/sys/firmware/lfa/<UUID>/force_cpu_rendezvous
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(RW) Write a boolean 'true' value to force whether the kernel
-+		will perform a CPU rendezvous during activation. This has no
-+		effect if the firmware already *requires* a CPU rendezvous.
-+		Firmware components might provide services to the kernel, at
-+		which point is might be unsafe to continue running the kernel
-+		while the activation is performed. Sending all CPUs into
-+		firmware provides the safest option for the kernel. If you know
-+		for certain that there are no services provides by that
-+		component or the firmware component can handle requests during
-+		the activation, you can write a 0 in here to avoid the brief
-+		kernel downtime.
-+
-+What:		/sys/firmware/lfa/<UUID>/may_reset_cpu
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(RO) A boolean value to show whether this firmware component
-+		requires a CPU reset during the activation.
-+		Currently this type of firmware component is not supported by
-+		the kernel driver, as we cannot handle a CPU reset.
-+
-+What:		/sys/firmware/lfa/<UUID>/pending_version
-+Date:		May 2026
-+Contact:	Andre Przywara <andre.przywara@arm.com>
-+Description:
-+		(RO) Shows the version number of a pending firmware update
-+		image, as reported by the LFA agent (if supported).
-+		If not update image is provided, this returns zero bytes.
--- 
-2.43.0
+Frank
 
+> device that is already in progress. The runtime PM callbacks of this
+> driver call clk_prepare_enable() and clk_disable_unprepare() on the APB
+> clock, so they need prepare_lock too. When such a transition runs in
+> another task than the one holding prepare_lock, the two tasks deadlock.
+> Any path that changes the runtime PM state of the CSR without holding
+> prepare_lock can be that other task: clk_disable_unused() and the
+> clk_summary and clk_dump debugfs files (clk_pm_runtime_get_all() and
+> clk_pm_runtime_put_all()), or the power/control sysfs file.
+>
+> On i.MX94 the LDB is a child of the LVDS CSR, so no device link resumes
+> the CSR before fsl_ldb_atomic_enable() prepares the LDB clock. Unblanking
+> fbcon while reading clk_summary hangs on i.MX943 EVK:
+>
+>   cat clk_summary                       echo 0 > fb0/blank
+>   clk_summary_show()                    drm_fb_helper_blank()
+>     clk_pm_runtime_get_all()              ...
+>       rpm_resume(LVDS CSR)                fsl_ldb_atomic_enable()
+>         imx95_bc_runtime_resume()           clk_prepare(ldb)
+>           clk_prepare(clk_apb)                clk_core_prepare()
+>             clk_prepare_lock()                  clk_pm_runtime_get()
+>                                                   rpm_resume(LVDS CSR)
+>                                                     waits for RPM_RESUMING
+>
+> clk_disable_unused() takes the same path at boot. Toggling power/control
+> of the LVDS CSR instead hangs the suspend side, with pm_wq blocked on
+> prepare_lock in imx95_bc_runtime_suspend().
+>
+> The clk core can't avoid calling into runtime PM with prepare_lock held as
+> long as the lock is global, see [1]. Prepare the APB clock once at probe
+> and only enable/disable it in the runtime PM callbacks, as done in
+> commit 048bbbdbf85e ("i2c: stm32f7: Do not prepare/unprepare clock
+> during runtime suspend/resume").
+>
+> With the SCMI mailbox transport, clk-scmi implements gating in
+> .prepare/.unprepare only. To still release the clock during system sleep,
+> instances using runtime PM now unprepare it in .suspend_late and prepare it
+> again in .resume_early, around pm_runtime_force_suspend() and
+> pm_runtime_force_resume(). Runtime PM is disabled in these phases, so the
+> runtime PM callbacks can't run on an unprepared clock. If the clock can't
+> be prepared in .resume_early, still call pm_runtime_force_resume() to
+> enable runtime PM again, and fail runtime resume until a later system
+> resume prepares the clock. Instances without runtime PM keep the existing
+> .suspend/.resume handling. The sleep callbacks tell the two apart by
+> pdata->rpm_enabled, which relies on probe failing if runtime PM can't be
+> enabled, as done by "clk: imx95-blk-ctl: Fix runtime PM and APB clock
+> handling on probe errors".
+>
+> At runtime the APB clock now stays prepared while the CSR is runtime
+> suspended; its power domain is still turned off. With the current System
+> Manager firmware this changes nothing on i.MX94 and i.MX95: the agent is
+> not granted state control of the APB bus clocks (DISPAPB, VPUAPB, ...), so
+> clk-scmi has no .prepare/.unprepare for them and the firmware keeps them
+> on. With a firmware that grants control, the clock is still released
+> during system sleep.
+>
+> [1] https://lore.kernel.org/all/20240325184204.745706-1-sboyd@kernel.org/
+>
+> Fixes: 5224b189462f ("clk: imx: add i.MX95 BLK CTL clk driver")
+> Fixes: 9678bc7661cb ("clk: imx95-blk-ctl: Add clock for i.MX94 LVDS/Display CSR")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+> ---
+>  drivers/clk/imx/clk-imx95-blk-ctl.c | 67 ++++++++++++++++++++++++++++++++++---
+>  1 file changed, 62 insertions(+), 5 deletions(-)
+>
+> diff --git a/drivers/clk/imx/clk-imx95-blk-ctl.c b/drivers/clk/imx/clk-imx95-blk-ctl.c
+> index d377273f2b6d2..8b859930c0849 100644
+> --- a/drivers/clk/imx/clk-imx95-blk-ctl.c
+> +++ b/drivers/clk/imx/clk-imx95-blk-ctl.c
+> @@ -32,6 +32,7 @@ struct imx95_blk_ctl {
+>  	struct device *dev;
+>  	spinlock_t lock;
+>  	struct clk *clk_apb;
+> +	bool apb_prepared;
+>
+>  	void __iomem *base;
+>  	/* clock gate register */
+> @@ -392,6 +393,7 @@ static int imx95_bc_probe(struct platform_device *pdev)
+>  		dev_err(dev, "failed to enable apb clock: %d\n", ret);
+>  		return ret;
+>  	}
+> +	bc->apb_prepared = true;
+>
+>  	bc->pdata = of_device_get_match_data(dev);
+>  	if (!bc->pdata) {
+> @@ -461,7 +463,7 @@ static int imx95_bc_probe(struct platform_device *pdev)
+>
+>  	if (pm_runtime_enabled(bc->dev)) {
+>  		pm_runtime_put_sync(&pdev->dev);
+> -		clk_disable_unprepare(bc->clk_apb);
+> +		clk_disable(bc->clk_apb);
+>  	}
+>
+>  	return 0;
+> @@ -482,12 +484,17 @@ static int imx95_bc_probe(struct platform_device *pdev)
+>  }
+>
+>  #ifdef CONFIG_PM
+> +/*
+> + * Don't take prepare_lock here: the clk core waits for runtime PM transitions
+> + * of this device with prepare_lock held. The APB clock is prepared at probe and
+> + * only unprepared during system sleep.
+> + */
+>  static int imx95_bc_runtime_suspend(struct device *dev)
+>  {
+>  	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+>
+>  	bc->clk_reg_restore = readl(bc->base + bc->pdata->clk_reg_offset);
+> -	clk_disable_unprepare(bc->clk_apb);
+> +	clk_disable(bc->clk_apb);
+>
+>  	return 0;
+>  }
+> @@ -497,7 +504,10 @@ static int imx95_bc_runtime_resume(struct device *dev)
+>  	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+>  	int ret;
+>
+> -	ret = clk_prepare_enable(bc->clk_apb);
+> +	if (!bc->apb_prepared)
+> +		return -EAGAIN;
+> +
+> +	ret = clk_enable(bc->clk_apb);
+>  	if (ret)
+>  		return ret;
+>
+> @@ -508,11 +518,16 @@ static int imx95_bc_runtime_resume(struct device *dev)
+>  #endif
+>
+>  #ifdef CONFIG_PM_SLEEP
+> +static bool imx95_bc_rpm_enabled(struct imx95_blk_ctl *bc)
+> +{
+> +	return bc->pdata && bc->pdata->rpm_enabled;
+> +}
+> +
+>  static int imx95_bc_suspend(struct device *dev)
+>  {
+>  	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+>
+> -	if (pm_runtime_suspended(dev))
+> +	if (imx95_bc_rpm_enabled(bc))
+>  		return 0;
+>
+>  	bc->clk_reg_restore = readl(bc->base + bc->pdata->clk_reg_offset);
+> @@ -526,7 +541,7 @@ static int imx95_bc_resume(struct device *dev)
+>  	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+>  	int ret;
+>
+> -	if (pm_runtime_suspended(dev))
+> +	if (imx95_bc_rpm_enabled(bc))
+>  		return 0;
+>
+>  	ret = clk_prepare_enable(bc->clk_apb);
+> @@ -537,11 +552,53 @@ static int imx95_bc_resume(struct device *dev)
+>
+>  	return 0;
+>  }
+> +
+> +/*
+> + * Unprepare the APB clock only here, where runtime PM is disabled and the
+> + * runtime PM callbacks can't run on the unprepared clock.
+> + */
+> +static int imx95_bc_suspend_late(struct device *dev)
+> +{
+> +	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	if (!imx95_bc_rpm_enabled(bc))
+> +		return 0;
+> +
+> +	ret = pm_runtime_force_suspend(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (bc->apb_prepared) {
+> +		clk_unprepare(bc->clk_apb);
+> +		bc->apb_prepared = false;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int imx95_bc_resume_early(struct device *dev)
+> +{
+> +	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+> +	int ret, rpm_ret;
+> +
+> +	if (!imx95_bc_rpm_enabled(bc))
+> +		return 0;
+> +
+> +	ret = clk_prepare(bc->clk_apb);
+> +	bc->apb_prepared = !ret;
+> +
+> +	/* Only this re-enables runtime PM after pm_runtime_force_suspend() */
+> +	rpm_ret = pm_runtime_force_resume(dev);
+> +
+> +	return ret ? ret : rpm_ret;
+> +}
+>  #endif
+>
+>  static const struct dev_pm_ops imx95_bc_pm_ops = {
+>  	SET_RUNTIME_PM_OPS(imx95_bc_runtime_suspend, imx95_bc_runtime_resume, NULL)
+>  	SET_SYSTEM_SLEEP_PM_OPS(imx95_bc_suspend, imx95_bc_resume)
+> +	SET_LATE_SYSTEM_SLEEP_PM_OPS(imx95_bc_suspend_late, imx95_bc_resume_early)
+>  };
+>
+>  static const struct of_device_id imx95_bc_of_match[] = {
+>
+> --
+> 2.53.0
+>
 
