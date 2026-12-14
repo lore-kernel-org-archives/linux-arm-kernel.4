@@ -2,66 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989A7606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868D9606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ba2GqHJH;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D5SaEjZq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BEoR2DGC;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T6w91KVK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Z3MmODtaxBZLDcSRp5G6lURiRiU+2WIZb0ApXjiMTkc=; b=Ba2GqHJHLnX7hswngd+YVLc150
-	6mGKFaGQ9gHWE3RTzwlNKoHGLhC897/Gt8tqkDoBrWhmJwp3yqEFQ/FoU/wsgEIV+cikRdUGacTAR
-	jB/9h2Xs9AhIoT4L0xlbLDHHocPz2vfLitfc/dMlSXuDxHm1+fYqoj0g7GpGP1KHKt03rBLtB3WIn
-	DoKiRqgJcFjh0z5p1VyH9KOtYMH1YjMXeeyPqYYyLQWu6qFluLdeO8Y3tW40+XSfbTSe9/0wjwujT
-	g8TojDyeAtu7yvjUfSkh2UVR4p4mqOThA7iC50gDmFqgAUuA20s9ZA4Si0J7C0HEfKLVokR5v+HMR
-	oLjNFwqA==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BQVTpfUMaCVodguqAEMNcQM+ediYG+RB6FB/XA3T60Q=; b=BEoR2DGC1K5sFp
+	N4xB9Hqap2h5+Od2eOw+3DHiCqM3eufvPw5rhRTXIJCBjELe4tnmjMy8v+GgWhrjDJOx3sD10iXTN
+	afvRo9rRYfTe/1FE8T8kLDCyIcUsSGWL2R7fUmR6jrAIByDPDW4Y/ckHY6s5xiqnqObQNflFk7von
+	grbDV30MSEbTfZTDqZyCKd40I8W9HXX27pASRsg4dashTTJUEhz5gR5sk6SodPB7K/NMuhEse82NW
+	TYcBMgwihDUTAMgx61vZYflm+dwgPb8ShlXaTW606cIGuzHabf31rbRfwYUt5iOMKkKMChj5NhttT
+	DMwgN5KiGfmM+rgeoNNA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd649-00000007fbx-1ihu;
-	Mon, 14 Dec 2026 13:26:09 +0000
-Received: from m16.mail.163.com ([117.135.210.3])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd645-00000007fao-1uRa
+	id 1xd64x-00000007fl9-2dvp;
+	Mon, 14 Dec 2026 13:26:59 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd64u-00000007fke-3xS2
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 13:26:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Z3
-	MmODtaxBZLDcSRp5G6lURiRiU+2WIZb0ApXjiMTkc=; b=D5SaEjZqXHjWwCDmCk
-	g87W6LbnIzPh58kTDSP8cbcoMPaqpXE2E2epjZxja3Nffd/hhybc3lavGR48Zn9n
-	3NrPW7cyERU70t2eOhy1mkBkbWmbFWpw0mLcVZZMLackfvnlKsuZrtA2jkxQ5DP8
-	wN/b53aZmoMBp6ZpSRtVZ71us=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgCXagpj7h9rZyNiLA--.28896S2;
-	Mon, 14 Dec 2026 21:25:56 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: nomadik: fix line label leak in nmk_gpio_dbg_show_one()
-Date: Mon, 14 Dec 2026 21:25:54 +0800
-Message-ID: <20261214132554.227855-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	Mon, 14 Dec 2026 13:26:58 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44A12143D;
+	Mon, 14 Dec 2026 05:26:53 -0800 (PST)
+Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CE1A43F632;
+	Mon, 14 Dec 2026 05:26:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797254815; bh=TbEJbL/zIYe4ybOEfnvNsPfe2xR1+15eOTMh60ROUKI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=T6w91KVKoyx1aKw97pcjSREO4bVg/dHkSH3wHqkiuWG3FPStLQUsBJ1b/jvE1l8Tp
+	 O817/3NzlWReagsR03/o1yosisDyxBLQBX1X5Ya5SUWL+peqR3nMFH2nJvsBWiv7rG
+	 5Jckr8PLX19tjlGIHMhHCLqupwNmQ9ZgcCL5JlR0=
+Message-ID: <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
+Date: Mon, 14 Dec 2026 13:26:51 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: PSgvCgCXagpj7h9rZyNiLA--.28896S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFW5uw13Kr1xWF1rCr4Durg_yoW8Gr45pF
-	Wjk34Utw17Ar1ftryDZ3WfZFWSkws7JFW2g3W2k39av3W5tas7Aa9xA342grWUArWrGrWa
-	yrZ8JF1kXa40yrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QR3x2sf7mQR0QAA3n
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
+To: Yu Zhao <yuzhao@google.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, liulhong617 <liulhong617@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261211011419.3785272-1-yuzhao@google.com>
+Content-Language: en-GB
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+In-Reply-To: <20261211011419.3785272-1-yuzhao@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_052606_890206_3FAC206B 
-X-CRM114-Status: GOOD (  11.72  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261214_052657_048849_F7C06E19 
+X-CRM114-Status: GOOD (  12.13  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,50 +72,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nmk_gpio_dbg_show_one() duplicates the GPIO line label using
-gpiochip_dup_line_label(), which allocates a string with kstrdup(), but
-never frees it on any return path. Repeatedly reading the debugfs GPIO
-file leaks memory on every requested line.
+On 12/11/26 01:14, Yu Zhao wrote:
+> Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
+> reserved memory") rounds each memblock range inward to page boundaries
+> in map_mem(), so that a no-map reserved-memory region that isn't page
+> aligned doesn't end up in the linear map.
+> 
+> However, the sub-page fragments that this leaves unmapped at either end
+> of a range are still free in memblock. An early memblock allocation can
+> then return memory that isn't in the linear map, and the kernel faults
+> on the first access to it. For example, a 128-byte no-map region at
+> 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
+> unmapped but free, and the kernel crashed early in boot when it zeroed
+> memory that alloc_reserved_mem_array() got from there. The page
+> allocator isn't affected, as memblock_free_all() only frees whole pages.
+> 
+> Reserve the unmapped fragments in map_mem(), so that memblock doesn't
+> allocate from them.
+> 
+> Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
+> Cc: stable@vger.kernel.org # v7.3+
+> Signed-off-by: Yu Zhao <yuzhao@google.com>
 
-Use __free(kfree) on label so the duplicated string is released on both
-the early IS_ERR(desc) return and normal exit. <linux/cleanup.h> is
-already included and the kfree cleanup handler safely handles
-IS_ERR_OR_NULL().
+There is another issue with sub-page NOMAP still remains [1] open.
 
-Compile-tested only on x86_64.
+Ard, Mike,
 
-Fixes: caf7e135c297 ("pinctrl: nomadik: use gpiochip_dup_line_label()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/gpio/gpio-nomadik.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It seems that conversation on [1] ended up without any conclusion, or I've
+missed something?
 
-diff --git a/drivers/gpio/gpio-nomadik.c b/drivers/gpio/gpio-nomadik.c
-index dfb74a05c965..ebc8a4fe77ee 100644
---- a/drivers/gpio/gpio-nomadik.c
-+++ b/drivers/gpio/gpio-nomadik.c
-@@ -417,7 +417,7 @@ void nmk_gpio_dbg_show_one(struct seq_file *s, struct pinctrl_dev *pctldev,
- 		[NMK_GPIO_ALT_C + 4]	= "altC4",
- 	};
- 
--	char *label = gpiochip_dup_line_label(chip, offset);
-+	char *label __free(kfree) = gpiochip_dup_line_label(chip, offset);
- 	if (IS_ERR(label))
- 		return;
- 
--- 
-2.43.0
+[1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vladimir.murzin@arm.com/
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-
+Cheers
+Vladimir
 
