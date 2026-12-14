@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D075606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D056606A331
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 12:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rf+gXCYc;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TVZMNf0d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FRQUvyVG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOyTzVRv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LDa8tJnfZQUuGMODaQmYgiH/Uabg2UUy1T3kVtnBBko=; b=Rf+gXCYc2Imlmt
-	h4EkrNj8kwlBXlx/mpvQBpv3+mIlZZLdzlxK55a6GyJEk6LI0FiWYMUHO1BtCgzf9S0vo9XlRrj3R
-	uCgnuimf8WWqeTJG1iw2omcHbt6ppohemvqlxJCSWyCH1rA30ltZaFw3nY5pFsoHdwS8vwNjgOnt0
-	t5MB2JcsVRbjcq2hsI8cclDmZitz+DTa4YPRSCiyCwwKUCHqr+vsmspnKx9BsXLoSw3Kf8CD0kNjP
-	zNifD8J+3j0HB7R6nGSn/u/dLL37XqRy/fi6lCV7w61a6Qv07IuQJT+BEg2hmEeqQQ5MebwmnVoKV
-	YMaOe71nz+/4jS5X7cRg==;
+	List-Owner; bh=CZ8u+0/+uTI5oAx+EzQX35T8aGTbH8WoV0umkGkvZuw=; b=FRQUvyVGflNWBL
+	zSamQAUmhL9V4sDVcSS2DbB9s+PxQEHP2ck5++n46d+IYW9T5EUELuKzm3/doQbNEvMdPJHeZh/E0
+	+dNa2N0FwXzQr2sozJmGILdtrrc1JA7cO1bbZhHD13h5XwrpEf6YoaURt3xt4ozXMH8MrUueBA5GD
+	+HmHrzTGwKtzNjR9cnJIaC/D5et1u2MqjsTIvZbyGKeOt+QLKKjlZxbKFo7J1w2NM4pNexX+kgaCy
+	DUwkpXaemRJntFuhCzAmgOu5xdc5xwCDmTAJr2/CcRmZkPyLySaBmpUszpfOSREa2M5v2D8EraNVa
+	ehncTFvSW6UAC1fnEH6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5Ei-00000007ULz-08AW;
-	Mon, 14 Dec 2026 12:33:00 +0000
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+	id 1xd5Eo-00000007UST-3ohN;
+	Mon, 14 Dec 2026 12:33:06 +0000
+Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5EU-00000007UCH-40P5
+	id 1xd5EW-00000007UDk-3DlK
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 12:32:48 +0000
-Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-386bd881d39so7095127eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 04:32:46 -0800 (PST)
+	Mon, 14 Dec 2026 12:32:50 +0000
+Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-3282db206d3so7537374eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 04:32:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797251566; x=1797856366; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797251568; x=1797856368; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LDa8tJnfZQUuGMODaQmYgiH/Uabg2UUy1T3kVtnBBko=;
-        b=TVZMNf0d99b+v+cDMd1ZGj6LE08Mesu4bG6Q9yU+6b9M/Y6sc5CJGQEmEaVrJuDGoz
-         WLb6c2fSatFE+KGbeGhlwx3H+0VJt/JZnsIuJ4jxwPO1p/0M8/W6Y8dawu5oT7kcjb5D
-         vroPIjIRvSVzncFtv36bPM43l7YLdsc+4piIwgnirTwfl0Jz1WcOk2HWsq/TFwqXtmX9
-         Dfy24FJeKze2SzYN9qhIdie8+YvBUT3pw1Fwdqyvt7aDhtfC1KXaQsUqZHm3y4Bje7Wi
-         dud+0goj9ZU6WG+aqM0aEdV9hee3kbTgkf1GN4igvWOuwlZHdQJowQ8NdbLYW5wjVZb0
-         rX8A==
+        bh=CZ8u+0/+uTI5oAx+EzQX35T8aGTbH8WoV0umkGkvZuw=;
+        b=XOyTzVRvYOwQB3TEMRwiO2f7OmPu3qdzfR3/qoZo+3ey016r4Jc9/nreyKWy/nse/E
+         cZdMxRQcjBJzwe+ybLiUe1b6zMt7k79zneQFGQZoY7fTl7g9yAHN0k7WrJpsTTGcqIdp
+         dX9wozrlDozjnm8v4JkTMIlt+bxZLfCdoHt60ygZ9K9Q/pQj44aBgF1aqTQCOpF7PjAV
+         6SSowl6pBgSkTc0A9I3J27t56O4ye4Rg0IG/VLDNGumVXQGCyaJPEYpqtBowI7qpvwu7
+         W/kMg7UEiHbXj90RNRn6tCW0spO2sRfJkhFOWxMkG8UheMNLt7sU118tizt9pISWNlyh
+         OGeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797251566; x=1797856366;
+        d=1e100.net; s=20260707; t=1797251568; x=1797856368;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LDa8tJnfZQUuGMODaQmYgiH/Uabg2UUy1T3kVtnBBko=;
-        b=VuURLhZ0u+iUQhyMYd1oUZi7KeaxmGWC81N1TpWtxs9Ezc7i5NCuZtS+72omlnXwZV
-         ZLnojbiaa5AKdoQxbcx6EpTHXscLaDQED40TSrz3VYs+emJtx1dgqf6AwdYmuyJ09kR6
-         53ala0czVusf50M7pJYmuMHdBrYkbvS8Qns5hEuynvQvYYEq61fjf7V2NR/lYO5xAWn1
-         I4s5C3CeIVhNSfoGDWpeE4m9hALeoZgZLOnD1I5l5oLpqrY8Xlppgt/M9AwMfPsJwEKw
-         D07kU63ItwHDljI0gEOr8VmejLMRYIbNj+j8K3rK6RemcyPO3GCcJAKFrEs9WDFxdMtc
-         8wyA==
-X-Forwarded-Encrypted: i=1; AL+hErEQQlhVdCIm7c9OTfQFarnBpovBOefmF3nav7C4YGl5TjV5LMH90cVftgYjFanh37v9TdS6KQXNbntMdU/kA7GN@lists.infradead.org
-X-Gm-Message-State: AB4q+uFl0Hpl1XpDIIz9oyws3VPrPpzcnu23uMzvcZlyJH6nfSREVGfg
-	L0cAAT067oizj81BKIOUskHWpHWjTcWyW2119IGNEkvHYMBQdxHiX4gw
-X-Gm-Gg: AZFdTZenVPo02U7x98reVAfRfIftiPYQN1XjIZtltqEiGFDJsV939460l97EX/6Lr76
-	7W42ybWqX0k9AAa6+0WB0O+NRFXlzrr6nOW8YXE9ew3ufwWKCh1n2mCp1y+bE6+2XgsccOQ8z1Q
-	EoIvEQaSfscbGUGwHfKo4I753vsIxa3NQEUI05M6y2l8ta7lJSDYptMxCQ2pDTAhJ0Om3CAfXFz
-	vZ8EW/F0vVtlIdUpGsE/pum7pgguo5GzgfTbZ16SSXCX9/GNtYgZt7NCHq63TuatBKGgiKO9BTg
-	rDmnu3HlRwhGq1gjyB1TLL+VA+AjEV82jfjQSK6UtHhqrlCpIte3Rwm+3kX1zWIzKEOUwCz5hgr
-	D4OdQabKpNV2WSeDNeZGpdBmPN8CXZJ+U9E0kB/H+No1Wi4ZE67ZyjG5PyhMUkYxdZXNfMAWMdp
-	3tZfV909B9SReMhkznXRlTnrzusVx0d7fMTyriXjhqD3nFm9P3qxsICg89m7E49bR2U0T0xJxMv
-	Hmid6X2vBcRBBsA8GElyrpdgLBeDUE9C4//rfImxmsLhpNq7U36ZL7LJwNVPg3epFoxP6JMl9ip
-	EZEoy38XZRnNBMwQOwYaVRNXjXNGEhgOzQivoxM1lKniVHem0j0i7sTy5A3LhFS88VPkaoJuwTw
+        bh=CZ8u+0/+uTI5oAx+EzQX35T8aGTbH8WoV0umkGkvZuw=;
+        b=qTIwjkj6MH0tT2i1+5aybkphAwgSWo2EDNtXxjbDlM9aZIzt34oDnQTCk/C1gUgTmn
+         Z8QivgnClOoGgCgTe3PVLNiSSR23n/phK/jYowx+Kxy5rRysAO06aAsahLvlSP/EP4ma
+         oRpXwWc5X70v22RtlzbVJxcim8dvk6w1j53KCop2qgedENybphdPgykUCEO9OqwFUjvv
+         akyK7joBVfAc6FMCYl4N/ZdIa4jqJtA945kDdfa9PN5cPzOcbEED7VVSeFd53A0KWx1M
+         gVqgKsEUxapy9RkxpAR5l3kCWJCX5G0HON+QqK5uAMjbuvJDtOQDQircGISB2pbyEO9J
+         eoBA==
+X-Forwarded-Encrypted: i=1; AL+hErETv7PNlCDbZxnZTYS9y3YvDBG3Fa9xvFrUBlRDkM8GSw7QWqnv8T6EevtAyJbqAJg6uWh7BS8IS5lkuQ/H4ZVi@lists.infradead.org
+X-Gm-Message-State: AB4q+uFq7tXXak4hx/RISovpHCXs6iB32zpIFBpGGUHBsn8FHloNusL1
+	i0Jqwbq64dCM35ao3SXwCzCPolr9AE6dF46m890lWyyrFD7eLH7WpiIT
+X-Gm-Gg: AZFdTZfkSnuSVfedF+4UE3aph9Yh5p7JZOf26g98tuVF5DxYfSDuKbjwl9RK8rFYaTF
+	EvU6pZ1GhiDTrlIaO8G8qffV1CaiBbrvgS9lgZMfjLWsLj6Wo0HgFt3x3ZjW8xtDM3vMQ/O9EK5
+	TDfR5T4xwrC3hLDq2AAYjYYDn7a9gZlPu8sFjqaRrkzx+iIaJcMFusNHWX71rCG/azbiDLF68GR
+	w8l4khReOn8oVydups2ajUM3Ft6YZP5ujISnOQIyX4J7+H0MKJBIUjZ2gyj4B4EsxxkPHLLXRdH
+	6oJNcoMxuow0f55O9AsAKs9mdtr8as3XRGsNZ6UAHJMUG0Cr241tNZJb2775TTCl1Wxuih12PO/
+	0o+mhzuStZGwnfrDHlo23umMcvpDx2/J0hH31//tEiE4nGz4//caiF1gxKFKVlJ1EkTrCvlTIla
+	jwSltDGJMnzwJb3hKyDlNaX0lgcsbwiP+W57SD2M4rvOu2xENmDQ3wLGFQjJSvNUwV+gFu5uykj
+	eoHZlD8CJVyVAs4juNAVvfFVSj9ZurJf0z0MYYAfOOIHoRN7ufq9iDG2ZUsW2Sr0k4OHPGVmcpJ
+	UDRcUhPi7OIF7oFm2MHURNavvMFrEbY2doE0Mu5+x5GIUCcyyVyeUVW+SgS2DuUQsyrlYv/UXpY
 	=
-X-Received: by 2002:a05:7300:2215:b0:381:3a24:1be2 with SMTP id 5a478bee46e88-389fc90905dmr7844822eec.13.1797251566201;
-        Mon, 14 Dec 2026 04:32:46 -0800 (PST)
+X-Received: by 2002:a05:7300:8184:b0:387:3d9a:d2d4 with SMTP id 5a478bee46e88-389fc93d683mr7765596eec.19.1797251567680;
+        Mon, 14 Dec 2026 04:32:47 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm31531636eec.19.2026.12.14.04.32.44
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm31531636eec.19.2026.12.14.04.32.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:32:45 -0800 (PST)
+        Mon, 14 Dec 2026 04:32:47 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Igor Paunovic <royalnet026@gmail.com>
 Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
@@ -96,18 +96,18 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 09/11] accel/rocket: add devfreq support
-Date: Mon, 14 Dec 2026 12:32:28 +0000
-Message-ID: <20261214123230.1896182-3-weihong.guan@gmail.com>
+Subject: Re: [PATCH v2 07/11] arm64: dts: rockchip: rk3588: add an OPP table for the NPU
+Date: Mon, 14 Dec 2026 12:32:29 +0000
+Message-ID: <20261214123230.1896182-4-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260922080114.44662-10-royalnet026@gmail.com>
-References: <20260922080114.44662-1-royalnet026@gmail.com> <20260922080114.44662-10-royalnet026@gmail.com>
+In-Reply-To: <20260922080114.44662-8-royalnet026@gmail.com>
+References: <20260922080114.44662-1-royalnet026@gmail.com> <20260922080114.44662-8-royalnet026@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_043247_000149_F19683F0 
-X-CRM114-Status: UNSURE (   8.58  )
+X-CRM114-CacheID: sfid-20261214_043248_846088_EADA847F 
+X-CRM114-Status: UNSURE (   7.75  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -130,16 +130,12 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Igor,
 
-On an RK3588 laptop with mainline TF-A v2.16.0, on v7.4-rc6 with the
-series (two hunks of this one moved by hand, see my reply to the
-cover): userspace OPPs 200 to 800 MHz, MobileNetV1 13.46 -> 6.79 ms,
-the CRU selector on the PVTPLL above 200 MHz, the same output at every
-OPP; simple_ondemand up and down with three processes, no reset. With
-one process it stayed at 200 MHz (the default 50/10 thresholds; on
-your Q2 in the cover reply). I know v3 will change this patch
-(Sidong's point on the init error); your call whether the tag carries.
+On an RK3588 laptop with mainline TF-A v2.16.0: pinned at 200, 400,
+600 and 800 MHz and through simple_ondemand (which also visited 700),
+the rail at 700 mV for 200-600 MHz and 750 mV at 800. The 900 MHz and
+1 GHz entries were deleted in my board's DT for the test and not run.
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, up to 800 MHz
+Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, 200-800 MHz
 
 Thanks,
 Weihong
