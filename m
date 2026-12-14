@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076916080BAD
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8345E6082326
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h1x3FnHt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVYXwrN7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y1R6pSrl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky912eHW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,54 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=; b=h1x3FnHtXhzARX61UaCcqpN2Zi
-	EhYuYbMxBBDiSqRCPUyZg/B+YWm2I37Ihjn0rFueh1PmQfPn7VftAiMmUeg3rcyH0F9v42SDNTlvc
-	+f+ozOZ5b3Qw8HcYP/Htl4qvE7NyO3uae3bAPizywH8OPxrs9ugmvrPYzwaA1bOwN/SL0+8PjRSh2
-	rWt9sF3pm8XxViySEgcU2u2PzkAv2/X6JYWvZKONh97ZLJ7cDgWF/m4mjUMrw3ySwiAypUXnhkvhy
-	D2Grh20wnwzmOyiKqvxBdbEhsk9VHPkHBavQQjfqjIMkoYqlgnX0aNMpu5dg5sDNw68WVOZIJt1aJ
-	Z3zaQndg==;
+	bh=71cRiSX+nLtLfRDO2lCGZXmLn2bXHRvb2YLkkjTSmT8=; b=Y1R6pSrlXehB3TQxznDeKajJB1
+	xcU85IUhVEi+DC2BL6hI6oqtHoP8EH+uLg/VBhykr3snM2Ms3ATpX2J6Fg13Zkig8ls2UHXIKgIl9
+	fGkGxqILGdIIpxTzIU448fxi8wIsv8NIvcnMQjMbvLaga2QKDfuIVzBHo7tXgHXAwHPdB+LKAtGgk
+	S2BxcnxyHkE0SI4gZ64dN6fAQdTGwWnZHTjOyeTHZ807Mfrdf0aNijVdhTG2Qe2PUMYf89RceBbWb
+	yKHN/UXiKmm0Ynz/TIY0Bnvq4uTBynxlg4nmJvZK/w3++fUkxtHNo8jZCsJoDdw3CagNFElDgp3S/
+	7UjuZJ7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22c-00000006oN6-1sRK;
-	Mon, 14 Dec 2026 09:08:18 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd22e-00000006oRK-2pUS;
+	Mon, 14 Dec 2026 09:08:20 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22J-00000006nnu-40VG;
+	id 1xd22K-00000006np4-1M7c;
 	Mon, 14 Dec 2026 09:08:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0E0614531B;
+	by tor.source.kernel.org (Postfix) with ESMTP id 9EAAE61F4A;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08FE1F01807;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326C21F01823;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=;
+	s=k20260515; t=1797239279;
+	bh=71cRiSX+nLtLfRDO2lCGZXmLn2bXHRvb2YLkkjTSmT8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SVYXwrN7Aj+ymkylpYz/TZMhtW00glgQH6Ix/VmUf+a0Gl4mESaYoQ1xhkIAzpbNs
-	 GIQb+nWBdE7Y56T+ZKnbm+8KPsxRIxodabiQ++Fp/BOgcb3Hhy0irpHAnZatpRtbjL
-	 S9SU6JJiBBfIVy8cQaiaVjbsC4bd+w843lxWgvSE250V7XXK7js13ThHLeC7x9oIdo
-	 XXdPKGbVSLgtQyPaIMCJ6OzA2BhE4oHKDxZ1ucslO27JWM+6du2Lc+hkUFllCFU+6Y
-	 1y8ysmO1QV5S3Q9Rd05eTM2g/0YlufHLxcdqXPr3o6f6oVmPPEmVWgQaO6uzs4KUMs
-	 Aw05btaFXZa9A==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+	b=ky912eHWuyfAx/jDJWywUQBi0ZQFT42q5lyh1HPftKKCMHWCC2ZLPc6hEnb+ysaLK
+	 LvclAUucHXa/HoLeTxa6NSaO875ST/GY74drQMgNNIU0JvTzinGqtQrQ0fPRYRUMW+
+	 zouiYsg989ADxLJ28nqH0I4lwQ2Mg/P55cWBKhvjx58F5IHwy7XfLGHexBnGDY78cU
+	 YKLTI3CiOkDiMBKLNRdTWkiKnDBs4jsNQx5VjZU2O5+h1O2EUN6xelO4pIp/uzE4bY
+	 3ls65JUr1A9ReXhgd2phkybkZ//fKhwMw1126jdgN+/wdydp0L6VlFdgwlpTEqatOk
+	 czlLxT/4ekJaw==
+Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Maxime Ripard <mripard@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Kevin Hilman <khilman@baylibre.com>, dri-devel@lists.freedesktop.org, 
-	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
- drm_bridge_add()
-Message-ID: <20261214-powerful-axolotl-of-energy-2bab08@quoll>
-References: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
+	Jonas Karlman <jonas@kwiboo.se>, linux-arm-kernel@lists.infradead.org, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maxime Ripard <mripard@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, linux-amlogic@lists.infradead.org, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Simona Vetter <simona@ffwll.ch>, Jerome Brunet <jbrunet@baylibre.com>
+Subject: Re: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread handler
+ during bind
+Message-ID: <20261214-warping-tremendous-kelpie-6f4aea@quoll>
+References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,72 +81,70 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:05:41 +0800, Yuanfu Xie wrote:
-> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
-> driver private data: drm_bridge_add() runs at
-> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
-> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
-> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
-> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
-> ->priv is NULL until the assignment.
+On Sat, 12 Dec 2026 15:38:12 +0800, Yuanfu Xie wrote:
+> dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
+> meson_dw_hdmi->bridge without checking them, but the handler is
+> runnable long before either is assigned: devm_request_threaded_irq()
+> in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
+> dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
+> end of bind(). bridge->dev is set later still, by drm_bridge_attach()
+> when the encoder attaches, so it is NULL even after ->bridge itself
+> is valid.
 > 
-> drm_bridge_add() links the bridge into the global bridge_list and
-> releases bridge_lock before it returns, so from that point a concurrent
-> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
-> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
-> priv->drm with no check in between; an atomic_disable() would likewise
-> read priv->compat.  A callback that runs while ->priv is still NULL
-> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
-> dies in the oops.
+> An HPD event latched inside that window wakes the thread and it
+> dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
+> and the line is requested IRQF_SHARED, so any other device on the line
+> can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
+> NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
+> reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
 > 
-> A v7.3 KASAN kernel with the unmodified driver, with a test module
-> looking the bridge up from another CPU and calling get_modes() inside
-> the window held open by a kretprobe for 1000 ms:
+> Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
+> after an interrupt raised inside the window:
 > 
->  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->  Read of size 8 at addr 0000000000000038 by task repro/81
->  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000038
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
+>   Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
 > 
-> No in-tree caller reaches this bridge inside the window: the CVBS
-> bridge's consumers are created later in the same probe
-> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
-> becomes reachable through atomic commit paths only after
-> drm_dev_register().  The window itself is two statements of probe
-> time; the report above was produced by an out-of-tree, root-loadable
-> test module that looks the bridge up and calls get_modes(), with a
-> kretprobe widening the window for testing.
+>   Call Trace:
+>    <TASK>
+>    __mutex_lock+0x104/0x1510
+>    dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
+>    dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
+>    irq_thread_fn+0x45/0xb0
+>    irq_thread+0x28f/0x4b0
+>    kthread+0x1dc/0x220
+>    ret_from_fork+0x3ca/0x530
+>    </TASK>
 > 
-> Assign ->priv before drm_bridge_add() so that the bridge is only
-> published once its private pointer is set.
+> Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
+> ->bridge->dev are all in place. HPD edges arriving before bind
+> completes are dropped, the same way the Synopsys driver keeps its own
+> HPD handler out until hdmi->bridge.dev is set. A separately posted
+> guard on ->bridge alone does not cover the bridge->dev == NULL crash.
 > 
-> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
+> Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> the meson modules built from the unmodified v7.3 sources and bound to
-> stub platform devices (no Meson hardware in the guest): a test module
-> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
-> and called .get_modes inside the window held open by a kretprobe for
-> 1000 ms after drm_bridge_add(), producing the report above in 3/3
-> runs.  With this patch applied, the same flow gave no report in 1/1
-> run and the callback returned normally.  The probe order is the same
-> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
-> is clean once the submitter's Signed-off-by line is added.
+> Tested on Linux 7.4-rc6 (KASAN + LOCKDEP) with the driver built out of tree
+> from unmodified sources. In a QEMU stub environment the window is held open
+> by a kretprobe that busy-waits 3000 ms right after the
+> devm_request_threaded_irq() call in the bind path returns, and a stub
+> module registers a fake platform device for the driver (fake registers on
+> reserved RAM with the HPD bits pre-armed, fake clocks, reset controller
+> and device tree node); writing to /dev/ttyS0 raises the shared IRQ line
+> inside the window. With the unmodified driver and the widened window this
+> crashes 3/3 runs (KASAN user-memory-access in __mutex_lock() followed by
+> a page-fault oops). Two further runs crashed at the second consumption
+> point, drm_helper_hpd_irq_event(), when ->bridge->dev is still NULL; one
+> of them without widening, i.e. the natural window was tried and hit.
+> With only this change applied, the same procedure completes bind() with
+> no report. The patched module build is warning-free with W=1 on the v7.3
+> baseline tree the patch targets. Applied on torvalds/master
+> b83b037f934ea2bc (applies cleanly, checkpatch --strict clean); not
+> runtime-tested there. A reproducer is available privately on request.
 > 
-> A reproducer is available privately on request.
-> 
->  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
 
 You sent multiple independent patches, to multiple independent
