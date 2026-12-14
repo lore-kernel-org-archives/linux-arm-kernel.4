@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F108606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4DA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=glU42H9z;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CqaRRi/V
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s20VgWIW;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gg6DtR36
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1GJniP8FtTjeZZU8YmBGSB8bezs0uiJfcrXpQ9WIoc4=; b=glU42H9zrQNFP9
-	hK6RDLvX7NJo2JUO/NqflH4I0Ha64LFHh39AQpQf90AjjpTcRxWLyU2MlEDLKQT+o7LwadtoDsEW3
-	e2g8xokZDpTcOuEB20AGQkP2gHqKWITgBNOa6XyQvuDsG73OyO2fksksb3mVBggpZ9r+u3ORa4NKD
-	/YMhYRz3rsY0/hJ+n/O4QPt/AoRmw4KuIRNx/1MlO6Ap4ev6n5/y1cP6JJirmPI7VZlNVCatT86NR
-	UvIiquweyNo0gZbcbmhrVRraKDXTJrU6GFsc2LZFfhqgMKI12jFsy5dBZYUu+lCynjLq0Yf6IL36V
-	YokyLBPM1JtWLdb21y1A==;
+	List-Owner; bh=PzKAigd74WHqWsgYgA5OcyjSdVILavwcb39L9iB75Qc=; b=s20VgWIWcK5eS+
+	IZvy7RzvtWCQ82AlGhAkFom1bcszM2nls2oO+Vi4oTFgkDHHaH4MTCzc2ZH7qcyyQ4mdBQgkNmOsN
+	YvMu9KWAOPQPSkJnk3EV5WrVmCUPbEXlS6P51lXi+ccliCCToT2HjubvU7hDE5U9xauufGJkrhwcm
+	IOIIQV7WJKV8MjLba18yc9mhJ+yy4/1+VkwnkjYOtRBVzlu5rpHlhO0KzOlkeTnWXUPkiK0Y9ceTt
+	fFQxdoyngeDjkVUY6ZkbeZq93QthNOLB51pwK9Kb23L17tuPB1RK2qBwMYKJwT4pu8gsjSZp33J20
+	RpwvZNKV2vF++ijHSHug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Ub-00000006wqI-31Ai;
-	Mon, 14 Dec 2026 09:37:13 +0000
-Received: from out-129.mta1.migadu.com ([2001:41d0:203:375::81] helo=mta1.migadu.com)
+	id 1xd2Uu-00000006x8K-3VE3;
+	Mon, 14 Dec 2026 09:37:32 +0000
+Received: from out-161.mta1.migadu.com ([2001:41d0:203:375::a1] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2UN-00000006wdO-0Vgk
+	id 1xd2Uk-00000006wxm-0YCW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:37:02 +0000
+	Mon, 14 Dec 2026 09:37:25 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=MUt42kA/bdBUAPyR4cLu8EtG4mIh5T9l/9/RTwaFs38=;
+DKIM-Signature: a=rsa-sha256; bh=QGjRo4TNSbo09QnRQISZxxYcA8u5b58Cqxc140JTFPY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797241016; v=1; x=1797845816;
- b=CqaRRi/VF5itWR0dcwVkFRpvZbD8PN20UQ/euX0QTwokHhqO1hs3CjMiDK8zpQ2WZrXo+GvV
- mbvgc1c/+FmSw7tfKYB19M8if0vWAslV39Y6OpXAzyC1rRLacoOMcN9f5HEHlZ2h60HdltkGlHC
- 1yTi37+llId1oj82Mc+eVlIw=
+ t=1797241039; v=1; x=1797845839;
+ b=gg6DtR36/h0+Oj7NjmiGlUOttNFFBx/SItQDkwP3bH6XhVZgMQtH6V4B5iAisPpyo8V8PEED
+ GhsQR1vNZ4FmcI9cEGU0x333nMXS+k7ALfnS0OI8LeEOj0BWCVsDESfEGxPagtoWu9OVSOjFuK8
+ WuadQ8cQwix/52+lt0t3Fmis=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id f433e7abb4d94af1;
-	Mon, 14 Dec 2026 09:36:56 +0000
-X-Mizu-Trace-ID: f433e7abb4d94af1
+Received: by smtp.migadu.com with ESMTPS id f2b908e7ceb8dc34;
+	Mon, 14 Dec 2026 09:37:19 +0000
+X-Mizu-Trace-ID: f2b908e7ceb8dc34
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 08/18] KVM: arm64: selftests: Add pkvm_psci multi-vCPU PSCI test
-Date: Mon, 14 Dec 2026 09:36:14 +0000
-Message-ID: <20261214093625.3652669-9-fuad.tabba@linux.dev>
+Subject: [PATCH v4 10/18] KVM: arm64: selftests: Add pkvm_smccc hypercall test
+Date: Mon, 14 Dec 2026 09:36:16 +0000
+Message-ID: <20261214093625.3652669-11-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
@@ -73,8 +73,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_013659_600930_17993444 
-X-CRM114-Status: GOOD (  23.09  )
+X-CRM114-CacheID: sfid-20261214_013722_432934_E4DFBFD2 
+X-CRM114-Status: GOOD (  15.77  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,663 +94,154 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-EL2 handles a protected guest's CPU_ON, CPU_OFF, PSCI_VERSION and
-PSCI_FEATURES, and forwards AFFINITY_INFO, CPU_SUSPEND, SYSTEM_OFF and
-the system resets to the host. Only the guest can power on its vCPUs.
+EL2 handles a protected guest's SMCCC calls other than PSCI rather than
+forward them to the host. The vendor-hyp feature bitmap advertises only
+FEATURES and the three memory calls.
 
-Test both kinds of call, and that the host can't make a secondary
-runnable without a CPU_ON from the guest. Run the secondaries on their
-own threads to race CPU_ON against CPU_OFF and against another CPU_ON.
+Check SMCCC_VERSION, the vendor-hyp UID and feature bitmap, that the
+calls EL2 doesn't implement (FF-A, TRNG, an unknown function) return
+NOT_SUPPORTED, and that an SMC makes the guest take an UNDEF.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- tools/testing/selftests/kvm/arm64/pkvm_psci.c | 625 ++++++++++++++++++
- 2 files changed, 626 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_psci.c
+ .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++++++++++++++++
+ 2 files changed, 117 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 597fd2a2c5be9..2ca6ca9f5de53 100644
+index b70bb4a8740df..c41be01a2f27d 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -191,6 +191,7 @@ TEST_GEN_PROGS_arm64 += arm64/external_aborts
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
+@@ -193,6 +193,7 @@ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
  TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
++TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
  TEST_GEN_PROGS_arm64 += arm64/psci_test
  TEST_GEN_PROGS_arm64 += arm64/sea_to_user
  TEST_GEN_PROGS_arm64 += arm64/set_id_regs
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_psci.c b/tools/testing/selftests/kvm/arm64/pkvm_psci.c
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_smccc.c b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
 new file mode 100644
-index 0000000000000..49bf23a16e52a
+index 0000000000000..0bc8d7d2f8773
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_psci.c
-@@ -0,0 +1,625 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+@@ -0,0 +1,116 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_psci - PSCI in a protected VM, including CPU_ON racing CPU_OFF and another CPU_ON.
++ * pkvm_smccc - the SMCCC calls EL2 handles for a protected VM, and an SMC from the guest.
 + *
 + * Copyright (C) 2025 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
 +
-+#include <pthread.h>
-+
-+#include <linux/bitfield.h>
-+#include <linux/psci.h>
-+#include <asm/barrier.h>
-+#include <asm/cputype.h>
++#include <linux/arm-smccc.h>
++#include <linux/bits.h>
 +
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+#define MAX_VCPUS	3
++/* The vendor-hyp feature bitmap EL2 advertises to protected guests. */
++#define KVM_FEATURES (					\
++	BIT(ARM_SMCCC_KVM_FUNC_FEATURES) |		\
++	BIT(ARM_SMCCC_KVM_FUNC_HYP_MEMINFO) |		\
++	BIT(ARM_SMCCC_KVM_FUNC_MEM_SHARE) |		\
++	BIT(ARM_SMCCC_KVM_FUNC_MEM_UNSHARE))
 +
-+/* A well-formed MPIDR that doesn't match a vCPU. */
-+#define BOGUS_MPIDR	0xf
++#define FFA_VERSION_FUNC_ID						\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_32,	\
++			   ARM_SMCCC_OWNER_STANDARD, 0x63)
++#define FFA_VERSION_1_0		BIT(16)
 +
-+/* On this GUEST_SYNC from the primary, the host runs the secondary, then resumes the primary. */
-+#define SYNC_RUN_SECONDARY	1
++/* An unallocated vendor-hyp function id. */
++#define UNKNOWN_FUNC_ID							\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_64,	\
++			   ARM_SMCCC_OWNER_VENDOR_HYP, 30)
 +
-+#define STRESS_BOOTS	50
-+#define ALT_BOOTS	50
-+#define HANDSHAKE_CYCLES	50
-+#define RACE_ROUNDS	10
++extern unsigned char smc_insn;
 +
-+/* An identity-mapped page for the boot context the primary writes. */
-+#define ALT_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
-+#define ALT_CTX		BIT_ULL(30)
++static volatile u64 undef_pc;
 +
-+static u64 boot_entry;
-+static u64 vcpu_mpidr[MAX_VCPUS];
-+static u64 vcpu_ctx[MAX_VCPUS];
-+
-+static u32 boots;
-+static u64 expected_ctx;
-+static u64 booted_ctx;
-+static u32 go_off;
-+
-+static u32 race_ready;
-+static u32 race_go;
-+static u32 race_done;
-+static unsigned long race_ret[2];
-+
-+static unsigned long __psci_cpu_on(u64 mpidr, u64 ctx)
++static void guest_code(void)
 +{
-+	return pkvm_hvc(PSCI_0_2_FN64_CPU_ON, mpidr, boot_entry, ctx);
-+}
-+
-+static unsigned long psci_cpu_on(int id)
-+{
-+	return __psci_cpu_on(vcpu_mpidr[id], vcpu_ctx[id]);
-+}
-+
-+static unsigned long psci_affinity_info(int id)
-+{
-+	return pkvm_hvc(PSCI_0_2_FN64_AFFINITY_INFO, vcpu_mpidr[id], 0, 0);
-+}
-+
-+static void psci_cpu_off(void)
-+{
-+	pkvm_hvc(PSCI_0_2_FN_CPU_OFF, 0, 0, 0);
-+	GUEST_ASSERT(0);
-+}
-+
-+static void guest_primary(void)
-+{
-+	pkvm_guest_init();
-+
-+	GUEST_ASSERT_EQ(pkvm_hvc(PSCI_0_2_FN_PSCI_VERSION, 0, 0, 0), PSCI_VERSION(1, 1));
-+	GUEST_ASSERT_EQ(pkvm_hvc(PSCI_1_0_FN_PSCI_FEATURES, PSCI_0_2_FN64_CPU_ON, 0, 0),
-+			PSCI_RET_SUCCESS);
-+	GUEST_ASSERT_EQ(pkvm_hvc(PSCI_1_0_FN_PSCI_FEATURES, PSCI_0_2_FN_MIGRATE, 0, 0),
-+			PSCI_RET_NOT_SUPPORTED);
-+
-+	GUEST_ASSERT_EQ(psci_affinity_info(1), PSCI_0_2_AFFINITY_LEVEL_OFF);
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_SUCCESS);
-+
-+	/* The host handles AFFINITY_INFO, and returns ON for a CPU_ON target. */
-+	GUEST_ASSERT_EQ(psci_affinity_info(1), PSCI_0_2_AFFINITY_LEVEL_ON);
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_ON_PENDING);
-+
-+	GUEST_SYNC(SYNC_RUN_SECONDARY);
-+
-+	GUEST_ASSERT_EQ(psci_affinity_info(1), PSCI_0_2_AFFINITY_LEVEL_ON);
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_ALREADY_ON);
-+
-+	GUEST_ASSERT_EQ(__psci_cpu_on(BOGUS_MPIDR, 0), PSCI_RET_INVALID_PARAMS);
-+
-+	GUEST_DONE();
-+}
-+
-+/* The primary's pkvm_guest_init() set up ucall for the whole VM. */
-+static void guest_secondary(void)
-+{
-+	GUEST_DONE();
-+}
-+
-+static void guest_cpu_on_unregistered(void)
-+{
-+	pkvm_guest_init();
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_INVALID_PARAMS);
-+	GUEST_DONE();
-+}
-+
-+static void guest_boot_and_done(void)
-+{
-+	pkvm_guest_init();
-+	GUEST_DONE();
-+}
-+
-+static void guest_system_off(void)
-+{
-+	pkvm_guest_init();
-+	pkvm_hvc(PSCI_0_2_FN_SYSTEM_OFF, 0, 0, 0);
-+	GUEST_ASSERT(0);
-+}
-+
-+static void guest_system_reset(void)
-+{
-+	pkvm_guest_init();
-+	pkvm_hvc(PSCI_0_2_FN_SYSTEM_RESET, 0, 0, 0);
-+	GUEST_ASSERT(0);
-+}
-+
-+static void guest_system_reset2_smc32(void)
-+{
-+	pkvm_guest_init();
-+	pkvm_hvc(PSCI_1_1_FN_SYSTEM_RESET2, PSCI_1_1_RESET_TYPE_SYSTEM_WARM_RESET, 0, 0);
-+	GUEST_ASSERT(0);
-+}
-+
-+static void guest_system_reset2_smc64(void)
-+{
-+	pkvm_guest_init();
-+	pkvm_hvc(PSCI_1_1_FN64_SYSTEM_RESET2, PSCI_1_1_RESET_TYPE_SYSTEM_WARM_RESET, 0, 0);
-+	GUEST_ASSERT(0);
-+}
-+
-+static void guest_stress_primary(void)
-+{
-+	unsigned long successes = 0;
-+
-+	pkvm_guest_init();
-+	while (READ_ONCE(boots) < STRESS_BOOTS) {
-+		unsigned long ret = psci_cpu_on(1);
-+
-+		__GUEST_ASSERT(ret == PSCI_RET_SUCCESS || ret == PSCI_RET_ALREADY_ON ||
-+			       ret == PSCI_RET_ON_PENDING, "CPU_ON 0x%lx", ret);
-+		successes += ret == PSCI_RET_SUCCESS;
-+	}
-+
-+	/*
-+	 * Each SUCCESS is one boot of the secondary. The last boot has completed and
-+	 * the secondary stays on after it, so there isn't a CPU_ON or a boot in flight.
-+	 */
-+	GUEST_ASSERT_EQ(successes, STRESS_BOOTS);
-+	GUEST_DONE();
-+}
-+
-+static void guest_stress_secondary(void)
-+{
-+	u32 k = READ_ONCE(boots) + 1;
-+
-+	WRITE_ONCE(boots, k);
-+	if (k == STRESS_BOOTS)
-+		GUEST_DONE();
-+	psci_cpu_off();
-+}
-+
-+static void alt_boot(u64 ctx)
-+{
-+	u32 k = READ_ONCE(boots) + 1;
-+
-+	GUEST_ASSERT_EQ(ctx, READ_ONCE(expected_ctx));
-+	WRITE_ONCE(booted_ctx, ctx);
-+	/* Publishes booted_ctx, and the primary changes expected_ctx only once it sees this. */
-+	smp_store_release(&boots, k);
-+	if (k == ALT_BOOTS)
-+		GUEST_DONE();
-+	psci_cpu_off();
-+}
-+
-+static void guest_alt_secondary_host_ctx(void)
-+{
-+	alt_boot(vcpu_ctx[1]);
-+}
-+
-+static void guest_alt_secondary_guest_ctx(void)
-+{
-+	alt_boot(ALT_CTX);
-+}
-+
-+static void clean_to_poc(void *p, size_t size)
-+{
-+	u64 line = 4UL << SYS_FIELD_GET(CTR_EL0, DminLine, read_sysreg(ctr_el0));
-+	u64 addr;
-+
-+	for (addr = (u64)p & ~(line - 1); addr < (u64)p + size; addr += line)
-+		asm volatile("dc cvac, %0" : : "r"(addr) : "memory");
-+	dsb(sy);
-+}
-+
-+static void guest_alt_primary(void)
-+{
-+	struct pvm_boot_args *alt = (struct pvm_boot_args *)ALT_CTX;
-+	bool guest_ctx = true;
++	struct arm_smccc_res res;
 +	unsigned long ret;
-+	u64 ctx;
-+	u32 k;
 +
 +	pkvm_guest_init();
 +
-+	/* The trampoline reads the context with the MMU off. */
-+	*alt = *(struct pvm_boot_args *)vcpu_ctx[1];
-+	alt->jump_tgt = (u64)guest_alt_secondary_guest_ctx;
-+	clean_to_poc(alt, sizeof(*alt));
++	/* The vendor-hyp calls require SMCCC 1.1. */
++	ret = pkvm_hvc(ARM_SMCCC_VERSION_FUNC_ID, 0, 0, 0);
++	__GUEST_ASSERT((s32)ret >= ARM_SMCCC_VERSION_1_1, "SMCCC_VERSION 0x%lx", ret);
 +
-+	for (k = 1; k <= ALT_BOOTS; k++) {
-+		/*
-+		 * CPU_ON returns ALREADY_ON until the host has handled the secondary's CPU_OFF.
-+		 * Each attempt flips the context, so a boot from the previous attempt's context
-+		 * fails alt_boot()'s check.
-+		 */
-+		do {
-+			guest_ctx = !guest_ctx;
-+			ctx = guest_ctx ? ALT_CTX : vcpu_ctx[1];
-+			WRITE_ONCE(expected_ctx, ctx);
-+			ret = __psci_cpu_on(vcpu_mpidr[1], ctx);
-+			__GUEST_ASSERT(ret == PSCI_RET_SUCCESS || ret == PSCI_RET_ALREADY_ON,
-+				       "CPU_ON 0x%lx", ret);
-+		} while (ret != PSCI_RET_SUCCESS);
++	smccc_hvc(ARM_SMCCC_VENDOR_HYP_CALL_UID_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
++	GUEST_ASSERT_EQ(res.a0, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_0);
++	GUEST_ASSERT_EQ(res.a1, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_1);
++	GUEST_ASSERT_EQ(res.a2, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_2);
++	GUEST_ASSERT_EQ(res.a3, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_3);
 +
-+		/* Pairs with the smp_store_release() in alt_boot(). */
-+		pkvm_guest_wait_until(smp_load_acquire(&boots) >= k);
-+		/* Only the primary powers the secondary on, so another boot can't be in flight. */
-+		GUEST_ASSERT_EQ(READ_ONCE(boots), k);
-+		GUEST_ASSERT_EQ(READ_ONCE(booted_ctx), ctx);
++	smccc_hvc(ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
++	GUEST_ASSERT_EQ(res.a0, KVM_FEATURES);
++	GUEST_ASSERT_EQ(res.a1, 0);
++	GUEST_ASSERT_EQ(res.a2, 0);
++	GUEST_ASSERT_EQ(res.a3, 0);
++
++	/* EL2 returns NOT_SUPPORTED for a call it doesn't implement, rather than forward it. */
++	ret = pkvm_hvc(FFA_VERSION_FUNC_ID, FFA_VERSION_1_0, 0, 0);
++	GUEST_ASSERT_EQ(ret, SMCCC_RET_NOT_SUPPORTED);
++	GUEST_ASSERT_EQ(pkvm_hvc(ARM_SMCCC_TRNG_VERSION, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
++	GUEST_ASSERT_EQ(pkvm_hvc(UNKNOWN_FUNC_ID, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
++
++	GUEST_DONE();
++}
++
++static void undef_handler(struct ex_regs *regs)
++{
++	undef_pc = regs->pc;
++	regs->pc += 4;
++}
++
++/* EL2 injects an UNDEF for a protected guest's SMC. */
++static void guest_smc(void)
++{
++	pkvm_guest_init();
++
++	{
++		register u64 x0 asm("x0") = ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID;
++
++		asm volatile("smc_insn: smc #0" : "+r"(x0) : : "x1", "x2", "x3", "memory");
 +	}
-+
++	GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn);
 +	GUEST_DONE();
 +}
 +
-+static void guest_handshake_secondary(void)
-+{
-+	u32 k = READ_ONCE(boots) + 1;
-+
-+	WRITE_ONCE(boots, k);
-+	if (k > HANDSHAKE_CYCLES)
-+		GUEST_DONE();
-+	pkvm_guest_wait_until(READ_ONCE(go_off) == k);
-+	psci_cpu_off();
-+}
-+
-+/* The secondary is ON until it has called CPU_OFF. */
-+static bool is_off(int id)
-+{
-+	unsigned long ret = psci_affinity_info(id);
-+
-+	__GUEST_ASSERT(ret == PSCI_0_2_AFFINITY_LEVEL_ON || ret == PSCI_0_2_AFFINITY_LEVEL_OFF,
-+		       "AFFINITY_INFO 0x%lx", ret);
-+	return ret == PSCI_0_2_AFFINITY_LEVEL_OFF;
-+}
-+
-+static void guest_handshake_primary(void)
-+{
-+	u32 k;
-+
-+	pkvm_guest_init();
-+
-+	for (k = 1; k <= HANDSHAKE_CYCLES; k++) {
-+		GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_SUCCESS);
-+
-+		pkvm_guest_wait_until(READ_ONCE(boots) >= k);
-+		/* The secondary has booted and waits for go_off, so it is still ON. */
-+		GUEST_ASSERT_EQ(psci_affinity_info(1), PSCI_0_2_AFFINITY_LEVEL_ON);
-+
-+		WRITE_ONCE(go_off, k);
-+
-+		pkvm_guest_wait_until(is_off(1));
-+		/* It is OFF and only the primary powers it on, so a boot can't be in flight. */
-+		GUEST_ASSERT_EQ(READ_ONCE(boots), k);
-+	}
-+
-+	/* One more boot lets the secondary finish instead of powering off. */
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_SUCCESS);
-+	GUEST_DONE();
-+}
-+
-+static void guest_race_caller(void)
-+{
-+	WRITE_ONCE(race_ready, 1);
-+	pkvm_guest_wait_until(READ_ONCE(race_go));
-+	race_ret[1] = psci_cpu_on(2);
-+	/* Publishes race_ret[1] to the primary. */
-+	smp_store_release(&race_done, 1);
-+	GUEST_DONE();
-+}
-+
-+/* The target stays on, since one that powered off would let both racing CPU_ONs succeed. */
-+static void guest_race_target(void)
-+{
-+	WRITE_ONCE(boots, READ_ONCE(boots) + 1);
-+	GUEST_DONE();
-+}
-+
-+static void guest_race_primary(void)
-+{
-+	unsigned long loser;
-+	int winner;
-+
-+	pkvm_guest_init();
-+
-+	/* vCPU 1 has never been on, and only the primary calls CPU_ON on it. */
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_SUCCESS);
-+	pkvm_guest_wait_until(READ_ONCE(race_ready));
-+
-+	WRITE_ONCE(race_go, 1);
-+	race_ret[0] = psci_cpu_on(2);
-+
-+	/* Pairs with the smp_store_release() in guest_race_caller(). */
-+	pkvm_guest_wait_until(smp_load_acquire(&race_done));
-+	pkvm_guest_wait_until(READ_ONCE(boots));
-+	/* Both callers have returned, and vCPU 2 has booted and stays on. */
-+	GUEST_ASSERT_EQ(READ_ONCE(boots), 1);
-+
-+	winner = race_ret[0] == PSCI_RET_SUCCESS ? 0 : 1;
-+	loser = race_ret[!winner];
-+	GUEST_ASSERT_EQ(race_ret[winner], PSCI_RET_SUCCESS);
-+	__GUEST_ASSERT(loser == PSCI_RET_ON_PENDING || loser == PSCI_RET_ALREADY_ON,
-+		       "losing CPU_ON 0x%lx", loser);
-+
-+	GUEST_SYNC(loser);
-+	GUEST_DONE();
-+}
-+
-+static struct kvm_vcpu *secondary_vcpu;
-+static u64 sync_arg;
-+
-+static void run_secondary_on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	if (uc->args[1] == SYNC_RUN_SECONDARY)
-+		pkvm_run_loop(secondary_vcpu, NULL);
-+}
-+
-+static void wire_target(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
-+{
-+	u64 mpidr = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MPIDR_EL1));
-+
-+	write_guest_global(vm, vcpu_mpidr[vcpu->id], mpidr & MPIDR_HWID_BITMASK);
-+	write_guest_global(vm, boot_entry, pkvm_idmap_gpa(vm));
-+}
-+
-+static void wire_secondary(struct kvm_vm *vm, struct kvm_vcpu *vcpu, void *guest_code)
-+{
-+	gpa_t ctx;
-+
-+	wire_target(vm, vcpu);
-+	ctx = pkvm_vcpu_setup_boot_secondary(vcpu, guest_code);
-+	write_guest_global(vm, vcpu_ctx[vcpu->id], ctx);
-+}
-+
-+static void test_protocol(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+	secondary_vcpu = vcpus[1];
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_primary);
-+	wire_secondary(vm, vcpus[1], guest_secondary);
-+
-+	pkvm_run_loop(vcpus[0], run_secondary_on_sync);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/* vCPU 1 exists but never runs, so EL2 never creates its hyp vCPU. */
-+static void test_cpu_on_unregistered(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_cpu_on_unregistered);
-+	wire_target(vm, vcpus[1]);
-+
-+	pkvm_run_loop(vcpus[0], NULL);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void assert_system_event(void *guest_code, u32 type, u64 flags)
++static void run_guest(void *guest_code, bool smc)
 +{
 +	struct kvm_vcpu *vcpu;
-+	struct kvm_run *run;
 +	struct kvm_vm *vm;
 +
 +	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_code);
-+
-+	run = vcpu->run;
-+	vcpu_run(vcpu);
-+
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_SYSTEM_EVENT);
-+	TEST_ASSERT_EQ(run->system_event.type, type);
-+	TEST_ASSERT(run->system_event.ndata >= 1, "ndata: %u", run->system_event.ndata);
-+	TEST_ASSERT_EQ(run->system_event.data[0], flags);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/* When EL2 creates a hyp vCPU, the vCPU may be RUNNABLE only if it is the primary. */
-+static void assert_second_runnable_rejected(struct kvm_vcpu *vcpu)
-+{
-+	int ret = _vcpu_run(vcpu);
-+
-+	TEST_ASSERT(ret == -1 && errno == EINVAL,
-+		    "second RUNNABLE vCPU: expected -1/EINVAL, got %d/%d", ret, errno);
-+}
-+
-+static void test_forged_runnable(void)
-+{
-+	struct kvm_mp_state mps = { .mp_state = KVM_MP_STATE_RUNNABLE };
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_boot_and_done);
-+	pkvm_run_loop(vcpus[0], NULL);
-+
-+	vcpu_mp_state_set(vcpus[1], &mps);
-+	assert_second_runnable_rejected(vcpus[1]);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_second_primary(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vcpu_init init;
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_boot_and_done);
-+	pkvm_run_loop(vcpus[0], NULL);
-+
-+	/* Re-INIT without POWER_OFF leaves the vCPU RUNNABLE. */
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_PSCI_0_2);
-+	vcpu_ioctl(vcpus[1], KVM_ARM_VCPU_INIT, &init);
-+	assert_second_runnable_rejected(vcpus[1]);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/* Once a secondary has a hyp vCPU that is off, the host can't set it RUNNABLE or SUSPENDED. */
-+static void test_run_gate_off(void)
-+{
-+	struct kvm_mp_state mps = { .mp_state = KVM_MP_STATE_RUNNABLE };
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+
-+	pkvm_vcpu_setup_boot_secondary(vcpus[1], guest_boot_and_done);
-+
-+	ret = __vcpu_ioctl(vcpus[1], KVM_SET_MP_STATE, &mps);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "forged RUNNABLE: expected -1/EPERM, got %d/%d", ret, errno);
-+	mps.mp_state = KVM_MP_STATE_SUSPENDED;
-+	ret = __vcpu_ioctl(vcpus[1], KVM_SET_MP_STATE, &mps);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "forged SUSPENDED: expected -1/EPERM, got %d/%d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void *vcpu_thread(void *vcpu)
-+{
++	if (smc)
++		vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_UNKNOWN, undef_handler);
 +	pkvm_run_loop(vcpu, NULL);
-+	return NULL;
-+}
-+
-+static void record_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	sync_arg = uc->args[1];
-+}
-+
-+/* The secondary runs on its own thread, so a CPU_ON can race its CPU_OFF. */
-+static void run_threaded(struct kvm_vcpu *vcpus[])
-+{
-+	pthread_t thread;
-+
-+	kvm_pthread_create(&thread, NULL, vcpu_thread, vcpus[1]);
-+	pkvm_run_loop(vcpus[0], record_sync);
-+	kvm_pthread_join(thread, NULL);
-+}
-+
-+static void test_stress(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_stress_primary);
-+	wire_secondary(vm, vcpus[1], guest_stress_secondary);
-+
-+	run_threaded(vcpus);
-+
 +	kvm_vm_free(vm);
-+}
-+
-+static void test_alternating_ctx(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, ALT_CTX, ALT_MEMSLOT,
-+				    vm_adjust_num_guest_pages(vm->mode, 1), 0);
-+	virt_map(vm, ALT_CTX, ALT_CTX, 1);
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_alt_primary);
-+	wire_secondary(vm, vcpus[1], guest_alt_secondary_host_ctx);
-+
-+	run_threaded(vcpus);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_handshake(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_handshake_primary);
-+	wire_secondary(vm, vcpus[1], guest_handshake_secondary);
-+
-+	run_threaded(vcpus);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/* Returns the number of rounds in which the losing CPU_ON returned ON_PENDING. */
-+static int test_concurrent_cpu_on(void)
-+{
-+	int i, on_pending = 0;
-+
-+	for (i = 0; i < RACE_ROUNDS; i++) {
-+		struct kvm_vcpu *vcpus[3];
-+		pthread_t target;
-+		struct kvm_vm *vm;
-+
-+		vm = pkvm_vm_create(3, 0, vcpus);
-+
-+		pkvm_vcpu_setup_boot(vcpus[0], guest_race_primary);
-+		wire_secondary(vm, vcpus[1], guest_race_caller);
-+		wire_secondary(vm, vcpus[2], guest_race_target);
-+
-+		kvm_pthread_create(&target, NULL, vcpu_thread, vcpus[2]);
-+		run_threaded(vcpus);
-+		kvm_pthread_join(target, NULL);
-+
-+		kvm_vm_free(vm);
-+
-+		on_pending += sync_arg == PSCI_RET_ON_PENDING;
-+	}
-+
-+	return on_pending;
 +}
 +
 +int main(void)
 +{
-+	int on_pending;
-+
 +	TEST_REQUIRE(pkvm_supported());
 +
 +	ksft_print_header();
-+	ksft_set_plan(13);
++	ksft_set_plan(2);
 +
-+	test_protocol();
-+	ksft_test_result_pass("PSCI protocol and CPU_ON boot\n");
-+	test_cpu_on_unregistered();
-+	ksft_test_result_pass("CPU_ON of a vCPU with no hyp vCPU\n");
-+	assert_system_event(guest_system_off, KVM_SYSTEM_EVENT_SHUTDOWN, 0);
-+	ksft_test_result_pass("SYSTEM_OFF\n");
-+	assert_system_event(guest_system_reset, KVM_SYSTEM_EVENT_RESET, 0);
-+	ksft_test_result_pass("SYSTEM_RESET\n");
-+	assert_system_event(guest_system_reset2_smc32, KVM_SYSTEM_EVENT_RESET,
-+			    KVM_SYSTEM_EVENT_RESET_FLAG_PSCI_RESET2);
-+	ksft_test_result_pass("SYSTEM_RESET2 (SMC32)\n");
-+	assert_system_event(guest_system_reset2_smc64, KVM_SYSTEM_EVENT_RESET,
-+			    KVM_SYSTEM_EVENT_RESET_FLAG_PSCI_RESET2);
-+	ksft_test_result_pass("SYSTEM_RESET2 (SMC64)\n");
-+	test_forged_runnable();
-+	ksft_test_result_pass("forged RUNNABLE rejected at hyp vCPU creation\n");
-+	test_second_primary();
-+	ksft_test_result_pass("second RUNNABLE vCPU rejected\n");
-+	test_run_gate_off();
-+	ksft_test_result_pass("forged RUNNABLE and SUSPENDED of an OFF vCPU rejected\n");
-+	test_stress();
-+	ksft_test_result_pass("CPU_ON/CPU_OFF race: %d boots\n", STRESS_BOOTS);
-+	test_alternating_ctx();
-+	ksft_test_result_pass("CPU_ON alternating context: %d boots\n", ALT_BOOTS);
-+	test_handshake();
-+	ksft_test_result_pass("CPU_OFF/CPU_ON handshake: %d cycles\n", HANDSHAKE_CYCLES);
-+	on_pending = test_concurrent_cpu_on();
-+	ksft_test_result_pass("concurrent CPU_ON: one winner in %d rounds, %d ON_PENDING losers\n",
-+			      RACE_ROUNDS, on_pending);
++	run_guest(guest_code, false);
++	ksft_test_result_pass("SMCCC surface\n");
++
++	run_guest(guest_smc, true);
++	ksft_test_result_pass("SMC takes an UNDEF\n");
 +
 +	ksft_finished();
 +}
