@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69C1606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD5E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TjyFIKEh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iizTAz/G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uwdLuY0a4XcrAfEJBRKuZdKmGW1x/cWXgOdDtu8fTho=; b=TjyFIKEhDVJWjw
-	qd5+6UbAUliP7jYUDVRbZxgo0oxk+afszgiM1/deV5rdgHcgTpHyU7WNdVGA0axzcNC1plTa1NkH2
-	KvgL3S8jF0gDtIsQUa1OVzYqbX4JcQ/Q+be6Xtr+ur15fqWTQ9FJKvraARskUp5JuBALDK0+SAnrx
-	VxIgE7jxGqPqr8HFDvXc04ZRfqkX5e5ldhIIB/6shak9k0CgpOtrMNlm7Zn03CsJxFmuZjaro3Udz
-	xKJqcDij0DNmzcz9Z1b6dbFdF8DbqnUd5OZpIpe3Hm4XaDIhGgn9WuQ9oD2m/cKY4UY7XLrXzQC3v
-	MAHKnnvOz05E28DgA54Q==;
+	List-Owner; bh=N5Mi5jNPwNIP7zdXCdT3BMPjnsb3mMAz8F5gIHEc1cw=; b=iizTAz/G7SOjRK
+	bsF3ZUfK9n5VQ8zfJtRius3P+b+7qhVWWbRgqa/tHjhnsPywvqMaHG0vwwky2/eNZJLmg8iddhWEE
+	vzree34P1TrLWxxqZfNWaRuiDV+4rLVmMRGjCK5sr2LzNpN5zDHF07WlX7HHjRWAgdQp7yEGRUSlF
+	Yk7Eu1/Mzn1qY6JiMgtuNL6z7V89IikMMqEwSQuKsYoDVtZuaW5/FPH3GoF8nNls789PIzVIKMoCD
+	MyMW4cQGNuJseLkNoxTAJRi33MaBCGE5RUyeJfV5v2tU/Q+dCl57JuTz/Rk0Zv3sKPj16XI8rqQM3
+	f1RjHVjveUTEFzi0HG8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDA7-00000008vOa-1sNu;
-	Mon, 14 Dec 2026 21:00:47 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdDAC-00000008vPL-2Iv5;
+	Mon, 14 Dec 2026 21:00:52 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDA6-00000008vOU-1dgv
+	id 1xdDA9-00000008vOn-3cuT
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 21:00:46 +0000
+	Mon, 14 Dec 2026 21:00:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C108A406DB;
+	by tor.source.kernel.org (Postfix) with ESMTP id EAC0560F34;
+	Mon, 14 Dec 2026 21:00:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32BB91F00936;
 	Mon, 14 Dec 2026 21:00:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77D431F00936;
-	Mon, 14 Dec 2026 21:00:42 +0000 (UTC)
 From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-To: linux@roeck-us.net, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org, 
- rdunlap@infradead.org, nicolas.ferre@microchip.com, 
- linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Robert Marko <robert.marko@sartura.hr>
-Cc: luka.perkov@sartura.hr
-In-Reply-To: <20261111161619.232141-1-robert.marko@sartura.hr>
-References: <20261111161619.232141-1-robert.marko@sartura.hr>
-Subject: Re: (subset) [PATCH v3 1/4] dt-bindings: hwmon: fan-common: reject
- zero pulses per revolution
-Message-Id: <179728204221.893413.4324310731118310056.b4-ty@tuxon.dev>
-Date: Mon, 14 Dec 2026 23:00:42 +0200
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Kendall Willis <k-willis@ti.com>
+Cc: s-kochidanadu@ti.com, a-kaur@ti.com, s-tripathi1@ti.com, vishalm@ti.com, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20260928-gpio-dt-binding-fix-v1-1-552e4b324a36@ti.com>
+References: <20260928-gpio-dt-binding-fix-v1-1-552e4b324a36@ti.com>
+Subject: Re: [PATCH] ARM: dts: microchip: at91-kizbox3-hs: consolidate
+ gpio-keys pinctrl
+Message-Id: <179728204586.893413.1900311599047379156.b4-ty@tuxon.dev>
+Date: Mon, 14 Dec 2026 23:00:45 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -70,15 +70,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 11 Nov 2026 17:12:45 +0100, Robert Marko wrote:
-> A fan sensor cannot produce zero tachometer pulses per revolution.
-> Add a minimum of one to the shared fan schema so every user rejects
-> this invalid value.
+On Mon, 28 Sep 2026 15:33:03 -0500, Kendall Willis wrote:
+> The gpio-keys node had five pinctrl entries (pinctrl-0 through pinctrl-4)
+> all mapped to the same state name "default". Merge all phandles into a
+> single pinctrl-0 property with one "default" state name. This causes no
+> functional change, but is inline with the current kernel style of one
+> pinctrl entry per state.
+> 
+> 
+> [...]
 
 Applied, thanks!
 
-[4/4] arm64: dts: microchip: lan969x: add fan controller
-      https://git.kernel.org/at91/c/f1ac0d69c4a25dbe4eac162d6114faa5b620fe7f
+[1/1] ARM: dts: microchip: at91-kizbox3-hs: consolidate gpio-keys pinctrl
+      https://git.kernel.org/at91/c/215ba6848b4d564da38460779db7d754090a2356
 
 Best regards,
 -- 
