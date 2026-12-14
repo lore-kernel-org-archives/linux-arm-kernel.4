@@ -2,77 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC211606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:47:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0CAD606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:51:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qm2Vs11E;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HpRxQX5R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FbDkMUgG;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ijGEu/jQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IxAWqpki34N26bTkqXdvEzz/PC1cKXRUfKrHZBCjWTQ=; b=Qm2Vs11EwSuz8YPAIUYDXSt+G8
-	kWydFo2KWM9eNsY6f7ZR746cjHST9UapKmIVAuZ5bi/UdfVByn2nO0PmrwSVGq3gyn8Xh5aSuw2l2
-	0Ft8jyANChsNx9RwAgDatJd/T5KvBSljxpja4zFjgwkiet8/YjYrjxuNy61fWfJM51kb4aUa7YoZK
-	0i1Ib0yifx+FYrCkXNch1wpjak40slJAhSmt2+Bz4yMGoIrrRcPPxotnx/VgT9IURrpPYsrff9BBx
-	MOkVcPyfD187qtvMLcyCGLCMNiUGX+BqalTxnDTRB6FWiV1Hx9aSREnD9lAz8pxETmRM2ZAuAwmyK
-	MdIw/RvQ==;
+	bh=rP+6ZJOKcsNC/7bzR/OUWMXlS4edQVD+TcW4soYy948=; b=FbDkMUgGmgp+nBMxguepY1awSg
+	JYWbL4Omk74i40FuMV6qWdPN2BWYs+Zi9WNy6LLUJ1zXEX4qrXYM/QiV9HUPkWjTLtblGxgBXyJ5L
+	dLUsC7PL5dGFM0oNfNDezCJgcJgFqMTCWVDY/Hnu/m/v5oTIBeScCIvCig9t2SEeNgxuFSZupguU9
+	EwiqReylmOBJILfnQoMWHuwbrVn/NOlHEptDoTtHtocvLUWyoAcFJyja8btYcLI/tmFl7wpjIWWIf
+	tEiyNjH3Rf7OkWfccdpgTf5fpzXnlGkqvv7U6J5BRwpR4QDFcMz/VPoUxrFIb5XzwS+8M3FwAr+aX
+	VAssvlDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1hv-00000006kyn-2zV6;
-	Mon, 14 Dec 2026 08:46:55 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xd1mF-00000006lW6-2PN1;
+	Mon, 14 Dec 2026 08:51:23 +0000
+Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1hr-00000006kyM-23p8
+	id 1xd1mC-00000006lVg-2Ycc
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 08:46:53 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id BF80A1A1AA0;
-	Mon, 14 Dec 2026 08:46:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 74BA960223;
-	Mon, 14 Dec 2026 08:46:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3EC9B11ED2B26;
-	Mon, 14 Dec 2026 09:46:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797238005; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=IxAWqpki34N26bTkqXdvEzz/PC1cKXRUfKrHZBCjWTQ=;
-	b=HpRxQX5RXirwg3xy9cdi7JsUHoiduzphS5aJLk77DjTTpSLz8esic2A0HfRJkEWJjbQk2O
-	j+7Rj2ZzESanLvwPDrlC27R0mdKt8cK/lAzX/ffZSimhBAhxIRgvoN2LNJ9Ty8CA3bC7M4
-	kdUIRiVPJNwjbiFqUXhJsAS42qLRCQ9XCAar1LxFiRHfb77tqxIHKN4AgfA1uuZTgXBLG5
-	9z1Kw9oE9WZpiYeR57cXisi9yerETZ1wy8F/ABFffociaJ1WeBUEnqByqHBXZ0CUvlEH08
-	MDDPg3SirWEmT7STXAD816qbwPTWObMxVM9SgL0yG43v4kZ0rxvlTIUFSHGi7w==
-Message-ID: <3ccf3e38ce760c678319a5fe381a6879a6c82a10.camel@bootlin.com>
-Subject: Re: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Len Brown <lenb@kernel.org>, Stephen Boyd <sboyd@kernel.org>, Brian
- Masney	 <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
- Russell King <linux@armlinux.org.uk>, Maciej Wieczor-Retman
- <maciej.wieczor-retman@intel.com>,  Pawel Chmielewski
- <pawel.chmielewski@intel.com>, linux-acpi@vger.kernel.org,
- linux-clk@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
- acpica-devel@lists.linux.dev, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>, gregory.clement@bootlin.com,
- maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com
-Date: Mon, 14 Dec 2026 09:46:37 +0100
-In-Reply-To: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
-References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
-	 <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	Mon, 14 Dec 2026 08:51:22 +0000
+Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so3268977a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 00:51:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797238277; x=1797843077; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rP+6ZJOKcsNC/7bzR/OUWMXlS4edQVD+TcW4soYy948=;
+        b=ijGEu/jQZ53HFAFQS5egVO9iKsXVAVnWZ7VdR7L4wEB/tT/0ggQLtweZXEb3arwnJa
+         CaL9DI1RiaEcDIgCZfjYRljwbFwrY2zRfYkh6Ny3MJ/kVha9GK8GN3mPFB3JZC6jq9oX
+         h6hQ3DGza55vKpFIJo6MxRsSmSkNPLKWlsNmz3IFPBfP87UhD0RLN4S23zzvUgyMlx/N
+         AnK85cyMn63d9V4AmB9mcocrjHrlT/8F0aV1bIyabyd4t6isC++noMsnwHnaNBiKYy5d
+         n2q4jA7VGNR6yCTdiMtQ2+PQN2b0U5c4QoijyA4VnZmWAxHfQd67Mf0D3ndbnvmRsfMy
+         AnMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238277; x=1797843077;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rP+6ZJOKcsNC/7bzR/OUWMXlS4edQVD+TcW4soYy948=;
+        b=tZrI0UuiRMJ798LYHrhqS9od+FtkSAzmooTP4moHLWSyrejVNfpieO6JA84x1hz54x
+         swOOf5LmazzVu3TjukAn5B5hM8cK+en+tlJ9f/RAH6UtwwWAjtoVb/itf4+dedkUWDOB
+         w/BT2P0VFyrcNQAqF/GuCII7ZNNPHZDPygMIlKFmTW9YCGDc2lTmbh3paI0vk6OWRtge
+         7AcnsFz1q+8Qqg24npfJ12uDKOtsBDzPlr3lKmMpz1TPhozTR7XG+0i0UjJmQqCLJiK0
+         f7Td8a6yQjzhCHQkIfRXbQz/SXkI7C06Y4M2zpsHGbAEBzV2dCa9dnQFLOSMod5nKrY2
+         nS2g==
+X-Forwarded-Encrypted: i=1; AL+hErFmh3yK5ro+y5Qgqta7Y4+mQoyzbmjFMhDXB2f3UNaSlo2856Fh3FXS0/bHY9xafj0EZ//87PTdObe7kdd/S7cq@lists.infradead.org
+X-Gm-Message-State: APuU4Z/h38Jx1pSAv0VFue85Mg33Ay+sx2E3ncY2RvFoFvfAEUVdhorf
+	Lq6NwMAlg01st22/wAgexVrwrp2Vq4SZH52Dp5YNh38nAr5+/3i7mtYZ4ZEC6wQka9Xj9fcz8iJ
+	yd824Vg==
+X-Gm-Gg: AZFdTZdHNWilvDS/uZiWLYlT8WhwoyOHaJo0hUniZe1Jid6cZrokIDLj2bL5l8jvIDg
+	3ypOzGr//y5y1yYK0saEG/RA0Dwf0ToYuRL8E37K4HK4dI/LTZek+kTRP/KPbcwB1UDx1gTllHK
+	MYTIE9XD8q4R/lotvlmw1TR2B66Myprz2RXviVhhTLP4HSr7QWgBcy4OpTVmjr8CiFsbOgaRF8f
+	MzZfD2LMNATmhSBgbRFyywvbN6sMyJx/+6H5mUgNR3z8iBtaIR5WssUjU/3XzlGyB6DgCGykQH6
+	i/mxq2H+f/uY+YCdK4hstpDplELJPJzYiCgvqmI2kceN+53Oz2bzl62Hz243xmVOqZnNNhH1BHE
+	eDzuCqFRD9ioJjkytOFQt3GhFa72KWnUGFBrpI1Q6WkLLJ9P0Q5wTuDKU4Ohvt10AYaFbdFrqsQ
+	97HXBX0o0WI/bHVhJH9fITDqFBZmJcrCR5VPBbwjezWJraLjQr0vEUdwxQyJXBhAFwG3UK+BOL5
+	+CC2R7z7jA7P63+fQLbtzyqfNbkYs41uR6joW3C5AOqxWzWuu4cWC+5NhHMA94EydrQz59XrhRa
+	7H6fGUuIxMYdmyGNT4I4oog1Eo/qwoU5AdkqQ5CqK9EJKuWPjJNdfLNwCdW4EEBy/WoVVuLIkrN
+	PAfAHf8zOlw==
+X-Received: by 2002:a17:907:9283:b0:c55:8852:5272 with SMTP id a640c23a62f3a-c55f3c1e250mr311127466b.47.1797238276956;
+        Mon, 14 Dec 2026 00:51:16 -0800 (PST)
+Received: from google.com (202.70.147.34.bc.googleusercontent.com. [34.147.70.202])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3cdasm156336966b.41.2026.12.14.00.51.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:51:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:51:13 +0100
+From: =?utf-8?Q?Pierre-Cl=C3=A9ment?= Tosi <ptosi@google.com>
+To: Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Peter Collingbourne <peter@pcc.me.uk>
+Subject: Re: [PATCH 1/8] arm64: Clear PSTATE.TCO when enabling user MTE
+Message-ID: <ax-tl7QWIEF_1otq@google.com>
+References: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
+ <20261208-mte-better-tco-v1-1-58c53f87610a@google.com>
+ <ax79WYTauqjMj790@willie-the-truck>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax79WYTauqjMj790@willie-the-truck>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_004651_732470_050FA7F0 
-X-CRM114-Status: GOOD (  18.00  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_005120_705188_6F247995 
+X-CRM114-Status: UNSURE (   9.74  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -14.2 (--------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,62 +108,23 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Rafael,
+On Sun, Dec 13, 2026 at 08:17:29PM +0000, Will Deacon wrote:
+> > Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+> 
+> Can you link to that review please? I can't find it in my inbox.
 
-Le vendredi 11 d=C3=A9cembre 2026 =C3=A0 20:06 +0100, Rafael J. Wysocki (In=
-tel) a =C3=A9crit=C2=A0:
-> On Fri, Dec 11, 2026 at 1:26=E2=80=AFPM Paul Cercueil <paul.cercueil@boot=
-lin.com>
-> wrote:
-> >=20
-> > Hi,
-> >=20
-> > Here's the v11 of my patchset that adds partial support for ACPI 6.5
-> > clock resources.
-> >=20
-> > It addresses comments from the never-happy Sashiko.
->=20
-> That still complains about a possible NULL pointer deref in patch 3:
->=20
-> https://sashiko.dev/#/patchset/20261211122620.106367-1-paul.cercueil%40bo=
-otlin.com
->=20
-> Is this real?
+Sure, note that I have reworked the commit message as suggested:
 
-It is "real" if you consider a world where it's possible to have a valid st=
-ruct
-device "dev" pointer where dev_name(dev) =3D=3D NULL. Sashiko seems to find=
- a case
-where it could happen but reading the report it does sound like it's blamin=
-g my
-patchset for preexisting bugs elsewhere.
+  https://lore.kernel.org/linux-arm-kernel/avNjcKtuQkZW0_Sr@arm.com
 
-> > The two parts (clk and ACPI) are needed for client code to just
-> > clk_get() the ACPI clocks, but there is no dependency between the two,
-> > which means that they can go through different trees if you think it's
-> > better this way.
->=20
-> Well, I guess it's better to route them together, but then I'd like to
-> get a tag on the clk part from someone.
->=20
-> Anyway, I think that this has just missed the mark for 7.5 because
-> I'll be sending pull requests for it next week and I want stuff to get
-> some linux-next coverage before I request it to be pulled.=C2=A0 Sorry
-> about that.
->=20
-> So please take your time, make Sashiko happy and target 7.6.
-
-Making Sashiko happy is a task in itself, heh.
-
-Ok, I'll hibernate this until next -rc1 then.
-
-Cheers,
--Paul
+-- 
+Pierre
 
