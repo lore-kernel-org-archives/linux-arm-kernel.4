@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0BC0606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:40:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1DE606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UymkxMEe;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYsmgaRA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KWOqs6mh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzmIQ/po
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kcj7Cs9LzEEYl4dv5txNM5K/fd1LaMFA0nGqn2odJCM=; b=UymkxMEei67KAh
-	ZftaCmh/anV70jJYc1YHhlN5W6AHjiQEfIkEl4OMXHNzVo2K/GCO9Qgdniq6vaEf3pO0T3ZcmrTdB
-	qCk0dfpw8545CLDociK60eHFH2FZKze4hqmxfuNrsSwGHsVZVvcMMZk1wx3F7dhZeuwj/+3BeGk7Q
-	y/g+NCIPbtQ9jCYuIrjnWHGyB+jKt/Lt5s9g6MIMTLUJJEkZhBD7L/tvavcwIUUxzCG+4DYjxPDwG
-	RUXfe0OK6mDqna86I8yE0DTarAgZfsSDf2QizenIhhOBhqga/Zrr7We1eO8E+ETW7OO/9lN1D2nfn
-	H72Z5RSqrAepxN0gXDWg==;
+	List-Owner; bh=E6icnJ7p2SuvJzrNqPSENqju7eWSxmjXyxdl6BG4E40=; b=KWOqs6mhSKsGd+
+	HMDkLN4U8foTAu9Ssqdi04OZNB1Cj7M6KgnVhMpuHM4gsTWyuyxRNu0FCYwNFo4RrWX/0+mvWcvvC
+	st1mkKj0/2wiW9KIF5dBWTc+4/Wq0v8SX1wTgT5tqYE3AcNcJTIN4lBBmkLBoYa4xuj6oVCWaIZ37
+	2DGhMC0D8xvmp3RZPQ3QQFVsq/WlsAdbGAodN1AFynM7+FBtNSR2z1zuhUNQI2lVcTgqnmQzH9lep
+	kL3VoIwtmFHQeQUQzI6yNCd40HSELkjjO3tLOXqo/BAVz/vjeY+X5tQVR+u+xaTELviRZ8JoeIZM+
+	JZun/U6ASpNeit7PzovA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Y2-00000006zBY-3o3D;
-	Mon, 14 Dec 2026 09:40:46 +0000
+	id 1xd2Y3-00000006zCF-1D5K;
+	Mon, 14 Dec 2026 09:40:47 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Xt-00000006z0f-3siv
+	id 1xd2Xx-00000006z5w-2XWb
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:40:38 +0000
+	Mon, 14 Dec 2026 09:40:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 59C8261F9D;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0A29761FAD;
+	Mon, 14 Dec 2026 09:40:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808C51F01565;
 	Mon, 14 Dec 2026 09:40:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3751F00936;
-	Mon, 14 Dec 2026 09:40:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241237;
-	bh=kcj7Cs9LzEEYl4dv5txNM5K/fd1LaMFA0nGqn2odJCM=;
+	s=k20260515; t=1797241240;
+	bh=E6icnJ7p2SuvJzrNqPSENqju7eWSxmjXyxdl6BG4E40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MYsmgaRALLNWQCxAZwxFTpN+AaLYR2YF/3VV+Bhdn9PENSqlpqLzJ8ZDUOwmrKdWT
-	 I7TRYtdPC0J7o8cZYcGPDsEL3UlqWf11c66kZPtvyArQ6xHqJDAhPDFyVux5lx/G20
-	 96deXBEzL/3a0WeMDiyvyyPRo0M/Szij3oVQuBVeDENPFA5wDANERGUSLE/wRNIg3z
-	 76YdVyA+74VYGqhM5NLmpSlfmpV/+Si5H93Pyu/Ksj90tcWixTbRIr/2s603/aFFv7
-	 ww6doZtDbKpM061/KePsGWLJDW00CgkhRbsbgsnRwvqAZkPNRr3eY1ObIvWJ848CHd
-	 R7b7ri3qwMJ9Q==
+	b=IzmIQ/po1kvtlEpz/TWD16Wt+0r5QOp1hyIXWue+1axrWRxFPzDLNJeUx+gM3Jx6M
+	 fzcn7SzhHtsiVq4j/LRsMCIv563FzMv9elKMQP4No+vqw8fPU3uYbYyc90e/w5QSVn
+	 mZbDmmM8fYW15WHwuAj6vyfcHCO8sp19PF2JF5N5Vp2hbBrGu9pcz3BSSYWfby1rGC
+	 JqiTWaMN7ViHu0abkHFwuc/iwP1PnfynyWkushy1s3Ppo0GigaaP8sObKprT3dmVbI
+	 yGGynTerEEpYwF3n16eD2SJYov+1W2oI2BgDkGGkyCxXkz3rHC3dHTPmU/VDbG8bn6
+	 HUg8eLzY3tVJA==
 From: Michael Walle <mwalle@kernel.org>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -60,9 +60,9 @@ To: William Breathitt Gray <wbg@kernel.org>,
 	Joseph Telaak <joseph@telaak.dev>
 Cc: linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v4 12/14] gpio: 104-idi-48: create the regmap-irq chip from the gpio-regmap callback
-Date: Mon, 14 Dec 2026 10:39:20 +0100
-Message-ID: <20261214093925.367529-13-mwalle@kernel.org>
+Subject: [PATCH v4 13/14] gpio: i8255: create the regmap-irq chip from the gpio-regmap callback
+Date: Mon, 14 Dec 2026 10:39:21 +0100
+Message-ID: <20261214093925.367529-14-mwalle@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093925.367529-1-mwalle@kernel.org>
 References: <20261214093925.367529-1-mwalle@kernel.org>
@@ -94,89 +94,155 @@ behavior.
 Signed-off-by: Michael Walle <mwalle@kernel.org>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/gpio/gpio-104-idi-48.c | 39 +++++++++++++++++++++++++---------
- 1 file changed, 29 insertions(+), 10 deletions(-)
+ drivers/gpio/gpio-104-dio-48e.c | 31 +++++++++++++++++++++++--------
+ drivers/gpio/gpio-i8255.c       |  3 ++-
+ drivers/gpio/gpio-i8255.h       |  8 ++++++--
+ 3 files changed, 31 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpio/gpio-104-idi-48.c b/drivers/gpio/gpio-104-idi-48.c
-index 93d7ccaded83..0e5e150c7de3 100644
---- a/drivers/gpio/gpio-104-idi-48.c
-+++ b/drivers/gpio/gpio-104-idi-48.c
-@@ -123,15 +123,34 @@ static const char *idi48_names[IDI48_NGPIO] = {
- 	"Bit 18 B", "Bit 19 B", "Bit 20 B", "Bit 21 B", "Bit 22 B", "Bit 23 B"
+diff --git a/drivers/gpio/gpio-104-dio-48e.c b/drivers/gpio/gpio-104-dio-48e.c
+index 7ddf578ba530..27a3f94c6e79 100644
+--- a/drivers/gpio/gpio-104-dio-48e.c
++++ b/drivers/gpio/gpio-104-dio-48e.c
+@@ -9,6 +9,7 @@
+ #include <linux/bits.h>
+ #include <linux/device.h>
+ #include <linux/err.h>
++#include <linux/gpio/regmap.h>
+ #include <linux/i8254.h>
+ #include <linux/ioport.h>
+ #include <linux/irq.h>
+@@ -113,6 +114,8 @@ static const struct regmap_irq dio48e_regmap_irqs[] = {
+  * @regs:	virtual mapping for device registers
+  * @flags:	IRQ flags saved during locking
+  * @irq_mask:	Current IRQ mask state on the device
++ * @chip:	regmap_irq_chip for the device
++ * @irq:	Parent IRQ
+  */
+ struct dio48e_gpio {
+ 	raw_spinlock_t lock;
+@@ -120,6 +123,8 @@ struct dio48e_gpio {
+ 	void __iomem *regs;
+ 	unsigned long flags;
+ 	unsigned int irq_mask;
++	struct regmap_irq_chip *chip;
++	unsigned int irq;
  };
  
-+struct idi_48_gpio {
-+	struct regmap_irq_chip chip;
-+	struct device *dev;
-+	unsigned int irq;
-+};
-+
-+static struct irq_domain *idi_48_create_irq_domain(struct gpio_regmap *gpio)
+ static void dio48e_regmap_lock(void *lock_arg) __acquires(&dio48egpio->lock)
+@@ -163,7 +168,7 @@ static int dio48e_handle_mask_sync(const int index,
+ 				   const unsigned int mask_buf,
+ 				   void *const irq_drv_data)
+ {
+-	struct dio48e_gpio *const dio48egpio = irq_drv_data;
++	struct dio48e_gpio *const dio48egpio = gpio_regmap_get_drvdata(irq_drv_data);
+ 	const unsigned int prev_mask = dio48egpio->irq_mask;
+ 	int err;
+ 	unsigned int val;
+@@ -218,6 +223,19 @@ static int dio48e_irq_init_hw(struct regmap *const map)
+ 	return regmap_read(map, DIO48E_DISABLE_INTERRUPT, &val);
+ }
+ 
++static struct irq_domain *dio48e_create_irq_domain(struct gpio_regmap *gpio)
 +{
-+	struct idi_48_gpio *const idi48gpio = gpio_regmap_get_drvdata(gpio);
++	struct dio48e_gpio *const dio48egpio = gpio_regmap_get_drvdata(gpio);
 +	struct irq_domain *domain;
 +
-+	domain = gpio_regmap_add_irq_chip_nolock(gpio, idi48gpio->irq, IRQF_SHARED,
-+						 &idi48gpio->chip);
++	domain = gpio_regmap_add_irq_chip_nolock(gpio, dio48egpio->irq, 0, dio48egpio->chip);
 +	if (IS_ERR(domain))
-+		return dev_err_cast_probe(idi48gpio->dev, domain,
++		return dev_err_cast_probe(regmap_get_device(dio48egpio->map), domain,
 +					  "IRQ registration failed\n");
 +
 +	return domain;
 +}
 +
- static int idi_48_probe(struct device *dev, unsigned int id)
+ static int dio48e_probe(struct device *dev, unsigned int id)
  {
  	const char *const name = dev_name(dev);
- 	struct gpio_regmap_config config = {};
-+	struct idi_48_gpio *idi48gpio;
- 	void __iomem *regs;
- 	struct regmap *map;
+@@ -230,7 +248,6 @@ static int dio48e_probe(struct device *dev, unsigned int id)
+ 	int err;
  	struct regmap_irq_chip *chip;
+ 	struct dio48e_gpio *dio48egpio;
 -	struct regmap_irq_chip_data *chip_data;
--	int err;
  
- 	if (!devm_request_region(dev, base[id], IDI_48_EXTENT, name)) {
+ 	if (!devm_request_region(dev, base[id], DIO48E_EXTENT, name)) {
  		dev_err(dev, "Unable to lock port addresses (0x%X-0x%X)\n",
-@@ -148,10 +167,14 @@ static int idi_48_probe(struct device *dev, unsigned int id)
- 		return dev_err_probe(dev, PTR_ERR(map),
- 				     "Unable to initialize register map\n");
+@@ -302,17 +319,14 @@ static int dio48e_probe(struct device *dev, unsigned int id)
+ 	chip->irqs = dio48e_regmap_irqs;
+ 	chip->num_irqs = ARRAY_SIZE(dio48e_regmap_irqs);
+ 	chip->handle_mask_sync = dio48e_handle_mask_sync;
+-	chip->irq_drv_data = dio48egpio;
++	dio48egpio->chip = chip;
++	dio48egpio->irq = irq[id];
  
--	chip = devm_kzalloc_obj(dev, *chip);
--	if (!chip)
-+	idi48gpio = devm_kzalloc_obj(dev, *idi48gpio);
-+	if (!idi48gpio)
- 		return -ENOMEM;
+ 	/* Initialize to prevent spurious interrupts before we're ready */
+ 	err = dio48e_irq_init_hw(map);
+ 	if (err)
+ 		return err;
  
-+	idi48gpio->dev = dev;
-+	idi48gpio->irq = irq[id];
-+	chip = &idi48gpio->chip;
-+
- 	chip->name = name;
- 	chip->status_base = IDI48_IRQ_STATUS;
- 	chip->unmask_base = IDI48_IRQ_ENABLE;
-@@ -160,11 +183,6 @@ static int idi_48_probe(struct device *dev, unsigned int id)
- 	chip->irqs = idi48_regmap_irqs;
- 	chip->num_irqs = ARRAY_SIZE(idi48_regmap_irqs);
- 
--	err = devm_regmap_add_irq_chip(dev, map, irq[id], IRQF_SHARED, 0, chip,
--				       &chip_data);
+-	err = devm_regmap_add_irq_chip(dev, map, irq[id], 0, 0, chip, &chip_data);
 -	if (err)
 -		return dev_err_probe(dev, err, "IRQ registration failed\n");
 -
- 	config.parent = dev;
- 	config.regmap = map;
- 	config.ngpio = IDI48_NGPIO;
-@@ -172,7 +190,8 @@ static int idi_48_probe(struct device *dev, unsigned int id)
- 	config.reg_dat_base = GPIO_REGMAP_ADDR(0x0);
- 	config.ngpio_per_reg = 8;
- 	config.reg_mask_xlate = idi_48_reg_mask_xlate;
--	config.irq_domain = regmap_irq_get_domain(chip_data);
-+	config.drvdata = idi48gpio;
-+	config.create_irq_domain = idi_48_create_irq_domain;
+ 	pit_config.parent = dev;
  
- 	return PTR_ERR_OR_ZERO(devm_gpio_regmap_register(dev, &config));
+ 	err = devm_i8254_regmap_register(dev, &pit_config);
+@@ -323,7 +337,8 @@ static int dio48e_probe(struct device *dev, unsigned int id)
+ 	config.map = map;
+ 	config.num_ppi = DIO48E_NUM_PPI;
+ 	config.names = dio48e_names;
+-	config.domain = regmap_irq_get_domain(chip_data);
++	config.drvdata = dio48egpio;
++	config.create_irq_domain = dio48e_create_irq_domain;
+ 
+ 	return devm_i8255_regmap_register(dev, &config);
  }
+diff --git a/drivers/gpio/gpio-i8255.c b/drivers/gpio/gpio-i8255.c
+index 541a348447cd..8ac46bb2c235 100644
+--- a/drivers/gpio/gpio-i8255.c
++++ b/drivers/gpio/gpio-i8255.c
+@@ -129,7 +129,8 @@ int devm_i8255_regmap_register(struct device *const dev,
+ 	gpio_config.reg_set_base = GPIO_REGMAP_ADDR(I8255_REG_DAT_BASE);
+ 	gpio_config.reg_dir_in_base = GPIO_REGMAP_ADDR(I8255_REG_DIR_IN_BASE);
+ 	gpio_config.ngpio_per_reg = I8255_NGPIO_PER_REG;
+-	gpio_config.irq_domain = config->domain;
++	gpio_config.drvdata = config->drvdata;
++	gpio_config.create_irq_domain = config->create_irq_domain;
+ 	gpio_config.reg_mask_xlate = i8255_reg_mask_xlate;
+ 
+ 	return PTR_ERR_OR_ZERO(devm_gpio_regmap_register(dev, &gpio_config));
+diff --git a/drivers/gpio/gpio-i8255.h b/drivers/gpio/gpio-i8255.h
+index 9dcf639b94df..fa90044c9cd5 100644
+--- a/drivers/gpio/gpio-i8255.h
++++ b/drivers/gpio/gpio-i8255.h
+@@ -4,6 +4,7 @@
+ #define _I8255_H_
+ 
+ struct device;
++struct gpio_regmap;
+ struct irq_domain;
+ struct regmap;
+ 
+@@ -15,7 +16,9 @@ struct regmap;
+  * @map:	regmap for the i8255
+  * @num_ppi:	number of i8255 Programmable Peripheral Interface
+  * @names:	(optional) array of names for gpios
+- * @domain:	(optional) IRQ domain if the controller is interrupt-capable
++ * @drvdata:	(optional) driver data, see gpio_regmap_get_drvdata()
++ * @create_irq_domain:	(optional) create the IRQ domain if the controller is
++ *			interrupt-capable, see struct gpio_regmap_config
+  *
+  * Note: The regmap is expected to have cache enabled and i8255 control
+  * registers not marked as volatile.
+@@ -25,7 +28,8 @@ struct i8255_regmap_config {
+ 	struct regmap *map;
+ 	int num_ppi;
+ 	const char *const *names;
+-	struct irq_domain *domain;
++	void *drvdata;
++	struct irq_domain *(*create_irq_domain)(struct gpio_regmap *gpio);
+ };
+ 
+ int devm_i8255_regmap_register(struct device *dev,
 -- 
 2.47.3
 
