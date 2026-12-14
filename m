@@ -2,80 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4513606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82005606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:20:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UrpML4ji;
-	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=I9zoFhh3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aIzQPbAu;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=JbTYbhkf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xGWWoYRbFYXqTinlFDdnAOJ1opuU6OzSjxtYLyQ2O4M=; b=UrpML4jiyxg2A8
-	zhYp4wQtGro2RsANodDVIuPRrtqC8ohMPYLxK/TPKQQau+Qyk3L//ermU/UhpKsDzuq3FQHlrAYQ5
-	TrHomrkR2i4zh0hVgbj742jljmW0fLWbpMnKdXhJYopgXlKJQsCXnMHahRVtAPhFxPXDvqIMuZzBt
-	ul42L13Kf7Kw9/6yk+x8ncUFQbzKDh8Qru4G5ngDsyf2GDkP9Pra7USdi55kFvzX6dnG5ay/BQ1Z5
-	zswexVFHQ5dGrtbfzaFZ584xjH+h5LrZI7sE3bGOf8HPqHDs4j2T5p3a/bP7fWRMg1fY/SMIoduOt
-	ZBQgians1HzQt2keD13Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Am81rvVjWIN+VmmQBAwJDld/ivE64vLDpyD6mtv8FW0=; b=aIzQPbAuUmTPUPnyP6GpGagCx8
+	izY/DnV6+obniDJSoB87pXYGmqHsGw8oFtYYw7bYNqaJTQSR1smHQYcxpDWTPnaXvgfZJdhGQ4BAw
+	j+5WFqLbew4pUspE/R/R96VH70YwV2D1U4rThp7Zr0U9bUDTYTivbs60sIBjs/64Qb/4eLMLpJ4LE
+	5L2dwNRnwa9xkR35JjfnxxqjQWb02WAuU6FyZE1WwEN8TFJXEWMdSFw4mZ/LKEFPKM0HKTS00aVqd
+	dhHZPFv+rpiOEP77vb/RD4LCJ8CeWTevjuxl2QYkMRI9bqO9jHx6IV6H2gffIrqMuviZMNedSRMRM
+	9Ire6FCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1Bh-00000006dgE-2EwQ;
-	Mon, 14 Dec 2026 08:13:37 +0000
-Received: from smtpcmd0641.aruba.it ([62.149.156.41])
+	id 1xd1IF-00000006eXj-44Px;
+	Mon, 14 Dec 2026 08:20:23 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1Be-00000006dfV-0fvc
+	id 1xd1IC-00000006eWV-0i0b
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 08:13:36 +0000
-Received: from DELL-MOBILE03.ad.smart.it ([94.34.125.0])
-	by Aruba SMTP with ESMTPSA
-	id d1BZxpIQ4NNN9d1BZxT9RQ; Mon, 14 Dec 2026 09:13:30 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
-	t=1797236010; bh=cQEU4hdWHpcQuP6zXC5kK9p5ZdhwckVVuNbtvRcqEjU=;
-	h=Date:From:To:Subject:MIME-Version:Content-Type;
-	b=I9zoFhh3B3++dcevtCIpx2LKuCtblY1q0p1VuLm94HX6OV0sUi0Ghi7voGIJscBdz
-	 Q0W43mPIwiKJKy9I9SNGVN4sxCQAZxl74zo9aH+Ln/4qZNP4sy1orORLp9SoAiITOd
-	 p3QAELd76Gx553r+T1Jj4Y+JSTm8AiYMnPuPfX94CjSSN2khuhpMYt/AVx+s1ano2M
-	 MtJE8XCbuxRxHUQW8E8sVyXmab0/bTQTpNh5Hde9ot9Ypexrz905BBYW42T2Zbbxwx
-	 oH6oo6P2JiXH9NoDuFKOh/Iml+GIfr7PNwcsbO+lg5AezgImwadGKOLDiU32UKHJc+
-	 yzaZl0UZezyjw==
-Date: Mon, 14 Dec 2026 09:13:28 +0100
-From: Alessio Ferri <alessio.ferri@mythread.it>
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: anand.gore@broadcom.com, arend.vanspriel@broadcom.com,
- bcm-kernel-feedback-list@broadcom.com, brcm80211-dev-list.pdl@broadcom.com,
- brcm80211@lists.linux.dev, conor+dt@kernel.org, devicetree@vger.kernel.org,
- florian.fainelli@broadcom.com, johannes@sipsolutions.net,
- krzk+dt@kernel.org, kursad.oney@broadcom.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-wireless@vger.kernel.org, robh@kernel.org,
- ulfh@kernel.org, william.zhang@broadcom.com, zajec5@gmail.com
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
- 802.11ax MAC
-Message-ID: <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
-In-Reply-To: <20261214072724.2754410-1-wafgo01@gmail.com>
-References: <20261213113411.2139181-1-wafgo01@gmail.com>
-	<20261213165920.492db17b@fedora>
-	<20261214072724.2754410-1-wafgo01@gmail.com>
-X-Mailer: Claws Mail 4.2.0 (GTK 3.24.41; x86_64-pc-linux-gnu)
+	Mon, 14 Dec 2026 08:20:22 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so37158995e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 00:20:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1797236416; x=1797841216; darn=lists.infradead.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Am81rvVjWIN+VmmQBAwJDld/ivE64vLDpyD6mtv8FW0=;
+        b=JbTYbhkfDZTO2GtmMJAZOeg1ztFpvSzqlXqOXywaYRakYlWowCACJ8PUkh28Y9ixct
+         4ldcnkhLJXTukGQQwe6B6zRrSQvJ/fde6D5GBwhzO3Qa8zXb4pHoQZepLzpOnMwVtFbs
+         stq+TW9zvnnjjs+CLQM/l4rv3AsBtdEDDtnubOoXSDc3q5kI666mBEBT/qI3diCzFZ2I
+         7Fik6YbS3bzKg4rblCUY6YRREqBGVbUcc/GX86JQBqHDSDuuhAtW8dV0WrDb29b6tirZ
+         ntizHCIfroP4N4pK/4pJDG9OiifnC3E0pkm3AxzlgfvGbFpX+NrNRgWB+jCcNagAKbLw
+         lLcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797236416; x=1797841216;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Am81rvVjWIN+VmmQBAwJDld/ivE64vLDpyD6mtv8FW0=;
+        b=Fnn1L0yyhlQcBta9j9C/rAzfu6pwS0WeePvvRndJ6qziv6z/m8jedHTMxYdqUlUwu7
+         QT/CtwtQmK8BTOhoPWeaG47FLjwiNOYt6WV6igv5E29+wUb2wDNcF3f04kqvnW05nqy6
+         aSr5cyNuyWvCfJC9bYPcb0ho/xqRhtGsxm4WvtEe34wHTcWrHU85dmV5mWnYWMqDYjSC
+         INsKzJIS7Tf1bXaOwpLMtX3XaTGdJwtFukqDSP2q5QcAyCtJBwqEy2jI3dv5kzh3b3e1
+         bvcwq/4pjk5hTijm/glXwGu1uneFK5QHlvCY+ezwFTqhmdG9N5CzUxJ72mdKeowCwsm3
+         Gp0A==
+X-Forwarded-Encrypted: i=1; AL+hErHu2QJnSou0y6bNI4QOvo6umLzCDY2YPNZHwBhv3X6GTHvmbuRTLCUPInzCGE/Q3q8IZN+yANDu7iOgrDzT3adP@lists.infradead.org
+X-Gm-Message-State: APuU4Z96Iq7aP5B2EB+Xiks2wpfYmXY5LXgYPO7/6xojRaXjT0l+Y3Sx
+	W1CjYtNJJt62FarfraaWllidOmOQv/6lJFNcDoH3nujCARFzZaAKplntdPP467GhK7U=
+X-Gm-Gg: AZFdTZfmC3l+yC1D1b+7aNBVALI/OMCd9IgWx53C25/B8LLmWMlSXvt9ZByh/lXuvUQ
+	dDSAHoGTaE0Yu50aED0Pd4BrAL/p2FcIGFEhPtr/HaIz6E8STfECD5RbsXHjtElZKNspMrFGhMg
+	LhG3Ad/lfYjoIKo7+sDyOVq6GCzVbae2gIBVug/UMXtGBc0ExyW+T8piziwzcGsfw5WuNO0sUkU
+	GkcOI2UFRe/+CLeTHCLdLb+XZZBsm9a2lbCGJ4CvLcCEtJHurUl8Q6zcZQ3Sve3pT9G5bRqBCJ7
+	c5u/PTRJYvLIMX8icjbN47BrTBoIC2bOSoXo2r+e1bgOC/iyhM6qyC2AW7ak12OndJPfYNgiSjD
+	BZowVJ80a5COladbdx9LnVjcfqyxf0AR/Al20TgpP7dXt98o4iQYU7H9RQx2zLdRV9d3bZ+33W+
+	6grAjD+ZzlKfSCCHzFTtn0OOdHKds3Sih3Z1u32I+ZwxJwSuT+AAXBCkxyA/ZCpDQEXwAaPeIwr
+	AJQORPWRFojy1aVFtIVjk8WOrf8h3qxD8Uj+3gBq/4R57FRtp8C8Zlm46SumFmcLv7GtwJ7XpVx
+	RXGWxXNKxUgI5sX49kO/
+X-Received: by 2002:a05:600c:83c5:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bc88d50b1dmr69130935e9.24.1797236416275;
+        Mon, 14 Dec 2026 00:20:16 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4960absm340366405e9.8.2026.12.14.00.20.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:20:15 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:20:12 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Marcelo Tosatti <mtosatti@redhat.com>,
+	Rusty Russell <rusty@rustcorp.com.au>,
+	James Morse <james.morse@arm.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Sebastian Ott <sebott@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>, Karthik Bhargavan <karthik@pereq.eu>,
+	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 4/9] KVM: arm64: Discard a pending SError when
+ resetting a vcpu
+Message-ID: <ax-mvMly54-SVYQ_@stanley.mountain>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-4-523921511673@pereq.eu>
+ <86ld62wre6.wl-maz@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-X-CMAE-Envelope: MS4xfLGZKuNJtpdx0T6R49H+ZRwavbJjQ08lU8EtTxI9jm4eC+L4YGUtnStk6F9PkitUj3X/OuzfB5I3GlDw7vzxHNNJnmrFoaY9NZXRgKZVku41Y1LnGdlF
- wYaRi4XfT/u+DNYjzwopNW/SSRkeY5ER3JZcj5QhaOvXqv5ItAFR67Uw5bwSgGMVCkWmwTP8q114923AI5Hxvunw9xgY5kb2xumqHkW4LirGmXKuW59t3t8F
- SWj42evtI9KoKBO0pvrHEn+xJGfmFWVxrMrAU99xnT/1JVRCk/u1eaTfQKUnYEl4tecBSASWmLYIa1cKze62Z6uoGLsb0bsF7B5Kw2qTVrrE2wcBt/o+bTV6
- Sgj6gj+2tUZ7fv1dt5gz6cn6PGcHTUmxkJ3kCnCnARpNunSJfcrRGStuvvMTkChMtjv9AZYidZL2BQ+b5BrZHp7pF2SO+G5FrXAn7Mps6e7iI4tXt0oEske9
- FPhvruMvP7rXUvGmgU+Ev1muMEelM9MHvuUr6SzVNxBpcQK5GcknuoufV41JAOIUsLxx14hDTf/JEAFIs4P5nrpBhdu4hGwTi0S7TigLF3BiQhCBOS11O0Ab
- CClVNEbQFOMwipkLPFe5UcXe3oetyBTUm96qAryvLV1+rytNdCWATXox2mbVorlM5lvykNavkhFfPa7p4AIWMibNidugKRCGdg/QAYepdxXTHUNOhJbKWsGA
- d2K1/T6NVcCzP9WnzaK84sYV+kXDQfo5vzPlkLyp7kK1zU3eOhAb7T5ifTl/I1mlUmeeR6hE35I3ukyx8+XsBeHd4wPzwoAMRxNMkav0/siKMY0sA9KbL7fJ
- 0/eUqo9U+DC/3NZwtOEyqpu/I0Xh49uLvZ8/XS+IAhPku4z38H6aL06sHyOCOG4TakUCRwhR3WFxW+U9zwGY0Bhuv/09GEdItIRR1+XYL7yMrPsx/di9jf+H
- vY7dng==
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <86ld62wre6.wl-maz@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_001334_656882_50E014E4 
-X-CRM114-Status: GOOD (  23.28  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_002020_558583_86321C0A 
+X-CRM114-Status: GOOD (  35.06  )
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,86 +122,94 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 08:27:21 +0100
-Wadim Mueller <wafgo01@gmail.com> wrote:
+On Sun, Dec 06, 2026 at 12:00:17PM +0000, Marc Zyngier wrote:
+> On Fri, 04 Dec 2026 08:48:08 +0000,
+> Dan Carpenter <dan@pereq.eu> wrote:
+> > 
+> > Resetting a vcpu with the KVM_ARM_VCPU_INIT ioctl keeps a pending
+> > SError.  We used to rely on vcpu_reset_hcr() to clear the SError but
+> > commit f1ff3fc5209a ("KVM: arm64: unify code to prepare traps") changed
+> > it to only reset HCR_EL2 before the vcpu's very first KVM_RUN.
+> > 
+> > If we reboot a guest while there is a pending SError then KVM delivers
+> > it to the freshly booted guest.
+> > 
+> > Clear HCR_EL2.VSE in kvm_reset_vcpu().
+> > 
+> > Fixes: f1ff3fc5209a ("KVM: arm64: unify code to prepare traps")
+> > Cc: stable@vger.kernel.org
+> > Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> > ---
+> > v4: no change
+> > v3: no change
+> > v2: new patch
+> > ---
+> >  arch/arm64/kvm/reset.c | 3 +++
+> >  1 file changed, 3 insertions(+)
+> > 
+> > diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
+> > index 26081d273408..4b1917b48edc 100644
+> > --- a/arch/arm64/kvm/reset.c
+> > +++ b/arch/arm64/kvm/reset.c
+> > @@ -204,6 +204,9 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+> >  	/* Reset system registers */
+> >  	kvm_reset_sys_regs(vcpu);
+> >  
+> > +	/* Discard a pending SError */
+> > +	vcpu->arch.hcr_el2 &= ~HCR_EL2_VSE;
+> > +
+> 
+> It isn't obvious to me why that should be the case.  SError can be
+> level-triggered (see R_KTWMT), and therefore keeps being asserted.
+> I also don't see a requirement in the architecture for an SError to go
+> away, even if it is edge-triggered (as it would when it comes to the
+> memory subsystem).
+> 
 
-> Hi Alessio,
->=20
-> On Sun, 13 Dec 2026 16:59:20 +0100, Alessio Ferri wrote:
-> > if you share a mmio trace (or a mmio-like trace) from the
-> > proprietary wl with me plus your nvram, I can try to generate the
-> > proper calibration code, so it will actually works on other
-> > devices. =20
->=20
-> Thanks, this sounds very useful. Before I collect data, some
-> questions:
->=20
-> - What exactly do you need in the trace? Every register write in order
->   (addr, value, read or write) from wl load up to "radio up", and
-> again for one channel change? Or also the PHY table and radio accesses
->   (they go through indirect address/data registers)?
+This patch is not based on testing, it's just that I was looking at what
+should be cleared and took a maximalist approach.  The specs say this is
+implementation defined in:
+https://documentation-service.arm.com/static/6abbf41c6db85c5e6614c06a
 
-=46rom insmod wl to wl up with bss out, some rounds of perical, and wl
-down.
+R_KTWMT
+  When any of the following apply, an SError exception behaves like an
+  edge-triggered interrupt:
 
-> - How did you trace on bcm4352/4360? I guess mmiotrace on x86 with
->   PCIe. Here the d11 cores are inside an ARM SoC and wl.ko is a closed
->   module for a 4.1 kernel, so there is no mmiotrace. I would need to
->   hook the vendor register accessors myself. If you have a tool for
->   this, please tell me.
+  • The SError exception is due to an External abort generated by the
+    memory system that is taken asynchronously.
+  • FEAT_DoubleFault is implemented.
 
-No, I piled up hacks until I had a working mmio tracer for northstar
-routers and bmips routers. I don't have desktop bcm4360 or bcm4352.
+  Otherwise, it is IMPLEMENTATION DEFINED whether the SError exception
+  behaves like an edge-triggered interrupt or a level-sensitive interrupt.
+  This might vary according to the source of the SError exception.
 
-https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-t=
-rap
+So we could implement it either way.  But I feel like clearing the SError
+makes more sense, otherwise eventually we'll want to add a new way to
+clear them between runs.  For example, there are ways that a guest could
+trigger a crash on the next guest boot on the vcpu which could be
+annoying.
 
-Probably need some adapting for kernel 4.1, because I did it for kernel
-4.4, but I can help you.
+[ AI wrote this paragraph ]  Or imagine we have flaky RAM.  A write from
+the guest fails asynchronously while the guest has SErrors masked.  The
+host takes the SError and KVM passes it on to the guest as a virtual
+SError, but the flaky RAM took down the VM.  We reboot the VM but it has
+to reboot again to clear the SError.
 
-> - Today I have register, PHY table and radio dumps of the running
->   vendor driver after init and per channel, not a write trace. Is this
->   already enough for a first step?
+The only downside of clearing the SErrors is that if we have a device
+which is continuously failing then maybe we'd want to keep that.  But
+in that situation, hopefully, the device would trigger a new SError for
+the new boot.
 
-Not enough, I need to recreate a virtual chip that wl can drive.=20
-I have a virtual D11 core interpreter. For northstar I created a
-virtual wifi chip from the traces, I'll create an equivalent from
-your board and trace, then proceed to change one read that wl does at
-time, observe the change in output and diff against the "baseline"
-(your original mmio trace in this case). I scripted this already, so it
-is automated, I can let it run on my PC for an hour or two and it
-generates output.tsv. Output tsv can be used to fit the formulas and
-find masks, polls, and so on, without ever looking at wl code. In fact,
-I never look at wl code and was able to fix a large number of broadcom
-wifi chips already.
-
-https://github.com/aleferri/b43-tools/tree/vchip
-
-> - Which NVRAM values do you use? I can send the WLAN related part
->   (pa*, rxgains, tssi, etc.) off-list, without secrets.
-
-Which kind of secrets your nvram contains? I plant all values on the
-fake router board for wl to read them.
-
->=20
-> And where is your code for bcm4352/4360, so I can see how you turn
-> the trace into calibration code?
-
-https://github.com/aleferri/b43-next
-
-Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
-initial AX support, using some of the tools I described.
-
->=20
-> Thanks,
-> Wadim
+regards,
+dan carpenter
 
 
