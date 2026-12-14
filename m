@@ -2,74 +2,148 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238A8606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 14:13:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68400606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 14:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vRgr3nyw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xNaCE0NU;
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=vK7bfMqy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Subject:Message-Id:
-	References:In-Reply-To:To:Cc:From:MIME-Version:Content-Transfer-Encoding:
-	Content-Type:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=; b=vRgr3nywCdjxVXZAb7LMH9Vxp7
-	ODPFB6gL7MCmFSOoxQZO3swFiU157WjSPaV6n8ZBHU1m4SOQPPbSFZ3P+X1C8E8yI4lWVXO59hDEB
-	0gDL9YS5lkMOBV8VbWyqpTe4I/1I6neoK0lIjTEIKeOHnHle6CJ6+j6HvKs/2Z8mSCdyLTakqHOXh
-	FbNL8zT3hmfbvMyfK55FjPs1SR2aZpXAUyNd+eQhIppPmpn9OULAe3b0uV/TrqFIZJo7UR0KOjDRg
-	gUSRnsjj8HBpU6Eev0y1U6IF5Ihf2tDdGtkbh1TBrW6N+uiorc6+G9FMFv213rIWXUdGTLOmZ6G+O
-	aLfmCtew==;
+	bh=SRzL/pF9KjkZUZkHeCfXiOW5T5ML9rETx4COgmYKqKI=; b=xNaCE0NUq6IPym3F1GOOcB+EHt
+	e5pP7IBuICS9GeEsIYD7+Jq/T3br862VDdjwIbG+guzHvDvJd5NZ7Kt7qa81UBqqgA5VJrpf0vIdc
+	KARnjyPl5SLgaYqElHYlHtNTM+mTzfGSD+PWgYUnoZ3e7jtJvWEZym+xEDw+XQeoUtkrAMb0QzpDz
+	X14OoBw1I4FlJVqMhekUVtxYPOMwEr41Kzylv3SIZEeVyMF+dmOn8HTed1xJabFYfrESdGPoDtwaM
+	37NT7rLzc84M+Hf+36cgVTLz9FQ7chuDnqKqOYEjJ3UvuKGOkjkegaydMuBYKleBUFaoopyqM9ICe
+	NHOnvVBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6nv-00000007mti-0njP;
-	Mon, 14 Dec 2026 14:13:27 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd6rS-00000007nmz-0pqF;
+	Mon, 14 Dec 2026 14:17:06 +0000
+Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6nt-00000007mtL-3HDW;
-	Mon, 14 Dec 2026 14:13:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 881A7421F8;
-	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE7E1F01564;
-	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257605;
-	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=VzrrhV2C30q5tuSLF9sz/U7TqN2LLDJhMQu9t66BLMxbbZIHKq8Z2ErYi7tbF30+t
-	 wbr2dsrzydpn2RTbsjQgoJi+84ILyEA33MRFGQFR6XBiR+0aJJvpwfeoHgPWUrUPJz
-	 PZ4FXmLWIl34h5gYXJZJXS/ZJWetcgSFkNe9ScDJoYN36QIJ/h4XFmBR7wivxCpa47
-	 aTPXpzJ1rkt7vTlG6r7IBJrTep6ErayDd4pCTmLsMy/joNLfza+cBNnGGRUG31PGe+
-	 8TuZZCS9LXF4ZcssBfpUbymDoDHAcZ6D5gxH3y9E+9BHlZv2i9NTXORdnP8MY3Fj73
-	 Y3MxBD7a6V78g==
-Date: Mon, 14 Dec 2026 08:13:23 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xd6rP-00000007nlK-3S31;
+	Mon, 14 Dec 2026 14:17:05 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=D0Q277L1qGsdlOCjjlttby4RHCN9M6nMmfYQW7i0xe3oY3Zb4OjrgOCVIqpRIe+lNombDsU82faMm4j4FLuE+jfscqneZWCtXE2595kZF95aAJE+eiVDO0+M/qmRjit2VfI9GHNl08iR73xOtxWSm1Cj59C1ubHNJab7UXs9UwtuNTLWRhLk++rxhuB/vjVFYu7Y/gEHLkVlY7L6qd9LiihBvmNq8oGXz1qnw/EzxyX3H2bZm0NucX7YLJMTX8+H9lt3cdAyKpD/+Q1z/1BYTAFYTgTlPwBv8JQ4IbNT3g56WDFjDtIi+K6h7zf66msNv6NUNxUx2MV1HTviA6DRZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SRzL/pF9KjkZUZkHeCfXiOW5T5ML9rETx4COgmYKqKI=;
+ b=PCFUmIGsAazCyHqwlYL86OjK1KMkS7VjCHUXMXbDPFrwi5O3LGFhIQabHqJQshLtyB77OF4QfzARSlNQMQ4DKX31v4eAYIXfevahB69QcKXpubzApTPZT/ANbV18FgsGpVLjCrkDmajMqG2YWpAaxSDCF58usU0mAw0jIQYctc4nzpMgqx1vrL2uVlbcAO1rYR4mi9Oqe+LTSHxO8t9xNBoKi62j/B8wae/yD+feej1uA6SF3zuLrEWuFzFWpJj1n+RtTuS2ji5xOUqYM8QraCPn4IVF7G5D9E6MBnK7iymXW2ry2YEGriVNbbPp1JtbLJFU1hk/6BGc6D/Aqwn4qw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SRzL/pF9KjkZUZkHeCfXiOW5T5ML9rETx4COgmYKqKI=;
+ b=vK7bfMqy85hKsIadzftuq0mycPWoArw6sn5yNZTH6NOsB1IGYSs6h86ne+IbZnhIykdvHT+ZaOVTfEDgEihIPCzSPQ3w6Q+5TvlAF0yeoU8aW9wNxYEy51IWE12xKdd65oP0O/W8EWFu43PfMa6FTfDNMj+tjola3dq3ysu5DAZtVPjWwI5OfknRC1e0EjLsaCCi/qy+MHslRE6rj600j6X4V+Tzh8zMAHJ4cpLoa1pAncIB5vun15SJmCK97zI+aAzG916suGb651q4S+wb89EcxQeu8oC38RQYhXHUxEkmRy5MXlpPbOcEImTtaVxgA87Smks/MGu0WJSpVuu8CQ==
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
+ by KUZPR03MB9783.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 14:16:55 +0000
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 14:16:55 +0000
+Message-ID: <bb4e217b-4c82-4eec-807b-696f7c1a88bb@amlogic.com>
+Date: Mon, 14 Dec 2026 22:16:50 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC/RFT v2 06/18] clk: meson: gxbb: enable rate setting
+ for vid_pll_div
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Jian Hu <jian.hu@amlogic.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
+ <20261212-aml_pll_clock-v2-6-e23b60e8a3d8@aliel.fr>
+From: Chuan Liu <chuan.liu@amlogic.com>
+In-Reply-To: <20261212-aml_pll_clock-v2-6-e23b60e8a3d8@aliel.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SI3PR01CA0006.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::19) To KL1PR03MB5778.apcprd03.prod.outlook.com
+ (2603:1096:820:6d::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: linux-pm@vger.kernel.org, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- phone-devel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, Sebastian Reichel <sre@kernel.org>, 
- Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- linux-iio@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, mfd@lists.linux.dev, 
- devicetree@vger.kernel.org, Matthias Brugger <matthias.bgg@gmail.com>, 
- linux-usb@vger.kernel.org, Lee Jones <lee@kernel.org>, 
- Badhri Jagan Sridharan <badhri@google.com>, linux-kernel@vger.kernel.org, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-In-Reply-To: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
-Message-Id: <179725750951.3772266.17820698587945122517.robh@kernel.org>
-Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|KUZPR03MB9783:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a48c6ea8-d3cf-4464-8c61-ad6ed1065fa3
+request-id: a759f189-eaef-4f9e-2a1a-08df59ece837
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|7416014|376014|18002099003|22082099003|921020|261022075727099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info: Df+LpcT7jFeuhrtFQlzjJAaf179kHa4FuMCOgsVrg7405ditwjQg8KXbqQX4PaGuTHLEVXnZL43LREkQdgNKxu1rIEi3GCuoiNj1/wzS0W8nx9qqbJqxP04e1lXYK3PPk2n9ytuYbGJFQ0Q2RG950t/RBZiLiU1NbKzPu7TsL49alX9gnShTmNSPSDI/KciN4xUzc88OkpbIvlMMaTGRfvo8cPjQ1uwCanQgcpwqN1K20Jt1dCpcoA5J9MVCyRBL8ZDSM420S6PHyqal5Txh9d9nLfns05oB6wRBOFMCSP8iDyfnqzQqluEIWOyr9B6uAYBjXwsd/YwsKoU+z8QI6NsGuxPiQeCLzBoUck5c9jMFUIOq0LP0nyFYIJW4+1/DCkt4Z0/5av8wfEpnZLk7aqAjlHYBc0tNJ4fczJTqbslp7z1eTG9zUNINHvuNZQRqT2SUf3SBiJJRRAGJNCP0kj77pNBBcZXMVDdJyDe0+VS6oGVgQouKMrLjz/TfMmh56zPzmQF9O/efjz/vpXaf7oggPvyuhkyoTcmS1U3vwtZ9T1hqxcusqSYvGihYXYauMvrHA1shtB6guu9SnaiBtvo0mOknTeovpf1axz0hvZN9SkjzFee7e0Lgv+PfNjpSvX097ldN27oAXxDEUhlPd4sFMcYdHBmgN5iomSymq07iLpyyImVXDr+oWKOQR7Pxl44oCUZvkk5TzKDW5FCCjQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(18002099003)(22082099003)(921020)(261022075727099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WE03YkxTRjROblZyVW04WVpoZGpxUS9LWWc4d2sxeThhZnYwK0dEcWVpVmhz?=
+ =?utf-8?B?ZlQrMjhWYTNZS01tNTFWRUlYVWt6UlZMdGM4ZktITTl5bkV2SjNlSmFla2JQ?=
+ =?utf-8?B?RDd3d3VVYUMyMkJqdkZOUndCTisvN1pGUUdzampIejA2dE1lSHZUbkJrZThH?=
+ =?utf-8?B?UkoxSVlpVzRoYnZWQjl5eEFQVUZXWGI0aTUvUkIzSHd6amV3ZVQ1dWYwNHQy?=
+ =?utf-8?B?V2JycUdiSDFScmFIZW92TStES2pCc1l6OUxiRXJ3KzVtYzZsUS9zc0FsdFc5?=
+ =?utf-8?B?Mmk5aFpLM2puUm1PMEJUNkcyQ2hqNFBqd1JYRktIZUo1UjVrZmoyQXpyLzh1?=
+ =?utf-8?B?dHhzUG5QNEtyTVFSZWdjczlrdU5TVXBuUzM0WmQ0OWhRd2VCMjhKZ2N0dFJs?=
+ =?utf-8?B?bnZDUmtVSjJXbUpEM2V2VXNEbDhuaXNEbzJUYm5QZVd3YzlwZ2ZucGRDV1Rv?=
+ =?utf-8?B?OVJiV1g2RXlyQ0lFWVBOa3FWU3hiSGJuNEJFTVUrQWIvTEVmRklhRnZSQk41?=
+ =?utf-8?B?elhoRWlhZ0lLemplUytJT2hPQWp5YXUrQUlKankyOE1PTHo2Z2tnR1U4M3JX?=
+ =?utf-8?B?cDJuNDRKK0lmY1lZWXN4MkU3aDJmU2RTR0tya09LdnlRYll1Yk1hbTJpK21T?=
+ =?utf-8?B?cXdMT0U2QW5TRnA4SS8zMFdCeTdVVElSd2ZuQysvTG1YWE03bWNTTENHVGJM?=
+ =?utf-8?B?ZVpwWENXaXBnS0h6ZVRJT0Q4ZEkxa3dhRk5OWHh3Uy9ScklkcUFpaW5wMjFD?=
+ =?utf-8?B?Ui8rS1NrUDZNblQrUERWMlVhV1o2QWhueGxsbHdYTnFGNjg5Y3BGM2U0SFdL?=
+ =?utf-8?B?TnNZZ1Vob1dzdDd1S2JNN0NxVzRSVElocmtKdzJMaFQ1L05Ia0ZXRTAxbExL?=
+ =?utf-8?B?RDBUTjdudncvUm5qOHBBOENaaGFvVmV2am9HSlpUSkhCVzlBYUx4c1lpbm0x?=
+ =?utf-8?B?Q1JQdFYrTFZremYrMGVHMGdzM3dSVitDOHBDandtdTRPaW8rL2t1bHAzTGxk?=
+ =?utf-8?B?TUVWVkV0NXJQaE1DajREQ0JWekw2dE9ZOGs3MlJKbEh5aGR6bjZPbnNsQnpH?=
+ =?utf-8?B?N3pycUJ1VWpFWi94bU0vQ0VreU8xaHAxYVU3L2ZuVXF6VlVoWVFGNnFjWmdu?=
+ =?utf-8?B?Rkt0VS9DSldqZ05WZXJyUUhKZFRFMWRNK08wdW1iMXFQb215QlZiaG5mNFgv?=
+ =?utf-8?B?RGFJY0RSQ1FlZlJ3SGhxL1pTSkhuV1FobUdkcXRTMTdCbE14Y2F2d0JzU01D?=
+ =?utf-8?B?K09Ga0NrNENIV3UwQW1pQ0pRSmN3K083WXdsNVhySW9ZdTBhY3hrNEx3ZkNT?=
+ =?utf-8?B?bzNaZXRqWVJhSlVacFM1ZGtrZGdEOGNMSkRhOTFOUThUNVRxanRUR2pkYnY5?=
+ =?utf-8?B?TTk5T2ZkdzAyQWN6a2hoVFJCV0RWZDVrSzZ6QlhGaHN2Z3NEb2xyd09DbGVu?=
+ =?utf-8?B?UjBwV3V6M0JaR1JyTkJ1RnR2VXdFd3NrN1lFTE4vdmV1dURwSjl6MlFQSU5W?=
+ =?utf-8?B?M0YyampOU1lMUmltYk5lWThpNXFwM2l3NHZOZ3dxcFQ1VlZCeU1ZcyttZjN6?=
+ =?utf-8?B?d0M0TUE3clV5cnVyU0hCLzFqWnRzcXlQVUFGeXdteWh2UXc1RzllMGVoVGEz?=
+ =?utf-8?B?QXRSYml4cEJ4VjIzK09WUTVHS3lDdklObm5WVjg2WFZET01WcWo5aWd3aXBy?=
+ =?utf-8?B?WHE4YStDa05wSXhXNG1JZWwyR25XcEMwQWpBb1NVVU95R3JaR2wwdWRhRWtM?=
+ =?utf-8?B?U2FnN1RHT3BWcC93NUIySCsvTGFrT3U3VDh3ZEhvUmd6V2hiZXdZSTI5Y1Ix?=
+ =?utf-8?B?TU01Q2hFRGlFNndzcXNjaUhxOFlSY2k4YzVsWkFGSTBvK0lQWisvVlpvdHly?=
+ =?utf-8?B?UjdsajNsZDVDaUpyMXRBRDJWV2JaekJxQU5QSHJOUFltNVkrWG9CTFU2YXgy?=
+ =?utf-8?B?MURNbHl0cnZWUTlIaUQ3ZXp4dU5xcXJGME9QemFGRUZHMWhuT2xaZjA2OVJP?=
+ =?utf-8?B?ODJldi90LzB3cWFLR21YUldWMWxTV1RVYVVFSFRzcXRDczg1eXdYTXFGeFB5?=
+ =?utf-8?B?Y3pzM0hNMVoxdmRveU5COEg0YVFiNldlUUVhRFBwSVdoOVRYcHJTNHhIbVpQ?=
+ =?utf-8?B?anlaSjQzVDhEdTZnRi9QcnpEdTFpUFRIck1pUUNDemswSVBNY1lvN3NQRm9W?=
+ =?utf-8?B?eDhkRFRHUWdWZzR5ekxwTlg1ckdpS1A1aEFxYjZ3WGpSR0l2VzdDYk5LKzk5?=
+ =?utf-8?B?TEVwUUJmcThWemJSUDY3RnVDMVgrTUduUkxhNStxekFyTk1rdkxXYTcxOE1k?=
+ =?utf-8?B?KzRMNXN0Uy9OL1lSWjRsRWdmZm5WMzQ0TUlLV0VKVlF6VUZtNzV1dz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a759f189-eaef-4f9e-2a1a-08df59ece837
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:16:55.4193
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rtXAxlT94MNV4WPALZ57W5idRY+lGnDvwcEoqnJvjeJ3rFF7/euLjnIMNVvwfA55QgFJlmVnLEVK/nZ7IVKKeQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUZPR03MB9783
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_061704_033475_D4781E6C 
+X-CRM114-Status: GOOD (  14.79  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,53 +154,71 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Ronald,
 
-On Sun, 13 Dec 2026 22:20:55 +0530, Venkat Yadlapati wrote:
-> The MediaTek MT6375 is an I2C power management IC for single cell
-> battery devices, with a battery charger, a fuel gauge, a USB Type-C port
-> controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
+On 12/13/2026 4:45 AM, Ronald Claveau wrote:
+> Now that `meson_vid_pll_div_ops` supports rate configuration, switch
+> `gxbb_vid_pll_div` from read-only to read-write clock operations.
 > 
-> Add its binding, with the ADC described inline as it has no properties
-> of its own, and the header with the ADC channel numbers.
+> Add the `preset` bitfield definition in `HHI_VID_PLL_CLK_DIV` and drop
+> `CLK_SET_RATE_PARENT` so the video PLL divider can adjust its ratio
+> independently of its parent clock.
 > 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 > ---
->  .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
->  include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
->  2 files changed, 173 insertions(+)
+>   drivers/clk/meson/gxbb.c | 9 +++++++--
+>   1 file changed, 7 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+> index c2175da6c8d8..d30c38a31f85 100644
+> --- a/drivers/clk/meson/gxbb.c
+> +++ b/drivers/clk/meson/gxbb.c
+> @@ -1967,6 +1967,11 @@ static struct clk_regmap gxbb_vid_pll_div = {
+>   			.shift   = 0,
+>   			.width   = 15,
+>   		},
+> +		.preset = {
+> +			.reg_off = HHI_VID_PLL_CLK_DIV,
+> +			.shift   = 15,
+> +			.width   = 1,
+> +		},
+>   		.sel = {
+>   			.reg_off = HHI_VID_PLL_CLK_DIV,
+>   			.shift   = 16,
+> @@ -1975,7 +1980,7 @@ static struct clk_regmap gxbb_vid_pll_div = {
+>   	},
+>   	.hw.init = &(struct clk_init_data) {
+>   		.name = "vid_pll_div",
+> -		.ops = &meson_vid_pll_div_ro_ops,
+> +		.ops = &meson_vid_pll_div_ops,
+>   		.parent_data = &(const struct clk_parent_data) {
+>   			/*
+>   			 * Note:
+> @@ -1988,7 +1993,7 @@ static struct clk_regmap gxbb_vid_pll_div = {
+>   			.index = -1,
+>   		},
+>   		.num_parents = 1,
+> -		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
+> +		.flags = CLK_GET_RATE_NOCACHE,
+
+vid_pll_div needs its input clock driver to work (here "hdmi_pll"), so 
+you may need to add "CLK_OPS_PARENT_ENABLE" here?
+
+>   	},
+>   };
+>   
 > 
 
-My bot found errors running 'make dt_binding_check' on your patch:
-
-yamllint warnings/errors:
-
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/sound/ti,tas2557.example.dtb: audio-codec@4c (ti,tas2557): reset-gpios: [[4294967295,77,1],[4294967295,78,1]] has more than 1 item
-	from schema $id: http://devicetree.org/schemas/gpio/gpio-consumer-common.yaml
-
-doc reference errors (make refcheckdocs):
-
-See https://patchwork.kernel.org/project/devicetree/patch/20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com
-
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+-- 
+Best regards,
+Chuan
 
 
