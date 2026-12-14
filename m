@@ -2,62 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDA8606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 03:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9FB606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 03:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Apbuo6BU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7obMvz9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XzzZicx+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkZyAC7R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8EDko4EIuzIroqz6riv2vRtis7b2HcRMYjC4JjukuFY=; b=Apbuo6BUjDBnnHyfxECsZc53KS
-	kVHIN/VlP3yinJwccBtr5aekW+jn2opEVicX4EDEmJuLutNyCAvwgZnjE5ynQkQ5T2VgKuXryeX6y
-	uJyneW8a0o3Rp0EAHQt07LoY24dqxYAQY1pGU7zTSxwJQ+VmVaT+yVAgQaeKQh7wlNSNThYsVw7mV
-	jMx2TzqAMyY9RacqmWN0+jcZAyMOWqXCrC96JyrbtEcRAZh6doGuSudlho5+TcDDV95yB9gI+U1aK
-	05/ju3cLhdC1K8hFKedr1d2H7voPb37EOykzsQ1r9AMw7sbxImCwVQTjZyGJjQ3A1cIqXiPW9L/0g
-	1IoNJxOQ==;
+	bh=FteMOIdsOM8rmZDw0is7yG6mmFUwEEpeiDVVi2zMLDQ=; b=XzzZicx+n6GXr7QNR5wzrqJl5d
+	XmKu+MwmYx8X8J/UYG/MYdbz/8EXerm4woYjPTGi/pkIMKQUFEVIY7JsUq+x9vowBtzLgHwQs3EOJ
+	hqu6IFqQaIVM+iTfiblAZeIcNoyLwKyZMMB9P8qURuhK8MekaSALugd1HS/JyJjtvIwNAdFFdXObC
+	HnE9wcnZyJUgGX4IkdQlKjZ7t2bAb8s8Idzx1UrYVm5xJXgKy89rjcaID+eAQbe7ztic8KwtKZFBG
+	9IGGjkPTeMrc5xn2kjHrUGpDmvUBuayUxL1na0jxIpJMawlBqf5rtlV6223T7m5tNL+8tGD7AhMZ0
+	HzNCNKsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcx2t-000000068ln-1fAA;
-	Mon, 14 Dec 2026 03:48:15 +0000
+	id 1xcxCt-000000069VU-1C34;
+	Mon, 14 Dec 2026 03:58:35 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcx2s-000000068lV-1kYf
+	id 1xcxCs-000000069VG-0o33
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 03:48:14 +0000
+	Mon, 14 Dec 2026 03:58:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7C71F600C8;
-	Mon, 14 Dec 2026 03:48:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1479E1F00936;
-	Mon, 14 Dec 2026 03:48:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4692F61331;
+	Mon, 14 Dec 2026 03:58:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78EB21F00936;
+	Mon, 14 Dec 2026 03:58:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220093;
-	bh=8EDko4EIuzIroqz6riv2vRtis7b2HcRMYjC4JjukuFY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G7obMvz9Ea1kzsqjoMIsV9yTXwu4cXHLvSTGUgZTyBDmqmA/SOY4lLIZ5FObKmhyN
-	 lybThu0mGGTFn7A0aEJRXkSKw2kRw48VzpV43DbeHzjp4+yOG/XKmPHH9GjvqwXv8Z
-	 V9OuXfIKj/QcZOQ5X6jFz5wnKcSv3Kc+mbXrPmBzeozz6EWwg/Pr4c5jjp9tEznnD2
-	 gMJJ7ZseUci0wxeLvRffJ7gkf/0xQyYwUHEm3O1ue+WAQv5p0GjFJFgOVE77TKWg0F
-	 dOQurHcEHi24428kmLWQmtsjIETI5pBv3hmvwIM5xJAy7VJok8lkCY+Z3kGVC6H1uB
-	 rmFi1sFcJ6o+Q==
-Date: Sun, 13 Dec 2026 19:48:11 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Shreesh Adiga <16567adigashreesh@gmail.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH v2] lib/crc: Improve Barrett reduction for arm and arm64
- CRC-T10DIF
-Message-ID: <20261214034811.GB2112@sol>
-References: <20261213053924.408770-1-16567adigashreesh@gmail.com>
+	s=k20260515; t=1797220713;
+	bh=FteMOIdsOM8rmZDw0is7yG6mmFUwEEpeiDVVi2zMLDQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=EkZyAC7RlngFP1L1QQ1IpSR6PemomjboEx6u1EGVbRNAr+GYS9yzJiDLs0GBaUtJk
+	 M04hhGmHULLCXMOr1j+YNLT//KmGTHWV/XHp2HkVX8Vrra45p8C3gSXOM4BCsklS7o
+	 M1x/uUuwn2Wp90jknr5r2t2vSD72/P7N0biDubsmJ8V29BsZBa9UwxAAYuxm2s5fI5
+	 uUKe1rcUCivc2hXr5yvpSxUuHC3JhIXeinSKQ7+z2Bbc4TOHWxlBNEl3OAkKaYiR7i
+	 VxEpoIFXgb+uFmXLYMmqZNcGnWMpDFYQeN2qaUF4NF5W7QG8JahP1UPJSQSGWtkn8g
+	 44BSjpfslI7GQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+ <yq5azeu9e7jt.fsf@kernel.org>
+ <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
+Date: Mon, 14 Dec 2026 09:28:17 +0530
+Message-ID: <yq5ase00344m.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213053924.408770-1-16567adigashreesh@gmail.com>
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,86 +111,264 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 11:09:23AM +0530, Shreesh Adiga wrote:
-> Use 64-bit polynomial structure to implement the Barrett reduction
-> sequence with 3 PMULL rather than 4. This is based on x86's
-> implementation and is described in the Intel Whitepaper for 64-bit CRC
-> reduction.
-> 
-> The fold constants are kept as 16-bit values, as they are shared with
-> the non-PMULL (p8) code path. So unlike x86 crc-pclmul-template.S logic,
-> x^128 mod G(x) can't be taken from the 16-byte fold constants, and is
-> kept as a separate final fold constant instead.
+Borislav Petkov <bp@alien8.de> writes:
 
-This should say `x^48 * (x^80 mod G(x))`, not `x^128 mod G(x)`.
-`x^128 mod G(x)` is already in `.Lfold_across_16_bytes_consts` (0xa010).
+> On Sun, Dec 13, 2026 at 05:06:38PM +0530, Aneesh Kumar K.V wrote:
+>> The VGA mapping use case on x86 is handled by adding
+>> set_memory_decrypted_nonzero(). All other callers expect zero-filled
+>> memory, which can result in the memory being cleared multiple times.
+>
+> Found one who doesn't: arch/x86/coco/sev/core.c: alloc_shared_pages().
+>
+> Oh, another one:
+>
+> kimage_alloc_pages
+> |-> arch_kexec_post_alloc_pages
+>     |-> set_memory_decrypted
+>
+> now here it does:
+>
+>                 if (gfp_mask & __GFP_ZERO)
+>                         for (i = 0; i < count; i++)
+>                                 clear_highpage(pages + i);
+>
+> *only* *if* __GFP_ZERO is set.
+>
+> So unconditional memory clearing is a non-starter.
+>
 
-> -	// Load G(x) and floor(x^48 / G(x)).
-> +	// Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48'.
->  	ld1		{fold_consts.2d}, [fold_consts_ptr]
->  
->  	// Use Barrett reduction to compute the final CRC value.
-> -	pmull2		v1.1q, v0.2d, fold_consts.2d	// high 32 bits * floor(x^48 / G(x))
-> -	ushr		v1.2d, v1.2d, #32		// /= x^32
-> -	pmull		v1.1q, v1.1d, fold_consts.1d	// *= G(x)
-> -	ushr		v0.2d, v0.2d, #48
-> -	eor		v0.16b, v0.16b, v1.16b		// + low 16 nonzero bits
-> -	// Final CRC value (x^16 * M(x)) mod G(x) is in low 16 bits of v0.
-> -
-> -	umov		w0, v0.h[0]
-> +	ext		v1.16b, v0.16b, v0.16b, #8	// high 64-bits to lower lane
-> +	pmull		v1.1q, v1.1d, fold_consts.1d	// *= (floor(x^80 / G(x)) - x^64)
-> +	eor		v1.16b, v0.16b, v1.16b		// + high 64-bits * x^64
-> +	pmull2		v1.1q, v1.2d, fold_consts.2d	// high 64 bits * (G(x) - x^16) * x^48
-> +	eor		v0.16b, v0.16b, v1.16b		// + low 64-bits
-> +	// Final CRC value (x^16 * M(x)) mod G(x) is in upper 16 bits of v0.d[0].
+Most of these callers are in arch/x86, and I missed them in the previous
+series.
 
-Unlike x86 pclmulqdq and arm32 vmull.p64, arm64 has no cross-lane pmull,
-so shuffling v0 with ext puts an extra instruction on the critical path.
+I took another look at the arch/x86 callers and identified additional
+users that do not need zeroing. I am updating the series to preserve
+their existing behavior by switching them to the x86-only
+set_memory_decrypted_nozero() helper. This includes the SEV guest
+buffers, kexec pages you pointed out, the real-mode trampoline and KVM
+PAE root.
 
-Moving the constant instead (duplicating floor(x^80 / G(x)) - x^64 into
-the high lane off the critical path and using pmull2 directly on v0)
-avoids that.
+The SEV guest buffers could potentially switch to alloc_cc_shared() in a
+separate change. The SME host memory-encryption only users serve a
+different purpose and should retain control over allocation and
+initialization.
 
-For example, with .Lbarrett_reduction_consts placed before the final
-fold constant (untested):
+For allocation paths that already explicitly clear the memory, such as
+the dynamic KVM clock buffers, I am switching to alloc_cc_shared() and
+removing the separate clear.
 
-        // Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48',
-        // and load 'x^48 * (x^80 mod G(x))' into both lanes of v3.
-        ld1        {fold_consts.2d}, [fold_consts_ptr], #16
-        ld1r        {v3.2d}, [fold_consts_ptr]
+Are you OK if we do something like the below?
 
-        // Fold the high 64 bits into the low 64 bits, while also multiplying by
-        // x^64.  This produces a 128-bit value congruent to x^64 * M(x) and
-        // whose low 48 bits are 0.
-        ext        v0.16b, v2.16b, v7.16b, #8
-        pmull2        v7.1q, v7.2d, v3.2d        // high bits * x^48 * (x^80 mod G(x))
-        dup        v3.2d, fold_consts.d[0]       // floor(x^80 / G(x)) - x^64 in high lane
-        eor        v0.16b, v0.16b, v7.16b        // + low bits * x^64
 
-        // Use Barrett reduction to compute the final CRC value.
-        pmull2        v1.1q, v0.2d, v3.2d        // high 64 bits * (floor(x^80 / G(x)) - x^64)
-        eor        v1.16b, v0.16b, v1.16b        // + high 64 bits * x^64
-        pmull2        v1.1q, v1.2d, fold_consts.2d    // quotient * (G(x) - x^16) * x^48
-        eor        v0.16b, v0.16b, v1.16b        // + low 64 bits
+diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
+index eb2e853e950a..30f86eb3c44d 100644
+--- a/arch/x86/coco/sev/core.c
++++ b/arch/x86/coco/sev/core.c
+@@ -1517,7 +1517,8 @@ static void *alloc_shared_pages(size_t sz)
+ 	if (!page)
+ 		return NULL;
+ 
+-	ret = set_memory_decrypted((unsigned long)page_address(page), npages);
++	ret = set_memory_decrypted_nozero((unsigned long)page_address(page),
++					  npages);
+ 	if (ret) {
+ 		pr_err("failed to mark page shared, ret=%d\n", ret);
+ 		__free_pages(page, get_order(sz));
+diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
+index b90e6f487533..d8ec65f76b92 100644
+--- a/arch/x86/hyperv/hv_init.c
++++ b/arch/x86/hyperv/hv_init.c
+@@ -156,8 +156,7 @@ static int hv_cpu_init(unsigned int cpu)
+ 			 * page in non-root partition here.
+ 			 */
+ 			if (*hvp && !ms_hyperv.paravisor_present && hv_isolation_type_snp()) {
+-				WARN_ON_ONCE(set_memory_decrypted((unsigned long)(*hvp), 1));
+-				memset(*hvp, 0, PAGE_SIZE);
++				WARN_ON_ONCE(set_memory_decrypted_nozero((unsigned long)(*hvp), 1));
+ 			}
+ 		}
+ 
+diff --git a/arch/x86/include/asm/set_memory.h b/arch/x86/include/asm/set_memory.h
+index 39271a5ea925..dfac1dde3714 100644
+--- a/arch/x86/include/asm/set_memory.h
++++ b/arch/x86/include/asm/set_memory.h
+@@ -52,6 +52,7 @@ int set_memory_4k(unsigned long addr, int numpages);
+ bool set_memory_enc_stop_conversion(void);
+ int set_memory_encrypted(unsigned long addr, int numpages);
+ int set_memory_decrypted(unsigned long addr, int numpages);
++int set_memory_decrypted_nozero(unsigned long addr, int numpages);
+ 
+ int set_memory_np_noalias(unsigned long addr, int numpages);
+ int set_memory_nonglobal(unsigned long addr, int numpages);
+diff --git a/arch/x86/include/asm/vga.h b/arch/x86/include/asm/vga.h
+index 46f9b2deab4d..e1e91dfa399d 100644
+--- a/arch/x86/include/asm/vga.h
++++ b/arch/x86/include/asm/vga.h
+@@ -14,7 +14,7 @@
+  *	On the PC, we can just recalculate addresses and then
+  *	access the videoram directly without any black magic.
+  *	To support memory encryption however, we need to access
+- *	the videoram as decrypted memory.
++ *	the videoram as decrypted memory without clearing its contents.
+  */
+ 
+ #define VGA_MAP_MEM(x, s)					\
+@@ -22,7 +22,7 @@
+ 	unsigned long start = (unsigned long)phys_to_virt(x);	\
+ 								\
+ 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
+-		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
++		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
+ 								\
+ 	start;							\
+ })
+diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
+index cb3d0ca1fa22..bb429a7141f3 100644
+--- a/arch/x86/kernel/kvmclock.c
++++ b/arch/x86/kernel/kvmclock.c
+@@ -3,6 +3,7 @@
+     Copyright (C) 2008 Glauber de Oliveira Costa, Red Hat Inc.
+ */
+ 
++#include <linux/cc_shared.h>
+ #include <linux/clocksource.h>
+ #include <linux/kvm_para.h>
+ #include <asm/pvclock.h>
+@@ -15,8 +16,6 @@
+ #include <linux/sched/clock.h>
+ #include <linux/mm.h>
+ #include <linux/slab.h>
+-#include <linux/set_memory.h>
+-#include <linux/cc_platform.h>
+ 
+ #include <asm/hypervisor.h>
+ #include <asm/timer.h>
+@@ -225,40 +224,21 @@ void kvmclock_disable(void)
+ static void __init kvmclock_init_mem(void)
+ {
+ 	unsigned long ncpus;
+-	unsigned int order;
+-	struct page *p;
+-	int r;
++	size_t size;
+ 
+ 	if (HVC_BOOT_ARRAY_SIZE >= num_possible_cpus())
+ 		return;
+ 
+ 	ncpus = num_possible_cpus() - HVC_BOOT_ARRAY_SIZE;
+-	order = get_order(ncpus * sizeof(*hvclock_mem));
+-
+-	p = alloc_pages(GFP_KERNEL, order);
+-	if (!p) {
+-		pr_warn("%s: failed to alloc %d pages", __func__, (1U << order));
+-		return;
+-	}
+-
+-	hvclock_mem = page_address(p);
++	size = ncpus * sizeof(*hvclock_mem);
+ 
+ 	/*
+ 	 * hvclock is shared between the guest and the hypervisor, must
+ 	 * be mapped decrypted.
+ 	 */
+-	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+-		r = set_memory_decrypted((unsigned long) hvclock_mem,
+-					 1UL << order);
+-		if (r) {
+-			__free_pages(p, order);
+-			hvclock_mem = NULL;
+-			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
+-			return;
+-		}
+-	}
+-
+-	memset(hvclock_mem, 0, PAGE_SIZE << order);
++	hvclock_mem = alloc_cc_shared(GFP_KERNEL, size);
++	if (!hvclock_mem)
++		pr_warn("%s: failed to allocate %zu bytes\n", __func__, size);
+ }
+ 
+ static int __init kvm_setup_vsyscall_timeinfo(void)
+diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
+index c3f4a389992d..6516bb4684fd 100644
+--- a/arch/x86/kernel/machine_kexec_64.c
++++ b/arch/x86/kernel/machine_kexec_64.c
+@@ -693,7 +693,7 @@ int arch_kexec_post_alloc_pages(void *vaddr, unsigned int pages, gfp_t gfp)
+ 	 * pages are not encrypted because when we boot to the new kernel the
+ 	 * pages won't be accessed encrypted (initially).
+ 	 */
+-	return set_memory_decrypted((unsigned long)vaddr, pages);
++	return set_memory_decrypted_nozero((unsigned long)vaddr, pages);
+ }
+ 
+ void arch_kexec_pre_free_pages(void *vaddr, unsigned int pages)
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..4498645224b6 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -6952,7 +6952,7 @@ static int __kvm_mmu_create(struct kvm_vcpu *vcpu, struct kvm_mmu *mmu, struct k
+ 	 * by 32-bit kernels (when KVM itself uses 32-bit NPT).
+ 	 */
+ 	if (!tdp_enabled)
+-		set_memory_decrypted((unsigned long)mmu->pae_root, 1);
++		set_memory_decrypted_nozero((unsigned long)mmu->pae_root, 1);
+ 	else
+ 		WARN_ON_ONCE(shadow_me_value);
+ 
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index b1d5c5a0ffb4..bf4466ef1220 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -2545,10 +2545,27 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+ 
+ int set_memory_decrypted(unsigned long addr, int numpages)
+ {
+-	return __set_memory_enc_dec(addr, numpages, false);
++	int ret = __set_memory_enc_dec(addr, numpages, false);
++
++	/*
++	 * Firmware may scrub pages with nonzero values during private-to-shared
++	 * conversion. Clear the final shared mapping after the transition so
++	 * that callers receive zeroed memory.
++	 */
++	if (!ret)
++		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(set_memory_decrypted);
+ 
++/* Device memory needs a decrypted mapping without writes to its contents. */
++int set_memory_decrypted_nozero(unsigned long addr, int numpages)
++{
++	return __set_memory_enc_dec(addr, numpages, false);
++}
++EXPORT_SYMBOL_GPL(set_memory_decrypted_nozero);
++
+ int set_pages_uc(struct page *page, int numpages)
+ {
+ 	unsigned long addr = (unsigned long)page_address(page);
+diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
+index 65110b2ee1a1..51086186ba56 100644
+--- a/arch/x86/realmode/init.c
++++ b/arch/x86/realmode/init.c
+@@ -111,7 +111,8 @@ static void __init setup_real_mode(void)
+ 	 * successfully. This is not needed for SEV.
+ 	 */
+ 	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT))
+-		set_memory_decrypted((unsigned long)base, size >> PAGE_SHIFT);
++		set_memory_decrypted_nozero((unsigned long)base,
++					    size >> PAGE_SHIFT);
+ 
+ 	memcpy(base, real_mode_blob, size);
+ 
 
-That ordering also gets rid of the unused .quad 0 (optional; on arm32
-.L16x64perm would then need to move to keep its 16-byte alignment).
 
-> +    eor        v1.16b, v0.16b, v1.16b        // + high 64-bits * x^64
-> +    pmull2        v1.1q, v1.2d, fold_consts.2d    // high 64 bits * (G(x) - x^16) * x^48
-
-Nits: "64-bits" => "64 bits", here and in the other comments.  Also,
-"high 64 bits" in this last comment refers to the quotient in v1, not v0
-as in the preceding lines.  Saying "quotient" would be clearer.  Same
-for the arm32 version.
-
-- Eric
 
