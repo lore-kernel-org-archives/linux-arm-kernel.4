@@ -2,121 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B069F606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:16:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E38606D19F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K1oGKsWY;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Jbd0UpVR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JbkQtVuk;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=e6X6/PKW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=lBymc82VTB/BZMX2GUzi59aA1b8/ZavSztQy90fNhEA=; b=K1oGKsWYVYH7+c
-	mp5kJCOE+UTEAVQ8ypM5QZ3UlpT/FloKWdPWDfg2bSgPwlkF9ipVwU6QW0eOR5F4N0YB5aJc5zlUe
-	nWXC3qysBmwQSxL//GqiLYy+XvrRUM2fg8AkfTWeoSg+WYJoTtD4pS0jkY3f1hdvQLLqs1C5mOlyv
-	kPTeRwezdUESUKY9QrSlfQgx/nHn/750YEyPFT0XK/sQG+HH/oUkvVWlsEIXaHq4/VMsBLPKdSO+z
-	c62+MwKITa60wonWL8kbOBkPhVYuD81gNd+aSSPD0CE4+Jf3NCwKrQizkIezx9KPCrsqg2M9Yfu5N
-	KhrI8OZPUgJD30qaZSxA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Subject:Cc
+	:To:From:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vwtRuLaB3+lZ47EkOsoMS3nrd/6Bf3Wro9H3sXjtzmY=; b=JbkQtVuk4nLkNkh699xnqjz/U0
+	B4qJCjI7FH1JsvN5/cZHFKv3GOj5DpqBRLi1ft1dn7eVy3izANxCE18/8aSg+NTv3JIXmH68JPVPs
+	uqRVkw0IiYnS4I4gDn8QQNhQXf4fBFwy36rE5npJYkdFaZWy+KTDuUGey7pL9uNu1rUOyI7iHEsF3
+	Cj65baou7vEbjkhCix+T7pVZIcnNYQlVY4xqoymMJrDNaOHZgvamkqKcgm6KvnuZ3tqJNn7eShxrE
+	hrQZoFArW3EC2iTGLSUTXtI+g/UYR63pExF8qbE1ciD9pcibV0FdGS9DNcQuhybuMySV1vWZIigoL
+	kS6OAycw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Aa-00000006sLK-1qes;
-	Mon, 14 Dec 2026 09:16:32 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xd2Cn-00000006sda-3JiC;
+	Mon, 14 Dec 2026 09:18:49 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2AW-00000006sK8-3ADQ
+	id 1xd2Ck-00000006scx-1Fs9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:16:30 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VLQwbKPHtHH0uJVmXYmuwjCJecGWrJiANhBAfoPDWT2G0W/fclBorcIM9NjVXLHFQIg35h/QL//6bxTkTiWP7gjkz6Aihwyk4FvwHgqNzSbr7QibafbuWrapZzXysno3MNUl7AHbA2Pqon+2+2t+ROrmBphPHsFM0wGv/DCE8keRR5kc77UdJagZiiMycTiqAFRdwGgtu7d/c7g8eEQ9BjZh3E8WC9VAbiSvYtd3P3FZKmxH4BuchqNfiP2HD9aefHZTgwmvhg42URgoSMTtuGq4YYEyzhtxZ2mZjM3zGSCaG6A7scil3gsZvPBipRZsWh94zGjagqanSFtnqEcKhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lBymc82VTB/BZMX2GUzi59aA1b8/ZavSztQy90fNhEA=;
- b=wGbtnhvze4mVo7rQxkAVrpzIpKUBrQKIM4mYOKRWSWSWGsNY84pmXThhNgbaNiJZjiByE4I9FlC7MhBO+8U/9h7IDuvDdzzdm0U1wZfFUK0L5VX5LK3TIOtppkdsM0+NSF25ALe3/CTecD3iLoi8R3MABgJdp+vYkc5xIhehScknxLGoZCPsa+nPW28NAfOxHcd/QkyEFR7gLLgxE2eOULl8bKeOpmbRkrSOERQcbFUcNOuu0NeMlZK0oKHRf1kP3vJsg+9ZAFRCjN8VzPv1ibbPXTG2Su4Jkz2YnMbHPniAqopz8aD1Q9OT5saJVQneY1tsFtch0+QzezxODjseIQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=stu.pku.edu.cn smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lBymc82VTB/BZMX2GUzi59aA1b8/ZavSztQy90fNhEA=;
- b=Jbd0UpVRx9T+6ctAvifjUDNgJLLOA4BCqIuw3Qd+ApNePC++1uSsJwHZVs3fkEHrMDfoxEq71oiSRcXN6PyoBZq7HBuhvTvUAUMCVcugF/PIUgO7RBwpnLYqMSNZy/ZJvlBNnGSsyBw162KJUZwm6J357T20iQ0zrvrLx12UkTZ2wEIhAGu57K4ppJygNYUVO+zBYY88q8QunxOk3DIQl3sj0K+6oaRa1BeWSEny9Exq7hX3tpG1e2/jBsCO4yAi8egdyb+GIftLOGkkFTeLsXfvDi2Gs4M+qKg9MOwoDN5twSGJcYpCcK7P26XQS9g7QJNWInI/d77OgX2Q3ux2SQ==
-Received: from AM2PEPF0007808B.eurprd02.prod.outlook.com
- (2603:10a6:20f:fff1::571) by PAWPR10MB538034.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:102:3b8::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.6; Mon, 14 Dec
- 2026 09:16:19 +0000
-Received: from AM2PEPF00070CF3.eurprd02.prod.outlook.com
- (2603:10a6:20f:fff8::285) by AM2PEPF0007808B.outlook.office365.com
- (2603:10a6:20f:fff1::571) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 09:16:19 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- AM2PEPF00070CF3.mail.protection.outlook.com (10.167.242.5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 09:16:18 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 10:17:51 +0100
-Received: from [10.48.87.222] (10.48.87.222) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 10:16:17 +0100
-Message-ID: <d86fd61d-a4d3-45a9-8253-0cf7cf7991fa@foss.st.com>
-Date: Mon, 14 Dec 2026 10:16:17 +0100
+	Mon, 14 Dec 2026 09:18:48 +0000
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 65ABFC59;
+	Mon, 14 Dec 2026 10:15:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797239753;
+	bh=fMn89/XusJfaa2lD4fISVD8lqF4Gb+/2uqbakvynauQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=e6X6/PKWoiuL3iWy5hrtEca5HW3zAC//x1zQ+NY7JczeQuKhTZ/O4ILFqVowEbp+R
+	 72/6KgglgzjgJM6mzVR6NDNz1saBpKCGl7vUf+KYdiIf7Ur96epYfSKMcikSOA2zhf
+	 kWtrryv8dH8aZNQ+QkNypM0buctuPRGUkaPLH2+4=
+Message-ID: <d8fe4bc970be4d819fa6b7c06ed95049@killaraus.ideasonboard.com>
+From: laurent.pinchart@ideasonboard.com
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ dri-devel@lists.freedesktop.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Michal Simek <michal.simek@amd.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
+Date: Mon, 14 Dec 2026 18:18:24 +0900
+In-Reply-To: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [Linux-stm32] [PATCH] spi: stm32: disable the IRQ before
- releasing the DMA channels
-To: Hao Jiang <haojiang@stu.pku.edu.cn>, Alain Volmat
-	<alain.volmat@foss.st.com>, Mark Brown <broonie@kernel.org>, Maxime Coquelin
-	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>
-CC: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, <linux-spi@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-References: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
-Content-Language: en-US
-From: Amelie Delaunay <amelie.delaunay@foss.st.com>
-In-Reply-To: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM2PEPF00070CF3:EE_|PAWPR10MB538034:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7724a75e-2f20-424f-687d-08df59c2e998
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|36860700016|376014|82310400026|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261022075727099003|261022105027099003|261021123027099003|261028144727099003|261026140227099003|261026121527099003|261009220027099003|261009221227099003|261009223027099003|261009221727099003|261009223327099003|6133799003|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info: pgSbtlSPxRJ2+aT6r8s1xCrFT4HkVfd1qz2YavJ9AXUm79WbPfA1Z7eW0RNTUh2pSbTBpvK/SxkTGKMvkSXFeZiRUpqufQWK3ryvbwtYCz8GflABNBfeQIwe6ViPY28kKEMIDV1JqMJ4l0a/9sbEICYg6dPiQksJ+CotJxB1Y58fNnYs/Zqjt/mY0Tjfy+Thv2iF3SRT8k9SOdVRP7yjs+snSDm+2pN+rt2Ag9azm/lSA+GF1qx6+FCa87gGnb4/gVuVxN26CKGYunJkGd9x3EPnBVq23/BRqS5gYQl5ZA0PX4K2Fa56AliV5Vy+Icwnw7ijPpu8qiVAMy10T6ekD4wiivBJ2ppPgGJRrGRubfxynGfzviIxrJx/eY33rfeSt+LPcNDGWzLjMiiJvy3eJkDl5OeJaklv/SzmVs+Sxgt7sUJCZbccZtZfEc1nhGCl+M4ETREw4R6zFRcLsVEhlZfH+OUo09I0BX8EXLyvFq2WTqKlyzS3Noxq28ivJydokEGd0nA5isCnHwGnZqyf5S/UJQBRQUh16bhRnWDkbcsSAfOaUnQTBLq7Dk+HBHNV7wUGxXFnjCh2/t3/wxMOiCN11DmmRQZhtTXPFVEmzntgZDV7RNRGG3US1+gYMZdFc/b93SON9PsIrdOUf1ankxhBK7K658Y/OmdjNHRl7xnlHQ4B7Bikqnyq97VWhEcdpq4uWlMfMkmWJdkXWIUwXQ==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261021123027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261009220027099003)(261009221227099003)(261009223027099003)(261009221727099003)(261009223327099003)(6133799003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: jnG1eq/bXwNgotZkSega8vhtujerCgmAfI136Ade7+VRWG1lJwFdfNrYdljhkYHE3nOuamQ6OCSfwy6B0vpDtIPf13rBlc3EPEQPJaLjE08OuccM6/Cbv77KD8yOOAIMrjg6UOekcGyjoqyyA0hqDl2sgzEeezSGYapqsUH2lg90OLi9+Dy9WIZCB1krwkwH5Nw6GWt1sIqok0b6RsYKnm1A/m72vHGZnIPtNd/t+Lk16N5KUyTFnlW2KZV194DGZhXo4HjSk7aQk4MxooZas5m7nF7EKzVM+1tsy+l2imMSpCrAKPP6UPEBWfAAu3v2Dd+9OHIVReMLJEREJGhFkpq51XZ9GHlTNsAeVc95f1Tb5BGTwCqQAF/gP7qov05nLZW4vZZCfkUKovFkRcM+IqzlVm4sGywIppVoOvsMSSJ++5V9lTN0uTJd0Dlt+itm
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:16:18.6587
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7724a75e-2f20-424f-687d-08df59c2e998
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: AM2PEPF00070CF3.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR10MB538034
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_011629_275761_2EDF2E8F 
-X-CRM114-Status: GOOD (  28.03  )
+X-CRM114-CacheID: sfid-20261214_011846_817815_5803FD4F 
+X-CRM114-Status: GOOD (  26.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -128,110 +71,153 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hello,
 
-On 12/12/26 10:28, Hao Jiang wrote:
-> stm32_spi_remove() releases the DMA channels while the threaded interrupt
-> handler registered by probe is still active: devm_request_threaded_irq() is
-> only unwound by the devres release that runs after ->remove() returns. An
-> interrupt that arrives between dma_release_channel(ctrl->dma_tx) and that
-> release still reaches stm32h7_spi_irq_thread() -> stm32h7_spi_disable(), which
-> calls dmaengine_terminate_async(spi->dma_tx) and dereferences the released
-> struct dma_chan. On a provider that drops its per-channel resources or the
-> channel object in device_free_chan_resources(), this is a slab-use-after-free.
-> 
-> Reproduced on Linux 7.4-rc6 built with CONFIG_KASAN=y: the threaded handler
-> runs after dma_release_channel() has returned, with the IRQ still registered.
-> 
-> Stop the interrupt before the DMA channels are released: in
-> stm32_spi_remove(), after spi_unregister_controller() has returned, after
-> spi->cfg->disable() and the runtime PM calls, and immediately before the
-> dma_release_channel() calls, disable the IRQ on spi->irq.  The disable is
-> deliberately after spi_unregister_controller(): that call unregisters the
-> child SPI devices, and their ->remove() callbacks may still perform SPI
-> transfers which wait for completion from this threaded handler
-> (spi_transfer_wait() waits up to len * 8 / speed_hz * 2 + 200 ms);
-> disabling the IRQ earlier would make such transfers time out.  The DMA
-> channels are still valid between spi_unregister_controller() and the
-> first dma_release_channel(), so the handler can run safely there.  The
-> handler stays registered with devm_request_threaded_irq(), so
-> devres_release_all() still releases it after remove() returns;
-> disable_irq() keeps stm32h7_spi_irq_thread() from being invoked while the
-> DMA channels are going away and waits for a hardirq or threaded handler
-> that is already running.  No explicit free_irq() is needed.
-> 
-> 
-> Fixes: 6f486556abe3 ("spi: stm32: renaming of spi_master into spi_controller")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+This is an automated reply.
+
+You have sent a patch or bug report that appears to have been generated
+by an LLM. The commit message, code and/or problem description show
+little to no real understanding of the issue and changes being proposed,
+and lacks adequate testing on real hardware.
+
+Such patches or reports require a large amount of work to handle. They
+rely on maintainers to propose - and often even implement - a proper
+design. The probability that the author will learn from the experience
+to improve their future contributions is close to zero.
+
+As a result, to make good use of maintainer time and keep the kernel
+development process sustainable, your contribution has been rejected.
+
+If you believe the change you proposed is important, take time to study
+the problem, learn, and develop a solution without AI assistance.
+Answering this e-mail or generating a new version of a patch by feeding
+this reply to an LLM will only result in your e-mails being ignored.
+
+Please note that if your patch attempted to address an important
+problem, maintainers or other contributors can submit and merge a
+similar or entirely different fix without crediting you.
+
+Your contributions to the Linux kernel will be welcome if you genuinely
+desire to invest your time and learn. If you however persist wasting
+maintainer and reviewer time, your e-mail address will be added to my
+block list.
+
+Thank you,
+
+Laurent's mail bot
+
+On Mon, 14 Dec 2026 16:29:22 +0800, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wro=
+te:
+> snd_soc_register_card() overwrites the DP device's driver data with the
+> snd_soc_card while it exposes the ALSA control and PCM devices, so the
+> volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
+> fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
+> wrong object while the card is being registered.
+>=20
+> Store the dpsub backpointer in the card's private data and read it back
+> from component->card and rtd->card in the callbacks instead.
+>=20
+> Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_KASAN_INLINE unset,
-> CONFIG_DEBUG_SHIRQ=y, SMP). The DMA channel and its provider are modelled
-> by a test module because QEMU has no STM32 DMA controller; the spi-stm32
-> driver itself is unmodified. Without the patch the KASAN report appears in
-> 5/5 runs; with disable_irq() placed after spi_unregister_controller() and
-> before the first dma_release_channel() the same test shows no KASAN report
-> in 1/1 run and completes normally, while the remove() window is still
-> widened and the fake interrupt is still raised every 150 ms inside it (the
-> interrupts are discarded because the IRQ is disabled); the handler is still
-> entered during remove before the disable point. Builds with zero new
-> warnings and checkpatch.pl --no-tree --terse is clean. A reproducer is
-> available privately on request.
-> 
-> 
-> Default model, the freed per-channel resource is touched from the driver's
-> threaded handler (the report function is the test DMA provider callback):
-> 
-> Frames marked [test_env] in the reports below are from the test helper
-> module that models the missing hardware; they are not part of the driver
-> under test.
-> 
-> [    9.920091] BUG: KASAN: slab-use-after-free in terminate_all+0x47/0x60 [test_env]
-> [    9.920114] Write of size 4 at addr ffff88800beaca00 by task irq/26-spi_stm3/81
-> [    9.920332]  stm32h7_spi_disable+0xc0/0x1a0 [spi_stm32]
-> [    9.920360]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
-> [    9.920909]  dma_chan_put+0x196/0x210
-> [    9.920924]  dma_release_channel+0x60/0x150
-> [    9.920940]  stm32_spi_remove+0xdf/0x180 [spi_stm32]
-> 
-> When the provider frees the struct dma_chan itself, the report is in the
-> driver:
-> [   10.279893] BUG: KASAN: slab-use-after-free in stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
-> [   10.279922] Read of size 8 at addr ffff888007d40840 by task irq/26-spi_stm3/81
-> [   10.280134]  stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
-> [   10.280161]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
-> 
->   drivers/spi/spi-stm32.c |    3 +++
->   1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/spi/spi-stm32.c b/drivers/spi/spi-stm32.c
-> index 4c3ae546a..05d8d6575 100644
-> --- a/drivers/spi/spi-stm32.c
-> +++ b/drivers/spi/spi-stm32.c
-> @@ -2576,6 +2576,9 @@ static void stm32_spi_remove(struct platform_device *pdev)
->   	pm_runtime_set_suspended(&pdev->dev);
->   	pm_runtime_dont_use_autosuspend(&pdev->dev);
->   
-> +	if (spi->irq > 0)
-> +		disable_irq(spi->irq);
-> +
-
-I think the condition is unnecessary: the spi-stm32 driver can't probe 
-in this case.
-
-Regards,
-Amelie
-
->   	if (ctrl->dma_tx)
->   		dma_release_channel(ctrl->dma_tx);
->   	if (ctrl->dma_rx)
-
+>=20
+> Compile-tested (default and W=3D1) with the patch on v7.3
+> (c03c1a14507d), with the required ASoC and clock options enabled; no
+> new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
+> master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
+> shared test kernel cannot link the module, and reaching
+> zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
+> DMA.  checkpatch --strict is clean.
+>=20
+>  drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
+>  1 file changed, 11 insertions(+), 10 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c b/drivers/gpu/drm/xlnx/=
+zynqmp_dp_audio.c
+> index 1a46a046103f..afc5c6801bf1 100644
+> --- a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
+> +++ b/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
+> @@ -31,6 +31,7 @@
+> =20
+>  struct zynqmp_dpsub_audio {
+>  	void __iomem *base;
+> +	struct zynqmp_dpsub *dpsub;
+> =20
+>  	struct snd_soc_card card;
+> =20
+> @@ -102,9 +103,8 @@ static int dp_dai_hw_params(struct snd_pcm_substream *s=
+ubstream,
+>  			    struct snd_soc_dai *socdai)
+>  {
+>  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> -	struct zynqmp_dpsub *dpsub =3D
+> -		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D snd_soc_card_get_drvdata(rtd->card);
+> +	struct zynqmp_dpsub *dpsub =3D audio->dpsub;
+>  	int ret;
+>  	u32 sample_rate;
+>  	struct snd_aes_iec958 iec =3D { 0 };
+> @@ -194,9 +194,8 @@ static int dp_dai_hw_free(struct snd_pcm_substream *sub=
+stream,
+>  			  struct snd_soc_dai *socdai)
+>  {
+>  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> -	struct zynqmp_dpsub *dpsub =3D
+> -		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D snd_soc_card_get_drvdata(rtd->card);
+> +	struct zynqmp_dpsub *dpsub =3D audio->dpsub;
+> =20
+>  	guard(mutex)(&audio->enable_lock);
+> =20
+> @@ -262,8 +261,8 @@ static const struct snd_kcontrol_new zynqmp_dp_snd_cont=
+rols[] =3D {
+>  static unsigned int zynqmp_dp_dai_read(struct snd_soc_component *component,
+>  				       unsigned int reg)
+>  {
+> -	struct zynqmp_dpsub *dpsub =3D dev_get_drvdata(component->dev);
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D
+> +		snd_soc_card_get_drvdata(component->card);
+> =20
+>  	return audio->volumes[reg];
+>  }
+> @@ -271,8 +270,8 @@ static unsigned int zynqmp_dp_dai_read(struct snd_soc_c=
+omponent *component,
+>  static int zynqmp_dp_dai_write(struct snd_soc_component *component,
+>  			       unsigned int reg, unsigned int val)
+>  {
+> -	struct zynqmp_dpsub *dpsub =3D dev_get_drvdata(component->dev);
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D
+> +		snd_soc_card_get_drvdata(component->card);
+> =20
+>  	guard(mutex)(&audio->enable_lock);
+> =20
+> @@ -313,6 +312,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
+>  		return -ENOMEM;
+> =20
+>  	dpsub->audio =3D audio;
+> +	audio->dpsub =3D dpsub;
+> =20
+>  	mutex_init(&audio->enable_lock);
+> =20
+> @@ -414,6 +414,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
+>  	 * HACK: devm_snd_soc_register_card() overwrites current drvdata
+>  	 * so we need to hack it back.
+>  	 */
+> +	snd_soc_card_set_drvdata(card, audio);
+>  	dev_data =3D dev_get_drvdata(dev);
+>  	ret =3D devm_snd_soc_register_card(dev, card);
+>  	dev_set_drvdata(dev, dev_data);
 
