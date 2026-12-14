@@ -2,108 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97244606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553A8606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wRe8T68P;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G0iWWlAv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RDfzcnzl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVZ0If3h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1bNT+oqSVqyNGwl8fBZPmTfvQBYyM7e//GD6PyC6xYc=; b=wRe8T68Pu5D4aB
-	fqFmuDTzCmgNYxIej4g+diL0pfehc1jgxNjEGGWwzYrWYLaewpH/H6QLwDzs7HvQ2LNnfJERkMU4V
-	xakNIKflf8icV2ja9JLr4e73SYLzwQwdbcmq+xRQv/ycFthl0SJMres4AGXuz0OGjglaEpvmZe18c
-	SKxjG6ZZJ4b0og9zGvx7N7DsNVj3lashuJMK3Ppb3zK/XvmuLJ0ckEOrzIhK6tJ3rnvHXUa2cRiQm
-	KFR0JsaLQeYNt1y/a9Hm6vRJCfcMNesvKjiCy7/s8dJl660otc6Bru9H2tMPLsmGHXJa/UcLHCnJ0
-	UwcQndE6/bRL1VNCyWZg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HZI6cI7YJczVvq6744zoa0xXd2CHQa7I1IlcV03LwIw=; b=RDfzcnzlaZ17cYPF0PBvArktRr
+	S/2P9wYxR+oIBfjFcxcPOP4q+Rn0kUVFigrwNEEv0S0LmH2KCbUPYgGHNhgC3QWK12nfZAoW4sfxr
+	3X3/XCMg0UrjTWS2+jNiQu6EHZH1hcVAswYFr984ItiAGJwum0zjgHFAqPSYa7FQlcUiEtduVnbTU
+	lLuVZgsfLY4BIb2gB0LzPtWARz9wbTsQt7iK2iMp8BpsP+E+8stLw0CIBFdR3JsSQ1fnG38qAMtAh
+	lXFE69ju8MyN4YHVqTd4u1wP68YLKJqnI9Ymg0pVk+yBR/jgTmvG143KcdTbnu6MWj5u14BF8JkTr
+	Axj6WzeA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Ld-00000007NTj-1bxU;
-	Mon, 14 Dec 2026 11:36:05 +0000
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+	id 1xd4Pn-00000007NtH-1dg8;
+	Mon, 14 Dec 2026 11:40:23 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4LZ-00000007NT9-1HhQ
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 11:36:03 +0000
-Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so1378792a91.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 03:36:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797248160; x=1797852960; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1bNT+oqSVqyNGwl8fBZPmTfvQBYyM7e//GD6PyC6xYc=;
-        b=G0iWWlAvGOHEYOuFmed7BUMoWM0S9eaLBskiGOPANVDeJXTcbWx2SimnL9hF5PFSXU
-         DUd+4A1o6I3MIapl2MN8paDsilwrLMB8/dcwJwAo+iA5XwmGQM3vZ6RcvEGqjMIZzHlD
-         1XQZlUBHznllE3o7WqBhFYkOyvXpBUeW9bYDst2p36D9EZLgOEh2i6+K5RdGxuA6oLb2
-         fSfI7P8iYn16vR254C66V8E6Oedn7RhQWAjz88e2hxi3c6eSAC4gnPeOwYqdmMURFGVO
-         w1D40PkfiTXIXTpwdEnrCsydyFPrs8XIr+5Bl0+xJJ+NjgrVfLSsTcS5Ftry5HZOstsh
-         U1bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797248160; x=1797852960;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1bNT+oqSVqyNGwl8fBZPmTfvQBYyM7e//GD6PyC6xYc=;
-        b=Qr0T90cotb6EcJE9Hrbk/LQDYOqUAW4Rpmmem3YkCvLC/YoxJS85zwYvcgdL/4eqwo
-         8OZQ7+JvC8cOPeZaB34kLbqoabMBxrjK+D4grJha3IdCsrFCecyrOkWtfUs/xzGxoIv0
-         4r1YB/Ic/5cazTim/G1XaXwUQe6b8fyJ+tNX8uYhIRRpM8pAWZJMDW/GA/gOWXDMwDkj
-         ZnWFZzhrwVsvmYbimiVQ8fuot5OADaSemEz2x9UngdW+Is4kdJQRBY4VEHdmtSO/SdXf
-         J3BSZ76urGlrDLSqPCM9Nh8ZAscyYr5XqoMl16EfTipZEEvG2Lvt5rLI+dhJaThAQgnn
-         Fwdg==
-X-Forwarded-Encrypted: i=1; AL+hErHD5+tGbVey5mvhKBlQv2XPc50qjtNwxOcILguURFHPMmf4Yn4Q2qTT3k+v3uuZkxVT6pCrnof+vYR40ILjgE3O@lists.infradead.org
-X-Gm-Message-State: AB4q+uGOUbvqai8iUTWZgfnyLN2v/rB5XoIB0hCnbu8IqT9fY4wmaEpZ
-	uCZiBdnR6XyvMVpP0BsWlblXTdfJEg0RkitKR+Dx9BXJLc9wg4wsdAcPTjP57VZ9DA==
-X-Gm-Gg: AZFdTZcPo0nbscoXHVp+T/no9z2ZCAYoCxgEvelAYA7xMVflIpuHHoF+Pt8ut/I6X8I
-	e6gu0S7yLp0K/T4QPlwHaXQCofThqdNp7FyxMEgJMjrBV0l9RMooTbL3rYt9wcNnANYxzDOmfYH
-	bE5nJuWJvn2z0RIoHa7FjwWKSxuDck8QOSCxJ5IrTmwXzAbHU5CVl/3CHdSbeklQRMBs9UmMmyh
-	cNbUJT2Xb1D5giIDWr4ufohZtJcDCIwTv89urzXTALwiOPo1kSZ2D59CMpxMKlLiq2j5p7SB1/D
-	FWuU4rpLdaVG+eicHzPMusOOj8Qd7J51ztIx23b83K0RtrCSec1H9fxwNnRCvzgzE1QhTTKTCtv
-	lnm33hzHPZnL9D2RM+YYDu/+1sTzo1dSB8JC2rXcDL4eTRS3fkv/HpZmITvCeq/7Q1JVvuXF5wU
-	IX/nBchTQvJMYZ+U9ldGGjIubbUb6x0X1r9tP2CU4LOXsGK1PWqM5f9zlv5Xw8W7+49bHpP1tIW
-	dBfutJr1O2v+g/MEaoWQ0OMyVNIZDulEBMICbfq26U4g7x0+ijakQ4ERZ7liIql+Mwqe0yuhtlo
-	Dk+SRn9+4DL9lgvnxOU7AYyCsYelVDsmtemhZxRHaQtVDFPfsMjiGSSrRKOb+xNtXdLjzc94TGy
-	EOWRXqI9UvlYJw1Pk/oU=
-X-Received: by 2002:a17:90b:2f84:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b8e063afc3mr4938672a91.24.1797248160307;
-        Mon, 14 Dec 2026 03:36:00 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4c2b03sm18210883a91.8.2026.12.14.03.35.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:35:59 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	0x1207@gmail.com,
-	fancer.lancer@gmail.com,
-	jacob.e.keller@intel.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net] net: stmmac: xgmac: fix flexible PPS outputs 1-3 before core 3.20
-Date: Mon, 14 Dec 2026 18:35:54 +0700
-Message-ID: <20261214113554.1288535-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179724716145.3136.6036174580239834977@kernel.org>
-References: <20261210111619.874604-1-jjc@jclark.com> <179724716145.3136.6036174580239834977@kernel.org>
+	id 1xd4Pk-00000007Nqi-3FV5;
+	Mon, 14 Dec 2026 11:40:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3BDFE620F4;
+	Mon, 14 Dec 2026 11:40:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8180F1F00936;
+	Mon, 14 Dec 2026 11:40:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248419;
+	bh=HZI6cI7YJczVvq6744zoa0xXd2CHQa7I1IlcV03LwIw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NVZ0If3hycUT9rqLBvgOLHaHfVLloh1uFjlqBe7lPSRQ2mmsWO9xcILM3Jx+ECEHU
+	 Rk+AAerGyRbA2Cp8Ydyif4zV6yuuwkkvgREi1dMh4b5Epsaw3hWqBsIIgOds7J0iHi
+	 amfQPa4Zk8XIhHIajckpoF3z5Of2hGTkVazPFdZmeSPiCmc530AWHvMv9McjHM7COv
+	 +SwvHbu4mNWcPJkqxCNul5NBhazFZZAH1fTAE9fXFg0JhVFzBRNbp3pa0R4Lo1zAn3
+	 WJzp3c+s0+y0E4Y2QsBOhVFlmMgEKEMSKQw4sImrPf3kz2XVtacTRFmhobdjE8LMzV
+	 jyUKB6E/vC58g==
+Date: Mon, 14 Dec 2026 11:40:13 +0000
+From: Mark Brown <broonie@kernel.org>
+To: venkat.yadlapati@yahoo.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 01/11] dt-bindings: sound: mt8192-afe-pcm: Add MT6983
+Message-ID: <bcbf23f7-3da2-43f6-b0fc-535441217ceb@sirena.org.uk>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_033601_437358_0798C2E3 
-X-CRM114-Status: UNSURE (   9.31  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3gi+vFJO46MIjYal"
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
+X-Cookie: You buttered your bread, now lie in it.
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,31 +79,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> [Severity: Medium]
-> This handling only runs on the enable path. Can the disable path still
-> hit the problem the commit message describes?
 
-Yes, that is a real problem: on these cores, disabling output 1-3 while
-PPSEN0 is clear succeeds but leaves the output giving 1 PPS. I can
-reproduce this on the DE25-Nano. PPSEN0 is clear after a MAC reset until
-an output is started. But it isn't caused by db456d90a4c1: the disable
-path has never set PPSEN0 for outputs 1-3. In v2, I will add another
-patch to fix this, with its own Fixes tag.
+--3gi+vFJO46MIjYal
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> [Severity: Medium]
-> Does this check leave XLGMAC uncovered?
+On Sun, Dec 13, 2026 at 02:04:45PM +0530, Venkat Yadlapati via B4 Relay wro=
+te:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> The AFE of the MT6983 (Dimensity 9000) is close to the MT8192 one. It
+> has no audiosys reset, its bus DCM isn't controlled in infracfg, and it
+> has no infracfg audio clocks.
 
-That was deliberate: I don't know how XLGMAC's MAC_PPS_Control behaves,
-and the review of db456d90a4c1 only discussed XGMAC. I asked Maxime in
-my reply to his review whether XLGMAC should keep sharing this function.
-v2 will do what we settle on there.
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
-James
+--3gi+vFJO46MIjYal
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf1ZwACgkQJNaLcl1U
+h9Bbwgf/Yx7fX5vVxY9lzJ7W6ML+jkDIAE3Nb52vNpxN5nivmBdKXr6iGf7hyh51
+kUgbtpDnCswtKJrQ0nOihlh2IUUtkGLWNxH32n6V0eznXYNaqu8ratNkGQkE/grW
+oi4U8I0mZAFCcUGQ2tQ8HTRqPIfulMtDuTwVXO396L/eQ28ptdtYo6GE3CmzX5nb
+KZ0/gfmojxNa8pv81C+f0qmONU6zPywcRynY1+rvVUrcUUc63HrWLsi8zHI/iMHp
+Cbq2wQRr2cEyIf3kIRv5K6UHVckF++72l9h3vFTonLsj0d+mLadt68+7lmGofzBE
+bly2rs5wVOhq0zXW02jfk8bZp1TVDQ==
+=VVN8
+-----END PGP SIGNATURE-----
+
+--3gi+vFJO46MIjYal--
 
