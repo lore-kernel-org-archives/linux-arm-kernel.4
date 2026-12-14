@@ -2,107 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76BE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EB0606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:06:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ufBZu6u;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WO5HKnEs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5ACAGaiF;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MwqU74pT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YYWY5PD4i+S4sI+pgm+qNYLi+UD//v+qVz2ei1VDrPA=; b=4ufBZu6uUC9A8XiXpAaBJUANmY
-	sg+yO1hzzqBuwWbAOm7HfaMxZ4adxU9CJDmERNib18EWUi1AAJlEsVTDQf3GkfDlutZXvIitzTsiz
-	7iZ/hY+pwdN2bEXlqK7ZNVNyur2p6Itk9iQSg7dihSCVaekcN0Fxh+b/ianoqBu0gTHNzLrn1IzOk
-	sEqXDhO/Wx7lukQDQzgqM9vmQR9XEdA+DlMekYiEEuwVFwAG8OU0w+5LZ/Bn3CFHaisQUgu2lrpQd
-	MvZv4yOtSTzlla5qmklJ8pG0Qlsj9Jtu+ka5JEfhaENQC84OSDdI+xh9RjwtLbqqMhkXfWlIM7IfD
-	q/KBTxVg==;
+	bh=x+uCB36VQfZkAN4k9139NgKeRivFqr+77+M/1XQRFjY=; b=5ACAGaiFFXW5P7iRdLH8sacB9s
+	9Prrzxt8PnBVKXzl5ouk1LGI/x2Qq6obXXEh+XRC2A/tezhHSMUIPzBjJvegKC6YV3Fs5D7a70Hxb
+	HRnb9F7L2Eyh+LgeYiIUUTqaJ2SR19KEs57PmhDv4JOLeD6H3k3OF9bJkC0+qWzYaXo8+jx0egsaM
+	Zf/0CjILyIktSHF1CEjJKYgyd6FC5gDxN6tDpU73dIAmjmAqWGw4TlEuMOPYnfp0VTIgsqXNIYu+T
+	mOZ1vuT5UwFzJqAfIZwCf+bzkVPIHFWfUPSSyf7fupohFmbD1381+w8x67kD/ixs44bA39Pdeja/M
+	1tcClV2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8Nh-000000087Hj-35V5;
-	Mon, 14 Dec 2026 15:54:29 +0000
-Received: from mail-pl1-x661.google.com ([2607:f8b0:4864:20::661])
+	id 1xd8Yy-000000088Mn-2HUR;
+	Mon, 14 Dec 2026 16:06:08 +0000
+Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8Ne-000000087Gx-0oQa
+	id 1xd8Yv-000000088MH-2lvd
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:54:27 +0000
-Received: by mail-pl1-x661.google.com with SMTP id d9443c01a7336-2f49818eabfso25111175ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 07:54:25 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263665; x=1797868465;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YYWY5PD4i+S4sI+pgm+qNYLi+UD//v+qVz2ei1VDrPA=;
-        b=DHecyzucWjheqKVcnfgAebmB0ZHgdfTj+jO0vYvjxtirZyq8abiFtdYTSBgI05QUy3
-         F7h5b/yssGhamm4QxjjVx1Y08RmsXb0dv8VGijY2qRuwc3x5GmtNqtOkx5KAE8p6FRdV
-         LmK+hluSxWUsYUrPlRBKDfse9gktZbtGs+WGnlFw/m28P21XZ1tc1rQMmspstCxWkBpj
-         RJ2UAYm1NshGy/WrUotKJ0RyWt6dVyNMgQlXBg1qCPdXHWWq8Ov4qjUH2YwO6cil1jrv
-         MfW5fagxzPymOtOsN1GKudLLB7cj8F626joK+d+/NEPl5paOSzvBEqBE9gvxd+HSMYB5
-         s2xg==
-X-Forwarded-Encrypted: i=1; AL+hErFyS/9mLcP739XR6fnKDDjp0ZNl3A0oLCbV7eGDKNVkwCNiV1N8ZyVKRxAAP7GtMULr/R6+TB7b1IqFps9pfIks@lists.infradead.org
-X-Gm-Message-State: AB4q+uE0XX3axOk/Q5yKbEEdbUqdwiS3hvfL7xxXm4AW+iCxjfCs8Ngr
-	PRDZPH+xs5mbq9Mt3jLZ2RDtD0DoEQpdZO9TLxDgQD2ndpT/JIqld3weu+Ug1i3BfXKFoTHzfhI
-	XITXIIejht1y0GLSs//Y1pGt22hqYpoQsX+I4EgK5HqVgQZlkk1JmJb+RMt70oRmMl4uSnm2FVK
-	S8ItR5wvnoSpk6kdLKvbqXC3CUiwgOTO43+wsRHja0O5ekFWq+SFxRAKg2ndTn0nmjLWN7yj4aO
-	eaR3bqiZFVQ0gj2VC2ph3vCTg==
-X-Gm-Gg: AZFdTZe9U1E5sz6txms1hePVukjmHZmpkHmOkF4LXNKS9XnuzQR66txYdw0yeW/lA7H
-	vAM8iMl6tRkHrLGJjcWWL7ciqfn0SvkkBCfnHgzHAHHNeYZvyQ958ipY3feDaDMdIuHQoaYzHRk
-	8/QFf+A84z6iZoiXSMznprz7s9IHPZwYVrnt1fs/GVMlTf+Q5lLnTOK1gcZXWAlp3UUkZDJQt0U
-	yAi+UOWHekuSReHhrswHuca74mitoENp1IfL6JqZGBoH1o1HXJAKIOIVYNUz9mJnyqBOvpqU+zV
-	Y3ktoXnep8sbB2H6rAauvo3dKHbjICvSSAnrRPQDVe70Mx4S3S1qN0SSyol9q93HsI57RbVGhCa
-	2fxM1lVMgz8PCYBcQahBwaj0v17PtplN6sp5KnmFJSAjawf6cJgXg
-X-Received: by 2002:a17:903:1aed:b0:2ef:dbee:373e with SMTP id d9443c01a7336-2f4a92125f8mr54250225ad.6.1797263664520;
-        Mon, 14 Dec 2026 07:54:24 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f4f73d793bsm391405ad.38.2026.12.14.07.54.24
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:54:24 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55ea8213ca4so22589721cf.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 07:54:23 -0800 (PST)
+	Mon, 14 Dec 2026 16:06:07 +0000
+Received: by mail-pg1-x52a.google.com with SMTP id 41be03b00d2f7-ce1b586179dso129207a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 08:06:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797263663; x=1797868463; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=linaro.org; s=google; t=1797264364; x=1797869164; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x+uCB36VQfZkAN4k9139NgKeRivFqr+77+M/1XQRFjY=;
+        b=MwqU74pTCHRsQhaxPfumkZ2qFQPYjZeLUlH1EuLcybrmAH4J6PlOwIpm4rBRyhSvYI
+         rJxKg/6+BWtXmccmk/CH8KsuR1OG/nItxB65tXC+bHPUceKVsDTbwLhR5D9f/X3MkO+9
+         +V78LslubshUgvJ1xh/X2a6P3xIc+S8yClrLFRosRSz1P4Yx+7vxgIOojGFw4kvD6qZ8
+         Oi/nrtsgFI0FyZeAIyngOQq8GRBilFWsSjEJUU6uuh5/0hCaPz5uXfjZ+OOxrU6xs/Q2
+         MYw3W3dy7sUAzvKQQ2ogGUI5TRUq0naHiC50XCKpCouABBOIOMq1HA2o2by3g6Pyt4Av
+         Dvyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797264364; x=1797869164;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YYWY5PD4i+S4sI+pgm+qNYLi+UD//v+qVz2ei1VDrPA=;
-        b=WO5HKnEs4Ta6j6H1z2lHT0QVhYtJww52/c+/mWBq0rb82PTKOalLUVl3C1Cqov9o1b
-         s60D534wdourGrda2uU8qPUEYSHd496nMwBg3GcL6cSNBjVZrc4TfKNXxopc4UcZdzBk
-         j/NtA9+w0Es78nxjij7WzojdqKdB6yhuSm91c=
-X-Forwarded-Encrypted: i=1; AL+hErHBB54Iudmzaj7WviIrGvwlaknN10KPen/oy+VNSxyg8WycB+ryFq+jeBfKScF6XOEsLSBaN7/CH7CJq/vFLHdo@lists.infradead.org
-X-Received: by 2002:ac8:5702:0:b0:560:29f8:d89f with SMTP id d75a77b69052e-56029f8d9ffmr20698911cf.4.1797263663279;
-        Mon, 14 Dec 2026 07:54:23 -0800 (PST)
-X-Received: by 2002:ac8:5702:0:b0:560:29f8:d89f with SMTP id
- d75a77b69052e-56029f8d9ffmr20698561cf.4.1797263662733; Mon, 14 Dec 2026
- 07:54:22 -0800 (PST)
+        bh=x+uCB36VQfZkAN4k9139NgKeRivFqr+77+M/1XQRFjY=;
+        b=J6eBi6qpZdyT4GeI85tnGPp8bIrJEU9GwdCNIMwfnsxCW0kU+iUDouODu9FBBYpe3w
+         WmmTsOtKO7guciwcEKi0tqk/aIXBg3QXdZn5JiUPTjc2catv1BoqN99jAih5i4GepoQg
+         6Q0/BHASzwJ6Zy0AbsTv1qekTwvN3nntJeTpuUo6Rjr4NG2EkWJJGPh4gHmqftrEXYyC
+         KwBLFmLCdhsPhDEoYWm8Q1O+HsvfY/lphf1ty+Vls4yvWfMQXDVWzr5lRVb/fzNZbFnm
+         0SKGJFbm+LY0WDD3sqQis1A4EyPIOhp57Tdc+JmE5cafzP36fSNIWvurW/DUF7ZAbWpX
+         yfgw==
+X-Forwarded-Encrypted: i=1; AL+hErGLEe7wjdS0Oai6YNPGLhZFtkx2jN3FMGSwcXcC9QEbIMd3jW7R9eKWH5Pe8GQxWWTkGYgaUCY/NkHt5Dqvp3qk@lists.infradead.org
+X-Gm-Message-State: AB4q+uEP1mUQMlwYwjmNFaAiM5eYOuwG2T0Gypr2IR+9cyIc4PMtM06C
+	uGSUrIToSvYq7uypPxYrLpMiQmt/Lx9KXv6uXSOBLs0XFyqzYapwWVZuvblWS9C3xOc=
+X-Gm-Gg: AZFdTZcEkCHOxGt1TUS2QqRw2Ep2bbWmSl/u07Ktfn6j6jJLE8zg0S1lzAPP4b8ssHN
+	xCrJlrqgLR6rFvQgbHwiCxrFaGt7WcIRjwSd+fdY+YvAIhHbHFQbjYDyS4ozzJ1BRNK1Kyj3Mz2
+	gzXTnJP2wilFXhtw6qNwp3soQPYUuwhuFtfKOJ2T7WjXrLSIW8bTQMG4PXWCE5g0wfG7O1tNhzN
+	34Kb35lE4mKW5GHsw/TkCq+v/oMMCvey1uus6eyoUCjJlROK9SvV0aGjEj1Lef6SjI9uw0oTE+K
+	TmLmuP6UnJCrKkHFQBx8pB/o2EPOFRdgQFUhtk8PvsG1oESDXDXwKw34wtZOs0NHiK4BZDZr23K
+	Ig3afcJ+A1BtF3dw5AKavXta4sH8Xc+XCIp/DCjcLeLLU9qECVlmlArLM8SMz1jpjmTSODMPItM
+	yY0uE7qCnTH1/Z5m/5JWs3aAtPnIk+/ejoiL3xU9ve/2QBG2unkf19SeiXL6QAV++o3nXIV2dSF
+	CFG3T77nH+i0DvUXpspKXy4fh6WYqy3JhSmvv2qLrGETuCW1g7UhJ872yYmRTpo1UWtsTQMARUv
+	8GZDZp0EdgXXOqo4VkYmfE1oyKTvz32m
+X-Received: by 2002:a17:903:3b8b:b0:2f3:fcc0:24e2 with SMTP id d9443c01a7336-2f4faf02ae7mr4433725ad.9.1797264364062;
+        Mon, 14 Dec 2026 08:06:04 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:6523:4b9e:279c:9993])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b2e7asm49295575ad.28.2026.12.14.08.06.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:06:03 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:06:01 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Richard Leitner <richard.leitner@linux.dev>
+Cc: Peng Fan <peng.fan@oss.nxp.com>, Bjorn Andersson <andersson@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
+	linux-remoteproc@vger.kernel.org, Lee Jones <lee@kernel.org>,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, weinshec@holodeck2.de,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] remoteproc: imx_rproc: revert channel freeing order in
+ imx_rproc_free_mbox
+Message-ID: <ayAT6R38EzWzJ0kk@p14s>
+References: <20261110-imx-rproc-free-mbox-v1-1-3e33ff98570d@linux.dev>
+ <avMgJNyGez2Eyr3a@nxa18884-linux-1.ap.freescale.net>
+ <awPmc_4VFkcpW0C_@bombadil>
+ <CANLsYkx=M_TXN10qAcQC0be065TYnzfOae6E8ss-9DTj9MzogA@mail.gmail.com>
+ <awaAMLAk8HJz9T7W@bombadil>
+ <ax-xZk8uih_LITbm@bombadil>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
-In-Reply-To: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
-From: Ray Jui <ray.jui@broadcom.com>
-Date: Mon, 14 Dec 2026 08:54:09 -0700
-X-Gm-Features: Aa3M54qPYE4iXgVjslAskdbTKeib-DCd91VNnscH8Ow9ZQK-Gv6nj6zGWUyyvVc
-Message-ID: <CAJ8Y1dR3LbKXC8FTZDohM0QmY6hxcaAshXJkUikECAsBXTGrRg@mail.gmail.com>
-Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing
- prescale factor
-To: Jingyi Sun <1045704958@qq.com>
-Cc: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
-	Scott Branden <scott.branden@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, 
-	linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000003f7df406629a0e36"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax-xZk8uih_LITbm@bombadil>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_075426_277978_DA744C68 
-X-CRM114-Status: GOOD (  19.07  )
-X-Spam-Score: -3.7 (---)
+X-CRM114-CacheID: sfid-20261214_080605_737935_8A2C23D6 
+X-CRM114-Status: GOOD (  30.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,178 +113,121 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000003f7df406629a0e36
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Mon, Dec 14, 2026 at 10:07:56AM +0100, Richard Leitner wrote:
+> Hi
+> 
+> Just a friendly reminder for this fix. Maybe we could still fit it in the 7.4
+> release?
+> 
+> Or is there something still blocking this to get merged?
 
-Hi Jingyi,
+I missed your reply from November 25th and was still waiting on a V2.
 
-On Sat, Dec 12, 2026 at 9:11=E2=80=AFPM Jingyi Sun <1045704958@qq.com> wrot=
-e:
->
-> In iproc_pwmc_get_state() and iproc_pwmc_apply(), prescale is an
-> unsigned long bounded by IPROC_PWM_PRESCALE_MAX (0x3f =3D 63), and
-> NSEC_PER_SEC is 1000000000L.  On 32-bit ARM SoCs, multiplying
-> NSEC_PER_SEC by (prescale + 1) is evaluated in 32-bit arithmetic before
-> being stored in the u64 variables multi and div.
->
-> For any prescale >=3D 4 (60 out of 64 valid hardware prescaler settings),
-> the product exceeds UINT_MAX and wraps modulo 2^32 (e.g. prescale =3D 5
-> computes 1,705,032,704 instead of 6,000,000,000), producing wrong period
-> and duty cycle values in both get_state() and apply().
->
-> Cast NSEC_PER_SEC to u64 before multiplying by (prescale + 1).
->
-> Fixes: daa5abc41c80 ("pwm: Add support for Broadcom iProc PWM controller"=
-)
-> Cc: stable@vger.kernel.org
->
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
-> ---
->  drivers/pwm/pwm-bcm-iproc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/pwm/pwm-bcm-iproc.c b/drivers/pwm/pwm-bcm-iproc.c
-> index dc1e792b1e08..873e577afa84 100644
-> --- a/drivers/pwm/pwm-bcm-iproc.c
-> +++ b/drivers/pwm/pwm-bcm-iproc.c
-> @@ -97,7 +97,7 @@ static int iproc_pwmc_get_state(struct pwm_chip *chip, =
-struct pwm_device *pwm,
->         prescale =3D value >> IPROC_PWM_PRESCALE_SHIFT(pwm->hwpwm);
->         prescale &=3D IPROC_PWM_PRESCALE_MAX;
->
-> -       multi =3D NSEC_PER_SEC * (prescale + 1);
-> +       multi =3D (u64)NSEC_PER_SEC * (prescale + 1);
->
->         value =3D readl(ip->base + IPROC_PWM_PERIOD_OFFSET(pwm->hwpwm));
->         tmp =3D (value & IPROC_PWM_PERIOD_MAX) * multi;
-> @@ -133,7 +133,7 @@ static int iproc_pwmc_apply(struct pwm_chip *chip, st=
-ruct pwm_device *pwm,
->         while (1) {
->                 u64 value, div;
->
-> -               div =3D NSEC_PER_SEC * (prescale + 1);
-> +               div =3D (u64)NSEC_PER_SEC * (prescale + 1);
->                 value =3D rate * state->period;
->                 period =3D div64_u64(value, div);
->                 value =3D rate * state->duty_cycle;
-> --
-> 2.43.0
->
+I have applied your patch.
 
-This change looks good to me. Thanks.
+Thanks,
+Mathieu
 
-Acked-by: Ray Jui <ray.jui@broadcom.com>
-
---0000000000003f7df406629a0e36
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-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
-Kea1UXiDNimY9XcISXAUrVauS3TPqfSofCP4tOVkOfR2zFsciCJ7DPbmanfMXAR2cY6kCgkZCqxY
-9Szy6beT2XZUSE9/jFymRSjXZNnLqAe30YCaVeVQUqW9X3NqlPdzO9Ce8AqKdgBlVt4isO6s3zJ5
-djaWSUM3zrweXgaVpSRF3iBUxK45Nb0qOkvz0hrBYM2r+iLWR2YbF+Z7W7lw2QMvkbeT1gXn+4pC
-K8f1aWKsB9e6Id7uBOkCAwEAAaOCAdgwggHUMA4GA1UdDwEB/wQEAwIFoDAMBgNVHRMBAf8EAjAA
-MIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3VyZS5nbG9iYWxzaWdu
-LmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcwAYYtaHR0cDovL29j
-c3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIAReMFwwCQYHZ4EMAQUD
-AzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZodHRwczovL3d3dy5n
-bG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBodHRwOi8vY3JsLmds
-b2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwHwYDVR0RBBgwFoEUcmF5Lmp1aUBi
-cm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQwHwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt
-26AjhRiwoJIwHQYDVR0OBBYEFLfOZFpVhKW7s+LOyKdJX5PQH0f8MA0GCSqGSIb3DQEBCwUAA4IC
-AQB5Y3tHNG503cqE6g1lZJG3Z1SbuQD8ZXUbYqDNZCnUAd/+zUCraK7TYIOI83X+oof/CscTxVhf
-5mazzhESPjHYlC3TLkkxDHQZi06GwKbI00651REpC78vd9dOdZnKnGjpFeDiwJKNxdarSaYiZi/t
-6cZD3FIvDaJwYIQ+8HvZOm7FBicC41sMoaxGWZ/tdC6yRoLFckWRvhq0e7wyaBOH2ae8l30V6NXB
-RtJd4XemoNk74ybCcGMro0zyBCzQhREo2slK5r/uflroC607XCCIGjLuB6TptSxV97L/9/QSrE2U
-4JteFGVwRBJw1s7k8ICf4s22debUZ+OlB0mXjI+8EUDt6vdMeregn5ilQQSsDmBMnz2GzHfV30tb
-X92uoE5xui1g4Q3BWkUVwd9wVHaganr3rzc+lQDnQq5cddu1supu3SWp5FqKq36rtf3RX/3zHZ0C
-P2pCAlilDHYH2NRF8CYb+gqFySS/PUxwPmFWuD897Hewokex+ux0oZscsuRe0IttCbYfjl/+tSA0
-a6Rd+AmkiyASFgEHsLGl6q2OTPYU1PikjUe5RXTp0UC7bdPQXzxaORlh/KWilnz/kV2XblDdybuc
-Qz3eVIGvTANnIqPpz94oImrgHX48hMGiH5gGNznLwDBoQl4ZSfvlSi01TcUsYlHJD3LRZWbsh4VG
-PDGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAXBgNVBAoTEEdsb2JhbFNpZ24gbnYtc2Ex
-KDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1FIENBIDIwMjMCDCsjlIbQJoxUU3h/cTAN
-BglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgF9Z8YD4WydxEZRqqPkZMQRa878VbnEJe
-LdwSJL5a0BAwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMjYxMjE0
-MTU1NDIzWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgBZQMEARYwCwYJYIZI
-AWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzALBglghkgBZQMEAgEwDQYJKoZIhvcNAQEB
-BQAEggEAqdXeR/eW9QNAl1i01fbLhz37AL5Xb+SSA1tBeDeZoUZYEMy/Alx9XA0mnqE6KvP6xU6U
-brYsDB0/F4PgmZTd3BQ0VWjwaGAGQW27OyVw/q983Y1NOTAa69/x2phwbsrmq2f/oNwVFKzK4Eik
-LycFx+NPZ7g+/SSnucHDzkZsRtRJCQhwK4P38waacMsH9W6fvwVm1wqry/uFCGsCoUnGxNsiKT6t
-lDbVqdHKnu8pZNSAjxXgVWoMZFiaLbz3JxJs0YW/ztrYeNd9e8iUVRRVFCIMkqfpg+pszKiydxVB
-e+5vvluAa2MjOEOSq3hnYkyGYhR9PbqavfpYRM6s9V9Y6g==
---0000000000003f7df406629a0e36--
+> 
+> Thanks & regards;rl
+> 
+> On Wed, Nov 25, 2026 at 07:32:58AM +0100, Richard Leitner wrote:
+> > On Mon, Nov 23, 2026 at 08:11:04AM -0600, Mathieu Poirier wrote:
+> > > On Mon, 23 Nov 2026 at 01:09, Richard Leitner <richard.leitner@linux.dev> wrote:
+> > > >
+> > > > On Tue, Nov 10, 2026 at 09:46:12PM +0800, Peng Fan wrote:
+> > > > > On Tue, Nov 10, 2026 at 01:29:08PM +0100, Richard Leitner wrote:
+> > > > > >The imx_rproc driver is affected by a race condition in the shutdown
+> > > > > >ordering in imx_rproc_free_mbox(). A received message might cause a
+> > > > > >virtqueue_kick resulting in tx_ch access. When imx_rproc_free_mbox() is
+> > > > > >triggered between the if (!priv->tx_ch) check and the mbox_send_message()
+> > > > > >call in the imx_rproc_kick() function the mbox_send_message() then tries
+> > > > > >to dereference a NULL pointer on the tx_ch (as seen in the call trace
+> > > > > >below).
+> > > > > >
+> > > > > >Therefore fix this behaviour by first freeing the rx channel, so no new
+> > > > > >messages are received and therefore no kicking on tx_ch can happen.
+> > > > > >Afterwards release the tx channel.
+> > > > > >
+> > > > > >This problem was encountered on a fleet of i.MX8MP devices on about 1 in
+> > > > > >500 system shutdowns, resulting in Oops below. This Oops was recorded
+> > > > > >from a v7.3.0 kernel before the work-queue removal.
+> > > > > >
+> > > > > >    remoteproc remoteproc0: stopped remote processor imx8mp-cm7
+> > > > > >    Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
+> > > > > >    Internal error: Oops: 0000000096000004 [#1]  SMP
+> > > > > >    CPU: 0 UID: 0 PID: 32710 Comm: kworker/0:1 Not tainted 7.3.0-XXX #1 PREEMPT
+> > > > > >    Hardware name: XXX (DT)
+> > > > > >    Workqueue: imx8mp-cm7 imx_rproc_vq_work [imx_rproc]
+> > > > > >    pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+> > > > > >    pc : mbox_send_message+0x8c/0x178
+> > > > > >    lr : mbox_send_message+0x88/0x178
+> > > > > >    sp : ffff8000897f3b70
+> > > > > >    x29: ffff8000897f3b70 x28: ffff80007a07b248 x27: ffff0000d90e1a20
+> > > > > >    x26: ffff80007a07b328 x25: ffff0000c1d31300 x24: ffff0000d90e1a40
+> > > > > >    x23: 0000000000000001 x22: 0000000000000005 x21: ffff8000897f3ba4
+> > > > > >    x20: 000000000000000b x19: ffff0000c1b24240 x18: 0000000000000000
+> > > > > >    x17: ffff80006a453000 x16: ffff800081ac8000 x15: 0000000000000000
+> > > > > >    x14: 0000000000000040 x13: 0000000000000228 x12: ffff0000c115a3e8
+> > > > > >    x11: 0000000000000000 x10: 0000000000000001 x9 : ffff800080cd6570
+> > > > > >    x8 : ffff8000897f3ba0 x7 : 0000000000000002 x6 : 0000000000000000
+> > > > > >    x5 : 000000000000000c x4 : 0000000004400000 x3 : 0000000000000000
+> > > > > >    x2 : 0000000000000000 x1 : ffff0000cb268000 x0 : 0000000000000000
+> > > > > >    Call trace:
+> > > > > >     mbox_send_message+0x8c/0x178 (P)
+> > > > > >     imx_rproc_kick+0x50/0xc0 [imx_rproc]
+> > > > > >     rproc_virtio_notify+0x3c/0xa0
+> > > > > >     virtqueue_kick+0x4c/0x68
+> > > > > >     rpmsg_recv_done+0x224/0x658 [virtio_rpmsg_bus]
+> > > > > >     vring_interrupt+0xbc/0x158
+> > > > > >     rproc_vq_interrupt+0x40/0xb0
+> > > > > >     imx_rproc_notified_idr_cb+0x20/0x40 [imx_rproc]
+> > > > > >     idr_for_each+0x74/0x100
+> > > > > >     imx_rproc_vq_work+0x2c/0x40 [imx_rproc]
+> > > > > >     process_one_work+0x194/0x520
+> > > > > >     worker_thread+0x19c/0x320
+> > > > > >     kthread+0x134/0x148
+> > > > > >     ret_from_fork+0x10/0x20
+> > > > > >    Code: 37f80574 aa1303e0 97ffff39 f9400a60 (39402001)
+> > > > > >
+> > > > > >Fixes: 99b142cf7191 ("remoteproc: imx_rproc: Request mbox channel later")
+> > > > > >Cc: stable@vger.kernel.org
+> > > > > >Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+> > > > >
+> > > > > LGTM:
+> > > > >
+> > > > > Reviewed-by: Peng Fan <peng.fan@nxp.com>
+> > > > >
+> > > > > BTW: would you plan to fix the other issue that sashiko reported
+> > > > > regarding imx_rproc_xtr_mbox_init()?
+> > > >
+> > > > Thanks for the review and sorry for the late reply.
+> > > >
+> > > > Sure. Should this be a separate patch or added to a v2 of this series?
+> > > >
+> > > 
+> > > Please send another revision with the fix.
+> > 
+> > As Peng pointed out, the sashiko finding is handled by a series from Lee.
+> > 
+> > See: https://lore.kernel.org/lkml/20261123172140.3547896-6-lee@kernel.org/
+> > 
+> > Therefore I will not send a v2 of this one. Please pick this patch (v1),
+> > ideally as a fix for the next 7.4-rc. Thanks! :-)
+> > 
+> > regards;rl
+> > 
+> > > 
+> > > > regards;rl
+> > > >
+> > > > >
+> > > > > Regards
+> > > > > Peng
 
