@@ -2,109 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD947606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:42:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54947606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tN9rIPlg;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbFRanAt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L1ndDQGi;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=b7yQC0Gn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
+	Content-Transfer-Encoding:In-Reply-To:From:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yxai/9fe/MqKas366O2X7q13J+ej6sl5CPG1CLyv7wE=; b=tN9rIPlgQ0BDBa
-	FQ1ugqo9dLIfY5V4V8p2fGTUPW2VcktLU/TMgAe3NnzNc5yErzx5I0r3/ytq/mdMuTUCD5c7JOEMa
-	U1LH4lGzzAPNwJyYDL/QBKmUoIXiykf7AhgkgtyZEqEY/IRazopvgONn/X1WuYZWLtK4+Y4zhtUq0
-	Yx935oK4kf4TzZoR1dlIhTrxdCIwZWTS6jdE17WsU5tJ8bgLRGx+8hyyMFjwkz1Bjl4TSUEoxKkiT
-	12NTwl+tYch26drXmxBV3aSto6emm7GDDqVJqezKXY087Acc5cdPFxpU5pYm1YWOsowpaMUJBEggN
-	J5F/hIyL5AwUajsLNsIQ==;
+	List-Owner; bh=eWtcGJBPwYrkazrhI6vbX8hLe0B/EwKrC6LzZe5b9Gk=; b=L1ndDQGiBuuMNF
+	N/5+O+PGRpNf/g0RlrTwN0RsCl+yWwZmiV/7Jc/h4ooz29QG6KurWoVV+gTkSbXcyXwAHUYDgDglj
+	Q49RylkN7HyxKyvwy2+7hn+cYG0pOPVA0DkDLwDg5Hbf4WRYnLRynt59f6zkcRUoiCzXsnmAEkwaQ
+	apKXPjY3YOvZ++PWmFAuWyzYIYmQPdbsKolOola0P2xoZCuO6v2acnp8HfIFRN2cOFQk5k5zhrlvQ
+	+fH+g98MLBGosXKL+N5k3Bu4/rf2LSdCBCe/fsG2AIXgPTQLWDPhkfk0jZPL5NnZRD1kBUeG7B/CU
+	Q1gcv+RtztiSDGUrFbsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1dx-00000006k1t-2D0J;
-	Mon, 14 Dec 2026 08:42:49 +0000
-Received: from mail-ot1-x336.google.com ([2607:f8b0:4864:20::336])
+	id 1xd1en-00000006kiF-0wgi;
+	Mon, 14 Dec 2026 08:43:41 +0000
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1do-00000006jjz-2UhU
+	id 1xd1eZ-00000006kch-3Y9B
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 08:42:44 +0000
-Received: by mail-ot1-x336.google.com with SMTP id 46e09a7af769-843b6f8e2c7so3395341a34.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 00:42:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797237759; x=1797842559; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yxai/9fe/MqKas366O2X7q13J+ej6sl5CPG1CLyv7wE=;
-        b=FbFRanAtLPuo3/gKt0s9aDsi9lBQvaPFc+DjojR+zG2t1tJ07EpwkbhIVmC74OnptZ
-         qrki0r2Pus9ZIpr1/LwAhYNj87fTRnD/DTqnnzG2fL34Gq9BTutHO+S7xwEdA7MPkQBK
-         Rf7KHAWX7idVNG4CJLXXjruYQo5ewcmjrRalaGIomxYN48MSMgTQCULPjGCOWOmjv5AN
-         N2Cachq137PcsfSUJ1MeTEgdbAQf0dtAqPf/sLQ3PUuANc9PcU2m1v1TRTuNuXnFjJ0y
-         /DsYRZLEbjHYCx6relYbl1DH6Xo5AEM6xvISL+ts39VcMlN5pZwPYuO1i7pTYjSE4boD
-         j4iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237759; x=1797842559;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yxai/9fe/MqKas366O2X7q13J+ej6sl5CPG1CLyv7wE=;
-        b=al5r64RhdZyIxdiw0pWH2H8aTvdamRkzwJsCCNO50C6X28sTaJPZFP5c863pMpgIaR
-         L1pTwVnVSnvNSXFAfLOVEuaHvsaemr3yHPwd/jOAKaaQD/rj2CshzFh2OLT12HSnt5sV
-         i+hXF7wYKFOIImRCtDWwAkpVddovRrBR99UD4Qm44smwlyhQWTlkDGeIfDNv4YO1jTuX
-         c7G3Jaozm0K6oD+t+0zV9P1fohEqgLJCPx4KNoC8OJZclrZk511Q2cSCXbBZvLpTKpBr
-         V38hMG5FEQsSQrQs5DzgsWhWgJRrAzTmnviVlx8TMqGZqUoPqOhUkJzZ1qyykrqgQlV/
-         meZA==
-X-Forwarded-Encrypted: i=1; AL+hErGP0KWLOFznTPPc7SRuPQYDkdIdGb3G0UNWtXZaX4M2Uwn4kPmEZBZ0yNICP5jO9A6xIll/+lHM9gareN82s0m0@lists.infradead.org
-X-Gm-Message-State: APuU4Z8VTdt73jzglrtFafsMIaDR/vS326zG7VW8DGZmkbXPSaMpSrSI
-	Un0dtpT8U1pt13nDW7WS5VNaI9Y6vFkGq4NhzejHGNJqvISWpe9Po7STczPnsDet6I4=
-X-Gm-Gg: AZFdTZfVj2PG9hIn2iGNuF3M8WMptzFCslMaJDxX1cIdUDT2q95+tx2i5WsHFFlf63b
-	MZO93Z5wzdFQt8BAm6jJet7AiWhduNiy9hvOQfMWg1l1AyBQA4Tw1jUUV5w2LSvCk5p8sx3U0cV
-	OtzXRotmHcONBL4Y6twT5Q2moTEy26w6WuqcgUXWA/K2hH2uFWgRhY53fv7DJMkrh7mDHiGVZrg
-	7tY/mNEPt544kvNNDMBoUC+NNy0IG9m+aPy2ihz+yQ11c9jWm1MCgj+TpFRgl9SRlq0iBWi2jqq
-	98iM64oo+uRVSUa5WvuhHAZP2xG3E6tscNhne1lPre2v4Dnbv0ruX3jisHd1Uv3ipbZjFIDiDQQ
-	rSMpsyHgHFRG+J/iy9WougCM+lgFgO92zQ+aV2nZIVZCGu6G19XWP0VSw0MBeYlvf/7fmPtR+RK
-	Vglp9n8N118jIa0shNLVtS1XnlRvT226tsbNid3lkO/45wK4jNc9DEzhfyl4X1WtP8Ygw+Xoi7D
-	5m+9O7DTCCdOZOj1yu3JnQEuor1UyHfMAlv5C2LcCHeirrXL4HF9sxuJjAtTpXhWz38mj6hWvnR
-	iBL7f+8M/YQVFzllnJPuDDHTf3JVbD9X19JWbV9bFJAnQ7bgPMoLrQ4vyk5OoADloH2jt91r/lE
-	IxwDNzHCnv+f+IhlzNrR4TGckjB1YqMn6yZFeGdQYbwakhGrPFMVXFEFiGk6JtR2ErwSV1JGxJI
-	FYBb9B88vN+du8f3tzgKKjF4Nla+HReDizrC7Kj/zow/EYZZ0EpHsz3d+VJasx3zsUD7wZJbYcp
-	yVj
-X-Received: by 2002:a05:6820:290f:b0:71b:8238:4e19 with SMTP id 006d021491bc7-71c621f19fdmr5813679eaf.5.1797237759580;
-        Mon, 14 Dec 2026 00:42:39 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dac5283sm6852446eaf.6.2026.12.14.00.42.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:42:38 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 14 Dec 2026 01:42:27 -0700
-Subject: [PATCH v13 12/12] serial: 8250_dw: configure RX trigger thresholds
- for Octeon
+	Mon, 14 Dec 2026 08:43:40 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261214084324euoutp02257f67d39210585089b0f69229610a9e~xEkLn1Qt10932909329euoutp02C
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 08:43:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261214084324euoutp02257f67d39210585089b0f69229610a9e~xEkLn1Qt10932909329euoutp02C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797237804;
+	bh=eWtcGJBPwYrkazrhI6vbX8hLe0B/EwKrC6LzZe5b9Gk=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=b7yQC0GnLu0h14+EBwRDbmnkIrJ19fszFGHFSOtNIU9gXOM2HDvPGoipSveEbZNiL
+	 vyBDVZM1bMvdl+9oKiI0kXlhhWfrz2lX45B61HjZaXLqeG6AZVhPmgGqkChzRinmKd
+	 63jg0LhBoS0cgg5slDKFmNuTWLoeAgFLuxXdQrjk=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261214084324eucas1p1bc5b3b2bce3ab445b08ee7215bcc8ab0~xEkLVxF-02424324243eucas1p1L;
+	Mon, 14 Dec 2026 08:43:24 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261214084323eusmtip2214ffa76caaf92e17e9fa74d69df797b~xEkKTHR_C2944929449eusmtip2L;
+	Mon, 14 Dec 2026 08:43:23 +0000 (GMT)
+Message-ID: <761d8c4f-0d15-4a32-94a9-cb498d8b0737@samsung.com>
+Date: Mon, 14 Dec 2026 09:43:23 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] iommu/exynos: Unmap freed LV2 tables in
+ lv1set_section()
+To: Young-Jun Hong <nirvanahyj@gmail.com>
+Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>, "Joerg Roedel (AMD)"
+	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin
+	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, Joerg
+	Roedel <jroedel@suse.de>, iommu@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261212035442.4048322-1-nirvanahyj@gmail.com>
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-submit-h616-uart-fifo-v1-v13-12-e5ffcdff34d8@gmail.com>
-References: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
-In-Reply-To: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Christian Marangi <ansuelsmth@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+X-CMS-MailID: 20261214084324eucas1p1bc5b3b2bce3ab445b08ee7215bcc8ab0
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80
+X-EPHeader: CA
+X-CMS-RootMailID: 20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80
+References: <CGME20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80@eucas1p1.samsung.com>
+	<20261212035442.4048322-1-nirvanahyj@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_004240_738683_6E228897 
-X-CRM114-Status: GOOD (  15.60  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261214_004328_203000_3567BCE9 
+X-CRM114-Status: GOOD (  24.13  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,84 +88,79 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Octeon uses the DesignWare receive-trigger mapping with a 64-byte FIFO,
-giving thresholds of 1, 16, 32 and 62 bytes. Its setup bypasses
-dw8250_setup_port(), so it does not install the common trigger callbacks.
-PORT_OCTEON also has no static trigger table, so rx_trig_bytes is not
-exposed.
+On 12.12.2026 04:54, Young-Jun Hong wrote:
+> From: Young-Jun Hong <nirvanah@nirvanahyj.com>
+>
+> alloc_lv2entry() maps newly allocated LV2 tables with
+> dma_map_single(), and exynos_iommu_domain_free() unmaps them before
+> freeing the memory.
+>
+> However, lv1set_section() can free an empty LV2 table when replacing it
+> with a 1 MiB section mapping, but does so without first calling
+> dma_unmap_single(). This leaves a stale DMA mapping behind.
+>
+> The freed memory can later be reused for another LV2 table and mapped
+> again, resulting in duplicate DMA mapping state for the same address.
+> With CONFIG_DMA_API_DEBUG enabled, this shows up as warnings such as:
+>
+>   device driver tries to sync DMA memory it has not allocated
+>
+> On Exynos5422 this warning was repeatedly observed during GSC buffer
+> allocation tests. Tracing showed that the same LV2 table memory was
+> mapped, freed without unmapping in lv1set_section(), and then reused
+> for a different IOVA.
+>
+> The current ARM dma-direct implementation does not perform cache
+> maintenance for DMA_TO_DEVICE unmaps, so no functional corruption was
+> observed. However, the missing dma_unmap_single() violates DMA API
+> lifetime rules and leaks DMA mapping state.
+>
+> In GSC conversion tests, the warning count dropped from 240 to 0 after
+> adding the missing unmap. A debug kernel with DMA_API_DEBUG enabled
+> reported no DMA API errors, and the same test workload also completed
+> successfully on a production-configuration kernel.
+>
+> Fix this by unmapping the LV2 table before freeing it.
+>
+> The code and this changelog were generated with Claude Code (Anthropic),
+> a coding assistant; I designed the experiments, reviewed the generated
+> changes, and verified the results on hardware.
+>
+> Fixes: 5e3435eb7e1d ("iommu/exynos: Remove ARM-specific cache flush interface")
+> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
 
-Supply the fixed depth from platform data when firmware has not provided
-one and initialize the common trigger table before port registration.
-This makes rx_trig_bytes available while preserving the Octeon port type
-and register accessors.
+Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
-Firmware can supply a depth for which a trigger would be zero or too
-large for the table. Keep accepting such ports as before and skip the
-optional trigger controls rather than failing UART registration.
 
-Select DMA before filling in the default depth, as before when the 8250
-core supplied that default during registration. Thus the new trigger
-setup preserves which ports attach DMA and their existing burst sizes.
+> ---
+>  drivers/iommu/exynos-iommu.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
+> index 0bca3662fdc2..0d2e2a7986bb 100644
+> --- a/drivers/iommu/exynos-iommu.c
+> +++ b/drivers/iommu/exynos-iommu.c
+> @@ -1182,6 +1182,8 @@ static int lv1set_section(struct exynos_iommu_domain *domain,
+>  			return -EADDRINUSE;
+>  		}
+>  
+> +		dma_unmap_single(dma_dev, lv2table_base(sent), LV2TABLE_SIZE,
+> +				 DMA_TO_DEVICE);
+>  		kmem_cache_free(lv2table_kmem_cache, page_entry(sent, 0));
+>  		*pgcnt = 0;
+>  	}
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 4cbcb58cda43..88812607ce0d 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -668,6 +668,28 @@ static int dw8250_setup(struct uart_port *p)
- 	return dw8250_setup_dma(p);
- }
- 
-+static int dw8250_octeon_setup(struct uart_port *p)
-+{
-+	struct dw8250_data *data = to_dw8250_data(p->private_data);
-+	int ret;
-+
-+	/* Preserve DMA selection before supplying the fixed FIFO depth */
-+	ret = dw8250_setup_dma(p);
-+	if (ret)
-+		return ret;
-+
-+	p->fifosize = p->fifosize ?: data->pdata->fifo_size;
-+
-+	/* Keep the port usable even if its firmware depth precludes rx_trig_bytes. */
-+	ret = dw8250_setup_rxtrig(p);
-+	if (ret == -EINVAL) {
-+		dev_warn(p->dev, "Skipping RX triggers for FIFO size %u\n", p->fifosize);
-+		return 0;
-+	}
-+
-+	return ret;
-+}
-+
- static int dw8250_sunxi_setup(struct uart_port *p)
- {
- 	struct dw8250_data *data = to_dw8250_data(p->private_data);
-@@ -948,8 +970,9 @@ static const struct dw8250_platform_data dw8250_a523_data = {
- 
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
-+	.fifo_size = 64,
- 	.quirks = DW_UART_QUIRK_OCTEON,
--	.setup = dw8250_setup_dma,
-+	.setup = dw8250_octeon_setup,
- };
- 
- static const struct dw8250_platform_data dw8250_armada_38x_data = {
-
+Best regards
 -- 
-2.53.0
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
 
