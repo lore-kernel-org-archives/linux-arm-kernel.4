@@ -2,69 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902BD606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7630606A68B
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1uASdxHc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8H6HP+F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2Wl4DYzl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKygDNo1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=o8PicQq/AE/17jvaju5c/q0wwJ0o96aZjQAjJGUG83w=; b=1uASdxHcq18Hy4
-	scMEx+O69zfJk1PNVpbzIBqAfNMxfwpb2xKr9aGjkvtn3XtP/MwoKo8WGLhk2abhdAcD5XdXr4l3/
-	CIMDC6uCqarmRZBkSntkAqWknKenzEdDVbjWrYP+AfHKAFOpeMQ83FGiIueG7BELS+ISt4+PvAcZS
-	2Kt+dZiAaXIJTO7gkSazW2ol2eKB0Z1MqaN255eimQN2t/cbSfNqXIPErOn7moKUBbAuFHg5noGvk
-	KSNREu/zBltna0AAitg6zkvl4Yw7/x/Ntm30LtlrR+kWD1S1AXUF7snqgKgge9iHlBaKY1lgERc4j
-	SSBRhzVRyZzUxl4smEqw==;
+	List-Owner; bh=mJvCfF5UaKEyk32lcv69VTY+4A9cCMi+43QNkx75Tjc=; b=2Wl4DYzlWKm4lC
+	LUVuIfz0lPCtXq41ZQHynz9edRJDTOTzT8DTyj3oyjX/0wCMYZ01+dL2D7uEqUeaTl2+gfFgbgymr
+	p4p24YqWWXeu6SGd8Qg4OGzBR7ABsXbX5Y21KtKKLER08wgoPEWfKO4Wu82lf7epYw2X4k8h26buT
+	ppyYMVvgPRInBbYFHaHMVnl6AK0iJxgqH9oM/O1HRCIr4htIkQ8s3MC5NKqBIo2+0o5Mlly52Dh0D
+	Ef3lx5IZbSjYUyFlxW6JyPdGsfCo6pG6/ExjMOu1mrEq5jdr3S0k0F2LUGdTWRI9Uwnl8scNvfzCy
+	1NOjGFOLoj7MTGfD9fiA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7oP-0000000813n-1OyI;
-	Mon, 14 Dec 2026 15:18:01 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xd7oQ-0000000815O-0kPM;
+	Mon, 14 Dec 2026 15:18:02 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7o7-000000080ud-1p2L
+	id 1xd7oL-0000000812Y-24b3
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:17:43 +0000
+	Mon, 14 Dec 2026 15:17:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 291E44170B;
-	Mon, 14 Dec 2026 15:17:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32FD41F00936;
-	Mon, 14 Dec 2026 15:17:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 42B744220A;
+	Mon, 14 Dec 2026 15:17:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BC8B1F01563;
+	Mon, 14 Dec 2026 15:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261463;
-	bh=o8PicQq/AE/17jvaju5c/q0wwJ0o96aZjQAjJGUG83w=;
+	s=k20260515; t=1797261477;
+	bh=mJvCfF5UaKEyk32lcv69VTY+4A9cCMi+43QNkx75Tjc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K8H6HP+FniolhFoKWyv0NgBz6haREr55pfdzEDCgigKZn5FW5k4FTstzk79MYmSGR
-	 vxBHtCYOeJKwxJb6+1OXsmly8XtLDK7QUvZ6M2F6LuhIW2RMx2E2A2rjXoz6vHKtB1
-	 IG6QWljVcoUo3KB6cVr3XA0MizRjrpRIX9dcyhuta4wnIq04AmEVajQSOptB2xPQhw
-	 PMkIGubDIre0Fmq5fdtG8GJ0pU4bzx+Xnb1BzLN8S4eFvSJTkPSvnLnbNY+zPHIVOV
-	 T0uoI78mIbyfjYfJvqLf6Yx1uRVq1B4s/PsT9GtfIzThdQ5cPWyeB6qlIJpyt/r6p3
-	 3Y/CWsyQBnhgg==
+	b=jKygDNo1lMffxveoattVQpOORKlwqsdIy2WZU0G3pLNK4YXUk7cvuHbgmdptmEu4p
+	 7psZ63gI+b0jG6c8z1d03YGdnYPjjcW28LOJ5aHVEXUH4xkchOK4zuisJ95nk7Fcoh
+	 3f/NCSLlpKM+gunmzKnL1ticth8XaGQUX8WWcFyPB+UTJNgmKPkQ2yaWR06pBgVsrB
+	 JnuEVy3ZnOKQLhKUVLPCGaCQya6vppsV+ALx7RHYiOjzfNhkOgizvB4pjpk8AcjFyz
+	 aL3gkqBvZvACgq9n+FpQMqXlztvtn6a1e0yQKS4BGq+V4c2QziYkE2LPN5syQMtnW0
+	 gaHP/j5Qu0drA==
 From: Will Deacon <will@kernel.org>
-To: iommu@lists.linux.dev,
-	Daniel Mentz <danielmentz@google.com>
+To: thierry.reding@kernel.org,
+	joro@8bytes.org,
+	robin.clark@oss.qualcomm.com,
+	konrad.dybcio@oss.qualcomm.com,
+	dmitry.baryshkov@oss.qualcomm.com,
+	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
+	vdumpa@nvidia.com,
 	robin.murphy@arm.com,
-	joro@8bytes.org,
-	nicolinc@nvidia.com,
-	smostafa@google.com,
+	m.szyprowski@samsung.com,
+	sibi.sankar@oss.qualcomm.com,
+	linux-tegra@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	dawei.li@linux.dev,
-	jgg@ziepe.ca,
-	praan@google.com
-Subject: Re: [PATCH v2] iommu/arm-smmu-v3: Align memory attributes for SMMU-originated accesses
-Date: Mon, 14 Dec 2026 15:16:53 +0000
-Message-ID: <179724940739.319347.9265247812413394495.b4-ty@kernel.org>
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] iommu/arm-smmu: Zero the extended implementation structure
+Date: Mon, 14 Dec 2026 15:16:57 +0000
+Message-ID: <179725309456.411353.15349110314611652514.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261004195027.227748-1-danielmentz@google.com>
-References: <20261004195027.227748-1-danielmentz@google.com>
+In-Reply-To: <20261209111824.3059787-1-gopikrishna.garmidi@oss.qualcomm.com>
+References: <20261209111824.3059787-1-gopikrishna.garmidi@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -87,24 +91,27 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 04 Oct 2026 19:50:27 +0000, Daniel Mentz wrote:
-> The SMMU specification defines several types of SMMU-originated memory
-> accesses, including Stage 1 and Stage 2 translation table walks, stream
-> table accesses (L1STD and STE fetches), CD table accesses (L1CD and CD
-> fetches), and queue accesses (CMDQ fetch, EVENTQ write, PRIQ write).
+On Wed, 09 Dec 2026 03:18:24 -0800, Gopikrishna Garmidi wrote:
+> arm_smmu_impl_init() implementations grow the arm_smmu_device that the
+> core driver allocated with devm_kzalloc() into a larger private
+> structure with devm_krealloc(dev, smmu, sizeof(*priv), GFP_KERNEL).
+> krealloc() semantics only preserve the old contents, the added bytes
+> are not cleared unless __GFP_ZERO is passed.
 > 
-> While the memory attributes used for Stage 1 and Stage 2 translation
-> table walks are configured in io-pgtable-arm based on whether the SMMU
-> is coherent (ARM_SMMU_FEAT_COHERENCY), the attributes for stream tables,
-> CD tables, and queues are currently hardcoded to Inner Shareable,
-> Write-Back.
+> For the Qualcomm implementation this leaves bypass_quirk, bypass_cbndx
+> and stall_enabled uninitialised. bypass_quirk is only ever set, never
+> cleared, so stale slab contents can enable the S2CR bypass quirk on a
+> SoC that doesn't need it and rewrite every bypass/fault S2CR entry.
+> Garbage in stall_enabled can set CFCFG on arbitrary context banks.
+> Whether it triggers depends on the slab contents and size class slack,
+> and init_on_alloc=1 hides it.
 > 
 > [...]
 
 Applied to iommu (arm/smmu/updates), thanks!
 
-[1/1] iommu/arm-smmu-v3: Align memory attributes for SMMU-originated accesses
-      https://git.kernel.org/iommu/c/753e6b43e69f
+[1/1] iommu/arm-smmu: Zero the extended implementation structure
+      https://git.kernel.org/iommu/c/47c509ac9b81
 
 Cheers,
 -- 
