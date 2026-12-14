@@ -2,66 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868D9606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB2F606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BEoR2DGC;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T6w91KVK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tslk9K2i;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PWmhZ0/6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BQVTpfUMaCVodguqAEMNcQM+ediYG+RB6FB/XA3T60Q=; b=BEoR2DGC1K5sFp
-	N4xB9Hqap2h5+Od2eOw+3DHiCqM3eufvPw5rhRTXIJCBjELe4tnmjMy8v+GgWhrjDJOx3sD10iXTN
-	afvRo9rRYfTe/1FE8T8kLDCyIcUsSGWL2R7fUmR6jrAIByDPDW4Y/ckHY6s5xiqnqObQNflFk7von
-	grbDV30MSEbTfZTDqZyCKd40I8W9HXX27pASRsg4dashTTJUEhz5gR5sk6SodPB7K/NMuhEse82NW
-	TYcBMgwihDUTAMgx61vZYflm+dwgPb8ShlXaTW606cIGuzHabf31rbRfwYUt5iOMKkKMChj5NhttT
-	DMwgN5KiGfmM+rgeoNNA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=W1mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=; b=Tslk9K2iFS1N/oRocymiR4+DxQ
+	yh7tbIEdQN5UqMMheBPpa59yd/HYHKM3OnKP62cwn7+XdedL4yvWnXYdDgasp+/sJ7EhSOsSD8EvO
+	f1CSRFPhgx9C3bGCTYfu9dSETa3pTAo0O0B1Jk3N0fkmbkEyTtO7zKKMI8f4dVbCSR5OokHVu4Uqa
+	iWzKld52TTk9A9lT6CtQVbodOovijvcDooLyJHz075RSS+7DtWnp4yJNebNg5Z4Xi7MGOV+CylOT8
+	HRAxqhGEFYNZ9/reB3PEcFZYovVkFAU9k758nzZCbM/NvHouBacLodsZRSrB15Aix1CENWnVbSPet
+	vn4BOZ2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd64x-00000007fl9-2dvp;
-	Mon, 14 Dec 2026 13:26:59 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd64u-00000007fke-3xS2
+	id 1xd65h-00000007fur-3EGx;
+	Mon, 14 Dec 2026 13:27:45 +0000
+Received: from m16.mail.163.com ([220.197.31.4])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd65e-00000007ftc-0kjf
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 13:26:58 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44A12143D;
-	Mon, 14 Dec 2026 05:26:53 -0800 (PST)
-Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CE1A43F632;
-	Mon, 14 Dec 2026 05:26:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797254815; bh=TbEJbL/zIYe4ybOEfnvNsPfe2xR1+15eOTMh60ROUKI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=T6w91KVKoyx1aKw97pcjSREO4bVg/dHkSH3wHqkiuWG3FPStLQUsBJ1b/jvE1l8Tp
-	 O817/3NzlWReagsR03/o1yosisDyxBLQBX1X5Ya5SUWL+peqR3nMFH2nJvsBWiv7rG
-	 5Jckr8PLX19tjlGIHMhHCLqupwNmQ9ZgcCL5JlR0=
-Message-ID: <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
-Date: Mon, 14 Dec 2026 13:26:51 +0000
+	Mon, 14 Dec 2026 13:27:44 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W1
+	mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=; b=PWmhZ0/6Ppc2VoufDf
+	6CXalSLSLf+FnkB0TbaDsX3S0NlFhLa3jUmdzHHzIwcHEqz7GmRbBxSwKqFXeKdR
+	LerZfhROQYRMH5DptI0JyWTXmO98sxmG3biMmZK8JFzMTH7UA9ITCUZOMUo8SDpo
+	TS8HAd0bXSI14dcUpv93Robcg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXv7+z7h9rAmSWOA--.30893S2;
+	Mon, 14 Dec 2026 21:27:15 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/exynos: mixer: do not free devm-allocated ctx in mixer_bind()
+Date: Mon, 14 Dec 2026 21:27:15 +0800
+Message-ID: <20261214132715.227905-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
-To: Yu Zhao <yuzhao@google.com>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, liulhong617 <liulhong617@gmail.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261211011419.3785272-1-yuzhao@google.com>
-Content-Language: en-GB
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-In-Reply-To: <20261211011419.3785272-1-yuzhao@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wDXv7+z7h9rAmSWOA--.30893S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WrW3tw1DCr45Cw18Jr15XFb_yoW8AF13pr
+	WxCFW5C3y0q3y0qFyjy3WIyFy3J3WxCFZ2g3s3C3s3ur1Yvr1Yyw1FkFy2v3W5Cr97Xr17
+	AF4kJry3Aw15CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jG38nUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RSL22sf7rQbQwAA3f
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_052657_048849_F7C06E19 
-X-CRM114-Status: GOOD (  12.13  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261214_052742_767023_2D5EE002 
+X-CRM114-Status: UNSURE (   9.83  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,45 +80,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 01:14, Yu Zhao wrote:
-> Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
-> reserved memory") rounds each memblock range inward to page boundaries
-> in map_mem(), so that a no-map reserved-memory region that isn't page
-> aligned doesn't end up in the linear map.
-> 
-> However, the sub-page fragments that this leaves unmapped at either end
-> of a range are still free in memblock. An early memblock allocation can
-> then return memory that isn't in the linear map, and the kernel faults
-> on the first access to it. For example, a 128-byte no-map region at
-> 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
-> unmapped but free, and the kernel crashed early in boot when it zeroed
-> memory that alloc_reserved_mem_array() got from there. The page
-> allocator isn't affected, as memblock_free_all() only frees whole pages.
-> 
-> Reserve the unmapped fragments in map_mem(), so that memblock doesn't
-> allocate from them.
-> 
-> Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
-> Cc: stable@vger.kernel.org # v7.3+
-> Signed-off-by: Yu Zhao <yuzhao@google.com>
+In mixer_bind(), ctx->planes[] are registered with the DRM device via
+exynos_plane_init() before exynos_drm_crtc_create() is called. When
+exynos_drm_crtc_create() fails, mixer_bind() jumps to free_ctx and calls
+devm_kfree(dev, ctx).
 
-There is another issue with sub-page NOMAP still remains [1] open.
+However, ctx is allocated in mixer_probe() and stored as driver data,
+while ctx->planes[].base remain linked into drm_dev->mode_config.plane_list
+until drm_mode_config_cleanup() runs during bind unwind, causing
+use-after-free in drm_mode_config_cleanup().
 
-Ard, Mike,
+Match sibling Exynos drivers (such as exynos_drm_vidi.c) by dropping the
+devm_kfree(dev, ctx) error block and returning PTR_ERR(ctx->crtc) directly.
 
-It seems that conversation on [1] ended up without any conclusion, or I've
-missed something?
+Compile-tested only on x86_64.
 
-[1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vladimir.murzin@arm.com/
+Fixes: 93bca243ec96 ("drm/exynos: remove struct exynos_drm_manager")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/gpu/drm/exynos/exynos_mixer.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-Cheers
-Vladimir
+diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
+index 9b210ff7449f..7c59de2c887a 100644
+--- a/drivers/gpu/drm/exynos/exynos_mixer.c
++++ b/drivers/gpu/drm/exynos/exynos_mixer.c
+@@ -1201,15 +1201,10 @@ static int mixer_bind(struct device *dev, struct device *manager, void *data)
+ 			EXYNOS_DISPLAY_TYPE_HDMI, &mixer_crtc_ops, ctx);
+ 	if (IS_ERR(ctx->crtc)) {
+ 		mixer_ctx_remove(ctx);
+-		ret = PTR_ERR(ctx->crtc);
+-		goto free_ctx;
++		return PTR_ERR(ctx->crtc);
+ 	}
+ 
+ 	return 0;
+-
+-free_ctx:
+-	devm_kfree(dev, ctx);
+-	return ret;
+ }
+ 
+ static void mixer_unbind(struct device *dev, struct device *master, void *data)
+-- 
+2.43.0
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+
 
