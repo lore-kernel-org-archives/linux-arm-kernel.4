@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4503606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:29:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27155606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:29:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nw4tQMTV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oN5lGKDo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rKFCWpKD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe0EfEeF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6sQTrkiYyHcWfa1PUzI98Af3len0YQ1EaIhNKlBHtw8=; b=nw4tQMTV3qR/dH
-	V9ffG6vc86dWKiA0b5ZN9wG2ZE7bIsoyRWwfJzyJaH++YZPMlUPD8wAXLkBS09HDL3lc7BSSbj3hO
-	s5cxndlMISRIF6GmlRRUz1Tbce3ppaPRFf3ridw7+wwY7gRBNBP2ZpMeWsBqq4FTj3UocSKgbdRgr
-	JuJs3AvPOTvR6RqWLKzxnD0r3ZcHOhOk3QunCgS4w7d2DjcT13qlFIJhW/6ppKW/HOWO7WWqLw5Z9
-	afqmgWr0JKGfYj/NYlkwMX+iIBUQaCX/SeeAfOeGf1up6ted2GE4vk1Fhf7Y493m07uqNWaUMWR0e
-	WrZugfHIFGNSI3/Fbfvw==;
+	List-Owner; bh=nsJhLUutQPWL8Ijz+TYGPqMfIoAwME0w7cI3KFDvguo=; b=rKFCWpKDub8L3y
+	LwICFBAXpf6twS5yhqKxISbTBo5B3Xy9NtMsRNDceE6B096Z2tI77xLWtFKxZbzLfVPPw8L7ZBCGC
+	9iPq8elv/8OaCfLv7b0D53OJpac6AbrliE44w6zpxb8BKoTGVZ33WMc1fXuyxhoq0wTsbtBfDUxn8
+	8u0rzJMCbGYBiyt1PBMSY8DHFYg3JXsZ8B/oCqqiYp75LUxfLbGHkK8qmyzKjF+HR/PYEIWEL9ARI
+	O3P3UbWQ46euj0ksPD7rGktN8kSz5L5sGJeYpts9T22qg9rrkeX4vOduUH/Lo7PmrmwBKWyRHy/Tm
+	/v47dbbZvQXzbbuhlMmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0V3-00000006RTl-2IhG;
-	Mon, 14 Dec 2026 07:29:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd0V4-00000006RUg-0LEJ;
+	Mon, 14 Dec 2026 07:29:34 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0UZ-00000006Qzv-0Wou
+	id 1xd0Ub-00000006R1T-0FlK
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:29:03 +0000
+	Mon, 14 Dec 2026 07:29:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DCB4442422;
-	Mon, 14 Dec 2026 07:29:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36FB31F00936;
-	Mon, 14 Dec 2026 07:29:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8124A61D0D;
+	Mon, 14 Dec 2026 07:29:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33711F01565;
+	Mon, 14 Dec 2026 07:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233342;
-	bh=6sQTrkiYyHcWfa1PUzI98Af3len0YQ1EaIhNKlBHtw8=;
+	s=k20260515; t=1797233344;
+	bh=nsJhLUutQPWL8Ijz+TYGPqMfIoAwME0w7cI3KFDvguo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oN5lGKDoXMw2AVyHN/fJBXkpFsBHHqIWhzgUy7mrxcRwYth84DX88wOGdwOidMCTR
-	 kxAY8+fTbZf9eNO9I6bl672QmG96/NMbPPDiQDCQZVLHhcFCK9T7F4Xbo5MC2OIsF/
-	 G4O7IcK+Fl4h9bfCos9jP/WGxTaXcJG/JzdWEEZwUQ84mThllEXaqTEodYlhurZ2IY
-	 VGoC8juHP33NW9dGmxGCeYOFGdDJgT/hdoJiqFXdUbPAOEX4FllTHUUf935PAb7ksy
-	 v2HRlX1IFPTW+PQnBZfAZ3SP7pL9J76+Eg+G8NyCB5oLJd8hn3EwWQnL31myPcO+qP
-	 IxcLZl1LccOkg==
+	b=fe0EfEeFfuYcYxXbH+UffUFDwJZNhI6IpcwV4x+tC0aWzFaNYET3RrckGrSrjzSZK
+	 8e8Migt8G/6aslvTnvW3pl4yfbZK7vhxSk3CMBhOgd0+5/slfaJX6KJMc+s3zWguVj
+	 a/xsdXsJBP/mi57rXAgc3ETkE9jtbETZXMTT8/oHkr+hKe4BtqpJqEpUOjHyYdiaZM
+	 v0nypF2JZAmzvxoFFP9Q1k7CQwkvJfTTkYoDp6egiWldMCmtXeD4xaUIabqDezoBDt
+	 rCCYx26cfo04bK16tztsrtKkSnlX9Rm7k3KH5sVz3yKUO1nEj10U5AZT48ou3eY3a9
+	 BFoFHmh8jPFzA==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 12/22] objtool: Ignore jumps to the end of the function for checksum runs
-Date: Sun, 13 Dec 2026 23:28:04 -0800
-Message-ID: <13c1a2d39f18c4b6a6e8d57f0487ba282a61eccf.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 14/22] objtool: Reuse string references
+Date: Sun, 13 Dec 2026 23:28:06 -0800
+Message-ID: <250e72a3868f6302566a9b41f8bcca6499a98e24.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -86,83 +86,111 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sometimes Clang arm64 code jumps to the end of the function for UB.  No
-need to make that an error for checksum runs, which are only run
-manually by klp-build, and for which caring about UB is out of scope.
+For duplicate strings, elf_add_string() just blindly adds duplicates.
 
-Such UBs are still reported for normal validate branch runs (for arches
-which do that).
+That can be a problem for arm64 which often uses two consecutive
+instructions (and corresponding relocations) to put an address into a
+register, like:
+
+  d8:   90000001        adrp    x1, 0 <meminfo_proc_show>       d8: R_AARCH64_ADR_PREL_PG_HI21  .rodata.meminfo_proc_show.str1.8
+  dc:   91000021        add     x1, x1, #0x0    dc: R_AARCH64_ADD_ABS_LO12_NC   .rodata.meminfo_proc_show.str1.8
+
+Referencing two different addresses in the ADRP+ADD pair would corrupt
+the memory access.  Avoid that by detecting and reusing duplicates when
+cloning string relocs.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/check.c | 38 +++++++++++++++++++++-----------------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+ tools/objtool/elf.c                 | 34 ++++++++++++++++++++++++-----
+ tools/objtool/include/objtool/elf.h |  3 ++-
+ tools/objtool/klp-diff.c            |  4 +++-
+ 3 files changed, 33 insertions(+), 8 deletions(-)
 
-diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 4ef5bf97d3335..59cf39ced21fe 100644
---- a/tools/objtool/check.c
-+++ b/tools/objtool/check.c
-@@ -38,6 +38,22 @@ struct disas_context *objtool_disas_ctx;
- 
- size_t sym_name_max_len;
- 
-+static bool validate_branch_enabled(void)
-+{
-+	return opts.stackval	||
-+	       opts.orc		||
-+	       opts.uaccess;
-+}
-+
-+static bool alts_needed(void)
-+{
-+	return validate_branch_enabled()	||
-+	       opts.noinstr			||
-+	       opts.hack_jump_label		||
-+	       opts.disas			||
-+	       opts.checksum;
-+}
-+
- struct instruction *find_insn(struct objtool_file *file,
- 			      struct section *sec, unsigned long offset)
- {
-@@ -1602,8 +1618,12 @@ static int add_jump_destinations(struct objtool_file *file)
- 			/*
- 			 * GCOV/KCOV dead code can jump to the end of
- 			 * the function/section.
-+			 *
-+			 * Clang on arm64 also does this sometimes for
-+			 * undefined behavior.
- 			 */
--			if (file->ignore_unreachables && func &&
-+			if ((!validate_branch_enabled() || file->ignore_unreachables) &&
-+			    func &&
- 			    dest_sec == insn->sec &&
- 			    dest_off == func->offset + func->len)
- 				continue;
-@@ -2593,22 +2613,6 @@ static void mark_holes(struct objtool_file *file)
- 	}
+diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+index 8bf225d70d918..f7dda8ce95d23 100644
+--- a/tools/objtool/elf.c
++++ b/tools/objtool/elf.c
+@@ -1379,9 +1379,32 @@ struct elf *elf_create_file(GElf_Ehdr *ehdr, const char *name)
+ 	return elf;
  }
  
--static bool validate_branch_enabled(void)
--{
--	return opts.stackval	||
--	       opts.orc		||
--	       opts.uaccess;
--}
--
--static bool alts_needed(void)
--{
--	return validate_branch_enabled()	||
--	       opts.noinstr			||
--	       opts.hack_jump_label		||
--	       opts.disas			||
--	       opts.checksum;
--}
--
- int decode_file(struct objtool_file *file)
+-unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
++int elf_find_string(struct elf *elf, struct section *strtab, const char *str)
  {
- 	arch_initial_func_cfi_state(&initial_func_cfi);
+-	unsigned int offset;
++	char *d_buf;
++	int i;
++
++	if (!strtab->data)
++		return -1;
++
++	d_buf = strtab->data->d_buf;
++
++	for (i = 0; i < strtab->data->d_size; i += strlen(d_buf + i) + 1) {
++		if (!strcmp(d_buf + i, str))
++			return i;
++	}
++
++	return -1;
++}
++
++/*
++ * Add a static string to the strtab section.
++ *
++ * Returns string offset on success, -1 on error.
++ */
++int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
++{
++	void *data;
+ 
+ 	if (!strtab)
+ 		strtab = find_section_by_name(elf, ".strtab");
+@@ -1395,12 +1418,11 @@ unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char
+ 		return -1;
+ 	}
+ 
+-	offset = ALIGN(sec_size(strtab), strtab->sh.sh_addralign);
+-
+-	if (!elf_add_data(elf, strtab, str, strlen(str) + 1))
++	data = elf_add_data(elf, strtab, str, strlen(str) + 1);
++	if (!data)
+ 		return -1;
+ 
+-	return offset;
++	return data - strtab->data->d_buf;
+ }
+ 
+ void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_t size)
+diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
+index 092c7c8baaa04..34572d8fccc6b 100644
+--- a/tools/objtool/include/objtool/elf.h
++++ b/tools/objtool/include/objtool/elf.h
+@@ -189,7 +189,8 @@ struct symbol *elf_create_section_symbol(struct elf *elf, struct section *sec);
+ void *elf_add_data(struct elf *elf, struct section *sec, const void *data,
+ 		   size_t size);
+ 
+-unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
++int elf_find_string(struct elf *elf, struct section *strtab, const char *str);
++int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
+ 
+ struct reloc *elf_create_reloc(struct elf *elf, struct section *sec,
+ 			       unsigned long offset, struct symbol *sym,
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index e7ebbc153addd..b5010ac738dd9 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -1593,7 +1593,9 @@ static int clone_reloc(struct elfs *e, struct reloc *patched_reloc,
+ 
+ 		__dbg_clone("\"%s\"", escape_str(str));
+ 
+-		addend = elf_add_string(e->out, out_sym->sec, str);
++		addend = elf_find_string(e->out, out_sym->sec, str);
++		if (addend == -1)
++			addend = elf_add_string(e->out, out_sym->sec, str);
+ 		if (addend == -1)
+ 			return -1;
+ 	}
 -- 
 2.56.1
 
