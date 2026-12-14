@@ -2,44 +2,43 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1631A60A2605
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:18:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38F7606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gtz+gIvT;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=alP2nIuH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zXINh9Wh;
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kFl/3Jld
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:To:From:Reply-To:Cc:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+vwEi4TcNwyR0sngBu8G/S3+NHgujV2YWgKTLNfjq6Y=; b=gtz+gIvTqGvR4NoxD0H7UIYPCO
-	vvBjevoegmA2zvqhlLSVVZLTS6L5E3AwRsVFvNjQIIHSx4bGnlVJ/V0tDwulesQ4o++U63OiGwdHT
-	npuLqvdy7QX/pgn9/nsRHKz19wobmBUdgez2GgX074XzCzoEOCp4iSTug6bWDYbnCdwMTQDIgJpQS
-	Y7UBXaETIUQz31Z5MGBrQq/3FQztiRw7J1NTj8qqatVQwzK0PaBXynmDd2flA3X0+iXuVxQa25IEW
-	7GMd0cvtkZsuifCMlAAaYs5MnUsd/em6q0hH3O0MmX+d6fN8355bBE5jX2Q3oPrYMG9S/D3YEmXpe
-	A+JaiYOQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
+	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=J1ugD7xMGmqM0wVbtsspGEFIG/dzXaCmt3PwKjY8+H8=; b=zXINh9WhuZatPY
+	6XDBQ9Hg9U9Svefl/2y5LJODDgmrHnXCTL1juVRJWNB6nWHOLG5KzEiU2DWGsnzOZ0cCcReytIG4d
+	GrXVKOXlSqDNbUETl6aD4XjziYSBgz7RwLWlQYMVwo+V8y6GaN2ciYLiltUZkhA64hhg9VOFvhFfC
+	JBuyMBednKYUaDDtZr8vjD3Q0gFvm1YqQPlFr65sVV6LBT2UBPEj7z0/Ct1B/zDwEQnktN+1znb0m
+	MIk0p6x69ByP+BZvIbstNzpI+k0ExHyjNwRv2E6em2CzKKi4LEOxQA8cGoCS8N6auEhd08ASobgrg
+	lAxcF0ILbSdD0txyycCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd44a-00000007JU0-3Bu2;
+	id 1xd44a-00000007JTq-2n3O;
 	Mon, 14 Dec 2026 11:18:28 +0000
 Received: from linux.microsoft.com ([13.77.154.182])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd44X-00000007JSE-3FUP
+	id 1xd44X-00000007JSP-2smp
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 11:18:27 +0000
 Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 3127720B7168;
+	by linux.microsoft.com (Postfix) with ESMTPSA id DB6EB20B716B;
 	Mon, 14 Dec 2026 03:18:17 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3127720B7168
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DB6EB20B716B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
 	s=default; t=1797247097;
-	bh=+vwEi4TcNwyR0sngBu8G/S3+NHgujV2YWgKTLNfjq6Y=;
-	h=From:To:Subject:Date:From;
-	b=alP2nIuHJcZqt4HERy8NdniMv9Sw/6efmUg46jvPGlx6m9ZBCO1FcYuM4BMQ5VGiK
-	 rG/criMAv8ZKZVm+VrskmhFkBaCgHUBLEPsU/evWVs4i43Z0w56XpqNL64Ot2Czbm8
-	 eQTTeIjD/8yK8/Wrr0ZTe8S3VMfA9kGa2+V3Q0GY=
+	bh=J1ugD7xMGmqM0wVbtsspGEFIG/dzXaCmt3PwKjY8+H8=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=kFl/3Jld0HanXcUx2df3dq6LEejPhA5UaoKCUT9oX7LnRDohx080NORYDsoY3i7Py
+	 Fxg3Dqfxm023e7zXmfFpCyrbnM4qnZDm8P3JrTbGQg2HtXq1t9ZsG2kJaS2B7EFQML
+	 2eToRfxudDI4eds69K/9huRIR8kRLUEdR7iVOfoI=
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 To: ptsm@linux.microsoft.com,
 	corbet@lwn.net,
@@ -73,24 +72,25 @@ To: ptsm@linux.microsoft.com,
 	ssengar@linux.microsoft.com,
 	asdesai@microsoft.com,
 	tgopinath@linux.microsoft.com
-Subject: [RFC PATCH 0/3] arm64: Report EL3 residency after a backtrace timeout
-Date: Mon, 14 Dec 2026 03:18:14 -0800
-Message-ID: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
+Subject: [RFC PATCH 1/3] nmi: decouple backtrace stall-check hooks from NMI_CHECK_CPU
+Date: Mon, 14 Dec 2026 03:18:15 -0800
+Message-ID: <20261214111817.1971632-2-ptsm@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
+References: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_031825_845545_172F4B12 
-X-CRM114-Status: GOOD (  11.85  )
+X-CRM114-CacheID: sfid-20261214_031825_768784_30B6F2F5 
+X-CRM114-Status: GOOD (  10.18  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,58 +103,52 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 
-A CPU that remains in EL3 cannot answer a kernel backtrace request.
-When the request times out, the requesting CPU knows which CPU did not
-respond, but not whether it was executing firmware.
+When a CPU fails to respond to a backtrace request, the NMI backtrace
+framework calls nmi_backtrace_stall_snap() and nmi_backtrace_stall_check()
+so the architecture can explain why. Currently these hooks are gated on
+NMI_CHECK_CPU, an x86 debug option.
 
-This series makes the existing backtrace stall-check hooks available on
-arm64 without changing x86 behavior. On systems with the optional
-Trusted Firmware-A (TF-A) EL3 statistics service [1], the requesting
-CPU can query a nonresponding CPU without interrupting it. If the
-target is still in EL3, the report includes the duration of its current
-visit and the saved lower-EL PC and PSTATE. This is a snapshot at query
-time, not a determination of what caused the timeout. If the service is
-absent, backtrace behavior is unchanged.
+Introduce NMI_BACKTRACE_STALL_CHECK to gate the hooks independently and
+have NMI_CHECK_CPU select it. Existing x86 behavior is unchanged.
 
-Tested on arm64 QEMU by holding one CPU in a TF-A FIQ handler. The buddy
-watchdog on the other CPU detected the hard lockup. After the backtrace
-timed out, it reported that the target was still in EL3, about 16
-seconds into its current visit.
+Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+---
+ include/linux/nmi.h | 2 +-
+ lib/Kconfig.debug   | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-Log:
-NOTICE:  QEMU TEST: CPU1 in EL3 FIQ, SGI 8; holding for 30 s
-[   11.240693] watchdog: CPU0: Watchdog detected hard LOCKUP on cpu 1
-[   11.241003] Sending NMI from CPU 0 to CPUs 1:
-[   21.255123] After 10 seconds, these CPUS still haven't responded to
-the NMI: 1
-[   21.255745] el3-stall: CPU1: still in EL3 firmware at query time,
-visit #13: 15902 ms so far (ELR_EL3 0xffff8000801cf3f0, SPSR_EL3
-0x400000c5)
-[   21.255809] el3-stall: CPU1: 12 completed EL3 visits: <1 ms total
-[   21.256174] Kernel panic - not syncing: Hard LOCKUP
-(note: log starting with "NOTICE:" are from TF-A)
-
-[1] Proposed TF-A ABI and documentation:
-    https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/57400
-    https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/57401
-
-Prasanna Kumar T S M (3):
-  nmi: decouple backtrace stall-check hooks from NMI_CHECK_CPU
-  arm64: add NMI backtrace stall-check dispatcher
-  firmware: report EL3 residency after an arm64 backtrace timeout
-
- .../admin-guide/lockup-watchdogs.rst          |  29 +++
- MAINTAINERS                                   |   6 +
- arch/arm64/include/asm/irq.h                  |   4 +
- arch/arm64/kernel/smp.c                       |  27 +++
- drivers/firmware/Kconfig                      |  12 ++
- drivers/firmware/Makefile                     |   1 +
- drivers/firmware/el3_stall_check.c            | 180 ++++++++++++++++++
- include/linux/nmi.h                           |   2 +-
- lib/Kconfig.debug                             |   4 +
- 9 files changed, 264 insertions(+), 1 deletion(-)
- create mode 100644 drivers/firmware/el3_stall_check.c
-
+diff --git a/include/linux/nmi.h b/include/linux/nmi.h
+index af69712df5f4..c8d15863a28a 100644
+--- a/include/linux/nmi.h
++++ b/include/linux/nmi.h
+@@ -224,7 +224,7 @@ static inline void watchdog_update_hrtimer_threshold(u64 period) { }
+ #include <asm/nmi.h>
+ #endif
+ 
+-#ifdef CONFIG_NMI_CHECK_CPU
++#ifdef CONFIG_NMI_BACKTRACE_STALL_CHECK
+ void nmi_backtrace_stall_snap(const struct cpumask *btp);
+ void nmi_backtrace_stall_check(const struct cpumask *btp);
+ #else
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a..34be1278f396 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -1737,10 +1737,14 @@ config TRACE_IRQFLAGS_NMI
+ 	depends on TRACE_IRQFLAGS
+ 	depends on TRACE_IRQFLAGS_NMI_SUPPORT
+ 
++config NMI_BACKTRACE_STALL_CHECK
++	bool
++
+ config NMI_CHECK_CPU
+ 	bool "Debugging for CPUs failing to respond to backtrace requests"
+ 	depends on DEBUG_KERNEL
+ 	depends on X86
++	select NMI_BACKTRACE_STALL_CHECK
+ 	default n
+ 	help
+ 	  Enables debug prints when a CPU fails to respond to a given
 -- 
 2.49.0
 
