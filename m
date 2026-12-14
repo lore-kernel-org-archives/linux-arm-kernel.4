@@ -2,84 +2,143 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA2C606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 04:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D3A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 04:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n8tB5hrr;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Dr0MrfKr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uPTZLT1u;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=ixQkWSge
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Date:Subject:Cc:To:From:Message-ID:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HYZxeCH9ZyaPCfkzebd+LgzfMT2W8T08Kn7EGqRZGYU=; b=n8tB5hrraQ9nvA
-	RiKd/DpbNSSPCoGbNjZuuEWNtGuPhEwsAfVXru6Ay1Fnty0JS4dEwjAhFl3bcqaUHoZxAVo/XZJVh
-	/bwv651eR2XFSjcQ2vhGY7BfcvR71HE+sfEp1A2mztSXlEL+HNlAg8dELN+8cPxzvxm65MmvBln0E
-	BWfwgf94utCRSrVKstHg/CRnwfBd73CU6cs+vKAzswuYlZmheeb62B1f4iVrjSjswLD2yDPVPQSbK
-	NGBV+qZJzW3H8LodvOsgo/QBdWVQ59kCMvO5SJDKLiYMoro+nThPNQFNxdsKLoLm5t2IP4kP1XsHq
-	JUASftlcUioQHXrsNAfw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=; b=uPTZLT1uCvpuril2OUfR1FnmtT
+	ZPUJ2cJ+rTEAeBcCTmFZzMbaxlII8exBakC2fvJFZNdUuRE/7Qq/KLT8gF3WxtcaqSMX7zl0dMb5w
+	QUOq8eaaDIfX+aGf4xYqjWWIBpFzeaWZdiTBVNXDB66qSKqA294D5PEnQ4rGO0tLkE5qekwKSBG0U
+	AzfYkWdb3732Yu0Stk6BPVo7+Tn5or6ugrN2cRCNrYFkEHkGaPYk23Q7ZwgVe8TGI9pQksJ6SHnE6
+	OfD9saQf72ojZBxgqA54gyH0bNnY0cBMDlnelPVUaBq7Ttf6eodhexDuIkmka3l2j5k4lviqVxlQb
+	4p8aFtJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxMO-00000006AKq-1kWl;
-	Mon, 14 Dec 2026 04:08:24 +0000
-Received: from out162-62-57-137.mail.qq.com ([162.62.57.137])
+	id 1xcxTH-00000006AkG-0mKi;
+	Mon, 14 Dec 2026 04:15:31 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxMK-00000006AK9-0hLS;
-	Mon, 14 Dec 2026 04:08:23 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797221290;
-	bh=HYZxeCH9ZyaPCfkzebd+LgzfMT2W8T08Kn7EGqRZGYU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dr0MrfKrXF533fyKpKdjjx66jPy+u6IKDOy4RDqzc4qsVibMmRGBhedZRkOTBtFJM
-	 rpA1tx2ybIqiDnrZnEiwahcpgBdhu1BK7iLFiDEYcQCVQ2AeO/g7IfUfhw0CMUpLUb
-	 F6UBrXyy9VQEmebqJn9nPesTMoLWydVczneoL+Hs=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 207A5C99; Mon, 14 Dec 2026 12:08:07 +0800
-X-QQ-mid: xmsmtpt1797221287t532330yk
-Message-ID: <tencent_1E9094607A3AB1A255D8033C6E71DE3F2308@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25GJsJaj6h1FDMBIH5YrqcL0jcNuq7UDhH5lweMwVDK1VcWI38LRC
-	 rnxPe9mPzGd3F/Sh5ZlXOJevTm1/Q1NCIauLVbuH6w82+EoDzw8Dt8vOToRwRBseQj/sdPSf+bdP
-	 H0x+Qh6r57N0NqeO44is5/Dsko0x11S/8l1zSs3jYKygX9nOOJrdDu3NMiGxLIM7+WSYTUfL8kgl
-	 0TCNR6DufMdKvjzyX/yFgq7vEhyp5VodBFxRQgNZiIWKp1NcsYDoBsvFHw2X3Xi1NSajDX9+hXVV
-	 cW08nQe9Zv2tDxdiZp5Q+lpyhVWDlco477IGCaEXIGfHxUp78kopkLVuxv/V/EYbSCiMqnLUffaE
-	 qcaiU7CQ2r/tQ+tHer9IsqbR+xw5JkV9nNPCRYA3raqstH8zqkFzaHC7cot8z0WPOXEa1rEe58Ee
-	 WxMUBuatn6boL5/xRghKgz2Ht+FywITSgprRpYCGqLscP3Za8GZLkuVk6/npGUC1NIy3wPAC3lt6
-	 sxSj2GRph1FSps1VvbnIEbkMBYlEIXIPTsdMu6PF1aRZHZB4PBwrv6Xz5OrfoZkcwLYAHSUH9ry1
-	 PKfvMvcfgi53WEp9b13IKLNnscMH4f3Ce6nJtp+cHow/XIlaqrxw03FFbEOhU29/iJ8R9FRmeHjB
-	 wvfGDIutTn94VVkMZAzwMERe+KuHOyKOSDvZZxa9EQ37Dsgj1QY6o0Fjrvra5qc2AL62rDNPh0Rk
-	 a6mCqeHSXvsVPqQ/Yt/vhcVtgsJFUysWPsgTSPbWbIROaA9LvrXORWQfN6AEYcDbUmgtVrW8zZCc
-	 tV9tXLFUR/OAy2wr9s6FnB2QdymrHoWAc043tCxiZ4S/s6IjWY3eG0gLmRkh+YwBcUgdUFdktMoO
-	 ZEJUTPyl4SbxJGZGdKPFZqZs4M30UPHt+NNDRxQ6OiXveIPsYJwHnHGA4h19nnlac1cvNLcunPow
-	 tCgT6U6q3ferYr3Ed6TsqslcbLzh5XZCVjCkw85zVOXUDbniTuJ5D34wPps6lEXBLPJUBGLWS32n
-	 zybwvW8yPIeuzkp94yuOS8losfgAh4mhsfMvHS74Mjmb6ecT6ro/hF55UE3WYUWtXFFYRL8JQPbo
-	 UtOcc7wOMuPrumodZ0w78Fk+bHdbm/1XM/5nZS
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>
-Cc: Hans Verkuil <hverkuil@kernel.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-media@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>
-Subject: [PATCH v2] media: ge2d: free the IRQ before releasing m2m_dev
-Date: Mon, 14 Dec 2026 04:08:05 +0000
-X-OQ-MSGID: <20261214040805.1323675-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-265550@kernel.org>
-References: <tencent_19455CFE4F15243398964E9868363613CF06@qq.com> <sashiko-outbox-265550@kernel.org>
+	id 1xcxTE-00000006Ajv-3Dh4
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 04:15:30 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CBkzN59V1lFl9nF0ts7l+836k5wOh2ffmSOXHq82ao4O18KjFlUe2z8oWrZgf1htLLUHyAH1JJlPy+QID3dteQoWGTonYJ8SZ2YG31lqcQWgop0WKcjrMIRiFOoCcoDbZSjLi/YuK7QUkv1e+qji3xJWNuVxGEvJiGmC/nFarXqm+NnxEzcnJO6ZIfCbdBB6iZKsrkPtp1vwBzYcT3YG+YI1T//2u6+bJNXUnMEpVJAHZf91mpcw3Fpk6oc2VbDdmkZ85jnqPtlqxHXKbapLx4Maf507IkiyQZ3COiWfCme/ePT+CSzOf+xPJAMSlmakzw4psZsJcsxReJ/uIDz2FQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=;
+ b=e/1Q2k1ApaOkNv1tfcN94dPnMZJx2Ui1wNhjPrwnBvpkvttLeigvNg2l2viq+pW5sZ9ctjIMoM4k0u87mzGgyYG+P+jNWzB5j/GRlIB65PgvkE7BRBoEHBYRyyMFQZ/KiFbEisFy9j3FATfDF+Ya88ieNmE9a8hUKRRim5onpHAxocmMWDAIsWiOUp6ENStLcza40acuur34TYqY/01bhUV+omInNjsSk8H6woGeVXiiHHEGhN3/LKNi59BLt1H0jN20RNImcYPy+FabLSM7nhIz7CGs92r2PXfDsB2tEUt95xec40GA8g6RHRyECdQP8YfT6roLR9hpgWZx/kPQ3Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=;
+ b=ixQkWSge8HtqwEPLhqqLmgZT6h39NWHHao9CAoUIYJXyFEvaR9koZ46C8ab3H8erLtjG15M1assD17LhDYVzdiHHn/gu2JDOwllLCshpd8qlPXjc6jKzELy33YHS0mwl71p5HLXGwTNpc18eG7RhTtrwkywmfMuNdaahDErWlK4=
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
+ by DU5PR08MB10679.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 04:15:23 +0000
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 04:15:23 +0000
+From: Justin He <Justin.He@arm.com>
+To: Marc Zyngier <maz@kernel.org>
+CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Sascha Bischoff
+	<Sascha.Bischoff@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Joey
+ Gouly <Joey.Gouly@arm.com>, Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui
+ Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>, Steffen Eiden
+	<seiden@linux.ibm.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-rt-devel@lists.linux.dev"
+	<linux-rt-devel@lists.linux.dev>
+Subject: RE: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request
+Thread-Topic: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request
+Thread-Index: AQHdiulg6R9no447EEGvJlNvLa/mx7dbGwwAgADDUqA=
+Date: Mon, 14 Dec 2026 04:15:23 +0000
+Message-ID: <AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-3-justin.he@arm.com> <877bhdnq6n.wl-maz@kernel.org>
+In-Reply-To: <877bhdnq6n.wl-maz@kernel.org>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic: AS2PR08MB9786:EE_|DU5PR08MB10679:EE_
+x-ms-publictraffictype: Email
+client-request-id: 0a6fba09-9295-4e97-8d45-c0f50fdb5218
+request-id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
+x-ms-office365-filtering-correlation-id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
+nodisclaimer: true
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|10070799003|22082099003|18002099003|38070700021|10067099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|11063799006|56012099006|4143699003;
+x-microsoft-antispam-message-info: asWEf+1FhDOzVnOhP3hsbSmF5OPxePh1wk1ogV9qU1ijGSJR0rel8I8wJyav7+FD/ZVN//MZLwSaBRPxD4xoT2J46OvdEy/ByC/Qaox/MiLlFwsRC+F1ryaVqmsdUQ3UPcSwPi+2AEjYfQe+hQaZDgfEC+UuIU9jmtU5c+ZLZlbsons/OBRGyk8O+15BhVqbI98kiIlLiYw5EIxdLaZubCKlVZqSFwTe+J9+27r9yOMG5zOsd/N58p3rGWpctF0kgd5G1dKnq0bdzScytMX6bRM62hI4xqS7CJDhalbmieI2X7R525KJxRTnZIeJQb5XOm1XjAEWg3gkaRJMtYR1vyMvj2vqJZlMvEGeusw/ggHLbyQXZyIBpG07lLSH0EIlg5QOl9rL7bEUGbJopRx1QuBnjy244U0B59QCx/nia1hyjHKynq8H0h3NrrM4WFsKZhKV9n0s5lBD5sU5OORcGvFU/whrgePGWty0jdXTlsMS61y4b9Wlr2Twww5YrBoLF3sp3vwMl5SstmOuNURFZXElw3K9pI8yGFk5jWomnmBLBQ3vvOlThtQGEiiqflN+onzhmhKszrALcvXMojWjH/El+MTJKpvKcVsXUTf75LrxBCFelN4rHrvuICE6n7hfqlrHUatqovtrRCnlH6RwXLfVzRWnIWkoErpiEoLJ5DM0XOLTVb5OOEaJzbYWLSci6vH6UPWKakFwDmMxiC+4nUhgl6Um+6cmr12p76ZZVrc=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(10070799003)(22082099003)(18002099003)(38070700021)(10067099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?X4wxdZ+ms+oxLxmrqNdIkcjI5N3wXELH6SATFtV9vcYJEzE7E2K5VMpTUh?=
+ =?iso-8859-1?Q?SEhkMj/nL0HPoGUsHjzUQRGwv9AebypJSvKetnRBDxh9awpFIT9CrEPNnK?=
+ =?iso-8859-1?Q?gAo9JEsW6pCigBX/oH1tptBxsOBZnrFBUQYlo0ZvZMTqQjHHEmkTXWl2UL?=
+ =?iso-8859-1?Q?6J5LR+T16W11f9w4uikt6Xq3AN5RdsLpZvsB42YPMN1ExUW5QkC5T0aCV9?=
+ =?iso-8859-1?Q?vEI9sS+BbpPmPWYzC/l/NFSKg3rPXMGm2oPnjaRa4+9B3n/OyDvWE8Wu7c?=
+ =?iso-8859-1?Q?33kUiWovHEMoUGpIPvtxqr9bUR5aGnG9Gp34YmW5+NYVP1yLqtyq/BEbbX?=
+ =?iso-8859-1?Q?D92rpCx4bcUii89GyveLg4+5uMX9VgJszNVt/M/m5rx2ClsY4FZGurZN7X?=
+ =?iso-8859-1?Q?a06gB2NhJQdwfQU7rl5LdAR1G9ptZQTOyArlY0OjYgjeIOmVvRc9zotoVH?=
+ =?iso-8859-1?Q?3oeprWJNcRnhMnNfR/I2uu8MBCzmvbZGZHyFwEQA8TdxkOzhq8GoERsgUE?=
+ =?iso-8859-1?Q?YVHUtdEV0ZknG374orv8FY60yT3QMhKGGmn3fFbx6tWCbGwGJW6N6/Q40d?=
+ =?iso-8859-1?Q?nrBFVeo659m4znuQc4o3FwXgIKu+Glc/xuLXqqCak85pVJJPsqnLwk4i51?=
+ =?iso-8859-1?Q?tppsR/u/wU8HwZyv9MsoCbHvhlTk0aW13vMkGPkXKC6m65aMLF60qKgFid?=
+ =?iso-8859-1?Q?W/n3gYptiOy/OT5kb4UMuD2BnDoqOyHOFAIh2EPhLNHZ7+o8Ql8w6met/4?=
+ =?iso-8859-1?Q?RrPgO72vx4G2kBE54YlW0uOoGg5pcIGmmslhmqJh5qGU3Y1oUBlDYMdOJP?=
+ =?iso-8859-1?Q?Hub2jeLHknM1s2SibURSBl5osaxyYDXuma2Kj/4++2G6hNOsAbeiNh+Uuf?=
+ =?iso-8859-1?Q?OBYziRJgb/gvg2vPQQc+T9GtypesG7yGmgOZDZ1MAsc/csMX7QpbXtUPuL?=
+ =?iso-8859-1?Q?JLKRrSCmURNZusa5B1Ib5OqtYMb+EIIYNS0Nikrday9BYbhy8Xxz9PtDth?=
+ =?iso-8859-1?Q?EVQx46kz4F9Pth2ZN8H9iYC6lntsJsoJInoANSrHYLbqyr0AaSMBFpVdk/?=
+ =?iso-8859-1?Q?cp9CzP5Rwjo+550nxpqSC5b4wxu1mBRO9TC+HPm04WCDU/3wqZa7R2ebwH?=
+ =?iso-8859-1?Q?ThNnkJ/1lK8a0ZZqYyYIRBhxbON3ZHK0f0CsVKWo8y+Ql0O4qQSrDW5MYA?=
+ =?iso-8859-1?Q?sdG6u6yx2yH1P/4E1IX42aLj7vXSC84x16v5n6qX7Nod5uudRTYY1J0Th2?=
+ =?iso-8859-1?Q?NMGrac4o7Kgoqz7VZtAR34i6HxqAL3MAT640QAMK27wb2hyPOsr0SnEWg2?=
+ =?iso-8859-1?Q?ZZCBNtrxH4jrN4igLLpc8ruAHWUFp3oCYMpgxtgAvgjTgvkCaPCv/o1xpv?=
+ =?iso-8859-1?Q?wPehev3po4rEmcjnF7ylQsleRxlL16ptpBQjjgL4QYS+BYLT68H27E29jK?=
+ =?iso-8859-1?Q?I6iP01HylD8j4XE046INcPgUwi5iERVoxr12JQpSQFVASq3iJyYoP+k7Ah?=
+ =?iso-8859-1?Q?ktMLzQsizdk1c4YQGBqYvm1LLHNmFW3hdtVkxrn+FOoYHbIEQdEk8U6qRk?=
+ =?iso-8859-1?Q?Ip4Fsft/rW2kxmsL2Rj04qIu/Akv83vTwj0GBGSuQrF8yWuZ5h3Q2lrQtE?=
+ =?iso-8859-1?Q?QRVUaBGgYwx0szBsOfYXWZdFarkFvF1tNzoBI5E2vIBKRfyAT3OlJUY4BD?=
+ =?iso-8859-1?Q?W2sY4zQ3l1Qng39s/jQ+D3mc/vHmFUJ9G9Yh7WMJYcFU5b2tuZFzcQ7scK?=
+ =?iso-8859-1?Q?RP1+fBp5aJ2Quvi+t4iJaKfG96pDO29aWopsjdJuA/imAhoAe5leIGD3GX?=
+ =?iso-8859-1?Q?6lC/bgCGxgUxNdoMkWY7JL9LPQBKaIeJHi2dtkTuCcW2xf294rEk?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS2PR08MB9786.eurprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 04:15:23.5581
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: qXYUViRkPl25C3ny0ZwvQAcDPY3XgiqROviV6urXZa3SamBDA9qYI2PRlmuQv0Rgdj6tjsGSe1RY4oSeZaGObw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU5PR08MB10679
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_200820_743032_367CD983 
-X-CRM114-Status: GOOD (  14.51  )
+X-CRM114-CacheID: sfid-20261213_201528_813242_246B7653 
+X-CRM114-Status: GOOD (  15.39  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,141 +150,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ge2d_remove() releases m2m_dev before the managed IRQ is freed by
-devres. If an interrupt arrives while a job is still active,
-ge2d_isr() can pass the freed m2m_dev to v4l2_m2m_job_finish(),
-resulting in a use-after-free.
+Hi Marc,
 
-Some probe error paths also disable the clock while the managed IRQ
-handler remains registered.
+> -----Original Message-----
+> From: Marc Zyngier <maz@kernel.org>
+[...]
+> > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> > index a148e80d0aef..6b5587330ae7 100644
+> > --- a/arch/arm64/kvm/arm.c
+> > +++ b/arch/arm64/kvm/arm.c
+> > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
+> >  {
+> >  	bool irq_lines =3D *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
+> HCR_EL2_VSE);
+> >
+> > +	/* Leave WFI to reload the vPE after an IRS enable change. */
+> > +	if (vcpu_get_flag(v, IN_WFI) &&
+> kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
+> > +		return vcpu_can_run(v);
+> > +
+> >  	irq_lines |=3D (!irqchip_in_kernel(v->kvm) &&
+> >  		      (kvm_timer_should_notify_user(v) ||
+> >  		       kvm_pmu_should_notify_user(v)));
+>=20
+> Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> doesn't seem to require this stuff. Or does it?
+>=20
 
-An injected IRQ callback during removal produced this KASAN report.
+> Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> doesn't seem to require this stuff. Or does it?
 
-  BUG: KASAN: slab-use-after-free in __raw_spin_lock_irqsave+0x4c/0xc0
-  Read of size 1
-  Call Trace:
-    __raw_spin_lock_irqsave+0x4c/0xc0
-    _raw_spin_lock_irqsave+0x12/0x40
-    v4l2_m2m_job_finish+0x61/0x140 [v4l2_mem2mem]
-    ge2d_isr+0x29b/0x2c0 [ge2d]
+GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
+WFI trapping forced and halt_poll_ns=3D0. A Group 1 vSGI failed to
+wake the target vCPU in all 10 runs.
 
-  Allocated by task 86:
-    v4l2_m2m_init+0xdc/0x340 [v4l2_mem2mem]
-    ge2d_probe+0x535/0x780 [ge2d]
+The target enters WFI with VGrp1En clear. Another vCPU enables
+Group 1 and wakes the target thread. But vgic_v4_load() returns
+early while IN_WFI is set. The thread can go back to sleep with
+KVM_REQ_RELOAD_GICv4 still pending.
 
-  Freed by task 86:
-    v4l2_m2m_release+0x1e/0x40 [v4l2_mem2mem]
-    ge2d_remove+0x59/0xc0 [ge2d]
+We do request a doorbell on GICv4.1. But the GIC may use the group
+enables from the last time the vPE was scheduled (IHI 0069H.b,
+section 8.5.2). If it does, it still sees VGrp1En clear and may
+skip the default doorbell for the vSGI.
 
-Request the IRQ with request_irq() after enabling the clock and
-initializing m2m_dev. This keeps the handler unregistered on earlier
-probe failures. Free the IRQ before releasing m2m_dev and disabling
-the clock on removal and video registration failure. Save the IRQ
-number obtained during probe for use during removal.
+On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
+IRS is disabled.
 
-Fixes: 59a635327ca7 ("media: meson: Add M2M driver for the Amlogic GE2D Accelerator Unit")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
+I'll handle both reload requests in v4. I'll also fix the race on
+v->arch.sflags that Sashiko pointed out.
 
-Changes in v2
-- Use request_irq() and free_irq() for explicit IRQ lifetime management.
-- Request the IRQ after m2m initialization and add a separate rel_irq
-  error label so only paths with a registered IRQ call free_irq().
 
-Link: https://lore.kernel.org/r/tencent_19455CFE4F15243398964E9868363613CF06@qq.com
-Link: https://lore.kernel.org/r/sashiko-outbox-265550@kernel.org
-
-Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU with a simulated
-device, synthetic MMIO and interrupt-callback injection in a widened
-teardown window.
-
-The unpatched driver produced the report above. All three patched runs
-completed without warnings. In each run, the IRQ action was removed
-before m2m_dev was freed.
-
-Real Amlogic hardware and natural interrupt timing were not tested.
-
-A reproducer is available privately on request.
-
- drivers/media/platform/amlogic/meson-ge2d/ge2d.c | 25 ++++++++++++++--------
- 1 file changed, 16 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-index 53fc70385b57..5d7960414500 100644
---- a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-+++ b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-@@ -100,6 +100,7 @@ struct meson_ge2d {
- 	struct mutex mutex;
- 
- 	struct ge2d_ctx *curr;
-+	int irq;
- };
- 
- #define FMT(_fourcc, _alpha, _depth, _map)		\
-@@ -941,14 +942,6 @@ static int ge2d_probe(struct platform_device *pdev)
- 	if (IS_ERR(ge2d->map))
- 		return PTR_ERR(ge2d->map);
- 
--	irq = platform_get_irq(pdev, 0);
--	ret = devm_request_irq(ge2d->dev, irq, ge2d_isr, 0,
--			       dev_name(ge2d->dev), ge2d);
--	if (ret < 0) {
--		dev_err(ge2d->dev, "failed to request irq\n");
--		return ret;
--	}
--
- 	rst = devm_reset_control_get(ge2d->dev, NULL);
- 	if (IS_ERR(rst)) {
- 		dev_err(ge2d->dev, "failed to get core reset controller\n");
-@@ -997,10 +990,21 @@ static int ge2d_probe(struct platform_device *pdev)
- 		goto rel_vdev;
- 	}
- 
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq < 0) {
-+		ret = irq;
-+		goto rel_m2m;
-+	}
-+
-+	ret = request_irq(irq, ge2d_isr, 0, dev_name(ge2d->dev), ge2d);
-+	if (ret)
-+		goto rel_m2m;
-+	ge2d->irq = irq;
-+
- 	ret = video_register_device(vfd, VFL_TYPE_VIDEO, -1);
- 	if (ret) {
- 		v4l2_err(&ge2d->v4l2_dev, "Failed to register video device\n");
--		goto rel_m2m;
-+		goto rel_irq;
- 	}
- 
- 	v4l2_info(&ge2d->v4l2_dev, "Registered %s as /dev/%s\n",
-@@ -1008,6 +1012,8 @@ static int ge2d_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
-+rel_irq:
-+	free_irq(ge2d->irq, ge2d);
- rel_m2m:
- 	v4l2_m2m_release(ge2d->m2m_dev);
- rel_vdev:
-@@ -1025,6 +1031,7 @@ static void ge2d_remove(struct platform_device *pdev)
- 	struct meson_ge2d *ge2d = platform_get_drvdata(pdev);
- 
- 	video_unregister_device(ge2d->vfd);
-+	free_irq(ge2d->irq, ge2d);
- 	v4l2_m2m_release(ge2d->m2m_dev);
- 	v4l2_device_unregister(&ge2d->v4l2_dev);
- 	clk_disable_unprepare(ge2d->clk);
-
+___=A0
+Best Regards,
+Jia He (Justin)
 
