@@ -2,127 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25084606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 14:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626CA606AB54
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 14:46:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sf5umvY4;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=KL+te1Xg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lHdXSWIn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9SKgr91
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6VUaxUws3tEN5RiSpaisv0S5qoNbv8Tz6SV830tZQeE=; b=Sf5umvY40i7wJd
-	0dc5SIyF2SYClNpLhzCBuxSiGwF8beuv/LH+JOzLQk5m67E9cftfvBaT7nO09aAg1Awua5LPjL7Ju
-	MhvekExM8mrSTpxf2aJtV2Jw0RE/8RBPlyc5wQY5+WcyXTJj9eV656+n6NENPkFY56sxXokjZNw+U
-	ZoIWGHWwK/SAWe0yqskFZ+UndYEiNb+HTuDsfLPQq1yYsZkYqYVOAs+l6+VC2S/0KQo39gzVVIjkI
-	njMo+VxnQAK3HXdfwpO68NYgr80ghVp6am8QAC4QtvpC9ano0vDiJ3yrfa0Dvmmd1HpKuV2gEmwWm
-	+mIa4vo/WnjugE1eIihA==;
+	List-Owner; bh=o+Gaz/9JiU1blyUSJIuWKZ15DPHBYM8cAD+ZBFZUX+w=; b=lHdXSWInM50Bzi
+	xDMt5VANMNIya+fKO//I/8yzpccyGqG8HqhCgdXkf/ot5AnKtyp9/2Vk8j4SMtfmsAiSuulHAA0Up
+	6jPKOO14LyDOlNIzMh2wNMJD1qheOJ13+3fQ83jfkQuAhipUraGiMFOE9Koi+S3aypau+15+Lbz4X
+	mWrrYYe0sEJSzumU8jD35UO5/y0qkMJQ8TLQL3nknqgyfJJqYYxS8+a9Bd5OIiIcLOdPtBZBhDVrz
+	EgUDNkjcMTmLxSr/QFkT3SdNSNFohNDge8cRmqpyhJlu70TyrE3ttsxINqxtP3vCF/fbDL9R+kPC+
+	fOILQSKaN6rAqXoEjHaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7Hh-00000007rno-0I6W;
-	Mon, 14 Dec 2026 14:44:13 +0000
-Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xd7Jb-00000007sAL-1WnE;
+	Mon, 14 Dec 2026 14:46:11 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7He-00000007rmh-0A4p
+	id 1xd7JZ-00000007sA3-49CE
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 14:44:11 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NRP9I6NOGGsdvXxPyymjUCJUakqQ6F3nl7eCVC0LwjzNS106AJ69i68J92t/1j66U9iwsfq8QnTTJfNxOJtNe4LiMNUvTp3JQ0yfHoHsQ+ohbu3P/YJffLnLgXNuHGomxL/B49U1wMPhmYspd/ITHdkgHRElzF8s0+FIIgd8onJkTkqVBq8Ng0X2o0W9zRh4YtBf9imH+uGg/izxfvA5WavGLSzSO/i2/tVpG33H8h2AT0ac0aPmsrH7ZZaudwzrKXJEWxiT/tOM6NDOtsUObCOUUEpfmZbO5P1t/vtTOOPYgR+ij1sZbJyjEXyQnTTBvL8MiS/0A4+vJJZ9mJS0gw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6VUaxUws3tEN5RiSpaisv0S5qoNbv8Tz6SV830tZQeE=;
- b=rmZWJSz3UyPR+VSJwWUE0LSFOgod0oD/I3YV0yzve3gkpAfUf6RdFUqWOgTqknntGiiWC03Zvaya9sEHWgh0vwgYrFLOV0hVZmDHS+kOJrjKh4JF2QlPjlFqHXVsn4D2QC0wEEvvyFDXAWqA/7rxH1Tme4Ondg/HNw1IdM4uwa2EjdI9tFFwPof/XoS4ttIGZgWlgjMVltU/6AF6Df0Zh5CgBOKt0SU9w6CWt2t5HAM0JmpoQd7mQamfc8PovbTNtJYOxQXYm1OPeOQYAbqA+7ayVXGxTxeH8+jLYmYYQxQvc+AWSZ2vEA5hUhU9g3oIRB89QDoFRHz+tJg/G/gc5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=reject sp=reject pct=100) action=oreject
- header.from=foss.st.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6VUaxUws3tEN5RiSpaisv0S5qoNbv8Tz6SV830tZQeE=;
- b=KL+te1XgzEEt35uPdZt148lhfcjcRjhaiug6auPeAHzrbL4TFQpGJ/d0Fy+0XgrCguW0n387LKysbOy/8TMRwMzyLw40Y1m4sjY2nLLpxj8hdcDerebf0S6lkWFZDYsmu/HZ9yFqaavX6szflyJhcETkSlLeG5HnZmk8OUKH45RIAD7WOooaDkd1rHw40s7DMhgM2mnAp0VYKxo+xkG8u5PbrD7YRk+2ZXoCgKb2Vs1/+LWSfeXwI9ZEPte0GR/8/qaTJvC0/r4p0AymyBjhCfPgHPxKuGlVHXDrijAUJWHaYErMhADTYgSx0NLHIwm4nYRwkqJeOUZQ3Rq2DIakmQ==
-Received: from VI5PEPF00000934.AUTP296.PROD.OUTLOOK.COM (2603:10a6:808:1::82e)
- by PA1PR10MB8407.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:442::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Mon, 14 Dec
- 2026 14:43:44 +0000
-Received: from AM7PEPF00000052.EURPRD83.prod.outlook.com
- (2603:10a6:20f:fff8::216) by VI5PEPF00000934.outlook.office365.com
- (2603:10a6:808:1::82e) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 14:43:44 +0000
-X-MS-Exchange-Authentication-Results: spf=fail (sender IP is 164.130.1.59)
- smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=oreject header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- AM7PEPF00000052.mail.protection.outlook.com (10.167.242.38) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.3 via Frontend Transport; Mon, 14 Dec 2026 14:43:42 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:45:03 +0100
-Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:43:40 +0100
-Message-ID: <4d12b26a-1f5c-42e8-888f-4506c7b17e8f@foss.st.com>
-Date: Mon, 14 Dec 2026 15:43:38 +0100
+	Mon, 14 Dec 2026 14:46:10 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2C8F8621F5;
+	Mon, 14 Dec 2026 14:46:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E6F1F01563;
+	Mon, 14 Dec 2026 14:46:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797259568;
+	bh=o+Gaz/9JiU1blyUSJIuWKZ15DPHBYM8cAD+ZBFZUX+w=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=g9SKgr91v9/y9X6XJmMwL5QUD6OOKU7EFaPXcCMwKoBj4tJineXL/7aEzZCO0HwkI
+	 LZDMwty+90ic9sVctYSsgg3ri4mxTiT7043HioPcD38Xl6AJ/sKzQ+1QhJroU8V4Pd
+	 ZxccHmso/gxyTQ2aoEAgzmspTh6ZdQB5JMeFuOQqOSxBx3WSCR5hcwyjeU32yqAHyX
+	 vT/OU5Cbpvdet3KdMbpL5ViDnVhgp+TS6TdCbCjN2PgM6KLTzNjy9dREtrFKgpCcF5
+	 eMyRVagyJeXSeB48I58+9jMEr2NjRKwnGc+W+88U7mIi1Fs8CZPuLU2mFGvODA99rS
+	 KJTncpmk/eu0w==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7B7C0198003A;
+	Mon, 14 Dec 2026 09:46:05 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 09:46:05 -0500
+X-ME-Sender: <xms:KgEga_ieqP0pYbOzRRmoszKT8Ul4YQ45ENcxzxsfWW6FtR3yq5oasg>
+    <xme:KgEga21TzfcnkphwQONRSszWR1KO6rIORfdfputCD3yQj187V6g2unWP13AzQUdNv
+    C6rK_g-JAT3GSw6dJ_qpHoD9JDgvLNoblBWXBPPxtVeaEY0ujGqCWJl>
+X-ME-Proxy-Cause: dmFkZTEdips3GUyrvv9ORNSnB8eagLTvSBO/aoGMt7z7o+9UEcENhpS0YdqtxidYzur02K
+    h0ZbbMrcprXNi7iTQypfyxniWmkKcYSIXbt6rDOfsTs9qr/96EbzRJcgccGpTF9+k+uclS
+    Qc1C9/r6pMtNk6djQWA6U+WJx9KYv9qD+2AlYYEFSZKVm2tqjeOYEBP0g4Oe5LREcid2f6
+    6DYb43J02eoCINfniYvy2NTKtYELyy6eDovmy6Mmq6RWHnQDvqZZPu3YiUnJI7OWDn7R2V
+    ZbqsRoEMqrZABeXnzoINfP3H1J57mcMyB2laDSgBe729EqeLtupREHcwUcZaRC2a688ITp
+    NVCGTp3Oa2rV//wrDy42O9NVlqIdhDSsmzuNEHlVLCFzpq8zuntOosZM3Q9+G+czmf/QXz
+    oCocSr0aqKMBG/PT5JkIPBOiswzTcb1qudTYnX6NDJnrmG47wFM0VEPGWNZr3H4eKg+Xzl
+    9rQpuVq6RomSu/cUtN72KLjRY16PHg1Iq3PNJJDaAL9kdBQzMXYMd/JdCVkNe7Y553mEbg
+    wdmTBY8syu1MddwdUbvH92WwIxfl+SB80UlH68wV0KSRWj5NaLYFPIaCNQGURoCrncl8n2
+    pDpCXyhH4f4BFughzY/VECWCxIaYdK4KAJ8pLssil7h+m6UlVPDhstbcH8gw
+X-ME-Proxy: <xmx:LQEga8JEmi5a646rdhOjUPzY7-ln01JImKzZb2wmI9qrcfEyo7BiFA>
+    <xmx:LQEga0FJRBRifTkNAdFQagllPZFUu2vACJfLuAzN7QkojYRaZk1d-g>
+    <xmx:LQEgaz6gdfb-WPCCN78eYur7vtT6nR0Pz9dn1u2vtl9VXzI1oadbfQ>
+    <xmx:LQEga_1LGDBHcFUKilM4FIHSBfKUfCS_8KHhkJGR2lBLtZwjl44mOw>
+    <xmx:LQEga_j6yHNgdi8o2uLVzZEm3F6QBPw6mwXFlSyHlV5NPODuUbG8m1E3>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 5A881F80096; Mon, 14 Dec 2026 09:46:02 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 02/10] dt-bindings: arm: stm32: allow TAMP nvram child
- node for syscon
-To: Rob Herring <robh@kernel.org>
-CC: Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	"Alexandre Torgue" <alexandre.torgue@foss.st.com>, Christophe Roullier
-	<christophe.roullier@foss.st.com>, Srinivas Kandagatla <srini@kernel.org>,
-	Russell King <linux@armlinux.org.uk>, Simeon Marijon
-	<simeon.marijon@foss.st.com>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>
-References: <20261208-upstream_nvram_reworked-v7-0-d525bdd0b66b@foss.st.com>
- <20261208-upstream_nvram_reworked-v7-2-d525bdd0b66b@foss.st.com>
- <20261210204919.GA1880963-robh@kernel.org>
-Content-Language: en-US
-From: Patrice CHOTARD <patrice.chotard@foss.st.com>
-In-Reply-To: <20261210204919.GA1880963-robh@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2026 15:45:42 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>, x86@kernel.org,
+ "Jason A . Donenfeld" <Jason@zx2c4.com>, "Eric Biggers" <ebiggers@kernel.org>
+Cc: linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
+ "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
+Message-Id: <a2b79957-bcbf-4889-9899-25cc82bcb995@app.fastmail.com>
+In-Reply-To: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+ <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM7PEPF00000052:EE_|PA1PR10MB8407:EE_
-X-MS-Office365-Filtering-Correlation-Id: d29b43a0-d541-4354-51f3-08df59f0a628
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261021123027099003|261022105027099003|261026140227099003|261026121527099003|261009223027099003|261028144727099003|261102123227099003|6133799003|56012099006|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: nRr/72cbJLXj07QZrQWq6nRw0kEm90IvARnO1GMIUpn9An4i54WF6Ox9pvLt0eaHAreDq/XgCV+wh0dBIvTN+HRbBRT7FV46SPmxMlsCOmC0USBvu+QaJCgR9uwM3g7YRwHj4uzrY8ke5g66C6YvbOSW+6Y7eF9Cp9S9tnxTAY0NcmRQTeq9R2KZ6N2eCwd65y1v8X1VOMQLRDvdMpPgvcLQdXjuWfdaV/9VQ+PI9FGKKXdlwHXwBAaUCs3I7BNHi67GyW7DoqmQvgTCHD9hATxCXQMxfKNg+85DnC80KH+SrTXsV/WwI8s89WbkvlmWIS6s4l6BNIdN8sC35kcrfy/CAMJUVyiieaYg+Uu+pPZ2Aw8H0sftsJcqzITNQEQet10611+qf/KeTmzYf2JBi1DlJIiTC76BhUF1ukCITwscezdx3wA/r5OHzQRM87inlDlAdXiaO1YUFTcVNTPz/FPxL2YjiC7IadXBtNUBLtD9Cjz0tAjQujca5vAWNpo0zu2PllbqJ8ug8RfcjCFZZ8Jg1wQH+JaWrI+dAhei+cp/82Gvq19ySXQ7ZsqfHIFB5Cf3qcVvLR1+AkB03PGMVKOh7+pkNibMn2gTjzP4Mrxkzgw+y8Dqqijlxd4szol6SWms4NzLCUKJOBUkHg7v7j2qDXUqHVDH+hQ8rPYItB4=
-X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026140227099003)(261026121527099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: BF8FetGYAAV1q039Vd6z8KgUQyo6eBF7DpxnsPcsOVnwaMRAC/Kx+q+lVsBlKk/8gU/JNRFxNxNL86Pcd7lrN3YCXxuhjD5ETV7w7ZHCbXuINOSi1AXgPThNXBvcVE4xGIAxucx/69mvRdm4QMGkj/U7QFU2404x50XIln/TiwwigyY3oO9uS4p2y4yW/ma1/TSzHsU1PL3mkuxf4z9fy+1Jy2KJGK5ftZBQNQx09xYynuqBJyfQaAm1eHGQghhV7OiM7FWEEu0ns4HiYJ8To5DCcr0WEojEhKVltwdZkE2m5FWce0oAy1sl87p6W1T4Pxco/Tt1DjBHXK9YOwlRW904TrMVZ2Y2TUEv5qn/CBiF0xRli+NHkgwD9W8J41RotOj+nFDWmtloGe/sTTj+0IZ2oe9Uc/CpfonuLc+NJ5shdXe6bbNAb/U5eokANjwy
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:43:42.3813
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d29b43a0-d541-4354-51f3-08df59f0a628
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: AM7PEPF00000052.EURPRD83.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB8407
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_064410_085424_51D53C31 
-X-CRM114-Status: GOOD (  15.71  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -133,122 +102,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+On Mon, 14 Dec 2026, at 13:14, Ard Biesheuvel wrote:
+...
+> However, I do agree that explicitly putting data in a code section
+> like this driver does is something that should be avoided, for the
+> mere reason that it does not *need* to be there (and who knows
+> which instructions those SHA constants disassemble to).
+>
 
-On 12/10/26 21:49, Rob Herring wrote:
-> On Tue, Dec 08, 2026 at 03:13:20PM +0100, Patrice Chotard wrote:
->> The STM32 TAMP node (compatible "st,stm32-tamp", "syscon", "simple-mfd")
->> exposes its backup registers through an nvram child node described by
->> nvmem/st,stm32-tamp-nvram.yaml. That requires the TAMP node to carry
->> "#address-cells", "#size-cells", "ranges" and an "nvram@..." child.
->>
->> st,stm32-syscon.yaml uses "additionalProperties: false" and disallowed
->> these properties for the TAMP variant, so wiring the nvram provider into
->> the DTSI made "make dtbs_check" fail on every STM32MP TAMP node:
->>
->>   tamp@46010000 (st,stm32-tamp): 'nvram@46010100', 'ranges' do not match
->>   any of the regexes: '^phy@2[48]00$', '^pinctrl-[0-9]+$'
->>
->> Allow "#address-cells", "#size-cells", "ranges" and the nvram child on
->> the TAMP node, without making them required since the nvram child is
->> optional. The other syscon variants stay strict: "ranges" and the nvram
->> child are only allowed on TAMP, and the addressing properties only on
->> TAMP and on the STM32MP23/25 syscfg, which keep requiring them.
->> "#size-cells" may be 1 or 2: the STM32MP21 soc bus uses two size cells
->> while the other STM32MP SoCs use one.
->>
->> Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
->> ---
->>  .../bindings/arm/stm32/st,stm32-syscon.yaml        | 37 ++++++++++++++++++++--
->>  1 file changed, 34 insertions(+), 3 deletions(-)
->>
->> diff --git a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
->> index a559f8b03b84..b1fed82540f8 100644
->> --- a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
->> +++ b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
->> @@ -43,13 +43,19 @@ properties:
->>      const: 1
->>  
->>    "#size-cells":
->> -    const: 1
->> +    enum: [1, 2]
-> 
-> You have more than 2^32 worth of nvram? Use ranges to go from 2 
-> parent cells to 1 cell.
-
-Hi Rob
-
-right, i will use ranges.
-
-> 
->> +
->> +  ranges: true
->>  
->>  patternProperties:
->>    "^phy@2[48]00$":
->>      type: object
->>      $ref: /schemas/phy/st,stm32-usb2phy.yaml
->>  
->> +  "^nvram@[0-9a-f]+$":
->> +    type: object
->> +    $ref: /schemas/nvmem/st,stm32-tamp-nvram.yaml
->> +
->>  required:
->>    - compatible
->>    - reg
->> @@ -76,6 +82,9 @@ allOf:
->>                - st,stm32mp23-syscfg
->>                - st,stm32mp25-syscfg
->>      then:
->> +      properties:
->> +        "#size-cells":
->> +          const: 1
->>        required:
->>          - "#address-cells"
->>          - "#clock-cells"
->> @@ -84,11 +93,33 @@ allOf:
->>          - phy@2800
->>      else:
->>        properties:
->> -        '#address-cells': false
->>          '#clock-cells': false
->> -        '#size-cells': false
->>          phy@2400: false
->>          phy@2800: false
->> +  - if:
->> +      properties:
->> +        compatible:
->> +          not:
->> +            contains:
->> +              const: st,stm32-tamp
->> +    then:
->> +      properties:
->> +        ranges: false
-> 
-> Are the phy nodes MMIO? If so, then 'ranges' should have been present 
-> there.
-
-The registers are MMIO, but they belong to SYSCFG and the PHY driver reaches
-them only through the SYSCFG syscon regmap. ranges isn't required for the driver.
-
-Nevertheless, adding "ranges = <0x0 0x44230000 0x10000>" in syscfg' snode describes
-the hardware completely. If you prefer, i can add the ranges property ? 
-
-Let me know
-
-Thanks
-Patrice
-
-
-> 
-> Rob
+The flipside of course is that .S files that do require data objects in
+.text sections must emit those mapping symbols too, and the SHA-2 code
+fails to do so today. But there may be valid reasons for the compiler
+to mix code and data like this, and that should remain allowed.
 
 
