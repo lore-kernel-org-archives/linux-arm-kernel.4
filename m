@@ -2,184 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6043B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 17:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000BC606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 17:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sC0dEn7+;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jpGHGb9o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QmB5/ieZ;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aeQK/uc7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:CC:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=smD22C/+BTDma1eDTRrib/Ym/WcSYD2uIDVmnOq7H/Q=; b=sC0dEn7+CgNIAQzeZh9NkYtE3u
-	9iudglKW6cK/TwLiSsLKCPZSohRfS3TA0ogdXbLTWFoCh+uqE+dRa5NXwKRascAcysjCYH1BgZPRk
-	Fc0E/345Jt5mSYQVIW9dguqfE+SQWwdqdfFsT7whmvb8qi5TnjFgHY67kiiaxiZSlSu591SBocUrS
-	8eR5sVPkcVTNr+SSHVoOuB+OlDl1R5WXrklbeOx/S5NIX7EElLqkiPJsRr1Pj0bX+UexNnPbkb9kM
-	sKFYA/8qUZH6PXPEdz3fsOshZ77L9MGyUjqC3wBFnC60QBtBWRCH8UGLxZ4QtoUQDVKi6Grf7XV10
-	H5KN0MAA==;
+	bh=d8K4yASvk2IS4pN/ebh3/m/w0yNBRsL2uYpzlnXFPg4=; b=QmB5/ieZouQBLyW03Eyq6J3yr7
+	d/mFHktbHCTBYNzwxBsgINqeB8B8dQ0NkICTTBszxHpocFTsV75tmfNKCYokZPkbs4hvCYqCR8IvC
+	/HvB2jcektZ2wWC5kXyf3/TPoDYX52pexJ1y15KAwKwY7zDbhC2viTlUH8UvzNfz7+wwn0JYljvzX
+	o5gv250Wevi6gXwekAHY8nV4CDnqN66J+Y0wkapGDcQ2Iju2moevxnHr/WPljY3Rn8li163OHHSfB
+	nOJKj/5ggdkr5UoMJkS1AOqzbZVAOR+DzRErCfzIqFdi+l0dqkYFQLxNhX5IMLk6Up0kNhTcQePvz
+	NLOxF/Yw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdA15-00000008P2K-2Ny1;
-	Mon, 14 Dec 2026 17:39:15 +0000
-Received: from mgamail.intel.com ([198.175.65.21])
+	id 1xdAAD-00000008QB0-0pBM;
+	Mon, 14 Dec 2026 17:48:41 +0000
+Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdA10-00000008Oyb-3oOB
+	id 1xdAAA-00000008QAR-2QOP
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 17:39:14 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797269951; x=1828805951;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=smD22C/+BTDma1eDTRrib/Ym/WcSYD2uIDVmnOq7H/Q=;
-  b=jpGHGb9on8A1kjA7HeNbgmy3vDBj/LcwVLo9hxlwLCFrQOa1H6HU9yqH
-   A5vl7+J7/j0e8QrZG4DUV/c973Jh2+PKUlM1FIfjmFovThSx49elUprVf
-   LcxoggpXJZNuObB5121JAPyqnxpc303G3u9kFFkPlzcSsNV5YxO7uHfkm
-   9AK/6+gkpAkMpCuCYjGDEGR+3QX7Sxs4LB9UDRz3FEeSvZnWqYiY5EBOr
-   0soM01SowXfNj01rk3QSCrWF33GIqcd3f/T57uP6d/1Va+/XDqx/n2sLh
-   zdU4+2IZLq7rzzxEODhm507sWTmA75ZYL+A05r3wJ6QXf2EbXCbFGjjO8
-   Q==;
-X-CSE-ConnectionGUID: Tu+2i6eMSWmqqKjAE5p4vg==
-X-CSE-MsgGUID: 8C9a0wBAR3ONJxWJHJ58lg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6423912"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6423912"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 09:39:05 -0800
-X-CSE-ConnectionGUID: s29nKtYJT6yb17u7E9MypQ==
-X-CSE-MsgGUID: nsji0FB2RKSs/PqyGrcOng==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="18442514"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 09:39:05 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 09:39:05 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 09:39:05 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.24) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 09:39:04 -0800
+	Mon, 14 Dec 2026 17:48:39 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N4i9N6Tq8y6vhm9BfvQd/E6Uy4L+ywX87EaXvzF+3e/wHcTgjCyYi729EX+GULQUfB7nunGWJgb0snyM+nMygXGYd41bszetR1a0Sj82i/orA/89AnB3BsMDsrJULmhNFchpD24UhCxSUBYa1ASvwKRQ3gxOi/9cuje3gkmSzRvi21xJJt4MrNuvsxXXgt+9/DcSWtyIz+p+m8Lr1FNQBPYuQ6Rd6eIDJbSVaehPnuqMHmifbXTaAJ8RcQqLEvIGiIF3BbRlss/a0iunKRLbALfpSn0B6jhbd8tHuRN7vmXbCsj8kyBwiEYwYDwt4pxGxacb+Kx3tcbs02p7mwX7Zg==
+ b=D0z0wvvkoLaekCot2CYhEDnpnHOay7Xkc7QSYbWhA9x+CmgY4RVM9gS//CNc6+B+Z7fI0evS2e/6mSzEQoWlptRYhity7bWzbJpmb7RkHa3g9Ogg/7fj029YHMScJGCFrJ04XXfLEbUA8vtfeHClExDnnuqCeDbvedUlIYFm30CXv9vEpZ0Rs51A47ZhYItqRCoqDZg+LLN/uIeQEqllUxqKzCYPOv1IXBEYWy7kGiYq9rxddukpVJWQJ+UBIOzQrU+2JMhTOgemA/a1DmZ56qFyFihvziqrGK/+qr7e8/pX+rOnGB4tG6gUCgggp/KN4WQ7HY7fFHw6GzWK5ygw5w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=smD22C/+BTDma1eDTRrib/Ym/WcSYD2uIDVmnOq7H/Q=;
- b=fqGkxnJd5IKyHY9QdKROQlTnJTb6fsJgavN7ZE9v11XndkEVqL4i39TikrjQ82D1RhUuB25PcRUg9M5e2OAyODYhSyGGawWCYVUh4b8bPbdazLHaIvfZ0ynRJ0ljoHjrxhLoyQF+H4wVNG1YKpb3IbQ6KAi0Qo5z1AtuYMQ7PR0C8qpdIlJJGzFZCPD2Fk98AbffFwyjmY6O8ub5H0ZaweUJiThg0SjZ3aH5MpbRL5DOhUEEYtDoUm3/nB0J7eS6qP8Pi+uiD2PQ0zlO90cWxvqFG8NC6G7BYRNOCXJ3XW6vehRmbwTbxH9wlcQNpNd4xFhkWb2E+dCjwFVh5+uteA==
+ bh=d8K4yASvk2IS4pN/ebh3/m/w0yNBRsL2uYpzlnXFPg4=;
+ b=JLf6KVOAS45xeHbSOpWJUEomLZERifThZ70wQRsQCOrA81BVsaSCpo+S0Qrm7T6keTrrmAnnsn31Q0A2HpVWyD2KIqU5sSJF8GKbHqDhfvJmmIoWs5ISQM7zgIDTRlASkIotphvWSNG6Jj+ZzZBlMpKtyNiL4evsIR7FSjargdTyEdin6nkiYfT5Uy5fasmAtHblW8YusvEy6w5KsJCjK4GNdfgT8Jt8lBze24qjWt5JXGEMM0wsG8k/2jri7d7y34NYNZNodYX3rzgnD15eZcTRPEOsLF8Z082Do/D2F1oKn8ArqtRpo91wwN25XBnkoOADUmPOO5lE1dl5+U+4oQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=d8K4yASvk2IS4pN/ebh3/m/w0yNBRsL2uYpzlnXFPg4=;
+ b=aeQK/uc7AWiqXH8CO8gCUEYBHMo1nc12XiVCoEaxnlHxfD9Ul10M7Gorrqi6KEv6PYXCU9JjsNu/3KeI8yZjZEoGNdOeoQxoFH2NwJZROF5Mgnbe7P34gn/9LGYu//Ji9LO04FqGF8N8hUjysNYJc/vRxMhFjWsBnYXlM5R3/wZwW6wXAMO8WwpT1+ua9jZGKzBWgadsa+Ow0qcbpcDBacJZ/pq8xwhFpo3fNAbt8FWlk0XgvcWPMOmMH2Cq5kXKkCxIMUui2BCpHdaUbIisEU5p0XVYIDSpR4iidInFguW/HF8Fys7Li3dRqiPCw0lmWDMs4JtM1TsUOWeJY83dMQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by DS0PR11MB6400.namprd11.prod.outlook.com (2603:10b6:8:c7::6) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 14 Dec 2026 17:38:55 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 17:38:55 +0000
-Message-ID: <7ea32acd-7610-4f55-8be8-eface9fa7028@intel.com>
-Date: Mon, 14 Dec 2026 09:38:53 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
-To: Ben Horgan <ben.horgan@arm.com>, Ping Li <leeonion.muyu@gmail.com>,
-	<james.morse@arm.com>
-CC: <sashal@kernel.org>, <andre.przywara@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<fenghuay@nvidia.com>
-References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
- <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
- <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
- <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
- <f9cb20db-41a2-400d-bd41-15a05eadc1e2@intel.com>
- <977141e0-02cb-4be6-a413-aff13e9995cd@arm.com>
- <206ab69f-a1a9-4be8-8d52-b4c5ef1613ff@intel.com>
- <334735e8-6023-4115-8f31-f9965485c378@arm.com>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <334735e8-6023-4115-8f31-f9965485c378@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4P223CA0015.NAMP223.PROD.OUTLOOK.COM
- (2603:10b6:303:80::20) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM9PR04MB8570.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 17:48:34 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 17:48:33 +0000
+Date: Mon, 14 Dec 2026 11:48:27 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 5/9] dmaengine: arm-dma350: Query dma_cookie_status()
+ under vc.lock in d350_tx_status()
+Message-ID: <ayAr64b59oDSGx1V@SMW015318>
+References: <20261213165545.3432049-1-lee@kernel.org>
+ <20261213165545.3432049-6-lee@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213165545.3432049-6-lee@kernel.org>
+X-ClientProxiedBy: CPH0EPF000005EC.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::636) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB8570:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|DS0PR11MB6400:EE_
-X-MS-Office365-Filtering-Correlation-Id: a79999f2-8a6d-4b51-d7fc-08df5a092048
+client-request-id: 97126ff8-147e-4faf-bb69-9f6af90c2211
+request-id: 4fc05068-4ef3-4e9f-c707-08df5a0a7902
+X-MS-Office365-Filtering-Correlation-Id: 4fc05068-4ef3-4e9f-c707-08df5a0a7902
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|10067099003|261022105027099003|261102123227099003|261028144727099003|261022075727099003|261021121427099003|261026140227099003|261009223027099003|261026121527099003|260925022911599003|260925021911599003|11063799006|5023799004|4143699003|260925021311599003|56012099006|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: 1Lu7vWo19vI4v4YqK1av/pPsREQBJzOkuqbmorjTAYKwmqCmWC0t4hYFxch+n942Vilu3Bvp1bCtlYGQ61EbhKP6xZdCul5OJMWFs1qyN+2Pysk9kC4dmeoPkiRWFduDb9xo15U9lWoWso8ZQvzBGreSYQU6cC3fJZD0AqFcrXjUciXzbrG46Ykq0ur/+Ay0P7j/gQrYYSfDRftCUM9Fvbfl+lMbuDFu4DDZe19ySf0rttWdrZwLhjjjtoNDuinklv+9ZZGwl8eILC5Ku6ukJpjjhsFZRfhIlmVUmjI5YVo0uek8Mq4rWpf86aNBbkaXjj1n9/WPeIoFLltoYIgkvUk6VV6e7AvN04ZqUz9dfro+FLgLxy8qpQR6bAa0Qa40uHW0p6L10HXLT6KsdMx0Aaec+uueZwtsmRuvDkWYeuSJQgy6uepATPTgpFKVZkw8uQPXXXXlqSew/DtC7Pd4aj755P05gAo9vicTHQJY26RV5eC43ftuZDKfTXOYuHYcejQLUswLZF1JgaR01yVo+6GVkVckpGWxv2E3VWyz3k+lBRQsislEvmltGqfglD1Qdl1Wq+2t5+jjapsiX4/z0ZDWMDIAm2ytuL5C5yK8dwbeLiAcBWBa1Pg1/3ur8Wum
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(10067099003)(261022105027099003)(261102123227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261026140227099003)(261009223027099003)(261026121527099003)(260925022911599003)(260925021911599003)(11063799006)(5023799004)(4143699003)(260925021311599003)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|19092799006|1800799024|23010399003|366016|56012099006|11063799006|4143699003|261009223027099003|22082099003|18002099003|261102123227099003|261021123027099003|261021121427099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Tjfmmx5PJxPlwVqIe2o1rmvwPhZZ8ERK/3FWx3SagbFqyBq79Ir1n70kgMvGPmtogzu8OzEuoEi4uHFq/ZRs2MYOPORosxZV+WGWTk6z4uwDJEU3ckLCQFORqUCJ33r3OD6d4g5rBFV1XVzKWLPF1dwvwHRLgZoERpssNSzZ36mSSt9a0+K4EQoKHAk4BFKCGMz9bZHLpXlx9fi7Z03ilH4QpBykHfk5oLdpNSPc5urdkfQLQh3ojEV+ps9iOO42jB7rG1WnMqE2cQKKczrcELWzdDgzMKsRvF8rsDoiC75iHlV7D/+C3gj2Vkh07bdHPfhaujZAZYiIovPf4oegz115v0KTnofcr8joIHh1DrtC45/tZF1GnvFMcxXWULOWC0u0kK84BnASSyqTLPFBlameYYtduQCUe3ZqHgH3dLp7MLsWVWco+5Nke3xChjWHfsMz+ZYNh8lqls484AvBvOnJTU6SBQHCbj+4BlXadWc6FrU5I1C1DRCXCnavijr4iqsZCx3jLbVm8WV8IJGP9cCK/W0jojwZqcRK0Xd7M39c1gke6Ecq1l9+wC5nrOchqSCub/eR5PloUGti1g1SXb79lEJpMiSE0t9IMBcHNFs=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?d2dtSFlkNnJZYjBSOGs4d2VrRVFRYjR6MUJ4TmVvWXpVbVQvQ0R5NlIxSnQ4?=
- =?utf-8?B?YzJ3eEJuaWtDM1lxdTB2b3BhOXlSaWpxRkd2ckt6SmV4YWVWczczbWFIUERT?=
- =?utf-8?B?NjA2WWgyOUhDNm5aWUtXdXNrRHdaSnp1WUtpdjBYNktUK2tPQXd2VWpWM2lP?=
- =?utf-8?B?d2Mwd0FhTUp4dlBNcG44TmRtcWE1eDB3V1NwWmxIdWZPaklPUkUwNFVuaC80?=
- =?utf-8?B?Qkp3cE9MMTNLZjFQdCtHLzkzY1crOWhLQmhqUnBtM25WODFmVERUczVyQTBM?=
- =?utf-8?B?KzZEUGFEZ1VkYzVzTkpySVA5aG9DMGhmNVhFOUlUd3VrdmMwZUN2WkE3VS9U?=
- =?utf-8?B?amdFa3RtZ2VrSCtZdDh5YkU4SjIvbGpuRkNNeWlnV2Jtbm1mcWlhYlNvNVd2?=
- =?utf-8?B?V2R2aXcrR0VBYUp0cGRBeXFhWEhZMVo4RXQxQ0RFeEJVOSt3K2pGV3BCNEZi?=
- =?utf-8?B?NXhLQXBzbEZxMHRBVU1PVnNZVVBYN2FONzdibVE4U3JiYlFhWCt3MlQ4cnNO?=
- =?utf-8?B?RFF6N0sreUFRQW56RnA3Vk01d3RHSFpuZlordmt0eWtCUHhMTEdMNFpkODZx?=
- =?utf-8?B?VXMwV1JmcmJpNk10RW9IeUJJVEpVVEFxM2JnQ3oycVc4WmEveVhreExRRmRR?=
- =?utf-8?B?a2dycVhXU0V5bFg1ZEdPWWVzOFYyTnhsWkpQZXdWVUR6MXhqeUJtMlVkU3JJ?=
- =?utf-8?B?a1hKZHh6WVA5NG54TmpqYXRLSlVYM3NpTGt0Sk5yM0tOYnZhTjZtRTVtdGZK?=
- =?utf-8?B?akN1U1dkMUN6TEZEWnV6eTZ1T091bncrOURvVUVLV1pVSW1CeGEvMXpxdEk2?=
- =?utf-8?B?TjErdmNlU3k4VDFPVnFvZDVWd3Fadk5PZ3dpRitVME9yaThNQkwwVUNVQmNU?=
- =?utf-8?B?YWtVOUR0Si8yN00zWjMvVE1YOU5TSExuUitvZnRuZHBRZWkrT0FqUmRIdXJQ?=
- =?utf-8?B?bG1pc3JUcThtNkoxaXR6MFZGYjR6Ukg4djQxZUZEeWxhb3RnRDI2T0ozOVpH?=
- =?utf-8?B?dG51Ny9SVGhPY0h4NEF5NW0waktuZmN6QWN3WUcrc1BMTmZobVNWeFl6ZTQy?=
- =?utf-8?B?TXpJTGh4NzlRTEc2OVgrRGUwY2lOSC81cGUzVmc3ZHNzTThoU0QvclFVM09u?=
- =?utf-8?B?WVpRNTJXTjJhSFg3Z0lqSW5DYU9yb1dwQ0o2djZNS1pNMlhDcjJYTHRQY1lK?=
- =?utf-8?B?cE9FZk9Mc2hWYmpvSzZhaDMrZVBLRzN4VXZUUlloTkZqaXlxUG1pMEdnOVMr?=
- =?utf-8?B?TzhrblNZR0E3UFN6NmtydXB3TUU3bm9EYVpzZUhaMnM3aGpiak5FaUROeTBa?=
- =?utf-8?B?QjUrU2hWb29yN3lxNWhvM2tTNmluQVIyNm1KL1BScUxPV2J5WHRIQmkxNk9o?=
- =?utf-8?B?UXRMQ2hhWjFyN3FqR3VFeGdEVStJZkJnL3Z0S1I5V3VUYkhsM0pBaVZQUjg3?=
- =?utf-8?B?ckREWjdIQ3BIOGF5U3hhYm1iNnh0VWJUbFIwNXIwNjlHYWgvRmNyWDB4WHYy?=
- =?utf-8?B?SG5sQnAxZTNPbGZZL0ZWSXZrWWl5aDJQWFNLYzRQRldHUS9uRVZMUSs2RjVS?=
- =?utf-8?B?czBvMnN5ZFF5eVp5NVRhSzdFYldBMzdvTjdMZmptRkVnU1JFbnhDZU82MThW?=
- =?utf-8?B?Y2lvdkJCVWxEYW5EQnNZcjF5b0tEcFpLdHNFV0tWTG16allaMU15Rk5ablBW?=
- =?utf-8?B?di9OM3pzdXh3aCtIS0FiWWxxN2RHZXEyL2FWaEJ5QTJIczRLckdTL0RXakpn?=
- =?utf-8?B?L2ZQWEZLSnV6N2dzc2VvUno4RkhXcGsvWUVVSHdvM1ZSb09YU0FQYm9pMVVZ?=
- =?utf-8?B?N3A4K3VXYzA3TjdYcXdLYTZQdUlzdTBGdkFRZE40NXNUVnpQcERqZWhwNjNC?=
- =?utf-8?B?WERYVW5RZ29TbHU5U3lZTUcwOG5pWkFaYjFpeEs3MFgxOU05dXNvbStST3NK?=
- =?utf-8?B?bUFLejlOSUxTL1YvZTdDWktZZ0FJQ1IvbXRLUEs1cDkrOVFuOHVmSEM3WDN0?=
- =?utf-8?B?T3BVL1Y4d3ZZaW55WlRLa3pvQlJnZVBBV29Pdms4cVVzc1Q3Nm9uZUVpYVk3?=
- =?utf-8?B?VUVZUjErZW1NdUtjNUlWaS9qR3ByVmllWlgxL2pRMEpldHlua0g1NkZCRUN2?=
- =?utf-8?B?Z0p4Mno1ZWU4N1Q1RjJhM3p0ZGI4VXYycXhYbnpUU2J1c0xEdDV5UUQremRU?=
- =?utf-8?B?MmpRK0dwYkFTcm42TXNQQmswdnhYSnV3ZUhyeUVLRW5uN0lQZzIzWTRIWUxV?=
- =?utf-8?B?eWptZTNMRUtyVWhWT2VsUzQxM2VibGt3WVhCRVYzUUh4Yk5sUS81U2gxbTR1?=
- =?utf-8?B?dmw1YXZRNDNFdnhqanhMZmE4Mno1L1hpYThnK1lGZVdVWnNyeXMvekpNa09F?=
- =?utf-8?Q?2urAmNDfDQa7AZIs=3D?=
-X-Exchange-RoutingPolicyChecked: jnn1TntkINMldoEuICu0y3HI/e7aqaFOwlFR4+0Embu2y73X6gyc4hXg/rB226EY6WmcGchZLIP56Hl5FboKst2kCKxVGIYT6G2gINX88kmP4TUu6g6kxTt7nKr4mcqiGAP/YaQhawXUHB/ghvoAP9XsFWYVyJy1YJ2smUwT5LL2gQKiLRSYnTVRdxrpn2GUBTWEoCPL7R9WrBY6juy44iak7QZPQ2y+5bcbpQtCwQbJx8EThQvuBswhn9FLlT7n1umSQF7Q+Vuw8bVaN3m2KQR0Z8oUZgfjUw06IQNWrI9fYUNIrAR/ZUs3SgK9pJQwGXwXah6K3SYvDsAJ23FK4A==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a79999f2-8a6d-4b51-d7fc-08df5a092048
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2eMV+z0XUmzDE1Gn1XDxnvUQYN3xg1fvUiYbVqIsjDYgsaqrvi+ZXqIzLJ5b?=
+ =?us-ascii?Q?TBsYbOCN5JY3GlL6aMSbXIpK3JfuqahrszAVC207z188AFh6kyskw6dOFRtR?=
+ =?us-ascii?Q?9PWRdwykEdKjJnTaIhuamrW0cQkOcpiMoqWIKk3wCWDQUCANMPm0x/6Ote7N?=
+ =?us-ascii?Q?mGZf2IodG5oiQtRIH5UZ2pCROiUNPlVh7oMU0TlZlqhoJ5aGYvQCIzifGHkC?=
+ =?us-ascii?Q?m21wuU8jYtE3+09ht98v9kA/wqiJFVH03R9Mrzopw0aaXgqpnctgIsoq7Ekz?=
+ =?us-ascii?Q?rMoRS849sKdjmx7GHNDCvPWC9KuySMBabb1um2qXFxV0y9YFpkW00fQpDUZB?=
+ =?us-ascii?Q?58KbMMzF6YyxJlfEoyvig5UpDymW60zkzfV7cNlbagklyDelTHYoL0ty/krW?=
+ =?us-ascii?Q?IAJ1kgRSUZDVN0oMSSwyB+yDEhoPjF+N2lhkFYXO8bg6mFwVftSbeh0qJqEN?=
+ =?us-ascii?Q?izw+gm0nBIdT/ClXSSBd/9jjok3bpfqp5W6B0TqKe4It0NwZOcb9Lw/2601B?=
+ =?us-ascii?Q?gxE21k1HRuwlYrB9cwb3h9ARmYn352vhzOKcdoXpxoyIQb61CtTsoSkAQdyn?=
+ =?us-ascii?Q?kAoSMFd3AmDFJZ6TgtlaF8AzqUsciuQrwcNHeF7+N5fczvpm/lTVdNXEitc/?=
+ =?us-ascii?Q?O75DOy+jJtt6tgLXreDlIom3ky3h40TjXXoRUlKkLnYyozy33vZ1wpW1SHUj?=
+ =?us-ascii?Q?WXiRZRzX9U+zNSREwYx5FiRw4qleuAqZqGWslGiG0GujUsVt6Qfl06jejoDk?=
+ =?us-ascii?Q?PaGY2gCWOqBjKorlP/1Yyf/lS/qj2BxVFzrAFqQ49WqlWjKq2v90AIR2vXpd?=
+ =?us-ascii?Q?K8sIjNIGg+zSN3qtIFGtAbti4uuobCf6nw4hoYFyUm4BL2/ttQSrJcP7yxYX?=
+ =?us-ascii?Q?RDxkje77rZUpKWlnU11CjZlZXp/TmOz7Lki5EuHwqLJJgqVxQxJozxB4olBx?=
+ =?us-ascii?Q?EDwp6L/GMJ/mWQOnSinzGSfgyHa/brxcPrimo4Kj9vBxNyX/C9BKMe55QvT5?=
+ =?us-ascii?Q?GzrpI4kHhwu8D8+sbmUiDyIqSPKnXZjTnBVmY1IYaJtkzAjC3NrJSO4o5fF9?=
+ =?us-ascii?Q?pCIKOjrTkeDSL2bw5/CFxcG/D+BZd301t2qmTpOO2zht+a7naM5pIDH+raL4?=
+ =?us-ascii?Q?eh7jwaEURan66nnCtDpjXYMjjraModfb4qKpyUph47V/I9vx29InZiHSM012?=
+ =?us-ascii?Q?GzczgnFVxMcRyMjtIC5oLmHDI4W7HVPFPuAC8ckvZ4arY0l74I4ihHQjbkl0?=
+ =?us-ascii?Q?iqv9u9vPIbwOEOO0Spd5dZimlIVYhhxJ9GCu9lGZYBSgEj0kdD7SELbOtoWh?=
+ =?us-ascii?Q?ueStog6d9Ov4RvYz/415jTt2NOH9DlAe4z0e8dsgj6eQm9O9NEB2r6/L06CL?=
+ =?us-ascii?Q?poIw4WFSKZeBPtlRuFjjZjiYDijen3w6rz/zlK0AJAXpr090XsGNuoCtL1kE?=
+ =?us-ascii?Q?3UXokherpxjsZ/gFpCvt7Nfjy8cUaTf/n+uoP5rVJV6CgHAWS9IokWsdtVx1?=
+ =?us-ascii?Q?xl3vPagCf24QBO5rpaMiIdYR6WTmxmAet6XqJS54omXYRKmKreKdOWFn8LyT?=
+ =?us-ascii?Q?+pIscJ3ALMelzzcKHHiqbMqnnxKK69wdPqZKz5bTO4+1imNmnVn3sqLLNBaO?=
+ =?us-ascii?Q?XSG+cB8fzmJQDrQOBDLcFYcGdHn0hurvQGwxjVnzT47/tWqsmFrADv7/ulU1?=
+ =?us-ascii?Q?IlshczKnU6EPaeT4U1aRh7m8869hxz0UVtLL9av8gjQRm7diPb9nW6RhkOHq?=
+ =?us-ascii?Q?rdqVYqTdseRY+nFy33//KsC3cTWyNWD+dAZAtnG9NmeqFoXocSVv?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4fc05068-4ef3-4e9f-c707-08df5a0a7902
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:38:55.4480
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:48:33.8387
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: szjHTBg1RZuet0+GeN0FjvBKeBbeuB5X9s2FRbC9iSkRVyDSpNlnfUgWQOnSxTyj0Vrxp82U9KcrtNhhvq8r+MHT44GIodrmZ7hjNGYTQHU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB6400
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: weRSWzbgWF7/l2cdiSwMQeou4Nnw4rscigLSeLWHibYdtRAEcl3h2E/ckAbfnosO+09LJFrZH/Xm+j4/R/iFJpzYRFI+GZ8fq/JJzymu3RZgUEfTfoPAIvJJG4gu+ibs
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8570
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_093911_238845_A0615394 
-X-CRM114-Status: GOOD (  26.40  )
-X-Spam-Score: -6.0 (------)
+X-CRM114-CacheID: sfid-20261214_094838_653684_B1471018 
+X-CRM114-Status: GOOD (  14.51  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -190,177 +141,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ben,
+On Sun, Dec 13, 2026 at 04:54:45PM +0000, Lee Jones wrote:
+> Calling dma_cookie_status() before acquiring dch->vc.lock in
+> d350_tx_status() races with d350_irq() completing the active descriptor
+> and starting the next queued transfer, causing d350_tx_status() to
+> observe a stale DMA_IN_PROGRESS status and falsely return DMA_ERROR.
+>
+> Move the dma_cookie_status() call inside the dch->vc.lock critical
+> section.
+>
+> Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
+> Closes: https://sashiko.dev/#/bug/linux-524816d7-ed1c-4f2b-b4c3-65a7e8bb45a3
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
 
-On 12/14/26 6:36 AM, Ben Horgan wrote:
-> On 09/12/2026 16:34, Reinette Chatre wrote:
->> On 12/9/26 2:24 AM, Ben Horgan wrote:
->>> On 08/12/2026 21:34, Reinette Chatre wrote:
->>>> On 12/8/26 11:17 AM, Ben Horgan wrote:
->>>>> On 08/12/2026 17:45, Reinette Chatre wrote:
->>>>>> On 12/8/26 8:52 AM, Ben Horgan wrote:
->>>>>>> On 22/10/2026 07:23, Ping Li wrote:
->>>>>>>> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
->>>>>>>> taken, but every other failure path of mpam_mon_sel_lock() returns
->>>>>>>> -EIO.
->>>>>>>>
->>>>>>>> Encode the error with ERR_PTR(-EIO) in the guard class, so that
->>>>>>>> ACQUIRE_ERR() reports -EIO as well.
->>>>>>>>
->>>>>>>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
->>>>>>>> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
->>>>>>>
->>>>>>> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
->>>>>>> the commit message to include a possible user visible effect where resctrl treats unknown errors as
->>>>>>> success on monitor read.
->>>>>>
->>>>>> EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
->>>>>> "Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
->>>>>> that indicates something that can recover. 
->>>>>
->>>>> The mon_sel_lock can only fail to be taken if the MPAM-Fb interface is being used and the call is in a non-preemptible
->>>>> context. This should never happen in the existing code but the error is returned to be defensive against the callers
->>>>> being changed or a new interface to MPAM being added. There was previously some consideration of using a perf interface
->>>>> which would likely fail the check.
->>>>>
->>>>> Given this do you still think a error other than -EIO should be returned for mon_sel_lock failure? If this is thought of
->>>>> as being called from an invalid context then -EINVAL makes sense but if its thought of as broken code maybe -EIO is ok.
->>>>
->>>> If I read it right this patch modifies the mon_sel_lock guard (ACQUIRE(mon_sel_lock, ...))
->>>> but I do not see how it reaches rdtgroup_mondata_show(). From what I can tell the
->>>> monitor reading code (mpam_msmon_read() -> _msmon_read() -> __ris_msmon_read())
->>>> calls mpam_mon_sel_lock() directly and __ris_msmon_read() sets m->err = -EIO if 
->>>> mpam_mon_sel_lock() fails.
->>>
->>> A human hallucination I'm afraid. The ACQUIRE() is only used in mpam_save_mbwu_state() and mpam_ris_hw_probe_csu_nrdy()
->>> which don't return to resctrl.
->>
->> Only until a series of MPAM consistency changes that switch mpam_mon_sel_lock() within
->> __ris_msmon_read() to the ACQUIRE(). This patch indeed prevents the resctrl filesystem
->> impact side effect that such MPAM change may trip over.
->>
->> ...
->>
->>>>> Is there a reason that resctrl treats unknown error codes on monitor reads the same way as success? Would you consider
->>>>> letting unknown error codes just return 'Error'?
->>>>>
->>>> I am not aware of a specific reason, I suspect the handling is just focused on what
->>>> x86 was known to support at the time this was implemented.
->>>>
->>>> Returning "Error" for an unknown error code sounds fair. That should not make the architecture's
->>>> choice of error code matter less though. The text displayed to user space is the only indication
->>>> of error encountered by the architecture while the syscall returns the resctrl filesystem error.
->>>> The architecture should thus ideally continue to pick an error code that maps to documented 
->>>> meaning that fits best, more can surely be added.
->>>
->>> Understood.
->>>
->>> One other thing is I noticed about errors is that the mon_event_count() discards errors when reading monitor for a
->>> control group which is fine if it's for new counters that are effectively zero, as per the comment. However, if an MPAM
->>> error interrupt or MPAM-Fb transport failure happens during mon_event_count() then the counters returning an error are
->>> unlikely to be effectively zero and the value shown to the user may be lower than the previous value.
->>
->> Stepping back just to ensure we are talking about the same thing ...
->>
->> mon_event_count() returns the event count of one domain belonging to a resource group.
->> For a MON group mon_event_count() returns the current value of the event for all tasks
->> in the MON group. For a CTRL_MON group mon_event_count() returns the sum of the event
->> values for all tasks in the CTRL_MON group _and_ all tasks of all MON groups associated
->> with the CTRL_MON group.
->>
->> When reading the event of a CTRL_MON group without any MON group then only the CTRL_MON's
->> event is read and no error is discarded.
->>
->> When reading the event of a CTRL_MON group with MON group(s) then resctrl returns
->> success if _any_ of the groups return data. In such scenario only the successful reads
->> contribute to the cumulative count though. Are you seeing different behavior?
->>
->> I do not believe resctrl uses a count when resctrl_arch_rmid_read() returns an error.
->> To handle errors resctrl uses the pattern found in __mon_event_count() and 
->> __l3_mon_event_count():
->>
->> 	rr->err = resctrl_arch_rmid_read(rr->r, rr->hdr, closid, rmid
->> 					 rr->evt->evtid, rr->evt->arch_priv,
->> 					 &tval, rr->arch_mon_ctx);
->> 	if (rr->err)
->> 		return rr->err;
->>
->> 	rr->val += tval;
->> 	
->> Above should result in cumulative counts only using the results from successful reads.
-> 
-> This is all correct.
-> 
-> Let me try and rephrase and expand.
-> 
-> If resctrl_arch_rmid_read() fails then the user won't know and may be shown a misleading value.
-> Consider a CTRL_MON group with one child MON group. If the the CTRL_MON and the MON group have roughly the same
-> occupancy then reading llc_occupancy for the CTRL_MON group will succeed but show a value about half that of what is
-> expected with no indication that it is inaccurate. I would contend that in this case it would be better to return
-> "Error" to the user rather than a wrong value. For memory bandwidth counters the values could be seen to go backwards.
-> 
-> If there are cases where the architecture code returns an error on reading counters but the counters are know to be new
-> enough that they could be treated as 0 then the architecture code could be changed to just return 0. (I thought this was
-> what was going on with RMID_VAL_UNAVAIL but I'm not that sure.)
-> 
-> Essentially, my query is why does mon_event_count() discard errors when any read succeeds and should this be changed?
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-mon_event_count() used to return error when any read fails but that was changed in
-
-	064855a69003 ("x86/resctrl: Fix default monitoring groups reporting")
-
-Now that I understand AMD's counters a bit better I think there are a
-couple of things going on that the changelog of that fix does not capture.
-
-As written the changelog presents the issue as resctrl behavior without mentioning
-how AMD's counter management is involved. I cannot recall if the issue with AMD
-counter management, and the subsequent fix with ABMC, was public at that time.
-This is important since the issue described in the changelog is not actually possible
-with resctrl behavior since resctrl always reads the counters when a new monitor group
-is created so if a counter always returns "Unavailable" on first read then that should
-be invisible to user space.
-
-The actual issue is now clear to me after the discussions ([1]) around
-	7782a6a8dfc0 ("x86,fs/resctrl: Keep mbm_assign_mode in default mode at boot")
-
-The actual problem is that AMD's counters can often return "Unavailable", unrelated to the
-first monitor group creation. 
-
-I speculate that for AMD returning success when any counter read returns "Unavailable"
-is "ok" since it reflects that the RMID has not been counted. This is not completely accurate
-though since it may have been counted for some time, but those counts are lost anyway
-by the time the event returns "Unavailable".
-
-Whether we can change this back to resctrl returning an error when any read fails is
-not clear to me. The original bug report behind 064855a69003 shows how the issue is
-encountered with the default behavior of the pqos utility:
-
-	https://bugzilla.kernel.org/show_bug.cgi?id=213311
-
-This same default pqos behavior is what is behind 7782a6a8dfc0. pqos has issues with supporting
-events returning text values. I assume this is because pqos initially targeted Intel hardware
-where this is not possible. pqos team is aware of at least the issues described in
-7782a6a8dfc0.
-
-How resctrl should return errors to appease pqos is contentious ([1]). Please see the
-changelog of 
-	7782a6a8dfc0 ("x86,fs/resctrl: Keep mbm_assign_mode in default mode at boot")
-for some details about what needs to be considered. You can also consider the pqos
-bug 
-
-	https://github.com/intel/intel-cmt-cat/issues/311
-
-created in support of 7782a6a8dfc0.
-
-Reinette
-
-[1] https://lore.kernel.org/all/8cb66e18e32e4087a9712c1e68ee6da614efe244.1784322818.git.babu.moger@amd.com/
+>
+> v2 => v3:
+>  - Rebase onto latest linux-next (no functional change)
+>
+>  drivers/dma/arm-dma350.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+>
+> diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+> index 9bef78c2df81..9166ad65ddff 100644
+> --- a/drivers/dma/arm-dma350.c
+> +++ b/drivers/dma/arm-dma350.c
+> @@ -381,9 +381,8 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
+>  	unsigned long flags;
+>  	u32 residue = 0;
+>
+> +	spin_lock_irqsave(&dch->vc.lock, flags);
+>  	status = dma_cookie_status(chan, cookie, state);
+> -
+> -	spin_lock_irqsave(&dch->vc.lock, flags);
+>  	if (cookie == dch->cookie) {
+>  		status = dch->status;
+>  		if (status == DMA_IN_PROGRESS || status == DMA_PAUSED)
+> --
+> 2.56.1.987.g2ec0ab4260-goog
+>
 
