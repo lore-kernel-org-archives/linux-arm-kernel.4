@@ -2,72 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1AD606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:00:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C041606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bYkJK0MX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBI1vfZl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rYbcDXAz;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kYw9Tcux
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WCtF7+QIKMX/OEfjJ/EI9t1yJ9/PUIRL963QkuSgMtE=; b=bYkJK0MX6XFmbMXxmVoX+7T3oY
-	PTeDMdR9Ba0iVOCY2D37MSyZFYeawQwxQ4nXbw2+adWhIjusOeCloyOrEQLos5B5YoK05yAhQD6k4
-	AVtYYbnNhrLAWEfuv83yK5jrhszecTExPYz6T1IoDaUxgWqqz8LpyqYTZbcD+PQ3Djzb+yvqNegMU
-	DRIhHzs0SOaAwn9oER7Rz3XjASIl0w/0ge8bHkvS6fqkPk/RagG+YXXWTwWGAY4erHrjhavJb7BaS
-	V7emcAv/buewJ5ssXuIeMRmK9KnwDUJMI322vahKHziWB60fYsSAQtXP3Lb9IJLFbH1a7dTjceBH1
-	/guiuWyw==;
+	bh=7M02CweA3gzVtXX9zxgH3iiXfqfPFHvFU3RYxRUibW8=; b=rYbcDXAzld8AZP2OFAMrysxeHC
+	E3Otrg6ch5ymbYus5kAOQgCOR0WlIbVi5r3uyjHa4i4nvJ2S9XjHFQA91GIoD20KpjqfIuY1zyYJu
+	xj+qtclp3M3pK+9Cw5RG0kxvOk0N9tDuqo4i6ssts6xMYVvMEn9YD1EAlqGLm/thKm+LPgRfivuAb
+	IkwXDyQHjRqIVoKIoO4tyuQ2Xh7k+bD4XDvaQTlAjoQvUhA3s17NPISiFNg1jIE7ryo6dstePmSRx
+	xpMY1UWdU9me9HL4Z6l6nr04scRiegy+7DtqjfVPh6piOkrWjnqfdbEDUK8yJ9R0x7Ix1dMQfwJEs
+	oH+mpM6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5fh-00000007ZmN-2hgP;
-	Mon, 14 Dec 2026 13:00:53 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd5hk-00000007Zzt-03XU;
+	Mon, 14 Dec 2026 13:03:00 +0000
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5fg-00000007ZmB-2uG7;
-	Mon, 14 Dec 2026 13:00:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 155FA6190A;
-	Mon, 14 Dec 2026 13:00:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60D2E1F00936;
-	Mon, 14 Dec 2026 13:00:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253251;
-	bh=WCtF7+QIKMX/OEfjJ/EI9t1yJ9/PUIRL963QkuSgMtE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YBI1vfZli9VoXKCAo95zv8eovAukA9Kf6Tf1OcR5EQCsVy5Ov5+H3Yd1sXLZPwVrT
-	 mzWaiXRcXPnhFmagfSMyRgSxiMierOMxCp481BmdpZmMKtnyQF6CzZTnDTRf4bq9qk
-	 WGSUMM/OFO/sqZjkgHg1ecm9hgcQKXlbqZ+NyG7CKCTKHJrWGNwOzE//XQbyf3hRbf
-	 nGe/fmc0IsbrxByLgG/5TWT6l1IzZRXMe/f64EeeH432NrwpAc1Dm4sre04aH/k7S2
-	 iHenpPyz1eAI5yMk/qSK2zjaArNiJ/A2zylWeRRNV6AT4rsy035muD3PEklt5vuUsT
-	 2Iz9s18whvZOQ==
-Date: Mon, 14 Dec 2026 13:00:45 +0000
-From: Mark Brown <broonie@kernel.org>
-To: venkat.yadlapati@yahoo.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jiaxin Yu <jiaxin.yu@mediatek.com>,
-	Shane Chien <shane.chien@mediatek.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 00/11] ASoC: mediatek: Add MT6983 audio
-Message-ID: <140eab7e-5d69-468e-9216-a0c86bcd671e@sirena.org.uk>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+	id 1xd5hh-00000007ZzY-3Evc
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 13:02:59 +0000
+Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f03eeda984so18187425ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 05:02:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797253377; x=1797858177; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7M02CweA3gzVtXX9zxgH3iiXfqfPFHvFU3RYxRUibW8=;
+        b=kYw9TcuxU63RaaAQW16t0vXAJ+UBkb9Dqrdt0gF0+G9Nt1DvKq1feLO4UHaJX5QEKD
+         Rm+6V0GJbugH+4fV8W+h6AzPR2tMKRhy4VNOPX/Xw1MUOwl4XzTYloT8/wXul5uVAr/K
+         KEROSwL7JBQsGirj76agtfEpwrjV+/mTSmOeGMdWAsUn8q0iEmTmtekmUDg+cHevumJS
+         izmAVTiK2Nner7MRlJdvtZPCtOVNjhiRmwqci2llxYynYTUzZJwLXGvPeUqQ1KtUsSVU
+         XWdwRxFFg7YAEhytIDhvORJ+D2iwmxu+eIijOVZyiqK3oS7319r+/6mYFM26gPalMVny
+         n7rA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797253377; x=1797858177;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7M02CweA3gzVtXX9zxgH3iiXfqfPFHvFU3RYxRUibW8=;
+        b=U06fpXdCklPztRSb/Vm+EN+Bgw04gHxHmxJq4fJPrHyvAdRgXa9IFobAfDwgLlIO+e
+         ms60G2KPJBIyfXTGDlcJDcE7XeG7pkYoT4CJetNE4KmxKDuH1dMT7WFexuHhCtwXPiso
+         /Yig9mQHD2G7i2XKrDgxIOM85LY6uIWIidD7QCfR4wZibTm/9rRipARldshSe+61kvYw
+         LZN4jS6vlNDcenknC05momq1Hj9cbKuVic/BFPOR9IgkTLJJpoOX+RQAtYF8cSUhWSmg
+         /jn6xpHSeayd79KQsJ/ozqsI8t3kMLVDoXX/G7wRmNie4NrkyyYpV2ddl+5eBjCKSSUI
+         8msQ==
+X-Forwarded-Encrypted: i=1; AL+hErFur+nBiVJ0gSBfe3VJEHTZ56WZakk9Zf6NpVFGqfSg+OzA2YzVJq5rfo0zsN7pTVvn4t8/guUIyFNAoxJuDwtK@lists.infradead.org
+X-Gm-Message-State: AB4q+uG0W2lYCj7glLF1Y9JBY0ZChlU3f74loZwpHkcfpnRQIlBPO07r
+	AujGPckxaNCbO/Q1UBZL7TZIZayGDhn/JVTMAy4yEIDa44mhUfpockeb+1ApcgKt
+X-Gm-Gg: AZFdTZd1sJIApj03sue+3xZkGks/+G32787LDgKGHEoa6N0JvAvhFeleftsPfFsQRZD
+	TyFaCzeE8765ASsmz+30t5QMruw+0k3p8GsH/EW+GM3LaDeNu2XkBAWX5mVcOFE47ZhMNADoXdS
+	Rkqj5laCTLBCSSELnDzdMYb2rPbloFC5gU3ZF/FVaW4F0GFI65nu/w7BiXniwH1IycihukBWWGn
+	UsCmbeVZv5ei7raOSxOgOFRSi9VhdW+KujYI0yXudpZEw2eSeqRff+rJRegsdTav0kSWJMcW66w
+	Fuoq8k6pvZrsZWxjezzxWdbqPk2HgpVi/1bL/ZhqsBCDS0U5L5ImIwtQQMi9ojpNN6LnpMfRo9e
+	/H3FLZFmbl18QDjNxJXQDez+QALRsET8q647YCwIhaxuRn40aeo/lnvX36IUrmWZeDI97P4kFZY
+	CQwJT6/4YyJRoUW441VBqrqLZDv7NTRSp7P1u98ZBVjQOz4azTMeKxTIpe+gO2HwM6tUN09cwtR
+	IppooA4tFnGBRoT5ya6e/RxS9SegP0U1oodHWhxl2wENQBYAAORyKSdkBDo5mo35Dw/uMbFSSK8
+	OZjGbY6AQnXMOVxAZbsDuRlPCbI=
+X-Received: by 2002:a17:903:3da6:b0:2ed:2b43:483c with SMTP id d9443c01a7336-2f4a92da396mr38187265ad.38.1797253376479;
+        Mon, 14 Dec 2026 05:02:56 -0800 (PST)
+Received: from [127.0.1.1] ([182.220.65.167])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.02.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 05:02:56 -0800 (PST)
+From: Chanho Park <parkch98@gmail.com>
+Subject: [PATCH 0/6] scsi: ufs: exynos: Fix ExynosAutoV9 link setup and
+ clock gating
+Date: Mon, 14 Dec 2026 22:02:45 +0900
+Message-Id: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="VwPeQZtk5Wal3/fn"
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-X-Cookie: You buttered your bread, now lie in it.
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPXoH2sC/yXMMQ6DMAxA0asgz7XkBIREr1J1CGDAHZIqThAIc
+ XdCO77h/wOUo7DCszog8ioqwReYRwXD4vzMKGMxWLKtsaZB3nYf1OUU1g7zpLgETUi1Y6oNNZY
+ 6KO038iTb7/t6/625//CQ7hmc5wUqobJ5eQAAAA==
+X-Change-ID: 20261214-exynosautov9-ufs-host-03ae03104209
+To: Alim Akhtar <alim.akhtar@samsung.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: Peter Griffin <peter.griffin@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Bart Van Assche <bvanassche@acm.org>, 
+ linux-scsi@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Chanho Park <parkch98@gmail.com>
+X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_050257_827218_10685C57 
+X-CRM114-Status: UNSURE (   8.51  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,39 +110,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On ExynosAutoV9, five local DME writes fail during boot. The first
+link startup also skips PCS programming because the driver has yet
+to read the lane counts. At shutdown, accessing HCI_CLKSTOP_CTRL
+after the core clock stops can hang the system.
 
---VwPeQZtk5Wal3/fn
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Program the UniPro clock period over APB and skip the unsupported
+RX sync mask sequence. Read the lane counts before PCS setup and
+use the standard RX selectors. Gate and ungate the internal HCI
+clocks while the core clock is running.
 
-On Sun, Dec 13, 2026 at 02:04:44PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> Audio for the MediaTek MT6983 (Dimensity 9000), on the OnePlus Pad: four
-> TFA9874 speaker amplifiers on the enhanced TDM output, and the analog
-> microphone through the MT6338 codec over MTKAIF.
+Track PHY initialization and power references separately in the
+Exynos host driver. Serialize reference changes during suspend and
+link recovery, and protect the PCS override across all lanes.
 
-This doesn't apply against current code, please check and resend.
+---
+Chanho Park (6):
+      scsi: ufs: exynos: Program the Auto v9 UniPro clock period via APB
+      scsi: ufs: exynos: Read lane counts before Auto v9 PCS setup
+      scsi: ufs: exynos: Skip RX sync mask programming on Auto v9
+      scsi: ufs: exynos: Gate Auto v9 HCI clocks while the core clock runs
+      scsi: ufs: exynos: Track the PHY references held by each host
+      scsi: ufs: exynos: Fix Auto v9 PCS lane programming
 
---VwPeQZtk5Wal3/fn
-Content-Type: application/pgp-signature; name="signature.asc"
+ drivers/ufs/host/ufs-exynos.c | 285 ++++++++++++++++++++++++++++++------------
+ drivers/ufs/host/ufs-exynos.h |   8 ++
+ 2 files changed, 212 insertions(+), 81 deletions(-)
+---
+base-commit: 4ff20abe28d65a0c52f0b280008fcfb93c3ee2b2
+change-id: 20261214-exynosautov9-ufs-host-03ae03104209
 
------BEGIN PGP SIGNATURE-----
+Best regards,
+--  
+Chanho Park <parkch98@gmail.com>
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf6HwACgkQJNaLcl1U
-h9DbyQf+MnuP6JnvU1aUkFnDTAEQlstEc5eZEM83DvIdvoZNzB9q6rACPKJXebGj
-NfEX9JWpb71Csetcm16isiDLovjth1ycDWv3CutTyHvkkXwh6PI5m7Llih071Mun
-/lNb81zd0M9YljondvCiiTlU+7MEZ6+IskR0c5zHzL9B+TB6rsYl+bQnMkvIIHin
-J1fRGXbu1tqwp8pUOGBwaEK7FJT6mhctPzRRRrh1p0eBrGzcoKoMqH0v8SkVR1V8
-NtTGepex2ybuslwgZSPXc4mp+2mGxuNgp/0JbcVjpY/ARKN9IBPtDpL5lSBNB6Cn
-LJnO2z8YZUFf16Z8n1kWA/llonnZUA==
-=Cqc+
------END PGP SIGNATURE-----
-
---VwPeQZtk5Wal3/fn--
 
