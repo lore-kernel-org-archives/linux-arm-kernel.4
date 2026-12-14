@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFF5606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330DB606A69E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W16Tzwvk;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VgEBqYWL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oQkbJaLL;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SzEEBrC0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,54 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=u0dL3RBnxVayc0f5pj7Tvvuvg+4z/FiqMq5RtvaBhkA=; b=W16TzwvkjxezvrsJySJQ2ig6cP
-	bPfyMOYgUdy8MUBbeFqW2lLfGiX0xHwbkOJvXXo/sHrE1PuQBwIYj4UzKDoVGLyByxMRA4CdaTGn5
-	AU29QiHkDqeJAf4oIy0sbTVQJqlSut6xlSjFppFhnhftvEKoYM8atY+2qrZjXat012RQ/+xTPDbw0
-	wCRa2JMfvL9AaCaMRmFpLa/yJG9ObUD2xVuZKTyw4jF6UAlNAA1vgMeB2AifjvLruxPC6BcpaZSqM
-	stQsrHgi2fDHdJiBba12ynonvPrP1rXSh7qmDaid0M/Y7sb/k43Z35b6viuR+ERUiTHUunNMnolKQ
-	w6IPekWQ==;
+	bh=ttfeuRUXT1SGo2ezO9Z+4lm5Vpb69FqizA1HKMs02qI=; b=oQkbJaLLBsV6+5c0ouGKdJysQ8
+	1+ZBRAqSw5Puu61Sm9//BWJx0JSLCwv+6lJCCaY3c5B0GzU0uMZdZIkurBCpSMW6lD19TYpnhZ71D
+	lBaPGzhJOsArW3pWUja6Ak5zUsNOA4VUY2NyjSTVOhbImiGUJmAOLuZkW6byFGlfKGNl0fc4jRSFm
+	CibFarRWPGPeNG5nuis8fFer0+njCr0oZk5Ftod0VG4igbh4X1TY/CEXDZAjdHkcnKQ24oxJOhHUl
+	XPLquktfcT5v12LbMupnlTKffm6lRNiUJjMRTsDlvmdUB9qzuC99cDQm5IiitsKP8lcLPmp8Y7c5j
+	JXbG/AOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1Qj-00000006gTi-2Pmi;
-	Mon, 14 Dec 2026 08:29:09 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xd1Qp-00000006gYh-2pdc;
+	Mon, 14 Dec 2026 08:29:15 +0000
+Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1Qd-00000006gOJ-1nSw
+	id 1xd1Qj-00000006gTA-3o3s
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 08:29:08 +0000
+	Mon, 14 Dec 2026 08:29:11 +0000
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3818ba;
-	Mon, 14 Dec 2026 16:28:56 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d383f94;
+	Mon, 14 Dec 2026 16:29:06 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Alexey Charkov <alchark@gmail.com>,
+To: Lukasz Luba <lukasz.luba@arm.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Helge Deller <deller@gmx.de>,
-	linux-fbdev@vger.kernel.org
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-pm@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
 	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the IRQ
-Date: Mon, 14 Dec 2026 16:28:56 +0800
-Message-ID: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] memory: exynos5422-dmc: set up devfreq before requesting IRQs
+Date: Mon, 14 Dec 2026 16:29:06 +0800
+Message-ID: <20261214082906.2496971-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab50e303a1kunm8d6f18641901f4
+X-HM-Tid: 0aa273ab77a103a1kunm92d7e29719022c
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGBoeVhhOTU5CGB5OQkMdTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTUIfVk0YGBlKS0MZThpDSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=VgEBqYWLpLTulG9jM2X7DaHWUGFHSmBczkvn1dnJIUW3oOjHPIIO5jLAbSPKMSGMONVVKacP6NYqWEa8o3OmyTEb3V+1E4xJMxpWWbN1jO9Hwxxk6rQ+XFxJ9wgnMr9Kp9ZtneowhkE2Lg8rhbcY55GSkAEZ6zEAueX5lUTZ1O0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=u0dL3RBnxVayc0f5pj7Tvvuvg+4z/FiqMq5RtvaBhkA=;
+	b=SzEEBrC0fAzqVIV8DejznhriUpm6N3B2/FQ91Hvs/DsmX+Ja09tCpYGnBaQ030bklaOW7W8wrkm+8/bJGzVoVHgP3CPca98QpAfL5S/jPCrONGlV3E1F/VjPuIhZFyGcWFQnwzqmKMgjdkdO+8/dsXyDHPKglk/gSKOvS1O1xNE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ttfeuRUXT1SGo2ezO9Z+4lm5Vpb69FqizA1HKMs02qI=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_002904_272852_1C3EC392 
-X-CRM114-Status: GOOD (  12.56  )
+X-CRM114-CacheID: sfid-20261214_002910_148744_5DF91470 
+X-CRM114-Status: GOOD (  12.87  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,53 +81,82 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vt8500lcd_probe() requests the LCD interrupt with request_irq() before
-init_waitqueue_head() initializes fbi->wait, and probe never masks or
-clears the LCDC interrupt status, so an interrupt left pending by the
-bootloader reaches vt8500lcd_handle_irq() while the wait queue is
-still zeroed.  wake_up_interruptible() then treats head.next == NULL
-as a list entry and crashes in hard IRQ context even when no task is
-waiting.
+In the interrupt mode enabled by the irqmode module parameter,
+exynos5_dmc_probe() registers dmc_irq_thread() with
+devm_request_threaded_irq() before devm_devfreq_add_device() assigns
+dmc->df, and probe neither masks DREX_INTENC_PPC nor clears
+DREX_FLAG_PPC first.  A DREX interrupt left pending by the bootloader
+or a kexec boot wakes the thread, which takes &dmc->df->lock on a
+NULL pointer and crashes.
 
-Initialize the wait queue before the IRQ is requested; it is embedded
-and has nothing to release, so the later error paths need no changes.
+Register the IRQs after the devfreq device has been set up.
 
-Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
+Fixes: bbf918863e18 ("memory: samsung: exynos5422-dmc: Add support for interrupt from performance counters")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
-Compile-tested with the ARM cross toolchain (gcc 13,
-vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
-configurations; the patched object builds without warnings, and the
-patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-VT8500 hardware was not possible.  checkpatch --strict is clean.
+Compile-tested on x86_64 (v7.3 tree with PM_DEVFREQ enabled, gcc 11.4)
+in default and W=1 configurations; the patched object builds without
+warnings, and the patch applies cleanly to v7.4-rc6 (292ac9b693fa).
+Runtime testing on Exynos5422 hardware was not possible.  checkpatch
+--strict is clean.
 
- drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/memory/samsung/exynos5422-dmc.c | 34 +++++++++++++------------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/video/fbdev/vt8500lcdfb.c b/drivers/video/fbdev/vt8500lcdfb.c
-index 85c7a99a7d64..d83f85504ef8 100644
---- a/drivers/video/fbdev/vt8500lcdfb.c
-+++ b/drivers/video/fbdev/vt8500lcdfb.c
-@@ -378,6 +378,8 @@ static int vt8500lcd_probe(struct platform_device *pdev)
- 		goto failed_free_palette;
- 	}
- 
-+	init_waitqueue_head(&fbi->wait);
-+
- 	ret = request_irq(irq, vt8500lcd_handle_irq, 0, "LCD", fbi);
- 	if (ret) {
- 		dev_err(&pdev->dev, "request_irq failed: %d\n", ret);
-@@ -385,8 +387,6 @@ static int vt8500lcd_probe(struct platform_device *pdev)
- 		goto failed_free_palette;
- 	}
- 
--	init_waitqueue_head(&fbi->wait);
+diff --git a/drivers/memory/samsung/exynos5422-dmc.c b/drivers/memory/samsung/exynos5422-dmc.c
+index 788d49c688b1..4f6b74aa9636 100644
+--- a/drivers/memory/samsung/exynos5422-dmc.c
++++ b/drivers/memory/samsung/exynos5422-dmc.c
+@@ -1471,22 +1471,6 @@ static int exynos5_dmc_probe(struct platform_device *pdev)
+ 	irq[0] = platform_get_irq_byname(pdev, "drex_0");
+ 	irq[1] = platform_get_irq_byname(pdev, "drex_1");
+ 	if (irq[0] > 0 && irq[1] > 0 && irqmode) {
+-		ret = devm_request_threaded_irq(dev, irq[0], NULL,
+-						dmc_irq_thread, IRQF_ONESHOT,
+-						dev_name(dev), dmc);
+-		if (ret) {
+-			dev_err(dev, "couldn't grab IRQ\n");
+-			goto remove_clocks;
+-		}
 -
- 	if (fb_alloc_cmap(&fbi->fb.cmap, 256, 0) < 0) {
- 		dev_err(&pdev->dev, "Failed to allocate color map\n");
- 		ret = -ENOMEM;
+-		ret = devm_request_threaded_irq(dev, irq[1], NULL,
+-						dmc_irq_thread, IRQF_ONESHOT,
+-						dev_name(dev), dmc);
+-		if (ret) {
+-			dev_err(dev, "couldn't grab IRQ\n");
+-			goto remove_clocks;
+-		}
+-
+ 		/*
+ 		 * Setup default thresholds for the devfreq governor.
+ 		 * The values are chosen based on experiments.
+@@ -1523,6 +1507,24 @@ static int exynos5_dmc_probe(struct platform_device *pdev)
+ 		goto err_devfreq_add;
+ 	}
+ 
++	if (dmc->in_irq_mode) {
++		ret = devm_request_threaded_irq(dev, irq[0], NULL,
++						dmc_irq_thread, IRQF_ONESHOT,
++						dev_name(dev), dmc);
++		if (ret) {
++			dev_err(dev, "couldn't grab IRQ\n");
++			goto err_devfreq_add;
++		}
++
++		ret = devm_request_threaded_irq(dev, irq[1], NULL,
++						dmc_irq_thread, IRQF_ONESHOT,
++						dev_name(dev), dmc);
++		if (ret) {
++			dev_err(dev, "couldn't grab IRQ\n");
++			goto err_devfreq_add;
++		}
++	}
++
+ 	if (dmc->in_irq_mode)
+ 		exynos5_dmc_start_perf_events(dmc, PERF_COUNTER_START_VALUE);
+ 
 -- 
 2.43.0
 
