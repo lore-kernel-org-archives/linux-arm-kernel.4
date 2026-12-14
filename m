@@ -2,99 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDDB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:54:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED99606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 11:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z7rb6YHW;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLfjrDLB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yNoEy68S;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ioK/5fld
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=; b=Z7rb6YHWjuQgVEfo8MKU4TYnPv
-	Lt6MBUTYuw3/t56KL4LQ/1OocTpY3+EwDPNEjQkClDNL49MlWpc/KokVFzZve/Iey2ZbNGjhWi4de
-	8td4SXeX0U8QCDBNV3PsVFKg+Z1CVf1Q5Pd3KD86u4nu5EDyUpXleZG5LoZQc8jW3W0ObqYnlSpFP
-	TYOTCQ+0ZTEbsAi3AL7+uaiT3su+N7ZuJQaGzXsloGxBvCplUCW4ZGCNCFVEWRb51aM9vZ+q/PVh6
-	rxo6FnuGJQl/THWYv/CvEl0Za5x9gUyBeLauosqaUPXu/zh3RgDJa7n20vO+PRieJlmcOVe3j+DtZ
-	nuYsVenw==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ILcYe14l5yyBzaYqgXcz5oNi8DJ9LSlHuKzuImhvgfA=; b=yNoEy68SZ/ji2Q
+	fsiXoFhvzYqgaU5eMR/jtkexqbPm2tl4EZi/vbGrak5FxLVcb5U9geegsXypfo3uNAGSx9u/mqBvp
+	XXVfHW7CRKV2aUjGfPxS09SfKDhtVakA7GtEIeoUikr6t4ZnwQnMMIYbr6W0Z1swVeZr4EgnjNFN3
+	VGTFQbUWnaAZikjJzRpeKtSwpJBAwPPJSBWiGhjBXts38pgvIQUIqS5dwn3NVt519mSAus2ZE8qpv
+	W0G8WjbTgklnoJj5m/vWIvO0HaUOfyD7gpw+GYl1j4krqMCXtEuc55Re3/7yscGiQRjS2m9+XZ/iY
+	Dpsox42WRlEJfI2coVoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4d2-00000007Qod-3vkv;
-	Mon, 14 Dec 2026 11:54:04 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4d0-00000007QoH-2cTP
+	id 1xd4eP-00000007R1o-0f5O;
+	Mon, 14 Dec 2026 11:55:29 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd4eM-00000007R1G-26SW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 11:54:04 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso29618255e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 03:54:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797249240; x=1797854040; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=;
-        b=gLfjrDLBRJCWgVEMBbdi71HeTl2ZUJTLjNw3ktgB8uwFqouJ5MnDQF8A7KWq7/1I9R
-         wfEAgM/JTWQzP43QdjurwtY1VycVwLB994DkMRm7tINXjP1fkmhzma7UxYQUeUHbaaih
-         SyRu7DXX2vDfuVMzHNV3J9AJF1oJ9N4wK1Afjh/NOmSeM2i8zlebW8AsX60FIOQw4J30
-         PVjIV7AS7Wa6RzT+juE4UrvliAXm86eUkoHwSTgaVisr9E0VHGPv4qO9Mn/1C65ZN4x1
-         oBUxoLPhPaf/MqbeErkuFiSt2FsaOsEDj13/nRQu5+pMmxSEsA3UKmNWEE5zrvqC+DPl
-         mLJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249240; x=1797854040;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=;
-        b=L9p2p13XMZEsMHnamZS3F4YmNWnFdWCoAZfL1AlwsEvC8QFceH6Rwh8e46LDrlfHl5
-         M5SQPY4qLraXKAWZgnsnPyEFWAYjq/etLQ1itrMDyOwQU2Q1V29wDTTQCphO7CSbY2Ry
-         o+0FL+w5j+SnnuxzmOpehgfx6g4dITzMouSGT7fYt29HHT0h3NQQIc38mjbQ21/6snhk
-         HpUHpOxuwSeoT/skGVgSwwXAMnfVfmrH8DJGIKwiG+fiG0kJvI46DscR+ou7u8EN461+
-         bsgN14gG2ed/yDZMxlp9mNO1a6cWJP5AntEP7N1TJyJcmVFCuU3giBVX/n0Y8E5e5NIq
-         trEg==
-X-Forwarded-Encrypted: i=1; AL+hErEOTERA1hjBFMSJEREEW3uvrllVQJkukbDg+rSbscQZHxcDVY8T4cJyfkJk+sUPh6GauBFXaXTgBctqaDCDIHKx@lists.infradead.org
-X-Gm-Message-State: APuU4Z8Pe+9iquHKwRlG31vlNV81e0RLm9MN3AX+sjxS9CDQ5lidGemS
-	7AFz4BbfNqMiMn9i6sjCfL3nrynXdALAOQWvtKe1vj3IJv2K7Me6+JlF
-X-Gm-Gg: AZFdTZd5SzQRQdcAAy/FNN69+kHzVf2Wbp/6aUcImK9q94ttOBBb1uhBK/Qybvo2S4b
-	NkLuwpCayV9c5ZLMcUvpXVmYtH+diIhehiGReceupBcRPMtw8zTxilVrqxB0iX5lZN8EtYCVuSH
-	lJMzgA7dL60n0rRNijEtR3LElpU4vZobwRY9xG7FV9/h+ca64APWnxdHRFdHz4Rzl4YJ9QwlCJg
-	DlEHnHcb1cqE4EY+P0NE3UE58ccly6CXsDLhHhfIBdRucirDhg+h1sjxX5gmyubRKQ32L5lcDjW
-	ljIqySl1bz5UdpfYwVnqh+DexztifvBMZexdlAPhSyLRV3cSeFuysCdwKg4PGr2H7oTNBYAgpy1
-	UX7PMspct4Fwo6hjWylAsxOB+nILHDO+evEhLKFea92zGXNbP3QaVwd0b/TCWDQc2/ntSwAvnbm
-	EtAgjKyb9PPz0ERDtlga2r8933LIx22Z1nks2t6fWluQAuUlU1VETq4L0TPspHbNKWjbptFK6t4
-	tKrh1GJajDh8VIpnSpagZpbnBuzr2HP6+/diB8vtYi7oDZsQ5qthVdNe81/kCcOTqNx/B3wGC5T
-	xm52jqDmEeZFmzieHUo3U5GVE8cPZ588/BiTYK7u+N0UVU+Ts6ZUYf4o
-X-Received: by 2002:a05:600c:8589:b0:4bd:812a:57c with SMTP id 5b1f17b1804b1-4bd812a07c4mr50639075e9.12.1797249240440;
-        Mon, 14 Dec 2026 03:54:00 -0800 (PST)
-Received: from SMW032656.wbi.nxp.com ([165.85.255.136])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm273124025e9.1.2026.12.14.03.53.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:54:00 -0800 (PST)
-From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Elena Popa <elena.popa@nxp.com>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] arm64: dts: imx95-navq: use "dma-channel-mask" to reserve channels
-Date: Mon, 14 Dec 2026 13:52:31 +0200
-Message-ID: <20261214115231.1039-1-laurentiumihalcea111@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Mon, 14 Dec 2026 11:55:28 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F12A1143D;
+	Mon, 14 Dec 2026 03:55:22 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.92.49])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D73323F632;
+	Mon, 14 Dec 2026 03:55:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797249325; bh=blEMxjt2p70qJ2d7EZM9gwcmzncDDJGI16foOQAgmkc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ioK/5fld6H7NW08Nf/fKg2VtKQmGukZEC9Tf4Vlgndn3auAyHicnp2W0Ia77P8m7T
+	 VMBwH44YKeBd8pFpim7MKc68BxdA9xPPkRGKgKmjFvdJ+kupEPqDGmfcCY71TTLKxA
+	 Don4M18QFSX19Nxai7CE2alBjilLkx6yMtfggaVo=
+Message-ID: <7370fe25-b780-4468-996c-d5ba7aa2c5a5@arm.com>
+Date: Mon, 14 Dec 2026 11:55:21 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Thunderbird Daily
+Subject: Re: arm_mpam: memory-side bandwidth QoS questions
+To: leeonion.muyu@gmail.com, James Morse <james.morse@arm.com>
+Cc: Reinette Chatre <reinette.chatre@intel.com>,
+ Fenghua Yu <fenghuay@nvidia.com>, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261209113209.2440430-1-leeonion.muyu@gmail.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261209113209.2440430-1-leeonion.muyu@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_035402_777390_4BF0D81F 
-X-CRM114-Status: GOOD (  10.84  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261214_035526_646532_F1707A97 
+X-CRM114-Status: GOOD (  35.02  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,48 +70,133 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+Hi Ping,
 
-Use "dma-channel-mask" instead of "dma-channels" to reserve channels.
-The index of the error interrupt is equal to the value of "dma-channels".
+On 09/12/2026 11:32, leeonion.muyu@gmail.com wrote:
+> From: Ping Li <leeonion.muyu@gmail.com>
+> 
+> Hi Ben, Hi James,
+> 
+> Four questions about resctrl's memory bandwidth interfaces and
+> tooling, from a platform we are bringing up with five DSU clusters
+> (each with its own L3) and ten DDR-side QoS MSCs (memory-side).
+> The real DRAM bandwidth is around 600GB/s; each DDR MSC sits on an
+> interconnect port whose theoretical maximum is 512GB/s, and traffic
+> spreads roughly evenly across the ten ports.
+> 
+> 1. MBA granularity through resctrl
+> 
+> MPAM's MBW_MAX is a 16-bit fraction of the bandwidth at the MSC's
+> location, but resctrl's MBA schema is a percentage, so the finest
+> step userspace can express is 1%. On our platform this is coarse in
+> absolute terms: one schemata step fans out to all ten MSCs and
+> represents 1% of each port's theoretical maximum, i.e.
+> 512GB/s * 1% * 10 = 51.2GB/s - about a twelfth of the real
+> bandwidth budget.
+> 
+> We understand the percentage ABI is x86 heritage, and on x86 mba_sc
+> gives userspace an absolute MB/s target by steering the same
+> percentage knob underneath - the driver does not enable it for MPAM
+> today. Is finer granularity, or an absolute bandwidth target, for
+> memory-side resources something that has been discussed or planned?
 
-In particular, for MR-NAVQ95, what would happen is SPI 143 (index 30)
-would be used as the error interrupt even though no error interrupt is
-specified!
+Finer granularity, yes. Reinette's Generic Schemata Changes[1] introduce a native control mode where the precision is
+that of the hardware. For MPAM the native MB_L3_MAX control will be a more precise version of MB.
 
-Fixes: 3893cb7b4674 ("arm64: dts: freescale: add MR-NAVQ95 basic board support")
-Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
----
- arch/arm64/boot/dts/freescale/imx95-navq.dts | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+For absolute bandwidth there's a series[2] but not sure if this is useful enough to justify inclusion yet. Please let me
+know if you have view.
 
-diff --git a/arch/arm64/boot/dts/freescale/imx95-navq.dts b/arch/arm64/boot/dts/freescale/imx95-navq.dts
-index b668c752905b..bab62e5dfcfd 100644
---- a/arch/arm64/boot/dts/freescale/imx95-navq.dts
-+++ b/arch/arm64/boot/dts/freescale/imx95-navq.dts
-@@ -50,8 +50,11 @@ &edma1 {
- };
- 
- &edma2 {
--	/* channels 30-63 owned by M7 */
--	dma-channels = <30>;
-+	/*
-+	 * channels 0-1 reserved for V2X fast hash
-+	 * channels 30-63 reserved for M7
-+	 */
-+	dma-channel-mask = <0xc0000003>, <0xffffffff>;
- };
- 
- &enetc_port0 {
--- 
-2.43.0
+> 
+> 2. The MBM overflow worker period
+> 
+> Our monitors are 44-bit. A 31-bit monitor at 10GB/s wraps well
+> within the 1s period, so the worker is clearly needed there. For
+> 44-bit the wrap interval depends on the traffic rate: about 29
+> minutes at 10GB/s, but only ~34s at the 512GB/s port maximum, so
+> the largest safe period has to be derived from the worst case
+> rather than the expected rate - for our hardware that would be
+> ~10s, a 10x improvement rather than 30 minutes. For 63-bit
+> counters, 2^63 bytes is about 200 days even at the port maximum,
+> so the overflow worker cannot serve any purpose. Since the sticky
+> OFLOW_STATUS bit only reports "at least one overflow since the last
+> clear", whatever period is chosen has to stay a safe fraction of
+> the worst-case wrap interval for the counter width.
+> 
+> Is making the overflow worker's period depend on the counter width
+> something you would consider - a longer period for 44-bit monitors,
+> and no worker at all for 63-bit ones?
+
+Hmmm, I'd certainly consider having them off for 63bit monitors. I'm not keen on an automatic lengthening on the period
+for 44-bit monitors although maybe some way of having the user configure the period would be ok. I'm also happy to have
+support for overflow interrupts in the driver with the overflow handler off.
+
+> 
+> 3. User-space tooling
+> 
+> On x86, intel-cmt-cat's pqos provides a friendly interface over
+> resctrl: monitoring views per core and per process, and allocation
+> control. 
+
+What's stopping this work on arm64?
+
+On arm64 we are not aware of an equivalent - today we
+> read the mon_data files with scripts. The kernel's resctrl
+> selftests have grown some architecture guards but still assume
+> CLFLUSH and CPUID in places, so they do not run on arm64 as-is
+> either. 
+
+Richard has been doing some work to stop requiring the CLFLUSH and CPUID e.g [3].
+
+Are there plans for user-space tooling for MPAM systems,
+> whether porting the existing tests and tools or something new?
+
+I'm not aware of any non-test tooling plans. It would be good to improve the testing. I intend to do some work in that
+direction but mainly on the kunittest side. There's a lot to do so any help is appreciated. One particular gap in the
+resctrl selftests is testing for the mbm assignment interface.
+
+> 
+> 4. Multiple DSUs and multiple DDR MSCs
+> 
+> We currently run a single-DSU, single-DDR-MSC bring-up
+> configuration, which works. From reading the code, as far as we
+> can tell the full topology is not supported today:
+> topology_matches_l3() requires each of a class's components to
+> have the same CPU mask as the corresponding L3, and
+> traffic_matches_l3() requires exactly one L3 for a
+> MPAM_CLASS_MEMORY ("There is more than one L3"). Neither
+> mpam_resctrl_pick_mba() nor mpam_resctrl_pick_counters() then
+> selects the DDR class, so neither the bandwidth limits nor the
+> monitoring would be exposed. We plan to verify this on hardware.
+> 
+> Is a multi-L3 system with memory-side MSCs within the intended
+> scope of MPAM's resctrl support?
+
+Yes but not quite yet. This will come from Fenghua's numa node support [4] which relies on Reinette's generic schemata
+changes[1].
+
+
+[1] https://lore.kernel.org/all/b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com/
+[2] https://lore.kernel.org/all/20261130032447.3400694-1-ruanjinjie@huawei.com/
+[3] https://lore.kernel.org/all/20261114140108.36954-1-icheng@nvidia.com/
+[4] https://lore.kernel.org/all/20261109212427.1409204-1-fenghuay@nvidia.com/
+
+Thanks,
+
+Ben
+
+> 
+> Our understanding of MPAM and resctrl here is still incomplete - if
+> there are holes in the above, please point them out.
+> 
+> Thanks,
+> Ping
 
 
