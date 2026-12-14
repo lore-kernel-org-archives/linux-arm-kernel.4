@@ -2,104 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FD2606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 02:10:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742F2606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 02:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lC3SDPXR;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgTK0Q5Q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=af4wmral;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7N9tGqt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rCZsbk3xOvx+GQvvseP+evYUJ2depU+zJGaLq/I2E8Y=; b=lC3SDPXRbhOrvT
-	rzuGlebBNUA2cZfFQXCQqigNEWb5SqNff76Xzt1TST2UBBfzTnNsWBBWGJ/LfWxuwL7c8cUU34jo7
-	F/dqRfoAqPs4LtXjpCqKIyu6EFadQzhJOBsqebzlGepWbSIechebl8tActx+SrmNLUEUiMWhlvHcJ
-	+sSP9Ab4UOpqogCRJosPm+UrS2R4kmQVbySlbH3/ihxVQyCxKbZ6rW47l7eJTY0U+RwOHSP5Ng2tu
-	GpTHsLc0DunT6QcueUoUKrvnrDwUCqQlxiYHyh0fKvrk+V0hN2f0PTNtANk98kdE0rdHRTDqMnpEO
-	0JfM3gCpHU1c/fpCOf6g==;
+	List-Owner; bh=drkymBk22VNrOr8c8bjjwimOmRV2h4HA8+yxgv/nfu4=; b=af4wmralU9ohL4
+	6MOy8gwL/LXkTM+p898Z/XPXpFPTviCvNQ8YpGMHAn5+1632p/I4cx50dVUrB5DEd7WdqpDivG/x4
+	D6ajhlnXv/iulVDLApXdOzem+AkqHasxu2Ic0q2/wUxEW+R68mnOviibs4hq/qt2AG+H+sk/tYN2Q
+	IoB/M2kx86h3vGQ28PO1uB39SMs6qmd00rahTBvA2kblYz7Vypi60C6RctU6RGCaFU1TkgvWz2QR3
+	QH1ipp7TBngRgZEoXbprro5+giSoUyWSheuMYkalQwzgpjYhOPjOGhwbytHC9Fvji3pYaQeLZKpLh
+	/Z6fBfs/YJYS6N/2qzDQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvWU-00000005zQX-3mp1;
-	Mon, 14 Dec 2026 02:10:42 +0000
-Received: from mail-ot1-x32d.google.com ([2607:f8b0:4864:20::32d])
+	id 1xcvWV-00000005zRI-3K6E;
+	Mon, 14 Dec 2026 02:10:44 +0000
+Received: from mail-oi1-x22e.google.com ([2607:f8b0:4864:20::22e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvWC-00000005zFi-0h94
+	id 1xcvWI-00000005zKE-1ceb
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 02:10:25 +0000
-Received: by mail-ot1-x32d.google.com with SMTP id 46e09a7af769-862aca1ed4dso1048255a34.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 18:10:23 -0800 (PST)
+	Mon, 14 Dec 2026 02:10:31 +0000
+Received: by mail-oi1-x22e.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so1728320b6e.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 18:10:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214223; x=1797819023; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797214229; x=1797819029; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=rCZsbk3xOvx+GQvvseP+evYUJ2depU+zJGaLq/I2E8Y=;
-        b=VgTK0Q5QokgUyYakNG8rj7uO92+pQQe2u83IhSVbvsEV6Z5z5vfKyJSYhTpttdFDTg
-         F8PMb/3zBDkGM3W4hBA02A4w/5FSFxVb8XICUIrR2jaofVwx+QGKtxrZXSgfs7S6Bj2S
-         DYc+04guro7ewVmAzB5+3G/FMNuGYRBqG6JNmiIxDEs7bG3BThY7ZgBLjVFN8zC465LA
-         4IFvTOoG6a1KjwTYyh3SVIsEuWEidMdwxpFn/JCvgJKrls39ZnuoAZOYzA2QlHXgfsf5
-         FvHvf0PC4LcUu6d2fpwhBpM7Q1WE42b+7aIDjXwPiUABIhidVpNTJ/nsrc1cKRkRwirj
-         WlKQ==
+        bh=drkymBk22VNrOr8c8bjjwimOmRV2h4HA8+yxgv/nfu4=;
+        b=y7N9tGqtHFA0FfYKJekiLEFSK0s6Q1W9mAP72dC9LqD2+zKq3DNuqfHPs4zFAhehN5
+         tiLnv9K1ncT9P8eigDA2E4dIVqrIUScUfpfSRmGiDE8gbupQhZ5lQLFAGaMCbnw02Z/m
+         D8doyCC8PDbe36k6uo6PPZcL/de1QMLVBMwFsnw4MZq4CsmAv6zcDddQoBBpx7woW+an
+         YxOyPOi/w6BID1FV/EoJpKg8mHwJ5v4kI8NcN8b9tb+/mWIILXfW6h4xlsLaPDQW16hU
+         15TzYE+GS7A+e0rX+TCfYLYlfMp7UmgaoE0kEf2IIP9Pf0Cm3nR4kRRJPL2HKezQYtoO
+         eKwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214223; x=1797819023;
+        d=1e100.net; s=20260707; t=1797214229; x=1797819029;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rCZsbk3xOvx+GQvvseP+evYUJ2depU+zJGaLq/I2E8Y=;
-        b=LUFay1Mc5YLpxayufm97swfDIKAmO7JX3KtntAanGWuDYdukPNr58Go4D2GCuDQT3L
-         BR9XSGK8qnlu7cAYU7DtUYr1hzATUVtymlkoalmkS92QYEX+yrTm9ITSHihe598Rcm1Q
-         GED3jBrmKMkAVP/gucdkErj6F4hOO+QUT6C9wACU9TYVnv/FCOw5XWfZ6tDmG7cPqTiy
-         iw+TUs+Xzhb0slmLudKOZN+WR4s/heHugFkINb9BpC5IqCubWPh5w+9TqTHiuyONEK13
-         D3KE3o9+0+ECd/T2eK0uG9QNpfPa1xw1jEr3gajmsbGI7a0gSUbXf7wEeW9emvYD5Kpv
-         q/iw==
-X-Forwarded-Encrypted: i=1; AL+hErECGtjsY/TLeYKb/RTw2zxF/5lv3vQlsPT6oWMRTIF7miM6jlcxHiQelaqzxyvUIo4fZAqPk+uy12kYXiyoFdtp@lists.infradead.org
-X-Gm-Message-State: APuU4Z+4Bel4xR9nWidx+/NTXXrNdKxLeaEmDjMovPaJqTyC17jI3F1A
-	PknKBR97cmMEh7RUL5JGr0VZx8T/XT1y6GOsVo0Pjl2VtWmf9qXdnZJ7afI7sg+w/no=
-X-Gm-Gg: AZFdTZel0bTgXLWqZP22WkJ5GgO6eINfrwW4lS8hPVwYpvaTXUZvmNQqgBoZT/nmn8R
-	B89wub6Mrq4/goxS4SSZePYcUX9Vro6hrTuTUWxAw801Z9bUuf916YsJBYTJCin9Eqif6KNx9En
-	c7zl26CCdS3ZAfJZY+jOZCc4B/WvSXfHMAQNCaYNT2POK5UAvYlYFl6Q2B/M69zUJjNjijNP8Hq
-	w8p97GKYBIG3SRgzLUli/YDN8Ug3K+CswVWaa30PvjP31A2o+JYCEuv4YudliekTIwFBgsjAdkE
-	k7urCv12DPIUpsGKrL8kXRF9yzGJDw2KOnMqGJy7MsK4KxEgg1xOSxWmJySgsYnxIzMduhtBUru
-	nyYSPbWBGNHrjOJNj1eReH5caZ4tmtl7cW0Rz4Qxs30fw//iOF+ZlXGJIjNZXqWYKibvJ7O2BwW
-	rfg7UxN/ZyjOhh+oy+KHusqiXhH7mD88SqAA+Ulb+QMGjr1A0cJXW7FtnTNAR+EOu5WqsRvv10v
-	SbZbGNr39Oj08PiNtWIGoPSdbkH82z77uACFWBVvSHIS9gW1dffLSA+DE/Ag6T/K6QLZHpYWxWK
-	gqSpUPAvo4Kkp4mqjqr2AMWsOAqTlmMHaPknv3UDcXP72JQBN9YGJIcPnFnbtaIzI0OPkBBk3mi
-	LupjC3UyNk8IwBhNmiTnwgEOeWuiBjw==
-X-Received: by 2002:a05:6820:2903:b0:71c:58fc:2a83 with SMTP id 006d021491bc7-71c5fbc2110mr5669252eaf.17.1797214223079;
-        Sun, 13 Dec 2026 18:10:23 -0800 (PST)
+        bh=drkymBk22VNrOr8c8bjjwimOmRV2h4HA8+yxgv/nfu4=;
+        b=M8l166XobmXRgHIs5gY5HOfpwO4qQhcH8Hae3ljwHLomAqTDX+FX2su9ECSyVNCO4D
+         zH+PDo/YuRNGuPjixJwOCtHP3Ln59EvnrFs001UZxDyL5CI7LER3XcrUy4zTb+I7Nfyb
+         bMVCOIikM52yab8Z1dECcLWC2tTWam1LxwqLZzxkWnRLZePV7oXRTH0oC6lL+XbbVd2v
+         ebrsSHVB01Csbxq4f2prplIJXSLT9cGpbEGI928ZJ+eK3f+tKUS+zivSQIXca+tZpxQx
+         mNAOmMVQ6aEPDGPiypSn6OB7a3MZYaPHHSzX8B8uUad3wbSn/RvFpThtQKO2Vpf+5gtr
+         gkoA==
+X-Forwarded-Encrypted: i=1; AL+hErGN2Sn4uPDvJ+jRrN4saFcLzll2v7lCvg1+8DdORs1yEv/ZbWCHTCKoWhaEtoeZJZ9th8pu2F7T3i1Ed++ymEJy@lists.infradead.org
+X-Gm-Message-State: APuU4Z+bzzpsPkQSSMRR+CU8Q3MSIvNBsplLVZZ2nSKaP2DPQwERw751
+	7iIC+VetzdClciHpwdn99Rk4S09v6HB+Ps/Es5jlp2JErruglRLoFi2k
+X-Gm-Gg: AZFdTZeOc9hjLyRxXZy7+pxZxY72xQZ8hzpjvSAa/5f4T/GtjScikWF3TrAlH2puMQt
+	JK4qAPF2CHEuNZ7dxS+Q3GsH/OZWIF+PCCIBr3CpuOYdWb0BvH+0NYUInV8PjfhaG3U6WY0raRa
+	M3YTC2+5jgHLzbCnGdHA1bNnJizEfsqxwoIvtGrlHJeOnbJ9b7SHvNkKYQt+JjO83fKhtgw0EuG
+	3msFXTHJp7hkQrzK4EJrAhtLcQ7oM1WwaTnA4GrPbDQALZL43sDoReSJLX4Ea+cn0NPdpRIe6bg
+	nveLGaWwcACOoNzL3Ixp/6DNEwWkxHPIBXXy1QRgcEPFfGZWFoMg/q9komNUfS6XL7l36LaPqOY
+	0IpRFCcQP1akVqGXv4/wCNJ2LnvGTw7Cu3YQ76fxiZFwQYl6xwJS2dPWAmh+kJq/WeoITZ70iCb
+	rqX7PGMORemkLNlISkvR4ch6zBBdLH6ak+3gpgaXsHzhv182pCkh71nHk2970+dHJS5Aq0ca1Y/
+	GnYNgJrfJjEBd5uKkBZIf9QG6NNS40+iBLkpSK/dFlThLassAKtUl+KMfs4z/odejd/7A8TGdYr
+	9fbAGODBqjHMSx8AoGd/hqEdWDjqI08bC7MwhIOVPCTqjhuyaC8F0CBi1VlLr1qFs7T2Tb1aC8L
+	EgOUM8OBkkCxPD2/++Mqb7mlsUq/dEw==
+X-Received: by 2002:a05:6808:1b0a:b0:57f:b073:2402 with SMTP id 5614622812f47-57fe9b3ab40mr6795428b6e.39.1797214229356;
+        Sun, 13 Dec 2026 18:10:29 -0800 (PST)
 Received: from desktop.. (S01063c2d9e67a48e.wp.shawcable.net. [50.70.126.132])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd383bbsm4304905a34.11.2026.12.13.18.10.21
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe6e2ff26sm5119185b6e.1.2026.12.13.18.10.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:10:22 -0800 (PST)
+        Sun, 13 Dec 2026 18:10:28 -0800 (PST)
 From: Jassi Brar <jassisinghbrar@gmail.com>
-To: Ben Levinsky <ben.levinsky@amd.com>
-Cc: Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Bjorn Andersson <andersson@kernel.org>,
+To: michael.reeves077@gmail.com
+Cc: Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	michal.simek@amd.com,
-	tanmay.shah@amd.com,
-	linux-remoteproc@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	asahi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/4] Add AMD PL Mailbox and RPMsg support for the AMD BRAM remoteproc
-Date: Sun, 13 Dec 2026 21:10:19 -0500
-Message-ID: <20261214021019.2367551-1-jassisinghbrar@gmail.com>
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	Hector Martin <marcan@marcan.st>
+Subject: Re: [PATCH v6 0/8] Add support for Apple Silicon DockChannel internal keyboards
+Date: Sun, 13 Dec 2026 21:10:26 -0500
+Message-ID: <20261214021026.2367622-1-jassisinghbrar@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203175731.661503-1-ben.levinsky@amd.com>
-References: <20261203175731.661503-1-ben.levinsky@amd.com>
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_181024_230214_DC44FAA5 
-X-CRM114-Status: UNSURE (   6.42  )
+X-CRM114-CacheID: sfid-20261213_181030_635941_3369A952 
+X-CRM114-Status: UNSURE (   6.48  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -122,10 +126,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Applied to for-next branch, thanks.
 
-[1/4] dt-bindings: mailbox: Add AMD PL Mailbox IP
-      commit: 7e476485a652
-[2/4] mailbox: Add AMD PL Mailbox soft IP controller
-      commit: 002eaebc5cbd
+[1/8] dt-bindings: mailbox: apple: Add DockChannel mailbox
+      commit: 94bee69ee6d4
+[4/8] mailbox: apple: Add DockChannel FIFO controller
+      commit: e50337da92a2
 
 Best regards,
 Jassi
