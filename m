@@ -2,104 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1360E606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8E2606A338
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JVgRGR8q;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhgZ1R7A
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zMdrZz+A;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYLJG9YH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:Reply-To:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:To:In-Reply-To:References:Message-Id:Content-Type:
+	MIME-Version:Subject:Date:From:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ASfb6B1kn5/A+OT5gCwhbxRxVLRU0T5SuXNBACVXV50=; b=JVgRGR8qCD8/gTgDcBD/y3hbQh
-	EV36s+ymWSvbDfxbactXyUvXWAW3aerpZhEYANasHAnTASvFJB1PXOsaaB+Ap52ydhber6oIvT6QE
-	7jeYOoPsFlyCR+vpUjXrUIVe/uQZbOUNqvWtD+s4TfRchwxBocN28IwbF/qXE/cIaWQVRwIm3cOm9
-	kcgedTsbh21l1R1GDEd0AYQyVkcI/jdEzciWK/W/Bl29K0Kb1nWBbHMnTfL/Q1DobpT5FGKwymV1y
-	H2BTN/StjBZk6bOidQSh26bP9+aeoLDm9mC6wXUlyhXmNWVpZHD9bbhO2Gg1vR2lLbRJq0Bdce/Es
-	KIUpZOOQ==;
+	bh=pWjX5DVG7XSCsh/EKmKt03WUAu4BSaDvh5OPc3C+QdU=; b=zMdrZz+AFqE9G18N1stPvsZ9Gh
+	d7eBcT2SrHzyQ8XaOtZkJQZLYHSl0tN+FqNeeIwxlIB1WqOU5JMuem9FHd3WOvDnS8Bh09ZHdfcT0
+	45BFHQHldoON4NYYLCmgwDq/LDB9UQ/hM49wU9xVkrK+CHnue3b8Nop1ggoLlz2PCfYPWN8zXQg7Y
+	mnSZYEfMczqwEpifff/pMMNEnFhATolJ+GogmVqTyj+ZJU9bzFlsJ/oo6oBZpFL66Iely871bmhok
+	V/6yfuAoRsEOsnUeKQgBFgNcxuOOUAymeP16ueTywHbEpLFtdMdqD2eessPXd6UZgQqYASlu4ICUY
+	tn3HWuFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5rg-00000007cws-3vJS;
-	Mon, 14 Dec 2026 13:13:16 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd5rh-00000007cx3-08rV;
+	Mon, 14 Dec 2026 13:13:17 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5rf-00000007cvt-29sr
+	id 1xd5rf-00000007cvz-3sTk
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 13:13:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8F23261874;
-	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6E75B449BF;
+	Mon, 14 Dec 2026 13:13:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797253994;
-	b=GVVQV3rtKA9FL8B54JRnOKxgeyXoQr1mVUfS5T9dLmy7kSveFVjbNcU7y/otacZ0MzaY
-	 dsJ3Fm8LzX1BMQqq2w9vWpSI906GkkYCPuMcVpfMLeKE9qFvMWhvBxT4fPLkD2KA7C1mu
-	 0BSdyggPcUbviFXgKQ+OVKV/btg83NqipltwmUhosePhSLJjZXG/PQ9WJIn/9cgHsXTg9
-	 t2NhDwcIAHlV3pds4tI8okYeDPAT5tx6nwAbYvOnZE6uQfMj+YzBT+Lpepb61H3s2SONW
-	 I1FUNmQ0fN69QIHXB4IZk4RCWE52iuroeJFMWqGBVW6PzrwXUReZFXIote+L4ZplMew==
+	t=1797253995;
+	b=SioH4IqVSzdBoqQRuhwEMaz9HhViogO6/X/adyzlgbulAWRA2X1Bd8+Q0HVWZqbaNcSn
+	 fYuWJ8uv7KyI9mtGG0Mo/LkkC/jHZZJmvv8hv7qp9NovCojEA+3EUT3JIsEGpyjx9NBmE
+	 oTqcfe8PoC4OwBsL2Joh6jfZVboyMgz9fkI4rp+jspJxerDv2VegoVv8jMRFCkaaIUBUp
+	 uhj6spJcfZPBbiLEvxugXVgf2vCQOHeYqPxz53MfaHfdrITtaMZ2gePHF8uZ1Vjl8PYWI
+	 ME+wV2Xplc0NjjexzaaB32Eb280/SN0nQfIqcwmxX4KAc9EOdEQnoc6Thc5ibesS10g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797253994;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ASfb6B1kn5/A+OT5gCwhbxRxVLRU0T5SuXNBACVXV50=;
-	b=IPPNj+8NjiBzGOxMZY02TjwMe0TLf7qVcaLp/+DLJ+LyeJIgY1vc56UwXB3/g/ouaOMl
-	 iWcsSyZq/rUS+uKya2W7GjFyrCXusqXyQIWdp+Rw39BjIaojRLJ8NOa6E5KgGLWSRRYO7
-	 fBAKwD4fyGow1ldioYhkH0XD6jYjaTQPxIyBCee0PATSDNLGkZt5q91csDnT8dIqmr6Pw
-	 3mhR1CQFH0LpiOtKsoNPEbtEipp2d5fbpdBbR5S0KxCnJgdHLQuzbxvji1p2RBnR0f6NJ
-	 sk1/8XwoYsywJppdCxY32vI5WAUS6orLJqjh/SXjq4Q0EiwSaSfo1xe9/sNE0ZOZNgw==
+	c=relaxed/relaxed; t=1797253995;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pWjX5DVG7XSCsh/EKmKt03WUAu4BSaDvh5OPc3C+QdU=;
+	b=XQue8Qo0Glp6i01ockRqDN8EaaBV+kGPLmIuMaJxx6P0hj7DRXopSMDh72HwIZ+CJtAU
+	 lwsPWKnrZ+iOCS+TYa6nRmY6NY0oe3VU7ZAd6+IizhIv3qkuM/KDITMxEnf+JyA+Hj5jZ
+	 fVYiHfu0UT7xAZh+txuRJCmkks6bztuL5lC1G3D8xetpsUtOdl9O217E4gPnCnvG2aCVv
+	 jSl/655RlKLQwLFn0TBYUA+Q0Gdul9VKwOuQ1NXfxxF8N+KxubPv62lLHyZpFOMobq18J
+	 onL1CJ3sIbh0KhsW9vplPBch76ha1Zg9+PXxFZPDr8ULlhg8PuXLqwd5Ng9F8DtCELw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA80E1F00936;
-	Mon, 14 Dec 2026 13:13:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 828B91F01566;
+	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253994;
-	bh=ASfb6B1kn5/A+OT5gCwhbxRxVLRU0T5SuXNBACVXV50=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=dhgZ1R7AqNRlxncYc2gA60GOopOc14BnEg52tgiAd3ey2hV6jT/mZEVNdG1UyOKfc
-	 9QZJkBgyNOhS6gSIB5qtDxoig9lcUN4m5t7l/e66r8eWEodKYNCKb6BetZ9zx+Hbb/
-	 MRx0HN9H0YHsOOiZwIRcIRhKkuCoJgXTQq+5zudi94ORo1anQQzTYcEADIeGmLZ6//
-	 cFafnSMpws9uoq4WgIddwMrPgBQHUM/+WU787YOqJD041uE/3avHiqTl+FSjAv13hb
-	 cYvI1bxbnuUo49HnYkXZp7LCOky5FVyF7rCUkw+m2B/dmhTqsQYwdypXN494NKmMEb
-	 npKHLSrICStxA==
+	s=k20260515; t=1797253995;
+	bh=pWjX5DVG7XSCsh/EKmKt03WUAu4BSaDvh5OPc3C+QdU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HYLJG9YHJeuKpf/m7n6kIJ96DVPslQTLzOWtOb3/sdV1XNEviMyrxAfJJH0hGa5IJ
+	 LHrrPTA88PLe5WNKJRvBB0/c8Ptozj8bII06nlpAmL1pVhhEC8eh95z7LQVaIi1owk
+	 xmcVQ86JUIAIFPpuu5OPWav/Dx+iIKt5zPjOqduAW6PAJsKAPgVgvWBlD++mh9uKH3
+	 6Hecdm36Gf681HmBkgKksrGYPPy/ajmZxGDGB6qY9ZhbJfjZoOMcb9KYzbuqNeiBtK
+	 8U67Bz93ZtrlBP5UHk69hHLGvxF/x5G2AwzroDg4+icuyfWg7TxUuutp8e5PZUCon5
+	 YKlZCmpoG7NHQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 188C953B9C;
-	Mon, 14 Dec 2026 13:13:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0C93053BA6;
+	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
 From: Keno Fischer via B4 Relay <devnull+keno.chroniton.ai@kernel.org>
-Subject: [PATCH 0/5] arm64: hw_breakpoint: Fix stepping over perf
- breakpoints
-Date: Mon, 14 Dec 2026 14:12:49 +0100
-Message-Id: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
+Date: Mon, 14 Dec 2026 14:12:52 +0100
+Subject: [PATCH 3/5] arm64: hw_breakpoint: Factor out
+ finish_user_step_over()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MT3cSiXDMT3YzypALd4pLUgvyy1CLdZCNDY5NUg1SL1GQzJaDOgqL
- UtMwKsKnRsbW1AHdA8/hlAAAA
-X-Change-ID: 20261214-arm64-hwbp-stepover-c2134e0e8ec6
+Message-Id: <20261214-arm64-hwbp-stepover-v1-3-2f2edb5d42d7@chroniton.ai>
+References: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
+In-Reply-To: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
 To: Oleg Nesterov <oleg@redhat.com>, 
  Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
  Mark Rutland <mark.rutland@arm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797253992; l=2921;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797253992; l=2968;
  i=keno@chroniton.ai; s=20261214; h=from:subject:message-id;
- bh=7reu1jzkfD8c6bsUKbCHGg+scs0B6DjmvbSCHFNQpao=;
- b=tOyAD3oFiAFT4ADnBtbTfvglvvp5aUWey6i+PAbjGXFYx3EdFRs5zQ2EU8GGnT9sIR9kCNMIk
- 0MyZj1zJNXCD2a9fItH9ppXpp0ynAZfWd6vWmXw83kNaK/P0TChOtft
+ bh=ZEr6yWfuEX3t57gH8Sb1SNXsDoCHe1nGNmHVgt9EVKQ=;
+ b=Ey1fvjUCBHDCnq1/0d2K2xTMiMaRqc6/9+gwxj5ucoLtFq7+qkcs0WDp9YaegemZ2WTWCwNwD
+ 9vmWtnGPzGwB5bHURvHZLotlsjC5ycA1Nau7/Trj42KPeMf+5h8GLOE
 X-Developer-Key: i=keno@chroniton.ai; a=ed25519;
  pk=KjEiwaNJgeWLS1gEXqQYLmnszRyj3qni2eUBY9tlSNo=
 X-Endpoint-Received: by B4 Relay for keno@chroniton.ai/20261214 with
  auth_id=1871
 X-Original-From: Keno Fischer <keno@chroniton.ai>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,64 +117,102 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On arm64, when breakpoints and watchpoints are used for perf (as opposed
-to ptrace), the kernel, after handling the relevant perf action, steps
-over the triggering instructions using the hardware single step support.
+From: Keno Fischer <keno@chroniton.ai>
 
-However, several places in the kernel assume that stepping is only used
-by ptrace or do not handle the interaction well. In particular:
+Preparatory commit. Move the end of a step over a breakpoint or
+watchpoint out of try_step_suspended_breakpoints(), so that the next
+commit can also end it outside the single-step exception handler. It
+takes a task so that user_fastforward_single_step() can pass its own.
+No functional change.
 
-- If the instruction on which the (perf) breakpoint triggers is an
-  SVC, the syscall exit path assumes this was a ptrace singlestep
-  and generates a pseudo-step with a forced sigtrap. This either
-  generates a spurious ptrace stop (for traced processes) or kills
-  the process (for untraced ones). This is fixed in patch 2.
-
-- If a ptrace (or a uprobe) stop happens after a watch/breakpoint, the
-  state machine gets confused and all breakpoints (or watchpoints,
-  depending on which triggered) remain disabled (including ptrace ones)
-  until the next single step. This is fixed in patch 5.
-
-- Even with that fixed, we would miss a second watch/breakpoint on the
-  next instruction following such a ptrace stop if the ptracer modified
-  registers, because `valid_user_regs` would reset PSTATE.SS=1. This
-  is fixed in patch 4.
-
-The rr userspace debugger routinely runs into all three cases in the
-ordinary course of its execution (even without the user explicitly
-setting a breakpoint on a problematic instruction).
-The patch 5 case was reported there multiple times independently (likely
-assisted by AI-driven root cause analysis, since this is a bit subtle).
-One of those reports was also previously forwarded to lkml [1].
-
-The patches were written and tested on hardware (Graviton3) by AI (Claude Opus 5.5)
-with minor human edits. Commit messages and cover-letter are an artisanal human creation.
-
-[1] https://lore.kernel.org/all/CACVv+F25oZ3J6-NTT+MVGxrtj=3h=zruOP0onB6Nafq7SdC6Ag@mail.gmail.com/
-
+Cc: stable@vger.kernel.org
 Signed-off-by: Keno Fischer <keno@chroniton.ai>
 ---
-Keno Fischer (5):
-      arm64: ptrace: Split the pseudo-step out of report_syscall_exit()
-      arm64: hw_breakpoint: Don't report the breakpoint step-over as a single-step
-      arm64: hw_breakpoint: Factor out finish_user_step_over()
-      arm64: hw_breakpoint: End the step-over when its instruction completes
-      arm64: hw_breakpoint: Fix ptrace/perf single-step sharing state machine
+ arch/arm64/kernel/hw_breakpoint.c | 61 +++++++++++++++++++++++++--------------
+ 1 file changed, 40 insertions(+), 21 deletions(-)
 
- arch/arm64/include/asm/debug-monitors.h |  19 ++++++
- arch/arm64/include/asm/processor.h      |   4 +-
- arch/arm64/kernel/debug-monitors.c      |  16 ++++-
- arch/arm64/kernel/hw_breakpoint.c       | 116 +++++++++++++++++++++++++-------
- arch/arm64/kernel/ptrace.c              |  27 ++++----
- arch/arm64/kernel/signal.c              |  11 ++-
- 6 files changed, 152 insertions(+), 41 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-arm64-hwbp-stepover-c2134e0e8ec6
+diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
+index 6b4891efd8f3..91b2967c71e0 100644
+--- a/arch/arm64/kernel/hw_breakpoint.c
++++ b/arch/arm64/kernel/hw_breakpoint.c
+@@ -869,6 +869,45 @@ void do_watchpoint(unsigned long addr, unsigned long esr, struct pt_regs *regs)
+ }
+ NOKPROBE_SYMBOL(do_watchpoint);
+ 
++/*
++ * Called whenever @task has finished stepping over an instruction for which
++ * we disabled break- and/or watchpoints.
++ * Returns true if the step was only to step over a breakpoint or watchpoint.
++ */
++static bool finish_user_step_over(struct task_struct *task)
++{
++	struct debug_info *debug_info = &task->thread.debug;
++	bool stepping_over = false;
++
++	if (debug_info->bps_disabled) {
++		debug_info->bps_disabled = 0;
++		if (task == current)
++			toggle_bp_registers(AARCH64_DBG_REG_BCR,
++					    DBG_ACTIVE_EL0, 1);
++		stepping_over = true;
++	}
++
++	if (debug_info->wps_disabled) {
++		debug_info->wps_disabled = 0;
++		if (task == current)
++			toggle_bp_registers(AARCH64_DBG_REG_WCR,
++					    DBG_ACTIVE_EL0, 1);
++		stepping_over = true;
++	}
++
++	if (!stepping_over)
++		return false;
++
++	if (debug_info->suspended_step) {
++		debug_info->suspended_step = 0;
++		return false;
++	}
++
++	user_disable_single_step(task);
++	return true;
++}
++NOKPROBE_SYMBOL(finish_user_step_over);
++
+ /*
+  * Handle single-step exception.
+  */
+@@ -884,27 +923,7 @@ bool try_step_suspended_breakpoints(struct pt_regs *regs)
+ 	 * false if we need to handle a single-step.
+ 	 */
+ 	if (user_mode(regs)) {
+-		if (debug_info->bps_disabled) {
+-			debug_info->bps_disabled = 0;
+-			toggle_bp_registers(AARCH64_DBG_REG_BCR, DBG_ACTIVE_EL0, 1);
+-			handled_exception = true;
+-		}
+-
+-		if (debug_info->wps_disabled) {
+-			debug_info->wps_disabled = 0;
+-			toggle_bp_registers(AARCH64_DBG_REG_WCR, DBG_ACTIVE_EL0, 1);
+-			handled_exception = true;
+-		}
+-
+-		if (handled_exception) {
+-			if (debug_info->suspended_step) {
+-				debug_info->suspended_step = 0;
+-				/* Allow exception handling to fall-through. */
+-				handled_exception = false;
+-			} else {
+-				user_disable_single_step(current);
+-			}
+-		}
++		handled_exception = finish_user_step_over(current);
+ 	} else if (*kernel_step != ARM_KERNEL_STEP_NONE) {
+ 		toggle_bp_registers(AARCH64_DBG_REG_BCR, DBG_ACTIVE_EL1, 1);
+ 		toggle_bp_registers(AARCH64_DBG_REG_WCR, DBG_ACTIVE_EL1, 1);
 
-Best regards,
 -- 
-Keno Fischer <keno@chroniton.ai>
+2.53.0
 
 
 
