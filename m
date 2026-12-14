@@ -2,90 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B07606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 19:01:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE9C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 19:04:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MQoSuC47;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=di7WKKIU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OZ4BxmHa;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kWL/An4S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=evTMjAKSCl/ysda+avqoqJwweFo+FyvQ8hvLXfsaqm4=; b=MQoSuC47gW+XY8/B2PcaVLBWxP
-	Cy94FdyaiI9LZHCAC9HsdmxiipDbrK7OjIf9+Vi2V7E72XsSarMrIuQF8J5+ax9nGrABeoO28ySJc
-	Kbaqz4p7yPyIIAg0fR5WLCYAd7YNmFk7i2EODWSEa5cTEDcDBR+wJjw8scO4CbVVL92g9PZClFXpb
-	MxSLmiuk6Lbq/dzNCPZEyJ0RhhkdNKopMaGHQkUSe8Br/d/TQ14sxjvTV97r+iYh14ydupajtvtHf
-	+UfcADYCLl981abGwbMjf4UltwnEo6ByY82kl4NHGGIAb0sCU51X6bdTDJoTk/YnsGdoMkA8QoVAG
-	2xO5xb4A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=; b=OZ4BxmHahOSig+
+	UFi0vLQm7SXGsAVogMYErRw4C8fzTardgHAlzDNHtcqNxIF1FniL+hcKLqymzsyqoXT6555+qDO+8
+	GWFJJR1cggwuLqapdCNy/64Sd8hg8uM72/vAxJeRrPkAlXxLte8BbE0QXiz/WG2OgHznw8gxUfRDI
+	HjgLV4ONUTXHJ/OzHnKBUh1Dk1eMPFa73hhSnhoy3ITnZNiatcNU/dfM77b/G9WADLE0vtdJaJcE4
+	q0V7S6N75BN9q3HaoTAc5UnLJQt4sCBv/WhvWfL2xgW58U+MNEq03dWqmi+pHaOFIYWc/n1dnCOi9
+	91yr4y2Ni0kwU0NNaZKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBIs-00000008gNI-0ZOU;
-	Mon, 14 Dec 2026 19:01:42 +0000
-Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
+	id 1xdBL6-00000008gnx-3gNM;
+	Mon, 14 Dec 2026 19:04:00 +0000
+Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBIb-00000008gDv-3jsh
+	id 1xdBL3-00000008gnI-2WAW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 19:01:26 +0000
-Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso508614eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:01:25 -0800 (PST)
+	Mon, 14 Dec 2026 19:03:59 +0000
+Received: by mail-qt1-x832.google.com with SMTP id d75a77b69052e-54492d8a988so74081cf.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 11:03:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797275036; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WgxuMIQESuzf50JDSHexVMGH8iH/XnImICIOHGyltPQyWi5yO7JswBNx9IKoW5GclE
+         3PR5EpLW7G/Crj9XSTVXySWZ71TXCORbBbGDSSJguJr+yewou1MpqB4B6AB5p8PP3M0i
+         fmmXKJyzcFk0vo2o46Ww7TqbVa3UwCDP5D51FDAobcFWnAZqvJnT9ECj3aCO32cnFwS5
+         HXtZm3vkzZVqOK89NCkBs1wqkxBRIgwJMP7aWays/BmtAs83RSi5DYUEMKabLwp0excE
+         K/rLS1KxPUjZUUyPk63Dgkx1tKNOnl0kfYx6TCvxOEP6USH+mPZx2vexoMvwzBgKW4C6
+         mXkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
+        fh=ql1lO1SPs+noWHn8XUelaGfEgAkz0dMAWZXVGGC96nQ=;
+        b=dHt4GTS2nswx0/qT5ZJx/GC9pZPfvZm1WGHfy6QXRCvM96nUVShE1jpu/xfFMQP95U
+         jkfPQ6D3No4NTbI58NMdErcexiAoSH52qs/D6o8xPsr78UIxemRvEpE0b/PNGHwx2RGB
+         P2nUzthpUVE0gbG7EbhlvOgvzRr1Q0H/gUcIYZg2CgmoNlW64IhcqIfpRffVYFAQkHY/
+         HkjgvlJsjhDbxiZG5tEiyHEbDmDg60zxhjT9EpH+jpFCR5mx37rxCVK0RbPeEesVjf1F
+         EmCvCkzWlx/u+wYTGrSsa5599HfJgOYTI62h7iwaBa03afyKhSTRoanfOrmfpP1fwm8M
+         wqVg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797274885; x=1797879685; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=evTMjAKSCl/ysda+avqoqJwweFo+FyvQ8hvLXfsaqm4=;
-        b=di7WKKIUGiDLOcaesJio8sHW+XxlrBKuoUK0l7zN+bHSYF/IDrukgYBAVEslqHC3iz
-         R4CLxJmnOhR1zhmpyAb6zxVwKnUacnVjUhnYL7Arcmjy35errRESt3BQpucnvreANX7k
-         YZm8cDdnKJN8JePtzUtyUjhEGyqCJwk6unREwaAmNRNoSpY3bzNZ/g3vZaLRU36rZudE
-         IqWcgn1e/f+0Ty34odazNIOyFOUgO3xK6mZLjx4FfwSVt1qhCaVhXrchqwTcGD9A5vpv
-         RTBxEGQ7yO7F4I/OV0IRyps9Xz7DjdFN+tXxL9n0KWWiCzHwzPU4DSZUh3hSQPCnNjEn
-         axBQ==
+        d=google.com; s=20260707; t=1797275036; x=1797879836; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
+        b=kWL/An4SqtwF12rzA2uiXzkHNwQSTl8hRRiemPlAidu70YXQ0kOP/dC5Ynb7JIS14x
+         3hE+lBeRkXGZgpRzdBQZOJhuU7Sd4641M78+mLpMJHYnZYg8KlhKRPMnWekxs+QCqBMr
+         +bKxM91WjvCv2E4txV87QEVrZ6vPo4Omzdp4rfC1RI6yNaK9Fm7MEVeMu7+K4G+Yu1Oi
+         yrGrgqHWi4MYT77DCfbTS6YT+7I/ctzPiynk3gEnb/4vNFG6cX9yAcXQCCU6jmVDXONr
+         rYzTV6G5azIFfoQi8g6lpleNRfQ4z19RBur1brGvWj8d8Y8M8T5bh372U6LzclPWoX5z
+         Wcdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274885; x=1797879685;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=evTMjAKSCl/ysda+avqoqJwweFo+FyvQ8hvLXfsaqm4=;
-        b=WEjsMe5G+PvQohmd6kT+jz9DMoPYhTA/2hKYGP/Wghv4/x9S4NF1Fr2nz8IpnY+doC
-         kNWLH7ZyMfeGKkdmJIDPTwUeJqs96Gw48s2MgFdImYudVAalQ4lMIeFd3n5G/MhKhgmN
-         Xbz5XWoAvvcfFY30tbhGo4SHJQjLmuEFeVj8uWK+xnPlApYGySaXtrZyfkstOi9F+mNy
-         vqeJmuOnfy4SpL381RH9VuwE+QhGnDcSAQwxCC28kCbcBfjYDzlXnh7oNLTsNxGK2KWC
-         ctrHu/p0lf17Gggv0NwfRkZmuJPqFrR9LOdmih6bN8R/qOteJ0nglYQi2odtFZCwnOap
-         bDIA==
-X-Forwarded-Encrypted: i=1; AL+hErFBjdIuTBuUyeTCSnPQMTyBLx1nS4SPO+/xbIpDlMidsKnKXFF8Z8YvCQK+yBNKNhT1wjnpnWe223Ws1TGrFSly@lists.infradead.org
-X-Gm-Message-State: AB4q+uHZnRY7q2RA1Mr/VPz9EA/e2/7+dE41EBVEog2DFNI9XWitKY9D
-	PeXZMXGInhZevwgaeZJh7fqtw7LAvfnh9WF3eT7dVcxfCYYhfOMOf3D9svPoGhy+V/ksc4+s2eK
-	FnwzIiC9wSQ==
-X-Received: from dyvp21.prod.google.com ([2002:a05:693c:8855:b0:387:484b:dc7d])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:818c:b0:389:ef33:6483
- with SMTP id 5a478bee46e88-389f63a851dmr9155962eec.26.1797274884446; Mon, 14
- Dec 2026 11:01:24 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:01:13 -0800
-In-Reply-To: <20261214190113.793840-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1797275036; x=1797879836;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
+        b=gySCIqnP4bJuYoDGHRg4bDvROvwllG0+JAlQt4mMLF+dQb380lDAzdWQdQnp2d507R
+         wDARDeulSykpe3AW+2totlP/hFmmiGpeOEWwzKDhYTpJOhL64AHGykhd++UZVB8mOZer
+         JsRtshGox+HM8hOKLYdQZ3XZECEgFZgVuko78gasfWqj2KyrvrvGu671ERhkgXqOowBP
+         NmVegrr8m6Q0wdI6CHPe7bCtqH02QT4eTi80Xj7h5ri4oV5keA8LSDXuhPIwfxLFmHai
+         lLoC4G2Rex7qZqpjhLMdVqe15tFseQdLUwiXhG+O8Iftf4j13eBluuZXMOSCdyF0ihNa
+         ErcA==
+X-Forwarded-Encrypted: i=1; AL+hErHGOGQtTGExsal/U1Pk2mF5bt4k5DVSniIxJhGp4KM7ltPXC8BX0QL2aqLPwdjA4+c8NDJb9p56Fphn5VTos4RC@lists.infradead.org
+X-Gm-Message-State: APuU4Z9dGDUp3dTPmRLMDOatIlRvcI+gf+XWJVggbvFH0+zBGHsZPXoC
+	+nMZPuHIaSPsv78jLVpzyAEe2zyLbfvT1g8dS7xSxUY7A63L+57/gTqUKsBUmqUrwlpFpvaC1yJ
+	g5ITfYPXc5eQHJ0UsZaWfQ99XcGY3Rc0/9CfKtXVo
+X-Gm-Gg: AZFdTZfjAhNJzMTiLsvurShPrfhpluxDLzcN/Nq19OIuzkmWipyFvH0Dz75ydHdueQW
+	ec2wLYWyoBNuUwv8LGdQIZfGc4EoUiqDbtFUk1VbBHxRNWpBSVh5W6wBJPQSIDBlFjCZan185R1
+	gpvUv+Zjn9J0nxXQLvElFTQS/H2w+irqikxyrQyC7I3xpCmb8pkCN75oE+X6BXl7rHaL7OFQBJG
+	fTRi03oug2qjIZjzxeNtVlHO8zrNE2GFa60P5a/wL43cHmHag7sEZWEKRimqnRg8zofsvZ8qTlf
+	wBjvO4fPOwF116Naa0Anfvh9Jl1C5kLcx4qrPrEToR1vkiPQ69jQNeGihIGwvOiIuVOciIGMVJf
+	4iFNTrvEzxptAfzyQfru9YgjdbMkoPFZtwOZZ2ptIYDRrdNDHEaUy6yi4VfkB+hECNgC0tFQZuC
+	qqyn4Wmm5lBglT
+X-Received: by 2002:a05:622a:4c16:b0:55e:36eb:dfb1 with SMTP id
+ d75a77b69052e-5602f406597mr561661cf.27.1797275035737; Mon, 14 Dec 2026
+ 11:03:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261214190113.793840-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214190113.793840-4-irogers@google.com>
-Subject: [PATCH 3/3] arm64: dts: broadcom: bcm2712: Add AXI PMU node
+MIME-Version: 1.0
+References: <20261109080126.417161-1-irogers@google.com> <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
+ <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
+In-Reply-To: <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
 From: Ian Rogers <irogers@google.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Stefan Wahren <wahrenst@gmx.net>
+Date: Mon, 14 Dec 2026 11:03:44 -0800
+X-Gm-Features: Aa3M54oxZCo7T-dUC85Fxr7xAb6Hs9WwNHr2mZPJVhoUs0ql81xDVmoeLw028Sk
+Message-ID: <CAP-5=fWRD0AgdF6v70=t7sStNV8VDf-aJGj4hMLA8S-+aTsD5w@mail.gmail.com>
+Subject: Re: [PATCH v19 0/3] perf: Add Raspberry Pi AXI PMU driver
+To: Florian Fainelli <florian.fainelli@broadcom.com>
 Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Dom Cobley <popcornmix@gmail.com>, bcm-kernel-feedback-list@broadcom.com, 
-	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+	Dom Cobley <popcornmix@gmail.com>, Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	devicetree@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_110125_937263_DABD4AEB 
-X-CRM114-Status: UNSURE (   9.37  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261214_110357_649225_35ECE5A3 
+X-CRM114-Status: GOOD (  20.95  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,41 +125,71 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Broadcom AXI bus performance monitor node for BCM2712 SoCs
-(Raspberry Pi 5 / CM5 / Pi 500, both C0 and D0 steppings). The two
-register ranges describe the System AXI monitor (0x7c012800) and the
-VideoCore VPU AXI monitor (0x7ee00000).
+On Mon, Dec 14, 2026 at 10:27=E2=80=AFAM Florian Fainelli
+<florian.fainelli@broadcom.com> wrote:
+>
+> Hi Ian,
+>
+> On 12/13/26 17:38, Ian Rogers wrote:
+> > On Mon, Nov 9, 2026 at 12:01=E2=80=AFAM Ian Rogers <irogers@google.com>=
+ wrote:
+> >>
+> >> Motivation & Background
+> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> Currently, Linux lacks a standard perf-API compatible driver for the
+> >> Broadcom AXI bus-watcher performance monitor blocks on Raspberry Pi
+> >> platforms (BCM2835, BCM2711, and BCM2712). Prior out-of-tree vendor
+> >> solutions relied on custom debugfs nodes and ad-hoc kthreads, preventi=
+ng
+> >> integration with standard Linux perf tooling (`perf stat`, `perf list`=
+,
+> >> etc.).
+> >
+> > Hi,
+> >
+> > Friendly ping on this v19 series after five weeks:
+> > https://lore.kernel.org/linux-perf-users/20261109080126.417161-1-iroger=
+s@google.com/
+> >
+> > Current status:
+> > - Patch 1 (dt-bindings) has Rob Herring's Reviewed-by.
+> > - All three patches passed Sashiko review with no issues.
+> > - Dom Cobley tested v19 across BCM2837 (Pi 3B+), BCM2711 (Pi 4),
+> >    BCM2712 C0 (Pi 5), and BCM2712 D0 (Pi 500) on the Raspberry Pi PR,
+> >    and another contributor independently reproduced the v18 multiplexin=
+g
+> >    timer starvation on BCM2712 D0 and verified the v19 fix restores the
+> >    100 ms polling cadence:
+> >    https://github.com/raspberrypi/linux/pull/7671
+> >
+> > One note: looking at the list archives, Patch 2/3 (145 KB) did not make
+> > it through linux-arm-kernel (likely due to lists.infradead.org's 100 KB
+> > message limit), though it is archived on linux-perf-users/devicetree:
+> > https://lore.kernel.org/linux-perf-users/20261109080126.417161-3-iroger=
+s@google.com/
+>
+> I am intending to give this a try on the Pi 4 and will let you know how
+> it goes. Would appreciate if you could also submit the DTS patches at
+> some point?
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- arch/arm64/boot/dts/broadcom/bcm2712.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
+Hi Florian,
 
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-index edae2f3584a8..5d3d951aefc0 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-@@ -250,6 +250,12 @@ system_timer: timer@7c003000 {
- 			clock-frequency = <1000000>;
- 		};
- 
-+		axiperf: pmu@7c012800 {
-+			compatible = "brcm,bcm2712-axiperf";
-+			reg = <0x7c012800 0x100>,
-+			      <0x7ee00000 0x100>;
-+		};
-+
- 		mailbox: mailbox@7c013880 {
- 			compatible = "brcm,bcm2835-mbox";
- 			reg = <0x7c013880 0x40>;
--- 
-2.56.1.987.g2ec0ab4260-goog
+Thanks for testing on the Pi 4! I just sent out a separate 3-patch DTS
+series adding the AXI PMU nodes to bcm2835-common.dtsi, bcm2711.dtsi,
+and bcm2712.dtsi (with the BCM2711/BCM2712 VPU monitor at 0x7ee00000):
+https://lore.kernel.org/lkml/20261214190113.793840-1-irogers@google.com/
+
+Thanks,
+Ian
+
+> --
+> Florian
 
