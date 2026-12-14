@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE76606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A68606A329
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:31:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t63WSNfI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdZ42olh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CgzikvgJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bma7WBaT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mAzZz5rpPeqFVs+aeG1c64GJjqWOwo/JFVOrXEoVUEo=; b=t63WSNfIpU82YB
-	16xZNvLoFTLl04ehdlEWdEKerWlMcaJIo/oQx7QjN0UIi7HbzTj1ozNNAyjpgSVtQnoPrF3aNUVfR
-	BvUUWx2IGc5YdjQhDkfkscLHooSYdFsdp6czOOfxK+al3j4Qu0jD/JQUJ+DiOQGxMV2zZ3WfSIPis
-	VwgLqXcs26uP8bbY6hLF0nJFA215ahNNWlP7joM43PJhzdo7bFgBxw/8zwvmFUSd+HpvgxfIITVwk
-	kMgzi6EZmiiEOSJhZU8uCD5qXqQsTx7M3AnaZvbCTk8PZg5RyO8/b1f3yZUlvUGAgG/fN/XNiSQqL
-	PFcVKzd99OMVNIDJDBJQ==;
+	List-Owner; bh=pBiuxL3IsH0yX1t/nRHIhRqz9aokYM+Jkx8fRVc4oA4=; b=CgzikvgJ9OzFBz
+	kIn9UqDksz0xUqHFQs2ovcFQdx0bhykh6CiPDbVRQ1wGuA9WR1YQ4TumKMJ94QARWd1r1LY2EfLdY
+	woZWIidpeR4EY932aH2Vjrd7wr+/adb5X57E5NuVHHGisPZT/i5YFveoHt1+mfP+1/BXmSvK9sLKO
+	JrwcTO7Zp9iPRNFoW6uVHX2bLlOBveNkFqqQztYRKU1sc5FL9ZIQ0TaAUk/H2DJGoG/u//3yzwy06
+	c6sj7XTHAYr/7OkxKLSbk6u8/ocSSSazV9NgF9MdxfS9dNagNcaaex/Y1adv8TcQCiyOxZ8KCaRYo
+	PQ9NQLLj3cXDZhWqg2Ig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0WU-00000006T3Y-1DPg;
-	Mon, 14 Dec 2026 07:31:02 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd0WU-00000006T4q-45Wd;
+	Mon, 14 Dec 2026 07:31:03 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0Um-00000006RG2-2DHh
+	id 1xd0Uo-00000006RHc-1XZY
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:29:16 +0000
+	Mon, 14 Dec 2026 07:29:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 460CF40B26;
+	by tor.source.kernel.org (Postfix) with ESMTP id CBC4161915;
+	Mon, 14 Dec 2026 07:29:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CFC1F01569;
 	Mon, 14 Dec 2026 07:29:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8711F01567;
-	Mon, 14 Dec 2026 07:29:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233356;
-	bh=mAzZz5rpPeqFVs+aeG1c64GJjqWOwo/JFVOrXEoVUEo=;
+	s=k20260515; t=1797233357;
+	bh=pBiuxL3IsH0yX1t/nRHIhRqz9aokYM+Jkx8fRVc4oA4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QdZ42olhiRqCXjbBsUQubb/brVcbBdDwvm23z5cmeUWFSgaMlAMVAK0yvvd7WeKhH
-	 Eqg9jGzhaOt/XrwrCotP/BtkeXyHeIzKit5lXo8aeSPp2jXcaVn//cRNgZtUCiIawU
-	 LofM4UcaQX17lOorORJDx2STQT6nBU66bt41AbY+s3MH8CpOjT45XcaW5SGibjbK1+
-	 EKoyg5hcwqQupVtjV2/QKVLKY9m3nSQdKl9Ue4my3/0RVGqMv1BevJ2jDzNd+s7q2z
-	 Whoyml8ihTy+TexDsw2kQPfLGnMAEvq2ldiUYJG2cqg2Egd4IsTiUVPGYvqgLmYyBQ
-	 makzWhPEYA38w==
+	b=Bma7WBaTtbzho3/JyDZhJkNDQ0AzE6VFE95ZdXiTCyrVDL6P+aXyOI4VDvO9zHdL5
+	 3r8hMxu2qcSFBg8esdXuuCai9SouMJL4/M/XL6OLsrH6006v7QdJGiRKRymvwgrQ+5
+	 4VHnTvapG4jyfILMfPbs9IEYjsE3AxfcgAZAHmdzgSb34+JxMgtNAROIQdfMwY6qPX
+	 muL2OJyAnzm2uNvF/9oI8neZYeQxkIg/zSR3L5VqNJmXahkWdq8+J8H9+6fkLMnCEJ
+	 DzwhcKeMbWWv3GBhrUxg12jmHT6RJglIN1hgzZXIjvzO0npzv8N2O5liRCrwPwtjQG
+	 QAgGHINbUAinw==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 08/22] arm64: Remove unnecessary empty alternatives
-Date: Sun, 13 Dec 2026 23:28:23 -0800
-Message-ID: <6d230fab226e2f47e8227006eaa6d145a822b041.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 10/22] objtool: Allow setting --mnop without --mcount
+Date: Sun, 13 Dec 2026 23:28:25 -0800
+Message-ID: <f207d747dab11661afbfbb4821b73ded09e50e7f.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -85,43 +85,33 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-Message-ID: <20261214072823.GvzjHRDlSIeLCgmK4-GoTf5DwlfkK926-wi826dr-_c@z>
+Message-ID: <20261214072825.vHq-EEYdDW7Gqh9BHaySkY629rZ6BDwZ9JwudF8zXkk@z>
 
-The code in arch/arm64/mm/cache.S creates three empty alternatives, all
-from calling the dcache_by_myline_op_nosync asm macro.  If \op == cvau,
-it creates an empty alternative for ARM64_WORKAROUND_4311569.
+Instead of returning an error for --mnop without --mcount, just silently
+ignore it.  This will help simplify kbuild's handling of objtool args.
 
-Since orig_len == 0, the alternative patching code mostly ignores it,
-though it does do an unnecessary clean_dcache_range_nopatch().  It also
-triggers an objtool error ("empty alternative entry").
-
-Clean it up by moving the .ifnc check outside the alternative emit.
-
+Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- arch/arm64/include/asm/assembler.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/objtool/builtin-check.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
-index 020670814bda6..7793a3482a0de 100644
---- a/arch/arm64/include/asm/assembler.h
-+++ b/arch/arm64/include/asm/assembler.h
-@@ -369,13 +369,13 @@ alternative_else_nop_endif
- 	add	\start, \start, \linesz
- 	cmp	\start, \end
- 	b.lo	.Ldcache_op\@
--alternative_if ARM64_WORKAROUND_4311569
- 	.ifnc	\op, cvau
-+alternative_if ARM64_WORKAROUND_4311569
- 	mov	\start, \tmp
- 	mov	\tmp, xzr
- 	cbnz	\start, .Ldcache_op\@
--	.endif
- alternative_else_nop_endif
-+	.endif
+diff --git a/tools/objtool/builtin-check.c b/tools/objtool/builtin-check.c
+index 75b11dc85010e..b89c7dc7983f3 100644
+--- a/tools/objtool/builtin-check.c
++++ b/tools/objtool/builtin-check.c
+@@ -145,11 +145,6 @@ int cmd_parse_options(int argc, const char **argv, const char * const usage[])
  
- 	_cond_uaccess_extable .Ldcache_op\@, \fixup
- 	.endm
+ static bool opts_valid(void)
+ {
+-	if (opts.mnop && !opts.mcount) {
+-		ERROR("--mnop requires --mcount");
+-		return false;
+-	}
+-
+ 	if (opts.noinstr && !opts.link) {
+ 		ERROR("--noinstr requires --link");
+ 		return false;
 -- 
 2.56.1
 
