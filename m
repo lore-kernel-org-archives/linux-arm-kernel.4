@@ -2,78 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABD6606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6697D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sa2GRaBV;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=JBOSCdw2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mEzEeVNC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AUwJot2oXOZ4ydL8g0mEI4NHgz97TkO9vgj/DuKZ0/w=; b=Sa2GRaBVt6PUfb
-	5ET2gHqZliXXQNgOC4tl05jSUX7aF2EBvi3kNpVHWrewxcezW0gqiVSssef8MxR3PLN0Sq/Gnlxoa
-	UsoxJhmdCL1TwAH2o8AORBcv9hYqvoLl8uJIBENljakEe5z3gmVygJ9K9g7HiV75e5zLDAsVwppKD
-	3gOVwz5KSScHfDVQEdJJM47onQ8K3GGiP8lOx7uu7B0SoeI0diX+DQxqWomO3aHe1PiMCNiW7FrPs
-	Ny0tmwYtwUcClbdKr6rE0tHaFbXOyGH2eOrMqNJNuvbE/Z/5vCj+fgGRNY3wGiHPITYp77MtKWTFI
-	LVyv6Pdu7uyACRZcyEhQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=; b=mEzEeVNCldB0JW0jzoL/iZx/OB
+	GLmegLIywhdcav08h3xTm9Kopni3O6XivIk3iC6PVdsR57GcA/cWJiuQX4eHUMasC+NOZEuiPxeFQ
+	M7dASEjT9mi6mPW6MUIFTMtpa60BNSbNGa3rpWfOSIztJ+pP6qoNr8hlx3ZZfpVIMwAkIMvt7NBYL
+	Ig9A2Z4G2d6+/IwZRN0xQjGxetYK4S9SFNT/SMYD+Sy1k4/il96qwKkdF7XcUPb00Zr9elQ4SxNuC
+	YT9BG7GaPF+OErywVljTeQSxCbrStmGh9DYLPFweOITLsxngPrxqU9L2K7QtTQA5PkF+9W3eFI8Xc
+	+4n3aJMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCPT-00000008oiP-3ilv;
-	Mon, 14 Dec 2026 20:12:35 +0000
-Received: from mx.nabladev.com ([178.251.229.89])
+	id 1xdCRH-00000008owG-0l6z;
+	Mon, 14 Dec 2026 20:14:27 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCPR-00000008ohc-1l4M;
-	Mon, 14 Dec 2026 20:12:34 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 97F5A10215E;
-	Mon, 14 Dec 2026 21:12:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797279142;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=AUwJot2oXOZ4ydL8g0mEI4NHgz97TkO9vgj/DuKZ0/w=;
-	b=JBOSCdw2EzRmUC1Fgeolm1902XyfpgK/gubzmpKGLzKzsm5p3Rp5TGPm9VEKFsiinM4FIp
-	UQCw1hma7p/Qupd/yGYJ6jXgLDkjB0m8G6Ak69Yxmwmu/rAtw37xahFQni1PcBCJyRih08
-	Z7W8rSZt943bkt7C1sZqY41Sq6V29hgzX+eSK7ELfD1e8b8MKn02UvZGG6pJBObSZrIEFl
-	RhlsIyxLGnofZ2qKzOLUwiATQMLlIR/hjhhyJRCWRfY2thRi2zJf4VpUOXrL/V8a75ib1j
-	XqppfUW5uk3f0HD/qeMw0AMUDCI2e+Ya9LEyHjxqJPOUK5UHjmFQkEa8KTcnWg==
-Message-ID: <bcfc94f1-e59a-44d6-be56-ec953382d997@nabladev.com>
-Date: Mon, 14 Dec 2026 21:12:16 +0100
+	id 1xdCRF-00000008ow8-3qhx
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 20:14:25 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EC3EB60D90;
+	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9421F00936;
+	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797279264;
+	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DgBvn7vo2T/tGEPrm4bEr3pJUGeVa7H5eq71QjqzHDWecj4xQhNLZrGhzlOZInRi2
+	 F4prs5lC/Y2UyauJytKtrkyW18hc+Gi3CBEEK0Qf405piBTPfgTHZzFfjzlQcjPPV9
+	 51j2q6vJXwcecCb+UG98WVPoZywO4lr+xfBdu7bdVcAsV0pMqdw2iQURS72LVBMzDa
+	 w/YzHqTrkQQ7o+AL71LocLzKIcrqij1bOqbWsC/EYgcOyqz232XVb80a74YAnxTDKm
+	 IEfhmNJ2Gb3NjYpDywqEmmSWsPYkgPcRw7mJ69qSQdi63IStNSfvGxPbwAfbkO7GCA
+	 nKALR8iFkJLCQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdCRC-0000000BNTb-2go2;
+	Mon, 14 Dec 2026 20:14:22 +0000
+Date: Mon, 14 Dec 2026 20:18:18 +0000
+Message-ID: <875wwvobud.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	Jintack Lim <jintack.lim@linaro.org>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Yanan Wang <wangyanan55@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Usama Arif <usama.arif@linux.dev>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault
+In-Reply-To: <ax_5V6wh9zQuTesm@gremlin>
+References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+	<ax_5V6wh9zQuTesm@gremlin>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO
- PHY
-To: Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
- linux-phy@lists.infradead.org
-Cc: Pankaj Dev <pankaj.dev@st.com>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Rahul Kumar <rahul.kumar05@st.com>,
- Christian Bruel <christian.bruel@foss.st.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Patrice Chotard <patrice.chotard@foss.st.com>, Rob Herring
- <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>,
- Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
- kernel@dh-electronics.com, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-References: <20261212180851.160666-1-marex@nabladev.com>
- <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_121233_690524_F19D4880 
-X-CRM114-Status: GOOD (  10.84  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: ljs@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, jintack.lim@linaro.org, leo.bras@arm.com, weilin.chang@arm.com, wangyanan55@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, usama.arif@linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,50 +97,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 6:52 PM, Fabrice Gasnier wrote:
-
-Hello Fabrice,
-
->> +static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
->> +{
->> +	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
->> +	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		   SYSCFG_USB2PHY2CR_VBUSVALID |
->> +		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +	u32 val = 0;
->> +	int ret;
->> +
->> +	if (mode == PHY_MODE_USB_HOST) {
->> +		if (submode != USB_ROLE_NONE)
->> +			val = SYSCFG_USB2PHY2CR_VBUSVALID;
->> +	} else if (mode == PHY_MODE_USB_DEVICE) {
->> +		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +		if (submode != USB_ROLE_NONE)
->> +			val |= SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +	} else {
->> +		return -EINVAL;
->> +	}
->> +
+On Mon, 14 Dec 2026 14:39:11 +0000,
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 > 
-> Hi Marek,
+> A gentle ping on this one! :)
 > 
-> I've seen some sashiko findings (as Dario I think). I'm not sure if Vinod is expecting them to be
-> fixed ?
+> There's an existing bug fixed here (and no measurable cost), and Usama's
+> patch [0] relies on this (it happens to make the bug that this fixes far
+> easier to hit).
 
-I have seen the wall of generated text, I didn't have the willpower to 
-read any of it, maybe next week.
+Please see [1], and specially the last paragraph. I mean every single
+word of it.
+
+	M.
+
+[1] https://lore.kernel.org/r/20261211135514.2777344-1-maz@kernel.org
 
 -- 
-Best regards,
-Marek Vasut
+Jazz isn't dead. It just smells funny.
 
