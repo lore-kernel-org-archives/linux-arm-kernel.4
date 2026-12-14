@@ -2,66 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85178606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1816B606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DSgGmPsR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtpHtejQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jirVPel/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkaio0b+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Mz3GZTSaNfhJWLHkzc+wwpALKY4gJqnuNx74ImT9iQc=; b=DSgGmPsR+t9w7b
-	2kAIC8VlHcofwQB6nMRn6cYOAaw8cqEUy2MtEsbA5JT4thbwymABZEDTd+iMzfT0rE3MrDmkhF+ek
-	1pGcPA5HpNt90pFnQffHuXc7qyslD46OEH9NvB9ayQzLjUjH+dLfmiEPv95r5mGDW93qIZwaEHJ/c
-	zZrBdin/W1iih3qfPfMOvnNxy2dn5RAboNuyJZGRezAbMNOvX39v3hi/4M1aZhie5vkx96yuf7KcE
-	iz0CDt35UDqo1/U1QXLBVtdhzSi2LEO7JjdKtr3BLtc1tMopBzo6lNjrESNtbzs2TdsWKRj3Bz+RD
-	wdXoHRHbeZZk11d5Ylgw==;
+	List-Owner; bh=wFlFy+mj3mC0YDtqQLpLogtfE0OQG1UGNKWycgbwRRU=; b=jirVPel/Jlo8dV
+	2HwwuBAoyQvz1yjDuD6YlQWM/cfKrA+zS/Y8NJ3i3KsGlVRCtPxpcwFKy2zyfn/X/2DJPJIfdJzDu
+	DTaJS2UrjGVVn2EMQ06gf+EZ5PWbrpzWyXrh2xlBydkU1cHaLEKQ6jsbgnLVZfWDbYn10iN1kvBei
+	Nvt6UyvOC4G6Hu/pi/1tKh2KCLrOVS/wMWCeKOR5kKutfqtcd5jl6z1bGVEbqBZSScQOqI4CRG/GL
+	Uqv8K0V635PCVPe6FKhBsTnpbZ0noCUQ3y2qkyRyti2NCM8yGcdnq+t+DihZDkNyHiTGayIQ0r+J+
+	Ks/oteTtma6H7/XOwf1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7px-000000081vC-1jiG;
+	id 1xd7px-000000081vS-3OgV;
 	Mon, 14 Dec 2026 15:19:37 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7oY-000000081Ff-2aWZ
+	id 1xd7ov-000000081av-2K54
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:18:10 +0000
+	Mon, 14 Dec 2026 15:18:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5C2C940AA6;
-	Mon, 14 Dec 2026 15:18:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02EA1F01563;
-	Mon, 14 Dec 2026 15:18:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 496934367B;
+	Mon, 14 Dec 2026 15:18:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB5A1F01570;
+	Mon, 14 Dec 2026 15:18:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261490;
-	bh=Mz3GZTSaNfhJWLHkzc+wwpALKY4gJqnuNx74ImT9iQc=;
+	s=k20260515; t=1797261513;
+	bh=wFlFy+mj3mC0YDtqQLpLogtfE0OQG1UGNKWycgbwRRU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gtpHtejQSmc0tLOaY6jkAHiAKFU0hANxIMC91s6zvCtmwP30S485yxo23fSgyrBo7
-	 B67I9Jd03828JGsajny5UQ7nBA/Os9+5wj1/hRR1BOL8y7IU9+rDoxiaSpPKCkHjJF
-	 tbUmEtyJFLsNdbeG6boF4AEvtwjMexmXzi6M6sgweo8SxhPxUQdrHgTbvzwe3hej0H
-	 VhywsGt372aTIFASB0D/3AwI4QT1JXsIzWTZhW3LYZNh/TWvpLMv20cQTDOgUXvPbO
-	 KYAsypFzYvp24l9QP1MOscKt5/nLlIyaFekbGiWIOpUpdVWG6Ve+Pyww49Wyt7R559
-	 J+1v72LpYnCQw==
+	b=mkaio0b+3Izxu5M6R92WE4PTO1WlYU2kJintiHviC0TPhbg/Qc56j1Yy4fUnGj7Xl
+	 NW3HnH4ULXO2ZcFIIK7+LT5gRFyQ+a2LHAvTZecIM4p70+l1yrvJ42IBY1y9JaEXhY
+	 z7LB1ShUO5NAISjNxH5avpqkIcbCH1DQhnlYt2/40AvMvcsD3oeZxfXD+qVnNk3271
+	 Hw9fvKQ2Lg55/cA9OKo/gEKqshQoKYAyyT7wHJBaup1fgJlMqio0HcA0L17YNEcjAk
+	 V9t/WJX9mlK8DQRBHE8N8O98Jqou6CFCIqOZs8i4NgKvP//3d0pHw0jCrDS/3qhzm6
+	 tGxebUhxfNurg==
 From: Will Deacon <will@kernel.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Demeter Barna <me@fromdisposition.org>
+To: iommu@lists.linux.dev,
+	Rob Clark <robin.clark@oss.qualcomm.com>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
 	linux-arm-msm@vger.kernel.org,
+	freedreno@lists.freedesktop.org,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
 	linux-arm-kernel@lists.infradead.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2] iommu/arm-smmu-qcom: Add SM8350 MDSS compatible
-Date: Mon, 14 Dec 2026 15:17:00 +0000
-Message-ID: <179725225990.350945.13494980907103989657.b4-ty@kernel.org>
+	linux-kernel@vger.kernel.org,
+	Robin Murphy <robin.murphy@arm.com>
+Subject: Re: [PATCH 0/2] iommu/qcom+msm: Use identity domain for display/GPU
+Date: Mon, 14 Dec 2026 15:17:05 +0000
+Message-ID: <179725181517.344239.3629707910087543482.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127-arm-smmu-qcom-sm8350-mdss-v2-1-dad015f87aa2@fromdisposition.org>
-References: <20261127-arm-smmu-qcom-sm8350-mdss-v2-1-dad015f87aa2@fromdisposition.org>
+In-Reply-To: <20261029212344.346069-1-robin.clark@oss.qualcomm.com>
+References: <20261029212344.346069-1-robin.clark@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -84,20 +86,28 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 15:09:10 +0000, Demeter Barna wrote:
-> SM8150, SM8250 and SM8450 MDSS are in the list of identity clients;
-> SM8350 looks to have been missed.
+On Thu, 29 Oct 2026 14:23:41 -0700, Rob Clark wrote:
+> Similar to what is already done in arm-smmu-qcom, match display and GPU
+> compatible strings to pick identity domain type for them.
 > 
-> Without it, the framebuffer left by the bootloader takes unhandled
-> context faults (SID 0xc20) as soon as arm-smmu probes, and the panel
-> shows no picture.
+> So far, we have an "evil twin" domain kicking around after drm/msm
+> attaches it's own domain.  Until now, that has been relatively harmless.
+> But it becomes a problem with [1] when we start using sg_dma_len()/
+> sg_dma_address() for setting up mappings.  Which is required to avoid
+> problems with CONFIG_DMABUF_DEBUG (dma_buf_wrap_sg_table()).
 > 
 > [...]
 
-Applied to iommu (arm/smmu/updates), thanks!
+Argh, this caused me quite some grief as it conflicts with ("iommu/qcom:
+Use identity default domains for the MSM GPU and display") by adding the
+same stuff in a different part of the file. You even reviewed that one :/
 
-[1/1] iommu/arm-smmu-qcom: Add SM8350 MDSS compatible
-      https://git.kernel.org/iommu/c/4c31120885eb
+Anyway, I think I untangled it all after running into the build failure.
+
+Applied SMMU change to iommu (arm/smmu/updates), thanks!
+
+[1/2] iommu/qcom: Use identity domain for GPU and display
+      https://git.kernel.org/iommu/c/76c5490c99a7
 
 Cheers,
 -- 
