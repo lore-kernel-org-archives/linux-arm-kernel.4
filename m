@@ -2,146 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA40606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBB2606A690
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 16:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yY1/koiM;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=m2AOaFxN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YjKiciY2;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NDTfk4Ze
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=; b=yY1/koiMaGrPTYp8VIeGCgXlIg
-	vVi3BVncvsUq71X3pplUooEZ0OPTWfAnlCc8rKPhzSOtDFWE+PJTCPHoXFvqzWR2sFrWOyF1w/0lt
-	Cff95/9ZMHHxlMbflVrNBmgl6EFerEQ+tt1v3/pqckXwIzihKG/pRrQ4StukORJu9/ADgba7v6sCg
-	m+E++VpMOdWTnTQjnG4K3XLuu5ahKrJnkosRfTqJj/EN/9NQws9FBFmxf8X5lBXBRIGTL4ucrtaRu
-	ZZ/mIro6dS4nvN0bP6WNfcU5qsji6LxDN+79puI4WPyYPpOP20IRUo6EanxedHbOdu0e3WrZNTStW
-	VESIOVLw==;
+	bh=C6Rzx+kSGGggKmyVTg1UHcCHmTqotMz80jaNsmZwaLU=; b=YjKiciY2rrNQP1DWp6SqfD7EMM
+	FL5kvFkf+MqglUT2rnHsNMhnMhvdv8Q1efVs9WhXS7HNIXf+DBfKjVGd5BCcy9nlITd16HZuwK4pN
+	beDiaCeUNQS9fDqElBb9YtjrTpFvpgcb3Xv2J1TZC9tmw0o3aYRVDbscO7IWM/I+yptAZCu/v5YId
+	UlrK6ooOhpYORIlbDk7WXVczb95VTOclc8VW6zzSFDyapk9LT9bxKtfdOzToem/yilW+ozQZ3yrcN
+	sCVAUv6ckuN5EHl6ufU1DpZycxL2bWpEFngWu4GS1g7pzKlKa+GKjL2q4UxU4AFA8Tb7UJR8HJj16
+	I9J2yFwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8uQ-00000008Bhx-1bzm;
-	Mon, 14 Dec 2026 16:28:18 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xd8vU-00000008BsA-2jSg;
+	Mon, 14 Dec 2026 16:29:24 +0000
+Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8uO-00000008Bh5-1yxM
+	id 1xd8vS-00000008Br8-0Thm
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 16:28:17 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=INwde6QdZ77NT3v1v4/FwzSUhZQ8YS9N4f8xYUR5kqmIqEALYUiuKfbBpFC87LiR6ki9q1YEoxNXAG4ojc89dUjFbcasqyH49qTvyk7K2n0BJAU30FW1nhMTiRpivFj2SMsYJCeoUGlVFOh20aCY47ZImge3PxXWjVlzh6jV4+AQ0Q6t+yxpyhC0kqPAXZU4FTWdBSly3nNX6PfswHROtiau+eS0g6WxmYSvJ1CHVb3LeOzmauQqY6vq/a1IAgNcrgzYtHe22iFOiBSwdm7kSMgMf7ck2dRdixJaYBvxXQQnnWgdxAcXo4oFiMaHUuwko8lOVADPUP0QX/geyRZHhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=;
- b=VI5257HwUkV2g1VchxMrYXUIuqSKGoZyoB1n1aemenTUoRmHv+R8VtdXeE0Gt1L9M+UFAPhJheNpmvRrBk0SJJZ1myOjCJE3IvtpIIv5utH6Kpzvm6moMfxJtejA7vSH5iV1EKYel+3msCeXij9NYpLZsULRIjWQhlurnCvqvAS1l+D4MBQzO6yd9+AmQk0lzBofF3FmK2WKY5jzKWQwfx/ULyHnTo+/RThY2PiAUENpuQhJWcLkB0Sx2MAiLizw3PbZVKspx/GEg1jLNSYopFF+lbsWtiiZTRNoZ0ICqDeJSfi3DlewMRYXd9OP8Hh5DskI6Pu8oMWJJpN/iMwh4Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=;
- b=m2AOaFxNlYAtSnQbrUaoUjp5L8/hjhSvngJzH9YVOnF+Zj5JoF+sznq2NQOfWazH7z7lL7zHSLVPzAmA1pu6JsTOd1YgPGAcBYGGa8d2CDSuHBYo7yWsStxEsVh+GC5aG+xcV8Knoa8ReZot+jCRTNLNJoHQGKocIRi7UaDNIttL3sYxBm40BwnhGEUjz2JCBu+BMyjC/a2C9rsNlz0FydmYPzigZGbVLwwSzg7uLfC5NDTcrFBJL1wCO8bCRCkosZkfsihdukDDqjvDIxNXfMzkHtHiMotER0BfTyeANtnt/eRMX4Kx4Nmyj5O5AriVtQva6xo/AcqB9+ztSXWiEQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM0PR04MB6900.eurprd04.prod.outlook.com (2603:10a6:208:17d::10)
- by DB9PR04MB8155.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 16:28:07 +0000
-Received: from AM0PR04MB6900.eurprd04.prod.outlook.com
- ([fe80::7fda:8431:ca1b:b023]) by AM0PR04MB6900.eurprd04.prod.outlook.com
- ([fe80::7fda:8431:ca1b:b023%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 16:28:07 +0000
-Date: Mon, 14 Dec 2026 18:28:02 +0200
-From: Vladimir Oltean <vladimir.oltean@nxp.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Gregory Clement <gregory.clement@bootlin.com>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, 
-	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Christophe Leroy <christophe.leroy@csgroup.eu>, 
-	Herve Codina <herve.codina@bootlin.com>, Florian Fainelli <f.fainelli@gmail.com>, 
-	=?utf-8?B?S8O2cnk=?= Maincent <kory.maincent@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	=?utf-8?Q?Nicol=C3=B2?= Veronese <nicveronese@gmail.com>, Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com, 
-	Daniel Golle <daniel@makrotopia.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
-	Frank Wunderlich <frank.wunderlich@linux.dev>, Pietro Ameruoso <p.ameruoso@live.it>, 
-	Aleksei Sviridkin <f@lex.la>
-Subject: Re: [PATCH net-next 02/12] net: phy: Introduce phy_mux, a MII
- multiplexer representation
-Message-ID: <ayAX7Ez3dl1UGSiH@lxl00025.wbi.nxp.com>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
-X-ClientProxiedBy: AS4P189CA0055.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:659::22) To AM0PR04MB6900.eurprd04.prod.outlook.com
- (2603:10a6:208:17d::10)
+	Mon, 14 Dec 2026 16:29:23 +0000
+Received: by mail-ed1-x52a.google.com with SMTP id 4fb4d7f45d1cf-6c2fa8129ccso3587882a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 08:29:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797265759; x=1797870559; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=C6Rzx+kSGGggKmyVTg1UHcCHmTqotMz80jaNsmZwaLU=;
+        b=NDTfk4ZezUV3wLBWNWuWFsva6pE+7aQIMgfuq5GtzTcGyYZNUYPfQIOlgO/GK3yA34
+         K57nEi2t20Vb15Kdq9gH8Sy7ACobv2DRFKE9YolYz2m50ZszqgaI4kigdg0519gSksU1
+         gnTBRiqDEj8ewySAV0uT5P73yP+g8ZnFhOfW5S97a1oOvZ9uny4Sd+2aAGH0zcVAZ+aC
+         518aKSJ1SNBxqr2314rFhJHiHay8gUfT63KA09CqasBibmWFpVMf1aDeXLeV3t8UXn7R
+         /LXuq51oaEkB6+Ou/XXoAb8xe5cwKChiSxQ9DSxk8q0jWpGvgo5Jl51AdiP0BzDJTEl+
+         NIgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797265759; x=1797870559;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=C6Rzx+kSGGggKmyVTg1UHcCHmTqotMz80jaNsmZwaLU=;
+        b=qSk13pUrre6TrzR2ZrO87SFRACO3q5dKqgWIeXHtPegoEeGB+0GW7poAa5NYW0YcQB
+         810SqOgzc5wi47j3GaM+0YEDgzK0bAGi9Oydpk7KHhfaFWGiPxCycTyxLsL3eNLoa5r8
+         B2xQiPr64IdRkTKDsxV3pcQ6BbmNX6qzCjMr5yD0aJTQT+CM7XaHrUEqoIUFfbdcE4b+
+         1PM1zx9LLqTaWlKN6Iah3SO9nMK8rghOGxGc270V9Ht1c39fQQUsXay0K9d0FfmYPkJ1
+         iPTXnxlB723GerB/wh9nRxa6sEELmSa32+EotKW9sXGJEc3EG7Ohl3oWEMjBQ8jkdjeh
+         Ao+w==
+X-Forwarded-Encrypted: i=1; AL+hErEUsts7Wwct8+TG/XCp2pHjiNBwezEZfgBmfrxcTYLReNlMGuVRs2bfGWmu7QC4qu5LWzuMJXc+KJiY/FFGnni3@lists.infradead.org
+X-Gm-Message-State: AB4q+uEqY66XJNZQY+g4IczFuOb8gS5kxcmoDY9Oo8QsXBPpPdKykQ3F
+	XmeDbr7IwESQaY+ZN8o6u59skSnpv6Imj8g7rT4+lNVfLR8rbY/91hp3dXKObDieqdo=
+X-Gm-Gg: AZFdTZfu9u1mMxxVqw9djS8HfZOX5hsM+/ypqZDPExXKkXe9aYoYc3Kv7HnaL2UK3Cm
+	wN0hslM6+fxFMUBStWn+gZmaDOfL3y+qfN1p8byg53W2ZbHpVTcOopNQeMPVAGJlYEwAHEmfjDs
+	09jZAjR9Y0ewGIwVgcN+2CIBLh6RGUdmahnaES7F3DufIZhXaCpMOE2IUd8DqJ8l6SAhKOUP/tr
+	ziAA/acNB3pu+gLbqoraJ4tguzIxAxTAJq1Y7enF60A8nqc1R38zbCbSu9mP8eFNJgl1KzGg9aS
+	724L37MxFigb62e7ijbWDFdwo3eE2zTxjFx3DmvuNLuNSRblWLFQQbyZG9vSqQfr56eiOqUJCf6
+	QOAhCpkZz8T6F0/cPNUzW10u5edQ5rI0rkEbpmlZPZikElh6LxFQ8/LUorN67zd7y4OXpr6oAoY
+	4XRMlxznW+4hsfGcaaPk6fEUUOseNv5QQFrMWyjdIz4iu0aObIimwaVCJaiDhAXhDhHvASkqfJY
+	p88HL27ZPcOdBmOPBkKSiBiMxLFHqke1/YV/0sdo0wutAlHLtOVoqffcknNgo9gKaAtTcElihDy
+	/SWwBraqIkNZ29tgQhX0yyzrpyi1Bcymwp2wwk9AUZ4FO3ZMiNC1ZqD9dUmIiqidIFYJeyIuLB4
+	zQS6xPwqxc2gILTS+8w==
+X-Received: by 2002:a05:6402:e99:b0:6bc:9f1e:9f38 with SMTP id 4fb4d7f45d1cf-6c36d5efaf7mr4458980a12.43.1797265757289;
+        Mon, 14 Dec 2026 08:29:17 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40acb9de7sm2281110a12.4.2026.12.14.08.29.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:29:16 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Mon, 14 Dec 2026 16:29:14 +0000
+Subject: [PATCH v4] arm64: dts: exynos: gs101: raise critical trips
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|DB9PR04MB8155:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: e19b5fa0-914f-4d3c-bf9f-8987b9a43813
-request-id: fead9200-3fff-4979-fad3-08df59ff3c5b
-X-MS-Office365-Filtering-Correlation-Id: fead9200-3fff-4979-fad3-08df59ff3c5b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|7416014|376014|5023799004|56012099006|11063799006|4143699003|3023799007|18002099003|22082099003|261022075727099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 48Hx+I7EadtXNpBJ+m7BGMUVW+3GLA3IiobtwHTvsrFY2Yq7wOzwEo2y5YpdeHXoUV+B2eKkxweuKdGbsaghB5jkVG/O6fS9r3tWmZx89EfFH9x9T+nfrQz2602zZkwxi7Wd/8/7mPcz1JZDdXmCGOa03Lc+P1viT0NAS3sNDiR9I/qiTf/iJSp3nbkN3Q9CQKbdmio0+Q61ZRSIjJHuRXGjaCL2n9kgS9OuDBlU9WdEIBy6ZabUgzClJEKZ2vA4yyl92fwiKFSRZl5gDfWofXfJz1FpIJ2Z9SOPil4h1MSdKo5f+YJJI4ovNq51VNX87qwE2aEQ7jPSXLzwX2ZKhpbzy+CHaZcaq3aTbWCTJFQoVv9VWtQap4HWQlCLQk8a6Eglcfc+O/VnUeaYyaZIL46Pu5eWwVkcPiMo6DrfkBbwiFSiEiT71Xi+doJUAb4qcHtg6DPr9Jfu8KtodPqWaXszWX3978VcZ2mcGJFngKXVsu2xJLlpETpcUu3/US4Mr6xJgMI0VnGdRA7aRlI/b8jHpFFWJrchOEVXq/ryr+8l6Qe7T36l6HOl7UlsU3c77+vaBCYg1p9z8+2gZOpCzFGpS4Y1hN6z/98XVhtbXQtCNjhC/Tfo3hkXKu4Fmjwc5jGqBARiWhDj3WhLDBOo6hsMkZduau+tGH1plIAH+lI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(7416014)(376014)(5023799004)(56012099006)(11063799006)(4143699003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?iKw+VAVYs3F8yeBYBnBazO3I1ISNmanWv+yPqjaAsJhUfMG4MGISXZpn/VFw?=
- =?us-ascii?Q?LBD1swQdzloPIKH5pc9d03DWhFgSrsgixZVy+uvSOc9fq9qfrPwk1sihy0kJ?=
- =?us-ascii?Q?YCw3LN6fk110D/8CIrYn8N1R7cqXO0h0T3b/Re4TC48aAb2lscIG9UWnaBVn?=
- =?us-ascii?Q?W5Q/YI0jQ3RkwoF4CJZk177Coe8QFfooH0NjdYZcCF30zvoNl8TGKY2qhqhe?=
- =?us-ascii?Q?DNtI5ZCGeee8XL5gMDcSEXv10dXp/KwkNVu9mxmpy92FYZdRyEfZj2JRMMoI?=
- =?us-ascii?Q?DsmaCGk60yrSr1dQy78ycakO6cvSIk60odvxf/dq5cvTT2SYwtnn7XBAEnXJ?=
- =?us-ascii?Q?n8ubxZdHqTVMxznzE7MLvD/JTjpg+foH6HQLmw7F+BPOv4hGgF53lTVpc3qU?=
- =?us-ascii?Q?YnWRsbicavFt1ucHengKm6bh1TUpZ94sdcsQvwAWEP/nqP3mPfnVKQWxMGob?=
- =?us-ascii?Q?imAIab1/Yi9V3BSWK/ZStgxgRrfNR5XnUBX2Yx7YZLMgY2u6WQK1sE5efWPe?=
- =?us-ascii?Q?OlARF1KtBWC4cMEtXKD6UCnbPzdWEmVn+GEuqm44VmD4wq7UI+0Kw6KpPxMf?=
- =?us-ascii?Q?wcsBZf1PYOvXqelrV1V8qGB08uIkmQM8ObzjSqOdrRs1IC6kGMC1jULSb8/v?=
- =?us-ascii?Q?ltMKIAljiA3HzYt3JrJp2ovIBbTQo0gPtQGIW1Wvppl9qtC1C49bL/IFnZTr?=
- =?us-ascii?Q?qU2yeX85hgbjt5nY7ibxQrSW8eD7dmQFdJb1OW7ymd4ih+liaOGuPR3tKZED?=
- =?us-ascii?Q?xyL1cL+MWGotaNwQvRsWNd4Xx58ziEh/kv1srkgNCyHTeaesw52yIVp3J5rs?=
- =?us-ascii?Q?A1EVl1Dh+Q9pErZyIKXf4FW3JPllMFDJxSbyWxV7c62VIg6gQuhuJwA14Plt?=
- =?us-ascii?Q?1JG2tO4xVo5B2wyJ4w7XnGT1nHZ9WClGnu1UktNT6dDkUwB6c9sCyF2bLzXF?=
- =?us-ascii?Q?j+6BZjDe1rIwuLYUqUslOd+mmjI8MVLvbB7suiW8+R3K7SGpEfcgUt4l8C7T?=
- =?us-ascii?Q?sT62WW17xxy4oSSBlwVpUVgS03AsC3V5fWVALZgAzIUh7gGmGrh9lPEXfnJO?=
- =?us-ascii?Q?fqnOON587fP7PfZznRO2bulSluQ6/nk3TKyu3QfPkgLlN3WxRjKja+IkXGvv?=
- =?us-ascii?Q?wFwIEPLBrBbMnvSysmzEGuz9JoScRjYHb+KkmKsxuuebttNZav0bpyEdebDA?=
- =?us-ascii?Q?DT0LnVqID8Z03F/00SBzbfZ316bAWd4QPuhfJLnaFb7dZY5n/oM8kdM3x2YB?=
- =?us-ascii?Q?GYFQYi6nVev4h2OEwPdPSEC5cdji/zdzo2evvVkVsgRTz5T9X8KBn1PBGNP+?=
- =?us-ascii?Q?hBpnHMR4II4p90Wqs5pjJCoYSRS1tgEL1avtjS+pePaFP/RbDfRHpUqhWOnd?=
- =?us-ascii?Q?QlNF5F24haEawAjuhKjXpHHzqu1HuaoXQ8q+H7eDnKjJuTsuLCOJlgEdQ/vr?=
- =?us-ascii?Q?m4Uq2iS2NJa16/c+yrEPd1P8IDqQYqAuSXsf1StAyAZLZIXDqNM6jxKkrNSz?=
- =?us-ascii?Q?fTuj+Beirwi2ufVKfZlH/I3hO1nNNOnhgTFXieJeuI74VXepSZScNHJpEEIs?=
- =?us-ascii?Q?4qq4FoSd7Hh1qASa7su+Fg50QdFR1/OVLTtflEBWhMSRE33POGDXYjCUNjBs?=
- =?us-ascii?Q?3XaNiWbAkpbm/6Jm9/voq4q15rLQN8PRINLmFpXFUqiSz6rwnVqfZmUZF8vO?=
- =?us-ascii?Q?/ZOGvG+dSzppsCs3HwSPY42XHkTAtfruTR4f2wlmn3sRf6I6yqhzjrlTCBAK?=
- =?us-ascii?Q?7cKuCfJ+oA=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fead9200-3fff-4979-fad3-08df59ff3c5b
-X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6900.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:28:07.6338
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y25Wix7fT+hxcd1sz3DfxJ6cZ93axLy5TA3Q9sqzQPzTdRiRZtNnNcjQ9O34rSv5GDvcAWU5vuJPZA5VGF/BuQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8155
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261214-b4-gs101-critical-trips-v4-1-83e9ff755291@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAFkZIGsC/0WNyw7CIBBFf8XMWhKGUlr8FeMC6FAnsQ8BjUnTf
+ xd14fLc5J6zQabElOF02CDRkzMvcwV9PEC4unkkwUNlUFIZVNIKr8WYUaIIiQsHdxMl8ZqFDT0
+ 6Tco3KKG+10SRX1/z+fLjRPdHDZT/6F0mEZZp4vKJeEuGWqVNG6zp0EcpTYNaanQ29nFoVddF6
+ xH2/Q3ZDRxbuQAAAA==
+X-Change-ID: 20261209-b4-gs101-critical-trips-9c81a4e2b310
+To: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Juan Yescas <jyescas@google.com>, 
+ kernel-team@android.com, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_082816_530227_8FB7904F 
-X-CRM114-Status: GOOD (  20.67  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261214_082922_200253_90A8C009 
+X-CRM114-Status: GOOD (  15.55  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -152,57 +111,102 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime,
+Pixel 6 can shut itself down for overheating shortly after boot. A
+debug kernel (KASAN, lockdep) based on next-20261123 with
+"thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling" [1]
+and unrelated pending fixes did so in two boots, 67 s and 68 s after
+the kernel started and about 12 s after the login prompt, with no load
+test running:
 
-On Fri, Dec 04, 2026 at 12:06:11PM +0100, Maxime Chevallier wrote:
-> The implementation of combo-port and multi-PHY interfaces can be done
-> either by having the MAC's MII interface muxed to 2 different
-> destinations, or by having a PHY with 2 outputs.
-> 
-> Let's introduce a framework to deal with the first case: muxing the MII
-> bus. Here again, we can mux it with different techniques:
-> 
->  - A Mux block in the SoC, after the MAC, MMIO-mapped like we have on
->    banana Pi R4 for example
-> 
->  - A gpio-driven Mux, can be some high speed analog switch for example.
->    Here again, we have 2 options:
->     - The switch can be controlled by Linux
->     - The switch is controlled through another means, that's the case
->       for Turris Omnia for example, the control pin is tied to the SFP
->       cage's mod_def0 pin that indicates if a module is present
-> 
->  - No mux at all, the mux is just the MII going to 2 PHYs, one of them
->    needing to isolate its MII.
-> 
-> The plan is to support all these cases, with the uAPI interface being
-> phy_port as it'll also allow supporting phy-driven muxes.
-> 
-> Introduce the framework for the muxes, named phy_mux, for now without
-> users, they'll be added in the next commits.
-> 
-> The mux is represented in DT, and is parsed using the fwnode logic.
-> 
-> A mux has multiple "ports" represented by "struct phy_mux_port", that
-> correspond to the PHY-side MII busses, only one of these can be active
-> at any given time.
-> 
-> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> ---
+    thermal thermal_zone0: cpucl2-thermal: critical temperature reached
+    reboot: HARDWARE PROTECTION shutdown (Temperature too high)
 
-This isn't really a comment about the code, but I'm preemptively worried
-about a naming clash with the Generic PHY subsystem. A problem which,
-AFAIK, exists there, is that a Generic PHY (like SerDes lane) can be
-connected to one of several consumers in the same SoC. When that is
-addressed, I suspect the "phy_mux" name will also come up there :)
+The critical trips of the three GS101 CPU thermal zones are at 105 °C,
+only 5 K above their hot trips at 100 °C. The acpm-tmu driver programs
+the hot trip into the TMU as the temperature at which the hardware
+throttles the CPUs, so a loaded cluster is expected to reach 100 °C and
+to exceed it briefly. On a non-debug kernel with all eight cores loaded
+under step_wise, the big cluster zone reaches 101-102 °C within 22 s
+in four of four test runs (two boots, sampled every 100 ms, load
+stopped at 101 °C), leaving only 3 K of margin.
 
-Could your data structure be renamed mii_mux without losing any of its
-intended scope?
+Raise the critical trips to 115 °C, matching the final trip of these
+zones in the vendor gs101.dtsi.
+
+Link: https://lore.kernel.org/r/20261125173959.2198116-1-christian.loehle@arm.com [1]
+Fixes: c916d3263609 ("arm64: dts: exynos: gs101: Add thermal management unit")
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+Now that "thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling"
+has landed in linux-next, Pixel 6 can reach the 105 °C critical trip and
+trigger a thermal emergency shutdown shortly after boot. Please
+prioritize merging this patch.
+
+Changes in v4:
+- Split out of the ACPM TMU IRQ storm series as a standalone patch and
+  rebased onto next-20261211 (which now includes
+  "thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling").
+  No changes to the patch itself.
+- Link to v3: https://lore.kernel.org/r/20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org
+
+Changes in v3:
+- Start the commit message with the two thermal shutdowns that led to
+  this patch.
+- Link to v2: https://lore.kernel.org/r/20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org
+
+Changes in v2:
+- Rebase onto next-20261202.
+- Link to v1: https://lore.kernel.org/r/20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org
+---
+ arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
+index 5ca8360ee97e..b81c332e6c42 100644
+--- a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
++++ b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
+@@ -46,7 +46,7 @@ little_hot: little-hot {
+ 				};
+ 
+ 				little_critical: little-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
+@@ -86,7 +86,7 @@ mid_hot: mid-hot {
+ 				};
+ 
+ 				mid_critical: mid-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
+@@ -126,7 +126,7 @@ big_hot: big-hot {
+ 				};
+ 
+ 				big_critical: big-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261209-b4-gs101-critical-trips-9c81a4e2b310
+
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
+
 
