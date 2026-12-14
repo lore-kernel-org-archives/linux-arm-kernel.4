@@ -2,80 +2,138 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA8F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 17:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE2D5606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 17:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cjP+90S7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvCxZw0x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PetxpyPN;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fHzlNj64
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ynxYJhRsuZVuMaGN61/43/IDWlYVOq6KCjMG9nMMreM=; b=cjP+90S7AAjsfj8aixrHs/8Xtx
-	XCzY7HZqEjFbuB8nNcuI1xmag7nr1o/8nWTLvCaZWmQGSp15R5VNENy6teMa8U3DJwbwC7TnpUbBq
-	thnhnAtnh3RFw6by+pb5YKMYsjI4RV8SHCc8RMceiH/YM5bnLvtE7TK1Mb8pFUR3Wk43Q+eFIVu6R
-	e569iGx8DVYgOA04ENEurSRULEJwpixX0Uf+sQ8n2jT5TuwVCI4qI8mHyd6OI9TBLyt0ivmflXoHM
-	ZWCmfAUJTVuSztk5N3t3dAiDim1Ga461VGd+d3Fbwp2f1mmeIC5JTjfKdb5A6Oc4yPS6u6g7JNw/V
-	Dm4KJpQg==;
+	bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=; b=PetxpyPNEvpRdWOXDnicNLNgRm
+	N1UiE+MaJPktCcqTs9UpJhmfxGhlzEyDoHHtB1suAM1YVIh1AJuv+ZQt3UTbJu9Ygw5X/+PeznHu+
+	+igUu0EEFd0HarIFkqHDeTojaj67Vy/zK2kXpWXgwgBy4OOVDa3tXErCJNRrcvUJduh4MAkQu4IER
+	0/P1/fthaiA+QYGf28V6oE42PRcwb8WOza5OEgmi/ONKZQBDFAkDVFQMAPNTz4Kn+Jk9wRKVbEXnz
+	FjtzWzxNa2U3cWRGtD+giUCEGooz9lNguinjiyo1h6MQ+u2cS7Fs18Xz5Lt+1G3mBkuU1fJAtqSxG
+	4rWJbI8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9tK-00000008Noq-2ShL;
-	Mon, 14 Dec 2026 17:31:14 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd9uV-00000008NyS-3PjJ;
+	Mon, 14 Dec 2026 17:32:27 +0000
+Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd9tJ-00000008Noe-3oV9
+	id 1xd9uS-00000008Ny4-2xCU
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 17:31:14 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E928462324;
-	Mon, 14 Dec 2026 17:31:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AAD1F00936;
-	Mon, 14 Dec 2026 17:31:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269472;
-	bh=ynxYJhRsuZVuMaGN61/43/IDWlYVOq6KCjMG9nMMreM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GvCxZw0xk3aCdgPpidrbGmEpOnnQQDxEJv31UF2f9Q7lxoYYVR6WRN2f636W9aAYA
-	 pLVNz4K8ld7jSAkG23bZ1Ui/mcdEZL/LU9F2zVZGrRly8Qey+9dDJRmBl6aMWMPfXo
-	 otFSi9q67sfrsn9KfGFqQGh0RJuqT/ZMwWQycKoZ0kYF0q77EVPfNGfNTjrHBA3Mc7
-	 1GxVZ0rgZBtkXpnF++O9y8r3fM7CgD9i1xyICLVku7fhelH8IhxzmWWd4Hf+Mafusy
-	 xh82oGjRij5lWSDJAfqRWxWpHm5r7OyG6J1cE7Oz2Jii/HnKXE8iCLLKENeK651U/h
-	 yrrgERb6rmtYg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xd9tG-0000000BJuc-16OF;
-	Mon, 14 Dec 2026 17:31:10 +0000
-Date: Mon, 14 Dec 2026 17:31:09 +0000
-Message-ID: <86h5gfvkf6.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
- Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Christoffer
- Dall <christoffer.dall@linaro.org>,	Karthik Bhargavan <karthik@pereq.eu>,
-	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau <clement@cryspen.com>,
-	linux-arm-kernel@lists.infradead.org,	kvmarm@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: vgic-v2: Don't emulate GICV accesses for a VM without a vgic
-In-Reply-To: <20261214-vgic-v2-proxy-v1-1-8d79c1ff3305@pereq.eu>
-References: <20261214-vgic-v2-proxy-v1-1-8d79c1ff3305@pereq.eu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Mon, 14 Dec 2026 17:32:26 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tpscYkLHMn4tUiKjOQG5i5oiPgZJQatBR8J6jeEi8SHpbvKrmh+r4wQ2f7xhdbZc51EI0l760bLiNhqPUgsMVjJB27RYL1VFCLPdpX9XkBqtLlq2YcLOkniIU5Q3pTRnePk6HprT4WhseEf1Jr3Wcg1WXN8tm7SKE2sy1vp5UniTPhKpZmKuu+id3+YPN7UWup0R8ypubQSi1uSrGIQ0DIxnfzUhLPh/5fQmNJcNNBDc1jH9lk+IVoynEl7Ts0ivhckT8TiKUEp0pjHM9lp3aKd6FlIbnkTOFBVIuafs9rVxISJN/Hl2sfX3L//F6XdIU1Njw3pj9mJToFMGaXgDkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=;
+ b=x0+4ELcaO2ZiRytsR/7xCtjlvs90hnlYzjsUbpLvT8CQGfBLyYCbIjyo/8VeJx/1IxUPFfgynjErhijpE5eJwAaiC2gVG0M2DFT3cpR4kk1XmecpkpKCKXmwFt+d6OQ2jMJpBiy6cFx0ji6B9snbAoAmERr8Qc9D+8B38DP/o0oeCIsebvLBnybZbyyQ6v8iapwk9VynjyztcPzcZiI2/0Rawl78wZC7z72Yij56LWulESnebA9NluZCnp+KGmikUNz7e0gijtpqhUkIw+ORaeAGDWH5r53fiBhEFSfsaTzaBGEIanOJrPWYdFcKaET/cm2Guo1NRxZoX9wnZjtfEQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=;
+ b=fHzlNj64ZMaDm7mZQSXOdrRf/s0INim4izGqTwP7DcRJB0dMHkMxXeNAtBeXH8iORM1av6S9qKjvE8tCdLUSKYp6m+fFE1RSw63BWoPeJcVYSIQCZIUkqjUP60ZXQoeCSWqeR6da+K+Bcs47xKm3cTy9KdIW2JxJoBxgcMccnGfNna3+JNd3OtFwP7s88CEfYS7zfc88HLxhgqv7urOZpqKj+uGrwaAmXW6is/x//rGSqXw1vUuuNaUImb+sPPf73yxxQhaahaRifP8ofrU33b04ljhid2E5uxhWXN5zuVSFAS/HFNpFT1q1WpdGJ09RhN6XCdNsXdOW/85S99OrBQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10796.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 17:32:18 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 17:32:16 +0000
+Date: Mon, 14 Dec 2026 11:32:07 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Tomas Paukrt <tomaspaukrt@email.cz>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Radu Solea <radu.solea@nxp.com>,
+	Franck LENORMAND <franck.lenormand@nxp.com>,
+	Leonard Crestez <cdleonard@gmail.com>, linux-crypto@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/6] crypto: mxs-dcp - Do not map the bounce buffers for
+ each transfer
+Message-ID: <ayAoFx4kz1K4yl2v@SMW015318>
+References: <20261213231310.397182-1-tomaspaukrt@email.cz>
+ <20261213231310.397182-4-tomaspaukrt@email.cz>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213231310.397182-4-tomaspaukrt@email.cz>
+X-ClientProxiedBy: SJ0PR03CA0166.namprd03.prod.outlook.com
+ (2603:10b6:a03:338::21) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10796:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 3b3a331b-edbf-4a26-a848-6d2f2b475707
+request-id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
+X-MS-Office365-Filtering-Correlation-Id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|22082099003|18002099003|10067099003|261009223027099003|261102123227099003|261026135527099003|261026140227099003|261021123027099003|261021135927099003|261021130227099003|261022075727099003|261022113327099003|261022115727099003|261022105027099003|261026121527099003|261028144727099003|261021133027099003|261021121427099003|261026130827099003|6133799003|11063799006|4143699003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: 1q1b7pRz14rKfLbPATQD7Vzi9w25k/dlud4w4hngupIEQZBwpkkpzChSPsxb4KyY+dRn/3l5XZU97DiwTy22Sx5cwosEjI3DXO6SiIwcvcrs65+pONW4ZI1Z6JjNuPZVfZCjvVkTZtf2pKvgrv497BPfEer7GWxTKIntGz45FlYXDyB9sEKwjRmG7STi2tsC8zwYBlYTLdsuzxrExehb5K0sYnvTVIZB8YDuNk6BWfKSXU4NUWJ32kAHDq0kgi/NIKsFMx6uG5DmMh9CuNnjdd3iaTn0F2glct5DQP3ymCN2zDtWxoTBuD9hlC5CVs/3do2SNeeKcwIWZHp2/RIb/ThzvpPUg4ipLmaw8E7huxOATQmRjWuZNgEdre79KHZ4g1nu9Ld5afoYhTwlE2u3wMckbDHS1zxrPLHsFd1Aw/jpd+nZ6G2w+MFgHZmVtBe/+3j+1pwxTvBv7bhcwQXDYBBsBUe6sQA8guYJnvTlFZCP+K2wqP1VHD+UjZYSmEg+F5klh/2RQvR1xrGojSwlL3xrqi0Gy/h7xWGkqjp+K6BgATX/11KcWjd2vVH0AHTIRZn0PAbTGnmCRl2opS1xAvM2UZDezzBzF6VKZqNqE/gUMgOfxBxQgXaPtRNTCJWVlgcj3sYEbebq52s1FVEczJyFU+FtXGM9vVE6IMIsiI8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(22082099003)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261026135527099003)(261026140227099003)(261021123027099003)(261021135927099003)(261021130227099003)(261022075727099003)(261022113327099003)(261022115727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021133027099003)(261021121427099003)(261026130827099003)(6133799003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fTFjRUtf96+Lwzl2BTECGpyJGqXjjzDDO1+eYbPCYGeX11yey2gcwHwsYLnV?=
+ =?us-ascii?Q?RsyF4HSDSCNQanlj4nO70YUMoABSiYDurcNtf12E2EMFNlJEDkvQDn+RTPpU?=
+ =?us-ascii?Q?hGvOSekDinR3m965P3JIUxljM8JhGfQX9eQ8byv67VLZZ8KqmuMwwt28P2HF?=
+ =?us-ascii?Q?yMrC+5rNtRfAsHMwL35XoKfgdmvsXEnOzkpAAxnlNYSWOcE2UqnDW9X2BQwy?=
+ =?us-ascii?Q?mPPVmFW0LVw7khfOgp06cD0cTygC/PgsbRwmIVUODQ5jvaq6SWQ4LLlfOehr?=
+ =?us-ascii?Q?dfPNsT41w77DuO875h2KMkzxTQHU61ZozYxbibBjp6tB3Mzep9/Jeq6gATON?=
+ =?us-ascii?Q?9yt+jOC+rU6ctRAKT+N6pOvF3oU0hwyrK9NDXw7+DSi2lue9uX26N9peksba?=
+ =?us-ascii?Q?Kp8Sua9C90J+pfTpMfQW7daUbA2KxLyIXVNh4qhk7vik90OOgvDqvwJxwJHq?=
+ =?us-ascii?Q?lpYxHMREAZDcBefwZvwIUIXEglOi9EWBA8OSO2w28WCaE60l6vsUqgfsheNT?=
+ =?us-ascii?Q?Wfeu7eODXiBu4lDtbAlnicLja3s47EEM6yJchyhu0qMLhfppkXxBBdEY7cVl?=
+ =?us-ascii?Q?8PqvaaP29NRSeu8c/KkczOJC/l/c6jGn2YdLyY2bZLOy+ThWzmqPhsLrt8qJ?=
+ =?us-ascii?Q?qAGG4QmRacnJcLja4bmfIhkZsftxUoZcCZH8Lf4L8KMSsEDOjK0PN/Qt6kUW?=
+ =?us-ascii?Q?EzVDEbBCgxYC0LJv4DVEdb7mSzodLlomO0/e2CUiMhD0bMP7kCekJanRJ3/l?=
+ =?us-ascii?Q?6rZBW6xNAWHVgyw/G2kmyUzyfeGQq5L5KR3UwtrpiaHAHohLnjxC3fTSPskh?=
+ =?us-ascii?Q?e/8rh0VBVN73NVfy86B9Vj8YNajoJ0BaMEvbvJW4x4+IQjUqCwCasbrg2AfU?=
+ =?us-ascii?Q?Geb9Q7aPlekgpShG+jg5OvG3+JJGLV1+T44HZlEZoLixrCwkbSXdxrjkP0V7?=
+ =?us-ascii?Q?lVA4xfts3VJJC3sS73UNT+dGg76B0wybKi+JaQkqdAIj2VGRBPkQVjsqHbHL?=
+ =?us-ascii?Q?wUkWsgMhri0l3DJ3EfBwsy/O9B9JzxQGqSXMVAUEox4IlJCCloBrUwagyaub?=
+ =?us-ascii?Q?/N9o0x6V8/lsJhxhRc/13/HNG99qPseT2K3QDkA5jOXzuZM2AUjja8YusndO?=
+ =?us-ascii?Q?4Y53JTVOGZ7sQYyuEAj3P4e6cnQ7RZl9xIFwxNiwcuCBr2UTWxhJiBngY+bP?=
+ =?us-ascii?Q?LOzTHDY6nurS20JMeoAIZuj2H51xMpAcUSmqpI3kEnB1Xes1W+Z/YCNCpAqb?=
+ =?us-ascii?Q?oaLUy8PNpred3mWdztX0TG55/ZzqWNxtSZZ0aHikHHlTu8QS3wYamLDJZk/3?=
+ =?us-ascii?Q?/o3b2QGJaUETVrOzzCO8sM+C8H/+LrCjv3sWI742ZVuxFd9tYE79fuV9WQwl?=
+ =?us-ascii?Q?UFtt31KLAAQ2jv1oo3oQn8vTqUFj1Vz4ubFp3YcHgiipCc7M5Z2nd1R3wZie?=
+ =?us-ascii?Q?HRNuqpXqnPR9er20XhPG9g3ydZ7ZsaCsf73xucNNifWyxA2E5Khv37DLyBPs?=
+ =?us-ascii?Q?riKdzp1Ui11OPYHQtEpw+DqZR9kUIBiBtkp/xUhmLWgnwfugGFUVTAlJ6L0b?=
+ =?us-ascii?Q?yKtOq1FZUI5XoiBNPS8Af70Q6siinDiFbNnOoH2Sl7GRXKv7vDQFIcYyGNll?=
+ =?us-ascii?Q?l/dfsDqOuVTzALeSLEp12QPql81sUTOpo1zHLSSvsuvcU6zRwopBVbzNx401?=
+ =?us-ascii?Q?aQyrowqrsQN21cK/cydGdMoCVOaGSkefmipAmivver84XupBkSYe4l6jxvnm?=
+ =?us-ascii?Q?l0oqxN1kEbl8V7nQyW6/Tdko6R/Q0G0kLZNcT9PL8ILm7OLdlger?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:16.7125
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: WQ0mFzZ8TEKohayQ4QURQvGbyXfRGdXiTe62+7oGrbiGimnixUA7HN3Jej58XuXQZ182tpMjCXwzx5f9G6K8g/+555i9U0w16ZoJRCqS1gzz+cBJhKOx67Ye+hu7tBYc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10796
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_093224_927327_131BAA44 
+X-CRM114-Status: GOOD (  27.22  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,53 +144,334 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 15:05:01 +0000,
-Dan Carpenter <dan@pereq.eu> wrote:
-> 
-> The __vgic_v2_perform_cpuif_access() function needs to test for if
-> guests have a GICv2, just like how __vgic_v3_perform_cpuif_access()
-> tests for if you have a GICv3.
-> 
-> It's pretty hard to call this function without a GICv2.  You need a
-> GICv2 host whose GICV region isn't page aligned.  For example, a
-> 64K-page host booted with ACPI.  Then you would have to run QEMU with
-> kernel-irqchip=off.  A configuration configured this way prints a
-> warning in dmesg:
-> 
-> GICV region size/alignment is unsafe, using trapping (reduced performance)
-
-This would appear at boot time, without even using any VMM, right?
-
+On Mon, Dec 14, 2026 at 12:11:29AM +0100, Tomas Paukrt wrote:
+> [You don't often get email from tomaspaukrt@email.cz. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 >
-> In that configuration u32 reads and writes to the first 4k page of
-> flash go to GICV registers.  Instruction fetches work so the firmware
+> The descriptor, the payload and the bounce buffers are mapped and
+> unmapped for each transfer, so the cache lines of the whole 4 KB bounce
+> buffers are cleaned or invalidated for every transfer, even if only a
+> single block is processed.
 
-What flash? What firmware? It really feels like you are assuming
-something here, but I can't tell what. Are you expecting something at
-0, which is conveniently messing with a comparison with
-VGIC_UNDEF_ADDR?
+Suppose have performance by this patch. Can you put some test data here?
 
-> can still execute from that page, only reads and writes are affected.
-> 
-> Our formal verification flags this as a bug because the vcpu can read
-> a few things left by the previous VM: the GICV_CTLR, GICV_PMR and
-> GICV_BPR settings and the active priorities.  It's not a huge deal but
-> it's easy enough to fix.
-
-Yeah. But I'd really like to understand the above and be sure we
-correctly capture the failure mode.
-
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+Frank
+>
+> Allocate the descriptors, the payloads and the input buffers, which the
+> CPU mostly writes, as coherent memory. As reading uncached memory is
+> slow, allocate the output buffer of the AES channel once as non-coherent
+> memory, which is synchronized for the length of each transfer only, and
+> copy the digest from the coherent memory at once.
+>
+> This also removes the error handling of the mappings and the manual
+> alignment of the coherent block.
+>
+> Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
+> ---
+>  drivers/crypto/mxs-dcp.c | 136 +++++++++++++++------------------------
+>  1 file changed, 52 insertions(+), 84 deletions(-)
+>
+> diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
+> index 0034be2be359..25d3e5c1862d 100644
+> --- a/drivers/crypto/mxs-dcp.c
+> +++ b/drivers/crypto/mxs-dcp.c
+> @@ -28,8 +28,6 @@
+>  #define DCP_BUF_SZ     PAGE_SIZE
+>  #define DCP_SHA_PAY_SZ  64
+>
+> -#define DCP_ALIGNMENT  64
+> -
+>  /*
+>   * Null hashes to align with hw behavior on imx6sl and ull
+>   * these are flipped for consistency with hw output
+> @@ -59,7 +57,6 @@ struct dcp_dma_desc {
+>  /* Coherent aligned block for bounce buffering. */
+>  struct dcp_coherent_block {
+>         uint8_t                 aes_in_buf[DCP_BUF_SZ];
+> -       uint8_t                 aes_out_buf[DCP_BUF_SZ];
+>         uint8_t                 sha_in_buf[DCP_BUF_SZ];
+>         uint8_t                 sha_out_buf[DCP_SHA_PAY_SZ];
+>
+> @@ -75,6 +72,9 @@ struct dcp {
+>         uint32_t                        caps;
+>
+>         struct dcp_coherent_block       *coh;
+> +       dma_addr_t                      coh_phys;
+> +       uint8_t                         *aes_out_buf;
+> +       dma_addr_t                      aes_out_phys;
+>
+>         struct completion               completion[DCP_MAX_CHANS];
+>         spinlock_t                      lock[DCP_MAX_CHANS];
+> @@ -173,20 +173,19 @@ static struct dcp *global_sdcp;
+>
+>  #define MXS_DCP_CONTROL1_KEY_SELECT_SHIFT      8
+>
+> +/* DMA address of a member of the coherent block. */
+> +static dma_addr_t dcp_phys(struct dcp *sdcp, void *p)
+> +{
+> +       return sdcp->coh_phys + ((uint8_t *)p - (uint8_t *)sdcp->coh);
+> +}
+> +
+>  static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>  {
+> -       int dma_err;
+>         struct dcp *sdcp = global_sdcp;
+>         const int chan = actx->chan;
+>         uint32_t stat;
+>         unsigned long ret;
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+> -       dma_addr_t desc_phys = dma_map_single(sdcp->dev, desc, sizeof(*desc),
+> -                                             DMA_TO_DEVICE);
+> -
+> -       dma_err = dma_mapping_error(sdcp->dev, desc_phys);
+> -       if (dma_err)
+> -               return dma_err;
+>
+>         reinit_completion(&sdcp->completion[chan]);
+>
+> @@ -194,7 +193,7 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>         writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(chan));
+>
+>         /* Load the DMA descriptor. */
+> -       writel(desc_phys, sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
+> +       writel(dcp_phys(sdcp, desc), sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
+>
+>         /* Increment the semaphore to start the DMA transfer. */
+>         writel(1, sdcp->base + MXS_DCP_CH_N_SEMA(chan));
+> @@ -214,8 +213,6 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>                 return -EINVAL;
+>         }
+>
+> -       dma_unmap_single(sdcp->dev, desc_phys, sizeof(*desc), DMA_TO_DEVICE);
+> -
+>         return 0;
+>  }
+>
+> @@ -225,7 +222,7 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>  static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>                            struct skcipher_request *req, int init)
+>  {
+> -       dma_addr_t key_phys, src_phys, dst_phys;
+> +       dma_addr_t key_phys;
+>         struct dcp *sdcp = global_sdcp;
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+>         struct dcp_aes_req_ctx *rctx = skcipher_request_ctx(req);
+> @@ -233,31 +230,13 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>         int ret;
+>
+>         if (key_referenced)
+> -               key_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_key + AES_KEYSIZE_128,
+> -                                         AES_KEYSIZE_128, DMA_TO_DEVICE);
+> +               key_phys = dcp_phys(sdcp, sdcp->coh->aes_key + AES_KEYSIZE_128);
+>         else
+> -               key_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_key,
+> -                                         2 * AES_KEYSIZE_128, DMA_TO_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, key_phys);
+> -       if (ret)
+> -               return ret;
+> -
+> -       src_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_in_buf,
+> -                                 DCP_BUF_SZ, DMA_TO_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, src_phys);
+> -       if (ret)
+> -               goto err_src;
+> -
+> -       dst_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_out_buf,
+> -                                 DCP_BUF_SZ, DMA_FROM_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, dst_phys);
+> -       if (ret)
+> -               goto err_dst;
+> +               key_phys = dcp_phys(sdcp, sdcp->coh->aes_key);
+>
+>         if (actx->fill % AES_BLOCK_SIZE) {
+>                 dev_err(sdcp->dev, "Invalid block size!\n");
+> -               ret = -EINVAL;
+> -               goto aes_done_run;
+> +               return -EINVAL;
+>         }
+>
+>         /* Fill in the DMA descriptor. */
+> @@ -288,25 +267,21 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>                 desc->control1 |= sdcp->coh->aes_key[0] << MXS_DCP_CONTROL1_KEY_SELECT_SHIFT;
+>
+>         desc->next_cmd_addr = 0;
+> -       desc->source = src_phys;
+> -       desc->destination = dst_phys;
+> +       desc->source = dcp_phys(sdcp, sdcp->coh->aes_in_buf);
+> +       desc->destination = sdcp->aes_out_phys;
+>         desc->size = actx->fill;
+>         desc->payload = key_phys;
+>         desc->status = 0;
+>
+> +       /* Only the used part of the output buffer is synchronized. */
+> +       dma_sync_single_for_device(sdcp->dev, sdcp->aes_out_phys, actx->fill,
+> +                                  DMA_FROM_DEVICE);
+> +
+>         ret = mxs_dcp_start_dma(actx);
+>
+> -aes_done_run:
+> -       dma_unmap_single(sdcp->dev, dst_phys, DCP_BUF_SZ, DMA_FROM_DEVICE);
+> -err_dst:
+> -       dma_unmap_single(sdcp->dev, src_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
+> -err_src:
+> -       if (key_referenced)
+> -               dma_unmap_single(sdcp->dev, key_phys, AES_KEYSIZE_128,
+> -                                DMA_TO_DEVICE);
+> -       else
+> -               dma_unmap_single(sdcp->dev, key_phys, 2 * AES_KEYSIZE_128,
+> -                                DMA_TO_DEVICE);
+> +       dma_sync_single_for_cpu(sdcp->dev, sdcp->aes_out_phys, actx->fill,
+> +                               DMA_FROM_DEVICE);
+> +
+>         return ret;
+>  }
+>
+> @@ -324,7 +299,7 @@ static int mxs_dcp_aes_block_crypt(struct crypto_async_request *arq)
+>
+>         const int out_off = DCP_BUF_SZ;
+>         uint8_t *in_buf = sdcp->coh->aes_in_buf;
+> -       uint8_t *out_buf = sdcp->coh->aes_out_buf;
+> +       uint8_t *out_buf = sdcp->aes_out_buf;
+>
+>         uint32_t dst_off = 0;
+>         uint8_t *src_buf = NULL;
+> @@ -607,21 +582,12 @@ static int mxs_dcp_paes_init_tfm(struct crypto_skcipher *tfm)
+>  static int mxs_dcp_run_sha(struct ahash_request *req)
+>  {
+>         struct dcp *sdcp = global_sdcp;
+> -       int ret;
+>
+>         struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
+>         struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
+>         struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+>
+> -       dma_addr_t digest_phys = 0;
+> -       dma_addr_t buf_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_in_buf,
+> -                                            DCP_BUF_SZ, DMA_TO_DEVICE);
+> -
+> -       ret = dma_mapping_error(sdcp->dev, buf_phys);
+> -       if (ret)
+> -               return ret;
+> -
+>         /* Fill in the DMA descriptor. */
+>         desc->control0 = MXS_DCP_CONTROL0_DECR_SEMAPHORE |
+>                     MXS_DCP_CONTROL0_INTERRUPT |
+> @@ -631,7 +597,7 @@ static int mxs_dcp_run_sha(struct ahash_request *req)
+>
+>         desc->control1 = actx->alg;
+>         desc->next_cmd_addr = 0;
+> -       desc->source = buf_phys;
+> +       desc->source = dcp_phys(sdcp, sdcp->coh->sha_in_buf);
+>         desc->destination = 0;
+>         desc->size = actx->fill;
+>         desc->payload = 0;
+> @@ -646,32 +612,16 @@ static int mxs_dcp_run_sha(struct ahash_request *req)
+>                         (actx->alg == MXS_DCP_CONTROL1_HASH_SELECT_SHA1) ?
+>                         sha1_null_hash : sha256_null_hash;
+>                 memcpy(sdcp->coh->sha_out_buf, sha_buf, halg->digestsize);
+> -               ret = 0;
+> -               goto done_run;
+> +               return 0;
+>         }
+>
+>         /* Set HASH_TERM bit for last transfer block. */
+>         if (rctx->fini) {
+> -               digest_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_out_buf,
+> -                                            DCP_SHA_PAY_SZ, DMA_FROM_DEVICE);
+> -               ret = dma_mapping_error(sdcp->dev, digest_phys);
+> -               if (ret)
+> -                       goto done_run;
+> -
+>                 desc->control0 |= MXS_DCP_CONTROL0_HASH_TERM;
+> -               desc->payload = digest_phys;
+> +               desc->payload = dcp_phys(sdcp, sdcp->coh->sha_out_buf);
+>         }
+>
+> -       ret = mxs_dcp_start_dma(actx);
+> -
+> -       if (rctx->fini)
+> -               dma_unmap_single(sdcp->dev, digest_phys, DCP_SHA_PAY_SZ,
+> -                                DMA_FROM_DEVICE);
+> -
+> -done_run:
+> -       dma_unmap_single(sdcp->dev, buf_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
+> -
+> -       return ret;
+> +       return mxs_dcp_start_dma(actx);
+>  }
+>
+>  static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+> @@ -685,7 +635,7 @@ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+>         struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
+>
+>         uint8_t *in_buf = sdcp->coh->sha_in_buf;
+> -       uint8_t *out_buf = sdcp->coh->sha_out_buf;
+> +       uint8_t digest[SHA256_DIGEST_SIZE];
+>
+>         struct scatterlist *src;
+>
+> @@ -739,8 +689,9 @@ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+>                 actx->fill = 0;
+>
+>                 /* For some reason the result is flipped */
+> +               memcpy(digest, sdcp->coh->sha_out_buf, halg->digestsize);
+>                 for (i = 0; i < halg->digestsize; i++)
+> -                       req->result[i] = out_buf[halg->digestsize - i - 1];
+> +                       req->result[i] = digest[halg->digestsize - i - 1];
+>         }
+>
+>         return 0;
+> @@ -1066,6 +1017,15 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
+>         return IRQ_HANDLED;
+>  }
+>
+> +static void mxs_dcp_free_out_buf(void *data)
+> +{
+> +       struct dcp *sdcp = data;
+> +
+> +       dma_free_noncoherent(sdcp->dev, DCP_BUF_SZ,
+> +                            sdcp->aes_out_buf, sdcp->aes_out_phys,
+> +                            DMA_FROM_DEVICE);
+> +}
+> +
+>  static int mxs_dcp_probe(struct platform_device *pdev)
+>  {
+>         struct device *dev = &pdev->dev;
+> @@ -1107,13 +1067,21 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+>                 return ret;
+>
+>         /* Allocate coherent helper block. */
+> -       sdcp->coh = devm_kzalloc(dev, sizeof(*sdcp->coh) + DCP_ALIGNMENT,
+> -                                  GFP_KERNEL);
+> +       sdcp->coh = dmam_alloc_coherent(dev, sizeof(*sdcp->coh),
+> +                                       &sdcp->coh_phys, GFP_KERNEL);
+>         if (!sdcp->coh)
+>                 return -ENOMEM;
+>
+> -       /* Re-align the structure so it fits the DCP constraints. */
+> -       sdcp->coh = PTR_ALIGN(sdcp->coh, DCP_ALIGNMENT);
+> +       /* The output buffer is synchronized for each transfer. */
+> +       sdcp->aes_out_buf = dma_alloc_noncoherent(dev, DCP_BUF_SZ,
+> +                                                 &sdcp->aes_out_phys,
+> +                                                 DMA_FROM_DEVICE, GFP_KERNEL);
+> +       if (!sdcp->aes_out_buf)
+> +               return -ENOMEM;
+> +
+> +       ret = devm_add_action_or_reset(dev, mxs_dcp_free_out_buf, sdcp);
+> +       if (ret)
+> +               return ret;
+>
+>         /* DCP clock is optional, only used on some SOCs */
+>         sdcp->dcp_clk = devm_clk_get_optional_enabled(dev, "dcp");
+> --
+> 2.43.0
+>
+>
 
