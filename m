@@ -2,138 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B321606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6980C606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YER2t3NL;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=FvXTgn6+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BVsX021+;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgNfdfwq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+xTwZLKKaDqpn6augKBlIklCp/MI0iMglGUQlHmDgmg=; b=YER2t3NLYUFdO9Iu0O+lxwZr4n
-	OyfQF0A6e4Gj5NV4JH2YPZG74y1PG7IbOBbq0GLbRlC8AkSxCUnHa+Zm/rO67Rdnf4KtosOft+tac
-	y+A9EkiiPn3/TRLDrhtog9eN1BZluAGXezQlGnAnM3p/k8V6SPlucIOlsfGyIywGoiPhYIAhL3yUp
-	EEateiDC319QW6lAurSHz/DxsOUSZ0I90tzoe3NTzxX1dq6/0RcM9pFiSKa6gt0KsBUocEFjZgWXa
-	SOn4C7M2ZXYnDh6jrNMO2x0FP/qXplHFE9WiGe5Z3jNBLd1Xxd0THrc8/hd8e37HpF9Kp1zdDCUiD
-	M1DvEjkA==;
+	bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=; b=BVsX021+WQu2lWNruGkJJBvilZ
+	ZcT1Ix75CCgbJyGN4grM90FqQWSiuKRdKt7mkgXXHIiVpOmLqUPNZcGGL3847IJv19QJ9dGr3dlar
+	RLVzMaXXQOao6plZbhRk2ccV8KIFR54QWwkQj9pGqkQpOLwF0/9ilLA8b9jJnS373KoYFJJLjoMKy
+	la1FevGPnlOhPc43xFXhZ4jjmCIzOQbRkIL3oWaQyhiGvkf3K/M7dFjbGfr13yhDRJoGa188iqQek
+	cvv32rVJrFYqe9h89b8Sag+NfAlv05qKrZy3dfKHcYxJBv/gJxSnvNrIJgYNXpDS6XNoe6sbmGoVI
+	B37d8rtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2KZ-00000006uFe-0pS1;
-	Mon, 14 Dec 2026 09:26:51 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xd2Kk-00000006uKp-1Jrh;
+	Mon, 14 Dec 2026 09:27:02 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2KS-00000006uB6-3Nz2
+	id 1xd2Kd-00000006uHT-3tar
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:26:46 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gqYIivJ0fk688A93KrQaM66353AWoKrDbo/mbdmSPgCJV3F0BAbS2aLyMIaMcEcGzUg6RCAP/YWiEP5JcN/misdM3cjpeqc8VWfVqeUPwexkqHab4NMClRlCWX4TrunRGX79NsEfFASmNloy940JuQEoaXgvmNKJ1QGcxFIqCLxW6sZ2aEEQxr/VnD7O+xYixctMaTHVzxeGSnWsmCMbsinkWYmtawkfpnvaUSu2JcJf2P320Ki8JgctjK8mlJLpcDLeEQu3gESMr0JGcfx8FQRXwmZWQRDdAOfccUzjOuMsbxB5T4BmCRcOMBQnhvCOs0u2XNUFd52l5NtoSFnHuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+xTwZLKKaDqpn6augKBlIklCp/MI0iMglGUQlHmDgmg=;
- b=JbGKdL0d3GFujOwt6DU+rjNBxIGn1k7ej4WekJiwjBuTcxbtMjkNoWlxFP/TV5GXdoKaFOjLnJyFcM8ZbeUqWOvJez+/tL1mB+M8AtyQJAy6ROkAZ3E/yLJy0MPmD+rU/SQs4GhBFoxArTxfFfge3o5Wzh1haBPt2HD5IJdqD007Ywpq8iI/OiCUf6Qk0mwbMXu/0Ala5EwuP8U6ULiUawoiwG2EGRrEVGHzOzTMqWRcd/qXNbl+9KZtjSz4NFma6M/3t0j/RxElMSI5AfB40LsowWO6w1qRi5F14AAqh9twci3K1IkPmGTNdS2c6bwqAwj8x/b4DTvkHlX9iUJDMQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+xTwZLKKaDqpn6augKBlIklCp/MI0iMglGUQlHmDgmg=;
- b=FvXTgn6+6dayiEf+BToarCpfUlumELqLROyllgWWK9cBTkyL9sIN4Mfa+qVIX+qnIf1vnxqIp1Rfq0qN7AFMa0++Ccjyr1tV4Z8SDQ1o2WieZuVs/lA+63RO+ERiCjpDXfDVjqyc9SbBzPDYmwwt6wdwnlpDbLhlgmLZL4KlgPwcTGt8HCyisH6riCmBz8ktNlCdQmBt2HJUZDKjgejIgYTxk5FYG1NF8UiweDUNjy3KVA3wxCshRiABe9+RMwFGC1AsgG5m0nsiQHsSFZypyrrtJuECCFHzhR0JHjS/s01FHOXW/XbNULR7MIcdQF5b0zok5UZy3oHG0XQJEAY/ow==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from DB7PR04MB4474.eurprd04.prod.outlook.com (2603:10a6:5:3c::17) by
- MI7PR04MB524858.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec 2026
- 09:26:36 +0000
-Received: from DB7PR04MB4474.eurprd04.prod.outlook.com
- ([fe80::c22a:1b5e:12e7:8b3e]) by DB7PR04MB4474.eurprd04.prod.outlook.com
- ([fe80::c22a:1b5e:12e7:8b3e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 09:26:36 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Alice Guo <alice.guo@nxp.com>,
-	LnxRevLi@nxp.com,
-	linux-watchdog@vger.kernel.org,
-	imx@lists.linux.dev,
+	Mon, 14 Dec 2026 09:27:01 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2360126f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 01:26:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797240414; x=1797845214; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=;
+        b=ZgNfdfwqM/niNwggwPRu6h+bT2lS4MB/PDnoeG3ykqOujnOLkAxLwpJSQZjeCPagGp
+         S/XMS9EcgDbxiBWGyhUJfQG/yzqiLNzTif0zB5UXaBsyJGbD2TnfKpkjtU/LSga//Of8
+         mxMsycwMOvdYtCoPqjcS6qbA39zzbKDADFUitYR6wwmdESoqj9gFqX0Aj0c+fBV8u5Jw
+         GODRb/tOeHPpxO91MYLGeyfPdpslfffFRyhcgvOzfOPdq0tWynEQZQbEo82ydxaV9JPY
+         sEHhdzO3YmSYbNWH/nnn5LrgZsX8byeel/4f8HQf9HEsArn25BW1/17PRDI7+DUfMm/w
+         kpzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797240414; x=1797845214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H6JJvglRwlMfEUxkdOQmQza/jgLeNWyX2Obpdu7tlcU=;
+        b=Jjne+xoLJrE/TSHij7h4RSb4tgq30ndMiLYV+l5shjykMI6iiWErz7op3U+9/nl4jN
+         tp2feKKUVIUhiSYzt6/72BaRRGKpgiXLQSwFTIbQ8RnGL9yoVeDG/CxlmlaAbYaPvJpI
+         lyAmsmVHwAECeak9hZPz9lj3x8sg8qJV4pzWilACr4Z9S8kJKxnqfAJbxemu8Wz/D/v+
+         nouHxwh6JaoKYFhUXVA28ZscN+KhK3jrExJ+hTuM6CkI2TQZOBhsd5UW/T+lbOKKB4ee
+         jRqlYgXyZH3yN9XuqbGZmpzbxRU7tRVA8Gn3GTwGbs81kDKPrr3EWPo95khtvnW6JTKe
+         558g==
+X-Forwarded-Encrypted: i=1; AL+hErG45m/vq53+y/UqUF5poOmKWQUXCyj45WOojGdhux004yA0Umne08xmKLLqjFy/CeJ8v+fbXdZ+0KkfC81UHgrc@lists.infradead.org
+X-Gm-Message-State: AB4q+uHW+st4UQsEzyW2g5lLgNgN4CS4PMfJHyLMZZ/7yVnqvGgVmDbk
+	wn8pCoWMPw+q2LlsX9radWN9Ma6TMpkjc1b/pnr7ZSq8LUHJ4KNmWcsZ
+X-Gm-Gg: AZFdTZd6BVD0vYb12W0TLaeJUwcvQrx/HKX61TjP8vsvXYP9JCbNkZ1Ks0a2GsjkQv1
+	WFpGDTMuxY6WBe8IWKxyboIsTRuDNSFRGrDZDAmgx54thwLaz/I1ux71NpP1jLDZVmSuS/orMPN
+	dK8JA7eraSd+yptM5fbKI6F1LocP55E4I8kg6dL9+zHLk5KOo3a2S4El12bVULsCIqP0VodbK2l
+	GPlZ9UEKo6aquWqLfC/McbwgMVKsxOMwfA4t35XkF+dYsuoESYcVB2SvkMAEfqlWh3Ffy3bqHGD
+	ah+Jc5DD2+5NjJ3FsvU/NYphGfqizO3vPdyLuFsWp4cPjVNnuwK6NMIDsL+Z0Hd6mqixrDkreoT
+	WB8qV9AWJ7/eRcLz1CYj0bmgoDm8qG72li+saUV5rGhp0NZ7C2xsNb52aCx4iiXl2HF8iReC6je
+	cJI94n+XdpfNdjrt9Nj4TcTg+uV9+tgsJ6Hj5+/MizZIIkoZ9pOR8yZsdhHbWEU/CheOPtDrvP9
+	dqgrajrks93r4hqEr2yUorJuz+IzigOgzhK8WUnYj1ZVWuREgh5z0GgyreSmrXUL4BdHidYf7/S
+	q/f+hIRQ1jzNdkWqjVLhOLiJRMtmbu4dPrPKyF7pKl2zlv/TSgnfrrMsOk5AyiRm89GbZg==
+X-Received: by 2002:a05:6000:2c0c:b0:48b:1296:52ec with SMTP id ffacd0b85a97d-4e559b5b18emr9038092f8f.18.1797240413540;
+        Mon, 14 Dec 2026 01:26:53 -0800 (PST)
+Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d91cdsm9770465f8f.23.2026.12.14.01.26.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:26:52 -0800 (PST)
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: Vignesh Raghavendra <vigneshr@ti.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Rob Herring <robh@kernel.org>,
+	Aksh Garg <a-garg7@ti.com>,
+	linux-pci@vger.kernel.org,
+	linux-omap@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH] watchdog: imx2_wdt: Allow deferred probe
-Date: Mon, 14 Dec 2026 11:26:25 +0200
-Message-ID: <20261214092625.1991339-1-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AM9P195CA0008.EURP195.PROD.OUTLOOK.COM
- (2603:10a6:20b:21f::13) To DB7PR04MB4474.eurprd04.prod.outlook.com
- (2603:10a6:5:3c::17)
+	linux-kernel@vger.kernel.org
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>
+Subject: [PATCH v3] PCI: j721e: Check the error of the ACSPCIE syscon lookup
+Date: Mon, 14 Dec 2026 09:38:46 +0000
+Message-ID: <20261214093849.3877-1-a.s.protopopov@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB7PR04MB4474:EE_|MI7PR04MB524858:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 0db1afa3-badb-4804-9267-7c40aadf44e1
-request-id: bb712ac9-c63f-42d5-6796-08df59c45975
-X-MS-Office365-Filtering-Correlation-Id: bb712ac9-c63f-42d5-6796-08df59c45975
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|7416014|56012099006|11063799006|18002099003|261022075727099003|261026121527099003|261022105027099003|261021123027099003|261028144727099003|261026140227099003|261102123227099003|261009220027099003|261009223027099003|261021121427099003|261009223327099003|261009221727099003|261009221227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: diJdzX6aUBoPEvESLCFUidV2bSmbN4Knl2BcNErCLki+GEiupxiyh7fIviEM1xpiW2yOshwpoEeCEnQ1Jnb8RAr5A/dO2r3XBpaz6/L4cb9iQF5MFODiTtjE8C+T/kOYmIFJM+6wb9iJ9timYA8fvgpilyRYC55z23N98o/EdIYFiiOv4dlAcTpyIrUDgfIJN7d4lxwKVFRN+5+3zPyK40RIEObT7Lomb50er4GUwT144YIQRFWVIWYUGOWmGxe83JkF+NLx8bw2WkqRrZvAiYzOPOJOwNT92T6tGoOb3W/xFTf+2Z7yCh7kR+rxPuRjW1h9xbc2Qd+9vGq5FuqPk3SpzAokk7PMeSmL4Hno+OJmM265zsQc9yyDt9eeQBfRe49ygW6SDDE2PaSRPADp4tT7hgQ1BBIDV9TJ3hYUquwiXxyK0tMKUDdqwFzEGt01K1fBOWVmCM0Swj/JIuPVOdJT6l0apmsuANQ0jIzoy3lbdnoUwWI/9ecxCz1bNxIXCxDg5xuDhouEJzIcFeqVjORuRIJ8q1QpiajsZ1ndD4lpeLBYh4U1WQIC4vzdOhpUC+U8HcS/wWqmR1zjaqjjmUe8YswcFDzcjEVokUlMyEpN0Vl/9+2bFhWxlaohvggwojJtJeLLo2GE4uG9L3R9d90UEU4N3kTKKow3ixU0uUU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(11063799006)(18002099003)(261022075727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261028144727099003)(261026140227099003)(261102123227099003)(261009220027099003)(261009223027099003)(261021121427099003)(261009223327099003)(261009221727099003)(261009221227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?aTeHCEYzdSKXgmocUUIyBH0sPB2IQ6vFrF2ikUdnkL8kCVJDl9Jtv+ycusHk?=
- =?us-ascii?Q?Szw+T2A3wPs523qwpbCSKEAA4qOB5AEUHEuTbezotZHMPkwyWUd+DpBywjtq?=
- =?us-ascii?Q?L+CygHkV7YSnMuSOtrodL43XGZqf/CmyPjawyWzvBauSwrpMjCf9zt/kw4nI?=
- =?us-ascii?Q?u5poo+d5iBhLby53dB3kC1V4GEhcX0Plpl/CbRE33n8q1sKFuAMM7v1vElTN?=
- =?us-ascii?Q?VvN8264lOkvqaqh5WmhESHko48ah55cu7ERtFWAoED8i/6UxchuEmgoHA84m?=
- =?us-ascii?Q?KkmTlCaW03MGr7ggtwJZOQjSt9Umr9uyo2epcNOFwWXO85t+4JPquAmvkMYf?=
- =?us-ascii?Q?DrpQA7dFm/lsyYWnN1NY14Pdy8rNQPACrnAGXI2/R0rI5BhWK4xEwTXaDCO6?=
- =?us-ascii?Q?aaMMRSGi+qEnUXpR7GcifVnsZbCZpWWLb+8SQ1k+31dW1UrvVwwWTE+woxRe?=
- =?us-ascii?Q?uPG2+IF8OZGDG7OcMYvS1vsE3WZk0M6FvV4+v+BJ1RjgrGx4JuCIN3hqKS3U?=
- =?us-ascii?Q?gLifhbyJxP+dJv1Gie/GhAvJ5SLI/48Vtb1foxghhgOnXM9AflF3DWHILY5/?=
- =?us-ascii?Q?gxW0+jSgncUXN3vATD8MfgSoU5U2HozyWcahW3yNQnQdNO909ouXtIbe0Tb7?=
- =?us-ascii?Q?sq05eg6CGi8Y8NvGX+vuTb10q+Li1Uvkan7z/heCbcQfZj+pHsLiAoLaGqYq?=
- =?us-ascii?Q?uCnfwPj62Jg9Ai06Ac+wPvH/euSBv3WRztfuK6IWUdwRsokJ9wlf//r9zIl4?=
- =?us-ascii?Q?RBYfJqid3qIMDwOpeaR7SpvpkFAUXSXKzMXt22Y4OKyTS30CNy9PAOZNBFRs?=
- =?us-ascii?Q?Mb2z/OdFLNeUM+6qlkkjcsCZlLalr+B7eki2Dl+kpDhD7EpTlK5CsvpAOx4G?=
- =?us-ascii?Q?zhtGtCaVwQnMK96mo0jvHKHsl2AU0G/x5fRJKwUiN31EE7nUK/uLlb5BNCXU?=
- =?us-ascii?Q?ZpmvUJr8QcVPvaK86m1TPKrIu9pZQHsAD/2eD6POFQhdBYAO5BoQoXk1adTI?=
- =?us-ascii?Q?pEEvd/nuzG8tBlp79e1L622aeyaxyq86RcCI5GiJ94/JhZ0Hhk2PcfrAWmM4?=
- =?us-ascii?Q?8/bpNRKtDItH6vxhV+QSZjzRMsOnEBPVHxkKw7jCrSl8ZGqRVhhqFcmwRc+C?=
- =?us-ascii?Q?Ym/Tse+Cl/TXb65RZTq+spEkLHtY2o3ZUS4RGILIP5Q6Q4il9KkLSIUDPMYn?=
- =?us-ascii?Q?tRjNQJoLrKOCV++AqiR7jxqbnxiZyUf/SkMK2EzkZTxp4cVzxuribHaR/E34?=
- =?us-ascii?Q?jxEwCPMuwRS/Ek3CrKw148FwjjOalMbPu8YgHJjAhjr8L1ws/cLO4H8fgR8T?=
- =?us-ascii?Q?LN7cBgwxOdAwQZ2I0ooFKs4rZGOHdECCISkNG4LT1Xk1HfZH7/Y+uSMvEFOO?=
- =?us-ascii?Q?NTl+eTRULILaJ0cLdB1xbJeCUWu1vdtaZ5ahWLULgEDYKckR5/Pr65st/skZ?=
- =?us-ascii?Q?ibfic3B1OgdgnT7eG1tmTBZ9rVcnbchbF2E7OkcDe6CE8O2iJupK9HZddyLG?=
- =?us-ascii?Q?na00wKh9jtbOmkx9HMa+yF8fY49wINMT7x5n7XiJdZEHILiV0b7IsPliKxW0?=
- =?us-ascii?Q?+y4VJ8B/5J5VaVoBXUE/ZXIYF8SYm1AyKXEdbndH2bnV/bwSe6ZumGSS600u?=
- =?us-ascii?Q?3LQ31MxFEOIS84MADUZ0JOARjeGxMBIk615OW7H0kXVgtM/+OaAiafUPq8bf?=
- =?us-ascii?Q?m989rNQ0KVrWslm+rPdrQnHNwBlYoMHgsXnbEod2GWdwrY+U3xK0npmLsAhM?=
- =?us-ascii?Q?c6pLZPIEoQ=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb712ac9-c63f-42d5-6796-08df59c45975
-X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4474.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:26:36.0539
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +FzwTlwLnNS5aX7b9XjM0z4T6UbsmCpmWn7JqvaADHm9T1GQ+xxZ6r6LC7Mpy7ST+5UtuwHYWYjF78k2FGYCQg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI7PR04MB524858
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_012644_902994_D0FF83E6 
-X-CRM114-Status: GOOD (  17.32  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261214_012656_062507_48EA83BC 
+X-CRM114-Status: GOOD (  14.05  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,66 +107,57 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alice Guo <alice.guo@nxp.com>
+The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+only when the property is missing (-ENODEV). On other errors it
+returns an error pointer. The j721e_pcie_ctrl_init() function checks
+only for NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
+which uses it as a regmap. This leads to an oops.
 
-The driver is registered with module_platform_driver_probe(), which
-tries to probe the device only once at registration time and discards
-the probe function afterwards. If a resource such as the watchdog
-clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
-the device is never probed again.
+The lookup may fail with a correct device tree too: it returns
+-EPROBE_DEFER when the hwspinlock of the syscon or the driver which
+registers its regmap is not probed yet. Propagate the error, so that
+the probe is retried.
 
-This is seen on i.MX8MQ when the CCM clock driver is probed after the
-watchdog driver, leaving the system without a watchdog.
-
-Switch to module_platform_driver() and drop the __init annotation from
-the probe function so that deferred probing works.
-
-Fixes: 1cb9204cc6e2 ("watchdog: convert drivers/watchdog/* to use module_platform_driver_probe")
-Signed-off-by: Alice Guo <alice.guo@nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
+Reviewed-by: Aksh Garg <a-garg7@ti.com>
+Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 ---
- drivers/watchdog/imx2_wdt.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+v2 -> v3:
+- Rebase on pci/next
+- Drop the second patch: pci/next has the same fix in commit
+  52aea5b45089 ("PCI: j721e: Fix OF node reference leaks in syscon
+  phandle parsing")
 
-diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-index 4b3a192ee3e82..b26008f13b52d 100644
---- a/drivers/watchdog/imx2_wdt.c
-+++ b/drivers/watchdog/imx2_wdt.c
-@@ -264,7 +264,7 @@ static void imx2_wdt_action(void *data)
- 	clk_disable_unprepare(data);
- }
- 
--static int __init imx2_wdt_probe(struct platform_device *pdev)
-+static int imx2_wdt_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	struct imx2_wdt_device *wdev;
-@@ -473,6 +473,7 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
- MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
- 
- static struct platform_driver imx2_wdt_driver = {
-+	.probe		= imx2_wdt_probe,
- 	.shutdown	= imx2_wdt_shutdown,
- 	.driver		= {
- 		.name	= DRIVER_NAME,
-@@ -481,7 +482,7 @@ static struct platform_driver imx2_wdt_driver = {
- 	},
- };
- 
--module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
-+module_platform_driver(imx2_wdt_driver);
- 
- MODULE_AUTHOR("Wolfram Sang");
- MODULE_DESCRIPTION("Watchdog driver for IMX2 and later");
--- 
-2.53.0
+v1 -> v2:
+- Drop "Properly" from the subject
+- Say that the error pointer leads to an oops and that the lookup
+  may return -EPROBE_DEFER
 
+v1: https://lore.kernel.org/linux-pci/20261127101915.1348807-1-a.s.protopopov@gmail.com/
+v2: https://lore.kernel.org/linux-arm-kernel/20261201113427.342670-1-a.s.protopopov@gmail.com/
+
+ drivers/pci/controller/cadence/pci-j721e.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
+index 25bab8c8bc12..ea17ca321d7b 100644
+--- a/drivers/pci/controller/cadence/pci-j721e.c
++++ b/drivers/pci/controller/cadence/pci-j721e.c
+@@ -337,6 +337,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 						"ti,syscon-acspcie-proxy-ctrl");
+ 	if (!syscon)
+ 		return 0;
++	if (IS_ERR(syscon))
++		return PTR_ERR(syscon);
+ 
+ 	return j721e_enable_acspcie_refclk(pcie, syscon);
+ 
 
