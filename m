@@ -2,66 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A309606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EB4606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F3t0LRj/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXEpDTm8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eg31UfX6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9xqyPAW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/QP+8oK3Sxj8BxFYxyhX8rewZpuP1HdrzKGBQzwKoOk=; b=F3t0LRj/cZWOEV
-	A6LWMHUesbaLQA29eWAqfvkiYgoRm56AE/X1kW1/zUSYDl6O5UD4+t1aMriAy4JHDLNHEiQXilV79
-	yQqYWOoBlMZ7hwxW1pG/YFN7cLcgoW3YrPHCMypk6QHPgn+NSnT8ckGPLtQeg75YWk1T3+LUXGKbG
-	i3EmXulTQUBGSgoHBbfXjQXOh6vDoDdAoq6HnHFNJ/n2T0CaxmJhX1H87KZ3ms2Kk9gtVloEcqNwF
-	6it18KYQYKWgSx7Ks5rcF64W8W8cAgMjPPQI+1CMWjaRwDqOTpIHh0ehMpx6CZoMdzlfnOeDrTaxv
-	piRD0AZoIuWCCLhL2/Jg==;
+	List-Owner; bh=s14Bfn3KCQBNvgZW33IdksZxGDDV2XZeKMCsaO6OuUI=; b=eg31UfX6Gq/shh
+	P4jSQ3piziq/LwynfQjfyTeqKiDBrU1w4hs2H/MVVPlWRfQnRI90xFMuk8Dj+FzyPINMI+3zi5yCY
+	Fm2BU4vaMuQJq4lBMHzAFh5sVYV22mgpuK4wg/4Xq56AF7KNw2z/a7Q3VqnC32I7Ow9tebZTnz2JB
+	TpOdpOJ73GRMG5ChK2pqmunrdTnxX+Usz9ZMWFjR+KHdCXuw1Grvoj7DIxHEhOUx+bDqUa3TFpS+P
+	DYTBE3Z4X8EsD7OXSnfb6OcGirxVx+3use6yWzn+JXen/RO6032ctn7ZbO3trS0WicA5ak5mC6PMJ
+	CQqquUEbWM0wNJR0bAmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7px-000000081vX-3qgx;
+	id 1xd7px-000000081vG-2AO0;
 	Mon, 14 Dec 2026 15:19:37 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7oy-000000081c7-1xMv
+	id 1xd7ok-000000081SZ-3ODN
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:18:36 +0000
+	Mon, 14 Dec 2026 15:18:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3870843F1E;
-	Mon, 14 Dec 2026 15:18:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45171F01572;
-	Mon, 14 Dec 2026 15:18:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 41C06621F4;
+	Mon, 14 Dec 2026 15:18:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90DE51F00936;
+	Mon, 14 Dec 2026 15:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261516;
-	bh=/QP+8oK3Sxj8BxFYxyhX8rewZpuP1HdrzKGBQzwKoOk=;
+	s=k20260515; t=1797261502;
+	bh=s14Bfn3KCQBNvgZW33IdksZxGDDV2XZeKMCsaO6OuUI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GXEpDTm8rIA8Wcam+9FMdBRLDiRNgeMnHk5yRkl8NJ4TqFMHScbVwKbyOVeHH0dUV
-	 8xpaJvuSMb9O9FpnAItKk+gNH1bsQMgCEnv3BIEyDbkIPbmtXSJRAFOIKYpZt19uVw
-	 /+fRavv+BqyEiyZviGmMAL0yqg7xqgOi3iMoAFmo1h5gPXQSPBSESUva3ygyUWDo/k
-	 rXUC8kXpLoUx1GuzEZ9av3j1LYgVNzDNz+EKm4hebQKrXNFMoEEOIDmB3tJWcHG2PO
-	 sFryR8ev5W06lYLG2sJK95t8S9wIGN4z/q57zG2V87mm1uQvFfID6AuJltUgc22uTX
-	 O98UcaOYdFIcA==
+	b=W9xqyPAWM0/5BptIgjXhambo8ruPlyry6CSmGcKAoMZiJwSZK0SfnSWG119Dogq8F
+	 zQxnAkVnERqyKLdX4zkFvMFTa+LxRVb4V/Ta7utmOs0lPgKFhVLVEcTJahPmRoZtbW
+	 7tFYFlMlYAaSLAbRYKaeVsA+O2yhxJEN5NVeSx6+grfaEqS3mcmOvQkva+gsQ1nPFG
+	 vS+OVvm/HcQZ/IK6l/o3J3c8GrifAjclbvWhaukhn9WDUaFmdFjm4HPA6QvKNbr1X9
+	 CCKT6+o/WbJRZOyk9Wj8DTvN8vN5lXu6jDp6AmlXKBr7uP4/fOdtQMhJfVB8y3x0h7
+	 xs05qEbax36jQ==
 From: Will Deacon <will@kernel.org>
-To: joro@8bytes.org,
-	robin.clark@oss.qualcomm.com,
-	Suyuan Wang <shyckless@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Nizat Mikayilli <nacht@dxdmail.cc>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
 	iommu@lists.linux.dev,
-	robin.murphy@arm.com,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] iommu/qcom: Disable clocks if restoring the secure config fails
-Date: Mon, 14 Dec 2026 15:17:06 +0000
-Message-ID: <179725200801.347532.18219431619359637869.b4-ty@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iommu/arm-smmu-qcom: Add SM8550 MDSS compatible
+Date: Mon, 14 Dec 2026 15:17:02 +0000
+Message-ID: <179725196713.347098.4299749729548807089.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261122-qcom-iommu-v1-1-ecb20a28871f@gmail.com>
-References: <20261122-qcom-iommu-v1-1-ecb20a28871f@gmail.com>
+In-Reply-To: <20261107-b4-smmu-sm8550-v1-1-777d0a41170b@dxdmail.cc>
+References: <20261107-b4-smmu-sm8550-v1-1-777d0a41170b@dxdmail.cc>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -84,21 +84,18 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 22 Nov 2026 10:11:52 +0000, Suyuan Wang wrote:
-> qcom_iommu_resume() enables the clocks and then, for an IOMMU with a
-> power domain, calls qcom_scm_restore_sec_cfg(). If that call fails, the
-> error is returned but the clocks stay enabled. The PM core then treats
-> the device as still suspended, so qcom_iommu_suspend() will not run to
-> turn them off.
+On Sat, 07 Nov 2026 21:00:50 +0100, Nizat Mikayilli wrote:
+> Add the SM8550 MDSS compatible to the clients list, as it also needs an
+> identity domain at boot. Otherwise the scanout of the bootloader's
+> splash screen causes unhandled context faults and the screen goes
+> black.
 > 
-> Disable the clocks again when qcom_scm_restore_sec_cfg() fails.
 > 
-> [...]
 
 Applied to iommu (arm/smmu/updates), thanks!
 
-[1/1] iommu/qcom: Disable clocks if restoring the secure config fails
-      https://git.kernel.org/iommu/c/6204294be4d6
+[1/1] iommu/arm-smmu-qcom: Add SM8550 MDSS compatible
+      https://git.kernel.org/iommu/c/aa7466a0f119
 
 Cheers,
 -- 
