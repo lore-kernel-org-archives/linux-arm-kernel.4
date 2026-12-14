@@ -2,66 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3299C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:38:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D31F606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 20:38:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NJ10u5XO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvDk7WfP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wS/sjEew;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBQ6B+sF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=G0+ydhkJlJfHtT9dRhklGd7mdRgMd/eKF4y7uyR6dkI=; b=NJ10u5XO8reS0X
-	rhNeJF6uRVU6GrqN9oGzQD4WK4Di2INVC/zjbqRdWOiPQ1fSGwed/p+9zfhlXOIJ1Cyrs9Gh43nDN
-	+rUcgO5PNIhsfBOzMhVb/4+9Aj48ZoQ40XPO/Dmf1FUSDfw/Yym9Eu5z+LCFKE+9X5JdQvtAcGOcz
-	Uy8bdEKz5uzV5MFb2Y0dnEGIARKLRBKA6usTDbg1TxHzKC2+09upLrDpl66Q3HX6mChOMKGXxM5o5
-	ST2z7bOuvUAEW13w8gs+By1g8gUQNVlajBuLIVQ556UljbknBc3khWru64prX8pgdUIUMbn2R7gQ9
-	OV6EnvHY9dJ9EcsyNW9Q==;
+	List-Owner; bh=ZsbYxaE2AoB+5ktylgxa0x3qrj8db6i9MR5sWmPfyXg=; b=wS/sjEewCIJ8k+
+	B0eBTcc0eY2XrH5iX4dY7QkhCodrMruJay5vBl9IuSsL6sNS44oN3DFrRlSL33lfwQlpECo3OEM89
+	7RBviedzhFaGFdyHj0XRlcKmg+kzwtnKQoHQZJOBpJswKvaBW6N8fuZMu+J+37oT59v5xLvq11W1v
+	RaIQNjx2nOY9hHRGdkUAY39edY2kP+B9asj+AJb4JwdLgABbPvIYunST+9+z5hbmamiJchy281hBL
+	yjayaSkr07NALoVfzRj9xw7POpq8AsTGflr0k8N7J9rWX6aTNem1Q0GdcKKNMjzVFFisS+B6wkq67
+	+dUPpba1t6yWp0+vNaqA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCoP-00000008s4q-0EaU;
-	Mon, 14 Dec 2026 20:38:21 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdCoO-00000008s4a-3rIK;
+	Mon, 14 Dec 2026 20:38:20 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCoE-00000008rxj-3Kl4
+	id 1xdCoB-00000008rv7-3bWU
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 20:38:10 +0000
+	Mon, 14 Dec 2026 20:38:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 798134170F;
-	Mon, 14 Dec 2026 20:38:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117371F01565;
+	by sea.source.kernel.org (Postfix) with ESMTP id 995EE414CB;
 	Mon, 14 Dec 2026 20:38:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85E71F01565;
+	Mon, 14 Dec 2026 20:38:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280690;
-	bh=G0+ydhkJlJfHtT9dRhklGd7mdRgMd/eKF4y7uyR6dkI=;
+	s=k20260515; t=1797280687;
+	bh=ZsbYxaE2AoB+5ktylgxa0x3qrj8db6i9MR5sWmPfyXg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NvDk7WfPyvODgf1WsgEXjXxB2sigOujoHQFq/IDbZO0yzJOhtxMm8SuA2Pz/RzrNM
-	 zcxGv0gIN5ZFjH1mVRi/7LBcDqZCTaCckLK4HEcsGUkDqFgRRz453rgf8kvxgc/K6p
-	 9sn3hn1KzlE/iEaYyYjaB7+bzWrMJ92iZJFUG/qy0CCZPeUZmwUUlDRakR5k8+NCNd
-	 5Krq/zxKPYuu3dW4ts/KIWyuOF722ZyY2Ci95T97GraqVcZGx+d4oOUqHd6BhPCsdT
-	 ngu1yFoDLQ0JTDkl2md8XGtQ4nOgq17YyyvDeY+TnwGByQ2AQ8m+z/dTVqXu4WpIvN
-	 fCWCUXs5dYNVw==
+	b=PBQ6B+sFxuP2pl2QmRFtBRf/W6tAogBgq+2yrPrkrHODDaPLACLX2isMvEZKpMJrO
+	 XiErUEPJw6ssTZ8HzRggX7UqfT3x8uQawipLikaiT4x5qv8bGkcpL+kAQdK1PhcfjO
+	 EGEvNpXHXHqMqds9gACtD1IhzOG7dI0k4j2Dl1yIszP3jHPnBjZlkUSGxQrwPnwbF3
+	 zOHI9mdDQ+X6XsIDhU8fKTEYi99kBVhj0KtrAFV7G12rP9lpaysYHVK9DWbDtQ4exw
+	 TRsk2x+eNYRpp79pJeUoibCmkrrlLCmA0qT0qcHJ5HdZOopKVUMn9g12J0U1P4Tbvr
+	 UcNqS0y1ZEy7w==
 From: Will Deacon <will@kernel.org>
-To: linux-arm-kernel@lists.infradead.org,
-	Vladimir Murzin <vladimir.murzin@arm.com>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	kernel-team@android.com,
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Linu Cherian <linu.cherian@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>
+Cc: kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	lpieralisi@kernel.org,
-	ruanjinjie@huawei.com,
-	liaochang1@huawei.com,
-	ashok.raj@oss.qualcomm.com,
-	maz@kernel.org,
-	kas@kernel.org
-Subject: Re: [PATCH v3 00/44] arm64: Add support for FEAT_NMI
-Date: Mon, 14 Dec 2026 20:37:31 +0000
-Message-ID: <179727258023.4186874.7549641869044083280.b4-ty@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] BBML3 cleanups and additions
+Date: Mon, 14 Dec 2026 20:37:30 +0000
+Message-ID: <179727143516.4173772.17849369110287441922.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
-References: <20261130155506.118408-1-vladimir.murzin@arm.com>
+In-Reply-To: <20261127151157.406111-1-ryan.roberts@arm.com>
+References: <20261127151157.406111-1-ryan.roberts@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -84,29 +80,24 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 15:54:22 +0000, Vladimir Murzin wrote:
-> FEAT_NMI provides an architected mechanism for supporting non-maskable
-> interrupts (NMIs) and less-masked interrupts (LMIs).
+On Fri, 27 Nov 2026 15:11:53 +0000, Ryan Roberts wrote:
+> This series updates the BBML3 allow list following a review of Arm CPU errata
+> and implementation support. Add a comment to track why 13 CPUs are not in the
+> BBML3 allow list, and enable BBML3 for Cortex-A320, A520 and A720.
 > 
-> Since we already support pseudo-NMIs via priority masking, introducing
-> another flavour of NMI on top of the existing infrastructure could
-> easily become messy, making the code harder to follow and reason
-> about.
+> Applies on top of v7.4-rc4.
+> 
 > 
 > [...]
 
-Applied some of the prep patches to arm64 (for-next/nmi-prep), thanks!
+Applied to arm64 (for-next/stragglers), thanks!
 
-[02/44] arm64: acpi: Drop redundant IRQ state check from apei_claim_sea()
-        https://git.kernel.org/arm64/c/1403af42d130
-[03/44] arm64: Clarify initial unmasking of DAIF bits
-        https://git.kernel.org/arm64/c/3357918b46a7
-[04/44] arm64: smp: Abstract SGI and LPI operations
-        https://git.kernel.org/arm64/c/872faf9edb7e
-[05/44] arm64: smp: Fall back to IRQ when IPI NMI request fails
-        https://git.kernel.org/arm64/c/5e726f926cf6
-[06/44] arm64: smp: Prefer hardware NMI over SDEI NMI
-        https://git.kernel.org/arm64/c/2b1baaf92974
+[1/3] arm64: cputype: Add Cortex-A320 definitions
+      https://git.kernel.org/arm64/c/7106131320d6
+[2/3] arm64: cpufeature: Document BBML3 exclusions
+      https://git.kernel.org/arm64/c/35c93d6e9c08
+[3/3] arm64: cpufeature: Enable BBML3 on Cortex-A320, A520 and A720
+      https://git.kernel.org/arm64/c/9f25400f93d7
 
 Cheers,
 -- 
