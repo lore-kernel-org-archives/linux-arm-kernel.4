@@ -2,77 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A838F606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE67606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fn01zEdT;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=z/xAKvfC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4Iy1xII;
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=klfaovH5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Content-Type:In-Reply-To:From:Subject:References:Cc:To:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1W71REuwiKw7UzZZL5qTt1gvCd99q7bT+V3t2Opuax0=; b=fn01zEdTeCZu5g
-	vqQ0b6Zc3C3wt5xcPtQ/xFxsMqdrXCgCQabRI1yypGys9b8T8A9KjIjIkKqy0ifaoW8WvqozliPb5
-	HrBtfDm6pluNliT8z3X8OdMfqJlCRU1OvLeC2L0Y+tCzkH2tcx1Ohtua6j/WEO7tYapvXr0r4jKZ5
-	Mh50l8WppuSpj2pjwAyXa/aUaeCIP9DLc1ujbyTsGjxsHDY8N2VPbwfe37+Ta0k+o9M4Fg5NHvkuM
-	xQavHXH1E5j2XZ5+nKveOzuMQSuIl1HeIOQAm9MfMN+d+4a+FvYCcMO4bJAaIZEsGqW+vHtdBM2jE
-	rXKRRY7ylbKf6gvRG3xA==;
+	List-Owner; bh=AVAIYyWiMppE/XLJMVhkYK4yUan3FsskEafQ+0lsg5E=; b=H4Iy1xIImLoTlz
+	BR48VOlboX2GARZQDqPU92EAiNA1d8GVzJlMoLrQsMfT1wQUKOH8zVp4yA9jNVxdk1oQt0Libk3Y0
+	yTCFnn1ashY2ozm3fxlVXx40m6pqiawLiNyXOOgn+uelmTzpnwiwp57F3QVRJ9o600CNPNOAcuMIK
+	8nqgxHJCIG2sMcST9vwyQpUhTf7P6y9O8z5nL0rE1hgM/ZsZuALZevj79KskV5ou+XjePuFRY2GAH
+	P/WHSoCDNwWBgkC7xDryeY7+OFtDmJOyYiycJJLIGUHQYI87S31PzxoN1ZDY8d2+c8cy5mQzSFDJO
+	sm6ONi9VVwNE72+gPSWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1xo-00000006nAw-2GT4;
-	Mon, 14 Dec 2026 09:03:20 +0000
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+	id 1xd20j-00000006nUG-3i9f;
+	Mon, 14 Dec 2026 09:06:21 +0000
+Received: from mout.web.de ([212.227.15.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1xm-00000006nAB-07RI
+	id 1xd20g-00000006nTq-2qdh
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:03:19 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=1W71REuwiKw7UzZZL5qTt1gvCd99q7bT+V3t2Opuax0=;
-	b=z/xAKvfC3dsbMYhGuGYRA38jMsJVt4E2HkKxRvk+x663G/5Ck/1KvaT4D5Y3DdJEorTENnG7g
-	WjLxSfEsovCARBR9J5an8x4ABi19RVDO4i+ieEWeXMeivSD2p5PfeafCNi2k3eoEXtZPL2uYB6C
-	sWmFiQEb3xyaTUWeAxMZ9Ho=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jnvLM6vgDznTwk;
-	Mon, 14 Dec 2026 17:01:31 +0800 (CST)
-Received: from kwepemr500001.china.huawei.com (unknown [7.202.194.229])
-	by mail.maildlp.com (Postfix) with ESMTPS id D62DA4056C;
-	Mon, 14 Dec 2026 17:03:12 +0800 (CST)
-Received: from [10.174.177.174] (10.174.177.174) by
- kwepemr500001.china.huawei.com (7.202.194.229) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 17:03:11 +0800
-Message-ID: <ca9e9cb5-1a85-4a08-9889-7d653aef335b@huawei.com>
-Date: Mon, 14 Dec 2026 17:03:10 +0800
+	Mon, 14 Dec 2026 09:06:20 +0000
+DKIM2-Signature: i=1; m=1; t=1797239175;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:Zu6zaOYU33CLOA5/4WrtyGMDCWHG
+   w8VJ2/S3wI2xgppQ01FssfwdxylXFFLVW6hM/CO2mkXiV9+J5qhNl/ehUXgbLo6ZiyJWDJP6xIx
+   3I0GHc3hAsYK89spF/yCc2Nd0IIRn1hrBUGultv/ga0FeKqAykUNR3yylqjSh81T4TcNLbpT5FJ
+   boKCrrQlliyHyLHxmSuEJAKZAastqW/QhhKpJ32Xi+n7ITbIYQhCMu2AiqEtyecZsIwV9QiTmjR
+   OiNXSEJ7EIPTgNPQZHzAv9JT0ibsqmoyTS44ENe9LW+iZ5SWd065N0D4g1eU+vlrGgmTEDHsUK6
+   B1p8uqF7LlaKqA==;
+Message-Instance: m=1;
+ h=sha256:
+   xpuSzMOjRl2nE5pmWPw0R36/QE2Xjt49FLeo36Z2KpM=:
+   F+BSO2MGJ/DQZ2er7wJiciAKc/c/mcNTVsJkBGo8o4A=,
+  sha512:
+   eOmj7DUT54lzpHlX2w743AplqqOIOqiuYjH2RDvCZ04LRWvi72S7X+p1YjHqH7mdLFZIWSjnmrN2X1s/YxZQ3w==:
+   2jwYsAbbrAhYjk0hAJCkB0+8HiXtUI6fmrjr5uONnlxJhMKdXk5Gch24IqGX7ZQVSIr4vScYaMyRgICLJ0bpiQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797239155; x=1797843955; i=markus.elfring@web.de;
+	bh=AVAIYyWiMppE/XLJMVhkYK4yUan3FsskEafQ+0lsg5E=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=klfaovH5Da+vv/FsZMJpuho8jw/mOci15UWyYQbwvb0iAcY/gMj3QymD6ioDY/qg
+	 apnysmZ7O+umwdHnP73FuprzY1QUxXTaTZ3MRB0yPFKnIb9ASJyjBp6H3WSDLMQrV
+	 lX3nVsmJVIF1tX4XU/mlieKsrDqfQh3eQLzH/i6C8cL0QwL3t3fmx41b1PeTg8F7K
+	 ssdZUmcXoS/uVIckjP/Xcc0t3ZyLQavMfwpiFNwfuY6ZNX0GG2R1MxwA0huywaDGd
+	 3XNSOjqdv+UMjiyAP7oifoVoxN90a1hUS/bnQHYT6ycE23cBtF3qykRVMJpQiKVAn
+	 RTnd7splMyjKPvHe0g==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1M1rPI-1xaq9D0btY-002Cnp; Mon, 14
+ Dec 2026 10:05:55 +0100
+Message-ID: <6bef917c-d30d-4708-8f78-87c222528660@web.de>
+Date: Mon, 14 Dec 2026 10:05:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: fix excessive TLB flush for spurious PMD faults
-To: Anshuman Khandual <anshuman.khandual@arm.com>
-CC: <ying.huang@linux.alibaba.com>, <catalin.marinas@arm.com>,
-	<will@kernel.org>, <mark.rutland@arm.com>, <david@kernel.org>,
-	<liam@infradead.org>, <vbabka@kernel.org>, <rppt@kernel.org>,
-	<mhocko@suse.com>, <akpm@linux-foundation.org>, <ryan.roberts@arm.com>,
-	<andrew+kernel@donnellan.id.au>, <rmclure@linux.ibm.com>,
-	<baolin.wang@linux.alibaba.com>, <kevin.brodsky@arm.com>, <tj@kernel.org>,
-	<kas@kernel.org>, <linu.cherian@arm.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mm@kvack.org>,
-	<wangkefeng.wang@huawei.com>, <sunnanyong@huawei.com>
-References: <20261214064307.465223-1-tujinjiang@huawei.com>
- <mpbznkmqz5hmmpn53ihuh2v4zbxvlt7qcfz62u2op2uojsfz2p@h2ha3ezh4jni>
-From: Jinjiang Tu <tujinjiang@huawei.com>
-In-Reply-To: <mpbznkmqz5hmmpn53ihuh2v4zbxvlt7qcfz62u2op2uojsfz2p@h2ha3ezh4jni>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemr500001.china.huawei.com (7.202.194.229)
+To: Shan-Chun Hung <shanchun1218@gmail.com>, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
+ Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
+Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
+References: <20261214062306.1936887-3-shanchun1218@gmail.com>
+Subject: Re: [PATCH v5 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261214062306.1936887-3-shanchun1218@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:3n00hYHWpuVsN/w+elyx4RLUV5IAXHEiXPWY96DN7znvx/Rplbu
+ qOcB+VhONbTtjvcK4EyNW6E0Tg02++NBirO8YaAMkpnGj1Z4QRB9bm6M5S0SMfMtdGAoq18
+ 6AOOpV3caHJXpvqqz/O8dZsvEGRQCfjUij/JLamjfH5NrgoH1GBhAjcruyq6Cvriur1lyFb
+ Y/EjmBGGwyVcbkp2LHu5Q==
+UI-OutboundReport: notjunk:1;M01:P0:JvyaGTo+xbc=;Xb0UMYnLsGTegkbcVnMgoVqJuCr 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 hdsAWSO2m4Zq/pgPeenypKsiTXQBwo=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_010318_454322_6A925E86 
-X-CRM114-Status: GOOD (  14.93  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261214_010619_094421_12149393 
+X-CRM114-Status: UNSURE (   6.69  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,75 +103,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+=E2=80=A6
+> +++ b/drivers/dma/ma35d1-pdma.c
+> @@ -0,0 +1,663 @@
+=E2=80=A6
+> +static irqreturn_t ma35d1_pdma_interrupt(int irq, void *devid)
+> +{
+=E2=80=A6
+> +	spin_lock_irqsave(&pdmadev->irq_lock, irq_flags);
+> +
+> +	done =3D readl(pdmadev->channels[0].base + PDMA_TDSTS);
+=E2=80=A6
+> +		spin_lock_irqsave(&ch->vc.lock, flags);
+> +
+> +		if (ch->desc) {
+=E2=80=A6
+> +		}
+> +
+> +		spin_unlock_irqrestore(&ch->vc.lock, flags);
+> +	}
+> +
+> +	spin_unlock_irqrestore(&pdmadev->irq_lock, irq_flags);
+> +
+> +	return IRQ_HANDLED;
+> +}
+=E2=80=A6
 
-在 2026/12/14 16:28, Anshuman Khandual 写道:
-> On Mon, Dec 14, 2026 at 02:43:07PM +0800, Jinjiang Tu wrote:
->> On arm64, flush_tlb_fix_spurious_fault_pmd() is meant to flush the TLB for
->> the PMD containing vmf->address, but it may actually flush the TLB of the
->> nearby PMD as well.
->>
->> vmf->address is guaranteed to be PAGE-aligned, but not necessarily
->> PMD-aligned. flush_tlb_fix_spurious_fault_pmd() flushes
->> [address, address + PMD_SIZE) with PMD_SIZE stride. __flush_tlb_range()
->> rounds the start down and rounds the end up to the stride, so the flush
->> covers two PMDs whenever the address is not PMD-aligned.
->>
->> Pass vmf->address & PMD_MASK to flush_tlb_fix_spurious_fault_pmd() instead,
->> so the flush covers only the PMD that contains the faulting address.
->>
->> Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
->> Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
->> ---
->>   arch/arm64/include/asm/pgtable.h | 2 +-
->>   mm/memory.c                      | 2 +-
->>   2 files changed, 2 insertions(+), 2 deletions(-)
->>
->> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
->> index a474c9fb485a..5e2abdb2f370 100644
->> --- a/arch/arm64/include/asm/pgtable.h
->> +++ b/arch/arm64/include/asm/pgtable.h
->> @@ -104,7 +104,7 @@ static inline void arch_leave_lazy_mmu_mode(void)
->>   	__flush_tlb_page(vma, address, TLBF_NOBROADCAST | TLBF_NONOTIFY)
->>   
->>   #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
->> -	__flush_tlb_range(vma, address, address + PMD_SIZE, PMD_SIZE, 2,	\
->> +	__flush_tlb_range(vma, address, (address) + PMD_SIZE, PMD_SIZE, 2,	\
-> What is achieved with this change if the caller has already ensured
-> to pass down a PMD aligned address ?
+Will further lock guards become helpful also for such a function implement=
+ation?
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/spinlock.h#=
+L642-L645
 
-     start = round_down(start, stride);
-     end = round_up(end, stride);
-
-[start, end) will be exactly the PMD that contains the faulting address, thus
-only flushing the PMD.
-
->
->>   			  TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
->>   
->>   #ifdef CONFIG_ARM64_PA_BITS_52
->> diff --git a/mm/memory.c b/mm/memory.c
->> index 7d09749c2676..981265266eaa 100644
->> --- a/mm/memory.c
->> +++ b/mm/memory.c
->> @@ -6625,7 +6625,7 @@ static void fix_spurious_fault(struct vm_fault *vmf,
->>   			flush_tlb_fix_spurious_fault(vmf->vma, vmf->address,
->>   						     vmf->pte);
->>   		else
->> -			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address,
->> +			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address & PMD_MASK,
->>   							 vmf->pmd);
->>   	}
->>   }
->> -- 
->> 2.43.0
->>
->>
+Regards,
+Markus
 
