@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB2F606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A22606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:28:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tslk9K2i;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PWmhZ0/6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GjnOm3Dz;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X3IHyURX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,61 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=W1mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=; b=Tslk9K2iFS1N/oRocymiR4+DxQ
-	yh7tbIEdQN5UqMMheBPpa59yd/HYHKM3OnKP62cwn7+XdedL4yvWnXYdDgasp+/sJ7EhSOsSD8EvO
-	f1CSRFPhgx9C3bGCTYfu9dSETa3pTAo0O0B1Jk3N0fkmbkEyTtO7zKKMI8f4dVbCSR5OokHVu4Uqa
-	iWzKld52TTk9A9lT6CtQVbodOovijvcDooLyJHz075RSS+7DtWnp4yJNebNg5Z4Xi7MGOV+CylOT8
-	HRAxqhGEFYNZ9/reB3PEcFZYovVkFAU9k758nzZCbM/NvHouBacLodsZRSrB15Aix1CENWnVbSPet
-	vn4BOZ2Q==;
+	bh=labOZ+m1KYCOGi9h6Kpwxc98jBeWhtt/XLdXfpUJEd4=; b=GjnOm3DzlwrlCN6JA+pJS36ZC5
+	SLkakvvpZFaoVbopin8iLapyDJbQWwUL8aWBNASSFn5ptaUt3/oFPPFYJfG2eGKLrxBJHTLWDLL6C
+	0JUUyGZ8wvT9xiYlYOnDdHk1cDKHg9p6OuHh2qp33JS92Szc/Sppm0n7ELEyZsJX+cxCxnuYub/D9
+	1PBmtnNaUsegvtb1b6hNy+qN04gxcJeOBbyyChtpLJ/FGSVb+kggRiBeXE76h8KKl3B5Sn3NN/UU/
+	mi2fQS6aOxO6MjQZWXO7YbPlO7z7CGTZBgL8JaGc/5q+mhG2B/9jJZe53N/8lL2ZyllpK9uVuctUe
+	lJmho1KA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd65h-00000007fur-3EGx;
-	Mon, 14 Dec 2026 13:27:45 +0000
-Received: from m16.mail.163.com ([220.197.31.4])
+	id 1xd65s-00000007fy0-0DDi;
+	Mon, 14 Dec 2026 13:27:56 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd65e-00000007ftc-0kjf
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 13:27:44 +0000
+	id 1xd65n-00000007fvq-42Bh;
+	Mon, 14 Dec 2026 13:27:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W1
-	mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=; b=PWmhZ0/6Ppc2VoufDf
-	6CXalSLSLf+FnkB0TbaDsX3S0NlFhLa3jUmdzHHzIwcHEqz7GmRbBxSwKqFXeKdR
-	LerZfhROQYRMH5DptI0JyWTXmO98sxmG3biMmZK8JFzMTH7UA9ITCUZOMUo8SDpo
-	TS8HAd0bXSI14dcUpv93Robcg=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=la
+	bOZ+m1KYCOGi9h6Kpwxc98jBeWhtt/XLdXfpUJEd4=; b=X3IHyURX/QalZQd62V
+	+uooj489hEt09is6IBmhIBzxN/NYRDk/peeB92kdrl8FeK16VAToKpyfS0aJgQJc
+	I+v80hfjHBApyesC3VfHpZUsOWUfrzw3VvmDvgYro4Xw4NchZVHkJgijms2hfIWQ
+	TnxGhdfqtg4b53zt0rrrzVMlA=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXv7+z7h9rAmSWOA--.30893S2;
-	Mon, 14 Dec 2026 21:27:15 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDnDyHN7h9rRJalOg--.5496S2;
+	Mon, 14 Dec 2026 21:27:41 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>,
-	dri-devel@lists.freedesktop.org,
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/exynos: mixer: do not free devm-allocated ctx in mixer_bind()
-Date: Mon, 14 Dec 2026 21:27:15 +0800
-Message-ID: <20261214132715.227905-1-zihengw03@163.com>
+Subject: [PATCH] platform/raspberrypi: vchiq: fix instance UAF in vchiq_dump_platform_instances()
+Date: Mon, 14 Dec 2026 21:27:41 +0800
+Message-ID: <20261214132741.227923-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDXv7+z7h9rAmSWOA--.30893S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WrW3tw1DCr45Cw18Jr15XFb_yoW8AF13pr
-	WxCFW5C3y0q3y0qFyjy3WIyFy3J3WxCFZ2g3s3C3s3ur1Yvr1Yyw1FkFy2v3W5Cr97Xr17
-	AF4kJry3Aw15CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jG38nUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RSL22sf7rQbQwAA3f
+X-CM-TRANSID: _____wDnDyHN7h9rRJalOg--.5496S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF13trWkWr13tryfWF1xKrg_yoWrZF1UpF
+	WDuFy8JryUJr45twnrXF4UCr1rWws0q3y3urykA3ZIv3W2vr9IvwsFkryS9rs0yrs3X3yD
+	XrWaqrs8u3yUCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jyCJPUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q6R4Wsf7s4d4QAA37
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_052742_767023_2D5EE002 
-X-CRM114-Status: UNSURE (   9.83  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261214_052752_422585_5A9DF095 
+X-CRM114-Status: GOOD (  12.22  )
 X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,49 +80,110 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In mixer_bind(), ctx->planes[] are registered with the DRM device via
-exynos_plane_init() before exynos_drm_crtc_create() is called. When
-exynos_drm_crtc_create() fails, mixer_bind() jumps to free_ctx and calls
-devm_kfree(dev, ctx).
+vchiq_dump_platform_instances() scans state->services[] for entries with
+service->base.callback == service_callback (used by character-device
+clients), drops rcu_read_lock(), and then dereferences and writes to
+service->instance outside RCU protection.
 
-However, ctx is allocated in mixer_probe() and stored as driver data,
-while ctx->planes[].base remain linked into drm_dev->mode_config.plane_list
-until drm_mode_config_cleanup() runs during bind unwind, causing
-use-after-free in drm_mode_config_cleanup().
+Concurrently, character-device teardown in vchiq_release() (which does
+not hold state->mutex) and kernel-client teardown in vchiq_shutdown()
+terminate the instance's services and free the vchiq_instance with
+kfree(instance) without waiting for an RCU grace period, while freed
+services remain reachable until kfree_rcu().
 
-Match sibling Exynos drivers (such as exynos_drm_vidi.c) by dropping the
-devm_kfree(dev, ctx) error block and returning PTR_ERR(ctx->crtc) directly.
+Hold state->mutex across vchiq_dump_platform_instances() to serialize
+concurrent dumpers touching instance->mark, skip VCHIQ_SRVSTATE_FREE
+services, keep the seq_printf() and instance->mark accesses inside
+rcu_read_lock(), and wait with synchronize_rcu() before kfree(instance) in
+both vchiq_release() and vchiq_shutdown().
 
 Compile-tested only on x86_64.
 
-Fixes: 93bca243ec96 ("drm/exynos: remove struct exynos_drm_manager")
+Fixes: 3c27a36f2711 ("staging: vc04_services: use kref + RCU to reference count services")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/gpu/drm/exynos/exynos_mixer.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c | 11 ++++++++---
+ drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c |  2 ++
+ 2 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
-index 9b210ff7449f..7c59de2c887a 100644
---- a/drivers/gpu/drm/exynos/exynos_mixer.c
-+++ b/drivers/gpu/drm/exynos/exynos_mixer.c
-@@ -1201,15 +1201,10 @@ static int mixer_bind(struct device *dev, struct device *manager, void *data)
- 			EXYNOS_DISPLAY_TYPE_HDMI, &mixer_crtc_ops, ctx);
- 	if (IS_ERR(ctx->crtc)) {
- 		mixer_ctx_remove(ctx);
--		ret = PTR_ERR(ctx->crtc);
--		goto free_ctx;
-+		return PTR_ERR(ctx->crtc);
- 	}
+diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
+index 8823d9526fbe..434f1321b8e0 100644
+--- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
++++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
+@@ -409,6 +409,7 @@ int vchiq_shutdown(struct vchiq_instance *instance)
+ 	dev_dbg(state->dev, "core: (%p): returning %d\n", instance, ret);
  
- 	return 0;
--
--free_ctx:
--	devm_kfree(dev, ctx);
--	return ret;
+ 	free_bulk_waiter(instance);
++	synchronize_rcu();
+ 	kfree(instance);
+ 
+ 	return ret;
+@@ -858,13 +859,15 @@ void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f
+ 	 * marking those that have been dumped.
+ 	 */
+ 
++	mutex_lock(&state->mutex);
+ 	rcu_read_lock();
+ 	for (i = 0; i < state->unused_service; i++) {
+ 		struct vchiq_service *service;
+ 		struct vchiq_instance *instance;
+ 
+ 		service = rcu_dereference(state->services[i]);
+-		if (!service || service->base.callback != service_callback)
++		if (!service || service->srvstate == VCHIQ_SRVSTATE_FREE ||
++		    service->base.callback != service_callback)
+ 			continue;
+ 
+ 		instance = service->instance;
+@@ -879,7 +882,8 @@ void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f
+ 
+ 		rcu_read_lock();
+ 		service = rcu_dereference(state->services[i]);
+-		if (!service || service->base.callback != service_callback) {
++		if (!service || service->srvstate == VCHIQ_SRVSTATE_FREE ||
++		    service->base.callback != service_callback) {
+ 			rcu_read_unlock();
+ 			continue;
+ 		}
+@@ -889,7 +893,6 @@ void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f
+ 			rcu_read_unlock();
+ 			continue;
+ 		}
+-		rcu_read_unlock();
+ 
+ 		seq_printf(f, "Instance %pK: pid %d,%s completions %d/%d\n",
+ 			   instance, instance->pid,
+@@ -899,7 +902,9 @@ void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f
+ 			   instance->completion_remove,
+ 			   MAX_COMPLETIONS);
+ 		instance->mark = 1;
++		rcu_read_unlock();
+ 	}
++	mutex_unlock(&state->mutex);
  }
  
- static void mixer_unbind(struct device *dev, struct device *master, void *data)
+ void vchiq_dump_platform_service_state(struct seq_file *f,
+diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
+index f1c9c0d4b96a..c82d14ba14d1 100644
+--- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
++++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
+@@ -10,6 +10,7 @@
+ #include <linux/slab.h>
+ #include <linux/compat.h>
+ #include <linux/miscdevice.h>
++#include <linux/rcupdate.h>
+ 
+ #include <linux/raspberrypi/vchiq_core.h>
+ #include <linux/raspberrypi/vchiq_arm.h>
+@@ -1305,6 +1306,7 @@ static int vchiq_release(struct inode *inode, struct file *file)
+ 
+ 	vchiq_debugfs_remove_instance(instance);
+ 
++	synchronize_rcu();
+ 	kfree(instance);
+ 	file->private_data = NULL;
+ 
 -- 
 2.43.0
 
