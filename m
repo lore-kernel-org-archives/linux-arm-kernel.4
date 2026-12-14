@@ -2,66 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452B3606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C61E3606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 15:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zN3ZogrP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ymk73kf7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X/dSAZUo;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ian1kvfW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tulVUPipop0v2KIRa780Oeo3+Wp+szfIAKrdWhOn74w=; b=zN3ZogrPRJkzRnPvlMZTl6jmsK
-	M5S2bJj1Q51nqpaMI+M6/TUg6bO12UsUCH46Pp05RgkBip1su24P24/2octu8QFW1SqqZeibCwB0U
-	rF6VuMA8rvU7mCp8fgO8dA2zTG1JsKXGxWdgdWTHIgQNwG8YOZ4XExevPJ7UX58nICjIJE6nnv7yZ
-	HYRKr3xRqkSNf1HHZJtfF5sPpJWn8thZCS+8qEiy3IDSAylkAEYDP7YaebRyABU8JsRryxOq9SKSF
-	dZTzNfhuW9oI0Z5m+qtTsAY+SDNChSRt9FTIC2KSlnBqK1qZsQGyBhAyzpw1tQNyFjhq0TTOzCJ20
-	XoSYCABQ==;
+	bh=clNAnOlCOHqkgKZtBPGowo7YUl6TJB/cWOHkzfetUYY=; b=X/dSAZUoOjoT+aCTImryAWApNY
+	i9VllJPQdoSsBQqdGS9bMedCrlOvJTtzGl1gDDJQBRKp81GObnfWwAGsYnO0zidlza8eUHgufk7pP
+	WD8xsMVyil65tT/XhXgs+xRJSH0rFtEqD5M7FYSBQraitrfOfoHKFKc+nivu1U/F2DkUnx3Udo/Gi
+	zkNjOz9uZ+ErvZr5GvrKBm1NmZmzUnHhTkuF5wOikdcYxuxPF/Rkuohy/vCyGTcVjWni7htujK2dK
+	qwA3Z5DhDg0Lp3uL90jvuMXyV+6842o5GAwAqCXW7dJXmEy4CyjaDIBGhMhHyhT191sOaA7p8xQAP
+	EYMyL38g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7cU-00000007y7c-19nB;
-	Mon, 14 Dec 2026 15:05:42 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd7cT-00000007y7D-1wD1
+	id 1xd7ea-00000007yY1-2tpA;
+	Mon, 14 Dec 2026 15:07:52 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd7eX-00000007yWR-3TT9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 15:05:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3B2AF43751;
-	Mon, 14 Dec 2026 15:05:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB09A1F00936;
-	Mon, 14 Dec 2026 15:05:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260741;
-	bh=tulVUPipop0v2KIRa780Oeo3+Wp+szfIAKrdWhOn74w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ymk73kf7eoOFDBj5orIuK2K7eFgVoOsPNXLynwwPer6gdaK2fCKjudFqSN26Qqz02
-	 5ls6KaeDkRr9sFRPK1MnDMa79LrZoCZaaivYJmB5HpTag86HGGksdx9Y7clIMdg116
-	 lY4h9qPgKjZa9h+oQlfzG8JvlybigG/b5jcp2stRVwOyhDq7CGCzL2ddxe6bhPcIkc
-	 jvhwZ01GAjJvNOVo9RL1MmRIP+8WXdWNpN9+zNCDr6g5istX8HLV5o+ObR+GO6LE/R
-	 bX/XhBugHEudw5tJty8QcE5rRVouHmpWtX/vaZPIY+59T8FtpBlkob5fSufOUURPUZ
-	 /GzVlJGDrFsyQ==
-Date: Mon, 14 Dec 2026 15:05:34 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: leo.bras@arm.com, maz@kernel.org, oupton@kernel.org, 
-	fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
-	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, 
-	rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
-Subject: Re: [PATCH v3] KVM: arm64: Size the stage-2 memcache from
- kvm_mmu_cache_min_pages()
-Message-ID: <ax_8QQhXKr8fLYzQ@gremlin>
-References: <20261207144504.1408220-1-usama.arif@linux.dev>
+	Mon, 14 Dec 2026 15:07:51 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 82F9B143D;
+	Mon, 14 Dec 2026 07:07:44 -0800 (PST)
+Received: from e142021.fritz.box (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 88DE33F632;
+	Mon, 14 Dec 2026 07:07:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797260867; bh=Jr7TI92kZNFujhSTN54B0YJnFqDmJv1VldN0hCCXfec=;
+	h=From:To:Cc:Subject:Date:From;
+	b=ian1kvfWJOxoBGV5/aVJ5zKLVx8YsQ4Amo2BJ9fKVnZDb1ExcTx3YtQj/EmKjh7Tf
+	 C/rQrKa9h9V3s2bkzewZ1jseW2fG/vYOdY6/39kZSaloetjA8FLU8/TyWAsFhRP4Uw
+	 VV2JfQVCYAFVQK/DnQq7ow0GB5i3HXrijiDRHEmE=
+From: Andre Przywara <andre.przywara@arm.com>
+To: Mark Rutland <mark.rutland@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>
+Subject: [PATCH v6 0/6] Arm Live Firmware Activation (LFA) support
+Date: Mon, 14 Dec 2026 16:07:27 +0100
+Message-ID: <20261214150734.984329-1-andre.przywara@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207144504.1408220-1-usama.arif@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_070749_956753_01D9D6E1 
+X-CRM114-Status: GOOD (  36.13  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,147 +66,238 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Cc: Conor Dooley <conor+dt@kernel.org>, vsethi@nvidia.com, Salman Nabi <salman.nabi@arm.com>, Rob Herring <robh@kernel.org>, Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, Varun Wadekar <vwadekar@nvidia.com>, linux-kernel@vger.kernel.org, Trilok Soni <trilokkumar.soni@oss.qualcomm.com>, devicetree@vger.kernel.org, Nirmoy Das <nirmoyd@nvidia.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The subject is kinda not correct as you don't actually call
-kvm_mmu_cache_min_pages() :P
+Hi all,
 
-On Mon, Dec 07, 2026 at 06:45:04AM -0800, Usama Arif wrote:
-> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-> fault that may need new tables refills the vCPU's memcache to
-> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64, although one map
-> allocates at most kvm_mmu_cache_min_pages(), 3 or fewer. Only vCPU
-> destruction frees the memcache, so the rest stays allocated: up to
-> 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101 VMs
-> with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against 25 MiB
-> of stage-2 tables in use.
->
-> Size the memcaches at kvm_mmu_cache_min_pages() of the deepest stage-2
-> the host supports, the one for kvm_ipa_limit, so that a refill covers
-> one map on any of a VM's stage-2s. A memcache's capacity can't change
-> once it has been used, and with NV the vCPU's memcache also feeds the
-> shadow stage-2s, which are sized from kvm_ipa_limit.
-> kvm_phys_addr_ioremap()'s temporary memcache uses the same capacity.
-> The pKVM hypervisor memcache and the eager split cache are unchanged.
->
-> With a 48-bit IPA limit, that is 3 pages with 4 KiB pages and 2 with
-> 16 KiB and 64 KiB pages, so the memcaches on the host above hold at
-> most 51 MiB instead of 986 MiB, saving at least 935 MiB. Stage-2 faults
-> took as long as with 40 on 4 KiB, 16 KiB and 64 KiB kernels, and so did
-> block splits under dirty logging with 4 KiB pages. With 16 KiB and
-> 64 KiB pages, splits were up to about 0.1 ms per VM faster with 40,
-> which allocates their tables in advance and in bigger batches.
->
-> Suggested-by: Marc Zyngier <maz@kernel.org>
-> Suggested-by: Leonardo Bras <leo.bras@arm.com>
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+a rework of the series for the Arm "Live Firmware Activation" kernel
+support, addressing Sashiko comments and some helpful input from the list.
+This adds some simple udev support, to help automating workflows in
+userland, thanks to Nirmoy for the idea and some code snippets. The
+firmware component (re-)enumeration got completely rewritten, to avoid
+consistency issues with the flagging of a component with an (invalid) -1
+sequence ID. The temporary -1 is now gone outside of the locks, it will
+only be used for cleaning up, so any users can safely return an error now.
+Also fix many subtle errors in various teardown paths, and other corner
+cases that Sashiko highlighted, including locking issues.
 
-I commented over on the patch itself, but this is reliant on [0] as
-otherwise reducing the amount topped up can trigger the bug fixed there a
-lot more easily.
+For a high level overview of LFA see the rest of this commit message and
+the commit message of the main features patch (2/6). Some simplified
+overview of the spec is in the top comment in patch 2/6. Also the sysfs ABI
+documentation in the last patch contains some more information.
 
-I think the dependency should probably be stated here also.
+This is not very well tested, so please put the series through its paces.
+I will do so myself, in preparation for an updated post after -rc1.
 
-[0]:https://lore.kernel.org/kvmarm/20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org/
+Based on v7.4-rc1. Changelog below.
+====================================
 
-> ---
-> v2 -> v3: ttps://lore.kernel.org/all/20261130143039.867874-1-usama.arif@linux.dev/
-> - One capacity per host from kvm_ipa_limit, computed at top-up, instead
->   of one per VM in struct kvm_arch (Leo).
-> - Cover one map instead of two. 2x and 4x were no faster than 1x [2].
->
-> [2] https://lore.kernel.org/all/25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev/
-> ---
->  arch/arm64/kvm/mmu.c | 19 ++++++++++++++++---
->  1 file changed, 16 insertions(+), 3 deletions(-)
->
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 042dc53267cb36..4491a4ce67b1ba 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -994,6 +994,18 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
->  	return 0;
->  }
->
-> +/*
-> + * Cover the deepest stage-2 the host supports, which is the size of the shadow
-> + * stage-2s that share a vCPU's memcache with the VM's stage-2. Like
-> + * kvm_get_vtcr(), use at least 2 levels.
+This series implements the kernel side support of the Arm Live
+Firmware Activation (LFA) specification [2]. LFA enables the activation
+of updated firmware components without requiring a system reboot,
+reducing downtime and allowing quicker deployment of critical bug fixes
+in environments such as data centers and hyperscale systems.
+It requires explicit firmware support, both via an agent running in EL3
+(for instance in TF-A, already merged), but also in the firmware
+component to be activated. TF-RMM recently merged support for this.
 
-You're not really saying why you're using 2 levels? I guess maybe clearer
-as 'see comment in kvm_get_vtcr()'?
+Unlike the usual firmware update process (which may use tools like
+fwupd), LFA focuses solely on the activation of an already updated
+firmware component, called "pending activation" in LFA lingo. This works
+by signalling the LFA agent (part of the EL3 runtime firmware) via an
+SMC call, which then does the heavy lifting of the live update, in
+cooperation with the to-be-updated firmware component.
 
-But actually that kind of points to a duplication here really I think.
+Key features of the driver:
+* Detects LFA support in system firmware (EL3).
+* Lists all firmware components that support live activation, identified
+  by their UUID.
+* Exposes component attributes (e.g., activation capability, and
+  activation pending) via sysfs under /sys/firmware/lfa/<UUID>/.
+* Provides interfaces to:
+  - Trigger activation of an updated firmware component.
+  - Cancel an ongoing activation if required.
+A more detailed list of features can be found in patch 2/6.
+Based on v7.4-rc1.
 
-> + */
-> +static int kvm_mmu_cache_capacity(void)
-> +{
-> +	int levels = max_t(int, stage2_pgtable_levels(get_kvm_ipa_limit()), 2);
+This work is conceptually similar to Intel’s Platform Firmware Runtime
+Update and telemetry (PFRUT) [3] and TDX module updates [4], but
+targets Arm platforms. The driver has been used to successfully activate
+a Realm Management Monitor (RMM) firmware image in a controlled test
+environment. RMM is analogous to Intel’s TDX module.
 
-I don't think this has to be a max_t(), could just be:
+There is effort on similar work from the OCP [5]. Future work may
+include integration with utilities like fwupd to automatically select
+the appropriate driver, based on platform architecture, for Live/Runtime
+firmware updates.
 
-	const int levels = max(stage2_pgtable_levels...);
+Please have a look, test and comment!
 
-> +
-> +	return levels - 1;
-> +}
+Best regards,
+Salman and Andre
 
-Actually I think you can just fold this into stage2_pgtable_levels() in
-stage2_pgtable.h like:
+Changes in v6:
+- add missing interrupt.h header to fix compilation with certain configs
+- drop redundant locks around stop_machine()
+- fix retry logic in prime_fw_component()
+- add newline to LFA_PRIME message
+- use LFA_ATTR_NR_ATTRS as a better sentinel name
+- prevent any SMC call with an locked sequence ID (-1)
+- remove redundant comp_attrs[] member from component struct
+- completely rework inventory update to avoid locking issues
+- add uevent calls: for directory creation and pending status update
+- fix bail out paths in various functions
+- return specific return value in lfa_cancel()
+- cast SMC return values to proper type in printk() calls
+- observe errors when updating activation_pending variable
+- prevent potential tearing when printing version number
+- fix order of tear-down calls when cleaning up
+- fix check for error condition in probe(), before cleaning up
+- always use workqueue when cleaning up all components
+- use common printk prefix
+- log firmware re-enumeration error after activation, but keep it a success
+- cancel pending LFA_PRIME operation when it still fails later
+- rework IRQ request and removal, also dispose of IRQ mapping
 
-#define stage2_pgtable_levels(ipa)      max(ARM64_HW_PGTABLE_LEVELS((ipa) - 4), 2)
+Changes in v5:
+- merge the timeout and the lock patch into original feature patch
+- drop "name" attribute altogether
+- rename firmware "image" to "component" everywhere
+- add explanation of LFA concepts in top comment
+- use switch/case for error strings and error mapping
+- define error codes with negative numbers
+- rename SMCCC register variable to from "reg" to "regs"
+- don't open code bit masking
+- use only one SMCCC register set where possible
+- rewrite retry:/goto into do/while() loop
+- make example IRQ to be edge triggered
+- update activation_pending in pending_version_show()
+- check SMCCC version to be v1.2 or higher
+- check all SMCCC functions are implemented
+- remove blank lines before return statements
+- use UUID instead of GUID everywhere
+- improve comments
+- filter for ACPI notification 0x80 only
+- update ABI doc to use "component", not "image"
+- add activation_pending attribute
+- fix IRQ/ACPI registration error handling
+- add comments documenting lock requirements
+- print LFA error number when printing error strings
+- explicitly free IRQ in remove() routine
+- reorder functions to avoid early empty prototype
+- adjust SMCCC function ID names to match spec
+- copy list of activatable images to avoid infinite loop
+- update pending status when showing pending_version
+- cast error returns to s64
+- replace "N/A" error return with empty string
 
-Since the only actual user of this function is kvm_get_vtcr(), which
-already immediately applies the max(..., 2) anyway.
+Changes in v4:
+- streamline threaded IRQ handler (drop empty hard IRQ part)
+- add lfa_to_linux_error() conversion function
+- use Linux errno codes in more functions
+- drop bogus LFA error numbers for -EAGAIN and -EBUSY
+- clarify interrupt purpose and edge trigger requirement in binding
+- honour signal related return from msleep_interruptible()
+- call clean_fw_images_tree() first in driver teardown
+- streamline ACPI and DT registration
+- cache rendezvous status to avoid race during activation
+- only trigger activation when writing 1/Y/true to sysfs file
+- adapt to new version of Aneesh's SMCCC bus patches ([1])
 
-Then kvm_mmu_cache_capacity() becomes:
+Changes in v3:
+- change node name in DT binding example
+- move SMCCC function identifiers into generic SMCCC header
+- rework to use the new SMCCC bus instead of a using a faux device
+- add missing workqueue cleanup in probe() routine
+- squash former patch v2 3/8 into base patch
+- use get_image_name() more consistently
+- also consider -LFA_BUSY return in activate call
 
-static int kvm_mmu_cache_capacity(void)
-{
-        return kvm_stage2_levels_for_ipa(get_kvm_ipa_limit()) - 1;
-}
+Changes in v2:
+- restrict build to arm64 (the LFA spec only supports AArch64)
+- rename and extend central data structure to fw_image
+- use separate GPR register sets for some SMC calls
+- provide wrapper for error messages to prevent out-of-bound access
+- return GUID in the "name" sysfs file when image is unknown
+- fix wrong attribute in pending version number show function
+- add missing include files and order them properly
+- fix memory leaks in error cleanup paths
+- handle lifetime using embedded kobjects and a kset
+- drop global lfa_lock, use kset list lock and kobject refcount instead
+- add DT binding documentation
+- add timeout and watchdog re-arming (contributed by Veda)
+- relax timeout period and do not block while waiting
+- register ACPI notification (contributed by Veda) and DT interrupt 
+- refactor ACPI notification code to allow sharing with DT code
+- use faux device instead of platform driver
+- add auto_activate file to control automatic activation
+- introduce rwsem mutex to prevent using stale sequence ID
+- use labels and goto instead of infinite loop when retrying activation
+- initialise workqueue only once (thanks to Nirmoy)
+- various cleanups on reported messages and code formatting
+- rebase on top of v7.0-rc1
 
-Which is lovely and neat :)
+Changes in v1:
+- Updated SMCCC version 1.1 to 1.2 per the LFA specification requirement.
+- Changed "image_props" array to a linked list to support the dynamic
+  removal and addition of firmware images.
+- Added code to refresh firmware images following a successful activation.
+- Added a work_queue to handle the removal of firmware image attribute
+  from it's respective kobject "_store" handle.
+- Refactored prime and activate into separate functions.
+- Kernel config for LFA now defaults to "y" i.e. included by default.
+- Added individual kernel attribute files removal when removing the
+  respective kobjects using kobject_put().
+- mutex_lock added to activate_fw_image() and prime_fw_image() calls.
+- Renamed create_fw_inventory to update_fw_image_node.
+- Renamed create_fw_images_tree to update_fw_images_tree.
+- Added two more attributes due to specs update from bet0 to bet1:
+  current_version: For retrieval of the current firmware's version info.
+  pending_version: For retrieval of the pending firmware's version info.
+- Minor changes such as, improved firmware image names, and code comments.
+- do...while loops refactored to for(;;) loops.
 
-And obviously you can then de-duplicate the max(..., 2) bit from
-kvm_get_vtcr() too.
+[1] https://lore.kernel.org/linux-arm-kernel/20260914060511.277948-1-aneesh.kumar@kernel.org/
+[2] https://developer.arm.com/documentation/den0147/latest/
+[3] https://lore.kernel.org/all/cover.1631025237.git.yu.c.chen@intel.com/
+[4] https://lore.kernel.org/all/20250523095322.88774-1-chao.gao@intel.com/
+[5] https://www.opencompute.org/documents/hyperscale-cpu-impactless-firmware-updates-requirements-specification-v0-7-9-29-2025-pdf
 
-> +
->  /*
->   * Assume that @pgt is valid and unlinked from the KVM MMU to free the
->   * page-table without taking the kvm_mmu_lock and without performing any
-> @@ -1317,8 +1329,8 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
->  	guest_ipa &= PAGE_MASK;
->
->  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
-> -		ret = kvm_mmu_topup_memory_cache(&cache,
-> -						 kvm_mmu_cache_min_pages(mmu));
-> +		ret = __kvm_mmu_topup_memory_cache(&cache, kvm_mmu_cache_capacity(),
-> +						   kvm_mmu_cache_min_pages(mmu));
->  		if (ret)
->  			break;
->
-> @@ -1672,7 +1684,8 @@ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
->  	int min_pages = kvm_mmu_cache_min_pages(mmu);
->
->  	if (!is_protected_kvm_enabled())
-> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-> +		return __kvm_mmu_topup_memory_cache(memcache, kvm_mmu_cache_capacity(),
-> +						    min_pages);
->
->  	return topup_hyp_memcache(memcache, min_pages);
->  }
-> --
-> 2.53.1-Meta
->
 
---
-Cheers, Lorenzo
+Andre Przywara (4):
+  dt-bindings: arm: Add Live Firmware Activation
+  firmware: smccc: lfa: Add auto_activate sysfs file
+  firmware: smccc: lfa: Register DT interrupt
+  firmware: smccc: lfa: add sysfs ABI documentation
+
+Salman Nabi (1):
+  firmware: smccc: Add support for Live Firmware Activation (LFA)
+
+Vedashree Vidwans (1):
+  firmware: smccc: lfa: Register ACPI notification
+
+ Documentation/ABI/testing/sysfs-firmware-lfa  |  106 ++
+ .../devicetree/bindings/arm/arm,lfa.yaml      |   50 +
+ drivers/firmware/smccc/Kconfig                |   10 +
+ drivers/firmware/smccc/Makefile               |    1 +
+ drivers/firmware/smccc/lfa_fw.c               | 1239 +++++++++++++++++
+ drivers/firmware/smccc/smccc.c                |    5 +
+ include/linux/arm-smccc.h                     |   15 +
+ 7 files changed, 1426 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-firmware-lfa
+ create mode 100644 Documentation/devicetree/bindings/arm/arm,lfa.yaml
+ create mode 100644 drivers/firmware/smccc/lfa_fw.c
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.43.0
+
 
