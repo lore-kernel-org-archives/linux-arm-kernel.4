@@ -2,70 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85818606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD08606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xk2O3wGa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B31z/c98
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q0O43R/B;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M0RUOLv8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=onQ3pqtgXP3nVjjYLwc4Q3fy9TxL61d8x1LIg+F7ypY=; b=Xk2O3wGa64dKCCRo9bzCE1n3zs
-	7GcoslrstqZJY3nc+PPSt5ZLECWhqGIEbmonApZnIwAafIn+ltA7SnLRhjfggtQUl5YTiFz4U6gM6
-	0prxKcUazwjArdrF6dl8Zx6Vp741dbg47KAAao54AAapO8pRBStnjfyXLW2vatcQshGcgI9P9gutF
-	g0C/xTk6W4rI+AfKzJw++/QyfObkssnbWAmfPQCTvL/ZcWqCLsJETJDhSAPwmA/7HEc8PAwa/KK23
-	Vr2X5NJVqOnYM4Fr2bx5dgN2JlyOWvszsBF8pSZdLg5YQnPBoVrzncAxdeqrARv9PZ237C54z2Pjp
-	yPUCBHsA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=iUvYDFmGHedkN4jOQ2K+aG8nH7RrALi2n4gn10HtjwE=; b=Q0O43R/BPWmvrC
+	9EQINXXf2sTZCCEvj4+EijNmzrtF+4saV6viadtk5kjHh/lVqaLyS3ziunoNKzn2TIQEYtTTP52GE
+	YYXciJNRaqvpA0PJoboHpCX8cmmVlivYZwQy0lBkgxc1NZXkPeYJBi0wWLhwDnTXWeN4bucWwaacs
+	HFLKmCAyhMGNOwdkjVuLXwjyazhArebz04O4dP7E4unmGkGgvAb1hB1lwPWl8czAeUV1NBmrExISH
+	E5A2umCJUaz2MB8Wjk3/BZlG1PlpAWirTVHLyfjL+5sA9pdnxJMjcBCkwLSYNICsoIqTGlvgGnkMH
+	QfvgDHVlFw7i1pjJIOPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1Ym-00000006ieX-2L7a;
-	Mon, 14 Dec 2026 08:37:28 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xd1ZP-00000006ilb-2qQj;
+	Mon, 14 Dec 2026 08:38:07 +0000
+Received: from out-18.mta0.migadu.com ([2001:41d0:1004:224b::12] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1Yl-00000006ieL-2dIL
+	id 1xd1ZN-00000006ikD-0d1E
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 08:37:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 1D901418F8;
-	Mon, 14 Dec 2026 08:37:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 529A11F00936;
-	Mon, 14 Dec 2026 08:37:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237447;
-	bh=onQ3pqtgXP3nVjjYLwc4Q3fy9TxL61d8x1LIg+F7ypY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B31z/c98ooMr/vJPrMtO2dJ95l2opJIKcWQxTyExGlxzN+KPK1QEBPe765NTvOojD
-	 zmsMgtZpWiFSNuiL4N9vaJGUf4z+UE2S1rDPLEulwKaC6xQoBJjMXzX1PuuYqACaTD
-	 OpIf9VkaBoCTXr8Z8rFYkLgnNyn1t1IO2iLcw97kbnZSEuqJfCLSWYcSYrt2RGlwub
-	 xDVvJpzoOeVWgB1fcjm17QSyv6c7mB1A7WccGqISgpVdZgDyx8WyimUsPEksSnzVMc
-	 vwEIhn+kPZbaWzLvY+Z7vFVdtzA17mveenajvwy+rjoEMhQwvLXddY8NKkkhD12g/c
-	 UOg6qVh2KkZzQ==
-Date: Mon, 14 Dec 2026 09:37:19 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Thara Gopinath <thara.gopinath@gmail.com>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, 
-	Stanimir Varbanov <svarbanov@mm-sol.com>, Eneas U de Queiroz <cotequeiroz@gmail.com>, 
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Eric Biggers <ebiggers@kernel.org>, 
-	Demi Marie Obenour <demiobenour@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Russell King <linux@armlinux.org.uk>, 
-	Abel Vesa <abelvesa@kernel.org>, Udit Tiwari <udit.tiwari@oss.qualcomm.com>, 
-	linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
-	Pankaj Patil <pankaj.patil@oss.qualcomm.com>, Jesse Casco <jesse.casco@gmail.com>
-Subject: Re: [PATCH v17 0/2] crypto: qce - Split the crypto driver into core
- and crypto parts
-Message-ID: <hh4z7dvzfcq6hxqohkooikgwqdq7ows6is3jzxqrottrm5lb6a@hfjuq22ubd5e>
-References: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
+	Mon, 14 Dec 2026 08:38:06 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=0Dq8J4FuGZ/ldLBT6a7ZvjFi7GT/IZ8CmDjN2xQwo3I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797237482; v=1; x=1797842282;
+ b=M0RUOLv8l5WRih7B8qqqWIyP+abYKQFmuM+KQofaYzWU5Z6Qqf276zm+qOriUS5qsV+IXNe9
+ esqNgo8Hs704X2Mcov53oADG2uj0z2DdZfhYldoGjByU8DaO8SNJf1x75STz/lfP+ZyRSlRxkpV
+ YUlk9bF9iUGXefQ36cYuQXkc=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 162609bb1dfcbb20;
+	Mon, 14 Dec 2026 08:38:02 +0000
+X-Mizu-Trace-ID: 162609bb1dfcbb20
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-coco@lists.linux.dev,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	James Morse <james.morse@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of memory
+Date: Mon, 14 Dec 2026 08:37:57 +0000
+Message-ID: <20261214083757.3352502-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210110722.31693-11-steven.price@arm.com>
+References: <20261210110722.31693-1-steven.price@arm.com> <20261210110722.31693-11-steven.price@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_003805_371139_42E0F77F 
+X-CRM114-Status: UNSURE (   6.31  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,36 +94,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 10:48:42AM +0100, Bartosz Golaszewski wrote:
-> Most users don't want to enable the crypto features of the Qualcomm
-> Crypto Engine driver. However, they still want it to scale down the
-> interconnect votes to 0 when unused. Additionally, more features for
-> this IP will be supported in the future (for instance: for secure media
-> playback use-cases) but this functionality will most likely require a
-> new in-kernel API.
-> 
-> The best course of action in this case is to split the driver into its
-> core part and sub-modules providing additional functionalities
-> registered with different kernel subsystems.
-> 
-> This series contains a single fix followed-up by a commit spanning
-> crypto and soc drivers doing the actual split.
-> 
-> Merging strategy: with Acks from the SoC drivers and ARM-SoC, this
-> should go for v7.5 through the crypto tree.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
+Hi Steven,
 
-Bjorn, Konrad, Abel: this has cleared sashiko now. Can I get an Ack for
-the SoC part for Herbert to take it through the crypto tree?
+On Thu, 10 Dec 2026 11:07:20 +0000, Steven Price <steven.price@arm.com> wrote:
+[...]
+> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+[...]
+> +static int realm_map_unprotected(struct kvm *kvm,
+> +				 unsigned long ipa,
+> +				 kvm_pfn_t pfn,
+> +				 unsigned long size,
+> +				 enum kvm_pgtable_prot prot,
+> +				 struct kvm_mmu_memory_cache *memcache,
+> +				 phys_addr_t *mapped_top)
+[...]
+> +	if (prot & KVM_PGTABLE_PROT_R)
+> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
+> +	if (prot & KVM_PGTABLE_PROT_W)
+> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
 
-Bart
+RMI_S2AP_DIRECT_READ is BIT(1) and RMI_S2AP_DIRECT_WRITE is BIT(0) in
+include/linux/arm-smccc-rmi.h, while in S2AP direct encoding 0b01 is
+read-only and 0b10 is write-only. When prot has KVM_PGTABLE_PROT_R
+without KVM_PGTABLE_PROT_W (for example on empty_zero_page or a
+PROT_READ VMA in a writable memslot), realm_map_unprotected() would map
+that memory write-only. Swap those definitions in arm-smccc-rmi.h.
+
+Cheers,
+/fuad
 
