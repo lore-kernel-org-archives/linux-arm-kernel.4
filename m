@@ -2,117 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2CD606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D16606A697
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fxKO0/pc;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EM0xlzpU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=adXUfzgs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxOSfJRW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Q9zwPd1MZ+cagm6BdwB+Aurmp6NU4gxHFDf0LHZVWEU=; b=fxKO0/pcjviO3J
-	xoyc+xfcWHAVx+N4Is9DUkEVV6WvBCbpJtaDgzqz9tP/tTYWqRgUosZwQV0yUWQ5Z7x/Le/D1q6Q8
-	LQ/Y/jN1XILBr9eIs3llZQbW4sKQsNMW66392pnL+xenm3UAHGGZ6Nn1jrYbaD3Bvfva45KCel9y/
-	B5ClkPZABs7OlWJtYRF6FnqNaqdq1fn1aEr+c30atWr9+PUrwDiDkMp+DQQmmYkUWcZy+mDALM4Pl
-	J0plekLQfgqSFAvq1o2qhwypLGPANkq0i9Vov6Tq1/t8z3MHZIiGc6w7gluVewajwWWv53fcBXTBp
-	orWiU4LH35U5V2njcekA==;
+	List-Owner; bh=4PHfM+Nfnb4nX6Ihz4ePVln6sINoDIDLC6apVfnBC88=; b=adXUfzgsW0gH8s
+	RPxuHCRjr7wYMtSHyXDwHVc+N/bYNu1zZseor8cSTgD2SgeLeRm3jxiVP8d6hOIhKilsgFZOYgp0k
+	PL7cdhro3YNMGUe27tlB/usOlVQpnrllWc4DW6IWxHAbkbhWnb+5QDuX7VJh/JRLhPlB3Ziy2zJBS
+	7i/5XLu2ODRWheuMUxzCJk9rmTHGfOQHvqcXr2jwLAlwDbHAhc4VslzMJBUGG7AORYBBWJ5i6rmU4
+	sSAMZil1HTIu3peMK0vtj8B7OVVo+Tb3D8hkT9obYLE8D8JwrON74/EowRoEH60daCEL7Ga4X+zcg
+	FXwWGAoYCbbpJlCy1f0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDeq-00000008yeJ-26cv;
-	Mon, 14 Dec 2026 21:32:32 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xdDl3-00000008zHK-0iMc;
+	Mon, 14 Dec 2026 21:38:57 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDen-00000008ydt-3jgs
+	id 1xdDl2-00000008zHC-0p7M
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 21:32:31 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4e8cea62795so32085f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 13:32:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797283947; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EvjVgsN80KtsAw4tITBqY9d/G84EiXcG3gWgyVBFqXWlmvp9tfvnsQtiLWHhov2IRh
-         hd+XW5nixdQHXt+K7EHWeoliD2uELYmVD6SEtrYD51AbuAGcevN+N2ULxm1P7IYc8rhp
-         aoAXCyfEtqh1lUQVTl4Z2lj02vsyEcttOrwZJJL9FkYA2RwCz+3B++gxkfXd75b5cTBR
-         FrTsb3s+1TQdgvQ+ZFwgSbFBy9VNg0fl/CUMCaSRWbiaiXMp+dwg6IQ+NuGR/ESdPc8O
-         +f6vW4M+3V4scgVvPPMhgdaPSsPe8brCD9zRyoVWugfFi8Rfr1tqZ2bakuGwaBZyMRfl
-         aENg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Q9zwPd1MZ+cagm6BdwB+Aurmp6NU4gxHFDf0LHZVWEU=;
-        fh=eM8JJNtVLYpVAVbl7yKNWdi8SpWXcZrcjon0Oy8Egek=;
-        b=N2Tgs2yB/GJY/ww/4Ry1iP02y++ymocujOJ+K+/mfkFXPhVXK4P1NchWvG9AwqxxWv
-         AktZLW357xGBoCcguU7A1J0oJkKDM2S/deAPR+L6WJMo4aC53noUNgqfEjFNHEUhShQ9
-         Mjf6Nkxccb7QFmH4RrhjagqxjoO8+dUwI0EuafcjVHqz9/x2f0GYwV3iFMafdvQFlat6
-         qJAxmqBaOe8pJmF2yy0Q/1YjndpKnCjefR3YjxfcBzCtjzMhVRcLLmUEW7Iu8Fw2XQf6
-         v0GMtjxYlHgCh5TesUNbXxBD9I7nXQsQaD3GozmHi9VDNGz7zUeNjQ5UAqkhMGyjFyYR
-         gI4Q==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797283947; x=1797888747; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q9zwPd1MZ+cagm6BdwB+Aurmp6NU4gxHFDf0LHZVWEU=;
-        b=EM0xlzpUHoatWfpft+lknv6SJCQl6MdfeeAke9MH+DyTjUWxS32Qjx1a+ZJeSREpK7
-         zstSbXdDGYX8q/6oj7uS0zw6rgphLcTXsl8Fvj0NOfebY7WMvQQNrXxk9HCiEKPdyGwJ
-         vlLA0/u1MCPvKbtEAW3KqzA6QK+mGM+PRLbPeRocqdrRSVYxgfepvwTw43g+vZgTR4+5
-         ysV2UiarUC6PNP20vF7tZyzlrYj0LPR4MgL7bgC0WBeMlD1O82UflCLEK6e71XWRCYC5
-         bEN6ApKaQon6Zy2f1yVEe97TAYpqpK6LTQCB5kfKUitHYtyzssNx0AN3egg600+7FQC7
-         /sIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283947; x=1797888747;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q9zwPd1MZ+cagm6BdwB+Aurmp6NU4gxHFDf0LHZVWEU=;
-        b=scFetbW9p2pfTvvkSQrrA/zumZYAC5Aoq4JkIsGizNCWHTDphDHMcThVQPViBA6xpl
-         VlmYGmoPVRAhRlees2cxASx+HIPCdPov4/FUEG8m7JsQq45hslOHPiJZpEpeZTCnzUud
-         Dyim7JZr76p7zJu0oMqlvhiqx4Yg2Z03v+RAN7dccVzsdXxnT6gCENJXDy7L3mk4NjSe
-         j+WnoKdjN/3xUT86cZbfAbzM+YMT5uqdDV0Zc2x2FH2EtsXYvaRGUHSnMT//53P+xGjz
-         ktVYvaF+XwFV7msPqfj2PFp5TApqT20a2CzW/lJuEwmpGMyEDCeXbggJ/4gBWnHaU3Eh
-         /3bg==
-X-Forwarded-Encrypted: i=1; AL+hErFLDFAQBmZJE6+tkyOm77ZyO3BkaF/DH2Glvd0vdxfCiVFkN7+Kc3NGHJ2RNUeRgmaKIa7RlszAKjVGNKpiEFBJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uHeLJZl0tf5VnxeM8u8Rk0UO+xFLIfjpxuSNd8CVumLfefzZAyh
-	6VGwg0QQuBAd+ISrTz87BI2ApnGRrOU3K/lk4CgX7ROeDTkvoASeLAOBYRlqDeDtl9AMA48XqG1
-	ZOXl017yHWSIpr93j4U1PAn8HeI6R+N0=
-X-Gm-Gg: AZFdTZcfjOwBsYFNpQUdXe6bMqNlLlIfHeJxWHhSQkAh3uexJEijrqO2fQBHyAeAG5y
-	8L3favZz6osk0wjxecMdwM+HKmpXBoSwIXLGDAXrVRmgFA3TWSCoV3ZLNPjfFb0v5iE+YQ+mhln
-	3Ia7W14+wZKIAStSBVIqw9XNLXQdHZLGDiH7+N51xKcYjZekVieasdGfYF+OZ1t70qW8fT0tGRo
-	wPEz6j170ltJbCMsIDxkedqHAlWJlTVtpG+6FeltM/99md7YyBj4Ihkl0rrcM1pux3CXq7MMRIb
-	uqilGSEF0W+iyKim7TXR+iccDhzXz2r5OUQCNUVgKKp3TDW3kYENN4g/pAiaGd2/xgLmWqqEpHV
-	n64/Ht5mntW/LgxiIrMtqv3NojDp6tpYOSO57Kahz8LKc+TBRveY+rlYz1idxEadp/cJOqhKB/j
-	YF0K3TaPT/B+bAIFTAcvcLUKJepfn6W1YuTKHg/LuuRsCBu8/cZe70BZI7MH7cMUay/tesd+X64
-	RXW
-X-Received: by 2002:adf:e98a:0:b0:4e9:211:4f3e with SMTP id
- ffacd0b85a97d-4e90946cde2mr287019f8f.5.1797283947169; Mon, 14 Dec 2026
- 13:32:27 -0800 (PST)
+	Mon, 14 Dec 2026 21:38:56 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 409FE61194;
+	Mon, 14 Dec 2026 21:38:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792561F00936;
+	Mon, 14 Dec 2026 21:38:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797284335;
+	bh=4PHfM+Nfnb4nX6Ihz4ePVln6sINoDIDLC6apVfnBC88=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZxOSfJRW4HbQfIClAxAozJiP/aNVx/By4Rq16COCDF3IQmKrhPfolq8VHF0UuyvOI
+	 /OJEzu5j+gUKZf6/2yAem9uboDaNQ8tPwhVGktuuIs+RWwg9PfMyrcGuUQi6C/0BRo
+	 Yu6C9QS7cTNFAoB+cmw/dyugiLaFfybWqaQ4PWOI3hMSVcBwAQPrkIP0sgH8yZZiw1
+	 u/OgCvWNXSMo7l6SDF7088YdU4HtIYIGtuLkJH32wRi0B3DzSWkHBNgCImuIhCu5+k
+	 c4dDNA0lu//EAMhv2Dlv5CMU6MQYZuhtDyYCGh4FvH3LyPGwkwJ56MqhlnpU0o6ehz
+	 8z2XEbIUFM4NQ==
+Message-ID: <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
+Date: Mon, 14 Dec 2026 22:38:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201230247.73877-1-andrii@kernel.org> <20261201230247.73877-2-andrii@kernel.org>
- <ax7K9P47YsNEPQaO@willie-the-truck>
-In-Reply-To: <ax7K9P47YsNEPQaO@willie-the-truck>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Mon, 14 Dec 2026 13:32:15 -0800
-X-Gm-Features: Aa3M54qgRx3x5jxbPKH7iZA31EETa1mY7EnUPx2tsvIlu601u1-6a88zc7Zq3PQ
-Message-ID: <CAEf4BzYKO7VrOWs1r5EW0qqxaaThBihhK+9-KZ9Ge_itRJyosw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
- twice in caller-regs callchains
-To: Will Deacon <will@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com, 
-	mark.rutland@arm.com, linux-perf-users@vger.kernel.org, peterz@infradead.org, 
-	jolsa@kernel.org, rostedt@goodmis.org, Alexei Starovoitov <ast@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_133229_960836_F4BA6A61 
-X-CRM114-Status: GOOD (  28.61  )
-X-Spam-Score: -1.1 (-)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 01/14] mm/migrate_device: flush the TLB before dropping
+ the PTL to split a folio
+To: Ryan Roberts <ryan.roberts@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-2-ryan.roberts@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261214164156.176202-2-ryan.roberts@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,96 +123,113 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 8:42=E2=80=AFAM Will Deacon <will@kernel.org> wrote=
-:
->
-> On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
-> > perf_arch_fetch_caller_regs() sets regs->pc to the return address of
-> > the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
-> > that function's own frame record, whose saved LR is that same return
-> > address. The arm64 unwinder reports regs->pc and then unwinds from the
-> > frame record at x29, so the caller shows up twice at the top of every
-> > kernel callchain built from perf_fetch_caller_regs(): tracepoint
-> > events, software events emitted by __perf_sw_event_sched()
-> > (context-switches, cgroup-switches, cpu-migrations), and
-> > bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
-> > tp_btf and fentry/fexit programs. E.g., for a tracepoint program
-> > attached to sched_process_fork:
-> >
-> >   __traceiter_sched_process_fork+0x44
-> >   __traceiter_sched_process_fork+0x44
-> >   kernel_clone+0x250
-> >   ...
-> >
-> > x86 tells such regs apart in perf_callchain_kernel() with
-> > perf_hw_regs(): perf_arch_fetch_caller_regs() sets regs->flags to 0,
-> > while hardware-saved RFLAGS always has X86_EFLAGS_FIXED set, and
-> > regs->ip is not reported for regs that fail the check.
-> >
-> > Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
-> > exceptions taken from the kernel never have (the kernel runs in EL1h,
-> > or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
-> > to the frame record at x29 before reporting anything, so the unwind
-> > starts from the LR saved there and regs->pc is not reported.
-> >
-> > regs->pstate of software events emitted by __perf_sw_event_sched(),
-> > which BPF perf_event programs see in bpf_perf_event_data::regs, changes
-> > from PSR_MODE_EL1h to PSR_MODE_EL1t.
-> >
-> > x86 had the same duplicate entry, fixed by commit 6d08340d1e35
-> > ("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"")=
-.
-> >
-> > Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kerne=
-l tracepoint events")
-> > Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> > Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-> > ---
-> >  arch/arm64/include/asm/perf_event.h | 3 ++-
-> >  arch/arm64/kernel/stacktrace.c      | 6 ++++++
-> >  2 files changed, 8 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/arch/arm64/include/asm/perf_event.h b/arch/arm64/include/a=
-sm/perf_event.h
-> > index ee45b4e77347..7c5ab65d0590 100644
-> > --- a/arch/arm64/include/asm/perf_event.h
-> > +++ b/arch/arm64/include/asm/perf_event.h
-> > @@ -13,11 +13,12 @@
-> >  #define perf_arch_bpf_user_pt_regs(regs) &regs->user_regs
-> >  #endif
-> >
-> > +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
-> >  #define perf_arch_fetch_caller_regs(regs, __ip) { \
-> >       (regs)->pc =3D (__ip);    \
-> >       (regs)->regs[29] =3D (unsigned long) __builtin_frame_address(0); =
-\
-> >       (regs)->sp =3D current_stack_pointer; \
-> > -     (regs)->pstate =3D PSR_MODE_EL1h; \
-> > +     (regs)->pstate =3D PSR_MODE_EL1t; \
-> >  }
->
-> Sorry, but I strongly oppose this hack. There is architectural significan=
-ce
-> to EL1h vs EL1t and it's likely to matter soon:
->
-> https://lore.kernel.org/linux-arm-kernel/20260918161407.2300-21-will@kern=
-el.org/
->
-> As I said before [1], the unwinder is fine here. Fix perf.
+On 12/14/26 17:41, Ryan Roberts wrote:
+> migrate_vma_collect_pmd() replaces present PTEs with migration entries
+> and batches the TLB flush across the PTEs it collects. Normally it
+> flushes before releasing the page-table lock. If the walk encounters a
+> large folio, however, it drops the lock to split that folio while a
+> flush for earlier PTEs can still be outstanding.
+> 
+> A concurrent zap can clear one of those migration entries without
+> waiting for the locked source folio. Since the entry is non-present,
+> clearing it does not itself require a TLB flush. A subsequent fault can
+> then map a different page at the same address while another CPU can
+> still read from the old page through its cached translation. This
+> effectively breaks coherency and applies to at least x86 and arm64,
+> (presumably all architectures are affected). Additionally, on arm64,
+> installing the new mapping can also violate the architecture's
+> break-before-make requirements.
+> 
+> Flush the collected range under the PTL before dropping it in either
+> split path, as the normal exit already does. This ensures that a zap
+> taking the same lock can remove a migration entry only after the old
+> translation has been invalidated. On retry, start a new batch at the
+> address of the folio that required splitting.
+> 
+> CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
+> ========================   ======================   ====================
+>                                                     VA -> A cached
+> migrate_vma_collect_pmd()
+>   Replace PTE for A with
+>   a migration entry.
+>   Drop PTL to split a
+>   later folio. TLB flush
+>   for VA still pending.
+>                            madvise(MADV_DONTNEED)
+>                              zap_nonpresent_ptes()
+>                              Clear migration entry.
+>                            Subsequent access faults:
+>                              do_anonymous_page()
+>                              Map VA -> B.
+>                                                     Load VA using stale
+>                                                     translation VA -> A.
+>   Flush collected range.
+> 
+> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+> ---
+>  mm/migrate_device.c | 28 ++++++++++++----------------
+>  1 file changed, 12 insertions(+), 16 deletions(-)
+> 
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index c2c5dbe603d8..dd03f6a6f667 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+>  
+>  		if (ret == -EAGAIN)
+>  			goto again;
+> -		if (ret == 0) {
+> -			if (unmapped)
+> -				flush_tlb_range(walk->vma, start, end);
+> +		if (ret == 0)
+>  			return 0;
+> -		}
+>  	}
+>  
+> -	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
+> +	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
+>  	if (!ptep)
+>  		goto again;
+>  	lazy_mmu_mode_enable();
+> -	ptep += (addr - start) / PAGE_SIZE;
+> +	start = addr;
+> +	unmapped = 0;
+>  
+>  	for (; addr < end; addr += PAGE_SIZE, ptep++) {
+>  		struct dev_pagemap *pgmap;
+> @@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+>  				if (folio != fault_folio)
+>  					folio_get(folio);
+>  				lazy_mmu_mode_disable();
 
-ok, sent v4, let's see what perf folks think
+I have a very similar fix pending here. I don't have the hung above.
 
->
-> Will
->
-> [1] https://lore.kernel.org/linux-arm-kernel/avxJjTWOp250aDYC@willie-the-=
-truck/
+In my variant, I set "unmapped = 0;" whenever we flushed the TLB, so we can skip
+the flush_tlb_range() later.
+
+> +				/* A zap and refault can replace our entries after unlock. */
+
+And here (and below) I have:
+
++                               /*
++                                * Once we drop the PTL, the migration entries
++                                * can get zapped without a TLB flush.
++                                */
+
+(I think this is clearer)
+
+-- 
+Cheers,
+
+David
 
