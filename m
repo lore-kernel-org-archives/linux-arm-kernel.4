@@ -2,61 +2,127 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA73606A68A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 02:16:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F28C60A380C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 02:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K7qxk8Gs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ST/dcOba;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6Y9g9rf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mAHObxreDHCUhUGNZ0yc5XGouyxzhqetwXHNljIgx7Q=; b=K7qxk8Gsb2lNY5
-	wmob9RzgP/I8DwhmLS75F1vtHJ5EjBskoPE0U7tQl/I46/Yl6GBT621SJviUdncbRG67U5RTqs+80
-	GmdGzRVfJS6sHB8KNT1m/NiU1FN/InyAfED93/KnR/re5KSu/IByxFo8wC+lSYkvAkQGUpnkdhJCx
-	T2pCnN8mBcpBB7r+3YfL3O+gvBA461hNV5auRPYlZ5UWir0xNHTio6+C32jhX/pqlqYGJvSHHK3M4
-	R0jUGXcsdm57ASQxOUc9jyOJtkCxcQmZHEeoj9Xp96rIJh7zmMY7nm7HaCZ6g4UdtHnZeQUHiakzE
-	sQzHFX5l2kjp7skXiKYA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=8Br6dCvTE+g+dVBtZR3wMNDZ5ItidQxO/dsooquIkBE=; b=ST/dcObaGzoX9Rcucq9dYm/NlZ
+	25/wjfW1wJ8YDzSWNTSHvwypLgPdXNtrcNdQrOl76j0BuNGIh/8rXwb9g1SuutsB8rwV14aadS7s6
+	spl6K6iueNnluWM7Auesgi7+19q+GtNtOSpLxxKcyMC/FpVZF9Uq9VwlmdFvDJvVYpP7xFswalQmN
+	WOE3U+VV/qc1Het5g7IYvM1I3LyzUTnLK2sRZ9c4Mj6yB3IZq/W9zCvWczxvXd/iy67qoailhfvu9
+	13tcnCFoBEle7JrhOXRmiDXfkRN/G3/XQTId/n6JLu5EEnPaNKRPZXg4+JMs5ElAhk8g+fZCk5SSK
+	SUYqsaug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvcJ-000000060Pv-4ADq;
-	Mon, 14 Dec 2026 02:16:43 +0000
-Received: from out28-76.mail.aliyun.com ([115.124.28.76])
+	id 1xcvd7-000000060ix-3PNZ;
+	Mon, 14 Dec 2026 02:17:33 +0000
+Received: from mail-oa1-x29.google.com ([2001:4860:4864:20::29])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvc7-000000060LW-3VzY;
-	Mon, 14 Dec 2026 02:16:34 +0000
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.2593471|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00762284-0.000535142-0.991842;FP=16582238924652226469|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kNCzOL0_1797214581;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzOL0_1797214581 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 10:16:22 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: andrea.porta@suse.com,
-	linusw@kernel.org,
-	florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	daniel@dragonzap.com,
-	iivanov@suse.de,
-	phil@raspberrypi.com,
-	wangxiaolei01@kaihong.com
-Cc: linux-gpio@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 1/2] pinctrl: rp1: use raw spinlocks for the GPIO, RIO and pads regmaps
-Date: Mon, 14 Dec 2026 02:16:15 +0000
-Message-Id: <20261214021616.959177-2-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
-References: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
+	id 1xcvd2-000000060gH-0TuW
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 02:17:31 +0000
+Received: by mail-oa1-x29.google.com with SMTP id 586e51a60fabf-4a77761ff8aso1864133fac.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 13 Dec 2026 18:17:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797214646; x=1797819446; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8Br6dCvTE+g+dVBtZR3wMNDZ5ItidQxO/dsooquIkBE=;
+        b=h6Y9g9rfw4IOSlmKCPYVTv+WZSJ81q5R79NxhYqJDsDeejVc5/ITXb4qPcqcQN4WTI
+         Z9FFr6fieX7at8YpdDLryeg4MlPrHy0AYFuped79/0AZyhkLe9zHsb1/LjTNuWHJZCsG
+         V8mCg2sQsq2ySZY9/M670XIWxoGglK50/Wkp4kZo15Hk3kXd7PDpzG0sAEtE/ReXjmv7
+         BP5Scp+cOzKYttXo3zdF5gcMamgQIe8v0ER+OGFWxMcsyci8UaRm6w13m7LqQfCIpnvu
+         S8Nlq/52Tyjl7GCu3W2TuYaj5j0HWVhi8Z0Me1wi/ZhFp3dEiEVjkxtPQ34rIr7nOh+4
+         BrAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797214646; x=1797819446;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8Br6dCvTE+g+dVBtZR3wMNDZ5ItidQxO/dsooquIkBE=;
+        b=QwTV15DZXoCHM+uidZ2CKr6D9UvgBRTm2YaLXpCltkaHYIw5cI79wrFpl82lhET6t/
+         I5BQ6ac09/brvxUxbTGK3BBugOqRrG+s4k51JCeMgQyDEgXJ0kKl2FIn5zLI8tMduDkt
+         ijG22e5j7JYbNHbsAjhQYUPFzUk4+WaFFCQxs3CJZmE/3FOrpOowxzaTu/94Yxvm6coS
+         jQj8h+LRyfgzAho94Dw7jjfadqEP2MKfKT791uQ/UJRon4PJ8ZWBpOOBU0rOPbz5RYO8
+         SpYaA8LyPiOgU2scmCEWVXiK5EbIOk/R5oqO7hV9zX/c0Z67WXppAVE6yH5w7LIZaPZS
+         mb3g==
+X-Forwarded-Encrypted: i=1; AL+hErFOlTeMxl16e1EcEiHs7c2Ry+Aib43iQ3OV+7rQPupYddJTvVEdVamhla3rCIXuja1CSxPxtwW1sHkdFm9Fw0Iv@lists.infradead.org
+X-Gm-Message-State: APuU4Z+k6jKIOEJSoy3XdEBLWFCp+7P9XsG7fiIRZQPEec2Rf0+bcUyK
+	U/UkBgyJ/uIWi1dx5wbqcG+1uGqlxRjKUjs85IHMF8e0DzS3t98oljHk
+X-Gm-Gg: AZFdTZef3mvN2TCslpvpeYSIKHIpA07Xe2KiU+JWKm0L0+4RISgYnRiKowEKVOxNb4J
+	btoMtwJDdwcEU8AxpIIWe5Vrq8PM2VaMqSGCrjQBuaL39bTkb07weYlxJl4sfCbMKBQ/ZBDvCJh
+	ou5qK4fZlvaqOwl6qpjRKy1iPHLcV26BmalOKDEdPx8yUVEjtnsLpz4taWLNwNNsmK7acU3ee9p
+	nzfWSIJlcvmOOFb1fKN6QerWKLxcUmPgLa4jyX2VjLQHb64bwccLUatPrkbGjD4AXma7RAIr3uk
+	xXCP79OJKHrFX4YVbvYmTwqKgvIJwx0wkLe+Xzipq5sMmQtQ2WR1DMhcFt5Zqn/QFINX2PJWArw
+	IhVYEro++OVlIcKcjEizRc/2Ol60DC8x7u09l0NBCXtj/CAgajvf7SDVQjjQInAh9uz5fEddH6l
+	2/83EcN4+7XCkzRqiVbIzOmCrMQw+sq3dmwME2UVQtEA7rXGtknItXtVvJbJTbVSuUvUUfNxPM4
+	hDF8HbjswHyBa5Wnd/3vMtH8Wh4n038I801fyhNZ2GxekrxNGYsZS3/UVK4CaK0A7PsBI4xb5iC
+	hQHgWz9t3Pcz8Hk9uA9KGBYPDnz1vKE18PEj1vm6TQi6vp7FwT8B3hJm4dxZnUjTChkPLStIbZR
+	Byb+afg3MuwRVuq5o/a//tlDAtiGLrQKGUog2hYpWUD1BxAjrpEzwvl1cgH4f7z8mlfIhhfroT8
+	mXEMuxItxM+mtWAb/1LH2XbiKmmQ4N6M1MQR/j+znIfKmuPERtA1Ak8XxHruyERrSwFBVEr/Rlh
+	/k=
+X-Received: by 2002:a05:6870:c0e:b0:4ad:6c6d:ce63 with SMTP id 586e51a60fabf-4fef2f62153mr5050780fac.31.1797214646423;
+        Sun, 13 Dec 2026 18:17:26 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 18:17:26 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v3 00/19] clk: send abort notifications when a parent
+ change is vetoed
+Date: Sun, 13 Dec 2026 19:16:59 -0700
+Message-Id: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OwQ7CIAwG4FcxnK3STpfNk+9hPADrHOqYAVw0Z
+ u8u6EFPxoTLT9sv/0ME9paD2MwewvNogx1cCsV8Jkyn3IHBNikLklSiJIRw1b2NYM4nuCjPLoL
+ Sg48wIuiaClKmKpoGRQIunlt7e+G7/Tun6yObmMW8oVVg0F450+WvhC4z7PgW87izIQ7+/io3Y
+ mb+6pEeAtVFiRVWRK3ZHnplzwsz9CL3GOlDEcqfFIGEdUtcyRJX9Qq/qWmanlwo1UVAAQAA
+X-Change-ID: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Prashant Gaikwad <pgaikwad@nvidia.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, linux-tegra@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Russell King <linux@armlinux.org.uk>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Patrice Chotard <patrice.chotard@foss.st.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Andrea Merello <andrea.merello@gmail.com>, 
+ linux-arm-kernel@lists.infradead.org, Michal Simek <michal.simek@amd.com>, 
+ Soren Brinkmann <soren.brinkmann@xilinx.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org, 
+ Sebastian Reichel <sre@kernel.org>, Pavel Machek <pavel@ucw.cz>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Chen-Yu Tsai <wenst@chromium.org>, Miles Chen <miles.chen@mediatek.com>, 
+ linux-mediatek@lists.infradead.org, Andi Shyti <andi.shyti@kernel.org>, 
+ Wolfram Sang <wsa@kernel.org>, 
+ Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
+ linux-i2c@vger.kernel.org, Peter De Schrijver <pdeschrijver@nvidia.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
+ Max Schwarz <max.schwarz@online.de>, linux-rockchip@lists.infradead.org, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_181632_042636_059F1284 
-X-CRM114-Status: UNSURE (   9.32  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261213_181728_166538_727FC61F 
+X-CRM114-Status: GOOD (  20.73  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -68,69 +134,130 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Not all rp1 register accesses are made from sleepable context.
-irq_set_type() programs the interrupt registers with the irq
-descriptor's raw spinlock held, and the driver also takes its own raw
-spinlock around the register writes. The GPIO chip is declared
-non-sleeping (.can_sleep = false), so ->get(), ->set() and
-->get_direction() may be called from atomic context as well; they reach
-the RIO registers through rp1_get_value()/rp1_set_value()/rp1_get_dir()/
-rp1_set_dir(). ->set_config() may be called from atomic context too,
-and rp1_gpio_set_config() forwards it to the pinconf callbacks, which
-program the pads registers.
+When a driver vetoes clk_set_parent(), the mux keeps its old parent,
+but drivers that prepared for the switch never get an abort. A timer
+can keep a divider chosen for a rate increase that did not happen.
+On a veto, clk_set_parent() now notifies those drivers and returns
+-EBUSY without asking the provider to switch parents.
 
-All three regmaps are created with the default spinlock_t, which becomes
-a sleepable rt_spin_lock on PREEMPT_RT, so a register access from those
-contexts triggers "sleeping function called from invalid context".
+The clock core still stops PRE at the first veto. It sends ABORT only
+to the clocks PRE reached, using the same old and proposed rates. On
+the vetoing clock, ABORT restarts at the head of the notifier chain,
+so a callback can receive ABORT without having received PRE. Only
+PRE can be vetoed. A new SRCU helper lets POST and ABORT reach the
+rest of the chain even if one callback returns an error.
 
-Switch the gpio, RIO and pads regmaps to raw spinlocks so that the locks
-match the contexts the registers are accessed from.
+A notifier can also trigger a nested change with the same rates. A new
+helper lets drivers match a completion to the PRE that changed their
+hardware. Cadence and Rockchip I2C can then avoid rewriting registers
+if they never changed the dividers. OMAP SSI resumes only the ports it
+quiesced and keeps the TX divisors for the unchanged rate. Tegra20
+EMC restores timings only if it programmed its shadow registers.
 
-Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
+The same bookkeeping lets clk_set_rate() unwind preparations when a
+clock keeps its old rate or runtime resume skips part of the tree.
+Keep notifier chains on each clock so that dispatch visits only the
+handles monitoring that clock.
+
+Given the dependencies on the new clock notifier helpers, I suggest
+taking the series through the clk tree with acks from the respective
+subsystem maintainers.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/pinctrl/pinctrl-rp1.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v3:
+- Keep clk_set_parent()'s existing stop at the first veto. Record the
+  clocks reached by PRE and replay their saved rate pairs on ABORT,
+  including across nested parent changes.
+- Match driver cleanup to the change that prepared the hardware. Let
+  peer callbacks unwind if a Tegra power-domain update fails.
+- Keep the Tegra30 EMC usable when either timing check rejects a rate.
+  Restore Cadence and Rockchip I2C dividers only after a prepared
+  clock increase.
+- Pair Tegra20 EMC timing updates with successful preparations.
+- Let POST and ABORT reach all subscribers despite callback errors.
+- Abort outstanding preparations if clk_set_rate() skips POST. Keep
+  notifier chains on the clock they monitor.
+- Clarify how a veto affects later notifiers on the same clock and which
+  rates are reported on success.
+- Use KUnit-managed lifetimes throughout the mux notifier fixture and
+  cover child POST suppression, a temporary divider, nested changes,
+  multiple handles, completion errors and a retry after an unchanged
+  rate.
+- Rebase on clk-next.
+- Link to v2: https://patch.msgid.link/20261210-submit-clk-parent-abort-v1-v2-0-5f2e80614941@gmail.com
 
-diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index dd0e85c2ca33..507c6005ed53 100644
---- a/drivers/pinctrl/pinctrl-rp1.c
-+++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpio_regmap_cfg = {
- 	.rd_table = &rp1_gpio_reg_table,
- 	.name = "rp1-gpio",
- 	.max_register = 0xb11c,
-+	.use_raw_spinlock = true,
- };
- 
- static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
-@@ -1702,6 +1703,7 @@ static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
- 	.rd_table = &rp1_rio_reg_table,
- 	.name = "rp1-rio",
- 	.max_register = 0xb004,
-+	.use_raw_spinlock = true,
- };
- 
- static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
-@@ -1711,6 +1713,7 @@ static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
- 	.rd_table = &rp1_pads_reg_table,
- 	.name = "rp1-pads",
- 	.max_register = 0x8050,
-+	.use_raw_spinlock = true,
- };
- 
- static int rp1_gen_regfield(struct device *dev,
--- 
-2.34.1
+Changes in v2:
+- Notify the whole subtree with PRE_RATE_CHANGE before checking for a
+  veto, then send ABORT_RATE_CHANGE to the same subtree with the same
+  rates, as clk_set_rate() does. v1 sent ABORT_RATE_CHANGE through
+  __clk_recalc_rates(), which also reached notifiers that never saw
+  PRE_RATE_CHANGE, reported the current rate as both the old and new
+  rate, and overwrote req_rate (Brian)
+- Move the tests to their own patch, use clk_hw_get_clk_kunit() and
+  check the rates in the notifications (Brian)
+- Add a test for a notifier on a child of the mux
+- Drop Konrad's Acked-by since the fix has changed
+- Rebase on clk-next
+- Link to v1: https://patch.msgid.link/20261021-submit-clk-parent-abort-v1-v1-1-2936181822fc@gmail.com
+
+---
+James Hilliard (19):
+      clk: tegra: do not stop clock change completion notifications
+      memory: tegra: Leave the Tegra30 EMC state unchanged on clock abort
+      clk: let notifiers match completion to their preparation
+      soc/tegra: pmc: unlock only for a prepared PCLK change
+      clocksource/drivers/arm_global_timer: Restore only a prepared prescaler
+      clocksource/drivers/cadence-ttc: Pair prescaler writes with their clock change
+      serial: xilinx_uartps: Do not reset FIFOs after an unprepared clock change
+      clk: tegra: Restore the power domain only after a prepared increase
+      HSI: omap-ssi: Resume only ports quiesced for a clock change
+      clk: mediatek: Restore the bypassed mux parent only for its clock change
+      i2c: cadence: Restore dividers only for a prepared clock increase
+      memory: tegra: Restore Tegra20 EMC timings only after preparation
+      i2c: rk3x: Restore dividers only for a prepared clock increase
+      notifier: Add an SRCU call for events that cannot be vetoed
+      clk: Deliver completion notifications even after a callback error
+      clk: send abort notifications when a parent change is vetoed
+      clk: Finish pending notifications when a rate change skips POST
+      clk: Keep notifier chains on the clock they monitor
+      clk: tests: Check notifier rollback on parent and rate changes
+
+ drivers/clk/clk.c                       | 322 ++++++++++++++-----
+ drivers/clk/clk_test.c                  | 539 ++++++++++++++++++++++++++++----
+ drivers/clk/mediatek/clk-mux.c          |  23 +-
+ drivers/clk/mediatek/clk-mux.h          |   2 +
+ drivers/clk/tegra/clk-device.c          |  28 +-
+ drivers/clocksource/arm_global_timer.c  |  12 +-
+ drivers/clocksource/timer-cadence-ttc.c |  36 +--
+ drivers/hsi/controllers/omap_ssi.h      |   3 +
+ drivers/hsi/controllers/omap_ssi_core.c |  32 +-
+ drivers/i2c/busses/i2c-cadence.c        |  38 ++-
+ drivers/i2c/busses/i2c-rk3x.c           |  17 +-
+ drivers/memory/tegra/tegra20-emc.c      |  21 +-
+ drivers/memory/tegra/tegra30-emc.c      |  20 +-
+ drivers/soc/tegra/pmc.c                 |  14 +-
+ drivers/tty/serial/xilinx_uartps.c      |  16 +
+ include/linux/clk.h                     |  81 ++++-
+ include/linux/notifier.h                |   2 +
+ kernel/notifier.c                       |  38 ++-
+ 18 files changed, 999 insertions(+), 245 deletions(-)
+---
+base-commit: c36cf83b2e77757f40d2d15a37f93629c0c61971
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+change-id: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
 
