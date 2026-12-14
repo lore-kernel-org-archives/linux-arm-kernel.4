@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F86606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7895606A697
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 07:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DOpzTYul;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlfrbjB5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T353y3wa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuOYVUYu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pBiuxL3IsH0yX1t/nRHIhRqz9aokYM+Jkx8fRVc4oA4=; b=DOpzTYulvlJT/T
-	QPkNFn2mvegQZFe6XGmymsXGAt8SBCflKS3sIY07hzv52livELkRVzClTr4U+02hrrs3elwqBluxb
-	unmQtlSpCmwWPE0XoIWpu28KmtUzEydGW7MQq3nFbq2IiiePl7SDzW5UbrGN5PoIdPkzaaAJJD6A6
-	Np4yOCRU2zAqkIJXzLytThkD1mZZXnC40t8aCVfoXLQFWVn3xFUlajqJMMx6h3EQdjfWS9hrLGJNS
-	QPFBbwVb/LKlZrFROaHzBYi5bbOuh4590rA/WeHe/HZ+V0RuX+bJXOl28jVf3diTEeTCMVgtdeDih
-	sXCvWsL9LQubDpKXHARQ==;
+	List-Owner; bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=; b=T353y3waFucCrt
+	3gNBdF3ed+fvMIl4XWbk0WmHrOMqAaXIEnnLBgouMY7Wjxs1aSIY7BcvH3wFYgVhlSpXN9prUdncy
+	VDLhsRAgPdCNARtxmoGb/Qvxxk71CxTSV70139MoooQWtQTlAmBfORgSi9aqJZU7a/9w3MuS3EndW
+	n29nDGZdpyI5M9rWoe/q4GKgXivZiULlYiNs5GbAwIuUkCxwqTkEN6/4HFKIAeJE3k4u6hCbfM2op
+	W0Eg8kUlV/YjZE2VXPd+iuSMvsfTXQbbYwN8IqwPLjnRaPk6mdkYA53bwoN6sCgp11IkD7TJE60Hd
+	1ZrUX6LefbwWVkoF33Pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0V3-00000006RT5-10t9;
-	Mon, 14 Dec 2026 07:29:33 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd0Ve-00000006S8t-34Yd;
+	Mon, 14 Dec 2026 07:30:10 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0UY-00000006Qxe-0JRR
+	id 1xd0Ud-00000006R3t-1WwL
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 07:29:02 +0000
+	Mon, 14 Dec 2026 07:29:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7B75561CED;
-	Mon, 14 Dec 2026 07:29:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EC671F0156E;
-	Mon, 14 Dec 2026 07:29:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 208E0450F4;
+	Mon, 14 Dec 2026 07:29:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751821F0156E;
+	Mon, 14 Dec 2026 07:29:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233341;
-	bh=pBiuxL3IsH0yX1t/nRHIhRqz9aokYM+Jkx8fRVc4oA4=;
+	s=k20260515; t=1797233347;
+	bh=mUDJNuoeVVbX9QUs7PGipw9fsOJ6/uuQmqMbWITIKms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LlfrbjB5Bp5SvvH/SHM0h2PqOGx2d5dMl/1bnsUHzkJ42658NQMS46rnIfPDUnBVa
-	 xzLeCxLeIa+HImnT5qfPUJUk4P9oJmjwkgR6vU4Qfp9b/pmkuZJVaJUwCSrpgZFHrz
-	 y2w7OBDX1V/pxjSH4Q8mNHBKeJxprmNq6zmqrA4JNZqhV0ESPUYjXv1UivZknA7yPj
-	 whPKNNQUwHBeGAFA7KOG2Pqms7Yc21y4cbckAJeGo7wG3ynPF0DXoVO74ENZB+7UOB
-	 pmN5mr6BCMFL0avaxIsEtKkzjzgZCVjwBi0clcgnE5Di8hBpOmqVI/8GbPzEae4M/i
-	 tKea+8buvByXQ==
+	b=LuOYVUYu/QP8hp4hkjAkvGSgph5LclB7mKjXojIERGR5RZXgGtJOMLPpNKFU5WXY8
+	 t9g7/ED4BPBmStA1hYD2SQKuN4EHxhcHfSGizSGhynzBBL0yj2AKY71FSmN5juHTpM
+	 Ho7LXdj9LSb3jsB4xH8xP4kZF/7ME05Z+2Cx8DRLNNZRrfQgBCYel49fseMfldRK7g
+	 6OULstVJBYVcG+EHuJKfvhnOHeBOxbCy/jYZZeBMRSJEqypBEREwisravy6FVrC+a5
+	 KfISm/yPo2byY+YkVCnd0gnbmaeBc3TP+U59SkQ0kQ6kSou7A4Bl5Nh++6nJgPchQW
+	 Q5/IWRMbvXLIA==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 10/22] objtool: Allow setting --mnop without --mcount
-Date: Sun, 13 Dec 2026 23:28:02 -0800
-Message-ID: <f207d747dab11661afbfbb4821b73ded09e50e7f.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 18/22] objtool/klp: Don't correlate arm64 mapping symbols
+Date: Sun, 13 Dec 2026 23:28:10 -0800
+Message-ID: <ed576313f93a6eee0d55ff02318f5f08568b0d50.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -86,31 +86,30 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instead of returning an error for --mnop without --mcount, just silently
-ignore it.  This will help simplify kbuild's handling of objtool args.
+ARM64 ELF files contain mapping symbols ($d, $x, $a, etc.) which mark
+transitions between code and data.  There are thousands of them per
+object file, all sharing the same few names.
+
+They aren't "real" symbols so there's no need to correlate them.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/builtin-check.c | 5 -----
- 1 file changed, 5 deletions(-)
+ tools/objtool/klp-diff.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/objtool/builtin-check.c b/tools/objtool/builtin-check.c
-index 75b11dc85010e..b89c7dc7983f3 100644
---- a/tools/objtool/builtin-check.c
-+++ b/tools/objtool/builtin-check.c
-@@ -145,11 +145,6 @@ int cmd_parse_options(int argc, const char **argv, const char * const usage[])
- 
- static bool opts_valid(void)
- {
--	if (opts.mnop && !opts.mcount) {
--		ERROR("--mnop requires --mcount");
--		return false;
--	}
--
- 	if (opts.noinstr && !opts.link) {
- 		ERROR("--noinstr requires --link");
- 		return false;
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index 6c15222864a73..54dedc4f34f53 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -547,6 +547,7 @@ static bool dont_correlate(struct symbol *sym)
+ 	       is_prefix_func(sym) ||
+ 	       is_uncorrelated_static_local(sym) ||
+ 	       is_local_label(sym) ||
++	       is_mapping_sym(sym) ||
+ 	       is_string_sec(sym->sec) ||
+ 	       is_anonymous_rodata(sym) ||
+ 	       is_initcall_sym(sym) ||
 -- 
 2.56.1
 
