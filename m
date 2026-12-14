@@ -2,161 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CDC606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 03:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDA8606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 03:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XZGt/9dB;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=M33yHJip
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Apbuo6BU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7obMvz9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hBH15FMeL25dWCme0n0xXBzkloC3/WyFdIZslT4ypXs=; b=XZGt/9dBA/RoB7Vo/G/ueja0YG
-	j8y0mH7I763wXuy4CE0xDVyQbswW0y7BaYzdVxGZUS+VCXK1Yv7muZ4vaAHmmXD79ZWmnOG71LM3z
-	A+DebNI1MlvoU6/dImhANdLvE5mjKDF727H6ediKZhPMf/gjeFXRvsbcGXiIxrK/jpPpLJ4VELHJf
-	xYzH6ey4QVgpi4GAGM8RAa29ou44aMWh7R5XhrWafOmRguXdYKMenrGb3CCxCdNugDCUGFl+XL97v
-	9xOilxBLYktORFhTXz6tZ06oQOpKHgnCCS7HDkbRH69wqi4NwB+HFo5MjY1+fhbBjOKzZ3Gxqyu5I
-	k/Cja/9w==;
+	bh=8EDko4EIuzIroqz6riv2vRtis7b2HcRMYjC4JjukuFY=; b=Apbuo6BUjDBnnHyfxECsZc53KS
+	kVHIN/VlP3yinJwccBtr5aekW+jn2opEVicX4EDEmJuLutNyCAvwgZnjE5ynQkQ5T2VgKuXryeX6y
+	uJyneW8a0o3Rp0EAHQt07LoY24dqxYAQY1pGU7zTSxwJQ+VmVaT+yVAgQaeKQh7wlNSNThYsVw7mV
+	jMx2TzqAMyY9RacqmWN0+jcZAyMOWqXCrC96JyrbtEcRAZh6doGuSudlho5+TcDDV95yB9gI+U1aK
+	05/ju3cLhdC1K8hFKedr1d2H7voPb37EOykzsQ1r9AMw7sbxImCwVQTjZyGJjQ3A1cIqXiPW9L/0g
+	1IoNJxOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcwxz-000000068L8-2y8a;
-	Mon, 14 Dec 2026 03:43:11 +0000
-Received: from mail-eastusazlp170120007.outbound.protection.outlook.com ([2a01:111:f403:c101::7] helo=BL0PR03CU003.outbound.protection.outlook.com)
+	id 1xcx2t-000000068ln-1fAA;
+	Mon, 14 Dec 2026 03:48:15 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcwxw-000000068Kh-3cbu
+	id 1xcx2s-000000068lV-1kYf
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 03:43:10 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=j3M2ubzKsyZZA78VfoHa1a+VQVpV6fdL7FNMDBxT//K+DPTqdIPrD2FIOHz5yplRIFTTrdosnFV0p7Fk+G6pIxya/k+96jg603SKi2wz+lp+jQEfPYAdyWmGYKa7fQn+XKBUrdDjmAdOxAmeMGremNrE1vPSYAI4GiaImUWfTfNR4unWh8aS+SBgT+SsCvqjoGNQQ45E58IuxxlG+VvJVQLO0kJLWYxBpEJ9XfaCCUnJ2uWF8s9Z/QWgh0A4oiQK0lHCa5P7Km51ijwFe9QvylnEDlUoIaLqcrTkmnYiCa1sAfXtDvhT34jFfVrdpsMHamVcWLu9O7Yxp7zbX+uQGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hBH15FMeL25dWCme0n0xXBzkloC3/WyFdIZslT4ypXs=;
- b=vVyjrrpsdZ8xHuM0JkgMMMOxWo6W/U70sV0QdGFFa2ey87WASw4vIpO6AF+RDwnNLx2pcgBoJH3zk9ClXPFOzcNvIOehohleLFMrT/HBo1vUMkywNHTEa2p3ITtgHRLeCtL4lJpRVO2ZnpWMzDeaVNFODNek6Ie2X+Wp4cI+lK1hEVic+RCg8HCG77Q7V8EtJro+Z/11iga+KfSCMA3e2JiVARUXKvi9cln/teWqoayAHMhCRcGblNn1U2CTC+ebXvlHH7SWNDhvvoFA8n1xqk+roWRM+26eBesBk0PnjBAH1QzwuRYrlqWYBbpOaWRpfgCFyYfaTIrX1qwkUI6Zxw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hBH15FMeL25dWCme0n0xXBzkloC3/WyFdIZslT4ypXs=;
- b=M33yHJipTzNrx9LpsSeLWnz8saBPyqUQFrftmji7ugog1bchBHs/R+yHQ6pcjMxbu8AJtab+Wi36BMH7auHakrAyYTfUFh17Zlfl3GhlCKlMPBpJIJCd8HhD9NCGbqrlgXS9C4RsGzSZkV8RjhLJmO3EfeOj8WZHcsegi4M8uUY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by CH2PR12MB4200.namprd12.prod.outlook.com
- (2603:10b6:610:ac::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 14 Dec
- 2026 03:43:03 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 03:43:03 +0000
-Message-ID: <61fc06f0-9c33-4c4b-aa76-007ed0a8a1ba@amd.com>
-Date: Mon, 14 Dec 2026 14:42:50 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 05/18] virt: coco: tsm: Register the TSM class before
- device drivers
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-6-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261125081121.379481-6-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0188.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:249::25) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	Mon, 14 Dec 2026 03:48:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7C71F600C8;
+	Mon, 14 Dec 2026 03:48:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1479E1F00936;
+	Mon, 14 Dec 2026 03:48:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797220093;
+	bh=8EDko4EIuzIroqz6riv2vRtis7b2HcRMYjC4JjukuFY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G7obMvz9Ea1kzsqjoMIsV9yTXwu4cXHLvSTGUgZTyBDmqmA/SOY4lLIZ5FObKmhyN
+	 lybThu0mGGTFn7A0aEJRXkSKw2kRw48VzpV43DbeHzjp4+yOG/XKmPHH9GjvqwXv8Z
+	 V9OuXfIKj/QcZOQ5X6jFz5wnKcSv3Kc+mbXrPmBzeozz6EWwg/Pr4c5jjp9tEznnD2
+	 gMJJ7ZseUci0wxeLvRffJ7gkf/0xQyYwUHEm3O1ue+WAQv5p0GjFJFgOVE77TKWg0F
+	 dOQurHcEHi24428kmLWQmtsjIETI5pBv3hmvwIM5xJAy7VJok8lkCY+Z3kGVC6H1uB
+	 rmFi1sFcJ6o+Q==
+Date: Sun, 13 Dec 2026 19:48:11 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Shreesh Adiga <16567adigashreesh@gmail.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH v2] lib/crc: Improve Barrett reduction for arm and arm64
+ CRC-T10DIF
+Message-ID: <20261214034811.GB2112@sol>
+References: <20261213053924.408770-1-16567adigashreesh@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH2PR12MB4200:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0532e7ef-7ad5-40a8-5070-08df59945b86
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|261021121427099003|261021123027099003|261009223027099003|261022075727099003|261022105027099003|18002099003|22082099003|56012099006|261026140227099003|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: L3nqHEK4D6S4XHQgZ6zFXBdtboC2mEHdgqh1+JmGL30aIe5M58a+29fmr0sV5Ct7XNN7VKhX5AHxI/9IgKO8ve0lDM0vqY1TBYBsbMLmk7rJsZ9vaVMEuzgPUDbMXWT4uAJ+63kymuJksp40ADniQ4CmEUMOBiYGkCY+A+gmeC3VIkGEX5WdUUfndf6tpoo9qAdXYage0iv8xU0WmkWS4GDMag6W3uCD3yXVEHAbK3RcEOYBWsVp7QpOfWRTew/I1BqpVak5fF13l0odopqUHwDYoXPL6DXhK6nOyda/05B8uFqVMxxxUYlvqkLb+GS1/iagFfhDjL6FqgdMfyyGhVBwHXAx2GzY9Fu5NITnDLw5mpriDVvoCs0mW3qoxmx/Pk3yy0d7nru7+2TsGZnknVqkbBGL3xJaUOmQdnVme6CIu6hvkX/geYOa9bL0ZQ//yKZjOk7YMwxszRHr1ojxEi59m2e62kuU82sVLVMcvUfULH+BdM9zlWSJD2ONm94gijyNDijcPW6ueVjMjZCrA3ZPBB74pfPtNDJv3Bz51mp6m5YPjIeIt6q7EGlkqkXHXM2YJjJGjMpji1G5mY306F3MvS/b6J/LwDfgdvGubZ2em/hKBJb6GcBEctN8svaT
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(261021121427099003)(261021123027099003)(261009223027099003)(261022075727099003)(261022105027099003)(18002099003)(22082099003)(56012099006)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UzFmOWhZVU5kUTRVNEpUcGxIMWEwQ2h3TjJKY2JUVFN5bUc4L0Uya0Y3VGZy?=
- =?utf-8?B?Ty9DTnlVK0VjN2JwNWtRWWhRaGFxOFQzUmdjNkcvaVI5U2hQbER6YlRqOXNP?=
- =?utf-8?B?Z2hkSkx5dC9IWldlOEVORFdTMU54UERvWjQxN1pZL3IxSGdzdlBsd2ErUndM?=
- =?utf-8?B?c1hFczY4WVUydVdLVmNGaE1sQzBnZkswd3JkeGdYelpaeDJod3FVTTFCWVAw?=
- =?utf-8?B?UGtObDJWaW9sWk5aZS9zeTJRTkhIaDdJbEJPY05HLzlBRFJ1Sjg1TlVpaWdT?=
- =?utf-8?B?UDZBWlN4aHhDUkd4SzZ0U1NrMFpRMytEQXNuK0ZjV0J2aVRtcjAybE94OVNs?=
- =?utf-8?B?Rk16MGVMS0FnQkprdis0Q2NaVG8yTkpCNU9TeFFOUngwNlQwZyt0QzhGT0xl?=
- =?utf-8?B?ZG9nOTdOa3NDdnBHRXhGK2VsMUhPN2xaN25GRXMrQ2s2cUE3eGZqd3pFODdi?=
- =?utf-8?B?OUc4a3h6aXpNT05tNE9DcEprNzZXZDhNdVR0bHA1OGxiZHJlZkpEaDBKTzBE?=
- =?utf-8?B?eTdTUkhlSG9BZDdyWEJzOWZrc1FWTFNoQUN5eHNtaXlvWmg1ZEoxZFdaa25V?=
- =?utf-8?B?NGt5S3RCSCtKYXhoR1YrNVhreHJtdm9uL25KazM4SDMrT3RmYXRZTVJSeXBK?=
- =?utf-8?B?eXB3dUNlU1pGdTY4TG5rODVYdlJ5VHpjbTBXNlMyajNUdkpCbWZCc1Q1di9I?=
- =?utf-8?B?SllwekY2a0FaNGJoYjQrRjdRY2VaZlZ0WkFDTk1RSE50c3AwNGxCL3ZZSnNF?=
- =?utf-8?B?NVRhTkNxVkpDNHJNMGtOTGgwRitTeUQ4cGVNVUxpM0M1SEgvSUNqdjBFblpG?=
- =?utf-8?B?RFRUeStuaXFDVDFQdE1KZ3ZHV1BveUcyZ1JNRXZ5QzAwTmJJaGNkeUxyVE53?=
- =?utf-8?B?WU11djgrZmFOa0hZakY5YTk0ZmtNZ28yTHp4RDJJbVB3dTRGcHBjb3ZyOEpD?=
- =?utf-8?B?NzFKYkg5dWZ2dDFYUnZDaUNyUFVGR2g0ZE02aktFaDMwcm1yV25DbGZGYkhI?=
- =?utf-8?B?RzkyTjMvcVFqMlZxVW56SFJrQlZIT1VEcU40c0tHSWRQR0UweUtwQ2hSNnl3?=
- =?utf-8?B?Ui9KUkt6U2laK202ZlR5Mm56WW1ZcE9WdVZIUmVwTFZrRS9xL24veklpanNT?=
- =?utf-8?B?L1dEZDBhbFYxODlRODhjaTU5NVI5RWVMaU5mMm8zU2YwTnJicjlBbTZ6blh1?=
- =?utf-8?B?Z2hvQjVDUDNubFo2bUZTeVY5OTlzU29vOFU5TW5lbFZUazhMT0p6bnl3U2dw?=
- =?utf-8?B?cTMzYTA4VUVQekNjSC9oOEVWc00rVE9BWEw2Y2Q2T2xUN21XS2VPaS84Q0xP?=
- =?utf-8?B?WFVubzNEUmtUd1dXT0xLSGhTMmFkNGx3K0U2VVpVQ3lTaU85ZHdBQlowL2Jt?=
- =?utf-8?B?N0FlelJkckdrYjB2Q1I1OW9xU3Z2TE41UHZhWjdxWUpEVFh1Z01vVnhtcmFL?=
- =?utf-8?B?TUNjeTlCZ01obElVbm9xbnFpa1ROdGs1M3dxbUFoeGh3RTNsVk1qVEhra004?=
- =?utf-8?B?ZU5WaGRqcFZ1TUF3WUhjM1JlNC9aRFpZd2tDTThEY3hFUndFcmRSMjJ3K010?=
- =?utf-8?B?NFpMejd0TjhpbUtuN1VqN1lOWSsrQjBNcDIzVTZqdjlER2RTQ2RxU21pR3gw?=
- =?utf-8?B?TnNRS0NkclNNTXFId1lDZmtIdU4venU0QkJGckE3bnR2TnA3Um5xZjV5Ykky?=
- =?utf-8?B?WUk5bDJwRUdUMXhPWFRzK3NjQnhRK1Z1RG8wbzVJeVN2eWh4b1AzV3YrSmVo?=
- =?utf-8?B?RTROT1FIYk9DS0lDVHFkZklhbk5QQjNZdDRVOW55WXlTY2JJSVByRjNOaEZR?=
- =?utf-8?B?cmVlZzR4M2VQN0ZRU2c5Tnc5RS9xVTYva2w1TU1DampSZkFhZXQzRm1XVXp0?=
- =?utf-8?B?WFdEUDQ0ZE4wVmVZNEpxQXRKU3pEYU9jd29HZUJIQkZHZmxQdEJFQnRyZzh2?=
- =?utf-8?B?bERwTkJsMHVJcGUyVk40Q3Q3SXc5MUQ1OHVsQXRYY01rVUhMY2xqSmgxQXNS?=
- =?utf-8?B?OTFBK3FYSy9GWkl1RDVrWWw0OUVFTURXMVBjeUEvZzhMT0IxSDVaamswQ08w?=
- =?utf-8?B?NzhRN1hxaElKQnlwQ2FvS0FpampqNWNPbXE1S2J1bXBoVTBDYzRvb3J2QUpo?=
- =?utf-8?B?ZzlHVVpYRDBSZXpTbDduejRldkZnRmRLSG1TNXY2Z2NBeU5QMFhuMVQ3aTAz?=
- =?utf-8?B?SWpERjJLUjJDWHRKbmh2S3NVaDM5dEV2THBydVRqalBXWFphZmFDNWVQY0c5?=
- =?utf-8?B?OWF4SmNIQVFxY0gzbXlHNlY3QmNISy8vT3dGODRsUFhDbHhRWm8vUzRHSFNy?=
- =?utf-8?Q?U96F3EOQCWOOIMCH/e?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0532e7ef-7ad5-40a8-5070-08df59945b86
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 03:43:03.7873
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: t2k+DFkpebflz2MXOdnswWdXgLB7n3dw2OuxXveUDZtNoy2zEt0hdwFDuWFqD9v7eTM2cOkyHEzz17ezgMSmRg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4200
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_194308_930859_B54B91FA 
-X-CRM114-Status: GOOD (  14.37  )
-X-Spam-Score: -3.4 (---)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213053924.408770-1-16567adigashreesh@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -167,54 +68,86 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
-> Register the built-in TSM class with subsys_initcall() so it exists
-> before a platform TSM driver probes, independently of object link order.
-> CONFIG_TSM is boolean; remove the unused module exit path.
+On Sun, Dec 13, 2026 at 11:09:23AM +0530, Shreesh Adiga wrote:
+> Use 64-bit polynomial structure to implement the Barrett reduction
+> sequence with 3 PMULL rather than 4. This is based on x86's
+> implementation and is described in the Intel Whitepaper for 64-bit CRC
+> reduction.
 > 
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> The fold constants are kept as 16-bit values, as they are shared with
+> the non-PMULL (p8) code path. So unlike x86 crc-pclmul-template.S logic,
+> x^128 mod G(x) can't be taken from the 16-byte fold constants, and is
+> kept as a separate final fold constant instead.
 
+This should say `x^48 * (x^80 mod G(x))`, not `x^128 mod G(x)`.
+`x^128 mod G(x)` is already in `.Lfold_across_16_bytes_consts` (0xa010).
 
-May be add a note about why it is not a module as it's been discussed before:
-https://lore.kernel.org/r/976a20b1-9e40-4cff-ba70-5c58c98a340d@amd.com
-
-otherwise
-
-Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
-
-> ---
->   drivers/virt/coco/tsm-core.c | 8 +-------
->   1 file changed, 1 insertion(+), 7 deletions(-)
-> 
-> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
-> index 2fa746d078b3..bf09bb4546de 100644
-> --- a/drivers/virt/coco/tsm-core.c
-> +++ b/drivers/virt/coco/tsm-core.c
-> @@ -115,13 +115,7 @@ static int __init tsm_init(void)
->   {
->   	return class_register(&tsm_class);
->   }
-> -module_init(tsm_init)
+> -	// Load G(x) and floor(x^48 / G(x)).
+> +	// Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48'.
+>  	ld1		{fold_consts.2d}, [fold_consts_ptr]
+>  
+>  	// Use Barrett reduction to compute the final CRC value.
+> -	pmull2		v1.1q, v0.2d, fold_consts.2d	// high 32 bits * floor(x^48 / G(x))
+> -	ushr		v1.2d, v1.2d, #32		// /= x^32
+> -	pmull		v1.1q, v1.1d, fold_consts.1d	// *= G(x)
+> -	ushr		v0.2d, v0.2d, #48
+> -	eor		v0.16b, v0.16b, v1.16b		// + low 16 nonzero bits
+> -	// Final CRC value (x^16 * M(x)) mod G(x) is in low 16 bits of v0.
 > -
-> -static void __exit tsm_exit(void)
-> -{
-> -	class_unregister(&tsm_class);
-> -}
-> -module_exit(tsm_exit)
-> +subsys_initcall(tsm_init)
->   
->   MODULE_LICENSE("GPL");
->   MODULE_DESCRIPTION("TEE Security Manager Class Device");
+> -	umov		w0, v0.h[0]
+> +	ext		v1.16b, v0.16b, v0.16b, #8	// high 64-bits to lower lane
+> +	pmull		v1.1q, v1.1d, fold_consts.1d	// *= (floor(x^80 / G(x)) - x^64)
+> +	eor		v1.16b, v0.16b, v1.16b		// + high 64-bits * x^64
+> +	pmull2		v1.1q, v1.2d, fold_consts.2d	// high 64 bits * (G(x) - x^16) * x^48
+> +	eor		v0.16b, v0.16b, v1.16b		// + low 64-bits
+> +	// Final CRC value (x^16 * M(x)) mod G(x) is in upper 16 bits of v0.d[0].
 
--- 
-Alexey
+Unlike x86 pclmulqdq and arm32 vmull.p64, arm64 has no cross-lane pmull,
+so shuffling v0 with ext puts an extra instruction on the critical path.
 
+Moving the constant instead (duplicating floor(x^80 / G(x)) - x^64 into
+the high lane off the critical path and using pmull2 directly on v0)
+avoids that.
+
+For example, with .Lbarrett_reduction_consts placed before the final
+fold constant (untested):
+
+        // Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48',
+        // and load 'x^48 * (x^80 mod G(x))' into both lanes of v3.
+        ld1        {fold_consts.2d}, [fold_consts_ptr], #16
+        ld1r        {v3.2d}, [fold_consts_ptr]
+
+        // Fold the high 64 bits into the low 64 bits, while also multiplying by
+        // x^64.  This produces a 128-bit value congruent to x^64 * M(x) and
+        // whose low 48 bits are 0.
+        ext        v0.16b, v2.16b, v7.16b, #8
+        pmull2        v7.1q, v7.2d, v3.2d        // high bits * x^48 * (x^80 mod G(x))
+        dup        v3.2d, fold_consts.d[0]       // floor(x^80 / G(x)) - x^64 in high lane
+        eor        v0.16b, v0.16b, v7.16b        // + low bits * x^64
+
+        // Use Barrett reduction to compute the final CRC value.
+        pmull2        v1.1q, v0.2d, v3.2d        // high 64 bits * (floor(x^80 / G(x)) - x^64)
+        eor        v1.16b, v0.16b, v1.16b        // + high 64 bits * x^64
+        pmull2        v1.1q, v1.2d, fold_consts.2d    // quotient * (G(x) - x^16) * x^48
+        eor        v0.16b, v0.16b, v1.16b        // + low 64 bits
+
+That ordering also gets rid of the unused .quad 0 (optional; on arm32
+.L16x64perm would then need to move to keep its 16-byte alignment).
+
+> +    eor        v1.16b, v0.16b, v1.16b        // + high 64-bits * x^64
+> +    pmull2        v1.1q, v1.2d, fold_consts.2d    // high 64 bits * (G(x) - x^16) * x^48
+
+Nits: "64-bits" => "64 bits", here and in the other comments.  Also,
+"high 64 bits" in this last comment refers to the quotient in v1, not v0
+as in the preceding lines.  Saying "quotient" would be clearer.  Same
+for the arm32 version.
+
+- Eric
 
