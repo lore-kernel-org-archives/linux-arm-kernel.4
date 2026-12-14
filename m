@@ -2,118 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F7A9606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:07:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B378606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TB9R4pid;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6poZDzl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eshxImaA;
+	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=ZE1kghLU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PmjFQ0Gsc7fwzrM+3fx/Xs/wiHQmsigSC0glU0D9qE0=; b=TB9R4pidTEfkYEU9xk+TrvUeyK
-	bbAjlW00t3x+YiuBfEwVPBSah1m8RIMa05D3P+pfKIHJYBgaxEraZ0/kqLfU+nOqsUrjZItpAmgkK
-	1yn5zTsAjVEa1442k+1ppN2M1Akmvw86ryU+O443JiwLc/gljjr62Qr5wtEEZQkLRg5bbc6XmROrZ
-	OGw3RjtJDVA/fOk9EIDxDCcYkfDK1vGUKK/o2t1nyJhwc6XbVCndsLLMzGi8JXV29m2utna3StGVn
-	SJXvuT3uLPnkyzWAvIbd+rRSePUsEY8cH4taL7ZKr3jzUm64t5EFyDxxtwVWwPHNo6UuqXQGMEpr2
-	gj3JM/RA==;
+	bh=r3O/YqvJYQPxpd5JtHDQk2fNHo8jbbKXN2jOM58pNDY=; b=eshxImaA+/sa7Z9IMrAOTGryWH
+	XHXYjoRXZVGvM9qB4G/x4LuUDB+ppu6/AWACf6JKtbyejN3VZHRN7n8rW6AAStdjmrfTvvhC5M9TW
+	XTFzEt5AMaubGN7Fzhx3q54W6OSwkN5gc1LxujPmbNFNmDwg7qaSDRY7VMrk/ABEMrl4IYImT/hnh
+	vaaEIRKzbI6sWDQzIxCUYtDmy0+YVx1ngBtJUGG9s1syvsYQn64+OPnW8hc4WGJV+/zJTwF24HUHK
+	7pc82yJ2zupmzw3O/F+D+n/C9MXQudGCrvgQBzYQHLU743OlQ/vwG91iT+EBI+l5bkUyOqS+JNIGB
+	IFqW4XXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDGC-00000008wPZ-1pwE;
-	Mon, 14 Dec 2026 21:07:04 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdDM9-00000008xHL-0kbS;
+	Mon, 14 Dec 2026 21:13:13 +0000
+Received: from mx3.molgen.mpg.de ([141.14.17.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDG5-00000008wJO-2qQC;
-	Mon, 14 Dec 2026 21:06:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6BC8A40260;
-	Mon, 14 Dec 2026 21:06:57 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797282417;
-	b=1ZSx53XnZOb+qa3IEQFyUgEIqDiJO6Ae106CZVds2dkPxs9a/zAeINkdbPdNlUxe915Q
-	 kNx+34XgoTyFtPGBDRnnPpDm/U1GlJ8jVSH7RuqZR4dWbP5jgyNq3f5hAFEM/lfdGq2dw
-	 YuosEFSnAueO5MLUn9sMwwKgrvoUOOoBAnAz7IPp9CjFpGpt4bnOcu9YgKJmA4jVFBXoz
-	 WU8lWkQfwsDOiZljFqslUuQS7dvPST5KVMCiw8YZ7ygyZUAHpBCYYSJHIr1eCEGJwAHeV
-	 UH177QndoLViyoUnOpEplz05gXArG3lJKddga/D70avINo5pC0YVs9Xi9aBc7AnNlvQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797282417;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PmjFQ0Gsc7fwzrM+3fx/Xs/wiHQmsigSC0glU0D9qE0=;
-	b=lbHMO2YezgH9Y1aWR5sa6omv3+5qJuWnNSjPjUjq17YiMsqhDY36ScPhnsZMr9+34qsf
-	 eX3VEoTNessvr4Dk0K5vTJsfIcuGlGHK010XueBF4N6aKSPcc8QpjTBmchFIdDyg7L2Lt
-	 TYHWBVFuw7shrP6VNad1BuPvndiHBWZUhHmOX3l0kAr3yKD2rqfA9Punzb+1E07y/3oTl
-	 CtZHdub82Rd86Ardf8lCLFNlzUcGkJNokUt8L3h/FfzF8MWId3wRxyLRIMCAu420601hG
-	 bIvcqlg0UTA/i4wkObhGjxzZjhgozcp9IwE79OnuqSJsnMxQVlg8jWmvevmHQHaKzJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	id 1xdDM5-00000008xGr-0QtY
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 14 Dec 2026 21:13:11 +0000
+Received: from abreu (ip-095-090-243-030.vkd79.pools.vodafone-ip.de [95.90.243.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F2B7B1F00936;
-	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282417;
-	bh=PmjFQ0Gsc7fwzrM+3fx/Xs/wiHQmsigSC0glU0D9qE0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z6poZDzlmRxi2PMsh3I5CHPlrneLDh8rJiX4AnxY3qrCi8el8TKzf9lWnKjKQaj/j
-	 u6WxyQ9oQTvUXKnM8U+5c/VZmNWEtK/Vm/sx+YK3eAjbuUbpwWXyBudp9O35TrwmYA
-	 TcIiyL0gejJyUEcrKpFjUqRVZnxHOMiVXVjIb7MG5FB3v9ifdMQhM7Mlv+XQZOplwe
-	 jwE9bLORQ2t6MPQwRnKxgbu5tJdZmsX+gQgiR9NQZGWh91NnUVfWFKxbg4xiBbXCea
-	 EJwK4rlCX+bmcQLgkaShs+xBLEe+XnHCRs49GW84yEllFv60VVx63atqeagvF7yNwc
-	 t5kicn1Td4MNQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7209953D3C;
-	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 14 Dec 2026 21:06:51 +0000
-Subject: [PATCH net-next v12 5/5] net: phy: postpone PHY interrupts during
- sleep with MAC-managed PM
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 175354C5E4F563;
+	Mon, 14 Dec 2026 22:12:36 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	David Virag <virag.david003@gmail.com>,
+	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org
+Subject: [PATCH v2 0/3] Add the Exynos7885 watchdogs
+Date: Mon, 14 Dec 2026 22:11:55 +0100
+Message-ID: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-phylib-mac-pm-irq-v3-v12-5-8fef3c4163a2@iav.lv>
-References: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
-In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Lukas Wunner <lukas@wunner.de>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
- Wei Fang <wei.fang@nxp.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Paul Barker <paul@pbarker.dev>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Doug Berger <opendmb@gmail.com>, 
- Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
- Shenwei Wang <shenwei.wang@nxp.com>, 
- Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10127; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=wDrZ37gRlc9YVHQBQjILXwd3aeFE0QT5VyO2ha2bI5E=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkKUTlsUy/PjlhjddbS0DnXjO9L2fcZTQW3LB+yFHEf+
- 99dw2LXUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACby+C0jw9lfpUU+8lLcO2fc
- epDTJD/ntuzq77P/LndROeaRHRS3qp/hv/N61kD9TvXnS2ov6vKZ1ExymLF2+65iL7FTUmvWXlV
- uYQIA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1797282757; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=r3O/YqvJYQPxpd5JtHDQk2fNHo8jbbKXN2jOM58pNDY=; 
+	b=ZE1kghLUE1oHQdilZqkt+9BJw6uamKbLWGz1JsEkMH2ErudxO1/FK27QN8wV4HExoNnTIF/+N2VN
+	QnBoPn7GjiJ/n42kPC5Is8y9Dvca434MwsFzwRCbg79iRLjTwlQra6EuKZXOApKoBAEqDTvtGU3SDZ
+	r//jyfo9HTTEhT0Y8CA9EHbo7fgKX7K0z3sx/qwpT8JSqXk5nDIsgS6gfsbGccdgdpJeQhas9ngn9n
+	ZseZMn12rV8xie4vDlVyhnSGz9B/hsjLSwAiI0htBNDTxiu03sHZJ+/KPK09HQ3SacEqXqpcxMokqD
+	t08XGw4lADMidysegLw0s1PjI1iK1kHA==
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_131309_630347_2C3E8A03 
+X-CRM114-Status: GOOD (  15.65  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,268 +81,78 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+The Exynos7885 has two Samsung watchdogs, WDT_CLUSTER0 at 0x10050000
+and WDT_CLUSTER1 at 0x10060000, controlled through the PMU like on
+Exynos7, with bit 23 (cluster 0) and bit 24 (cluster 1) in DISABLE_WDT,
+MASK_WDT_RESET and RST_STAT. Add the compatible, the driver variants,
+selected with samsung,cluster-index, and the SoC nodes (disabled).
 
-mdio_bus_phy_suspend() and mdio_bus_phy_resume() return early when the
-MAC driver manages PHY PM, so the interrupts of these PHYs are not
-postponed. Their handler then reads the MDIO bus while the MAC has it
-powered down. On Helios64 (dwmac-rk, RTL8211F) this hangs the board on
-suspend and on resume.
+The cluster 1 values come from Samsung’s kernel source for the SM-T510
+(Linux 4.4) [1]: the samsung,exynos8-wdt variant of s3c2410_wdt.c,
+which the SoC uses, with mask and reset status bit 24 [2], and the
+watchdog node of the SoC device tree [3]. That source uses only this
+watchdog; it has clock gates for both [4]. The cluster 0 address,
+interrupt and PMU bit were probed on the tablet: the registers at
+0x10050000 read as a watchdog running from reset (WTCON 0x8021), SPI
+232 becomes pending when it expires with interrupts enabled, and with
+PMU bit 23 cleared it resets the SoC with RST_STAT 0x00800000.
 
-Postpone them from the prepare callback, which runs before any MAC
-suspends, also where a device link makes the MAC suspend first, as on
-ODROID-HC4 (mdio-mux-meson-g12a). Replay the postponed interrupt in the
-complete callback, after the MAC has resumed. While it postpones,
-phy_interrupt() reports no wakeup for such a PHY: it cannot tell
-Wake-on-LAN from a link change that the MAC causes. From its first
-interrupt in that window until the complete callback, a shared line
-delivers no interrupts to its other users; a level-triggered one is
-delayed, not lost. Doing this in phylink_suspend() would miss macb,
-which sets mac_managed_pm but suspends with phylink_stop().
+Patches 1 and 2 are for the watchdog tree, patch 3 for the Samsung SoC
+tree.
 
-suspend_device_irqs() leaves a disabled wake line disabled unless the
-irqchip sets IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND, and the PHY could not
-wake the system. For any PHY, the noirq suspend callback enables the
-line a postponed interrupt disabled if it is armed for wakeup. A
-level-triggered line still asserted then wakes the system, whatever the
-PHY latched. An edge-triggered line does not: the postponed interrupt
-consumed the edge, and a PHY that holds the pin asserted until its
-status is read gives no new one, so Wake-on-LAN can be lost for that
-sleep cycle.
+Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with a
+board device tree that enables both nodes (not upstream yet – it is
+meant to share a dtsi with the SM-T515, exynos7885-gta3xllte): both
+probe, the timers run and are petted through /dev/watchdog0 and
+/dev/watchdog1, and an unexpected close of either resets the SoC after
+the 60 s margin, with RST_STAT bit 23 or 24 in the next boot.
+dt_binding_check, and dtbs_check of the Exynos7885 boards with both
+nodes enabled, report nothing; without samsung,cluster-index, dtbs_check
+reports the missing property.
 
-Found by the hang on Helios64. Tested on Helios64 and ODROID-HC4 with
-s2idle and hibernation, with and without Wake-on-LAN.
+Changes in v2:
+- Describe and support both watchdogs, selected with
+  samsung,cluster-index, instead of the cluster 1 one only. Sashiko’s
+  review of v1 asked for this [5]; the cluster 0 values are measured on
+  the SM-T510.
+- Patch 3: “Add the watchdogs” instead of “Add the watchdog”.
 
-Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/net/phy/phy.c        | 16 +++++++---
- drivers/net/phy/phy_device.c | 76 ++++++++++++++++++++++++++++++++++++++++++--
- include/linux/phy.h          | 19 +++++++----
- 3 files changed, 98 insertions(+), 13 deletions(-)
+v1: https://lore.kernel.org/all/20261204174814.453359-1-pmenzel@molgen.mpg.de/
 
-diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index 48c3dc87291f..bf2a5795bf33 100644
---- a/drivers/net/phy/phy.c
-+++ b/drivers/net/phy/phy.c
-@@ -1421,12 +1421,16 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
- 	irqreturn_t ret;
- 
- 	/* Wakeup interrupts may occur during a system sleep transition.
--	 * Postpone handling until the PHY has resumed.
-+	 * Postpone handling until the PHY has resumed, or with MAC-managed
-+	 * PM until the complete callback.
- 	 */
- 	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
- 		struct net_device *netdev = phydev->attached_dev;
- 
--		if (netdev) {
-+		/* With MAC-managed PM, a postponed interrupt cannot tell
-+		 * Wake-on-LAN from a link change the MAC causes.
-+		 */
-+		if (netdev && !phydev->mac_managed_pm) {
- 			struct device *parent = netdev->dev.parent;
- 
- 			if (netdev->ethtool->wol_enabled)
-@@ -1493,8 +1497,10 @@ void phy_request_interrupt(struct phy_device *phydev)
- 
- 	/* A line without users restarts at depth 0, so our disable is gone */
- 	mutex_lock(&phydev->irq_pm_lock);
--	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line)) {
- 		phydev->irq_rerun = false;
-+		phydev->irq_wake_enabled = false;
-+	}
- 
- 	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
- 				   IRQF_ONESHOT | IRQF_SHARED,
-@@ -1532,8 +1538,10 @@ void phy_free_interrupt(struct phy_device *phydev)
- 	/* free_irq() shuts down a line left without users and the next request
- 	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
- 	 */
--	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line)) {
- 		phydev->irq_rerun = false;
-+		phydev->irq_wake_enabled = false;
-+	}
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
- EXPORT_SYMBOL(phy_free_interrupt);
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 9c716bca306c..60b8fbb22f6b 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -18,6 +18,7 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
-+#include <linux/irq.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
- #include <linux/mdio.h>
-@@ -334,7 +335,8 @@ static bool mdio_bus_phy_may_suspend(struct phy_device *phydev)
- 
- /* Wakeup interrupts may occur during the system sleep transition when
-  * the PHY is inaccessible. Set flag to postpone handling until the PHY
-- * has resumed. Wait for concurrent interrupt handler to complete.
-+ * has resumed, or with MAC-managed PM until the complete callback. Wait
-+ * for concurrent interrupt handler to complete.
-  */
- static void mdio_bus_phy_suspend_irq(struct phy_device *phydev)
- {
-@@ -372,6 +374,34 @@ static void mdio_bus_phy_resume_irq(struct phy_device *phydev)
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
- 
-+static int mdio_bus_phy_prepare(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	/* The MAC can suspend the PHY or power the MDIO bus down before our
-+	 * suspend callback runs, so we postpone interrupts from here on.
-+	 */
-+	if (phydev->mac_managed_pm) {
-+		mdio_bus_phy_suspend_irq(phydev);
-+		phydev->irq_prepared = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static void mdio_bus_phy_complete(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	/* With a device link the MAC resumes after the PHY, so we rerun the
-+	 * postponed interrupt only once all devices have resumed.
-+	 */
-+	if (phydev->irq_prepared) {
-+		phydev->irq_prepared = false;
-+		mdio_bus_phy_resume_irq(phydev);
-+	}
-+}
-+
- static int mdio_bus_phy_suspend(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
-@@ -446,8 +476,48 @@ static int mdio_bus_phy_resume(struct device *dev)
- 	return 0;
- }
- 
--static DEFINE_SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
--			 mdio_bus_phy_resume);
-+static int mdio_bus_phy_suspend_noirq(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+	struct irq_data *d;
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	/* We enable the line a postponed interrupt disabled if the irq core
-+	 * armed it for wakeup, so that it can wake the system.
-+	 */
-+	if (phydev->irq_rerun) {
-+		d = irq_get_irq_data(phydev->irq_rerun_line);
-+		if (d && irqd_irq_disabled(d) && irqd_is_wakeup_armed(d)) {
-+			enable_irq(phydev->irq_rerun_line);
-+			phydev->irq_wake_enabled = true;
-+		}
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
-+	return 0;
-+}
-+
-+static int mdio_bus_phy_resume_noirq(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	if (phydev->irq_wake_enabled) {
-+		phydev->irq_wake_enabled = false;
-+		disable_irq_nosync(phydev->irq_rerun_line);
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops mdio_bus_phy_pm_ops = {
-+	.prepare = pm_sleep_ptr(mdio_bus_phy_prepare),
-+	.complete = pm_sleep_ptr(mdio_bus_phy_complete),
-+	SYSTEM_SLEEP_PM_OPS(mdio_bus_phy_suspend, mdio_bus_phy_resume)
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(mdio_bus_phy_suspend_noirq,
-+				  mdio_bus_phy_resume_noirq)
-+};
- 
- /**
-  * genphy_match_phy_device - match a PHY device with a PHY driver
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index ade07860644b..ebac1918992f 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -650,11 +650,16 @@ struct phy_oatc14_sqi_capability {
-  * @mdix_ctrl: User setting of crossover
-  * @pma_extable: Cached value of PMA/PMD Extended Abilities Register
-  * @interrupts: Flag interrupts have been enabled
-- * @irq_suspended: Flag indicating PHY is suspended and therefore interrupt
-- *                 handling shall be postponed until PHY has resumed
-+ * @irq_suspended: Flag indicating a system sleep transition, so interrupt
-+ *                 handling shall be postponed until the PHY has resumed,
-+ *                 with MAC-managed PM until the complete callback
-  * @irq_rerun: Set by the postponed interrupt that disabled the line
-  * @irq_rerun_line: The line the postponed interrupt disabled
-  * @irq_requested: Set while the PHY has its interrupt requested
-+ * @irq_wake_enabled: Set while we keep @irq_rerun_line enabled across the
-+ *                    noirq phase, so that it can wake the system
-+ * @irq_prepared: Set for a PHY with MAC-managed PM from the prepare callback
-+ *                until the complete callback
-  * @default_timestamp: Flag indicating whether we are using the phy
-  *		       timestamp as the default one
-  * @interface: enum phy_interface_t value
-@@ -678,9 +683,9 @@ struct phy_oatc14_sqi_capability {
-  * @max_n_ports: Max number of ports this PHY can expose
-  * @lock:  Mutex for serialization access to PHY
-  * @irq_pm_lock: Held where the PM callbacks and the requesting and freeing
-- *               of the interrupt test and clear @irq_rerun;
-- *               protects @irq_requested; taken before @lock;
-- *               phy_interrupt() never takes it
-+ *               of the interrupt test and clear @irq_rerun and
-+ *               @irq_wake_enabled; protects @irq_requested; taken before
-+ *               @lock; phy_interrupt() never takes it
-  * @state_queue: Work queue for state machine
-  * @link_down_events: Number of times link was lost
-  * @shared: Pointer to private data shared by phys in one package
-@@ -739,6 +744,8 @@ struct phy_device {
- 	bool irq_rerun;
- 	int irq_rerun_line;
- 	bool irq_requested;
-+	bool irq_wake_enabled;
-+	bool irq_prepared;
- 
- 	unsigned default_timestamp:1;
- 
-@@ -817,7 +824,7 @@ struct phy_device {
- 
- 	struct mutex lock;
- 	/* Protects irq_requested; held where the PM callbacks and the interrupt
--	 * request and free paths test and clear irq_rerun
-+	 * request and free paths test and clear irq_rerun and irq_wake_enabled
- 	 */
- 	struct mutex irq_pm_lock;
- 
+Claude Code (claude-opus-5-5) helped with this series: it looked up the
+values in Samsung’s kernel source and device tree for the SM-T510,
+wrote and ran the probe of the cluster 0 watchdog, wrote the changes
+and commit messages, ran the checks, and ran the tests on the tablet.
+Each patch carries a note saying so.
 
+[1]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/tree/00e4b9481434f9b0b644925a9bb2feaf3940219d
+[2]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/drivers/watchdog/s3c2410_wdt.c#L181-L200
+[3]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts#L1976-L1984
+[4]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/include/dt-bindings/clock/exynos7885.h#L55-L56
+[5]: https://sashiko.dev/#/patchset/20261204174814.453359-1-pmenzel@molgen.mpg.de
+
+Paul Menzel (3):
+  dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
+  watchdog: s3c2410_wdt: Add Exynos7885 support
+  arm64: dts: exynos: exynos7885: Add the watchdogs
+
+ .../bindings/watchdog/samsung-wdt.yaml        |  8 +++--
+ arch/arm64/boot/dts/exynos/exynos7885.dtsi    | 24 +++++++++++++++
+ drivers/watchdog/s3c2410_wdt.c                | 29 +++++++++++++++++--
+ 3 files changed, 56 insertions(+), 5 deletions(-)
+
+
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
 -- 
-2.53.0
-
+2.54.0
 
 
