@@ -2,44 +2,45 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4248606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3C5606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 13:11:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Eoo3TP7;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pSKw+eg7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Axn80oEJ;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Lt6CaWys
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=o9IS12R9srBIP8Kk4AWDV+JEWT8UX0btnVR6E50y0gc=; b=0Eoo3TP7gX61+s
-	VCMVAgsAv3NXcj10wHV/uvcMTnbA+GNupFQvIx0WaM8wHv9s6no8z0+srSa4WeJ8kAsLgRWb1A4Ol
-	OzyeRmUfQsGMLRpJiUN8jQJ0XdUzF5qJbabFzVf9H+vQdWjZHZXzKIY8ZeqtSqxrCJeupCQrnJRl2
-	9NVYmpjnk7q8TqvPR/gN6mV6A5UpScBhTgjjMnnwe9fcO/Okn3o5x5rD3ysMyv/TyWLtEolc2ESuQ
-	h0bQx7fYHTv/UAoTjuwvVe3Ah44oBMmMKjWid808vMen2OzEukzvKtAufPcZHzZWJL4/zlwwERuJ4
-	PJy5CDbhDUKrnstbWeKA==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=YxHMUSQXS8fQRBRQmNkWY4pUv2mNcCSdGiJ17gDRmCo=; b=Axn80oEJenZTDBmUqyDmIM+rMM
+	5TJUwQfjMn27wGmH+IcEqA469skHf1L83taP/iA2bf+QHNnaxaSQR+ixMFotLnNgFi5qQiKolkdC/
+	fWNtHcHFrA62g5WKEFB/f1palzQHW8t4ZbxAg6caWaRRfP0Xm2qOEamF1WAO1yvT+jPiNcdnwR8wm
+	AdWJngQ1n5z56SOuXBYnfCkJMA6Uymj+F+Lj47CsQ7ldLBgp2WoeH+FKpkIqgzbR4m+pRsuNvtvIQ
+	EempL1WjxBm/b92ddvfcZN43jpFGPopCGli4SnBmpCIJXScvV9Br9wXGjERDJTkFOiO9KcRppunGB
+	EvccNw6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5pt-00000007bRx-3Euk;
+	id 1xd5pt-00000007bS7-3r99;
 	Mon, 14 Dec 2026 13:11:25 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5pj-00000007bKl-2Skv
+	id 1xd5pj-00000007bJz-2Sb5
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 14 Dec 2026 13:11:17 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD7601476;
-	Mon, 14 Dec 2026 05:11:11 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D9574143D;
+	Mon, 14 Dec 2026 05:11:08 -0800 (PST)
 Received: from e121740.manchester.arm.com (e121740.arm.com [10.33.8.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E8FA93F632;
-	Mon, 14 Dec 2026 05:11:11 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E26473F632;
+	Mon, 14 Dec 2026 05:11:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797253874; bh=JrGUdhIvWnk5Zn8zcGpAQWscClwMdWDznF9+tC41wA4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pSKw+eg7gzu+yO/lPaPkGXoMJTNyAmdYGtxQJz5ur8D0vhmuQrxW2y9G8it5Yt/IL
-	 UaW5zoLHIK9EmojdWAP815NYl6pxYmRUJVa71p9Izf1J63Zzok1tHknPDFOOqXnTeH
-	 R25qr5coI12vU6GaXguMv5R881C2cJqkLJop8+EE=
+	t=1797253871; bh=r8u2LUGZMoW5DyfS8KXcKR4a7suYUtwaC/AACghEGFw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Lt6CaWysOzwgD0nOZ0leMXJPMxRI5RLATNWAEGK+V3iO/2npUuI/X8LfJGE9rFXYy
+	 lAnMR4vmRfGyTV5wwEuHN/7VEDVItzjp0dd/U6pzlZ/u0zaXxehpMkL0bjgxRYCI0c
+	 3dpFB5fR0j0RXBdbD06ryt6sJ9Gno7uJLnoa3prU=
 From: Philip Radford <philip.radford@arm.com>
 To: linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
@@ -57,18 +58,16 @@ Cc: sudeep.holla@arm.com,
 	d-gole@ti.com,
 	souvik.chakravarty@arm.com,
 	Philip Radford <philip.radford@arm.com>
-Subject: [PATCH v11 01/14] powercap: arm_scmi: Manage zone memory outside devres
-Date: Mon, 14 Dec 2026 13:10:39 +0000
-Message-Id: <20261214131052.272954-2-philip.radford@arm.com>
+Subject: [PATCH v11 00/14] Add support for SCMIv4.0 Powercap Extensions
+Date: Mon, 14 Dec 2026 13:10:38 +0000
+Message-Id: <20261214131052.272954-1-philip.radford@arm.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214131052.272954-1-philip.radford@arm.com>
-References: <20261214131052.272954-1-philip.radford@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_051115_712484_2DF07CAA 
-X-CRM114-Status: GOOD (  16.13  )
+X-CRM114-CacheID: sfid-20261214_051115_710286_16CA3542 
+X-CRM114-Status: GOOD (  20.46  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,180 +79,127 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SCMI powercap zones embed a struct powercap_zone which is tied to
-the powercap class device release path. Although powercap_unregister_zone
-drops the device reference, the final actual release might not happen
-straight away if userspace still has a sysfs reference.
+Hi all,
 
-Allocate SCMI root and zone storage and keep them alive with a kref
-until all registered powercap zones have run their release callbacks.
+This is v11 of the SCMIv4.0 Powercap extension series.
 
-Signed-off-by: Philip Radford <philip.radford@arm.com>
+I have taken over this series from Cristian and extended it with the
+additional powercap driver support needed for control-type enable/disable,
+MAI reporting and configuration, multi-instance synthetic roots, and
+synthetic root operations. While most of this version's changes are contained
+within the existing patches, I have added a new patch to the beginning of
+the series to address an issue reported by Sashiko regarding Poewrcap Zone
+storage. Although an existing issue, it was identified during testing of the
+patch that creates a synthetic parent node for multi-instance [12/14].
+
+The review identified that powercap zones embed struct powercap_zone, and
+their release is tied to the powercap class device lifetime. Userspace can
+keep sysfs/kobject references open after powercap_unregister_zone() returns,
+so devm-managed SCMI root and zone storage can be freed before the final
+powercap release callback runs. V11 allocates the SCMI root and zone storage
+explicitly and keeps it alive with kref until all registered zones have
+actually released.
+
+Besides the inclusion of Cristian's review comment suggesting cleanup.h use
+in the control-type callbacks, the rest of the v11 changes are mostly Sashiko
+review-driven fixes for v10:
+control-type probe/remove race handling, corrected interval validation
+semantics, moved CPC validation to the patch that introduces CPC enumeration,
+firmware CPL IDs for CAI get/set, version-specific measurement notification
+validation, MAI validation fixes, and synthetic-root probe/remove race handling.
+
+SCMIv4.0 introduces support for multiple Concurrent Power Limits (CPLs),
+new CAI/MAI handling, extended notification payloads, and additional
+FastChannel support in the Powercap protocol. This series adds the protocol
+support and joins those capabilities to the ARM SCMI powercap driver.
+
+The original version of the series is explained below:
+
+SCMIv4.0 [1] introduces some new features and commands into the Powercap
+protocol. In a nutshell, such protocol changes add support for:
+
+ - setting multiple powercap limit/interval constraints for each SCMI
+   powercap domain which supports multiple Concurrent Power Limit
+ - enabling more Powercap commands to use Fastchannels mechanism
+ - adding multiple constraints support to the existing notifications
+
+After a bit of needed updates in the SCMI core this series adds:
+
+- support for the idea of optional multiple Concurrent Power Limit (CPLs)
+- support for the new FCs
+- support for extended notifications
+- enable usage of such multiple constraint in the ARM SCMI Powercap driver
+
+Based on v7.4-rc6 and tested on single and multi-instance scenarios on an
+emulated setup.
+
+Thanks,
+Phil
+
 ---
- drivers/powercap/arm_scmi_powercap.c | 59 ++++++++++++++++++++++------
- 1 file changed, 48 insertions(+), 11 deletions(-)
+V10->V11
+- added powercap zone lifetime fix using explicit allocation and kref
+- moved SCMI powercap root and zone storage outside devres
+- kept registered powercap zone storage alive until release callbacks run
+- added cleanup.h use to control-type enable callbacks
+- protected control-type operations against probe/remove registration races
+- moved CPC descriptor validation into the SCMIv4.0 basic support patch
+- updated interval validation to treat missing CAI/PAI bounds as not reported
+- kept interval configurability only when both interval bounds are reported
+- updated SCMIv4.0 FC patch title/message to mention CAI transfer support
+- used firmware CPL identifiers for CAI get/set paths
+- removed CPC validation changes from the notifications patch
+- kept zero-threshold measurement notification rejection for pre-v3 protocols
+- made measurement notification payload size validation protocol-version
+  specific
+- updated measurements threshold documentation for v3+ MAI notifications
+- moved MAI validation after domain name population
+- added protocol-version and monitoring checks to MAI get/set
+- fixed MAI kernel-doc typo and continuation line
+- extended synthetic-root lifetime handling to the kref model
+- fixed synthetic-root registered_zones sizing and unregister ordering
+- added ready/removing gating for synthetic-root enabled callbacks
+- allocated synthetic-root enable state by pr->num_zones
+- skipped non-monitoring children in synthetic root power reads
+- returned -ENODATA when no synthetic root child can be measured
 
-diff --git a/drivers/powercap/arm_scmi_powercap.c b/drivers/powercap/arm_scmi_powercap.c
-index 63a956cf8d2b..1265c0e799b2 100644
---- a/drivers/powercap/arm_scmi_powercap.c
-+++ b/drivers/powercap/arm_scmi_powercap.c
-@@ -6,6 +6,7 @@
-  */
- 
- #include <linux/device.h>
-+#include <linux/kref.h>
- #include <linux/math.h>
- #include <linux/limits.h>
- #include <linux/list.h>
-@@ -26,22 +27,38 @@ struct scmi_powercap_zone {
- 	struct device *dev;
- 	struct scmi_protocol_handle *ph;
- 	const struct scmi_powercap_info *info;
-+	struct scmi_powercap_root *root;
- 	struct scmi_powercap_zone *spzones;
- 	struct powercap_zone zone;
- 	struct list_head node;
- };
- 
- struct scmi_powercap_root {
-+	struct kref kref;
- 	unsigned int num_zones;
- 	struct scmi_powercap_zone *spzones;
- 	struct list_head *registered_zones;
- 	struct list_head scmi_zones;
- };
- 
-+static void scmi_powercap_root_release(struct kref *kref)
-+{
-+	struct scmi_powercap_root *pr;
-+
-+	pr = container_of(kref, struct scmi_powercap_root, kref);
-+
-+	kfree(pr->registered_zones);
-+	kfree(pr->spzones);
-+	kfree(pr);
-+}
-+
- static struct powercap_control_type *scmi_top_pcntrl;
- 
- static int scmi_powercap_zone_release(struct powercap_zone *pz)
- {
-+	struct scmi_powercap_zone *spz = to_scmi_powercap_zone(pz);
-+
-+	kref_put(&spz->root->kref, scmi_powercap_root_release);
- 	return 0;
- }
- 
-@@ -268,9 +285,13 @@ static void scmi_powercap_unregister_all_zones(struct scmi_powercap_root *pr)
- 		if (!list_empty(&pr->registered_zones[i])) {
- 			struct scmi_powercap_zone *spz;
- 
--			list_for_each_entry(spz, &pr->registered_zones[i], node)
-+			list_for_each_entry(spz, &pr->registered_zones[i], node) {
-+				if (!spz->registered)
-+					continue;
-+				spz->registered = false;
- 				powercap_unregister_zone(scmi_top_pcntrl,
- 							 &spz->zone);
-+			}
- 		}
- 	}
- }
-@@ -309,6 +330,7 @@ static int scmi_powercap_register_zone(struct scmi_powercap_root *pr,
- 				   parent ? &parent->zone : NULL,
- 				   &zone_ops, 1, &constraint_ops);
- 	if (!IS_ERR(z)) {
-+		kref_get(&pr->kref);
- 		spz->height = scmi_powercap_get_zone_height(spz);
- 		spz->registered = true;
- 		list_move(&spz->node, &pr->registered_zones[spz->height]);
-@@ -432,26 +454,33 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
- 	if (IS_ERR(powercap_ops))
- 		return PTR_ERR(powercap_ops);
- 
--	pr = devm_kzalloc_obj(dev, *pr);
-+	pr = kzalloc_obj(*pr, GFP_KERNEL);
- 	if (!pr)
- 		return -ENOMEM;
- 
-+	kref_init(&pr->kref);
-+
- 	ret = powercap_ops->num_domains_get(ph);
- 	if (ret < 0) {
- 		dev_err(dev, "number of powercap domains not found\n");
--		return ret;
-+		goto err_put_root;
- 	}
- 	pr->num_zones = ret;
- 
--	pr->spzones = devm_kzalloc_objs(dev, *pr->spzones, pr->num_zones);
--	if (!pr->spzones)
--		return -ENOMEM;
-+	pr->spzones = kcalloc(pr->num_zones, sizeof(*pr->spzones), GFP_KERNEL);
-+	if (!pr->spzones) {
-+		ret = -ENOMEM;
-+		goto err_put_root;
-+	}
- 
- 	/* Allocate for worst possible scenario of maximum tree height. */
--	pr->registered_zones = devm_kzalloc_objs(dev, *pr->registered_zones,
--						 pr->num_zones);
--	if (!pr->registered_zones)
--		return -ENOMEM;
-+	pr->registered_zones = kcalloc(pr->num_zones,
-+				       sizeof(*pr->registered_zones),
-+				       GFP_KERNEL);
-+	if (!pr->registered_zones) {
-+		ret = -ENOMEM;
-+		goto err_put_root;
-+	}
- 
- 	INIT_LIST_HEAD(&pr->scmi_zones);
- 
-@@ -465,6 +494,7 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
- 
- 		spz->dev = dev;
- 		spz->ph = ph;
-+		spz->root = pr;
- 		spz->spzones = pr->spzones;
- 		INIT_LIST_HEAD(&spz->node);
- 		INIT_LIST_HEAD(&pr->registered_zones[i]);
-@@ -491,11 +521,17 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
- 	 */
- 	ret = scmi_zones_register(dev, pr);
- 	if (ret)
--		return ret;
-+		goto err_unregister;
- 
- 	dev_set_drvdata(dev, pr);
- 
- 	return ret;
-+
-+err_unregister:
-+	scmi_powercap_unregister_all_zones(pr);
-+err_put_root:
-+	kref_put(&pr->kref, scmi_powercap_root_release);
-+	return ret;
- }
- 
- static void scmi_powercap_remove(struct scmi_device *sdev)
-@@ -504,6 +540,7 @@ static void scmi_powercap_remove(struct scmi_device *sdev)
- 	struct scmi_powercap_root *pr = dev_get_drvdata(dev);
- 
- 	scmi_powercap_unregister_all_zones(pr);
-+	kref_put(&pr->kref, scmi_powercap_root_release);
- }
- 
- static const struct scmi_device_id scmi_id_table[] = {
--- 
+Cristian Marussi (5):
+  firmware: arm_scmi: Add SCMIv4.0 Powercap basic support
+  firmware: arm_scmi: Add SCMIv4.0 Powercap CAI and FCs support
+  firmware: arm_scmi: Add SCMIV4.0 Powercap notifications support
+  include: trace: Add new parameter to trace_scmi_fc_call
+  powercap: arm_scmi: Enable multiple constraints support
+
+Philip Radford (9):
+  powercap: arm_scmi: Manage zone memory outside devres
+  powercap: Add enable disable control-type
+  firmware: arm_scmi: Add an optional custom parameter to fastchannel
+    helpers
+  firmware: arm_scmi: Refactor powercap domain layout
+  firmware: arm_scmi: Extend powercap report to include MAI
+  firmware: arm_scmi: add Powercap MAI get/set support
+  powercap: arm_scmi: Create synthetic parent node for multi-instance
+  powercap: arm_scmi: Add get_power_uw to synthetic node
+  powercap: arm_scmi: Synthetic zone enable/disable
+
+ drivers/firmware/arm_scmi/driver.c    |   12 +-
+ drivers/firmware/arm_scmi/perf.c      |   16 +-
+ drivers/firmware/arm_scmi/powercap.c  | 1061 ++++++++++++++++++++-----
+ drivers/firmware/arm_scmi/protocols.h |    2 +-
+ drivers/powercap/arm_scmi_powercap.c  |  546 +++++++++++--
+ include/linux/scmi_protocol.h         |   99 ++-
+ include/trace/events/scmi.h           |   12 +-
+ 7 files changed, 1458 insertions(+), 290 deletions(-)
+
+--
 2.34.1
 
 
