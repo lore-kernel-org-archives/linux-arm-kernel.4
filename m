@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59978606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA4C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 08:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SumC1Y4c;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NdB1s9Xu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o7ml2UL+;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QifqRRVd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,59 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=l9x07graDWFbOYWFyR0g1HAt8ARJrB8EGjanviLnBzk=; b=SumC1Y4ctkTa/YanggTPqyhu/z
-	3omRxJn4yX91OskjNW5//RTbQiPWmIAUuI4rmZxAUpyarzRWFuAaW4Rkr1xxW6eEpe4uzfls6TWZ6
-	GXzcRg3H3zF7zZDK/T45/U+C/3Cz4BHYm/WM6OauOPG6e3lariDyz12e4+yjUFTo3OkCZ5OqW5+dJ
-	Rp3ey6N4EPnCFrE31dAoFVNYcqkb1J5Tp42HTNxdiznk7EEih2UPeWd/Dlhnu8bavTQdfcoZ+sWRq
-	8IBrIBjbFORrAf37B0Uxd7mmSC4zUFGy7PlpWN2vgqckZk1OhSEWKQfDkbgrrXf2AsXbrKgFem9Wi
-	5dTci8Rw==;
+	bh=WaI6XBVfz3fS2qN5XmgzU7xT9fil/ivhKjyiy4v2TlU=; b=o7ml2UL+qBYVZrvQ0+4rKZAF3h
+	uWkEqUzBRInoZPqt+eoEuEqfJu0yPQNgCcnR1+lgiSwvoxNoIza5AQ+uqZqfEO03/8cLZtmHAB6XM
+	7TDQthewrphRFVzMnBhU0/GI2cKZQMCBibpXIuFTqp6ZqJGNTUjUPejZPPDaa74WlLpwFsRoH+wHb
+	jJWCXDsubv5YCFUQkAobUZxcWdaejiS230cq1KK4PFCDu5Clrf2+b+IjOgE5loVqCfWpPkyvJBm+R
+	lBRTewH+yWAQ0wrCd0cu6LGTURsyS6p2VfKX6w04Mz0EJ9NO70u2ioyKISG/CSDJLKWqkDG9J0uRj
+	3FLP1gKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1QD-00000006gEI-0Kxw;
-	Mon, 14 Dec 2026 08:28:37 +0000
-Received: from out-218.mta0.migadu.com ([2001:41d0:1004:224b::da] helo=mta0.migadu.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1QA-00000006gDZ-01WM
+	id 1xd1QM-00000006gHY-0xRE;
+	Mon, 14 Dec 2026 08:28:46 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd1QI-00000006gFS-0t2k
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 08:28:35 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=4VeJ6G2G3QZ2JxIRQvtCmL0q52exanxwzxwIlaAnqdA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797236911; v=1; x=1797841711;
- b=NdB1s9XumS89OPBWarhKD670YvqSTpPFmHjn+vJqOb53Xb/UOdlvOapsTpoWpYTYWhpHL0Gl
- YssFrUXRzVboz/auDBiGoXbdlrST2A0ZpQ9xOX1QmwMdt20wrVu19xNGQSPtdi2A+bb+cTq/8sR
- ER4lbsqb5/Isfj2N8dZKVcxE=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 9454f55fcb4e0b5f;
-	Mon, 14 Dec 2026 08:28:30 +0000
-X-Mizu-Trace-ID: 9454f55fcb4e0b5f
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 16:28:12 +0800
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
-	Andrea della Porta <andrea.porta@suse.com>, Phil Elwell <phil@raspberrypi.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com, 
-	Jonathan Bell <jonathan@raspberrypi.com>
-Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
-Message-ID: <20261214155220.1137@ccyhp.duckdns.org>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-1-cheng-yang.chou@linux.dev>
- <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
+	Mon, 14 Dec 2026 08:28:44 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A56EA143D;
+	Mon, 14 Dec 2026 00:28:36 -0800 (PST)
+Received: from localhost (a085714.arm.com [10.164.19.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9CB5B3F86F;
+	Mon, 14 Dec 2026 00:28:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797236919; bh=6aVv4fOf2wJXD237Zyw2AvKpRbWQJe+j9AZLC5zqjPM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=QifqRRVdKR6MQ3rKmoT//Brm8vFOMjOKclVmNGxmEJt5qm3nwxEiPwB8e+dxVueZY
+	 nN+b9+18Yycy/6QK2YwO5g09pQqvzpDuhHm9hvcb9T5uv7EzB+SFwVgs+kgbNLWkSn
+	 BwExS9nFffj41Qxmoxvdbn2h/55ITsbTXYOBo8Ts=
+Date: Mon, 14 Dec 2026 13:58:36 +0530
+From: Anshuman Khandual <anshuman.khandual@arm.com>
+To: Jinjiang Tu <tujinjiang@huawei.com>
+Cc: ying.huang@linux.alibaba.com, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, david@kernel.org, liam@infradead.org, vbabka@kernel.org, 
+	rppt@kernel.org, mhocko@suse.com, akpm@linux-foundation.org, ryan.roberts@arm.com, 
+	andrew+kernel@donnellan.id.au, rmclure@linux.ibm.com, baolin.wang@linux.alibaba.com, 
+	kevin.brodsky@arm.com, tj@kernel.org, kas@kernel.org, linu.cherian@arm.com, 
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, wangkefeng.wang@huawei.com, 
+	sunnanyong@huawei.com
+Subject: Re: [PATCH] mm: fix excessive TLB flush for spurious PMD faults
+Message-ID: <mpbznkmqz5hmmpn53ihuh2v4zbxvlt7qcfz62u2op2uojsfz2p@h2ha3ezh4jni>
+References: <20261214064307.465223-1-tujinjiang@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
+In-Reply-To: <20261214064307.465223-1-tujinjiang@huawei.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_002834_435512_B5E6589E 
-X-CRM114-Status: GOOD (  30.08  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_002842_590985_F2599A20 
+X-CRM114-Status: GOOD (  20.23  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,221 +73,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stefan,
-
-On Sun, Dec 13, 2026 at 09:16:59PM +0100, Stefan Wahren wrote:
-[...]
-> > +++ b/Documentation/hwmon/rp1-adc.rst
-> > @@ -0,0 +1,35 @@
-> > +.. SPDX-License-Identifier: GPL-2.0
-> > +
-> > +Kernel driver rp1-adc
-> > +=====================
-> > +
-> > +Supported chips:
-> > +
-> > +  * Raspberry Pi RP1 (on the Raspberry Pi 5)
-> > +
-> > +    Prefix: 'rp1_adc'
-> > +
-> > +    Datasheet: https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf
-> > +
-> > +Authors:
-> > +
-> > +  - Phil Elwell <phil@raspberrypi.com>
-> > +  - Stanimir Varbanov <svarbanov@suse.de>
-> > +
-> > +Description
-> > +-----------
-> > +
-> > +The RP1 I/O controller contains a successive-approximation ADC with 12-bit
-> > +resolution (ENOB 9.5 bits) at 500 kSPS. It has four external inputs and an
-> > +internal temperature sensor. Each reading starts a single conversion, scaled
-> > +by the voltage of the vref supply.
-> > +
-> > +Sysfs entries
-> > +-------------
-> > +
-> > +======================= ======================================================
-> > +in[0-3]_input		Voltage of ADC input ain0 to ain3 in millivolts
-> > +in[0-3]_label		"ain0" to "ain3"
-> It would be nice to document somewhere if and to which signal ain0 ... 3 is
-> connected on a Raspberry Pi 5.
-
-Well, i couldn't find this in any public document. On my rpi5, ain0 and
-ain1 read steady values (about 1.47V and 2.59V), and ain2 and ain3 drift
-as if they were not connected.
-
-Phil, or other rpi folks, do you know what ain0 and ain1 are connected
-to? If that can be shared, i will add it to doc, thanks.
-
-[...]
-> > @@ -0,0 +1,243 @@
-> > +// SPDX-License-Identifier: GPL-2.0+
-> > +/*
-> > + * Driver for the RP1 ADC and temperature sensor
-> > + *
-> > + * Copyright (C) 2023 Raspberry Pi Ltd.
-> > + * Copyright (c) 2025, SUSE.
-> nit: please decide for one variant of (C)
-
-Ack, will use (C) for both in v3.
-
-> > + */
-> > +
-> > +#include <linux/clk.h>
-> > +#include <linux/err.h>
-> > +#include <linux/hwmon.h>
-> > +#include <linux/io.h>
-> > +#include <linux/iopoll.h>
-> > +#include <linux/math64.h>
-> > +#include <linux/mod_devicetable.h>
-> > +#include <linux/module.h>
-> > +#include <linux/platform_device.h>
-> > +#include <linux/pm.h>
-> > +#include <linux/regulator/consumer.h>
-> > +
-> > +#define RP1_ADC_CS			0x00
-> > +#define RP1_ADC_RESULT			0x04
-> > +#define RP1_ADC_INTE			0x18
-> > +
-> > +#define RP1_ADC_RWTYPE_SET		0x2000
-> > +#define RP1_ADC_RWTYPE_CLR		0x3000
-> > +
-> > +#define RP1_ADC_CS_AINSEL_MASK		0x7
-> > +#define RP1_ADC_CS_AINSEL_SHIFT		12
-> > +#define RP1_ADC_CS_ERR_STICKY		0x400
-> > +#define RP1_ADC_CS_ERR			0x200
-> > +#define RP1_ADC_CS_READY		0x100
-> > +#define RP1_ADC_CS_START_ONCE		0x4
-> > +#define RP1_ADC_CS_TS_EN		0x2
-> > +#define RP1_ADC_CS_EN			0x1
-> nit: these 6 defines looks like bits and the BIT( .. ) would make it easier
-> to read
-
-Ack.
-
-> > +
-> > +#define RP1_ADC_TEMP_CHAN		4
-> > +#define RP1_ADC_RAW_MAX			0xfff
-> > +
-> > +struct rp1_adc_data {
-> > +	void __iomem		*base;
-> > +	struct clk		*clk;
-> > +	int			vref_mv;
-> > +};
-> > +
-> > +static int rp1_adc_read(struct rp1_adc_data *rp1, int channel, int *mv)
-> > +{
-> > +	u32 regval;
-> > +	int ret;
-> > +
-> > +	writel(RP1_ADC_CS_AINSEL_MASK << RP1_ADC_CS_AINSEL_SHIFT,
-> > +	       rp1->base + RP1_ADC_RWTYPE_CLR + RP1_ADC_CS);
-> > +	writel(channel << RP1_ADC_CS_AINSEL_SHIFT,
-> > +	       rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> > +	writel(RP1_ADC_CS_START_ONCE,
-> > +	       rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> > +
-> > +	ret = readl_poll_timeout(rp1->base + RP1_ADC_CS, regval,
-> > +				 regval & RP1_ADC_CS_READY, 10, 1000);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	/* Asserted if the completed conversion had a convergence error */
-> > +	if (readl(rp1->base + RP1_ADC_CS) & RP1_ADC_CS_ERR)
-> > +		return -EIO;
-> > +
-> > +	regval = readl(rp1->base + RP1_ADC_RESULT);
-> > +	*mv = rp1->vref_mv * regval / RP1_ADC_RAW_MAX;
-> Is it safe to use the whole 32 bit regval? No masking with RP1_ADC_RAW_MAX
-> necessary?
-
-The result is in bits 11:0. The upper bits read as 0 on my board, but
-nothing documents them, so i'll just mask the value.
-
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +static int rp1_adc_read_temp(struct rp1_adc_data *rp1, long *val)
-> > +{
-> > +	int ret, mv;
-> > +
-> > +	writel(RP1_ADC_CS_TS_EN, rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> This looks like enabling the temperature sensor for every read operation.
+On Mon, Dec 14, 2026 at 02:43:07PM +0800, Jinjiang Tu wrote:
+> On arm64, flush_tlb_fix_spurious_fault_pmd() is meant to flush the TLB for
+> the PMD containing vmf->address, but it may actually flush the TLB of the
+> nearby PMD as well.
 > 
-> So we cannot move this into rp1_adc_hw_init(), rp1_adc_resume(), ...?
+> vmf->address is guaranteed to be PAGE-aligned, but not necessarily
+> PMD-aligned. flush_tlb_fix_spurious_fault_pmd() flushes
+> [address, address + PMD_SIZE) with PMD_SIZE stride. __flush_tlb_range()
+> rounds the start down and rounds the end up to the stride, so the flush
+> covers two PMDs whenever the address is not PMD-aligned.
 > 
+> Pass vmf->address & PMD_MASK to flush_tlb_fix_spurious_fault_pmd() instead,
+> so the flush covers only the PMD that contains the faulting address.
+> 
+> Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
+> Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
+> ---
+>  arch/arm64/include/asm/pgtable.h | 2 +-
+>  mm/memory.c                      | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> index a474c9fb485a..5e2abdb2f370 100644
+> --- a/arch/arm64/include/asm/pgtable.h
+> +++ b/arch/arm64/include/asm/pgtable.h
+> @@ -104,7 +104,7 @@ static inline void arch_leave_lazy_mmu_mode(void)
+>  	__flush_tlb_page(vma, address, TLBF_NOBROADCAST | TLBF_NONOTIFY)
+>  
+>  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
+> -	__flush_tlb_range(vma, address, address + PMD_SIZE, PMD_SIZE, 2,	\
+> +	__flush_tlb_range(vma, address, (address) + PMD_SIZE, PMD_SIZE, 2,	\
 
-Ah, thanks for pointing it out. We can. Nothing clears TS_EN after a
-temperature read, so the sensor stays on from then on anyway. I'll fix
-this in v3.
+What is achieved with this change if the caller has already ensured
+to pass down a PMD aligned address ?
 
-[...]
-> > +static int rp1_adc_probe(struct platform_device *pdev)
-> > +{
-> > +	struct device *dev = &pdev->dev;
-> > +	struct rp1_adc_data *rp1;
-> > +	struct device *hwmon;
-> > +	int ret;
-> > +
-> > +	rp1 = devm_kzalloc(dev, sizeof(*rp1), GFP_KERNEL);
-> > +	if (!rp1)
-> > +		return -ENOMEM;
-> > +
-> > +	rp1->base = devm_platform_ioremap_resource(pdev, 0);
-> > +	if (IS_ERR(rp1->base))
-> > +		return PTR_ERR(rp1->base);
-> > +
-> > +	rp1->clk = devm_clk_get_enabled(dev, NULL);
-> > +	if (IS_ERR(rp1->clk))
-> > +		return dev_err_probe(dev, PTR_ERR(rp1->clk), "can't get clock\n");
-> > +
-> > +	ret = clk_set_rate(rp1->clk, 50000000);
-> > +	if (ret)
-> > +		return dev_err_probe(dev, ret, "can't set clock rate\n");
-> > +
-> > +	ret = devm_regulator_get_enable_read_voltage(dev, "vref");
-> > +	if (ret < 0)
-> > +		return dev_err_probe(dev, ret, "can't get vref voltage\n");
-> > +
-> > +	rp1->vref_mv = DIV_ROUND_CLOSEST(ret, 1000);
-> > +
-> > +	platform_set_drvdata(pdev, rp1);
-> > +
-> > +	rp1_adc_hw_init(rp1);
-> > +
-> > +	hwmon = devm_hwmon_device_register_with_info(dev, "rp1_adc", rp1,
-> > +						     &rp1_adc_chip_info, NULL);
-> > +	return PTR_ERR_OR_ZERO(hwmon);
-> > +}
-> > +
-> > +static int rp1_adc_suspend(struct device *dev)
-> > +{
-> > +	struct rp1_adc_data *rp1 = dev_get_drvdata(dev);
-> > +
-> > +	clk_disable_unprepare(rp1->clk);
-> Shouldn't we disable the regulator here?
-
-vref is a fixed regulator that is always on, so disabling it wouldn't
-change anything. But as Sashiko pointed out [1], the ADC and the
-temperature sensor stay powered in suspend. In v3, suspend will clear
-CS.EN and CS.TS_EN before it gates the clock, and unbind will do the
-same.
-
-[1] https://lore.kernel.org/all/sashiko-outbox-267092@kernel.org/
-
-Thanks.
-
--- 
-Cheers,
-Cheng-Yang
+>  			  TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
+>  
+>  #ifdef CONFIG_ARM64_PA_BITS_52
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 7d09749c2676..981265266eaa 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -6625,7 +6625,7 @@ static void fix_spurious_fault(struct vm_fault *vmf,
+>  			flush_tlb_fix_spurious_fault(vmf->vma, vmf->address,
+>  						     vmf->pte);
+>  		else
+> -			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address,
+> +			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address & PMD_MASK,
+>  							 vmf->pmd);
+>  	}
+>  }
+> -- 
+> 2.43.0
+> 
+> 
 
