@@ -2,117 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D16606A697
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917BD606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 21:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=adXUfzgs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxOSfJRW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nRRQLN4n;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na820MG3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4PHfM+Nfnb4nX6Ihz4ePVln6sINoDIDLC6apVfnBC88=; b=adXUfzgsW0gH8s
-	RPxuHCRjr7wYMtSHyXDwHVc+N/bYNu1zZseor8cSTgD2SgeLeRm3jxiVP8d6hOIhKilsgFZOYgp0k
-	PL7cdhro3YNMGUe27tlB/usOlVQpnrllWc4DW6IWxHAbkbhWnb+5QDuX7VJh/JRLhPlB3Ziy2zJBS
-	7i/5XLu2ODRWheuMUxzCJk9rmTHGfOQHvqcXr2jwLAlwDbHAhc4VslzMJBUGG7AORYBBWJ5i6rmU4
-	sSAMZil1HTIu3peMK0vtj8B7OVVo+Tb3D8hkT9obYLE8D8JwrON74/EowRoEH60daCEL7Ga4X+zcg
-	FXwWGAoYCbbpJlCy1f0A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=lVrG54RfKE+X+h+C0RicWBDAlwYL5hPW9FOPC3sIXYQ=; b=nRRQLN4n8hhdcQPqacmjfNby0C
+	P3Z5A1zhFBdcH+rMVYA5A8ngWA4xQdHsXOXAAmC8iCs77fLljMazLl01Agk02f9Hc2f6Jqjzu3F9q
+	05ajOTXNoTuZQsgZ4OS1O6OK0iyqwg1ClmQnyHsEmmSFR4lveXv+niuUJEKdehmOanpySeUd/FWEO
+	tygBP5ws3REsMOxT6GawACJOulMUrfmq5F1ZMMeYf2NesCLf5Y3hJrSx4Wc/q1dWLm0bHvq8WCT7o
+	KNx1yDk+sxo6OSQntWvkqM8YsHHS10cokMAWZlnYi/8R4Wp2v8GEaZWtCqI/GXuzIzAzWywAj86d4
+	NlJNPEqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDl3-00000008zHK-0iMc;
-	Mon, 14 Dec 2026 21:38:57 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdDtm-00000008zy8-07I3;
+	Mon, 14 Dec 2026 21:47:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDl2-00000008zHC-0p7M
+	id 1xdDtk-00000008zxq-0Q02
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 21:38:56 +0000
+	Mon, 14 Dec 2026 21:47:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 409FE61194;
-	Mon, 14 Dec 2026 21:38:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792561F00936;
-	Mon, 14 Dec 2026 21:38:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 46843611AC;
+	Mon, 14 Dec 2026 21:47:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19B6A1F00936;
+	Mon, 14 Dec 2026 21:47:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284335;
-	bh=4PHfM+Nfnb4nX6Ihz4ePVln6sINoDIDLC6apVfnBC88=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZxOSfJRW4HbQfIClAxAozJiP/aNVx/By4Rq16COCDF3IQmKrhPfolq8VHF0UuyvOI
-	 /OJEzu5j+gUKZf6/2yAem9uboDaNQ8tPwhVGktuuIs+RWwg9PfMyrcGuUQi6C/0BRo
-	 Yu6C9QS7cTNFAoB+cmw/dyugiLaFfybWqaQ4PWOI3hMSVcBwAQPrkIP0sgH8yZZiw1
-	 u/OgCvWNXSMo7l6SDF7088YdU4HtIYIGtuLkJH32wRi0B3DzSWkHBNgCImuIhCu5+k
-	 c4dDNA0lu//EAMhv2Dlv5CMU6MQYZuhtDyYCGh4FvH3LyPGwkwJ56MqhlnpU0o6ehz
-	 8z2XEbIUFM4NQ==
-Message-ID: <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
-Date: Mon, 14 Dec 2026 22:38:47 +0100
+	s=k20260515; t=1797284875;
+	bh=lVrG54RfKE+X+h+C0RicWBDAlwYL5hPW9FOPC3sIXYQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Na820MG3xrjAnQ92DA43eEEbLuELJOqyLNWVeEoDVAkOn3UWKZxr2uiUbZQBntbeJ
+	 2/P0Jqns9aAF7awO9fWZMJck1G2153a184hpkgsLVwS3HkYydN5kk8x0volvtsGuHN
+	 yWczJmsyGTD8g0g4kt9Jp8HuaFcxoq4QAGqhdm++8UT53XeeR0vgi3YvPlWDlkXsBI
+	 4e9ZX2IDkWzJMfvI0OzopChswi5wnIOsPNA/JxukrQDCLg6imzFiaJKlKNMn2nvDVJ
+	 56XzxXkC7ZrzcYfUx0JNZ6KvAogDeM19R1Qesu6ewCXF1pjK65VceBFfWHou7GCswR
+	 ewUisCDJDgzLg==
+Date: Mon, 14 Dec 2026 13:47:52 -0800
+From: Josh Poimboeuf <jpoimboe@kernel.org>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: x86@kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>, 
+	Eric Biggers <ebiggers@kernel.org>, linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
+	Song Liu <song@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	Mark Rutland <mark.rutland@arm.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Nicolas Schier <nsc@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Message-ID: <ayBjHKUNVUlqKaEn@jpoimboe>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+ <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+ <ayBGqsQXvSn9X1B_@jpoimboe>
+ <d2b3a383-4a9e-4258-be9a-19e8fb3443f4@app.fastmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 01/14] mm/migrate_device: flush the TLB before dropping
- the PTL to split a folio
-To: Ryan Roberts <ryan.roberts@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-2-ryan.roberts@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261214164156.176202-2-ryan.roberts@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <d2b3a383-4a9e-4258-be9a-19e8fb3443f4@app.fastmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,113 +77,91 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 17:41, Ryan Roberts wrote:
-> migrate_vma_collect_pmd() replaces present PTEs with migration entries
-> and batches the TLB flush across the PTEs it collects. Normally it
-> flushes before releasing the page-table lock. If the walk encounters a
-> large folio, however, it drops the lock to split that folio while a
-> flush for earlier PTEs can still be outstanding.
+On Mon, Dec 14, 2026 at 10:05:43PM +0100, Ard Biesheuvel wrote:
 > 
-> A concurrent zap can clear one of those migration entries without
-> waiting for the locked source folio. Since the entry is non-present,
-> clearing it does not itself require a TLB flush. A subsequent fault can
-> then map a different page at the same address while another CPU can
-> still read from the old page through its cached translation. This
-> effectively breaks coherency and applies to at least x86 and arm64,
-> (presumably all architectures are affected). Additionally, on arm64,
-> installing the new mapping can also violate the architecture's
-> break-before-make requirements.
 > 
-> Flush the collected range under the PTL before dropping it in either
-> split path, as the normal exit already does. This ensures that a zap
-> taking the same lock can remove a migration entry only after the old
-> translation has been invalidated. On retry, start a new batch at the
-> address of the folio that required splitting.
+> On Mon, 14 Dec 2026, at 21:50, Josh Poimboeuf wrote:
+> > On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
+> >> (cc the other libcrypto co-maintainers)
+> >> 
+> >> Full thread for this patch starts at
+> >> 3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
+> >> 
+> >> On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
+> >> > Data embedded in .text pollutes i-cache and confuses objtool and other
+> >> > tools that try to disassemble it.  Move it to .rodata.
+> >> >
+> >> 
+> >> I agree with the patch in principle but this justification is bogus.
+> >> 
+> >> The data object in question is 64-byte aligned, so it never shares an
+> >> I-cache line with actual code.
+> >> 
+> >> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
+> >> that mark code and data regions in executable sections. Teaching
+> >> objtool to parse those seems like a more future proof approach here,
+> >
+> > In fact, patch 15 already does that (so technically this one isn't
+> > needed I believe)
+> >
 > 
-> CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
-> ========================   ======================   ====================
->                                                     VA -> A cached
-> migrate_vma_collect_pmd()
->   Replace PTE for A with
->   a migration entry.
->   Drop PTL to split a
->   later folio. TLB flush
->   for VA still pending.
->                            madvise(MADV_DONTNEED)
->                              zap_nonpresent_ptes()
->                              Clear migration entry.
->                            Subsequent access faults:
->                              do_anonymous_page()
->                              Map VA -> B.
->                                                     Load VA using stale
->                                                     translation VA -> A.
->   Flush collected range.
+> We'd still need to update this code to actually emit the mapping
+> symbols, no?
+
+The assemblers seem to insert them automatically:
+
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     1: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    2 $x
+     2: 0000000000000e40     0 NOTYPE  LOCAL  DEFAULT    2 $d
+     3: 0000000000000f90     0 NOTYPE  LOCAL  DEFAULT    2 $x
+     4: 0000000000000000  3620 FUNC    GLOBAL DEFAULT    2 sha256_block_data_order
+     5: 0000000000000f90  3328 FUNC    GLOBAL DEFAULT    2 sha256_block_neon
+     ...
+
+> >> rather than tweaking the code to placate the tool (which is something
+> >> we should really stop doing imho).
+> >
+> > This was not "placating the tool", this was intended to improve the code
+> > (bogus as the justification may have been).
+> >
 > 
-> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-> ---
->  mm/migrate_device.c | 28 ++++++++++++----------------
->  1 file changed, 12 insertions(+), 16 deletions(-)
+> Fair enough.
 > 
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index c2c5dbe603d8..dd03f6a6f667 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
->  
->  		if (ret == -EAGAIN)
->  			goto again;
-> -		if (ret == 0) {
-> -			if (unmapped)
-> -				flush_tlb_range(walk->vma, start, end);
-> +		if (ret == 0)
->  			return 0;
-> -		}
->  	}
->  
-> -	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
-> +	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
->  	if (!ptep)
->  		goto again;
->  	lazy_mmu_mode_enable();
-> -	ptep += (addr - start) / PAGE_SIZE;
-> +	start = addr;
-> +	unmapped = 0;
->  
->  	for (; addr < end; addr += PAGE_SIZE, ptep++) {
->  		struct dev_pagemap *pgmap;
-> @@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
->  				if (folio != fault_folio)
->  					folio_get(folio);
->  				lazy_mmu_mode_disable();
+> >> However, I do agree that explicitly putting data in a code section
+> >> like this driver does is something that should be avoided, for the
+> >> mere reason that it does not *need* to be there (and who knows
+> >> which instructions those SHA constants disassemble to).
+> >> 
+> >> As Will points out, touching the perlasm we incorporate from
+> >> OpenSSL/Cryptogams is best avoided in general, but there is prior
+> >> art for tweaks such as this one, so I don't think that is a
+> >> showstopper here.
+> >> 
+> >> Given that this code is incorporated into the same module that
+> >> carries the generic fallback (since the SHA-2 instructions are
+> >> optional in the architecture), we might just as well replace
+> >> those references with sha256_K[]/sha512_K[] (assuming Eric is on
+> >> board with that) and move the #ifndef __KERNEL__ to the module's
+> >> own tables are omitted from the build.
+> >
+> > This code expects the data to be NULL-terminated, so unless we tweak the
+> > perlasm algorithms, we'd need to change sha256_K[] and sha512_K[] to be
+> > NULL-terminated (which should be fine AFAICT).
+> >
+> 
+> I'd completely missed that, tbh.
 
-I have a very similar fix pending here. I don't have the hung above.
-
-In my variant, I set "unmapped = 0;" whenever we flushed the TLB, so we can skip
-the flush_tlb_range() later.
-
-> +				/* A zap and refault can replace our entries after unlock. */
-
-And here (and below) I have:
-
-+                               /*
-+                                * Once we drop the PTL, the migration entries
-+                                * can get zapped without a TLB flush.
-+                                */
-
-(I think this is clearer)
+Assuming this patch turns out not to be needed, I'll just drop it from
+the series altogether, though I can post it separately if you think it's
+worthwhile.
 
 -- 
-Cheers,
-
-David
+Josh
 
