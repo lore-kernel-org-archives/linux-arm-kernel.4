@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDA9606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F60606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 09:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YExlXvjI;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cLl99j4/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NKizLVWR;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EKmY0MT8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vp8jwaODIK+8qhIKLGB61ggyvYwYk6mjKIARqzpRwCc=; b=YExlXvjIOiVyvY
-	nMbLsVoxOelYFhAXhl+CC3l2UOO9A2xv0iZmGTmssnhmSCA248xA1WqOKG7e1/VRetG41wXhEPyFc
-	oWAwUHjIWJ77dqLsH0rdac5jBQcqSStpuYY5EQB5it0G9AwYOJNLN36bMcqCcvlozuwjd+1/qh/jy
-	g6rskf8kZRdBf8MwTXt9lWAi+xTXoc7JCFX/PslLuC1wOA1Bc56l2cJdFa1LL4Wupg3VjZfasmq/P
-	oyUKpLiCuZhTc87G3xAY7dnKxUX/79/xvq15YbdfAoquB6XRL2omxHhzW30+FRR77PvVH/RGitRT5
-	j7o1ZyQhW3QCfrsDBqrg==;
+	List-Owner; bh=qeTTpHSSkARadUO2+z1JMLrvak5KitEuBdn4GWpOiDg=; b=NKizLVWRHRELZa
+	TTnrgiLb4DvCfdfFLBwppilIm8mck3bAol+RP0dyJ93iZXEQxqB1rIoaqCuFuu9mZKubWOU+P/YaF
+	azJNIx6AMdDiy6/5uE/x4+1sGRha9662R3pP78a0YMhO0JguOcdznszj8KzeN0kaFqOQIF5mLdcOe
+	mp40I8HIRUZ26fKa6uqy648W7sh9IhMXu+aFfELH8E1mrXVoufnW/lUfNXvPfHSVLnN0l7530NXgT
+	/cKQsUj9k9thJhOeinToWwZUf7C3l72Xsw7G0zrj1gnZRBU4wnFpj5KuBbVRdJbd+7jU6AF81pl1F
+	MhASIlozPIKfF/wgBp6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Uv-00000006x8h-08e3;
-	Mon, 14 Dec 2026 09:37:33 +0000
-Received: from out-239.mta0.migadu.com ([2001:41d0:1004:224b::ef] helo=mta0.migadu.com)
+	id 1xd2VJ-00000006xUU-1LwP;
+	Mon, 14 Dec 2026 09:37:57 +0000
+Received: from out-187.mta1.migadu.com ([2001:41d0:203:375::bb] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2Ul-00000006wz6-22Ku
+	id 1xd2Uo-00000006x2U-3DAf
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 09:37:28 +0000
+	Mon, 14 Dec 2026 09:37:32 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=BuCdPr3KVJHf7hdjdBEbGdTyjAdpU40/WSFy8q/e4/I=;
+DKIM-Signature: a=rsa-sha256; bh=P0XYbwfvDQN0U0rdaKlXEnFpVvmptjSuL9MDTp4WlIA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797241040; v=1; x=1797845840;
- b=cLl99j4/lZfqQD3d17Uo5e0b0KQypPpkvSUuENScPqPqIQstlkIoD//ls6wCx44XHOfixEYa
- mdG4zWDg4q+bdEVHUpxcb2Hv3cqGuIOMCdcgp753+iSJys7kNjXMwfxOTyZAfKpITubm3yZOon5
- GIgBq618rDxsDfQNXLif9zFA=
+ t=1797241044; v=1; x=1797845844;
+ b=EKmY0MT8Hp2Ci12mPYv79LDJJY5f3QxYvdKWf7u9TXQiVrGJrgwAlAwTIJDoLsCXDQX5UMOi
+ tL4dW5C0tmynoxYnbjyrx8nZwgHyxzVsHmnah+/v8QlasmvLEqMdpRNtbFGJ7X/a6KFb8DzwFZh
+ ZhqGloB2NUsf7ak+di1OJz8E=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id c31a939ced2d9d82;
-	Mon, 14 Dec 2026 09:37:20 +0000
-X-Mizu-Trace-ID: c31a939ced2d9d82
+Received: by smtp.migadu.com with ESMTPS id c6f3cb4205048d31;
+	Mon, 14 Dec 2026 09:37:23 +0000
+X-Mizu-Trace-ID: c6f3cb4205048d31
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 11/18] KVM: arm64: selftests: Add pkvm_id_regs register and trap test
-Date: Mon, 14 Dec 2026 09:36:17 +0000
-Message-ID: <20261214093625.3652669-12-fuad.tabba@linux.dev>
+Subject: [PATCH v4 14/18] KVM: arm64: selftests: Add pkvm_isolation host-access test
+Date: Mon, 14 Dec 2026 09:36:20 +0000
+Message-ID: <20261214093625.3652669-15-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
@@ -73,8 +73,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_013723_975879_AEF5A272 
-X-CRM114-Status: GOOD (  19.69  )
+X-CRM114-CacheID: sfid-20261214_013727_070478_A101109D 
+X-CRM114-Status: GOOD (  20.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,338 +94,271 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pKVM gives a protected guest its own view of the ID registers, hiding
-the features it doesn't support. The registers of a hidden feature
-UNDEF.
+The host keeps its userspace mapping of a protected guest's memory, but
+can't reach the data through it. The host kernel's copy_to_user() and
+copy_from_user() on the mapping fail. When the host kernel pins a page
+and accesses it through its own mapping, as process_vm_readv() does,
+EL2 zeroes and reclaims the page, and the guest loses it.
 
-Test that view and the UNDEFs from the guest, the registers EL2
-emulates with fixed values, and the breakpoint and watchpoint
-registers. The PtrAuth and SVE cases skip on a system without the
-feature.
+Test these, and that MADV_DONTNEED and munmap() leave the guest's pages
+pinned and accounted, and that a non-protected VM backed by the same
+memory can't fault them in.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/pkvm_id_regs.c        | 299 ++++++++++++++++++
- 2 files changed, 300 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+ .../selftests/kvm/arm64/pkvm_isolation.c      | 231 ++++++++++++++++++
+ 2 files changed, 232 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_isolation.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index c41be01a2f27d..48df45b670ad6 100644
+index 2bd18282de15a..e607e7c5f22c3 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -191,6 +191,7 @@ TEST_GEN_PROGS_arm64 += arm64/external_aborts
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
+@@ -193,6 +193,7 @@ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
  TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_irq
++TEST_GEN_PROGS_arm64 += arm64/pkvm_isolation
  TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
  TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
  TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_isolation.c b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
 new file mode 100644
-index 0000000000000..2272ae24d7027
+index 0000000000000..8ee92ea5c22ae
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-@@ -0,0 +1,299 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+@@ -0,0 +1,231 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_id_regs - the ID registers a protected VM sees, and which of its
-+ * register accesses UNDEF.
++ * pkvm_isolation - what the host can and can't do with a protected VM's memory.
 + *
-+ * Copyright (C) 2025 Google LLC
++ * Copyright (C) 2026 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
 +
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
++#include <errno.h>
++#include <sys/mman.h>
++#include <sys/uio.h>
++#include <unistd.h>
 +
-+#include "gic_v3.h"
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+/* vCPU 0's MPIDR: Aff0=0, bit31=1, MT=0. */
-+#define MPIDR_VCPU0	0x80000000UL
++#define DATA_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
++#define DATA_GPA	BIT_ULL(30)
++#define DATA_PAGES	16
++#define DATA_SIZE	((size_t)DATA_PAGES * MIN_PAGE_SIZE)
 +
-+/* Hidden fields with a non-zero Not-Implemented encoding. */
-+#define PVM_ID_AA64DFR0_NI	(					\
-+	SYS_FIELD_PREP_ENUM(ID_AA64DFR0_EL1, DoubleLock, NI) |		\
-+	SYS_FIELD_PREP_ENUM(ID_AA64DFR0_EL1, MTPMU, NI))
-+#define PVM_ID_AA64MMFR4_NI	SYS_FIELD_PREP_ENUM(ID_AA64MMFR4_EL1, E2H0, NI)
++#define GUEST_VAL	0x0badf00ddeadbeefUL
++#define HOST_VAL	0x0123456789abcdefUL
 +
-+/* What self-hosted debug exposes: DebugVer and the breakpoint, watchpoint and CTX counts. */
-+#define PVM_ID_AA64DFR0_DEBUG	(ID_AA64DFR0_EL1_DebugVer_MASK | ID_AA64DFR0_EL1_BRPs_MASK | \
-+				 ID_AA64DFR0_EL1_WRPs_MASK | ID_AA64DFR0_EL1_CTX_CMPs_MASK)
-+
-+/* Breakpoint and watchpoint 0 controls with E clear: every byte, EL1, loads and stores. */
-+#define DBGBCR_VAL	((0xfUL << 5) | (1UL << 1))
-+#define DBGWCR_VAL	((0xffUL << 5) | (3UL << 3) | (1UL << 1))
-+
-+extern unsigned char brk_insn;
-+
-+static volatile bool undef_expected, undef_seen;
-+static volatile u64 brk_pc;
-+
-+/* An UNDEF outside GUEST_ASSERT_UNDEF() fails the test. */
-+static void undef_handler(struct ex_regs *regs)
++static volatile u64 *page_va(int idx)
 +{
-+	GUEST_ASSERT(undef_expected);
-+	undef_seen = true;
-+	regs->pc += 4;
++	return (volatile u64 *)(DATA_GPA + (u64)idx * MIN_PAGE_SIZE);
 +}
 +
-+static void brk_handler(struct ex_regs *regs)
++/* The host acts on the guest's memory at the sync, then the guest checks it. */
++static void guest_code(void)
 +{
-+	brk_pc = regs->pc;
-+	regs->pc += 4;
-+}
++	int i;
 +
-+/* @expr must make the guest take an UNDEF (EC_UNKNOWN). */
-+#define GUEST_ASSERT_UNDEF(expr) do {	\
-+	undef_seen = false;		\
-+	undef_expected = true;		\
-+	expr;				\
-+	undef_expected = false;		\
-+	GUEST_ASSERT(undef_seen);	\
-+} while (0)
-+
-+#define GUEST_ASSERT_RW_MASK(reg, pattern, mask) do {		\
-+	u64 __saved = read_sysreg_s(reg);			\
-+								\
-+	write_sysreg_s(pattern, reg);				\
-+	GUEST_ASSERT_EQ(read_sysreg_s(reg) & (mask), pattern);	\
-+	write_sysreg_s(__saved, reg);				\
-+} while (0)
-+
-+#define GUEST_ASSERT_RW(reg, pattern)	GUEST_ASSERT_RW_MASK(reg, pattern, ~0UL)
-+
-+static void assert_aarch32_id_raz(void)
-+{
-+	/* AArch32 is unsupported for protected guests, so its ID registers read 0. */
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_PFR0_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_PFR1_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_DFR0_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AFR0_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR0_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR1_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR2_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR3_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR0_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR1_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR2_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR3_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR4_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR5_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR4_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR6_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_MVFR0_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_MVFR1_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_MVFR2_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(sys_reg(3, 0, 0, 3, 3)), 0);	/* unallocated */
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_PFR2_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_DFR1_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR5_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(sys_reg(3, 0, 0, 3, 7)), 0);	/* unallocated */
-+}
-+
-+static void assert_id_regs(void)
-+{
-+	u64 pfr0 = read_sysreg_s(SYS_ID_AA64PFR0_EL1);
-+	u64 pfr1 = read_sysreg_s(SYS_ID_AA64PFR1_EL1);
-+	u64 dfr0 = read_sysreg_s(SYS_ID_AA64DFR0_EL1);
-+	u64 debugver = SYS_FIELD_GET(ID_AA64DFR0_EL1, DebugVer, dfr0);
-+	u64 brps = SYS_FIELD_GET(ID_AA64DFR0_EL1, BRPs, dfr0);
-+	u64 mmfr4;
-+
-+	/* Self-hosted debug: at most v8.8, and at least two breakpoints and two watchpoints. */
-+	GUEST_ASSERT_EQ(dfr0 & ~PVM_ID_AA64DFR0_DEBUG, PVM_ID_AA64DFR0_NI);
-+	GUEST_ASSERT(debugver >= ID_AA64DFR0_EL1_DebugVer_IMP);
-+	GUEST_ASSERT(debugver <= ID_AA64DFR0_EL1_DebugVer_V8P8);
-+	GUEST_ASSERT(brps >= 1);
-+	GUEST_ASSERT(SYS_FIELD_GET(ID_AA64DFR0_EL1, WRPs, dfr0) >= 1);
-+	GUEST_ASSERT(SYS_FIELD_GET(ID_AA64DFR0_EL1, CTX_CMPs, dfr0) <= brps);
-+
-+	/* SVE, ZFR0 and PtrAuth read 0 without their vCPU features. */
-+	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR0_EL1, SVE, pfr0), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ZFR0_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR1_EL1) &
-+			(ID_AA64ISAR1_EL1_APA_MASK | ID_AA64ISAR1_EL1_API_MASK |
-+			 ID_AA64ISAR1_EL1_GPA_MASK | ID_AA64ISAR1_EL1_GPI_MASK), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
-+			(ID_AA64ISAR2_EL1_APA3_MASK | ID_AA64ISAR2_EL1_GPA3_MASK), 0);
-+
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64DFR1_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR0_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR1_EL1), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64SMFR0_EL1), 0);
-+	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, pfr1), 0);
-+	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, pfr1), 0);
-+	/* Without FEAT_FGT, HCR_EL2.TID3 isn't required to trap an unimplemented ID register. */
-+	mmfr4 = read_sysreg_s(SYS_ID_AA64MMFR4_EL1);
-+	__GUEST_ASSERT(mmfr4 == PVM_ID_AA64MMFR4_NI || !mmfr4, "ID_AA64MMFR4_EL1 0x%lx", mmfr4);
-+
-+	assert_aarch32_id_raz();
-+}
-+
-+/* LBN and LBNX read back UNKNOWN when a breakpoint or watchpoint isn't linked. */
-+#define DBG_UNLINKED_UNKNOWN	(GENMASK_ULL(31, 30) | GENMASK_ULL(19, 16))
-+
-+static void assert_debug_regs(void)
-+{
-+	u64 addr = (u64)&brk_insn;
-+
-+	GUEST_ASSERT_RW(SYS_DBGBVRn_EL1(0), addr);
-+	GUEST_ASSERT_RW_MASK(SYS_DBGBCRn_EL1(0), DBGBCR_VAL, ~DBG_UNLINKED_UNKNOWN);
-+	GUEST_ASSERT_RW(SYS_DBGWVRn_EL1(0), addr & ~7UL);
-+	GUEST_ASSERT_RW_MASK(SYS_DBGWCRn_EL1(0), DBGWCR_VAL, ~DBG_UNLINKED_UNKNOWN);
-+
-+	/*
-+	 * MDSCR doesn't UNDEF. The OS lock is implemented. The OS double lock isn't,
-+	 * so OSDLR is RAZ/WI.
-+	 */
-+	write_sysreg_s(read_sysreg_s(SYS_MDSCR_EL1), SYS_MDSCR_EL1);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_OSLSR_EL1) & OSLSR_EL1_OSLM_MASK, OSLSR_EL1_OSLM_IMP);
-+	write_sysreg_s(~0UL, SYS_OSDLR_EL1);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_OSDLR_EL1), 0);
-+}
-+
-+static void assert_undef_regs(void)
-+{
-+	/* The PMU is hidden, and its registers UNDEF. */
-+	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PMCR_EL0));
-+	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PMCNTENSET_EL0));
-+	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PMUSERENR_EL0));
-+
-+	/* Limited-ordering region registers UNDEF. */
-+	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_LORID_EL1));
-+
-+	/* AMU and MTE are hidden, and so are the PtrAuth keys without the PtrAuth vCPU features. */
-+	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_AMCNTENSET0_EL0));
-+	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_GCR_EL1));
-+	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_APIAKEYLO_EL1));
-+
-+	/*
-+	 * SVE is hidden too, so an SVE instruction UNDEFs even with CPACR_EL1.ZEN set. On
-+	 * a CPU with SME but without SVE, SMEN gates it instead, so set that too.
-+	 */
-+	write_sysreg(read_sysreg(cpacr_el1) | CPACR_EL1_ZEN_EL1EN | CPACR_EL1_SMEN_EL1EN,
-+		     cpacr_el1);
-+	isb();
-+	GUEST_ASSERT_UNDEF(asm volatile(".arch_extension sve\n rdvl x0, #1" : : : "x0"));
-+}
-+
-+static void guest_baseline(void)
-+{
 +	pkvm_guest_init();
 +
-+	assert_id_regs();
-+	assert_debug_regs();
-+	assert_undef_regs();
++	for (i = 0; i < DATA_PAGES; i++)
++		*page_va(i) = GUEST_VAL + i;
 +
-+	/* Cache ID registers don't UNDEF (forwarded to the host when trapped). */
-+	(void)read_sysreg_s(SYS_CTR_EL0);
-+	(void)read_sysreg_s(SYS_CLIDR_EL1);
++	GUEST_SYNC(0);
 +
-+	asm volatile("brk_insn: brk #0");
-+	GUEST_ASSERT_EQ(brk_pc, (u64)&brk_insn);
-+
-+	GUEST_ASSERT(read_sysreg_s(SYS_ICC_SRE_EL1) & ICC_SRE_EL1_SRE);
-+
-+	GUEST_ASSERT_EQ(read_sysreg(mpidr_el1), MPIDR_VCPU0);
++	for (i = 0; i < DATA_PAGES; i++)
++		GUEST_ASSERT_EQ(*page_va(i), GUEST_VAL + i);
 +
 +	GUEST_DONE();
 +}
 +
-+/* The host implements one of QARMA5, an IMP DEF algorithm or QARMA3, and any may appear. */
-+static void guest_ptrauth(void)
++static void guest_np_read(void)
 +{
-+	u64 isar1, isar2;
-+
-+	pkvm_guest_init();
-+	isar1 = read_sysreg_s(SYS_ID_AA64ISAR1_EL1);
-+	isar2 = read_sysreg_s(SYS_ID_AA64ISAR2_EL1);
-+
-+	GUEST_ASSERT((isar1 & (ID_AA64ISAR1_EL1_APA_MASK | ID_AA64ISAR1_EL1_API_MASK)) |
-+		     (isar2 & ID_AA64ISAR2_EL1_APA3_MASK));
-+	GUEST_ASSERT((isar1 & (ID_AA64ISAR1_EL1_GPA_MASK | ID_AA64ISAR1_EL1_GPI_MASK)) |
-+		     (isar2 & ID_AA64ISAR2_EL1_GPA3_MASK));
++	*page_va(0);
 +	GUEST_DONE();
 +}
 +
-+/* ID_AA64ZFR0_EL1 as host userspace reads it. */
-+static u64 host_zfr0;
-+
-+static void guest_sve(void)
++/* The host kernel's copy to or from private memory faults, and the uaccess fixup fails it. */
++static void host_write_from_private(void *hva)
 +{
-+	u64 zfr0;
-+	int s;
++	ssize_t ret;
++	int fds[2];
 +
-+	pkvm_guest_init();
-+	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR0_EL1, SVE, read_sysreg_s(SYS_ID_AA64PFR0_EL1)),
-+			ID_AA64PFR0_EL1_SVE_IMP);
++	TEST_ASSERT(!pipe(fds), "pipe: errno %d", errno);
 +
-+	/* Every ID_AA64ZFR0_EL1 field is an unsigned 4-bit enum that EL2 caps. */
-+	zfr0 = read_sysreg_s(SYS_ID_AA64ZFR0_EL1);
-+	for (s = 0; s < 64; s += 4)
-+		__GUEST_ASSERT(((zfr0 >> s) & 0xf) <= ((host_zfr0 >> s) & 0xf),
-+			       "ZFR0[%d:%d]: guest 0x%lx > host 0x%lx",
-+			       s + 3, s, (zfr0 >> s) & 0xf, (host_zfr0 >> s) & 0xf);
-+	if (host_zfr0)
-+		GUEST_ASSERT(zfr0);
-+	if (SYS_FIELD_GET(ID_AA64ZFR0_EL1, SVEver, host_zfr0))
-+		GUEST_ASSERT(SYS_FIELD_GET(ID_AA64ZFR0_EL1, SVEver, zfr0));
-+	GUEST_DONE();
++	ret = write(fds[1], hva, MIN_PAGE_SIZE);
++	TEST_ASSERT(ret == -1 && errno == EFAULT,
++		    "write() from private memory: rc %zd errno %d", ret, errno);
++
++	close(fds[0]);
++	close(fds[1]);
 +}
 +
-+static void run_guest(u32 features, void *guest_code)
++static void host_read_into_private(void *hva)
++{
++	u64 val = HOST_VAL;
++	ssize_t ret;
++	int fds[2];
++
++	TEST_ASSERT(!pipe(fds), "pipe: errno %d", errno);
++	TEST_ASSERT_EQ(write(fds[1], &val, sizeof(val)), sizeof(val));
++
++	ret = read(fds[0], hva, sizeof(val));
++	TEST_ASSERT(ret == -1 && errno == EFAULT,
++		    "read() into private memory: rc %zd errno %d", ret, errno);
++
++	close(fds[0]);
++	close(fds[1]);
++}
++
++/* The guest's pages stay pinned and accounted as locked across MADV_DONTNEED. */
++static void host_dontneed(void *hva)
++{
++	size_t locked = pkvm_host_locked_vm();
++
++	kvm_madvise(hva, DATA_SIZE, MADV_DONTNEED);
++	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
++
++	/* The host's mapping now has a new page, which the guest doesn't see. */
++	TEST_ASSERT_EQ(*(u64 *)hva, 0);
++	*(u64 *)hva = HOST_VAL;
++}
++
++static void host_munmap(void *hva)
++{
++	size_t locked = pkvm_host_locked_vm();
++
++	kvm_munmap(hva, DATA_SIZE);
++	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
++}
++
++/* A non-protected VM's fault on private memory fails, and the protected guest keeps its data. */
++static void host_np_vm_on_private(void *hva)
++{
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	int ret;
++
++	vm = vm_create_with_one_vcpu(&vcpu, guest_np_read);
++	vm_set_user_memory_region(vm, DATA_MEMSLOT, 0, DATA_GPA, getpagesize(), hva);
++	virt_map(vm, DATA_GPA, DATA_GPA, 1);
++
++	ret = _vcpu_run(vcpu);
++	TEST_ASSERT(ret == -1 && errno == EPERM,
++		    "non-protected VM's fault on private memory: rc %d errno %d", ret, errno);
++
++	kvm_vm_free(vm);
++}
++
++static void (*host_action)(void *hva);
++
++static void on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
++{
++	host_action(addr_gpa2hva(vcpu->vm, DATA_GPA));
++}
++
++static struct kvm_vm *vm_create_with_data(struct kvm_vcpu **vcpu)
++{
++	struct kvm_vm *vm = pkvm_vm_create_with_one_vcpu(vcpu, guest_code);
++
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, DATA_GPA, DATA_MEMSLOT,
++				    DATA_PAGES, 0);
++	virt_map(vm, DATA_GPA, DATA_GPA, DATA_PAGES);
++	return vm;
++}
++
++static void test_host_access(void (*action)(void *hva), const char *name)
 +{
 +	struct kvm_vcpu *vcpu;
 +	struct kvm_vm *vm;
 +
-+	vm = pkvm_vm_create(1, features, &vcpu);
-+	if (features & BIT(KVM_ARM_VCPU_SVE)) {
-+		int feature = KVM_ARM_VCPU_SVE;
++	vm = vm_create_with_data(&vcpu);
 +
-+		vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
-+		host_zfr0 = read_sysreg_s(SYS_ID_AA64ZFR0_EL1);
-+		sync_global_to_guest(vm, host_zfr0);
-+	}
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_UNKNOWN, undef_handler);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_BRK64, brk_handler);
++	host_action = action;
++	pkvm_run_loop(vcpu, on_sync);
 +
-+	pkvm_vcpu_setup_boot(vcpu, guest_code);
-+	pkvm_run_loop(vcpu, NULL);
 +	kvm_vm_free(vm);
++	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
++
++	ksft_test_result_pass("%s\n", name);
 +}
++
++/*
++ * process_vm_readv() of private memory reads zeros, and the guest's next access
++ * to the page fails.
++ */
++static void test_process_vm_readv(void)
++{
++	const char *name = "process_vm_readv() of private memory reads no guest data";
++	u64 buf[2] = { HOST_VAL, HOST_VAL };
++	struct iovec local = { .iov_base = buf, .iov_len = sizeof(buf) };
++	struct kvm_vcpu *vcpu;
++	struct iovec remote;
++	struct kvm_vm *vm;
++	struct ucall uc;
++	ssize_t ret;
++	int i;
++
++	vm = vm_create_with_data(&vcpu);
++	vcpu_run(vcpu);
++	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
++
++	remote = (struct iovec){ .iov_base = addr_gpa2hva(vm, DATA_GPA), .iov_len = sizeof(buf) };
++	ret = process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
++	if (ret == -1 && errno == ENOSYS) {
++		kvm_vm_free(vm);
++		TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
++		ksft_test_result_skip("%s: ENOSYS\n", name);
++		return;
++	}
++	TEST_ASSERT_EQ(ret, sizeof(buf));
++	for (i = 0; i < ARRAY_SIZE(buf); i++)
++		TEST_ASSERT(!buf[i], "process_vm_readv() of private memory read 0x%lx", buf[i]);
++
++	ret = _vcpu_run(vcpu);
++	TEST_ASSERT(ret == -1 && errno == EFAULT,
++		    "guest access after process_vm_readv(): rc %zd errno %d", ret, errno);
++
++	kvm_vm_free(vm);
++	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
++
++	ksft_test_result_pass("%s\n", name);
++}
++
++static const struct {
++	void (*action)(void *hva);
++	const char *name;
++} host_accesses[] = {
++	{ host_write_from_private, "write() from private memory fails with EFAULT" },
++	{ host_read_into_private, "read() into private memory fails with EFAULT" },
++	{ host_dontneed, "MADV_DONTNEED of private memory leaves the guest's data" },
++	{ host_munmap, "munmap() of private memory leaves the guest's data" },
++};
 +
 +int main(void)
 +{
++	const char *np_vm = "a non-protected VM's fault on private memory fails with EPERM";
++	int i;
++
 +	TEST_REQUIRE(pkvm_supported());
 +
 +	ksft_print_header();
-+	ksft_set_plan(3);
++	ksft_set_plan(ARRAY_SIZE(host_accesses) + 2);
 +
-+	run_guest(0, guest_baseline);
-+	ksft_test_result_pass("baseline ID view and UNDEF matrix\n");
++	for (i = 0; i < ARRAY_SIZE(host_accesses); i++)
++		test_host_access(host_accesses[i].action, host_accesses[i].name);
 +
-+	if (kvm_has_cap(KVM_CAP_ARM_SVE)) {
-+		run_guest(BIT(KVM_ARM_VCPU_SVE), guest_sve);
-+		ksft_test_result_pass("SVE ID delta\n");
-+	} else {
-+		ksft_test_result_skip("SVE ID delta: SVE unavailable\n");
-+	}
++	test_process_vm_readv();
 +
-+	if (kvm_has_cap(KVM_CAP_ARM_PTRAUTH_ADDRESS) && kvm_has_cap(KVM_CAP_ARM_PTRAUTH_GENERIC)) {
-+		run_guest(BIT(KVM_ARM_VCPU_PTRAUTH_ADDRESS) |
-+			  BIT(KVM_ARM_VCPU_PTRAUTH_GENERIC), guest_ptrauth);
-+		ksft_test_result_pass("PtrAuth ID delta\n");
-+	} else {
-+		ksft_test_result_skip("PtrAuth ID delta: PtrAuth unavailable\n");
-+	}
++	test_host_access(host_np_vm_on_private, np_vm);
 +
 +	ksft_finished();
 +}
