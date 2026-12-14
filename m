@@ -2,105 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9FB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 03:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE0E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 14 Dec 2026 04:03:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XzzZicx+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkZyAC7R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kRS80vY2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/wvPvF3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FteMOIdsOM8rmZDw0is7yG6mmFUwEEpeiDVVi2zMLDQ=; b=XzzZicx+n6GXr7QNR5wzrqJl5d
-	XmKu+MwmYx8X8J/UYG/MYdbz/8EXerm4woYjPTGi/pkIMKQUFEVIY7JsUq+x9vowBtzLgHwQs3EOJ
-	hqu6IFqQaIVM+iTfiblAZeIcNoyLwKyZMMB9P8qURuhK8MekaSALugd1HS/JyJjtvIwNAdFFdXObC
-	HnE9wcnZyJUgGX4IkdQlKjZ7t2bAb8s8Idzx1UrYVm5xJXgKy89rjcaID+eAQbe7ztic8KwtKZFBG
-	9IGGjkPTeMrc5xn2kjHrUGpDmvUBuayUxL1na0jxIpJMawlBqf5rtlV6223T7m5tNL+8tGD7AhMZ0
-	HzNCNKsg==;
+	bh=2P8+qe/298ZRmol6/Oz4K2Br4KmNv6t+a4ZrwYSC81k=; b=kRS80vY23ljJ8hs9qCJvu3BFGT
+	kHZI+N4pJrfPq9SCrY+gOYq3XO6IQzu1Jr1JaV/ht4gsprvuYzrH47Sycr2oLkxyFQofEZfhYGmXW
+	OCWQ5fxLZuNrvlufQ6pbNN/Zj+0MUM/K51OlTjPgY3gu8ZVZ5rg9i6+lrnBNQF0deECZl1i1npYXu
+	vIuDHMifpIFDp8LtAi9YkDUeZmDMDmI2gXgjITRcGugcDdx8o7c1KE6zgmBD8vdZaF8sYseeDJ2Em
+	PNUMhyuNeYTDpYnqjZmA2lW8r3tqWa9/TnHHrC4pWvmvbh4xd0FPB/EQG8Ag95eTpkSfTUA+NZB20
+	7uak6zqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxCt-000000069VU-1C34;
-	Mon, 14 Dec 2026 03:58:35 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcxHY-000000069xJ-3AQm;
+	Mon, 14 Dec 2026 04:03:24 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxCs-000000069VG-0o33
+	id 1xcxHX-000000069xA-0o94
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 14 Dec 2026 03:58:34 +0000
+	Mon, 14 Dec 2026 04:03:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4692F61331;
-	Mon, 14 Dec 2026 03:58:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78EB21F00936;
-	Mon, 14 Dec 2026 03:58:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5575F602C3;
+	Mon, 14 Dec 2026 04:03:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635151F01563;
+	Mon, 14 Dec 2026 04:03:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220713;
-	bh=FteMOIdsOM8rmZDw0is7yG6mmFUwEEpeiDVVi2zMLDQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=EkZyAC7RlngFP1L1QQ1IpSR6PemomjboEx6u1EGVbRNAr+GYS9yzJiDLs0GBaUtJk
-	 M04hhGmHULLCXMOr1j+YNLT//KmGTHWV/XHp2HkVX8Vrra45p8C3gSXOM4BCsklS7o
-	 M1x/uUuwn2Wp90jknr5r2t2vSD72/P7N0biDubsmJ8V29BsZBa9UwxAAYuxm2s5fI5
-	 uUKe1rcUCivc2hXr5yvpSxUuHC3JhIXeinSKQ7+z2Bbc4TOHWxlBNEl3OAkKaYiR7i
-	 VxEpoIFXgb+uFmXLYMmqZNcGnWMpDFYQeN2qaUF4NF5W7QG8JahP1UPJSQSGWtkn8g
-	 44BSjpfslI7GQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-8-aneesh.kumar@kernel.org>
- <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
- <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
- <yq5azeu9e7jt.fsf@kernel.org>
- <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
-Date: Mon, 14 Dec 2026 09:28:17 +0530
-Message-ID: <yq5ase00344m.fsf@kernel.org>
+	s=k20260515; t=1797221002;
+	bh=2P8+qe/298ZRmol6/Oz4K2Br4KmNv6t+a4ZrwYSC81k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m/wvPvF3bc3TYxJE0AH46jkRZfSWAwXePMnketpTmZHxf5NLrZ7HLnqnxyUaX2QNT
+	 grzq7vPhmT39Xz9Mj6+JTo0BVMZAnoieQHNGLc7QXUPVcbHUngIw9cIZFLRra7RhnC
+	 SzzViPqkoBlsnqwzOPWRP/bpH4rCxEYfTwQjgkTqdhVjIWEWQmNw5TUJfg+ryudw2T
+	 nCp336+x/79SZYSvHNEXSaZM+uPAbe/bwhAAw+6m30YZgN+nSCzL/r3maT5ssKXmsm
+	 QhiILv6B3Gw61hSurvksUV0EZ3t1G545GJY3yIzmGYWXc0F/9zh5N4aLuA0H8dofiM
+	 um7R2oU/Oc6Ag==
+Date: Sun, 13 Dec 2026 22:03:18 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Jesse Casco <jesse.casco@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Sibi Sankar <sibi.sankar@oss.qualcomm.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: defconfig: Build the Qualcomm CPUCP mailbox
+ driver in
+Message-ID: <ax9n8_gHPYOMItaC@zenbook>
+References: <20261204173950.21188-1-jesse.casco@gmail.com>
+ <c5c7b9f4-6aab-4216-acc5-b25bb6ef3ceb@kernel.org>
+ <20261208011413.3515-1-jesse.casco@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208011413.3515-1-jesse.casco@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,264 +72,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Borislav Petkov <bp@alien8.de> writes:
+On Mon, Dec 07, 2026 at 08:14:13PM -0500, Jesse Casco wrote:
+> On 05/12/2026 04:18, Krzysztof Kozlowski wrote:
+> > defconfig does not fix the issue, because any user or any distro will
+> > set it to module and experience the same. The drivers should be simply
+> > fixed or made non-modules.
+> 
+> Fair point. What I see on the A16 is that once cpuidle is running,
+> SCMI Performance replies no longer raise the mailbox interrupt, while
+> Base protocol replies still do. Whether that's the CPUCP firmware, only
+> Qualcomm can say.
+> 
 
-> On Sun, Dec 13, 2026 at 05:06:38PM +0530, Aneesh Kumar K.V wrote:
->> The VGA mapping use case on x86 is handled by adding
->> set_memory_decrypted_nonzero(). All other callers expect zero-filled
->> memory, which can result in the memory being cleared multiple times.
->
-> Found one who doesn't: arch/x86/coco/sev/core.c: alloc_shared_pages().
->
-> Oh, another one:
->
-> kimage_alloc_pages
-> |-> arch_kexec_post_alloc_pages
->     |-> set_memory_decrypted
->
-> now here it does:
->
->                 if (gfp_mask & __GFP_ZERO)
->                         for (i = 0; i < count; i++)
->                                 clear_highpage(pages + i);
->
-> *only* *if* __GFP_ZERO is set.
->
-> So unconditional memory clearing is a non-starter.
->
+Yes, there was a firmware bug which in some occurrences breaks SCMI perf
+when this isn't brought up prior to the first cpuidle invocation. It
+seems the fix did not make it into some versions of the firmware.
 
-Most of these callers are in arch/x86, and I missed them in the previous
-series.
+> Until then, would making QCOM_CPUCP_MBOX bool be acceptable? Its only
+> in-tree consumers are SCMI nodes that carry only the performance
+> protocol. If not, I'll drop this patch.
+> 
 
-I took another look at the arch/x86 callers and identified additional
-users that do not need zeroing. I am updating the series to preserve
-their existing behavior by switching them to the x86-only
-set_memory_decrypted_nozero() helper. This includes the SEV guest
-buffers, kexec pages you pointed out, the real-mode trampoline and KVM
-PAE root.
+One reasonable question to ask is if we should invoke cpuidle during
+"early" boot of the system. We're clearly (hopefully) not going to hit
+any deeper idle states while the system is half-initialized and actively
+booting.
 
-The SEV guest buffers could potentially switch to alloc_cc_shared() in a
-separate change. The SME host memory-encryption only users serve a
-different purpose and should retain control over allocation and
-initialization.
+If the answer was "no", then it would seem to have the side effect of
+working around this issue.
 
-For allocation paths that already explicitly clear the memory, such as
-the dynamic KVM clock buffers, I am switching to alloc_cc_shared() and
-removing the separate clear.
+Regards,
+Bjorn
 
-Are you OK if we do something like the below?
-
-
-diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
-index eb2e853e950a..30f86eb3c44d 100644
---- a/arch/x86/coco/sev/core.c
-+++ b/arch/x86/coco/sev/core.c
-@@ -1517,7 +1517,8 @@ static void *alloc_shared_pages(size_t sz)
- 	if (!page)
- 		return NULL;
- 
--	ret = set_memory_decrypted((unsigned long)page_address(page), npages);
-+	ret = set_memory_decrypted_nozero((unsigned long)page_address(page),
-+					  npages);
- 	if (ret) {
- 		pr_err("failed to mark page shared, ret=%d\n", ret);
- 		__free_pages(page, get_order(sz));
-diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
-index b90e6f487533..d8ec65f76b92 100644
---- a/arch/x86/hyperv/hv_init.c
-+++ b/arch/x86/hyperv/hv_init.c
-@@ -156,8 +156,7 @@ static int hv_cpu_init(unsigned int cpu)
- 			 * page in non-root partition here.
- 			 */
- 			if (*hvp && !ms_hyperv.paravisor_present && hv_isolation_type_snp()) {
--				WARN_ON_ONCE(set_memory_decrypted((unsigned long)(*hvp), 1));
--				memset(*hvp, 0, PAGE_SIZE);
-+				WARN_ON_ONCE(set_memory_decrypted_nozero((unsigned long)(*hvp), 1));
- 			}
- 		}
- 
-diff --git a/arch/x86/include/asm/set_memory.h b/arch/x86/include/asm/set_memory.h
-index 39271a5ea925..dfac1dde3714 100644
---- a/arch/x86/include/asm/set_memory.h
-+++ b/arch/x86/include/asm/set_memory.h
-@@ -52,6 +52,7 @@ int set_memory_4k(unsigned long addr, int numpages);
- bool set_memory_enc_stop_conversion(void);
- int set_memory_encrypted(unsigned long addr, int numpages);
- int set_memory_decrypted(unsigned long addr, int numpages);
-+int set_memory_decrypted_nozero(unsigned long addr, int numpages);
- 
- int set_memory_np_noalias(unsigned long addr, int numpages);
- int set_memory_nonglobal(unsigned long addr, int numpages);
-diff --git a/arch/x86/include/asm/vga.h b/arch/x86/include/asm/vga.h
-index 46f9b2deab4d..e1e91dfa399d 100644
---- a/arch/x86/include/asm/vga.h
-+++ b/arch/x86/include/asm/vga.h
-@@ -14,7 +14,7 @@
-  *	On the PC, we can just recalculate addresses and then
-  *	access the videoram directly without any black magic.
-  *	To support memory encryption however, we need to access
-- *	the videoram as decrypted memory.
-+ *	the videoram as decrypted memory without clearing its contents.
-  */
- 
- #define VGA_MAP_MEM(x, s)					\
-@@ -22,7 +22,7 @@
- 	unsigned long start = (unsigned long)phys_to_virt(x);	\
- 								\
- 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
--		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
-+		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
- 								\
- 	start;							\
- })
-diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
-index cb3d0ca1fa22..bb429a7141f3 100644
---- a/arch/x86/kernel/kvmclock.c
-+++ b/arch/x86/kernel/kvmclock.c
-@@ -3,6 +3,7 @@
-     Copyright (C) 2008 Glauber de Oliveira Costa, Red Hat Inc.
- */
- 
-+#include <linux/cc_shared.h>
- #include <linux/clocksource.h>
- #include <linux/kvm_para.h>
- #include <asm/pvclock.h>
-@@ -15,8 +16,6 @@
- #include <linux/sched/clock.h>
- #include <linux/mm.h>
- #include <linux/slab.h>
--#include <linux/set_memory.h>
--#include <linux/cc_platform.h>
- 
- #include <asm/hypervisor.h>
- #include <asm/timer.h>
-@@ -225,40 +224,21 @@ void kvmclock_disable(void)
- static void __init kvmclock_init_mem(void)
- {
- 	unsigned long ncpus;
--	unsigned int order;
--	struct page *p;
--	int r;
-+	size_t size;
- 
- 	if (HVC_BOOT_ARRAY_SIZE >= num_possible_cpus())
- 		return;
- 
- 	ncpus = num_possible_cpus() - HVC_BOOT_ARRAY_SIZE;
--	order = get_order(ncpus * sizeof(*hvclock_mem));
--
--	p = alloc_pages(GFP_KERNEL, order);
--	if (!p) {
--		pr_warn("%s: failed to alloc %d pages", __func__, (1U << order));
--		return;
--	}
--
--	hvclock_mem = page_address(p);
-+	size = ncpus * sizeof(*hvclock_mem);
- 
- 	/*
- 	 * hvclock is shared between the guest and the hypervisor, must
- 	 * be mapped decrypted.
- 	 */
--	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
--		r = set_memory_decrypted((unsigned long) hvclock_mem,
--					 1UL << order);
--		if (r) {
--			__free_pages(p, order);
--			hvclock_mem = NULL;
--			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
--			return;
--		}
--	}
--
--	memset(hvclock_mem, 0, PAGE_SIZE << order);
-+	hvclock_mem = alloc_cc_shared(GFP_KERNEL, size);
-+	if (!hvclock_mem)
-+		pr_warn("%s: failed to allocate %zu bytes\n", __func__, size);
- }
- 
- static int __init kvm_setup_vsyscall_timeinfo(void)
-diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
-index c3f4a389992d..6516bb4684fd 100644
---- a/arch/x86/kernel/machine_kexec_64.c
-+++ b/arch/x86/kernel/machine_kexec_64.c
-@@ -693,7 +693,7 @@ int arch_kexec_post_alloc_pages(void *vaddr, unsigned int pages, gfp_t gfp)
- 	 * pages are not encrypted because when we boot to the new kernel the
- 	 * pages won't be accessed encrypted (initially).
- 	 */
--	return set_memory_decrypted((unsigned long)vaddr, pages);
-+	return set_memory_decrypted_nozero((unsigned long)vaddr, pages);
- }
- 
- void arch_kexec_pre_free_pages(void *vaddr, unsigned int pages)
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index b122061b1fab..4498645224b6 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -6952,7 +6952,7 @@ static int __kvm_mmu_create(struct kvm_vcpu *vcpu, struct kvm_mmu *mmu, struct k
- 	 * by 32-bit kernels (when KVM itself uses 32-bit NPT).
- 	 */
- 	if (!tdp_enabled)
--		set_memory_decrypted((unsigned long)mmu->pae_root, 1);
-+		set_memory_decrypted_nozero((unsigned long)mmu->pae_root, 1);
- 	else
- 		WARN_ON_ONCE(shadow_me_value);
- 
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index b1d5c5a0ffb4..bf4466ef1220 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -2545,10 +2545,27 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
- 
- int set_memory_decrypted(unsigned long addr, int numpages)
- {
--	return __set_memory_enc_dec(addr, numpages, false);
-+	int ret = __set_memory_enc_dec(addr, numpages, false);
-+
-+	/*
-+	 * Firmware may scrub pages with nonzero values during private-to-shared
-+	 * conversion. Clear the final shared mapping after the transition so
-+	 * that callers receive zeroed memory.
-+	 */
-+	if (!ret)
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-+
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(set_memory_decrypted);
- 
-+/* Device memory needs a decrypted mapping without writes to its contents. */
-+int set_memory_decrypted_nozero(unsigned long addr, int numpages)
-+{
-+	return __set_memory_enc_dec(addr, numpages, false);
-+}
-+EXPORT_SYMBOL_GPL(set_memory_decrypted_nozero);
-+
- int set_pages_uc(struct page *page, int numpages)
- {
- 	unsigned long addr = (unsigned long)page_address(page);
-diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
-index 65110b2ee1a1..51086186ba56 100644
---- a/arch/x86/realmode/init.c
-+++ b/arch/x86/realmode/init.c
-@@ -111,7 +111,8 @@ static void __init setup_real_mode(void)
- 	 * successfully. This is not needed for SEV.
- 	 */
- 	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT))
--		set_memory_decrypted((unsigned long)base, size >> PAGE_SHIFT);
-+		set_memory_decrypted_nozero((unsigned long)base,
-+					    size >> PAGE_SHIFT);
- 
- 	memcpy(base, real_mode_blob, size);
- 
-
-
+> Jesse
 
