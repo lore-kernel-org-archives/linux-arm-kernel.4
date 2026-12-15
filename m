@@ -2,119 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE50D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 17:04:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A681606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 17:08:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xQ4YO4+v;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZmHnmvv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yB7yjjEp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpzHUT45
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qj5WBp2kBofjEtUM0SBwqTPbLuX4Dblc4eUKcFd3sQc=; b=xQ4YO4+vn3FD7N
-	NuthFYILZH+uq5ZxK+tLhyBOWcZCpfZFSXtjnMUVTaJLz8gktg81z+ipm0ItwC6qQQ93r9lEwvAVB
-	Pg0fQdaifFu421MrDvHKVtLlqmXQEo3jFw8qvYdQekqRxPvt4UFScTleVStOfrAuxz3UHrDucs46+
-	qownC5Nkuat3n5R+1oogsXXruN9nykrLfKZ6pNCh+UjWfujO1J56llw9mX2XM7xrB9aOxgiUOJDwt
-	f4HwP9QIdtDXYXq9WAUy7NPkXhDl8GwJRA5QaL9j3f0ygdIMKRU7glpbsRd81uk9L7kdMlaRD7mZv
-	VdT1hd2bWN6cdOZ0FBwA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=p8Ma/mVCNC/XBC2fFUEqNY68nNCsI4Vo7GsuI1Pyu1Q=; b=yB7yjjEpRU1UalzRiYYmoV9Cc4
+	2iKXzF8TBpzLhLI8sT7g9xCP8+QAzyWK/fspfcTpLL4Lm+jbA5qFDuslyKv14QKk09pORYVzfHKy7
+	XEntNOoZPdb5zWMh9caLAH3/FjjqP/RQlvRxXpSSsbCtpUzwfYUX06bQ4JMJ4nQtv8n/ZWJzkCZcA
+	8El5zaaFsHpaWKHa0Tix4Yhw8CiUIREGwcs6dIbUTaBgsUaNjMWC061EeFBpuBZPqzA+Dwj42whKS
+	6RgBj31XqV1MNb7J5yrfG6IgRFKqaaE04K9ucAzcYW8ZxaKQ0qBhIZGPPeZO68VZ2pdjLvLQcsxG5
+	d8khTlJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdVxC-0000000BDzb-1WMh;
-	Tue, 15 Dec 2026 17:04:42 +0000
-Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
+	id 1xdW0z-0000000BEDM-1TeW;
+	Tue, 15 Dec 2026 17:08:37 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdVxA-0000000BDyq-0jGL
+	id 1xdW0u-0000000BEDA-2mJR
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 17:04:41 +0000
-Received: by mail-yw1-x1130.google.com with SMTP id 00721157ae682-8b5f67966adso10213947b3.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 09:04:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797354278; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sq6Wm4brm2IIBVWyKgjyNsJjb1Nb865zLOtFF/Cs5TrhKghs98j6uvDuD1MzH/qysJ
-         Gf6Gdzz7PLkdcjAOqvujwUmmRUuRQvoLFbGlbKonUpOy56tNaot58FUGVhY8/wM8AvJK
-         xLoqUGni+vbiO2CqwoljvGNQ0tLEx4P5vQd9EsM0MK9eNmDHPDXPuSs0EUDBO7QSZB3n
-         pdPHeAv8YSQVH/xhNOiKsdl2b+BMB3Z9NQ6RlcqfxkjozIlQ/r/4XC21FzdB2vDV1OMI
-         2LybBePWiZlnU5arkQ5DoRKHGsIK/OPm0sIKPWNubaz8xYGUuO8BFRZHKN2tLnqqTgr/
-         iJiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qj5WBp2kBofjEtUM0SBwqTPbLuX4Dblc4eUKcFd3sQc=;
-        fh=0A4aHozRRq/35l645vyRAiUeB8A5tDOBG5ntEylS+C0=;
-        b=D4gDrlcE/FCzbFnuye/VMc7+FWKmd2YSynyRjI1PPB5G2AfDBjFsiP0CLgQEpRaC0T
-         wqknvD1nXkQpaYcZYUNERCsvkz+cZDGb0r91edAPzqJCfsGBYL3MeR8Ie6hz+IB13PUn
-         AOJhuU6z8aik9V34wnRfsDrSQMOgvUQ5gVEkZaBt6iVTbnGBTj7xlJMIMviy5h07N3Lb
-         Y1lvuj/Bhx4zM6+nujwm2bYhTkRsVYFwVykWgVMEgjQ4fL9H17qn7c4t801lUwwcexVP
-         8UcwpIrJgppPdmSHUqHhUqhRnZ/lgIGWWZU+72ZGeVWWTTZk+vwhSYCNy4PevQw5JOsY
-         Du0Q==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797354278; x=1797959078; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qj5WBp2kBofjEtUM0SBwqTPbLuX4Dblc4eUKcFd3sQc=;
-        b=mZmHnmvv/ETHUiuuO7FTCzUbRy86NjF2uWqnCm8DvgVTNOtidJ6y69WEbD/qGqgPGS
-         SaB1OJgR7dIjVw6Mrv+V7WRbfayTcvLeGuUP/P0GrDNTP2GwUPA+W8f7Xlo8IZkAUkzl
-         zZpu86W+lqbqp31mZEoXBaOiQKZxxcdwBuWdH3hbFebAWXQvzM4Tml/8llJ9ci+goutD
-         0UtSgYqfWDL+OnJUg4G8MHvWMkOu3zrYbBGMjLhC+fGX6kg0PcL3gjvoTe/SPoAysnrA
-         xQYZnZn0sbwI8wfSfVM3YAgWtbunfOyms0n0gHhCyrZwc9smNY8cUn5dlL77rw+0+hne
-         H/YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354278; x=1797959078;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qj5WBp2kBofjEtUM0SBwqTPbLuX4Dblc4eUKcFd3sQc=;
-        b=b0E+42bEnoK6tKC+1RatHJUjg6wwqYByaUUnK9uAD1sQu5MGWgIT2VgK2RceI/c1jk
-         RaYunBKph9sStHlT83N3SRPhi2UYrdV5qU2ENoQ+34n/Rrkl00Zwseg2hsPiL77+Ci6v
-         kjPJkhUxk5Fn/HUg3EWP4nDKwk7tx2rI2APiigZQ+qkrr/OJjQnR2qlLt8Fau9B+Zhdv
-         czPuhrylRDEHjb2KgpEDYDHRKCL4u1Va6j7CG3GvqXyP+dALWt6WxF2QVikcg/wHG7Za
-         xxt2Uz+fQTJZZQs9SPilLn3Aubs/Rt2s0apxAIHToUXXOaCYE+nrEHIONUTDjwPkfjPA
-         OcxQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBFvNa3WQ6Mu565aCaQ8PL03MleR5U/CIJbBuYb7NtzzcX6XuH5R9bf1DgpCBnpwM+RCesrpCavTCLmcgM2bbz@lists.infradead.org
-X-Gm-Message-State: AB4q+uGlSxwUJR2mlmkCj109H+8L7CFjK5YhFUnNZrXbCR9kKLr2FS4h
-	TYylK5aDucLdZMGF6GWjrueIn8xUT79l3LEtpqdtVcWeDehzUXSybdLwjThLiLU2EswSUQ4UTwF
-	ca1c5cW1kftb9fw3lMhH0vtuZ8Sb5R7E=
-X-Gm-Gg: AZFdTZfL0MagS9j9+jaZt46f6ZUEAj3Obr+HRFgMpR9WU1CIQETiJQXfrHrKSuAXdvE
-	+G2IcHovfwnP+3P3PphKO5DvNH08cYomdirMcrK16jfaklDdiLlIwGZnICviq5T2VK6fc1Wk851
-	W3pLGjuqYyH54rVCsj/5LAXQ/bFzj3GhlXkgmFzR8thB03eTuBuV+kuTa5kbpy2YSFFPkvATVCl
-	2u8YBq2P2w9q/88yOtY4AxT/XZBRhRKGxdWqyGOcLpLaelFpcluf48ptTs8/H3O0v1hViqWMaS/
-	scwmUdjEJsOeupgfkEFSpb857LNqXaI322bcw6nQiORy4c/wssLoWCH4qxpnz/2qrLey+la8E6Q
-	Sa2ZmUGy5QN4+93NYbMPGpzm6HCLZav3+N45ytoB1TvIkhUFV01pcBVwiccIRRk37YRy8GhoRVm
-	Yh
-X-Received: by 2002:a05:690c:c511:b0:8b0:aba3:a3e2 with SMTP id
- 00721157ae682-8b7778546e7mr48112107b3.37.1797354277871; Tue, 15 Dec 2026
- 09:04:37 -0800 (PST)
+	Tue, 15 Dec 2026 17:08:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C8D8A42AF0;
+	Tue, 15 Dec 2026 17:08:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CC91F00936;
+	Tue, 15 Dec 2026 17:08:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797354511;
+	bh=p8Ma/mVCNC/XBC2fFUEqNY68nNCsI4Vo7GsuI1Pyu1Q=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=XpzHUT45RwZeKXygQ8E5LL6n26Igpn5LQf/59qrMGpSPloesymEtCa34AYttqpAxJ
+	 Ib9pmDfcz6RcQB4NpFMTaoJeIzgut+JNvejkYqjAgjHlC0RwssJ3WPvoHH43dUnFMZ
+	 Jde2I3enJueVahg+N9mY867wT7mu30k9ucUAH2kw5roBqBw6oi6shjAx832ifpSTcv
+	 M/o6o1jQBcfRhDrUan4uEbATK9uqXg1+yv3kKL8won29P0pzwMSwQDw9WexkmoQxV0
+	 Krj6galHODTokoE41eOEbEpGKtmE7BjrrxAJ/lT650ulwLPieJADR5ulYdewRKqbxF
+	 UBCAwt5hvTGiw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdW0r-0000000BlQv-1XYy;
+	Tue, 15 Dec 2026 17:08:29 +0000
+Date: Tue, 15 Dec 2026 17:08:28 +0000
+Message-ID: <865wwuv5df.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>,
+	Sascha Bischoff
+	<Sascha.Bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey
+ Gouly <Joey.Gouly@arm.com>,
+	Suzuki Poulose <Suzuki.Poulose@arm.com>,
+	Zenghui
+ Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden
+	<seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+	"linux-rt-devel@lists.linux.dev"
+	<linux-rt-devel@lists.linux.dev>
+Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+In-Reply-To: <AS2PR08MB978696C532D4561440418313F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-3-justin.he@arm.com>
+	<877bhdnq6n.wl-maz@kernel.org>
+	<AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86ecbjvf73.wl-maz@kernel.org>
+	<AS2PR08MB978696C532D4561440418313F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-Date: Wed, 16 Dec 2026 02:04:28 +0900
-X-Gm-Features: Aa3M54rk5l6nMOUW4CJ6mig4X6vRR1xDCKpM_QUr0cxnu95fanPyG0kI2o5r1WQ
-Message-ID: <CAKr_iV4fwV_4o3d1B6RKjAY8VKZ2TukDk26uFsVfpp=E_Mdkog@mail.gmail.com>
-Subject: Re: [PATCH 0/6] Add raw camera capture for the MediaTek MT6983
-To: venkat.yadlapati@yahoo.com
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-leds@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_090440_280605_DC98DDCE 
-X-CRM114-Status: GOOD (  16.23  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bischoff@arm.com, lpieralisi@kernel.org, Joey.Gouly@arm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,76 +104,122 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Venkat,
+On Tue, 15 Dec 2026 09:42:44 +0000,
+Justin He <Justin.He@arm.com> wrote:
+> 
+> 
+> 
+> > -----Original Message-----
+> [...]
+> > > > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> > > > > index a148e80d0aef..6b5587330ae7 100644
+> > > > > --- a/arch/arm64/kvm/arm.c
+> > > > > +++ b/arch/arm64/kvm/arm.c
+> > > > > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu
+> > *v)
+> > > > >  {
+> > > > >  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
+> > > > HCR_EL2_VSE);
+> > > > >
+> > > > > +	/* Leave WFI to reload the vPE after an IRS enable change. */
+> > > > > +	if (vcpu_get_flag(v, IN_WFI) &&
+> > > > kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
+> > > > > +		return vcpu_can_run(v);
+> > > > > +
+> > > > >  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
+> > > > >  		      (kvm_timer_should_notify_user(v) ||
+> > > > >  		       kvm_pmu_should_notify_user(v)));
+> > > >
+> > > > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> > > > doesn't seem to require this stuff. Or does it?
+> > > >
+> > >
+> > > > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> > > > doesn't seem to require this stuff. Or does it?
+> > >
+> > > GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
+> > > WFI trapping forced and halt_poll_ns=0. A Group 1 vSGI failed to
+> > > wake the target vCPU in all 10 runs.
+> > >
+> > > The target enters WFI with VGrp1En clear. Another vCPU enables
+> > > Group 1 and wakes the target thread. But vgic_v4_load() returns
+> > > early while IN_WFI is set. The thread can go back to sleep with
+> > > KVM_REQ_RELOAD_GICv4 still pending.
+> > 
+> > This write-up makes no sense. VGrp1En is a host concept, which means
+> > that the guest doesn't know about that. Please describe the guest
+> > behaviour, map that onto the host expected and actual behaviours, and
+> > let's work out how we move from one to the other.
+> > 
+> > But so far, you are just dumping AI gunk in your emails, and that's
+> > not acceptable.
+> > 
+> > >
+> > > We do request a doorbell on GICv4.1. But the GIC may use the group
+> > > enables from the last time the vPE was scheduled (IHI 0069H.b,
+> > > section 8.5.2). If it does, it still sees VGrp1En clear and may
+> > > skip the default doorbell for the vSGI.
+> > >
+> > > On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
+> > > IRS is disabled.
+> > >
+> > > I'll handle both reload requests in v4. I'll also fix the race on
+> > > v->arch.sflags that Sashiko pointed out.
+> > 
+> > No.
+> > 
+> > Please stop responding to sashiko, and fix the issue at hand. Please
+> > stop posting patches until we have come to an agreed solution. This
+> > trend of just sending a new series every day has to stop *now*.
+> 
+> Hi Marc,
+> 
+> Sorry for mixing up guest and host state. I'll hold off on sending
+> patches until we agree on the approach.
+> 
+> Guest scenario: vCPU 0 enables a Group 1 SGI, vCPU 1 disables Group 1
+> at the distributor (with nASSGIreq set), and vCPU 0 enters WFI; vCPU 1
+> then re-enables GICD_CTLR.EnableGrp1 and sends that SGI. vCPU 0 should
+> wake from WFI and acknowledge it.
+> 
+> On GICv4.1 (WFI trapping forced, halt_poll_ns=0), vCPU 0 stays asleep:
+> 
+>   vCPU 0                              vCPU 1
+>   ------                              ------
+>   WFI trap -> kvm_vcpu_wfi()
+>     set IN_WFI, vgic_v4_put(DB=1)
+>     (vPE still has VGrp1En=0)
+>     blocks in kvm_vcpu_halt()
+>                                       GICD_CTLR.EnableGrp1 = 1
+>                                         raises KVM_REQ_RELOAD_GICv4
+>                                         wakes vCPU 0 thread
+>   sched-in -> vgic_v4_load()
+>     IN_WFI set -> returns early
+>   kvm_arch_vcpu_runnable() == 0
+>   sleeps again (reload still pending)
+>                                       sends Group 1 SGI to vCPU 0
+>                                       (no doorbell: VGrp1En still 0)
+>   stuck in WFI
 
-On Sun, Dec 13, 2026 at 5:39=E2=80=AFPM Venkat Yadlapati via B4 Relay
-<devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
->
-> Raw capture through the SENINF CSI-2 receivers and CAMSV DMA engines of
-> the MT6983 (Dimensity 9000), the HI1336 rear sensor and the AW36515
-> flash of the OnePlus Pad. The image signal processor isn't used.
->
-> I used an LLM-based coding assistant to help write and split these
-> patches. I reviewed every change and tested them on the OnePlus Pad.
->
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
-> Venkat Yadlapati (6):
->       dt-bindings: leds: Add Awinic AW36515
->       leds: flash: Add Awinic AW36515
->       dt-bindings: media: i2c: Add SK Hynix HI1336
->       media: i2c: Add SK Hynix HI1336
->       dt-bindings: media: Add the MediaTek MT6983 SENINF and CAMSV
->       media: mediatek: Add MT6983 raw camera capture
->
->  .../devicetree/bindings/leds/awinic,aw36515.yaml   |   72 ++
->  .../bindings/media/i2c/hynix,hi1336.yaml           |   73 ++
->  .../bindings/media/mediatek,mt6983-camsv.yaml      |   68 ++
->  .../bindings/media/mediatek,mt6983-seninf.yaml     |   85 ++
->  MAINTAINERS                                        |   22 +
->  drivers/leds/flash/Kconfig                         |   14 +
->  drivers/leds/flash/Makefile                        |    1 +
->  drivers/leds/flash/leds-aw36515.c                  |  392 ++++++++
->  drivers/media/i2c/Kconfig                          |   11 +
->  drivers/media/i2c/Makefile                         |    1 +
->  drivers/media/i2c/hi1336-regs.h                    | 1026 ++++++++++++++=
-+++++
->  drivers/media/i2c/hi1336.c                         |  470 +++++++++
->  drivers/media/platform/mediatek/Kconfig            |    1 +
->  drivers/media/platform/mediatek/Makefile           |    1 +
->  drivers/media/platform/mediatek/isp7/Kconfig       |   14 +
->  drivers/media/platform/mediatek/isp7/Makefile      |    3 +
->  .../media/platform/mediatek/isp7/mtk-isp7-camsv.c  | 1036 ++++++++++++++=
-++++++
->  .../media/platform/mediatek/isp7/mtk-isp7-seninf.c |  395 ++++++++
->  drivers/media/platform/mediatek/isp7/mtk-isp7.h    |   21 +
->  19 files changed, 3706 insertions(+)
+The first thing to fix here is the total nightmare that our WFI
+handling is. I have a small series at [1] that I have very lightly
+tested. Can you please try that and work out what is needed on top of
+it?
 
-There is already ongoing work for MediaTek SENINF and CAMSV support
-(targeting ISP 3.0 / MT8365) [1].
-Although MT6983 has newer ISP hardware, many parts of that series seem
-useful.
-Have you had a chance to look at it?
+Thanks,
 
-Also, AW36515 and HI1336 patches are not related to MediaTek camsys
-so they should be sent in different series.
+	M.
 
-As someone working on MT6589 mainline, I am happy to see MediaTek
-support in mainline kernel being expanded. However, the recent volume
-of patch submissions (not only yours) is exceeding the capacity of our
-busy maintainers.
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.git/log/?h=kvm-arm64/simplify-wfi
 
-[1] https://lore.kernel.org/linux-mediatek/20250122-add-mtk-isp-3-0-support=
--v8-0-a3d3731eef45@baylibre.com/
-
-Best regards,
-Akari
+-- 
+Without deviation from the norm, progress is not possible.
 
