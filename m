@@ -2,91 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED32606A685
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 22:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD901606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 22:41:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jmHQvMG6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t4f7fMmO;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CJvXUbEh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yDtB3sUIUVDyFU4mDwXtt2gK8b5/ZhjqEXUx6mNUk8E=; b=jmHQvMG64BjpFJ
-	TksNipirJHCc9Jo5dhCmFshV1pwMFuuYRP2LO0wPi7ezNBHijjfKp3IPug8QJXtzetHcdMC6kzcH/
-	yjcagr12D4/Bw2kZ4NbVLhcseT/JeWztXDKVQaMQeDDj6IMl6cL3F3Q4Uu6c0Ausm2uj4aghRVPLM
-	vweczVPI1rOMY5tHw2KRf5Yxr4W9b8yPG3SQpZdcaHODNMn5UkT1MOowvhzaR0nE9dl7ECDlspF+M
-	kt/m8gwtCL368NS7Zlbb31DPLWbSmKhWHiscswTOQX/NtrSiWmWK7cAtIlN22UU6zjuITY/pmWg67
-	qC1janh9ZpkoLwLfpS4g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=54LgmuyRp1qNf6ynYzBzLedGKmy32YS95DdOIYchk8M=; b=t4f7fMmOfQCbZH+0QAr2ZHIT+K
+	Ee6DULTmctwsVd0N08bCHgBSTJFGX4hg4GqK1TRY5IyjaZzB7rAKxulMrY5ijBh396wFMdz5sT5op
+	nxntDq4y5L22XAzSw9CPGEr/XMrefE2nfwwrneqQVX5rwoN/XHwg4pmMuAIOfw9IcvbSf0wpLrbov
+	FkjA5eYOb/lu69KFMHOCnpx1wI8wUxfgvFyJJk0MAoYI6BpNLM+ylAAeyfRjLmnqwbLYxYh5na7NA
+	VVTYGJj8kVS5rtcmz75w6FErfMJTpLREmR6mCKrk+/0ldt05l52k/3siVls1NMXfWcY3YYttWSONb
+	Oonk970A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbCb-0000000BjXj-3C8H;
-	Tue, 15 Dec 2026 22:40:57 +0000
-Received: from mail-wr1-f51.google.com ([209.85.221.51])
+	id 1xdbCo-0000000BjkK-1ajY;
+	Tue, 15 Dec 2026 22:41:10 +0000
+Received: from mail-dl1-x1247.google.com ([2607:f8b0:4864:20::1247])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbCP-0000000BjMK-2MrH
+	id 1xdbCa-0000000BjU2-2I48
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 22:40:46 +0000
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so1070906f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 14:40:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374444; x=1797979244;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+	Tue, 15 Dec 2026 22:40:59 +0000
+Received: by mail-dl1-x1247.google.com with SMTP id a92af1059eb24-1383723dfddso1423124c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 14:40:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797374455; x=1797979255; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yDtB3sUIUVDyFU4mDwXtt2gK8b5/ZhjqEXUx6mNUk8E=;
-        b=NAcHzzdsccwi8y//5kQPwBBPxnHweGgy8hUJElh8MLMUsO7WHnWLQKXIkHEbzfvTn2
-         gxlB5UV0RQSjJSPGUJKdr07bvj2y95sEAOOMuEFfi/OWa9GqYyElIp6MRf3ucsDgOb+e
-         YXRP7JB+jv2OEUEyqL1IHpoY2B2aB8JL1aD9l4HQnMm7zytc851j0mOkC9asb0Eown5c
-         +oUf6CI4KyDjdZ9ed0KAb1MENT9X8XJ3BtEB6jmOiN7onf+NgcIXsnpjC3wxr1AXEo8Y
-         yQqkWFOMHfxwNNJ3pyl2msr+2lH9zd7UGBJOTi+AdCm4l3+JUSsQmwqx98XdsCQwPUJw
-         ZVqw==
-X-Forwarded-Encrypted: i=1; AL+hErH6m9C7hfwijRWJ3ItckBZWm3lj1bm5HzbG7ONUzigvBLBg/CDq88iEWcEv5EH/IaJ0HZnYLocOHGrHQR60kd5I@lists.infradead.org
-X-Gm-Message-State: AB4q+uHgHd4s9mn9cgttFC25MsuBh2yFmNeR0DWDZopY2KI5FN8rUujW
-	bJpKdl39PcOrogRIfWo5k00wXtpXPX7clbHGt50Rg2j0IYYrNWL30uEa
-X-Gm-Gg: AZFdTZcm7jrJrSkvpjW6IcGT6NSZXJYRIeBlAcZj49GmYQzR24ZUC3eLP+rfn7+aFz+
-	Yo8Zavq01hgy311iTbCqPoLJu4aAme/G+yW+6oFAl4xMTEIshSTBPy6m3zYvlCzvW36J3t9G++C
-	vLNIFXiKhK2XlWDYgJuHFCSnNMhJvRy4hZn3Sv+BIjjCyH1m/cNn/AEFlMs5/1zKgeslfMmZxmF
-	lfZzYfT0iaOWML23V1QqObcYoJkXC4dE7jpCyCL9bxPxCL2JYukx16fomvjsbsZrkkzx7WqSCz4
-	UQpNeZO94JokguuXExe2gKXn5W+9aSPiT7igmms97yGul7racaAMOMXv4N2TDmEqfXMs3V6h/sN
-	b/2zbGoX+cFQgba58uN9dzmWnItPsyJVH7E4S9KsHUq1kfMLnVxrJOlPRJMEtZFLnladqm/rghr
-	b/a3M8YuIYMKAPlDmg15+tHm0Ii8sZnhh5182E9fj0WsZ5F7M/Lxue8O9JYtabX+4Qb71wazrPW
-	8Mi6jW15gAUcYUk3aaORl1grrZ8ZHq3noLhtluE1UYMEfUFv9EHdRU0ebKheiB0+1+1ienZGmJI
-	XOY+H+DXPbiNj4SPL4Ks5QOixwVvpgaL8tPWLQN0JYEa2caqFnsjGZLRmo/vLfifYoq/Nr2Redc
-	nMP5ZnNyboBhkzxCLz7WRyD/6
-X-Received: by 2002:a5d:5947:0:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4ea58d33295mr1010919f8f.2.1797374443694;
-        Tue, 15 Dec 2026 14:40:43 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1397219f8f.2.2026.12.15.14.40.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:40:43 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-mmc@vger.kernel.org
-Subject: [PATCH 5/5] arm64: dts: amlogic: t7: khadas-vim4: enable HS400 on the eMMC
-Date: Tue, 15 Dec 2026 22:40:31 +0000
-Message-ID: <20261215224031.292008-6-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215224031.292008-1-tanure@linux.com>
-References: <20261215224031.292008-1-tanure@linux.com>
+        bh=54LgmuyRp1qNf6ynYzBzLedGKmy32YS95DdOIYchk8M=;
+        b=CJvXUbEhYON4IOueRNU1f0SlcaGZQskqcZ1geVKONBQhz6KGgKKjaVH7nMW4WdF68E
+         7e3K2VPsEk1j6DFigoiIWUURFDTfKJJo5bRpl4m3cU2CU9bZTS0w3AzEHcv7yZTACV6x
+         rLnPT+mZ4BY67+y5KVrSKRsIkg72NBLguiYMRn9am6a3ev91TtkR3UGRQmugZPoBPMGa
+         jrBLizjlYwscHz/EvUYLIGQw3/V7lUfsJTQaqIE0F9khAnx8+T++GeU3MVWF7t3ljZD/
+         jzAzOgt8snxqJisGVS9cMy8DqY3mpheRDUM9NYjlcXtxMzUCDCotTuitmBOt46/NeuI/
+         HChQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797374455; x=1797979255;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=54LgmuyRp1qNf6ynYzBzLedGKmy32YS95DdOIYchk8M=;
+        b=Y0U6X28tDOt/3jU7ckOAGN/tz+4AYrViWIYV/0ucVs4GZQIJ4E1MuBnC4wDSZuonWl
+         Fu8Do+q+P5igZAjNivLVkd9bfcDkDeTyAv+7mCh3NC9VsjWJYPDbidolN8VeFoqs67Nt
+         HAgwLsMWvLcRUwUld+rIWIVxA1Pw6br3h+LozLC9gC2ybKduC+eJHenr1Z+ACdDwxR72
+         NBkBPYsktf8EfOLesXkyyr3z1ZHJuFEEnB00x8mQ+dKRrmNLPJhJQlFQJy32lg62CtSs
+         51RGC8cfQO/mSlx+TicrGqD3hmYBZRhYBe7rg9tOLLT/QtCIlDFKINNyJDBPRLA4zUQr
+         0MXw==
+X-Forwarded-Encrypted: i=1; AL+hErG534RTciKR618oUUkRzg4/IrJ5lNMMpfzOLaeJO8Rm+VObiR03MaUYh5ewwqokXxLJS9OgxvcLhSxAZ0rPiUkK@lists.infradead.org
+X-Gm-Message-State: AB4q+uFtqzJa4M5Li5hOxiXNFsYJy8CdDrVe92JN4jX7yVShmvRF1PI9
+	1/wlqwnueUDv56fB+0M82winxkEzi2vbok/MfsAdW2yIXgtt17XwSjTI//6N1YvUSeDYOQ1DftQ
+	64Wxlb6jdrg==
+X-Received: from dlgt2-n2.prod.google.com ([2002:a05:701a:cbc2:20b0:1b6:1b93:182a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cb88:20b0:1b7:732f:f18
+ with SMTP id a92af1059eb24-1b8ebfe4908mr214978c88.11.1797374454683; Tue, 15
+ Dec 2026 14:40:54 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:40:51 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215224051.2181247-1-irogers@google.com>
+Subject: [PATCH] ASoC: rockchip: rk3288-hdmi-analog: Set .owner = THIS_MODULE
+ in snd_soc_card
+From: Ian Rogers <irogers@google.com>
+To: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, 
+	Romain Perier <romain.perier@collabora.com>, linux-sound@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_144045_610112_8083871E 
-X-CRM114-Status: UNSURE (   9.59  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261215_144056_644774_B1AC47AB 
+X-CRM114-Status: GOOD (  11.95  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,34 +90,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-28.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The eMMC is an HS400 part with its data strobe wired to the SoC, but
-the node only allows HS200.
+snd_soc_bind_card() passes card->owner to snd_card_new(), which
+triggers WARN_ON(IS_MODULE(CONFIG_SND) && !module) and stores NULL in
+card->module. Subsequent control and PCM open paths call
+try_module_get(card->module), failing to pin the modular machine driver
+while audio devices are open.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
+Set .owner = THIS_MODULE in snd_soc_card_rk to match the other Rockchip
+ASoC machine drivers.
+
+Fixes: eaae2ea73593 ("ASoC: rockchip: Add machine driver for RK3288 boards that use analog/HDMI")
+Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 1 +
+ sound/soc/rockchip/rk3288_hdmi_analog.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 124692c6914c..27cb34cf1262 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -462,6 +462,7 @@ &sd_emmc_c {
- 	cap-mmc-highspeed;
- 	mmc-ddr-1_8v;
- 	mmc-hs200-1_8v;
-+	mmc-hs400-1_8v;
- 	max-frequency = <200000000>;
- 	disable-wp;
- 	non-removable;
+diff --git a/sound/soc/rockchip/rk3288_hdmi_analog.c b/sound/soc/rockchip/rk3288_hdmi_analog.c
+index c6b0218a6b6a..036bb958acd2 100644
+--- a/sound/soc/rockchip/rk3288_hdmi_analog.c
++++ b/sound/soc/rockchip/rk3288_hdmi_analog.c
+@@ -155,6 +155,7 @@ static struct snd_soc_dai_link rk_dailink = {
+ 
+ static struct snd_soc_card snd_soc_card_rk = {
+ 	.name = "ROCKCHIP-I2S",
++	.owner = THIS_MODULE,
+ 	.dai_link = &rk_dailink,
+ 	.num_links = 1,
+ 	.num_aux_devs = 0,
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.56.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
 
