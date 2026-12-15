@@ -2,78 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE464606A69B
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 01:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF32606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 01:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4y+sPRy7;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cDHEqXYP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KhHDfODM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPaOP7xR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Message-Id:MIME-Version:To:Date:Subject:From:Reply-To:Cc:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=h6rgq/g3g/+iL8MZRDbqpCSUbzoX+1MOhGq74PEnSUU=; b=4y+sPRy7Cii1aW7memGF2hQncd
-	VOdbLX5vRPY0fwg6gUATKjGd+IdCS2vsZQx2Jb1ftBn9nBtd+4FLnAjeFj/WXFSAUHog/debGBskA
-	UB+mq4PqFuBVJWofy1cqQ0Zk4viDDfNZhVThQRr44YPAuRWiH/5Hs39SxksZQ+AKADjMDD5fNblpc
-	F1kGhUxWME6gDh9+7wlMQ3Q8mbV+N5hbyy1ls/vkZvxCtgbLX9DW+D2kVVGK1XyEnctR3vl3Br2YD
-	UVIuNE5PWzPA2lzfUKSVH/13CdW/AVfMdt4UR1y5+EbBf7Vz1KacBjJcs5jTXCN37HESsRUO519Gf
-	u/zELOsQ==;
+	bh=dSC0vm8nUB+849/eWkoD4NNMgXCENPWMETK04WXEuSY=; b=KhHDfODM9v1qh8PFLSKrwgGrDO
+	QSHwIk6imwGfQQpR5Cx8+jobIJYJeqb6b+q8HdJ+/tl62CIk3JoN5o0B3wKreSWVspw7UaAnXrc2z
+	9eMEsNqNJE7aRYRdsA42emy7xMUW7cbvZzB+inQ1HMBamLibrTmV9OgcNeYLXqGa+S3yUamnz3i0R
+	lgn8e/GdrIiIg1dz/6ic83mW+nMOsj3De1LqXnuXrq0VbYUGyDU+wA+83EI6D/Vl3iRCxY8nUAgBK
+	3u3Rx+b3ungcUTdrwbNykeygt4uC12whRp3Kk8d+1vPwM+fzLT71sm3gJVfcHdAn6AVWTwDUFcmne
+	+Dgh5oXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdGvn-00000009MGn-35FK;
-	Tue, 15 Dec 2026 01:02:15 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+	id 1xdH4V-00000009Maa-28IB;
+	Tue, 15 Dec 2026 01:11:15 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdGvk-00000009MGP-2hmG
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 01:02:14 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797296531;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=h6rgq/g3g/+iL8MZRDbqpCSUbzoX+1MOhGq74PEnSUU=;
-	b=cDHEqXYPHQvA2EW8WLxmVkaQIQPy930RKfqahU4MNxGXMUec5xsrB2JybfGkZxLtJYopRb
-	Bep5ZOahZy0ti8ewnVnqms9DOAM31jL894SrTWipje50teQ36wq9kzGuGTw4cF9MhvniWv
-	B/pqL8Vl0x2BHt6iBc+x6pUJ9gFpAsI=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-331-LWidYlKSPXiPMeL-r2q1pA-1; Tue,
- 15 Dec 2026 01:02:07 +0000
-X-MC-Unique: LWidYlKSPXiPMeL-r2q1pA-1
-X-Mimecast-MFC-AGG-ID: LWidYlKSPXiPMeL-r2q1pA_1797296526
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	id 1xdH4U-00000009MaC-1Soa;
+	Tue, 15 Dec 2026 01:11:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B998F42E55;
+	Tue, 15 Dec 2026 01:11:13 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797297073;
+	b=uUNCyc9qUmpnxhyuKgPBmqnTMbsJLTOc7O881sjDPrqjntOxDQokc6dmAEjGwnA28O9t
+	 Haddf68Z9qQOGBDNCfnPNJz/KZMBYcbfjFWU6zsuPPzo5Na6YWzIuMCIRgUibJbUqIhEi
+	 jceAZ0VBArbfTbFhqQ3hEat+2unIZ/VWjY2kOhlK+x75XDlOc1NrO8M0gkLqEL3eHqfDM
+	 LgqecdhGOeipIonMQqSzTkQkTns446N+KR/zbW5FZAYeDhiJ5Iad/3dPkJZBrmplpFs9U
+	 mEAZ0X+ZQDSfaxNK71wD/T6oorlrtPFyycQ9FSb128kptWrpJllLZcM6BatkKrhU4yA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797297073;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=dSC0vm8nUB+849/eWkoD4NNMgXCENPWMETK04WXEuSY=;
+	b=RbkQJfgql4begYbn8zMtTRqOiDgXKUI5rzEasqsPt0MdTjktb7wotpFFjTuhGs6eNhWu
+	 FrcBFTaM76xNchU9SuCaIg+tN7oBWDN6s3snI6TodWeQk6GP3eS6ovGS7QUv1IKnM8GaJ
+	 tq1sfx5FXsfxHkR8ytmf+y15o5OzLan3cGm+gfEaQD0oe3mbIO7XwPEAugnqa8CQW7jKr
+	 rmZdgVkzMKYLsnf8im0CvcrJW0vMXNd2O576NGD9WSzr1kXgqVnJz267ZJVWmWmFtB74A
+	 TXtuEAJeLbujkNxPS9VPQmEscCurPcsu+qyEJXgOGZJBEeDwtWfAtsvUhS1R1DmH8Qg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 23B2219560A7;
-	Tue, 15 Dec 2026 01:02:06 +0000 (UTC)
-Received: from [172.20.217.126] (unknown [10.30.44.252])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BC104195608B;
-	Tue, 15 Dec 2026 01:02:04 +0000 (UTC)
-From: cki-project@redhat.com
-Subject: =?utf-8?b?4pyF?= PASS (MISSED 13 of 54): Test report for for-kernelci
- (7.4.0-rc7, upstream-arm-next, 5f5bd21c)
-Date: Tue, 15 Dec 2026 01:02:04 -0000
-To: catalin.marinas@arm.com, linux-arm-kernel@lists.infradead.org,
- will@kernel.org
+	by smtp.kernel.org (Postfix) with ESMTPS id 16F441F00936;
+	Tue, 15 Dec 2026 01:11:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797297073;
+	bh=dSC0vm8nUB+849/eWkoD4NNMgXCENPWMETK04WXEuSY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=lPaOP7xRUk6YaSYTLFYthoSUgJcRmNocizPcFq8+d+4H008pG7SWwjARN0uXjq3X4
+	 N/7tgHTta1dUdsSowOWlk710pJdjQGgxHG1K1JvIp2UoLXr6fmGoXWz5IzoBrDod4a
+	 7P/1COFJxvYIyf6oiSC7rw//Hs4feMPodCqSuazubRuPRiaHVnosLbgGOjy7y+M5IX
+	 5d/8d5w3Ck+CY7Yr9DnfQOzFcdk/kX6Sid2PKwDneRlDgKY6Y9b3xPLNzH77xFDXyu
+	 s+MyefFHtKSbNOUwvHyvNd47d1vXqh2o/lhAYO8mWoYxYOrzMmZECC2qrGYME4TB/E
+	 125sGEvZJL1xg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6A03F53E60;
+	Tue, 15 Dec 2026 01:11:12 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Subject: [PATCH mt76 0/2] wifi: mt76: do not read the MMIO state on USB and
+ SDIO devices
+Date: Mon, 14 Dec 2026 20:11:11 -0500
+Message-Id: <20261214-b4-disp-a0e973f2-v1-0-066a18287ea7@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Message-Id: <45210.126121420020700181@us-mta-331.us.mimecast.lan>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: ijbhbJgeFUbVDsJ62zPUYdadwRaZo3IxUYbcfgeNhJ8_1797296526
-X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_170212_850595_319BCEB2 
-X-CRM114-Status: UNSURE (   6.72  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 0.5 (/)
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAwAf2Xk2UCbjY75K+LD2qQawTmaKYOxf
+ 1/Vxzu428CkqBicmw2KfNT0NVXwpwbSfZxugsqVgRwFT77D2CGrzTg6Gfo2E+bkWuYwcHQENZu
+ LZF1/yws8lz7A9W/tHR+Slu8N9v0A34LCl3oAAAA=
+X-Change-ID: 20261214-b4-disp-a0e973f2-fc03dd69db02
+To: Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: linux-mediatek@lists.infradead.org, 
+ Peter Chiu <chui-hao.chiu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Sujuan Chen <sujuan.chen@mediatek.com>, linux-wireless@vger.kernel.org, 
+ Shayne Chen <shayne.chen@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797297071; l=2652;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=Hs5xafpHcGR+E/er0kjJTNGe0mGAf5bpsAXR7XEPHwo=;
+ b=dza5xR7qfPGQFHep8uFn/wo/oIx2jcRwtPo2IIlAdAzGPxkOiJsLETmDDJgLlsAJajbzzLeLq
+ SWkgjXcmeNTBny3C/hN4k8ysxVDVqTRjPdEjeEasKDz5mPa2SJaCn+G
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,85 +114,71 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, we tested your kernel and here are the results:
+struct mt76_dev keeps the MMIO, USB and SDIO state in one union. Some
+code that runs for every bus reads the MMIO part without checking the
+bus first. On a USB or SDIO device, that code reads fields of struct
+mt76_usb or struct mt76_sdio instead. Commits 5683e1488aa9 ("wifi: mt76:
+connac: do not check WED status for non-mmio devices") and 7981aca2bd28
+("wifi: mt76: restrict NPU/PPE active checks to MMIO devices") fixed
+some of these reads. These two patches, on the mt76 tree (b46b0a6506b6),
+fix the ones that are left:
 
-    Overall result: PASSED
-             Merge: OK
-           Compile: OK
-              Test: OK
+  1/2  mt76_npu_deinit() can pass a field of struct mt76_usb to
+       airoha_npu_put() or airoha_ppe_put_dev(): an oops when the USB
+       device is removed
+  2/2  the WED checks in the RX and TX paths read a field of the bus
+       struct: RX frames can skip mt76_rx_aggr_reorder()
 
-Tested-by: CKI Project <cki-project@redhat.com>
+The two do not depend on each other. Each bug needs a config symbol: for
+1/2, CONFIG_MT76_NPU without CONFIG_NET_MEDIATEK_SOC_WED; for 2/2,
+CONFIG_NET_MEDIATEK_SOC_WED. Which field each one reads also depends on
+the layout of struct mutex and struct mt76_usb, so the effect changes
+between kernel versions. Each patch's notes, below its --- line, give
+the layouts and the before and after results.
 
-Kernel information:
-    Commit message: Merge branch 'for-next/core' into for-kernelci
+Tested with a software model of the MT7921U (raw_gadget on dummy_hcd)
+under KASAN. 1/2: in two kernels built with the NPU symbols, v7.4-rc5
+and v7.0 plus 7981aca2bd28, and with the mt76 directory from the mt76
+tree built on that v7.4-rc5 kernel. 2/2: on the mt76 tree and on v7.0
+plus 7981aca2bd28, with only the mt76 directory built with the WED
+symbol.
 
-You can find all the details about the test run at
-    https://datawarehouse.cki-project.org/kcidb/checkouts/redhat:3198777822
+With every mt76 driver enabled (139 objects, x86_64, neither symbol
+set), the mt76 directory compiles with W=1 and passes sparse (C=2)
+without a warning, before and after 2/2. npu.c is not built in that
+config; the test kernels for 1/2 compiled it with CONFIG_WERROR.
 
-One or more kernel tests failed:
-    We also see the following known issues which are not related to your ch=
-anges:
-        Issue: [rawhide] denied  { unlink } for  pid=3D1 comm=3D"systemd" n=
-ame=3D"io.systemd.PTYBroker" dev=3D"tmpfs" ino=3D809 scontext=3Dsystem_u:sy=
-stem_r:init_t:s0 tcontext=3Dsystem_u:object_r:systemd_varlink_registry_t:s0=
- tclass=3Dlnk_file permissive=3D1
-            URL: https://redhat-internal.slack.com/archives/C04EX425HP1/p17=
-96634729717249
-            Affected tests:
-                Boot test [aarch64]
-                Reboot test [aarch64]
-        Issue: [upstream] Hardware - Firmware test suite - auto-waive failu=
-res
-            URL: https://gitlab.com/cki-project/infrastructure/-/issues/779
-            Affected tests:
-                Hardware - Firmware test suite [aarch64]
-        Issue: selinux-policy: serge-testsuite: Client ioctl BINDER_WRITE_R=
-EAD error: Invalid argument
-            URL: https://lore.kernel.org/selinux/CAAUqJDt1pXQ2KVBvMoMiDrzz8=
-ishonqhQ0nnQLEppot4nmv9Bw@mail.gmail.com/T/
-            Affected tests:
-                selinux-policy: serge-testsuite [aarch64]
+With both patches applied, I found no other read of dev->mmio in code
+that a USB or SDIO device runs (by reading the mt76 directory at
+b46b0a6506b6).
 
+---
+Bryam Vargas (2):
+      wifi: mt76: release the NPU state only for MMIO devices
+      wifi: mt76: check the WED state only for MMIO devices
 
-Tests that were not ran because of internal issues:
-    /distribution/check-install [aarch64]
-    /distribution/command [aarch64]
-    /test/misc/machineinfo [aarch64]
-    Boot test [aarch64]
-    CKI/restraint [aarch64]
-    Reboot test [aarch64]
-    SELinux Custom Module Setup [aarch64]
-    Storage - blktests - throtl [aarch64]
-    Storage - blktests - ublk [aarch64]
-    stress: stress-ng - cpu-cache [aarch64]
-    stress: stress-ng - memory [aarch64]
+ drivers/net/wireless/mediatek/mt76/mac80211.c        | 3 ++-
+ drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c | 2 +-
+ drivers/net/wireless/mediatek/mt76/npu.c             | 4 ++++
+ drivers/net/wireless/mediatek/mt76/tx.c              | 3 ++-
+ 4 files changed, 9 insertions(+), 3 deletions(-)
+---
+base-commit: b46b0a6506b6880c791b38c115ee236fcba2d65d
+change-id: 20261214-b4-disp-a0e973f2-fc03dd69db02
 
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
-If you find a failure unrelated to your changes, please ask the test mainta=
-iner to review it.
-This will prevent the failures from being incorrectly reported in the futur=
-e.
-
-Please reply to this email if you have any questions about the tests that w=
-e
-ran or if you have any suggestions on how to make future tests more effecti=
-ve.
-
-        ,-.   ,-.
-       ( C ) ( K )  Continuous
-        `-',-.`-'   Kernel
-          ( I )     Integration
-           `-'
-___________________________________________________________________________=
-___
 
 
