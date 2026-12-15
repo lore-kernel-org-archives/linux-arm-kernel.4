@@ -2,81 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E03606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:13:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB8B606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2gdYcbQ1;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=K70U0imJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NR9UQtbk;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q/8YCRbx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:To:From:Subject
+	:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lucy7ESVtWNf3muekE8fkzQ9gJ5Y57LbRE9Qd1q+pKs=; b=2gdYcbQ1v/Ah32zPF4BtfyZTSc
-	futwwmSB2sslFqqLlMQvHcDYbQUqUPpWp9ojJAuIDegIkjb3ceQMCd2+FAWGCNEj9y5s8tF9xNqxg
-	GzBMahERXS+nQDFVc0rJsBbT+/hQWU/Hh6QgbqzmOQO+t0ZVt1sQjela0U3ib8XXeBxQR/FgIa21L
-	a2UKLo3WhAHDaqhVrGbDQQ5ck3oZvor2L4jB1FEUyX6tmfYMlvjOKn7D6FNiXRbwkz2pv3e+dABDY
-	VO/CoWHbfjMGhsh4MB2hs8xBOyjrJJQ9QMjSINkKlXhzYxuILkG7czdE4Jao/colk/KD8bub5kq7s
-	lShBioeA==;
+	bh=TodSU0zatLBx0jOURbfdIQwVj3cRYXCUxvstMqRYAL8=; b=NR9UQtbk1wosSqV6csvnAAJC8G
+	Romcxnyv+gHY+2yWPeHcYu3CdjLpEkAcONQnmExQz+vtBFNXbVa+VpSzwmXldcQhi+k2hA+A+0m1u
+	+uQmC6LivOF3pN2BGk3zhDuC8458kIEkEcv84vRL/0+DkrpdbLn5gRwnyryC3vpomMulXERpOyVuH
+	hW5j8NNRRGuXr8PF8wCG+d+ssgHimmImroXvNECYx1c2YtI4FZ7ekKFROnhXid/9RFCb8ps7Z2oSR
+	t6xNxuCV8c1yv7SMpH2/3Ur3xn567tR7QVyMATFNQpsTCqChcNb7Ynk2fUQqRyfCcWPLFkNRpsKT2
+	22hssXKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRP7-0000000AR7S-1tbM;
-	Tue, 15 Dec 2026 12:13:13 +0000
-Received: from mail-m9374.xmail.ntesmail.com ([103.126.93.74])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdROv-0000000AQpF-00vx;
-	Tue, 15 Dec 2026 12:13:02 +0000
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71031eb3a;
-	Tue, 15 Dec 2026 20:12:48 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 0/5] Add support for Rockchip PWMv4
-Date: Tue, 15 Dec 2026 20:12:30 +0800
-Message-Id: <20261215121235.3176738-1-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
+	id 1xdRS5-0000000ARra-1GMf;
+	Tue, 15 Dec 2026 12:16:17 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdRS0-0000000ARr2-3P0P
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 15 Dec 2026 12:16:15 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 645982F;
+	Tue, 15 Dec 2026 04:16:09 -0800 (PST)
+Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1002F3F86F;
+	Tue, 15 Dec 2026 04:16:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797336972; bh=7S6cP54MJvbTcV4ZCs2WqgnBfbiQCOR7Vbx3jNKQ59g=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
+	b=q/8YCRbxxUoEamaNHZW5cqRBzWR1BJ+LwAJ3y6ZoVEZKDaVVsjnBtdoCWaxK7R+ZZ
+	 Onjtm6IdW7Pbock2X2StWQLizCd5iaUxdqJzkNslOGaMHoFLXnxsh13jrVHdgPH/Ac
+	 Xlq01vMFFXeJUZzRAw1Ui2SqO5Tf6CihgRDwS4H8=
+Message-ID: <dc3ee02d-b6ba-47dd-975d-bbabd0ff690f@arm.com>
+Date: Tue, 15 Dec 2026 13:16:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2799e9e1c03a8kunm1405f894429a41
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0JPVk9MQk5CSE0YSE4fQ1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=K70U0imJWtm5TqA5HiSpY0ABg4FDaDtxzJanhH6OqQIv0AUqZE2BvDXY3Ua5eWF4LlnXl4g+DbsGnhGOXo8UwfICgTcquyFTxHeAHOk32t8P8CgNIMxBLBae7AM0CBO2tJ9W43eZa5AGCIsORv3kvLlMYsfcG9GKJiw9b5qUBos=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=lucy7ESVtWNf3muekE8fkzQ9gJ5Y57LbRE9Qd1q+pKs=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/6] firmware: smccc: Add support for Live Firmware
+ Activation (LFA)
+From: Andre Przywara <andre.przywara@arm.com>
+To: Greg KH <gregkh@linuxfoundation.org>
+References: <20261214150734.984329-1-andre.przywara@arm.com>
+ <20261214150734.984329-3-andre.przywara@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261214150734.984329-3-andre.przywara@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_041301_365176_13DF5EEC 
-X-CRM114-Status: GOOD (  31.43  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_041613_009873_7136AABF 
+X-CRM114-Status: GOOD (  46.74  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,346 +69,1173 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Cc: Conor Dooley <conor+dt@kernel.org>, vsethi@nvidia.com, Salman Nabi <salman.nabi@arm.com>, Rob Herring <robh@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, Varun Wadekar <vwadekar@nvidia.com>, linux-kernel@vger.kernel.org, Trilok Soni <trilokkumar.soni@oss.qualcomm.com>, devicetree@vger.kernel.org, Nirmoy Das <nirmoyd@nvidia.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Picked from https://lore.kernel.org/all/20260420-rk3576-pwm-v5-0-ae7cfbbe5427@collabora.com/
-(Related plan [0])
+Hi Greg,
 
-The RK3576 introduces the PWMv4 IP. Compared to the previous Rockchip
-PWM generations, each channel exposes several functions (PWM
-generation, capture, frequency metering, A/B phase counting, IR
-transmit, IR receive) that share one register range, one set of
-working clocks and one interrupt.
+can I pique your interest in this new sysfs interface I am proposing, 
+under /sys/firmware? That's about an interface to trigger firmware 
+updates without a reboot, described in an Arm spec called "Live Firmware 
+Activation" [1]. All we bascially need is a way for userland to trigger 
+SMC calls to the platform firmware, which handles the magic.
 
-Each channel is modeled as a single controller node. The function of a
-channel is selected with the "rockchip,pwm-mode" property, which
-defaults to PWM generation. This series implements drivers for PWM
-generation and capture only; the remaining modes are rejected with
--EOPNOTSUPP until their drivers are added.
+I am mostly interested in a high level view whether this interface makes 
+sense, or if there is a better way to address this.
+Some overview is in the commit message below here, also in the top 
+comment in the actual code, just a bit more below.
 
-For generations that already integrate capture (v3 and before, e.g.
-RK3568), the existing dts configurations stay untouched; capture
-support there is planned by overriding the compatible of those nodes
-and implementing the driver with reference to the TI eCAP driver
-(drivers/counter/ti-ecap-capture.c).
+Link for the whole series:
+https://lore.kernel.org/linux-arm-kernel/20261214150734.984329-1-andre.przywara@arm.com/
+[1] Spec: https://support.arm.com/documentation/den0147/latest/
 
-Tested on RK3576 EVB1 with a KingstVIS LA2016, using libpwm test tools
-and the counter sysfs interface:
+Many thanks,
+Andre
 
-  /data/pwmset -c 0 -p 0 -P 1000000 -D 250000   # 1 kHz
-  /data/pwmset -c 1 -p 0 -P 500000  -D 125000   # 2 kHz
-  /data/pwmset -c 2 -p 0 -P 200000  -D 50000    # 5 kHz
-  /data/pwmset -c 3 -p 0 -P 100000  -D 25000    # 10 kHz
-  /data/pwmset -c 4 -p 0 -P 50000   -D 12500    # 20 kHz
-  /data/pwmset -c 5 -p 0 -P 20000   -D 5000     # 50 kHz
-  /data/pwmset -c 6 -p 0 -P 10000   -D 2500     # 100 kHz
-  /data/pwmset -c 7 -p 0 -P 5000    -D 1250     # 200 kHz
-  /data/pwmset -c 0 -p 0 -P 0
-  /data/pwmround -c 0 -p 0 -P 333333 -D 111111 -v
-  /data/pwmset -e -c 0 -p 0 -P 1000001
-  /data/pwmtestperf -c 0 -p 0 -P 1000000 -S 100
-  cd /sys/devices/platform/soc/2add0000.pwm/rockchip-pwm-v4-capture.*/counter*
-  echo 1 > count0/enable
-  cat count0/count count1/count
-  echo 0 > count0/enable
-  # repeat the capture sequence with 2add1000.pwm .. 2add5000.pwm
+On 12/14/26 16:07, Andre Przywara wrote:
+> From: Salman Nabi <salman.nabi@arm.com>
+> 
+> The Arm Live Firmware Activation (LFA) is a specification [1] to describe
+> activating firmware components without a reboot. Those components
+> (like TF-A's BL31, EDK-II, TF-RMM, secure paylods) would be updated the
+> usual way: via fwupd, FF-A or other secure storage methods, or via some
+> IMPDEF Out-Of-Bound method. The user can then activate this new firmware,
+> at system runtime, without requiring a reboot.
+> The specification covers the SMCCC interface to list and query available
+> components and eventually trigger the activation.
+> 
+> Add a new directory under /sys/firmware to present firmware components
+> capable of live activation. Each of them is a directory under lfa/,
+> and is identified via its UUID. The activation will be triggered by echoing
+> "1" into the "activate" file:
+> ==========================================
+> /sys/firmware/lfa # ls -l . 6c*
+> .:
+> total 0
+> drwxr-xr-x    2 0 0       0 Jan 19 11:33 47d4086d-4cfe-9846-9b95-2950cbbd5a00
+> drwxr-xr-x    2 0 0       0 Jan 19 11:33 6c0762a6-12f2-4b56-92cb-ba8f633606d9
+> drwxr-xr-x    2 0 0       0 Jan 19 11:33 d6d0eea7-fcea-d54b-9782-9934f234b6e4
+> 
+> 6c0762a6-12f2-4b56-92cb-ba8f633606d9:
+> total 0
+> --w-------    1 0 0    4096 Jan 19 11:33 activate
+> -r--r--r--    1 0 0    4096 Jan 19 11:33 activation_capable
+> -r--r--r--    1 0 0    4096 Jan 19 11:33 activation_pending
+> --w-------    1 0 0    4096 Jan 19 11:33 cancel
+> -r--r--r--    1 0 0    4096 Jan 19 11:33 cpu_rendezvous
+> -r--r--r--    1 0 0    4096 Jan 19 11:33 current_version
+> -rw-r--r--    1 0 0    4096 Jan 19 11:33 force_cpu_rendezvous
+> -r--r--r--    1 0 0    4096 Jan 19 11:33 may_reset_cpu
+> -r--r--r--    1 0 0    4096 Jan 19 11:33 pending_version
+> /sys/firmware/lfa/6c0762a6-12f2-4b56-92cb-ba8f633606d9 # grep . *
+> grep: activate: Permission denied
+> activation_capable:1
+> activation_pending:1
+> grep: cancel: Permission denied
+> cpu_rendezvous:1
+> current_version:0.7
+> force_cpu_rendezvous:1
+> may_reset_cpu:0
+> pending_version:0.8
+> /sys/firmware/lfa/6c0762a6-12f2-4b56-92cb-ba8f633606d9 # echo 1 > activate
+> [ 2825.797871] Arm LFA: firmware activation succeeded.
+> /sys/firmware/lfa/6c0762a6-12f2-4b56-92cb-ba8f633606d9 #
+> ==========================================
+> 
+> [1] https://developer.arm.com/documentation/den0147/latest/
+> 
+> Co-developed-by: Vedashree Vidwans <vvidwans@nvidia.com>
+> Signed-off-by: Vedashree Vidwans <vvidwans@nvidia.com>
+> Signed-off-by: Salman Nabi <salman.nabi@arm.com>
+> Co-developed-by: Andre Przywara <andre.przywara@arm.com>
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+> ---
+>   drivers/firmware/smccc/Kconfig  |  10 +
+>   drivers/firmware/smccc/Makefile |   1 +
+>   drivers/firmware/smccc/lfa_fw.c | 997 ++++++++++++++++++++++++++++++++
+>   drivers/firmware/smccc/smccc.c  |   5 +
+>   include/linux/arm-smccc.h       |  15 +
+>   5 files changed, 1028 insertions(+)
+>   create mode 100644 drivers/firmware/smccc/lfa_fw.c
+> 
+> diff --git a/drivers/firmware/smccc/Kconfig b/drivers/firmware/smccc/Kconfig
+> index 15e7466179a62..7fd646d515f86 100644
+> --- a/drivers/firmware/smccc/Kconfig
+> +++ b/drivers/firmware/smccc/Kconfig
+> @@ -23,3 +23,13 @@ config ARM_SMCCC_SOC_ID
+>   	help
+>   	  Include support for the SoC bus on the ARM SMCCC firmware based
+>   	  platforms providing some sysfs information about the SoC variant.
+> +
+> +config ARM_LFA
+> +	tristate "Arm Live Firmware activation support"
+> +	depends on HAVE_ARM_SMCCC_DISCOVERY && ARM64
+> +	default y
+> +	help
+> +	  Include support for triggering a Live Firmware Activation (LFA),
+> +	  which allows to upgrade certain firmware components without a reboot.
+> +	  This is described in the Arm DEN0147 specification, and relies on
+> +	  a firmware agent running in EL3.
+> diff --git a/drivers/firmware/smccc/Makefile b/drivers/firmware/smccc/Makefile
+> index 68bbff1407b8b..cddf2c460ab9d 100644
+> --- a/drivers/firmware/smccc/Makefile
+> +++ b/drivers/firmware/smccc/Makefile
+> @@ -2,3 +2,4 @@
+>   #
+>   obj-$(CONFIG_HAVE_ARM_SMCCC_DISCOVERY)	+= bus.o smccc.o kvm_guest.o
+>   obj-$(CONFIG_ARM_SMCCC_SOC_ID)	+= soc_id.o
+> +obj-$(CONFIG_ARM_LFA) += lfa_fw.o
+> diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa_fw.c
+> new file mode 100644
+> index 0000000000000..085c08dd6beed
+> --- /dev/null
+> +++ b/drivers/firmware/smccc/lfa_fw.c
+> @@ -0,0 +1,997 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (C) 2025-2026 Arm Limited
+> + *
+> + * Driver for accessing the Arm "Live Firmware Activation" (LFA) services
+> + * provided via SMCCC by platform firmware. This allows to activate certain
+> + * updated firmware components at runtime, without a reboot, as described in
+> + * Arm's DEN0147 specification:
+> + * https://developer.arm.com/documentation/den0147/latest/
+> + *
+> + * An "LFA agent" is running in EL3, providing a list for activate-able
+> + * firmware components via repeated LFA_GET_INVENTORY SMCCC calls. Those
+> + * components are identified by a UUID, which this driver uses to name
+> + * subdirectories under /sys/firmware/lfa. The properties and controls of each
+> + * firmware component are exposed as sysfs files in this directory, for a list
+> + * of them see: Documentation/ABI/testing/sysfs-firmware-lfa.
+> + *
+> + * Each firmware component sets the "activation pending" bit, if an update
+> + * image for that component becomes available, either through some host
+> + * initiated update process (UEFI capsule update), or via some out-of-band,
+> + * BMC controlled update. The latter can be signalled via an interrupt or
+> + * an ACPI notification.
+> + * The actual activation process is split in two phases: LFA_PRIME prepares
+> + * the activation, it can take longer and might require multiple calls to it.
+> + * The real handover happens with LFA_ACTIVATE then. Some firmware components'
+> + * update procedure might require to gather all CPUs in EL3 during the
+> + * LFA_ACTIVATE call, to prevent them from doing any service calls to the
+> + * firmware component being updated, but also to allow the updating firmware
+> + * component to initialise itself on each available CPU. This is called
+> + * "CPU rendezvous", some firmware components require that for their
+> + * activation. This driver chooses to do so regardless, to prevent stray
+> + * firmware accesses from the kernel during the update phase. This can be
+> + * skipped by setting the force_cpu_rendezvous sysfs file to false.
+> + */
+> +
+> +#define pr_fmt(fmt) "Arm LFA: " fmt
+> +
+> +#include <linux/arm-smccc.h>
+> +#include <linux/arm-smccc-bus.h>
+> +#include <linux/array_size.h>
+> +#include <linux/delay.h>
+> +#include <linux/fs.h>
+> +#include <linux/init.h>
+> +#include <linux/kobject.h>
+> +#include <linux/ktime.h>
+> +#include <linux/list.h>
+> +#include <linux/module.h>
+> +#include <linux/nmi.h>
+> +#include <linux/psci.h>
+> +#include <linux/rwsem.h>
+> +#include <linux/stop_machine.h>
+> +#include <linux/string.h>
+> +#include <linux/sysfs.h>
+> +#include <linux/uuid.h>
+> +#include <linux/workqueue.h>
+> +
+> +#include <uapi/linux/psci.h>
+> +
+> +#undef pr_fmt
+> +#define pr_fmt(fmt) "Arm LFA: " fmt
+> +
+> +/* CALL_AGAIN flags (returned by SMC) */
+> +#define LFA_PRIME_CALL_AGAIN		BIT(0)
+> +#define LFA_ACTIVATE_CALL_AGAIN		BIT(0)
+> +
+> +#define LFA_PRIME_BUDGET_MS		30000		/* 30s cap */
+> +#define LFA_PRIME_DELAY_MS		10		/* 10ms between polls */
+> +#define LFA_ACTIVATE_BUDGET_MS		10000		/* 10s cap */
+> +#define LFA_ACTIVATE_DELAY_MS		10		/* 10ms between polls */
+> +
+> +/* LFA return values */
+> +#define LFA_SUCCESS			0
+> +#define LFA_NOT_SUPPORTED		-1
+> +#define LFA_BUSY			-2
+> +#define LFA_AUTH_ERROR			-3
+> +#define LFA_NO_MEMORY			-4
+> +#define LFA_CRITICAL_ERROR		-5
+> +#define LFA_DEVICE_ERROR		-6
+> +#define LFA_WRONG_STATE			-7
+> +#define LFA_INVALID_PARAMETERS		-8
+> +#define LFA_COMPONENT_WRONG_STATE	-9
+> +#define LFA_INVALID_ADDRESS		-10
+> +#define LFA_ACTIVATION_FAILED		-11
+> +
+> +#define CASE_LFA_ERROR(name)		case name: return #name
+> +
+> +static const char *lfa_error_string(s64 error)
+> +{
+> +	switch (error) {
+> +	CASE_LFA_ERROR(LFA_SUCCESS);
+> +	CASE_LFA_ERROR(LFA_NOT_SUPPORTED);
+> +	CASE_LFA_ERROR(LFA_BUSY);
+> +	CASE_LFA_ERROR(LFA_AUTH_ERROR);
+> +	CASE_LFA_ERROR(LFA_NO_MEMORY);
+> +	CASE_LFA_ERROR(LFA_CRITICAL_ERROR);
+> +	CASE_LFA_ERROR(LFA_DEVICE_ERROR);
+> +	CASE_LFA_ERROR(LFA_WRONG_STATE);
+> +	CASE_LFA_ERROR(LFA_INVALID_PARAMETERS);
+> +	CASE_LFA_ERROR(LFA_COMPONENT_WRONG_STATE);
+> +	CASE_LFA_ERROR(LFA_INVALID_ADDRESS);
+> +	CASE_LFA_ERROR(LFA_ACTIVATION_FAILED);
+> +	default:
+> +		return "UNKNOWN";
+> +	}
+> +}
+> +
+> +static int lfa_to_linux_errno(s64 lfa_error)
+> +{
+> +	switch (lfa_error) {
+> +	case LFA_SUCCESS:
+> +		return 0;
+> +	case LFA_NOT_SUPPORTED:
+> +		return -EOPNOTSUPP;
+> +	case LFA_BUSY:
+> +		return -EBUSY;
+> +	case LFA_AUTH_ERROR:
+> +		return -EPERM;
+> +	case LFA_NO_MEMORY:
+> +		return -ENOMEM;
+> +	case LFA_CRITICAL_ERROR:
+> +		return -EACCES;
+> +	case LFA_DEVICE_ERROR:
+> +		return -EIO;
+> +	case LFA_WRONG_STATE:
+> +		return -EPROTO;
+> +	case LFA_INVALID_PARAMETERS:
+> +		return -EINVAL;
+> +	case LFA_COMPONENT_WRONG_STATE:
+> +		return -EPROTO;
+> +	case LFA_INVALID_ADDRESS:
+> +		return -ENXIO;
+> +	case LFA_ACTIVATION_FAILED:
+> +		return -EIO;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +enum component_attr_names {
+> +	LFA_ATTR_CURRENT_VERSION,
+> +	LFA_ATTR_PENDING_VERSION,
+> +	LFA_ATTR_ACT_CAPABLE,
+> +	LFA_ATTR_ACT_PENDING,
+> +	LFA_ATTR_MAY_RESET_CPU,
+> +	LFA_ATTR_CPU_RENDEZVOUS,
+> +	LFA_ATTR_FORCE_CPU_RENDEZVOUS,
+> +	LFA_ATTR_ACTIVATE,
+> +	LFA_ATTR_CANCEL,
+> +	LFA_ATTR_NR_ATTRS
+> +};
+> +
+> +struct fw_component {
+> +	struct kobject kobj;
+> +	int fw_seq_id;
+> +	u64 current_version;
+> +	u64 pending_version;
+> +	bool activation_capable;
+> +	bool activation_pending;
+> +	bool may_reset_cpu;
+> +	bool cpu_rendezvous;
+> +	bool cpu_rendezvous_forced;
+> +	bool use_cpu_rendezvous;
+> +};
+> +
+> +static struct fw_component *kobj_to_fw_component(struct kobject *kobj)
+> +{
+> +	return container_of(kobj, struct fw_component, kobj);
+> +}
+> +
+> +/* A UUID split over two 64-bit registers */
+> +struct uuid_regs {
+> +	u64 uuid_lo;
+> +	u64 uuid_hi;
+> +};
+> +
+> +static struct kset *lfa_kset;
+> +static struct workqueue_struct *fw_comps_update_wq;
+> +static struct work_struct fw_comps_update_work;
+> +static struct attribute *component_default_attrs[LFA_ATTR_NR_ATTRS + 1];
+> +
+> +/*
+> + * A successful component activation might change the number of available
+> + * components, leading to a re-order and thus re-assignment of the sequence IDs.
+> + * The lock protects the connection between a firmware component (through its
+> + * user visible UUID) and the sequence IDs. Anyone doing an SMC call with
+> + * a sequence ID needs to take the readers lock. Doing an activation requires
+> + * the writer lock, as that process might change the assocications.
+> + */
+> +static struct rw_semaphore smc_lock;
+> +
+> +static const struct attribute_group comp_attr_group = {
+> +	.attrs = component_default_attrs,
+> +};
+> +
+> +static const struct attribute_group *comp_default_groups[] = {
+> +	&comp_attr_group,
+> +	NULL
+> +};
+> +
+> +static void component_release(struct kobject *kobj)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +
+> +	kfree(comp);
+> +}
+> +
+> +static const struct kobj_type component_ktype = {
+> +	.release = component_release,
+> +	.sysfs_ops = &kobj_sysfs_ops,
+> +	.default_groups = comp_default_groups,
+> +};
+> +
+> +/*
+> + * After an activation, firmware components might have been removed from the
+> + * inventory. This workqueue payload function moves those components into a
+> + * private temporary list, where they can be safely destroyed separately, as
+> + * kobject_del() would be trying to take the same kset->list_lock.
+> + */
+> +static void remove_invalid_fw_components(struct work_struct *work)
+> +{
+> +	struct kobject *kobj;
+> +	bool found_item;
+> +
+> +	do {
+> +		struct fw_component *comp;
+> +
+> +		found_item = false;
+> +
+> +		spin_lock(&lfa_kset->list_lock);
+> +		list_for_each_entry(kobj, &lfa_kset->list, entry) {
+> +			comp = kobj_to_fw_component(kobj);
+> +			if (comp->fw_seq_id == -1 &&
+> +			    kobject_get_unless_zero(kobj)) {
+> +				found_item = true;
+> +				break;
+> +			}
+> +		}
+> +		spin_unlock(&lfa_kset->list_lock);
+> +		if (found_item) {
+> +			kobject_del(&comp->kobj);
+> +			kobject_put(&comp->kobj);
+> +			kobject_put(&comp->kobj);
+> +		}
+> +	} while (found_item);
+> +}
+> +
+> +static void set_component_flags(struct fw_component *comp, int seq_id,
+> +				u32 comp_flags, u64 reg_current_ver,
+> +				u64 reg_pending_ver)
+> +{
+> +	comp->fw_seq_id = seq_id;
+> +	comp->current_version = reg_current_ver;
+> +	comp->pending_version = reg_pending_ver;
+> +	comp->activation_capable = !!(comp_flags & BIT(0));
+> +	comp->activation_pending = !!(comp_flags & BIT(1));
+> +	comp->may_reset_cpu = !!(comp_flags & BIT(2));
+> +	/* cpu_rendezvous_optional bit has inverse logic in the spec */
+> +	comp->cpu_rendezvous = !(comp_flags & BIT(3));
+> +}
+> +
+> +static void update_component_flags(struct fw_component *comp,
+> +				   struct fw_component *update)
+> +{
+> +	comp->fw_seq_id = update->fw_seq_id;
+> +	comp->current_version = update->current_version;
+> +	comp->pending_version = update->pending_version;
+> +	comp->activation_capable = update->activation_capable;
+> +	comp->activation_pending = update->activation_pending;
+> +	comp->may_reset_cpu = update->may_reset_cpu;
+> +	comp->cpu_rendezvous = update->cpu_rendezvous;
+> +}
+> +
+> +static int get_nr_lfa_components(void)
+> +{
+> +	struct arm_smccc_1_2_regs regs = {
+> +		.a0 = ARM_SMCCC_LFA_GET_INFO,
+> +		.a1 = 0,		 /* lfa_info_selector = 0 */
+> +	};
+> +
+> +	/* No need for the smc_lock, since no sequence IDs are involved. */
+> +	arm_smccc_1_2_invoke(&regs, &regs);
+> +	if (regs.a0 != LFA_SUCCESS)
+> +		return (s64)regs.a0;
+> +
+> +	return regs.a1;
+> +}
+> +
+> +/*
+> + * Populate temporary new_list with current firmware components.
+> + * Also store the respective UUIDs separately.
+> + */
+> +static int enum_fw_components(int num_of_components, struct list_head *new_list,
+> +			      struct uuid_regs *uuids)
+> +{
+> +	struct arm_smccc_1_2_regs regs = { 0 }, res;
+> +	struct kobject *kobj, *temp;
+> +	struct fw_component *comp = NULL;
+> +
+> +	if (!num_of_components)
+> +		return 0;
+> +
+> +	regs.a0 = ARM_SMCCC_LFA_GET_INVENTORY;
+> +	for (int i = 0; i < num_of_components; i++) {
+> +		regs.a1 = i; /* fw_seq_id to be queried */
+> +		arm_smccc_1_2_invoke(&regs, &res);
+> +		if (res.a0 == LFA_SUCCESS) {
+> +			comp = kzalloc_obj(*comp);
+> +			if (!comp)
+> +				break;
+> +
+> +			comp->cpu_rendezvous_forced = true;
+> +			set_component_flags(comp, i, res.a3, res.a4, res.a5);
+> +			list_add_tail(&comp->kobj.entry, new_list);
+> +
+> +			uuids[i].uuid_lo = res.a1;
+> +			uuids[i].uuid_hi = res.a2;
+> +		}
+> +	}
+> +	if (!comp) {
+> +		list_for_each_entry_safe(kobj, temp, new_list, entry) {
+> +			struct fw_component *cur = kobj_to_fw_component(kobj);
+> +
+> +			kfree(cur);
+> +		}
+> +		return -ENOMEM;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Go over the existing kset list to match components which still exist in the
+> + * new list. Update their properties in the kset list, but leave them connected
+> + * there otherwise. After that they will be removed from the new list.
+> + * Any components in the kset list which don't exist anymore in the new list
+> + * will be marked as invalid. We cannot remove it yet while the sysfs handler
+> + * runs, also not with the list lock held.
+> + */
+> +static bool update_existing_fw_components(struct list_head *new_list,
+> +					  struct uuid_regs *uuids,
+> +					  struct kset *kset)
+> +{
+> +	struct kobject *kobj, *temp;
+> +	bool remove_items = false;
+> +
+> +	spin_lock(&kset->list_lock);
+> +	list_for_each_entry_safe(kobj, temp, &kset->list, entry) {
+> +		struct fw_component *comp = NULL;
+> +		struct kobject *new_comp, *temp2;
+> +		char comp_id_str[40];
+> +
+> +		list_for_each_entry_safe(new_comp, temp2, new_list, entry) {
+> +			struct fw_component *cur = kobj_to_fw_component(new_comp);
+> +
+> +			snprintf(comp_id_str, sizeof(comp_id_str), "%pUb",
+> +				 &uuids[cur->fw_seq_id]);
+> +			if (strcmp(kobject_name(kobj), comp_id_str))
+> +				continue;
+> +
+> +			comp = kobj_to_fw_component(kobj);
+> +			update_component_flags(comp, cur);
+> +			list_del(&new_comp->entry);
+> +			kfree(new_comp);
+> +
+> +			break;
+> +		}
+> +		/* Entry in old list no longer in list of components. */
+> +		if (!comp) {
+> +			struct fw_component *old = kobj_to_fw_component(kobj);
+> +
+> +			old->fw_seq_id = -1;
+> +			remove_items = true;
+> +		}
+> +	}
+> +	spin_unlock(&kset->list_lock);
+> +
+> +	return remove_items;
+> +}
+> +
+> +/*
+> + * Iterate over the new list to find any new components, and
+> + * add them to the kset, to also initialise their kobj.
+> + */
+> +static int add_new_fw_components(struct list_head *new_list,
+> +				 struct uuid_regs *uuids,
+> +				 struct kset *kset)
+> +{
+> +	struct kobject *kobj, *temp;
+> +	int ret;
+> +
+> +	ret = 0;
+> +	list_for_each_entry_safe(kobj, temp, new_list, entry) {
+> +		struct fw_component *cur = kobj_to_fw_component(kobj);
+> +		char comp_id_str[40];
+> +
+> +		/* to move to the real list, take it out here first */
+> +		list_del(&kobj->entry);
+> +
+> +		if (!ret) {
+> +			kobj->kset = kset;
+> +			snprintf(comp_id_str, sizeof(comp_id_str), "%pUb",
+> +				 &uuids[cur->fw_seq_id]);
+> +			ret = kobject_init_and_add(kobj, &component_ktype, NULL,
+> +						   "%s", comp_id_str);
+> +			if (ret)
+> +				kobject_put(kobj);
+> +			else
+> +				kobject_uevent(kobj, KOBJ_ADD);
+> +		} else {
+> +			kfree(cur);
+> +		}
+> +	}
+> +
+> +	return ret;
+> +}
+> +
+> +/*
+> + * Update (or populate initially) the list of firmware components.
+> + * First iterate through all components advertised by the SMCCC interface,
+> + * and create a private, temporary list out of them. This can be done without
+> + * any list lock and independent of any kset locking.
+> + * Then go through an existing list (if that exists), and update any entries
+> + * that are still advertised. We cannot use the new list directly, as the
+> + * sysfs framework knows about the kobj address in the old struct allocation.
+> + * Any component that is no longer advertised (not in the new list), will
+> + * be marked with an invalid sequence ID, to be removed later.
+> + * In a third step we go over any remaining components in the new list (those
+> + * which didn't exist before), and add them to the kset list, which populates
+> + * their kobj instance and connects them to the sysfs framework.
+> + * The no longer valid components will be removed in queued work.
+> + *
+> + * Must be called with the smc_lock writers lock held, to prevent SMC calls
+> + * while the sequence IDs are potentially invalid.
+> + */
+> +static int update_fw_components(struct kset *kset)
+> +{
+> +	int num_of_components, ret;
+> +	struct uuid_regs *uuids;
+> +	LIST_HEAD(new_list);
+> +	bool remove_items;
+> +
+> +	num_of_components = get_nr_lfa_components();
+> +	if (num_of_components <= 0) {
+> +		pr_err("Error getting number of LFA components\n");
+> +		return -ENODEV;
+> +	}
+> +
+> +	uuids = kzalloc_objs(struct uuid_regs, num_of_components);
+> +	if (!uuids)
+> +		return -ENOMEM;
+> +
+> +	ret = enum_fw_components(num_of_components, &new_list, uuids);
+> +	if (ret) {
+> +		kfree(uuids);
+> +		return ret;
+> +	}
+> +
+> +	remove_items = update_existing_fw_components(&new_list, uuids, kset);
+> +
+> +	ret = add_new_fw_components(&new_list, uuids, kset);
+> +	kfree(uuids);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * Removing no longer valid component directories cannot be done from
+> +	 * within a sysfs handler, since the kobject_del() would wait for this
+> +	 * handler here to finish first. So postpone the list cleanup to a
+> +	 * workqueue.
+> +	 */
+> +	if (remove_items)
+> +		queue_work(fw_comps_update_wq, &fw_comps_update_work);
+> +
+> +	return 0;
+> +}
+> +
+> +static int lfa_cancel(void *data)
+> +{
+> +	struct fw_component *comp = data;
+> +	struct arm_smccc_1_2_regs regs = { 0 };
+> +
+> +	down_read(&smc_lock);
+> +	if (comp->fw_seq_id == -1) {
+> +		up_read(&smc_lock);
+> +		return -ENODEV;
+> +	}
+> +
+> +	regs.a0 = ARM_SMCCC_LFA_CANCEL;
+> +	regs.a1 = comp->fw_seq_id;
+> +	arm_smccc_1_2_invoke(&regs, &regs);
+> +	up_read(&smc_lock);
+> +
+> +	/*
+> +	 * When firmware activation is called with "skip_cpu_rendezvous=1",
+> +	 * LFA_CANCEL can fail with LFA_BUSY if the activation could not be
+> +	 * cancelled.
+> +	 */
+> +	if (regs.a0 != LFA_SUCCESS) {
+> +		pr_err("Activation not cancelled for component %s: %s (%ld)\n",
+> +		       kobject_name(&comp->kobj), lfa_error_string(regs.a0),
+> +		       (long)regs.a0);
+> +		return lfa_to_linux_errno((s64)regs.a0);
+> +	}
+> +
+> +	pr_info("Activation cancelled for component %s\n",
+> +		kobject_name(&comp->kobj));
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Try a single activation call. The smc_lock writer lock must be held,
+> + * and it must be called from inside stop_machine() when CPU rendezvous is
+> + * required.
+> + * Returns a Linux error code, not an LFA one.
+> + */
+> +static int call_lfa_activate(void *data)
+> +{
+> +	/*
+> +	 * Use the cached value of the rendezvous status, to be consistent
+> +	 * with how we were called (via stop_machine() or not).
+> +	 * As we do not support updates requiring a CPU reset (yet),
+> +	 * we can skip the entry point and context ID parameters.
+> +	 */
+> +	struct fw_component *comp = data;
+> +	struct arm_smccc_1_2_regs regs = {
+> +		.a0 = ARM_SMCCC_LFA_ACTIVATE,
+> +		.a1 = comp->fw_seq_id,
+> +		.a2 = !comp->use_cpu_rendezvous,
+> +		.a3 = 0,	/* unused entry point */
+> +		.a4 = 0,	/* unused context ID */
+> +	};
+> +
+> +	touch_nmi_watchdog();
+> +	arm_smccc_1_2_invoke(&regs, &regs);
+> +	if ((s64)regs.a0 < 0)
+> +		return lfa_to_linux_errno((s64)regs.a0);
+> +
+> +	if (regs.a1 & LFA_ACTIVATE_CALL_AGAIN)
+> +		return -EAGAIN;
+> +
+> +	return 0;
+> +}
+> +
+> +static int activate_fw_component(struct fw_component *comp)
+> +{
+> +	ktime_t end = ktime_add_ms(ktime_get(), LFA_ACTIVATE_BUDGET_MS);
+> +	int ret, uret;
+> +
+> +	do {
+> +		down_write(&smc_lock);
+> +		if (comp->fw_seq_id == -1) {
+> +			up_write(&smc_lock);
+> +			return -ENODEV;
+> +		}
+> +		/*
+> +		 * cpu_rendezvous_forced is set by the administrator, via sysfs,
+> +		 * cpu_rendezvous is dictated by each firmware component.
+> +		 * All cores call into the firmware with the same arguments.
+> +		 */
+> +		comp->use_cpu_rendezvous = comp->cpu_rendezvous_forced ||
+> +					   comp->cpu_rendezvous;
+> +		if (comp->use_cpu_rendezvous)
+> +			ret = stop_machine(call_lfa_activate, comp,
+> +					   cpu_online_mask);
+> +		else
+> +			ret = call_lfa_activate(comp);
+> +		if (!ret)
+> +			uret = update_fw_components(comp->kobj.kset);
+> +		up_write(&smc_lock);
+> +
+> +		if (!ret) {
+> +			if (uret)
+> +				pr_err("LFA_ACTIVATE succeeded, but GET_INVENTORY returned %d\n",
+> +				       uret);
+> +			return 0;
+> +		}
+> +
+> +		if (ret == -EAGAIN || ret == -EBUSY) {
+> +			if (ktime_before(ktime_get(), end)) {
+> +				if (msleep_interruptible(LFA_ACTIVATE_DELAY_MS))
+> +					ret = -EINTR;
+> +			} else {
+> +				ret = -ETIMEDOUT;
+> +			}
+> +		}
+> +	} while (ret == -EAGAIN || ret == -EBUSY);
+> +
+> +	lfa_cancel(comp);
+> +
+> +	pr_err("LFA_ACTIVATE for component %s failed\n",
+> +	       kobject_name(&comp->kobj));
+> +
+> +	return ret;
+> +}
+> +
+> +static int prime_fw_component(struct fw_component *comp)
+> +{
+> +	ktime_t end = ktime_add_ms(ktime_get(), LFA_PRIME_BUDGET_MS);
+> +	bool prime_pending = false;
+> +	bool retry;
+> +	int ret = 0;
+> +
+> +	if (comp->may_reset_cpu) {
+> +		pr_err("CPU reset not supported by kernel driver\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	/*
+> +	 * LFA_PRIME will return 1 in regs.a1 if the firmware priming
+> +	 * is still in progress. In that case LFA_PRIME will need to
+> +	 * be called again.
+> +	 * regs.a1 will become 0 once the prime process completes.
+> +	 */
+> +	do {
+> +		struct arm_smccc_1_2_regs regs = {
+> +			.a0 = ARM_SMCCC_LFA_PRIME,
+> +		};
+> +
+> +		retry = false;
+> +		touch_nmi_watchdog();
+> +		down_read(&smc_lock);
+> +		if (comp->fw_seq_id == -1) {
+> +			up_read(&smc_lock);
+> +			return -ENODEV;
+> +		}
+> +		regs.a1 = comp->fw_seq_id;
+> +		arm_smccc_1_2_invoke(&regs, &regs);
+> +		up_read(&smc_lock);
+> +
+> +		if ((s64)regs.a0 < 0) {
+> +			pr_err("LFA_PRIME for component %s failed: %s (%ld)\n",
+> +			       kobject_name(&comp->kobj),
+> +			       lfa_error_string((s64)regs.a0), (long)regs.a0);
+> +			ret = lfa_to_linux_errno((s64)regs.a0);
+> +			if (!prime_pending)
+> +				return ret;
+> +			break;
+> +		}
+> +
+> +		if ((regs.a1 & LFA_PRIME_CALL_AGAIN)) {
+> +			prime_pending = true;
+> +			if (ktime_before(ktime_get(), end)) {
+> +				if (msleep_interruptible(LFA_PRIME_DELAY_MS)) {
+> +					ret = -EINTR;
+> +					break;
+> +				}
+> +			} else {
+> +				pr_err("LFA_PRIME for component %s timed out\n",
+> +				       kobject_name(&comp->kobj));
+> +				ret = -ETIMEDOUT;
+> +				break;
+> +			}
+> +			retry = true;
+> +		}
+> +	} while (retry);
+> +
+> +	if (ret)
+> +		lfa_cancel(comp);
+> +
+> +	return ret;
+> +}
+> +
+> +static ssize_t activation_capable_show(struct kobject *kobj,
+> +				       struct kobj_attribute *attr, char *buf)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +
+> +	return sysfs_emit(buf, "%d\n", comp->activation_capable);
+> +}
+> +
+> +/* called with smc_lock held */
+> +static int _update_fw_component_pending(struct fw_component *comp)
+> +{
+> +	struct arm_smccc_1_2_regs regs = {
+> +		.a0 = ARM_SMCCC_LFA_GET_INVENTORY,
+> +		.a1 = comp->fw_seq_id,
+> +	};
+> +
+> +	if (comp->fw_seq_id == -1)
+> +		return -ENODEV;
+> +
+> +	arm_smccc_1_2_invoke(&regs, &regs);
+> +	if (regs.a0 == LFA_SUCCESS)
+> +		comp->activation_pending = !!(regs.a3 & BIT(1));
+> +
+> +	return lfa_to_linux_errno((s64)regs.a0);
+> +}
+> +
+> +static int update_fw_component_pending(struct fw_component *comp)
+> +{
+> +	int ret;
+> +
+> +	down_read(&smc_lock);
+> +	ret = _update_fw_component_pending(comp);
+> +	up_read(&smc_lock);
+> +
+> +	return ret;
+> +}
+> +
+> +static ssize_t activation_pending_show(struct kobject *kobj,
+> +				       struct kobj_attribute *attr, char *buf)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +	bool before = comp->activation_pending;
+> +	int ret;
+> +
+> +	/*
+> +	 * Activation pending status can change anytime thus we need to update
+> +	 * and return its current value
+> +	 */
+> +	ret = update_fw_component_pending(comp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!before && comp->activation_pending)
+> +		kobject_uevent(kobj, KOBJ_CHANGE);
+> +
+> +	return sysfs_emit(buf, "%d\n", comp->activation_pending);
+> +}
+> +
+> +static ssize_t may_reset_cpu_show(struct kobject *kobj,
+> +				  struct kobj_attribute *attr, char *buf)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +
+> +	return sysfs_emit(buf, "%d\n", comp->may_reset_cpu);
+> +}
+> +
+> +static ssize_t cpu_rendezvous_show(struct kobject *kobj,
+> +				   struct kobj_attribute *attr, char *buf)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +
+> +	return sysfs_emit(buf, "%d\n", comp->cpu_rendezvous);
+> +}
+> +
+> +static ssize_t force_cpu_rendezvous_store(struct kobject *kobj,
+> +					  struct kobj_attribute *attr,
+> +					  const char *buf, size_t count)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +	int ret;
+> +
+> +	ret = kstrtobool(buf, &comp->cpu_rendezvous_forced);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return count;
+> +}
+> +
+> +static ssize_t force_cpu_rendezvous_show(struct kobject *kobj,
+> +					 struct kobj_attribute *attr, char *buf)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +
+> +	return sysfs_emit(buf, "%d\n", comp->cpu_rendezvous_forced);
+> +}
+> +
+> +static ssize_t current_version_show(struct kobject *kobj,
+> +				    struct kobj_attribute *attr, char *buf)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +	u64 current_version = comp->current_version;
+> +
+> +	return sysfs_emit(buf, "%u.%u\n",
+> +			  upper_32_bits(current_version),
+> +			  lower_32_bits(current_version));
+> +}
+> +
+> +static ssize_t pending_version_show(struct kobject *kobj,
+> +				    struct kobj_attribute *attr, char *buf)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +	struct arm_smccc_1_2_regs regs = { 0 };
+> +
+> +	/*
+> +	 * Similar to activation pending, this value can change following an
+> +	 * update, we need to retrieve fresh info instead of stale information.
+> +	 * Update the activation_pending status on the way.
+> +	 */
+> +	down_read(&smc_lock);
+> +	if (comp->fw_seq_id == -1) {
+> +		up_read(&smc_lock);
+> +		return -ENODEV;
+> +	}
+> +	regs.a0 = ARM_SMCCC_LFA_GET_INVENTORY;
+> +	regs.a1 = comp->fw_seq_id;
+> +	arm_smccc_1_2_invoke(&regs, &regs);
+> +	up_read(&smc_lock);
+> +	if (regs.a0 == LFA_SUCCESS) {
+> +		comp->activation_pending = !!(regs.a3 & BIT(1));
+> +		if (regs.a5 != 0 && comp->activation_pending) {
+> +			u32 maj, min;
+> +
+> +			comp->pending_version = regs.a5;
+> +			maj = upper_32_bits(regs.a5);
+> +			min = lower_32_bits(regs.a5);
+> +
+> +			return sysfs_emit(buf, "%u.%u\n", maj, min);
+> +		}
+> +
+> +		return 0;
+> +	}
+> +
+> +	return lfa_to_linux_errno((s64)regs.a0);
+> +}
+> +
+> +static ssize_t activate_store(struct kobject *kobj, struct kobj_attribute *attr,
+> +			      const char *buf, size_t count)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +	bool activate;
+> +	int ret;
+> +
+> +	ret = kstrtobool(buf, &activate);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!activate)
+> +		return count;
+> +
+> +	ret = prime_fw_component(comp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = activate_fw_component(comp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	pr_info("%s: successfully activated\n", kobject_name(&comp->kobj));
+> +
+> +	return count;
+> +}
+> +
+> +static ssize_t cancel_store(struct kobject *kobj, struct kobj_attribute *attr,
+> +			    const char *buf, size_t count)
+> +{
+> +	struct fw_component *comp = kobj_to_fw_component(kobj);
+> +	bool cancel;
+> +	int ret;
+> +
+> +	ret = kstrtobool(buf, &cancel);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!cancel)
+> +		return count;
+> +
+> +	ret = lfa_cancel(comp);
+> +	if (ret != 0)
+> +		return ret;
+> +
+> +	return count;
+> +}
+> +
+> +static struct kobj_attribute comp_attrs_group[LFA_ATTR_NR_ATTRS] = {
+> +	[LFA_ATTR_CURRENT_VERSION]	= __ATTR_RO(current_version),
+> +	[LFA_ATTR_PENDING_VERSION]	= __ATTR_RO(pending_version),
+> +	[LFA_ATTR_ACT_CAPABLE]		= __ATTR_RO(activation_capable),
+> +	[LFA_ATTR_ACT_PENDING]		= __ATTR_RO(activation_pending),
+> +	[LFA_ATTR_MAY_RESET_CPU]	= __ATTR_RO(may_reset_cpu),
+> +	[LFA_ATTR_CPU_RENDEZVOUS]	= __ATTR_RO(cpu_rendezvous),
+> +	[LFA_ATTR_FORCE_CPU_RENDEZVOUS]	= __ATTR_RW(force_cpu_rendezvous),
+> +	[LFA_ATTR_ACTIVATE]		= __ATTR_WO(activate),
+> +	[LFA_ATTR_CANCEL]		= __ATTR_WO(cancel)
+> +};
+> +
+> +static void init_component_default_attrs(void)
+> +{
+> +	for (int i = 0; i < LFA_ATTR_NR_ATTRS; i++)
+> +		component_default_attrs[i] = &comp_attrs_group[i].attr;
+> +	component_default_attrs[LFA_ATTR_NR_ATTRS] = NULL;
+> +}
+> +
+> +static void _clean_fw_components_tree(void)
+> +{
+> +	struct kobject *kobj;
+> +
+> +	spin_lock(&lfa_kset->list_lock);
+> +	list_for_each_entry(kobj, &lfa_kset->list, entry) {
+> +		struct fw_component *comp = kobj_to_fw_component(kobj);
+> +
+> +		comp->fw_seq_id = -1;
+> +	}
+> +	spin_unlock(&lfa_kset->list_lock);
+> +
+> +	queue_work(fw_comps_update_wq, &fw_comps_update_work);
+> +}
+> +
+> +static void clean_fw_components_tree(void)
+> +{
+> +	down_write(&smc_lock);
+> +	_clean_fw_components_tree();
+> +	up_write(&smc_lock);
+> +}
+> +
+> +static bool lfa_smccc_has_all_functions(void)
+> +{
+> +	struct arm_smccc_1_2_regs regs = { 0 }, res;
+> +	u32 fn_id;
+> +
+> +	regs.a0 = ARM_SMCCC_LFA_FEATURES;
+> +
+> +	for (fn_id = ARM_SMCCC_LFA_GET_INFO;
+> +	     fn_id <= ARM_SMCCC_LFA_CANCEL;
+> +	     fn_id++) {
+> +		regs.a1 = fn_id;
+> +		arm_smccc_1_2_invoke(&regs, &res);
+> +		if (res.a0)
+> +			return false;
+> +	}
+> +
+> +	return true;
+> +}
+> +
+> +static int lfa_smccc_probe(struct arm_smccc_device *sdev)
+> +{
+> +	struct arm_smccc_1_2_regs regs = { 0 };
+> +	int err;
+> +
+> +	/* The LFA spec requires SMCCC v1.2 or higher. */
+> +	if (arm_smccc_get_version() < ARM_SMCCC_VERSION_1_2)
+> +		return -EOPNOTSUPP;
+> +
+> +	regs.a0 = ARM_SMCCC_LFA_VERSION;
+> +	arm_smccc_1_2_invoke(&regs, &regs);
+> +	if ((s32)regs.a0 == LFA_NOT_SUPPORTED)
+> +		return -ENODEV;
+> +
+> +	if (!lfa_smccc_has_all_functions())
+> +		return -EOPNOTSUPP;
+> +
+> +	pr_info("Live Firmware Activation: detected v%d.%d\n",
+> +		upper_16_bits(regs.a0), lower_16_bits(regs.a0));
+> +
+> +	fw_comps_update_wq = alloc_workqueue("fw_comps_update_wq",
+> +					     WQ_UNBOUND | WQ_MEM_RECLAIM, 1);
+> +	if (!fw_comps_update_wq) {
+> +		pr_err("Failed to allocate workqueue.\n");
+> +		return -ENOMEM;
+> +	}
+> +	INIT_WORK(&fw_comps_update_work, remove_invalid_fw_components);
+> +
+> +	init_component_default_attrs();
+> +	lfa_kset = kset_create_and_add("lfa", NULL, firmware_kobj);
+> +	if (!lfa_kset) {
+> +		destroy_workqueue(fw_comps_update_wq);
+> +		return -ENOMEM;
+> +	}
+> +
+> +	init_rwsem(&smc_lock);
+> +
+> +	/*
+> +	 * Take the writers lock to prevent userspace accesses until we are
+> +	 * finished with the initialisation.
+> +	 */
+> +	down_write(&smc_lock);
+> +	err = update_fw_components(lfa_kset);
+> +	if (err) {
+> +		_clean_fw_components_tree();
+> +		up_write(&smc_lock);
+> +		flush_workqueue(fw_comps_update_wq);
+> +		destroy_workqueue(fw_comps_update_wq);
+> +		kset_unregister(lfa_kset);
+> +		return err;
+> +	}
+> +	up_write(&smc_lock);
+> +
+> +	return err;
+> +}
+> +
+> +static void lfa_smccc_remove(struct arm_smccc_device *sdev)
+> +{
+> +	clean_fw_components_tree();
+> +	flush_workqueue(fw_comps_update_wq);
+> +	destroy_workqueue(fw_comps_update_wq);
+> +	kset_unregister(lfa_kset);
+> +}
+> +
+> +static const struct arm_smccc_device_id lfa_smccc_id_table[] = {
+> +	{ .func_id = ARM_SMCCC_LFA_VERSION },
+> +	{}
+> +};
+> +MODULE_DEVICE_TABLE(arm_smccc, lfa_smccc_id_table);
+> +
+> +static struct arm_smccc_driver smccc_lfa_driver = {
+> +	.name		= KBUILD_MODNAME,
+> +	.probe		= lfa_smccc_probe,
+> +	.remove		= lfa_smccc_remove,
+> +	.id_table	= lfa_smccc_id_table,
+> +};
+> +
+> +module_arm_smccc_driver(smccc_lfa_driver);
+> +
+> +MODULE_DESCRIPTION("ARM Live Firmware Activation (LFA)");
+> +MODULE_LICENSE("GPL");
+> diff --git a/drivers/firmware/smccc/smccc.c b/drivers/firmware/smccc/smccc.c
+> index 5dc768ac4143a..848d992141568 100644
+> --- a/drivers/firmware/smccc/smccc.c
+> +++ b/drivers/firmware/smccc/smccc.c
+> @@ -100,6 +100,11 @@ static const struct smccc_device_info smccc_devices[] __initconst = {
+>   		.requires_smc   = true,
+>   		.device_name    = "arm-rsi",
+>   	},
+> +	{
+> +		.func_id        = ARM_SMCCC_LFA_VERSION,
+> +		.requires_smc   = false,
+> +		.device_name    = "arm-smccc-lfa",
+> +	},
+>   };
+>   
+>   static bool __init smccc_probe_smccc_device(const struct smccc_device_info *smccc_dev)
+> diff --git a/include/linux/arm-smccc.h b/include/linux/arm-smccc.h
+> index 4de81848fe2ee..381d527c16a4c 100644
+> --- a/include/linux/arm-smccc.h
+> +++ b/include/linux/arm-smccc.h
+> @@ -304,6 +304,21 @@
+>   			   ARM_SMCCC_OWNER_STANDARD,		\
+>   			   0x53)
+>   
+> +/* Live Firmware Activation (LFA) calls (defined by ARM DEN0147) */
+> +#define ARM_SMCCC_LFA_FN_BASE					\
+> +	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,			\
+> +			   ARM_SMCCC_SMC_64,			\
+> +			   ARM_SMCCC_OWNER_STANDARD,		\
+> +			   0x2e0)
+> +#define ARM_SMCCC_LFA_FN(n)		(ARM_SMCCC_LFA_FN_BASE + (n))
+> +#define ARM_SMCCC_LFA_VERSION		ARM_SMCCC_LFA_FN(0)
+> +#define ARM_SMCCC_LFA_FEATURES		ARM_SMCCC_LFA_FN(1)
+> +#define ARM_SMCCC_LFA_GET_INFO		ARM_SMCCC_LFA_FN(2)
+> +#define ARM_SMCCC_LFA_GET_INVENTORY	ARM_SMCCC_LFA_FN(3)
+> +#define ARM_SMCCC_LFA_PRIME		ARM_SMCCC_LFA_FN(4)
+> +#define ARM_SMCCC_LFA_ACTIVATE		ARM_SMCCC_LFA_FN(5)
+> +#define ARM_SMCCC_LFA_CANCEL		ARM_SMCCC_LFA_FN(6)
+> +
+>   /*
+>    * Return codes defined in ARM DEN 0070A
+>    * ARM DEN 0070A is now merged/consolidated into ARM DEN 0028 C
 
-The loopback setup was configured with a local test-only dts fragment
-included from rk3576-evb1-v10.dts (not part of this series): PWM2
-channels 0..7 are enabled as PWM outputs and PWM1 channels 0..5 as
-capture inputs, with pin conflicts on the EVB resolved by disabling
-audio/uart4/HDMI and selecting alternate pin muxes. For example:
-
-  &pwm2_8ch_0 {
-          status = "okay";
-          rockchip,clk-src = "pwm";
-  };
-
-  &pwm1_6ch_0 {
-          /delete-property/ #pwm-cells;
-          status = "okay";
-          rockchip,clk-src = "pwm";
-          rockchip,pwm-mode = "capture";
-          pinctrl-0 = <&pwm1m1_ch0>;
-  };
-
-Test results:
-- All 8 PWM2 channels start output (1 kHz to 200 kHz, 25% duty).
-- Channels set to capture via "rockchip,pwm-mode" enumerate their
-  counter device and count from the first enable.
-- Disable settles at the inactive level after at most one period;
-  repeated enable/disable cycles and reconfiguration while running
-  behave.
-- Non-divisible period/duty requests round per the documented rules;
-  exact mode rejects unrepresentable requests with -EDOM.
-- Multiple channels run concurrently on the shared working clock.
-- Six counter captures fed by different output frequencies measure
-  LPC/HPC level durations in working clock cycles and match theory
-  exactly.
-- No PWM_DEBUG warnings throughout.
-
-[0] https://lore.kernel.org/all/68d54499-044c-45af-abbb-9aa7bc212db5@rock-chips.com/
-
-Damon Ding (3):
-  dt-bindings: pwm: Add Rockchip RK3576 PWMv4 controller
-  mfd: Add Rockchip PWMv4 core driver
-  pwm: rockchip: Add support for PWMv4
-
-Nicolas Frattaroli (2):
-  counter: Add rockchip-pwm-capture driver
-  arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
-
- .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 121 +++++
- MAINTAINERS                                   |  13 +
- arch/arm64/boot/dts/rockchip/rk3576.dtsi      | 208 +++++++
- drivers/counter/Kconfig                       |   7 +
- drivers/counter/Makefile                      |   1 +
- drivers/counter/rockchip-pwm-capture.c        | 512 ++++++++++++++++++
- drivers/mfd/Kconfig                           |  17 +
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/rockchip-pwm-v4.c                 | 183 +++++++
- drivers/pwm/Kconfig                           |   2 +
- drivers/pwm/pwm-rockchip.c                    | 371 ++++++++++++-
- include/linux/mfd/rockchip-pwm-v4.h           | 126 +++++
- 12 files changed, 1559 insertions(+), 3 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
- create mode 100644 drivers/counter/rockchip-pwm-capture.c
- create mode 100644 drivers/mfd/rockchip-pwm-v4.c
- create mode 100644 include/linux/mfd/rockchip-pwm-v4.h
-
----
-
-Changes in v9:
-(YAML)
-- Align the "#pwm-cells" description with the schema: the property is
-  required for the PWM function but not forbidden for the other modes.
-  (Sashiko)
-(MFD)
-- Wrap .pm with pm_sleep_ptr(), so the empty struct dev_pm_ops no
-  longer stays in .rodata when CONFIG_PM_SLEEP is disabled. (Sashiko)
-- Drop the rockchip_pwm_v4_is_enabled() helper from the shared header,
-  as each function driver decides differently whether its channel is
-  enabled.
-(PWM)
-- Release the exclusive rate in rockchip_pwm_v4_write_wf() even if the
-  hardware reports the channel as disabled. (Sashiko)
-- Only report a waveform in rockchip_pwm_v4_read_wf() when CTRL equals
-  the flags written by this driver. (Sashiko)
-- Fix an OF node reference leak with
-  platform_device_set_of_node_from_dev(). (Sashiko)
-- Move the enabled check into a rockchip_pwm_v4_is_enabled() helper
-  that also requires CTRL to match the continuous-mode flags, and use
-  it in read_wf(), write_wf() and probe_v4().
-(COUNTER)
-- Read the enable state from the ENABLE and CTRL registers instead of
-  caching it, matching PWMV4_CTRL_CAP_FLAGS, so enable_read() works in
-  hardirq context without a mutex and count_read() always returns the
-  latched hardware values.
-- Pulse PWMV4_CTRL_UPDATE_EN when enabling capture, so the capture mode
-  written to PWM_CTRL is latched. (Sashiko)
-- Implement .events_configure() to unmask the capture interrupts only
-  for watched channels, clearing stale capture status first. (Sashiko)
-- Reject enable writes with -ENODEV once removal started, so a
-  concurrent sysfs write cannot re-enable the channel after remove()
-  quiesced it. (Sashiko)
-- Add suspend/resume callbacks that stop capture before the PWMv4 state
-  is lost and reprogram the channel on resume. (Sashiko)
-
-Changes in v8:
-(YAML)
-- Fix the yamllint commas warning and the example validation error
-  reported by Rob's bot on v7: write the required list as a block
-  sequence and keep only a single example. (Rob)
-- Simplify the "#pwm-cells" constraint to require it only when the
-  "rockchip,pwm-mode" property is absent or "pwm", instead of
-  forbidding it for the other modes. (Rob)
-- Put pinctrl-0 before pinctrl-names to satisfy dt-check-style.
-  (Sashiko)
-(MFD)
-- Select MFD_CORE, as the probe registers the function device through
-  the MFD cell helpers. (Sashiko)
-- Save the clock source selector written at probe and restore it on
-  resume, so the selected clock survives deep suspend on non-PMU
-  channels. (Sashiko)
-- Drop the redundant dev_err_probe() after platform_get_irq(), which
-  already reports the error. (Sashiko)
-(PWM)
-- Inherit the parent OF node before registering the PWM chip, so
-  device tree consumers can resolve the provider. (Sashiko)
-- Round sub-tick periods up to the smallest representable period and
-  report the rounding to the PWM core. (Sashiko)
-- Cap the disable settle wait at 100 ms, so a very low frequency
-  cannot stall the PWM subsystem, and avoid truncating the delay on
-  32-bit builds. (Sashiko)
-- Only report the channel as enabled in continuous mode from
-  read_waveform(), and clamp the read back period/duty/offset values
-  to a valid waveform. (Sashiko)
-- Add the COMMON_CLK dependency, as the driver uses the exclusive rate
-  API. (Sashiko)
-(COUNTER)
-- Quiesce capture before requesting the shared IRQ, and only handle
-  interrupts that are actually enabled, so stale firmware state cannot
-  raise spurious events. (Sashiko)
-- Publish the enabled state before unmasking interrupts, stop the
-  channel before clearing the status, synchronize with the handler
-  when disabling, and use READ_ONCE()/WRITE_ONCE() for the enabled
-  flag accesses that are not covered by the mutex. (Sashiko)
-- Deassert the shared interrupt line before freeing the IRQ in
-  remove(), and unregister the counter before releasing the clocks.
-  (Sashiko)
-- Avoid mixing guard() based locking with goto based unwinding.
-  (Sashiko)
-- Add a platform MODULE_ALIAS so the counter driver can be autoloaded.
-  (Sashiko)
-(DTSI)
-- Move pinctrl-0 before pinctrl-names in the channel nodes, matching
-  the property ordering required by dt-check-style.
-
-Changes in v7:
-(YAML)
-- Model each channel as a single controller node: the pwm and capture
-  child nodes are gone.
-- Add "rockchip,pwm-mode" enumerating all six hardware functions and
-  defaulting to PWM generation; "#pwm-cells" is tied to the PWM mode
-  in the schema.
-- Drop the #address-cells and #size-cells properties, reference
-  pinctrl-consumer.yaml, describe the hardware only, and move
-  rockchip,clk-src after the standard properties. (Sashiko)
-(MAINTAINERS)
-- Add the legacy pwm-rockchip.yaml to the entry, and add the remaining
-  files together with the patches introducing them. (Sashiko)
-- Hand maintenance to Damon Ding; Nicolas Frattaroli stays credited as
-  co-developer and can add himself back if he wants to continue
-  maintaining the driver.
-(MFD)
-- Register the function selected by "rockchip,pwm-mode" instead of
-  populating function child devices; reject modes without a driver
-  with -EOPNOTSUPP.
-- Select REGMAP_MMIO, as the core uses the regmap MMIO API. (Sashiko)
-- Require both enable bits in rockchip_pwm_v4_is_enabled(). (Sashiko)
-- Program the clock source through the regmap instead of registering
-  a regmap-unaware clock mux over the controller registers, and use
-  the selected clock directly. (Sashiko)
-- Drop the rockchip_pwm_v4_from_dev() helper; the function drivers use
-  dev_get_drvdata() directly. (Sashiko)
-(PWM)
-- Bind to the "rockchip-pwm-v4-output" MFD cell instead of an OF
-  compatible, following the single-node binding rework.
-- Select REGMAP, as the driver uses the regmap API. (Sashiko)
-- Zero the duty offset when the duty rounds to zero, avoiding offset
-  equal to period. (Sashiko)
-- Use DIV64_U64_ROUND_UP() for the unit conversions and the disable
-  delay, as DIV_ROUND_UP_ULL() truncates its divisor to 32 bits.
-  (Sashiko)
-- Keep the clock and rate-exclusivity accounting balanced via
-  pc->rate_exclusive when firmware left the channel enabled in another
-  mode. (Sashiko)
-- Compute the disable delay before updating the registers. (Sashiko)
-- Read the registers into locals before storing them into the packed
-  waveform struct. (Sashiko)
-(COUNTER)
-- Bind to the PWMv4 core's "rockchip-pwm-v4-capture" MFD cell device
-  instead of an OF compatible, following the single-node binding
-  rework.
-- Push COUNTER_EVENT_CAPTURE instead of COUNTER_EVENT_CHANGE_OF_STATE.
-- Drop the adoption of a capture left running by firmware.
-- Serialize the enable/disable transitions with a mutex, and clear
-  stale interrupt status and set the enabled flag before unmasking the
-  capture interrupts. (Sashiko)
-- Register the counter with counter_add() and free the interrupt
-  before counter_unregister() in remove, so that sysfs, the interrupt
-  handler and the counter core are torn down in a safe order.
-  (Sashiko)
-- Return IRQ_HANDLED once the capture interrupts have been handled;
-  other status bits belong to other functions of the channel.
-  (Sashiko)
-- Set the counter parent device, add a function_read callback, and add
-  a watch_validate callback rejecting unsupported watches. (Sashiko)
-(DTSI)
-- Model each channel as a single controller node: the pwm and capture
-  child nodes are gone, and the function is selected by the
-  "rockchip,pwm-mode" property of the channel node.
-
-Changes in v6:
-(YAML)
-- Model the PWMv4 block as a multi-function controller node with
-  function child nodes instead of a single PWM controller node.
-- Add child bindings for the PWM generation and capture functions.
-- Describe the clocks as controller working clocks, and select the
-  source statically via "rockchip,clk-src".
-- Drop the Reviewed-by tags, as the binding was substantially reworked.
-(MAINTAINERS)
-- Rename the section from "ROCKCHIP MFPWM" to "ROCKCHIP PWM".
-(MFD)
-- Replace the runtime MFD cell based feature arbitration with a static
-  device-tree selection: the core owns the shared resources and
-  populates real function child devices.
-- Select the working clock source statically from "rockchip,clk-src"
-  property instead of allowing it to be switched at runtime.
-- Provide a regmap to the function drivers and drop readl()/writel()
-  wrappers.
-- Register the clock mux with devm_clk_hw_register_mux_parent_hws()
-  and obtain the consumer clock with devm_clk_hw_get_clk(), removing
-  the manual unregister path.
-- Use dev_err_probe() on the clock mux prepare failure, drop the
-  redundant ioremap error message, and acquire the clocks in a loop.
-- Rename the instance data to "ddata" and name the header and Kconfig
-  symbol after PWMv4 (rockchip-pwm-v4.h, MFD_ROCKCHIP_PWM_V4).
-- Condense the shared register header to short Rockchip-style
-  definitions.
-- Refuse to probe if more than one function child is enabled, since
-  the hardware mode is shared between functions.
-- Enable the bus clock around the clock mux registration, since the
-  common clock core reads the current parent from the controller's
-  CLK_CTRL register while registering the mux.
-(PWM)
-- Merge the PWMv4 support into the existing pwm-rockchip driver
-  instead of adding a separate pwm-rockchip-v4 driver.
-- Drive PWMv4 through the waveform API, keeping the legacy revisions
-  on their apply/get_state callbacks and selecting the ops per
-  compatible.
-- Bind to the "rockchip,rk3576-pwm-output" function child and use the
-  parent's regmap and clocks instead of mapping registers directly.
-- Drop the manual pclk enable/disable around register accesses; the
-  parent's regmap gates pclk for each access.
-- Remove the PWMv4 debug prints and include the shared
-  rockchip-pwm-v4.h header.
-- Rename the ns-to-ticks helper, clamp duty to the period, and enforce
-  the period/duty/offset constraints.
-- Enable the functional clock and take the rate lock before writing
-  the registers, and disable the clock after the writes.
-- Wait one full PWM period before disabling the functional clock, so
-  the output settles at the inactive polarity (as done downstream).
-- Latch the parameter registers with the CTRL_UPDATE strobe before
-  setting PWM_EN/PWM_CLK_EN.
-(COUNTER)
-- Bind the counter to the "rockchip,rk3576-pwm-capture" function child
-  instead of relying on the MFD core to create a platform device.
-- Obtain the shared registers, clocks and interrupt from the PWMv4
-  core device.
-- Use regmap_read()/regmap_write() instead of the removed
-  readl()/writel() helpers.
-- Keep the APB clock enabled while capture is running, as the capture
-  interrupts require it.
-- Enable the functional clock and take the rate lock before
-  programming the capture registers, and release them after stopping
-  capture.
-- Model the PWM clock and PWM input as separate Signals, use a rising
-  edge action for the clock and none for the input, and implement
-  action_read().
-- Drop the redundant double negation in the enable comparison.
-(DTSI)
-- Model each channel as a PWMv4 controller node with function child
-  nodes in the SoC dtsi.
-- Add a PWM generation child and a capture child per channel.
-
--- 
-2.34.1
 
