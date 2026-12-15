@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2831F606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37541606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EA7PWVGg;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhP1LpCg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ovAvitHH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9UfBToQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=qyfBZoS2vm85dDWeMaGUeSM/01u5F4V83d7gDiCitZk=; b=EA7PWVGg5lfxJVqxEH7LqEPaDO
-	e9MNSnsuVHhUTga1XUjuvPIa8o/PGK1YG96JMUkqA5BoUg3uLtwkJ6VtxX5vqGBxoabANYmFoM8Zp
-	jmQRiGz/93XbCL5sMnOQtjExADqIaGLdPoV6HWbudiGTudEKvJnxQoiWbWlKEihmVJcUMqSWLBeK3
-	bthWiVbuFVrPXGPOCoHP+k2zlnGkS90EW3vS1IVPJTG1a65aEnjkuigACHX7+S1XDYOB3far1F59T
-	VIVKeihTs8jfbvFynTkWw13dTMJGS+acq2wGev1hf6QfKE7rBsHVbOsBGbMlkbaMJXngX5sHl9JVE
-	KgKuq+6w==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2JdgzW2WWqj43c1bo2fOeAh1g8jUQlOxOp5JlTuPlt0=; b=ovAvitHHS4P/43
+	VBKFl0AvxuZs6h8i3lHzvMDQ2DR8a9hxDffupax38iwreYSXulH7ubahH+wZpMs3dVEyrfo6bznSd
+	iWG7UImy9M+DokP/aGgt2Y/bRrWQUdUJYUADTo2LN9CzKupXCMwstsxNn3pHhLyszs1Sb5/gbDNkA
+	+czY/DwP8PhVnxlrxK7CdPdCgthUnpVDNMJggB31Z4FvhVzIUW40VSXnQJwgUG7NQQN1SJnHjJRo+
+	m+whxKOBgkdmO3QawP5PiIVyijVs+mh6g4CpLz9hLC1exG4Idk2TG5XQXj7X/Vh38b4m8+tVHdX//
+	lE72iuKdgo6NeLiYaBug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRCP-0000000AOTW-0KnB;
-	Tue, 15 Dec 2026 12:00:05 +0000
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+	id 1xdRCV-0000000AOWd-0lpb;
+	Tue, 15 Dec 2026 12:00:11 +0000
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRCL-0000000AOSj-3qin
+	id 1xdRCQ-0000000AOTo-2Vay
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 12:00:04 +0000
-Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso337828a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 04:00:01 -0800 (PST)
+	Tue, 15 Dec 2026 12:00:08 +0000
+Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f04f61282dso3733055ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 04:00:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797336001; x=1797940801; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qyfBZoS2vm85dDWeMaGUeSM/01u5F4V83d7gDiCitZk=;
-        b=NhP1LpCgnOMmxrpESTV0kfGlbFyXf4VVe8TvcUutEZjdioTXHuIgjGGf8TVSbb6nMS
-         Z5STUP6kjLYIkCkPcZTb+sRLuT9ej2+WbqV6z4Bpbqh1XIaVZaX1tQEmNZoPJXVmNIcH
-         3+MgJNqe+B09L6/UtpXGGmLt8KJolEFx9pI5OU47MqUH9BfTa5yvZ542B3gT9dNdQiUE
-         CSq+1lXgx96jVuaCi7kBbnyBndmZZXWc8axgWL/fsfzFkF7inpKD+PbxjK8KB4plH5tE
-         CpqP1EvWAtHzZ7j943FGVQsbEM0DUKyEApmFM982uCUzpph9tHtAwo8MUN+gu0aQCZ14
-         ELfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336001; x=1797940801;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797336006; x=1797940806; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qyfBZoS2vm85dDWeMaGUeSM/01u5F4V83d7gDiCitZk=;
-        b=yx9ZXPb0m+CVkP5hgCO7BxjJHGzfJulr6KBnl16Ei3r8fYSY8vctnTQ3uAlMUpnHGA
-         wOsOyFkeua9Y4n+pEXv95wmJNRhCR0M+zx7RROeadWEcBxXcq+T/sQwnQDrkOYyB0URm
-         7W0+fFvorotf8DJghH8U/vh6n2duJsUw1t1Piefpy2VCI0XNUtj9EB5Toei03Co5JiHo
-         elKyT1siH/Syng9osO/ISz3/VlM0ipm/fuw/LULTYB9pnwgc26FY6c0ODOBZ9lLtqDzr
-         qcGU2iU+cwDpOgJ0sz92psZAq9gC7Oyr5Mjr2aiFgFv7a2HM3bAdOSREbEbrW6eTKJ4v
-         XipA==
-X-Forwarded-Encrypted: i=1; AL+hErH1EiU7RYgi0xr9zTXh7rhXdS+g+Oxhil3ZXkIlPBr0E+H5fOc4NnEVKHw/Zsv1POQ+NiM8Dn04N9ZlmIbZfoNG@lists.infradead.org
-X-Gm-Message-State: AB4q+uFESEwPkvAFYmNHpNF2CrhDKOU2Z5PCvvLdgW/khuJVjqohC19W
-	LeeWVM7OxhvQB8xm5u+YkF7ul82feWSkZQc5Pk6kWUstQ4l4bKju80oS
-X-Gm-Gg: AZFdTZc7qzqGdzh3QfBByKtRYWo+4wan3PxtlbPYK9pigGwAgoTKmGxroMwH6qc+bn8
-	WBrSY0kgZzv06mB3o3pJkup9v2iR/4UF93kWlFb25iESIlIoFGRfs0bLthm2hXWCtKg9zWuujbU
-	DHDVcYDkJXXwnt1KF8idaimTrW/hvvhD98jr/w8c9vB0ReCv9URjk5K02akRqwBL16SU9Mek3PR
-	NM3lfMhflOjC8dLMXRClzI5wnVUbfECLopjD+zzv80LPiZkIasj/e68RXPoLMGAo0sq6U50KJ/9
-	mVaKQUETGrRDebBV5JqmcBsk1WB3znTetS8S/zT8Lj30JPT4wG14WV3L1EahZf6yLmk+GWnQ359
-	1pw5JMKMSUZRkwKx0PMIMANfnP0yw7/139SsTiknpntJ5P+mayA7uEF5ydeEAOc0dP/8FUBqkhN
-	+fXyI5vckDbn46qF/MMIUwwLk7R5jVWMnB1iXij1a2esGdjTqPpw8g3Bufa2nNhLB0B52NDoPES
-	5fEIgaV4gVmImQ077ItJNlk7RH/IFskz8L7tshoQxlQMZ01oXdSLAJ6ZznvO2K7dIApo5NLu/PT
-	jjlDYlFXO9ZmDEIYGcWbb1DVfZDXe96Xrz6BGgJhzBZfaP4UF8ETymcXG5/QUD6vlw357xIjgir
-	wOzZbCIENa9ezaErVReC4x84U+UXYeJPKzFZ4GRR6fD0qVICQxS6sf15/nYecwaGjXQ==
-X-Received: by 2002:a17:90b:4a12:b0:3b3:ab75:c94f with SMTP id 98e67ed59e1d1-3b8ea024748mr7938228a91.31.1797336000401;
-        Tue, 15 Dec 2026 04:00:00 -0800 (PST)
+        bh=2JdgzW2WWqj43c1bo2fOeAh1g8jUQlOxOp5JlTuPlt0=;
+        b=P9UfBToQSoB2pPwveK43t3NHj7qAup4i95f1/766UxJZf56Axy4rDEJZZiIUsvA13V
+         yq5NNBqnnCme5NT2Oh7E8i4gwlI0sN/Sbu+nEf4NggKbfmNLO0FyIrLeMF5MAO2W9N0b
+         l0Gj39KJMAufX1y9NZ6Hh4aLT0Ink0Dr39Ufyrxd+TeIhfR7bIPoaaRrSpiUu0vMX0xr
+         iEKTckKxldMHUZey4Q/FzyaiMZI6GPOYvPLAfrKClJmYpoOmrPxPdK0npbbDwFi70lmt
+         Qs8bdpenV0WaAdagIRLVZ5LXr1XOLJRMKqpMCXtWyL38Bl6sdNKxC4qwkidZ/WQ8uwLy
+         hBBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797336006; x=1797940806;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2JdgzW2WWqj43c1bo2fOeAh1g8jUQlOxOp5JlTuPlt0=;
+        b=ysmzvRcGTlYlcbLcp4l3ANx4Sdz+/EaQhA3tagX9/xMpC+jy9jdIlp4Pj4Yi7wzujw
+         8qfoOGVqcv27bbfQZrKx4kE+4JReDYgjieXgsj/9iBjlAaNSumi1F5OMb26weksDsLce
+         KTXUFm+NFX3g6F6Kogx06eCIQpc2xO65x89aEpHHneBGO+AEF7dwJ9ivuVyncbuztoMl
+         ZnUVfJxuymh3EiXi/0bsFHev8dGF3nvL4I85Bob2h/jprIzcWnDDotnIx9Yl5FcSrzp/
+         23WqfaUh4Lp6x19kpZeri07VCHciG9xCs5vLRdh5V9f4Qxx7Jf2jmk+ChZKOd0lQi+4k
+         ro7w==
+X-Forwarded-Encrypted: i=1; AL+hErFot5SuifHYfhNSmxZ/cEOtFmIwoJMy3b2xBnnvYPhzLu/rAVVerzn8jF0YPJ6ZiOIzaL3KMh/Vm2QcrR++A85N@lists.infradead.org
+X-Gm-Message-State: AB4q+uFaWFw+mDkzZU0EoCgzw4+91JWoovOkqrFIfMsShQIA9mSkO0k+
+	PEXVGPz6fY9Tpr8wxIR2avRCxaAftoM9HiM56fQC6bJ399OxVBxQWlNc
+X-Gm-Gg: AZFdTZdRBJMOp/Pnaq7XtyBhyd94n6XZ42fnmxdQCLv3n5XMx9J5nQYNymj1pxJBFcm
+	57HxreQVMH/TuN0QEvUAMo76c280WP1HzuyheJE/5Gm+RspQLuJboqbtk5fy94VM2t6BnpYkzXs
+	UcQbwufTSrd3HTAzX+pCj9nDcxQFGkmbXvKJzigfdLPTWVi9o89kDyRu/fU3iVoAellCSR/HfMx
+	x7kGyDQEmDheKNd3aSTLVLdp7gBLnGiqLvEXUWEmg98WPmnAvT5UZB0epo7gKC9QYz0EVoLThPJ
+	Sl6Ki138Q0N5fG/z4wfrN129y9KJc/fgHNqySlAlDNMjvyHNli0ywdxfc5N3VwBacdLkBznZWOn
+	EofPyhHk9OR2oUYs2HpG3mlG4itvzWRLCzHEzF6icv0hMgVU2eHCBvcKyOF0ml8164KUgwPMCW2
+	y0HGElQWvdqUS1QjojESTZNy9iFvAl6l7TOLO9G3+2A4OR3AIZqjnCyZoa/Iaba1Cy/7f5G7CvM
+	UquGiBY7cAHoYjvGZiCR3mYToYboFs7BRRwP3MJr03yyNQFABaOilogNN7jFAbLGQCVQ54Fqqz2
+	5PD+1S9u+5FMOBFGZSrDwUo0UNZfcqt9F36A8peVqLcsvT4J5QzbliioGbYKV5ce/86qqgMFYTZ
+	87c5poUoPpV/EyU9uFmgMO0CN9qT+d+r/qqrMOfuBctAo
+X-Received: by 2002:a17:903:3905:b0:2ef:f656:2db8 with SMTP id d9443c01a7336-2f4a92b87edmr80059225ad.30.1797336005489;
+        Tue, 15 Dec 2026 04:00:05 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm17117205ad.16.2026.12.15.03.59.57
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm17117205ad.16.2026.12.15.04.00.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:59:59 -0800 (PST)
+        Tue, 15 Dec 2026 04:00:05 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
@@ -84,17 +84,18 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v2 0/3] ASoC: rockchip: rockchip_sai: Runtime PM and IRQ probe cleanups
-Date: Tue, 15 Dec 2026 18:59:42 +0700
-Message-ID: <20261215115945.207942-1-phucduc.bui@gmail.com>
+Subject: [PATCH v2 1/3] ASoC: rockchip: rockchip_sai: Hold a runtime PM reference in IRQ handlers
+Date: Tue, 15 Dec 2026 18:59:43 +0700
+Message-ID: <20261215115945.207942-2-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215115945.207942-1-phucduc.bui@gmail.com>
+References: <20261215115945.207942-1-phucduc.bui@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_040001_985493_ADD4BAFB 
-X-CRM114-Status: UNSURE (   9.46  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261215_040006_964600_CF57E301 
+X-CRM114-Status: GOOD (  15.73  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,48 +107,82 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-Hi all, 
+The SAI IRQ are shared, so the handlers may run while the device
+is runtime suspended, when the regmap is cache-only.
 
-This series cleans up runtime PM and IRQ handling in rockchip_sai and has
-been tested on a Rockchip RK3576 ArmSoM Sige5 board:
- - Acquire a runtime PM reference in the IRQ handler while the device is 
-   active.
- - Enable runtime PM earlier in probe and use a devm action for suspend 
-   cleanup.
- - Propagate negative error codes other than -ENXIO from 
-   platform_get_irq_optional().
+Take a runtime PM reference with pm_runtime_get_if_active() in
+handler and return IRQ_NONE if the device is not active. This also
+prevents the device from suspending while a handler is running.
 
-Link v1: 
-https://lore.kernel.org/all/20261214112640.532744-1-phucduc.bui@gmail.com/
+On SAI >= 2311 in slave mode, fsync lost/err detection is armed in
+prepare() and only disarmed in runtime_suspend(), so it could fire
+while the device is already suspending and stay asserted. Disarm it in
+shutdown() once no stream is open. RK3576 (SAI 2307) has no fsync
+detection and is not affected.
+
+Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) driver")
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
 
 Changes since v1:
  - Add a Fixes tag as suggested by Sashiko.
- - Restore the pm_runtime_use_autosuspend() call.
  - Disable FSYNC detection in the shutdown callback.
  - Remove my own Tested-by tag.
 
-Best regards, 
-Phuc
+ sound/soc/rockchip/rockchip_sai.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-bui duc phuc (3):
-  ASoC: rockchip: rockchip_sai: Hold a runtime PM reference in IRQ
-    handlers
-  ASoC: rockchip: rockchip_sai: Enable runtime PM earlier in probe
-  ASoC: rockchip: rockchip_sai: Propagate optional IRQ lookup errors
-
- sound/soc/rockchip/rockchip_sai.c | 127 +++++++++++++++---------------
- 1 file changed, 64 insertions(+), 63 deletions(-)
-
+diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockchip_sai.c
+index 866b68cc706c..5ed6eabdb070 100644
+--- a/sound/soc/rockchip/rockchip_sai.c
++++ b/sound/soc/rockchip/rockchip_sai.c
+@@ -911,6 +911,14 @@ static void rockchip_sai_shutdown(struct snd_pcm_substream *substream,
+ 		return;
+ 
+ 	sai->substreams[substream->stream] = NULL;
++
++	/* fsync detection is shared by TX and RX */
++	if (sai->substreams[SNDRV_PCM_STREAM_PLAYBACK] ||
++	    sai->substreams[SNDRV_PCM_STREAM_CAPTURE])
++		return;
++
++	rockchip_sai_fsync_lost_detect(sai, 0);
++	rockchip_sai_fsync_err_detect(sai, 0);
+ }
+ 
+ static int rockchip_sai_set_tdm_slot(struct snd_soc_dai *dai,
+@@ -1353,6 +1361,11 @@ static irqreturn_t rockchip_sai_isr(int irq, void *devid)
+ 	struct rk_sai_dev *sai = (struct rk_sai_dev *)devid;
+ 	struct snd_pcm_substream *substream;
+ 	u32 val;
++	int pm_ret;
++
++	pm_ret = pm_runtime_get_if_active(sai->dev);
++	if (IS_ENABLED(CONFIG_PM) && pm_ret <= 0)
++		return IRQ_NONE;
+ 
+ 	regmap_read(sai->regmap, SAI_INTSR, &val);
+ 	if (val & SAI_INTSR_TXUI_ACT) {
+@@ -1397,6 +1410,9 @@ static irqreturn_t rockchip_sai_isr(int irq, void *devid)
+ 				   SAI_INTCR_FSLOST(0));
+ 	}
+ 
++	if (pm_ret > 0)
++		pm_runtime_put(sai->dev);
++
+ 	return IRQ_HANDLED;
+ }
+ 
 -- 
 2.43.0
 
