@@ -2,113 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6556606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 21:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E91D606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 21:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DB1OyViV;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o9oIPGNo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AsxBloPd;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W6Wzw35G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Y/3wu21Z1p74aX4YZ6vE92mow2KDh5erhAV79UYUXAE=; b=DB1OyViVYmtWPU
-	ItomWwAEr08nGRuN9qXjKBXqnkpd4ril3GbHyN1PixI8UhJqVZY233QvFXBdHLk9dj7Ye5Im8fjGU
-	mRZ+nh4Nwk12XczQV9opVDi1Py5p13pOVjFv9lhWr6YZkG31V1LpVi1sjJ+iB9WlNt0wE2S6rvyox
-	TJqKK5zNuMHErkxFdrIBa7uLt8RuHi6mPGyh+E+BVZHV/oNJWUcH9peUIcTjZcBexIv6HXwY1ZXNy
-	Jwrl8zD7a/CCs9JJ353g+sPhe7+E+MBqxzU/2sWlpeQw/0nBR6v16e+r9zwLDyK8JKkEZfGp9qo7K
-	RLHg7iQoN+ary5HB0r/Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=; b=AsxBloPdC0ae7T0oDH7ZXC2GGl
+	UM2JfS5DQYU/ZWvtr03HP5sWipYqlmI2FasY5VkSRECLY5j7a5M7udUAXSm92fQ/pErCObjSmbzxG
+	DmUwAqLl8KW5NA86Wizx5BJpWG0+Yf7M5UC66Pagxz0/4Ct0wklgviqNhId1+Z9anLrzh6++Y+ECA
+	ZuX2Ks3dKwJc33b6dbM9TCDJDsBV4gN14P4i4uheCNJl1AamE0o1aZH9hYea0X8Nb18B2Ty9nK0pK
+	qjLaRAk2xJw1fX1+rLN62z152v0DAgJogEH7/xB6LVV0nKcXmycx8RMHUy4Djc9sL9udR8XvfgbEx
+	RYFql9hg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdZgv-0000000Bd55-2elJ;
-	Tue, 15 Dec 2026 21:04:09 +0000
-Received: from mail-lf1-x12f.google.com ([2a00:1450:4864:20::12f])
+	id 1xda2U-0000000Bdt7-3gsI;
+	Tue, 15 Dec 2026 21:26:26 +0000
+Received: from mail-dy1-x1346.google.com ([2607:f8b0:4864:20::1346])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdZgs-0000000Bd4M-1VN7
+	id 1xda2Q-0000000BdsB-1gnB
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 21:04:07 +0000
-Received: by mail-lf1-x12f.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso723610e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 13:04:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797368643; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ip9ORaFuKZQ6HcoimSt2t/F3XbxzZNQl2JlS/t18gtlesOtl/Tff++/y64cX2k7fzb
-         ebVhFZNKXPpUUiHJIngT/MejZV16RPTRkHW6/MwL5ZiQKLHHhmgcWDrfsQBm9BqIqqdC
-         hPkWIXDiqhQIa+3rjQD6HySwskK81NDghy6tmmdGq2jaWIFpeqLGuxqbbCeFyhSHPJ1t
-         dd7JgaMiInhMTMGfTQJ5zBhdn5ZSkmH5eQLudStkgeJssXS9a2CIGqz46B6Ce/XqrKK4
-         RuIkbkg1IbzRnV8gGETX7V+ZFJnHs3n0u9Eli80elUQRkDVqeAE9+QnPiFVK9UrDTWi7
-         zUCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Y/3wu21Z1p74aX4YZ6vE92mow2KDh5erhAV79UYUXAE=;
-        fh=3OqVg8GFTQ9E9yMjwv8VyuybldcF2SVpdqT/Wr0ehbA=;
-        b=SqL31n8sN6qU3jtqUfWyHCGKq+bZxd6A4pquRfPyOasTn6xiqmZuxyzgZwkMCZ1dfB
-         rxWTuTvTHgRUxwXA8MS8BvzKjhT3HHWbcLn8VPoL7kG46ijBvAfpNQsiy6S+6m8Fnid3
-         rxx9z5RXE6wITbd1D+hq7Yc/0a79zPtnZAboSPFh/XXY5u8ZsBvER4Zc3/cJlRS5U20s
-         +7vfLZYWCejcvh4ROV7dVoi1ohSbmpP4ZDqlHqfvmGslRUnOPORF9kVbmJMEhrmscqe1
-         cpN7xqM7boYtfERQiu9KxkZvxdBJb72JC5VWdvQfaKlHCSr79kojQm671WG5lM33pJbo
-         rytA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Tue, 15 Dec 2026 21:26:26 +0000
+Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso3104761eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 13:26:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797368643; x=1797973443; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Y/3wu21Z1p74aX4YZ6vE92mow2KDh5erhAV79UYUXAE=;
-        b=o9oIPGNoeNuiCPIZtEEPkQGhZJp+5tVDBdiVVXHAHxH8HSsAwq5YoyNIXZcJM/a/cV
-         lyOQC8ESySoymfcFx4HUpFutx23wQ4k1l1IBB/ey+re5+0JSD3nZbQKZ23WuwOc7e9CY
-         1cip2u1vXr2IDnb62VC4DArkAmTbsc+9/tKzQ5YU/RI+Z0w2uRx9XojtzV+mwIHFx7jD
-         JdKQ4tve8Ba1+oqY396fu0/QVU9sZ8MBV7GrVG+q+j+79SiqsoIh+eB2cSzuFBJ8esPP
-         pmdpVoFp+5zaFgCz3xkAToKNc+EImPGR7a+Bs6kTkwcHzc5jqVS6D56Q6DhEOgn1sM5p
-         wfIQ==
+        d=google.com; s=20260707; t=1797369980; x=1797974780; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=;
+        b=W6Wzw35G1T/CGJw9oJ+QxxA2VvKmMiK1ptjNKq2AQRW9aUE+B4ql0ut7WtWjKw7THz
+         G/wvNMAXGx5b0EyQo1iAhr+yhlyECQ/60ohzjZhRlnIqhbCgXoFobXCDoIXW6HnnUBUG
+         00lEUBmMWozrJQRJO3Q5S8HMTcEmuatmZMafkZrurImdEyBXLdm0/0jRbTIUayWsiP7z
+         rZ20XEyuo8j+cUjdfxLXbawKwGB61kHV+lFr8eVGdBn61Mvk6GEl7ssD8jR/7tbyr2Hy
+         6pfmxetM/EHON0Akll8D3hl8GomB0yZf4wRw0Y+IpQG4Vd/Iy2hp38v2c7zZkV/wzhBy
+         NleA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797368643; x=1797973443;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797369980; x=1797974780;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Y/3wu21Z1p74aX4YZ6vE92mow2KDh5erhAV79UYUXAE=;
-        b=aQHRtPKKj+M6n+OPC6pAVw00hAB0v4m2qdCtScD0+aUgpK48l7W7xDTo+/sa58Z60z
-         ubZye4UkJs7amh0MjGDvhzmJHSGa4Fp0s7LHxZLHFqDDicokkMHs5IwCIdc3cxd50cgt
-         RfZTdRPs0ULLk/5G2pEGeYzgSmsxkdIRFfd/W9zduXAgiAPALz0pn9tIs1lOotJMjIwL
-         Rg01rlZ/eGBXr5wyADqMHH4jGMcrwHsKHyObzpv3RRl0+oljenK6147A08wjilHGjZsl
-         HqN5AlNPSCKEPGkcir9WDNLpn+z0Wu731STUcUywAbkuP1CHSpKwJU5lrJVnqFPa7glf
-         z40Q==
-X-Forwarded-Encrypted: i=1; AL+hErH9ZS6Pn2DELmH5+MSfNGH5DwTiDgMC5+TzlY0lvqet2+mDC/XsTwYEBhj6Oope0cD6++xJC9eDEVPDAbRrHdSv@lists.infradead.org
-X-Gm-Message-State: AB4q+uHKWzfAvWDo44b4P16TnphbbXFy9k6RhHSScnxgzk+vnkkNGcZf
-	s2BAQeTa1NaJVAiHr3ZTsUrAkPkpbuOySecr16RtoDZ6+8XhOYqy8uW+dIyx3J5Lxate9HopTdH
-	c/tA+Y/tR3vit0x7tiFMqjlt3ehR07vMPneYEYc+r
-X-Gm-Gg: AZFdTZeQ+MXZDTY2/koqlyYsaNeY4inAynIaqRf9u6pYbBx6a0gMq7yUqgc+JfI0Qwt
-	28+epslaN8VJcH6DElnAxKHFJQLd30cT1rxiXHTRDnNK5gNXh6Yi+o80S3AQfs6cr+pERIO/MpO
-	6GNV+NA5iuIW3C8GNob4PBnga1xuj4CUXCRj8IVptUwGbA5aFYgZ1dVaSlYZCAS1MXLYbRaz3c8
-	bS5q0QVa957WSw2lzP3flPGngOIfHYrql6Iur6E77fyfow507tgsZA+xwSbDLZn3RvvO4Q2BoqK
-	6gq2uYvr3G/B5MXI+f9F/d9n+ra+EqDvmDp5dP3QGxyJJHNmKBj0JLleE4qtUkfIZ8w96eOCxlV
-	VWbMQlkBXOhq0yEhQuGCy4LX6gz6EeMT2Q57kijNdWg1ofEG4UEmZ+9w=
-X-Received: by 2002:ac2:4f09:0:b0:5c0:a65:ad2 with SMTP id 2adb3069b0e04-5c54bff6dc7mr114505e87.49.1797368642387;
- Tue, 15 Dec 2026 13:04:02 -0800 (PST)
+        bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=;
+        b=A950Iii6VLpNretH7htgTeWGlagZDq+Spzr6Fl+eGJpKeih5E0UcTXF8GfmTpKrf4X
+         NPWXkKi5wXIVcnFymE114im0P5hEjRYCqZ3+jWFz5BEKiBuj/JqD1mknTzXU/w3S6pqW
+         zKVhFGHV/iSV/OEtFdULcfTXAFiUjIkOo5CbX9SOhZdMlkfWtpemeN7h4kD91LrD/oJa
+         Gg0REDW2FVV4aygIy+80L0aYZ3anpDBdUa6HY+yBREG2wf3ccSbfzb9FBgZ9WUuvWxNZ
+         7gpSibxeri1TOWmufOv6hGCKWHLZq6wdYRdEH+3KuxmwSbYNiS/031z1OGPM7A9x+yJs
+         eQ8w==
+X-Forwarded-Encrypted: i=1; AL+hErHy2lKVLggYVlfk2WS6jZlDJvLN0K9ZIctGXn6B87mPwmgC+zqlvX4XZNOdaBkTFFV94FDurn1Y6GygLOZJxxOe@lists.infradead.org
+X-Gm-Message-State: AB4q+uF2C4UEPy2dQEbx6W9PcG0+92tgDMPalRq9vAzmn7IBfYXf08EX
+	xi+q8vct0C40ueoD7bRCJuGYkSndXZXhAsSyBZjLpWuo7rFm6Z88Ke26w5pznwzdsh8jveujWyk
+	/WMU86/iAjW3HdA==
+X-Received: from dyp21.prod.google.com ([2002:a05:693c:65d5:b0:378:1191:3e95])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:3249:b0:385:774:fb23 with SMTP id 5a478bee46e88-38a545dce11mr771624eec.6.1797369979366;
+ Tue, 15 Dec 2026 13:26:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:16:37 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261211011419.3785272-1-yuzhao@google.com> <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
- <ayFnLzHvpB8I-nyc@arm.com>
-In-Reply-To: <ayFnLzHvpB8I-nyc@arm.com>
-From: Yu Zhao <yuzhao@google.com>
-Date: Tue, 15 Dec 2026 14:03:25 -0700
-X-Gm-Features: Aa3M54pakps7b5Eochw4xvlGK3sJNLQCW2etb93GAWyTsddnzLhABthVyj6gL00
-Message-ID: <CAOUHufZ9Xi0G011GJ3qBZCRS5iNPYMS8W_Yw3fY8ogZoUhcQ3w@mail.gmail.com>
-Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
-To: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Vladimir Murzin <vladimir.murzin@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	liulhong617 <liulhong617@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Mime-Version: 1.0
+Message-ID: <1797369397.series_1_spi_aspeed.cover.elbadrym@google.com>
+Subject: [PATCH 0/2] spi: aspeed: Speed up SPI read timing calibration
+From: Mo Elbadry <elbadrym@google.com>
+To: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
+	Mark Brown <broonie@kernel.org>
+Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	linux-spi@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_130406_414073_74F47BEE 
-X-CRM114-Status: GOOD (  21.15  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261215_132622_442933_49450FAA 
+X-CRM114-Status: UNSURE (   9.54  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,61 +93,71 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 9:13=E2=80=AFAM Catalin Marinas <catalin.marinas@ar=
-m.com> wrote:
->
-> On Mon, Dec 14, 2026 at 01:26:51PM +0000, Vladimir Murzin wrote:
-> > On 12/11/26 01:14, Yu Zhao wrote:
-> > > Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-=
-map
-> > > reserved memory") rounds each memblock range inward to page boundarie=
-s
-> > > in map_mem(), so that a no-map reserved-memory region that isn't page
-> > > aligned doesn't end up in the linear map.
-> > >
-> > > However, the sub-page fragments that this leaves unmapped at either e=
-nd
-> > > of a range are still free in memblock. An early memblock allocation c=
-an
-> > > then return memory that isn't in the linear map, and the kernel fault=
-s
-> > > on the first access to it. For example, a 128-byte no-map region at
-> > > 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
-> > > unmapped but free, and the kernel crashed early in boot when it zeroe=
-d
-> > > memory that alloc_reserved_mem_array() got from there. The page
-> > > allocator isn't affected, as memblock_free_all() only frees whole pag=
-es.
-> > >
-> > > Reserve the unmapped fragments in map_mem(), so that memblock doesn't
-> > > allocate from them.
-> > >
-> > > Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-=
-map reserved memory")
-> > > Cc: stable@vger.kernel.org # v7.3+
-> > > Signed-off-by: Yu Zhao <yuzhao@google.com>
-> >
-> > There is another issue with sub-page NOMAP still remains [1] open.
-> >
-> > Ard, Mike,
-> >
-> > It seems that conversation on [1] ended up without any conclusion, or I=
-'ve
-> > missed something?
-> >
-> > [1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vla=
-dimir.murzin@arm.com/
->
-> I'd rather go with Ard's suggestion of rounding outwards in
-> memblock_mark_nomap(). IIUC it fixes both this crash and the
-> pfn_is_map_memory() problem. With the rounding in place, I think we
-> could also revert 7ace06a01efa.
+This two-patch series reduces the synchronous SPI NOR read-timing
+calibration overhead in spi-aspeed-smc.c during Aspeed BMC boot:
 
-SGTM.
+1. Patch 1 reverses the HCLK divider sweep in aspeed_spi_do_calibration()
+   from slowest-to-fastest (HCLK/5..HCLK/hdiv_max) to fastest-to-slowest
+   (HCLK/hdiv_max..HCLK/5) with an immediate break upon the first
+   calibrated divider. This eliminates 1-3 redundant divider sweeps on
+   boards running >= 50 MHz SPI and also prevents a failing faster divider
+   on AST2400/AST2500 from clobbering the timing register of an earlier
+   passing slower divider.
+
+2. Patch 2 cuts the AST2600/AST2700 2D (hcycle, delay_ns) calibration
+   sweep from up to 10 x 16 KiB AHB MMIO reads at all 102 grid points
+   (up to 15.94 MiB per divider) to a 1 x 16 KiB scan per grid point
+   followed by the full 10 x 16 KiB verification on the chosen midpoint
+   (~1.75 MiB per divider, ~89% reduction per divider and 94.5%-97.3%
+   combined with Patch 1). If the chosen midpoint fails the 10-pass check,
+   its entry (calib_res[hcycle][delay_ns + 1]) is cleared and the next
+   best window is tried; if no 10-pass midpoint succeeds,
+   TIMING_REG_AST2600(chip) is restored to its pre-calibration value.
+
+Testing & disclosure (per Documentation/process/generated-content.rst
+and Documentation/process/coding-assistants.rst):
+- Base commit: 9e74372f2d5d (torvalds/linux post-v7.4-rc7).
+- Cross-compiled cleanly (W=1 KCFLAGS="-Werror") for both ARM64
+  (aarch64-openbmc-linux-gcc 13.2.0) and ARM32
+  (arm-openbmc-linux-gnueabi-gcc 13.2.0) under both CONFIG_PM=y and
+  CONFIG_PM=n, verified with Patch 1/2 alone and Patches 1/2 + 2/2
+  stacked; scripts/checkpatch.pl --strict reports 0 errors, 0 warnings,
+  and 0 checks.
+- Verified calibration invariants (112 x 16 KiB = 1.75 MiB pass count,
+  unstable midpoint retry/fallback preserving valid 5-point windows and
+  rejecting sub-margin 4-point windows, register restore on total failure,
+  and 25 MHz 0-sweep bypass) via standalone host ASan/UBSan tests, and
+  boot-tested backports in QEMU on emulated AST2600 (25 MHz flash) and
+  AST2700 (50 MHz flash, exercising HCLK/4 2D sweep + 10-pass midpoint
+  verification) targets with clean SPI NOR probe and rootfs mount.
+- Not tested on physical 50-100 MHz AST2600/AST2700 silicon (no physical
+  BMC test bench is attached to the build host); physical hardware dmesg
+  calibration timing logs and timing-register comparisons are not
+  attached, and Tested-by reports on 50-100 MHz hardware would be
+  appreciated.
+- Problem analysis, initial patch drafting, and changelog drafting were
+  assisted by an AI coding tool; all code, calibration invariants, build
+  checks, and commit messages were reviewed and verified by the
+  submitter.
+
+Mo Elbadry (2):
+  spi: aspeed: Iterate HCLK dividers from fastest to slowest during
+    calibration
+  spi: aspeed: Avoid 10x repeated reads per grid point during AST2600 2D
+    sweep
+
+ drivers/spi/spi-aspeed-smc.c | 65 +++++++++++++++++++++++-------------
+ 1 file changed, 41 insertions(+), 24 deletions(-)
+
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
 
