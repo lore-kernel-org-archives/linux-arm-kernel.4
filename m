@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D216C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6D7606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:28:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NW2FoxRV;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XjXEnM9D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b2KH6RLg;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hYTTQi7g
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=W0A0J3wGqLdwgNUbUXHtwlElP4M04wa7Acda93yGE+A=; b=NW2FoxRV9IfjFI
-	6nYtXZBJd6mwbYUa3vtXuRFF2AFAOQIwTML5GilPTYovibqwMFSI3tL65I3Fz/lRIQFKKmDDaaNVl
-	It5TBdj1eWpgdESLkmJujqrPF9YbTfUiiQaHzzB8v28IwxrNOrS96sA6PpXFm5rdfvT8wLDatrzh2
-	6XXH+fT6bt7iHQdTQIFS3gcqCskSS0AL90PEQvmI+XyMnYf+HYdr63jp+Q0R3BtA7y3SnSxCrjvYO
-	fuo4hCuKW3WLELs/DT6/8etEEcwIP3z2dUs80ntiNpIwIlutarM3tB6+YWXts5Utnp4ejpOboZVe5
-	wj8dHZz8UebCj+OfqsnA==;
+	List-Owner; bh=lJQFt4zvrhUw2u9tW9XEcaKzYuA06M6ndZXodIHO8Eo=; b=b2KH6RLguBbMdk
+	GQ0aEo9csuxR9k1rxN3/CIYzgPDZrzxdJL6KB3P6b1lmZzFmym9FnQJVLpsq5CglDhYVccpNO93iV
+	Ou4Kg66ulXGLbYVhTDN8dzCnP6grEk7moIOMkRp3tft0EMeMGLXpx+gUfLv6tcskGyaLZyBD3MXEL
+	c86acyA9YajBS4un6m1quA1M+v4+fVt00Z4pU+DNFMfcPha7d4gqoX8cAzCGVs4qMMieLkzNHFqLc
+	pfyDa6qrES189btfi5B00K8aqT6cNRsg92sb2BmPPExMzM+5XdwzN55cKGFiKQDbRDT8lVB7bUoNG
+	zHM6yMj1BygnSYYsdsQw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSaK-0000000AeWJ-1i7d;
-	Tue, 15 Dec 2026 13:28:52 +0000
+	id 1xdSaI-0000000AeTQ-0wQo;
+	Tue, 15 Dec 2026 13:28:50 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSZr-0000000Ae4N-0JZc
+	id 1xdSZl-0000000Adwg-07nv
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 13:28:24 +0000
+	Tue, 15 Dec 2026 13:28:18 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EA72D165C;
-	Tue, 15 Dec 2026 05:28:18 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EF851477;
+	Tue, 15 Dec 2026 05:28:13 -0800 (PST)
 Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4287E3F632;
-	Tue, 15 Dec 2026 05:28:19 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A635C3F632;
+	Tue, 15 Dec 2026 05:28:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797341301; bh=IZCtWqG/9B4CTQKmUn731oz5271cTIX+q8GVwqMnaZA=;
+	t=1797341296; bh=hb9Yk8AWIeyBKPBlSxyHQHA32ievliQ7J+74+JOjats=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=XjXEnM9DGE5X5RmKNynO1ZdoRFOtmVHS1pzmdpTdunzoOEAYL/1loZdlQPTkGwT6f
-	 D4t4F8kxJK6XiwbieCl0yLzMmMg5mr9fBrNPMKXPGGBTekAPN4tII8iyk54XpFgz+Q
-	 +IgMZV+7n1zDq7FNkD3tqep/48hFAvPD9iFfIeG4=
+	b=hYTTQi7gMfCuE7Qo2XVfwp4m8FLG/0vCYzRpvzftd1R/pz9qPuPpqgsSriJRuC232
+	 strl++u5eV3nxzNcw3vgVvlngxC4UZplvFtPFLY8t+EeDPzBMohDeZfxJKjW+lMJSd
+	 JP2YD8aRcX0t/sFj2CVDNu4pzLQTNgAuy2LLIxzA=
 From: Anthony McGivern <anthony.mcgivern@arm.com>
-Date: Tue, 15 Dec 2026 13:26:24 +0000
-Subject: [PATCH v2 16/23] media: uapi: Add statistics structs to
- mali-c720-config.h
+Date: Tue, 15 Dec 2026 13:26:22 +0000
+Subject: [PATCH v2 14/23] media: Documentation: Add Mali-C720 ISP
+ documentation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-initial-upstream-candidate-v2-16-b8bde344bd84@arm.com>
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-14-b8bde344bd84@arm.com>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
@@ -66,16 +66,16 @@ Cc: Anthony McGivern <anthony.mcgivern@arm.com>,
  Conor Dooley <conor+dt@kernel.org>, 
  Anthony McGivern <Anthony.McGivern@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=7434;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=18550;
  i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
- bh=s4gsudQS1Lt0lY16pbtRrw6n9cgf63VATtG8uf5UkUg=;
- b=tcP386eXOcG2xeo3QgqDVzWbeDuMqU//ClKAvT9Y0oJ6b3+gFOtihBW25hMs7sNQOegJovot3
- QeWE8juNcWVDWxpTW97X7V7q2LZ9E2rmGdjfNBzbkMujkcRt2hFLw2g
+ bh=0fph5Cp36AnUICCqVIGPV4GysXoEbal6iUOGnVikhlw=;
+ b=nduBT1BUebnnglHaUYBE0Gjp2gRBX7JeX3QjfcDMfJ40rN7VEtwRT3P0ahsJ6RICuejzsbtNS
+ MsdBNP7KF3yBAqNMHNpc6NdE+0qYHBnQtkCrovrklvtsv2loy/NHOIw
 X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
  pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_052823_244905_ACA7AB8A 
-X-CRM114-Status: GOOD (  15.44  )
+X-CRM114-CacheID: sfid-20261215_052817_178335_48EB74C6 
+X-CRM114-Status: GOOD (  26.01  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,215 +87,453 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Describe the format of the 3A statistics buffers in the userspace API
-for the Mali-C720 ISP.
+Document the Mali-C720 ISP hardware, configuration DMA engine and
+media graph topology.
+
+Provide examples for selecting an input source, using the internal
+test pattern generators and capturing RGB and YUV images. Describe
+the input and output resolution limits and how to configure scaling
+and cropping.
+
+Explain the different frame scheduling modes, including free-running
+capture and the use of Media Requests for atomic buffer queuing.
 
 Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
 ---
- include/uapi/linux/media/arm/mali-c720-config.h | 185 ++++++++++++++++++++++++
- 1 file changed, 185 insertions(+)
+ .../admin-guide/media/mali-c720-graph.dot          |  22 ++
+ Documentation/admin-guide/media/mali-c720.rst      | 373 +++++++++++++++++++++
+ Documentation/admin-guide/media/v4l-drivers.rst    |   1 +
+ 3 files changed, 396 insertions(+)
 
-diff --git a/include/uapi/linux/media/arm/mali-c720-config.h b/include/uapi/linux/media/arm/mali-c720-config.h
+diff --git a/Documentation/admin-guide/media/mali-c720-graph.dot b/Documentation/admin-guide/media/mali-c720-graph.dot
 new file mode 100644
-index 0000000000000000000000000000000000000000..e66fcb1127ee5f2e432617b798b424328dede0cd
+index 0000000000000000000000000000000000000000..f1d481b98aebd6ab5424fb78331337f2d7479c1f
 --- /dev/null
-+++ b/include/uapi/linux/media/arm/mali-c720-config.h
-@@ -0,0 +1,185 @@
-+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-+/*
-+ * ARM Mali-C720 ISP Driver - Image signal processor
-+ *
-+ * Copyright (C) 2026 Arm Ltd
-+ */
-+
-+#ifndef __UAPI_MALI_C720_CONFIG_H
-+#define __UAPI_MALI_C720_CONFIG_H
-+
-+#include <linux/types.h>
-+#include <linux/v4l2-controls.h>
-+#include <linux/media/v4l2-isp.h>
-+
-+#define MALI_C720_MAX_ZONES 1024
-+
-+/**
-+ * struct mali_c720_awb_stats_nodes_used - Color statistics zone dimensions
-+ * @reserved1: Undefined buffer space
-+ * @nodes_used_horiz: Number of horizontal zones used for this frame
-+ * @nodes_used_vert: Number of vertical zones used for this frame
-+ * @reserved2: Undefined buffer space
-+ *
-+ * The product of the dimensions gives the number of valid zone records in
-+ * &struct mali_c720_awb_statistics, up to MALI_C720_MAX_ZONES.
-+ */
-+struct mali_c720_awb_stats_nodes_used {
-+	__u8 reserved1[8];
-+	__u8 nodes_used_horiz;
-+	__u8 nodes_used_vert;
-+	__u8 reserved2[6];
-+} __attribute__((aligned(16)));
-+
-+/**
-+ * struct mali_c720_awb_statistics_tail - Global color statistics
-+ * @global_rg: Global R/G or G/R ratio, in Q4.8 format
-+ * @global_bg: Global B/G or G/B ratio, in Q4.8 format
-+ * @global_num_pixels: Number of accepted pixels after zone weighting
-+ * @frame_count: Frame counter
-+ * @crc16: Statistics CRC
-+ * @reserved: Undefined buffer space
-+ *
-+ * This structure contains the global color ratios and pixel count. It follows
-+ * the active zone records and can be located using mali_c720_awb_stats_tail().
-+ * The ratio mode is selected by awb_stats_mode in
-+ * &struct mali_c720_params_color_stats. See &enum mali_c720_awb_stats_mode.
-+ */
-+struct mali_c720_awb_statistics_tail {
-+	__le16 global_rg;
-+	__le16 global_bg;
-+	__le32 global_num_pixels;
-+	__le32 frame_count;
-+	__le16 crc16;
-+	__u8 reserved[2];
-+};
-+
-+/**
-+ * struct mali_c720_awb_statistics - Per-zone and global color statistics
-+ * @zones: Zone records in row-major order, starting at the top left
-+ * @zones.avg_rg: R/G or G/R ratio, in Q4.8 format
-+ * @zones.avg_bg: B/G or G/B ratio, in Q4.8 format
-+ * @zones.num_pixels: Number of accepted pixels in the zone before weighting
-+ * @tail_reserved: Undefined buffer space
-+ * @nodes_used: Zone dimensions used for this frame
-+ *
-+ * The ISP collects average color ratios and pixel counts for each zone. The
-+ * global statistics follow the last active zone and can be located using
-+ * mali_c720_awb_stats_tail(). The ratio mode is selected by awb_stats_mode in
-+ * &struct mali_c720_params_color_stats. See &enum mali_c720_awb_stats_mode.
-+ */
-+struct mali_c720_awb_statistics {
-+	struct {
-+		__le16 avg_rg;
-+		__le16 avg_bg;
-+		__le32 num_pixels;
-+	} zones[MALI_C720_MAX_ZONES];
-+
-+	__u8 tail_reserved[sizeof(struct mali_c720_awb_statistics_tail)];
-+	struct mali_c720_awb_stats_nodes_used nodes_used;
-+} __attribute__((aligned(16)));
-+
-+static inline struct mali_c720_awb_statistics_tail *
-+mali_c720_awb_stats_tail(struct mali_c720_awb_statistics *stats)
-+{
-+	return (struct mali_c720_awb_statistics_tail *)
-+		(stats->zones + stats->nodes_used.nodes_used_horiz *
-+		 stats->nodes_used.nodes_used_vert);
++++ b/Documentation/admin-guide/media/mali-c720-graph.dot
+@@ -0,0 +1,22 @@
++digraph board {
++        rankdir=TB
++        n00000001 [label="{{} | mali-c720 tpg 0\n/dev/v4l-subdev0 | {<port0> 0}}", shape=Mrecord, style=filled, fillcolor=green]
++        n00000001:port0 -> n00000009:port1 [style=dashed]
++        n00000003 [label="{{} | mali-c720 tpg 1\n/dev/v4l-subdev1 | {<port0> 0}}", shape=Mrecord, style=filled, fillcolor=green]
++        n00000003:port0 -> n00000009:port1 [style=dashed]
++        n00000009 [label="{{<port1> 1} | mali-c720 input\n/dev/v4l-subdev2 | {<port0> 0}}", shape=Mrecord, style=filled, fillcolor=green]
++        n00000009:port0 -> n0000000c:port0
++        n0000000c [label="{{<port0> 0} | mali-c720 isp\n/dev/v4l-subdev3 | {<port1> 1}}", shape=Mrecord, style=filled, fillcolor=green]
++        n0000000c:port1 -> n00000014:port0
++        n00000014 [label="{{<port0> 0} | mali-c720 hv pipe\n/dev/v4l-subdev4 | {<port1> 1}}", shape=Mrecord, style=filled, fillcolor=green]
++        n00000014:port1 -> n0000001c:port0
++        n0000001c [label="{{<port0> 0} | mali-c720 fr 0 pipe\n/dev/v4l-subdev5 | {<port1> 1 | <port2> 2}}", shape=Mrecord, style=filled, fillcolor=green]
++        n0000001c:port1 -> n00000038
++        n0000001c:port2 -> n0000003c [style=dashed]
++        n00000038 [label="mali-c720 fr0-rgb\n/dev/video0", shape=box, style=filled, fillcolor=yellow]
++        n0000003c [label="mali-c720 fr0-yuv\n/dev/video1", shape=box, style=filled, fillcolor=yellow]
++        n00000074 [label="{{<port0> 0} | csi2-rx\n/dev/v4l-subdev6 | {<port1> 1}}", shape=Mrecord, style=filled, fillcolor=green]
++        n00000074:port1 -> n00000009:port1
++        n00000079 [label="{{} | imx415 1-001a\n/dev/v4l-subdev7 | {<port0> 0}}", shape=Mrecord, style=filled, fillcolor=green]
++        n00000079:port0 -> n00000074:port0 [style=bold]
 +}
+diff --git a/Documentation/admin-guide/media/mali-c720.rst b/Documentation/admin-guide/media/mali-c720.rst
+new file mode 100644
+index 0000000000000000000000000000000000000000..e8c89e88fe2807618ef7075a0a2344c89fdd5e2a
+--- /dev/null
++++ b/Documentation/admin-guide/media/mali-c720.rst
+@@ -0,0 +1,373 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
-+/**
-+ * struct mali_c720_ae_1024bin_hist - Histogram statistics
-+ * @bins: 1024 compressed, weighted pixel counts
-+ * @total_pixels: Number of sampled pixels before weighting
-+ * @counted_pixels: Sum of weights accumulated in all histogram banks
-+ * @plane_total: Sampled pixel counts for each bank before weighting
-+ * @plane_counted: Sum of weights accumulated in each bank
-+ * @frame_count: Frame counter
-+ * @crc16: Statistics CRC
-+ * @reserved: Undefined buffer space
-+ *
-+ * The histogram collects a zone-weighted distribution of pixel intensities.
-+ * The configured plane mode selects one 1024-bin histogram, four 256-bin
-+ * histograms or two 512-bin histograms, stored consecutively in @bins. The
-+ * bank counters follow the same order.
-+ *
-+ * Each bin contains a four-bit exponent followed by a twelve-bit mantissa.
-+ * An approximate weighted pixel count can be decoded as::
-+ *
-+ *     e = bin >> 12;
-+ *     m = bin & 0xfff;
-+ *     count = (e ? (m + 4096) << (e - 1) : m) * 4;
-+ */
-+struct mali_c720_ae_1024bin_hist {
-+	__le16 bins[1024];
-+	__le32 total_pixels;
-+	__le32 counted_pixels;
-+	__le32 plane_total[4];
-+	__le32 plane_counted[4];
-+	__le32 frame_count;
-+	__le16 crc16;
-+	__u8 reserved[2];
-+} __attribute__((aligned(16)));
++===========================================
++Arm Mali-C720 Image Signal Processor driver
++===========================================
 +
-+/**
-+ * enum mali_c720_stats_type - Mali-C720 statistics block targets
-+ * @MALI_C720_STATS_NOOP: No data; skip the block using its size.
-+ * @MALI_C720_STATS_HISTOGRAM_INP: Input histogram statistics.
-+ * @MALI_C720_STATS_HISTOGRAM_HV: HV histogram statistics (pre-Iridix).
-+ * @MALI_C720_STATS_HISTOGRAM_HV_IRIDIX: HV histogram statistics (post-Iridix).
-+ * @MALI_C720_STATS_COLOR_HV: HV color statistics.
-+ * @MALI_C720_STATS_MAX: Number of statistics block types.
-+ */
-+enum mali_c720_stats_type {
-+	MALI_C720_STATS_NOOP,
-+	MALI_C720_STATS_HISTOGRAM_INP,
-+	MALI_C720_STATS_HISTOGRAM_HV,
-+	MALI_C720_STATS_HISTOGRAM_HV_IRIDIX,
-+	MALI_C720_STATS_COLOR_HV,
-+	MALI_C720_STATS_MAX,
-+};
++Introduction
++============
 +
-+/**
-+ * struct mali_c720_stats_color - Color statistics block
-+ * @header: Generic V4L2 ISP block header; type identifies the color statistics
-+ *          target from &enum mali_c720_stats_type
-+ * @reserved: Undefined buffer space
-+ * @data: Color statistics payload
-+ */
-+struct mali_c720_stats_color {
-+	struct v4l2_isp_block_header header;
-+	__u8 reserved[8];
-+	struct mali_c720_awb_statistics data;
-+};
++This file documents the driver for Arm's Mali-C720AE Image Signal Processor. The
++driver is located under drivers/media/platform/arm/mali-c720.
 +
-+/**
-+ * struct mali_c720_stats_histogram - Histogram statistics block
-+ * @header: Generic V4L2 ISP block header; type identifies the histogram target
-+ *          from &enum mali_c720_stats_type
-+ * @reserved: Undefined buffer space
-+ * @data: Histogram payload
-+ */
-+struct mali_c720_stats_histogram {
-+	struct v4l2_isp_block_header header;
-+	__u8 reserved[8];
-+	struct mali_c720_ae_1024bin_hist data;
-+};
++The Mali-C720 ISP receives raw Bayer data from sensors through an input
++frontend. The driver uses the first of the hardware's four parallel input
++interfaces.
++The ISP features an image-processing pipeline targeting human vision (HV)
++applications.
 +
-+/**
-+ * MALI_C720_STATS_MAX_SIZE - Maximum serialized statistics block size
-+ *
-+ * Maximum size of all statistics blocks in a full hardware configuration,
-+ * including the initial NOOP block used for alignment, but excluding the
-+ * struct v4l2_isp_buffer header. The actual buffer size depends on the
-+ * discovered statistics blocks and is reported through the metadata format.
-+ */
-+#define MALI_C720_STATS_MAX_SIZE				\
-+	(sizeof(struct v4l2_isp_block_header) +			\
-+	 sizeof(struct mali_c720_stats_color) +			\
-+	 sizeof(struct mali_c720_stats_histogram) +		\
-+	 sizeof(struct mali_c720_stats_histogram) +		\
-+	 sizeof(struct mali_c720_stats_histogram))
++Output images are written to memory through an internal DMA engine. The
++full-resolution (FR0) output pipeline supports cropping and scaling, with
++simultaneous RGB and YUV outputs.
 +
-+#define V4L2_CID_MALI_C720_STATS_CAPABILITIES		(V4L2_CID_USER_MALI_C720_BASE + 0)
++Two independent test pattern generators feed the input frontend, allowing the
++ISP to produce images without a connected camera sensor. The driver module is
++named ``mali-c720`` and is enabled through ``CONFIG_VIDEO_MALI_C720``.
 +
-+#endif
++The driver implements the V4L2, Media Controller and V4L2 subdevice interfaces.
++Camera sensors and receivers connected to the ISP are expected to expose V4L2
++subdevices.
++
++Mali-C720 ISP hardware
++======================
++
++The ISP exposes a set of hardware ID registers. The driver matches these
++against a set of supported hardware versions and rejects unsupported versions.
++Different hardware versions may expose different functionality, including
++available image formats, pipeline topology, and supported statistics and
++parameter modules.
++
++The ISP is also configurable at synthesis time, allowing certain pipelines and
++processing modules to be included or excluded. The ISP exposes a discovery
++table describing the resulting hardware configuration. The driver queries this
++table during initialization to register the appropriate subdevices and
++programmable blocks.
++
++A high-level functional view of the Mali-C720 ISP is shown below. Live inputs
++and the test pattern generators feed the input frontend::
++
++  +---------------------+    +---------------+
++  |  4 parallel inputs  |    | TPG 0 / TPG 1 |
++  +---------------------+    +---------------+
++             |                       |
++             +------------+----------+
++                          |
++            +-------------v---------------+
++            |       Input frontend        |
++            +-----------------------------+
++                          |
++                          |
++            +-------------v---------------+
++            |       Context manager       |
++            +-----------------------------+
++                          |
++                          |
++            +-------------v---------------+
++            |      Input processing       |
++            +-----------------------------+
++                          |
++                          |
++                 +--------v--------+
++                 |  HV processing  |
++                 +-----------------+
++                          |
++                          | RGB
++                          |
++            +-------------v---------------+
++            |             FR0             |
++            |        Scale / crop         |
++            +----+-------------------+----+
++                 |                   |
++                 | RGB               | YUV
++                 |                   |
++                 v                   v
++              Memory              Memory
++
++The FR0 pipeline has simultaneous RGB/YUV outputs. All image outputs shown
++as Memory use the internal output DMA engine.
++
++For a hardware block diagram of the ISP, see the Mali-C720AE product
++reference [3]_.
++
++Configuration DMA engine (CDMA)
++===============================
++
++The ISP hardware includes a configuration DMA (CDMA) engine that loads ISP
++configuration from allocated memory into registers and stores computed fields,
++including statistics, back into that memory. Configuration is loaded at the
++beginning of frame processing. Computed fields are stored as they become
++available, typically around frame end.
++
++The CDMA engine also includes a scatter-gather unit that transfers ISP
++registers and internal memory tables to and from selected memory offsets,
++with configurable transfer sizes.
++
++For each context, the driver allocates a contiguous DMA region for the ISP
++configuration and initializes it for a default use case. At stream start, it
++configures additional fields such as the frame geometry and colour filter
++array (CFA) pattern.
++
++The driver uses the scatter-gather unit to store ISP statistics blocks in the
++queued videobuf2 (VB2) buffer. The UAPI structures for these blocks reflect the
++data packing produced by the CDMA engine.
++
++Media Controller Topology
++=========================
++
++An example of the ISP's topology (as implemented in a system with an IMX415
++camera sensor and generic CSI-2 receiver) is below.
++
++.. kernel-figure:: mali-c720-graph.dot
++    :alt: Mali-C720 media controller topology
++    :align: center
++
++The driver has up to six V4L2 subdevices:
++
++- ``mali-c720 tpg N``: Test pattern generator (0-1).
++- ``mali-c720 input``: Sensor input frontend.
++- ``mali-c720 isp``: ISP input pipeline.
++- ``mali-c720 hv pipe``: Human vision pipeline.
++- ``mali-c720 fr 0 pipe``: Full-resolution crop/scale pipeline.
++
++The driver has two V4L2 video devices:
++
++- ``mali-c720 fr0-rgb`` and ``mali-c720 fr0-yuv``: FR capture devices.
++
++Input formats
++-------------
++
++The ISP input is limited to resolutions between 256x256 and 8192x4608, and
++this is reflected in the ISP subdevice's .set_fmt() operations.
++With further crop and scale configurations, the minimum output from the ISP
++can be 64x64, reflected in the full-resolution output pipeline subdevice.
++
++Using the driver to capture video
++=================================
++
++Using the media controller APIs we can configure the input source and ISP to
++capture images in a variety of formats. In the examples below, configuring the
++media graph is done with the v4l-utils [1]_ package's media-ctl utility.
++Capturing the images is done with yavta [2]_.
++
++Before configuring the graph, stop any capture applications and disable the
++existing links. The driver enables an image output link by default. Resetting
++the links allows us to enable only the devices required for capture:
++
++.. code-block:: none
++
++    media-ctl -r
++
++Configuring the input source
++----------------------------
++
++To use TPG 0, enable its link to input port 0 and connect the slot input to the
++ISP.
++
++The first step is to set the input source that we wish to use by enabling the
++correct media link. Using the example topology above, we can select the
++TPG as follows:
++
++.. code-block:: none
++
++    media-ctl -l "'csi2-rx':1->'mali-c720 input':1[0]"
++    media-ctl -l "'mali-c720 tpg 0':0->'mali-c720 input':1[1]"
++    media-ctl -l "'mali-c720 input':0->'mali-c720 isp':0[1]"
++
++This links TPG-0 to the input port, and links the slot input to the ISP sink
++pad.
++
++Test pattern mode selection
++---------------------------
++
++The test pattern generator offers various patterns:
++ 0 (flat field), 1 (horizontal gradient), 2 (vertical gradient),
++ 3 (vertical bars, the default), 4 (arbitrary rectangle),
++ 5 (random data), and 6 (white frame on black field).
++
++We can select the vertical bars test pattern as follows:
++
++.. code-block:: none
++
++    v4l2-ctl -d /dev/v4l-subdev0 --set-ctrl=test_pattern=3
++
++Configuring the image processing pipeline
++-----------------------------------------
++
++The example below shows how we can route the image data through the human
++vision pipeline of the ISP, and from there to the first full resolution
++output pipe:
++
++.. code-block:: none
++
++    media-ctl -l "'mali-c720 isp':1->'mali-c720 hv pipe':0[1]"
++    media-ctl -l "'mali-c720 hv pipe':1->'mali-c720 fr 0 pipe':0[1]"
++
++Configuring which video devices will stream data
++------------------------------------------------
++
++The driver waits for all video devices connected through enabled links to have
++their VIDIOC_STREAMON ioctl called before starting the input source. Enable
++links only to the video devices that will be used. In the example below we
++enable the link to the `fr0-rgb` video device.
++
++.. code-block:: none
++
++    media-ctl -l "'mali-c720 fr 0 pipe':1->'mali-c720 fr0-rgb':0[1]"
++
++Capturing Bayer data and processing it to RGB
++---------------------------------------------
++
++To capture 1920x1080 Bayer data from the source and push it through the ISP's
++full processing pipeline, we configure formats from the input source towards
++the output.
++
++The TPG produces 16-bit Bayer data, the input subdevice outputs this as 24-bit
++Bayer. The input pipeline, represented by the ISP subdevice, transforms the
++data into the square-root domain and feeds 16-bit Bayer into HV. Within HV,
++the debayering occurs and then produces the 12-bit RGB input used by FR0.
++
++For our example, the formats are configured as follows:
++
++.. code-block:: none
++
++    media-ctl -V "'mali-c720 tpg 0':0[fmt:SRGGB16_1X16/1920x1080]"
++    media-ctl -V "'mali-c720 input':1[fmt:SRGGB16_1X16/1920x1080]"
++    media-ctl -V "'mali-c720 isp':0[fmt:SRGGB24_1X24/1920x1080]"
++    media-ctl -V "'mali-c720 hv pipe':0[fmt:SRGGB16_1X16/1920x1080]"
++    media-ctl -V "'mali-c720 fr 0 pipe':0[fmt:RGB121212_1X36/1920x1080]"
++
++Images can then be captured from the FR0-RGB video device:
++
++.. code-block:: none
++
++    yavta -f RGB24 -s 1920x1080 -c10 /dev/video0
++
++Capturing from multiple outputs
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++The RGB and YUV outputs can capture images at the same time. For example,
++enable both FR0 capture nodes:
++
++.. code-block:: none
++
++    media-ctl -l "'mali-c720 fr 0 pipe':1->'mali-c720 fr0-rgb':0[1]"
++    media-ctl -l "'mali-c720 fr 0 pipe':2->'mali-c720 fr0-yuv':0[1]"
++
++Starting the first video device validates the entire media pipeline and
++prevents further format changes. As such, when capturing from multiple outputs,
++formats must be configured on all enabled subdevices and linked video devices
++before starting any streams. For example, set both capture formats using v4l2-ctl:
++
++.. code-block:: none
++
++    v4l2-ctl -d /dev/video0 --set-fmt-video=width=1920,height=1080,pixelformat=RGB3
++    v4l2-ctl -d /dev/video1 --set-fmt-video=width=1920,height=1080,pixelformat=NV12
++
++Then run the two capture processes concurrently:
++
++.. code-block:: none
++
++    yavta -c10 /dev/video0 &
++    yavta -c10 /dev/video1 &
++    wait
++
++Cropping the image
++~~~~~~~~~~~~~~~~~~
++
++The full-resolution pipeline can crop to a minimum resolution of 64x64.
++To crop the image, configure the pipe's source pad crop rectangle and set
++the format on the video device. The FR pipeline has one shared crop for
++its RGB and YUV outputs. Setting the crop on either source pad updates
++both source crops and output dimensions:
++
++.. code-block:: none
++
++    media-ctl -V "'mali-c720 fr 0 pipe':1[crop:(640,300)/640x480]"
++    yavta -f RGB24 -s 640x480 -c10 /dev/video0
++
++Downscaling the image
++~~~~~~~~~~~~~~~~~~~~~
++
++The full-resolution pipeline can produce full-size, cropped or downscaled
++images. Downscaling by up to ~16x is supported, provided the minimum 64x64
++output resolution is adhered to. For the best image result the scaling ratio
++for each direction should be the same. Scaling is configured with the compose
++rectangle on the pipe's sink pad. RGB and YUV outputs share the same
++scaling configuration:
++
++.. code-block:: none
++
++    media-ctl -V "'mali-c720 fr 0 pipe':0[compose:(0,0)/640x360]"
++    yavta -f RGB24 -s 640x360 -c10 /dev/video0
++
++Cropping is applied after scaling. To combine the two operations, set the
++compose rectangle first, then the crop rectangle.
++
++Capturing images in YUV formats
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++Within the full resolution pipe there is a colour space conversion block for
++the YUV conversion, but its design permits the RGB and YUV to be output
++simultaneously. Enable the link between the pipe and the YUV video device,
++then configure a capture format like NV12:
++
++.. code-block:: none
++
++    media-ctl -l "'mali-c720 fr 0 pipe':1->'mali-c720 fr0-rgb':0[0]"
++    media-ctl -l "'mali-c720 fr 0 pipe':2->'mali-c720 fr0-yuv':0[1]"
++    yavta -f NV12 -s 1920x1080 -c10 /dev/video1
++
++.. _mali-c720-frame-scheduling:
++
++Frame scheduling and Media Requests
++===================================
++
++Frame scheduling depends on whether the streaming videobuf2 (VB2) queues use
++direct buffer queuing or Media Requests. Use of Media Requests is optional.
++
++Direct mode
++-----------
++
++When all streaming image capture queues use direct buffer queuing through
++:ref:`VIDIOC_QBUF`, the driver schedules frames in free-running mode.
++Scheduling starts only when at least one image output buffer is ready.
++Once started, it continues scheduling frames using the available buffers.
++Empty image capture queues disable their respective capture for the
++scheduled frame.
++
++Request mode
++------------
++
++If any of these streaming VB2 queues uses Media Requests, scheduling starts
++when a request is queued. Each subsequent frame also requires a queued
++request.
++
++Applications allocate a request using :ref:`MEDIA_IOC_REQUEST_ALLOC` on the
++media device.
++Image buffers are associated with it through
++:ref:`VIDIOC_QBUF`, setting ``V4L2_BUF_FLAG_REQUEST_FD`` and ``request_fd``.
++The request is then submitted using :ref:`MEDIA_REQUEST_IOC_QUEUE` on the
++request file descriptor.
++
++Controls cannot currently be associated with Media Requests. Requests
++containing controls are rejected when queued.
++
++A request does not need to include a buffer for every capture queue.
++Queues without a buffer will be disabled for the scheduled frame.
++
++All buffers associated with the request are usually applied on the same
++frame, but a request could span multiple frames if multiple buffers are
++queued for the same buffer queue. Completed buffers are returned to userspace through
++:ref:`VIDIOC_DQBUF <VIDIOC_QBUF>`.
++
++It is permitted to queue buffers directly in other VB2 queues alongside
++those operating in request mode, with requests still driving scheduling.
++Whenever a request is scheduled, available buffers from these queues can
++be used for the same frame, alongside buffers associated with the request.
++
++References
++==========
++
++.. [1] https://git.linuxtv.org/v4l-utils.git/
++.. [2] https://git.ideasonboard.org/yavta.git/
++.. [3] https://support.arm.com/compute-ip/mali-c720ae
+diff --git a/Documentation/admin-guide/media/v4l-drivers.rst b/Documentation/admin-guide/media/v4l-drivers.rst
+index 4621eae9fa1edf3686c2fc7228c7f4784bd79d5c..d47c3de7dbea2a42816c8de6e7544be5d681d11a 100644
+--- a/Documentation/admin-guide/media/v4l-drivers.rst
++++ b/Documentation/admin-guide/media/v4l-drivers.rst
+@@ -21,6 +21,7 @@ Video4Linux (V4L) driver-specific documentation
+ 	ipu6-isys
+ 	ivtv
+ 	mali-c55
++	mali-c720
+ 	mgb4
+ 	omap3isp
+ 	philips
 
 -- 
 2.55.0
