@@ -2,63 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45AB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 16:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE50D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 17:04:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LQLpRm7z;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jMqPMaK3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xQ4YO4+v;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZmHnmvv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=mJ0mzm0tsMqBLCD5XJYR6LYFmDwA5GA9Rv7upGrLmWg=; b=LQLpRm7zfjBrWvn8hwC2c0isY1
-	xvb3qs8zTRmJxaMcAikx+E3IKZBgPj6WjZFS5+ecJNlMt7Rsl/5jnKaj5cPsru8CWSHnapyPvTO3O
-	oZdFbGCpi5erMOTQjSrByhBmSGJAiYYyuLTmPa+WiVrpurTk8zdcx9MLoGb2N3dF3J3dKfMe2HbvO
-	Tv7T2v524hK/p/CzqM5017YOhY7zwYg/n0rp+34C0kbA9FAkZG8AumGyPGcU0fXScMI3X5GLvEUBa
-	q2Fv18HaPtsz3QdnBIwl/ZQWW3IcbUSUc+7W4VP2kKtaAeUtTkfAkpWfBA7SbwJoJa0TbJuICiM0c
-	+iaAtMRQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=qj5WBp2kBofjEtUM0SBwqTPbLuX4Dblc4eUKcFd3sQc=; b=xQ4YO4+vn3FD7N
+	NuthFYILZH+uq5ZxK+tLhyBOWcZCpfZFSXtjnMUVTaJLz8gktg81z+ipm0ItwC6qQQ93r9lEwvAVB
+	Pg0fQdaifFu421MrDvHKVtLlqmXQEo3jFw8qvYdQekqRxPvt4UFScTleVStOfrAuxz3UHrDucs46+
+	qownC5Nkuat3n5R+1oogsXXruN9nykrLfKZ6pNCh+UjWfujO1J56llw9mX2XM7xrB9aOxgiUOJDwt
+	f4HwP9QIdtDXYXq9WAUy7NPkXhDl8GwJRA5QaL9j3f0ygdIMKRU7glpbsRd81uk9L7kdMlaRD7mZv
+	VdT1hd2bWN6cdOZ0FBwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdVe4-0000000BCdh-38Hg;
-	Tue, 15 Dec 2026 16:44:56 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdVe2-0000000BCcS-09Ll
+	id 1xdVxC-0000000BDzb-1WMh;
+	Tue, 15 Dec 2026 17:04:42 +0000
+Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdVxA-0000000BDyq-0jGL
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 16:44:55 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 73B1A497;
-	Tue, 15 Dec 2026 08:44:50 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3DF063F632;
-	Tue, 15 Dec 2026 08:44:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797353093; bh=s+xWZOHsJTo8N1mToC5e+sEJRx2BHxZboI/Gw/UypAg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=jMqPMaK3K02WU4C/6JFcBnj4U8zjAG6ysThGIUDczC2+40CnBLexBskvQE3Kppant
-	 htIuHKF5RWnn4P6xPD2J4kYrBkuuuttnIUi1xDcbWfX1KRZgCau5t429BvRyG4UVjR
-	 t0R7Gh7ZXDxFUXhT7+N5SsfBqNpkkeX45WIv5x0k=
-Date: Tue, 15 Dec 2026 16:44:49 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: charjenkins@tesla.com
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Qiao Zhou <qiaozhou@asrmicro.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] arm64: traps: release die_lock before oops_exit()
-Message-ID: <ayFugStZolegSapD@arm.com>
-References: <20261214-die_locks-v1-1-c73dc4f83c0c@tesla.com>
+	Tue, 15 Dec 2026 17:04:41 +0000
+Received: by mail-yw1-x1130.google.com with SMTP id 00721157ae682-8b5f67966adso10213947b3.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 09:04:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797354278; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sq6Wm4brm2IIBVWyKgjyNsJjb1Nb865zLOtFF/Cs5TrhKghs98j6uvDuD1MzH/qysJ
+         Gf6Gdzz7PLkdcjAOqvujwUmmRUuRQvoLFbGlbKonUpOy56tNaot58FUGVhY8/wM8AvJK
+         xLoqUGni+vbiO2CqwoljvGNQ0tLEx4P5vQd9EsM0MK9eNmDHPDXPuSs0EUDBO7QSZB3n
+         pdPHeAv8YSQVH/xhNOiKsdl2b+BMB3Z9NQ6RlcqfxkjozIlQ/r/4XC21FzdB2vDV1OMI
+         2LybBePWiZlnU5arkQ5DoRKHGsIK/OPm0sIKPWNubaz8xYGUuO8BFRZHKN2tLnqqTgr/
+         iJiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qj5WBp2kBofjEtUM0SBwqTPbLuX4Dblc4eUKcFd3sQc=;
+        fh=0A4aHozRRq/35l645vyRAiUeB8A5tDOBG5ntEylS+C0=;
+        b=D4gDrlcE/FCzbFnuye/VMc7+FWKmd2YSynyRjI1PPB5G2AfDBjFsiP0CLgQEpRaC0T
+         wqknvD1nXkQpaYcZYUNERCsvkz+cZDGb0r91edAPzqJCfsGBYL3MeR8Ie6hz+IB13PUn
+         AOJhuU6z8aik9V34wnRfsDrSQMOgvUQ5gVEkZaBt6iVTbnGBTj7xlJMIMviy5h07N3Lb
+         Y1lvuj/Bhx4zM6+nujwm2bYhTkRsVYFwVykWgVMEgjQ4fL9H17qn7c4t801lUwwcexVP
+         8UcwpIrJgppPdmSHUqHhUqhRnZ/lgIGWWZU+72ZGeVWWTTZk+vwhSYCNy4PevQw5JOsY
+         Du0Q==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797354278; x=1797959078; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qj5WBp2kBofjEtUM0SBwqTPbLuX4Dblc4eUKcFd3sQc=;
+        b=mZmHnmvv/ETHUiuuO7FTCzUbRy86NjF2uWqnCm8DvgVTNOtidJ6y69WEbD/qGqgPGS
+         SaB1OJgR7dIjVw6Mrv+V7WRbfayTcvLeGuUP/P0GrDNTP2GwUPA+W8f7Xlo8IZkAUkzl
+         zZpu86W+lqbqp31mZEoXBaOiQKZxxcdwBuWdH3hbFebAWXQvzM4Tml/8llJ9ci+goutD
+         0UtSgYqfWDL+OnJUg4G8MHvWMkOu3zrYbBGMjLhC+fGX6kg0PcL3gjvoTe/SPoAysnrA
+         xQYZnZn0sbwI8wfSfVM3YAgWtbunfOyms0n0gHhCyrZwc9smNY8cUn5dlL77rw+0+hne
+         H/YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797354278; x=1797959078;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qj5WBp2kBofjEtUM0SBwqTPbLuX4Dblc4eUKcFd3sQc=;
+        b=b0E+42bEnoK6tKC+1RatHJUjg6wwqYByaUUnK9uAD1sQu5MGWgIT2VgK2RceI/c1jk
+         RaYunBKph9sStHlT83N3SRPhi2UYrdV5qU2ENoQ+34n/Rrkl00Zwseg2hsPiL77+Ci6v
+         kjPJkhUxk5Fn/HUg3EWP4nDKwk7tx2rI2APiigZQ+qkrr/OJjQnR2qlLt8Fau9B+Zhdv
+         czPuhrylRDEHjb2KgpEDYDHRKCL4u1Va6j7CG3GvqXyP+dALWt6WxF2QVikcg/wHG7Za
+         xxt2Uz+fQTJZZQs9SPilLn3Aubs/Rt2s0apxAIHToUXXOaCYE+nrEHIONUTDjwPkfjPA
+         OcxQ==
+X-Forwarded-Encrypted: i=1; AL+hErHBFvNa3WQ6Mu565aCaQ8PL03MleR5U/CIJbBuYb7NtzzcX6XuH5R9bf1DgpCBnpwM+RCesrpCavTCLmcgM2bbz@lists.infradead.org
+X-Gm-Message-State: AB4q+uGlSxwUJR2mlmkCj109H+8L7CFjK5YhFUnNZrXbCR9kKLr2FS4h
+	TYylK5aDucLdZMGF6GWjrueIn8xUT79l3LEtpqdtVcWeDehzUXSybdLwjThLiLU2EswSUQ4UTwF
+	ca1c5cW1kftb9fw3lMhH0vtuZ8Sb5R7E=
+X-Gm-Gg: AZFdTZfL0MagS9j9+jaZt46f6ZUEAj3Obr+HRFgMpR9WU1CIQETiJQXfrHrKSuAXdvE
+	+G2IcHovfwnP+3P3PphKO5DvNH08cYomdirMcrK16jfaklDdiLlIwGZnICviq5T2VK6fc1Wk851
+	W3pLGjuqYyH54rVCsj/5LAXQ/bFzj3GhlXkgmFzR8thB03eTuBuV+kuTa5kbpy2YSFFPkvATVCl
+	2u8YBq2P2w9q/88yOtY4AxT/XZBRhRKGxdWqyGOcLpLaelFpcluf48ptTs8/H3O0v1hViqWMaS/
+	scwmUdjEJsOeupgfkEFSpb857LNqXaI322bcw6nQiORy4c/wssLoWCH4qxpnz/2qrLey+la8E6Q
+	Sa2ZmUGy5QN4+93NYbMPGpzm6HCLZav3+N45ytoB1TvIkhUFV01pcBVwiccIRRk37YRy8GhoRVm
+	Yh
+X-Received: by 2002:a05:690c:c511:b0:8b0:aba3:a3e2 with SMTP id
+ 00721157ae682-8b7778546e7mr48112107b3.37.1797354277871; Tue, 15 Dec 2026
+ 09:04:37 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-die_locks-v1-1-c73dc4f83c0c@tesla.com>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+Date: Wed, 16 Dec 2026 02:04:28 +0900
+X-Gm-Features: Aa3M54rk5l6nMOUW4CJ6mig4X6vRR1xDCKpM_QUr0cxnu95fanPyG0kI2o5r1WQ
+Message-ID: <CAKr_iV4fwV_4o3d1B6RKjAY8VKZ2TukDk26uFsVfpp=E_Mdkog@mail.gmail.com>
+Subject: Re: [PATCH 0/6] Add raw camera capture for the MediaTek MT6983
+To: venkat.yadlapati@yahoo.com
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-leds@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_084454_147285_D2E26EBA 
-X-CRM114-Status: GOOD (  20.88  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261215_090440_280605_DC98DDCE 
+X-CRM114-Status: GOOD (  16.23  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,68 +125,76 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 07:44:09PM -0800, Charlie Jenkins via B4 Relay wrote:
-> From: Charlie Jenkins <charjenkins@tesla.com>
-> 
-> die_lock serializes oops reporting so that concurrent oopses on
-> different CPUs do not interleave their __die() output. Commit
-> 6f44a0bacb79 ("arm64: traps: disable irq in die()") extended the locked,
-> IRQs-off region to cover the panic() calls, which also moved oops_exit()
-> under die_lock.
-> 
-> oops_exit() runs the kmsg dumpers. If one of them takes a synchronous
-> exception, die() is re-entered on the same CPU and deadlocks on the
-> die_lock it already holds, with IRQs disabled. The original oops is
-> never dumped in this case.
-> 
-> Nothing in oops_exit() needs die_lock.
-> 
-> Drop die_lock after add_taint() and before oops_exit(), but keep IRQs
-> disabled until the end of die() so that panic() is still called with
-> IRQs off.
-> 
-> Fixes: 6f44a0bacb79 ("arm64: traps: disable irq in die()")
-> Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
+Hi Venkat,
+
+On Sun, Dec 13, 2026 at 5:39=E2=80=AFPM Venkat Yadlapati via B4 Relay
+<devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+>
+> Raw capture through the SENINF CSI-2 receivers and CAMSV DMA engines of
+> the MT6983 (Dimensity 9000), the HI1336 rear sensor and the AW36515
+> flash of the OnePlus Pad. The image signal processor isn't used.
+>
+> I used an LLM-based coding assistant to help write and split these
+> patches. I reviewed every change and tested them on the OnePlus Pad.
+>
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
->  arch/arm64/kernel/traps.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
-> index d6391ab20db38..409c99331e9c0 100644
-> --- a/arch/arm64/kernel/traps.c
-> +++ b/arch/arm64/kernel/traps.c
-> @@ -221,6 +221,7 @@ void die(const char *str, struct pt_regs *regs, long err)
->  
->  	bust_spinlocks(0);
->  	add_taint(TAINT_DIE, LOCKDEP_NOW_UNRELIABLE);
-> +	raw_spin_unlock(&die_lock);
->  	oops_exit();
->  
->  	if (in_interrupt())
-> @@ -228,7 +229,7 @@ void die(const char *str, struct pt_regs *regs, long err)
->  	if (panic_on_oops)
->  		panic("%s: Fatal exception", str);
->  
-> -	raw_spin_unlock_irqrestore(&die_lock, flags);
-> +	local_irq_restore(flags);
+> Venkat Yadlapati (6):
+>       dt-bindings: leds: Add Awinic AW36515
+>       leds: flash: Add Awinic AW36515
+>       dt-bindings: media: i2c: Add SK Hynix HI1336
+>       media: i2c: Add SK Hynix HI1336
+>       dt-bindings: media: Add the MediaTek MT6983 SENINF and CAMSV
+>       media: mediatek: Add MT6983 raw camera capture
+>
+>  .../devicetree/bindings/leds/awinic,aw36515.yaml   |   72 ++
+>  .../bindings/media/i2c/hynix,hi1336.yaml           |   73 ++
+>  .../bindings/media/mediatek,mt6983-camsv.yaml      |   68 ++
+>  .../bindings/media/mediatek,mt6983-seninf.yaml     |   85 ++
+>  MAINTAINERS                                        |   22 +
+>  drivers/leds/flash/Kconfig                         |   14 +
+>  drivers/leds/flash/Makefile                        |    1 +
+>  drivers/leds/flash/leds-aw36515.c                  |  392 ++++++++
+>  drivers/media/i2c/Kconfig                          |   11 +
+>  drivers/media/i2c/Makefile                         |    1 +
+>  drivers/media/i2c/hi1336-regs.h                    | 1026 ++++++++++++++=
++++++
+>  drivers/media/i2c/hi1336.c                         |  470 +++++++++
+>  drivers/media/platform/mediatek/Kconfig            |    1 +
+>  drivers/media/platform/mediatek/Makefile           |    1 +
+>  drivers/media/platform/mediatek/isp7/Kconfig       |   14 +
+>  drivers/media/platform/mediatek/isp7/Makefile      |    3 +
+>  .../media/platform/mediatek/isp7/mtk-isp7-camsv.c  | 1036 ++++++++++++++=
+++++++
+>  .../media/platform/mediatek/isp7/mtk-isp7-seninf.c |  395 ++++++++
+>  drivers/media/platform/mediatek/isp7/mtk-isp7.h    |   21 +
+>  19 files changed, 3706 insertions(+)
 
-It looks correct and matches what x86 does (releasing die_lock before
-oops_exit()), so:
+There is already ongoing work for MediaTek SENINF and CAMSV support
+(targeting ISP 3.0 / MT8365) [1].
+Although MT6983 has newer ISP hardware, many parts of that series seem
+useful.
+Have you had a chance to look at it?
 
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Also, AW36515 and HI1336 patches are not related to MediaTek camsys
+so they should be sent in different series.
 
-However, I think there is pstore_dump() that can deadlock down the line
-with such recursion. Other dumpers like mtdoops_do_dump() have some
-recursion check. Which dumper did you use to test this?
+As someone working on MT6589 mainline, I am happy to see MediaTek
+support in mainline kernel being expanded. However, the recent volume
+of patch submissions (not only yours) is exceeding the capacity of our
+busy maintainers.
 
--- 
-Catalin
+[1] https://lore.kernel.org/linux-mediatek/20250122-add-mtk-isp-3-0-support=
+-v8-0-a3d3731eef45@baylibre.com/
+
+Best regards,
+Akari
 
