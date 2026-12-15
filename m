@@ -2,73 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9360606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:12:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06ABB606A6A5
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TAGjvTSO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLXvz+u8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s9WExnCv;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=bbtCzXxl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cqm6hgbwgEl9aXeUKFgPeiyR8HpMZZb0Kdc3ejcivbE=; b=TAGjvTSOw7H3Erd6wlBWzjnfpu
-	sywjrXF/+/41Q10By5rU7lXyb3rAR2pkJG/bnH6JaquoAn5dk3sNLC0oiBYHnI24khgFUUYamgyaq
-	+qTFRAsLz7U16a4mazIInrHXMzYwVB2gjgmLxmD+LOSSZ/rtDv7MoghPuTGr+iz4FcxU3srq1VhdL
-	lkSOxJE7oTyso9K7hlm4kzhj0LjaUUD+0fhAcVHI6cSHcKvPoihbloly13EMaxE2GQhnl6Ly9XVpx
-	LKgf771dfCNz7yoFmb8t0mTzaH0O0ug6RvjTBCBMEbKcg55wJ9Gr+hawaYPhVNz61pqZ2cKZfE9xo
-	alW081rQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=T1zeb3uSLyFL3g1lSW00VivqVdbOrKKxLJHA2A5WJA4=; b=s9WExnCvvzgbZS
+	Wl/2H7ceajB77Hn5jS24rOJaDZcJg2Nk0Wqsbqd9j+WBGqFFlfhXY+OUJ9VK5rvn5rqFYnGufNQ1H
+	Cw7GbK4a4LQZDAN1SJjCG5vKUv+NZD8pRpcoMCVqp0D9rt6JDL//UoiVulKrzuGXUF2FvmAU+O4zL
+	dpVwn1yYHxXpo+gsrrvijRWejKtkbUSuc0ld0MYz4E4fvIbFXga+BBEA16G49U1Te83NuJM03WT0t
+	xi0gT5vkkJb/RM/rAzmE/Z1jtoUeudBo9qSxjj+49EgimpKOO+/WQugsdVDGt37pu6s6kvYSqzfSn
+	GF3qXPuIZlWyKHMd3x2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdROe-0000000AQnr-44IL;
-	Tue, 15 Dec 2026 12:12:44 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdROu-0000000AQsZ-0ots;
+	Tue, 15 Dec 2026 12:13:00 +0000
+Received: from mail-m12879.netease.com ([103.209.128.79])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdROe-0000000AQnh-11nT
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 12:12:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E7AFD44702;
-	Tue, 15 Dec 2026 12:12:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1071F01565;
-	Tue, 15 Dec 2026 12:12:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336763;
-	bh=cqm6hgbwgEl9aXeUKFgPeiyR8HpMZZb0Kdc3ejcivbE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SLXvz+u8IEPMPZbeO63bu52OqMSIK4R0ZqujEmMCldwkyfu4nuyQBRDs3WpSNS1/q
-	 6KGBh/2E7j3VmoW1kVN7mf3MMu+KnHY0OXcV0iTsnplpR3/42kCZjWQABclwb9gXs8
-	 ZbTQzDfMXLWQdR0ct1OFPBgnln0E68L2QMrjOpjACs0H/WVgrBa81OEqTmmmeQ+ACh
-	 yIqu/MTFOLwlvYTcWGZTtSiYeKTn0+OH5z1VGpTL2jwqoUKSpigYTLEyTl1NuKo+tP
-	 YOTMZzLGEkFDYc7dNW7fRbh4S28cSWJJv8oPBl1/YzRKSffD2CtUBAwKrjmxnKjO2v
-	 /pMrH2dteY50A==
-Date: Tue, 15 Dec 2026 17:42:39 +0530
-From: Vinod Koul <vkoul@kernel.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Frank Li <Frank.Li@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Arnd Bergmann <arnd@arndb.de>,
-	Maxime Ripard <mripard@kernel.org>,
-	Jens Kuske <jenskuske@gmail.com>,
-	Jean-Francois Moine <moinejf@free.fr>,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	Chengfeng Ye <cyeaa@connect.ust.hk>,
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>,
-	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Frank Li <Frank.Li@nxp.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v4 0/9] dmaengine: sun6i: fix interrupt routing and
- channel lifetime
-Message-ID: <ayEut-1VCGgsUazs@parshuram>
-References: <20261115-submit-sun6i-dma-lifetime-next-v1-v4-0-043cd476a45f@gmail.com>
+	id 1xdROr-0000000AQq4-1WCo;
+	Tue, 15 Dec 2026 12:12:59 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71031b51a;
+	Tue, 15 Dec 2026 20:12:53 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v9 5/5] arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
+Date: Tue, 15 Dec 2026 20:12:35 +0800
+Message-Id: <20261215121235.3176738-6-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215121235.3176738-1-damon.ding@rock-chips.com>
+References: <20261215121235.3176738-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261115-submit-sun6i-dma-lifetime-next-v1-v4-0-043cd476a45f@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2799eb40f03a8kunm1405f894429a60
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTU5NVksdH0MaGEgdHkodGVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bbtCzXxlxPcLy3QecQVMiM3hOBrEla0vfsm+A9HGNyfHzqfb5WZIxFnulaAKorNyKldHbPY7gOM6LUmOvtA8eOhMjz/PsUXUm6C2Mdf607IK0XVbu8tSFPuIvA0vLugLjVTGK6JISW0OST16Ndj5LwMnkFM+JGrbb/OYg/C0v84=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=T1zeb3uSLyFL3g1lSW00VivqVdbOrKKxLJHA2A5WJA4=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_041257_800299_B5CD1502 
+X-CRM114-Status: UNSURE (   7.76  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,41 +89,276 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi James,
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-On 15-11-26, 02:32, James Hilliard wrote:
-> Correct interrupt routing and serialize physical-channel ownership across
-> allocation, completion, pause and termination. Keep paused virtual channels
-> off the allocator, drain completion callbacks before releasing resources,
-> and associate cyclic state with the descriptor that owns it.
-> 
-> The first patch carries Hongling Zeng's physical-channel indexing fix [0],
-> adapted to the configurable interrupt-bank size introduced for A733. The
-> second handles partially populated banks, including H3's twelve channels.
-> The ownership work is split into lock ordering, physical-channel locking,
-> completed-descriptor retirement and interrupt cleanup. Pause bookkeeping,
-> callback synchronization and per-descriptor cyclic state follow separately.
-> 
-> Based on DMAengine next at 6628e7d4c6b, with the posted IRQ-safe locking
-> fix [1], channel pause-bit fix [2], and shared virt-dma synchronization
-> helper [3] applied first. The synchronization patch uses that helper for
-> the sun6i device_synchronize callback.
-> 
-> [0] https://lore.kernel.org/r/20260706064123.66035-1-zenghongling@kylinos.cn
-> [1] https://lore.kernel.org/r/20260926171049.841335-1-tien.nguyenminh@embeddedlinux.blog
-> [2] https://lore.kernel.org/r/20261021-submit-sun6i-dma-pause-bit-v1-v1-1-38d286b69dab@gmail.com
-> [3] https://lore.kernel.org/r/20261027-submit-mtk-uart-dma-synchronize-v1-v3-1-aad7a6b3c62e@gmail.com
+The RK3576 has 16 PWMv4 channels across three controllers: two channels
+in the PMU1 domain (PWM0), six channels (PWM1) and eight channels
+(PWM2). Each channel is a multi-function hardware block: PWM
+generation, capture and other functions share the same register range,
+clocks and interrupt.
 
-Can you please collate all dependencies, rebase on next and post
-together. some of them have missed and aren't applying
+Add one controller node per channel, carrying the shared resources and
+the pinctrl of the default output mux. The function of a channel is
+selected with the "rockchip,pwm-mode" property, which defaults to PWM
+generation.
 
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+
+---
+
+Changes in v8:
+- Move pinctrl-0 before pinctrl-names in the channel nodes, matching
+  the property ordering required by dt-check-style.
+
+Changes in v7:
+- Model each channel as a single controller node: the pwm and capture
+  child nodes are gone, and the function is selected by the
+  "rockchip,pwm-mode" property of the channel node.
+
+Changes in v6:
+- Model each channel as a PWMv4 controller node with function child
+  nodes.
+- Add a PWM generation child and a capture child per channel.
+---
+ arch/arm64/boot/dts/rockchip/rk3576.dtsi | 208 +++++++++++++++++++++++
+ 1 file changed, 208 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+index 9d9e9d7868a0..aedd655b5609 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+@@ -1047,6 +1047,32 @@ uart1: serial@27310000 {
+ 			status = "disabled";
+ 		};
+ 
++		pwm0_2ch_0: pwm@27330000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x27330000 0x0 0x1000>;
++			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
++				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm0m0_ch0>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm0_2ch_1: pwm@27331000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x27331000 0x0 0x1000>;
++			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
++				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm0m0_ch1>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
+ 		pmu: power-management@27380000 {
+ 			compatible = "rockchip,rk3576-pmu", "syscon", "simple-mfd";
+ 			reg = <0x0 0x27380000 0x0 0x800>;
+@@ -2809,6 +2835,188 @@ uart9: serial@2adc0000 {
+ 			status = "disabled";
+ 		};
+ 
++		pwm1_6ch_0: pwm@2add0000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add0000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm1m0_ch0>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm1_6ch_1: pwm@2add1000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add1000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm1m0_ch1>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm1_6ch_2: pwm@2add2000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add2000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm1m0_ch2>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm1_6ch_3: pwm@2add3000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add3000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm1m0_ch3>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm1_6ch_4: pwm@2add4000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add4000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm1m0_ch4>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm1_6ch_5: pwm@2add5000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add5000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm1m0_ch5>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm2_8ch_0: pwm@2ade0000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade0000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm2m0_ch0>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm2_8ch_1: pwm@2ade1000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade1000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm2m0_ch1>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm2_8ch_2: pwm@2ade2000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade2000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm2m0_ch2>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm2_8ch_3: pwm@2ade3000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade3000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm2m0_ch3>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm2_8ch_4: pwm@2ade4000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade4000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm2m0_ch4>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm2_8ch_5: pwm@2ade5000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade5000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm2m0_ch5>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm2_8ch_6: pwm@2ade6000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade6000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm2m0_ch6>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pwm2_8ch_7: pwm@2ade7000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade7000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;
++			#pwm-cells = <3>;
++			pinctrl-0 = <&pwm2m0_ch7>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
+ 		saradc: adc@2ae00000 {
+ 			compatible = "rockchip,rk3576-saradc", "rockchip,rk3588-saradc";
+ 			reg = <0x0 0x2ae00000 0x0 0x10000>;
 -- 
-~Vinod
+2.34.1
+
 
