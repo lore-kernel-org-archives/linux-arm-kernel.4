@@ -2,116 +2,147 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21963606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:39:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0ECF606A6A3
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y1palfrW;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySn1qrVI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VqwQ7sms;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=B6l6F0vN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zT8vNjSEDznpEJ86cO2LxMT7DZMXuUo5c31hUd55L/4=; b=y1palfrWtHVkcL
-	P7fxLwBZSNwaEgH6Bm/a7NJC9EjCtdfILqWbQQmyahS7kA/ld4/JjusThEZYBRFec3S5NoOVg3wRR
-	4GXIg+Sa4hMMTkZY32tJnhW4Cqb//j3o3yDquCM8ug/mAIIhtIcUAaCG3CkMWDLdP+/X9tkewDYBW
-	SSpSnyfuNRP9jfZLCmokjHcwAWUVZuFCgeHTGfy5Gj6h1OvfcK7AgQSeFDSUbZU/L9Q5JxRkc1V6Y
-	sBiMcXI4NJp1S9JvCvHwPUS0u3PGVMfSvGFP/CcFXzZae+NANbdTtZUAYte21LWImwaylvolmhapL
-	7Fpu1E8PyrsaE97HjRgA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
+	From:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=J4mA+1oqUXJli9k22NhlBPBSbXDX5+EBXsyHsVvw3MI=; b=VqwQ7sms3cFgP2fG+YEmLeNhdX
+	5ntFRG5zBLOEo7cfjFFOOUPVid8toyEo0UxsW0UfKWikpVEJ46/guxAvP2vm16FXz4VI+thboI3O/
+	uSkHmcLDHQZT99VuyuHcsNDPMnsmw7ZO2TrBULlI472W92BwXDQ4z1sgf8XbTrRobFL0Qknzy4W8a
+	32rdRrMwb62dc00yetVbIpYkiu6fwGdChgiCis1CNE5D6zw+CIHwWi2aBovKpvIwlYKaVSzkbUXEb
+	b3pHrltdwsDOPeD3yjaEgdHO8g/KMfD32HGVMoWITVmgVARLXOPOrAJM38clGdIne/hLBE0+tKURZ
+	EDDyFu3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPwH-0000000ABdJ-1dkw;
-	Tue, 15 Dec 2026 10:39:21 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xdPzz-0000000ACK3-1Aj6;
+	Tue, 15 Dec 2026 10:43:11 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPwE-0000000ABcY-48Xi
+	id 1xdPzw-0000000ACJ2-0cOa
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 10:39:20 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so5570605e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 02:39:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797331157; x=1797935957; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zT8vNjSEDznpEJ86cO2LxMT7DZMXuUo5c31hUd55L/4=;
-        b=ySn1qrVIXSCf0u8pKpzVLq2snHF5VmAINiNlDZY2x292/zPmMvlOijYXKLs5B0+rBm
-         TLrgDaJKIZRwB94YWNrccHGJWMSRMZQ43wiPJOVX1J2NeoSHCDVTxZIFPjaf6KGAq4Ie
-         JDO6KhlbOK0AbeVq9kduTXkXao348/wrmHNJW5faSLOJGHpMMgdgU0wcRdbxgNUE6fRz
-         zY5aiB8yIatK4J0rPn9uIupS8eLwpSUSl8rlTj9g5d2ejAqu/j2UNJbSzMmd/KyPS7gb
-         PNOxOMmm44eYGIcaGt6+Cz5/sXVs9Yk1649Sq4t3G/mBvB69AuY2AQJEP/aTaFT4Z0/H
-         Z9GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331157; x=1797935957;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zT8vNjSEDznpEJ86cO2LxMT7DZMXuUo5c31hUd55L/4=;
-        b=GmAEPqO4ic5UBBmG9j6fnBtgIJNRMb4e7mQy98VPDkEe2goqMvgngD68O7aRDgQWxF
-         +t1zFTcXgK4hHHKLddxvf5AJq3eq/yqtGFbi86Uxmx7Wakb9oy8JKJPmtH4HC7HTOkY2
-         S/wA7ntdtrHibxhpmQVppXSjXzo/8McIvpUvUycyG497ffqy4+EqGPUO2vfGsr5IR8jB
-         1g7g1KGe+p5iRTnSLPX5RqW3/8XmDAJGq2qHQVhqIp7JjICowr7faw5eBY/9y6IToitz
-         hpVprvoZ16+eQlC/CXvv0mv1//k6RnU+pty9XYStuB/vBovdkTGy1tnCjRBndvIOxcwa
-         K1YA==
-X-Forwarded-Encrypted: i=1; AL+hErFDYNjZsXICq6A3lJleDQByV/QB9LGAfDhZh13ByXZchIxLII5djM2WtUuWqFrJ5idXDfqcTXH2Z1MqF+mf45Wd@lists.infradead.org
-X-Gm-Message-State: APuU4Z9eYTRR84QRpb35qx25m4Z9A/eWWb6LGuCm4MDkvwVsRRGfxUMK
-	NNkBQLWdPXafYpW6w1s5xUJsXKMKU4bX2TgaU4ZWXbh5iED+BdsUeus=
-X-Gm-Gg: AZFdTZfJm9QOPc32lgFgpoKLUCTDdiHm8UirHRMVe8UMXltQn4qYmrCJkIBRLAj9ITU
-	D7hzoR+UlO7gTufnq4/7p6BagEx0F3BOQa74dWU8/ixwtSY0csIdE32mb/r/9v+dHNmFQ14JtQ4
-	NmcS3WsqQesPtAwpH8dMzvXBe2ZBXU2IzVlz0myQzmc22gzzV6pjPrH3HYWZm7uTbAqsVq9RYUk
-	X+liUVtHmA3Dv0fD7UrFuZWjjI27Zh3oqqJGLOA5Ddvp62NDI4Rstk4/iYETuj78/r778LACW35
-	TO80Rvmn3sp0leUYqrxGdKgNQibRBm3wE5j82fslvHMQuScGOu/4ULjPF7DnfUZwUVYgtFGLQYD
-	7hEoIChjrW+1bEhl9bUG+fCmyt8dmJV5Rs1Hac175xR3XiYoIwLvC4mYzs23Wsspg65TM66LWD8
-	KhZFhqDlQjpY8S8AFAepqhUf18EoybU1CM7CfhX3krUGnEoVXpZXDLWrIEDgEtsgIMAeradpxAi
-	jdzF1ZdwXV7VPgmd6zXrvFWCO2bAHvHkQ0g+vLwbwF0EjIguVkgkZJdV5AmnR7GPk5r2DvUuWF5
-	R/9XGPtRCnmzxQsVQXaCCV2PMFtKf514revoHdn9wK8mg9Mx7b7vHbkDRIqb58YMUF/ycr8S9Tp
-	BfhC2Jmc1SUvLeUXygvw67uXnCgW8SUcds862/C6Y
-X-Received: by 2002:a05:600c:6298:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bc368d8cd1mr166083515e9.35.1797331156916;
-        Tue, 15 Dec 2026 02:39:16 -0800 (PST)
-Received: from gm-5411 (host-94-89-17-99.business.telecomitalia.it. [94.89.17.99])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790912sm72021595e9.7.2026.12.15.02.39.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:39:16 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: chaoyi.chen@rock-chips.com
-Cc: Laurent.pinchart@ideasonboard.com,
-	airlied@gmail.com,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	gianfranco.mariotti94@gmail.com,
-	heiko@sntech.de,
-	jernej.skrabec@gmail.com,
-	krzk+dt@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	luca.ceresoli@bootlin.com,
-	lumag@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	neil.armstrong@linaro.org,
-	rfoss@kernel.org,
-	robh@kernel.org,
-	simona@ffwll.ch,
-	tzimmermann@suse.de,
-	u.kleine-koenig@baylibre.com
-Subject: Re: [PATCH v2 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
-Date: Tue, 15 Dec 2026 11:39:13 +0100
-Message-ID: <20261215103913.10914-1-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <a6e2b934-02bd-4591-9dfb-5c1387b73fbd@rock-chips.com>
-References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com> <20261214183334.133780-3-gianfranco.mariotti94@gmail.com> <a6e2b934-02bd-4591-9dfb-5c1387b73fbd@rock-chips.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	Tue, 15 Dec 2026 10:43:09 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=y+g1kuSjY0tQEeBdcJUYR5KjZ0aJ1xeBp3jB4APAz0sUJcfktNrXa6QvUzfGxvbo8OqQEuqNWT6minQ3QcgZqoHjv9O6RgdjYBT1wO54+O7cgJ2og3t9EwqvjmxJB4q/9LqFiREH/ZKLmlI6cnpbrY+jz5cOttVQyleWv0CTE9IKg4OhkK84iT/04AGOWGA+vBOE4Icbyuaj2vdePub6tcuCjHv5b82zzw6uIUJHX6+ojrG8Hxofjb2+ChwVFxG04WdtZZcakNlu4J7xcSCy+lyMdNnmeiDn7oq4hZG6In8hnJQ1LISb5U1MQmwj5ufMpFBI88QawHsi9MZafil7UQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=J4mA+1oqUXJli9k22NhlBPBSbXDX5+EBXsyHsVvw3MI=;
+ b=XhoKybcJZPw9OBi2CK1U9Q2UbwKKxQW/SCg4aQwImMVmcUsOj5VQN3w2ylikIrNJKmqLxIGFvWHOqUw+KMwOvwWw6rqvAGpOM6Gsz1Uqc02GGfSBZeXItWynqTY1GvabOWXSjOdTTCQDf8yLlv6v4G4Gu12w3kRe/g+qP+uAYhYGWvhIaTHmjckrJGO7rbbsOHZt7p6M+5qK+MqGElrEIOIol7dNRvr/qib8IenShuOAXH3C3mjxJlnh/BzkyAg7AtZX6I/jzIj1wwk1p5KLg8ydD6iGAB4QB/3kqdkuOwbc0tlUBRaQIkKMmwjXpXB208GwLzf4NpYnlmz46uNhsQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=J4mA+1oqUXJli9k22NhlBPBSbXDX5+EBXsyHsVvw3MI=;
+ b=B6l6F0vN6+2/HipWbFRf99j2Qq/HYnUkntUSYV+eL+dSHKKkbMpnSEZOqWGqjx9Dho+WzuAAjkxgHQE1DuBysx+dCEx8MGPJgLfeQ02bS5uXyjBlgT4ZR2tO6Rfke/pShKA00nFVBAAsTDd2vzudQMWiMGBy0ag5IMlW4dG5P8FcKXqjam6VxxXhi5M86BU/94Dj+VFn89L/2CQLKH7V0Mnd2IcVuFvZrL/5ilzz1mBPZF/cMazTRrRrs2/RAbOo/aRGSGcPEsL6XWjrdUvlnWqVuMfBO7+UarSuSsdqir2JsZ68+toEjlvJYHSCSR15nEg3PabZo7bTQBz2hWnjtw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM0PR04MB6802.eurprd04.prod.outlook.com (2603:10a6:208:184::17)
+ by GVXPR04MB226016.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 10:42:56 +0000
+Received: from AM0PR04MB6802.eurprd04.prod.outlook.com
+ ([fe80::dc36:17b6:e5b1:fa51]) by AM0PR04MB6802.eurprd04.prod.outlook.com
+ ([fe80::dc36:17b6:e5b1:fa51%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 10:42:56 +0000
+Message-ID: <03207004-70c7-4c5f-be96-ba58a0f684cb@oss.nxp.com>
+Date: Tue, 15 Dec 2026 18:42:46 +0800
+User-Agent: Mozilla Thunderbird
+From: Carlos Song <carlos.song@oss.nxp.com>
+Subject: Re: [PATCH v6] i2c: imx: honour I2C_M_IGNORE_NAK
+To: Haobin Jiang <lemonoutput@foxmail.com>, Andi Shyti
+ <andi.shyti@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>,
+ linux-i2c@vger.kernel.org
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Vincent Jardin <vjardin@free.fr>,
+ dillon.minfei@gmail.com, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <tencent_D0E2628A4AA62FB8B265B2A28BBFA9566B07@qq.com>
+Content-Language: en-US
+In-Reply-To: <tencent_D0E2628A4AA62FB8B265B2A28BBFA9566B07@qq.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SI3PR01CA0005.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::13) To AM0PR04MB6802.eurprd04.prod.outlook.com
+ (2603:10a6:208:184::17)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: AM0PR04MB6802:EE_|GVXPR04MB226016:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ab27a11a-ab00-426f-903f-0d295e9ced02
+request-id: 9e475e5c-918f-4790-441a-08df5a982df3
+X-MS-Office365-Filtering-Correlation-Id: 9e475e5c-918f-4790-441a-08df5a982df3
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|7416014|376014|23010399003|1800799024|366016|56012099006|11063799006|6133799003|3023799007|22082099003|18002099003|261021123027099003|261021130227099003|261021121427099003|261102123227099003|261009221227099003|261022105027099003|261026140227099003|261022113327099003|261026121527099003|261009223027099003|261022075727099003|261022115727099003|261028144727099003|10067099003|41080700001;
+X-Microsoft-Antispam-Message-Info: ONKjZKPVNhmrziqQyMpl/uI+sfRKV11QzFb8lI0pIqpIPjvjXQ65EdlraLxjHpuuN2Xo6SyxK7h8IDJuFrtsQvtOMuXZnJB4gEIl4JcmKqiWZgh2jnZ+sEoMjrU7l56VopCbmNKxsib9y1mcxV0ZBfr3KRCVWzsMccbu9tYaNrQiYI4RrNOZ8UCJKN8bnuXK8/sKu6f0KPRRn5SYDVESxazM7DXovyeU2kiOrRWQTlAxTscHSxIPnur8jw1ptHt8URYojhb1ZO534Xnf18Wsp4kPC91NbHHNgGUntm2dmQUxey8FMciieVvPHFoC7mHVsP13h1JlC0uS6CBN6+I67+SOGdJqG/8BVexSsky+xsF/8stqHh8F+oJcq5H2kGD6c3KLuWN/iHYMRZUKXaPCmwd2/vp/zAF14NZMLjuLEJOdSRQVIaKrtYyD76j6g2pvfjKerlMb48NLvMFHWjkEfDqveIhqES8tHpe37T3BprO9rjeAhauSUIS2t0uAg5yTznzVblo3EPOWU0cwv2TqJu0xeWjemmfzyuItTefikAsC8896xNHEwg1cMAF5qG4EpumvnE8lLipyvM8IOuhVzPRXGiS/tJDZOOvdHi5rklHQU5Jdmd9r2czsHhRMInqQPAMPZ5dirVGusKeLS/Zmy4SGMKHOGxbQuynmUoYpydQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(23010399003)(1800799024)(366016)(56012099006)(11063799006)(6133799003)(3023799007)(22082099003)(18002099003)(261021123027099003)(261021130227099003)(261021121427099003)(261102123227099003)(261009221227099003)(261022105027099003)(261026140227099003)(261022113327099003)(261026121527099003)(261009223027099003)(261022075727099003)(261022115727099003)(261028144727099003)(10067099003)(41080700001);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?d0ZmTHNZTkpNNldVVjdZbUNRS0dmMDZHenNCQXExMFY5c2pYSDV0VmtiYktL?=
+ =?utf-8?B?cUZVMlVnZ2F0czlGSGw3NmVXRzdTNHZoSU1YcWJpTW9GTmc5RHNEZjhUZ3FC?=
+ =?utf-8?B?RUZ1eDQ2ZUMvWnd2NnNnMjNORHNIVXhnWGcrYVBpbnNuVmZqbzUvZTF3b0JB?=
+ =?utf-8?B?SkJ3MitzdThmOWNwMXdlSTVrYU5ZUWpSb3NVblJidk1nSDlPbUdJUXJkYjB3?=
+ =?utf-8?B?b1VNdTd2Z0VJLzV3TDJkWHRiMVRpRVpiTHhrUTZjTk1hKzMxeEMvM3ZBQmdh?=
+ =?utf-8?B?cmVMVUkxYndwajRicEpXMk1ORVVzNG1GYVh2RW9YTmZtR0Y4WXpGLytjcW9N?=
+ =?utf-8?B?U096WDZyclFUMmlGczZ1Y2w4dkFjS0xtSkdKWllRbnlITzk2OGN4dFM5aVE5?=
+ =?utf-8?B?cDRtV0dvYWFkdURuUkRTOXdvVG1Ld0g0cFJwQ3QxL1JHaGZlNnV5d082cVNG?=
+ =?utf-8?B?WnR6WFdRSUxwaTJzb3p0WStxdFREQ0R4dTRzUkZiZWtTNWtRdnRXRW4vTTJB?=
+ =?utf-8?B?ZHdXVjlyQXIzaTEzdmpScG9wZHBneVlUV21SRUt2TnlXWTV3cmY4a3lTbWJW?=
+ =?utf-8?B?V3o5R1JqRDB6bDZKclNqSTdRRmp6OWQ5NERLNHg0Q2RLRXlUVmRPcFM2bExy?=
+ =?utf-8?B?UE93c2d3VVVWekE5eC9ydVgzR24xV2pnWHZUTE9QcFM5Zkt2RjZKVzdFMHpO?=
+ =?utf-8?B?aXR5LzEzZWRrQ2JTU1YwWTJPTkFQVUNCdDJINktTZWVYZnJGeVlRSHlCb1R6?=
+ =?utf-8?B?ZnNIdzJUeXNnZEdWNEl4dkJOQjQ1UTFTdDEvOVgrQjdEaHl0QnhSMWhCU2RW?=
+ =?utf-8?B?R3FONXVhSXdEZVlOb3JCQ0tQdCtJcGlDZnpkaUdUTWp4eGZWaGpSbWppU290?=
+ =?utf-8?B?ZG5DSGZaV2tXcnBmMlpQQkhmc090MnRUYjYvaElxOVpTNWdHbFZnMmlnK2lL?=
+ =?utf-8?B?bmNUSmYxZmZNSVBtTnE5eHpERzV5NE1QUGxmanYvL2pSc1owQXBZMWx6eXJ5?=
+ =?utf-8?B?dU9zRmliT3ZSVEI5dENBOWJLeWtoQjdKaXNQdUs1czhId2p5VmdyRThRSEVn?=
+ =?utf-8?B?b1QvMm1pbXdKcHRTbXJBV1N6N293WXNhb3pkc0FMaGtqeEMybmU5dDVEL1VX?=
+ =?utf-8?B?L2E1b0VWUVQyMmp2WHIzaElOcllkaU9CL0lqOVBtN3ArQTB2VXAvVXlCUVA1?=
+ =?utf-8?B?YXhnY3F1M0w4VGlMbittakVpajRwRjZFNGdOM1ZoamJxSnlHYWMvUEwwSnhZ?=
+ =?utf-8?B?eVVDNFZHWkZoSWsrN2dDaXhmVENlcUQ5bXpGM2xzaW9MYUF4OWFpZ0VRMEhL?=
+ =?utf-8?B?aDMyb3N1ZXgzZm9iNytvWm8xYTRMREgyWE9FQ00vUFptZ0JoRXAvZGxSRldZ?=
+ =?utf-8?B?RXBqczdCRFF2aTk3VmdlWC9VQ2tPeUJweFBSakdteUVlSmlDblRiUGpNMUhV?=
+ =?utf-8?B?WDBjcGhCblUvdEQ5ZC9PMER5M3I3eEFuWkkvS2Z3Sk1CSWloNmJEMnRHcE9m?=
+ =?utf-8?B?N1RFbWtZWWdadTJpZllvZUExWnFKUVp1OXEyM1d6c0VjWmFmTHBFZHU0bzlH?=
+ =?utf-8?B?Y1ZiVmVVL2hhOGVad3loZTBKbXoyZWNPVmtaM3ZpcDU4ZGZyYkpkSmpOWnlV?=
+ =?utf-8?B?SWlYVHZzdW9tSTJ4M2UvKzVjcHZyL25nNnRnblUrd0QxNWR4Z21MN0NYaXBl?=
+ =?utf-8?B?ZnF3SGkvejVVRmQ0R3FNaVJ3UVB6RiszeGhLWWxLUUcvKy82SGM0SVFDMmdG?=
+ =?utf-8?B?QkowRmZSR3E5OXZOa1dvRFNsN3g1bVBvK1NJZzE5bERGMFNjTDY5SXUxYWhv?=
+ =?utf-8?B?RTZpUGJZRXBBZzlhdVZyNGtCTlBXVFBKOEhEVlBMVUN1c1IycUIxT1I0L2Nm?=
+ =?utf-8?B?eHhFQ1FNQTE5MFFwYWF4bXFFM2FibWlFdDJWQ3RReGpNalR4bFRQU24yV0RT?=
+ =?utf-8?B?bFc5cExYcEJ1UUowNStBazJEVU1makZmbnN0ajRkejMyWStpVGJXWmNBS0NG?=
+ =?utf-8?B?ajVyVG9pODZaNE4wdHI3bFZrOU96N0tjcHRTQXhDRFlpMW14RjE1eHJPVFhP?=
+ =?utf-8?B?U3Yvbkd3U3lub3J1NDhrUXlGbE1wRFF5Wm5wUXpTNGYzVTIrclRtcmdlMG4x?=
+ =?utf-8?B?YklDeUVYSHNNQXhKUVhsTUZMbHRwanNkMUtoYXVPSThOaS9GK0FBU0lXZlZK?=
+ =?utf-8?B?UC9HeW84Lzd3Z3UxRkVTOTNBZDEwNDBsdVlTY1dNMGdqT3lyWUowbk1UaHp2?=
+ =?utf-8?B?STVIckpDVVZQcHU2L2g3eS96VEl6T1JIWWQraXc4MTQyMGVzcU9LdHMrZWwr?=
+ =?utf-8?B?cTdjVGlwY0dhV2NVSFE5THA3MDNwcWgwUk1mdjZHN1Z5WjU4OVdIZz09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9e475e5c-918f-4790-441a-08df5a982df3
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6802.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:42:56.6816
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qfD3w9zK8wEM9U8HDZAIlN2cVjdnVBWAeUDgLcCM55TUS2lucGj4KRCNzB6hqMbFe/ZFGuQNSrs+t6GXAYKRYw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB226016
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_023919_101895_5465F07D 
-X-CRM114-Status: GOOD (  18.70  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261215_024308_335287_3AC32F47 
+X-CRM114-Status: GOOD (  26.28  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,76 +153,232 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chaoyi,
+Hi，Haobin
 
-On Tue, Dec 15, 2026 at 02:30:12PM +0800, Chaoyi Chen wrote:
-> > +	usleep_range(10000, 11000);
-> > +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
-> > +	usleep_range(10000, 11000);
-> > +	gpiod_set_value_cansleep(rk628->reset_gpio, 1);
-> > +	usleep_range(10000, 11000);
-> > +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
-> > +	usleep_range(10000, 11000);
-> > +
+Thanks for the update.I have a few suggestions for the commit message.
+Feel free to use the wording at V7 patch:
+
+> The driver rejects I2C_M_IGNORE_NAK with -EOPNOTSUPP, preventing
+> NAK-tolerant wake-token and SCCB transfers. Honour the flag in PIO
+> ACK checks and force flagged messages to PIO to avoid DMA stalls.
+> 
+
+The driver rejects I2C_M_IGNORE_NAK with -EOPNOTSUPP. This prevents
+sending wake-tokens that need to continue after an address NACK.
+Honour the flag in both interrupt-driven and polled PIO transfers.
+Keep these messages off DMA to avoid DMA stalls.
+
+> Restore acceptance of I2C_M_STOP for ov2659/SCCB compatibility [1],
+> without implementing STOP between messages.
+> 
+> Following Sashiko's report [2], reject flagged zero-length reads before
+> START with -EOPNOTSUPP to avoid an existing receive-path overrun.
+> Unflagged zero-length reads are unchanged.
+> 
+> Tested on ALIENTEK i.MX6ULL mini with this patch on f7813d226107,
+> using /dev/i2c-0 at 100 kHz and unpopulated address 0x60. The test
+> kernel reports 7.3.0-gf7813d226107-dirty (patch applied but not
+> committed). Logic analyzer CH0=SCL, CH1=SDA, sampled at 2 MHz.
+> 
+> On the same patched kernel, an unflagged 3-byte write returns -ENXIO
+> after the address NAK (9 clocks); with the flag it completes (36
+> clocks). A flagged 4-byte read returns ff ff ff ff (45 clocks), and a
+> flagged zero-length read returns -EOPNOTSUPP before START. Captures
+> and serial logs are in [3].
 >
-> Wrap this code with if (r628->reset_gpio) {}
 
-Makes sense, that also avoids the 40 ms delay when reset-gpios is not
-present.
+Allowing "I2C_M_STOP" flag to preserve existing behavior and maintain
+backward compatibility[1].Reject flagged zero-length reads before START
+with -EOPNOTSUPP to avoid an existing receive-path overrun[2]. This patch
+is tested on i.MX6ULL mini[3].
 
-> > +static void rk628_cru_init(struct rk628 *rk628)
-> > +{
-> > +	unsigned int val = 0;
-> > +	bool mcu_mode;
-> > +
-> > +	regmap_read(rk628->regmap, GRF_SYSTEM_STATUS0, &val);
-> > +	mcu_mode = !(val & I2C_ONLY_FLAG);
->
-> The mcu_mode is very likely 0? In this case, no additional read is needed.
+> AI assistance: GLM 5.3 assisted with driver code from the author's
+> problem description; GPT-6.1Sol/Codex assisted with the test harness
+> from my test plan and polished the submission text. I have reviewed
+> the content.
+> 
 
-True, when driven from Linux over I2C it is always in I2C-only mode, so
-I'll drop the GRF_SYSTEM_STATUS0 read and just check rk628->version.
+AI assistance: GLM 5.3 assisted with driver code; GPT-6.1Sol/Codex assisted
+with test plan and submission text.
 
-> > +	if (rk628->version != RK628D_VERSION)
-> > +		return 0;
-> > +
-> > +	if (adj->clock <= 0)
-> > +		return -EINVAL;
-> > +
->
-> Do we really need this check? It seems no one does that.
+Carlos Song
 
-Agreed, mode_valid() already checks the clock range so I'll drop it.
+> Link: https://lore.kernel.org/linux-i2c/392c76a6-1ba5-4bc1-bfba-524025359042@oss.nxp.com/ # [1]
+> Link: https://lore.kernel.org/imx/sashiko-outbox-187010@kernel.org/ # [2]
+> Link: https://github.com/JHB11Hinson/i2c-imx-ignore-nak-test # [3]
+> 
+> Signed-off-by: Haobin Jiang <lemonoutput@foxmail.com>
+> ---
+> Changes in v6:
+> - Clarify the I2C_M_STOP comment; no functional change from v5.
+> - Rebase onto f7813d226107; the base driver is unchanged from
+>   123cffeca4a3.
+> - Rework the commit message and review history following Carlos Song's
+>   feedback, and document AI assistance.
+> - Retest on an ALIENTEK i.MX6ULL mini board on the new base.
+> - Link to v5: https://lore.kernel.org/linux-i2c/tencent_E6D69775D91AD9FE45C994B3755CB1452506@qq.com/
+> 
+> Changes in v5:
+> - Reject zero-length reads carrying I2C_M_IGNORE_NAK before START,
+>   following Sashiko's review of v4.
+> - Link to v4: https://lore.kernel.org/linux-i2c/tencent_877C99956190215D644EB959DF1663542A0A@qq.com/
+> 
+> Changes in v4:
+> - Rebase onto i2c/i2c after Vincent Jardin's series was merged as
+>   c2867bb0fa1d ("i2c: imx: add I2C_M_REV_DIR_ADDR and I2C_M_NOSTART").
+> - No functional change from v3.
+> - Link to v3: https://lore.kernel.org/linux-i2c/tencent_342A87BFCECA70C9982E68A79AAD878B6909@qq.com/
+> 
+> Changes in v3:
+> - Rebase onto Vincent Jardin's I2C_M_REV_DIR_ADDR and I2C_M_NOSTART
+>   series; move flag checks to i2c_imx_check_msgs().
+> - Keep ignore_nak=false in the DMA write ACK check and leave
+>   I2C_M_STOP unhandled for compatibility, as agreed during review.
+> - Fix spacing, disclose AI assistance and record v6.6.44 backport tests.
+> - Link to v2: https://lore.kernel.org/linux-i2c/tencent_E6A52FBBB25132C90B8E296FEB96E2C8CA07@qq.com/
+> 
+> Changes in v2:
+> - Honour I2C_M_IGNORE_NAK on reads and force flagged messages to PIO.
+> - Reject I2C_M_NO_RD_ACK; leave I2C_M_STOP unhandled for ov2659/SCCB.
+> - Link to v1: https://lore.kernel.org/linux-i2c/tencent_0D2E46A782AC418BC52A1BBF04CA1AC98E09@qq.com/
+> 
+>  drivers/i2c/busses/i2c-imx.c | 37 +++++++++++++++++++++++++++---------
+>  1 file changed, 28 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+> index ccf08cd63..623503dda 100644
+> --- a/drivers/i2c/busses/i2c-imx.c
+> +++ b/drivers/i2c/busses/i2c-imx.c
+> @@ -612,9 +612,12 @@ static int i2c_imx_trx_complete(struct imx_i2c_struct *i2c_imx, bool atomic)
+>  	return 0;
+>  }
+>  
+> -static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx)
+> +static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx, bool ignore_nak)
+>  {
+>  	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
+> +		if (ignore_nak)
+> +			return 0;
+> +
+>  		dev_dbg(&i2c_imx->adapter.dev, "<%s> No ACK\n", __func__);
+>  		return -ENXIO;  /* No ACK */
+>  	}
+> @@ -971,11 +974,15 @@ static int i2c_imx_unreg_slave(struct i2c_client *client)
+>  	return ret;
+>  }
+>  
+> -static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx)
+> +static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx,
+> +				    bool ignore_nak)
+>  {
+>  	i2c_imx->isr_result = 0;
+>  
+>  	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
+> +		if (ignore_nak)
+> +			return 0;
+> +
+>  		i2c_imx->state = IMX_I2C_STATE_FAILED;
+>  		i2c_imx->isr_result = -ENXIO;
+>  		wake_up(&i2c_imx->queue);
+> @@ -988,7 +995,7 @@ static inline int i2c_imx_isr_write(struct imx_i2c_struct *i2c_imx)
+>  {
+>  	int result;
+>  
+> -	result = i2c_imx_isr_acked(i2c_imx);
+> +	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+>  	if (result)
+>  		return result;
+>  
+> @@ -1017,7 +1024,7 @@ static inline int i2c_imx_isr_read(struct imx_i2c_struct *i2c_imx)
+>  {
+>  	int result;
+>  
+> -	result = i2c_imx_isr_acked(i2c_imx);
+> +	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+>  	if (result)
+>  		return result;
+>  
+> @@ -1249,7 +1256,8 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+>  	if (result)
+>  		return result;
+>  
+> -	return i2c_imx_acked(i2c_imx);
+> +	/* I2C_M_IGNORE_NAK messages never take the DMA path. */
+> +	return i2c_imx_acked(i2c_imx, false);
+>  }
+>  
+>  static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+> @@ -1268,7 +1276,7 @@ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, !use_dma);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1401,7 +1409,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, true);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1416,7 +1424,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, true);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1613,8 +1621,9 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
+>  	return ret;
+>  }
+>  
+> +/* I2C_M_STOP is not implemented between messages; leave it unhandled. */
+>  #define I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS \
+> -	(I2C_M_IGNORE_NAK | I2C_M_NO_RD_ACK | I2C_M_STOP)
+> +	I2C_M_NO_RD_ACK
+>  
+>  static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+>  {
+> @@ -1625,6 +1634,12 @@ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+>  		if (msgs[i].flags & I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS)
+>  			return -EOPNOTSUPP;
+>  
+> +		/* The receive path cannot handle zero-length reads. */
+> +		if ((msgs[i].flags & I2C_M_RD) &&
+> +		    (msgs[i].flags & I2C_M_IGNORE_NAK) &&
+> +		    msgs[i].len == 0)
+> +			return -EOPNOTSUPP;
+> +
+>  		if (msgs[i].flags & I2C_M_NOSTART) {
+>  			/*
+>  			 * NOSTART continues an already open frame. The first
+> @@ -1712,6 +1727,10 @@ static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
+>  		use_dma = i2c_imx->dma && msgs[i].len >= DMA_THRESHOLD &&
+>  			msgs[i].flags & I2C_M_DMA_SAFE &&
+>  			!(msgs[i].flags & I2C_M_NOSTART);
+> +
+> +		/* A NAK'd byte may not generate a further DMA request. */
+> +		if (msgs[i].flags & I2C_M_IGNORE_NAK)
+> +			use_dma = false;
+>  		if (msgs[i].flags & I2C_M_RD) {
+>  			int block_data = msgs->flags & I2C_M_RECV_LEN;
+>  
+> 
+> base-commit: f7813d226107618bac34f311bd613b658215f2c6
 
-> > +static void rk628_bridge_atomic_disable(struct drm_bridge *bridge,
-> > +					struct drm_atomic_commit *state)
-> > +{
-> > +	struct rk628 *rk628 = bridge_to_rk628(bridge);
-> > +
-> > +	if (!rk628->powered)
-> > +		return;
-> > +
-> > +	rk628_lvds_disable(rk628);
-> > +	regmap_write(rk628->regmap, GRF_SCALER_CON0, SCL_EN(0));
->
-> I think it's rk628_post_process_disable()? Add a simple helper inline
-> function for it?
->
-> > +	regmap_update_bits(rk628->regmap, HDMI_RX_DMI_DISABLE_IF,
-> > +			   VID_ENABLE_MASK, VID_ENABLE(0));
->
-> And rk628_hdmirx_disable()?
-
-Will add both helpers in v3.
-
-Thanks,
-Gianfranco
 
