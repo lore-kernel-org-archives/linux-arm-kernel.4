@@ -2,77 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C42606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 23:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46E7606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 23:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JR6vBqEQ;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b7IuqND6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jOy2AMU7;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SFtCLwuq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Cm+zqRKnWzjFYgHEA3EcGfCW4qqPfzCQ2bNFUA/J6p0=; b=JR6vBqEQlsKdBfGsTUhiQ50Sv+
-	7P0kTs7v4qaO8RxqnlGzaWGjj/IX3gygZ6TAUqp/nWldv5ZdKl3R85HRp8Qsg8hsDRlVzElxCCtIV
-	qnzS37raIn8W+kvRwmoK1vEwBX4KFrsg2E6KrYByLJgEXLI0x5Lhi7FsUbExNqcqCJe3S9B2WYLB+
-	o4ecyUOY3JPWkATs/15MGOQ4xY7VGYTZH3G+etnSDopPsyHVU6Y0C7yXt85W/vo+EZiFxkdE7zKaE
-	bZfZdG4/R0paxSAO7isZGicXEB5WfHRvsQJcJrdnYqYJzgR2mL4OO3cdYjsP0u9aEsreToHKhbyBG
-	qy1McKxA==;
+	bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=; b=jOy2AMU77yRb07Dbb7Zq5l8uIQ
+	1efLsznm19phA2nBF1vdoeJFSNj/6Lb30XV2BH0z6QkNNaEwLUbcnUFCJxFGrp6lCcJG1SvsmLNHm
+	3Hur+YblXiqjRXtqCNBYjGnz4+mCWvI475so2rn9YNMgKNgDUn2ZfUHNUYutSUefWiDcm0AcnY76b
+	8zNCOf5KFCXuj81Ri2aJG/lP8gFJtw3Kngc47P6jP64nLfLTBGU0MCXWUWRyXQRrwc6tPqBRX4f8q
+	HpNn28yypa3TcUU7wrl7CbDREu1GJJ9l2mReHgULi09Vab9HKr5Kl37ick5n4CfZA4/QEbyKN/rUI
+	vd9Q04bA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbjy-0000000BoqX-2fyh;
-	Tue, 15 Dec 2026 23:15:26 +0000
-Received: from mgamail.intel.com ([198.175.65.19])
+	id 1xdbqt-0000000BpGo-3h3m;
+	Tue, 15 Dec 2026 23:22:35 +0000
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbjv-0000000Boq8-2rOw
+	id 1xdbqq-0000000BpFq-3flg
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 23:15:25 +0000
+	Tue, 15 Dec 2026 23:22:34 +0000
+Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so335197f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 15:22:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797376524; x=1828912524;
-  h=date:from:to:cc:subject:message-id;
-  bh=Cm+zqRKnWzjFYgHEA3EcGfCW4qqPfzCQ2bNFUA/J6p0=;
-  b=b7IuqND6A1/DDwCT9djj2O820+RgdNlx5roVUhbVvYAFUGcSSXgDFZth
-   BCNb2DumHBYZVyeLj/wqlZgzWSztTUiwBxcRNDU/CDjN6WOYQjYw/J55k
-   hOUpVuQsPV6u9x4x4w8o2sAYNzLbDESt5ScrsEq1KuZsPMEloz7hn2t3A
-   YauGEAfstghrgFGzvr6Cw5rkXsT124IZ1vlhjco9qe3w08n5SE2fBnZ5O
-   9mRe9q9+HsheunTyH3oEy8kNT/fBIf3mrnFPif/LtQXUgaGJsW5KDEMrs
-   N2UJ+p7rg6dIYYnHClqf5vPC60ZbDp2d3F4QDL8V7pnBgyJnAIKprjb+n
-   g==;
-X-CSE-ConnectionGUID: q4fQB8+uST2c8vjw2vazug==
-X-CSE-MsgGUID: M+B1Lgj+TxCchLBLYVea+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6525483"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6525483"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:15:23 -0800
-X-CSE-ConnectionGUID: Jjnd22qjROu3sK0wIvA8OA==
-X-CSE-MsgGUID: HPD2Ns/wR3qQIrrx35ALpg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="19148589"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 15:15:20 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdbjq-000000003Rh-3MaS;
-	Tue, 15 Dec 2026 23:15:18 +0000
-Date: Wed, 16 Dec 2026 00:14:22 +0100
-From: kernel test robot <lkp@intel.com>
-To: Marc Zyngier <maz@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org
-Subject: [arm-platforms:kvm-arm64/simplify-wfi 5/5]
- arch/arm64/kvm/arm.c:1302:4: warning: label at end of compound statement is a
- C2x extension
-Message-ID: <20261216000948.iv4RbxIr-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1797376950; x=1797981750; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=;
+        b=SFtCLwuqOIEI54I28pbHVHxFDMhaHwpy8jOa+MdOQ/7VVNKmgAkwzXD+a8uN0kgE5d
+         8u5qTM7T//ZAkZxRBCNtAx9ly3mE9xr4P5XwC9B+cdVmvTp91S2+8giBvhR5Kcd2NLrx
+         ozKrKvVyEPtLg6nk2+QFYU02vXTOP7rTqD/eKTpSqDZJBw3POPOWMpm906LHR4rtKnGC
+         Lvz0hdxrtNeSEdWW2oz9XTar1bM+nNL8RSh1DjetoiNJHBzx3QO3fPZEbw28ep9uGgom
+         If5JjT2i2pQOzN5lzFwDEOIXK9ZdP1SOBRjx3GN8HHDMFCHIN3pHwnYPewSFntOQuBgO
+         u8FQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376950; x=1797981750;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=;
+        b=AB2tV6dXZ5VzGwjJgcKv7vrW5JXO/cDnn2mwCalCORT8q3+2FPsT3jpFq1fPrmT6WY
+         j1KAtVoJFvvV3LTejN8WZ6IALrahvN76RYErN5jOIT97bCtKVy/anLWOtSG07243V6B6
+         LcupxVJDDvbzM8K03YZKCt6iTUn5yHsOd+E/qWPdx+zRXcTo7Matry/JkGuvmNQFtUlU
+         LZozAaHkDqLhxhvcDijV80jEPvHNwsLM/WXw0lPjcWS1Fh6lO1f03rB6PY1nWFJwkCud
+         Qlglkcnsov76UEpaPEigkXh5473HFzf5SDdUao6SjVTw2uh1STe+Fg+7tt/lM7H9I5Av
+         OVxg==
+X-Forwarded-Encrypted: i=1; AL+hErFUP4QyforWIg8SJZUZPnLhsC1ELxbPPVKaNcK9xCnG9I4pncg2xnc35B07bxGeRe8l6mnJQCQw0pJftKzPlekx@lists.infradead.org
+X-Gm-Message-State: AB4q+uH9L9uHgOWqYzwWw2Nmf1e6zY2nJ9Ws+P7lPELXUqgXataYyKiY
+	HUOo98HjEN6gJTE0xgPdTb2tV2WLTdInTcmZFxfvzvqL0LbO/lqbvbaHIv3sRCDs
+X-Gm-Gg: AZFdTZdQjn9P8rlzrE44eHX5KhrwSObrZ26rWFCPPmR0OnSz2gX4vYW66QFABoop/+T
+	pPWTn7JU4z29LmKUdO/KVQ070IKRJd7LLjfJPi5xiPTfsNou+r1CX9Z+A6pXzXngC9o83ycecEt
+	0HwKhhbhMiPFcjBgZPXD5JppR5r1L443ZZoGgJIdu9T4NJjYMP8dysXhZo29TLhikpSmrtma6vP
+	2njZxs7L5Jk1lg/YehR17e5yI/dUTPkKM1W1eM+VLTN8BLqUhXD3C8dBKQt7IQuBU5ceJ2qaqRY
+	OESaaD26HJlLciJXVDKI2z4zIdB6DD143xiLeCeqAIwpMz4XCaPeBDLYyrEYJNmV/qQfGEgwpd/
+	MM470lt2Z85zBeHlGPkTvDlatB/JfIz8aFVkC2RmL89mhCQeeyyQRsbP+4WHmfbbOawqUjukOQs
+	YbZ2+Y1o8ejD6vVaHMV8X6OnZ1E/TLQnjdMESeAUloX78OGBc/2eySrq8BWIgDjFkz7zx/YVc8d
+	lC4ShjJ0JDny0kR0KI8ARAOwKNI3D2/4Wd0Wb8AgZblWGD1qATu/HdH8rCmNbqk0huyJuhducE1
+	5natIqMkIlM8rtbJPxJcoOSWCUk+12O3Q8BoEYiQWbSGJ8N+O0LMlnIOy7TJ4kHh2g47v9il3KZ
+	v2fY6ouMPiYgXEmIC/J5fSIHbcIznCD6aSFyygtuU2mvj3WxEKrKiSXYuGsTwGePgJwxiZNNqSY
+	ECmny4pK+7oJoKpkW+gxoSdVqV
+X-Received: by 2002:a05:6000:1445:b0:4a6:5a2a:f5a3 with SMTP id ffacd0b85a97d-4ea7ad5e69amr745351f8f.3.1797376950488;
+        Tue, 15 Dec 2026 15:22:30 -0800 (PST)
+Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm1559812f8f.39.2026.12.15.15.22.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:22:30 -0800 (PST)
+From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
+	linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+Subject: [PATCH] spi: pxa2xx: Load idma64 before the platform driver
+Date: Wed, 16 Dec 2026 00:22:27 +0100
+Message-ID: <20261215232227.2415847-1-christophm30@gmail.com>
+X-Mailer: git-send-email 2.56.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_151523_778528_4DCC3FEC 
-X-CRM114-Status: GOOD (  10.86  )
-X-Spam-Score: -5.9 (-----)
+X-CRM114-CacheID: sfid-20261215_152232_928012_2C3B9CD0 
+X-CRM114-Status: GOOD (  18.67  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,108 +107,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.git kvm-arm64/simplify-wfi
-head:   20c032bb84da40c393d5859c9254f61d78276ee5
-commit: 20c032bb84da40c393d5859c9254f61d78276ee5 [5/5] KVM: arm64: vgic: use a common KVM_REQ_RELOAD_GIC request
-config: arm64-randconfig-2003-20261215 (https://download.01.org/0day-ci/archive/20261216/20261216000948.iv4RbxIr-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216000948.iv4RbxIr-lkp@intel.com/reproduce)
+On Intel LPSS, the DMA channels of the SPI controller come from idma64.
+If both drivers are modules, spi-pxa2xx-platform may probe the controller
+before idma64 is loaded. As it requests the DMA channels only when it
+probes, the controller then stays in PIO mode:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216000948.iv4RbxIr-lkp@intel.com/
+  pxa2xx-spi pxa2xx-spi.5: no DMA channels available, using PIO
 
-All warnings (new ones prefixed by >>):
+This happens on every boot of a Huawei MateBook 16s (CREF-XX) with the
+Fedora kernel: spi-pxa2xx-platform is loaded from the initramfs, and
+idma64 about three seconds later from the root file system.
 
->> arch/arm64/kvm/arm.c:1302:4: warning: label at end of compound statement is a C2x extension [-Wc2x-extensions]
-    1302 |                         }
-         |                         ^
-   1 warning generated.
+In PIO mode the interrupt handler can't keep the Tx FIFO filled. On this
+machine a loopback transfer takes about 4.5 us per byte at 5 MHz as well
+as at 10 MHz, so at 10 MHz the clock is stopped for most of the time. With
+DMA it takes 0.8 us per byte at 10 MHz, which is the time on the wire.
 
+The fingerprint reader of this laptop (Goodix GDIX51C0) needs the DMA
+mode: it drops the end of a reply that is read with pauses or at less
+than about 4 MHz.
 
-vim +1302 arch/arm64/kvm/arm.c
+intel-lpss has a soft dependency on idma64, but this has no effect if
+intel-lpss is built-in, as e.g. in the Fedora kernel. So other machines
+with an LPSS SPI controller are probably affected, too.
 
-  1254	
-  1255	/**
-  1256	 * check_vcpu_requests - check and handle pending vCPU requests
-  1257	 * @vcpu:	the VCPU pointer
-  1258	 *
-  1259	 * Return: 1 if we should enter the guest
-  1260	 *	   0 if we should exit to userspace
-  1261	 *	   < 0 if we should exit to userspace, where the return value indicates
-  1262	 *	   an error
-  1263	 */
-  1264	static int check_vcpu_requests(struct kvm_vcpu *vcpu)
-  1265	{
-  1266		if (kvm_request_pending(vcpu)) {
-  1267			if (kvm_test_request(KVM_REQ_VM_DEAD, vcpu))
-  1268				return -EIO;
-  1269	
-  1270			if (kvm_check_request(KVM_REQ_SLEEP, vcpu))
-  1271				kvm_vcpu_sleep(vcpu);
-  1272	
-  1273			if (kvm_check_request(KVM_REQ_VCPU_RESET, vcpu))
-  1274				kvm_reset_vcpu(vcpu);
-  1275	
-  1276			/*
-  1277			 * Clear IRQ_PENDING requests that were made to guarantee
-  1278			 * that a VCPU sees new virtual interrupts.
-  1279			 */
-  1280			kvm_check_request(KVM_REQ_IRQ_PENDING, vcpu);
-  1281	
-  1282			/* Process interrupts deactivated through a trap */
-  1283			if (kvm_check_request(KVM_REQ_VGIC_PROCESS_UPDATE, vcpu))
-  1284				kvm_vgic_process_async_update(vcpu);
-  1285	
-  1286			if (kvm_check_request(KVM_REQ_RECORD_STEAL, vcpu))
-  1287				kvm_update_stolen_time(vcpu);
-  1288	
-  1289			if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu)) {
-  1290				/* The distributor/IRS enable bits were changed */
-  1291				preempt_disable();
-  1292				switch (vcpu->kvm->arch.vgic.vgic_model) {
-  1293				case KVM_DEV_TYPE_ARM_VGIC_V3:
-  1294					vgic_v4_put(vcpu);
-  1295					vgic_v4_load(vcpu);
-  1296					break;
-  1297				case KVM_DEV_TYPE_ARM_VGIC_V5:
-  1298					vgic_v5_put(vcpu);
-  1299					vgic_v5_load(vcpu);
-  1300					break;
-  1301				default:
-> 1302				}
-  1303				preempt_enable();
-  1304			}
-  1305	
-  1306			if (kvm_check_request(KVM_REQ_RELOAD_PMU, vcpu))
-  1307				kvm_vcpu_reload_pmu(vcpu);
-  1308	
-  1309			if (kvm_check_request(KVM_REQ_RESYNC_PMU_EL0, vcpu))
-  1310				kvm_vcpu_pmu_restore_guest(vcpu);
-  1311	
-  1312			if (kvm_check_request(KVM_REQ_SUSPEND, vcpu))
-  1313				return kvm_vcpu_suspend(vcpu);
-  1314	
-  1315			if (kvm_dirty_ring_check_request(vcpu))
-  1316				return 0;
-  1317	
-  1318			check_nested_vcpu_requests(vcpu);
-  1319		}
-  1320	
-  1321		return 1;
-  1322	}
-  1323	
+Add idma64 to the soft dependencies of spi-pxa2xx-platform, so that it is
+loaded first and gets added to the initramfs, too.
 
+Signed-off-by: Christoph Müllner <christophm30@gmail.com>
+---
+Tested with 7.4-rc5 and the Fedora config on a MateBook 16s: no PIO
+message any more, and the reader works.
+
+The times per byte were measured with spidev and SPI_LOOP, 4000 bytes per
+transfer (PIO forced by binding pxa2xx-spi.5 while idma64.5 was unbound):
+
+          DMA      PIO
+ 1 MHz   8.06 us  8.02 us
+ 5 MHz   1.63 us  4.52 us
+10 MHz   0.80 us  4.47 us
+
+The data was correct in all cases.
+
+ drivers/spi/spi-pxa2xx-platform.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/spi/spi-pxa2xx-platform.c b/drivers/spi/spi-pxa2xx-platform.c
+index f59079824520..f58c67b8d047 100644
+--- a/drivers/spi/spi-pxa2xx-platform.c
++++ b/drivers/spi/spi-pxa2xx-platform.c
+@@ -215,4 +215,4 @@ MODULE_DESCRIPTION("PXA2xx SSP SPI Controller platform driver");
+ MODULE_LICENSE("GPL");
+ MODULE_IMPORT_NS("SPI_PXA2xx");
+ MODULE_ALIAS("platform:pxa2xx-spi");
+-MODULE_SOFTDEP("pre: dw_dmac");
++MODULE_SOFTDEP("pre: dw_dmac idma64");
+
+base-commit: 10eb184050eeae1661a69eb59b8094633d1a9e94
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
 
