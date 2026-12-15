@@ -2,82 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AABC606A685
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 14:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C453606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 14:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vsMxB4ut;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=g3Se/+4T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xip2v6bX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkT53gxx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gc3s7DyH+yRmzmcy1z1pNinIP1p98W8YG5mZ38vXJmc=; b=vsMxB4utmounJYq2KINLfsHc1Y
-	g0mkyD/dr23vgR4Jh3T8QgWmjON7hXIgzbJW9T/xDpNIJG3n7h24AItdUqCQvAZO+/6BQWR07YiNn
-	SwRuZ0xnxflFsZjv5g5oWwxIe3IBhPJG+dHjaZtzz+80rBxbu3hrDoLaoJU+fvS2ZA5LbKniXqZgC
-	qcnNuG+PPWi/9r+q+sKQLtraW1mpM2oSFEFihYP1+Lw9lcPf0+6obkPY8Ya03URtk4SkII534ff2g
-	bjtUfxtlDi4vsrLDwX4qjFbuWzbipegibhI+7eL4gvb/w0upapTsEljU0SUQr7JwN5gFzJ5xJrmz1
-	N7lSETZQ==;
+	bh=h6xPHk2bm3v6UR23YwHfQr2b8WrchnPRmjRnElAfJa4=; b=Xip2v6bXIKs0oVHUlCTMSu47u2
+	P3u32DvjRCfFuTnUE++qRCEv6XRecXc7PhkPRlhacagXV8qoc61TzJ2AYdmp7HbOPcSwKIAejljpC
+	00Bw/kEZjKXUrYvTukQwy/Q8p6+3JETJvrG15KCMHp3gvjSMRthnhwRfnOPZ1iKcguE+aZR+Is8qF
+	49oLJRw7tKmOUevHaHQcwoLYxqYreXtdeSMhHEyWBIJkhSQ/lY1ecm0k4VQ2awY5Ahi4QkYwGzrTg
+	ZoWEK2k/XQ7/RdTS2mC6ZOhewp5tkJ5TbCHAEZdIWXrUQKntrfvLDSS7Aus36bmv7y33zOrPpzOVy
+	fLJI2IeA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTeM-0000000AraL-1uWZ;
-	Tue, 15 Dec 2026 14:37:06 +0000
-Received: from sender6-op-o14.zoho.com ([165.173.180.14])
+	id 1xdTnE-0000000AsaL-0eXz;
+	Tue, 15 Dec 2026 14:46:16 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTeK-0000000ArYf-08DG;
-	Tue, 15 Dec 2026 14:37:06 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797345407; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=j+Bmqth9xNR9XpBXLcyboknXWXpSU+zQ+9+JKeZ5Y8HG48kNnM9L1JMufRjdq01gYPPFLDVctZwZ6x5T3yUJ15dY8ojDp3BbT5gVOqeUVTpGAhkNZEPHx/jE/NxWmXEg2gTjr3VV+Fhx6jsmmqYiPTXn6fOQs5GoVk6TH+OKU6A=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797345407; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=gc3s7DyH+yRmzmcy1z1pNinIP1p98W8YG5mZ38vXJmc=; 
-	b=HSca5epPO3gKQQkgX0wJI036iOrxhmpvbNQcdE60fp1aniNeDHI5/aBWAhgTqWHV3GXXpzUxdq8bZsWx+IXJmEhdkClDQk/dCbOf2ax/U2nfeK8Vm66GXnWiNGoHbC9ciXm8lE5OraTya3+wt4NCr+QoCOlWXpL/74/9vFZb4uQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=g3Se/+4T4ylkQ7vkFVmeHHE1IwDIfgvbKiDf+aITt8MJteIBPO6RQZdITKnabmhEi8vQ2KXyXucnpiqVPhegfHnitKnHVbmLCQMeUeZyTvGMJ3tmdXwO7jyfoRdDvZY8m8R+zceVN/XsbsAKnVr2VYbOwYgaFXJTgJDuX3ctLoc=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=gc3s7DyH+yRmzmcy1z1pNinIP1p98W8YG5mZ38vXJmc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797345403848619.6695153806319;
-	Tue, 15 Dec 2026 06:36:43 -0800 (PST)
-From: Michael Riesch <michael.riesch@collabora.com>
-Date: Tue, 15 Dec 2026 15:36:31 +0100
-Subject: [PATCH] media: rockchip: rkcif: fix yuv422 packed capture support
- for rk3588
+	id 1xdTn6-0000000AsYM-0Gp7;
+	Tue, 15 Dec 2026 14:46:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3419E624FD;
+	Tue, 15 Dec 2026 14:46:07 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797345966;
+	b=3PWDyuYN0/r7B9MLFJF2d4Wa4nWIM1cDXXr4XY+1SOyhgnnLQPXTN3R9SvX+3f+m6LQ8
+	 f/gNPE9vClKzLDNWlMIGuHoH/DOmlFkSvk2JG3ELBjfWvQ4g3u+/R/2bzx5h8WD6ZlJiA
+	 VswKHYBUFEVEaDUi45Qi+oakfY3/S6Y3ydkEZC7LwXUBqoMgPgfaQH9+J6Y2nfa2l/Dvo
+	 kmpF2+zDfsAo+/F8qMC9O0nEW2VDbyMUni7RYCM1L7U5CImLwPjpih0ZTZREPssR75hak
+	 dsuXzCaG0lqsVwAAWOlEJ13VPaQfW2it2JcJrsfRuYu1QeyyVnHg3wofNgKnhtJRJDA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797345966;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=h6xPHk2bm3v6UR23YwHfQr2b8WrchnPRmjRnElAfJa4=;
+	b=tuqLBrrefSKwYdrREx6MhfhPoARL47953JfZhM6VgywNZSaV8gp3TXSaGr1pCMrJNiND
+	 8czzyaggcDlOthAFs7Bwj1a1LFiZLk/7vUtnSuxv1uMHmS/Scxl7k/T+I8G4SlrRFEycI
+	 y/ei1kGjmLb2gEcooiihLGHtzqnXgXuTAY7Q18nZspwQaFwbseJ7DGHUyac8pREVLGVmX
+	 qeaxKrOz57zvR6oxuy+OS0Tqjm6QRtjM/O3noYM1OnKq5vNWNOOHEk6tXGKdrhlefu7OT
+	 MKlfKB44GZY4ZbsbNrGyx7+9chZtivXGY2r/vXOdM3BVhaqqvXKEVB5HtHDJRfJjKCA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 47BB01F01565;
+	Tue, 15 Dec 2026 14:46:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797345966;
+	bh=h6xPHk2bm3v6UR23YwHfQr2b8WrchnPRmjRnElAfJa4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NkT53gxxxeW2VeyG0bkVuBFCsaAy/Csuz0aun2BO+L27078p4sLr5wBumvlJ5aubv
+	 5RT7ksLqjMlPJ61Po93abtUMgyz1Ffnp90u2haOnKyzFwV8cVJTjXkMRySL2aJYz2N
+	 xweI6KfK79Rkm/CD00GC9t9tX3SmhcAxaOmMsnhSerOCg9Tt1M2LRxFKGYI0fE6vNa
+	 xNXufgpKeINxUiZqfihNbFwVO+oH/EUbrKW6HvSzKLSVCJdQah9A4G98BfjtIJIcjg
+	 HxCZq/H0z68XGb5hWK1WignrAUtzL1yAuq174qG9C/hJLYJ3rLpdxLanON4w4TidFs
+	 PjJONJ8txyJyA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9D2B4541D6;
+	Tue, 15 Dec 2026 14:46:05 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Subject: [PATCH v6 0/3] Add T7 PWM bus clock support
+Date: Tue, 15 Dec 2026 15:45:44 +0100
+Message-Id: <20261215-add-t7-sys-pwm-clk-v6-0-1424cd414ba5@aliel.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-rkcif-yuv422-v1-1-412b92463e8f@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAG9QIWsC/yXMQQ5AMBBA0avIrDXRSVm4ilhQMwwJ0tIQcXfF8
- i3+v8CTE/JQJhc4CuJlmSN0moAdmrknJV00YIaFRp0rN1lhde7BICq2GbPhzrR5AzFZHbEc366
- qf/u9Hclu7wPu+wEfQo7AcAAAAA==
-X-Change-ID: 20261215-rkcif-yuv422-fc0ff4fd4b5a
-To: Gerald Loacker <gerald.loacker@wolfvision.net>, 
- "Alex A. Mihaylov" <minimumlaw@rambler.ru>, 
- Mehdi Djait <mehdi.djait@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Collabora Kernel Team <kernel@collabora.com>, 
- linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@kernel.org, Michael Riesch <michael.riesch@collabora.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797345398; l=4465;
- i=michael.riesch@collabora.com; s=20260428; h=from:subject:message-id;
- bh=ZeJY8ENeXAP8mZ8IiBTlY1GrU6LFon5SvsruOK/CcHg=;
- b=86qOABdjqcLHdwClsFn7CC0Knrky9VFnHXOUCIQW8PBW+ZgYPpPR9t2ESRx6WOrQgs7L9F4nN
- y6JZi2CKrDKB/LUfjBWTEtpQ5Cv4UA3XSBw3AUAP4MqRQhjm1dqdHB5
-X-Developer-Key: i=michael.riesch@collabora.com; a=ed25519;
- pk=tAbmpPTE1MELYweXqqDU40fa18uCO6s32GJL/RzyW2Y=
-X-ZohoMailClient: External
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_063704_111818_55EFE9F7 
-X-CRM114-Status: GOOD (  13.38  )
-X-Spam-Score: -2.1 (--)
+X-B4-Tracking: v=1; b=H4sIAJhSIWsC/33QwWrDMAyA4VcpPs9DUuzE6WnvMXawI3k1y9pil
+ 2yl5N3n9rCFEHb8BfoEuqkiOUlR+91NZZlSSadjjfZpp4aDP76LTlxbEVALPRntmfWl0+Va9Pn
+ rUw/jh44gMToMIoSqLp6zxPT9QF/fah9SuZzy9XFjwvv0X25CDRps6FFcF8H3L35MMj7HrO7aR
+ EvBbgpUhUiNJwodejushGYpdJtCUwV03LY+iDeMK8H8CgiAm4KpghOmgAIDR1kJ9k8g3P6DrUJ
+ HCI6lYTZLYZ7nH3e+OBu7AQAA
+X-Change-ID: 20260924-add-t7-sys-pwm-clk-f0eff81bee21
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3618;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=/3mKik8d0MkBBitBcruQ4LGN+TSEwAwM21HbT/QF9DE=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7Zi0IqITVfYf7hbn9vrbpzuErrjiZNzSfr6X08FmHccX
+ Ddrcf3xjlIWBjEuBlkxRZb+uZYn3l0+eubrHvUUmDmsTCBDGLg4BWAiPDUM/xN+5BdXiP1Wzpsj
+ n+Q+44Ku9znfuX8865RvLQ9zOPrLPZjhD6cB2/ZJYvwNC5ue/nPqK3UNEHJ//fronze/dZ5oH9q
+ Wxw0A
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,143 +118,95 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: linux-kernel-dev@aliel.fr
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gerald Loacker <gerald.loacker@wolfvision.net>
+The PWM controllers on the Amlogic S4 SoC have a system clock that
+controls access to the controller, in addition to the two input
+clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
+this third clock too.
 
-All the YUV422 packed formats (YUYV/UYVY/YVYU/VYUY) are incorrectly mapped
-to RKCIF_MIPI_TYPE_RAW8, resulting in corrupted data.
+It is currently not described in the device tree, so it is neither
+referenced nor enabled by the driver.
 
-Introduce a YUV422 packet type and an enum that represents the order of the
-components, and fix the definition of the MIPI capture formats. The YUV
-input order is known to be UYVY as per MIPI CSI-2 standard (data type
-0x1E). Then, implement the correct CTRL0 register content generation for
-the RK3588.
+This series adds support for it:
 
-Fixes: 2175323fdf82 ("media: rockchip: rkcif: add support for rk3588 vicap mipi capture")
-Cc: stable@kernel.org
-Signed-off-by: Gerald Loacker <gerald.loacker@wolfvision.net>
-[cleaned up for submission]
-Signed-off-by: Michael Riesch <michael.riesch@collabora.com>
----
-Tested on a custom RK3588 board with a Lontium LT6911GXD DP-to-CSI2 bridge
-as companion chip.
----
- .../platform/rockchip/rkcif/rkcif-capture-mipi.c     | 20 ++++++++++++++++----
- drivers/media/platform/rockchip/rkcif/rkcif-common.h |  9 +++++++++
- 2 files changed, 25 insertions(+), 4 deletions(-)
+  - patch 1 extends the binding with a third "bus" clock for
+    amlogic,meson-s4-pwm, and makes clock-names required for it;
+  - patch 2 makes the driver get and enable the optional "bus"
+    clock, leaving existing DTS' unaffected;
+  - patch 3 describes the system clock in the A1-C3-S4-T7
+    device tree for all the PWM controllers.
 
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-index 4e172366f258..e7ca56bc99b1 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-@@ -40,6 +40,8 @@
- 
- #define RK3588_MIPI_CTRL0_DMA_EN      BIT(28)
- #define RK3588_MIPI_CTRL0_HIGH_ALIGN  BIT(27)
-+#define RK3588_MIPI_CTRL0_YUV_OUT(o)  ((o) << 18)
-+#define RK3588_MIPI_CTRL0_YUV_IN(o)   ((o) << 16)
- #define RK3588_MIPI_CTRL0_WRDDR(type) ((type) << 5)
- #define RK3588_MIPI_CTRL0_CROP_EN     BIT(4)
- #define RK3588_MIPI_CTRL0_PARSE(type) ((type) << 1)
-@@ -62,7 +64,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		.cplanes = 1,
- 		.mipi = {
- 			.dt = MIPI_CSI2_DT_YUV422_8B,
--			.type = RKCIF_MIPI_TYPE_RAW8,
-+			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
-+			.yuv_order = RKCIF_YUV_ORDER_YUYV,
- 		},
- 	},
- 	{
-@@ -72,7 +75,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		.cplanes = 1,
- 		.mipi = {
- 			.dt = MIPI_CSI2_DT_YUV422_8B,
--			.type = RKCIF_MIPI_TYPE_RAW8,
-+			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
-+			.yuv_order = RKCIF_YUV_ORDER_UYVY,
- 		},
- 	},
- 	{
-@@ -82,7 +86,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		.cplanes = 1,
- 		.mipi = {
- 			.dt = MIPI_CSI2_DT_YUV422_8B,
--			.type = RKCIF_MIPI_TYPE_RAW8,
-+			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
-+			.yuv_order = RKCIF_YUV_ORDER_YVYU,
- 		},
- 	},
- 	{
-@@ -92,7 +97,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		.cplanes = 1,
- 		.mipi = {
- 			.dt = MIPI_CSI2_DT_YUV422_8B,
--			.type = RKCIF_MIPI_TYPE_RAW8,
-+			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
-+			.yuv_order = RKCIF_YUV_ORDER_VYUY,
- 		},
- 	},
- 	{
-@@ -691,6 +697,12 @@ rkcif_rk3588_mipi_ctrl0(struct rkcif_stream *stream,
- 	case RKCIF_MIPI_TYPE_YUV400:
- 		ctrl0 |= RK3588_MIPI_CTRL0_WRDDR(0x3);
- 		break;
-+	case RKCIF_MIPI_TYPE_YUV422_PACKET:
-+		ctrl0 |= RK3588_MIPI_CTRL0_PARSE(0x4);
-+		ctrl0 |= RK3588_MIPI_CTRL0_WRDDR(0x2);
-+		ctrl0 |= RK3588_MIPI_CTRL0_YUV_IN(RKCIF_YUV_ORDER_UYVY);
-+		ctrl0 |= RK3588_MIPI_CTRL0_YUV_OUT(active_out_fmt->mipi.yuv_order);
-+		break;
- 	default:
- 		break;
- 	}
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-common.h b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-index 08a213438d34..a5156f77f3a9 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-@@ -80,10 +80,18 @@ enum rkcif_mipi_format_type {
- 	RKCIF_MIPI_TYPE_RAW12,
- 	RKCIF_MIPI_TYPE_RGB888,
- 	RKCIF_MIPI_TYPE_YUV422SP,
-+	RKCIF_MIPI_TYPE_YUV422_PACKET,
- 	RKCIF_MIPI_TYPE_YUV420SP,
- 	RKCIF_MIPI_TYPE_YUV400,
- };
- 
-+enum rkcif_yuv_order {
-+	RKCIF_YUV_ORDER_UYVY = 0,
-+	RKCIF_YUV_ORDER_VYUY = 1,
-+	RKCIF_YUV_ORDER_YUYV = 2,
-+	RKCIF_YUV_ORDER_YVYU = 3,
-+};
-+
- struct rkcif_buffer {
- 	struct vb2_v4l2_buffer vb;
- 	struct list_head queue;
-@@ -126,6 +134,7 @@ struct rkcif_output_fmt {
- 			u8 dt;
- 			bool compact;
- 			enum rkcif_mipi_format_type type;
-+			enum rkcif_yuv_order yuv_order;
- 		} mipi;
- 	};
- };
+`dt_binding_check DT_SCHEMA_FILES=pwm-amlogic.yaml` test is ok
+
+W=1 dt_binding_check DT_SCHEMA_FILES=pwm-amlogic.yaml
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  CHKDT   /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  LINT    /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  STYLE   /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  DTEX    Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dts
+  DTC [C] Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dtb
+
+Process finished with exit code 0
+
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
 ---
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-base-tree: https://gitlab.freedesktop.org/linux-media/media-committers.git next
-change-id: 20261215-rkcif-yuv422-fc0ff4fd4b5a
+Changes in v6:
+- Patch 2: Handle "bus" clock at any position in clock-names, acquired
+           once. (Sashiko)
+- Link to v5: https://patch.msgid.link/20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr
+
+Changes in v5:
+- Rebase onto next-20261201
+- Patch 2: Manage "bus" clk retrieval with recently added
+  devm_clk_bulk_get_all(). Uwe's feedback.
+- Link to v4: https://patch.msgid.link/20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr
+
+Changes in v4:
+- PATCH 1-2-3: Replace clock name "core" to "bus". Thanks to Chuan's feedback.
+- PATCH 1: Remove unnecessary duplicated example. Thanks to Conor's feedback.
+- Link to v3: https://lore.kernel.org/r/20260927-add-t7-sys-pwm-clk-v3-0-18d66abea4d1@aliel.fr
+
+Changes in v3:
+- PATCH 1: Require the third clock for S4 and all SoC which fallback to it.
+- PATCH 3: Add the third clock to A1, C3 and S4.
+- Link to v2: https://lore.kernel.org/r/20260925-add-t7-sys-pwm-clk-v2-0-f23a22b71a5c@aliel.fr
+
+Changes in v2:
+- PATCH 1: Permits to use "core" clock on S4 SoC and all the ones that fallback to it.
+           Rename "clk_a" and "clk_b" to "channel-a" and "channel-b". Thx to Conor's feedback.
+- PATCH 3: Rename channel clock-names as done on patch 1.
+- Link to v1: https://lore.kernel.org/r/20260924-add-t7-sys-pwm-clk-v1-0-05b91e87f0a9@aliel.fr
+
+---
+Ronald Claveau (3):
+      dt-bindings: pwm: amlogic: Add bus clock for S4 like
+      pwm: meson: Add optional bus clock for S4 PWM
+      arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes
+
+ .../devicetree/bindings/pwm/pwm-amlogic.yaml       | 13 +++++--
+ arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi        | 28 +++++++++++----
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi        | 28 +++++++++++----
+ arch/arm64/boot/dts/amlogic/meson-a1.dtsi          | 12 +++++--
+ arch/arm64/boot/dts/amlogic/meson-s4.dtsi          | 20 ++++++++---
+ drivers/pwm/pwm-meson.c                            | 40 +++++++++++++++++-----
+ 6 files changed, 108 insertions(+), 33 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20260924-add-t7-sys-pwm-clk-f0eff81bee21
 
 Best regards,
 --  
-Michael Riesch <michael.riesch@collabora.com>
+Ronald Claveau <linux-kernel-dev@aliel.fr>
+
 
 
