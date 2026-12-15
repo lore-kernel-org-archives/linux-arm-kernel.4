@@ -2,104 +2,185 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34711606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 11:06:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D9C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 11:16:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=webBgjN1;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vyCchHo3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bbx7Tt/f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dXMLTOlHROhqI5ZwVX7+z4A4Myp2Nlx0wh+PqXcg7OY=; b=webBgjN1BgeqU5
-	mLtkQjFhdCyPW6ChbKU4bXModu/atbW7HJm4FFJHidFK9QjwDJ+lGckRvlcIBjnESYAuEkhE4NEAF
-	PnqLT6crjeOkvVMpRvQUy7hOi+XMkiy2LMhdWmAy4NcJtHiSDn9tuc+B/b69Mrfk7ro5IMGyH4Nft
-	olor+cZ5NdRnQvpces6i2qR2x3xQvNz9rRvuaXM6GfmKLZ53RqF+XAUrWWQTpca17Ee281T8XT3vD
-	EL5RLtH/T/bf/GoU41USTsDipYdEX03kwo2dT+3zXu14NHvHaXrXsEDQ1NOEBWH4I5uxy0e5etzWI
-	Hkfm9Pqax8McwC7nqO7w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=w4mKtovfqQex/cilLf6SRSsY8lFZ1CIPyO3pQvNlbDc=; b=bbx7Tt/fanAn8WC3tIVtVPaM2b
+	2WHcvpuU11GX+zt0utAQHOgqsZPiTzj56kbEkn/ST4L2c7Rp9ITrsjDWajadVdwoAG1+I/L+m6qJ6
+	Xx4xMZ6yNZvHWi4SanWwkgzneIf0SUpOLlA0WypMAqkgOipX4mrPJO0Vmi5IectLpVhZzJb2KZy2J
+	/5tISzY61Avg7b8TarkR8kLJ5bumwWgsDr9jMg7I/W3Vx7zzY7UoX39leW8p4QguuIXwCwM594vFB
+	hgkF+/4Gmh4LelLJpzBeuOn2QcistJyflvMe5L3nRTQOZTPmRRN19n0b3l+ePL7NvT7d82hH3x3IA
+	OqC54OVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQMk-0000000AITQ-3xp4;
-	Tue, 15 Dec 2026 11:06:42 +0000
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	id 1xdQW5-0000000AIpx-0Vnt;
+	Tue, 15 Dec 2026 11:16:21 +0000
+Received: from repost.tmes-in.trendmicro.com ([3.110.59.178])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQMh-0000000AISa-3bwK
+	id 1xdQW1-0000000AIpL-3NsW
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 11:06:41 +0000
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so5232495e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 03:06:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797332798; x=1797937598; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dXMLTOlHROhqI5ZwVX7+z4A4Myp2Nlx0wh+PqXcg7OY=;
-        b=vyCchHo3qIsbs4yvpVEwcqbAUgGr2Moo5PdfHMvNoAW8Xd90/qW4Kt3hP6pGM56VOk
-         U/ab0BHIZjwixdfY+ocjfsUqkLVlC9pw7QaX7zLa/tGDCAB6ghPFBW04f3oZ+3aVsuQU
-         gDYBC6UKInpBH0Mp8qC04/7qEPchUcX0/JLPAGHYRwFmlhKjewuSQNuO+QSUZjOgFFV4
-         7ufGyxN+yJyJp7zlw2nfv4bBUdhRqTLhAOPqw7s00dWHOInV7DN7BrJ7vmAOi2JZpccR
-         S1aZqkDEq27fcpVaXcWRxnG4xe5QWR8Tbe7FE2N7pzQiriTxND0gjMfR3j1bcK8DZynl
-         QUvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797332798; x=1797937598;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dXMLTOlHROhqI5ZwVX7+z4A4Myp2Nlx0wh+PqXcg7OY=;
-        b=jHVElZLLsHZL9RTe51fGkOVHqH2lucAKeHy/CdKxPFp1AXV8xNOiFPjju/UAWKg4KT
-         kvLeyD/wWCJZDSXGHOGRGw3ctZqBf2S63q+GhvfbLVIpYP3xYkGUmlK2eMlv19oYnDJw
-         t33PgkaOAh7smB1BY/A7eSlMoaUhAurCardl48WruPkvp3vfwiTszdeMYIDQa2YThTsx
-         D7g8FiDqbPYZXidenqc2PoG7vupoaNF1udrmU3OhqLDnLJ1T/pGzSusXMRw+5eBxprwi
-         athRcmsbosW1BoCBXKYb6nAisUqh+/QbhIQPbJPm4arKhsgekDPRY9b8owSGZcDBg1Dj
-         pzZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGcZM0ZQQ60Ot9QsAL/DpNumOJhfr3xp7LbbDV7ju/MzgPNHEfxMPZnfe0OJgsCdxbOKsOAy/PGVkDxj8YxnXKl@lists.infradead.org
-X-Gm-Message-State: AB4q+uF2VPmqB/Lnod74O4psGdr217UGRuka4z2CLD0nTNwtw521hZGz
-	etv3b2EnlPAQ7KaLHxUQHh26IHlrkBuhcMe86nj8kP/dJf31zCFNqSc//AwbhqgHnng=
-X-Gm-Gg: AZFdTZf7eloSL3D0PJfOukVm2igZ4Dk2SQhEc4/Dcwh8GhIleBn2hXKLR5dL2PDnqv5
-	xIDPdSD24U+j2WPH2eHWrp8r9VDYykS1gNdVicOW6g00tjMeRFh37vR0uRbPUr4tTrCmCDhBqBc
-	acZD1zD1zC0V7JsB4TkyNlI2tQVazy56D5nWZRAzelt/7o4tcyGptRjDVvcmukAKdCTUvjreB3z
-	Bncs1+b9eX+tctbNZ/oAhSFjnE4hIt/PqrvD2iImptMV/T6h4NATEOrmTm/VzX99Rn4Jm4jJ+WU
-	mnXogc8k0+PFU4V7+wRNDcXtoYMTscUA5vUicAyDQ+/DWJSFkIuKuhfQhefr9xL1a5jrbWipWGU
-	8jF7P0H96LsB0iyPprHW6m4kLVvUgzoZyFFgaQZD2qoz4ukpILEKUJs9kAlilK7j0YCeBGhwu+y
-	3e6IJ1PugOxZqfyolc3sW3IJ0rdqnkFwSDOKT0DmOdR2QwrhB6AuzzRgqjLpKuIGBgHpQg/GG4h
-	kv6rm4G0KxlTSpnjR/x3yR6BF9ZlSMvsJBfHhv3mAqxOWadKueMmiBUv23jPul/tczuqI56Qnik
-	wtbIbDpi5YnLeCO0PE3e6diaE6BKxCfdHQ==
-X-Received: by 2002:a05:600c:4686:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bd8248bc8fmr99987035e9.20.1797332797790;
-        Tue, 15 Dec 2026 03:06:37 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc2144sm40395625e9.8.2026.12.15.03.06.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 03:06:37 -0800 (PST)
-Message-ID: <9b870969-d68f-4be5-8cf0-0e2ca12a5413@linaro.org>
-Date: Tue, 15 Dec 2026 11:06:36 +0000
+	Tue, 15 Dec 2026 11:16:20 +0000
+Received: from 40.107.57.86_.trendmicro.com (unknown [172.26.51.191])
+	by repost.tmes-in.trendmicro.com (Postfix) with SMTP id 251C3C0000A9;
+	Tue, 15 Dec 2026 11:16:06 +0000 (UTC)
+X-TM-MAIL-RECEIVED-TIME: 1797333342.675000
+X-TM-MAIL-UUID: 33db075d-eb60-4b7b-80fe-8132b6f776e1
+Received: from MA0PR01CU012.outbound.protection.outlook.com (unknown [40.107.57.86])
+	by repre.tmes-in.trendmicro.com (Trend Micro Email Security) with ESMTPS id A4EA8C00043E;
+	Tue, 15 Dec 2026 11:15:42 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WwudfaQMUXjJVVg0mOy+2JQ5YlhrLZDpTejYhaw+B9UljRyxkJk0/XnBB4Rtmp3CXxQEIx6f4xM6hqL4y9zd1fpm5iHaAhTiz5ZMo18tbSwj+O9OZJ5zCoXbllAEAkLtsOmcFZDvzi7QWw9vwj7hK9vW5CANif0wFSpXddgux/qTjzVmV87DDMloQh6ExqhrNkG1nm1lWhZ1Lgbp5JdZxegAzAgTrJZOrEuaLSk/ZaDgolImoEyEKYu9lLcqJ2eGtw+7f1+CZUKIF5k2R1TKkPS3yF1/Ya9gQz7wwXThauAOt2Zu8MxCOeG9fo0yVOlc7V+ivMk+V3vwhuUOXJdE3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=w4mKtovfqQex/cilLf6SRSsY8lFZ1CIPyO3pQvNlbDc=;
+ b=Z8uCc4qKriiX40bMcPL+XNqaP0R8+i4GCVv9JBVvZa6onegg7I81oD7OD2TNSXRkidufo7RklzqZQFrK98G5XMpMV7pKKq/n+Ag1W8950AQWgKdYbq7qzQAvZW7yyQ6Wm58roIz68O0WJZXanbAkPED8o14jeKNS1WGvHRc39/lXVAhhhKsQXO7i53d4Yv5V0Apqq/R8Yjrbi9Hu2USENUzUzu0pYLsFwVDnqrjXhpTAHOSiPJjE7L03aT3W18Pf7v7ahcrA4ZjXxIS9OZwCueXZTke2RsvnCtBa+p/L2QC1jmIoEsJEGEwo/oKIHPYoKzRrJbNK6FhpZTROA/NovQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=electrifex.com; dmarc=pass action=none
+ header.from=electrifex.com; dkim=pass header.d=electrifex.com; arc=none
+Received: from MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:cc::6)
+ by PN3PR01MB9808.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:16e::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 11:15:40 +0000
+Received: from MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
+ ([fe80::c284:c893:95b6:d2a3]) by MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
+ ([fe80::c284:c893:95b6:d2a3%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 11:15:40 +0000
+From: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+To: Willem de Bruijn <willemb@google.com>, "netdev-bot+sashiko@kernel.org"
+	<netdev-bot+sashiko@kernel.org>
+CC: "maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"mcoquelin.stm32@gmail.com" <mcoquelin.stm32@gmail.com>,
+	"alexandre.torgue@foss.st.com" <alexandre.torgue@foss.st.com>,
+	"ast@kernel.org" <ast@kernel.org>, "daniel@iogearbox.net"
+	<daniel@iogearbox.net>, "hawk@kernel.org" <hawk@kernel.org>,
+	"john.fastabend@gmail.com" <john.fastabend@gmail.com>, "sdf@fomichev.me"
+	<sdf@fomichev.me>, "linux-stm32@st-md-mailman.stormreply.com"
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "bpf@vger.kernel.org"
+	<bpf@vger.kernel.org>, "rmk+kernel@armlinux.org.uk"
+	<rmk+kernel@armlinux.org.uk>, "cfsworks@gmail.com" <cfsworks@gmail.com>,
+	"nb@tipi-net.de" <nb@tipi-net.de>, "david.wu@rock-chips.com"
+	<david.wu@rock-chips.com>, "lorenzo@kernel.org" <lorenzo@kernel.org>,
+	"contact@c127.dev" <contact@c127.dev>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a
+ timer
+Thread-Topic: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a
+ timer
+Thread-Index: AQHdhj8UKiqAqeL5LEqY3FI7pirPrbdW7V+AgAaR3ACAAHzOiQ==
+Date: Tue, 15 Dec 2026 11:15:40 +0000
+Message-ID: <MA0PR01MB9217584D6F4C221A66299790FD5F2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+References: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+ <179694478159.3148.15097576649671764579@kernel.org>
+ <willemb.150920da0d3@google.com>
+In-Reply-To: <willemb.150920da0d3@google.com>
+Accept-Language: en-IN, en-US
+Content-Language: en-IN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=electrifex.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MA0PR01MB9217:EE_|PN3PR01MB9808:EE_
+x-ms-office365-filtering-correlation-id: 44078d73-5ab3-48a8-80c1-08df5a9cc093
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|4143699003|261009223027099003|38070700021|18002099003|22082099003|261028144727099003|56012099006|261026140227099003|261022075727099003|261022105027099003|261026121527099003|10067099003;
+x-microsoft-antispam-message-info: kVQLC3bXJ73JaST8mraOiIP3gEkWrhncR+PGFnANQXANLXlIvcUC9BqMuEjAv5c2vqC5rF1bbbcJ7OABUUz9cBJ19hq4ZK2xpVXJ9vAUTonB4BlVEbagQH7ZNKMoH8ujkC+kW8vTZazW5RR8xJdRQ8TCcjkzQpBWNJ/EYlVkDBA+u4CtIz1l0yzVh9J7WgJzoQpcmQ3FGDvoA+ndBMJWgYTHptT4QrPfBPBzrEnqsV43hD6O6Vf1wvc/eOWODE0S/hMZ3b9xgTB4+pezSrOTYmMHg/T8Z1JhNSf/sprLVf1ExShshApvUHjmnKB0bvSYNeebo03PH7K5TOiBFfcbROSoDKrnXwo3449LukIZ7YtckipcXeR1NuaY62GeJCc3VNyWcvIaeLg17TcIcndUvRzUgmeEXMtyi3L1L3KKrWkAOCd26JWFNpfY2m2F4R0iEuxzTqxOE7cQCKtiKrehdZsfCUNrC3XdS3Hnn1JLXIPCjKcIjxIXA8Xh7vhq/VA4ZHpnubqDuWlKqVHtXTI3VwL2nBFgP+jQMnqOzAqBUrutcsRmsjg3im/Vp8Jkxx21h6X2Y1IY7UKGATlYxEhR9jHWxgb1GG9Q22Cm168LbxVAe2RM52NAMptKlwXaTPkcjqpwbnsGZte3hQQhDT/El1KGoiuqRY5zmHg+V9rUkQY=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(4143699003)(261009223027099003)(38070700021)(18002099003)(22082099003)(261028144727099003)(56012099006)(261026140227099003)(261022075727099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?oGQ+z+IMj3uyQQGai7GQkEdtvzD27God6x/Go5A3c4FwdxoHa2sRalEhjH?=
+ =?iso-8859-1?Q?YYLUywFjb7eK/0RM2m6zSBi/Xd8UEVmHrkA6IwXui4sQ9vpZRluGqbXOLa?=
+ =?iso-8859-1?Q?NWZ/hEnzdqS8FflxmSQs9+fEUxJLprNv6fXf01LDyVUt9u5v3REj/b5oHI?=
+ =?iso-8859-1?Q?Q9PK9LPEoOOvHes7N/gvAA5odQCOKvbUHOjNOO1PMglFB+aIo+0VS6NG3f?=
+ =?iso-8859-1?Q?9zKAiVv5uTnArGWCj70WdlSW4ifF28Jn2WsTWBGkOSw+OIumndtczUn/Mc?=
+ =?iso-8859-1?Q?3X0YnO3C2jrRAZEyPCWXTo/zEnYCfF9/aG/KrAbq7cbL4bzwTunL9Kw0AL?=
+ =?iso-8859-1?Q?hU6GP4U65ne9kwoz2xA7s4doZ/AyPVcpor9+VkkhytJ+baFdJCGyJnDwnD?=
+ =?iso-8859-1?Q?aTT5VRxxEnTyT8r40fklJDZqZ6sEZrsP3A58Ub/w96zY8vsoX/y/kQbPLS?=
+ =?iso-8859-1?Q?CxtYoLYoYnLKekEgQjdqRqf8QvovzPMQmDyO8GOm1BkMPuGcOJWU3GBhOr?=
+ =?iso-8859-1?Q?5TfJRsCqj6FDIiV73A12FFd7ax3cWN7nv7tpwG5YM7S7DhEGSPxCMjK4Hs?=
+ =?iso-8859-1?Q?beklxoj4SxUjKSCd5FmU76Vc3SORxo56DqOyaXy9KeIm7a0H/0Iwna+XF+?=
+ =?iso-8859-1?Q?IdZ95TL81NOsg04KWNBXzRVNHAj9DSfJ7e7MzH/Pbb9uzFwhx8hq7vR9FM?=
+ =?iso-8859-1?Q?uNExaG0v7ZvTZqoiXBzPGb2Cvl71RBubyrg1StEwvIKLBew60H6ME3vHx/?=
+ =?iso-8859-1?Q?Z0kiPr6qUDXkQXGnfqvuNgAefS41b+0I1+Hw7GdcBReU8Br2fdgdmWRL5l?=
+ =?iso-8859-1?Q?IoFv9nGN2J9EwQGwovTLM9byXBJOa6yXWHJnFx+aMLENkKCeWzlKJX+5Dm?=
+ =?iso-8859-1?Q?rHJCA4D94kP/H1/wbRBo8t03NoVWblEd6ciWcY/zLypv6BXDM3yxGaxk7a?=
+ =?iso-8859-1?Q?firzmj/46OAXTtmhQlLooOqm3/YIFOzZ0/wgqDDOzwBNPl2kFzdaSUbVSv?=
+ =?iso-8859-1?Q?jk5uBRbNbMcgAX5UOE2uyMV15gKYQ985Z0x5/ga7mSsOkx3BeK6aATgE4+?=
+ =?iso-8859-1?Q?UDILWpJ6tq+xgc5MDFL6mBxsRQmj1MGJAZbyVcRuumPTI2Ou2c8v/CsdFK?=
+ =?iso-8859-1?Q?vdYOI2SCnv/EBG2cTReg8xDMjA9AN6SFRR+463IKOidXENk+N81yHUrPN9?=
+ =?iso-8859-1?Q?EIudWUZ4QIR7oyZXBCaE1lcBCabjtt8hQc4/XhsND1kPH9tcGzvURCX6Rx?=
+ =?iso-8859-1?Q?BwNkIcAyyu6MjdT21LkN8kjzoeWR9zeDjkP2l6HvU2wEUNBtF+eH53QyBc?=
+ =?iso-8859-1?Q?ZrIr8a8KEDNJoeGo57waBGzXVy3r13SN5v1X0W3Eanq+ZoJKlGPG40uy/m?=
+ =?iso-8859-1?Q?RnzmTqa0jWiIAVsSznEJ6yYRmYNxk4BmJRCebcD28qmMTOGjKGf6pHPG4F?=
+ =?iso-8859-1?Q?M9yc9NSI3Hi6oz7rGle8SjXTr/4I0F43+W3DRJFACwyOcAJJ0ECnu7PHVB?=
+ =?iso-8859-1?Q?WI4rs3UAbmj028NfeRFUdrSNP6ePcS0lIYY0UftqKxRughWLkrM06ZmeKk?=
+ =?iso-8859-1?Q?8PldrF4NuyOmoQZE44FY+ADfEPrCH/9Dv5FjI5u2/i6ippqWTKfj9hymZ7?=
+ =?iso-8859-1?Q?09nXarKljRwed+JxQ1KjA5opg6WtDJg/GXdGXgypGX8kAYdN9yc14svaJO?=
+ =?iso-8859-1?Q?g1W4+woX4Jz/+6bXj8nBsk2VaRJpwjOqaEPvjKFz+gw74+uGTNvX/jjNqA?=
+ =?iso-8859-1?Q?BlA4gJSqwTBLOCPBrTgEjtGnAO5C5oS5EEIpKJKG5U4LAVpID99zodSbSu?=
+ =?iso-8859-1?Q?KxuBjhynUWo/S5uuMVBpH6Y8uh/UQZj3BFUtuUtRQKqHT/cuMLva?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
- Streamer (ETS)
-To: Eric Chan <ericchancf@google.com>
-Cc: Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@arm.com>,
- coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-References: <20261211191316.1122535-1-ericchancf@google.com>
- <20261211191316.1122535-3-ericchancf@google.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261211191316.1122535-3-ericchancf@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Exchange-RoutingPolicyChecked: IPM7XQxY8ET493xuzY+rSL07Sp8XrDHVp/YWIwvHTGHLDF10zwnYIXxYasqO779iHoX+msQMIOc6Mb5z4X/S7u7BjVtqcDwnnpe5xrPahMGsIXmmbhHulLjVo9FUonnb+fNZnv6L6qP0/5GmcuUTXNCrk2sIck5CU9kbrbiqZjqTDSY/EQ5cyHQnYTCC+sh4VWl/1rLJTGQAuR0xXhTc6Afi8oJRBOPV6y9hCY1X8+7tA6bkwlBpZPI0sxIKuTb+uSeobEi3ImCQPNe8/GWSe5h3FSSA2N4DCcs8yYv5t09On49gOnKe4vb/E54vraoM9qcbbL4fBX5nrRksRTT8Pg==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: vCy6m8NCcPM+L5oXkAksmPC8R1KMMG9hJa2N60VwFg9S0Dc2BBTWwQPn5M7ysYVmFyD/Fx+0SEjUNWlGfxbKzaYo05x8qXuqYoLi6ULd+W5OF50f54svEoFE1JCB3cJJwcbIiZreUL3sKesRpphLHZJa3fDLL6wN7lNO1TepJDapnYwpA4Yqkonhm5+hRuIs5ESjffgdYjwZNvlkui9VNGJXvVGkXI8xYMW6P+CuD4pIL3zp+hmPh+Wfe3gMnipFmfdMD55ho3dkW7+ZOppyuw0oFzK1sXWun9wjDyGFqR+MRtWDlb4mlt8TbTjbcABhVRYv3k9ihWo65hIfuBuMm+Tpn8aI4+5D2ktkdLzizCmdkD2puKscXfnHNXVYyMX1rNMljeTWWz2GGcYhjNL3CNsV7WyhyKflae3vGcfuQQn1Lj6HaPKgtaYZRriBI0xQeDI/ZI1herBY/ammPpD9CMtPepnmlxKGUPtwfhNQ5vvmW//EKGdq62amAEgN0IOppFLGThDJsILYsJJ0uGvTxFwqashOxih+1KVmEQrsy1Ze3YKrD/6jrFAAK0tyP14hFh1JcIY5F5Qo5GFVWyoj9jLHWkkjOrsXSVOtt/RDLXg=
+X-OriginatorOrg: electrifex.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 44078d73-5ab3-48a8-80c1-08df5a9cc093
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 11:15:40.1881
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: f2626450-e675-4872-bae6-db17376f7643
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: WU4K/lBVAmW8o0Y2lCAbwdunLFZE+XIIw1/7flTn/Z9Fp+/PIaWnW8yIbCFeN65AUP4jyGInR4gdb1EYiFVT+4XgHOBOYfwznuRCWe3wPfY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN3PR01MB9808
+X-TM-AS-ERS: 40.107.57.86-0.0.0.0
+X-TMASE-Version: StarCloud-1.3-9.2.1014-30382.006
+X-TMASE-Result: 10--7.221000-7.000000
+X-TMASE-MatchedRID: u7Yf2n7Ca/2xGL7HytXJtK3yCCVZ4BqrzH7BQ1x11jtAGnCbGe2DB24v
+	I3DufnB1sFSReZqMcETyccmS9CDQz6jJTX26FpORfRH3rxZcvd9t8Omlrem93uP/Ou9Mb/wqOcw
+	ijE/UAd30lfoqfpns+28PRjpodlmzDT0kQ2SBeEA/WcEjNlwJq0GoVfTbC+0P7K0MXpoUDU2G2h
+	ekUE2c/WxVuMgognsfPQ7jszYSoJ7eKwXabSI7J4ruruLIWfnxNllK9Le7z/6t/6xDmpJ/LNFVo
+	Iq/M5jb5JrN9/h+EXWvIGexPMG3BP2RVeqQBduyYHoovRaaWBVimmowi1sSA/fyqKhBkfVOJU0n
+	G3tpe+B5MplrLPgz9yH3AqMBruEt7T9iYQGRXx6AV83PF42vXsPWnWpEfkV6nIvV43r+wjo=
+X-TMASE-XGENCLOUD: 8b1d5197-09ec-4161-85c3-844b75648d94-0-0-200-0
+X-TM-Addin-Auth: Lh6BQObedplqStLFk1bUZZM/Y8QVgy/1ECUXTzuhbdnIEzDSKYk2P9pT9EN
+	4zIgiH8hAjG9XQm3Pn9dxpWsVKZa0IMQVnDLrF5V+OwiHmU6FP4KHuzHY9c7d8WSz4z1Hzz/FQW
+	jufib9fpMBSnJ6ihwleV2YUE4bUM8M6FfZijetv7jT+vI7RPRjQh2h4vkR42a4V5VG3A4Y84Wyy
+	BW3ypMlL36/KlnMaS9ww3Np5o7w5nEr5jHxjYoAp6b7wNgbgwRlT73DuCcwFmhcq1qXHnrHPWs6
+	UChWjBG28KXmPaFYjiVeyd59YSRr4Qo+6qbUXVHlyvaRNO6oldCPB9RxZA==.X5AvWDfo10GdcD
+	qIIcmPr9MSE/9xeinRimlMomM0OQPJxZ/RIvHUvdjBBW51rHwm4lurEyfjMKtBE2NJl8480t6N5
+	SedX7OucsO+Soh15uJSOikfNo7QckVr+D/frXZjJztGkgsb5BKsZYJHGLSkyGJqtijsKWgv6pvr
+	7oN11aR+ykU+cFAO5ZkfmKTRA8CE5zk23DwoQd6j9dHaM8EyG/HMwOHFp+eP7BAFZtQ4c+z8gAA
+	C0gVTsOPnw6Fa26YYowBlMtzTRMMeu/gykmhav4e5UnoHYYL/8tDWee5k1pe+jxjxxwHdaS4Th0
+	7Z+pka6McuSfCKf0oRq/Nzx6ZJnQ==
+X-TM-Addin-ProductCode: EMS
+X-TM-Deliver-Signature: ED4A1993525720BEB84BE3C1B54EC44F
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_030639_976069_74DD0F9B 
-X-CRM114-Status: GOOD (  40.57  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_031618_319247_99CA5A51 
+X-CRM114-Status: UNSURE (   7.92  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,383 +191,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 11/12/2026 19:13, Eric Chan wrote:
-> Add support for the Embedded Trace Streamer (ETS) configuration of the
-> CoreSight Trace Memory Controller (TMC), identified by DEVID[7:6] = 0b11.
-> 
-> Unlike ETB, ETF, and ETR, ETS has no internal SRAM or system memory
-> buffer; it formats incoming ATB trace data and streams it directly to an
-> external output port (for example, a USB trace bridge). Currently
-> __tmc_probe() rejects ETS devices with -EINVAL.
-> 
-> Register ETS as a CORESIGHT_DEV_SUBTYPE_SINK_PORT sink supporting sysfs
-> mode:
-> - Expose trigger_cntr and stop_on_flush via coresight_ets_groups,
->    omitting buffer_size.
-> - Skip misc character device registration and RSZ reads because ETS has
->    no readable memory buffer.
-> - Remove the stale ret = -ENOMEM initialization in __tmc_probe() so the
->    no-miscdev path returns 0 on success.
-> - Add ETS enable/disable hardware operations in coresight-tmc-ets.c and
->    stop active ETS streams in tmc_shutdown().
-> 
-> Signed-off-by: Eric Chan <ericchancf@google.com>
-> ---
->   .../testing/sysfs-bus-coresight-devices-tmc   |   3 +-
->   drivers/hwtracing/coresight/Makefile          |   2 +-
->   .../hwtracing/coresight/coresight-tmc-core.c  |  41 ++++-
->   .../hwtracing/coresight/coresight-tmc-ets.c   | 157 ++++++++++++++++++
->   drivers/hwtracing/coresight/coresight-tmc.h   |   4 +
->   5 files changed, 199 insertions(+), 8 deletions(-)
->   create mode 100644 drivers/hwtracing/coresight/coresight-tmc-ets.c
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-coresight-devices-tmc b/Documentation/ABI/testing/sysfs-bus-coresight-devices-tmc
-> index 55e298b9c4a4..9b836877ebf6 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-coresight-devices-tmc
-> +++ b/Documentation/ABI/testing/sysfs-bus-coresight-devices-tmc
-> @@ -90,7 +90,8 @@ KernelVersion:	4.19
->   Contact:	Mathieu Poirier <mathieu.poirier@linaro.org>
->   Description:	(RW) Size of the trace buffer for TMC-ETR when used in SYSFS
->   		mode. Writable only for TMC-ETR configurations. The value
-> -		should be aligned to the kernel pagesize.
-> +		should be aligned to the kernel pagesize. Not available
-> +		for TMC-ETS configurations.
->   
->   What:		/sys/bus/coresight/devices/<memory_map>.tmc/buf_modes_available
->   Date:		August 2023
-> diff --git a/drivers/hwtracing/coresight/Makefile b/drivers/hwtracing/coresight/Makefile
-> index ab16d06783a5..753f55e0bfc2 100644
-> --- a/drivers/hwtracing/coresight/Makefile
-> +++ b/drivers/hwtracing/coresight/Makefile
-> @@ -31,7 +31,7 @@ coresight-y := coresight-core.o  coresight-etm-perf.o coresight-platform.o \
->   		coresight-syscfg-configfs.o coresight-trace-id.o
->   obj-$(CONFIG_CORESIGHT_LINK_AND_SINK_TMC) += coresight-tmc.o
->   coresight-tmc-y := coresight-tmc-core.o coresight-tmc-etf.o \
-> -		      coresight-tmc-etr.o
-> +		      coresight-tmc-etr.o coresight-tmc-ets.o
->   obj-$(CONFIG_CORESIGHT_SINK_TPIU) += coresight-tpiu.o
->   obj-$(CONFIG_CORESIGHT_SINK_ETBV10) += coresight-etb10.o
->   obj-$(CONFIG_CORESIGHT_LINKS_AND_SINKS) += coresight-funnel.o \
-> diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-> index 2e67e4a6d963..f46705c07f9c 100644
-> --- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-> +++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-> @@ -293,9 +293,9 @@ static ssize_t tmc_get_sysfs_trace(struct tmc_drvdata *drvdata, loff_t pos, size
->   		return tmc_etb_get_sysfs_trace(drvdata, pos, len, bufpp);
->   	case TMC_CONFIG_TYPE_ETR:
->   		return tmc_etr_get_sysfs_trace(drvdata, pos, len, bufpp);
-> +	default:
-> +		return -EINVAL;
->   	}
-> -
-> -	return -EINVAL;
->   }
->   
->   static ssize_t tmc_read(struct file *file, char __user *data, size_t len,
-> @@ -565,10 +565,20 @@ static struct attribute *coresight_tmc_attrs[] = {
->   	NULL,
->   };
->   
-> +static struct attribute *coresight_tmc_ets_attrs[] = {
-> +	&dev_attr_trigger_cntr.attr,
-> +	&dev_attr_stop_on_flush.attr,
-> +	NULL,
-> +};
-> +
->   static const struct attribute_group coresight_tmc_group = {
->   	.attrs = coresight_tmc_attrs,
->   };
->   
-> +static const struct attribute_group coresight_tmc_ets_group = {
-> +	.attrs = coresight_tmc_ets_attrs,
-> +};
-> +
->   static const struct attribute_group coresight_tmc_mgmt_group = {
->   	.attrs = coresight_tmc_mgmt_attrs,
->   	.name = "mgmt",
-> @@ -587,6 +597,12 @@ static const struct attribute_group *coresight_etr_groups[] = {
->   	NULL,
->   };
->   
-> +static const struct attribute_group *coresight_ets_groups[] = {
-> +	&coresight_tmc_ets_group,
-> +	&coresight_tmc_mgmt_group,
-> +	NULL,
-> +};
-> +
->   static bool tmc_etr_can_use_sg(struct device *dev)
->   {
->   	int ret;
-> @@ -784,8 +800,6 @@ static int __tmc_probe(struct device *dev, struct resource *res)
->   	if (ret)
->   		return ret;
->   
-> -	ret = -ENOMEM;
-> -
->   	/* Validity for the resource is already checked by the AMBA core */
->   	base = devm_ioremap_resource(dev, res);
->   	if (IS_ERR(base)) {
-> @@ -808,7 +822,8 @@ static int __tmc_probe(struct device *dev, struct resource *res)
->   	if (drvdata->config_type == TMC_CONFIG_TYPE_ETR) {
->   		drvdata->size = tmc_etr_get_default_buffer_size(dev);
->   		drvdata->max_burst_size = tmc_etr_get_max_burst_size(dev);
-> -	} else {
-> +	} else if (drvdata->config_type == TMC_CONFIG_TYPE_ETB ||
-> +		   drvdata->config_type == TMC_CONFIG_TYPE_ETF) {
->   		drvdata->size = readl_relaxed(drvdata->base + TMC_RSZ) * 4;
->   	}
->   
-> @@ -844,6 +859,13 @@ static int __tmc_probe(struct device *dev, struct resource *res)
->   		desc.ops = &tmc_etf_cs_ops;
->   		dev_list = "tmc_etf";
->   		break;
-> +	case TMC_CONFIG_TYPE_ETS:
-> +		desc.groups = coresight_ets_groups;
-> +		desc.type = CORESIGHT_DEV_TYPE_SINK;
-> +		desc.subtype.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_PORT;
-> +		desc.ops = &tmc_ets_cs_ops;
-> +		dev_list = "tmc_ets";
-> +		break;
->   	default:
->   		pr_err("%s: Unsupported TMC config\n", desc.name);
->   		ret = -EINVAL;
-> @@ -871,6 +893,10 @@ static int __tmc_probe(struct device *dev, struct resource *res)
->   		goto out;
->   	}
->   
-> +	/* ETS has no readable memory buffer, so skip miscdev registration */
-> +	if (drvdata->config_type == TMC_CONFIG_TYPE_ETS)
-> +		goto out;
-> +
->   	drvdata->miscdev.name = desc.name;
->   	drvdata->miscdev.minor = MISC_DYNAMIC_MINOR;
->   	drvdata->miscdev.fops = &tmc_fops;
-> @@ -910,6 +936,8 @@ static void tmc_shutdown(struct amba_device *adev)
->   
->   	if (drvdata->config_type == TMC_CONFIG_TYPE_ETR)
->   		tmc_etr_disable_hw(drvdata);
-> +	else if (drvdata->config_type == TMC_CONFIG_TYPE_ETS)
-> +		tmc_ets_disable_hw(drvdata);
->   
->   	/*
->   	 * We do not care about coresight unregister here unlike remove
-> @@ -929,7 +957,8 @@ static void __tmc_remove(struct device *dev)
->   	 * etb fops in this case, device is there until last file
->   	 * handler to this device is closed.
->   	 */
-> -	misc_deregister(&drvdata->miscdev);
-> +	if (drvdata->miscdev.fops)
-> +		misc_deregister(&drvdata->miscdev);
->   	if (drvdata->crashdev.fops)
->   		misc_deregister(&drvdata->crashdev);
->   	coresight_unregister(drvdata->csdev);
-> diff --git a/drivers/hwtracing/coresight/coresight-tmc-ets.c b/drivers/hwtracing/coresight/coresight-tmc-ets.c
-> new file mode 100644
-> index 000000000000..8467fdb8f8cb
-> --- /dev/null
-> +++ b/drivers/hwtracing/coresight/coresight-tmc-ets.c
-> @@ -0,0 +1,157 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (C) 2026 Google LLC
-> + * Author: Eric Chan <ericchancf@google.com>
-> + */
-> +
-> +#include <linux/coresight.h>
-> +#include <linux/device.h>
-> +#include <linux/io.h>
-> +#include <linux/spinlock.h>
-> +#include <linux/types.h>
-> +
-> +#include "coresight-priv.h"
-> +#include "coresight-tmc.h"
-> +
-> +static int __tmc_ets_enable_hw(struct tmc_drvdata *drvdata)
-> +{
-> +	int rc = 0;
-> +	u32 ffcr;
-> +
-> +	CS_UNLOCK(drvdata->base);
-> +
-> +	/* Wait for TMCSReady bit to be set */
-> +	rc = tmc_wait_for_tmcready(drvdata);
-> +	if (rc) {
-> +		dev_err(&drvdata->csdev->dev,
-> +			"Failed to enable: TMC not ready\n");
-> +		CS_LOCK(drvdata->base);
-> +		return rc;
-> +	}
-> +
-> +	ffcr = TMC_FFCR_EN_FMT | TMC_FFCR_EN_TI | TMC_FFCR_FON_FLIN |
-> +		TMC_FFCR_FON_TRIG_EVT | TMC_FFCR_TRIGON_TRIGIN;
-> +	if (drvdata->stop_on_flush)
-> +		ffcr |= TMC_FFCR_STOP_ON_FLUSH;
-> +	writel_relaxed(ffcr, drvdata->base + TMC_FFCR);
-> +
-> +	writel_relaxed(drvdata->trigger_cntr, drvdata->base + TMC_TRG);
-> +	tmc_enable_hw(drvdata);
-> +
-> +	CS_LOCK(drvdata->base);
-> +	return rc;
-
-Can we extract out a function for this into tmc-core? There are 3 copies 
-now of the same thing at the end of every device's enable function.
-
-> +}
-> +
-> +static int tmc_ets_enable_hw(struct tmc_drvdata *drvdata)
-> +{
-> +	int rc = coresight_claim_device(drvdata->csdev);
-> +
-> +	if (rc)
-> +		return rc;
-> +
-> +	rc = __tmc_ets_enable_hw(drvdata);
-> +	if (rc)
-> +		coresight_disclaim_device(drvdata->csdev);
-> +
-> +	return rc;
-> +}
-> +
-> +static void __tmc_ets_disable_hw(struct tmc_drvdata *drvdata)
-> +{
-> +	CS_UNLOCK(drvdata->base);
-> +
-> +	tmc_flush_and_stop(drvdata);
-> +
-> +	tmc_disable_hw(drvdata);
-> +
-> +	CS_LOCK(drvdata->base);
-> +}
-> +
-> +void tmc_ets_disable_hw(struct tmc_drvdata *drvdata)
-> +{
-> +	__tmc_ets_disable_hw(drvdata);
-> +	coresight_disclaim_device(drvdata->csdev);
-> +}
-
-
-> +
-> +static int tmc_enable_ets_sink_sysfs(struct coresight_device *csdev)
-> +{
-> +	int ret = 0;
-> +	unsigned long flags;
-> +	struct tmc_drvdata *drvdata = dev_get_drvdata(csdev->dev.parent);
-> +
-> +	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-> +
-> +	/*
-> +	 * In sysFS mode we can have multiple writers per sink. Since this
-> +	 * sink is already enabled, the HW need not be touched.
-> +	 */
-> +	if (coresight_get_mode(csdev) == CS_MODE_SYSFS) {
-> +		csdev->refcnt++;
-> +		goto out;
-> +	}
-> +
-> +	ret = tmc_ets_enable_hw(drvdata);
-> +	if (!ret) {
-> +		coresight_set_mode(csdev, CS_MODE_SYSFS);
-> +		csdev->refcnt++;
-> +	}
-> +out:
-> +	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-
-Minor nit, but you can use the new guard() thing and avoid the goto and 
-unlock.
-
-> +
-> +	return ret;
-> +}
-> +
-> +static int tmc_enable_ets_sink(struct coresight_device *csdev,
-> +			       enum cs_mode mode,
-> +			       struct coresight_path *path)
-> +{
-> +	int ret;
-> +
-> +	switch (mode) {
-> +	case CS_MODE_SYSFS:
-> +		ret = tmc_enable_ets_sink_sysfs(csdev);
-> +		break;
-> +	default:
-> +		ret = -EINVAL;
-> +		break;
-> +	}
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	dev_dbg(&csdev->dev, "TMC-ETS enabled\n");
-> +	return 0;
-> +}
-> +
-> +static int tmc_disable_ets_sink(struct coresight_device *csdev)
-> +{
-> +	unsigned long flags;
-> +	struct tmc_drvdata *drvdata = dev_get_drvdata(csdev->dev.parent);
-> +
-> +	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-> +
-> +	csdev->refcnt--;
-> +	if (csdev->refcnt) {
-> +		raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-
-Ditto. The rest LGTM though.
-
-> +		return -EBUSY;
-> +	}
-> +
-> +	/* Complain if we (somehow) got out of sync */
-> +	WARN_ON_ONCE(coresight_get_mode(csdev) == CS_MODE_DISABLED);
-> +	tmc_ets_disable_hw(drvdata);
-> +	coresight_set_mode(csdev, CS_MODE_DISABLED);
-> +
-> +	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-> +
-> +	dev_dbg(&csdev->dev, "TMC-ETS disabled\n");
-> +	return 0;
-> +}
-> +
-> +static const struct coresight_ops_sink tmc_ets_sink_ops = {
-> +	.enable		= tmc_enable_ets_sink,
-> +	.disable	= tmc_disable_ets_sink,
-> +};
-> +
-> +const struct coresight_ops tmc_ets_cs_ops = {
-> +	.sink_ops	= &tmc_ets_sink_ops,
-> +};
-> diff --git a/drivers/hwtracing/coresight/coresight-tmc.h b/drivers/hwtracing/coresight/coresight-tmc.h
-> index 319a354ede9f..795efaff5251 100644
-> --- a/drivers/hwtracing/coresight/coresight-tmc.h
-> +++ b/drivers/hwtracing/coresight/coresight-tmc.h
-> @@ -105,6 +105,7 @@ enum tmc_config_type {
->   	TMC_CONFIG_TYPE_ETB,
->   	TMC_CONFIG_TYPE_ETR,
->   	TMC_CONFIG_TYPE_ETF,
-> +	TMC_CONFIG_TYPE_ETS,
->   };
->   
->   enum tmc_mode {
-> @@ -342,6 +343,9 @@ extern const struct coresight_ops tmc_etr_cs_ops;
->   ssize_t tmc_etr_get_sysfs_trace(struct tmc_drvdata *drvdata,
->   				loff_t pos, size_t len, char **bufpp);
->   
-> +/* ETS functions */
-> +void tmc_ets_disable_hw(struct tmc_drvdata *drvdata);
-> +extern const struct coresight_ops tmc_ets_cs_ops;
->   
->   #define TMC_REG_PAIR(name, lo_off, hi_off)				\
->   static inline u64							\
-
+Willem de Bruijn wrote:=0A=
+> Please address the Sashiko findings in v4: in patch 1/2, extend the=0A=
+> catch-up loop to cover non-ZC tx_napi queues up to max(rx, tx) queues=0A=
+> (and consider guarding the NAPI disable/enable/schedule sequence on=0A=
+> netif_running()), and in both patch 1/2 and patch 2/2's=0A=
+> stmmac_rx_refill_timer(), mask the channel DMA IRQ under ch->lock after=
+=0A=
+> napi_schedule_prep() before __napi_schedule() (matching=0A=
+> stmmac_tx_timer()). Since we are at v7.4-rc6 and these are long-standing=
+=0A=
+> issues, please also target net-next for v4.=0A=
+=0A=
+Thanks for the review. Will do. v4 will poll tx_napi up to=0A=
+max(rx, tx) queues, mask the channel DMA IRQ before scheduling in both=0A=
+patches, and target net-next.=0A=
+=0A=
+The hang while down is pre-existing. Jakub asked Lorenzo to fix all the=0A=
+TC callback bugs while down in one series [1], and programming filters=0A=
+while down may also need the runtime PM reference from Lorenzo's=0A=
+"hold runtime PM reference in setup_tc". So I would leave=0A=
+netif_running() out of v4, unless you prefer it there. I can reproduce=0A=
+the hang on an ADSP-SC598 and test such a series.=0A=
+=0A=
+[1] https://lore.kernel.org/netdev/20260831172632.64aadc2c@kernel.org/=0A=
+=0A=
+pw-bot: cr=0A=
 
