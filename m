@@ -2,82 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70271606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 09:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D13606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 09:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=13AV+zDQ;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=JsqeFqUl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uO+h4LVD;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wLw3/szE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:CC:Subject:Message-ID:Date:Content-Type:Content-Transfer-Encoding:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T5bmAkLuiI+S9+9/Z/WzXS2H0Nr3f42KxiQt1EBxNPk=; b=13AV+zDQElfX4W
-	sMtoV9jEXn5Anc2yfK77ksPnSbDEr+qI2Yar+uuHv4tLLWidax2FZnW7gsi7OvKOK+DEtseg5UasS
-	uukOS3k+qaUqhDKJmyj821+Ee9Gt0JSNCu6KonjR2lAAVXCRWypUR6kmuWl07VBGOH8bGqkMPrwJN
-	PGKnu3jouhkr7qEbyQkwhqyb7Tz+ZWTMThSjbYzq2MIAgOPctNj4sc9VAZDxXJqNTxF/JHyANR7bq
-	DpbdmP8vj5/vWIdqfyLPx6ynQ/rebqz/39EJXHtQUeFHjz5i3Ecr5ktgGDjLYlzABWL8oxH8jC6wK
-	DtgCCwRWuknvngazAqWg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=iDfsvVOKH+R5eo7NcIHY14G0xrjplB8gA9iNDUODrBo=; b=uO+h4LVDmGQz92jtOFye4Ru1a9
+	ePyf1PolhCmsxlO6feCPg9BCIVSZkyau07+yQJRNqjm8J3WwLTgw5MIvYK0g7cQKK+baHJ5a8bYyb
+	YUVgi9jwP561krwgduSeAx5+Zj45f/6uFSNvOct24wrltV9J9fFc9KkE//26/3QfnuprMYP+c70rK
+	+hRvAzT90P91kPzQTQnIfBUDZDmSV3eIxWMhmZwFyb+/8S6gK6wCH/2BCe58DWk/2S8kXiA+MVDpc
+	peZeV0//kXER65VxmH7T/dI7s2FaDszRM9FkdvVrkyiE2cgu2o7NPb9e7Q8Kb8hVsy1Sm5Z/AnY9A
+	YwKtojSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOSK-00000009ySJ-1slr;
-	Tue, 15 Dec 2026 09:04:20 +0000
+	id 1xdOYe-00000009yhl-1GRy;
+	Tue, 15 Dec 2026 09:10:52 +0000
 Received: from esa.microchip.iphmx.com ([68.232.154.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOSI-00000009yRl-03L8
+	id 1xdOYb-00000009yhP-1yBW
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 09:04:19 +0000
+	Tue, 15 Dec 2026 09:10:51 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797325458; x=1828861458;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   subject:cc:from:to:references:in-reply-to;
-  bh=QCjrVuGQ6jD8UlJ6AroKfqomJUXsrdR120PgGkb+hIU=;
-  b=JsqeFqUlV0+8U8CROidQucWWoEMKGbXQqrwZwCGzBhLoXIvcYsjtkOM/
-   wmmRf3dkaoJZTgJ38soh88vqRwUZENslgJgNvUS5mmpeLG1ZeWolqTBwx
-   uCmLm9wpBQhryPhJ2K3nbOt0HbOroFeU+2RObbAwQq+2Ewk1OyXCJS6T1
-   GePr5uIysew+cVCVBrZLN5FxcVabocLBsMvKXsbCKO1E2m0p6OmJOJOlQ
-   IBTYF1MNeZxONUeD/2XLizeWPS892BuVj1/8OjKMxbp5xVgotpxpOY6Ou
-   fXNHfYOPkAGxdulz/E7YaieGAoGJ6c0zwnZ2IgfnfzJObGv+Awz42bwnG
-   Q==;
-X-CSE-ConnectionGUID: B5exKbSDQruoQgnVmc8L2A==
-X-CSE-MsgGUID: dxkJW9ltQh6NJJ6rhbKm6Q==
+  t=1797325849; x=1828861849;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=Rcq1wF6I7yIc51mhxKOKo5jb57o77YvUzeeP5eLs2y8=;
+  b=wLw3/szEwYUZuPsehmjqAVOfpjasxf45g36f6ljT5IrAPnnYAqQXG0MX
+   SP3Nd1RC7w7DzV+36siNhwL62T6MGDM3dNYTuo+gWT0dZJxeOeBbUGL0x
+   fGTOW45QU9bipHtKRPby59BeyFTM7w7H4N86zG9z9o4q4qYi1fMzmFrqQ
+   UeVewnr1OBdcfPY2fHfXwj22FtrIGD/IgPuYeQyRVhpFmEAYuvjbhqx7m
+   Qa/j6sbGz5GT5iqxo1KaWHlTKAJVvORIskCev4AN0ppnkVDq8HrSFOgX7
+   JFbrAdaCNB1H8Jy9rXzf1JFfUKLCnvbT/Nx8/Puc/fTJawGlAdSdIGE1Y
+   g==;
+X-CSE-ConnectionGUID: AqTtoJNvTsaE/IJi6TDp1g==
+X-CSE-MsgGUID: sDod2xQPQPeb+17GCJJSDw==
 X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="68129408"
+   d="scan'208";a="68129963"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 02:04:17 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 02:10:48 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
  chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Tue, 15 Dec 2026 02:04:16 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex01.mchp-main.com
- (10.10.85.143) with Microsoft SMTP Server (version=TLS1_2,
+ 15.1.2507.58; Tue, 15 Dec 2026 02:10:47 -0700
+Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex02.mchp-main.com
+ (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Tue, 15 Dec 2026 02:04:16 -0700
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Tue, 15 Dec 2026 10:04:14 +0100
-Message-ID: <DNL6P7AHHBDN.1RGC5OOVO8ESZ@microchip.com>
-Subject: Re: [PATCH net-next v2 08/10] net: sparx5: track IPv4 and IPv6 FIB
- entries
-CC: <Steen.Hegelund@microchip.com>, <daniel.machon@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <willemb@google.com>, <horatiu.vultur@microchip.com>,
-	<linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>
+ Transport; Tue, 15 Dec 2026 02:10:45 -0700
 From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
 	<jensemil.schulzostergaard@microchip.com>
-To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
-X-Mailer: aerc 0.21.0
-References: <20261210-sparx5-l3-fib-tracking-v2-8-a267d9b3606a@microchip.com> <179727177459.3136.8123136841479067953@kernel.org>
-In-Reply-To: <179727177459.3136.8123136841479067953@kernel.org>
+Subject: [PATCH net-next v3 00/10] net: sparx5: track FIB entries and trap
+ them to the CPU
+Date: Tue, 15 Dec 2026 10:10:01 +0100
+Message-ID: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOkDIWsC/3XNTQqDMBQE4KtI1n0lPzZqV71H6SKJiT5aoyQSL
+ OLdG6SLUnA5DPPNSqINaCO5FisJNmHE0ecgTgUxvfKdBWxzJpxyyTgtIU4qLBd4CXCoYQ7KPNF
+ 34KyWNW8bVdaO5PEUrMNlh+/E2xm8XWbyyE2PcR7De39MbO+/eHWEJwYUtK5Fq7VzDatvA5owm
+ h6nsxmHnU38h2L0kOKZUlxWbaOFpFL9U9u2fQDQD1zuFQEAAA==
+To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
+	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Horatiu Vultur
+	<horatiu.vultur@microchip.com>
+CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+X-Mailer: b4 0.15-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_010418_118351_30665745 
-X-CRM114-Status: GOOD (  34.71  )
+X-CRM114-CacheID: sfid-20261215_011049_575759_CF0DC3AF 
+X-CRM114-Status: GOOD (  16.28  )
 X-Spam-Score: -6.0 (------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,156 +95,125 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Dec 14, 2026 at 7:09 PM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] Each tracked FIB entry keeps a long-lived reference on the
->   kernel route: fib_info_hold() in sparx5_rr_fib_entry_fib4_info_set(),=
-=E2=80=A6
-> - [Low] In sparx5_rr_fib_event()
->   (drivers/net/ethernet/microchip/sparx5/sparx5_router.c), the new FIB=E2=
-=80=A6
-> - [Low] In struct sparx5_rr_fib_key
->   (drivers/net/ethernet/microchip/sparx5/sparx5_router.c), the new tb_id=
-=E2=80=A6
->
-> --
->
-> net: sparx5: track IPv4 and IPv6 FIB entries
->
-> This patch registers a FIB notifier and keeps a software copy of every
-> route in the main and local tables, keyed by prefix, prefix length and
-> table. FIB events are deferred to the ordered router workqueue while a
-> reference on the fib_info or fib6_info is held. No LPM rule is programmed
-> yet.
->
->> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/dri=
-vers/net/ethernet/microchip/sparx5/sparx5_router.c
->> index 068bf8c71b78c..45d9c3afeb811 100644
->> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
->> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
->
-> [ ... ]
->
->> @@ -36,6 +71,27 @@ struct sparx5_rr_router_leg {
->>  	bool vlan_present;
->>  };
->> =20
->> +struct sparx5_iaddr {
->> +	union {
->> +		__be32 ipv4;
->> +		struct in6_addr ipv6;
->> +	};
->> +	enum sparx5_rr_l3_version version;
->> +};
->> +
->> +struct sparx5_rr_fib_key {
->> +	struct sparx5_iaddr addr;
->> +	u32 prefix_len;
->> +	u32 tb_id; /* Routing table type: RT_TABLE_* */
->
-> [Severity: Low]
-> This isn't a bug, but is "Routing table type" the right description for
-> this field?
->
-> sparx5_rr_to_fib4_key() and sparx5_rr_to_fib6_key() fill it from
-> fen_info->tb_id and rt->fib6_table->tb6_id. sparx5_rr_fib_info_should_tra=
-ck()
-> compares it with RT_TABLE_MAIN and RT_TABLE_LOCAL, which are table
-> identifiers. It can also hold any user table number.
->
-> Elsewhere in the driver, "type" means the RTN_* route type from
-> fib_entry_notifier_info::type, which later patches map to enum
-> sparx5_rr_fib_type. Would something like "Routing table id" be clearer?
-> The comment is still unchanged at the end of the series.
->
->> +};
->
-> [ ... ]
->
->> @@ -487,6 +1078,72 @@ static int sparx5_rr_inetaddr_event_handle(struct =
-sparx5 *sparx5,
->>  	return NOTIFY_DONE;
->>  }
->> =20
->> +/* Handle fib events. Called in atomic context, with rcu_read_lock(). *=
-/
->> +static int sparx5_rr_fib_event(struct notifier_block *nb, unsigned long=
- event,
->> +			       void *ptr)
->> +{
->
-> [ ... ]
->
->> +	router =3D container_of(nb, struct sparx5_router, fib_nb);
->> +
->> +	fib_work =3D kzalloc_obj(*fib_work, GFP_ATOMIC);
->> +	if (!fib_work)
->> +		return NOTIFY_BAD;
->
-> [Severity: Low]
-> Can this allocation failure block route inserts that the driver would
-> discard anyway?
->
-> NOTIFY_BAD is returned before any filtering is done. The
-> sparx5_rr_fib_info_should_track() and sparx5_rr_fib_info_should_ignore()
-> checks only run later, in the work item. The FIB core turns NOTIFY_BAD
-> into an errno and aborts the insert:
->
-> net/ipv4/fib_trie.c:fib_table_insert() {
->     ...
-> 		err =3D call_fib_entry_notifiers(net, fib_event, key, plen,
-> 					       new_fa, extack);
-> 		if (err)
-> 			goto out_remove_new_fa;
->     ...
-> }
->
-> fib6_add_rt2node() does the same with call_fib6_entry_notifiers(). A
-> GFP_ATOMIC failure here, or of the rt_arr allocation in
-> sparx5_rr_fib6_work_init() (via the err_free_work path), can therefore
-> make "ip route add" fail with -EPERM. That includes routes in user
-> tables such as "table 100", and IPv6 multicast, link-local and
-> source-specific routes.
->
-> If the same failure happens during the initial dump,
-> register_fib_notifier() fails. sparx5_rr_router_init() then fails as
-> well, so even the router legs that were offloaded before this patch are
-> lost.
->
-> The commit message describes the patch as software tracking only and
-> doesn't mention this. Could the table id and the IPv6 ignore conditions
-> be checked in the notifier before allocating, so that only routes the
-> driver actually tracks can be refused? mlxsw and prestera use the same
-> allocate-then-NOTIFY_BAD pattern. The difference here is that routes the
-> driver ignores can be refused too.
->
-> [Severity: Medium]
-> What happens if this allocation, or the rt_arr allocation in
-> sparx5_rr_fib6_work_init(), fails for a FIB_EVENT_ENTRY_DEL?
+This is the second series adding L3 unicast routing offload for IPv4 and
+IPv6 to Sparx5 and LAN969x. This series adds the LPM VCAP, tracks every
+route of the main and local tables, and gives each one an LPM rule that
+traps to the CPU. The kernel still routes every frame, but the hardware
+now holds a rule for every prefix it has room for, which the later
+series turn into forwarding rules.
 
-Yes, until a later REPLACE of the same key or until the driver is
-unbound. It needs a GFP_ATOMIC failure on the DEL itself. mlxsw
-(mlxsw_sp_router_fib_event()) and prestera allocate their work item the
-same way and have the same behaviour on a lost DEL.
+Every route gets a rule of its own because the LPM VCAP is one flat
+table: a prefix without a rule is decided by whichever shorter rule
+covers it. Once rules forward, a route the hardware cannot forward must
+still trap rather than fall to a covering forwarding route. The one
+exception is a route whose rule cannot be installed, for example when
+the LPM VCAP is full. It is reported offload_failed and its traffic
+falls to the covering rule, as with mlxsw.
 
-[...]
+Patch 1 fixes a latent bug in the VCAP rule move algorithm. LPM is the
+first VCAP with rules of coprime size, and inserting or deleting such
+rules desyncs the hardware and software addresses.
+
+Patch 2 rate limits the error messages of a full VCAP, which with LPM
+any route add can hit.
+
+Patch 3 keeps the VCAP rule ids in an xarray. The LPM rules are
+allocated from a workqueue without RTNL, where two allocations could get
+the same id, and the old id scan made filling the LPM VCAP take minutes.
+
+Patches 4-6 prepare the shared VCAP API. They add the LPM keysets and
+actionsets to the autogenerated model, make actionset decoding aware of
+type_id, which tells apart the two LPM actionsets of equal length, and
+add vcap_val_add_rule() with LPM debugfs output.
+
+Patch 7 adds the LPM VCAP implementation for sparx5 and lan969x.
+
+Patch 8 registers the FIB notifier and tracks IPv4 and IPv6 FIB entries.
+
+Patch 9 programs a trapping LPM rule for every tracked entry, and an
+IPv6 link-local trap.
+
+Patch 10 reports the trap and offload_failed flags of the routes.
+
+The plan for series adding l3 routing offload:
+
+  1: the routing registers and router legs, in net-next [1]
+  2: track FIB entries and trap them to the CPU, with the LPM VCAP
+     (this series)
+  3: main and local table arbitration, FIB rule refusal and neighbour
+     host routes
+  4: forwarding through a single nexthop, ECMP and blackhole routes
+  5: routes through nexthop objects
+
+[1] https://lore.kernel.org/r/20261125-sparx5_l3_routing-v4-0-86a9bac28fcf@microchip.com
+
+Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+---
+Changes in v3:
+- Patch 3: take PTR_ERR() out of KUNIT_EXPECT_EQ() in the id test,
+  reported by coccicheck, and check the xarray slot itself where the
+  test checks that an id is reserved or released.
+- Patch 8: fix the tb_id comment.
+- Link to v2: https://lore.kernel.org/r/20261210-sparx5-l3-fib-tracking-v2-0-a267d9b3606a@microchip.com
+
+Changes in v2:
+- New patch 3, "net: microchip: vcap: index rule ids with an xarray".
+  It reserves the rule id at allocation, so LPM rules allocated without
+  RTNL can no longer get the id of a TC rule, and it replaces the id
+  scan that made filling the LPM VCAP take minutes.
+- Patch 1: describe the -ENOSPC of the append and the move path, moves
+  to higher addresses and the placement of a front insert in the commit
+  message.
+- Patch 8: list the IPv6 exclusions in the header comment, and fix the
+  APPEND comment.
+- Patch 9: say IPv6 in the comment of the link-local trap.
+- Link to v1: https://lore.kernel.org/r/20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918@microchip.com
+
+---
+Jens Emil Schulz Østergaard (10):
+      net: microchip: vcap: fix rule move for rules of coprime size
+      net: microchip: vcap: rate limit the messages of a full VCAP
+      net: microchip: vcap: index rule ids with an xarray
+      net: microchip: vcap: add lpm vcap to autogen vcap api
+      net: microchip: vcap: make vcap actionset decoding type_id aware
+      net: microchip: vcap: add vcap_val_add_rule() and LPM debugfs output
+      net: sparx5: vcap: add lpm vcap implementation
+      net: sparx5: track IPv4 and IPv6 FIB entries
+      net: sparx5: trap tracked FIB entries to the CPU
+      net: sparx5: report the offload state of trapped routes
+
+ .../ethernet/microchip/lan966x/lan966x_vcap_impl.c |    2 +
+ .../microchip/sparx5/lan969x/lan969x_vcap_ag_api.c |  367 ++++++-
+ .../microchip/sparx5/lan969x/lan969x_vcap_impl.c   |   12 +
+ .../net/ethernet/microchip/sparx5/sparx5_main.h    |   10 +
+ .../net/ethernet/microchip/sparx5/sparx5_router.c  | 1098 +++++++++++++++++++-
+ .../ethernet/microchip/sparx5/sparx5_tc_flower.c   |    7 +-
+ .../ethernet/microchip/sparx5/sparx5_tc_matchall.c |   18 +
+ .../ethernet/microchip/sparx5/sparx5_vcap_ag_api.c |  367 ++++++-
+ .../ethernet/microchip/sparx5/sparx5_vcap_impl.c   |   55 +-
+ .../ethernet/microchip/sparx5/sparx5_vcap_impl.h   |    5 +
+ drivers/net/ethernet/microchip/vcap/vcap_ag_api.h  |   88 +-
+ drivers/net/ethernet/microchip/vcap/vcap_api.c     |  320 +++---
+ drivers/net/ethernet/microchip/vcap/vcap_api.h     |    6 +-
+ .../net/ethernet/microchip/vcap/vcap_api_client.h  |    2 +
+ .../net/ethernet/microchip/vcap/vcap_api_debugfs.c |   11 +-
+ .../microchip/vcap/vcap_api_debugfs_kunit.c        |    1 +
+ .../net/ethernet/microchip/vcap/vcap_api_kunit.c   |  143 ++-
+ 17 files changed, 2354 insertions(+), 158 deletions(-)
+---
+base-commit: 078098e3d3c79b629bcc59bec0ee7f3f260b4d93
+change-id: 20261204-sparx5-l3-fib-tracking-feb682d9a48f
+
+Best regards,
+-- 
+Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+
 
