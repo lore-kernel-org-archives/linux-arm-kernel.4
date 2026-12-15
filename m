@@ -2,58 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199BE606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE53606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MmTIzrvO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlhTr7Qu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sps1/ylk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANNdwIqS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=G4v/U9uGL3wtVzz7Wn3C1clHUlI5LLQquOZAwbg66YI=; b=MmTIzrvOwbQXuF
-	x8wmO8iWGpY62pV0/hdR27NmH3fqcnooa/wqoMFGJJw0HcTwqpcuLgsNTY3wgf9ln4KzQ/hsIbWgR
-	AukrsX8esj1hK1/MjoT9RGfbDstzLEvP0KCVPIeHs/qFF+wEHMuI8hG1E1oSJyxC2oZeMWRRNuZgr
-	FYhQAZegDzBVpc1kPxHErMoaKRtEZxzQdBO1uWCPlEnJI8X2nZ+s4FW6K5C/6URDytigzASUK3b30
-	L9Qdw1rDcednNAF67i+xLXff5ivFbGLEnPWg8P44HKTVg3yggGVy/ENVD4fPJsbDwNQd/lXuTyL7Z
-	hUA34pSFRbnoF5cdTqTQ==;
+	List-Owner; bh=VZJlLrHZNaUKq+F8t3qHat/e58m3Y9jPaqrFQOl5nrc=; b=Sps1/ylk2UAeA+
+	sgKnZG+c73Xy5SbMdjnJC5SpD+NXT2tmqAyFpt1Y5DfHCYpXzEzDUqAKPaT/1g7vaaQp0vCTkoarE
+	gwi2S1Ow31DOK6XyqCHmmwtF7PqX5sJjVz9078p3aVg1mwr1qdm+2rr6ebQTRnkE6DkN4UdIg7O5v
+	0pO6KIyR3ich6f4sBhStPcW3YoQxxcVpFNHcUuHvIlguHF8A33z4PvpSszDF3EKdqKd1BSUAfYf6V
+	BU1LzYZCv0qpl2p3z330gPke8hlP4xoxPJRnBb8sHBNrxWUf48/e23C+UMts62E+R+wxFh7dO4Jad
+	5c4OIT/aegyqsX+0p5Jw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRnK-0000000AWET-0WgF;
-	Tue, 15 Dec 2026 12:38:14 +0000
+	id 1xdRnl-0000000AWRn-102z;
+	Tue, 15 Dec 2026 12:38:41 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRnJ-0000000AWDp-085S
+	id 1xdRna-0000000AWNM-46xQ
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 12:38:13 +0000
+	Tue, 15 Dec 2026 12:38:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 79F64618B1;
-	Tue, 15 Dec 2026 12:38:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9761F00936;
-	Tue, 15 Dec 2026 12:38:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6CB97623EE;
+	Tue, 15 Dec 2026 12:38:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5EDB1F00936;
+	Tue, 15 Dec 2026 12:38:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338292;
-	bh=G4v/U9uGL3wtVzz7Wn3C1clHUlI5LLQquOZAwbg66YI=;
+	s=k20260515; t=1797338310;
+	bh=VZJlLrHZNaUKq+F8t3qHat/e58m3Y9jPaqrFQOl5nrc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FlhTr7Qubjj3UZCVdbvLrQWsb6kYr57u/8OKFN9HOn+z7Qr1Hslq9Gnj0VITvHEwS
-	 QwzLCdqnE0373HLcopFipg3jIpZ9yFnxtLES/XO9jTFMqTY6FbhDEU8LD8mgaYHc5W
-	 QUO4eF1NxyoWTEP/tGrBUUpA9tbyfTCWVizhXyQCoiASYLBxLKZCA1qeZPuzIBXFK3
-	 /Dmfd8SCXxb34wIiblJwgmZk5MWy6gb3dtzL0hAQOTBXwGtmTix7sq0XIDI/9T8WIB
-	 kBLQtivrFWE7UJaBTy6bcHooyjtSEy6WAddNQa/ed+5ErRy9sJwpxHbw4PFEOHei59
-	 S7hLS/aypQ6xw==
+	b=ANNdwIqSuP6ULlONK4gwMdzzP6FBbDfQJZwC2fRnqJZRd+6TjjslN84lbSyd/Ai7Y
+	 iuuRd1QIuiJBJAcNTwWo6Yp91qfpOTjQc/GsR55Bl9VJ3GVgF3+dAOIA4gVM0fBvAB
+	 6WTWBwa5ZBja2bgpeEoo9lvLop8K960XTXejNBWA3U6P2e3dfttMMTEewtGjlpAl8m
+	 9zEjbrtxqQZqjlPZnzyUzTrpCcMD8NKZpPiLWadeW+QcvZ4fnXM2jzUzfkeYb+XiK9
+	 VURGzyNXPpvxxMFtyQWKPuU1V8rWlGya2S5YzJT+2FrHzSS5Q0rku4nXvISW6VDohV
+	 ixlQTcVkxBATQ==
 From: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, 
- linux-pm@vger.kernel.org, Frank Li <Frank.li@oss.nxp.com>
-In-Reply-To: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
-References: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
-Subject: Re: [PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA
- SRAM
-Message-Id: <179733828921.276377.12272167782682864671.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:09 +0530
+To: dmaengine@vger.kernel.org, "Jeff C. Jensen" <kernel@nullptr.com>
+Cc: Frank Li <Frank.Li@kernel.org>, Michal Simek <michal.simek@amd.com>, 
+ Suraj Gupta <suraj.gupta2@amd.com>, 
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, 
+ Alex Bereza <alex@bereza.email>, 
+ Folker Schwesinger <dev@folker-schwesinger.de>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
+References: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
+Subject: Re: [PATCH v2 0/3] dmaengine: xilinx_dma: Fix AXI DMA descriptor
+ ring ordering
+Message-Id: <179733830630.276377.1428119797461492879.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:26 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -77,21 +81,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 23 Nov 2026 01:01:58 +0100, Linus Walleij wrote:
-> Replace the LCLA ESRAM regulator with runtime PM of the SRAM device
-> owning the ESRAM34 power domain.
+On Sun, 15 Nov 2026 19:43:03 -0800, Jeff C. Jensen wrote:
+> This series fixes descriptor handling problems in the AXI DMA driver
+> that I ran into while streaming from programmable logic into a single
+> S2MM channel on a Zynq-7020.
 > 
-> Use the existing LCLA SRAM phandle instead of the never-set
-> use_esram_lcla flag and the obsolete named memory resource.
-> The bool indicating if we use LCLA SRAM seems pointless, let's just
-> check if it's NULL or not. Simpler.
+> Patches 1 and 2 are small fixes to the preparation paths. A transfer
+> whose entries are all zero length built a descriptor with no segments,
+> and the cyclic period count could be truncated on 64-bit builds.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] dmaengine: ste_dma40: Use power domain for LCLA SRAM
-      commit: 3c6c0122346bdabc517453a595af2a90338d7ecf
+[1/3] dmaengine: xilinx_dma: Reject transfers that map no data
+      commit: 0dce3ce985e86f62a2b73cb7ed193f3d7a951277
+[2/3] dmaengine: xilinx_dma: Fix cyclic period count truncation
+      commit: e93c9b0d5f7d731bf15ea7835ede1c633cd1f282
+[3/3] dmaengine: xilinx_dma: Allocate AXI DMA segments in ring order
+      commit: 2b6e4a69e43061bccff1e697578cf2b7c2f03058
 
 Best regards,
 -- 
