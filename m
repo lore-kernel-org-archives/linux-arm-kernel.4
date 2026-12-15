@@ -2,151 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E8B606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 19:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A454606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 19:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j8bH3ouS;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vh5yuZ4b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=arPtE5yp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD6/x7nP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=35MT8Eewf92J2EhrMXxWyn4lY5yHIOtBGEX9ucbR680=; b=j8bH3ouS0Y3cNEYU45w6hYkuzk
-	j8bxNXm37dWBhYiNUwANEmiwUqfk9txHCyQQv2dDJwP/7vrSCVDpXADLl678IL5/R6HI3BVZnlVgk
-	FP8ToVqMCCVaj3gtpbFhIJz+xIoj0jvbhPRYQkQtDov9TLd5PSmme0D2kL7HRaJQXSFCNaZ06gUtJ
-	J/FVicBgnd21wgnQ00yuqqeg2lI6g43Xk4LM6QPMjEUymcMmbeWvG6Z6Lb5tSyU3QCfK0eC69o6n4
-	uuozrKJzn8eu0ayGj+h2nuddJxwI4tEIXzEoVEh2HTZcOQfn2FixjvhRH2qoTuQOBSxyd96AiaVHl
-	T4qzLYCw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=fW23JPgov4VFjPPMQTA8+G1McmI8MysYTmy2LOjJfBA=; b=arPtE5ypci/aPr
+	5Z4W7dEvl1rTcNMqv6LtOiqQdp9jqaNs4OOVY4hQapWaijKVsTUgivXLg/t/YZvNCZSBVV0LQGdzk
+	LAvJTnMeNiCb51ylDwf6adf7EuQPSlJGay6jFgKTA6FZy0Nh0rcVShYII6leB8bgRUW1SefaUF0zP
+	UqYk6E0dCbuzY3eFftWzpuYxdwgtGfLvDvp0MXNMBmJgFjlsZm16Y96Gy6CP3HwHzICF/go38H/Tv
+	iWLZopB6lsWpR1ytyvmJu0tyYIWvUUQPpAdqV1DDL7P3VI6b4P6Vl+NeynX8wOy196Rymyr0G2ypW
+	J8wj2sB9DgBTnFSKo2BQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdY9S-0000000BSnS-0cYm;
-	Tue, 15 Dec 2026 19:25:30 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xdYAC-0000000BSrl-1LIy;
+	Tue, 15 Dec 2026 19:26:16 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdY9P-0000000BSn5-2V8E
+	id 1xdYAA-0000000BSrX-1VHA
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 19:25:28 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=n9N0KzMqi6fI8jTDHOgJBEaAgQdefZhRIP86G5b4Sbtkgwy6Q8374eDYoPXatxyvqofn8nFuB1H5IB8LAlNyMJBOWKInhS8VtvqT6PcKA/0103jz3iiLITIHUR8rfFDDlVb60+UDYoa0PXg8st0RFVNZ15i7OavL+GFRnczvJENFqiNB0v+sJVWNIYVGGQmV3Pby5nMAcwpbZl9Yj/eXzK07yGhkDneq57DteEyBfFOYYqzR5Lkv3Kmc3X7xqQ/Jm/O1J/xpjVeyGf8ruPuCBceTFbRO4+XCFDkaRSryKcUXmrjW+TsLxerF/rlgxfrHEO04RUhxAKZXsMlVrmumpg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=35MT8Eewf92J2EhrMXxWyn4lY5yHIOtBGEX9ucbR680=;
- b=odeUlRBEUBQOAjn5lD9H0rvWHSbSN9npnuCVct1UFodRURCal9HYW2nXJB6nuLfz/nPITXQHyMpeSRXwa85y04Uv4Vm2vaCEK4/bivcXM2uQpq+D+rqt6IHA4G2anUkvnI9YAV+KOK0ktxqfVI9+RRcm1cIF90kYthtKgYs8oaaIIYudhxYqfYYxwWe/kyayBrEwv/8pnhZe8aBTHrDLbWOy1VVp1ivfA35SMHk3e9HBFcf7ySjEyjdoG63yze284hdqIrDTu240ivyII8Qyjcowrb1345H7evW5DMd9cB6xgdjkDMdmrxDqop6o+wwb8LssqILc1knssOu/ZxXt3A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=35MT8Eewf92J2EhrMXxWyn4lY5yHIOtBGEX9ucbR680=;
- b=vh5yuZ4bOzWsCSFQGUfTDJv4I19RZEG3OV1qS10EtGkAJk11SmDxo38z12FQrdwQoq5VXOW3g0iK2wc0HJiL7Pf/XKX6dsG9wjV8r2gNNJqFQFaDGsxWw0iy4vJw8Ej4jHOQW223HIiUnS8Go51K8agt5wQZ6e1m9C8alcZNT3i4g6/qXEPbthHyJiqiOesFz0HrfQDUAkPWOl2oOwWQ+SWvSrGuRFSQr0pJ7hJJsozKqr4XE415btjP8jPtAElgCNYVv0rJp9FCnGirk7pbSPu33rl/A7ap7OiaP2I3mJlJBKcXVi5bEP9EZ2ubBUBhb/B+b5xsu+zikMGOk0YEzQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by MI7PR04MB106016.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 19:25:20 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 19:25:20 +0000
-Date: Tue, 15 Dec 2026 14:25:11 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Udit Tiwari <quic_utiwari@quicinc.com>,
-	Md Sadre Alam <mdalam@qti.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Stephan Gerhold <stephan.gerhold@linaro.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Peter Ujfalusi <peter.ujfalusi@gmail.com>,
-	Michal Simek <michal.simek@amd.com>, Frank Li <Frank.Li@kernel.org>,
-	Andy Gross <agross@codeaurora.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, brgl@kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: Re: [PATCH v25 02/11] dmaengine: qcom: bam_dma: Add
- pipe_lock_supported flag support
-Message-ID: <ayGUFx5DszUMcA-x@lizhi-Precision-Tower-5810>
-References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
- <20261209-qcom-qce-cmd-descr-v25-2-06fa78ed43f7@oss.qualcomm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-2-06fa78ed43f7@oss.qualcomm.com>
-X-ClientProxiedBy: CPBP307CA0020.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::6)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	Tue, 15 Dec 2026 19:26:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A373561D12;
+	Tue, 15 Dec 2026 19:26:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F43A1F00936;
+	Tue, 15 Dec 2026 19:26:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797362773;
+	bh=fW23JPgov4VFjPPMQTA8+G1McmI8MysYTmy2LOjJfBA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FD6/x7nPgOCZ5dfvUkj1WBwSyd7GEYFFjoAmzfywQP+5+ire3Zh9fye6huVx7KotM
+	 8OUVY5DCcqVk297slMpA0P2rbaUY5/LskXWTmM91S3BLRrQt7Tnan8mVHsyT0fn783
+	 4mkfI3f+xxPVkZ/ezm+eQnW8wk09XJ1Yju16aZMR/mRrMFeSjQvaWyWI4gQMFAKGIj
+	 1G/rDwgVlxG5Iq6bfvUlP1BHA+jFrDmSvthBWkIUQ1DmTzeLygTP65GlgKMyeuAFu0
+	 vfgMUTCLIOZdX1lDfnnMINY4AkxN/Kp89Yw4loHGOrIX4z+wyE5CRpQIexslnuhmK+
+	 RQLVbmJR1dOOg==
+Message-ID: <6f21eadb-9045-4244-b2ea-ae0c80d1aa13@kernel.org>
+Date: Tue, 15 Dec 2026 20:26:06 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MI7PR04MB106016:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 40ad2b1a-b3e7-4628-9446-08e383c04a55
-request-id: e8ccf2f3-01cb-48f3-ea9a-08df5ae1286f
-X-MS-Office365-Filtering-Correlation-Id: e8ccf2f3-01cb-48f3-ea9a-08df5ae1286f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|19092799006|376014|23010399003|366016|4143699003|56012099006|11063799006|18002099003|22082099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: /A380X/pz423mgtCKbwvHdqS5TxngFoaeHRbcXjAgqjrNX7XjX4Uc+oG/JQLc+RDeXCmbmce6cExiTNn5TPPaRtifWBSyTzdv+GzIKD7kr0SDPRzIKmbRwZiEov2eWo8vmnfJk/jhBxrniwoT8J8l3cJgPmXdNDaVLPNfiOQw9lo6Tz6sqFjp+T1HE6npycFsnawOvDh6Dq5z7BECc1sYuCRmiSBXOwZaFWtzp5mmmMgFXljfOv7/kmkU3Lh3v7Ar6s5k/3PidsT7jSAuQmQfZJWo+lXSnfbqNAumK1kaHOm6QCtmKDIwilVDA1Zj1UTiqHsGl+LAJ/E8tuRBR4fryP0FJwESNH6yvpD+IKsiuEC0VfN3xQ62O0BKQEpORUSzMzCf+9dkMJdfpG8mXcp8WHGki5xhKAz8PS94N8OC/GL3sj7jniziVAEUR9HH2iE717fJiSkf8S7fY+BZy6L/jP8KaEnZCB95BAzC1g26GvQhAsbCLk1rNAY9NRbf7KFHrSj4NuBM3RIuHXmwCCemeXHOgCTuSnHL9Dqspcs78p66UkrRM/ikl7MTO9S/WW8m3L9X/4a0zvHJ9ZA1VtYvW2C5iinL3s6uAiviWjp5I9SNGRTAizMTrBi/69B7FpSx0mk7tLuxoFeGwO/4ugnmbuXNEYdbN3I5VF3WYRlXfk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(19092799006)(376014)(23010399003)(366016)(4143699003)(56012099006)(11063799006)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ra4dxOW3VP9oGoaD9cUmswvMwK41KM9V8aqAHbd/t2zGEaQnKHY5J46SDxCU?=
- =?us-ascii?Q?tdKAQbRWy36vHc7Cij6yKd06vq/N+MqMlDZKwRuGOmo2F7n252ES0VlZIKRI?=
- =?us-ascii?Q?N/Cu30X2OHnPwKbx63a/GmKdXHFJmUVUtBi22b68rc0+Key+tOIE2qZqAzHs?=
- =?us-ascii?Q?2/wb0B5gFV4lCBXSXofuDMct72mHYmRZXm5AFCuHLZXzmfI832K1s9e92CKE?=
- =?us-ascii?Q?eqJIjGv9VZXIeM3/+e5XaQxbCD9mieQDAj9ZlYRigEIQ1BhYy7R8uNXncZx0?=
- =?us-ascii?Q?pYhuvSGx0OnSSDfBwniCX21XNUFGkt2ZhcOMzCxw1VBlCAXT2m3mhNqq5GoR?=
- =?us-ascii?Q?DKZcgv7jV8LHt9aN3jBbi3kH1Sv2DQexn5JUU6JQOb1/AVFJvNMj6Vbj0Dxw?=
- =?us-ascii?Q?mWuG+eUsAa15G+5BIqqtConBKOFMYELeLBKT043hlxizgstXtRscxQ3/iqSr?=
- =?us-ascii?Q?fgqZG0hlqe12pPzm5BTkYCZCkj6ZvYrDbh1+PmzWgMNxfwXJLhVtZ9LNgr2z?=
- =?us-ascii?Q?KySBz4zlIhftZlhcz5CxUfcSs3PI+PhBNZo6R0Tmv9R2Y+7kuDVdsC7sW+46?=
- =?us-ascii?Q?opUe3/EV+FhKjZ51EoVuJlNxnpbDKkCl5DLJIsJPhL12hl6yTYnLai8jnQ8V?=
- =?us-ascii?Q?/6rma9pLvqjsFyN3S88Yh1gs66Ek+p3E+Xv7ADuAxcNXMWex5qr3I/E1+4nD?=
- =?us-ascii?Q?kIpv03BLDvoDvAhxk2JwsPAlXm6b8sXeUQRVuo7abhqkHxngXlgsmBx+3T0G?=
- =?us-ascii?Q?+Uqr9MlpB6SCLTfWykUUT7bPA1lujuul3FMdyA4gNRbpbqA4H+heIzxxLLwh?=
- =?us-ascii?Q?2vYN72tLXspajF6x79PRH1uZ3MFOQiUdc2bEiecmSLCwEPIaNcojUnWT1sbx?=
- =?us-ascii?Q?dXPWXk904/6nzIlFbC7cphONM9uC9uG0XMUvq/8mPU8zOfvdKb8YSb0XcWG/?=
- =?us-ascii?Q?pBspWmTCEhRDWPpWaEkg6EskddxbU2X3X4vDlUJnIgenF83UuoDyDAnTdqAv?=
- =?us-ascii?Q?2O93I1BtfDzddLKOprPAlcjVmdHn7kH9bqJ/gzhbc9ZGAskyz4/7hkjd3oBC?=
- =?us-ascii?Q?4i5HmfdgWmcEZGpTJIeTjM+09eQUCgeqD57phVVnzWkVvCmakhTPxOwi/kVp?=
- =?us-ascii?Q?rXm3hU9YXgkfAWwcuDLsmoDtS325vGnjJxxCdT+T7K5nfkjXLBnFOnEI7SRC?=
- =?us-ascii?Q?f4mVhWx6LIKphD7+TRwz8RMJC+ItCkCMNc/jnYkhZLqLMuAGgaVXUfZ+49gd?=
- =?us-ascii?Q?8H5EqtrCj9GfcNJeqtB9GoqZ29p9bLh3qgFrhHDUMLYbiZBrygNBoOg2Fbnr?=
- =?us-ascii?Q?tIcrBfNhRSbwGAIPH0EDFSp10/r4PH3g+G6b5PiENt1ttkCmNcSxgMT33AGH?=
- =?us-ascii?Q?x08T5xEJGKJJfyjn6tyL6FxjmWXrTAbOr3j/ElZH1KLF8d9UB7M2G7AYfdZG?=
- =?us-ascii?Q?pJK1LZeHMlP+FaJuhvYrEKZQiaw4sG2KqJt1Ij+i6TFz8J5nbxL8MEW9NjGX?=
- =?us-ascii?Q?L7GwpX/GPU8/ZHA6fVPuP1DaS5x29RtaTSwEZQYsi8pilta+lSJvAGYCShdl?=
- =?us-ascii?Q?ZXb7+ffXnS9a7BhSwcN4b8CXiC+XYepu05YnRwwl3LeshJKQp5DqH5dO/SZ+?=
- =?us-ascii?Q?pgSU8x/rKbQ1w9+KKE+Q4j6Vr6u0Insepjdn0rLcPeZvnK3v75lR0J3zpK6H?=
- =?us-ascii?Q?RMvt3K/vABilB5slqQAIYgyKiE49EqM2bI3XvTVEt7jsGIjo4BiHKFOjxUAh?=
- =?us-ascii?Q?wkFUfgKCxf9vEod/gTUUVF5FSkj0cmyF5oXOO7lT5pGpnM35R/Kf?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e8ccf2f3-01cb-48f3-ea9a-08df5ae1286f
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:25:20.3301
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HC4bzgw5w9NOKiZW4sqUj5y2eadLL8ZaB6TO+PF2RfyU00P/6Le7cwLfqtSyzeLG2+UUoNxTA44l2VPiQ/nEKQW/iaHOYn3V5RkXRbgRmHdrcCLKYbFkM+D67x+CuLvs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI7PR04MB106016
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_112527_663779_BC3AE2C3 
-X-CRM114-Status: GOOD (  15.27  )
-X-Spam-Score: 0.0 (/)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] mm/memory: Flush stale TLB entries before installing
+ file folios
+To: Linu Cherian <linu.cherian@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, "Jose A. Perez de Azpillaga"
+ <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-3-linu.cherian@arm.com>
+ <1df9aa0e-46c2-4c2e-a465-d0835d55bf0a@kernel.org>
+ <gzcfimt57nzzdtqioyfdt6vf55morusb7eigbb4bdrmv7qxn7r@xntezyvvhwns>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <gzcfimt57nzzdtqioyfdt6vf55morusb7eigbb4bdrmv7qxn7r@xntezyvvhwns>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -157,68 +123,75 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 04:08:34PM +0100, Bartosz Golaszewski wrote:
-> Extend the device match data with a flag indicating whether the IP
-> supports the BAM lock/unlock feature. Set it to true on BAM IP versions
-> 1.4.0 and above.
->
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> Acked-by: Manivannan Sadhasivam <mani@kernel.org>
-> Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
+On 12/15/26 13:50, Linu Cherian wrote:
+> On Tue, Dec 15, 2026 at 01:08:48PM +0100, David Hildenbrand (Arm) wrote:
+>> On 12/15/26 07:56, Linu Cherian wrote:
+>>> A file fault racing with an invalidate would normally find the
+>>> folio in page cache. But then, an overlapping invalidate could
+>>> remove the now-unmapped folio from the page cache while the
+>>> first invalidation's TLB flush is still pending. A fault can then
+>>> install a new folio before the pending TLB flush gets completed.
+>>
+>> Isn't this the problem I reported in my series?
+>>
+>> https://lore.kernel.org/r/20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org
+> 
+> Yes, it's the same issue.  I missed it. Thanks for pointing out.
+> 
+>>
+>> "
+>> Remaining Problem
+>> -----------------
+>>
+>> There is one remaining known problem that is not handled by this
+>> series:
+>>
+>> Zapping (e.g., unmap_mapping_range()) removes the rmap of clean
+>> page-cache folios before performing the deferred TLB flush. If the
+>> mapcount drops to 0, a concurrent invalidation (e.g.,
+>> invalidate_inode_pages2_range()) will skip the unmapped folio and can
+>> remove it from the page-cache before the pending TLB flush.
+>>
+>> A page fault (except a CoW fault, see patch #1) can then map a new folio,
+>> or write() can modify it, while other CPUs still read the old folio through
+>> stale TLB entries.
+>>
+>> I think that this is low priority: it requires two concurrent invalidations
+>> of the same file range while another process has the file mapped, and CPUs
+>> can only read stale data until the zapper flushes the TLB; writes are never
+>> lost.
+>>
+>> It could maybe be fixed in the invalidation code? unmap_mapping_*() holds
+>> the i_mmap_rwsem in read mode until it flushed the TLB, so
+>> folio_unmap_invalidate() could briefly take it in write mode iff the folio
+>> has unexpected references. But dropbehind (RWF_DONTCACHE) invalidates
+>> folios on writeback completion while holding an additional reference, where
+>> we must not sleep on the i_mmap_rwsem, so that would need some care.
+>>
+>> Something for the future :)
+>> "
+>>
+>> I don't want us to flush in random hot paths simply because of some corner case
+>> thing that never happens in practice.
+>>
+>> There must be a better way than this.
+> 
+> Ack.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+In particular the write() case I spelled out needs to be covered by a proper
+fix. The real problem seems to be the invalidate_inode_pages2_range() skipping
+and not waiting for the flushes I think, but that's a harder nut to crack :(
 
->  drivers/dma/qcom/bam_dma.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-> index 5f213cfeb036c505f6826ff36bd9cf0d7215d4de..a501bc009b24bcc9e0ad8531c0dbbdc067bb5d7f 100644
-> --- a/drivers/dma/qcom/bam_dma.c
-> +++ b/drivers/dma/qcom/bam_dma.c
-> @@ -114,6 +114,7 @@ struct reg_offset_data {
->
->  struct bam_device_data {
->  	const struct reg_offset_data *reg_info;
-> +	bool pipe_lock_supported;
->  };
->
->  static const struct reg_offset_data bam_v1_3_reg_info[] = {
-> @@ -180,6 +181,7 @@ static const struct reg_offset_data bam_v1_4_reg_info[] = {
->
->  static const struct bam_device_data bam_v1_4_data = {
->  	.reg_info = bam_v1_4_reg_info,
-> +	.pipe_lock_supported = true,
->  };
->
->  static const struct reg_offset_data bam_v1_7_reg_info[] = {
-> @@ -213,6 +215,7 @@ static const struct reg_offset_data bam_v1_7_reg_info[] = {
->
->  static const struct bam_device_data bam_v1_7_data = {
->  	.reg_info = bam_v1_7_reg_info,
-> +	.pipe_lock_supported = true,
->  };
->
->  static const struct reg_offset_data bam_v2_0_reg_info[] = {
-> @@ -246,6 +249,7 @@ static const struct reg_offset_data bam_v2_0_reg_info[] = {
->
->  static const struct bam_device_data bam_v2_0_data = {
->  	.reg_info = bam_v2_0_reg_info,
-> +	.pipe_lock_supported = true,
->  };
->
->  /* BAM CTRL */
->
-> --
-> 2.47.3
->
+-- 
+Cheers,
+
+David
 
