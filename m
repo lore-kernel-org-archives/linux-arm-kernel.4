@@ -2,64 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6579B606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 02:11:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B90B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 02:11:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xnwTmZ3i;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP7Chyn1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lHP5+MH1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:Message-ID:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=402abis1QlkKPRTBxhdkqP2K/P2uW1W5CkFQmFKtYBU=; b=xnwTmZ3iR8Dmsu1B4CwLfhRr9D
-	5txeWSaloQeeyjktKve+41A3VeENMADEKl9SH8AAjOJA7Z27ryU6C6ODuuysuEjUoyNMQUBcy6be/
-	6wXBw33OaTQtqcHCILDxporHrApJJSjN07u/PDBR8kNN1FHPbgZ3ULXesUUKQXmOsBsqQYOCLLp0r
-	gyCOSzg0u/5buWspQQBZboVQcrtaiTwvJN6T7Q9JdFcU5b0oEfPmAWlVyDe828FbK3ukrip8dnF1A
-	sWtTLZ3gpZP6iFGsjlJDAk2mckwVo4Fs65wwexzuC7ks4spcfefINeUNi4P8nJDiCYP9I40V1Y87o
-	Mb7qBKiQ==;
+	bh=C66ec2IJf3JPsH7CkDoDkN9yi5tFmFYdVUnzKf4jGTI=; b=lHP5+MH1Vm8spPJ0H7iJYmJ4AA
+	vEKOhEQh0s7OS0wbfLADTeNmQF9Z4oubGphMGWzGc+S3XNntXUKcwZsYUFdUuyEzhtT8nL+e0pQXA
+	kpkhIXUJ9N4mU/OjUoDEDZZ+9REJnzN+ds2gUrrR3pQzNgWUpm5WAjPyFtyUuvQ9uk5PN75RT81rT
+	4EfMqUD5EE4tbZyKv6uPleUbzeMet8ZddCISVFZdenN8ujUNNuCT0SaWNZ2imYl9RnWgW7yYyEJWR
+	bxl/hH9+UXKC6AiTTb2RDbExFf+PTWg8hDBAy3SpBmQciTABK39ogYec1TceEePIALFIhLTNEUMNv
+	WPf18O1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdI0S-00000009Pnt-01Z4;
-	Tue, 15 Dec 2026 02:11:08 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdI0v-00000009Pt4-15ox;
+	Tue, 15 Dec 2026 02:11:37 +0000
+Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdI0P-00000009Pnj-3lnN;
-	Tue, 15 Dec 2026 02:11:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EDBDF60A7C;
-	Tue, 15 Dec 2026 02:11:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD9B1F00936;
-	Tue, 15 Dec 2026 02:11:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797300664;
-	bh=402abis1QlkKPRTBxhdkqP2K/P2uW1W5CkFQmFKtYBU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BP7Chyn1uYt3yhnCm6nwumAJmSoi639xsFwcHZgQ/xqbRkv8vm3EwroderKDAL58r
-	 jE3udHv/QS52IsZNwBCtRY5zxDUwUX25/Ss65HATmeMk9llfmEVqVPH/XAlLAQIxDj
-	 8gJ2/zD7kx/Qa8VLENKJY151XSLArXPtvJxnslO8lq5qKywzWb5VtsjwR+Hiwh5V14
-	 sHC7XseGQkRKq/l8ax3TBcl7bdDSTZLxQnKjQhvLXErqiQMnDYeWgOGNueX8XhaZH/
-	 XJto7r5jOepv4TQv9sU+4JwQNuhGD0eMuHMJeVtjqP0IwX+BN4W3U0W6O9I24y8oMv
-	 zJzXNKGHpONSw==
-Subject: Re: [PATCH net 2/3] net: airoha: autoremove offload provider device
- links on consumer unbind
-From: netdev-bot+sashiko@kernel.org
-To: yyh94306@gmail.com
-Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- netdev@vger.kernel.org
-Date: Tue, 15 Dec 2026 02:11:03 +0000
-Message-ID: <179730066361.3136.4055946653329831930@kernel.org>
-In-Reply-To: <20261211014852.2956651-3-yyh94306@gmail.com>
-References: <20261211014852.2956651-3-yyh94306@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xdI0r-00000009Pra-1yvo
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 15 Dec 2026 02:11:36 +0000
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 15 Dec
+ 2026 10:11:25 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Tue, 15 Dec 2026 10:11:25 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Date: Tue, 15 Dec 2026 10:11:21 +0800
+Subject: [PATCH v10] EDAC/aspeed: Add AST2700 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261215-edac-v10-1-6cc6b1ed3f41@aspeedtech.com>
+X-B4-Tracking: v=1; b=H4sIAMihIGsC/23RzW7CMAwH8FdBOa+T7Xya095j2iFNnNHDALWo2
+ oR49wXooNJytOXfP1Z8VpOMg0xquzmrUeZhGg77WiC8bFTaxf2ndEOuDUVADhzZTnJMXRB2IED
+ ii1d19DhKGb5vOe8ftd4N0+kw/txiZ7x27wEB6R4wYwcdaGaSLJHYv8XpKJJPknav6fClrikzr
+ SSZRVKVKeTQ9461Da4p9VMyukXqKkkLS6bS58JNaVZSwyLN9U0SS65oyb4t7UMigF+krdImjSX
+ ZXEwqTemeEvFPuiojRW98zzWhLf1KPrb1VeoYi8tkdIH234anJFjOOocqQyTPAaMDq5uSVxJxk
+ Xy7SomMgH1v6J+8XC6/Hh/sam4CAAA=
+X-Change-ID: 20260625-edac-8e960e02e7f7
+To: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
+	<andrew@codeconstruct.com.au>, Borislav Petkov <bp@alien8.de>, Tony Luck
+	<tony.luck@intel.com>, Billy Tsai <billy_tsai@aspeedtech.com>
+CC: <linux-arm-kernel@lists.infradead.org>, <linux-aspeed@lists.ozlabs.org>,
+	<linux-kernel@vger.kernel.org>, <linux-edac@vger.kernel.org>, Ryan Chen
+	<ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797300685; l=5617;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=NiQ6T7zJ2daYQZUm+BzLKqU3xOtA81c55HFn6trVh8s=;
+ b=i/WLQ3OPwYjWeKPotmkyRC5s01dBeTS/Za1pfNlsb8XqPkelR76YRtN689/yl5UVltXo/qjAu
+ PUyIqgCjqx/Cj5+bHYZwI27m+zci/vb92SwJiitBC5bIJnCE7NqcMUt
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_181133_522023_3F2E4D72 
+X-CRM114-Status: GOOD (  19.05  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,212 +78,178 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-23.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Add support for the memory controller in the Aspeed AST2700.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Unmask only the ECC interrupts and mask everything else, rather than
+trust whatever mask was left set, since the driver doesn't handle the
+other events on that line.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
+---
+This patch is based on the edac-drivers-aspeed branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/ras/ras.git, which has the
+rest of v9.
 
-- [Medium] The patch makes WARN_ON(DL_FLAG_AUTOREMOVE_CONSUMER) in
-  device_links_driver_cleanup() reachable when a consumer calls…
-- [Low] The commit carries two Fixes: tags (23290c7bc190 and
-  f45fc18b6de0), so it is a candidate for net/stable.
+Claude, an AI coding assistant, was used in developing this patch. It
+drafted parts of the code and of the commit message. I reviewed every
+change and tested it on AST2700 hardware.
+---
+Changes in v10:
+- Rebase onto the edac-drivers-aspeed branch of ras.git, which has the
+  rest of v9, and send the AST2700 patch alone.
+- Link to v9: https://lore.kernel.org/r/20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com
+---
+Changes in v10:
+- Read the failure address before the error counters, as reported by
+  Sashiko.
 
-Pre-existing issues:
-- [High] airoha_npu_get() (airoha_npu.c:627) and airoha_ppe_get_dev()
-  (airoha_ppe.c:1564) treat a non-NULL platform_get_drvdata(pdev) as…
+Changes in v9:
+- Report errors through count_errors() and mark the AST2700 as having a
+  single address register.
+- Also clear the interrupt of every error whose counter is non-zero, so
+  that an error counted after the status was read isn't reported twice,
+  as reported by Sashiko.
+- Retest and update the log below.
 
---
+Tested on an AST2700 by injecting a correctable error with the memory
+controller's error injection; the failure address is above 4 GiB:
 
-net: airoha: autoremove offload provider device links on consumer unbind
+  # mw 12c00000 1688a8a8; mw 12c00080 31
+  EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x406043 offset:0x510 grain:16 syndrome:0x0)
 
-This commit changes the device links created by airoha_npu_get() and
-airoha_ppe_get_dev() from DL_FLAG_AUTOREMOVE_SUPPLIER to
-DL_FLAG_AUTOREMOVE_CONSUMER. With the new flag, the driver core removes
-the link when the consumer unbinds or fails to probe. With the old flag,
-the link stayed until the supplier unbound.
+Each injected error raised one interrupt and was reported once, and
+the interrupt status and error counters read back as zero afterwards.
+---
+ drivers/edac/aspeed_edac.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
 
-> Using DL_FLAG_AUTOREMOVE_SUPPLIER
-> keeps the managed consumer dependency alive after consumer probe
-> failure or unbind until the supplier itself unbinds.
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index 9ca7d2e8cf21..4ec35bd25826 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -3,6 +3,7 @@
+  * Copyright 2018, 2019 Cisco Systems
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/edac.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+@@ -30,6 +31,22 @@
+ #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
+ #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
+ 
++#define AST2700_INT_STS			0x04
++#define AST2700_INT_CLR			0x08
++#define AST2700_INT_MASK		0x0c
++#define   AST2700_INT_ECC_RECOVERABLE	BIT(5)
++#define   AST2700_INT_ECC_UNRECOVERABLE	BIT(4)
++#define   AST2700_INT_ECC		(AST2700_INT_ECC_RECOVERABLE | \
++					 AST2700_INT_ECC_UNRECOVERABLE)
++#define   AST2700_INT_ALL		GENMASK(16, 0)
++#define AST2700_MCFG			0x10
++#define   AST2700_MCFG_ECC		BIT(6)
++#define   AST2700_MCFG_DRAM_TYPE	BIT(0) /* 0=DDR4, 1=DDR5 */
++#define AST2700_ECC_STS			0x78
++#define   AST2700_ECC_REC_CNT		GENMASK(15, 8)
++#define   AST2700_ECC_UNREC_CNT		GENMASK(7, 0)
++#define AST2700_ECC_FAIL_ADDR		0x7c
++
+ struct driver_priv;
+ 
+ struct aspeed_mc {
+@@ -211,6 +228,53 @@ static void ast2400_set_irq(struct driver_priv *priv, bool enable)
+ 			enable ? ASPEED_MCR_INTR_CTRL_ENABLE : 0);
+ }
+ 
++static irqreturn_t ast2700_irq_handler(int irq, void *arg)
++{
++	struct mem_ctl_info *mci = arg;
++	struct driver_priv *priv = mci->pvt_info;
++	u32 int_sts, ecc_sts, fail_addr, clr;
++	u8 rec_cnt, un_rec_cnt;
++	phys_addr_t addr;
++
++	int_sts = readl(priv->regs + AST2700_INT_STS);
++	if (!(int_sts & AST2700_INT_ECC))
++		return IRQ_NONE;
++
++	fail_addr = readl(priv->regs + AST2700_ECC_FAIL_ADDR);
++	ecc_sts = readl(priv->regs + AST2700_ECC_STS);
++
++	rec_cnt = FIELD_GET(AST2700_ECC_REC_CNT, ecc_sts);
++	un_rec_cnt = FIELD_GET(AST2700_ECC_UNREC_CNT, ecc_sts);
++
++	clr = int_sts & AST2700_INT_ECC;
++	if (rec_cnt)
++		clr |= AST2700_INT_ECC_RECOVERABLE;
++	if (un_rec_cnt)
++		clr |= AST2700_INT_ECC_UNRECOVERABLE;
++	writel(clr, priv->regs + AST2700_INT_CLR);
++
++	/* the register holds address bits [35:4], in units of 16 bytes */
++	addr = (phys_addr_t)fail_addr << 4;
++
++	count_errors(mci, rec_cnt, addr, un_rec_cnt, addr);
++
++	if (!rec_cnt && !un_rec_cnt)
++		dev_dbg_ratelimited(mci->pdev, "received interrupt with no ECC counters set\n");
++
++	return IRQ_HANDLED;
++}
++
++static void ast2700_set_irq(struct driver_priv *priv, bool enable)
++{
++	u32 val = AST2700_INT_ALL;
++
++	/* interrupts are enabled by clearing their mask bits */
++	if (enable)
++		val &= ~AST2700_INT_ECC;
++
++	writel(val, priv->regs + AST2700_INT_MASK);
++}
++
+ static int config_irq(void *ctx, struct platform_device *pdev)
+ {
+ 	struct mem_ctl_info *mci = ctx;
+@@ -411,10 +475,22 @@ static const struct aspeed_mc ast2600_mc = {
+ 	.set_irq = ast2400_set_irq,
+ };
+ 
++static const struct aspeed_mc ast2700_mc = {
++	.conf_reg = AST2700_MCFG,
++	.conf_ecc = AST2700_MCFG_ECC,
++	.conf_dram_type = AST2700_MCFG_DRAM_TYPE,
++	.dram_type = { MEM_DDR4, MEM_DDR5 },
++	.mtype_cap = MEM_FLAG_DDR4 | MEM_FLAG_DDR5,
++	.single_addr_reg = true,
++	.irq_handler = ast2700_irq_handler,
++	.set_irq = ast2700_set_irq,
++};
++
+ static const struct of_device_id aspeed_of_match[] = {
+ 	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
+ 	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
+ 	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2600_mc },
++	{ .compatible = "aspeed,ast2700-sdram-edac", .data = &ast2700_mc },
+ 	{},
+ };
+ 
 
-[Severity: Low]
-This isn't a bug, but could the commit message say what goes wrong for
-users with the old flag? The patch carries two Fixes: tags, but the
-message only describes the mechanism.
+---
+base-commit: cbdb63e96c8100411498941bae4a6e272492d1ee
+change-id: 20260625-edac-8e960e02e7f7
 
-With DL_FLAG_AUTOREMOVE_SUPPLIER there doesn't appear to be a leak:
-
-- device_link_add() reuses the existing link when the consumer probes
-  again.
-- The link is dropped when the supplier unbinds.
-- device_links_purge() frees it when either device is deleted.
-
-Consumer re-probe isn't blocked either, since the link stays in
-DL_STATE_AVAILABLE while the supplier is bound.
-
-The visible difference seems narrow. A consumer that unbinds and rebinds
-keeps the link, and the link becomes active again when the consumer binds.
-A later supplier unbind then force-unbinds that consumer, even if it has
-not used the provider since rebinding. One example is airoha_eth before
-any flow offload goes through airoha_ppe_setup_tc_block_cb().
-
-mt7996 gets the provider again during probe anyway, so it sees nearly the
-same behaviour with either flag.
-
-Is that forced unbind the case this patch is meant to fix?
-
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
-> index 41e3d0d195d6e..2aea420bcfba3 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -630,7 +630,7 @@ struct airoha_npu *airoha_npu_get(struct device *dev)
->  		goto error_module_put;
->  	}
->  
-> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
-> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
-
-[Severity: Medium]
-Can this flag change trigger the WARN_ON() in
-device_links_driver_cleanup()? That would happen when a consumer calls
-airoha_npu_get() or airoha_ppe_get_dev() while the supplier is being
-unbound.
-
-In __device_release_driver() for the supplier, device_links_busy() sets
-links.status to DL_DEV_UNBINDING. drvdata is only cleared later, in
-device_unbind_cleanup():
-
-__device_release_driver(supplier)
-    device_links_busy()             <- DL_DEV_UNBINDING
-    device_remove()
-    device_unbind_cleanup()
-        devres_release_all()
-        dev_set_drvdata(dev, NULL)
-    device_links_driver_cleanup()
-
-In that window platform_get_drvdata(pdev) is still non-NULL, so both get
-helpers go on to call device_link_add(). device_link_init_status() gives
-the new link DL_STATE_SUPPLIER_UNBIND. device_links_driver_cleanup() then
-runs:
-
-	WARN_ON(device_link_test(link, DL_FLAG_AUTOREMOVE_CONSUMER));
-	...
-	if (link->status == DL_STATE_SUPPLIER_UNBIND &&
-	    device_link_test(link, DL_FLAG_AUTOREMOVE_SUPPLIER))
-		device_link_drop_managed(link);
-
-	WRITE_ONCE(link->status, DL_STATE_DORMANT);
-
-With DL_FLAG_AUTOREMOVE_SUPPLIER, this late link was dropped silently.
-With DL_FLAG_AUTOREMOVE_CONSUMER, won't it hit the WARN_ON() instead?
-The link would then stay behind as DORMANT until the consumer unbinds.
-
-The NPU driver doesn't set suppress_bind_attrs, so a sysfs unbind is
-possible. It can race with either of these paths:
-
-  airoha_ppe_setup_tc_block_cb()->airoha_ppe_offload_setup()->
-      airoha_npu_get()
-
-  mt7996_pci_probe()->mt76_npu_init()->
-      airoha_npu_get() or airoha_ppe_get_dev()
-
-The race window itself is pre-existing (see below), but the warning is
-new with this flag.
-
->  		dev_err(&pdev->dev,
->  			"failed to create device link to consumer %s\n",
->  			dev_name(dev));
-> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
-> index f5369c45766d2..43542ce73e95d 100644
-> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
-> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-> @@ -1565,7 +1565,7 @@ struct airoha_ppe_dev *airoha_ppe_get_dev(struct device *dev)
->  	if (!eth)
->  		goto error_module_put;
->  
-> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
-> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Is it
-safe for airoha_npu_get() and airoha_ppe_get_dev() to take a non-NULL
-platform_get_drvdata() as proof that the supplier is bound?
-
-Both helpers read drvdata without holding the supplier's device_lock()
-and before calling device_link_add(). Neither checks the state of the
-link it gets back.
-
-During supplier unbind: airoha-npu has no .remove callback, and its npu
-is devm-allocated in airoha_npu_probe(). device_unbind_cleanup() frees
-npu before it clears drvdata:
-
-device_unbind_cleanup()
-    devres_release_all(dev);        <- npu freed here
-    ...
-    dev_set_drvdata(dev, NULL);
-
-A consumer that calls airoha_npu_get() in this window still gets npu
-back. The new link is created in DL_STATE_SUPPLIER_UNBIND, so
-device_link_add() doesn't return NULL and the consumer is never
-force-unbound. The caller then uses the pointer:
-
-airoha_ppe_setup_tc_block_cb()
-  airoha_ppe_offload_setup()
-    npu = airoha_ppe_npu_get(eth);
-    err = npu->ops.ppe_init(npu);   <- call through freed npu?
-
-mt76_npu_init() also stores npu in dev->mmio.npu and uses it later, and
-airoha_npu_put() dereferences npu->dev. airoha-eth has the same problem
-with eth and ppe, which are also devm-allocated.
-
-There is also a window during supplier probe. airoha_probe() publishes
-eth before the PPE is set up:
-
-airoha_probe()
-    platform_set_drvdata(pdev, eth);
-    err = airoha_hw_init(pdev, eth);
-      airoha_ppe_init()
-        eth->ppe = ppe;
-
-Suppose mt7996 probe calls airoha_ppe_get_dev() before eth->ppe is
-assigned. dev is the first member of struct airoha_ppe, so &eth->ppe->dev
-comes back as NULL. mt76 mostly NULL-checks ppe_dev, but the module and
-device references taken by the get are leaked.
-
-If airoha_npu_wlan_init_reserved_memory() then fails, mt76_npu_init()
-takes this error path:
-
-error_ppe_put:
-	airoha_ppe_put_dev(ppe_dev);
-
-Doesn't that dereference a NULL ppe_dev to read ppe_dev->priv?
-
-Now suppose the get happens after eth->ppe is set, and airoha_probe()
-fails later. device_links_no_driver() only moves the consumer link to
-DORMANT, so mt76 keeps a ppe_dev that points into freed memory.
-
-Would it be safer to add the link first and then confirm that the
-supplier is bound, as drivers/net/pcs/pcs-xpcs-rk.c does? Checking the
-supplier state under device_lock() would be another option.
-
->  		dev_err(&pdev->dev,
->  			"failed to create device link to consumer %s\n",
->  			dev_name(dev));
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211014852.2956651-1-yyh94306%40gmail.com
+Ryan Chen <ryan_chen@aspeedtech.com>
+
 
