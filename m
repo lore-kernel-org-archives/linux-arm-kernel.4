@@ -2,94 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D59606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 20:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3747C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 20:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4/p4Y1gu;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2/dMDl8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JeWm6snx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSfDYqAV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DRuBNLS5OSdnt5nnyfShlJlwBGjeK0aXC+MRaRPo4/U=; b=4/p4Y1gu6gqWpiR0p8jOui4sna
-	d/BQEO7ZFhxwdK0fqyDzjaHvc4IS1OMURn9psKLPe28LETOBoc2qu6UlzvulqERy2YL01hFQeGKtv
-	zCD9Zrv+drcmPfS5M96ccN4A/sIgW2rkzcWxmzI/lAC8vD6n5xfE66gWMN/oMGw382sCkJOc+u1rm
-	6eQFNNUxTbkiGCcb35pisUXfw9CC1dPOMWNsWp9PcOYLuVpdia5rlThNh46obLqD9u1hfG23d8Z0/
-	0WSh8CgAbuiD6+R+jS4K6qmw9ly9qyCZCsEppYCoCj2fxJUtvSvAyttlFXk5hfQpNgusRSL3uKcsa
-	D11FDgsQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=xLTIgi6xAl7/a8CPPl6ocso8UItui6sFTu/DhHXXSgM=; b=JeWm6snxna15oM
+	qUnhWCYqQUnIYyUKRo4YfkchbJdU5Bzb0u8AOiCqB4y9RzyA5okLiJlHYmTxQKe1iAWQf4SqPKME0
+	S1XjWmPJCmGqebI66GRKcKlMebmHWDYMqQ51kk1wE6wG7ko/9/yJqCYoZe7Gk65VcdElxVaXtY8JA
+	qzSRugOh6KLEvHl2GR+Xbm6WHGo60WFChFyeps/e2udx+54kWuj3DC3kub77RnfGMD3p/Jt/DtTAJ
+	IHlaHfP6Yc9Qpd1b3NgmInUrQVeHMfWs2bppXjMSbHlh8L/uSs/nVyB4VaYN1LIjP9PlBQ81CZshi
+	CbO4vFUKOOWkRxLtxdjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdZMi-0000000BZy7-0Yd5;
-	Tue, 15 Dec 2026 20:43:16 +0000
-Received: from mgamail.intel.com ([198.175.65.17])
+	id 1xdZUo-0000000BbRM-3f8t;
+	Tue, 15 Dec 2026 20:51:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdZMf-0000000BZxV-0CW4
+	id 1xdZUn-0000000BbR7-03gU
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 20:43:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797367393; x=1828903393;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DRuBNLS5OSdnt5nnyfShlJlwBGjeK0aXC+MRaRPo4/U=;
-  b=h2/dMDl8s8yBJjHCIGg8MZ5mb8W9gV/SjsNsWfvd2mgx7CjAY3uPQfgE
-   xSXUj9P2JK1UQBNv3LN9FoWuM9s/0DExHo/aEJgm55piLwVL7GwJ6DDhW
-   tuOC/QKPLfjcnw4nKMsYXeGS1v3z3MCJANoK41Do409gabFyTuCYdTWXR
-   SrLwMP5ACKRxI5Bd1OOvY1dbWVnPcfmyotoLFrHyQW1NWIV3IEQ/EUFBC
-   28ANhCedyJTDI4xB1TXM1WiJqeXWRjMK5Tb8LbTKqFVsdwdACx4vlTxb8
-   8pG1ZNmRsLqsjEpF1+s5NOlGu0H8joOm8PThLHIVtw8xhZzoOkF0aLPXa
-   A==;
-X-CSE-ConnectionGUID: eEubZmb8QC+tmG7qEAx7VA==
-X-CSE-MsgGUID: goY2OhDMQEGcNFwyhsPSQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440785"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6440785"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 12:43:12 -0800
-X-CSE-ConnectionGUID: o4fn7uJuSyKH5KSZxX6XuA==
-X-CSE-MsgGUID: crOlikFuRLe59y0BPjhqyQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17068800"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 15 Dec 2026 12:43:08 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdZMX-00000000Jmd-0mWn;
-	Tue, 15 Dec 2026 20:43:05 +0000
-Date: Wed, 16 Dec 2026 04:43:00 +0800
-From: kernel test robot <lkp@intel.com>
-To: Sven Schnelle <svens@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Hendrik Brueckner <brueckner@linux.ibm.com>,
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org,
-	Sven Schnelle <svens@linux.ibm.com>
-Subject: Re: [PATCH v3 3/3] firmware: ibm-sfa: add ARM on s390 accelerator
- driver
-Message-ID: <20261216042717.MybccWfw-lkp@intel.com>
-References: <20261214204250.1165227-4-svens@linux.ibm.com>
+	Tue, 15 Dec 2026 20:51:37 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7A6B54561C
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 20:51:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 600891F0156C
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 20:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797367896;
+	bh=xLTIgi6xAl7/a8CPPl6ocso8UItui6sFTu/DhHXXSgM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CSfDYqAVkY0UzUu8DQ/ZMN9UvG2A4Ev2IOo+QV4ZFbcVlAE/eDSsSDcUZHTFQvzgH
+	 f51PCc/5CSyeHnDin78bAsQsmI5TOHnaoY+UMIi3ma+A7nfGkhE9NX1OmaOSiqW53O
+	 XiJST4BwcgbshiVJqFS86ijgxeoqZw31dGWfAwwLylJ9uVo1ipAyx7xAhogkRECr+t
+	 aMedhVJ0IVNORW9vpiHkAVXjsAKn+kNmfnWoQp/VElEd086kDq/nTvFYgUOl5Hb7bT
+	 8jVNkjgG6/Or256ljEYmRwA4pcWKGVWf2mTsVsAYCSH6wSwEyve5UGSW5QxiQNiBvl
+	 +Mgc75zEWLRVg==
+Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f01145a64bso435513e0c.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 12:51:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFhLQy6mMC/cGCdFk/7SNSAIXhx9yIQez8CChyvcr9+LqCNoZAAd/+Q+12eY4cZasBCBxtvIN16DY68o1uhOhxc@lists.infradead.org
+X-Gm-Message-State: AB4q+uEMDffyZIewXUHoNWM4KuN4no4xpCPIk+WuO50UuTqoutSizXNI
+	3l708FSjGiNh4sjioQAQ5NH1JvKU9qSCqTIxfqtZG6EyPKBqIbtXxqKoKZoTMN/IWYPJbBrPddv
+	C1z42kc03hWenNH/0IzvTxYVINM9mDug=
+X-Received: by 2002:a05:6102:2b98:b0:7db:1fa8:e374 with SMTP id
+ ada2fe7eead31-7dbcfbad19emr551422137.0.1797367895645; Tue, 15 Dec 2026
+ 12:51:35 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214204250.1165227-4-svens@linux.ibm.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_124313_187701_16A46A8B 
-X-CRM114-Status: GOOD (  13.82  )
-X-Spam-Score: -5.9 (-----)
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
+In-Reply-To: <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 16 Dec 2026 04:51:24 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
+X-Gm-Features: Aa3M54rLjMhxvthqJcJiCpAtA29qwfTu24Kd3SATFl_HGwiDmJUpmBpgL4tQzNc
+Message-ID: <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,190 +85,100 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sven,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on linux-review/Arnd-Bergmann/arm64-kvm-save-and-restore-ACCDATA_EL1-if-used-by-host/20261203-105700]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Sven-Schnelle/iommu-sva-allow-SVA-without-PASID/20261214-214244
-base:   https://github.com/intel-lab-lkp/linux Arnd-Bergmann/arm64-kvm-save-and-restore-ACCDATA_EL1-if-used-by-host/20261203-105700
-patch link:    https://lore.kernel.org/r/20261214204250.1165227-4-svens%40linux.ibm.com
-patch subject: [PATCH v3 3/3] firmware: ibm-sfa: add ARM on s390 accelerator driver
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216042717.MybccWfw-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216042717.MybccWfw-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216042717.MybccWfw-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from drivers/iommu/iommu-sva.c:5:
-   In file included from include/linux/mmu_context.h:5:
-   In file included from arch/hexagon/include/asm/mmu_context.h:15:
-   In file included from arch/hexagon/include/asm/pgalloc.h:14:
->> include/asm-generic/pgalloc.h:21:26: error: call to undeclared function 'pagetable_alloc_noprof'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      21 |         struct ptdesc *ptdesc = pagetable_alloc_noprof(GFP_PGTABLE_KERNEL, 0);
-         |                                 ^
->> include/asm-generic/pgalloc.h:21:17: error: incompatible integer to pointer conversion initializing 'struct ptdesc *' with an expression of type 'int' [-Wint-conversion]
-      21 |         struct ptdesc *ptdesc = pagetable_alloc_noprof(GFP_PGTABLE_KERNEL, 0);
-         |                        ^        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> include/asm-generic/pgalloc.h:25:7: error: call to undeclared function 'pagetable_pte_ctor'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      25 |         if (!pagetable_pte_ctor(mm, ptdesc)) {
-         |              ^
->> include/asm-generic/pgalloc.h:26:3: error: call to undeclared function 'pagetable_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      26 |                 pagetable_free(ptdesc);
-         |                 ^
->> include/asm-generic/pgalloc.h:30:2: error: call to undeclared function 'ptdesc_set_kernel'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      30 |         ptdesc_set_kernel(ptdesc);
-         |         ^
->> include/asm-generic/pgalloc.h:32:9: error: call to undeclared function 'ptdesc_address'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      32 |         return ptdesc_address(ptdesc);
-         |                ^
-   include/asm-generic/pgalloc.h:32:9: error: incompatible integer to pointer conversion returning 'int' from a function with result type 'pte_t *' [-Wint-conversion]
-      32 |         return ptdesc_address(ptdesc);
-         |                ^~~~~~~~~~~~~~~~~~~~~~
-   include/asm-generic/pgalloc.h:57:2: error: call to undeclared function 'pagetable_dtor_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      57 |         pagetable_dtor_free(virt_to_ptdesc(pte));
-         |         ^
->> include/asm-generic/pgalloc.h:57:22: error: call to undeclared function 'virt_to_ptdesc'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      57 |         pagetable_dtor_free(virt_to_ptdesc(pte));
-         |                             ^
-   include/asm-generic/pgalloc.h:57:22: note: did you mean 'irq_to_desc'?
-   include/linux/irqnr.h:10:25: note: 'irq_to_desc' declared here
-      10 | extern struct irq_desc *irq_to_desc(unsigned int irq);
-         |                         ^
-   In file included from drivers/iommu/iommu-sva.c:5:
-   In file included from include/linux/mmu_context.h:5:
-   In file included from arch/hexagon/include/asm/mmu_context.h:15:
-   In file included from arch/hexagon/include/asm/pgalloc.h:14:
-   include/asm-generic/pgalloc.h:76:11: error: call to undeclared function 'pagetable_alloc_noprof'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      76 |         ptdesc = pagetable_alloc_noprof(gfp, 0);
-         |                  ^
->> include/asm-generic/pgalloc.h:76:9: error: incompatible integer to pointer conversion assigning to 'struct ptdesc *' from 'int' [-Wint-conversion]
-      76 |         ptdesc = pagetable_alloc_noprof(gfp, 0);
-         |                ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/asm-generic/pgalloc.h:79:7: error: call to undeclared function 'pagetable_pte_ctor'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      79 |         if (!pagetable_pte_ctor(mm, ptdesc)) {
-         |              ^
-   include/asm-generic/pgalloc.h:80:3: error: call to undeclared function 'pagetable_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      80 |                 pagetable_free(ptdesc);
-         |                 ^
-   include/asm-generic/pgalloc.h:118:2: error: call to undeclared function 'pagetable_dtor_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     118 |         pagetable_dtor_free(ptdesc);
-         |         ^
-   include/asm-generic/pgalloc.h:285:11: error: call to undeclared function 'pagetable_alloc_noprof'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     285 |         ptdesc = pagetable_alloc_noprof(gfp, order);
-         |                  ^
-   include/asm-generic/pgalloc.h:285:9: error: incompatible integer to pointer conversion assigning to 'struct ptdesc *' from 'int' [-Wint-conversion]
-     285 |         ptdesc = pagetable_alloc_noprof(gfp, order);
-         |                ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> include/asm-generic/pgalloc.h:289:2: error: call to undeclared function 'pagetable_pgd_ctor'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     289 |         pagetable_pgd_ctor(ptdesc);
-         |         ^
-   include/asm-generic/pgalloc.h:292:3: error: call to undeclared function 'ptdesc_set_kernel'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     292 |                 ptdesc_set_kernel(ptdesc);
-         |                 ^
-   include/asm-generic/pgalloc.h:294:9: error: call to undeclared function 'ptdesc_address'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     294 |         return ptdesc_address(ptdesc);
-         |                ^
-   fatal error: too many errors emitted, stopping now [-ferror-limit=]
-   20 errors generated.
+On Fri, Dec 11, 2026 at 11:55=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wro=
+te:
+>
+> On Thu, Dec 10, 2026 at 11:21=E2=80=AFPM Hongfeng Chen
+> <chenhongfeng0212@gmail.com> wrote:
+> >
+> > From: Hongfeng Chen <hongfengchen@xiaomi.com>
+> >
+> > Freeing swap entries is expensive when unmapping a VMA that holds many =
+of
+> > them. swap_range_free() already has the freed slots as one contiguous
+> > range, but it notifies zram one slot at a time, and zram calls zs_free(=
+)
+> > for each slot. Every zs_free() takes the class lock, frees an emptied
+> > zspage on its own, and updates pool->pages_allocated, and zram updates
+> > its statistics per slot as well.
+> >
+> > This series frees a range of slots together, so the unmapping path does
+> > less work.
+> >
+> > Patch1 adds zs_free_batch(), which frees up to ZS_FREE_BATCH_MAX (64)
+> > handles in one call, frees the emptied zspages after the last class
+> > lock is dropped, and updates pool->pages_allocated once.
+>
+> Hi Hongfeng, I have an RFC series that optimizes zswap invalidations
+> that I am getting ready to send out. It does a few optimizations (also
+> batching) on the zswap side, followed by something very similar to
+> zs_free_batch() on the zsmalloc side. I also try to batch class lock
+> holding on top. I was hoping to send it out earlier this week, but
+> life happens, I will try to send it out today or early next week.
+>
+> I think our series can be combined. Your patches 2-4 (and any
+> remaining part of 1) on top of my series would basically give you the
+> zsmalloc batching as well class lock batching.
+>
+> If you're interested, I can send the RFC and we can go from there,
+> either land them on top of one another or combine into one large
+> series. WDYT?
 
 
-vim +/pagetable_alloc_noprof +21 include/asm-generic/pgalloc.h
+Having reviewed both patchsets, I think the following three patches
+should go in first:
 
-5fba4af4456b5d3 Mike Rapoport         2019-07-11   9  
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  10  /**
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  11)  * __pte_alloc_one_kernel - allocate memory for a PTE-level kernel page table
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  12   * @mm: the mm_struct of the current context
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  13   *
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  14   * This function is intended for architectures that need
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  15   * anything beyond simple page allocation.
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  16   *
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  17   * Return: pointer to the allocated memory or %NULL on error
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  18   */
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  19  static inline pte_t *__pte_alloc_one_kernel_noprof(struct mm_struct *mm)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  20  {
-05be0287955970b Huacai Chen           2025-11-07 @21  	struct ptdesc *ptdesc = pagetable_alloc_noprof(GFP_PGTABLE_KERNEL, 0);
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  22) 
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  23) 	if (!ptdesc)
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  24) 		return NULL;
-49f5996664201a3 Kevin Brodsky         2025-04-08 @25  	if (!pagetable_pte_ctor(mm, ptdesc)) {
-49f5996664201a3 Kevin Brodsky         2025-04-08 @26  		pagetable_free(ptdesc);
-49f5996664201a3 Kevin Brodsky         2025-04-08  27  		return NULL;
-49f5996664201a3 Kevin Brodsky         2025-04-08  28  	}
-49f5996664201a3 Kevin Brodsky         2025-04-08  29  
-977870522af3435 Dave Hansen           2025-10-22 @30  	ptdesc_set_kernel(ptdesc);
-977870522af3435 Dave Hansen           2025-10-22  31  
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07 @32) 	return ptdesc_address(ptdesc);
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  33  }
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  34  #define __pte_alloc_one_kernel(...)	alloc_hooks(__pte_alloc_one_kernel_noprof(__VA_ARGS__))
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  35  
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  36  #ifndef __HAVE_ARCH_PTE_ALLOC_ONE_KERNEL
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  37  /**
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  38)  * pte_alloc_one_kernel - allocate memory for a PTE-level kernel page table
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  39   * @mm: the mm_struct of the current context
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  40   *
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  41   * Return: pointer to the allocated memory or %NULL on error
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  42   */
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  43  static inline pte_t *pte_alloc_one_kernel_noprof(struct mm_struct *mm)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  44  {
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  45  	return __pte_alloc_one_kernel_noprof(mm);
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  46  }
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  47  #define pte_alloc_one_kernel(...)	alloc_hooks(pte_alloc_one_kernel_noprof(__VA_ARGS__))
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  48  #endif
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  49  
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  50  /**
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  51)  * pte_free_kernel - free PTE-level kernel page table memory
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  52   * @mm: the mm_struct of the current context
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  53   * @pte: pointer to the memory containing the page table
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  54   */
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  55  static inline void pte_free_kernel(struct mm_struct *mm, pte_t *pte)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  56  {
-49f5996664201a3 Kevin Brodsky         2025-04-08 @57  	pagetable_dtor_free(virt_to_ptdesc(pte));
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  58  }
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  59  
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  60  /**
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  61)  * __pte_alloc_one - allocate memory for a PTE-level user page table
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  62   * @mm: the mm_struct of the current context
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  63   * @gfp: GFP flags to use for the allocation
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  64   *
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  65)  * Allocate memory for a page table and ptdesc and runs pagetable_pte_ctor().
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  66   *
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  67   * This function is intended for architectures that need
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  68   * anything beyond simple page allocation or must have custom GFP flags.
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  69   *
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  70)  * Return: `struct page` referencing the ptdesc or %NULL on error
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  71   */
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  72  static inline pgtable_t __pte_alloc_one_noprof(struct mm_struct *mm, gfp_t gfp)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  73  {
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  74) 	struct ptdesc *ptdesc;
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  75  
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14 @76  	ptdesc = pagetable_alloc_noprof(gfp, 0);
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  77) 	if (!ptdesc)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  78  		return NULL;
-d82d3bf4115217b Kevin Brodsky         2025-04-08  79  	if (!pagetable_pte_ctor(mm, ptdesc)) {
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  80) 		pagetable_free(ptdesc);
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  81  		return NULL;
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  82  	}
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  83  
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  84) 	return ptdesc_page(ptdesc);
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  85  }
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  86  #define __pte_alloc_one(...)	alloc_hooks(__pte_alloc_one_noprof(__VA_ARGS__))
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  87  
+  [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
+  [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
+  [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Then, the remaining patches in Yosry's series:
+
+  [RFC PATCH 04/10] mm: zsmalloc: avoid nesting class->lock under pool->loc=
+k
+  [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
+  [RFC PATCH 06/10] mm: zsmalloc: factor out locked object resolution helpe=
+r
+  [RFC PATCH 07/10] mm: zsmalloc: factor out locked object freeing helper
+  [RFC PATCH 08/10] mm: zsmalloc: support batched object freeing
+  [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
+  [RFC PATCH 10/10] mm: zswap: batch zsmalloc frees when freeing entries
+
+and Hongfeng's series:
+
+  [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
+  [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to
+swap_slot_free_notify()
+  [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
+  [RFC PATCH 4/4] mm/swap, arm64/mte: add arch_swap_invalidate_range()
+
+could be combined into a single series.
+
+I noticed quite a bit of overlap between Yosry's patch 8/10
+("mm: zsmalloc: support batched object freeing") and Hongfeng's
+patch 1/4 ("mm/zsmalloc: add zs_free_batch()").
+
+I think Hongfeng could use Yosry's implementation, perhaps with
+a Co-developed-by tag for Hongfeng if appropriate.
+
+Hongfeng's patch also includes a prefetch optimization. If it
+does provide a measurable benefit, it should be a separate patch
+with its own performance data.
+
+As for Yosry's patch 9/10 ("mm: zsmalloc: batch size class locking
+when freeing"), I think we still need more data from real-world
+workloads. We could collect some data on Android to help decide
+whether to keep this optimization in the series or drop it.
+
+Does this approach make sense to both of you, Yosry and Hongfeng?
+
+Thanks,
+Barry
 
