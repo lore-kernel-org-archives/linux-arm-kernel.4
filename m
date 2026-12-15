@@ -2,87 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27997606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 15:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBED1606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 15:45:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PuJrdHwu;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jzqz0wj4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ght1IPCi;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=M1n+j4Sm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5jL2ZNZnfUtASOFxmiD0Ya+mPfgFcSJXy+NIkoBdXaI=; b=PuJrdHwueaVPY/
-	KEXkpey6OngV4C3gXavNLaJvluptLfGIo/BZI3C85pAEsBdpgtjYr1KBAqV7LOgQGY3NNpat6mMBg
-	UboNW1DSmDEJpI60M/jb6ZhxNXe2lOUa1L13eeuxo276zcqRnZdIHjcX/LGxqshkcUPZ1uSoXthQD
-	hi07x8gXwzMrynsvjhEchtEQvGqh+e0xyTZlESWLbb0hp3YmQXRDnYtz0NwFfs0EZnvFOw7KEnKR6
-	s7O7q1Qb+d5DEoGHuRQNViR/2g4tn7D4rSuZATJIXgIr56FEIO7FjKfEl0IVVP3Nva3uxAkI8+PV5
-	R4w6OYSMn+78xGi+9mhw==;
+	List-Owner; bh=DONRUAyUSZQOmCjXL4nOVzVVliV9n2/8LdPxhLz8Brw=; b=ght1IPCifLUFJ8
+	K/7951mMz4YbDCnd7N9loRYMNgPutEiWjZ+BT6qv6aTHmZTKrHp0iIXD9CxgPrZNhktp/mXtuszr0
+	k3jC5Fecw9PNF8MK6RIzfi1D3u4DzKYpLfmFDlSQhih3wyt1gcnVcQRz1h21B8afFoWSOoi590VA4
+	R8YELD7B9YP+OnihjvwZJ4AjOEuqw/u7Io4kHA+NZWS+HmfpZbrBEylEbmKOg34mpuDiBolwoQobe
+	u9aB8uXT6rz81l2IjpFgmJTmVfRP4p36jv7180D86ejvmCTFp0aWRqDhVXx8327d/V7dy0uqYGPBq
+	bb73zo2Eva6HNX91V1yQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUhy-0000000B32W-2eOw;
+	id 1xdUhy-0000000B32A-1PI4;
 	Tue, 15 Dec 2026 15:44:54 +0000
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUhc-0000000B2n7-06pc
+	id 1xdUha-0000000B2ly-1mRv
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 15:44:33 +0000
-Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c526cd606f0so145327366b.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 07:44:31 -0800 (PST)
+	Tue, 15 Dec 2026 15:44:31 +0000
+Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c554563b826so183060366b.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 07:44:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797349470; x=1797954270; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1797349468; x=1797954268; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5jL2ZNZnfUtASOFxmiD0Ya+mPfgFcSJXy+NIkoBdXaI=;
-        b=jzqz0wj4Z5shhJc8WBdiIyCySS7j26uD+LIsR0zBUVvHqI2+12ow+FFi/xnCEnVJm/
-         roNoF7ZzQO3WmznQft6uRbtGxqMues1qcEkjMStDycxJc/RW7v9JRvc4p8Q+gb9CscC/
-         5XPQX35AVyXhKflE1tBypOej2Si4rmYq/dSx08E4m4cBI8S/zkDN4fh3k9BzofG75z1A
-         LGjTS8D8AJtIXSaVV7YaBJ49SLXsipF9yRlNjjc8n7mDP1O5FwHnFvGoAJJKVK4aBUxR
-         eC9U9fZ1WVvS2nMvMzR8hIL5c/JtmquBAlFBlSEEgB5Aj1DeyeLf65xOWIjhNLZtWExX
-         gxkA==
+        bh=DONRUAyUSZQOmCjXL4nOVzVVliV9n2/8LdPxhLz8Brw=;
+        b=M1n+j4Smhysg06sgxD8g9zT4tbL5sEiHVXpfXy0Dhdwh+gm4jH1EfBtd3mztTtvxzb
+         9tGjq7rz2jwNTX8qT3rlaLdYU1LcEZW6qvupNbw41VoANWo3EUHzyrr4XYAoQ1bmH42g
+         WbvjWn0XGj0zm/N+JL70ki6gILFK9zL2g30e1CZJTWrJO+ojRcFfYiGzf6+xqgGlfEx2
+         4waKB3KvZyVKENBmFDVnOTF3VmGXNYuNbAovtE1TVAolw+Tf8u+BvFyQrVS8A/IUoX0t
+         LFO+gMAeECbrecViCkT1AGr90ZOjKs/27pXAEebDJ23FDQF/6OEEPaQMGgFRi4zTnkfA
+         YbLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349470; x=1797954270;
+        d=1e100.net; s=20260707; t=1797349468; x=1797954268;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5jL2ZNZnfUtASOFxmiD0Ya+mPfgFcSJXy+NIkoBdXaI=;
-        b=qDQXwhnTcXLwLgz7LYvVcbJVxQmAKBq2ScDiy0TgkuJC9FND4bl8kz8uycBE55QSa4
-         KcWlecpyDfx0LNrKhc5QXeN4JOi2lCcVTvfepesrveZ6/PbylyzQS28lx4TlH7Scar1F
-         9rcT9aqvaBVTAGXHCZehtvw6GH9/cKoWd0nnmz5/r/aefuQpwuRdh5mmrqUDMAxHSPbI
-         Z/QuYSJpgraoLluB7Q9VKfbLU8zrwqjKaIutNvtMHiCY1O3R3I0A9CajSqb8bfKEzqTI
-         VN1AYWj0Vw3Abo7TyQRUOhS2lJffIbgduIPgqm/oGLVNZ8hiE88mtp2xNQtZxin8TxTx
-         GaZg==
-X-Forwarded-Encrypted: i=1; AL+hErFfi8xYnyEzr47ER7zYTNrOLLL3cpR0uHyhuyaxORUzedCCwWHCjZosIjmiB9Urf9lLTqgxeFOcefSTUNsZsvga@lists.infradead.org
-X-Gm-Message-State: AB4q+uH3Gg3p0gbUEfLu+cMT+UbtMJknQI/0CtTXhfGPuVonsfsxeelS
-	HFfzbcQSgx5FP1Luv3LlCYvFovNRbKgChqc6FJxwb2Z+sPIup93SQrG6FivEDn5yXTY=
-X-Gm-Gg: AZFdTZfp5qzIGvaUUPexfEQrC17qRmatt2G/uDt+OeA8fCW95prgN4EX125nd8IDdfB
-	W/1eId0VFkKwIvDlKjH5Q7z6VSYNFp1MY9gABQw8neomnGSqnEa0f/o5o4U3donF+GVpfcYS7Ly
-	u9sYki29SayOIezIwo2hhTQC5bF4hZozDN+q7o4vkGOF/GkZlNZLbbTTDs7IMQ1iituiCkH5I1d
-	RILPOvHoE/5st82LwakdYLBc6Lg6tlUM8cIgN3WYY+isxVw9+XD7w2DiFrEWpafVrWxG1tm1w+3
-	XBPRbSexqsySIY1aMXGhWw4b1KK9wUVVcyyNJZsxyErlY5/Ue7pTR0ewV7GLOvGFciSAe1Tgvor
-	V/X4cUvIU+/7OFcDmICrBBo3LEd0t2dU5e8S/qxggOgNaop+GGugS1yZO8pBv/9UKwwFS5Y0VVG
-	c7q6lNocbNU9CZGXWvR/w/oDxSwDVqJgMyEjDBff9umeV13Vh5fH6a+iAbpZG0x4vTBLAc3O6+y
-	3OqCqhiIx6y9ybTAiaGpZ9j/3v3MAodbBx4iTDOawH7sR2TH+yYFguRAEJY+MzjqOPZhSsjm6tR
-	L8hSmrnELFncrO2RD8NieUzrh0NbrJBWyGB3EmKlx9RS6SL9CiDijXP1JMiW3dtzOrwvVblSN4F
-	/Gy0A4Y1dALbMUekt4SQkujEUBAMfeVFu9aoJQsg=
-X-Received: by 2002:a17:907:d27:b0:c55:d76e:92be with SMTP id a640c23a62f3a-c55f396ebd5mr715527366b.19.1797349469697;
-        Tue, 15 Dec 2026 07:44:29 -0800 (PST)
+        bh=DONRUAyUSZQOmCjXL4nOVzVVliV9n2/8LdPxhLz8Brw=;
+        b=qocKB7x3my/RsY0bSzTI1ThGId8nrh+UAclcuOOEy5yLeKTzmq8AmpWoo+yo0sUgoT
+         kBHmkYcOBcTvrk6CBKbM4QmfhHrimzXHwwqnMAT5nhNWQcXP5hZiDACzwpaJ98rHXQEs
+         hWHHDP12rG4QQuY71NC+2zWnBgBgo8D89+TQyeuNuwRpnK/ZFYttIJXJhDrPPYExVBeX
+         UyBK8RDgasrVPVPDxOVxE7oWHkUSeuDlnBvypBV2gqqfnQPrlhAoPgzDoiqjO1KQsMFa
+         TKO2f8539CGfP7p4e2g0YPoXaqDcxm7SG+Q86h0bx5qAjbDwBkK+USvzgA1NPqOJuyFN
+         Nniw==
+X-Forwarded-Encrypted: i=1; AL+hErGttqkw5ob1HLldZfJ8jGfKXaSEDOuXBA+qwPPzSVsblK//+FvqbW+kaXVsubyDvwwHQqu8df+qhBx74vhfdfKp@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Vz61SBITB6iiPPOC5w3quaeUdYstetE70CZ15dxVe/u2LC3Fe
+	tj1YaLbtJ1Wlz7UhTg7BHu7q1u82yvrkdmafymTVLZciUy6qcYvLawANtPG4hBO9hXM=
+X-Gm-Gg: AZFdTZcx95OZZDiF5ELawFQLRzvQo1YSFYFhQ32wjoMJmazIN+lTW7f2h7MinhHqKxt
+	vn8gtApzDlBrhAmA5waYcnihhal6dWl5qih/83vcgpjaHZdC3ezuvbChmku6zvjGFYH5bvkHILn
+	6vCyBTDo7v3o1WCA7F2PNwSnrNMggYZazuw5nV8QE0/yb8aMrqMMoJkAAs/VIFFiwfwC6+6PDo0
+	Nsq+Yle/acRslZH2BEgL5egO6DCCJiyUNlSXtZbmYUg2p6xvAD1kRnvZWqjW25OhxGr/QZCHInR
+	yMYyRFt1IjER5/lwtc6ftDgSd4X6lPjxncu95fNhnplNw31JQ8Tu1/71hiPd5heVVwwkS4k4Tu3
+	l04TDESbhJKT9JDXa4Deh8TvVhs3qmJWQhj2dgcBGVxOw9dFWK47IkOHcr8AHql76ZOkUFsk7J6
+	Hw0gxtrJZRKulXHkVhKXIDdHiepanZGIA5TatQnX/Lhkcj+POfSPQst/VWxSwzc7Ef2RIRhdoLb
+	NAKy154QZ9wpV0Z7Mr/JEOuJDrOUaB+F346VVjs0vAOxr66MK9Uw8wtqCTEqxjGuPNkTDL8dliT
+	XGngxU8eQnl+Fj7uyZtVPgDuNXNesK2RWjEoMh/2HbjUqU8xqK6IkEAYh73sHmIvx4gHdNLh5qL
+	A+/P03vEuQMSdLnNDAt4MHUsd6kRBkVIogbEFlPs=
+X-Received: by 2002:a17:907:7813:b0:c51:369a:4263 with SMTP id a640c23a62f3a-c564b36c68amr185150266b.10.1797349467919;
+        Tue, 15 Dec 2026 07:44:27 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.29
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:44:29 -0800 (PST)
+        Tue, 15 Dec 2026 07:44:27 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 15 Dec 2026 15:44:18 +0000
-Subject: [PATCH 08/11] arm64: dts: exynos: gs101-pixel-common: add power
- meters
+Date: Tue, 15 Dec 2026 15:44:15 +0000
+Subject: [PATCH 05/11] mfd: sec: Add compatibles to s2mpg1x meter cells
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-s2mpg1x-odpm-v1-8-4e28d6b77caf@linaro.org>
+Message-Id: <20261215-s2mpg1x-odpm-v1-5-4e28d6b77caf@linaro.org>
 References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 In-Reply-To: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
@@ -102,8 +101,8 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_074432_167215_21460546 
-X-CRM114-Status: GOOD (  12.82  )
+X-CRM114-CacheID: sfid-20261215_074430_482543_4A385D35 
+X-CRM114-Status: GOOD (  12.97  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,361 +122,40 @@ X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the S2MPG10 and S2MPG11 power-monitor nodes, label all populated
-common regulator rails whose schematic name differs from the default
-regulator name, and describe the external shunt rails common to Oriole
-and Raven:
-  * S2MPG10 external: vsys_pwr_modem (VSEN2, 5 mOhm), vsys_pwr_rffe
-    (VSEN3, 5 mOhm)
-  * S2MPG11 external: vsys_pwr_display (VSEN4, 10 mOhm)
+The meter cells of the S2MPG10 and S2MPG11 are created by name only.
+The resulting platform devices have no firmware node, so a driver can
+not find the measurement channels described in DT.
 
-ldo3m, ldo4m, bucka and buckboost already use those names by default
-and need no channel node. The mmWave shunt on S2MPG11 VSEN6 is not
-fitted on sub-6 variants of Oriole, and no mmWave variant was available
-for testing, so VSEN6 is not described.
+Create the cells with their compatible, so that the MFD core assigns
+the matching DT child node to them.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- .../boot/dts/exynos/google/gs101-pixel-common.dtsi | 312 +++++++++++++++++++++
- 1 file changed, 312 insertions(+)
+ drivers/mfd/sec-common.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/exynos/google/gs101-pixel-common.dtsi b/arch/arm64/boot/dts/exynos/google/gs101-pixel-common.dtsi
-index 13cc8a90a3b3..e6d6e0c90bb6 100644
---- a/arch/arm64/boot/dts/exynos/google/gs101-pixel-common.dtsi
-+++ b/arch/arm64/boot/dts/exynos/google/gs101-pixel-common.dtsi
-@@ -9,6 +9,7 @@
- /dts-v1/;
+diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
+index f8525645c730..303ef1884bab 100644
+--- a/drivers/mfd/sec-common.c
++++ b/drivers/mfd/sec-common.c
+@@ -43,7 +43,7 @@ static const struct resource s2mpg10_rtc_resources[] = {
+ };
  
- #include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/regulator/samsung,s2mpg10-regulator.h>
- #include <dt-bindings/usb/pd.h>
-@@ -137,6 +138,195 @@ clocks {
- 					     "peri32k2";
- 		};
+ static const struct mfd_cell s2mpg10_devs[] = {
+-	MFD_CELL_NAME("s2mpg10-meter"),
++	MFD_CELL_OF("s2mpg10-meter", NULL, NULL, 0, 0, "samsung,s2mpg10-meter"),
+ 	MFD_CELL_NAME("s2mpg10-regulator"),
+ 	MFD_CELL_RES("s2mpg10-rtc", s2mpg10_rtc_resources),
+ 	MFD_CELL_OF("s2mpg10-clk", NULL, NULL, 0, 0, "samsung,s2mpg10-clk"),
+@@ -51,7 +51,7 @@ static const struct mfd_cell s2mpg10_devs[] = {
+ };
  
-+		s2mpg10_meter: power-monitor {
-+			compatible = "samsung,s2mpg10-meter";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <2>;
-+
-+			/* VSEN_P2 / VSEN_N2 */
-+			channel@2 {
-+				reg = <S2MPG10_METER_EXT2>;
-+				label = "vsys_pwr_modem";
-+				shunt-resistor-micro-ohms = <5000>;
-+			};
-+
-+			/* VSEN_P3 / VSEN_N3 */
-+			channel@3 {
-+				reg = <S2MPG10_METER_EXT3>;
-+				label = "vsys_pwr_rffe";
-+				shunt-resistor-micro-ohms = <5000>;
-+			};
-+
-+			channel@4 {
-+				reg = <S2MPG10_METER_BUCK1>;
-+				label = "vdd_mif";
-+			};
-+
-+			channel@5 {
-+				reg = <S2MPG10_METER_BUCK2>;
-+				label = "vdd_cpucl2";
-+			};
-+
-+			channel@6 {
-+				reg = <S2MPG10_METER_BUCK3>;
-+				label = "vdd_cpucl1";
-+			};
-+
-+			channel@7 {
-+				reg = <S2MPG10_METER_BUCK4>;
-+				label = "vdd_cpucl0";
-+			};
-+
-+			channel@8 {
-+				reg = <S2MPG10_METER_BUCK5>;
-+				label = "vdd_int";
-+			};
-+
-+			channel@9 {
-+				reg = <S2MPG10_METER_BUCK6>;
-+				label = "vdd_cpucl2_m";
-+			};
-+
-+			channel@a {
-+				reg = <S2MPG10_METER_BUCK7>;
-+				label = "vdd_int_m";
-+			};
-+
-+			channel@b {
-+				reg = <S2MPG10_METER_BUCK8>;
-+				label = "lldo2";
-+			};
-+
-+			channel@c {
-+				reg = <S2MPG10_METER_BUCK9>;
-+				label = "lldo3";
-+			};
-+
-+			channel@d {
-+				reg = <S2MPG10_METER_BUCK10>;
-+				label = "vdd_tpu";
-+			};
-+
-+			channel@11 {
-+				reg = <S2MPG10_METER_LDO1>;
-+				label = "vdd_l1m_alive";
-+			};
-+
-+			channel@12 {
-+				reg = <S2MPG10_METER_LDO2>;
-+				label = "vdd_l2m_alive";
-+			};
-+
-+			/* ldo3m and ldo4m keep default names */
-+
-+			channel@15 {
-+				reg = <S2MPG10_METER_LDO5>;
-+				label = "avdd075_tcxo";
-+			};
-+
-+			channel@16 {
-+				reg = <S2MPG10_METER_LDO6>;
-+				label = "vdd_pll";
-+			};
-+
-+			channel@17 {
-+				reg = <S2MPG10_METER_LDO7>;
-+				label = "vdd_hsi";
-+			};
-+
-+			channel@18 {
-+				reg = <S2MPG10_METER_LDO8>;
-+				label = "vdd085_usb";
-+			};
-+
-+			channel@19 {
-+				reg = <S2MPG10_METER_LDO9>;
-+				label = "vdd18_usb";
-+			};
-+
-+			channel@1a {
-+				reg = <S2MPG10_METER_LDO10>;
-+				label = "vdd33_usb";
-+			};
-+
-+			channel@1b {
-+				reg = <S2MPG10_METER_LDO11>;
-+				label = "vdd_cpucl1_m";
-+			};
-+
-+			channel@1c {
-+				reg = <S2MPG10_METER_LDO12>;
-+				label = "vdd_cpucl0_m";
-+			};
-+
-+			channel@1d {
-+				reg = <S2MPG10_METER_LDO13>;
-+				label = "vdd_tpu_m";
-+			};
-+
-+			/* ldo14m is board specific */
-+
-+			channel@1f {
-+				reg = <S2MPG10_METER_LDO15>;
-+				label = "vdd_slc_m";
-+			};
-+
-+			channel@20 {
-+				reg = <S2MPG10_METER_LDO16>;
-+				label = "vdd085_pcie0";
-+			};
-+
-+			channel@21 {
-+				reg = <S2MPG10_METER_LDO17>;
-+				label = "vdd085_pcie1";
-+			};
-+
-+			channel@22 {
-+				reg = <S2MPG10_METER_LDO18>;
-+				label = "vdd18_pcie0";
-+			};
-+
-+			channel@23 {
-+				reg = <S2MPG10_METER_LDO19>;
-+				label = "vdd18_pcie1";
-+			};
-+
-+			channel@24 {
-+				reg = <S2MPG10_METER_LDO20>;
-+				label = "vddq_aoc_pdm";
-+			};
-+
-+			channel@25 {
-+				reg = <S2MPG10_METER_LDO21>;
-+				label = "vdd_dtls";
-+			};
-+
-+			channel@26 {
-+				reg = <S2MPG10_METER_LDO22>;
-+				label = "vci_disp";
-+			};
-+
-+			/* ldo23m & ldo24m are unused */
-+
-+			channel@29 {
-+				reg = <S2MPG10_METER_LDO25>;
-+				label = "dvdd_tsp";
-+			};
-+
-+			channel@2a {
-+				reg = <S2MPG10_METER_LDO26>;
-+				label = "avdd_ts";
-+			};
-+
-+			channel@2b {
-+				reg = <S2MPG10_METER_LDO27>;
-+				label = "avdd_udfps";
-+			};
-+
-+			/* ldo28m .. ldo30m are unused, ldo31m is board specific */
-+		};
-+
- 		regulators {
- 			buck1m {
- 				regulator-name = "vdd_mif";
-@@ -441,6 +631,128 @@ pmic-2 {
- 		vinl6s-supply = <&s2mpg11_buckboost>;
- 		vinbd-supply = <&s2mpg11_buckboost>;
- 
-+		s2mpg11_meter: power-monitor {
-+			compatible = "samsung,s2mpg11-meter";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <2>;
-+
-+			/* VSEN_P4 / VSEN_N4 */
-+			channel@1 {
-+				reg = <S2MPG10_METER_EXT1>;
-+				label = "vsys_pwr_display";
-+				shunt-resistor-micro-ohms = <10000>;
-+			};
-+
-+			channel@4 {
-+				reg = <S2MPG10_METER_BUCK1>;
-+				label = "vdd_cam";
-+			};
-+
-+			channel@5 {
-+				reg = <S2MPG10_METER_BUCK2>;
-+				label = "vdd_g3d";
-+			};
-+
-+			channel@6 {
-+				reg = <S2MPG10_METER_BUCK3>;
-+				label = "lldo1";
-+			};
-+
-+			channel@7 {
-+				reg = <S2MPG10_METER_BUCK4>;
-+				label = "vdd2h_mem";
-+			};
-+
-+			channel@8 {
-+				reg = <S2MPG10_METER_BUCK5>;
-+				label = "vddq_mem";
-+			};
-+
-+			channel@9 {
-+				reg = <S2MPG10_METER_BUCK6>;
-+				label = "lldo4";
-+			};
-+
-+			channel@a {
-+				reg = <S2MPG10_METER_BUCK7>;
-+				label = "mldo";
-+			};
-+
-+			channel@b {
-+				reg = <S2MPG10_METER_BUCK8>;
-+				label = "vdd_g3d_l2";
-+			};
-+
-+			channel@c {
-+				reg = <S2MPG10_METER_BUCK9>;
-+				label = "vdd_aoc";
-+			};
-+
-+			channel@d {
-+				reg = <S2MPG10_METER_BUCK10>;
-+				label = "vdd2l_mem";
-+			};
-+
-+			channel@e {
-+				reg = <S2MPG10_METER_BUCKD>;
-+				label = "vcc_ufs";
-+			};
-+
-+			/* bucka and buckboost keep default names */
-+
-+			channel@11 {
-+				reg = <S2MPG10_METER_LDO1>;
-+				label = "vdd_g3d_m";
-+			};
-+
-+			channel@12 {
-+				reg = <S2MPG10_METER_LDO2>;
-+				label = "vdd_aoc_ret";
-+			};
-+
-+			/* ldo3s & ldo5s are unused, ldo4s is board specific */
-+
-+			channel@16 {
-+				reg = <S2MPG10_METER_LDO6>;
-+				label = "vdd_prox";
-+			};
-+
-+			channel@17 {
-+				reg = <S2MPG10_METER_LDO7>;
-+				label = "vdd_sensors";
-+			};
-+
-+			channel@18 {
-+				reg = <S2MPG10_METER_LDO8>;
-+				label = "vccq_ufs";
-+			};
-+
-+			channel@19 {
-+				reg = <S2MPG10_METER_LDO9>;
-+				label = "vdd_gnss";
-+			};
-+
-+			channel@1a {
-+				reg = <S2MPG10_METER_LDO10>;
-+				label = "vdd_gnss_rf";
-+			};
-+
-+			channel@1b {
-+				reg = <S2MPG10_METER_LDO11>;
-+				label = "vdd_gnss_aux";
-+			};
-+
-+			/* ldo12s is unused */
-+
-+			channel@1d {
-+				reg = <S2MPG10_METER_LDO13>;
-+				label = "vddq_mmc";
-+			};
-+
-+			/* ldo14s is board specific, ldo15s is unused */
-+		};
-+
- 		regulators {
- 			buck1s {
- 				/* multimedia */
+ static const struct mfd_cell s2mpg11_devs[] = {
+-	MFD_CELL_NAME("s2mpg11-meter"),
++	MFD_CELL_OF("s2mpg11-meter", NULL, NULL, 0, 0, "samsung,s2mpg11-meter"),
+ 	MFD_CELL_NAME("s2mpg11-regulator"),
+ 	MFD_CELL_OF("s2mpg11-gpio", NULL, NULL, 0, 0, "samsung,s2mpg11-gpio"),
+ };
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
