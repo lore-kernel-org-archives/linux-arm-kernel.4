@@ -2,62 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AB6606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 09:45:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E22606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 09:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MtRxrEhg;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=u3lwlCsL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uOygnLV6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muoM3moK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=khXQqDZOk184+vl10Zi+4Ld0olrngS0QzOlC4JPl1yI=; b=MtRxrEhgt0xdJr
-	+rRlsnfcMOu1ncBTJN/rELE6gtkgnFRMaamrui1ECKfnx1AWjBz/IXWayeTG+DJb1Z6yiew3NCmX9
-	gXaaTxwmwlKqMVFYdFcKlujB6q368l1zArZf2wUtpp7YMMxzC2zLZRP+iTQlGWfs9ALPZsXyFRmvr
-	4QmllfAIzFQj/F6lYBzDbXfGkzTl6PGW1GQxawG2VdPBvYW/P3dMaxH9OvdXP4y6dB0yNiFTcCGvl
-	Eu1PMcySSGZa8zdkk6WbnxadySJauu2SrN61cyf/8QtYKWcR9mcTtB0DqAe6smV7Eg898nlFy8uie
-	Jhcq3pFsV48q1FuVaItw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=104jO6dqDG7yLx3UW1j57/PstOkC1duZG5oOnlGPxYw=; b=uOygnLV6y9Wd6h05TeBQSduRpV
+	jivjjqrsiZnuhZi6FWFkZ9461VXFnzH8RjN5WRX9s/WruEyUR0p8WYHSc1AYFUO8S9n03uoOi3K1p
+	D3sO4yFSpz5KoKWaJolpdUvEiMUnnqTEq1bYmg4T2Tp9QelE2xdBYwSBb/8JBG9CNMhNr+19P3oNB
+	EUxD6PgH5d9hvlrC13BG+/hKn0wVDfO/9dhGJzvqBZML1C6WC0bYuq3lruddjntRqX57m1nU8OIHX
+	rYjbO4TS702tzxdk1Fsauvy+qb3Bs55xASmIHdkvEmcpdXsqj2Hp1zLh4avyS1qEjwI+kCtN6f0X6
+	K2+qWMhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdP5z-0000000A40L-1bN6;
-	Tue, 15 Dec 2026 09:45:19 +0000
-Received: from mail-24418.protonmail.ch ([109.224.244.18])
+	id 1xdPAn-0000000A4d8-1ojN;
+	Tue, 15 Dec 2026 09:50:17 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdP5w-0000000A3z1-30eV
+	id 1xdPAm-0000000A4cu-22kd
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 09:45:18 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797327913; x=1797587113;
-	bh=khXQqDZOk184+vl10Zi+4Ld0olrngS0QzOlC4JPl1yI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=u3lwlCsLTWGmomjafvmQ0oxnMxw77Rfq9uh7OeCVxowfrpe9gi3BruVdaFIhZS/dy
-	 DhdN43spwnW6OPBWEp5Uob5wqmgAQJhuiggiDkZsUVbUjJlNSQM1k0DcNHQfwiRBVo
-	 Fi2LRGSOsF/72jks61/vhkrHZ2VNtUSz3QDjoyI5J4q0KGjK7CxfMAdnsLPQcfxKA+
-	 A+Qn3gXNjj7e54iqZ6yDtw7l5WABhiIqzGm15cA/kaSm9JnHjnGVBR9nJ6ckKPR6hK
-	 ztTB8a5wa1jD3kYEtkSSmYRr5HUlokmgPuNzF6bgIdM0RKBV0zqS1MYwTjX+2vesNW
-	 XvAbCh369476Q==
-Date: Tue, 15 Dec 2026 09:45:07 +0000
-To: karpacho8@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] drm/mediatek: Two fixes for the bind order
-Message-ID: <003Ve9X5HMqE_QwlbdSQu7CJg4BiNHisQpFIImsuC56JnYdPYm5_dbv3aKjXc6-GFAl1NQwmqyEiUCLSEdjR41R2NWI9CryyEaACcOEqcY8=@protonmail.com>
-In-Reply-To: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 5d5b966728222a6dd2c426eda99eeb9639723d7b
+	Tue, 15 Dec 2026 09:50:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CE09841137;
+	Tue, 15 Dec 2026 09:50:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B13E1F01568;
+	Tue, 15 Dec 2026 09:50:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797328215;
+	bh=104jO6dqDG7yLx3UW1j57/PstOkC1duZG5oOnlGPxYw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=muoM3moKlt+YviAE8gn9xrGh9NjE01BUvvIZkbR4q/o68WUhvY8mjO7r5dzAO2DQX
+	 NawVwHY3HCyPMPQRr+7l65H6CboR2caQjhvdIMyyex54NdnK5hp/4zdPB69gbOv9Zn
+	 GrKCk4vkhKtxIgyUyk6rA2FWevP3ZDINmwjpzeIJ1adabSUXMCk+Ccfz0ufVUIQskN
+	 djethYw3xQcbenVsDkhOaHvZYR4mGKi8W2ZMOWDATnk4sNqAjPkgVgXzAn8PgMmRlh
+	 wCT/5i7k3EpKThPqlRiDVQgY/UyOhwsKLIojwlfZYb1zW2AJab/FV0SiTQ2dlW9QPE
+	 j/7GvmcbZYpvQ==
+Date: Tue, 15 Dec 2026 09:50:10 +0000
+From: Lee Jones <lee@kernel.org>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [RESEND v2 07/11] dmaengine: arm-dma350: Query
+ dma_cookie_status() under vc.lock in d350_tx_status()
+Message-ID: <20261215095010.GU4353@kernel.org>
+References: <20261210200719.3541000-1-lee@kernel.org>
+ <20261210200719.3541000-8-lee@kernel.org>
+ <ayB16esf0g4TH6g5@lizhi-Precision-Tower-5810>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_014516_950672_6E3933FF 
-X-CRM114-Status: GOOD (  13.39  )
-X-Spam-Score: -2.5 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayB16esf0g4TH6g5@lizhi-Precision-Tower-5810>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,46 +73,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tuesday, December 15th, 2026 at 11:11 AM, Karp Arabachyan via B4 Relay <=
-devnull+karpacho8.gmail.com@kernel.org> wrote:
+On Mon, 14 Dec 2026, Frank Li wrote:
 
-> Two crashes in mtk_drm_bind() and the crtc it creates, found while
-> bringing up the display of the Samsung Galaxy A13 (SM-A137F, MT6768),
-> whose bootloader keeps its splash screen up when it starts Linux:
->=20
-> 1. The OVL interrupt is left as the bootloader set it until vblank is
->    first enabled, while the vblank callback is already registered
->    before the crtc is initialized.
->=20
-> 2. The bind goes on when the mutex device exists, whether or not its
->    driver has bound.
->=20
-> Both were in our tree for the phone on v7.3, where the display binds
-> from the bootloader's state. The OVL patch is the same code there. The
-> mutex check ran there together with a second check in mtk_mutex_get(),
-> which is not part of this series. The series is rebased onto
-> next-20261214, where it builds without new warnings with W=3D1 (arm64)
-> and passes checkpatch --strict.
->=20
-> The MT6768 display support itself will come as a separate series.
+> On Thu, Dec 10, 2026 at 08:06:09PM +0000, Lee Jones wrote:
+> > Calling dma_cookie_status() before acquiring dch->vc.lock in
+> > d350_tx_status() races with d350_irq() completing the active descriptor
+> > and starting the next queued transfer, causing d350_tx_status() to
+> > observe a stale DMA_IN_PROGRESS status and falsely return DMA_ERROR.
+> >
+> > Move the dma_cookie_status() call inside the dch->vc.lock critical
+> > section.
+> >
+> > Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
+> > Closes: https://sashiko.dev/#/bug/linux-524816d7-ed1c-4f2b-b4c3-65a7e8bb45a3
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> 
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-There's an active mt6768 effort [1] for more than a year, with initial
-support already on the list [2], and display support in the fork.
-Before sending any mt6768 patches, please coordinate with us instead
-of duplicating work.
+Thanks for all of these Frank.  Your efforts are appreciated.
 
-[1] https://github.com/mt6768-mainline
-[2] https://lore.kernel.org/linux-mediatek/20261126-6768-init-v1-0-abc364a2=
-447e@protonmail.com/
-
-Best regards,
-Roman
+-- 
+Lee Jones
 
