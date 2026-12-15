@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79A6606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 05:05:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20E6606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 05:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d5V7f2lH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRpvzH5g
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vo2zZ+h1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAvXgvLM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,55 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M6u1o88fl20OZYlD8iE0R2Nk9ArBkXF/OJ9AtWVomtg=; b=d5V7f2lHZ6VLsJ7FL/bVUu65HF
-	W5VWQJtr8D+PtvcC3wuXUA4SzeCYcJTSi2bGsUII2xRGloyvWHSo7kAiAn5EyfnggQLkaXOEC6k8w
-	SeHjwzsLgDwMD554I4ebeXN0NkKsOAZfHS4DpSgyskB46mjtIfB45C2UDWv3Tap67tJTyXhF/JlXP
-	GwnXFnqSUChcNFoP4ef6X0tTBmcbsEnw8tL/VwG127ArBnFvsPIBhBzrQ5KAbv6C3clk9m/bwHFJs
-	9F2zAlZkhad1BgyGd+VinzzDSw8+uc7JhWMhQXo1RpE5WL5xJOsFNpnWL5+bTHuGzg9byZfTFgvBK
-	eUrkQ0XQ==;
+	bh=irzm0bAfEyg/Tys/RCU5DmtpQzTB2u3UtjJbPRUfeGQ=; b=vo2zZ+h1I3AT+ciqfDrG/bka2W
+	LL3X/KhGTX5gcQRmMZrqqilOTn45Q5VdBUzC7HuxVvsWQpS8nr85s5ViQcmNECekupFssyUQls/IU
+	sj+Ujpt4VK9kYfCdWeBeK9p19rExvb4E9qGspu234x5oqKoA5R7Pkx2emWpBPjRynVrqqfW9iwsgm
+	mmYA3tl2myyr0v4jPCMfmASES8A+UjcOChr0gRneQs9AKO4YrJ91mL03DkcDEUdSTWsP12lqOjyfi
+	BeVLXU3wRJThUkHe14qbFZBNkz9oLD26C1LQlMf2hpdHsQilp/t4MVj23Aso85Yq2aJ3em6fWUpzS
+	Ez6O+23g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKjZ-00000009ciA-06TJ;
-	Tue, 15 Dec 2026 05:05:53 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdKmg-00000009d4A-2DqB;
+	Tue, 15 Dec 2026 05:09:06 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKjY-00000009chc-0e9B;
-	Tue, 15 Dec 2026 05:05:52 +0000
+	id 1xdKmf-00000009d3p-1oZ9;
+	Tue, 15 Dec 2026 05:09:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8BFF140B0B;
-	Tue, 15 Dec 2026 05:05:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC561F01564;
-	Tue, 15 Dec 2026 05:05:49 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B78B84531B;
+	Tue, 15 Dec 2026 05:09:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804601F01565;
+	Tue, 15 Dec 2026 05:09:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797311151;
-	bh=M6u1o88fl20OZYlD8iE0R2Nk9ArBkXF/OJ9AtWVomtg=;
+	s=k20260515; t=1797311344;
+	bh=irzm0bAfEyg/Tys/RCU5DmtpQzTB2u3UtjJbPRUfeGQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fRpvzH5gHr+rvgASutvXceVCl/uYeeK2nA40YWep/tL8OXT8VLL1q6hTcqVjaAIgF
-	 a+Bbnlg75/XDoZyDAKRn3sk8Zk38GsHCeBHvxcYxFyupuIqSSFe5A3KVMS2gDiKTaJ
-	 y6oDC75mJ/qAeYmzKwv1ISjcfC89XDHd1EeE2VJcsMBrH+aU4RKxbTOeHlWeE1GKmK
-	 sI2X5MsTE8K38UieveISnu9Sgu+qmMqZN7PwIR8/RNmQzBf1Q5qB1ssr55oSybNGbT
-	 9nO+H+4hu/37cPC5C/TA7Y/sluU05dRDqkJQ+CLmHQzVMknxL5RMkzzh1V5o+SMUNL
-	 Neqzdfx3md+gg==
-Date: Tue, 15 Dec 2026 06:05:47 +0100
+	b=NAvXgvLMxudwL8NMsrjtLBgepb/pVSgCr0rwvoREi++83RCmDAJpHAwKstUA0L/I2
+	 sDr3q+hNE7DGXwCk2PlkofsP1OGUj0Zdms05Ow7IMQLxP2btkIh/+RL5iJW65gygeo
+	 PviGY1hxwIbCGuW1Pme/opBAsKFYzhDRogcW51zwo32C1o8V+QmcnlMHrdOKBjmixT
+	 FRxSkgJLQ/Dk2SHPV/sakD4o2EfE2R+jwV/cdLp3H/G1iG2mhH6xcmsq27wrC4XXtF
+	 VqmdFrDTZ6oHsqTpHkAZx4w1huieVLPxxsXdEUh7uG7EDzbTW7DakTCmn7DnSUkj8g
+	 OXz07ANim6Qvg==
+Date: Tue, 15 Dec 2026 06:09:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Cc: Conor Dooley <conor.dooley@microchip.com>, 
-	Rob Herring <robh@kernel.org>, Mathias Nyman <mathias.nyman@intel.com>, 
-	devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Chunfeng Yun <chunfeng.yun@mediatek.com>, kernel@collabora.com, Matthias Brugger <matthias.bgg@gmail.com>, 
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-arm-kernel@lists.infradead.org, 
-	Conor Dooley <conor+dt@kernel.org>, linux-usb@vger.kernel.org, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH v3 2/4] dt-bindings: usb: mtu3: add support for MT8189 SoC
-Message-ID: <20261215-hulking-dainty-kakapo-fbcad8@quoll>
-References: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
- <20261210-mt8189-add-usb-support-v3-2-c013073fe561@collabora.com>
+To: Benjamin Robin <benjamin.robin@bootlin.com>
+Cc: linux-kernel@vger.kernel.org, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Swapnil Jakhade <sjakhade@cadence.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Simona Vetter <simona@ffwll.ch>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Siddharth Vadapalli <s-vadapalli@ti.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Vinod Koul <vkoul@kernel.org>, Andrew Davis <afd@ti.com>, linux-phy@lists.infradead.org, 
+	Rob Herring <robh@kernel.org>, David Airlie <airlied@gmail.com>, 
+	Thomas Richard <thomas.richard@bootlin.com>, Nishanth Menon <nm@ti.com>, 
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, devicetree@vger.kernel.org, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Maxime Ripard <mripard@kernel.org>, stable@vger.kernel.org, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>, 
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Tero Kristo <kristo@kernel.org>, Robert Foss <rfoss@kernel.org>, 
+	Gregory CLEMENT <gregory.clement@bootlin.com>, dri-devel@lists.freedesktop.org, 
+	Milind Parab <mparab@cadence.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	=?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>, Jonas Karlman <jonas@kwiboo.se>, 
+	Luca Ceresoli <luca.ceresoli@bootlin.com>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+	linux-arm-kernel@lists.infradead.org, thomas.petazzoni@bootlin.com
+Subject: Re: [PATCH v3 03/21] dt-bindings: phy: cadence-torrent: make
+ cdns,num-lanes optional again
+Message-ID: <20261215-memorable-splendid-chihuahua-add5bd@quoll>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-mt8189-add-usb-support-v3-2-c013073fe561@collabora.com>
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,22 +87,28 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 10 Dec 2026 11:03:50 +0100, Louis-Alexis Eyraud wrote:
-> Of the five USB controllers present on the MediaTek MT8189 SoC, only
-> one (0) is behind the Mediatek USB3 DRD Controller (MTU3).
+On Thu, 10 Dec 2026 15:57:11 +0100, Benjamin Robin wrote:
+> The binding originally allowed cdns,num-lanes to be omitted and specified
+> a default of four lanes. A later change, as specified by the "Fixes" tag,
+> made the property required (while leaving the default in place) causing
+> probe to fail for device trees lacking this property.
 > 
-> Add compatible and wakeup control for it on MT8189 SoC.
+> Remove cdns,num-lanes from the required properties to restore the
+> previous binding for PHY child nodes that omit it. The default remains
+> four lanes; a corresponding driver change restores that behavior.
 > 
-> Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+> Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 > ---
->  Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+>  Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
+>  1 file changed, 1 deletion(-)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
