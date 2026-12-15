@@ -2,74 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B269C606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 09:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8042606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 09:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sFZfbYuU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9wVMvIJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rTeV0Ho/;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=M2u26+jX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-Id:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=V3nwOqIUfAXNWirtZhJa1dQ9E7mh87hVJEYiS/HbQCA=; b=sFZfbYuUTeQVm/Yx5INrxNLO+x
-	Dk1T+ab/AB4+svJjU/+4e50m9LRMgK31sT4oi46H/6gMsK8aiQoNXzj2vwqAxQYskkh6YUh9t1iYK
-	QzyyWKhTniBM7OqmlepBUdzhz6rxsl4BuM8oQXox3qtpqTm2nBVR0OzBkPVGpKqsLOCJ5SHZ7EylI
-	kH/OASbiFaOHo2TztimrCJ7KngkAMFCYTzLei8Fjuo8HVtjyGMhtd+jCQI7VNzJpqnh9eiz0Sobr6
-	CGdikdc6zT3+DRIn6YtdqISwlrhHM7RdUnxflLH6xJDl5sOUreAil8yIlPRkGQeJOxZStuE0Nqovc
-	WdHLCpGA==;
+	bh=mRkok0Of83GK3SsGU897IWGimiwceKvxY11KW0KRuy0=; b=rTeV0Ho/b+i7LUHnxUm/rV3CUD
+	pY7U+zj32l72L5BO+eDAmMQBy8BK1nB6VDYujouG1HzKb7y9uRZ0KiEkqPTRIglr/ug8XiLbUVQaJ
+	+dZyJ8lbPICn86wvKUb+UFkaEimTd1RDiKydhPrkMwBEmZkIwtzyYQ7tHgh/bt+5fRCM/ianp9Wcm
+	l/sDlbARqVAZjr5bBMxiEglMmG9oHkYh5hDsmPWnFOkcnUuRJeuKcjafrHAm7h72HloiE+rHzxlWA
+	tSnln/6+6+1SzwYB/xLyFp6H6YXwXsV9lTTDlNDXrWnD8xa6rN4bjSQGuZuOHwKuDJJN+fjlo9lVh
+	ateAuIJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOhV-0000000A1xf-1u8a;
-	Tue, 15 Dec 2026 09:20:01 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdOit-0000000A26E-30Jn;
+	Tue, 15 Dec 2026 09:21:27 +0000
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOhT-0000000A1xH-48jg
+	id 1xdOir-0000000A25t-0f9o
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 09:20:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5DFD34054A;
-	Tue, 15 Dec 2026 09:19:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C241D1F00936;
-	Tue, 15 Dec 2026 09:19:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326399;
-	bh=V3nwOqIUfAXNWirtZhJa1dQ9E7mh87hVJEYiS/HbQCA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l9wVMvIJgQfZ3VB1/6ZrINRNLj9XkDvR3vHuQ57CHAqnoRAOlodacr09sbwd87OeX
-	 so0D2QEP83klTdnTbZPVL0fXEGh/KjjQngriGUJ52yKDk3b7aRa8YhxX8hnjV7dUwW
-	 AC+W3LDWwRpqTQobGSBRyyCQTn4tZiYdtSr4iNdLLUIXx8PDPLOqdkoCBHK7SP5erK
-	 O4iYZeaVxBrNaRXLEQ/4wu4PpgyGloaweCq+971tClD3Q2Ugb1P0ysq/dSD6G1Z0W6
-	 OJj5VYI1oCId7QWPsbCvSTPsTFZEUUs7auLU3D3Yw7nWSoSUU/SZUCmG7SVyW3655x
-	 M5PW/58zBGMCg==
-Date: Tue, 15 Dec 2026 09:19:54 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Adam Young <admiyo@amperemail.onmicrosoft.com>
-Cc: Adam Young <admiyo@os.amperecomputing.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>, Len Brown <lenb@kernel.org>,
-	linux-acpi@vger.kernel.org, Andi Shyti <andi.shyti@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Huisong Li <lihuisong@huawei.com>,
-	MyungJoo Ham <myungjoo.ham@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
+	Tue, 15 Dec 2026 09:21:26 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bezQCAvMgQN2pg/qtN/vP27Jr1d7XVEmUndjm2W3DT6ZBwUY5B//PVYUXF/iR33miq+Qaei0MQNsZ8V88O2ljUog+MREYBS70qQF4SSE2vZASwvr6UMMwuM1q1B+PCJj4VII7zQ+Ri8tVEaOkU4fKuaos1o4kHzn2gvSFC1bsKCyk83kidL6kg2zg1SStiVX3Xp2jog7US5gF3fWE4PoCVXwutKdl7GyXaDZQ1doELWNf+ISdRto2rVc7zfnxNQ2vIE5EGzd5UaZxFQlSn8KwCEapr2hdl5RRQuYj+f9x/JOAbibgnetj2KfRQifPOXZjLH1b9GA5ySZR67T0zu0qw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mRkok0Of83GK3SsGU897IWGimiwceKvxY11KW0KRuy0=;
+ b=rgbVovwVLOQcMIJFu+ZnCWMtQLxfxc9exROugPrZnqE0OFM1N5h7WxEqLGxOLEIHxZn+MjCgFRVwTJqiVJ9YVZQrUWIor0BVQ1fPhSJXC5S42WKMFazHcQ8I5gaZ1r0ONeVAL2hq//FB/Ju0VCrCURmuLrnZp6hJ7exMOg/aLRARmWo5mfxi6NMW50923epiWMjhALKHpy6if/zRbGg0aoF8lESR4r23w6ScxGWrTUH8OGlTJ1azYBROs2F86KUq2DR5rl+J0VZSWmMuBu+HpQi//dtPgBJytprtJJ44Wa7BGlb/RPQb4RI4GiWdbCbWLHFyR73MgxyHIDIMC+2m3g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mRkok0Of83GK3SsGU897IWGimiwceKvxY11KW0KRuy0=;
+ b=M2u26+jX39zgh8l1fC2W8yWCQPcP3qCXAZVKED6me+2QMPd8CJAtE6lc8T9BelBlzdABLrb7P9mIBplXt3O0ZA1Wk3u/KdYGAVuzPCu78xCv1HEFBMzVyHHBZrB7rA+HioCh23bKkzH141AP4cVNK4Y46iR0fUMVIhuLIE8DWFgqeuDQsGhM6jxelr8t1z1X+67khrWB4GRuRDt2VLzzIAKC9TLP0i4K0NfhL6IWVdAXKl5oj2KZ0Sf2izRVAwRWuLbwesPJmcf5F5ICUM3SZB0o5If0huup6hb+XKT3QH32kaGnoCaMEmM6C5SXkcniSMn1zz0f3a24XC1pyAZ39w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PAXPR04MB9351.eurprd04.prod.outlook.com (2603:10a6:102:2b6::17)
+ by AMBPR04MB057846.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 09:21:21 +0000
+Received: from PAXPR04MB9351.eurprd04.prod.outlook.com
+ ([fe80::1058:a430:52c1:5aa]) by PAXPR04MB9351.eurprd04.prod.outlook.com
+ ([fe80::1058:a430:52c1:5aa%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 09:21:21 +0000
+From: shengjiu.wang@oss.nxp.com
+To: Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Xiubo Li <Xiubo.Lee@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Nicolin Chen <nicoleotsuka@gmail.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Adrian Alonso <adrian.alonso@nxp.com>,
+	Mihai Serban <mihai.serban@nxp.com>,
+	Viorel Suman <viorel.suman@nxp.com>,
+	linux-sound@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
-Message-ID: <20261215-hopping-fearless-impala-2f5d74@sudeepholla>
-References: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
- <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
- <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+Subject: [PATCH linux-next] ASoC: imx-card: Release DAI link node references on teardown
+Date: Tue, 15 Dec 2026 17:23:16 +0800
+Message-Id: <20261215092317.3027652-1-shengjiu.wang@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SGAP274CA0012.SGPP274.PROD.OUTLOOK.COM (2603:1096:4:b6::24)
+ To PAXPR04MB9351.eurprd04.prod.outlook.com (2603:10a6:102:2b6::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9351:EE_|AMBPR04MB057846:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: e098fcfa-0e96-4050-a448-420c80506c73
+request-id: 04c2515d-a23c-4747-06ae-08df5a8cc852
+X-MS-Office365-Filtering-Correlation-Id: 04c2515d-a23c-4747-06ae-08df5a8cc852
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|7416014|376014|23010399003|1800799024|366016|56012099006|11063799006|921020|18002099003|261021121427099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261009223027099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: pQ3nlVG6YcbDYLV2VAbrD3K1xuC++Fv9+WspZQ9GbdEaf6RMkTO2rw5py7vwMpudQTJh6azMqnxQaRBIPpMQ5uQzoLiSBvwUODztNqyoNRUUd1FFiHpM/9fEkrSXlaME8SNbDdq0tUAvKvmNNQUBHVIB3Rw9y7Db4mFpihNIPdmwyrJUPSjAvHOS787SRATL+laeSOPgbKLn/ikdQi8GRHAWjE8hID04bcyu8/O0GXrAE+U+bx8q/3YbkgWOayL9I3A7bm7vTKUKDJTimX9upE2UUHBkevpkHFlpoWOtRnC2JucquHcaZGtAO1EEinNctzZKJLqSpCJ005cjC0S8Kw3LBh8bcW3PsYW5P8hOmz4JOY5HBwtg/czkxj2/6KqsPdPIUTnb3fy9U3LPtrWkukWfcutE3XyN9+iTd2QZR3M4ZH2Gw2DNuMWwMy8Miy9H5slsuqDiMg3qJ5169TQhFRD/qWY6Kxxjsl6g9SgSlfQzrSfrd1saMbb/bcC6jwJlIjbp9OCWJ5UNspyZjB70Ygt38O2BnGfaK8F+hcrA/ZJ1ImMJWAwIXTkxcZzk5mg3j6xtDsNvqlsj52sRiAcJZe4Q2zKUgvHnxK+vsja6uHu/eeG217KVuS8/igyXUhWT0jqJw02JHL8cFqLYggDyDSxhDgYuEc/n9R7456AjkfDIeQDp+22yfnHH9Hfoyrc4Wzbf1LuHBKBd49pujy0tIQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(23010399003)(1800799024)(366016)(56012099006)(11063799006)(921020)(18002099003)(261021121427099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261009223027099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Jf48uVVncokQT6UGNeuUE7hOKe71YrLTA0N6XFCV7Nn7x/0dlh8yKOclv41O?=
+ =?us-ascii?Q?a21FQsKunV6Mv9I2vB74+eJE6cVThB45BydmQ1OxnQJuoGkGGFYEJ/xUbHcq?=
+ =?us-ascii?Q?nz7aAEKMpBwvL2ID8IicneElwbtVjKV24/YpWROUygKRqSlbSdimFlH4LQKX?=
+ =?us-ascii?Q?DOwOjTlm0Uh6KKUtEGyOybvFKdCQX1qSX42FQIgvfsGGigeii/oo97mXVOXI?=
+ =?us-ascii?Q?pONCr+kY/wTQZ56wUQyajaJTzXDS69is1etvJlJBcJujGy3sqDedExYYWbKR?=
+ =?us-ascii?Q?VS9fvtOs+OAgXBOgQHy2bJgo1FhaMGsIU/buqbAUGuTeNiVOeKzNVZ6Q1w/w?=
+ =?us-ascii?Q?BQAXghjwbON/zI+xXU2e0QQgJfob4sbAq6PpS+tb4pS34hbA2ofSEilZCT2+?=
+ =?us-ascii?Q?BC2zAM6SQX2MBoSbYXkA1wpak7A8A0nNRI8NqhuPiwcB65xef4LAVsk82OEu?=
+ =?us-ascii?Q?ntqjWVaLGZgQ83NUKEgKYzSc9Xonsdz5uCAS5GwIZYtOMw9Z/DAPLMdLJImZ?=
+ =?us-ascii?Q?dQIV8lIYN8ggePL1mSAB3GgGqMnigkomTWgIk6BrBSLNUFNuf3U/CjCoZff4?=
+ =?us-ascii?Q?BCQdNz0L7Ihlb0Rw6z12Vm6qEoqy9YmVaTeLZlkf8fn4wN2JLkl5pMF9/1/C?=
+ =?us-ascii?Q?bylKrbRxNvQmh0WouJSkLdsRA3wB6SZ7k/sw9DdMN7ZZyM89i+gfckWIy2Nc?=
+ =?us-ascii?Q?E44ET6o86jGrsdNBbTbsUArqxt/BQEye1aIeQIEm03VZ7FjzJgUkqyefZ8T2?=
+ =?us-ascii?Q?iRFAChvSc7K8AKdQEMOXLqjZ24Hb5uZK/KHO759UCiJHXxoI9LsmAtOtNDJ8?=
+ =?us-ascii?Q?QED4lz2nlsCKR1G8lhOilUPnyAG7HCzDT8kL4S4W9kKlDoG3v6yoZRYLu5pR?=
+ =?us-ascii?Q?IsvbzH5NhBkOWV3JTzv1ZsqbFdQhn6Doh9y676OMD2RDBWZQ+uwmzVSY/RXY?=
+ =?us-ascii?Q?fKsUCniIvjvGHeMlXHiLOMRXkakWrBel6IKKKA75RizqCjdeT4FDPiNT3q6N?=
+ =?us-ascii?Q?yipDsus9nKYTPv6KTz1v0dB+uX8pOZVSljB4iy6ak2GUM3YYSZNpcysgQiFv?=
+ =?us-ascii?Q?lBZN45KRgK+n5Du+dHRVPAWl9Z6lxeQOnv3prBiUvFfQScnyqsmE/wUsXHU7?=
+ =?us-ascii?Q?1hs4ZQaXUe4T9bhS8T6+M0b5sfzz6VUanKqbOEDkjd2mofYC/TLZrHsvGT+S?=
+ =?us-ascii?Q?qMhOTQgzzmnZlqoPG4VN1a0JVn9lFTwPYGe0h77bmMMf67Jnc1o3riWHoZZA?=
+ =?us-ascii?Q?6nBXwdFUmZSu874LPC0eaGULfeCnHV34ZYVRet4TeON+RdLbbDTMxXG17ukO?=
+ =?us-ascii?Q?CvJrGyUaV/s1TwgGiL0oaj1wmNQ212V6rGCjSEGSGfNhHWY4Hj834OABDoRe?=
+ =?us-ascii?Q?IQeriSuJcgTEdt8liMN6SHiHSzXUjJDAbgydXIzvfIybYlVrPpfPrswqUa/T?=
+ =?us-ascii?Q?tK1x8GOl6GsUPDQGNAUx2m6GwVi3Rt0wXiyXKvipsn6NN3IVLBTVZlEAL2vx?=
+ =?us-ascii?Q?UiTYCGgSyc+LG7GLtxsxTxsNukHo+OPSnvknv+Kk49OBrBTJKhd/Pf3eyOcF?=
+ =?us-ascii?Q?AdyevtAWcOA0q+nG/2zAyS68/EmKGXqcP3UvwVB+ykFu8TwAN87FdltMNFhq?=
+ =?us-ascii?Q?TyGKxONa2a7HEkJcaFHEcyrue6YYC3x7C266dEb6T8DTP9OoEC8QfwHUNM/r?=
+ =?us-ascii?Q?5Pp6/zuwvrVQydCDzmdK681AgnBjaG2k5Vs950HR5RlL8wWt/som7+bPk5Mo?=
+ =?us-ascii?Q?TEvu86OraAB2DsNrcs/Qvbs7fgFf5AlpUFYJEKCh/qPonUocYTNz?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 04c2515d-a23c-4747-06ae-08df5a8cc852
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9351.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:21:21.4276
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kWatzj4o0uOQXVXkf2h3g+d+LzDlS8JjEGNJJgMAoHFQS2F35j+Fl+dVsh6SCVIXTG8DE38SeCrd450nRF/q/8Mvy5sETJxiTbkLhWwPAYfiwR7d6ddN3iF81WkszoCv
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB057846
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_012125_202386_A76A14DD 
+X-CRM114-Status: GOOD (  10.29  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,86 +150,82 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 03:08:18PM -0500, Adam Young wrote:
-> 
-> On 12/14/26 12:59, Sudeep Holla wrote:
-> > Hi Adam,
-> > 
-> > Please follow patch submission process.
-> > 
-> > 1. Where can I find v1 and v2 as this is marked v3 ? It is better to
-> >     point to last 3-4 versions atleast if vN becomes too big to list all
-> >     N-1 versions.
-> 
-> Will do.  However, the change is identical to previous versions. I did not
-> understand the reason for not accepting it before.   I appreciate this
-> feedback, as I now know what I need to clean up.
-> 
+From: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-If there are no changes between versions, you can mention that. I can't go
-dig for v1 and v2 without the references. I don't remember seeing it, sorry.
+The link parser acquires CPU and codec DAI node references, but only
+releases its temporary child node references. The link references leak
+on parse failure, later probe failure, and normal unbind.
 
-> > 2. Most of the submissions have followed "mailbox: pcc: ...."
-> >     Yours seem to change that pattern, not a must but good to have.
-> 
-> I had  not noticed that.  I will correct in V4
-> 
+Register managed cleanup immediately after acquiring each CPU or codec
+reference set. This covers partially parsed links and deferred probe,
+and releases the nodes after card unregistration but before the
+component arrays are freed. The platform entry borrows the CPU node
+and does not need a separate put.
 
-Simple git log on the files you are touching will tell you lot on how
-the commit messages are written and what is the maintainers general
-expectation in that regards.
+Fixes: aa736700f42f ("ASoC: imx-card: Add imx-card machine driver")
+Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
+---
+ sound/soc/fsl/imx-card.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-> > You have been posting patches for a while now and you must take care of
-> > some of these basic things by default by now and not expect to be pointed
-> > out by the maintainers/reviewers.
-> 
-> Heh.  Obvious to you, not so obvious to someone new to this. Thanks for
-> being explicit.
-> 
-
-No, such simple things are not rocket science. As I mentioned, just a brief
-look at the history of the files you are touch gives you lot of such info
-and I repeat you have been posting patches on this mailbox and PCC for quite
-a while now. So, you must also follow other changes in that area more carefully
-and understand some of the basic expectations. I have pointed some of these
-in the past as well. That is one of the reason you patches may get ignored
-as you ignore the comments given to you.
-
-> > 
-> > On Mon, Dec 14, 2026 at 11:07:09AM -0500, Adam Young wrote:
-> > > THE ACPI spec states:
-> > > 
-> > > "[The Error status register] Contains the processor relative address,
-> > > represented in Generic Address Structure (GAS) format, of the Error status
-> > > register. This field is ignored by the OSPM on slave channels"
-> > > 
-> > > Referring to type 4 channels.
-> > > 
-> > > https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
-> > > 
-> > Can you just refer the section by name as this seems too big and the link
-> > is truncated. It is wrong as well as it is pointing to type 5 which is not
-> > supported yet by the driver.
-> 
-> > 
-> > You can add what change does, you just seem to state what specification is
-> > saying but not what this change does.
-> It is summed up in the title of the patch:  "Ignore errors on type 4
-> channels."  I can try to make it more explicit.
-
-Not just try, please be more explicit as why you need to ignore. Is it
-causing any issue on you platform or are just being cautious and aligning
-to the spec. All those info helps the reviewer and future readers of this
-change.
-
+diff --git a/sound/soc/fsl/imx-card.c b/sound/soc/fsl/imx-card.c
+index 1f59b7e8892a..6a97b3887d5e 100644
+--- a/sound/soc/fsl/imx-card.c
++++ b/sound/soc/fsl/imx-card.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0+
+ // Copyright 2017-2021 NXP
+ 
++#include <linux/device/devres.h>
+ #include <linux/module.h>
+ #include <linux/init.h>
+ #include <linux/slab.h>
+@@ -536,6 +537,16 @@ static int be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+ 	return 0;
+ }
+ 
++static void imx_card_put_cpus(void *data)
++{
++	snd_soc_of_put_dai_link_cpus(data);
++}
++
++static void imx_card_put_codecs(void *data)
++{
++	snd_soc_of_put_dai_link_codecs(data);
++}
++
+ static int imx_card_parse_of(struct imx_card_data *data)
+ {
+ 	struct imx_card_plat_data *plat_data = data->plat_data;
+@@ -613,6 +624,10 @@ static int imx_card_parse_of(struct imx_card_data *data)
+ 				      "%s: error getting cpu dai info\n", link->name);
+ 			goto err;
+ 		}
++		/* Release the node after card unregistration, before freeing dlc. */
++		ret = devm_add_action_or_reset(dev, imx_card_put_cpus, link);
++		if (ret)
++			goto err;
+ 
+ 		if (of_node_name_eq(args.np, "sai")) {
+ 			/* sai sysclk id */
+@@ -649,6 +664,9 @@ static int imx_card_parse_of(struct imx_card_data *data)
+ 						link->name);
+ 				goto err;
+ 			}
++			ret = devm_add_action_or_reset(dev, imx_card_put_codecs, link);
++			if (ret)
++				goto err;
+ 
+ 			plat_data->num_codecs = link->num_codecs;
+ 
 -- 
-Regards,
-Sudeep
+2.34.1
+
 
