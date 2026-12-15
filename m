@@ -2,87 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F87606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 09:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C336606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 09:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fGaI2ku+;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=CYVuPjJB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YA8WomS+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVEsHcPA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zqhlEGkCQSLOQ6nKfDIunNeIh2opx2LSd9pH6uUymhw=; b=fGaI2ku+74Unoy
-	ujjX+GiP3DxcDdOJvR8S3wT4rW7BomocliIoQLuD/ROo99cnb/VEUwBXfFgStgkgo2QEm26VRufdu
-	GJYF74IGz9d0zSUE45xzPRDaHi61NeTHpj05sQCYwOIq76T1WzOSD4u7KWvC+gEvwlfKjinly6wWO
-	5V1664gVXqJe99y4nRTAz5u5egs/9UBJE6b2/nq/vMp6HG402yC7FdQ3xHEKZxPtaauGrPJy5eG/W
-	3EDNs5dZN5nmOiXvSRPRQetfkeSY1CRaLi0nGr+44O6RVeuCat11SsjKf/vHNpDYV5kGbEiomJiwu
-	HRWzpM/oAJTS4MEGNIug==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=; b=YA8WomS+UJXZJsaShZR6k+2UsZ
+	f4GlmX6lN3hJRdeS/s0JlVuEGwsM1ZRBuIu3H7E5h/SuOKtMW6fQHoitTC91DxrfyQ8fZZd7Ocwkg
+	lHDzvjnUAgnr1lDQNBjmipnWtMx5un2DJ46rKEGv1JCMs5mqKoGmizj8Idmm+4nC+RxuNBy517Zvm
+	1ceuq26oZARkKBvDvVwUIZnEQ+K7JZ32ba7pslIe0XFstO4B6h/+T3IbmCyXBAuHnkl0n5xwrVNyT
+	s5T5jRc4hA+M7yfuHdBJu8RMBJynU8b/iY3ISD8SiuJ7V3aRR+IvU8y6IIcOlBBiswuKxbUCwrE6J
+	LGca/5eg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOYm-00000009ymE-1ek4;
-	Tue, 15 Dec 2026 09:11:00 +0000
-Received: from esa.microchip.iphmx.com ([68.232.154.123])
+	id 1xdOYl-00000009ykL-2Ex7;
+	Tue, 15 Dec 2026 09:10:59 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOYg-00000009yhk-3X2C
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 09:10:56 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797325854; x=1828861854;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=o5HIaGeJ2xdRErSMFLv7eAJJQj/LtrhNk/H60mRcQb4=;
-  b=CYVuPjJBXwsIVWkznu58Wl6eEIYlDuKVjSqUwSGZD67iT/OBhqFX/d+D
-   0KlneqfGsAv4MSNDmsIBqNJ+KPFIfAE3bDyESbSkRDdApVppNUm49Ejmd
-   5wpTLEp/W7aXds7KRebLjoVB85EqUSZQEJ0ngDLHjct9B1kXBcqvEDZQY
-   vdFSMEnLSVF+Xwj8m0TKvD5k2ly8ayqL3Y0EXLVE4sSEp//zmKqJWWkiP
-   K+uXZuETa6pqRqNit8uNBkSSs6hfLmOBsqk9DLwTsOfOUPmpak21MM9/A
-   iVyeT/Li/oN2wSXDM+NZXLef2n84SQywyf3UpGIBZA0eh61om97i05MsB
-   Q==;
-X-CSE-ConnectionGUID: BL2CLqzWSumqGP5xq55Asw==
-X-CSE-MsgGUID: d7PiZnBXTdCxvOZEI6f1ww==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="66916821"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 02:10:54 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Tue, 15 Dec 2026 02:10:54 -0700
-Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex02.mchp-main.com
- (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Tue, 15 Dec 2026 02:10:51 -0700
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Date: Tue, 15 Dec 2026 10:10:03 +0100
-Subject: [PATCH net-next v3 02/10] net: microchip: vcap: rate limit the
- messages of a full VCAP
+	id 1xdOYf-00000009yiB-1MnC;
+	Tue, 15 Dec 2026 09:10:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A51A3432E6;
+	Tue, 15 Dec 2026 09:10:52 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797325852;
+	b=YQ8j6AFLJN8Q7Ndyoy3aiBdK2c1H7Gusrmc42jZ+VhMD1qjFoLWwcnXuoLQn6tUC/vWn
+	 wNcS8VACezSlgvwL/sN2bA4eUBEAEjHrk+Uq3QS9UsseK7l/FhuLEijw6vBuU5n2Iqi3r
+	 SJVzODd+kWS5Mt+XbIkaL+E24bysDTSHP2wDleGUq+4XMCSHlwnCQVlZ9AB8BGAtR62n8
+	 1GoI5iQdW3H/qSiskr8scCT+2Km5TDNbPiaXMEAt4AxmPmThNJ3ZETTtM/vqt0D1d9iHW
+	 nSmxGIt9aAWDVu4fjxUE7aYSE2hTmBhhbmx9a4LmphbBHTkSf5yslsF5itysOtVLObA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797325852;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=;
+	b=wn+pxBGOCj+qryUCSAmFgzhrE+J0mS85tJFtKEUimcwLwBHMKeQIxkjgSt6XHBjCAZA9
+	 8JVgZiujry9bQInYsL8pP2jPW7m5txlCteHH6nTavWgh7cStDmRt+Hj9CMWAiQrBfPgOy
+	 HzndkNGuDbRYtg2JPnbpBIBCloMRpzVEb1qsw3X+63jlmax+TWbbtuEh6zOjYoFu9/CGc
+	 L24uywpbRrHowbhTPL9Ue6DulvbwyPIpMBPcIBYR7UYyBk39uq7+RcoSxsRujTv0NQrxB
+	 eXaIL76BHB/WaRkHh/bLwm/WYfTfsE2NIc3mvP3+asvA1/0LYLp4TSHaqmuaWNWXi1g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0366F1F01566;
+	Tue, 15 Dec 2026 09:10:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797325852;
+	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GVEsHcPAQvN7Vxu9ONgfa/ay2GBikq3FJqQ/nCFH6FPmq3aO9FykgIWw1LWm+Gk9S
+	 HV644hDLbbysUs3mUSDHs4e7/IQ7rTC6OKUHrIXGwx1EIYzGCrThC59+cQVphfflZX
+	 CyjtlLtvUnyewZxv0wRDfaylseDGGuX+NWHraFjVu7iUGe8oD2nbwKcb9hW5q6fxI+
+	 ligYXjGSvV8SzxzvjMfxOUlFSP4BMmF0ReztC0luu2zikiSLHR4V6HSCXXZGH8KhEJ
+	 NhpbTLNg6IHwC54rImsmuUD3mZsRMDRnqKdNLxARzoQkmSo28ssO5GRo2WBDyY2qPv
+	 XeySsRQVYhTFQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 817785405A;
+	Tue, 15 Dec 2026 09:10:51 +0000 (UTC)
+From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 12:10:48 +0300
+Subject: [PATCH 1/2] drm/mediatek: ovl: Disable the interrupt at probe
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261215-sparx5-l3-fib-tracking-v3-2-5f6325333bea@microchip.com>
-References: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
-To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
-	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Horatiu Vultur
-	<horatiu.vultur@microchip.com>
-CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: b4 0.15-dev
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_011054_949248_1A782FF1 
-X-CRM114-Status: UNSURE (   9.84  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -6.0 (------)
+Message-Id: <20261215-mtk-drm-probe-order-v1-1-67d5723e5fba@gmail.com>
+References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
+In-Reply-To: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
+ Karp Arabachyan <karpacho8@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797325850; l=1936;
+ i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
+ bh=3LS+vOkmZg0bRQ6qKfdLa5CRjSrcCITN4J2SQ8vyTKg=;
+ b=D6oVpjBmhgK+jVvYvaDOIw4nHfI0hz/t1sTQpB3EPuvLRiVCTIqRoRmnbGburTm89eNZqqf2v
+ Po5Nra/+BG+AB4IEq8WU5DUmDlsri1gqd//uJhY4hAUwxB2fGJbDyey
+X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
+ pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
+X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
+ auth_id=1881
+X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,57 +110,64 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: karpacho8@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a VCAP has no room for a new rule, vcap_rule_space() and
-vcap_add_rule() each print an error. Rules from tc filters arrive at
-the pace of an administrator or a script. The LPM VCAP added later in
-this series also takes its rules from FIB events, which a routing
-daemon learning routes from the network can produce in large bursts.
-Once the LPM VCAP is full, each route in such a burst prints these
-errors. Rate limit both messages.
+From: Karp Arabachyan <karpacho8@gmail.com>
 
-Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+mtk_crtc_create() registers mtk_crtc_ddp_irq() as the vblank callback
+of its components before it initializes the crtc, and the crtc gets
+its state only later, at the mode config reset. From then on the OVL
+interrupt handler calls the callback whenever the frame done interrupt
+fires, but the OVL driver leaves the interrupt as it found it until
+vblank is first enabled.
+
+A bootloader that keeps a splash screen up may leave the interrupt
+enabled, as the one of the Samsung Galaxy A13 (MT6768) does. A frame
+done interrupt during the bind then reaches mtk_crtc_ddp_irq() before
+the crtc is initialized, which dereferences crtc->dev while it is
+still NULL.
+
+Disable and clear the interrupt at probe, as the RDMA driver does.
+mtk_ovl_enable_vblank() enables it when DRM turns vblank on.
+
+Fixes: b74d921b900b ("drm/mediatek: Add vblank register/unregister callback functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
 ---
- drivers/net/ethernet/microchip/vcap/vcap_api.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-index 4fed72509422..6563bd7187ab 100644
---- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
-+++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-@@ -1712,8 +1712,9 @@ EXPORT_SYMBOL_GPL(vcap_is_next_lookup);
- static int vcap_rule_space(struct vcap_admin *admin, int size)
- {
- 	if (admin->last_used_addr - size < admin->first_valid_addr) {
--		pr_err("%s:%d: No room for rule size: %u, %u\n",
--		       __func__, __LINE__, size, admin->first_valid_addr);
-+		pr_err_ratelimited("%s:%d: No room for rule size: %u, %u\n",
-+				   __func__, __LINE__, size,
-+				   admin->first_valid_addr);
- 		return -ENOSPC;
- 	}
- 	return 0;
-@@ -2339,8 +2340,8 @@ int vcap_add_rule(struct vcap_rule *rule)
- 	vcap_rule_set_state(ri);
- 	ret = vcap_insert_rule(ri, &move);
- 	if (ret < 0) {
--		pr_err("%s:%d: could not insert rule in vcap list: %d\n",
--		       __func__, __LINE__, ret);
-+		pr_err_ratelimited("%s:%d: could not insert rule in vcap list: %d\n",
-+				   __func__, __LINE__, ret);
- 		goto out;
- 	}
- 	vcap_move_rules(ri, &move);
+diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
+index efa19d02c..eab5013b2 100644
+--- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
++++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
+@@ -637,6 +637,14 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
+ 	priv->data = of_device_get_match_data(dev);
+ 	platform_set_drvdata(pdev, priv);
+ 
++	/*
++	 * Disable and clear pending interrupts: the vblank callback is
++	 * registered when the crtc is created, before it has a state, and a
++	 * bootloader showing a splash screen may have left the interrupt on.
++	 */
++	writel(0x0, priv->regs + DISP_REG_OVL_INTEN);
++	writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
++
+ 	ret = devm_request_irq(dev, irq, mtk_disp_ovl_irq_handler,
+ 			       IRQF_TRIGGER_NONE, dev_name(dev), priv);
+ 	if (ret < 0)
 
 -- 
-2.52.0
+2.53.0
+
 
 
