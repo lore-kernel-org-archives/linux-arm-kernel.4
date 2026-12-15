@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33269606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44830606A33A
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 06:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sWEm+nmB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wi3Q5QwA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=utvRkGjU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp+G5pA4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=; b=sWEm+nmBoGf4wntRNw8xOxijcr
-	0KELPuBkJTHB/+jar7YIxVtYHGFl5Bz9gcqZrwbOPh6q0l9308js0yxgEzxk887dg4JfpRcuwuDpq
-	K6M/XBfU+5UOi+21/2CTZCvSLs9FTrRMtbn7SRxFHrBh5qwjCV1C1o67huX/03SwCIQH7VzU2RubB
-	wNZoqham+vL7sQSFYGtlEmPJBoea/i6l05PwG6gRC2NDmqUZrv/24aichi7gvMQCuruzq63AaucDP
-	Ef3W7X90gwh+Dhp4zKA5u0liChurFpi4pSlpE2iESFFpXEtbAX6pgMXk2eT+s85Wx6AfN08jPRkaR
-	oSzFpriA==;
+	bh=4/4GXRtkf9qb8wPrqJh/3YysNpfwzfxIEujecpZidDk=; b=utvRkGjU3geJ4nn2SAfPAJvnjI
+	ppmeNPrr+Pe2gyYHT5bRXwWSO7D1od4Un2KbZPF2jZQrr2weaamSeCYKuNvSGGdilO2eaKpF5gBRU
+	bjMLfpjwdbr1VCtnGL3may5YtvOtKPKQcX1W9WM6PJ99ePboGEdW5joVJDmP+V5E7aGhDkxrrryNQ
+	nJ8TLJzewQteKQp3+e64OnmgRNpd6rvViLY3f+F64FL8SCFnFGhtjuFPFy6XJpISHF45ihv/vio49
+	DdnCOFB6myWQmNVnSKxkZaaPrn2Tm4OZvNMQuH+QkJ+Fw9S8hRs/o6TbwJJrMfDLOdar2BOLgEzzC
+	Xngy4wsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdMU1-00000009kvl-0XU6;
+	id 1xdMU1-00000009kvv-0sbO;
 	Tue, 15 Dec 2026 06:57:57 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdMTz-00000009kvG-0SiU
+	id 1xdMTz-00000009kvI-18pz
 	for linux-arm-kernel@lists.infradead.org;
 	Tue, 15 Dec 2026 06:57:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D16A544D61;
-	Tue, 15 Dec 2026 06:57:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0CAC1451B5;
+	Tue, 15 Dec 2026 06:57:55 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797317874;
-	b=QXRERjsA/T6poCtWLGHNPZLdiO/k4negs2L9a/ePzZKJL7YQ8fBtR2MCTJECJPCVmNyF
-	 wSfjZOy4ymgzMGOQWQvV7Vs/18rRGDtI8J7LgpUJF33G2PMZ6Cm8lGpgMo2ilg+H+b9YF
-	 e+dNzJljSxIjAXarRDhH5tGGxzptKRR18FBp4wu/nwLsCeoAUdLB4k+XDlLzKnk1D9YbM
-	 8/ea6mUZOmqVV1HPZ9ZQCn6VH/CINnB0bbZTpaDwsroQLGwRvTAcnCFQ8TSRJ3FrCkkbv
-	 n8+KLKC/Km/obUAHyyLI3CHZc0+zeOAB6JYXekpIP4crILSP0oV5MY9s0bScj8JPL/w==
+	b=gdCXm4fAk91b8qtN+n4U3dJpE+p6PHb5mP0OlAJXqZuDiueiP6B1PYxUym1gIpfS+k6S
+	 a4IqnBr5yQzXdhm0kgrLGvXf+qcCQMHpbIFo89X50JUXpjGUfi2frpJKlnhZ1ascVCBJv
+	 j6PhSGwaEqJXn2CrnWVZR2Ga0sVQ/hI+0hwRK3Aqz1UunbxJ+pr1+QNRAB5GZJmzCyn+i
+	 wAHiedKck/PzuIWtAMSMHUCLDa151SkSnnC+SNZdHZWaLbAKRFKDAVhTp84+jEfnZAGgU
+	 Toqr1I99BXIj2qefvhN8xF3wXQ5uMQyjOES0zgd6D1tAneJZiGAdKxxPPR98jLN8CRA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797317874;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=;
-	b=JSh/qSE1O9vgJX8cP6CS29EL7ngxg8Roc6cYC+6u0jdXpyl38fuKrGSVIxxeUNE+8KF2
-	 x7oTsdQArWSRtgbIfNKrr2vEjVxCKOdFydRKzYRL/dJVHbij2dC+PDo0P8emVTm37zSjc
-	 Xkjg1MEkvNtZIDZ3w8YtPDJv21MFB2jX+4U1Waz+r2xTs7tb5FIYQO1HPAdIDQ6cR3rKn
-	 /GCh5yezxM4W7Tg7S1PWFhcOcq3xj/bL8b/XMJD8bS85/PDCYhede9de0FvG5FTB4C59f
-	 ytr9euJog7cv9NzQVZICG2sJaBjPc/0qhy0fcrDnCWyQBgmdJOlcOp85Jpnpvp9Wg2g==
+	bh=4/4GXRtkf9qb8wPrqJh/3YysNpfwzfxIEujecpZidDk=;
+	b=bx2pPSSYPkzzo0ZPgMeAL9XNXZsXXFNkRz65nrcu873dayji3dHUP4Ll71x0mxcVo5wL
+	 SQOZ34d770cMV6KylnHIbNIpcdT/yRXP6PqOG4+bcAQs4SFZAfHd1Jf810weIXOOnkuAT
+	 VpvZJilHEwwtdkiS3zTBAmX5nbUy77cD81RDqSwwKkGL7lVXPN8yq3sM50sBbrujfxR+z
+	 bQMKcy3U+/Zp51AdW0NfNlAv3o5lIM4fswqFA9rMp05T5BF+QPJ/psVI2t94J011t5jKm
+	 f63XFakbFEVC8ud57N2kyOwDKnauXRI1UQv8Jxb32k8BWwnukH0vg8hEEbHxJbgVd8Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 097291F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 405601F0156A;
 	Tue, 15 Dec 2026 06:57:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797317874;
-	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=;
+	bh=4/4GXRtkf9qb8wPrqJh/3YysNpfwzfxIEujecpZidDk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Wi3Q5QwAmQW2M4LzTX8OxfJqvZJyH5BAPX+5Fhbqea4rDIY+OsBuAYmmTlxYQt/o9
-	 7t8DQpSnmBWA5diRvcUcjVgaG+gYb0BgsA8gDJuwinNsp4QrzadLgsLb3owikdTuyD
-	 +5jlzT/4xwo8Pp9iqLKxQK9Um8VF4K29fvRElDVcf22IY6BdA81ky0ImrOXax4N4ln
-	 nvms5q5y+i3aL2xyhxKi/N5ngfAJUZN1imXuYW1qJk71bAhmx3mvZ6PHpgW3TtkGRd
-	 YBjYqOEQZAm1LfOyjnj0bAL4YKZhxqTz8YFKHWSSOs3s6J85Z5n2zSrZ4DYdFK6wzN
-	 ZMO0E2AfrM8ww==
+	b=Lp+G5pA4V+41eNmMq2Q4rn4oaN68Tag4xSSxWQ4NTVRDRt3cVor1oAQnY2Yva9lQJ
+	 seTHqxjBY0ITOwtyEksnA3TSknbt6FUd07Na1haa/QQHv0LHsD9T3hZsHhR0FbiCeo
+	 ExxRYux6ZvKfoKX5bMFJfpoq7DAOsxVrY/ujFqXo31aE1nzilnXuhAgJPtQfkVCNey
+	 T5j2IurjfSLm5qFVSAC5016aNDPyV5m6QOzIlBnpJyY2Vw+qyy5XHmChuw25cHryLR
+	 TiRuTF+3bnjyvsWrlOGhZmEoVOweZVfOXK4rKr2//ymGA9PNteHYoBZdRQDAVA1nfS
+	 SOAZAiuZKpv0w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A80053FF2;
+	by lkml.kernel.org (Postfix) with ESMTP id BFBC054003;
 	Tue, 15 Dec 2026 06:57:53 +0000 (UTC)
 From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 00:57:52 -0600
-Subject: [PATCH v3 1/3] usb: musb: sunxi: Unregister the generic PHY after
- dropping its reference
+Date: Tue, 15 Dec 2026 00:57:53 -0600
+Subject: [PATCH v3 2/3] usb: musb: sunxi: Clear the PHY_ON flag in
+ sunxi_musb_exit()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-musb-sunxi-unbind-v3-1-b3c338e97f5f@gmail.com>
+Message-Id: <20261215-musb-sunxi-unbind-v3-2-b3c338e97f5f@gmail.com>
 References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
 In-Reply-To: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
 To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -91,13 +91,13 @@ Cc: regressions@lists.linux.dev, Zijun Hu <zijun.hu@oss.qualcomm.com>,
  linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
  Rajan Yadav <rajanyadav0307@gmail.com>, Hans de Goede <hansg@kernel.org>, 
- stable@vger.kernel.org
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797317872; l=3392;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797317872; l=2553;
  i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=3rc4sUq1o4L8R8VAXin1ZABme3/ku32M4vpxx86RvNA=;
- b=CU2hghvhvPDoAAHYgSTcK9gaP+jzp+9Lglfemq1OahbXFVLAico2Ai0QciqfC+mM6ftyqoVnJ
- dxW4uIDiWzkDcESPnP39lDJLbd+wbn+kVpXX1jpBc3edc58qwhEjr8H
+ bh=GENd+J7L8TkYOrjHCOQNDfS9JAYucBtHQfw9FxPEviw=;
+ b=U/rtDCumfSqjMbu7vwCCfbM2d4uFYRf22HOFg5DBAkRo9WAHz4XXEurVw7Dz1wOgu9lt5nLbf
+ hVNJwZS1A8/DWqja21DQjWPFTKbge3Yo74DgSPIe6qgvceK1kjP2lmp
 X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
  pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
 X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
@@ -125,106 +125,61 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Rajan Yadav <rajanyadav0307@gmail.com>
 
-Unbinding musb-sunxi gives a use-after-free (v7.4-rc1, KickPi K5C):
+When the musb-hdrc child is unbound while the PHY is powered on (host
+mode), and bound again when the port is no longer in host mode (VBUS
+off), the PHY's power count drops below the required value. When the
+glue is the PHY's only user, the count goes to -1 and host mode never
+powers the PHY on again. phy_power_off() does not warn about this.
 
-  BUG: KASAN: slab-use-after-free in devm_usb_phy_release+0x2c/0x68
-  Freed by task 329: ... usb_phy_generic_unregister+0x10/0x1c
-                         sunxi_musb_remove+0x44/0x54
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
+glue->flags belongs to the parent device, so it survives a child
+unbind. sunxi_musb_exit() powers the PHY off, but leaves
+SUNXI_MUSB_FL_PHY_ON set. After the rebind, sunxi_musb_work() trusts
+the stale flag and calls phy_power_off() a second time.
 
-remove() unregisters the generic PHY before devres drops the
-devm_usb_get_phy() reference, so usb_put_phy() reads freed memory. The
-probe error paths do the same. The reference can't be dropped in exit()
-instead; see commit 498dbd9aea20 ("usb: musb: sunxi: Fix accessing an
-released usb phy").
+Use test_and_clear_bit() in sunxi_musb_exit(), so the flag matches the
+PHY again.
 
-Let devres unregister the PHY, and add that action before
-devm_usb_get_phy(), so the reference is dropped first.
+Tested on a KickPi K5C with v7.4-rc7 and KASAN, with the whole series
+applied (without the next patch the child cannot be bound again). Test
+DT: USB-C port in OTG mode with a dummy VBUS regulator, Gadget Zero,
+host mode switched through sysfs, 3 unbind/bind cycles. Without the
+fix, the PHY power count went negative and the PHY stayed off in host
+mode after a rebind. With the fix, the count never went negative and
+the PHY was on after every host switch. With EHCI0/OHCI0 also enabled
+in the test DT (PHY 0 shared), the PHY was switched off while they used
+it without the fix, and stayed on with it. Not tested: the ID pin, real
+VBUS, a real board that shares PHY 0.
 
-Tested with KASAN on the K5C: 11 unbind/bind cycles, no report. The
-probe error paths were not tested.
-
-Fixes: 498dbd9aea20 ("usb: musb: sunxi: Fix accessing an released usb phy")
+Fixes: 744543c599c4 ("usb: musb: sunxi: Add support for the Allwinner sunxi musb controller")
 Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-269121@kernel.org/
 Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 ---
 Changes in v3:
-- No changes.
-
-Changes in v2:
-- Rewrote the message and moved the AI note here; the code is unchanged.
+- New patch, for the issue Sashiko reported on v2.
 
 I used Claude Code (Anthropic, Opus 5.5) on this patch.
-It found the cause, wrote the fix and the tests.
-I reviewed the code and ran the tests on my K5C.
+Sashiko found the issue and suggested test_and_clear_bit().
+Claude traced the code, made the change, and wrote and ran the tests
+on my K5C. I reviewed the code.
 ---
- drivers/usb/musb/sunxi.c | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ drivers/usb/musb/sunxi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
-index a17b1c150626..285bb7d510a7 100644
+index 285bb7d510a7..c36e6a69f18f 100644
 --- a/drivers/usb/musb/sunxi.c
 +++ b/drivers/usb/musb/sunxi.c
-@@ -674,6 +674,11 @@ static const struct musb_hdrc_config sunxi_musb_hdrc_config_4eps = {
- 	.ram_bits	= SUNXI_MUSB_RAM_BITS,
- };
+@@ -281,7 +281,7 @@ static int sunxi_musb_exit(struct musb *musb)
+ 	pm_runtime_put(musb->controller);
  
-+static void sunxi_musb_unregister_usb_phy(void *usb_phy)
-+{
-+	usb_phy_generic_unregister(usb_phy);
-+}
-+
- static int sunxi_musb_probe(struct platform_device *pdev)
- {
- 	struct musb_hdrc_platform_data	pdata;
-@@ -768,11 +773,21 @@ static int sunxi_musb_probe(struct platform_device *pdev)
- 		return PTR_ERR(glue->usb_phy);
- 	}
+ 	cancel_work_sync(&glue->work);
+-	if (test_bit(SUNXI_MUSB_FL_PHY_ON, &glue->flags))
++	if (test_and_clear_bit(SUNXI_MUSB_FL_PHY_ON, &glue->flags))
+ 		phy_power_off(glue->phy);
  
-+	/*
-+	 * Registered before devm_usb_get_phy(), so that devres drops the
-+	 * reference to the PHY before the PHY device is unregistered.
-+	 */
-+	ret = devm_add_action_or_reset(&pdev->dev,
-+				       sunxi_musb_unregister_usb_phy,
-+				       glue->usb_phy);
-+	if (ret)
-+		return ret;
-+
- 	glue->xceiv = devm_usb_get_phy(&pdev->dev, USB_PHY_TYPE_USB2);
- 	if (IS_ERR(glue->xceiv)) {
- 		ret = PTR_ERR(glue->xceiv);
- 		dev_err(&pdev->dev, "Error getting usb-phy %d\n", ret);
--		goto err_unregister_usb_phy;
-+		return ret;
- 	}
- 
- 	platform_set_drvdata(pdev, glue);
-@@ -792,23 +807,17 @@ static int sunxi_musb_probe(struct platform_device *pdev)
- 	if (IS_ERR(glue->musb_pdev)) {
- 		ret = PTR_ERR(glue->musb_pdev);
- 		dev_err(&pdev->dev, "Error registering musb dev: %d\n", ret);
--		goto err_unregister_usb_phy;
-+		return ret;
- 	}
- 
- 	return 0;
--
--err_unregister_usb_phy:
--	usb_phy_generic_unregister(glue->usb_phy);
--	return ret;
- }
- 
- static void sunxi_musb_remove(struct platform_device *pdev)
- {
- 	struct sunxi_glue *glue = platform_get_drvdata(pdev);
--	struct platform_device *usb_phy = glue->usb_phy;
- 
- 	platform_device_unregister(glue->musb_pdev);
--	usb_phy_generic_unregister(usb_phy);
- }
- 
- static const struct sunxi_musb_cfg sun4i_a10_musb_cfg = {
+ 	phy_exit(glue->phy);
 
 -- 
 2.34.1
