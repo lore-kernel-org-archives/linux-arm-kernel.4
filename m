@@ -2,94 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD880606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 03:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF654606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 03:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ksQNcSNn;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H4zgo8Xr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DALBtKGz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1+wTzyh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
-	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=; b=ksQNcSNnGK6Rfsc80560LhDsLw
-	UBvYCPE74DrJ2Zg9uy0W9uoc4FaokHOA1VRf0xcaLB4mt/qKGt6OhNi+l5AwzGU7aitUfroA5c8SU
-	fgpIBZFpowCV1tr7OMeDQPKZ+Gd8M3UmUdhl/sr8uG4mbxJWkn9L1S32lO1Vx2RLSUk206KShOMa5
-	rGy0O7c0KXX2Fgwe7X6rrUa9QgOXBFhdtly1fYVNwjrpJl0g905LX8RGPzcbXKaoOEPohR6ZyrTHF
-	1CxhBCgf8uCY33gMoju30m4tjZxhIWIJgJ0rv7eaPGWl1yCHopL0ViHnFS7v/I4h5l3fAELu8Rc0t
-	X6o1K58w==;
+	bh=9x5FEgsGxkAJMGJoQlOIeKvc4Bac/2ftfhmk0Uxyj88=; b=DALBtKGz6lds0hENSMlEy7egFp
+	HSxkG32hjweaHXjZAc1PtTAhWbXYKBeNteF1/wS+kONKKEBxb0Du54HjSb8rLPOs3N44gh8Ym0bIA
+	ffHDt9Z4RrzkwS1X7NdPWaqDtYkBsQnwp55wYqbnGAdxlSPbtYmt6sD3dfoPZ5rn11z/uw8R/RFUq
+	Nr1DFZYtOaoISeejuvNIs2emh+7k5RiuwG6RZKHG+QZpWSM98aPkAntkWt/jNEC0VxMD1Pg4By2Kg
+	j0IMm+fEAJXGn5u942ALBVnpimcjNmf1hR2qnwM09RNgjXPTGGc+IzFctg+/uf0amAJRmkSj6tPAQ
+	24NC/7AQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdJNs-00000009Y3S-2erL;
-	Tue, 15 Dec 2026 03:39:24 +0000
-Received: from mail-qk1-x747.google.com ([2607:f8b0:4864:20::747])
+	id 1xdJSb-00000009YSG-2UFm;
+	Tue, 15 Dec 2026 03:44:17 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdJNo-00000009Y21-3BBl
+	id 1xdJSa-00000009YS3-366v
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 03:39:22 +0000
-Received: by mail-qk1-x747.google.com with SMTP id af79cd13be357-94c92342b0dso54708985a.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 19:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797305959; x=1797910759; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=;
-        b=H4zgo8Xrj+CjKT79oPtU0Ibvz2yfP4tlUQcBZynrn9eov8nmRlrOYDgGJ0Uv0/llVZ
-         HYlQdIadRqTeeM0FwNvec+cOkRR/3tg9aOXQh9w3pasaql8PsVO6eWAMYVvyqaUztfuV
-         hRojGIq+MMPVVsDnmPXOULqIJoWaQavOozp5vy7lhPLB9xBAaXYG/FHG1lehs2wBRVA5
-         n04J96KIPNdJmS6WddxGoUJrOY/tXrh4BYSJ8EZC+NNYQkPN/sKkpaKPp/2T0XhSbMFj
-         /YQLsmuk8CMbsAFIVderr/MAHbxuOQ0HL9U6K1SgQSrkl5NOrvcAd4y90Ion59rodqUY
-         8PeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797305959; x=1797910759;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=;
-        b=1BWLFvTU6rGxQSZnwXMprBMt0POjdahyZAApU0XsV9ESp7hz2Loaru6G+t/goqdTtP
-         5p5FVoT6a1RnqxaXNoK7jiSxx+T7PEb51LoKjSEN4YL1Qhh3SJYuphv3mkUodpxs+aQh
-         IEMSFTbULg/D+UGoEgH03pBTnij6a+wBDMi8qq8bGwy3dV1/SwDPiYJT5ya1NMV4Vefu
-         AoWm+PiYynhNS90JrotEV181c4omtDyRFn8BZfPznZoJ1DQALUVrJV7JsvX86Yfjc8Lc
-         sw6F3PlBUAQFnYffzEKu0ztD1bVThmgBZFgqgPZzae0B6FY41SA//xpS++pKUj7WPmcX
-         7PzA==
-X-Forwarded-Encrypted: i=1; AL+hErH016u1KmlWE3qCONKngMFS+oyUkpeZfcNnQGWJG7A0BguZX6dVo1cwR/GVsJUzA7iASLd1PZtYXOul9r9s3ULJ@lists.infradead.org
-X-Gm-Message-State: APuU4Z9P+ZMiZVysMwTIlyo0XbgR5NwbaxIqgUyo10l7utMbj1tgGvRc
-	g+0dH+G4mS0agztPgk+xIZsd/48Fx1+MYdY8xuPlewqR2kqlPX515Sra4kyck3AbJ0q+8qZpTq4
-	9ohTwuASg4A==
-X-Received: from qkpa26.prod.google.com ([2002:a05:620a:439a:b0:947:ae26:eb63])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:40c6:b0:94c:96be:5ae7
- with SMTP id af79cd13be357-94c96be5b5emr883335185a.15.1797305958674; Mon, 14
- Dec 2026 19:39:18 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:39:18 -0500
-In-Reply-To: <179694478159.3148.15097576649671764579@kernel.org>
+	Tue, 15 Dec 2026 03:44:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D26786140F;
+	Tue, 15 Dec 2026 03:44:15 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797306255;
+	b=iq5YBKhDAY6gzIYDIf92h8GgBu+VHfeDBGHsn4yrsU4QnH/hz8M8KwVnnnCKWXv6/IgH
+	 52kSt9Qnb907kJ2y9dHCNmxOXEXZNXRr6j/Hg7xTBTMYxDXcWw/JVQzH2laVZqP/sk6cr
+	 V7XiwSdHQwN2cXTXKB+tMyI4watWYiBH5gIHrluYSe5Hf2YQQdVSra4ZptjdQOl3ExX5z
+	 BAfHlY4FlUQyV83x2usGXdI5GFpmKPufvIayVRvpH6NspfQyulRACpK7fnlPtjyKbthpj
+	 Ksscei6YWCCijJqEB9rCdkTXrlxwmXPfAAjOsH4fTEtl4ytaG4n+P0pWcRDBCcoyCIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797306255;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9x5FEgsGxkAJMGJoQlOIeKvc4Bac/2ftfhmk0Uxyj88=;
+	b=BRLUALuYOP+Gg7u1hjbrgGou6OJA+try5AmQs67HxzWvTn/E/pEBR6KUenpA5Z3g/+Mc
+	 pVUzcM6vqHNF7KZsrYUAGzoPFGB0mIvISd0L5VrcqLc1nauXbuEuxiJ6lDNoIJyUIJx3C
+	 7M0FPweZrIXB34u2SB1RPqXLCft+5vDc2Do7picA/p3yKGsfuYgiwEM5tv/glNtl0NB+/
+	 iBmzh7BEAFeRQhBcd5lcdaVuc4S3gE3EUbZBDLSRTP70cCaxmq8N7P6lqOqO+FGjH0Gvq
+	 QbbmDNwZzQIoKt/qKlmWjkYl1BfNRVa2QFN5XwqE+woSdccXLV+8UmLsP5Se10gSKLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 176E41F01567;
+	Tue, 15 Dec 2026 03:44:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797306255;
+	bh=9x5FEgsGxkAJMGJoQlOIeKvc4Bac/2ftfhmk0Uxyj88=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=k1+wTzyhD5gahHr05o+lWoufKHsw26brtD61rFiNMnZFE+pM5k72w/M2F0T3rnffp
+	 jFCMFmGN6iLfn5uTSauVPVPKHZtyDglXtY2KpjE63CMeme21qV0AXWH1iacrwZg/kf
+	 0TbITYNLvI0jNWUC8lvou3AS0RbEsgdKvCpZnxTgmM3SkwnNPfg5zEFMZ22KXOrhSh
+	 zGK4JH62i5C/cX6tOTnWQMH70BE/eOmCUrtb+v9Cg6Vq9ckIbFyxnMi3kowpKRO8o1
+	 cm6BtOykMjkBAjkDRgI2KRLuAS2sj2O+60KgOgMi7GcBk7KZ5SPusiB9Heh/AnIFhW
+	 mGrTmlA03plvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 68FAA53F51;
+	Tue, 15 Dec 2026 03:44:14 +0000 (UTC)
+From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
+Date: Mon, 14 Dec 2026 19:44:09 -0800
+Subject: [PATCH] arm64: traps: release die_lock before oops_exit()
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <179694478159.3148.15097576649671764579@kernel.org>
-Message-ID: <willemb.150920da0d3@google.com>
-Subject: Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a timer
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, Anandu.Padinhare@electrifex.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org, mcoquelin.stm32@gmail.com, 
-	alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net, 
-	hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, 
-	rmk+kernel@armlinux.org.uk, cfsworks@gmail.com, nb@tipi-net.de, 
-	david.wu@rock-chips.com, lorenzo@kernel.org, contact@c127.dev, 
-	stable@vger.kernel.org
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_193920_839744_4C09455D 
-X-CRM114-Status: GOOD (  43.64  )
-X-Spam-Score: -9.5 (---------)
+Message-Id: <20261214-die_locks-v1-1-c73dc4f83c0c@tesla.com>
+X-B4-Tracking: v=1; b=H4sIAIi3IGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQ2MD3ZTM1Pic/OTsYt1UI0tLQ0PDlGSDRBMloPqCotS0zAqwWdGxEH5
+ xaVJWanIJyACl2loAnlVi6W0AAAA=
+X-Change-ID: 20261130-die_locks-e299111dc0a4
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Qiao Zhou <qiaozhou@asrmicro.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ Charlie Jenkins <charjenkins@tesla.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797306254; l=1791;
+ i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
+ bh=bC+w0ogkdz6HQMzuSAk/iDwJgR/VINeo84MBV7RfJe4=;
+ b=2YHRIxAgfh8PpBzYoI/QyA3Uk2y7X0X8kgfaQNvH6TBNPOHMXeN8vZDg3Guy3VtJX3cSt/5GO
+ sXiJBBIwp75ADugiZoggm02XENBnjpNk4d2k1YbhXP6+izhLAD2RjBO
+X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
+ pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
+X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
+ auth_id=1484
+X-Original-From: Charlie Jenkins <charjenkins@tesla.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,217 +110,70 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: charjenkins@tesla.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] net: stmmac: stmmac_rx_refill_timer() leaves RX DMA IRQ
->   unmasked
-> - [Low] Stable backport dependency not recorded.
->=20
-> --
->=20
-> net: stmmac: retry a failed RX refill from a timer
->=20
-> When a poll leaves at most STMMAC_RX_REFILL_THRESH slots with the DMA,
-> this patch arms a per-channel timer that schedules RX NAPI about 10 ms
-> later, so a page_pool refill that failed gets retried without an RX
-> interrupt. It also moves the dirty_rx check in stmmac_rx() so it runs
-> before the descriptor status is read. When the refill then succeeds,
-> stmmac_rx() returns the full budget so NAPI polls again.
->=20
-> Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
-> Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
->=20
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index 15c6fb5319650..b9fa2d65dc062 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
->=20
-> [ ... ]
->=20
-> > @@ -284,6 +315,10 @@ static void __stmmac_disable_all_queues(struct stm=
-mac_priv *priv)
-> >  		if (queue < tx_queues_cnt)
-> >  			napi_disable(&ch->tx_napi);
-> >  	}
-> > +
-> > +	/* With NAPI disabled no poll can re-arm the refill timers */
-> > +	for (queue =3D 0; queue < rx_queues_cnt; queue++)
-> > +		timer_delete_sync(&priv->channel[queue].rx_refill_timer);
-> >  }
->=20
-> [Severity: Low]
-> Should the applied commit message record the stable dependency on the
-> previous patch in the series?
->=20
-> stmmac_setup_tc_block_cb() calls __stmmac_disable_all_queues(), so a
-> cls_u32 or flower offload change now cancels a pending refill timer. Afte=
-r
-> that, only the poll loop added by "net: stmmac: poll RX after the tc bloc=
-k
-> callback re-enables NAPI" can re-arm it:
->=20
-> stmmac_setup_tc_block_cb() {
->     __stmmac_disable_all_queues(priv);
->     ...
->     stmmac_enable_all_queues(priv);
->     ...
->     local_bh_disable();
->     for (queue =3D 0; queue < priv->plat->rx_queues_to_use; queue++) {
->         ...
->             napi_schedule(&ch->rx_napi);
->     }
->     local_bh_enable();
-> }
->=20
-> Suppose a stable tree takes this patch without that one. A tc change
-> during memory pressure would then cancel the retry with nothing to re-arm
-> it. RX could stay stalled, which is the failure the commit message says
-> this patch fixes.
->=20
-> The applied message has a bare Cc: stable and a Fixes: tag for the initia=
-l
-> driver commit. The only mention of the other patch is this sentence:
->=20
->     With this patch and the previous one, receive came back by
->     itself in every run
->=20
-> The explicit dependency is only in the v3 changelog below the --- line,
-> and that changelog is dropped when the patch is applied. Could a
-> prerequisite note be added to the Cc: stable line, as described in
-> Documentation/process/stable-kernel-rules.rst?
->=20
-> There is a similar question for stmmac_rx(). The at_dirty change reworks
-> the dirty_rx check added by 0bb05e6adfa9 ("net: stmmac: Prevent NULL dere=
-f
-> when RX memory exhausted"). It also fixes the missed-frame behaviour that
-> commit introduced. Should 0bb05e6adfa9 also be named, either in a Fixes:
-> tag or as a stable prerequisite?
->=20
-> [ ... ]
->=20
-> > @@ -263,6 +265,35 @@ static void stmmac_verify_args(void)
-> >  		pr_warn("stmmac: module parameter 'flow_ctrl' is obsolete - please r=
-emove from your module configuration\n");
-> >  }
-> > =20
-> > +/* The RX DMA suspends once it has used all its buffers, and not every=
- core
-> > + * raises an interrupt that schedules RX NAPI when that happens, so a =
-refill
-> > + * that failed for lack of memory might never be retried. Retry it fro=
-m a
-> > + * timer when few slots are left with the DMA.
-> > + */
-> > +static bool stmmac_rx_refill_needed(struct stmmac_priv *priv, u32 queu=
-e)
-> > +{
-> > +	struct stmmac_rx_queue *rx_q =3D &priv->dma_conf.rx_queue[queue];
-> > +
-> > +	return CIRC_SPACE(rx_q->cur_rx, rx_q->dirty_rx,
-> > +			  priv->dma_conf.dma_rx_size) < STMMAC_RX_REFILL_THRESH;
-> > +}
-> > +
-> > +static void stmmac_rx_refill_timer_arm(struct stmmac_channel *ch)
-> > +{
-> > +	unsigned long expires =3D jiffies +
-> > +				msecs_to_jiffies(STMMAC_RX_REFILL_RETRY_MS);
-> > +
-> > +	if (!timer_pending(&ch->rx_refill_timer))
-> > +		mod_timer(&ch->rx_refill_timer, expires);
-> > +}
-> > +
-> > +static void stmmac_rx_refill_timer(struct timer_list *t)
-> > +{
-> > +	struct stmmac_channel *ch =3D timer_container_of(ch, t, rx_refill_tim=
-er);
-> > +
-> > +	napi_schedule(&ch->rx_napi);
-> > +}
-> > +
-> >  static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
-> >  {
-> >  	u8 rx_queues_cnt =3D priv->plat->rx_queues_to_use;
->=20
-> [Severity: Medium]
-> Does stmmac_rx_refill_timer() need to mask the RX DMA interrupt before
-> it schedules NAPI?
->=20
-> stmmac_napi_poll_rx() arms rx_refill_timer, then usually completes NAPI
-> and calls stmmac_enable_dma_irq() for the channel, so the RX interrupt
-> is unmasked by the time the timer fires. The callback then calls
-> napi_schedule() directly and leaves it unmasked. The two existing
-> places that schedule NAPI for a channel, stmmac_napi_check() and the
-> sibling stmmac_tx_timer(), mask the channel interrupt first:
->=20
->     if (likely(napi_schedule_prep(napi))) {
->         unsigned long flags;
->=20
->         spin_lock_irqsave(&ch->lock, flags);
->         stmmac_disable_dma_irq(priv, priv->ioaddr, ch->index, 0, 1);
->         spin_unlock_irqrestore(&ch->lock, flags);
->         __napi_schedule(napi);
->     }
->=20
-> With the interrupt left unmasked, the poll started by the timer runs
-> with RX interrupts live. If the refill now succeeds, stmmac_rx_refill()
-> restarts the RX DMA, and if the poll stopped at dirty_rx, stmmac_rx()
-> returns limit so NAPI stays scheduled. Each RX interrupt that arrives
-> meanwhile goes through stmmac_napi_check(), where napi_schedule_prep()
-> fails because NAPIF_STATE_SCHED is already set. That sets
-> NAPIF_STATE_MISSED and skips stmmac_disable_dma_irq(), so the mask is
-> never applied. When a poll finally completes under budget,
-> napi_complete_done() sees MISSED and reschedules, so the interrupt
-> stays unmasked across polls for as long as frames keep arriving.
->=20
-> On cores without RIWT (use_riwt =3D=3D 0), stmmac_rx_need_ic() sets IC on
-> every descriptor, so this is one hard interrupt per frame while NAPI
-> is already polling, which is the load NAPI masking exists to avoid.
-> It is not a stall, and it clears once traffic pauses long enough for a
-> poll to finish with no interrupt in between. But it lands in exactly
-> the recovery path this patch adds, under memory pressure with a burst
-> of traffic waiting.
->=20
-> Could the callback follow stmmac_tx_timer() instead, using
-> napi_schedule_prep(), then stmmac_disable_dma_irq(priv, priv->ioaddr,
-> ch->index, 1, 0) under ch->lock, then __napi_schedule()? That looks
-> safe against teardown too. napi_disable() leaves NAPIF_STATE_SCHED set
-> before timer_delete_sync() runs, so napi_schedule_prep() would fail
-> without touching the DMA registers.
->=20
-> --=20
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/MA0PR01MB9217FBE758C5792E5F413750FD572%40MA0PR01MB9217.INDPRD01.PROD.OU=
-TLOOK.COM
+From: Charlie Jenkins <charjenkins@tesla.com>
 
-Please address the Sashiko findings in v4: in patch 1/2, extend the
-catch-up loop to cover non-ZC tx_napi queues up to max(rx, tx) queues
-(and consider guarding the NAPI disable/enable/schedule sequence on
-netif_running()), and in both patch 1/2 and patch 2/2's
-stmmac_rx_refill_timer(), mask the channel DMA IRQ under ch->lock after
-napi_schedule_prep() before __napi_schedule() (matching
-stmmac_tx_timer()). Since we are at v7.4-rc6 and these are long-standing
-issues, please also target net-next for v4.
+die_lock serializes oops reporting so that concurrent oopses on
+different CPUs do not interleave their __die() output. Commit
+6f44a0bacb79 ("arm64: traps: disable irq in die()") extended the locked,
+IRQs-off region to cover the panic() calls, which also moved oops_exit()
+under die_lock.
+
+oops_exit() runs the kmsg dumpers. If one of them takes a synchronous
+exception, die() is re-entered on the same CPU and deadlocks on the
+die_lock it already holds, with IRQs disabled. The original oops is
+never dumped in this case.
+
+Nothing in oops_exit() needs die_lock.
+
+Drop die_lock after add_taint() and before oops_exit(), but keep IRQs
+disabled until the end of die() so that panic() is still called with
+IRQs off.
+
+Fixes: 6f44a0bacb79 ("arm64: traps: disable irq in die()")
+Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
+---
+ arch/arm64/kernel/traps.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
+index d6391ab20db38..409c99331e9c0 100644
+--- a/arch/arm64/kernel/traps.c
++++ b/arch/arm64/kernel/traps.c
+@@ -221,6 +221,7 @@ void die(const char *str, struct pt_regs *regs, long err)
+ 
+ 	bust_spinlocks(0);
+ 	add_taint(TAINT_DIE, LOCKDEP_NOW_UNRELIABLE);
++	raw_spin_unlock(&die_lock);
+ 	oops_exit();
+ 
+ 	if (in_interrupt())
+@@ -228,7 +229,7 @@ void die(const char *str, struct pt_regs *regs, long err)
+ 	if (panic_on_oops)
+ 		panic("%s: Fatal exception", str);
+ 
+-	raw_spin_unlock_irqrestore(&die_lock, flags);
++	local_irq_restore(flags);
+ 
+ 	if (ret != NOTIFY_STOP)
+ 		make_task_dead(SIGSEGV);
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261130-die_locks-e299111dc0a4
+
+Best regards,
+--  
+Charlie Jenkins <charjenkins@tesla.com>
+
 
 
