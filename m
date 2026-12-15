@@ -2,107 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73791606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 22:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BADD1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 22:33:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P1ZfE27/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpWCI+aZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ms/XlOVQ;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NPJq6PSq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yLEk/c38ja8pEenTdxrDLhoaU6H1TmO28bhQFtldXwU=; b=P1ZfE27/LKLcGTYD4imaz3jtyI
-	Glono+ddayaeUc+aLx6/qNns2KOod8stLNnRwqoRUkK8IyGNbU52fcMSteKm7Yd9+zrol7RL/idpy
-	PuX60rkRvU4fD6UrJK+6W4zvciLEk1zFCVGku99A9CdcFzWxWDmye/+s9SQBgUNDTxbYMxzQu2fRQ
-	iyfaDXzw1kH2CHxH4VIGINYhlojUdueyQznCov/WhyEVkrPwXaWoduFvFqbdDf4fywRRE6KVLl7RY
-	U0R70kAcdZZTmvjykSaz6XSIW8304Aj6k2PwjylpWwl1ClLdW0n5VkXsgLw5YiXrTIaXwA0K61mWk
-	tjarxJFA==;
+	bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=; b=ms/XlOVQG+fDjQ8SdqzXXBwYNE
+	eK+SzPN83BvteZXxdrPsUf7D/BhW/DUQtzBaOcuLxNnjMuaYebv75Ch4J4HB3mu5pWutf158moGGA
+	iKE5Of6hnbe37UTDyk1UWlK6su0xe1SaGyFvqmmFtOuhQIGlfyfb9hl2F0+0G00SylZSWFnrCw9X+
+	kYG1Ao2gb8WVIohpWnmTc7eGRIvtYVgUKDEbyeOimw80uBi+YyfO/k8zsJmgBh54c0reDb4rP/x5O
+	8iiOwSUv6mnWWwfNIpUPFRWwbXzuQhml1Tp5JqLo8bvh5eR/T5YYrDo2J7+QMqBhVT4TS4AcPkrV4
+	edMXtfCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdax8-0000000Bhvg-40xK;
-	Tue, 15 Dec 2026 22:25:00 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdb5T-0000000Bip8-34G2;
+	Tue, 15 Dec 2026 22:33:35 +0000
+Received: from mail-oo1-xc47.google.com ([2607:f8b0:4864:20::c47])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdax6-0000000Bhv3-3nBq
+	id 1xdb5P-0000000Bion-2pCT
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 22:24:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0E14E620A8;
-	Tue, 15 Dec 2026 22:24:56 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797373495;
-	b=vAJ9LSt/OpI2j75gmRzSNMifTxjAOaT0ztINVEzO55t59tJZkqItGRxaQYV0GW8GwGSi
-	 SFYE65UKu5RXhhWgjWMoXdei2i6Mf7Pgp4SJMYOPI4dmcn7GMXMcpTDjZgZEdrpe3PGXq
-	 8awb1UxTJkcoREeE3ytZt10r25PW1x96qjgDb6O7UXXwPdCDCkcgVr4+YKpctxjMXS5B/
-	 pZLZgxqJuQxsHMjXAfR8EUJJc9UwziBfDpp22KFe6JWYSE7FbX00B3m30D2MLvgrkUrw4
-	 p859zUo9oiLIpK/ixqPv77mMXWkOOWfpoRX28UmC68kMbves6UXuaKYKnN/1r+b7hUg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797373495;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yLEk/c38ja8pEenTdxrDLhoaU6H1TmO28bhQFtldXwU=;
-	b=nLMRo81Yc0i4xn05uKvTh0FE5ybEfikVhNFY7SeVtPVpSqrCtLrFK4jAjfJc6Qb4KDW7
-	 aACtwV78gzrXCzuk91RPpRlfo+DBajOnXg8Zzcx8M2fIPVK38g983teYEPIq+H1bPoIVC
-	 UqTyQ/uBEA2ja5aE8CMm2WM8zGMigQebLyLNacDwPL62j4i3A+FUFuRfxi3IBDGpZ4snq
-	 X6Xjd8bx3TigU5a4cQnCT+TbOSPm7ANtxr1d8OM+NzP+gz6u2sUgqh7XGsOWztF/h/UAp
-	 iQqKtjCUcZlrXaQcE8IqkunSqbcDKZXLdm/YLi80tz6o55d+lIlI9FTM5LTs+Nx0/Fg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3D7201F01567;
-	Tue, 15 Dec 2026 22:24:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373495;
-	bh=yLEk/c38ja8pEenTdxrDLhoaU6H1TmO28bhQFtldXwU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GpWCI+aZLVlgJI8WIJsFvhSduH0Ohgfehj/bvAOpbmeLu7Ap+DXs72RxDMSpHAmv1
-	 jaVnDiTn1o9+z5eC82fa1JD1vZ3Lg2GDROUqdhwPX0pdMxNCVTck4wChO9ShzOIcsZ
-	 Ebz5wAhb4kZLdDRYNA2sUasj9T4EBPElgmSQx1Dpz7nvkPL00phIFwjA7Bls7OzfAG
-	 HWP3mYzxQM88xlFEJPO9MWvhCSQbViOo5stulUNn7h8b4rCDHHsOGhtJFpDQcE+kya
-	 xiCnI+uwqfF2MPk3lpolf/t3paIwXaY70k1AXjeX3rszVcYW372MeEZ0DrGsuNq2Gk
-	 avf2WyKqxN8aw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B004854398;
-	Tue, 15 Dec 2026 22:24:54 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 16:24:55 -0600
-Subject: [PATCH net] net: thunderx: Free the RBDR page cache array on
- teardown
+	Tue, 15 Dec 2026 22:33:34 +0000
+Received: by mail-oo1-xc47.google.com with SMTP id 006d021491bc7-71acf48ae14so1674886eaf.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 14:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797374010; x=1797978810; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=NPJq6PSqPrAs2LDNMP1me6kMw58uF3W905ZS9sPkz0VIl7Q2i/f97FQMZFpkpYS8ZP
+         KR3MCWVFpO7WHeII4alUzSu4om8G5QELd66M36IixBMXiX8PkI5NN9Tj+0mg9l9jbcuj
+         e7wzNz6lWY1lyAe+JqqRFfPPp5oKVQV9XUhzTCT8TMTy6DMJCFRjNJ0eSqZH3FRecI8B
+         WAqhOUHlrkd8gX50NbZt6vbaEJDfqYrn4PlPrW5TcpLGbow6hMiy7o23HJKhl+OhKFhK
+         kIlGfkwQsLUOVdeR9SYI6kH3cgez/s3RI7q3l/XKQFsb8myggrD71Q09umP8qZ3IyiSd
+         m+Qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797374010; x=1797978810;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=tuxq/7VvbdjW4NQi2EcDLodkOWVoBqYBqnvt9K4VUBUexTDKdNeFUeCaWRvymrUdI5
+         jY8Zm/qbWPiyz30DiiowcuXJ5DLtJas4VmWg5D5W4SHw9ydZfrBesVOODhz0XdcEX80O
+         BmCgCCt9UIzeA0G8cJySNtdgu0RuFUT6EpEkdQFR9iM48JBPVVWU8aDymIVmFLc74R/k
+         KgS9jhvhPqHfjf4cr2eACuAjQ0T/WNOZpDG77GJPG8psjek/s/azqLuMGVTPJmAAGFjH
+         kD0qxrF5ArEtqCBNDP6p1dUmvI1DcydymHVOxlzPgXUaku8XwGRNCBCfraL9kBYK6n0k
+         li9Q==
+X-Forwarded-Encrypted: i=1; AL+hErE8s3RbHP87koSMNdTlb1w1xHQ4gNSV/xD0OHKIqKoFXl9ftNffdE+a55M6hVfdHu7ZTI/Rx6GuS/xOSy111z1X@lists.infradead.org
+X-Gm-Message-State: AB4q+uF5EMlVGatxqfZP+bvmXb90w2PDIZhWiNsnYxH+rbJIBG2owFr4
+	Q0ieqA6aGrv5xZxPcfi9yB8sqOhROU+c2efeduggOs6I97AQqMIocQ6fTtxdFcCjRGeL+mBI3xg
+	5wg4p9I2v+8OFFNgt2zRBrng41w==
+X-Received: from iloo16-n2.prod.google.com ([2002:a05:6e02:6110:20b0:550:139c:f3a2])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:55d8:10b0:709:f34e:e466 with SMTP id 006d021491bc7-71f6e9ce4admr449846eaf.88.1797374009723;
+ Tue, 15 Dec 2026 14:33:29 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:33:29 +0000
+In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-kbug-l3390-v1-1-b5ef623e80df@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADa+IWsC/yWMQQqDMBQFryJvbcAkKMSrFBfq/+rXEkuipSDe3
- ViXMzBzIHIQjqizA4G/EmX1CXSeoZ9aP7ISSgxTmEobXaql20f1ttYVikjbksg5Ry1S8Ak8yO8
- /e8HzhuaRce9m7rd7g/O8AMfBU9BzAAAA
-X-Change-ID: 20261215-kbug-l3390-dd135dd999da
-To: Sunil Goutham <sgoutham@marvell.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797373494; l=1466;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=6rXwpHSJtaIEUxhCLCm9dEU82z9J6Z8shnPZSPHZYWI=;
- b=FOq307CFepQLd7jsJcpqZyF7Dy2+KwjbGf5OoOqHckAFzqq/cauUpsVBu2QyJclXWqVtuXGhK
- 4QpClhtgtYIA9w9V/X62apRCS9EfesO7xhrSWgC/E+1Hfc1gi40cqGQ
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261211182238.2460233-1-coltonlewis@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215223329.2819879-1-coltonlewis@google.com>
+Subject: Re: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Russell King <linux@armlinux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_143331_745857_DF5DD583 
+X-CRM114-Status: UNSURE (   8.04  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,59 +100,24 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: zzjas98@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zijie Zhao <zzjas98@gmail.com>
+I see Sashiko got a pickiness upgrade. I went through its v11 findings
+and found several real fixes for v12, including FEAT_PMUv3_ICNTR
+isolation, downgraded guest PMUVer trapping, ACPI hotplug cpumask
+handling, perf ctx_time_freeze, dynamic HDFGWTR trapping for untrapped
+PMINTEN/PMCR_EL0 with pending overflows, and hot-path overhead
+reductions. The FGT indirect-access and HPMD warnings are false
+positives, and the emulated PMU HCCD reload item is pre-existing.
 
-nicvf_init_rbdr() allocates rbdr->pgcache each time the queue set is
-enabled, but nicvf_free_rbdr() only drops the page references held in
-it and never frees the array, so it leaks on every RBDR teardown. Free
-it in nicvf_free_rbdr().
+I will queue these fixes for v12.
 
-Found by a static analysis tool.
-
-Fixes: 5836b4429777 ("net: thunderx: Support for page recycling")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/ethernet/cavium/thunder/nicvf_queues.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/net/ethernet/cavium/thunder/nicvf_queues.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-index 3ffa672ca29f..8ebfe0395c38 100644
---- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-+++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-@@ -369,6 +369,7 @@ static void nicvf_free_rbdr(struct nicvf *nic, struct rbdr *rbdr)
- 		}
- 		head++;
- 	}
-+	kfree(rbdr->pgcache);
- 
- 	/* Free RBDR ring */
- 	nicvf_free_q_desc_mem(nic, &rbdr->dmem);
-
----
-base-commit: a6beb9999c18f98613e49465ff52132969d5f5e1
-change-id: 20261215-kbug-l3390-dd135dd999da
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
-
+-- Colton
 
