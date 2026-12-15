@@ -2,52 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECABB60A2628
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6818760A382A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tTH0Yz9s;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Et2bUZr/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jpijV2zP;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kYRMbt7o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hiYBjCjArpzFgK70PoEzJFOkmbS4lpGeVrHK7K4QBAY=; b=tTH0Yz9sVtJMLo
-	CyH2eXNxzLBThz7kYAIpH/ez0MWsBLLLA2iN8/hg2IcogdfSzGpgoVCmem7EQPMb/35c+/CwiWWcx
-	LC6mOUmZHhXPKYetCOV9b8bpL97+SJc6g12f1SLu4B4s0XOD4QpQd2QCtyk0WhWhuR2rK6WgXQ4nG
-	oKS7NSxlGcQcRL2btRwWCU+GMpZURBwqzYCPVxj9IzdZoJ/DcvriODP+NN54MA/TTAdurMFs+o0Fk
-	afsXNTgtLYQtEyaXfVAOJy2rY5qGb6NGZt3n2VrhZS0hapqOioeCexLP3+g/tx1rd3ZrnF4k45hzT
-	JsHxJ/Z5y+gStAD17zfg==;
+	List-Owner; bh=t1IhFYGRiq33J3v6omv2orgmZ0MNLGWwX2Y0AazuhrU=; b=jpijV2zPGqg7Gc
+	Ww06Q8JOHJOoGj+LCc0jnT8oxLOCchUu47jCDcjGvPSXvYMjYcoRYpSIyZGwTxwcPg9XkgHgPX4b0
+	Wegnh8stEb6+VZ9LEWMjDyhD70GWC3EAk4fcCKBv5rzK6CP//4HL/Uj7hpOTJAlNOzoV2nltZaqYr
+	UXHqlLVkGIA8MSK5XCSUgUenCY6xar06u55JO8DQ6Ae/EIuDHfGrbUgsUtwv6NBm38r/1Z4gMTVPC
+	BWkD1InkpOzdOhBkNQXHfaPdK5ZYFxrJ2J9/WRD/XV1wJiL3qjuJOlwsygF8VNLL2zexCIpySMlGO
+	/F3JvUKI/Ij2YiiWxLeQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSZf-0000000AdnC-2pbf;
-	Tue, 15 Dec 2026 13:28:11 +0000
+	id 1xdSZi-0000000AdtI-3MRN;
+	Tue, 15 Dec 2026 13:28:14 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSZP-0000000AdaO-0CSN
+	id 1xdSZa-0000000Adj0-04At
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 13:27:57 +0000
+	Tue, 15 Dec 2026 13:28:08 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 781FD497;
-	Tue, 15 Dec 2026 05:27:51 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 489D4497;
+	Tue, 15 Dec 2026 05:28:02 -0800 (PST)
 Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C0B9B3F632;
-	Tue, 15 Dec 2026 05:27:51 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 875B03F8C6;
+	Tue, 15 Dec 2026 05:28:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797341274; bh=slN2JXMHBSLC+PGa3568y3VUHMRbuj6aFVptBXMtU8w=;
+	t=1797341284; bh=ADfTKjcsLR4khY1VrnQe49zEFgJBOxuOzaaQXpfYQak=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Et2bUZr/6q0bGoDrO7ADWa378xJ4JoW/Pb0T7NHV4q2wHkW0P4kQ3gMi+AXXieLB7
-	 bSZESiarum5QESlaYo1Grpp9wMWv3+Z6U+61dP1LvWqFjqlLKZ2OtCYOjN5V+lMVm4
-	 pk0V6Ly0s0xv9U165w41IQwqKyZJdF1SKuNc2ggI=
+	b=kYRMbt7oaKtJ9z/sNFJVSTwDdWTsl68Q8trmpKTRLFMZYKbjwSfW2p2QI6yaUiI7i
+	 cAdwnV0CFsB3ef4faAryMIhN2mrbgTsIFyqsbXCqcxHXMGIB68NYWwRj+GV1EVfgsS
+	 pzeH3YCF8p7nOUARbbVLPNh1xHEmQ/WRMbTdKuYM=
 From: Anthony McGivern <anthony.mcgivern@arm.com>
-Date: Tue, 15 Dec 2026 13:26:14 +0000
-Subject: [PATCH v2 06/23] media: mali-c720: Add hardware discovery support
+Date: Tue, 15 Dec 2026 13:26:18 +0000
+Subject: [PATCH v2 10/23] media: mali-c720: Add full-resolution output
+ subdevice
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-initial-upstream-candidate-v2-6-b8bde344bd84@arm.com>
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-10-b8bde344bd84@arm.com>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
@@ -65,16 +66,16 @@ Cc: Anthony McGivern <anthony.mcgivern@arm.com>,
  Conor Dooley <conor+dt@kernel.org>, 
  Anthony McGivern <Anthony.McGivern@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=49859;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=49009;
  i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
- bh=V8N8pp7w2I4GJpJNbE1ldVrJnBqxJa6cTN/MSUZ65PI=;
- b=AHVhH4p4+l6khsixpUe1THZQnvVjarzrVmt4G08dBi38ceLfaPtxs5C7cMqiLKxs7NfVMO2Px
- Eb+DBuEnyGyAMrWNM8KAkNkUOUrecMiu4mFGhdK8Hoziv/h5caPaYXS
+ bh=5ANG5poSLAjcbZ1OVBDgIVntk09kpP0HBdIb5KiJ4bo=;
+ b=iK5p5a1hPZzOsFp6XjPoHAGXaa2MPhR8kV4cXeF0n528slbOtSSzFEv4LMhWWR4euOES16zOk
+ Tj8HWe0hrjgAdLPywR9o3gnA6zk6XhStFDP7i6mor47E1lPLUVADSWJ
 X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
  pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_052755_300421_80EE0B15 
-X-CRM114-Status: GOOD (  14.13  )
+X-CRM114-CacheID: sfid-20261215_052806_260941_388788E3 
+X-CRM114-Status: GOOD (  16.75  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -96,47 +97,119 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-The Mali-C720 can be configured at synthesis time with different
-pipelines and processing modules. Its discovery table describes the
-resulting hardware configuration.
+Add the full-resolution output 0 (FR0) subdevice with RGB and YUV source
+pads. It is currently connected to the human vision (HV) pipeline.
+Support for additional full-resolution output pipelines and connections
+to the computer vision (CV) pipeline will be added in the future.
 
-Parse and validate this table during probe, cache its records and
-provide helpers to locate pipelines, modules, register addresses and
-memory tables.
+Configure scaling through the sink-pad compose rectangle, followed by
+cropping on the source pads. Both outputs share the scaling and crop
+configuration.
+
+Provide default scaler coefficients and YUV output formatter settings.
 
 Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
 ---
- .../platform/arm/mali-c720/mali-c720-common.h      |    2 +
- .../platform/arm/mali-c720/mali-c720-discovery.c   | 1172 ++++++++++++++++++++
- .../platform/arm/mali-c720/mali-c720-discovery.h   |  212 ++++
- 3 files changed, 1386 insertions(+)
+ .../platform/arm/mali-c720/mali-c720-common.h      |   53 +
+ .../platform/arm/mali-c720/mali-c720-fr-pipe.c     | 1180 ++++++++++++++++++++
+ 2 files changed, 1233 insertions(+)
 
 diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-common.h b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-index 4f8e2918937c1ca212a11ccc6c4a0edb72dca72c..3efbf7572e5015a57124b6f623ba5e1d757bf22a 100644
+index 1037949d45e4eb8520254cd9addcbfce45def92d..ca7e04ef27a6ae3c4b41144de579c668255bfcaa 100644
 --- a/drivers/media/platform/arm/mali-c720/mali-c720-common.h
 +++ b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-@@ -14,6 +14,7 @@
- #include <linux/spinlock.h>
- #include <linux/videodev2.h>
+@@ -31,11 +31,15 @@
  
-+#include "mali-c720-discovery.h"
- #include "mali-c720-formats.h"
- #include "mali-c720-id.h"
- #include "mali-c720-register-access.h"
-@@ -50,6 +51,7 @@ struct mali_c720 {
+ #define MALI_C720_MIN_INPUT_WIDTH	256
+ #define MALI_C720_MIN_INPUT_HEIGHT	256
++#define MALI_C720_MIN_OUTPUT_WIDTH	64
++#define MALI_C720_MIN_OUTPUT_HEIGHT	64
+ #define MALI_C720_MAX_WIDTH		8192
+ #define MALI_C720_MAX_HEIGHT		4608
+ #define MALI_C720_DEFAULT_WIDTH		1920
+ #define MALI_C720_DEFAULT_HEIGHT	1080
  
- 	struct mali_c720_registers registers;
++#define MALI_C720_MAX_DOWNSCALE_RATIO	0xffffff /* Q4.20 */
++
+ #define MALI_C720_FRAME_TIMESTAMP_COUNT	256
  
-+	struct mali_c720_discovery discovery;
- 	const struct mali_c720_hw_version *hw_version;
+ struct mali_c720_subdev {
+@@ -93,6 +97,48 @@ struct mali_c720_vision_pipe {
+ 	struct media_pad pads[MALI_C720_VISION_PIPE_NUM_PADS];
  };
  
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-discovery.c b/drivers/media/platform/arm/mali-c720/mali-c720-discovery.c
++enum mali_c720_fr_pipe_pads {
++	MALI_C720_FR_PIPE_PAD_SINK_VIDEO,
++	MALI_C720_FR_PIPE_PAD_SOURCE_RGB,
++	MALI_C720_FR_PIPE_PAD_SOURCE_YUV,
++	MALI_C720_FR_PIPE_NUM_PADS,
++};
++
++struct mali_c720_crop_config {
++	u32 start_x;
++	u32 start_y;
++	u32 size_x;
++	u32 size_y;
++	bool bypass;
++};
++
++struct mali_c720_fr_resizer_config {
++	struct mali_c720_crop_config crop;
++	u32 hfilt_tincr;
++	u32 vfilt_tincr;
++	unsigned int hbank;
++	unsigned int vbank;
++	bool hfilt_enable;
++	bool vfilt_enable;
++};
++
++struct mali_c720_fr_pipe {
++	struct mali_c720_subdev mdev;
++	struct media_pad pads[MALI_C720_FR_PIPE_NUM_PADS];
++	struct media_pad *remote_src;
++	u32 crop_base;
++	u32 scaler_base;
++	u32 scaler_hmem_base;
++	u32 scaler_vmem_base;
++	u32 output_formatter_base;
++
++	/* Protect resizer_config, resizer_updated and enabled_crops. */
++	spinlock_t resizer_lock;
++	struct mali_c720_fr_resizer_config resizer_config;
++	bool resizer_updated;
++	unsigned long enabled_crops;
++};
++
+ enum mali_c720_cap_devs {
+ 	MALI_C720_CAP_DEV_FR0_RGB,
+ 	MALI_C720_CAP_DEV_FR0_YUV,
+@@ -152,6 +198,7 @@ struct mali_c720 {
+ 	struct mali_c720_input input;
+ 	struct mali_c720_isp isp;
+ 	struct mali_c720_vision_pipe vision_pipe;
++	struct mali_c720_fr_pipe fr_pipe;
+ 
+ 	struct mali_c720_registers registers;
+ 	u8 *default_regs;
+@@ -185,6 +232,12 @@ int mali_c720_register_vision_pipe(struct mali_c720 *mali_c720);
+ void mali_c720_unregister_vision_pipe(struct mali_c720 *mali_c720);
+ void mali_c720_cleanup_vision_pipe(struct mali_c720 *mali_c720);
+ 
++int mali_c720_register_fr_pipe(struct mali_c720 *mali_c720);
++void mali_c720_unregister_fr_pipe(struct mali_c720 *mali_c720);
++void mali_c720_cleanup_fr_pipe(struct mali_c720 *mali_c720);
++
++void mali_c720_fr_pipe_apply_resizer_config(struct mali_c720_fr_pipe *pipe);
++
+ void mali_c720_isp_queue_event_sof(struct mali_c720 *mali_c720, u32 sequence);
+ 
+ #endif /* MALI_C720_COMMON_H */
+diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-fr-pipe.c b/drivers/media/platform/arm/mali-c720/mali-c720-fr-pipe.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..19d88481763092b5a8d8b8de58cb56f5bdacaaaf
+index 0000000000000000000000000000000000000000..50935bf69a9d01b26b69e43f1626749713c24c11
 --- /dev/null
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-discovery.c
-@@ -0,0 +1,1172 @@
++++ b/drivers/media/platform/arm/mali-c720/mali-c720-fr-pipe.c
+@@ -0,0 +1,1180 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * ARM Mali-C720 ISP Driver - Image signal processor
@@ -144,1389 +217,1179 @@ index 0000000000000000000000000000000000000000..19d88481763092b5a8d8b8de58cb56f5
 + * Copyright (C) 2026 Arm Ltd
 + */
 +
-+#include <linux/bitfield.h>
 +#include <linux/bitops.h>
-+#include <linux/crc-itu-t.h>
-+#include <linux/dev_printk.h>
-+#include <linux/kernel.h>
-+#include <linux/slab.h>
++#include <linux/math.h>
++#include <linux/minmax.h>
 +#include <linux/string.h>
++
++#include <media/media-entity.h>
++#include <media/v4l2-common.h>
++#include <media/v4l2-rect.h>
 +
 +#include "mali-c720-common.h"
 +
-+#define CAPABILITY_DISCOVERY_HEADER_OFFSET		0x0
++#define MALI_C720_SCALER_FACTOR		BIT(20)
 +
-+#define MALI_C720_DISC_V1_FIELD_ID_MASK			GENMASK(7, 0)
-+#define MALI_C720_DISC_V1_LIST_VERSION_MASK		GENMASK(11, 8)
-+#define MALI_C720_DISC_V1_LIST_DESC_COUNT_MASK		GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_SUBPIPE_INSTANCE_MASK		GENMASK(10, 8)
-+#define MALI_C720_DISC_V1_SUBPIPE_TYPE_MASK		GENMASK(15, 11)
-+#define MALI_C720_DISC_V1_SUBPIPE_DESC_COUNT_MASK	GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_MODULE_INSTANCE_MASK		GENMASK(10, 8)
-+#define MALI_C720_DISC_V1_MODULE_REMOVED_MASK		BIT(14)
-+#define MALI_C720_DISC_V1_MODULE_OFFSET_MASK		GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_MEMORY_TABLE_ID_MASK		GENMASK(9, 8)
-+#define MALI_C720_DISC_V1_MEMORY_SIZE_MASK		GENMASK(13, 10)
-+#define MALI_C720_DISC_V1_MEMORY_SCALAR_SUFFIX_MASK	BIT(14)
-+#define MALI_C720_DISC_V1_MEMORY_OFFSET_MASK		GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_PARAM_ID_MASK			GENMASK(15, 8)
-+#define MALI_C720_DISC_V1_PARAM_VALUE_MASK		GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_VERSION_PATCH_MASK		GENMASK(15, 8)
-+#define MALI_C720_DISC_V1_VERSION_MINOR_MASK		GENMASK(23, 16)
-+#define MALI_C720_DISC_V1_VERSION_MAJOR_MASK		GENMASK(31, 24)
-+#define MALI_C720_DISC_V1_FOOTER_CRC_MASK		GENMASK(31, 16)
++#define MALI_C720_RSZ_COEFS_BANKS	8
++#define MALI_C720_RSZ_COEFS_ENTRIES	64
 +
-+#define MALI_C720_DISC_V1_FIELD_LIST_HEADER		0xf0
-+#define MALI_C720_DISC_V1_FIELD_SUBPIPE_HEADER		0xf1
-+#define MALI_C720_DISC_V1_FIELD_SUBPIPE_FOOTER		0xf2
-+#define MALI_C720_DISC_V1_FIELD_EXT_MEMORY		0xf8
-+#define MALI_C720_DISC_V1_FIELD_EXT_VERSION		0xf9
-+#define MALI_C720_DISC_V1_FIELD_EXT_PARAMETER		0xfa
-+#define MALI_C720_DISC_V1_FIELD_LIST_FOOTER		0xff
++/* Set initial phase as 0.5 in Q4.20, for the best image quality */
++#define MALI_C720_SCALER_START_PHASE	0x80000
 +
-+enum mali_c720_disc_v1_subpipe_id {
-+	MALI_C720_DISC_V1_SUBPIPE_ID_INPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_HV,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_CV,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_RAW_OUTPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_FR_OUTPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_PYR_OUTPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_FOV_OUTPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_STATS,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_TPG,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_MAX,
-+};
-+
-+enum mali_c720_disc_v1_module_id {
-+	MALI_C720_DISC_V1_MODULE_ID_CM_FULL = 0x00,
-+	MALI_C720_DISC_V1_MODULE_ID_GLOBAL_ISP_CONTROL = 0x01,
-+	MALI_C720_DISC_V1_MODULE_ID_INTERRUPT_CONTROLLER = 0x02,
-+	MALI_C720_DISC_V1_MODULE_ID_FAULT_COLLECTOR = 0x03,
-+	MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL = 0x04,
-+	MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL = 0x05,
-+	MALI_C720_DISC_V1_MODULE_ID_MODULE_CG_CONTROL = 0x06,
-+	MALI_C720_DISC_V1_MODULE_ID_CM_CONTROL = 0x0f,
-+	MALI_C720_DISC_V1_MODULE_ID_CM_SLOT_LOADABLE = 0x10,
-+	MALI_C720_DISC_V1_MODULE_ID_PIPELINE_GLOBAL_CONTROL = 0x12,
-+	MALI_C720_DISC_V1_MODULE_ID_DIGITAL_GAIN = 0x18,
-+	MALI_C720_DISC_V1_MODULE_ID_GAIN_AND_OFFSET = 0x19,
-+	MALI_C720_DISC_V1_MODULE_ID_BLACK_LEVEL = 0x1c,
-+	MALI_C720_DISC_V1_MODULE_ID_WB_GAIN = 0x1d,
-+	MALI_C720_DISC_V1_MODULE_ID_OFFSET = 0x1e,
-+	MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RAW = 0x20,
-+	MALI_C720_DISC_V1_MODULE_ID_SQUARE_RAW = 0x21,
-+	MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RGB = 0x24,
-+	MALI_C720_DISC_V1_MODULE_ID_SQUARE_RGB = 0x25,
-+	MALI_C720_DISC_V1_MODULE_ID_DECOMPANDER = 0x28,
-+	MALI_C720_DISC_V1_MODULE_ID_FRAME_STITCHING = 0x29,
-+	MALI_C720_DISC_V1_MODULE_ID_DEFECT_PIXEL = 0x30,
-+	MALI_C720_DISC_V1_MODULE_ID_RGBIR_REMOSAIC = 0x31,
-+	MALI_C720_DISC_V1_MODULE_ID_CA_CORRECTION = 0x32,
-+	MALI_C720_DISC_V1_MODULE_ID_TEMPER = 0x33,
-+	MALI_C720_DISC_V1_MODULE_ID_SINTER = 0x34,
-+	MALI_C720_DISC_V1_MODULE_ID_SMART_SHADING = 0x40,
-+	MALI_C720_DISC_V1_MODULE_ID_RAW_TO_INTENSITY = 0x41,
-+	MALI_C720_DISC_V1_MODULE_ID_DEHAZE = 0x42,
-+	MALI_C720_DISC_V1_MODULE_ID_IRIDIX = 0x43,
-+	MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_STD = 0x44,
-+	MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_DFD = 0x45,
-+	MALI_C720_DISC_V1_MODULE_ID_PURPLE_FRINGE = 0x46,
-+	MALI_C720_DISC_V1_MODULE_ID_CCM = 0x47,
-+	MALI_C720_DISC_V1_MODULE_ID_CNR = 0x48,
-+	MALI_C720_DISC_V1_MODULE_ID_SCALER_RGB = 0x50,
-+	MALI_C720_DISC_V1_MODULE_ID_SCALER_RAW = 0x51,
-+	MALI_C720_DISC_V1_MODULE_ID_CROP = 0x54,
-+	MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RGB = 0x58,
-+	MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RAW = 0x59,
-+	MALI_C720_DISC_V1_MODULE_ID_GAMMA = 0x5c,
-+	MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RGB = 0x5d,
-+	MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RAW = 0x5e,
-+	MALI_C720_DISC_V1_MODULE_ID_OUTPUT_FORMATTER = 0x60,
-+	MALI_C720_DISC_V1_MODULE_ID_OUTPUT_MULTIPLEXER = 0x61,
-+	MALI_C720_DISC_V1_MODULE_ID_GAUSSIAN_PYRAMID = 0x62,
-+	MALI_C720_DISC_V1_MODULE_ID_RAW_STREAM_PACKER = 0x63,
-+	MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_MULTI = 0x67,
-+	MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_SINGLE = 0x68,
-+	MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_RGB_SINGLE = 0x69,
-+	MALI_C720_DISC_V1_MODULE_ID_FGM = 0x6a,
-+	MALI_C720_DISC_V1_MODULE_ID_FBIST_BRIDGE = 0x6b,
-+	MALI_C720_DISC_V1_MODULE_ID_PIPELINE_CRC = 0x6c,
-+	MALI_C720_DISC_V1_MODULE_ID_INPUT_CRC = 0x6d,
-+	MALI_C720_DISC_V1_MODULE_ID_INTENSITY_STATS = 0x70,
-+	MALI_C720_DISC_V1_MODULE_ID_HISTOGRAM_STATS = 0x71,
-+	MALI_C720_DISC_V1_MODULE_ID_COLOR_STATS = 0x72,
-+	MALI_C720_DISC_V1_MODULE_ID_AUTO_FOCUS_STATS = 0x73,
-+};
-+
-+enum mali_c720_disc_v1_table_ca_correction_id {
-+	MALI_C720_DISC_V1_TABLE_CA_CORRECTION_COORD_MEM_ID = 0,
-+	MALI_C720_DISC_V1_TABLE_CA_CORRECTION_FILTER_MEM_ID,
-+	MALI_C720_DISC_V1_TABLE_CA_CORRECTION_MAX_ID,
-+};
-+
-+enum mali_c720_disc_v1_table_smart_shading_id {
-+	MALI_C720_DISC_V1_TABLE_SMART_SHADING_MEM_ID = 0,
-+	MALI_C720_DISC_V1_TABLE_SMART_SHADING_MAX_ID,
-+};
-+
-+enum mali_c720_disc_v1_table_dehaze_id {
-+	MALI_C720_DISC_V1_TABLE_DEHAZE_MEM_ID = 0,
-+	MALI_C720_DISC_V1_TABLE_DEHAZE_MAX_ID,
-+};
-+
-+enum mali_c720_disc_v1_table_scaler_rgb_id {
-+	MALI_C720_DISC_V1_TABLE_SCALER_RGB_H_MEM_ID = 0,
-+	MALI_C720_DISC_V1_TABLE_SCALER_RGB_V_MEM_ID,
-+	MALI_C720_DISC_V1_TABLE_SCALER_RGB_MAX_ID,
-+};
-+
-+struct mali_c720_disc_v1_subpipe_header {
-+	u16 desc_count;
-+	u8 type;
-+	u8 instance_id;
-+};
-+
-+static u8 mali_c720_discovery_field_id(u32 record)
-+{
-+	return (u8)FIELD_GET(MALI_C720_DISC_V1_FIELD_ID_MASK, record);
-+}
-+
-+static bool mali_c720_discovery_is_module_id(u8 field_id)
-+{
-+	switch (field_id) {
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_FULL:
-+	case MALI_C720_DISC_V1_MODULE_ID_GLOBAL_ISP_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_INTERRUPT_CONTROLLER:
-+	case MALI_C720_DISC_V1_MODULE_ID_FAULT_COLLECTOR:
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_CG_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_SLOT_LOADABLE:
-+	case MALI_C720_DISC_V1_MODULE_ID_PIPELINE_GLOBAL_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_DIGITAL_GAIN:
-+	case MALI_C720_DISC_V1_MODULE_ID_GAIN_AND_OFFSET:
-+	case MALI_C720_DISC_V1_MODULE_ID_BLACK_LEVEL:
-+	case MALI_C720_DISC_V1_MODULE_ID_WB_GAIN:
-+	case MALI_C720_DISC_V1_MODULE_ID_OFFSET:
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_DECOMPANDER:
-+	case MALI_C720_DISC_V1_MODULE_ID_FRAME_STITCHING:
-+	case MALI_C720_DISC_V1_MODULE_ID_DEFECT_PIXEL:
-+	case MALI_C720_DISC_V1_MODULE_ID_RGBIR_REMOSAIC:
-+	case MALI_C720_DISC_V1_MODULE_ID_CA_CORRECTION:
-+	case MALI_C720_DISC_V1_MODULE_ID_TEMPER:
-+	case MALI_C720_DISC_V1_MODULE_ID_SINTER:
-+	case MALI_C720_DISC_V1_MODULE_ID_SMART_SHADING:
-+	case MALI_C720_DISC_V1_MODULE_ID_RAW_TO_INTENSITY:
-+	case MALI_C720_DISC_V1_MODULE_ID_DEHAZE:
-+	case MALI_C720_DISC_V1_MODULE_ID_IRIDIX:
-+	case MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_STD:
-+	case MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_DFD:
-+	case MALI_C720_DISC_V1_MODULE_ID_PURPLE_FRINGE:
-+	case MALI_C720_DISC_V1_MODULE_ID_CCM:
-+	case MALI_C720_DISC_V1_MODULE_ID_CNR:
-+	case MALI_C720_DISC_V1_MODULE_ID_SCALER_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_SCALER_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_CROP:
-+	case MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_GAMMA:
-+	case MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_OUTPUT_FORMATTER:
-+	case MALI_C720_DISC_V1_MODULE_ID_OUTPUT_MULTIPLEXER:
-+	case MALI_C720_DISC_V1_MODULE_ID_GAUSSIAN_PYRAMID:
-+	case MALI_C720_DISC_V1_MODULE_ID_RAW_STREAM_PACKER:
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_MULTI:
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_SINGLE:
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_RGB_SINGLE:
-+	case MALI_C720_DISC_V1_MODULE_ID_FGM:
-+	case MALI_C720_DISC_V1_MODULE_ID_FBIST_BRIDGE:
-+	case MALI_C720_DISC_V1_MODULE_ID_PIPELINE_CRC:
-+	case MALI_C720_DISC_V1_MODULE_ID_INPUT_CRC:
-+	case MALI_C720_DISC_V1_MODULE_ID_INTENSITY_STATS:
-+	case MALI_C720_DISC_V1_MODULE_ID_HISTOGRAM_STATS:
-+	case MALI_C720_DISC_V1_MODULE_ID_COLOR_STATS:
-+	case MALI_C720_DISC_V1_MODULE_ID_AUTO_FOCUS_STATS:
-+		return true;
-+	default:
-+		return false;
++/*
++ * Default coefficients for the 32-phase, 7-tap scaler filters.
++ * Eight banks are optimised for image quality at different scaling ratios,
++ * with independent bank selection for horizontal and vertical scaling.
++ * Each phase contains seven signed 8-bit coefficients packed into two
++ * 32-bit words.
++ */
++static const unsigned int
++mali_c720_rsz_filter_coeffs_h[MALI_C720_RSZ_COEFS_BANKS]
++			    [MALI_C720_RSZ_COEFS_ENTRIES] = {
++	{	/* Bank 0 */
++		0x24fc0000, 0x0000fc24, 0x27fc0000, 0x0000fc21,
++		0x28fc0000, 0x0000fd1f, 0x2cfb0000, 0x0000fd1c,
++		0x2efb0000, 0x0000fd1a, 0x30fb0000, 0x0000fe17,
++		0x32fb0000, 0x0000fe15, 0x35fb0000, 0x0000fe12,
++		0x35fc0000, 0x0000ff10, 0x37fc0000, 0x0000ff0e,
++		0x39fc0000, 0x0000ff0c, 0x3afd0000, 0x0000ff0a,
++		0x3afe0000, 0x00000008, 0x3cfe0000, 0x00000006,
++		0x3dff0000, 0x00000004, 0x3d000000, 0x00000003,
++		0x3c020000, 0x00000002, 0x3d030000, 0x00000000,
++		0x3d040000, 0x000000ff, 0x3c060000, 0x000000fe,
++		0x3a080000, 0x000000fe, 0x3a0aff00, 0x000000fd,
++		0x390cff00, 0x000000fc, 0x370eff00, 0x000000fc,
++		0x3510ff00, 0x000000fc, 0x3512fe00, 0x000000fb,
++		0x3215fe00, 0x000000fb, 0x3017fe00, 0x000000fb,
++		0x2e1afd00, 0x000000fb, 0x2c1cfd00, 0x000000fb,
++		0x281ffd00, 0x000000fc, 0x2721fc00, 0x000000fc,
++	},
++	{	/* Bank 1 */
++		0x25fb0000, 0x0000fb25, 0x27fb0000, 0x0000fb23,
++		0x29fb0000, 0x0000fb21, 0x2afc0000, 0x0000fb1f,
++		0x2cfc0000, 0x0000fb1d, 0x2efc0000, 0x0000fb1b,
++		0x2ffd0000, 0x0000fb19, 0x2ffe0000, 0x0000fc17,
++		0x31fe0000, 0x0000fc15, 0x32ff0000, 0x0000fc13,
++		0x3400ff00, 0x0000fc11, 0x3301ff00, 0x0000fd10,
++		0x3402ff00, 0x0000fd0e, 0x3503ff00, 0x0000fd0c,
++		0x3505ff00, 0x0000fd0a, 0x3506fe00, 0x0000fe09,
++		0x3607fe00, 0x0000fe07, 0x3509fe00, 0x0000fe06,
++		0x350afd00, 0x0000ff05, 0x350cfd00, 0x0000ff03,
++		0x340efd00, 0x0000ff02, 0x3310fd00, 0x0000ff01,
++		0x3411fc00, 0x0000ff00, 0x3213fc00, 0x000000ff,
++		0x3115fc00, 0x000000fe, 0x2f17fc00, 0x000000fe,
++		0x2f19fb00, 0x000000fd, 0x2e1bfb00, 0x000000fc,
++		0x2c1dfb00, 0x000000fc, 0x2a1ffb00, 0x000000fc,
++		0x2921fb00, 0x000000fb, 0x2723fb00, 0x000000fb,
++	},
++	{	/* Bank 2 */
++		0x1f010000, 0x0000011f, 0x21010000, 0x0000001e,
++		0x21020000, 0x0000001d, 0x22020000, 0x0000001c,
++		0x23030000, 0x0000ff1b, 0x2404ff00, 0x0000ff1a,
++		0x2504ff00, 0x0000ff19, 0x2505ff00, 0x0000ff18,
++		0x2606ff00, 0x0000fe17, 0x2607ff00, 0x0000fe16,
++		0x2708ff00, 0x0000fe14, 0x2709ff00, 0x0000fe13,
++		0x270aff00, 0x0000fe12, 0x280bfe00, 0x0000fe11,
++		0x280cfe00, 0x0000fe10, 0x280dfe00, 0x0000fe0f,
++		0x280efe00, 0x0000fe0e, 0x280ffe00, 0x0000fe0d,
++		0x2810fe00, 0x0000fe0c, 0x2811fe00, 0x0000fe0b,
++		0x2712fe00, 0x0000ff0a, 0x2713fe00, 0x0000ff09,
++		0x2714fe00, 0x0000ff08, 0x2616fe00, 0x0000ff07,
++		0x2617fe00, 0x0000ff06, 0x2518ff00, 0x0000ff05,
++		0x2519ff00, 0x0000ff04, 0x241aff00, 0x0000ff04,
++		0x231bff00, 0x00000003, 0x221c0000, 0x00000002,
++		0x211d0000, 0x00000002, 0x211e0000, 0x00000001,
++	},
++	{	/* Bank 3 */
++		0x1b06ff00, 0x00ff061b, 0x1b07ff00, 0x00ff061a,
++		0x1c07ff00, 0x00ff051a, 0x1c08ff00, 0x00ff0519,
++		0x1c09ff00, 0x00ff0419, 0x1d09ff00, 0x00ff0418,
++		0x1e0aff00, 0x00ff0317, 0x1e0aff00, 0x00ff0317,
++		0x1e0bff00, 0x00ff0316, 0x1f0cff00, 0x00ff0215,
++		0x1e0cff00, 0x00000215, 0x1e0dff00, 0x00000214,
++		0x1e0e0000, 0x00000113, 0x1e0e0000, 0x00000113,
++		0x1e0f0000, 0x00000112, 0x1f100000, 0x00000011,
++		0x20100000, 0x00000010, 0x1f110000, 0x00000010,
++		0x1e120100, 0x0000000f, 0x1e130100, 0x0000000e,
++		0x1e130100, 0x0000000e, 0x1e140200, 0x0000ff0d,
++		0x1e150200, 0x0000ff0c, 0x1f1502ff, 0x0000ff0c,
++		0x1e1603ff, 0x0000ff0b, 0x1e1703ff, 0x0000ff0a,
++		0x1e1703ff, 0x0000ff0a, 0x1d1804ff, 0x0000ff09,
++		0x1c1904ff, 0x0000ff09, 0x1c1905ff, 0x0000ff08,
++		0x1c1a05ff, 0x0000ff07, 0x1b1a06ff, 0x0000ff07,
++	},
++	{	/* Bank 4 */
++		0x17090000, 0x00000917, 0x18090000, 0x00000916,
++		0x170a0100, 0x00000816, 0x170a0100, 0x00000816,
++		0x180b0100, 0x00000715, 0x180b0100, 0x00000715,
++		0x170c0100, 0x00000715, 0x190c0100, 0x00000614,
++		0x180d0100, 0x00000614, 0x190d0200, 0x00000513,
++		0x180e0200, 0x00000513, 0x180e0200, 0x00000513,
++		0x1a0e0200, 0x00000412, 0x190f0200, 0x00000412,
++		0x190f0300, 0x00000411, 0x18100300, 0x00000411,
++		0x1a100300, 0x00000310, 0x18110400, 0x00000310,
++		0x19110400, 0x0000030f, 0x19120400, 0x0000020f,
++		0x1a120400, 0x0000020e, 0x18130500, 0x0000020e,
++		0x18130500, 0x0000020e, 0x19130500, 0x0000020d,
++		0x18140600, 0x0000010d, 0x19140600, 0x0000010c,
++		0x17150700, 0x0000010c, 0x18150700, 0x0000010b,
++		0x18150700, 0x0000010b, 0x17160800, 0x0000010a,
++		0x17160800, 0x0000010a, 0x18160900, 0x00000009,
++	},
++	{	/* Bank 5 */
++		0x120b0300, 0x00030b12, 0x120c0300, 0x00030b11,
++		0x110c0400, 0x00030b11, 0x110c0400, 0x00030b11,
++		0x130c0400, 0x00020a11, 0x120d0400, 0x00020a11,
++		0x110d0500, 0x00020a11, 0x110d0500, 0x00020a11,
++		0x130d0500, 0x00010911, 0x130e0500, 0x00010910,
++		0x120e0600, 0x00010910, 0x120e0600, 0x00010910,
++		0x130e0600, 0x00010810, 0x120f0600, 0x00010810,
++		0x120f0700, 0x00000810, 0x130f0700, 0x0000080f,
++		0x140f0700, 0x0000070f, 0x130f0800, 0x0000070f,
++		0x12100800, 0x0000070f, 0x12100801, 0x0000060f,
++		0x13100801, 0x0000060e, 0x12100901, 0x0000060e,
++		0x12100901, 0x0000060e, 0x13100901, 0x0000050e,
++		0x13110901, 0x0000050d, 0x11110a02, 0x0000050d,
++		0x11110a02, 0x0000050d, 0x12110a02, 0x0000040d,
++		0x13110a02, 0x0000040c, 0x11110b03, 0x0000040c,
++		0x11110b03, 0x0000040c, 0x12110b03, 0x0000030c,
++	},
++	{	/* Bank 6 */
++		0x0b0a0805, 0x00080a0c, 0x0b0a0805, 0x00080a0c,
++		0x0c0a0805, 0x00080a0b, 0x0c0a0805, 0x00080a0b,
++		0x0d0a0805, 0x00070a0b, 0x0d0a0805, 0x00070a0b,
++		0x0d0a0805, 0x00070a0b, 0x0c0a0806, 0x00070a0b,
++		0x0b0b0806, 0x00070a0b, 0x0c0b0806, 0x0007090b,
++		0x0b0b0906, 0x0007090b, 0x0b0b0906, 0x0007090b,
++		0x0b0b0906, 0x0007090b, 0x0b0b0906, 0x0007090b,
++		0x0b0b0906, 0x0007090b, 0x0c0b0906, 0x0006090b,
++		0x0c0b0906, 0x0006090b, 0x0c0b0906, 0x0006090b,
++		0x0b0b0907, 0x0006090b, 0x0b0b0907, 0x0006090b,
++		0x0b0b0907, 0x0006090b, 0x0b0b0907, 0x0006090b,
++		0x0b0b0907, 0x0006090b, 0x0c0b0907, 0x0006080b,
++		0x0b0b0a07, 0x0006080b, 0x0c0b0a07, 0x0006080a,
++		0x0d0b0a07, 0x0005080a, 0x0d0b0a07, 0x0005080a,
++		0x0d0b0a07, 0x0005080a, 0x0c0b0a08, 0x0005080a,
++		0x0c0b0a08, 0x0005080a, 0x0c0b0a08, 0x0005080a,
++	},
++	{	/* Bank 7 */
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
++		0x0909090a, 0x00090909, 0x0909090a, 0x00090909,
 +	}
-+}
-+
-+static enum mali_c720_discovery_module_id
-+mali_c720_discovery_module_id_from_v1_id(u8 v1_module_id)
-+{
-+	switch (v1_module_id) {
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_FULL:
-+		return MALI_C720_DISC_MODULE_ID_CM_FULL;
-+	case MALI_C720_DISC_V1_MODULE_ID_GLOBAL_ISP_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_GLOBAL_ISP_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_INTERRUPT_CONTROLLER:
-+		return MALI_C720_DISC_MODULE_ID_INTERRUPT_CONTROLLER;
-+	case MALI_C720_DISC_V1_MODULE_ID_FAULT_COLLECTOR:
-+		return MALI_C720_DISC_MODULE_ID_FAULT_COLLECTOR;
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_MODULE_BIST_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_MODULE_CRC_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_CG_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_MODULE_CG_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_CM_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_SLOT_LOADABLE:
-+		return MALI_C720_DISC_MODULE_ID_CM_SLOT_LOADABLE;
-+	case MALI_C720_DISC_V1_MODULE_ID_PIPELINE_GLOBAL_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_PIPELINE_GLOBAL_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_DIGITAL_GAIN:
-+		return MALI_C720_DISC_MODULE_ID_DIGITAL_GAIN;
-+	case MALI_C720_DISC_V1_MODULE_ID_GAIN_AND_OFFSET:
-+		return MALI_C720_DISC_MODULE_ID_GAIN_AND_OFFSET;
-+	case MALI_C720_DISC_V1_MODULE_ID_BLACK_LEVEL:
-+		return MALI_C720_DISC_MODULE_ID_BLACK_LEVEL;
-+	case MALI_C720_DISC_V1_MODULE_ID_WB_GAIN:
-+		return MALI_C720_DISC_MODULE_ID_WB_GAIN;
-+	case MALI_C720_DISC_V1_MODULE_ID_OFFSET:
-+		return MALI_C720_DISC_MODULE_ID_OFFSET;
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RAW:
-+		return MALI_C720_DISC_MODULE_ID_SQUARE_ROOT_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_RAW:
-+		return MALI_C720_DISC_MODULE_ID_SQUARE_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RGB:
-+		return MALI_C720_DISC_MODULE_ID_SQUARE_ROOT_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_RGB:
-+		return MALI_C720_DISC_MODULE_ID_SQUARE_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_DECOMPANDER:
-+		return MALI_C720_DISC_MODULE_ID_DECOMPANDER;
-+	case MALI_C720_DISC_V1_MODULE_ID_FRAME_STITCHING:
-+		return MALI_C720_DISC_MODULE_ID_FRAME_STITCHING;
-+	case MALI_C720_DISC_V1_MODULE_ID_DEFECT_PIXEL:
-+		return MALI_C720_DISC_MODULE_ID_DEFECT_PIXEL;
-+	case MALI_C720_DISC_V1_MODULE_ID_RGBIR_REMOSAIC:
-+		return MALI_C720_DISC_MODULE_ID_RGBIR_REMOSAIC;
-+	case MALI_C720_DISC_V1_MODULE_ID_CA_CORRECTION:
-+		return MALI_C720_DISC_MODULE_ID_CA_CORRECTION;
-+	case MALI_C720_DISC_V1_MODULE_ID_TEMPER:
-+		return MALI_C720_DISC_MODULE_ID_TEMPER;
-+	case MALI_C720_DISC_V1_MODULE_ID_SINTER:
-+		return MALI_C720_DISC_MODULE_ID_SINTER;
-+	case MALI_C720_DISC_V1_MODULE_ID_SMART_SHADING:
-+		return MALI_C720_DISC_MODULE_ID_SMART_SHADING;
-+	case MALI_C720_DISC_V1_MODULE_ID_RAW_TO_INTENSITY:
-+		return MALI_C720_DISC_MODULE_ID_RAW_TO_INTENSITY;
-+	case MALI_C720_DISC_V1_MODULE_ID_DEHAZE:
-+		return MALI_C720_DISC_MODULE_ID_DEHAZE;
-+	case MALI_C720_DISC_V1_MODULE_ID_IRIDIX:
-+		return MALI_C720_DISC_MODULE_ID_IRIDIX;
-+	case MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_STD:
-+		return MALI_C720_DISC_MODULE_ID_DEMOSAIC_STD;
-+	case MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_DFD:
-+		return MALI_C720_DISC_MODULE_ID_DEMOSAIC_DFD;
-+	case MALI_C720_DISC_V1_MODULE_ID_PURPLE_FRINGE:
-+		return MALI_C720_DISC_MODULE_ID_PURPLE_FRINGE;
-+	case MALI_C720_DISC_V1_MODULE_ID_CCM:
-+		return MALI_C720_DISC_MODULE_ID_CCM;
-+	case MALI_C720_DISC_V1_MODULE_ID_CNR:
-+		return MALI_C720_DISC_MODULE_ID_CNR;
-+	case MALI_C720_DISC_V1_MODULE_ID_SCALER_RGB:
-+		return MALI_C720_DISC_MODULE_ID_SCALER_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_SCALER_RAW:
-+		return MALI_C720_DISC_MODULE_ID_SCALER_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_CROP:
-+		return MALI_C720_DISC_MODULE_ID_CROP;
-+	case MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RGB:
-+		return MALI_C720_DISC_MODULE_ID_SHARPENING_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RAW:
-+		return MALI_C720_DISC_MODULE_ID_SHARPENING_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_GAMMA:
-+		return MALI_C720_DISC_MODULE_ID_GAMMA;
-+	case MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RGB:
-+		return MALI_C720_DISC_MODULE_ID_TC_LUT_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RAW:
-+		return MALI_C720_DISC_MODULE_ID_TC_LUT_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_OUTPUT_FORMATTER:
-+		return MALI_C720_DISC_MODULE_ID_OUTPUT_FORMATTER;
-+	case MALI_C720_DISC_V1_MODULE_ID_OUTPUT_MULTIPLEXER:
-+		return MALI_C720_DISC_MODULE_ID_OUTPUT_MULTIPLEXER;
-+	case MALI_C720_DISC_V1_MODULE_ID_GAUSSIAN_PYRAMID:
-+		return MALI_C720_DISC_MODULE_ID_GAUSSIAN_PYRAMID;
-+	case MALI_C720_DISC_V1_MODULE_ID_RAW_STREAM_PACKER:
-+		return MALI_C720_DISC_MODULE_ID_RAW_STREAM_PACKER;
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_MULTI:
-+		return MALI_C720_DISC_MODULE_ID_TPG_RAW_MULTI;
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_SINGLE:
-+		return MALI_C720_DISC_MODULE_ID_TPG_RAW_SINGLE;
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_RGB_SINGLE:
-+		return MALI_C720_DISC_MODULE_ID_TPG_RAW_RGB_SINGLE;
-+	case MALI_C720_DISC_V1_MODULE_ID_FGM:
-+		return MALI_C720_DISC_MODULE_ID_FGM;
-+	case MALI_C720_DISC_V1_MODULE_ID_FBIST_BRIDGE:
-+		return MALI_C720_DISC_MODULE_ID_FBIST_BRIDGE;
-+	case MALI_C720_DISC_V1_MODULE_ID_PIPELINE_CRC:
-+		return MALI_C720_DISC_MODULE_ID_PIPELINE_CRC;
-+	case MALI_C720_DISC_V1_MODULE_ID_INPUT_CRC:
-+		return MALI_C720_DISC_MODULE_ID_INPUT_CRC;
-+	case MALI_C720_DISC_V1_MODULE_ID_INTENSITY_STATS:
-+		return MALI_C720_DISC_MODULE_ID_INTENSITY_STATS;
-+	case MALI_C720_DISC_V1_MODULE_ID_HISTOGRAM_STATS:
-+		return MALI_C720_DISC_MODULE_ID_HISTOGRAM_STATS;
-+	case MALI_C720_DISC_V1_MODULE_ID_COLOR_STATS:
-+		return MALI_C720_DISC_MODULE_ID_COLOR_STATS;
-+	case MALI_C720_DISC_V1_MODULE_ID_AUTO_FOCUS_STATS:
-+		return MALI_C720_DISC_MODULE_ID_AUTO_FOCUS_STATS;
-+	default:
-+		return MALI_C720_DISC_MODULE_ID_NONE;
-+	}
-+}
-+
-+static enum mali_c720_discovery_pipeline_id
-+mali_c720_discovery_v1_subpipe_id_to_pipeline_id(u8 subpipe_id)
-+{
-+	switch (subpipe_id) {
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_INPUT:
-+		return MALI_C720_DISC_PIPE_INPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_HV:
-+		return MALI_C720_DISC_PIPE_HV;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_CV:
-+		return MALI_C720_DISC_PIPE_CV;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_RAW_OUTPUT:
-+		return MALI_C720_DISC_PIPE_RAW_OUTPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_FR_OUTPUT:
-+		return MALI_C720_DISC_PIPE_FR_OUTPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_PYR_OUTPUT:
-+		return MALI_C720_DISC_PIPE_PYR_OUTPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_FOV_OUTPUT:
-+		return MALI_C720_DISC_PIPE_FOV_OUTPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_STATS:
-+		return MALI_C720_DISC_PIPE_STATS;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_TPG:
-+		return MALI_C720_DISC_PIPE_TPG;
-+	default:
-+		return MALI_C720_DISC_PIPE_MAX;
-+	}
-+}
-+
-+static u16 mali_c720_discovery_crc16_ibm_3740(const __le32 *records, u16 count)
-+{
-+	u16 crc = 0xffff;
-+	u16 i;
-+
-+	for (i = 0; i < count; i++) {
-+		u32 v = le32_to_cpu(records[i]);
-+
-+		crc = crc_itu_t_byte(crc, (u8)(v >> 24));
-+		crc = crc_itu_t_byte(crc, (u8)(v >> 16));
-+		crc = crc_itu_t_byte(crc, (u8)(v >> 8));
-+		crc = crc_itu_t_byte(crc, (u8)v);
-+	}
-+
-+	return crc;
-+}
-+
-+struct mali_c720_disc_v1_module_desc {
-+	enum mali_c720_discovery_module_id id;
-+	u32 offset;
-+	u8 instance_id;
-+	bool removed;
 +};
 +
-+struct mali_c720_disc_v1_memory_desc {
-+	u32 offset;
-+	u32 size;
-+	u8 table_id;
++static const unsigned int
++mali_c720_rsz_filter_coeffs_v[MALI_C720_RSZ_COEFS_BANKS]
++			    [MALI_C720_RSZ_COEFS_ENTRIES] = {
++	{	/* Bank 0 */
++		0x2424fc00, 0x000000fc, 0x2721fc00, 0x000000fc,
++		0x281ffd00, 0x000000fc, 0x2c1cfd00, 0x000000fb,
++		0x2e1afd00, 0x000000fb, 0x3017fe00, 0x000000fb,
++		0x3215fe00, 0x000000fb, 0x3512fe00, 0x000000fb,
++		0x3510ff00, 0x000000fc, 0x370eff00, 0x000000fc,
++		0x390cff00, 0x000000fc, 0x3a0aff00, 0x000000fd,
++		0x3a080000, 0x000000fe, 0x3c060000, 0x000000fe,
++		0x3d040000, 0x000000ff, 0x3d030000, 0x00000000,
++		0x3c020000, 0x00000002, 0x3d000000, 0x00000003,
++		0x3dff0000, 0x00000004, 0x3cfe0000, 0x00000006,
++		0x3afe0000, 0x00000008, 0x3afd0000, 0x0000ff0a,
++		0x39fc0000, 0x0000ff0c, 0x37fc0000, 0x0000ff0e,
++		0x35fc0000, 0x0000ff10, 0x35fb0000, 0x0000fe12,
++		0x32fb0000, 0x0000fe15, 0x30fb0000, 0x0000fe17,
++		0x2efb0000, 0x0000fd1a, 0x2cfb0000, 0x0000fd1c,
++		0x28fc0000, 0x0000fd1f, 0x27fc0000, 0x0000fc21,
++	},
++	{	/* Bank 1 */
++		0x2525fb00, 0x000000fb, 0x2723fb00, 0x000000fb,
++		0x2921fb00, 0x000000fb, 0x2a1ffb00, 0x000000fc,
++		0x2c1dfb00, 0x000000fc, 0x2e1bfb00, 0x000000fc,
++		0x2f19fb00, 0x000000fd, 0x2f17fc00, 0x000000fe,
++		0x3115fc00, 0x000000fe, 0x3213fc00, 0x000000ff,
++		0x3411fc00, 0x0000ff00, 0x3310fd00, 0x0000ff01,
++		0x340efd00, 0x0000ff02, 0x350cfd00, 0x0000ff03,
++		0x350afd00, 0x0000ff05, 0x3509fe00, 0x0000fe06,
++		0x3607fe00, 0x0000fe07, 0x3506fe00, 0x0000fe09,
++		0x3505ff00, 0x0000fd0a, 0x3503ff00, 0x0000fd0c,
++		0x3402ff00, 0x0000fd0e, 0x3301ff00, 0x0000fd10,
++		0x3400ff00, 0x0000fc11, 0x32ff0000, 0x0000fc13,
++		0x31fe0000, 0x0000fc15, 0x2ffe0000, 0x0000fc17,
++		0x2ffd0000, 0x0000fb19, 0x2efc0000, 0x0000fb1b,
++		0x2cfc0000, 0x0000fb1d, 0x2afc0000, 0x0000fb1f,
++		0x29fb0000, 0x0000fb21, 0x27fb0000, 0x0000fb23,
++	},
++	{	/* Bank 2 */
++		0x1f1f0100, 0x00000001, 0x211e0000, 0x00000001,
++		0x211d0000, 0x00000002, 0x221c0000, 0x00000002,
++		0x231bff00, 0x00000003, 0x241aff00, 0x0000ff04,
++		0x2519ff00, 0x0000ff04, 0x2518ff00, 0x0000ff05,
++		0x2617fe00, 0x0000ff06, 0x2616fe00, 0x0000ff07,
++		0x2714fe00, 0x0000ff08, 0x2713fe00, 0x0000ff09,
++		0x2712fe00, 0x0000ff0a, 0x2811fe00, 0x0000fe0b,
++		0x2810fe00, 0x0000fe0c, 0x280ffe00, 0x0000fe0d,
++		0x280efe00, 0x0000fe0e, 0x280dfe00, 0x0000fe0f,
++		0x280cfe00, 0x0000fe10, 0x280bfe00, 0x0000fe11,
++		0x270aff00, 0x0000fe12, 0x2709ff00, 0x0000fe13,
++		0x2708ff00, 0x0000fe14, 0x2607ff00, 0x0000fe16,
++		0x2606ff00, 0x0000fe17, 0x2505ff00, 0x0000ff18,
++		0x2504ff00, 0x0000ff19, 0x2404ff00, 0x0000ff1a,
++		0x23030000, 0x0000ff1b, 0x22020000, 0x0000001c,
++		0x21020000, 0x0000001d, 0x21010000, 0x0000001e,
++	},
++	{	/* Bank 3 */
++		0x1b1b06ff, 0x0000ff06, 0x1b1a06ff, 0x0000ff07,
++		0x1c1a05ff, 0x0000ff07, 0x1c1905ff, 0x0000ff08,
++		0x1c1904ff, 0x0000ff09, 0x1d1804ff, 0x0000ff09,
++		0x1e1703ff, 0x0000ff0a, 0x1e1703ff, 0x0000ff0a,
++		0x1e1603ff, 0x0000ff0b, 0x1f1502ff, 0x0000ff0c,
++		0x1e150200, 0x0000ff0c, 0x1e140200, 0x0000ff0d,
++		0x1e130100, 0x0000000e, 0x1e130100, 0x0000000e,
++		0x1e120100, 0x0000000f, 0x1f110000, 0x00000010,
++		0x20100000, 0x00000010, 0x1f100000, 0x00000011,
++		0x1e0f0000, 0x00000112, 0x1e0e0000, 0x00000113,
++		0x1e0e0000, 0x00000113, 0x1e0dff00, 0x00000214,
++		0x1e0cff00, 0x00000215, 0x1f0cff00, 0x00ff0215,
++		0x1e0bff00, 0x00ff0316, 0x1e0aff00, 0x00ff0317,
++		0x1e0aff00, 0x00ff0317, 0x1d09ff00, 0x00ff0418,
++		0x1c09ff00, 0x00ff0419, 0x1c08ff00, 0x00ff0519,
++		0x1c07ff00, 0x00ff051a, 0x1b07ff00, 0x00ff061a,
++	},
++	{	/* Bank 4 */
++		0x17170900, 0x00000009, 0x18160900, 0x00000009,
++		0x17160800, 0x0000010a, 0x17160800, 0x0000010a,
++		0x18150700, 0x0000010b, 0x18150700, 0x0000010b,
++		0x17150700, 0x0000010c, 0x19140600, 0x0000010c,
++		0x18140600, 0x0000010d, 0x19130500, 0x0000020d,
++		0x18130500, 0x0000020e, 0x18130500, 0x0000020e,
++		0x1a120400, 0x0000020e, 0x19120400, 0x0000020f,
++		0x19110400, 0x0000030f, 0x18110400, 0x00000310,
++		0x1a100300, 0x00000310, 0x18100300, 0x00000411,
++		0x190f0300, 0x00000411, 0x190f0200, 0x00000412,
++		0x1a0e0200, 0x00000412, 0x180e0200, 0x00000513,
++		0x180e0200, 0x00000513, 0x190d0200, 0x00000513,
++		0x180d0100, 0x00000614, 0x190c0100, 0x00000614,
++		0x170c0100, 0x00000715, 0x180b0100, 0x00000715,
++		0x180b0100, 0x00000715, 0x170a0100, 0x00000816,
++		0x170a0100, 0x00000816, 0x18090000, 0x00000916,
++	},
++	{	/* Bank 5 */
++		0x12120b03, 0x0000030b, 0x12110b03, 0x0000030c,
++		0x11110b03, 0x0000040c, 0x11110b03, 0x0000040c,
++		0x13110a02, 0x0000040c, 0x12110a02, 0x0000040d,
++		0x11110a02, 0x0000050d, 0x11110a02, 0x0000050d,
++		0x13110901, 0x0000050d, 0x13100901, 0x0000050e,
++		0x12100901, 0x0000060e, 0x12100901, 0x0000060e,
++		0x13100801, 0x0000060e, 0x12100801, 0x0000060f,
++		0x12100800, 0x0000070f, 0x130f0800, 0x0000070f,
++		0x140f0700, 0x0000070f, 0x130f0700, 0x0000080f,
++		0x120f0700, 0x00000810, 0x120f0600, 0x00010810,
++		0x130e0600, 0x00010810, 0x120e0600, 0x00010910,
++		0x120e0600, 0x00010910, 0x130e0500, 0x00010910,
++		0x130d0500, 0x00010911, 0x110d0500, 0x00020a11,
++		0x110d0500, 0x00020a11, 0x120d0400, 0x00020a11,
++		0x130c0400, 0x00020a11, 0x110c0400, 0x00030b11,
++		0x110c0400, 0x00030b11, 0x120c0300, 0x00030b11,
++	},
++	{	/* Bank 6 */
++		0x0b0c0a08, 0x0005080a, 0x0b0c0a08, 0x0005080a,
++		0x0c0b0a08, 0x0005080a, 0x0c0b0a08, 0x0005080a,
++		0x0d0b0a07, 0x0005080a, 0x0d0b0a07, 0x0005080a,
++		0x0d0b0a07, 0x0005080a, 0x0c0b0a07, 0x0006080a,
++		0x0b0b0a07, 0x0006080b, 0x0c0b0907, 0x0006080b,
++		0x0b0b0907, 0x0006090b, 0x0b0b0907, 0x0006090b,
++		0x0b0b0907, 0x0006090b, 0x0b0b0907, 0x0006090b,
++		0x0b0b0907, 0x0006090b, 0x0c0b0906, 0x0006090b,
++		0x0c0b0906, 0x0006090b, 0x0c0b0906, 0x0006090b,
++		0x0b0b0906, 0x0007090b, 0x0b0b0906, 0x0007090b,
++		0x0b0b0906, 0x0007090b, 0x0b0b0906, 0x0007090b,
++		0x0b0b0906, 0x0007090b, 0x0c0b0806, 0x0007090b,
++		0x0b0b0806, 0x00070a0b, 0x0c0a0806, 0x00070a0b,
++		0x0d0a0805, 0x00070a0b, 0x0d0a0805, 0x00070a0b,
++		0x0d0a0805, 0x00070a0b, 0x0c0a0805, 0x00080a0b,
++		0x0c0a0805, 0x00080a0b, 0x0c0a0805, 0x00080a0b,
++	},
++	{	/* Bank 7 */
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++		0x09090909, 0x000a0909, 0x09090909, 0x000a0909,
++	}
 +};
 +
-+struct mali_c720_disc_v1_version_desc {
-+	u8 major;
-+	u8 minor;
-+	u8 patch;
++static const unsigned int mali_c720_rsz_coef_banks_range_start[] = {
++	770, 600, 460, 354, 273, 210, 162, 125
 +};
 +
-+struct mali_c720_disc_v1_param_desc {
-+	u8 id;
-+	u16 value;
-+};
-+
-+static struct mali_c720_discovery_pipeline *
-+mali_c720_discovery_get_pipeline(struct mali_c720_discovery *discovery,
-+				 enum mali_c720_discovery_pipeline_id pipeline_id,
-+				 unsigned int instance_id)
++/*
++ * Select the filter coefficient bank from the output/input size ratio,
++ * using the sink compose rectangle and sink format respectively.
++ */
++static unsigned int mali_c720_rsz_calculate_bank(unsigned int rsz_in,
++						 unsigned int rsz_out)
 +{
-+	if (!discovery || pipeline_id >= MALI_C720_DISC_PIPE_MAX ||
-+	    instance_id >= MALI_C720_DISCOVERY_MAX_PIPELINE_INSTANCES)
-+		return NULL;
-+
-+	return &discovery->pipelines[pipeline_id][instance_id];
-+}
-+
-+static struct mali_c720_discovery_module *
-+mali_c720_discovery_alloc_module(struct mali_c720 *mali_c720,
-+				 struct mali_c720_discovery *discovery)
-+{
-+	struct mali_c720_discovery_module *module;
-+
-+	if (discovery->next_module_id >= MALI_C720_DISCOVERY_MAX_MODULES) {
-+		dev_err(mali_c720->dev, "Failed to allocate discovery module\n");
-+		return NULL;
-+	}
-+
-+	module = &discovery->modules[discovery->next_module_id++];
-+	INIT_LIST_HEAD(&module->memories);
-+	INIT_LIST_HEAD(&module->fbists);
-+	INIT_LIST_HEAD(&module->mbists);
-+	INIT_LIST_HEAD(&module->config_crcs);
-+	INIT_LIST_HEAD(&module->clock_gating);
-+	INIT_LIST_HEAD(&module->params);
-+	INIT_LIST_HEAD(&module->node);
-+
-+	return module;
-+}
-+
-+static struct mali_c720_discovery_table *
-+mali_c720_discovery_alloc_memory(struct mali_c720 *mali_c720,
-+				 struct mali_c720_discovery *discovery)
-+{
-+	struct mali_c720_discovery_table *memory;
-+
-+	if (discovery->next_memory_id >= MALI_C720_DISCOVERY_MAX_MEMORIES) {
-+		dev_err(mali_c720->dev, "Failed to allocate discovery memory\n");
-+		return NULL;
-+	}
-+
-+	memory = &discovery->memories[discovery->next_memory_id++];
-+	INIT_LIST_HEAD(&memory->node);
-+
-+	return memory;
-+}
-+
-+static struct mali_c720_discovery_param *
-+mali_c720_discovery_alloc_param(struct mali_c720 *mali_c720,
-+				struct mali_c720_discovery *discovery)
-+{
-+	struct mali_c720_discovery_param *param;
-+
-+	if (discovery->next_param_id >= MALI_C720_DISCOVERY_MAX_PARAMS) {
-+		dev_err(mali_c720->dev, "Failed to allocate discovery param\n");
-+		return NULL;
-+	}
-+
-+	param = &discovery->params[discovery->next_param_id++];
-+	INIT_LIST_HEAD(&param->node);
-+
-+	return param;
-+}
-+
-+static void
-+mali_c720_discovery_link_pipeline_module(struct mali_c720_discovery_pipeline *pipeline,
-+					 struct mali_c720_discovery_module *module)
-+{
-+	list_add_tail(&module->node, &pipeline->modules);
-+}
-+
-+static void
-+mali_c720_discovery_link_memory(struct mali_c720_discovery_module *module,
-+				struct mali_c720_discovery_table *memory)
-+{
-+	list_add_tail(&memory->node, &module->memories);
-+	module->num_memories++;
-+}
-+
-+static void
-+mali_c720_discovery_link_param(struct mali_c720_discovery_module *module,
-+			       struct mali_c720_discovery_param *param)
-+{
-+	list_add_tail(&param->node, &module->params);
-+	module->num_params++;
-+}
-+
-+static void
-+mali_c720_discovery_link_fbist(struct mali_c720_discovery_module *module,
-+			       struct mali_c720_discovery_module *fbist)
-+{
-+	list_add_tail(&fbist->node, &module->fbists);
-+	fbist->fbist_instance_id = module->num_fbists;
-+	module->num_fbists++;
-+}
-+
-+static void
-+mali_c720_discovery_link_mbist(struct mali_c720_discovery_module *module,
-+			       struct mali_c720_discovery_module *mbist)
-+{
-+	list_add_tail(&mbist->node, &module->mbists);
-+	mbist->mbist_instance_id = module->num_mbists;
-+	module->num_mbists++;
-+}
-+
-+static void
-+mali_c720_discovery_link_config_crc(struct mali_c720_discovery_module *module,
-+				    struct mali_c720_discovery_module *config_crc)
-+{
-+	list_add_tail(&config_crc->node, &module->config_crcs);
-+	config_crc->config_crc_instance_id = module->num_config_crcs;
-+	module->num_config_crcs++;
-+}
-+
-+static void
-+mali_c720_discovery_link_clock_gating(struct mali_c720_discovery_module *module,
-+				      struct mali_c720_discovery_module *clock_gating)
-+{
-+	list_add_tail(&clock_gating->node, &module->clock_gating);
-+	clock_gating->clock_gating_instance_id = module->num_clock_gating;
-+	module->num_clock_gating++;
-+}
-+
-+static struct mali_c720_discovery_module *
-+mali_c720_discovery_find_module(struct mali_c720_discovery_pipeline *pipeline,
-+				enum mali_c720_discovery_module_id module_id,
-+				unsigned int module_instance)
-+{
-+	struct mali_c720_discovery_module *module;
-+
-+	if (!pipeline)
-+		return NULL;
-+
-+	list_for_each_entry(module, &pipeline->modules, node) {
-+		if (module->id == module_id &&
-+		    module->instance_id == module_instance)
-+			return module;
-+	}
-+
-+	return NULL;
-+}
-+
-+static struct mali_c720_discovery_module *
-+mali_c720_discovery_get_module(struct mali_c720_discovery *discovery,
-+			       const struct mali_c720_discovery_target *target)
-+{
-+	struct mali_c720_discovery_pipeline *pipeline;
-+
-+	if (target->module_id <= MALI_C720_DISC_MODULE_ID_NONE ||
-+	    target->module_id >= MALI_C720_DISC_MODULE_ID_MAX ||
-+	    target->module_instance >= MALI_C720_DISCOVERY_MAX_MODULE_INSTANCES)
-+		return NULL;
-+
-+	pipeline = mali_c720_discovery_get_pipeline(discovery, target->pipeline_id,
-+						    target->pipeline_instance);
-+	if (!pipeline || !pipeline->present)
-+		return NULL;
-+
-+	return mali_c720_discovery_find_module(pipeline, target->module_id,
-+					       target->module_instance);
-+}
-+
-+static const struct mali_c720_discovery_table *
-+mali_c720_discovery_find_memory(const struct mali_c720_discovery_module *module,
-+				unsigned int table_id)
-+{
-+	const struct mali_c720_discovery_table *memory;
-+
-+	list_for_each_entry(memory, &module->memories, node) {
-+		if (memory->id == table_id)
-+			return memory;
-+	}
-+
-+	return NULL;
-+}
-+
-+static int mali_c720_discovery_parse_module_record(struct mali_c720 *mali_c720,
-+						   u32 record,
-+						   struct mali_c720_disc_v1_module_desc *module)
-+{
-+	module->id =
-+		mali_c720_discovery_module_id_from_v1_id(mali_c720_discovery_field_id(record));
-+	module->instance_id =
-+		FIELD_GET(MALI_C720_DISC_V1_MODULE_INSTANCE_MASK, record);
-+	module->removed = !!(record & MALI_C720_DISC_V1_MODULE_REMOVED_MASK);
-+	module->offset =
-+		FIELD_GET(MALI_C720_DISC_V1_MODULE_OFFSET_MASK, record) << 4;
-+
-+	if ((u64)module->offset + sizeof(u32) > mali_c720->registers.context_size)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_discovery_parse_memory_record(struct mali_c720 *mali_c720,
-+						   u32 record,
-+						   struct mali_c720_disc_v1_memory_desc *memory)
-+{
-+	u32 log2_size;
-+	u64 end;
-+
-+	memory->table_id =
-+		FIELD_GET(MALI_C720_DISC_V1_MEMORY_TABLE_ID_MASK, record);
-+	memory->offset =
-+		FIELD_GET(MALI_C720_DISC_V1_MEMORY_OFFSET_MASK, record) << 4;
-+
-+	log2_size = FIELD_GET(MALI_C720_DISC_V1_MEMORY_SIZE_MASK, record);
-+	if (log2_size > 10)
-+		return -EINVAL;
-+
-+	memory->size = 16U << log2_size;
-+	if (record & MALI_C720_DISC_V1_MEMORY_SCALAR_SUFFIX_MASK)
-+		memory->size += 32;
-+
-+	end = (u64)memory->offset + memory->size;
-+	if (end > mali_c720->registers.context_size)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static void mali_c720_discovery_parse_version_record(u32 record,
-+						     struct mali_c720_disc_v1_version_desc *version)
-+{
-+	version->patch = FIELD_GET(MALI_C720_DISC_V1_VERSION_PATCH_MASK, record);
-+	version->minor = FIELD_GET(MALI_C720_DISC_V1_VERSION_MINOR_MASK, record);
-+	version->major = FIELD_GET(MALI_C720_DISC_V1_VERSION_MAJOR_MASK, record);
-+}
-+
-+static void mali_c720_discovery_parse_param_record(u32 record,
-+						   struct mali_c720_disc_v1_param_desc *param)
-+{
-+	param->id = FIELD_GET(MALI_C720_DISC_V1_PARAM_ID_MASK, record);
-+	param->value = FIELD_GET(MALI_C720_DISC_V1_PARAM_VALUE_MASK, record);
-+}
-+
-+static int mali_c720_discovery_parse_subpipe_header(u32 record,
-+						    struct mali_c720_disc_v1_subpipe_header *header)
-+{
-+	header->type = FIELD_GET(MALI_C720_DISC_V1_SUBPIPE_TYPE_MASK, record);
-+	header->instance_id =
-+		FIELD_GET(MALI_C720_DISC_V1_SUBPIPE_INSTANCE_MASK, record);
-+	header->desc_count =
-+		FIELD_GET(MALI_C720_DISC_V1_SUBPIPE_DESC_COUNT_MASK, record);
-+
-+	if (header->type >= MALI_C720_DISC_V1_SUBPIPE_ID_MAX)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_discovery_parse_v1(struct mali_c720 *mali_c720,
-+					struct mali_c720_discovery *discovery,
-+					const __le32 *records,
-+					u16 desc_count)
-+{
-+	struct mali_c720_discovery_pipeline *pipeline;
-+	struct mali_c720_discovery_pipeline *current_subpipe = NULL;
-+	struct mali_c720_discovery_module *current_module = NULL;
-+	struct mali_c720_discovery_module *last_module = NULL;
-+	enum mali_c720_discovery_pipeline_id current_pipeline_id =
-+		MALI_C720_DISC_PIPE_MAX;
-+	unsigned int current_pipeline_instance = 0;
-+	u16 subpipe_desc_count = 0;
++	unsigned int rsz_ratio = (rsz_out * 1000U) / rsz_in;
 +	unsigned int i;
 +
-+	pipeline = NULL;
-+
-+	for (i = 0; i <= desc_count; i++) {
-+		struct mali_c720_discovery_module *module;
-+		struct mali_c720_disc_v1_subpipe_header subpipe;
-+		u32 record = le32_to_cpu(records[i]);
-+		u8 field_id = mali_c720_discovery_field_id(record);
-+		bool in_subpipe = current_subpipe;
-+
-+		switch (field_id) {
-+		case MALI_C720_DISC_V1_FIELD_LIST_HEADER:
-+			if (i) {
-+				dev_err(mali_c720->dev,
-+					"unexpected discovery list header at record %u\n", i);
-+				return -EINVAL;
-+			}
-+
-+			pipeline = mali_c720_discovery_get_pipeline(discovery,
-+								    MALI_C720_DISC_PIPE_GLOBAL, 0);
-+			if (!pipeline) {
-+				dev_err(mali_c720->dev,
-+					"Failed to fetch global pipeline\n");
-+				return -EINVAL;
-+			}
-+
-+			pipeline->present = true;
-+			pipeline->id = MALI_C720_DISC_PIPE_GLOBAL;
-+			pipeline->instance_id = 0;
-+			current_module = NULL;
-+			last_module = NULL;
-+			current_pipeline_id = MALI_C720_DISC_PIPE_GLOBAL;
-+			current_pipeline_instance = 0;
++	for (i = 0; i < ARRAY_SIZE(mali_c720_rsz_coef_banks_range_start) - 1; i++)
++		if (rsz_ratio >= mali_c720_rsz_coef_banks_range_start[i])
 +			break;
-+		case MALI_C720_DISC_V1_FIELD_LIST_FOOTER:
-+			if (i != desc_count || current_subpipe) {
-+				dev_err(mali_c720->dev,
-+					"unexpected discovery list footer at record %u\n", i);
-+				return -EINVAL;
-+			}
-+			break;
-+		case MALI_C720_DISC_V1_FIELD_SUBPIPE_HEADER:
-+		{
-+			enum mali_c720_discovery_pipeline_id pipeline_id;
 +
-+			if (current_subpipe) {
-+				dev_err(mali_c720->dev,
-+					"nested sub-pipeline header at record %u\n", i);
-+				return -EINVAL;
-+			}
++	return i;
++}
 +
-+			if (mali_c720_discovery_parse_subpipe_header(record, &subpipe)) {
-+				dev_err(mali_c720->dev,
-+					"invalid sub-pipeline header at record %u\n", i);
-+					return -EINVAL;
-+			}
++static u32 mali_c720_fr_pipe_calculate_scaling_factor(unsigned int input_width,
++						      unsigned int output_width)
++{
++	u64 scale;
 +
-+			if (!subpipe.desc_count) {
-+				dev_err(mali_c720->dev,
-+					"sub-pipeline descriptor count is zero at record %u\n", i);
-+				return -EINVAL;
-+			}
++	/* The scaling factor is in Q4.20 format */
++	scale = (u64)input_width * MALI_C720_SCALER_FACTOR -
++		MALI_C720_SCALER_START_PHASE - 1;
++	do_div(scale, output_width - 1);
 +
-+			pipeline_id =
-+				mali_c720_discovery_v1_subpipe_id_to_pipeline_id(subpipe.type);
-+			if (pipeline_id >= MALI_C720_DISC_PIPE_MAX) {
-+				dev_err(mali_c720->dev,
-+					"unsupported v1 sub-pipeline type %u at record %u\n",
-+					subpipe.type, i);
-+				return -EINVAL;
-+			}
++	return (u32)(scale & 0xFFFFFFFF);
++}
 +
-+			pipeline = mali_c720_discovery_get_pipeline(discovery, pipeline_id,
-+								    subpipe.instance_id);
-+			if (!pipeline) {
-+				dev_err(mali_c720->dev,
-+					"Failed to fetch sub-pipeline type %u instance %u\n",
-+					pipeline_id, subpipe.instance_id);
-+				return -EINVAL;
-+			}
++static void mali_c720_fr_pipe_update_resizer_config(struct mali_c720_fr_pipe *pipe,
++						    struct v4l2_subdev_state *state)
++{
++	struct mali_c720_fr_resizer_config *config = &pipe->resizer_config;
++	const struct v4l2_mbus_framefmt *fmt;
++	const struct v4l2_rect *scale, *crop;
 +
-+			pipeline->present = true;
-+			pipeline->id = pipeline_id;
-+			pipeline->instance_id = subpipe.instance_id;
-+			subpipe_desc_count = subpipe.desc_count;
-+			current_subpipe = pipeline;
-+			current_module = NULL;
-+			last_module = NULL;
-+			current_pipeline_id = pipeline_id;
-+			current_pipeline_instance = subpipe.instance_id;
-+			break;
-+		}
-+		case MALI_C720_DISC_V1_FIELD_SUBPIPE_FOOTER:
-+			if (!current_subpipe) {
-+				dev_err(mali_c720->dev,
-+					"sub-pipeline footer without matching header at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
++	fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO, 0);
++	scale = v4l2_subdev_state_get_compose(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO, 0);
++	crop = v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB, 0);
 +
-+			if (subpipe_desc_count - 1 != 0) {
-+				dev_err(mali_c720->dev,
-+					"sub-pipeline descriptor count mismatch at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
++	guard(spinlock)(&pipe->resizer_lock);
 +
-+			current_subpipe = NULL;
-+			pipeline = NULL;
-+			current_module = NULL;
-+			last_module = NULL;
-+			current_pipeline_id = MALI_C720_DISC_PIPE_MAX;
-+			current_pipeline_instance = 0;
-+			break;
-+		case MALI_C720_DISC_V1_FIELD_EXT_MEMORY:
-+		{
-+			struct mali_c720_discovery_table *memory_entry;
-+			struct mali_c720_disc_v1_memory_desc memory;
++	config->crop.start_x = (u32)crop->left;
++	config->crop.start_y = (u32)crop->top;
++	config->crop.size_x = crop->width;
++	config->crop.size_y = crop->height;
++	config->crop.bypass = crop->width == scale->width && crop->height == scale->height;
++	config->hfilt_enable = fmt->width != scale->width;
++	config->vfilt_enable = fmt->height != scale->height;
++	config->hfilt_tincr = 0;
++	config->vfilt_tincr = 0;
++	if (config->hfilt_enable)
++		config->hfilt_tincr = mali_c720_fr_pipe_calculate_scaling_factor(fmt->width,
++										 scale->width);
++	if (config->vfilt_enable)
++		config->vfilt_tincr = mali_c720_fr_pipe_calculate_scaling_factor(fmt->height,
++										 scale->height);
++	config->hbank = mali_c720_rsz_calculate_bank(fmt->width, scale->width);
++	config->vbank = mali_c720_rsz_calculate_bank(fmt->height, scale->height);
 +
-+			if (!current_module) {
-+				dev_err(mali_c720->dev,
-+					"memory descriptor without active module at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
++	pipe->resizer_updated = true;
++}
 +
-+			if (mali_c720_discovery_parse_memory_record(mali_c720, record,
-+								    &memory)) {
-+				dev_err(mali_c720->dev,
-+					"invalid memory descriptor at record %u\n", i);
-+				return -EINVAL;
-+			}
++static void mali_c720_fr_pipe_bypass_scaler(struct mali_c720_context *ctx,
++					    unsigned int bypass)
++{
++	struct mali_c720 *mali_c720 = ctx->mali_c720;
++	const struct mali_c720_pipeline_regs *pipeline = mali_c720->registers.top->pipeline;
 +
-+			memory_entry = mali_c720_discovery_alloc_memory(mali_c720,
-+									discovery);
-+			if (!memory_entry)
-+				return -ENOMEM;
++	mali_c720_ctx_group_write(ctx, mali_c720->top_base,
++				  &pipeline->bypass_fr0_rgb_scaler, bypass);
++}
 +
-+			memory_entry->id = memory.table_id;
-+			memory_entry->base = memory.offset;
-+			memory_entry->size = memory.size;
-+			mali_c720_discovery_link_memory(current_module, memory_entry);
++static void
++mali_c720_fr_pipe_program_scaler_coefficients(struct mali_c720_fr_pipe *pipe,
++					      const struct mali_c720_fr_resizer_config *config)
++{
++	struct mali_c720 *mali_c720 = pipe->mdev.mali_c720;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
++	unsigned int i;
++	u32 haddr = pipe->scaler_hmem_base;
++	u32 vaddr = pipe->scaler_vmem_base;
 +
-+			break;
-+		}
-+		case MALI_C720_DISC_V1_FIELD_EXT_VERSION:
-+		{
-+			struct mali_c720_disc_v1_version_desc version_desc;
++	for (i = 0; i < MALI_C720_RSZ_COEFS_ENTRIES; i++) {
++		mali_c720_ctx_write_raw(ctx, haddr,
++					mali_c720_rsz_filter_coeffs_h[config->hbank][i]);
++		mali_c720_ctx_write_raw(ctx, vaddr,
++					mali_c720_rsz_filter_coeffs_v[config->vbank][i]);
 +
-+			if (!last_module) {
-+				dev_err(mali_c720->dev,
-+					"version descriptor without preceding module at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
++		haddr += sizeof(u32);
++		vaddr += sizeof(u32);
++	}
++}
 +
-+			mali_c720_discovery_parse_version_record(record,
-+								 &version_desc);
++static void mali_c720_fr_pipe_program_scaler(struct mali_c720_fr_pipe *pipe,
++					     const struct mali_c720_fr_resizer_config *config)
++{
++	struct mali_c720 *mali_c720 = pipe->mdev.mali_c720;
++	const struct mali_c720_rgb_scaler_regs *rgb_scaler =
++		mali_c720->registers.modules->rgb_scaler;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
 +
-+			last_module->version.present = true;
-+			last_module->version.major = version_desc.major;
-+			last_module->version.minor = version_desc.minor;
-+			last_module->version.patch = version_desc.patch;
++	if (!config->hfilt_enable && !config->vfilt_enable)
++		return mali_c720_fr_pipe_bypass_scaler(ctx, 1);
 +
-+			break;
-+		}
-+		case MALI_C720_DISC_V1_FIELD_EXT_PARAMETER:
-+		{
-+			struct mali_c720_discovery_param *param_entry;
-+			struct mali_c720_disc_v1_param_desc param_desc;
++	mali_c720_fr_pipe_program_scaler_coefficients(pipe, config);
 +
-+			if (!last_module) {
-+				dev_err(mali_c720->dev,
-+					"parameter descriptor without preceding module at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
++	if (!config->hfilt_enable) {
++		mali_c720_ctx_group_write(ctx, pipe->scaler_base,
++					  &rgb_scaler->hfilt_enable, 0);
++	} else {
++		mali_c720_ctx_group_write(ctx, pipe->scaler_base,
++					  &rgb_scaler->hfilt_tincr,
++					  config->hfilt_tincr);
++		mali_c720_ctx_group_write(ctx, pipe->scaler_base,
++					  &rgb_scaler->hfilt_start_phase,
++					  MALI_C720_SCALER_START_PHASE);
++		mali_c720_ctx_group_write(ctx, pipe->scaler_base,
++					  &rgb_scaler->hfilt_enable, 1);
++	}
 +
-+			param_entry = mali_c720_discovery_alloc_param(mali_c720,
-+								      discovery);
-+			if (!param_entry)
-+				return -ENOMEM;
++	if (!config->vfilt_enable) {
++		mali_c720_ctx_group_write(ctx, pipe->scaler_base,
++					  &rgb_scaler->vfilt_enable, 0);
++	} else {
++		mali_c720_ctx_group_write(ctx, pipe->scaler_base,
++					  &rgb_scaler->vfilt_tincr,
++					  config->vfilt_tincr);
++		mali_c720_ctx_group_write(ctx, pipe->scaler_base,
++					  &rgb_scaler->vfilt_start_phase,
++					  MALI_C720_SCALER_START_PHASE);
++		mali_c720_ctx_group_write(ctx, pipe->scaler_base,
++					  &rgb_scaler->vfilt_enable, 1);
++	}
 +
-+			mali_c720_discovery_parse_param_record(record, &param_desc);
-+			param_entry->id = param_desc.id;
-+			param_entry->value = param_desc.value;
-+			mali_c720_discovery_link_param(last_module, param_entry);
++	mali_c720_fr_pipe_bypass_scaler(ctx, 0);
++}
 +
-+			break;
-+		}
-+		case MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL:
-+		case MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL:
-+		case MALI_C720_DISC_V1_MODULE_ID_MODULE_CG_CONTROL:
-+		{
-+			struct mali_c720_disc_v1_module_desc module_desc;
-+			struct mali_c720_discovery_module *control_module;
++static void mali_c720_fr_pipe_bypass_crop(struct mali_c720_context *ctx,
++					  unsigned int bypass)
++{
++	struct mali_c720 *mali_c720 = ctx->mali_c720;
++	const struct mali_c720_pipeline_regs *pipeline = mali_c720->registers.top->pipeline;
 +
-+			if (!current_module) {
-+				dev_err(mali_c720->dev,
-+					"control descriptor without active module at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
++	mali_c720_ctx_group_write(ctx, mali_c720->top_base,
++				  &pipeline->bypass_fr0_crop, bypass);
++}
 +
-+			if (mali_c720_discovery_parse_module_record(mali_c720, record,
-+								    &module_desc)) {
-+				dev_err(mali_c720->dev,
-+					"invalid control module descriptor at record %u\n", i);
-+				return -EINVAL;
-+			}
++static void mali_c720_fr_pipe_program_crop(struct mali_c720_fr_pipe *pipe,
++					   const struct mali_c720_crop_config *crop)
++{
++	struct mali_c720 *mali_c720 = pipe->mdev.mali_c720;
++	const struct mali_c720_crop_regs *crop_regs = mali_c720->registers.modules->crop;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
 +
-+			control_module = mali_c720_discovery_alloc_module(mali_c720,
-+									  discovery);
-+			if (!control_module)
-+				return -ENOMEM;
++	if (crop->bypass)
++		return mali_c720_fr_pipe_bypass_crop(ctx, 1);
 +
-+			control_module->id = module_desc.id;
-+			control_module->instance_id = module_desc.instance_id;
-+			control_module->found = true;
-+			control_module->present = !module_desc.removed;
-+			control_module->base = module_desc.offset;
++	mali_c720_ctx_group_write(ctx, pipe->crop_base, &crop_regs->start_x, crop->start_x);
++	mali_c720_ctx_group_write(ctx, pipe->crop_base, &crop_regs->start_y, crop->start_y);
++	mali_c720_ctx_group_write(ctx, pipe->crop_base, &crop_regs->size_x, crop->size_x);
++	mali_c720_ctx_group_write(ctx, pipe->crop_base, &crop_regs->size_y, crop->size_y);
++	mali_c720_ctx_group_write(ctx, pipe->crop_base, &crop_regs->enable_crop, 1);
 +
-+			switch (field_id) {
-+			case MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL:
-+				mali_c720_discovery_link_mbist(current_module,
-+							       control_module);
-+				break;
-+			case MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL:
-+				mali_c720_discovery_link_config_crc(current_module,
-+								    control_module);
-+				break;
-+			default:
-+				mali_c720_discovery_link_clock_gating(current_module,
-+								      control_module);
-+				break;
-+			}
++	mali_c720_fr_pipe_bypass_crop(ctx, 0);
++}
 +
-+			last_module = control_module;
++void mali_c720_fr_pipe_apply_resizer_config(struct mali_c720_fr_pipe *pipe)
++{
++	struct mali_c720_fr_resizer_config *config = &pipe->resizer_config;
 +
-+			break;
-+		}
-+		default:
-+		{
-+			struct mali_c720_disc_v1_module_desc module_desc;
++	if (!pipe->mdev.mali_c720)
++		return;
 +
-+			if (!mali_c720_discovery_is_module_id(field_id)) {
-+				dev_err(mali_c720->dev,
-+					"unknown discovery field id %u at record %u\n",
-+					field_id, i);
-+				return -EINVAL;
-+			}
-+			if (!pipeline) {
-+				dev_err(mali_c720->dev,
-+					"module descriptor without active pipeline at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
++	guard(spinlock)(&pipe->resizer_lock);
++	if (!pipe->enabled_crops || !pipe->resizer_updated)
++		return;
 +
-+			if (mali_c720_discovery_parse_module_record(mali_c720, record,
-+								    &module_desc)) {
-+				dev_err(mali_c720->dev,
-+					"invalid module descriptor at record %u\n", i);
-+				return -EINVAL;
-+			}
-+			if (module_desc.id == MALI_C720_DISC_MODULE_ID_NONE) {
-+				dev_err(mali_c720->dev,
-+					"unsupported module id %u at record %u\n",
-+					field_id, i);
-+				return -EINVAL;
-+			}
++	mali_c720_fr_pipe_program_scaler(pipe, config);
++	mali_c720_fr_pipe_program_crop(pipe, &config->crop);
++	pipe->resizer_updated = false;
++}
 +
-+			if (module_desc.instance_id >=
-+			    MALI_C720_DISCOVERY_MAX_MODULE_INSTANCES) {
-+				dev_err(mali_c720->dev,
-+					"module %u instance %u exceeds supported limit %u at record %u\n",
-+					module_desc.id,
-+					module_desc.instance_id,
-+					MALI_C720_DISCOVERY_MAX_MODULE_INSTANCES, i);
-+				return -EINVAL;
-+			}
++static void mali_c720_fr_pipe_program_output_formatter(struct mali_c720_fr_pipe *pipe)
++{
++	struct mali_c720 *mali_c720 = pipe->mdev.mali_c720;
++	const struct mali_c720_out_format_regs *out_format =
++		mali_c720->registers.modules->out_format;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
++	u32 base = pipe->output_formatter_base;
 +
-+			module = mali_c720_discovery_alloc_module(mali_c720, discovery);
-+			if (!module)
-+				return -ENOMEM;
++	/* Default BT.709 limited-range RGB to YUV conversion in Q8 format. */
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_11, 47);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_12, 157);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_13, 16);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_21, 32794);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_22, 32855);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_23, 112);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_31, 112);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_32, 32869);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_33, 32777);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_o1, 4129);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_o2, 32768);
++	mali_c720_ctx_group_write(ctx, base, &out_format->coefft_o3, 32768);
++	mali_c720_ctx_group_write(ctx, base, &out_format->clip_min_y, 0);
++	mali_c720_ctx_group_write(ctx, base, &out_format->clip_max_y, 65535);
++	mali_c720_ctx_group_write(ctx, base, &out_format->clip_min_uv, 0);
++	mali_c720_ctx_group_write(ctx, base, &out_format->clip_max_uv, 65535);
++}
 +
-+			module->id = module_desc.id;
-+			module->instance_id = module_desc.instance_id;
-+			module->found = true;
-+			module->present = !module_desc.removed;
-+			module->base = module_desc.offset;
++static unsigned int mali_c720_fr_pipe_min_output_size(unsigned int input_size)
++{
++	u64 size;
 +
-+			if (current_module) {
-+				if (module_desc.id == MALI_C720_DISC_MODULE_ID_FBIST_BRIDGE &&
-+				    current_module->id != MALI_C720_DISC_MODULE_ID_FBIST_BRIDGE) {
-+					mali_c720_discovery_link_fbist(current_module,
-+								       module);
-+				} else {
-+					mali_c720_discovery_link_pipeline_module(pipeline, module);
-+					current_module = module;
-+				}
-+			} else if (list_empty(&pipeline->modules)) {
-+				mali_c720_discovery_link_pipeline_module(pipeline, module);
-+				current_module = module;
-+			} else {
-+				dev_err(mali_c720->dev,
-+					"failed to link module id %u instance %u in pipeline %u instance %u\n",
-+					module_desc.id, module_desc.instance_id,
-+					current_pipeline_id, current_pipeline_instance);
-+				return -EINVAL;
-+			}
++	/* Invert the phase-increment calculation and round up to fit Q4.20. */
++	size = (u64)input_size * MALI_C720_SCALER_FACTOR -
++	       MALI_C720_SCALER_START_PHASE - 1;
 +
-+			last_module = module;
++	return (unsigned int)DIV_ROUND_UP_ULL(size, MALI_C720_MAX_DOWNSCALE_RATIO) + 1;
++}
 +
-+			break;
-+		}
-+		}
++static int mali_c720_fr_pipe_enum_mbus_code(struct v4l2_subdev *sd,
++					    struct v4l2_subdev_state *state,
++					    struct v4l2_subdev_mbus_code_enum *code)
++{
++	if (code->index)
++		return -EINVAL;
 +
-+		if (in_subpipe) {
-+			if (!subpipe_desc_count) {
-+				dev_err(mali_c720->dev,
-+					"sub-pipeline descriptor count exhausted at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			subpipe_desc_count--;
-+		}
++	switch (code->pad) {
++	case MALI_C720_FR_PIPE_PAD_SINK_VIDEO:
++		code->code = MEDIA_BUS_FMT_RGB121212_1X36;
++		break;
++	case MALI_C720_FR_PIPE_PAD_SOURCE_RGB:
++		code->code = MEDIA_BUS_FMT_RGB161616_1X48;
++		break;
++	case MALI_C720_FR_PIPE_PAD_SOURCE_YUV:
++		/*
++		 * Chroma subsampling limits the UV planes to 12 bits of precision,
++		 * although the media bus width remains 16 bits.
++		 */
++		code->code = MEDIA_BUS_FMT_YUV16_1X48;
++		break;
++	default:
++		return -EINVAL;
 +	}
 +
 +	return 0;
 +}
 +
-+int mali_c720_discovery_init(struct mali_c720 *mali_c720, resource_size_t reg_size)
++static int mali_c720_fr_pipe_enum_frame_size(struct v4l2_subdev *sd,
++					     struct v4l2_subdev_state *state,
++					     struct v4l2_subdev_frame_size_enum *fse)
 +{
-+	struct mali_c720_discovery *discovery = &mali_c720->discovery;
-+	__le32 *records;
-+	u32 header;
-+	u32 footer;
-+	u16 desc_count;
-+	u16 version;
-+	u16 footer_crc;
-+	u16 computed_crc;
-+	unsigned int pipeline_id;
-+	unsigned int instance_id;
-+	size_t word_count;
++	struct v4l2_rect *crop;
++
++	if (fse->index)
++		return -EINVAL;
++
++	switch (fse->pad) {
++	case MALI_C720_FR_PIPE_PAD_SINK_VIDEO:
++		if (fse->code != MEDIA_BUS_FMT_RGB121212_1X36)
++			return -EINVAL;
++
++		fse->min_width = MALI_C720_MIN_INPUT_WIDTH;
++		fse->min_height = MALI_C720_MIN_INPUT_HEIGHT;
++		fse->max_width = MALI_C720_MAX_WIDTH;
++		fse->max_height = MALI_C720_MAX_HEIGHT;
++
++		return 0;
++	case MALI_C720_FR_PIPE_PAD_SOURCE_RGB:
++		if (fse->code != MEDIA_BUS_FMT_RGB161616_1X48)
++			return -EINVAL;
++		break;
++	case MALI_C720_FR_PIPE_PAD_SOURCE_YUV:
++		if (fse->code != MEDIA_BUS_FMT_YUV16_1X48)
++			return -EINVAL;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	crop = v4l2_subdev_state_get_crop(state, fse->pad);
++
++	fse->min_width = crop->width;
++	fse->min_height = crop->height;
++	fse->max_width = crop->width;
++	fse->max_height = crop->height;
++
++	return 0;
++}
++
++static int mali_c720_fr_pipe_set_fmt(struct v4l2_subdev *sd,
++				     const struct v4l2_subdev_client_info *ci,
++				     struct v4l2_subdev_state *state,
++				     struct v4l2_subdev_format *format)
++{
++	struct v4l2_mbus_framefmt *fmt = &format->format;
++	struct v4l2_mbus_framefmt *src_fmt, *sink_fmt;
++	struct v4l2_rect *compose;
++
++	if (format->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
++	    media_entity_is_streaming(&sd->entity))
++		return -EBUSY;
++
++	/*
++	 * Disallow set_fmt on the source pads; format is fixed and the size
++	 * is propagated from the sink pad.
++	 */
++	if (format->pad != MALI_C720_FR_PIPE_PAD_SINK_VIDEO)
++		return v4l2_subdev_get_fmt(sd, state, format);
++
++	sink_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO);
++
++	/*
++	 * Clamp to min/max and then reset crop and compose rectangles to the
++	 * newly applied size.
++	 */
++	sink_fmt->width = fmt->width;
++	sink_fmt->height = fmt->height;
++	v4l_bound_align_image(&sink_fmt->width, MALI_C720_MIN_INPUT_WIDTH,
++			      MALI_C720_MAX_WIDTH, 1,
++			      &sink_fmt->height, MALI_C720_MIN_INPUT_HEIGHT,
++			      MALI_C720_MAX_HEIGHT, 1, 0);
++
++	*fmt = *sink_fmt;
++
++	compose = v4l2_subdev_state_get_compose(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO);
++	compose->left = 0;
++	compose->top = 0;
++	compose->width = sink_fmt->width;
++	compose->height = sink_fmt->height;
++
++	*v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB) = *compose;
++	*v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_YUV) = *compose;
++
++	/*
++	 * Propagate format to source pads. On the RGB output pad use
++	 * the internal RGB processed format, and on the YUV pad use the internal
++	 * YUV processed format. The sizes on both pads are the same as the shared source
++	 * crop rectangle. The "code" "field" "colorspace" fields are set in
++	 * .init_state() and fixed for both source pads.
++	 */
++	src_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB);
++	src_fmt->width = compose->width;
++	src_fmt->height = compose->height;
++
++	src_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SOURCE_YUV);
++	src_fmt->width = compose->width;
++	src_fmt->height = compose->height;
++
++	return 0;
++}
++
++static int mali_c720_fr_pipe_get_selection(struct v4l2_subdev *sd,
++					   const struct v4l2_subdev_client_info *ci,
++					   struct v4l2_subdev_state *state,
++					   struct v4l2_subdev_selection *sel)
++{
++	const struct v4l2_mbus_framefmt *sink_fmt;
++	const struct v4l2_rect *compose;
++
++	switch (sel->target) {
++	case V4L2_SEL_TGT_CROP:
++		if (sel->pad != MALI_C720_FR_PIPE_PAD_SOURCE_RGB &&
++		    sel->pad != MALI_C720_FR_PIPE_PAD_SOURCE_YUV)
++			return -EINVAL;
++
++		sel->r = *v4l2_subdev_state_get_crop(state, sel->pad);
++		break;
++	case V4L2_SEL_TGT_COMPOSE:
++		if (sel->pad != MALI_C720_FR_PIPE_PAD_SINK_VIDEO)
++			return -EINVAL;
++
++		sel->r = *v4l2_subdev_state_get_compose(state, sel->pad);
++		break;
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++		if (sel->pad != MALI_C720_FR_PIPE_PAD_SOURCE_RGB &&
++		    sel->pad != MALI_C720_FR_PIPE_PAD_SOURCE_YUV)
++			return -EINVAL;
++
++		compose = v4l2_subdev_state_get_compose(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO);
++		sel->r = (struct v4l2_rect) {
++			.width = compose->width,
++			.height = compose->height,
++		};
++		break;
++	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
++		if (sel->pad != MALI_C720_FR_PIPE_PAD_SINK_VIDEO)
++			return -EINVAL;
++
++		sink_fmt = v4l2_subdev_state_get_format(state, sel->pad);
++		sel->r = (struct v4l2_rect) {
++			.width = sink_fmt->width,
++			.height = sink_fmt->height,
++		};
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int mali_c720_fr_pipe_set_crop(struct v4l2_subdev *sd,
++				      struct v4l2_subdev_state *state,
++				      struct v4l2_subdev_selection *sel)
++{
++	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
++	struct mali_c720_fr_pipe *pipe = mali_c720_sd_to_sd(mdev, struct mali_c720_fr_pipe);
++	struct v4l2_mbus_framefmt *src_fmt;
++	struct v4l2_rect *compose, *crop, adjusted_size;
++	struct v4l2_rect requested_size = {
++		.width = sel->r.width,
++		.height = sel->r.height,
++	};
++
++	crop = v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB);
++	compose = v4l2_subdev_state_get_compose(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO);
++
++	adjusted_size = requested_size;
++
++	/* Streaming fixes the output size, but crop offsets may still change. */
++	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
++	    media_entity_is_streaming(&sd->entity)) {
++		v4l2_rect_set_size_to(&adjusted_size, crop);
++	} else {
++		/* The alignment helper rounds odd sizes up; LE alone needs down. */
++		if ((sel->flags & V4L2_SEL_FLAG_LE) && !(sel->flags & V4L2_SEL_FLAG_GE)) {
++			adjusted_size.width &= ~1U;
++			adjusted_size.height &= ~1U;
++		}
++
++		v4l_bound_align_image(&adjusted_size.width, MALI_C720_MIN_OUTPUT_WIDTH,
++				      compose->width, 1,
++				      &adjusted_size.height, MALI_C720_MIN_OUTPUT_HEIGHT,
++				      compose->height, 1, 0);
++	}
++
++	/* GE/LE constrain size independently of crop position. */
++	if ((sel->flags & V4L2_SEL_FLAG_GE) &&
++	    !v4l2_rect_enclosed(&requested_size, &adjusted_size))
++		return -ERANGE;
++	if ((sel->flags & V4L2_SEL_FLAG_LE) &&
++	    !v4l2_rect_enclosed(&adjusted_size, &requested_size))
++		return -ERANGE;
++
++	crop->left = sel->r.left;
++	crop->top = sel->r.top;
++	v4l2_rect_set_size_to(crop, &adjusted_size);
++
++	/* Constrain offsets within the compose window and align to even pixels. */
++	v4l2_rect_map_inside(crop, compose);
++	crop->left &= ~1;
++	crop->top &= ~1;
++
++	*v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_YUV) = *crop;
++
++	if (sel->which == V4L2_SUBDEV_FORMAT_TRY ||
++	    !media_entity_is_streaming(&sd->entity)) {
++		src_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB);
++		src_fmt->width = crop->width;
++		src_fmt->height = crop->height;
++
++		src_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SOURCE_YUV);
++		src_fmt->width = crop->width;
++		src_fmt->height = crop->height;
++	}
++
++	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
++	    v4l2_subdev_is_streaming(sd))
++		mali_c720_fr_pipe_update_resizer_config(pipe, state);
++
++	sel->r = *crop;
++	return 0;
++}
++
++static int mali_c720_fr_pipe_set_compose(struct v4l2_subdev *sd,
++					 struct v4l2_subdev_state *state,
++					 struct v4l2_subdev_selection *sel)
++{
++	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
++	struct mali_c720_fr_pipe *pipe = mali_c720_sd_to_sd(mdev, struct mali_c720_fr_pipe);
++	struct v4l2_mbus_framefmt *sink_fmt, *src_fmt;
++	struct v4l2_rect *crop, *compose, adjusted_size;
++	struct v4l2_rect requested_size = {
++		.width = sel->r.width,
++		.height = sel->r.height,
++	};
++	unsigned int min_width, min_height;
++
++	sink_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO);
++	crop = v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB);
++	compose = v4l2_subdev_state_get_compose(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO);
++
++	min_width = mali_c720_fr_pipe_min_output_size(sink_fmt->width);
++	min_height = mali_c720_fr_pipe_min_output_size(sink_fmt->height);
++
++	/* Preserve the output crop size while streaming and respect the scaler limit. */
++	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
++	    media_entity_is_streaming(&sd->entity)) {
++		min_width = MAX(min_width, crop->width);
++		min_height = MAX(min_height, crop->height);
++	} else {
++		min_width = MAX(min_width, MALI_C720_MIN_OUTPUT_WIDTH);
++		min_height = MAX(min_height, MALI_C720_MIN_OUTPUT_HEIGHT);
++	}
++
++	/* The alignment helper rounds odd sizes up; LE alone needs down. */
++	adjusted_size = requested_size;
++	if ((sel->flags & V4L2_SEL_FLAG_LE) && !(sel->flags & V4L2_SEL_FLAG_GE)) {
++		adjusted_size.width &= ~1U;
++		adjusted_size.height &= ~1U;
++	}
++	v4l_bound_align_image(&adjusted_size.width, min_width, sink_fmt->width, 1,
++			      &adjusted_size.height, min_height, sink_fmt->height, 1, 0);
++
++	if ((sel->flags & V4L2_SEL_FLAG_GE) &&
++	    !v4l2_rect_enclosed(&requested_size, &adjusted_size))
++		return -ERANGE;
++	if ((sel->flags & V4L2_SEL_FLAG_LE) &&
++	    !v4l2_rect_enclosed(&adjusted_size, &requested_size))
++		return -ERANGE;
++
++	*compose = adjusted_size;
++
++	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
++	    media_entity_is_streaming(&sd->entity)) {
++		/* Keep crop offsets inside the new compose bounds without resizing. */
++		v4l2_rect_map_inside(crop, compose);
++	} else {
++		*crop = *compose;
++	}
++
++	*v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_YUV) = *crop;
++
++	if (sel->which == V4L2_SUBDEV_FORMAT_TRY ||
++	    !media_entity_is_streaming(&sd->entity)) {
++		src_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB);
++		src_fmt->width = compose->width;
++		src_fmt->height = compose->height;
++
++		src_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SOURCE_YUV);
++		src_fmt->width = compose->width;
++		src_fmt->height = compose->height;
++	}
++
++	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
++	    v4l2_subdev_is_streaming(sd))
++		mali_c720_fr_pipe_update_resizer_config(pipe, state);
++
++	sel->r = *compose;
++	return 0;
++}
++
++static int mali_c720_fr_pipe_set_selection(struct v4l2_subdev *sd,
++					   const struct v4l2_subdev_client_info *ci,
++					   struct v4l2_subdev_state *state,
++					   struct v4l2_subdev_selection *sel)
++{
++	/*
++	 * RGB and YUV share one post-scaler crop. Expose it on both source pads;
++	 * changing either updates the crop and output dimensions of both pads.
++	 */
++	if (sel->target == V4L2_SEL_TGT_CROP &&
++	    (sel->pad == MALI_C720_FR_PIPE_PAD_SOURCE_RGB ||
++	     sel->pad == MALI_C720_FR_PIPE_PAD_SOURCE_YUV))
++		return mali_c720_fr_pipe_set_crop(sd, state, sel);
++
++	if (sel->target == V4L2_SEL_TGT_COMPOSE &&
++	    sel->pad == MALI_C720_FR_PIPE_PAD_SINK_VIDEO)
++		return mali_c720_fr_pipe_set_compose(sd, state, sel);
++
++	return -EINVAL;
++}
++
++static int mali_c720_fr_pipe_enable_streams(struct v4l2_subdev *sd,
++					    struct v4l2_subdev_state *state, u32 pad,
++					    u64 streams_mask)
++{
++	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
++	struct mali_c720 *mali_c720 = mdev->mali_c720;
++	const struct mali_c720_pipeline_regs *pipeline = mali_c720->registers.top->pipeline;
++	struct mali_c720_fr_pipe *pipe =
++		mali_c720_sd_to_sd(mdev, struct mali_c720_fr_pipe);
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
++	struct v4l2_subdev *src_sd;
++	struct media_pad *sink_pad, *remote_src;
 +	int ret;
 +
-+	header = mali_c720_read_raw(mali_c720, CAPABILITY_DISCOVERY_HEADER_OFFSET);
-+	if (mali_c720_discovery_field_id(header) !=
-+	    MALI_C720_DISC_V1_FIELD_LIST_HEADER) {
-+		dev_err(mali_c720->dev, "discovery header missing\n");
-+		return -EINVAL;
-+	}
-+
-+	version = FIELD_GET(MALI_C720_DISC_V1_LIST_VERSION_MASK, header);
-+	if (version != 1) {
-+		dev_err(mali_c720->dev, "unsupported discovery version %u\n",
-+			version);
-+		return -EINVAL;
-+	}
-+
-+	desc_count = FIELD_GET(MALI_C720_DISC_V1_LIST_DESC_COUNT_MASK, header);
-+	if (desc_count < 2) {
-+		dev_err(mali_c720->dev, "discovery descriptor count %u is invalid\n",
-+			desc_count);
-+		return -EINVAL;
-+	}
-+
-+	word_count = (size_t)desc_count + 1;
-+	if (word_count > reg_size / sizeof(u32)) {
++	sink_pad = &pipe->pads[MALI_C720_FR_PIPE_PAD_SINK_VIDEO];
++	remote_src = media_pad_remote_pad_unique(sink_pad);
++	if (IS_ERR(remote_src)) {
 +		dev_err(mali_c720->dev,
-+			"discovery table exceeds mapped register space (%zu words > %pa bytes)\n",
-+			word_count, &reg_size);
++			"No remote source for fr 0 pipe\n");
 +		return -EINVAL;
 +	}
 +
-+	records = kvcalloc(word_count, sizeof(*records), GFP_KERNEL);
-+	if (!records)
-+		return -ENOMEM;
++	src_sd = media_entity_to_v4l2_subdev(remote_src->entity);
++	mali_c720_ctx_group_write(ctx, mali_c720->top_base,
++				  &pipeline->fr0_hv_cv_mux_sel,
++				  ISP_TOP_FR0_HV_CV_MUX_SEL_HV);
 +
-+	memcpy_fromio(records, mali_c720->base, word_count * sizeof(*records));
++	/* Enable the upstream subdevice unless another output already enabled it. */
++	ret = v4l2_subdev_enable_streams(src_sd, remote_src->index, BIT(0));
++	if (ret && ret != -EALREADY)
++		return ret;
 +
-+	footer = le32_to_cpu(records[desc_count]);
-+	if (mali_c720_discovery_field_id(footer) !=
-+	    MALI_C720_DISC_V1_FIELD_LIST_FOOTER) {
-+		dev_err(mali_c720->dev, "discovery footer missing\n");
-+		ret = -EINVAL;
-+		goto out_free_records;
++	pipe->remote_src = remote_src;
++
++	mali_c720_fr_pipe_update_resizer_config(pipe, state);
++	if (pad == MALI_C720_FR_PIPE_PAD_SOURCE_YUV)
++		mali_c720_fr_pipe_program_output_formatter(pipe);
++
++	guard(spinlock)(&pipe->resizer_lock);
++	pipe->enabled_crops |= BIT(pad);
++
++	return 0;
++}
++
++static int mali_c720_fr_pipe_disable_streams(struct v4l2_subdev *sd,
++					     struct v4l2_subdev_state *state, u32 pad,
++					     u64 streams_mask)
++{
++	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
++	struct mali_c720_fr_pipe *pipe =
++		mali_c720_sd_to_sd(mdev, struct mali_c720_fr_pipe);
++	struct v4l2_subdev *src_sd;
++
++	if (pipe->remote_src) {
++		src_sd = media_entity_to_v4l2_subdev(pipe->remote_src->entity);
++		v4l2_subdev_disable_streams(src_sd, pipe->remote_src->index,
++					    BIT(0));
 +	}
++	pipe->remote_src = NULL;
 +
-+	footer_crc = FIELD_GET(MALI_C720_DISC_V1_FOOTER_CRC_MASK, footer);
-+	computed_crc = mali_c720_discovery_crc16_ibm_3740(records, desc_count);
-+	if (computed_crc != footer_crc) {
++	guard(spinlock)(&pipe->resizer_lock);
++	pipe->enabled_crops &= ~BIT(pad);
++
++	return 0;
++}
++
++static const struct v4l2_subdev_pad_ops mali_c720_fr_pipe_pad_ops = {
++	.enum_mbus_code		= mali_c720_fr_pipe_enum_mbus_code,
++	.enum_frame_size	= mali_c720_fr_pipe_enum_frame_size,
++	.get_fmt		= v4l2_subdev_get_fmt,
++	.set_fmt		= mali_c720_fr_pipe_set_fmt,
++	.get_selection		= mali_c720_fr_pipe_get_selection,
++	.set_selection		= mali_c720_fr_pipe_set_selection,
++	.link_validate		= v4l2_subdev_link_validate_default,
++	.enable_streams		= mali_c720_fr_pipe_enable_streams,
++	.disable_streams	= mali_c720_fr_pipe_disable_streams,
++};
++
++static const struct v4l2_subdev_ops mali_c720_fr_pipe_ops = {
++	.pad	= &mali_c720_fr_pipe_pad_ops,
++};
++
++static int mali_c720_fr_pipe_init_state(struct v4l2_subdev *sd,
++					struct v4l2_subdev_state *state)
++{
++	struct v4l2_mbus_framefmt *sink_fmt, *src_fmt;
++	struct v4l2_rect *out_crop, *in_compose;
++
++	sink_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO);
++	in_compose = v4l2_subdev_state_get_compose(state, MALI_C720_FR_PIPE_PAD_SINK_VIDEO);
++	out_crop = v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB);
++
++	sink_fmt->width = MALI_C720_DEFAULT_WIDTH;
++	sink_fmt->height = MALI_C720_DEFAULT_HEIGHT;
++	sink_fmt->field = V4L2_FIELD_NONE;
++	sink_fmt->code = MEDIA_BUS_FMT_RGB121212_1X36;
++	sink_fmt->colorspace = V4L2_COLORSPACE_SRGB;
++	sink_fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(sink_fmt->colorspace);
++	sink_fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(sink_fmt->colorspace);
++	sink_fmt->quantization =
++		V4L2_MAP_QUANTIZATION_DEFAULT(true, sink_fmt->colorspace,
++					      sink_fmt->ycbcr_enc);
++
++	in_compose->top = 0;
++	in_compose->left = 0;
++	in_compose->width = MALI_C720_DEFAULT_WIDTH;
++	in_compose->height = MALI_C720_DEFAULT_HEIGHT;
++
++	*out_crop = *in_compose;
++	*v4l2_subdev_state_get_crop(state, MALI_C720_FR_PIPE_PAD_SOURCE_YUV) = *out_crop;
++
++	src_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SOURCE_RGB);
++	src_fmt->width = MALI_C720_DEFAULT_WIDTH;
++	src_fmt->height = MALI_C720_DEFAULT_HEIGHT;
++	src_fmt->field = V4L2_FIELD_NONE;
++	src_fmt->code = MEDIA_BUS_FMT_RGB161616_1X48;
++	src_fmt->colorspace = V4L2_COLORSPACE_SRGB;
++	src_fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(src_fmt->colorspace);
++	src_fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(src_fmt->colorspace);
++	src_fmt->quantization =
++		V4L2_MAP_QUANTIZATION_DEFAULT(true, src_fmt->colorspace,
++					      src_fmt->ycbcr_enc);
++
++	src_fmt = v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_SOURCE_YUV);
++	src_fmt->width = MALI_C720_DEFAULT_WIDTH;
++	src_fmt->height = MALI_C720_DEFAULT_HEIGHT;
++	src_fmt->field = V4L2_FIELD_NONE;
++	src_fmt->code = MEDIA_BUS_FMT_YUV16_1X48;
++	src_fmt->colorspace = V4L2_COLORSPACE_SRGB;
++	src_fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(src_fmt->colorspace);
++	src_fmt->ycbcr_enc = V4L2_YCBCR_ENC_709;
++	src_fmt->quantization =
++		V4L2_MAP_QUANTIZATION_DEFAULT(false, src_fmt->colorspace,
++					      src_fmt->ycbcr_enc);
++
++	return 0;
++}
++
++static const struct v4l2_subdev_internal_ops mali_c720_fr_pipe_internal_ops = {
++	.init_state = mali_c720_fr_pipe_init_state,
++};
++
++static int mali_c720_fr_pipe_fetch_discovery_data(struct mali_c720 *mali_c720,
++						  struct mali_c720_fr_pipe *pipe)
++{
++	const struct mali_c720_discovery_target crop = {
++		.module_id = MALI_C720_DISC_MODULE_ID_CROP,
++		.pipeline_id = MALI_C720_DISC_PIPE_FR_OUTPUT,
++	};
++	const struct mali_c720_discovery_target scaler = {
++		.module_id = MALI_C720_DISC_MODULE_ID_SCALER_RGB,
++		.pipeline_id = MALI_C720_DISC_PIPE_FR_OUTPUT,
++	};
++	const struct mali_c720_discovery_target output_formatter = {
++		.module_id = MALI_C720_DISC_MODULE_ID_OUTPUT_FORMATTER,
++		.pipeline_id = MALI_C720_DISC_PIPE_FR_OUTPUT,
++	};
++	int ret;
++
++	ret = mali_c720_discovery_get_module_base(mali_c720, &crop, &pipe->crop_base);
++	if (ret)
++		return ret;
++
++	ret = mali_c720_discovery_get_module_base(mali_c720, &scaler,
++						  &pipe->scaler_base);
++	if (ret)
++		return ret;
++
++	ret = mali_c720_discovery_get_module_base(mali_c720, &output_formatter,
++						  &pipe->output_formatter_base);
++	if (ret)
++		return ret;
++
++	ret = mali_c720_discovery_get_module_table_base(mali_c720, &scaler,
++							MALI_C720_DISC_TABLE_SCALER_RGB_H_MEM_ID,
++							&pipe->scaler_hmem_base);
++	if (ret)
++		return ret;
++
++	ret = mali_c720_discovery_get_module_table_base(mali_c720, &scaler,
++							MALI_C720_DISC_TABLE_SCALER_RGB_V_MEM_ID,
++							&pipe->scaler_vmem_base);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static const struct media_entity_operations mali_c720_fr_pipe_media_ops = {
++	.link_validate		= v4l2_subdev_link_validate,
++};
++
++int mali_c720_register_fr_pipe(struct mali_c720 *mali_c720)
++{
++	struct mali_c720_fr_pipe *pipe = &mali_c720->fr_pipe;
++	struct mali_c720_subdev *mdev = &pipe->mdev;
++	struct v4l2_subdev *sd = &mdev->sd;
++	int ret;
++
++	ret = mali_c720_fr_pipe_fetch_discovery_data(mali_c720, pipe);
++	if (ret) {
 +		dev_err(mali_c720->dev,
-+			"discovery CRC mismatch: computed 0x%04x expected 0x%04x\n",
-+			computed_crc, footer_crc);
-+		ret = -EINVAL;
-+		goto out_free_records;
++			"Failed to fetch discovery data for fr 0 pipe: %d\n", ret);
++		return ret;
 +	}
 +
-+	memset(discovery, 0, sizeof(*discovery));
-+	discovery->version = MALI_C720_DISCOVERY_VERSION_1;
-+	for (pipeline_id = 0; pipeline_id < MALI_C720_DISC_PIPE_MAX; pipeline_id++)
-+		for (instance_id = 0;
-+		     instance_id < MALI_C720_DISCOVERY_MAX_PIPELINE_INSTANCES;
-+		     instance_id++)
-+			INIT_LIST_HEAD(&discovery->pipelines[pipeline_id][instance_id].modules);
++	mdev->mali_c720 = mali_c720;
 +
-+	ret = mali_c720_discovery_parse_v1(mali_c720, discovery, records,
-+					   desc_count);
++	spin_lock_init(&pipe->resizer_lock);
++	v4l2_subdev_init(sd, &mali_c720_fr_pipe_ops);
++	sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
++	sd->entity.ops = &mali_c720_fr_pipe_media_ops;
++	sd->entity.function = MEDIA_ENT_F_PROC_VIDEO_ISP;
++	sd->internal_ops = &mali_c720_fr_pipe_internal_ops;
++	strscpy(sd->name, "mali-c720 fr 0 pipe", sizeof(sd->name));
 +
-+out_free_records:
-+	kvfree(records);
++	pipe->pads[MALI_C720_FR_PIPE_PAD_SINK_VIDEO].flags = MEDIA_PAD_FL_SINK |
++							     MEDIA_PAD_FL_MUST_CONNECT;
++	pipe->pads[MALI_C720_FR_PIPE_PAD_SOURCE_RGB].flags = MEDIA_PAD_FL_SOURCE;
++	pipe->pads[MALI_C720_FR_PIPE_PAD_SOURCE_YUV].flags = MEDIA_PAD_FL_SOURCE;
++	ret = media_entity_pads_init(&sd->entity,
++				     MALI_C720_FR_PIPE_NUM_PADS,
++				     pipe->pads);
++	if (ret)
++		goto err_clear_parent;
++
++	ret = v4l2_subdev_init_finalize(sd);
++	if (ret)
++		goto err_cleanup_media_entity;
++
++	ret = v4l2_device_register_subdev(&mali_c720->v4l2_dev, sd);
++	if (ret)
++		goto err_cleanup_subdev;
++
++	return 0;
++
++err_cleanup_subdev:
++	v4l2_subdev_cleanup(sd);
++err_cleanup_media_entity:
++	media_entity_cleanup(&sd->entity);
++err_clear_parent:
++	mdev->mali_c720 = NULL;
++
 +	return ret;
 +}
 +
-+int mali_c720_discovery_get_module_base(struct mali_c720 *mali_c720,
-+					const struct mali_c720_discovery_target *target,
-+					u32 *base)
++void mali_c720_unregister_fr_pipe(struct mali_c720 *mali_c720)
 +{
-+	const struct mali_c720_discovery_module *module;
++	struct mali_c720_fr_pipe *pipe = &mali_c720->fr_pipe;
++	struct mali_c720_subdev *mdev = &pipe->mdev;
 +
-+	module = mali_c720_discovery_get_module(&mali_c720->discovery, target);
-+	if (!module || !module->found) {
-+		dev_warn_once(mali_c720->dev,
-+			      "No module found for module id %u instance %u in pipeline %u instance %u\n",
-+			      target->module_id, target->module_instance,
-+			      target->pipeline_id, target->pipeline_instance);
-+		return -ENOENT;
-+	}
++	if (!mdev->mali_c720)
++		return;
 +
-+	if (!module->present) {
-+		dev_warn_once(mali_c720->dev,
-+			      "module id %u instance %u in pipeline %u instance %u is not present\n",
-+			      target->module_id, target->module_instance,
-+			      target->pipeline_id, target->pipeline_instance);
-+		return -ENODEV;
-+	}
-+
-+	*base = module->base;
-+	return 0;
++	v4l2_device_unregister_subdev(&mdev->sd);
 +}
 +
-+int mali_c720_discovery_get_module_table_base(struct mali_c720 *mali_c720,
-+					      const struct mali_c720_discovery_target *target,
-+					      unsigned int table_id,
-+					      u32 *base)
++void mali_c720_cleanup_fr_pipe(struct mali_c720 *mali_c720)
 +{
-+	const struct mali_c720_discovery_module *module;
-+	const struct mali_c720_discovery_table *memory;
++	struct mali_c720_fr_pipe *pipe = &mali_c720->fr_pipe;
++	struct mali_c720_subdev *mdev = &pipe->mdev;
 +
-+	module = mali_c720_discovery_get_module(&mali_c720->discovery, target);
-+	if (!module || !module->found) {
-+		dev_warn_once(mali_c720->dev,
-+			      "No module found for module id %u instance %u in pipeline %u instance %u\n",
-+			      target->module_id, target->module_instance,
-+			      target->pipeline_id, target->pipeline_instance);
-+		return -ENOENT;
-+	}
++	if (!mdev->mali_c720)
++		return;
 +
-+	if (!module->present) {
-+		dev_warn_once(mali_c720->dev,
-+			      "module id %u instance %u in pipeline %u instance %u is not present\n",
-+			      target->module_id, target->module_instance,
-+			      target->pipeline_id, target->pipeline_instance);
-+		return -ENODEV;
-+	}
-+
-+	memory = mali_c720_discovery_find_memory(module, table_id);
-+	if (!memory)
-+		return -ENOENT;
-+
-+	*base = memory->base;
-+
-+	return 0;
++	v4l2_subdev_cleanup(&mdev->sd);
++	media_entity_cleanup(&mdev->sd.entity);
++	mdev->mali_c720 = NULL;
 +}
-+
-+bool mali_c720_discovery_module_present(struct mali_c720 *mali_c720,
-+					const struct mali_c720_discovery_target *target)
-+{
-+	const struct mali_c720_discovery_module *module;
-+
-+	module = mali_c720_discovery_get_module(&mali_c720->discovery, target);
-+	if (!module || !module->found)
-+		return false;
-+
-+	return module->present;
-+}
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-discovery.h b/drivers/media/platform/arm/mali-c720/mali-c720-discovery.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..de52553876681feda4176682772b1432358b2bb7
---- /dev/null
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-discovery.h
-@@ -0,0 +1,212 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * ARM Mali-C720 ISP Driver - Capability discovery
-+ *
-+ * Copyright (C) 2026 Arm Ltd
-+ */
-+
-+#ifndef MALI_C720_DISCOVERY_H
-+#define MALI_C720_DISCOVERY_H
-+
-+#include <linux/bitops.h>
-+#include <linux/list.h>
-+#include <linux/types.h>
-+
-+/*
-+ * Capability discovery describes the ISP configuration selected at hardware
-+ * synthesis time, including module presence, instances, register addresses
-+ * and memory tables. The driver parses it during probe and caches the
-+ * configuration for runtime lookups. The hardware topology remains fixed
-+ * at runtime.
-+ *
-+ * The discovery version refers to the format of the table. Future hardware
-+ * revisions may introduce a new version.
-+ */
-+
-+struct mali_c720;
-+
-+#define MALI_C720_DISCOVERY_MAX_MODULES		384
-+#define MALI_C720_DISCOVERY_MAX_MEMORIES	32
-+#define MALI_C720_DISCOVERY_MAX_PARAMS		32
-+#define MALI_C720_DISCOVERY_MAX_PIPELINE_INSTANCES	4
-+#define MALI_C720_DISCOVERY_MAX_MODULE_INSTANCES	8
-+#define MALI_C720_DISCOVERY_MAX_TABLE_INSTANCES		4
-+
-+enum mali_c720_discovery_version_id {
-+	MALI_C720_DISCOVERY_VERSION_INVALID,
-+	MALI_C720_DISCOVERY_VERSION_1,
-+};
-+
-+enum mali_c720_discovery_pipeline_id {
-+	MALI_C720_DISC_PIPE_GLOBAL,
-+	MALI_C720_DISC_PIPE_INPUT,
-+	MALI_C720_DISC_PIPE_HV,
-+	MALI_C720_DISC_PIPE_CV,
-+	MALI_C720_DISC_PIPE_RAW_OUTPUT,
-+	MALI_C720_DISC_PIPE_FR_OUTPUT,
-+	MALI_C720_DISC_PIPE_PYR_OUTPUT,
-+	MALI_C720_DISC_PIPE_FOV_OUTPUT,
-+	MALI_C720_DISC_PIPE_STATS,
-+	MALI_C720_DISC_PIPE_TPG,
-+	MALI_C720_DISC_PIPE_MAX,
-+};
-+
-+enum mali_c720_discovery_module_id {
-+	MALI_C720_DISC_MODULE_ID_NONE = 0,
-+	MALI_C720_DISC_MODULE_ID_CM_FULL,
-+	MALI_C720_DISC_MODULE_ID_GLOBAL_ISP_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_INTERRUPT_CONTROLLER,
-+	MALI_C720_DISC_MODULE_ID_FAULT_COLLECTOR,
-+	MALI_C720_DISC_MODULE_ID_MODULE_BIST_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_MODULE_CRC_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_MODULE_CG_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_CM_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_CM_SLOT_LOADABLE,
-+	MALI_C720_DISC_MODULE_ID_PIPELINE_GLOBAL_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_DIGITAL_GAIN,
-+	MALI_C720_DISC_MODULE_ID_GAIN_AND_OFFSET,
-+	MALI_C720_DISC_MODULE_ID_BLACK_LEVEL,
-+	MALI_C720_DISC_MODULE_ID_WB_GAIN,
-+	MALI_C720_DISC_MODULE_ID_OFFSET,
-+	MALI_C720_DISC_MODULE_ID_SQUARE_ROOT_RAW,
-+	MALI_C720_DISC_MODULE_ID_SQUARE_RAW,
-+	MALI_C720_DISC_MODULE_ID_SQUARE_ROOT_RGB,
-+	MALI_C720_DISC_MODULE_ID_SQUARE_RGB,
-+	MALI_C720_DISC_MODULE_ID_DECOMPANDER,
-+	MALI_C720_DISC_MODULE_ID_FRAME_STITCHING,
-+	MALI_C720_DISC_MODULE_ID_DEFECT_PIXEL,
-+	MALI_C720_DISC_MODULE_ID_RGBIR_REMOSAIC,
-+	MALI_C720_DISC_MODULE_ID_CA_CORRECTION,
-+	MALI_C720_DISC_MODULE_ID_TEMPER,
-+	MALI_C720_DISC_MODULE_ID_SINTER,
-+	MALI_C720_DISC_MODULE_ID_SMART_SHADING,
-+	MALI_C720_DISC_MODULE_ID_RAW_TO_INTENSITY,
-+	MALI_C720_DISC_MODULE_ID_DEHAZE,
-+	MALI_C720_DISC_MODULE_ID_IRIDIX,
-+	MALI_C720_DISC_MODULE_ID_DEMOSAIC_STD,
-+	MALI_C720_DISC_MODULE_ID_DEMOSAIC_DFD,
-+	MALI_C720_DISC_MODULE_ID_PURPLE_FRINGE,
-+	MALI_C720_DISC_MODULE_ID_CCM,
-+	MALI_C720_DISC_MODULE_ID_CNR,
-+	MALI_C720_DISC_MODULE_ID_SCALER_RGB,
-+	MALI_C720_DISC_MODULE_ID_SCALER_RAW,
-+	MALI_C720_DISC_MODULE_ID_CROP,
-+	MALI_C720_DISC_MODULE_ID_SHARPENING_RGB,
-+	MALI_C720_DISC_MODULE_ID_SHARPENING_RAW,
-+	MALI_C720_DISC_MODULE_ID_GAMMA,
-+	MALI_C720_DISC_MODULE_ID_TC_LUT_RGB,
-+	MALI_C720_DISC_MODULE_ID_TC_LUT_RAW,
-+	MALI_C720_DISC_MODULE_ID_OUTPUT_FORMATTER,
-+	MALI_C720_DISC_MODULE_ID_OUTPUT_MULTIPLEXER,
-+	MALI_C720_DISC_MODULE_ID_GAUSSIAN_PYRAMID,
-+	MALI_C720_DISC_MODULE_ID_RAW_STREAM_PACKER,
-+	MALI_C720_DISC_MODULE_ID_TPG_RAW_MULTI,
-+	MALI_C720_DISC_MODULE_ID_TPG_RAW_SINGLE,
-+	MALI_C720_DISC_MODULE_ID_TPG_RAW_RGB_SINGLE,
-+	MALI_C720_DISC_MODULE_ID_FGM,
-+	MALI_C720_DISC_MODULE_ID_FBIST_BRIDGE,
-+	MALI_C720_DISC_MODULE_ID_PIPELINE_CRC,
-+	MALI_C720_DISC_MODULE_ID_INPUT_CRC,
-+	MALI_C720_DISC_MODULE_ID_INTENSITY_STATS,
-+	MALI_C720_DISC_MODULE_ID_HISTOGRAM_STATS,
-+	MALI_C720_DISC_MODULE_ID_COLOR_STATS,
-+	MALI_C720_DISC_MODULE_ID_AUTO_FOCUS_STATS,
-+	MALI_C720_DISC_MODULE_ID_MAX,
-+};
-+
-+struct mali_c720_discovery_target {
-+	enum mali_c720_discovery_module_id module_id;
-+	u8 module_instance;
-+	enum mali_c720_discovery_pipeline_id pipeline_id;
-+	u8 pipeline_instance;
-+};
-+
-+enum mali_c720_discovery_table_scaler_rgb_id {
-+	MALI_C720_DISC_TABLE_SCALER_RGB_H_MEM_ID = 0,
-+	MALI_C720_DISC_TABLE_SCALER_RGB_V_MEM_ID,
-+	MALI_C720_DISC_TABLE_SCALER_RGB_MAX_ID,
-+};
-+
-+struct mali_c720_discovery_table {
-+	u32 base;
-+	u32 size;
-+	unsigned int id;
-+	struct list_head node;
-+};
-+
-+struct mali_c720_discovery_version {
-+	bool present;
-+	u8 major;
-+	u8 minor;
-+	u8 patch;
-+};
-+
-+struct mali_c720_discovery_param {
-+	u8 id;
-+	u16 value;
-+	struct list_head node;
-+};
-+
-+struct mali_c720_discovery_module {
-+	enum mali_c720_discovery_module_id id;
-+	unsigned int instance_id;
-+	bool found;
-+	bool present;
-+	u32 base;
-+	struct mali_c720_discovery_version version;
-+	struct list_head memories;
-+	struct list_head fbists;
-+	struct list_head mbists;
-+	struct list_head config_crcs;
-+	struct list_head clock_gating;
-+	struct list_head params;
-+	struct list_head node;
-+	unsigned int num_memories;
-+	unsigned int num_params;
-+	unsigned int num_fbists;
-+	unsigned int num_mbists;
-+	unsigned int num_config_crcs;
-+	unsigned int num_clock_gating;
-+	unsigned int fbist_instance_id;
-+	unsigned int mbist_instance_id;
-+	unsigned int config_crc_instance_id;
-+	unsigned int clock_gating_instance_id;
-+};
-+
-+struct mali_c720_discovery_pipeline {
-+	bool present;
-+	unsigned int instance_id;
-+	enum mali_c720_discovery_pipeline_id id;
-+	struct list_head modules;
-+};
-+
-+struct mali_c720_discovery {
-+	enum mali_c720_discovery_version_id version;
-+	unsigned int next_module_id;
-+	unsigned int next_memory_id;
-+	unsigned int next_param_id;
-+	struct mali_c720_discovery_module
-+		modules[MALI_C720_DISCOVERY_MAX_MODULES];
-+	struct mali_c720_discovery_table
-+		memories[MALI_C720_DISCOVERY_MAX_MEMORIES];
-+	struct mali_c720_discovery_param
-+		params[MALI_C720_DISCOVERY_MAX_PARAMS];
-+	struct mali_c720_discovery_pipeline
-+		pipelines[MALI_C720_DISC_PIPE_MAX][MALI_C720_DISCOVERY_MAX_PIPELINE_INSTANCES];
-+};
-+
-+int mali_c720_discovery_init(struct mali_c720 *mali_c720, resource_size_t reg_size);
-+
-+int mali_c720_discovery_get_module_base(struct mali_c720 *mali_c720,
-+					const struct mali_c720_discovery_target *target,
-+					u32 *base);
-+
-+int mali_c720_discovery_get_module_table_base(struct mali_c720 *mali_c720,
-+					      const struct mali_c720_discovery_target *target,
-+					      unsigned int table_id,
-+					      u32 *base);
-+
-+bool mali_c720_discovery_module_present(struct mali_c720 *mali_c720,
-+					const struct mali_c720_discovery_target *target);
-+
-+#endif /* MALI_C720_DISCOVERY_H */
 
 -- 
 2.55.0
