@@ -2,79 +2,174 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36815606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 03:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91499606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 03:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iQQDW4At;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJ9Dmi0+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xbsHUPiB;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NcRka7Ic;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hcmFwR7k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FfQ4hDfQtGObOhBDFhI3U8TpKHVjopqyZUG/zxuNGfM=; b=iQQDW4AtZuTQuM
-	luvHNlfkiFXMnv7fs1g7SLvTXnWaFEZkqubN9Y+YXuWTDtKmeoaPiOyqJwlBHRLezHmaMBxWNKGQA
-	KZQvLcvUkTA5csYcplFLyzrITlYf9Q7Kk4YPezqpcohXPXc8ftGunDMi6CdrZAK0+HfbHC9vzw9fJ
-	iTYQYHWGL6xxUU9RIWfPRbxG9WFFNW6QMxbl2mgQy+tUUZLv+IIec8NEHzPs/JErt8pce/kdLdgNr
-	kjVnW9gqJdSJ8+Or4QtMBDYh46XYpG+RfKmSwfLceV3SVRNdbMx3MKmvmjYMXKYGif+Ot1gVhaZMi
-	A5FHsf0BNYeG81wjQwbQ==;
+	List-Owner; bh=oZv7HxF3g0RdfQBnRAKbZSaeE8zRIsSWbbUsQ6ysEjI=; b=xbsHUPiBPk/nDE
+	UVP/LLuzqn0PWZVSY0hIWu8g8PggdJ2NRWhZbmAdcSceiJzLugXzie8BXK9jdMXvkwtxQPnJ/WvS4
+	w/6afnmsiC355Qq1LTMVsXdX1fdkd1hWVcqOOrwyoaccNaWfrSFNBVZtmYC6ylIXO+NkG7gepIlb7
+	FOMKkJZSGXhPvzpilZPwAIk4dD1BUc3wtEEAEXucfV0PkQtYsyIRLT5l7C5yUPberC8P1BpMTvxyt
+	jsdT0KKMpfd7Yp4jgmU3hKyXyBKGKiOMTi3uQUogn1whO4cOt37+wY5MAAbf2Pr4HXT1407PwJ7Du
+	LqLgqY8/+txP9I5kPEqA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdJ3a-00000009W8W-06FQ;
-	Tue, 15 Dec 2026 03:18:26 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdJ5Y-00000009WJ0-1Lkw;
+	Tue, 15 Dec 2026 03:20:28 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdJ3Y-00000009W85-0vHq
+	id 1xdJ5V-00000009WIZ-3IkE
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 03:18:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9AEA64546F
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 03:18:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 789001F01579
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 03:18:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797304703;
-	bh=FfQ4hDfQtGObOhBDFhI3U8TpKHVjopqyZUG/zxuNGfM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=kJ9Dmi0+KpYRu6HbHQaqq5JjUeVOnvMunDnQSSLXD3kCd+rl6cZZ8k3EfvLJSebcX
-	 8JebGYZ6lJeTDHvEMbF4poE0Y39uQcUEckXV/qFi2t1rerQR0FwzfPf8u4XCx4bueZ
-	 hOzbvb1taJ6u4REYcGt4yi3sAIrL7fUY0r7kOPoJMVUBWbafKNABTBNLmtljNNMhtA
-	 TA8opJRy3SEJE2EozCk9IigUpaepkBPbh68Qy/Sd4L/yjsybOqZ0eQmsyC9nML46NF
-	 K4ytCde20249ZVjvTPqXI/JozW2wH9t+iqoYSt2WyRoewl4szidRIjwZlNQo9p0QJ6
-	 rqUduFpNCkrPg==
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-93f20b304c0so21585385a.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 19:18:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFeYQFAo/W61EYPW5K6prqPB+gAvmFe0T3Ivqo6POXhHj/hJJy7jRztXqRZUp9ggKX4PLpHgJYWCbWjJB787VDF@lists.infradead.org
-X-Gm-Message-State: APuU4Z/tpxVj+dsP6Bmr7ZbB7j/nwfqQX3nnFYhwtABxUahg403CZK36
-	USvTj6Y3obyZfFdZ2L046KrBos5POdKmZX3xEOfiosZdOCbj+WV/ehDJBm7EaArkRv5vu9T1P5R
-	ubAIwHnTOknBCQzuMAmPi5Fu6q6K+rT8=
-X-Received: by 2002:a05:620a:4552:b0:94a:9c0:c337 with SMTP id
- af79cd13be357-94caea7d0d3mr164322485a.46.1797304702605; Mon, 14 Dec 2026
- 19:18:22 -0800 (PST)
+	Tue, 15 Dec 2026 03:20:27 +0000
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3GUQ91247143
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 03:20:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	oZv7HxF3g0RdfQBnRAKbZSaeE8zRIsSWbbUsQ6ysEjI=; b=NcRka7Icpd8xGs+m
+	tKB4DWAZUsK7WkLQ/+bIAquN8prU/d+cJ2OlMK3wnLXPdbaMfvdh7PT9HcbgPE92
+	Mer7+jJRHpIHSnqtjXMJFHVLATDnQ6ns15W2wda9Dm9EUuskKTwnrgu9iCALKfIa
+	+KQpShsNSKkzLKuy9mbwHkQXoZPK5zA/+FFcX+Z2BzhLw+IdxoXgxsI+iCD5IABp
+	s/KJ2dSmiAb4Z+ysXqfT7aEokV+dhZ2ddv3+oravMjkQUuRuj3ixgLHbbCcgKFGT
+	8WSpVCQXAGKxhT1nWXqeANY5TwHfBEfMXRTQUqXZkMvMJI1LdBiFrri3KunG1Vyw
+	v2k/nA==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdd9c1ws-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 03:20:25 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8df6e0c8d9bso226095b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 19:20:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797304824; x=1797909624; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oZv7HxF3g0RdfQBnRAKbZSaeE8zRIsSWbbUsQ6ysEjI=;
+        b=hcmFwR7kH3IxTQBJgu+djDh2fyJS0t3DxIp5L1zYssqbFleEe3JYx3xyBOO5qjtzRo
+         L3aHviKAZ5SROQvn8cotdsR1ijBy5ccSOFudIIXlMe3t/wgPUCuiMYimpmJ/YM20jsDM
+         nhREeDkJpuvskKH/XoPMQ+xM9OgW6gmpyaqV6Wr0wXG6ddYP6qYWo45zKHHhV/hX9lbO
+         OcVPL8V7gZ1I8ybK69MM3vdVDdHMF6tnAGUaBIyLBrNQ5yDEInpWXd8lI36k3r7m4HEx
+         +NdN/MU6bvPyU8fKe+MiWFGOfFfNKV+BmSzFMPRQGBMf0L8NbIRuQsV67y9kv7TNNheK
+         4ItA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797304824; x=1797909624;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oZv7HxF3g0RdfQBnRAKbZSaeE8zRIsSWbbUsQ6ysEjI=;
+        b=HuUNLU5xG4KUsBOY1HL2z5ZjIG/gzM4qxklhyotKIrFdpePufz3Ral6fGxp+zXlO6v
+         RNWgzSWVe9XJ0h0ODAoxmlOXjY/ATPnTPVVfHkdVekYind1cY9ofPYMQ6LzTW4IaW/ue
+         7KnAqewsV6O52miFEQ4yBAcCt9FdYUh6eYSqk6SMafdPa0TjA3Glr9ZO1T5FssGTP1Pe
+         mjsdcXsY/l0GyNgtA0IoyfToDA6z5gt9kwEQsZrAV4MXLKsNHeqkF92o85n0v/TDy0o6
+         WEqN+FEMNOpbuWQYb5iSkVJ3eumaZTZpaI8DLDZOfbJ/aVB7hMWLpyCuJ7Fv0a5CqDAs
+         NKKA==
+X-Forwarded-Encrypted: i=1; AL+hErHWIi1BMp0pmrFjlctROgr7clbE5l7ymZiwh+5ZXSWFCsK8NHZclc4xLAQD19xHE10TFYuXutAJ64q9wUiaoVsB@lists.infradead.org
+X-Gm-Message-State: AB4q+uHzcY3GZGz/wf0lBo2mnsiKZKq6bqVlSI1NbMIoivDKUC2eTPTF
+	lEZA2TyubizcpXHIwWqJApImVUTI3SrY2YfBfl8HpNjzaHQQtNmk//KxO7d9K7LCzF/Uxxopa9W
+	rdYU4kiWiLba60PBtEwVahWMe+MTgT6WoninNNG7b0ZakQ9as/WBbgO1ptk8adGd/QfCcRQ5Y31
+	ptCg==
+X-Gm-Gg: AZFdTZeewSRcoVxxrt8jyPsNTy9iArY3zu/J0Z53dLONXXf5Q2Zz6gsJQAPNhBxZrc6
+	ilUpxME+ko0MIFnUVbVkNp6lbHQpg+y5T9E6ZdZup3EUIOb1thwGclJWnarUUe/VVyyqFBguULp
+	AtHxeBgA8snO4PhKbqwDLyeieWigHzz8RTC1dftw+WOxZzU1Wsrg04jdsHjWpggiS9uJ8S4SdD8
+	n+llxGLm+O3NH68tqyXq3cnOIWvpyV7gyePvQVqJintugXYzvbr7jt7u76KGbbYVYUs0LoC/rBk
+	kNd+7iHSkOlRncmPYMd9g02b49ZKZUNkBBD+OWwSsX7V1GrbRWsf6TrxihmlcHcG5hZH/YkWSnS
+	Na7sRCpmxsZRjlZQnELJSjyT0ANVSa9V2VimFSIfjjXUkOLX3N4xALS5omVC5KA5Pj0h3egJ+vg
+	SpOEr/kVBLU0BCBBLrcf4N6ro=
+X-Received: by 2002:a05:6a00:9086:b0:8e0:6731:e67c with SMTP id d2e1a72fcca58-8e9ebd6b6aemr6680024b3a.53.1797304824395;
+        Mon, 14 Dec 2026 19:20:24 -0800 (PST)
+X-Received: by 2002:a05:6a00:9086:b0:8e0:6731:e67c with SMTP id d2e1a72fcca58-8e9ebd6b6aemr6679972b3a.53.1797304823823;
+        Mon, 14 Dec 2026 19:20:23 -0800 (PST)
+Received: from [10.133.33.69] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9176sm323373b3a.33.2026.12.14.19.20.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 19:20:23 -0800 (PST)
+Message-ID: <9b5afc39-2646-40ad-a7c6-f2b7d4ab51cc@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 11:20:13 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <20261211072047.1868714-3-chenhongfeng0212@gmail.com>
-In-Reply-To: <20261211072047.1868714-3-chenhongfeng0212@gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 15 Dec 2026 11:18:11 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yEz_+6iJx8Y9C2WY-dwk56Djc=g6au1F19wk8DyUu6iw@mail.gmail.com>
-X-Gm-Features: Aa3M54opustLunxUvGt4PpI_k8yJlHK3ZrMPspbUzsk3adfiMn2TK-DUzvLUFqs
-Message-ID: <CAGsJ_4yEz_+6iJx8Y9C2WY-dwk56Djc=g6au1F19wk8DyUu6iw@mail.gmail.com>
-Subject: Re: [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to swap_slot_free_notify()
-To: Hongfeng Chen <chenhongfeng0212@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Yosry Ahmed <yosry@kernel.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 6/7] arm_mpam: Add support for memory controller MSC on
+ DT platforms
+To: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
+        Shanker Donthineni <sdonthineni@nvidia.com>,
+        Ben Horgan
+ <ben.horgan@arm.com>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Reinette Chatre <reinette.chatre@intel.com>,
+        Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
+Cc: Yin Li <yin.li@oss.qualcomm.com>, Andre Przywara
+ <andre.przywara@arm.com>,
+        Drew Fustini <fustini@kernel.org>,
+        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+        ganapatrao.kulkarni@oss.qualcomm.com,
+        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
+        stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
+        Jinjie Ruan <ruanjinjie@huawei.com>
+References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
+ <20261109-mpam-resctrl-dt-knp-support-v5-6-150335a79381@oss.qualcomm.com>
+ <sashiko-outbox-204865@kernel.org>
+Content-Language: en-US
+From: Yin Li <yin.li@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-204865@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=ApN7T+9P c=1 sm=1 tr=0 ts=6b20b1f9 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=Ikd4Dj_1AAAA:8 a=TED3ti3UH-zkKlKHQGEA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-GUID: 9UdhSv4I32h-AQox6G28Uo_ZWMLg0zFf
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX1FzHd7PTuSx0
+ cqfOQHXcegSgLFG2qc6SgVUlucMNl94rlVzPtG/vdvR/tCHldbqklQQ+jTCLgeNY7UAqh+9v36/
+ rFUQbfW1sa3v9PGPWDTuMtvChSsNQwxCJ1NMyRyeF3aAVX1UKanJEdkeZNELDNDIZqtFdCHpz4g
+ g1YvaIKLNHQC0cLjOU2rZOBwO0xX7vzuhbS+n22CiZgcnbM0FCYXBc71hwZGRDkQ1p8SOfjzw4F
+ GGcS94tKSMIeCJXrbGc6UpdeQnDrKWQaAx9ogJ29dvN+LsVzO2X+mExiJJtGKEgcPyLRFoth7XL
+ ikttNwSreZIN4VkstccA/jrqI7Z8I4TcwRCE/1GtbV3uCY+FJGDXo2/ti62Y2t1v2+btV5CP1w9
+ 0Bw6+T9M1t3eYBeBiWtBZ/U8EN3I1JTD119M5SpyvNWeLPOeTj+qz3yA8DyuQ9jXiCuLMUbf/Ji
+ jEUJYoMtMgsZpOlp9kw==
+X-Proofpoint-ORIG-GUID: 9UdhSv4I32h-AQox6G28Uo_ZWMLg0zFf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX6ulXFETR8i5y
+ 2FGEmcGGRK11uM3boDsduj5qID2sG2DLt1iPUWa7h72yJwrEvS1YKdKdAOivanmiz3cFF64W1Wd
+ HHaSpzy8tWHq3cuEW2CuYm2CfgKPJy0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0
+ lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150012
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_192025_884795_7A624906 
+X-CRM114-Status: GOOD (  35.17  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,248 +180,206 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 3:21=E2=80=AFPM Hongfeng Chen
-<chenhongfeng0212@gmail.com> wrote:
->
-> From: Hongfeng Chen <hongfengchen@xiaomi.com>
->
-> swap_range_free() already has the freed slots as one contiguous range,
-> so pass the whole range to swap_slot_free_notify() instead of calling
-> it for each slot.
->
-> zram_slot_free_notify() still clears each slot under its slot lock.
-> Instead of freeing each handle right away, it collects the handles and
-> frees them with zs_free_batch(), up to ZS_FREE_BATCH_MAX at a time.
->
-> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
-> ---
->  drivers/block/zram/zram_drv.c | 58 ++++++++++++++++++++++++++++++++---
->  include/linux/blkdev.h        |  3 +-
->  mm/swapfile.c                 |  7 +++--
->  3 files changed, 59 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.=
-c
-> index 6e1d25f51da6..3413ed45fcc4 100644
-> --- a/drivers/block/zram/zram_drv.c
-> +++ b/drivers/block/zram/zram_drv.c
-> @@ -2088,7 +2088,8 @@ static bool zram_meta_alloc(struct zram *zram, u64 =
-disksize)
->         return true;
->  }
->
-> -static void slot_free(struct zram *zram, unsigned long index)
-> +static __always_inline struct zs_handle *
-> +__slot_free(struct zram *zram, unsigned long index)
->  {
->         struct zs_handle *handle;
->
-> @@ -2129,16 +2130,26 @@ static void slot_free(struct zram *zram, unsigned=
- long index)
->
->         handle =3D &zram->table[index].handle;
->         if (!zs_handle_is_allocated(handle))
-> -               return;
-> -
-> -       zs_free(zram->mem_pool, handle);
-> +               return NULL;
->
->         zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE,
->                       get_slot_size(zram, index));
-> +       zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
-> +       set_slot_size(zram, index, 0);
-> +       return handle;
->  out:
->         zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
->         zram->table[index].element =3D 0;
->         set_slot_size(zram, index, 0);
-> +       return NULL;
-> +}
-> +
-> +static void slot_free(struct zram *zram, unsigned long index)
-> +{
-> +       struct zs_handle *handle =3D __slot_free(zram, index);
-> +
-> +       if (handle)
-> +               zs_free(zram->mem_pool, handle);
->  }
->
->  static int read_same_filled_page(struct zram *zram, struct page *page,
-> @@ -2860,13 +2871,50 @@ static void zram_submit_bio(struct bio *bio)
->         }
->  }
->
-> +static noinline void zram_slot_free_range(struct zram *zram,
-> +                                         unsigned long offset, unsigned =
-int nr)
-> +{
-> +       struct zs_handle *handles[ZS_FREE_BATCH_MAX] __uninitialized;
-> +       unsigned int i, n =3D 0;
-> +
-> +       zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, nr);
-> +       for (i =3D 0; i < nr; i++) {
-> +               unsigned long index =3D offset + i;
-> +               struct zs_handle *handle;
-> +
-> +               if (!slot_trylock(zram, index)) {
-> +                       atomic64_inc(&zram->stats.miss_free);
-> +                       continue;
-> +               }
-> +
-> +               handle =3D __slot_free(zram, index);
-> +               slot_unlock(zram, index);
-> +               if (!handle)
-> +                       continue;
-> +               handles[n++] =3D handle;
-> +               if (n =3D=3D ZS_FREE_BATCH_MAX) {
-> +                       zs_free_batch(zram->mem_pool, handles, n);
-> +                       n =3D 0;
-> +               }
-> +       }
-> +       if (n =3D=3D 1)
-> +               zs_free(zram->mem_pool, handles[0]);
-> +       else if (n)
-> +               zs_free_batch(zram->mem_pool, handles, n);
-> +}
-
-Please, no. We don't want a separate `zs_free_batch()` API alongside
-`zs_free()`. If `nr =3D=3D 1` really needs special handling, just provide
-a fast path within `zs_free()` itself. Yosry has already shown a good
-example of how to do this:
-
-https://lore.kernel.org/all/20261211163954.2782889-11-yosry@kernel.org/
-
-We can simply do:
-zs_free(zram->mem_pool, handles, nr);
-
-And if `nr =3D=3D 1` really needs a fast path, please implement it
-within `zs_free()` rather than providing two separate APIs.
 
 
-For the below Sashiko issue:
-
-- [High] zram: slot unlocked before deferred zs_free_batch() in
-  zram_slot_free_range()
-
-Perhaps we could do something like this conceptually:
-
-nr =3D lock_batch(...);
-zs_free(zram->mem_pool, handles, nr);
-unlock_batch(nr);
-
-Also, you're calling `zs_free()` outside the slot locks, but we
-still need to hold those locks while freeing the objects.
-
-Perhaps we could do something like this conceptually:
-
-nr =3D lock_batch(...);
-zs_free(zram->mem_pool, handles, nr);
-unlock_batch(nr);
-
-In `lock_batch()`, we could use `slot_trylock()` to acquire the
-locks one by one. If any attempt fails, simply stop and return
-the number of slot locks successfully acquired so far.
-
-We have quite a few similar batching patterns in MM. For example,
-take a look at folio_referenced_one(), where we do:
-
-nr =3D folio_pte_batch(folio, pvmw.pte, pteval, max_nr);
-
-> +
->  static void zram_slot_free_notify(struct block_device *bdev,
-> -                               unsigned long index)
-> +                                 unsigned long index, unsigned int nr)
->  {
->         struct zram *zram;
->
->         zram =3D bdev->bd_disk->private_data;
->
-> +       if (nr > 1) {
-> +               zram_slot_free_range(zram, index, nr);
-> +               return;
-> +       }
-
-Again, I'd prefer not to have separate functions for the range
-and single-slot cases. Having both feels rather awkward.
-
-If `nr =3D=3D 1` really needs a fast path, please handle it internally
-within `zram_slot_free_range(zram, index, nr)`, or whatever we
-choose to call the unified function.
-
-> +
->         zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, 1);
->         if (!slot_trylock(zram, index)) {
->                 atomic64_inc(&zram->stats.miss_free);
-> diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-> index 215753171cef..6e00ad2f2477 100644
-> --- a/include/linux/blkdev.h
-> +++ b/include/linux/blkdev.h
-> @@ -1589,7 +1589,8 @@ struct block_device_operations {
->         int (*set_read_only)(struct block_device *bdev, bool ro);
->         void (*free_disk)(struct gendisk *disk);
->         /* this callback is with swap_lock and sometimes page table lock =
-held */
-> -       void (*swap_slot_free_notify) (struct block_device *, unsigned lo=
-ng);
-> +       void (*swap_slot_free_notify) (struct block_device *, unsigned lo=
-ng,
-> +                                      unsigned int);
-
-I'd prefer a separate preparatory patch that just adds the `nr`
-argument to `swap_slot_free_notify()` and passes 1 at all call sites,
-with no functional change.
-
-You can also update the documentation in the same patch to address
-Sashiko's comment:
-
-- [Low] docs: stale swap_slot_free_notify() prototype in locking.rst
-
->         int (*report_zones)(struct gendisk *, sector_t sector,
->                             unsigned int nr_zones,
->                             struct blk_report_zones_args *args);
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index bad1e45878cc..fae4be6da633 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1386,7 +1386,8 @@ static void swap_range_free(struct swap_info_struct=
- *si, unsigned long offset,
->                             unsigned int nr_entries)
->  {
->         unsigned long end =3D offset + nr_entries - 1;
-> -       void (*swap_slot_free_notify)(struct block_device *, unsigned lon=
-g);
-> +       void (*swap_slot_free_notify)(struct block_device *, unsigned lon=
-g,
-> +                                     unsigned int);
->
->         zswap_invalidate(si->type, offset, nr_entries);
->
-> @@ -1395,10 +1396,10 @@ static void swap_range_free(struct swap_info_stru=
-ct *si, unsigned long offset,
->                         si->bdev->bd_disk->fops->swap_slot_free_notify;
->         else
->                 swap_slot_free_notify =3D NULL;
-> +       if (swap_slot_free_notify)
-> +               swap_slot_free_notify(si->bdev, offset, nr_entries);
->         while (offset <=3D end) {
->                 arch_swap_invalidate_page(si->type, offset);
-> -               if (swap_slot_free_notify)
-> -                       swap_slot_free_notify(si->bdev, offset);
->                 offset++;
->         }
->
+On 11/9/2026 7:20 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] arm_mpam: invalid compatible memory parent check in
+>    update_msc_accessibility()
+> - [High] arm_mpam: vMSC collision in mpam_vmsc_find() for DT memory MSCs
+> - [Medium] arm_mpam: mpam_dt_parse_resource() ignores memory phandle
+>    target node
+> - [Low] arm_mpam: undocumented arm,mpam-memory parsing in
+>    mpam_dt_parse_resource()
 > --
-> 2.55.0
->
+> 
+
+The v6 drops the undocumented arm,mpam-memory phandle path, so the 
+ignored target is no longer an issue. Memory-controller MSCs are 
+supported only as direct children of the DT root, as shown in the 
+binding example.
+
+The vMSC collision will not be fixed in this series.
 
 Thanks,
-Barry
+Yin
+
+> commit 76edb90c680c1ae30161829584d4c65a841ea202
+> Author: Shanker Donthineni <sdonthineni@nvidia.com>
+> 
+> arm_mpam: Add support for memory controller MSC on DT platforms
+> 
+> This commit adds Device Tree discovery support for memory-controller MSCs,
+> deriving the component ID from the NUMA node and marking MSCs under a memory
+> parent node as accessible from all CPUs.
+> 
+>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+>> index 78caa8ae13490..e0ac6ef83d6e7 100644
+>> --- a/drivers/resctrl/mpam_devices.c
+>> +++ b/drivers/resctrl/mpam_devices.c
+>> @@ -365,10 +365,12 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
+>>   				  u8 ris_idx)
+>>   {
+>>   	int err = 0;
+>> -	u32 level = 0;
+>> -	u32 cache_id;
+>> +	u32 class_id = 0;
+>> +	u32 component_id = 0;
+>>   	struct device *dev = &msc->pdev->dev;
+>> +	enum mpam_class_types type = MPAM_CLASS_UNKNOWN;
+>>   	struct device_node *cache __free(device_node) = NULL;
+>> +	struct device_node *memory __free(device_node) = NULL;
+>>   	struct device_node *parent __free(device_node) = of_get_parent(np);
+>>   
+>>   	if (of_device_is_compatible(np, "arm,mpam-cache")) {
+>> @@ -377,27 +379,47 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
+>>   			dev_err_once(dev, "Failed to read phandle\n");
+>>   			return -EINVAL;
+>>   		}
+>> +		type = MPAM_CLASS_CACHE;
+>> +
+>>   	} else if (of_device_is_compatible(parent, "cache")) {
+>>   		cache = of_node_get(parent);
+>> +		type = MPAM_CLASS_CACHE;
+>> +	} else if (of_device_is_compatible(np, "arm,mpam-memory")) {
+>> +		memory = of_parse_phandle(np, "arm,mpam-device", 0);
+>> +		if (!memory) {
+>> +			dev_err_once(dev, "Failed to read phandle\n");
+>> +			return -EINVAL;
+>> +		}
+>> +		type = MPAM_CLASS_MEMORY;
+> 
+> [Severity: Low]
+> Is this arm,mpam-memory branch dead code?
+> Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml only documents the
+> arm,mpam-msc and arm,mpam-memory-controller-msc compatible strings and does
+> not define arm,mpam-memory or the arm,mpam-device phandle property, and there
+> are no in-tree Device Tree users of memory-controller MSCs in this series.
+> 
+>> +	} else if (of_device_is_compatible(np, "arm,mpam-memory-controller-msc")) {
+>> +		type = MPAM_CLASS_MEMORY;
+>>   	} else {
+>> -		/* For now, only caches are supported */
+>> -		cache = NULL;
+>> -		return err;
+>> -	}
+>> -
+>> -	err = of_property_read_u32(cache, "cache-level", &level);
+>> -	if (err) {
+>> -		dev_err_once(dev, "Failed to read cache-level\n");
+>> +		/*
+>> +		 * For now, only caches and memory controllers are
+>> +		 * supported.
+>> +		 */
+>>   		return err;
+>>   	}
+>>   
+>> -	cache_id = cache_of_calculate_id(cache);
+>> -	if (cache_id == ~0U) {
+>> -		dev_err_once(dev, "Failed to calculate cache-id\n");
+>> -		return -ENOENT;
+>> +	/* Determine the class and component ids, based on type. */
+>> +	if (type == MPAM_CLASS_CACHE) {
+>> +		err = of_property_read_u32(cache, "cache-level", &class_id);
+>> +		if (err) {
+>> +			dev_err_once(dev, "Failed to read cache-level\n");
+>> +			return err;
+>> +		}
+>> +		component_id = cache_of_calculate_id(cache);
+>> +		if (component_id == ~0U) {
+>> +			dev_err_once(dev, "Failed to calculate cache-id\n");
+>> +			return -ENOENT;
+>> +		}
+>> +	} else if (type == MPAM_CLASS_MEMORY) {
+>> +		err = of_node_to_nid(np);
+>> +		component_id = (err == NUMA_NO_NODE) ? 0 : err;
+>> +		class_id = MPAM_CLASS_ID_DEFAULT;
+>>   	}
+> 
+> [Severity: Medium]
+> When np is compatible with "arm,mpam-memory", does calling of_node_to_nid(np)
+> ignore the target memory node resolved from the "arm,mpam-device" phandle?
+> 
+> The phandle target is stored in memory, but memory is never read afterwards.
+> Because numa-node-id is on the referenced memory node rather than on np,
+> of_node_to_nid(np) assigns the wrong component_id (falling back to 0 or to the
+> parent MSC's node ID when multiple RIS child nodes point at different NUMA
+> memory nodes).  Passing memory ? memory : np to of_node_to_nid() would query
+> the referenced node when present.
+> 
+>>   
+>> -	return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
+>> +	return mpam_ris_create(msc, ris_idx, type, class_id, component_id);
+>>   }
+> 
+> [Severity: High]
+> When a Device Tree platform has more than one memory-controller MSC on the
+> same NUMA node (or when NUMA is disabled), will mpam_ris_create() attach every
+> MSC's RIS to the first MSC's vMSC?
+> 
+> For all Device Tree platform devices, pdev->id is PLATFORM_DEVID_NONE (-1), so
+> do_mpam_msc_drv_probe() sets msc->id = -1 on every MSC.  Because all
+> MPAM_CLASS_MEMORY resources on the same node get class_id =
+> MPAM_CLASS_ID_DEFAULT and the same component_id, they share one
+> mpam_component, where mpam_vmsc_find() matches by msc->id:
+> 
+> drivers/resctrl/mpam_devices.c:mpam_vmsc_find() {
+> 	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
+> 		if (vmsc->msc->id == msc->id)
+> 			return vmsc;
+> 	}
+> }
+> 
+> Since vmsc->msc->id == msc->id evaluates (-1 == -1), every subsequent memory
+> MSC on that node reuses the first MSC's vMSC.  During mpam_msc_hw_probe(),
+> mpam_ris_hw_probe() then resolves msc = ris->vmsc->msc to the first MSC while
+> holding the second MSC's probe_lock and part_sel_lock, triggering lockdep
+> assertions and performing unserialized MMIO accesses on the first MSC while
+> leaving the remaining memory MSCs unprobed and unconfigured.  Matching
+> vmsc->msc == msc in mpam_vmsc_find() (or assigning each DT MSC a unique ID)
+> would keep each MSC in its own vMSC.
+> 
+>> @@ -2574,6 +2596,8 @@ static void update_msc_accessibility(struct mpam_msc *msc)
+>>   	} else {
+>>   		if (of_device_is_compatible(parent, "cache"))
+>>   			get_cpumask_from_cache(parent, &msc->accessibility);
+>> +		else if (of_device_is_compatible(parent, "memory"))
+>> +			cpumask_copy(&msc->accessibility, cpu_possible_mask);
+>>   		else
+>>   			dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
+>>   	}
+> 
+> [Severity: High]
+> Can update_msc_accessibility() ever succeed for a non-root memory-controller
+> MSC with of_device_is_compatible(parent, "memory")?
+> 
+> Standard Device Tree memory nodes use device_type = "memory" rather than
+> compatible = "memory", and MMIO memory-controller MSC nodes live under bus
+> nodes (such as simple-bus) or memory-controller nodes rather than of_root.
+> For those nodes, parent != of_root and of_device_is_compatible(parent,
+> "memory") is false, leaving msc->accessibility empty and causing
+> do_mpam_msc_drv_probe() to fail with -EINVAL.
+> 
+> Conversely, if an MSC node were placed under a parent with compatible =
+> "memory", neither of_platform_default_populate() nor
+> mpam_dt_create_foundling_msc() (which only iterates over compatible = "cache"
+> nodes) would create a platform_device for it, even though mpam_dt_count_msc()
+> counts it in fw_num_msc, preventing MPAM from ever enabling.  In addition,
+> mpam_dt_parse_resource() only checks of_device_is_compatible(parent, "cache")
+> and does not handle a memory parent.
+> 
+
+-- 
+Thx and BRs,
+Yin
+
 
