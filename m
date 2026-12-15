@@ -2,185 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D9C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 11:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCC4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 11:17:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bbx7Tt/f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wp/I+WTk;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dz1qDwdN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w4mKtovfqQex/cilLf6SRSsY8lFZ1CIPyO3pQvNlbDc=; b=bbx7Tt/fanAn8WC3tIVtVPaM2b
-	2WHcvpuU11GX+zt0utAQHOgqsZPiTzj56kbEkn/ST4L2c7Rp9ITrsjDWajadVdwoAG1+I/L+m6qJ6
-	Xx4xMZ6yNZvHWi4SanWwkgzneIf0SUpOLlA0WypMAqkgOipX4mrPJO0Vmi5IectLpVhZzJb2KZy2J
-	/5tISzY61Avg7b8TarkR8kLJ5bumwWgsDr9jMg7I/W3Vx7zzY7UoX39leW8p4QguuIXwCwM594vFB
-	hgkF+/4Gmh4LelLJpzBeuOn2QcistJyflvMe5L3nRTQOZTPmRRN19n0b3l+ePL7NvT7d82hH3x3IA
-	OqC54OVg==;
+	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=; b=wp/I+WTkatqrethcgz3UZcaLPe
+	t+RPNr+LGwYJ4sdx73RAjZVJnM5XpThW6gj0ywPMyyZ5BYT8ayU0Vj81Qa2ZHZuz4hJD2kfSNum7Y
+	hB68OHMZcUuRPa/4YaKPnYPKyIMiMVhG6uyUq+gaG2Ig8V8coIwpmyo2MIJt8g7asau26O8HzlNAJ
+	5oo/uVuZfcNgOUzEFW3faFjea1Lm6iDXV66sl3Yep4xEyZZszU9QTmzokJUedbfI1BAYLlJ7QZwbR
+	r+lUs5aFQo4xOIrvjcnxWhoa7GtLBTCdsXgvz9TJMeNrnMOvAOqc6FVMPbZDcIWnYnvKIb8ZmN1xF
+	URNmOkFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQW5-0000000AIpx-0Vnt;
-	Tue, 15 Dec 2026 11:16:21 +0000
-Received: from repost.tmes-in.trendmicro.com ([3.110.59.178])
+	id 1xdQWy-0000000AIxB-1P0t;
+	Tue, 15 Dec 2026 11:17:16 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQW1-0000000AIpL-3NsW
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 11:16:20 +0000
-Received: from 40.107.57.86_.trendmicro.com (unknown [172.26.51.191])
-	by repost.tmes-in.trendmicro.com (Postfix) with SMTP id 251C3C0000A9;
-	Tue, 15 Dec 2026 11:16:06 +0000 (UTC)
-X-TM-MAIL-RECEIVED-TIME: 1797333342.675000
-X-TM-MAIL-UUID: 33db075d-eb60-4b7b-80fe-8132b6f776e1
-Received: from MA0PR01CU012.outbound.protection.outlook.com (unknown [40.107.57.86])
-	by repre.tmes-in.trendmicro.com (Trend Micro Email Security) with ESMTPS id A4EA8C00043E;
-	Tue, 15 Dec 2026 11:15:42 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WwudfaQMUXjJVVg0mOy+2JQ5YlhrLZDpTejYhaw+B9UljRyxkJk0/XnBB4Rtmp3CXxQEIx6f4xM6hqL4y9zd1fpm5iHaAhTiz5ZMo18tbSwj+O9OZJ5zCoXbllAEAkLtsOmcFZDvzi7QWw9vwj7hK9vW5CANif0wFSpXddgux/qTjzVmV87DDMloQh6ExqhrNkG1nm1lWhZ1Lgbp5JdZxegAzAgTrJZOrEuaLSk/ZaDgolImoEyEKYu9lLcqJ2eGtw+7f1+CZUKIF5k2R1TKkPS3yF1/Ya9gQz7wwXThauAOt2Zu8MxCOeG9fo0yVOlc7V+ivMk+V3vwhuUOXJdE3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w4mKtovfqQex/cilLf6SRSsY8lFZ1CIPyO3pQvNlbDc=;
- b=Z8uCc4qKriiX40bMcPL+XNqaP0R8+i4GCVv9JBVvZa6onegg7I81oD7OD2TNSXRkidufo7RklzqZQFrK98G5XMpMV7pKKq/n+Ag1W8950AQWgKdYbq7qzQAvZW7yyQ6Wm58roIz68O0WJZXanbAkPED8o14jeKNS1WGvHRc39/lXVAhhhKsQXO7i53d4Yv5V0Apqq/R8Yjrbi9Hu2USENUzUzu0pYLsFwVDnqrjXhpTAHOSiPJjE7L03aT3W18Pf7v7ahcrA4ZjXxIS9OZwCueXZTke2RsvnCtBa+p/L2QC1jmIoEsJEGEwo/oKIHPYoKzRrJbNK6FhpZTROA/NovQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=electrifex.com; dmarc=pass action=none
- header.from=electrifex.com; dkim=pass header.d=electrifex.com; arc=none
-Received: from MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:cc::6)
- by PN3PR01MB9808.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:16e::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 11:15:40 +0000
-Received: from MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
- ([fe80::c284:c893:95b6:d2a3]) by MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
- ([fe80::c284:c893:95b6:d2a3%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 11:15:40 +0000
-From: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-To: Willem de Bruijn <willemb@google.com>, "netdev-bot+sashiko@kernel.org"
-	<netdev-bot+sashiko@kernel.org>
-CC: "maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"mcoquelin.stm32@gmail.com" <mcoquelin.stm32@gmail.com>,
-	"alexandre.torgue@foss.st.com" <alexandre.torgue@foss.st.com>,
-	"ast@kernel.org" <ast@kernel.org>, "daniel@iogearbox.net"
-	<daniel@iogearbox.net>, "hawk@kernel.org" <hawk@kernel.org>,
-	"john.fastabend@gmail.com" <john.fastabend@gmail.com>, "sdf@fomichev.me"
-	<sdf@fomichev.me>, "linux-stm32@st-md-mailman.stormreply.com"
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "bpf@vger.kernel.org"
-	<bpf@vger.kernel.org>, "rmk+kernel@armlinux.org.uk"
-	<rmk+kernel@armlinux.org.uk>, "cfsworks@gmail.com" <cfsworks@gmail.com>,
-	"nb@tipi-net.de" <nb@tipi-net.de>, "david.wu@rock-chips.com"
-	<david.wu@rock-chips.com>, "lorenzo@kernel.org" <lorenzo@kernel.org>,
-	"contact@c127.dev" <contact@c127.dev>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a
- timer
-Thread-Topic: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a
- timer
-Thread-Index: AQHdhj8UKiqAqeL5LEqY3FI7pirPrbdW7V+AgAaR3ACAAHzOiQ==
-Date: Tue, 15 Dec 2026 11:15:40 +0000
-Message-ID: <MA0PR01MB9217584D6F4C221A66299790FD5F2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-References: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <179694478159.3148.15097576649671764579@kernel.org>
- <willemb.150920da0d3@google.com>
-In-Reply-To: <willemb.150920da0d3@google.com>
-Accept-Language: en-IN, en-US
-Content-Language: en-IN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=electrifex.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MA0PR01MB9217:EE_|PN3PR01MB9808:EE_
-x-ms-office365-filtering-correlation-id: 44078d73-5ab3-48a8-80c1-08df5a9cc093
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|4143699003|261009223027099003|38070700021|18002099003|22082099003|261028144727099003|56012099006|261026140227099003|261022075727099003|261022105027099003|261026121527099003|10067099003;
-x-microsoft-antispam-message-info: kVQLC3bXJ73JaST8mraOiIP3gEkWrhncR+PGFnANQXANLXlIvcUC9BqMuEjAv5c2vqC5rF1bbbcJ7OABUUz9cBJ19hq4ZK2xpVXJ9vAUTonB4BlVEbagQH7ZNKMoH8ujkC+kW8vTZazW5RR8xJdRQ8TCcjkzQpBWNJ/EYlVkDBA+u4CtIz1l0yzVh9J7WgJzoQpcmQ3FGDvoA+ndBMJWgYTHptT4QrPfBPBzrEnqsV43hD6O6Vf1wvc/eOWODE0S/hMZ3b9xgTB4+pezSrOTYmMHg/T8Z1JhNSf/sprLVf1ExShshApvUHjmnKB0bvSYNeebo03PH7K5TOiBFfcbROSoDKrnXwo3449LukIZ7YtckipcXeR1NuaY62GeJCc3VNyWcvIaeLg17TcIcndUvRzUgmeEXMtyi3L1L3KKrWkAOCd26JWFNpfY2m2F4R0iEuxzTqxOE7cQCKtiKrehdZsfCUNrC3XdS3Hnn1JLXIPCjKcIjxIXA8Xh7vhq/VA4ZHpnubqDuWlKqVHtXTI3VwL2nBFgP+jQMnqOzAqBUrutcsRmsjg3im/Vp8Jkxx21h6X2Y1IY7UKGATlYxEhR9jHWxgb1GG9Q22Cm168LbxVAe2RM52NAMptKlwXaTPkcjqpwbnsGZte3hQQhDT/El1KGoiuqRY5zmHg+V9rUkQY=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(4143699003)(261009223027099003)(38070700021)(18002099003)(22082099003)(261028144727099003)(56012099006)(261026140227099003)(261022075727099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?oGQ+z+IMj3uyQQGai7GQkEdtvzD27God6x/Go5A3c4FwdxoHa2sRalEhjH?=
- =?iso-8859-1?Q?YYLUywFjb7eK/0RM2m6zSBi/Xd8UEVmHrkA6IwXui4sQ9vpZRluGqbXOLa?=
- =?iso-8859-1?Q?NWZ/hEnzdqS8FflxmSQs9+fEUxJLprNv6fXf01LDyVUt9u5v3REj/b5oHI?=
- =?iso-8859-1?Q?Q9PK9LPEoOOvHes7N/gvAA5odQCOKvbUHOjNOO1PMglFB+aIo+0VS6NG3f?=
- =?iso-8859-1?Q?9zKAiVv5uTnArGWCj70WdlSW4ifF28Jn2WsTWBGkOSw+OIumndtczUn/Mc?=
- =?iso-8859-1?Q?3X0YnO3C2jrRAZEyPCWXTo/zEnYCfF9/aG/KrAbq7cbL4bzwTunL9Kw0AL?=
- =?iso-8859-1?Q?hU6GP4U65ne9kwoz2xA7s4doZ/AyPVcpor9+VkkhytJ+baFdJCGyJnDwnD?=
- =?iso-8859-1?Q?aTT5VRxxEnTyT8r40fklJDZqZ6sEZrsP3A58Ub/w96zY8vsoX/y/kQbPLS?=
- =?iso-8859-1?Q?CxtYoLYoYnLKekEgQjdqRqf8QvovzPMQmDyO8GOm1BkMPuGcOJWU3GBhOr?=
- =?iso-8859-1?Q?5TfJRsCqj6FDIiV73A12FFd7ax3cWN7nv7tpwG5YM7S7DhEGSPxCMjK4Hs?=
- =?iso-8859-1?Q?beklxoj4SxUjKSCd5FmU76Vc3SORxo56DqOyaXy9KeIm7a0H/0Iwna+XF+?=
- =?iso-8859-1?Q?IdZ95TL81NOsg04KWNBXzRVNHAj9DSfJ7e7MzH/Pbb9uzFwhx8hq7vR9FM?=
- =?iso-8859-1?Q?uNExaG0v7ZvTZqoiXBzPGb2Cvl71RBubyrg1StEwvIKLBew60H6ME3vHx/?=
- =?iso-8859-1?Q?Z0kiPr6qUDXkQXGnfqvuNgAefS41b+0I1+Hw7GdcBReU8Br2fdgdmWRL5l?=
- =?iso-8859-1?Q?IoFv9nGN2J9EwQGwovTLM9byXBJOa6yXWHJnFx+aMLENkKCeWzlKJX+5Dm?=
- =?iso-8859-1?Q?rHJCA4D94kP/H1/wbRBo8t03NoVWblEd6ciWcY/zLypv6BXDM3yxGaxk7a?=
- =?iso-8859-1?Q?firzmj/46OAXTtmhQlLooOqm3/YIFOzZ0/wgqDDOzwBNPl2kFzdaSUbVSv?=
- =?iso-8859-1?Q?jk5uBRbNbMcgAX5UOE2uyMV15gKYQ985Z0x5/ga7mSsOkx3BeK6aATgE4+?=
- =?iso-8859-1?Q?UDILWpJ6tq+xgc5MDFL6mBxsRQmj1MGJAZbyVcRuumPTI2Ou2c8v/CsdFK?=
- =?iso-8859-1?Q?vdYOI2SCnv/EBG2cTReg8xDMjA9AN6SFRR+463IKOidXENk+N81yHUrPN9?=
- =?iso-8859-1?Q?EIudWUZ4QIR7oyZXBCaE1lcBCabjtt8hQc4/XhsND1kPH9tcGzvURCX6Rx?=
- =?iso-8859-1?Q?BwNkIcAyyu6MjdT21LkN8kjzoeWR9zeDjkP2l6HvU2wEUNBtF+eH53QyBc?=
- =?iso-8859-1?Q?ZrIr8a8KEDNJoeGo57waBGzXVy3r13SN5v1X0W3Eanq+ZoJKlGPG40uy/m?=
- =?iso-8859-1?Q?RnzmTqa0jWiIAVsSznEJ6yYRmYNxk4BmJRCebcD28qmMTOGjKGf6pHPG4F?=
- =?iso-8859-1?Q?M9yc9NSI3Hi6oz7rGle8SjXTr/4I0F43+W3DRJFACwyOcAJJ0ECnu7PHVB?=
- =?iso-8859-1?Q?WI4rs3UAbmj028NfeRFUdrSNP6ePcS0lIYY0UftqKxRughWLkrM06ZmeKk?=
- =?iso-8859-1?Q?8PldrF4NuyOmoQZE44FY+ADfEPrCH/9Dv5FjI5u2/i6ippqWTKfj9hymZ7?=
- =?iso-8859-1?Q?09nXarKljRwed+JxQ1KjA5opg6WtDJg/GXdGXgypGX8kAYdN9yc14svaJO?=
- =?iso-8859-1?Q?g1W4+woX4Jz/+6bXj8nBsk2VaRJpwjOqaEPvjKFz+gw74+uGTNvX/jjNqA?=
- =?iso-8859-1?Q?BlA4gJSqwTBLOCPBrTgEjtGnAO5C5oS5EEIpKJKG5U4LAVpID99zodSbSu?=
- =?iso-8859-1?Q?KxuBjhynUWo/S5uuMVBpH6Y8uh/UQZj3BFUtuUtRQKqHT/cuMLva?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	id 1xdQWu-0000000AIwP-36N1;
+	Tue, 15 Dec 2026 11:17:14 +0000
+Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
+	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 35C722006B6;
+	Tue, 15 Dec 2026 12:17:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797333428;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=;
+	b=dz1qDwdNSwz++2tFTnHyG7lNjPvnC961nORCipgQv9hTFQfJiDyW3VVO5dvDxAxAXNmHS1
+	eJJBjHvKv6YjJLUf9hmVFLQuboEKxf5m0MNRN1h77FzfyWJkNT2VPnHzGHeGaD/eo5Xwjs
+	BbWsk+1PGV72CngD1yuszOmQZTWQzJB3weaJjJLV725n8SQdocOS0HZJIbObLL6vxUmeMp
+	3GZwsYBdAnyj8buMbh0x+c/aL5bZ8lhFrjZpD5jpados3nYZJWW7WDCg04vxHaT25eAEre
+	PfgCV4npiIYe5KNzOgY+vhteWQF/H/CxGZkBKlq1cLMZ2b4qs//y/PZCq/Pv0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797333428;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=;
+	b=A0qYZt4z63DLmnOE1iQZvyUwkUhDx6TpebRZ1Q3J/liId9aU8XfmqRkfPqSU8/84I/3n49
+	mbgkbjVwv+a+qqNFzkFFzylwuZL/Tht4UBoQX0gSF4HUMiLx1fauQ5rTS08ulVCW1Cu5XP
+	3FRK12nazxcuXc55C+l7l63A75SAVnY3duiQjy94K9BBJBqOL3Kg5/IEY/+P6mdFu0cYEo
+	vxYea1aIw3BsW9HRuT/jLkSkCiUNafS1xbhEKlmTfU4T+ljmD00Qzxblu2jxKHhzsksloo
+	S1TrBJIxCpN4vxi3rEemp4kQGXklXx0SCVVY1mHx+t2KyYGy0BgyAGX2cQl8Ag==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797333428; a=rsa-sha256;
+	cv=none;
+	b=gDYAO4ZHLg4NdY4wX9h6RwOdQO0JokmshdME2C+hPHVTxP2eqj5u368K0pIYkOPJj2DPGW
+	Lcptm8PR+Q9cy4k58DFtkSF8JFxY+wyUCC0XDAbJ/F7MalErd7qO7Goen44hcuYkey0dZc
+	cpPxwhjhCarfnIigDyViJ80ZSm1S9sPS+OEkVMNSw5+gbbAVN8BdwFX88Lq6b+wa6v0LHc
+	QuM14WgH3O4y+L5L5MbCmo/ojxeQOlaCpx2DcAuaphTyS7ocZoBCdcP+0Ba3S7bymC9lDh
+	XRQFMqvP/od6HsP0PFCJuFDA5fsTAbhVqlfASNpkwS680dDeGgtdGvMdEe0Fww==
+Received: from ptz.office.stw.pengutronix.de ([2a0a:edc0:0:900:1d::77] helo=[127.0.0.2])
+	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
+	(envelope-from <f.diener@pengutronix.de>)
+	id 1xdQWq-000xXO-0J;
+	Tue, 15 Dec 2026 12:17:08 +0100
+From: Freimut Diener <f.diener@pengutronix.de>
+Date: Tue, 15 Dec 2026 12:17:07 +0100
+Subject: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
+ 5B/5B+/5T
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: IPM7XQxY8ET493xuzY+rSL07Sp8XrDHVp/YWIwvHTGHLDF10zwnYIXxYasqO779iHoX+msQMIOc6Mb5z4X/S7u7BjVtqcDwnnpe5xrPahMGsIXmmbhHulLjVo9FUonnb+fNZnv6L6qP0/5GmcuUTXNCrk2sIck5CU9kbrbiqZjqTDSY/EQ5cyHQnYTCC+sh4VWl/1rLJTGQAuR0xXhTc6Afi8oJRBOPV6y9hCY1X8+7tA6bkwlBpZPI0sxIKuTb+uSeobEi3ImCQPNe8/GWSe5h3FSSA2N4DCcs8yYv5t09On49gOnKe4vb/E54vraoM9qcbbL4fBX5nrRksRTT8Pg==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: vCy6m8NCcPM+L5oXkAksmPC8R1KMMG9hJa2N60VwFg9S0Dc2BBTWwQPn5M7ysYVmFyD/Fx+0SEjUNWlGfxbKzaYo05x8qXuqYoLi6ULd+W5OF50f54svEoFE1JCB3cJJwcbIiZreUL3sKesRpphLHZJa3fDLL6wN7lNO1TepJDapnYwpA4Yqkonhm5+hRuIs5ESjffgdYjwZNvlkui9VNGJXvVGkXI8xYMW6P+CuD4pIL3zp+hmPh+Wfe3gMnipFmfdMD55ho3dkW7+ZOppyuw0oFzK1sXWun9wjDyGFqR+MRtWDlb4mlt8TbTjbcABhVRYv3k9ihWo65hIfuBuMm+Tpn8aI4+5D2ktkdLzizCmdkD2puKscXfnHNXVYyMX1rNMljeTWWz2GGcYhjNL3CNsV7WyhyKflae3vGcfuQQn1Lj6HaPKgtaYZRriBI0xQeDI/ZI1herBY/ammPpD9CMtPepnmlxKGUPtwfhNQ5vvmW//EKGdq62amAEgN0IOppFLGThDJsILYsJJ0uGvTxFwqashOxih+1KVmEQrsy1Ze3YKrD/6jrFAAK0tyP14hFh1JcIY5F5Qo5GFVWyoj9jLHWkkjOrsXSVOtt/RDLXg=
-X-OriginatorOrg: electrifex.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 44078d73-5ab3-48a8-80c1-08df5a9cc093
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 11:15:40.1881
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f2626450-e675-4872-bae6-db17376f7643
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: WU4K/lBVAmW8o0Y2lCAbwdunLFZE+XIIw1/7flTn/Z9Fp+/PIaWnW8yIbCFeN65AUP4jyGInR4gdb1EYiFVT+4XgHOBOYfwznuRCWe3wPfY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN3PR01MB9808
-X-TM-AS-ERS: 40.107.57.86-0.0.0.0
-X-TMASE-Version: StarCloud-1.3-9.2.1014-30382.006
-X-TMASE-Result: 10--7.221000-7.000000
-X-TMASE-MatchedRID: u7Yf2n7Ca/2xGL7HytXJtK3yCCVZ4BqrzH7BQ1x11jtAGnCbGe2DB24v
-	I3DufnB1sFSReZqMcETyccmS9CDQz6jJTX26FpORfRH3rxZcvd9t8Omlrem93uP/Ou9Mb/wqOcw
-	ijE/UAd30lfoqfpns+28PRjpodlmzDT0kQ2SBeEA/WcEjNlwJq0GoVfTbC+0P7K0MXpoUDU2G2h
-	ekUE2c/WxVuMgognsfPQ7jszYSoJ7eKwXabSI7J4ruruLIWfnxNllK9Le7z/6t/6xDmpJ/LNFVo
-	Iq/M5jb5JrN9/h+EXWvIGexPMG3BP2RVeqQBduyYHoovRaaWBVimmowi1sSA/fyqKhBkfVOJU0n
-	G3tpe+B5MplrLPgz9yH3AqMBruEt7T9iYQGRXx6AV83PF42vXsPWnWpEfkV6nIvV43r+wjo=
-X-TMASE-XGENCLOUD: 8b1d5197-09ec-4161-85c3-844b75648d94-0-0-200-0
-X-TM-Addin-Auth: Lh6BQObedplqStLFk1bUZZM/Y8QVgy/1ECUXTzuhbdnIEzDSKYk2P9pT9EN
-	4zIgiH8hAjG9XQm3Pn9dxpWsVKZa0IMQVnDLrF5V+OwiHmU6FP4KHuzHY9c7d8WSz4z1Hzz/FQW
-	jufib9fpMBSnJ6ihwleV2YUE4bUM8M6FfZijetv7jT+vI7RPRjQh2h4vkR42a4V5VG3A4Y84Wyy
-	BW3ypMlL36/KlnMaS9ww3Np5o7w5nEr5jHxjYoAp6b7wNgbgwRlT73DuCcwFmhcq1qXHnrHPWs6
-	UChWjBG28KXmPaFYjiVeyd59YSRr4Qo+6qbUXVHlyvaRNO6oldCPB9RxZA==.X5AvWDfo10GdcD
-	qIIcmPr9MSE/9xeinRimlMomM0OQPJxZ/RIvHUvdjBBW51rHwm4lurEyfjMKtBE2NJl8480t6N5
-	SedX7OucsO+Soh15uJSOikfNo7QckVr+D/frXZjJztGkgsb5BKsZYJHGLSkyGJqtijsKWgv6pvr
-	7oN11aR+ykU+cFAO5ZkfmKTRA8CE5zk23DwoQd6j9dHaM8EyG/HMwOHFp+eP7BAFZtQ4c+z8gAA
-	C0gVTsOPnw6Fa26YYowBlMtzTRMMeu/gykmhav4e5UnoHYYL/8tDWee5k1pe+jxjxxwHdaS4Th0
-	7Z+pka6McuSfCKf0oRq/Nzx6ZJnQ==
-X-TM-Addin-ProductCode: EMS
-X-TM-Deliver-Signature: ED4A1993525720BEB84BE3C1B54EC44F
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNMQ7CMAwAv1J5xlITUUCsSDyAFTGkwYYAjZHdV
+ pWq/p0A491wN4ORJjLYVzMojcmS5AJuVUG8h3wjTNfC4Gu/cd7VqBKfzYRKnYyEQ9AeWaXDKNn
+ kRbjbBubI69b5BkrlrcRp+h3OcDoe4PKXNrQPiv23DcvyAfkW+m6IAAAA
+X-Change-ID: 20261210-rock5x-remove-uart-from-console-87affcf4b125
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Freimut Diener <f.diener@pengutronix.de>
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_031618_319247_99CA5A51 
-X-CRM114-Status: UNSURE (   7.92  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261215_031713_220816_A63D8B9C 
+X-CRM114-Status: GOOD (  13.75  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -191,37 +103,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Willem de Bruijn wrote:=0A=
-> Please address the Sashiko findings in v4: in patch 1/2, extend the=0A=
-> catch-up loop to cover non-ZC tx_napi queues up to max(rx, tx) queues=0A=
-> (and consider guarding the NAPI disable/enable/schedule sequence on=0A=
-> netif_running()), and in both patch 1/2 and patch 2/2's=0A=
-> stmmac_rx_refill_timer(), mask the channel DMA IRQ under ch->lock after=
-=0A=
-> napi_schedule_prep() before __napi_schedule() (matching=0A=
-> stmmac_tx_timer()). Since we are at v7.4-rc6 and these are long-standing=
-=0A=
-> issues, please also target net-next for v4.=0A=
-=0A=
-Thanks for the review. Will do. v4 will poll tx_napi up to=0A=
-max(rx, tx) queues, mask the channel DMA IRQ before scheduling in both=0A=
-patches, and target net-next.=0A=
-=0A=
-The hang while down is pre-existing. Jakub asked Lorenzo to fix all the=0A=
-TC callback bugs while down in one series [1], and programming filters=0A=
-while down may also need the runtime PM reference from Lorenzo's=0A=
-"hold runtime PM reference in setup_tc". So I would leave=0A=
-netif_running() out of v4, unless you prefer it there. I can reproduce=0A=
-the hang on an ADSP-SC598 and test such a series.=0A=
-=0A=
-[1] https://lore.kernel.org/netdev/20260831172632.64aadc2c@kernel.org/=0A=
-=0A=
-pw-bot: cr=0A=
+Remove the DMA properties inherited from the SoC device tree
+to avoid unnecessary DMA setup for the designated serial console.
+
+UART2 is routed to the debug UART pins on the GPIO header of
+these boards and selected as the serial console via the
+stdout-path property in the chosen node.
+
+The 8250 driver deliberately disables DMA for kernel console
+ports, resulting in the following warning during boot on the
+ROCK 5T:
+
+  dw-apb-uart feb50000.serial: forbid DMA for kernel console
+
+Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
+---
+While UART2 is designated as the serial console in the board
+device tree, it can also be repurposed as a regular UART, in
+which case the DMA properties would need to be restored to
+make use of DMA.
+
+Is the designated use of UART2 sufficient justification for
+removing its DMA properties at board level, or should these
+resources remain described regardless of its intended use?
+
+Avoiding the warning requires the separately submitted 8250_dw
+patch [1], which is currently under review.
+
+Tested on the ROCK 5T with both patches applied.
+
+[1] https://lore.kernel.org/r/20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de/
+---
+ arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
+index b8d90936fc20..44770b2b6b37 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
+@@ -1013,6 +1013,12 @@ &u2phy3_host {
+ 	status = "okay";
+ };
+ 
++&uart2 {
++	/* Disable DMA for the default serial console */
++	/delete-property/ dmas;
++	/delete-property/ dma-names;
++};
++
+ &usbdp_phy0 {
+ 	mode-switch;
+ 	orientation-switch;
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261210-rock5x-remove-uart-from-console-87affcf4b125
+
+Best regards,
+--  
+Freimut Diener <f.diener@pengutronix.de>
+
 
