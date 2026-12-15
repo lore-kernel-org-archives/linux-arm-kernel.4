@@ -2,147 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2A2606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:51:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0D7606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:55:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=42Xqy8fD;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=QGf41sMG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C9fsGLyf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoYhAGHf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GJZFGxY3bJK7eTZ0Im/qwlmOgG3O3rjSa4i2l23JuK0=; b=42Xqy8fDKAOwtXAOKn3m0fagNQ
-	4/UQxeMq60CmObnC/Ovj9A6dclR0jqFTjKmlLlTCtW7sKxFxXv04v7TAVufJIZ197hTElF+MYqSsi
-	zn3gFAaSVutNLRRG0LEAZ6vXFvrgQQQxP+0sp/Ug38cN4angwqePQvXQfMVJ8wELsBfrmP8H+nYTL
-	/WXJkU3hTIeNWP97qQ8cqALfm5JIRfhreLPYjNiYwHywZYm4FTxKv25c7htrunXBWp317CIeKz4Ap
-	+lNifSRh/vt2VdYRX+fI+/d1BF9yisUH+y0iLLhBSShaesEM2VjMdkDqLsvJ17nAnfa1o5fFlulUu
-	H1tPQdAw==;
+	bh=kqJNAiJDuQo1wV6GtnI8apa76VkjEWpq9aPwURZeSNY=; b=C9fsGLyfRs3MWV5ASz5N1TJ6LT
+	qvYnBsxuoQhm2a3ssM2uNcNZYyIcZ8lCfY9xFuAyzl8ysg0Df872iHwsG73YvE2c7cuQwc3jJ54wZ
+	IyeHvDVhSdLbhdpRKJz05gVNv/WJA4yKjg0aWoqoKLNz/zQ8D/ScOHH70g6bfdJkOVD8H/6yrrXO6
+	y6PChQIry51WOJ78Y75bagyA8RrnR/x4OLepwIKWObYSSaVr4+He16y8B3kvH5IKq1UjhkSuthk0w
+	Ey//h5l+Gu90zPZ+/1aXWq5UvxB9GW/t9ORn7kmKy8fjwu55t4qvB4OIskTjJbn8luAU2p4tbw8Cp
+	BoCCWprA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdS09-0000000AYcX-0m4I;
-	Tue, 15 Dec 2026 12:51:29 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xdS3Y-0000000AZ8k-3gNV;
+	Tue, 15 Dec 2026 12:55:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdS03-0000000AYXx-0FO4
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 12:51:24 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YZke/+oznXHK0SWV7gKeupoQq+48GF10snjwBhZHacFXOchqfhszm/8ZPCMTUUmcfVdQ7oH+CGmkFQt+oFN7QHKbaHsrIINnoFTiNtG87AfsIoPB8L9xrQcIk+CVCubUPwqB0ORIitOhdtMAm9KDeo0+j2OtYzjEhpQI5JCfBotLIXIiLqddqJWVTlp4huiknGZnAn0YMeP6tIO2OKYu38FncIFVpOl2J34zIYbjb+ObNu9VVmdw+Qv6+iB9t8HlggmwQ6xmjGeQiOvYZYqJH4LOUgwwTgWTm+lDmNx2coJd7UBlxxaoVVpx2Fgli5uoAQ5Ub29z6jzNpZ162kFkCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GJZFGxY3bJK7eTZ0Im/qwlmOgG3O3rjSa4i2l23JuK0=;
- b=UVrm5squFrQJxtdrzSR89YmT2UkNK7+I/w+0LUtT4WSOvmC0dHx8+9UeHfFjtXt2FhtkTBudPWxItPGvoWWrpsBkTYcfvZwfLM0Wp7eyVEGtnT1RbHSae7FAnG0Z6QRV2vVvCFYP1+HoBqFy+ZkzyL2CyN2dNHF4HsiMK8JlgWemZ8xDrZul5PY10xwMP84ZYb6C5znn7ONpor5Zsdf1wQzFwAwPkz3lBI03qKEgESxQsiXA3dVIyyhA0dfjb6FE4cnd/V8VvEXW45Tbsyo/uLPM3pVhpeCDtdxCB7bfv6hBiF1CPV8j8aA5IswpB1rBFmHRL833nQqhmXuAXzG2tA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microsoft.com; dmarc=pass action=none
- header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GJZFGxY3bJK7eTZ0Im/qwlmOgG3O3rjSa4i2l23JuK0=;
- b=QGf41sMGc7X1QLrJ0qaDVYr04wjEFwwoIFAQdN7misXt4MWpXz3W/2+RhruJ6X1aIYKxE4/QbniAuQ7hnAAK+XeVKCim3fJylYg/lOqY0sVXcSTPD7XRfxVCju7SL2CXLKSQKthXXoXsuQR+xLSHeqhLAJcECNs6TsgqYitLMTQ=
-Received: from VI0PR83MB0590.EURPRD83.prod.outlook.com (2603:10a6:800:212::5)
- by GV1PR83MB0675.EURPRD83.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 12:51:16 +0000
-Received: from VI0PR83MB0590.EURPRD83.prod.outlook.com
- ([fe80::245:55d0:d602:ba81]) by VI0PR83MB0590.EURPRD83.prod.outlook.com
- ([fe80::245:55d0:d602:ba81%4]) with mapi id 15.21.0731.000; Tue, 15 Dec 2026
- 12:51:16 +0000
-From: Felix Marti <felix.marti@microsoft.com>
-To: Tommy Huang <tommy_huang@aspeedtech.com>, Andi Shyti
-	<andi.shyti@kernel.org>
-CC: Ryan Chen <ryan_chen@aspeedtech.com>, Benjamin Herrenschmidt
-	<benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, Andrew Jeffery
-	<andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>,
-	Brendan Higgins <brendan.higgins@linux.dev>, "linux-i2c@vger.kernel.org"
-	<linux-i2c@vger.kernel.org>, "openbmc@lists.ozlabs.org"
-	<openbmc@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-aspeed@lists.ozlabs.org"
-	<linux-aspeed@lists.ozlabs.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
- timeout
-Thread-Topic: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
- timeout
-Thread-Index: AQHdi/DfmMGmbTNzeUGnvmXq+xDPu7dd+dwAgAAUHC0=
-Date: Tue, 15 Dec 2026 12:51:16 +0000
-Message-ID: <VI0PR83MB05905BCCF0086DCB1B3E56A4F25F2@VI0PR83MB0590.EURPRD83.prod.outlook.com>
-References: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
- <20261212-i2c-aspeed-v1-1-eb797754ee51@microsoft.com>
- <ax_1-cCbG4Oddk1A@zenone.zhora.eu>
- <VI0PR83MB0590B936E1549AEE195C222CF2502@VI0PR83MB0590.EURPRD83.prod.outlook.com>
- <PSAPR06MB421674674C929F842959CEC2E15F2@PSAPR06MB4216.apcprd06.prod.outlook.com>
-In-Reply-To: <PSAPR06MB421674674C929F842959CEC2E15F2@PSAPR06MB4216.apcprd06.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microsoft.com;
-x-ms-traffictypediagnostic: VI0PR83MB0590:EE_|GV1PR83MB0675:EE_
-x-ms-publictraffictype: Email
-client-request-id: 9bf86357-2de8-4ffa-878b-f3ed9fdd9301
-request-id: de7389b0-6e3c-4c00-ce84-08df5aaa1ba9
-x-ms-office365-filtering-correlation-id: de7389b0-6e3c-4c00-ce84-08df5aaa1ba9
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|11063799006|56012099006|4143699003|6133799003|38070700021|22082099003|18002099003|7146999003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|10067099003;
-x-microsoft-antispam-message-info: shC011Z2lyG9UAoSBJFBcTQBVHJCRuGGTDjZDjRYG3yP7zrsw4YdxtG8piCNOGflTE0uGpTfy1h/U4awBCCfuFmd3ucszRQLrDby/Ik6KuYSf2XYWlbDyh81KZJbNLES/HGtYZSStJTAE0aLa0CbPWfBCMbwQJo61u5wV0YTX5YgS03slvuhw7W/yWyU87V4u/gJEWzA40DQrNkT4a8KWHqtzZSfsxGqsrDitrbdKPbj8iyzsHqGhPbTdp47onis3Sa8IgMuT99xUAgeyVeAm0CZhHh5KNJ6VksnYXKiPhizhroLX2hIK6tEWgwn+auCERIwJEQ7D7xJQ2XIiV+EyNAxfR+LZI0K73P9lvqGRy1d1wNlqyDeLimiUONCqlns23oT7PzGahyM441f2+21KLjPAM1k4Psv0ijnTcUcHVeKNv1d+h1Qjvgt1B6wKfa1lBbVTiCh1Pewq7gOakoXmK1oh9/winP4rhwIfQE/TxvTbj8B+4YNcFG3tR5nrXti1glvvxCBg9dMbQyYD6Ue5FLdwTK6yzEz4sqtlH65KpgmKSioERrQ/3K3JCcKDru2O4Ou7McFzsOk4v26FlN2jhWZ2OK1SB/CfU/wTd95TBaxYcxWjJ+1k5evWGi/9PHiWa+VGKmtdLu1yZyVpq8bNdTCLp+an5OF6Pbk7SCJrwvxq68OB3YUcLQb9Tk9EW4RFJh2cPMCl9XGivanljDKMGcyZbmfHUXwwu4ZBHRoisE=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(56012099006)(4143699003)(6133799003)(38070700021)(22082099003)(18002099003)(7146999003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?1ge6gaxjQZYsB4G7nnYx7j6+62jiRRxT5s01Zl5KLogDIJYu2Ea1Fj3gOBpo?=
- =?us-ascii?Q?F3ulS4r8PhDqB9Q7jHLKwe40b85Z2vAXTVUTaNByiB4Pwt131io8Ldazm2Av?=
- =?us-ascii?Q?6fRRFhIiwmgZHSyffwGJ1LzTqbCPke61q9dS1uMbXTL4fUUiOXoXeRZ9/0+S?=
- =?us-ascii?Q?jTt4IUAwa6A/6QVBX+L3CpXHEiDiPODNJ9ZEIM/1ET/y/Dn5UKlbxgiq/BKV?=
- =?us-ascii?Q?jllDX//ZGv8rQL6Eu5j0aPlrUEfnD9rqiRX/DzZhKWP90HR408T0s2Kqd3VR?=
- =?us-ascii?Q?39x0iNQoFuSQ4RpIljon5uM7ARP3hI9CZC5jC3mTU7UJ7J1JZ7gQRWoWUHo+?=
- =?us-ascii?Q?00YIEV4NP9+BzWd7qINlVhNHJeFmMAjwDTlEoQqm14zaCkQFEN36mTsRnyLZ?=
- =?us-ascii?Q?Pp8HgCcF9pMi/EX6vmU/Tc1+3vejLh8RwcX8OcD7OP8LAA/NFLXwZjxaCloQ?=
- =?us-ascii?Q?G6R8Oe9j3wmM40wnTDGwbtdJ343e4nPxEKC9e5qlHvELFvX2zf0MDYvD2pck?=
- =?us-ascii?Q?x1kb1emq+fBYTjLfO3Ghb8Wwf/qczAkPeHy+LIAw9ABpT9hnVnIEnToc88TD?=
- =?us-ascii?Q?z6Uvzg1wP46Fln0Jq76fx3upZWGg/dp2lkiAM5LbJ2pgikjuB/Nn5UlsHXxk?=
- =?us-ascii?Q?RUHyUw45socmcbeEJYhnBDIovxOqiIsgK7l1tvJZ0W0eeYdVDilUbx6P73yW?=
- =?us-ascii?Q?y+7yTonB8IA+JNhXA5sEhJtyvkPxcBu89srtlRj7MkNmvaShnGJCfnXfTal+?=
- =?us-ascii?Q?5bjx40YNxdolLSMvG74E8LYqAobV/bfZS79KqexGEv0ed7QFfQe3yat5u8Qu?=
- =?us-ascii?Q?q8vVA4JUhQ2WjlgEEcKZ6FY+CnNjdEC1iQFmFwLzKmO1F3zV4Vy3dWw/MVf0?=
- =?us-ascii?Q?VZHfeq+uSxH5OBgNmWS7eFmI1+d9wo4HhzjuraAZlIjBDKpqw0iEh5DENmTM?=
- =?us-ascii?Q?YWnrfZdWzB+KZN7wP/R2ABRVLU001SNrGQVX0aa9Y8+QmGLW+HzAXROQCp7q?=
- =?us-ascii?Q?On1ihtCpalL8PmmdG8seSf+HKW7f+oX3454Z4e5ZtXH+NdqVD+Fp5pyYse82?=
- =?us-ascii?Q?99rWzCH7DEeqSvwNA46zN5k/mjRqFYHUK36WbUMtkcD3sa+oTzt0nNLqGorb?=
- =?us-ascii?Q?IDVx4ct+bR9znfM8rr4xkIC8hTdMoUrcBwjyhjOpWxFK0plcxgIPki3M31Zb?=
- =?us-ascii?Q?DpOLJ1hbYqr3cB2afczs85YAQhy079+tDUtIlc1df5tKM1wX6JRUUKBd+SrF?=
- =?us-ascii?Q?j4D/ASVy27iR610fhpN9sqpDyeIYN+VeVdtQIIBgpO5+4MAm0ujrKLv7gxE5?=
- =?us-ascii?Q?c/y2HYV6LS/2CwN8Id63UwiKmLZ6Frhn+D3N+PMkXb+px+JHiJZ0S3ETzB9s?=
- =?us-ascii?Q?PrzpRV7xNVTja/3+Zu7OG0/aCo1skL696X50nr1cOi5ksqNGx0DERsqskh7G?=
- =?us-ascii?Q?nzEngLSxJi4VKoL7zLyvZ0Bq6rfemXaX/0AlH58iIcskINPpj1vUMy/DZrWO?=
- =?us-ascii?Q?pUkgXw/wZI1ZdBmLpZah79+l8V89vZcD0AZkzBrSbvEWLsLjra9Q7XppgnEK?=
- =?us-ascii?Q?iL+0Mtnf34MIXhx0viDzrypETjoW9DYccCJNf3tRI51DGnMGjirPFfOMzaKT?=
- =?us-ascii?Q?6mWoKLHrtzH+gmA4/aN937eIeeUg3URSisytURk3W3W4G1rKhtwC9eREbWky?=
- =?us-ascii?Q?CWkNoA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	id 1xdS3X-0000000AZ8S-3Foo;
+	Tue, 15 Dec 2026 12:54:59 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CA0E8621AA;
+	Tue, 15 Dec 2026 12:54:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB051F00936;
+	Tue, 15 Dec 2026 12:54:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797339298;
+	bh=kqJNAiJDuQo1wV6GtnI8apa76VkjEWpq9aPwURZeSNY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eoYhAGHfjZ9avCIelh4rB+heZpWb3zwY0XGKSCJy+8pp/pkng36FKfkPjt1/V9K9u
+	 DAb/kjaeuBeNUzpJL/BcuSLI+gmWn4tMSW8fbkKu3NZfm5KQJgYj7ZVIPtE2+72UxP
+	 QNo1wfCRb4JbyQCIEP2Vbp1c5WCtEEofuz9VeJn/pM8wfjVAVMCy1SVCtoPe96vJr2
+	 nI2sRJLymsM9cmWlLDxCMbwyXcR9zQXPzn6/J1uFMCS9JNe5WYzF74VGOkFJjqq4s8
+	 h/KhnSvkiqng0RSAZ78wVCGm90qg0kNpZMQaukWG36Kfj3gZhofNLvzFV1J+CRlhNI
+	 4K5Vv1NNtR50Q==
+Date: Tue, 15 Dec 2026 12:54:50 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
+Message-ID: <ayE141yVBHzTEt52@gremlin>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: microsoft.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VI0PR83MB0590.EURPRD83.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: de7389b0-6e3c-4c00-ce84-08df5aaa1ba9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 12:51:16.4034
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: LKN5o1QJ/eT9jzTRqrof7Lzfz9J9kVKSgGjD7QwWHhgOg3EkhWrtpzK7qmq9SNrcWhBl18wpUS2RJoFi8AMr7EUaSf78oZkfye1MzUbQrdo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR83MB0675
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_045123_155568_71C52594 
-X-CRM114-Status: UNSURE (   8.52  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,42 +73,73 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tommy,=0A=
-=0A=
-Thanks for looking at this.=0A=
-=0A=
-You're right. Reset masks and acknowledges interrupts under the same=0A=
-lock the ISR takes before reading status. If the ISR gets the lock=0A=
-first, its message accesses finish while the caller's messages are=0A=
-still live. If reset gets the lock first, the ISR reads status after=0A=
-reset. The commit message is wrong about that window. I have not=0A=
-reproduced a use-after-free in QEMU or seen one in a field trace.=0A=
-=0A=
-What reset does not do is clear the software state: bus->msgs and=0A=
-master_state are left as they were, and after reset the timeout path=0A=
-only changes PENDING to INACTIVE. The caller may then free the=0A=
-messages; for example, i2c-dev frees its kernel copies of the=0A=
-messages and buffers after i2c_transfer() returns.=0A=
-=0A=
-I have a separate question about slave mode. Reset re-enables a=0A=
-registered slave without changing master_state. In RX_FIRST the=0A=
-master handler gets the status first. What status bits should we=0A=
-expect for the first slave address after reinitialization? I have=0A=
-no trace showing that the driver accessed a freed message.=0A=
-=0A=
-The retained pointer is not specific to recovery. For example,=0A=
-recovery returns without clearing it if both lines are high.=0A=
-I can't show a use-after-free on either path.=0A=
-=0A=
-I'll drop patch 1/2.=0A=
-=0A=
-Thanks,=0A=
-Felix=0A=
+On Mon, Dec 14, 2026 at 07:38:21PM +0100, Christian Brauner wrote:
+> might_fault() takes mmap_lock for lockdep and so does everything else
+> that may fault in user memory, e.g., gup. And whoever waits for
+
+I think 'takes mmap_lock for lockdep' isn't really quite accurate, and you
+_really_ have to mention VMA locks here, as it's what most modern systems are
+using for userland page faults now.
+
+might_fault() -> __might_fault() does:
+
+	if (current->mm)
+		might_lock_read(&current->mm->mmap_lock);
+
+Which all the userland faulting should call ahead of taking _either_ the VMA
+lock or mmap lock.
+
+And slow GUP fallback for GUP-fast in gup_fast_fallback() does:
+
+	if (!(gup_flags & FOLL_FAST_ONLY))
+		might_lock_read(&current->mm->mmap_lock);
+
+So really just needs clarifying that the mmap_lock covers both cases :)
+
+Actually VMA locks do some lockdep stuff themselves, but the read locks are
+all trylocks (and the canonical way of ENSURING a VMA read lock is to take
+an mmap read lock first then drop it after acquiring the VMA lock, and VMA
+write locks require mmap write lock, so I think the VMA lock-specific
+lockdep stuff can be left alone here.
+
+> mmap_lock may wait for as long as a page fault of another task takes.
+>
+> Give mmap_lock LD_WAIT_FAULT as its wait type. Lockdep now complains
+> when mmap_lock is taken or might_fault() is called under a lock that
+> was marked with lockdep_set_nofault().
+>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  kernel/fork.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 8b108ed37152..4ddea7118c6e 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -1083,6 +1083,8 @@ static void mm_init_uprobes_state(struct mm_struct *mm)
+>  static void mmap_init_lock(struct mm_struct *mm)
+>  {
+>  	init_rwsem(&mm->mmap_lock);
+> +	/* Waiting for mmap_lock can take as long as a page fault. */
+> +	lockdep_set_wait_type(&mm->mmap_lock, LD_WAIT_FAULT);
+>  	mm_lock_seqcount_init(mm);
+>  	rcuwait_init(&mm->vma_writer_wait);
+>  }
+>
+> --
+> 2.53.0
+>
+>
+
+--
+Cheers, Lorenzo
 
