@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57428606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 14:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BFA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 14:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TbFmr0Sx;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=ACHA0wP+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h2+fdJFM;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qQWEhFxO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,49 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+96hZNhhpa34C70b+p7YqxPk4bntXo7K0esHyXjLIPA=; b=TbFmr0SxdvMhxWjjqLjq+S7uZV
-	FKnM1I0qkwXq17A0AbQBIBvre+IcJaP23pxX+Q54imVjAK44jY8I+y5wsOpWSBFTgwYAvTFYMznlA
-	cRAemqmLaudAXSDGYAy11aCD9WwnDoj2cfHyTQ4ei+NEFeZFRz8apu9SVH2t/UZMKl+VB1XYoHVc5
-	eLR4YaQ73HPPcs2ooeXKJ/H5A4R0hq9cFP0aivlfvpYdph/5DKhIXFuANYGzA5167E/Q0dXeGc0KY
-	qRhfCgHBgVVaivf9BrfhTPiZZeP27IgWHu1VQ1n5BMQWYwJRqm+a1TTk421ryoyCv5GwfyKOU/X81
-	dYfQQ2Ag==;
+	bh=TnbDp8hxGGBAVJdzdzpWsCElfcudVNMOgZZLsbJudRI=; b=h2+fdJFM96yjId6tc42Y3FLiOQ
+	kRzUW34DwoKQq3/wz+Erv829sPR6QkN24vvLgQrGR8XgQbzqt4VSozrDTL+kPMbooOA2ij94nBU/w
+	776vQYMpwuZftf25gFQcQkA02d/9rMBlYrJvUPJA3E3RLxxgAi6ZcDhcU1muj2Ixr+wLEzCIJcc/C
+	Zz2bxe/yRqU9qfL91IU6P6ZBUDRMISZ/jJkyFnb8DD1Sh3nckjtYNSYBS5P7GCLLhoWoBY1F/yAP2
+	gEekHXcc2CFZD4g9cPv8lwABGn7tVoRjNEBCiNVv6yKZkGFVsu4EzNY8pFH2aa2okOKA/ikJF/XGi
+	cRztQuQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTyJ-0000000Aup3-0N2H;
-	Tue, 15 Dec 2026 14:57:43 +0000
-Received: from [216.200.240.184] (helo=mailgw01.mediatek.com)
+	id 1xdTyP-0000000Auxc-3tsr;
+	Tue, 15 Dec 2026 14:57:49 +0000
+Received: from [216.200.240.185] (helo=mailgw02.mediatek.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTy6-0000000AubL-2h8f;
-	Tue, 15 Dec 2026 14:57:31 +0000
-X-UUID: d6b38c10f89711f1a36277631523a8d6-20261215
+	id 1xdTyE-0000000Auc3-3bU9;
+	Tue, 15 Dec 2026 14:57:40 +0000
+X-UUID: d5567436f89711f1a170bf5142e12a73-20261215
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=+96hZNhhpa34C70b+p7YqxPk4bntXo7K0esHyXjLIPA=;
-	b=ACHA0wP+rBrqsvKn6z7YrpCmHRH1eGaldzPvRT3RY1mzwVHmxk8hXcgAzNzfuWO3YKWWqSYctlF1B6zvfDGTyF7cELoBlZ1Er4lwNo0b2iG1nLWYjzm8xHVPiy0nKSV5SJIw3UJ+u7jfOhKeeZ8VzzVEb1Jzxbxu5BG4gNoeqtc=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=TnbDp8hxGGBAVJdzdzpWsCElfcudVNMOgZZLsbJudRI=;
+	b=qQWEhFxOozwD0qj9wnJooaCE649s6CoBapFnKbyyfzJpVFLafB5vr7Ky/5cx4U6Cv0MNH6WCC1P0Y1ePZ9uRPzKd+aF1Pe9wEUo56Y1F5E+iqUBkMyIGlEfCy7be2gr4cK+BYKPN6nimqDWTP6iD3YVUVpGtcQFqDMEZhSpJQWs=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:74a10401-db6a-4725-8304-66502c6142a0,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:75a16c61-e52a-4d43-8027-182a4e5edaa2,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:8ea3d4cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
+X-CID-META: VersionHash:d36851b,CLOUDID:919dd665-4590-48ff-b272-d50ba242e6dc,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d6b38c10f89711f1a36277631523a8d6-20261215
-Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+X-UUID: d5567436f89711f1a170bf5142e12a73-20261215
+Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
 	(envelope-from <emery.hsin@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1398925136; Tue, 15 Dec 2026 07:57:25 -0700
+	with ESMTP id 687992785; Tue, 15 Dec 2026 07:57:22 -0700
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 22:57:23 +0800
+ 15.2.2562.56; Tue, 15 Dec 2026 22:57:20 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
  mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:22 +0800
+ 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:20 +0800
 From: Emery Hsin <emery.hsin@mediatek.com>
 To: <nbd@nbd.name>, <lorenzo@kernel.org>
 CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
@@ -65,9 +64,9 @@ CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
 	<angelogioacchino.delregno@collabora.com>, <ryder.lee@mediatek.com>,
 	<linux-arm-kernel@lists.infradead.org>, <shayne.chen@mediatek.com>, Emery
  Hsin <emery.hsin@mediatek.com>
-Subject: [PATCH v2 19/22] wifi: mt76: mt7925: apply FW-reported MLO link state
-Date: Tue, 15 Dec 2026 22:57:08 +0800
-Message-ID: <20261215145712.635341-20-emery.hsin@mediatek.com>
+Subject: [PATCH v2 01/22] wifi: mt76: mt7925: fix the basic rate sent in the STA phy TLV
+Date: Tue, 15 Dec 2026 22:56:50 +0800
+Message-ID: <20261215145712.635341-2-emery.hsin@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261215145712.635341-1-emery.hsin@mediatek.com>
 References: <20261215145712.635341-1-emery.hsin@mediatek.com>
@@ -77,8 +76,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_065730_699092_776B523F 
-X-CRM114-Status: GOOD (  19.29  )
+X-CRM114-CacheID: sfid-20261215_065739_234394_D845994D 
+X-CRM114-Status: GOOD (  15.84  )
 X-Spam-Score: -1.3 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,233 +97,87 @@ X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Handle the UNI STA_REC event (0x0f) carrying the MLO link-state TLV
-(tag 0x27) and apply the reported ACTIVE/INACTIVE state to
-vif->active_links via ieee80211_set_active_links_async().
+phy->basic_rate took link_conf->basic_rates, indexes into the mac80211
+rate table of the band, but the firmware reads its own rate set and pinned
+the MMPDU rate to CCK 1M on 5/6 GHz. Convert the BSS basic rates to the
+firmware rate set; a NAN vif gets them from the NAN PHY setting instead.
 
-Keep the reported state in mvif->fw_active_links and build each request
-from it: vif->active_links changes only once the async work runs, so a
-second event would undo the first. Leave out the links mac80211 cannot
-use, such as dormant ones, as it silently drops a set holding one, and
-warn once when one shows up. An empty set is not sent.
-
+Fixes: 479146078a21 ("wifi: mt76: mt7925: fix connect to 80211b mode fail in 2Ghz band")
 Signed-off-by: Emery Hsin <emery.hsin@mediatek.com>
 ---
- .../wireless/mediatek/mt76/mt76_connac_mcu.h  |   1 +
- .../net/wireless/mediatek/mt76/mt7925/main.c  |   4 +
- .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 107 ++++++++++++++++++
- .../wireless/mediatek/mt76/mt7925/mt7925.h    |  23 ++++
- drivers/net/wireless/mediatek/mt76/mt792x.h   |   4 +
- 5 files changed, 139 insertions(+)
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 40 ++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-index 9f6695628d9b..35ed60962066 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-@@ -1100,6 +1100,7 @@ enum {
- 	MCU_UNI_EVENT_BSS_BEACON_LOSS = 0x0c,
- 	MCU_UNI_EVENT_PS_SYNC = 0x0d,
- 	MCU_UNI_EVENT_SCAN_DONE = 0x0e,
-+	MCU_UNI_EVENT_STAREC = 0x0f,
- 	MCU_UNI_EVENT_RDD_REPORT = 0x11,
- 	MCU_UNI_EVENT_SAP = 0x1c,
- 	MCU_UNI_EVENT_ROC = 0x27,
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index a0ece6e9c350..39e5b656117d 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -508,6 +508,8 @@ mt7925_add_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- 	mvif->sta.vif = mvif;
- 	mvif->deflink_id = IEEE80211_LINK_UNSPECIFIED;
- 	mvif->mlo_pm_state = MT792x_MLO_LINK_DISASSOC;
-+	mvif->fw_active_links = U16_MAX;
-+	mvif->fw_unusable_links = 0;
- 
- 	ret = mt7925_mac_link_bss_add(dev, &vif->bss_conf, &mvif->sta.deflink,
- 				      true, 0);
-@@ -1859,6 +1861,8 @@ void mt7925_mac_sta_remove(struct mt76_dev *mdev, struct ieee80211_vif *vif,
- 	}
- 
- 	mvif->mlo_pm_state = MT792x_MLO_LINK_DISASSOC;
-+	mvif->fw_active_links = U16_MAX;
-+	mvif->fw_unusable_links = 0;
- }
- EXPORT_SYMBOL_GPL(mt7925_mac_sta_remove);
- 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index 78786e21dff7..855328da6c45 100644
+index 96a03f5fcb93..a8c6540dd16c 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -837,6 +837,110 @@ mt7925_mcu_handle_mbmc_event(struct mt792x_dev *dev, struct sk_buff *skb)
+@@ -2255,18 +2255,45 @@ mt7925_mcu_sta_amsdu_tlv(struct sk_buff *skb,
  	}
  }
  
-+/* Apply the link state reported by firmware to the vif active links. */
-+static void
-+mt7925_mcu_starec_link_state(struct mt792x_dev *dev, u16 wlan_idx,
-+			     struct mt7925_starec_mlo_link_state_tlv *state)
++/* Convert the basic rates of a BSS, indexes into the mac80211 rate table of
++ * the band, to the firmware rate set. fw_rates[] lists the rates of the
++ * firmware rate set bits in order, in units of 100 kbps.
++ */
++static u16
++mt7925_mcu_basic_rate_set(struct ieee80211_supported_band *sband,
++			  u32 basic_rates)
 +{
-+	struct mt792x_link_sta *mlink;
-+	struct ieee80211_vif *vif;
-+	struct mt792x_vif *mvif;
-+	struct mt792x_sta *msta;
-+	struct mt76_wcid *wcid;
-+	u16 links, unusable;
-+	u8 link_id;
++	static const u16 fw_rates[] = {
++		10, 20, 55, 110, 220, 330,		/* CCK */
++		60, 90, 120, 180, 240, 360, 480, 540,	/* OFDM */
++	};
++	unsigned long basic = basic_rates;
++	u16 rate_set = 0;
++	int i, j;
 +
-+	rcu_read_lock();
++	for_each_set_bit(i, &basic, sband->n_bitrates)
++		for (j = 0; j < ARRAY_SIZE(fw_rates); j++)
++			if (sband->bitrates[i].bitrate == fw_rates[j])
++				rate_set |= BIT(j);
 +
-+	wcid = mt76_wcid_ptr(dev, wlan_idx);
-+	if (!wcid || !wcid->sta)
-+		goto out;
-+
-+	mlink = container_of(wcid, struct mt792x_link_sta, wcid);
-+	msta = mlink->sta;
-+	if (!msta || !msta->vif)
-+		goto out;
-+
-+	vif = container_of((void *)msta->vif, struct ieee80211_vif, drv_priv);
-+	if (!ieee80211_vif_is_mld(vif))
-+		goto out;
-+
-+	mvif = (struct mt792x_vif *)vif->drv_priv;
-+	link_id = wcid->link_id;
-+
-+	/* Build on the reported state, not on vif->active_links, which the
-+	 * async work updates only later. U16_MAX: no event since association.
-+	 */
-+	links = mvif->fw_active_links;
-+	if (links == U16_MAX)
-+		links = vif->active_links;
-+
-+	switch (state->link_state) {
-+	case MT7925_MLO_LINK_STATE_ACTIVE:
-+		links |= BIT(link_id);
-+		break;
-+	case MT7925_MLO_LINK_STATE_INACTIVE:
-+		links &= ~BIT(link_id);
-+		break;
-+	default:
-+		/* unknown state, leave the links as they are */
-+		goto out;
-+	}
-+
-+	mvif->fw_active_links = links;
-+
-+	/* mac80211 silently drops a set with an unusable (e.g. dormant)
-+	 * link, so leave it out and keep it in fw_active_links.
-+	 */
-+	unusable = links & ~ieee80211_vif_usable_links(vif);
-+	if (unusable & ~mvif->fw_unusable_links)
-+		dev_warn(dev->mt76.dev, "FW active links 0x%x, usable 0x%x\n",
-+			 links, ieee80211_vif_usable_links(vif));
-+	mvif->fw_unusable_links = unusable;
-+	links &= ~unusable;
-+
-+	/* mac80211 rejects an empty set, wait for the next ACTIVE event */
-+	if (links)
-+		ieee80211_set_active_links_async(vif, links);
-+
-+out:
-+	rcu_read_unlock();
-+}
-+
-+static void
-+mt7925_mcu_starec_event(struct mt792x_dev *dev, struct sk_buff *skb)
-+{
-+	struct mt7925_uni_starec_event *event;
-+	struct tlv *tlv;
-+	u16 wlan_idx;
-+	u32 tlv_len;
-+
-+	if (skb->len < sizeof(struct mt7925_mcu_rxd) + sizeof(event->hdr))
-+		return;
-+
-+	skb_pull(skb, sizeof(struct mt7925_mcu_rxd));
-+	event = (struct mt7925_uni_starec_event *)skb->data;
-+	wlan_idx = le16_to_cpu(event->hdr.wlan_idx);
-+
-+	tlv = (struct tlv *)event->tlv;
-+	tlv_len = skb->len - sizeof(event->hdr);
-+
-+	mt7925_for_each_tlv(tlv, tlv_len) {
-+		switch (le16_to_cpu(tlv->tag)) {
-+		case MT7925_STAREC_TAG_MLO_LINK_STATE:
-+			if (le16_to_cpu(tlv->len) <
-+			    sizeof(struct mt7925_starec_mlo_link_state_tlv))
-+				break;
-+
-+			mt7925_mcu_starec_link_state(dev, wlan_idx,
-+						     (void *)tlv);
-+			break;
-+		default:
-+			break;
-+		}
-+	}
++	return rate_set;
 +}
 +
  static void
- mt7925_mcu_uni_rx_unsolicited_event(struct mt792x_dev *dev,
- 				    struct sk_buff *skb)
-@@ -873,6 +977,9 @@ mt7925_mcu_uni_rx_unsolicited_event(struct mt792x_dev *dev,
- 	case MCU_UNI_EVENT_BSS_IS_ABSENCE:
- 		mt7925_p2p_mcu_bss_is_absence_event(dev, skb);
- 		break;
-+	case MCU_UNI_EVENT_STAREC:
-+		mt7925_mcu_starec_event(dev, skb);
-+		break;
- 	case MCU_UNI_EVENT_RSSI_MONITOR:
- 		mt7925_mcu_rssi_monitor_event(dev, skb);
- 		break;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-index 873e648b6827..ca098f832fc8 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-@@ -129,6 +129,29 @@ struct mt7925_uni_beacon_loss_event {
- 	struct mt7925_beacon_loss_tlv beacon_loss;
- } __packed;
+ mt7925_mcu_sta_phy_tlv(struct sk_buff *skb,
+ 		       struct ieee80211_vif *vif,
+ 		       struct ieee80211_link_sta *link_sta)
+ {
+ 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++	struct wiphy *wiphy = mvif->phy->mt76->hw->wiphy;
+ 	struct ieee80211_bss_conf *link_conf;
+ 	struct cfg80211_chan_def *chandef;
+ 	struct mt792x_bss_conf *mconf;
+ 	struct sta_rec_phy *phy;
++	enum nl80211_band band;
+ 	struct tlv *tlv;
+ 	u8 af = 0, mm = 0;
++	u16 basic_rate;
  
-+/* STA_REC event: MLO link state */
-+#define MT7925_STAREC_TAG_MLO_LINK_STATE	0x27
-+
-+/* link_state values */
-+#define MT7925_MLO_LINK_STATE_ACTIVE		0
-+#define MT7925_MLO_LINK_STATE_INACTIVE		1
-+
-+struct mt7925_starec_mlo_link_state_tlv {
-+	__le16 tag;
-+	__le16 len;
-+	u8 link_state;
-+	u8 reason;
-+	u8 pad[2];
-+} __packed;
-+
-+struct mt7925_uni_starec_event {
-+	struct {
-+		__le16 wlan_idx;
-+		u8 pad[2];
-+	} __packed hdr;
-+	u8 tlv[];
-+} __packed;
-+
- struct mt7925_uni_rssi_monitor_event {
- 		__le16 tag;
- 		__le16 len;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index e8523fe59a1d..0fbcd407645e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -296,6 +296,10 @@ struct mt792x_vif {
- 	u8 roc_token; /* token of the last ROC this vif requested */
- 	bool gtk_rekey_offload;
- 	u16 valid_links;
-+	/* Links the firmware reports active, U16_MAX before the first report */
-+	u16 fw_active_links;
-+	/* Links of fw_active_links left out as unusable */
-+	u16 fw_unusable_links;
- 	u8 deflink_id;
- 	enum mt792x_mlo_pm_state mlo_pm_state;
+ 	link_conf = mt792x_vif_to_bss_conf(vif, link_sta->link_id);
+ 	mconf = mt792x_vif_to_link(mvif, link_sta->link_id);
+@@ -2287,7 +2314,18 @@ mt7925_mcu_sta_phy_tlv(struct sk_buff *skb,
+ 							    link_sta);
+ 	}
  
+-	phy->basic_rate = cpu_to_le16((u16)link_conf->basic_rates);
++	/* A NAN vif has no channel or BSS basic rates; its basic rates are set
++	 * by mt7925_nan_update_phy_setting(), so leave the field at 0 here.
++	 */
++	if (!mt7925_vif_is_nan(vif)) {
++		band = chandef->chan->band;
++		basic_rate = mt7925_mcu_basic_rate_set(wiphy->bands[band],
++						       link_conf->basic_rates);
++		if (!basic_rate)
++			basic_rate = band == NL80211_BAND_2GHZ ?
++				     HR_DSSS_ERP_BASIC_RATE : OFDM_BASIC_RATE;
++		phy->basic_rate = cpu_to_le16(basic_rate);
++	}
+ 	if (link_sta->ht_cap.ht_supported) {
+ 		af = link_sta->ht_cap.ampdu_factor;
+ 		mm = link_sta->ht_cap.ampdu_density;
 -- 
 2.45.2
 
