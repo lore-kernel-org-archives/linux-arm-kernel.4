@@ -2,72 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B90B606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 02:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF2E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 02:21:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lHP5+MH1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bnj0XrxY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:Message-ID:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=C66ec2IJf3JPsH7CkDoDkN9yi5tFmFYdVUnzKf4jGTI=; b=lHP5+MH1Vm8spPJ0H7iJYmJ4AA
-	vEKOhEQh0s7OS0wbfLADTeNmQF9Z4oubGphMGWzGc+S3XNntXUKcwZsYUFdUuyEzhtT8nL+e0pQXA
-	kpkhIXUJ9N4mU/OjUoDEDZZ+9REJnzN+ds2gUrrR3pQzNgWUpm5WAjPyFtyUuvQ9uk5PN75RT81rT
-	4EfMqUD5EE4tbZyKv6uPleUbzeMet8ZddCISVFZdenN8ujUNNuCT0SaWNZ2imYl9RnWgW7yYyEJWR
-	bxl/hH9+UXKC6AiTTb2RDbExFf+PTWg8hDBAy3SpBmQciTABK39ogYec1TceEePIALFIhLTNEUMNv
-	WPf18O1w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=; b=Bnj0XrxYv0JetO
+	lGSNkuOKzLqWqSIZaBDfL6Bzzle4EGmzX9hjnkDu4Xu6c8aYspHIEB7E2esZ02rbCkDRArbY7PsmJ
+	PVmqzfsGTZUa2t2zmpcgibu+0KFOGbM6VN2FuRCVvxYthE8qlOGTQJLcBF6S8dnPwSswuLa+ZVMtO
+	95eARgMUAi4L7x1DoGRYkLf4UlnU2XekPd1jvo+mR9Mw32xGdcS+YP+cYI1YR86Gclva3H+H9Oqru
+	GB1ncKKhTEolhyRcO+KMrwjNQ65phBnzsDkGszlYVWTmOtPzH9qsc33BQ5q4ImkF58zq0CeHoKE6Z
+	2+Wq6q/jejDF8A3WMWJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdI0v-00000009Pt4-15ox;
-	Tue, 15 Dec 2026 02:11:37 +0000
-Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
+	id 1xdI9y-00000009QOf-2QSL;
+	Tue, 15 Dec 2026 02:20:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdI0r-00000009Pra-1yvo
+	id 1xdI9w-00000009QOJ-2eKs
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 02:11:36 +0000
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 15 Dec
- 2026 10:11:25 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Tue, 15 Dec 2026 10:11:25 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Tue, 15 Dec 2026 10:11:21 +0800
-Subject: [PATCH v10] EDAC/aspeed: Add AST2700 support
+	Tue, 15 Dec 2026 02:20:56 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C1DCD61877;
+	Tue, 15 Dec 2026 02:20:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91CF1F00936;
+	Tue, 15 Dec 2026 02:20:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797301255;
+	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GzVmafv0esMlhMFv/NMDFYGCUoXJ/LAt3W99ZhiD2vd95ejotV8p8Ntcn0it8znNn
+	 8Jy3maqq2IUOV8ngys5c2lVUDLY9Xbuj5iFqFSOygo9rVu4LBkZNpH0M+f8li1uQF6
+	 rtv4jjDZtcoi5bGzfb27106qu437F3VZnnM1IkMh5i2jkyUW7cicITALydEVElX6I4
+	 qvK4QDB7DJFN7sEakcw73jk0pqjyXwLwqy99W7Xhtf+AJ1skNdLLbpUets1+sB+nn2
+	 ho0nvnRTfuC61hKL8MkIdnQTaFsiLT0ct6JziV5XtlnVA+nw1yoXR5819aW+1GEjMN
+	 QwMQ87eLjCtrg==
+Message-ID: <8d4c2dc0-a720-4e9e-a37a-ee005b5ae9f6@kernel.org>
+Date: Tue, 15 Dec 2026 03:20:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
+ interrupt per implemented bank
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Alastair D'Silva
+ <alastair@d-silva.org>, Andre Przywara <andre.przywara@arm.com>,
+ Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261210182619.377618-1-pmazzini@gmail.com>
+ <20261210182619.377618-3-pmazzini@gmail.com>
+ <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+ <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261215-edac-v10-1-6cc6b1ed3f41@aspeedtech.com>
-X-B4-Tracking: v=1; b=H4sIAMihIGsC/23RzW7CMAwH8FdBOa+T7Xya095j2iFNnNHDALWo2
- oR49wXooNJytOXfP1Z8VpOMg0xquzmrUeZhGg77WiC8bFTaxf2ndEOuDUVADhzZTnJMXRB2IED
- ii1d19DhKGb5vOe8ftd4N0+kw/txiZ7x27wEB6R4wYwcdaGaSLJHYv8XpKJJPknav6fClrikzr
- SSZRVKVKeTQ9461Da4p9VMyukXqKkkLS6bS58JNaVZSwyLN9U0SS65oyb4t7UMigF+krdImjSX
- ZXEwqTemeEvFPuiojRW98zzWhLf1KPrb1VeoYi8tkdIH234anJFjOOocqQyTPAaMDq5uSVxJxk
- Xy7SomMgH1v6J+8XC6/Hh/sam4CAAA=
-X-Change-ID: 20260625-edac-8e960e02e7f7
-To: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
-	<andrew@codeconstruct.com.au>, Borislav Petkov <bp@alien8.de>, Tony Luck
-	<tony.luck@intel.com>, Billy Tsai <billy_tsai@aspeedtech.com>
-CC: <linux-arm-kernel@lists.infradead.org>, <linux-aspeed@lists.ozlabs.org>,
-	<linux-kernel@vger.kernel.org>, <linux-edac@vger.kernel.org>, Ryan Chen
-	<ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797300685; l=5617;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=NiQ6T7zJ2daYQZUm+BzLKqU3xOtA81c55HFn6trVh8s=;
- b=i/WLQ3OPwYjWeKPotmkyRC5s01dBeTS/Za1pfNlsb8XqPkelR76YRtN689/yl5UVltXo/qjAu
- PUyIqgCjqx/Cj5+bHYZwI27m+zci/vb92SwJiitBC5bIJnCE7NqcMUt
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_181133_522023_3F2E4D72 
-X-CRM114-Status: GOOD (  19.05  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,178 +122,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for the memory controller in the Aspeed AST2700.
+On 14/12/2026 12:25, Pablo Mazzini wrote:
+> On 14/12/2026 09:41, Krzysztof Kozlowski wrote:
+>> And how does driver going to behave with older DTB?
+> 
+> DTBs from v6.16 to v7.1 have 10 interrupts (PB to PK) and work again.
+> DTBs from v7.2 and v7.3 have 11 (PA to PK) and break.
 
-Unmask only the ECC interrupts and mask everything else, rather than
-trust whatever mask was left set, since the driver doesn't handle the
-other events on that line.
-
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
-This patch is based on the edac-drivers-aspeed branch of
-git://git.kernel.org/pub/scm/linux/kernel/git/ras/ras.git, which has the
-rest of v9.
-
-Claude, an AI coding assistant, was used in developing this patch. It
-drafted parts of the code and of the commit message. I reviewed every
-change and tested it on AST2700 hardware.
----
-Changes in v10:
-- Rebase onto the edac-drivers-aspeed branch of ras.git, which has the
-  rest of v9, and send the AST2700 patch alone.
-- Link to v9: https://lore.kernel.org/r/20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com
----
-Changes in v10:
-- Read the failure address before the error counters, as reported by
-  Sashiko.
-
-Changes in v9:
-- Report errors through count_errors() and mark the AST2700 as having a
-  single address register.
-- Also clear the interrupt of every error whose counter is non-zero, so
-  that an error counted after the status was read isn't reported twice,
-  as reported by Sashiko.
-- Retest and update the log below.
-
-Tested on an AST2700 by injecting a correctable error with the memory
-controller's error injection; the failure address is above 4 GiB:
-
-  # mw 12c00000 1688a8a8; mw 12c00080 31
-  EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x406043 offset:0x510 grain:16 syndrome:0x0)
-
-Each injected error raised one interrupt and was reported once, and
-the interrupt status and error counters read back as zero afterwards.
----
- drivers/edac/aspeed_edac.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
-
-diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index 9ca7d2e8cf21..4ec35bd25826 100644
---- a/drivers/edac/aspeed_edac.c
-+++ b/drivers/edac/aspeed_edac.c
-@@ -3,6 +3,7 @@
-  * Copyright 2018, 2019 Cisco Systems
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/edac.h>
- #include <linux/init.h>
- #include <linux/interrupt.h>
-@@ -30,6 +31,22 @@
- #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
- #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
- 
-+#define AST2700_INT_STS			0x04
-+#define AST2700_INT_CLR			0x08
-+#define AST2700_INT_MASK		0x0c
-+#define   AST2700_INT_ECC_RECOVERABLE	BIT(5)
-+#define   AST2700_INT_ECC_UNRECOVERABLE	BIT(4)
-+#define   AST2700_INT_ECC		(AST2700_INT_ECC_RECOVERABLE | \
-+					 AST2700_INT_ECC_UNRECOVERABLE)
-+#define   AST2700_INT_ALL		GENMASK(16, 0)
-+#define AST2700_MCFG			0x10
-+#define   AST2700_MCFG_ECC		BIT(6)
-+#define   AST2700_MCFG_DRAM_TYPE	BIT(0) /* 0=DDR4, 1=DDR5 */
-+#define AST2700_ECC_STS			0x78
-+#define   AST2700_ECC_REC_CNT		GENMASK(15, 8)
-+#define   AST2700_ECC_UNREC_CNT		GENMASK(7, 0)
-+#define AST2700_ECC_FAIL_ADDR		0x7c
-+
- struct driver_priv;
- 
- struct aspeed_mc {
-@@ -211,6 +228,53 @@ static void ast2400_set_irq(struct driver_priv *priv, bool enable)
- 			enable ? ASPEED_MCR_INTR_CTRL_ENABLE : 0);
- }
- 
-+static irqreturn_t ast2700_irq_handler(int irq, void *arg)
-+{
-+	struct mem_ctl_info *mci = arg;
-+	struct driver_priv *priv = mci->pvt_info;
-+	u32 int_sts, ecc_sts, fail_addr, clr;
-+	u8 rec_cnt, un_rec_cnt;
-+	phys_addr_t addr;
-+
-+	int_sts = readl(priv->regs + AST2700_INT_STS);
-+	if (!(int_sts & AST2700_INT_ECC))
-+		return IRQ_NONE;
-+
-+	fail_addr = readl(priv->regs + AST2700_ECC_FAIL_ADDR);
-+	ecc_sts = readl(priv->regs + AST2700_ECC_STS);
-+
-+	rec_cnt = FIELD_GET(AST2700_ECC_REC_CNT, ecc_sts);
-+	un_rec_cnt = FIELD_GET(AST2700_ECC_UNREC_CNT, ecc_sts);
-+
-+	clr = int_sts & AST2700_INT_ECC;
-+	if (rec_cnt)
-+		clr |= AST2700_INT_ECC_RECOVERABLE;
-+	if (un_rec_cnt)
-+		clr |= AST2700_INT_ECC_UNRECOVERABLE;
-+	writel(clr, priv->regs + AST2700_INT_CLR);
-+
-+	/* the register holds address bits [35:4], in units of 16 bytes */
-+	addr = (phys_addr_t)fail_addr << 4;
-+
-+	count_errors(mci, rec_cnt, addr, un_rec_cnt, addr);
-+
-+	if (!rec_cnt && !un_rec_cnt)
-+		dev_dbg_ratelimited(mci->pdev, "received interrupt with no ECC counters set\n");
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void ast2700_set_irq(struct driver_priv *priv, bool enable)
-+{
-+	u32 val = AST2700_INT_ALL;
-+
-+	/* interrupts are enabled by clearing their mask bits */
-+	if (enable)
-+		val &= ~AST2700_INT_ECC;
-+
-+	writel(val, priv->regs + AST2700_INT_MASK);
-+}
-+
- static int config_irq(void *ctx, struct platform_device *pdev)
- {
- 	struct mem_ctl_info *mci = ctx;
-@@ -411,10 +475,22 @@ static const struct aspeed_mc ast2600_mc = {
- 	.set_irq = ast2400_set_irq,
- };
- 
-+static const struct aspeed_mc ast2700_mc = {
-+	.conf_reg = AST2700_MCFG,
-+	.conf_ecc = AST2700_MCFG_ECC,
-+	.conf_dram_type = AST2700_MCFG_DRAM_TYPE,
-+	.dram_type = { MEM_DDR4, MEM_DDR5 },
-+	.mtype_cap = MEM_FLAG_DDR4 | MEM_FLAG_DDR5,
-+	.single_addr_reg = true,
-+	.irq_handler = ast2700_irq_handler,
-+	.set_irq = ast2700_set_irq,
-+};
-+
- static const struct of_device_id aspeed_of_match[] = {
- 	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
- 	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
- 	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2600_mc },
-+	{ .compatible = "aspeed,ast2700-sdram-edac", .data = &ast2700_mc },
- 	{},
- };
- 
-
----
-base-commit: cbdb63e96c8100411498941bae4a6e272492d1ee
-change-id: 20260625-edac-8e960e02e7f7
+That's not good and should have been clearly expressed in the commit msg
+of bindings and driver.
 
 Best regards,
--- 
-Ryan Chen <ryan_chen@aspeedtech.com>
-
+Krzysztof
 
