@@ -2,107 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC84606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 15:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E908A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 15:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IQ6EkFeu;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yJwmNBlM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=um8UTAIz;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=K9XX/wVu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZXgvVtdoYLilSAsiQ5ustGVUGT2xtmatjpGH9GJhN9I=; b=IQ6EkFeuInuLgg
-	3FoP5+fYPN7+BVDGSIjsvaXmwWehuR2a85qd6QdI4lWDhBmqjVVkEWiv0tYXlql+prqoCWKUFqHwC
-	bGA1wpOBBtJEbDdJIw9gu9YXn1uikxrD+jptpzui3HWW38/MX8yPX26XqwiMSG6pGNL7CyPjo15Ay
-	FA5eSSVJ+TgHq484Ypx5aZXpzbPPK2UubeJlyOBQ3PII6eqPJkV1UJcrlUV1p6/ITJMyBTWw44n50
-	ESCmIhUYZGxutMIKzuSCzQQSy6EJZ0wOTOi6q/Mufnjn+0EuHoAt2wezi7FwzA7zxTOUTv+rcOyG5
-	wd69u9AFcQvg7zru2Mnw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=bBE+x2hnwRXZyb2qcd4IZs6+cnvfbeizW82w+VvqvRk=; b=um8UTAIzhTbkXamzIPFtCQKTrF
+	5qxttVHQDSoqCNh4UkuNTORSiX4iRGanzMC4V9mcPpNrqdeRzE6mmNhzCuXmBj3uTcu5Rd+TzrqtX
+	r/8yuhfw+HIHTD409DfTUwT4cfLXdqWKDwRCIjr2jq64UoTXud5YJ67kyye2lLy/2dhwJX93mdWE5
+	W0ivjgkw3hEwIsgKn8XCtFcxFr0If6XtBS18rEcL5Ly141QEkSZb3N9wJwsTpp6Ahuk86guqFkgFx
+	t7hTCmVT39G81VYF2zokuQPDmPMQJkEz4pgaMz1zPQUTG+gEgCaw40va0KRYy5w1Y2tQQRBqVozSG
+	FoFA7hNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUhz-0000000B34H-2cSh;
-	Tue, 15 Dec 2026 15:44:55 +0000
-Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
+	id 1xdUmL-0000000B4MF-46I9;
+	Tue, 15 Dec 2026 15:49:25 +0000
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUhc-0000000B2n6-1nmI
+	id 1xdUmI-0000000B4Kx-0EgB
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 15:44:36 +0000
-Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c55410acdb0so136740366b.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 07:44:31 -0800 (PST)
+	Tue, 15 Dec 2026 15:49:24 +0000
+Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so568997a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 07:49:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797349470; x=1797954270; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZXgvVtdoYLilSAsiQ5ustGVUGT2xtmatjpGH9GJhN9I=;
-        b=yJwmNBlMcaSMNVWTma123DnQ6+lo3gM4ed09n/WEN/TY1QSa7TrPFs5JTxrgYum08e
-         DQRHbMOJ/j/e9qYYSEYL0ZX7K/Y8l6m4gBniMgXh7k8RHCgM78YMVEJ+oeTwBxm7qv1l
-         GJQrMhBp4kf+5+0FZx4ePEG8TZJFrBClnn4le74IF66FB4TdKHd2tV9WkdZQJAFH5yV5
-         NFau/JQe6WBQhLgAqS7xmWFXBjs1OwTxAkWtC36JrrjC+3Ivjxq9YyinlE7wT9TqLuOv
-         75ym9pn44JMxcqZmdFg5t8euqN6kNRlxv9LFlyZp3d5WBbcPJSOAzjPvGpq1y2t25hI8
-         qlXQ==
+        d=linaro.org; s=google; t=1797349761; x=1797954561; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bBE+x2hnwRXZyb2qcd4IZs6+cnvfbeizW82w+VvqvRk=;
+        b=K9XX/wVuvhF0sqPPm+y1NcGQ4ZI3TVatrMKWJ/7N7mqVjbNO8ynSZq++bGJ2c3rHdA
+         5UJ5c8d2oBVNogC+YnYRS4ch976lDqWDXF4cTFqY/rz9PicWpbNkPYAEx+CDYdFjyD1s
+         cEAraZm+VQ/9P+/lqZjK6Yods2rcvL554P3PvCSJhMF+ZXgw02t8neq6eaQcQBfN1QtQ
+         /ggYI9Fb4KEzXL8Mcl0MB+hrh0ZoeE1FTbh03Z/tqucSo3/0DaCu5s01Vn+c9U/gnEPr
+         CYhA907w2ntgc990WzvbTHnrSqnFPeqvpkIibdZvqoREMfmYiCiFiWlJkEihqY1h1McR
+         BNzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349470; x=1797954270;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797349761; x=1797954561;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZXgvVtdoYLilSAsiQ5ustGVUGT2xtmatjpGH9GJhN9I=;
-        b=rN8pmP8pv/dSlo+IK4Xyi8R5u/3u604AcQhOXEE5euPDpE1Dbo3nItlgyOZyX6BzeX
-         FRLp++r06Vsl6OhWY9DD8GHEAWHFtcGyeH/KCG/s+0IVUFiPXu+13w2QaZvG3tF2H858
-         d0p6bqUVwKmHoDMBoWIPb+eR+m/RxfNoFFLrsQK/mmRImzGmDlaAYw3KnteRFa0GbXco
-         VIazaYdQbW7cZqolmiQWGWDiRkkkMA6BsAXh6Y4C+E5qQIhcmX2RzP9MIBNwk/3zIet9
-         bfNpXeLuYTth3KyqT7Xxpo3Yl2t6E++rBsVUw3uBTkFFVVpIYVf1c5krXNpgn60C8LOv
-         wD8Q==
-X-Forwarded-Encrypted: i=1; AL+hErGbq1/rnPiIvrmc0xj3Nh5Bn3xvLj/5dmOeRudSEnd/CCk3DZZlJGPigd7eez8MgIMW4bCS01Pu3cwqJzodSeMQ@lists.infradead.org
-X-Gm-Message-State: AB4q+uGocbNhloSL0aCMlC2euAyyGy/27ydLO4CWh9y884yRKXvrXYmp
-	pQyO+Ue+8P5Kns34+86v0DqRj10gtvYZrcExPjx1DZOMu1J7D8F/fb5SBUrAlqHNlzk=
-X-Gm-Gg: AZFdTZe5/WIOQW6Vix8QqErrB/aWr1DNQbr1mAoLxgGokKc9LImpJql3cJHmnrYPQiW
-	kApRwFrxZmCSJ7Vde87NYP3/yjDPQyfczjjiZPFXlHiq8UfFu3XCaKnOmZHqzkVshVjjO9nZh0Z
-	d/xeJuTQRPSSRAZsH7g2LxzWpCjUEZ8AUbD6xfFtasIe8B+0Ud5rfeuCzxp1VvukIkRy5cwjaei
-	vi1jxR6iW8SdGP9ooUQjZc0gW2Hr1AfO41ceDEw0YNAIX1gs0gQIdihc6Dl/bGrTG1ZHoK/lGVL
-	9QyUh1/Ft4fLiMNWn36WuWMxxpNHha9wfN7CJCjweytOxB++WwIHCif24ap+2aZdCmwTXrWCMMJ
-	SihNaP1B/vYTHflYZhsEfCSkMwDSTEahOsARKXMD4R8dUiw/jiALyE39DeHI9NDDloOzh395+u+
-	0/AnT+k6/IsgLuk4GOLhn7Efq8CuevZrj4ANB1c7oCqcpqr+6SHpFLk5Cdta9wdMaJmCQnSOGhn
-	lajGR1KlwRwsOuOhPbanTrDoNMkX9q4HKCXZiVz7uNb3Ujb06N4LxE7H+4NXDO/imY6V9aXjLK9
-	JSKZMu9IisE6X1ViXvl1GN5ogPU6CaQXhcq5iBRnKJ3twMQdQR36XXoMspNjDxzJq0RHkmjxS04
-	9gSMJhog//dQUyS8E3Yvp0LH4pZKGQck3TlQZFu0=
-X-Received: by 2002:a17:907:60c9:b0:c55:4409:71cc with SMTP id a640c23a62f3a-c55f3af5ccemr691498666b.24.1797349469162;
-        Tue, 15 Dec 2026 07:44:29 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.28
+        bh=bBE+x2hnwRXZyb2qcd4IZs6+cnvfbeizW82w+VvqvRk=;
+        b=CGuMQ4tt1ChXXDumbJD7BGDTHygb2EFhnZiE2ZR5tySJ++B7A9ZXFqlkkYaDPhZJAc
+         rXQCjJ+Txbq0E5N8HCZvwxMd7JhgE9dDUdUVeNZ6tc1hmfEYCtMlxZWRMXC/TIgcWevO
+         x9l+bIBTT+tguic0ngoJEjlCqfCYSkoBWUJxCoojop2nwhRUhXlELC9kG5sWdQkbxUuq
+         m45kGzWZgH3xPEdSQPiAceaTqqceG3Qx9mLdsRNSjrc30jeOyaw/QWsdkIZ/5p9963XM
+         VYjWIslvDRy7gktkVd/lMZrSs42UUC5jo6XFtuOyPvhnO28/2Ef2dY2u6wOwTd74hI96
+         /p9A==
+X-Forwarded-Encrypted: i=1; AL+hErHfCk+epcxzd7bx26+H8/9tzZkvuDv4Sp/ApYgZoF2aGMyKQThpyUUNtbzlst/MM/5ndOcsex8D9Q3a+tVKYKlr@lists.infradead.org
+X-Gm-Message-State: AB4q+uGuXIjlWvsqEJSuh1IqW70QeeV7aW752I/OavWUkRhl2QaJQrmd
+	Wvdq6HpfpPvS8J40sdh+gGJ46NEVxGgqz2ZFPlfIOO+X96jTfo4Ju3C/ieImY0By/dw=
+X-Gm-Gg: AZFdTZd6D5vFLADqhiHA3U0Cyz1WiPDNFVadMYNWSJxfhstryyGRkQCDy7q+wGs93cr
+	T8xCN8irQj76YSVFJ0dpTfSf5asHGlhxo+OaDgBHuIap4uyXR/zJ9NEAb2+Elcp/5d9MIN7y4lh
+	25GX4IDiVfsiGng3Z3P4i3czW8YhY2jFPaS16X/uunV9RKTk1V7Gntwzg+/mN3cnsH45SOURohV
+	Vnn5iYkO6Fk2HqCJ78/EJT2cSyyR2/i6+59I8JFVp/VW/54kPQQqJa4Id5ur5fKZP8Tp2DfG0uz
+	iPBJJEjIYoKmBSnacIaukwFXTazjQTvy88Inh+IUQG3gYHvlSqdE/Xe3ZwMn1RQqzZhY5wA8XMm
+	szvo3eLHYKN3cIhV6QRu0I88qVwVoFUWAOUgA5AWTWWyh75DKNeVVQSPSptLk6y0zrDY4Vek6aM
+	2P4A7SZLPKYYutlLJap5PrS6Fw3Lqn4pPhzgd8XyH2pTbIWXAKuuRNq1hRCVuAHwyDmXg+RR4/e
+	xdInK+d6/MFKmG47ZiHxpqqdXu6iYB4+Y3f+NVeS8QV1cUb3xXg26h+ARjy+wm666sSevML9gzt
+	eSfqcNj6M0L0asuLvejzg219T3o8ZY7UoMliX/ub0TTN46xNI+nl9Q==
+X-Received: by 2002:a17:90b:2d82:b0:3b8:4bc5:10af with SMTP id 98e67ed59e1d1-3b8ea0307cemr7997880a91.63.1797349760562;
+        Tue, 15 Dec 2026 07:49:20 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:a847:ecde:8aee:8e8c])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934a15678sm5102176a91.2.2026.12.15.07.49.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:44:28 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 15 Dec 2026 15:44:17 +0000
-Subject: [PATCH 07/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
+        Tue, 15 Dec 2026 07:49:20 -0800 (PST)
+Date: Tue, 15 Dec 2026 09:49:14 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v24 4/6] remoteproc: Add TEE support
+Message-ID: <ayFhesJ3wl-nGzuI@p14s>
+References: <20261211-rproc_tee_v23-b4-v24-0-d447103b16aa@foss.st.com>
+ <20261211-rproc_tee_v23-b4-v24-4-d447103b16aa@foss.st.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
-In-Reply-To: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
-To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-rproc_tee_v23-b4-v24-4-d447103b16aa@foss.st.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_074433_022409_AE5FED27 
-X-CRM114-Status: GOOD (  31.64  )
+X-CRM114-CacheID: sfid-20261215_074922_149774_C44A533E 
+X-CRM114-Status: GOOD (  53.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,1879 +110,1067 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
-measures up to eight inputs at a time using a multiplexed 12-bit ADC.
-Inputs are the outputs of the PMIC's buck converters and LDOs, and three
-external rails per PMIC that are sensed across shunt resistors. For each
-slot the PMIC provides the latest current or power sample, and it
-accumulates the power samples.
+On Fri, Dec 11, 2026 at 02:51:54PM +0100, Arnaud Pouliquen wrote:
+> Add a remoteproc TEE (Trusted Execution Environment) driver that will be
+> probed by the TEE bus. If the associated Trusted application is supported
+> on the secure part, this driver offers a client interface to load firmware
+> by the secure part.
+> This firmware could be authenticated by the secure trusted application.
+> 
+> A specificity of the implementation is that the firmware has to be
+> authenticated and optionally decrypted to access the resource table.
+> 
+> Consequently, the boot sequence is:
+> 
+> 1) rproc_parse_fw --> rproc_tee_parse_fw
+>    remoteproc TEE:
+>    - Requests the TEE application to authenticate and load the firmware
+>      in the remote processor memories.
+>    - Requests the TEE application for the address of the resource table.
+>    - Creates a copy of the resource table stored in rproc->cached_table.
+> 
+> 2) rproc_load_segments --> rproc_tee_load_fw
+>    remoteproc TEE:
+>    - Requests the TEE application to load the firmware. Nothing is done
+>      at the TEE application as the firmware is already loaded.
+>    - In case of recovery, the TEE application has to reload the firmware.
+> 
+> 3) rproc_tee_find_loaded_rsc_table
+>    remoteproc TEE requests the TEE application for the address of the
+>    resource table.
+> 
+> 4) rproc_start --> rproc_tee_start
+>    - Requests the TEE application to start the remote processor.
+> 
+> The shutdown sequence is:
+> 
+> 5) rproc_stop --> rproc_tee_stop
+>    - Requests the TEE application to stop the remote processor.
+> 
+> 6) rproc_tee_release_fw
+>    This function is used to request the TEE application to perform actions
+>    to return to the initial state on stop or on error during the boot
+>    sequence.
+> 
+> Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+> ---
+> Version 23 updates:
+> - Drop the TA-UUID compatible node: the TA is discovered on the TEE bus
+>   by UUID only, and st,rproc-tee now references the linaro,optee-tz node.
+>   rproc_tee_register() checks the phandle target compatible instead of
+>   comparing it with an of_node attached to the TEE client device.
+> - Remove uuid_to_str(), of_find_compatible_node() and
+>   device_add_of_node()/device_remove_of_node().
+> - rproc_add() is now called without ctx_lock (deadlock with auto-boot)
+> - teardown paths use mutex_lock()
+> - rproc_tee_unregister() always calls rproc_del()
+> - backend removal under ctx_lock, with sessions closed the resource-table
+>   address and size are checked
+> - REMOTEPROC_TEE is now tristate
+> - rproc_tee_pa_to_da() is removed (no more used since v22).
+> 
+> Version 22 updates:
+> - Revert to version 19, as the st,stm32-rproc-tee compatible has been
+>   rejected. As a consequence, we cannot have a rproc_stm32-tee.c driver
+>   and must reuse the rproc_stm32.c driver.
+> - Protect rproc_to_trproc() with lockdep_assert_held().
+> 
+> Version 21 updates:
+> - introduce uuid_to_str() to comput the compatible from the TEE UUID
+> - update rproc_tee_register() to provide phandle referenced in the
+>   remoteproc driver client.
+> - use device_link_add() to link the remoteproc driver client.
+> 
+> Version 20 updates:
+> - rework probe. the remoteproc-tee now probe the remoteproc devices
+>   defined in device tree as child.
+>   - creation of rproc-service-80a4c275-0a47-4905-8285-1486a9771a08 compatible
+>   - use of of_find_compatible_node() to find node in DT
+>   - use of of_platform_populate() to probe remoteproc devices
+> - remove device_link_add() as now managed by of_platform_populate)
+> - add "auto_boot" parameter in rproc_tee_register()
+> - rename TA_RPROC_FW_CMD_* TEE CMD in  TA_RPROC_CMD_* command
+> - use of DEFINE_MUTEX
+> 
+> Version 19 updates:
+> - rework/fix function headers
+> - use memremap instead of ioremap for the resource table.
+> - realign comments to 80 chars limit, with few exceptions for readability
+> - replace spinlock by mutex and and protect APIs from concurrent access
+> - add support of 64-bit address in rproc_tee_get_loaded_rsc_table()
+> - update copyright year
+> 
+> Version 18 updates
+> Fix warning:
+> warning: EXPORT_SYMBOL() is used, but #include <linux/export.h> is missing
+> ---
+>  drivers/remoteproc/Kconfig          |  11 +
+>  drivers/remoteproc/Makefile         |   1 +
+>  drivers/remoteproc/remoteproc_tee.c | 773 ++++++++++++++++++++++++++++++++++++
+>  include/linux/remoteproc_tee.h      |  88 ++++
+>  4 files changed, 873 insertions(+)
+> 
+> diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
+> index 70dec8c3fe4e..dfab4fb2c5ee 100644
+> --- a/drivers/remoteproc/Kconfig
+> +++ b/drivers/remoteproc/Kconfig
+> @@ -32,6 +32,16 @@ config AMD_MBV_BRAM_REMOTEPROC
+>  
+>  	  If unsure, say N.
+>  
+> +config REMOTEPROC_TEE
+> +	tristate "Remoteproc support by a TEE application"
 
-Add an IIO driver for the power meter that exposes channels for all
-regulator outputs and for the external rails described in DT:
-  * in_powerY_raw and in_currentY_raw perform a single-shot measurement
-    using slot 0; the meter stays stopped while idle.
-  * in_voltageY_raw reads the voltage on the VSEN_P pin of each
-    external rail described in DT, numbered like that rail, and the
-    battery voltage (in_voltage0_raw). The datasheet gives the VSENP
-    LSB as 5.4 V / 4095 and no VBAT LSB; VBAT uses the same LSB.
-  * Buffered capture supports up to eight inputs selected through the
-    scan elements, with power and current of the same rail mutually
-    exclusive because one slot reports only one of the two.
-  * Energy is exposed only as a scan element, accumulated from the time
-    the buffer is enabled. A delayed work latches the accumulators
-    before the 20-bit sample counter overflows. The sample period for
-    the energy is measured from the sample counter and the time between
-    accumulator snapshots, because the PMIC sample clock can be several
-    percent off nominal: between -5.9 % and +7.7 % on the six PMICs of
-    two oriole and one raven.
-  * A triggered buffer is used because the PMIC has no data-ready
-    interrupt. Buffered timestamps are captured after acquiring the lock
-    and checking that the meter is running, right before the ASYNC_RD
-    latch and bus reads, so they align with the accumulator latch
-    without fsleep or bus-read jitter. A top half such as
-    iio_pollfunc_store_time() is not used for them, because it does not
-    run when a trigger is polled with iio_trigger_poll_nested().
-  * sampling_frequency sets the internal ADC rate for all inputs, and
-    in_currentY_sampling_frequency sets the delta-sigma rate for the
-    external rails. Writes are only allowed while not buffering.
+"Remoteproc lifecycle handled by a TEE application"
 
-The datasheets give the bus-voltage resolution as 5.4 V / 4095 and the
-maximum measurable shunt voltage as at least 30 mV, but do not print the
-shunt or external power LSB. Measurements on Pixel 6 (oriole) confirmed
-the 3-bit right shift between the I*V product and the 21-bit power
-register against the battery voltage. For the shunt LSB, the driver uses
-32.5 mV / 4095 (0.7936508 mA per LSB with a 10 mΩ shunt), about 0.01 %
-above the downstream driver's 0.7935698 mA. On-device measurements
-favour a full scale of at least 32.5 mV: computed with a 30 mV full
-scale, display load steps on the display rail were 0.897 (95 %
-confidence interval 0.866 to 0.930) of the steps measured by the battery
-fuel gauge on oriole, with all three EXT_CH_EN bits set, and 0.875
-(0.848 to 0.904) on Pixel 6 Pro (raven), with two bits set, against
-0.923 expected for a 32.5 mV full scale. All other PMIC rails together
-changed by less than 0.3 % (oriole) and by 1 to 2 % (raven) of the
-display step. The fuel gauge's accuracy and the shunt tolerance are not
-known.
+> +	depends on OPTEE
+> +	help
+> +	  Support a remote processor that is managed by an application running in a Trusted
 
-The external inputs are not accurate at small currents. The S2MPG10
-datasheet specifies an input-referred shunt offset voltage of up to
-100 µV RMS (about 13 LSB) and a shunt gain error of up to 3 %, and
-marks these values as based on simulation. With a 10 mΩ shunt, the
-offset alone corresponds to 10 mA.
+"Support for a remote..."
 
-On S2MPG10, the factory delta-sigma modulator (DSM) offset trim split
-across S2MPG10_METER_DSM_TRIM_OFFSET[5:0] and
-S2MPG10_METER_BUCK_METER_TRIM3[7:6] sits too low, clipping low external
-shunt currents to zero (measured as -26 at boot on oriole, where each
-step shifts S2MPG10 external shunt current by about 1 LSB while leaving
-voltages and internal rails unchanged). Following the downstream driver,
-add 28 (saturated at 127) to the 8-bit signed trim on probe, and restore
-the original value on unbind and shutdown so rebinding or kexec does not
-apply the shift twice.
+> +	  Execution Environment (TEE). This application is responsible for loading the remote
+> +	  processor firmware image and managing its lifecycle.
+> +
+> +	  It's safe to say N if the remote processor is not managed by a TEE.
+> +
+>  config IMX_REMOTEPROC
+>  	tristate "i.MX remoteproc support"
+>  	depends on ARCH_MXC
+> @@ -326,6 +336,7 @@ config ST_SLIM_REMOTEPROC
+>  config STM32_RPROC
+>  	tristate "STM32 remoteproc support"
+>  	depends on ARCH_STM32 || COMPILE_TEST
+> +	depends on REMOTEPROC_TEE || !REMOTEPROC_TEE
+>  	select MAILBOX
+>  	help
+>  	  Say y here to support STM32 MCU processors via the
+> diff --git a/drivers/remoteproc/Makefile b/drivers/remoteproc/Makefile
+> index 689686de0d41..fb72038d0274 100644
+> --- a/drivers/remoteproc/Makefile
+> +++ b/drivers/remoteproc/Makefile
+> @@ -11,6 +11,7 @@ remoteproc-y				+= remoteproc_sysfs.o
+>  remoteproc-y				+= remoteproc_virtio.o
+>  remoteproc-y				+= remoteproc_elf_loader.o
+>  obj-$(CONFIG_REMOTEPROC_CDEV)		+= remoteproc_cdev.o
+> +obj-$(CONFIG_REMOTEPROC_TEE)		+= remoteproc_tee.o
+>  obj-$(CONFIG_AMD_MBV_BRAM_REMOTEPROC)	+= amd_mbv_bram_rproc.o
+>  obj-$(CONFIG_IMX_REMOTEPROC)		+= imx_rproc.o
+>  obj-$(CONFIG_IMX_DSP_REMOTEPROC)	+= imx_dsp_rproc.o
+> diff --git a/drivers/remoteproc/remoteproc_tee.c b/drivers/remoteproc/remoteproc_tee.c
+> new file mode 100644
+> index 000000000000..a9e9cdb7f657
+> --- /dev/null
+> +++ b/drivers/remoteproc/remoteproc_tee.c
+> @@ -0,0 +1,773 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/*
+> + * Copyright (C) STMicroelectronics 2025
+> + * Author: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+> + */
+> +
+> +#include <linux/firmware.h>
+> +#include <linux/io.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/mutex.h>
+> +#include <linux/remoteproc.h>
+> +#include <linux/remoteproc_tee.h>
+> +#include <linux/slab.h>
+> +#include <linux/tee_drv.h>
+> +
+> +#include "remoteproc_internal.h"
+> +
+> +#define MAX_TEE_PARAM_ARRAY_MEMBER	4
+> +
+> +/*
+> + * Authentication and load of the firmware image in the remote processor
+> + * memories by the TEE. After this step the firmware is installed in destination
+> + * memories, which can then be locked to prevent access by Linux.
+> + *
+> + * [in]  params[0].value.a: remote processor identifier
+> + * [in]  params[1].memref:  buffer containing a temporary copy of the signed
+> + *			    image to load.
+> + */
+> +#define TA_RPROC_CMD_LOAD_FW		1
+> +
+> +/*
+> + * Start the remote processor by the TEE
+> + *
+> + * [in]  params[0].value.a: remote processor identifier
+> + */
+> +#define TA_RPROC_CMD_START		2
+> +
+> +/*
+> + * Stop the remote processor by the TEE
+> + *
+> + * [in]  params[0].value.a: remote processor identifier
+> + */
+> +#define TA_RPROC_CMD_STOP		3
+> +
+> +/*
+> + * Return the address of the resource table, or 0 if not found.
+> + *
+> + * [in]  params[0].value.a: remote processor identifier
+> + * [out] params[1].value.a: 32bit LSB resource table memory address
+> + * [out] params[1].value.b: 32bit MSB resource table memory address
+> + * [out] params[2].value.a: 32bit LSB resource table memory size
+> + * [out] params[2].value.b: 32bit MSB resource table memory size
+> + */
+> +#define TA_RPROC_CMD_GET_RSC_TABLE	4
+> +
+> +/*
+> + * Release remote processor firmware images and associated resources.
+> + * This command should be used in case an error occurs between the loading of
+> + * the firmware images (TA_RPROC_CMD_LOAD_FW) and the starting of the remote
+> + * processor (TA_RPROC_CMD_START) or after stopping the remote processor
+> + * to release associated resources (TA_RPROC_CMD_STOP).
+> + *
+> + * [in]  params[0].value.a: remote processor identifier
+> + */
+> +#define TA_RPROC_CMD_RELEASE_FW		6
+> +
+> +/**
+> + * struct rproc_tee_context - Global TEE backend context
+> + * @rproc_list: List of registered TEE-backed remoteprocs
+> + * @tee_ctx:    TEE context handle
+> + * @dev:        TEE client device
+> + */
+> +struct rproc_tee_context {
+> +	struct list_head	rproc_list;
+> +	struct tee_context	*tee_ctx;
+> +	struct device		*dev;
+> +};
+> +
+> +/**
+> + * struct rproc_tee - TEE remoteproc structure
+> + * @node:       Reference in global list
+> + * @rproc:      Remoteproc reference
+> + * @rproc_id:   remote processor identifier
+> + * @session_id: TEE session identifier
+> + * @session_open: true until the TEE session is closed
+> + */
+> +struct rproc_tee {
+> +	struct list_head node;
+> +	struct rproc *rproc;
+> +	u32 rproc_id;
+> +	u32 session_id;
+> +	bool session_open;
+> +};
 
-With a single EXT_CH_EN bit set, an external rail reads differently than
-with all three bits set. On oriole and raven, display load steps with a
-single bit set read 0.87 to 0.88 of those with all three bits set, and
-black-screen readings were 285 to 475 mW higher. Against the battery
-fuel gauge, the steps read 3 to 4 % low with all three bits set. With a
-single bit set, three load cycles on raven read between 12 and 25 % low,
-18 % on average. The driver therefore enables all three external
-channels whenever it measures an external rail. This does not hide the
-other rails: on oriole, a load step of about 5 mA on the WLAN/BT rail
-read 0.90 as much with only that rail's bit set as with all three bits
-set.
+This structure needs to be renamed to "rproc_tee_interface" and added as a
+pointer to struct rproc.  Something like:
 
-After an increase of the internal sampling rate, the meter reads zero
-for a while, regardless of the previous rate (seen on 7.8125 -> 1000,
-500 -> 1000 and 125 -> 250 Hz). On 500 -> 1000 Hz, waits of 130 ms and
-132 ms after setting METER_EN still gave zeros, while waits of 134 ms to
-146 ms gave none. Writing INT_SAMP_RATE before setting METER_EN does not
-avoid this. The driver therefore waits 2 sample periods after starting
-the meter, plus 140 ms after a rate increase. When an external rail is
-measured, it waits at least 150 ms plus 6 periods of the external
-sampling rate, which covers startup of the external rails and rate
-increases from 7.628125 to 122.05 Hz.
+struct rproc {
+        ...
+        rproc_tee_interface *tee_interface;
+        ...
+        ...
+};  
 
-The power meter is stopped during system suspend if a buffer is active,
-because the driver can not latch the accumulators then, and on system
-shutdown. Energy consumed while suspended is not counted.
+Moreover, I suggest moving tee_phandle from stm32_rproc to struct
+rproc_tee_interface.
 
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- MAINTAINERS                     |    1 +
- drivers/iio/adc/Kconfig         |   13 +
- drivers/iio/adc/Makefile        |    1 +
- drivers/iio/adc/s2mpg10-meter.c | 1705 +++++++++++++++++++++++++++++++++++++++
- 4 files changed, 1720 insertions(+)
+> +
+> +static struct rproc_tee_context rproc_tee_ctx = {
+> +	.rproc_list = LIST_HEAD_INIT(rproc_tee_ctx.rproc_list),
+> +};
+> +
+> +static DEFINE_MUTEX(ctx_lock); /* Protects concurrent manipulations of the rproc_tee_ctx*/
+> +
+> +static struct rproc_tee *rproc_to_trproc(struct rproc *rproc)
+> +{
+> +	struct rproc_tee *trproc;
+> +
+> +	lockdep_assert_held(&ctx_lock);
+> +
+> +	list_for_each_entry(trproc, &rproc_tee_ctx.rproc_list, node) {
+> +		if (trproc->rproc == rproc)
+> +			return trproc;
+> +	}
+> +
+> +	return NULL;
+> +}
+> +
+> +static void rproc_tee_prepare_args(struct rproc_tee *trproc, int cmd,
+> +				   struct tee_ioctl_invoke_arg *arg,
+> +				   struct tee_param *param,
+> +				   unsigned int num_params)
+> +{
+> +	memset(arg, 0, sizeof(*arg));
+> +	memset(param, 0, MAX_TEE_PARAM_ARRAY_MEMBER * sizeof(*param));
+> +
+> +	arg->func = cmd;
+> +	arg->session = trproc->session_id;
+> +	arg->num_params = num_params + 1;
+> +
+> +	param[0] = (struct tee_param) {
+> +		.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+> +		.u.value.a = trproc->rproc_id,
+> +	};
+> +}
+> +
+> +static int rproc_tee_sanity_check(struct device_node *tee_np)
+> +{
+> +	/* Only OP-TEE implements the remoteproc TA today */
+> +	if (!of_device_is_compatible(tee_np, "linaro,optee-tz"))
+> +		return -EINVAL;
+> +
+> +	/* Backend not probed yet */
+> +	if (!rproc_tee_ctx.dev)
+> +		return -EPROBE_DEFER;
+> +
+> +	return 0;
+> +}
+> +
+> +/**
+> + * rproc_tee_release_fw() - Release the firmware for a TEE-based remote processor
+> + * @rproc: Pointer to the struct rproc representing the remote processor
+> + *
+> + * This function invokes the TA_RPROC_CMD_RELEASE_FW TEE client function to
+> + * release the firmware. It should only be called when the remoteproc state is
+> + * RPROC_OFFLINE or RPROC_DETACHED. The function requests the TEE remoteproc
+> + * application to release the firmware loaded by rproc_tee_load_fw().
+> + * If the firmware release is skipped, the TA would keep the previous firmware
+> + * loaded.
+> + *
+> + * The request is ignored if the rproc state is RPROC_DETACHED as the remote
+> + * processor is still running.
+> + */
+> +void rproc_tee_release_fw(struct rproc *rproc)
+> +{
+> +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> +	struct rproc_tee *trproc;
+> +	struct tee_ioctl_invoke_arg arg;
+> +	int ret;
+> +
+> +	mutex_lock(&ctx_lock);
+> +	if (!rproc_tee_ctx.dev) {
+> +		dev_err(&rproc->dev, "no device available\n");
+> +		goto out;
+> +	}
+> +
+> +	trproc = rproc_to_trproc(rproc);
+> +	if (!trproc) {
+> +		dev_err(rproc_tee_ctx.dev, "no trproc available\n");
+> +		goto out;
+> +	}
+> +
+> +	/*
+> +	 * If the remote processor state is RPROC_DETACHED, just ignore the
+> +	 * request, as the remote processor is still running.
+> +	 */
+> +	if (rproc->state == RPROC_DETACHED)
+> +		goto out;
+> +
+> +	if (rproc->state != RPROC_OFFLINE) {
+> +		dev_err(rproc_tee_ctx.dev, "unexpected rproc state: %d\n", rproc->state);
+> +		goto out;
+> +	}
+> +
+> +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_RELEASE_FW, &arg, param, 0);
+> +
+> +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> +	if (ret < 0 || arg.ret != 0) {
+> +		dev_err(rproc_tee_ctx.dev,
+> +			"TA_RPROC_CMD_RELEASE_FW invoke failed TEE err: %#x, ret:%d\n",
+> +			arg.ret, ret);
+> +	}
+> +
+> +out:
+> +	mutex_unlock(&ctx_lock);
+> +}
+> +EXPORT_SYMBOL_GPL(rproc_tee_release_fw);
+> +
+> +/**
+> + * rproc_tee_load_fw() - Load firmware from TEE application
+> + * @rproc: Pointer to the struct rproc representing the remote processor
+> + * @fw: Pointer to the firmware structure containing the firmware data and size
+> + *
+> + * This function invokes the TA_RPROC_CMD_LOAD_FW TEE client function to load
+> + * the firmware. It registers the fw->data as a shared memory region with the
+> + * TEE, and requests the TEE to load the firmware. This function can be called
+> + * twice during the remote processor boot: first by rproc_tee_parse_fw() to
+> + * access the resource table, then through the rproc load() operation. The
+> + * TEE application ignores the second request if the firmware is already
+> + * loaded.
+> + *
+> + * Return: 0 on success, or an error code on failure
+> + */
+> +int rproc_tee_load_fw(struct rproc *rproc, const struct firmware *fw)
+> +{
+> +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> +	struct rproc_tee *trproc;
+> +	struct tee_ioctl_invoke_arg arg;
+> +	struct tee_shm *fw_shm;
+> +	int ret;
+> +
+> +	ret = mutex_lock_interruptible(&ctx_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!rproc_tee_ctx.dev) {
+> +		ret = -ENODEV;
+> +		goto out;
+> +	}
+> +
+> +	trproc = rproc_to_trproc(rproc);
+> +	if (!trproc) {
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	fw_shm = tee_shm_register_kernel_buf(rproc_tee_ctx.tee_ctx, (void *)fw->data, fw->size);
+> +	if (IS_ERR(fw_shm)) {
+> +		ret = PTR_ERR(fw_shm);
+> +		goto out;
+> +	}
+> +
+> +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_LOAD_FW, &arg, param, 1);
+> +
+> +	/* Provide the address of the firmware image */
+> +	param[1] = (struct tee_param) {
+> +		.attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT,
+> +		.u.memref = {
+> +			.shm = fw_shm,
+> +			.size = fw->size,
+> +			.shm_offs = 0,
+> +		},
+> +	};
+> +
+> +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> +	if (ret < 0 || arg.ret != 0) {
+> +		dev_err(rproc_tee_ctx.dev,
+> +			"TA_RPROC_CMD_LOAD_FW invoke failed TEE err: %#x, ret:%d\n",
+> +			arg.ret, ret);
+> +		if (!ret)
+> +			ret = -EIO;
+> +	}
+> +
+> +	tee_shm_free(fw_shm);
+> +
+> +out:
+> +	mutex_unlock(&ctx_lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(rproc_tee_load_fw);
+> +
+> +static int rproc_tee_get_loaded_rsc_table(struct rproc *rproc, phys_addr_t *rsc_pa,
+> +					  size_t *table_sz)
+> +{
+> +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> +	struct rproc_tee *trproc;
+> +	struct tee_ioctl_invoke_arg arg;
+> +	u64 pa, size;
+> +	int ret;
+> +
+> +	ret = mutex_lock_interruptible(&ctx_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!rproc_tee_ctx.dev) {
+> +		ret = -ENODEV;
+> +		goto out;
+> +	}
+> +
+> +	trproc = rproc_to_trproc(rproc);
+> +	if (!trproc) {
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_GET_RSC_TABLE, &arg, param, 2);
+> +
+> +	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
+> +	param[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
+> +
+> +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> +	if (ret < 0 || arg.ret != 0) {
+> +		dev_err(rproc_tee_ctx.dev,
+> +			"TA_RPROC_CMD_GET_RSC_TABLE invoke failed TEE err: %#x, ret:%d\n",
+> +			arg.ret, ret);
+> +		if (!ret)
+> +			ret = -EIO;
+> +		goto out;
+> +	}
+> +
+> +	/* The TA returns each value as two 32-bit words (LSB in a, MSB in b) */
+> +	pa = (param[1].u.value.b << 32) | lower_32_bits(param[1].u.value.a);
+> +	size = (param[2].u.value.b << 32) | lower_32_bits(param[2].u.value.a);
+> +
+> +	if (!size) {
+> +		*rsc_pa = 0;
+> +		*table_sz = 0;
+> +		goto out;
+> +	}
+> +
+> +	/* Reject values the kernel cannot represent instead of truncating them */
+> +	if (!rproc_u64_fit_in_size_t(size) || pa > PHYS_ADDR_MAX) {
+> +		dev_err(rproc_tee_ctx.dev,
+> +			"invalid resource table %#llx+%#llx\n", pa, size);
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	*rsc_pa = pa;
+> +	*table_sz = size;
+> +
+> +out:
+> +	mutex_unlock(&ctx_lock);
+> +	return ret;
+> +}
+> +
+> +/**
+> + * rproc_tee_parse_fw() - Get the resource table from TEE application
+> + * @rproc: Pointer to the struct rproc representing the remote processor
+> + * @fw: Pointer to the firmware structure containing the firmware data and size
+> + *
+> + * This function retrieves the loaded resource table and creates a cached_table
+> + * copy. Since the firmware image is signed and potentially encrypted, the
+> + * firmware must be loaded first to access the loaded resource table.
+> + *
+> + * Return: 0 on success, or an error code on failure
+> + */
+> +int rproc_tee_parse_fw(struct rproc *rproc, const struct firmware *fw)
+> +{
+> +	phys_addr_t rsc_table;
+> +	void *rsc_va;
+> +	size_t table_sz;
+> +	int ret;
+> +
+> +	if (!rproc)
+> +		return -EINVAL;
+> +
+> +	/* We need first to Load the firmware, to be able to get the resource table. */
+> +	ret = rproc_tee_load_fw(rproc, fw);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = rproc_tee_get_loaded_rsc_table(rproc, &rsc_table, &table_sz);
+> +	if (ret)
+> +		goto release_fw;
+> +
+> +	/* A missing resource table is valid for some firmware images. */
+> +	if (!table_sz) {
+> +		rproc->table_ptr = NULL;
+> +		rproc->table_sz = 0;
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * We assume here that the memory mapping is the same between the TEE
+> +	 * and Linux kernel contexts. Else a new TEE remoteproc service could be
+> +	 * needed to get a copy of the resource table.
+> +	 */
+> +	rsc_va = memremap(rsc_table, table_sz, MEMREMAP_WC);
+> +	if (!rsc_va) {
+> +		dev_err(rproc_tee_ctx.dev, "Unable to map memory region: %pa+%zx\n",
+> +			&rsc_table, table_sz);
+> +		ret = -ENOMEM;
+> +		goto release_fw;
+> +	}
+> +
+> +	/*
+> +	 * Create a copy of the resource table to have the same behavior as the
+> +	 * ELF loader. This cached table will be used by the remoteproc core
+> +	 * after the remoteproc stops to free resources and for crash recovery
+> +	 * to reapply the settings.
+> +	 * The cached table will be freed by the remoteproc core.
+> +	 */
+> +	rproc->cached_table = kmemdup(rsc_va, table_sz, GFP_KERNEL);
+> +	memunmap(rsc_va);
+> +
+> +	if (!rproc->cached_table) {
+> +		ret = -ENOMEM;
+> +		goto release_fw;
+> +	}
+> +
+> +	rproc->table_ptr = rproc->cached_table;
+> +	rproc->table_sz = table_sz;
+> +
+> +	return 0;
+> +
+> +release_fw:
+> +	rproc_tee_release_fw(rproc);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(rproc_tee_parse_fw);
+> +
+> +/**
+> + * rproc_tee_find_loaded_rsc_table() - Find the loaded resource table loaded by
+> + *				       the TEE application
+> + * @rproc: Pointer to the struct rproc representing the remote processor
+> + * @fw: Pointer to the firmware structure containing the firmware data and size
+> + *
+> + * This function retrieves the physical address and size of the resource table
+> + * loaded by the TEE application.
+> + *
+> + * Return: pointer to the resource table if found, or NULL if not found or size
+> + * is 0
+> + */
+> +struct resource_table *rproc_tee_find_loaded_rsc_table(struct rproc *rproc,
+> +						       const struct firmware *fw)
+> +{
+> +	phys_addr_t rsc_table;
+> +	size_t table_sz;
+> +	int ret;
+> +
+> +	ret = rproc_tee_get_loaded_rsc_table(rproc, &rsc_table, &table_sz);
+> +	if (ret)
+> +		return NULL;
+> +
+> +	rproc->table_sz = table_sz;
+> +	if (!table_sz)
+> +		return NULL;
+> +
+> +	/*
+> +	 * At this step the memory area that contains the resource table should
+> +	 * have been registered by the remote proc platform driver and allocated
+> +	 * by rproc_alloc_registered_carveouts().
+> +	 */
+> +	return rproc_pa_to_va(rproc, rsc_table, table_sz, NULL);
+> +}
+> +EXPORT_SYMBOL_GPL(rproc_tee_find_loaded_rsc_table);
+> +
+> +/**
+> + * rproc_tee_start() - Request the TEE application to start the remote processor
+> + * @rproc: Pointer to the struct rproc representing the remote processor
+> + *
+> + * This function invokes the TA_RPROC_CMD_START command to start the remote
+> + * processor.
+> + *
+> + * Return: 0 on success, negative errno on failure
+> + */
+> +int rproc_tee_start(struct rproc *rproc)
+> +{
+> +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> +	struct rproc_tee *trproc;
+> +	struct tee_ioctl_invoke_arg arg;
+> +	int ret;
+> +
+> +	ret = mutex_lock_interruptible(&ctx_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!rproc_tee_ctx.dev) {
+> +		ret = -ENODEV;
+> +		goto out;
+> +	}
+> +
+> +	trproc = rproc_to_trproc(rproc);
+> +	if (!trproc) {
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_START, &arg, param, 0);
+> +
+> +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> +	if (ret < 0 || arg.ret != 0) {
+> +		dev_err(rproc_tee_ctx.dev,
+> +			"TA_RPROC_CMD_START invoke failed TEE err: %#x, ret:%d\n", arg.ret, ret);
+> +		if (!ret)
+> +			ret = -EIO;
+> +	}
+> +
+> +out:
+> +	mutex_unlock(&ctx_lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(rproc_tee_start);
+> +
+> +/**
+> + * rproc_tee_stop() - Request the TEE application to stop the remote processor
+> + * @rproc: Pointer to the struct rproc representing the remote processor
+> + *
+> + * This function invokes the TA_RPROC_CMD_STOP command to stop the remote
+> + * processor.
+> + *
+> + * Return: 0 on success, negative errno on failure
+> + */
+> +int rproc_tee_stop(struct rproc *rproc)
+> +{
+> +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> +	struct rproc_tee *trproc;
+> +	struct tee_ioctl_invoke_arg arg;
+> +	int ret;
+> +
+> +	ret = mutex_lock_interruptible(&ctx_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!rproc_tee_ctx.dev) {
+> +		ret = -ENODEV;
+> +		goto out;
+> +	}
+> +
+> +	trproc = rproc_to_trproc(rproc);
+> +	if (!trproc) {
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_STOP, &arg, param, 0);
+> +
+> +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> +	if (ret < 0 || arg.ret != 0) {
+> +		dev_err(rproc_tee_ctx.dev,
+> +			"TA_RPROC_CMD_STOP invoke failed TEE err: %#x, ret:%d\n", arg.ret, ret);
+> +		if (!ret)
+> +			ret = -EIO;
+> +	}
+> +
+> +out:
+> +	mutex_unlock(&ctx_lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(rproc_tee_stop);
+> +
+> +/**
+> + * rproc_tee_register() - Register a remote processor controlled by the TEE application
+> + * @dev: Client rproc device
+> + * @rproc: Pointer to the struct rproc representing the remote processor
+> + * @tee_phandle: Backend phandle args (np + 1 cell: rproc_id)
+> + *
+> + * The phandle must point to the TEE firmware node.
+> + *
+> + * Return: 0 on success or a negative error code.
+> + */
+> +int rproc_tee_register(struct device *dev, struct rproc *rproc,
+> +		       const struct of_phandle_args *tee_phandle)
+> +{
+> +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> +	unsigned int rproc_id;
+> +	struct device_node *tee_np;
+> +	struct tee_ioctl_open_session_arg sess_arg;
+> +	struct tee_client_device *tee_device;
+> +	struct device_link *link;
+> +	struct rproc_tee *trproc;
+> +	int ret;
+> +
+> +	if (!tee_phandle || !tee_phandle->np || tee_phandle->args_count < 1)
+> +		return -EINVAL;
+> +
+> +	rproc_id = tee_phandle->args[0];
+> +	tee_np = tee_phandle->np;
+> +
+> +	ret = mutex_lock_interruptible(&ctx_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = rproc_tee_sanity_check(tee_np);
+> +	if (ret)
+> +		goto out;
+> +
+> +	trproc = kzalloc_obj(*trproc);
+> +	if (!trproc) {
+> +		ret = -ENOMEM;
+> +		goto out;
+> +	}
+> +
+> +	tee_device = to_tee_client_device(rproc_tee_ctx.dev);
+> +	memset(&sess_arg, 0, sizeof(sess_arg));
+> +	memcpy(sess_arg.uuid, tee_device->id.uuid.b, TEE_IOCTL_UUID_LEN);
+> +
+> +	sess_arg.clnt_login = TEE_IOCTL_LOGIN_REE_KERNEL;
+> +	sess_arg.num_params = 1;
+> +
+> +	param[0] = (struct tee_param) {
+> +		.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+> +		.u.value.a = rproc_id,
+> +	};
+> +
+> +	ret = tee_client_open_session(rproc_tee_ctx.tee_ctx, &sess_arg, param);
+> +	if (ret < 0 || sess_arg.ret != 0) {
+> +		dev_err(dev, "tee_client_open_session failed, err: %#x\n",
+> +			sess_arg.ret);
+> +		if (!ret)
+> +			ret = -EINVAL;
+> +		goto free_trproc;
+> +	}
+> +
+> +	trproc->rproc_id = rproc_id;
+> +	trproc->session_id = sess_arg.session;
+> +	trproc->session_open = true;
+> +	trproc->rproc = rproc;
+> +
+> +	/* Create device link between the rproc device and the TEE device */
+> +	link = device_link_add(dev, rproc_tee_ctx.dev,
+> +			       DL_FLAG_AUTOREMOVE_CONSUMER);
+> +	if (!link) {
+> +		ret = -ENOMEM;
+> +		goto close_tee;
+> +	}
+> +
+> +	list_add(&trproc->node, &rproc_tee_ctx.rproc_list);
+> +	mutex_unlock(&ctx_lock);
+> +
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d0c08afffe97..d8367de4a34d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -25453,6 +25453,7 @@ F:	Documentation/devicetree/bindings/mfd/samsung,s5m*.yaml
- F:	Documentation/devicetree/bindings/regulator/samsung,s2m*.yaml
- F:	Documentation/devicetree/bindings/regulator/samsung,s5m*.yaml
- F:	drivers/clk/clk-s2mps11.c
-+F:	drivers/iio/adc/s2mpg10-meter.c
- F:	drivers/mfd/sec*.[ch]
- F:	drivers/regulator/s2*.c
- F:	drivers/regulator/s5m*.c
-diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index 560f7c16d84f..dbc3d2dbc1c3 100644
---- a/drivers/iio/adc/Kconfig
-+++ b/drivers/iio/adc/Kconfig
-@@ -1668,6 +1668,19 @@ config RZT2H_ADC
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called rzt2h_adc.
- 
-+config S2MPG10_METER
-+	tristate "Samsung S2MPG10/S2MPG11 PMIC power meter"
-+	depends on MFD_SEC_CORE || COMPILE_TEST
-+	select IIO_BUFFER
-+	select IIO_TRIGGERED_BUFFER
-+	help
-+	  Say yes here to build support for the power meters of the Samsung
-+	  S2MPG10 and S2MPG11 PMICs. They measure the current, power and
-+	  energy of the PMICs' regulator outputs and of external rails.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called s2mpg10-meter.
-+
- config SC27XX_ADC
- 	tristate "Spreadtrum SC27xx series PMICs ADC"
- 	depends on MFD_SC27XX_PMIC || COMPILE_TEST
-diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
-index 341b78eff65c..1546af2cdddc 100644
---- a/drivers/iio/adc/Makefile
-+++ b/drivers/iio/adc/Makefile
-@@ -140,6 +140,7 @@ obj-$(CONFIG_ROCKCHIP_SARADC) += rockchip_saradc.o
- obj-$(CONFIG_RZG2L_ADC) += rzg2l_adc.o
- obj-$(CONFIG_RZN1_ADC) += rzn1-adc.o
- obj-$(CONFIG_RZT2H_ADC) += rzt2h_adc.o
-+obj-$(CONFIG_S2MPG10_METER) += s2mpg10-meter.o
- obj-$(CONFIG_SC27XX_ADC) += sc27xx_adc.o
- obj-$(CONFIG_SD_ADC_MODULATOR) += sd_adc_modulator.o
- obj-$(CONFIG_SOPHGO_CV1800B_ADC) += sophgo-cv1800b-adc.o
-diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-meter.c
-new file mode 100644
-index 000000000000..08e5405bbce7
---- /dev/null
-+++ b/drivers/iio/adc/s2mpg10-meter.c
-@@ -0,0 +1,1705 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright 2015 Samsung Electronics Co., Ltd
-+ * Copyright 2020 Google LLC
-+ * Copyright 2026 Linaro Ltd.
-+ * Author: André Draszik <andre.draszik@linaro.org>
-+ *
-+ * Samsung S2MPG10/S2MPG11 PMIC power meter driver
-+ */
-+
-+#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
-+#include <linux/align.h>
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/build_bug.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/device-id/of.h>
-+#include <linux/devm-helpers.h>
-+#include <linux/iio/buffer.h>
-+#include <linux/iio/iio.h>
-+#include <linux/iio/trigger_consumer.h>
-+#include <linux/iio/triggered_buffer.h>
-+#include <linux/iio/types.h>
-+#include <linux/interrupt.h>
-+#include <linux/jiffies.h>
-+#include <linux/limits.h>
-+#include <linux/lockdep.h>
-+#include <linux/math64.h>
-+#include <linux/mfd/samsung/s2mpg10.h>
-+#include <linux/mfd/samsung/s2mpg11.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <linux/string.h>
-+#include <linux/time64.h>
-+#include <linux/timekeeping.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+#include <linux/units.h>
-+#include <linux/workqueue.h>
-+
-+/* METER_CTRL1 */
-+#define S2MPG1X_METER_CTRL1_INT_SAMP_RATE	GENMASK(4, 2)
-+#define S2MPG1X_METER_CTRL1_EXT_METER_EN	BIT(1)
-+#define S2MPG1X_METER_CTRL1_METER_EN		BIT(0)
-+
-+/* METER_CTRL2 */
-+#define S2MPG1X_METER_CTRL2_ASYNC_RD		BIT(7)
-+#define S2MPG1X_METER_CTRL2_EXT_CH_EN		GENMASK(5, 3)
-+#define S2MPG1X_METER_CTRL2_EXT_SAMP_RATE	GENMASK(2, 0)
-+
-+#define S2MPG1X_METER_LPF_C0_BYPASS		0x80
-+
-+#define S2MPG1X_METER_NUM_SLOTS			8
-+#define S2MPG1X_METER_ACC_BYTES			6
-+#define S2MPG1X_METER_ACC_MASK			GENMASK_ULL(40, 0)
-+#define S2MPG1X_METER_ACC_COUNT_MASK		GENMASK(19, 0)
-+#define S2MPG1X_METER_ACC_COUNT_BYTES		3
-+#define S2MPG1X_METER_LPF_BYTES			3
-+#define S2MPG1X_METER_LPF_MASK			GENMASK(20, 0)
-+/*
-+ * The LPF registers are not latched, and the regmap bus transfers at most 8
-+ * bytes at a time. Read whole samples per transfer, so that none is split.
-+ */
-+#define S2MPG1X_METER_LPF_SLOTS_PER_READ	2
-+
-+/* Hardware MUXSEL register values */
-+#define S2MPG1X_METER_MUXSEL_BUCK_FIRST		0x01
-+#define S2MPG1X_METER_MUXSEL_BUCK_LAST		0x0d
-+#define S2MPG1X_METER_MUXSEL_VSENP_FIRST	0x1c
-+#define S2MPG1X_METER_MUXSEL_VBAT		0x1f
-+#define S2MPG1X_METER_MUXSEL_EXT_FIRST		0x5c
-+#define S2MPG1X_METER_MUXSEL_EXT_LAST		0x5e
-+#define S2MPG1X_METER_NUM_EXT			3
-+#define S2MPG1X_METER_EXT_CH_ALL		GENMASK(S2MPG1X_METER_NUM_EXT - 1, 0)
-+/* VSEN_P of each external rail, and VBAT */
-+#define S2MPG1X_METER_MAX_VOLTS			(S2MPG1X_METER_NUM_EXT + 1)
-+
-+#define S2MPG1X_METER_ASYNC_RD_US		320
-+#define S2MPG1X_METER_ASYNC_RD_TIMEOUT_US	(10 * USEC_PER_MSEC)
-+
-+#define S2MPG1X_METER_INT_RATE_DEFAULT		3	/* 62.5 Hz */
-+#define S2MPG1X_METER_EXT_RATE_DEFAULT		3	/* 61.025 Hz */
-+#define S2MPG1X_METER_INT_RATE_MAX		7	/* 1000 Hz */
-+
-+/*
-+ * External rails: the datasheet gives a VSENP resolution of 5.4 V / 4095 and a
-+ * maximum measurable shunt voltage of at least 30 mV, but prints no shunt or
-+ * external power LSB. The shunt LSB of 32.5 mV / 4095 is about 0.01 % above
-+ * the downstream driver's and fits measurements against the battery fuel
-+ * gauge better than a 30 mV full scale. The power register holds the 24-bit
-+ * I*V product shifted right by 3 bits (measured).
-+ *
-+ * The S2MPG10 datasheet also specifies an input-referred shunt offset voltage
-+ * of up to 100 uV RMS (about 13 LSB) and a shunt gain error of up to 3 %,
-+ * based on simulation, so readings of small currents are not meaningful.
-+ */
-+#define S2MPG1X_METER_ADC_MAX			4095
-+#define S2MPG1X_METER_VSHUNT_FS_UV		32500
-+#define S2MPG1X_METER_VBUS_FS_UV		5400000
-+#define S2MPG1X_METER_EXT_POWER_SHIFT		3
-+
-+/*
-+ * S2MPG10 DSM offset trim: an 8-bit signed value split across
-+ * S2MPG10_METER_DSM_TRIM_OFFSET[5:0] and S2MPG10_METER_BUCK_METER_TRIM3[7:6].
-+ * S2MPG10 requires adding 28 (saturated at 127) to compensate for a negative
-+ * zero-offset on the external shunt delta-sigma ADC.
-+ */
-+#define S2MPG10_METER_DSM_TRIM_LOW		GENMASK(5, 0)
-+#define S2MPG10_METER_DSM_TRIM_HIGH		GENMASK(7, 6)
-+#define S2MPG10_METER_DSM_TRIM_OFFSET_WA	28
-+
-+/*
-+ * Voltage inputs report the ADC code when their slot is in current mode. In
-+ * power mode, VSEN_P inputs read zero, while VBAT reads the same code. The
-+ * datasheet gives no VBAT LSB; VBAT uses the VSENP LSB here.
-+ */
-+#define S2MPG1X_METER_VOLTAGE_FS_MV \
-+	(S2MPG1X_METER_VBUS_FS_UV / MILLI)
-+
-+/* Registers shared at identical addresses between S2MPG10 and S2MPG11 */
-+static_assert((int)S2MPG10_METER_CTRL1 == (int)S2MPG11_METER_CTRL1);
-+static_assert((int)S2MPG10_METER_CTRL2 == (int)S2MPG11_METER_CTRL2);
-+static_assert((int)S2MPG10_METER_ACC_DATA_CH0_1 ==
-+	      (int)S2MPG11_METER_ACC_DATA_CH0_1);
-+static_assert((int)S2MPG10_METER_ACC_COUNT_1 ==
-+	      (int)S2MPG11_METER_ACC_COUNT_1);
-+static_assert((int)S2MPG10_METER_LPF_DATA_CH0_1 ==
-+	      (int)S2MPG11_METER_LPF_DATA_CH0_1);
-+
-+struct s2mpg1x_meter_input {
-+	u8 id;
-+	u8 muxsel;
-+	const char *name;
-+	u32 current_lsb_pa;
-+	u32 power_lsb_pw;
-+};
-+
-+struct s2mpg1x_meter_info {
-+	const char *name;
-+	const struct s2mpg1x_meter_input *inputs;
-+	unsigned int num_inputs;
-+	const char * const *ext_names;
-+	u8 reg_acc_mode;
-+	u8 reg_lpf_mode;
-+	u8 reg_bucken;
-+	u8 reg_muxsel;
-+	u8 reg_lpf_coeff;
-+	u8 dsm_trim_offset;
-+};
-+
-+struct s2mpg1x_meter_rail {
-+	const char *label;
-+	u64 current_lsb_pa;
-+	u64 power_lsb_pw;
-+	u8 id;
-+	u8 muxsel;
-+	s8 slot;
-+};
-+
-+struct s2mpg1x_meter_volt {
-+	const char *label;
-+	u8 muxsel;
-+	u8 channel;
-+	s8 slot;
-+};
-+
-+struct s2mpg1x_meter_slot {
-+	u8 muxsel;
-+	/* Index into s2mpg1x_meter::volts if @volt, else into ::rails */
-+	u8 idx;
-+	bool volt;
-+	bool lpf_current;
-+};
-+
-+struct s2mpg1x_meter {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	const struct s2mpg1x_meter_info *info;
-+	struct s2mpg1x_meter_rail *rails;
-+	unsigned int num_rails;
-+	struct s2mpg1x_meter_volt volts[S2MPG1X_METER_MAX_VOLTS];
-+	unsigned int num_volts;
-+	struct delayed_work refresh_work;
-+	struct delayed_work resume_work;
-+	/*
-+	 * Protects the hardware sequences and all members below.
-+	 * Lock order vs IIO core: info_exist_lock -> mlock -> st->lock.
-+	 */
-+	struct mutex lock;
-+	/*
-+	 * Slots [0, num_energy_slots) accumulate energy, slots
-+	 * [first_lpf_slot, num_slots) are sampled.
-+	 */
-+	struct s2mpg1x_meter_slot slots[S2MPG1X_METER_NUM_SLOTS];
-+	unsigned int num_energy_slots;
-+	unsigned int first_lpf_slot;
-+	unsigned int num_slots;
-+	u64 energy[S2MPG1X_METER_NUM_SLOTS];
-+	/* Time of the last accumulator snapshot */
-+	u64 latch_ns;
-+	bool buffered;
-+	bool running;
-+	bool dsm_trim_applied;
-+	u8 dsm_trim_orig;
-+	u8 int_rate;
-+	u8 ext_rate;
-+	u8 hw_int_rate;
-+	/* Record layout: see s2mpg1x_meter_cur_base() */
-+	IIO_DECLARE_BUFFER_WITH_TS(u32, scan, 3 * S2MPG1X_METER_NUM_SLOTS);
-+};
-+
-+#define S2MPG1X_METER_CMS_BUCK \
-+	.current_lsb_pa = 976800977, .power_lsb_pw = 6105006
-+#define S2MPG1X_METER_CMD_BUCK \
-+	.current_lsb_pa = 1953601954, .power_lsb_pw = 12210012
-+#define S2MPG1X_METER_CMT_BUCK \
-+	.current_lsb_pa = 2930402930U, .power_lsb_pw = 18315018
-+#define S2MPG1X_METER_VM_BUCK \
-+	.current_lsb_pa = 976800977, .power_lsb_pw = 12210012
-+#define S2MPG1X_METER_BB \
-+	.current_lsb_pa = 879120879, .power_lsb_pw = 10989011
-+#define S2MPG1X_METER_150MA_DVS_NLDO \
-+	.current_lsb_pa = 36630037, .power_lsb_pw = 228938
-+#define S2MPG1X_METER_150MA_NLDO \
-+	.current_lsb_pa = 36630037, .power_lsb_pw = 457875
-+#define S2MPG1X_METER_150MA_PLDO \
-+	.current_lsb_pa = 36630037, .power_lsb_pw = 915751
-+#define S2MPG1X_METER_300MA_NLDO \
-+	.current_lsb_pa = 73260073, .power_lsb_pw = 915751
-+#define S2MPG1X_METER_300MA_PLDO \
-+	.current_lsb_pa = 73260073, .power_lsb_pw = 1831502
-+#define S2MPG1X_METER_450MA_DVS_NLDO \
-+	.current_lsb_pa = 109890110, .power_lsb_pw = 686813
-+#define S2MPG1X_METER_450MA_NLDO \
-+	.current_lsb_pa = 109890110, .power_lsb_pw = 1373626
-+#define S2MPG1X_METER_800MA_DVS_NLDO \
-+	.current_lsb_pa = 195360195, .power_lsb_pw = 1221001
-+#define S2MPG1X_METER_800MA_NLDO \
-+	.current_lsb_pa = 195360195, .power_lsb_pw = 2442002
-+#define S2MPG1X_METER_800MA_PLDO \
-+	.current_lsb_pa = 195360195, .power_lsb_pw = 4884005
-+#define S2MPG1X_METER_1000MA_NLDO \
-+	.current_lsb_pa = 244200244, .power_lsb_pw = 1418251
-+
-+#define S2MPG1X_METER_INPUT(_id, _mux, _name, _res) \
-+	{ .id = S2MPG10_METER_##_id, .muxsel = _mux, .name = _name, _res }
-+
-+static const struct s2mpg1x_meter_input s2mpg10_meter_inputs[] = {
-+	S2MPG1X_METER_INPUT(BUCK1, 0x01, "buck1m", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK2, 0x02, "buck2m", S2MPG1X_METER_CMT_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK3, 0x03, "buck3m", S2MPG1X_METER_CMD_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK4, 0x04, "buck4m", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK5, 0x05, "buck5m", S2MPG1X_METER_CMT_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK6, 0x06, "buck6m", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK7, 0x07, "buck7m", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK8, 0x08, "buck8m", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK9, 0x09, "buck9m", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK10, 0x0a, "buck10m", S2MPG1X_METER_CMT_BUCK),
-+	S2MPG1X_METER_INPUT(LDO1, 0x21, "ldo1m", S2MPG1X_METER_150MA_DVS_NLDO),
-+	S2MPG1X_METER_INPUT(LDO2, 0x22, "ldo2m", S2MPG1X_METER_800MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO3, 0x23, "ldo3m", S2MPG1X_METER_800MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO4, 0x24, "ldo4m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO5, 0x25, "ldo5m", S2MPG1X_METER_150MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO6, 0x26, "ldo6m", S2MPG1X_METER_150MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO7, 0x27, "ldo7m", S2MPG1X_METER_450MA_DVS_NLDO),
-+	S2MPG1X_METER_INPUT(LDO8, 0x28, "ldo8m", S2MPG1X_METER_300MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO9, 0x29, "ldo9m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO10, 0x2a, "ldo10m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO11, 0x2b, "ldo11m", S2MPG1X_METER_150MA_DVS_NLDO),
-+	S2MPG1X_METER_INPUT(LDO12, 0x2c, "ldo12m", S2MPG1X_METER_800MA_DVS_NLDO),
-+	S2MPG1X_METER_INPUT(LDO13, 0x2d, "ldo13m", S2MPG1X_METER_800MA_DVS_NLDO),
-+	S2MPG1X_METER_INPUT(LDO14, 0x2e, "ldo14m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO15, 0x2f, "ldo15m", S2MPG1X_METER_800MA_DVS_NLDO),
-+	S2MPG1X_METER_INPUT(LDO16, 0x30, "ldo16m", S2MPG1X_METER_800MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO17, 0x31, "ldo17m", S2MPG1X_METER_800MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO18, 0x32, "ldo18m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO19, 0x33, "ldo19m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO20, 0x34, "ldo20m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO21, 0x35, "ldo21m", S2MPG1X_METER_300MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO22, 0x36, "ldo22m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO23, 0x37, "ldo23m", S2MPG1X_METER_300MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO24, 0x38, "ldo24m", S2MPG1X_METER_150MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO25, 0x39, "ldo25m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO26, 0x3a, "ldo26m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO27, 0x3b, "ldo27m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO28, 0x3c, "ldo28m", S2MPG1X_METER_300MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO29, 0x3d, "ldo29m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO30, 0x3e, "ldo30m", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO31, 0x3f, "ldo31m", S2MPG1X_METER_300MA_PLDO),
-+};
-+
-+/* s2mpg1x_meter_parse_dt() tracks the inputs in a u64 */
-+static_assert(ARRAY_SIZE(s2mpg10_meter_inputs) <= 64);
-+
-+static const char * const s2mpg10_meter_ext_names[] = {
-+	"vsen1", "vsen2", "vsen3",
-+};
-+
-+static const struct s2mpg1x_meter_info s2mpg10_meter_info = {
-+	.name = "s2mpg10",
-+	.inputs = s2mpg10_meter_inputs,
-+	.num_inputs = ARRAY_SIZE(s2mpg10_meter_inputs),
-+	.ext_names = s2mpg10_meter_ext_names,
-+	.reg_acc_mode = S2MPG10_METER_CTRL3,
-+	.reg_lpf_mode = S2MPG10_METER_CTRL4,
-+	.reg_bucken = S2MPG10_METER_BUCKEN1,
-+	.reg_muxsel = S2MPG10_METER_MUXSEL0,
-+	.reg_lpf_coeff = S2MPG10_METER_LPF_C0_0,
-+	.dsm_trim_offset = S2MPG10_METER_DSM_TRIM_OFFSET_WA,
-+};
-+
-+static const struct s2mpg1x_meter_input s2mpg11_meter_inputs[] = {
-+	S2MPG1X_METER_INPUT(BUCK1, 0x01, "buck1s", S2MPG1X_METER_CMD_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK2, 0x02, "buck2s", S2MPG1X_METER_CMT_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK3, 0x03, "buck3s", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK4, 0x04, "buck4s", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK5, 0x05, "buck5s", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK6, 0x06, "buck6s", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK7, 0x07, "buck7s", S2MPG1X_METER_VM_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK8, 0x08, "buck8s", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK9, 0x09, "buck9s", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCK10, 0x0a, "buck10s", S2MPG1X_METER_CMS_BUCK),
-+	S2MPG1X_METER_INPUT(BUCKD, 0x0b, "buckd", S2MPG1X_METER_VM_BUCK),
-+	S2MPG1X_METER_INPUT(BUCKA, 0x0c, "bucka", S2MPG1X_METER_VM_BUCK),
-+	S2MPG1X_METER_INPUT(BUCKBOOST, 0x0d, "buckboost", S2MPG1X_METER_BB),
-+	S2MPG1X_METER_INPUT(LDO1, 0x21, "ldo1s", S2MPG1X_METER_800MA_DVS_NLDO),
-+	S2MPG1X_METER_INPUT(LDO2, 0x22, "ldo2s", S2MPG1X_METER_150MA_DVS_NLDO),
-+	S2MPG1X_METER_INPUT(LDO3, 0x23, "ldo3s", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO4, 0x24, "ldo4s", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO5, 0x25, "ldo5s", S2MPG1X_METER_450MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO6, 0x26, "ldo6s", S2MPG1X_METER_300MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO7, 0x27, "ldo7s", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO8, 0x28, "ldo8s", S2MPG1X_METER_1000MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO9, 0x29, "ldo9s", S2MPG1X_METER_150MA_NLDO),
-+	S2MPG1X_METER_INPUT(LDO10, 0x2a, "ldo10s", S2MPG1X_METER_300MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO11, 0x2b, "ldo11s", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO12, 0x2c, "ldo12s", S2MPG1X_METER_300MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO13, 0x2d, "ldo13s", S2MPG1X_METER_150MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO14, 0x2e, "ldo14s", S2MPG1X_METER_300MA_PLDO),
-+	S2MPG1X_METER_INPUT(LDO15, 0x2f, "ldo15s", S2MPG1X_METER_150MA_PLDO),
-+};
-+
-+/* s2mpg1x_meter_parse_dt() tracks the inputs in a u64 */
-+static_assert(ARRAY_SIZE(s2mpg11_meter_inputs) <= 64);
-+
-+static const char * const s2mpg11_meter_ext_names[] = {
-+	"vsen4", "vsen5", "vsen6",
-+};
-+
-+static const struct s2mpg1x_meter_info s2mpg11_meter_info = {
-+	.name = "s2mpg11",
-+	.inputs = s2mpg11_meter_inputs,
-+	.num_inputs = ARRAY_SIZE(s2mpg11_meter_inputs),
-+	.ext_names = s2mpg11_meter_ext_names,
-+	.reg_acc_mode = S2MPG11_METER_CTRL4,
-+	.reg_lpf_mode = S2MPG11_METER_CTRL5,
-+	.reg_bucken = S2MPG11_METER_BUCKEN1,
-+	.reg_muxsel = S2MPG11_METER_MUXSEL0,
-+	.reg_lpf_coeff = S2MPG11_METER_LPF_C0_0,
-+};
-+
-+static const int s2mpg1x_meter_int_freqs[][2] = {
-+	{ 7, 812500 }, { 15, 625000 }, { 31, 250000 }, { 62, 500000 },
-+	{ 125, 0 }, { 250, 0 }, { 500, 0 }, { 1000, 0 },
-+};
-+
-+static const int s2mpg1x_meter_ext_freqs[][2] = {
-+	{ 7, 628125 }, { 15, 256250 }, { 30, 512500 }, { 61, 25000 },
-+	{ 122, 50000 },
-+};
-+
-+static bool s2mpg1x_meter_is_ext_freq(const struct iio_chan_spec *chan)
-+{
-+	return chan->type == IIO_CURRENT &&
-+	       chan->channel >= S2MPG10_METER_EXT1 &&
-+	       chan->channel <= S2MPG10_METER_EXT3;
-+}
-+
-+static unsigned int s2mpg1x_meter_period_us(const int freq[2])
-+{
-+	u64 freq_uhz = (u64)freq[0] * MICRO + freq[1];
-+
-+	return DIV_ROUND_UP_ULL(PICO, freq_uhz);
-+}
-+
-+static unsigned long s2mpg1x_meter_refresh_delay(const struct s2mpg1x_meter *st)
-+{
-+	unsigned int shift = S2MPG1X_METER_INT_RATE_MAX - READ_ONCE(st->int_rate);
-+
-+	/* Latch halfway through the 20-bit sample counter to prevent overflow */
-+	return msecs_to_jiffies(((S2MPG1X_METER_ACC_COUNT_MASK + 1UL) / 2) << shift);
-+}
-+
-+static int s2mpg1x_meter_latch(struct s2mpg1x_meter *st, bool discard)
-+{
-+	u8 acc_buf[S2MPG1X_METER_NUM_SLOTS * S2MPG1X_METER_ACC_BYTES];
-+	u8 cnt[S2MPG1X_METER_ACC_COUNT_BYTES];
-+	u64 elapsed_ns, now;
-+	unsigned int val;
-+	u32 count;
-+	int ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	ret = regmap_set_bits(st->regmap, S2MPG10_METER_CTRL2,
-+			      S2MPG1X_METER_CTRL2_ASYNC_RD);
-+	if (ret)
-+		return ret;
-+
-+	now = ktime_get_ns();
-+	fsleep(S2MPG1X_METER_ASYNC_RD_US);
-+
-+	ret = regmap_read_poll_timeout(st->regmap, S2MPG10_METER_CTRL2, val,
-+				       !(val & S2MPG1X_METER_CTRL2_ASYNC_RD),
-+				       100, S2MPG1X_METER_ASYNC_RD_TIMEOUT_US);
-+	if (!ret && !discard)
-+		ret = regmap_bulk_read(st->regmap, S2MPG10_METER_ACC_COUNT_1,
-+				       cnt, sizeof(cnt));
-+	if (ret || discard) {
-+		/* ASYNC_RD has already cleared the hardware accumulators */
-+		st->latch_ns = now;
-+		return ret;
-+	}
-+
-+	/*
-+	 * The PMIC sample clock can be several percent off the nominal
-+	 * sampling frequency, so take the sample period from the elapsed time
-+	 * and sample count since the previous non-zero snapshot. After a
-+	 * closely spaced snapshot the count can be 0; leave latch_ns unchanged
-+	 * so that interval is included in the next snapshot.
-+	 */
-+	count = get_unaligned_le24(cnt) & S2MPG1X_METER_ACC_COUNT_MASK;
-+	if (!count)
-+		return 0;
-+
-+	elapsed_ns = now - st->latch_ns;
-+	st->latch_ns = now;
-+
-+	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_ACC_DATA_CH0_1, acc_buf,
-+			       st->num_energy_slots * S2MPG1X_METER_ACC_BYTES);
-+	if (ret)
-+		return ret;
-+
-+	for (unsigned int i = 0; i < st->num_energy_slots; i++) {
-+		const u8 *p = &acc_buf[i * S2MPG1X_METER_ACC_BYTES];
-+		u64 acc = (get_unaligned_le32(p) |
-+			   (u64)get_unaligned_le16(p + 4) << 32) &
-+			  S2MPG1X_METER_ACC_MASK;
-+
-+		/* Energy in units of the power LSB times 1 ms */
-+		st->energy[i] += mul_u64_u64_div_u64(acc, elapsed_ns,
-+						     (u64)count *
-+						     NSEC_PER_MSEC);
-+	}
-+
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_stop(struct s2mpg1x_meter *st)
-+{
-+	static const u8 zero[2];
-+	int ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	ret = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL1,
-+				S2MPG1X_METER_CTRL1_METER_EN |
-+				S2MPG1X_METER_CTRL1_EXT_METER_EN);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_bulk_write(st->regmap, st->info->reg_bucken, zero,
-+				 sizeof(zero));
-+}
-+
-+static int s2mpg1x_meter_enable_hw(struct s2mpg1x_meter *st,
-+				   const struct s2mpg1x_meter_slot *slots,
-+				   unsigned int num_slots,
-+				   unsigned long *settle_us)
-+{
-+	const int *int_freq = s2mpg1x_meter_int_freqs[st->int_rate];
-+	u8 mux[S2MPG1X_METER_NUM_SLOTS] = { };
-+	u8 lpf_mode = 0, ext_en = 0;
-+	unsigned int ctrl1;
-+	__le16 bucken_le;
-+	u16 bucken = 0;
-+	int ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	/*
-+	 * With only one EXT_CH_EN bit set, an external rail reads differently
-+	 * than with all three bits set, and only the latter followed load
-+	 * steps measured by the battery fuel gauge. So whenever an external
-+	 * rail is measured, enable all three external channels.
-+	 */
-+	for (unsigned int s = 0; s < num_slots; s++) {
-+		u8 muxsel = slots[s].muxsel;
-+
-+		mux[s] = muxsel;
-+		if (slots[s].lpf_current)
-+			lpf_mode |= BIT(s);
-+
-+		if (muxsel >= S2MPG1X_METER_MUXSEL_BUCK_FIRST &&
-+		    muxsel <= S2MPG1X_METER_MUXSEL_BUCK_LAST)
-+			bucken |= BIT(muxsel - S2MPG1X_METER_MUXSEL_BUCK_FIRST);
-+		else if (muxsel >= S2MPG1X_METER_MUXSEL_EXT_FIRST &&
-+			 muxsel <= S2MPG1X_METER_MUXSEL_EXT_LAST)
-+			ext_en = S2MPG1X_METER_EXT_CH_ALL;
-+	}
-+
-+	ret = regmap_bulk_write(st->regmap, st->info->reg_muxsel, mux,
-+				sizeof(mux));
-+	if (ret)
-+		goto err_stop;
-+
-+	ret = regmap_write(st->regmap, st->info->reg_lpf_mode, lpf_mode);
-+	if (ret)
-+		goto err_stop;
-+
-+	bucken_le = cpu_to_le16(bucken);
-+	ret = regmap_bulk_write(st->regmap, st->info->reg_bucken,
-+				&bucken_le, sizeof(bucken_le));
-+	if (ret)
-+		goto err_stop;
-+
-+	/* Never write CTRL1/CTRL2 whole: preserve NTC_SAMP_RATE / trigger bits */
-+	ret = regmap_update_bits(st->regmap, S2MPG10_METER_CTRL2,
-+				 S2MPG1X_METER_CTRL2_EXT_CH_EN |
-+				 S2MPG1X_METER_CTRL2_EXT_SAMP_RATE,
-+				 FIELD_PREP(S2MPG1X_METER_CTRL2_EXT_CH_EN,
-+					    ext_en) |
-+				 FIELD_PREP(S2MPG1X_METER_CTRL2_EXT_SAMP_RATE,
-+					    st->ext_rate));
-+	if (ret)
-+		goto err_stop;
-+
-+	ctrl1 = FIELD_PREP(S2MPG1X_METER_CTRL1_INT_SAMP_RATE, st->int_rate) |
-+		S2MPG1X_METER_CTRL1_METER_EN;
-+	if (ext_en)
-+		ctrl1 |= S2MPG1X_METER_CTRL1_EXT_METER_EN;
-+
-+	ret = regmap_update_bits(st->regmap, S2MPG10_METER_CTRL1,
-+				 S2MPG1X_METER_CTRL1_INT_SAMP_RATE |
-+				 S2MPG1X_METER_CTRL1_EXT_METER_EN |
-+				 S2MPG1X_METER_CTRL1_METER_EN, ctrl1);
-+	if (ret)
-+		goto err_stop;
-+
-+	/*
-+	 * Measured: after an increase of the internal sampling rate the meter
-+	 * reads zero for a while (less than 134 ms on 500 -> 1000 Hz), also
-+	 * when INT_SAMP_RATE is written before METER_EN is set. Wait 2 sample
-+	 * periods, plus 140 ms after a rate increase. For the external rails,
-+	 * 150 ms + 6 periods cover startup and rate increases.
-+	 */
-+	*settle_us = 2UL * s2mpg1x_meter_period_us(int_freq);
-+	if (st->int_rate > st->hw_int_rate)
-+		*settle_us += 140UL * USEC_PER_MSEC;
-+	if (ext_en) {
-+		const int *ext_freq = s2mpg1x_meter_ext_freqs[st->ext_rate];
-+
-+		*settle_us = max(*settle_us,
-+				 150UL * USEC_PER_MSEC +
-+				 6UL * s2mpg1x_meter_period_us(ext_freq));
-+	}
-+
-+	return 0;
-+
-+err_stop:
-+	s2mpg1x_meter_stop(st);
-+	return ret;
-+}
-+
-+static int s2mpg1x_meter_start(struct s2mpg1x_meter *st,
-+			       const struct s2mpg1x_meter_slot *slots,
-+			       unsigned int num_slots)
-+{
-+	unsigned long settle_us;
-+	int ret;
-+
-+	ret = s2mpg1x_meter_enable_hw(st, slots, num_slots, &settle_us);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(settle_us);
-+	st->hw_int_rate = st->int_rate;
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_dsm_trim_init(struct s2mpg1x_meter *st)
-+{
-+	unsigned int lo, hi;
-+	u8 orig, adjusted;
-+	s8 trim;
-+	int ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	if (!st->info->dsm_trim_offset)
-+		return 0;
-+
-+	ret = regmap_read(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET, &lo);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3, &hi);
-+	if (ret)
-+		return ret;
-+
-+	orig = (hi & S2MPG10_METER_DSM_TRIM_HIGH) |
-+	       (lo & S2MPG10_METER_DSM_TRIM_LOW);
-+	trim = orig;
-+	adjusted = min_t(int, (int)trim + st->info->dsm_trim_offset, S8_MAX);
-+
-+	ret = regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
-+				 S2MPG10_METER_DSM_TRIM_LOW, adjusted);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
-+				 S2MPG10_METER_DSM_TRIM_HIGH, adjusted);
-+	if (ret) {
-+		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
-+				   S2MPG10_METER_DSM_TRIM_LOW, orig);
-+		return ret;
-+	}
-+
-+	st->dsm_trim_orig = orig;
-+	st->dsm_trim_applied = true;
-+	return 0;
-+}
-+
-+static void s2mpg1x_meter_dsm_trim_restore(struct s2mpg1x_meter *st)
-+{
-+	lockdep_assert_held(&st->lock);
-+
-+	if (!st->dsm_trim_applied)
-+		return;
-+
-+	regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
-+			   S2MPG10_METER_DSM_TRIM_LOW, st->dsm_trim_orig);
-+	regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
-+			   S2MPG10_METER_DSM_TRIM_HIGH, st->dsm_trim_orig);
-+	st->dsm_trim_applied = false;
-+}
-+
-+static void s2mpg1x_meter_stop_action(void *data)
-+{
-+	struct s2mpg1x_meter *st = data;
-+
-+	guard(mutex)(&st->lock);
-+
-+	s2mpg1x_meter_stop(st);
-+	s2mpg1x_meter_dsm_trim_restore(st);
-+}
-+
-+static int s2mpg1x_meter_hw_init(struct s2mpg1x_meter *st)
-+{
-+	u8 lpf_coeff[S2MPG1X_METER_NUM_SLOTS];
-+	unsigned int val;
-+	int ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	ret = s2mpg1x_meter_stop(st);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(st->regmap, S2MPG10_METER_CTRL1, &val);
-+	if (ret)
-+		return ret;
-+	st->hw_int_rate = FIELD_GET(S2MPG1X_METER_CTRL1_INT_SAMP_RATE, val);
-+
-+	memset(lpf_coeff, S2MPG1X_METER_LPF_C0_BYPASS, sizeof(lpf_coeff));
-+	ret = regmap_bulk_write(st->regmap, st->info->reg_lpf_coeff,
-+				lpf_coeff, sizeof(lpf_coeff));
-+	if (ret)
-+		return ret;
-+
-+	/* Accumulate power on all slots */
-+	ret = regmap_write(st->regmap, st->info->reg_acc_mode, 0);
-+	if (ret)
-+		return ret;
-+
-+	return s2mpg1x_meter_dsm_trim_init(st);
-+}
-+
-+static void s2mpg1x_meter_refresh_work(struct work_struct *work)
-+{
-+	struct s2mpg1x_meter *st = container_of(work, struct s2mpg1x_meter,
-+						refresh_work.work);
-+	unsigned long delay;
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (!st->running || !st->num_energy_slots)
-+		return;
-+
-+	ret = s2mpg1x_meter_latch(st, false);
-+	if (ret) {
-+		dev_err_ratelimited(st->dev,
-+				    "failed to latch accumulators: %d\n", ret);
-+		/* Retry quickly before the 20-bit sample counter can wrap */
-+		delay = HZ;
-+	} else {
-+		delay = s2mpg1x_meter_refresh_delay(st);
-+	}
-+
-+	schedule_delayed_work(&st->refresh_work, delay);
-+}
-+
-+static void s2mpg1x_meter_resume_work(struct work_struct *work)
-+{
-+	struct s2mpg1x_meter *st = container_of(work, struct s2mpg1x_meter,
-+						resume_work.work);
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (!st->buffered)
-+		return;
-+
-+	st->hw_int_rate = st->int_rate;
-+
-+	if (st->num_energy_slots) {
-+		ret = s2mpg1x_meter_latch(st, true);
-+		if (ret) {
-+			s2mpg1x_meter_stop(st);
-+			dev_err(st->dev,
-+				"failed to latch meter on resume: %d\n", ret);
-+			return;
-+		}
-+	}
-+
-+	WRITE_ONCE(st->running, true);
-+
-+	if (st->num_energy_slots)
-+		schedule_delayed_work(&st->refresh_work,
-+				      s2mpg1x_meter_refresh_delay(st));
-+}
-+
-+static int s2mpg1x_meter_read_single(struct s2mpg1x_meter *st,
-+				     struct iio_chan_spec const *chan, int *val)
-+{
-+	struct s2mpg1x_meter_slot slot = {
-+		.muxsel = chan->type == IIO_VOLTAGE ?
-+			  st->volts[chan->address].muxsel :
-+			  st->rails[chan->address].muxsel,
-+		.lpf_current = chan->type != IIO_POWER,
-+	};
-+	u8 buf[S2MPG1X_METER_LPF_BYTES];
-+	int ret, stop_ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	ret = s2mpg1x_meter_start(st, &slot, 1);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
-+			       buf, sizeof(buf));
-+	if (!ret)
-+		*val = get_unaligned_le24(buf) & S2MPG1X_METER_LPF_MASK;
-+
-+	stop_ret = s2mpg1x_meter_stop(st);
-+
-+	return ret ?: stop_ret;
-+}
-+
-+static int s2mpg1x_meter_read_raw(struct iio_dev *indio_dev,
-+				  struct iio_chan_spec const *chan,
-+				  int *val, int *val2, long mask)
-+{
-+	struct s2mpg1x_meter *st = iio_priv(indio_dev);
-+	const struct s2mpg1x_meter_rail *r = &st->rails[chan->address];
-+	u32 rem;
-+	int ret;
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW: {
-+		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-+		if (IIO_DEV_ACQUIRE_FAILED(claim))
-+			return -EBUSY;
-+
-+		if (chan->type == IIO_ENERGY)
-+			return -EINVAL;
-+
-+		ret = s2mpg1x_meter_read_single(st, chan, val);
-+		return ret ?: IIO_VAL_INT;
-+	}
-+	case IIO_CHAN_INFO_SCALE:
-+		switch (chan->type) {
-+		case IIO_VOLTAGE:
-+			*val = S2MPG1X_METER_VOLTAGE_FS_MV;
-+			*val2 = S2MPG1X_METER_ADC_MAX;
-+			return IIO_VAL_FRACTIONAL;
-+		case IIO_POWER:
-+			*val = div_u64_rem(r->power_lsb_pw, NANO, &rem);
-+			*val2 = rem;
-+			return IIO_VAL_INT_PLUS_NANO;
-+		case IIO_CURRENT:
-+			*val = div_u64_rem(r->current_lsb_pa, NANO, &rem);
-+			*val2 = rem;
-+			return IIO_VAL_INT_PLUS_NANO;
-+		case IIO_ENERGY:
-+			iio_val_s64_decompose(r->power_lsb_pw, val, val2);
-+			return IIO_VAL_DECIMAL64_FEMTO;
-+		default:
-+			return -EINVAL;
-+		}
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		if (s2mpg1x_meter_is_ext_freq(chan)) {
-+			u8 rate = READ_ONCE(st->ext_rate);
-+
-+			*val = s2mpg1x_meter_ext_freqs[rate][0];
-+			*val2 = s2mpg1x_meter_ext_freqs[rate][1];
-+		} else {
-+			u8 rate = READ_ONCE(st->int_rate);
-+
-+			*val = s2mpg1x_meter_int_freqs[rate][0];
-+			*val2 = s2mpg1x_meter_int_freqs[rate][1];
-+		}
-+		return IIO_VAL_INT_PLUS_MICRO;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int s2mpg1x_meter_find_freq(const int table[][2], size_t n,
-+				   int val, int val2)
-+{
-+	for (size_t i = 0; i < n; i++) {
-+		if (table[i][0] == val && table[i][1] == val2)
-+			return i;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int s2mpg1x_meter_write_raw(struct iio_dev *indio_dev,
-+				   struct iio_chan_spec const *chan,
-+				   int val, int val2, long mask)
-+{
-+	struct s2mpg1x_meter *st = iio_priv(indio_dev);
-+	bool ext = s2mpg1x_meter_is_ext_freq(chan);
-+	int idx;
-+
-+	if (mask != IIO_CHAN_INFO_SAMP_FREQ)
-+		return -EINVAL;
-+
-+	if (ext)
-+		idx = s2mpg1x_meter_find_freq(s2mpg1x_meter_ext_freqs,
-+					      ARRAY_SIZE(s2mpg1x_meter_ext_freqs),
-+					      val, val2);
-+	else
-+		idx = s2mpg1x_meter_find_freq(s2mpg1x_meter_int_freqs,
-+					      ARRAY_SIZE(s2mpg1x_meter_int_freqs),
-+					      val, val2);
-+	if (idx < 0)
-+		return idx;
-+
-+	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-+	if (IIO_DEV_ACQUIRE_FAILED(claim))
-+		return -EBUSY;
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (ext)
-+		WRITE_ONCE(st->ext_rate, idx);
-+	else
-+		WRITE_ONCE(st->int_rate, idx);
-+
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_write_raw_get_fmt(struct iio_dev *indio_dev,
-+					   struct iio_chan_spec const *chan,
-+					   long mask)
-+{
-+	if (mask != IIO_CHAN_INFO_SAMP_FREQ)
-+		return -EINVAL;
-+
-+	return IIO_VAL_INT_PLUS_MICRO;
-+}
-+
-+static int s2mpg1x_meter_read_avail(struct iio_dev *indio_dev,
-+				    struct iio_chan_spec const *chan,
-+				    const int **vals, int *type, int *length,
-+				    long mask)
-+{
-+	if (mask != IIO_CHAN_INFO_SAMP_FREQ)
-+		return -EINVAL;
-+
-+	if (s2mpg1x_meter_is_ext_freq(chan)) {
-+		*vals = (const int *)s2mpg1x_meter_ext_freqs;
-+		*length = 2 * ARRAY_SIZE(s2mpg1x_meter_ext_freqs);
-+	} else {
-+		*vals = (const int *)s2mpg1x_meter_int_freqs;
-+		*length = 2 * ARRAY_SIZE(s2mpg1x_meter_int_freqs);
-+	}
-+
-+	*type = IIO_VAL_INT_PLUS_MICRO;
-+	return IIO_AVAIL_LIST;
-+}
-+
-+static int s2mpg1x_meter_read_label(struct iio_dev *indio_dev,
-+				    struct iio_chan_spec const *chan,
-+				    char *label)
-+{
-+	struct s2mpg1x_meter *st = iio_priv(indio_dev);
-+
-+	if (chan->type == IIO_VOLTAGE)
-+		return sysfs_emit(label, "%s\n",
-+				  st->volts[chan->address].label);
-+
-+	return sysfs_emit(label, "%s\n", st->rails[chan->address].label);
-+}
-+
-+/*
-+ * Scan layout, scan_index == channel array index: power of all rails, current
-+ * of all rails, all voltages, energy of all rails, timestamp. Each element of
-+ * a buffer record is aligned to its own size. With all 32-bit elements before
-+ * the 64-bit energy elements, a record has at most one 4-byte gap, before the
-+ * first energy, and up to eight 32-bit values and eight energies fit into
-+ * s2mpg1x_meter::scan.
-+ */
-+static unsigned int s2mpg1x_meter_cur_base(const struct s2mpg1x_meter *st)
-+{
-+	return st->num_rails;
-+}
-+
-+static unsigned int s2mpg1x_meter_volt_base(const struct s2mpg1x_meter *st)
-+{
-+	return 2 * st->num_rails;
-+}
-+
-+static unsigned int s2mpg1x_meter_energy_base(const struct s2mpg1x_meter *st)
-+{
-+	return 2 * st->num_rails + st->num_volts;
-+}
-+
-+/*
-+ * Adds a slot for each rail in @mask that has energy selected or not
-+ * (@energy), and power or current selected or not (@sampled). Returns the new
-+ * number of slots, or -EINVAL.
-+ */
-+static int s2mpg1x_meter_assign_rails(const struct s2mpg1x_meter *st,
-+				      const unsigned long *mask, bool energy,
-+				      bool sampled,
-+				      struct s2mpg1x_meter_slot *slots,
-+				      unsigned int num)
-+{
-+	unsigned int ebase = s2mpg1x_meter_energy_base(st);
-+	unsigned int cbase = s2mpg1x_meter_cur_base(st);
-+
-+	for (unsigned int rail = 0; rail < st->num_rails; rail++) {
-+		bool cur = test_bit(cbase + rail, mask);
-+		bool power = test_bit(rail, mask);
-+
-+		if (test_bit(ebase + rail, mask) != energy ||
-+		    (power || cur) != sampled)
-+			continue;
-+
-+		/* One slot reports either the power or the current of a rail */
-+		if (power && cur)
-+			return -EINVAL;
-+
-+		if (num == S2MPG1X_METER_NUM_SLOTS)
-+			return -EINVAL;
-+
-+		if (slots)
-+			slots[num] = (struct s2mpg1x_meter_slot) {
-+				.muxsel = st->rails[rail].muxsel,
-+				.idx = rail,
-+				.lpf_current = cur,
-+			};
-+		num++;
-+	}
-+
-+	return num;
-+}
-+
-+/*
-+ * Returns the number of slots needed, or -EINVAL. @slots, @first_lpf and
-+ * @num_energy may be NULL. Slot order: rails with energy only, rails with
-+ * energy and power or current, rails with power or current only, voltages.
-+ * The accumulators to read are then in slots [0, *num_energy), and the
-+ * samples in slots [*first_lpf, number of slots).
-+ */
-+static int s2mpg1x_meter_assign_slots(const struct s2mpg1x_meter *st,
-+				      const unsigned long *mask,
-+				      struct s2mpg1x_meter_slot *slots,
-+				      unsigned int *first_lpf,
-+				      unsigned int *num_energy)
-+{
-+	unsigned int vbase = s2mpg1x_meter_volt_base(st);
-+	int num;
-+
-+	num = s2mpg1x_meter_assign_rails(st, mask, true, false, slots, 0);
-+	if (num < 0)
-+		return num;
-+
-+	if (first_lpf)
-+		*first_lpf = num;
-+
-+	num = s2mpg1x_meter_assign_rails(st, mask, true, true, slots, num);
-+	if (num < 0)
-+		return num;
-+
-+	if (num_energy)
-+		*num_energy = num;
-+
-+	num = s2mpg1x_meter_assign_rails(st, mask, false, true, slots, num);
-+	if (num < 0)
-+		return num;
-+
-+	for (unsigned int v = 0; v < st->num_volts; v++) {
-+		if (!test_bit(vbase + v, mask))
-+			continue;
-+
-+		if (num == S2MPG1X_METER_NUM_SLOTS)
-+			return -EINVAL;
-+
-+		if (slots)
-+			slots[num] = (struct s2mpg1x_meter_slot) {
-+				.muxsel = st->volts[v].muxsel,
-+				.idx = v,
-+				.volt = true,
-+				.lpf_current = true,
-+			};
-+		num++;
-+	}
-+
-+	return num;
-+}
-+
-+static bool s2mpg1x_meter_validate_scan_mask(struct iio_dev *indio_dev,
-+					     const unsigned long *mask)
-+{
-+	struct s2mpg1x_meter *st = iio_priv(indio_dev);
-+
-+	return s2mpg1x_meter_assign_slots(st, mask, NULL, NULL, NULL) >= 0;
-+}
-+
-+static int s2mpg1x_meter_update_scan_mode(struct iio_dev *indio_dev,
-+					  const unsigned long *scan_mask)
-+{
-+	struct s2mpg1x_meter_slot slots[S2MPG1X_METER_NUM_SLOTS];
-+	struct s2mpg1x_meter *st = iio_priv(indio_dev);
-+	unsigned int first_lpf, num_energy;
-+	int num;
-+
-+	/* The IIO core does not call validate_scan_mask on compound masks */
-+	num = s2mpg1x_meter_assign_slots(st, scan_mask, slots, &first_lpf,
-+					 &num_energy);
-+	if (num < 0)
-+		return num;
-+
-+	guard(mutex)(&st->lock);
-+
-+	memcpy(st->slots, slots, num * sizeof(*slots));
-+	st->num_energy_slots = num_energy;
-+	st->first_lpf_slot = first_lpf;
-+	st->num_slots = num;
-+
-+	for (unsigned int i = 0; i < st->num_rails; i++)
-+		st->rails[i].slot = -1;
-+
-+	for (unsigned int v = 0; v < st->num_volts; v++)
-+		st->volts[v].slot = -1;
-+
-+	for (unsigned int s = 0; s < st->num_slots; s++) {
-+		const struct s2mpg1x_meter_slot *slot = &st->slots[s];
-+
-+		if (slot->volt)
-+			st->volts[slot->idx].slot = s;
-+		else
-+			st->rails[slot->idx].slot = s;
-+	}
-+
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_fwnode_xlate(struct iio_dev *indio_dev,
-+				      const struct fwnode_reference_args *iiospec)
-+{
-+	enum iio_chan_type type;
-+
-+	if (iiospec->nargs != 2)
-+		return -EINVAL;
-+
-+	switch (iiospec->args[0]) {
-+	case S2MPG10_METER_POWER:
-+		type = IIO_POWER;
-+		break;
-+	case S2MPG10_METER_CURRENT:
-+		type = IIO_CURRENT;
-+		break;
-+	case S2MPG10_METER_ENERGY:
-+		type = IIO_ENERGY;
-+		break;
-+	case S2MPG10_METER_VOLTAGE:
-+		type = IIO_VOLTAGE;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	for (unsigned int i = 0; i < indio_dev->num_channels; i++) {
-+		const struct iio_chan_spec *chan = &indio_dev->channels[i];
-+
-+		if (chan->type == type && chan->channel >= 0 &&
-+		    (u64)chan->channel == iiospec->args[1])
-+			return i;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static const struct iio_info s2mpg1x_meter_iio_info = {
-+	.read_raw = s2mpg1x_meter_read_raw,
-+	.write_raw = s2mpg1x_meter_write_raw,
-+	.write_raw_get_fmt = s2mpg1x_meter_write_raw_get_fmt,
-+	.read_avail = s2mpg1x_meter_read_avail,
-+	.read_label = s2mpg1x_meter_read_label,
-+	.update_scan_mode = s2mpg1x_meter_update_scan_mode,
-+	.fwnode_xlate = s2mpg1x_meter_fwnode_xlate,
-+};
-+
-+static int s2mpg1x_meter_postenable(struct iio_dev *indio_dev)
-+{
-+	struct s2mpg1x_meter *st = iio_priv(indio_dev);
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	ret = s2mpg1x_meter_start(st, st->slots, st->num_slots);
-+	if (ret)
-+		return ret;
-+
-+	if (st->num_energy_slots) {
-+		ret = s2mpg1x_meter_latch(st, true);
-+		if (ret) {
-+			s2mpg1x_meter_stop(st);
-+			return ret;
-+		}
-+
-+		memset(st->energy, 0, sizeof(st->energy));
-+	}
-+
-+	st->buffered = true;
-+	WRITE_ONCE(st->running, true);
-+
-+	if (st->num_energy_slots)
-+		schedule_delayed_work(&st->refresh_work,
-+				      s2mpg1x_meter_refresh_delay(st));
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_predisable(struct iio_dev *indio_dev)
-+{
-+	struct s2mpg1x_meter *st = iio_priv(indio_dev);
-+
-+	cancel_delayed_work_sync(&st->resume_work);
-+	cancel_delayed_work_sync(&st->refresh_work);
-+
-+	guard(mutex)(&st->lock);
-+
-+	st->buffered = false;
-+	WRITE_ONCE(st->running, false);
-+	return s2mpg1x_meter_stop(st);
-+}
-+
-+static const struct iio_buffer_setup_ops s2mpg1x_meter_buffer_ops = {
-+	.postenable = s2mpg1x_meter_postenable,
-+	.predisable = s2mpg1x_meter_predisable,
-+	.validate_scan_mask = s2mpg1x_meter_validate_scan_mask,
-+};
-+
-+static void s2mpg1x_meter_capture_sample(struct s2mpg1x_meter *st,
-+					 struct iio_dev *indio_dev)
-+{
-+	u8 lpf[S2MPG1X_METER_NUM_SLOTS * S2MPG1X_METER_LPF_BYTES];
-+	unsigned int bit, w = 0;
-+	s64 ts;
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (!st->running)
-+		return;
-+
-+	/*
-+	 * Capture right before ASYNC_RD/LPF reads so the timestamp aligns
-+	 * with the accumulator latch without fsleep/bus-read jitter.
-+	 */
-+	ts = iio_get_time_ns(indio_dev);
-+
-+	if (st->num_energy_slots) {
-+		ret = s2mpg1x_meter_latch(st, false);
-+		if (ret) {
-+			dev_err_ratelimited(st->dev,
-+					    "failed to latch accumulators: %d\n",
-+					    ret);
-+			return;
-+		}
-+	}
-+
-+	for (unsigned int slot = st->first_lpf_slot; slot < st->num_slots;
-+	     slot += S2MPG1X_METER_LPF_SLOTS_PER_READ) {
-+		unsigned int n = min(st->num_slots - slot,
-+				     S2MPG1X_METER_LPF_SLOTS_PER_READ);
-+
-+		ret = regmap_bulk_read(st->regmap,
-+				       S2MPG10_METER_LPF_DATA_CH0_1 +
-+				       slot * S2MPG1X_METER_LPF_BYTES,
-+				       &lpf[slot * S2MPG1X_METER_LPF_BYTES],
-+				       n * S2MPG1X_METER_LPF_BYTES);
-+		if (ret) {
-+			dev_err_ratelimited(st->dev,
-+					    "failed to read slot %u: %d\n",
-+					    slot, ret);
-+			return;
-+		}
-+	}
-+
-+	memset(st->scan, 0, sizeof(st->scan));
-+	iio_for_each_active_channel(indio_dev, bit) {
-+		/* Array index == scan_index, see build_channels() */
-+		const struct iio_chan_spec *chan = &indio_dev->channels[bit];
-+		unsigned int slot = chan->type == IIO_VOLTAGE ?
-+				    st->volts[chan->address].slot :
-+				    st->rails[chan->address].slot;
-+
-+		if (chan->type == IIO_ENERGY) {
-+			w = ALIGN(w, sizeof(u64) / sizeof(u32));
-+			memcpy(&st->scan[w], &st->energy[slot], sizeof(u64));
-+			w += sizeof(u64) / sizeof(u32);
-+		} else {
-+			const u8 *p = &lpf[slot * S2MPG1X_METER_LPF_BYTES];
-+
-+			st->scan[w++] = get_unaligned_le24(p) &
-+					S2MPG1X_METER_LPF_MASK;
-+		}
-+	}
-+
-+	iio_push_to_buffers_with_ts(indio_dev, st->scan, sizeof(st->scan), ts);
-+}
-+
-+static irqreturn_t s2mpg1x_meter_trigger_handler(int irq, void *p)
-+{
-+	struct iio_poll_func *pf = p;
-+	struct iio_dev *indio_dev = pf->indio_dev;
-+	struct s2mpg1x_meter *st = iio_priv(indio_dev);
-+
-+	if (READ_ONCE(st->running))
-+		s2mpg1x_meter_capture_sample(st, indio_dev);
-+
-+	iio_trigger_notify_done(indio_dev->trig);
-+	return IRQ_HANDLED;
-+}
-+
-+static int s2mpg1x_meter_find_input_idx(const struct s2mpg1x_meter_info *info,
-+					u32 reg)
-+{
-+	for (unsigned int i = 0; i < info->num_inputs; i++) {
-+		if (info->inputs[i].id == reg)
-+			return i;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int s2mpg1x_meter_init_ext_rail(struct s2mpg1x_meter *st,
-+				       struct fwnode_handle *child,
-+				       struct s2mpg1x_meter_rail *r, u32 reg)
-+{
-+	unsigned int idx = reg - S2MPG10_METER_EXT1;
-+	u64 num_i, num_p, den;
-+	u32 shunt;
-+	int ret;
-+
-+	ret = fwnode_property_read_u32(child, "shunt-resistor-micro-ohms",
-+				       &shunt);
-+	if (ret || !shunt)
-+		return dev_err_probe(st->dev, ret ?: -EINVAL,
-+				     "invalid shunt for channel %#x\n", reg);
-+
-+	num_i = (u64)S2MPG1X_METER_VSHUNT_FS_UV * PICO;
-+	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i,
-+						    (u64)S2MPG1X_METER_ADC_MAX *
-+						    shunt);
-+
-+	num_p = ((u64)S2MPG1X_METER_VSHUNT_FS_UV * S2MPG1X_METER_VBUS_FS_UV *
-+		 MICRO) << S2MPG1X_METER_EXT_POWER_SHIFT;
-+	den = (u64)S2MPG1X_METER_ADC_MAX * S2MPG1X_METER_ADC_MAX * shunt;
-+	r->power_lsb_pw = DIV64_U64_ROUND_CLOSEST(num_p, den);
-+
-+	r->id = reg;
-+	r->muxsel = S2MPG1X_METER_MUXSEL_EXT_FIRST + idx;
-+	r->slot = -1;
-+	r->label = st->info->ext_names[idx];
-+
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_parse_dt(struct s2mpg1x_meter *st)
-+{
-+	struct s2mpg1x_meter_rail ext[S2MPG1X_METER_NUM_EXT] = { };
-+	struct device *dev = st->dev;
-+	u64 seen_int = 0;
-+
-+	st->rails = devm_kzalloc_objs(dev, *st->rails,
-+				      st->info->num_inputs + S2MPG1X_METER_NUM_EXT);
-+	if (!st->rails)
-+		return -ENOMEM;
-+
-+	for (unsigned int i = 0; i < st->info->num_inputs; i++) {
-+		st->rails[i] = (struct s2mpg1x_meter_rail) {
-+			.label = st->info->inputs[i].name,
-+			.current_lsb_pa = st->info->inputs[i].current_lsb_pa,
-+			.power_lsb_pw = st->info->inputs[i].power_lsb_pw,
-+			.id = st->info->inputs[i].id,
-+			.muxsel = st->info->inputs[i].muxsel,
-+			.slot = -1,
-+		};
-+	}
-+	st->num_rails = st->info->num_inputs;
-+
-+	device_for_each_child_node_scoped(dev, child) {
-+		struct s2mpg1x_meter_rail *r;
-+		u32 reg;
-+		int ret;
-+
-+		ret = fwnode_property_read_u32(child, "reg", &reg);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "failed to read channel reg\n");
-+
-+		if (reg >= S2MPG10_METER_EXT1 &&
-+		    reg <= S2MPG10_METER_EXT3) {
-+			unsigned int idx = reg - S2MPG10_METER_EXT1;
-+
-+			r = &ext[idx];
-+			if (r->muxsel)
-+				return dev_err_probe(dev, -EINVAL,
-+						     "duplicate channel %#x\n",
-+						     reg);
-+
-+			ret = s2mpg1x_meter_init_ext_rail(st, child, r, reg);
-+			if (ret)
-+				return ret;
-+		} else {
-+			int idx = s2mpg1x_meter_find_input_idx(st->info, reg);
-+
-+			if (idx < 0)
-+				return dev_err_probe(dev, -EINVAL,
-+						     "invalid input %#x\n",
-+						     reg);
-+
-+			if (seen_int & BIT_ULL(idx))
-+				return dev_err_probe(dev, -EINVAL,
-+						     "duplicate channel %#x\n",
-+						     reg);
-+			seen_int |= BIT_ULL(idx);
-+
-+			r = &st->rails[idx];
-+		}
-+
-+		if (fwnode_property_present(child, "label")) {
-+			ret = fwnode_property_read_string(child, "label",
-+							  &r->label);
-+			if (ret)
-+				return dev_err_probe(dev, ret,
-+						     "invalid label for channel %#x\n",
-+						     reg);
-+		}
-+	}
-+
-+	st->volts[st->num_volts++] = (struct s2mpg1x_meter_volt) {
-+		.label = "vbat",
-+		.muxsel = S2MPG1X_METER_MUXSEL_VBAT,
-+		.channel = S2MPG10_METER_VBAT,
-+		.slot = -1,
-+	};
-+
-+	for (unsigned int i = 0; i < S2MPG1X_METER_NUM_EXT; i++) {
-+		if (!ext[i].muxsel)
-+			continue;
-+
-+		/* VSEN_P is only meaningful with a shunt connected */
-+		st->volts[st->num_volts++] = (struct s2mpg1x_meter_volt) {
-+			.label = ext[i].label,
-+			.muxsel = S2MPG1X_METER_MUXSEL_VSENP_FIRST + i,
-+			.channel = ext[i].id,
-+			.slot = -1,
-+		};
-+		st->rails[st->num_rails++] = ext[i];
-+	}
-+
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_build_channels(struct s2mpg1x_meter *st,
-+					struct iio_dev *indio_dev)
-+{
-+	long lpf_sep = BIT(IIO_CHAN_INFO_RAW) | BIT(IIO_CHAN_INFO_SCALE);
-+	unsigned int ebase = s2mpg1x_meter_energy_base(st);
-+	unsigned int vbase = s2mpg1x_meter_volt_base(st);
-+	unsigned int cbase = s2mpg1x_meter_cur_base(st);
-+	long shared_freq = BIT(IIO_CHAN_INFO_SAMP_FREQ);
-+	struct iio_chan_spec *chans;
-+	unsigned int num_chans;
-+
-+	num_chans = ebase + st->num_rails + 1;
-+	chans = devm_kzalloc_objs(st->dev, *chans, num_chans);
-+	if (!chans)
-+		return -ENOMEM;
-+
-+	/* See s2mpg1x_meter_cur_base() for the layout */
-+	for (unsigned int i = 0; i < st->num_rails; i++) {
-+		const struct s2mpg1x_meter_rail *r = &st->rails[i];
-+		bool ext = r->muxsel >= S2MPG1X_METER_MUXSEL_EXT_FIRST;
-+
-+		chans[i] = (struct iio_chan_spec) {
-+			.type = IIO_POWER,
-+			.indexed = 1,
-+			.channel = r->id,
-+			.address = i,
-+			.scan_index = i,
-+			.scan_type = {
-+				.sign = 'u',
-+				.realbits = 21,
-+				.storagebits = 32,
-+				.endianness = IIO_CPU,
-+			},
-+			.info_mask_separate = lpf_sep,
-+			.info_mask_shared_by_all = shared_freq,
-+			.info_mask_shared_by_all_available = shared_freq,
-+		};
-+
-+		chans[cbase + i] = (struct iio_chan_spec) {
-+			.type = IIO_CURRENT,
-+			.indexed = 1,
-+			.channel = r->id,
-+			.address = i,
-+			.scan_index = cbase + i,
-+			.scan_type = {
-+				.sign = 'u',
-+				.realbits = 12,
-+				.storagebits = 32,
-+				.endianness = IIO_CPU,
-+			},
-+			.info_mask_separate = lpf_sep | (ext ? shared_freq : 0),
-+			.info_mask_separate_available = ext ? shared_freq : 0,
-+			.info_mask_shared_by_all = ext ? 0 : shared_freq,
-+			.info_mask_shared_by_all_available = ext ? 0 : shared_freq,
-+		};
-+
-+		chans[ebase + i] = (struct iio_chan_spec) {
-+			.type = IIO_ENERGY,
-+			.indexed = 1,
-+			.channel = r->id,
-+			.address = i,
-+			.scan_index = ebase + i,
-+			.scan_type = {
-+				.sign = 'u',
-+				.realbits = 64,
-+				.storagebits = 64,
-+				.endianness = IIO_CPU,
-+			},
-+			.info_mask_separate = BIT(IIO_CHAN_INFO_SCALE),
-+			.info_mask_shared_by_all = shared_freq,
-+			.info_mask_shared_by_all_available = shared_freq,
-+		};
-+	}
-+
-+	for (unsigned int v = 0; v < st->num_volts; v++) {
-+		chans[vbase + v] = (struct iio_chan_spec) {
-+			.type = IIO_VOLTAGE,
-+			.indexed = 1,
-+			.channel = st->volts[v].channel,
-+			.address = v,
-+			.scan_index = vbase + v,
-+			.scan_type = {
-+				.sign = 'u',
-+				.realbits = 12,
-+				.storagebits = 32,
-+				.endianness = IIO_CPU,
-+			},
-+			.info_mask_separate = lpf_sep,
-+			.info_mask_shared_by_all = shared_freq,
-+			.info_mask_shared_by_all_available = shared_freq,
-+		};
-+	}
-+
-+	chans[num_chans - 1] = IIO_CHAN_SOFT_TIMESTAMP(num_chans - 1);
-+
-+	indio_dev->channels = chans;
-+	indio_dev->num_channels = num_chans;
-+
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_probe(struct platform_device *pdev)
-+{
-+	const struct s2mpg1x_meter_info *info;
-+	struct device *dev = &pdev->dev;
-+	struct iio_dev *indio_dev;
-+	struct s2mpg1x_meter *st;
-+	struct regmap *regmap;
-+	int ret;
-+
-+	info = device_get_match_data(dev);
-+	if (!info)
-+		return -ENODEV;
-+
-+	regmap = dev_get_regmap(dev->parent, "meter");
-+	if (!regmap)
-+		return dev_err_probe(dev, -ENODEV,
-+				     "failed to get meter regmap\n");
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	st = iio_priv(indio_dev);
-+	st->dev = dev;
-+	st->regmap = regmap;
-+	st->info = info;
-+	st->int_rate = S2MPG1X_METER_INT_RATE_DEFAULT;
-+	st->ext_rate = S2MPG1X_METER_EXT_RATE_DEFAULT;
-+
-+	ret = devm_mutex_init(dev, &st->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = s2mpg1x_meter_parse_dt(st);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(dev, s2mpg1x_meter_stop_action, st);
-+	if (ret)
-+		return ret;
-+
-+	scoped_guard(mutex, &st->lock) {
-+		ret = s2mpg1x_meter_hw_init(st);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "failed to initialize meter\n");
-+	}
-+
-+	ret = devm_delayed_work_autocancel(dev, &st->refresh_work,
-+					   s2mpg1x_meter_refresh_work);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_delayed_work_autocancel(dev, &st->resume_work,
-+					   s2mpg1x_meter_resume_work);
-+	if (ret)
-+		return ret;
-+
-+	ret = s2mpg1x_meter_build_channels(st, indio_dev);
-+	if (ret)
-+		return ret;
-+
-+	indio_dev->name = info->name;
-+	indio_dev->info = &s2mpg1x_meter_iio_info;
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+
-+	ret = devm_iio_triggered_buffer_setup(dev, indio_dev, NULL,
-+					      s2mpg1x_meter_trigger_handler,
-+					      &s2mpg1x_meter_buffer_ops);
-+	if (ret)
-+		return ret;
-+
-+	platform_set_drvdata(pdev, st);
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static int s2mpg1x_meter_restart_async(struct s2mpg1x_meter *st)
-+{
-+	unsigned long settle_us;
-+	int ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	ret = s2mpg1x_meter_enable_hw(st, st->slots, st->num_slots,
-+				      &settle_us);
-+	if (ret)
-+		return ret;
-+
-+	schedule_delayed_work(&st->resume_work,
-+			      usecs_to_jiffies(settle_us) + 1);
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_suspend(struct device *dev)
-+{
-+	struct s2mpg1x_meter *st = dev_get_drvdata(dev);
-+	int ret;
-+
-+	cancel_delayed_work_sync(&st->resume_work);
-+	cancel_delayed_work_sync(&st->refresh_work);
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (!st->buffered)
-+		return 0;
-+
-+	if (st->running) {
-+		if (st->num_energy_slots) {
-+			ret = s2mpg1x_meter_latch(st, false);
-+			if (ret)
-+				dev_warn(dev,
-+					 "failed to latch accumulators on suspend: %d\n",
-+					 ret);
-+		}
-+
-+		WRITE_ONCE(st->running, false);
-+	}
-+
-+	ret = s2mpg1x_meter_stop(st);
-+	if (ret) {
-+		/*
-+		 * s2mpg1x_meter_stop() may have cleared METER_EN before
-+		 * failing; restart the meter if the bus recovers.
-+		 */
-+		s2mpg1x_meter_restart_async(st);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int s2mpg1x_meter_resume(struct device *dev)
-+{
-+	struct s2mpg1x_meter *st = dev_get_drvdata(dev);
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (!st->buffered)
-+		return 0;
-+
-+	ret = s2mpg1x_meter_restart_async(st);
-+	if (ret) {
-+		dev_err(dev, "failed to restart meter on resume: %d\n", ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void s2mpg1x_meter_shutdown(struct platform_device *pdev)
-+{
-+	struct s2mpg1x_meter *st = platform_get_drvdata(pdev);
-+
-+	cancel_delayed_work_sync(&st->resume_work);
-+	cancel_delayed_work_sync(&st->refresh_work);
-+
-+	guard(mutex)(&st->lock);
-+
-+	st->buffered = false;
-+	WRITE_ONCE(st->running, false);
-+	s2mpg1x_meter_stop(st);
-+	s2mpg1x_meter_dsm_trim_restore(st);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(s2mpg1x_meter_pm_ops,
-+				s2mpg1x_meter_suspend, s2mpg1x_meter_resume);
-+
-+static const struct of_device_id s2mpg1x_meter_of_match[] = {
-+	{ .compatible = "samsung,s2mpg10-meter", .data = &s2mpg10_meter_info },
-+	{ .compatible = "samsung,s2mpg11-meter", .data = &s2mpg11_meter_info },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, s2mpg1x_meter_of_match);
-+
-+static struct platform_driver s2mpg1x_meter_driver = {
-+	.driver = {
-+		.name = "s2mpg1x-meter",
-+		.of_match_table = s2mpg1x_meter_of_match,
-+		.pm = pm_sleep_ptr(&s2mpg1x_meter_pm_ops),
-+	},
-+	.probe = s2mpg1x_meter_probe,
-+	.shutdown = s2mpg1x_meter_shutdown,
-+};
-+module_platform_driver(s2mpg1x_meter_driver);
-+
-+MODULE_AUTHOR("André Draszik <andre.draszik@linaro.org>");
-+MODULE_DESCRIPTION("Samsung S2MPG10/S2MPG11 PMIC power meter driver");
-+MODULE_LICENSE("GPL");
+1) Add a new function to rproc_ops called "find_tee_phandle()" or something like
+that.
+2) Allocate your specific function to rproc_ops::find_tee_phandle in
+stm32_rproc.c
+3) Rename rproc_tee_register() to rproc_tee_open_session().
+4) In rproc_add(), if rproc_ops::find_tee_phandle is implemented and a valid
+node is returned, allocate memory for rproc::tee_interface, and call
+rproc_tee_open_session(). 
+5) Rename rproc_tee_unregister() to rproc_tee_close_session().
+6) In rproc_resource_cleanup(), if rproc->tee_interface is valid then call
+rproc_tee_unregister().  I'm also thinking that releasing of the fw image on the
+TEE side should happen in rproc_tee_unregister().
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+There might be more modifications needed but starting with the above should
+help.
 
+> +	ret = rproc_add(rproc);
+> +	if (ret)
+> +		goto del_trproc;
+> +
+> +	return 0;
+> +
+> +del_trproc:
+> +	mutex_lock(&ctx_lock);
+> +	list_del(&trproc->node);
+> +close_tee:
+> +	/* The backend may have been removed while ctx_lock was released */
+> +	if (trproc->session_open &&
+> +	    tee_client_close_session(rproc_tee_ctx.tee_ctx, trproc->session_id))
+> +		dev_err(dev, "tee_client_close_session failed\n");
+> +free_trproc:
+> +	kfree(trproc);
+> +out:
+> +	mutex_unlock(&ctx_lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(rproc_tee_register);
+> +
+> +/**
+> + * rproc_tee_unregister - Unregister a remote processor controlled by the TEE
+> + *                        application.
+> + * @dev: Pointer to client rproc device
+> + * @rproc: Pointer to the struct rproc representing the remote processor
+> + *
+> + * This function unregisters a remote processor previously registered by the
+> + * rproc_tee_register() function.
+> + *
+> + * Return: Returns 0 on success, or an error code on failure
+> + */
+> +int rproc_tee_unregister(struct device *dev, struct rproc *rproc)
+> +{
+> +	struct rproc_tee *trproc;
+> +	int ret = 0;
+> +
+> +	/*
+> +	 * Always unregister the rproc: the caller frees it afterwards. ctx_lock
+> +	 * must not be held, stopping the remote processor calls the TEE ops.
+> +	 */
+> +	rproc_del(rproc);
+> +
+> +	mutex_lock(&ctx_lock);
+> +
+> +	trproc = rproc_to_trproc(rproc);
+> +	if (!trproc) {
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+> +
+> +	/* The backend may have been removed while ctx_lock was released */
+> +	if (trproc->session_open) {
+> +		ret = tee_client_close_session(rproc_tee_ctx.tee_ctx,
+> +					       trproc->session_id);
+> +		if (ret < 0)
+> +			dev_err(dev, "tee_client_close_session failed, err: %d\n",
+> +				ret);
+> +	}
+> +
+> +	list_del(&trproc->node);
+> +	kfree(trproc);
+> +
+> +out_unlock:
+> +	mutex_unlock(&ctx_lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(rproc_tee_unregister);
+> +
+> +static int rproc_tee_ctx_match(struct tee_ioctl_version_data *ver,
+> +			       const void *data)
+> +{
+> +	/* Today we support only OP-TEE; could be extended to other TEEs */
+> +	return ver->impl_id == TEE_IMPL_ID_OPTEE;
+> +}
+> +
+> +static const struct tee_client_device_id rproc_tee_id_table[] = {
+> +	{UUID_INIT(0x80a4c275, 0x0a47, 0x4905, 0x82, 0x85, 0x14, 0x86, 0xa9, 0x77, 0x1a, 0x08)},
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(tee, rproc_tee_id_table);
+> +
+> +static int rproc_tee_probe(struct tee_client_device *tee_dev)
+> +{
+> +	struct device *dev = &tee_dev->dev;
+> +	struct tee_context *tee_ctx;
+> +	int ret;
+> +
+> +	/* Open context with TEE driver */
+> +	tee_ctx = tee_client_open_context(NULL, rproc_tee_ctx_match, NULL, NULL);
+> +	if (IS_ERR(tee_ctx))
+> +		return PTR_ERR(tee_ctx);
+> +
+> +	ret = mutex_lock_interruptible(&ctx_lock);
+> +	if (ret)
+> +		goto close_ctx;
+> +
+> +	rproc_tee_ctx.dev = dev;
+> +	rproc_tee_ctx.tee_ctx = tee_ctx;
+> +
+> +	mutex_unlock(&ctx_lock);
+> +
+> +	return 0;
+> +
+> +close_ctx:
+> +	tee_client_close_context(tee_ctx);
+> +	return ret;
+> +}
+> +
+> +static void rproc_tee_remove(struct tee_client_device *tee_dev)
+> +{
+> +	struct rproc_tee *trproc;
+> +
+> +	mutex_lock(&ctx_lock);
+> +	/*
+> +	 * Remote processors still registered keep their entry, freed by
+> +	 * rproc_tee_unregister(), but their session must be closed before
+> +	 * the TEE context.
+> +	 */
+> +	list_for_each_entry(trproc, &rproc_tee_ctx.rproc_list, node) {
+> +		if (!trproc->session_open)
+> +			continue;
+> +		tee_client_close_session(rproc_tee_ctx.tee_ctx, trproc->session_id);
+> +		trproc->session_open = false;
+> +	}
+> +	rproc_tee_ctx.dev = NULL;
+> +	tee_client_close_context(rproc_tee_ctx.tee_ctx);
+> +	rproc_tee_ctx.tee_ctx = NULL;
+> +	mutex_unlock(&ctx_lock);
+> +}
+> +
+> +static struct tee_client_driver rproc_tee_fw_driver = {
+> +	.id_table	= rproc_tee_id_table,
+> +	.probe		= rproc_tee_probe,
+> +	.remove		= rproc_tee_remove,
+> +	.driver		= {
+> +		.name		= KBUILD_MODNAME,
+> +	},
+> +};
+> +
+> +module_tee_client_driver(rproc_tee_fw_driver);
+> +
+> +MODULE_DESCRIPTION("remote processor TEE module");
+> +MODULE_LICENSE("GPL");
+> diff --git a/include/linux/remoteproc_tee.h b/include/linux/remoteproc_tee.h
+> new file mode 100644
+> index 000000000000..4d8e7df8f15e
+> --- /dev/null
+> +++ b/include/linux/remoteproc_tee.h
+> @@ -0,0 +1,88 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +/*
+> + * Copyright(c) 2025 STMicroelectronics
+> + */
+> +
+> +#ifndef REMOTEPROC_TEE_H
+> +#define REMOTEPROC_TEE_H
+> +
+> +#include <linux/tee_drv.h>
+> +#include <linux/firmware.h>
+> +#include <linux/remoteproc.h>
+> +
+> +#if IS_ENABLED(CONFIG_REMOTEPROC_TEE)
+> +
+> +int rproc_tee_register(struct device *dev, struct rproc *rproc,
+> +		       const struct of_phandle_args *tee_phandle);
+> +int rproc_tee_unregister(struct device *dev, struct rproc *rproc);
+> +int rproc_tee_parse_fw(struct rproc *rproc, const struct firmware *fw);
+> +int rproc_tee_load_fw(struct rproc *rproc, const struct firmware *fw);
+> +void rproc_tee_release_fw(struct rproc *rproc);
+> +struct resource_table *rproc_tee_find_loaded_rsc_table(struct rproc *rproc,
+> +						       const struct firmware *fw);
+> +int rproc_tee_start(struct rproc *rproc);
+> +int rproc_tee_stop(struct rproc *rproc);
+> +#else
+> +
+> +static inline int rproc_tee_register(struct device *dev, struct rproc *rproc,
+> +				     const struct of_phandle_args *tee_phandle)
+> +{
+> +	return -ENODEV;
+> +}
+> +
+> +static inline int rproc_tee_parse_fw(struct rproc *rproc, const struct firmware *fw)
+> +{
+> +	/* This shouldn't be possible */
+> +	WARN_ON(1);
+> +
+> +	return 0;
+> +}
+> +
+> +static inline int rproc_tee_unregister(struct device *dev, struct rproc *rproc)
+> +{
+> +	/* This shouldn't be possible */
+> +	WARN_ON(1);
+> +
+> +	return 0;
+> +}
+> +
+> +static inline int rproc_tee_load_fw(struct rproc *rproc, const struct firmware *fw)
+> +{
+> +	/* This shouldn't be possible */
+> +	WARN_ON(1);
+> +
+> +	return 0;
+> +}
+> +
+> +static inline int rproc_tee_start(struct rproc *rproc)
+> +{
+> +	/* This shouldn't be possible */
+> +	WARN_ON(1);
+> +
+> +	return 0;
+> +}
+> +
+> +static inline int rproc_tee_stop(struct rproc *rproc)
+> +{
+> +	/* This shouldn't be possible */
+> +	WARN_ON(1);
+> +
+> +	return 0;
+> +}
+> +
+> +static inline void rproc_tee_release_fw(struct rproc *rproc)
+> +{
+> +	/* This shouldn't be possible */
+> +	WARN_ON(1);
+> +}
+> +
+> +static inline struct resource_table *
+> +rproc_tee_find_loaded_rsc_table(struct rproc *rproc, const struct firmware *fw)
+> +{
+> +	/* This shouldn't be possible */
+> +	WARN_ON(1);
+> +
+> +	return NULL;
+> +}
+> +#endif /* CONFIG_REMOTEPROC_TEE */
+> +#endif /* REMOTEPROC_TEE_H */
+> 
+> -- 
+> 2.43.0
+> 
 
