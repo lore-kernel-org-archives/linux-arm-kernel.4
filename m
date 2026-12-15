@@ -2,161 +2,155 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD83606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 05:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4CF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 05:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ihFmNAUt;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RYkEgvLm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZV9XSPt7;
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=X0R4eNey
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=; b=ihFmNAUtYpz0UpUZ+P69951vSB
-	ETHfkXa0USaDksQmJi7y+Xy2YJiH3fblQb9NUVb4HohYdp1TkaFVKiUHONtl//cg7G2PMlc5ovs40
-	RJfpG79xfSEAl1DUHZFBzj5y8qOfd50eZgZU6dP8HL0cj59lrZTI38jA2Oh8MFy0Fov7B+ng/HrdR
-	8WqOBD3mnPFAMqs5ABcX2t4raa5cV0Z/ZWDHzibMNciC6wyeKR/oCgG4VWZpDNPb0BK5VV+10fQnM
-	iEKWv9axdQnTkdZruVWmp2uiAnly1l9KGZbUhHnDSG8V7A6pcpH+tO3jAZvFefC/vvGGZGL3Qa/cl
-	adylCTqA==;
+	bh=2R0LkMDyJ1TrUKQRbAmdNZ0Sx1vBCf+2pVgUOl2uxLk=; b=ZV9XSPt7geF9ZAV0oDaaLCetqZ
+	hWHpcniqiNlECtSZx6Hhhx9fCohNulOSFQLfQn0mWeuREggfBWc7Heq9rTyVcWPOqAefFBj/9ILNQ
+	c0XJ6Z2KK9qQ0GNsj/G4ELNQXto8/HPMYiD/fh6Cuu7ANJjVWqg+MHAtcm4gdab63JP02FfVSEYH+
+	MRHFC9TkjujpUknIIVnFcV5IpBbKGLeqx9T1u34RqSq1I0YWKZtL2HhBUxcxXl1lNEUkmyNLeDk9I
+	y9/uYGj/5kF1aY+GtLtKgEyMa9dmeAuwibMPRe9lCj3NaMFQO4L/VdQRmMn02EqM83Cz9OXWSN0Ri
+	Yn/F3fMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKxW-00000009eeC-0Nzj;
-	Tue, 15 Dec 2026 05:20:18 +0000
-Received: from mail-westus3azlp170100009.outbound.protection.outlook.com ([2a01:111:f403:c107::9] helo=PH7PR06CU001.outbound.protection.outlook.com)
+	id 1xdKyi-00000009eqV-0ufk;
+	Tue, 15 Dec 2026 05:21:32 +0000
+Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKxS-00000009edb-3ca5
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 05:20:16 +0000
+	id 1xdKye-00000009ep9-3HKk;
+	Tue, 15 Dec 2026 05:21:30 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VJg5AwrWdKd4q4QS1apJtPmN4FqYaWp8fhTcjEGVRei9cq9tLqRihZpYzn6wzfuE40b63S3NAMHsaSwcsCPRVsmnfyKaYGMu5E3z9IDb7/iKru3RYjKAvaj92I/7/gwb31zbGW20beHg63l0NEqVT/AEsC6uU4aVU1MGxmHzvWC961duDor+S01UOV6ixnrVjwxTwUTsaGv8O2Jy3E0HBmwyQFyQVdXhKigbIOtctsrqpdwzHuJRX1BUbJbUxB2tME09aLp4Iyv07m0z+KZc7WNPC93hpAN0zUY4R9Q0O6aJkxtue+lXbNmpIQtMPx8oEeuVL0Dnm8+lUA8+I2c/Iw==
+ b=JV/Kum+2+RHoePxc/9v98uizYyeQKYdURS5mXtzWMm5JfShZ9ldv1T/3Dfrtg9av5r3lmy9r5woEPBsTOvnuiALkTpuxOCAC4nc8782ifIhWXxlu/EE5WGgKxCut4ph3Pu8jxSsxusm3lg53wdDO/d20dD/PyfWezYBwBCSi50ZnaZDVDgovUBsp6a8dENrTCfdodmH/vf140lXnXB7p6VfZg1MR9+ayaecOU61Mlt6h9Q2gjg86AAKIjCvzCQ1qOgNdAG9+ISg+Lt/w5wVGTelzgr+KU6sSfkkk2MgZTSD9M24fY70jBDU48/2n+ziGW8uCsE29dDbOcVWL2i94fA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=;
- b=DeKna4chQPJMF5vPSZiyhAnp5SfLDEbsNVe2nrZa/TWPfS7eduBbuJSBG09635gsFvJlajSChTJUF1OArlagZIrX0OOCGN+rNcbtnV3wfgCpq1biIM3o5usK4Uvx4iukNw6HxU8idwkdjdA5kSWGDg7mHiUAHieG/9Gdhpkn553I8BCIIypJVPChsja4gtG0UMajRb4mq9ezteWyYDQUBuzFGWEc2FN/bw9g4ePDQzWI7l1TeixwoF5QUetwK2OJ2KfHGccUFkeqKnOenY2vfQmyjhv7CwdXXCUbmhxluYvXq8IBELPwengbLXZLg94829mVuCF5+Dky+y8ySuDP+g==
+ bh=2R0LkMDyJ1TrUKQRbAmdNZ0Sx1vBCf+2pVgUOl2uxLk=;
+ b=Orh8nd3Y7YyfTr/mU0pWcLfZi5BF2eiI1RvCmpXLRI9oPZ3TBLIVfWuuo5OM4aAxvPHXbnEWWPwC+S/MoR2tt353N1nBQkLQPBz78wrKeAj1WvPWvnl7ZU6FfiNnk0w/EkM3iodl82/5lz6UrvGyLNVF9GaEnfl33PgSYWSZDNTfWDdHfi/SpNJiYW/PRNhEJf4shQTH7q8EHKQnD7aCt8WIeeyzu0mumoZ7bkhS2pm/CKxM7Imt21SvxMaUV75p74AjPOVPS1OOVCPel8qe/ZAUWO9Q0i+1jU132EKmE5vA1Myy1h+Kpfz4cPmWmaNlXTJ9qi1ly0e/NwgbBPHWcQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=;
- b=RYkEgvLmz/yIJWMM+C7030+A5yod5frk7Mtgf5XlEbzGYMQoSmAIutY9qABRaBM4WiGMO35YjSX5eNxaTimMNp7GU2IumexMGWqyeOCGQ7gtpRXBJbRY64mjbfio3y5kqYG5mFZAuVb8SXksRv+AgTmFGq7+1iE7XUumPP9t2Y0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by SA6PPFB5FE90D78.namprd12.prod.outlook.com
- (2603:10b6:80f:fc04::fc7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 05:20:09 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 05:20:09 +0000
-Message-ID: <47abf12a-5aab-4125-a803-91a00e48187a@amd.com>
-Date: Tue, 15 Dec 2026 16:19:57 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 13/18] PCI/TSM: Add helpers to look up and reference a
- device's TSM
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-14-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261125081121.379481-14-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0025.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:202::10) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+ bh=2R0LkMDyJ1TrUKQRbAmdNZ0Sx1vBCf+2pVgUOl2uxLk=;
+ b=X0R4eNeyIcjOGP5/NTzrGz3IlKcLroKRMUK+c0vWEt67BrEK8eMc7Lt7O0/d7XL47dwi37DjmgV4g+XbMWbRCCq6Vbl4vgZgQrTwzw5gw+tw3BxaGtlOU9AuNHJb3HSKOoawkXF0alnemB0x+a90f6rKqopM1NQV91qaPfHIW46SxLJyERYB8u+tlJ9n0W971+gWJza1OQrj3WpAP+buhT7ed4FuUnTAaMAGKRPstq7HN5vx5jChhoL4axCdAAi//pB5nT4F168NTmG7aH0l7Vma8xbGV2lDiAgVYulmvz5C0terx2QWkO+WLNMGa6Rwy7TCopM71SbyKS8jLE38MQ==
+Received: from KUXPR03MB9689.apcprd03.prod.outlook.com (2603:1096:d10:5b::12)
+ by KU4PR03MB9832.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 05:21:19 +0000
+Received: from KUXPR03MB9689.apcprd03.prod.outlook.com
+ ([fe80::dd25:455d:8d52:bc12]) by KUXPR03MB9689.apcprd03.prod.outlook.com
+ ([fe80::dd25:455d:8d52:bc12%3]) with mapi id 15.21.0709.005; Tue, 15 Dec 2026
+ 05:21:19 +0000
+From: Zelong Dong <Zelong.Dong@amlogic.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+CC: Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
+	<khilman@baylibre.com>, Rob Herring <robh@kernel.org>, Martin Blumenstingl
+	<martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-amlogic@lists.infradead.org"
+	<linux-amlogic@lists.infradead.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-can@vger.kernel.org"
+	<linux-can@vger.kernel.org>
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Thread-Topic: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Thread-Index: AQHdht/DG8QuAGUweEi60Qj00apqZLdTkCSAgAD0egCAAAGGgIAABvWAgAAHlgCAAQAlgIAAjXGAgAFSAACAAAdfgIAGHqQA
+Date: Tue, 15 Dec 2026 05:21:18 +0000
+Message-ID: <28c1746b-b57a-4bde-a45c-44e3751ceb08@amlogic.com>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-3-zelong.dong@amlogic.com>
+ <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
+ <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+ <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
+ <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
+ <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
+ <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
+ <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
+ <8b53db4f-678d-48c4-8740-6dd627833bbd@amlogic.com>
+ <20261211-amphibian-giga-bloodhound-2f73c8-mkl@pengutronix.de>
+In-Reply-To: <20261211-amphibian-giga-bloodhound-2f73c8-mkl@pengutronix.de>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ms-traffictypediagnostic: KUXPR03MB9689:EE_|KU4PR03MB9832:EE_
+x-ms-publictraffictype: Email
+client-request-id: 8bdbbff9-e8bf-444c-a806-120ecec5b92f
+request-id: 9413dbec-3af6-42fa-33ee-08df5a6b3fec
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|11063799006|56012099006|4143699003|22082099003|18002099003|261022105027099003|261028144727099003|261009223027099003|261026121527099003|261026140227099003|10067099003;
+x-microsoft-antispam-message-info: K6H3DtUwD/oUGhlAzZIPc/OJrdgD12M6I4lKM07/nNnvRx2Da9jBC/DNbLqL3ppTjdc8Uzs4JZm37rsajeLMXjhUw0X0kKuhzqyGngptAd7VWRrcJBpW2NpqcJgwNX2OXyBGw8vfZmPNgOQeA1fYdf2BVVUlSWQG6rP0Rh1xDzWCMxsxAdfu5mKkxB5+A/PJwofNngxbLrxJlc8Xfvo458u64Al5i0JF1rFjbKCkMYEFW7/RuHefhcBFCMrbpbQrhjav2nNSBRNXvh/bn5zAs4CbC0pOy7ZD7lifPPJvuqazk3HyP+Sls0QUDWWUcZTaUNGPThUfheDUQWltZS8g004Ow+/vMClQneVA+kn8kPDzLVtvODFRXxk5+p0cPg8qbbwcmZKuXtppKHoC3VxZAzKxOokvchfBRFDhurrLWWHt3EsDS1R7UQvlaapdc1cpI8Ts46yZDYYTNIhoy2ujkC3DkNcrFeVBtKwUcARyWKiRuEzZKaZlPo/+OcCnb8UPdSNXG0TzLcTzhMLe8UPuF53FCgYtQftjj5bNYxbjplbF5qjMNAc0MCzB7GQHXUs5CuJVMwFwF5ghE5Gr+A1mBHKfqHJ7bkrWsVLdUYre3DmDHXul0zLDaTTuS5X4MxSkJBvKZRQp/Jkvx0M73hVtqi3XCjvjDulEVn0kH10AKi0=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(11063799006)(56012099006)(4143699003)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(261009223027099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?SVNIbkgybFhUMFR3bXNRM2htUUpuSWxzYlRaWUpYVFFaQ0kzeXNnZFZ1N21j?=
+ =?utf-8?B?cGZFNEhqVU1yRnhZS1NFT0c1bUlNMkltNXB1M1NSSjI4K05iRExqdVZva1NQ?=
+ =?utf-8?B?SGFWV3dLRFJhaksyK1lkaGRGZE9BN0pwWTZwRDdVVFFBZTQ2RDkxc0dQb3Aw?=
+ =?utf-8?B?R2I5U2RZd1F4eWZBS0VuRURUSDFHaE5NN3FQYjFzaVR4MWZ4V2RzazRtY29C?=
+ =?utf-8?B?TSsxdDh4VUtuQ0NZVG5ES1AxUHhGdmRUTjl2dGdCZ0NVWVc4enE0bGxOY0xw?=
+ =?utf-8?B?MTlnUys4RVpkaVNkNlNobXR1L1ZEVVZHdTdWRllwamprcWY0QnRBZ3B2ZWlZ?=
+ =?utf-8?B?ZC9IRytlQVIxRldpTU10SmJKTlpiZ2xoZVBXVlgrZG5mZU5NbS9VRzNIa0NX?=
+ =?utf-8?B?TzVEaThoMHBvS25YTTQ2c2RNTW5jNkxCeDkxd3h5RHpOTmsxVTFpeTk0Mk9B?=
+ =?utf-8?B?SnNJTVh2V2NMcHlCaTducFg5N0crakRINGhMWFdrcVl4N2VNVVdzQUVaR1dV?=
+ =?utf-8?B?RVBGYjhsbjhlOHB6Uy81aFVvQlBkZmtQUUQvbmlDMUs2dm8wV3hiSHgwMTZ1?=
+ =?utf-8?B?SWNDQTNpK0xaRmRmb0QzTWFEWVZMNEJjbVc4WmVMbjZDU1J0VitxL2U3NmxK?=
+ =?utf-8?B?WkNSNWl1UWF4WVZVNXEvN05qbE16RWFwY2x5YmlnZDdMZnJZOEtDN2JvZFJB?=
+ =?utf-8?B?QXptRUZlWXNSVWhZa0dvNFNOMUVnZ0ZhbXFqc3RoRVZlSC9SSExzOWFTM2ha?=
+ =?utf-8?B?ZWM2bm9yN0o4UFlFMlgrNFI3S3Y0WGxobUtoaGZuVGY2a01xSk1MTEU3VTJv?=
+ =?utf-8?B?a2xhZGZzZ1BueVd6eitBYjVWWW13SU5BTmZnbDVXak9oTTdDcUV2RVpDOUJJ?=
+ =?utf-8?B?SHl6bjZxTFp6MVhMVDJ3eDN1TmhmS2JISnpRbUZ6YUkxZU1hbVdFV0h0QkxN?=
+ =?utf-8?B?M2ZmbkJrSjJSQ3Q1b0dWbnFmQTZNQmVlcHJUOXlaVVhDbUx2NHdUSnZBZE1s?=
+ =?utf-8?B?T010cUdGeER3eEp5cDZ4dkUrd0VSUXY0aG9ZVUZTQUNSOEJaVTN6NHdDM1Zq?=
+ =?utf-8?B?RXJqTmova3lJMjV2NmR2UjhORnZmZUxYL3ZSam4xRW1oQ1JjOWdGSzNyRlVE?=
+ =?utf-8?B?L05aTG5iazF1NWIrV0VaZkNLQUtybXNWRzhmc0JkYTQxVXR0UjFsa0Jsczlq?=
+ =?utf-8?B?d3dwcFkrRDZGWW1BcXNGdjFDT0NKVWJyOWJUWitQZUY5enpGcnJLejNoTi9s?=
+ =?utf-8?B?Q05UWXRJOWNTR3h5Mi9TdE5EdFpNajZ0Sll6MklmSUtGRDk5NHBrWStnTy9t?=
+ =?utf-8?B?azRyQTVsSHB3aGxmbERlS1N6RGdDb1hWZEZqTndnYXoyRkoyNkduY0h4bVNV?=
+ =?utf-8?B?Kzg0N1c0eFVhZ0drM3dqTTJNdEE4QzZmajZFMCsrMFVlNldFQXJNSFJzTDI1?=
+ =?utf-8?B?OERTcGY1SlU1UkJYVDlpbFhUQW16aFhRZW1TNUMycm5TMVhmK2QxUnF3UE1r?=
+ =?utf-8?B?YmVBU1k5OVFoNCtGbUVVM29YWk5JNTFxM3J6c0VIc3hTeHhXQ3A1S1Jwa3M1?=
+ =?utf-8?B?amRHTlNNbHJtWVE4T3l3ZWdEZzd4OFd4cWg3TXY4RFBWckE2SmZ4T3NvYzlT?=
+ =?utf-8?B?aExYTmt6SHF0VHZZYVlLM1pWMy9xYitGMkVQcndZNnd3OU1mcDkzMzExR042?=
+ =?utf-8?B?dWF5ajB3TWNhVG9EMXNhalFLN1M0NU5rOTh2dHFkRXF2amdqZGlvZ1dkeFRT?=
+ =?utf-8?B?UjlkTHhTWmRqUXJFcnFFMWIxWkE4cmwrRmZwNkxGaXB5Vnl1a0ExZmJDNTVT?=
+ =?utf-8?B?blBMVVVZQkNjbFk3dDhBR1FXbzExb1FQRXVSYUw4QzcwWWlab3h3anMvOUlW?=
+ =?utf-8?B?aU91ZVdHdXdWTmpGanlLdVQyUUY3dFhjVnFjSU1kbk1JakI2QWhKUi9mbnQx?=
+ =?utf-8?B?TEhxcnRlV3NYc0R5cjhQOTRwckovbXNYcVpFQ21sUGNjVVdqWkR4QTQ2aC9Q?=
+ =?utf-8?B?d0NMMkVDNmpCUWQxL1FGbFJWMUNMdmlnbytvNVR2dUE3Q0lSNHJJZG5adHAr?=
+ =?utf-8?B?QkZjWDNNMXdEZ3ZndGN0VEcwUFE2Z1RyOVIrb1Q1cHhhcnNlUDZFSnpqbWNh?=
+ =?utf-8?B?T0IrcnpDbzc5TW05dkxTVC9JYjZBNnNmdmsrMFByOE9Gb3NTQlZEbkxEK1Uw?=
+ =?utf-8?B?eHI2MzhRV2ZyRnJWN1hqemRlK3I5cEZZczlFT3JTOGVCdWpXYjk5R2kwbm1j?=
+ =?utf-8?B?MkFPblBZMWl6ODhRU1pXckJSc255L0oxM28rUkNvdzVWa0FEMU1KQ0ltMmtv?=
+ =?utf-8?B?Tit6dE1BRytRNEU5OStnYmlHQTNJckJkbGw0cTNqTFFzYXgyQmZmUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <27B6BA379A80164D8B97C62D4B01F81D@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|SA6PPFB5FE90D78:EE_
-X-MS-Office365-Filtering-Correlation-Id: db926650-d2e5-4d65-7b59-08df5a6b1621
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|18002099003|22082099003|10067099003|261026121527099003|261009223027099003|261102130727099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|261022075727099003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: JIfsi1XHNUtfrTEN61InXV1yT1Bw6Eg7q9+QnfMWnNR8Yx/Qryyw4czp49KkEO+TX359pvY2knIlB13ZfUMtM2TWr+svu19L1JMNh/hEF8X7lbV9Bf7LGL4pL27OSwpTGomx8rzhXO1qVocBebijBgL5yFhiEYEty4Zm3Ioold9PMeZe4BAjFGcxDIM5pdSXU7icSfWUAGb1B9S1CXz9EWCzqXQyg9P1sfy3T+deR+7lDw2c53IaT4SqRJv0WWm/H6WzWJC8eYAoNtIVUSmpLX2Oqf6ial83a7S8X2FaSc5TL6Lfr8oB9T8UEYMwIE9Ez16F2G54GFa/mtbiI7QqZ0PFhIjxesMaDHFw+C2TMjzoQUrY2FYc/4Berr9OFbB0G0dWkhUe+1MvFY+dYYbQAdfjNipx+eq14dQy47aCdrHDIWz26omSOSTwfq1sDZ9krOpUQv1yNukSKBRHOYydz/rgf8qxQaCWBfPOj6DJqoFEuPXdHFGJ71dD2rkHxHfHPjicI0Xsr9oFdq1o07bZrGonB4xb1IveBswAk10fXwFjDLkWUU81ThamVvAgg8rA5MsN/pZvJIt09fGX9Pg/jpp6RJ6CAKTdlIBKd2D80XNxwT/P7Op/PUEDU/XZIt6XWc/YxymvbxQn5k5JODu96QX2YieQt4zZoN0KF8Se3FE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(18002099003)(22082099003)(10067099003)(261026121527099003)(261009223027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261022075727099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?K0JGbE9ub3EzZStpUHZGSDdXdDV1anpoYTJYaVBKVDNPR1J2bnV0SSt6Z1h1?=
- =?utf-8?B?Ui9kVkc3U3J4dktrWHdMb1c5aU5jY3RqVVNQOGRubkdPTGZtSWRreWxnQTdv?=
- =?utf-8?B?TXcyT2UvYmliY3JqQ0l0UEY2cVFqcTB6MnIrU0dkeldSeUtLTE81MlZ3Z0Uz?=
- =?utf-8?B?aCtOeUxJdDhaVE1TYkdER1lRSU1jYmFTUWpCbEhiWnpkQ0tOTDJ0K0Jla3Jz?=
- =?utf-8?B?QjBjMFFOR281dWUzKzhTTllNamRWU3NMa2RCK0RXcGNCNTJVMWpLa1N1cXR2?=
- =?utf-8?B?NG1WS0JtTmdNb3ZGV2hYc1k2Sk02TlhxQWFreDU5SFYrTWpkWWRXZXNabWhx?=
- =?utf-8?B?cDA2MFQ0S2svMGhGS2F2Y3JER3NNaXU0ZlYvakpIWkMwOUM5LzFLTW9xY2Nv?=
- =?utf-8?B?d2txdC9WMmo1a2tqTWg0dDl6M3N6MkN3bFU3TUNUd2tHZTZKMXhPOHQyK2Q2?=
- =?utf-8?B?d3QxS0pFVEo3ZkVZMnZOSHQ4bFJuQzVMU1dHeG5ZK09KdVRIaHB6dTVXajVr?=
- =?utf-8?B?VnVxYWN4bUtHbVJyc3VIbU8ycmdLanE4OTVxUFltYzI5ZkYzVGpPckhLWDNq?=
- =?utf-8?B?REdKdnNrbDRmWnkzNVh0ZlBrZjdLZGpGMDVsMTNmb09nRXZhMUpjeGs4SHlI?=
- =?utf-8?B?SXVxTGVVbEo4UkE5VXpvZ216c0pnMHYrSFBnWUk1MlJMOG95WFFtUUVGQytV?=
- =?utf-8?B?MEJvVld3MEdyUFJESGx0c2ErOHpnU1d5aWRzUzRLd3o2ckk4cHc3RjBBNGFy?=
- =?utf-8?B?a0xSS3Q4NCtJZ3cyalE4RTI2MEYyK3VsVXdwS3MxYUw3bVNRWGtFMEo2Z3VH?=
- =?utf-8?B?V1Y5Qmpvcys4bGs2R0VxVWY1VkxicVE2NkVSTm9FWE1pbzNhaEhWY2Z2M1Rm?=
- =?utf-8?B?RURsTE1EZkZ1dVg3Z2ZGZStsdy9BcnB5SGtxVHA3UDFSelRQdjJucUx4OHRp?=
- =?utf-8?B?U0t1akN4R1ZUb0RVNTkwanNoMHZrOXViNzZrdEZneW5Fc2Y3YzV2dkNpSmpz?=
- =?utf-8?B?Qlo5REx6SmVrRUk1NnBUbmIwQW1ETUpoamNiMElGSEpNMW5jNHl4bjdPNno2?=
- =?utf-8?B?NGo3Z29BN0lQUTZoV29CRk5iR0l1QUY4Qjlza2EwVjlJdWgxUUxMdVVPN0M1?=
- =?utf-8?B?S2xRWkxPRXBnNUovZnpuRHhFV0lvV1ZzWmZxTjg3YSs0M3NxQVp0Si9sNkh6?=
- =?utf-8?B?YXdMZnJ3ZVVEMUtlRVhFYVZKQ3BudG5LZUNvZ3FHNVlRSTRoS2pWTVMwWDh4?=
- =?utf-8?B?RXFFcFc0ajNuWHdoczBaYXZ4aVFjRnF4UElFZlBzT2ZhYnJFS3hHYVJJVEZE?=
- =?utf-8?B?K2lWa0l2dTU5Y0hyWG1DOGc5akZjMnVBK2dWSGpmMjdVcGFvcGZENlZMSTJR?=
- =?utf-8?B?aGVQSFNPYzB1cXRacHp3R1NJaDZWV2xkeG9ZODJqYk5iWjVIaDlHaEt2MEVD?=
- =?utf-8?B?cFZMcWdhVTRTYWtGUmFaRXY2UnQxNTdSSnEyampZU3ZJRHRIT3hTZDVzaDVy?=
- =?utf-8?B?cEdLYUVPSmVUVGtpWWFVM2ltaWEyTDN2cTU3VE8wM3MxZlVEQnJPbHBOWnlw?=
- =?utf-8?B?ajUvUXRWK2pnZjN1UkxyMkpmb0RSS1FKbys2ZzJHK0pHd00xd2tvcVBFR0o5?=
- =?utf-8?B?aXM1TFNQSkQwalVhTy9vZTRsNjJNVW0vTUYxWndBNnVtRjJ5THV2WVBUemI5?=
- =?utf-8?B?WG1sMVdwU3BSYWVnS2N2R1dXcmZkdEhabGsyOHNMMTYxWXluZkdjaFZvcFcx?=
- =?utf-8?B?bVFYanpJWjF5cUdZVk1oVUZ5NUdBdlVjbHd0cmJWUkNtVHpSVDB3cnlWN1dT?=
- =?utf-8?B?L1pPQlNYSVRyb2JXNG9vZU1OVXMzaVdjZTZqR3dISXg3YWtTSlZXblZKc0xD?=
- =?utf-8?B?SmdiYVl2YzgrZXlMVHRUejhVbERhemlqZWpPQmZ6OG1PQit3Z0ZJWmxTbmYv?=
- =?utf-8?B?UklSNGxiRHpRdjFlSHpqdFNkT1BtNHIwSGJ5aHZVcXYrR1RMUUp0ZnY3QzhN?=
- =?utf-8?B?N1dXRTg4NnlIUjRtSm51d0dhMUt1NGNMMnY0a3YyNjBlVmd6WmZza1V4elFP?=
- =?utf-8?B?eVZ5VUVzTWRrMEZoMTRsZy80bUhFaThnZjJucHpNOUw0ZGFCb042OXh2VTMx?=
- =?utf-8?B?QSt1dTlGMFZDckR3MjViM1lRZGRpdVB0QXRKT3dXZG1XZXBnempkckxmaWlQ?=
- =?utf-8?B?R3hkbWdrYStLU2pXWXlTYVkvNWMwWjVjUjd6STRjTzJ0OHdpSjFwZGY4UmxW?=
- =?utf-8?B?bjB6bk9Zb3pONk51dG56Wkh6eWdyV3pHeFdzY3dVMEo0US9RVWVpd0xESU9j?=
- =?utf-8?B?dTZ5VCtGK3JRaXVGTUg4azJJQ01ldXZYU2RCSkRDWTh6c3MydzV3Zz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: db926650-d2e5-4d65-7b59-08df5a6b1621
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-OriginatorOrg: amlogic.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 05:20:09.0801
+X-MS-Exchange-CrossTenant-AuthSource: KUXPR03MB9689.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9413dbec-3af6-42fa-33ee-08df5a6b3fec
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 05:21:18.9913
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YjwqUf0Y7EhTzV45QGYx/6gffEu6Jp6ZTJKZu6Um8l7kVkgEHuFnZC91CNPOoxUV/oJgLmK3vVovjroPf/5YQA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA6PPFB5FE90D78
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: TDaZrNq6Z3NZQFk2Cdn2GxD8nkf2accbNbcLyBQA1vBG4bBCGsJ89IWKMB7VNkHGbMSm0q+Wm/JK9xnT7dh3LA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KU4PR03MB9832
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_212015_002195_694BB98D 
-X-CRM114-Status: GOOD (  30.51  )
-X-Spam-Score: -3.7 (---)
+X-CRM114-CacheID: sfid-20261214_212128_835224_E9874FF9 
+X-CRM114-Status: GOOD (  19.60  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -167,219 +161,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
-> Add tsm_get_device() to find and reference the TSM attached to a device,
-> using pci_tsm_get_device() for PCI devices. Resolve the PCI association
-> under pci_tsm_rwsem and acquire TSM device and backend module
-> references. Return NULL when no TSM is attached and an error if the
-> module cannot be pinned.
-> 
-> Add tsm_put_device() to release the device reference before the module
-> reference, since the final device put may call into the backend module.
-> 
-> Set the AMD SEV TSM operations owner to THIS_MODULE so lookup pins the
-> module implementing its callbacks.
-> 
-> Following patch lets IOMMUFD use vIOMMU operations implemented by the
-> selected device's TSM. vIOMMU allocation must look up that TSM to find
-> its operations. The vIOMMU keeps the TSM device and module references
-> until it is destroyed, so the TSM allocation cannot be freed and its
-> callback code cannot be unloaded while the vIOMMU can still call it.
-Out of curiosity - is a real bug seen on ARM or general improvement?
-
-At the moment in my tree as long as IOMMUFD holds KVM - tsm_unregister() won't be called (unless QEMU does KVM-device-add after IOMMUFD-bind-to-VFIO) so in practice this new referencing does not help anything.
-
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   drivers/crypto/ccp/sev-dev-tsm.c |  1 +
->   drivers/pci/tsm.c                | 19 +++++++++++++++++++
->   drivers/virt/coco/tsm-core.c     | 32 ++++++++++++++++++++++++++++++++
->   include/linux/pci-tsm.h          | 10 ++++++++++
->   include/linux/tsm.h              | 19 +++++++++++++++++++
->   5 files changed, 81 insertions(+)
-> 
-> diff --git a/drivers/crypto/ccp/sev-dev-tsm.c b/drivers/crypto/ccp/sev-dev-tsm.c
-> index 46f2539d2d5a..45f2995c3e4d 100644
-> --- a/drivers/crypto/ccp/sev-dev-tsm.c
-> +++ b/drivers/crypto/ccp/sev-dev-tsm.c
-> @@ -340,6 +340,7 @@ static void dsm_disconnect(struct pci_dev *pdev)
->   }
->   
->   static struct pci_tsm_ops sev_tsm_ops = {
-> +	.owner = THIS_MODULE,
->   	.probe = dsm_probe,
->   	.remove = dsm_remove,
->   	.connect = dsm_connect,
-> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
-> index ddff81554372..88e88fc9aec6 100644
-> --- a/drivers/pci/tsm.c
-> +++ b/drivers/pci/tsm.c
-> @@ -9,6 +9,7 @@
->   #define dev_fmt(fmt) "PCI/TSM: " fmt
->   
->   #include <linux/bitfield.h>
-> +#include <linux/module.h>
->   #include <linux/pci.h>
->   #include <linux/pci-doe.h>
->   #include <linux/pci-tsm.h>
-> @@ -35,6 +36,24 @@ static const struct pci_tsm_ops *to_pci_tsm_ops(struct pci_tsm *tsm)
->   	return tsm->tsm_dev->pci_ops;
->   }
->   
-> +struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev)
-> +{
-> +	const struct pci_tsm_ops *ops;
-> +	struct tsm_dev *tsm_dev;
-> +
-> +	guard(rwsem_read)(&pci_tsm_rwsem);
-> +	if (!pdev->tsm)
-> +		return NULL;
-> +
-> +	tsm_dev = pdev->tsm->tsm_dev;
-> +	ops = tsm_dev->pci_ops;
-> +	if (!try_module_get(ops->owner))
-> +		return ERR_PTR(-ENODEV);
-> +	get_device(&tsm_dev->dev);
-
-18/18 ditches most of it, looks like some of this patch can be just dropped, pretty much? Thanks,
-
-
-> +	return tsm_dev;
-> +}
-> +EXPORT_SYMBOL_GPL(pci_tsm_get_device);
-> +
->   static inline bool is_dsm(struct pci_dev *pdev)
->   {
->   	return pdev->tsm && pdev->tsm->dsm_dev == pdev;
-> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
-> index bf09bb4546de..4f735c628ec3 100644
-> --- a/drivers/virt/coco/tsm-core.c
-> +++ b/drivers/virt/coco/tsm-core.c
-> @@ -16,6 +16,38 @@ static const struct class tsm_class = {
->   };
->   static DEFINE_IDA(tsm_ida);
->   
-> +/**
-> + * tsm_get_device() - Pin the TSM attached to a device
-> + * @dev: device whose TSM is to be pinned
-> + *
-> + * A successful lookup takes a TSM device reference and pins the backend
-> + * module. Release both with tsm_put_device(). The TSM must remain registered
-> + * while the module is pinned.
-> + * Return: NULL if no TSM is attached, an error if the module
-> + * cannot be pinned, or the TSM device associated with the pinned backend.
-> + */
-> +struct tsm_dev *tsm_get_device(struct device *dev)
-> +{
-> +	if (!dev_is_pci(dev))
-> +		return NULL;
-> +
-> +	return pci_tsm_get_device(to_pci_dev(dev));
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_get_device);
-> +
-> +void tsm_put_device(struct tsm_dev *tsm_dev)
-> +{
-> +	struct module *owner;
-> +
-> +	if (!tsm_dev)
-> +		return;
-> +
-> +	owner = tsm_dev->pci_ops->owner;
-> +	put_device(&tsm_dev->dev);
-> +	module_put(owner);
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_put_device);
-> +
->   static int match_id(struct device *dev, const void *data)
->   {
->   	struct tsm_dev *tsm_dev = container_of(dev, struct tsm_dev, dev);
-> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
-> index e6fe099f2cc9..6e31faa2c36c 100644
-> --- a/include/linux/pci-tsm.h
-> +++ b/include/linux/pci-tsm.h
-> @@ -4,6 +4,7 @@
->   #include <linux/mutex.h>
->   #include <linux/pci.h>
->   
-> +struct module;
->   struct pci_tsm;
->   struct tsm_dev;
->   
-> @@ -15,12 +16,15 @@ struct tsm_dev;
->    * @devsec_ops: Lock, unlock, and interrogate the security state of the
->    *		function via the platform TSM (typically virtual function
->    *		operations).
-> + * @owner: Module implementing the PCI TSM operations
->    *
->    * This operations are mutually exclusive either a tsm_dev instance
->    * manages physical link properties or it manages function security
->    * states like TDISP lock/unlock.
->    */
->   struct pci_tsm_ops {
-> +	struct module *owner;
-> +
->   	/*
->   	 * struct pci_tsm_link_ops - Manage physical link and the TSM/DSM session
->   	 * @probe: establish context with the TSM (allocate / wrap 'struct
-> @@ -143,6 +147,7 @@ int pci_tsm_doe_transfer(struct pci_dev *pdev, u8 type, const void *req,
->   			 size_t req_sz, void *resp, size_t resp_sz);
->   int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev);
->   void pci_tsm_context_put(struct pci_dev *pdev);
-> +struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev);
->   #else
->   static inline int pci_tsm_register(struct tsm_dev *tsm_dev)
->   {
-> @@ -152,6 +157,11 @@ static inline void pci_tsm_unregister(struct tsm_dev *tsm_dev)
->   {
->   }
->   
-> +static inline struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev)
-> +{
-> +	return NULL;
-> +}
-> +
->   static inline int
->   pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
->   {
-> diff --git a/include/linux/tsm.h b/include/linux/tsm.h
-> index 19dedf971f14..dc03b2e38eaf 100644
-> --- a/include/linux/tsm.h
-> +++ b/include/linux/tsm.h
-> @@ -124,4 +124,23 @@ int tsm_report_unregister(const struct tsm_report_ops *ops);
->   struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *ops);
->   void tsm_unregister(struct tsm_dev *tsm_dev);
->   struct tsm_dev *find_tsm_dev(int id);
-> +
-> +#ifdef CONFIG_TSM
-> +struct tsm_dev *tsm_get_device(struct device *dev);
-> +void tsm_put_device(struct tsm_dev *tsm_dev);
-> +#else
-> +static inline struct tsm_dev *tsm_get_device(struct device *dev)
-> +{
-> +	return NULL;
-> +}
-> +
-> +static inline void tsm_put_device(struct tsm_dev *tsm_dev)
-> +{
-> +}
-> +#endif
-> +
-> +DEFINE_FREE(tsm_put_device, struct tsm_dev *,
-> +	if (!IS_ERR_OR_NULL(_T))
-> +		tsm_put_device(_T))
-> +
->   #endif /* __TSM_H */
-
--- 
-Alexey
-
+5ZyoIDIwMjYvMTIvMTEgMTU6NTMsIE1hcmMgS2xlaW5lLUJ1ZGRlIOWGmemBkzoNCj4gT24gMTEu
+MTIuMjAyNiAwNzoyNzo0MiwgWmVsb25nIERvbmcgd3JvdGU6DQo+PiDlnKggMjAyNi8xMi8xMCAx
+OToxNywgTWFyYyBLbGVpbmUtQnVkZGUg5YaZ6YGTOg0KPj4+IE9uIDEwLjEyLjIwMjYgMDI6NTE6
+NDEsIFplbG9uZyBEb25nIHdyb3RlOg0KPj4+Pj4+Pj4+IFBsZWFzZSBkZWZpbmUgYSBjb25zdGFu
+dCBmb3IgdGhlICIyIg0KPj4+Pj4+Pj4gc29ycnksIHRoaXMgaXMgYSBiaXQgbWlzbGVhZGluZywg
+aXQgc2hvdWxkIG1lYW4gYSBjb3VudCBmb3IgZ2xpdGNoLA0KPj4+Pj4+Pj4gd2hpY2ggaXMgYSBw
+dWxzZSB3aWR0aCB3aGljaCB3aWxsIGJlIGZpbHRlcmVkLg0KPj4+Pj4+Pj4gc28gSSB1cGRhdGUg
+dGhpcyBtYWNybyBuYW1lIHRvIEZMRVhDQU5fVE9QX0NUUkxfR0xJVENIX0ZJTFRFUl9DTlQuDQo+
+Pj4+Pj4+IFRoYXQgbWFrZXMgc2Vuc2UuIEhvdyBkaWQgeW91IGNvbWUgdXAgd2l0aCB0aGUgdmFs
+dWUgMiBoZXJlPw0KPj4+Pj4+ICAgICDCoGNvdW50ID0gPDNuICogZmlsdGVyX2Nsa19wZXJpb2Q+
+DQo+Pj4+Pj4NCj4+Pj4+PiBGb3IgZXhhbXBsZSwgZmlsdGVyIGNsb2NrIGlzIDgwTWh6LCBmaWx0
+ZXJfY2xrX3BlcmlvZCA9IDEyLjVucywgY291bnQgPQ0KPj4+Pj4+IDIqMyoxMi41bnMgPSA3NW5z
+Lg0KPj4+Pj4+DQo+Pj4+Pj4gdmFsdWUgMiBpcyBhIHR5cGljYWwgdmFsdWUuDQo+Pj4+PiBTbyB0
+aGUgdmFsdWUgZGVwZW5kcyBvbiB0aGUgZmlsdGVyIGNsb2NrIHJhdGU/DQo+Pj4+IHllcy4NCj4+
+PiBUaGVuIHlvdSBzaG91bGQgY2FsY3VsYXRlIHRoZSBjb3JyZWN0IHZhbHVlIGRlcGVuZGluZyBv
+biB0aGUgZmlsdGVyDQo+Pj4gY2xvY2sgcmF0ZS4NCj4+Pg0KPj4+Pj4gQXQgOG1iaXQvcyBhIDc1
+bnMgZ2xpdGNoIGZpbHRlciB3b3VsZCBiZSBoYWxmIHRoZSBiaXQgdGltZSwgcmlnaHQ/DQo+Pj4+
+PiBTaG91bGQgaXQgb24gdGhlIGJpdCByYXRlLCB0b28/DQo+Pj4+IHllcywgYXQgOG0gYml0L3Ms
+IHRoZSBoYWxmIG9mIGJpdCB0aW1lIGlzIDYyLjVucyAoMTI1bnMgLyAyKSwgdGhleSBhcmUNCj4+
+Pj4gY2xvc2UuDQo+Pj4gSSdtIG5vdCBhbiBleHBlcnQsIHdoZW4gaXQgY29tZXMgdG8gZ2xpdGNo
+IGZpbHRlcmluZywgYnV0IEkgdGhpbmsgYQ0KPj4+IGdsaXRjaCBmaWx0ZXIgPj0gaGFsZiBvZiB0
+aGUgYml0IHRpbWUgaXMgdG8gYmlnLg0KPj4+DQo+Pj4gU28gc2hvdWxkIHRoZSBmaWx0ZXIgd2lk
+dGggYWxzbyBkZXBlbmQgb24gdGhlIChkYXRhKSBiaXQgcmF0ZT8NCj4gSSB0aGluayB0aGF0IGlu
+IHRoZSBtZWRpdW0gdGVybSwgd2UnbGwgbmVlZCBhIHVzZXItc3BhY2UgaW50ZXJmYWNlIHRvDQo+
+IGNvbmZpZ3VyZSB0aGlzIC0gYnV0IHRoYXQgY2hhbmdlIGlzIG91dHNpZGUgdGhlIHNjb3BlIG9m
+IHRoaXMgcGF0Y2guDQo+DQo+PiBUaGUgZmlsdGVyIHdpZHRoIG9ubHkgZGVwZW5kIG9uIGZpbHRl
+ciBjbG9jay4NCj4+IHNvLCBzaG91bGQgSSB1cGRhdGUgdGhlIHZhbHVlIHRvIDEgKDM3LjVucykg
+PyBvciBjbG9zZSBpdD8NCj4gV2h5IGRvIHlvdSB0aGluayBub3cgdGhhdCAiMSIgaXMgY29ycmVj
+dCwgd2hlbiB5b3Ugc2FpZCBwcmV2aW91c2x5ICIyIg0KPiBpcyBjb3JyZWN0Pw0KPg0KPiBJZiB5
+b3Ugc2F5LCB0aGUgZmlsdGVyIHdpZHRoIGRlcGVuZHMgb24gdGhlIGZpbHRlciBjbG9jayByYXRl
+LCB5b3UNCj4gY2Fubm90IHVzZSBhIGZpeGVkIHZhbHVlLCBidXQgY2FsY3VsYXRlIGl0IG9uIHRo
+ZSByYXRlIG9mIHRoZSBmaWx0ZXINCj4gY2xvY2suDQpvaywgdGhpcyB2YWx1ZSB3aWxsIGJlIHVw
+ZGF0ZWQgZHluYW1pYyBieSBiYXVkcmF0ZSBpbiB0aGUgbmV4dCBwYXRjaC1zZXQuDQo+IHJlZ2Fy
+ZHMsDQo+IE1hcmMNCj4NCg0K
 
