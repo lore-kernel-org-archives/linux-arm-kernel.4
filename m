@@ -2,85 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB26606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 15:28:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42BD606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 15:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fafnLISn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNTBY6pL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gzzx3GaO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EKo5xd4PGVzo4MYlGWbp4XgZ83FJJ/7BJPg4y2Gi3Vo=; b=fafnLISngweyWzerQRf7OJK/Nu
-	gzH2cFIcq9ommYfXqLRBwsUgf3FXwFBy9HOhkukf/H1ZCLwSVTwy8Cs1syUAkeIsGZFpMVn5j05k2
-	NMQ6LS2mfUMamRJ5HaASXRJu4EjpmX9TrJfOa2B7tUZW4QsyCWD1csR+az75KRIEopb0WjTsGOQxN
-	LrrHMUcxP6JrUUqjjBZhjkH3kNeMVMPcQluvqOKQxed+zooznqAXMy6LlCzNy8AyBQ/4Gak46NHHa
-	GNDI4VMJkWloXyAe9CEayUAABtVdkPvVNS3RHMHCeUNM4QUy9RVklSPNXP3sGMqnJ7Sb/jl26f/TN
-	x7Kc7e8Q==;
+	bh=BPCZoPO9AKM4Hwqgz4/Bs5PjIGRBYHGdA2xN3Ek6v9Y=; b=gzzx3GaOqn7gPrxHPZi3FXRKUz
+	djqNnWRaCD1z3FZo/LnO+Vi4v+Fe24vKuJIZQr+XXt05QxTvYcwM34d/i+2WLfeO8YI7sTYePmnqb
+	hdiEBV/k/C1A8U2Y5tuquD/lGU+sv0tnIiubFuz1nWc8fv9hMrOWn645/CAe29LFrsKFgdga388Iz
+	riz/m18KlqCQpxcKthFyJwwkGrJlqb7MpyJjZ7l7WDENqiTeDIB0Fws8Bh+mtfdg1HYQtF15NgOax
+	CN48BOTVYKXeQmcEfjM3Eap0CP1/mL7pNIHKIBcbBvGP0jX6x3R4GGOVBRNwKrh8J4S5kyQLpU6eq
+	p44swhJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdURr-0000000B19A-3VYn;
-	Tue, 15 Dec 2026 15:28:15 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdUel-0000000B2Da-1uo8;
+	Tue, 15 Dec 2026 15:41:35 +0000
+Received: from air.basealt.ru ([193.43.8.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdURr-0000000B190-1BFt;
-	Tue, 15 Dec 2026 15:28:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D3B504494D;
-	Tue, 15 Dec 2026 15:28:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDA471F01566;
-	Tue, 15 Dec 2026 15:28:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348494;
-	bh=EKo5xd4PGVzo4MYlGWbp4XgZ83FJJ/7BJPg4y2Gi3Vo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hNTBY6pLtRbXMeFH8gs2FyrtJZZNnZZn7OTZcxO/m8mgmdWzbVPAqOh0HfVb34sMb
-	 iiRmfJ1ixpnJgqNiMB06s+Q+lHj8BWsw3MoajPUzDHGLCpdCoFER+cmpLjjTrqDI9/
-	 Hy50ClCdrBDzCH/KEJ2VteZrxBGfhlZAXFfuDDe8MCeSbP/rh31UahSKxsNbBieP8w
-	 SaqCspLzuTcr/fcsP86Bv2bsP+KbC1+Ate+3wSUmQhG0CmZDdKnxhXI+H+y0tbxJNJ
-	 jqDvsBQ98IpcWQmf9MczSrcTNbi9S9odWmkROgrmKEm+4jedws1436F26MSwDBvJVG
-	 E8PKs4VCPItOg==
-Date: Tue, 15 Dec 2026 15:28:06 +0000
-From: Lee Jones <lee@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	"Software, Inc" <source@mvista.com>,
-	Alex Marginean <alexandru.marginean@nxp.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Arnd Bergmann <arnd@arndb.de>, Asmaa Mnebhi <asmaa@nvidia.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Breathitt Gray <vilhelm.gray@gmail.com>,
-	Grygorii Strashko <grygorii.strashko@ti.com>,
-	Jan Kotas <jank@cadence.com>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Jason Cooper <jason@lakedaemon.net>,
-	Jianqun Xu <jay.xu@rock-chips.com>, Keerthy <j-keerthy@ti.com>,
-	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
-	Linus Walleij <linusw@kernel.org>, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, Mary Strodl <mstrodl@csh.rit.edu>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Michael Walle <michael@walle.cc>,
-	Mika Westerberg <westeri@kernel.org>,
-	Peter Korsgaard <jacmet@sunsite.dk>, Rosen Penev <rosenp@gmail.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Song Hui <hui.song_1@nxp.com>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	William Breathitt Gray <wbg@kernel.org>
-Subject: Re: (subset) [PATCH v3 0/9] gpio: Fix lifetime, bounds, DMA buffer,
- and IRQ teardown bugs
-Message-ID: <20261215152806.GA83243@kernel.org>
-References: <20261213164134.3360665-1-lee@kernel.org>
- <179734157526.45613.8511539072248806619.b4-ty@oss.qualcomm.com>
+	id 1xdUeh-0000000B2Cc-2pHi;
+	Tue, 15 Dec 2026 15:41:33 +0000
+Received: from Dragon.ipa.basealt.ru (unknown [193.43.11.2])
+	(Authenticated sender: dovydenkovas)
+	by air.basealt.ru (Postfix) with ESMTPSA id 288E8233AC;
+	Tue, 15 Dec 2026 18:41:20 +0300 (MSK)
+From: Aleksandr Dovydenkov <asd@altlinux.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Kees Cook <kees+treewide@kernel.org>,
+	linux-mtd@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: Yifeng Zhao <yifeng.zhao@rock-chips.com>,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	asd@altlinux.org
+Subject: [PATCH] mtd: rawnand: rockchip: write nfc->page_buf in raw page write
+Date: Tue, 15 Dec 2026 18:41:19 +0300
+Message-ID: <20261215154119.1005865-1-asd@altlinux.org>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179734157526.45613.8511539072248806619.b4-ty@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+X-Spam: Yes
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_074131_884575_50DA399F 
+X-CRM114-Status: GOOD (  12.98  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,50 +66,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026, Bartosz Golaszewski wrote:
+In rk_nfc_write_page_raw(), the driver prepares the page in the
+controller layout: data, system data and ECC bytes for each step in
+nfc->page_buf, but then passes the original 'buf' to rk_nfc_write_buf()
+instead of nfc->page_buf.
 
-> 
-> On Sun, 13 Dec 2026 16:40:27 +0000, Lee Jones wrote:
-> > These issues were reported by Sashiko.
-> > 
-> > This series addresses nine Critical and High severity reports across
-> > gpiolib and GPIO drivers, rebased onto linux-next.  The fixes cover
-> > bank-count validation in davinci, gpio_device refcounting in
-> > gpiolib-acpi, chained IRQ teardown in mvebu, pin-range error unwind in
-> > rockchip, fastpath bitmap sizing in gpiolib, suspend context embedding
-> > in mlxbf2, IRQ masking on remove in mpc8xxx, DMA-safe write buffers in
-> > mpsse, and COS_ENABLE_RISING bit definition in pcie-idio-24.
-> > 
-> > [...]
-> 
-> I'm queuing the ones that were reviewed and cleared sashiko. I'll let you
-> address remaining clanker comments in a follow-up or just respond to sashiko
-> emails if they're bogus.
-> 
-> [1/9] gpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()
->       https://git.kernel.org/brgl/c/05a86b7a2153f94da495e48f5c57fa67c8a0039a
-> [2/9] gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()
->       https://git.kernel.org/brgl/c/e0559bc121228b6b7265cbf0a7749589cbe2b6b6
-> [4/9] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
->       https://git.kernel.org/brgl/c/fac1f0836597cb01e19d061df455af23b647429d
-> [5/9] gpiolib: Avoid undersized array bitmap in set fastpath
->       https://git.kernel.org/brgl/c/90c87ac3faf17ce336bc6cde1da63409877113a3
-> [8/9] gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
->       https://git.kernel.org/brgl/c/5d46fbd62334e90251ba94cde5c0032f06f6750c
-> [9/9] gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
->       https://git.kernel.org/brgl/c/9c028d8718fce795bfb9299bb040179a8b135af5
+This leads to:
+1. The page being written to the flash in a wrong layout, so a raw
+   write followed by a raw read does not round-trip.
+2. An out-of-bounds read: 'buf' is only guaranteed to hold
+   mtd->writesize bytes, while rk_nfc_write_buf() sends
+   mtd->writesize + mtd->oobsize bytes. This may happen when the NAND
+   core passes the caller's buffer directly.
 
-*fist-bump*
+Pass nfc->page_buf instead, matching rk_nfc_read_page_raw(). Also clear
+nfc->page_buf unconditionally, so that bytes not covered by the ECC
+steps do not carry stale data to the flash.
 
-Thanks bud.  Wilco.
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
 
+Fixes: 058e0e847d54 ("mtd: rawnand: rockchip: NFC driver for RK3308, RK2928 and others")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aleksandr Dovydenkov <asd@altlinux.org>
+---
+ drivers/mtd/nand/raw/rockchip-nand-controller.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/rockchip-nand-controller.c b/drivers/mtd/nand/raw/rockchip-nand-controller.c
+index dbc195db9ef0..abca227b323e 100644
+--- a/drivers/mtd/nand/raw/rockchip-nand-controller.c
++++ b/drivers/mtd/nand/raw/rockchip-nand-controller.c
+@@ -523,8 +523,8 @@ static int rk_nfc_write_page_raw(struct nand_chip *chip, const u8 *buf,
+ 		return -EIO;
+ 	}
+ 
+-	if (!buf)
+-		memset(nfc->page_buf, 0xff, mtd->writesize + mtd->oobsize);
++	/* Bytes not covered by the ECC steps below must not leak stale data. */
++	memset(nfc->page_buf, 0xff, mtd->writesize + mtd->oobsize);
+ 
+ 	for (i = 0; i < ecc->steps; i++) {
+ 		/* Copy data to the NFC buffer. */
+@@ -581,7 +581,7 @@ static int rk_nfc_write_page_raw(struct nand_chip *chip, const u8 *buf,
+ 	}
+ 
+ 	nand_prog_page_begin_op(chip, page, 0, NULL, 0);
+-	rk_nfc_write_buf(nfc, buf, mtd->writesize + mtd->oobsize);
++	rk_nfc_write_buf(nfc, nfc->page_buf, mtd->writesize + mtd->oobsize);
+ 	return nand_prog_page_end_op(chip);
+ }
+ 
 -- 
-Lee Jones
+2.50.1
+
 
