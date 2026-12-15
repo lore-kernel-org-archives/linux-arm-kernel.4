@@ -2,52 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A569606A33D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDC1606A33D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TrhjZ9d3;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Kiqbkf79
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z/5VY13k;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gpERULf/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tB8UPYpS0AWq6MASaQ/UDNOpnZlTX7ZWOg26TuC2bgc=; b=TrhjZ9d3huBFHw
-	RzoBJBd9gqe8iEyM6eKPTNOPMsY74LilR+elGH26xRVNbFImnJsqGQKzeGn85W5uKCDG9MtkHT8Pf
-	7oQZFbiHs1eksdBv6FvJBr4tMUrwpfUEPSqpi4dnbjzr8DS1T/oJYboXqI0Gc6HdOPFJZa1dJI5mn
-	5VxAV7vbFrJjz7NtlyvS+BXiM5OeK/A7/Nq4BJdkm3jSfUf/7w8vTIrorXGoSwmEhhpYyjfV/RgFR
-	iqSGBHo7XRUew3u+UMv5i8tMO4KaU6VEYAYIO956q/4j/r3KdilZOyUtmPdSr5rVxj4GoIyedySte
-	0BnbofaPJe4Vs30Y7+pg==;
+	List-Owner; bh=j7C3FSaWNeJEtegdJ3e/DKP/t+CC4O2uqQMhpMO+H/k=; b=z/5VY13kVY4Q3P
+	lrjyplv+Cxap2z28jnV4/VEU9eTiAmhFzU59/sIneOW56dzvn43OSToD5HC7HLisGASW9ozYap5o2
+	IaP/ppz26KR1b1SPFoWclRPe0Qbr2SGWiK16EgSN5l1l21QN0BTHzFagqFdtJwng/ZcHIuVMQIb5h
+	E+RaXfSTM7m9KQVkmKcADExLEwtjN3G8PZqyTSvVpq3JJR8+8BO3vZncXadg1QQH3SyYMHxnI9OP+
+	FG0X4LpSitAjN+YMdH9BSypydn/rM4xEv8/GbQJCHyv8iHNt75qNzmxCWfV3r8hFl8YuzukLgaKu+
+	xvoOTAu6fVWg6Y2ss9jg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSZg-0000000AdpA-2wId;
-	Tue, 15 Dec 2026 13:28:12 +0000
+	id 1xdSZj-0000000Adtf-0HqH;
+	Tue, 15 Dec 2026 13:28:15 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSZU-0000000Adf6-21Mh
+	id 1xdSZc-0000000AdkW-0rjv
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 13:28:04 +0000
+	Tue, 15 Dec 2026 13:28:10 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D82D21477;
-	Tue, 15 Dec 2026 05:27:56 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 034C41476;
+	Tue, 15 Dec 2026 05:28:05 -0800 (PST)
 Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 259AD3F632;
-	Tue, 15 Dec 2026 05:27:57 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4377C3F632;
+	Tue, 15 Dec 2026 05:28:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797341279; bh=xVhbJmebUJi6iYSaq8O3fQYpqLCc16D+JXU1pZO1BJk=;
+	t=1797341287; bh=izabdwAKnajXQmb2CG4lDYtbOWBELKdUtV3Xatmgpuk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Kiqbkf79nluzVtPMpf6xBuWSIX6gYxFudazKnJ2xc9MfoTqv9dCw2HuClMf75F4oV
-	 xxkuE6pu7eUFa64hS+SjqcQtkgMnC41K2hHQ47cxX9mee4KvAd4VsiqpDHun7P92Pz
-	 TzaDAFccCJj6NWoG22j+nO3N2+pIxKC/m9kA8znY=
+	b=gpERULf/k1NvIqbJI0wITgpGX6xMQ1VLxnUeLeDSn5in/vVDnUQzw1hgZWKeJ7kkr
+	 SIX/m3SuAfF/L+/+fxHhTCapcKp1qvCZnciCzFttn0CCY+5Z62S+iaRioIesx9NfCp
+	 wUFcN7nu0nzgf6e/DdcoCl3DU/MtkH12kVjtO9sc=
 From: Anthony McGivern <anthony.mcgivern@arm.com>
-Date: Tue, 15 Dec 2026 13:26:16 +0000
-Subject: [PATCH v2 08/23] media: mali-c720: Add input frontend subdevice
+Date: Tue, 15 Dec 2026 13:26:19 +0000
+Subject: [PATCH v2 11/23] media: mali-c720: Add video capture nodes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-initial-upstream-candidate-v2-8-b8bde344bd84@arm.com>
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-11-b8bde344bd84@arm.com>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
@@ -65,16 +65,16 @@ Cc: Anthony McGivern <anthony.mcgivern@arm.com>,
  Conor Dooley <conor+dt@kernel.org>, 
  Anthony McGivern <Anthony.McGivern@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=20950;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=28349;
  i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
- bh=OpXQ+M7qczFeC9Zk+oPv17BstGe5WlsvgrYAoceVU5Q=;
- b=SQXw3YNTy2k1fziV6+ifyAzJmMTnhfHvBhaHuYhSEqc5xa18xwPNprhEdEeUdY97p0T1kvdsn
- zz5BNYglYJ3DkDUDwU+DVC4USYBRu5oRE8ou6h2dEvwKSy63X0L0Wa6
+ bh=RRqnFt6oRA/8KGL2iW6rhLpWegE8/ASJyY/F3GeN5cg=;
+ b=5W1GxcHcgFctUPdwoCrpuO+WNPsiMaaXhHnSG9e6/BhI9AdPH618y4uj2wfGUw4pFHcaiQC3F
+ YrOEyWTZHF8Cf99/iCZEtp4h1Hym/0lKYn1cWiOnNMwCguGgOQ5Ep8X
 X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
  pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_052801_997546_B6367F69 
-X-CRM114-Status: GOOD (  24.47  )
+X-CRM114-CacheID: sfid-20261215_052808_421736_5AB7AD6D 
+X-CRM114-Status: GOOD (  18.90  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -96,103 +96,23 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Add the subdevice connecting parallel input port 0 to a single context
-input through a fixed route. Support for the remaining inputs is planned
-when userspace routing ioctls are enabled.
+Add RGB and YUV video capture nodes for the full-resolution output 0
+(FR0) subdevice. The capture-node implementation can be extended to
+support other subdevice outputs in the future, such as raw capture.
 
 Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
 ---
- .../platform/arm/mali-c720/mali-c720-common.h      |  49 ++
- .../media/platform/arm/mali-c720/mali-c720-input.c | 598 +++++++++++++++++++++
- 2 files changed, 647 insertions(+)
+ .../platform/arm/mali-c720/mali-c720-capture.c     | 748 +++++++++++++++++++++
+ .../platform/arm/mali-c720/mali-c720-common.h      |  56 ++
+ .../platform/arm/mali-c720/mali-c720-ctx-mgr.c     |   6 +
+ 3 files changed, 810 insertions(+)
 
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-common.h b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-index 1808fdef149f8035394af122b348232be1ff51dd..6f5ddb94398d76888edb992000a4d6012e960675 100644
---- a/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-@@ -15,6 +15,9 @@
- #include <linux/spinlock.h>
- #include <linux/videodev2.h>
- 
-+#include <media/v4l2-device.h>
-+#include <media/v4l2-subdev.h>
-+
- #include "mali-c720-ctx-mgr.h"
- #include "mali-c720-discovery.h"
- #include "mali-c720-formats.h"
-@@ -26,8 +29,46 @@
- #include "mali-c720-registers-ctx-mgr.h"
- #include "mali-c720-registers-modules.h"
- 
-+#define MALI_C720_MIN_INPUT_WIDTH	256
-+#define MALI_C720_MIN_INPUT_HEIGHT	256
-+#define MALI_C720_MAX_WIDTH		8192
-+#define MALI_C720_MAX_HEIGHT		4608
-+#define MALI_C720_DEFAULT_WIDTH		1920
-+#define MALI_C720_DEFAULT_HEIGHT	1080
-+
- #define MALI_C720_FRAME_TIMESTAMP_COUNT	256
- 
-+struct mali_c720_subdev {
-+	struct v4l2_subdev sd;
-+	struct mali_c720 *mali_c720;
-+};
-+
-+#define v4l2_sd_to_mali_c720_sd(_sd) \
-+	container_of(_sd, struct mali_c720_subdev, sd)
-+
-+#define mali_c720_sd_to_sd(_mdev, type) \
-+	container_of(_mdev, type, mdev)
-+
-+enum mali_c720_input_pads {
-+	MALI_C720_INPUT_PAD_SOURCE_SLOT_INPUT,
-+	MALI_C720_INPUT_PAD_SINK_INPUT0,
-+	MALI_C720_INPUT_NUM_PADS,
-+};
-+
-+struct mali_c720_slot_input {
-+	struct mali_c720_buffer_pool raw_buffer_desc;
-+	struct media_pad *sink_pad;
-+	struct media_pad *src_pad;
-+	u32 stream;
-+	bool prepared;
-+};
-+
-+struct mali_c720_input {
-+	struct mali_c720_subdev mdev;
-+	struct media_pad pads[MALI_C720_INPUT_NUM_PADS];
-+	struct mali_c720_slot_input slot_input;
-+};
-+
- enum mali_c720_cap_devs {
- 	MALI_C720_CAP_DEV_FR0_RGB,
- 	MALI_C720_CAP_DEV_FR0_YUV,
-@@ -82,6 +123,10 @@ struct mali_c720 {
- 	resource_size_t mmio_size;
- 	u32 top_base;
- 
-+	struct v4l2_device v4l2_dev;
-+
-+	struct mali_c720_input input;
-+
- 	struct mali_c720_registers registers;
- 	u8 *default_regs;
- 
-@@ -100,4 +145,8 @@ struct mali_c720 {
- 	spinlock_t irq_lock;
- };
- 
-+int mali_c720_register_input(struct mali_c720 *mali_c720);
-+void mali_c720_unregister_input(struct mali_c720 *mali_c720);
-+void mali_c720_cleanup_input(struct mali_c720 *mali_c720);
-+
- #endif /* MALI_C720_COMMON_H */
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-input.c b/drivers/media/platform/arm/mali-c720/mali-c720-input.c
+diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-capture.c b/drivers/media/platform/arm/mali-c720/mali-c720-capture.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..b0b92e456d9b2b386c7d2c4473cb3ccdb4b819a9
+index 0000000000000000000000000000000000000000..f356c1127f4edf3e2a9efe67f8cce6614991a9b9
 --- /dev/null
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-input.c
-@@ -0,0 +1,598 @@
++++ b/drivers/media/platform/arm/mali-c720/mali-c720-capture.c
+@@ -0,0 +1,748 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * ARM Mali-C720 ISP Driver - Image signal processor
@@ -200,597 +120,875 @@ index 0000000000000000000000000000000000000000..b0b92e456d9b2b386c7d2c4473cb3ccd
 + * Copyright (C) 2026 Arm Ltd
 + */
 +
-+#include <linux/bitops.h>
-+#include <linux/dma-mapping.h>
++#include <linux/align.h>
++#include <linux/cleanup.h>
++#include <linux/dev_printk.h>
 +#include <linux/minmax.h>
++#include <linux/pm_runtime.h>
 +#include <linux/string.h>
 +
-+#include <media/media-entity.h>
 +#include <media/v4l2-common.h>
++#include <media/v4l2-event.h>
++#include <media/v4l2-fh.h>
++#include <media/v4l2-ioctl.h>
++#include <media/videobuf2-dma-contig.h>
 +
 +#include "mali-c720-common.h"
 +
-+/*
-+ * Return the active route for the provided sink pad and stream, or NULL if
-+ * there is none.
-+ */
-+static struct v4l2_subdev_route *
-+mali_c720_input_get_active_route(struct v4l2_subdev_state *state,
-+				 u32 sink_pad, u32 sink_stream)
++static const char * const capture_device_names[] = {
++	"mali-c720 fr0-rgb",
++	"mali-c720 fr0-yuv",
++};
++
++static int mali_c720_link_validate(struct media_link *link)
 +{
-+	struct v4l2_subdev_krouting *routing = &state->routing;
-+	struct v4l2_subdev_route *route;
-+
-+	for_each_active_route(routing, route) {
-+		if (route->sink_pad == sink_pad &&
-+		    route->sink_stream == sink_stream)
-+			return route;
-+	}
-+
-+	return NULL;
-+}
-+
-+static int mali_c720_input_enum_mbus_code(struct v4l2_subdev *sd,
-+					  struct v4l2_subdev_state *state,
-+					  struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	const struct mali_c720_mbus_format_info *cfg;
-+	struct mali_c720_mbus_format_match match;
-+	struct v4l2_mbus_framefmt *sink_fmt;
-+	struct v4l2_subdev_route *route;
-+	bool found = false;
-+
-+	/*
-+	 * Sink pads support all bayer formats.
-+	 * The source format is propagated from the sink pad, shifted to 24-bit.
-+	 */
-+	if (code->pad != MALI_C720_INPUT_PAD_SOURCE_SLOT_INPUT) {
-+		match.type_mask = MALI_C720_FORMAT_BAYER;
-+		match.depth_mask = MALI_C720_FORMAT_8BIT | MALI_C720_FORMAT_10BIT |
-+				   MALI_C720_FORMAT_12BIT | MALI_C720_FORMAT_14BIT |
-+				   MALI_C720_FORMAT_16BIT | MALI_C720_FORMAT_20BIT |
-+				   MALI_C720_FORMAT_24BIT;
-+
-+		cfg = mali_c720_get_mbus_config_by_matched_index(code->index, &match);
-+		if (!cfg)
-+			return -EINVAL;
-+
-+		code->code = cfg->code;
-+
-+		return 0;
-+	}
-+
-+	if (code->index)
-+		return -EINVAL;
-+
-+	/*
-+	 * All routes from a source pad use the same format, so the first active
-+	 * route represents the source format.
-+	 */
-+	for_each_active_route(&state->routing, route) {
-+		if (route->source_pad == code->pad) {
-+			found = true;
-+			break;
-+		}
-+	}
-+
-+	if (!found)
-+		return -EINVAL;
-+
-+	sink_fmt = v4l2_subdev_state_get_format(state,
-+						route->sink_pad,
-+						route->sink_stream);
-+	if (!sink_fmt)
-+		return -EINVAL;
-+
-+	cfg = mali_c720_get_mbus_config_by_code(sink_fmt->code);
-+	if (!cfg)
-+		return -EINVAL;
-+
-+	cfg = mali_c720_shift_mbus_format(cfg, MALI_C720_FORMAT_24BIT);
-+	if (!cfg)
-+		return -EINVAL;
-+
-+	code->code = cfg->code;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_input_enum_frame_size(struct v4l2_subdev *sd,
-+					   struct v4l2_subdev_state *state,
-+					   struct v4l2_subdev_frame_size_enum *fse)
-+{
-+	const struct mali_c720_mbus_format_info *cfg;
-+	struct mali_c720_mbus_format_match match;
-+	struct v4l2_mbus_framefmt *sink_fmt;
-+	struct v4l2_subdev_route *route;
-+	bool found = false;
-+
-+	if (fse->index)
-+		return -EINVAL;
-+
-+	if (fse->pad != MALI_C720_INPUT_PAD_SOURCE_SLOT_INPUT) {
-+		match.type_mask = MALI_C720_FORMAT_BAYER;
-+		match.depth_mask = MALI_C720_FORMAT_8BIT | MALI_C720_FORMAT_10BIT |
-+				   MALI_C720_FORMAT_12BIT | MALI_C720_FORMAT_14BIT |
-+				   MALI_C720_FORMAT_16BIT | MALI_C720_FORMAT_20BIT |
-+				   MALI_C720_FORMAT_24BIT;
-+
-+		cfg = mali_c720_get_mbus_config_by_code(fse->code);
-+		if (!cfg || !mali_c720_validate_mbus_format_match(cfg, &match))
-+			return -EINVAL;
-+
-+		fse->min_width = MALI_C720_MIN_INPUT_WIDTH;
-+		fse->min_height = MALI_C720_MIN_INPUT_HEIGHT;
-+		fse->max_width = MALI_C720_MAX_WIDTH;
-+		fse->max_height = MALI_C720_MAX_HEIGHT;
-+
-+		return 0;
-+	}
-+
-+	for_each_active_route(&state->routing, route) {
-+		if (route->source_pad == fse->pad) {
-+			found = true;
-+			break;
-+		}
-+	}
-+
-+	if (!found)
-+		return -EINVAL;
-+
-+	sink_fmt = v4l2_subdev_state_get_format(state,
-+						route->sink_pad,
-+						route->sink_stream);
-+	if (!sink_fmt)
-+		return -EINVAL;
-+
-+	cfg = mali_c720_get_mbus_config_by_code(sink_fmt->code);
-+	if (!cfg)
-+		return -EINVAL;
-+
-+	cfg = mali_c720_shift_mbus_format(cfg, MALI_C720_FORMAT_24BIT);
-+	if (!cfg || fse->code != cfg->code)
-+		return -EINVAL;
-+
-+	fse->min_width = MALI_C720_MIN_INPUT_WIDTH;
-+	fse->min_height = MALI_C720_MIN_INPUT_HEIGHT;
-+	fse->max_width = MALI_C720_MAX_WIDTH;
-+	fse->max_height = MALI_C720_MAX_HEIGHT;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_input_set_fmt(struct v4l2_subdev *sd,
-+				   const struct v4l2_subdev_client_info *ci,
-+				   struct v4l2_subdev_state *state,
-+				   struct v4l2_subdev_format *format)
-+{
-+	struct v4l2_mbus_framefmt *fmt = &format->format;
-+	struct v4l2_mbus_framefmt *src_fmt, *sink_fmt;
-+	const struct mali_c720_mbus_format_info *cfg;
-+	struct mali_c720_mbus_format_match match;
-+	struct v4l2_subdev_route *active_route;
-+
-+	if (format->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
-+	    media_entity_is_streaming(&sd->entity))
-+		return -EBUSY;
-+
-+	/*
-+	 * Disallow set_fmt on the source pad; format is derived from the
-+	 * sink pad format.
-+	 */
-+	if (format->pad == MALI_C720_INPUT_PAD_SOURCE_SLOT_INPUT)
-+		return v4l2_subdev_get_fmt(sd, state, format);
-+
-+	sink_fmt = v4l2_subdev_state_get_format(state,
-+						format->pad,
-+						format->stream);
-+	if (!sink_fmt)
-+		return -EINVAL;
-+
-+	match.type_mask = MALI_C720_FORMAT_BAYER;
-+	match.depth_mask = MALI_C720_FORMAT_8BIT | MALI_C720_FORMAT_10BIT |
-+			   MALI_C720_FORMAT_12BIT | MALI_C720_FORMAT_14BIT |
-+			   MALI_C720_FORMAT_16BIT | MALI_C720_FORMAT_20BIT |
-+			   MALI_C720_FORMAT_24BIT;
-+
-+	cfg = mali_c720_get_mbus_config_by_code(fmt->code);
-+	if (!cfg || !mali_c720_validate_mbus_format_match(cfg, &match))
-+		cfg = mali_c720_get_mbus_config_by_code(MEDIA_BUS_FMT_SRGGB24_1X24);
-+
-+	sink_fmt->code = cfg->code;
-+
-+	sink_fmt->width = fmt->width;
-+	sink_fmt->height = fmt->height;
-+	v4l_bound_align_image(&sink_fmt->width, MALI_C720_MIN_INPUT_WIDTH,
-+			      MALI_C720_MAX_WIDTH, 2,
-+			      &sink_fmt->height, MALI_C720_MIN_INPUT_HEIGHT,
-+			      MALI_C720_MAX_HEIGHT, 2, 0);
-+
-+	*fmt = *sink_fmt;
-+
-+	/* The sink format should be propagated to the source pad
-+	 * if there is an active route between them.
-+	 * The data is shifted to 24-bits.
-+	 */
-+
-+	active_route = mali_c720_input_get_active_route(state,
-+							format->pad,
-+							format->stream);
-+	if (!active_route)
-+		return 0;
-+
-+	src_fmt = v4l2_subdev_state_get_format(state, active_route->source_pad);
-+	src_fmt->code = mali_c720_shift_mbus_format(cfg, MALI_C720_FORMAT_24BIT)->code;
-+	src_fmt->width = sink_fmt->width;
-+	src_fmt->height = sink_fmt->height;
-+
-+	return 0;
-+}
-+
-+static void mali_c720_free_input_ports(struct mali_c720_input *input)
-+{
-+	struct mali_c720 *mali_c720 = input->mdev.mali_c720;
-+	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
-+	struct mali_c720_slot_input *slot_input = &input->slot_input;
-+	struct mali_c720_buffer_pool *pool = &slot_input->raw_buffer_desc;
-+	unsigned int i;
-+
-+	if (slot_input->prepared) {
-+		mali_c720_ctx_mgr_release_buffer_pool(ctx, pool);
-+
-+		for (i = 0; i < pool->num_buffers; i++) {
-+			dma_free_coherent(mali_c720->dev,
-+					  pool->buffer_size,
-+					  pool->mem[i].base,
-+					  pool->mem[i].addr);
-+		}
-+	}
-+
-+	slot_input->prepared = false;
-+	slot_input->sink_pad = NULL;
-+	slot_input->src_pad = NULL;
-+	slot_input->stream = 0;
-+}
-+
-+static int mali_c720_prepare_input_port(struct mali_c720_input *input,
-+					struct v4l2_subdev_state *state,
-+					struct mali_c720_slot_input *slot_input,
-+					struct mali_c720_input_cfg *input_cfg)
-+{
-+	struct mali_c720 *mali_c720 = input->mdev.mali_c720;
-+	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
-+	struct mali_c720_buffer_pool *pool = &slot_input->raw_buffer_desc;
-+	const struct v4l2_mbus_framefmt *fmt;
-+	const struct mali_c720_mbus_format_info *cfg;
-+	struct mali_c720_buffer_request_info info;
-+	u32 pad = slot_input->sink_pad->index;
-+	u32 stream = slot_input->stream;
-+	unsigned int i;
++	struct video_device *vdev =
++		media_entity_to_video_device(link->sink->entity);
++	struct mali_c720_cap_dev *cap_dev = video_get_drvdata(vdev);
++	struct v4l2_subdev *sd =
++		media_entity_to_v4l2_subdev(link->source->entity);
++	const struct v4l2_pix_format_mplane *pix_mp;
++	const struct mali_c720_v4l2_format_info *cap_fmt;
 +	int ret;
 +
-+	fmt = v4l2_subdev_state_get_format(state, pad, stream);
-+	if (!fmt) {
-+		dev_err(mali_c720->dev,
-+			"Failed to get format for pad %u stream %u\n",
-+			pad, stream);
-+		return -EINVAL;
-+	}
++	struct v4l2_subdev_format sd_fmt = {
++		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
++		.pad = link->source->index,
++	};
 +
-+	cfg = mali_c720_get_mbus_config_by_code(fmt->code);
-+	if (!cfg) {
-+		dev_err(mali_c720->dev,
-+			"Failed to get mbus config for pad %u stream %u\n",
-+			pad, stream);
-+		return -EINVAL;
-+	}
-+
-+	memset(&info, 0, sizeof(info));
-+	info.type = MALI_C720_BUF_TYPE_RAW;
-+	info.sub_type = MALI_C720_RAW_BUF_SUBTYPE_NORMAL;
-+	info.width = fmt->width;
-+	info.height = fmt->height;
-+	info.line_offset[0] = ALIGN((fmt->width * cfg->bit_depth) / 8, 32);
-+	info.plane_size[0] = info.line_offset[0] * info.height;
-+	info.num_raw_buffers = 2;
-+	info.buffer_cfg = cfg->buffer_cfg;
-+
-+	ret = mali_c720_ctx_mgr_request_buffer_pool(ctx, &info, pool);
++	ret = v4l2_subdev_call(sd, pad, get_fmt, NULL, &sd_fmt);
 +	if (ret)
 +		return ret;
 +
-+	for (i = 0; i < pool->num_buffers; i++) {
-+		pool->mem[i].base = dma_alloc_coherent(mali_c720->dev,
-+						       pool->buffer_size,
-+						       &pool->mem[i].addr,
-+						       GFP_KERNEL);
-+		if (!pool->mem[i].base) {
-+			ret = -ENOMEM;
-+			goto release_buf_pool;
-+		}
++	pix_mp = &cap_dev->format.pix_mp;
++	cap_fmt = cap_dev->format.info;
 +
-+		mali_c720_ctx_mgr_update_buffer(ctx, pool, &pool->mem[i].addr, i);
++	if (sd_fmt.format.width != pix_mp->width ||
++	    sd_fmt.format.height != pix_mp->height) {
++		dev_err(cap_dev->mali_c720->dev,
++			"link '%s':%u -> '%s':%u not valid: %ux%u != %ux%u\n",
++			link->source->entity->name, link->source->index,
++			link->sink->entity->name, link->sink->index,
++			sd_fmt.format.width, sd_fmt.format.height,
++			pix_mp->width, pix_mp->height);
++		return -EPIPE;
 +	}
 +
-+	input_cfg->id = 0;
-+	input_cfg->bit_depth = cfg->bit_depth;
-+	input_cfg->pool_id = pool->pool_id;
++	if (!mali_c720_mbus_code_supports_fmt(cap_fmt, sd_fmt.format.code)) {
++		dev_err(cap_dev->mali_c720->dev,
++			"link '%s':%u -> '%s':%u not valid: mbus_code 0x%04x cannot produce pixel format %p4cc\n",
++			link->source->entity->name, link->source->index,
++			link->sink->entity->name, link->sink->index,
++			sd_fmt.format.code, &pix_mp->pixelformat);
++		return -EPIPE;
++	}
 +
 +	return 0;
++}
 +
-+release_buf_pool:
-+	mali_c720_ctx_mgr_release_buffer_pool(ctx, pool);
++static const struct media_entity_operations mali_c720_media_ops = {
++	.link_validate = mali_c720_link_validate,
++};
 +
-+	while (i--) {
-+		dma_free_coherent(mali_c720->dev,
-+				  pool->buffer_size,
-+				  pool->mem[i].base,
-+				  pool->mem[i].addr);
++static int mali_c720_vb2_queue_setup(struct vb2_queue *q, unsigned int *num_buffers,
++				     unsigned int *num_planes, unsigned int sizes[],
++				     struct device *alloc_devs[])
++{
++	struct mali_c720_cap_dev *cap_dev = q->drv_priv;
++	unsigned int i;
++
++	if (*num_planes) {
++		if (*num_planes != cap_dev->format.pix_mp.num_planes)
++			return -EINVAL;
++
++		for (i = 0; i < cap_dev->format.pix_mp.num_planes; i++)
++			if (sizes[i] < cap_dev->format.pix_mp.plane_fmt[i].sizeimage)
++				return -EINVAL;
++	} else {
++		*num_planes = cap_dev->format.pix_mp.num_planes;
++		for (i = 0; i < cap_dev->format.pix_mp.num_planes; i++)
++			sizes[i] = cap_dev->format.pix_mp.plane_fmt[i].sizeimage;
 +	}
 +
-+	return ret;
++	return 0;
 +}
 +
-+static void mali_c720_stop_inputs(struct mali_c720_slot_input *slot_input)
++static void mali_c720_buf_queue(struct vb2_buffer *vb)
 +{
-+	struct v4l2_subdev *src_sd = media_entity_to_v4l2_subdev(slot_input->src_pad->entity);
++	struct mali_c720_cap_dev *cap_dev = vb2_get_drv_priv(vb->vb2_queue);
++	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
++	struct mali_c720_cap_buffer *buf = container_of(vbuf,
++						   struct mali_c720_cap_buffer, vb);
++	unsigned int i;
 +
-+	v4l2_subdev_disable_streams(src_sd, slot_input->src_pad->index,
-+				    BIT(slot_input->stream));
++	for (i = 0; i < cap_dev->format.pix_mp.num_planes; i++) {
++		unsigned long size = cap_dev->format.pix_mp.plane_fmt[i].sizeimage;
++
++		vb2_set_plane_payload(vb, i, size);
++	}
++
++	buf->vb.field = V4L2_FIELD_NONE;
++
++	scoped_guard(spinlock, &cap_dev->buffers.lock)
++		list_add_tail(&buf->queue, &cap_dev->buffers.input);
 +}
 +
-+static int mali_c720_input_enable_streams(struct v4l2_subdev *sd,
-+					  struct v4l2_subdev_state *state, u32 pad,
-+					  u64 streams_mask)
++static int mali_c720_buf_init(struct vb2_buffer *vb)
 +{
-+	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
-+	struct mali_c720 *mali_c720 = mdev->mali_c720;
++	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
++	struct mali_c720_cap_buffer *buf = container_of(vbuf,
++						   struct mali_c720_cap_buffer, vb);
++
++	buf->addr = vb2_dma_contig_plane_dma_addr(vb, 0);
++	if (!IS_ALIGNED(buf->addr, 32)) {
++		dev_dbg(vb->vb2_queue->dev,
++			"Capture buffer DMA address is not 32-byte aligned\n");
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static void mali_c720_buf_request_complete(struct vb2_buffer *vb)
++{
++}
++
++bool mali_c720_cap_dev_uses_requests(struct mali_c720_cap_dev *cap_dev)
++{
++	return video_is_registered(&cap_dev->vdev) &&
++	       vb2_is_streaming(&cap_dev->queue) &&
++	       cap_dev->queue.uses_requests;
++}
++
++struct media_request *mali_c720_cap_dev_get_request(struct mali_c720_cap_dev *cap_dev)
++{
++	struct mali_c720_cap_buffer *buf;
++
++	if (!mali_c720_cap_dev_uses_requests(cap_dev))
++		return NULL;
++
++	guard(spinlock)(&cap_dev->buffers.lock);
++
++	buf = list_first_entry_or_null(&cap_dev->buffers.input,
++				       struct mali_c720_cap_buffer, queue);
++
++	return buf ? buf->vb.vb2_buf.request : NULL;
++}
++
++int mali_c720_cap_dev_is_ready(struct mali_c720_cap_dev *cap_dev)
++{
++	struct mali_c720_cap_buffer *buf;
++
++	if (!video_is_registered(&cap_dev->vdev))
++		return -ENODEV;
++
++	if (!vb2_is_streaming(&cap_dev->queue))
++		return -ENODEV;
++
++	scoped_guard(spinlock, &cap_dev->buffers.lock) {
++		buf = list_first_entry_or_null(&cap_dev->buffers.input,
++					       struct mali_c720_cap_buffer, queue);
++
++		if (!buf)
++			return -ENOENT;
++	}
++
++	return 0;
++}
++
++void mali_c720_cap_dev_set_next_buffer(struct mali_c720_cap_dev *cap_dev,
++				       struct media_request *req)
++{
++	struct mali_c720 *mali_c720 = cap_dev->mali_c720;
 +	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
-+	struct mali_c720_input *input = mali_c720_sd_to_sd(mdev, struct mali_c720_input);
-+	struct mali_c720_input_cfg input_cfg = {0};
-+	struct mali_c720_slot_input *slot_input = &input->slot_input;
-+	struct v4l2_subdev_route *route;
-+	struct v4l2_subdev *src_sd;
++	struct mali_c720_buffer_pool *pool = &cap_dev->buffers.pool;
++	struct mali_c720_cap_buffer *buf;
++
++	if (!video_is_registered(&cap_dev->vdev))
++		return;
++
++	if (!vb2_is_streaming(&cap_dev->queue))
++		return;
++
++	scoped_guard(spinlock, &cap_dev->buffers.lock) {
++		buf = list_first_entry_or_null(&cap_dev->buffers.input,
++					       struct mali_c720_cap_buffer, queue);
++
++		if (buf && (!buf->vb.vb2_buf.request ||
++			    buf->vb.vb2_buf.request == req)) {
++			mali_c720_ctx_mgr_update_buffer(ctx, pool, &buf->addr, 0);
++			list_move_tail(&buf->queue, &cap_dev->buffers.processing);
++			return;
++		}
++	}
++
++	mali_c720_ctx_mgr_update_buffer(ctx, pool, NULL, 0);
++}
++
++void mali_c720_cap_dev_buffer_done(struct mali_c720_cap_dev *cap_dev,
++				   bool success)
++{
++	struct mali_c720 *mali_c720 = cap_dev->mali_c720;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
++	struct mali_c720_cap_buffer *buf;
++
++	if (!video_is_registered(&cap_dev->vdev))
++		return;
++
++	if (!vb2_is_streaming(&cap_dev->queue))
++		return;
++
++	guard(spinlock)(&cap_dev->buffers.lock);
++
++	buf = list_first_entry_or_null(&cap_dev->buffers.processing,
++				       struct mali_c720_cap_buffer, queue);
++	if (!buf)
++		return;
++
++	if (mali_c720_ctx_mgr_check_output_buffer_status(ctx, &cap_dev->buffers.pool))
++		success = false;
++
++	if (success) {
++		buf->vb.vb2_buf.timestamp = ctx->timestamp;
++		buf->vb.sequence = ctx->frame_sequence;
++	}
++
++	vb2_buffer_done(&buf->vb.vb2_buf, success ? VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR);
++	list_del(&buf->queue);
++}
++
++static void mali_c720_cap_dev_return_buffers(struct mali_c720_cap_dev *cap_dev,
++					     enum vb2_buffer_state state)
++{
++	struct mali_c720_cap_buffer *buf, *tmp;
++
++	guard(spinlock)(&cap_dev->buffers.lock);
++
++	list_for_each_entry_safe(buf, tmp, &cap_dev->buffers.input, queue) {
++		list_del(&buf->queue);
++		vb2_buffer_done(&buf->vb.vb2_buf, state);
++	}
++
++	list_for_each_entry_safe(buf, tmp, &cap_dev->buffers.processing, queue) {
++		list_del(&buf->queue);
++		vb2_buffer_done(&buf->vb.vb2_buf, state);
++	}
++}
++
++static int mali_c720_cap_dev_buffer_pool_configure(struct mali_c720_cap_dev *cap_dev)
++{
++	struct mali_c720 *mali_c720 = cap_dev->mali_c720;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
 +	int ret;
 +
-+	for_each_active_route(&state->routing, route) {
-+		if (route->source_pad != pad)
-+			continue;
++	ret = mali_c720_ctx_mgr_request_buffer_pool(ctx,
++						    &cap_dev->format.buffer_request,
++						    &cap_dev->buffers.pool);
++	if (ret)
++		return ret;
 +
-+		slot_input->sink_pad = &input->pads[route->sink_pad];
-+		slot_input->stream = route->sink_stream;
-+		break;
++	return 0;
++}
++
++static void mali_c720_cap_dev_release_buffer_pool(struct mali_c720_cap_dev *cap_dev)
++{
++	struct mali_c720 *mali_c720 = cap_dev->mali_c720;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
++	struct mali_c720_buffer_pool *pool = &cap_dev->buffers.pool;
++
++	mali_c720_ctx_mgr_release_buffer_pool(ctx, pool);
++}
++
++static int mali_c720_vb2_start_streaming(struct vb2_queue *q, unsigned int count)
++{
++	struct mali_c720_cap_dev *cap_dev = q->drv_priv;
++	struct mali_c720 *mali_c720 = cap_dev->mali_c720;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
++	int ret;
++
++	guard(mutex)(&mali_c720->device_lock);
++
++	if (!media_devnode_is_registered(mali_c720->media_dev.devnode)) {
++		ret = -ENODEV;
++		goto err_return_buffers;
 +	}
 +
-+	if (!slot_input->sink_pad) {
-+		dev_err(mali_c720->dev, "No active route for source pad %u\n", pad);
-+		ret = -EINVAL;
-+		goto err_free_input_ports;
-+	}
++	ret = pm_runtime_resume_and_get(mali_c720->dev);
++	if (ret)
++		goto err_return_buffers;
 +
-+	slot_input->src_pad = media_pad_remote_pad_unique(slot_input->sink_pad);
-+	ret = PTR_ERR_OR_ZERO(slot_input->src_pad);
++	ret = video_device_pipeline_start(&cap_dev->vdev, &mali_c720->pipe);
 +	if (ret) {
-+		dev_err(mali_c720->dev, "Input pad %u not connected\n",
-+			slot_input->sink_pad->index);
-+		goto err_free_input_ports;
++		dev_err(mali_c720->dev, "%s failed to start media pipeline\n",
++			cap_dev->vdev.name);
++		goto err_pm_put;
 +	}
 +
-+	ret = mali_c720_prepare_input_port(input, state, slot_input, &input_cfg);
++	ret = mali_c720_alloc_context(ctx);
 +	if (ret)
-+		goto err_free_input_ports;
++		goto err_stop_video_pipeline;
 +
-+	slot_input->prepared = true;
-+	src_sd = media_entity_to_v4l2_subdev(slot_input->src_pad->entity);
-+	ret = v4l2_subdev_enable_streams(src_sd, slot_input->src_pad->index,
-+					 BIT(slot_input->stream));
++	ret = mali_c720_cap_dev_buffer_pool_configure(cap_dev);
++	if (ret) {
++		dev_err(mali_c720->dev, "%s failed to request output buffers\n",
++			cap_dev->vdev.name);
++		goto err_free_context;
++	}
++
++	ret = v4l2_subdev_enable_streams(cap_dev->src_sd, cap_dev->src_pad,
++					 BIT(0));
 +	if (ret && ret != -EALREADY) {
-+		dev_err(mali_c720->dev, "Failed to start input source\n");
-+		goto err_stop_sources;
++		dev_err(mali_c720->dev, "%s failed to start src subdev\n",
++			cap_dev->vdev.name);
++		goto err_release_buffer_pool;
 +	}
-+
-+	mali_c720_ctx_mgr_prepare_context(ctx, &input_cfg);
-+
-+	ret = mali_c720_ctx_mgr_start_context_inputs(ctx);
-+	if (ret)
-+		goto err_stop_context;
 +
 +	return 0;
 +
-+err_stop_context:
-+	mali_c720_ctx_mgr_stop_context(ctx);
-+	mali_c720_ctx_mgr_stop_context_inputs(ctx);
-+err_stop_sources:
-+	mali_c720_stop_inputs(slot_input);
-+err_free_input_ports:
-+	mali_c720_free_input_ports(input);
++err_release_buffer_pool:
++	mali_c720_cap_dev_release_buffer_pool(cap_dev);
++err_free_context:
++	mali_c720_free_context(ctx);
++err_stop_video_pipeline:
++	video_device_pipeline_stop(&cap_dev->vdev);
++err_pm_put:
++	pm_runtime_put(mali_c720->dev);
++err_return_buffers:
++	mali_c720_cap_dev_return_buffers(cap_dev, VB2_BUF_STATE_QUEUED);
 +
 +	return ret;
 +}
 +
-+static int mali_c720_input_disable_streams(struct v4l2_subdev *sd,
-+					   struct v4l2_subdev_state *state, u32 pad,
-+					   u64 streams_mask)
++static void mali_c720_vb2_stop_streaming(struct vb2_queue *q)
 +{
-+	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
-+	struct mali_c720_input *input = mali_c720_sd_to_sd(mdev, struct mali_c720_input);
-+	struct mali_c720_context *ctx = mali_c720_get_active_context(mdev->mali_c720);
-+	struct mali_c720_slot_input *slot_input = &input->slot_input;
++	struct mali_c720_cap_dev *cap_dev = q->drv_priv;
++	struct mali_c720 *mali_c720 = cap_dev->mali_c720;
++	struct mali_c720_context *ctx = mali_c720_get_active_context(mali_c720);
++	struct mali_c720_isp *isp = &mali_c720->isp;
++	struct v4l2_subdev *isp_sd = &isp->mdev.sd;
 +
-+	mali_c720_ctx_mgr_stop_context_inputs(ctx);
-+	mali_c720_stop_inputs(slot_input);
-+	mali_c720_free_input_ports(input);
++	guard(mutex)(&mali_c720->device_lock);
 +
++	v4l2_subdev_disable_streams(isp_sd, MALI_C720_ISP_PAD_SOURCE_HV,
++				    BIT(0));
++	v4l2_subdev_disable_streams(cap_dev->src_sd, cap_dev->src_pad,
++				    BIT(0));
++	mali_c720_cap_dev_release_buffer_pool(cap_dev);
++	mali_c720_cap_dev_return_buffers(cap_dev, VB2_BUF_STATE_ERROR);
++
++	mali_c720_free_context(ctx);
++
++	video_device_pipeline_stop(&cap_dev->vdev);
++
++	pm_runtime_put_autosuspend(mali_c720->dev);
++	pm_runtime_mark_last_busy(mali_c720->dev);
++}
++
++static const struct vb2_ops mali_c720_vb2_ops = {
++	.queue_setup		= &mali_c720_vb2_queue_setup,
++	.buf_queue		= &mali_c720_buf_queue,
++	.buf_init		= &mali_c720_buf_init,
++	.start_streaming	= &mali_c720_vb2_start_streaming,
++	.stop_streaming		= &mali_c720_vb2_stop_streaming,
++	.buf_request_complete	= &mali_c720_buf_request_complete,
++};
++
++static const struct v4l2_file_operations mali_c720_v4l2_fops = {
++	.owner = THIS_MODULE,
++	.unlocked_ioctl = video_ioctl2,
++	.open = v4l2_fh_open,
++	.release = vb2_fop_release,
++	.poll = vb2_fop_poll,
++	.mmap = vb2_fop_mmap,
++};
++
++static void mali_c720_try_fmt(struct mali_c720_cap_dev *cap_dev,
++			      struct v4l2_pix_format_mplane *pix_mp)
++{
++	const struct mali_c720_v4l2_format_info *info;
++	const struct mali_c720_mbus_format_info *cfg;
++	struct v4l2_plane_pix_format *plane, *y_plane;
++	u32 requested_stride = pix_mp->plane_fmt[0].bytesperline;
++	unsigned int i;
++
++	info = mali_c720_get_v4l2_config_by_fourcc(pix_mp->pixelformat);
++	if (!info || !mali_c720_format_supported_by_vdev(info, cap_dev->id))
++		info = mali_c720_get_v4l2_config_by_fourcc(cap_dev->format.default_format);
++
++	cfg = mali_c720_get_mbus_config_by_code(info->mbus_code);
++
++	pix_mp->pixelformat = info->fourcc;
++	v4l_bound_align_image(&pix_mp->width, MALI_C720_MIN_OUTPUT_WIDTH,
++			      MALI_C720_MAX_WIDTH, 1,
++			      &pix_mp->height, MALI_C720_MIN_OUTPUT_HEIGHT,
++			      MALI_C720_MAX_HEIGHT, 1, 0);
++
++	pix_mp->field = V4L2_FIELD_NONE;
++	if (cfg->type & (MALI_C720_FORMAT_RGB | MALI_C720_FORMAT_YUV))
++		pix_mp->colorspace = V4L2_COLORSPACE_SRGB;
++	else
++		pix_mp->colorspace = V4L2_COLORSPACE_RAW;
++
++	pix_mp->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(pix_mp->colorspace);
++	if (cfg->type & MALI_C720_FORMAT_YUV)
++		pix_mp->ycbcr_enc = V4L2_YCBCR_ENC_709;
++	else
++		pix_mp->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(pix_mp->colorspace);
++
++	if (pix_mp->colorspace == V4L2_COLORSPACE_RAW)
++		pix_mp->quantization = V4L2_QUANTIZATION_FULL_RANGE;
++	else
++		pix_mp->quantization =
++			V4L2_MAP_QUANTIZATION_DEFAULT(cfg->type & MALI_C720_FORMAT_RGB,
++						      pix_mp->colorspace,
++						      pix_mp->ycbcr_enc);
++
++	/* Only contiguous multi-planar formats are supported. */
++	pix_mp->num_planes = 1;
++	memset(pix_mp->plane_fmt, 0, sizeof(pix_mp->plane_fmt));
++
++	y_plane = &pix_mp->plane_fmt[0];
++	y_plane->bytesperline = clamp(requested_stride,
++				      DIV_ROUND_UP(info->bpp[0] * pix_mp->width, 8),
++				      65504U);
++	y_plane->bytesperline = ALIGN(y_plane->bytesperline, 32);
++	y_plane->sizeimage = y_plane->bytesperline * pix_mp->height;
++
++	for (i = 1; i < info->comp_planes; i++) {
++		plane = &pix_mp->plane_fmt[i];
++
++		plane->bytesperline = y_plane->bytesperline;
++		plane->sizeimage = DIV_ROUND_UP(plane->bytesperline * pix_mp->height,
++						info->vdiv);
++
++		y_plane->sizeimage += plane->sizeimage;
++	}
++}
++
++static int mali_c720_try_fmt_vid_cap_mplane(struct file *file, void *fh,
++					    struct v4l2_format *f)
++{
++	struct mali_c720_cap_dev *cap_dev = video_drvdata(file);
++
++	mali_c720_try_fmt(cap_dev, &f->fmt.pix_mp);
 +	return 0;
 +}
 +
-+static const struct v4l2_subdev_pad_ops mali_c720_input_pad_ops = {
-+	.enum_mbus_code		= mali_c720_input_enum_mbus_code,
-+	.enum_frame_size	= mali_c720_input_enum_frame_size,
-+	.get_fmt		= v4l2_subdev_get_fmt,
-+	.set_fmt		= mali_c720_input_set_fmt,
-+	.link_validate		= v4l2_subdev_link_validate_default,
-+	.enable_streams		= mali_c720_input_enable_streams,
-+	.disable_streams	= mali_c720_input_disable_streams,
-+};
-+
-+static const struct v4l2_subdev_ops mali_c720_input_ops = {
-+	.pad	= &mali_c720_input_pad_ops,
-+};
-+
-+static int mali_c720_input_init_state(struct v4l2_subdev *sd,
-+				      struct v4l2_subdev_state *state)
++static void mali_c720_set_format(struct mali_c720_cap_dev *cap_dev,
++				 struct v4l2_pix_format_mplane *pix_mp)
 +{
-+	static const struct v4l2_mbus_framefmt format = {
-+		.width = MALI_C720_DEFAULT_WIDTH,
-+		.height = MALI_C720_DEFAULT_HEIGHT,
-+		.field = V4L2_FIELD_NONE,
-+		.code = MEDIA_BUS_FMT_SRGGB24_1X24,
-+		.colorspace = V4L2_COLORSPACE_RAW,
-+		.xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(V4L2_COLORSPACE_RAW),
-+		.ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(V4L2_COLORSPACE_RAW),
-+		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
-+	};
-+	struct v4l2_subdev_route route = {
-+		.sink_pad = MALI_C720_INPUT_PAD_SINK_INPUT0,
-+		.sink_stream = 0,
-+		.source_pad = MALI_C720_INPUT_PAD_SOURCE_SLOT_INPUT,
-+		.source_stream = 0,
-+		.flags = V4L2_SUBDEV_ROUTE_FL_ACTIVE,
-+	};
-+	struct v4l2_subdev_krouting routing = {
-+		.num_routes = 1,
-+		.routes = &route,
-+	};
++	struct mali_c720_buffer_request_info *req = &cap_dev->format.buffer_request;
++	const struct mali_c720_v4l2_format_info *info;
++	unsigned int i;
 +
-+	return v4l2_subdev_set_routing_with_fmt(sd, state, &routing, &format);
-+}
++	mali_c720_try_fmt(cap_dev, pix_mp);
 +
-+static const struct v4l2_subdev_internal_ops mali_c720_input_internal_ops = {
-+	.init_state = mali_c720_input_init_state,
-+};
++	cap_dev->format.pix_mp = *pix_mp;
++	cap_dev->format.info = mali_c720_get_v4l2_config_by_fourcc(pix_mp->pixelformat);
++	info = cap_dev->format.info;
 +
-+static int mali_c720_input_subdev_link_setup(struct media_entity *entity,
-+					     const struct media_pad *local,
-+					     const struct media_pad *remote,
-+					     u32 flags)
-+{
-+	struct v4l2_subdev *sd = media_entity_to_v4l2_subdev(entity);
-+	struct mali_c720 *mali_c720 = v4l2_sd_to_mali_c720_sd(sd)->mali_c720;
-+	struct media_pad *remote_src;
++	memset(req, 0, sizeof(*req));
++	req->type = MALI_C720_BUF_TYPE_OUT;
++	req->sub_type = cap_dev->id;
++	req->width = pix_mp->width;
++	req->height = pix_mp->height;
 +
-+	/*
-+	 * Sink and source pads support only one enabled connection.
-+	 */
-+
-+	if (flags & MEDIA_LNK_FL_ENABLED) {
-+		remote_src = media_pad_remote_pad_unique(local);
-+
-+		/* No previous link connected */
-+		if (IS_ERR(remote_src))
-+			return 0;
-+
-+		if (remote_src != remote) {
-+			dev_err(mali_c720->dev,
-+				"Input pad %u is already connected to another pad\n",
-+				local->index);
-+			return -EBUSY;
-+		}
++	req->line_offset[0] = pix_mp->plane_fmt[0].bytesperline;
++	req->plane_size[0] = pix_mp->plane_fmt[0].bytesperline * pix_mp->height;
++	for (i = 1; i < info->comp_planes; i++) {
++		req->line_offset[i] = pix_mp->plane_fmt[i].bytesperline;
++		req->plane_size[i] = pix_mp->plane_fmt[i].sizeimage;
 +	}
 +
++	req->num_out_planes = info->comp_planes;
++	req->buffer_cfg = info->buffer_cfg;
++}
++
++static int mali_c720_s_fmt_vid_cap_mplane(struct file *file, void *fh,
++					  struct v4l2_format *f)
++{
++	struct mali_c720_cap_dev *cap_dev = video_drvdata(file);
++
++	if (media_entity_is_streaming(&cap_dev->vdev.entity))
++		return -EBUSY;
++
++	if (vb2_is_busy(&cap_dev->queue))
++		return -EBUSY;
++
++	mali_c720_set_format(cap_dev, &f->fmt.pix_mp);
 +	return 0;
 +}
 +
-+static int mali_c720_input_get_fwnode_pad(struct media_entity *entity,
-+					  struct fwnode_endpoint *endpoint)
++static int mali_c720_g_fmt_vid_cap_mplane(struct file *file, void *fh,
++					  struct v4l2_format *f)
 +{
-+	int port;
++	struct mali_c720_cap_dev *cap_dev = video_drvdata(file);
 +
-+	port = v4l2_subdev_get_fwnode_pad_1_to_1(entity, endpoint);
-+	if (port < 0)
-+		return port;
-+	if (port)
++	f->fmt.pix_mp = cap_dev->format.pix_mp;
++
++	return 0;
++}
++
++static int mali_c720_enum_fmt_vid_cap_mplane(struct file *file, void *fh,
++					     struct v4l2_fmtdesc *f)
++{
++	struct mali_c720_cap_dev *cap_dev = video_drvdata(file);
++	const struct mali_c720_v4l2_format_info *info;
++	struct mali_c720_v4l2_format_match match;
++
++	match.dev_id = cap_dev->id;
++	match.mbus_code = f->mbus_code;
++
++	info = mali_c720_get_v4l2_config_by_matched_index(f->index, &match);
++	if (info) {
++		f->pixelformat = info->fourcc;
++		return 0;
++	}
++
++	return -EINVAL;
++}
++
++static int mali_c720_enum_framesizes(struct file *file, void *fh,
++				     struct v4l2_frmsizeenum *fsize)
++{
++	struct mali_c720_cap_dev *cap_dev = video_drvdata(file);
++	const struct mali_c720_v4l2_format_info *info;
++
++	if (fsize->index)
 +		return -EINVAL;
 +
-+	return MALI_C720_INPUT_PAD_SINK_INPUT0;
++	info = mali_c720_get_v4l2_config_by_fourcc(fsize->pixel_format);
++	if (!info || !mali_c720_format_supported_by_vdev(info, cap_dev->id))
++		return -EINVAL;
++
++	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
++	fsize->stepwise.min_width = MALI_C720_MIN_OUTPUT_WIDTH;
++	fsize->stepwise.max_width = MALI_C720_MAX_WIDTH;
++	fsize->stepwise.step_width = 2;
++	fsize->stepwise.min_height = MALI_C720_MIN_OUTPUT_HEIGHT;
++	fsize->stepwise.max_height = MALI_C720_MAX_HEIGHT;
++	fsize->stepwise.step_height = 2;
++
++	return 0;
 +}
 +
-+static const struct media_entity_operations mali_c720_input_media_ops = {
-+	.link_setup		= mali_c720_input_subdev_link_setup,
-+	.link_validate		= v4l2_subdev_link_validate,
-+	.get_fwnode_pad		= mali_c720_input_get_fwnode_pad,
++static int mali_c720_querycap(struct file *file, void *fh,
++			      struct v4l2_capability *cap)
++{
++	strscpy(cap->driver, MALI_C720_DRIVER_NAME, sizeof(cap->driver));
++	strscpy(cap->card, "ARM Mali-C720 ISP", sizeof(cap->card));
++
++	return 0;
++}
++
++static const struct v4l2_ioctl_ops mali_c720_v4l2_ioctl_ops = {
++	.vidioc_reqbufs = vb2_ioctl_reqbufs,
++	.vidioc_querybuf = vb2_ioctl_querybuf,
++	.vidioc_create_bufs = vb2_ioctl_create_bufs,
++	.vidioc_qbuf = vb2_ioctl_qbuf,
++	.vidioc_expbuf = vb2_ioctl_expbuf,
++	.vidioc_dqbuf = vb2_ioctl_dqbuf,
++	.vidioc_prepare_buf = vb2_ioctl_prepare_buf,
++	.vidioc_streamon = vb2_ioctl_streamon,
++	.vidioc_streamoff = vb2_ioctl_streamoff,
++	.vidioc_try_fmt_vid_cap_mplane = mali_c720_try_fmt_vid_cap_mplane,
++	.vidioc_s_fmt_vid_cap_mplane = mali_c720_s_fmt_vid_cap_mplane,
++	.vidioc_g_fmt_vid_cap_mplane = mali_c720_g_fmt_vid_cap_mplane,
++	.vidioc_enum_fmt_vid_cap = mali_c720_enum_fmt_vid_cap_mplane,
++	.vidioc_enum_framesizes = mali_c720_enum_framesizes,
++	.vidioc_querycap = mali_c720_querycap,
++	.vidioc_subscribe_event = v4l2_ctrl_subscribe_event,
++	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
 +};
 +
-+int mali_c720_register_input(struct mali_c720 *mali_c720)
++static int mali_c720_register_cap_dev(struct mali_c720 *mali_c720,
++				      enum mali_c720_cap_devs cap_dev_id)
 +{
-+	struct mali_c720_input *input = &mali_c720->input;
-+	struct mali_c720_subdev *mdev = &input->mdev;
-+	struct v4l2_subdev *sd = &mdev->sd;
++	struct mali_c720_cap_dev *cap_dev = &mali_c720->cap_devs[cap_dev_id];
++	struct v4l2_pix_format_mplane pix_mp;
++	struct video_device *vdev;
++	struct vb2_queue *vb2q;
 +	int ret;
 +
-+	mdev->mali_c720 = mali_c720;
++	vdev = &cap_dev->vdev;
++	vb2q = &cap_dev->queue;
 +
-+	v4l2_subdev_init(sd, &mali_c720_input_ops);
-+	sd->dev = mali_c720->dev;
-+	sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE | V4L2_SUBDEV_FL_STREAMS;
-+	sd->entity.ops = &mali_c720_input_media_ops;
-+	sd->entity.function = MEDIA_ENT_F_PROC_VIDEO_ISP;
-+	sd->internal_ops = &mali_c720_input_internal_ops;
-+	strscpy(sd->name, "mali-c720 input", sizeof(sd->name));
++	cap_dev->id = cap_dev_id;
++	cap_dev->mali_c720 = mali_c720;
++	mutex_init(&cap_dev->lock);
++	INIT_LIST_HEAD(&cap_dev->buffers.input);
++	INIT_LIST_HEAD(&cap_dev->buffers.processing);
++	spin_lock_init(&cap_dev->buffers.lock);
 +
-+	input->pads[MALI_C720_INPUT_PAD_SINK_INPUT0].flags =
-+		MEDIA_PAD_FL_SINK | MEDIA_PAD_FL_MUST_CONNECT;
-+	input->pads[MALI_C720_INPUT_PAD_SOURCE_SLOT_INPUT].flags = MEDIA_PAD_FL_SOURCE;
++	strscpy(cap_dev->vdev.name, capture_device_names[cap_dev_id],
++		sizeof(cap_dev->vdev.name));
 +
-+	ret = media_entity_pads_init(&sd->entity,
-+				     MALI_C720_INPUT_NUM_PADS,
-+				     input->pads);
++	memset(&pix_mp, 0, sizeof(pix_mp));
++
++	pix_mp.width = MALI_C720_DEFAULT_WIDTH;
++	pix_mp.height = MALI_C720_DEFAULT_HEIGHT;
++
++	switch (cap_dev->id) {
++	case MALI_C720_CAP_DEV_FR0_RGB:
++		cap_dev->src_sd =
++			&mali_c720->fr_pipe.mdev.sd;
++		cap_dev->src_pad = MALI_C720_FR_PIPE_PAD_SOURCE_RGB;
++		cap_dev->format.default_format = V4L2_PIX_FMT_RGB24;
++		break;
++	case MALI_C720_CAP_DEV_FR0_YUV:
++		cap_dev->src_sd =
++			&mali_c720->fr_pipe.mdev.sd;
++		cap_dev->src_pad = MALI_C720_FR_PIPE_PAD_SOURCE_YUV;
++		cap_dev->format.default_format = V4L2_PIX_FMT_NV12;
++		break;
++	default:
++		dev_warn_once(mali_c720->dev,
++			      "Invalid capture device id %u\n", cap_dev->id);
++		ret = -EINVAL;
++		goto err_destroy_mutex;
++	}
++
++	cap_dev->pad.flags = MEDIA_PAD_FL_SINK | MEDIA_PAD_FL_MUST_CONNECT;
++	ret = media_entity_pads_init(&cap_dev->vdev.entity, 1, &cap_dev->pad);
 +	if (ret)
-+		goto err_clear_parent;
++		goto err_destroy_mutex;
 +
-+	ret = v4l2_subdev_init_finalize(sd);
-+	if (ret)
++	vb2q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
++	vb2q->io_modes = VB2_MMAP | VB2_DMABUF;
++	vb2q->drv_priv = cap_dev;
++	vb2q->mem_ops = &vb2_dma_contig_memops;
++	vb2q->ops = &mali_c720_vb2_ops;
++	vb2q->buf_struct_size = sizeof(struct mali_c720_cap_buffer);
++	vb2q->min_queued_buffers = 0;
++	vb2q->supports_requests = 1;
++	vb2q->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC |
++				V4L2_BUF_FLAG_TSTAMP_SRC_SOE;
++	vb2q->lock = &cap_dev->lock;
++	vb2q->dev = mali_c720->dev;
++
++	ret = vb2_queue_init(vb2q);
++	if (ret) {
++		dev_err(mali_c720->dev, "%s vb2 queue init failed\n",
++			cap_dev->vdev.name);
 +		goto err_cleanup_media_entity;
++	}
 +
-+	ret = v4l2_device_register_subdev(&mali_c720->v4l2_dev, sd);
-+	if (ret)
-+		goto err_cleanup_subdev;
++	vdev->release = video_device_release_empty;
++	vdev->fops = &mali_c720_v4l2_fops;
++	vdev->ioctl_ops = &mali_c720_v4l2_ioctl_ops;
++	vdev->lock = &cap_dev->lock;
++	vdev->v4l2_dev = &mali_c720->v4l2_dev;
++	vdev->queue = &cap_dev->queue;
++	vdev->device_caps = V4L2_CAP_VIDEO_CAPTURE_MPLANE |
++				V4L2_CAP_STREAMING | V4L2_CAP_IO_MC;
++	vdev->entity.ops = &mali_c720_media_ops;
++	video_set_drvdata(vdev, cap_dev);
++
++	pix_mp.pixelformat = cap_dev->format.default_format;
++	mali_c720_set_format(cap_dev, &pix_mp);
++
++	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
++	if (ret) {
++		dev_err(mali_c720->dev,
++			"%s failed to register video device\n",
++			cap_dev->vdev.name);
++		goto err_release_vb2q;
++	}
 +
 +	return 0;
 +
-+err_cleanup_subdev:
-+	v4l2_subdev_cleanup(sd);
++err_release_vb2q:
++	vb2_queue_release(vb2q);
 +err_cleanup_media_entity:
-+	media_entity_cleanup(&sd->entity);
-+err_clear_parent:
-+	mdev->mali_c720 = NULL;
++	media_entity_cleanup(&cap_dev->vdev.entity);
++err_destroy_mutex:
++	mutex_destroy(&cap_dev->lock);
++	cap_dev->mali_c720 = NULL;
 +
 +	return ret;
 +}
 +
-+void mali_c720_unregister_input(struct mali_c720 *mali_c720)
++int mali_c720_register_capture_devs(struct mali_c720 *mali_c720)
 +{
-+	struct mali_c720_input *input = &mali_c720->input;
-+	struct mali_c720_subdev *mdev = &input->mdev;
++	unsigned int i;
++	int ret;
 +
-+	if (!mdev->mali_c720)
-+		return;
++	for (i = 0; i < MALI_C720_MAX_NUM_CAP_DEVS; i++) {
++		ret = mali_c720_register_cap_dev(mali_c720, i);
++		if (ret)
++			return ret;
++	}
 +
-+	v4l2_device_unregister_subdev(&mdev->sd);
++	return 0;
 +}
 +
-+void mali_c720_cleanup_input(struct mali_c720 *mali_c720)
++static void mali_c720_unregister_cap_dev(struct mali_c720 *mali_c720,
++					 enum mali_c720_cap_devs cap_dev_id)
 +{
-+	struct mali_c720_input *input = &mali_c720->input;
-+	struct mali_c720_subdev *mdev = &input->mdev;
++	struct mali_c720_cap_dev *cap_dev = &mali_c720->cap_devs[cap_dev_id];
 +
-+	if (!mdev->mali_c720)
++	if (!video_is_registered(&cap_dev->vdev))
 +		return;
 +
-+	v4l2_subdev_cleanup(&mdev->sd);
-+	media_entity_cleanup(&mdev->sd.entity);
-+	mdev->mali_c720 = NULL;
++	vb2_video_unregister_device(&cap_dev->vdev);
 +}
++
++static void mali_c720_cleanup_cap_dev(struct mali_c720 *mali_c720,
++				      enum mali_c720_cap_devs cap_dev_id)
++{
++	struct mali_c720_cap_dev *cap_dev = &mali_c720->cap_devs[cap_dev_id];
++
++	if (!cap_dev->mali_c720)
++		return;
++
++	media_entity_cleanup(&cap_dev->vdev.entity);
++	mutex_destroy(&cap_dev->lock);
++	cap_dev->mali_c720 = NULL;
++}
++
++void mali_c720_unregister_capture_devs(struct mali_c720 *mali_c720)
++{
++	unsigned int i;
++
++	for (i = 0; i < MALI_C720_MAX_NUM_CAP_DEVS; i++)
++		mali_c720_unregister_cap_dev(mali_c720, i);
++}
++
++void mali_c720_cleanup_capture_devs(struct mali_c720 *mali_c720)
++{
++	unsigned int i;
++
++	for (i = 0; i < MALI_C720_MAX_NUM_CAP_DEVS; i++)
++		mali_c720_cleanup_cap_dev(mali_c720, i);
++}
+diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-common.h b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
+index ca7e04ef27a6ae3c4b41144de579c668255bfcaa..30aae3d8bed8c9e80b417941e8dce5c6e7275d7d 100644
+--- a/drivers/media/platform/arm/mali-c720/mali-c720-common.h
++++ b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
+@@ -10,13 +10,19 @@
+ 
+ #include <linux/io.h>
+ #include <linux/kfifo.h>
++#include <linux/list.h>
+ #include <linux/mutex.h>
+ #include <linux/refcount.h>
+ #include <linux/spinlock.h>
+ #include <linux/videodev2.h>
+ 
++#include <media/media-device.h>
++#include <media/v4l2-ctrls.h>
++#include <media/v4l2-dev.h>
+ #include <media/v4l2-device.h>
+ #include <media/v4l2-subdev.h>
++#include <media/videobuf2-core.h>
++#include <media/videobuf2-v4l2.h>
+ 
+ #include "mali-c720-ctx-mgr.h"
+ #include "mali-c720-discovery.h"
+@@ -29,6 +35,8 @@
+ #include "mali-c720-registers-ctx-mgr.h"
+ #include "mali-c720-registers-modules.h"
+ 
++#define MALI_C720_DRIVER_NAME		"mali-c720"
++
+ #define MALI_C720_MIN_INPUT_WIDTH	256
+ #define MALI_C720_MIN_INPUT_HEIGHT	256
+ #define MALI_C720_MIN_OUTPUT_WIDTH	64
+@@ -145,6 +153,39 @@ enum mali_c720_cap_devs {
+ 	MALI_C720_MAX_NUM_CAP_DEVS,
+ };
+ 
++struct mali_c720_cap_buffer {
++	struct vb2_v4l2_buffer vb;
++	struct list_head queue;
++	dma_addr_t addr;
++};
++
++struct mali_c720_cap_dev {
++	unsigned int id;
++	struct mali_c720 *mali_c720;
++	struct v4l2_subdev *src_sd;
++	u32 src_pad;
++	struct video_device vdev;
++	struct media_pad pad;
++	struct vb2_queue queue;
++	/* Mutex to provide to vb2 */
++	struct mutex lock;
++
++	struct {
++		const struct mali_c720_v4l2_format_info *info;
++		struct v4l2_pix_format_mplane pix_mp;
++		struct mali_c720_buffer_request_info buffer_request;
++		u32 default_format;
++	} format;
++
++	struct {
++		/* Spinlock to guard buffer queue */
++		spinlock_t lock;
++		struct list_head input;
++		struct list_head processing;
++		struct mali_c720_buffer_pool pool;
++	} buffers;
++};
++
+ struct mali_c720_context_regs {
+ 	dma_addr_t dma_handle;
+ 	u8 *base;
+@@ -193,12 +234,15 @@ struct mali_c720 {
+ 	resource_size_t mmio_size;
+ 	u32 top_base;
+ 
++	struct media_device media_dev;
+ 	struct v4l2_device v4l2_dev;
++	struct media_pipeline pipe;
+ 
+ 	struct mali_c720_input input;
+ 	struct mali_c720_isp isp;
+ 	struct mali_c720_vision_pipe vision_pipe;
+ 	struct mali_c720_fr_pipe fr_pipe;
++	struct mali_c720_cap_dev cap_devs[MALI_C720_MAX_NUM_CAP_DEVS];
+ 
+ 	struct mali_c720_registers registers;
+ 	u8 *default_regs;
+@@ -236,8 +280,20 @@ int mali_c720_register_fr_pipe(struct mali_c720 *mali_c720);
+ void mali_c720_unregister_fr_pipe(struct mali_c720 *mali_c720);
+ void mali_c720_cleanup_fr_pipe(struct mali_c720 *mali_c720);
+ 
++int mali_c720_register_capture_devs(struct mali_c720 *mali_c720);
++void mali_c720_unregister_capture_devs(struct mali_c720 *mali_c720);
++void mali_c720_cleanup_capture_devs(struct mali_c720 *mali_c720);
++
+ void mali_c720_fr_pipe_apply_resizer_config(struct mali_c720_fr_pipe *pipe);
+ 
++bool mali_c720_cap_dev_uses_requests(struct mali_c720_cap_dev *cap_dev);
++struct media_request *mali_c720_cap_dev_get_request(struct mali_c720_cap_dev *cap_dev);
++int mali_c720_cap_dev_is_ready(struct mali_c720_cap_dev *cap_dev);
++void mali_c720_cap_dev_set_next_buffer(struct mali_c720_cap_dev *cap_dev,
++				       struct media_request *req);
++void mali_c720_cap_dev_buffer_done(struct mali_c720_cap_dev *cap_dev,
++				   bool success);
++
+ void mali_c720_isp_queue_event_sof(struct mali_c720 *mali_c720, u32 sequence);
+ 
+ #endif /* MALI_C720_COMMON_H */
+diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-ctx-mgr.c b/drivers/media/platform/arm/mali-c720/mali-c720-ctx-mgr.c
+index 8b305ee2437e194cb54bb3ddba22bdba465c3b9f..e0b92d9d15f9fc0a0a4711aad7a0cae14fa52f46 100644
+--- a/drivers/media/platform/arm/mali-c720/mali-c720-ctx-mgr.c
++++ b/drivers/media/platform/arm/mali-c720/mali-c720-ctx-mgr.c
+@@ -1265,7 +1265,13 @@ void mali_c720_ctx_mgr_prepare_frame(struct mali_c720_context *ctx)
+ 
+ void mali_c720_ctx_mgr_buffer_done(struct mali_c720_context *ctx, bool success)
+ {
++	struct mali_c720 *mali_c720 = ctx->mali_c720;
++	unsigned int i;
++
+ 	lockdep_assert_held(&ctx->state_lock);
++
++	for (i = 0; i < MALI_C720_MAX_NUM_CAP_DEVS; i++)
++		mali_c720_cap_dev_buffer_done(&mali_c720->cap_devs[i], success);
+ }
+ 
+ void mali_c720_ctx_mgr_handle_sw_ready(struct mali_c720_context *ctx)
 
 -- 
 2.55.0
