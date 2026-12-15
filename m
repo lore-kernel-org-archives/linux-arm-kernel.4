@@ -2,110 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACE1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 00:13:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3B6606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 00:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jbGuTZ00;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6oA+/Rz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k7mQE8w8;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=huNEQ8nd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LtxXxm5oz8d5JI4sgUZzO+B2eJ+BFG2NI27DW/9+K9U=; b=jbGuTZ00GkRs1o0Do+nWGt8amF
-	TBt71QPf4ah0RTkXBnKyYcf5K8tHTiMLYVIna3iMKuTEc+Jcja6k1DM9+UFlSFUECDkuW5nq3MyhY
-	hdPQNE/5C1BgzrlKSV2wbXVbXO1eOSewmJSR6Z0vU8hXZOaAMivo+cnNRjqaBqrIKMXZzzYPdQ7s5
-	Nc2nioqYcLaIRIwpesxjTw+4OBx1pYKS08WzudUVsnjTGwhxLBz1VIe16idoX7eCa/iiPXaGUYfGq
-	CvLQWIskadgWn0EbYzwNEqmki7YURi0nWPTbrU5PZq2k/VwknnHUoKwx+VBLFLTbWMXTATRPDVVPO
-	4AxKxoxw==;
+	bh=+4+AtAYDw78gJ/88NuJwXFxBe8EgWvzNtjScz/Wi2mQ=; b=k7mQE8w8KX806qEruItwRDLCwm
+	TUNSjC8Bs/n2OIwtV8eSpi84AWDBB7PbAaO9mtB4HpLTxAupPSqD//wb4cZEo3s4ZSB2GPJWvhOvo
+	lgDH5FdKrXX4yqXixe7+KM6XhUNn7117FlRkPyx6gu8xVq6uvHloVKdPgeo8ReffH6xWu82AZwRWd
+	wWbshXHfbV/Bh/z8D7b5KQerfSyJty6Ds7tsvcykVNQ3AxfsbNdGSApmbinpnrywLfdQn343rtduz
+	iLR9jdGxhh1Bcx0SiX9RDLiBVZ2RjY/AO2uc0aTJeFCRKrCf2vwfQFElBpdptFH+i8nWa+ARaQarp
+	2MVmawTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdGA8-00000009I9Y-1mFU;
-	Tue, 15 Dec 2026 00:13:00 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdGIk-00000009IsA-2wr3;
+	Tue, 15 Dec 2026 00:21:54 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdGA2-00000009I5T-2wqz;
-	Tue, 15 Dec 2026 00:12:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C0E5761D65;
-	Tue, 15 Dec 2026 00:12:53 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797293573;
-	b=IHbE55bGyR0LVqip+DMRsed4ehM2mLz06vI3UZlJS7g8xq0ju5ZnsJGACEYRnpcCQ7NY
-	 /1pQJCUZmw2coX/jGFQbwnClvIuRHveauygbcVA0IOcN2MiQIuNr3pgTZJ3hYVxmUpqjW
-	 knd6sspeJ/N+ZAYrGHIUUKYnX4HeaP2KWMUH5Vg+ORHI6BfjzDFRzRqF/kYOrNPHyunlC
-	 /07TzMxWtBo2duKc2d3tTjDOK/fk6U9HdJgbOy4Nu7TA/NsIQpQI7M2cvh0I0ZMfJqbGs
-	 /FAeWoyR2pkeg++8bH7bGRY5S9c1mvYqpGwv0cEisAqDCIckmiOYHSTg+Oxs23tPJLQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797293573;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LtxXxm5oz8d5JI4sgUZzO+B2eJ+BFG2NI27DW/9+K9U=;
-	b=BLuhP7TUElNKsTq3FLuZI3vaqQo2gJUdOqV8yFrM0AFVea3maYdTqhQVUKPY4BRbNG86
-	 7E4eKb0eBOZPS+LAkbv2sPjvSEjdJqVW9GPb7Ytlcn7keq6iWSEsKKgixDnliHN7mHwFV
-	 /h5U5fjR4Ba119v+ayxqejB5Rb/EvpDx7fy4oewu7NCfXuNtjTbX8SgAKXhWc4oQN/NmK
-	 QCC9lwjNh1PFdVtL/qjNe068YvjDi93wrkeG0jHbnNS5FfzTIJbAaMO3piBZUiuYxUNcd
-	 uore/eAH0nAwtiN9zZDLw+8c4cgsdUoo12/25YdAhbBP582XsRZl9IHKKRJQnvsp1xA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	id 1xdGIi-00000009IrY-1unY;
+	Tue, 15 Dec 2026 00:21:54 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797294110;
+	bh=PhiSDHX2lS2N6UggWNTx/blX0d/Zvoyj5bNBfmokI0I=;
+	h=From:Date:Subject:To:Cc:From;
+	b=huNEQ8ndD22zMHVeG60tACkgLnDgllCkieyKw+qBkl/Akyg4e0AaGtZVTyv+5yadU
+	 Cbm8dvm7MtjnkeWjQZQFxS/tgLmMhBRpKLKE5L8gIBsPE1n3JskcHhIa44ZFDLJYmd
+	 dAt3sYUpBYJwZoHWUTpWK5qxYkquwGK33/MHp+eVwQCt59VMCL3zLptjEQX1MfeZMQ
+	 eqCkJaXFePzdURot8yyf0POOvQ0XPSTcCag9kDWVJTYdm00Vl0P8SMJicBdOO2qZq+
+	 /4yOUdgmVfQdS4749FpOJn6RrPJDSM3XkbXhbHeoWwMKlwoG3TP2Mg+rD5eTK7V1Db
+	 vSpMki274qRyA==
+Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 960201F01568;
-	Tue, 15 Dec 2026 00:12:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293573;
-	bh=LtxXxm5oz8d5JI4sgUZzO+B2eJ+BFG2NI27DW/9+K9U=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Q6oA+/Rzq6i+PzIcVwhvKBTkns/TXKmcDK38jKbcjYLigoCRBdJeXB4VtF/3OMc2p
-	 szgUsJwDFNLbM+EdgGCMDVr4ZAr6xeorsAH9jgJB9LRf2ucFbAHPuiZ1zwMo79UrRP
-	 5I/w2ku9gscJQM7RQw1ycriQAzBWDkyRpGomhMax3usc95/4TLEPTlUcVH+us0E2r/
-	 7BiBmnRZUsrha5nrTBlZkcWCKOnZIX3gGobL1yPpYJMOQraWaMj322/mgQdqFjs/yJ
-	 TKDvVC/p6jKBbWlIy+qMW9Br8ELCBYpjpHh6PQxMUjrv5qCFLF0corC7NIOxb7Jlju
-	 RmwbkDWcpEYXQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2388853E12;
-	Tue, 15 Dec 2026 00:12:52 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 00:12:43 +0000
-Subject: [PATCH net-next v6] net: phy: mediatek: support the MT7620
- embedded PHYs
+	(Authenticated sender: sre)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2CBE017E0183;
+	Tue, 15 Dec 2026 01:21:50 +0100 (CET)
+Received: by jupiter.universe (Postfix, from userid 1000)
+	id DB32948002C; Tue, 15 Dec 2026 01:21:49 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+Date: Tue, 15 Dec 2026 01:21:43 +0100
+Subject: [PATCH] usb: dwc3: rockchip: fix gadget mode connection post PHY
+ reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-mt7620-fe-phy-v6-1-65d087c39224@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXJ0Q6CMAxA0V8hfbZJ2+AM/orxQaCTkjjJNgmG8
- O9OeLz3rJA0mia4VitEnS3ZO5RwpwqmqN6W3W4QNGPQJcP9kPRpR+1yMYByuuERnorW/4eQOBa
- u8ZUvTgi94jR8kegsnrknbhvYth9hCmM0ewAAAA==
-X-Change-ID: 20261214-mt7620-fe-phy-0052f11d01b9
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Joris Vaisvila <joey@tinyisr.com>, Felix Fietkau <nbd@nbd.name>, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797293571; l=8872;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=LSHIR3qVPVmgEPmZPnEsws8m2vmhKtqf01XqhJq2XV4=;
- b=sUP4BFBcoBqmkdMpNQoknHbKLWxUOqfM6gUkbAD4PifHcDCCPWCDuhUCgk+vW/Q4qUFtgzGq2
- U8xs8WJfJInC8YXFUuCscFjdWlnlgggKPvic3bDveSW0vI3KCaEBjDb
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-dwc3-rockchip-fix-gadget-after-reset-v1-1-404e18513ba2@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWN0QqDMAxFf0XyvIDtnMJ+ZeyhprFmA5Wk2wTx3
+ +22t3vgcs4GxipscK02UH6LyTwVcKcKaAxTYpRYGHztW+fdBeOHzqgzPWmUBQdZMYWYOGMYMis
+ qW9ld00YXuKGur6GoFuXy/GVu9z/bq38w5a8b9v0AN7XGfYgAAAA=
+X-Change-ID: 20261215-dwc3-rockchip-fix-gadget-after-reset-746d1ae4c7b0
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: Alexey Charkov <alchark@flipper.net>, linux-usb@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ kernel@collabora.com, Sebastian Reichel <sebastian.reichel@collabora.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2826;
+ i=sebastian.reichel@collabora.com; h=from:subject:message-id;
+ bh=PhiSDHX2lS2N6UggWNTx/blX0d/Zvoyj5bNBfmokI0I=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsgiB2/E1Cpy566+PZ4fnSbHHo1RL0pruK45
+ uFvIzkNSjrHIIkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrIIgdAAoJENju1/PI
+ O/qaODwQAKPzdn85RZXII0nnjDpYcpq+Ic4+4HmSHqdaYSwepnORwZBUXXl5ZwXZL4liNNYk0sB
+ ukybvN3PVrZQGwTvwlim8kBPmX+7NCDLBLveQvfX7JB6RT7VV6On3bPR8ADhQAVEer6qmPB4C5y
+ Qo0S0bksTqMs7SkLqNNEMcCmWKKA33yBmcHCDekOPuFlDSOxkYOxu7QEvQRTWMn5iCrk+2SMQ0O
+ zmYnSxpQ39/jN302T7Hj/CFAaAsD/cnSDwO1TT6IEpBbNwWYr19cE9jZS473n6nKIrj4ecmYuDu
+ N8kIqoIU/V/5nQG3cc0indhW/ZFBduX2GvmlgLOeBZxqpK1fb7Ro2JNh73zWoPaN8pzIn0YgluJ
+ N+T5LBgwzrDfM21OmrWxPoABmLp4jzF1avzr/6yHy+026RrL724yzFU/fY8/8bvMIO0O3ATErnv
+ 3NuxpwVECsDWvXkrko05auKvO8v5pS7QKK4LVS9S8Sv9dHvXkX80e4L97qCsaU2TTu2MVNRQLYu
+ nns8uqB4CrCwPyhgXN1prOck0nmemiMb8oFRP1dczO6BNBHG3qQaMzyEECWUcw06w3It4GHQ0i3
+ PUDNC475JmhP+zlBz1z13jxciXy8cyBCjE6WimLKw/MfuzsWOc69GoQjEB2ufbeviwVMDcY4TsL
+ HkPa7gyj+JnX66AaZ3WkvgA==
+X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
+ fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_162152_835853_843E5002 
+X-CRM114-Status: GOOD (  14.34  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,280 +97,86 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Gadget mode does not come back automatically when replugging the USB-C
+cable in swapped orientation due to the involved PHY reset.
 
-The five Fast Ethernet PHYs in MT7620 share analog registers at
-PHY address 1. Several tuning values differ between the MT7620A
-and MT7620N packages. Select them using the Ralink SoC bus ID.
+After some debugging it turns out, that this can be worked around by
+forcing the software controlled PHY VBUS signal in the following order:
+high -> low -> high after the reset (initial falling edge is important).
 
-The switch sets GPC1.PHY_BASE to zero before resetting the PHYs,
-so MDIO addresses 0 through 4 select the per-port tuning values.
+After closer inspection the problem is that the port ends up in
+SS.Disabled during the reset and does not recover from that. The falling
+VBUS edge generates a disconnect event and dwc3's disconnect handler
+then moves it back to Rx.Detect.
 
-Use phy_package_init_once() in probe to program the shared registers
-and report any failure to tune them. Hold the MDIO bus lock across
-page selection, tuning and page restoration. Keep the two per-port
-writes in config_init() so they run on each initialization.
+Instead of doing the VBUS trickery, which would require some wait
+times, just directly reset the state back to Rx.Detect after the
+reset when necessary.
 
-Share the page accessors and module with MT7628. Keep its exact ID
-match and initialization sequence. MT7620 has a separate model ID.
-
-The tuning values come from the Ralink initialization sequence used
-by OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
-
-OpenAI Codex (GPT-6) assisted with the implementation, tests and
-changelog.
-
-Link: https://lore.kernel.org/r/af1e2928-07e2-4963-a326-8254076cd265@lunn.ch
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Fixes: 23223c5c41b0 ("usb: dwc3: rockchip: add USBDP PHY reset quirk")
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
-The MT7620 switch driver proposed in the DSA RFC registers the MDIO
-bus for these PHYs [1].
+In v19 of the Rockchip glue driver I've dropped the gadget mode fix to
+speed up processing of the main problem fix. The gadget mode fix
+contained in [v18] was completely different from this fix, as I figured
+out the actual root cause in the mean time (see patch description).
 
-[1] https://lore.kernel.org/r/20261213-mt7620-dsa-rfc-draft-20261208-v5-8-04f79bebed10@gmail.com
+[v18] https://lore.kernel.org/all/20261021-b4-rockchip-dwc3-rockchip-glue-v18-7-60000d03fca2@collabora.com/
 
-Tested on a ZBT WE826-T2 (MT7620A ECO 6) using a RAM kernel with
-the separate Ethernet, switch and board patches. All five PHYs
-(0x03a2940d) attached at boot and again after rebinding the switch.
-WAN and LAN1 negotiated 100 Mbps full duplex and passed ping tests.
-I have not tested MT7620N or MT7628 on hardware.
+Considering the patch is different I start at PATCHv1 again.
 
-Changes in v6:
-- Split out DSA RFC v5 patch 1/8 for independent testing on net-next.
-- Extend the existing MediaTek Fast Ethernet PHY driver and use
-  the Ralink SoC bus ID to select the package tuning.
-- Use phy_package_init_once() in probe instead of a private flag
-  and package lock, as suggested by Andrew Lunn.
-- Report shared tuning failures at probe time.
-- Link to v5: https://lore.kernel.org/r/20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com
+I will work on the other comments on v19 post-work separately.
 ---
- drivers/net/phy/mediatek/Kconfig      |   9 ++-
- drivers/net/phy/mediatek/mtk-fe-soc.c | 142 ++++++++++++++++++++++++++++++++--
- 2 files changed, 142 insertions(+), 9 deletions(-)
+ drivers/usb/dwc3/dwc3-rockchip.c | 7 +++++++
+ drivers/usb/dwc3/gadget.c        | 1 +
+ 2 files changed, 8 insertions(+)
 
-diff --git a/drivers/net/phy/mediatek/Kconfig b/drivers/net/phy/mediatek/Kconfig
-index 3b9cf82c0cb2..bc3ac348e1fc 100644
---- a/drivers/net/phy/mediatek/Kconfig
-+++ b/drivers/net/phy/mediatek/Kconfig
-@@ -24,11 +24,12 @@ config MEDIATEK_GE_PHY
- config MEDIATEK_FE_SOC_PHY
- 	tristate "MediaTek SoC Fast Ethernet PHYs"
- 	depends on SOC_MT7620 || COMPILE_TEST
-+	select PHY_PACKAGE
- 	help
--	  Support for MediaTek MT7628 built-in Fast Ethernet PHYs.
--	  This driver only sets an initialization bit required for the PHY
--	  to establish 100 Mbps links. All other PHY operations are handled
--	  by the kernel's generic PHY code.
-+	  Support for MediaTek MT7620 and MT7628 built-in Fast Ethernet
-+	  PHYs. The MT7620 uses package-specific analog tuning selected
-+	  using the SoC bus attributes. The MT7628 needs an initialization
-+	  bit to establish 100 Mbps links.
- 
- config MEDIATEK_GE_SOC_PHY
- 	tristate "MediaTek SoC Gigabit Ethernet PHYs"
-diff --git a/drivers/net/phy/mediatek/mtk-fe-soc.c b/drivers/net/phy/mediatek/mtk-fe-soc.c
-index 0b0d6c1fefbd..9e1441a2d86c 100644
---- a/drivers/net/phy/mediatek/mtk-fe-soc.c
-+++ b/drivers/net/phy/mediatek/mtk-fe-soc.c
-@@ -1,23 +1,143 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * Driver for MT7628 Embedded Switch internal Fast Ethernet PHYs
-+ * MediaTek SoC Fast Ethernet PHYs
-  */
- #include <linux/module.h>
- #include <linux/phy.h>
-+#include <linux/sys_soc.h>
- 
-+#include "../phylib.h"
+diff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-rockchip.c
+index 25bf2794c1fc..2c860ca67881 100644
+--- a/drivers/usb/dwc3/dwc3-rockchip.c
++++ b/drivers/usb/dwc3/dwc3-rockchip.c
+@@ -66,6 +66,13 @@ static void dwc3_rockchip_phy_post_reset(struct dwc3_rockchip *dwc_rk, int port)
+ 			reg = dwc3_readl(dwc, DWC3_GUSB3PIPECTL(port));
+ 			reg &= ~DWC3_GUSB3PIPECTL_PHYSOFTRST;
+ 			dwc3_writel(dwc, DWC3_GUSB3PIPECTL(port), reg);
 +
-+#define MTK_FPHY_ID_MT7620	0x03a29400
- #define MTK_FPHY_ID_MT7628	0x03a29410
- #define MTK_EXT_PAGE_ACCESS	0x1f
++			if (dwc->current_dr_role != DWC3_GCTL_PRTCAP_DEVICE)
++				break;
++			if (!dwc->pullups_connected)
++				break;
++
++			dwc3_gadget_set_link_state(dwc, DWC3_LINK_STATE_RX_DET);
+ 		}
+ 	}
  
--static int mt7628_phy_read_page(struct phy_device *phydev)
-+static int mtk_fe_phy_read_page(struct phy_device *phydev)
- {
- 	return __phy_read(phydev, MTK_EXT_PAGE_ACCESS);
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index 702cbc8475a8..6fe27b654098 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -139,6 +139,7 @@ int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum dwc3_link_state state)
+ 
+ 	return -ETIMEDOUT;
  }
++EXPORT_SYMBOL_GPL(dwc3_gadget_set_link_state);
  
--static int mt7628_phy_write_page(struct phy_device *phydev, int page)
-+static int mtk_fe_phy_write_page(struct phy_device *phydev, int page)
+ static void dwc3_ep0_reset_state(struct dwc3 *dwc)
  {
- 	return __phy_write(phydev, MTK_EXT_PAGE_ACCESS, page);
- }
- 
-+/* Tuning values from the Ralink initialization sequence used by
-+ * OpenWrt gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
-+ */
-+static const struct {
-+	u16 page;
-+	u8 reg;
-+	u16 bga;
-+	u16 qfn;
-+} mt7620_ephy_tuning[] = {
-+	{ 0x4000, 17, 0x7444, 0x7444 },
-+	{ 0x4000, 19, 0x0114, 0x0117 },
-+	{ 0x4000, 22, 0x10cf, 0x10cf },
-+	{ 0x4000, 25, 0x6212, 0x6212 },
-+	{ 0x4000, 26, 0x0777, 0x0777 },
-+	{ 0x4000, 29, 0x4000, 0x4000 },
-+	{ 0x4000, 28, 0xc077, 0xc077 },
-+	{ 0x4000, 24, 0x0000, 0x0000 },
-+	{ 0x3000, 17, 0x4838, 0x4838 },
-+	{ 0x2000, 21, 0x0515, 0x0517 },
-+	{ 0x2000, 22, 0x0053, 0x0fd2 },
-+	{ 0x2000, 23, 0x00bf, 0x00bf },
-+	{ 0x2000, 24, 0x0aaf, 0x0aab },
-+	{ 0x2000, 25, 0x0fad, 0x00ae },
-+	{ 0x2000, 26, 0x0fc1, 0x0fff },
-+	{ 0x1000, 17, 0xe7f8, 0xe7f8 },
-+};
-+
-+static const u16 mt7620_ephy_local[] = {
-+	0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313,
-+};
-+
-+static int mt7620_ephy_init_shared(struct phy_device *phydev, bool bga)
-+{
-+	int i, oldpage, ret, restore;
-+
-+	/* Global analog registers are accessed through PHY address 1. Keep
-+	 * the bus locked across page selection, tuning and page restoration.
-+	 */
-+	phy_lock_mdio_bus(phydev);
-+	oldpage = __phy_package_read(phydev, 1, MTK_EXT_PAGE_ACCESS);
-+	if (oldpage < 0) {
-+		ret = oldpage;
-+		goto unlock;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(mt7620_ephy_tuning); i++) {
-+		u16 val = bga ? mt7620_ephy_tuning[i].bga :
-+				mt7620_ephy_tuning[i].qfn;
-+
-+		ret = __phy_package_write(phydev, 1, MTK_EXT_PAGE_ACCESS,
-+					  mt7620_ephy_tuning[i].page);
-+		if (ret)
-+			break;
-+		ret = __phy_package_write(phydev, 1,
-+					  mt7620_ephy_tuning[i].reg, val);
-+		if (ret)
-+			break;
-+	}
-+
-+	restore = __phy_package_write(phydev, 1, MTK_EXT_PAGE_ACCESS, oldpage);
-+	if (!ret)
-+		ret = restore;
-+unlock:
-+	phy_unlock_mdio_bus(phydev);
-+	return ret;
-+}
-+
-+static int mt7620_ephy_config_init(struct phy_device *phydev)
-+{
-+	int addr = phydev->mdio.addr;
-+	int ret;
-+
-+	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
-+	if (ret)
-+		return ret;
-+
-+	return phy_write_paged(phydev, 0xa000, 16, mt7620_ephy_local[addr]);
-+}
-+
-+static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
-+	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
-+	{ .family = "Ralink", .soc_id = "mt7620n" },
-+	{ }
-+};
-+
-+static int mt7620_ephy_probe(struct phy_device *phydev)
-+{
-+	const struct soc_device_attribute *soc;
-+	int ret;
-+
-+	/* The switch sets GPC1.PHY_BASE to zero, so MDIO addresses 0-4
-+	 * index the per-port tuning table directly.
-+	 */
-+	if (phydev->mdio.addr >= ARRAY_SIZE(mt7620_ephy_local))
-+		return -EINVAL;
-+
-+	soc = soc_device_match(mt7620_ephy_soc_match);
-+	if (!soc)
-+		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
-+				     "MT7620 SoC identification unavailable\n");
-+
-+	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0, 0);
-+	if (ret)
-+		return ret;
-+
-+	if (!phy_package_init_once(phydev))
-+		return 0;
-+
-+	ret = mt7620_ephy_init_shared(phydev, !!soc->data);
-+	if (ret)
-+		return dev_err_probe(&phydev->mdio.dev, ret,
-+				     "Failed to tune shared PHY registers\n");
-+
-+	return 0;
-+}
-+
- static int mt7628_phy_config_init(struct phy_device *phydev)
- {
- 	/*
-@@ -28,12 +148,23 @@ static int mt7628_phy_config_init(struct phy_device *phydev)
- }
- 
- static struct phy_driver mtk_soc_fe_phy_driver[] = {
-+	{
-+		PHY_ID_MATCH_MODEL(MTK_FPHY_ID_MT7620),
-+		.name		= "MediaTek MT7620 PHY",
-+		.flags		= PHY_IS_INTERNAL,
-+		.probe		= mt7620_ephy_probe,
-+		.config_init	= mt7620_ephy_config_init,
-+		.read_page	= mtk_fe_phy_read_page,
-+		.write_page	= mtk_fe_phy_write_page,
-+		.suspend	= genphy_suspend,
-+		.resume		= genphy_resume,
-+	},
- 	{
- 		PHY_ID_MATCH_EXACT(MTK_FPHY_ID_MT7628),
- 		.name		= "MediaTek MT7628 PHY",
- 		.config_init	= mt7628_phy_config_init,
--		.read_page	= mt7628_phy_read_page,
--		.write_page	= mt7628_phy_write_page,
-+		.read_page	= mtk_fe_phy_read_page,
-+		.write_page	= mtk_fe_phy_write_page,
- 		.suspend	= genphy_suspend,
- 		.resume		= genphy_resume,
- 	},
-@@ -41,6 +172,7 @@ static struct phy_driver mtk_soc_fe_phy_driver[] = {
- 
- module_phy_driver(mtk_soc_fe_phy_driver);
- static const struct mdio_device_id __maybe_unused mtk_soc_fe_phy_tbl[] = {
-+	{ PHY_ID_MATCH_MODEL(MTK_FPHY_ID_MT7620) },
- 	{ PHY_ID_MATCH_EXACT(MTK_FPHY_ID_MT7628) },
- 	{ }
- };
 
 ---
-base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
-change-id: 20261214-mt7620-fe-phy-0052f11d01b9
+base-commit: 6e5c10c060869eb99a041e35c669ad121e72ce54
+change-id: 20261215-dwc3-rockchip-fix-gadget-after-reset-746d1ae4c7b0
 
 Best regards,
 --  
-Gleb Pesin <dormancygrace@gmail.com>
-
+Sebastian Reichel <sebastian.reichel@collabora.com>
 
 
