@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F314606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 19:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FAD606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 19:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IQ8nBrtc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7HT+UOj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2uwKCZW6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaY7espL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=T5jNGaT60JT484tVyRQ3oCtFrJZ0VS0t+62Q3Hr0Sss=; b=IQ8nBrtc5SlV/PcX/119CWm10G
-	47B92GU8WUxjhKtN/rkJv2YojgnwaPEd5Vmc7A6ktiK7Ff1DlxqAj/fY7y2ItoW1cpdOWmQstKcJH
-	1uonEwV6jB3kEgBdT1L8Lu79GUm51Jz9H2/Gnf4DrsVv+d/d2Clkk42D/pMwZF/14t9gP/O42qaRj
-	vihEYWoB5HQkryg0Z4eBBUeXi+BKasSbHgzgJvu1Uf+zMLATaTDXyhsXqspQ4E4YGDtVYEPaR/IB6
-	olc7AQwltFWOyhEObORnM5KqqNn1w51n7RRYYMFe34gFWPeo3uiN3oBjsyFGg/U80tpDZZ7eLx6T5
-	8ahqT0Yw==;
+	bh=7+zYFAf55y+oHlwM5GJE4rASmkE5rp2nE8bzjptISVw=; b=2uwKCZW6a8/krSHQwNPn5Hw7G9
+	rWdPWDJ3GvN1zmMuX917Dfl3MKz3lET7MJ+xonPEgFitesNgG3O/5cAOub9A/z+QZbmbXgyUW7A+X
+	8SQikMxw3qL963l+pu5wA3cBkVSVcuKNOFmT3gKkDfE47H/+7OZx8EVDPykJFRPNib7tq2BZOFEh0
+	6R+KpNH9kh+cVhGIkvZifVeSe0lo+WVcjJaC1x2/FH21WHrPhWzQ0Y/q0xeaOnH+1EdrpdbNDF31J
+	lt9CkhiGlyKuFHTb8I49AYaKXTufHybI6HovzvEkbLZDytStOxoVTy3wIkN87ms371OEplcbwrD1t
+	r3lyZ8Aw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdY6I-0000000BRu7-30RB;
-	Tue, 15 Dec 2026 19:22:14 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdY6Q-0000000BRyy-0GEg;
+	Tue, 15 Dec 2026 19:22:22 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdY6B-0000000BRr3-2SNR;
+	id 1xdY6B-0000000BRrD-357s;
 	Tue, 15 Dec 2026 19:22:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0474B444A1;
+	by sea.source.kernel.org (Postfix) with ESMTP id 79AA8412CC;
 	Tue, 15 Dec 2026 19:22:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797362526;
-	b=u1+z6OJC/W9EBt6ATn+WxENG+nx2+VmsYCd1F2d3HkHFQgRS70M7UOCYIJ2Mxg+yEvn0
-	 uPguaaaFDE1E3f0j6IitfWmVkS4QxHbY0i9q/0HZIE2sGxFP+4lBZDHuedf8oxucBwVkf
-	 lMbTol9HaFlxHaurkugsxn5sscx1if5m9Uyq4vvP8S32FAwx/GJCbM0zV+h2P/W9Etj8S
-	 /Lwqf9bVFgwHM0FmKhYxDebLZoCE/cjOcNl6pUQhwFh0QVE4KBvNt0H3AwELDmVWxpICU
-	 T3Un3ruvXk/+ApstnvdAcBTBbtj2McKzu70Zoc7g8yw32J0VAhQSxZziv6U44gZnqcA==
+	t=1797362527;
+	b=0e3I1hBigGC/6aY607JuP6IXZk+JO+2Za+8HUUQgU63HLQMq87JNW61OyDhopPAvWwjd
+	 +5CdOkG+5jg092St4OerLd/TKmGpDmncYWDTmOSP9Sp3yTTj7Ykoh3gOCOmHUZRBcodDl
+	 IymWi/jKdYu9OcJxad5elfYiao5bmzY7dyhBaNx3Y47rwcZulBXZE25iTAT/e2p8zNFBc
+	 SAAVmFTaoukNnP3dv/vSE8jYPDARs0ZxxfW2poTirPg3AEdD/t0MhFerI6qo4cgoKlBVD
+	 gwMG1h1qtIm2SGZQYYtKYEkw7/5WirwYvkjHGBqhryWdLtTJLkGcVYhWx61M5Mi4KQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797362526;
+	c=relaxed/relaxed; t=1797362527;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=T5jNGaT60JT484tVyRQ3oCtFrJZ0VS0t+62Q3Hr0Sss=;
-	b=FkVUnM9SFcuoX6675d2QLTUdYrRYZcDWB2nh7/xGp7ytsvwrcG/WPz/98+9NHq0TjdtM
-	 oIBkDebpPSeggAOug/bZq6JDJqU8cYS/Mvc3w8Cgrtrl5LASKU4Mkm8BluV2gzcGB9b/m
-	 k495BRxoRwcGrdj47SNN9tYijJBYGF6u8eVwzLPK3PiV1kZoT3Z5pIt8JHBzxfcc+jcHN
-	 jTPdJAiIjOkbQFyVIh2HUbklqUo/FOThZ+5OZit7EuuIPjVHCbHFduUO6D0OEfG4n9tc6
-	 HYpJrsoaeXWyz/zP7wh0o+la04pJe6nK9eKlMogm/hR/LWkMJEPU6rsOhQ2zRBBI4lg==
+	bh=7+zYFAf55y+oHlwM5GJE4rASmkE5rp2nE8bzjptISVw=;
+	b=jO7Lb66+l1is0kfYXMB66WbNXyNIEm8I/DpoQrDsOXgHMlK7n7PzfXVSg9XC78rm4MSD
+	 uNB8xKQilkUyTeh+4qAh9OHOHq9JqKvAsj9ue5DtyzV21nSL21nKdaPghWZTtoLu/1c2a
+	 mn2xFvws58lHTf+QOBG52DwbxHC9HaDOfc+d+Ctf+0L4aCmSACMUPmUM5CB6ZBW5kPTDw
+	 1/L8h4naG3AkS6gRI1wk+reZW0JwnQ88JSAes8SrR5DkQKymPrAlsv6lLWxPp4iaJ+i5u
+	 hUhXlguNfoojSuAuqKG0I7lWrT0eWtQJWLLtQbOluCvLSyZQPIOYwCN5TriUvtWitoQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6412A1F01566;
+	by smtp.kernel.org (Postfix) with ESMTPS id CBB7C1F0156A;
 	Tue, 15 Dec 2026 19:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362526;
-	bh=T5jNGaT60JT484tVyRQ3oCtFrJZ0VS0t+62Q3Hr0Sss=;
+	s=k20260515; t=1797362527;
+	bh=7+zYFAf55y+oHlwM5GJE4rASmkE5rp2nE8bzjptISVw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=V7HT+UOjG0591TKWc0wbMR23G3PJR0APn51/fp8AI9j4Se2ofcWRfubkwJWHA2p8f
-	 q6PG4tHltrjqcueyYFZZIlmtDvt8KVQ7yjv1h96wJYBSJ5e7f/8R8e2pwoVzbGi+Ug
-	 jRETQMFUfiIYdHE1YSGRYdoVdxj+u9T0bvSjUABDRtN/AsJ7DfS7hXiyrp8oUsDfeC
-	 RyRu8yIh9jH64IkBAKZc7GlIwCBHkDogzHDdkPzlVTtoKl1cEHQwc6DH19oxO4WueH
-	 mMj9oq6v9F1sDctro8EH62tHxSaf+U0XJnJyr0iJoNclsJWoli0h0ym/e2t8FRQmYE
-	 Nv2D6aZiFn6WA==
+	b=EaY7espLvyzn6oSjgh7VejQLo09yqUjT643iId9UkIxccIWkRM3+WywidsWY/md/u
+	 8vmw7HckrLfHfgm6oxebNeHoZyEGWm4jZzG81ip7b5t2/vvRVFMtcn0iHHEvXrFBKV
+	 lCvkowltrmhGEdRoGqQ3dLp7Kg2fzxgR+Lrl3qmGFGiTFfKANynGGYmnmvz7VV2Pc2
+	 mr5iA6pZm64SSeaNOy8WTb5sF008KaM+jnk9F3EfzXk1yfkvdgKtuaXR9wpLzHE2mK
+	 t5Uh6T5CeK1epAbwFbKdwxjYfHW9J+I/G6TFRHyWGZdKBwKQw3ys4V/jjcc4u3e+8b
+	 ya1tiGm1skikw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E69CD54313;
-	Tue, 15 Dec 2026 19:22:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 586A25431B;
+	Tue, 15 Dec 2026 19:22:06 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Tue, 15 Dec 2026 19:22:00 +0000
-Subject: [PATCH v2 2/4] dt-bindings: usb: vialab,vl817: Limit the port
- numbers to four
+Date: Tue, 15 Dec 2026 19:22:02 +0000
+Subject: [PATCH v2 4/4] arm64: dts: rockchip: Make the fault LED the panic
+ indicator on Kobol Helios64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-h64-usb-fault-leds-v2-2-2ec9f8eb7b14@iav.lv>
+Message-Id: <20261215-h64-usb-fault-leds-v2-4-2ec9f8eb7b14@iav.lv>
 References: <20261215-h64-usb-fault-leds-v2-0-2ec9f8eb7b14@iav.lv>
 In-Reply-To: <20261215-h64-usb-fault-leds-v2-0-2ec9f8eb7b14@iav.lv>
 To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
@@ -92,13 +92,13 @@ Cc: Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Icenowy Zheng <uwu@icenowy.me>, Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1004; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=741; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=isYBgje2zJ2gawjY2WEyLvFNCX8RjM26Bp9ESoP6jsw=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmKk6N9Pv39eksv9KzQ9G3ivGzzTzg4XLdSV00+/1Jh6
- sF72/1KOkpZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEZGoZGR5tX2AqIXk1lCcu
- 6BzLRuOYo91PnCfz37n59a5J0crynycYGWb7ab/cdkC1OP+gI+vfe8ICxefKwmNMz321iTZq+Hw
- ylg0A
+ bh=xW4CzyAIw1dw8/zmd9ZyTs4y3EdSbhjcZM0/x2UJfZE=;
+ b=kA0DAAoWMpeVi+pfeQMByyZiAGshk1yizo8S0N/TdVqwwn4ETwyF3qc7ARwnXbPTPQnls9EC3
+ oh1BAAWCgAdFiEEkMIo2mik1f1PSDfgMpeVi+pfeQMFAmshk1wACgkQMpeVi+pfeQOGuwEA7Etx
+ zYKaqHbX2BgYa77GQ0iAquEm8a8FwCp/fE8pCx4BAM9qQnjaVaoNmzRij/0z7n7iezWPcpU5uNJ
+ Ss6NMNbEH
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -125,37 +125,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Igor Velkov <iav@iav.lv>
 
-VL815 and VL817 have at most four downstream ports. Limit the reg of
-the port nodes to 1-4, as genesys,gl850g and terminus,fe11 do.
+The red fault LED has no trigger. Mark it as the panic indicator, so it
+blinks when the kernel panics.
 
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- Documentation/devicetree/bindings/usb/vialab,vl817.yaml | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3399-kobol-helios64.dts | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/vialab,vl817.yaml b/Documentation/devicetree/bindings/usb/vialab,vl817.yaml
-index a0653b1d5566..61b0dd99191e 100644
---- a/Documentation/devicetree/bindings/usb/vialab,vl817.yaml
-+++ b/Documentation/devicetree/bindings/usb/vialab,vl817.yaml
-@@ -36,6 +36,18 @@ properties:
-     description:
-       phandle to the peer hub on the controller.
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-kobol-helios64.dts b/arch/arm64/boot/dts/rockchip/rk3399-kobol-helios64.dts
+index f89be11ff0f1..07d27fcd6ec2 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-kobol-helios64.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3399-kobol-helios64.dts
+@@ -143,6 +143,7 @@ led-1 {
+ 			label = "helios64:red:fault";
+ 			gpios = <&gpio0 RK_PB5 GPIO_ACTIVE_HIGH>;
+ 			default-state = "keep";
++			panic-indicator;
+ 		};
  
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+
-+    patternProperties:
-+      '^port@':
-+        $ref: /schemas/graph.yaml#/properties/port
-+
-+        properties:
-+          reg:
-+            minimum: 1
-+            maximum: 4
-+
- required:
-   - compatible
-   - reg
+ 		led-2 {
 
 -- 
 2.53.0
