@@ -2,112 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D690606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 01:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6579B606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 02:11:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sDEvrB50;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=I3eRQvDR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xnwTmZ3i;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP7Chyn1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cNY1hBeTIOWryNJqD76l6qbRP6LmsEw4PTkUKddtyVQ=; b=sDEvrB50fjjk0R+04LRerMst+y
-	o1UPZ0fHBQ0jT4MfcWIrFHrsRIAiXLwSxh8hnhCaZYoaUd9IwTzjzhmnXR5f74SRug4Tb3jbgnlM/
-	9Vt40hYSInYetHKREv8EXxt15qXxh06DSwmXssAjKsu63ZAzNX4PploQ6mX8kZ6ESiyPjM8ppIQiG
-	Thrbzn4nv87wnk74e3ldA799Z4HkBAg0IMl2nHFDiNugustvuifFHF9qb8M7cDvY0l3CoZpTYSbfI
-	n3LzHzDF+GOYRhLiydKDnBuYJdzaybMGvJ8dGivKJ7LdkB9IqS6xOUkze3yOTDFCWEEMrTZiBoZ2s
-	ukUTvkRg==;
+	bh=402abis1QlkKPRTBxhdkqP2K/P2uW1W5CkFQmFKtYBU=; b=xnwTmZ3iR8Dmsu1B4CwLfhRr9D
+	5txeWSaloQeeyjktKve+41A3VeENMADEKl9SH8AAjOJA7Z27ryU6C6ODuuysuEjUoyNMQUBcy6be/
+	6wXBw33OaTQtqcHCILDxporHrApJJSjN07u/PDBR8kNN1FHPbgZ3ULXesUUKQXmOsBsqQYOCLLp0r
+	gyCOSzg0u/5buWspQQBZboVQcrtaiTwvJN6T7Q9JdFcU5b0oEfPmAWlVyDe828FbK3ukrip8dnF1A
+	sWtTLZ3gpZP6iFGsjlJDAk2mckwVo4Fs65wwexzuC7ks4spcfefINeUNi4P8nJDiCYP9I40V1Y87o
+	Mb7qBKiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdHEU-00000009NjR-2AtS;
-	Tue, 15 Dec 2026 01:21:34 +0000
-Received: from mail-pj1-x1061.google.com ([2607:f8b0:4864:20::1061])
+	id 1xdI0S-00000009Pnt-01Z4;
+	Tue, 15 Dec 2026 02:11:08 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdHER-00000009Nj1-0Y1N
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 01:21:33 +0000
-Received: by mail-pj1-x1061.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so146916a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 17:21:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797297689; x=1797902489;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cNY1hBeTIOWryNJqD76l6qbRP6LmsEw4PTkUKddtyVQ=;
-        b=SSmDzDSWqdClovlwT99nRvxxUZ+NFJT2z9F0YLAwt/6xEJ1VNputKBCID24eYu8gpB
-         ntMeXDwTAo06FTIwwJVDTijnXSNekFseVpAl92hq+kjImJ08S+pbfJR1x4EnfGfOwNoB
-         wqf0d3DvBsn2BxX/s6KuTriWfT3/HB02nqhNrFEjBDCt4H9a7sggmTIjfhdS3Ik9BkDG
-         wUBHfIwbB6+NPYXmd+fIIXveghNn3NXtmvsc1eH2RfUWcM24rC8CtTnZTUKaHZecCxRe
-         epngg6xABBLw4SsfT5ICsJyEmHt7GGjAZO9RaMT4PK6bIN3ifVUuikhRomXjEntjw9gF
-         ShxA==
-X-Forwarded-Encrypted: i=1; AL+hErFVPsGynmCPYoGWX5KI5QN2/zvPNFPq/0rfO3k1LA/Ka2WSQFXldtxRyeslAS9R7eMRfOEDymltnrIJhoydpZ97@lists.infradead.org
-X-Gm-Message-State: AB4q+uFY0ErliryvrN25K5BwfBlWo9W0gaHdpSD7lU+DPMFY8SZQVK32
-	eOFUUCB+n9buNNBwOEvMv7TKL/NoYzw3S5hqhPucz0Pvo/uCtB7m911pIofw0GSwXMSXbbk27xI
-	5r3Y1HiEtj1B+ZWMqeYcqhBTWRMce6sXZfkDErS/fFGIWHLVudLNGROYCGnSK5R8nQwjfPxT8Dn
-	3no7OB3MaC1HSiDSql9PKvHCxXB2sUqB/Mmuye8xXpu2EZALKbLNtg8SGYz+UyA0CCUJdFTWScc
-	pYD04pfDCBJ7rD6+iwBS7yJZ0G9b2k=
-X-Gm-Gg: AZFdTZdroa3pLL708mTzXNz/PiZ5NSYkW+9Hr3UbGiQzn3A67//LuFXs8PYtqcn4f41
-	8kSxj2KpoaOcuG//vRlaHhxSznBl2/0bXi0ryO2H21YEngJIIfT1eO44sd1f8LLn2TSeyaKfACB
-	jXuTFS/rBjjDBpiBFkjZGQhwurSIk20xA0P3c3xhA7+YWhQR51+2gDwapUkHDRqurXrnBnYll3m
-	yZv981xRPgTmtDRxpbO0Uiv8RRw4W6I8sWLw2jg1/LmvdMT94osugYUzfnasyRdqqINTGhXXf6e
-	XCKRb16RtmUGNLJzQSmvSKvaOG3vy+RYJz/G80RGQu9cy3ulX2YL6D3TS0N9Lp7I0WG2sH5TMEz
-	c2+MOh1jPmoX0Rz8yR3AOJvQS204HwyQlfvIajLd/JQi4n1U7fqo9emFiQry41keAV8NV1JndqC
-	ykipRsD7htWTCe7emh9fufVtf+da/CjL9vHO1+
-X-Received: by 2002:a17:90b:588c:b0:3b3:b414:9aaf with SMTP id 98e67ed59e1d1-3b931d0032amr393814a91.27.1797297688763;
-        Mon, 14 Dec 2026 17:21:28 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bc3e4808sm3753447a91.4.2026.12.14.17.21.28
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 17:21:28 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b0e878f574so3787717b3.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 17:21:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797297687; x=1797902487; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cNY1hBeTIOWryNJqD76l6qbRP6LmsEw4PTkUKddtyVQ=;
-        b=I3eRQvDRyreXNU7V1Y8mNVDKmw1hGwzv77o+cprOae7kSowrl65mJza0gSpMBqtF/X
-         JSabBltV4q7wCSXuHFtGKWJuQyew7YRPk8FvWgrf8FANyw9MCn6+GOh//dUc3wLSnXHV
-         3T8WOPiqURpDWd2w4UU2ZXJuTtnekuXUQ3AJs=
-X-Forwarded-Encrypted: i=1; AL+hErHmq9KsN7MdXjM6/dsBul9wY+1qljl2ti7RUg0Xpa2N/vWu6PjOhM0wlLJtTvWCSwYqIXHeJIXOGJm1W2rZ5aWj@lists.infradead.org
-X-Received: by 2002:a05:690c:2902:b0:873:5c6b:a321 with SMTP id 00721157ae682-8b7a55bc9a8mr3629647b3.27.1797297687508;
-        Mon, 14 Dec 2026 17:21:27 -0800 (PST)
-X-Received: by 2002:a05:690c:2902:b0:873:5c6b:a321 with SMTP id
- 00721157ae682-8b7a55bc9a8mr3629467b3.27.1797297686994; Mon, 14 Dec 2026
- 17:21:26 -0800 (PST)
+	id 1xdI0P-00000009Pnj-3lnN;
+	Tue, 15 Dec 2026 02:11:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EDBDF60A7C;
+	Tue, 15 Dec 2026 02:11:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD9B1F00936;
+	Tue, 15 Dec 2026 02:11:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797300664;
+	bh=402abis1QlkKPRTBxhdkqP2K/P2uW1W5CkFQmFKtYBU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BP7Chyn1uYt3yhnCm6nwumAJmSoi639xsFwcHZgQ/xqbRkv8vm3EwroderKDAL58r
+	 jE3udHv/QS52IsZNwBCtRY5zxDUwUX25/Ss65HATmeMk9llfmEVqVPH/XAlLAQIxDj
+	 8gJ2/zD7kx/Qa8VLENKJY151XSLArXPtvJxnslO8lq5qKywzWb5VtsjwR+Hiwh5V14
+	 sHC7XseGQkRKq/l8ax3TBcl7bdDSTZLxQnKjQhvLXErqiQMnDYeWgOGNueX8XhaZH/
+	 XJto7r5jOepv4TQv9sU+4JwQNuhGD0eMuHMJeVtjqP0IwX+BN4W3U0W6O9I24y8oMv
+	 zJzXNKGHpONSw==
+Subject: Re: [PATCH net 2/3] net: airoha: autoremove offload provider device
+ links on consumer unbind
+From: netdev-bot+sashiko@kernel.org
+To: yyh94306@gmail.com
+Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ netdev@vger.kernel.org
+Date: Tue, 15 Dec 2026 02:11:03 +0000
+Message-ID: <179730066361.3136.4055946653329831930@kernel.org>
+In-Reply-To: <20261211014852.2956651-3-yyh94306@gmail.com>
+References: <20261211014852.2956651-3-yyh94306@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261212125311.1494299-1-wafgo01@gmail.com> <20261212125311.1494299-2-wafgo01@gmail.com>
- <CAHi4H7EJZNmOBiarYob-SOLFvT96ZWrC5BYO2p_rkyQBAQ4RVQ@mail.gmail.com>
- <20261214-prophetic-debonair-ladybug-5f5282@quoll> <20261214125309.3215135-1-wafgo01@gmail.com>
-In-Reply-To: <20261214125309.3215135-1-wafgo01@gmail.com>
-From: William Zhang <william.zhang@broadcom.com>
-Date: Mon, 14 Dec 2026 17:21:16 -0800
-X-Gm-Features: Aa3M54pFAA53KBzCWV08yYJmL_evkJJz9qtalSTjh1lphQuX0HY_zHoFhiX0r_E
-Message-ID: <CAHi4H7E7mrhaTwvOh3x0Y-By5Qh8Ak7havM2xyi5-XCr88xA-A@mail.gmail.com>
-Subject: Re: [PATCH v4 1/3] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000003ce6450662a1fa22"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_172131_356371_7F53FCE6 
-X-CRM114-Status: GOOD (  16.61  )
-X-Spam-Score: -3.7 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,160 +70,212 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000003ce6450662a1fa22
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Mon, Dec 14, 2026 at 4:53=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> w=
-rote:
->
-> Hi Krzysztof,
->
-> On Mon, Dec 14, 2026 at 11:37:31AM +0100, Krzysztof Kozlowski wrote:
-> > Sorry, but commit is obviously wrong, so care to provide some details
-> > why do you think otherwise?
-> > Since when SoC part of a board compatibles is an enum?
->
-> Yes, you're right. I took it from the v3 review and didn't notice that
-> it allows wrong pairs like bcm947622 + bcm6755. That's also why the
-> commit msg doesn't explain it.
->
-> v5 goes back to an own "BCM6755 based boards" entry with
-> const brcm,bcm6755, the BCM47622 entry stays as it is.
->
-> Wadim
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-The reason I suggested the enum is to avoid adding an extra entry for
-a variant from the same chip family. There can be many variants per
-chip family. I don't think it is a good idea to create and duplicate
-many properties for each chip variant.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Understand it may result in invalid combinations, but  it will be
-obvious mistake.   To enforce the valid combination,  can we do
-something like this?   Or any other better idea?
+- [Medium] The patch makes WARN_ON(DL_FLAG_AUTOREMOVE_CONSUMER) in
+  device_links_driver_cleanup() reachable when a consumer calls…
+- [Low] The commit carries two Fixes: tags (23290c7bc190 and
+  f45fc18b6de0), so it is a candidate for net/stable.
 
-- description: BCM47622 based boards
-        oneOf:
-          - items:
-              - enum:
-                  - asus,rt-ax56u
-              - const: brcm,bcm6755
-              - const: brcm,bcmbca
-          - items:
-              - enum:
-                  - brcm,bcm947622
-              - const: brcm,bcm47622
-              - const: brcm,bcmbca
+Pre-existing issues:
+- [High] airoha_npu_get() (airoha_npu.c:627) and airoha_ppe_get_dev()
+  (airoha_ppe.c:1564) treat a non-NULL platform_get_drvdata(pdev) as…
 
---0000000000003ce6450662a1fa22
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+--
 
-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
-PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
-48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
-/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
-6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
-VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
-HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
-7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
-w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
-fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
-4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
-nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
-TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
-drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
-TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
-/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
-WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
-BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
-IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-kBVNm9UOVWsuT+E4Itp4niRqLkUcnxh2rMyPsKcqinQwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjE1MDEyMTI3WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
-AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAP4JmlQdHbFGcDn/Yd9ibh7qgyX7BGAjMfQuO
-ACwKSXnot88/fog6iq9CGLmAZUaUqTvXiBdQYQvoA4LwjN/+o7nNwBSZLEyutvUorvCGfynPu7Ph
-ltNCdwgcxCOQcu4tbgvgkZ8n43QdbP34cn2JR3poLNGMulBMoxl6q19V9uAa+HVI8zmXkaSM9DHX
-KT1gANqRCosc4EVW2CjvtZcFFBxgO+NVxDq4lkU55sB8EaF1lzzWlZvjembGXR+Eo9EvtiCJbgH7
-P/tm19+MZ0En4pLa8e4Na+3ig6GdMgmVwF8L6eBKf9FdTcpJAD6Bw6NpnCpnVf5V/EnhP8j7xmx/
-og==
---0000000000003ce6450662a1fa22--
+net: airoha: autoremove offload provider device links on consumer unbind
+
+This commit changes the device links created by airoha_npu_get() and
+airoha_ppe_get_dev() from DL_FLAG_AUTOREMOVE_SUPPLIER to
+DL_FLAG_AUTOREMOVE_CONSUMER. With the new flag, the driver core removes
+the link when the consumer unbinds or fails to probe. With the old flag,
+the link stayed until the supplier unbound.
+
+> Using DL_FLAG_AUTOREMOVE_SUPPLIER
+> keeps the managed consumer dependency alive after consumer probe
+> failure or unbind until the supplier itself unbinds.
+
+[Severity: Low]
+This isn't a bug, but could the commit message say what goes wrong for
+users with the old flag? The patch carries two Fixes: tags, but the
+message only describes the mechanism.
+
+With DL_FLAG_AUTOREMOVE_SUPPLIER there doesn't appear to be a leak:
+
+- device_link_add() reuses the existing link when the consumer probes
+  again.
+- The link is dropped when the supplier unbinds.
+- device_links_purge() frees it when either device is deleted.
+
+Consumer re-probe isn't blocked either, since the link stays in
+DL_STATE_AVAILABLE while the supplier is bound.
+
+The visible difference seems narrow. A consumer that unbinds and rebinds
+keeps the link, and the link becomes active again when the consumer binds.
+A later supplier unbind then force-unbinds that consumer, even if it has
+not used the provider since rebinding. One example is airoha_eth before
+any flow offload goes through airoha_ppe_setup_tc_block_cb().
+
+mt7996 gets the provider again during probe anyway, so it sees nearly the
+same behaviour with either flag.
+
+Is that forced unbind the case this patch is meant to fix?
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
+> index 41e3d0d195d6e..2aea420bcfba3 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> @@ -630,7 +630,7 @@ struct airoha_npu *airoha_npu_get(struct device *dev)
+>  		goto error_module_put;
+>  	}
+>  
+> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
+> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
+
+[Severity: Medium]
+Can this flag change trigger the WARN_ON() in
+device_links_driver_cleanup()? That would happen when a consumer calls
+airoha_npu_get() or airoha_ppe_get_dev() while the supplier is being
+unbound.
+
+In __device_release_driver() for the supplier, device_links_busy() sets
+links.status to DL_DEV_UNBINDING. drvdata is only cleared later, in
+device_unbind_cleanup():
+
+__device_release_driver(supplier)
+    device_links_busy()             <- DL_DEV_UNBINDING
+    device_remove()
+    device_unbind_cleanup()
+        devres_release_all()
+        dev_set_drvdata(dev, NULL)
+    device_links_driver_cleanup()
+
+In that window platform_get_drvdata(pdev) is still non-NULL, so both get
+helpers go on to call device_link_add(). device_link_init_status() gives
+the new link DL_STATE_SUPPLIER_UNBIND. device_links_driver_cleanup() then
+runs:
+
+	WARN_ON(device_link_test(link, DL_FLAG_AUTOREMOVE_CONSUMER));
+	...
+	if (link->status == DL_STATE_SUPPLIER_UNBIND &&
+	    device_link_test(link, DL_FLAG_AUTOREMOVE_SUPPLIER))
+		device_link_drop_managed(link);
+
+	WRITE_ONCE(link->status, DL_STATE_DORMANT);
+
+With DL_FLAG_AUTOREMOVE_SUPPLIER, this late link was dropped silently.
+With DL_FLAG_AUTOREMOVE_CONSUMER, won't it hit the WARN_ON() instead?
+The link would then stay behind as DORMANT until the consumer unbinds.
+
+The NPU driver doesn't set suppress_bind_attrs, so a sysfs unbind is
+possible. It can race with either of these paths:
+
+  airoha_ppe_setup_tc_block_cb()->airoha_ppe_offload_setup()->
+      airoha_npu_get()
+
+  mt7996_pci_probe()->mt76_npu_init()->
+      airoha_npu_get() or airoha_ppe_get_dev()
+
+The race window itself is pre-existing (see below), but the warning is
+new with this flag.
+
+>  		dev_err(&pdev->dev,
+>  			"failed to create device link to consumer %s\n",
+>  			dev_name(dev));
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
+> index f5369c45766d2..43542ce73e95d 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+> @@ -1565,7 +1565,7 @@ struct airoha_ppe_dev *airoha_ppe_get_dev(struct device *dev)
+>  	if (!eth)
+>  		goto error_module_put;
+>  
+> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
+> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. Is it
+safe for airoha_npu_get() and airoha_ppe_get_dev() to take a non-NULL
+platform_get_drvdata() as proof that the supplier is bound?
+
+Both helpers read drvdata without holding the supplier's device_lock()
+and before calling device_link_add(). Neither checks the state of the
+link it gets back.
+
+During supplier unbind: airoha-npu has no .remove callback, and its npu
+is devm-allocated in airoha_npu_probe(). device_unbind_cleanup() frees
+npu before it clears drvdata:
+
+device_unbind_cleanup()
+    devres_release_all(dev);        <- npu freed here
+    ...
+    dev_set_drvdata(dev, NULL);
+
+A consumer that calls airoha_npu_get() in this window still gets npu
+back. The new link is created in DL_STATE_SUPPLIER_UNBIND, so
+device_link_add() doesn't return NULL and the consumer is never
+force-unbound. The caller then uses the pointer:
+
+airoha_ppe_setup_tc_block_cb()
+  airoha_ppe_offload_setup()
+    npu = airoha_ppe_npu_get(eth);
+    err = npu->ops.ppe_init(npu);   <- call through freed npu?
+
+mt76_npu_init() also stores npu in dev->mmio.npu and uses it later, and
+airoha_npu_put() dereferences npu->dev. airoha-eth has the same problem
+with eth and ppe, which are also devm-allocated.
+
+There is also a window during supplier probe. airoha_probe() publishes
+eth before the PPE is set up:
+
+airoha_probe()
+    platform_set_drvdata(pdev, eth);
+    err = airoha_hw_init(pdev, eth);
+      airoha_ppe_init()
+        eth->ppe = ppe;
+
+Suppose mt7996 probe calls airoha_ppe_get_dev() before eth->ppe is
+assigned. dev is the first member of struct airoha_ppe, so &eth->ppe->dev
+comes back as NULL. mt76 mostly NULL-checks ppe_dev, but the module and
+device references taken by the get are leaked.
+
+If airoha_npu_wlan_init_reserved_memory() then fails, mt76_npu_init()
+takes this error path:
+
+error_ppe_put:
+	airoha_ppe_put_dev(ppe_dev);
+
+Doesn't that dereference a NULL ppe_dev to read ppe_dev->priv?
+
+Now suppose the get happens after eth->ppe is set, and airoha_probe()
+fails later. device_links_no_driver() only moves the consumer link to
+DORMANT, so mt76 keeps a ppe_dev that points into freed memory.
+
+Would it be safer to add the link first and then confirm that the
+supplier is bound, as drivers/net/pcs/pcs-xpcs-rk.c does? Checking the
+supplier state under device_lock() would be another option.
+
+>  		dev_err(&pdev->dev,
+>  			"failed to create device link to consumer %s\n",
+>  			dev_name(dev));
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211014852.2956651-1-yyh94306%40gmail.com
 
