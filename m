@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDAD606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF101606A326
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LBSLXysL;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F/CGJV7N
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EPbylweU;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pp4QQUD3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YAUp7vk+RpTieRUwwXL67gs3kvx64MqW0ny9X3RSdRw=; b=LBSLXysLEBvgxh
-	TNNuf2+G/5dhYbpDXsliKphhsdft7tmuKOODgReaG6d/H2bclp0y6NeYooA7JZUXET2/7sutzyVOb
-	jbfTziY+RCWksbxDDmqpy1gaxw/qk5yWBZkAu0kra+rcK+x5NYiFwVHQ78MaHEG1bxR1dUenMbLhb
-	UMzD6oKUab0H0hcVMpCOH6XCrrVt42rGHfIASomMkyhRa5/piH6X5KtzRxRVG39mZqmIU2yM4Whpu
-	6yKLZTKo+DJpUVoibKSMxd3EkovhcRebbnwLvoMl8C+6yXtiZ46DcQrT/7TUiSm+TMv6bOcNMZnrY
-	sHoBADkhgY2WgYedu1Bw==;
+	List-Owner; bh=NGA6g7B7Z1PgpAi40CRBkgGrJuO5fBzhBFX4r8Xi9C4=; b=EPbylweUh3B4bZ
+	cGqU5y22cpAvBNtrayL4tGCgkqTRlwSsNOQ/nOC0hLGqyO4Ag6HMD3JQfOMX1JOenjTJhPllBFgiE
+	kFwMM+HGDrYagsdQ1arjhQk2vTVEwbiQY753/a5uLEfa9wJPnH58EfkfiNYh6PjXjnKvrJRr9/b+D
+	m7MN8Yks2Vcebu6Okrd/7PR/YMWoiXA4/jP5zWZpjUXvIiO5IyVvNFgKlYKTeuBjQ9VyGX8otmUuU
+	9a2AHGFlXSQRFdDias6XK5DI1ExSRxshL/+3EHP8f5JglU8uEruJRRFzOTzbfuFgjdS0WiWmkRPhO
+	QRIW5oS7hlXzO5mRAuRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQ0b-0000000ACdP-4ADI;
-	Tue, 15 Dec 2026 10:43:50 +0000
-Received: from mail-lf1-x12f.google.com ([2a00:1450:4864:20::12f])
+	id 1xdQ0i-0000000ACpt-0SlM;
+	Tue, 15 Dec 2026 10:43:56 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQ0P-0000000ACQ2-1s8u
+	id 1xdQ0V-0000000ACWi-2pKo
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 10:43:39 +0000
-Received: by mail-lf1-x12f.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso366570e87.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 02:43:36 -0800 (PST)
+	Tue, 15 Dec 2026 10:43:46 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso458801f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 02:43:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797331415; x=1797936215; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797331422; x=1797936222; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YAUp7vk+RpTieRUwwXL67gs3kvx64MqW0ny9X3RSdRw=;
-        b=F/CGJV7NoTiq/93SqDw0SFTTUsupaBtFB+a4G8Ve2eqW0Cu7pmKgQqrSO/G0X3TXE+
-         w8VhrEZasjJHeDVHOFx7VSY7lu1Z3CpHxgEkJdmp7az4XHHzVNK+LM0FIWvc3JrdTodK
-         P7CvWtGQQF67Fa2jdWQug+dunALbgJej2n40Iqka3teumwgfO3pW7H/Zw3xfbzyF5p+d
-         mts0RB/njq2/yJUtxcCjiusHGGEFgz7z57D8DVnV1oaZBAfvc7KdcfpHrdxMXsnuTZts
-         TafnHWSyNKDuLm9E2AXSOYEhKc3WdS/KbgQR5Jjlqe9XbQbrRtU3Am9xxoMcsHuA33Hh
-         Fb6A==
+        bh=NGA6g7B7Z1PgpAi40CRBkgGrJuO5fBzhBFX4r8Xi9C4=;
+        b=Pp4QQUD3qu2Q2vO5UFeVV682TShVNWqM+JfNFaDJZlC0G4t35iMSxdkqSkkxhFGuet
+         kO1z9k1tfaS2GwGx4fYR5DwN0oq5/DrwrsF2Do0jiCPF0XNhqVKOJgO9+h/awIwBoz2V
+         odmrm0i9SXUFdNpyBVvWXMzT1xAXxNsY3BH2me9W3TrGGPk1tizfb1wFyWq2H/MxW1TV
+         Qo6ajyH9k+2OZC56O2+O53s018iQ8hbHeY6ExccWPfxm/J/0xD1igHOium/Ew7mgkFvb
+         hlvailPEMgKRoNaVuM5GEX4O5Kdb/BWtsUtjhC8c/4vtinDVHNRhbKBGF9J2pV2537jj
+         0SRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331415; x=1797936215;
+        d=1e100.net; s=20260707; t=1797331422; x=1797936222;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YAUp7vk+RpTieRUwwXL67gs3kvx64MqW0ny9X3RSdRw=;
-        b=uBb9Av6ZgWVVy9t2Yo+NaTFcmbpsXgg6iEUAdfCKpQA0SmqtpxV+amLfS55KEmJ/Ib
-         JsOgDzQX0xFv7qwY/+7CQxuzNwQzr2UiKI/fksiCLMvsmfNPJg0CEO9wUMukuz5Vbsdi
-         a8mQbauJY/n6pZo0HoYX905iY7g9Ecq9oW+Aptvm4iQGK+FvfGZADvFVHv0tc/o5ZWcD
-         NUKoeaktxgYvmDgEiTfdbDUYqEhUKo6recM1Y4vHBX/bsuAP0K4aAxHGen1bfsta4vUi
-         s871pOuaFS2n7I7jkyDtR4yrqyjBZjJ/eXzFUSO+2BctMmQtrWt/MNgP4HjZ+3xPLmIm
-         GGhw==
-X-Forwarded-Encrypted: i=1; AL+hErG23FVIT8CxIADohDWQoxRkq6WHFgL3VIOsQGFncjUvKk7dqJWyrnL5Wo9Ft+KwA3yfWj39XSsJi/xfPpCxMPWJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uH+iIrnQF4RiJfMMI9/HNojdltTg82wgZakun+JS4NTlHwNiHYj
-	tX/MInZtOi0HhzA7C2MRYcvlfRUyEtzSlIuIgBF6nXIB5qL/6QkGL2QG
-X-Gm-Gg: AZFdTZen4G6nlhrwzp4EDNvOQiZ5E6+6qbXf5QD31TjeooJNYsqYCmMdkLvQTsmE78o
-	qal0kQ7dmi59F5G6dW8in4BObjXYAOr1FqHQGYP3EdsEJEQgU2sAs/i6UlZRE1oM/y98VDslSR9
-	pef2mQdG6NvL6Nyx27qYIJoyhXGA+LXumh4DhqN/So4FUVXJsrmsi4U3vTiSiHcLtabnNDx+0ze
-	dwdLdZeGoUtdVZujSDmtK1mFUNLGWR08ZQM/7h8dA34R3iSNA8jnj4D50N+U7aX3DeDI9Vax3fp
-	w8zq3TMJzLyjwt6EbR6oCgCcQXoBx1DT/l5kiev2/RIOb2q8Iu0NYZ8q2kUcC2hQ0qd/BvftV2O
-	hJfIlil3r7dIldOIIvWeAUMBOeHpJovyuPYBovl0KzrJx0EnQOFBS9SXwbAoOIDmQhe1vTM5Ivw
-	gdNj8JgJeF/1HyLVDiWROolX8OP9YopGgOMgSQh2P5JJ0Tu3JOLeyii6seRAgyRshlUgLvp4yXG
-	mGvBQHZ3m3hIlPGK6x9WkaUVbtrRx551+Qa+an133w7eMvo8U0g3wst3UUyYGC1WLIllOw6+Ohx
-	UPphfpZDJSR96FeXHnc0zR9e7+xunSo+jD6kwa4VFFDYTnuKmWqSjJjA11baitD2DBlFL9bFIwE
+        bh=NGA6g7B7Z1PgpAi40CRBkgGrJuO5fBzhBFX4r8Xi9C4=;
+        b=jOPuQXZA+cj/pEsWxZmdcifidZIujslhrJ8woy+tYE47wLsSl7KsQDRuovMORzhA3X
+         Dj18tJEUod9N0N7edUKRGJ+2uoVjYG4hb9mzMuHV8un17fpuAXmjMKC0k9CCYrVLqukW
+         E9bpSgdMD3On/fVn4+V5E0uTTBbjJHYM/QLYhrWYvvVwt+yxhVsHm33ZAgx2yxsIkci6
+         yCKeiXDkI/vZ9Mlc3afMzglMcuK7NZXot79N7I97fL0B96skiNd9R01gQT83vGVvLf13
+         Pfyf0148b9WoiXUI//OjtNfRIteJeALrulz0oF1t0+xqxBo7/SUCoKfVCK8Q9BfDDSlZ
+         c9Pw==
+X-Forwarded-Encrypted: i=1; AL+hErFz8EcYKz0B4bFVLk5MLAj/X5yvcUaYNclUbQ5yzQKuLeBmke0baBzXNyzkv3lo5xEW9rp113DfFaED3w81RMeO@lists.infradead.org
+X-Gm-Message-State: AB4q+uHI50Ul8nI8MXlFThH7+dWHX9HT/jAOM41eGGtsqHjLcM30AyOz
+	XQmF5ZRvXCQUbJRUSD/CndHhNLdp72lAVnOMhhtHmT/bDttwtBE88Vl1
+X-Gm-Gg: AZFdTZfUdOCl3EJOLUpj7gQHsOL7hHikED2kbmS/T6M4NRF9wY8yM4ixfTJiv4hLWDx
+	5M9gThA/KFWsN7gVdaqjSvBspQiF+JeZWy2NWtC/oaR++wriaQO94uz9vBpG/1J9LGPL3SJDmcf
+	yiniyTxh3mV7vRz+uVrssD4j3MVXxPAk5Gvc1NR8E6fZvvynYtxfj6HzsUYkhtHBziq60uF15vC
+	YKK5py4ZdISYD1ym3ShF//ZH0Ofwg7Mtc8LHWlQtHoRDeZYbD1atxqLdl4Azb5uHj0IujrXm5wD
+	hwq2uluvzdT7QP3Y1vtVhdRdlzHjjmktP4iLkSOxx7Nfd7iXNUqNfMCkndA/d5ZoAojrZ7S/G7v
+	+2f6FCJ3OwICcGpUI5cgCw7bXBcM9zWSENESea76eFCaEtrTSO1sPWgYNv53xHKDWISB3sqKRQ2
+	5pLFNmDIO3f0noiG/1WjxX1qsynfuMeS1JiO7EwEpn2iQCgJGBjRnBCmMbBNx6kVQVnuUsI6ZnK
+	3hA/cjpPnYhnCxf5Ejz3clCuF4Ks1BnPPtl/hlgNiQE+CVo+28NNEqI37c/Dnh92Kvw0ijDcM3F
+	eSvqhVZ+Y7dvJecECUMX72Z7TbYkYDqTzbKBgscx82Jcypu21MOPCunLwbXjjOQQW3rI/JX9SI8
 	=
-X-Received: by 2002:ac2:4c4f:0:b0:5c3:80c9:2b91 with SMTP id 2adb3069b0e04-5c51897d3a9mr2529902e87.54.1797331414893;
-        Tue, 15 Dec 2026 02:43:34 -0800 (PST)
+X-Received: by 2002:a05:6000:1868:b0:4dd:46df:f17d with SMTP id ffacd0b85a97d-4e558ccac15mr15416673f8f.40.1797331421499;
+        Tue, 15 Dec 2026 02:43:41 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:43:34 -0800 (PST)
+        Tue, 15 Dec 2026 02:43:40 -0800 (PST)
 From: MidG971 <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
@@ -86,10 +86,11 @@ Cc: tomeu@tomeuvizoso.net,
 	robh@kernel.org,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
-	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH 02/15] accel: rocket: Derive DMA width and core count
-Date: Tue, 15 Dec 2026 11:43:19 +0100
-Message-Id: <20261215104332.1959585-3-midgy971@gmail.com>
+	Midgy BALON <midgy971@gmail.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>
+Subject: [PATCH 10/15] accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe
+Date: Tue, 15 Dec 2026 11:43:27 +0100
+Message-Id: <20261215104332.1959585-11-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261215104332.1959585-1-midgy971@gmail.com>
 References: <20261215104332.1959585-1-midgy971@gmail.com>
@@ -97,9 +98,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_024337_573529_A041D27A 
-X-CRM114-Status: GOOD (  21.10  )
-X-Spam-Score: -0.8 (/)
+X-CRM114-CacheID: sfid-20261215_024343_751069_F69C5224 
+X-CRM114-Status: GOOD (  19.29  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,158 +111,117 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Midgy BALON <midgy971@gmail.com>
 
- from match data
+The RK3568 support started the NPU by asking SCMI for 600 MHz and then
+1 GHz at probe. Drop that callback and leave the rate to the device
+tree (assigned-clocks), and later to devfreq with an OPP table, as on
+the other SoCs.
 
-The probe already has the per-SoC match data, which now records the core
-count and DMA width.  Use it for the cores array allocation and the
-device DMA mask instead of re-scanning the device tree for available core
-nodes.
+- 1 GHz is above what the vendor runs this NPU at: its rk356x OPP
+  table has the 1 GHz entry disabled, and in TF-A every rate from
+  600 MHz up comes from the NPU PVTPLL ring, whose length is trimmed
+  per chip from OTP. Requesting it unconditionally, at whatever
+  voltage vdd_npu happens to be at, is not safe.
+- It is not needed to reach the NPU: with the PC_DATA_AMOUNT fix the
+  NPU runs jobs correctly at the 200 MHz assigned in the device tree,
+  with the power domain doing the power-up and NoC de-idle.
+- In this tree the rate set at probe does not last anyway: the core
+  goes back to its boot rate at every runtime suspend.
 
-While at it, reject a device tree that declares more NPU core nodes than
-the SoC has, so the fixed-size cores array can never be overrun.
+This removes the noc_init hook from rocket_soc_data again, as RK3568
+was its only user.
 
+Originally-by: Jiaxing Hu <gahing@gahingwoo.com>
+Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_core.h   |  2 ++
- drivers/accel/rocket/rocket_device.c | 16 +++++-----------
- drivers/accel/rocket/rocket_device.h |  3 ++-
- drivers/accel/rocket/rocket_drv.c    | 13 ++++++++++++-
- 4 files changed, 21 insertions(+), 13 deletions(-)
+ drivers/accel/rocket/rocket_core.c |  9 ---------
+ drivers/accel/rocket/rocket_core.h |  2 --
+ drivers/accel/rocket/rocket_drv.c  | 23 -----------------------
+ 3 files changed, 34 deletions(-)
 
+diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+index c8cbb96e0..f542c43e0 100644
+--- a/drivers/accel/rocket/rocket_core.c
++++ b/drivers/accel/rocket/rocket_core.c
+@@ -93,15 +93,6 @@ int rocket_core_init(struct rocket_core *core)
+ 		return err;
+ 	}
+ 
+-	if (core->soc_data->noc_init) {
+-		err = core->soc_data->noc_init(core);
+-		if (err) {
+-			pm_runtime_put_sync(dev);
+-			rocket_core_fini(core);
+-			return err;
+-		}
+-	}
+-
+ 	version = rocket_pc_readl(core, VERSION);
+ 	version += rocket_pc_readl(core, VERSION_NUM) & 0xffff;
+ 
 diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index f9939cf24..de71749db 100644
+index f3062ae0a..d154ac271 100644
 --- a/drivers/accel/rocket/rocket_core.h
 +++ b/drivers/accel/rocket/rocket_core.h
-@@ -16,9 +16,11 @@ struct rocket_core;
- 
- /**
+@@ -18,13 +18,11 @@ struct rocket_core;
   * struct rocket_soc_data - per-SoC configuration data
-+ * @num_cores: Number of NPU cores in this SoC.
+  * @num_cores: Number of NPU cores in this SoC.
   * @dma_bits: Physical address width reachable by the NPU's AXI master.
+- * @noc_init: Optional callback to bring up the NPU before it is reachable.
+  *            Used on RK3568 to start the PVTPLL compute clock via SCMI.
   */
  struct rocket_soc_data {
-+	unsigned int num_cores;
+ 	unsigned int num_cores;
  	unsigned int dma_bits;
- };
- 
-diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/rocket_device.c
-index db137e2ec..bad736a31 100644
---- a/drivers/accel/rocket/rocket_device.c
-+++ b/drivers/accel/rocket/rocket_device.c
-@@ -6,18 +6,16 @@
- #include <linux/clk.h>
- #include <linux/dma-mapping.h>
- #include <linux/platform_device.h>
--#include <linux/of.h>
- 
- #include "rocket_device.h"
- 
- struct rocket_device *rocket_device_init(struct platform_device *pdev,
--					 const struct drm_driver *rocket_drm_driver)
-+					 const struct drm_driver *rocket_drm_driver,
-+					 const struct rocket_soc_data *soc_data)
- {
- 	struct device *dev = &pdev->dev;
--	struct device_node *core_node;
- 	struct rocket_device *rdev;
- 	struct drm_device *ddev;
--	unsigned int num_cores = 0;
- 	int err;
- 
- 	rdev = devm_drm_dev_alloc(dev, rocket_drm_driver, struct rocket_device, ddev);
-@@ -27,19 +25,15 @@ struct rocket_device *rocket_device_init(struct platform_device *pdev,
- 	ddev = &rdev->ddev;
- 	dev_set_drvdata(dev, rdev);
- 
--	for_each_compatible_node(core_node, NULL, "rockchip,rk3588-rknn-core")
--		if (of_device_is_available(core_node))
--			num_cores++;
-+	rdev->max_cores = soc_data->num_cores;
- 
--	rdev->max_cores = num_cores;
--
--	rdev->cores = devm_kzalloc_objs(dev, *rdev->cores, num_cores);
-+	rdev->cores = devm_kzalloc_objs(dev, *rdev->cores, soc_data->num_cores);
- 	if (!rdev->cores)
- 		return ERR_PTR(-ENOMEM);
- 
- 	dma_set_max_seg_size(dev, UINT_MAX);
- 
--	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(40));
-+	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(soc_data->dma_bits));
- 	if (err)
- 		return ERR_PTR(err);
- 
-diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/rocket_device.h
-index c62d56701..b8983553a 100644
---- a/drivers/accel/rocket/rocket_device.h
-+++ b/drivers/accel/rocket/rocket_device.h
-@@ -23,7 +23,8 @@ struct rocket_device {
- };
- 
- struct rocket_device *rocket_device_init(struct platform_device *pdev,
--					 const struct drm_driver *rocket_drm_driver);
-+					 const struct drm_driver *rocket_drm_driver,
-+					 const struct rocket_soc_data *soc_data);
- void rocket_device_fini(struct rocket_device *rdev);
- #define to_rocket_device(drm_dev) \
- 	((struct rocket_device *)(container_of((drm_dev), struct rocket_device, ddev)))
+-	int (*noc_init)(struct rocket_core *core);
+ 	/*
+ 	 * PC_DATA_AMOUNT counts the command stream in units of this many
+ 	 * 64-bit register commands: 2 on RK3588/RK3576, 1 on RK3568.
 diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index 306962f0c..62ca2b209 100644
+index 9f567082c..250f4225e 100644
 --- a/drivers/accel/rocket/rocket_drv.c
 +++ b/drivers/accel/rocket/rocket_drv.c
-@@ -174,9 +174,13 @@ static int rocket_core_hw_index(struct device *dev)
- 
- static int rocket_probe(struct platform_device *pdev)
- {
-+	const struct rocket_soc_data *soc_data = of_device_get_match_data(&pdev->dev);
- 	int index = rocket_core_hw_index(&pdev->dev);
- 	int ret;
- 
-+	if (!soc_data)
-+		return -EINVAL;
-+
- 	if (index < 0)
- 		return index;
- 
-@@ -185,7 +189,7 @@ static int rocket_probe(struct platform_device *pdev)
- 		rdev_group = devres_open_group(&drm_dev->dev, NULL, GFP_KERNEL);
- 		if (!rdev_group)
- 			return -ENOMEM;
--		rdev = rocket_device_init(drm_dev, &rocket_drm_driver);
-+		rdev = rocket_device_init(drm_dev, &rocket_drm_driver, soc_data);
- 		if (IS_ERR(rdev)) {
- 			int err = PTR_ERR(rdev);
- 
-@@ -199,6 +203,12 @@ static int rocket_probe(struct platform_device *pdev)
- 
- 	unsigned int core = rdev->num_cores;
- 
-+	if (core >= soc_data->num_cores) {
-+		dev_err(&pdev->dev, "too many NPU core nodes (max %u)\n",
-+			soc_data->num_cores);
-+		return -EINVAL;
-+	}
-+
- 	dev_set_drvdata(&pdev->dev, rdev);
- 
- 	rdev->cores[core].rdev = rdev;
-@@ -243,6 +253,7 @@ static void rocket_remove(struct platform_device *pdev)
+@@ -253,32 +253,9 @@ static void rocket_remove(struct platform_device *pdev)
+ 	}
  }
  
- static const struct rocket_soc_data rk3588_soc_data = {
-+	.num_cores = 3,
- 	.dma_bits = 40,
+-/*
+- * The NPU compute clock is a PVTPLL managed by TF-A via SCMI; spin it up
+- * with a real rate change (an intermediate rate defeats the clock
+- * framework's unchanged-rate shortcut).  Powering on and de-idling the NPU
+- * NoC are handled by the power domain (genpd) before the NPU is accessed.
+- */
+-static int rk3568_noc_init(struct rocket_core *core)
+-{
+-	struct clk *npu_clk;
+-
+-	npu_clk = of_clk_get_by_name(core->dev->of_node, "npu");
+-	if (IS_ERR(npu_clk))
+-		return dev_err_probe(core->dev, PTR_ERR(npu_clk),
+-				     "failed to get the NPU SCMI clock\n");
+-
+-	clk_set_rate(npu_clk, 600000000UL);
+-	clk_set_rate(npu_clk, 1000000000UL);
+-	clk_put(npu_clk);
+-
+-	return 0;
+-}
+-
+ static const struct rocket_soc_data rk3568_soc_data = {
+ 	.num_cores = 1,
+ 	.dma_bits = 32,
+-	.noc_init = rk3568_noc_init,
+ 	.pc_data_amount_scale = 1,
  };
  
 -- 
