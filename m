@@ -2,71 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8561606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 08:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E751606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 08:55:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RoXQUb1k;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WPdJyWqv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gabEwO0y;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+yyKTcK09oQqLZLWeJQXh95XceR14iO+2RVpBDvCL7g=; b=RoXQUb1k8Yzvb4P/u2QZgEbkSS
-	QELWOQDiaMMbEN8n7evMgL0JgUtSBfTiZD16R8FVM81vG2PWi97bPn3ixpFDFMgjbfaLLXo2U9EB9
-	J3zRm6828QINR8DP4/BgVjMdZ3XrlytJN+NiZzrFntDp5HnJScHGxKHVB8Xi8z9IMKxX4Z7mSFUUB
-	ylw/G0SHXTP/UKZG9OxBOl3jkUmVeK0fodVEHMY9dToAkALu+rckOJrCl3FCYDDNx5w2/1D10+AJg
-	y8FEW8IAoJ5qjuj4Bw3Nqbn/KsVEbRdl8NNdn9Vgb0iINaw5J+ZuAMrLxD7PkU66XmBxILEEEQ3lq
-	EFA77jtA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Y35j3teAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=; b=gabEwO0yoSxsDv
+	k+n6yreBoL+Mwb1spS2xa0RuwNYJ3C2n8Ine3ZQJbkINfGy6vPgeJJ3+AxfQ5+ZkaGLuYLm2o0fcN
+	tVquAWv5Nvkv4+TzjTr/shmWLi0oRgxs+3wNnbu60FVLq5sn11/Ib8ai3e+d83fsf0aD10C0VDOxn
+	48r5h4z1xldfi4LNbrgrld9vPzBXYtf7JEl+cM7OIQRRux+nHugo2WT3Ug4GPponeQ6TH0EB8fvgF
+	KxLZtdD2va2zTAxiWcWzRybvCQU8tIM3XwTokml10LXxCBHx5aow1o/noyT3zSYSJ6uIrbpl4ZojF
+	GOXJaUzbKyEvmi2tujVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOHV-00000009xIe-2qRN;
-	Tue, 15 Dec 2026 08:53:10 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOHT-00000009xI7-2ZbN
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 08:53:08 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 81C43143D;
-	Tue, 15 Dec 2026 00:53:03 -0800 (PST)
-Received: from localhost (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 70EEF3F86F;
-	Tue, 15 Dec 2026 00:53:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797324786; bh=apWNmnBzQUrRab9Yyt0y6gJ3RefHfauIUrjytf0C5e4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WPdJyWqvV0fG2+JROzZmrQQjAUfv0JFLhrkQbx6/GFilWEuDLj8Gvt/XB3jMd330d
-	 VWkszDxwwS4D68EyCZgpPsajtAqAzJu6AYdGWZ6JFYOZ7lyoxjj/s4w4Jc98yn0Oug
-	 a1GINILdTmTUwfpAevWapDxJfvjLc90biH1b0jVE=
-Date: Tue, 15 Dec 2026 14:23:02 +0530
-From: Linu Cherian <linu.cherian@arm.com>
-To: Ryan Roberts <ryan.roberts@arm.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Kevin Brodsky <kevin.brodsky@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
- CoW faults
-Message-ID: <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-2-linu.cherian@arm.com>
- <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+	id 1xdOJI-00000009xYL-0AAY;
+	Tue, 15 Dec 2026 08:55:00 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdOJF-00000009xXl-2BlY;
+	Tue, 15 Dec 2026 08:54:59 +0000
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UBdn1815579;
+	Tue, 15 Dec 2026 08:54:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Y35j3t
+	eAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=; b=OCyaqjhW05p5WznHc59tbh
+	FJVcb0pB7uwlQQafJFY4AZEuis5k8FcAGodReUgx4oKXUpsoXYW9DQMZlQZGje+a
+	SFAtaAwlJ+J01/ymwvkH3bgsXHb5590HMhmFzFZ5+xIfChuW1GP2d80RLcmZj6kQ
+	DAynhMtxSJ5IoMXBz9B8KqSzj2In94QgOYDo1MgaL110vnFxUtxBj9+8daLZMkUw
+	gREpabugN50S7knpu3fLtdDKhaquDahuVSw58Nv0gnQY33BPVZfSxCnVMdLTlhtF
+	4yexjyYVoP4qWVQnj+MxQBSk4E8aIMw7dsNLDnsQi6zWd+ksu0hAFEjLkysZ9lSg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemecmp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:54:20 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF86O3R1867331;
+	Tue, 15 Dec 2026 08:54:19 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ygd53-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:54:19 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8sI5T8061364
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 08:54:18 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F064F5805D;
+	Tue, 15 Dec 2026 08:54:17 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8F9215805A;
+	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
+Received: from [9.68.10.25] (unknown [9.68.10.25])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
+Message-ID: <cf578bf2-672f-4e60-93dd-a4b59343d1f4@linux.ibm.com>
+Date: Tue, 15 Dec 2026 09:54:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v4 06/15] x86: unwind_user: Support Minimal DWARF CFI
+ user unwinding
+To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, acme@kernel.org,
+        namhyung@kernel.org, dylanbhatch@google.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
+        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
+        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+        linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com,
+        agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
+        linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org,
+        shuah@kernel.org, linux-kselftest@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, wnliu@google.com
+References: <20261214233628.2800829-1-irogers@google.com>
+ <20261214233628.2800829-7-irogers@google.com>
+Content-Language: en-US
+From: Jens Remus <jremus@linux.ibm.com>
+Organization: IBM Deutschland Research & Development GmbH
+In-Reply-To: <20261214233628.2800829-7-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX176h9VeMTq6p
+ 6SaX1nj2+BK6vKukqJxDLBuhedDtkRiDzmzH6LFVscn0+91rQCdQReaCWmxDW6MTvSImssFG8b/
+ cTUyykJmiN/+6M5zX6OLtF/vqJ6MBJo=
+X-Proofpoint-GUID: anEmqS2gLnxjViRmX1wsqG1bCnS0zeth
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b21003c cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=1XWaLZrsAAAA:8 a=MqONNTMzmT78Hj8QwZMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ho2K4tVbQemR2IcWsKBSbUPTNFEeHSDI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX9KuJ2xog/++l
+ 1DehBwiktgnPsJk8zhjY7767A9EldOnvaTaEEA849wLFSmmR3WBV8Ve6fkD436obKxySYqTqJTt
+ i+lZlV+rDRXeGiX8wSKVkZN8xLsxifnzOQcaTbfasErgEQvERiCWhRlRIgPP3opaISPa76l4ADf
+ u/0/ADWsa9J2ZPrf2x0SueQ6BstRQFE9+OE4zgfaMZqhSvoiI+kvd6tJXKCI2bwZBHx16zTSp/d
+ AikBBmTwDqVbtX4eOQOlwncjaiptgDR6+YTiEkdw/Bjxeai7UwBmODRVQz7hr7jdU9rdQk5GW8x
+ 1ewGvrVyOOXMChJmscqFQbl7H2ULUjg2C3uqbKErG7QVwD1jRRFuna2ubkl53amEnPF/C8X9DZT
+ iNAD9f3WkxO2/2ySSHjay1fB59inNvDq7K6+HOn4GF5GSPCwKKhOSy4csboOKQPE/V2FN5lvUAh
+ 5lpV69z/wnXuK7ZFucg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_005307_804711_58C39483 
-X-CRM114-Status: GOOD (  34.60  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261215_005457_574905_4435005B 
+X-CRM114-Status: GOOD (  13.28  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,114 +135,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Ian,
 
-On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
-> On 15/12/2026 06:56, Linu Cherian wrote:
-> > Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> > flushes pending TLB invalidations before installing a CoW folio, but
-> > uses flush_tlb_page. On arm64, that issues an invalidation with
-> > a level 3 TTL hint. This can go wrong if the old entry was at the L2
-> > level (block mapped).
-> > 
-> > Use flush_tlb_page_any_level for this fault path, which defaults to
-> > flush_tlb_page for other architectures and flush_tlb_range for arm64.
-> 
-> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
-> implementation is wrong, or it is incorrectly spec'ed for this job and we must
-> use flush_tlb_range() for all arches.
-> 
-> I was the one who added the optimisation to the arm64 implementation. From the
-> generic docs at Documentation/core-api/cachetlb.rst:
-> 
->   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
-> 
->         This time we need to remove the PAGE_SIZE sized translation from the
->         TLB...
-> 
-> So my interpretation is that we can only use flush_tlb_page() when we know the
-> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
-> there previously because we dropped the PTL before flushing, so we have to use
-> flush_tlb_range().
-> 
-> I vote for changing this to flush_tlb_range(). Alternatively, if others think
-> I've misinterpreted the spec, then we should improve the spec and fix
-> flush_tlb_page() to conform.
-> 
-> Thanks,
-> Ryan
+just as small nit found running b4 shazam to apply your series.
 
-
-Would like to add some additional context why its done this way.
-A possible regression on x86 was flagged during LLM review,
-ie. flush_tlb_range is costly compared to flush_tlb_page on x86 for
-single page invalidation and also that flush_tlb_page
-would correctly invalidate the page address even if its part of large page.
-Please correct me if iam wrong here.
-
-Thanks,
-Linu Cherian.
-
+On 12/15/2026 12:36 AM, Ian Rogers wrote:
+> Provide unwind_user_cfi_arch() in arch/x86/include/asm/unwind_user.h for
+> both 64-bit x86-64 (%rsp=7, %rbp=6, %rip=16) and 32-bit IA-32 compat
+> (%esp=4, %ebp=5, %eip=8) user tasks, select HAVE_UNWIND_USER_CFI on
+> X86_64, and implement unwind_user_cfi_plt_frame() in
+> arch/x86/kernel/stacktrace.c to recognize canonical 64-bit and 32-bit
+> .plt0, lazy .plt, CET/IBT .plt and .plt.sec, and .plt.got stubs lacking
+> linker-synthesized .eh_frame FDEs (e.g. ld.lld).
 > 
-> > 
-> > Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Linu Cherian <linu.cherian@arm.com>
-> > ---
-> >  arch/arm64/include/asm/tlbflush.h | 3 +++
-> >  include/linux/pgtable.h           | 4 ++++
-> >  mm/memory.c                       | 2 +-
-> >  3 files changed, 8 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
-> > index a05520d3a013..d318a1d4cf7b 100644
-> > --- a/arch/arm64/include/asm/tlbflush.h
-> > +++ b/arch/arm64/include/asm/tlbflush.h
-> > @@ -66,6 +66,9 @@
-> >  #define TLBI_TTL_TG_16K		2
-> >  #define TLBI_TTL_TG_64K		3
-> >  
-> > +#define flush_tlb_page_any_level(vma, addr)			\
-> > +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
-> > +
-> >  static inline unsigned long get_trans_granule(void)
-> >  {
-> >  	switch (PAGE_SIZE) {
-> > diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-> > index b920984c4c4b..727967ce2613 100644
-> > --- a/include/linux/pgtable.h
-> > +++ b/include/linux/pgtable.h
-> > @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
-> >  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
-> >  #endif
-> >  
-> > +#ifndef flush_tlb_page_any_level
-> > +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
-> > +#endif
-> > +
-> >  /*
-> >   * When walking page tables, get the address of the next boundary,
-> >   * or the end address of the range if that comes earlier.  Although no
-> > diff --git a/mm/memory.c b/mm/memory.c
-> > index 7a0ed3a9ed2d..b0d84acd5e22 100644
-> > --- a/mm/memory.c
-> > +++ b/mm/memory.c
-> > @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
-> >  		 * the TLB yet. Flush before installing a new folio.
-> >  		 */
-> >  		if (mm_tlb_flush_pending(vma->vm_mm))
-> > -			flush_tlb_page(vma, addr);
-> > +			flush_tlb_page_any_level(vma, addr);
-> >  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
-> >  		folio_add_lru_vma(folio, vma);
-> >  	} else {
-> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
+
+> diff --git a/arch/x86/kernel/stacktrace.c b/arch/x86/kernel/stacktrace.c
+
+> +int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
+> +			      unsigned long vma_start, unsigned long vma_end,
+> +			      struct unwind_user_frame *out_frame)
+> +{
+...
+
+> +	return 0;
+> +}
+> +#endif /* CONFIG_UNWIND_USER && CONFIG_HAVE_UNWIND_USER_CFI */
+> +
+
+Nit: Move the tailing empty line before the #endif.
+
+Regards,
+Jens
+-- 
+Jens Remus
+Linux on Z Development (D3303)
+jremus@de.ibm.com / jremus@linux.ibm.com
+
+IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
+IBM Data Privacy Statement: https://www.ibm.com/privacy/
+
 
