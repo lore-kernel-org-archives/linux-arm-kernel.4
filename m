@@ -2,76 +2,161 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E80606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 00:08:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9272606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 00:11:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lkBuaHc7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkhvn4K9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4o89wsS8;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GVONgpOQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RXyUg8JkXCb9xwZ1P+OsnuETNFHAidrooVRWdwjh7eQ=; b=lkBuaHc7rGrIBpvD2j3jWKg2Ps
-	BtDcGiOOm8wL0YRHPp26oUrLl9iewD8yMqOXr5DyMV3rP8aLqc2fklXlVLmhQpEbQtK4CiqQbd9SJ
-	2CujagfJ5lAmNxms/cvn0zfkDVU+c6l8fYkv3ku41usZhBOaE559pVNuC9/wURevTV1EJUu+U6k1Q
-	yQTDvZGMUlaA3QJm5V9tblQcksw7+rRG7M0K06+GRqel3fwAaRQ2K+KN+GeCMSl6Ofc8KuaBO11Au
-	eMzlb8AYsfC2+mPWWY5rOyguTibfu6kEoeqLr8/U6RgcXWqq7oGG50kUUuJkuA4JQX4EEHImI+7yR
-	77RwzdOg==;
+	bh=2RyEW10jT8EJdjfRjb2g0A/iD4fXZXLh/pQSbi3LbNw=; b=4o89wsS88ru6ZscvCVBHcTBq9K
+	KxyLO+IO5iYArFo/h/hW3QCyU3Qh1Ys40RkU+mPV5/DDNua/TKDk4GCMJrsgiHDe3W5ZNc+LxE415
+	8u8t1rOA7GekMgmjiqyTIFhdP/R8b7B0BaDIAu8odTrq0VScu1JjK3yYHh5t8WZRUlbTKHaQzpZi8
+	vLkYEys3kikmIpcU4BXhOh6GGT7HohEWrssQxkzrEOX8adfxE3j2ptZUSaLadgquhCIUro7n2oQwl
+	OTSkVXOZ/Cx5B3XNLTPFWLKKcgFS8ZTF3Zmnn+cj53/fPGp+CmkWV/J5Pmh7LeK4sKdfzf0I/ioXN
+	8wR5aUUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdG5f-00000009HMC-0U0b;
-	Tue, 15 Dec 2026 00:08:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdG8l-00000009HjJ-3FO4;
+	Tue, 15 Dec 2026 00:11:35 +0000
+Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdG5e-00000009HM0-1Z3v
+	id 1xdG8i-00000009HiT-1AEy
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 00:08:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C31EA41AB4;
-	Tue, 15 Dec 2026 00:08:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7D01F00936;
-	Tue, 15 Dec 2026 00:08:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293301;
-	bh=RXyUg8JkXCb9xwZ1P+OsnuETNFHAidrooVRWdwjh7eQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vkhvn4K9E5nYqIw4ro7bvmgQ/IVjUGA7cP7OnVJPV25i0fwTZP/jp03yJedNjSFU0
-	 GheMS6bWS/k5IaHRmUybs3i9SETBJxBfIxCw+lxqnaiBsfkrhSb3yyStiXO76I/zlS
-	 uhbvxu246GUOuwL9QDxOllTKCtKPxVZgztPZHViSgnkr7LUTZHd+0p0nyUdCkhj75R
-	 TMGKF5GrEUH+wpod/ertbyIYMaMiFea4qQbaVbComV6ji8G6hvSrloWOjiuDvS+gVp
-	 A6HWO95IdFxgtoKtUG2eUmriS33nNIKrchxQXlJkANAJuWQhu2e44OLm6c5bKYF0rZ
-	 rhYRanBlNJtDA==
-Date: Tue, 15 Dec 2026 00:08:16 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Prasanth <prasanth.padarthi10@gmail.com>
-Cc: linux-remoteproc@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Shuah Khan <shuah@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [RFC PATCH v1 3/6] dt-bindings: remoteproc: Add ASPEED AST2600
- SSP
-Message-ID: <20261215-handclap-choking-96fa99fa0ca7@spud>
-References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
- <20261206182304.105150-4-prasanth.padarthi10@gmail.com>
- <20261207-tweed-excretion-df315bcd8634@spud>
- <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com>
+	Tue, 15 Dec 2026 00:11:33 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qopmuh3NNXj65Sjjq1KVsngsT3FdNT1SCrZB2bpvohSebvtZUSbZWTicMVBKIQdNDJc+KTgfI0YbtLL1mExcqoI5wgEUay2lshCYPpmvCs8uLSPmw91T9AJ7Xlk8Dz03xMZbw82P5dC9QO77fTYF+o/IunF6N2zkkNZ3mgw6GnebdsDKE7g8ueYgFTQpbnJPNWLfMG6l9p38WTTz9qAX0tlYbXZ193O+NHs+xWZ6pUJ4ZBhXDOfBCD+pZMGLuLBJucEd1yhJfi7sAQ9ksCTnQsyExK7rEaRnRORHXHZnCGe721LWWZPIfmM/NgkyC+GM1f9D6mPSawa79u29e1Ocag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2RyEW10jT8EJdjfRjb2g0A/iD4fXZXLh/pQSbi3LbNw=;
+ b=T8HXhIXz9acL/MOxXOKiM1L8soiUxM6TEXRa/Es+lk7WWNIfLqi7k5Orz53x1UcATrMUCsQ1r+g2UN+f5KPpXWLWVvT2akE55S6RNLOwDgjTnOoGTlP5eQ5qT/23UrtO57ri9Gcao5io9GjZUOVND3VhTVJy5NJ/0n4bFGG5fHI3Pjd1zB8rk5q8ByMJwcEDnOO8GKFtkD9ROrtrjnu4Of5c8zp0Q6tE/0THOU4H24yDxXkBqpy393hx9BfACwEtEJR/V0bVhDI4iABiSsbqDZ6ZBZesyO9057MzEJSRJ7kuri7fF1+bXetfUm8/DMXpVdq4D2x9rrac25dYlFtKKw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2RyEW10jT8EJdjfRjb2g0A/iD4fXZXLh/pQSbi3LbNw=;
+ b=GVONgpOQaQn174Cu/i1wtXk+EzSNyvZ6WOsDOWqLsZqIxXBdBQpRxSzrZXmJy7gZQDKOqfJowSM+2XiujfWneK7ce0KEz3QEeQ0kjrRSQ44PMNsdnWFMwZQRymRcb8UNKiw52TETdXv/pJ4JsMcrfUKyKMKZT+j8ZD325MT1b+M=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by PH9PR12MB731475.namprd12.prod.outlook.com
+ (2603:10b6:510:414::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 00:11:24 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 00:11:24 +0000
+Message-ID: <5baec8d5-4527-4ba1-b1aa-11948e6b649a@amd.com>
+Date: Tue, 15 Dec 2026 11:11:13 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
+ while in use
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-11-aneesh.kumar@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261125081121.379481-11-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5PR01CA0001.ausprd01.prod.outlook.com
+ (2603:10c6:10:1fa::14) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jPCR+Rzp0b1P0apx"
-Content-Disposition: inline
-In-Reply-To: <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH9PR12MB731475:EE_
+X-MS-Office365-Filtering-Correlation-Id: 02298a6c-5d7d-4025-3e09-08df5a3ff456
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261022115727099003|18002099003|22082099003|56012099006|261028144727099003|261102130727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: BprTl8VXmZ5RlNzbPFfSjAr3nB4jltq737V/Axf2XHUXuA7Y/rjC6LxxB2Iv4LhSFBrygPXzoSMSqiSldmVDvQUohnWRF4Il/asGTCcoeFZCVneFIS+5ik8BAdu+X7VZKkda+yO28UJ0KlpDDSYyTpJc9ZfPy5BipuHfk9M1kCfIAwwj5HTUl06FN5mV8PLQQj5hpADR4MK3AS6RT67XJarFEob0k9+3JQA15AWgX6Whd0eHiiecrQoMjNP9R2idSey8Am0H0ytyCJZcendOyplGaN2Bg2m+gO4OkQ7hKlWUyFek23iP6Lyd0khZfB3bTFmIUpJmdEzE5PIPBUsfOjEfn1xQG60uwYYYqQ3wtBY8NzDCbXU6GUc85WIzVCVYXA/ly+CmguXTtwwZRSCKqQpAtNcW2iGIbF7JH6HtsjAsC81PUNbOAMU7OrixDzytYN8PVDoviJpuY8WdgjM58gbBiSrbi7iTVytYPFD9KuqKZZlpc/Am0mJxJh7ZcLyzdHNrEnbUKqKryfsp4jLAQWODvDnY30CYIY6Moj5qqzK/P8l/LAoiOrg6Ru1aLCpLZoLL6KZwdv/J3zaScLX7Wdi0J7aptmgDspYaXr8fSDeI/w6KHAE4Glw42DeEnUd/
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261022115727099003)(18002099003)(22082099003)(56012099006)(261028144727099003)(261102130727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?c0ZTTkV4K09zQUw2Tk12WGM0aitsenArZ0RzQSt1MWxFQlZRNm1RMWYyRnR6?=
+ =?utf-8?B?alFvbFBTOVdPVXFSbjhLQjVHMm42d0M5Qno4cUdJclRNblJBUE5OQlV0d2gx?=
+ =?utf-8?B?VW9qbkV1b2VLNlVqSllZT0xnQjlEVk9FZStLSlZZY0lJeDRGSUpLa3lPK1RY?=
+ =?utf-8?B?THhXOGpOVDBia24wMm93RE4zZkxNNGpDVEpnMXZ1V25XSkNDeU1QazFJWWpu?=
+ =?utf-8?B?d3lkQ0t6Z0w1VVBwVmhkNXJybDlaNmRpL21YRlUya3NrWkV2YnVQWllxdGxV?=
+ =?utf-8?B?OW1VWnpwKzhDUHpQSkxEYmpEVklIdDNERWF4ZFZwSkZsd1lkeVZoTmFLT3Zr?=
+ =?utf-8?B?RXI1SUlzQ0V6cTR6Rk1JdjQ0ZEdTYjhDdnlqQnFXS01uNUdua0lRbHFNZ2pS?=
+ =?utf-8?B?cU5DWm54Y2hPWTF6TmlzS3hrT0FCTFJoK29KUXUvYXhmYkdhTzdCa2dXV1BH?=
+ =?utf-8?B?eWdSMit4Zi9oQWVTYkY4QllxRktkd3Q5UkhhZFAwNHZUVUdvUDdmdU9ESWhP?=
+ =?utf-8?B?YXgycWhyQmF2aU9OVnRiL25SbTlaSVFOUEtqRytKT0FBMTg1bnFaTkljZTdF?=
+ =?utf-8?B?TkVNdFVSTlNDL2g0SHEzeEVnR0JoQ0RpdEw1M093OFdRMklMZkdwV1BKWVF3?=
+ =?utf-8?B?c0M3QXo1bzZ4WW1IZnZ0MzJUYkZYSE1Yd0Vjdkk5R2RGVHZkdjZYUkZ6L1ZP?=
+ =?utf-8?B?MFRtRmx6cjBHUjJQUnBNK0VRREw5bmhhRjg1YVpqSm1sQUg2bGJ0VEVnTnRy?=
+ =?utf-8?B?VWYwVXFxZ2podk13K0paNzNteWgxY0hYMUhUUXQ5U0NXVVlIY0pMWjRkbE8x?=
+ =?utf-8?B?YlJsTHFiRUwvTjBGZTFjYjNYS0p0RW5GN1BsSVJCdlJrZ1FzT0ZURjdNZjZ6?=
+ =?utf-8?B?WHFqTHlpSlNCUytoL2R6WktPRHM0K1luMkRKNmlVWC9wVFdpdUd6OTI5QUcr?=
+ =?utf-8?B?Z0VOTHMyMHI4TVpGUzZpb0VXZFJodVpHRHljYzhpR1I1SXp6b0RsSVlqS2FQ?=
+ =?utf-8?B?MjdwbjFRTk9mRU1oTlJPUUZEZHh1MmtyYmMycCsxb0M4V1IzRlVpMk9MWVg0?=
+ =?utf-8?B?RkQ3bEVZeEkzeitnOTVzRlRPL1JWaVU2QjBJejVpTDNaWE1IOGF0NU1xeE1Q?=
+ =?utf-8?B?YlBHMnhjL0lNSEdxNXY1V3BFbGJMZmRTaG9IRzMwcjZ1Wm9kbDZ0V0pGTTdD?=
+ =?utf-8?B?dG1tQ0J2eVlQWHBDa0VleWlBNU5pS2lCdlM3bjd5cG1tZi9GSk5aVW1nMTlR?=
+ =?utf-8?B?RzdRL3U0ZWorZWFScHpJNU5XR04wVHNMY1hSU3dFZGl0cmU5cWYxVDM1RGFV?=
+ =?utf-8?B?UGE5Z0Zhdk1rSjBwRHh6RkJkQ2hRQTlmSDg3U0IwYThFWjVaVnk3a085NUhT?=
+ =?utf-8?B?ZXJHUEFpN0JpTkhVQVhVeHlrOUJDV3dDUG85V3BhczYvSTdUbW80bUNsSEh5?=
+ =?utf-8?B?SUh3NFlMejB6UHBYWWM2ZmdQL2R0NlY5VElXSWRmM1p0TXlXYzNHVmpCbmUv?=
+ =?utf-8?B?SmQzZ0ZjRG9aNU16N2pGUmViSGNIMU9oNW5KMEtCd0g5cFpXMmUvcG1vYWN6?=
+ =?utf-8?B?UEo4ei8xaFlwYUVFb2E5M1FPN3BLY1FLa0w4NzErcExxWG45eVFwRGJTTTd1?=
+ =?utf-8?B?KzZZZWY3b2Q2Tk9rd2dFNm43QmhBbzRlL2VUSTN2UFNHMjY3SlArVDB5eTla?=
+ =?utf-8?B?NG93aVRnVXVJcGZHSzRRMW1QVEFQN3VLQkxld1lpM0ZqNng4Z0k1V3BhVlZp?=
+ =?utf-8?B?ajBicmFwcDlXSEVST21KelVqSGxYcjkzVFQzMkpjNllZdE1vUmIvSmYrWFdj?=
+ =?utf-8?B?L1FvcUdlOU4zV1RNTW92UnRVU1QrYVdCLzRSL2Z0V2hJZzl6bkhXNHhzYjdQ?=
+ =?utf-8?B?YU9FY3B6eFB2ZHlSS3QyZ2ZBV2RBRGtBUGVlMzdVc1FJaEk5dnpWeFd4dExO?=
+ =?utf-8?B?dG9nUHdNWnY3TVp4dWRHYWNHdVBlM21Oa0dhZlFCZEVIeWpDWDU5bGFtWEtL?=
+ =?utf-8?B?ZDN6NDhnU0ZDNFUrakNWNDFjM25jVjFsWnlGSTNSemJUTGJ2aFJTNFM3d1lR?=
+ =?utf-8?B?bmxZVVZGdzUvNDFDZElYaGttYTRvZ3MrMjZjaUJVTnNaeEZESWp3aktsbTlp?=
+ =?utf-8?B?VkxhUVlidzE0T0J5MkdoSVhWTVdNUXlPK3JTRmlyK3FxYXNxZ0FVZnZwbmgy?=
+ =?utf-8?B?blIrcm9KUkwwUmZZNm9JeEFuSlB1Ty8ybTh0aXNRTWdEUVhWaFNYOWw1Zmx1?=
+ =?utf-8?B?b3l2U1lWQlFMM1U5RE1HazhMQXk0MlBtTXFkSEpBV3VOVDVybVQ3Y1VtM05o?=
+ =?utf-8?B?dkRRUDd1YklXckNyYVpYNnRrcDNXQTNuSkd3Vy9NYnNvNU1qWEtRQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02298a6c-5d7d-4025-3e09-08df5a3ff456
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 00:11:23.9832
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DVYfCU/jlkB41W/b6V0q3c9CuzpM14mc7sPbMI5ygD5Rqq2eQc6uTgwFNKs2EBO90YvKQoBaiA8W8toz/Zzk2g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR12MB731475
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_161132_383286_8F0B48E7 
+X-CRM114-Status: GOOD (  29.45  )
+X-Spam-Score: -3.7 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,117 +167,229 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---jPCR+Rzp0b1P0apx
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
+> Add PCI TEE Security Manager (TSM) helpers that prevent PF0 disconnect
+> while a function is in use. Validate the function's TSM association and
+> increment PF0's dsm_context_users count on get. Find PF0 through the
+> same function and decrement the count on put. Reject disconnect with
+> -EBUSY until all users have released it.
+>> The caller must prevent removal of the function between get and put, for
+> example by keeping its VFIO device open. No per-call allocation is
+> needed.
 
-On Sun, Dec 13, 2026 at 06:22:37PM +0530, Prasanth wrote:
 
->=20
-> On Tue, Dec 8, 2026 at 12:27=E2=80=AFAM Conor Dooley <conor@kernel.org> w=
-rote:
-> >
-> > On Sun, Dec 06, 2026 at 11:53:01PM +0530, Prasanth Kumar Padarthi wrote:
-> > > Describe the SCU and reserved DDR resources required by the AST2600
-> > > Secondary Service Processor. Keep the lab firmware layout and window
-> > > size policy out of the binding.
-> > >
-> > > Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-> > > ---
-> > >  .../remoteproc/aspeed,ast2600-ssp.yaml        | 35 +++++++++++++++++=
-++
-> > >  1 file changed, 35 insertions(+)
-> > >  create mode 100644 Documentation/devicetree/bindings/remoteproc/aspe=
-ed,ast2600-ssp.yaml
-> > >
-> > > diff --git a/Documentation/devicetree/bindings/remoteproc/aspeed,ast2=
-600-ssp.yaml b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-=
-ssp.yaml
-> > > new file mode 100644
-> > > index 000000000000..abc9496f022e
-> > > --- /dev/null
-> > > +++ b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp=
-=2Eyaml
-> > > @@ -0,0 +1,35 @@
-> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > > +%YAML 1.2
-> > > +---
-> > > +$id: http://devicetree.org/schemas/remoteproc/aspeed,ast2600-ssp.yam=
-l#
-> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > > +
-> > > +title: ASPEED AST2600 Secondary Service Processor
-> > > +
-> > > +maintainers:
-> > > +  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-> > > +
-> > > +description:
-> > > +  The AST2600 Secondary Service Processor is a Cortex-M3 core. The
-> > > +  system control unit controls the core and configures its DDR windo=
-w.
-> > > +
-> > > +properties:
-> > > +  compatible:
-> > > +    const: aspeed,ast2600-ssp
-> > > +
-> > > +  aspeed,scu:
-> > > +    $ref: /schemas/types.yaml#/definitions/phandle
-> > > +    description: Phandle to the AST2600 system control unit.
-> >
-> > This is listed as required, but has no user? Something is off there.
+Why not pci_tsm_unbind_all() instead as in https://lore.kernel.org/r/20251105040055.2832866-5-dan.j.williams@intel.com  ?
 
-> You're right. The RFC driver doesn't use aspeed,scu to control the
-> SSP. I included it for the planned reset and DDR-window setup, which
-> is still gated on confirming when outstanding SSP DDR transactions
-> have completed or been canceled. I'll defer the required property
-> until the driver uses it for that sequence.
+We do not prevent removing VFs on a PF with running VMs, for example, how is this case different?
+> 
+> Cc: Bjorn Helgaas <bhelgaas@google.com>
+> Cc: linux-pci@vger.kernel.org
+> Cc: Alexey Kardashevskiy <aik@amd.com>
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   Documentation/ABI/testing/sysfs-bus-pci |  1 +
+>   drivers/pci/tsm.c                       | 79 ++++++++++++++++++++++---
+>   include/linux/pci-tsm.h                 | 14 +++++
+>   3 files changed, 85 insertions(+), 9 deletions(-)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-pci b/Documentation/ABI/testing/sysfs-bus-pci
+> index be9126e56894..2906257eb610 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-pci
+> +++ b/Documentation/ABI/testing/sysfs-bus-pci
+> @@ -660,6 +660,7 @@ Contact:	linux-coco@lists.linux.dev
+>   Description:
+>   		(WO) Write the name of the TSM device that was specified
+>   		to 'connect' to teardown the connection.
+> +		The write fails with EBUSY if the TSM is in use.
+>   
+>   What:		/sys/bus/pci/devices/.../tsm/dsm
+>   Contact:	linux-coco@lists.linux.dev
+> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
+> index 1423c64dc9c8..73f16a9a78ef 100644
+> --- a/drivers/pci/tsm.c
+> +++ b/drivers/pci/tsm.c
+> @@ -292,6 +292,51 @@ static int remove_fn(struct pci_dev *pdev, void *data)
+>   	return 0;
+>   }
+>   
+> +/**
+> + * pci_tsm_context_get() - Prevent disconnect of a device's PF0 TSM connection
+> + * @pdev: PCI function whose PF0 TSM connection must remain active
+> + * @tsm_dev: TSM that must manage the device's connection
+> + *
+> + * Verify that @pdev is connected to @tsm_dev and increment the DSM user count.
+> + * Each successful call requires a matching pci_tsm_context_put() for @pdev.
+> + * The caller must prevent removal of @pdev until that put, for example by
+> + * keeping the VFIO device open.
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+> +{
+> +	struct pci_tsm_pf0 *pf0;
+> +
+> +	guard(rwsem_read)(&pci_tsm_rwsem);
+> +	if (!pdev->tsm || !is_link_tsm(pdev->tsm->tsm_dev))
+> +		return -EOPNOTSUPP;
+> +
+> +	/* The device must be connected to the TSM requested by the caller. */
+> +	if (pdev->tsm->tsm_dev != tsm_dev)
+> +		return -EXDEV;
+> +
+> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
+> +	guard(mutex)(&pf0->lock);
+> +	pf0->dsm_context_users++;
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(pci_tsm_context_get);
+> +
+> +void pci_tsm_context_put(struct pci_dev *pdev)
+> +{
+> +	struct pci_tsm_pf0 *pf0;
+> +
+> +	down_read(&pci_tsm_rwsem);
+> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
+> +	mutex_lock(&pf0->lock);
+> +	if (!WARN_ON(!pf0->dsm_context_users))
+> +		pf0->dsm_context_users--;
+> +	mutex_unlock(&pf0->lock);
+> +	up_read(&pci_tsm_rwsem);
+> +}
+> +EXPORT_SYMBOL_GPL(pci_tsm_context_put);
+> +
+>   /*
+>    * Note, this helper only returns an error code and takes an argument for
+>    * compatibility with the pci_walk_bus() callback prototype. pci_tsm_unbind()
+> @@ -381,7 +426,7 @@ static void pci_tsm_unbind_all(struct pci_dev *pdev)
+>   	__pci_tsm_unbind(pdev, NULL);
+>   }
+>   
+> -static void __pci_tsm_disconnect(struct pci_dev *pdev)
+> +static int __pci_tsm_disconnect(struct pci_dev *pdev)
+>   {
+>   	struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+>   	const struct pci_tsm_ops *ops = to_pci_tsm_ops(pdev->tsm);
+> @@ -392,18 +437,29 @@ static void __pci_tsm_disconnect(struct pci_dev *pdev)
+>   	pci_tsm_unbind_all(pdev);
+>   
+>   	/*
+> -	 * disconnect() is uninterruptible as it may be called for device
+> -	 * teardown
+> +	 * Refuse to disconnect the link until all contexts have been released.
+> +	 *
+> +	 * disconnect() is uninterruptible as it may also be called for device
+> +	 * teardown.
+>   	 */
+>   	guard(mutex)(&tsm_pf0->lock);
+> +	if (tsm_pf0->dsm_context_users)
+> +		return -EBUSY;
+> +
+>   	pci_tsm_walk_fns_reverse(pdev, remove_fn, NULL);
+>   	ops->disconnect(pdev);
+> +	return 0;
+>   }
+>   
+> -static void pci_tsm_disconnect(struct pci_dev *pdev)
+> +static int pci_tsm_disconnect(struct pci_dev *pdev)
+>   {
+> -	__pci_tsm_disconnect(pdev);
+> +	int ret = __pci_tsm_disconnect(pdev);
+> +
+> +	if (ret)
+> +		return ret;
+> +
+>   	tsm_remove(pdev->tsm);
+> +	return 0;
+>   }
+>   
+>   static ssize_t disconnect_store(struct device *dev,
+> @@ -425,7 +481,10 @@ static ssize_t disconnect_store(struct device *dev,
+>   	if (!sysfs_streq(buf, dev_name(&tsm_dev->dev)))
+>   		return -EINVAL;
+>   
+> -	pci_tsm_disconnect(pdev);
+> +	rc = pci_tsm_disconnect(pdev);
+> +	if (rc)
+> +		return rc;
+> +
+>   	return len;
+>   }
+>   static DEVICE_ATTR_WO(disconnect);
+> @@ -768,10 +827,12 @@ static void __pci_tsm_destroy(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+>   	else if (tsm_dev != tsm->tsm_dev)
+>   		return;
+>   
+> -	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev))
+> -		pci_tsm_disconnect(pdev);
+> -	else
+> +	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev)) {
+> +		if (pci_tsm_disconnect(pdev))
+> +			pci_warn(pdev, "TSM connection is still in use\n");
 
-Firstly, please don't top-post.
+so it refused to disconnect and yet we proceed with destroying of the tsm_dev? imho this is +1 for pci_tsm_unbind_all() (and I struggle to imagine a situation when this pci_warn is possible). Thanks,
 
-Secondly, this is fine to keep if there is a user and as required if it
-is always present. It's actually preferred to be as complete as
-possible.
 
-That said, if this scu controls the SSP, does that mean linux also
-should control the clocks etc of this device?
+> +	} else {
+>   		pci_tsm_fn_exit(pdev);
+> +	}
+>   }
+>   
+>   void pci_tsm_destroy(struct pci_dev *pdev)
+> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
+> index 6fe3d0ea875f..38b03d71e3f3 100644
+> --- a/include/linux/pci-tsm.h
+> +++ b/include/linux/pci-tsm.h
+> @@ -110,11 +110,13 @@ struct pci_tsm {
+>    * struct pci_tsm_pf0 - Physical Function 0 TDISP link context
+>    * @base_tsm: generic core "tsm" context
+>    * @lock: mutual exclustion for pci_tsm_ops invocation
+> + * @dsm_context_users: users preventing DSM disconnect
+>    * @doe_mb: PCIe Data Object Exchange mailbox
+>    */
+>   struct pci_tsm_pf0 {
+>   	struct pci_tsm base_tsm;
+>   	struct mutex lock;
+> +	unsigned int dsm_context_users;
+>   	struct pci_doe_mb *doe_mb;
+>   };
+>   
+> @@ -165,6 +167,8 @@ int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u32 tdi_id);
+>   void pci_tsm_unbind(struct pci_dev *pdev);
+>   void pci_tsm_tdi_constructor(struct pci_dev *pdev, struct pci_tdi *tdi,
+>   			     struct kvm *kvm, u32 tdi_id);
+> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev);
+> +void pci_tsm_context_put(struct pci_dev *pdev);
+>   #else
+>   static inline int pci_tsm_register(struct tsm_dev *tsm_dev)
+>   {
+> @@ -180,5 +184,15 @@ static inline int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u64 tdi_id
+>   static inline void pci_tsm_unbind(struct pci_dev *pdev)
+>   {
+>   }
+> +static inline int
+> +pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void pci_tsm_context_put(struct pci_dev *pdev)
+> +{
+> +}
+> +
+>   #endif
+>   #endif /*__PCI_TSM_H */
 
-> >
-> > > +
-> > > +  memory-region:
-> > > +    maxItems: 1
-> > > +    description:
-> > > +      Dedicated no-map DDR reservation for firmware and data. The DDR
-> > > +      base must be aligned to 1 MiB.
-> > > +
-> > > +required:
-> > > +  - compatible
-> > > +  - aspeed,scu
-> > > +  - memory-region
-> > > +
-> > > +additionalProperties: false
-> > > --
-> > > 2.47.3
-> > >
+-- 
+Alexey
 
---jPCR+Rzp0b1P0apx
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCE8AAKCRB4tDGHoIJi
-0uCIAP0SKLKa25isFE/BEw0sEkr/kOy2zW/lqEqNIgf6NUaQiAEAi8s3htuMcpja
-NL82iIE9NpCPY8Egs5RU8dRJit4fzQw=
-=/CXk
------END PGP SIGNATURE-----
-
---jPCR+Rzp0b1P0apx--
 
