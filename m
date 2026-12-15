@@ -2,88 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6F0606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6406606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:26:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AUvPxO+0;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKcj+vN6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zEDXPXEn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDGQPDDq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YZvmUllYQDwZALkdVQeuyxHPQkzEVkjQDztnm1GVbdw=; b=AUvPxO+0t7F0AMqNOH/YA9IkHn
-	mOeBV2dTYdvBtQEjooTUXAYsMuYgj8NtdIxHzhKhdD3cHHFClqmZtPMNPf1MVKTH/qFjxeajkdFUP
-	xXUOw73efxpo5bAYq2Ss6StnH+kjTNXDvNr91UEyVticXP+1kwNdo08EX41GXb+4KjEIeXA3nV333
-	xfnFAiTd0dBewoyVGNB9LJYQ0A67d0EolCZDEDVzUFEP2CTfllzCFrH0+5r6Bb2oE+L/roPX9O56Z
-	SK7AWi3tBs09hPSemsOn6LtQzt86LdapYPilGGkshIisMjVlQ+svaoOAWh0vhzGA8C4DBAb+lKd75
-	cTWqL2Tw==;
+	bh=43pdakCegAeiaTLgB9kERhE40+t9DHTMaUADdotf0sw=; b=zEDXPXEn97wD5s1PhF6F0OFQ0z
+	4ODwXT+JvmasB/rLHhjtdBKukWf5JPn+zskhyffBoCelBey1XssOQnQcGc++N98/lqW8Kcyc1wW6S
+	ZCboHW5sVcQslTZsNSZApfvHGmvus07L3DmM6SG5q2RRQDUfPx34epJQtYBZbvW2QTRtQTxpV50gq
+	ckVL9DDIZnreLHURdzGjleKWbclIZ7fRrWGwANZ4b+7EqqlKxHDAp9yrpHTzSoZ6sy0Z+zCCRQZ2+
+	EOTit2v2NajETa5eKByKnIInA6T6JVRy3DLtx0lQD2gpyEbbpczgLLwcNNYIHyCFDmpr9xfSlHZd6
+	V96R47+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSUO-0000000Ac8e-3o9P;
-	Tue, 15 Dec 2026 13:22:44 +0000
-Received: from mail-pj1-x1046.google.com ([2607:f8b0:4864:20::1046])
+	id 1xdSXl-0000000Acna-3Xrj;
+	Tue, 15 Dec 2026 13:26:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSUJ-0000000Ac4x-3gQK
+	id 1xdSXk-0000000AcnJ-1xud
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 13:22:41 +0000
-Received: by mail-pj1-x1046.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so1151796a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 05:22:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797340958; x=1797945758; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YZvmUllYQDwZALkdVQeuyxHPQkzEVkjQDztnm1GVbdw=;
-        b=ZKcj+vN6xlDthg9h283OihDXisQIuJIZe/CBY6WwKMufp6BOPDgmv4X/nnnKBp2vQv
-         2RPqzS00UnZ5MuvGEbzbnL0ARVQUdx9BFLeXQbIePgShVqEhkfUtegLKIKog/RYSR2Mt
-         twRjZ7zU2FKVle2GgUFItliyAUMfNcNIIIhO/gPsrQ7svQ6tA/SUkCxeyK79PGNXR0G9
-         uE29kvrefiukZiWAlGOXm+BV2+3TLULxZAAZheL82Q93fAWZQ60XfKv9FLlIW1IQB2/6
-         J82Q7xJhJ8keiFKIArImJPHmKb/m1+j/SHGZpAnPC1+dev1D6EuMcVsVxCRMYgWEi8n9
-         yszQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340958; x=1797945758;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YZvmUllYQDwZALkdVQeuyxHPQkzEVkjQDztnm1GVbdw=;
-        b=x7eL6VPM94dJFffZ4kIE6mi+Ei0NbkeY2hiOsEzi80w0pwpFwerACha6x5z9LuS5uK
-         fkiyW9oLKf5O9bBuiiR4s1vsD5y8CcdkEe9iP010OMZWceSe8JT7zi/743I5JKClt5bY
-         Td9ySL5SVmlqJ49GXl3oEEEC5VLp78Yh4ARinBAB87cMmIYIcEnRt6U4TBdgScbe7M/A
-         HxWi0DRiOdOEp6CotweJuz3tRvp52JsL5HA8N/4NCoPx0RD0FUYtB2tbvmy+Xj39GaE5
-         WCsPTn56525hMnwZ+UlBra1CHwR7fZcwudLb2zkG2rficpT7QJnVIklqIvHixp4NcIHa
-         LGKg==
-X-Forwarded-Encrypted: i=1; AL+hErEd5lhLITSjSh9Xn1Mjup3dWILg6+tVxXu+kQXqPCTmO4GN0Ca0EusyjCyL6Jgkibp/IMGqVQs1PERMuy1cBwjQ@lists.infradead.org
-X-Gm-Message-State: AB4q+uGAPFkZNCOSjr3yslhCvvLtrtdEPGD1zWZTLZ/DiLyGr6iihElb
-	elAzcOcfa1NOuYDm8Ni+T9j06wptxyp3fDdCjCOPmwSiYphPS5s4aHcPARKsFokj5jNuC6xg4Fy
-	lcGmEXm2i8daBCRoeJ3uNBw==
-X-Received: from pgum13.prod.google.com ([2002:a65:6a0d:0:b0:ce1:ca72:f24c])
- (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:5583:b0:3ac:6fcf:91d2 with SMTP id 98e67ed59e1d1-3b8e9fdd183mr7775867a91.19.1797340958274;
- Tue, 15 Dec 2026 05:22:38 -0800 (PST)
-Date: Tue, 15 Dec 2026 13:22:32 +0000
-In-Reply-To: <20261215132233.3017967-1-ericchancf@google.com>
+	Tue, 15 Dec 2026 13:26:12 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8965B62412;
+	Tue, 15 Dec 2026 13:26:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F83F1F00936;
+	Tue, 15 Dec 2026 13:26:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797341171;
+	bh=43pdakCegAeiaTLgB9kERhE40+t9DHTMaUADdotf0sw=;
+	h=From:To:Cc:Subject:Date;
+	b=bDGQPDDqeRfwYwxgJ/kGD41FW0Kgb1Z719tQc/vZUatRwFRyev8PK9tPID4meaGp+
+	 iK04QO7aawYXd+Y6I6reDk3UK6GIN8lNWV0K6rtG/XDjx3oUCDMMg2S8BPwGIdtNiD
+	 h2ZPVNPzG8vWZCJ5Ax8CE6YprguOg3Ui6846/vhMMjHAaPtChjMek9U370Dhp0uNb2
+	 RKtqEfdDEdi5aKL11XuSmtNnsC44vsc/L/6eaS88NfJpObROe8m6qjpfpaWQ0tSwvf
+	 aFN6xudVKtlNjNPgTus8g8zKWV+FJaOX3UXdaopPu5CRlnN99UCzFJC3mIIjRHsiu7
+	 YMX9ZJNC10aZQ==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	richard.genoud@bootlin.com
+Subject: [PATCH net-next v8 0/2] net: stmmac: add SL2610 ethernet support
+Date: Tue, 15 Dec 2026 21:05:39 +0800
+Message-ID: <20261215130541.17085-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261215132233.3017967-1-ericchancf@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215132233.3017967-3-ericchancf@google.com>
-Subject: [PATCH v2 2/3] coresight: tmc: Extract common sink enable helper
-From: Eric Chan <ericchancf@google.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, coresight@lists.linaro.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Eric Chan <ericchancf@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_052239_941246_A6674A8A 
-X-CRM114-Status: GOOD (  14.12  )
-X-Spam-Score: -9.5 (---------)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,126 +81,85 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-28.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Both __tmc_etb_enable_hw() and __tmc_etr_enable_hw() end with the same
-sequence configuring TMC_FFCR (including optional stop_on_flush),
-programming TMC_TRG, and calling tmc_enable_hw().
+This series add Synaptics SL2610 ethernet support.
 
-Extract this sequence into tmc_enable_hw_sink() in coresight-tmc-core.c
-so existing sink enable paths and the upcoming ETS sink can share it.
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
-No functional change.
+since v7:
+  - update the description to address the latest netdev-bot+sashiko
+    issues.
 
-Signed-off-by: Eric Chan <ericchancf@google.com>
----
- drivers/hwtracing/coresight/coresight-tmc-core.c | 14 ++++++++++++++
- drivers/hwtracing/coresight/coresight-tmc-etf.c  | 10 +---------
- drivers/hwtracing/coresight/coresight-tmc-etr.c  | 11 ++---------
- drivers/hwtracing/coresight/coresight-tmc.h      |  1 +
- 4 files changed, 18 insertions(+), 18 deletions(-)
+since v6:
+  - collect Acked-by tag
+  - update the fallback compatible to snps,dwmac-5.40a, which reflects
+    the real IP version.
+  - fix the latest netdev-bot+sashiko issues:
+    add description to dt-binding to say how RGMII TXC or RMII REF_CLK
+    is generated.
 
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index 2e67e4a6d963..585a0aaffa9a 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -71,6 +71,20 @@ void tmc_enable_hw(struct tmc_drvdata *drvdata)
- 	writel_relaxed(TMC_CTL_CAPT_EN, drvdata->base + TMC_CTL);
- }
- 
-+void tmc_enable_hw_sink(struct tmc_drvdata *drvdata)
-+{
-+	u32 ffcr;
-+
-+	ffcr = TMC_FFCR_EN_FMT | TMC_FFCR_EN_TI | TMC_FFCR_FON_FLIN |
-+	       TMC_FFCR_FON_TRIG_EVT | TMC_FFCR_TRIGON_TRIGIN;
-+	if (drvdata->stop_on_flush)
-+		ffcr |= TMC_FFCR_STOP_ON_FLUSH;
-+	writel_relaxed(ffcr, drvdata->base + TMC_FFCR);
-+
-+	writel_relaxed(drvdata->trigger_cntr, drvdata->base + TMC_TRG);
-+	tmc_enable_hw(drvdata);
-+}
-+
- void tmc_disable_hw(struct tmc_drvdata *drvdata)
- {
- 	writel_relaxed(0x0, drvdata->base + TMC_CTL);
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-etf.c b/drivers/hwtracing/coresight/coresight-tmc-etf.c
-index 8882b1c4cdc0..932f26fa7838 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-etf.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-etf.c
-@@ -19,7 +19,6 @@ static int tmc_set_etf_buffer(struct coresight_device *csdev,
- static int __tmc_etb_enable_hw(struct tmc_drvdata *drvdata)
- {
- 	int rc = 0;
--	u32 ffcr;
- 
- 	CS_UNLOCK(drvdata->base);
- 
-@@ -34,14 +33,7 @@ static int __tmc_etb_enable_hw(struct tmc_drvdata *drvdata)
- 
- 	writel_relaxed(TMC_MODE_CIRCULAR_BUFFER, drvdata->base + TMC_MODE);
- 
--	ffcr = TMC_FFCR_EN_FMT | TMC_FFCR_EN_TI | TMC_FFCR_FON_FLIN |
--		TMC_FFCR_FON_TRIG_EVT | TMC_FFCR_TRIGON_TRIGIN;
--	if (drvdata->stop_on_flush)
--		ffcr |= TMC_FFCR_STOP_ON_FLUSH;
--	writel_relaxed(ffcr, drvdata->base + TMC_FFCR);
--
--	writel_relaxed(drvdata->trigger_cntr, drvdata->base + TMC_TRG);
--	tmc_enable_hw(drvdata);
-+	tmc_enable_hw_sink(drvdata);
- 
- 	CS_LOCK(drvdata->base);
- 	return rc;
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-index 361a433e6f0c..9a2206ae5c1f 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-@@ -1056,7 +1056,7 @@ static void tmc_sync_etr_buf(struct tmc_drvdata *drvdata)
- 
- static int __tmc_etr_enable_hw(struct tmc_drvdata *drvdata)
- {
--	u32 axictl, sts, ffcr;
-+	u32 axictl, sts;
- 	struct etr_buf *etr_buf = drvdata->etr_buf;
- 	int rc = 0;
- 
-@@ -1102,14 +1102,7 @@ static int __tmc_etr_enable_hw(struct tmc_drvdata *drvdata)
- 		writel_relaxed(sts, drvdata->base + TMC_STS);
- 	}
- 
--	ffcr = TMC_FFCR_EN_FMT | TMC_FFCR_EN_TI | TMC_FFCR_FON_FLIN |
--		TMC_FFCR_FON_TRIG_EVT | TMC_FFCR_TRIGON_TRIGIN;
--	if (drvdata->stop_on_flush)
--		ffcr |= TMC_FFCR_STOP_ON_FLUSH;
--	writel_relaxed(ffcr, drvdata->base + TMC_FFCR);
--
--	writel_relaxed(drvdata->trigger_cntr, drvdata->base + TMC_TRG);
--	tmc_enable_hw(drvdata);
-+	tmc_enable_hw_sink(drvdata);
- 
- 	CS_LOCK(drvdata->base);
- 	return rc;
-diff --git a/drivers/hwtracing/coresight/coresight-tmc.h b/drivers/hwtracing/coresight/coresight-tmc.h
-index 319a354ede9f..1dfed64c92a6 100644
---- a/drivers/hwtracing/coresight/coresight-tmc.h
-+++ b/drivers/hwtracing/coresight/coresight-tmc.h
-@@ -323,6 +323,7 @@ int tmc_wait_for_tmcready(struct tmc_drvdata *drvdata);
- void tmc_flush_and_stop(struct tmc_drvdata *drvdata);
- void tmc_enable_hw(struct tmc_drvdata *drvdata);
- void tmc_disable_hw(struct tmc_drvdata *drvdata);
-+void tmc_enable_hw_sink(struct tmc_drvdata *drvdata);
- u32 tmc_get_memwidth_mask(struct tmc_drvdata *drvdata);
- int tmc_read_prepare_crashdata(struct tmc_drvdata *drvdata);
- 
+    address the issue in syna_dwmac_probe() if the MAC has no MDIO
+    child, no phy-handle and no fixed-link.
+
+    add a comment about bit4 of PHY interface selector
+
+
+since v5:
+  - fix the latest sashiko issues:
+    Disabled legacy MDIO auto-probing without an enabled mdio child.
+
+    Made ownership and routing checks use plat->mdio_bus_data,
+    matching stmmac registration.
+
+    Moved offset validation into probe for both MACs.
+
+    Updated Kconfig and binding descriptions.
+
+  - collect Reviewed-by tags
+
+since v4:
+  - fix sashiko issues
+  - address Rob's review comments
+
+since v3:
+  - use test_and_set_bit() etc. instead of link list + mutex for mdio owner
+
+since v2:
+  - remove sl2610 clk IDs, reset IDs dependency from dt-binding's example
+  - add mdio owner validation per Andrew suggestion
+
+since v1:
+  - switch to one MDIO bus solution instead of MDIO demultiplexer
+  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
+    will be sent separately
+  - add constraints for interrupts, clocks, resets and so on
+  - update dt-bindings example
+  - use .set_phy_intf_sel()
+  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
+
+
+Jisheng Zhang (2):
+  dt-bindings: net: Add Synaptics SL2610 DWMAC
+  net: stmmac: Add glue layer for Synaptics SL2610 SoC
+
+ .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 134 ++++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  14 ++
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 175 ++++++++++++++++++
+ 5 files changed, 325 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.55.0
 
 
