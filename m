@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B67606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:28:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D216C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 13:28:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ybl6aY79;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KunhOuzZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NW2FoxRV;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XjXEnM9D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=flEFKGyfuz9RTHNx9+c/ibLCl/bNx/H/Q08il94gaYk=; b=ybl6aY79XZ8IW6
-	CbsIW61OkBZiWvE9VodS5xoUjvix2ej1y2DmsmpwttSNBdTVPXNWDIi3d0Siy3fRtpXeo3M07Wap7
-	APTFt9r6YOkHIrhaRWzZxND5A+VqX+PwigwCVvuQYymvDiS+phtp6Z5tqVi/WfdOrpQdWxQ6jksqt
-	CYEBX9SLoBEGlSId38gj5u1jAJgzYhbq3Xl/V2BG9NRf53wfNOYL6S6rjDA8htS6hMH7lcwF7QGBx
-	ycmhpRKBQdMZBScp62rCXUmxfDGBygmNvhdn96uHRcEVPARX0ghOwzFvL04D6JWhZL41zeY9pVprL
-	zYkwhJ/x8V1Z8tWjbNcQ==;
+	List-Owner; bh=W0A0J3wGqLdwgNUbUXHtwlElP4M04wa7Acda93yGE+A=; b=NW2FoxRV9IfjFI
+	6nYtXZBJd6mwbYUa3vtXuRFF2AFAOQIwTML5GilPTYovibqwMFSI3tL65I3Fz/lRIQFKKmDDaaNVl
+	It5TBdj1eWpgdESLkmJujqrPF9YbTfUiiQaHzzB8v28IwxrNOrS96sA6PpXFm5rdfvT8wLDatrzh2
+	6XXH+fT6bt7iHQdTQIFS3gcqCskSS0AL90PEQvmI+XyMnYf+HYdr63jp+Q0R3BtA7y3SnSxCrjvYO
+	fuo4hCuKW3WLELs/DT6/8etEEcwIP3z2dUs80ntiNpIwIlutarM3tB6+YWXts5Utnp4ejpOboZVe5
+	wj8dHZz8UebCj+OfqsnA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSaH-0000000AeSY-2YEU;
-	Tue, 15 Dec 2026 13:28:49 +0000
+	id 1xdSaK-0000000AeWJ-1i7d;
+	Tue, 15 Dec 2026 13:28:52 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSZi-0000000AdrL-03So
+	id 1xdSZr-0000000Ae4N-0JZc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 13:28:16 +0000
+	Tue, 15 Dec 2026 13:28:24 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A60911476;
-	Tue, 15 Dec 2026 05:28:10 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EA72D165C;
+	Tue, 15 Dec 2026 05:28:18 -0800 (PST)
 Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C7F693F632;
-	Tue, 15 Dec 2026 05:28:10 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4287E3F632;
+	Tue, 15 Dec 2026 05:28:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797341293; bh=6/GtGYpdd5knUePH8+LboBHIxMAQwE8bQbiUcFDIW/U=;
+	t=1797341301; bh=IZCtWqG/9B4CTQKmUn731oz5271cTIX+q8GVwqMnaZA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=KunhOuzZ13t+yBS7kHJDVA1QC+7Rwzv4O4b0FHEBGcfJqIBoT1hnDhhfsBjy/p773
-	 T0ZMEaAP0zU8WJMd2/6mstxHTUAPiWUPFIQ32mSArypRDEcB9x059ohV0oEVFPuAxY
-	 CW6VPXCIyty+lAsGIIsuXZgKJ6jc7pKLEciw2y4Q=
+	b=XjXEnM9DGE5X5RmKNynO1ZdoRFOtmVHS1pzmdpTdunzoOEAYL/1loZdlQPTkGwT6f
+	 D4t4F8kxJK6XiwbieCl0yLzMmMg5mr9fBrNPMKXPGGBTekAPN4tII8iyk54XpFgz+Q
+	 +IgMZV+7n1zDq7FNkD3tqep/48hFAvPD9iFfIeG4=
 From: Anthony McGivern <anthony.mcgivern@arm.com>
-Date: Tue, 15 Dec 2026 13:26:21 +0000
-Subject: [PATCH v2 13/23] media: mali-c720: Add test pattern generator
- subdevices
+Date: Tue, 15 Dec 2026 13:26:24 +0000
+Subject: [PATCH v2 16/23] media: uapi: Add statistics structs to
+ mali-c720-config.h
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-initial-upstream-candidate-v2-13-b8bde344bd84@arm.com>
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-16-b8bde344bd84@arm.com>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
@@ -66,16 +66,16 @@ Cc: Anthony McGivern <anthony.mcgivern@arm.com>,
  Conor Dooley <conor+dt@kernel.org>, 
  Anthony McGivern <Anthony.McGivern@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=24908;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=7434;
  i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
- bh=HI5iqegSPeiT8K1VHIKgaVST5lwkUVP/v1BurOohaoY=;
- b=PHLYByz2AiJrXol8VROxk2zqkS9wh0AwCZ6AyO76m+Cztur+Emkn+pRjl605yoCv6nJz5o2wV
- l6JAJCjGimNDerGrJnel0s7Q0yqy7xHkTnzBbB9dQuwltbPXKPxa15H
+ bh=s4gsudQS1Lt0lY16pbtRrw6n9cgf63VATtG8uf5UkUg=;
+ b=tcP386eXOcG2xeo3QgqDVzWbeDuMqU//ClKAvT9Y0oJ6b3+gFOtihBW25hMs7sNQOegJovot3
+ QeWE8juNcWVDWxpTW97X7V7q2LZ9E2rmGdjfNBzbkMujkcRt2hFLw2g
 X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
  pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_052814_294802_13D28555 
-X-CRM114-Status: GOOD (  22.81  )
+X-CRM114-CacheID: sfid-20261215_052823_244905_ACA7AB8A 
+X-CRM114-Status: GOOD (  15.44  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,770 +97,205 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Expose the two internal test pattern generators as subdevices linked
-to the input frontend when their presence is reported by hardware
-discovery.
-
-Allow pattern selection through the V4L2_CID_TEST_PATTERN control.
+Describe the format of the 3A statistics buffers in the userspace API
+for the Mali-C720 ISP.
 
 Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
 ---
- drivers/media/platform/arm/mali-c720/Makefile      |   1 +
- .../platform/arm/mali-c720/mali-c720-common.h      |  26 +
- .../media/platform/arm/mali-c720/mali-c720-core.c  |  48 ++
- .../media/platform/arm/mali-c720/mali-c720-tpg.c   | 584 +++++++++++++++++++++
- 4 files changed, 659 insertions(+)
+ include/uapi/linux/media/arm/mali-c720-config.h | 185 ++++++++++++++++++++++++
+ 1 file changed, 185 insertions(+)
 
-diff --git a/drivers/media/platform/arm/mali-c720/Makefile b/drivers/media/platform/arm/mali-c720/Makefile
-index 31f91d2a0f747bebda2f5584282f8923d4816160..b818f6c9b44ef335e78a307ccc232c134e94db61 100644
---- a/drivers/media/platform/arm/mali-c720/Makefile
-+++ b/drivers/media/platform/arm/mali-c720/Makefile
-@@ -15,6 +15,7 @@ mali-c720-y := mali-c720-capture.o \
- 	      mali-c720-registers-top.o \
- 	      mali-c720-registers-ctx-mgr.o \
- 	      mali-c720-registers-modules.o \
-+	      mali-c720-tpg.o \
- 	      mali-c720-vision-pipe.o \
- 
- obj-$(CONFIG_VIDEO_MALI_C720) += mali-c720.o
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-common.h b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-index 0f0ad7d9dcccfce13f673f3602f79d5162eb04ad..0018c7b5776f34bdd7c262c51972f619255720e2 100644
---- a/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-@@ -64,6 +64,27 @@ struct mali_c720_subdev {
- #define mali_c720_sd_to_sd(_mdev, type) \
- 	container_of(_mdev, type, mdev)
- 
-+enum mali_c720_tpg_ids {
-+	MALI_C720_TPG0,
-+	MALI_C720_TPG1,
-+	MALI_C720_NUM_TPGS,
-+};
-+
-+struct mali_c720_tpg {
-+	struct mali_c720_subdev mdev;
-+	unsigned int id;
-+	unsigned long clk_rate;
-+
-+	struct media_pad pad;
-+	struct media_pad *remote;
-+
-+	struct mali_c720_tpg_ctrls {
-+		struct v4l2_ctrl_handler handler;
-+		struct v4l2_ctrl *pattern;
-+		struct v4l2_ctrl *vblank;
-+	} ctrls;
-+};
-+
- enum mali_c720_input_pads {
- 	MALI_C720_INPUT_PAD_SOURCE_SLOT_INPUT,
- 	MALI_C720_INPUT_PAD_SINK_INPUT0,
-@@ -256,6 +277,7 @@ struct mali_c720 {
- 	struct v4l2_async_notifier notifier;
- 	struct media_pipeline pipe;
- 
-+	struct mali_c720_tpg tpg[MALI_C720_NUM_TPGS];
- 	struct mali_c720_input input;
- 	struct mali_c720_isp isp;
- 	struct mali_c720_vision_pipe vision_pipe;
-@@ -284,6 +306,10 @@ struct mali_c720 {
- 
- /* ISP subdevice registration functions */
- 
-+int mali_c720_register_tpgs(struct mali_c720 *mali_c720);
-+void mali_c720_unregister_tpgs(struct mali_c720 *mali_c720);
-+void mali_c720_cleanup_tpgs(struct mali_c720 *mali_c720);
-+
- int mali_c720_register_input(struct mali_c720 *mali_c720);
- void mali_c720_unregister_input(struct mali_c720 *mali_c720);
- void mali_c720_cleanup_input(struct mali_c720 *mali_c720);
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-core.c b/drivers/media/platform/arm/mali-c720/mali-c720-core.c
-index 483d983fa16f4f85974b5ab6fafb702b74df4a1a..c183c521f852f6f81cc3280be1fb59eddea55379 100644
---- a/drivers/media/platform/arm/mali-c720/mali-c720-core.c
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-core.c
-@@ -30,8 +30,14 @@ static void mali_c720_remove_links(struct mali_c720 *mali_c720)
- 	struct v4l2_subdev *isp_sd = &mali_c720->isp.mdev.sd;
- 	struct v4l2_subdev *hv_sd = &mali_c720->vision_pipe.mdev.sd;
- 	struct v4l2_subdev *fr_sd = &mali_c720->fr_pipe.mdev.sd;
-+	struct v4l2_subdev *sd;
- 	unsigned int i;
- 
-+	for (i = 0; i < MALI_C720_NUM_TPGS; i++) {
-+		sd = &mali_c720->tpg[i].mdev.sd;
-+		media_entity_remove_links(&sd->entity);
-+	}
-+
- 	media_entity_remove_links(&input_sd->entity);
- 	media_entity_remove_links(&isp_sd->entity);
- 	media_entity_remove_links(&hv_sd->entity);
-@@ -41,6 +47,32 @@ static void mali_c720_remove_links(struct mali_c720 *mali_c720)
- 		media_entity_remove_links(&mali_c720->cap_devs[i].vdev.entity);
- }
- 
-+static int mali_c720_create_tpg_links(struct mali_c720 *mali_c720,
-+				      bool tpg_present)
-+{
-+	struct v4l2_subdev *input_sd = &mali_c720->input.mdev.sd;
-+	struct v4l2_subdev *sd;
-+	unsigned int i;
-+	int ret;
-+
-+	if (!tpg_present)
-+		return 0;
-+
-+	for (i = 0; i < MALI_C720_NUM_TPGS; i++) {
-+		sd = &mali_c720->tpg[i].mdev.sd;
-+
-+		ret = media_create_pad_link(&sd->entity, 0, &input_sd->entity,
-+					    MALI_C720_INPUT_PAD_SINK_INPUT0, 0);
-+		if (ret) {
-+			dev_err(mali_c720->dev,
-+				"failed to link TPG %u and input sink\n", i);
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static int mali_c720_create_isp_input_links(struct mali_c720 *mali_c720)
- {
- 	struct v4l2_subdev *input_sd = &mali_c720->input.mdev.sd;
-@@ -112,8 +144,18 @@ static int mali_c720_create_fr_pipe_links(struct mali_c720 *mali_c720)
- 
- static int mali_c720_create_links(struct mali_c720 *mali_c720)
- {
-+	const struct mali_c720_discovery_target tpg = {
-+		.module_id = MALI_C720_DISC_MODULE_ID_TPG_RAW_MULTI,
-+		.pipeline_id = MALI_C720_DISC_PIPE_GLOBAL,
-+	};
-+	const bool tpg_present =
-+		mali_c720_discovery_module_present(mali_c720, &tpg);
- 	int ret;
- 
-+	ret = mali_c720_create_tpg_links(mali_c720, tpg_present);
-+	if (ret)
-+		goto err_remove_links;
-+
- 	ret = mali_c720_create_isp_input_links(mali_c720);
- 	if (ret)
- 		goto err_remove_links;
-@@ -148,12 +190,17 @@ static void mali_c720_unregister_entities(struct mali_c720 *mali_c720)
- 	mali_c720_unregister_vision_pipe(mali_c720);
- 	mali_c720_unregister_isp(mali_c720);
- 	mali_c720_unregister_input(mali_c720);
-+	mali_c720_unregister_tpgs(mali_c720);
- }
- 
- static int mali_c720_register_entities(struct mali_c720 *mali_c720)
- {
- 	int ret;
- 
-+	ret = mali_c720_register_tpgs(mali_c720);
-+	if (ret)
-+		goto err_unregister_entities;
-+
- 	ret = mali_c720_register_input(mali_c720);
- 	if (ret)
- 		goto err_unregister_entities;
-@@ -303,6 +350,7 @@ static void mali_c720_release(struct v4l2_device *v4l2_dev)
- 	mali_c720_cleanup_vision_pipe(mali_c720);
- 	mali_c720_cleanup_isp(mali_c720);
- 	mali_c720_cleanup_input(mali_c720);
-+	mali_c720_cleanup_tpgs(mali_c720);
- 	media_device_cleanup(&mali_c720->media_dev);
- 	mali_c720_free(mali_c720);
- }
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-tpg.c b/drivers/media/platform/arm/mali-c720/mali-c720-tpg.c
+diff --git a/include/uapi/linux/media/arm/mali-c720-config.h b/include/uapi/linux/media/arm/mali-c720-config.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..26fb653ca1aacefff06bf737ac319432a2a1ba51
+index 0000000000000000000000000000000000000000..e66fcb1127ee5f2e432617b798b424328dede0cd
 --- /dev/null
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-tpg.c
-@@ -0,0 +1,584 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/include/uapi/linux/media/arm/mali-c720-config.h
+@@ -0,0 +1,185 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 +/*
 + * ARM Mali-C720 ISP Driver - Image signal processor
 + *
 + * Copyright (C) 2026 Arm Ltd
 + */
 +
-+#include <linux/math.h>
-+#include <linux/minmax.h>
-+#include <linux/string.h>
++#ifndef __UAPI_MALI_C720_CONFIG_H
++#define __UAPI_MALI_C720_CONFIG_H
 +
-+#include <media/media-entity.h>
-+#include <media/v4l2-common.h>
++#include <linux/types.h>
++#include <linux/v4l2-controls.h>
++#include <linux/media/v4l2-isp.h>
 +
-+#include "mali-c720-common.h"
++#define MALI_C720_MAX_ZONES 1024
 +
-+#define MALI_C720_TPG_SRC_PAD			0
-+#define MALI_C720_TPG_DEFAULT_STREAM		0
-+#define MALI_C720_TPG_FIXED_HBLANK		0x20
-+#define MALI_C720_TPG_MAX_VBLANK_CYCLES		0xfffffff
++/**
++ * struct mali_c720_awb_stats_nodes_used - Color statistics zone dimensions
++ * @reserved1: Undefined buffer space
++ * @nodes_used_horiz: Number of horizontal zones used for this frame
++ * @nodes_used_vert: Number of vertical zones used for this frame
++ * @reserved2: Undefined buffer space
++ *
++ * The product of the dimensions gives the number of valid zone records in
++ * &struct mali_c720_awb_statistics, up to MALI_C720_MAX_ZONES.
++ */
++struct mali_c720_awb_stats_nodes_used {
++	__u8 reserved1[8];
++	__u8 nodes_used_horiz;
++	__u8 nodes_used_vert;
++	__u8 reserved2[6];
++} __attribute__((aligned(16)));
 +
-+static const char *const mali_c720_tpg_test_pattern_menu[] = {
-+	"Flat field",
-+	"Horizontal gradient",
-+	"Vertical gradient",
-+	"Vertical bars",
-+	"Arbitrary rectangle",
-+	"Random data",
-+	"White frame on black field",
++/**
++ * struct mali_c720_awb_statistics_tail - Global color statistics
++ * @global_rg: Global R/G or G/R ratio, in Q4.8 format
++ * @global_bg: Global B/G or G/B ratio, in Q4.8 format
++ * @global_num_pixels: Number of accepted pixels after zone weighting
++ * @frame_count: Frame counter
++ * @crc16: Statistics CRC
++ * @reserved: Undefined buffer space
++ *
++ * This structure contains the global color ratios and pixel count. It follows
++ * the active zone records and can be located using mali_c720_awb_stats_tail().
++ * The ratio mode is selected by awb_stats_mode in
++ * &struct mali_c720_params_color_stats. See &enum mali_c720_awb_stats_mode.
++ */
++struct mali_c720_awb_statistics_tail {
++	__le16 global_rg;
++	__le16 global_bg;
++	__le32 global_num_pixels;
++	__le32 frame_count;
++	__le16 crc16;
++	__u8 reserved[2];
 +};
 +
-+static void mali_c720_tpg_start(struct mali_c720_tpg *tpg)
-+{
-+	struct mali_c720 *mali_c720 = tpg->mdev.mali_c720;
-+	const struct mali_c720_precm_tpg_regs *precm_tpgs = mali_c720->registers.top->precm_tpgs;
-+	u32 base = mali_c720_group_base(&precm_tpgs->group, tpg->id);
++/**
++ * struct mali_c720_awb_statistics - Per-zone and global color statistics
++ * @zones: Zone records in row-major order, starting at the top left
++ * @zones.avg_rg: R/G or G/R ratio, in Q4.8 format
++ * @zones.avg_bg: B/G or G/B ratio, in Q4.8 format
++ * @zones.num_pixels: Number of accepted pixels in the zone before weighting
++ * @tail_reserved: Undefined buffer space
++ * @nodes_used: Zone dimensions used for this frame
++ *
++ * The ISP collects average color ratios and pixel counts for each zone. The
++ * global statistics follow the last active zone and can be located using
++ * mali_c720_awb_stats_tail(). The ratio mode is selected by awb_stats_mode in
++ * &struct mali_c720_params_color_stats. See &enum mali_c720_awb_stats_mode.
++ */
++struct mali_c720_awb_statistics {
++	struct {
++		__le16 avg_rg;
++		__le16 avg_bg;
++		__le32 num_pixels;
++	} zones[MALI_C720_MAX_ZONES];
 +
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->test_pattern_off_on, 0x01);
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->generate_mode, 0x01);
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->frame_request, 0x01);
++	__u8 tail_reserved[sizeof(struct mali_c720_awb_statistics_tail)];
++	struct mali_c720_awb_stats_nodes_used nodes_used;
++} __attribute__((aligned(16)));
++
++static inline struct mali_c720_awb_statistics_tail *
++mali_c720_awb_stats_tail(struct mali_c720_awb_statistics *stats)
++{
++	return (struct mali_c720_awb_statistics_tail *)
++		(stats->zones + stats->nodes_used.nodes_used_horiz *
++		 stats->nodes_used.nodes_used_vert);
 +}
 +
-+static void mali_c720_tpg_stop(struct mali_c720_tpg *tpg)
-+{
-+	struct mali_c720 *mali_c720 = tpg->mdev.mali_c720;
-+	const struct mali_c720_precm_tpg_regs *precm_tpgs = mali_c720->registers.top->precm_tpgs;
-+	u32 base = mali_c720_group_base(&precm_tpgs->group, tpg->id);
++/**
++ * struct mali_c720_ae_1024bin_hist - Histogram statistics
++ * @bins: 1024 compressed, weighted pixel counts
++ * @total_pixels: Number of sampled pixels before weighting
++ * @counted_pixels: Sum of weights accumulated in all histogram banks
++ * @plane_total: Sampled pixel counts for each bank before weighting
++ * @plane_counted: Sum of weights accumulated in each bank
++ * @frame_count: Frame counter
++ * @crc16: Statistics CRC
++ * @reserved: Undefined buffer space
++ *
++ * The histogram collects a zone-weighted distribution of pixel intensities.
++ * The configured plane mode selects one 1024-bin histogram, four 256-bin
++ * histograms or two 512-bin histograms, stored consecutively in @bins. The
++ * bank counters follow the same order.
++ *
++ * Each bin contains a four-bit exponent followed by a twelve-bit mantissa.
++ * An approximate weighted pixel count can be decoded as::
++ *
++ *     e = bin >> 12;
++ *     m = bin & 0xfff;
++ *     count = (e ? (m + 4096) << (e - 1) : m) * 4;
++ */
++struct mali_c720_ae_1024bin_hist {
++	__le16 bins[1024];
++	__le32 total_pixels;
++	__le32 counted_pixels;
++	__le32 plane_total[4];
++	__le32 plane_counted[4];
++	__le32 frame_count;
++	__le16 crc16;
++	__u8 reserved[2];
++} __attribute__((aligned(16)));
 +
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->test_pattern_off_on, 0x00);
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->generate_mode, 0x00);
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->frame_request, 0x00);
-+}
-+
-+static void mali_c720_tpg_program_vertical_blank(struct mali_c720_tpg *tpg,
-+						 struct v4l2_subdev_state *state)
-+{
-+	struct mali_c720 *mali_c720 = tpg->mdev.mali_c720;
-+	const struct mali_c720_precm_tpg_regs *precm_tpgs = mali_c720->registers.top->precm_tpgs;
-+	struct v4l2_mbus_framefmt *format;
-+	u32 vblank_cycles;
-+	u32 base = mali_c720_group_base(&precm_tpgs->group, tpg->id);
-+
-+	format = v4l2_subdev_state_get_format(state, MALI_C720_TPG_SRC_PAD,
-+					      MALI_C720_TPG_DEFAULT_STREAM);
-+	vblank_cycles = (u32)tpg->ctrls.vblank->cur.val *
-+			(MALI_C720_TPG_FIXED_HBLANK + format->width);
-+
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->vertical_blanking, vblank_cycles);
-+}
-+
-+static void mali_c720_tpg_program_test_pattern(struct mali_c720_tpg *tpg,
-+					       u32 pattern)
-+{
-+	struct mali_c720 *mali_c720 = tpg->mdev.mali_c720;
-+	const struct mali_c720_precm_tpg_regs *precm_tpgs = mali_c720->registers.top->precm_tpgs;
-+	u32 base = mali_c720_group_base(&precm_tpgs->group, tpg->id);
-+
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->pattern_type, pattern);
-+}
-+
-+static void mali_c720_tpg_calculate_vblank(struct mali_c720_tpg *tpg,
-+					   unsigned int width, unsigned int height,
-+					   unsigned int *min_vblank,
-+					   unsigned int *max_vblank,
-+					   unsigned int *def_vblank)
-+{
-+	const unsigned long tpg_clk_rate = tpg->clk_rate;
-+	unsigned int hts;
-+	unsigned long tgt_fps;
-+
-+	hts = width + MALI_C720_TPG_FIXED_HBLANK;
-+
-+	/*
-+	 * The ISP minimum vertical blanking depends on the worst case pipeline
-+	 * latency, which partially overlaps with Iridix filtering. Convert the
-+	 * filtering time from ISP clock cycles to lines and allow one
-+	 * additional line for final DMA completion.
-+	 */
-+	*min_vblank = max(31, 21 + DIV_ROUND_UP(60350U, hts)) + 1;
-+
-+	/*
-+	 * A high clock rate combined with a small frame and low frame rate can
-+	 * exceed the TPG vertical blanking limit.
-+	 */
-+	*max_vblank = MALI_C720_TPG_MAX_VBLANK_CYCLES / hts;
-+
-+	/*
-+	 * Target a multiple of 15 frames per second, falling back to 5 frames
-+	 * per second and then to the minimum vertical blanking.
-+	 */
-+	tgt_fps = tpg_clk_rate / hts / (height + *min_vblank);
-+
-+	if (tgt_fps < 5)
-+		*def_vblank = *min_vblank;
-+	else
-+		*def_vblank = (unsigned int)((tpg_clk_rate / hts
-+			   / max(rounddown(tgt_fps, 15), 5)) - height);
-+
-+	*def_vblank = clamp(*def_vblank, *min_vblank, *max_vblank);
-+}
-+
-+static int mali_c720_tpg_s_ctrl(struct v4l2_ctrl *ctrl)
-+{
-+	struct mali_c720_tpg *tpg = container_of(ctrl->handler,
-+						 struct mali_c720_tpg,
-+						 ctrls.handler);
-+	int ret = 0;
-+
-+	switch (ctrl->id) {
-+	case V4L2_CID_TEST_PATTERN:
-+		if (v4l2_subdev_is_streaming(&tpg->mdev.sd))
-+			mali_c720_tpg_program_test_pattern(tpg, (u32)ctrl->val);
-+		break;
-+	case V4L2_CID_VBLANK:
-+		if (v4l2_subdev_is_streaming(&tpg->mdev.sd))
-+			ret = -EBUSY;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
-+static const struct v4l2_ctrl_ops mali_c720_tpg_ctrl_ops = {
-+	.s_ctrl = &mali_c720_tpg_s_ctrl,
++/**
++ * enum mali_c720_stats_type - Mali-C720 statistics block targets
++ * @MALI_C720_STATS_NOOP: No data; skip the block using its size.
++ * @MALI_C720_STATS_HISTOGRAM_INP: Input histogram statistics.
++ * @MALI_C720_STATS_HISTOGRAM_HV: HV histogram statistics (pre-Iridix).
++ * @MALI_C720_STATS_HISTOGRAM_HV_IRIDIX: HV histogram statistics (post-Iridix).
++ * @MALI_C720_STATS_COLOR_HV: HV color statistics.
++ * @MALI_C720_STATS_MAX: Number of statistics block types.
++ */
++enum mali_c720_stats_type {
++	MALI_C720_STATS_NOOP,
++	MALI_C720_STATS_HISTOGRAM_INP,
++	MALI_C720_STATS_HISTOGRAM_HV,
++	MALI_C720_STATS_HISTOGRAM_HV_IRIDIX,
++	MALI_C720_STATS_COLOR_HV,
++	MALI_C720_STATS_MAX,
 +};
 +
-+static int mali_c720_tpg_configure(struct mali_c720_tpg *tpg,
-+				   struct v4l2_subdev_state *state)
-+{
-+	struct mali_c720 *mali_c720 = tpg->mdev.mali_c720;
-+	const struct mali_c720_precm_tpg_regs *precm_tpgs = mali_c720->registers.top->precm_tpgs;
-+	const struct mali_c720_pre_cm_regs *pre_cm = mali_c720->registers.top->pre_cm;
-+	const struct mali_c720_mbus_format_info *cfg;
-+	struct v4l2_mbus_framefmt *fmt;
-+	struct media_pad *remote;
-+	u32 base = mali_c720_group_base(&precm_tpgs->group, tpg->id);
-+	u32 bayer_order;
-+
-+	fmt = v4l2_subdev_state_get_format(state,
-+					   MALI_C720_TPG_SRC_PAD,
-+					   MALI_C720_TPG_DEFAULT_STREAM);
-+
-+	cfg = mali_c720_get_mbus_config_by_code(fmt->code);
-+	if (!cfg)
-+		return -EINVAL;
-+
-+	bayer_order = __ffs(cfg->type);
-+
-+	remote = media_pad_remote_pad_unique(&tpg->pad);
-+	if (IS_ERR(remote))
-+		return (int)PTR_ERR(remote);
-+
-+	if (remote->index != MALI_C720_INPUT_PAD_SINK_INPUT0)
-+		return -EINVAL;
-+
-+	/*
-+	 * hblank needs setting, but is a read-only control and thus won't be
-+	 * called during __v4l2_ctrl_handler_setup(). Do it here instead.
-+	 */
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->horizontal_blanking,
-+			      MALI_C720_TPG_FIXED_HBLANK);
-+
-+	if (tpg->id == MALI_C720_TPG0)
-+		mali_c720_write(mali_c720,
-+				&pre_cm->tpg_0_splitter_sel,
-+				0);
-+	else
-+		mali_c720_write(mali_c720,
-+				&pre_cm->tpg_1_splitter_sel,
-+				0);
-+
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->glbl_rggb_start, bayer_order);
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->glbl_active_width, fmt->width);
-+	mali_c720_group_write(mali_c720, base, &precm_tpgs->glbl_active_height, fmt->height);
-+
-+	mali_c720_write(mali_c720, &pre_cm->input_0_mux_sel,
-+			tpg->id == MALI_C720_TPG0 ? 1 : 2);
-+
-+	tpg->remote = remote;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_tpg_enum_mbus_code(struct v4l2_subdev *sd,
-+					struct v4l2_subdev_state *state,
-+					struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	const struct mali_c720_mbus_format_info *cfg;
-+	struct mali_c720_mbus_format_match match;
-+
-+	if (code->pad)
-+		return -EINVAL;
-+
-+	match.type_mask = MALI_C720_FORMAT_BAYER;
-+	match.depth_mask = MALI_C720_FORMAT_16BIT;
-+
-+	cfg = mali_c720_get_mbus_config_by_matched_index(code->index, &match);
-+	if (!cfg)
-+		return -EINVAL;
-+
-+	code->code = cfg->code;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_tpg_enum_frame_size(struct v4l2_subdev *sd,
-+					 struct v4l2_subdev_state *state,
-+					 struct v4l2_subdev_frame_size_enum *fse)
-+{
-+	const struct mali_c720_mbus_format_info *cfg;
-+	struct mali_c720_mbus_format_match match;
-+
-+	if (fse->index || fse->pad)
-+		return -EINVAL;
-+
-+	match.type_mask = MALI_C720_FORMAT_BAYER;
-+	match.depth_mask = MALI_C720_FORMAT_16BIT;
-+
-+	cfg = mali_c720_get_mbus_config_by_code(fse->code);
-+	if (!cfg || !mali_c720_validate_mbus_format_match(cfg, &match))
-+		return -EINVAL;
-+
-+	fse->min_width = MALI_C720_MIN_INPUT_WIDTH;
-+	fse->max_width = MALI_C720_MAX_WIDTH;
-+	fse->min_height = MALI_C720_MIN_INPUT_HEIGHT;
-+	fse->max_height = MALI_C720_MAX_HEIGHT;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_tpg_set_fmt(struct v4l2_subdev *sd,
-+				 const struct v4l2_subdev_client_info *ci,
-+				 struct v4l2_subdev_state *state,
-+				 struct v4l2_subdev_format *format)
-+{
-+	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
-+	struct mali_c720_tpg *tpg = mali_c720_sd_to_sd(mdev, struct mali_c720_tpg);
-+	struct v4l2_mbus_framefmt *fmt;
-+	const struct mali_c720_mbus_format_info *cfg;
-+	struct mali_c720_mbus_format_match match;
-+	unsigned int min_vblank, max_vblank, def_vblank;
-+
-+	if (format->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
-+	    media_entity_is_streaming(&sd->entity))
-+		return -EBUSY;
-+
-+	fmt = v4l2_subdev_state_get_format(state, MALI_C720_TPG_SRC_PAD);
-+	fmt->code = format->format.code;
-+
-+	match.type_mask = MALI_C720_FORMAT_BAYER;
-+	match.depth_mask = MALI_C720_FORMAT_16BIT;
-+
-+	cfg = mali_c720_get_mbus_config_by_code(fmt->code);
-+	if (!cfg || !mali_c720_validate_mbus_format_match(cfg, &match))
-+		cfg = mali_c720_get_mbus_config_by_code(MEDIA_BUS_FMT_SRGGB16_1X16);
-+
-+	fmt->code = cfg->code;
-+
-+	fmt->width = format->format.width;
-+	fmt->height = format->format.height;
-+	v4l_bound_align_image(&fmt->width, MALI_C720_MIN_INPUT_WIDTH,
-+			      MALI_C720_MAX_WIDTH, 2,
-+			      &fmt->height, MALI_C720_MIN_INPUT_HEIGHT,
-+			      MALI_C720_MAX_HEIGHT, 2, 0);
-+
-+	format->format = *fmt;
-+
-+	if (format->which == V4L2_SUBDEV_FORMAT_TRY)
-+		return 0;
-+
-+	mali_c720_tpg_calculate_vblank(tpg, fmt->width, fmt->height,
-+				       &min_vblank, &max_vblank, &def_vblank);
-+	__v4l2_ctrl_modify_range(tpg->ctrls.vblank, min_vblank,
-+				 max_vblank, 1, def_vblank);
-+
-+	return 0;
-+}
-+
-+static int mali_c720_tpg_enable_streams(struct v4l2_subdev *sd,
-+					struct v4l2_subdev_state *state,
-+					u32 pad, u64 streams_mask)
-+{
-+	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
-+	struct mali_c720_tpg *tpg = mali_c720_sd_to_sd(mdev, struct mali_c720_tpg);
-+	int ret;
-+
-+	ret = mali_c720_tpg_configure(tpg, state);
-+	if (ret)
-+		return ret;
-+
-+	mali_c720_tpg_program_vertical_blank(tpg, state);
-+	mali_c720_tpg_program_test_pattern(tpg, (u32)tpg->ctrls.pattern->cur.val);
-+	mali_c720_tpg_start(tpg);
-+
-+	return 0;
-+}
-+
-+static int mali_c720_tpg_disable_streams(struct v4l2_subdev *sd,
-+					 struct v4l2_subdev_state *state,
-+					 u32 pad, u64 streams_mask)
-+{
-+	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
-+	struct mali_c720 *mali_c720 = mdev->mali_c720;
-+	const struct mali_c720_pre_cm_regs *pre_cm = mali_c720->registers.top->pre_cm;
-+	struct mali_c720_tpg *tpg = mali_c720_sd_to_sd(mdev, struct mali_c720_tpg);
-+
-+	mali_c720_tpg_stop(tpg);
-+
-+	if (tpg->id == MALI_C720_TPG0) {
-+		mali_c720_write(mali_c720,
-+				&pre_cm->tpg_0_splitter_sel, 0x00);
-+	} else {
-+		mali_c720_write(mali_c720,
-+				&pre_cm->tpg_1_splitter_sel, 0x00);
-+	}
-+
-+	mali_c720_write(mali_c720, &pre_cm->input_0_mux_sel, 0x00);
-+
-+	tpg->remote = NULL;
-+
-+	return 0;
-+}
-+
-+static const struct v4l2_subdev_pad_ops mali_c720_tpg_pad_ops = {
-+	.enum_mbus_code		= mali_c720_tpg_enum_mbus_code,
-+	.enum_frame_size	= mali_c720_tpg_enum_frame_size,
-+	.get_fmt		= v4l2_subdev_get_fmt,
-+	.set_fmt		= mali_c720_tpg_set_fmt,
-+	.enable_streams		= mali_c720_tpg_enable_streams,
-+	.disable_streams	= mali_c720_tpg_disable_streams,
++/**
++ * struct mali_c720_stats_color - Color statistics block
++ * @header: Generic V4L2 ISP block header; type identifies the color statistics
++ *          target from &enum mali_c720_stats_type
++ * @reserved: Undefined buffer space
++ * @data: Color statistics payload
++ */
++struct mali_c720_stats_color {
++	struct v4l2_isp_block_header header;
++	__u8 reserved[8];
++	struct mali_c720_awb_statistics data;
 +};
 +
-+static const struct v4l2_subdev_ops mali_c720_tpg_ops = {
-+	.pad = &mali_c720_tpg_pad_ops,
++/**
++ * struct mali_c720_stats_histogram - Histogram statistics block
++ * @header: Generic V4L2 ISP block header; type identifies the histogram target
++ *          from &enum mali_c720_stats_type
++ * @reserved: Undefined buffer space
++ * @data: Histogram payload
++ */
++struct mali_c720_stats_histogram {
++	struct v4l2_isp_block_header header;
++	__u8 reserved[8];
++	struct mali_c720_ae_1024bin_hist data;
 +};
 +
-+static int mali_c720_tpg_init_state(struct v4l2_subdev *sd,
-+				    struct v4l2_subdev_state *state)
-+{
-+	struct v4l2_mbus_framefmt *fmt =
-+		v4l2_subdev_state_get_format(state,
-+					     MALI_C720_TPG_SRC_PAD,
-+					     MALI_C720_TPG_DEFAULT_STREAM);
++/**
++ * MALI_C720_STATS_MAX_SIZE - Maximum serialized statistics block size
++ *
++ * Maximum size of all statistics blocks in a full hardware configuration,
++ * including the initial NOOP block used for alignment, but excluding the
++ * struct v4l2_isp_buffer header. The actual buffer size depends on the
++ * discovered statistics blocks and is reported through the metadata format.
++ */
++#define MALI_C720_STATS_MAX_SIZE				\
++	(sizeof(struct v4l2_isp_block_header) +			\
++	 sizeof(struct mali_c720_stats_color) +			\
++	 sizeof(struct mali_c720_stats_histogram) +		\
++	 sizeof(struct mali_c720_stats_histogram) +		\
++	 sizeof(struct mali_c720_stats_histogram))
 +
-+	fmt->width = MALI_C720_DEFAULT_WIDTH;
-+	fmt->height = MALI_C720_DEFAULT_HEIGHT;
-+	fmt->field = V4L2_FIELD_NONE;
-+	fmt->code = MEDIA_BUS_FMT_SRGGB16_1X16;
-+	fmt->colorspace = V4L2_COLORSPACE_RAW;
-+	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
-+	fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
-+	fmt->quantization = V4L2_QUANTIZATION_FULL_RANGE;
++#define V4L2_CID_MALI_C720_STATS_CAPABILITIES		(V4L2_CID_USER_MALI_C720_BASE + 0)
 +
-+	return 0;
-+}
-+
-+static const struct v4l2_subdev_internal_ops mali_c720_tpg_internal_ops = {
-+	.init_state = mali_c720_tpg_init_state,
-+};
-+
-+static int mali_c720_tpg_init_controls(struct mali_c720_tpg *tpg)
-+{
-+	struct mali_c720 *mali_c720 = tpg->mdev.mali_c720;
-+	struct mali_c720_tpg_ctrls *ctrls = &tpg->ctrls;
-+	struct v4l2_ctrl *pixel_rate;
-+	struct v4l2_ctrl *hblank;
-+	const s64 tpg_clk_rate = (s64)tpg->clk_rate;
-+	unsigned int min_vblank, max_vblank, def_vblank;
-+	int ret;
-+
-+	ret = v4l2_ctrl_handler_init(&ctrls->handler, 4);
-+	if (ret)
-+		return ret;
-+
-+	ctrls->pattern =
-+		v4l2_ctrl_new_std_menu_items(&ctrls->handler,
-+					     &mali_c720_tpg_ctrl_ops, V4L2_CID_TEST_PATTERN,
-+					     ARRAY_SIZE(mali_c720_tpg_test_pattern_menu) - 1,
-+					     0, 3, mali_c720_tpg_test_pattern_menu);
-+
-+	/*
-+	 * We fix hblank at the minimum allowed value and control framerate
-+	 * solely through the vblank control.
-+	 */
-+	hblank = v4l2_ctrl_new_std(&ctrls->handler, &mali_c720_tpg_ctrl_ops,
-+				   V4L2_CID_HBLANK, MALI_C720_TPG_FIXED_HBLANK,
-+				   MALI_C720_TPG_FIXED_HBLANK, 1,
-+				   MALI_C720_TPG_FIXED_HBLANK);
-+	if (hblank)
-+		hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+
-+	mali_c720_tpg_calculate_vblank(tpg, MALI_C720_DEFAULT_WIDTH, MALI_C720_DEFAULT_HEIGHT,
-+				       &min_vblank, &max_vblank, &def_vblank);
-+
-+	ctrls->vblank = v4l2_ctrl_new_std(&ctrls->handler,
-+					  &mali_c720_tpg_ctrl_ops,
-+					  V4L2_CID_VBLANK,
-+					  min_vblank, max_vblank, 1, def_vblank);
-+
-+	pixel_rate = v4l2_ctrl_new_std(&ctrls->handler, &mali_c720_tpg_ctrl_ops,
-+				       V4L2_CID_PIXEL_RATE,
-+				       tpg_clk_rate,
-+				       tpg_clk_rate, 1,
-+				       tpg_clk_rate);
-+	if (pixel_rate)
-+		pixel_rate->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+
-+	if (ctrls->handler.error) {
-+		dev_err(mali_c720->dev, "Error during v4l2 controls init\n");
-+		v4l2_ctrl_handler_free(&ctrls->handler);
-+		return ctrls->handler.error;
-+	}
-+
-+	tpg->mdev.sd.ctrl_handler = &ctrls->handler;
-+	tpg->mdev.sd.state_lock = ctrls->handler.lock;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_tpg_subdev_link_setup(struct media_entity *entity,
-+					   const struct media_pad *local,
-+					   const struct media_pad *remote,
-+					   u32 flags)
-+{
-+	struct v4l2_subdev *sd = media_entity_to_v4l2_subdev(entity);
-+	struct mali_c720_subdev *mdev = v4l2_sd_to_mali_c720_sd(sd);
-+	struct mali_c720_tpg *tpg = mali_c720_sd_to_sd(mdev, struct mali_c720_tpg);
-+	struct media_pad *remote_sink;
-+
-+	if (flags & MEDIA_LNK_FL_ENABLED) {
-+		remote_sink = media_pad_remote_pad_unique(local);
-+
-+		/* No previous link connected */
-+		if (IS_ERR(remote_sink))
-+			return 0;
-+
-+		if (remote_sink != remote) {
-+			dev_err(mdev->mali_c720->dev,
-+				"tpg %d source pad is already connected to another source\n",
-+				(tpg->id == MALI_C720_TPG0) ? 0 : 1);
-+			return -EBUSY;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct media_entity_operations mali_c720_tpg_media_ops = {
-+	.link_setup		= mali_c720_tpg_subdev_link_setup,
-+	.link_validate		= v4l2_subdev_link_validate,
-+};
-+
-+static int mali_c720_register_tpg(struct mali_c720 *mali_c720,
-+				  unsigned int index)
-+{
-+	struct mali_c720_tpg *tpg = &mali_c720->tpg[index];
-+	struct mali_c720_subdev *mdev = &tpg->mdev;
-+	struct v4l2_subdev *sd = &mdev->sd;
-+	int ret;
-+
-+	mdev->mali_c720 = mali_c720;
-+
-+	tpg->id = index;
-+	tpg->clk_rate = clk_get_rate(mali_c720->clk);
-+	v4l2_subdev_init(sd, &mali_c720_tpg_ops);
-+	sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-+	sd->entity.ops = &mali_c720_tpg_media_ops;
-+	sd->entity.function = MEDIA_ENT_F_CAM_SENSOR;
-+	sd->internal_ops = &mali_c720_tpg_internal_ops;
-+	scnprintf(sd->name, sizeof(sd->name), "mali-c720 tpg %u", index);
-+
-+	tpg->pad.flags = MEDIA_PAD_FL_SOURCE;
-+	ret = media_entity_pads_init(&sd->entity, 1, &tpg->pad);
-+	if (ret) {
-+		dev_err(mali_c720->dev,
-+			"Failed to initialize media entity pads\n");
-+		goto err_clear_parent;
-+	}
-+
-+	ret = mali_c720_tpg_init_controls(tpg);
-+	if (ret) {
-+		dev_err(mali_c720->dev, "Error initialising controls\n");
-+		goto err_cleanup_media_entity;
-+	}
-+
-+	ret = v4l2_subdev_init_finalize(sd);
-+	if (ret)
-+		goto err_free_ctrl_handler;
-+
-+	ret = v4l2_device_register_subdev(&mali_c720->v4l2_dev, sd);
-+	if (ret) {
-+		dev_err(mali_c720->dev, "Failed to register tpg subdev\n");
-+		goto err_cleanup_subdev;
-+	}
-+
-+	return 0;
-+
-+err_cleanup_subdev:
-+	v4l2_subdev_cleanup(sd);
-+err_free_ctrl_handler:
-+	v4l2_ctrl_handler_free(&tpg->ctrls.handler);
-+err_cleanup_media_entity:
-+	media_entity_cleanup(&sd->entity);
-+err_clear_parent:
-+	mdev->mali_c720 = NULL;
-+
-+	return ret;
-+}
-+
-+static void mali_c720_unregister_tpg(struct mali_c720_tpg *tpg)
-+{
-+	struct mali_c720_subdev *mdev = &tpg->mdev;
-+
-+	if (!mdev->mali_c720)
-+		return;
-+
-+	v4l2_device_unregister_subdev(&mdev->sd);
-+}
-+
-+static void mali_c720_cleanup_tpg(struct mali_c720_tpg *tpg)
-+{
-+	struct mali_c720_subdev *mdev = &tpg->mdev;
-+
-+	if (!mdev->mali_c720)
-+		return;
-+
-+	v4l2_ctrl_handler_free(&tpg->ctrls.handler);
-+	v4l2_subdev_cleanup(&mdev->sd);
-+	media_entity_cleanup(&mdev->sd.entity);
-+	mdev->mali_c720 = NULL;
-+}
-+
-+int mali_c720_register_tpgs(struct mali_c720 *mali_c720)
-+{
-+	const struct mali_c720_discovery_target tpg = {
-+		.module_id = MALI_C720_DISC_MODULE_ID_TPG_RAW_MULTI,
-+		.pipeline_id = MALI_C720_DISC_PIPE_GLOBAL,
-+	};
-+	int ret;
-+
-+	if (!mali_c720_discovery_module_present(mali_c720, &tpg))
-+		return 0;
-+
-+	ret = mali_c720_register_tpg(mali_c720, MALI_C720_TPG0);
-+	if (ret)
-+		return ret;
-+
-+	return mali_c720_register_tpg(mali_c720, MALI_C720_TPG1);
-+}
-+
-+void mali_c720_unregister_tpgs(struct mali_c720 *mali_c720)
-+{
-+	for (int i = 0; i < MALI_C720_NUM_TPGS; i++)
-+		mali_c720_unregister_tpg(&mali_c720->tpg[i]);
-+}
-+
-+void mali_c720_cleanup_tpgs(struct mali_c720 *mali_c720)
-+{
-+	for (int i = 0; i < MALI_C720_NUM_TPGS; i++)
-+		mali_c720_cleanup_tpg(&mali_c720->tpg[i]);
-+}
++#endif
 
 -- 
 2.55.0
