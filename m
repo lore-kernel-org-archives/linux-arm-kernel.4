@@ -2,133 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 808A1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 15:11:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E3C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 15:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=joVXjCAg;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BZt8fP6O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uKnJZyv2;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xszch0D6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4S0WZguUnlrCjtHT06AzQNdBQOCwKm5sd0bLJWvCaRE=; b=joVXjCAg2bMl81SenzYuRyHUgD
-	oBLomQIGP9KCB0m5Rn0Jqdennl21mKZS7R5+qKSYZEKA84tN1d/keqVzgzJkvN82WNGqKc/lLdUI/
-	N51UIid3HCvpjC7uykke60g/2RmeszDlTpyHcpz5D1HvUCeBx5sGcucLKoX7K0LbCuSoCaimNOuWL
-	K+0HB7tg3MPb9pEIqOC46oQEwN9vNxt3x+yAecwMQaTFt2vCOdthlw17fEs/Bk1BtAjnszyd4kNZi
-	21fv0vZBsNXbm6xyhJCZ5Wcy8F855vUwyZLblCzoEf7YYVUxBDj/3IW9E7e4UTnrZBmAKTEu6Y2Vn
-	mxY2pGLQ==;
+	bh=sUmAUWVYMwe1u8jXVepX/4mriuBe48zPf11YCOdgb/s=; b=uKnJZyv2AUlWNISsRXcRc1ZXm1
+	qG9eqxJY5h3QmapnxBXEu4Y7ogrWsUVFhbPCfWNm47hUBPxoGCc3xFRFTTY/ja2G3PVHUeHVIxDXD
+	mTiWoCqAbQoRJfoirgo4cYimjLDqBixcpHTejyBY20euB4Hl0Szq7ajGHX9KSqV9KrmKuluYNltm/
+	sQ7VPRtkghirZDGhb6pE9uUWj4nhQM1IyrTVrCtRVONtewBlXPW+W9N1ZUFb0WI1/w4Ad9vtyeT7N
+	0wYOk+OHy+YOUiJX0MmqviXJ+jljtFqdQRPiGNkFTxEFKE8iamwqbeRD2c3lD2pLAbn6yPwHi704g
+	3Ix0d7fQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUBx-0000000Ayg3-2ZAp;
-	Tue, 15 Dec 2026 15:11:49 +0000
-Received: from mail-northeuropeazon11012062.outbound.protection.outlook.com ([52.101.66.62] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xdUCZ-0000000Aypd-36HY;
+	Tue, 15 Dec 2026 15:12:27 +0000
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUBt-0000000AyfD-3QeR
+	id 1xdUCW-0000000Ayol-2PN0
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 15:11:47 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bI/c0SqeVVlxSXffKxACaJuFZMIuS/0b2L4s+1qIcc9xijwnXhhiIc0+Uc4VFHwypHSY05guIUav7DzpMYnxEkIpQ8+FQgsWFsmhhKdry1zs/wqZ/dTYESJs99cdat4VDdalp2Hpad9uXEHwouNsvz4Jn3Gn9oI51PX5bIOjpVhUgNmDGNl5CBCmu93XdRejpYPSNaFTZfjS00tMu2bHO6FwapaEfT43Idb0RbqWw6FBm6OmTaPMRKFhXKRjBOTpvSsbBdB98C7Cl6fOi/GHluh0zWjCkOS2bewHe0J5evOo+DUimKiiez3Ln1kcp2+cLkL4a8Fj4c/2VIvasO8U1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4S0WZguUnlrCjtHT06AzQNdBQOCwKm5sd0bLJWvCaRE=;
- b=XPUv52PmSxSzKl99peEFKinKLqDWm1OwsdXOEL61fq7e8vz+vziKn3eGPG601s6p65zRMOIsw1ugDhxRWyG/OjywcUoN14ZcgagWM5Hm2Rar/pZZ1jzeUg8Dcryj5Syl/rJEwFNWLkOgWg7MHjkA3MPsqJDCyQLJzdk20ZGdplDAcuaMszF8cMbqwzekjow1gjoWaVSv3ViF5bls7pWTlzWwqCQ9vAIfMYXm0H2XaiuqSbOckV5jDjSyMyFvN2VBOFhBGXx4d0A7G0extM685tNcFExCvvF4xpx4gSuXDlX7InTFwznfZkMG8lKybbZvEpcBUXnPBTwWcv+fgHLiXg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4S0WZguUnlrCjtHT06AzQNdBQOCwKm5sd0bLJWvCaRE=;
- b=BZt8fP6OL088NURK+cFMB8nuJch8ZLE4jFli+XX7zonqWKmNAdvnYqweM/lLII1aLQh1LT6ZQcCiY39noyZ9htgsDiJKmt+pmO/aMpqFCHbKd7ZUss4xYqtgsxsoMlwJgs955aW3KW4pf9bZqJPEo+LDEn5DeUN34h4E+Y8EaOMywy44CNq/Cds8OLYwW+6f2kLcqo6hP0rti+8kneYlmASR/fdZJK6PTmhJHNnxoHVKwiB9Wn6KcmgdcCZZetRKUVtsVRZyAAfkW27hxu4FsGnLabmMSLDZDxRb5PQF3in9ivbwF6buuxPz2f8jfW8rdpSWHneZkCgBbIadJJQrdw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU2PR04MB8774.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 15:11:41 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 15:11:41 +0000
-Date: Tue, 15 Dec 2026 09:11:31 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: shengjiu.wang@oss.nxp.com
-Cc: vkoul@kernel.org, dmaengine@vger.kernel.org, Frank.Li@kernel.org,
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
-	yibin.gong@nxp.com, l.stach@pengutronix.de, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 3/3] dmaengine: imx-sdma: Set transfer status when
- starting a descriptor
-Message-ID: <ayFYo9UV4Usy3Szi@SMW015318>
-References: <20261215101838.3028132-1-shengjiu.wang@oss.nxp.com>
- <20261215101838.3028132-4-shengjiu.wang@oss.nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215101838.3028132-4-shengjiu.wang@oss.nxp.com>
-X-ClientProxiedBy: PH7PR17CA0031.namprd17.prod.outlook.com
- (2603:10b6:510:323::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Tue, 15 Dec 2026 15:12:26 +0000
+Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f0464dd6b6so4420785ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 07:12:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797347544; x=1797952344; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sUmAUWVYMwe1u8jXVepX/4mriuBe48zPf11YCOdgb/s=;
+        b=xszch0D6XEM4mhrnFhaBj7Klj2OPSDORsGOyUbaePNifXa/Sac1H0ei25+Xx7Xdtdr
+         0n/P2gz4E+b9QUz4FMseB7qe1xgRehqJEApXgaYG7ZQmv+taEi24EFbJ3maga8BfdKiz
+         aL8ifjJ6CQPL1WhuitCOou9S2tjUhxscTkYAUG587mejEfRlcwil1+Da66grUX7n0MDh
+         U0Dhr60uHGUupwz5OdyIPH5iuvkDKal9ZKuNeK8AKfBRRj6e1Psx1MjUXC5/dbIq5etv
+         +fKAFwmJd1wYo2WS990X/ZQZFVd+Xn7SRObpxM7oroM0Ude1c4jVubpfdEb1bNnm6Rax
+         R/cA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797347544; x=1797952344;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sUmAUWVYMwe1u8jXVepX/4mriuBe48zPf11YCOdgb/s=;
+        b=kDMRY7ov41wMEQyMLMjVsLC1GttMFb2TScHbxMTVx4dvlUwREFIA3B5+F2ViyhhSQe
+         pJxcdA6C3krUv0RRQU2Fo1zWTTG+AZYl3X+w5++lryvqOhmr+YDATWp02o72aSstqGku
+         ZfufaD+bYGdLF/Ra8hB5cijPNRwz06BFp1c1NncXa53UBA8uoBEPMJgCmiqPgYRqVi0u
+         xScS9YtXoK1sD+OpkX9yB25cJ8ZjSjE9eGOWa72u8dvH6H4v7Cvbs9F9DKJd0dAAQSX3
+         WE3E8oMjfCPDc1DmTf2C2na4ZeJiCYmIMBkTyDwFNTeMGDakPJ/o7RWIIjTIU+tU5Nqo
+         q5nw==
+X-Forwarded-Encrypted: i=1; AL+hErHLSRZXoBqt5MaJTvqMZzhAjCM5iRkBHH6yP0AbSr0MbZjDH3EcIrHSE3KSp+9LdUfO4HCGgY4HHaPM8Cv/+A+n@lists.infradead.org
+X-Gm-Message-State: AB4q+uGYQwn9CV46BagWHUYEVf4sgvgj5zwcN/EHCvfnTS2PdeMFFtOT
+	SqZBgTCgqgCDnAjpI/a4xey3UCLtwk0LisZ/BHhA5GUnXoxJ1F6ICdKlfF8Z8tjd76w=
+X-Gm-Gg: AZFdTZe+9fsPHOmS9Dn7kShwDPWOFKNT7WCNV/81pr4l5nO4W9Wg8RkGY/eMFe3QeFa
+	Q947Pb+2QJI7/qKvExYURIRJgty9ycucRYBOuXn+nAxPElqjQjUDyRCBs83+nUANvk2TF55U+57
+	Yz1hR6p/g869dYHo+jgEhDtryysFdPunbEhgEBYUw10AdMs/kTjwImmpLLYHo2/EYzztkN+MGmq
+	0JzA66LAIfS3ZR4Ok18blfEChqq9PdzAKGphcmunIa89qLwNYAq8CsM2ptKvIL7QvEoRimTK7lw
+	8XhSdygomn7pfqWZXuSrNZk/57zCO8DTaYixyfawNjS827Ij8N/lPCp+C5cyolocaCzJ5cuLrb+
+	zNtkdtRIlIthgeRCF4N6XU5uHhwB32e5W9aFTAOcJXohFoeyBtzLia2jcp5bQdaEckG0K803R03
+	eA8N0iyKLT/mPZjUpCbEa0wO1rYovxfwvi13uGVxnxFD//qIXbXQg/lB9c08vkD9gEI7MhNVA0k
+	//RTB68C0vXYYYuISCepm+O8+Hi9xYI5guUuIlGI7vIEdKV38jlp7uIGDwVRkcOBoVLbqFanK1+
+	tfx7o4n+AnK3yX94bsq2lxDkWMFCsu7AVmr/5fIp42vzOWeVaEc/cQ==
+X-Received: by 2002:a17:902:fd87:b0:2f0:e841:2e62 with SMTP id d9443c01a7336-2f4a93e1ff2mr87938975ad.56.1797347543493;
+        Tue, 15 Dec 2026 07:12:23 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:a847:ecde:8aee:8e8c])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56039sm21890785ad.27.2026.12.15.07.12.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:12:23 -0800 (PST)
+Date: Tue, 15 Dec 2026 09:12:20 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v24 3/6] remoteproc: Introduce optional release_fw
+ operation
+Message-ID: <ayFY1I0Ot4Bik0sC@p14s>
+References: <20261211-rproc_tee_v23-b4-v24-0-d447103b16aa@foss.st.com>
+ <20261211-rproc_tee_v23-b4-v24-3-d447103b16aa@foss.st.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU2PR04MB8774:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 1257ed84-7804-43fd-b3bc-7b778c4ed420
-request-id: a6699c14-bf30-4484-aaac-08df5abdb944
-X-MS-Office365-Filtering-Correlation-Id: a6699c14-bf30-4484-aaac-08df5abdb944
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: /QDPsFLY2OgDzziN8p4W5EF4BYcaPWHyZieLsfU44SoSj4T+o7W33p9NbA7HGNtELsWPz3X8hHRLjjrE5jWxdJxSlrsom2/YHUSdvPZy3x8l92vyV+IeC4nGFq3qr71MW05hW+M+layamBU8I+wN58qq3Sdj4c7ZkI6J9pMqFvbqLZOqoTARY74a/sJsZvDzN6/8ef5+tZMKXOIK354EGS/kDeuttaSUaZW+I1iGEiK0mZym0tMYYE+sp78sHo+eQYUeJzdwWcbD405/ZIYBolf/vZMjjXIy7hTzUQIEis3yAKjLHQoCmmu5ttM7Z+DQEneX2kzMnCj2SKaHwvX/+/FBHN9ctB+8GZBgbEpmHNpLE9ubd/e6kZ16SkSqR9UyoZzfJ/VSRoylWwDLumWMQOBj4JbSReFbSJkY4r6SpwbXn5PG1I515zCsB9IjiJnmVjyOQAQIAF8SPk2ZFRMIgsBXUjAp087z9lQCRH74CRRAtDgDhZSOl6CxYsNKP4j/RgHDpSIlDygAXPY4LlnRTzpjsYb0/bOqIWUyOUIj4myd44rJ9UhrpYOlQJ0nio82We0oUEUgjeUzeZ3xIvtPFBHeuApiNW3g1csk0woECGjTkInMJr1DnrYXO+xFD2Br8d65OtMzmPCkebyK4ffIdvJl8xLj9V8hBMn4knN+VM4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?GDKCus0iJvy5iH+MI6Ms8kjRtZmjR1yficp5W6lsFadvTzrlXliV9lA3iNh5?=
- =?us-ascii?Q?Yyh6DdiEkpHx2RiOe/IKTieA9/E4LHnu5ym/e6NesQy1pfzk/KFIhl2trxfn?=
- =?us-ascii?Q?EFnLd6itqknyP8rXCmNztNMDo6n89zVT7pDKk7rl0f2AKeFfGoCm9UWcOCEx?=
- =?us-ascii?Q?Aq8q4ksfVlikP6Z+BvRS8NUWgKU7D0WALDt3sd09OuiFbsyHfnsx0fLiPbri?=
- =?us-ascii?Q?WrTQ/QSYAnittHxAfhLegEd+ul+bzNHazztBYqRZoFMpqPptS1TjlC9MUSzN?=
- =?us-ascii?Q?p/8IKc06SSttXL3w0izHIT7zEdMxMV0+h4N6FXEXy952B2dMkLCMlBEBpdgu?=
- =?us-ascii?Q?OZNvAr3GvF5XhXJ1v5Qh9Vq7kb9L61dM0VtAnVMsxjwFXwCSKtXacKgFK/88?=
- =?us-ascii?Q?hqu0+taAoCSCbgMFUMx3kQq8lTPxQ5iefq8B8sqwOHDcyc8WtPLYz6hMHACS?=
- =?us-ascii?Q?AEOk0Jq0XFTtTCrYzqenCfVUJ4phgAzMJIMXRW1s0Yv99+c5jtGxBk3fzVQL?=
- =?us-ascii?Q?iZ3J1r+gawv7cNNZv+Xlb3gFZ446iokfxFBf4xqqDX40A1TF8Oslih1gZ0LS?=
- =?us-ascii?Q?h+Mg7mlUBWbvI9GcFZxSapNrqq5YByxdBeBYRkcmUSpvvw3XTXMT9hVKsEs7?=
- =?us-ascii?Q?K3WkZElEseuGFdUBPHYNYLYqrMn/XbeF5Z+nA65GSWmqwu8OEaOETUDP1OLv?=
- =?us-ascii?Q?1iRUQCQRC7mB+Y3dJRXG+rIZlA5OnWJbCKt4N3AOJxvSkhsI7e66y4fcboGB?=
- =?us-ascii?Q?NOvkRwMVTYNtd1ecanGd61PF2I/CeldpBYgMG9PyLPJDpHJjrc1bQYVbmALH?=
- =?us-ascii?Q?lI6FXM+Dt63DirYEaqmCgwtUkL8qKIHVbmKdildFijjhY/JwdmcpSVM8nE7J?=
- =?us-ascii?Q?cn38xpc8PFFjA9wQj7oOOGqyiFNAldMrQbcsJKMBU4UexWSW5huhH8RMXLgR?=
- =?us-ascii?Q?OSq4VBtpeBZuSTQgZ1E6bN+hhIk0NVlFBm1fi+utCWv3gQHTLgT0jIGtkm1t?=
- =?us-ascii?Q?H5B5f4E3Mqs3nz35s2p1STASMd9QEZ9FccQydNzHayNUYqoK1JMERdUTTQj6?=
- =?us-ascii?Q?G+948udQr/IkR5Rrfc8hsEjSl0Sp5sA/IxkSUrWwc/nXnad5Dy21K0vKpQdH?=
- =?us-ascii?Q?mBsB0PlYDUoHPMQvbsuDHJ4iKAV+BizvuP+ZmmAgJeWhyPkRSYE+dmJkugRp?=
- =?us-ascii?Q?9eDKCOASwaxoiqEGC0bQiG72Y4ScttH2zIlKojsV12AHYlli+y6cGh1FpZ/X?=
- =?us-ascii?Q?+QIZc5MCT3sq8s6VADaqPJsh2eYuuvHlg1Ign5TK9Gj8ZGaybeYqIxIcTGxI?=
- =?us-ascii?Q?w0ESRPUzBNlekGDip+pcoTm/X+ucOGZIJ86crXQHNi99J+KEFN/sDRKr4ZE3?=
- =?us-ascii?Q?0/OfrmGKHCVLGDEHCxgSaF4YFM4kGANPVf3z161OofCT4gX2zzPEdfkHBJbK?=
- =?us-ascii?Q?a3tGPzQ9m4zWdevHBFkMOtdus/DhjW061TBvnvcbFvSlsCj/cyRSP93aqED2?=
- =?us-ascii?Q?TDvnKwj8pmKVoJm98mT8NL+K8wAHvjoomhE2FtVBY4r5Wo5j2WIYpmYAlRPh?=
- =?us-ascii?Q?NZipST89CC9zUF2FMCO3MmrXIKOYINwkjejbSFLEMEJf6fnmRwogvxXiTbd2?=
- =?us-ascii?Q?QUsrmSRKIqUpf/Ndt17pDk522C0Ch3B2pj6nHPeV03xIV6rTGXBaF4p6U4Lz?=
- =?us-ascii?Q?MQoUxOpobEW4ncDTvJZdvLNDfk7OpTkkS+gzp4UYQifXnG95nMoG08FDh609?=
- =?us-ascii?Q?hlTtbKbK67DeP2rVMcKIeFzPkmqve7FHORo7Hl1IQ3VIrkprGg+t?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a6699c14-bf30-4484-aaac-08df5abdb944
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:11:41.6120
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: S/0NXbi+QqZW1u6TFpqSrRxxMDOPs8TUht9bUQPKjI/J8RogGzuYCdcxokDCULT/jOah4OHWCYnwdhhf8ERtgTNhmNG7xdZqtNnq26lvdXr8QKVoH4iq4fY/D2HuIMdz
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8774
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-rproc_tee_v23-b4-v24-3-d447103b16aa@foss.st.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_071146_372406_2AECB345 
-X-CRM114-Status: GOOD (  13.86  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261215_071224_626362_20660DC2 
+X-CRM114-Status: GOOD (  29.33  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -139,48 +111,128 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 06:18:38PM +0800, shengjiu.wang@oss.nxp.com wrote:
-> From: Shengjiu Wang <shengjiu.wang@nxp.com>
->
-> Terminating an idle channel sets its status to DMA_ERROR even when a
-> prepared descriptor remains available for submission. If the client
-> then submits and issues that descriptor, starting it does not reset
-> its status. A running cyclic transfer can therefore report DMA_ERROR
-> and cause snd_dmaengine_pcm_pointer() to ignore its residue.
->
-> Set the channel status to DMA_IN_PROGRESS before enabling hardware in
-> sdma_start_desc(), where the next descriptor becomes active.
->
-> Fixes: b8603d2a5795 ("dmaengine: imx-sdma: implement channel termination via worker")
-> Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
+Hi,
+
+I spent a fair amount of time looking at this set.  My comments will be
+scattered over several patches, starting with this one.
+
+On Fri, Dec 11, 2026 at 02:51:53PM +0100, Arnaud Pouliquen wrote:
+> The release_fw operation allows releasing remote processor resources
+> configured during rproc_parse_fw() and rproc_load_segments().
+> For example, it can release carveouts mapped during these operations.
+> 
+> This operation is invoked in the following cases:
+>  - When an error occurs during remote processor boot.
+>  - When an error occurs during remote processor recovery start.
+>  - After stopping the remote processor.
+> 
+> This operation is required for the remoteproc_tee implementation following
+> a stop or upon encountering an error. Since the remoteproc image is loaded
+> during resource table parsing, multiple failure scenarios may occur prior
+> to remote processor startup, including issues with resource handling and
+> carveout allocation.
+> 
+> Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+> 
 > ---
+> 
+> Updates from version 18:
+> - Rewrite rproc_ops::release_fw documentation
+> - Improve commit message
+> 
+> Updates from version 16:
+> - Removed the rproc:load_fw() ops introduced in previous version.
+> - Removed duplicate calls to rproc_release_fw in rproc_fw_boot and rproc_boot.
+> ---
+>  drivers/remoteproc/remoteproc_core.c     | 6 ++++++
+>  drivers/remoteproc/remoteproc_internal.h | 6 ++++++
+>  include/linux/remoteproc.h               | 5 +++++
+>  3 files changed, 17 insertions(+)
+> 
+> diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+> index 49ea577cae81..390d68470c7c 100644
+> --- a/drivers/remoteproc/remoteproc_core.c
+> +++ b/drivers/remoteproc/remoteproc_core.c
+> @@ -1869,6 +1869,8 @@ static int rproc_boot_recovery(struct rproc *rproc)
+>  
+>  	/* boot the remote processor up again */
+>  	ret = rproc_start(rproc, firmware_p);
+> +	if (ret)
+> +		rproc_release_fw(rproc);
+>  
+>  	release_firmware(firmware_p);
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Releasing the FW image on the secure side should be part of of
+rproc_resource_cleanup() rather than peppered thoughout the code as it is
+proposed here.
 
->  drivers/dma/imx-sdma.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
-> index 8bc35b9a9fc9..0074e5ead2f9 100644
-> --- a/drivers/dma/imx-sdma.c
-> +++ b/drivers/dma/imx-sdma.c
-> @@ -843,6 +843,7 @@ static void sdma_start_desc(struct sdma_channel *sdmac)
->  	sdmac->desc = desc = to_sdma_desc(&vd->tx);
->
->  	list_del(&vd->node);
-> +	sdmac->status = DMA_IN_PROGRESS;
->
->  	sdma->channel_control[channel].base_bd_ptr = desc->bd_phys;
->  	sdma->channel_control[channel].current_bd_ptr = desc->bd_phys;
-> --
-> 2.34.1
->
->
+>  
+> @@ -2020,6 +2022,8 @@ int rproc_boot(struct rproc *rproc)
+>  		}
+>  
+>  		ret = rproc_fw_boot(rproc, firmware_p);
+> +		if (ret)
+> +			rproc_release_fw(rproc);
+>  
+>  		release_firmware(firmware_p);
+>  	}
+> @@ -2072,6 +2076,8 @@ static int __rproc_shutdown(struct rproc *rproc, bool force)
+>  
+>  	rproc_disable_iommu(rproc);
+>  
+> +	rproc_release_fw(rproc);
+> +
+>  	/* Free the copy of the resource table */
+>  	kfree(rproc->cached_table);
+>  	rproc->cached_table = NULL;
+> diff --git a/drivers/remoteproc/remoteproc_internal.h b/drivers/remoteproc/remoteproc_internal.h
+> index d587a3301811..fa6c43c72a4b 100644
+> --- a/drivers/remoteproc/remoteproc_internal.h
+> +++ b/drivers/remoteproc/remoteproc_internal.h
+> @@ -275,4 +275,10 @@ bool rproc_u64_fit_in_size_t(u64 val)
+>  	return val <= SIZE_MAX;
+>  }
+>  
+> +static inline void rproc_release_fw(struct rproc *rproc)
+> +{
+> +	if (rproc->ops->release_fw)
+> +		rproc->ops->release_fw(rproc);
+> +}
+> +
+>  #endif /* REMOTEPROC_INTERNAL_H */
+> diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
+> index 80488b6077e1..7ecb5754a678 100644
+> --- a/include/linux/remoteproc.h
+> +++ b/include/linux/remoteproc.h
+> @@ -93,6 +93,10 @@ enum rsc_handling_status {
+>   * @panic:	optional callback to react to system panic, core will delay
+>   *		panic at least the returned number of milliseconds
+>   * @coredump:	  collect firmware dump after the subsystem is shutdown
+> + * @release_fw:	Optional function to release resources allocated during
+> + *		parse_fw() or load() operations. This function is called after
+> + *		stopping the remote processor or in case of an error during the
+> + *		boot or recovery sequence.
+>   */
+>  struct rproc_ops {
+>  	int (*prepare)(struct rproc *rproc);
+> @@ -118,6 +122,7 @@ struct rproc_ops {
+>  	u64 (*get_boot_addr)(struct rproc *rproc, const struct firmware *fw);
+>  	unsigned long (*panic)(struct rproc *rproc);
+>  	void (*coredump)(struct rproc *rproc);
+> +	void (*release_fw)(struct rproc *rproc);
+>  };
+>  
+>  /**
+> 
+> -- 
+> 2.43.0
+> 
 
