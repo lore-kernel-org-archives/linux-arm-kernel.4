@@ -2,76 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AD8606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:12:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9360606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:12:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GD1EwuAc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWwCJFQt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TAGjvTSO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLXvz+u8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZHtV7a1LWR8LTQ6+Zeq7HcDOvijlzahvu/vfmLxOdEc=; b=GD1EwuAcEq+4hF
-	ABIe/eIBW2FJ5mURWfqVm4Irw2K1Fc5Q2wlGrtLOvXx+R+APpUdhOooq5Y8/qJ2z9z6uvTnJhF2u2
-	njY8hWmkG88H0jxiVWN+7Wu2gVFPAbbvjM+GiAzgESdEYzyAdn4NgBwMiPljjm5BPzXVHz1f3szWu
-	d0GY2PZgU50wNUzrGYNkx88p9Y3g2U0iAUZ6sIKPF7KJ+ALqqpjEFjJVz8u5FTCqh9B6bUQdrvfI9
-	ZFde7TcHbMQELhwCnUd+QKC3sg07YUvTmcwpWadLoKkXc6r6MF5lAU0KU12StjxVRDwFY6jWVCPku
-	pxpVMn3jFlRhdCI2b2Mg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cqm6hgbwgEl9aXeUKFgPeiyR8HpMZZb0Kdc3ejcivbE=; b=TAGjvTSOw7H3Erd6wlBWzjnfpu
+	sywjrXF/+/41Q10By5rU7lXyb3rAR2pkJG/bnH6JaquoAn5dk3sNLC0oiBYHnI24khgFUUYamgyaq
+	+qTFRAsLz7U16a4mazIInrHXMzYwVB2gjgmLxmD+LOSSZ/rtDv7MoghPuTGr+iz4FcxU3srq1VhdL
+	lkSOxJE7oTyso9K7hlm4kzhj0LjaUUD+0fhAcVHI6cSHcKvPoihbloly13EMaxE2GQhnl6Ly9XVpx
+	LKgf771dfCNz7yoFmb8t0mTzaH0O0ug6RvjTBCBMEbKcg55wJ9Gr+hawaYPhVNz61pqZ2cKZfE9xo
+	alW081rQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRO2-0000000AQiF-3aBm;
-	Tue, 15 Dec 2026 12:12:06 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdROe-0000000AQnr-44IL;
+	Tue, 15 Dec 2026 12:12:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRO1-0000000AQi4-2mLB
+	id 1xdROe-0000000AQnh-11nT
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 12:12:05 +0000
+	Tue, 15 Dec 2026 12:12:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E89B861369;
-	Tue, 15 Dec 2026 12:12:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EDBA1F00936;
-	Tue, 15 Dec 2026 12:12:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E7AFD44702;
+	Tue, 15 Dec 2026 12:12:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1071F01565;
+	Tue, 15 Dec 2026 12:12:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336724;
-	bh=ZHtV7a1LWR8LTQ6+Zeq7HcDOvijlzahvu/vfmLxOdEc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=TWwCJFQtGSERYz50FmKO37x+R9m/1ghgNlhUsNYm+Z2WR00Fn3OpmNAl6ipBwTeWr
-	 rGH1cPvNp/1g3NFacvGqn6cKqupqNMUsZQS14RQb00L5IKU0gFRfLND8qNXACEHf7/
-	 Dp82hyCySHyvWWwb5HnSBpogzHjVgAIBhO4UBEcgesKFwF7yT+L41d5QD+fgyv7/cg
-	 tyRgU95HOpHDgPpeI2QSP2DjRGFYnQSdva48z3RZKwkQym2coAky5o5n5/Llgx3hI3
-	 NT4YTqM9zhEeByNyOMR13cCZX74ZYP7y+BF20u1ITQ/Dpu9hmeZ5a7dyBKsnehZeOl
-	 Pziy8BPb5mp3Q==
-From: Mark Brown <broonie@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>, 
- Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
- Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] ASoC: stm32: i2s: register mclk after the regmap
-Message-Id: <179727273646.34690.798272568462876918.b4-ty@b4>
-Date: Mon, 14 Dec 2026 18:25:36 +0000
+	s=k20260515; t=1797336763;
+	bh=cqm6hgbwgEl9aXeUKFgPeiyR8HpMZZb0Kdc3ejcivbE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SLXvz+u8IEPMPZbeO63bu52OqMSIK4R0ZqujEmMCldwkyfu4nuyQBRDs3WpSNS1/q
+	 6KGBh/2E7j3VmoW1kVN7mf3MMu+KnHY0OXcV0iTsnplpR3/42kCZjWQABclwb9gXs8
+	 ZbTQzDfMXLWQdR0ct1OFPBgnln0E68L2QMrjOpjACs0H/WVgrBa81OEqTmmmeQ+ACh
+	 yIqu/MTFOLwlvYTcWGZTtSiYeKTn0+OH5z1VGpTL2jwqoUKSpigYTLEyTl1NuKo+tP
+	 YOTMZzLGEkFDYc7dNW7fRbh4S28cSWJJv8oPBl1/YzRKSffD2CtUBAwKrjmxnKjO2v
+	 /pMrH2dteY50A==
+Date: Tue, 15 Dec 2026 17:42:39 +0530
+From: Vinod Koul <vkoul@kernel.org>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Frank Li <Frank.Li@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, Arnd Bergmann <arnd@arndb.de>,
+	Maxime Ripard <mripard@kernel.org>,
+	Jens Kuske <jenskuske@gmail.com>,
+	Jean-Francois Moine <moinejf@free.fr>,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	Chengfeng Ye <cyeaa@connect.ust.hk>,
+	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>,
+	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Frank Li <Frank.Li@nxp.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v4 0/9] dmaengine: sun6i: fix interrupt routing and
+ channel lifetime
+Message-ID: <ayEut-1VCGgsUazs@parshuram>
+References: <20261115-submit-sun6i-dma-lifetime-next-v1-v4-0-043cd476a45f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1112; i=broonie@kernel.org;
- h=from:subject:message-id; bh=zzhRTIeKt17h1aHIrXDG7wL9eYamLW0/RVLxBYAG0g0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV9SZk/eqXmdylFGj+f5++5WSzWUefOhlsStwtZzz1k
- O780pqVHSUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI7T8MPx4/vt2c8SDAve8f
- r/Ozgp7f18q03N0YFD0/RzpmvWS/wPBPddLKnUbSv2fN+PDU6OL5yDO/FVYw8j5tvBR1+dd+oxc
- feQE=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261115-submit-sun6i-dma-lifetime-next-v1-v4-0-043cd476a45f@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,43 +79,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 12 Dec 2026 11:00:03 +0800, Yuanfu Xie wrote:
-> ASoC: stm32: i2s: register mclk after the regmap
+Hi James,
 
-Applied to
+On 15-11-26, 02:32, James Hilliard wrote:
+> Correct interrupt routing and serialize physical-channel ownership across
+> allocation, completion, pause and termination. Keep paused virtual channels
+> off the allocator, drain completion callbacks before releasing resources,
+> and associate cyclic state with the descriptor that owns it.
+> 
+> The first patch carries Hongling Zeng's physical-channel indexing fix [0],
+> adapted to the configurable interrupt-bank size introduced for A733. The
+> second handles partially populated banks, including H3's twelve channels.
+> The ownership work is split into lock ordering, physical-channel locking,
+> completed-descriptor retirement and interrupt cleanup. Pause bookkeeping,
+> callback synchronization and per-descriptor cyclic state follow separately.
+> 
+> Based on DMAengine next at 6628e7d4c6b, with the posted IRQ-safe locking
+> fix [1], channel pause-bit fix [2], and shared virt-dma synchronization
+> helper [3] applied first. The synchronization patch uses that helper for
+> the sun6i device_synchronize callback.
+> 
+> [0] https://lore.kernel.org/r/20260706064123.66035-1-zenghongling@kylinos.cn
+> [1] https://lore.kernel.org/r/20260926171049.841335-1-tien.nguyenminh@embeddedlinux.blog
+> [2] https://lore.kernel.org/r/20261021-submit-sun6i-dma-pause-bit-v1-v1-1-38d286b69dab@gmail.com
+> [3] https://lore.kernel.org/r/20261027-submit-mtk-uart-dma-synchronize-v1-v3-1-aad7a6b3c62e@gmail.com
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Can you please collate all dependencies, rebase on next and post
+together. some of them have missed and aren't applying
 
-Thanks!
-
-[1/1] ASoC: stm32: i2s: register mclk after the regmap
-      https://git.kernel.org/broonie/sound/c/5dc5485c0f9f
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+-- 
+~Vinod
 
