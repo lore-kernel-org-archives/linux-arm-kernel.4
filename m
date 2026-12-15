@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBDC606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 11:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03F5606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 11:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z6Cs3pqf;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=r1mIAjha
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xYohDPJ8;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=L1beIpvj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,141 +14,144 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+NdamPsmYA73/pDiOE/beQPO184CDDJDzRwLgFYqUu4=; b=Z6Cs3pqfMUzHmoWuN4I1lzzL9E
-	VU5621uURt+XpLbltZUaq4q6JXEWBp61wT4F72kl2f1lWs3BN2DRH4p5QDq5KOP7Mj2zGtJqhn9Yr
-	NT5+4vl7PipmPWNIgkxCUNmEWDgYBfCzk9QP9qA2HAx3rnXQoud+wFRMHOndpTJis9byVRDEDApvo
-	58+yx5uf8f7nHii6t87phrMQyOFaVIcZIga8RkxLBodHLgBYtjfU0JtL2AGErOVJlHvQsls/Z8bQZ
-	wyG5HMw16pryam5chup7BxCMfNfM/6BNxb5xR+brmHLHNec+IEbD5uA3UbnuHeq5C+GeH4j4cCoQt
-	n6/3b3pA==;
+	bh=ahVKReFFouxDFbk8HvvleB8Ka9yEDVxmw9ompGhXF5s=; b=xYohDPJ8ks1IHfw+TPGjyO5USL
+	RblbspNP1x0qLhDVy5O8cs5+GCUy8TIGPjE/G6TT7khW6/8+LCE5GE6AHKZscU94Qw80kf6SmIICa
+	tvCE6PJfdO97X351ndaYENvfyDEMmediLLMMvcb4jHea5Qua4O+tEmb9aAS76zJsR9lIRMlqV76oH
+	67PRZAY/rK1A6waV2UM/TWHLjCdgP3P2RwrJFUzA3p2IAFib8NQsmXSkTWhiCJN1i/XWO89RL//O2
+	zVfGlngC8bFkSRdW3gRGECbg4lwG55q0s28TZ1VNcgPJRNvBAz9NH3EyMFSYVwRLQpw8eiVDkrwVX
+	jdaEguYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdR2C-0000000AMO2-0lzU;
-	Tue, 15 Dec 2026 11:49:32 +0000
-Received: from mail-northeuropeazon11012025.outbound.protection.outlook.com ([52.101.66.25] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xdR33-0000000AMZE-1kAS;
+	Tue, 15 Dec 2026 11:50:25 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdR29-0000000AMM5-36mp
+	id 1xdR30-0000000AMYh-3Z7a
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 11:49:30 +0000
+	Tue, 15 Dec 2026 11:50:24 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Bvyr3HoNMWzuIc2dXUyFVY11/LxwyDhGTxAh0lr4nOqRfXx8BO9HYm/CAXOHnGb+jCakhVNyKYNrv8VnuZ93XTaxDmDKF5AVzS2dL+/El957hRUps/T4yv/xUlhU8N6EygACgX//8t83ciWFLNO04bXNojYUlmP2Inf/F6kZKbbYtqut2ErCBcqp09+pvT1mOXJSpAYjKVoDeqe+0Ewuqmct5K9BQRjPENT+SI0uEzpGuVVj+qcJQT5wRy9ph+NSKWISuIs/EskAqgOs9BHxUaBvXdfy4Ax+jXD1sIlzO5Y/oNz6Wx1l4ZapziewNbIDlnMrhGeVixtpHp0MZagmOA==
+ b=w3mmKhnHcdP7aA8OWuBJiFLNUgvEs5X+qT9JXCMIdFxdkkmHwVvV8naidvFGq3KumyUS9sOWBLE0tWdHmK7iazaxOCNPztcm8iJm0YDKlJdR6lP723ToipAyTPt0eeSEauXQlxrs4XByeT//iRhxX7Fu5nkDW6Tq4D01GXa5jGYc0eMCSfMA3uFIbrxrey6J4iM9v9hlMXX99CJVIdWhPjhzGYdZ7HkSgdD1fKjiyaq4EyLPLgCRaoQfDrEO6rChu6rYG0Ho4Mim85+C87970qmQXADlD57tDazqq+uF3ulgzNmwYv5D/jl5MMslucHTyRXUpnfTS2oxqOkYuIwtBA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+NdamPsmYA73/pDiOE/beQPO184CDDJDzRwLgFYqUu4=;
- b=kuqL2+RxiV/SEyhqlOe9GoqtQqsvDEns1s3+lIwltXqjBm06hJN2UyPXYGJ4euiKjkldesaTMl+2DK9mMwYkykM3ZoG4AORaXZkBDv6mL6fQig7h87c/5dYZaix6/VWtxgMDGVKeeNiplG4oj/Buxd2eDZlygxdkNLafRZGn6BEGkiPOdaCD8swwK3Px+z7XgJJUtoHyHlvVtigpctziP3r4eEl6ssKypCquvgJTGRiPTbeTCGwsYuEJDrJbmBV6tp0+6kySwIHCJlUrvwsUsceC78WjE6Ym2AC4WsqiT+Rua/zv0W3hkPufH7e6g6rKDS+uEc3cB44zZYrOyec3cA==
+ bh=ahVKReFFouxDFbk8HvvleB8Ka9yEDVxmw9ompGhXF5s=;
+ b=yRzt1PO0IfLOeZaU3d0uW/1q/d12nxGUEYLSTeDrP7edCAwoUiU4D93P8rIYgonvVH7xGcM1KpkPCKe0iweVhyAsasEfIV8uRPg6g+8c37iwro4FdVYqt1SAdxzoO+5HTzvn/pZlc5CKy/OjnvG5B471jFW8qSUoxMECC1WjH/TdQir24bcfRnVtY5HfvhDmzkIfRoKUCStjnqjPRf1AUkUfJBCw3kGqRBRvM10ictZ2FgdFIrOs1IhD49G7NxJ8PdNfRYwAGVvU5vY/mzyBJIQvDwge8KWuFquio2jkpOV0tRrPbz/yOXApJmksGVROu20RkKXXw8jcnBO3v/EE1g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+NdamPsmYA73/pDiOE/beQPO184CDDJDzRwLgFYqUu4=;
- b=r1mIAjhaXkRq5bxYf8fFLro4r0/YSPOaCSVb3nrSvVh/H/0Hov74894zWkUx+K0Ki8opKo8G2iywitDG5pqVjYIxBq1PKhY5Gqv0bzH+cLm3+4ekh/upLBgXFL9Ff+vUTDBSAHurXmEX75msJYI4MT9XetDZdmBQp7lIGgzIEAlcfC9NuWnmU+i4gGRrjCLcbQv5aiUvlzdvmIFUHpfFG2i6UXpsBJaydhZFwpCWExCkwXUEWX3MGfPeTg1slwFPYCWeM+f9y0jwTDqN1Ydv+m7125NCnLIB52+GwO5VomvARQa3eOrEqjejlVXGYQRmCREXANqdGY3WQS6ryxvHrw==
+ bh=ahVKReFFouxDFbk8HvvleB8Ka9yEDVxmw9ompGhXF5s=;
+ b=L1beIpvj8xTqJ3lJ8ldKH3VBsZYr2yJJaOGzEllUEAiunol2AJ/PU/BRemQfHcovnzOJYijPBWy7bkYEI5tp3OYJP4pl1wEa8qDoT0wD4F/jmk8ZMxJXbgB0F94wZIKuxGfl+D3/osG1tpqiz8L1gfIrOvDWC8aKlgr9gyI7vg5zil9mCW4Vw8WRUJGcdjJ70T8E/Cf2EEQPUUUoYHXUxwf4/Weoh6YLA3pIZ12v+zlnLNBgAR5dEDuX0vCA1ZVuIeM4Lma5ciBAOd5gJbw27dc+yDw9doxWgr/B7+ZdYFGBXEqB4LlLs2+Jx56S5l1yLU8pFdrP6L0fpYWl097WYg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16) by PA2PR04MB10277.eurprd04.prod.outlook.com with HTTP
- via P2P; Tue, 15 Dec 2026 11:49:19 +0000
+ (2603:10a6:20b:78c::16) by AMVPR04MB12675.eurprd04.prod.outlook.com with HTTP
+ via P2P; Tue, 15 Dec 2026 11:50:19 +0000
 Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
  ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
  ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0709.005; Tue, 15 Dec 2026
- 11:49:18 +0000
-Message-ID: <2749805b-5e67-4cab-b78f-d3cdef2e169b@oss.nxp.com>
-Date: Tue, 15 Dec 2026 13:49:15 +0200
+ 11:50:18 +0000
+Message-ID: <6a95c761-9121-4b1c-8390-93ea71f8edfb@oss.nxp.com>
+Date: Tue, 15 Dec 2026 13:50:16 +0200
 User-Agent: Mozilla Thunderbird
 From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 Subject: Re: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
-To: Enric Balletbo i Serra <eballetb@redhat.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>,
- Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, echanude@redhat.com,
- aruizrui@redhat.com, Radu Rendec <radu@rendec.net>, clizzi@redhat.com,
- NXP S32 Linux Team <s32@nxp.com>, linux-kernel@vger.kernel.org,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org,
+To: Thomas Gleixner <tglx@kernel.org>,
+ Ghennadi Procopciuc via B4 Relay
+ <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>,
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
+ clizzi@redhat.com, NXP S32 Linux Team <s32@nxp.com>,
+ linux-kernel@vger.kernel.org, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, eballetb@redhat.com,
  devicetree@vger.kernel.org, imx@lists.linux.dev
 References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
  <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
- <CALE0LRv4YnST=TTzXAe8T4UEpr_byEAuQnhKE75cLPKN2wPYaA@mail.gmail.com>
+ <87ecbohm9o.ffs@fw13>
 Content-Language: en-GB
-In-Reply-To: <CALE0LRv4YnST=TTzXAe8T4UEpr_byEAuQnhKE75cLPKN2wPYaA@mail.gmail.com>
+In-Reply-To: <87ecbohm9o.ffs@fw13>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: AS9PR06CA0055.eurprd06.prod.outlook.com
- (2603:10a6:20b:463::6) To AMBPR04MB021426.eurprd04.prod.outlook.com
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR2P281CA0080.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9a::13) To AMBPR04MB021426.eurprd04.prod.outlook.com
  (2603:10a6:20b:78c::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|PA2PR04MB10277:EE_
+X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|AMVPR04MB12675:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: ae938418-f07d-4b54-89c9-35aed44a32d2
-request-id: b6835bb6-b7d4-4add-b8f5-08df5aa173a0
-X-MS-Office365-Filtering-Correlation-Id: b6835bb6-b7d4-4add-b8f5-08df5aa173a0
+client-request-id: ca629761-f82f-45d0-8834-2765e9bfca27
+request-id: aa7ecf74-2777-4f4c-a4df-08df5aa1978b
+X-MS-Office365-Filtering-Correlation-Id: aa7ecf74-2777-4f4c-a4df-08df5aa1978b
 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
 X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|1800799024|23010399003|366016|7416014|11063799006|4143699003|22082099003|18002099003|56012099006|6133799003|10067099003|261021123027099003|261021121427099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003|261102130727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: vFooW//TniM2NG2MG6CsDwpaPNmGvyEBFkNU++8Mq5JjseqCS3bvgGZcm+GghmEUpWq1q8r6x456V7akiLoCckN/2GsmhirLwq2oLQ4p62bc/4G3Cl2NG4j6YD2umQbLwwUo1bQoSNpIvaW+Qb9AiGZG422fDa3+Lif9lW11z0Nh2A9YonuXRle37eQE0Hh8peN1D0WAdjWCMkSkPkEDdpSavuhJV+Vv7+ibacnmACzaCOzxS/grWRCu2E92y2xBI6wKkhxTY3SaWw+wp7vZ59aUiaI8QTXp5+ifIAPU4AvtorLKxuu4QC+q28i03GCAVp19/bI2kE9zcPL826N3Mzciqq6FwdSnf2IUJsGTeNyqLJPeDx7MSh5pf2nH3dtY2KhzyikjIZhe0haO4/4sKeJWO6BoRFkMr1NUY5IgbDyJhz4SNizvXeQb/Wa8Wx+RcyMkUoRSJaktbrKYCCvUO5739j+Qe5t4Kv676yChYhQ6Y3t0mJMV6Op/EVPz952W8NWUeBI/6Xja4EE2EMySsXEYaMUTFnvT3G/7a9Bu25fZ2lih5E+5udnk1KcSxsVhFnmCWOyCRl8CPjNGdi6rrZi1IE4dKpf+9j8oA24T0cAT9uYCYOWxkFIsChjvAlaztz2kuYRhCNnlQILNuSP6b/kfukh0PsH+oQYhzwNxLIk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(23010399003)(366016)(7416014)(11063799006)(4143699003)(22082099003)(18002099003)(56012099006)(6133799003)(10067099003)(261021123027099003)(261021121427099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003)(261102130727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|19092799006|18002099003|22082099003|10067099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|261102123227099003|261028144727099003|6133799003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: TzIdPsGTO+NSHkSyHNwv+lFrNcoteEvQHsF5ZcfUHvEEjhTIXjLGzUsx6oozhCbnWYL+pr2KVMdq4R5OY/sb01v/TRaGbJSEuJdwmHOH7DaxReo5IFExzJeY+0ltmfD8Pe2qQgR81+yHu/KgN/8Vvck4jeviscn3QobzOSvHlfndVJuJgnjU07bmN//URkKGebK4nGzE8jaS3Lyk/m4jrry8aCfDKUTCFPDZHD0GZ9XD28SghJ2dF/1+of3CnCWrgWIG80yYdaAYFusALY3mkUYEcOiXCHWMteL6k1lsSUKgzIMOERWAUXU1cxDSYZWUvmy6Ods9AYFDKaVKopiqXu3HAhzCrzrJV7pLogaA4POuCn5hCXIV2yXLhrJvdw4DAD1GUmf0T+vmsjtywKPI/rVOC0ooz/jCX3Q/DpKkDh/zgVXy6PyommZe3kqZUuqadS/vMhw2wjqbwddtsXSyQzsA9Qy+OBuNgImVg35wULiGf0m91+8pKF8GM4OtB4JUpyuQvsnrX08o+c+p1mUsg4RuBUel6KVhk9vGF1jmm6SVT79zNmiwbba1K5HRi1cgPRbuL+GKoFw0TPuH/dj1MX94i4Z8GXN/30verz8YCen2lGVHmkynObZpxFjgEvSY
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(261102123227099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MElXZEhHU1RzMThQZWFGc2xDSVNpMzdLQXpIU1kzUUhndVNSK0VsRjVDOVRw?=
- =?utf-8?B?Z0E5WnhQOVYxOGxsVzR0ajZDZkVjYUdWTndlU0tNMlR0c1hnRTY1THo5UDNL?=
- =?utf-8?B?UUEwRWZFT1ZBbWkrb1hrc0lIZklkY0VVeEtOZDdpcTBGYisxZWo2Lys0Q0tv?=
- =?utf-8?B?VmtRZVhLUlo4MnFweHlxT3dLY0xkVWtDTU45RDN5U3JkQk1pOWJoOEM0RmJY?=
- =?utf-8?B?L1pmRitOUTRhbEVFMlNvTlF3YzJyZkxUc0JXM0ZuRkd6Mm15T1pkQi9QendB?=
- =?utf-8?B?a1RBU0JnUkN2QlFsWTZJdHF6alZqTXE0TzJXeS9NL2J4TEpJM1oxMW5Cd1Va?=
- =?utf-8?B?VXMxNUdxdVExSnExV28rUzVhaWNxczhGQnF4aWs4aUtsbURRRU5WREdQQkg5?=
- =?utf-8?B?Y21oLzlvSm1MdmQxVjcvY0dzQTM5STl2Z1h2NkR1dmExbFpQZWdidkhNVzRx?=
- =?utf-8?B?OUtTaXc2VU5qTTZ1UUNMbTA3Q1BmQVI3T0l3aU10OElzcmVuRkk1UmVkY3lI?=
- =?utf-8?B?ZDVxOGtySmd3SUtJaDVwTEJZYUNhRW5RNTBZWXJBY1hiT3FHSUIraTc1eXIx?=
- =?utf-8?B?WFY4TTRxWExjL1Z1UkhJUGhDRnBJdG4rS1dGb3pDMThhaHdDekhZVjMwMmZM?=
- =?utf-8?B?dURtRkVoT1FsdC9BU0xUSjFlMVNuM2IxWUhTWXZ0UndOMm9nVHA3cFdMbCth?=
- =?utf-8?B?Zk1TTEEwSVVLeEd1WmVwd0hsbVBTWStrUTVYRGtodnEra3dIRU9IbWhHbXR0?=
- =?utf-8?B?cXBGSXBIUWk2UlZXd3dxTmZ3UUl4UmxYaCtGbG1HbWlIMUg4UWpvbWErYjhE?=
- =?utf-8?B?RDM2UHZXM28rUzI2Sm9DTFZWVEJodGFxWFUxdzJ1L0N0QzlFMmJva1ljdDEy?=
- =?utf-8?B?TlkxRk5MSUlTd2JNYlhhVXBJSmM3NkUwcmwycDcyTFMrUW95bHIrYUc0TVlQ?=
- =?utf-8?B?UysvaWpySm5sQ2oyUlpBNU5kaVQzVWVWMzZ4dGd3T2VPUWRzbkJhVFNKejdO?=
- =?utf-8?B?VEQrajVLWUJ6czZQOGxVc2VmbFJrbERoTHhOS3NKU0Y3emJqM3ZWejlRQkpj?=
- =?utf-8?B?NCtCcmFuNERlbklBaEpBUHA2OHNxcW1IYnZ6aVRGY24vOHlXUlRKeG05dWdr?=
- =?utf-8?B?bzZhVGZObC9RNWdtMUQzeWpQU0M4K3NtOHpSQXVoYnh6VGhNNFh2Ky9aSG40?=
- =?utf-8?B?TDJBRlpMNjFod0RZM3Nkb1VDNTdpZTRrM1R0QVl1SmZudWhVbkJhY0EyaEtH?=
- =?utf-8?B?ZFlCT0NPczNKRzN3UkNHRkcyaEg3T0NDNzJZWVI2d2RIdSsrV3hJQ2R2VmRF?=
- =?utf-8?B?amU2WWIyZkM0eUs3elNUdjNKQmtWQTFnWmFLZEF0STVNbzFSRWEzUFpEWmtV?=
- =?utf-8?B?ZGtrOGh4aWxQLzZmajdpcmxhbVVyTG5GQllwRkQ2UmxuWEo1eXhtVDNTeTBY?=
- =?utf-8?B?alRaNXgrRkkzTFM4aHN0NGwrWXFqLyt2ZHZXNVZIeWNwTGN3R2tqZjVRbzJB?=
- =?utf-8?B?OXlpRG1JR1gyLyt2amRmVE9ZM3MvZ2FvTVhIOGZJTE82SytzVzBLTW9wS1pW?=
- =?utf-8?B?UzRLRnJEUkxoUnh1eVF0L2xZcjdCaEJPYTFxaWhqRklWYnFvOUtQcFZVWjFX?=
- =?utf-8?B?WTJaN3J5OGxmQWtJQkFVNXlMRXJoOVZTMExtTUMvWlZyeDZGNG1wYjF0UFhq?=
- =?utf-8?B?RWxNdFZFQWRDV0J4V3pEaGo5cElwYmJSRENNUXRPUHZBUEFsY3NkY3hNN2J4?=
- =?utf-8?B?SWlyM2xTczVmaVZxNmE2eUNHaUF6eG1pdThlV216WnBnSitseXVNZ0c3c2Nr?=
- =?utf-8?B?UjVBUm43UHVxYTJtQ0VNbGRBaVVYS2hUKzRjakVQQTZCMk5rcmZBZ0JxR0pO?=
- =?utf-8?B?c2hhYTZYWkx0cUpUZjR4RHpISTZSNkV2cDhBSGVHWkM2czRXSFhlWk83bEth?=
- =?utf-8?B?WEcrQU9Pd1ZYS0Z3aDBMbGhUeGEwZ21mQkdPSDBVSzl3dnJTRkNhQWVWb1hW?=
- =?utf-8?B?UmV6QVZOVUNOd1hMK1hPOWp4LzZtK2IyYnhHSTRaQmhrc2lQMFZDTHQ2dFA4?=
- =?utf-8?B?TzM3UWRDamI1SHpaSlNlTi9UVmRrT05ySTlBV1cyd3dRb1FMK1VZZFh6MXBC?=
- =?utf-8?B?VGU1cElrKzNGNjBIbnAwTmkvTEZCdGZRNlJTZ2VOaUltNmhNZGNsdlFRUHI2?=
- =?utf-8?B?OSt3eEdmUTdoWTRsaHNiRnVxOWc3RlhmTTBnWGc0a2dNQnBZOTZaYnF6dXNZ?=
- =?utf-8?B?NWRDTTRSU1h1eVlrbUFYM041MXU3NDB2Q2QzelU2eXFBU2ZLKzdVdVlOR3BT?=
- =?utf-8?B?N1IxUzlQTkdyVUNmTXc1eUJrVElCVzJKdzM5QVJXWHpoMXgyeFk2RnVvU2R0?=
- =?utf-8?Q?SNkE7JhaV1daTFQ4=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bTI2dXZJeS85aDlDMkl5MnlNaUJrREF6TzB3S0JZY3VabWdTWHVldjRlcDI4?=
+ =?utf-8?B?aHpKYURSWDM2VG1ZU1VkWWNvbUtVZGxVNm85SDZjd05nRnpBclQ0dWlIb0Z4?=
+ =?utf-8?B?WEc1VTJhWndSYzRDOC93MlFzK1o1SmU0b0VWdnNlanRvZ2RFTFY0MUxRSkpm?=
+ =?utf-8?B?WE5YQjNtcFVJTFVMRXlPN3pTaUNDczk1WitpODJ5NnlUUFMwUUVwaTljWGFO?=
+ =?utf-8?B?TGZ2WTlmNFJzWmN3L3RqQk85eUM3dW15SmliUHNMVU45NjFyUDA0NWJ3VWp1?=
+ =?utf-8?B?TnpLK0Zud0VGdWRWeEc4Q0QrdTZSRm9EenZvRDFLdzZaZ291ZkJPUXNlRTBw?=
+ =?utf-8?B?ZWpvbU1wc0hycE5pcTY1akF3Y2JRTjJnRG41YzFtS0xOZDhjVWxVd3VUR2Zr?=
+ =?utf-8?B?SW1tMWEzYU5WeUVMMHVwbjdtSUk5Vi85ODlSVXBicEJ2aHRjR1RXRmZ4SkIw?=
+ =?utf-8?B?RkhHTGZLQjc0ajA4SVhZVzFxT3pLK0Y3ZHcwd0MyN1diS3A3U0JHcVQ4NVBK?=
+ =?utf-8?B?a2xvZWxPQmdsZUkwU0hScm9NY2VEbGlRZ056Qlp0ZUxjSXdXQ3hRM0xJM0Rx?=
+ =?utf-8?B?YWVvN3h5c3hQcDlQNTBEaEtUT0J4MnBMdVREUTMyQjFRZTZ0aS9VQUxXMEtJ?=
+ =?utf-8?B?VWErUlVadEJ6ZWF6dkU1eTJJSVRLY3hhU2gvNExnSHFUeEJEelNyK3VYUk5T?=
+ =?utf-8?B?TEtEVTdqOG92cTMzdTI1OHk3VXhaZHdycjFIenJ2aG9FVHhWQU8rZlAremZj?=
+ =?utf-8?B?VGRCWHlwZElsbmZGL2RFWnFYN0FkVUR5cGhGMzJ1N3RneVBFSDBQdStTZXlo?=
+ =?utf-8?B?Y3d5cFg1b09ScStWNTRhWVp2b2dwQTRjOHZoZlUydTBtdWhDWThqSThOT3B2?=
+ =?utf-8?B?NlZ3TEc3NUdEcFFBZTYxMmROeE9zamhoWEk4ek5vNW0zV1d6RXhrY1VXQ0Jk?=
+ =?utf-8?B?T2RnM0UyMWVyc2NJTFJhNHphTHlyUDY5enhoWm1nSVFnWFd1RzBUWFB2TGdU?=
+ =?utf-8?B?NWZ6eEdYVVd2alpWc3pXaVF1L2VLTTgyYysxTHh4Zldac1drMkVPY0xNREhv?=
+ =?utf-8?B?clN2b3lBdEF4dWNZNE5UV2xyeWQ1bnY3SzFaeElOc3J3QmpyR1BYWE5CT2p6?=
+ =?utf-8?B?WjRoTGgvTWNXU0xYRmdGUy9qdnB4WUNNNmdZajVpUU9iLzhuWHd2YmtoS3c2?=
+ =?utf-8?B?YVNMek01VUdoVUMwNUt2TXJtUHY2c0J3ZFZJZ29KRUptdHRKbXVsYWo0azVk?=
+ =?utf-8?B?TWxTSVZGM3Ewek9SL2pweGk2RlVrVlk1eCswbHhIU0YwWWtldExUU015Rjhx?=
+ =?utf-8?B?SmwyNzRBOHdJUVQwcVVNWFJPMFFNZ2l5U01DZ1ZLdkhkYmVhQkJrNGdUUU1S?=
+ =?utf-8?B?VVhGTGdRdGRlMWZnN2hGaEJNMytXcXZlY3ArY1NqR1BYajBqTnk1RFR3TTl2?=
+ =?utf-8?B?S0YxWENEb1Q4Y0NNVG1RamUyMWsyeklEQkIrdnQ3YTBwb0hVUXE5K2JpWlJQ?=
+ =?utf-8?B?dmxMVlFaMTR6TDROTUtuMVMrRlFlQk83UkNMWTc3OERQN1V3cW1zTmZVVHBD?=
+ =?utf-8?B?b0RiSkdYQjFnd0tGS000amVnY2Zzc3dZb2ZPbUJyU1NJYkFGb0Y1ekdNdzRt?=
+ =?utf-8?B?QUp6T0RTazJseFV0UlE4U1o4dlRGdytqSWFydUVZVkVTcnM0dE5LNEM3VWJq?=
+ =?utf-8?B?WkJIS1NYcDlGS1FNQWNJLzRhZlhTS0dISHRKOFIraDF4RWN6ZVBSL1RneWVu?=
+ =?utf-8?B?eE9qNXBERWIyMEM4RnF3bExwZFNNRCtIMUNQd1daVmRTTXNkUDRWcHJDdzVR?=
+ =?utf-8?B?dzNWYXZEYkM1SDJnWHFGN1ByYjJHMFQwTU55WklSMkJ5cDRFbjMycUg1a2tC?=
+ =?utf-8?B?bG1lK1lOUDR3bDZaNFB4TEdvYjFseHNkNS9QTUhYYUxoTWlBYVVQenJxdUs0?=
+ =?utf-8?B?bTk4emVwVy96bzhQUTRZQUdzMGN5UG0wbUFoMnplcWJKcGtSQ016bjJtZTNP?=
+ =?utf-8?B?SlZMYVlEcjlZQ0ZCYURaY2U1VFdBQkxUTTZMVnRWOE9qMDAyTko4NStrRnE2?=
+ =?utf-8?B?cnljZUtrSExBM0NOL0x0amJ2MkhkNjd3UEJwWE45L2M1MzYzSXZxU2F5L1l5?=
+ =?utf-8?B?a1p0ODlwNmZISE91WHBWSGY4eG1Za21TN1doUkhTRmhMYkFvOG5ZUE1xdVNo?=
+ =?utf-8?B?M1R3OXRRc3czcnBJdjNOcTZNbXVzaytMenBETGRyMzhXWEIwdGVHTUkvY0sy?=
+ =?utf-8?B?cTFFeHFuOG02cEg4QlF1Q1pBTFFFK25CU3E0SDVmaWxkMXBUcVZOV2Q0NUgr?=
+ =?utf-8?B?dFVQUGgwRzUwcWRzYVFaS3RSRSsxbC9RR3dHOU1BVDVnbC9PWThsZHUrdEsz?=
+ =?utf-8?Q?bmWDH8WybeMerg5o=3D?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b6835bb6-b7d4-4add-b8f5-08df5aa173a0
+X-MS-Exchange-CrossTenant-Network-Message-Id: aa7ecf74-2777-4f4c-a4df-08df5aa1978b
 X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:49:18.7179
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:50:18.9613
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BmVPwUqu4r3f055fB8lli1B8o2noGNAcgwWzDOHxetzfTmplLTpueABBxfLKMSM0YXskH5xdvFIvHWYqB/+x4TTRF5SdK8mqd8rkFo8UMJE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR04MB10277
+X-MS-Exchange-CrossTenant-UserPrincipalName: AEwVJ4R3+bju2BlJgCgXsdjdlb8zsPswTaPC9BCIXkKf/NfGgqzdRcNQfoKpzTL/b2Ap72BKk8RBLsvIj0ISi70y/C/gYuuV68NaB4qo9UY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMVPR04MB12675
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_034929_801536_992279FC 
-X-CRM114-Status: GOOD (  15.93  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261215_035023_161063_B85CC7A1 
+X-CRM114-Status: GOOD (  26.99  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,61 +162,177 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/2026 8:00 PM, Enric Balletbo i Serra wrote:
-> Hi Ghennadi,
+On 12/10/2026 11:13 PM, Thomas Gleixner wrote:
+> On Thu, Dec 10 2026 at 13:56, Ghennadi Procopciuc via wrote:
+>> +/* The hwirq numbering shown at the top of the file. */
+>> +static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
+>> +					 irq_hw_number_t hwirq)
 > 
-> Many thanks for your patches.
+> You have 100 characters as I told you before. So please get rid of
+> unnecessary line breaks.
+
+Done, v3 uses the 100 column limit, for the code and the comments.
+
 > 
-> On Thu, Dec 10, 2026 at 12:57 PM Ghennadi Procopciuc via B4 Relay
-> <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org> wrote:
->>
->> From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
->>
->> On S32N79, a hardware erratum prevents the MSI writes of the integrated
->> NETC endpoints from being translated by the GIC ITS. Add a driver that
->> uses the Message Receive Unit (MRU) blocks as the MSI controller for
->> these endpoints instead.
->>
->> The MRU instances are the child nodes of the controller node and form
->> one MSI parent domain. Each vector is the first mailbox of a channel of
->> its own, because the channels sit in separate 64 KiB pages and the IOMMU
->> can then keep PCI functions from writing to each other's mailboxes. The
->> channels are handed out channel index first, so consecutive vectors land
->> on different MRUs and do not share an SPI.
->>
->> The channel interrupts of an MRU are ORed into one SPI, which a chained
->> handler demultiplexes. Per-vector affinity uses the interrupt
->> redirection for demultiplexed interrupts.
->>
->> iommu_dma_prepare_msi() is not exported, so the driver can only be built
->> in.
->>
->> Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-> 
-> Gave the series a read-through and didn't spot any issues, but leaving
-> the formal review to the irqchip maintainers. Tested on S32N79-RDB with
-> ENETC — MRU MSI controller probes successfully and network traffic flows
-> with interrupts delivered through the MRU MSI domain.
-> 
-> Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
+> Not that I care much, but making these tiny helpers static instead of at
+> least static inline encourages certain compilers to keep them out of line.
 > 
 
-Hi Enric,
+Done, the helpers are static inline in v3.
 
-Thanks for testing.
+>> +/*
+>> + * Every vector has a channel of its own, so the interrupt enable of the
+>> + * channel masks the vector. Unlike the mailbox enable, it does not stop the
+> 
+> Confused: Interrupt enable masks the vector?
+> 
 
-I carried your Tested-by on 5/7, 6/7 and 7/7 into v3. I dropped it from
-3/7, because the driver changed after the review: the chained handler
-is replaced with a regular one, requested before the MSI domain is
-published, the status clear is read back before the vector is handled,
-and the probe error path disposes the SPI mapping.
+Bad wording on my side. The MRU channel is masked, not the MSI-X entry
+of the device: the mask clears the interrupt enable bit of the channel.
+The mailbox enable stays set, so a message that arrives while masked is
+kept and raised on unmask. v3 rewords the comment.
+
+>> +static void mru_msi_handler(struct irq_desc *desc)
+>> +{
+>> +	struct mru_frame *frame = irq_desc_get_handler_data(desc);
+>> +	struct irq_chip *chip = irq_desc_get_chip(desc);
+>> +	struct mru_msi *msi = frame->msi;
+>> +	bool pending = false;
+>> +	unsigned int chan;
+>> +
+>> +	chained_irq_enter(chip, desc);
+> 
+> As I said before:  guard_chained_irq()
+> 
+
+v2 kept chained_irq_enter()/exit() because the guard was not in its
+base. v3 drops the chained handler altogether, see below.
+
+> If at all. Carefully read:
+> 
+>     https://lore.kernel.org/lkml/87bj6ti456.ffs@fw13/
+> 
+
+I read it, and the demultiplexing documentation in your setup/teardown
+series [1]. v3 drops the chained handler. The SPI of each MRU is
+requested with request_irq() and IRQF_NO_THREAD from the init() callback
+of the domain, before the domain is published, as the example there
+shows.
+
+[1] https://lore.kernel.org/r/20261211162752.390735087@kernel.org
+
+>> +static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
+>> +			      struct device_node *np)
+>> +{
+>> +	struct device *dev = msi->dev;
+>> +	void __iomem *base;
+>> +	struct resource res;
+> 
+> I gave you a link to the coding style document. 
+> 
+
+Sorry, fixed. I also checked the other functions.
+
+>> +	unsigned int chan;
+>> +	struct clk *clk;
+>> +	int ret;
+>> +
+>> +	frame->irq = of_irq_get(np, 0);
+>> +	if (frame->irq <= 0)
+>> +		return dev_err_probe(dev, frame->irq ?: -ENXIO,
+>> +				     "%pOF: cannot get the interrupt\n", np);
+> 
+> No?
+> 
+
+Right, the bracket rule. In v3 the statement fits on one line. I fixed
+the same pattern in the affinity warning too.
+
+>> +static int mru_msi_create_domain(struct mru_msi *msi)
+>> +{
+>> +	struct irq_domain_info info = {
+>> +		.fwnode		= dev_fwnode(msi->dev),
+>> +		.size		= msi->nvectors,
+>> +		.ops		= &mru_msi_domain_ops,
+>> +		.host_data	= msi,
+>> +	};
+>> +
+>> +	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
+>> +	if (!msi->domain)
+>> +		return dev_err_probe(msi->dev, -ENOMEM,
+>> +				     "failed to create the MSI parent domain\n");
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int mru_msi_probe(struct platform_device *pdev)
+>> +{
+>> +	struct device *dev = &pdev->dev;
+>> +	unsigned int nframes, i = 0;
+>> +	struct mru_msi *msi;
+>> +	int ret;
+>> +
+>> +	nframes = of_get_available_child_count(dev->of_node);
+>> +	if (!nframes)
+>> +		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
+>> +
+>> +	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
+>> +	if (!msi)
+>> +		return -ENOMEM;
+>> +
+>> +	msi->dev = dev;
+>> +	msi->nframes = nframes;
+>> +	msi->nvectors = nframes * MRU_NUM_CHANS;
+>> +
+>> +	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
+>> +	if (!msi->used)
+>> +		return -ENOMEM;
+>> +
+>> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
+>> +		msi->frames[i].index = i;
+>> +		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
+>> +		if (ret)
+>> +			return ret;
+>> +
+>> +		i++;
+>> +	}
+>> +
+>> +	ret = mru_msi_create_domain(msi);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	/* The handlers use the domain, so they are installed last. */
+>> +	for (i = 0; i < nframes; i++) {
+>> +		struct mru_frame *frame = &msi->frames[i];
+>> +		unsigned int cpu;
+>> +
+>> +		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
+>> +						 frame);
+>> +
+>> +		if (IS_ENABLED(CONFIG_SMP)) {
+>> +			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
+>> +			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
+>> +			if (ret)
+>> +				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
+>> +					 i, ret);
+>> +		}
+>> +	}
+> 
+> This ordering is broken. The domain is published and interrupts can be
+> requested and enabled _before_ you establish the demux handler. So an
+> edge interrupt in the underlying frame->interrupt can be lost.
+
+Right. In v3 the SPIs are requested from the init() callback of the
+domain, which runs before the domain is published. At that point every
+channel is reset, with its mailbox and interrupt disabled, so no vector
+can fire until it is allocated and unmasked through the domain.
 
 Regards,
 Ghennadi
