@@ -2,71 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42AB606A680
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D95606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:35:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CQfbnfZK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjozAQCt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XqMZE2FY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ynxB6U2WvQzdva8/0OZ0Hf8BUt2MRmG7RrohaebVj5U=; b=CQfbnfZKG+gtgF
-	PTFYjlBg77x68BQERuHdL6bgZurIYRmkAs4IaNlxDpp+VozLTeDfqDfIACtIrpyjNlVQBa97Yj/0C
-	DODU9lA/rG+gjctEe/ixvW7OZPQYtiWUI+WVMseS+H7hkm498YHBBwpAMfhn9RyooYEMw9ZSv+vmd
-	aPMDogzE0EqzP/s+NklpFMLlzihKRrOL9gQ79c6pshSmfG7tmuaXPJoWQx8vquUMml4puqTbFvgvG
-	dxn5yuA+Ws6tyJX3zq5WJJfoy64aC4edc6Q2wicAA+RpQC+ehmHhsHGRZwD7fyOJ1FOjL2Xann/L7
-	flW8PMLpuwqQsCft3zYQ==;
+	List-Owner; bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=; b=XqMZE2FYBWEXUC
+	47oDbjjnP7tfGy8sfN5j0a7wMfEt0jvcd8miRR3U0aApwPyqh1Qwk5QxgX37idDpu1qNPCcG0uWlQ
+	zqxZ6T+ej77D7s6Od0Gr4zQo/F/wnyQCRfHiT02Lt1s+BCrmxvw6CeRa20F31ZTnGpDied7qqu8ur
+	/qQiQwW6CdptSwss91I3h94yPijpkWlE4Y/X3yPnIH0o1BRct9kJA/eTZ3/tYQgdQ3K1tfnybjrqp
+	/HrJrnOx4eHPgW64SSMnETNdH+4X93bNyIuY054X9mRpPAY1fYPEAw6NjAE1pD/8tZBYVeJ7Cpn/g
+	98mjrHujeUWdJ8gEFK5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmLo-0000000DPNu-3r4M;
-	Wed, 16 Dec 2026 10:35:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdmLq-0000000DPOW-03lW;
+	Wed, 16 Dec 2026 10:35:14 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmLj-0000000DPMO-1o4I
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 10:35:07 +0000
+	id 1xdmLo-0000000DPNj-2NQ2;
+	Wed, 16 Dec 2026 10:35:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DC9CF62744;
-	Wed, 16 Dec 2026 10:35:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8CC01F00936;
-	Wed, 16 Dec 2026 10:35:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C779462751;
+	Wed, 16 Dec 2026 10:35:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABC71F01566;
+	Wed, 16 Dec 2026 10:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417306;
-	bh=ynxB6U2WvQzdva8/0OZ0Hf8BUt2MRmG7RrohaebVj5U=;
+	s=k20260515; t=1797417311;
+	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hjozAQCtrSiI/aL0FiEXq42VPLRfyrA0tXPP2+JYkWLlsaq44X9Ai4NqCqBIpb72Y
-	 Xxxvr1SFHHBrjeEAlrWTca7ihGdBZ481/lNj4T3GbR5IY5RGLEQ+NGbna82P22c6HA
-	 1r35MPackvmVyjJQWqVn4eMNT9qrwa2J7Vid1VPmCwf6AbIs3DN3lCztjnvxYbuWJd
-	 rruyW3lgTkthPUkn/DxkSaegzAaDJ8zdQ6gwwE1U3UiympSMXG+duadwzpPa3+UtDQ
-	 y/kNpI12Hep1vNoRhwpAmHQ5oyWCC4owFiWHo7qvAz3NMhzdFQ1EfdQlI+kifcjXSy
-	 eEsSZ+GY12ezQ==
+	b=iEN3cCayFoLe8j4EVDH2mupiCXTdQ4bMoY0yUUwyRQ87k91RS/1C9PQhqqTLQvQKw
+	 D8MM7/f+/6RSj2loYgX61SmAReNrqK4c9cYj2NHNWvk9abUlCXEXU59egV9vVo+Irh
+	 by4wuiTSuU3cn4dBsnUPjHGRe1YNjEWRs2gtz8VJKd/832vXAyGaIoGVirhSIdpT0/
+	 LPTsX86uD5ysNFnBG5aLvJqTV7mdsGt28u7c2gq7xZ0gDwI+ufAjxLIF0fzmTpzt82
+	 UMDjX1h9DVxPu1MvN7tSW/ozDHMB95ls+W2CzEya6VOeFtUWCAQl+0jNakcQ81nGHN
+	 aL4/D1DVfXGig==
 From: Mark Brown <broonie@kernel.org>
-To: Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Michal Simek <michal.simek@amd.com>, 
- linux-sound@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] ASoC: xilinx: xlnx_spdif: init wait queue before the
- IRQ
-Message-Id: <179735088005.5619.11266010481790353009.b4-ty@b4>
-Date: Tue, 15 Dec 2026 16:08:00 +0000
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Leilk Liu <leilk.liu@mediatek.com>, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+Message-Id: <179735564585.5619.1223643061839135116.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:27:25 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1128; i=broonie@kernel.org;
- h=from:subject:message-id; bh=KVZutgb2qxgxCUx+WDuYjwfsU83NZ5ZueBW9X/A6pOc=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMsOfHPaWczL0VCtqWC63rubOf7ui1jMctpvuPT6Uz
- qetOmNPRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACayKJCRYRqXn5X3D+XTCaJL
- /8icvRdbo8+62Oxf3q/WTY4+b2aYTWD4p6L53yBHXPyr0Q45U1bu27U3i3z/c7t/u88UdlD2C4s
- ODwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=um4j440Fbs71541H+n51yzqj7coc00yW7M3IHoyJ/Xg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMqOl9jM+U2dc3az79GOYzwVe9hPbxDxXhrC1etubn
+ SxPVQjsKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUfzH8r4/8qXA6l/M7e9fx
+ 8ue10QfZPn53/nPiFeuf6ghZBvb4QoY/fIu3l+6/ytVy1IfLNF3/YkF7U32NXZvtVU+dmS+dbm5
+ kAgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -82,22 +83,22 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
 	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 12 Dec 2026 11:42:45 +0800, Yuanfu Xie wrote:
-> ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
+On Sun, 13 Dec 2026 14:03:24 +0530, Venkat Yadlapati wrote:
+> dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
 Thanks!
 
-[1/1] ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
-      https://git.kernel.org/broonie/sound/c/c0381d599a84
+[1/1] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+      https://git.kernel.org/broonie/spi/c/7abc43161585
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
