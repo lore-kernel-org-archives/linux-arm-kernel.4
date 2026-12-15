@@ -2,87 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11CC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 02:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E493606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 02:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XVIk68d6;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=PhhHcL28
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0GEb21qB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0M5yR+BR/zioHAWLG74jDkuUoYMIyWVlmMsf99KJPak=; b=XVIk68d6p8SsaT
-	Kjayph5yCrf9YCh4kD88G/gHHEzLteKK88bpctqhtAAepWoCU6k4ar5b55XULQigsWxTSUQjQA66v
-	yoOVIQfjbSloSPVUAbA7Dhy21HXjwz/t8ECP7bkBbtQfwKm2SlhoDqKuqWFfDQHXCCeFlxHIKYS3J
-	dyctELTfzx9OpW5QcdfVie/hUeIU+6s0LENCaRBXi+g5TgAnCORHrBY7Wi0RgoMLe5kkVtQzSYouG
-	RU02DUF7coAxaQ47RIA9PF3MEFqfJ/O/GCqWdRwfCA+rj9SvjkQWFP4Hi1anxKT3icAZdFKEi08TA
-	jFXe7CpXFY/gCACm34Iw==;
+	List-Owner; bh=PfRADejE/L1mmzJa/QBar5Rh3f8+vwl9HyyLVPZWvTI=; b=0GEb21qBpW85XW
+	3DYJl7M+GierDd+9Lldhft8Sb1JcYmaG/pIH9uBTlHKewDMTJ5u7+47WT8VSBWF5DOcvmah8Z86Xt
+	5UwgCrVL6FNfXel8djpxVodnYg7at+0rk1F/WF4ub1U+j96n09+TUGYaEzhyi6ch41PhTnDdRePrO
+	zE0LjA2xJmlJSHomJp//epObt0A2qO7Ep4V9FlXpR1CCqedFzqXkCAQunDt9sKJG0OIqDMJZRhbLZ
+	0nn6SiUPu7E77s4fl/Rl5h2MAVWduB9vcEqFZguPDhbkwTNY86wVMNUpyz+0oGUMGrTKTGSJNNKlw
+	8w2viWA6RfNFSsSi0SaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIRW-00000009SRX-13kr;
-	Tue, 15 Dec 2026 02:39:06 +0000
-Received: from mail-m17242.xmail.ntesmail.com ([45.195.17.242])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIRO-00000009SOO-2YvD;
-	Tue, 15 Dec 2026 02:39:02 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ede4f7e;
-	Tue, 15 Dec 2026 10:38:52 +0800 (GMT+08:00)
-Message-ID: <2516cbcc-704f-4a18-9787-ae5a38082a8a@rock-chips.com>
-Date: Tue, 15 Dec 2026 10:38:50 +0800
+	id 1xdISl-00000009SqI-17Jn;
+	Tue, 15 Dec 2026 02:40:24 +0000
+Received: from mx.socionext.com ([202.248.49.38])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdISR-00000009ShQ-23sr
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 15 Dec 2026 02:40:16 +0000
+X-CSE-ConnectionGUID: Y3LzNG+VRlS28P7vUkfQog==
+X-CSE-MsgGUID: 21nCrz+WRfygMBFBM8xYdg==
+Received: from unknown (HELO kinkan3-ex.css.socionext.com) ([172.31.9.52])
+  by mx.socionext.com with ESMTP; 15 Dec 2026 11:39:50 +0900
+Received: from mail.mfilter.local (mail-arc02.css.socionext.com [10.213.46.40])
+	by kinkan3-ex.css.socionext.com (Postfix) with ESMTP id 221E42069E4E;
+	Tue, 15 Dec 2026 11:39:50 +0900 (JST)
+Received: from iyokan3.css.socionext.com ([172.31.9.53]) by m-FILTER with ESMTP; Tue, 15 Dec 2026 11:39:50 +0900
+Received: from [10.212.247.167] (unknown [10.212.247.167])
+	by iyokan3.css.socionext.com (Postfix) with ESMTP id 575ED10A09A;
+	Tue, 15 Dec 2026 11:39:49 +0900 (JST)
+Message-ID: <a709d882-e6bf-4d05-be68-f9bef3f3365f@socionext.com>
+Date: Tue, 15 Dec 2026 11:39:52 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
- support
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Andrzej Hajda <andrzej.hajda@intel.com>, kernel@collabora.com,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Robert Foss <rfoss@kernel.org>,
- Igor Paunovic <royalnet026@gmail.com>, Andy Yan <andyshrk@163.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- linux-rockchip@lists.infradead.org, Luca Ceresoli
- <luca.ceresoli@bootlin.com>, devicetree@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Jonas Karlman <jonas@kwiboo.se>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Alexey Charkov <alchark@flipper.net>,
- Damon Ding <damon.ding@rock-chips.com>,
- linux-arm-kernel@lists.infradead.org,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>
-References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
- <20261114-synopsys-dw-dp-improvements-v12-14-d42d3dc5bdd4@collabora.com>
- <20261122152148.GC2881876@killaraus.ideasonboard.com>
- <ax2LoOcb78ToHyfo@saturn>
- <20261213062105.GE2111496@killaraus.ideasonboard.com>
+Subject: Re: [PATCH] irqchip/uniphier-aidet: Use raw spinlock for register
+ update
+To: ShanShanZhang <shanshanzhang711@gmail.com>,
+ Thomas Gleixner <tglx@kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Cc: Radu Rendec <radu@rendec.net>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Rob Herring <robh@kernel.org>, linux-rt-devel@lists.linux.dev,
+ baijiaju1990@gmail.com
+References: <20261213090520.163639-1-shanshanzhang711@gmail.com>
 Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261213062105.GE2111496@killaraus.ideasonboard.com>
-Content-Type: text/plain; charset=UTF-8
+From: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
+In-Reply-To: <20261213090520.163639-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa277912dd803a7kunmbfd290b67983cf
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUgaVhhKQkNLHxgeH0gZGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=PhhHcL28LjZxsjrlOEEzaVG78UTcK5dshig1olUAnrj3OYBtv+Ip2yc+4xHKiX2qz6jtDqpuNi+yfkpwZ0RqA2QWh5KPMXw5oxaqZEkPD5Fqi/ezMFN73TEeVrv86kWdePzvBgCM4k+wNa9U6dt+yEQlB7TDuVkGPQKFJX4N9tA=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=0M5yR+BR/zioHAWLG74jDkuUoYMIyWVlmMsf99KJPak=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_183859_251153_C3D8467D 
-X-CRM114-Status: GOOD (  28.90  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_184003_750128_C75AE856 
+X-CRM114-Status: GOOD (  22.44  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,166 +74,94 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi,
 
-On 12/13/2026 2:21 PM, Laurent Pinchart wrote:
-> Hi Sebastian,
-> 
-> On Sat, Dec 12, 2026 at 07:14:50PM +0100, Sebastian Reichel wrote:
->> On Sun, Nov 22, 2026 at 05:21:48PM +0200, Laurent Pinchart wrote:
->>> On Sat, Nov 14, 2026 at 06:00:47AM +0100, Sebastian Reichel wrote:
->>>> Add runtime PM stubs to the Synopsys DesignWare DisplayPort bridge
->>>> driver. Support is not enabled automatically and must be hooked up
->>>> in the platform specific glue code.
->>>>
->>>> The early bits of the dw_dp_probe function are split into a new
->>>> function called dw_dp_alloc, so that the platform driver can assign
->>>> it before running dw_dp_probe. This is necessary because the runtime
->>>> PM resume/suspend events land at the platform driver and must be
->>>> forwarded to the helper once runtime PM is enabled in the middle
->>>> of the probe function.
->>>>
->>>> Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
->>>> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
->>>> ---
->>>>  drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 207 +++++++++++++++++++++++++-----
->>>>  drivers/gpu/drm/rockchip/dw_dp-rockchip.c |   8 +-
->>>>  include/drm/bridge/dw_dp.h                |   7 +-
->>>>  3 files changed, 187 insertions(+), 35 deletions(-)
->>>>
->>>> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
->>>> index b4eed4d0a520..4d61ca8f0174 100644
->>>> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
->>>> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
->>>> @@ -329,6 +329,9 @@ struct dw_dp {
->>>>  	struct dw_dp_plat_data plat_data;
->>>>  	struct drm_bridge *next_bridge;
->>>>  	u8 pixel_mode;
->>>> +	bool usbc_mode;
->>>> +	bool usbc_hpd;
->>>> +	bool pm_active;
->>>>  
->>>>  	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
->>>>  };
->>>> @@ -1466,6 +1469,11 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
->>>>  	if (WARN_ON(msg->size > 16))
->>>>  		return -E2BIG;
->>>>  
->>>> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
->>>> +	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
->>>> +	if (ret)
->>>> +		return ret;
->>>> +
->>>>  	reinit_completion(&dp->complete);
->>>>  
->>>>  	switch (msg->request & ~DP_AUX_I2C_MOT) {
->>>> @@ -1681,6 +1689,13 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
->>>>  	struct drm_connector_state *conn_state;
->>>>  	int ret;
->>>>  
->>>> +	ret = pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
->>>
->>> What's wrong with the usual pm_runtime_resume_and_get() (which
->>> does not set RPM_TRANSPARENT)?
->>
->> I wrote the bridge layer in a way that it works with or without
->> runtime PM support.
-> 
-> Is it worth the complexity ? Do you expect a need to run this driver on
-> !CONFIG_PM platforms ?
-> 
->> It is only enabled when the platform sets
->> plat_data.autosuspend_delay. The RPM_TRANSPARENT means that the
->> call succeeds when RPM is not enabled instead of failing with
->> -EACCESS.
->>
->> Note that the helpers like PM_RUNTIME_ACQUIRE_AUTOSUSPEND do
->> the same. So RPM_TRANSPARENT is used throughout the driver and
->> not just here.
->>
->>> The pm_active logic seems overly complicated. Runtime PM is
->>> reference-counted, if you need more than get/put, please explain
->>> why.
->>
->> The complexity is due to atomic_enable being void and me not simply
->> ignoring the failed state and running into SErrors as a follow-up.
-> 
-> Have you encountered that ?
-> 
-> If .atomic_enable() being void causes complexity across drivers, then a
-> core change would be a better solution.
-> 
->> See also Dmitry Baryshkov's talk at LPC:
->>
->> https://www.youtube.com/watch?v=5Ell3CpdCr4
->>
+Thanks for the patch.
 
-I just watched this talk, and it seems people want to add some
-new hooks, like atomic_pre_enable/atomic_pre_commit to achieve
-state rollback. I guess Dmitry will try to add them in msm first?
-
-But this obviously needs more discussion. I think it's too big if
-this series includes this. Maybe we can use these methods first
-and migrate once the state rollback mechanism is ready?
-
->>>> +	if (ret) {
->>>> +		dev_err(dp->dev, "runtime PM failure\n");
->>>> +		return;
->>>> +	}
->>>> +	dp->pm_active = true;
->>>> +
->>
->> [...]
->>
->>>> @@ -2208,39 +2283,67 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
->>>>  	dp->rstc = devm_reset_control_get(dev, NULL);
->>>>  	if (IS_ERR(dp->rstc)) {
->>>>  		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n");
->>>> -		return ERR_CAST(dp->rstc);
->>>> +		return PTR_ERR(dp->rstc);
->>>>  	}
->>>>  
->>>>  	dp->irq = platform_get_irq(pdev, 0);
->>>>  	if (dp->irq < 0)
->>>> -		return ERR_PTR(dp->irq);
->>>> +		return dp->irq;
->>>>  
->>>>  	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
->>>>  					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
->>>>  	if (ret)
->>>> -		return ERR_PTR(ret);
->>>> +		return ret;
->>>> +
->>>> +	/*
->>>> +	 * Disable IRQ a second time; this ensures the interrupt is only
->>>> +	 * enabled when the bridge is attached AND runtime PM is enabled.
->>>
->>> I's quite unusual to disable interrupts manually when runtime-suspending
->>> a device. Please explain why this is needed.
->>
->> It ensures there are no issues with spurious interrupts. Running the
->> interrupt handler while the device is runtime suspended is a safe
->> way into an SError. FWIW I don't expect any spurious interrupts to
->> arrive, but it's also not very expensive to handle it in an
->> always-safe manner.
+On 2026/12/13 18:05, ShanShanZhang wrote:
+> The AIDET interrupt chip implements .irq_set_type(). The callback is
+> reached from irq_set_irq_type() via __irq_set_trigger(), or from
+> __setup_irq() while configuring IRQF_TRIGGER_* flags. In both cases the
+> IRQ core holds the raw desc->lock while calling the chip callback.
 > 
-> Please document that somewhere then.
+> uniphier_aidet_irq_set_type() -> uniphier_aidet_detconf_update() ->
+> uniphier_aidet_reg_update() then acquires priv->lock with
+> spin_lock_irqsave(). On PREEMPT_RT, spinlock_t is a sleeping lock, so
+> this is an invalid wait context.
 > 
->>>> +	 * Also register a devm action to restore the correct balance during
->>>> +	 * device removal.
->>>> +	 */
->>>> +	disable_irq(dp->irq);
-> 
+> Protect the DETCONF register update with a raw spinlock. The critical
+> section only performs relaxed MMIO accesses, so it is safe to keep it
+> in atomic context.
 
--- 
-Best, 
-Chaoyi
+The change looks reasonable to me.
+The lock only protects MMIO register updates, so using a raw spinlock should be safe.
+
+Acked-by: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
+
+> 
+> Fixes: 5ed34d3a4387 ("irqchip: Add UniPhier AIDET irqchip driver")
+> 
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+
+Weird blank line will be fixed.
+
+> ---
+>   drivers/irqchip/irq-uniphier-aidet.c | 8 ++++----
+>   1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/irqchip/irq-uniphier-aidet.c
+> b/drivers/irqchip/irq-uniphier-aidet.c
+> index dca3c6003539..a96221a0f23b 100644
+> --- a/drivers/irqchip/irq-uniphier-aidet.c
+> +++ b/drivers/irqchip/irq-uniphier-aidet.c
+> @@ -23,7 +23,7 @@
+>   struct uniphier_aidet_priv {
+>   	struct irq_domain *domain;
+>   	void __iomem *reg_base;
+> -	spinlock_t lock;
+> +	raw_spinlock_t lock;
+>   	u32 saved_vals[UNIPHIER_AIDET_NR_IRQS / 32];
+>   };
+>   
+> @@ -33,12 +33,12 @@ static void uniphier_aidet_reg_update(struct
+> uniphier_aidet_priv *priv,
+>   	unsigned long flags;
+>   	u32 tmp;
+>   
+> -	spin_lock_irqsave(&priv->lock, flags);
+> +	raw_spin_lock_irqsave(&priv->lock, flags);
+>   	tmp = readl_relaxed(priv->reg_base + reg);
+>   	tmp &= ~mask;
+>   	tmp |= mask & val;
+>   	writel_relaxed(tmp, priv->reg_base + reg);
+> -	spin_unlock_irqrestore(&priv->lock, flags);
+> +	raw_spin_unlock_irqrestore(&priv->lock, flags);
+>   }
+>   
+>   static void uniphier_aidet_detconf_update(struct uniphier_aidet_priv
+> *priv,
+> @@ -183,7 +183,7 @@ static int uniphier_aidet_probe(struct platform_device
+> *pdev)
+>   	if (IS_ERR(priv->reg_base))
+>   		return PTR_ERR(priv->reg_base);
+>   
+> -	spin_lock_init(&priv->lock);
+> +	raw_spin_lock_init(&priv->lock);
+>   
+>   	priv->domain = irq_domain_create_hierarchy(
+>   					parent_domain, 0,
+
+Thank you,
+
+---
+Best Regards
+Kunihiko Hayashi
 
