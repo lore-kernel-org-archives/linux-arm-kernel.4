@@ -2,194 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCF1606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 07:55:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B461606A6B7
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 08:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=05hBEvOZ;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=2Dj7bkPK;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=luHi2X4d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5AzTilxp;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sN8RrJaG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Message-ID:Date:In-reply-to:Subject:Cc:To:From:References:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2H2zI6dRcbl65njQWUXMxWNHSnkZWL6UpfdSWs7y5PY=; b=05hBEvOZk295bfiELnK8U5o4Qv
-	xytW+l6wR5d1ay2RCjh4LrMaYMUC3lw4Fai6flW3ewnKX7y4gcSyd27yL0uNnvK0b86JcCDhaU8qR
-	pGYjPBe/ilw2FC5TtKXnQbYeHwwfmUOnKuBV0gaiTOkGmh578NODS742MMy8OqCQWFbJNO7/oOrXX
-	5yVtKQ0tulMXy0zedlKl5jLN1IuiSw0PyWeu2p4820+YkBMkt4JVizdnlP2wGL2K/IjfhNCTvwVBv
-	TvHhkNJkE0Mb3KmocA7jsidcgyKQ8SjJ2G6OeEVFD80RZv6Q5zjVs6D0gGhmiCXC++HAhnQjVHeWl
-	aYwXbSuA==;
+	bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=; b=5AzTilxpvHAb3+NWn0/qicneoo
+	P4Jx+8Im8kg2vNCsvU4JhcgILGv4v6mDeFD2ssoeNwx3DNAbXpL2nZ8nGHIv/RUupC7sTBs64OB3I
+	67JEG1oZXZB0uPA7ptTSjXDNoiSzajQ21KuaHMba0k2Q8H8PmNEGjoAJEGQd0EQU7PsjhOzYz+7F0
+	gfSfbR8ExK6shaYFMT4YtuC1S5kPx1vKT94qQ1rYVJQH4qD72P+bhs2ByCErsZ9kXmzTLFNc6K8TF
+	AjlRrXO0W69SYjn1l7XK7XQztfaM6jidAz3rQthhrMDYa+IGszBzTJisn4rOwnY/8pnhlwSC0h5O7
+	XH5cEWzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdNNB-00000009pyM-3OXx;
-	Tue, 15 Dec 2026 07:54:57 +0000
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
+	id 1xdNSp-00000009qPb-2hXI;
+	Tue, 15 Dec 2026 08:00:47 +0000
+Received: from mail-oo1-xc29.google.com ([2607:f8b0:4864:20::c29])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdNN8-00000009pxb-1BSC
+	id 1xdNSm-00000009qOs-1l5l
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 07:54:56 +0000
-Received: from pps.filterd (m0333521.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3tam31914552;
-	Tue, 15 Dec 2026 07:54:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=corp-2026-11-19; bh=2H2zI6dRcbl65njQWU
-	XMxWNHSnkZWL6UpfdSWs7y5PY=; b=2Dj7bkPKJ3pSvhHx97Tj9u5RNrkRiafpmT
-	dcV0jadnNYbHkjtt16dsyWaZD4eVLL/cqtJfmr6/eWoAx99aLdcOrlggiLHbdnwd
-	gTkNlnkidqQUtnXDX38TVOaDkf49yIMEy2w8ztpu/PMDnDcwAfDh8+BkQPpuk2dy
-	k2qy4dVInqkh6xL8W4ZxcoJmF1+53FVpgh5lOza/dD4V77nH8Z0VJmtNbjQra5C9
-	ZVQ02NKc/SBfGr9O83z1rddGCHKQRdCpUQFVJbI2zhYH1lgv7HPBu2G96YAk8Ysb
-	oBjkA1O5jOev+UZn6OHAfeFh5kdjMVMBlOkYT2bR6HfgvHExBAXw==
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgypu3e9u-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 07:54:09 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF7motx568483;
-	Tue, 15 Dec 2026 07:54:08 GMT
-Received: from sj2pr03cu001.outbound.protection.outlook.com (mail-westusazon11012000.outbound.protection.outlook.com [52.101.43.0])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jjusmsff4-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Tue, 15 Dec 2026 07:54:08 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YYZuIftQZiDirE0VOO+djjUs9fLTYKJZRCC+TIo99K+6eRSkH9zyz6XXW18siQeHU5/fuQN5STkfP7ajLqsi4Q5IQj+WUpu038Qrw4P8tKoLdjcvTp+IdGgon2eHqZO/uc/jtGJWagm9UHedWg18AgxGS08+Y0OXKNXCdHZ/kwvv9az4MTq+sEf9MV4hHbCI7x24lxNVuyalT2KqldZXpt9f7axuQGrYftC6yoJwpmAkEGooEO/zXS+MFTjQcLSlOhFRWruXIsS+GFvJjg9Ml5aL+GWwcj8mHsZfGAu5AWZt7Kh5ypzSBklXw2o3CH5myt9r3BQUvjT5oGJdTGRZyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2H2zI6dRcbl65njQWUXMxWNHSnkZWL6UpfdSWs7y5PY=;
- b=LUG7ABUyGq2Y5DzgZwqfyHPpsKxbqTnahHjvvZs5smOb2ADV3Yi/mRVcYYgdeAZY7p3bdflOkoVOS5OUqDZdd+j8ADZ99pMpDgTd2iTD8bls2cl9E2ift2fzcnZQ/1fSfI3aRHYnCUdW/mjqe9BcxJgtb0IaR+DBruVa0PwQvzNyje9Lxez260GYntIRnpKu7O5+rZ7nPCksKk04Q3DqSMzG83EmkNU1+ngbCni6G+cRJTktc7CQun4OHzxi0bRWcnBBOzxk/7UJRxWFdzlhnBh3E5xclF+DbKKCg0BhBmgPO0vrGM+gC0unPAeGXkwkPT6po2vq6xbGuwm4862smA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+	Tue, 15 Dec 2026 08:00:46 +0000
+Received: by mail-oo1-xc29.google.com with SMTP id 006d021491bc7-71b45386310so316975eaf.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 00:00:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2H2zI6dRcbl65njQWUXMxWNHSnkZWL6UpfdSWs7y5PY=;
- b=luHi2X4dVjBR+KQT2D/HBSMH9729R20tb+xY1MM9Xc+0zFtMPZ3wtRbU0XaRgmGEUBQuymmYyBNVp4KoybsL8mc5uujC042KMw1nqpH4zr7iUkeN83PXSmVzERFWKOym+y22TnhU/k5Lsr5ppKOcdgLmGfnDxzq1CMkBZzMODRI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oracle.com;
-Received: from CO6PR10MB5409.namprd10.prod.outlook.com (2603:10b6:5:357::14)
- by CH3PR10MB6713.namprd10.prod.outlook.com (2603:10b6:610:143::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 07:54:04 +0000
-Received: from CO6PR10MB5409.namprd10.prod.outlook.com
- ([fe80::3c92:21f3:96a:b574]) by CO6PR10MB5409.namprd10.prod.outlook.com
- ([fe80::3c92:21f3:96a:b574%5]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 07:54:03 +0000
-References: <20261116082437.66739-1-ankur.a.arora@oracle.com>
- <20261116082437.66739-11-ankur.a.arora@oracle.com>
- <ax_iz8RG14Qmookt@arm.com>
-User-agent: mu4e 1.4.10; emacs 27.2
-From: Ankur Arora <ankur.a.arora@oracle.com>
-To: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Ankur Arora <ankur.a.arora@oracle.com>, linux-kernel@vger.kernel.org,
-        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-pm@vger.kernel.org, bpf@vger.kernel.org, arnd@arndb.de,
-        will@kernel.org, peterz@infradead.org, akpm@linux-foundation.org,
-        mark.rutland@arm.com, harisokn@amazon.com,
-        sahilchandna@linux.microsoft.com, cl@gentwo.org, ast@kernel.org,
-        rafael@kernel.org, daniel.lezcano@kernel.org, memxor@gmail.com,
-        zhenglifeng1@huawei.com, xueshuai@linux.alibaba.com,
-        rdunlap@infradead.org, david.laight.linux@gmail.com,
-        broonie@kernel.org, boris.ostrovsky@oracle.com, ashok.bhat@arm.com
-Subject: Re: [PATCH v17 10/16] bpf/rqspinlock: Use
- smp_cond_load_acquire_timeout()
-In-reply-to: <ax_iz8RG14Qmookt@arm.com>
-Date: Tue, 15 Dec 2026 00:54:02 -0700
-Message-ID: <87ecbj6kth.fsf@oracle.com>
-Content-Type: text/plain
-X-ClientProxiedBy: MW4PR03CA0060.namprd03.prod.outlook.com
- (2603:10b6:303:8e::35) To CO6PR10MB5409.namprd10.prod.outlook.com
- (2603:10b6:5:357::14)
+        d=gmail.com; s=20260707; t=1797321643; x=1797926443; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
+        b=sN8RrJaGX1CfHoGG6qAo2oiAtjbcccOOdERjWCWJAvqYR22MMxh0Idx9JIMADFshUI
+         YdT2hyzF21HTe0QfpUx1vm7wprDDbw7jeu0RhR7bRv7OcIXgpuJUcTQFYakJ3XKXreEN
+         FdmwqO5pAUn6pasEGFI2NxyC9nF0mKNqGC4VMzzzwftxxKRX27JUxdO+IJB4si9gMtlM
+         qjGLSFPh57GGvz2pgypVY5PFleLnpPlabDRpjOIN1qwLXUbQADDKFTuENXklsFP5fNzs
+         GsOzsi4bqGJrmr9x84C2QimlbEEExOnQzwFyVpBmjE2UONvoe3WMIOPOoq7ZlNO3nDnT
+         lvsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797321643; x=1797926443;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
+        b=a3konxUcPGy2DlWuIbjAqGlajLkzj0fA0AUjzCjFucaBfl+XZww8eSmsOMQbzvdonj
+         fQJE7dHdpFqwu70puikiatsOtfIqZna/0NjW6w7BItfnrNas+LzO7JqQiZ7WyFt9Sz16
+         OGefA1H0irdvfMWnOgXhGQkDF5XCDGetXkTDwJALbfT9iLOSNCatvfQhfQjzMQF9HAuG
+         Xjy/z8DeZaBYg5/4ZaJn0pDPJt0I2vYYWSvgxxzu83tQPcLb7JPxnxr6SnEZ3D9DjpFM
+         kps1OgdwEfJUSE1UVgBKqWNyElEMTz70o/M+HY+WIfR2K0EjdiEtHhtNotB/MU70afpF
+         xtOA==
+X-Forwarded-Encrypted: i=1; AL+hErE0KayXbYvUny094tiM7xDis4Vlt3+6zOj6cs1YkptTrRQ2uL/688GIZZc0U+pp0+bHZem41I6+M5nYpjLbaAyc@lists.infradead.org
+X-Gm-Message-State: APuU4Z/yjnzheZ4lhL+bCJ6cGOpGwlQJQ01+N5CEImrcbzbmI/gfFj6R
+	rSwe50D16kfPWYo6wd/UuoIeXIPInzgQKi7sN+lEuWPPkOIcZDNUo/29
+X-Gm-Gg: AZFdTZfq+cGHIGbohw9ixOmODpR9sWhvhgu1GXQq9Jm0gIAdV5mgSQx7UwVJlIpnQCc
+	p4B/KcMDa42+wQjFsrpPeTwLkcGESq06m60TNhkAdQ2N0+iOzxZyTPjoFAD+n/zYEC10qgDWYpT
+	VBBZj3rHd//F2kPg6OVKHpjqWFv3vmRtuNWS2q9ioxToX5XcbeCpC445isHrfDzahm0ba0rwAzK
+	oCpZvGUOnpXUWxsaUsnew7E0qNKhHT6pIJKYaksQ/3mmhRyALZkyHONbieSJXBPrfxz1aI/qjvy
+	whRoYnxBZ/3SoPgt3VmAleaWb2TNfkDx4A1Ib+9++EyffJ3Wnp8K/F2HD+tWQI6gauoXKXyj15w
+	urZDH4Msa6FtDfgZvpMmJrpTq1ANMIdPdTSGCByQ4vXPDMjdrDgm4BDynqCvBbQYCu8ZMdfgYvw
+	IwyxwGpatj1/SjM8a+3JFUE73CJAtE2Rn50TGj6i/bAYPzrhedZPgaFzIq8AWWlsbnAMR66pZ6U
+	lAUY3EIG06nCYCnBkwJMnHz4Hd8WVcxPY7MoZ7QnYLbqHjAn24wrtF3E1JWb3D7GueNMHE9gQ6S
+	fo0U9XXeoTqmzm7ffAsJg9BGRV8VCrORozlJh7Jstpb3OUC7I2fXD1h+dfeRA34bjAWTBTU2/Y6
+	P5IkNthLhgeOC/fHlJmr5SiSvf40vOX3yBYUfZlr+4lh6r6WoLCGA8jvBP14b6dWWGnNmPHxU12
+	bLY2pI0d0YEy3Tt1O5/HLn0H8Ce2lvi3xmInkcDTKYPxI8ktMce+tMQvSqHUdbJWT8n7XbCFRte
+	SmG
+X-Received: by 2002:a05:6820:e007:b0:71b:911c:9d6c with SMTP id 006d021491bc7-71c623939d9mr6294220eaf.26.1797321642661;
+        Tue, 15 Dec 2026 00:00:42 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa2d0271sm1076671eaf.9.2026.12.15.00.00.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:00:42 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH 00/16] serial: 8250: fix port reuse, runtime PM and DMA
+ handling
+Date: Tue, 15 Dec 2026 01:00:25 -0700
+Message-Id: <20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO6PR10MB5409:EE_|CH3PR10MB6713:EE_
-X-MS-Office365-Filtering-Correlation-Id: fb7b943d-23bc-43d3-bf88-08df5a809628
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|18002099003|22082099003|10067099003|261026121527099003|261009223027099003|261022075727099003|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: U/UL1mso3p/CsoTa2bbvp6/PI1uuRq3CjkN1L4wlJGAhQdR7tcvFLWmBGrlqvg+JflYi8mC1ygrO9aA0jTAPT2ffrqqZZiRpDOT1IwyJsxOFGHSLVxJrz+aE2lKcEiHD3w6jEipMJoJ9n/xWr1l1usGSVDi/jrCvSoM+nE2dGP8h/vzNgIHYiRISh6fGdqm2FWU7BQsnib52gFtyObplh7ITqNtfLoDs3r86HO6zICV8IJZCrUvfxaIcSYkps1qHxbl6uc0yNJc0GuMx8wKqzUZHF2dMvciG6W+vJggtE2bjTttx/ROHG+Wfi8Mxbris2TmEhMZtHlt5A1qFkHlASlaFSE0JdfkfMsbxR9KRJkI4B+SlL8SlJuTSS6hw0aPacHhOOudwqFpjWLqwRjzHrgjYloM83YDKnwLa0uKJHfB1ppQXqhHEgBrpkgIVmOusumtm2dszGgcma5uUMjgjXUAYKTRDbtiwlD6xh5BLHlw93NSzxw/fnk93lkAxe0cDu59Vsf7bB2iZztWp3MT5U08Q/A0Z7xuN3o7LNsdKg884VQcrF1RJhAT9ZmzCuzrcdiktpRNz8y3+MTjk4QiRXpnwrmr2m2Z/ca19LiyyJtykFVrPOmoEfJXHp4y3D679gRHNyznmLeOaPfDCYsQf3bdpanNQj1m0Y1xyi2i/G/Y=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO6PR10MB5409.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(18002099003)(22082099003)(10067099003)(261026121527099003)(261009223027099003)(261022075727099003)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?a5ZGH6DKwSRpyXmIpSBkSg2btxdUEC1FLpSpTALd319hQV5v5RQxFsAlNn2Q?=
- =?us-ascii?Q?yjqQzV6Mr6ZricNh2IQd8Pzd1B+zSEsJ0PfFSMCqnSxxuWJBefG25kw2Spvv?=
- =?us-ascii?Q?Fffp+i2MwcNCqvzSkrXL/kccNAGu5bwXfNZgz+rW48xwFdjd4PDNq6YK9EGD?=
- =?us-ascii?Q?9AcXFs7fzwIYsvKt7rucD8Us9FLCPaPR7GGVcFYNOjek4LxanuKeqQ21m5/a?=
- =?us-ascii?Q?QtqASCPh1fgjm0W7uoKyJ5kck2FZRgUPUbnwxWsvOPT3YCaUdaxQBu1P8pEY?=
- =?us-ascii?Q?hZWvx4pahGvmy4rarKuA+WUEqYfm86D8g6MsyRi+FSYhmRmt0noujn231JPE?=
- =?us-ascii?Q?1ZV0+A0T85xMPY4pA9FJIOwsahbfMlWG+Urx0DwvTn18hRT6HUzYlWxaKASU?=
- =?us-ascii?Q?r2I+WMDCWL9Ipj3HQgp1GNJfyXPjfXnPP+0AX32ocSziG4i3P6pYwNR9KUBp?=
- =?us-ascii?Q?wKEMwwjPlAZuTfGNelCynjbjWstuNAKI10XwPCDDafbQd/zYM3KXFTUwnGeM?=
- =?us-ascii?Q?h82FdyIxkPrEFClCG3bVCXeNVE8lozp5RXqbOWq8RKTVpDWd3VJUeeVNLLdS?=
- =?us-ascii?Q?66OMs5m0FaHVf8fUnSgMa5horNqV9dlabbf1zf22KBXO7Bc+ZvO61A2LJow5?=
- =?us-ascii?Q?TBE1QiYihKbabL+2Pu6cGWnbDiPQiNwSzLQwfcbOq/tgj6QYf19Q934fLj6l?=
- =?us-ascii?Q?GEpCpbhpCmYcgrZNv1Z0jj4bXM+TTnTmCxj2njZLATa3Lboa3KbbstzQzJoa?=
- =?us-ascii?Q?la1qHEZG9V6327kYUDXQ9H8IQbVh0+g1SX/qBNYqPG0lobfhs4MnF8MQA55C?=
- =?us-ascii?Q?KtMnaK/ututH4DQrtcGKtNenzIUEGWOPV/Pj5h9Mz74X7Ut8VIYuT1BHL95E?=
- =?us-ascii?Q?vqLvlJTFexxSxmTZ3FJNdIEhOtmRkvWBPV1SvDg84kah1oCAOt2PjED4wtmV?=
- =?us-ascii?Q?j9KYw4Ngi7xpRzr3A/VnKnqgzwRlD/SzN8m4ox+qW/BQj0Od+UbXOCr6MJuj?=
- =?us-ascii?Q?Jl4Fhrq59H1ZT45KUk3HIW5SZVdCjiRGtYw3vkkxqxk9YZYKOKoDlw9mvfen?=
- =?us-ascii?Q?xfDfbEFih9jstFR9tULRIKf3GOw7F/0GGWpmbkR26RPGz2wPqgcmCM74CCQ+?=
- =?us-ascii?Q?dkMJ4kIK71jD8iuTYVfT7dviZy7LISbh76PkQbJTNCUrwTx6BSJ24X3Ed1oF?=
- =?us-ascii?Q?9zpCd+ql++XadcbfAqzzu+k1QrPw3I+TsiWV4jYued8ilFJEO9KI3preTNjI?=
- =?us-ascii?Q?NqU9dux/iC3KyiVwdeXin625siRaYaorrPAscCcMB2lnbON8MjNQLbc9Oxc0?=
- =?us-ascii?Q?GlVpzihW+yi0Ri1PEMfIQpllovY2yGLJlYHFsaiGWno2LrLtmX78m5KTE4ol?=
- =?us-ascii?Q?ZnQ8K5UCJLBPLjDMy34HHw4YvQnak3pcS/ROCUIe/EVq2z+At/NuHH8jRxe+?=
- =?us-ascii?Q?nbM66iGCxSAvdUK2JwzRdLAS0EMy64TSK4AWHREkSENwBIOi3LyjC6mS96BF?=
- =?us-ascii?Q?K86xbcBEnlDMwwSUIWvNm58Pg9JKkDZEIIt3lOA8KUrg3DYGR3sqYqu/iGQV?=
- =?us-ascii?Q?HztbvTZTQgm8Rjt5XgGtvkfs3SY3qJl8SsUK9kj61bXrE4H6pXn6e0X576Hk?=
- =?us-ascii?Q?i7tz9yfOWJPkF7jLol++ppIA5lxs7NwHkbuntFZ09woljaVbeN2hPeeWuZJC?=
- =?us-ascii?Q?ixj2qihK4R/kH9a+E8GVgCHOe3rINl/hEbMBCEne+WLB8OOVoeNbEPy771j7?=
- =?us-ascii?Q?1DPnh0yY17f/4H019lDU8RO+M+j2S5g=3D?=
-X-Exchange-RoutingPolicyChecked: Msr5j0NKcJcOqEWZbeSSUhxwIBrmiWPlrPKPDDjPMftz0/7TDaGno1IXB0R67DzNqByYxqPBII1BZbINwsyKDixMuz8toFS65m11jHuH7u/zT01rW4WTLBL6EXo19oUFFRtVXgdlS6FXWmh7ByZJnQ1DtgPmf/pyLNw+/QLImZDNgTdEAWc0693HqeARFpOsq46Jo57ToAnKvpY0475fH2BQKImpucwp6//n/6c30vMZnyJTOME2dNGlQOGLGsuhMaaO+isdQLY8SLIaE+D18BHqxu439clZ7vzw8ks6c79nmlZucwkiuZIVrPs3DuU4+nqoNVZgtUD2tdVxX64S0w==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: QnWh8R6/OeDv9QRX5tAHlRi1ClVWLLpzYeK6/hmgSWlGn71967B3ZKSguL9Z+veQn4AgDqVYwzUVK8GW9EAhxqXcMbRHHc26Kt9vYXtQSZbG2jQNbd1jZQ/ik0+FtedLeflf59mVz6h6A8FpSUzSTzPHPQx8xP+RAeUdEcosDVBpZyntdHBgPNph/c3N4Z1RQWkWqPqH4UrNIJHQ+wOC8i+MReDmYRpIy30RGPOTTNOucH8TvAar7GAuO/Cjdp77JsVdULgmz7aCy67w3JXTIc6z/sSzvFWKMTxjZVsth3SKWNAmRUvB1O7BsESJsuMRQBZtUZM+Q0oav5+e6rupuxrWMzMCrTEBRqOK3LYLJT+PtVzt6i3i5dT7f+Pty0iq12cRhu2gQrSyboXkeOcBfWLks8XxyC0JounfWSokW8ZTSB8/HMNExhjPsFor7J/TSufddmCCt7x4CA2F6TJ8UPghw6GuZpbqEKigGzlBdJu3AIJSs7TrASvVGw1qdDAx5Zq+ZxUN08gzbQUeZB8Oj3MNWk2HOfGd6jXdalHyCgw5APz22kqNForWfC5mPgmroJjqHHRp/McBzQUXA3nLpGHID817kI0XeL/k/zbN2UQ=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fb7b943d-23bc-43d3-bf88-08df5a809628
-X-MS-Exchange-CrossTenant-AuthSource: CO6PR10MB5409.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:54:03.6555
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: v5Nnsjt7KsWHcrmYPBovKLWOhIeLnbhEDL8JrL+W7sRISOy5ojZ0hNBH5VI5eJWN0dPLRos60+33QzNE9dVZBsBRp4etpVo90VwaHbk1wNY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR10MB6713
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 suspectscore=0 mlxlogscore=962 mlxscore=0
- malwarescore=0 spamscore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612150031
-X-Proofpoint-ORIG-GUID: T8Ki7DLXKVxkzICJnXzkKZEHtAvNITem
-X-Authority-Analysis: v=2.4 cv=I5fw19gg c=1 sm=1 tr=0 ts=6b20f221 cx=c_pps
- a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
- a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=x0eKOSpe3m1H3M0S9YoZ:22 a=7CQSdrXTAAAA:8 a=Z-u5HuD5-biw5g38nSgA:9
- a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMSBTYWx0ZWRfX0JOolSQW5Ter
- 6IWtcJ0tiWVEiKnaRbo5Wguo/uE2eNBX0fDx9s+Ntt/Kd9DzsMPjgwsnDWC5PFOpKa05yeDq+JP
- mblKmMDz+BG/EDo+VkHPfjBO9izAEndqUr0+6OUaYhvpA/DFggj68kPbl/EHChvow5uNZl2e76J
- ajc/+07i/Fm7WPq0M6/XI/O4OZsF/F5L48Ly4AUoIgI+bY0VP/Q3YhQDkqOkehXQlaXntVuNF51
- CDfkZs+5CAr15KTj8NHkGIQG/mTJ7+XQSwmdjyeA3R6M5sxEF7VHENMCjXVeq/QkXOWtm2Mjrt5
- 3Srj+dej4xGtQAeD0JSHo/eNrQ7I1namRxO4AQBlwD8fPC9GqOz2/T3Y/Ccown9xIEaNv3V7LZN
- jJ14VSO/utFJ9yr5shIzaI+vd6jKEvn6fjAFz2rDJPWcCEBa7yUObfU/0bXAXgYkH/WzcSV0AQQ
- 7/qmjz3Zq7CXWG3HqQQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMSBTYWx0ZWRfX7BR6B8N2Av4a
- EYAhjl/lA7V5ijXWcabuCzWoHNWl6eIJPLgKMUvAD0vNq8GYiWO0IcihThCOMSKWyo/+0PsuMFI
- P74EgqlYhjmPrISCt32CMhvgl3IQ/gD6p8O14KpD3hjVmVBEnO+4
-X-Proofpoint-GUID: T8Ki7DLXKVxkzICJnXzkKZEHtAvNITem
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NQQ6CMBBFr0K6dqiggnAVw6LFoVSgYDslGMLdL
+ eJq8vLf/7Myh1ajY2W0Mouzdno0AZJTxOpWGIWgn4FZek6zJE2u4LwcNMFeEz3c09sZGr2ggzm
+ BIhN5fcllUzTIwsJk8ZeFgUd1cKi/sKZ98m9YfPvwlg6NSeEQyCKWUUs0uZJzpSnu0Brs49EqP
+ nnJXT3wXhu/8CPYHa4sqq7lRJ84YBQuGFyIVdv2BWUsT6zoAAAA
+X-Change-ID: 20261214-submit-serial-8250-fixes-v1-96a7c37bf9fe
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Jisheng Zhang <jszhang@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, stable@vger.kernel.org, 
+ Leo Yu-Chi Liang <leo.liang@sifive.com>, 
+ Raul E Rangel <rrangel@chromium.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
+ "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, Vinod Koul <vkoul@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Ferry Toth <ftoth@exalondelft.nl>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ John Keeping <jkeeping@inmusicbrands.com>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_235454_324689_BF9B4B28 
-X-CRM114-Status: GOOD (  12.84  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261215_000044_490122_F145890F 
+X-CRM114-Status: GOOD (  18.62  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -200,61 +125,227 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series combines eight previously posted 8250 submissions and
+applies directly to tty-next.
 
-Catalin Marinas <catalin.marinas@arm.com> writes:
+Patches 1-5 prevent a reused port from calling the previous driver's
+divisor or RX trigger handlers and fix baud rate changes on busy
+DesignWare UARTs.
 
-> On Mon, Nov 16, 2026 at 02:24:31AM -0600, Ankur Arora wrote:
->> diff --git a/kernel/bpf/rqspinlock.c b/kernel/bpf/rqspinlock.c
->> index 1b249c6f0674..9e8f19afd7b0 100644
->> --- a/kernel/bpf/rqspinlock.c
->> +++ b/kernel/bpf/rqspinlock.c
-> [...]
->> @@ -421,7 +425,9 @@ int __lockfunc resilient_queued_spin_lock_slowpath(rqspinlock_t *lock, u32 val)
->>  	 */
->>  	if (val & _Q_LOCKED_MASK) {
->>  		RES_RESET_TIMEOUT(ts, RES_DEF_TIMEOUT);
->> -		res_smp_cond_load_acquire(&lock->locked, !VAL || RES_CHECK_TIMEOUT(ts, ret, _Q_LOCKED_MASK) < 0);
->> +		smp_cond_load_acquire_timeout(&lock->locked, !VAL,
->> +					      RES_CHECK_TIMEOUT(ts, ret, _Q_LOCKED_MASK),
->> +					      ts.duration);
->>  	}
->>
->>  	if (ret) {
->> @@ -582,8 +588,9 @@ int __lockfunc resilient_queued_spin_lock_slowpath(rqspinlock_t *lock, u32 val)
->>  	 * us.
->>  	 */
->>  	RES_RESET_TIMEOUT(ts, RES_DEF_TIMEOUT * 2);
->> -	val = res_atomic_cond_read_acquire(&lock->val, !(VAL & _Q_LOCKED_PENDING_MASK) ||
->> -					   RES_CHECK_TIMEOUT(ts, ret, _Q_LOCKED_PENDING_MASK) < 0);
->> +	val = atomic_cond_read_acquire_timeout(&lock->val, !(VAL & _Q_LOCKED_PENDING_MASK),
->> +					       RES_CHECK_TIMEOUT(ts, ret, _Q_LOCKED_PENDING_MASK),
->> +					       ts.duration);
->
-> Looking at check_timeout(), it does a check_deadlock_ABBA() every 1ms.
-> With ts.duration a lot higher (0.25s), I think we miss this frequent
-> ABBA check if we ever disable the event stream on arm64. Shall we turn
-> the above into a fixed 1ms timeout, something like:
->
-> 	RES_RESET_TIMEOUT(ts, RES_DEF_TIMEOUT);
-> 	do {
-> 		locked = smp_cond_load_acquire_timeout(&lock->locked, !VAL,
-> 				RES_CHECK_TIMEOUT(ts, ret, _Q_LOCKED_MASK),
-> 				NSEC_PER_MSEC);
-> 	} while (!ret && locked);
->
-> (similarly for atomic_cond_*; completely untested)
+Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
+account for dropped input and fall back to PIO if DMA setup fails.
 
-Yeah something like this is a good idea. Let me rework this on these
-lines and send an updated patch.
+Patches 9-10 program the Renesas RZ/N1 UART with the length of the
+current DMA block, including when the transmit buffer wraps.
 
-Thanks
---
-ankur
+Patch 11 accounts for completed transfers and stops DMA callbacks
+from restarting a closing port. Patch 12 lets serial core shut down
+OMAP ports on removal so shutdown cannot race the first open.
+
+Patches 13-15 keep software RS-485 direction changes in sync with
+the transmitter across timer expiry, DMA flushes and live changes
+to the port configuration.
+
+Patch 16 blocks late TX starts during shutdown, honors the RS-485
+post-send delay and releases the transmit runtime PM reference.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes since the separate submissions:
+- Clear stale divisor callbacks on removal and direct replacement.
+- Pick up Leo's Tested-by for the DesignWare divisor fix. Try DLAB
+  first on fractional ports, retry the full update on BUSY and
+  preserve the console's interrupt mask.
+- Split RX trigger cleanup on removal from replacement on registration.
+- Keep a full aligned RZ/N1 buffer in one DMA block and synchronize
+  the buffer and arm the UART before submitting the descriptor.
+- Account for completed TX DMA blocks during shutdown on both generic
+  8250 and OMAP so resume does not retransmit them. Preserve RX data
+  from completed transfers and paused timeout flushes, and serialize
+  the final OMAP RX flush with its callback. Let an in-flight MediaTek
+  RX callback finish copying data without submitting another transfer.
+- Separate OMAP removal, RS-485 timer expiry, DMA flushes and live
+  configuration changes from the TX runtime PM fix.
+- Mask THRI and clear pending DMA retries when blocking TX at shutdown.
+  Honor the RS-485 post-send delay even when shutdown precedes the
+  final TX interrupt. Keep the original deadline if already armed.
+- Consume the RS-485 start timer before synchronous TX and ignore
+  stale callbacks when either timer has been rearmed.
+
+Previous submissions and their revision histories:
+
+1. DesignWare fractional divisor (v5)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dw-divisor-v1-v5-1-722389dea6aa@gmail.com/
+
+Changes in v5:
+- Rebase on current tty-next for resubmission.
+- Add Andy's Reviewed-by.
+- Link to v4: https://patch.msgid.link/20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com
+
+Changes in v4:
+- Leave fractional-divisor calculator selection in dwlib, removing the
+  platform driver's DLF capability check and getter assignment.
+- Preserve dwlib's existing getter callback through a static wrapper
+  around the shared calculator, as requested by Andy.
+- Link to v3: https://patch.msgid.link/20261026-submit-serial-8250-dw-divisor-v1-v3-1-7dbd194e1f38@gmail.com
+
+Changes in v3:
+- Move the fractional-divisor support check into the shared DLF setter,
+  allowing the BUSY-safe platform setter to call it directly, as requested
+  by Ilpo.
+- Rebase onto current tty-next.
+- Link to v2: https://lore.kernel.org/r/20261024-submit-serial-8250-dw-divisor-v1-v2-1-032ca5338359@gmail.com
+
+Changes in v2:
+- Share the fractional-divisor calculation and DLF write through exported
+  dwlib helpers, and use them in the platform driver as requested by Andy.
+- Select the fractional calculator only when DLF is implemented, preserving
+  the existing core calculation for integer-only ports.
+- Link to v1: https://lore.kernel.org/r/20261023-submit-serial-8250-dw-divisor-v1-v1-1-f452d4bb1b1f@gmail.com
+
+Previously included in the DMA cancellation series v4:
+https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
+
+Changes in DMA cancellation v4:
+- Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
+  discovery, writing DLF and DLL/DLH only after confirming DLAB.
+- Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
+
+2-3. RX trigger callbacks (v3)
+https://lore.kernel.org/r/20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com/
+
+Changes in v3:
+- Rebase on tty-next after c7f84eab214a, keeping its GPIO cleanup
+  before clearing the RX trigger callbacks.
+- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-rxtrig-lifetime-v1-v2-1-86264f63cefa@gmail.com
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Explain why access through sysfs does not require an open port.
+- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-rxtrig-lifetime-v1-v1-1-731b78d5003d@gmail.com
+
+4. Intel MID receive timeout (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com/
+
+Previously included in the DMA cancellation series v4:
+https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
+---
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-mid-rx-lock-v1-v1-1-2b9afdf869d7@gmail.com
+
+5. RX DMA accounting (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-rx-accounting-v1-v1-1-c11795914ab4@gmail.com
+
+6. DMA channel configuration (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-config-errors-v1-v2-1-fbfbd59a41bc@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-config-errors-v1-v1-1-c067587d1ef2@gmail.com
+
+7-8. TX DMA length and flow control (v5)
+https://lore.kernel.org/r/20261213-submit-serial-8250-dma-tx-length-v1-v5-0-954aa7c4fabf@gmail.com/
+
+Changes in v5:
+- Point patch 2’s Fixes tag at the change that first submitted both FIFO
+  segments in one TX DMA descriptor.
+- Link to v4: https://patch.msgid.link/20261210-submit-serial-8250-dma-tx-length-v1-v4-0-e955a693166c@gmail.com
+
+Changes in v4:
+- Keep the reviewed length-ordering fix as patch 1.
+- Limit peripheral-controlled TX to one contiguous block per handshake.
+- Link to v3: https://patch.msgid.link/20261204-submit-serial-8250-dma-tx-length-v1-v3-1-7a6250992bd6@gmail.com
+
+Changes in v3:
+- Rebase on current tty-next for resubmission.
+- Add Miquel's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261023-submit-serial-8250-dma-tx-length-v1-v2-1-c3106ef4d2df@gmail.com
+
+Changes in v2:
+- Correct the Fixes tag to the kfifo conversion, as pointed out by
+  Miquel Raynal.
+- Add Cc: stable@vger.kernel.org.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-dma-tx-length-v1-v1-1-18cecc89a099@gmail.com
+
+9. DMA shutdown (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-shutdown-v1-v2-1-ebc7ee4852f1@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-shutdown-v1-v1-1-3d3ce383c614@gmail.com
+
+10. TX runtime PM (v4)
+https://lore.kernel.org/r/20261213-submit-serial-8250-tx-pm-shutdown-v1-v4-1-5047034d69be@gmail.com/
+
+Changes in v4:
+- Restore the RS-485 idle direction after masking IRQs and releasing DMA,
+  before the final FIFO reset.
+- Stop late TX interrupts and DMA callbacks from refilling the transmitter.
+- Link to v3: https://patch.msgid.link/20261210-submit-serial-8250-tx-pm-shutdown-v1-v3-1-4b7771301ee2@gmail.com
+
+Changes in v3:
+- Drain software RS-485 timers before generic or OMAP shutdown.
+- Serialize the final TX PM put with CTS changes and allow TX on reopen.
+- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-tx-pm-shutdown-v1-v2-1-f32936284ef7@gmail.com
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-tx-pm-shutdown-v1-v1-1-0e894afa3bb8@gmail.com
+
+---
+James Hilliard (16):
+      serial: 8250: clear divisor callbacks when removing a port
+      serial: 8250: replace both divisor callbacks on registration
+      serial: 8250_dw: preserve BUSY-safe fractional divisor programming
+      serial: 8250: clear RX trigger callbacks when removing a port
+      serial: 8250: replace both RX trigger callbacks on registration
+      serial: 8250_mid: lock RX DMA timeout flushing
+      serial: 8250: account for partial receive DMA delivery to TTY
+      serial: 8250: check DMA channel configuration errors
+      serial: 8250: calculate TX length before preparing DMA flow control
+      serial: 8250: limit peripheral-controlled TX DMA to one block
+      serial: 8250: prevent DMA callbacks from restarting a closing port
+      serial: 8250_omap: let serial core shut down the port on removal
+      serial: 8250: ignore stale RS-485 timer expiries
+      serial: 8250: keep RS-485 direction through TX DMA completion and flush
+      serial: 8250: serialize live RS-485 changes with transmission
+      serial: 8250: release the transmit PM reference on shutdown
+
+ drivers/tty/serial/8250/8250.h       |  75 ++++++++++-
+ drivers/tty/serial/8250/8250_core.c  |  26 ++--
+ drivers/tty/serial/8250/8250_dma.c   | 101 ++++++++++----
+ drivers/tty/serial/8250/8250_dw.c    |  98 +++++++++-----
+ drivers/tty/serial/8250/8250_dwlib.c |  13 +-
+ drivers/tty/serial/8250/8250_dwlib.h |   1 +
+ drivers/tty/serial/8250/8250_mid.c   |   6 +-
+ drivers/tty/serial/8250/8250_mtk.c   |   3 +-
+ drivers/tty/serial/8250/8250_omap.c  | 112 ++++++++++------
+ drivers/tty/serial/8250/8250_port.c  | 249 ++++++++++++++++++++++++++++-------
+ drivers/tty/serial/serial_core.c     |  72 +++++++---
+ include/linux/serial_8250.h          |   1 +
+ include/linux/serial_core.h          |   4 +
+ 13 files changed, 580 insertions(+), 181 deletions(-)
+---
+base-commit: c1bfad76b83cd66f588688f3bed274c497bd9677
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261214-submit-serial-8250-fixes-v1-96a7c37bf9fe
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
 
