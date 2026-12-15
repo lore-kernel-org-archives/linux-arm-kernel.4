@@ -2,137 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FACE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 19:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EAB606A698
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 19:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y0xnG0zK;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wjIkqliz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NC9t//+8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm++1jvf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cHqxwFWGgW4iJ2wnBjb6ICTDK2skTc6Wlh9baVU0/SU=; b=y0xnG0zKg0b6I/xZrqG0p0HWYO
-	GUSfGUrhm8TyGIp2NiCXszUi//0oYNhnEAmAt4nCO9HO47/hWK7lkEWs+DZqQZZ9sUcb+FOPzQJqu
-	CBGEza5zM52fnItD1P7708uJudVeE1tmunNa0KIDgKGLHka2vi/5k+dAca2X8j/rGumF7hqpgk9g7
-	zNbVN5QLZLI0/qL55yPepk9sfLB5ARik99UlX8lCT1fNICPHXKSLYQ5dBIvQnlJRGRUo8/Jj2l7jS
-	x0BJa18GhaifyKfnFvgizIH8ZuwhwqNiubDmmi/UfqdU9wA9d7zX5wPYo5LCwWK8XUO4WO1piKrln
-	yQ10isAg==;
+	bh=JAsIRM/MnMc/Ji0NZiZEFJsohfX0C1lSS1T41YGZW8E=; b=NC9t//+8OxtDxHKZapWaTHZZnz
+	Xl2cLc2IZFu2VCeEHXljdxrRR26j/bnOO2jNZ7I1rNNwS53XRABvlXjmZBbfFLbx46n92wf0vgqgm
+	9i4M+/kuqeuqt830XNGpYyyB9caeOR3mpX5quG52x+59x0CKJGbyMBfcfyeUbxDkrh/UWgKOE8YSI
+	FDiOPGpEpvxpHrWThbamGe5ykmScBMoBc5j7s3HdTx8Uu+kb/G+JBOz8WKeQ560OXe/TDlTFFmpeN
+	aXQQZHkNmUr/X4ifUBenrjSwh7vXGPq1aixDnRoWbGTRo2ot4Y3UsgLNBeFgYt2fKrTf345ckaeSo
+	04m2xzgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdY3c-0000000BRd7-46GW;
-	Tue, 15 Dec 2026 19:19:28 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xdY6B-0000000BRr4-1eMb;
+	Tue, 15 Dec 2026 19:22:07 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdY3Y-0000000BRbl-2iyQ;
-	Tue, 15 Dec 2026 19:19:26 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LdtmV43Mwh7wKUj3+dbgcIDWoEvqS3RgJGFfAhokP1ZntxCYaCOxctj/yMLCIVoR1DZxwtbs4MamyiKlxOGWJSVJqf5tyBq2De/XrGQ8Fs1yvgg/mtQwwhU1xlqa5MzvIIpLUQk/QZu4M+u8W1lgkt9phK94MiP+z6eCVFubpGDIu8SvlKN6qJ0ZExuCG2YuWSYN2flFuZQoq0TkqLlqEC11Y02KaeNTxpejuJbzagO9XkmKcF0slGLFhYJcTXKtsF/lZ0teSW9i8wdpKcSGXninS70s7b7H7QI6KwcRBKAA61/QvKZT8hWw2PXvHKnQOt7Mf6sCB41TbDAekPQCyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cHqxwFWGgW4iJ2wnBjb6ICTDK2skTc6Wlh9baVU0/SU=;
- b=KvpuBEei/fEseCyfL5i3jlwL4spQ/547snZItp7T+ndzTBCW0Yk4PcUjtKIbhpMzEJ5APbPhkrB2q93fyPCFaI4mmmAiO014GMv7ERz5xp2tdX0jDDgZPHeWhPM/qDMYyjeyIhRx2XPiLYtESzEnZQNtmGcMIJkw7t6VAumTyAySOu5rfoVXf+t2UCCtBy36+KmMnfjnngRwKOcHPlBXiC7XbtJcka+mJmCoXkuLtngE+LZrzK8tYMlD6Z+0RNti1SlkIkbq26XpSwR1iNS1G6qIJLgs1BGnmNcCvlG6MdY/ZAz9wYLmXw6oKG9I5h9kn+eeRUeTSImLR3dJDnlF4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cHqxwFWGgW4iJ2wnBjb6ICTDK2skTc6Wlh9baVU0/SU=;
- b=wjIkqlizJWc3XjaHP8oGT6VkIjrWJvQmcp4SgswRMp5CSx+FidfXW1yDDWxWizrfr5Vob8mJF37UKmgJyN6dRUKZUtX6SMMijWE0eLV/f12V/rDmBADl1bLD9XvhwVpLOguli2q3LvRhE/GMUk1RLTCBV4Pe4+RUHQytUwxL631BLwJ5iRoYL7fj+O40Njva57mmADZd/+mV/NsxXqbfxg2hXMeit1aYIi+xfu0F6GM+GdvChpmjj9KVgIRhDKmzE8YxeIPT/aRiVB12gbku+1jNUOIWXr/4DCJuKXSmsUhy+farYkgr/3vHVSYvVqmOi8XRppikmMn+V+2w5YluvQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU6PR04MB11205.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 19:19:19 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 19:19:19 +0000
-Date: Tue, 15 Dec 2026 14:19:12 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: vkoul@kernel.org, Frank.Li@kernel.org, florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com, ray.jui@broadcom.com,
-	scott.branden@broadcom.com, daniel@zonque.org,
-	haojian.zhuang@gmail.com, robert.jarzmik@free.fr,
-	amelie.delaunay@foss.st.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, dmaengine@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: Re: [PATCH 1/3] dmaengine: bcm2835: Unregister the OF DMA controller
- on teardown
-Message-ID: <ayGSsJYws9R2aNOY@lizhi-Precision-Tower-5810>
-References: <20261210115256.122293-1-202300460064@mail.sdu.edu.cn>
- <20261210115256.122293-2-202300460064@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210115256.122293-2-202300460064@mail.sdu.edu.cn>
-X-ClientProxiedBy: CPH1EPF0000054C.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::657) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	id 1xdY6A-0000000BRqg-1unn;
+	Tue, 15 Dec 2026 19:22:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 27D1341A4C;
+	Tue, 15 Dec 2026 19:22:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797362526;
+	b=xsRC/YFPP+IfebFdQ1vQe+cD6jqzMcKulxdbMOpd3xvO/WT0CNnUJlJXA/rzKmfJCQdA
+	 sm0dR0jCLEAEJBMNCrSPy68Xkf8Q77ulFczPHBjGaETjf2HrSUosomuSBX9ST97msPQg0
+	 H8p7/OCsUulSW08uW9SooSoxplhuTSzoD864gYd/fqnD0LwtoOJSUPLbQFvdnombAlUcz
+	 cE7AU82IbxYxt9UYfvugoI4Dt/yH9OevTIaoBKhxvDQ9rJpPFejozXM1HPDb88mkVe+gk
+	 3sjxopfPsVeVvv7XJj+WkMKAQu4UZu/2Rh+wcbOfVU66ExfMrBaTRmu/SEwqEglylBA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797362526;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=JAsIRM/MnMc/Ji0NZiZEFJsohfX0C1lSS1T41YGZW8E=;
+	b=ieCNcWB7YD+UIV7Cg9qSsyLLjDo42k1hWjYBS83CtH15ace428ohU1TAvKDXHZveK1Nl
+	 FhMXR6sKT0BYhR9Ov1iQF1lZ0Ynq0kNq6iwfLA0f2yBL6TJnAhnv790Di3NHPLWpEZJNA
+	 VkoShWa/XCR7Int6PnQbuguR7+QfPVLG4Nt60oa3vZU9NwsywimoB/ypY00N03LLdFimI
+	 2CD/ciXy6SFCNU5nG0/6OHAdzbAUUG9g+Iq23k5wacj6KZrHB99ORg1+GaI5mpm61ZRxZ
+	 vdiVXswPbTo/qIbsV/5waeAG3OvBErsh1VV4VMW+8lsVdMPpMgManMqaJ7Oe9zzIEsQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 91D2C1F00936;
+	Tue, 15 Dec 2026 19:22:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797362526;
+	bh=JAsIRM/MnMc/Ji0NZiZEFJsohfX0C1lSS1T41YGZW8E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dm++1jvfCXBnUNFvKHryUmw6lJVwUTbfIUAYYRFbrvsVCH8duE6i5dDrnESFD0ido
+	 vJQ7XEpsKfgylt0sAOMEmrJx9E+Kmm9vP49EYb0beEvXituwownEKE8/1PslQFTJGu
+	 RSf9+aDWRBCN96yFAZD5i2yDFTZU6EF/BtMc+ElfFQGzHBBE90NuUHLDdvVMEYWLke
+	 bfhf5FiVEnInppFeTvD8CkyQmfykh5MhxZfanu2Ymi26M9pZuXHJFidVJvc+76NDj7
+	 TVWRKhAcwvRGIqwZXTU56l8UEWoBkJw4QkJ9Aq9f+jwX6Vb4pbeCE8MzfqGBBtrfyB
+	 Pr1YtPI330Psg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1F3AA5430F;
+	Tue, 15 Dec 2026 19:22:05 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH v2 0/4] Fix the USB hub description on Kobol Helios64
+Date: Tue, 15 Dec 2026 19:21:58 +0000
+Message-Id: <20261215-h64-usb-fault-leds-v2-0-2ec9f8eb7b14@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU6PR04MB11205:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 8cebfd5c-b542-4d73-a28d-f66fa37956b8
-request-id: 07ec7463-f842-447a-0c47-08df5ae0513c
-X-MS-Office365-Filtering-Correlation-Id: 07ec7463-f842-447a-0c47-08df5ae0513c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|1800799024|366016|7416014|376014|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261021123027099003|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261022075727099003|261026140227099003|10067099003|41080700001;
-X-Microsoft-Antispam-Message-Info: iz1X2LTIW+BEOm36oXnNgohj+ESIS4B5d3NXBPzRky8DF7k9Tl9/KdMjnEj92Hj2qGO5jUoo7W7vi4VJQZ8atK7MroHD2wWhf486yv04fv65pc0MBIeTTP1jqEvNtksu2sj06lhLEttb3MtK/gwL0V+zN+YkHMh5NgI79oRvF9oBlF74rgWCIVSmLmTX5skgkKDzEieMQLzSGQjA4oarfWT9rndBjc98mvWmw2H1cqSYXiX1jQKyvxcbCwK4RWCa6Stp4mB4qMcP8VDVcR5FMbxDCME5WoOCeWyihAnCPmDcHpGf77mptsUiy77HPFEc53qhyYiVkS5aqQ4J0q2i3Z2Wd2ckNM29g1Kzq1Pe4O9QoftLoqZXKcHiJrkMpkiYcfhfem0eqf31VdBCdkvsiNZFfNlkki+zRpOOxpfrbbG/Tlw1/ISqCF4DuaJOLmVpV7gzEeO82NQV9bTOm1W9UI+0zuJhWIPR06SnX83FDGYmEQM/+20Nw6cmLWF+1l204/mBLzKa4CinsnlqyBl07BTXqB3foqLYESEewEkqB3/eNc2hY0LfvsLNI9bjIUmP6I8dOr79rsCA2yDhvbObH6HlF+JD2Jwz2RlwWflZH0BdAUxjeNg1pOQqYIrGbSH8+NBr86Or56EnxxwQ56lPa30WsVj7q+f5jQkzImSvmsULgmjSZcAZPNNe6LtCzbQAacdmM+RcaomW21B4dMDbKMkQp+Kxv53PKn7kjs+oFnk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261021123027099003)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261022075727099003)(261026140227099003)(10067099003)(41080700001);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?CMNEqjzsNFrIMBUfug/VKzw7OCU5zAcICrRapDGGN4IV4vuCjpzOuaHmHK79?=
- =?us-ascii?Q?ghPcF2dLI7s4RiK0eZmlXrwJBS3sxsmqrowgvzLIC1A087mANI8IZZlSfdSo?=
- =?us-ascii?Q?qUHMJe18WYqFRgMrVPP31CL268j/gQW0oDVQF/pRglUuPH7+mh52NKLumEp2?=
- =?us-ascii?Q?CgGBlxrx3TN55KqhNB7xrYMUmQXR6SChZExUTUT0IDJwCic+lL02bDKHWME8?=
- =?us-ascii?Q?Y+YZLmM3tV8Gb28pRlWfLMV350YqUaMScj2llvwz9+FnscTN1JJg81D+IEcO?=
- =?us-ascii?Q?c84RvA+6D8wr8RJKC9qqEm8IoVxmBV+L0AAjOqPBDYyTEXK/H3rNqX9zIT57?=
- =?us-ascii?Q?+39PfHYdk53w2Cm3/uibch/UT+Io5CW0J4p6Xr8OxAvtzXdpXM1q+JnPi+aM?=
- =?us-ascii?Q?Jr/0hOilMmnNRMiPrKTCMxMF7peYl46DmkNIAd6gAwR4E+iXXr5rGRfzNu+v?=
- =?us-ascii?Q?pOaxjgmGgtmZsUkzsccZgcFmw8WBwjQn7YLcfuMmwjVXwKcerzaSnlPmkDu0?=
- =?us-ascii?Q?SrXQqUc65Q/lqIB8o11eik+5F3+vWOSIIzNzwz5X3nOJRN8RoDFLOdgpIAGs?=
- =?us-ascii?Q?82nn0fuSHkc0QL80s0LTBpabpGDetoXmlxGB1bQ23ey5cmOOTamavZWf7InA?=
- =?us-ascii?Q?v5bXuJ9TtxnSvZfxfTjUx9hXvecbsw/YN0O8pcjsLmuo54k2vC424MAxKspU?=
- =?us-ascii?Q?MtaAIYX3urU6FADNdRhGsGRTKrX06wnGobwIx3Su/B+zZBBhz7cB5UicKAP6?=
- =?us-ascii?Q?AvhkoHz5A3ujD91j6OfyiuITeX63s3Hy+QM4p9fet1bsc0ihsNszHGusvsQt?=
- =?us-ascii?Q?OTN0beUu0dDdij+UsxS1IZhQcbD8iMXUNamiLC+YMzvaxRthxb4jyu/VLh8T?=
- =?us-ascii?Q?QShxDNPTd/p1A+zZDuTADK5XQXbLBejMtJosTZczyAXXK/MmT3xewOiYoVbR?=
- =?us-ascii?Q?8Yj2evyucPCGVweGUbifjQA3zgtlRuaWDCGwEBVIFNlWNWoYT5VH+KgEJjFa?=
- =?us-ascii?Q?N586JXDCRYFDMsNCdldWtjh/8IJ8HiXkSuHLx1NGxm5F4zsZ2eyV/Hp8uftk?=
- =?us-ascii?Q?8eoFc3+MU+A1ykylVCsjWsgpP5EOZrUF4JxMet/gwear3leXiLzfU9hJBxlj?=
- =?us-ascii?Q?bNsI8ewpAG/TEadCsYlhugj8LTNU1eRCYC0pnemASEvB52USQPG1cacG4a5h?=
- =?us-ascii?Q?GMUn4TnrZVswGxH/nAmk18ZtDT37KlINFRPjUAPaDtjefRZ+/wdIdCRJEL/q?=
- =?us-ascii?Q?zPjJ6RMtnPrGm217/xAy9B460XjE36ylvGxPqGq/DjtetFx8cPRK238q49rz?=
- =?us-ascii?Q?gxKggHtnbppiD9mMrlVtRIJ0oSR6PHLEUiBxvhiMIfiZkCR9oR4AlgH6FCni?=
- =?us-ascii?Q?11xTUXHge4g0ExwUYTeIKOh7uusRsNCpf6dBF5IYZkox0F4dUrF7/KLNM+aF?=
- =?us-ascii?Q?amElWselU23Bs6XiMi44N0PUeVelkCLYdoPxnyy70z6Bsfj0hVzjkV3idYl9?=
- =?us-ascii?Q?BRmuRX5MfNUBwbZmDiU0PIauQgJWAt6OS1jhYe3qiA77bXF02wy2wqIKBkIw?=
- =?us-ascii?Q?0qMO1qbX3IUNsSXsNh7jYCsHsIgbnr9jpMOXCLzt39q1LWOgDlrI4S5gs8Rn?=
- =?us-ascii?Q?nVjh5IiwvOLA+X1h0ONJhZAYh1EDyayAvaxvLOL65CkiECihh4oIHBUznzrG?=
- =?us-ascii?Q?g3LTeewZHCOvBlCsspaPDhq32u3x8h9XlJRlogW/FIjWxYF5OmRY/BdAPGV3?=
- =?us-ascii?Q?dedBt+6jzWB3FTuIGPdawzRUynotgQzjW9Vetphh1o6gtCFdEKFg?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07ec7463-f842-447a-0c47-08df5ae0513c
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:19:19.2917
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: B0Ld5Vp1MidNOVKKDmYue6V8JXxIn5UabWHABSJj0PG1mJQFO6lNMlLjROxz/zTv4454Q8bRi29mvD5onNsQHAvbUKRKUrHLB0Btu6D/35xiIhzq6pJzzFCFDC6ib57m
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU6PR04MB11205
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_111924_695588_26362A23 
-X-CRM114-Status: GOOD (  17.86  )
-X-Spam-Score: 0.0 (/)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7ZhSoIIr72FYtHQqkxAgLTQa0
+ rtbOYDL95L//gGBPFOAe3GAp8iBlzmDvBQwjHp+EbLNDFJIVUpR4ahq3INBp/dpw4lsQGqsoba
+ yXddoyMPVk+P3GX32mUcO2+I/50csf/ZvLpYosLXSOWXUcKvlg3W8ThH6lNIXy2BAB7EAAAA=
+X-Change-ID: 20261203-h64-usb-fault-leds-e5dbe83d995a
+To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Anand Moon <linux.amoon@gmail.com>
+Cc: Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Icenowy Zheng <uwu@icenowy.me>, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1954; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=QW2IoFKyhCSo0l9fLV5nRkyyRobnr+Bqc+VIhhGdz9I=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmKk6Nq39g8e6/ibfqw/uPlXL7lFxtKZz7xSuHRqLpmk
+ N7HJvWlo5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAExEYg3DP7OevE9Xbl+1X7vG
+ 9rxMotJ05Yfe9+8zrfmXsnxf8YOmo9mMDJNtns98X/qGv9DXYpkvv8UGvahFj9rSLRxFPqq/vbu
+ WlQcA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -142,63 +114,59 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 07:52:54PM +0800, Tian Xuechen wrote:
-> A failed DMA engine registration and driver removal both leave the OF
-> controller registered after its channels are freed. Withdraw the
-> controller before releasing the channels on either path.
->
-> We found this issue with a static analyzer we are developing to track
-> memory objects that escape to kernel frameworks.
+The Helios64 board file gives the USB 2.0 half of the VL815 hub the ID
+of its SuperSpeed half, describes the RTL8156 adapter under the USB 2.0
+half only, and describes the USB-A connectors as child nodes, which the
+USB core has taken for hard-wired devices since v6.9.
 
-Needn't this paragraph.
+Patch 1 adds VL815 to the vl817 binding, patch 2 limits the port numbers
+of VL815 and VL817 to four. Patches 1 and 2 are for the USB tree, 3 and
+4 for Rockchip. Patch 3 needs patch 1 and a632f93f0fc9 ("dt-bindings:
+usb: vialab,vl817: derive subnodes from usb-hub.yaml") for dtbs_check
+only, so the series is based on next-20261215. VL815 gets no
+onboard_usb_dev entry: the board has no reset GPIO and keeps the hub
+supply on. Patch 4 is independent.
 
->
-> Fixes: 96286b576690 ("dmaengine: Add support for BCM2835")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> ---
->  drivers/dma/bcm2835-dma.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> index d41b0f6ec427..aaf67f97ac6c 100644
-> --- a/drivers/dma/bcm2835-dma.c
-> +++ b/drivers/dma/bcm2835-dma.c
-> @@ -1011,13 +1011,15 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
->  	if (rc) {
->  		dev_err(&pdev->dev,
->  			"Failed to register slave DMA engine device: %d\n", rc);
-> -		goto err_no_dma;
-> +		goto err_free_controller;
->  	}
->
->  	dev_dbg(&pdev->dev, "Load BCM2835 DMA engine driver\n");
->
->  	return 0;
->
-> +err_free_controller:
-> +	of_dma_controller_free(pdev->dev.of_node);
->  err_no_dma:
->  	bcm2835_dma_free(od);
->  	return rc;
-> @@ -1027,6 +1029,7 @@ static void bcm2835_dma_remove(struct platform_device *pdev)
->  {
->  	struct bcm2835_dmadev *od = platform_get_drvdata(pdev);
->
-> +	of_dma_controller_free(pdev->dev.of_node);
->  	dma_async_device_unregister(&od->ddev);
+Tested on Helios64 with v7.4-rc5: both hubs and the adapter get their
+nodes, ports 1-3 of both hubs report hotplug, port 4 hard-wired, and the
+fault LED blinks on panic.
 
-Use devm version API to fix this problem
+---
+Changes in v2:
+- Drop "Use usb-hub.yaml": a632f93f0fc9 already switches the binding
+  to usb-hub.yaml. Keep its port number limit as the new patch 2 and
+  drop its peer-hub cleanup.
+- Rebase onto next-20261215.
+- Collect Rob's Acked-by on the VL815 patch (was 2/4, now 1/4).
+- Link to v1: https://lore.kernel.org/r/20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv
 
-Frank
+---
+Igor Velkov (4):
+      dt-bindings: usb: vialab,vl817: Add VL815
+      dt-bindings: usb: vialab,vl817: Limit the port numbers to four
+      arm64: dts: rockchip: Fix the USB hub description on Kobol Helios64
+      arm64: dts: rockchip: Make the fault LED the panic indicator on Kobol Helios64
 
->  	bcm2835_dma_free(od);
->  }
+ .../devicetree/bindings/usb/vialab,vl817.yaml      |  16 +-
+ .../boot/dts/rockchip/rk3399-kobol-helios64.dts    | 172 +++++++++++++++++++--
+ 2 files changed, 176 insertions(+), 12 deletions(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261203-h64-usb-fault-leds-e5dbe83d995a
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
 
