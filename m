@@ -2,66 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B59D606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 16:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81050606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 16:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h+V4bF7t;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=jeWBW9GI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s8X++YkK;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rhss9cKY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8TQxvWgUdr7tcoSgzkPaPgzGmFDNIZ/3u4VSQRLj2Fk=; b=h+V4bF7t6nv7hWxJgUMPMB0WQ8
-	G7A9mcOYHa1y/ffmORp4VaR3J7hFb6fdcX7xcFDJaemX8HVbruyOkt5twYbyj8M55JRULwIjT8kfA
-	9KsBfmOxY0DUFXVRJHz/uQdO3yg/ykQiCsc9ocSjQkoPBoVEFE45Jyc3UCRwfwmtqiSE+zS1XORB3
-	sXnqZ8eRviSk23nHSL7pKodykzjMawtnLhjLqXxTi3jS4GfQSU6djaAh/Walka7c1Y8elGxpNq3gK
-	QEV2O8jzU0UIbY3LvXMVK6ewaux4DM5vxp+wKbUnfQuvXnZ4R+LVyIp0NtkQoUcTHSi8sQZGQZvF+
-	uBBa+Wmw==;
+	bh=rDtztS11tn/d7eGAwlu8ifgzjuU+iH3yPevgVdMTNgI=; b=s8X++YkKTM8vM+nHRXITrq1VI2
+	C/mwnJF/oSBmtRxGWt7sZhf29NEFvBtRP1tlBE07VJRdYL/7cqo4GoQ56TLzSiQNl+N8HzBmnjk0s
+	m1vLGslaATZs4dTvyj6W7SkOuBblxwfTHKktAqr+c0mUSeRF8rCU5Dr63M52iNVDXhyXHSb6XesNZ
+	/iAqjB3dBw4y7TdI8PnCfM1wKg+w54GnNlb+zFd3kgd3FHlqzQuNGHoTC3XdJyg4yA2I10I8yLrxc
+	VRAqrMpIYalNrxEiVy1hc1QjvPU/fKG8WbOuR6wUnPqwtTKVerfXN5hQve6j7FoTapwQ9KN//8WPs
+	3n7Pzfag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUxG-0000000B6EG-3RSk;
-	Tue, 15 Dec 2026 16:00:42 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUwb-0000000B5om-2ipK
+	id 1xdUz8-0000000B7Uw-0Fka;
+	Tue, 15 Dec 2026 16:02:38 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdUz4-0000000B7Tw-19jh
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 16:00:26 +0000
-Received: from localhost.localdomain (unknown [58.250.109.66])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71076708b;
-	Tue, 15 Dec 2026 23:59:56 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	imx@lists.linux.dev,
+	Tue, 15 Dec 2026 16:02:36 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D81FA497;
+	Tue, 15 Dec 2026 08:02:28 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 23CCA3F632;
+	Tue, 15 Dec 2026 08:02:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797350551; bh=YFXU6IbLyxwTTPxoF7VZHGJzfoQcUzXTODlrFuaqsdY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rhss9cKYPlZhn/GXXzflkGlRLcELsflB2MznITq80UOZl9Up/A7/5b1zUxOQdYoxf
+	 RTvo5WeUUK23rE2+UHUGj/euiTuwBxiguzynAPvt3plZAtab83WqcKH7a8ygujiEmq
+	 W6qO80kVKk8AnveC1nIx/zVDFROkbMQhFyUgpOfM=
+Date: Tue, 15 Dec 2026 16:02:28 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Puranjay Mohan <puranjay@kernel.org>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Kunal Pathak <kupathak@meta.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH] firmware: imx: scu: validate hdr->size in imx_scu_rx_callback()
-Date: Tue, 15 Dec 2026 23:59:56 +0800
-Message-ID: <20261215155956.95861-1-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+Message-ID: <20261215160228.GI7232@e132581.arm.com>
+References: <20261214143216.238361-1-puranjay@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27a6e922e03a1kunm52e3f9ff1f28f5
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZThpMVklDH0NMSkIdSBgYQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCTU
-	hKVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=jeWBW9GI1dzm2wQKDayTc9NLNuL/ZnOiS8Src/u1rqrvbxAiFzHEu9QDC7nFWI3ZiYFSvVYTt1s7hIkBZLLZyVifxML/CM3GIh0QfHnpFxIKJL7BH6LiOO46jQUFsi5EFyFzTAlsu+hIip42wYjdW5IEWvMWCo8Lpu+K2W+ZUk4=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=8TQxvWgUdr7tcoSgzkPaPgzGmFDNIZ/3u4VSQRLj2Fk=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214143216.238361-1-puranjay@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_080005_102197_73E1A2AF 
-X-CRM114-Status: GOOD (  10.75  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_080234_487806_F8991317 
+X-CRM114-Status: GOOD (  20.53  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,65 +75,73 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While imx_scu_ipc_write() validates that outbound hdr.size does not
-exceed IMX_SC_RPC_MAX_MSG (8 words), imx_scu_rx_callback() trusts the
-8-bit hdr->size returned by the SCU firmware in fast_ipc mode and copies
-hdr->size 32-bit words into sc_ipc->msg[] without bounds checking. A
-malformed SCU response with hdr->size > IMX_SC_RPC_MAX_MSG triggers a
-slab or stack out-of-bounds write of up to 255 words.
+On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
+> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
+> stop at the counter overflow, while the sampled IP and callchain are
+> taken when the interrupt is taken. Branches in between make the newest
+> branch record disagree with the callchain leaf.
 
-Similarly, in non-fast_ipc mode, rx_size > 4 only emits a warning and
-continues processing.
+> The freeze keeps the overflow handler's branches out of the records,
+> which only matters when EL1/EL2 branches are recorded. With only EL0
+> recording enabled, neither the handler's branches nor the exception into
+> it and the return from it are recorded, since exception and exception
+> return records are only enabled together with kernel branches.
+> 
+> Set FZP only when the merged BRBCR value, which is shared by all events
+> on the CPU, enables EL1/EL2 recording.
 
-Reject invalid fast_ipc rx_size values (0 or > IMX_SC_RPC_MAX_MSG) and
-abort early on oversized non-fast_ipc rx_size values.
+I agree this improves user-only profiling. The kernel is a prohibited
+region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear,
+so counting can continue after overflow. Leaving FZP clear as well lets
+BRBE record branches up to IRQ entry from EL0, consistent with the
+sampled IP and the FP callchain.
 
-Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
- drivers/firmware/imx/imx-scu.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> With FZP clear, BRBE is no longer
+> already paused when the interrupt handler calls brbe_disable(), but the
+> ISB in the PMCR write that follows it still orders the pause before the
+> records are read, so only the comment needs updating.
+> 
+> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
+> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+> bogus traces with the freeze, and none without it.
 
-diff --git a/drivers/firmware/imx/imx-scu.c b/drivers/firmware/imx/imx-scu.c
-index b9cc6da4d..4bd64983e 100644
---- a/drivers/firmware/imx/imx-scu.c
-+++ b/drivers/firmware/imx/imx-scu.c
-@@ -138,6 +138,11 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
- 	if (sc_ipc->fast_ipc) {
- 		hdr = msg;
- 		sc_ipc->rx_size = hdr->size;
-+		if (!sc_ipc->rx_size || sc_ipc->rx_size > IMX_SC_RPC_MAX_MSG) {
-+			dev_warn(sc_ipc->dev, "Invalid rx size %u\n",
-+				 sc_ipc->rx_size);
-+			return;
-+		}
- 		sc_ipc->msg[0] = *data++;
- 
- 		for (i = 1; i < sc_ipc->rx_size; i++)
-@@ -152,9 +157,12 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
- 		hdr = msg;
- 		sc_ipc->rx_size = hdr->size;
- 		dev_dbg(sc_ipc->dev, "msg rx size %u\n", sc_ipc->rx_size);
--		if (sc_ipc->rx_size > 4)
-+		if (sc_ipc->rx_size > 4) {
- 			dev_warn(sc_ipc->dev, "RPC does not support receiving over 4 words: %u\n",
- 				 sc_ipc->rx_size);
-+			sc_ipc->rx_size = 0;
-+			return;
-+		}
- 	}
- 
- 	sc_ipc->msg[sc_chan->idx] = *data;
--- 
-2.34.1
+A side topic, could llvm-profgen also check the callers if the leaf
+doesn't match? This might help with kernel profiling, where FZP
+stays set.
 
+> Suggested-by: Kunal Pathak <kupathak@meta.com>
+> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+
+Seems it is good to add a Fixed tag, as Sashiko suggested.
+
+> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
+>  		}
+>  	}
+>  
+> +	/* Freeze only if the overflow handler's branches can be recorded */
+> +	if (brbcr & BRBCR_ELx_ExBRE)
+> +		brbcr |= BRBCR_ELx_FZP;
+
+Could we spell out why leave FZP clear for EL0-only recording?
+
+        /*
+         * Set FZP when recording kernel branches to keep the overflow
+         * handler's branches out of the buffer.
+         *
+         * For userspace only recording, leave FZP clear. The kernel is
+         * a prohibited region for BRBE, so recording stops on IRQ entry
+         * from EL0. This keeps the branch history consistent with the
+         * sampled IP.
+         */
+
+Thanks,
+Leo
 
