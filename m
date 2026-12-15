@@ -2,71 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB631606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:51:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E32C2606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EOHjZYJi;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YB9/x5b3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yOYhziDJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xeun2cFL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uPxHwgJAdRdtpXVZCmD9PxcS7E+dUTv+WGao82J8ecM=; b=EOHjZYJiHPEAMRrM+2+KMrh7n2
-	7EN5vf0onAknGOYqq3flSat4u2fob/tnMiFYW684wpexIxcskOZlAYucjAN7rhloDJZrI3EBOBv6i
-	honMVV1RbJm1GMIQ7phx5TBT6wBtKuT+aY9iN0OlerHrNnLQtHGvdHrsp+ZCFOmvXcjxZzWDGj0Q8
-	DkSrOduXL34DpNBsz2uBEQrQMLvHVgglrvX/6t2z2B7Ywi77tZwx3/nO//6wz9xLxiG4lMXvgDKqN
-	MHc9k2aewTt1OZ3uuMRy/RX6TCZ/b/t8iUSwUTcydDnP+0711SFhbsPVMgOBZBEEClHdDFXsNYz50
-	QUjoXiBA==;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=; b=yOYhziDJFC6A3Iq2SBWjcFbubX
+	vmG6m0pzFUYGkeeA1kw88VZ8iZ5g1TT1We1wJBY94KOPKUpTkwCbG5qd/nm0xgzHLBEmdOf9y89WT
+	P1768GhxMW6jw7aSZBJOmTrKguVI3YNuJt8iVu+QQPpFQon1tw6+L1ZRXzodK5Iz7KNz3B0d3G2lb
+	runOdRCdEucL079P7VUR6LkNsYziaDCqj2vu5in/AmwCZRLGYjA9enoNMmzi5v9cSMpYYrzlUhzYt
+	T9Ln7h8HbHKXSsUPfLVbo2yPWpZaMzLmO/iSNWGrpQdBB4JcoN6npesvsOnYna+UwDjh4iMcIPaIi
+	UKJVwKuw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQ8B-0000000AG1E-2rnQ;
-	Tue, 15 Dec 2026 10:51:39 +0000
+	id 1xdQ8f-0000000AG57-3Mgb;
+	Tue, 15 Dec 2026 10:52:09 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQ8A-0000000AG0x-2lde
+	id 1xdQ8d-0000000AG4k-3PTl
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 10:51:38 +0000
+	Tue, 15 Dec 2026 10:52:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A34DE60091;
-	Tue, 15 Dec 2026 10:51:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2821D1F00936;
-	Tue, 15 Dec 2026 10:51:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4187960091;
+	Tue, 15 Dec 2026 10:52:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3EA1F00936;
+	Tue, 15 Dec 2026 10:52:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797331897;
-	bh=uPxHwgJAdRdtpXVZCmD9PxcS7E+dUTv+WGao82J8ecM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YB9/x5b3CsU5jj7+m8sYOqB9fr1pa6dq5kiwM76otqtjc8z9ZJXwSy/WfDJJ/naqu
-	 Ov3sOaFVL7ASAveHVD6BUn66BHOAC2NEVacHSw7Qy4nxIF3NYkaix2Fi7mnt0DYILf
-	 q7IHmtMLSJUebBCRXUv9W/TnlYlmNsFXRxK242L5gwacRBOPs2gDIjEmGSvseGiH8k
-	 kW4yuBzdxBaPhfnlVH/Gv4YqoSeAc6z3slZ4DzAiXHOuZ/cjI4TllHvJWzWolX1m/6
-	 yHc2j8na36x1ga2ztnVRQQzt5utVMwrV0q57pE2SO4zzl7A6IWJJ/OInFMr77pNjKX
-	 FcD3841066glg==
-Date: Tue, 15 Dec 2026 10:51:31 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Marc Zyngier <maz@kernel.org>
-Cc: Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
-	Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>, 
-	Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Usama Arif <usama.arif@linux.dev>, stable@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache
- on user fault
-Message-ID: <ayEbpjGg9z3zkXf1@gremlin>
-References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
- <ax_5V6wh9zQuTesm@gremlin>
- <875wwvobud.wl-maz@kernel.org>
+	s=k20260515; t=1797331927;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Xeun2cFLXSk/L13rrujF96xLiBZsNJLl1FKvXuFyoh+5NOZpEfPX+T9Ad+eyjjlXq
+	 39kfBeK0GXhgVZxcVn5CxCbK5Z80Ryx6Z8A3rm5MuL+u6rQwr4f3wJsrvuNKaXo8PL
+	 zQFGubTq0qV5oWivbMXjkUCabxZ8Hi0LwMnTLPvPknmxpJd7HjCpaFJTXjHj8uBO04
+	 sjqah2l8iMoYP/6D2z1SDFJ6E00GEw4iL4Lh7B72mGbF/4if4RD9nkvnl7PJJyiWmc
+	 GJLQzCG6zZaWoeF1LB6N89zPNX8CH4DEV5cd+iob2p5JiX17G2pIKXG9lqIQ0BtwMy
+	 7RHe+MfDopUFg==
+From: netdev-bot+sinfo@kernel.org
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH net-next v3 0/3] net: stmmac: preliminary RXC gating fixes
+Date: Tue, 15 Dec 2026 10:52:05 +0000
+Message-ID: <179733192557.3294.10962987771671125039@kernel.org>
+In-Reply-To: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
+References: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <875wwvobud.wl-maz@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,29 +83,30 @@ X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 08:18:18PM +0000, Marc Zyngier wrote:
-> On Mon, 14 Dec 2026 14:39:11 +0000,
-> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-> >
-> > A gentle ping on this one! :)
-> >
-> > There's an existing bug fixed here (and no measurable cost), and Usama's
-> > patch [0] relies on this (it happens to make the bug that this fixes far
-> > easier to hit).
->
-> Please see [1], and specially the last paragraph. I mean every single
-> word of it.
+Hi!
 
-Ack, OK will resend in NY.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
->
-> 	M.
->
-> [1] https://lore.kernel.org/r/20261211135514.2777344-1-maz@kernel.org
->
-> --
-> Jazz isn't dead. It just smells funny.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
---
-Cheers, Lorenzo
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
