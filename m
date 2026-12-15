@@ -2,87 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C9B5606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 17:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AF5606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 17:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z4S1fGgO;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MTRmRORi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O7DQmMMc;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fB25M4wS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:Cc
-	:Subject:From:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wsxvpPPgxg0F78lTnVNeXfr1XFo/VWeSPIyGftmlEzA=; b=z4S1fGgO9ocv0u
-	YScVsO+4i4dSpXRADVi8meW8VhO1ojDKNDej+81LT5FWmgJqo2Jv93gn/e0wo6pTZbiT+QLK9nVz0
-	eSsgbCr8D78Sa46vTaCjeDlRVe55mADSJJGI132n+YNY31Bubq02zc7ip2r04MOWM9NUtdlSh4o1O
-	dx+Dzbwq0veZWbDPJGBfGOeIKWR/ItFqU2zjzveZG8+RDJeK1QE0ELevA3aeYkGLwXmP6ulF+yblB
-	nxpELDDDczXNdg0JstAzTIvCH5jYNzx+dhbO7VcEye8kPAGh6XKtOk2gnp0jojKDbMgCqBgnXRUum
-	/0+seSD/Hi55JeJCDy9A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=; b=O7DQmMMcFvNiT+v1/zZFMtmqfF
+	xM6W4titLAV9qm4aNJdlVEnH5TIkAIJSN9Bb/PREnpxuWr0kViOt1JzEeLKpGTjOm29OGR5+PJVyF
+	hpGI+B2g055vXqlMIH5IzVc+kCPyN0RaUNTyAGTX3CoZLCCqd1stYLUnh59oF5+9m87XbEHG1XSG7
+	WwQ96CNt6eDHSyBiSguY/sx8+SYZqmaz9dgVtU2KTADDOpZRQSNcibIkH+VfUGqIzchZr8QUN/y89
+	XZ6Zhctx0BXklcDf0eSDsE4jdPTH69oxVLkYTUzdz3rrtMGbqIFU7q/1lB+dPR1EaLi+8KK1km+IR
+	cDZsQDcg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWY1-0000000BK0H-2HZa;
-	Tue, 15 Dec 2026 17:42:45 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xdWZ5-0000000BKCN-18Er;
+	Tue, 15 Dec 2026 17:43:51 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWXy-0000000BJyZ-1Vgu
+	id 1xdWZ1-0000000BKBj-1xBU
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 17:42:44 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 26B431A1AC4;
-	Tue, 15 Dec 2026 17:42:37 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E23BD60498;
-	Tue, 15 Dec 2026 17:42:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A5E3103C14C7;
-	Tue, 15 Dec 2026 18:42:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797356551; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=wsxvpPPgxg0F78lTnVNeXfr1XFo/VWeSPIyGftmlEzA=;
-	b=MTRmRORizcikacphz3yhSzShcHCEOP8Av4S0lMXe9ABrwvfGOpjqQHJ+S3l16ma6ho5E+4
-	PlQo5Vw/C94Ysoe3sMhVN0mhiYbR5p8jJVnvvHOJKL7CJ+pMn5CoMhUXiHn/KvWIMjVJnu
-	drOmiZFV+t9wNHPWqGBINBOU3iw8fOxSSpMo/18lltmPvNyIHZM3TMzlEdZ1xSQCYdAf6/
-	0YwREdE7f2fvs3bgJ0sQAUAGfngj4x2iFKJt9q3YA/WFXtelU3JnRvmdXNdFx2/zV9bEeV
-	aUWPqvxy5CuRzKs78l+LPpMYffgz2HrfoMF6xx5gtF09+nmwW65bHefyrs57iw==
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+	Tue, 15 Dec 2026 17:43:49 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so9145075e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 09:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797356625; x=1797961425; darn=lists.infradead.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=;
+        b=fB25M4wSQiJl5c6no2Ze/OlPIg8hborpwdeXCzK9309LL3MTwOzvjWm0iubuitrOn1
+         8NQUCabi2qMVPkXWyKLISa2ulCo2+63icqDt4PPuEE1e5k/1LCRTbjBK++Wjzpv69XUc
+         XFk6Ku9EiK4EJQaE3G7+8yd7FRQfJcLJaiZ4WksyV9lfVb6QfXiZ9/LMmdn7c+a/grCT
+         uyVSWMngDEVGfmiF3/havnVEe0xkXQsICGjoIcrnSurp4FMJ4IUymZjCKejoaXLBULdm
+         Ki0eLLX6W0SKgXFtfY56Hm2bUdOWa+hLhUqYZ4ceACYH2GQCt++0+xBT4/i459p1WWkm
+         82AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797356625; x=1797961425;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=;
+        b=UyoQ3nJXg/A34BA47R1WwKZr9/wvEF8k4zuY5Y+fGIs5CAgIcLYJW+KC8j2Oy9/zax
+         1vKsBwBjEXZ4lZKAEHRLi5WR2DRS/Vo5yPoITLLCw7WZTUkVgjZVcDYaYNKtcxUZSsUk
+         iIhm6qTfaq22FD3B7ZnDvC7OXuqC2dASQGiSbmFfsBiV59zLHzf+8kyr1ZK43IPhmuZc
+         7Wn9b9mNa08weqTun3RE30EDs7rQFf6QvgkEr0MBI3M207mdkGefxS4hp3kivi++PdtS
+         1fdCZPRjzoZdy+UFJ89d7hAo0nhe6+GZBSnDBW2A8hn1FCNLlgcoTJcFsSaGPKvT0h/R
+         rdtQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYMmj9qZt5bUUN/7gVX16A+te8lwVEXwYbXT2rfB47EjZOycrLXhAEBigLW4HbDrsBbdPno6mHtnN/7Lx4mMcg@lists.infradead.org
+X-Gm-Message-State: AB4q+uHwflrUU7xdmV9M5eCm8acNEex1Pltd6gPy3uYS9HymH5QpffuJ
+	kO9IYgtKhl9FVMtMo/k9gtRKz2ghHfl1iUT2b+d74kwOH1k92nJCSDxc7zCpWbkfom0=
+X-Gm-Gg: AZFdTZdtlsn56TlnjzhMegmRLkcGfzeeOp50GUTq0m2/PbeeK+4t6AqxFcugDSz6Pgj
+	HH0HusflY0jBqDt6ka7Wpwy96oQNCSEGUXVn2ftFirDiuoxVgLsO9KonOkOWlhJmCckBAXZnNlg
+	pCaYbllN0glWqR9aRccVKDWBDiNtPtoZb5XNdPVbHFM6OZwCxuRHHz2MlKXZh5GNLoa4AhzFJYv
+	s3tlmvyJ9M+uH3sJs60eb5Z1/ntEj1nVjQ5FwftXzYsFshn4lTqnwW1Y9B6mubiXePY23Kh6R0t
+	7Ocf5ITnjnVNek5xwobQBx6rDkbeG86vav54zPaAxiJcVbzj7CuQMyvoZTW8jikz3ph3wJuc0oX
+	oamIFZnhbR+gxOMkwSEbATIBMLGB5ZMWx97yZBMcGwEF651uPIQI3NoNvGpjc+N3bNJoCSFyabd
+	YQZCjFX1tA+QEgvhaVnUJqPvAkKh8zPovcNU5NY6nH1z4Xl0zWU8VjX6rrIZr2icNU3qDUEI8m0
+	5s8XlAHvoYJxd0B2qIQ/2m76olunq+MkYi9hK6eR3wdQQzw+cWErdu87SECtnFfhsp5ebsd1DkT
+	shCzNVvtWT2N2QcgXrkUj4L23TVM5LGMeRTNh+EA4VT2nA7zyC2oZJw=
+X-Received: by 2002:a05:600c:540f:b0:4bd:46dd:e650 with SMTP id 5b1f17b1804b1-4bd46dde6f3mr157213125e9.1.1797356625059;
+        Tue, 15 Dec 2026 09:43:45 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm65675455e9.1.2026.12.15.09.43.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 09:43:44 -0800 (PST)
+Message-ID: <a619809a450218bd8119e0db2d11b83817764e52.camel@linaro.org>
+Subject: Re: [PATCH v4 2/7] firmware: samsung: acpm: add TMU set_hysteresis
+ op
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Tudor Ambarus <tudor.ambarus@linaro.org>, Krzysztof Kozlowski	
+ <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar	
+ <alim.akhtar@samsung.com>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ "Rafael J. Wysocki"	 <rafael@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui	 <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Alexey Klimov	 <alexey.klimov@linaro.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, Juan Yescas
+	 <jyescas@google.com>, kernel-team@android.com, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 17:44:20 +0000
+In-Reply-To: <ec68bad8-6c04-41bb-a7e7-b7e3d620248b@linaro.org>
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+	 <20261215-b4-acpm-tmu-irq-storm-v4-2-46402d9fa4d8@linaro.org>
+	 <ec68bad8-6c04-41bb-a7e7-b7e3d620248b@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 18:42:19 +0100
-Message-Id: <DNLHPVJY2A5F.1E5YNZ8Q504KF@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 16/32] drm/probe-helper: add per-connector polling
- enable/disable
-Cc: <dri-devel@lists.freedesktop.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
- "Andrzej Hajda" <andrzej.hajda@intel.com>, "David Airlie"
- <airlied@gmail.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson"
- <dianders@chromium.org>, "Fabio Estevam" <festevam@gmail.com>, "Frank Li"
- <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian Ray"
- <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan Teki"
- <jagan@amarulasolutions.com>, "Javier Martinez Canillas"
- <javierm@redhat.com>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Jessica
- Zhang" <jesszhan0024@gmail.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski"
- <m.szyprowski@samsung.com>, "Marek Vasut" <marex@denx.de>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Pengutronix Kernel Team"
- <kernel@pengutronix.de>, "Robert Foss" <rfoss@kernel.org>, "Sascha Hauer"
- <s.hauer@pengutronix.de>, "Simona Vetter" <simona@ffwll.ch>, "Stefan Agner"
- <stefan@agner.ch>, "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
- "Thomas Zimmermann" <tzimmermann@suse.de>
-To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
- <7aba37598d4850a088d008768f78ae46@kernel.org>
-In-Reply-To: <7aba37598d4850a088d008768f78ae46@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Evolution 3.56.2-9+build1 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_094242_535698_65F6BA20 
-X-CRM114-Status: UNSURE (   9.11  )
+X-CRM114-CacheID: sfid-20261215_094348_408179_D2A2AE74 
+X-CRM114-Status: UNSURE (   9.74  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -102,32 +123,26 @@ X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime,
+Hi Tudor,
 
-On Tue Dec 1, 2026 at 11:32 AM CET, Maxime Ripard wrote:
-> On Wed, 25 Nov 2026 18:50:29 +0100, Luca Ceresoli wrote:
->> With the upcoming DRM bridge hotplug support, drm_connectors will be add=
-ed
->> and removed at any time after initial card probing.
->>
->> This means the existing calls to drm_kms_helper_poll_init() at probe tim=
-e
->> will not enable HPD on connectors added later on (and potentially not st=
-art
->>
->> [ ... ]
->
-> Acked-by: Maxime Ripard <mripard@kernel.org>
+On Tue, 2026-12-15 at 15:41 +0200, Tudor Ambarus wrote:
+>=20
+>=20
+> On 12/15/26 2:57 PM, Andr=C3=A9 Draszik wrote:
+> > +static int acpm_tmu_set_data(struct acpm_handle *handle,
+> > +			=C2=A0=C2=A0=C2=A0=C2=A0 unsigned int acpm_chan_id, u8 type, u8 tz,
+> > +			=C2=A0=C2=A0=C2=A0=C2=A0 const u8 *data, size_t len)
+>=20
+> nit: const u8 data[8] would match the ops prototypes.
 
-Thanks! Sadly I'll have to drop your A-by in v5: fixing the nasty issues
-reported by sashiko required a relevant rework of this patch, adding flags
-and reworking existing functions to avoid enable/disable_hpd imbalance and
-potential spurious polls on disabled connectors.
+Updated in v5.
 
-Luca
+>=20
+> Fine by me to go via the thermal tree, but I guess it's
+> Krzysztof to decide:
+>=20
+> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Thanks,
+Andre'
 
