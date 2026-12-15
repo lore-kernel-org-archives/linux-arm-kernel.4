@@ -2,103 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CAC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 18:30:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3334606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 18:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B+hfZ/wM;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nfBK/HO/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Osmm4J7X;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xvdMVBIU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+5eJNkuxNNUlmXhs+jm1ZkIewPIhJ8V5sXISaHbAerA=; b=B+hfZ/wMhxTQZb
-	CldfUCpTJJVh+yTELPYW+W8C6Y94DPKhklvPcpNFU2kUVHjnZy4impU2QBr+Ghp+Bd17dIu0FEAQ4
-	sE+dkJkm/9wQ5sN+GLQmWzNM6xf51y0H+5fX/mcq0l31ElTPNPW0ZAce+BSwkntOlTnJYibtlsKAr
-	kZLsRPy4hfewZlvK6jLK8DAppr9pp2Eh/pebSPbxt5yrhrN8TXoGEQeqoLA28V8C0Zj7oPct2DMDa
-	C7B/GmvtCmjmOMZGUn60gvRkhxOC8WLC5JpqJ9tAyxsejIm0uiwLUGAsqzXgatzPH5Iy+EfGl6nU0
-	cVV0tuPzqSt2hvch5dDA==;
+	List-Owner; bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=; b=Osmm4J7Xm+6Q8B
+	jo+9TLZ8jjnvzoHfklf8HdsiYHo+XPxe4j8ERbGTaJ+lUzYbfroiD5eJ/M0Op5PqbkM4zbN2BgPAz
+	filGyoRlu+U/NWWlH67YAVVvqYbzX/SpDsguXW58o67SGGkT/YZ2gMdbqDOrzCYMtwr7cfb9jgkE+
+	kBeWg7cadT0yqV2VvfjjOSBTuOaphKlA0Bb5/YSojx7Lwx3nsR6ynWY41j++Mos9MsiONJ5SKvfyi
+	Ouj13n0oeGLvYIjZv9TS9I+cX7p/P4H0vCAn/PORI9/EmsEzAwPk+UXma6LHsICrq2B5OB20w+K0v
+	K4SlO3+LiN96XuVU3wZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdXHz-0000000BNHu-03ny;
-	Tue, 15 Dec 2026 18:30:15 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xdXJp-0000000BNbf-11a2;
+	Tue, 15 Dec 2026 18:32:09 +0000
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdXHi-0000000BNAT-2KvZ
+	id 1xdXJm-0000000BNax-3BhS
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 18:30:00 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so8886715e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 10:29:57 -0800 (PST)
+	Tue, 15 Dec 2026 18:32:08 +0000
+Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so905885f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 10:32:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797359397; x=1797964197; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+5eJNkuxNNUlmXhs+jm1ZkIewPIhJ8V5sXISaHbAerA=;
-        b=nfBK/HO//+hMQP4rjbGVN3EDW/Pk7pk0jUkQw0AHsbSPgnpvCYv7Ul1RY98OGZQ+a8
-         WaF0dT/1I5ddVLNgQCupAmWW6eCLu6rLyUNoFcmv+z2DMo5eauiKi64dFxRunpMSUYfr
-         93YOMPDRRD/LLQU1m/6JHar8eKwpsNrmS2I0oytzEqdC+8s289/9GhXmelaVzOMSSONW
-         yFlaEBK2BH4oVEAB326ZZR5TsGt8W3zlviHu4xJYR9PuXqy+7FXgecESuGZRGcj4s+TN
-         0r0oeG9sOWeoOewXI9TwcfzFNd3bF2pBvsPH3LgUM9AF8z40e0kTgibgfwZvmAPe+Cf1
-         ju+Q==
+        d=linaro.org; s=google; t=1797359525; x=1797964325; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=;
+        b=xvdMVBIUd7QiU5fuZFKbfykhHjyw3wuqrUMgaBiX0W2VDWaOmOenMVJ8tRGxAzgt6N
+         9g7puX2mllOkydLjMKMa04rufCpVTjFDvRUq1N3nhYS7YmjWa2hIyjcabiuHmrhJwlHU
+         pshfYWnOB3M5reOGCiK5cl58k6iLjie949rMftqBnWnExYcPUeIacEn4qZAm65HbWfy5
+         Uno0E8g0lFWX0iEMBN1YD42Jrl148QuPkZNpNk96+Buwn6uARvKpB//TgSJHAskncWX8
+         OQSvv6Kbl4x+6s6Llhr6HC+gDDKgtci1GT48pNRVvS2udkfIArY0Z50I6snLjZ5LcjcI
+         wCDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797359397; x=1797964197;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+5eJNkuxNNUlmXhs+jm1ZkIewPIhJ8V5sXISaHbAerA=;
-        b=W6dXRVx+O8FqFPHn0YQ4AhHAmQp1/6veX/MBM+mchOWQT2oFjCg+YT4OmiycRl9fQx
-         IqclUVkbHyFuIZjK5eGzdFsjy2o2HweY47Ev/zlniOXT0v3CJkH9MX/HR5kppNsqaV05
-         ukbSfEncBffGIXGiph70Ej+sagZx+9jZ3hoUuwcuacNmfymUDAa3j58f9bmb99klTYnq
-         qnfkxNjOQLgZaZp8Q7CTS86bA8MVTxafrbz5PVqssuUP5NTP604wZEEIA2bIrN8IRupn
-         Pt5LxKRjdjz9m05byokuTFRef/2dWJqTmr79dBCCyuKX45BR8xW1TOq/fZPvDELAPs1A
-         q1nA==
-X-Forwarded-Encrypted: i=1; AL+hErGCH2288JLV2M3TILMu2uom62BozzhR5J4XuYlEzwCWLiGQ3knEBFmz2Mkb0tANFrEhCPnXFo/TKDtw/WcCoec2@lists.infradead.org
-X-Gm-Message-State: AB4q+uEezCe8MRCHJXAN1uAK1KtXKjKUdVdHVuoj+cGvjmdKIqOyWIta
-	kQA/n1pXZpNIRW0AdA4sKg41v8OKj1HgrpynXN+O6ggQTA/WZGL7Ypsf
-X-Gm-Gg: AZFdTZccyB/ccV52r2Uk5oXsW0SNxqX2ajD2PaPuF4DlhphOrVvAF0n0derl9L7DSRG
-	fc7gH3922tFVHx1FLm2ViqM375r1G7fY0emWii+M1S+Xf2iR46J/XaWR6b37zwt9lJhtUAD6eF3
-	+gfA3DsOOk8T0SaKE0+I52whYE1+AoAGN+4g4Pm5ZOdbohsNoheO/pfEHbtGThWljA4ZA/LatoL
-	RqAZOoMjI4X1Sf3+QL/cVCXSZCWev+03w1BytiYp8UMW/lvMr+EfI6uTBBTtSUNy5CuJfGUeoOI
-	2Wy6Oy59klCMLfPMOxTUhD9xJG5m0PLRRREmtXWejT9DFc+z8R2efnZ50sgZcdw9FdTWvVPAes2
-	RjSFzoi2Asu2MQQwdowvz53OpwnawOkDyynbNgSMyqaYk9zoK6tLpBAmHZAntsu7FB+ys78JJuv
-	wW0dpZitvOks5Zj5oFkg4AWyI+TihHujNkuu9CaI/rhj0lsF+k0rociEX1rOSxrPIjE2tmjEBAa
-	HHLcv38TYAG3z5mITk+eveHmbJFmik3xXw9Sb3vPWWth8EylSzw0sAY9zjysQcec/i/4YmjN7x8
-	6fS++2Y1w0p0tH5+JwlNnAWdOFhSBZ/W0kI=
-X-Received: by 2002:a05:600c:4e12:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bd92d2f8c9mr1047475e9.19.1797359396456;
-        Tue, 15 Dec 2026 10:29:56 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm119337f8f.32.2026.12.15.10.29.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:29:56 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH v5 2/2] i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
-Date: Tue, 15 Dec 2026 19:29:52 +0100
-Message-ID: <20261215182952.2883404-3-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261215182952.2883404-1-mehmet.fide@gmail.com>
-References: <20261215182952.2883404-1-mehmet.fide@gmail.com>
+        d=1e100.net; s=20260707; t=1797359525; x=1797964325;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=;
+        b=qcEpWyVelCEKkfvfry3t5TYk4zUqyyMvuL5vwObhufjKo3n+PVwlYqdD2bII4rA/K1
+         1p5F+tZTNpQbcHpiOazxozhInvlm5b0hHuqoZHtk/rXx90lRlPAnd9esMTx/LhZQpV6h
+         MG14YJugWVKxBvaYH0TyXs4fHaokcZFxxfdFSaFcEn726hDpKI7p/t9U7rnFLzs+9XcA
+         ZhvjBAPYWHy5D/XA1/Oykmtqoa2RNb7VVomRY9xAkT4yszwLhHELuHsV9o55Av8LFJQV
+         MdUapzGeR6mSRK+4p/p6q9v3OssJi+LVXRbqBwNd7QE1oJwRmT2Xuk3wnx/HYG3LOFTa
+         fE4w==
+X-Forwarded-Encrypted: i=1; AL+hErE8zHMr4xWUmCuNAfpd9AEYu11+zjs7tdDfLCt6C7dxoRzxpAJ4wytOMqHLZ6TW87xAuCITUP9GZK4Fjnr14ehh@lists.infradead.org
+X-Gm-Message-State: AB4q+uHbtWdnVQa28FZla0vRvb7PO5o5afmc1x/VRixt9vIzQ+5vapyV
+	08MDICRrpziB+s+s9gquZWHK5uJoLAcawjnGAD1cDaYPQ/EgIdutWeFwaAPjCfOXa6g=
+X-Gm-Gg: AZFdTZfpJxizM7pNBdEqpBNkE9kAlPBatKzQiHbDYRz0J7awB2TGZ7yHEQeKZeb8q0D
+	MncqEbuFQfohlNPt6VVWB/Bt6zE6O1fnevEfYJl+7ThijaZRmce0lgEuzDnMNsWET3yI4xDVJqC
+	ekDXjuLSO4oHilz3RfMww8uDGX8JMR2queIxIsDTjbZAGHF+EQbr5qvbJ+8utiBV4O6NAAZEh6M
+	aRTpb7rQnfIG3D6QTZ4vaKK914xWe940OLYr1DdODi+EfRj+DV8xWR/rSWgoHRFgmSqnJJRWIl7
+	GAZPQds1S19zAbHOV+EyjzascNXg6QThb//sFmxdvSNqPCng2PMXP5XeV0JFFTSdXjyVhzhNYiA
+	czOf7vV/ajKUICddXPx3nsZGaDkyIV0HJTUGWIPEC5JW92YWXz48Z4IpKnySDge6rdxIkZGxo1Z
+	ELniDVHvoFdS+DEBYdYBi+xV2fpk1L7p6A9yJmGcXK2OKhGE7cWa7X/BXzemBfAC2G9BhHb02F2
+	0RpHWLrXY8caGcuD1N2QzwSBvTGE8ze7O78KDwEpLpoqS7A0Xmyc1yfMYTPOIjC8volp4JDGLKa
+	mXDDrnHJweDqTWnJdqv+maETZDgUY3e6HIvkUIcBcaNGTOMwhxnS5HBC
+X-Received: by 2002:a05:6000:240f:b0:4e9:94b2:7bf2 with SMTP id ffacd0b85a97d-4ea5d84795cmr134980f8f.35.1797359524819;
+        Tue, 15 Dec 2026 10:32:04 -0800 (PST)
+Received: from [192.168.1.183] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f25a5sm139938f8f.45.2026.12.15.10.32.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 10:32:04 -0800 (PST)
+Message-ID: <eef5d48c-c7f8-4c3a-8982-10d8ec854e3d@linaro.org>
+Date: Tue, 15 Dec 2026 18:32:03 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+To: Puranjay Mohan <puranjay12@gmail.com>
+Cc: Leo Yan <leo.yan@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Kunal Pathak <kupathak@meta.com>, Andrii Nakryiko <andrii@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261214143216.238361-1-puranjay@kernel.org>
+ <20261215160228.GI7232@e132581.arm.com>
+ <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
+ <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_102959_532373_B11816F4 
-X-CRM114-Status: GOOD (  15.23  )
+X-CRM114-CacheID: sfid-20261215_103206_852650_D8522C73 
+X-CRM114-Status: GOOD (  34.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,84 +111,134 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-A DMA write whose byte is not acknowledged gets no DMA request, so it
-waits DMA_TIMEOUT (1 s) and fails with -ETIMEDOUT, where the interrupt
-driven write fails with -ENXIO. Let the interrupt end the wait on a NACK
-while the DMA runs, and check the acknowledge of the last DMA byte
-before the final byte is sent.
 
-Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
----
- drivers/i2c/busses/i2c-imx.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+On 15/12/2026 16:33, Puranjay Mohan wrote:
+> On Tue, Dec 15, 2026 at 4:13 PM James Clark <james.clark@linaro.org> wrote:
+>>
+>>
+>>
+>> On 15/12/2026 16:02, Leo Yan wrote:
+>>> On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
+>>>> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
+>>>> stop at the counter overflow, while the sampled IP and callchain are
+>>>> taken when the interrupt is taken. Branches in between make the newest
+>>>> branch record disagree with the callchain leaf.
+>>>
+>>>> The freeze keeps the overflow handler's branches out of the records,
+>>>> which only matters when EL1/EL2 branches are recorded. With only EL0
+>>>> recording enabled, neither the handler's branches nor the exception into
+>>>> it and the return from it are recorded, since exception and exception
+>>>> return records are only enabled together with kernel branches.
+>>>>
+>>>> Set FZP only when the merged BRBCR value, which is shared by all events
+>>>> on the CPU, enables EL1/EL2 recording.
+>>>
+>>> I agree this improves user-only profiling. The kernel is a prohibited
+>>> region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear,
+>>> so counting can continue after overflow. Leaving FZP clear as well lets
+>>> BRBE record branches up to IRQ entry from EL0, consistent with the
+>>> sampled IP and the FP callchain.
+>>>
+>>
+>> Aren't there use cases where you do want it to stop exactly when the
+>> overflow happens though? I thought the whole point of FZP was that there
+>> was less skid, unlike taking the IP from the interrupt handler.
+> 
+> Right, with FZP the branch records stop at the overflow, so the branch
+> stack has less skid than the IP. But the IP and the callchain are still
+> taken at the interrupt, so the sample describes two different points,
+> which is what llvm-profgen rejects.
+> 
+>>
+>> I'm not sure if we can remove this unconditionally. It also makes the
+>> results inconsistent because sometimes its set if someone else is
+>> running a kernel event, and sometimes not, but with no transparency
+>> about which version you are getting.
+>>
+>> Should we not have some kind of opt in option, which then causes other
+>> incompatible events to be rejected?
+>>
+> 
+> That makes sense. Intel has something similar: it clears
+> FREEZE_LBRS_ON_PMI in call-stack mode (to avoid LBR_TOS corruption
+> rather than for consistency), and events with different LBR filters
+> can't be scheduled together.
+> 
+> For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
+> it together with kernel branches would fail at event init, since the
+> handler's own branches would then be recorded. An event with the bit
+> would not be scheduled together with branch events without it, the same
+> way as differing LBR filters on Intel, and a group mixing the two
+> would be rejected at open. Without the bit nothing changes. Does that
+> sound right?
+> 
 
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index ae2ff8689435..aed079f776f3 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -481,6 +481,9 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
- 	if (!wait_for_completion_timeout(&dma->cmd_complete,
- 					 msecs_to_jiffies(DMA_TIMEOUT)))
- 		result = -ETIMEDOUT;
-+	else if (dma->dma_transfer_dir == DMA_MEM_TO_DEV &&
-+		 (i2c_imx->i2csr & I2SR_RXAK))
-+		result = -ENXIO;
- 
- 	if (result)
- 		dmaengine_terminate_sync(dma->chan_using);
-@@ -1116,7 +1119,8 @@ static inline void i2c_imx_isr_read_block_data_len(struct imx_i2c_struct *i2c_im
- 	i2c_imx->msg->buf[i2c_imx->msg_buf_idx++] = len;
- }
- 
--static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned int status)
-+static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx,
-+				      unsigned int status, unsigned int ctl)
- {
- 	/*
- 	 * This state machine handles I2C reception and transmission in non-DMA
-@@ -1127,6 +1131,9 @@ static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned i
- 	switch (i2c_imx->state) {
- 	case IMX_I2C_STATE_DMA:
- 		i2c_imx->i2csr = status;
-+		if ((status & I2SR_RXAK) && (ctl & I2CR_DMAEN) &&
-+		    i2c_imx->dma->dma_transfer_dir == DMA_MEM_TO_DEV)
-+			complete(&i2c_imx->dma->cmd_complete);
- 		wake_up(&i2c_imx->queue);
- 		break;
- 
-@@ -1194,7 +1201,7 @@ static irqreturn_t i2c_imx_isr(int irq, void *dev_id)
- 		}
- 	}
- 
--	return i2c_imx_master_isr(i2c_imx, status);
-+	return i2c_imx_master_isr(i2c_imx, status, ctl);
- }
- 
- static u8 i2c_imx_addr_byte(struct i2c_msg *msg)
-@@ -1252,6 +1259,9 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
- 		schedule();
- 	}
- 
-+	if (temp & I2SR_RXAK)
-+		return -ENXIO;
-+
- 	temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
- 	temp &= ~I2CR_DMAEN;
- 	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
--- 
-2.56.0
+I think that sounds ok. The only question then is deciding which way 
+should be default. You could argue that FZP unset is a better default, 
+because it fixes issues like you are having. But you could also say that 
+it would be a breaking change to be default because existing users would 
+expect it to be set.
+
+>>>> With FZP clear, BRBE is no longer
+>>>> already paused when the interrupt handler calls brbe_disable(), but the
+>>>> ISB in the PMCR write that follows it still orders the pause before the
+>>>> records are read, so only the comment needs updating.
+>>>>
+>>>> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
+>>>> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+>>>> bogus traces with the freeze, and none without it.
+>>>
+>>> A side topic, could llvm-profgen also check the callers if the leaf
+>>> doesn't match? This might help with kernel profiling, where FZP
+>>> stays set.
+> 
+> I think walking the callers would recover the samples where the program
+> made calls after the overflow, but not the ones where it returned from
+> the function the branch stack ends in. Kunal can say more about the
+> llvm-profgen side.
+> 
+>>>
+>>>> Suggested-by: Kunal Pathak <kupathak@meta.com>
+>>>> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+>>>
+>>> Seems it is good to add a Fixed tag, as Sashiko suggested.
+>>>
+>>>> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
+>>>>               }
+>>>>       }
+>>>>
+>>>> +    /* Freeze only if the overflow handler's branches can be recorded */
+>>>> +    if (brbcr & BRBCR_ELx_ExBRE)
+>>>> +            brbcr |= BRBCR_ELx_FZP;
+>>>
+>>> Could we spell out why leave FZP clear for EL0-only recording?
+>>>
+>>>           /*
+>>>            * Set FZP when recording kernel branches to keep the overflow
+>>>            * handler's branches out of the buffer.
+>>>            *
+>>>            * For userspace only recording, leave FZP clear. The kernel is
+>>>            * a prohibited region for BRBE, so recording stops on IRQ entry
+>>>            * from EL0. This keeps the branch history consistent with the
+>>>            * sampled IP.
+>>
+>> I think this doesn't get to the end conclusion:
+>>
+>> "... consistent with the sampled IP, which is taken later when the
+>> interrupt is handled, not when the overflow happened".
+>>
+> 
+> Will do in v2. The comment will tie FZP being clear to the new bit and
+> include the point that the IP is taken later, when the interrupt is
+> handled.
 
 
