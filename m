@@ -2,86 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090BE606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:57:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76272606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:57:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x4BkSDm6;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wdTxyHBP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NqEDuG6U;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xSyms5HO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+DviUS7LzbOFd8bjSpqguRnpvVkj3cwTY5RwDtNQ6IE=; b=x4BkSDm65JmLhC
-	sjr86XJ3SbFNIBEdTwd7Ynv/f9X13jLu4BYYeZtNhZTxBOfXgCawPfVdIFiIBvowrTNa+V64+NUdm
-	0H11A5cplLNIAxwUWw0FPqd37WrIMx3OlKirjQviIrT8+0SlU5I9o6VhRVh7ms39dk/R1eRlRe0yu
-	R2OFtb2EKXGDae6Fw8RBO4TSLK4gcTYcOVvrs4IMhecHMvm1mginnqEYuTr4EYSPiWhBn4IjntMbL
-	l2JxPzzqJ90JBL1lUoN9XIHNlgOusoZxi7oRghidSsDhLg+/bk614JXi/BS6QWJhr6w/35HdTrNhO
-	GUBUMXLeLkemOrTxvjUg==;
+	List-Owner; bh=Jjrbwkse/AjNdF4JJVPOED6ouZv612Inr56dijfIOuA=; b=NqEDuG6Uyifhk/
+	rzSihudGB9jxsQINsOry2TJvO29mFbn2UTDT7/vV5xDjTg7TNZ+fOCFGH6IQhwfO8lmmvbnr29uhL
+	Ky9krBa93nUFF4IIq8G3Ucmb+T8g4ctCva1EdRww5Nn1jwFuMcrbsZ+HC4HufiAQiSeZT2W32F4aI
+	Xw6KZvutdb6zKtR7/XUX2f7wA0TvakgfunkcMzUpu7Tzs6fVLYLrJkj7uSLezCXIxpsi36j7ZJqQo
+	2Zm5gev1uA1Za0C5BktAYBWVO+mMntniwMVR/wg+q5aWXa6nMqKVhRLwghpMG9eqCZKBnbEPopIv1
+	p8xKjmCwI+UgTL0areNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdS64-0000000AZW7-27DI;
-	Tue, 15 Dec 2026 12:57:36 +0000
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
+	id 1xdS6G-0000000AZbl-3tsT;
+	Tue, 15 Dec 2026 12:57:48 +0000
+Received: from mail-ed1-x52d.google.com ([2a00:1450:4864:20::52d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdS60-0000000AZUI-2WMz
+	id 1xdS63-0000000AZUo-0QpV
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 12:57:34 +0000
-Received: by mail-ed1-x535.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so754726a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 04:57:31 -0800 (PST)
+	Tue, 15 Dec 2026 12:57:36 +0000
+Received: by mail-ed1-x52d.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so913450a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 04:57:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797339450; x=1797944250; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1797339453; x=1797944253; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+DviUS7LzbOFd8bjSpqguRnpvVkj3cwTY5RwDtNQ6IE=;
-        b=wdTxyHBP77U2AeGKWJ394eAhcjVCByG0TKnVkValwUhjfbl7oX/YfvPN6SwG+Sh0eP
-         S9+tYKJP9hZOFFhaQYsIw0WYOwkFNMnJI2mgRpQz7J1xPxIaOYbHprJF75UgDVi4peAF
-         0vxrLGDdU8LhZp3TLajnIShWogn+MJb37QV5BZ6qIpuHmLHT/OHBsc2k4Q8+3LB1mO3d
-         pej0G20ecClPuv/pbMRLEe7nHctYWy03Qtgz8p6SWBTayNQw3lUIDAsXPwhb2x+hX5Hu
-         m5mXxjzsnxnrJkc1+KJm2ZnmdXN3lLnPGpTe8PKPOfJHYcLHVkhiQ22+Wesk1H0aQ78Y
-         dpyg==
+        bh=Jjrbwkse/AjNdF4JJVPOED6ouZv612Inr56dijfIOuA=;
+        b=xSyms5HOnwp4Yy/lu8RsYlyH2suM/lJ7xuQILBKkrPU7YDHrNrn62MrMoptk6SH5Py
+         5lByqwhKUykOxB8zGv4DW8vUhLMXOPKEcauT4mV4LY1MUq6Bj7g5m0v0euh7RS8DuSWu
+         7SwijG8dC4hQpvvRaHse1TsKycRfplbFNSMBFR7/4ivQqe7RR3NjewHrmjmbNu3C93vp
+         v7DsGFoEcdh+r2srvVTZt4IiyENNHp+I/QmUe70qzTEGGQDPBCshu+InXVxp1F7HJI9T
+         k+qpdjdZVB0kttpm76TPy+OEI/yoRt9D4fRJbqxwdBTeVHvPEUmhCbnlUbNr2hyjC3pD
+         S//w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339450; x=1797944250;
+        d=1e100.net; s=20260707; t=1797339453; x=1797944253;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+DviUS7LzbOFd8bjSpqguRnpvVkj3cwTY5RwDtNQ6IE=;
-        b=tMod4YRvxPFV0rYWmJ9vh39IJK6q5Q0CHyBaAG1AV1L0E4zNXZsdv83fWsMhJ+pYIQ
-         qsSBt+hkXsTaBo0FlqBGzvLbcwBebKscUgcGt5Gr+g0ZfeQnTCadxsEu8kncPwKc7l8Z
-         pipO9Z9IHuH/NUXLEUTEkqN/erXcDwxA/09JCYiNRUeo3zkBkZE05oHSaa6itC7Unx7m
-         A+/bfn5uJP8U5LkH0QkF5L78njOQkEiea4jOr9re3BHx9Hf3FdtpgLO7znYlTxJsDdH4
-         TIOQEew+WRGbBzhk1SrkvJJwpufLbFYGpZ67/yOF92Ym/PKNx/bjjJFiAWZwgCOfrLHU
-         s0tQ==
-X-Forwarded-Encrypted: i=1; AL+hErGW1A6a1KO4114jk/NR7Osi91tEVreg0/cRRh64340gRfxUDs9C1dXV0+MrKK+EKBa5PdFSy8n2o9Ym+uSvBaUN@lists.infradead.org
-X-Gm-Message-State: AB4q+uF4jZa8KCV8QzSYqYUw1KnjSIjJGRtFgfLkdryzB74l1jAGqcsf
-	YQVqNcOPVTlwV24y0ZQIwr5j/Hrw90v7uTxYyxx5WJ7uQU19X26sKQmYvlyz5+JjSJI=
-X-Gm-Gg: AZFdTZeahhhkksXamAcpi4FFWNXS4cXgPjmr0zF5TDijzVgzlUccz2ceOD3083/H2XI
-	GZmmQ3iRSkqKurRkTqQ6uRPOwy4+U54TaGfPSRPnQXxRSzWYL2k14fwQM8QWppip2zmDCzGoLf/
-	OJqFl2CT9zJDldfu37GKm/nay2IPNwv5bYmlaHQZvPp6QjirH2OcACgbBvriYEL8vzFRYQPhpxw
-	5Yoi+AgLh7XaORZThtqvGBI1Zflz4lxKcijhAu4SHsg5OTUA9MDwlG9GaipX/bv5gSUh+TkJcaZ
-	ujmasPUo5x8TDroctfYlJDvgBvoStr4nV+8vnK2kL8ztPg4o9NdLZR8GrmL7ZoTPiwrNw593J++
-	RwGvB/Q+pGdhdSTyYxIFrbH7Cts5JNQDp84en13fjqP8pMsHIYRQLsEcsbe/zWt5zQwYuOqqZrI
-	+3jY7qtYmyxoI45yjajRooPk9F1+R2Lvcx0SrJH1uHaYTaGVqXRGD5DH8SD0ysg2AgA8rVlRDWs
-	wR29DfkuqYYXd7OOOK/8PIcr8JMMclYWPVLTTjkexpuE3GL3HetiLcnPcQG0LcSRecXkQg7Th44
-	Dof3IhBbe7JoWYRB+tkjXw9ZqpBw5LMPrPBopzWUuhYgZX/tTrJcQ6isxaSjFq5sO7BARagZj+d
-	Fjc4KG3Or+0sMK5qEiT3Qd5J21gR/WNMC7130o7c=
-X-Received: by 2002:a05:6402:913:b0:6ba:1331:9314 with SMTP id 4fb4d7f45d1cf-6c7f77a6924mr1335906a12.4.1797339450272;
-        Tue, 15 Dec 2026 04:57:30 -0800 (PST)
+        bh=Jjrbwkse/AjNdF4JJVPOED6ouZv612Inr56dijfIOuA=;
+        b=YekS0jqoHUpuUmkaBsxy1xyjD+yFvLJvjrgB3SGosuKIihrPyFU1kM3eP0qXb+q1mD
+         srkcfF2dSTlTpG34V7ZrhZPMLMsK/O7eqXFREUdgtiyaJjaV5zwgx1wjXjeOc0ffsHop
+         0c/I2r35yonLtA1Cevp2aaYC+Bypcu8HdjEoYB2de8b3SNWzfr8D5LwTSeWspjfccpzD
+         CX/qEgoM9povOvpw/ufjxBoaRIpthpApQTTw4Pzi5M4GYFAFhg5adqcuEHmDl6Dr6BWa
+         hHXTG3tv9D79W93Eks514t8f4Rgt/BUcoVuGiiYKQetYxlieY6MBJQa+KdUd75eG8Nn+
+         3mQA==
+X-Forwarded-Encrypted: i=1; AL+hErGoQFnaQs2dHl/9ITmZe7O4sJ6ynyDFb+67crVQ1MIBO+bnq4PxXdJkvbJf3qkNlpYIlJ5pWkMj9TNMalEULU5u@lists.infradead.org
+X-Gm-Message-State: AB4q+uGv5znqFw7w+4rl8HdHOByBY0OmN5LUfNLndofRvL4cHKgiC0X4
+	nbX59+sWGmyLJl3PH5YdUor3wRxmyYp1kF8s1LSjw2wwL+hO8cHlseuTa95rrR7aQwc=
+X-Gm-Gg: AZFdTZc3A62Z68jwADzKFfsREj1H4+4m5EE+JB/PlhcqQ+AR19B05ypEuYWLPFDlCCv
+	oTa6qaYxrXpVLEQtPOmsMYD7JC081rbh3xexCmu1hIPKiP5B64iurOrFVpgc775j4H2EzFpuzoI
+	iy55rkVYFMbC0i2Y0C/ACgbCuZaIs0k+hqCrbe08UxUwBme878k4RYCFm145qzJVCkU0t6l9Rdl
+	kipiQIJc5UfuUc+oX5YCoJ0oR5n3DpjK3f4/h7JY8Krk9yK0yqmkcmU8xRV+jIdEstrXMzMTUKm
+	filEunWZLliDcXfcQlW/8EapCfSv1h+82yCxrzw9CWCrg7Bl/BdA2jYT49xSOc+yxE6kXa9YPrO
+	g/DORttJ1JeO7PuoUzoR82eL0T8xm13Ydjvt56okPWYHWfp8iMZ+O1yeq4eRF5zZ5uhuAH4B4KG
+	OuMztAZ1vMogX1ZaZ0oUgAAaJnm4l209q1atYpuqgoU3qYy0GNfBIKNTCLRPzg5pDXL/ylQtF8K
+	OVZTlJow7XO+nay6u6OLqbFdoTxCq0F3b6FT+bxErok6g9Q6AUPr70Ae4bb+UV9GDZatORWdqvs
+	msg6o26JlpNg8JGuiudmWJCKtmpvI+pfMxH8VFEejqOuP4mHNIUgiAxU+0pHCMuWVq5Ycxfj4iy
+	dNgm/ssdOcpcIG7MIKHxkw59KsJ888+OnxLWz7Ldp
+X-Received: by 2002:a05:6402:2812:b0:6b7:1c:eae6 with SMTP id 4fb4d7f45d1cf-6c7f9ec0f09mr1158346a12.10.1797339452659;
+        Tue, 15 Dec 2026 04:57:32 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650f89sm617405a12.12.2026.12.15.04.57.29
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650f89sm617405a12.12.2026.12.15.04.57.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:57:29 -0800 (PST)
+        Tue, 15 Dec 2026 04:57:31 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 15 Dec 2026 12:57:26 +0000
-Subject: [PATCH v4 1/7] arm64: dts: exynos: gs101: tune CPU thermal zones
+Date: Tue, 15 Dec 2026 12:57:28 +0000
+Subject: [PATCH v4 3/7] thermal: core: track polling state and expose
+ thermal_zone_is_polled()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-b4-acpm-tmu-irq-storm-v4-1-46402d9fa4d8@linaro.org>
+Message-Id: <20261215-b4-acpm-tmu-irq-storm-v4-3-46402d9fa4d8@linaro.org>
 References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
 In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
 To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
@@ -102,8 +103,8 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_045732_686571_4366A9EB 
-X-CRM114-Status: GOOD (  14.62  )
+X-CRM114-CacheID: sfid-20261215_045735_333918_9E0AB811 
+X-CRM114-Status: GOOD (  17.19  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,144 +124,145 @@ X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The GS101 CPU thermal zones are polled every 250 ms while a passive
-trip is exceeded, and they have no sustainable-power.
+Drivers that implement .set_trips() may handle boundaries differently
+depending on whether the thermal core keeps polling the zone, such as
+omitting or suppressing lower-bound hardware interrupts while passive
+or regular polling detects cooling.
 
-A 250 ms polling period is too slow for these clusters: on Pixel 6 with
-both Cortex-X1 cores loaded, the big cluster zone rises from 85 °C to
-above 100 °C from one sensor reading to the next (about 13 ms apart).
-With all eight cores loaded for 60 s under step_wise, the big cluster
-zone reaches the hot trip at 100 °C, where the hardware throttles the
-CPUs. power_allocator recomputes its power budget only on zone updates,
-which outside TMU interrupts happen once per polling period. Without
-sustainable-power, it estimates the budget from the lowest OPPs and
-keeps the big cluster at 851-984 MHz for about 90% of an 8 s dual-X1
-run.
+The core already tracks the current polling condition in
+monitor_thermal_zone(), but struct thermal_zone_device and its polling
+fields are private to drivers/thermal/thermal_core.h. In addition,
+thermal_zone_set_trips() skips invoking .set_trips() whenever low and
+high match tz->prev_low_trip and tz->prev_high_trip, which misses a
+transition between polled and unpolled when a passive trip crosses with
+[low, high] held unchanged by another trip or user-space threshold.
 
-Poll every 10 ms instead. Add sustainable-power, lower the switch-on
-trips from 80 °C to 70 °C and raise little-mitigate from 90 °C to
-95 °C; these are the values of the vendor kernel's gs101.dtsi
-(sustainable_power, switch-on and control temperature), and boards can
-override them.
-
-The vendor kernel polls every 50 ms. 50 ms suffices for step_wise, but
-not for power_allocator: with the gains it derives from
-sustainable-power (100 mW/K above and 200 mW/K below the control
-temperature of the big cluster) it oscillates at 50 ms and at 20 ms,
-and is only steady at 10 ms. The vendor kernel's own controller uses
-60 mW/K. Using the vendor's k_po/k_pu/k_i/integral_cutoff gains via
-sysfs stabilizes power_allocator at 50 ms (5-7 interrupts, 92-93 °C,
-1.05-1.11 M iter/s), but those gains have no DT binding.
-
-Pixel 6, non-debug kernel. Columns are TMU interrupts, peak temperature
-of the big cluster zone and the throughput of a busy loop on the two
-Cortex-X1 cores in million iterations per second. Measured with
-"thermal/drivers/samsung: acpm-tmu: fix IRQ storm" and
-"thermal/drivers/samsung: acpm-tmu: add .get_trend()" applied; all rows
-but the first have sustainable-power and the updated trips applied.
-
-Both Cortex-X1 cores loaded for 8 s, 2 to 10 runs per cell from up to
-three boots:
-
-  polling (ms)  step_wise                  power_allocator
-  250 (before)  2-6 96-99 °C 1.01-1.12   29-30  81-89 °C 0.48-0.52
-  250           4-8 95-99 °C 1.01-1.12   30-32  91-93 °C 0.80-0.87
-  50            3-4 93-95 °C 1.09-1.18   97-116 91-93 °C 0.87-1.02
-  20            3-4 91-93 °C 1.06-1.15   5-202  90-92 °C 0.79-1.09
-  10            3-4 93-95 °C 1.08-1.18   4-6    89-91 °C 1.03-1.14
-
-All eight cores loaded for 60 s, 1 to 7 runs per cell:
-
-  polling (ms)  step_wise                   power_allocator
-  250 (before)  11-75 100-101 °C 0.68-0.74  368   84 °C    0.42
-  250           44-46 101 °C     0.69-0.73  162   99 °C    0.52
-  50            5-6   95-98 °C   0.75-0.80  573   97 °C    0.51
-  20            5     92-94 °C   0.71-0.79  5-389 91-92 °C 0.62-0.78
-  10            5     91-93 °C   0.70-0.79  4-5   91-92 °C 0.69-0.77
-
-A zone is only polled while its switch-on trip is active (above 70 °C
-until cooling below 68 °C), so an idle phone is not polled at all. With
-the switch-on trips lowered so that all three zones of an idle phone are
-polled continuously, polling takes less than 1% of one CPU at 10 ms,
-and the battery current rises by 42-49 mA at 10 ms, 20 ms and 50 ms
-alike, and by 24 mA at 250 ms.
+Expose thermal_zone_is_polled() (asserting @tz->lock, with a
+!CONFIG_THERMAL stub) returning whether monitor_thermal_zone() schedules
+polling for @tz, and record tz->prev_polled in
+thermal_zone_device_init() (initialized to !!tz->polling_delay_jiffies
+so tripless polled zones keep skipping .set_trips(-INT_MAX, INT_MAX) on
+init and resume) and thermal_zone_set_trips() so .set_trips() is called
+whenever the polling state changes.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ drivers/thermal/thermal_core.c | 21 +++++++++++++++++++++
+ drivers/thermal/thermal_core.h |  2 ++
+ drivers/thermal/thermal_trip.c |  7 ++++++-
+ include/linux/thermal.h        |  3 +++
+ 4 files changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
-index b81c332e6c42..4be34b4087c8 100644
---- a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
-+++ b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
-@@ -12,8 +12,9 @@
- / {
- 	thermal-zones {
- 		cpucl0-thermal {
--			polling-delay-passive = <250>;
-+			polling-delay-passive = <10>;
- 			polling-delay = <0>;
-+			sustainable-power = <200>;
- 			thermal-sensors = <&tmu_top 2>;
+diff --git a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
+index e8d4da0aeac3..79bbd9531c5c 100644
+--- a/drivers/thermal/thermal_core.c
++++ b/drivers/thermal/thermal_core.c
+@@ -294,6 +294,26 @@ static void monitor_thermal_zone(struct thermal_zone_device *tz)
+ 		thermal_zone_device_set_polling(tz, tz->polling_delay_jiffies);
+ }
  
- 			cooling-maps {
-@@ -28,13 +29,13 @@ map0 {
++/**
++ * thermal_zone_is_polled - check if a thermal zone is currently polled
++ * @tz: thermal zone device to check
++ *
++ * Check whether the thermal core will keep polling @tz based on its configured
++ * polling and passive delays and currently active passive trips, matching
++ * monitor_thermal_zone(). Must be called with @tz->lock held (for example
++ * from .set_trips() or .set_trip_temp() callbacks).
++ *
++ * Return: true if polling is scheduled for @tz, false otherwise.
++ */
++bool thermal_zone_is_polled(struct thermal_zone_device *tz)
++{
++	lockdep_assert_held(&tz->lock);
++
++	return (tz->passive > 0 && tz->passive_delay_jiffies) ||
++	       tz->polling_delay_jiffies;
++}
++EXPORT_SYMBOL_GPL(thermal_zone_is_polled);
++
+ static struct thermal_governor *thermal_get_tz_governor(struct thermal_zone_device *tz)
+ {
+ 	if (tz->governor)
+@@ -1310,6 +1330,7 @@ static void thermal_zone_device_init(struct thermal_zone_device *tz)
+ 	tz->passive = 0;
+ 	tz->prev_low_trip = -INT_MAX;
+ 	tz->prev_high_trip = INT_MAX;
++	tz->prev_polled = !!tz->polling_delay_jiffies;
+ 	for_each_trip_desc(tz, td) {
+ 		struct thermal_instance *instance;
  
- 			trips {
- 				little_switch_on: little-switch-on {
--					temperature = <80000>;
-+					temperature = <70000>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
+diff --git a/drivers/thermal/thermal_core.h b/drivers/thermal/thermal_core.h
+index 7ef7c6cab437..9a85b9eca2bc 100644
+--- a/drivers/thermal/thermal_core.h
++++ b/drivers/thermal/thermal_core.h
+@@ -101,6 +101,7 @@ struct thermal_governor {
+  *			trip point.
+  * @prev_high_trip:	the above current temperature if you've crossed a
+  *			passive trip point.
++ * @prev_polled:	whether polling was active on the previous update.
+  * @ops:	operations this &thermal_zone_device supports
+  * @tzp:	thermal zone parameters
+  * @governor:	pointer to the governor for this thermal zone
+@@ -138,6 +139,7 @@ struct thermal_zone_device {
+ 	int passive;
+ 	int prev_low_trip;
+ 	int prev_high_trip;
++	bool prev_polled;
+ 	struct thermal_zone_device_ops ops;
+ 	struct thermal_zone_params *tzp;
+ 	struct thermal_governor *governor;
+diff --git a/drivers/thermal/thermal_trip.c b/drivers/thermal/thermal_trip.c
+index 4b8238468b53..65501c695f37 100644
+--- a/drivers/thermal/thermal_trip.c
++++ b/drivers/thermal/thermal_trip.c
+@@ -53,6 +53,7 @@ EXPORT_SYMBOL_GPL(thermal_zone_for_each_trip);
  
- 				little_mitigate: little-mitigate {
--					temperature = <90000>;
-+					temperature = <95000>;
- 					hysteresis = <5000>;
- 					type = "passive";
- 				};
-@@ -54,8 +55,9 @@ little_critical: little-critical {
- 		};
+ void thermal_zone_set_trips(struct thermal_zone_device *tz, int low, int high)
+ {
++	bool polled;
+ 	int ret;
  
- 		cpucl1-thermal {
--			polling-delay-passive = <250>;
-+			polling-delay-passive = <10>;
- 			polling-delay = <0>;
-+			sustainable-power = <1000>;
- 			thermal-sensors = <&tmu_top 1>;
+ 	lockdep_assert_held(&tz->lock);
+@@ -60,12 +61,16 @@ void thermal_zone_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	if (!tz->ops.set_trips)
+ 		return;
  
- 			cooling-maps {
-@@ -68,7 +70,7 @@ map0 {
++	polled = thermal_zone_is_polled(tz);
++
+ 	/* No need to change trip points */
+-	if (tz->prev_low_trip == low && tz->prev_high_trip == high)
++	if (tz->prev_low_trip == low && tz->prev_high_trip == high &&
++	    tz->prev_polled == polled)
+ 		return;
  
- 			trips {
- 				mid_switch_on: mid-switch-on {
--					temperature = <80000>;
-+					temperature = <70000>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -94,8 +96,9 @@ mid_critical: mid-critical {
- 		};
+ 	tz->prev_low_trip = low;
+ 	tz->prev_high_trip = high;
++	tz->prev_polled = polled;
  
- 		cpucl2-thermal {
--			polling-delay-passive = <250>;
-+			polling-delay-passive = <10>;
- 			polling-delay = <0>;
-+			sustainable-power = <2000>;
- 			thermal-sensors = <&tmu_top 0>;
+ 	dev_dbg(&tz->device,
+ 		"new temperature boundaries: %d < x < %d\n", low, high);
+diff --git a/include/linux/thermal.h b/include/linux/thermal.h
+index 306ad17aed89..b6f094bc462f 100644
+--- a/include/linux/thermal.h
++++ b/include/linux/thermal.h
+@@ -307,6 +307,7 @@ struct thermal_zone_device *thermal_zone_get_zone_by_name(const char *name);
+ int thermal_zone_get_temp(struct thermal_zone_device *tz, int *temp);
+ int thermal_zone_get_slope(struct thermal_zone_device *tz);
+ int thermal_zone_get_offset(struct thermal_zone_device *tz);
++bool thermal_zone_is_polled(struct thermal_zone_device *tz);
+ bool thermal_trip_is_bound_to_cdev(struct thermal_zone_device *tz,
+ 				   const struct thermal_trip *trip,
+ 				   struct thermal_cooling_device *cdev);
+@@ -366,6 +367,8 @@ static inline int thermal_zone_get_slope(
+ static inline int thermal_zone_get_offset(
+ 		struct thermal_zone_device *tz)
+ { return -ENODEV; }
++static inline bool thermal_zone_is_polled(struct thermal_zone_device *tz)
++{ return false; }
  
- 			cooling-maps {
-@@ -108,7 +111,7 @@ map0 {
- 
- 			trips {
- 				big_switch_on: big-switch-on {
--					temperature = <80000>;
-+					temperature = <70000>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
+ static inline void *thermal_zone_device_priv(struct thermal_zone_device *tz)
+ {
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
