@@ -2,78 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D75606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 05:09:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2403606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 05:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pbkG2daF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1r2vsrY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=niC/Y6iA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeCWMSaQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qP8zZThCV3jSD57XUJC5K2V0Xun/zXNGuncyQHl8Af8=; b=pbkG2daFp0BsAMKXLTArJQLmh5
-	oUlLI29mMCMIX6seuv8TaZkdeaM/eXjUer7LhGREHhQO61dW84G0+x9iXsyng7UajfjhTRKU7/W7k
-	xLG24iT5kPJlMPw8ClZP49XQwxDsfuhAyST+3tgbEclWGWV0Uc5gB/ra6nMFllh3BSg4Ur+8ay/Gm
-	Co81cRGjgETPMLt119QpB0lTE5jsN28mIK8sukXLi7ALXuENXhQFZbcFiHGrF4oDN5FzwQzP9jXBt
-	MN/jTUIyS49I2P8btFRaWdHz3vzE74cpLY/LcqKOBE8u8sYxf1dfssAmeg6oJRuOvCTfUZVR379eh
-	7Gt1UUYA==;
+	bh=sASlnBid3qT3vwJL/ismZTgUaj6eG9rj4NPiFxGEOY4=; b=niC/Y6iAPj3QDpTQAa6doHAekZ
+	VhS77lubuYqJ4gDos3I6TPrAfmsgR/m5qPgX6C6dAcISCjZw5tGh/gcUycFK07Lt9gAfwYBVT13uy
+	JCYhrjb3DN9ZEXYgLiiTTvcKhxWxplDhboMcByWFjw6aWXIprJJKBQUHmb1Ts96CvptpWByTHbeGN
+	X241/uJVStuDvfKjUEa6T2hptSr6hTGpGqzTw7YV2hzs2l48wmtKmEawcDV8NS4J9Bhonl6FPlnXE
+	hMF+CiN7LlxGEP7w3YHC/WvWoLu3D9sg2Y32ER/f+a9pJDdOPG6arCHj4uJjM1Q6AWKEmyytsNVXZ
+	iokJVPIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKmg-00000009d46-1rs3;
-	Tue, 15 Dec 2026 05:09:06 +0000
+	id 1xdKns-00000009dIV-3Yx7;
+	Tue, 15 Dec 2026 05:10:20 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKmf-00000009d3o-1oZ4;
-	Tue, 15 Dec 2026 05:09:05 +0000
+	id 1xdKnr-00000009dIL-2iyp;
+	Tue, 15 Dec 2026 05:10:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B415742447;
-	Tue, 15 Dec 2026 05:09:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB271F01564;
-	Tue, 15 Dec 2026 05:09:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 67B354471D;
+	Tue, 15 Dec 2026 05:10:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797311419;
+	b=gSpCSZoJff3+gLfz7YgDR+bVFXs7ebh94cL+Pal+IIWN80gMitrkf94tJ6vDKtDyXDUV
+	 6uaP/AAo3T3kSE1U+3HwZcuf4FqXo/yoqepKGiuhNSeAIvIYMPjjFjXJte/cYw2zbrEIr
+	 DVs3IoZMTuNIyvwIYpBwBHptL4G/KL4aA4QUtXcen3vtIAbv+6YX8zkAfVVDLYkCEc3eL
+	 Ul9I3LY+6uazaZLWzfujGx93XUQnwuxlnJTsMAcbnIKGWWghlRMthXX0V5p9Ii00E9Qy0
+	 YAqPCKzKFC6QuAIBPRkDCE+y65FsYP/Tm6DDC4myaj2llTgiAOUuLB5CC0DkBPY8IZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797311419;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=sASlnBid3qT3vwJL/ismZTgUaj6eG9rj4NPiFxGEOY4=;
+	b=pO+L3LEwEwFrMsxQl9Q7Fb4k+svH15nDsMF49q29UkY7RXptyKjqVMasZCd4dX9axsTW
+	 IzxCs/BhawkChQGM51rCSPXuChSlaOKkOTWCO0TsfxngrFba1g9DllKoNF/PdSyLDEpuq
+	 qZMGj+OhP9yVMA1sIL559dJM6mdglwAYfKac0AR+x4YU/NpfUAcYqr6U00dt3AqQ32aSv
+	 EZ0m7isSlPqR4fxEj1jgxC3HDa3EzriAx2tSQaBek7A6mH+juR2RvqpXhH06utReD+sgu
+	 fur6RPTma9yFLhwROr+jZlNUEG8ViHzXHkeGEX4cmqVc9p5UsStSOBX01Ju2a/BiOBQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C754D1F01564;
+	Tue, 15 Dec 2026 05:10:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797311344;
-	bh=qP8zZThCV3jSD57XUJC5K2V0Xun/zXNGuncyQHl8Af8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=o1r2vsrYczsXO9PCnp2D0NR3Zf9ZKYw9mN89RGWY/SsU7q7f263H+caaY4jzSiwxd
-	 rU6mcHg4jQlqynoPuwETrMubck+HYJ1ZO5EcPDuTTd+skfbYBK/WIcRyFCqheffzKx
-	 ctaOP1LTiQw5bwtYzXNLQAIGLRn6GzptCJOtH8Im/s4ulj0Y4S5jQqQ1dJ3GI8MtGs
-	 W1xVzyTsW35rDc0K3Zfx50BKH77h5Q1nVwfsw7M3JVvL5OVl0N0iYs//2vm1INfvzP
-	 V2HA1Cts48UbQjlqNdOcUpKmD9TEyC7PvLVNRTV8Fg81dt5bW4n1ED5UjTfhKCjR2l
-	 i+hl6bDk36/og==
-Date: Tue, 15 Dec 2026 06:09:01 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Benjamin Robin <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Abhash Kumar Jha <a-kumar2@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Rob Herring <robh@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
-	David Airlie <airlied@gmail.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	dri-devel@lists.freedesktop.org, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Andrew Davis <afd@ti.com>, Tero Kristo <kristo@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, linux-phy@lists.infradead.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, thomas.petazzoni@bootlin.com, 
-	Andrzej Hajda <andrzej.hajda@intel.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Gregory CLEMENT <gregory.clement@bootlin.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>, 
-	=?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>, Vinod Koul <vkoul@kernel.org>, Jonas Karlman <jonas@kwiboo.se>, 
-	Swapnil Jakhade <sjakhade@cadence.com>, Robert Foss <rfoss@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
-	linux-kernel@vger.kernel.org, Milind Parab <mparab@cadence.com>, Nishanth Menon <nm@ti.com>, 
-	stable@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 04/21] phy: cadence-torrent: make cdns,num-lanes
- optional again
-Message-ID: <20261215-glorious-slick-marten-facefc@quoll>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
+	s=k20260515; t=1797311419;
+	bh=sASlnBid3qT3vwJL/ismZTgUaj6eG9rj4NPiFxGEOY4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NeCWMSaQyDZtEHUQr+s/9cGCovJ/IqI3JiArUJt76uQRE73Vvi02I3ZefSjIg+KDE
+	 YI54fViPqGrDgWqVtrmLcs6Zu8R6gUCNsfJJyDBJ/iXVafbzAHPp+5NJGY2JT/ooOu
+	 OBL58dkR754bYPdKMEkQxmn86AGkJzeEMIkjperVNEKQNPiKsIrzlnv5OCqxUPpr9K
+	 tZbsJc/aHenCQK5jS8BHnebXe4Ic9/38eruPGnwh+q6GUNd3LaMgtf0xWmM6xUksRw
+	 e8n1cE+V9AGwoeuEIrDGaFJ55PC1OP8mtk3HHqiQLbAoQPLu67BcXH10DHm27dLffs
+	 caLLoVctqOnbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2A9A053F96;
+	Tue, 15 Dec 2026 05:10:18 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Subject: [PATCH mt76 0/2] wifi: mt76: mt7921: check the length of two
+ firmware events
+Date: Tue, 15 Dec 2026 13:10:16 +0800
+Message-Id: <20261215-mt7921-event-len-v1-0-6e0a5dcb5277@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALjLIGsC/2WMwQrCMBBEf6Xs2YUmhRb9FfGwiRMb0SjZWITSf
+ zfRo8eZefNWUuQIpUO3UsYSNT5SDWbXkZ8lXcDxXDPZ3o7GmoHvZdpbw1iQCt+Q2AcRmUyPMHi
+ qt2dGiO+v8kiVHun0a/XlrvCl2RrnRMEuS/Jzq/68badt+wCdgGvpogAAAA==
+X-Change-ID: 20261213-mt7921-event-len-cfaaa710ef3c
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Sean Wang <sean.wang@mediatek.com>, 
+ Shayne Chen <shayne.chen@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Maoyi Xie <maoyixie.tju@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797311417; l=1003;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=3AVKiFBzo5Ndh+9hcW6xe+DVfUhXlM79qTbY+eijQGM=;
+ b=Mgr3swel/Odm8e2ogeIQYU5SqKF78QUvCz58bVTJJ0Nwh8gxYgGm1izqmxtn2aZO6NCq0iQju
+ dwUGbtS4k74DUwSATbFrtlO3LA9vMOzI1kf9A/rsWLTHEdtWoHqxzcz
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,40 +113,42 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: maoyixie.tju@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Two mt7921 firmware event handlers read past the end of a short event.
+The patches are independent.
 
-On Thu, 10 Dec 2026 15:57:12 +0100, Benjamin Robin wrote:
-> The driver originally defaulted to four lanes when a PHY child node did
-> not specify cdns,num-lanes. A later change, as specified by the "Fixes"
-> tag, made the property mandatory, causing probe to fail for device trees
-> lacking this property.
-> 
-> Initialize the lane count to four before reading cdns,num-lanes, so that
-> nodes without the property work again. Explicit lane counts continue to
-> be used and checked against the total lane limit.
-> 
-> Fixes: d09945eacad0 ("phy: cadence-torrent: Check total lane count for all subnodes is within limit")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> ---
->  drivers/phy/cadence/phy-cadence-torrent.c | 10 +++-------
->  1 file changed, 3 insertions(+), 7 deletions(-)
-> 
+Patch 1 fixes a bug found with a CodeQL-based static analysis tool that
+we are developing. I noticed the bug in patch 2 during an LLM-assisted
+review of another report from that tool. Each case was reproduced in a
+userspace harness under AddressSanitizer. Not tested on hardware.
+Compile-tested with W=1 on the mt76 tree.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+I used an LLM to help write the harnesses and these patches.
+
+---
+Maoyi Xie (2):
+      wifi: mt76: mt7921: check each TX free entry against the event length
+      wifi: mt76: mt7921: validate scan done event length
+
+ drivers/net/wireless/mediatek/mt76/mt7921/mac.c  | 7 ++++++-
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c | 7 ++++---
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+---
+base-commit: 7213ecd92918a5624ace604ea462e68821a5975b
+change-id: 20261213-mt7921-event-len-cfaaa710ef3c
 
 Best regards,
-Krzysztof
-
-
+-- 
+Maoyi Xie <maoyixie.tju@gmail.com>
 
 
 
