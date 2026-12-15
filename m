@@ -2,101 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E48606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4366E606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0pGYJnFc;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2p17lOX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YqfcGdL8;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=C/c91C2m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=; b=0pGYJnFc8MO249
-	giuwtMXCBMXB7ZWnHKeCP1m/9imYP4QzfoyzxbhwfV8i/pVjfF2ME27p+jrZD3idrIW5MTTBXgiLb
-	M7JN0tZEOy+4mqZGEBkgnc9ihmN4wndyb7gxKzQDh0SgBr/7+urg8h2ZTaXMZ30XF4IHo5w4l4fsB
-	rcu70mVEslI3DQHXVR6FyOGyXAMs9eGliiT+7i4WNILrVl6u6BLhbI5STdfPAmcVla4uwHHbarrqO
-	WPztaaO7VS1W1zpiGK0AUrTtsvMQv26SR2zq+FkYESfUNVxkRifD+dOLH/GDVMnampbqh/heRD2GO
-	zEReKcW8uFlNKC4Vgi8A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=X+u87euJWlSCWM04zFig1VN5FJpRiSIprjyXDB2cw6Y=; b=YqfcGdL867OMFhW6vpfyrlvHzT
+	gKB8xNfadtYhgYbmAwEKJYWB21HmHTlqfqWOKuE0G2+TF9zj5rZCKd5PFAolvkDKeLOBYSS+Czkgu
+	fL8pXeNyLAk8abV9NCRi0oY+RU/ItmLbzWxIYv2xOHY5URAXZEnOxnaktfm3HbhDlOOgpJk1WnQ53
+	U0Tu0jlUi1LTyszPzRXdkGp22vk12C/iA1MUldofDtnV9nhkL69sHu1HNG16sZm+0zDaWJ8xYSGBt
+	CfCTy42usqtst/Uv9vKJ6uwmM7b6Y2XV8EuW1Q6eFXB7ejjCSQIUgIPTzsvZ+gwH811RloDvLf+Ns
+	DzlgJU9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRCc-0000000AOd3-13XH;
-	Tue, 15 Dec 2026 12:00:18 +0000
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+	id 1xdRCq-0000000AOn5-0tHv;
+	Tue, 15 Dec 2026 12:00:32 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRCY-0000000AOa6-2DQ4
+	id 1xdRCj-0000000AOiI-2OSa
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 12:00:16 +0000
-Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f052ae3c86so3585355ad.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 04:00:14 -0800 (PST)
+	Tue, 15 Dec 2026 12:00:28 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso6258615e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 04:00:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797336013; x=1797940813; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=;
-        b=M2p17lOXFNAPQ3AXJwOhU6H06ygc4o/m2ALtoiD2tE5AjjN4NKP6rLwNm5WBhnLKuG
-         kqMVTKa1u5Fmx4a45/G3lK97M4lBK4GRO1/PFjtLUOM9aCmQUgNHITyqqxKmJYoF3aHb
-         JxJgCnjrI+zyrzEDgdUtbIk7DLjp203OWKgL1Osq/kj6Qc3Q3uk+aaBEGgP6dLujQGFo
-         vkeHCsEiz+nSIZB2zHG+a4U2FBBUdualdzANLCGF/aYr2OzBUypQ/WVlph/AoSQnLN1m
-         f1ClsuSDFT8WkHhrixri7lXU1+5Y1zr1HRNUAoeliMr2GhroPtXUAqyikgk1Kh87WB3m
-         hwMA==
+        d=pereq.eu; s=google; t=1797336022; x=1797940822; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=X+u87euJWlSCWM04zFig1VN5FJpRiSIprjyXDB2cw6Y=;
+        b=C/c91C2mRCcSRSOr+dia0SfHVQEMg7UiH4dJXr+XrdmimxI/A3faJC+15WQSVn3MNB
+         X3Q/ftMh7JnH25YxsRlzHUHcS24S9BXkVtNLQOEEyC0bcZ2vHYjTr1bbJ2bHTLbipL/R
+         NQgI6M4GxO5dhrTEHKftndK3J/Ots4iE77omVduWh160OHk/CfffORuuvnhwX+UOGN+Y
+         VpJlf+LfVaHnvlKO+asTLwaa4zsIDhsgYl9M8mDVbfiYFIBck9rPRCvgc12IR9fvo5qX
+         Ki3XEfd+Kd/imdhEH+eS09v1GNvGu1Wh4Te+FbsSO7FaOvXtR4h8DX+HnU6pv52O6d6e
+         vs/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336013; x=1797940813;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=;
-        b=qO0Bz6SR/GhnO+k4OIrNH1GtdIXDK//03/AxtNFqhNWiMVLFhKlvz1XDtVC5R603Cz
-         eykkGtfEhWsiqKmKyr6d3Ge10pkXTq8xfDc4quR7Pb+gkW4oUFlur81RIi3JPFTQG2Wh
-         mR9fqPMJEXi98q96eNLNb4LD/Xp+ExAIf6sFMzvtolKAFfm1AZttJPDTeG+o2efF2og4
-         vhvBItMeptRC1DIvUwLALVunzYI5qXKmGRtBMG1Wv2Egcjyakfvd5CRmVKj//kWXAT9u
-         lkoIHgtzZAq2bEbm3BoHPtTaf1WNZAwzV0x3ce1bcLGyOXuBjS4tu0BZFLO8dH87ZHmg
-         UVRA==
-X-Forwarded-Encrypted: i=1; AL+hErHRN9VK5tCRto5AX0oVmuWtPDBb1w1Pz3gHatx88SyeuILRCZFrvDxTp4nPgYFS3Vh/dZV13Ke9gOPZ8kJLkgNt@lists.infradead.org
-X-Gm-Message-State: AB4q+uF2nwt/XJSVkWUjUuknr+3J2jYBS9N6a1i5buwsk/mhJAlo/0RS
-	OVrbtvrYSA56f+GnsDFSqtws94RernIcxy9+WRbbnPc1CGWosKVHFK16sT33Qg==
-X-Gm-Gg: AZFdTZePu85MrYqCrpXC7Zf5nvSkHr5s45+P+gdJxyXStlu5XScRIm3yqhAI8O2Q8jM
-	9MDMlnKJ8AyRSFt8l5FRcaxALiNrFkpWCiyctGf7IuKcHEj2cgIDaJm321aGXhz/IyIR6tal3qI
-	H4/3jCOw8ydsVlLSyn4B1/HA3OyOBUYg8XO3tBj63/Up3+MkuzVrYQV6+v97JLqbzq7gNNnQM/4
-	T0mKzn+pbupm74DshbFeN/LUGMp620UBFndD0urnnD5yLFHkloaUikjQuGa4bAyZjv9b1MkFRZf
-	lan5Zx8aNL748wxxXyXKc4w27AZGmfl04ZLbtmSaRufwguGHOgu9pF98WmwPDj6u1wqVz2VwTFC
-	oLfHxY9wcTaTU7hvcfOajek1N3U4NO1+g4NzBCcL+85LM9HDkAOgexRxTwlGvDuwxZOfzChJCgG
-	HkVGox/nFOmurkQEmWjuLQM2NIlo+QG26uBeq18BREjGuwLpABIRPoVV6D3kX228suS0ihxoiLe
-	APGqem9s2GceeLyfdOHStPLpOoXdARH9qnsfsnV7Lof6+rVKsrrXWkUcuTyf4KKyanEIfRTkF+S
-	IsCLc7WEpXxA2YFt0jFXDeoH1W4O4Fybmtek9cpBXjb+gr9KaABdtzam5g6JK70HUMQTi77IVk3
-	Quv3pYbIWRylgBO+UoAjyiVvu9kXRxQxOQw984KyCdW6Z
-X-Received: by 2002:a17:903:144f:b0:2ed:34e2:a997 with SMTP id d9443c01a7336-2f4a94f26f3mr84804915ad.50.1797336013619;
-        Tue, 15 Dec 2026 04:00:13 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm17117205ad.16.2026.12.15.04.00.10
+        d=1e100.net; s=20260707; t=1797336022; x=1797940822;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=X+u87euJWlSCWM04zFig1VN5FJpRiSIprjyXDB2cw6Y=;
+        b=HP5gnqPXr6yOCQtzC+DIrSpLodbL6mUu1A4x+9gZdpr7Uzwqlpr/5ESibhAdkRtRIP
+         6oUvfF2nkiE7XTWYtxEllEpBN47I3gbqKM4c6j3QTjBa0ed1KO7XWTzIRtnhQ6jkbKuO
+         /GF1qczoZMSUQKFNDGiLLsjuQiw45ERl+H1R5W9R53OX8MfoBtcsc6DD2kxmmHFD6Rz8
+         L6AVj5Q6U1FYEGBbqCOkw51d8yostxvA09/8DaKHgQo5liwDQ+a4G8PI8jivQ4q+E1eU
+         Xrrc6MokOKPv/OckcAml9iCwg7SRcRWtfV3KdLOyi5OXUDdhbW8q513peiFSDM/CLZQ/
+         aMMA==
+X-Forwarded-Encrypted: i=1; AL+hErGWz0RQDLKma8W8lftElTr9oIejp2LU3YA0ZRngUkp1KO4I0aBdMjLRbezqXEWTGtkCBkdmSd4pIdl3rtAAj83I@lists.infradead.org
+X-Gm-Message-State: AB4q+uHlGpG+5tUlGZnn2whygXUnmTG9MuTD9cgM4bW9vqGfmB7tMnFb
+	DN9NvAAwZT+/XFAaXK3upX7BMBXuRJgAK+ImmX5LPRvA2L4PvrLzgDWWZvGZsIEHa2E=
+X-Gm-Gg: AZFdTZe9735Ad0GYDHnX90Fty+s8pKSdDbqdZWtKMympOxWhb9DRZR2mLagaegs4OBl
+	sprVGcrirm9f5HnjMZVJiqpEhgweF5DaX3ZuKPGctgizuggrCLPOO7SApiagfMH9ZNbNXPyEovZ
+	s9tXFJCSWVJ7upprSQGfiIWez+8zdsab4A7nt35hXPJcbT6S4H+IDGwxy/Erhziju/WTZl9S6pI
+	gKwl1hf7NhN7F/7vKm6V5AlEbJtLvHlHlszCPfdn+cDAuaYbAG0mlZ4H7EkjR4Xe5JQu85JrLVd
+	Y3La3uTflWDeWPtXiMGmzPJ7doSx0OH5Cd1z7x91JfYUhDMYv6v2N+Pi0sUpx6ctDbRDB755fVd
+	p5hU+85WNe6k+5QrgHMKc7p4bVQ/DaQ5Kefj4a7qlhAaZv5Qf6CNvj4aSOm3TGCIyU6z7B8NusM
+	FQlOFXp3H6YcG/XSoP1VkFrpO/4H0UPRa+MsG5WCE4lVpjzNJyhmVxVcvCkHydO1mOU0lYATI6v
+	lpIv7y0dzorTko8zyapyfVKtOpFu7qiUA2QPqUBnsJa/aqChJy5xVvHQpiligr2hgyO3Grln9ZP
+	OJBljwrk2tDxgXjSoLSDwSqiNpofLnzhq/suPCyh+A==
+X-Received: by 2002:a05:600c:c172:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bd8c1cf282mr34537525e9.6.1797336021782;
+        Tue, 15 Dec 2026 04:00:21 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaeaasm41227155e9.10.2026.12.15.04.00.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:00:13 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v2 3/3] ASoC: rockchip: rockchip_sai: Propagate optional IRQ lookup errors
-Date: Tue, 15 Dec 2026 18:59:45 +0700
-Message-ID: <20261215115945.207942-4-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215115945.207942-1-phucduc.bui@gmail.com>
-References: <20261215115945.207942-1-phucduc.bui@gmail.com>
+        Tue, 15 Dec 2026 04:00:21 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH 0/2] KVM: arm64: nv: Fix a race in stage-2 TLBIs
+Date: Tue, 15 Dec 2026 15:00:13 +0300
+Message-Id: <20261215-s2-fill-race_send_v2-v1-0-0f8d4bef3e4d@pereq.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22MywrCMBBFf6XM2oFmJIr+ikjJY2JHSpRMLULpv
+ 5vo1uW5nHtWUC7CCuduhcKLqDxyBbPrIIwu3xglVgbq6WCot6iESaYJiws8KOc4LIQhkjN7Ph2
+ TtVCvz8JJ3t/s5fpjffk7h7m1muGdMvrichjb9LfaHNi2D4bSw06kAAAA
+X-Change-ID: 20261205-s2-fill-race_send_v2-cd2a13e97f55
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
+Cc: Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Dan Carpenter <dan@pereq.eu>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_040014_577049_0424DA9A 
-X-CRM114-Status: GOOD (  13.54  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_040025_672090_A01AD3D3 
+X-CRM114-Status: UNSURE (   7.74  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,45 +115,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Pereq found a race in nested virt TLBI.  Fix the race and add a selftest.
 
-platform_get_irq_optional() can return errors other than
--EPROBE_DEFER. Propagate these errors instead of silently
-continuing, while treating -ENXIO as the absence of an IRQ.
-
-Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) driver")
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
+Dan Carpenter (2):
+      KVM: arm64: nv: Make a shadow stage-2 fault retry after a stage-2 TLBI
+      KVM: arm64: selftests: Race a stage-2 TLBI with a shadow stage-2 fault
 
-Changes since v1:
- - Add a Fixes tag as suggested by Sashiko.
- - Remove my own Tested-by tag.
+ arch/arm64/kvm/mmu.c                               |  38 +-
+ tools/testing/selftests/kvm/Makefile.kvm           |   1 +
+ .../selftests/kvm/arm64/nv_s2_fill_race_test.c     | 567 +++++++++++++++++++++
+ 3 files changed, 593 insertions(+), 13 deletions(-)
+---
+base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+change-id: 20261205-s2-fill-race_send_v2-cd2a13e97f55
 
- sound/soc/rockchip/rockchip_sai.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockchip_sai.c
-index 3fcb8cfa51e8..d0e6a1da370b 100644
---- a/sound/soc/rockchip/rockchip_sai.c
-+++ b/sound/soc/rockchip/rockchip_sai.c
-@@ -1467,7 +1467,7 @@ static int rockchip_sai_probe(struct platform_device *pdev)
- 				     "Failed to initialize regmap\n");
- 
- 	irq = platform_get_irq_optional(pdev, 0);
--	if (irq == -EPROBE_DEFER)
-+	if (irq < 0 && irq != -ENXIO)
- 		return irq;
- 
- 	sai->mclk = devm_clk_get(&pdev->dev, "mclk");
--- 
-2.43.0
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
 
 
