@@ -2,72 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EEA606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 19:59:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64937606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 20:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vHpPKlQR;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rbeysta8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=caUnC2tD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/XVzPWL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GkHnrUKXbtMD2T/l24QiGP2EZyENJNLIw9o5ZnU3sTI=; b=vHpPKlQR63VNfT
-	cWAsOHa0rNB9/oKoDTxPokfUclpyTLIyUG2A6LDLw+cRBXt+MhYIyMWXM68CEefdx6qmg+T6S04lv
-	n5CLJZ3q2UP9tahwLENwDeHHEvyrsyIj/mildAQtfoXNn9yWIcAxthLkdF2ruqjyt30vbHcppbQEQ
-	OM3wusjrKuYpcKQyRZ+TbJg3DKadi+sA2ibeuJy3jHohI4COls1iyNYMEhcX4hVgSwY0xzi7GFDCJ
-	8krpV07BAv5cviBqa9FKFW/iaatq4fpLUmZsetvbsjBociBVrkGjm5BvyykOIpHgJZmnwEYqWTnAZ
-	0t2IGl9jUwzUoquEUvkg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=+LzcSHphv+o08I3JUl6p2KSAC8ieDvht+tnY7JUaMo4=; b=caUnC2tDBV1rQs2sBLJCwPQzHi
+	OfS39C8/UKkKVXjtzG5P7jR25/X8xXHhzTC/eZ79pkfxp+C1MM2B7kKhK50SOJ9qSy1O1Hd/TjbwE
+	xkH6i2ZClQnR9yR2XNhgdta20mgTvEd8i41zNbME1YvJ3hwYVhuQAy09wn4bYg4fzqLaYaoL8Rmik
+	2W3SmOSsEry82XwwsP/EO1Cg7hvzbM2GUOIPH4rqZ2qsfH4O3WhqjQUTUMQEwdX8nJSTwcBp0qt2x
+	MH6DcZDICBK/qsDL8Y2F91+8MkdhMH+ySUO/BcCgcZGykCnLCUKM53i+xMeVnn2xb6zx044d9utP6
+	dtXhgXDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdYgL-0000000BWTC-2BjJ;
-	Tue, 15 Dec 2026 19:59:29 +0000
-Received: from out-118.mta1.migadu.com ([2001:41d0:203:375::76] helo=mta1.migadu.com)
+	id 1xdYu6-0000000BXUo-0zZT;
+	Tue, 15 Dec 2026 20:13:42 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdYgH-0000000BWSr-1R6t
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 19:59:27 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=BX+nHrAvB1EFiKBwbvc9u1ivUSKtHS5lcKlDysbhEZQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797364762; v=1; x=1797969562;
- b=rbeysta8cCMF1C9kVuUpMKu1PuuxIotvMEcJ1DTI1NLnPU6h2NSTGZ1wuLLvZGYPAU22g+EX
- SYAZCyFzTYK4lN2T9ZP2Wb5PR3zsrUVzZMb7jOGNXHvHYa0W9xEzkW/p7ay/yBaHUHQ4d1rRZnm
- VUkuAXj7KtdznEuXRSkjwua8=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id e945475a1753e408;
-	Tue, 15 Dec 2026 19:59:22 +0000
-X-Mizu-Trace-ID: e945475a1753e408
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Mark Brown <broonie@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH v2 08/11] kselftest/arm64: Add a very simple VMM for use in fp-stress
-Date: Tue, 15 Dec 2026 19:59:21 +0000
-Message-ID: <20261215195921.1188347-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261105-arm64-fp-stress-kvm-v2-8-81a5172468f0@kernel.org>
-References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org> <20261105-arm64-fp-stress-kvm-v2-8-81a5172468f0@kernel.org>
+	id 1xdYu3-0000000BXUa-2lng;
+	Tue, 15 Dec 2026 20:13:39 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2474F410E8;
+	Tue, 15 Dec 2026 20:13:39 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797365619;
+	b=SSV+fvESIBK8AJmmMpZudhGuLzpG9YRwr1/bAkWYjHLVT4meqn5FvkBn7vji5RAcV8oP
+	 ImnTeldgNFMM1PgShdJReWEwSgaLG9qbnIXdP/bSsueciV4Pu1vAFmcHPEOCfvUw9L59b
+	 hL8YEA+4jbAYl5F9JldbbAelMMxgsYFDWVvqMrKu8L84mGwhPBWpbYJ+KFMdT8pdErhSr
+	 t23EwSQ5zpVlhSRZ9UgV4YEKF3Tq0oixeGIvrS/+ZOdYbhoYr4W7RUADRx8uKgZUrOYcH
+	 VUe7quby43B0IeQmUA9FFdp72lhGhQIYqxKb8dwF/nPS7wK9aAgbUNPNaNLRdTS4+XQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797365619;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+LzcSHphv+o08I3JUl6p2KSAC8ieDvht+tnY7JUaMo4=;
+	b=joXxW9BkpGUbr+dqWMDbAYm0uJ85wpTckqEwQ7mzHj9dCJ77YxNjDK+7iPPVPclzbtg7
+	 nkCLHJGXo5bDQ685xWQENOLgoZsbif47nsyyzxnym2g8fxk7gatT53a7ko8ZMRUDq78n2
+	 Syic3lAlHcO8jrflPfF2JswGpKjIwFgLu04Wt4NHzd1gt3YU+SIldg5M9I6xrAKfO5ZP0
+	 b4ouwlblnILoXwSurZoyfE7Oj0gmuCVl358ldf0i5uc6VafGSdk//QsPzYcTw15Kqz5Ni
+	 TMBiKgvzkORCHPAtYBik2ZZMjpbYwTIlDkwFIHBgp6ww6S8jfYDr8xfURubEZjQTMAA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 73D361F00936;
+	Tue, 15 Dec 2026 20:13:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797365619;
+	bh=+LzcSHphv+o08I3JUl6p2KSAC8ieDvht+tnY7JUaMo4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=d/XVzPWLitemw8O918p0hpGCIMRZ/kzPN67l5Z1U/qi8aX+qScImcDT5JihGLn5pz
+	 H8t2CyQt6TDzxg2TNxBJvaloAPM+TawPn5CtdfOywmqgNpwAUa40lasH0HIInU8/8A
+	 GmrvRg2ig7QnxaGUUggtlK1lrfdCIUUkkJI4NVohVIHUQydMrUCrkIZbFL+IU0A8XV
+	 +7fR2UGJi41YWNww50XyO9pJQJ5Ch3LW52w4wnkx1NPylQjgpg6cggrdW5pKfpux2M
+	 Ri/v2hYsBdTTj9TYW4FiA9fcX7E2wvrH3gCelp9VGtfde8UaFlzxUy5ynA6EccrRmc
+	 +VCWqhemAxMUQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E0D3454339;
+	Tue, 15 Dec 2026 20:13:37 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 14:13:38 -0600
+Subject: [PATCH] platform/raspberrypi: vchiq: Return NULL from failed
+ closed service lookup
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_115926_355372_CEB3C274 
-X-CRM114-Status: UNSURE (   7.48  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-kbug-l2479-v1-1-6897a26ca653@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHGfIWsC/yXMQQ5AMBBA0avIrDXRiVCuIhZtDQZBWkQi7q5Yv
+ sX/F3hyTB7K6AJHB3te5gAZR2B7PXckuAkGTDCTKFMxmr0TE6Z5IXLbqNYo1FJZCMHqqOXzm1X
+ 1b7+bgez2HuC+HzJVM7FuAAAA
+X-Change-ID: 20261214-kbug-l2479-7cd8fb82a18c
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Marcelo Diop-Gonzalez <marcgonzalez@google.com>, 
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797365617; l=1681;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=nL2H98MGmMm3maCcax+iajOtjgmqntaXJR3TsOMOTZM=;
+ b=Db2o+2cGR9PSODffoJ/k6ENfuwsbrlr/h6JHJH5VEE+EIuhqGZzj/66nzzjjCbyaCVvo1zUb3
+ Tpiri88Bt1gACSDlenkCiBYuCf6xf5Tidi7EQa5snloeXJW7tnYNYDK
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,34 +110,62 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: zzjas98@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mark,
+From: Zijie Zhao <zzjas98@gmail.com>
 
-On Thu, 05 Nov 2026 14:01:21 +0000, Mark Brown <broonie@kernel.org> wrote:
-[...]
-> diff --git a/tools/testing/selftests/arm64/fp/fp-stress-vmm.c b/tools/testing/selftests/arm64/fp/fp-stress-vmm.c
-[...]
-> +static void setup_vm(const char *path, struct kvm_run **run)
-[...]
-> +	if (ioctl(kvm_fd, KVM_GET_API_VERSION, 0) != KVM_API_VERSION)
-> +		die("KVM API version mismatch");
-> +
-> +	vm_fd = ioctl(kvm_fd, KVM_CREATE_VM, 0);
+find_closed_service_for_instance() returns the service without taking
+a reference when the lookup fails. VCHIQ_IOC_CLOSE_DELIVERED then drops
+a reference it never acquired, which can lead to a use-after-free.
+Return NULL on failure.
 
-Should this, and kvm_get_vcpu() in fp-stress.c (patch 11), pass the IPA
-size from KVM_CAP_ARM_VM_IPA_SIZE in the VM type? Type 0 selects a
-40-bit IPA space, and KVM_CREATE_VM fails with -EINVAL on a host that
-supports less (unless KVM is in protected mode). fp-stress would then
-report the FPSIMD guests as failed.
+Found by a static analysis tool.
 
-Cheers,
-/fuad
+Fixes: 3c27a36f2711 ("staging: vc04_services: use kref + RCU to reference count services")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/platform/raspberrypi/vchiq-interface/vchiq_core.o
+  drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.o; no new
+  warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/platform/raspberrypi/vchiq-interface/vchiq_core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_core.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_core.c
+index 48d6b1d74329..ae6372a26c8a 100644
+--- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_core.c
++++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_core.c
+@@ -312,7 +312,7 @@ find_closed_service_for_instance(struct vchiq_instance *instance, unsigned int h
+ 	}
+ 	rcu_read_unlock();
+ 	dev_dbg(instance->state->dev, "core: Invalid service handle 0x%x\n", handle);
+-	return service;
++	return NULL;
+ }
+ 
+ struct vchiq_service *
+
+---
+base-commit: 2074f453059e57b2dd8fab13757aaf71cebcd028
+change-id: 20261214-kbug-l2479-7cd8fb82a18c
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
+
 
