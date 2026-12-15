@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20E6606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 05:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D75606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 05:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vo2zZ+h1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAvXgvLM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pbkG2daF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1r2vsrY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=irzm0bAfEyg/Tys/RCU5DmtpQzTB2u3UtjJbPRUfeGQ=; b=vo2zZ+h1I3AT+ciqfDrG/bka2W
-	LL3X/KhGTX5gcQRmMZrqqilOTn45Q5VdBUzC7HuxVvsWQpS8nr85s5ViQcmNECekupFssyUQls/IU
-	sj+Ujpt4VK9kYfCdWeBeK9p19rExvb4E9qGspu234x5oqKoA5R7Pkx2emWpBPjRynVrqqfW9iwsgm
-	mmYA3tl2myyr0v4jPCMfmASES8A+UjcOChr0gRneQs9AKO4YrJ91mL03DkcDEUdSTWsP12lqOjyfi
-	BeVLXU3wRJThUkHe14qbFZBNkz9oLD26C1LQlMf2hpdHsQilp/t4MVj23Aso85Yq2aJ3em6fWUpzS
-	Ez6O+23g==;
+	bh=qP8zZThCV3jSD57XUJC5K2V0Xun/zXNGuncyQHl8Af8=; b=pbkG2daFp0BsAMKXLTArJQLmh5
+	oUlLI29mMCMIX6seuv8TaZkdeaM/eXjUer7LhGREHhQO61dW84G0+x9iXsyng7UajfjhTRKU7/W7k
+	xLG24iT5kPJlMPw8ClZP49XQwxDsfuhAyST+3tgbEclWGWV0Uc5gB/ra6nMFllh3BSg4Ur+8ay/Gm
+	Co81cRGjgETPMLt119QpB0lTE5jsN28mIK8sukXLi7ALXuENXhQFZbcFiHGrF4oDN5FzwQzP9jXBt
+	MN/jTUIyS49I2P8btFRaWdHz3vzE74cpLY/LcqKOBE8u8sYxf1dfssAmeg6oJRuOvCTfUZVR379eh
+	7Gt1UUYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKmg-00000009d4A-2DqB;
+	id 1xdKmg-00000009d46-1rs3;
 	Tue, 15 Dec 2026 05:09:06 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKmf-00000009d3p-1oZ9;
+	id 1xdKmf-00000009d3o-1oZ4;
 	Tue, 15 Dec 2026 05:09:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B78B84531B;
+	by sea.source.kernel.org (Postfix) with ESMTP id B415742447;
 	Tue, 15 Dec 2026 05:09:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804601F01565;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB271F01564;
 	Tue, 15 Dec 2026 05:09:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797311344;
-	bh=irzm0bAfEyg/Tys/RCU5DmtpQzTB2u3UtjJbPRUfeGQ=;
+	bh=qP8zZThCV3jSD57XUJC5K2V0Xun/zXNGuncyQHl8Af8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NAvXgvLMxudwL8NMsrjtLBgepb/pVSgCr0rwvoREi++83RCmDAJpHAwKstUA0L/I2
-	 sDr3q+hNE7DGXwCk2PlkofsP1OGUj0Zdms05Ow7IMQLxP2btkIh/+RL5iJW65gygeo
-	 PviGY1hxwIbCGuW1Pme/opBAsKFYzhDRogcW51zwo32C1o8V+QmcnlMHrdOKBjmixT
-	 FRxSkgJLQ/Dk2SHPV/sakD4o2EfE2R+jwV/cdLp3H/G1iG2mhH6xcmsq27wrC4XXtF
-	 VqmdFrDTZ6oHsqTpHkAZx4w1huieVLPxxsXdEUh7uG7EDzbTW7DakTCmn7DnSUkj8g
-	 OXz07ANim6Qvg==
+	b=o1r2vsrYczsXO9PCnp2D0NR3Zf9ZKYw9mN89RGWY/SsU7q7f263H+caaY4jzSiwxd
+	 rU6mcHg4jQlqynoPuwETrMubck+HYJ1ZO5EcPDuTTd+skfbYBK/WIcRyFCqheffzKx
+	 ctaOP1LTiQw5bwtYzXNLQAIGLRn6GzptCJOtH8Im/s4ulj0Y4S5jQqQ1dJ3GI8MtGs
+	 W1xVzyTsW35rDc0K3Zfx50BKH77h5Q1nVwfsw7M3JVvL5OVl0N0iYs//2vm1INfvzP
+	 V2HA1Cts48UbQjlqNdOcUpKmD9TEyC7PvLVNRTV8Fg81dt5bW4n1ED5UjTfhKCjR2l
+	 i+hl6bDk36/og==
 Date: Tue, 15 Dec 2026 06:09:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Benjamin Robin <benjamin.robin@bootlin.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Swapnil Jakhade <sjakhade@cadence.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Simona Vetter <simona@ffwll.ch>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Siddharth Vadapalli <s-vadapalli@ti.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Vinod Koul <vkoul@kernel.org>, Andrew Davis <afd@ti.com>, linux-phy@lists.infradead.org, 
-	Rob Herring <robh@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Thomas Richard <thomas.richard@bootlin.com>, Nishanth Menon <nm@ti.com>, 
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, devicetree@vger.kernel.org, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Maxime Ripard <mripard@kernel.org>, stable@vger.kernel.org, 
-	Vignesh Raghavendra <vigneshr@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Tero Kristo <kristo@kernel.org>, Robert Foss <rfoss@kernel.org>, 
-	Gregory CLEMENT <gregory.clement@bootlin.com>, dri-devel@lists.freedesktop.org, 
-	Milind Parab <mparab@cadence.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	=?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>, Jonas Karlman <jonas@kwiboo.se>, 
-	Luca Ceresoli <luca.ceresoli@bootlin.com>, Andrzej Hajda <andrzej.hajda@intel.com>, 
-	linux-arm-kernel@lists.infradead.org, thomas.petazzoni@bootlin.com
-Subject: Re: [PATCH v3 03/21] dt-bindings: phy: cadence-torrent: make
- cdns,num-lanes optional again
-Message-ID: <20261215-memorable-splendid-chihuahua-add5bd@quoll>
+Cc: devicetree@vger.kernel.org, 
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Abhash Kumar Jha <a-kumar2@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
+	Rob Herring <robh@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
+	David Airlie <airlied@gmail.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	dri-devel@lists.freedesktop.org, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Andrew Davis <afd@ti.com>, Tero Kristo <kristo@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, linux-phy@lists.infradead.org, 
+	Neil Armstrong <neil.armstrong@linaro.org>, thomas.petazzoni@bootlin.com, 
+	Andrzej Hajda <andrzej.hajda@intel.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Gregory CLEMENT <gregory.clement@bootlin.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>, 
+	=?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>, Vinod Koul <vkoul@kernel.org>, Jonas Karlman <jonas@kwiboo.se>, 
+	Swapnil Jakhade <sjakhade@cadence.com>, Robert Foss <rfoss@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
+	linux-kernel@vger.kernel.org, Milind Parab <mparab@cadence.com>, Nishanth Menon <nm@ti.com>, 
+	stable@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 04/21] phy: cadence-torrent: make cdns,num-lanes
+ optional again
+Message-ID: <20261215-glorious-slick-marten-facefc@quoll>
 References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,22 +93,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 10 Dec 2026 15:57:11 +0100, Benjamin Robin wrote:
-> The binding originally allowed cdns,num-lanes to be omitted and specified
-> a default of four lanes. A later change, as specified by the "Fixes" tag,
-> made the property required (while leaving the default in place) causing
-> probe to fail for device trees lacking this property.
+On Thu, 10 Dec 2026 15:57:12 +0100, Benjamin Robin wrote:
+> The driver originally defaulted to four lanes when a PHY child node did
+> not specify cdns,num-lanes. A later change, as specified by the "Fixes"
+> tag, made the property mandatory, causing probe to fail for device trees
+> lacking this property.
 > 
-> Remove cdns,num-lanes from the required properties to restore the
-> previous binding for PHY child nodes that omit it. The default remains
-> four lanes; a corresponding driver change restores that behavior.
+> Initialize the lane count to four before reading cdns,num-lanes, so that
+> nodes without the property work again. Explicit lane counts continue to
+> be used and checked against the total lane limit.
 > 
-> Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
+> Fixes: d09945eacad0 ("phy: cadence-torrent: Check total lane count for all subnodes is within limit")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 > ---
->  Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
->  1 file changed, 1 deletion(-)
+>  drivers/phy/cadence/phy-cadence-torrent.c | 10 +++-------
+>  1 file changed, 3 insertions(+), 7 deletions(-)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
