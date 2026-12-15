@@ -2,145 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D265D606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 14:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B15606A696
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 14:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cRfY5cOd;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nd3BSjDV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K+4cDuzJ;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gBIwxq1S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=X5HKX5UrFB3+mFUQrzOUSUTkiGYTq43J07qNnL/emZo=; b=cRfY5cOd3pKdzc0SzEMpIrY6Vj
-	YbQWVRV/sks++Ig2YoIrZS3Tnp3AWvoZVCvd6ycAi1qKmjjSYZ+StyZDZM69bUVSrueH+ypcr9892
-	ymec5o/dacaHEfxZjWydNsdEVJSdXnCglhfKQu7qMdS3hkDjOZEH3kTPw310Uyu4lAHNFCp3uPFuX
-	k23LBJ6V4+TscRlqZfxfpoG3Ha8s8Dh7pVEoWY8eK0P2+iP69kKsKN/uAxu+1NW2h0jIeq0pmAuxD
-	HuMkdIW2z+hYytxbbyiNi+rFqwT4bdUSxrBUyhCZh1r16E2n7UQhAxvYBTVLq0U31D9tNRGrC58Fp
-	fh+h/Xyw==;
+	bh=urIAySZJ5xp1RNIrQXrZlkDCS8VKq/NW5rOWazV6DV0=; b=K+4cDuzJsw2g3mXq8PXl8ysv0S
+	KFHrdPiETTBc0wRYYMTdXon1r33KaS+xzcTa5nnCNZeTBHLOy7fL0/uYt0VYSSks3D0yDO3LDkrhA
+	l7HaNyF3kGWle8q6CKh/IOebFjtaOo+Jk0v2arXuwNspT4KXk7w+eeolDlrbDIetxytXL2nZGLm1W
+	LzifcXmT4ERvrCLkyqs+jPNIVWIWmGlw2Z/Zf79qgRmHIkPKpsggyYbz8PxLNdUAzZbCj6InBjvu3
+	j5GglZN3qcvQN3vM06oCuqHD+MuVWy1YIwhljTuwX8nKkec9Fo03Fdi/AXcSBmIcquzVNi2aLc6RL
+	oWq6p2jA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTwl-0000000AuLt-2aeN;
-	Tue, 15 Dec 2026 14:56:07 +0000
-Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
+	id 1xdTxo-0000000AuXN-068R;
+	Tue, 15 Dec 2026 14:57:12 +0000
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTwh-0000000AuKx-2W1l
+	id 1xdTxj-0000000AuWK-2VEz
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 14:56:05 +0000
+	Tue, 15 Dec 2026 14:57:10 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fIC69icEOAEPw2IOTkxXh3oJwqq6gqbkxYGIhhGbKTMs353sXVDaJPxPG5z8fDkzgurP5AVCuVH9D2EvdX7mTNLc7fZmYgXyTxn0ymd+JtN87/Fx0DVQ1MoJioR7QXYPaCZoNnwHt87JWMbQqbkdbDHPnPfJqVg7/JXj5KTji6SLhaTzNqmquCfeUSgRiFHNqoT3dhJzg6yEH5SNRLK3NCu+GEeDAtuHmUieALpwhUYXyKex9EoT7vg55GLeW1NCtmVH12gh7DZBeA8PbXwpW51M2juMUKrDCgFULiHJ9JFTQyVEzqzAM+D492LUqkrDVj9X6dE5tkEC/EmPnRZA6A==
+ b=H7H6di4E3xaa4u5tmVjufMZAY3VjBBRuIuXxwSwzRbZD9zlas0WC5uxT2pNSad7uIQiQMi2V4be80kKRF49Ebr+BQIfum0INcCf/BeVqQ6Ax05P8Dcf2zTHrSC738s8OpVWscjl1+h2gw4VLjDv4kbVYUhOuf8cugaOY2hCtccHlEG1xvsnedq0iRmdmyrWvfSdNrGlxC8BwuLHmwGqH9rpcrcpwCx494soE13Y+jso9D75m2+3Zf2k7c46FlTyLAdK40pbZ5Muk/yrPz/h0Grvk7qe65vBsZIlsgqjsfQexadfMdJXC2jWqBZLM33KIhqe/hSJJYFdZYNZ6kAPd6A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=X5HKX5UrFB3+mFUQrzOUSUTkiGYTq43J07qNnL/emZo=;
- b=hKjcHlnYca0w/7CrB7Az3EJhVVu7UbakM1KdKzTvrvP8jRs6LmBk3owyI3MbrIZzcm22uOt88RfNCGzC5htjlXTghwePJcgjMBEInbZ+qsJdwdQc6OJypOkoWu45lIMBb/xO3YS4xpdEYj5h0/lI33nL8wGqu7ef1sOp7TII0lYpHBhaizHHKOug7pYy3KiEvIpY8SUVklJwm7rz8GKeb1JnzxnFQ8xRZrRb3jXcV7ByZe3R9AtgezzmFrMaZLf8kp99kT23LC/67C7g3KPKRKpyLpz1NcbGJjpxaY9+8fn/iYkuM2QlFN4bBqONzVNGygLGyXdFJV8BdDtnwG2NKw==
+ bh=urIAySZJ5xp1RNIrQXrZlkDCS8VKq/NW5rOWazV6DV0=;
+ b=dv0SeohMD5TVGoWWL1BPAGg31OR8NXAg+Oetz79A0wWK9ThJpEXAg8jcTMNMhWeXPN8SeHQwA6H10A6BF2yLMSS6Z7ELazQrqGxXpt9OsvCjBqBvwldmiB1Wbojqf3lJLjKdXsgm8d9nTvC/kxN5R/mr4XW11mDYtD0412aAGTRW4ZAp38bzlgAhfOKWuaqc0bCpnkcItl/lcHRyVnFzfNJzNhPppJgXpQweUmdesQ3FK3vAuJJZgVk6SvhHGoFWEGoxPgQpDtZiSTIEthYgfuN8+bhrhbbrhbuQsWq1lT4GFwcf9SeTQ5aa6i+D9bX1fmwVQty0JCjJtIOZ//0WWA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=X5HKX5UrFB3+mFUQrzOUSUTkiGYTq43J07qNnL/emZo=;
- b=nd3BSjDVgoIXCE23BzHPD1dYqAAJNoLzmnVo58PkiwR2zynIQ6myieq9jZq97tLEp0CAEnmmyPJF17+y+oltnRncM4lPyktKhEsIOmaCgXM8ELfCmy589qTH4BAYrn0YiApjnWY44EWsYe53HumzLbGuawfG+TxebM/tyU1wTTg=
+ bh=urIAySZJ5xp1RNIrQXrZlkDCS8VKq/NW5rOWazV6DV0=;
+ b=gBIwxq1SIUCIf7e618BxnMNP2hGLdX+Wrur86Qxx1AA/TRhWZh2K4AGitlH0GcF+vm/H2/WYOpicj2rBssWVlcN220PI4XOV5VH6fAKEZWWFxiV4SFKL4JO0VeX2grHNnNNJsDk9zq6E4MkY5KjUFYxRVL1mDQ/RNGVtWHR4wgyLkG0nzc+3+opOZOVWH7XmQt7/iaj5FBy0gHtxoAJ0g2ICblOrxCCyla8Dk4GTYqrpaYzPPl2rndixPYp32prdl7gd4Lywp+Yn2yO41+nGvQPwbXEohY5dafF8VeWar6thte21KtYBgFiiIsjDdfUk3Kx4O0wjiuSm3VZ7Ak45VQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB6798.namprd12.prod.outlook.com (2603:10b6:806:25a::22)
- by CH3PR12MB081100.namprd12.prod.outlook.com (2603:10b6:610:39e::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 14:55:55 +0000
-Received: from SA1PR12MB6798.namprd12.prod.outlook.com
- ([fe80::e317:e4a3:6ae9:8c54]) by SA1PR12MB6798.namprd12.prod.outlook.com
- ([fe80::e317:e4a3:6ae9:8c54%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 14:55:55 +0000
-Message-ID: <418d59bd-d583-4eff-a109-38e274d9c834@amd.com>
-Date: Tue, 15 Dec 2026 20:25:46 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 4/4] net: xilinx: axienet: Fix teardown after a failed
- resume
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, kuba@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
- radhey.shyam.pandey@amd.com, michal.simek@amd.com, linux@armlinux.org.uk,
- linux-arm-kernel@lists.infradead.org, shubhrajyoti.datta@amd.com,
- daniel@iogearbox.net, andybnac@gmail.com, git@amd.com
-References: <20261209174554.547951-5-suraj.gupta2@amd.com>
- <179719222501.3136.14428943729825043630@kernel.org>
-Content-Language: en-US
-From: "Gupta, Suraj" <suraj.gupta2@amd.com>
-In-Reply-To: <179719222501.3136.14428943729825043630@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0016.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:179::6) To SA1PR12MB6798.namprd12.prod.outlook.com
- (2603:10b6:806:25a::22)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PAXPR04MB8109.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 14:57:01 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 14:57:01 +0000
+Date: Tue, 15 Dec 2026 08:56:53 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Frank Li <Frank.Li@nxp.com>,
+	Frank.Li@kernel.org, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Alice Guo <alice.guo@nxp.com>,
+	LnxRevLi@nxp.com, linux-watchdog@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 3/3] watchdog: imx2_wdt: Allow deferred probe
+Message-ID: <ayFVNcz_p67HcmUE@SMW015318>
+References: <20261215125024.2253228-1-stefan.ghetu@nxp.com>
+ <20261215125024.2253228-4-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215125024.2253228-4-stefan.ghetu@nxp.com>
+X-ClientProxiedBy: CPH2EPF00000133.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::612) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB8109:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB6798:EE_|CH3PR12MB081100:EE_
-X-MS-Office365-Filtering-Correlation-Id: def719c4-c09c-4800-d9d8-08df5abb853d
-X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+client-request-id: 42bc215b-f494-4f40-b33d-bb086572ee96
+request-id: f15fe68f-fae3-403e-d3d2-08df5abbac95
+X-MS-Office365-Filtering-Correlation-Id: f15fe68f-fae3-403e-d3d2-08df5abbac95
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|18002099003|22082099003|10067099003|261022075727099003|261021121427099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261026140227099003|6133799003|56012099006|5023799004|11063799006|4143699003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: DdTeH3NgGpA41Is1ls/PbZTm2Lvs4H5kDKPI/CJ6GP6uXO77DJu9vnczUWdajYi/ToQijHhQZ/0iSpzkr79FgFd4WRp+xVh9qYBy0ZSaHZGeqQmQ6cP1fIghAJj8ArHuk4gwuIcUvABkNeskmOoGc3RSd1fk5FFVs9tqn0yTLyuiW9RUjDR7KCuIYRPe4+0u1y2OR/SABrT2uMrDmg7d1/+YawVr23JQXNBwZjtuCMJhTZ4Ip/YxoieYk5BaEaiOZd3xyH3+lKBUJhn+sOqR3bfUCijBmJSjEdi56pGDzJHM2dTyE7U2AKHCguoo6h/oclHWJyP6iy/d1EnpQE9r33rNT/+Q+iF/7JaGGjd2EuZqdEkALR95Ge0Sxn4t43C5eCLg1cBa9+ih3G+4xUf47Pu/GUQVxG6SFgmXkfpY9muXfzfsEjx4i4EVZbV7RoBU8do9dDU418GROeQD66EbaWryWsV3hIDp2KtiuruAQLh+ULkt/SyGsBX0nl/ClnH+X9LBU9iZelKfOVCDzjLSznsALvoC0umhY+TAmGELY4qmfphUXBhpzB1LSBVlxt1EeC6O+fkHl8yi6ZQJt9HO16mz6pC9q29bTjHh1HfKprx4R3jVBT6+6EWqNpcrKWHhlXaXi/PcDL/TbUibUFaV6ID9KOeLZRHCF9kQWvke4ik=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB6798.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(18002099003)(22082099003)(10067099003)(261022075727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(6133799003)(56012099006)(5023799004)(11063799006)(4143699003)(261009223027099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|19092799006|18002099003|22082099003|10067099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261009221727099003|261009223027099003|261009223327099003|261009220027099003|11063799006|4143699003|56012099006|261009221227099003;
+X-Microsoft-Antispam-Message-Info: lam6sVUM7G0nkd1zx5aHDkVPmwYKkdXgydCPYXtgb5llVBfsNjguJL4JDJl50lXun60HPl+GMzj+Xs3UJysIuebDPcI6u5ACMkL9CbGHYeYILz4Z3Ezc0EqYCnowMPnOXPUC/MMIFHwYu6jky2sFdAMomEvRrhKka9CR29oELE1emac5h4GFdKrqPWbhATLl6mBcN+/s3YQCyIpMgean9Ai041RV9sp5mFiwseGVrlJHpzkijtLYT7byLCM8+BIBHZRxG+h+YP+rJ/9zX2pQRbvXT0zRhXkv60LwUNDMrmS/WF+tDpgbRCpwvOERT4clTC7n4b3nd29PPGsg04r6C4+Ot8mp1iriG7FMaBQClsVkqjSnxcetqFfE7hsprvBXYjIb2OESPk7yE8av2sg5fWbLD0TaHMZ2rwKqBU0E6gzBakFtIwHMTKI0ks4FtFULzekA4fBf/eYNU6Uu06e7JlP6AIfaCMCuPt8fIsDkdLdzAiu/SP5DJ9trHc/T3W1I2LjDpx3RmOpBW2oBAQJFy30HzlSOLkl5ND+fkd3kbsdbrKqc1LRpbEBt65Sxxb2ReU5677RWGoAOp7zUol0vAJoqfSgdJzXwcDuMXK+u6aq8BdOMRIUhSLA4j1GH6pqo8fAepLBji3oksU4ojvRutiLan/90gB8R5gK+Ou29PH0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(19092799006)(18002099003)(22082099003)(10067099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261009221727099003)(261009223027099003)(261009223327099003)(261009220027099003)(11063799006)(4143699003)(56012099006)(261009221227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MHh1NUNZSklUU21yNVZXV24rdFlrdGQ5bTNrc0lNUjRkSGhOcjVlZ0VUd3Bs?=
- =?utf-8?B?TG10ZGMrYTFqT3dKNEdybmVNUFRTTTZYYVU2NGRKTy9XL0RXSkdsQWsvS3kz?=
- =?utf-8?B?RVhKLzVXRWZFbFlVbUlrMUpiZEV2dmxnWHN6cFVlaEJFNmtremtEZGNmMFFH?=
- =?utf-8?B?dGJKcUhSOSt1MktXTkhZKysvNHN0SUhqSnQ2NGxGYWdRTitRTW82SDJEWlFh?=
- =?utf-8?B?QkhQNFBOK3dYb0VTdzNSb1dVc0hkbFV1RkRHZ2ZTdkI1UEJXL1Y2MWthVE4x?=
- =?utf-8?B?aW9VanROMUpkTW5RV3IybUkrU0V4eFR4S0czalRXeDlmM1BXWTBxYWlhZGl2?=
- =?utf-8?B?VmJyQWpUZ2JxVVVWMlp6bWhIcHFJS3RONUdyY0t0RDNiUXNlckdSRXdKZ2tW?=
- =?utf-8?B?TzJHUFRlOHJNbVFrYlA0YmRsY0s5aWJjTVZMMFlWTXpBZ1JqN3VJaVlycDlZ?=
- =?utf-8?B?Qm03NXpqQ3F5WUhENnlEK29LWEh3ODVrL29TdU9yNE52ZDNQcC9qYVdSSGRH?=
- =?utf-8?B?MXYwZmVzUXliNjBrcEhiS0J1WWZmZTNpWFlFbkpJOUUwYll4TmQ3ZDNoTlFH?=
- =?utf-8?B?dFMzajA1UEVibG5aRnFOZlpSaUkyelYrUTE4azZRRkJ2eVcrTXhteE1vNk9E?=
- =?utf-8?B?REduQlFiM3owWWZqVlZKaU45TUJhMllGWUdWN20zMEVOVG1LZkllMHMwdVhy?=
- =?utf-8?B?ZlArU2JTZ1JGVUhYMXFzM1NHbjlVNzVJWERndWtEb3NDajB5UUtnbHRJNDVX?=
- =?utf-8?B?eTJMQnNVQjNScUc2NVRPY1ZuTFErK01qZ3E1Unk5NzRBdzRSUklWZmxSYkNS?=
- =?utf-8?B?cXlPVFRHdFF2dGZpMGVCbVZwYURodkN0bVRPTmdpV3hBQnNDaHFiQllFQkZK?=
- =?utf-8?B?T0c0MFBMSjh0ZmFBTldjcEVTc1U5cnRUUVdDQ3lLclU1SzZ5cUpNZXAyQ2RM?=
- =?utf-8?B?Z3RVSjNhVnNmTVRTVzlwNHlkYmZFdEFUYkpHOXd6RjdkS3NibjU5S0wwOG9N?=
- =?utf-8?B?eVRIZkdQeDIyemtPMnBXUmg4a2ZWYlBBVzMva1VJZTlmQm9hUVRSMm5VRTA3?=
- =?utf-8?B?MTJGbWxQMXR3dERXQTNpQjNEblByNHdJd1pTcjlWQU1QTHp1bVk4U0FyZlp3?=
- =?utf-8?B?Ty9RZUJHRkJ4L3B5M1c2Z3ZLa01MVnV4TW9ZdCtCRTBhaHZSY2VPMTNVTURq?=
- =?utf-8?B?S2V6V2JOVUNZMmtmWDFVbGQ2VWxyMkZtdGFGNnNicDJFT2pqTGR3QVUyLzBl?=
- =?utf-8?B?QXkyNEl3TW0wcmJPSTdxMzNWOFBzU2VSQWdvdWVicDJPNDhyMWtHbVZPb0FI?=
- =?utf-8?B?T0QzNXZSbFREWi8vNWNNM1BXb0VEMTZEUExUY1hiMlVSclYrNDhuNGUyN1RE?=
- =?utf-8?B?MEF5SkZPbnd2QVJ1b3c4MUVGZElnV0lUVjZlUW4rc2pEOVEvOWxHVE04c0Uv?=
- =?utf-8?B?QURTM1dVRzc0UEd5NW9XdnFoNVNqLzA4cDFCd1pGZExMSU1vVlJDd1NNVEYw?=
- =?utf-8?B?elNjYjhiTGpUeU0ycFJqSWc0bFVDVHpuNFZGQkp3ZWhzWmMvYXlBOXlTd1R5?=
- =?utf-8?B?MDUrdGJwRFVhai9ZK1ZKbE5Pa0lLTGlIQkZCMzlmREtOTWtkYVY5bUVsNWtx?=
- =?utf-8?B?cWs1MWtXRld5bkkxT2FTSW1tdDk1aXVUZW1acVRtMlpJa3Z4NGxLRFRIYU1q?=
- =?utf-8?B?aTJOV3NLUi94dWlDZnM4MWQwOVoxdWZwZ0ROSEZEcDRCamY3VmQraE94NnlR?=
- =?utf-8?B?ZUZMMEVtbUFJRmhQbFMxVnhqaFBxUzJxQVl5N0VxUm9OY21QVGpXK1U1Z25Q?=
- =?utf-8?B?azlSYmFCWWQ0WXpMSERCeXVJV1ZIQTVnN3A0SHlJcnYybzZ5TldWWmlKOExI?=
- =?utf-8?B?TUNVVWZPRmpWamhrSEZpVVhYRi94dDR3U2RaaC9yYnVNcDBnb2JWUUhiaXpH?=
- =?utf-8?B?aCt1Z0FwOFQ4WFNOaGhOL2NEcFRUNmExejBWcm1rYXYySUtwWTBjZ1MwUXdq?=
- =?utf-8?B?dDlvQjFpRTBtcWk2anQxaGpsVXB6bzVNMTQ0VmY1WHdVaC9jb3VuTmJ0dyth?=
- =?utf-8?B?RkEwYi9waFE1N0JDaVRnMDF1NVJvd0ttQ041eXlMUk5JdU0reTZRV3lUd2VZ?=
- =?utf-8?B?dmE5VmhSMXRaVWw2TEk5YmYwVC9HL0Q5K3EvZVRRZDdTY0lQZ2xZbWEvYlVl?=
- =?utf-8?B?czNpdDhJSHlFbkRxWlI1Q05aTXk0ZDNHU1hHTVk4bXhCc2IxUHFJS0loUnNr?=
- =?utf-8?B?OHcvcjFlM2JoK3dCT2g4dnpXdkJhOUYrMWJ3VHpJL2dHbDE1aE9CM0l5NXRG?=
- =?utf-8?B?M3JHSFpuTS9NeUg0MWpzQUlpZ2wvZ0xuZU1MTUl0dW5HdzRuejEvZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: def719c4-c09c-4800-d9d8-08df5abb853d
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB6798.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ROxf9pJ0JF5JIk3cJri2CwkXk7OLkHfJurap5O2Y7c/nRQ5557ohruAIG2R3?=
+ =?us-ascii?Q?JcAUwVIw3O13dLBiKE/c0Ff1q9j03YkU4K3Irdz+blRHlQMX3ioEdPdnfxVM?=
+ =?us-ascii?Q?lQF5MIU4sEY3fnRmC4sFNmKJYa2tX1aMHMlLlD0XslsoYS3KTzScTeeVrvth?=
+ =?us-ascii?Q?OFbXjBvOm4hJyYgFu8hExdhSvOtibVVoJaxheAYauEI8EsMRwNnClWymjiKi?=
+ =?us-ascii?Q?vDvyJL1EAykws0Ydw+aPDlPynmwKwR9CKdVJQ4CYGBMpZKwLloFY2rhAy8Rx?=
+ =?us-ascii?Q?Tqnm2q4NPOlXRpTjYFyw/9ewtUGdr+Xn4eb0IqAjx98SAoFkC+BykAw004G/?=
+ =?us-ascii?Q?ZC9l88PoWCDVXEvgHBBcviwtI7RMaX04Rabr/sjuoZrDCZFUlWtQFQAK7Ur2?=
+ =?us-ascii?Q?PMQIpBmmnUUE/7gVnDcMhQypWU3I1g18lh+LZnLwPcyOHU/whQ/0R/bFLNL7?=
+ =?us-ascii?Q?Ybx+gcWbS9VfgDkhxLLS81sEgLOI2MXS52LIDID5p0+gkM8+aIDgKbS7hve5?=
+ =?us-ascii?Q?p4OyZhpNgvrMtq6YBxUpfLB2G5wDTiH0/U1KKkMXM9mqQv1oS9vSWfujtkt3?=
+ =?us-ascii?Q?7Mb+ArKJy2MZrHjjB/ubPccNTNvDUdA8aDXjTJpV+/dtaoVsi+RYKNNe95Z0?=
+ =?us-ascii?Q?LqlYV6VVpidgk+mKUm6mASYOXV0gpnz7281HjBpzrKnGiEn/m5JFpChuiQuy?=
+ =?us-ascii?Q?sIrZwT1lUwAPq8DmC83UTQ3ja08OCb/TjMvl+RIQmdBeNaxeXuBpdOTRwi0+?=
+ =?us-ascii?Q?x+ufWHk0qAhZw2pXhGqLe7ZkllEJsUU/ksgEZj/YogAy2EhTDyP+G6oZIz71?=
+ =?us-ascii?Q?XBPv7qqlY8OnAojd7XAoCY9goz4UiHHYNteRoq2eojxko8UkXMz7KerAoz4r?=
+ =?us-ascii?Q?t0fCykrFmDB4Kg7lv/FWq+0yns5ns5IXoKdfwSkKLYAq3GBBzEiaJjbLp7CP?=
+ =?us-ascii?Q?A33A6p00U6Do1dMcqw9Ioi3TlSGHZDoXGx0GD1hDQDXV4pgec26FOam7wJzh?=
+ =?us-ascii?Q?VxfITKetbHStl2AIxGH6wwM9dOnGHf8iu9D04+IJ02DmC00Xr+xqamPWap37?=
+ =?us-ascii?Q?UeeaSDvlhlcq6W0QU5/mdGC1VhBb4C0mUlHTDytv0iaN/ytGGhZZ88LnmUVB?=
+ =?us-ascii?Q?R7p8ZQ+H1eg/WUbRK1zgP/XakdLYqgtCmsiwha0cW4f0BXrmpF1VzmnZiHuo?=
+ =?us-ascii?Q?SYTnE6dgncZEqP87B3bBID1CXmtdEpHizAf4cY1I7T5GOOGooMO0K/pGUmay?=
+ =?us-ascii?Q?X3ANt3w+znQLUcVNqfzyrrszqC7g76S10IuY3RelYR9x5IKFNf4yqQ5FX8AB?=
+ =?us-ascii?Q?RS6H1ZAxTwUOzvqyXcQ3h3y6Vw0ivh4usnI8LGFf7rKMI19FGQxvRVpbVnEa?=
+ =?us-ascii?Q?jwFy2omBzShT6PWqGmsed6L2x9G2fQa8YRiqqzFjim6r/IzPQxHkl8vnaA3D?=
+ =?us-ascii?Q?dPhWxYQP8Dxi146SVqGn1IIo9581MARzFxAmIqvsPKfwGwUHAWyXjz/qyNzy?=
+ =?us-ascii?Q?5UzZy8KtFXbARFsKaeBkOjhYTritP4mnyn+fOJbU7JONwiRlYWJCax9/6ufZ?=
+ =?us-ascii?Q?fXafsLJ6nU999BxY5QDUUn3Z9xOGGKFJ/tNwxj6BvJG0T9vqltFDcSDJE84F?=
+ =?us-ascii?Q?oOL0RzLX6WTs72rBQCiX6wCWySzTUXKftyW5xnljU7fhMygYn+H+rVad41iU?=
+ =?us-ascii?Q?zzG5Aw+Z0P1ndU1Uwd0o6RoM+oVPCyGpw9/GvcJ0+5UKUoH0vgCL+nJFdj7E?=
+ =?us-ascii?Q?qf+C3NSdEF+GG1snQpRcHwljIWktPvtIVpd21KcDdlOnTJkuzPJU?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f15fe68f-fae3-403e-d3d2-08df5abbac95
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:55:55.4510
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:57:01.3104
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FoN3I2g89Lm6j2md4yrp60rH2jTjAMdySqaNIzY/4BmSz35AJrz8ZeYnjfcpZhAvstJ1lkseRrvcKkrIh12VcQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB081100
+X-MS-Exchange-CrossTenant-UserPrincipalName: MeEwOGmxcC4UHldtmSSLZ4vC/Gslgmg/f5Iv6c3+k+Bnx+kKhpf6kkHS25aOFMa3lhv+7Bk+Sg0TNZB9MAIv3Tf/OcE0N0DZx5Kia4aw3IbYeoLAjNjMJM4kw9o/DJCc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8109
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_065603_972727_AB5340B8 
-X-CRM114-Status: GOOD (  17.52  )
-X-Spam-Score: -3.6 (---)
+X-CRM114-CacheID: sfid-20261215_065707_852051_1310BEF0 
+X-CRM114-Status: GOOD (  29.00  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,66 +142,84 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tue, Dec 15, 2026 at 02:50:24PM +0200, Stefan Ghetu wrote:
+> From: Alice Guo <alice.guo@nxp.com>
+>
+> The driver is registered with module_platform_driver_probe(), which
+> tries to probe the device only once at registration time and discards
+> the probe function afterwards. If a resource such as the watchdog
+> clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
+> the device is never probed again.
+>
+> This is seen on i.MX8MQ when the CCM clock driver is probed after the
+> watchdog driver, leaving the system without a watchdog.
+>
+> Switch to module_platform_driver() and drop the __init annotation from
+> the probe function so that deferred probing works.
+>
+> module_platform_driver_probe() also set suppress_bind_attrs, which
+> prevented unbinding the device through sysfs. The hardware watchdog
+> cannot be stopped once started, and unbinding it while running would
+> leave it unserviced and leak the watchdog core references. Keep
+> suppress_bind_attrs set to preserve the current behaviour.
+>
+> Fixes: bb2fd8a844d3 ("watchdog: Driver for the watchdog timer on Freescale IMX2 (and later) processors.")
+> Signed-off-by: Alice Guo <alice.guo@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> ---
 
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-On 12/14/2026 1:33 AM, netdev-bot+sashiko@kernel.org wrote:
-
-> 
-> [Severity: High]
-> When axienet_open() fails here, doesn't the TX queue stay stopped for
-> good, even after the interface is brought back up?
-> 
-> axienet_suspend() calls netif_device_detach(). That clears
-> __LINK_STATE_PRESENT and runs netif_tx_stop_all_queues(), which sets
-> __QUEUE_STATE_DRV_XOFF on the TX queue.
-> 
-> On this error path, dev_close(ndev) clears __LINK_STATE_START before
-> netif_device_attach(ndev) runs. netif_device_attach() only calls
-> netif_tx_wake_all_queues() when netif_running() is true. With the
-> device already closed, it just sets the present bit and leaves
-> DRV_XOFF set.
-> 
-> When the admin later brings the interface up, __dev_open() calls
-> axienet_open() and dev_activate(). Neither of them clears DRV_XOFF:
-> 
->    - axienet_open() never calls netif_start_queue()
->    - axienet_stop() only calls netdev_reset_queue(), which clears the
->      BQL __QUEUE_STATE_STACK_XOFF bit and nothing else
-> 
-> With DRV_XOFF set, sch_direct_xmit() never calls ndo_start_xmit. That
-> means no TX completions arrive to call netif_wake_queue(). Neither
-> axienet_netdev_ops nor axienet_netdev_dmaengine_ops has an
-> ndo_tx_timeout to recover. Further down/up cycles don't clear the bit
-> either, so TX stays wedged until the device is rebound or the system
-> reboots.
-> 
-> That defeats the stated goal of letting the interface come up again
-> once the cause of the failure is resolved.
-> 
-> Would it make sense for axienet_open() to call netif_start_queue() (or
-> netif_tx_start_all_queues()) once the datapath is up, paired with
-> netif_stop_queue() in axienet_stop()? Moving netif_device_attach()
-> ahead of dev_close() would also wake the queue. However, it reopens
-> the window this comment is trying to close, where the stack can
-> transmit on a datapath that open has already torn down.
-> 
-
-Addressing this needs further changes to the common open/stop paths, on 
-top of the stop-path change this patch already makes. That goes beyond a 
-resume fix, and I'd rather not grow a net fix in that direction without 
-validating it across the supported DMA configurations.
-
-I'll drop this patch from v2 and handle the failed resume path in a 
-separate series later.
-
-Thanks,
-Suraj
+> Changes in v3:
+> - Keep .suppress_bind_attrs = true, previously set implicitly by
+>   module_platform_driver_probe() (Sashiko).
+>
+> Changes in v2:
+> - Fix the Fixes tag to point to bb2fd8a844d3 (Sashiko, Guenter).
+>
+>  drivers/watchdog/imx2_wdt.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+> index 1ffe693f832b6..2cd34810ea485 100644
+> --- a/drivers/watchdog/imx2_wdt.c
+> +++ b/drivers/watchdog/imx2_wdt.c
+> @@ -264,7 +264,7 @@ static void imx2_wdt_action(void *data)
+>  	clk_disable_unprepare(data);
+>  }
+>
+> -static int __init imx2_wdt_probe(struct platform_device *pdev)
+> +static int imx2_wdt_probe(struct platform_device *pdev)
+>  {
+>  	struct device *dev = &pdev->dev;
+>  	struct imx2_wdt_device *wdev;
+> @@ -476,15 +476,17 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
+>  MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
+>
+>  static struct platform_driver imx2_wdt_driver = {
+> +	.probe		= imx2_wdt_probe,
+>  	.shutdown	= imx2_wdt_shutdown,
+>  	.driver		= {
+>  		.name	= DRIVER_NAME,
+>  		.pm     = pm_sleep_ptr(&imx2_wdt_pm_ops),
+>  		.of_match_table = imx2_wdt_dt_ids,
+> +		.suppress_bind_attrs = true,
+>  	},
+>  };
+>
+> -module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
+> +module_platform_driver(imx2_wdt_driver);
+>
+>  MODULE_AUTHOR("Wolfram Sang");
+>  MODULE_DESCRIPTION("Watchdog driver for IMX2 and later");
+> --
+> 2.53.0
+>
 
