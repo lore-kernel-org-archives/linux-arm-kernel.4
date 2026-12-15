@@ -2,68 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81050606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 16:02:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AA5606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 16:09:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s8X++YkK;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rhss9cKY
+	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cnbbZNiQ;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ceI/9WVy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rDtztS11tn/d7eGAwlu8ifgzjuU+iH3yPevgVdMTNgI=; b=s8X++YkKTM8vM+nHRXITrq1VI2
-	C/mwnJF/oSBmtRxGWt7sZhf29NEFvBtRP1tlBE07VJRdYL/7cqo4GoQ56TLzSiQNl+N8HzBmnjk0s
-	m1vLGslaATZs4dTvyj6W7SkOuBblxwfTHKktAqr+c0mUSeRF8rCU5Dr63M52iNVDXhyXHSb6XesNZ
-	/iAqjB3dBw4y7TdI8PnCfM1wKg+w54GnNlb+zFd3kgd3FHlqzQuNGHoTC3XdJyg4yA2I10I8yLrxc
-	VRAqrMpIYalNrxEiVy1hc1QjvPU/fKG8WbOuR6wUnPqwtTKVerfXN5hQve6j7FoTapwQ9KN//8WPs
-	3n7Pzfag==;
+	bh=usA5y4PWzAN05WzTUHMueU8RhC6nroAfcO7Pb7atUMc=; b=cnbbZNiQmsjvpmJ+5g73iyg/M2
+	7VVKbNFsZzd/mtS4hbUzpg/4or2rb9i/z/1209QkJXAuKCCRe/wEWwdtnqNpy8H8LjOCfO+gABlx7
+	k9e5W60H1qWNEToWbrlkVSljp63hae+IYHakWQOHd3Ybpzi4T/Sr6YTSr/aYh8NYeD9u9Fw6o8Cbm
+	rlrCRqyzmup8mQ7Fbj89Rh+DO+iygEt2Yk8CmCh5OKFo8zG1CJi777gEVtIbxWCx529cTPq1suOZT
+	7aDdAAiAZTkkiKyD1+dWaFMT2rtWcbQA2ytXxdlb+52rOexTZfO6M5BjGOciDVkELn0iP1BoHmSSz
+	CNNzwIrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUz8-0000000B7Uw-0Fka;
-	Tue, 15 Dec 2026 16:02:38 +0000
+	id 1xdV5P-0000000B8Da-1IQ6;
+	Tue, 15 Dec 2026 16:09:07 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUz4-0000000B7Tw-19jh
+	id 1xdV5N-0000000B8Ch-09R2
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 16:02:36 +0000
+	Tue, 15 Dec 2026 16:09:06 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D81FA497;
-	Tue, 15 Dec 2026 08:02:28 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 23CCA3F632;
-	Tue, 15 Dec 2026 08:02:31 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D7D75497;
+	Tue, 15 Dec 2026 08:08:59 -0800 (PST)
+Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 48F483F632;
+	Tue, 15 Dec 2026 08:09:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797350551; bh=YFXU6IbLyxwTTPxoF7VZHGJzfoQcUzXTODlrFuaqsdY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=rhss9cKYPlZhn/GXXzflkGlRLcELsflB2MznITq80UOZl9Up/A7/5b1zUxOQdYoxf
-	 RTvo5WeUUK23rE2+UHUGj/euiTuwBxiguzynAPvt3plZAtab83WqcKH7a8ygujiEmq
-	 W6qO80kVKk8AnveC1nIx/zVDFROkbMQhFyUgpOfM=
-Date: Tue, 15 Dec 2026 16:02:28 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Puranjay Mohan <puranjay@kernel.org>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Kunal Pathak <kupathak@meta.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
+	t=1797350942; bh=kL1id6KmI6cV8pOFKZ/rC5e6/V+9uSiUQm/d/D+Hmbk=;
+	h=From:To:Cc:Subject:Date:From;
+	b=ceI/9WVyfkXPLjDD/UFCQonh8KPepKage+uuHbtGQ6JZuPHHNIZkv2wNhCsU7zhlG
+	 H924itAqrVSz3ApXZnWqRi+Gty08kvdaN567tfCb1H35yLob4nVyF/+j/6C5YtzeOg
+	 Q0oGIrO9j0ZkVyv3BBmw/IP4QkdpuYqbyR/Z6X3s=
+From: Kajetan Puchalski <kajetan.puchalski@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	stable@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
- branches are recorded
-Message-ID: <20261215160228.GI7232@e132581.arm.com>
-References: <20261214143216.238361-1-puranjay@kernel.org>
+	kvmarm@lists.linux.dev
+Subject: [PATCH] KVM: arm64: nv: Apply L1's ECV trapping at L2
+Date: Tue, 15 Dec 2026 16:08:25 +0000
+Message-ID: <20261215160825.947831-2-kajetan.puchalski@arm.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214143216.238361-1-puranjay@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_080234_487806_F8991317 
-X-CRM114-Status: GOOD (  20.53  )
+X-CRM114-CacheID: sfid-20261215_080905_114162_87E8E456 
+X-CRM114-Status: UNSURE (   7.84  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,73 +78,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
-> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
-> stop at the counter overflow, while the sampled IP and callchain are
-> taken when the interrupt is taken. Branches in between make the newest
-> branch record disagree with the callchain leaf.
+We expose ECV to guest hypervisors, but currently do not respect their
+virtual EL1TVT and EL1TVCT settings. Consequently, a guest hypervisor
+can request timer traps, enter L2 and have the traps not materialise.
 
-> The freeze keeps the overflow handler's branches out of the records,
-> which only matters when EL1/EL2 branches are recorded. With only EL0
-> recording enabled, neither the handler's branches nor the exception into
-> it and the return from it are recorded, since exception and exception
-> return records are only enabled together with kernel branches.
-> 
-> Set FZP only when the merged BRBCR value, which is shared by all events
-> on the CPU, enables EL1/EL2 recording.
+Consider the relevant virtual bits when deciding whether to set their
+respective hardware traps, as per DDI0487M.d D24.10.2.
 
-I agree this improves user-only profiling. The kernel is a prohibited
-region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear,
-so counting can continue after overflow. Leaving FZP clear as well lets
-BRBE record branches up to IRQ entry from EL0, consistent with the
-sampled IP and the FP callchain.
+Cc: stable@vger.kernel.org
+Fixes: 8b0b98ebf34d ("KVM: arm64: Advertise FEAT_ECV when possible")
+Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+---
+ arch/arm64/kvm/arch_timer.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-> With FZP clear, BRBE is no longer
-> already paused when the interrupt handler calls brbe_disable(), but the
-> ISB in the PMCR write that follows it still orders the pause before the
-> records are read, so only the comment needs updating.
-> 
-> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
-> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
-> bogus traces with the freeze, and none without it.
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index b2c5ba499aa5..f7eb93c9ee74 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -848,6 +848,9 @@ static void timer_set_traps(struct kvm_vcpu *vcpu, struct timer_map *map)
+ 	if (is_nested_ctxt(vcpu)) {
+ 		u64 val = __vcpu_sys_reg(vcpu, CNTHCTL_EL2);
+ 
++		tvt |= (val & CNTHCTL_EL1TVT);
++		tvc |= (val & CNTHCTL_EL1TVCT);
++
+ 		/* Use the VHE format for mental sanity */
+ 		if (!vcpu_el2_e2h_is_set(vcpu))
+ 			val = (val & (CNTHCTL_EL1PCEN | CNTHCTL_EL1PCTEN)) << 10;
+-- 
+2.56.1
 
-A side topic, could llvm-profgen also check the callers if the leaf
-doesn't match? This might help with kernel profiling, where FZP
-stays set.
-
-> Suggested-by: Kunal Pathak <kupathak@meta.com>
-> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
-
-Seems it is good to add a Fixed tag, as Sashiko suggested.
-
-> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
->  		}
->  	}
->  
-> +	/* Freeze only if the overflow handler's branches can be recorded */
-> +	if (brbcr & BRBCR_ELx_ExBRE)
-> +		brbcr |= BRBCR_ELx_FZP;
-
-Could we spell out why leave FZP clear for EL0-only recording?
-
-        /*
-         * Set FZP when recording kernel branches to keep the overflow
-         * handler's branches out of the buffer.
-         *
-         * For userspace only recording, leave FZP clear. The kernel is
-         * a prohibited region for BRBE, so recording stops on IRQ entry
-         * from EL0. This keeps the branch history consistent with the
-         * sampled IP.
-         */
-
-Thanks,
-Leo
 
