@@ -2,61 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D56606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBB9606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 12:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3NaZZnlQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjmwVl3y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2hmrLh7o;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnRaQr1E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rnDYjkTbf22P2T+bwnqwzWWGr7VcqJEncnSw23Rh9As=; b=3NaZZnlQcWx6mc
-	hWQHaiQc53iKVitx4Jvmm7KrNhlMWMiRYmLxYy2THeaCfTO0otPST9nuOu2bqo8cuUxNOt86w9Ffx
-	KvrT31DoEQyHBT6ZyuJnUuCCPFhrzx6TksBtexiCS/FcCjb+AE+U38bbGQxNjLXN7KKugC05ZSbAx
-	twZARq0H7ke7ypLv004fxkmkHqOgqlLiMyzWe2q55FVAcvG/zrKtSDGkCoYAEHBieEt8ZQaSHQZsY
-	sEt3Lc5pYdmLnpQr3yYonhUFF10NsQsibYAzG7Aa/9xOueMxJaBgt+W6WB5BmvYINfChqP0IWVrwu
-	/1+1cR5mOw13ZXtQHvxg==;
+	List-Owner; bh=nJzOeTJEGzfdFNCHbni9rhh+WcYU1Ji5q9nM5yF749w=; b=2hmrLh7olu33jE
+	09J+KU/+CyJOah7faStrVKKOpZidy5r/IAHfRE3YvF2mvVs28saphPgj6VThOsW6JZBHmaotHuPgV
+	6E4ZtXKJuc6RyGl5hwKCcGxC2KvXNrWQc537PjzqvNZXO3pqE20SEsZ5I/XQxnR+HFBNy1cbaTESS
+	jgKWH+1dVp+2u8FLgDuSNUzvSpEvllS7pZhxMnTXRNfoN+M3iwq5ACC1gtYs414hpDjR+Nro0oy5+
+	gR3XWgCSfSPXK2WL/XygwioJfR6/+UCJIRl61jxtSUJaA9ZXPPFMtB9YKCrZfFX7OS/l8Mgzf5A8V
+	5Rz1oC/Hk8VcQjp1Z4cA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRnE-0000000AWCL-3dWj;
-	Tue, 15 Dec 2026 12:38:08 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdRnK-0000000AWEJ-09sU;
+	Tue, 15 Dec 2026 12:38:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRnD-0000000AWCA-3UPq;
-	Tue, 15 Dec 2026 12:38:07 +0000
+	id 1xdRnF-0000000AWCW-2Q0w
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 15 Dec 2026 12:38:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DCCE56140F;
+	by sea.source.kernel.org (Postfix) with ESMTP id 12C634475B
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 12:38:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4686C1F00936;
 	Tue, 15 Dec 2026 12:38:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F5D1F01565;
-	Tue, 15 Dec 2026 12:38:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338286;
-	bh=rnDYjkTbf22P2T+bwnqwzWWGr7VcqJEncnSw23Rh9As=;
+	s=k20260515; t=1797338289;
+	bh=nJzOeTJEGzfdFNCHbni9rhh+WcYU1Ji5q9nM5yF749w=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=mjmwVl3y6E0LUfvHDcKejLXv3sh298XK6N3bWeunY+F2F11Bi9YMUuAJ10o+HAoWV
-	 Y5/dlrgrM4UIC+Aj9E1znTJ9HPSA1sIkral8RiYniieG+ZA+IHRSsoRTLGr3qk/sgz
-	 u6SArDWrvjXhuwKJzxL1GEaXhhox0fldO32Fl9EHRWxhHnbZCUEPehZ+UMEjQ/hvZO
-	 lvHbw88au09zggC/1hGPs1l2EQQFwhM+693TSdNgP9mpUjbvEmARSxaEEydmMpWOiN
-	 o3wBx25jdrZwplocxfnCU5/DjazcBDbM/JBMoRt7zn4Ib7ICB5Ebr6zQ78Vi4qm0wv
-	 NgheSFQX4eiGw==
+	b=nnRaQr1Ei3L7CF2Ccg4wBWFJv9jeCaW9ILAfroYaTFIr6nroj9GOn8yR9+h4BitMU
+	 Wkc9tQ6uh2IkkCAiXT2Vr1zrPQfWkpCgffoC6XST/3vH+NX6Dzb1vmCn1gafFEh2eG
+	 dd9Bg26XwE6CoGdtTH9otp1YvxgwveenjN0ekOPV5ECOkyLe0gg/iJmA/34potSbhF
+	 UWW/nYKu6JmgcsjXe5UTy7r9UsihgRA6Zx7U4bPShsVYNr3VY9+aFs9f2wpsoumPwP
+	 cufqI2Yq/uJZOEOdCAFXVt8EVQ/WEMv+0tuhRE8VKJ/D5m2r32b5kvBrZD+pmxmg8X
+	 5n1w6dYix7rXQ==
 From: Vinod Koul <vkoul@kernel.org>
-To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
- Frank Li <Frank.Li@kernel.org>, Paul Cercueil <paul@crapouillou.net>, 
- Viresh Kumar <vireshk@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Paul Walmsley <pjw@kernel.org>, Samuel Holland <samuel.holland@sifive.com>, 
- "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Frank Li <Frank.Li@kernel.org>, Linus Walleij <linusw@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
- imx@lists.linux.dev, linux-riscv@lists.infradead.org
-In-Reply-To: <20261104113302.1634102-1-peng.fan@oss.nxp.com>
-References: <20261104113302.1634102-1-peng.fan@oss.nxp.com>
-Subject: Re: [PATCH] dmaengine: Convert to subsys_platform_driver()
-Message-Id: <179733828188.276377.10301679191704348061.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:01 +0530
+ Ulf Hansson <ulfh@kernel.org>
+In-Reply-To: <20261104-dma40-fixes-v1-1-48c5180f5210@kernel.org>
+References: <20261104-dma40-fixes-v1-1-48c5180f5210@kernel.org>
+Subject: Re: [PATCH] dmaengine: ste_dma40: Keep prepared descriptors across
+ termination
+Message-Id: <179733828684.276377.148163528596326491.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:06 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -80,18 +76,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 04 Nov 2026 19:33:02 +0800, Peng Fan (OSS) wrote:
-> Replace the open-coded subsys_initcall()/module_exit() platform driver
-> registration with subsys_platform_driver().
+On Wed, 04 Nov 2026 22:28:02 +0100, Linus Walleij wrote:
+> MMCI can prepare the next request while the current DMA transfer is
+> running. If the current request fails, its error handler terminates the
+> channel before the next descriptor has been submitted.
 > 
-> No functional change.
+> d40_term_all() frees that descriptor from prepare_queue, although MMCI
+> still holds its pointer. Submitting it later accesses freed memory in
+> d40_tx_submit(). A reported crash writes to 0x104 through a list pointer
+> containing LIST_POISON1, which is consistent with this sequence.
 > 
-> 
+> [...]
 
 Applied, thanks!
 
-[1/1] dmaengine: Convert to subsys_platform_driver()
-      commit: 921c0c7b4f0d46d8e51975c1163310703abe5379
+[1/1] dmaengine: ste_dma40: Keep prepared descriptors across termination
+      commit: ae3981a9dbe58e85221b3ff64e42aaac01ad426e
 
 Best regards,
 -- 
