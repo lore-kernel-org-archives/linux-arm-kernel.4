@@ -2,106 +2,122 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E0D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 16:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050E7606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 16:11:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MDhcQn9U;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rc9W60rB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UnQ2c4dE;
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=OBTG2npS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=; b=MDhcQn9UUnjOQF
-	4KEn0sV7MDpJXjsdY+bMZXPMJyQtqpy5A/1iE+STr0m7t65tCrYL7JJYCQi+QNnl6hUwHEwXmS2qR
-	yySgx78w8LZxvvE3XalE26QO9RYLEwZ9hOueZ5tfcuIkS/ci/VU8g8eseu5gBVKKG9PQwYnE2tPLU
-	sEzykdDAz8EH7bPRLCUFkiyRTV7E8r1/j5jgPhcgeecaenL080SDxkXireAuGdMg6PW5XnEvtdBsZ
-	FVbH+JWRiMlntN5/GbZmLhg6dPFX+J+6QHtW2qHRnBc/PBECREWQDGzG9Er3GRTE5yOv8jZu7JzkR
-	x74nqtiF/t3f/nrZq2fw==;
+	List-Owner; bh=rzyMaAaQQf/i+kaNScRjhWaseL7/7jrCmHM9juNRQnA=; b=UnQ2c4dE9FFwel
+	5CBoO1rziBTqbZiAHVJESgZC27FGk/jn1RSHncIwGu8BD0NzBsdPTCXmZhk9tlBNwH6TKXx0C9Bza
+	i+jyVfeM39mAyCJaTQGM8vNBv4ObVVbaXr2HjyUvcrcsPiYRp7hVcU06ZOD+OrXq0v9dF1EAtnzQT
+	GPJdSC+Y09bxO7eNgY7v0T1iT6jrMigYUFK7dJtXD0JE98Pyb2C74/QyESv8+hw0kbxTQOdXsM+Pe
+	AU7xS/Q5N+edd6qN0ssw/6h+lQia9yuZyF4HtaPTwTBKnSqtM/tDcdx27tVDS6OqsD7Y+wWFiBzff
+	AyLbSTm4PDY3nY0VndNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdV6G-0000000B8Ku-1sCn;
-	Tue, 15 Dec 2026 16:10:00 +0000
-Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+	id 1xdV7y-0000000B8W2-3T1N;
+	Tue, 15 Dec 2026 16:11:46 +0000
+Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdV6D-0000000B8Jv-1bMB
+	id 1xdV7v-0000000B8VG-3ghX
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 16:09:58 +0000
-Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4a357b1c649so740790f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 08:09:56 -0800 (PST)
+	Tue, 15 Dec 2026 16:11:45 +0000
+Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so7473765e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 08:11:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797351102; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EkmebyYQVtLNNW1b6m5jTpcOZGxr2tQ60O8YDqnKKQVvPpe46tz24KS/169aO3HsXj
+         6TlODwQCgtHwUkMv+bgvkIvqzMyQ5UP9zmXa3QKWqInI4qLa+myM+dgcA9rXTsEuyO6P
+         xOFwM5oiuumM3trKsX85NI2SO9SQUl/Vh+xlKl7+MzmQHbR6RkmpkYEGaJgomNpnMu6x
+         H9z/IlGHcfd8HCOVq73sExoUxM2jAWW+41lNl1RfaEknOioi5Jnn+9p2KFetcFEQ9B1W
+         6fr2viAvClGakQ88hr/aulX957Daf0vIVMzBo/+NZw+kbn+tLbZ9KGmx4sZjZdK2E4zO
+         eu4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rzyMaAaQQf/i+kaNScRjhWaseL7/7jrCmHM9juNRQnA=;
+        fh=+2TLilLXbWFrMT65aLoLno6oGfgaNAN4mA1npRsHe7s=;
+        b=AveIaEpHy9knbohllkgIXGpSaFCl8sOMqGTWu3ynbbqvopVyOxc0hwB40zVh7v5X/a
+         Xfm29kSdpM7+FTMBhkhQOHzA79gb1O7lI8KzOdtHqzICHNu+Cpy9byFfwYSKJswxelPY
+         yLGMREfVyfYrLAB1+igU4Cby1FJw4zAmwKlpcvN2rS3mvYv+2gLV4o6XAHAjX91cQkFh
+         f/j8oyJIfv3YYblcoPimcg1N8UDEzG+di0gLJleR7NRBObehuwjdghnpjxvjb++dwUMl
+         MhHpJnWXHNouyhtMGkHib0vqgOdilSfovH/ESjSvbJw64PFEF4MyZ7ndkGzcDIQyBadl
+         EyNQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797350995; x=1797955795; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=brainfault.org; s=google; t=1797351102; x=1797955902; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=;
-        b=rc9W60rBHRVoz275oDNhmX70btr+8ow3tEPPXUP1cV0keUTu8snbENxuOLP2lxF8u1
-         ZUB8u2HfREbqxT2EyUiSivJkOz7aHFu4AWM/9yy6jYUXRVso9nDhHb+cTIY5jmiDdMvZ
-         5MRiFN14gT6k5bSYI3kTBowHSO9yz3NC1uhfAsn6XX2P/ruwN6wbKctBVVJQRTzxI2ic
-         iABVEdp7hGLuN0eEs772VJ7Kz/ySh2tyBI7xAn7GegKd7Uy3MDgJpv7u/uwq5kg8bGFU
-         w+BdA0jagA+jAUXSP6UFUtwCVRKyB9LFA71syfCfqN6+XqhmHgPl5lHo8D12BelNlCvB
-         PyMw==
+        bh=rzyMaAaQQf/i+kaNScRjhWaseL7/7jrCmHM9juNRQnA=;
+        b=OBTG2npSvCKpHFbNu9PnVq31iUqxeo0AUGybasdi5h9SEK95dktfGYn44F3JbikS6w
+         7iel6lMeHuLynPX/3BIVBAIxSrkLHLBU11gSgrNBYq+AyyDplAgXXOOL8wq3QvXBJ6BQ
+         SI6kuvT/uJL4CJi9+XBJvhjoT9/ZPsRYzaBUxRA7WWaN5f5EuV2ek2CRyQnlXWcj9uvg
+         Ds9lAqil4gs8xiAYIE5v7GE1oigckVlI2aKDQcUbUHtOOdcZparxOGIrxVAk7bgl5+vb
+         UU9271gNLuQ6Y2wxlvuTJCCzvJ4mC6Mu8VJx4WpEMarWIP/xFb1/LcBoIG2zz60lLnHh
+         RCMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350995; x=1797955795;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797351102; x=1797955902;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=;
-        b=sc2BDJ7lstaqq+PCsVprvzu7YWqAJXn9jW5TjHXtn1iWLqSBtqxfjRCCWImbVxGqit
-         JfFsN3AkvnIhw7BeR1/vKLc6ljQhkBuxbP6bnNUF/A0jStiAP6u+LRX/Iep8uWGi3vd+
-         8i/gxyh5hQY72bvEy5CHggPrL6jrqNgtrh4SckmxI8xEix5g5Fu1v6Eom4T4BRfJiCPR
-         IcedJmz0XPeqoLh/jRGl+jfCbjxKx+eE7ElNjXTfvpDRAl6FA7SHOvh9i5gAw+U1x02Y
-         7aJ07aub5PO+FUJX39r4LjxUlvrfi9D7m2S5sXBv4vjm4TVc99FqhvwaRqHcW4pq+9Br
-         g4FA==
-X-Gm-Message-State: AB4q+uEpG3AvpV+lTqqxwACMGYySv1JJV/5PTxNyX4lDiZsNrN6G8sJK
-	NJUjXf+cCqApjwYm/1I3cVNY9CyBeCXKyOFjgDJwDxs7HxKpNaqP6wEI
-X-Gm-Gg: AZFdTZe/Q4WPK5aCIIK7clLIH5S9QocbQ8kfqyybwugnzfGKJo3GtHNkk03HugEuXVH
-	CrqiS/EJwslNAJ2EBKgIZ0ghyOBLgTvT/usnH6hQjw4+bXeNLbwxcGrJWehuLWital4T7xn0DGD
-	3Ukay/k7KlFe9QWhpoA5JYdm9GiC6kqlESS/tPtkH+leYNvMoHpo9C72AVYu40YV3IVshMvkgQT
-	YfnBVOh/X7/P1rax73SZW+DA/izWBNbFO16xylRFkE9jtU2PGGXIzAM4ajI8d9nGQSYxFBWn+0/
-	IyLU5xtrtouJb0T/JvT9MfHe+FosfvK8sp5RNl7EakNqL1j0zyfJuWqGWB1Nwzhox7kLa8vBCR6
-	KdO4Ng9nbOARoPTAOcYEGXmVPiZ6PZJnOWhY65qDlXcPfoFQUU03mlsO0v8ybfTPF7PpcPRliXW
-	x41CbFNbyo+6FzgP+u8DNytZJIc/f9mRHaPtPmx6/PchQ7RfRVfm7SVoFx0wR21eKo+oO54caRv
-	JZbirrPuv1Ct1hi6+FB8yjKL7AgaoiTIOxApAhkKof1O+cJUv92zyhdGmkMSlb/CcBSqVVpPHj6
-	nX2oYjkapZjurd9KjxsDDE+bh65PADpNfpXddReubjZAZiRy3kuuQxs8z36EgmQ86+ob4h8EAte
-	JVavHnn4i8fzdI+ziMDTLoSvJApaSdGjGJWR7oThzffxaZ6RF4MAKh177c+RXdpJxP9+Trpwcdo
-	1FeIG6+3XpNa21Sq8e
-X-Received: by 2002:a5d:6f15:0:b0:495:5c83:51b9 with SMTP id ffacd0b85a97d-4e925da2584mr5216404f8f.50.1797350995186;
-        Tue, 15 Dec 2026 08:09:55 -0800 (PST)
-Received: from navid-pc ([2a01:4b00:a856:6220::a10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9e96d4347sm1598211f8f.9.2026.12.15.08.09.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:09:54 -0800 (PST)
-From: Navid Ghahremani <ghahramani.navid@gmail.com>
-To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	arnd@arndb.de,
-	krzk@kernel.org,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
-Date: Tue, 15 Dec 2026 16:09:49 +0000
-Message-ID: <20261215160949.2137542-1-ghahramani.navid@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215081450.828949-1-ghahramani.navid@gmail.com>
-References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <P2sItgLkRqGZa4OOeZAnJw@gmail.com> <20261214074654.1277033-1-ghahramani.navid@gmail.com> <nSura5MsSLGCgD7f9h5mUA@gmail.com> <20261215081450.828949-1-ghahramani.navid@gmail.com>
+        bh=rzyMaAaQQf/i+kaNScRjhWaseL7/7jrCmHM9juNRQnA=;
+        b=pKqvKVc+38PbUW1yUMvP6BVxEnLw0rS+CNCCPTMuJA6gbANkV0K7gMrRm9ZJsCjGNR
+         EYk6CYvcV34VwwvElPsuN0r4idE69cwjqEKxxmhOWI3mdpBNB9EcPxd+qWnuMJty2KZE
+         R7p2sX9Jqfu4YEgXhvPB406LUedxdbzrS4ue26/9SgWWywUdKAsnqbEP+EktGHffz2af
+         kgkfxqTEmvBYTW0Uk1cinV+BQqM/78FncF1t5XbyUrz8WUDUmCDbJ0MrYS/4zat3dA5T
+         jFXZnz28IadU67AEgC5Jh0886UUw595hN/rR8R6NkbF+7ryrNviGN5LadAjYwdk6YtEi
+         4ryA==
+X-Forwarded-Encrypted: i=1; AL+hErEMWl1+GydnnoAdtyxpr2zo970jAEmRYKSOFRAitouj6OqbIrcr2Vyhy4u+/VCVNr7zt69jrMlT0dMhdfoYFcoX@lists.infradead.org
+X-Gm-Message-State: AB4q+uGBlO9pxkV9bnCZVaDCG33bwtFMFJ/9mX3GOhXsb2iTSiwr7LhU
+	dMeC59vPvbpIsEz2PaX2sCtPAEShETZd3pgsCRt93Pd0TGxW0u7pKQJyp1yQvu+XpZlGTrZFwv3
+	Qno+lyzCByHPS2HtAEqnPyblJLyTKKD3HnLtRf0EV6g==
+X-Gm-Gg: AZFdTZcG5OnMLevm3V1jFxaY6VfTqejBHTpd7QVN5uY8l5cWEzoNO/C4nEr4pz7P9Rx
+	oycz9/mtQKx2R7f2ufiehsxD6V6XTPsQZX91BcVf/P4iLwMim6zul3XVZpj/qoW54QlxIg8Am9W
+	6jZreyHva7VziwEqKZw1C8BhiNBvtx/1Z3RzmIUNhyfSlZAm6n0K7PfOmgdkZQ4aqq87AIEgZ2R
+	/qE2GG3Cmv4pJIxHIrgic6ozAppChRdMsDYsW1UYu7C0AdGR6YpLv0A0ioeuiSXiOUU70VHdNae
+	KudqxxflRd+mI75wfffymEcyb8di0RHkFvIkVX5YIpsfcPtgvgGi1+CNH8yXFUOUUkk4VV2V70F
+	l2XX6RddYrSSZtoUOklSX82HU7dDzFgEeXIuyTpp5O89AwTIzfOqbGbS62mqKzhx+pxpR7ak0aa
+	QbMPq7gPxA1ZvMkMtMM2k6RJd58ElfZ0V8VumzKaLFnPtzQFb4Kfyvb9Fp+VWVagrWEv2D4cZ0n
+	17axg==
+X-Received: by 2002:a05:600c:8b35:b0:49f:ce78:356d with SMTP id
+ 5b1f17b1804b1-4bd8c4fce50mr49172425e9.30.1797351101530; Tue, 15 Dec 2026
+ 08:11:41 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261125083942.3695072-1-vikram.singh3@oss.qualcomm.com> <20261125083942.3695072-7-vikram.singh3@oss.qualcomm.com>
+In-Reply-To: <20261125083942.3695072-7-vikram.singh3@oss.qualcomm.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Tue, 15 Dec 2026 21:41:29 +0530
+X-Gm-Features: Aa3M54o5wles_GR7qoqerWxYQkUomor6Xm6O88PdSYyEiZvG1ux9hO9h429T7OU
+Message-ID: <CAAhSdy1D4c0Rdt_cp1qjnNZajqT7vib4TF3hCVkj8w5Nu6vVog@mail.gmail.com>
+Subject: Re: [PATCH v6 6/7] riscv: pmu: Integrate CTR Ext support in
+ riscv_pmu_dev driver
+To: Vikram Singh <vikram.singh3@oss.qualcomm.com>
+Cc: peterz@infradead.org, mingo@redhat.com, acme@kernel.org, 
+	namhyung@kernel.org, mark.rutland@arm.com, alexander.shishkin@linux.intel.com, 
+	jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com, 
+	paul.walmsley@sifive.com, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
+	alex@ghiti.fr, atishp@rivosinc.com, anup.patel@oss.qualcomm.com, 
+	will@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	beeman@rivosinc.com, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, Conor Dooley <conor@kernel.org>, 
+	devicetree@vger.kernel.org, Rajnesh Kanwal <rajnesh.kanwal49@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_080957_435767_5377177B 
-X-CRM114-Status: GOOD (  17.86  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261215_081144_021296_3A0E1808 
+X-CRM114-Status: GOOD (  27.82  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,46 +128,258 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stefan,
+On Wed, Nov 25, 2026 at 2:11=E2=80=AFPM Vikram Singh
+<vikram.singh3@oss.qualcomm.com> wrote:
+>
+> This integrates recently added CTR ext support in riscv_pmu_dev driver
+> to enable branch stack sampling using PMU events.
+>
+> This mainly adds CTR enable/disable callbacks in rvpmu_ctr_stop()
+> and rvpmu_ctr_start() function to start/stop branch recording along
+> with the event.
+>
+> PMU overflow handler rvpmu_ovf_handler() is also updated to sample
+> CTR entries in case of the overflow for the particular event programmed
+> to records branches. The recorded entries are fed to core perf for
+> further processing.
+>
+> Co-developed-by: Rajnesh Kanwal <rajnesh.kanwal49@gmail.com>
+> Signed-off-by: Rajnesh Kanwal <rajnesh.kanwal49@gmail.com>
+> Signed-off-by: Vikram Singh <vikram.singh3@oss.qualcomm.com>
+> ---
+>  drivers/perf/riscv_pmu.c     |  2 +-
+>  drivers/perf/riscv_pmu_sbi.c | 72 ++++++++++++++++++++++++++++++++++--
+>  2 files changed, 70 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/perf/riscv_pmu.c b/drivers/perf/riscv_pmu.c
+> index d4826eb73b16..fa9ae4e659d2 100644
+> --- a/drivers/perf/riscv_pmu.c
+> +++ b/drivers/perf/riscv_pmu.c
+> @@ -327,7 +327,7 @@ static int riscv_pmu_event_init(struct perf_event *ev=
+ent)
+>         uint64_t cmask;
+>
+>         /* driver does not support branch stack sampling */
+> -       if (has_branch_stack(event))
+> +       if (has_branch_stack(event) && !riscv_pmu_ctr_supported(rvpmu))
+>                 return -EOPNOTSUPP;
+>
+>         hwc->flags =3D 0;
+> diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
+> index b14b3acf7567..637b9d97e20a 100644
+> --- a/drivers/perf/riscv_pmu_sbi.c
+> +++ b/drivers/perf/riscv_pmu_sbi.c
+> @@ -678,6 +678,9 @@ static int pmu_sbi_event_map(struct perf_event *event=
+, u64 *econfig)
+>          */
+>         flush_work(&check_std_events_work);
+>
+> +       if (needs_branch_stack(event) && !riscv_pmu_ctr_valid(event))
+> +               return -EOPNOTSUPP;
+> +
+>         return riscv_pmu_get_event_info(type, config, econfig);
+>  }
+>
+> @@ -827,10 +830,14 @@ static void pmu_sbi_reset_scounteren(void *arg)
+>
+>  static void pmu_sbi_ctr_add(struct perf_event *event, int flags)
+>  {
+> +       if (needs_branch_stack(event))
+> +               riscv_pmu_ctr_add(event);
+>  }
+>
+>  static void pmu_sbi_ctr_del(struct perf_event *event, int flags)
+>  {
+> +       if (needs_branch_stack(event))
+> +               riscv_pmu_ctr_del(event);
+>  }
+>
+>  static void pmu_sbi_ctr_start(struct perf_event *event, u64 ival)
+> @@ -847,6 +854,10 @@ static void pmu_sbi_ctr_start(struct perf_event *eve=
+nt, u64 ival)
+>         ret =3D sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START, hwc->id=
+x,
+>                         1, flag, ival);
+>  #endif
+> +
+> +       if (needs_branch_stack(event))
+> +               riscv_pmu_ctr_enable(event);
+> +
+>         if (ret.error && (ret.error !=3D SBI_ERR_ALREADY_STARTED))
+>                 pr_err("Starting counter idx %d failed with error %d\n",
+>                         hwc->idx, sbi_err_map_linux_errno(ret.error));
+> @@ -864,6 +875,9 @@ static void pmu_sbi_ctr_stop(struct perf_event *event=
+, unsigned long flag)
+>         struct cpu_hw_events *cpu_hw_evt =3D this_cpu_ptr(pmu->hw_events)=
+;
+>         struct riscv_pmu_snapshot_data *sdata =3D cpu_hw_evt->snapshot_ad=
+dr;
+>
+> +       if (needs_branch_stack(event) && flag !=3D RISCV_PMU_STOP_FLAG_RE=
+SET)
+> +               riscv_pmu_ctr_disable(event);
+> +
+>         if ((hwc->flags & PERF_EVENT_FLAG_USER_ACCESS) &&
+>             (hwc->flags & PERF_EVENT_FLAG_USER_READ_CNT))
+>                 pmu_sbi_reset_scounteren((void *)event);
+> @@ -896,7 +910,7 @@ static void pmu_sbi_ctr_stop(struct perf_event *event=
+, unsigned long flag)
+>  static void pmu_sbi_sched_task(struct perf_event_pmu_context *pmu_ctx, s=
+truct task_struct *task,
+>                                bool sched_in)
+>  {
+> -       /* Call CTR specific Sched hook. */
+> +       riscv_pmu_ctr_sched_task(pmu_ctx, task, sched_in);
+>  }
+>
+>  static int pmu_sbi_find_num_ctrs(void)
+> @@ -1179,6 +1193,12 @@ static irqreturn_t pmu_sbi_ovf_handler(int irq, vo=
+id *dev)
+>                 hw_evt->state |=3D PERF_HES_UPTODATE;
+>                 perf_sample_data_init(&data, 0, hw_evt->last_period);
+>                 if (riscv_pmu_event_set_period(event)) {
+> +                       if (needs_branch_stack(event)) {
+> +                               riscv_pmu_ctr_consume(cpu_hw_evt, event);
+> +                               perf_sample_save_brstack(&data, event,
+> +                                                        &cpu_hw_evt->bra=
+nches->branch_stack, NULL);
+> +                       }
+> +
+>                         /*
+>                          * Unlike other ISAs, RISC-V don't have to disabl=
+e interrupts
+>                          * to avoid throttling here. As per the specifica=
+tion, the
+> @@ -1222,6 +1242,8 @@ static int pmu_sbi_starting_cpu(unsigned int cpu, s=
+truct hlist_node *node)
+>                 enable_percpu_irq(riscv_pmu_irq, IRQ_TYPE_NONE);
+>         }
+>
+> +       riscv_pmu_ctr_starting_cpu();
+> +
+>         if (sbi_pmu_snapshot_available())
+>                 return pmu_sbi_snapshot_setup(pmu, cpu);
+>
+> @@ -1237,6 +1259,8 @@ static int pmu_sbi_dying_cpu(unsigned int cpu, stru=
+ct hlist_node *node)
+>         /* Disable all counters access for user mode now */
+>         csr_write(CSR_SCOUNTEREN, 0x0);
+>
+> +       riscv_pmu_ctr_dying_cpu();
+> +
+>         if (sbi_pmu_snapshot_available())
+>                 return pmu_sbi_snapshot_disable();
+>
+> @@ -1367,7 +1391,30 @@ static void riscv_pmu_destroy(struct riscv_pmu *pm=
+u)
+>                 cpuhp_state_remove_instance(CPUHP_AP_PERF_RISCV_STARTING,=
+ &pmu->node);
+>  }
+>
+> -static void pmu_sbi_event_init(struct perf_event *event)
+> +static int branch_records_alloc(struct riscv_pmu *pmu)
+> +{
+> +       struct branch_records __percpu *tmp_alloc_ptr;
+> +       struct branch_records *records;
+> +       struct cpu_hw_events *events;
+> +       int cpu;
+> +
+> +       if (!riscv_pmu_ctr_supported(pmu))
+> +               return 0;
+> +
+> +       tmp_alloc_ptr =3D alloc_percpu_gfp(struct branch_records, GFP_KER=
+NEL);
+> +       if (!tmp_alloc_ptr)
+> +               return -ENOMEM;
+> +
+> +       for_each_possible_cpu(cpu) {
+> +               events =3D per_cpu_ptr(pmu->hw_events, cpu);
+> +               records =3D per_cpu_ptr(tmp_alloc_ptr, cpu);
+> +               events->branches =3D records;
+> +       }
+> +
+> +       return 0;
+> +}
+> +
+> +static int pmu_sbi_event_init(struct perf_event *event)
+>  {
+>         /*
+>          * The permissions are set at event_init so that we do not depend
+> @@ -1379,6 +1426,11 @@ static void pmu_sbi_event_init(struct perf_event *=
+event)
+>                 event->hw.flags |=3D PERF_EVENT_FLAG_USER_ACCESS;
+>         else
+>                 event->hw.flags |=3D PERF_EVENT_FLAG_LEGACY;
+> +
+> +       if (branch_sample_call_stack(event))
+> +               event->attach_state |=3D PERF_ATTACH_TASK_DATA;
+> +
+> +       return 0;
+>  }
+>
+>  static void pmu_sbi_event_mapped(struct perf_event *event, struct mm_str=
+uct *mm)
+> @@ -1516,9 +1568,16 @@ static int pmu_sbi_device_probe(struct platform_de=
+vice *pdev)
+>                 pmu->pmu.capabilities |=3D PERF_PMU_CAP_NO_EXCLUDE;
+>         }
+>         irq_requested =3D (ret =3D=3D 0);
+> -
+>         pmu->pmu.attr_groups =3D riscv_pmu_attr_groups;
+>         pmu->pmu.parent =3D &pdev->dev;
+> +       ret =3D riscv_pmu_ctr_init(pmu);
+> +       if (ret)
+> +               goto out_free;
+> +
+> +       ret =3D branch_records_alloc(pmu);
+> +       if (ret)
+> +               goto out_ctr_finish;
+> +
+>         bitmap_copy(pmu->cmask, cmask, RISCV_MAX_COUNTERS);
+>         pmu->ctr_add =3D pmu_sbi_ctr_add;
+>         pmu->ctr_del =3D pmu_sbi_ctr_del;
+> @@ -1535,6 +1594,10 @@ static int pmu_sbi_device_probe(struct platform_de=
+vice *pdev)
+>         pmu->csr_index =3D pmu_sbi_csr_index;
+>         pmu->sched_task =3D pmu_sbi_sched_task;
+>
+> +       ret =3D cpuhp_state_add_instance(CPUHP_AP_PERF_RISCV_STARTING, &p=
+mu->node);
+> +       if (ret)
+> +               goto out_ctr_finish;
+> +
 
-One correction to my mail from this morning, and a heads-up about v3.
+There is already a cpuhp_state_add_instance() below in the
+upstream drivers/perf/riscv_pmu_sbi.c so this results in CPU
+power-off hangs.
 
-I wrote:
-> The boot value of the word is 0x218, so timer2 starts with both clocks
-> off.
+>         ret =3D riscv_pm_pmu_register(pmu);
+>         if (ret)
+>                 goto out_destroy;
+> @@ -1592,6 +1655,9 @@ static int pmu_sbi_device_probe(struct platform_dev=
+ice *pdev)
+>                 riscv_pmu_irq =3D 0;
+>         }
+>
+> +out_ctr_finish:
+> +       riscv_pmu_ctr_finish(pmu);
+> +
+>  out_free:
+>         free_percpu(pmu->hw_events);
+>         kfree(pmu_ctr_list);
+> --
+> 2.43.0
+>
+>
 
-That was wrong. 0x218 is what is left after Linux has switched off the
-unused clocks. I have now read the words in U-Boot, and there timer2 has
-0x21b, so it starts with both clocks on. It is the same for all the
-other LSP devices that have both clock gates.
-
-So clk_disable_unused() switches these clocks off on every boot, and
-nothing guarantees that it does the work clock first. Today it does,
-but only because of the order in which the clocks are registered.
-
-For v3 I have a small patch for the shared code in drivers/clk/zte. It
-adds a gate type for work clocks that names the register clock gate of
-the same device. The register clock stays on while the work clock is
-used, and when neither has a user any more, both bits are cleared in
-one write. I tested it on timer2: turning off the register clock first,
-which locked up the board before, worked 200 times in a row. Your
-zx297520v3 tables do not use it and their gates behave as before.
-
-As it is your code, please tell me if you would rather have this solved
-in another way. And do you know if the zx297520v3 locks up too when bit
-0 is cleared while bit 1 is set? If it is like the zx279128s, the router
-freezes and you need to power cycle it to make it alive again.
-
-I plan to send v3 when 7.5-rc1 is out.
-
-Best regards,
-Navid
+Regards,
+Anup
 
