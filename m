@@ -2,76 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0559606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 06:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33269606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 06:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wjQQSrkG;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Gip5/maO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sWEm+nmB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wi3Q5QwA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=b3NSr+cQQVG4wk2g43in8T1NEWlKrCrWI5pUOqh14gM=; b=wjQQSrkGWAaHvx
-	5sCxoIsFTwOVgFwmVkE9Luh/K6ADvLZ7/SVUerJrTQuXRM/MKNe9RUGuhnAHGu2l8mHLIOFxKGH83
-	4sJRttKOuyDRnNjQPjTtQ6oKI1hzSBrbyX+c+djWFVV1uIjVaVsG5cklSaIBj5UAuwqQXAZ/4R0SV
-	10Lo+ZYnxSzurrkrmHBaDvXTOtz1zEJ9dOjkMwyVSGJQyPT9YhPruv+8KGSkYJBllv2u0OIJmcwB7
-	vPPvhbBV1M+/+aUIX0mBGnqXylgJhFhW/3YmXCjEvqe/zKQEFxaJy9Zqq6em8RsSQ+NlBSpm4Kr+h
-	QTbktIcwxy4F5UQf9YYA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=; b=sWEm+nmBoGf4wntRNw8xOxijcr
+	0KELPuBkJTHB/+jar7YIxVtYHGFl5Bz9gcqZrwbOPh6q0l9308js0yxgEzxk887dg4JfpRcuwuDpq
+	K6M/XBfU+5UOi+21/2CTZCvSLs9FTrRMtbn7SRxFHrBh5qwjCV1C1o67huX/03SwCIQH7VzU2RubB
+	wNZoqham+vL7sQSFYGtlEmPJBoea/i6l05PwG6gRC2NDmqUZrv/24aichi7gvMQCuruzq63AaucDP
+	Ef3W7X90gwh+Dhp4zKA5u0liChurFpi4pSlpE2iESFFpXEtbAX6pgMXk2eT+s85Wx6AfN08jPRkaR
+	oSzFpriA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdMTO-00000009kmD-00V2;
-	Tue, 15 Dec 2026 06:57:18 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdMTF-00000009kiI-0Ta7
+	id 1xdMU1-00000009kvl-0XU6;
+	Tue, 15 Dec 2026 06:57:57 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdMTz-00000009kvG-0SiU
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 06:57:11 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 93A061692;
-	Mon, 14 Dec 2026 22:57:05 -0800 (PST)
-Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 7F3B63F86F;
-	Mon, 14 Dec 2026 22:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797317828; bh=fgryoeXxMQIqy0EA6G2N2ZK6jwwPj4nroC6kRMD3iXc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Gip5/maOPCUWxWiWjLBHlS/SvEs2uzMculYBFQIDZmMFjB+lwBe/17a6u/eaY1Ipf
-	 VvE0M5k+qu2nSt2yYx4DEaIghczNbg5YpnrIbATwfogmrmCP7T8udPweeM6BAaF4q3
-	 cF508cWj9FLcTh/wdHxWa8Rv1g3eCfDC0x05SCLw=
-From: Linu Cherian <linu.cherian@arm.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Zi Yan <ziy@nvidia.com>,
-	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
-	linux-mm@kvack.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>
-Subject: [PATCH 2/2] mm/memory: Flush stale TLB entries before installing file folios
-Date: Tue, 15 Dec 2026 12:26:36 +0530
-Message-ID: <20261215065636.3559103-3-linu.cherian@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215065636.3559103-1-linu.cherian@arm.com>
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
+	Tue, 15 Dec 2026 06:57:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D16A544D61;
+	Tue, 15 Dec 2026 06:57:54 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797317874;
+	b=QXRERjsA/T6poCtWLGHNPZLdiO/k4negs2L9a/ePzZKJL7YQ8fBtR2MCTJECJPCVmNyF
+	 wSfjZOy4ymgzMGOQWQvV7Vs/18rRGDtI8J7LgpUJF33G2PMZ6Cm8lGpgMo2ilg+H+b9YF
+	 e+dNzJljSxIjAXarRDhH5tGGxzptKRR18FBp4wu/nwLsCeoAUdLB4k+XDlLzKnk1D9YbM
+	 8/ea6mUZOmqVV1HPZ9ZQCn6VH/CINnB0bbZTpaDwsroQLGwRvTAcnCFQ8TSRJ3FrCkkbv
+	 n8+KLKC/Km/obUAHyyLI3CHZc0+zeOAB6JYXekpIP4crILSP0oV5MY9s0bScj8JPL/w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797317874;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=;
+	b=JSh/qSE1O9vgJX8cP6CS29EL7ngxg8Roc6cYC+6u0jdXpyl38fuKrGSVIxxeUNE+8KF2
+	 x7oTsdQArWSRtgbIfNKrr2vEjVxCKOdFydRKzYRL/dJVHbij2dC+PDo0P8emVTm37zSjc
+	 Xkjg1MEkvNtZIDZ3w8YtPDJv21MFB2jX+4U1Waz+r2xTs7tb5FIYQO1HPAdIDQ6cR3rKn
+	 /GCh5yezxM4W7Tg7S1PWFhcOcq3xj/bL8b/XMJD8bS85/PDCYhede9de0FvG5FTB4C59f
+	 ytr9euJog7cv9NzQVZICG2sJaBjPc/0qhy0fcrDnCWyQBgmdJOlcOp85Jpnpvp9Wg2g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 097291F01565;
+	Tue, 15 Dec 2026 06:57:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797317874;
+	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Wi3Q5QwAmQW2M4LzTX8OxfJqvZJyH5BAPX+5Fhbqea4rDIY+OsBuAYmmTlxYQt/o9
+	 7t8DQpSnmBWA5diRvcUcjVgaG+gYb0BgsA8gDJuwinNsp4QrzadLgsLb3owikdTuyD
+	 +5jlzT/4xwo8Pp9iqLKxQK9Um8VF4K29fvRElDVcf22IY6BdA81ky0ImrOXax4N4ln
+	 nvms5q5y+i3aL2xyhxKi/N5ngfAJUZN1imXuYW1qJk71bAhmx3mvZ6PHpgW3TtkGRd
+	 YBjYqOEQZAm1LfOyjnj0bAL4YKZhxqTz8YFKHWSSOs3s6J85Z5n2zSrZ4DYdFK6wzN
+	 ZMO0E2AfrM8ww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A80053FF2;
+	Tue, 15 Dec 2026 06:57:53 +0000 (UTC)
+From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 00:57:52 -0600
+Subject: [PATCH v3 1/3] usb: musb: sunxi: Unregister the generic PHY after
+ dropping its reference
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_225709_240574_599E31BE 
-X-CRM114-Status: GOOD (  11.72  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-musb-sunxi-unbind-v3-1-b3c338e97f5f@gmail.com>
+References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
+In-Reply-To: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: regressions@lists.linux.dev, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Maxime Ripard <mripard@kernel.org>, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Rajan Yadav <rajanyadav0307@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797317872; l=3392;
+ i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=3rc4sUq1o4L8R8VAXin1ZABme3/ku32M4vpxx86RvNA=;
+ b=CU2hghvhvPDoAAHYgSTcK9gaP+jzp+9Lglfemq1OahbXFVLAico2Ai0QciqfC+mM6ftyqoVnJ
+ dxW4uIDiWzkDcESPnP39lDJLbd+wbn+kVpXX1jpBc3edc58qwhEjr8H
+X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
+ pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
+X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
+ auth_id=1391
+X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,58 +113,121 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: rajanyadav0307@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A file fault racing with an invalidate would normally find the
-folio in page cache. But then, an overlapping invalidate could
-remove the now-unmapped folio from the page cache while the
-first invalidation's TLB flush is still pending. A fault can then
-install a new folio before the pending TLB flush gets completed.
+From: Rajan Yadav <rajanyadav0307@gmail.com>
 
-Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-takes care of CoW paths. Extend the pending-flush checks to
-non CoW file-backed PTE and PMD installation.
+Unbinding musb-sunxi gives a use-after-free (v7.4-rc1, KickPi K5C):
 
-Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+  BUG: KASAN: slab-use-after-free in devm_usb_phy_release+0x2c/0x68
+  Freed by task 329: ... usb_phy_generic_unregister+0x10/0x1c
+                         sunxi_musb_remove+0x44/0x54
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
+
+remove() unregisters the generic PHY before devres drops the
+devm_usb_get_phy() reference, so usb_put_phy() reads freed memory. The
+probe error paths do the same. The reference can't be dropped in exit()
+instead; see commit 498dbd9aea20 ("usb: musb: sunxi: Fix accessing an
+released usb phy").
+
+Let devres unregister the PHY, and add that action before
+devm_usb_get_phy(), so the reference is dropped first.
+
+Tested with KASAN on the K5C: 11 unbind/bind cycles, no report. The
+probe error paths were not tested.
+
+Fixes: 498dbd9aea20 ("usb: musb: sunxi: Fix accessing an released usb phy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 ---
- mm/memory.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Changes in v3:
+- No changes.
 
-diff --git a/mm/memory.c b/mm/memory.c
-index b0d84acd5e22..94db0d0681a1 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5857,6 +5857,13 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
- 	if (arch_needs_pgtable_deposit())
- 		deposit_prealloc_pte(vmf);
+Changes in v2:
+- Rewrote the message and moved the AI note here; the code is unchanged.
+
+I used Claude Code (Anthropic, Opus 5.5) on this patch.
+It found the cause, wrote the fix and the tests.
+I reviewed the code and ran the tests on my K5C.
+---
+ drivers/usb/musb/sunxi.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
+index a17b1c150626..285bb7d510a7 100644
+--- a/drivers/usb/musb/sunxi.c
++++ b/drivers/usb/musb/sunxi.c
+@@ -674,6 +674,11 @@ static const struct musb_hdrc_config sunxi_musb_hdrc_config_4eps = {
+ 	.ram_bits	= SUNXI_MUSB_RAM_BITS,
+ };
+ 
++static void sunxi_musb_unregister_usb_phy(void *usb_phy)
++{
++	usb_phy_generic_unregister(usb_phy);
++}
++
+ static int sunxi_musb_probe(struct platform_device *pdev)
+ {
+ 	struct musb_hdrc_platform_data	pdata;
+@@ -768,11 +773,21 @@ static int sunxi_musb_probe(struct platform_device *pdev)
+ 		return PTR_ERR(glue->usb_phy);
+ 	}
  
 +	/*
-+	 * Concurrent zapping might have dropped the PTL but not flushed
-+	 * the TLB yet. Flush before installing a new folio.
++	 * Registered before devm_usb_get_phy(), so that devres drops the
++	 * reference to the PHY before the PHY device is unregistered.
 +	 */
-+	if (mm_tlb_flush_pending(vma->vm_mm))
-+		flush_tlb_range(vma, haddr, haddr + PMD_SIZE);
++	ret = devm_add_action_or_reset(&pdev->dev,
++				       sunxi_musb_unregister_usb_phy,
++				       glue->usb_phy);
++	if (ret)
++		return ret;
 +
- 	set_pmd_at(vma->vm_mm, haddr, vmf->pmd, entry);
- 
- 	update_mmu_cache_pmd(vma, haddr, vmf->pmd);
-@@ -5925,6 +5932,8 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
- 		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
- 		folio_add_lru_vma(folio, vma);
- 	} else {
-+		if (mm_tlb_flush_pending(vma->vm_mm))
-+			flush_tlb_range(vma, addr, addr + PAGE_SIZE * nr);
- 		folio_add_file_rmap_ptes(folio, page, nr, vma);
+ 	glue->xceiv = devm_usb_get_phy(&pdev->dev, USB_PHY_TYPE_USB2);
+ 	if (IS_ERR(glue->xceiv)) {
+ 		ret = PTR_ERR(glue->xceiv);
+ 		dev_err(&pdev->dev, "Error getting usb-phy %d\n", ret);
+-		goto err_unregister_usb_phy;
++		return ret;
  	}
- 	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
+ 
+ 	platform_set_drvdata(pdev, glue);
+@@ -792,23 +807,17 @@ static int sunxi_musb_probe(struct platform_device *pdev)
+ 	if (IS_ERR(glue->musb_pdev)) {
+ 		ret = PTR_ERR(glue->musb_pdev);
+ 		dev_err(&pdev->dev, "Error registering musb dev: %d\n", ret);
+-		goto err_unregister_usb_phy;
++		return ret;
+ 	}
+ 
+ 	return 0;
+-
+-err_unregister_usb_phy:
+-	usb_phy_generic_unregister(glue->usb_phy);
+-	return ret;
+ }
+ 
+ static void sunxi_musb_remove(struct platform_device *pdev)
+ {
+ 	struct sunxi_glue *glue = platform_get_drvdata(pdev);
+-	struct platform_device *usb_phy = glue->usb_phy;
+ 
+ 	platform_device_unregister(glue->musb_pdev);
+-	usb_phy_generic_unregister(usb_phy);
+ }
+ 
+ static const struct sunxi_musb_cfg sun4i_a10_musb_cfg = {
+
 -- 
-2.43.0
+2.34.1
+
 
 
