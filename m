@@ -2,155 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C36E606A33D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 06:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08DD606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 06:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wvUyUQsk;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=HmBt09xF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q0tAfTrx;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IoKDmZAz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
-	Message-Id:Content-Transfer-Encoding:Content-Type:Subject:Date:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cIxx0E/SyTykrjN0Fv6snoB/Wd1i4PPkrVdUo9n3/I8=; b=wvUyUQskp/Qxnr6d/hUvDuHIMe
-	tClf1DJkF4UiNuwKUvgiTovAjJI0WTaHQ2HlWb1M4iMQD1DvAvmT784oaHdcWDS3MsCfY99DuC8vq
-	9QagiHPcUNXFwMiFJOa+umlqt6J+m1mL7h+za+dzXdONTJ718Yd9bevGR8VkhC7U3S1QrSBPTGZdU
-	Op+viPU5UZfFLv4HNO0Bquuo1LtQDvqykldJ3lQAI4zYpPm+0vGqvSYq5B2487QikQmUG/ep1a03J
-	8taW9bPLUQ9bSdz6OnVSgKr8HGfm6zIh9DFigJAxuBgBzHqRds3T4hJTUzXIFiIHZil23d+0PlLGl
-	5t61cywQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=P8kIDm3zbCsbnC30rxLYasjos8fcB8+IwaKBeqndQ2A=; b=q0tAfTrxA7ME3f
+	t9JPJ6/3tnUhPFmg76uZyluv0kEXVef5wMQWsb/SElvdLoLmrc8v4Q6wdfeesdFXVvtamAvsr6Ypp
+	C4aMyt4+e95xW7C3KssPBMifR7yyfQzcs8sef6XIG2Sp1SENQ6Vg7DmOvST1/Wkc3CMIRT5ax7b7p
+	SCVa0StEmXIPXVqwHMdJ6vi8ybdt02CI+pfn/ortSW1TDi8xg76jL9AnOLbKBIkxAWWjXOByGgOcM
+	NCd3RnWtXHxsFSNmqUgLhjcixyh5F8seHfgTNgCFs6L1UbmWbhjd8gDNhVdLhMsBPZzekIt+HBdYR
+	V+gwbvfFZxwJqNZz0Apg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdLx6-00000009iWk-1dtP;
-	Tue, 15 Dec 2026 06:23:56 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xdM3K-00000009j14-1wAT;
+	Tue, 15 Dec 2026 06:30:22 +0000
+Received: from mail-m1602365363.xmail.ntesmail.com ([160.236.53.63])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdLx3-00000009iVz-2yTN
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 06:23:54 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fBGLNKmZPP2C+GQlfEWLkojHeAtjELU1apB/SS6geTdGVYyDHvP3L8s5o3E2qOaGCsF5QfP/By7sMPpjdjC+Jkn5ixRfTk4R5riiFaEvwK/o2uTJJPxMAhROJ6sV0od4z0cK3cqOiZApB58TzLNNOIY7ZR5gfLKnhIZxcCqT0+8QYq32Ugq9Mb36hpzgj+Z/ymKd6qRQjI9Ugaoiql0+mbsBqjn0cinkNx364z31HpWKyYIeMtcJJm6oD68FhQ/sicCTbeAITfNibjn4lxFnwYcIm8bHtrxPHJA33SYijZU2SAbOgFHgRSS5KPAyGLDqseBBuW/P/4P7df8OHLDCNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cIxx0E/SyTykrjN0Fv6snoB/Wd1i4PPkrVdUo9n3/I8=;
- b=JOaQmQ4rdCT+10H8Jl7Q1gkNZZZLcfrO6YThVYZNHte9+26ndV6TmIsk45vzHOik7iBN16j/gUhLxytL2JJ9V4qm+70pd85hNdhx0otxEdcATYrV8Gyf5ftvMR+qqAHAvZZLbHjul8PNTJlZqE5HoXphBG7k4UQjMAagP6VyTEPIPUqlvUJi9mXFX8g8O9AWcV04SaDUqtAngZpyOGaEOy0nzWcXV13/84dR5riTnucrL5VYub0YVK/kt1VIqPn13/FxvVYxKH9jnEC5J8rpnpFV3TaOurzw4wJKkq4IIuFZnu+MTegm4q/daGMoxalrUBHJKMVyiKc77UlivcZrvA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cIxx0E/SyTykrjN0Fv6snoB/Wd1i4PPkrVdUo9n3/I8=;
- b=HmBt09xF+GLOAckDSHFrJWuby0AffmtdYzP4/cO7KemR9aITfmifLnfsOoBoL+ce06HcQ9uiFwGUYPiz4xZSA2vzbkCyzaSvYjQlY3lsT2m8gTNgPPdKX6/wpF3RyzeMiL0IpQrvS+dj0W14wqdg7/3ROQemLl0vJjSeXzmagf09D7bv+W9bKbksenLVrWlGzZj3l/C9AD3C7Ig+jJju3Ce5mitGIM0pv6I4KbCnJGWHPZkrov9sg+Ta5kNk2b61UkEQRE+QYDYAAmmkDi/lVLYrOlFigtKvhNsNIRKC8qDkRrYg4DxClJusktJNsMHHHUgZunQyydricbqISQ1yWQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VI2PR04MB11276.eurprd04.prod.outlook.com (2603:10a6:800:296::7)
- by DBAPR04MB7432.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 06:23:47 +0000
-Received: from VI2PR04MB11276.eurprd04.prod.outlook.com
- ([fe80::60d7:a8e5:eb88:9be]) by VI2PR04MB11276.eurprd04.prod.outlook.com
- ([fe80::60d7:a8e5:eb88:9be%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 06:23:47 +0000
-From: "Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
-Date: Tue, 15 Dec 2026 14:26:31 +0800
-Subject: [PATCH] arm64: dts: imx8mq-evk: Describe the PCIe M.2 Key E
- connector
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-8mq-m2-v1-1-8f6f434dd884@nxp.com>
-X-B4-Tracking: v=1; b=H4sIAJbdIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0NTXYvcQt1cI10jC+Mkc3MD46S0REsloOKCotS0zAqwQdGxtbUAHd8
- 6nlgAAAA=
-X-Change-ID: 20261215-8mq-m2-283b7703bfa9
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, sherry.sun@nxp.com
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797316004; l=2580;
- i=sherry.sun@nxp.com; s=20260723; h=from:subject:message-id;
- bh=l42FRNRLXAc+WQFkXX2Y8TKkh9lSdjQ4F3mjeJrKZ1I=;
- b=mY09NyYxGxUaywG8KrPtT0iQtRlU8aOyy9J6M5p0bX8bqVMx7RO8Zakc6tv+ohtGI5FSgwjBr
- cCgpiEahe06AyBMahmWeKFvIhLCeuIQytsyThYAj2b6Joyx8vT+UBx6
-X-Developer-Key: i=sherry.sun@nxp.com; a=ed25519;
- pk=YnYnIFJ2l+5v951x9shBVfHhminNi+3LTfFa3PxSdnI=
-X-ClientProxiedBy: SI1PR02CA0008.apcprd02.prod.outlook.com
- (2603:1096:4:1f7::14) To VI2PR04MB11276.eurprd04.prod.outlook.com
- (2603:10a6:800:296::7)
+	id 1xdM3G-00000009j0N-2xmW;
+	Tue, 15 Dec 2026 06:30:21 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70f5c617a;
+	Tue, 15 Dec 2026 14:30:12 +0800 (GMT+08:00)
+Message-ID: <a6e2b934-02bd-4591-9dfb-5c1387b73fbd@rock-chips.com>
+Date: Tue, 15 Dec 2026 14:30:12 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VI2PR04MB11276:EE_|DBAPR04MB7432:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4a9fe327-0301-45d0-9bfb-0c1dc04bffe9
-request-id: ac70cb6f-b109-4486-373d-08df5a73f9a3
-X-MS-Office365-Filtering-Correlation-Id: ac70cb6f-b109-4486-373d-08df5a73f9a3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|18002099003|261021123027099003|10067099003|261026140227099003|261021135927099003|261022105027099003|261028144727099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: L+eA4NbNCGX2AasQFMe5C8/vHHmYzvoN4CwTVx0z2MYNoYUQcCIXtlsi3fWnL3faMcOXPXQCestbm90cuQgzQXcdmEIMl4H/bmpo8HXT0xLPY5R9wOCpr9PAteeJzO0+zKrPtm+CYKMMZTbv/4UgXOELLQ/XKGDPYTu8GG734rmiy9SrP8Oq63VoNj0IMrFZZidLm3uL1HCrXHKpy+QClvgQPGOQVboAl7lGfhnNwgzRIdNkp0fBfWm5t/L0RJxC2X7qDUCPE7Lzlkv6cqCUSwQ0tl8FF8vi9BfgntQdxbqafLZApQd8ukW2YJOQa++CIzbziblW2leM1i0CZ0fZWNanVIvKd92PJ6qazxoTMVhhb0Yv8SxH5jPv41/KFiAWhMJUP7YBJeow5FACgCdqaEbt/Tq68VGTyH1KEYMwrcxzL/8ZJrRlSZWKQf0j80QE9fScn0g4cugMu9Z9NvopjbEG4FYZQR8KgKrV1o/QyKogLWdQCF6EwL93Du9a0qlaT29S1YzAPeZnx5rBjypW1UbbRyq6l4wjwGuSdBxtzYsco/VNMHNuXck/jZUxj+/XFiLH+rgOw7ygQPDOeUthBOnsNAxxak2/2B9LmrAnDi+HTKS7t7NZ8+qFOuZtuGH9MefgP66ApODbZUY+2vNB76ahtTdP6md5rcU8ue5amYE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(18002099003)(261021123027099003)(10067099003)(261026140227099003)(261021135927099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NXFPRW5jbmpyUEpUZFYweVJGdzQ2YThSdU5VYkUxZDdXOG1HbStQM3k1YnRB?=
- =?utf-8?B?Z3E0b2NmTDNkU3lDb3I1TktXUWpndVZ4bWg2TUxSejEwcElPcGNJYXZuajlX?=
- =?utf-8?B?T2o3MzJHNWpZQmw3MXdHVlZzTXVmUTljZmI1c3NkMnNTRGZDclhlN0FodUx5?=
- =?utf-8?B?MEtCQ1ltZEpzSTNpUFhJdnpNdmtIR0xHTk50dVhMOTVSeE9vZW5FdE5VZVpU?=
- =?utf-8?B?RTdNOUxoWEhEcjIwTjJ1QzR5Z2UwZDBLd2RrS1Y1WTJpUTJGUEx4MUt6bSsx?=
- =?utf-8?B?T25PTElEVVY2bGxEYjRmU3pPa2hKSWNQbGE1NHZVdFk3TUNEK09scldMQmgr?=
- =?utf-8?B?eEhhb2FUcHM5eDczVmpQc2dSaGtnY3o1b2JReE5JNFNtNDRVdHJtSTFjTlBC?=
- =?utf-8?B?UmlQVHhzWUxaTDJhbWRITFRCYmdCZWVoVitJTmp5TkpuQTJFN1FDaEtBeGc5?=
- =?utf-8?B?M1hDNVhJdG9tL1grcFlRUVY5VElFQ0gvMFh0bTUzZTlEdHRRRWN5aG95MUhW?=
- =?utf-8?B?ZkwyU29jUnZRYkZ3eTg1a05kYkVpRTRwUGhZbkxwZllZN3dzckMvSGxhTTk3?=
- =?utf-8?B?U2h1RnhtT01GaVl6bnJxYXd6Z2FrMW5jeFZmUUJ3Rk5SenhPai9kSEVad3lS?=
- =?utf-8?B?U1gzLzZCVGZ4M3h1UWxVZTZ6WmE0dUZ0MjFKeDBjUHVSMERGeHNWanFIaGJo?=
- =?utf-8?B?dmM4RTdMSlFXV2R0RDE2VUMzVW9QWVRuNkl2N05ZMzY3cUpnS0xLVmZhZkNq?=
- =?utf-8?B?WFMrOVFTeUU5SzRjcUtjb1pkK2JiYXpUQUIrQ0ZLdVZ2M3hQU3FIeTRBK0pQ?=
- =?utf-8?B?MnUraXh6Yks0WHQwRjRZL2c2Mk1TQlJSZVQxUURIUVpDR0xSS2tBVk9hbENQ?=
- =?utf-8?B?K2huZmZEUmNHZ0J6am5DN3llKzl0QWxscUJYc25sRWVjZWtoMHZzVXIveitC?=
- =?utf-8?B?MUdHQUgzaGZ0YWZoMU5QTmlHTGNhckZlMVVEdnZkcjFiUi9xU2NPZlJBNmJP?=
- =?utf-8?B?WHVFU2xVa1JLZEVyUlAvYklsUG5RaGYzRGpLYVVWVnFFUUZaOTR0b0RUM2xo?=
- =?utf-8?B?OHVpWmptOC9uM1JGTXdmUDB5dlVHSDJ4OG9zMklTY3BwcFd6LzAvcnVETUty?=
- =?utf-8?B?Qjd3L01UZHd0ZlNmTEhOWUMxV1p2L3ZxQTgrQ2xaQzJYQTZxcUVOVWFTZGYy?=
- =?utf-8?B?cjBCcHRIdnVKWXF6d2owQytUU3l3WS9ycDd6ZytMQ2ZzR2EvM294L1JyNHhB?=
- =?utf-8?B?ZUdOdUxLMzJZY1NXWUkrcmNualgzZDhlQTYzT0VBZ2JJdmMzOUQxZnlsbEVS?=
- =?utf-8?B?QURxZitqcFdNeWc0aUZmakl0TEpMY0o1Wm5CM0s4ajFKalBHNTZ6Y2JBOGkr?=
- =?utf-8?B?R1JwQldLTTVkRUkveXNIbUFFQVovRFBvZTZlTXdPWFA1UURxZXRQTDNjYXhX?=
- =?utf-8?B?U08yZWJIemQ0QUsyTDloTjdaZkw5Mmo4TldKbnhJcXZHRTBVNkhTbGZVNjdZ?=
- =?utf-8?B?am1QWjgvVzBKaUVQcWw3eFdjdEFYbjVicUhieTVwNUtqU0RDaDhDTDRjczFp?=
- =?utf-8?B?ZHluRytla3JZWGE2TmNFQXlwb2JKZjg4MjlQby9FaExaUWxBL21hRnVvVXh1?=
- =?utf-8?B?YWgweGJRUnNhVkVaSWtxY1RTVmUrY1hZWjBkTFlsS2VTSW4xK29LdjdYSWNk?=
- =?utf-8?B?LytpaXAvY1VacTltQlR4eWFkVFcrc2tEOWJwODA1a2IxZ0E4dHNnam5pUGJB?=
- =?utf-8?B?MUxvZHdxN1AzYWdwbGxHVlM5b1ZOOWlSWExuSTIvZUhwVE8zdlNzZ0g5TkVl?=
- =?utf-8?B?QTRtdUdIODNWbXZuenpjY3M1R2lDVGNGS2h1WVFhMzhWTERBWUh3NzJWVUZZ?=
- =?utf-8?B?eFdvc1dhRXhEaGx0NWJoQ3pMS3dVdXV6am1ESUhZN09XZ1lxNC80MmpKQjM1?=
- =?utf-8?B?eFgzOVNQUm1WUTNMRUthYUVBSi8yZlIvbkpTbEEvWlZrS2o5TzE4ckdCTHVX?=
- =?utf-8?B?V2dhMDVNVzRRYThva1BNazRHRDk1RDh6aEswZ3M0b2hmcmNVOVJ0RndwdEM4?=
- =?utf-8?B?WmxjemNSVUtKcmxoTTVhblQ4d0VpbHhpbzlkVnp0bm1uQmdCS2JYMEYrRUM1?=
- =?utf-8?B?WnVDNEo3SXZyaEZHV1NJTU8rdTFWY0RvWmxiMWNuQmtGZFQ3OVdraHVoRmxU?=
- =?utf-8?B?MHJXSDNjbERRb1RhMHdHVFNqVHBkSHNRSzJadlgyQk13alJsSnd1blNMb0c1?=
- =?utf-8?B?bG5CWkllY05MWGZXNlF4ek1LbUsyYkxDWU9VbjZnV0Rxak1CSFI2dXJCckxQ?=
- =?utf-8?B?Tmlvd0hXdVk1cGdsUHVKMUNVNThiVkE2QTZ1dnBKNytVMDZwVjVSMUo4amE2?=
- =?utf-8?Q?bnkuCw4kgAbLW7hOyR+tWmjASuc7RqWCIXchN?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ac70cb6f-b109-4486-373d-08df5a73f9a3
-X-MS-Exchange-CrossTenant-AuthSource: VI2PR04MB11276.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 06:23:47.2352
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +oCHus/m7+L+oy73ntGupXul9SvDnSXNLDhJDTn6spnlm3KqKkCgfZR+6it/rQzJRfjG7uYuxyW1o86wpUwyt8XdjkuanEGtInG/6VO46blrclLtCwMus+bu9kbtGiUv
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7432
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge
+ driver
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com>
+ <20261214183334.133780-3-gianfranco.mariotti94@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261214183334.133780-3-gianfranco.mariotti94@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27864f70503a7kunm58be42b57cf5dc
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkoaVhgYGB1ISkJITh8aTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=IoKDmZAzfqWAkiYo8VQ7WiwDD2AYCUNyBjHTlIDA9aqjHNELZ4u5pZ+ObLKz33+dptttP8XVBqWxGC9Dc8wyU18kXyx4e4DsbRMV0rWqU6K4/Vz4zAgFCOekUZfvSGTIAdiMEVO1JsB3bXNNqa1LqrO/NsAzP9tbR2b/jWsUgyU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=P8kIDm3zbCsbnC30rxLYasjos8fcB8+IwaKBeqndQ2A=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_222353_768785_64EE1D4E 
-X-CRM114-Status: UNSURE (   8.99  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261214_223019_652582_7A229202 
+X-CRM114-Status: GOOD (  29.19  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -161,114 +83,565 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sherry Sun <sherry.sun@nxp.com>
+Hi,
 
-The i.MX8MQ-EVK has the PCIe M.2 Mechanical Key E connector to connect
-wireless connectivity cards over PCIe and UART interfaces. Hence,
-describe the connector node and link it with the PCIe 1 Root Port and
-UART3 nodes through graph port/endpoint.
+On 12/15/2026 2:33 AM, Gianfranco Mariotti wrote:
+> Add an atomic DRM bridge driver for the Rockchip RK628 (RK628D and
+> RK628F) video interface bridge. While the RK628 hardware integrates
+> multiple input/output blocks, this initial driver implements the HDMI RX
+> (port@0) to single- or dual-link LVDS TX (port@1, port@2) pipeline and
+> explicitly rejects unsupported port configurations during DT parsing.
+> 
+> Note that the RK628 HDMI receiver requires true HDMI TMDS framing
+> (preambles and guard bands) to lock symbol alignment and color depth;
+> raw DVI signalling from the upstream transmitter is not supported.
+> 
+> The driver supports:
+> - Atomic DRM bridge chain integration (DRM_BRIDGE_ATTACH_NO_CONNECTOR)
+> - Single-link and dual-link LVDS output (odd/even or even/odd pixel
+>   ordering via drm_of_lvds_get_dual_link_pixel_order()) with bus format
+>   negotiation for VESA 24-bit, JEIDA 24-bit, and JEIDA/SPWG 18-bit panels
+> - HDMI 1.4/2.0 RX PHY adaptive equalization and CDR lock (COMBRXPHY on
+>   RK628D and Synopsys HDMI 2.0 RX PHY on RK628F), including automatic
+>   horizontal-blanking expansion in .atomic_check when the panel pixel
+>   clock is not in RK628D's fixed auto-CDR table
+> - Internal CRU fractional clock generation, post-processor timing
+>   retiming/scaling, YCbCr-to-RGB BT.709 CSC, and COMBTXPHY LVDS link
+>   bring-up
+> 
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+> ---
+> Changes in v2:
+> - Drop redundant <linux/mod_devicetable.h> include (Uwe Kleine-Koenig).
+> - Document the RK628D GPLL/CPLL/pclk_logic bring-up sequence in
+>   rk628_cru_init() (Chaoyi Chen).
+> - Check regmap_read_poll_timeout() return value and log an error on CPLL
+>   lock timeout in rk628_cru_set_cpll_rate() (Chaoyi Chen).
+> - Clarify RK628F 13-bit signed Q3.10 CSC coefficients comment in
+>   rk628_post_process_csc() (Chaoyi Chen).
+> - Switch rk628_parse_dt() to scoped __free(device_node) cleanup (Chaoyi
+>   Chen).
+> - Add missing 1 ms settle delay after switching CPLL to normal mode in
+>   rk628_cru_init() and align RK628F y2r_bt709_dc[] rounding with
+>   rockchip_calc_post_csc(), spotted while cross-checking Rockchip's
+>   reference driver.
+> - Add clarifying comments for RK628F CRU_MODE_CON00 reset defaults,
+>   COMBRXPHY channel alignment, Q2.14 bilinear downscale mode 0, and
+>   unhalved sclk_vop COMBTXPHY PLL reference scaling in dual-link LVDS
+>   mode.
+> 
+>  MAINTAINERS                             |    1 +
+>  drivers/gpu/drm/bridge/Kconfig          |   16 +
+>  drivers/gpu/drm/bridge/Makefile         |    1 +
+>  drivers/gpu/drm/bridge/rockchip-rk628.c | 1938 +++++++++++++++++++++++
+>  4 files changed, 1956 insertions(+)
+>  create mode 100644 drivers/gpu/drm/bridge/rockchip-rk628.c
+> 
 
-The Bootloader like U-Boot doesn't enable PCIe for the i.MX8MQ-EVK, so
-this change won't have any side effects.
+[...]
 
-Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
----
- arch/arm64/boot/dts/freescale/imx8mq-evk.dts | 47 +++++++++++++++++++++++-----
- 1 file changed, 40 insertions(+), 7 deletions(-)
+> +
+> +static int rk628_power_on(struct rk628 *rk628)
+> +{
+> +	int ret;
+> +
+> +	if (rk628->powered)
+> +		return 0;
+> +
+> +	ret = clk_prepare_enable(rk628->ref_clk);
+> +	if (ret) {
+> +		dev_err(rk628->dev, "failed to enable reference clock: %d\n",
+> +			ret);
+> +		return ret;
+> +	}
+> +
+> +	ret = regulator_bulk_enable(ARRAY_SIZE(rk628->supplies),
+> +				    rk628->supplies);
+> +	if (ret) {
+> +		dev_err(rk628->dev, "failed to enable power supplies: %d\n",
+> +			ret);
+> +		clk_disable_unprepare(rk628->ref_clk);
+> +		return ret;
+> +	}
+> +
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 1);
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
+> +	usleep_range(10000, 11000);
+> +
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mq-evk.dts b/arch/arm64/boot/dts/freescale/imx8mq-evk.dts
-index fc0303e44433..2c09f12cb612 100644
---- a/arch/arm64/boot/dts/freescale/imx8mq-evk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx8mq-evk.dts
-@@ -73,6 +73,36 @@ ir-receiver {
- 		linux,autosuspend-period = <125>;
- 	};
- 
-+	m2-connector {
-+		compatible = "pcie-m2-e-connector";
-+		vpcie3v3-supply = <&reg_pcie1>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+				reg = <0>;
-+				m2_e_pcie_ep: endpoint@0 {
-+					reg = <0>;
-+					remote-endpoint = <&pcie1_port0_ep>;
-+				};
-+			};
-+
-+			port@3 {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+				reg = <3>;
-+				m2_e_uart_ep: endpoint@0 {
-+					reg = <0>;
-+					remote-endpoint = <&uart3_ep>;
-+				};
-+			};
-+		};
-+	};
-+
- 	audio_codec_bt_sco: audio-codec-bt-sco {
- 		compatible = "linux,bt-sco";
- 		#sound-dai-cells = <1>;
-@@ -439,9 +469,6 @@ &pcie1 {
- 		 <&pcie0_refclk>,
- 		 <&clk IMX8MQ_CLK_PCIE2_PHY>,
- 		 <&clk IMX8MQ_CLK_PCIE2_AUX>;
--	/* This property is deprecated, use power supply from the Root Port node. */
--	vpcie-supply = <&reg_pcie1>;
--	vpcie3v3aux-supply = <&reg_pcie1>;
- 	vph-supply = <&vgen5_reg>;
- 	supports-clkreq;
- 	status = "okay";
-@@ -459,8 +486,12 @@ &pcie1_ep {
- 
- &pcie1_port0 {
- 	reset-gpios = <&gpio5 12 GPIO_ACTIVE_LOW>;
--	vpcie3v3-supply = <&reg_pcie1>;
--	vpcie3v3aux-supply = <&reg_pcie1>;
-+
-+	port {
-+		pcie1_port0_ep: endpoint {
-+			remote-endpoint = <&m2_e_pcie_ep>;
-+		};
-+	};
- };
- 
- &pgc_gpu {
-@@ -545,8 +576,10 @@ &uart3 { /* BT */
- 	uart-has-rtscts;
- 	status = "okay";
- 
--	bluetooth {
--		compatible = "nxp,88w8987-bt";
-+	port {
-+		uart3_ep: endpoint {
-+			remote-endpoint = <&m2_e_uart_ep>;
-+		};
- 	};
- };
- 
+Wrap this code with if (r628->reset_gpio) {}
 
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-8mq-m2-283b7703bfa9
+> +	rk628->powered = true;
+> +
+> +	return 0;
+> +}
+> +
+> +static void rk628_power_off(struct rk628 *rk628)
+> +{
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 1);
+> +	regulator_bulk_disable(ARRAY_SIZE(rk628->supplies), rk628->supplies);
+> +	clk_disable_unprepare(rk628->ref_clk);
+> +
+> +	rk628->powered = false;
+> +}
+> +
+> +static void rk628_power_off_action(void *data)
+> +{
+> +	rk628_power_off(data);
+> +}
+> +
+> +static void rk628_hdmirx_hpd_ctrl(struct rk628 *rk628, bool assert_hpd)
+> +{
+> +	/* Configure GPIO1_B0 (offset 8) as output and drive HPD level */
+> +	regmap_write(rk628->regmap, GRF_GPIO1AB_SEL_CON,
+> +		     RK628_HIWORD_UPDATE(0, 8, 8));
+> +	regmap_write(rk628->regmap, RK628_GPIO1_BASE + GPIO_SWPORT_DR_L,
+> +		     RK628_HIWORD_UPDATE(assert_hpd ? 1 : 0, 8, 8));
+> +	regmap_write(rk628->regmap, RK628_GPIO1_BASE + GPIO_SWPORT_DDR_L,
+> +		     RK628_HIWORD_UPDATE(1, 8, 8));
+> +}
+> +
+> +static void rk628_pwr_consumption_init(struct rk628 *rk628)
+> +{
+> +	u32 mask, val;
+> +
+> +	/* Set unused RGB/BT.1120 pins to GPIO input with pull-down */
+> +	regmap_write(rk628->regmap, GRF_GPIO2AB_SEL_CON, 0xffff0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO2C_SEL_CON, 0xffff0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO3AB_SEL_CON, 0x010b0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO2C_P_CON, 0x003f0015);
+> +	regmap_write(rk628->regmap, GRF_GPIO3A_P_CON, 0x00cc0044);
+> +
+> +	if (rk628->version == RK628F_VERSION) {
+> +		mask = SW_HDMITX_EN_MASK;
+> +		val = SW_HDMITX_EN(1);
+> +	} else {
+> +		mask = SW_OUTPUT_MODE_MASK;
+> +		val = SW_OUTPUT_MODE(OUTPUT_MODE_HDMI);
+> +	}
+> +
+> +	/* Power down unused HDMI TX PHY clock/data channels and bandgap */
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, val);
+> +	regmap_write(rk628->regmap, HDMI_PHY_SYS_CTL, 0x17);
+> +	regmap_write(rk628->regmap, HDMI_PHY_CHG_PWR, 0x00);
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, 0);
+> +}
+> +
+> +static void rk628_cru_init(struct rk628 *rk628)
+> +{
+> +	unsigned int val = 0;
+> +	bool mcu_mode;
+> +
+> +	regmap_read(rk628->regmap, GRF_SYSTEM_STATUS0, &val);
+> +	mcu_mode = !(val & I2C_ONLY_FLAG);
 
-Best regards,
+The mcu_mode is very likely 0? In this case, no additional read is needed.
+
+> +	/*
+> +	 * Unlike RK628D (which resets with CPLL and GPLL in 24 MHz slow mode),
+> +	 * RK628F resets with CLK_CPLL_MODE (bit 0) and CLK_GPLL_MODE (bit 2)
+> +	 * already in normal PLL mode (1), while only APLL (bit 4) resets to
+> +	 * slow mode (0). RK628_HIWORD_UPDATE(1, 4, 4) switches bit 4 via its
+> +	 * high-word write mask (BIT(20)) without clearing bits 0 and 2.
+> +	 */
+> +	if (mcu_mode || rk628->version >= RK628F_VERSION) {
+> +		regmap_write(rk628->regmap, CRU_MODE_CON00,
+> +			     RK628_HIWORD_UPDATE(1, 4, 4));
+> +		return;
+> +	}
+> +
+> +	/*
+> +	 * On RK628D in I2C-only mode, ping-pong pclk_logic between GPLL and
+> +	 * CPLL while ramping both PLLs from slow mode so I2C register access
+> +	 * remains clocked without glitching:
+> +	 * 1. Stage GPLL at ~99 MHz, switch GPLL to normal mode, and move
+> +	 *    pclk_logic onto GPLL / 4.
+> +	 * 2. Stage CPLL at ~400 MHz, switch CPLL to normal mode, and move
+> +	 *    pclk_logic onto CPLL / 12.
+> +	 * 3. Program GPLL to 983.04 MHz, move pclk_logic onto GPLL / 12,
+> +	 *    program CPLL to 1188 MHz, and park pclk_logic on CPLL / 12
+> +	 *    (99 MHz).
+> +	 */
+> +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff701d);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0004);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0080);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0083);
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff3063);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0005);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0003);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff1028);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff008b);
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff1063);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> +}
+> +
+> +
+
+[...]
+
+
+> +}
+> +
+> +/* --- LVDS TX & COMBTXPHY --- */
+> +
+> +static void rk628_lvds_enable(struct rk628 *rk628,
+> +			      const struct drm_bridge_state *bridge_state)
+> +{
+> +	bool data_mirror = !!(bridge_state->output_bus_cfg.flags &
+> +			      DRM_BUS_FLAG_DATA_LSB_TO_MSB);
+> +	u32 rate_khz = rk628->dst_mode.clock * 7U;
+> +	enum rk628_lvds_format lvds_fmt;
+> +	u32 rate_div, mask, val, phy_mod;
+> +	unsigned int status = 0;
+> +	int ret;
+> +
+> +	switch (bridge_state->output_bus_cfg.format) {
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA:
+> +		lvds_fmt = LVDS_FORMAT_JEIDA_24BIT;
+> +		break;
+> +	case MEDIA_BUS_FMT_RGB666_1X7X3_SPWG:
+> +		lvds_fmt = LVDS_FORMAT_JEIDA_18BIT;
+> +		break;
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_SPWG:
+> +	default:
+> +		lvds_fmt = LVDS_FORMAT_VESA_24BIT;
+> +		break;
+> +	}
+> +
+> +	if (rk628->version == RK628F_VERSION) {
+> +		mask = SW_OUTPUT_COMBTX_MODE_MASK;
+> +		val = SW_OUTPUT_COMBTX_MODE(OUTPUT_MODE_LVDS);
+> +	} else {
+> +		mask = SW_OUTPUT_MODE_MASK;
+> +		val = SW_OUTPUT_MODE(OUTPUT_MODE_LVDS);
+> +	}
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, val);
+> +
+> +	switch (rk628->lvds_link_type) {
+> +	case LVDS_DUAL_LINK_ODD_EVEN_PIXELS:
+> +		val = SW_LVDS_CON_CHASEL(1) | SW_LVDS_CON_STARTSEL(0) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN | SW_MODULEB_EN;
+> +		break;
+> +	case LVDS_DUAL_LINK_EVEN_ODD_PIXELS:
+> +		val = SW_LVDS_CON_CHASEL(1) | SW_LVDS_CON_STARTSEL(1) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN | SW_MODULEB_EN;
+> +		break;
+> +	case LVDS_SINGLE_LINK:
+> +	default:
+> +		val = SW_LVDS_CON_CHASEL(0) | SW_LVDS_CON_STARTSEL(0) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN;
+> +		break;
+> +	}
+> +
+> +	val |= SW_LVDS_CON_SELECT(lvds_fmt) |
+> +	       SW_LVDS_CON_MSBSEL(data_mirror ? 1 : 0) |
+> +	       SW_LVDS_CON_CLKINV(0);
+> +	regmap_write(rk628->regmap, GRF_LVDS_TX_CON, val);
+> +
+> +	/* Power down TX PHY while configuring PLL */
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK | SW_PD_PLL_MASK,
+> +			   SW_TX_IDLE(0x3ff) | SW_TX_PD(0x3ff) | SW_PD_PLL);
+> +
+> +	regmap_update_bits(rk628->regmap, GRF_POST_PROC_CON,
+> +			   SW_TXPHY_REFCLK_SEL_MASK, SW_TXPHY_REFCLK_SEL(1));
+> +
+> +	val = (rk628->version == RK628F_VERSION) ?
+> +	      TX_COM_VOLT_ADJ(3) : TX_COM_VOLT_ADJ(0);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON7,
+> +			   SW_TX_RTERM_MASK | SW_TX_MODE_MASK |
+> +			   BYPASS_095V_LDO_MASK | TX_COM_VOLT_ADJ_MASK,
+> +			   SW_TX_RTERM(6) | SW_TX_MODE(3) |
+> +			   BYPASS_095V_LDO(1) | val);
+> +
+> +	regmap_write(rk628->regmap, COMBTXPHY_CON10, TX7_CKDRV_EN | TX2_CKDRV_EN);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_BUS_WIDTH_MASK | SW_GVI_LVDS_EN_MASK |
+> +			   SW_MIPI_DSI_EN_MASK | SW_MODULEA_EN_MASK |
+> +			   SW_MODULEB_EN_MASK,
+> +			   SW_BUS_WIDTH_7BIT | SW_GVI_LVDS_EN | phy_mod);
+> +
+> +	/*
+> +	 * SW_TXPHY_REFCLK_SEL(1) feeds the unhalved pixel clock (sclk_vop =
+> +	 * dst_mode.clock) to COMBTXPHY with fixed SW_REF_DIV(0) (ref_div = 1)
+> +	 * and SW_PLL_FB_DIV(14) (fb_div = 14). Even in dual-link LVDS mode
+> +	 * (where the PHY splits odd/even pixels across Module A and Module B),
+> +	 * the PLL VCO locks against the full sclk_vop reference, so rate_div
+> +	 * must be selected from dst_mode.clock * 7 rather than halved.
+> +	 */
+> +	if (rate_khz < 500000U)
+> +		rate_div = 4;
+> +	else if (rate_khz < 1000000U)
+> +		rate_div = 2;
+> +	else
+> +		rate_div = 1;
+> +
+> +	regmap_write(rk628->regmap, COMBTXPHY_CON5,
+> +		     SW_REF_DIV(0) | SW_PLL_FB_DIV(14) |
+> +		     SW_PLL_FRAC_DIV(0) | SW_RATE(rate_div / 2));
+> +
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0, SW_PD_PLL_MASK, 0);
+> +
+> +	ret = regmap_read_poll_timeout(rk628->regmap, GRF_DPHY0_STATUS, status,
+> +				       status & DPHY_PHYLOCK, 50, 2000);
+> +	if (ret)
+> +		dev_err(rk628->dev, "COMBTXPHY LVDS PLL failed to lock\n");
+> +
+> +	usleep_range(100, 200);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK, 0);
+> +}
+> +
+> +static void rk628_lvds_disable(struct rk628 *rk628)
+> +{
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK | SW_PD_PLL_MASK |
+> +			   SW_MODULEB_EN_MASK | SW_MODULEA_EN_MASK,
+> +			   SW_TX_IDLE(0x3ff) | SW_TX_PD(0x3ff) | SW_PD_PLL);
+> +}
+> +
+> +/* --- DRM Bridge Callbacks --- */
+> +
+> +static int rk628_bridge_attach(struct drm_bridge *bridge,
+> +			       struct drm_encoder *encoder,
+> +			       enum drm_bridge_attach_flags flags)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
+> +		dev_err(rk628->dev, "connector creation is not supported\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	return drm_bridge_attach(encoder, rk628->bridge.next_bridge,
+> +				 bridge, flags);
+> +}
+> +
+> +static enum drm_mode_status
+> +rk628_bridge_mode_valid(struct drm_bridge *bridge,
+> +			const struct drm_display_info *info,
+> +			const struct drm_display_mode *mode)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	unsigned int max_lvds_clk = (rk628->lvds_link_type == LVDS_SINGLE_LINK) ?
+> +				    RK628_MAX_LVDS_LINK_CLK_KHZ :
+> +				    2 * RK628_MAX_LVDS_LINK_CLK_KHZ;
+> +
+> +	if (mode->flags & (DRM_MODE_FLAG_INTERLACE | DRM_MODE_FLAG_DBLCLK))
+> +		return MODE_BAD;
+> +
+> +	if (mode->hdisplay < 2 || mode->vdisplay < 2)
+> +		return MODE_BAD;
+> +
+> +	if (mode->clock < RK628_MIN_HDMI_CLK_KHZ)
+> +		return MODE_CLOCK_LOW;
+> +
+> +	if (mode->clock > min(RK628_MAX_HDMI_CLK_KHZ, max_lvds_clk))
+> +		return MODE_CLOCK_HIGH;
+> +
+> +	return MODE_OK;
+> +}
+> +
+> +static u32 *
+> +rk628_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
+> +				       struct drm_bridge_state *bridge_state,
+> +				       struct drm_crtc_state *crtc_state,
+> +				       struct drm_connector_state *conn_state,
+> +				       u32 output_fmt,
+> +				       unsigned int *num_input_fmts)
+> +{
+> +	u32 *input_fmts;
+> +
+> +	*num_input_fmts = 0;
+> +
+> +	switch (output_fmt) {
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_SPWG:
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA:
+> +	case MEDIA_BUS_FMT_RGB666_1X7X3_SPWG:
+> +	case MEDIA_BUS_FMT_FIXED:
+> +		break;
+> +	default:
+> +		return NULL;
+> +	}
+> +
+> +	input_fmts = kmalloc_objs(*input_fmts, 2);
+> +	if (!input_fmts)
+> +		return NULL;
+> +
+> +	input_fmts[0] = MEDIA_BUS_FMT_RGB888_1X24;
+> +	input_fmts[1] = MEDIA_BUS_FMT_YUV8_1X24;
+> +	*num_input_fmts = 2;
+> +
+> +	return input_fmts;
+> +}
+> +
+> +static int rk628_bridge_atomic_check(struct drm_bridge *bridge,
+> +				     struct drm_bridge_state *bridge_state,
+> +				     struct drm_crtc_state *crtc_state,
+> +				     struct drm_connector_state *conn_state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	struct drm_display_mode *adj = &crtc_state->adjusted_mode;
+> +	unsigned int i;
+> +
+> +	if (rk628->version != RK628D_VERSION)
+> +		return 0;
+> +
+> +	if (adj->clock <= 0)
+> +		return -EINVAL;
+> +
+
+Do we really need this check? It seems no one does that.
+
+> +	/*
+> +	 * RK628D COMBRXPHY auto-CDR only locks to the discrete TMDS frequencies
+> +	 * in rk628d_cdr_rates_khz[]. Match an exact CDR rate when within 0.5%;
+> +	 * otherwise expand horizontal blanking to reach the next supported CDR
+> +	 * rate while preserving the vertical refresh rate.
+> +	 */
+> +	for (i = 0; i < ARRAY_SIZE(rk628d_cdr_rates_khz); i++) {
+> +		u32 r = rk628d_cdr_rates_khz[i];
+> +
+> +		if (abs((long)adj->clock - (long)r) <= adj->clock * 5 / 1000) {
+> +			adj->clock = r;
+> +			return 0;
+> +		}
+> +	}
+> +
+> +	for (i = 0; i < ARRAY_SIZE(rk628d_cdr_rates_khz); i++) {
+> +		u32 r = rk628d_cdr_rates_khz[i];
+> +		u32 new_htotal, extra_hblank;
+> +
+> +		if (r < (u32)adj->clock)
+> +			continue;
+> +
+> +		new_htotal = ALIGN(DIV_ROUND_CLOSEST_ULL((u64)r * adj->htotal,
+> +							 adj->clock), 2);
+> +		if (new_htotal > 4094 || new_htotal < adj->htotal)
+> +			continue;
+> +
+> +		extra_hblank = new_htotal - adj->htotal;
+> +		adj->clock = r;
+> +		adj->hsync_start += extra_hblank / 2;
+> +		adj->hsync_end += extra_hblank / 2;
+> +		adj->htotal = new_htotal;
+> +		adj->flags &= ~(DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC);
+> +		adj->flags |= DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC;
+> +		return 0;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
+> +
+> +static const struct drm_crtc_state *
+> +rk628_get_crtc_state(struct drm_bridge *bridge,
+> +		     const struct drm_atomic_commit *state)
+> +{
+> +	const struct drm_connector_state *conn_state;
+> +	struct drm_connector *connector;
+> +
+> +	connector = drm_atomic_get_new_connector_for_encoder(state,
+> +							     bridge->encoder);
+> +	if (!connector)
+> +		return NULL;
+> +
+> +	conn_state = drm_atomic_get_new_connector_state(state, connector);
+> +	if (!conn_state || !conn_state->crtc)
+> +		return NULL;
+> +
+> +	return drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+> +}
+> +
+> +static void rk628_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+> +					   struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (rk628_power_on(rk628))
+> +		return;
+> +
+> +	rk628_pwr_consumption_init(rk628);
+> +	rk628_cru_init(rk628);
+> +	rk628_hdmirx_pre_init(rk628);
+> +}
+> +
+> +static void rk628_bridge_atomic_enable(struct drm_bridge *bridge,
+> +				       struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	const struct drm_bridge_state *bridge_state;
+> +	const struct drm_crtc_state *crtc_state;
+> +	int ret;
+> +
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	bridge_state = drm_atomic_get_new_bridge_state(state, bridge);
+> +	crtc_state = rk628_get_crtc_state(bridge, state);
+> +	if (!bridge_state || !crtc_state)
+> +		return;
+> +
+> +	drm_mode_copy(&rk628->dst_mode, &crtc_state->mode);
+> +	drm_mode_copy(&rk628->src_mode, &crtc_state->adjusted_mode);
+> +
+> +	ret = rk628_hdmirx_enable(rk628);
+> +	if (ret)
+> +		return;
+> +
+> +	rk628_post_process_enable(rk628);
+> +	rk628_lvds_enable(rk628, bridge_state);
+> +}
+> +
+> +static void rk628_bridge_atomic_disable(struct drm_bridge *bridge,
+> +					struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	rk628_lvds_disable(rk628);
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON0, SCL_EN(0));
+
+I think it's rk628_post_process_disable()? Add a simple helper inline
+function for it? 
+
+> +	regmap_update_bits(rk628->regmap, HDMI_RX_DMI_DISABLE_IF,
+> +			   VID_ENABLE_MASK, VID_ENABLE(0));
+
+And rk628_hdmirx_disable()?
+
+> +	rk628_hdmirx_hpd_ctrl(rk628, false);
+> +}
+> +
+
+
 -- 
-Sherry Sun <sherry.sun@nxp.com>
-
+Best, 
+Chaoyi
 
