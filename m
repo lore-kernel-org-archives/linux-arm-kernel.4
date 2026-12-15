@@ -2,174 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4BA3606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 03:11:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCBE606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 03:17:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GrnTsdKQ;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oKLY9TJH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JiuYNyBB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dQr7PMeQ;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hgGGazOU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LRP0dtJE+w2rHQQJ0JmXZkp21zt2DN0UtQB7CESxEBY=; b=GrnTsdKQx3HIpS
-	8Akqg4rx8xaWHap7baerdMjc/4PB05ZxSBgFVFIHbVOGZsR0r5O6seLsOjJGNzAqbm23RkqV7es1O
-	8vBNR+LxhFO/GK6OvOVPD7hkRFMSrSYp0wvtEnxbSu/CeFyVOyMMIRCwJivCgRtB9xuFxIYXKADpG
-	aiVdfKhvDuYUB0Gd9HrouW0pXSSvlqRdpWMo3vtTV5hO4JBnZnUNGjsKWOBoSMcsmKwJV/3F/htfJ
-	1yYYOfThQcMEz/xSFdmMHZX8C0MpHXijCgylLLLlgKSrF99Rrm+EPcxx3vh5tgaAKCrfKFH6Wkbwy
-	6S8rLbe5IypVBkSD302Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=; b=dQr7PMeQ9jnxyhJxLAWSlq5eV1
+	LuVKJRN3OPMCnVwiWR2aW7dOxclb5qtxF+QqkDYcEjtm/UHymXh5QY/OFptwfv+iYH3T+4/9e8Vy0
+	heb5mEK9ee3JKijR7boeak90mFQ0KwbHlvVnQ/h1WLS8OT4NPyHkax/nDBC5MGMWl9qlWxXFAxPfA
+	iKZGeXvnk/d3muncJa86lZa07RdxPSIyucn5q5Rd2mepSF3NXhw0JrJpHCd6ajWqc2t2YYfGL9tO1
+	GPhiFEJUdT0V8xFr293et7lXUeEMICDFVO4IKcmjAn0312IkKl17NytQbkrBsClY+wVQgend/MPmV
+	pz1dMgXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIxA-00000009Vqe-48uS;
-	Tue, 15 Dec 2026 03:11:48 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xdJ2P-00000009W2c-3Y5w;
+	Tue, 15 Dec 2026 03:17:13 +0000
+Received: from mail-qk1-x748.google.com ([2607:f8b0:4864:20::748])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIx8-00000009VqI-3vu0
+	id 1xdJ2M-00000009W2C-2Tv4
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 03:11:48 +0000
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6vCL1319640
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 03:11:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	LRP0dtJE+w2rHQQJ0JmXZkp21zt2DN0UtQB7CESxEBY=; b=oKLY9TJHbmy3n0UW
-	28aX+2t8l/hvnoD68nHRrMMyJqA/qsTshVBm2YNdnaxTBRDCse872naOTN85wmTK
-	K6CYEHr4N66iKJ9ugMmhga1QBq7/ixbfuCcr7/MOszP2aIGethsDQJ907KA+b0Z0
-	THGsELm2wunFW4jwrZhj0fo7u7wVMdRe3ato1EgmSF6FNMp+XNhkvyMY1V2fHQQ1
-	Zkg2mTjXmAUwiROjPwAGl77wpOTsl/S8BIdHzTC6/Cu4JRLuFCvLVV4LC2KhVpZv
-	PKEDijHKYHFx75n1oKwg6m/ih1tQgY71b1ag3MMOTOx/pG6IQfeRU4YcltAcm8to
-	ajXE7Q==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegckmnd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 03:11:45 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e3b16ae735so183583b3a.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 19:11:45 -0800 (PST)
+	Tue, 15 Dec 2026 03:17:12 +0000
+Received: by mail-qk1-x748.google.com with SMTP id af79cd13be357-9493e89d4f9so52035785a.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 14 Dec 2026 19:17:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797304305; x=1797909105; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797304629; x=1797909429; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LRP0dtJE+w2rHQQJ0JmXZkp21zt2DN0UtQB7CESxEBY=;
-        b=JiuYNyBB2qhCvBnLHGiB4GP/fG9lQQWtXMmu2m6I3FWgawbXD5itkOBpDmw+NjW0MP
-         saW6AuTxqScu5u72hASruRXNBTLWZVTDb+H6ndLXNnw3dtCA/6hUqgb2m47ZD6+dzBme
-         mD/gKbWHohdoxyLQ4CbT4J0PRO3Pvacsi1tfwqyzx4X5nGLFesycSr2ZF7Lb7WXkglTp
-         NVc8CS9F693svwkrmxcFZrFB9DcmTjE+FOl04Kr/K/2jk8QqsHVZD8WnsuKL9PPFKfWb
-         Jdzh8M2+1gzkJ8Ydg5GDLJkfzIezPQnXRaQzMyejNTvBjhGE7DeUp4V7QG0XqaGiL80T
-         pvOw==
+        bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=;
+        b=hgGGazOUccVAoFQYZfXqTqRxOqCQ8yHVRi9r00BnvTHXaVw0S2pWtwr99q54fu7y3/
+         uLNdSwrqKBGMt6RWz4fkThOdzbFupaWRRSQWTHEWB0BtHWSFbT+8fqKhaV0Zdyg7razB
+         aSmHKh76b4BVvzHWzILjtQeRkfQDgJ+qZ3g2U696bM3Coms+IvXhk1nL8pbDZxM/YOn4
+         tlVT6vqqabn7gsILgZAhbMX8H9SogOarawITAxPRolx5FUfOLAG7g4AYx0LP4JAEVxGi
+         owq+fVD6UQZey73axQEu6OwwcmXVwyXXi3go9D7K+kQNZhZAEv3IaYplMXKZ2nPUg5uB
+         2H2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797304305; x=1797909105;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797304629; x=1797909429;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LRP0dtJE+w2rHQQJ0JmXZkp21zt2DN0UtQB7CESxEBY=;
-        b=D8q++Jfu3tVrybAf8Y3zIQvgt8enN0cJYsaK4lgjwbJ7kUT6n3D1+b4ESMqoywIRH7
-         YxLt9mADK+wACbtxyl2yAUTT9MJb0AHVS+yhmlxyjLjxJhiNT7sGEgmJzkQ9Q1hq7Akd
-         X3Hhahi4i3AlY7CXVel+i6ZEFyA7UcrZSMXrIsKe2/7ygiRaRj/zeJk1cNJBo3uHUdSn
-         9TnIt7GF+2zhRa+rlFA4Y01w0dtiaqdUvSk8y4+K9uRK+1mQleEADMcz7Y29e4awnHfa
-         lfwYfniUb5XHPoT2kQFDrvR2zMyG1VR3a3KQMaqoxaiaFdirmxysIcrIY/F/ap/G3dWd
-         kDOg==
-X-Forwarded-Encrypted: i=1; AL+hErHEWGSac6UMIAkmM0EIBX3nzC6Cog5EbEbedqQDpXe5ziBtUcFASDZImbgozE0WNAHWI65ecTy7n/K0duEqO+Oy@lists.infradead.org
-X-Gm-Message-State: AB4q+uGxPDirAS6nVd+YUK/PfTlqhoYVAVIeOJxotXd7x/EPEv0To4/K
-	t55SZ1tyrRsKxWwB6Mnz+T6cjyRZhHDuZcdO2/qiKqhScZx4MRnuA2XSQ0UB9gcmRRfX+OvlneH
-	uaIln+5zeqv+ikiMv+xe+cMZeDaqke+VIzd7IRP2sLZz2kd+TueDIBZl43YkIjabFUjCqTvId4l
-	vVwA==
-X-Gm-Gg: AZFdTZesmcDd4Y31e8G6FCRS3rU4fmQtq7fqTof9T0G5k5YHcAgW+2ZgyGOcQPCB2f9
-	XUsLFzNAJKvTjlsU1F05vJtByfbxWC3xXHsnlg4J9Smhu1nJvbEvQf0G1bhgWTM7noQ7KTF5ueE
-	Tu6MCwLoKBp1sD3URBTEN3snJZJ/HnFoKclBg59o9MUSEl2wbW4SwVsv3gBIk+gCnSlSP6ciKa7
-	DN3RcOO8d6f9PIlzUo0xyG8WBcnNRguz7fE/4+ndeRSz13H1ROszDwdTwZwDJklhY6+3J93J+CD
-	uSppmAVZjEUadYWL2m4oPTH6k2VQfR2Y1HP8pSvExtJiVU4hjVqvYRK5PABWlZGp1LHRQvsQfs/
-	efbXle+1o63ZEkTsuqGz6smhTtuBtxkUEFPRzs5zd4vcbi/8u5MQ4Q/UrX5/tjWKDKYSs0zA6am
-	8fJa9smJvLOFPbvwcNtS9SiQ0=
-X-Received: by 2002:a05:6a00:3d42:b0:8e2:78ae:80df with SMTP id d2e1a72fcca58-8ef4b2ddb55mr759153b3a.1.1797304304681;
-        Mon, 14 Dec 2026 19:11:44 -0800 (PST)
-X-Received: by 2002:a05:6a00:3d42:b0:8e2:78ae:80df with SMTP id d2e1a72fcca58-8ef4b2ddb55mr759116b3a.1.1797304304063;
-        Mon, 14 Dec 2026 19:11:44 -0800 (PST)
-Received: from [10.133.33.69] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59e399sm304648b3a.52.2026.12.14.19.11.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 19:11:43 -0800 (PST)
-Message-ID: <e15f6454-cd12-429f-8d87-18b93a17db0a@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 11:11:34 +0800
+        bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=;
+        b=gLkLDvBuq81l86bzALUazJAyAG3OOQwo7qj9NXIn77/FwErfFYlA/sUd+qOA6dWHi/
+         cWHLPmkvU5h1S5TuQR1Z0AHPWhrzdIRzXHmGFYHg+uedgr0MQaczFYYHdLTWixE4Kq8S
+         gTdNZd7yXF7DWVBMI+eltxCAjwH67Dz8F8OSewyqjjl90kX2eEJ4UJ8ds3IVO6CIE0F4
+         R/EECHgNwFuV8kEHmKdJswqI7ayPYzK8Tt+9ChPxQEQcO+3rs2+DZs7n9IVGIvE9Zko0
+         PJ2UpvO6LtOAcXeF3Jn/6EoU2rQtRY1fxQBj96E5XhK7dxFqXTiS38Y4PfN3E8KIhl6L
+         UDfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGb35SAiYF113IeV3JQ+cL+C4pnc3jxSqWrryFcgt9dINxY6Y0XmD5Bc9kuQMv1Ohc0F0dK3Y2JbPKwzGQ0oJTE@lists.infradead.org
+X-Gm-Message-State: APuU4Z8tiF7H0+oosm/lpkQyfI4L/ZLNNbIuZD3IujiGhh0l3b+M4CsF
+	Lqn3feJKUTi0GlJmMXKgpBHuwM2gUytxGUArTJg9epKEv4Q/3N3WWNhPkpmstRgaZDKIK32+fi/
+	rZDN6QRSOZA==
+X-Received: from qkpp5.prod.google.com ([2002:a05:620a:565:b0:949:4c6b:168d])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:25d3:b0:949:6027:7580
+ with SMTP id af79cd13be357-94b0044bee6mr1554043685a.83.1797304628445; Mon, 14
+ Dec 2026 19:17:08 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:17:07 -0500
+In-Reply-To: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 5/7] arm_mpam: Add device tree support for MSC probing
-To: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Ben Horgan
- <ben.horgan@arm.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Catalin Marinas
- <catalin.marinas@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Reinette Chatre <reinette.chatre@intel.com>,
-        Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
-Cc: Yin Li <yin.li@oss.qualcomm.com>, Andre Przywara
- <andre.przywara@arm.com>,
-        Drew Fustini <fustini@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
-        ganapatrao.kulkarni@oss.qualcomm.com,
-        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
-        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
-        stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>
-References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
- <20261109-mpam-resctrl-dt-knp-support-v5-5-150335a79381@oss.qualcomm.com>
- <sashiko-outbox-204858@kernel.org>
-Content-Language: en-US
-From: Yin Li <yin.li@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-204858@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: Po2FZzA9kvoGWw2So0srSklgM7DAjTUe
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfXzLOE1B5rXMe3
- gK/dIXmia58Tm3bcZcHWTZPhSuc6l5ObxSSx6Cnd9LiQvatqccjbo74rcWiY6MukM7pjmWy1FZn
- /EYLc8Cdd1pGtepM8FTYj182HU4k9eQ7ABFewixbHcqTp8wJVRqOpevgYkqgq1wJyTLem6A0diJ
- dw+ESdxgjcmxbDW3x5+zG9GdbF3cXDTzR0q39Ouu3TddLfqxB4D+BFvZB/mIF3lndFK4+fAsvo8
- 52H7F7FrkMDeVClyCKhqSyCNughByiswKTGVYR+BT2wTsiMc2jnArBGmryAZbaQjvIpnNmlMYpc
- 9DK3/UdDuXElLwxEuyx0OM9HCDnxIlp1e8Vxngl9n/gbVn7V1+/0Yvbm0iDgBiqyLUD25q/RIxk
- NxOsWtkxBJqVQCk+7dm8vW5cZTr2VdXnNmYjU83JPwFjA88dXMZiph8YhWzKC6h62CEPI+yel/C
- /M3KD54OHnAzekkzGsA==
-X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b20aff1 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=7CQSdrXTAAAA:8 a=ksrVa7T4A_5gCNfGVXcA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-ORIG-GUID: Po2FZzA9kvoGWw2So0srSklgM7DAjTUe
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX/CwZ8Wli6kEY
- e49VpQhpnpMjQufg3sUQ2Idtc2zCOst05oFJBO0WNqSAXzhNr0IX1fmawYak6AhoA1ejigCA5to
- PNKmfxpQUdw1XBvjjBaDVPE2dqO+t+M=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
- priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150012
+Mime-Version: 1.0
+References: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
+Message-ID: <willemb.318868f4d669c@google.com>
+Subject: Re: [PATCH net-next v5 0/6] net: stmmac: support ethtool rx-all on sun8i
+From: Willem de Bruijn <willemb@google.com>
+To: James Hilliard <james.hilliard1@gmail.com>, netdev@vger.kernel.org, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	LABBE Corentin <clabbe.montjoie@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+	Nicolai Buchwitz <nbb@tipi-net.de>, Ong Boon Leong <boon.leong.ong@intel.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	James Hilliard <james.hilliard1@gmail.com>, stable+noautosel@kernel.org
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_191147_019035_5FC34C74 
-X-CRM114-Status: GOOD (  35.33  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261214_191710_698273_46A7CACB 
+X-CRM114-Status: GOOD (  22.83  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -180,307 +97,105 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-30.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 11/9/2026 7:08 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [High] resctrl: mpam: DT MSCs all get id -1 and collide in
->    mpam_vmsc_find()
-> - [Medium] resctrl: mpam: stale error returned by
->    mpam_dt_parse_resources()
-> - [Medium] resctrl: mpam: uncleared cpumask in
->    mpam_get_cpumask_from_cache_id()
-> - [Medium] arm_mpam: undocumented DT bindings and broken child handling
->    in MSC probe
-> - [Medium] arm_mpam: broken DT parent and error checks in
->    update_msc_accessibility()
-> --
+James Hilliard wrote:
+> On H616 the PHY can count a bad-FCS frame even when it does not appear
+> in a packet capture. Enabling rx-all lets a capture see the complete
+> errored frames the MAC can forward. On this hardware, a 64-byte frame
+> with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
+> forwarding enabled. Both lengths include the FCS.
+> 
+> Patch 1 supersedes the standalone sun8i RX checksum-delivery fix [0]
+> and can be applied on its own. Including it here lets all six patches
+> apply directly to net-next.
+> 
+> The checksum drops were observed on H616. The register races between
+> phylink, RX queue reconfiguration and the rx-all switch were identified
+> in the driver and checked with forced callback interleavings on the
+> host. I have not observed those races on the board.
+> 
+> [0] https://lore.kernel.org/r/20261125-submit-sun8i-rx-features-v1-v3-1-79273f18a028@gmail.com/
+> 
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> 
+> ---
+> Changes in v5:
+> - Count short complete frames as length errors and keep frames too
+>   short for an Ethernet header out of both receive paths.
+> - Opt the checksum fix out of AUTOSEL and document the checksum and
+>   split-frame handling that older RX paths need.
+> - Pass the MAC context to set_mac() and also serialize RX_CTL0 updates
+>   between phylink and XDP reconfiguration.
+> - Make either skb path use software checksum verification for a frame
+>   marked with a wire error. Document RXALL register ownership on reset
+>   and at runtime. Route live RXALL updates through the standard stmmac
+>   callback wrapper with the RX clock held.
+> - Link to v4: https://patch.msgid.link/20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com
+> 
+> Changes in v4:
+> - Serialize live RX_CTL1 updates, including phylink pause configuration
+>   and RX DMA start/stop, before using the register for rx-all. Sashiko
+>   reported the ethtool/phylink race [1]; Codex helped implement and
+>   check the locking change.
+> - Record the H616 checksum status encoding and the two stmmac checksum
+>   fixes needed for backports in patch 1.
+> - Link to v3: https://patch.msgid.link/20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com
+> 
+> [1] https://lore.kernel.org/r/sashiko-outbox-247233@kernel.org/
+> 
+> Changes in v3:
+> - Carry the checksum-delivery fix as patch 1 against net-next, superseding
+>   its separate net submission and removing the external prerequisite.
+> - Rebase onto net-next at 0a837a30e55b, following Willem's review.
+> - Link to v2: https://patch.msgid.link/20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com
+> 
+> Changes in v2:
+> - Drop the RX_CTL1 lock and leave DMA start, stop and mode setup unchanged.
+> - Align the EMAC_RX_MD definition in a separate patch, as Andrew requested.
+> - Apply rx-all alongside the other receive filters, independently of RX checksum reporting.
+> - Link to v1: https://patch.msgid.link/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com
+> 
+> ---
+> James Hilliard (6):
+>       net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
+>       net: stmmac: dwmac-sun8i: align EMAC_RX_MD with tabs
+>       net: stmmac: pass the MAC context to set_mac()
+>       net: stmmac: dwmac-sun8i: serialize receive control updates
+>       net: stmmac: add common RXALL handling
+>       net: stmmac: dwmac-sun8i: support ethtool rx-all
+> 
+>  drivers/net/ethernet/stmicro/stmmac/common.h       |  14 +-
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  | 196 +++++++++++++++------
+>  .../net/ethernet/stmicro/stmmac/dwmac1000_core.c   |   4 +-
+>  drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |   4 +-
+>  drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c   |   3 +-
+>  drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c    |   3 +-
+>  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |   7 +-
+>  drivers/net/ethernet/stmicro/stmmac/hwif.c         |   2 +-
+>  drivers/net/ethernet/stmicro/stmmac/hwif.h         |  10 +-
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |   4 +-
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  |  77 +++++---
+>  11 files changed, 222 insertions(+), 102 deletions(-)
+> ---
+> base-commit: d61ae230f2f0abf745283676f206950e8e545bf8
+> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+> change-id: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
+> 
+> Best regards,
+> --  
+> James Hilliard <james.hilliard1@gmail.com>
 > 
 
-The v6 clears the DT affinity mask before walking the CPUs and removes 
-the undocumented RIS child-node and phandle parsing. Removing that 
-parsing also eliminates the stale return value and the incorrect parent 
-lookup.
+This net-next series conflicts with recent net changes in
+drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c; please rebase onto
+current net-next and repost as v6.
 
-The MSC ID collision will not be addressed in this series.
-
-Thanks,
-Yin
-
-
-> commit 6c78e8406d4a4b369efac7e14139c25fdb9faa61
-> Author: James Morse <james.morse@arm.com>
-> 
-> arm_mpam: Add device tree support for MSC probing
-> 
-> This commit adds Device Tree probing support for MPAM MSCs, parsing MSC
-> and cache nodes to determine cache IDs, CPU accessibility masks, and RIS
-> entries.
-> 
->> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
->> index bea231dac7e66..78caa8ae13490 100644
->> --- a/drivers/resctrl/mpam_devices.c
->> +++ b/drivers/resctrl/mpam_devices.c
-> [ ... ]
->> @@ -263,6 +266,171 @@ static void mpam_free_garbage(void)
-> [ ... ]
->> +/*
->> + * The cacheinfo structures are only populated when CPUs are online.
->> + * This helper walks the device tree to include offline CPUs too.
->> + */
->> +int mpam_get_cpumask_from_cache_id(u32 cache_id, u32 cache_level,
->> +				   cpumask_t *affinity)
->> +{
->> +	int cpu;
->> +
->> +	if (!acpi_disabled)
->> +		return acpi_pptt_get_cpumask_from_cache_id(cache_id, affinity);
->> +
->> +	for_each_possible_cpu(cpu) {
->> +		struct device_node *cpu_node __free(device_node) = of_get_cpu_node(cpu, NULL);
->> +		if (!cpu_node) {
->> +			pr_err("Failed to find cpu%d device node\n", cpu);
->> +			return -ENOENT;
->> +		}
->> +
->> +		__mpam_get_cpumask_from_cache_id(cpu, cpu_node, cache_id,
->> +						 cache_level, affinity);
->> +	}
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: Medium]
-> Does the Device Tree path in mpam_get_cpumask_from_cache_id() leave stale or
-> uninitialized bits in affinity by not calling cpumask_clear(affinity) before
-> the loop?
-> 
-> Unlike acpi_pptt_get_cpumask_from_cache_id(), which clears the output mask on
-> entry, __mpam_get_cpumask_from_cache_id() only sets matching bits with
-> cpumask_set_cpu(). In traffic_matches_l3(), tmp_cpumask is allocated with
-> alloc_cpumask_var() without __GFP_ZERO when CONFIG_CPUMASK_OFFSTACK=y and
-> passed via find_l3_equivalent_bitmask() to mpam_get_cpumask_from_cache_id(),
-> leaving uninitialized heap bits in the cpumask_equal() comparison.
-> 
-> [ ... ]
-> 
->> +static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
->> +				  u8 ris_idx)
->> +{
->> +	int err = 0;
->> +	u32 level = 0;
->> +	u32 cache_id;
->> +	struct device *dev = &msc->pdev->dev;
->> +	struct device_node *cache __free(device_node) = NULL;
->> +	struct device_node *parent __free(device_node) = of_get_parent(np);
->> +
->> +	if (of_device_is_compatible(np, "arm,mpam-cache")) {
->> +		cache = of_parse_phandle(np, "arm,mpam-device", 0);
->> +		if (!cache) {
->> +			dev_err_once(dev, "Failed to read phandle\n");
->> +			return -EINVAL;
->> +		}
->> +	} else if (of_device_is_compatible(parent, "cache")) {
->> +		cache = of_node_get(parent);
->> +	} else {
->> +		/* For now, only caches are supported */
->> +		cache = NULL;
->> +		return err;
->> +	}
->> +
->> +	err = of_property_read_u32(cache, "cache-level", &level);
->> +	if (err) {
->> +		dev_err_once(dev, "Failed to read cache-level\n");
->> +		return err;
->> +	}
->> +
->> +	cache_id = cache_of_calculate_id(cache);
->> +	if (cache_id == ~0U) {
->> +		dev_err_once(dev, "Failed to calculate cache-id\n");
->> +		return -ENOENT;
->> +	}
->> +
->> +	return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
->> +}
-> 
-> [Severity: Medium]
-> Does mpam_dt_parse_resource() check the wrong parent node and rely on
-> undocumented Device Tree properties when called for a child RIS node?
-> 
-> Commit "dt-bindings: arm: Add MPAM MSC binding" only defines compatible, reg,
-> and arm,not-ready-us on the MSC node with additionalProperties: false,
-> without child RIS nodes, arm,mpam-cache, or arm,mpam-device. Even if a child
-> RIS node is passed as np from mpam_dt_parse_resources(), of_get_parent(np)
-> returns the arm,mpam-msc node rather than the parent cache node, so
-> of_device_is_compatible(parent, "cache") is false and the RIS is skipped.
-> 
->> +
->> +static int mpam_dt_parse_resources(struct mpam_msc *msc, void *ignored)
->> +{
->> +	u64 ris_idx = 0;
->> +	int err, num_ris = 0;
->> +	struct device_node *np;
->> +
->> +	np = msc->pdev->dev.of_node;
->> +	for_each_available_child_of_node_scoped(np, iter) {
->> +		err = of_property_read_reg(iter, 0, &ris_idx, NULL);
->> +		if (!err) {
->> +			/*
->> +			 * ris_idx is read as u64 but indexes a 4-bit RIS selector
->> +			 * (0..MPAM_MSC_MAX_NUM_RIS). Reject out-of-range values here,
->> +			 * before it is narrowed to u8, so a large value cannot be
->> +			 * truncated into a valid-looking index.
->> +			 */
->> +			if (ris_idx >= MPAM_MSC_MAX_NUM_RIS)
->> +				return -EINVAL;
->> +			num_ris++;
->> +			err = mpam_dt_parse_resource(msc, iter, ris_idx);
->> +			if (err)
->> +				return err;
->> +		}
->> +	}
->> +
->> +	if (!num_ris)
->> +		err = mpam_dt_parse_resource(msc, np, 0);
->> +
->> +	return err;
->> +}
-> 
-> [Severity: Medium]
-> Can mpam_dt_parse_resources() return a stale error from
-> of_property_read_reg() and abort probing of an MSC with valid RIS children?
-> 
-> If an available child node with a valid reg property (incrementing num_ris)
-> is followed by an available child node without reg, of_property_read_reg()
-> sets err to a negative errno, the if (!num_ris) fallback is skipped because
-> num_ris is non-zero, and mpam_dt_parse_resources() returns that negative
-> errno to mpam_msc_drv_probe(), which tears down the MSC.
-> 
-> [ ... ]
-> 
->> @@ -2392,15 +2550,34 @@ static int mpam_msc_setup_error_irq(struct mpam_msc *msc)
->>    */
->>   static void update_msc_accessibility(struct mpam_msc *msc)
->>   {
->> +	struct device *dev = &msc->pdev->dev;
->> +	struct device_node *parent;
->>   	u32 affinity_id;
->>   	int err;
->>   
->> -	err = device_property_read_u32(&msc->pdev->dev, "cpu_affinity",
->> -				       &affinity_id);
->> -	if (err)
->> +	if (!acpi_disabled) {
->> +		err = device_property_read_u32(&msc->pdev->dev, "cpu_affinity",
->> +					       &affinity_id);
->> +		if (err)
->> +			cpumask_copy(&msc->accessibility, cpu_possible_mask);
->> +		else
->> +			acpi_pptt_get_cpus_from_container(affinity_id,
->> +							  &msc->accessibility);
->> +
->> +		return;
->> +	}
->> +
->> +	/* Where an MSC can be accessed from depends on the path to of_node. */
->> +	parent = of_get_parent(msc->pdev->dev.of_node);
->> +	if (parent == of_root) {
->>   		cpumask_copy(&msc->accessibility, cpu_possible_mask);
->> -	else
->> -		acpi_pptt_get_cpus_from_container(affinity_id, &msc->accessibility);
->> +	} else {
->> +		if (of_device_is_compatible(parent, "cache"))
->> +			get_cpumask_from_cache(parent, &msc->accessibility);
->> +		else
->> +			dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
->> +	}
->> +	of_node_put(parent);
->>   }
-> 
-> [Severity: Medium]
-> Does update_msc_accessibility() leave msc->accessibility empty for standalone
-> MSCs placed under a bus node such as /soc?
-> 
-> When an MSC node is under a simple-bus node rather than directly under
-> of_root or a cache node, update_msc_accessibility() logs an error and leaves
-> msc->accessibility empty, causing do_mpam_msc_drv_probe() to fail with
-> -EINVAL and preventing mpam_num_msc from reaching fw_num_msc. In addition,
-> the return value of get_cpumask_from_cache() is ignored, so if
-> mpam_get_cpumask_from_cache_id() fails on a later CPU after setting earlier
-> CPU bits, probing continues with a partial accessibility mask. Also, as noted
-> earlier, mpam_dt_parse_resources() and mpam_dt_parse_resource() still contain
-> broken parent and error handling for undocumented child RIS nodes.
-> 
-> [ ... ]
-> 
->> @@ -2574,15 +2754,45 @@ static int mpam_msc_drv_probe(struct platform_device *pdev)
-> [ ... ]
->> +static void mpam_dt_create_foundling_msc(void)
->> +{
->> +	for_each_compatible_node_scoped(cache, NULL, "cache") {
->> +		for_each_child_of_node_scoped(cache, child) {
->> +			if (!of_match_node(mpam_of_match, child))
->> +				continue;
->> +			if (!of_device_is_available(child))
->> +				continue;
->> +			if (of_node_check_flag(child, OF_POPULATED))
->> +				continue;
->> +			if (!of_platform_device_create(child, NULL, NULL))
->> +				pr_err("Failed to create MSC device for %pOF\n", child);
->> +		}
->> +	}
->> +}
-> 
-> [Severity: High]
-> Do all Device Tree MSCs get msc->id == -1 and collide in mpam_vmsc_find()?
-> 
-> Platform devices created from Device Tree (both via
-> of_platform_default_populate() and of_platform_device_create()) have
-> pdev->id set to PLATFORM_DEVID_NONE (-1), which do_mpam_msc_drv_probe()
-> copies into msc->id:
-> 
-> drivers/resctrl/mpam_devices.c:do_mpam_msc_drv_probe() {
-> 	...
-> 	msc->id = pdev->id;
-> 	msc->pdev = pdev;
-> 	...
-> }
-> 
-> drivers/resctrl/mpam_devices.c:mpam_vmsc_find() {
-> 	...
-> 	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
-> 		if (vmsc->msc->id == msc->id)
-> 			return vmsc;
-> 	}
-> 
-> 	return mpam_vmsc_alloc(comp, msc);
-> }
-> 
-> When two DT MSCs create a RIS in the same mpam_component (for example,
-> multiple MSCs backing slices of the same cache, or undescribed RIS entries
-> placed into the shared MPAM_CLASS_UNKNOWN component during
-> mpam_msc_hw_probe()), mpam_vmsc_find() matches the first MSC's vmsc because
-> both have id == -1. The second MSC's RIS is then linked to the first MSC's
-> vmsc, so mpam_ris_hw_probe() and runtime configuration dereference
-> ris->vmsc->msc and access the first MSC without holding its locks, and
-> mpam_ris_destroy() later performs a use-after-free write in
-> clear_bit(ris->ris_idx, &msc->ris_idxs) if the first MSC was freed first.
-> 
-> Comparing vmsc->msc == msc in mpam_vmsc_find() (or assigning unique IDs to
-> DT MSCs) would avoid the collision.
-> 
-
--- 
-Thx and BRs,
-Yin
-
+pw-bot: cr
 
