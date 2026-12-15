@@ -2,99 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4351606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5499606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 10:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yTaBO99f;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KM/04Ek5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xpS5DsYy;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Hi2GR7T0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=twsQbTUjYxk3ZKWoht+4GEKBLR2v7YnkyWccUWiI2+A=; b=yTaBO99f0ywTK3
-	zit25v3TeHkUA6LEnda5Vh08FNnLvKI6B552CWYGU16+A4aOMFy9a8dpI+DXWMoYpqnxqJdDkt4Au
-	a/NIEAkKfKy7b9MvPfJ/oor2VnCVKbYi//PwcIaTATYfkUOetNwns8A+7kEHgKMY4sfQQtJBfnKwa
-	kROONGDsOKcYT4RcwBFKgbSJo0cKRNxfCFTWvDZ+iljll866jmYENm3lB9rQTYuNjadP3ukD09avo
-	Qh1nL2VZdV3P6bgECULeh442V9EWTLWZvz4miR2GEzaVsG8SbMlvEycJfPYYnl+IMIc685yAhfGTS
-	biAzro/7QABZ6ueoDE8g==;
+	List-Owner; bh=ieyRJa7GpdjsRdENY3kUkuGI9Mr86ww2HWsV5HJ/sfk=; b=xpS5DsYyC70D//
+	pQ8DPoSUaw3aaag6AWA8BqNDiKhwTfjxuQlueLseLQroOThbxRQV/FyNGgAEqEbsnvQZAjY0g7F7C
+	qIyaEsJ6HU6Yka0cfMj/ZsCz9/ycgBaeBwGBfkGqq/doStqCudRZFHw9ccjlTSSRDYfgWfylTymqU
+	8EeEh+zcNpJGnpc6/GNww5ynddMe8rCVMyH7YaNu1/oKATrYVxcpkREu4lp1l6cfLEA9Tc54oU0M1
+	v2VCTg7EIRByxZMNG7CbqD50VBlb36ZxIYp32oBqRoyIWs4I8kWxGpPLNrdFQnlm2XCIPz9mTxReO
+	r1u7UyGT3BiJUL4mn8XQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPcN-0000000A7zA-312H;
-	Tue, 15 Dec 2026 10:18:47 +0000
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+	id 1xdPg1-0000000A8cp-2XQG;
+	Tue, 15 Dec 2026 10:22:33 +0000
+Received: from mail-4316.protonmail.ch ([185.70.43.16])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPcK-0000000A7y9-3l1S
+	id 1xdPfz-0000000A8bQ-0uLm
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 10:18:46 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso297769f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 02:18:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797329923; x=1797934723; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=twsQbTUjYxk3ZKWoht+4GEKBLR2v7YnkyWccUWiI2+A=;
-        b=KM/04Ek5s0V/WLpXYfi/vy9jcqgy1qqAkO1HSZb77mJjjryPRL+nz3TOvNQH3ZfxSo
-         nkUS9JSmuKeCcQrXpfcL3S8uPt+xlKlT3K/WNoQb8VdZSOs470dHr9aTWyiJXogAhlUR
-         DOcw8z9AnkRTQ14obXDgHePyVezgyQi0053fvlEKCYPxpichRfVKD7547rWLiCmomqIA
-         GFWYwXUbXhdKKrQ0sinB/lCrJZViFhYSI4dfHDVBXM4RjCpUGyDHPZJuhaQJRUDG/EyO
-         b/itsB4oeySl+4XrzYDYQAVD0WtgSrUhv554ltDxjdcAvb+JiUWtIhW2jNwT96CahJ+A
-         tyXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797329923; x=1797934723;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=twsQbTUjYxk3ZKWoht+4GEKBLR2v7YnkyWccUWiI2+A=;
-        b=DlGHbUGRNWEYAq0ql0+Z/WTmx7TlOE+ZvVbmSV8aiB6Tybgc5sF9A7CTAAyJxjgQuM
-         8nRa0xkQcNCsiZL/XG/3bWO+lDFX8yAv+QEyfs8QH9wGuWK7B35XbrZCqpFlw+RUtpGl
-         dPH4DNRTuyVWaDWbE/60ry/h4BHDHd9ZDnqcCNxwjwtyNG8PkWamAs1V+SjX2CeJj0MF
-         2L9da/OTrZCyCJAGozHQ4JfUCs4UJZnzS4fSLlatIf5H773KUCR88Upk7jRqcCyOfuJA
-         SmV2R1UGdyaCM1K7LbmjKo7o1bBxB1+nIh313quwDhSgVkN27EOYs3ACJLKONVMABTZo
-         02BQ==
-X-Forwarded-Encrypted: i=1; AL+hErEjslnMxDB5oxKxIVGTLtRZu0MPuVhH98/O3Tey6lJBtD/kdEXRMuXv8llxwd0DDQ0JkydkTNO2NzYtV5NitFt+@lists.infradead.org
-X-Gm-Message-State: AB4q+uHQ1RryOH1xAyCCt62F86fjngeOQDmnKZjCY3hlgyubeuGnaHQT
-	RD2m41xRXAeRlM5oLCusKy4gtCCdH2eAENugRldWoxlHkwNDQmzLbShh
-X-Gm-Gg: AZFdTZfZE5URHilRAau0h7n9ISx5/tIFlP8o5Tvq1gehtFGuQHLVaT10ZXAeC5y3V1Z
-	nRIkvazqH3BxEyhAjN/q1daixM+U/2ohYjuW3P+ckvMa7wNSIeaR6CUbCszHnlpFCBFWj4lWj3r
-	oB+ahHjaIdK7PRqLmlQ60Fm6v4YsBEuTD3ylbrEi/m83GEdX8cKI34FxNBWiQWMX6hdYB+a66If
-	46T7y0jW0D8M2WcQttR2kE9E5xzwhx2TovUEtlJ9bGotfk7I39z2jpFHXxroD/8jUxKxmUphU6e
-	ABAOoDMyndCSudmrQdAcrA/9TRL3F0esUmEyr4Iy3zh8++IqBQgzrYoEl5zkr/4aIirTooLL/cy
-	bT/n/d/uSheNM/9Z5JZK4Gy2JW2KiLKZnfRN7T2cT8rgB7bm0/6XFKYLf4Ok1+ra2+8d29cgNMM
-	VmVNXI3yaqnrKNYNlLUIn+aj6uSMl6qiTA1AqpwZMYrF7+pQRmwZh8QhkFtTwzJE90Pwql7I7vR
-	Uj9EyKfH1Aac2GguBRHfE69C8ff8qODXJhCPHYOV2nSbevAKzsgUR+RwhBePPu1KJz2WH/o27do
-	ZKi+ULWS0XTf3rCL9VH70N7ERI0S0AF23lEHnq7HHU2pVk1Ud12gnWAMtesH7FpamA==
-X-Received: by 2002:a05:6000:40ce:b0:491:3fdd:af42 with SMTP id ffacd0b85a97d-4e9241bd7bdmr2971570f8f.37.1797329922640;
-        Tue, 15 Dec 2026 02:18:42 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f29592asm3609035f8f.52.2026.12.15.02.18.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:18:42 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:18:41 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Odin Bjerke <od.bjerke@gmail.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
- <will@kernel.org>, Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov
- <oleg@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Mark Rutland
- <mark.rutland@arm.com>, linux-arm-kernel@lists.infradead.org,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] arm64: uprobes: a probe between LDXR and STXR makes the
- STXR fail
-Message-ID: <20261215101841.4d600bf3@pumpkin>
-In-Reply-To: <20261214203940.36943-1-od.bjerke@gmail.com>
-References: <20261214203940.36943-1-od.bjerke@gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	Tue, 15 Dec 2026 10:22:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797330148; x=1797589348;
+	bh=ieyRJa7GpdjsRdENY3kUkuGI9Mr86ww2HWsV5HJ/sfk=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Hi2GR7T0A0C1JVSe6SrtAX0zRvsG3OljGznFMitCYHAXrUWsvcGYTaiQVsXl9HSbc
+	 zpaOmxGXrdTUFUZGBYswo4vxPwVjybjKYg1WffDPm+sO+iEVHHqRelcPMsQE9MdKhC
+	 OmVBBbd1w2z5WYNh9t/PvCmzkgKeusefhAWVCPyU0yCDqlTD2fiXHOQeM0ieFGXUZZ
+	 Qo49pX+qA82ivJcqTKxzrqgHEE7j0N3pqUmfJF8kDwwP7nt1soZh02IGnG+AH/o/RB
+	 jhcs4LdMsO5v76BIdvXfw/Uh44Y2W6gTn1bVFTAzMlLaL/SVL3jt6IzV7LmJu1zRD4
+	 pTQGlJm8mbp8w==
+Date: Tue, 15 Dec 2026 10:22:21 +0000
+To: venkat.yadlapati@yahoo.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Matthias Brugger <matthias.bgg@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, Eugen Hristev <ehristev@kernel.org>, Chun-Jie Chen <chun-jie.chen@mediatek.com>, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
+Message-ID: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com>
+In-Reply-To: <20261213-aries-clk-v1-2-040b3aa93f07@yahoo.com>
+References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com> <20261213-aries-clk-v1-2-040b3aa93f07@yahoo.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 1f12e3b1381da10d218f78d717510d9143f58186
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_021844_977388_208E8011 
-X-CRM114-Status: GOOD (  30.82  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_022231_662254_4FBAD9D6 
+X-CRM114-Status: GOOD (  19.34  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,192 +68,635 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=no
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 21:39:37 +0100
-Odin Bjerke <od.bjerke@gmail.com> wrote:
+Hi,
 
-> Hi,
-> 
-> On arm64, a uprobe on an instruction between a load-exclusive and its
-> store-exclusive makes the store-exclusive fail every time the probe is
-> hit. A retry loop around the sequence, as compilers emit for atomics
-> when targeting Armv8.0, never completes while the probe is set, and a
-> single attempt, as in a weak compare-and-swap or a trylock, always
-> fails. This has been the case since uprobe support for arm64, in v4.10,
-> and reproduces on v7.4-rc7.
-> 
-> aarch64_insn_is_steppable() rejects the exclusives themselves, for
-> kprobes and uprobes alike:
-> 
->     Instructions doing an exclusive load/store are not going to
->     complete successfully when single-step exception handling happens
->     in the middle of the sequence.
-> 
-> kprobes also rejects the instructions in between, with
-> is_probed_address_atomic(), since commit 2dd0e8d2d2a1 ("arm64: Kprobes
-> with single stepping support"). arch_uprobe_analyze_insn(), since
-> commit 9842ceae9fa8 ("arm64: Add uprobe support"), has no such check.
-> It has only the probed instruction's bytes, so it would need to read
-> the ones before it as well. Without kallsyms to bound the scan, it
-> could only err towards refusing too much. I can test a patch.
+On Sunday, December 13th, 2026 at 12:24 PM, Venkat Yadlapati via B4 Relay <=
+devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-I'd suggest reading the following instructions looking for the stx.
-But it can only check a few instructions (in either direction) so
-the error case will be to miss code between ldx and stx.
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> Add the clock drivers for the MediaTek MT6983 (Dimensity 9000) PLLs
+> (apmixedsys), the topckgen and VLP muxes and dividers, and the
+> infracfg_ao and pericfg_ao gates.
+>=20
+> The PLL, mux and gate data are based on the MediaTek downstream driver.
+>=20
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  drivers/clk/mediatek/Kconfig                 |   12 +
+>  drivers/clk/mediatek/Makefile                |    3 +
+>  drivers/clk/mediatek/clk-mt6983-apmixedsys.c |  130 +++
+>  drivers/clk/mediatek/clk-mt6983-infra_ao.c   |  162 +++
+>  drivers/clk/mediatek/clk-mt6983-peri_ao.c    |  170 ++++
+>  drivers/clk/mediatek/clk-mt6983-topckgen.c   | 1416 ++++++++++++++++++++=
+++++++
+>  drivers/clk/mediatek/clk-mt6983-vlpckgen.c   |  247 +++++
+>  7 files changed, 2140 insertions(+)
+>=20
 
-Note that ldx/stx doesn't scale well, another cpu executing the ldx
-breaks the stx, so the more cpu in the system, the more instructions
-between the ldx and stx the less likely it is for a contended ldx/stx
-to make progress on any cpu.
+...
 
-David
+> +static const struct mtk_pll_data apmixed_plls[] =3D {
+> +=09PLL(CLK_APMIXED_MAINPLL, "mainpll", MAINPLL_CON0, MAINPLL_CON3,
+> +=09    0xff000000, HAVE_RST_BAR | PLL_AO, BIT(23), 22, MAINPLL_CON1, 24,=
+ 0,
+> +=09    0, 0, MAINPLL_CON1, 0),
+> +=09PLL(CLK_APMIXED_UNIVPLL, "univpll", UNIVPLL_CON0, UNIVPLL_CON3,
+> +=09    0xff000000, HAVE_RST_BAR | PLL_AO, BIT(23), 22, UNIVPLL_CON1, 24,=
+ 0,
+> +=09    0, 0, UNIVPLL_CON1, 0),
+> +=09PLL(CLK_APMIXED_MSDCPLL, "msdcpll", MSDCPLL_CON0, MSDCPLL_CON3, 0, 0,=
+ 0,
+> +=09    22, MSDCPLL_CON1, 24, 0, 0, 0, MSDCPLL_CON1, 0),
+> +=09PLL(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, MMPLL_CON3, 0xff000000,
+> +=09    HAVE_RST_BAR | PLL_AO, BIT(23), 22, MMPLL_CON1, 24, 0, 0, 0,
+> +=09    MMPLL_CON1, 0),
 
+Why this PLL is marked with PLL_AO?
 
-> 
-> The reproducer probes the ADD in
-> 
->     ldxr    x1, [x0]
->     add     x1, x1, #1      // probed
->     stxr    w2, x1, [x0]
-> 
-> in a single attempt, try_inc(), and in a retry loop, inc(), and for
-> comparison, the instruction after each STXR. It needs root,
-> CONFIG_UPROBE_EVENTS, a C compiler and objdump.
-> 
-> $ cat llsc.c
-> /*
->  *   ./llsc try N   N attempts with try_inc(): prints how many failed
->  *   ./llsc loop N  N increments with inc(): prints the counter
->  */
-> #include <stdint.h>
-> #include <stdio.h>
-> #include <stdlib.h>
-> #include <string.h>
-> 
-> uint32_t try_inc(uint64_t *p);
-> void inc(uint64_t *p);
-> 
-> __asm__(
-> 	"	.text\n"
-> 	"	.globl	try_inc\n"
-> 	"	.type	try_inc, %function\n"
-> 	"try_inc:\n"
-> 	"	ldxr	x1, [x0]\n"
-> 	"try_inc_in:\n"
-> 	"	add	x1, x1, #1\n"
-> 	"	stxr	w2, x1, [x0]\n"
-> 	"try_inc_out:\n"
-> 	"	mov	w0, w2\n"
-> 	"	ret\n"
-> 	"	.size	try_inc, . - try_inc\n"
-> 	"	.globl	inc\n"
-> 	"	.type	inc, %function\n"
-> 	"inc:\n"
-> 	"	ldxr	x1, [x0]\n"
-> 	"inc_in:\n"
-> 	"	add	x1, x1, #1\n"
-> 	"	stxr	w2, x1, [x0]\n"
-> 	"inc_out:\n"
-> 	"	cbnz	w2, inc\n"
-> 	"	ret\n"
-> 	"	.size	inc, . - inc\n");
-> 
-> static uint64_t counter;
-> 
-> int main(int argc, char **argv)
-> {
-> 	int n = argc > 2 ? atoi(argv[2]) : 3;
-> 	int failed = 0;
-> 
-> 	if (argc > 1 && !strcmp(argv[1], "try")) {
-> 		for (int i = 0; i < n; i++)
-> 			failed += try_inc(&counter) != 0;
-> 		printf("%d of %d store-exclusives failed\n", failed, n);
-> 	} else {
-> 		for (int i = 0; i < n; i++)
-> 			inc(&counter);
-> 		printf("counter: %lu\n", (unsigned long)counter);
-> 	}
-> 	return 0;
-> }
-> $ cat repro.sh
-> #!/bin/sh
-> # Runs ./llsc without a uprobe, with one after each store-exclusive, then with
-> # one between each load- and store-exclusive. Run as root.
-> set -eu
-> cd "$(dirname "$0")"
-> cc -O2 -o llsc llsc.c
-> offset() {
-> 	objdump -dF llsc |
-> 		sed -n "s/^[0-9a-f]* <$1> (File Offset: \(0x[0-9a-f]*\)):\$/\1/p"
-> }
-> 
-> t=/sys/kernel/tracing
-> [ -e $t/uprobe_events ] || mount -t tracefs nodev $t
-> 
-> # Runs the command with a uprobe on the label $1, for at most 5 seconds.
-> probed() {
-> 	label=$1
-> 	shift
-> 	echo "with a probe on $label, at file offset $(offset "$label"):"
-> 	echo "p:llsc_$label $PWD/llsc:$(offset "$label")" >> $t/uprobe_events
-> 	echo 1 > $t/events/uprobes/llsc_$label/enable
-> 	status=0
-> 	timeout 5 "$@" || status=$?
-> 	echo 0 > $t/events/uprobes/llsc_$label/enable
-> 	hits=$(awk -v e="llsc_$label" '$2 == e { print $3 }' $t/uprobe_profile)
-> 	echo "exit status $status, $hits hits"
-> 	echo "-:llsc_$label" >> $t/uprobe_events
-> }
-> 
-> echo "without a probe:"
-> ./llsc try 1000
-> ./llsc loop 3
-> probed try_inc_out ./llsc try 1000
-> probed inc_out ./llsc loop 3
-> probed try_inc_in ./llsc try 1000
-> probed inc_in ./llsc loop 3
-> $ sudo ./repro.sh
-> without a probe:
-> 0 of 1000 store-exclusives failed
-> counter: 3
-> with a probe on try_inc_out, at file offset 0x86c:
-> 0 of 1000 store-exclusives failed
-> exit status 0, 1000 hits
-> with a probe on inc_out, at file offset 0x880:
-> counter: 3
-> exit status 0, 3 hits
-> with a probe on try_inc_in, at file offset 0x864:
-> 1000 of 1000 store-exclusives failed
-> exit status 0, 1000 hits
-> with a probe on inc_in, at file offset 0x878:
-> Terminated
-> exit status 143, 7447176 hits
-> 
-> With the probe on its ADD, inc() hit it about 1.5 million times a
-> second without completing, until timeout killed it. The kernel logs
-> nothing.
-> 
-> The output above is from mainline v7.4-rc7, arm64 defconfig plus FTRACE
-> and UPROBE_EVENTS, not tainted, in QEMU 11.1.3 (-accel hvf -cpu host)
-> on an Apple M3 Pro, which has LSE:
-> 
->     $ cat /proc/version
->     Linux version 7.4.0-rc7 (root@619d2a380482) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Mon Dec 14 17:57:21 UTC 2026
->     $ uname -mi
->     aarch64 unknown
-> 
-> It also reproduces on the same machine, in Docker Desktop's VM
-> (7.0.14-linuxkit).
-> 
-> Thanks
-> 
+> +=09PLL(CLK_APMIXED_ADSPPLL, "adsppll", ADSPPLL_CON0, ADSPPLL_CON3, 0, 0,=
+ 0,
+> +=09    22, ADSPPLL_CON1, 24, 0, 0, 0, ADSPPLL_CON1, 0),
+> +=09PLL(CLK_APMIXED_TVDPLL, "tvdpll", TVDPLL_CON0, TVDPLL_CON3, 0, 0, 0, =
+22,
+> +=09    TVDPLL_CON1, 24, 0, 0, 0, TVDPLL_CON1, 0),
+> +=09PLL(CLK_APMIXED_APLL1, "apll1", APLL1_CON0, APLL1_CON4, 0, 0, 0, 32,
+> +=09    APLL1_CON1, 24, APLL1_TUNER_CON0, AP_PLL_CON3, 0, APLL1_CON2, 0),
+> +=09PLL(CLK_APMIXED_APLL2, "apll2", APLL2_CON0, APLL2_CON4, 0, 0, 0, 32,
+> +=09    APLL2_CON1, 24, APLL2_TUNER_CON0, AP_PLL_CON3, 5, APLL2_CON2, 0),
+> +=09PLL(CLK_APMIXED_MPLL, "mpll", MPLL_CON0, MPLL_CON3, 0, PLL_AO, 0, 22,
+> +=09    MPLL_CON1, 24, 0, 0, 0, MPLL_CON1, 0),
+> +=09PLL(CLK_APMIXED_IMGPLL, "imgpll", IMGPLL_CON0, IMGPLL_CON3, 0, PLL_AO=
+,
+> +=09    0, 22, IMGPLL_CON1, 24, 0, 0, 0, IMGPLL_CON1, 0),
 
+Same.
+
+> +};
+> +
+> +static const struct mtk_clk_desc apmixed_desc =3D {
+> +=09.plls =3D apmixed_plls,
+> +=09.num_plls =3D ARRAY_SIZE(apmixed_plls),
+> +};
+
+This SoC has no apmixed gates?
+
+> +
+> +static const struct of_device_id of_match_clk_mt6983_apmixed[] =3D {
+> +=09{ .compatible =3D "mediatek,mt6983-apmixedsys", .data =3D &apmixed_de=
+sc },
+> +=09{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_apmixed);
+
+...
+
+> --- /dev/null
+> +++ b/drivers/clk/mediatek/clk-mt6983-infra_ao.c
+> @@ -0,0 +1,162 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> + *
+> + * Register layout from the MediaTek MT6983 vendor clock driver.
+
+I don't think this needs comment in the driver. You can put Link: tag in
+the commit message for vendor driver reference.
+
+> + */
+> +
+> +#include <dt-bindings/clock/mediatek,mt6983-clk.h>
+> +#include <dt-bindings/reset/mediatek,mt6983-resets.h>
+
+Split to dt-bindings/{clock,reset}/mediatek,mt6983-infracfg-ao.h
+
+> +#include <linux/clk-provider.h>
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +#include "clk-gate.h"
+> +#include "clk-mtk.h"
+> +#include "reset.h"
+> +
+> +static const struct mtk_gate_regs ifrao2_cg_regs =3D {
+> +=09.set_ofs =3D 0x80,
+> +=09.clr_ofs =3D 0x84,
+> +=09.sta_ofs =3D 0x90,
+> +};
+> +
+> +#define GATE_IFRAO2(_id, _name, _parent, _shift)=09=09=09\
+> +=09GATE_MTK(_id, _name, _parent, &ifrao2_cg_regs, _shift,=09\
+> +=09=09 &mtk_clk_gate_ops_setclr)
+> +
+> +static const struct mtk_gate_regs ifrao3_cg_regs =3D {
+> +=09.set_ofs =3D 0x88,
+> +=09.clr_ofs =3D 0x8c,
+> +=09.sta_ofs =3D 0x94,
+> +};
+> +
+> +#define GATE_IFRAO3(_id, _name, _parent, _shift)=09=09=09\
+> +=09GATE_MTK(_id, _name, _parent, &ifrao3_cg_regs, _shift,=09\
+> +=09=09 &mtk_clk_gate_ops_setclr)
+> +
+> +#define GATE_IFRAO3_FLAGS(_id, _name, _parent, _shift, _flags)=09\
+> +=09GATE_MTK_FLAGS(_id, _name, _parent, &ifrao3_cg_regs, _shift,=09\
+> +=09=09       &mtk_clk_gate_ops_setclr, _flags)
+> +
+> +static const struct mtk_gate_regs ifrao4_cg_regs =3D {
+> +=09.set_ofs =3D 0xa4,
+> +=09.clr_ofs =3D 0xa8,
+> +=09.sta_ofs =3D 0xac,
+> +};
+> +
+> +#define GATE_IFRAO4(_id, _name, _parent, _shift)=09=09=09\
+> +=09GATE_MTK(_id, _name, _parent, &ifrao4_cg_regs, _shift,=09\
+> +=09=09 &mtk_clk_gate_ops_setclr)
+> +
+> +static const struct mtk_gate_regs ifrao5_cg_regs =3D {
+> +=09.set_ofs =3D 0xc0,
+> +=09.clr_ofs =3D 0xc4,
+> +=09.sta_ofs =3D 0xc8,
+> +};
+> +
+> +#define GATE_IFRAO5(_id, _name, _parent, _shift)=09=09=09\
+> +=09GATE_MTK(_id, _name, _parent, &ifrao5_cg_regs, _shift,=09\
+> +=09=09 &mtk_clk_gate_ops_setclr)
+> +
+> +#define GATE_IFRAO5_FLAGS(_id, _name, _parent, _shift, _flags)=09\
+> +=09GATE_MTK_FLAGS(_id, _name, _parent, &ifrao5_cg_regs, _shift,=09\
+> +=09=09       &mtk_clk_gate_ops_setclr, _flags)
+> +
+> +static const struct mtk_gate_regs ifrao6_cg_regs =3D {
+> +=09.set_ofs =3D 0xe0,
+> +=09.clr_ofs =3D 0xe4,
+> +=09.sta_ofs =3D 0xe8,
+> +};
+> +
+> +#define GATE_IFRAO6(_id, _name, _parent, _shift)=09=09=09\
+> +=09GATE_MTK(_id, _name, _parent, &ifrao6_cg_regs, _shift,=09\
+> +=09=09 &mtk_clk_gate_ops_setclr)
+> +
+> +#define GATE_IFRAO6_FLAGS(_id, _name, _parent, _shift, _flags)=09\
+> +=09GATE_MTK_FLAGS(_id, _name, _parent, &ifrao6_cg_regs, _shift,=09\
+> +=09=09       &mtk_clk_gate_ops_setclr, _flags)
+> +
+> +static const struct mtk_gate ifrao_clks[] =3D {
+> +=09GATE_IFRAO2(CLK_IFRAO_THERM, "ifrao_therm", "axi_sel", 10),
+> +=09GATE_IFRAO2(CLK_IFRAO_DMA, "ifrao_dma", "axi_sel", 28),
+> +=09GATE_IFRAO3(CLK_IFRAO_TRNG, "ifrao_trng", "axi_sel", 9),
+> +=09GATE_IFRAO3(CLK_IFRAO_CPUM, "ifrao_cpum", "axi_sel", 11),
+> +=09GATE_IFRAO3(CLK_IFRAO_CCIF1_AP, "ifrao_ccif1_ap", "axi_sel", 12),
+> +=09GATE_IFRAO3(CLK_IFRAO_CCIF1_MD, "ifrao_ccif1_md", "axi_sel", 13),
+> +=09GATE_IFRAO3(CLK_IFRAO_CCIF_AP, "ifrao_ccif_ap", "axi_sel", 23),
+> +=09GATE_IFRAO3(CLK_IFRAO_DEBUGSYS, "ifrao_debugsys", "axi_sel", 24),
+> +=09GATE_IFRAO3(CLK_IFRAO_CCIF_MD, "ifrao_ccif_md", "axi_sel", 26),
+> +=09/* crypto engine, used by the secure world */
+> +=09GATE_IFRAO3_FLAGS(CLK_IFRAO_SECORE, "ifrao_secore", "dxcc_sel", 27,
+> +=09=09=09  CLK_IS_CRITICAL),
+> +=09/* crypto engine, used by the secure world */
+> +=09GATE_IFRAO3_FLAGS(CLK_IFRAO_DXCC_AO, "ifrao_dxcc_ao", "dxcc_sel", 28,
+> +=09=09=09  CLK_IS_CRITICAL),
+> +=09GATE_IFRAO3(CLK_IFRAO_DBG_TRACE, "ifrao_dbg_trace", "axi_sel", 29),
+> +=09GATE_IFRAO4(CLK_IFRAO_CLDMABCLK, "ifrao_cldmabclk", "axi_sel", 3),
+> +=09GATE_IFRAO4(CLK_IFRAO_CQ_DMA, "ifrao_cq_dma", "axi_sel", 27),
+> +=09GATE_IFRAO5(CLK_IFRAO_CCIF5_AP, "ifrao_ccif5_ap", "axi_sel", 9),
+> +=09GATE_IFRAO5(CLK_IFRAO_CCIF5_MD, "ifrao_ccif5_md", "axi_sel", 10),
+> +=09GATE_IFRAO5(CLK_IFRAO_CCIF2_AP, "ifrao_ccif2_ap", "axi_sel", 16),
+> +=09GATE_IFRAO5(CLK_IFRAO_CCIF2_MD, "ifrao_ccif2_md", "axi_sel", 17),
+> +=09GATE_IFRAO5(CLK_IFRAO_CCIF3_AP, "ifrao_ccif3_ap", "axi_sel", 18),
+> +=09GATE_IFRAO5(CLK_IFRAO_CCIF3_MD, "ifrao_ccif3_md", "axi_sel", 19),
+> +=09GATE_IFRAO5(CLK_IFRAO_FBIST2FPC, "ifrao_fbist2fpc", "msdc_macro_sel",
+> +=09=09    24),
+> +=09/* device APC, used by the secure world */
+> +=09GATE_IFRAO5_FLAGS(CLK_IFRAO_DAPC_SYNC, "ifrao_dapc_sync", "axi_sel", =
+25,
+> +=09=09=09  CLK_IS_CRITICAL),
+> +=09GATE_IFRAO5(CLK_IFRAO_DPMAIF_MAIN, "ifrao_dpmaif_main",
+> +=09=09    "dpmaif_main_sel", 26),
+> +=09GATE_IFRAO5(CLK_IFRAO_CCIF4_AP, "ifrao_ccif4_ap", "axi_sel", 28),
+> +=09GATE_IFRAO5(CLK_IFRAO_CCIF4_MD, "ifrao_ccif4_md", "axi_sel", 29),
+> +=09GATE_IFRAO6(CLK_IFRAO_DPMAIF_26M, "ifrao_dpmaif_26m", "clk26m", 17),
+> +=09/* memory subsystem */
+> +=09GATE_IFRAO6_FLAGS(CLK_IFRAO_RG_HF_FMEM_SUB_CK,
+> +=09=09=09  "ifrao_rg_hf_fmem_sub_ck", "mem_sub_sel", 29, CLK_IS_CRITICAL=
+),
+
+Remove _ck suffix in both bindings and name. The _ck in their downstream
+simply means 'clock'. Same for _rg.
+
+...
+
+> +=09GATE_PERAO1(CLK_PERAO_SPI7_HCLK, "perao_spi7_hclk", "peri_hd_faxi_sel=
+",
+> +=09=09    0),
+> +=09GATE_PERAO1(CLK_PERAO_FSFLASH, "perao_fsflash", "sflash_sel", 1),
+> +=09GATE_PERAO1(CLK_PERAO_FSFLASH_FCLK, "perao_fsflash_fclk",
+> +=09=09    "peri_hd_faxi_sel", 2),
+> +=09GATE_PERAO1(CLK_PERAO_FSFLASH_HCLK, "perao_fsflash_hclk",
+> +=09=09    "peri_hd_faxi_sel", 3),
+> +=09/* I2C bus clock, not part of the I2C binding */
+
+Should the binding allow this clock instead?
+
+> +=09GATE_PERAO1_FLAGS(CLK_PERAO_IIC, "perao_iic", "peri_hd_faxi_sel", 4,
+> +=09=09=09  CLK_IS_CRITICAL),
+> +=09GATE_PERAO1(CLK_PERAO_APDMA, "perao_apdma", "peri_hd_faxi_sel", 5),
+> +=09/* SSUSB APB clock, not part of the MTU3/xHCI bindings */
+
+Same.
+
+> +=09GATE_PERAO1_FLAGS(CLK_PERAO_SSUSB_PCLK, "perao_ssusb_pclk",
+> +=09=09=09  "ssusb_xhci_sel", 6, CLK_IS_CRITICAL),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB_REF, "perao_ssusb_ref", "ssusb_xhci_sel",
+> +=09=09    7),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB_FRMCNT, "perao_ssusb_frmcnt",
+> +=09=09    "ssusb_xhci_sel", 8),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB_PHY, "perao_ssusb_phy", "ssusb_xhci_sel",
+> +=09=09    9),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB_SYS, "perao_ssusb_sys", "usb_top_sel", 10=
+),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB_XHCI, "perao_ssusb_xhci", "ssusb_xhci_sel=
+",
+> +=09=09    11),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB_DMA_BUS, "perao_ssusb_dma_bus",
+> +=09=09    "peri_hd_faxi_sel", 12),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB_MCU_BUS, "perao_ssusb_mcu_bus",
+> +=09=09    "peri_hd_faxi_sel", 13),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB1_REF, "perao_ssusb1_ref", "usb_top_1p_sel=
+",
+> +=09=09    14),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB1_FRMCNT, "perao_ssusb1_frmcnt",
+> +=09=09    "ssusb_xhci_1p_sel", 15),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB1_PHY, "perao_ssusb1_phy", "usb_top_sel",
+> +=09=09    16),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB1_SYS, "perao_ssusb1_sys", "usb_top_1p_sel=
+",
+> +=09=09    17),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB1_XHCI, "perao_ssusb1_xhci",
+> +=09=09    "ssusb_xhci_1p_sel", 18),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB1_DMA_BUS, "perao_ssusb1_dma_bus",
+> +=09=09    "peri_hd_faxi_sel", 19),
+> +=09GATE_PERAO1(CLK_PERAO_SSUSB1_MCU_BUS, "perao_ssusb1_mcu_bus",
+> +=09=09    "peri_hd_faxi_sel", 20),
+> +=09GATE_PERAO1(CLK_PERAO_MSDC1_S, "perao_msdc1_s", "msdc30_1_sel", 21),
+> +=09GATE_PERAO1(CLK_PERAO_MSDC1_H, "perao_msdc1_h", "peri_hd_faxi_sel", 2=
+2),
+> +=09GATE_PERAO1(CLK_PERAO_MSDC2_S, "perao_msdc2_s", "msdc30_2_sel", 23),
+> +=09GATE_PERAO1(CLK_PERAO_MSDC2_H, "perao_msdc2_h", "peri_hd_faxi_sel", 2=
+4),
+> +=09GATE_PERAO1(CLK_PERAO_PCIE0_26M, "perao_pcie0_26m", "clk26m", 25),
+> +=09GATE_PERAO1(CLK_PERAO_PCIE0_250M, "perao_pcie0_250m", "clk26m", 26),
+
+Is clk26m a correct parent? If it's 250M, then it should be some PLL
+divider.
+
+> +=09GATE_PERAO1(CLK_PERAO_PCIE0_GFMUX, "perao_pcie0_gfmux", "tl_sel", 27)=
+,
+> +=09GATE_PERAO1(CLK_PERAO_PCIE1_26M, "perao_pcie1_26m", "clk26m", 28),
+> +=09GATE_PERAO1(CLK_PERAO_PCIE1_250M, "perao_pcie1_250m", "clk26m", 29),
+> +=09GATE_PERAO1(CLK_PERAO_PCIE1_GFMUX, "perao_pcie1_gfmux", "tl_sel", 30)=
+,
+> +=09GATE_PERAO1(CLK_PERAO_PCIE0_MEM, "perao_pcie0_mem", "peri_hf_fmem_sel=
+",
+> +=09=09    31),
+> +=09GATE_PERAO2(CLK_PERAO_PCIE1_MEM, "perao_pcie1_mem", "peri_hf_fmem_sel=
+",
+> +=09=09    0),
+> +=09GATE_PERAO2(CLK_PERAO_PCIE0_PCIE1_HCLK, "perao_pcie0_pcie1_hclk",
+> +=09=09    "peri_hd_faxi_sel", 1),
+> +};
+
+...
+
+> +=09FACTOR(CLK_TOP_UNIVPLL_D4_D2, "univpll_d4_d2", "univpll", 1, 8),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D4_D4, "univpll_d4_d4", "univpll", 1, 16),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D4_D8, "univpll_d4_d8", "univpll", 1, 32),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D5, "univpll_d5", "univpll", 1, 5),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D5_D2, "univpll_d5_d2", "univpll", 1, 10),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D5_D4, "univpll_d5_d4", "univpll", 1, 20),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D6, "univpll_d6", "univpll", 1, 6),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D6_D16, "univpll_d6_d16", "univpll", 1, 96),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D6_D2, "univpll_d6_d2", "univpll", 1, 12),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D6_D4, "univpll_d6_d4", "univpll", 1, 24),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D6_D8, "univpll_d6_d8", "univpll", 1, 48),
+> +=09FACTOR(CLK_TOP_UNIVPLL_D7, "univpll_d7", "univpll", 1, 7),
+> +=09FACTOR(CLK_TOP_OSC_D10, "osc_d10", "ulposc", 1, 10),
+
+Is the ulposc clock defined anywhere?
+
+> +=09FACTOR(CLK_TOP_OSC_D16, "osc_d16", "ulposc", 1, 16),
+> +=09FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
+> +=09FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
+> +=09FACTOR(CLK_TOP_OSC_D7, "osc_d7", "ulposc", 1, 7),
+> +=09FACTOR(CLK_TOP_OSC_D8, "osc_d8", "ulposc", 1, 8),
+> +};
+
+...
+
+> +static const char * const disp0_parents[] =3D {
+> +=09"clk26m",
+> +=09"univpll_d6_d2",
+> +=09"mainpll_d5_d2",
+> +=09"mmpll_d6_d2",
+> +=09"univpll_d5_d2",
+> +=09"univpll_d4_d2",
+> +=09"mmpll_d7",
+> +=09"univpll_d6",
+> +=09"mainpll_d5",
+> +=09"mainpll_d4",
+> +=09"tvdpll",
+> +=09"univpll_d4",
+> +=09"mmpll_d4",
+> +=09"mmpll_d5_d2",
+> +};
+> +
+> +static const char * const disp1_parents[] =3D {
+> +=09"clk26m",
+> +=09"univpll_d6_d2",
+> +=09"mainpll_d5_d2",
+> +=09"mmpll_d6_d2",
+> +=09"univpll_d5_d2",
+> +=09"univpll_d4_d2",
+> +=09"mmpll_d7",
+> +=09"univpll_d6",
+> +=09"mainpll_d5",
+> +=09"mainpll_d4",
+> +=09"tvdpll",
+> +=09"univpll_d4",
+> +=09"mmpll_d4",
+> +=09"mmpll_d5_d2",
+> +};
+
+These look identical. Consider having single disp_parents and then using
+it for disp and disp1 muxes. Same applies to other parents.
+
+...
+
+> +static const struct mtk_mux top_muxes[] =3D {
+> +=09/* peripheral bus */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_PERI_HD_FAXI, "peri_hd_faxi_sel",
+> +=09=09=09=09   peri_hd_faxi_parents, CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0=
+_CLR,
+> +=09=09=09=09   8, 3, 15, CLK_CFG_UPDATE_0, 1,
+> +=09=09=09=09   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
+> +=09MUX_GATE_CLR_SET_UPD(CLK_TOP_UFS_HD_HAXI, "ufs_hd_haxi_sel",
+> +=09=09=09     ufs_hd_haxi_parents, CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0_C=
+LR,
+> +=09=09=09     16, 3, 23, CLK_CFG_UPDATE_0, 2),
+> +=09/* main bus */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_BUS_AXIMEM, "bus_aximem_sel",
+> +=09=09=09=09   bus_aximem_parents, CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0_C=
+LR, 24,
+> +=09=09=09=09   3, 31, CLK_CFG_UPDATE_0, 3,
+> +=09=09=09=09   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
+> +=09/* main bus */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_AXI, "axi_sel", axi_parents,
+> +=09=09=09=09   CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0_CLR, 0, 3, 7,
+> +=09=09=09=09   CLK_CFG_UPDATE_0, 0, CLK_IS_CRITICAL | CLK_SET_RATE_PAREN=
+T),
+> +=09MUX_GATE_CLR_SET_UPD(CLK_TOP_DISP0, "disp0_sel", disp0_parents,
+> +=09=09=09     CLK_CFG_1, CLK_CFG_1_SET, CLK_CFG_1_CLR, 0, 4, 7,
+> +=09=09=09     CLK_CFG_UPDATE_0, 4),
+> +=09MUX_GATE_CLR_SET_UPD(CLK_TOP_DISP1, "disp1_sel", disp1_parents,
+> +=09=09=09     CLK_CFG_1, CLK_CFG_1_SET, CLK_CFG_1_CLR, 8, 4, 15,
+> +=09=09=09     CLK_CFG_UPDATE_0, 5),
+> +=09MUX_GATE_CLR_SET_UPD(CLK_TOP_MDP0, "mdp0_sel", mdp0_parents, CLK_CFG_=
+1,
+> +=09=09=09     CLK_CFG_1_SET, CLK_CFG_1_CLR, 16, 4, 23, CLK_CFG_UPDATE_0,=
+ 6),
+> +=09MUX_GATE_CLR_SET_UPD(CLK_TOP_MDP1, "mdp1_sel", mdp1_parents, CLK_CFG_=
+1,
+> +=09=09=09     CLK_CFG_1_SET, CLK_CFG_1_CLR, 24, 4, 31, CLK_CFG_UPDATE_0,=
+ 7),
+> +=09/*
+> +=09 * Multimedia infrastructure bus: every display, camera and video
+> +=09 * register goes through it. Not modelled as a power domain yet.
+> +=09 */
+
+Don't abuse CLK_IS_CRITICAL for this. You can tell users to use
+clk_ignore_unused until the DT is mature, or model it as power domain,
+since mediatek driver allows to bind clocks for these.
+
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MMINFRA, "mminfra_sel", mminfra_pa=
+rents,
+> +=09=09=09=09   CLK_CFG_2, CLK_CFG_2_SET, CLK_CFG_2_CLR, 0, 4, 7,
+> +=09=09=09=09   CLK_CFG_UPDATE_0, 8, CLK_IS_CRITICAL),
+
+...
+
+> +#define VLP_CLK_CFG_UPDATE=09=090x0004
+> +#define VLP_CLK_CFG_0=09=09=090x0008
+> +#define VLP_CLK_CFG_0_SET=09=090x000c
+> +#define VLP_CLK_CFG_0_CLR=09=090x0010
+> +#define VLP_CLK_CFG_1=09=09=090x0014
+> +#define VLP_CLK_CFG_1_SET=09=090x0018
+> +#define VLP_CLK_CFG_1_CLR=09=090x001c
+> +#define VLP_CLK_CFG_2=09=09=090x0020
+> +#define VLP_CLK_CFG_2_SET=09=090x0024
+> +#define VLP_CLK_CFG_2_CLR=09=090x0028
+> +#define VLP_CLK_CFG_3=09=09=090x002c
+> +#define VLP_CLK_CFG_3_SET=09=090x0030
+> +#define VLP_CLK_CFG_3_CLR=09=090x0034
+> +
+> +static const char * const apxgpt66m_bclk_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +};
+> +
+> +static const char * const dxcc_vlp_parents[] =3D {
+> +=09"clk26m",
+> +=09"mainpll_d4_d2",
+> +=09"mainpll_d4_d4",
+> +=09"mainpll_d4_d8",
+> +=09"osc_d10",
+> +};
+> +
+> +static const char * const scp_parents[] =3D {
+> +=09"clk26m",
+> +=09"univpll_d4",
+> +=09"univpll_d3",
+> +=09"mainpll_d3",
+> +=09"univpll_d6",
+> +=09"apll1",
+> +=09"mainpll_d4",
+> +=09"mainpll_d7",
+> +=09"osc_d10",
+> +};
+> +
+> +static const char * const vlp_pwrap_ulposc_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +=09"osc_d7",
+> +=09"osc_d8",
+> +=09"osc_d16",
+> +=09"mainpll_d7_d8",
+> +};
+> +
+> +static const char * const vlp_spmi_p_mst_parents[] =3D {
+> +=09"clk26m",
+> +=09"clk13m",
+> +=09"osc_d8",
+> +=09"osc_d10",
+> +=09"osc_d16",
+> +=09"osc_d7",
+> +=09"clk32k",
+> +=09"mainpll_d7_d8",
+> +=09"mainpll_d6_d8",
+> +=09"mainpll_d5_d8",
+> +};
+> +
+> +static const char * const vlp_spmi_m_mst_parents[] =3D {
+> +=09"clk26m",
+> +=09"clk13m",
+> +=09"osc_d8",
+> +=09"osc_d10",
+> +=09"osc_d16",
+> +=09"osc_d7",
+> +=09"clk32k",
+> +=09"mainpll_d7_d8",
+> +=09"mainpll_d6_d8",
+> +=09"mainpll_d5_d8",
+> +};
+
+Use one array for these.
+
+> +static const char * const dvfsrc_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +};
+> +
+> +static const char * const pwm_vlp_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d4",
+> +=09"clk32k",
+> +=09"osc_d10",
+> +=09"mainpll_d4_d8",
+> +};
+> +
+> +static const char * const axi_vlp_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +=09"osc_d2",
+> +=09"mainpll_d7_d4",
+> +=09"mainpll_d7_d2",
+> +};
+> +
+> +static const char * const dbgao_26m_parents[] =3D {
+> +=09"osc_d10",
+> +=09"clk26m",
+> +};
+> +
+> +static const char * const systimer_26m_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +};
+> +
+> +static const char * const sspm_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +=09"mainpll_d5_d2",
+> +=09"mainpll_d9",
+> +=09"ulposc",
+> +=09"mainpll_d4_d2",
+> +=09"mainpll_d7",
+> +};
+> +
+> +static const char * const sspm_f26m_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +};
+> +
+> +static const char * const apeint_66m_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +=09"osc_d4",
+> +};
+> +
+> +static const char * const srck_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +};
+> +
+> +static const char * const sramrc_parents[] =3D {
+> +=09"clk26m",
+> +=09"osc_d10",
+> +};
+> +
+> +static const struct mtk_mux vlp_muxes[] =3D {
+> +=09MUX_GATE_CLR_SET_UPD(CLK_VLP_APXGPT66M_BCLK, "apxgpt66m_bclk_sel",
+> +=09=09=09     apxgpt66m_bclk_parents, VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET,
+> +=09=09=09     VLP_CLK_CFG_0_CLR, 16, 1, 23, VLP_CLK_CFG_UPDATE, 2),
+> +=09/* crypto engine, used by the secure world */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_DXCC_VLP, "dxcc_vlp_sel",
+> +=09=09=09=09   dxcc_vlp_parents, VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET,
+> +=09=09=09=09   VLP_CLK_CFG_0_CLR, 24, 3, 31, VLP_CLK_CFG_UPDATE, 3,
+> +=09=09=09=09   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
+> +=09/* SCP co-processor */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SCP, "scp_sel", scp_parents,
+> +=09=09=09=09   VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET, VLP_CLK_CFG_0_CLR, 0, 4=
+, 7,
+> +=09=09=09=09   VLP_CLK_CFG_UPDATE, 0, CLK_IS_CRITICAL | CLK_SET_RATE_PAR=
+ENT),
+> +=09/* PMIF, also used by the co-processors */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_PWRAP_ULPOSC, "vlp_pwrap_ulposc_se=
+l",
+> +=09=09=09=09   vlp_pwrap_ulposc_parents, VLP_CLK_CFG_0, VLP_CLK_CFG_0_SE=
+T,
+> +=09=09=09=09   VLP_CLK_CFG_0_CLR, 8, 3, 15, VLP_CLK_CFG_UPDATE, 1,
+> +=09=09=09=09   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
+> +=09/* SPMI, also used by the co-processors */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SPMI_P_MST, "vlp_spmi_p_mst_sel",
+> +=09=09=09=09   vlp_spmi_p_mst_parents, VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET,
+> +=09=09=09=09   VLP_CLK_CFG_1_CLR, 0, 4, 7, VLP_CLK_CFG_UPDATE, 4,
+> +=09=09=09=09   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
+> +=09/* SPMI, also used by the co-processors */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SPMI_M_MST, "vlp_spmi_m_mst_sel",
+> +=09=09=09=09   vlp_spmi_m_mst_parents, VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET,
+> +=09=09=09=09   VLP_CLK_CFG_1_CLR, 8, 4, 15, VLP_CLK_CFG_UPDATE, 5,
+> +=09=09=09=09   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
+> +=09/* DVFS resource controller, not handled by Linux */
+
+Is it? There's dvfsrc driver, unless you mean some coprocessor (SSPM or SPM=
+)
+controls it.
+
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_DVFSRC, "dvfsrc_sel", dvfsrc_paren=
+ts,
+> +=09=09=09=09   VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET, VLP_CLK_CFG_1_CLR, 16, =
+1, 23,
+> +=09=09=09=09   VLP_CLK_CFG_UPDATE, 6, CLK_IS_CRITICAL | CLK_SET_RATE_PAR=
+ENT),
+> +=09MUX_GATE_CLR_SET_UPD(CLK_VLP_PWM_VLP, "pwm_vlp_sel", pwm_vlp_parents,
+> +=09=09=09     VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET, VLP_CLK_CFG_1_CLR, 24, 3=
+, 31,
+> +=09=09=09     VLP_CLK_CFG_UPDATE, 7),
+> +=09/* always-on bus */
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_AXI_VLP, "axi_vlp_sel",
+> +=09=09=09=09   axi_vlp_parents, VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET,
+> +=09=09=09=09   VLP_CLK_CFG_2_CLR, 0, 3, 7, VLP_CLK_CFG_UPDATE, 8,
+> +=09=09=09=09   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
+> +=09MUX_GATE_CLR_SET_UPD(CLK_VLP_DBGAO_26M, "dbgao_26m_sel",
+> +=09=09=09     dbgao_26m_parents, VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET,
+> +=09=09=09     VLP_CLK_CFG_2_CLR, 8, 1, 15, VLP_CLK_CFG_UPDATE, 9),
+> +=09/* system timer (arch timer) */
+
+Are you sure about '(arch timer)' part? I think it's downstream comment,
+but systimer doesn't feed arch timer on older SoCs.
+
+> +=09MUX_GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SYSTIMER_26M, "systimer_26m_sel",
+> +=09=09=09=09   systimer_26m_parents, VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET,
+> +=09=09=09=09   VLP_CLK_CFG_2_CLR, 16, 1, 23, VLP_CLK_CFG_UPDATE, 10,
+> +=09=09=09=09   CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
+
+Best regards,
+Roman
 
