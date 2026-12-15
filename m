@@ -2,113 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BA7606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 21:44:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0714D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 15 Dec 2026 22:16:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xec/a9LC;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oNvmtkvM;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qCKkf12M
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=; b=xec/a9LCOO0zWePlgFLuJeblak
-	aWvcPlGDddxrqAp/QWqgeEZzDMw09ytuOVkSzutPF/AcG4NICIorhCRmdOctlzDingX8WDIjr+pkk
-	WsnkFtNPAbOd+u58lcPFW4nhYtHPLsmwjFSNW1FLgiX+DrxjXixX1b8GEBGHn35jHiE5JvkQVL4zJ
-	0auvM1mKmJq+2wEoy8XemfoUvqox9JuMF+GXqVXU/fkvkKVMCxIWVd89Rxmj3APuzH3ocblcFGpgT
-	dyKt54RnPD1cyOAE3lWbVv03ur3KslS0nCr/uN+clpYI/nC6R+DBiIa01LXLIS6Ajmlccbrjhfzmv
-	BQcTtNLA==;
+	bh=CY0vnKhkRarywexlRGt6dCZQGHHnntvqoaLIKEupV6E=; b=oNvmtkvMdVHB1j/nk0i/iAYzsP
+	ugOM/CsueOtmgldwerRBh+dEeueiWzIOgB8hfDMRnD3PjYdCjiRb+ZXii9dqqJKY8GRh6g/nj++fd
+	/YPJ353b5MiYNAtfbHqbGeGOm5mw8Zdd0p14MNcT/t4DWBO1Sk2TcegjJokA4sLbMWggHsPX+8Ar/
+	BbwQQFbJugohA74tj/FuhCcfDz0CSgGZH7rOJNNY0Jm6UTCNoGx4qhvu8yLcQlB0WV8H+R4Sd8rgl
+	JnT3KUEPZsrkbEBtP/IMAULPMwi5cLdFQ1PhhIiBEtUA+8UlL45tTEuF/06+/nzp9ZtBrYPks/RN+
+	KRAQ/P7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdaJS-0000000BfqB-04sh;
-	Tue, 15 Dec 2026 21:43:58 +0000
-Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
+	id 1xdaoy-0000000Bh5c-1s17;
+	Tue, 15 Dec 2026 22:16:32 +0000
+Received: from mail-dl1-x1246.google.com ([2607:f8b0:4864:20::1246])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdaJN-0000000BfpS-47vb
+	id 1xdaou-0000000Bh5D-35nB
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 15 Dec 2026 21:43:56 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id EB7AE40E021D;
-	Tue, 15 Dec 2026 21:43:49 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id bPr_Qg5zY02i; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797371026; bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fifTbgEqaeAVyOyfFpOPMC5YVsbi82SIYvPb0TGy0104Ngq64ON87BkvzB+guNF89
-	 mA9u4Ntdf+UIvlOPMihk4bInCmeEK8R/vevB1txBWKx/TRLul4pfJISkGdRnvBsKRM
-	 IP5aviZ5R03J58NpiCTdRD/qQEUK0z54xg4QHg+Cna/w86ukuX1XHWYIrG/xKQuAxx
-	 oEkjQi7JfKNUcmbYALQv/f8OB/qRdHmUYX0Y+X4+i7DSLSk4+apVDaMTECAc9xYYmq
-	 HKJ83jaCu3W3+noOQuvwszag/PargdL8LrYMNfbvlEtivS9wasVsswDEHzcFo/4u7Y
-	 RuseWl/lpaYNO+A5lK5/09YlHdb6kP5r9pXjRO00gkvehEone3jhye9BAKoqHgpOu1
-	 mSC3HMasj1NzTp5MXiyTYB+GYKAFmwGdP7RxLLc6CLB+iwMev37xPh66soSlNdXBlU
-	 xrdV+15AN7SdMMBJ+hpMYHesDvIHRE5zeegcglNf7B4j5LStfqAa04Ay7cGy+f3ado
-	 Ws2tGCPE725aNPkVzVW5UONa5EEpR60JLseMRbwVOTXHei3xQablvyyJjNaZm+dYku
-	 x1/uCFfTSljG46fMEbZ02gOOn++GXnk+xJgnEMYhD17gEieOdbd7oh5O0y66U5iJQ9
-	 kmvMywsKMZABCMCZvFsx5fx8=
-Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
-	id 55E3440E023A; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
-Date: Tue, 15 Dec 2026 21:43:46 +0000
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261215214346.GCayG0koH39qO5YH67@fat_crate.local>
-References: <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
- <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
- <yq5azeu9e7jt.fsf@kernel.org>
- <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
- <yq5ase00344m.fsf@kernel.org>
- <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
- <yq5ald5s2x7i.fsf@kernel.org>
+	Tue, 15 Dec 2026 22:16:31 +0000
+Received: by mail-dl1-x1246.google.com with SMTP id a92af1059eb24-1b6202bd000so2488403c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 14:16:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797372987; x=1797977787; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CY0vnKhkRarywexlRGt6dCZQGHHnntvqoaLIKEupV6E=;
+        b=qCKkf12MGTpYcf8tvXpRAJNSdegzAdh1w71D1OYivRGaSOuRdECMkLpZizJMTb8rZG
+         Xjrl5apaNuQy3quCvKq2VhpsEXkALjHt9Dt0fHvVCwIv1KhfS96EztEPpa1wdBaSdnsv
+         /OayfiY5ZtgP2gyEmDAa69IDulYLhRfAXB/BfLguiQzU70ZJhRedua8VvCIi3BVOhblI
+         Qshswh+KdwxZloj5S6/I7G9y2wr3us/Y3ah3P27jznvT0uOvqt2w4vUy6RaBhBnikonZ
+         iRHTWPhAloZA/JvSSpzUiUtkeNZzePf2e9w8Ebcu3B0RxDrY4jTQ0FHdA9r4hKSzeuLo
+         atug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797372987; x=1797977787;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CY0vnKhkRarywexlRGt6dCZQGHHnntvqoaLIKEupV6E=;
+        b=g5V6ln2SGb4EzWjRlFixQo8nM7vWFlFfc+nwf8gH3Ozn7nW9ee6R3Hl5JUgrQJcd5j
+         XsiFwqOkrvrCfuqaigACrlfzZcqEdJpuOgFmWUpx1MyS8F1u9FqbScF2FPvgvdHyfYVq
+         4s79W1bIV86c+zHP2E+Xl4HhDTS3mYHuKBdC76ezvBTMtTkZRDnPuxE0xmti4ISf5G+J
+         wtclKHcR5cFwe4MYEARsoCh22MEXCUEcZZKyPJ5ASAyBHXYDn2AdVaaTSeKBEVnutEb5
+         kSHyrOvtkdef4/t48hNeiGFa5tDluK/OQS35UXLqZ54XJEw9h8NGkRU1gU7ncsWCAXge
+         5ypA==
+X-Forwarded-Encrypted: i=1; AL+hErEF6C05d2wrhjQP7g/8e/QsshtY2TCbfrEeZM7TQhzteZp7IQUtqbVxvSriMF71l597UjVHEx0kS89Bct2j7qu8@lists.infradead.org
+X-Gm-Message-State: AB4q+uEfAVqjHDNFhJTPoJNiV/3t7IcrSWR/5hKTeOdwWT2rvGS68cw7
+	FDgppUkAmfDH9Iwoewd3VTS2h40juKCJMA4lCEjIemaUdodmypUgbpAryOe5HjmyVau3CvWU5Um
+	qWsGQ55fcUmIzzg==
+X-Received: from dloo27-n1.prod.google.com ([2002:a05:7023:a5b:10b0:1b6:109:3d9e])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701a:cbc5:10b0:1b5:58d:fd9b with SMTP id a92af1059eb24-1b8ee2cfebbmr141980c88.31.1797372986456;
+ Tue, 15 Dec 2026 14:16:26 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:15:54 GMT
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5ald5s2x7i.fsf@kernel.org>
+Mime-Version: 1.0
+Message-ID: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
+Subject: [PATCH] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
+From: Mo Elbadry <elbadrym@google.com>
+To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Yongbing Chen <yongbingchen@google.com>, 
+	linux-clk@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_134354_603837_BF670F27 
-X-CRM114-Status: GOOD (  13.69  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_141628_783157_667F289E 
+X-CRM114-Status: GOOD (  15.13  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,31 +89,106 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-25.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 11:49:03AM +0530, Aneesh Kumar K.V wrote:
-> I have v12 ready to post. It splits the changes more finely and includes
-> some of the x86-specific changes I discussed in my previous email. Would
-> you prefer to review that version, or should I wait for your feedback on
-> this series before posting it?
+In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
+and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
+with parent_id = -1. Because parentless clock gates report a rate of
+0 Hz in the Common Clock Framework:
 
-I can look at v12, that's fine.
+1. Consumers of bclk-gate (such as PCIe root-complex clock queries)
+   observe 0 Hz instead of the MPLL-divided P-Bus clock configured in
+   SCU0_CLK_SEL1[22:20].
+2. Ethernet MAC drivers querying mac{0,1,2}clk-gate observe 0 Hz instead
+   of SCU1_CLK_MACHCLK, forcing slow fallback MDIO clock dividers during
+   probe and PHY bring-up.
 
-On Mon, Dec 14, 2026 at 11:57:45AM +0530, Aneesh Kumar K.V wrote:
-> The reason I avoided that approach is that we would need to add the new
-> helper to all supported architectures, and there would be no users of
-> set_memory_decrypted() outside x86 afterward. If you feel strongly about
-> this, I can use arch_make_cc_shared() as the architecture helper and
-> update the series accordingly.
+Register the internal SCU0 "bclk" divider clock directly via a local
+struct clk_hw pointer in ast2700_soc0_register_bclk_div() parented to
+hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK. This avoids
+adding an undocumented clock ID to clk_hw_onecell_data->hws[],
+preserving both the DT binding ABI and the __counted_by(num) invariant
+on struct clk_hw_onecell_data. Reparent mac0clk-gate, mac1clk-gate, and
+mac2clk-gate to SCU1_CLK_MACHCLK.
 
-If set_memory_decrypted() becomes x86-only, that's fine if the code has been
-converted properly and you can't deal with x86 cases because you don't have
-the hw, you can't test, ... that's fine, we will fix things up eventually.
+Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
+Signed-off-by: Mo Elbadry <elbadrym@google.com>
+---
+Notes (not for commit message):
+- Cross-compiled cleanly on ARM64 (W=1 KCFLAGS="-Werror",
+  CONFIG_UBSAN_BOUNDS=y) and boot-verified on an AST2700 QEMU model;
+  clk_summary verification on physical AST2700 silicon against mainline
+  HEAD has not yet been performed.
+- Assisted by an AI coding tool (drafting and compile verification),
+  reviewed and signed off by the author (per
+  Documentation/process/coding-assistants.rst).
 
-Thx.
+ drivers/clk/aspeed/clk-ast2700.c | 30 ++++++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
+index 62f490d9e..eb06a41bd 100644
+--- a/drivers/clk/aspeed/clk-ast2700.c
++++ b/drivers/clk/aspeed/clk-ast2700.c
+@@ -540,11 +540,11 @@ static const struct ast2700_clk_info ast2700_scu1_clk_info[] __initconst = {
+ 		 SCU1_CLK_STOP, 6, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU1_CLK_GATE_LPCHCLK, CLK_GATE_ASPEED, "lpchclk-gate", -1,
+ 		 SCU1_CLK_STOP, 7, CLK_IS_CRITICAL),
+-	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", -1,
++	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", SCU1_CLK_MACHCLK,
+ 		 SCU1_CLK_STOP, 8, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", -1,
++	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", SCU1_CLK_MACHCLK,
+ 		 SCU1_CLK_STOP, 9, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", -1,
++	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", SCU1_CLK_MACHCLK,
+ 		 SCU1_CLK_STOP, 10, 0),
+ 	GATE_CLK(SCU1_CLK_GATE_UART0CLK, CLK_GATE_ASPEED, "uart0clk-gate", SCU1_CLK_UART0,
+ 		 SCU1_CLK_STOP, 11, CLK_IS_CRITICAL),
+@@ -877,6 +877,18 @@ static inline const struct clk_hw *get_parent_hw_or_null(struct clk_hw **hws, in
+ 		return hws[idx];
+ }
+ 
++static struct clk_hw *
++ast2700_soc0_register_bclk_div(struct device *dev,
++			       struct ast2700_clk_ctrl *clk_ctrl,
++			       const struct clk_hw *mpll_hw)
++{
++	return clk_hw_register_divider_table_parent_hw(dev, "bclk", mpll_hw, 0,
++						       clk_ctrl->base + SCU0_CLK_SEL1,
++						       20, 3, 0,
++						       ast2700_clk_div_table2,
++						       &clk_ctrl->lock);
++}
++
+ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ {
+ 	const struct ast2700_clk_data *clk_data;
+@@ -1004,7 +1016,17 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ 		} else if (clk->type == CLK_GATE_ASPEED) {
+ 			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
+ 
+-			phw = get_parent_hw_or_null(hws, gate->parent_id);
++			if (!clk_data->scu && id == SCU0_CLK_GATE_BCLK) {
++				struct clk_hw *bclk_hw;
++
++				bclk_hw = ast2700_soc0_register_bclk_div(dev, clk_ctrl,
++									 hws[SCU0_CLK_MPLL]);
++				if (IS_ERR(bclk_hw))
++					return PTR_ERR(bclk_hw);
++				phw = bclk_hw;
++			} else {
++				phw = get_parent_hw_or_null(hws, gate->parent_id);
++			}
+ 			reg = clk_ctrl->base + gate->reg;
+ 			hws[id] = ast2700_clk_hw_register_gate(dev, clk->name, phw, reg, gate->bit,
+ 							       gate->flags, &clk_ctrl->lock);
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 
