@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2ED606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:03:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89201606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n5XU/3rp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMBaTh7D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kKfUzS34;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD/pJvVW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2XZQLdEuRSs9cIbQ5G9b1ajx/T+h7kHpiOV5T29C64I=; b=n5XU/3rp3MjEMRo4DVACguFrbV
-	ygbnxACceLdoVHWZnW0X0dX3Ab287WTM+GJN3l+EYBvbAk4b12qaDKAnHG3yqEKqp9CB48U6sPBKN
-	qablquD48Cy/CmnRnz6RVD10BQELji126/93sxgG+gv1Hyy4cDB5d/26DWUMbyLlY+tUapmtX18sJ
-	WudjIr7gBZ+VVRrTSvDgoNTxeWxbbCeAXcA1TSdSUm4jUy7Jol+rft7GAsnKCNEWt59EWlbr6Cw89
-	Cn5Gd2KG14cy110sQh0yekDOju3HmZQdcaWeeuGEQ/j8DlgBGWNMC41v0sI5SMMvo0WZbfAhX9vsa
-	HyhmfV9g==;
+	bh=grjnw5puPE7l6wtsnF5LhOYtUkCM8JT1M9xJZAAwKu8=; b=kKfUzS34M0hXmJ3T08A1bQC9//
+	w7mQoT5S6g1I9I+mnEjRSkmy9+2QRiNYi/5RtIun4y/AMVNOt0f0CL5rRPEZkeJTu35VYI/neT+3o
+	fQxGIyao7NsIDhiJPx/2CPWA0t1n0M4Chu8DDHstYrFCRlx+oaZbC/xFfwPjRHXzdo7OY0z4a2PLt
+	MkDwbsvZ/4EpXHqc6vqK7r9Sg05lxEtlSiPB0kJavoX3WNNNTH1798wtkPm37VPNTzl2AF5S8gGWi
+	k4O1Bpgj7miYkDUrZY8MKzl/k73oyKGmkP32adu7V7WjR0sSpRs1QM3cN52fAqmCDlb/uzCbtp5S5
+	r2DIdZIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlr6-0000000DIQj-0lnt;
-	Wed, 16 Dec 2026 10:03:28 +0000
+	id 1xdlr4-0000000DIOr-2twV;
+	Wed, 16 Dec 2026 10:03:26 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlr1-0000000DIO8-0LAH
+	id 1xdlqy-0000000DIM4-1hqH
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 10:03:23 +0000
+	Wed, 16 Dec 2026 10:03:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D230D449A0;
-	Wed, 16 Dec 2026 10:03:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067D61F00936;
-	Wed, 16 Dec 2026 10:03:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9A8984309C;
+	Wed, 16 Dec 2026 10:03:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5F531F00936;
+	Wed, 16 Dec 2026 10:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415402;
-	bh=2XZQLdEuRSs9cIbQ5G9b1ajx/T+h7kHpiOV5T29C64I=;
+	s=k20260515; t=1797415398;
+	bh=grjnw5puPE7l6wtsnF5LhOYtUkCM8JT1M9xJZAAwKu8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IMBaTh7DEat/gCTOJTUS6F9TBv6xsq1kmAN6xwVV2XFFz+QoUj8k3bLRSkwNsA8/e
-	 Wg+CR4UtOTIN1ob7Cg8+7vEah36VJh6IwESdr3XGh2+cxpQSyWSF/e8msjj7Jxh75i
-	 xVAq+En1KYO9ItLUmL9bvPAxhhQaPXqWzz6UFXLYmtTMJi5Q/triphmkDiwQI0xgRk
-	 GEr/xsVmPcKmVU2fFIUDCFWqfMD+ceznJuqmve0vOKavGknZoPfhK6nXWg5UCuIkYN
-	 UKk4lZ0MOSI6ToxsEFsQSATe1FgWG/Ls+VlhLck77nPPUDQ35/jjAEiZFSeA9ZkIdn
-	 gS+rcpTOpe6ow==
-Subject: Re: [PATCH net-next v3 10/10] net: sparx5: report the offload state
- of trapped routes
+	b=FD/pJvVWL8KCxeuhDRqRc6aaW8vZf0KCOAQjMChex5pgb2rV6HqOAjSwBNqMsXmse
+	 X2xkSSQtPz7eUoRViBuWZ6fn5E8r1tWUNzFydsxkkDRykxGdYWSVTiLih4wnp90ixo
+	 exhdyT5z/52OZ5e3Xg+e3eRsCPcWikRzTsD/Ch/fRszvtYh97AV2E7TTdmSxwpzqTr
+	 76ftNqzK/S8KegZJlWpVIt+7mON+fHKeSeylwMxRZ23F8O55DrQCkwY9N2NqQv19Hq
+	 cOqU0xjtWYAyctVQJ9oQ7QxrHsmuy0Ld2safL+uFPjuzzlT6awSIFepp+LH0A/0I/P
+	 exdXatZw9cWvA==
+Subject: Re: [PATCH net-next v3 05/10] net: microchip: vcap: make vcap
+ actionset decoding type_id aware
 From: netdev-bot+sashiko@kernel.org
 To: jensemil.schulzostergaard@microchip.com
 Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
@@ -53,10 +53,10 @@ Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horatiu.vultur@microchip.com, linux-arm-kernel@lists.infradead.org,
  netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 10:03:21 +0000
-Message-ID: <179741540156.3136.3889594020301639830@kernel.org>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-10-5f6325333bea@microchip.com>
-References: <20261215-sparx5-l3-fib-tracking-v3-10-5f6325333bea@microchip.com>
+Date: Wed, 16 Dec 2026 10:03:17 +0000
+Message-ID: <179741539735.3136.8460345782309087330@kernel.org>
+In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-5-5f6325333bea@microchip.com>
+References: <20261215-sparx5-l3-fib-tracking-v3-5-5f6325333bea@microchip.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -85,82 +85,83 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In drivers/net/ethernet/microchip/sparx5/sparx5_router.c, the new
-  field `struct sparx5_rr_fib_entry::offload_fail` is never true for an…
+- [Low] The patch adds a type_id check to
+  vcap_verify_actionstream_actionset() in…
 
 --
 
-net: sparx5: report the offload state of trapped routes
+net: microchip: vcap: make vcap actionset decoding type_id aware
 
-This commit sets the route hardware flags for each FIB entry the sparx5
-router tracks. A route with an installed rule is reported as trap. A route
-the driver failed to hold is reported as offload_failed, and the flags are
-cleared before the driver drops its reference to a route.
+This commit adds a type_id check to vcap_verify_actionstream_actionset(),
+so that reading a rule back can tell apart actionsets that have the same
+subword length but different type_id values. The TYPE field is decoded
+from the action stream at the offset from the actionset model and compared
+with the type_id of the actionset.
 
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> index e204e8a0f2554..63fd68758a722 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> @@ -127,6 +127,7 @@ struct sparx5_rr_fib_entry {
->  	struct list_head fib_node; /* Router member, all fib entries */
->  	struct sparx5_rr_hw_route hw_route;
->  	struct sparx5_rr_fib_info fi;
-> +	bool offload_fail;
->  };
+> diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/net/ethernet/microchip/vcap/vcap_api.c
+> index 0df468d1223b5..a72d787ae3c88 100644
+> --- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
+> +++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
 
 [ ... ]
 
-> +static void
-> +sparx5_rr_fib_entry_offload_mark(struct sparx5_rr_fib_entry *fib_entry)
-> +{
-> +	/* Every rule the driver programs traps to the CPU. */
-> +	sparx5_rr_fib_info_offload_mark(&fib_entry->fi, false,
-> +					fib_entry->hw_route.vrule_id_valid &&
-> +					!fib_entry->offload_fail,
-> +					fib_entry->offload_fail);
-> +}
+> @@ -1358,8 +1359,12 @@ vcap_verify_actionstream_actionset(struct vcap_control *vctrl,
+>  	if (!fields)
+>  		return false;
+>  
+> -	/* Later this will be expanded with a check of the type id */
+> -	return true;
+> +	typefld = &fields[VCAP_AF_TYPE];
+> +	vcap_iter_init(&iter, vctrl->vcaps[vt].act_width, tgt,
+> +		       typefld->offset);
+> +	vcap_decode_field(actionstream, &iter, typefld->width, &value);
+> +
+> +	return value == info->type_id;
+>  }
 
 [Severity: Low]
-This isn't a bug, but can fib_entry->offload_fail ever be true when this
-helper runs?
+This isn't a bug, but does any KUnit test reach this new decode and
+compare code?
 
-Only two places set it to true, and both destroy the entry right away.
-The first is in sparx5_rr_fib_replace():
+As far as I can see, every KUnit path that reads a rule back uses an
+actionset with type_id -1. Those calls return early here, before the new
+code runs:
 
-	fib_entry->offload_fail = !!err;
-	if (err)
-		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
+	/* a type_id of value -1 means that there is no type field */
+	if (info->type_id == (u8)-1)
+		return true;
 
-The second is in sparx5_rr_fib6_append():
+The paths I found:
 
-		fib_entry->offload_fail = true;
-		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
+  vcap_api_rule_id_test() in vcap_api_kunit.c is the only caller of
+  vcap_get_rule(). It creates its rule with test_vcap_xn_rule_creator()
+  using size 12. That maps to VCAP_AFS_FULL, and FULL has
+  .type_id = -1 in vcap_model_kunit.c.
 
-In all other cases it keeps the zero value from kzalloc_obj() in
-sparx5_rr_fib_entry_create(). So every live entry passed to
-sparx5_rr_fib_entry_offload_mark() has offload_fail == false. That means
-the !fib_entry->offload_fail term is always true, and the offload_failed
-argument is always false.
+  vcap_api_show_admin_test() in vcap_api_debugfs_kunit.c goes through
+  vcap_show_admin()->vcap_decode_rule() on an IS2 VCAP_AFS_BASE_TYPE
+  rule. BASE_TYPE also has type_id -1.
 
-The same is true of the new assignment in sparx5_rr_fib_flush():
+  vcap_enable_lookups(..., false) in vcap_api_kunit.c ends up in
+  vcap_disable_rule()->vcap_decode_actionset(), also on an IS2 BASE_TYPE
+  rule.
 
-		/* Nothing offloads the tracked routes now, clear the flags. */
-		fib_entry->offload_fail = false;
-		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
+The KUnit IS0 model already defines VCAP_AFS_CLASSIFICATION (type_id 1,
+2 subwords) and VCAP_AFS_CLASS_REDUCED (type_id 1, 1 subword).
+test_vcap_xn_rule_creator() already writes rules with them for sizes 2,
+3 and 6, but no test reads those rules back.
 
-Every entry on fib_list already has offload_fail == false, so this line
-does nothing. The comment suggests it resets a lasting failure state, but
-no such state can exist. The flags are actually cleared by the
-sparx5_rr_fib_info_offload_mark() call inside
-sparx5_rr_fib_entry_destroy().
+That means a wrong offset, a wrong width or a bad comparison here would
+still pass every KUnit test. The commit message says the check also
+applies to IS0 CLASSIFICATION and CLASS_REDUCED on sparx5 and lan969x,
+and to IS1 S1 on lan966x. A regression in those actionsets would only
+show up on real hardware.
 
-The field's only real job is to act as a hidden argument from the two
-error paths into sparx5_rr_fib_entry_destroy(). Would an explicit
-offload_failed parameter to sparx5_rr_fib_entry_destroy() be clearer?
-That would remove the struct field, the always-true condition and the
-no-op assignment in the flush loop.
+None of the later patches in the series seem to touch
+vcap_api_kunit.c, vcap_api_debugfs_kunit.c or vcap_model_kunit.c.
 
-[ ... ]
+Could a test be added that reads back a CLASS_REDUCED or CLASSIFICATION
+rule with vcap_get_rule()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea%40microchip.com
