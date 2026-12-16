@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D335606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98459606A33E
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sS2Db1kL;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKLWBsaK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bAJ5eqjt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbxHlBEg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=; b=sS2Db1kLxTF8aXnhEK1xJhIrCT
-	VAn8Vjkz8w302MGxYPzKlv8clC7jFT5RtOhwJyOWhQU4ZU7y0bUjNLm3X5eCFhhNXyMr8p/LSg9UP
-	MCrD1nrwHcsDmKvCyESUuds2xlgDq3ur62n8KwWLaN7CCpTbK9hXhWbUKkvpEiioQHMR6BK5mqkd9
-	tDQ1RYtPNXsN2FOoMui+/3P/K3pwrIJjA4loaXuoQYAEAWDG59OsuG80RYzKtidVIgqZov8BJjmtg
-	FjUvC9qITzvgjStahOzRVqEwSk0iKVFH3mHDtN7213eAoiTxlCts7cnq8o5DAQnLj1GQnkhYQRxiJ
-	KU3iO/lA==;
+	bh=9ztYQ7m6GobUfG4LxraDpoDSRF0A8VqaXaE5JOkFf98=; b=bAJ5eqjtLRfHSNVwGYPnpHdwYb
+	b+MUk6pcKEDfe/25KIBMcMA91XSps33vn/4IWF7U7Nwstxcv2R9x7fHRj5lEGPukLClvS3R7zvhQy
+	rQY5WTaaYI6uUmYjOC+cGxA0YRXbGwRWV7TPxWk7ikvgfMWaKbdciNNPIjWUsR/PbTovVO4zn5OU2
+	XeceZ9ovTZduQ237sv5BKI/sYsWEV5tzAN1Te1p9JM7ewjyI3bIO1d/Poj+rN+/i9cIJJohs3YfcV
+	Cmdfx5xxCkIV6I5wWDaDykl2em9d4ZRO3dJVLZ14N1Gw0wLRi8JmZI/ITenb4tOm/d+zCFh7MhSfK
+	Ml86Z7ow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdw7F-0000000F9zw-3V96;
-	Wed, 16 Dec 2026 21:00:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdw7G-0000000FA0R-0JJ3;
+	Wed, 16 Dec 2026 21:00:50 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdw6h-0000000F9XJ-3WYn;
-	Wed, 16 Dec 2026 21:00:15 +0000
+	id 1xdw6i-0000000F9Xc-2bl7;
+	Wed, 16 Dec 2026 21:00:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 96F1143712;
-	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 46AA24342C;
+	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454815;
-	b=R0ZGYoZbWLa7kNg0dFHmWSIBLk5hAlyi2M8XRkp2+TC+cYCLzmUGfwjm4s21HaSMxAAv
-	 iWeZGiFTscFDicBLZiUMjJ+RW86Vwl60lMWBogFW4REPDnspND4dB0ZDLD6URMqIWogiV
-	 otP1xivUUkRZgX5/tkMI1uyWAtawlEWr3plyk28o48sS5AYiW5wN4Ut7XtewOPPt8+wco
-	 tQjrUX8qgMePvdZK3+fu4g0EZ5bLTVk/knEYe+hX2o5dk+qZReKvADTDbTrPEg3aJVUQ9
-	 eMMDXLKXHDSouz034PqlyE51UlnzeLrpUrSP0h2c5c6JUBAJ88fpa4CoDlLXIFIHLGw==
+	t=1797454816;
+	b=1b46cjH1RjaYZ3yHqq9Jf8/QJyznzJoHhxm40ADrC57zYr1sP8CGQvAELgFM5rsxTePF
+	 HcWc51fYcTonsPo4Ax+r1biFKR52VS3qeLxuz9F0rF4jRzEf9Qm9Djti+IdqjkYCMIiSF
+	 t4NTT6p6ZM7PYDKYsz1WmOq6UdSXRtqRnE7L0KTGyDGQJ7vZo0Dji7OjmZRiSXTe34RvV
+	 EhQ06a89Y2eX1JZmlANmBbQNFa9JW45RcnkCEJ08P/+F4j6KYhTT45ZIwq7X6ue9VUpRa
+	 WW+/2XpNyR3hjgtTIUNzU8zr8e2N6BYYciP8HPla4O6Qi8Ge6aiP5OAGXSfofICDuxw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454815;
+	c=relaxed/relaxed; t=1797454816;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=;
-	b=XufuiwtPuiL9AV7Dd+4ml4zg52zbQ4IBn1P8+vRnH5bar/N6BKNvHomi0zkAqYYA2PSC
-	 DnQQ1raEUa7wT4XpCj8e6M33R2Xi3e78rYjG8XKBc5QFM7kDpYCDsKbXANFiHhTGUfeeS
-	 a0P40e3h5sdo6fS5/SiyslydmiCORU1x59oJJi9dXAU6sNkWKhXTFR1QRw40+kiln7lL/
-	 Ehslquo4YbbPBL3OXAP/4hGIoCk0XieDUnGQDn1dY27mqWRt3/HbQgYwonKesGZxwMY7J
-	 BGxuAIDiYiC8Pgime6ascY/K/XGRS8dq9Is1XVLAfOtyk1hCA+44bc9sXU41KHSnsMg==
+	bh=9ztYQ7m6GobUfG4LxraDpoDSRF0A8VqaXaE5JOkFf98=;
+	b=rqgDRauk1ClpG7P/EIljBRL+3BFwsqz59kpxZhHhSdJcG0qQVYZPN/Ef5RqGt01Ethm7
+	 eXTHNWFkObGqOlEfR8/qBZcNoZHGVMO9p2NY17bpmXGImW2+ABfnW2CBSSRY0+6cbvmdi
+	 kXaeZyHr7TAN/H4sM+x0aVFhIulVzCPM2trnBOAqTsrR+/IKoxgxmXsaSwZmc5yAyRRAC
+	 zLQBMI78hmHawdp/XJ1dngiawtOH8V9dJnb46jlKGO6sJ6pvP0KDSClvNa2f24AM3gLVN
+	 SJ9g69G2jlCaP9gP7ICOGWXkmkBYGJwWAk5+9xBfHz+XHjAiyH2jcyI1/Hdi6UkynPQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A8DFA1F01572;
+	by smtp.kernel.org (Postfix) with ESMTPS id D8AFE1F0156C;
 	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454815;
-	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=;
+	s=k20260515; t=1797454816;
+	bh=9ztYQ7m6GobUfG4LxraDpoDSRF0A8VqaXaE5JOkFf98=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PKLWBsaKJ+54OqWsKzs8GvK9Ly7EBmtl7OQcwqSZQn6hxoJuH742i6T7zSVaRH5SH
-	 pRRJTL+/19iUPXFRmIKt4BPrNkp2Ii8bVVJiCzti3hPBI9AmCbtK6Z05K21lQ9CU15
-	 TSbalA2hzyzJtVBmgxik7rNeuFSEQFlX9zqoRR1Hs4/zjeOn2QdLsCX+0hn/1H7cOX
-	 qPD529Bge8cvH2jrtZ3XybUzPygloxjSVUdZbG5z68WlX2iHzhebDz5eLWkCe8UF/0
-	 QY7TTwmD71LsiFPXRRmBmwoHc+OrnbCsTWEUn2x/YWNd9gMWlNsBQF+HgA7u8Iagox
-	 DSL1B20QwaDxA==
+	b=VbxHlBEgixJa1vWRuIYk168LkoeX7HUzeuR1od177QLvjsKhrsfm17lYJbgO1EJWu
+	 F0G6cJg7c8hvx+jSgegBdGF1HdVDQ3tHNOxD86eCgK7HQUq5Wubwghd8pLbkDYkHni
+	 leRU1STL9/xsXjxgVNBBujuTIANppNfFuKkBRH/h3CgZmOTlGofWRt4FCyBCChWWKN
+	 nwK4so34185FcEocrV4BIWdeUgqSJBYmzgm6MxjM1GqDfjWsGLIhD6iid+9OFVfKN1
+	 P/uKiq6tjPpCw7KWNNs161a/Mqd3QF8dkLrw599rKQpfURmnXkIu+Hngrat7Ixn6+c
+	 C1+6UzMuyuuSg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3493A5490A;
+	by lkml.kernel.org (Postfix) with ESMTP id 672685490D;
 	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:16 +0530
-Subject: [PATCH v3 07/16] ASoC: dt-bindings: nxp,tfa9865: Add TFA9873 and
- TFA9874
+Date: Thu, 17 Dec 2026 02:30:17 +0530
+Subject: [PATCH v3 08/16] ASoC: dt-bindings: Add MediaTek MT6983 sound card
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-7-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-8-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -97,11 +96,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=2283;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=3400;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=lT/IVhaewGMXQiIrUMINg7eZO/6v0/hnX666oPiuIzU=;
- b=5mzlbuqubRqeIgmLRVkwuMVmWGTmwidpngXupuu+FVAO6GlUMlvgWkeCP+CHqFpIHXX/aq4Zf
- k8UnZ4QsrwIAUKuAJztmi/LntCqKF5bRFiwGr1pCVMmd979HGjLyBhC
+ bh=N+yD2bOAQAeALmSTWfrKuia1IdFxsr2uSE8QWMu7GTI=;
+ b=TTnDCPdSgxB6PIEi1nOxCNjHtKh1z8PtwLlF0oiQ0ub+AQXp+5QGF7Jcj+Sk4/9L9cIZMYCrW
+ lhmTu43tbZLC56WtMFuGsP7AcVdOlRUPFeKKVOOD1+SLBV9KAHw9+xY
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -129,75 +128,130 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The TFA9873 and TFA9874 are mono class-D speaker amplifiers of the same
-family as the TFA9865, with the same control interface and supplies.
-
-Unlike the TFA9865 ones, their board settings come from an NXP container
-file, which firmware-name can name.
+Add the sound card of MT6983 (Dimensity 9000) boards with speaker
+amplifiers on the enhanced TDM output and analog microphones on an
+MT6338 codec.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../devicetree/bindings/sound/nxp,tfa9865.yaml     | 29 ++++++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ .../bindings/sound/mediatek,mt6983-sound.yaml      | 109 +++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml b/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
-index ff8fd35d9d10..6a7ccf7cb44d 100644
---- a/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
-+++ b/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
-@@ -4,22 +4,35 @@
- $id: http://devicetree.org/schemas/sound/nxp,tfa9865.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: NXP/Goodix TFA9865 Audio Amplifier
-+title: NXP/Goodix TFA9865, TFA9873 and TFA9874 Audio Amplifiers
- 
- maintainers:
-   - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
- 
- description:
--  The TFA9865 is a mono class-D speaker amplifier with an integrated boost
--  converter and voltage/current sensing. It is controlled over I2C and
--  receives audio over I2S/TDM.
-+  The TFA9865, TFA9873 and TFA9874 are mono class-D speaker amplifiers with
-+  an integrated boost converter and voltage/current sensing, and no on-chip
-+  DSP. They are controlled over I2C and receive audio over I2S/TDM. The
-+  board specific settings of the TFA9873 and TFA9874 come from an NXP
-+  container file.
- 
- allOf:
-   - $ref: dai-common.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: nxp,tfa9865
-+    then:
-+      properties:
-+        firmware-name: false
- 
- properties:
-   compatible:
--    const: nxp,tfa9865
-+    enum:
-+      - nxp,tfa9865
-+      - nxp,tfa9873
-+      - nxp,tfa9874
- 
-   reg:
-     maxItems: 1
-@@ -33,6 +46,12 @@ properties:
-   vddd-supply:
-     description: Digital supply (1.8 V)
- 
-+  firmware-name:
-+    maxItems: 1
-+    description:
-+      Name of the NXP container file holding the board settings, if not
-+      tfa98xx.cnt.
+diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6983-sound.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6983-sound.yaml
+new file mode 100644
+index 000000000000..fe4a504a2ba0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/mediatek,mt6983-sound.yaml
+@@ -0,0 +1,109 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/mediatek,mt6983-sound.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-   '#sound-dai-cells':
-     const: 0
- 
++title: MediaTek MT6983 ASoC sound card
++
++maintainers:
++  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++
++description:
++  Sound card of MediaTek Dimensity 9000 (MT6983) boards with speaker
++  amplifiers on the enhanced TDM output, and analog microphones on an
++  MT6338 codec.
++
++allOf:
++  - $ref: sound-card-common.yaml#
++
++properties:
++  compatible:
++    const: mediatek,mt6983-sound
++
++  mediatek,platform:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: The phandle of the MT6983 AFE.
++
++patternProperties:
++  "^dai-link-[0-9]+$":
++    type: object
++    description:
++      Container for dai-link level properties and CODEC sub-nodes.
++
++    properties:
++      link-name:
++        description:
++          Name of the back end dai-link whose parameters this node updates.
++        enum:
++          - ADDA_IN_BE
++          - ETDM_OUT_BE
++
++      codec:
++        description: Holds the codec DAIs of the link.
++        type: object
++        additionalProperties: false
++        properties:
++          sound-dai:
++            minItems: 1
++            maxItems: 4
++        required:
++          - sound-dai
++
++      dai-format:
++        description: Audio format.
++        enum:
++          - i2s
++          - right_j
++          - left_j
++          - dsp_a
++          - dsp_b
++
++      mediatek,clk-provider:
++        $ref: /schemas/types.yaml#/definitions/string
++        description: Indicates the dai-link clock master.
++        enum:
++          - cpu
++          - codec
++
++    additionalProperties: false
++
++    required:
++      - link-name
++      - codec
++
++required:
++  - compatible
++  - mediatek,platform
++  - audio-routing
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    sound {
++        compatible = "mediatek,mt6983-sound";
++        model = "OnePlus-Pad";
++        audio-routing = "Speakers", "Speaker 34 OUT",
++                        "Speakers", "Speaker 35 OUT",
++                        "AIN0", "Internal Mic";
++        mediatek,platform = <&afe>;
++
++        dai-link-0 {
++            link-name = "ETDM_OUT_BE";
++            dai-format = "dsp_a";
++            mediatek,clk-provider = "cpu";
++
++            codec {
++                sound-dai = <&speaker_amp_34>, <&speaker_amp_35>;
++            };
++        };
++
++        dai-link-1 {
++            link-name = "ADDA_IN_BE";
++
++            codec {
++                sound-dai = <&audio_codec>;
++            };
++        };
++    };
 
 -- 
 2.56.1
