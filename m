@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 768C3606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:01:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04489606A69D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dEnamc1s;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rcls3GFI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vd+yHzmk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lF0n83JR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,71 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=suca/p/WyL38KbW6BqAstTdlm+XqO9iip9MZiukhBJM=; b=dEnamc1sflOMpS/W1+piAFGZ2c
-	lyZUKKgeidlbhRyj1ioWrS+LQ+2wIOtbA0TcUYLT2P5AQUTCpm2XoWhlj/qnCxmks/5rDj+Gh2JyC
-	GPwd1Q8cJHojV6MUTuxt4zCpvM+JoKrKOvlh9sMjStJvqaFqgbsRmFn/OyjqD/VOhfeea7rm9med2
-	Z0kkEXznPgiZnujbyeyHAVVZ7l4IPs1ClXASmvYnN9KCeCwq2u0SLb3bpLkt0bdu4GFLt+ckhziaB
-	z9qDJzWmb/gFdbRCRqkSoYbYxprHQXvC05Tgjd/8qeEwleBnUFf19/JsJCwXnvvVAIGsTn2QaS1NO
-	I44uFt4w==;
+	bh=/472CWETjQmAfUsW+jd2jR31Qne9cepxokPSxJh+AKs=; b=Vd+yHzmkQBVGn8Bwa9DsH8jnaI
+	05d3bTgJW10gR+ly8ZeksE4YyDBgcj3CO7YkgchqJFIyPe/g1NBHVZZQR4OEGvmC1ycBe2ptiIpIn
+	TkBTx8HfdOIubqFYvcBQa45KsrdNSKXQV+WJ50fLd12Igr4sFaM5jjO3VnLx9EDv7rhzd2sa6rJ9/
+	0gjxHbTp1o6B0K5eGZ2+680bCesbIUbUTrAaJvQjhC29QfgL6fNbsksFiTfzw4iLs534xm8hYhqIc
+	HCATEID7xveT+zdqK7zwFR9X1RwKpTs+NQkhNOIFdcTXOuGRk3tUvFoo98KOwi6tUtNId6V+qzPj4
+	8WZQY6kQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdw7P-0000000FADD-3O3b;
+	id 1xdw7P-0000000FACU-2Gce;
 	Wed, 16 Dec 2026 21:00:59 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdw6m-0000000F9e3-13GA;
-	Wed, 16 Dec 2026 21:00:20 +0000
+	id 1xdw6k-0000000F9bi-3KEA;
+	Wed, 16 Dec 2026 21:00:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 03E7843676;
-	Wed, 16 Dec 2026 21:00:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3C8A2624FD;
+	Wed, 16 Dec 2026 21:00:18 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454819;
-	b=PBVUlMSEiQPwrlYA7Ba8FC8cYPLQ7pzOTBsgh1Ymwyds59CfdUMU2UcYmZP9CBDoVPJY
-	 52M92KIqUC3mNauKK9018IUxSUVmTINTAdLUehCAYkwC1pUxYbYhW7AlCJCPwN9JAS9Vh
-	 7D4IeAiYMrQQlaWHxXuXDFnElDaAvJ73rhy9oyYomKxEpOhqVDnUDoBcq425S1eQsiNGa
-	 z5iSSyhBsMMudvfRd1wBvsM4iJH7EHk766zsnZJxTWnC1jo/zZ/7ijDMKpy8LKHmad/VC
-	 cAUgEHyF1m4Kva5nEkOgtDQ6PUuX0CicfTPjzrvbO+RmBJuswhK+SK0AliTVSh51hYg==
+	t=1797454817;
+	b=UUehu5+PB8M0szeMUfZF2Ijz3Gb3mdJryOp/GBr6LjhZK4djYGGco2ikBrQwgIepKd4c
+	 mP27CBT02XKVaF5dxv+VnOzqS9Yt3raJ3BkKy5zB17bjaV1WBqwlAAer2WP8CoJb2FgQK
+	 rIlZdxQNJ/I5688ND6hjTwH39Hs49wvzddHwPdk5zhEtGaG7PN51Ndsv6GLXCR0W/bNGs
+	 EGO4lIo8JKo6zgM7WUX+m45TA/mnO1aOhJ1TL9QdxJKtcg9/zDf6m77b6KrQANbf5wLys
+	 Qin7jbNcvbo6sEdu3neovjg95Vhj9hcvv0Xvj9kHHywoJq67Yb4Bo+jFA7l5mODlPXw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454819;
+	c=relaxed/relaxed; t=1797454817;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=suca/p/WyL38KbW6BqAstTdlm+XqO9iip9MZiukhBJM=;
-	b=bGzj2kfwZMxRIJnIggOR8xzqGFnfQGzcSauLH4O9qbQFC2uizPgy/N1w48InzsFSRfen
-	 y13U/ON9qaRBjljg5imswN9YuSnsfbZVIffVOypw33xjecQLj63YkuAMDF7ETlxZJcGu6
-	 KYYV4I/fuTgQThGV7Ne5H1/BZLFQXMbA2Em6f5Lrp88TTYnJo8c8CiCoSHX/nkx8CNkIm
-	 V4Mrbu4k5HEzwBR8dO7IzPGuiOCLt0syALX6wt8LZPsUY2gCXqXg4esoJFVBvjPpmsZbJ
-	 xtt/Fs7AqP++Cobvm1WikIDLiciCR+NlLEyi48One26LGwBDx7Zj4EUfi9Eq3IGQyVA==
+	bh=/472CWETjQmAfUsW+jd2jR31Qne9cepxokPSxJh+AKs=;
+	b=LFUPzSaHKEZ06sKjpPEr11qI+QJVvqhV9Po12TDGtffM6DV3Obr3vHduYbOH9WrycOjz
+	 Ua8q6eVJwaq53QhCwxQR8FYqNQtB2vJzgq8MxeMepuvSXW6NsJACzdy+lxAVTPhpX9uMk
+	 DQEiFpKm/dOZUT6YdZXyqVnVuApt9SuapGv0D23YcDe9OCFgj1d92THwrg7lhvceSte/V
+	 MxuoOB3y8zuGYZOOnfmGyyYN8rEMEge1LwzSV2jt7vBXy/zcm+wsFCSV/f3mdEndGmTIa
+	 OdO/YDMQn4cfhmexgb/GAJvwdBhZ+c7g/lYUNUhnwVPZLfMViS7Tcd78Uz5kRIV2QrA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BD16E1F01562;
-	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 31A5A1F00936;
+	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454819;
-	bh=suca/p/WyL38KbW6BqAstTdlm+XqO9iip9MZiukhBJM=;
+	s=k20260515; t=1797454817;
+	bh=/472CWETjQmAfUsW+jd2jR31Qne9cepxokPSxJh+AKs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Rcls3GFI/Rg/n1wJ/91GE7/NfI9VPHP2uAITaRA8ax9ou+/OThDqJ0AQAah3MdFNp
-	 WhG0rjWkfU4a5sYz0UyKLwDLy0CWsCpZNmEDkFbg+hrrlmfu38zZpU5Mjg/UN80HNh
-	 ywyj7RUDaYpHD+K6aakUU8wUknOvImMlLcYG4KyegGrZXp5/vMi1rftBxMCnM7jgAO
-	 lkmw9J+VrHC3rOKnrbS/HsZlmioqrgZw6buAUzXKeey9nQOkHJcmvOHWvcKR4RAJ5J
-	 SoKI9kARJN9DxjW2uJU/4mL7ZVeN7kI7/Sf5TWrumtYraI03XhJzxrz+Kq773lYMdX
-	 LMhKMFoh77jUA==
+	b=lF0n83JRi+ZjHya0eC2ZWiD9vuMU+3gRXAf+fA2gRE9+Gzi6ANM7mb5YCb/I+wLtI
+	 TwshATKeGW+wEzwNd7Wdr61vjPXPyTk5rNwQF/9tEddDjUKTMLFlnno9Oh585g/y5u
+	 mfTfJxmVSW151qFA/QutvOcHTspOiVVWY3W5N1+6GSQsUZjgzaKJTRJlYEC26zSlEi
+	 v59VvBF8CixI2B4d4uL7Wz0x/JL+DG+pH3/vGnGcUw5rU6EROzIqDBea3tOarpH5Et
+	 GOpBGnBLM5RSzEFjpa9y2J8Gqeij6ZnNSae+ZkgPsDcq4inJMjdXoiKitD7tZSEx00
+	 ncVR2VEhfsifQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 47ADF5491A;
+	by lkml.kernel.org (Postfix) with ESMTP id B26B054921;
 	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:21 +0530
-Subject: [PATCH v3 12/16] ASoC: mediatek: mt8192: Add MT6983
+Date: Thu, 17 Dec 2026 02:30:23 +0530
+Subject: [PATCH v3 14/16] ASoC: codecs: tfa9865: Get the chip data from the
+ match table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-12-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-14-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -96,11 +97,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=14298;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=4972;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=XqjZqtI1sc4/FgPxMszQgszsQPzS3ghYTSZRUkFRiPU=;
- b=Bx6lLzpqG7unEJCHmmd64aT/M348+gwlfdnJ463nGd4DtijvTb+deqepyC7qx8xiaDps/8e/+
- 62MA7UKh1AvAGfITGWGc/1ocClAKnnd22tdBfMzq9DfUHJmibDKYC+1
+ bh=hhFGmCKphLzS0CzgxlhfanBkS+ytGlT94pyOgY6Z9YA=;
+ b=e2h0YQr9/SyV5PJHKfVEtS9NW4/fCu83jm6AE+LzkrOK7MS3DYX02JEg2fvI2uOcHnycnryQS
+ J5zAtDLEC1dDW1+WwfyTT2hIdaiprwAZecFL1Rj3BNlCg70JD9PhzYk
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -128,401 +129,151 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the AFE of the MT6983 (Dimensity 9000), with its own regmap and its
-enhanced TDM output.
+Move the identification and initialization of the TFA9865 into a
+callback, and take it, the regmap configuration and the component and
+DAI drivers from the match data, to support more chips of the family.
 
-The ADDA uplink of the MT6983 takes the MTKAIF v4 receiver rather than
-the MT8192 one: configure it for protocol 3, 48 kHz and four channels,
-and don't sync on the second data line, which boards may not connect.
-
-DDR capture doesn't work yet on this SoC: give VUL12 its buffer from the
-audio SRAM when the board provides one.
+Devices instantiated from user space match the OF table by name, but
+i2c_get_match_data() doesn't find their data: add an I2C device
+ID table with the same data.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/mt8192-afe-common.h |   6 ++
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    | 116 ++++++++++++++++++++++++++
- sound/soc/mediatek/mt8192/mt8192-dai-adda.c   |  79 ++++++++++++++----
- sound/soc/mediatek/mt8192/mt8192-reg.h        |   4 +
- 4 files changed, 191 insertions(+), 14 deletions(-)
+ sound/soc/codecs/tfa9865.c | 82 +++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 60 insertions(+), 22 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-index 8e045f0f0565..63e9bd821884 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-@@ -135,7 +135,9 @@ struct clk;
-  * @has_audiosys_reset: the AFE has an "audiosys" reset
-  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
-  * @has_etdm: the AFE has the enhanced TDM interfaces (MT6983)
-+ * @mtkaif_v4: the ADDA uplink takes the MTKAIF v4 receiver (MT6983)
-  * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
-+ * @vul12_sram: VUL12 captures into the audio SRAM given by "sram" (MT6983)
-  */
- struct mt8192_afe_data {
- 	unsigned int memif_enable_reg;
-@@ -143,7 +145,9 @@ struct mt8192_afe_data {
- 	bool has_audiosys_reset;
- 	bool has_infra_dcm;
- 	bool has_etdm;
-+	bool mtkaif_v4;
- 	bool own_regmap;
-+	bool vul12_sram;
+diff --git a/sound/soc/codecs/tfa9865.c b/sound/soc/codecs/tfa9865.c
+index ca1a458e6f65..d86ba7873d8a 100644
+--- a/sound/soc/codecs/tfa9865.c
++++ b/sound/soc/codecs/tfa9865.c
+@@ -64,6 +64,14 @@ struct tfa9865 {
+ 	bool unmuted;
  };
  
- struct mt8192_afe_private {
-@@ -166,6 +170,8 @@ struct mt8192_afe_private {
- 	int mtkaif_phase_cycle[4];
- 	int mtkaif_calibration_num_phase;
- 	int mtkaif_dmic;
-+	/* users of the MTKAIF v4 receiver, under the DAPM mutex */
-+	int mtkaif_v4_users;
- 	int mtkaif_dmic_ch34;
- 	int mtkaif_adda6_only;
- 
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index 89b6403311a6..f6f5c315b1f6 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -8,14 +8,17 @@
- 
- #include <linux/delay.h>
- #include <linux/dma-mapping.h>
-+#include <linux/genalloc.h>
- #include <linux/module.h>
- #include <linux/mfd/syscon.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-+#include <linux/of_platform.h>
- #include <linux/of_reserved_mem.h>
- #include <linux/pm_runtime.h>
- #include <linux/property.h>
- #include <linux/reset.h>
-+#include <linux/sizes.h>
- #include <sound/soc.h>
- 
- #include "../common/mtk-afe-fe-dai.h"
-@@ -1984,6 +1987,9 @@ static bool mt8192_is_volatile_reg(struct device *dev, unsigned int reg)
- 	case AFE_APLL1_TUNER_CFG:	/* [20:31] is monitor */
- 	case AFE_APLL2_TUNER_CFG:	/* [20:31] is monitor */
- 	case AFE_DAC_CON0:
-+	case AFE_AGENT_ON:
-+	case AFE_AGENT_ON_SET:
-+	case AFE_AGENT_ON_CLR:
- 	case AFE_IRQ_MCU_CON0:
- 	case AFE_IRQ_MCU_EN:
- 		return true;
-@@ -2201,6 +2207,15 @@ static int mt8192_afe_component_resume(struct snd_soc_component *component)
- 	return 0;
- }
- 
-+static const struct mt8192_afe_data mt6983_afe_data = {
-+	.memif_enable_reg = AFE_AGENT_ON,
-+	.max_register = AFE_AGENT_ON_CLR,
-+	.has_etdm = true,
-+	.mtkaif_v4 = true,
-+	.own_regmap = true,
-+	.vul12_sram = true,
++struct tfa9865_data {
++	const struct regmap_config *regmap_config;
++	const struct snd_soc_component_driver *component;
++	struct snd_soc_dai_driver *dai;
++	/* identifies the chip and brings it to its initial state */
++	int (*init)(struct tfa9865 *tfa9865, struct device *dev);
 +};
 +
- static const struct mt8192_afe_data mt8192_afe_data = {
- 	.memif_enable_reg = AFE_DAC_CON0,
- 	.max_register = AFE_MAX_REGISTER,
-@@ -2208,6 +2223,94 @@ static const struct mt8192_afe_data mt8192_afe_data = {
- 	.has_infra_dcm = true,
- };
+ /*
+  * The amplifier is enabled only while the output path is powered and the
+  * stream is unmuted. Enabling it before the I2S clocks run makes it pop.
+@@ -322,13 +330,53 @@ static int tfa9865_init(struct tfa9865 *tfa9865)
+ 	return regmap_set_bits(regmap, TFA9865_SYS_CTRL1, TFA9865_SYS_CTRL1_MANSCONF);
+ }
  
-+#define MT6983_VUL12_SRAM_BYTES	SZ_32K
-+
-+/*
-+ * The capture buffer comes from the SRAM pool for as long as the AFE is
-+ * bound: keep the SRAM device bound too.
-+ */
-+static int mt6983_afe_link_sram(struct device *dev)
++static int tfa9865_b0_setup(struct tfa9865 *tfa9865, struct device *dev)
 +{
-+	struct platform_device *sram_pdev;
-+	struct device_node *np;
-+	struct device_link *link;
-+
-+	np = of_parse_phandle(dev->of_node, "sram", 0);
-+	if (!np)
-+		return -EINVAL;
-+
-+	/* A pool in a partition of the SRAM node belongs to the SRAM device */
-+	sram_pdev = of_find_device_by_node(np);
-+	if (!sram_pdev) {
-+		struct device_node *parent = of_get_parent(np);
-+
-+		sram_pdev = of_find_device_by_node(parent);
-+		of_node_put(parent);
-+	}
-+	of_node_put(np);
-+	if (!sram_pdev)
-+		return -EPROBE_DEFER;
-+
-+	link = device_link_add(dev, &sram_pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
-+	put_device(&sram_pdev->dev);
-+	if (!link)
-+		return dev_err_probe(dev, -EINVAL, "Couldn't link to the SRAM\n");
-+
-+	if (!of_gen_pool_get(dev->of_node, "sram", 0))
-+		return -EPROBE_DEFER;
-+
-+	return 0;
-+}
-+
-+static int mt6983_afe_pcm_new(struct snd_soc_component *component,
-+			      struct snd_soc_pcm_runtime *rtd)
-+{
-+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-+	struct snd_pcm_substream *capture = rtd->pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream;
++	unsigned int val, devrev;
 +	int ret;
 +
-+	if (!capture || snd_soc_rtd_to_cpu(rtd, 0)->id != MT8192_MEMIF_VUL12)
-+		return mtk_afe_pcm_new(component, rtd);
++	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read revision number\n");
 +
-+	/*
-+	 * VUL12 needs audio SRAM until DDR capture is available. Use a fixed
-+	 * buffer so that it can't be reallocated, and refuse the DDR fallback
-+	 * of the SRAM allocator, which the memory interface can't use.
-+	 */
-+	ret = snd_pcm_set_fixed_buffer(capture, SNDRV_DMA_TYPE_DEV_IRAM, afe->dev,
-+				       MT6983_VUL12_SRAM_BYTES);
++	if (FIELD_GET(TFA9865_REVISIONNUMBER_FAM, val) != TFA9865_FAMILY ||
++	    FIELD_GET(TFA9865_REVISIONNUMBER_REV, val) != TFA9865_REVISION)
++		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
++
++	ret = regmap_read(tfa9865->regmap, TFA9865_DEVICE_INFO, &val);
 +	if (ret)
 +		return ret;
 +
-+	if (capture->dma_buffer.dev.type != SNDRV_DMA_TYPE_DEV_IRAM) {
-+		dev_err(afe->dev, "No audio SRAM for the VUL12 buffer\n");
-+		return -ENOMEM;
-+	}
++	/* Only the B0 init sequence is known */
++	devrev = FIELD_GET(TFA9865_DEVICE_INFO_DEVREV, val);
++	if (((devrev >> 2) & 0x3) != 1 || (devrev & 0xf0))
++		return dev_err_probe(dev, -ENODEV, "unsupported device revision %#x\n", devrev);
++
++	ret = tfa9865_init(tfa9865);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize\n");
 +
 +	return 0;
 +}
 +
-+/*
-+ * The common hw_params only clears the bytes in use, but mmap() exposes the
-+ * whole pages of the SRAM buffer, which other SRAM users may have written.
-+ */
-+static int mt6983_afe_hw_params(struct snd_soc_component *component,
-+				struct snd_pcm_substream *substream,
-+				struct snd_pcm_hw_params *params)
-+{
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	struct snd_dma_buffer *dmab = snd_pcm_get_dma_buf(substream);
++static const struct tfa9865_data tfa9865_data = {
++	.regmap_config = &tfa9865_regmap,
++	.component = &tfa9865_component,
++	.dai = &tfa9865_dai,
++	.init = tfa9865_b0_setup,
++};
 +
-+	/* A back end shares the buffer of a front end, which may be running */
-+	if (rtd->dai_link->no_pcm)
-+		return 0;
-+
-+	if (dmab && dmab->dev.type == SNDRV_DMA_TYPE_DEV_IRAM)
-+		memset_io((void __force __iomem *)dmab->area, 0, dmab->bytes);
-+
-+	return 0;
-+}
-+
- static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ static int tfa9865_i2c_probe(struct i2c_client *i2c)
  {
- 	struct mtk_base_afe *afe;
-@@ -2238,6 +2341,13 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	struct device *dev = &i2c->dev;
++	const struct tfa9865_data *data;
+ 	struct tfa9865 *tfa9865;
+-	unsigned int val, devrev;
+ 	int ret;
  
- 	afe->dev = dev;
- 
-+	/* Check the SRAM pool before any hardware set up, as it may defer */
-+	if (afe_priv->data->vul12_sram && of_property_present(dev->of_node, "sram")) {
-+		ret = mt6983_afe_link_sram(dev);
-+		if (ret)
-+			return ret;
-+	}
++	data = i2c_get_match_data(i2c);
++	if (!data)
++		return -ENODEV;
 +
- 	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
-@@ -2409,6 +2519,11 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 	platform->suspend = mtk_afe_suspend;
- 	platform->resume = mt8192_afe_component_resume;
+ 	tfa9865 = devm_kzalloc(dev, sizeof(*tfa9865), GFP_KERNEL);
+ 	if (!tfa9865)
+ 		return -ENOMEM;
+@@ -353,46 +401,36 @@ static int tfa9865_i2c_probe(struct i2c_client *i2c)
+ 		usleep_range(1000, 2000);
+ 	}
  
-+	if (afe_priv->data->vul12_sram && of_property_present(dev->of_node, "sram")) {
-+		platform->pcm_new = mt6983_afe_pcm_new;
-+		platform->hw_params = mt6983_afe_hw_params;
-+	}
-+
- 	/* register platform */
- 	ret = devm_snd_soc_register_component(dev,
- 					      platform,
-@@ -2427,6 +2542,7 @@ static void mt8192_afe_pcm_dev_remove(struct platform_device *pdev)
+-	tfa9865->regmap = devm_regmap_init_i2c(i2c, &tfa9865_regmap);
++	tfa9865->regmap = devm_regmap_init_i2c(i2c, data->regmap_config);
+ 	if (IS_ERR(tfa9865->regmap))
+ 		return PTR_ERR(tfa9865->regmap);
+ 
+-	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to read revision number\n");
+-
+-	if (FIELD_GET(TFA9865_REVISIONNUMBER_FAM, val) != TFA9865_FAMILY ||
+-	    FIELD_GET(TFA9865_REVISIONNUMBER_REV, val) != TFA9865_REVISION)
+-		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
+-
+-	ret = regmap_read(tfa9865->regmap, TFA9865_DEVICE_INFO, &val);
++	ret = data->init(tfa9865, dev);
+ 	if (ret)
+ 		return ret;
+ 
+-	/* Only the B0 init sequence is known */
+-	devrev = FIELD_GET(TFA9865_DEVICE_INFO_DEVREV, val);
+-	if (((devrev >> 2) & 0x3) != 1 || (devrev & 0xf0))
+-		return dev_err_probe(dev, -ENODEV, "unsupported device revision %#x\n", devrev);
+-
+-	ret = tfa9865_init(tfa9865);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to initialize\n");
+-
+-	return devm_snd_soc_register_component(dev, &tfa9865_component, &tfa9865_dai, 1);
++	return devm_snd_soc_register_component(dev, data->component, data->dai, 1);
  }
  
- static const struct of_device_id mt8192_afe_pcm_dt_match[] = {
-+	{ .compatible = "mediatek,mt6983-audio", .data = &mt6983_afe_data },
- 	{ .compatible = "mediatek,mt8192-audio", .data = &mt8192_afe_data },
- 	{},
+ static const struct of_device_id tfa9865_of_match[] = {
+-	{ .compatible = "nxp,tfa9865" },
++	{ .compatible = "nxp,tfa9865", .data = &tfa9865_data },
+ 	{ }
  };
-diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-adda.c b/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
-index d4074e9142b5..e85026701ed0 100644
---- a/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
-@@ -38,6 +38,14 @@ enum {
+ MODULE_DEVICE_TABLE(of, tfa9865_of_match);
  
- #define SDM_AUTO_RESET_THRESHOLD 0x190000
- 
-+#define MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0		0x07c4
-+#define MT6983_MTKAIF_RX_ADDA_EN			BIT(9)
-+#define MT6983_MTKAIF_RX_PROTOCOL3		BIT(11)
-+#define MT6983_MTKAIF_RX_48KHZ			(5 << 4)
-+#define MT6983_MTKAIF_RX_FOUR_CHANNELS		BIT(1)
-+#define MT6983_MTKAIF_RX_EN			BIT(0)
-+#define MT6983_MTKAIF_MISO1_SYNC_DISABLE		BIT(15)
++static const struct i2c_device_id tfa9865_i2c_id[] = {
++	{ .name = "tfa9865", .driver_data = (kernel_ulong_t)&tfa9865_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, tfa9865_i2c_id);
 +
- /* dai component */
- static const struct snd_kcontrol_new mtk_adda_dl_ch1_mix[] = {
- 	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN3, I_DL1_CH1, 1, 0),
-@@ -226,8 +234,8 @@ static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
- 		if (ret)
- 			return ret;
+ static struct i2c_driver tfa9865_i2c_driver = {
+ 	.driver = {
+ 		.name = "tfa9865",
+ 		.of_match_table = tfa9865_of_match,
+ 	},
+ 	.probe = tfa9865_i2c_probe,
++	.id_table = tfa9865_i2c_id,
+ };
+ module_i2c_driver(tfa9865_i2c_driver);
  
--		/* update setting to dmic */
--		if (mtkaif_dmic) {
-+		/* update setting to dmic, the MTKAIF v4 receiver has no such mode */
-+		if (mtkaif_dmic && !afe_priv->data->mtkaif_v4) {
- 			/* mtkaif_rxif_data_mode = 1, dmic */
- 			regmap_update_bits(afe->regmap, AFE_ADDA_MTKAIF_RX_CFG0,
- 					   0x1, 0x1);
-@@ -271,8 +279,8 @@ static int mtk_adda_ch34_ul_event(struct snd_soc_dapm_widget *w,
- 		if (ret)
- 			return ret;
- 
--		/* update setting to dmic */
--		if (mtkaif_dmic) {
-+		/* update setting to dmic, the MTKAIF v4 receiver has no such mode */
-+		if (mtkaif_dmic && !afe_priv->data->mtkaif_v4) {
- 			/* mtkaif_rxif_data_mode = 1, dmic */
- 			regmap_update_bits(afe->regmap,
- 					   AFE_ADDA6_MTKAIF_RX_CFG0,
-@@ -330,6 +338,8 @@ static int mtk_adda_pad_top_event(struct snd_soc_dapm_widget *w,
- 
- 	switch (event) {
- 	case SND_SOC_DAPM_PRE_PMU:
-+		if (afe_priv->data->mtkaif_v4)
-+			return regmap_write(afe->regmap, AFE_AUD_PAD_TOP, 0xb8);
- 		if (afe_priv->mtkaif_protocol == MTKAIF_PROTOCOL_2_CLK_P2)
- 			regmap_write(afe->regmap, AFE_AUD_PAD_TOP, 0x38);
- 		else
-@@ -352,6 +362,36 @@ static int mtk_adda_mtkaif_cfg_event(struct snd_soc_dapm_widget *w,
- 	int delay_data;
- 	int delay_cycle;
- 
-+	/*
-+	 * Both MTKAIF config widgets share the single MTKAIF v4 receiver, which
-+	 * runs while either of them is in use.
-+	 */
-+	if (afe_priv->data->mtkaif_v4) {
-+		unsigned int rx = MT6983_MTKAIF_RX_ADDA_EN | MT6983_MTKAIF_RX_PROTOCOL3 |
-+				  MT6983_MTKAIF_RX_48KHZ | MT6983_MTKAIF_RX_FOUR_CHANNELS |
-+				  MT6983_MTKAIF_RX_EN;
-+		int ret;
-+
-+		switch (event) {
-+		case SND_SOC_DAPM_PRE_PMU:
-+			if (afe_priv->mtkaif_v4_users++)
-+				return 0;
-+			/* Only the first data line is used: don't sync on the second */
-+			ret = regmap_set_bits(afe->regmap, AFE_ADDA_MTKAIF_SYNCWORD_CFG,
-+					      MT6983_MTKAIF_MISO1_SYNC_DISABLE);
-+			if (ret)
-+				return ret;
-+			return regmap_write(afe->regmap, MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0, rx);
-+		case SND_SOC_DAPM_POST_PMD:
-+			if (--afe_priv->mtkaif_v4_users)
-+				return 0;
-+			return regmap_clear_bits(afe->regmap, MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0,
-+						 MT6983_MTKAIF_RX_EN);
-+		default:
-+			return 0;
-+		}
-+	}
-+
- 	switch (event) {
- 	case SND_SOC_DAPM_PRE_PMU:
- 		if (afe_priv->mtkaif_protocol == MTKAIF_PROTOCOL_2_CLK_P2) {
-@@ -896,11 +936,11 @@ static const struct snd_soc_dapm_widget mtk_dai_adda_widgets[] = {
- 	SND_SOC_DAPM_SUPPLY_S("ADDA_MTKAIF_CFG", SUPPLY_SEQ_ADDA_MTKAIF_CFG,
- 			      SND_SOC_NOPM, 0, 0,
- 			      mtk_adda_mtkaif_cfg_event,
--			      SND_SOC_DAPM_PRE_PMU),
-+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
- 	SND_SOC_DAPM_SUPPLY_S("ADDA6_MTKAIF_CFG", SUPPLY_SEQ_ADDA6_MTKAIF_CFG,
- 			      SND_SOC_NOPM, 0, 0,
- 			      mtk_adda_mtkaif_cfg_event,
--			      SND_SOC_DAPM_PRE_PMU),
-+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
- 
- 	SND_SOC_DAPM_SUPPLY_S("AP_DMIC_EN", SUPPLY_SEQ_ADDA_AP_DMIC,
- 			      AFE_ADDA_UL_SRC_CON0,
-@@ -1084,9 +1124,18 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
- 				  struct snd_soc_dai *dai)
- {
- 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-+	struct mt8192_afe_private *afe_priv = afe->platform_priv;
- 	unsigned int rate = params_rate(params);
- 	int id = dai->id;
- 
-+	/* The MTKAIF v4 receiver is set up for 48 kHz */
-+	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
-+	    (id == MT8192_DAI_ADDA || id == MT8192_DAI_ADDA_CH34) &&
-+	    afe_priv->data->mtkaif_v4 && rate != 48000) {
-+		dev_err(afe->dev, "Unsupported MTKAIF v4 capture rate %u\n", rate);
-+		return -EINVAL;
-+	}
-+
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
- 		unsigned int dl_src2_con0 = 0;
- 		unsigned int dl_src2_con1 = 0;
-@@ -1217,10 +1266,11 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
- 					   0x0 << 0);
- 
- 			/* mtkaif_rxif_data_mode = 0, amic */
--			regmap_update_bits(afe->regmap,
--					   AFE_ADDA_MTKAIF_RX_CFG0,
--					   0x1 << 0,
--					   0x0 << 0);
-+			if (!afe_priv->data->mtkaif_v4)
-+				regmap_update_bits(afe->regmap,
-+						   AFE_ADDA_MTKAIF_RX_CFG0,
-+						   0x1 << 0,
-+						   0x0 << 0);
- 			break;
- 		case MT8192_DAI_ADDA_CH34:
- 		case MT8192_DAI_AP_DMIC_CH34:
-@@ -1246,10 +1296,11 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
- 					   0x0 << 0);
- 
- 			/* mtkaif_rxif_data_mode = 0, amic */
--			regmap_update_bits(afe->regmap,
--					   AFE_ADDA6_MTKAIF_RX_CFG0,
--					   0x1 << 0,
--					   0x0 << 0);
-+			if (!afe_priv->data->mtkaif_v4)
-+				regmap_update_bits(afe->regmap,
-+						   AFE_ADDA6_MTKAIF_RX_CFG0,
-+						   0x1 << 0,
-+						   0x0 << 0);
- 			break;
- 		default:
- 			break;
-diff --git a/sound/soc/mediatek/mt8192/mt8192-reg.h b/sound/soc/mediatek/mt8192/mt8192-reg.h
-index ff0b78296da9..ac57b6b4cd3d 100644
---- a/sound/soc/mediatek/mt8192/mt8192-reg.h
-+++ b/sound/soc/mediatek/mt8192/mt8192-reg.h
-@@ -3127,6 +3127,10 @@ enum {
- #define AFE_MAX_REGISTER AFE_SECURE_MASK_TINY_CONN7
- 
- /* MT6983 */
-+#define AFE_AGENT_ON                                   0x1b00
-+#define AFE_AGENT_ON_SET                               0x1b04
-+#define AFE_AGENT_ON_CLR                               0x1b08
-+
- #define AFE_CONN62                                     0x1410
- #define AFE_CONN63                                     0x1414
- #define AFE_CONN64                                     0x1418
 
 -- 
 2.56.1
