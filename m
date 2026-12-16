@@ -2,71 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5493C606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:15:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925FF606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MUuKBEJJ;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JegbCqLi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=18+w0DeY;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oS5c7UBT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=pyEoV16Jjzxvfmb4ckOQSH4h86Z2HZ56DBwLFHAjsHY=; b=MUuKBEJJsSjJpM+B9pVFK6lvSV
-	riyZBlVBEiCbRc3cuix/t46w5+0icAG3yty9O/ZMBhQe0vkUvdTlh3UZbuwh5N3j9TXM4MRUVaV0g
-	NXGZeBk33J4eq9XXJvqtoduKNC3vSLtj6Wq3LSMM53/bbBALBt/M7qPy1wRIYl0oflOwvbZD6/x3N
-	HGztGDxqNIl1yawD2+pXeAG1GZsGIOSOxn1809IiWIvqGnEgHNLeaxxNWfH6OKzbbDwRkLO+X6Ewh
-	tZm8gXPc5MZV1KQycjIs29UPonY0LqydMjJRLEyKDq8VqV4TqgWVrgOZSYyh/SY1Bj+9BW6q2auyO
-	3MdnvGIQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=; b=18+w0DeYwtDbaf
+	aJkAh4m21V7HifLMZFmCyx/0XikNTkKAk5imNySA9kRDv9KsuaV9ALuB86xp4M9ylkGeULYekxor8
+	TUDkG+tfPhH1P4AiF7h7PUPYd1b/hWSLNb4TUk/j6OnY7fpSK039Xsy4pBbsr8/JOJw9LGS//T6NH
+	8isjb96xs0MJEclM9fJ5rRoFZpqlAudZ4MW/hBYty/z1LR5tjule0fAzmiy4TugcUcJOshi4T2Zkv
+	vwgq0zxMhMhVctcLDm2FpJZ23g3Cn0vFUExOkT+hNZd06RTZNu+T6sJ6bWDCztwqWmVZ6mox4yqIq
+	WDuXoOn79BnCpjKb+bdw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwLM-0000000FCtJ-2H3G;
-	Wed, 16 Dec 2026 21:15:26 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwLA-0000000FCoe-09tL
+	id 1xdwMj-0000000FD7Q-2AAR;
+	Wed, 16 Dec 2026 21:16:49 +0000
+Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdwMg-0000000FD6i-2tAq
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 21:15:13 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2F9AB1762
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 13:15:07 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9E9973F632
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 13:15:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797455709; bh=/Xana0WRe5uUFagIYHqi0g4XXiByjCvTim3p2qGJiCk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=JegbCqLi8JoXy29k6h50DNsV8FZn6Li/Kd1XWIvUlEoCRtFBf8tCMnECeW6DWyRUq
-	 hHZ3et0P7wYt4b9L+3NeJvYBHCg1Dxpym419+95UQkQGPmZgj1lKKaby50n9bcll5B
-	 U/e4ceUWyYNuS7SXHLqJ3A5GLtE55Uz8VlgjaVWU=
-Date: Wed, 16 Dec 2026 21:14:50 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v5 4/5] drm/panthor: Add CIX Sky1 compatible
-Message-ID: <ayL_Snv46D5WCqrz@e142607>
-References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
- <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
+	Wed, 16 Dec 2026 21:16:48 +0000
+Received: by mail-ed1-x52f.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso19772a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 13:16:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797455805; x=1798060605; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
+        b=oS5c7UBTRx5iozJUBBze4B7sfCkD33/RPU9/ReDPCZjMN8qT3c+iQobQMOKBOy+mJn
+         BX1wBP519vb2G/Uv+NOohVBb7ma2J/Pxj4YdMjEYrsd0ZWKH4k/xllqfvocE2RxPwFH+
+         OPQTUig8g/CsUHf/kdmyj9vEYb96OVhILvPzBg4i+LLaVgiioxBb49GHD3cUjyOS6Jas
+         irljWU5XNA72jZo59HOgNtJyCWSDYqXvXr2/UHjOA5rFw2hxaCARsIamw5kSlo/Ikek/
+         b/tLFVptqS7NdUJvr8VAdsAX2VVEzsiuYgSEKBmdBVJJhYYG8otULAQnl0EsFD8K1fR8
+         +0/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797455805; x=1798060605;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
+        b=SEMyqW+2mDnTeES45HTxr4bllNEzD/qF3l/T0uhCrMqL1CV52Rpubp8nqmtXwDyML2
+         d4yJHDx9geY/UE5XeNRFaoHQr3T4MctWo1mDYqwVSTowgfNR/C3087zTdQ31kchHD6Ez
+         hgnQWtNLdtaRwoD1NqZ13Sk/Hi/qg12st790wviQDunl49gdwrzcm6PmAupagVxF9NOW
+         m4kSjMyIDAG3nx82lsNvSTaMLa2MxtRHEYz33ltcBptei0XkizGnezfuqaUVWOHPma3/
+         wVR1wlpwZi+JC9/7a542OV1HTpoiwC+/8h8mN7wSRBVJotGJR/POveX4FzgVlB/zMnwz
+         s4Mw==
+X-Forwarded-Encrypted: i=1; AL+hErHORk/JRumCzuir2Nv5iYcgq1um00nbax5lB35Dfe0FCIBtkvpjWu8th/VUNEOvLPS52MjNsK5v6ts/g8e6cIhM@lists.infradead.org
+X-Gm-Message-State: AB4q+uGNirpT+cWoAwuu862r2gE8xVDfc3NlsWz4LBHEzZnnXMuR9E8S
+	AEhfcyVjRmXbNBkayqeYX8ZJnVwQzqWlqJ8VpBMEMYWm5SXJN9KdklSi
+X-Gm-Gg: AZFdTZdd/8EzcLBzCWTypxWQw38sjwXw4UoYCTGIzLwiuhkM3fIaC/OAI1ak3okvbAq
+	7hGs/6vXuq2cyAYEhWs2kfhloT8y4INIbjuve6kZ4qSFBm0V2M4URAOt20kSHEgLSHXjGySuD5n
+	wQORg9BOgbcO4Ron9fSYTCquDTO2MvxKRHwNxc8/yjU3KwGitmNvCbJFzPUmyUrEZFo27s7exT+
+	AVkcEo5oJnb0V/QchRnt1ryd7dOXhWgsxRxIzkGnscJeeREIt1q8zVxq8WK3bz0IHlNCwlJDu69
+	cnmvNM0oTznmJRyjnF6+z7T0dtcbgRwgE0d8rZJQ6a/SJ6Lbl5HRhbChTBCvLbrOZueJrEJ3NwO
+	WXtbsK6rlV5HR3RkOursVAKSfqqp3ATkvW5OQVHY/nrEmXzb72uXws4+CyxOKny+GIVEg+xnoEB
+	svxPI8aowlUXP264+yTdid+Aj8qdUA06+W3/RsEiGUVPeey7GnQA7nFbkhkdCbOyAO5ft6N2g1n
+	39C7IGWk8jLVX+OGzwugJCTi5C+H5x0D0xi/oosQql8CtRzmK6ay3wk1SepMo9bxzSPFlRYA5qO
+	gAhhcm0un1aJRWmO+HgPSRliqMuyoCQobqMthGZcUQpBTC7b
+X-Received: by 2002:a05:6402:1ed5:b0:6c8:7f3a:5a09 with SMTP id 4fb4d7f45d1cf-6c95e0c462dmr2609217a12.1.1797455804448;
+        Wed, 16 Dec 2026 13:16:44 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650fc9sm2297661a12.11.2026.12.16.13.16.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:16:43 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Jie Feng <hjf3108@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	arend.vanspriel@broadcom.com,
+	zajec5@gmail.com,
+	johannes@sipsolutions.net,
+	ulfh@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	florian.fainelli@broadcom.com,
+	william.zhang@broadcom.com,
+	anand.gore@broadcom.com,
+	kursad.oney@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
+Date: Wed, 16 Dec 2026 22:16:39 +0100
+Message-ID: <20261216211639.224928-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_131512_225726_F417CA74 
-X-CRM114-Status: GOOD (  18.06  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261216_131646_762934_E9734BA7 
+X-CRM114-Status: GOOD (  12.29  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,71 +118,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 08:32:25PM +0800, Cunyuan Liu wrote:
-> Add a match entry and SoC data for the Mali GPU on CIX Sky1 using the
-> cix,sky1-mali compatible string.
-> 
-> Set devfreq_disabled because Sky1 SCMI firmware performance levels also
-> encode shader-core counts and are not mapped to Panthor OPPs yet.
-> 
-> Set sysc_alloc_disabled because devices on the Sky1 MMHUB bus cannot
-> access the system-level cache, so GPU accesses must not allocate into
-> the system-level cache while keeping GPU L2 caching.
-> 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Hi Jie,
 
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+On Tue, 15 Dec 2026 23:25:49 -0800, Jie Feng wrote:
+> Doesn't make sense to have two people send it. You can add my
+> signed-off-by for the patches I put on openwrt.
 
-Best regards,
-Liviu
+Thanks. Then I keep sending the bcma series (v2 is [1]). In v3 I add
 
-> ---
->  drivers/gpu/drm/panthor/panthor_drv.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index 94320799d5d7..882a7ec51d94 100644
-> --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -1877,6 +1877,11 @@ static struct attribute *panthor_attrs[] = {
->  
->  ATTRIBUTE_GROUPS(panthor);
->  
-> +static const struct panthor_soc_data soc_data_cix_sky1 = {
-> +	.devfreq_disabled = true,
-> +	.sysc_alloc_disabled = true,
-> +};
-> +
->  static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
->  	.asn_hash_enable = true,
->  	.asn_hash = { 0xb, 0xe, 0x0, },
-> @@ -1887,6 +1892,7 @@ static const struct panthor_soc_data soc_data_gen5_am = {
->  };
->  
->  static const struct of_device_id dt_match[] = {
-> +	{ .compatible = "cix,sky1-mali", .data = &soc_data_cix_sky1, },
->  	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
->  	{ .compatible = "rockchip,rk3588-mali" },
->  	{ .compatible = "arm,mali-valhall-csf" },
-> -- 
-> 2.53.0
-> 
+  Co-developed-by: Ho Jie Feng <hjf3108@gmail.com>
+  Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+to the patches that overlap with yours on OpenWrt:
+
+  01 dt-bindings: bus: Convert brcm,bus-axi to DT schema
+  02 dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
+  04 bcma: Translate core addresses through the bus ranges
+  05 bcma: scan: Fix core revisions of 128 and above
+  06 bcma: scan: Skip cores with slave port at address 0
+
+If you want to be the author of one of them instead, tell me.
+
+Could you test v3 on your RT-AX55? A Tested-by from a second board
+would help, I only have the RT-AX56U.
+
+One open point is the compatible: you use brcm,bcm6755-wlan-bus-axi, I
+use brcm,bcm47622-wlan-axi, like the bcm47622.dtsi. I keep bcm47622
+unless the DT maintainers want it different. Is this fine for you?
+
+[1] https://lore.kernel.org/all/20261215223908.177979-1-wafgo01@gmail.com/
+
+Thanks,
+Wadim
 
