@@ -2,82 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40CD606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 12:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BFA6606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 12:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w0RkizHi;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tJy9KcYN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KO0kmqBq;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDLGNR/r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Date:Subject:Cc:To:From:Message-ID:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xKBM2KgGE6f4XyBKbEknfPSJ5/xkH7/nAL27Y7eZROI=; b=w0RkizHiAZ5Low
-	dBqnDZbUX9+B4v2FtKf3X3gmg6obzHcX761kZQbHr6VFhrOUfK5q5FAjTsGXb00CqUASbUXTFnADL
-	wLNBzSmsDhPPOWFBxSnG8SyL79Xf5INss1NmJlonVVft1H8YksehwbCj2jDbGMJ+lyJH6l/cIHxJe
-	U4Cf79hDSwQde30G8yNRMRd0E4qWKMqbA/YzOjgRNxV/kkODwlMql6am0ksx1qQzf7WXdmNn+99A1
-	tyVEtrrzljKSBgPunC8J1NNV7QJJon3co7fouunf6oCpWFo7fqkSScSjmn+A00OlM6GD+hqg7s5gC
-	SG2NQ1tQknA5M9jmHb2w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=xkFNfqgjdiJ4OAUAa3TvSk7USYYYdYgeP1OjKiCKzFY=; b=KO0kmqBqydUkEhFniGPcHeDx6e
+	nUqOacTpQB+CsMhqRn5xe8M8SI2sXmxNMSizdQ6vAr6TY7vTnFoofR/U1D5M6GjZCSItasow/kqWk
+	WZVxFaVmF1syaqjlEhOb2k3hnFer/mmUBXyJqu3BIHW0BoHGXvqYh95kouK4WumB2wC44NTwj/cfs
+	S98l0q07LMZpfJEo1PM0n6wu2+UsV2cpuSdUGTgNtiJ0sFPnEexFdSvaJCXEMA/0Eue/XBIi5wiSx
+	AjzD8FobigyuG5DuRmlM1Jy2+urmSQNQQfM95NKBh5n/sqDkDz89r+q1P4/L9Ze0accZyKY3bbfHz
+	Ia8DWETQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoQl-0000000Dl0s-1ryj;
-	Wed, 16 Dec 2026 12:48:27 +0000
-Received: from out203-205-221-209.mail.qq.com ([203.205.221.209])
+	id 1xdoUt-0000000Dmgt-234P;
+	Wed, 16 Dec 2026 12:52:43 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoQg-0000000Dkz6-10Be
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 12:48:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797425287; bh=xKBM2KgGE6f4XyBKbEknfPSJ5/xkH7/nAL27Y7eZROI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tJy9KcYNtNSFrM+XfQu0zSt/H8nBCnXyp/e9xvxzJjVh5CsBnXaYGrq2B5yYnZwXD
-	 ZfhGzBm7iQJH5FQovUw7SetkVdgyVIsy1nGLGkdm26tTzimUGaqv5ShWzpGO6/yi8V
-	 F+rIpbO8RpoVc1Lhz317Lw5+qNUcy3ql7vM0NhFs=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id BF992EC4; Wed, 16 Dec 2026 20:47:57 +0800
-X-QQ-mid: xmsmtpt1797425277tmynyl6jx
-Message-ID: <tencent_EBBAB7EA3A557808D5C3CBA1FDB56C9E460A@qq.com>
-X-QQ-XMAILINFO: N713tC6a8Mgm6cPxdhTa+gHXLybM9Qtoz+KSIdxlZwMzB6DZ4L0v3rDcVsmTSh
-	 xi4LR2QvAY4hjavevWGZ5eAqrt62pW64eie6dpbuX24J8tthGfqNTEQ5rTWdWppl5uCLT/G5JL06
-	 Avw5aPmLeSXbvJzJlOJc+ISX0r9WR7U16BprtTP1zUcDDAz49j9dO6Fcu12EjvDOcbq5eaG/StMx
-	 r3YapZkWYqweAwSRxdOv9mcS/7dhMKVhcp7GCEox4992BJ0hfoUDZJj3Wfx2D9Kf2s7dfYyP5/ma
-	 sLrfdUyPiHUctmPgcbZZF0AGSvgtJLROuHNzd+J/ImXcsXlLrJVKUxlY1bxwdEbSDTPKnpf7UiWk
-	 QxFelbZPWJjjG6a13j+AFGyPe/dgi5FsgX5wPDjNQEih/jiO9HochWJfbi4LelOtYhD0ImruB9Pf
-	 IWFiTAEKjI0hic/yU5BxkxD2WpkZCYtjX1x+upiGPZM95FgQciJRUF1rJkSiAZcwPNtugwnC3Eah
-	 dTPkUMmO/D5MMfz1IJ4llyPwgNSC2U1P3bcBhjI36OknuNVlz49nZuUa2j5joirFIYtyuugMpWbu
-	 eD3/Y4JRlSUWxfHDDQY+cg2cKygs8GDb5158OIrqoJ7z0cipmqh560JqAY6nkMEyw32YFki4uxOP
-	 Q5LaNtKDJL5p6ohIlj78PYjEuZnIl0FmlBGlP1QjexNnTkgahLa5B9a4x8dLfWcNBtMDeg6ji8PR
-	 v4R2AGJuVzwyWElu7zROmekxNRfGSmaxR/8LW7d/w6umUC/MtbEoqQddjWbPd7+FQPqSl/sMCT3G
-	 suEbGNHF3qDtr+vN9fl+QF+zgnumdKsYrLXKOjEqsrftH53+CEWcksvnrxLRUyAu0cfTQUoSgUWj
-	 e48a/+0wgXhY4SB5ThBixZV3uWHrSgFQuZE1yweQ4huKtwhDcc1YD5MvkOQJzQNnXHRdGw8h1z0y
-	 7J2VmlI5oqFKkc0IezuXPlJ01PV3IvzJtOE5Ty34h6fXVnKlFH8hBlYDQn7RVsGgM3iLCSZl9Ou3
-	 2S84t+DuU+/rfSblrBMbXqVyZYHRyUDxZ/vCgtSNG+cn03mPRMwmnH4VPn99M=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Jingyi Sun <1045704958@qq.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	bcm-kernel-feedback-list@broadcom.com,
-	linux-pwm@vger.kernel.org,
+	id 1xdoUs-0000000Dmgi-2fmt;
+	Wed, 16 Dec 2026 12:52:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 526C8440A9;
+	Wed, 16 Dec 2026 12:52:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C1A1F00936;
+	Wed, 16 Dec 2026 12:52:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797425562;
+	bh=xkFNfqgjdiJ4OAUAa3TvSk7USYYYdYgeP1OjKiCKzFY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nDLGNR/rRxUY6ew9rKDOPmrFKXkgYscZbjJiNw+XOWxYa733X15C1VjCElXP8wmqw
+	 TwcMHNoPwe7ZTlRp9LGsJf2iYcMw2ozS0PAsrykbkAlltv4MjT+Cliu3Lh976eD+YB
+	 2T6vA7VKtbTCXtj/htHfS8lYBAwRJvHJRUPjAYdc=
+Date: Wed, 16 Dec 2026 11:03:54 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
+	Raul E Rangel <rrangel@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ferry Toth <ftoth@exalondelft.nl>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing prescale factor
-Date: Wed, 16 Dec 2026 20:47:56 +0800
-X-OQ-MSGID: <20261216124756.1110-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261213041123.29782-1-1045704958@qq.com>
-References: <20261213041123.29782-1-1045704958@qq.com>
+	linux-mediatek@lists.infradead.org,
+	Tony Lindgren <tony@atomide.com>,
+	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	John Keeping <jkeeping@inmusicbrands.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
+ DMA handling
+Message-ID: <2026121609-stinging-audio-9594@gregkh>
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_044822_605915_3177603E 
-X-CRM114-Status: UNSURE (   6.48  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJPtwzHK0gRStfQ@ashevche-desk.local>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,28 +83,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Uwe,
+On Wed, Dec 16, 2026 at 10:45:43AM +0200, Andy Shevchenko wrote:
+> On Tue, Dec 15, 2026 at 07:26:37PM -0700, James Hilliard wrote:
+> > This series combines eight previously posted 8250 submissions and
+> > applies directly to tty-next.
+> > 
+> > Patches 1-5 prevent a reused port from calling the previous driver's
+> > divisor or RX trigger handlers and fix baud rate changes on busy
+> > DesignWare UARTs.
+> > 
+> > Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
+> > account for dropped input and fall back to PIO if DMA setup fails.
+> > 
+> > Patches 9-10 program the Renesas RZ/N1 UART with the length of the
+> > current DMA block, including when the transmit buffer wraps.
+> > 
+> > Patch 11 accounts for completed transfers and stops DMA callbacks
+> > from restarting a closing port. Patch 12 lets serial core shut down
+> > OMAP ports on removal so shutdown cannot race the first open.
+> > 
+> > Patches 13-15 keep software RS-485 direction changes in sync with
+> > the transmitter across timer expiry, DMA flushes and live changes
+> > to the port configuration.
+> > 
+> > Patch 16 blocks late TX starts during shutdown, honors the RS-485
+> > post-send delay and releases the transmit runtime PM reference.
+> 
+> It's already like 20 versions of this series and still counting...
+> You need to do something on your side to make sure one of them is
+> kinda stable. Before doing that there is no sense even look into
+> them.
+> 
+> FWIW, last 5+ version of the series I just dropped from my mailbox
+> without even looking into them (and yes, I was right to expect more
+> to come).
 
-Thanks for the review!
+Yeah, frankly I'm just ignoring these as it seems like nothing is being
+tested locally and they are using us for a CI service for some reason.
+Perhaps a LLM gone rogue?
 
-To be completely transparent: this was found by a cross-architecture
-static analyzer we are developing for 32-bit vs 64-bit integer width
-issues, followed by manual code inspection. I don't have access to
-Broadcom iProc hardware to test larger changes to iproc_pwmc_apply().
+{sigh}
 
-Given that, I agree it's safer not to touch the other overflow/refactor
-items without hardware to test. Please feel free to apply this minimal
-fix and track the remaining issues on your todo list.
-
-Best regards,
-Jingyi
-
+greg k-h
 
