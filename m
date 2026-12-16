@@ -2,68 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C77606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:56:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9DD606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:56:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d7gyBbTz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5G1XSm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u2EJmVmF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKi08qzB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=P6bPhe+mffMf7dFHiEZ7NphowxkIOGZwM85wXF7ffHs=; b=d7gyBbTzAP3Emo
-	LQJySDJJUw/HPVsbnYl5+PfgUsWnlQCBj56UYM9Quc/0NDVejGKMRpJnj9y1a7htYV6AEhnuSapa/
-	mtKYuy4FlDUv88O78J+IsKj5awjWE4jKGTyWR8WYZCcAsXphZaIhxEqeJobAPATjVjlZYfxUs7cAn
-	e58v8VkpSEC19GL11TIDVkeL2WAguIeAXekPc7e+UUnYjDxUcK02+2mLgr+QyOjpvAbsMOBCk3Xso
-	Qy1S/PBe3D0kuEN323eYQ1t0vefKX0mOCUVD/AqcESJYY+tFxyKdKKPdm9I3kQiDOvtuJ1qGaDy9t
-	DOFV59GHSTePfDRmdLOQ==;
+	List-Owner; bh=tjGOo7uCkP9+Uuxk0RNfLoV20Uwy+wcwWoUQgiEDtQM=; b=u2EJmVmFLAztcp
+	BoyOtYSsREg/Iz/S6IX/kz/1nsfV47vGAkZPCVQnJzNpwvOM1IST/qhZyWlhxqAV7qZHC3Kc7KC3g
+	HscvtiWvKH9Uggp+dopDPiOEs38jMNyEGxjXSsP+CtqvVVlTj1We2TCysfXBXkJlgJ2BJcz9n+2r0
+	HqkrCdL1c0P+jyokl/pVRxcW6kYIKsLGtog0MJT2ytUbc2Q4FKKsCud+8YzAYaWOmlvPgHlhxLLm2
+	7NNz87C71Ds4GBvcyPI21oul+AGBL2m7CWmJuwtowbFCDjaNihUM5zbBhJVWnveAIQi09elo5aXxM
+	GWGncSKSjaHLtBFy6NSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduAF-0000000Ep0D-09E7;
-	Wed, 16 Dec 2026 18:55:47 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xduBJ-0000000EpPz-21Yf;
+	Wed, 16 Dec 2026 18:56:53 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduAE-0000000Eoyx-0D9Z
+	id 1xduAE-0000000EozK-1OGj
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 16 Dec 2026 18:55:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7EDDD6239B;
-	Wed, 16 Dec 2026 18:55:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A3CC1F01569;
+	by sea.source.kernel.org (Postfix) with ESMTP id 07C4C46A8E;
+	Wed, 16 Dec 2026 18:55:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A53761F01562;
 	Wed, 16 Dec 2026 18:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797447345;
-	bh=P6bPhe+mffMf7dFHiEZ7NphowxkIOGZwM85wXF7ffHs=;
+	bh=tjGOo7uCkP9+Uuxk0RNfLoV20Uwy+wcwWoUQgiEDtQM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jw5G1XSmXbls4sDWewUw7MggbQKqpljRvyWhTm+eSIfo4FzJG2Ng38+7ZposA/k6n
-	 AHI8mRA5DvvRV6pqIznMdRqcKXVs4VxBELU+2hS5zVBjQe0or4sSRfYQbWjcAe6QkL
-	 BWq/fpbFto4jaqHh4+ZjrcoK7fAnK6FwShJa9jmKYcPGKuiC0x27KJ6BSjOv+g4gJ8
-	 gHaIUXCIVa3V9vK0yuAcDKgJtPmHg+jv6LMxI7HR3jDqBt9ADywbaINDLVtymSgd2n
-	 yFBUwz0Xf6FCdmM+2GEw7EmxQoSxyQ8B1aNEwCe1q9I4YQSEP5ngaO28f21VSo/S+D
-	 7GRvOwVCtj4ig==
+	b=eKi08qzBcwKuedfxMtSoIBWSMnGYoKMVd5TIY9qYFiVohcYwmcGZobjv6J4mPJmGA
+	 wh6bbh48tYJYOBDQYR/NRpoYeghdeMr+r9fy4upRIdp9F5vYdKmxHKFIqQsq29bffe
+	 +auP0tbrNMkowko6iOI6OqhkS/7zp5Ih/YRa79e3NskwTFUE1joV7/pp+uPzJnfS3Z
+	 at2Vz9/+U/T2Ohszr8eG1U4oeEtwDlssT/IA9K62H99cJUllDDwuhL+r+U/z85ybVX
+	 o+tR63a4pSsmB4xUaKVfaFxjv231xiUbjw5opWeGialAoFbf1AACkta/E5osPOdDCJ
+	 UiMofJKJ+Dmbg==
 From: Oliver Upton <oupton@kernel.org>
 To: Marc Zyngier <maz@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Oliver Upton <oupton@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	Xi Ruoyao <xry111@xry111.site>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode
-Date: Wed, 16 Dec 2026 10:55:33 -0800
-Message-ID: <179744729930.1095271.4225586812413016149.b4-ty@kernel.org>
+Subject: Re: [PATCH v5] KVM: arm64: Trap guest MPAM accesses whenever MPAM is implemented
+Date: Wed, 16 Dec 2026 10:55:35 -0800
+Message-ID: <179744729916.1095271.7633461861020011758.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208084618.2006915-1-fuad.tabba@linux.dev>
-References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+In-Reply-To: <20261102095656.2948964-1-fuad.tabba@linux.dev>
+References: <20261102095656.2948964-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -86,27 +90,22 @@ X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 08:46:14 +0000, Fuad Tabba wrote:
-> Changes since v1 [1]:
->   - Kill the VM if a guest enters AArch32 when it isn't allowed. (Marc)
->   - New patches to kill a protected VM in that case as well.
-> 
-> If a guest enters AArch32 when it isn't allowed, KVM lets the VMM
-> initialize the vCPU again. With NV, that can free the VNCR page that
-> the virtual timer still reads. This series kills the VM instead.
+On Mon, 02 Nov 2026 09:56:56 +0000, Fuad Tabba wrote:
+> finalise_el2_state() clears the EL2 MPAM traps on every CPU whose ID
+> registers advertise MPAM once the arm64.nompam override is applied.
+> KVM sets them again on guest entry only when ARM64_MPAM is set, a
+> capability that also requires MPAM1_EL1.MPAMEN. Without EL3, only
+> MPAM2_EL2.MPAMEN is writable, and the kernel never sets it, so
+> ARM64_MPAM stays clear and so do the traps. A guest can then access
+> MPAM0_EL1, MPAM1_EL1, MPAMSM_EL1 and MPAMIDR_EL1 while its
+> ID_AA64PFR0_EL1.MPAM reads 0.
 > 
 > [...]
 
 Applied to next, thanks!
 
-[1/4] KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't allowed
-      https://git.kernel.org/kvmarm/kvmarm/c/53dedc90e151
-[2/4] KVM: arm64: Remove AArch32 from the host's view of protected VMs
-      https://git.kernel.org/kvmarm/kvmarm/c/a8cd5754a3ca
-[3/4] KVM: arm64: Update the host's copy of a protected vCPU's mode on every exit
-      https://git.kernel.org/kvmarm/kvmarm/c/2ae542c224d1
-[4/4] KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
-      https://git.kernel.org/kvmarm/kvmarm/c/e07fdc67ceba
+[1/1] KVM: arm64: Trap guest MPAM accesses whenever MPAM is implemented
+      https://git.kernel.org/kvmarm/kvmarm/c/ffaa603e82b2
 
 --
 Best,
