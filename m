@@ -2,88 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D846606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B59606A321
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 00:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xFDBGSbz;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUYLKV7f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AY9pUq/c;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjpjIO2N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BYPMwQHY2CvRff4OSndYkWjdozz7Z0W3JZ2w1a+VHXs=; b=xFDBGSbzXjAEpP
-	jy5G+KYwUu9jSAjymUkXgzTRzSXppTKhtULk+JZPralWPc3K9PIQpan1099M7SSc4FOV+sWGA8wld
-	S8alsGFol1PH45FIUhiwhtLjzQTEgul/jISnB2GnK5yLzVkBKoahaaDrFBPNN4sTuYRkyvRkCa0I+
-	4r2I1hkWb4wLuIcB8H4xf1Jw0DUnKcZ69sLhI1TYWdAQT+cwNmcpIP2/X6gYArXDJmPrvg9GFBHoP
-	4sFkGt0F8e95bt7LfTIDphAH9KVSYilfoxZI3J/YnR+jsZCs2Cn2JSSYubLVegvOiBxelO6fqlbLq
-	uvhcskYoyhkJ5ClE0Jrw==;
+	List-Owner; bh=yXUpSuaMq+XHYOj6KAFydvycfeINHewEwJCwy54QBJo=; b=AY9pUq/cvNBWdB
+	SgA743achtDEb1VMFV+8zjedLNylv0aqLINFY9qkBVO13UAnbPDVTCi//em7JhAbB6krOG+eKkZq3
+	5FH0lH3ez6yHxF8cky3Hq+WW9sG/DsZWXrs8i5iMWOPbrRJNvLPzJp9AHPXcGpVmybyzulIqSVxaf
+	eVKj1HS1+R5o3Bksc7sPGrpGXG51j0R2Bn/JGAhJsdiZNBEt3DT4tzCowCQFk6Ej5Txkqi6byXDwY
+	ehxMJPjskVKIwYSl04/gTdxK/4rQapiqnimp8v+rLq6Lak9Vcw6X3/H8STZaxllupfbSYHf/fPw18
+	ZD3BMCt/jFPkAlk9S9ew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdcV5-0000000BtMH-30ko;
+	id 1xdcV5-0000000BtLQ-1E2l;
 	Wed, 16 Dec 2026 00:04:07 +0000
-Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
+Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdcUi-0000000Bt54-06Vx
+	id 1xdcUg-0000000Bt3P-1OCF
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 00:03:45 +0000
-Received: by mail-ot1-x332.google.com with SMTP id 46e09a7af769-864aea1604bso687428a34.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:03:43 -0800 (PST)
+	Wed, 16 Dec 2026 00:03:43 +0000
+Received: by mail-ot1-x331.google.com with SMTP id 46e09a7af769-8654be80da9so877920a34.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:03:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797379423; x=1797984223; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797379421; x=1797984221; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BYPMwQHY2CvRff4OSndYkWjdozz7Z0W3JZ2w1a+VHXs=;
-        b=VUYLKV7fXBtV4H1S4KWjoMPJErCxeo8FkjgNSGmSLGZXlqq8hZSm0599xsOZLlJA37
-         yDEqelFcjnEeZNEoZNXTyJwVwEhaPChsM7j7LJwtfByu2Ou9PIsl9cDoxiB5s5cw1a7l
-         cDHS1LqzToai5cEbY+NcICY4YzjuGf2z4zofG3WUSWoMq83Yg2eJntIm2VZ4yFhxgs/9
-         xbOTZTmsCh2b4gYW+hQBfAU0TJn0FYGOtHJ/Ifb4EyLjLS9Mrj3lH+ydT7jKriVwqlT0
-         W9gyurOBEXk7ubq0zEOBIGCyemUtCHrCKi6YqveEzIeURI/+atC4IgIjivUu4db+RZrW
-         Qm4g==
+        bh=yXUpSuaMq+XHYOj6KAFydvycfeINHewEwJCwy54QBJo=;
+        b=jjpjIO2NOWWtCb9lCpIMYru22LVF6XD+tLatq6lIS8Y74nUZfU/tNqpGXCTQZwYvbO
+         Edy3e9q/OgMzyAIPnMg+mINPUhSZZr36gxPKwpdtzHuj5DeJkWf5PZB1ZOS2Gdosvbzx
+         BcTVQgr2SgELMgaWZmCEEeCMVGQac/CsTYX9fv8CHstDx3UzYMmg0VOiCDuO+eHFwsqe
+         etzf3HQXPRNGVd9a7zYU2p99/QsF5/Q9smbjNT4RyEo6LjmE0H0lbuUklUxTWgqpZMAU
+         S+RyhiWn9iD8xC+bbaiNPxeNHvMKfetutmhnCgyKxh8lLh7hRVTyn+RtiOzMjdk1mMSC
+         eBNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379423; x=1797984223;
+        d=1e100.net; s=20260707; t=1797379421; x=1797984221;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BYPMwQHY2CvRff4OSndYkWjdozz7Z0W3JZ2w1a+VHXs=;
-        b=aoGb0nRKeuLi36VZvcqkxY7T4ERPHRKwZ2i5jlqK28s67A23bulChbC9/+h5mdVhgT
-         cu0AxUhJmbTHcE1u092SAHYQ66F7L5tX6G1cqOWCTc2ATf02AmVbJALPjJjIIK/Tma/4
-         qikcWWchBlARz/n2k8HrdtNq4BkzYLYyQq3ZcEqICguRVRdHj3fXwJcBPVnaHT2fR7u7
-         rphOknSH+EuMT/A5nN5enCSCCsgdeWtpYHSOJcvVyMWcZLkGEuZyYlO2CHSgPgBRgAK/
-         LtfoFCXJ+9ru7LhcO5XMUWAH4zucOxYv0CbNhfpoFUWbMGVd1+tstBc7DKGrz4fkEKwG
-         Z9vQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3yDp1jzGvgcEij2iYr9g7CS3LqCZYT0Iy4oCFzLEuhCQSg7DqY6CUbWjWuaxIM+RblS8NeRZrAaTf4hxBixA4@lists.infradead.org
-X-Gm-Message-State: AB4q+uFbnbMt3OU75QeKFJVq/oMwP3I+ZRjrVPrBj2+gzo3YG1B97X+4
-	JdoMdYkTjDMdNS+ELJiEkIOElOsY983qFnzeuYNN+C/tp+XX2GvMqyAe
-X-Gm-Gg: AZFdTZe5ncq2QNGNknwF4aLBvr0eU4t9MXysY/wyvLhapfLiz6pYxDCnHiWXKJHSzgW
-	4n6xsr+0WTLJJF5OTC6HL3gBW3rwKtDjOoG9h9+dh/uD0cYyeiL2qtXkUieN52kgchJ8XcqCMmd
-	vfZdA7rVcPpiR1nMkSO3ti5BwKwlglXPG8oOn0PQxjRDv3u5YGHXEhY3oSerUqBEs3m7wAHPC89
-	kli0ADmS2WDZkoI9UngCy2Bvcs4fWVoL+6CMX66JaC+v5uKoUXjRoFymL0oPxDTWRwLzsNgda66
-	wZhFwk9Mi2OntBWzCqGsVprAFdOXlM4xfbfd8je60ukMXpbzLw3x35Eg76j4eVEQVcuTK0+EhWT
-	+Kgcgk3Sj/YXSFFhlLCio2pLJRuA4YSyP7kvxaXQKRPQzl/cj54ZeCt//NA40/lOLD7KeYdlHxW
-	c0HHSO+Sa6kZkorO6jmzeKvU6Fac48xa39NUbEPs0QimGmvXyKLfr0HVkT25600MRVW9rODbvHh
-	lMgcMKZqt8hoh2MYqC6Gd0MoyQoNT7WnyEgQgt7vDW0afzAj4Dn1cYZYsS1ZDAk2yZj4Fl5RpdL
-	Rw8TlDLoJLuEM4v39wqf3pL+LFnjeuZau6FiOtzQT0nt9Oa1jHdLc0XOdy+l/UHyJe1EX1cl8jS
-	zTyMFMBsEP2bW86/00etH1RtV1N2RpHUSBGAI5ns34ifl5k0/WpT/wiuvZx8v3P6iVJkXHVILTp
-	7sJEAebw2VAdXPKy0s2et6IvZEDnXfnhiMNq4mNSJ+b0rCR17IGTxjJqWIjgJRTYVpkCAirBc62
-	LE=
-X-Received: by 2002:a05:6820:1898:b0:71b:cfa4:c1c4 with SMTP id 006d021491bc7-71f690b4987mr696069eaf.48.1797379422855;
-        Tue, 15 Dec 2026 16:03:42 -0800 (PST)
+        bh=yXUpSuaMq+XHYOj6KAFydvycfeINHewEwJCwy54QBJo=;
+        b=SqHWa4wijfpik8KGhg9NZTVHgTAghLUEMfgW1ewqZyIMHr+H8Lnl+k+7IsT9DxAWgA
+         wp0jV/6FaJfe2ObMSTXXqQN0bOgQ9Lt7P2+uexld+qQsdp9o1iT2HMzlgy4iSph+LV7a
+         +8zUjOp5Q0vZQf4FYQJfqCHWvR8UXA0OCrY3+zsiawMHXWM9Vq6UpHHAsR+LWqGHg/rd
+         BL0iPB+yxZyj71lGfziP0zNLegyyOYuiKZO7hyEE8Ok12CH9K51T0BZ0OvVdFKIz/ncJ
+         V49e9BHmp+1G5sP6qcOa99XgZ/R5+og6PO/BLBhH5/r/7M/XOc95x9AOu1uWpmEfu1O8
+         zHrA==
+X-Forwarded-Encrypted: i=1; AL+hErH54zJ7/hWa57PeQ+jU2C43I7usWIdAAmUUiKKYQBgHqejFIQ/82lD26XArlSqvynuKlaw2q5Frkm7S7kjSHh/0@lists.infradead.org
+X-Gm-Message-State: AB4q+uEtPkz3onzXW8nYV35HnMradPChNiYi9I31sIb7BAUSnBzLoKvn
+	FNjeo04IEGfoNii7cU+kIOLMw93opqqkfC2QH1VTOk/PCqdlBx79/65b
+X-Gm-Gg: AZFdTZdOH5oTvGUk1n06XwuREZkGjC8b+jB31T2NnOSDTgMe2UR86a93iDYw8kMZ9dt
+	18j1EBkTjUOuJpA20gqhheCHFlZ5bPzyPWPDaKrolI8cf7kfxn/5/qM2HJyCN4tgY3+PRSBW+0X
+	t9TBA6rttsw4+7I2oc5sUCT04Slw8iuT2eq0z378cEnf6tzOtK6JgkPdY/BG53dTFnS5yOX1E3q
+	r46490aitDiIjWoN3cYJU9yC1Lzvo9FpijK+wrmThvTaWMe5RCjadyfY/WW47dPYNbkATMHfvVt
+	J3f1d946IGP5XsU8QprTsGWK2l9DUtmVkrRK3V+Int/0Ehq5MXrAxG8eD80higBqtPI3m+/oF72
+	p5ZJ6LlFISWeubsvU3hgzO/Hr0hRuxBS1XCxGXPuODDOqSKR70Fjy6bOOC+NXAFW9+OEQwa6bfk
+	qzrkALgizmJrY2auHNqTOs1N+khSUYMnIH5ojsjMgV1FG2kWL28Wu0uhfZUEgaptJMwMjADDmHp
+	UcnfLmj7uJytUETw/o9spRC/GxtHX2GpYjhLrbsf9SImQeXhg5KIv/699b9WqOmwCeax/FBKMBM
+	LgxcgWFDInNJGnlIBy4+MNuNVPndLvqhYdwemXGeDeaQv7dSQVupg24tW2dq/WMvmsytiOiT0VW
+	wTZ09j4lEhSR7CGBbDKTs4SGxCB7FESpP81nn1ep8a8SuF3wplGGF8+++68C4WXrmO9SDDlASFp
+	u6SvF4UJK5/t97QufRFfgoMcUd3Q7xYz6yWTdM/xdwc0EeUyPgBUrARiRGc3wFytPoiXhrpfTKK
+	L0m1JKoEQtIwiP98VJIjMUM
+X-Received: by 2002:a05:6830:3d8f:b0:864:9b84:7a88 with SMTP id 46e09a7af769-8661ccc19ccmr293008a34.21.1797379421267;
+        Tue, 15 Dec 2026 16:03:41 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86618ab6da5sm1069285a34.0.2026.12.15.16.03.41
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86618ab6da5sm1069285a34.0.2026.12.15.16.03.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:03:42 -0800 (PST)
+        Tue, 15 Dec 2026 16:03:40 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 17:03:09 -0700
-Subject: [PATCH v5 10/16] dmaengine: sun6i: track paused virtual channels
+Date: Tue, 15 Dec 2026 17:03:08 -0700
+Subject: [PATCH v5 09/16] dmaengine: sun6i: retire interrupt state before
+ reusing physical channels
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-10-71b695390a7b@gmail.com>
+Message-Id: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-9-71b695390a7b@gmail.com>
 References: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
 In-Reply-To: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
@@ -100,8 +101,8 @@ Cc: Hongling Zeng <zenghongling@kylinos.cn>,
  James Hilliard <james.hilliard1@gmail.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_160344_089139_D9B8E96F 
-X-CRM114-Status: GOOD (  17.68  )
+X-CRM114-CacheID: sfid-20261215_160342_435667_252B4508 
+X-CRM114-Status: GOOD (  13.24  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,109 +122,71 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a transfer completes while its virtual channel is paused, the
-allocator can start the next descriptor before the client resumes
-the channel. A new issue_pending() can also put a paused channel
-back on the pending list. Conversely, resuming an unassigned channel
-can leave it waiting indefinitely if no other transfer completes.
+Termination stops a physical channel and drops its owner without masking
+or clearing its interrupt state. A completion latched by the old transfer
+can therefore be delivered to a descriptor installed after reassignment.
 
-Track the pause state under the channel-assignment lock. Keep paused
-channels off the pending list and retain their queued descriptors
-until resume. If the active descriptor completes, clear the hardware
-pause request and release the physical channel for another user.
+Mask and acknowledge the stopped channel's interrupts before releasing
+its ownership, and clear pending status before starting a new descriptor.
+Keep these register updates under the same device lock used to sample and
+acknowledge interrupts in the handler.
 
-Read back the pause register before returning so the posted write
-has reached the controller when the client inspects the transfer.
-This does not confirm that outstanding data transfers have finished.
-
-On resume, requeue an unassigned channel with issued work only once
-and schedule the allocator. Clear the pause state on termination.
+If termination frees a physical channel and another virtual channel is
+waiting, schedule the allocator under the same lock. The waiter can then
+start even if no further interrupt occurs.
 
 Fixes: 555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 DMA controller")
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/dma/sun6i-dma.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/dma/sun6i-dma.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index 9273bd438764..892db173a061 100644
+index 18a256972a67..9273bd438764 100644
 --- a/drivers/dma/sun6i-dma.c
 +++ b/drivers/dma/sun6i-dma.c
-@@ -208,6 +208,7 @@ struct sun6i_vchan {
- 	u8			port;
- 	u8			irq_type;
- 	bool			cyclic;
-+	bool			paused;
- };
+@@ -503,6 +503,11 @@ static int sun6i_dma_start_desc(struct sun6i_vchan *vchan)
+ 	irq_reg = pchan->idx / sdev->cfg->num_channels_per_reg;
+ 	irq_offset = pchan->idx % sdev->cfg->num_channels_per_reg;
  
- struct sun6i_dma_dev {
-@@ -552,13 +553,18 @@ static void sun6i_dma_tasklet(struct tasklet_struct *t)
- 		pchan = vchan->phy;
- 
- 		if (pchan && !pchan->desc) {
--			if (sun6i_dma_start_desc(vchan)) {
-+			if (vchan->paused || sun6i_dma_start_desc(vchan)) {
- 				/*
- 				 * No current txd associated with this channel
- 				 */
- 				dev_dbg(sdev->slave.dev, "pchan %u: free\n",
- 					pchan->idx);
- 
-+				/* The next owner must not inherit a pause request. */
-+				if (vchan->paused)
-+					writel(DMA_CHAN_PAUSE_RESUME,
-+					       pchan->base + DMA_CHAN_PAUSE);
++	/* Do not deliver a previous transfer's interrupt to this descriptor. */
++	sun6i_write_irq_stat(sdev, irq_reg,
++			     (DMA_IRQ_HALF | DMA_IRQ_PKG | DMA_IRQ_QUEUE) <<
++			     (irq_offset * DMA_IRQ_CHAN_WIDTH));
 +
- 				/* Mark this channel free */
- 				vchan->phy = NULL;
- 				pchan->vchan = NULL;
-@@ -949,10 +955,13 @@ static int sun6i_dma_pause(struct dma_chan *chan)
- 	dev_dbg(dmaengine_chan_dev(chan), "vchan %p: pause\n", &vchan->vc);
+ 	vchan->irq_type = vchan->cyclic ? DMA_IRQ_PKG : DMA_IRQ_QUEUE;
  
- 	spin_lock_irqsave(&sdev->lock, flags);
-+	vchan->paused = true;
- 	pchan = vchan->phy;
- 	if (pchan) {
- 		writel(DMA_CHAN_PAUSE_PAUSE,
- 		       pchan->base + DMA_CHAN_PAUSE);
-+		/* Flush the request before clients inspect the transfer. */
-+		readl(pchan->base + DMA_CHAN_PAUSE);
- 	} else {
- 		list_del_init(&vchan->node);
- 	}
-@@ -974,11 +983,13 @@ static int sun6i_dma_resume(struct dma_chan *chan)
- 	spin_lock(&vchan->vc.lock);
- 	pchan = vchan->phy;
+ 	irq_val = sun6i_read_irq_en(sdev, irq_reg);
+@@ -987,6 +992,7 @@ static int sun6i_dma_terminate_all(struct dma_chan *chan)
+ 	struct sun6i_dma_dev *sdev = to_sun6i_dma_dev(chan->device);
+ 	struct sun6i_vchan *vchan = to_sun6i_vchan(chan);
+ 	struct sun6i_pchan *pchan;
++	u32 irq_reg, irq_shift, irq_mask;
+ 	unsigned long flags;
+ 	LIST_HEAD(head);
  
-+	vchan->paused = false;
- 	if (pchan) {
- 		writel(DMA_CHAN_PAUSE_RESUME,
- 		       pchan->base + DMA_CHAN_PAUSE);
--	} else if (!list_empty(&vchan->vc.desc_issued)) {
-+	} else if (!list_empty(&vchan->vc.desc_issued) && list_empty(&vchan->node)) {
- 		list_add_tail(&vchan->node, &sdev->pending);
-+		sun6i_dma_schedule(sdev);
+@@ -1008,9 +1014,20 @@ static int sun6i_dma_terminate_all(struct dma_chan *chan)
+ 		writel(DMA_CHAN_ENABLE_STOP, pchan->base + DMA_CHAN_ENABLE);
+ 		writel(DMA_CHAN_PAUSE_RESUME, pchan->base + DMA_CHAN_PAUSE);
+ 
++		irq_reg = pchan->idx / sdev->cfg->num_channels_per_reg;
++		irq_shift = (pchan->idx % sdev->cfg->num_channels_per_reg) *
++			    DMA_IRQ_CHAN_WIDTH;
++		irq_mask = (DMA_IRQ_HALF | DMA_IRQ_PKG | DMA_IRQ_QUEUE) << irq_shift;
++		sun6i_write_irq_en(sdev, irq_reg,
++				   sun6i_read_irq_en(sdev, irq_reg) & ~irq_mask);
++		sun6i_write_irq_stat(sdev, irq_reg, irq_mask);
++
+ 		vchan->phy = NULL;
+ 		pchan->vchan = NULL;
+ 		pchan->desc = NULL;
++
++		if (!list_empty(&sdev->pending))
++			sun6i_dma_schedule(sdev);
  	}
  
  	spin_unlock(&vchan->vc.lock);
-@@ -1008,6 +1019,7 @@ static int sun6i_dma_terminate_all(struct dma_chan *chan)
- 	}
- 
- 	vchan->cyclic = false;
-+	vchan->paused = false;
- 	vchan_get_all_descriptors(&vchan->vc, &head);
- 
- 	if (pchan) {
-@@ -1088,7 +1100,7 @@ static void sun6i_dma_issue_pending(struct dma_chan *chan)
- 	spin_lock(&vchan->vc.lock);
- 
- 	if (vchan_issue_pending(&vchan->vc)) {
--		if (!vchan->phy && list_empty(&vchan->node)) {
-+		if (!vchan->paused && !vchan->phy && list_empty(&vchan->node)) {
- 			list_add_tail(&vchan->node, &sdev->pending);
- 			sun6i_dma_schedule(sdev);
- 			dev_dbg(dmaengine_chan_dev(chan), "vchan %p: issued\n",
 
 -- 
 2.53.0
