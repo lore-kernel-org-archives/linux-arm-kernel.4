@@ -2,86 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D248606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BF6606A324
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LPgu8DAk;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hGuZKBfH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OeicFHeB;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QvnO8owQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cVwx+REo4oP2hUQJEGirJO3Ud/RFSvEUaWEM/krdDAM=; b=LPgu8DAkFsQyHt
-	IDF6GH6Jn042AC4YlOinzcJJwkLS5tqQgF7zk/Trg6r8h80epNTmLFIMZxQTIEES1+UO37/pITQH1
-	JR8OX5EY/Ob3bUahEOm0rKCsshnGejHuX9E80Zx9LO9KLJfs/Hxsy/0H4cjuoPAjTp0Y7h3GCIQ4v
-	/Mb5u3+1qkCsHmQTgit+JQU1HWDW3kkhxKsA5rIJpjIAIX6h78pn4nEdZElZco0UWlINYCsJSnOvr
-	6hyHnFafx+3W23jySHbPontlWc7vyl8V/9GYoITm5yoC6xF6ctykDEau+9vf5yoesgHUqLPtwLB9w
-	our33Ik5P8j7hWOw8LnQ==;
+	List-Owner; bh=ZCteh3DscuwZOkM73ubzyjSu9sqgdgCwW8wGjzTV5AM=; b=OeicFHeBXNJWLp
+	98hM8BX81xNgrciZCg8nKItqQ7bwoDsiRopY5DxhUdSQ6wNBYsGNCdFoKRsmF8myqhvXNZzYsGVk1
+	/mzRyyc8nMpCMM5t6pP+yuJi1bmSPL5BpUw9ri9GU41d0JIRVMlH6yU41AgAmuUGx6iAkN2BgO8rp
+	Ac/m9P/ycN4OLQTcMkXphMeB/Ar5A36SW87WPYGLy5mkNvTNMgKtQ/20YeJA75TdBkUozwV7pxNvc
+	/g9qH10EOAILtBVV8e+ivhHzNwOlSKz4jced20qZ/pgVEtRs5St6S8QutJRIVxcysVExazZltjJWs
+	REQwH3a0FiLrBmdDV/dw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdn00-0000000DWlD-0cv6;
+	id 1xdn00-0000000DWks-083U;
 	Wed, 16 Dec 2026 11:16:44 +0000
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmzq-0000000DWaY-3RoU
+	id 1xdmzo-0000000DWZY-3YOV
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 16 Dec 2026 11:16:36 +0000
-Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c5336a723adso117874766b.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:16:34 -0800 (PST)
+Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4a9be758734so1167823f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:16:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797419792; x=1798024592; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797419791; x=1798024591; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cVwx+REo4oP2hUQJEGirJO3Ud/RFSvEUaWEM/krdDAM=;
-        b=hGuZKBfH84IJECpan7Th8YfemkNIKSyomzJGYaggmr9K7OrQIqSA68vMyU3R5PYEzC
-         LlE1cV/JojGgoevnh3Fc+r52ojc4KvMVeXPfs0i2uczvfQfoIrikxxuqP4wfDXtJlGoJ
-         ptAdIkuQhv6wX6Ma/aXpiNoYuW8BihMVWW1kxsuPmZ/i/yLUBX3JkrmsdUT7VFuwBQ/t
-         DRmyisklTYbMOSnzC7lygbuc7AS/KxIXuXmWforzbn9YmIZofuVBLzW4w0PY0HTjwrVl
-         RPodwv5jklx4ePk8uNd+Ii6vN/D7isB6vQvUmfcj5UREzjlqlZmL1piQyG8W8dXoMHj6
-         pgrg==
+        bh=ZCteh3DscuwZOkM73ubzyjSu9sqgdgCwW8wGjzTV5AM=;
+        b=QvnO8owQqqXMwkNM1SsYTowbhs5gKHTkxs/WGWZ8vL9gm+BXiZAS1hT0daFSwb2gY5
+         XR9bQPr+mcdJYaOgAmWZHnYOJRnv+vlY2q/Uu280fmR/dCOplNlht+xpWG0LGMSKlz9c
+         pVsigvK2y6Zu7bJVvC+5rcGcuHDpHElmu2zeDJ/b+W9GXRHu/Af/kvguLNXbq1oFW81k
+         wi7YJkZnF7jiwRrzoChPsT5X9QFTda1fwXMlqWIJyjMdS1uMYZ4oYFR2G02ORASWj7h6
+         zBkb6AQLSrGstRmqcbztXJgdOGDHEt2knuChhr6T5TaLgaKRrtKt063bmzp4o263O8cG
+         0mrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419792; x=1798024592;
+        d=1e100.net; s=20260707; t=1797419791; x=1798024591;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cVwx+REo4oP2hUQJEGirJO3Ud/RFSvEUaWEM/krdDAM=;
-        b=keegPPYUMJErYBH7P+0bE9iHz+D7AMnQyDVZwgMgYUiV3QXehJQ8ubQkb/cfWd6cMn
-         jFOTDwwC+PO32XnuWVcwxt95F+9+Oa/tJhuTWNqIDImoW/ifbTmloFs9MXKqiKt/3X0S
-         9B9q5Gh90qD3mXzNvBeYYsmL+S2wzTSO7w6IgvBjkAxATdQ+PJMM8SNeZlVbxvisaGlV
-         21F6dripbiypOhiLH5NcrZvzCFK3BiSh59kPcC13vo6PqDswMaHjQ49snIyeP8M9TOs0
-         c3v7vu0Mfg6z9HmlH6AzM8jOfvrAjsUa9xj3VTv129A2RAdUZZHsuCsYEVMg/im3yiH7
-         s8+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEg0OkvllFQhpWYJloOOiwBgD7oEh4HUwqi4Eo9LjqpivqqbMYxeF4aQ/fVBKryrey7cBHfuW08cFLcZlSx2Sy+@lists.infradead.org
-X-Gm-Message-State: AB4q+uGfkJwlbV4ddwrHKxtOvDt4mkQCPRtSKoHhA984PrNGSr/YnyVp
-	JS0ysUl3+npz8gVGKWvKC0vteYNpL3d2bHDYLacIp73QNxfOmtFZxdvx05URr6IrA3c=
-X-Gm-Gg: AZFdTZdxUviHDpG/ja4zvnTRKcucNVn9OzSupwFp8W5vqRidZvO/J+s0wi0Xl5e2ZoM
-	OEI6f4jSG7+34NFP+SpbRopGVga+ab0NfJI53r4oAZVvASUrCXm5WkId40hvSmj5OjsaFpNsCod
-	bSH7lGiwUEVciYJeL0VyBRAn5WCRZgssesVrn5zElKjhAxb+07FEs/WKSrcb8wbfrFoYhQWXUQB
-	MwB6CfAkeNNJYSvQ/3zk3hexV7sa4ZBMpCgGXxGYdIzjIla2otmAoN3DKmpcsO1JkbTvOyI0fJP
-	iNM1L04cISYu1RrIC+9E3uPMCjgzgnhsOktIqDNXlzq+Lvzp387Cg5iyOxgMDAUJeYu9dPjjcsm
-	WCp45Ts+FjLFmXGectldP/DFRLjkSvEETq2G7fTtJc2S/vaubGaOxQaduiS7xvVJriUowdz4Lz9
-	tOG05u8qs9nRiIRhQvAPmWTj8BEYHvEGIDaDnVmHDbAleEt+VC9nrN/YZ+Y81NEZPZlejiTXV64
-	+pxH/nfwGJsKPbFBMhUSz+QM+09l7ShtKzFlh6mc6SNQ4hd93b+w+2LHqUmcOg91aaTOMLbcDi5
-	Pl1cpNEsGDwLBCnFTCBwN6mGiZun39s/V34NBgH5AUb/fUA=
-X-Received: by 2002:a17:907:e113:b0:c55:8a3a:6410 with SMTP id a640c23a62f3a-c566e4ef363mr166792666b.12.1797419792450;
-        Wed, 16 Dec 2026 03:16:32 -0800 (PST)
+        bh=ZCteh3DscuwZOkM73ubzyjSu9sqgdgCwW8wGjzTV5AM=;
+        b=qWRIydcYcogpBzYhqhITb4rzWAwqt5U7q2dLfmlNWLhYhhICHhK5g88O+SJjR0o1P9
+         09fLbDHSPXkOvOGK77+NMYS0ViCo8KTMQ/72G7X1eQV4VDP+dUtI6XXWeO9WbNohcr1P
+         I1x/KDHdxW5jktzCa05C0AVTBuXVvrM1aUgah1y4cOZahbLZ2UDCl0HKgrZ1NvT5E+/v
+         FLceI6vfGuUPb0raseE7Dmj92zAPV7L1pSp+wmo0x7ALFy+tFidSg6p59+aGlRgRPaBH
+         zA8pB6YbkLSt6+Ng+Y7VbPRIuFNWdY3KHdNUg8d/pP94SwayqFuEjSM+yWSCWVlVYcpZ
+         3WDQ==
+X-Forwarded-Encrypted: i=1; AL+hErH5HcJu6a3gxVPteCruodPGq0qUmbKota9W+ldXiQ+CGMLO/5fmP7mRT8xIFcO4AkCQ9oc3qnSbB3Pwo3ujz3QV@lists.infradead.org
+X-Gm-Message-State: AB4q+uEGEamlgt4p9VMWpl1v7i4ahHfjJO2gzRvwDtXAxDsYUzQEVOeV
+	D+vH6LhLRPA1cgBGQd5jrki4xrRpMUo0Q9BTx7xcPEn16h2lZ0SG8FuDehqpcp8cyjE=
+X-Gm-Gg: AZFdTZcaaRq+CBj2WhHujhWEpMHd0C9yT4fjT+/0PaXn+pVjuo7qdrFd3MWSx2nLq+M
+	vGL+MHVTT1HsKtBiGJtX9o4y/H23a2vqm6mnjdRKuVhW9GndGg0Z6sDkenqPp7FeR1Vo2dNHUWw
+	giSZJOY+BcPcnlWPbe6YlbOWaXY5e8p5H+Ziho4z5Zg+M/VkfJEtRQonVnzqMk6X31tJbYQ3v+I
+	FiZ6nOjl0yPB72ki4fy6AUvk6NtJsRTZdpePnw2IlHnVHkOwojkOErkyrpriMlWDHdW+t9KWk/D
+	yKmu6OnEDlnvA7Bp0zPEnvi9dsubshrmxfQtuiP603jdhsRLZi8+WRHJbhYPGMf/MFe6UEN7Qw+
+	1FKMssszcGVVkoYX/jQAKe1gjelxcxXSrzUCQslV36cjM5mrV0suBX48T5rkGbbCdBj0X1lwKDx
+	QQiTZqfcPGvKF6RB/S+zeeLnK4LlQhKKrB7klFYHyRZfQG8NKf/jYjwyt8FunSc/Y7rHH2pq7lD
+	39m9td5V7tAwf89bj+fCML9P00+u/oxweJgCN9mC7klSXogHbj2BlsIB9E+SIEZeORU1v5uFwnm
+	xLx7q61T7HW75JgPrCdRQqNwGTWWjXmM0lTYPHGyWYSjQfU=
+X-Received: by 2002:a05:6000:288b:b0:4e1:934c:e029 with SMTP id ffacd0b85a97d-4ea5d283219mr3795984f8f.30.1797419791217;
+        Wed, 16 Dec 2026 03:16:31 -0800 (PST)
 Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:16:32 -0800 (PST)
+        Wed, 16 Dec 2026 03:16:30 -0800 (PST)
 From: Valerio Setti <vsetti@baylibre.com>
-Date: Wed, 16 Dec 2026 12:16:20 +0100
-Subject: [PATCH v6 2/7] ASoC: meson: build gx-formatter as a separate
- module
+Date: Wed, 16 Dec 2026 12:16:19 +0100
+Subject: [PATCH v6 1/7] ASoC: dt-bindings: add amlogic,gxbb-audin
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-audin-v6-2-8589dad916ff@baylibre.com>
+Message-Id: <20261216-audin-v6-1-8589dad916ff@baylibre.com>
 References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 In-Reply-To: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 To: Jerome Brunet <jbrunet@baylibre.com>, 
@@ -94,19 +93,20 @@ To: Jerome Brunet <jbrunet@baylibre.com>,
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Valerio Setti <vsetti@baylibre.com>
+ linux-kernel@vger.kernel.org, Valerio Setti <vsetti@baylibre.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2235; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=gp+vPFwKoObTRx5uxmOtEsBDwa0AS9lRbJLhcbnAOLQ=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxdzCGncqm+fufvrOenq8nD5r4N62vbXHXRt/Cnpee
- H3/hXtCRykLgxgXg6yYIgvL9Hu/C0rVHhonnCyAmcPKBDKEgYtTACayqoqR4Uz/j3jtCd+KFdfF
- emcwcQW/XPJEKMB2oun/TqFQBf0L3xgZlr7LiD512UihcGfec16nYJUbhW7BNgGn8zY7zfvQcky
- JHQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3684; i=vsetti@baylibre.com;
+ h=from:subject:message-id; bh=ARkz2qe14kdTUIl8XiIJtusjVMgWCLZJUnJgvRR70lQ=;
+ b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxdzumdyCjOfvJV07/2j2raqd91+UzI/ay/R3wdsLD
+ ccb72xf1VHKwiDGxSArpsjCMv3e74JStYfGCScLYOawMoEMYeDiFICJzDvByNBi+4bxALPG34o9
+ P/J++jcHThZqafbcKeYtvS5r5d7kOX6MDL+c98wT7zKf8/s/x7F5UnsmKHJ9t7G/YFG71zVP7rd
+ IETMA
 X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
  fpr=0497DEFB707526E13360C970DE4B936DD13A0100
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_031634_990332_BCC00CC4 
-X-CRM114-Status: GOOD (  10.61  )
+X-CRM114-CacheID: sfid-20261216_031632_915784_D4E1A7E5 
+X-CRM114-Status: GOOD (  15.51  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,64 +126,123 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instead of including it in 'snd-soc-meson-aiu', create a separate module
-for it. This way it can be independently selected by either AIU or the
-(upcoming) AUDIN.
+AUDIN provides I2S audio input support to the Meson GXBB and GXL SoCs.
 
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+The AUDIN block on GXL is identical to the GXBB one, so "amlogic,gxl-audin"
+uses "amlogic,gxbb-audin" as fallback; the SoC-specific compatible is
+added so that differences can be handled later if any are found.
+
+Add also a header defining the indexes of the AUDIN DAIs selected through
+the sound-dai cell (FIFOs and PCM IN/OUT).
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 ---
- sound/soc/meson/Kconfig  | 5 +++++
- sound/soc/meson/Makefile | 3 ++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+Note for Krzysztof: I kept your 'Reviewed-by' because since the last time
+you reviewed (in v4) the interface is basically unchanged:
+- I extended the AUDIN register range to 1KB based on an offline
+  discussion with Amlogic engineers.
+- I added an header file for the DAIs.
 
-diff --git a/sound/soc/meson/Kconfig b/sound/soc/meson/Kconfig
-index d9a730994a2a..4c40bf60dc4e 100644
---- a/sound/soc/meson/Kconfig
-+++ b/sound/soc/meson/Kconfig
-@@ -2,10 +2,15 @@
- menu "Amlogic"
- 	depends on ARCH_MESON || (COMPILE_TEST && COMMON_CLK)
- 
-+config SND_MESON_GX_FORMATTER
-+	tristate
-+	select REGMAP_MMIO
+However if you deem that you want to take another look please let me know
+and I will remove the 'Reviewed-by' tag.
+---
+ .../bindings/sound/amlogic,gxbb-audin.yaml         | 69 ++++++++++++++++++++++
+ include/dt-bindings/sound/meson-audin.h            | 11 ++++
+ 2 files changed, 80 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml b/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml
+new file mode 100644
+index 000000000000..19f40ffcda4a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml
+@@ -0,0 +1,69 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/amlogic,gxbb-audin.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- config SND_MESON_AIU
- 	tristate "Amlogic AIU"
- 	select SND_MESON_CODEC_GLUE
- 	select SND_PCM_IEC958
-+	select SND_MESON_GX_FORMATTER
- 	imply SND_SOC_MESON_T9015
- 	imply SND_SOC_HDMI_CODEC if DRM_MESON_DW_HDMI
- 	help
-diff --git a/sound/soc/meson/Makefile b/sound/soc/meson/Makefile
-index f9ec0ebb01f0..1b1fbe8a0458 100644
---- a/sound/soc/meson/Makefile
-+++ b/sound/soc/meson/Makefile
-@@ -4,12 +4,12 @@ snd-soc-meson-aiu-y := aiu.o
- snd-soc-meson-aiu-y += aiu-acodec-ctrl.o
- snd-soc-meson-aiu-y += aiu-codec-ctrl.o
- snd-soc-meson-aiu-y += aiu-encoder-i2s.o
--snd-soc-meson-aiu-y += gx-formatter.o
- snd-soc-meson-aiu-y += aiu-formatter-i2s.o
- snd-soc-meson-aiu-y += aiu-encoder-spdif.o
- snd-soc-meson-aiu-y += aiu-fifo.o
- snd-soc-meson-aiu-y += aiu-fifo-i2s.o
- snd-soc-meson-aiu-y += aiu-fifo-spdif.o
-+snd-soc-meson-gx-formatter-y := gx-formatter.o
- snd-soc-meson-axg-fifo-y := axg-fifo.o
- snd-soc-meson-axg-frddr-y := axg-frddr.o
- snd-soc-meson-axg-toddr-y := axg-toddr.o
-@@ -29,6 +29,7 @@ snd-soc-meson-g12a-tohdmitx-y := g12a-tohdmitx.o
- snd-soc-meson-t9015-y := t9015.o
- 
- obj-$(CONFIG_SND_MESON_AIU) += snd-soc-meson-aiu.o
-+obj-$(CONFIG_SND_MESON_GX_FORMATTER) += snd-soc-meson-gx-formatter.o
- obj-$(CONFIG_SND_MESON_AXG_FIFO) += snd-soc-meson-axg-fifo.o
- obj-$(CONFIG_SND_MESON_AXG_FRDDR) += snd-soc-meson-axg-frddr.o
- obj-$(CONFIG_SND_MESON_AXG_TODDR) += snd-soc-meson-axg-toddr.o
++title: Amlogic GXBB AUDIN audio input controller
++
++maintainers:
++  - Valerio Setti <vsetti@baylibre.com>
++
++description:
++  AUDIN is the audio input block of the Amlogic GXBB/GXL SoCs. It supports
++  various input formatters (I2S, SPDIF, PCM, HDMI) feeding three FIFOs that
++  transfer captured samples to memory. The sound-dai cell selects the DAI.
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: amlogic,gxbb-audin
++      - items:
++          - const: amlogic,gxl-audin
++          - const: amlogic,gxbb-audin
++
++  reg:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: AUDIN peripheral clock
++
++  "#sound-dai-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - resets
++  - interrupts
++  - clocks
++  - "#sound-dai-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/gxbb-clkc.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/reset/amlogic,meson-gxbb-reset.h>
++
++    audio-controller@a000 {
++      compatible = "amlogic,gxbb-audin";
++      reg = <0xa000 0x400>;
++      resets = <&reset RESET_AUDIN>;
++      interrupts = <GIC_SPI 7 IRQ_TYPE_EDGE_RISING>;
++      sound-name-prefix = "AUDIN";
++      #sound-dai-cells = <1>;
++      clocks = <&clkc CLKID_I2S_SPDIF>;
++    };
+diff --git a/include/dt-bindings/sound/meson-audin.h b/include/dt-bindings/sound/meson-audin.h
+new file mode 100644
+index 000000000000..3003e83c920a
+--- /dev/null
++++ b/include/dt-bindings/sound/meson-audin.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++#ifndef __DT_MESON_AUDIN_H
++#define __DT_MESON_AUDIN_H
++
++#define AUDIN_FIFO_0		0
++#define AUDIN_FIFO_1		1
++#define AUDIN_FIFO_2		2
++#define AUDIN_PCM_IN		3
++#define AUDIN_PCM_OUT		4
++
++#endif /* __DT_MESON_AUDIN_H */
 
 -- 
 2.47.3
