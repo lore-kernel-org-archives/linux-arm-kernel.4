@@ -2,84 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1521606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62DA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ubKvWAQK;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o3YEUfUu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GaW4DBA+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X83wUEPW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=; b=ubKvWAQKcsGEhE/gUkiM/Cnyh5
-	7vm/G3A64HbjjDFJxr7+eFbA6gbwx7mXr3uhtvt2BYTfHVDQ4/heOh5MHgJoTzX5VpS4heVJRRU6f
-	9Dn0E5o3STU61MkpFLRz3xb19C6/eb75+dJ+ZXKYP/QZkNx/G4V2+940tJMPCn72rFRZ/MQcf/Ppn
-	W9tYHeQJIBXsj7YN2diUrz3di+7jyLoK0D+oT0wboRo9gAlv6dt5ORy0zsQQkDTbDyr6kF1xqiV+s
-	PEeIguSQcrEmMhHzWMBL0fOfJ5M73Bo0n0wNAdLXc9teREVGTt8xf5Kx8RNT9p7LYeiD4Xw8qPxMP
-	yVTwoLTA==;
+	bh=xDiqyJlJ0g36XG2k0TDrJLuURQ8U00ZKaRqd2X9QswY=; b=GaW4DBA+p3agGyMHR3p/1isi4J
+	Xl7vHxD3UpkQ2HX/X3zp7sUvniEGdz5dTUqJB4Bq/J8b7qnDeaTK9BEm2gKViBPctVZHXVCNUP3sg
+	vhG9JUeCLZS4c9yFeuuVeQ81J4+8ljOh5Subrys6mVH11O5srJAS8Z0RNEAYH96INy6Xq36cREQpt
+	kWtLWUFB3/xLuXnLqscyZyZ17WJO/BF98RfFcCDD9E2J19D3dIz4ENUOtB1/nC0UoOkDRYh+owxQk
+	elMSiB/c6s7sd8yM6KEp4JXhUGuwhsimnvlvbHtM2fJkPNTbXrcqKO59vrAWYVNzq8gq2CgollSwC
+	l5s3UbQA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtyG-0000000Emyc-2Np8;
-	Wed, 16 Dec 2026 18:43:24 +0000
-Received: from mail-pj1-x1046.google.com ([2607:f8b0:4864:20::1046])
+	id 1xdtz3-0000000En6N-31DD;
+	Wed, 16 Dec 2026 18:44:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtyE-0000000Emy0-1UdH
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 18:43:23 +0000
-Received: by mail-pj1-x1046.google.com with SMTP id 98e67ed59e1d1-3b958aea9f9so360932a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 10:43:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797446600; x=1798051400; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=;
-        b=o3YEUfUuTfxv8R7Ifeg4XUAoY6XVHZFx3h9SpG6xpWw55r6XEmhswKfzZM6N2c6YSa
-         37vOIZI392FinMl4Zp6atMljbhfRfviYB25TWpoUdExoE9CgYiLD1j66G7jJEB9/CrAH
-         Cg9+Ab5198JP25PEHZq2dcJDHtYgtK7Oos848PkCAO3clb2k7RW2RWPNnGJcQm0nPo80
-         lWc89EpxYTtdLRUN/gK6f+GgaUiHj3pjmS/GlwM16mkU5iun7xvjUT0/JSkpCeV7heCL
-         LVcyA8cnqyQEAAew6u9Lr1Ra5QJyj9e7sxb1EXkQ7KWmbdB8SxREDzeHP5LH2Kk876dt
-         tN+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446600; x=1798051400;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=;
-        b=ikpjQ+YCCQTWhh9h/DeEZMFO0o82goDODLPMDYn4OOt11D21MmLwn2huV28E3qN1Vt
-         0dIiTNEipBCdjVRupLUaIpklJgvuFotpG/MCbWZVO9ZByVSF7WQJRmhdU9roCtFpOLGB
-         QyVh1M6u8fIxlO2EwKsKlut7FAAa3FXcPDLMsael4I3K1UpHZgwWy2fDRzFKNlbx6n0Q
-         R/+N81b4FLm9KbKMZpNDSOla38qNoP64jsod1Uef6eupn6/6KJBuEeHQur4pjXVx4TiB
-         Vd1Qxzl7iD0J3A5HiTmo0C1MGhZrDM3gwV0aqjbjFEb9m7fywdIWXL5Ohbbpwe/zTarh
-         a4mg==
-X-Forwarded-Encrypted: i=1; AL+hErEEYA9XaVFWE+Kj7CLYTU98/ncy8d8JEp8Iq1CVNdPvXlHfbRwq0jag7s/tED56bsQq9hPHxH0tGUCnljm8X/3L@lists.infradead.org
-X-Gm-Message-State: AB4q+uFRTyGNuaxg9nwoJB1ehUADzzGpXf23G2YwY5nCmVJ2TFWB0JxE
-	i+/4ekw7tIc5Igt6Ijtr2/WXjVeZJkA5+JQxBKV4ZVVZBxSxrWWoJBdbiu4P+NjFlyl2Hp4sDLp
-	ak2bI7qAIfonXDKYWqw9JvQ==
-X-Received: from pfbkx28.prod.google.com ([2002:a05:6a00:6f1c:b0:8db:11e4:b73])
- (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3809:b0:3a7:d9bc:d204 with SMTP id 98e67ed59e1d1-3b95e47f000mr629239a91.17.1797446600051;
- Wed, 16 Dec 2026 10:43:20 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:43:18 +0000
+	id 1xdtz1-0000000En5n-3Obo;
+	Wed, 16 Dec 2026 18:44:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EA98A60F05;
+	Wed, 16 Dec 2026 18:44:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C640A1F00936;
+	Wed, 16 Dec 2026 18:44:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797446650;
+	bh=xDiqyJlJ0g36XG2k0TDrJLuURQ8U00ZKaRqd2X9QswY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X83wUEPWUFw1QoG6kIRtoWo9FaXAkB+rm/hA2RBhkSFlgXyeztPDSipkZTBEqXt6N
+	 +cYTNhO2jXWydiuPn9CAhR5IR/vYCZmX8wMqZrrGwBOzluNarbhcDEpWchEYiY0xhE
+	 TqnMCfiQv5dPU57Q3i3RPFFA4kmtKY7J6vFvI5S1PkC03yDo9iuF0LH5SPoRJIcNV6
+	 axWeQeDgRhhWJ5/l9o8j458ClHZrUK6w1K30KfrmF4W+xVFWo2CIE40XIUwgvz4sY5
+	 ZOHidm4N46ajkd4d8KkoRoEWQS4Q1CLkJcaOXSHHQwQswNyPHPg7WBdFOKl+WA5mgn
+	 Uf7ln1kLJ0Tow==
+Date: Wed, 16 Dec 2026 18:44:05 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+	Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add YourLand
+Message-ID: <20261216-scotch-richness-b5003fe6564e@spud>
+References: <20261216135757.2179563-1-weihong.guan@gmail.com>
+ <20261216135757.2179563-2-weihong.guan@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216184318.704174-1-ericchancf@google.com>
-Subject: [PATCH] coresight: catu: Avoid calling tmc_etr_get_buffer() under raw_spinlock
-From: Eric Chan <ericchancf@google.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yabin Cui <yabinc@google.com>, 
-	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Eric Chan <ericchancf@google.com>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_104322_397278_90836148 
-X-CRM114-Status: GOOD (  14.21  )
-X-Spam-Score: -9.5 (---------)
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="HXdlDyRLI9sOBM2H"
+Content-Disposition: inline
+In-Reply-To: <20261216135757.2179563-2-weihong.guan@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,109 +77,69 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit a03a0a08c6fe ("coresight: catu: Introduce refcount and spinlock
-for enabling/disabling") wrapped catu_enable_hw() in
-guard(raw_spinlock_irqsave)(&catu_drvdata->spinlock). However, since
-commit 6148652807ba ("coresight: Enable and disable helper devices
-adjacent to the path"), catu_enable_hw() calls tmc_etr_get_buffer().
+--HXdlDyRLI9sOBM2H
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-In CS_MODE_SYSFS, tmc_etr_get_sysfs_buffer() allocates and frees ETR
-buffers with GFP_KERNEL (which may sleep, e.g. via cma_alloc() in flat
-mode) and takes the ETR spinlock. Calling it under
-catu_drvdata->spinlock triggers "BUG: scheduling while atomic" and nests
-the two spinlocks.
+On Wed, Dec 16, 2026 at 01:57:54PM +0000, Weihong Guan wrote:
+> GEDU Tech (https://www.nanocode.cn) of Shanghai makes the YourLand
+> CodeBook, a laptop built around the Rockchip RK3588. YourLand is its
+> brand.
 
-Move coresight_find_input_type() and tmc_etr_get_buffer() into
-catu_enable() before acquiring catu_drvdata->spinlock and pass etr_buf
-to catu_enable_hw(), matching how tmc_enable_etr_sink_sysfs() prepares
-its buffer before entering the spinlock critical section. In
-CS_MODE_PERF, tmc_etr_get_buffer() only does an atomic pointer lookup on
-the pre-allocated perf buffer. This also avoids leaking the claim tag
-when tmc_etr_get_buffer() fails, as the error path now returns before
-coresight_claim_device_unlocked().
+Compatibles should be for the company, not the brand.
+Company appears to be called "Gedu Information Technology (Shanghai)"
+not GEDU Tech.
+We typically use the website url for compatibles in these kinds of
+situations, so this would become "nanoland,.*"
 
-Fixes: a03a0a08c6fe ("coresight: catu: Introduce refcount and spinlock for enabling/disabling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Chan <ericchancf@google.com>
----
- drivers/hwtracing/coresight/coresight-catu.c | 31 ++++++++++----------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+pw-bot: changes-requested
 
-diff --git a/drivers/hwtracing/coresight/coresight-catu.c b/drivers/hwtracing/coresight/coresight-catu.c
-index d1f9c89dfeee..15934913a64d 100644
---- a/drivers/hwtracing/coresight/coresight-catu.c
-+++ b/drivers/hwtracing/coresight/coresight-catu.c
-@@ -394,18 +394,12 @@ static int catu_wait_for_ready(struct catu_drvdata *drvdata)
- 	return coresight_timeout(csa, CATU_STATUS, CATU_STATUS_READY, 1);
- }
- 
--static int catu_enable_hw(struct catu_drvdata *drvdata, enum cs_mode cs_mode,
--			  struct coresight_path *path)
-+static int catu_enable_hw(struct catu_drvdata *drvdata, struct etr_buf *etr_buf)
- {
- 	int rc;
- 	u32 control, mode;
--	struct etr_buf *etr_buf = NULL;
- 	struct device *dev = &drvdata->csdev->dev;
- 	struct coresight_device *csdev = drvdata->csdev;
--	struct coresight_device *etrdev;
--	union coresight_dev_subtype etr_subtype = {
--		.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM
--	};
- 
- 	if (catu_wait_for_ready(drvdata))
- 		dev_warn(dev, "Timeout while waiting for READY\n");
-@@ -420,13 +414,6 @@ static int catu_enable_hw(struct catu_drvdata *drvdata, enum cs_mode cs_mode,
- 	if (rc)
- 		return rc;
- 
--	etrdev = coresight_find_input_type(
--		csdev->pdata, CORESIGHT_DEV_TYPE_SINK, etr_subtype);
--	if (etrdev) {
--		etr_buf = tmc_etr_get_buffer(etrdev, cs_mode, path);
--		if (IS_ERR(etr_buf))
--			return PTR_ERR(etr_buf);
--	}
- 	control |= BIT(CATU_CONTROL_ENABLE);
- 
- 	if (etr_buf && etr_buf->mode == ETR_MODE_CATU) {
-@@ -456,12 +443,26 @@ static int catu_enable(struct coresight_device *csdev, enum cs_mode mode,
- 		       struct coresight_path *path)
- {
- 	int rc = 0;
-+	struct etr_buf *etr_buf = NULL;
-+	struct coresight_device *etrdev;
- 	struct catu_drvdata *catu_drvdata = csdev_to_catu_drvdata(csdev);
-+	union coresight_dev_subtype etr_subtype = {
-+		.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM
-+	};
-+
-+	etrdev = coresight_find_input_type(csdev->pdata,
-+					   CORESIGHT_DEV_TYPE_SINK,
-+					   etr_subtype);
-+	if (etrdev) {
-+		etr_buf = tmc_etr_get_buffer(etrdev, mode, path);
-+		if (IS_ERR(etr_buf))
-+			return PTR_ERR(etr_buf);
-+	}
- 
- 	guard(raw_spinlock_irqsave)(&catu_drvdata->spinlock);
- 	if (csdev->refcnt == 0) {
- 		CS_UNLOCK(catu_drvdata->base);
--		rc = catu_enable_hw(catu_drvdata, mode, path);
-+		rc = catu_enable_hw(catu_drvdata, etr_buf);
- 		CS_LOCK(catu_drvdata->base);
- 	}
- 	if (!rc)
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Thanks,
+Conor.
 
+>=20
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
+umentation/devicetree/bindings/vendor-prefixes.yaml
+> index 20a3b24319..aacef48553 100644
+> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> @@ -1981,6 +1981,8 @@ patternProperties:
+>      description: YSH & ATIL
+>    "^yones-toptech,.*":
+>      description: Yones Toptech Co., Ltd.
+> +  "^yourland,.*":
+> +    description: GEDU Tech (YourLand)
+>    "^youyeetoo,.*":
+>      description: Hong Kong Cybodev Tech Limited (youyeetoo)
+>    "^ys,.*":
+> --=20
+> 2.47.3
+>=20
+
+--HXdlDyRLI9sOBM2H
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLb9QAKCRB4tDGHoIJi
+0pW7AQCmxri8c46OPIRRd7/zvR+UoJalwCLbPntFci3QW1mmlwEA/T0sFXPPpaGE
+F1a4onQCLUJlu6paWHhQDeW8eBAukQE=
+=mWJi
+-----END PGP SIGNATURE-----
+
+--HXdlDyRLI9sOBM2H--
 
