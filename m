@@ -2,84 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B04606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:32:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80A5606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:33:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M+9WANiI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSv1TjKI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nT8XowZz;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IZmjnoH8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
-	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Type:Message-Id:MIME-Version:To:Date:Subject:From:Reply-To:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dsVuFDqnvzv4Jf4sYnRxYYkhEdEIBJRRXeYKuxfs3iI=; b=M+9WANiIOildh+kP4W7rNlgWVF
-	crMKqDeb1nTZRX99hurVW8vglz/jPazxSWhBkbAMCDwQi0rvPfelZIqVGNAsCOf1Wja8tckn0iPhZ
-	sGNSI4QSAPmgVeBfeLO782/SCWmklqjqRERNCJm3LKi6uT9LqozfNTjMCdZrTgzeyb/RWGTYz9tbj
-	o57a47adpSZNpmybKbHE8JfZIJ2MKLgZ0fmDgJIY8uhqIOjDL7GtYSbF41u+0ge/7AayCitcaeuWm
-	NdIR+O7zbQs9sWr01fzpYSAOucHCbX6eSYRy+ngFmQrfIUhp21t7HgI7oR9cAave+Ml+WCRDbU1iS
-	sactM2HQ==;
+	bh=P+cN8bbLCM5m1Ul3GWNA+E4M2ObL3oewducnmdyhiV0=; b=nT8XowZzX5Jpjzd4rwVhQXRFtE
+	TyvtueTUegCt3h4boiMvWgGmUNQG/qF7BSZKr0RLtTlxN6OKjHs3Ecg5mI1UayUaHg+8xSMyfpvX/
+	o8zY0fbWjF9DYeHaMVn1mcisVEU/6t3+X9e33S8qZg24VY5lYEEby0aMkuPKiECsZQ/eN8nrXnndd
+	8HeXHslzyApE0h5EQvXBJ/miluHpJ/hn1WJyY8XxjyE0oWO4VlS67hjw5C3MJrP4HZsHbaI0NN0kx
+	/n2D5t13nEpUuOYMnal+C4A9g/bkpJ15pAqUVueJV2nBRiSL0+QPhZyYoVXatamCPyxSjnRJV8vsH
+	vE0mFmAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtn7-0000000El4C-3wkC;
-	Wed, 16 Dec 2026 18:31:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdtoS-0000000ElCA-0UJu;
+	Wed, 16 Dec 2026 18:33:16 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtn6-0000000El40-291G
+	id 1xdtoP-0000000ElBY-3bHL
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 18:31:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 04E6540051;
-	Wed, 16 Dec 2026 18:31:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44DC1F01568;
-	Wed, 16 Dec 2026 18:31:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445911;
-	bh=dsVuFDqnvzv4Jf4sYnRxYYkhEdEIBJRRXeYKuxfs3iI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QSv1TjKIdmfc2bdaVBLVCdIS9Lmf8HBEZCbxV5UD+ySVuG+2tgGu4xsUlG8Ed6vuL
-	 2mPzRlVIkpytBuOusESCia9rc+TcAq/EfgW0VrdkESEutgQXzOJ4x6jqL/RmPFaAF+
-	 tcSO9FjZkv04aAqsCBePEHUIVyC5rxYoHEJBRJemB0CLXyEsiYZxA6yNnXNW63j4FC
-	 NzN1ogb8xdzvKaI0mGa33rWmgVc0FK4ujY0HRbYWJgpbdAs11aghG6XKrIk/AnLOMG
-	 S4NTUvCOIl38l02qjeo8t5Z6kHGhz1IQ0jGOHxAQHGUKoG6XaMpUt4SdHlexqIxSU7
-	 kPXdBzuBhoXGg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdtn3-0000000CHBH-2ZL3;
-	Wed, 16 Dec 2026 18:31:49 +0000
-Date: Wed, 16 Dec 2026 18:31:49 +0000
-Message-ID: <864icduley.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Troels Vognbjerg <hekatombe@gmail.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] arm64: SMCCC v1.1 register clobbering on Qualcomm Glymur
-In-Reply-To: <ayKphRtVkbZn13tj@J2N7QTR9R3.cambridge.arm.com>
-References: <CAPMyOuAcfkwkmUfBui8V52ySTkmC_xFxGWpum7D_c=6c_TtMpQ@mail.gmail.com>
-	<ayKphRtVkbZn13tj@J2N7QTR9R3.cambridge.arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Wed, 16 Dec 2026 18:33:15 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797445991;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=P+cN8bbLCM5m1Ul3GWNA+E4M2ObL3oewducnmdyhiV0=;
+	b=IZmjnoH84O8TdWqjj9cwyVc/b+F4qvysnaiNhw+MW4oi7S7hvGlqL5j9PFcXz1ck5YDZyJ
+	s7xWLXD7wZDonBUu9FVojJLxKQe/NJbRbkMspPxzL0G3HrV1wNkhZ3+SKqWfF7+annfM+E
+	Aru9Iy3jNXE6VtMYILUdb1uho30f1zM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-118-8SyPxRD9PIyXF5czdcHdrg-1; Wed,
+ 16 Dec 2026 18:33:06 +0000
+X-MC-Unique: 8SyPxRD9PIyXF5czdcHdrg-1
+X-Mimecast-MFC-AGG-ID: 8SyPxRD9PIyXF5czdcHdrg_1797445985
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 25DD719560AF;
+	Wed, 16 Dec 2026 18:33:05 +0000 (UTC)
+Received: from [172.20.95.169] (unknown [10.30.45.107])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DE31B1956086;
+	Wed, 16 Dec 2026 18:33:03 +0000 (UTC)
+From: cki-project@redhat.com
+Subject: =?utf-8?b?4pyF?= PASS (MISSED 2 of 54): Test report for for-kernelci
+ (7.4.0-rc7, upstream-arm-next, 90d6af67)
+Date: Wed, 16 Dec 2026 18:33:03 -0000
+To: will@kernel.org, catalin.marinas@arm.com,
+ linux-arm-kernel@lists.infradead.org
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Message-Id: <29430.126121613330600889@us-mta-118.us.mimecast.lan>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: _kGLWhqw15zV5B6C0Vkh4RDuJhZLPC1LME-f_Bwef2M_1797445985
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: mark.rutland@arm.com, hekatombe@gmail.com, lpieralisi@kernel.org, sudeep.holla@kernel.org, catalin.marinas@arm.com, will@kernel.org, andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_103314_043372_ABD6353B 
+X-CRM114-Status: UNSURE (   7.03  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: 0.5 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,65 +84,75 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 15:08:53 +0000,
-Mark Rutland <mark.rutland@arm.com> wrote:
->=20
-> On Sun, Dec 13, 2026 at 12:55:32PM +0100, Troels Vognbjerg wrote:
-> > Hi,
->=20
-> Hi,
->=20
-> > While testing a KASAN-enabled kernel on ASUS Zenbook A14 (UX3407NA,
-> > Qualcomm Glymur, BIOS 316), I encountered an early boot panic in
-> > arm_smccc_hypervisor_has_uuid().
-> > As far as I can tell this is caused by Glymur firmware clobbering the
-> > x4 register during the SMC call.
-> > Changing arm_smccc_hypervisor_has_uuid to explicitly declare x4=E2=80=
-=93x17
-> > as potentially clobbered by the SMC call made the kernel bootable again.
-> > However the system still struggles with odd lockups and spontaneous res=
-ets
-> > that I haven't been able to pin down the reason for.
-> >=20
-> > The panic message:
-> > [    0.000000] KernelAddressSanitizer initialized (generic)
-> > [    0.000000] psci: probing for conduit method from DT.
-> > [    0.000000] psci: PSCIv1.1 detected in firmware.
-> > [    0.000000] psci: Using standard PSCI v0.2 function IDs
-> > [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
-> > [    0.000000] psci: SMC Calling Convention v1.1
->=20
-> Given FW rports it implements SMCCCv1.1, this is a clear FW bug, and
-> presumably it might be clobbering registers across other SMCCC calls.
->=20
-> From SMCCCv1.1 onwards, registers r4 to r17 must be preserved unless
-> they contain results. The SMCCC spec is pretty clear about that. See
-> section 2.6 ("SMC32/HVC32 argument passing"), and section 2.7
-> ("SMC64/HVC64 argument pass") in DEN0028:
->=20
->   https://support.arm.com/documentation/den0028/hb/
->=20
-> Is there any way to report this bug to Qualcomm?
+Hi, we tested your kernel and here are the results:
 
-The Cc list has at 3 QC employees...
+    Overall result: PASSED
+             Merge: OK
+           Compile: OK
+              Test: OK
 
-FWIW, the QN10 (same SoC, same manufacturer) seems to suffer from
-something similar, as enabling KASAN results in a non-booting machine
-(I don't have a serial console on this box, unfortunately, so no way
-to capture a ).
+Tested-by: CKI Project <cki-project@redhat.com>
 
-Also, given that this stuff relies on firmware interfaces for power
-management, random clobbering of registers is likely to be fatal.
+Kernel information:
+    Commit message: Merge branch 'for-next/core' into for-kernelci
 
-	M.
+You can find all the details about the test run at
+    https://datawarehouse.cki-project.org/kcidb/checkouts/redhat:3208249627
 
---=20
-Without deviation from the norm, progress is not possible.
+One or more kernel tests failed:
+    We also see the following known issues which are not related to your ch=
+anges:
+        Issue: [rawhide] denied  { unlink } for  pid=3D1 comm=3D"systemd" n=
+ame=3D"io.systemd.PTYBroker" dev=3D"tmpfs" ino=3D809 scontext=3Dsystem_u:sy=
+stem_r:init_t:s0 tcontext=3Dsystem_u:object_r:systemd_varlink_registry_t:s0=
+ tclass=3Dlnk_file permissive=3D1
+            URL: https://redhat-internal.slack.com/archives/C04EX425HP1/p17=
+96634729717249
+            Affected tests:
+                Boot test [aarch64]
+                Reboot test [aarch64]
+        Issue: [upstream] Hardware - Firmware test suite - auto-waive failu=
+res
+            URL: https://gitlab.com/cki-project/infrastructure/-/issues/779
+            Affected tests:
+                Hardware - Firmware test suite [aarch64]
+        Issue: selinux-policy: serge-testsuite: Client ioctl BINDER_WRITE_R=
+EAD error: Invalid argument
+            URL: https://lore.kernel.org/selinux/CAAUqJDt1pXQ2KVBvMoMiDrzz8=
+ishonqhQ0nnQLEppot4nmv9Bw@mail.gmail.com/T/
+            Affected tests:
+                selinux-policy: serge-testsuite [aarch64]
+
+
+Tests that were not ran because of internal issues:
+    /distribution/command [aarch64]
+    Reboot test [aarch64]
+
+
+If you find a failure unrelated to your changes, please ask the test mainta=
+iner to review it.
+This will prevent the failures from being incorrectly reported in the futur=
+e.
+
+Please reply to this email if you have any questions about the tests that w=
+e
+ran or if you have any suggestions on how to make future tests more effecti=
+ve.
+
+        ,-.   ,-.
+       ( C ) ( K )  Continuous
+        `-',-.`-'   Kernel
+          ( I )     Integration
+           `-'
+___________________________________________________________________________=
+___
+
 
