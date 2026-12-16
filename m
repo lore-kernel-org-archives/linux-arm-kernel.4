@@ -2,76 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6521606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A337606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:28:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PCPbDnc1;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iwjMNCnl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uhI8RnuK;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=mhaooTZ/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=a9fAMQxEBap89wXIClGmXiNO4afUYamgfT7ciLBrUU8=; b=PCPbDnc18pXSBf1dIT8QyA7UXD
-	M3E4zO9JSzE9pjsaSG9kyXufBWRqhasoCO/5EAO6jzl8/kGJPIqr0mOx94XXNMEKOZeFvd0ywkbYD
-	TIM1PZjNfGuAXmV5LDRLElGCM5KtYs7dtOWqeb6qNug96YWZ7lNFXAef3KS6s/IcAjCrE7SL5K+m5
-	/JpxPzepxZAWxPddihZT3M4iAkfDvV5W+GAf3S9oZMO3v8bDKvFtS02WZ6Bw1xwBeBEuhC8JYnLtV
-	+PwqEEweGjsuOMFmq34XaCGOwpaTz2fQBWyBpo9OSv+tT0JZWK7GMMq/+dVnuzWFC8ssIP+bhc5qR
-	5Ak4/zSw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=LBaXKtq5c5uxH6EoBzcOc4thNNeqIvlsBxL2dc9sO8Q=; b=uhI8RnuKcWiHes
+	8+n/5z7SvXA1cOGcIGDiCCV7TE6YjhtFMsYuxe4fxMFBiQzEaQcXadCPnK/5gqeuYNj+ESoTaKY9B
+	digf8JR82cOXEb7DZvbgiZJR2WNM0Sd7ShvIjHlQ9aSqPHCY0S25bYG7v5K5aKpmlLtCJwbLFmjEk
+	ig0M5wt5kyhshHPmjnhLMYP9badWjaG5m1Hgtp5C/EvsRG8EhCa2UtXqatn4HGJ7LSBp8EvQkycpE
+	uQ6r0EO5ImhUYBzTENPAbeuvsvNSNU47892VKeJzPaC7Y0zKwNfiKKdpmJSMNHXB58m/T0IUIIX5C
+	lQKAPAz05yujAKDhj6Mw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrqD-0000000ENvG-2ZgO;
-	Wed, 16 Dec 2026 16:26:57 +0000
-Received: from out-96.mta1.migadu.com ([2001:41d0:203:375::60] helo=mta1.migadu.com)
+	id 1xdrrJ-0000000EOBb-3wvc;
+	Wed, 16 Dec 2026 16:28:05 +0000
+Received: from mail-northeuropeazon11011015.outbound.protection.outlook.com ([52.101.65.15] helo=DU2PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrq8-0000000ENtH-2op4
+	id 1xdrrG-0000000EOAO-0nU7
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 16:26:55 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=bTs7ZzBFWxQOYD7WZl32anShzukhit69R64+ZzSbs+U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797438410; v=1; x=1798043210;
- b=iwjMNCnloSnjtEay+BqdsNyXp4VWSlIh3jM58EpAjaIljNB7UDuUQGKRCZK8/CX0p0I2lPpT
- TWP/kaA4Xu73yoTQm2Vl5YhgcOaZh5HM5BWGNxh42mCrHXIc1kyWUGGaKigiQ/45xI1gLHheDK8
- A1SHd/m3JYunb21sY/AwgE0A=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 2ed36a82ae5edfc0;
-	Wed, 16 Dec 2026 16:26:50 +0000
-X-Mizu-Trace-ID: 2ed36a82ae5edfc0
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 00:26:40 +0800
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Stefan Wahren <wahrenst@gmx.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
-	Andrea della Porta <andrea.porta@suse.com>, Phil Elwell <phil@raspberrypi.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com, 
-	Jonathan Bell <jonathan@raspberrypi.com>
-Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
-Message-ID: <20261217001506.fa77@ccyhp.duckdns.org>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-1-cheng-yang.chou@linux.dev>
- <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
- <20261214155220.1137@ccyhp.duckdns.org>
- <f4651a65-cd71-49da-9a17-b23ef9d6dd29@gmx.net>
- <d77a3995-f0c2-46f1-8598-1a5a7723e37c@roeck-us.net>
- <73c687a9-ea4d-4cc8-a2c1-7ed1e4a3b594@gmx.net>
- <cf292867-0549-4469-bd56-f19f38e57176@roeck-us.net>
+	Wed, 16 Dec 2026 16:28:04 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pfQlJxwXSQCO/nQPDE/QXXVMP2pqNV58k08Aee2ExLJTQ75fon1cW+6uIg1pBR9sA4fPFFmPKTCGCZe1f58ZMILyFMqlqHGuzyTmbIvYPPPsimETJrPwK6EEIyVbV1F/fzszm5X6c6LUolxhcJQVg/RmfvV5nnxeXIzJ9+sdbW95vPQWavAEFCXPfdO/v2UYgqK8ROsW62HmUXWNo8q9edpu2M3I2e+RQL9utJ+kzc17mHBYOn8vC2AOccKKDCvXeJKgBBimsWvOCnEqVtG6lVgziFS9Ktjod/nX3r6nZcuuor9leLlCakc6oTvj2FadB6b9Snd8O/KEpfZToMBRDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LBaXKtq5c5uxH6EoBzcOc4thNNeqIvlsBxL2dc9sO8Q=;
+ b=wMmaE7U9jKgHiEZrD1Mt241IBsjnKd+/b8jusHnbMWV597meIcszDuAnTTLhNAeKjXWlESGvEuG0QWX4x/73/8D9gHIGwj8F8MrabB7PDMW0cL+DzR2G3T+jOgZgl51+ZwFwShmYgfgU2RoAhm6bQukGdLxcL3Aa46yvluwGvQ/H0uKfb3X+nt2betFgcJVXoSQz9lVm9dL5jcyK1rwIVXDKMb/4j7vYsiu40AWskbdzfnGZQwSnMEnUrZDZEqO8OsZhu1RBGRdsDVQsc/CXwcqiDdm516VOVUXrK4l9YNzfKZDkXoSqkSIN03U2rslU3wjUnZu4kHlkhYfdn/CG0w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LBaXKtq5c5uxH6EoBzcOc4thNNeqIvlsBxL2dc9sO8Q=;
+ b=mhaooTZ/7oGUtsrjYgF8uGme9xOKL0vXNFyMGU2S1oMim9CX3zkUvpmRmsjkPj7mmXBGxWsDhGZJC72F0KWPeqZkyR+T4j+v9dhxH4Nr3gmzXxottbY47a8N/+vSrouBUlWA2R0LYtx9f3D3T8eUJaVE2gBx2g2G81LFpCWBsqyqw0MQlMYpCHwjYFKh5JlMnEqVPqbLjSDuCTyASu1NgYqj1kBcTZRHl3iRbepOJmrl0D4ZxrpeZVlYMRcEdrEshbCkPb6kepzja7LXHkAByuCDO98GY+U5HGS9UgscpKhtwFxfG1ws0qiT61JEVwQ+Qi0hkirjixShxdltKB8W7Q==
+Received: from AS4P195CA0027.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:5d6::16)
+ by AM0PR10MB3266.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:208:183::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 16:27:54 +0000
+Received: from AM2PEPF00070CF8.eurprd02.prod.outlook.com
+ (2603:10a6:20b:5d6:cafe::47) by AS4P195CA0027.outlook.office365.com
+ (2603:10a6:20b:5d6::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 16:27:54 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ AM2PEPF00070CF8.mail.protection.outlook.com (10.167.242.10) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 16:27:53 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
+ 2026 17:29:28 +0100
+Received: from [10.252.17.104] (10.252.17.104) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
+ 2026 17:27:51 +0100
+Message-ID: <6c9a9a78-efb2-462d-83ac-459335fab323@foss.st.com>
+Date: Wed, 16 Dec 2026 17:27:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 01/11] dt-bindings: iio: adc: add stm32mp2 mdf filter
+To: Conor Dooley <conor@kernel.org>
+CC: Jonathan Cameron <jic23@kernel.org>, David Lechner
+	<dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, "Andy
+ Shevchenko" <andy@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+	"Sumit Semwal" <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+	<christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, "Arnaud
+ Pouliquen" <arnaud.pouliquen@foss.st.com>, Liam Girdwood
+	<lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela
+	<perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Fabrice Gasnier
+	<fabrice.gasnier@foss.st.com>, <linux-iio@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+References: <20261118-upstream_mdf_v2-v2-0-7939d3c3720a@foss.st.com>
+ <20261118-upstream_mdf_v2-v2-1-7939d3c3720a@foss.st.com>
+ <20261123-barbecue-trickily-4ae8d9f01b3d@spud>
+ <a11d734e-3c08-405b-86ac-96cc10bd6a34@foss.st.com>
+ <20261203-acuteness-front-db9dccc3746e@spud>
+Content-Language: en-US
+From: Olivier MOYSAN <olivier.moysan@foss.st.com>
+In-Reply-To: <20261203-acuteness-front-db9dccc3746e@spud>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <cf292867-0549-4469-bd56-f19f38e57176@roeck-us.net>
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM2PEPF00070CF8:EE_|AM0PR10MB3266:EE_
+X-MS-Office365-Filtering-Correlation-Id: 63a580f2-adc0-40ed-4fbc-08df5b91892d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|82310400026|7416014|376014|1800799024|56012099006|4143699003|11063799006|261009223027099003|6133799003|3023799007|13003099007|22082099003|18002099003|261022075727099003|261022105027099003|261022113327099003|261028144727099003|261021135927099003|261026121527099003|261021123027099003|261102123227099003|261022115727099003|261021130227099003|261021121427099003|261026130827099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: /ow6fsDWfQln3btKycldSPWrG6IRkwT/dFx5r3TZNRUhBly7Wwvjz8r+pTeBBCB1YS5CxfMbOuZn5hyqF3iAkjnj4bbzrF7bgmEoywwkOEaiSZ/AXJznuSzWggnksoFxEtlRpyJfPY4ozDH9SBNTTJQO+8yZhLTbWBlu62zdKG8TbPx9q+fmjV6GryvccLDtr0umURSihNAcelMb2JZ4tWWAXhoqSpgY7YXRM4cbROwtGr8Q2Z1cS5bIQEz2izzhF0uehfdw2uyz10F4wuihlHe1Tbn9zBGKHj0f1S74kcAfQOjY9T30nMos9RIUfgnBXuirzww7SdiCa8jsYzHwlH03YxzC1bDeXHSOqT3DCTnXG+Sk+nWyG39AC6tJsulh6FByapTi3aaCSHlP8Kdu7EWexiDeHdL8wYheDlid5gKys+GqcQ+TTjwYxhF2cnhtC4d24PeSGHOs+V5x3NXtP2ylRFlkkJLWpquO13W4eRPFBZnI3O5IMjCOCNgpNqHXMvmxHFCvtWUj8ilWWYF0A9nlLf//gG6RthFIyWEVLW2vvi+99XXThD2oMCgxsoEld//B0UG5pKe4mDEfP8tQmf0G03qOpTXG11On8W/5JbR2UVq65Clsd42zqSbNazFIuAHeebzfiXlzuHAIbic8lw==
+X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(82310400026)(7416014)(376014)(1800799024)(56012099006)(4143699003)(11063799006)(261009223027099003)(6133799003)(3023799007)(13003099007)(22082099003)(18002099003)(261022075727099003)(261022105027099003)(261022113327099003)(261028144727099003)(261021135927099003)(261026121527099003)(261021123027099003)(261102123227099003)(261022115727099003)(261021130227099003)(261021121427099003)(261026130827099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: xY45mU8VIGPoGLlIm2PsW7qb4Uw3/bBA4SIQTumS9/4Q+UXx0LuonSZpl2tCl6aZt5e6l4BZ4BxIrzVvw/fA1gVlLCOT1KgGAkHKIfOHGwDY77IEGtQxud0GNL8ZJIhrRifDXzZssQDR/kVOk1h9AwluVfQlEq+XPbmKXKfoJRp+ZfVUIgUpVJg8zRIEouV1OMsJPqfSl3XufeWV58VxU08Q1hai9H29dsLgJHmxJrOQrkHBWSVaZqBG2I3aHHmF39q7FQbIO+FzIw/yMx1WrsNNl66FOtQCirpBOCbeSRICsRnTfbIm70wRo8Nru7iCgYbQrCInhMKNAV0BhSrODcAhip/Y28DdkVDeKdYuf7JbiPqjkt+9xFF/R2UV32Vpsph4NZSgvMd13az4TA95FQkU5hMIPYIsBA2FvpZ4V9FJ5Yu81mKB6UiAcXfH/Sj2
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:27:53.8935
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 63a580f2-adc0-40ed-4fbc-08df5b91892d
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: AM2PEPF00070CF8.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3266
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_082653_198406_2E22E4EA 
-X-CRM114-Status: GOOD (  37.13  )
+X-CRM114-CacheID: sfid-20261216_082802_599363_C8CBE690 
+X-CRM114-Status: GOOD (  27.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,90 +142,517 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Guenter, Stefan,
+Hi Connor,
 
-On Mon, Dec 14, 2026 at 03:20:50PM -0800, Guenter Roeck wrote:
-[...]
-> > > > > > > +Description
-> > > > > > > +-----------
-> > > > > > > +
-> > > > > > > +The RP1 I/O controller contains a successive-approximation ADC with 12-bit
-> > > > > > > +resolution (ENOB 9.5 bits) at 500 kSPS. It has four external inputs and an
-> > > > > > > +internal temperature sensor. Each reading starts a single conversion, scaled
-> > > > > > > +by the voltage of the vref supply.
-> > > > > > > +
-> > > > > > > +Sysfs entries
-> > > > > > > +-------------
-> > > > > > > +
-> > > > > > > +======================= ======================================================
-> > > > > > > +in[0-3]_input        Voltage of ADC input ain0 to ain3 in millivolts
-> > > > > > > +in[0-3]_label        "ain0" to "ain3"
-> > > > > > It would be nice to document somewhere if and to which signal ain0 ... 3 is
-> > > > > > connected on a Raspberry Pi 5.
-> > > > > Well, i couldn't find this in any public document. On my rpi5, ain0 and
-> > > > > ain1 read steady values (about 1.47V and 2.59V), and ain2 and ain3 drift
-> > > > > as if they were not connected.
-> > > > > 
-> > > > > Phil, or other rpi folks, do you know what ain0 and ain1 are connected
-> > > > > to? If that can be shared, i will add it to doc, thanks.
-> > > > please slow down before sending a new series, I don't think the new series has a chance to hit v7.5. We should give them a realistic amount of time to answer.
-
-Sorry for sending v3 so soon. No rush for v7.5, I just had time to work
-on it. I'll wait for Phil's answer on ain0-ain3 before sending v4.
-
-> > > > 
-> > > > Since ain2 and ain3 are not connected, I think this driver should be an IIO ADC driver and we should map the really wired channels in the board device tree:
-> > > > 
-> > > >      iio-hwmon {
-> > > >          compatible = "iio-hwmon";
-> > > >          io-channels = <&rp1_adc 0>, ...
-> > > >      };
-> > > > 
-> > > > AFAIU a hwmon driver should know about the function of its channels. This doesn't seem to be the case here. This also refers to this older discussion [1].
-> > > > 
-> > > 
-> > > Does it ? Why ? Many hwmon drivers are chip drivers, and the driver
-> > > has no clue what its sensor pins are connected to. The question is
-> > > if a chip is typically used for hardware monitoring, not what
-> > > specifically it is connected to.
-> > > 
-> > > There may be reasons for making this an iio driver if it is known
-> > > that the ADC inputs are (or may be) not associated with hardware
-> > > monitoring, but your argument, without context, is just bogus, sorry.
-> > Okay, I'm sorry for the confusion; I misunderstood. From my understanding the chip is used for hardware monitoring and the 4 analog channels are not general purpose.
-> > 
-> > But shouldn't the driver avoid exposing unconnected ADC channels?
-> > 
-> > I'm not aware, how to achieve this without io-channels.
-> > 
+On 12/3/26 18:07, Conor Dooley wrote:
+> On Wed, Nov 25, 2026 at 04:58:22PM +0100, Olivier MOYSAN wrote:
+>> Hi Conor,
+>>
+>> On 11/23/26 18:30, Conor Dooley wrote:
+>>> With an eye to accepting something of this nature, rather than a rework,
+>>> I have some initial questions before suggesting some remodeling of what
+>>> is here.
+>>>
+>>> On Wed, Nov 18, 2026 at 04:17:46PM +0100, Olivier Moysan wrote:
+>>>> Add bindings that describes STM32 MDF settings to support
+>>>> digital filtering for Pulse Density Modulation (PDM) microphones
+>>>> and analog sigma delta modulators, on STM32MP2 SoCs.
+>>>>
+>>>> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+>>>> ---
+>>>>    .../bindings/iio/adc/st,stm32mp25-mdf.yaml         | 341 +++++++++++++++++++++
+>>>>    1 file changed, 341 insertions(+)
+>>>>
+>>>> diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
+>>>> new file mode 100644
+>>>> index 000000000000..e4925a38012d
+>>>> --- /dev/null
+>>>> +++ b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
+>>>> @@ -0,0 +1,341 @@
+>>>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>>>> +%YAML 1.2
+>>>> +---
+>>>> +$id: http://devicetree.org/schemas/iio/adc/st,stm32mp25-mdf.yaml#
+>>>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>>>> +
+>>>> +title: STMicroelectronics STM32 Multi-function Digital Filter (MDF) ADC
+>>>> +
+>>>> +maintainers:
+>>>> +  - Olivier Moysan <olivier.moysan@foss.st.com>
+>>>> +
+>>>> +description: |
+>>>> +  STM32 MDF ADC is a sigma delta analog-to-digital converter dedicated to
+>>>> +  interface external sigma delta modulators to STM32 micro controllers.
+>>>> +
+>>>> +properties:
+>>>> +  compatible:
+>>>> +    enum:
+>>>> +      - st,stm32mp23-mdf
+>>>> +      - st,stm32mp25-mdf
+>>>> +
+>>>> +  reg:
+>>>> +    minItems: 1
+>>>> +    maxItems: 2
+>>>> +
+>>>> +  clocks:
+>>>> +    maxItems: 1
+>>>> +
+>>>> +  "#clock-cells":
+>>>> +    enum: [0, 1]
+>>>> +
+>>>> +  clock-output-names:
+>>>> +    description: |
+>>>> +      CCK0 and CCK1 are optional output clocks, which share the same clock frequency,
+>>>> +      but can be gated independently to save power.
+>>>> +    minItems: 1
+>>>> +    items:
+>>>> +      - enum: [cck0, cck1]
+>>>> +      - const: cck1
+>>>> +
+>>>> +  "#address-cells":
+>>>> +    const: 1
+>>>> +
+>>>> +  "#size-cells":
+>>>> +    const: 1
+>>>> +
+>>>> +  ranges: true
+>>>> +
+>>>> +  resets:
+>>>> +    maxItems: 1
+>>>> +
+>>>> +  access-controllers:
+>>>> +    maxItems: 1
+>>>> +
+>>>> +  power-domains:
+>>>> +    maxItems: 1
+>>>> +
+>>>> +  st,interleave:
+>>>> +    description: |
+>>>> +      Number of interleaved filters, starting from filter 0. For a value N,
+>>>> +      filters 0 through N - 1 participate in interleaving. Their samples are
+>>>> +      multiplexed into a single channel and retrieved through the device
+>>>> +      associated with filter 0. Filters 1 through N - 1 must be enabled and
+>>>> +      inherit their configuration from filter 0. If absent, interleaving is
+>>>> +      disabled.
+>>>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>>>> +    minimum: 2
+>>>> +    maximum: 8
+>>>> +
+>>>> +required:
+>>>> +  - compatible
+>>>> +  - reg
+>>>> +  - ranges
+>>>> +  - clocks
+>>>> +  - "#address-cells"
+>>>> +  - "#size-cells"
+>>>> +
+>>>> +additionalProperties: false
+>>>> +
+>>>> +patternProperties:
+>>>> +  "^sitf@[0-9]+$":
+>>>> +    type: object
+>>>> +    description: |
+>>>> +      Serial interface configuration, managed by the MDF core. Pin control
+>>>> +      states for the serial interface pins belong to the MDF parent node.
+>>>> +
+>>>> +    properties:
+>>>> +      reg:
+>>>> +        description: Specify the SITF serial interface instance
+>>>> +        maxItems: 1
+>>>> +
+>>>> +      clocks:
+>>>> +        description: |
+>>>> +          Serial interface clock (optional depending on interface mode)
+>>>> +        maxItems: 1
+>>>> +
+>>>> +      st,sitf-mode:
+>>>> +        description: |
+>>>> +          Select serial interface protocol
+>>>> +          - spi: SPI mode
+>>>> +          - lf_spi: low frequency SPI mode for low power applications
+>>>> +        $ref: /schemas/types.yaml#/definitions/string
+>>>> +        enum:
+>>>> +          - spi
+>>>> +          - lf_spi
+>>>> +
+>>>> +    required:
+>>>> +      - reg
+>>>> +      - st,sitf-mode
+>>>> +
+>>>> +    additionalProperties: false
+>>>> +
+>>>> +  "^filter@[0-9]+$":
+>>>> +    type: object
+>>>> +    description: Digital filter path child node
+>>>> +
+>>>> +    properties:
+>>>> +      compatible:
+>>>> +        enum:
+>>>> +          - st,stm32mp25-mdf-dmic
+>>>> +          - st,stm32mp25-mdf-adc
+>>>
+>>> These two compatibles don't represent different hardware, just different
+>>> roles from the same hardware, right?
+>>>
+>>
+>> Yes, both compatibles refer to the same MDF filter hardware. They
+>> distinguish two uses of that filter: IIO data acquisition and digital
+>> microphone audio capture through ASoC framework.
 > 
-> I hwmon drivers it is usually done with per-channel sub-nodes which
-> would be disabled or not provided in devicetree if a channel is disabled
-> (and could provide a label if the use is known for a given hardware).
-
-
-If some of ain0-ain3 are not connected on the RPi 5, v4 can add channel@0
-to channel@3 sub-nodes with reg and label, like ti,tmp421.yaml, and the
-rpi-5 dts can disable the unconnected ones. Would that work for both of you?
-
-Thanks.
-
+> Different compatibles for the same hardware for different use cases like
+> this is not something we permit. Seems like you should be able to
+> differentiate use case based on whether you have dai or iio properties
+> in the node. The main iio or w/e driver should be able to set the kernel
+> up to deal with whether not the iio or asoc code paths should be taken
+> without probing individual drivers from DT for each node. On top of
+> that, compatibles for channels like this isn't something we want either.
 > 
-> Either case, if you prefer drivers to be implemented as iio drivers and
-> not as hardware monitoring drivers, I'd suggest to feed the driver/patch
-> into a recent AI model and ask it to provide a list of reasons why this
-> driver (or any driver, really) should be implemented as IIO driver.
-> I played with it, just for fun, and found that it is really powerful. It
-> it will (very likely) provide you with a list of strong sounding arguments.
 
--- 
-Cheers,
-Cheng-Yang
+Ok. The #sound-dai-cells property is mandatory in audio use case, to 
+declare the node as a DAI. I think, that this property can be used to 
+discriminate between audio and analog UC.
+
+>>
+>>>> +
+>>>> +      reg:
+>>>> +        description: Specify the MDF filter instance
+>>>> +        maxItems: 1
+> 
+> I also wonder if this reg property is implemented incorrectly.
+> It feels like this should be size cells of 0, address cells of 1, to
+> match the numbering in the documentation. Binning compatibles for these
+> nodes, and therefore not actually probing a mmio driver based on them,
+> means the driver could translate a 1 into whatever offset that actually
+> represents.
+> It's the same for the SITFs too. Numbers matching the docs are also much
+> more natural for anyone actually implementing something using this
+> binding, rather than having to look at the register map to figure out
+> what the right reg entry is for the setup they have.
+> 
+
+SITFs and filters both use hardware indices from 0 to 7.
+I wonder how to preserve this numbering without duplicating unit-addresses.
+Would separate sitfs and filters container nodes be acceptable ?
+Or may I keep current binding ?
+
+Something like:
+     sitf {
+         #address-cells = <1>;
+         #size-cells = <0>;
+
+         sitf0: sitf@0 {
+         }
+     }
+
+     filters {
+         #address-cells = <1>;
+         #size-cells = <0>;
+
+         filter0: filter@0 {
+         }
+     }
+
+>>>> +
+>>>> +      interrupts:
+>>>> +        maxItems: 1
+>>>> +
+>>>> +      dmas:
+>>>> +        maxItems: 1
+>>>> +
+>>>> +      dma-names:
+>>>> +        items:
+>>>> +          - const: rx
+>>>> +
+>>>> +      "#io-channel-cells":
+>>>> +        const: 1
+>>>> +
+>>>> +      '#address-cells':
+>>>> +        const: 1
+>>>> +
+>>>> +      '#size-cells':
+>>>> +        const: 0
+>>>> +
+>>>> +      st,cic-mode:
+>>>> +        description: |
+>>>> +          Cascaded-integrator-comb (CIC) filter configuration
+>>>> +          - 0: MCIC & ACIC filters in FastSinc mode
+>>>> +          - [1-3]: MCIC & ACIC filters in Sinc mode order 1 to 3
+>>>> +          - [4-5]: Single CIC filter in Sinc mode order 4 to 5
+>>>> +          For audio purpose it is recommended to use CIC Sinc4 or Sinc5
+>>>> +          This property is mandatory for filter 0 or filters not used in interleave mode.
+>>>> +        $ref: /schemas/types.yaml#/definitions/uint32
+>>>> +        minimum: 0
+>>>> +        maximum: 5
+>>>> +
+>>>> +      st,delay:
+>>>> +        description: Filter delay in samples
+>>>> +        $ref: /schemas/types.yaml#/definitions/uint32
+>>>> +        maximum: 127
+>>>> +
+>>>> +      st,rs-filter-bypass:
+>>>> +        description: Bypass RSFLT reshaping filter.
+>>>> +        $ref: /schemas/types.yaml#/definitions/flag
+>>>> +
+>>>> +      st,hpf-filter-cutoff-bp:
+>>>> +        description: |
+>>>> +          High Pass Filter (HPF) cut-off frequency expressed as a fraction of the PCM sampling rate.
+>>>> +          Cut-off frequency = st,hpf-filter-cutoff-bp x Fpcm / 10000.
+>>>> +          If this property is not defined the HPF is disabled.
+>>>> +        enum: [625, 1250, 2500, 9500]
+>>>> +
+>>>> +      st,sync:
+>>>> +        description:
+>>>> +          Synchronize to another filter.
+>>>> +          Must contain the phandle of the filter providing the synchronization.
+>>>> +        allOf:
+>>>> +          - $ref: /schemas/types.yaml#/definitions/phandle-array
+>>>> +          - maxItems: 1
+>>>> +
+>>>
+>>>> +      st,sitf:
+>>>> +        $ref: /schemas/types.yaml#/definitions/phandle-array
+>>>> +        items:
+>>>> +          - items:
+>>>> +              - description: Phandle of the serial interface connected to the digital filter
+>>>> +              - description: |
+>>>> +                  The phandle's argument selects the bitstream on the falling or rising edge
+>>>> +                  of the serial interface clock:
+>>>> +                  - 0: rising edge
+>>>> +                  - 1: falling edge
+>>>> +                enum: [0, 1]
+>>>> +                default: 0
+>>>> +        description:
+>>>> +          Should be phandle/bitstream pair.
+>>>
+>>> Can this ever be more than a single phandle?
+>>>
+>>
+>> Each MDF filter selects a single bitstream from one serial interface. The
+>> property contains only one phandle plus one argument that selects the rising
+>> or falling clock edge.
+> 
+> How does this differ from what the channels property is doing? I don't
+> understand what the channel property actually represents, since this
+> seems to be pointing at the mdf input that this filter uses.
+> 
+
+In audio mode, the channel node mainly provides an optional label and 
+settling time. I plan to remove the explicit IIO provider/consumer link 
+from the DT. I wonder whether the channel node should also be removed, 
+as its purpose may indeed be confusing. For audio, perhaps a default 
+settling time could be hard coded instead.
+
+>>
+>>>> +
+>>>> +      mdf-dai:
+>>>> +        type: object
+>>>> +        description: Audio interface for the MDF filter
+>>>> +
+>>>> +        properties:
+>>>> +          compatible:
+>>>> +            const: st,stm32mp25-mdf-dai
+> 
+> The "mdf-dai" node doesn't seem like it actually even represents a
+> device and exists just as another convenience for probing a linux driver.
+> 
+
+Yes, the mdf-dai node does not represent a real hardware.
+I will remove the st,stm32mp25-mdf-dai compatible and move audio 
+properties (e.g. #sound-dai-cells) and audio graph port to the filter node.
+This should not avoid to preserve the IIO/ASoC driver separation.
+
+>>>> +
+>>>> +          "#sound-dai-cells":
+>>>> +            const: 0
+>>>> +
+>>>> +          io-channels:
+>>>> +            description:
+>>>> +              From common IIO binding. Used to pipe external sigma delta
+>>>> +              modulator or internal ADC output to MDF channel.
+> 
+> Especially if the example is accurate and this just points to its own
+> parent node...
+> 
+
+Currently in audio mode, io-channels property allows the AMDF driver to 
+retrieve the filterâ€™s IIO device and its IIO channel. AMDF driver uses 
+the IIO consumer APIs to configure the sampling rate, control 
+acquisition and set the buffer watermark.
+An IIO device is associated with each filter to share the acquisition 
+control between analog and audio use cases. (DMA management ...)
+
+I think that an internal IIO mapping could replace the self-referencing 
+io-channels property while retaining the existing consumer APIs.
+
+>>>> +
+>>>> +          power-domains:
+>>>> +            maxItems: 1
+>>>> +
+>>>> +          port:
+>>>> +            $ref: /schemas/sound/audio-graph-port.yaml#
+>>>> +            unevaluatedProperties: false
+>>>> +
+>>>> +        required:
+>>>> +          - compatible
+>>>> +          - "#sound-dai-cells"
+>>>> +          - io-channels
+>>>> +
+>>>> +        additionalProperties: false
+>>>> +
+>>>> +    required:
+>>>> +      - compatible
+>>>> +      - reg
+>>>> +      - interrupts
+>>>> +      - dmas
+>>>> +      - dma-names
+>>>> +      - "#io-channel-cells"
+>>>> +      - "#address-cells"
+>>>> +      - "#size-cells"
+>>>> +      - st,sitf
+>>>> +
+>>>> +    patternProperties:
+>>>> +      "^channel@([0-7])$":
+>>>> +        type: object
+>>>> +        $ref: adc.yaml
+>>>> +        description: Represents the external channel which is connected to the MDF.
+>>>> +
+>>>> +        properties:
+>>>> +          reg:
+>>>> +            maximum: 7
+>>>> +
+>>>> +          io-backends:
+>>>> +            description:
+>>>> +              Used to pipe external sigma delta modulator or internal ADC backend to MDF
+>>>> +              channel.
+>>>> +            maxItems: 1
+>>>> +
+>>>> +        required:
+>>>> +          - reg
+>>>> +
+>>>> +        unevaluatedProperties: false
+>>>> +
+>>>> +    allOf:
+>>>> +      - if:
+>>>> +          properties:
+>>>> +            compatible:
+>>>> +              contains:
+>>>> +                const: st,stm32mp25-mdf-adc
+>>>> +
+>>>> +        then:
+>>>> +          patternProperties:
+>>>> +            "^channel@[0-7]$":
+>>>> +              required:
+>>>> +                - io-backends
+>>>> +          properties:
+>>>> +            mdf-dai: false
+>>>> +
+>>>> +    unevaluatedProperties: false
+>>>> +
+>>>> +examples:
+>>>> +  - |
+>>>> +    #include <dt-bindings/clock/st,stm32mp25-rcc.h>
+>>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>>>> +    mdf1: filter@504d0000 {
+>>>> +      compatible = "st,stm32mp25-mdf";
+>>>> +      ranges = <0 0x504d0000 0x1000>;
+>>>> +      reg = <0x504d0000 0x8>, <0x504d0ff0 0x10>;
+>>>> +      #address-cells = <1>;
+>>>> +      #size-cells = <1>;
+>>>> +      clocks = <&rcc CK_KER_MDF1>;
+>>>> +      #clock-cells = <1>;
+>>>> +      clock-output-names = "cck0", "cck1";
+>>>> +
+>>>> +      sitf5: sitf@300 {
+>>>> +        reg = <0x300 0x4>;
+>>>> +        st,sitf-mode = "spi";
+>>>> +        clocks = <&mdf1 0>;
+>>>> +        assigned-clocks = <&mdf1 0>;
+>>>> +        assigned-clock-rates = <2048000>;
+>>>> +      };
+>>>> +
+>>>> +      filter0: filter@84 {
+>>>> +        compatible = "st,stm32mp25-mdf-dmic";
+>>>> +        reg = <0x84 0x70>;
+>>>> +        #io-channel-cells = <1>;
+>>>> +        interrupts = <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>;
+>>>> +        dmas = <&hpdma 63 0x63 0x12 0>;
+>>>> +        dma-names = "rx";
+>>>> +        st,cic-mode = <5>;
+>>>> +        st,sitf = <&sitf5 0>;
+>>>> +        #address-cells = <1>;
+>>>> +        #size-cells = <0>;
+>>>> +
+>>>> +        channel@0 {
+>>>> +          reg = <0>;
+>>>> +        };
+>>>> +
+>>>> +        mdf-dai {
+>>>> +          compatible = "st,stm32mp25-mdf-dai";
+>>>> +          #sound-dai-cells = <0>;
+>>>> +          io-channels = <&filter0 0>;
+>>>> +        };
+>>>> +      };
+>>>> +
+>>>> +      filter@104 {
+>>>> +        compatible = "st,stm32mp25-mdf-adc";
+>>>> +        reg = <0x104 0x70>;
+>>>> +        #io-channel-cells = <1>;
+>>>> +        interrupts = <GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>;
+>>>> +        dmas = <&hpdma 64 0x63 0x12 0>;
+>>>> +        dma-names = "rx";
+>>>> +        st,cic-mode = <2>;
+>>>> +        st,sitf = <&sitf5 1>;
+>>>
+>>> Is this a realistic example, with multiple devices connected to the same
+>>> sitf? I assume it is technically possible, given what I have seen in the
+>>> docs but would anyone do this in reality?
+>>>
+>>
+>> Yes, sharing the same SITF clock and data line for stereo audio capture is a
+>> realistic use case. The microphones drive the data line on opposite clock
+>> edges, so two MDF filters can capture the two channels independently. This
+>> use case is documented here:
+>> https://wiki.st.com/stm32mpu/wiki/MDF_device_tree_configuration#MDF_audio_example
+>>
+>> What is probably not realistic in the example, is to mix audio and analog
+>> use cases (through st,stm32mp25-mdf-dmic and st,stm32mp25-mdf-adc). This was
+>> done to shorten the example. Maybe it would be worth splitting the audio and
+>> analog use cases.
+> 
+> Perhaps it would, wouldn't be a big change either so no harm in doing
+> it.
+> 
+> Thanks,
+> Conor.
+> 
+
+Regards
+Olivier
+
+>>>> +        #address-cells = <1>;
+>>>> +        #size-cells = <0>;
+>>>> +
+>>>> +        channel@1 {
+>>>> +          reg = <1>;
+>>>> +          settling-time-us = <1000>;
+>>>> +          io-backends = <&sd_adc1>;
+>>>> +        };
+>>>> +      };
+>>>> +    };
+>>>> +
+>>>> +...
+>>>>
+>>>> -- 
+>>>> 2.43.0
+>>>>
+>>
+
 
