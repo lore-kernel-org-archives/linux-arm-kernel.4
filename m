@@ -2,107 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59711606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:35:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208F1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=efW1gYpa;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qP9YfuAE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iALiu31y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KvvXv3zqlSnJtcg6ka5Y2plgIswqUVdrc//212pEeU4=; b=efW1gYpaw4j9XS
-	iORO5T7mt/pAD7kVRcxSHt9r9WD760IKVrH7ZnfDat4J6i+uIi4palY+kYzvivNuDg2KcwLwzZACs
-	VBZFm9ssHPHzgvBovDDBJNDSl6Iy4qMGXx8yX2UwFrda9U2T3eIEzMgurgzL/19ROy2zkg7+QdOaW
-	KOfhuawLS3NfhkUOUQh0d7OimWFiiI4XcDQa513Tr8bQeTLzA5XlH8K36HbrW2jbdzLIpkj/r3XKV
-	vf5u3/K2hKfxegUGiesbu0ZSOsQdUQ/QBcYgW022smyQh9S1WSTiZuo8CFodFHn803nc4UuWSbVAz
-	49VIrewxdgI8iO9sXFhg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cPS/EGQ5zX3vKEIu2o7lYFxR7q7zgfxetd1EJu1w6rs=; b=iALiu31yWkuVqaYgLDw18I19MA
+	O5x7eWC3wyYwjZ1lxCbNgZfNE49PNwTuHkTVkK0iiKxJHnibOsheuSysw2WXg9cIj+mr56SyWSPN3
+	Jr2vLXqhe17pdNTuAZ3Z1wUptuMiP+3wD4ZcN2EsjSRSN/2AUucIdyKU+3Ej0lpgYuuzBvHkp8tBU
+	2dP0GKaZpTBUY9EowJmsz2Jz5aA8hG7V8R4l2yQA4Kjizp2T1oIB4K9RpNKeCp6z0h8Qb+KzT/VUE
+	N2FhLfX6YdRwtOjOZwyjroiQPeaD3V476I73baiJA6VDSNuVhLpFhRzx/qFdOebBWIVCv4Vob4gaI
+	N3beiGlw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnI5-0000000DaNC-11t8;
-	Wed, 16 Dec 2026 11:35:25 +0000
-Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
+	id 1xdnMv-0000000Db7S-1xpo;
+	Wed, 16 Dec 2026 11:40:25 +0000
+Received: from mail-yx1-f53.google.com ([74.125.224.53])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnHt-0000000DaGQ-0ntR
+	id 1xdnMt-0000000Db6c-1b4Z
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 11:35:14 +0000
-Received: by mail-pl1-x636.google.com with SMTP id d9443c01a7336-2f02f04a426so13295095ad.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:35:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797420912; x=1798025712; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KvvXv3zqlSnJtcg6ka5Y2plgIswqUVdrc//212pEeU4=;
-        b=qP9YfuAE7HqIDAcV9oTRx9ShDyMSal0dAsaV95Yqm+KKr1sML7Dn+rSJ9uGuE2XvLW
-         CSWHO5SmMZeK4F0Mo63dGZ4J1MHYz//WyCUS6pSDvz04gxWQuPduHOOLJf0PVegq5qiY
-         Pn0pELlGVKcISOcuFo2cJaD7RhLyDfaqWUd+wC5abpGddaOzoKdKLMk/T1RHtGF5/+kh
-         IioCf+5qMlHDgSYa02SPps7XWCHur5Cq4DBXXwduXlOtpvHhVa+2Q5XAh7+VTZTWpqxf
-         Fla8r6NYb9IbOh89IAp5SpPNZiOu2NlQ0AA+27Hn8RWvDul8egfBqCaaf0w6NEcKws9j
-         O7Bw==
+	Wed, 16 Dec 2026 11:40:25 +0000
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-680b0717952so124637d50.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:40:22 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420912; x=1798025712;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797421221; x=1798026021;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KvvXv3zqlSnJtcg6ka5Y2plgIswqUVdrc//212pEeU4=;
-        b=rSJMgN0CMHmQxvMeli6xilllI8PiZeq288g+qr/MCRUxCsBIy+TW3k7TU+Qv4vjiTz
-         xIQ5I1btLbmjYMcIhSSjV6AIAVvo6jh4kX9gU/Ny6VzzCuTiBKkMWj9RY0hyfpTobZ5K
-         SDk9DrdOQMUovE2vDh86ydqTmwyYT5zcB9qJNwIcZYTMQVk+VG8CAolpPUAE/UMnCtSX
-         LNFlGnc/3pcUxuEBf1XlQzoHD5vRqnJZVeRg853yFsHqsk22mxTFGGP8uVZKQjF45Rz0
-         X6V4ObJCLcVJrQnELmB2a8Ho/Wgh9b9w4GkGtDO963cp7SQ56lW9uHOq+o/rT5Y/xYUZ
-         0alg==
-X-Forwarded-Encrypted: i=1; AL+hErGom9Nai99kwd/vPCl9mjh6eMbhiU3y0rW0naRF4oqgW/Oz9sjYSVi+K/+TAgUtJnZ1nYpJCS/DNiAk7K0781OQ@lists.infradead.org
-X-Gm-Message-State: AB4q+uFboyVA2vmSHBpA+1MuNtCMB03nhMbFJfJSSK0vsQbLXLoAnDVp
-	2Erkogn9XRM7SLcjvkcEtLpN18n0oAroT70ghOdgLRoEG5auuP6mqk+YtC+5xVnWJPw=
-X-Gm-Gg: AZFdTZccLHY56LX1j0rNlkdX0Ostg2VoTJH2fjncYILKFlKISEM4v90vZqXak8Bfu7m
-	rpzE3mvZBgpX0r1TBqVoacWvQTdASgKarMdieV2KvQup3X+VgIt3oh44bgMavqUWccBz3musm2C
-	tJXtwJ3ge8cHGaocVF23wS1g8PXKzD+AiddRLUn21+gmiUqQDHOYz+cVXzQWwkdZ56w3Qgpz1/0
-	B6fj/U+tYpz0cW1QLM8Uin+vNUa4tgzo/zV1S9tm1vScIjqkiER6cVIAQx7sVoLVbbLI69OKmJU
-	Ijgn3di1HQJgd7cfwt1mKy2lrwySLdTeFmW6Hx6MU4OtFMBlHOs9+OZhdtRL389Ki+t6ay9o3Bi
-	jY+b9DiyA8GTk/XS9VgBEkvKY9Ckti603pQMrv9bbY2N84v2zbMlWE1SzcOhpcXt63xDAaoRKz6
-	I2W/18FR0ynwVO4FxJZTXZHoAy4BGE1mjJ3xNEBl3GV3FSgPkPx9ulwWc6hxu5sFQjuZhD2TSQw
-	Yf8MeGFP+M+holzlcdkojzsStOfWpNb71Hr+t2hD7A7Ougtg3LmHO4ggZAtw1f2PmRngUBw2PkL
-	JlufsFUI90OC0+1khI0DG5sRL41YAA8uuLcdUpcKggjrAcdK37T4c74=
-X-Received: by 2002:a17:902:f78c:b0:2f4:66a0:905e with SMTP id d9443c01a7336-2f51ff5c330mr20788725ad.15.1797420912093;
-        Wed, 16 Dec 2026 03:35:12 -0800 (PST)
-Received: from [127.0.1.1] ([2001:fb1:d9:ff42:dddf:39c6:d718:98e9])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a563a5sm48720735ad.28.2026.12.16.03.35.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:35:11 -0800 (PST)
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-Date: Wed, 16 Dec 2026 18:34:28 +0700
-Subject: [PATCH 4/4] crypto: sun8i-ce - enable hmac(sha256) on H6/H616
+        bh=cPS/EGQ5zX3vKEIu2o7lYFxR7q7zgfxetd1EJu1w6rs=;
+        b=bv0y+tqXq2TMZzVoRPcRlJJ3BTmN2Mo+8PxZQrl1uSuOBeJ8XOSuO/n/Ft8zkQxm3A
+         1B0N1xYielvNXuiXTHS5svxZ8PtWjsuAxZfgFzvYEYpD8rB2dxMd+MEDgqYLtVZXd21e
+         QkkWNCeuMGSgpU88obsXYtIDIEXQqp3kvbRWIAXSeohbE5432/6Go5ZfhUK6vhzNlBl8
+         UKWK7TqGQdtqXFx7bkaS0ZXtbTuKTnP2pERdubVDqlOrislDaqRE5hK7FmSqRElklooP
+         qE85l5mgUORaHU6TnOj7cGbMGJKOe+vPZr5uK2I7gAGe0Zm73qdKiPdtyOeHP6BdVXs2
+         vAvw==
+X-Forwarded-Encrypted: i=1; AL+hErFGyuIGOPJ5m41BTqBSaOpxNIKOrGm56V5eJqHj7eS6AD+PyPZOQREbq7z4umXhyvajEjq6g1bXKB2qwCanFEE+@lists.infradead.org
+X-Gm-Message-State: AB4q+uHXi5GqhK3397px0gil0freJCc5Ks9df5PSPcI+Xw4jtjUvPCUE
+	hDU7vbkAiYFIE7/2tNFslKeJh8YQseP0WxPVZIPL+FXOzlNPCwH/F4cqoaoCAJr0ESM=
+X-Gm-Gg: AZFdTZcuiB4QkKGLl/J+nTJGKQliu41Vv/3bKsB3M6bSoskSN3EqXamQdQfHPBdxcJr
+	DKmlkF0NWb/CAZAMBTNRFroPuaWiTaHoQ635Ta05dt1Bxt2XioYJTZayj5uzjaS0DLpk9ifWPgI
+	h6JlpVf76rszAoiBEFVMcT9I82Qslvun+tWQjaumH+uXudTcY/H28P0Z2UvfrGvw6TYTLFBgTMv
+	Y8jMnaBKl1iNzWHLlIh9C82Pf7Qoq4plY/br8ngufdwKZRQN9eLzSwmNktujf/ljUAl3092iY5J
+	miXS3icCvIH3/zXnfPPFp0VXRKAn+r/xiN9QUxhRqhl4AZNR/CTStiUUwZiG8xbtBVLlVn/4N0L
+	teT5WnTbxTctJikeLgMxczZm3I5bbQeKHK32abqSxrtnr1gI6VIgWIDUw2fH6cXAYxcgsD493O8
+	cbiTFMzU/RX7L8ewWVxpjIG2SwLZxD4sw+ZOeAFxWf3tNDF5eBQ1THawE7rIuw0jXTkWwM37ghB
+	E4+Hf/ugwWfBeq3aFhiJfuqtlf9rY+3eOKMGdgeLC3Tpu0uXthbAhlWq6Vjg+Xe5LPqch8n5RE+
+	l8bFXsGm8JH1C+2UtHHBDEXJqAZ8ss4UK9g6qpbuhdJOcxWy7Kw2UpeR4JB7WUkHIb2Z5N16l/Y
+	g9b610yty7TgDyap3xAWkbAWAjSMfM9Ri5FhGX4pefpWRLLrkY9PBQWHPVnZKzJV0t0/V9GnWrA
+	G/QSg=
+X-Received: by 2002:a05:690e:1246:b0:67d:b274:39dd with SMTP id 956f58d0204a3-680a44598a5mr700369d50.78.1797421221443;
+        Wed, 16 Dec 2026 03:40:21 -0800 (PST)
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com. [209.85.128.180])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680953823bfsm1814802d50.13.2026.12.16.03.40.20
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:40:21 -0800 (PST)
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b502b9b702so18290967b3.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:40:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF2YagZ7CDVBCXDryd+FcZR0PZj6QJAtmuBBfugFpPfCESMOqxcsdwrdjdWS18eb7HlxoPIEnBcP1ggc4jehN9j@lists.infradead.org
+X-Received: by 2002:a05:690c:e1da:20b0:8b5:9aba:d381 with SMTP id
+ 00721157ae682-8b7bafe448amr5680817b3.2.1797421220672; Wed, 16 Dec 2026
+ 03:40:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-hmac-v1-4-c8228105579b@gmail.com>
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
-In-Reply-To: <20261216-hmac-v1-0-c8228105579b@gmail.com>
-To: Corentin Labbe <clabbe.montjoie@gmail.com>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420894; l=6512;
- i=woradorn.laon@gmail.com; s=20261216; h=from:subject:message-id;
- bh=b9+DJTxCbyFkZJcWYoY4PP4c7pmIwffBHQuxT/b+4HQ=;
- b=8MxGBv85PUeQ/Z/5SbvXOHDBcVR9IG+RLEEfuykjsoIP7nT8l5U+fLbF/hv3vHNNkyp7DJCqk
- 1uTodA54w1MD2Y1cywejhqXUdwlopTpplR8Tt/n7PZBCkcl4mqhhQ3b
-X-Developer-Key: i=woradorn.laon@gmail.com; a=ed25519;
- pk=09CG5tPzKdbxTZ2p/lBj8R4qtV1fkOfvb7kxtXCzPdw=
+References: <20261215103611.49320-1-tanure@linux.com> <20261215103611.49320-3-tanure@linux.com>
+ <53e18a8c-251c-4db6-b5c9-9fad33fc1e97@amlogic.com>
+In-Reply-To: <53e18a8c-251c-4db6-b5c9-9fad33fc1e97@amlogic.com>
+From: Lucas Tanure <tanure@linux.com>
+Date: Wed, 16 Dec 2026 11:40:09 +0000
+X-Gmail-Original-Message-ID: <CAJX_Q+2TCB418L6U2GUHdYF6B1Qce9dZrfKwnHE3pcogk_eCTQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o4J5OH_cMmHpPJVpcV1Obbdq7hAticDTfi0YTfOZvGSIkes9wFpCZTCB4
+Message-ID: <CAJX_Q+2TCB418L6U2GUHdYF6B1Qce9dZrfKwnHE3pcogk_eCTQ@mail.gmail.com>
+Subject: Re: [PATCH 2/3] arm64: dts: amlogic: t7: add the Mali GPU
+To: Chuan Liu <chuan.liu@amlogic.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Boris Brezillon <boris.brezillon@collabora.com>, Steven Price <steven.price@arm.com>, 
+	=?UTF-8?Q?Adri=C3=A1n_Larumbe?= <adrian.larumbe@collabora.com>, 
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_033513_244676_34C02BCD 
-X-CRM114-Status: GOOD (  15.29  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_034023_500838_D82986BD 
+X-CRM114-Status: GOOD (  27.36  )
+X-Spam-Score: 0.3 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,192 +107,206 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: tanure@linux.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add hardware-accelerated hmac(sha256) support for Allwinner H6/H616 Crypto
-Engine.
-
-The H6/H616 CE computes HMAC-SHA256 using the same hardware pipeline as
-HMAC-SHA256.
-
-Signed-off-by: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
----
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c | 47 +++++++++++++++++++----
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c | 10 ++++-
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h      |  5 ++-
- 3 files changed, 53 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-index 41d58982e03f..380a6a2deb34 100644
---- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-+++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-@@ -39,7 +39,7 @@ static const struct ce_variant ce_h3_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ALG_SHA384, CE_ALG_SHA512, CE_ID_NOTSUPP,
-+		CE_ALG_SHA384, CE_ALG_SHA512, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -55,7 +55,7 @@ static const struct ce_variant ce_h5_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
-+		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -71,7 +71,7 @@ static const struct ce_variant ce_h6_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ALG_SHA384, CE_ALG_SHA512, CE_ALG_HMAC_SHA1,
-+		CE_ALG_SHA384, CE_ALG_SHA512, CE_ALG_HMAC_SHA1, CE_ALG_HMAC_SHA256,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -92,7 +92,7 @@ static const struct ce_variant ce_h616_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ALG_SHA384, CE_ALG_SHA512, CE_ALG_HMAC_SHA1,
-+		CE_ALG_SHA384, CE_ALG_SHA512, CE_ALG_HMAC_SHA1, CE_ALG_HMAC_SHA256,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -115,7 +115,7 @@ static const struct ce_variant ce_a64_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
-+		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -131,7 +131,7 @@ static const struct ce_variant ce_d1_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ALG_SHA384, CE_ALG_SHA512, CE_ID_NOTSUPP,
-+		CE_ALG_SHA384, CE_ALG_SHA512, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -149,7 +149,7 @@ static const struct ce_variant ce_r40_variant = {
- 	.alg_cipher = { CE_ALG_AES, CE_ALG_DES, CE_ALG_3DES,
- 	},
- 	.alg_hash = { CE_ALG_MD5, CE_ALG_SHA1, CE_ALG_SHA224, CE_ALG_SHA256,
--		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
-+		CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP, CE_ID_NOTSUPP,
- 	},
- 	.op_mode = { CE_OP_ECB, CE_OP_CBC
- 	},
-@@ -638,6 +638,39 @@ static struct sun8i_ce_alg_template ce_algs[] = {
- 		.do_one_request = sun8i_ce_hash_run,
- 	},
- },
-+{	.type = CRYPTO_ALG_TYPE_AHASH,
-+	.ce_algo_id = CE_ID_HASH_HMAC_SHA256,
-+	.alg.hash.base = {
-+		.init = sun8i_ce_hash_init,
-+		.update = sun8i_ce_hash_update,
-+		.final = sun8i_ce_hash_final,
-+		.finup = sun8i_ce_hash_finup,
-+		.digest = sun8i_ce_hash_digest,
-+		.export = sun8i_ce_hash_export,
-+		.import = sun8i_ce_hash_import,
-+		.init_tfm = sun8i_ce_hash_init_tfm,
-+		.exit_tfm = sun8i_ce_hash_exit_tfm,
-+		.setkey = sun8i_ce_hmac_setkey,
-+		.halg = {
-+			.digestsize = SHA256_DIGEST_SIZE,
-+			.statesize = sizeof(struct sha256_state),
-+			.base = {
-+				.cra_name = "hmac(sha256)",
-+				.cra_driver_name = "hmac-sha256-sun8i-ce",
-+				.cra_priority = 300,
-+				.cra_flags = CRYPTO_ALG_TYPE_AHASH |
-+					CRYPTO_ALG_ASYNC |
-+					CRYPTO_ALG_NEED_FALLBACK,
-+				.cra_blocksize = SHA256_BLOCK_SIZE,
-+				.cra_ctxsize = sizeof(struct sun8i_ce_hash_tfm_ctx),
-+				.cra_module = THIS_MODULE,
-+			}
-+		}
-+	},
-+	.alg.hash.op = {
-+		.do_one_request = sun8i_ce_hash_run,
-+	},
-+},
- #endif
- };
- 
-diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-index af1444541088..e9737d7fb9b6 100644
---- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-+++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-@@ -40,11 +40,19 @@ int sun8i_ce_hmac_setkey(struct crypto_ahash *tfm, const u8 *inkey,
- 			unsigned int keylen)
- {
- 	struct sun8i_ce_hash_tfm_ctx *tfmctx = crypto_ahash_ctx(tfm);
-+	struct ahash_alg *alg = __crypto_ahash_alg(tfm->base.__crt_alg);
-+	struct sun8i_ce_alg_template *algt;
- 	unsigned int bs = crypto_ahash_blocksize(tfm);
- 	unsigned int digestsize = crypto_ahash_digestsize(tfm);
- 
-+	algt = container_of(alg, struct sun8i_ce_alg_template, alg.hash.base);
+On Tue, Dec 15, 2026 at 12:02=E2=80=AFPM Chuan Liu <chuan.liu@amlogic.com> =
+wrote:
+>
+> Hi Lucas,
+>
+> On 12/15/2026 6:36 PM, Lucas Tanure wrote:
+> > [ EXTERNAL EMAIL ]
+> >
+> > Add the Mali-G52 GPU, its OPP table and a GPU cooling map.
+> >
+> > The GPU is cache coherent: the vendor kernel sets its port to ACE-Lite
+> > coherency. Without dma-coherent, it reads stale data and its jobs
+> > fault.
+> >
+> > All OPPs keep the 860 mV set by the bootloader, as the vendor kernel
+> > never changes this supply. 285 MHz is left out, because switching to
+> > its fclk_div7 parent caused an SError.
+> >
+> > Signed-off-by: Lucas Tanure <tanure@linux.com>
+> > ---
+> >   arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 64 ++++++++++++++++++++=
 +
- 	if (keylen > bs) {
--		sha1(inkey, keylen, tfmctx->key);
-+		if (algt->ce_algo_id == CE_ID_HASH_HMAC_SHA1)
-+			sha1(inkey, keylen, tfmctx->key);
-+		else
-+			sha256(inkey, keylen, tfmctx->key);
-+
- 		tfmctx->keylen = digestsize;
- 	} else {
- 		memcpy(tfmctx->key, inkey, keylen);
-diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-index c438cdb6af71..b8311f24744b 100644
---- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-+++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-@@ -58,6 +58,7 @@
- #define CE_ALG_SHA384           20
- #define CE_ALG_SHA512           21
- #define CE_ALG_HMAC_SHA1        22
-+#define CE_ALG_HMAC_SHA256      23
- #define CE_ALG_TRNG		48
- #define CE_ALG_TRNG_V2		0x1c
- 
-@@ -76,7 +77,8 @@
- #define CE_ID_HASH_SHA384	4
- #define CE_ID_HASH_SHA512	5
- #define CE_ID_HASH_HMAC_SHA1	6
--#define CE_ID_HASH_MAX		7
-+#define CE_ID_HASH_HMAC_SHA256	7
-+#define CE_ID_HASH_MAX		8
- 
- #define CE_ID_OP_ECB	0
- #define CE_ID_OP_CBC	1
-@@ -384,6 +386,7 @@ static inline bool sun8i_ce_hash_is_hmac(u32 ce_algo_id)
- {
- 	switch (ce_algo_id) {
- 	case CE_ID_HASH_HMAC_SHA1:
-+	case CE_ID_HASH_HMAC_SHA256:
- 		return true;
- 	default:
- 		return false;
+> >   1 file changed, 64 insertions(+)
+> >
+> > diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/b=
+oot/dts/amlogic/amlogic-t7.dtsi
+> > index aacdd0db1ca2..c44828d76ab6 100644
+> > --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> > +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> > @@ -241,6 +241,35 @@ scmi_clk: protocol@14 {
+> >                  };
+> >          };
+> >
+> > +       gpu_opp_table: opp-table-gpu {
+> > +               compatible =3D "operating-points-v2";
+> > +
+> > +               opp-249999996 {
+>
+> Nit-pick: Could this be defined as 250000000 instead (similar to the
+> opp-table defined by cpufreq)?
+>
+> The unusual frequencies are mainly due to some SoCs having a
+> fractional-based fix_pll, which cannot generate an exact 2 GHz output.
+> For example T7 here, the fixed PLL output is calculated as:
+>
+>    24 MHz * (166 + 87381 / 2^17) / 2 =3D 1999999969 Hz
+>
+> Therefore, the actual frequency corresponding to the expected 250 MHz is:
+>
+>    1999999969 / 8 =3D 249999996 Hz
+>
+> Some SoCs, such as C3 and A4, etc, have an integer-based fix_pll that
+> can generate an exact 2 GHz output, and thus provide an exact 250 MHz rat=
+e.
+>
+> Perhaps using rounded frequencies of 250, 400, 500, 666 and 800 MHz
+> would be more appropriate and provide better compatibility between SoCs:
+>    - For SoCs with a fractional-based fix_pll, requesting 250 MHz can be
+> mapped to 249999996 Hz by CCF.
+>    - For SoCs with an integer-based fix_pll, using 249999996 Hz in the
+> OPP table could result in selecting a lower frequency instead.
+>    - Using nominal frequencies also allows SoCs with the same GPU core
+> and process technology to share the same OPP table, regardless of the
+> fix_pll implementation.
 
--- 
-2.53.0
+Thanks for the explanation. I copied the exact rates from the G12 GPU
+OPP table in meson-g12-common.dtsi. I will use 250000000, 400000000,
+500000000, 666666666 and 800000000 in v2.
 
+I checked it on the VIM4: each nominal OPP selects the same parent and
+divider as before, and devfreq moves between all five.
+
+Thanks,
+Lucas
+
+>
+> > +                       opp-hz =3D /bits/ 64 <249999996>;
+> > +                       opp-microvolt =3D <860000>;
+> > +               };
+> > +
+> > +               opp-399999994 {
+>
+> Similarly, 400000000
+>
+> > +                       opp-hz =3D /bits/ 64 <399999994>;
+> > +                       opp-microvolt =3D <860000>;
+> > +               };
+> > +
+> > +               opp-499999992 {
+>
+> 500000000
+>
+> > +                       opp-hz =3D /bits/ 64 <499999992>;
+> > +                       opp-microvolt =3D <860000>;
+> > +               };
+> > +
+> > +               opp-666666656 {
+>
+> 666666666
+>
+> > +                       opp-hz =3D /bits/ 64 <666666656>;
+> > +                       opp-microvolt =3D <860000>;
+> > +               };
+> > +
+> > +               opp-799999987 {
+>
+> 800000000
+>
+> > +                       opp-hz =3D /bits/ 64 <799999987>;
+> > +                       opp-microvolt =3D <860000>;
+> > +               };
+> > +       };
+> > +
+> >          soc {
+> >                  compatible =3D "simple-bus";
+> >                  #address-cells =3D <2>;
+> > @@ -885,6 +914,33 @@ hevc_tsensor: temperature-sensor@9a000 {
+> >                                  #thermal-sensor-cells =3D <0>;
+> >                                  amlogic,secure-monitor =3D <&sm 5>;
+> >                          };
+> > +
+> > +                       mali: gpu@400000 {
+> > +                               compatible =3D "amlogic,t7-mali",
+> > +                                            "amlogic,meson-g12a-mali",
+> > +                                            "arm,mali-bifrost";
+> > +                               reg =3D <0x0 0x400000 0x0 0x40000>;
+> > +                               interrupts =3D <GIC_SPI 146 IRQ_TYPE_LE=
+VEL_HIGH>,
+> > +                                            <GIC_SPI 145 IRQ_TYPE_LEVE=
+L_HIGH>,
+> > +                                            <GIC_SPI 144 IRQ_TYPE_LEVE=
+L_HIGH>;
+> > +                               interrupt-names =3D "job", "mmu", "gpu"=
+;
+> > +                               clocks =3D <&clkc_periphs CLKID_MALI>,
+> > +                                        <&clkc_periphs CLKID_SYS_MALI>=
+;
+> > +                               clock-names =3D "gpu", "bus";
+> > +                               assigned-clocks =3D <&clkc_periphs CLKI=
+D_MALI_0_SEL>,
+> > +                                                 <&clkc_periphs CLKID_=
+MALI_0>,
+> > +                                                 <&clkc_periphs CLKID_=
+MALI>;
+> > +                               assigned-clock-parents =3D <&scmi_clk C=
+LKID_FCLK_DIV2P5>,
+> > +                                                        <0>,
+> > +                                                        <&clkc_periphs=
+ CLKID_MALI_0>;
+> > +                               assigned-clock-rates =3D <0>, <80000000=
+0>, <0>;
+> > +                               resets =3D <&reset RESET_MALI_CAPB3>, <=
+&reset RESET_MALI>;
+> > +                               power-domains =3D <&pwrc PWRC_T7_MALI_T=
+OP_ID>;
+> > +                               operating-points-v2 =3D <&gpu_opp_table=
+>;
+> > +                               #cooling-cells =3D <2>;
+> > +                               dma-coherent;
+> > +                               status =3D "disabled";
+> > +                       };
+> >                  };
+> >          };
+> >
+> > @@ -986,6 +1042,14 @@ gpu_critical: gpu-critical {
+> >                                          type =3D "critical";
+> >                                  };
+> >                          };
+> > +
+> > +                       cooling-maps {
+> > +                               map-gpu {
+> > +                                       trip =3D <&gpu_passive>;
+> > +                                       cooling-device =3D
+> > +                                               <&mali THERMAL_NO_LIMIT=
+ THERMAL_NO_LIMIT>;
+> > +                               };
+> > +                       };
+> >                  };
+> >
+> >                  hevc_thermal: hevc-thermal {
+> > --
+> > 2.56.1
+> >
+> >
+> > _______________________________________________
+> > linux-amlogic mailing list
+> > linux-amlogic@lists.infradead.org
+> > http://lists.infradead.org/mailman/listinfo/linux-amlogic
+>
+> --
+> Best regards,
+> Chuan
+>
 
