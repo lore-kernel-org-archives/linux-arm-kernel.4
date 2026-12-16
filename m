@@ -2,123 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED148606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:25:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8B7606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v5fHrjLN;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lt3gyn0E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bPNFORi2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0hr2Is5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=j8soU0r5mVMVZ50hJ32rzyPpEJd6bzOJiKyO5sh9H+U=; b=v5fHrjLNLvnDJQ
-	Y22Oi5oi9eIiVn4RVhx2Id6xmfztiKEJMK0Giopj+uNBfT4bh0R5pvBUrFLHlxmqvztlF15ofooUP
-	on33areU6dDkRcupHJ15HYT50Qxq1pR+kzIG36oBip5ONMWRKeUsP8ArM3RetDgj61fAenUCF4cKW
-	JSP/uIVLBkwtE3vvsjr9VBzd2EgKUQY3oIWfWiBga9/t9GKLMwqTdBG9yjpWSJ8B8iElpAXTiRm2s
-	Ldryiq2m4pKkL5z1Ihgo9KmTRUellL267cTF5p/s17g6Rcesgvrm1ioJOrUf8+LGn7DOijtEW2L8M
-	qEQvMj8UIMM6JIxN3fDg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=I8ULbywhkdLrBvpzIpqYgsc4Xvylr+y7wP+7o1AQLh4=; b=bPNFORi2yR8kcJxw51qfvuLHEK
+	lv1wn16ZR0z9m167aN9a8bphxZ7rBM24nSlbO6RUWCUYsdWuhfzoL0BLQ4rDm4m0o4zhlH+MVZQ/v
+	xDDkccU+RqFkKcCcZTRcMpYUsYnG8NSyQg8NeXmHCN3LCds/FPu5SuJmGrjSC2Ya1kN2EaFkPHipY
+	xUPW86zwVFh12fuebQJAO6raGrb4+vAYst0Qcxh+RrvHHL6f9PDCts/QhDLhwAEcvNUEc12V7nYj/
+	LBNtKwdS2MSUeAD480YI+bCOR6P8vGjMSyJ9UxyGK8PWV/tdrpttE+4n52D+X6hsTL5mRkh3vh+K8
+	+3nhbWRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtgM-0000000EkG4-23Ls;
-	Wed, 16 Dec 2026 18:24:54 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+	id 1xdtiG-0000000EkXk-01FN;
+	Wed, 16 Dec 2026 18:26:52 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtgJ-0000000EkEN-0MM6
+	id 1xdtiE-0000000EkXB-0Y8s
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 18:24:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797445489;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j8soU0r5mVMVZ50hJ32rzyPpEJd6bzOJiKyO5sh9H+U=;
-	b=Lt3gyn0ET8UlSCPPUnpgI1jjPvVhX4tFhsxQJ6j3oDNI9YhOAy87RBP3c9SpvyBHgtUlJX
-	o3EDWQVrMpsOY87WbgPdkhnMP85B9xaiG4QgFHWxY9MB+CHHf+IbLDIi/TABmWO/URLAmf
-	8/IRf25IrNZtqfWoTATEV3zUQelNblE=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-622-VsO5r-12M-OaN-wX0t_BDg-1; Wed, 16 Dec 2026 18:24:47 +0000
-X-MC-Unique: VsO5r-12M-OaN-wX0t_BDg-1
-X-Mimecast-MFC-AGG-ID: VsO5r-12M-OaN-wX0t_BDg_1797445486
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9308eafb465so130690685a.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 10:24:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445486; x=1798050286;
-        h=user-agent:in-reply-to:content-transfer-encoding
-         :content-disposition:content-type:mime-version:references:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=j8soU0r5mVMVZ50hJ32rzyPpEJd6bzOJiKyO5sh9H+U=;
-        b=EpQYPPICpwGDJoQxuQos/Z6Ur1HrnCWJNwoTlaymRiP28MA56dglxqg6v63nLrXL9/
-         W5ji4wJ20h1SEancGq4BBWBIlQoUVJ8ZYAOg79jjZwvlaNzm3ppqig0cnYP5aCjw05Jt
-         r647voe2Bfglxg3JJMa5xfoW0vmcPSb5HfwG3ZIVCJkbZPhkVSMYGoqJ0UzYQnbbkmeZ
-         /MxwerJMH419vcOroWWSrVtRPebUJWFqKgzsF7Z5H85Lxkijf1RmVGbHAbctyOS1Z0rz
-         cdgOjMYzHqlDwFNtWKOubZ8MS6UnDb+luAEZ0qmmCxqu00jolCKSzCnwe0BUgNpe4e6Y
-         0XFw==
-X-Forwarded-Encrypted: i=1; AL+hErHqmCGsWzJpAYYyZVdjvzsE1KvSbbFZz2dt2S63iTQjF26AE+FJB5PuxV8ax6SsL5FIuScNvtSeONrsSTsDa2CJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uH6hZu73quVAVf4DCtRvUwhSmforYkf/XrqDS48kQQeD+yeYaQT
-	qoj7dyeTCSfNXebbWc+5mh9ecq2Sozn0vsn/5H4sQemFaotjs2Awsiezo96oySQYqspabu8IHPF
-	dMTV168Z551JeRM9s5foCqfx57X6kPNNU3g14SGiXCWuesPe1eRNbUHkT2babkSnbG5cHSIxF4V
-	xL
-X-Gm-Gg: AZFdTZfC5wvJBzoPCMowrkf2zw9Q4iZcb87fz+pi592wwZfwYmnG1+5Op0iC3VuKkpL
-	s687VUwoiQaaPhoDETpCQnIwOseMbwWBh3POvsf22adXfbM7DJIRsRGVfp41+skwBOaTXr5ahNl
-	xC9BXKj41is9Y3QzDwPFfUf6iu/H+7da5RhK7dk6iD287wtrdEQD0AxvWF0NzWgG9nPBx9hvN7t
-	Wz1rniKSt2jPPwG8VNE7NOMlFJICqj3HimQQ4CrIwhkNiHbADGvVCdUE7SMzbtVerFuuUftEdeP
-	Fa8YBOQ4qJ4G8vkY43IeXjKCMzjIHEF8SSjVEA5oIJ/RRgm8GKayAEv3d1p8KZwqnMAC1HL1wwl
-	GKQpfoY7eXHqIT+I3av6C3na53PGTElbsnD3jioICdUP7Tl6Vbw45oO/vzgQvg+fO9rytp96ISz
-	i40GR6dhQb6g==
-X-Received: by 2002:a05:620a:1a0c:b0:94c:8549:9a23 with SMTP id af79cd13be357-94d80327593mr573130085a.43.1797445486149;
-        Wed, 16 Dec 2026 10:24:46 -0800 (PST)
-X-Received: by 2002:a05:620a:1a0c:b0:94c:8549:9a23 with SMTP id af79cd13be357-94d80327593mr573120785a.43.1797445485428;
-        Wed, 16 Dec 2026 10:24:45 -0800 (PST)
-Received: from redhat.com ([23.25.77.22])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3df63bbasm234916185a.14.2026.12.16.10.24.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:24:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:24:43 -0500
-From: Brian Masney <bmasney@redhat.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Ian Ray <ian.ray@gehealthcare.com>,
-	=?iso-8859-1?Q?Herv=E9?= Codina <herve.codina@bootlin.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/5] clk: Use v2 rate calculation on i.MX8MP
-Message-ID: <ayLXaz2iejHT8wZy@redhat.com>
-References: <20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com>
- <atjIIHkoNwBVDO5b@redhat.com>
- <1jtsmch5id.fsf@starbuckisacylon.baylibre.com>
- <87h5icnzs9.fsf@bootlin.com>
- <1j8q3kkd8t.fsf@starbuckisacylon.baylibre.com>
- <87cxsvh6po.fsf@bootlin.com>
- <87sdzxbaeu.fsf@bootlin.com>
+	Wed, 16 Dec 2026 18:26:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 417A462E16;
+	Wed, 16 Dec 2026 18:26:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F1A1F00936;
+	Wed, 16 Dec 2026 18:26:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797445609;
+	bh=I8ULbywhkdLrBvpzIpqYgsc4Xvylr+y7wP+7o1AQLh4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L0hr2Is5laB349/OyBn8gT6ZSyG5+NsR0YgAMANf41kUuQUVzsRxJzE6ee285e1H7
+	 ArCPVrOj/QvbnSigaofyQ8gZNuoJn+EwN2uoE3m042lFU3VFONwT5+VbpkBam2XOPq
+	 ggAlH7iQze8CLSWCt/wzsJn5PbsJ1fqokXbxK0l18YGbJqp95jiMP67zXGHg7NeSCD
+	 f6crC6moKspYDFh8WACMZSVS+Lnh7ojzt2MZM1PLRnQW67r8a7p38foZa+8DwhxYa8
+	 0FmHd53+6Bsz+XiNrkcHh2m4UaGFeIk9k2d0HMikw0H1U5Wcr7a/5REtGx3p8tNvNf
+	 auVMxfQDNAy/w==
+Subject: Re: [PATCH net v2 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes
+ within 11-bit descriptor field
+From: netdev-bot+sashiko@kernel.org
+To: wens@kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ aiyengar1990@gmail.com, david.laight.linux@gmail.com,
+ james.hilliard1@gmail.com, lorenzo.bianconi@oss.qualcomm.com
+Date: Wed, 16 Dec 2026 18:26:47 +0000
+Message-ID: <179744560788.3136.5042029879660244897@kernel.org>
+In-Reply-To: <20261213112607.477267-2-wens@kernel.org>
+References: <20261213112607.477267-2-wens@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <87sdzxbaeu.fsf@bootlin.com>
-User-Agent: Mutt/2.4.3 (2026-10-09)
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 8vJmsa6RzI0j4rl5V0BUw9AD8oRFn7XvjWLs02fNROs_1797445486
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_102451_205633_931093FA 
-X-CRM114-Status: GOOD (  67.67  )
-X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,161 +72,224 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Miquel,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Wed, Dec 16, 2026 at 02:52:09PM +0100, Miquel Raynal wrote:
-> On 27/10/2026 at 09:45:55 +01, Miquel Raynal <miquel.raynal@bootlin.com> wrote:
-> >>>> For rate negotiation, my suggestion would be to reuse what the
-> >>>> framework already has: clock ranges, and re-running .determine_rate()
-> >>>> on the children being dragged along, with the common ancestor's rate
-> >>>> pinned. When that rate does not suit a sibling's range, other ancestor
-> >>>> rates can be tried within the constraints, rather than giving up.
-> >>>>
-> >>>> clk_set_rate() is a best effort function. It tries to get as close to
-> >>>> the request as possible, honoring the ranges of every clock along the
-> >>>> path, and it is up to the consumer to decide whether the result is
-> >>>> good enough. That decision is lost if the framework recomputes the
-> >>>> rates of a sibling branch on its own. Ranges could help it decide:
-> >>>> either "I'm fine with the new rate", or -EBUSY.
-> >>>
-> >>> I see an upside with this approach: we could keep one single rate
-> >>> negotiation logic. But it still requires modifications to be done on a
-> >>> per user basis to be enabled (but that is needed from your perspective).
-> >>>
-> >>> While I fully understand all the concerns expressed above, there has
-> >>> been one minor point that arose while working on your series: it's
-> >>> very hard to determine the tolerance beyond which the clock rate shall
-> >>> be refused. Expect bikeshedding on a per driver basis.
-> >>
-> >> This is my point exactly. Each consumer is going to need to do its own
-> >> thing and it is why I would prefer if the decision was not a core or
-> >> a provider thing.
-> >>
-> >> A decision must be made somewhere. I don't really see where else it
-> >> could be made than with the consumer. It is the only one which has
-> >> any idea what it is trying acheive.
-> >
-> > I agree, the consumer must make that choice. But I just wanted to warn
-> > against the risk of endless discussions about what this tolerance should
-> > be in each and every user. Myself, I didn't know what tolerance would be
-> > fine for my own case. 1% seems ok, it leaves enough room for the CCF to
-> > find a working set of dividers without risking a breaking choice, but
-> > maybe some day someone will come with a panel that cannot be supported
-> > with this limit, and maybe 1.5 or 2% would have been okay for
-> > them. Since that's a very empirical limit, expect some back and forth on
-> > those. "Back and forth" also means "more load on clk maintainers".
-> >
-> >> If the range is about HW capability (from the clock side I mean),
-> >> a range can be set from the provider. Some already do that and I
-> >> think it is fine for that purpose. In the experiment I've provided,
-> >> I did not enable the propagation logic in that case, on purpose.
-> >> It could constrain the clock tree for clock that are actually
-> >> unused. It still participate in the decision logic if a consumer
-> >> enable it however.
-> >>
-> >>>
-> >>>> What I'm suggesting is to treat any clock with a range as one that
-> >>>> needs updating. Its consumer cared enough to tell us what it can and
-> >>>> cannot cope with. That removes the need for a specific flag, and puts
-> >>>> the rate policy in the consumer, which is where I'd prefer use case
-> >>>> choices to live, rather than in the provider or the core. It would
-> >>>> also fix clocks being dragged out of their range during an update.
-> >>>> Presumably, a clock without a range does not care enough to give us a
-> >>>> decider, so the framework has no basis to act on its behalf and keeps
-> >>>> today's behavior. I think this behavior will keep on being good enough
-> >>>> for the vast majority clocks out there and it is a lot lighter
-> >>>> on the math side (which is already quite severe as it is)
-> >>>
-> >>> Well, yeah, I see we share conclusions :-)
-> >>>
-> >>>> I've been checking whether the idea is remotely feasible. It involves
-> >>>> multiple planning stages and multiple tops. It is still very rough,
-> >>>> but there is the beginning of something:
-> >>>>
-> >>>> https://github.com/jbrun3t/linux/commits/clk/clk-rate-range-update/
-> >>>>
-> >>>> Miquel, if you fancy trying it, please let me know whether it works
-> >>>> for you. All you should need is to set a range on the clocks you care
-> >>>> about.
-> >>>
-> >>> I managed to pull most of the clock patches in your branch and apply
-> >>> them to my 7.2 branch (with a couple of tweaks). I then made the changes
-> >>> to request a tolerance as you hinted (available below) in the two
-> >>> relevant drivers: it worked as expected!
-> >>>
-> >>> While doing so, I realized the whole operation (set rate, set rate
-> >>> range, get rate and verify) needs to be repeated almost identically in
-> >>> every user of the "tolerance composition" logic, which probably
-> >>> indicates that a core helper would be relevant instead. I had in mind
-> >>> something like ~clk_set_rate_and_tolerance() which would do the
-> >>> equivalent of my fsl_ldb_link_rate_set() and lcdif_pixel_rate_set()
-> >>> helpers.
-> >>
-> >> Indeed, I suppose an helper could be introduced for that if we don't
-> >> already have one. It does not even depend on the experiment presented
-> >> here. As long as there is a user for it, it would be fine IMO.
-> >>
-> >> Maybe something that takes a rate and a ratio, like the duty cycle API
-> >> ?
-> >
-> > Definitely.
-> >
-> >>>> Sorry for this rather long explanation.
-> >>>>
-> >>>> Brian, your series is what got this discussion going, I know a lot of
-> >>>> efforts have gone into it already. I'd be glad to work on this together.
-> >>>
-> >>> In case that is relevant, here is below the code snippet which I used to
-> >>> get my panels working after removing the assigned rates from the DTS on
-> >>> i.MX8MP.
-> >
-> > I'll let you two discuss about the direction you prefer taking. From my
-> > point of view there are good and bad sides on both, but they also both
-> > work in my case.
-> >
-> > Let me know once settled and I will post an adapted patch series on top
-> > of it to adopt the selected solution in the LDB and LCDIF cases (+ the
-> > core helper discussed above, if relevant).
-> 
-> Any news on this front?
-> 
-> I don't want to intervene too much in this final decision, both
-> solutions work and have downsides, yet it would be very nice to have
-> these changes merged.
-> 
-> Brian's approach requires enabling on a per-clock basis (manual work)
-> the users of the new approach, unless we allow ourselves to go for a
-> brutal transition (I'm fine with this :) ).
-> Link: https://lore.kernel.org/all/atjBBPgt72Pug6IY@redhat.com/
-> 
-> J�r�me's approach applies a bit more "by default" but there is still
-> some kind of opt-in logic because drivers shall input a tolerance, which
-> may lead to some bikeshedding on what is the correct tolerance in each
-> case.
-> 
-> At least this is my current understanding, don't hesitate to correct me
-> if I'm wrong, but I'd definitely like to see this moving so we can then
-> tackle the other "big" problem, the prepare lock.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-I'm currently in the process of cleaning up a sync_state series that I
-posted that Sashiko ripped apart (as it does):
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com/
+- [Medium] For normal descriptors, the patch hard-caps the RX buffer at
+  2032 bytes but leaves the MTU limits as they were.
+- [Low] Lowering the shared BUF_SIZE_2KiB constant from 2048 to 2032
+  (common.h:526) also changes RX buffer sizing on enhanced-descriptor,…
 
-I'm focusing on getting this cleaned up, and to get a new version
-posted. I'm taking some time off at the end of the year, so I know we'll
-probably come back to a large backlog of patches to review.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  edits the affected function and leaves it broken.
 
-Once I get caught back up on reviews, I want to spend some time to see
-what can be done to address Jerome's concerns on this series.
+--
 
-Brian
+net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor field
+
+This patch lowers BUF_SIZE_2KiB from 2048 to 2032 so it fits the 11-bit
+normal descriptor size field and is aligned to the DMA bus width. It drops
+the "- 1" workaround and the RBS2 programming for normal RX descriptors, and
+caps dma_buf_sz at BUF_SIZE_2KiB for normal descriptors. The normal
+descriptor TX ring split stays at 2047.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+> index a972bee66504b..aa0f6c1f4bfb8 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> @@ -523,7 +523,7 @@ struct dma_features {
+>  #define BUF_SIZE_16KiB 16368
+>  #define BUF_SIZE_8KiB 8188
+>  #define BUF_SIZE_4KiB 4096
+> -#define BUF_SIZE_2KiB 2048
+> +#define BUF_SIZE_2KiB 2032
+
+[Severity: Low]
+Does lowering the shared constant also change RX buffer sizing on enhanced
+descriptor, GMAC4 and XGMAC cores?
+
+Those cores still go through stmmac_set_bfsize() in the else branch of
+stmmac_setup_dma_desc():
+
+	else if (len > BUF_SIZE_2KiB)
+		ret = BUF_SIZE_4KiB;
+	else if (len > DEFAULT_BUFSIZE)
+		ret = BUF_SIZE_2KiB;
+
+For len 2033..2048 (MTU 2007..2022), they now get dma_buf_sz = 4096 instead
+of 2048. Then __alloc_dma_rx_desc_resources() computes:
+
+	dma_buf_sz_pad = stmmac_rx_offset(priv) + dma_conf->dma_buf_sz +
+			 SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+	num_pages = DIV_ROUND_UP(dma_buf_sz_pad, PAGE_SIZE);
+
+With 4K pages that goes from one page to two, and the page_pool switches to
+order-1 allocations.
+
+2048 is already a multiple of 4, 8 and 16, and it fits the enhanced, GMAC4
+and XGMAC size fields. The commit message says:
+
+  Because stmmac_set_bfsize() is shared across all cores (including 64-
+  and 128-bit DMA cores), BUF_SIZE_2KiB must be 16-byte aligned just like
+  DEFAULT_BUFSIZE (1536), BUF_SIZE_4KiB (4096), and BUF_SIZE_16KiB
+  (16368).
+
+but 2048 already meets that requirement. Only the 11-bit normal descriptor
+field needs a smaller value.
+
+The patch already adds a normal-descriptor-only branch in
+stmmac_setup_dma_desc() and a cap in ndesc_init_rx_desc(). Could the 2032
+limit stay local to normal descriptors? If not, could the commit message
+mention the change for the other cores?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> index 9d1a94a4fa49c..9ac37f53d556f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+
+[ ... ]
+
+> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
+>  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
+>  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  {
+> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
+> +	unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
+>  
+>  	if (unlikely(len > buffer1_max_length)) {
+>  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
+
+[Severity: High]
+This isn't a bug introduced by this patch, but this function is being
+modified here. Can a normal descriptor TX buffer longer than 2047 bytes
+reach this split without a valid TDES3?
+
+stmmac_xmit() only checks for jumbo frames on enhanced descriptors:
+
+	if (enh_desc)
+		is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
+
+So the normal descriptor jumbo handling in chain_mode.c and ring_mode.c is
+never reached, even though it holds the TX-side BUF_SIZE_2KiB users. The
+non-jumbo head and fragment paths only set des2 with
+stmmac_set_desc_addr(). They then pass nopaged_len or the fragment size,
+which can be above 2047, to stmmac_prepare_tx_desc().
+
+In ring mode, ndesc_prepare_tx_desc()->norm_set_tx_desc_len_on_ring()
+programs TBS1 = 2047 and TBS2 = len - 2047. ndesc_ops has no
+set_sec_addr(), and ring_mode.c jumbo_frm() is the only TX writer of des3.
+TDES3 therefore stays 0, or whatever clean_desc3() left there.
+
+Would the MAC then fetch len - 2047 bytes from a bus address the driver never
+mapped and send them on the wire? With an IOMMU, would it fault instead?
+
+In chain mode, norm_set_tx_desc_len_on_chain() does:
+
+	p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
+
+A 2048 byte buffer is therefore programmed as 0 bytes, and 2049..4095 bytes
+wrap modulo 2048.
+
+The MTU path does not seem to prevent this. Normal descriptor cores get
+max_mtu = SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), around 3.7K with 4K
+pages. stmmac_change_mtu() only checks txfifosz and BUF_SIZE_16KiB. With an
+MTU above about 2033, an ordinary UDP send can build a linear skb head
+larger than 2047 bytes.
+
+This looks like the TX counterpart of the RBS2-without-RDES3 problem that
+this patch removes from ndesc_rx_set_on_ring(). The v2 changelog also
+mentions TX spilling into an uninitialized TDES3.
+
+Would one of these options work?
+
+- program TDES3 = des2 + 2047 in ring mode
+- send normal descriptor TX through a working split path
+- cap max_mtu for normal descriptors so TX buffers cannot exceed 2047 bytes
+
+The follow-up commit "net: stmmac: align BUF_SIZE_8KiB to 16 bytes within
+13-bit descriptor field" does not change this, so it is still present after
+that commit.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 39a65e9753ab9..82b15f1c673e3 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -4125,13 +4125,22 @@ stmmac_setup_dma_desc(struct stmmac_priv *priv, unsigned int mtu)
+>  
+>  	len = mtu + ETH_HLEN + 2 * VLAN_HLEN + ETH_FCS_LEN;
+>  
+> -	/* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
+> -	bfsize = stmmac_set_16kib_bfsize(priv, len);
+> -	if (bfsize < 0)
+> -		bfsize = 0;
+> +	if (!dwmac_is_xmac(priv->plat->core_type) && !priv->plat->enh_desc) {
+> +		/* Normal descriptors have an 11-bit buffer size field and RX
+> +		 * DMA requires a bus-width multiple. Cap dma_buf_sz to a
+> +		 * single aligned buffer1 (BUF_SIZE_2KiB) since normal
+> +		 * descriptors do not program a buffer2 address.
+> +		 */
+> +		bfsize = min(stmmac_set_bfsize(len), BUF_SIZE_2KiB);
+
+[Severity: Medium]
+With dma_buf_sz capped at BUF_SIZE_2KiB here, and ndesc_init_rx_desc() no
+longer programming RBS2, a normal descriptor RX buffer holds at most 2032
+bytes. The MTU limits for these cores are unchanged, though. max_mtu is
+still SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), and stmmac_change_mtu() only
+does:
+
+	if ((txfifosz < new_mtu) || (new_mtu > BUF_SIZE_16KiB))
+		return -EINVAL;
+
+So MTUs above about 2014 (about 2006 with the double VLAN allowance) are
+still accepted. Won't every received frame over 2032 bytes then spill into a
+second descriptor and be dropped by ndesc_get_rx_status()?
+
+	if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
+		x->rx_length++;
+		return discard_frame | rx_not_ls;
+	}
+
+The only visible sign is the rx_length counter. Chain mode devices such as
+sun8i used RBS1 = 2047 and received 2033..2044 byte frames in a single
+descriptor. Those frames are now always dropped.
+
+The commit message documents this trade-off. Could max_mtu for normal
+descriptors, or the check in stmmac_change_mtu(), be lowered to match the new
+single buffer limit? That would reject the configuration instead of losing
+traffic silently. This is still present at the end of the series.
+
+> +	} else {
+> +		/* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
+> +		bfsize = stmmac_set_16kib_bfsize(priv, len);
+> +		if (bfsize < 0)
+> +			bfsize = 0;
+>  
+> -	if (bfsize < BUF_SIZE_16KiB)
+> -		bfsize = stmmac_set_bfsize(len);
+> +		if (bfsize < BUF_SIZE_16KiB)
+> +			bfsize = stmmac_set_bfsize(len);
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213112607.477267-1-wens%40kernel.org
 
