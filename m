@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972D3606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:55:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B653606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:55:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T3g1Fnaa;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I/KAXpO5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Pltwa7s;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I3WBptzG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=udRpzQlhpLNUJDq16NBl2IIiMBJznePpWHmLomm9V8Q=; b=T3g1FnaacEOvuIIvfk4BWQB4b5
-	j9hfxot3GynuKd3c/tjZRlxN5ycPVb1EStBPGmISxtdE/A2s959m9ICNj6vGeGB5LL2YTdUJFKvND
-	XtO1TDh+SDA+jxXBHOZh2/Ptp+S/i5+raWeLXrR8lrKaTYefTlmRiDAyWRHERExGQKN4oMd4btPLS
-	pbia1JpLG/IBGxHHYWdl/f0lXN65MKGuXJ9g3O6/GRCaJ3yb9mpNBgNon30IdR8forAS0p4AoqBSa
-	gBgzUCxG7I9PZ3KPrOkIOnUoM6xaHpjmD3qSKPpKxPljCO3AF98L50CMkZBasWnvH/g/WtP6ESxip
-	tovAYgDg==;
+	bh=lQzD6yTJFJ083vbcx6EgcEH7XGCwcqoIm1usK5R4c1o=; b=1Pltwa7sM0BkItldb3ouk+Xk+L
+	YgVX24M5SSWVsRJ0N2NHSDPIXhhqsZTbWXdM86GdASstbq20QbZH2NdxwHQhzKct18w+2LBEHYpcq
+	lttBePDYOZ4G0VDlh81GppimNuI1LjWKVS8zz+4G+wSxdmFN9tlBd2XQrlMCdpDiYMW9sLDjDhrS5
+	mMLQFoLDKh13xlytKqzctD9b6a4MFK6moSFWm8p/xtWHYVPXjFRoehtF695c5j9nBCbMqtBO9L/j9
+	XfLEpMMDINp8L/4OCAdzSnajvmDvAU9wtsMpZRI7eDvcIAHp44CJJH7eypJ94aDvnSytRFpYxDaM9
+	TTjJUf/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlis-0000000DEfi-1nZJ;
+	id 1xdlis-0000000DEfz-2X55;
 	Wed, 16 Dec 2026 09:54:58 +0000
-Received: from mail-wm1-f50.google.com ([209.85.128.50])
+Received: from mail-wr1-f43.google.com ([209.85.221.43])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlhp-0000000DDTe-3pXt
+	id 1xdlhq-0000000DDUm-1rGp
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 16 Dec 2026 09:53:59 +0000
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so17581445e9.1
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1384211f8f.2
         for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:53:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797414832; x=1798019632; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=udRpzQlhpLNUJDq16NBl2IIiMBJznePpWHmLomm9V8Q=;
-        b=I/KAXpO51IRao0ocfYvH/9vVxLzHmyDhiaAR6sBWjkfydLiajkWdcxql80EtzFpihQ
-         w2FRe+iyFKHWroKT/fxCs2oGwauMdLwZMrTJBDaNu04tQVfl6VoAviRAA2We3xi5L7PV
-         3q0rzWAucOOpO2ZYKcD+kAvfUIKUfyq18aJVmQgOMZS/n+4lvW6uTKYUFVoU6PdYdJ8n
-         /B5omQCSIXaLoywlSZFmt/LNWCkLknQbXrcpxqDbg5EjMFi9nRu+bAyP0sEuZo6exwng
-         RCI8sfTXqTg8n4sZ/+4uNolqnMnfT2s0OU+vtfnS5ou5hjAWSTGVjFC+vmwd9F47SQzX
-         O4qA==
+        bh=lQzD6yTJFJ083vbcx6EgcEH7XGCwcqoIm1usK5R4c1o=;
+        b=I3WBptzGOQHraSTilFDrF5wKvtDBnADS0+QzMQ7lFdi9CIoqkOKPTX9iyaf5MZCiMy
+         hWJkLFAtZWi815Oj2sG1MXedQ/AVjALBxLyIKvAJPR/iZrufn84+6xc5m+L3vsdILnYx
+         T78mUWWyj+s3qZRQsr3bocBcMcQSzD57GPh/KzicAOwOHYn40MeVgMDf+Icr2tE4Uibc
+         ybIb8Jo0MUhYZBikSbfb2Yqc0Q+0EGq1OxIOC6btrgBTVtT2n/qHZL99nBDbXOZWuiAA
+         KJzkMa02kLbROrWa2g6HrA9XuY5dP4d4iKqsj1HkQycKBG70CmsMh4zgYD/Z0eZlu+MX
+         W2qA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797414832; x=1798019632;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=udRpzQlhpLNUJDq16NBl2IIiMBJznePpWHmLomm9V8Q=;
-        b=eSlnkfRxttSnI0M1lK9N2KQjLkNoBLzxGmzxvwbZrNnPaHuHRV5ZBoxaQne25g45Ie
-         MKh1eY9t1Fv1NBsy00XjER5bE2PHnxdnE7KQ/jly8GbF//JcDNKT+iQ13EEvkfoQ74C5
-         0J3JUCogBdqA8z0+GXiZDp76J41qJS9kL45i7d0GpqDDHYMPxxHB9/a/MDk9dZK1Mqda
-         hKzA1iSNREjqTDCn3fCL0cqWYpYe/BCJ2ZdK+/oMTYheOXPeOH05i3O3N+tu3rFVFc0J
-         TObwY2TX+kTQ2ZLTuQQT+r3MWZkzUjtwmhAxwRyq8dzlfrliGk0hskDuof3HyngoUlID
-         weiw==
-X-Forwarded-Encrypted: i=1; AL+hErGC5lvW7ynC1w3fcWYdL96WmnLK9h/85mAqJve8Wo4MCbRIffcmknIDCiNTPzxps0JJUjc4yEHuefzuCnDRPLgO@lists.infradead.org
-X-Gm-Message-State: AB4q+uG+Dg5s2694BjF0N+0OXZmzCNnkI0GFdIruQsRlOKHppKqsHnEd
-	ELMS+n45pWVl3o9nSHJT5HqrNCeTsfyqrWAv1Y+PNy7t38ZFN2vDuTDR
-X-Gm-Gg: AZFdTZdNlRPZ5Y+C1ONcIicbtXny4pTDhEdmr191YJJUbo/HYbFtYr6jYHB8B8tE7HQ
-	jKLlKO/WRbh5aekK4qDeqbJJIg0h6VX58lnYjausdWm/jngIwIYw/+0kHwyTOA99+kVhxT+y+CS
-	rdhVikLA/XQVlscbOmWVci9iFiK/4PuAJd8TPcOjL298K9GnapZJyrs0eFBhctigA0dU7cL8iP3
-	KIyA/v6NkBXNbtRgqZ+Y3EXFemPiNawoCgIShSyKcs5QA/XXT17QXQfsILv+UvzRo/mzmW8CdjD
-	nvAzPdRT82ItZeE/HDgc70ErSPdRtcJjtz6nAqN178oEyA1HIdgZ5PleEATFiFWdVN81gYmZBVu
-	z2OaFmBba7dEeKOneDpi5jLOrBwZRCuqoVrqflmI91V6+Ew23BwoTdHF75or0sqTHKA2yLMHFXo
-	dL++Nhlp+lBBc+/8sft/hCbs/nj+A1U098WMiiGfDDaKVHWh0hrh/Vu7ZLXs2rLvD+VflktYZOV
-	YTLkDgvlDitzwXuPlMXaDbPK74SbyH1CqKas7X550qvQEdKxl69p5cpwxKivydxltK9oTCCP+fJ
-	+O3BlRymJY9X5zPQlBCTGW4wuTKbm4W7NFXCh6jwULka/TO3KfYQ4QlTjKQ69Zg7GCDDUp4qqp7
-	hOBykhrWIHa4R/QNcDt2p
-X-Received: by 2002:a05:600c:83c9:b0:4bd:8348:62b2 with SMTP id 5b1f17b1804b1-4bd936c9588mr32112925e9.29.1797414831492;
-        Wed, 16 Dec 2026 01:53:51 -0800 (PST)
+        bh=lQzD6yTJFJ083vbcx6EgcEH7XGCwcqoIm1usK5R4c1o=;
+        b=twwLyHt3HFilACZL+lrO/JDku36He5k3JmQECq/rCW2xyn4/gMVfNoKkK/7a7R3YNG
+         jCcNe+jqSZyw7eier9tOcnQ6r11v7Nqcz8WGFIjKmEh8GKeiC9QKeZLJ33j4j/x8RC44
+         FvAkB8ja74lB7h67cZajAQAtfJiLtVNTv7W539e9hg6xhx0QDlwlSxogiI6BjcPb7weO
+         2EYfnic7ZsCMoC0F19Ljqj8zPhzh7fpuwhPcfPLVF3BZjvHzcCKowy4nNadKAZSIWVV3
+         EfUEvTHIhtBjFU+/EQeDeyLpC6YkvsPwAZIX7nRlHz/kYwla0ydgCqG+lFbRjJRryxMb
+         3wjA==
+X-Forwarded-Encrypted: i=1; AL+hErGyvWn4+aBumk1XdKb+92znv4NNVDLc0hgeeQXHAs2wbkJ06lCk43wsdefEQxbNK755MW5YvZ1VHqJDhwxRpWDf@lists.infradead.org
+X-Gm-Message-State: AB4q+uHfP/Z/F5Nxg65tuPrNCK9iXVn+eqs8PwsIXLN+Fdup9EZoo90X
+	FWG5gT3KtNPsJeeyUdEF4nO2Fag6Jc0VC5OmfbtpO8YBn2sAcDgxkIsX
+X-Gm-Gg: AZFdTZceTeUmH/4yYKSqib5SQSOHhuM2S1ZKLHeQRiQfATjmos+YuX5eQxJwoEQfgSJ
+	yFrgWxo4wpKgZgURtSvrakIxfXUjCag4R2kvkp6Q7v3VegNHdadakOnAqzmgDuLs4OM/HdVj6nS
+	sExbR8mL6K0fkd6rRg+BIOorQloKTnzOC4m9dN6IwLYWRsv4RdkZxzbzPQSMn6szmffvx8PnNxl
+	sGFabxCO5ymEMn9UkLW/SlJM0sh/EjlNTxYP50D2KD+d83GSgGy+AFdxEw7vuUdi/GtQpDXu5tV
+	VkOr+MVGKTBp/tVn4RtxWzlWf8B2YHtUEf7b9WZMWYPU2gP6AVHe2ezdc0Tq8S2BujVNMZAdM+A
+	rjiwnvHyTF4nsj+M2OuSvapB39Zjbv99bmk+uueO1nN5NJzJObnDFx3yaDsOcaxUSufokNhCo0Q
+	Y9XE3dJIOqmaeS7efF2I8B03spZl1F61WG4o75Vb/dmkcfLOTwALJeo/Tqa0vqpVX/AO5Q4Csvz
+	qDrxx+NBbLy4zelntV5wCJKGvQhRWlZWvqTAEzYZMrdHCMFRyFE1GfuN8+LH5vnJFwpAsBOneR9
+	EhIialJDtqj+GrpgKXbG9HVMBC19xs/ucRiqOCdw4SiUb679scKv1FhbE7Jldrwc8lmpPIGWgP2
+	hf1sNb65hGu1IkDvf4ec/84CsO6xaEU7fkhasq14CeA==
+X-Received: by 2002:a05:600c:698d:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bd92d26193mr35602865e9.23.1797414832064;
+        Wed, 16 Dec 2026 01:53:52 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 16 Dec 2026 01:53:51 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
@@ -90,16 +90,16 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Simon Xue <xxm@rock-chips.com>,
 	Jiaxing Hu <gahing@gahingwoo.com>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
-Date: Wed, 16 Dec 2026 10:53:41 +0100
-Message-Id: <20261216095343.2504526-12-midgy971@gmail.com>
+Subject: [PATCH 12/13] accel: rocket: Return the error when a job of a submit fails
+Date: Wed, 16 Dec 2026 10:53:42 +0100
+Message-Id: <20261216095343.2504526-13-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_015356_087810_F3916C44 
-X-CRM114-Status: GOOD (  16.40  )
+X-CRM114-CacheID: sfid-20261216_015356_195489_2A561EBF 
+X-CRM114-Status: GOOD (  15.31  )
 X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,77 +119,56 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On RK3568 the NPU AXI master is 32-bit: physical addresses above 4 GiB
-are truncated when the NPU fetches a buffer through the IOMMU, which
-surfaces as DMA read errors and a wedged CNA on boards with more than
-4 GiB of RAM. Constrain the shmem page allocation to low memory when
-the SoC's dma_bits is 32.
+rocket_ioctl_submit() ignored what rocket_ioctl_submit_job() returned,
+so a job that could not be set up (a bad BO handle, a BO on both the in
+and the out list, an allocation failure) was dropped while the ioctl
+reported success, and userspace read back buffers the NPU never wrote.
+Stop at the first job that fails and return its error.
 
-Read dma_bits from the soc_data cached in the DRM device rather than
-through the devm-allocated cores array: the latter is freed on unbind,
-and create_bo can still run on an open fd at that point (the driver
-uses drm_dev_unregister(), not drm_dev_unplug()), which would be a
-use-after-free.
+Jobs before it have been queued already, as before, so the returned
+error must not be one that makes the DRM core restart the ioctl: per
+Documentation/gpu/drm-uapi.rst, userspace restarts ioctls returning
+-EINTR/-ERESTARTSYS with unchanged parameters, which would replay the
+already-queued jobs on the NPU and can corrupt in-place buffers.
+rocket_job_push() -> drm_gem_lock_reservations() can return
+-EINTR/-ERESTARTSYS on a pending signal, so map those to -EAGAIN
+before returning.
 
-GFP_DMA32 requires CONFIG_ZONE_DMA32; without it the page allocator
-BUG_ONs, so fall back to GFP_DMA when only ZONE_DMA exists, and fail
-the ioctl with -ENOMEM when the kernel has no low-memory zone at all.
-
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_gem.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ drivers/accel/rocket/rocket_job.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
-index 7ce991771..09361f17d 100644
---- a/drivers/accel/rocket/rocket_gem.c
-+++ b/drivers/accel/rocket/rocket_gem.c
-@@ -6,7 +6,9 @@
- #include <drm/drm_timeout.h>
- #include <drm/rocket_accel.h>
- #include <linux/dma-mapping.h>
-+#include <linux/fs.h>
- #include <linux/iommu.h>
-+#include <linux/pagemap.h>
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index d37a235e6..a594d50d4 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -725,8 +725,21 @@ int rocket_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
+ 	}
  
- #include "rocket_drv.h"
- #include "rocket_gem.h"
-@@ -74,6 +76,35 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	if (IS_ERR(shmem_obj))
- 		return PTR_ERR(shmem_obj);
  
-+	/*
-+	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <= 32), the
-+	 * physical pages backing a GEM buffer must stay below 4 GiB:
-+	 * the NPU fetches them through the IOMMU and truncates addresses
-+	 * above 4 GiB.  Constrain the shmem allocation before the pages
-+	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
-+	 * soc_data cached in the DRM device (refcounted, alive while any
-+	 * fd is open) rather than the devm-allocated cores array, which is
-+	 * freed on unbind.  GFP_DMA32 requires CONFIG_ZONE_DMA32 (the
-+	 * allocator BUG_ONs otherwise): fall back to GFP_DMA when only
-+	 * ZONE_DMA exists, and fail with -ENOMEM when there is no
-+	 * low-memory zone at all.
-+	 */
-+	if (to_rocket_device(dev)->soc_data->dma_bits <= 32) {
-+		struct address_space *mapping = shmem_obj->base.filp->f_mapping;
-+		gfp_t mask = mapping_gfp_mask(mapping);
-+
-+		if (IS_ENABLED(CONFIG_ZONE_DMA32))
-+			mask = (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA32;
-+		else if (IS_ENABLED(CONFIG_ZONE_DMA))
-+			mask = (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA;
-+		else {
-+			drm_gem_shmem_object_free(&shmem_obj->base);
-+			return -ENOMEM;
-+		}
-+
-+		mapping_set_gfp_mask(mapping, mask);
+-	for (i = 0; i < args->job_count; i++)
+-		rocket_ioctl_submit_job(dev, file, &jobs[i]);
++	for (i = 0; i < args->job_count; i++) {
++		ret = rocket_ioctl_submit_job(dev, file, &jobs[i]);
++		if (ret)
++			break;
 +	}
 +
- 	gem_obj = &shmem_obj->base;
- 	rkt_obj = to_rocket_bo(gem_obj);
++	/*
++	 * drm_gem_lock_reservations() inside rocket_job_push() can fail with
++	 * -EINTR/-ERESTARTSYS on a pending signal.  The DRM core restarts
++	 * ioctls returning those with unchanged parameters, which would
++	 * replay the jobs already queued in this batch; report -EAGAIN
++	 * instead so userspace does not restart the ioctl.
++	 */
++	if (ret == -EINTR || ret == -ERESTARTSYS)
++		ret = -EAGAIN;
  
+ exit:
+ 	kvfree(jobs);
 -- 
 2.39.5
 
