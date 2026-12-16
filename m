@@ -2,89 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A243E606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:13:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E47606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:13:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uu/yHkI6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1deTyTZD;
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Mcpri5LO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UlibIamAEI7F+rUK+O4rmmzr38tGs0CKvqXfVEOYTwQ=; b=uu/yHkI6LTeTlB
-	9cbYbX+AtftLXTOfhUurAWjlOAd63IBu9VY8qNg7U0KCxC3LT5Zw0IzDOwn10qjnaJh8MDdIv573u
-	+CmG4VlqwycetP0x0y2j9ZienRNeHP0RA4+jhqhMBveBCSEHYjaOcTckP8kKtMv8lL5NWWj5MTaBC
-	PosBtTKjz1K98LuKk+gryqY7P/Q+6rcnBPoc13OmHxZxQSxEx1x+AQEEYsCj1WvMu6FV1mZec4OJu
-	ne9/Vz0kuzGPe1+FklWHBmtFuEugo2ox5XC8MfeiC1QRfjK2gBoDU5osuAxfleVos9ZVpw3Y+KzRp
-	E6FOjjgjUm1dMMwUrjUw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=75hSy7FMo/G0jPtGXjoiGtYtCrRD9nfrWMyWSHSUrQo=; b=1deTyTZDvV7TOJXroHm87dg5ew
+	51w2DVTHKs7NWdZYcerS5ti1DAyDNcmYGJ/iu9gwiRgkzUhirGukD80Sd1oIU2jxonKBxENr+gOAz
+	7hn1wOQ74lOrtZgeWnPf2aCLZybh13cSqj97B+lyaI62HAFxulejTv9dzpClubFnNXeaFtKHqvKqW
+	Xw1bt+CxY68wUk1Yu6EwqIdVziXspeVt0F8BdCzUrQ/MPLPILG5wt7EsqKlJItGca04s8FKacRTSM
+	cRjiFrl55YE86WDMR/AdlZWUj1qxN6BMXGqChbVJ7fVMJHblgbsoY1G91JYpVDqWkSt9TCxkZOuWW
+	b8lTqWmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrcv-0000000EKG7-3akX;
-	Wed, 16 Dec 2026 16:13:13 +0000
-Received: from mail-wr1-f49.google.com ([209.85.221.49])
+	id 1xdrdO-0000000EKZK-0Xmu;
+	Wed, 16 Dec 2026 16:13:42 +0000
+Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrco-0000000EKAu-3EJm
+	id 1xdrdK-0000000EKWl-3Yp6
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 16:13:08 +0000
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1740514f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:13:06 -0800 (PST)
+	Wed, 16 Dec 2026 16:13:40 +0000
+Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6c93c3accdaso299486a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:13:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797437615; x=1798042415; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=75hSy7FMo/G0jPtGXjoiGtYtCrRD9nfrWMyWSHSUrQo=;
+        b=Mcpri5LOaQGz/uwed/IP5Jmr8+uwOm0rDPowyhQrWBxiQup3kSdTCwrgg83x54xFyP
+         JOz3slIuhil4b4rBXNPoGZKkco+miO+z9QBGQR7vux2k5/rjnt2Sl9yCPOKcJFT9Tqqg
+         eR2KbZ6z6dTPL+UFqjXQClPoSGmZi8IizLMD4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437585; x=1798042385;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UlibIamAEI7F+rUK+O4rmmzr38tGs0CKvqXfVEOYTwQ=;
-        b=A8GYNffg4e3jNc/YxrN5Y3H6UBb0WBHxY9MBf5lazidfFtRYO4Z6Da7jQRdo4jo3zY
-         CW7LxJEYZUqGXmj+Urbbp89Jl5WaO1zAMPxdVKK6szylnpeuYfwpsIATZWyjAW6JZEXK
-         40/szDCA/sV4gsGF6mFtOyxEI1AEAiNpAoc5/G32jj78BGgc5QULIPwYttKi7tpz4Uoo
-         2Hvgu//sK5XLx4AzC+F6H7InN9J5Qcrb4nLk6sSo+Tu5ORJOHhl8m+X0s9ov0muuhzgT
-         yaBSUWiHaXN/S6f26nMp840B6dGgYyVY5W9KG+mzOioxPv3RlvY/krenHC1dTuOgTwfM
-         9lSw==
-X-Forwarded-Encrypted: i=1; AL+hErGzj4VoUCRlTMfllzBG7tndQFN1WeatFDDd4PHOzqqR8y85MPq6+j60+fTk7JLjkn5gU3f9bGhOvYHPq74aNvDz@lists.infradead.org
-X-Gm-Message-State: AB4q+uETVgGUyqB47ntEYMMs/2JOidrkd5sAqlSGwVUuoU3alMn6CPGu
-	5fg9jcMH0jgKZ8Tx1lVuJcxhX2TD6u4h9XbA+B6LhFbJ8t5H9F5clEfO
-X-Gm-Gg: AZFdTZdSRiJ8S+5aiuo5oFZ4aQLsmGhnTjC8B1+HI5HcgrGvRLfrVLwJJf6aESWGmRP
-	z/PCMIZPNxiuOIh5+hYL4lP/rRey8scjJCqRequUxqR3WQwRAfUufAuK0Hi7FtOZHRQ6mMihphV
-	MtrQb/2MMeLn/f3T6pdEbI38XKOfolZYCIa7IBxjcXjTK/EF/qwKDpAQY004IO2bHpmsv5+KJFg
-	JPIaBQo/qtt7U9mG7PRElCQiHVgoP763IzO9jGUi8liMbqYv3UxjHXUd23Ny1ju2GlMBOpAOiIO
-	qgaWf5TXWOaY1cjq/sVGiDgVLS1CwQA0ieb8kNjiFhP3YZKjA0AS9ZL8k5YKPWUQS3+5oCGHYUv
-	agT0UTWK3oXAbCekhWzObelJRboDbWeSOI+r/cNqpUTM/gyxulE5/UP3Gp9aqu1lC34OUSZaeXj
-	AjgvD1MnUF09i/gBol8Gxxuvb9BENtMtGxYihDnA7gt6nPtrr/bOJ/36RBLNEJ0qMKeBtqrXGOK
-	K7VtOEMXG/IdqEC8tpP7gjg/bUloGKoj6DyHD28AAzGAHsNotYVLNpU3OtNrH861BLWAG8GotAi
-	iIT5KDS1DNi9AER8gyPV4CMjuu3gwBWKsa0nSg0Ks/WJscK/yCTxksUYtTOzi9O1OPp1d2f8/qL
-	kVhw7tgJuj2HyGB52NfOYoCUHrm8NI4NoXKnX14ExFEJ/INs=
-X-Received: by 2002:a05:600c:4e88:b0:4bd:828c:22fc with SMTP id 5b1f17b1804b1-4bd92c7787emr59921455e9.3.1797437584467;
-        Wed, 16 Dec 2026 08:13:04 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm146677675e9.0.2026.12.16.08.13.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:13:04 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH 3/3] arm64: dts: amlogic: t7: add the clock measurer bus clock
-Date: Wed, 16 Dec 2026 16:12:58 +0000
-Message-ID: <20261216161258.1715473-4-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216161258.1715473-1-tanure@linux.com>
-References: <20261216161258.1715473-1-tanure@linux.com>
+        d=1e100.net; s=20260707; t=1797437615; x=1798042415;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=75hSy7FMo/G0jPtGXjoiGtYtCrRD9nfrWMyWSHSUrQo=;
+        b=XZNhUa28UIXLwIUjIkjwhLSugYvUSHJXGPpDlBKIC0749TmVHjCLuNBvywRUCOdSti
+         TuW/kDT8p+TIJmvpEn8WTxgGumr6uET5O0v9Jk49T2bXpvH2GBTnNJPSa5HiHil42R41
+         lCweznCLpjejyJS9fiil15JH+d1fT4VVLNODU61gQ2iJAJhxY4hPppR6jYgelmBjXkp8
+         qDT52kd+gKP7bW3+qKxpKyZ8eVgq0jXHNw/O4FQKEXWQNyvjj9QjEcfj9SaQx/N+eTVm
+         LcX7lnpt/GxC2UpO4N5yU88m4vbqeFVrLTK6xLysu7stmtqp+O4glQM3j17cNSwSxjRq
+         zTtA==
+X-Forwarded-Encrypted: i=1; AL+hErHaupzLXE8n0+VCMgjaWhszuM5u1gFBAP3DFmOQMdBI/0Tnh1jDfQEwdCquV5ivDBp4EVCPasDdxw+JP+G34CZx@lists.infradead.org
+X-Gm-Message-State: AB4q+uFin4P7aAXShXkSroP1R3kzOOLL/XKmsFV+7ZZkhHWaR7PYWa0z
+	FO59aUX3HN9OE8gc0vs1Uh7xwDaLNC3h/LK/Pte5WKiqF/MV02J/qRQNXrfvxSZizQmPdZMwQHB
+	gIrZXf2M=
+X-Gm-Gg: AZFdTZebCj9UqGx0liQn3F2NR5bZqKGUjlNMQIqW1mGzzxNLzcnAllP1pgrh6Fx774W
+	HKW9bVCkyBfTxA04/M/cPPWWTNjzcO+l4ef0Fho9rh+yKfdaRYjuI1Q+90wzaaR0hluw4+W395A
+	TFzQItzeJV7eB1gn9G/rRHkKRC96xT117yzTr7RGEmaoHX6IPGU7aE7ikyc6cA1DK1vQ172hndT
+	63Ky2AmUOceBsJ1Ka84nYGk+62j18yw1cfHVMxe3bye5Yi6nkJ+5SF3qxWTMaCpfdVJhYoo42VH
+	fwcUlQGUv77lY44pZwjafJMrviI25k9rB2d/lVWlBUzKzlj5M165lpmOvXurIYGOVwyqE/S4Ln3
+	0G1S0IS2kNna03NuSkw8njDQMXNLKaq3Fp3ZFSYgHaiutEu/Z6zHD1vtFKTCUnIVLCRqKv6j5lu
+	pv6vO49s2EBDvNWLxptG+65upEh4ze/NDnmLibomk+Ko5yBMIFoCV0ptCjKNkVCLS611pQe7qAj
+	3NXufYIHb35lbVlg85ppJ4o6F5SSQofmw4ba5o77PTUiKnDjueqXk1BezMZZBOraeV+5U0uzyaw
+	0yPswBzDdzR3vJa3PuN8dG93mkMImz1pKKkf1ser9qBm1p5UHlQrFcN+jz/w2H2xmySVGyhX0bA
+	mE2DM8UW5LnPB6c6sWLHG0JVz
+X-Received: by 2002:a05:6402:611:b0:6ba:a799:d9bb with SMTP id 4fb4d7f45d1cf-6ca93ce64dfmr272646a12.9.1797437615460;
+        Wed, 16 Dec 2026 08:13:35 -0800 (PST)
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com. [209.85.218.47])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d8d15sm1944095a12.34.2026.12.16.08.13.35
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 08:13:35 -0800 (PST)
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5588e01920so39121866b.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:13:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFslwhXD7e7/8DbkHPSQ5GmAAEQhG5Kx/5IqbH9uqVjQsKYvJYnicQ4fK2IkxBk9tRovW2NGzYy/LV3oM7xayc3@lists.infradead.org
+X-Received: by 2002:a17:907:3e25:b0:c52:7629:a9b3 with SMTP id
+ a640c23a62f3a-c5691ae254fmr32642266b.25.1797437614863; Wed, 16 Dec 2026
+ 08:13:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner> <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner> <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+ <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+ <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
+ <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner> <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
+In-Reply-To: <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Wed, 16 Dec 2026 08:13:18 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wgtQ26wYC8UR2Nd9+C0O16r4Z0Pzbat7kg-MiKnCARvmg@mail.gmail.com>
+X-Gm-Features: Aa3M54ojvjAn1nTdVssKOJCjWgulIIGJNQA0YC4CZs8e_JdOIO6txFkY2SB5EqQ
+Message-ID: <CAHk-=wgtQ26wYC8UR2Nd9+C0O16r4Z0Pzbat7kg-MiKnCARvmg@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_081307_124681_0CEFD614 
-X-CRM114-Status: UNSURE (   8.99  )
+X-CRM114-CacheID: sfid-20261216_081339_002685_40A222D5 
+X-CRM114-Status: UNSURE (   8.75  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.0 (-)
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,36 +118,21 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The clock measurer node has no clock, so its bus clock gate is turned
-off at the end of boot. After that, every clock in
-/sys/kernel/debug/meson-clk-msr reads 0 Hz.
+On Wed, 16 Dec 2026 at 08:07, Christian Brauner <brauner@kernel.org> wrote:
+>
+> Fwiw, I've PoCed another approach that allows us to catch this at
+> compile time using clang 23's context analysis. It's quite obviously
+> limited to one compiler right now and a rather new one at that but it
+> does catch it during compilation which I find quite appealing.
 
-Fixes: d0a92020bb87 ("arm64: dts: amlogic: t7: Add clk measure support")
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+Ack. This looks sane to me.
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index aacdd0db1ca2..a44fdab1cd97 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -738,6 +738,7 @@ pwm_ao_gh: pwm@32000 {
- 			clock-measurer@48000 {
- 				compatible = "amlogic,t7-clk-measure";
- 				reg = <0x0 0x48000 0x0 0x1c>;
-+				clocks = <&clkc_periphs CLKID_SYS_MSR_CLK>;
- 			};
- 
- 			pwm_ab: pwm@58000 {
--- 
-2.56.1
-
+              Linus
 
