@@ -2,128 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8205A606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9E0606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FfVl0beV;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JZdZA45y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KgO+v/Pu;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB5zqFZl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vqsAnMce550Loy6gtP+a6Kf8QEMupsG5Ss238wrqPdo=; b=FfVl0beVuUp9ux
-	vTz87b+hiqLxR1ArE+eXtKl9Sig0c5w273lRi4XEYPvTkwqCu18308LQI1XntBM4JBnmG3ikaNXGG
-	nPfVtMIdNsTBLq9eXuFfdNNLm3W3jKqRPOHpaQhFTlyi5BxYxM4JT7D3WiasiDgx974kxdYV3LbCM
-	PJ64Mu2RKVkM2JKe7gzATQlAHDLad8Ezm6K3+NroLFQ6Jt19wF/SXqU6pIghmwttjs1b3RRasR1oQ
-	yCjZTH8X/h8U+Glx/0PP0X9igLh5vG07TGHID4151RyYFP55ZdS6ra1D7h2ehXSqPeCu7xC/BjGEW
-	LVR8iUs8x5D6qvyYHV3A==;
+	List-Owner; bh=jnexwTO7Kt9w7jsw3v3jTo7PiH99BfbpewL/Nz1+OVU=; b=KgO+v/Puy5CODs
+	rT+0hphJxj5rxr2JHdEQlof+dfaN8Yo5JtkBEU6Rc7LPSS4DO1AN0LjpY/XEFa6suEx4VcqyfEm4i
+	5YWvM3CIvvkkSCzXNwh63Q9PLj22KEaG4hAccq/4msLQAwKt/wm8J5rMBFrELS9zY3Z2fQ0cF+TTk
+	TAVMe5pFNXejCq5gCKrocd3KRS+mQuvKZGJJMeBcTGTzjgMwFMdBC+om2odXiOxMBbu5k593YNC/t
+	TecQh1/oDt4k6MMoOeXfOC6nlwfjV63pOujASg8gU/CdQBIALVM+S4t9C+cGG+sHaP/DgLrtBWIyj
+	KSrLesbCVaFGXCcQYKkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtMR-0000000Ehl7-2fQa;
-	Wed, 16 Dec 2026 18:04:19 +0000
-Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
+	id 1xdtQz-0000000EiQO-0bAd;
+	Wed, 16 Dec 2026 18:09:01 +0000
+Received: from mail-vk1-xa2e.google.com ([2607:f8b0:4864:20::a2e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtLv-0000000EhQ8-0xmc
+	id 1xdtQv-0000000EiPK-3r3N
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 18:03:48 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dj/dX2ppvsF6ZEtcVolMEFlE3otRqGWVq3heJ6aOzcGUsF+1+iZIeuhocu0E2u7bBVSeRHlgz7dyOKfXiAKWDCponJJ9+10iarSOD6zu7/9aRCEXD7ds9xFo+8Rp+2HDx0fWHk5+XD05U1VtlJ1A2NcX0GCtHT7VtR7XQhTTzVjJ6rfnV3sH3pKwNgjz9rwNL9UVtlz7TOBg0wLb5uWEm1Naw9+N1XJWUa7kBjUxjZetNQoObjdrqv4T6MVku9kBwTCuhjVlhrjZ7Yn/EmPaEI6jr6vp/dFaIbLhxY9QU7ejiinYeOxyvV/Fc3HubglZB+Gcx9ciseTe4XtS157uFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vqsAnMce550Loy6gtP+a6Kf8QEMupsG5Ss238wrqPdo=;
- b=HujH5V7U+rO6N+HKbmzL5CQvclwWNsEinu9UgBJ0vzBoTOEKY5vTbyh3MpeuHQDD51RT0Vmpnmo0vkADyTYzoilwqaIMM86PWCz3OjRFtiBhq5Cem3F0ZXBSxKFObvuPdttqK6qL6nArwHcioqPIXp/Da5yeq/ThR3SQ2OMwlicfi/GNhwyih+31s0XzLfNzJ+LAvYEBngNifmko+cOVzWlU/N/6Q5Ht8fvaodWlIoDyYte0luJ9KvD/tNJbSVxoJoaY6pnCWQssH0wpWq4Z3tiZYKvhhkqLkTbE0tORpfY2uHttapf+8QoPoeMsnx/x3pBQLNMh5YFbeS06LvsA5A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vqsAnMce550Loy6gtP+a6Kf8QEMupsG5Ss238wrqPdo=;
- b=JZdZA45y9yh5J3hRbrhmU92nJo/Bz4LecfQuK2UYldSS3b1eXd1bEsFcvvdCV5Ef2GPRPY1bE4m0ffJmnRyW9rAQiVX4S8pXSKfpeXUV6ynO4qUlu9RfTSJx3GV65jmmZUWfBZqG807mknaH2dJC3f0Cg9KISlxP5SLcIvCoyRA=
-Received: from DS7PR03CA0200.namprd03.prod.outlook.com (2603:10b6:5:3b6::25)
- by DS0PR12MB7533.namprd12.prod.outlook.com (2603:10b6:8:132::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
- 2026 18:03:28 +0000
-Received: from CY4PEPF000392DD.namprd03.prod.outlook.com
- (2603:10b6:5:3b6:cafe::3d) by DS7PR03CA0200.outlook.office365.com
- (2603:10b6:5:3b6::25) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 18:03:27 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CY4PEPF000392DD.mail.protection.outlook.com (10.167.247.123) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:03:27 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 12:02:35 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
- 2026 10:01:45 -0800
-Received: from xhdsneeli40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 12:01:40 -0600
-From: Srinivas Neeli <srinivas.neeli@amd.com>
-Date: Wed, 16 Dec 2026 23:31:00 +0530
-Subject: [PATCH net-next v5 3/8] net: xilinx: tsn: add endpoint MAC driver
- skeleton
+	Wed, 16 Dec 2026 18:08:59 +0000
+Received: by mail-vk1-xa2e.google.com with SMTP id 71dfb90a1353d-5f0389a4086so1217926e0c.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 10:08:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797444536; cv=none;
+        d=google.com; s=arc-20260327;
+        b=syfWcTKmPEpZzLr8awTvsmOC0Znx5YeURfIbTInRe+Bf/h+QK48IdUyZeY/tm6iRMV
+         52kPqKNeLorFaWg9V9K7JDLend1Lr8ZIhWpfaaqPPbgRe2SQypWuW7ATTSDKZMrVA4Ho
+         A849erwtQTPEKcyZMerRRIDA9GRknHRAmr6CJjSb9031X+uLkKbfoTs0o6ZJrTHKCLAa
+         arMrrs5zYgIaKwZeR7M1HPw0Fa+W1IdxL8b0cIRdct/Reg08Cqpk6sb3ErjdmSv95W61
+         0E4tM30eAbN3WGPmJhevVoAX2WPRaVeEXhpk4XmscMCENWlKkjAu2w8dwEEY78/ygHKR
+         KkCw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jnexwTO7Kt9w7jsw3v3jTo7PiH99BfbpewL/Nz1+OVU=;
+        fh=06xMvW69Vr8fp/vwH0cE2pZL1VS/4uccvs4sy/pSqiY=;
+        b=h5j94XmjAzfgtlh2kv+UfM4EspNxhCG/AB5I6xhMlOoBqG2kxrguUPo3aQ/nPK5TBD
+         GocKsRQpjDYMBLPEcF88GoDrag+ZKbNwZd/sUCHv7qhu+Fia/987LPnI9E/aCXy+XLFa
+         oVlrtsCAuf65V1HePpB+AGl7wl6ECeUr1Iv6a3VgTE26OFwe6VNzfGTmqZFJ6emBzOyK
+         sDtvzxF+Dja2rYRrrCpidt2npjVmKVKAOgI4iKwno1ZuwUGs0dAm1xaIIgutBbX9pnhe
+         RjQ5pDvf2ENRnIsut4qdUDm9W5vZuXy+XUr1DuVXMXd9NoAfV6fJp7txXkFnBXmTxZSB
+         gHeA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797444536; x=1798049336; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jnexwTO7Kt9w7jsw3v3jTo7PiH99BfbpewL/Nz1+OVU=;
+        b=dB5zqFZlcqFfkJrHIWtrMlwZz/KMB2ki6YBxf6aUPe+Wc9g52MNdwzyJF+7LE14Cab
+         wcJ+O67XrWzC0XlBRABkytb6sXCWDtEsHQBZf/pUwkgZTHMLX5//Mu1cVfgV05BczCeJ
+         jpu+9GYK2qOYGiDtPLapyMDF1W0VwFypTmRXr6DrPigqjS4+klqNw3xVvQYoThvcu6Y+
+         plJpLmALR5VAQpah2c7HPJ7eSMFMP/QoQeDuJxmsoU0Hyjpy8pQwjrIurGKo27a6S7A1
+         OZBZ3sGXuaLlWkSqTfkK2d/OchT6t70bhfb+WDZpZzzdSxM/juCPaxhkqQDsE2MA26Ao
+         XWQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797444536; x=1798049336;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jnexwTO7Kt9w7jsw3v3jTo7PiH99BfbpewL/Nz1+OVU=;
+        b=1aIXh00qxTpm6ltKyahRB/KusVwap+7Q9jIxtpuiql4gsvX4wq7xv/SYLlWMB4IhhA
+         SRFowoRej13SHaJ4GXagVKY72Ess2prBBO1OJNArNBp9gOWWRgYuqjJT9dEr5FpC1eWG
+         tTSASjo0peCB/fvl7ey3cSq6q01N/dt9QvrSynrtrYjho1foY1x/gjP0Ed1n76D5t1cI
+         fAPZAsYswhp+wQuyBvP495IeJTmVcW4Q+y3UhInCEvWN5sGXJiWi3rUwlS/asnSEW7P5
+         mAluCzlUoGpPUll1fOxTWHmy0GHyY2DPYtOjHVId+twMF7TyTQ4stkew4hs9fnvpVb3f
+         9B8w==
+X-Forwarded-Encrypted: i=1; AL+hErFm3EjHJfGFMiW3JJaQLOBXchZa9ANR/E6oJOcOYisHEWfZRtcB79LFNPNwLSJkdRbXLOTlCI/j5INrncy6cvbS@lists.infradead.org
+X-Gm-Message-State: AB4q+uEnT3t6w6OdWnJPFiGqpwMa13qtTmY8F3z/eHyFyzjkhcAxxJ6J
+	1BsKrv7bNvjca7VF7NlQOPEKYhB2A+YRsemBlnh1BiZGmKtnGpSL9nZfykO7JHnCnxPd56GCUVy
+	h2krwBTNOFmx9YmR9l8po3lXPwsKCgJ8=
+X-Gm-Gg: AZFdTZfe5Z//Y7Eaqd+B3AJ7Y0fhALi/e34YdDpgx3xqbd8Wfp44h2rpYa5+q6Ldr8/
+	vSFAkWICw3A4N+OUWSMWCYUKSj/ggbzmEIXJhUQPin9svjLMhwMZabUhhWccvZwPH+PkVV+tlXD
+	kJNP3/y/KaXYwW2SVN7QiAUI8+CmMdm+pwXFN3EiZTbek15Q4THmUSMt7boWOoEr/DeodcWx3Vh
+	Cd9B3YnTEA/hXX2IIKETQ7IbxYPkVFpnGFOc32Wnb5/7X/WzbV7K50PZyzU+jaB84Rfb9E6Xm2g
+	G8I0uaInSsDCOABgRfoQBACKANRP6ktsr/BMuvrpnJ9hxTUWMqfhUphP5nGRDGRpYzHWZbu2djS
+	of5nTze0/HKBHZkw9tWWIgXeG0coo5mCFHu1Vv8P+J+cQexnRyk/txG5MND5UrB/Nqy6D/t0RUg
+	kmCoSCW2hTJjBgkoAUVbKsa980MWG4zW1OS7eYUwEJ5v4qTzDQy1ngeUZC6asuKWWei7Gi2BuPO
+	Iuc/ZMRxSSRt4z5TUKnG0KqtG5K1p1lrwRL0y9GssxwMFn8xjecoqDXDDeGOKjRUehuDevBTXg=
+X-Received: by 2002:a05:6122:ec2:b0:5ea:d03c:f0cb with SMTP id
+ 71dfb90a1353d-5f1ab2f771dmr2393273e0c.0.1797444536185; Wed, 16 Dec 2026
+ 10:08:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261216-patches_v2_external-v5-3-94be9c41fec7@amd.com>
-References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
-In-Reply-To: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
-To: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>, "Michal
- Simek" <michal.simek@amd.com>, Sebastian Andrzej Siewior
-	<bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, Eric Dumazet <edumazet@kernel.org>, "Eric
- Dumazet" <edumazet@kernel.org>
-CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-rt-devel@lists.linux.dev>, Srinivas Neeli <srinivas.neeli@amd.com>,
-	<git@amd.com>, <neelisrinivas18@gmail.com>
-X-Mailer: b4 0.16.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392DD:EE_|DS0PR12MB7533:EE_
-X-MS-Office365-Filtering-Correlation-Id: 70f23549-c99d-4f0e-bcb5-08df5b9ee26f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|82310400026|376014|23010399003|1800799024|7416014|22082099003|18002099003|921020|10067099003|261022075727099003|261102123227099003|261021123027099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003|261028144727099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: Gt7eDEyf7HzjeS3VgMOIRDAyYaEhvz2OF0oilsu/hRMXae8QMzLgo/OzpTh6qXfzSmmnB2ROPBtxiF1zWShxGqbw5pAxcAQY0OCo8Y4ryqo2ilue5hPDe7IMUN8wICXB5JlU9+YEsCDufsFoKDMH2mmnJexl+96Woq2eoid89EyqgUh26untDXxN7Ei0MgQqBsh3dgqX+D4brRtmjoolzTwBooBFCnOy99eRQjEZLf7+A9eEsIWk2ezOg0uMWcRcvCLR9N9YESDXN9znlcm26kBuUjoffbMQr/1cZceR4AI/2zJrVgSzTtADZbyeDunSMIWEY9PC3ciYwWfnoiaT3jnDarftEWP58DttuyGtmy4Dch0yK2+dxtfRRfzJd8MpbSiupW5/83vdxpq/5Rhwy+peQm+2/ToO2pxRhlA5iVe8lw5c6j6oj/x8hSwvzSgHiCi4Kmc/pYuPUmEwfeVE1YdQnS8uqBKBE85eCr5NTQUiFnirhDghVSHsdWBe8W6nacasWL0lnaJotXQoTv0qoZm/EELXaKgmzIyjduA/90O1rGBqVPxnE6OG79aSXteyTeA5ktSiYlo4j2GEJ0rhMK2qMILbfXfxj2TkjJ+16qw5OMWyZBUiR7G+Bof81MQvpqyDY6eRMTTbbVoPVPDMmp8VeUoRBq+04tvXymD9cWwtU0WqrmYSY2InMD77zsAWnsfLyN6jDgm6nGfa+AH3vvBmTctzUdjS/KVKXhXnksFrU1yj2q60XD8UuLQGXOjo
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(376014)(23010399003)(1800799024)(7416014)(22082099003)(18002099003)(921020)(10067099003)(261022075727099003)(261102123227099003)(261021123027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261028144727099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 9h5E7Ay9QqExArOvdaGNo+YBil3n3jTPPbdSVdMZO12m2gabH7BaRoi+JD1oUlhz7VK06ctdJHW7mBIL7bMpoJ1oVqDssciStZa9kbS80loyEE9qUX4USboJsFBiLR8i+87XKD8mc79WzhDk921uKDRog4W0f/WW6BUI62lDUPXyYbysTA5I9dTdl3iJ7hWJOYafqqNVOfqJj9jE9xZ2KHzTGOekHwJaBYE/kqVBVTguLwm/HcwIQxI1lKMPtPYfCRjRl8/J0ePYrRhahlZ29EgRNb6zcNrEFR9xsmuC9o+53kMbH6ItQ/r8/jzIS6fNB3FDv5FUJ4ofNpwq5diltJvnt0Yb6sjh520M6SwSoecSROe1DZ9Lvpue9tvmREDyyfuIQagiK4PmSGSNbPDpVh+clbAzcqVZHqw34HlcwT8DIKNEUJ5c49FNFmwDwYOM
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:03:27.0949
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 70f23549-c99d-4f0e-bcb5-08df5b9ee26f
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY4PEPF000392DD.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7533
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com> <ayJPtwzHK0gRStfQ@ashevche-desk.local>
+In-Reply-To: <ayJPtwzHK0gRStfQ@ashevche-desk.local>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 16 Dec 2026 11:08:44 -0700
+X-Gm-Features: Aa3M54pWphfkZt5vxP350BBnNE0_cgoucvG488XD5WIxwn3TtEzCb9iECh9RhJw
+Message-ID: <CADvTj4qfrLuBYfNFr5TLMKk9WQYuywJZuniFjCEcSA0xTOPMtA@mail.gmail.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and DMA handling
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Jisheng Zhang <jszhang@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>, 
+	Raul E Rangel <rrangel@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>, "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, 
+	Vinod Koul <vkoul@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Ferry Toth <ftoth@exalondelft.nl>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Keeping <jkeeping@inmusicbrands.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_100347_340408_4F4E0827 
-X-CRM114-Status: GOOD (  28.09  )
-X-Spam-Score: -3.4 (---)
+X-CRM114-CacheID: sfid-20261216_100857_966679_35BF4211 
+X-CRM114-Status: GOOD (  21.09  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,254 +129,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The TSN Endpoint MAC owns the IP's host-side MCDMA data path and is the
-netdev physically wired to the CPU. The DSA switch needs this netdev to
-exist as its conduit.
+On Wed, Dec 16, 2026 at 1:45=E2=80=AFAM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Tue, Dec 15, 2026 at 07:26:37PM -0700, James Hilliard wrote:
+> > This series combines eight previously posted 8250 submissions and
+> > applies directly to tty-next.
+> >
+> > Patches 1-5 prevent a reused port from calling the previous driver's
+> > divisor or RX trigger handlers and fix baud rate changes on busy
+> > DesignWare UARTs.
+> >
+> > Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
+> > account for dropped input and fall back to PIO if DMA setup fails.
+> >
+> > Patches 9-10 program the Renesas RZ/N1 UART with the length of the
+> > current DMA block, including when the transmit buffer wraps.
+> >
+> > Patch 11 accounts for completed transfers and stops DMA callbacks
+> > from restarting a closing port. Patch 12 lets serial core shut down
+> > OMAP ports on removal so shutdown cannot race the first open.
+> >
+> > Patches 13-15 keep software RS-485 direction changes in sync with
+> > the transmitter across timer expiry, DMA flushes and live changes
+> > to the port configuration.
+> >
+> > Patch 16 blocks late TX starts during shutdown, honors the RS-485
+> > post-send delay and releases the transmit runtime PM reference.
+>
+> It's already like 20 versions of this series and still counting...
 
-Add a platform driver (compatible "xlnx,tsn-ep-mac") for the endpoint.
-Register the netdev with the standard eth%d name, set its MAC address, and
-provide minimal netdev and ethtool ops. ndo_open starts the queues and
-ndo_start_xmit drops frames.
+This particular combined series has only had 2 revisions. I think you
+might be thinking of a different series of mine that was also 8250
+related.
 
-Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
-Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
-Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
+> You need to do something on your side to make sure one of them is
+> kinda stable. Before doing that there is no sense even look into
+> them.
 
----
-Changes in v4:
-- Use alloc_etherdev() so the standard eth%d name is registered with
-  NET_NAME_ENUM.
+Yeah, I was trying to do that...but then I was asked to combine them[0]
+which kind of broke Sashiko's pre-existing condition analysis. These
+original isolated patches were fairly stable before they were combined.
 
-Changes in v3:
-- Register the netdev with the standard eth%d name (NET_NAME_UNKNOWN) instead
-  of a custom "ep%d".
+[0] https://lore.kernel.org/all/2026121411-guru-parted-a57f@gregkh/
 
-Changes in v2:
-- Name the netdev ep%d with NET_NAME_ENUM instead of a fixed "ep", so a second
-  IP instance does not clash on register_netdev(). The %d enumeration is what
-  NET_NAME_ENUM describes, and it matches the eth%d naming in net/dsa/user.c.
-- Drop the mapped but unused register window (ep->regs and its ioremap).
-  It was intended for QBV support, which is not part of this series, so the
-  endpoint driver does not use it. The mapping will be re-added when QBV
-  support lands.
-- Use dev_kfree_skb_any() on the drop path, not dev_kfree_skb().
-- Drop the mod_devicetable.h include, platform_device.h already pulls it in.
----
- drivers/net/ethernet/xilinx/tsn/Makefile          |   2 +-
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h      |  15 +++
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c   | 143 ++++++++++++++++++++++
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c |   3 +
- 4 files changed, 162 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/xilinx/tsn/Makefile b/drivers/net/ethernet/xilinx/tsn/Makefile
-index 6f99226f3dc8..5886828b386f 100644
---- a/drivers/net/ethernet/xilinx/tsn/Makefile
-+++ b/drivers/net/ethernet/xilinx/tsn/Makefile
-@@ -1,2 +1,2 @@
- obj-$(CONFIG_XILINX_TSN) += xilinx_tsn.o
--xilinx_tsn-y := xilinx_tsn_main.o
-+xilinx_tsn-y := xilinx_tsn_main.o xilinx_tsn_ep.o
-diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h
-new file mode 100644
-index 000000000000..b0757e22d1fd
---- /dev/null
-+++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h
-@@ -0,0 +1,15 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * AMD/Xilinx TSN Endpoint Ethernet MAC driver, shared definitions.
-+ *
-+ * Copyright (C) 2026 Advanced Micro Devices, Inc.
-+ */
-+
-+#ifndef _XILINX_TSN_H
-+#define _XILINX_TSN_H
-+
-+#include <linux/platform_device.h>
-+
-+extern struct platform_driver xlnx_tsn_ep_driver;
-+
-+#endif /* _XILINX_TSN_H */
-diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-new file mode 100644
-index 000000000000..b6458bb0ba0f
---- /dev/null
-+++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-@@ -0,0 +1,143 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * AMD/Xilinx TSN Endpoint MAC driver.
-+ *
-+ * Copyright (C) 2026 Advanced Micro Devices, Inc.
-+ */
-+
-+#include <linux/etherdevice.h>
-+#include <linux/ethtool.h>
-+#include <linux/if_ether.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/netdevice.h>
-+#include <linux/of.h>
-+#include <linux/of_net.h>
-+#include <linux/platform_device.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+
-+#include "xilinx_tsn.h"
-+
-+#define DRIVER_NAME			"xilinx_tsn_ep"
-+
-+/**
-+ * struct xlnx_tsn_ep - EP MAC private data, embedded in net_device priv area
-+ * @ndev: the conduit netdev
-+ * @dev: backing device
-+ */
-+struct xlnx_tsn_ep {
-+	struct net_device *ndev;
-+	struct device *dev;
-+};
-+
-+static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device *ndev)
-+{
-+	dev_kfree_skb_any(skb);
-+	DEV_STATS_INC(ndev, tx_dropped);
-+	return NETDEV_TX_OK;
-+}
-+
-+static int ep_open(struct net_device *ndev)
-+{
-+	netif_tx_start_all_queues(ndev);
-+
-+	return 0;
-+}
-+
-+static int ep_stop(struct net_device *ndev)
-+{
-+	netif_tx_disable(ndev);
-+
-+	return 0;
-+}
-+
-+static void ep_get_drvinfo(struct net_device *ndev, struct ethtool_drvinfo *ed)
-+{
-+	strscpy(ed->driver, DRIVER_NAME, sizeof(ed->driver));
-+}
-+
-+static const struct net_device_ops ep_netdev_ops = {
-+	.ndo_open		= ep_open,
-+	.ndo_stop		= ep_stop,
-+	.ndo_start_xmit		= ep_start_xmit,
-+	.ndo_validate_addr	= eth_validate_addr,
-+	.ndo_set_mac_address	= eth_mac_addr,
-+};
-+
-+static const struct ethtool_ops ep_ethtool_ops = {
-+	.get_drvinfo	= ep_get_drvinfo,
-+};
-+
-+static int xlnx_tsn_ep_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct net_device *ndev;
-+	struct xlnx_tsn_ep *ep;
-+	u8 mac_addr[ETH_ALEN];
-+	int ret;
-+
-+	ndev = alloc_etherdev(sizeof(*ep));
-+	if (!ndev)
-+		return -ENOMEM;
-+
-+	SET_NETDEV_DEV(ndev, dev);
-+	ndev->netdev_ops = &ep_netdev_ops;
-+	ndev->ethtool_ops = &ep_ethtool_ops;
-+	ndev->features = NETIF_F_SG;
-+
-+	ep = netdev_priv(ndev);
-+	ep->ndev = ndev;
-+	ep->dev = dev;
-+
-+	ret = of_get_mac_address(dev->of_node, mac_addr);
-+	if (ret == -EPROBE_DEFER) {
-+		goto err_free_ndev;
-+	} else if (!ret && is_valid_ether_addr(mac_addr)) {
-+		eth_hw_addr_set(ndev, mac_addr);
-+	} else {
-+		eth_hw_addr_random(ndev);
-+		dev_info(dev, "no valid MAC in DT, using random address %pM\n",
-+			 ndev->dev_addr);
-+	}
-+
-+	platform_set_drvdata(pdev, ep);
-+
-+	ret = register_netdev(ndev);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to register net device\n");
-+		goto err_free_ndev;
-+	}
-+
-+	return 0;
-+
-+err_free_ndev:
-+	free_netdev(ndev);
-+	return ret;
-+}
-+
-+static void xlnx_tsn_ep_remove(struct platform_device *pdev)
-+{
-+	struct xlnx_tsn_ep *ep = platform_get_drvdata(pdev);
-+
-+	if (!ep)
-+		return;
-+
-+	unregister_netdev(ep->ndev);
-+	free_netdev(ep->ndev);
-+}
-+
-+static const struct of_device_id xlnx_tsn_ep_of_match[] = {
-+	{ .compatible = "xlnx,tsn-ep-mac" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, xlnx_tsn_ep_of_match);
-+
-+struct platform_driver xlnx_tsn_ep_driver = {
-+	.probe	= xlnx_tsn_ep_probe,
-+	.remove	= xlnx_tsn_ep_remove,
-+	.driver	= {
-+		.name		= DRIVER_NAME,
-+		.of_match_table	= xlnx_tsn_ep_of_match,
-+	},
-+};
-diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c
-index 433287088175..da11bf7d0f3a 100644
---- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c
-+++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c
-@@ -15,6 +15,8 @@
- #include <linux/slab.h>
- #include <linux/types.h>
- 
-+#include "xilinx_tsn.h"
-+
- #define TSN_NUM_CLOCKS		6
- 
- /**
-@@ -71,6 +73,7 @@ static struct platform_driver tsn_driver = {
- 
- static struct platform_driver * const tsn_drivers[] = {
- 	&tsn_driver,
-+	&xlnx_tsn_ep_driver,
- };
- 
- static int __init xlnx_tsn_init(void)
-
--- 
-2.43.0
-
+>
+> FWIW, last 5+ version of the series I just dropped from my mailbox
+> without even looking into them (and yes, I was right to expect more
+> to come).
+>
+> --
+> With Best Regards,
+> Andy Shevchenko
+>
+>
 
