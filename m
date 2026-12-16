@@ -2,116 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08762606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97845606A685
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jRgYiRiT;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g2ZJlkX9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IZSCrC3W;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YaPaWpuh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zt0RjGpR25llrxp+wBHskbw2GbhPgySE9FmssfrotUg=; b=jRgYiRiTjBHqRB
-	iBqY3HivWsFJDAsQijH1Up15kBv3YJF+HblZCsFaEd+GYY2zWaYSFvw/t6cispTZ7YWULWYro4g0R
-	6oUsO0FLcr7SScXETzbkHx1n2k4dBbKTxhtzMoR/81lnX785DurfKgjxgbblN8TFqtobqEaRqtfpK
-	dpFw5tXz+VoOUUblhgYhCH4OEJ2ebgX03CeiFenU6JZlnCkxN1WO4JWtAppt1BIP0Hj5Yiz/vtm/Q
-	T9QGAkdIb40U53eUtAEZ3qegEAym//LZio8z42E1h6lApDT7f9KhuTukQb0UNUWeTzuLtSpTp/gSI
-	wfeW5nMamKDdDMeEWeig==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sUurxLPe59vqCjRivSWMS+khW+VbrlBJZAvIGLesDc0=; b=IZSCrC3W6yNOka5/cowll1NYWa
+	I9sqoIps3EcSkUIkrJMveIcSHEFLsjOG6XqN1u9fO6q4xDPm/44mw6fX6rS6ws34TvqA1OpeHESn1
+	2zyxDddEcVm2FZQf9hVMrNVmWGu64UMrVafjuiYtapTVf0oGD2C4a7/4q3qPSm+uvnbhM7GIFt+E+
+	iZxGbzADadWy9DdJwc0mm6qLPMFbV3+DwsCI+7lOrR/LJVoYshQ1ovPIG3RiPS2S4BgUE8SACo5cx
+	p7emw2tYEEzmLokcRSFTuz3ZHDiKfZTwPlZqJ7Xr2RHclUk8T9+bPCSbI9jM0Av0xIElU2u8kXe+g
+	iD1EWEzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwUW-0000000FE08-2BXS;
-	Wed, 16 Dec 2026 21:24:52 +0000
-Received: from sonic309-20.consmr.mail.sg3.yahoo.com ([106.10.244.83])
+	id 1xdwjS-0000000FFCT-0uM3;
+	Wed, 16 Dec 2026 21:40:18 +0000
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwUT-0000000FDzV-396W
+	id 1xdwjP-0000000FFBg-1u5a
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 21:24:51 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797456287; bh=zt0RjGpR25llrxp+wBHskbw2GbhPgySE9FmssfrotUg=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=g2ZJlkX9zAWWnT3IWxqCn78VlGmh3BKP3tiF6wUaOZwrxscQYF7C7O6VKN6xduAygqRZzES5T9W
- oy6RltcfpvEQRRxTsm2i13d8jRSRv2ViqLiGg9lAnU3lr/6B5ufL/17FhISZSZj9anVj2I+aFxJ3T
- 3ktMassVTr5dAXPoFG9u5T3zpzQ/H0NSXkuLGOS5VSLgTnMBTliqxzi1CqhZI+JQCHlvpLM1NckCb
- isMl5kcqSdo5b3VPqOWueU48xjEN7XIWnSVD4I8fDUgptcmKm/M+go1GoeVU4LXprSlaEK5NoAPv0
- hMqvu6f4vdAmt2R9BiypmSiM+VkxQkI3oD7g==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797456287; bh=yHZXr5Wn1vZQry6tfsypBbT8HQlGzMcMqKKa5ZlA5oY=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=sVhEnnC8H6riJYsdNKgNBYtf8IH
- YBfWFD9VT0P+JBEpjWsuAtRUPa/3DdZTN3PdF+mM8XOT8wogPqKwpEv49/fcM8v+djHdd3pZPF36g
- 2KSlDYhB5vtNdzAQ2TQLH+sdBpBgis1XUxo+oFWrgSW6dOVmzyZOhCu8aCpaSyRMYY5JCit7XZNBB
- Zj+ld30tnYEuAD8HEHY5NHvciBDR7y675wUhaejAVw+qthdBvYeolF8SioPUCbx+sR4SOnZOZMqx2
- 3i5RFeQc5gHUTNTqfoD08J3X1/+n277HiM/VytPdxPDlEMIZBJklW/49gg2JwdwLgWH+yScQOyIdv
- GoNaKQg==
-X-YMail-OSG: XRR0U3oVM1mXxTwpRAqM4I7QjkKFCxYNwb.nIY5Q9pxyp1cEhKh.hitjWrYHvvg
- E5M3x_JCeo4.uJq0YETUr5vgFOeCmsujWyvd8ANcTiBgwxmT2B0_TZwI9bQN61iB1wd361QknRX4
- DIo28MWXKNmhRt_rVOYpBRNpAinyFVlLgSOoTwifrHQW4hFHFIsQxtKR1ggOGsUPJmFOf7dmumrj
- cnkWA_iwTqFq.z8QXvKEnq2iAnAql8xYTQ.5D3rvAgKGE0QaEYliOkj7ljBtEzHuhGMwyS05ZB.e
- QRIWwYCgbsbf11_gsOOB0YS1rwMPZQSi6Cw5lrVskI4INwIYbsLT1ictTSbv9saGXQoDZdk4urcs
- cqlIHfhoP4lrf3dqcVf2wYUdt30Y1FKXSX_ubAhS3mkM6FKKsPcH5BmTG_2UZAtBy7tm78RS0JRH
- 6UA4X6ZMd6s47_m544686oaC0N3e9FJwj2Jwgf4NCciKBZvj1Do2DsbREqVKgbiN70Q92bwxM.Mv
- i_D6D14SFSmtuH2X9zRz61WgFsOEdBBMOFsno.fxKNqUuq2Kzz88i7RuCh46LQOTc19YlvKiBIVJ
- QQIB7VdpV.85CfYSIGIeKjHxtVz0QnISrfrN9nvt4Ky56dipEdiznP2filkBF_qiSbqBq1yo_nrK
- 9kaNKPQtF1nTshdmjGNcetQ.MtWWveEVgmFeGOv05x4TEtKWBLUdfmPbG4lQmtqF5z49W6WCDSwg
- 0D_z6l1AzLCB2iBlO565xNHBbF9scsfuvz00q4t2eCvYBgCljpxXvbOXT2Jg31HzQsza0WUcWmjO
- HztMJx.W62xEL1t6eg0Nt1VUCtVcqdAJSpzJ3tLoIhxo9m25MAkwvZK3DS3X6u7jX3Mv4GXeGmpt
- OtKn8avHHHi4QQywLLWuIqGdMUW5HC55XVBQQlVR892AEFoHJzbVIQtLweHhAgG92jeoBW2bvDKq
- 0uN53fYIW2mqUzk36aFndv_p3uKcVvXY5yX0on1LZvJVpBo2BlOVjukQBSai6rDe2bYbFpsqbMK.
- GUHZBRaEZyDhE7xv08SP4NjWDk3xk.VuMFDTjT96QRXVSuzUEUu8towfwZ4aiyzSis4mlyHHUX7C
- mS1cu.gFPoCZmfm9Usq9TGLI8Cim.TN706Xi9fBAgTX_bQR8Kncl7yfql1hsg4DyWhXktzlVawqO
- qXk1OBwwP0.HLjg.FPPX6Tu9X1gTigoqNgfImaSob1hrdzxS8DvMmjyz1.JqHpIsg84TSh6v1Rc9
- NG1np9mERRmYVxbcGFALQEuiE2MSxIcfl5FUdaR7RQKCkx36mub6iHzw9dPMVQqhaFFBaB5ngktx
- qzCQJGiRxjdyv7hBW6FvnDIDyX3kmFoA4EFDzI1Zh3VL6LwCvt4SNh.e_Dftj_m5YpVg6hmMK1Hn
- yJaBdXafdfbxO6F6zDNeLGrx0mva7cuD72VhwLnTXua32vG07Ug0h7deCiJx4PX2c2QAfYS161fF
- Fhgi6dPWXpKaJ8F9VvQfzenZjbi3ymt_21c.iAMBib1LdJrBNGTV9zXf3Nwh74PazruBjCsufFv0
- CptQ0eGzf5BzSrI76Go8rU.RfFJqvLYu.Nar30z8KtfoDG09VaQWpHQk.DlCMQYfen9vHGN44VIL
- _Mz0YZK.vPbCgY7n_sUihfvPKyECjujWee2Tg2flcVOVT768lKx.ppOW80JjDh4RRnR38TMsbOnr
- vCWg7sjTRFPGKmM.os_MQTAeY91KLwN3VDDtdizO.gygUf7jj6cAwRIu76e.jExj0BWALeWh2JKj
- cprO.5ItyicanmUTwpQwGkcmtrzQT.8EPmvfX9SCj2LmPQZN7p_qJGXGT75E.z28GI5rrf_WkDwr
- 3QtMxsVVOM6SMEj.R0ImIqzf_mxKeOl0PpzeXY6UIhOVHslbnUdFYRKRsL1OdoVDs.Inb0YBVzi.
- 3iq_87hx.PzKqcRqE2lseTA9yzITvvlp6TlxxT9xjnlcT1EuPEg_2M5qBfu2KSIF7.IpsiIz84pT
- uRnDpG_iSilROjwlojyHYjFQI3.fjoGWNatNxN2InYUOiWoK7FW7X.dc5k4iblDGg.OXr7tx2I7S
- 4oIBejfMAcuJJPAwNDhhV61dEMZ61SBSD8y5.O_XiHaWdjiwKqEg5sKZu4_9.edLsw_2XziHwsDQ
- 12LEmHTdob2s7Y8QYU64.f1qEeGEeC4mC.fRWRSXhMd7Wjn5cqysIE5iZIW6sxeobMzO3liapHwd
- af1_lsytNxEihsmkoOBYr00YEfWp9uFVAdmdBQqt6b5OoMMQ-
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 1b531782-8d63-4474-a6ee-63d81e1230d4
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic309.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 21:24:47 +0000
-Received: by hermes--production-sg3-5ff9d6888d-46797 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 7cdcc81b353a0a1b955b1f93595bc5a8;
-          Wed, 16 Dec 2026 21:24:45 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Akari Tsuyukusa <akkun11.open@gmail.com>
-Cc: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Rob Herring <robh@kernel.org>,
+	Wed, 16 Dec 2026 21:40:16 +0000
+Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c553eed3da8so14891566b.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 13:40:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797457213; x=1798062013; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sUurxLPe59vqCjRivSWMS+khW+VbrlBJZAvIGLesDc0=;
+        b=YaPaWpuhJUVPZbXxQBQl6FihZtvrgiZHQpNerY4eS2BeGRpIiGJ7O2yI8Uk3IZz6M+
+         DcWVAVbIlHOdhuFieQpDY3T5ZLZCX6qbucA/cZk3ekl/NcTr0M6V35Z2P1HsLQQnHy1R
+         2v6+6nCo5dNJXLFr5UYb/XRwWPil781eJHwxG8+UmZ6GvaB2by6lDn+tCzxR1NoOqff/
+         mgAnrmwrFUPZcxNZIcpP48V8gPO9lbBua0vpg5AUFHtJm6HmkTWcA00mRkMZBY66/DwU
+         hHKMxGu5tsvYyM9Pw0xhZ9j4cdCFXr8ZfJnGFoMz7jXgpk55kwKDY83RR9NSAe9yMSvm
+         XAYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797457213; x=1798062013;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sUurxLPe59vqCjRivSWMS+khW+VbrlBJZAvIGLesDc0=;
+        b=GU0mUDOGNZXNqoYub4NVUc5loG54kisCfkCOAY4pLvF035QwpGYF6SNkl00SuMR795
+         6AYkR2fnJL8Gd8TVAhOhIdUyIlcsPZXMOdLh3PAHpotuWXEI0Ny5WNwZSPr7OPi2gE+D
+         QHGhR2UwVv0s+AbF0PcGe6ra6BKgq8c6PlQi4XuLp8dRcJfiOlo5pb5RDk7/xHbjpUMe
+         9uv/8imClUf4spqu286Rm21QmYGfLlPdGt6HQw1HDZ1Y3VLYCk8XzXRd3QCuYnFxhkC0
+         it7RD5g5wHrxaUHRol8i69wXMy5infCrduIOlTGBjBAvQoRFzggbXaNc0fffQa87DorE
+         sDiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuidFhcjH/aKBN+e6mLsSWEde9JnX+z+yPZVFGRowFN+oYtf7KrWGe9cw9HZCTwDIJ/0JUFm444svgjoykZsrw@lists.infradead.org
+X-Gm-Message-State: AB4q+uGIXTHcQX33WHT6KQrmju6sI2sThNzhuexLw/wXh4xSUINf2peI
+	r7byzuZzlQ4sBO83+RKN8jy52Y8jWF09/qExnsQUoyRm2abYwb6UlsRU
+X-Gm-Gg: AZFdTZdfb0zs5w51KK6dJJFZkJP7gblbyAJtIH1b97MGTkiOHYUai2ZvESe0gsGeEIQ
+	BnFQbr02iasNW/iBAsQt3yD1tPdV4Q4SKoRluI616AmVLO/54JLE0xmiU3Esnqf5F5mPNEtYNJZ
+	mR9M4cuDIkBlpfHOUKK8d3e75pLFjDYf23+p1reuSsrZ/9EVl78gvJ8TnmGulYq3upDADBTOiQ0
+	tAFNH7cDSpxtu+XXvdxIm99hv8SbwSpzrpfL+ua7+xDBdm60wzG8FIit5J2LWXmMnxg1QwwFOwj
+	B2MITt6n0SjeaGvyDKCRPXIogMOXaFuTV6wh8SYgxdEHwVTv1r9VbZdV+clk12MzVqPTzA9tJoj
+	+eZ6HzcVEgfXNgw9GYW6Q8J/sVNLqu8Yoe/ZDKotOsL+4IKFMCidsadBRTNuIWfe/gkRxvxnQMC
+	A1qy2q4Ll/Dbh+V+9PAc+VJVCTX9ZgrGYORJk/XA/YR1r4GGrcWLMAKrX7MtKm93V8gmaOuRWDN
+	Ejp3OxGAEhHSDtVf8r72LKI+sZk9NHoqBjfygc2UGqLd0F3Aqgc6gflpyJ/O3k2Nst0vqU0/HD3
+	gxjCCqTTQw9Mkmav6O9rEiG04sxyrcu3bfpjPNmn4MzV/h2dOg==
+X-Received: by 2002:a17:907:608d:b0:c55:dfe7:45d5 with SMTP id a640c23a62f3a-c567517d445mr295769466b.41.1797457213300;
+        Wed, 16 Dec 2026 13:40:13 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae302sm115115766b.6.2026.12.16.13.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:40:12 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-leds@vger.kernel.org,
+	Jie Feng <hjf3108@gmail.com>,
+	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	Russell King <linux@armlinux.org.uk>,
+	bcm-kernel-feedback-list@broadcom.com,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 0/6] Add raw camera capture for the MediaTek MT6983
-Date: Thu, 17 Dec 2026 02:54:38 +0530
-Message-ID: <20261216212439.1175847-1-venkat.yadlapati@yahoo.com>
+	linux-kernel@vger.kernel.org,
+	Wadim Mueller <wafgo01@gmail.com>
+Subject: [PATCH net-next v5 0/2] Add Broadcom BCMBCA SYSTEMPORT driver
+Date: Wed, 16 Dec 2026 22:40:10 +0100
+Message-ID: <20261216214012.273316-1-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAKr_iV4fwV_4o3d1B6RKjAY8VKZ2TukDk26uFsVfpp=E_Mdkog@mail.gmail.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com> <CAKr_iV4fwV_4o3d1B6RKjAY8VKZ2TukDk26uFsVfpp=E_Mdkog@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_132450_077223_55F5AC67 
-X-CRM114-Status: GOOD (  12.22  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_134015_524674_283207A0 
+X-CRM114-Status: GOOD (  20.56  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,40 +116,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Akari,
+This is a driver for the SYSTEMPORT Ethernet controller in BCM47622
+(BCM6755 on ASUS RT-AX56U). UniMAC is like in bcmsysport, but the DMA
+engine is different, so it is a new driver.
 
-On Wed, Dec 16, 2026 at 02:04:28AM +0900, Akari Tsuyukusa wrote:
-> There is already ongoing work for MediaTek SENINF and CAMSV support
-> (targeting ISP 3.0 / MT8365) [1].
-> Although MT6983 has newer ISP hardware, many parts of that series seem
-> useful.
-> Have you had a chance to look at it?
+Tested on RT-AX56U: v4 on the WAN port with iperf3 TCP 940 Mbit/s both
+directions. v5 on the LAN SYSTEMPORT (with my local switch patches):
+iperf3 TCP with the router as endpoint, RX 909 / TX 620 Mbit/s, a 20 MB
+HTTP download with the right sha256, ping up to 1500 bytes, max MTU,
+10x link down/up and reboot with the interfaces up.
 
-I hadn't, thanks for the pointer. The MT6983 SENINF and CSI receiver
-registers are a different generation from the MT8365 ones, so I can't
-share the code, but I'll follow the same design in the next version:
-the CSI receiver as a PHY driver, SENINF as a V4L2 subdev between the
-sensor and CAMSV, and a v4l2-compliance report in the cover letter.
+Changes since v4 (all from Sashiko):
+- add a .shutdown callback, so the DMA is stopped before kexec
+- open: stop the DMA before the rings are allocated, so a DMA that does
+  not stop does not leak the new rings
+- when the rings are leaked, orphan the TX skbs
+- RX: enable the 2 byte pad after the RSB (RBUF_4B_ALGN), the IP header
+  is now 4 byte aligned; RSB mode field is 2 bits
+- do not set RXCHK_SKIP_FCS, UniMAC strips the FCS
+- do not set the EEE/PM bits in TOPCTRL_PM_CNTL, no EEE support yet
+- read-backs before the reset and flush delays with readl()
+- probe: use the resource from devm_platform_get_and_ioremap_resource()
 
-> Also, AW36515 and HI1336 patches are not related to MediaTek camsys
-> so they should be sent in different series.
+Changes since v3:
+- stop: if the DMA does not stop, do not free the rings (leak them)
+- stop: disable TX queue again after TX NAPI is off, stop it before
+  register_netdev()
+- RX: read RDMA_PINDEX with readl() for ordering, reset the descriptor
+  status when the old buffer is reused
+- UniMAC reset: do not keep an old SW_RESET bit, read back before the
+  delay, same for the TOPCTRL flush
+- stats: use u64_stats_t
+- Kconfig: fix the name of the SYSTEMPORT driver in the help text
+- all from Sashiko; add Conor's Ack on 1/2
 
-Agreed, they'll be separate series.
+Changes since v2:
+- RX: do not drop frames with RSB byte 0x0e bit 0 set. It is not an
+  error bit, v2 dropped all TCP frames (ping still worked)
+- probe: stop the DMA left running by CFE after a network boot
+- RX/TX NAPI: ack the interrupt before the last ring check (Sashiko)
+- TX: fix tx_cons ordering with smp_store_release/load_acquire, drop
+  too long skbs, try_stop on a full ring (Sashiko)
+- lock UMAC_CMD read-modify-write (Sashiko)
+- set max_mtu, RSB and frame must fit into one RX buffer
+- name the IRQs <ifname>-rx/-tx
+- binding: describe the interrupt router, drop the mdio node from the
+  example, BCM6755 uses the BCM47622 compatible (Conor Dooley)
 
-> However, the recent volume
-> of patch submissions (not only yours) is exceeding the capacity of our
-> busy maintainers.
+v4: https://lore.kernel.org/all/20261213104515.2030408-1-wafgo01@gmail.com/
+v3: https://lore.kernel.org/all/20261209080642.24787-1-wafgo01@gmail.com/
+v2: https://lore.kernel.org/all/20261206193516.136771-1-wafgo01@gmail.com/
 
-Sorry for the spam. I won't send any of this before the new year.
+Wadim Mueller (2):
+  dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+  net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
 
-Thanks,
-Venkat
+ .../net/brcm,bcm47622-systemport.yaml         |   75 +
+ MAINTAINERS                                   |    7 +
+ drivers/net/ethernet/broadcom/Kconfig         |   13 +
+ drivers/net/ethernet/broadcom/Makefile        |    1 +
+ .../net/ethernet/broadcom/bcmbca_sysport.c    | 1230 +++++++++++++++++
+ 5 files changed, 1326 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+ create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
+
+
+base-commit: b7b7a42a794cd3db87b993dd6ae806271a039263
+-- 
+2.56.1
+
 
