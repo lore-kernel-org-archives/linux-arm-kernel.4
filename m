@@ -2,112 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925FF606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B70DC606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:22:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=18+w0DeY;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oS5c7UBT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KGQ2sq03;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glC914Zz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=; b=18+w0DeYwtDbaf
-	aJkAh4m21V7HifLMZFmCyx/0XikNTkKAk5imNySA9kRDv9KsuaV9ALuB86xp4M9ylkGeULYekxor8
-	TUDkG+tfPhH1P4AiF7h7PUPYd1b/hWSLNb4TUk/j6OnY7fpSK039Xsy4pBbsr8/JOJw9LGS//T6NH
-	8isjb96xs0MJEclM9fJ5rRoFZpqlAudZ4MW/hBYty/z1LR5tjule0fAzmiy4TugcUcJOshi4T2Zkv
-	vwgq0zxMhMhVctcLDm2FpJZ23g3Cn0vFUExOkT+hNZd06RTZNu+T6sJ6bWDCztwqWmVZ6mox4yqIq
-	WDuXoOn79BnCpjKb+bdw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=puNbtBfi9fLDzphvKZe639o0ugshQb8HampTnVhJxeQ=; b=KGQ2sq03eIkbsEw5yMw6AhqYfI
+	Cj8HVN+CWR7tG5RTPqDE8Ml2rUU/oyUcrHhIz9uyTjtwfeXaIEbkYg6zF4SDn6F/CJe/N5USAqIQg
+	D51RaLdno9bnkvpafGTyzaso3ajLvK+N1f8SDf/IMmTYIRxYCCIEsV06cJBB6Gb4FcEd+b+/IemuF
+	YBU8syBiEo4TAUB3w6s0NPSsAP3dioyt+udK/WhkK7esI93H9Bs/8OOpfrdA/MZHZXg8zv+Xl1pNs
+	eMb0s5al1kdMYQ12A54DsvlRg0g+34+x+2M45LmpBXRMbMvr3GAN2o1QWOrZrxgt4kQ+zOidrBT56
+	FhnadI1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwMj-0000000FD7Q-2AAR;
-	Wed, 16 Dec 2026 21:16:49 +0000
-Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
+	id 1xdw7Q-0000000FAEr-15ue;
+	Wed, 16 Dec 2026 21:01:00 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwMg-0000000FD6i-2tAq
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 21:16:48 +0000
-Received: by mail-ed1-x52f.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso19772a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 13:16:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797455805; x=1798060605; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
-        b=oS5c7UBTRx5iozJUBBze4B7sfCkD33/RPU9/ReDPCZjMN8qT3c+iQobQMOKBOy+mJn
-         BX1wBP519vb2G/Uv+NOohVBb7ma2J/Pxj4YdMjEYrsd0ZWKH4k/xllqfvocE2RxPwFH+
-         OPQTUig8g/CsUHf/kdmyj9vEYb96OVhILvPzBg4i+LLaVgiioxBb49GHD3cUjyOS6Jas
-         irljWU5XNA72jZo59HOgNtJyCWSDYqXvXr2/UHjOA5rFw2hxaCARsIamw5kSlo/Ikek/
-         b/tLFVptqS7NdUJvr8VAdsAX2VVEzsiuYgSEKBmdBVJJhYYG8otULAQnl0EsFD8K1fR8
-         +0/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797455805; x=1798060605;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
-        b=SEMyqW+2mDnTeES45HTxr4bllNEzD/qF3l/T0uhCrMqL1CV52Rpubp8nqmtXwDyML2
-         d4yJHDx9geY/UE5XeNRFaoHQr3T4MctWo1mDYqwVSTowgfNR/C3087zTdQ31kchHD6Ez
-         hgnQWtNLdtaRwoD1NqZ13Sk/Hi/qg12st790wviQDunl49gdwrzcm6PmAupagVxF9NOW
-         m4kSjMyIDAG3nx82lsNvSTaMLa2MxtRHEYz33ltcBptei0XkizGnezfuqaUVWOHPma3/
-         wVR1wlpwZi+JC9/7a542OV1HTpoiwC+/8h8mN7wSRBVJotGJR/POveX4FzgVlB/zMnwz
-         s4Mw==
-X-Forwarded-Encrypted: i=1; AL+hErHORk/JRumCzuir2Nv5iYcgq1um00nbax5lB35Dfe0FCIBtkvpjWu8th/VUNEOvLPS52MjNsK5v6ts/g8e6cIhM@lists.infradead.org
-X-Gm-Message-State: AB4q+uGNirpT+cWoAwuu862r2gE8xVDfc3NlsWz4LBHEzZnnXMuR9E8S
-	AEhfcyVjRmXbNBkayqeYX8ZJnVwQzqWlqJ8VpBMEMYWm5SXJN9KdklSi
-X-Gm-Gg: AZFdTZdd/8EzcLBzCWTypxWQw38sjwXw4UoYCTGIzLwiuhkM3fIaC/OAI1ak3okvbAq
-	7hGs/6vXuq2cyAYEhWs2kfhloT8y4INIbjuve6kZ4qSFBm0V2M4URAOt20kSHEgLSHXjGySuD5n
-	wQORg9BOgbcO4Ron9fSYTCquDTO2MvxKRHwNxc8/yjU3KwGitmNvCbJFzPUmyUrEZFo27s7exT+
-	AVkcEo5oJnb0V/QchRnt1ryd7dOXhWgsxRxIzkGnscJeeREIt1q8zVxq8WK3bz0IHlNCwlJDu69
-	cnmvNM0oTznmJRyjnF6+z7T0dtcbgRwgE0d8rZJQ6a/SJ6Lbl5HRhbChTBCvLbrOZueJrEJ3NwO
-	WXtbsK6rlV5HR3RkOursVAKSfqqp3ATkvW5OQVHY/nrEmXzb72uXws4+CyxOKny+GIVEg+xnoEB
-	svxPI8aowlUXP264+yTdid+Aj8qdUA06+W3/RsEiGUVPeey7GnQA7nFbkhkdCbOyAO5ft6N2g1n
-	39C7IGWk8jLVX+OGzwugJCTi5C+H5x0D0xi/oosQql8CtRzmK6ay3wk1SepMo9bxzSPFlRYA5qO
-	gAhhcm0un1aJRWmO+HgPSRliqMuyoCQobqMthGZcUQpBTC7b
-X-Received: by 2002:a05:6402:1ed5:b0:6c8:7f3a:5a09 with SMTP id 4fb4d7f45d1cf-6c95e0c462dmr2609217a12.1.1797455804448;
-        Wed, 16 Dec 2026 13:16:44 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650fc9sm2297661a12.11.2026.12.16.13.16.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:16:43 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Jie Feng <hjf3108@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	arend.vanspriel@broadcom.com,
-	zajec5@gmail.com,
-	johannes@sipsolutions.net,
-	ulfh@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	florian.fainelli@broadcom.com,
-	william.zhang@broadcom.com,
-	anand.gore@broadcom.com,
-	kursad.oney@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
-Date: Wed, 16 Dec 2026 22:16:39 +0100
-Message-ID: <20261216211639.224928-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
+	id 1xdw6n-0000000F9fN-0hpa;
+	Wed, 16 Dec 2026 21:00:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E399140DE3;
+	Wed, 16 Dec 2026 21:00:20 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797454820;
+	b=HM5lL8HUo0NWDDyYMtrM447zUx9rP5s372mwzrb5L7dLYpywGgfnTk1jRYpg9hf1RN+O
+	 Rkzo8NjkR5t2fTUQODNvpRosqMRaQeHH0k3gxyTgYBY4wHqnn+iqoVx9KCQtxWujGT1ap
+	 tg0PS8DwBhrRWIywXjgWs/fv8DOfovyoVlz3qFGpolAEItES9xEhDUukT1g0lDQvOjfZM
+	 QTJCmFvkTcxCpXnZuhYQRbdB/bexAL1ad5ocDc9c+xiJZEwBh03QiGQ+RYl2ap7zsR8qD
+	 zSfTUClTj00+SFX0zrkUYbhyXJNGwBLyfbWiBhdelorwk7zFd4k3clPdjA3W9d3Ab2g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797454820;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=puNbtBfi9fLDzphvKZe639o0ugshQb8HampTnVhJxeQ=;
+	b=FXzdLYyMNsg96DPMBO8Ea8f6hZOnWyOopy3AMftWnXvhf3JsVIGe5Ei0jGZLRTaTVZy3
+	 tDHVJqfDaZDiBjHNSyi8IiK3xkr7TvDEQKOwkuzJOUqZJnww7nQWoBvOneS03qVHiGS7w
+	 G9p5Dziv8a+7az5RTc8LVCbISS/ecoopYe3L5YtsYPAxiXpFsq7WXx1ArqtCtQytGZzHp
+	 xtUhX4CSeHfS6d/ReTevbPzj4lAkv6GTmGryNTW13IPsMvbCP27ZguQ/khzRYLbThOYof
+	 ZVV5bPs0G9Hz8GTZ7Vyi3RU3wG1N1Y5W7yScR61qiQJYPXZ704LBqCGzctTH4TVFp7Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DEA21F0156E;
+	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797454820;
+	bh=puNbtBfi9fLDzphvKZe639o0ugshQb8HampTnVhJxeQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=glC914ZzAgTI/+PWQpI4lt5qe9DSaVd2hxYRC21pH46hRLHUi9a593XbpKMBsucox
+	 eiJ9ZSdo1o/JFRCh+kykPNuQ6jVe3m3yISHHaVOOpNqk9z0k4mD08SngYd6U2TJi1M
+	 u/xLCdby3Fo/so9MzrpuTNK1JgqF27wQ8GB1VThVpJdtjYTYYR97J2mRnRjdmNVB34
+	 I1q+uHH9h2Of7SKRRedCWyrZow0pqLqGFKffJu90SsizxRKzP4lWhB3G+KQSP3sdDR
+	 PdxsabzKNX8PfIAmEFraGuGyZwuKTTlGVTwLXGiPhqBho+89BDMKQ+pPoz+94kjn0n
+	 QVl3iWftbyJ5w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 293D654928;
+	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Thu, 17 Dec 2026 02:30:25 +0530
+Subject: [PATCH v3 16/16] ASoC: mediatek: Add MT6983 sound card
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_131646_762934_E9734BA7 
-X-CRM114-Status: GOOD (  12.29  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-aries-audio-v3-16-d756b6ec56c3@yahoo.com>
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+ Chen-Yu Tsai <wenst@chromium.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=8919;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=iES0h6M0XTLxtPTkdePabddepk4RsFWCbdEVkOWUGA4=;
+ b=sNzJ1jh01okU66GQCr1PPDdUl+sioopoOwxyEZPScHPMALD9tYdvaOIOPUrGvssnbjU3W91LZ
+ RRihQWuCidkCr6lREDeKaqkbNDPXfN7FKwo++c3b6VttZW135x6dHpo
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,45 +116,301 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: venkat.yadlapati@yahoo.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jie,
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-On Tue, 15 Dec 2026 23:25:49 -0800, Jie Feng wrote:
-> Doesn't make sense to have two people send it. You can add my
-> signed-off-by for the patches I put on openwrt.
+Add a machine driver for MT6983 (Dimensity 9000) boards with speaker
+amplifiers on the enhanced TDM output, which expect four 32 bit slots at
+48 kHz, and analog microphones on an MT6338 codec.
 
-Thanks. Then I keep sending the bcma series (v2 is [1]). In v3 I add
+The capture links are only added when the board describes the ADDA_IN_BE
+link.
 
-  Co-developed-by: Ho Jie Feng <hjf3108@gmail.com>
-  Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+ sound/soc/mediatek/Kconfig               |  11 ++
+ sound/soc/mediatek/mt8192/Makefile       |   1 +
+ sound/soc/mediatek/mt8192/mt6983-sound.c | 229 +++++++++++++++++++++++++++++++
+ 3 files changed, 241 insertions(+)
 
-to the patches that overlap with yours on OpenWrt:
+diff --git a/sound/soc/mediatek/Kconfig b/sound/soc/mediatek/Kconfig
+index b294f8548737..fb581aff669c 100644
+--- a/sound/soc/mediatek/Kconfig
++++ b/sound/soc/mediatek/Kconfig
+@@ -322,6 +322,17 @@ config SND_SOC_MT8192
+ 	  Select Y if you have such device.
+ 	  If unsure select "N".
+ 
++config SND_SOC_MT6983_SOUND
++	tristate "ASoC Audio driver for MT6983 boards with TDM speaker amplifiers"
++	depends on SND_SOC_MT8192 && I2C
++	select SND_SOC_MT6338
++	select SND_SOC_TFA9865
++	help
++	  This adds the ASoC machine driver for MediaTek MT6983 boards
++	  with speaker amplifiers on the enhanced TDM output.
++	  Select Y if you have such device.
++	  If unsure select "N".
++
+ config SND_SOC_MT8192_MT6359_RT1015_RT5682
+ 	tristate "ASoC Audio driver for MT8192 with MT6359 RT1015 RT5682 codec"
+ 	depends on I2C && GPIOLIB
+diff --git a/sound/soc/mediatek/mt8192/Makefile b/sound/soc/mediatek/mt8192/Makefile
+index 242fd7e5b580..98bb887433e4 100644
+--- a/sound/soc/mediatek/mt8192/Makefile
++++ b/sound/soc/mediatek/mt8192/Makefile
+@@ -15,3 +15,4 @@ snd-soc-mt8192-afe-y := \
+ obj-$(CONFIG_SND_SOC_MT8192) += snd-soc-mt8192-afe.o
+ obj-$(CONFIG_SND_SOC_MT8192_MT6359_RT1015_RT5682) += \
+ 	mt8192-mt6359-rt1015-rt5682.o
++obj-$(CONFIG_SND_SOC_MT6983_SOUND) += mt6983-sound.o
+diff --git a/sound/soc/mediatek/mt8192/mt6983-sound.c b/sound/soc/mediatek/mt8192/mt6983-sound.c
+new file mode 100644
+index 000000000000..6a5bf818e5ba
+--- /dev/null
++++ b/sound/soc/mediatek/mt8192/mt6983-sound.c
+@@ -0,0 +1,229 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * MediaTek MT6983 ALSA SoC machine driver for ETDM speaker amplifiers
++ * and MTKAIF microphone capture.
++ */
++
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/sizes.h>
++#include <sound/pcm_params.h>
++#include <sound/soc.h>
++
++#include "../common/mtk-soc-card.h"
++#include "../common/mtk-soundcard-driver.h"
++
++static int mt6983_etdm_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
++				       struct snd_pcm_hw_params *params)
++{
++	/* the amplifiers expect four 32 bit slots at 48 kHz */
++	hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE)->min = 48000;
++	hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE)->max = 48000;
++	hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS)->min = 4;
++	hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS)->max = 4;
++	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
++			     0, (__force unsigned int)SNDRV_PCM_FORMAT_LAST);
++	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
++
++	return 0;
++}
++
++/*
++ * The playback memory interfaces feed ETDM_OUT_BE without a sample rate
++ * converter, so the front ends have to run at the 48 kHz of the back end.
++ */
++static int mt6983_playback_startup(struct snd_pcm_substream *substream)
++{
++	int ret;
++
++	ret = snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_PARAM_RATE, 48000);
++	if (ret < 0)
++		return ret;
++
++	return 0;
++}
++
++static const struct snd_soc_ops mt6983_playback_ops = {
++	.startup = mt6983_playback_startup,
++};
++
++static int mt6983_capture_startup(struct snd_pcm_substream *substream)
++{
++	int ret;
++
++	ret = snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_PARAM_RATE, 48000);
++	if (ret < 0)
++		return ret;
++
++	ret = snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_PARAM_CHANNELS, 1);
++	if (ret < 0)
++		return ret;
++
++	/* the VUL12 buffer is in audio SRAM */
++	ret = snd_pcm_hw_constraint_minmax(substream->runtime, SNDRV_PCM_HW_PARAM_BUFFER_BYTES,
++					   0, SZ_32K);
++	if (ret < 0)
++		return ret;
++
++	return 0;
++}
++
++static const struct snd_soc_ops mt6983_capture_ops = {
++	.startup = mt6983_capture_startup,
++};
++
++/* FE */
++SND_SOC_DAILINK_DEFS(playback1,
++		     DAILINK_COMP_ARRAY(COMP_CPU("DL1")),
++		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
++		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
++
++SND_SOC_DAILINK_DEFS(playback12,
++		     DAILINK_COMP_ARRAY(COMP_CPU("DL12")),
++		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
++		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
++
++SND_SOC_DAILINK_DEFS(capture1,
++		     DAILINK_COMP_ARRAY(COMP_CPU("UL1")),
++		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
++		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
++
++/* BE */
++SND_SOC_DAILINK_DEFS(etdm_out,
++		     DAILINK_COMP_ARRAY(COMP_CPU("ETDMOUT")),
++		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
++		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
++
++SND_SOC_DAILINK_DEFS(adda_in,
++		     DAILINK_COMP_ARRAY(COMP_CPU("ADDA")),
++		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
++		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
++
++enum {
++	MT6983_PLAYBACK1,
++	MT6983_PLAYBACK12,
++	MT6983_ETDM_OUT,
++	MT6983_CAPTURE1,
++	MT6983_ADDA_IN,
++};
++
++static struct snd_soc_dai_link mt6983_dai_links[] = {
++	[MT6983_PLAYBACK1] = {
++		.name = "Playback_1",
++		.stream_name = "Playback_1",
++		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
++			    SND_SOC_DPCM_TRIGGER_PRE},
++		.dynamic = 1,
++		.playback_only = 1,
++		.ops = &mt6983_playback_ops,
++		SND_SOC_DAILINK_REG(playback1),
++	},
++	[MT6983_PLAYBACK12] = {
++		.name = "Playback_12",
++		.stream_name = "Playback_12",
++		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
++			    SND_SOC_DPCM_TRIGGER_PRE},
++		.dynamic = 1,
++		.playback_only = 1,
++		.ops = &mt6983_playback_ops,
++		SND_SOC_DAILINK_REG(playback12),
++	},
++	[MT6983_ETDM_OUT] = {
++		.name = "ETDM_OUT_BE",
++		.no_pcm = 1,
++		.playback_only = 1,
++		/* default when the board only sets dai-format */
++		.dai_fmt = SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF |
++			   SND_SOC_DAIFMT_CBC_CFC,
++		.be_hw_params_fixup = mt6983_etdm_hw_params_fixup,
++		SND_SOC_DAILINK_REG(etdm_out),
++	},
++	[MT6983_CAPTURE1] = {
++		.name = "Capture_1",
++		.stream_name = "Capture_1",
++		.trigger = {SND_SOC_DPCM_TRIGGER_PRE, SND_SOC_DPCM_TRIGGER_PRE},
++		.dynamic = 1,
++		.capture_only = 1,
++		.ops = &mt6983_capture_ops,
++		SND_SOC_DAILINK_REG(capture1),
++	},
++	[MT6983_ADDA_IN] = {
++		.name = "ADDA_IN_BE",
++		.no_pcm = 1,
++		.capture_only = 1,
++		SND_SOC_DAILINK_REG(adda_in),
++	},
++};
++
++static const struct snd_soc_dapm_widget mt6983_widgets[] = {
++	SND_SOC_DAPM_SPK("Speakers", NULL),
++	SND_SOC_DAPM_MIC("Internal Mic", NULL),
++};
++
++static const struct snd_kcontrol_new mt6983_controls[] = {
++	SOC_DAPM_PIN_SWITCH("Speakers"),
++	SOC_DAPM_PIN_SWITCH("Internal Mic"),
++};
++
++static struct snd_soc_card mt6983_card = {
++	.driver_name = "mt6983",
++	.owner = THIS_MODULE,
++	.dai_link = mt6983_dai_links,
++	.num_links = ARRAY_SIZE(mt6983_dai_links),
++	.dapm_widgets = mt6983_widgets,
++	.num_dapm_widgets = ARRAY_SIZE(mt6983_widgets),
++	.controls = mt6983_controls,
++	.num_controls = ARRAY_SIZE(mt6983_controls),
++};
++
++static struct mtk_platform_card_data mt6983_card_data = {
++	.card = &mt6983_card,
++};
++
++static const struct mtk_soundcard_pdata mt6983_pdata = {
++	.card_name = "mt6983-sound",
++	.card_data = &mt6983_card_data,
++};
++
++static const struct of_device_id mt6983_sound_dt_match[] = {
++	{ .compatible = "mediatek,mt6983-sound", .data = &mt6983_pdata },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mt6983_sound_dt_match);
++
++static bool mt6983_has_link(struct device_node *np, const char *name)
++{
++	const char *link;
++
++	for_each_available_child_of_node_scoped(np, child)
++		if (!of_property_read_string(child, "link-name", &link) &&
++		    !strcmp(link, name))
++			return true;
++
++	return false;
++}
++
++static int mt6983_sound_probe(struct platform_device *pdev)
++{
++	bool capture = mt6983_has_link(pdev->dev.of_node, "ADDA_IN_BE");
++
++	mt6983_card.num_links = capture ? ARRAY_SIZE(mt6983_dai_links) : MT6983_CAPTURE1;
++	/* The microphone widget and its switch come last */
++	mt6983_card.num_dapm_widgets = capture ? ARRAY_SIZE(mt6983_widgets) : 1;
++	mt6983_card.num_controls = capture ? ARRAY_SIZE(mt6983_controls) : 1;
++	return mtk_soundcard_common_probe(pdev);
++}
++
++static struct platform_driver mt6983_sound_driver = {
++	.driver = {
++		.name = "mt6983-sound",
++		.of_match_table = mt6983_sound_dt_match,
++		.pm = &snd_soc_pm_ops,
++	},
++	.probe = mt6983_sound_probe,
++};
++module_platform_driver(mt6983_sound_driver);
++
++MODULE_DESCRIPTION("MediaTek MT6983 ALSA SoC machine driver");
++MODULE_LICENSE("GPL");
 
-  01 dt-bindings: bus: Convert brcm,bus-axi to DT schema
-  02 dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
-  04 bcma: Translate core addresses through the bus ranges
-  05 bcma: scan: Fix core revisions of 128 and above
-  06 bcma: scan: Skip cores with slave port at address 0
+-- 
+2.56.1
 
-If you want to be the author of one of them instead, tell me.
 
-Could you test v3 on your RT-AX55? A Tested-by from a second board
-would help, I only have the RT-AX56U.
-
-One open point is the compatible: you use brcm,bcm6755-wlan-bus-axi, I
-use brcm,bcm47622-wlan-axi, like the bcm47622.dtsi. I keep bcm47622
-unless the DT maintainers want it different. Is this fine for you?
-
-[1] https://lore.kernel.org/all/20261215223908.177979-1-wafgo01@gmail.com/
-
-Thanks,
-Wadim
 
