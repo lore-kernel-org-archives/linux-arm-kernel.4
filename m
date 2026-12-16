@@ -2,53 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C72606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8649606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M6vm3a0i;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FHrJc6qQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dGHXWR/h;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=J5iFSB2z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FJon52uyTNnwboB2YH0NOlmaSQDAUFCu4RZpbAHf/P4=; b=M6vm3a0iJjCkfB
-	fP6xSNW07YJ4Ibx1D6ir2U+Uiax8+KUmrHZiyrrsUhos3cEt0sazg/VLlih3pIjz2tBeQ5dK2OBLA
-	hb9xhmIHG0Et+6NZfZKM6LixKMOG3EfdlVhL7J4md+CV6xEKFLMyAeJ3UxJk6lzZxKa4FASBQgbhN
-	oN3lZTA8hHkeQnLZW25MI88Qn8hW6wlyLKUsk5xW0Nh+YXiXxyEZURUfzjBG7ANTUAlx7Z/AocVl5
-	vnvelrgwjBmBNUQJQURO5ikZka3r9jbyILWOrvpCHin123f6wrqmWM9nCEMN39qL9CYoG9aBQZrAZ
-	1CWV8NQNMdMGxhF6VOYQ==;
+	List-Owner; bh=qtKuT6xdQhSHGNUmSEb8UOKx8zLba9coSeopDHM3HMw=; b=dGHXWR/hJE7UuJ
+	v4UjOvcP4h0Jetv36nl1WrKb4acPZKkhNekYEUW7hjlP+tiv06dz0bazXO2Ym3zJguAklsMyP0Vtv
+	OGeWZ2CuBfGA8eT2aBkymnMUvHHX5UWz2Y5GPRcKtyaNvHgTo8X4bwyhZNLg9LV4RcCnvLweAVHwm
+	wkOp5UOVIrOaS4ayrHNFEXBm+3LYH7aweo+OiQrHcpQ/TftlWruM8shUT8GwcDcV4Gewz0lTtUkaY
+	cxdwo+532+OR50Ah1uSVNPcRm7r3059BLUtX2gWVn4sJFRjdtyTE/820BEwWT0aNbbJItg5SMDWTD
+	tXcRi5AUUPD0cMS+LVsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrht-0000000ELaQ-2A7l;
-	Wed, 16 Dec 2026 16:18:21 +0000
+	id 1xdri6-0000000ELhy-2ytx;
+	Wed, 16 Dec 2026 16:18:34 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrhp-0000000ELYQ-2Vu5
+	id 1xdrhz-0000000ELeb-44zu
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 16:18:18 +0000
+	Wed, 16 Dec 2026 16:18:29 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E8FF71476;
-	Wed, 16 Dec 2026 08:18:13 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B2F991476;
+	Wed, 16 Dec 2026 08:18:24 -0800 (PST)
 Received: from e122027.arm.com (unknown [10.57.33.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B101F3F628;
-	Wed, 16 Dec 2026 08:18:11 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7FD423F628;
+	Wed, 16 Dec 2026 08:18:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797437896; bh=HlYHMn+ae8QZLrMTsyvsGy7a20W047Sr421T7tYwxOs=;
+	t=1797437907; bh=fH+mn2ASktHWI/7Z7ubTj+rd+sQwQjQibQo/402Uv/M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FHrJc6qQi8YCklk2bPAH029PxTyLfN4rXn3ApnLTK4+8g5UWhIbhuspEA05f/JIkf
-	 yKZKOGpPl3/TUxGbNySVqvgEA8oznfYa3yQhlCl2wdErKXmSV8ysWCfKMBct3sZy46
-	 tiTO4qSNL6XcPi4Fd2eQefIW3WWLI64VWQn0At3c=
+	b=J5iFSB2zVGzLdqe5zvMXHF7VpBHP79tKu/LhB714eQ/G4XplA7leg03WvbIIzxlKa
+	 zlrbcW1agCCmzNsolBQ8ipqDfiG2Bfz8JvdVD6SMwkfNw2YPlzQWViL1+MVSLUeAR2
+	 1IjF815YVFLo/UGMhiPt/Qo7f+zHm7xbH5CZbY5Q=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
+Cc: Steven Price <steven.price@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Marc Zyngier <maz@kernel.org>,
 	Will Deacon <will@kernel.org>,
 	James Morse <james.morse@arm.com>,
 	Oliver Upton <oliver.upton@linux.dev>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
@@ -67,12 +68,10 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Kohei Enju <enju.kohei@fujitsu.com>,
-	Steven Price <steven.price@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH v8 03/12] KVM: arm64: Pass range filter to stage2_unmap_range
-Date: Wed, 16 Dec 2026 16:17:37 +0000
-Message-ID: <20261216161749.161009-4-steven.price@arm.com>
+Subject: [PATCH v8 05/12] KVM: arm64: CCA: Add basic infrastructure for creating a realm
+Date: Wed, 16 Dec 2026 16:17:39 +0000
+Message-ID: <20261216161749.161009-6-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
 References: <20261216161749.161009-1-steven.price@arm.com>
@@ -80,8 +79,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_081817_749847_8F066917 
-X-CRM114-Status: GOOD (  13.23  )
+X-CRM114-CacheID: sfid-20261216_081828_137842_17EBB90C 
+X-CRM114-Status: GOOD (  24.63  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,128 +100,243 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
+Introduce the skeleton functions for creating and destroying a realm.
+The requested IPA size is checked against both the KVM and RMM limits.
 
-With the introduction of private memory support, we need to handle
-invalidation requests with filters for a given type. Pass the range
-filter down to the stage-2 unmap operation.
+The actual work of constructing the realm will be added in future
+patches.
 
-Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Steven Price <steven.price@arm.com>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
----
- arch/arm64/include/asm/kvm_host.h |  4 +++-
- arch/arm64/kvm/mmu.c              | 31 +++++++++++++++++++++++--------
- 2 files changed, 26 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 8438251e1d1b..9d6258b213d1 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -233,6 +233,7 @@ struct kvm_vcpu_ops {
+---
+Changes since v7:
+- Leave the DYING state transition to the RTT teardown patch.
+
+Changes since v6:
+- Account the Realm SRO allocation to the VM.
+
+Changes since v4:
+- Simplify RD teardown now that a created Realm always has an RD.
+
+Changes since v3:
+- Use the preceding destruction dispatch instead of a temporary
+  Realm-specific check in kvm_stage2_destroy().
+
+Changes since v2:
+- Move ARM_RMM_RMI selection and rmi.o build registration here.
+  Store the RD physical address from the outset and free SRO state
+  on Realm teardown errors.
+
+Changes since v1:
+- Cap the Realm IPA size at the smaller KVM and RMM limit, and record
+  the selected IPA size when initializing Realm state.
+---
+ arch/arm64/include/asm/kvm_rmi.h | 22 +++++++++++++
+ arch/arm64/kvm/Kconfig           |  1 +
+ arch/arm64/kvm/Makefile          |  2 +-
+ arch/arm64/kvm/arm.c             |  9 +++++
+ arch/arm64/kvm/mmu.c             |  7 +++-
+ arch/arm64/kvm/rmi.c             | 56 ++++++++++++++++++++++++++++++++
+ 6 files changed, 95 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm64/kvm/rmi.c
+
+diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
+index 0913d9b9f6bb..97a3074a0bdf 100644
+--- a/arch/arm64/include/asm/kvm_rmi.h
++++ b/arch/arm64/include/asm/kvm_rmi.h
+@@ -6,6 +6,9 @@
+ #ifndef __ASM_KVM_RMI_H
+ #define __ASM_KVM_RMI_H
+ 
++#include <linux/arm-smccc-rmi.h>
++#include <linux/kvm.h>
++
+ /**
+  * enum realm_state - State of a Realm
+  *
+@@ -51,10 +54,29 @@ enum realm_state {
+ /**
+  * struct realm - Additional per VM data for a Realm
+  *
++ * @rd_phys: Physical address of the RMM-managed Realm Descriptor (RD) granule
++ * @sro: Preallocated SRO state context for Realm MMU operations
+  * @state: The lifetime state machine for the realm
++ * @ia_bits: Number of valid Input Address bits in the IPA
++ * @start_level: Starting level of the Realm Translation Table
+  */
+ struct realm {
++	phys_addr_t rd_phys;
++	/*
++	 * Reused by RTT map/unmap SRO commands. Those commands are only issued
++	 * from Realm stage-2 map/unmap paths while kvm->mmu_lock is held for
++	 * write, including Realm fault handling where kvm_fault_lock() takes
++	 * the write side, so concurrent use is serialized.
++	 */
++	struct rmi_sro_state *sro;
+ 	enum realm_state state;
++	unsigned int ia_bits;
++	int start_level;
  };
  
- struct kvm_gfn_range;
-+enum kvm_gfn_range_filter;
- struct kvm_s2_fault_desc;
++u32 kvm_rmm_ipa_limit(void);
++
++int kvm_init_realm(struct kvm *kvm);
++void kvm_destroy_realm(struct kvm *kvm);
++
+ #endif /* __ASM_KVM_RMI_H */
+diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
+index cecea0820e52..d067063a3686 100644
+--- a/arch/arm64/kvm/Kconfig
++++ b/arch/arm64/kvm/Kconfig
+@@ -34,6 +34,7 @@ menuconfig KVM
+ 	select GUEST_PERF_EVENTS if PERF_EVENTS
+ 	select KVM_GUEST_MEMFD
+ 	select KVM_GENERIC_PRE_FAULT_MEMORY
++	select ARM_RMM_RMI
+ 	help
+ 	  Support hosting virtualized guest machines.
  
- struct kvm_vm_s2_ops {
-@@ -243,7 +244,8 @@ struct kvm_vm_s2_ops {
- 					  u64 nr_pages);
- 	void (*vm_stage2_unmap_range)(struct kvm_s2_mmu *mmu,
- 				      phys_addr_t start, u64 size,
--				      bool may_block);
-+				      bool may_block,
-+				      enum kvm_gfn_range_filter filter);
- 	int (*vm_mem_abort)(const struct kvm_s2_fault_desc *s2fd);
- };
+diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
+index 7aaeeb84e788..66a719ab5b6b 100644
+--- a/arch/arm64/kvm/Makefile
++++ b/arch/arm64/kvm/Makefile
+@@ -16,7 +16,7 @@ CFLAGS_handle_exit.o += -Wno-override-init
+ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
+ 	 inject_fault.o va_layout.o handle_exit.o config.o \
+ 	 guest.o debug.o reset.o sys_regs.o stacktrace.o \
+-	 vgic-sys-reg-v3.o fpsimd.o pkvm.o \
++	 vgic-sys-reg-v3.o fpsimd.o pkvm.o rmi.o \
+ 	 arch_timer.o trng.o vmid.o emulate-nested.o nested.o at.o \
+ 	 vgic/vgic.o vgic/vgic-init.o \
+ 	 vgic/vgic-irqfd.o vgic/vgic-v2.o \
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index d79e5451923d..7c22d9474a38 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -300,6 +300,13 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
  
+ 	bitmap_zero(kvm->arch.vcpu_features, KVM_VCPU_MAX_FEATURES);
+ 
++	/* Initialise the realm bits after the generic bits are enabled */
++	if (kvm_vm_is_realm(kvm)) {
++		ret = kvm_init_realm(kvm);
++		if (ret)
++			goto err_uninit_mmu;
++	}
++
+ 	return 0;
+ 
+ err_uninit_mmu:
+@@ -364,6 +371,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
+ 
+ 	kvm_destroy_nested(kvm);
+ 	kvm_arm_teardown_hypercalls(kvm);
++	if (kvm_vm_is_realm(kvm))
++		kvm_destroy_realm(kvm);
+ }
+ 
+ static bool kvm_has_full_ptr_auth(void)
 diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 819f881d6925..de3446b44d37 100644
+index 3e472d12a4fd..36d21cee04a4 100644
 --- a/arch/arm64/kvm/mmu.c
 +++ b/arch/arm64/kvm/mmu.c
-@@ -324,7 +324,8 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt,
+@@ -981,10 +981,14 @@ static struct kvm_pgtable_mm_ops kvm_s2_mm_ops = {
  
- static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
- 				      phys_addr_t start,
--				      u64 size, bool may_block)
-+				      u64 size, bool may_block,
-+				      enum kvm_gfn_range_filter filter)
+ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
  {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
- 	int (*fn)(struct kvm_pgtable *, u64, u64);
-@@ -339,14 +340,16 @@ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
++	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+ 	u32 kvm_ipa_limit = get_kvm_ipa_limit();
+ 	u64 mmfr0, mmfr1;
+ 	u32 phys_shift;
  
- static void pkvm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
- 				    phys_addr_t start,
--				    u64 size, bool may_block)
-+				    u64 size, bool may_block,
-+				    enum kvm_gfn_range_filter filter)
- {
- 	WARN_ON(stage2_apply_range(mmu, start, start + size,
- 				   pkvm_pgtable_stage2_unmap, may_block));
- }
++	if (kvm_vm_is_realm(kvm))
++		kvm_ipa_limit = min(kvm_ipa_limit, kvm_rmm_ipa_limit());
++
+ 	phys_shift = KVM_VM_TYPE_ARM_IPA_SIZE(type);
+ 	if (is_protected_kvm_enabled()) {
+ 		phys_shift = kvm_ipa_limit;
+@@ -1097,6 +1101,8 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+ 		return -EINVAL;
+ 	}
  
- static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
--				  phys_addr_t start, u64 size, bool may_block)
-+				  phys_addr_t start, u64 size, bool may_block,
-+				  enum kvm_gfn_range_filter filter)
- {
- }
++	mmu->arch = &kvm->arch;
++
+ 	err = kvm_init_ipa_range(mmu, type);
+ 	if (err)
+ 		return err;
+@@ -1105,7 +1111,6 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+ 	if (!pgt)
+ 		return -ENOMEM;
  
-@@ -388,25 +391,36 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt, u64 addr, u
- }
- 
- /**
-- * kvm_stage2_unmap_range -- Clear stage2 page table entries to unmap a range
-+ * kvm_stage2_unmap_range_filter -- Clear stage2 page table entries to unmap a
-+ * range
-  * @mmu:   The KVM stage-2 MMU pointer
-  * @start: The intermediate physical base address of the range to unmap
-  * @size:  The size of the area to unmap
-  * @may_block: Whether or not we are permitted to block
-+ * @filter: Filter for the ipa range (private and/or shared)
-  *
-  * Clear a range of stage-2 mappings, lowering the various ref-counts.  Must
-  * be called while holding mmu_lock otherwise another faulting VCPU may
-  * come in and mess with things behind our backs.
-  */
--void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
--			    u64 size, bool may_block)
-+static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
-+					  u64 size, bool may_block,
-+					  enum kvm_gfn_range_filter filter)
- {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
- 
- 	lockdep_assert_held_write(&kvm->mmu_lock);
- 	WARN_ON(size & ~PAGE_MASK);
- 
--	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
-+	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size,
-+						   may_block, filter);
+-	mmu->arch = &kvm->arch;
+ 	err = KVM_PGT_FN(kvm_pgtable_stage2_init)(pgt, mmu, &kvm_s2_mm_ops);
+ 	if (err)
+ 		goto out_free_pgtable;
+diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+new file mode 100644
+index 000000000000..a75f4c2512c0
+--- /dev/null
++++ b/arch/arm64/kvm/rmi.c
+@@ -0,0 +1,56 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2023-2026 ARM Ltd.
++ */
++
++#include <linux/arm-rmi-cmds.h>
++#include <linux/kvm_host.h>
++
++#include <asm/kvm_emulate.h>
++#include <asm/kvm_mmu.h>
++#include <asm/kvm_pgtable.h>
++#include <asm/virt.h>
++
++u32 kvm_rmm_ipa_limit(void)
++{
++	return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
 +}
 +
-+void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
-+			    u64 size, bool may_block)
++void kvm_destroy_realm(struct kvm *kvm)
 +{
-+	kvm_stage2_unmap_range_filter(mmu, start, size, may_block,
-+				      KVM_FILTER_PRIVATE | KVM_FILTER_SHARED);
- }
- 
- void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t end)
-@@ -2602,7 +2616,8 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
- 	if (!kvm->arch.mmu.pgt)
- 		return false;
- 
--	kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, may_block);
-+	kvm_stage2_unmap_range_filter(&kvm->arch.mmu, gpa, size, may_block,
-+				      range->attr_filter);
- 	kvm_nested_unmap_cipa_range(kvm, gpa, size, may_block);
- 
- 	return false;
++	struct realm *realm = &kvm->arch.realm;
++	size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
++
++	if (!kvm_realm_is_created(kvm))
++		goto out_free_sro;
++
++	if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
++		goto out_free_sro;
++
++	if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
++		goto out_free_sro;
++	rmi_free_delegated_page(realm->rd_phys);
++
++	if (WARN_ON(rmi_undelegate_range(kvm->arch.mmu.pgd_phys,
++					 pgd_size)))
++		goto out_free_sro;
++
++	kvm_set_realm_state(kvm, REALM_STATE_DEAD);
++
++out_free_sro:
++	kfree(realm->sro);
++	realm->sro = NULL;
++}
++
++int kvm_init_realm(struct kvm *kvm)
++{
++	struct realm *realm = &kvm->arch.realm;
++
++	realm->ia_bits = VTCR_EL2_IPA(kvm->arch.mmu.vtcr);
++	realm->start_level = 4 - VTCR_EL2_LVLS(kvm->arch.mmu.vtcr);
++	realm->sro = kmalloc_obj(*realm->sro, GFP_KERNEL_ACCOUNT);
++	if (!realm->sro)
++		return -ENOMEM;
++
++	return 0;
++}
 -- 
 2.43.0
 
