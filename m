@@ -2,71 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1290606A6B5
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:23:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBBC606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:23:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nd3g92Hf;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qLBA77Gw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C9f21ecH;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xe/I6T83
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=u0lOkkqIhy/dbIi85EA9KMmxhg1+ld5ljfBTYl7BwrQ=; b=nd3g92HfL7zxri+4qTXegSNbwL
-	9sVZOBM5+V81rTM2xsCvm4qUemXtkK92MgcslcDDjOGM9+35bjYVX5Ab6giZSDtjSAGSNRR357oD2
-	eFWaRuZWAWNXwkMLok3h4BnbIrVk/dnx+2ewp9CjFv/9spkKdtFWWLFRA42XZZ83zIsGPLyIO5cP9
-	tM36kpdPhn8roOC7+ZeNmz7dwLb9dDq0Yoi9EuUctuZs5drmrHSH3XTgGNW1Wc0B5F+64SWdw0R1V
-	jt18qha7TAl+KNcGXpYW4wQB021zAkr4kBZ1hsAmz6sKmi8RXScZMYbHetTWrLuc644MZe+e281tq
-	twk0G67w==;
+	bh=yTj7ejgLsOlZOpwQc30KaEk8JQGW3ZPGj9TTtYeiBN0=; b=C9f21ecHTXQlR2o25cXCy0hVxA
+	5D4UXAy6lTXILSaPMQsG4WEsp18XesJE4+5uCIBq5iZCsXI4K3+LvJtNp1ElifB9su/qdp0Z2EyFk
+	5QZrJ0MldEk+cgtsJLQ19fmxbumfGAkIkSLdWqjN5r7yx5XCfOLWH1xOGCRAuURCHgQH2rtZ5BJD3
+	GnPIl/SmYw5aGrKj2H4Opb5zKyHxMhIGT1RjpzvPrgVbLJ74jX9nb/vrqeFh679X/utzLay45WB5d
+	B+U9QqxcaYd+Anh1PH2iVV+8QixxJ6qPiFeNuXatR0no2uD6EyMKuZYvnXFpVlqnsKv/WmW+ENgma
+	rCtiF8ZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtfD-0000000EjdX-13Bp;
-	Wed, 16 Dec 2026 18:23:43 +0000
-Received: from mail-dy1-x1347.google.com ([2607:f8b0:4864:20::1347])
+	id 1xdtfJ-0000000EjgB-1toW;
+	Wed, 16 Dec 2026 18:23:49 +0000
+Received: from mail-oi1-x246.google.com ([2607:f8b0:4864:20::246])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtfA-0000000EjcL-17m3
+	id 1xdtfB-0000000EjcT-1FQH
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 18:23:41 +0000
-Received: by mail-dy1-x1347.google.com with SMTP id 5a478bee46e88-3425098ae4bso290537eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 10:23:38 -0800 (PST)
+	Wed, 16 Dec 2026 18:23:42 +0000
+Received: by mail-oi1-x246.google.com with SMTP id 5614622812f47-4cbf700ddccso1441161b6e.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 10:23:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797445418; x=1798050218; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u0lOkkqIhy/dbIi85EA9KMmxhg1+ld5ljfBTYl7BwrQ=;
-        b=qLBA77GwGXWJysGVH891mqL/dnSsX+nL/xrLsq1c2mlESnn0kqrAdVQ1bUtakzVML3
-         spm5JKTMHnQnJUOc+Cc5jUzfHw194mL2HG2lCdCF9S37FkgsC4++rrdNudZyQjVFCl5r
-         VgERiH4kmTajj8lhIkt3rRhpl5Sx7YuiymhZEJO9jVAfGd7O84NQg8FFaE2jGYt0jOOg
-         ADLxFoasx7wDgjWgkMZjHrX6n2FBfhok44WZ4uSGjvQdfyXF0neQeOVazOka+gR2icx8
-         D8QeJA1HiRHPJeJ3BT1JHt1vPqm9iiBm6BVnwwOMVlzk8sDQkcvTndMKwOyIlY4pHmHc
-         riEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445418; x=1798050218;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797445419; x=1798050219; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=u0lOkkqIhy/dbIi85EA9KMmxhg1+ld5ljfBTYl7BwrQ=;
-        b=K+winJPw4T0iRV54wnHiQDVW19PgiPKAzvsf4Lb5bbXYzBhhps+b8NzYn8ibP5lAhu
-         U0svPNUBM4YElssMvnmJV0AnOXmq1xAvmQsqLYnZ4Fy9Mv80LRc5AAAH/wCthE9m+FWi
-         QLdh9hMfNpl5tKXX88SzDpfhnn+LrLwMhjoAlUMxPV/GbTKr+IA47AfBprHN0Gngndcb
-         4fV5ZV0UPmj8p1QC0Xn0w9/OXzG+2UZmSHBEHRTgFQpZlnUmOIS7hB2ozFE1ztk0Vad0
-         ILedUBAsoRVAzwxgaYj024jtNpECWBl2kekdFUmut0c0SXbvJvj8ODOotP5pRAu4FIoB
-         BWkQ==
-X-Gm-Message-State: AB4q+uEQ2nGk9zM913mPGWSNgfNH7DAmEALmxuk7qT7p8L+xYbOOdvtc
-	Kur0LOZHp/zvU3izNpL0MrV1xgB53VyPm/RXEmyHgspVNcnDhIgk13LgZzCeuHvkkTVKmXdBVUZ
-	K3cSrNOF7yA==
-X-Received: from dybmb43.prod.google.com ([2002:a05:7301:192b:b0:387:429e:8e56])
- (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:da12:b0:389:f4b7:eb47
- with SMTP id 5a478bee46e88-38a65a470e4mr794516eec.16.1797445417869; Wed, 16
- Dec 2026 10:23:37 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:23:32 +0000
+        bh=yTj7ejgLsOlZOpwQc30KaEk8JQGW3ZPGj9TTtYeiBN0=;
+        b=Xe/I6T83Rl/HfxB/F30/r5qs0ZyQwJ/EmuLoEPxOeclrM7yCpESdiytQs21QaMWlGh
+         tD/uWI5u4TAR+yS25u0fXjMiVHxSKlHPnc1lh+gYYAC4EKCw80YdsJB2yb9EDcQu4juf
+         slAXKTo5iO6Aj8lFNH2cSMdvJ93HMonVd81bccETI8mUDnzzsCPMhYTHhju5+9zDQfFd
+         Osq8T/TSgVRzQYjyR2NworWWja5By95Pn+CSLcmyYOU70jbTDQC5kSBT0mMgOVDJqduZ
+         nBYb5ZKkHTC8cbH2dUzSQy78k16FbT6hHe2nBB+qi09zaqNeqTt84eFeP/NBi4majRoO
+         jmlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797445419; x=1798050219;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yTj7ejgLsOlZOpwQc30KaEk8JQGW3ZPGj9TTtYeiBN0=;
+        b=ghTKTPxuDyQ/68vRXzCstMdAt1wUIf7kngcVO7Rxn7X1NOmtDMjuhq4Pgp8oxOeYY1
+         qEEDa7C4ufxcAxKq8GlwhYJxLO51AGt0HVldA2c+HVFMFFGn9NeFM+8uql6TmjA1/oTp
+         bZ7YmnR2z6AqyV/ZfLfejK7w1R5l13zPmfLgkcoxi2Z97oh0Z02hwMOnPfCLC/4uMY+Q
+         TtGdxTwLCYYd52FNWw1oBOaFDQnnJnYii5n7WdtEmlbhAq7+EuQJks0/JJJueGb0v6V3
+         0xgjTJqKWfBQ3hiYGG6uMXXMQ5Ur8oXDTZU5zerMDjLDg0pRIsyprgc4g49n0ihF8cUK
+         SAtg==
+X-Gm-Message-State: AB4q+uH+FWmcL7z2MJ8kYbL8/ue7Usx283vrKWdK/rjpt7ZTCJHf27/1
+	lVWcCFzgpMGDe5qRmiJqoV4LGbSen4OBQqBFVPtTtOjw1YAldp0j6NRipBJbCe7tQg92lvv1jmc
+	QxE4u8VOAHg==
+X-Received: from oicw25.prod.google.com ([2002:a05:6808:199:b0:57f:f725:b8ed])
+ (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:670c:b0:571:de49:991
+ with SMTP id 5614622812f47-58242668bb5mr2421159b6e.43.1797445419274; Wed, 16
+ Dec 2026 10:23:39 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:23:33 +0000
+In-Reply-To: <20261216182337.2106581-1-mrungta@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261216182337.2106581-1-mrungta@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216182337.2106581-1-mrungta@google.com>
-Subject: [PATCH v5 0/5] watchdog: qcom: Support NMI pretimeout warnings
+Message-ID: <20261216182337.2106581-2-mrungta@google.com>
+Subject: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against concurrent
+ affinity updates
 From: Mayank Rungta <mrungta@google.com>
 To: Marc Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
 	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
@@ -76,8 +80,8 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	Mayank Rungta <mrungta@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_102340_306643_205B6717 
-X-CRM114-Status: GOOD (  11.78  )
+X-CRM114-CacheID: sfid-20261216_102341_339411_85788103 
+X-CRM114-Status: GOOD (  20.33  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,81 +93,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a system hangs due to an interrupt storm or a CPU deadlocking with
-interrupts masked, a standard watchdog pretimeout bark interrupt cannot
-run, preventing the pretimeout governor from capturing backtraces before
-the hardware bite resets the system.
+In preparation for allowing global SPIs to be requested as NMIs without
+requiring IRQF_PERCPU or forcing IRQF_NOBALANCING, GICv3 NMI EOI needs
+to be safe against concurrent affinity updates on another CPU while
+handle_fasteoi_nmi() runs without desc->lock.
 
-This series enables the Qualcomm watchdog driver (qcom-wdt) to register
-its pretimeout bark interrupt as an NMI (or pseudo-NMI on arm64 GICv3),
-while keeping the driver buildable as a loadable module and making it
-non-removable so no NMI hotpath teardown synchronization is needed:
+AI-assisted patch review (Sashiko) flagged two theoretical races by
+code inspection that would only be exposed if a global SPI NMI is
+moved across CPUs:
 
-1. Make GICv3 lockless NMI EOI safe against concurrent affinity updates
-   (theoretical races flagged by Sashiko AI-assisted code inspection).
-2. Drop the mandatory IRQF_PERCPU requirement and forced
-   IRQF_NOBALANCING in request_nmi() so global interrupts (such as SPIs)
-   can be requested as NMIs, and ensure /proc/interrupts emits per-CPU
-   counts for them.
-3. Export request_nmi() specifically to the qcom-wdt module via
-   EXPORT_SYMBOL_FOR_MODULES() and export enable_nmi() via
-   EXPORT_SYMBOL_GPL().
-4. Set WDT_BARK_TIME to the maximum supported timeout in
-   qcom_wdt_restart() so a bark interrupt does not race with the reset
-   bite.
-5. Register the qcom-wdt pretimeout bark interrupt as an NMI (falling
-   back to a standard IRQ if unsupported), and make the driver
-   non-removable while keeping it buildable as a loadable module.
+- On GIC-700 silicon affected by erratum 2941627, reading
+  effective_affinity locklessly in gic_arm64_erratum_2941627_needed()
+  could race with gic_set_affinity() and skip the required
+  GICD_ICACTIVER deactivation.
+- Reading immutable flags in state_use_accessors (irqd_is_per_cpu(),
+  irqd_is_forwarded_to_vcpu()) during NMI EOI could race under KCSAN
+  with concurrent updates to sibling bits (such as IRQD_AFFINITY_SET)
+  under desc->lock.
 
-Note: The watchdog pretimeout core patches from v4 (patches 5 and 6)
-have already been applied to watchdog-next and are dropped here.
+To address these, unconditionally take the erratum 2941627 deactivation
+path for non-per-CPU SPI/ESPI interrupts in NMI context, and wrap the
+immutable flag reads in NMI EOI with data_race().
 
-Changes in v5:
-- Added prerequisite GICv3 NMI EOI patch for theoretical races under
-  concurrent affinity updates flagged by Sashiko (AI-assisted review).
-- Dropped NMI teardown synchronization (v4 patches 1 and 3) and instead
-  made qcom-wdt non-removable (Thomas Gleixner).
-- Stopped forcing IRQF_NOBALANCING in request_nmi() and used
-  data_race(irq_is_nmi(desc)) in irq_seq_show().
-- Exported only request_nmi() (restricted to qcom-wdt) and enable_nmi()
-  (EXPORT_SYMBOL_GPL) instead of disable_nmi()/free_nmi() (Doug
-  Anderson).
-- Added patch setting WDT_BARK_TIME to the maximum supported timeout in
-  qcom_wdt_restart() so a bark NMI does not race with the reset bite.
-- Switched qcom-wdt fallback IRQ registration to plain request_irq()
-  for symmetry and ensured probe failure cleanup stops the counter.
-- Dropped v4 patches 5 and 6, already applied to watchdog-next.
-- Rebased on v7.4-rc7.
+Signed-off-by: Mayank Rungta <mrungta@google.com>
+---
+Note that this issue was found solely by AI-assisted code inspection
+and has not been observed in practice. I do not have GIC-700 hardware
+to test erratum 2941627, could not reproduce the KCSAN warning under
+stress testing on SC7180/GICv3, and have not seen any problems running
+the qcom-wdt driver without this patch.
 
-Links to previous versions:
-- v4: https://lore.kernel.org/r/20261112031629.396819-1-mrungta@google.com
-- v3: https://lore.kernel.org/r/20260902-qcom-wdt-nmi-series-v3-0-f3999362a9ea@google.com
-- v2: https://lore.kernel.org/r/20260828-qcom-wdt-nmi-series-v2-0-363979fe6b6b@google.com
-- v1: https://lore.kernel.org/r/20260730-qcom-wdt-nmi-series-v1-0-3aa86d162914@google.com
+I am not deeply familiar with the GIC-700 erratum internals, so I am
+including this out of caution and deferring to the irqchip maintainers'
+expertise on whether it is actually needed. Please let me know if it
+would be better to drop this patch.
 
-Mayank Rungta (5):
-  irqchip/gic-v3: Make NMI EOI safe against concurrent affinity updates
-  genirq: Allow global interrupts in request_nmi()
-  genirq: Export NMI APIs for qcom-wdt
-  watchdog: qcom: Avoid bark interrupt during watchdog restart
-  watchdog: qcom: Register pretimeout interrupt as NMI
+ drivers/irqchip/irq-gic-v3.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
- drivers/irqchip/irq-gic-v3.c | 22 +++++++++++-------
- drivers/watchdog/qcom-wdt.c  | 43 +++++++++++++++++++++++++++++-------
- kernel/irq/manage.c          | 11 +++++----
- kernel/irq/proc.c            |  6 +++--
- 4 files changed, 58 insertions(+), 24 deletions(-)
-
-
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+index 94873646d46..ab7c7a6e384 100644
+--- a/drivers/irqchip/irq-gic-v3.c
++++ b/drivers/irqchip/irq-gic-v3.c
+@@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(struct irq_data *d)
+ 	range = get_intid_range(d);
+ 
+ 	/*
+-	 * The workaround is needed if the IRQ is an SPI and
+-	 * the target cpu is different from the one we are
+-	 * executing on.
++	 * The workaround is needed if the IRQ is an SPI and the target CPU is
++	 * different from the one we are executing on. Because handle_fasteoi_nmi()
++	 * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI NMI can
++	 * race with gic_set_affinity(); always apply the workaround in that case
++	 * to avoid reading effective_affinity locklessly (IRQD_PER_CPU is
++	 * immutable while active).
+ 	 */
+ 	return (range == SPI_RANGE || range == ESPI_RANGE) &&
+-		!cpumask_test_cpu(raw_smp_processor_id(),
+-				  irq_data_get_effective_affinity_mask(d));
++		((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
++		 !cpumask_test_cpu(raw_smp_processor_id(),
++				   irq_data_get_effective_affinity_mask(d)));
+ }
+ 
+ static void gic_eoi_irq(struct irq_data *d)
+@@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
+ static void gic_eoimode1_eoi_irq(struct irq_data *d)
+ {
+ 	/*
+-	 * No need to deactivate an LPI, or an interrupt that
+-	 * is getting forwarded to a vcpu.
++	 * No need to deactivate an LPI, or an interrupt that is getting
++	 * forwarded to a vcpu. Use data_race() because handle_fasteoi_nmi()
++	 * runs EOI without desc->lock while sibling state bits may update
++	 * concurrently (e.g. during affinity migration).
+ 	 */
+-	if (irqd_to_hwirq(d) >= 8192 || irqd_is_forwarded_to_vcpu(d))
++	if (irqd_to_hwirq(d) >= 8192 || data_race(irqd_is_forwarded_to_vcpu(d)))
+ 		return;
+ 
+ 	if (!gic_arm64_erratum_2941627_needed(d))
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
