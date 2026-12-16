@@ -2,86 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C75606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BB5606A320
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GzU3wPf+;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cfeKYPiY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y0OGkzBx;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pN1hUcV5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=; b=GzU3wPf+1J5exD
-	IOBi0pLfFEWTwLkjiTMXS8cWMkAhVX6Sb6ki1q2tMxX/ioF2p4Kom+xbo/IWB7qZgGQ9h6581XzjZ
-	fxmu7q4uCg+tKbik0/OZWOX3PXPPcKA/V3bRFMJlB2NPDVglt12pPs6gdsMEffS352S0u42X1OsK+
-	I+Ifd7iEZA4mppnwOQ/dzUEspdua9fixuTLewvrXFv9dnOzTPN+njTWkYw+3OQwSui1Qdj00wNtYt
-	fAgGPOG8Rd5CP0EmP5nsTxVv082EeudkE67MOYakHaSiq+1XWVKv4iic3ZTDtMbYmR2/lhSgSaz3C
-	yI7hyJlRl1PIRcIo4/fQ==;
+	List-Owner; bh=Emo3bpg1NPDlBV1DS9ag6ahJ05oxmzFb/5DD90t3k8o=; b=Y0OGkzBxWTHQy1
+	8Aaemy76Nj6BDMxB9uw3hPQNsCmpfopTlEk1LeVIoq+/+VFfmwf3TJyPPWkVfWfK4QR+egp/cq9v0
+	c6BLZdsMZVNTIrYd2c1ORgHdZ18nkH5h1gbY4hT9x4HT9hb4PgKZDfOO1uVVqY2Q15upGz9b6WSTS
+	BGYoy/MVTZYhdLIAebWceA5dgGi0tYxquFnuXQ3JEaw19npdAHUS8YABLOcZhTcAqw/S80FUdzAiS
+	bG98RuJpMCJwai4XVbyt2lcKmtxwo8JbCg/sXRGDZKAIom+3rIJF3bARbQV9+H7s1rqYW7GZ8zfXI
+	0yzAfY9clXPeiSIIQrnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdn00-0000000DWlq-1zma;
+	id 1xdn00-0000000DWnA-3wSA;
 	Wed, 16 Dec 2026 11:16:44 +0000
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmzr-0000000DWao-2hyG
+	id 1xdmzu-0000000DWcc-1vwA
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 11:16:37 +0000
-Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-49412eb1474so1113170f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:16:34 -0800 (PST)
+	Wed, 16 Dec 2026 11:16:39 +0000
+Received: by mail-ej1-x62f.google.com with SMTP id a640c23a62f3a-c5578d07096so333628566b.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:16:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797419794; x=1798024594; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797419796; x=1798024596; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=;
-        b=cfeKYPiYIBUrGi74zXivcCoSs7BjWy1LK5DqIax0xgW69S6xm9NuUBCN5he9NvWu4l
-         Z1YAZvIUJ8pGBHfigtRygaTqOyzqznh2O9Z5hn+LaSDR7QKTJuxr389T+I71YbOVWLnB
-         0VDKhT0MizUII9Z1RXuOmxEILJv9VxqQT4MWvdHU7d093zPiEYYJRB/8HrXmJfqz5zuE
-         aQjhv656U7dXxrHj8nTezChXD9YF5s+hbh1d2SMoHH9hEfxQ3b3ThHoWIQP5uhPLJG/Z
-         T8L6urqhkSMEfTEQyqvYh+kbwrz2AlJRudFqtSWouoVlMOTE/bu0FdTBzG9e3jqAarSG
-         j4Zw==
+        bh=Emo3bpg1NPDlBV1DS9ag6ahJ05oxmzFb/5DD90t3k8o=;
+        b=pN1hUcV5B1808YNYNXS7ZwPJfvuaGN82pv5oUp3v7n+8eqDn9rBY7/fAhGpsQ8391j
+         zt2Bl7pk24+7itlhMu5V6tCSfxKWQ+z64IRbtY2O2wQRIJHKuAwzbKXg9KvCRy4ISG6g
+         UvQx5SDlwCNABXiVdmXoMHA8dYB4ZgCdUt8telVNdeie7tZ8eE9DGcPhzXb3FQorTaN+
+         NjYOflrQORRzv+kPMtWNcqS4tmkOJ7/1eO9MdYXP+39H4Fmd5MEJEE6N4psk0/8RQVRa
+         tbDYD80VLw3kY0QCQh1LluLGtKMZTJLy4tUoFlJnkCjvPCZsna/75KhFK3jfPq7kFdjU
+         Cz3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419794; x=1798024594;
+        d=1e100.net; s=20260707; t=1797419796; x=1798024596;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=;
-        b=CZWL1ShUR5JiRU/BHA3Uk4M72D5oITPjCU7zXq4k6E9/dw1rXDuqFpa0hGSmJmZGYc
-         Qrt/yhLdNcy9Gj1TCQ7J/HkPXrwLZ7T9/EOspJsxAUG0o15FBcoxVR1Xj8TAXU4j7X3u
-         9gL5NXha9qFvTnBZUWihMtPqYWAK38t5cFGftV6PFKWkWO1n8iKZXv8VJyT0f/0PbtP5
-         jn7fq6b7oZiv4JgeeUqYVZTqHMNfOOTQdzn8Pmx2Sg+SPvvPPmn6y3Az7R0neBuWDKnW
-         qXypiAXp3FNho3iNLNyJaXYDc8oyfOcFaJ5+ibx/Ahnt3zwfUvoB0g9+PrBvguK9jaWW
-         482A==
-X-Forwarded-Encrypted: i=1; AL+hErEFPl/scf4bB4/MH+vD9XbxC5t4YEVUGBBZXzxUXWj+FwqFCofEpPwm8CTQehRdUu7pkJsjolHo36R3EONRik9p@lists.infradead.org
-X-Gm-Message-State: AB4q+uH7jFMpUCzfmIHahKxPpjAz+F1mdex9MVNdja9l1APAJKBkm0dq
-	r6ZNWCjQOXF/Jo6sUxwBVehinK8sznQdE06o/zNiKWpxVVPp59LbGdGZL+QnmJ9FdBU=
-X-Gm-Gg: AZFdTZeUMR/ZxzZDzvo3zfsFYn78Hglih5PYLtKcPjNqhcgbHAXXMIuGXlyCyjpXfJW
-	jURknmweRWHcBBIcjyuQ47MIhk5KSa8oJjqJWe2+UZONJvF5fNPsCcsnJh5OLfdqZW2frswPnt7
-	xvEHGlH+Hqje1yCQ3vpzsNXT5tyPF1S0JcVqtEwsdyjFaTn/Ey/Pgn1GTU56yZG7VNS0z7GbZ4d
-	H+T2nz4U3fWUVdQyWYVbKlHzeK2YrNbXTHmlF01VUAOhwGmd1bE7rfONc63iQjOX7QsZsHrTiYK
-	HXjm9P6iVLZnBWvnR8HrHpyOfNkPpfTe44qU9UbWIsqydb2qmsbVXnjhGv2pHMRpx0u1xJh5I2L
-	GY5+gkfaay24gW3CThPmL+PjDMLPJlLHQwcU7719Th4xIYuoG5sITBMIR/dZQaLB8J69Itg2eAh
-	qyhQj/L+GflexQWwNq1x+aiLDa9wbhySgV9zaxW5oynJ9g8VEAPDL7s8wTi7OvE3eRaEdlrsDV9
-	50elqnevPPB0mYG+W7dvnCVo5dITt6J8PAO5vtwoWoIKOUH4T1wz8/NiQ0Vh1WsUPPAuex5hwaS
-	P8i4kwYlZ49E2x391+hFls1p5EhACC+n4KMbJMlMXJHBZoo=
-X-Received: by 2002:a05:6000:27c5:20b0:4e5:5137:a642 with SMTP id ffacd0b85a97d-4ea5bb7e173mr3489648f8f.12.1797419793668;
-        Wed, 16 Dec 2026 03:16:33 -0800 (PST)
+        bh=Emo3bpg1NPDlBV1DS9ag6ahJ05oxmzFb/5DD90t3k8o=;
+        b=gaMzL7z9oT4bPZd0aj9h4YqTuiK9XAZoMWZwO+tMi3czncgdyEsNqXf2rQpFRSb3WE
+         4T1VIStIht+Ushyw9j+nMZjlbcgK5v1G+3/L4KM+d0e0AWXgy9q356c4GyOBOosMaM/L
+         LsYySLs7ZNsanzsao+KPjcDBsmf+5N48NvjRcxMk62UfSHtee8rq6HmRhfz/rj6G6hiC
+         VpluqEZcQjW2DHKoyGjnJuLMAYS81TZMaTBP0KSVm9OsDlDE5n7x86eFmJaGB4eEONMg
+         DpkRttAvA1UXTumdCunigXtE3uqE4VoZuGrBLBl9hpYf51TvDqELdq4tGvkLKHcuL3hA
+         8kNA==
+X-Forwarded-Encrypted: i=1; AL+hErHF/P5TAHK4GokGodhL7v4MUIVeYPAnXc3iYcw2xxsxALEGEjH71mFTeLRrhDJ6OYsw7HKf2vnP83tQgitqRmod@lists.infradead.org
+X-Gm-Message-State: AB4q+uEfAh+e7xTc8mjKlxk21k2M5K5SzXHFIV3Ztw4fJWgYy2rfZYNZ
+	zYwx1/I6xQuexYVUQLtg1pIGfE9wfv/d2hlPFNjg9g4cLaAB+w68c6JXKS8tGz8KT+M=
+X-Gm-Gg: AZFdTZejMXmPpXGbADsnf9mXCUzvfqQHVwAAdDDYxOXcmPSiTn4AB0Dh+RQMVier3Vu
+	nBiI7Nd48oMH4RgoAnETDMpPXPZ2jqgAq9xO+S8oSBnFKKVportNv3qq1ew1GEvBBVLUvICbrta
+	VTk9ssyDYpxPvPekTId2AfQohTl7fhuMYcSVrgmWHQaezlxEzjZqTgG+V5hZqdmsHQB7I6DnSx/
+	o0FX7KtLpoIzCUV8h4Yq/qI5Rzj1p6LCBnN3nCpLylqonl/oEtSahHcWqyW7wFldS0iaFuRi48T
+	4M/dTrNzFlUiLW8s7P5imepHNp7r2KPVCTd10ovmP9n7JMjcSbGizIDqRYlAy8XDqGbmqX/6Dya
+	oYoT0QLzKOdne2mKBccFKcZNky6Hw3RphkULr3qsMLwRZL29lQozl3Fgd3kyCkuy2gwokBNI4Jm
+	1q8hpBtAtT1sKCcRbmbgb1J73btPYyEZg+KFOqWkRkS96mjrVRiZc/84/nHXbcpXVYMSLaJvAyq
+	jr2h1IQA841X4XvqVC01cZIWhUlTl6Z6x94I606u6j04jQO24vTW4DYQUCrwzbMg6jsWDmlNU0f
+	sHIRbnyppztiS8evcQ2HajXKkTnm+C9HBH/R0sVHWfvTDiFJM1AP4PV1Xv7FI6MK45Kv
+X-Received: by 2002:a17:907:1907:b0:c52:4a90:fb91 with SMTP id a640c23a62f3a-c5674bb5c22mr151459966b.11.1797419796108;
+        Wed, 16 Dec 2026 03:16:36 -0800 (PST)
 Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:16:33 -0800 (PST)
+        Wed, 16 Dec 2026 03:16:35 -0800 (PST)
 From: Valerio Setti <vsetti@baylibre.com>
-Date: Wed, 16 Dec 2026 12:16:21 +0100
-Subject: [PATCH v6 3/7] ASoC: meson: aiu-encoder-i2s: ensure clk divider
- gets disabled in hw_free
+Date: Wed, 16 Dec 2026 12:16:23 +0100
+Subject: [PATCH v6 5/7] ASoC: meson: aiu: add I2S Capture DAI
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-audin-v6-3-8589dad916ff@baylibre.com>
+Message-Id: <20261216-audin-v6-5-8589dad916ff@baylibre.com>
 References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 In-Reply-To: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 To: Jerome Brunet <jbrunet@baylibre.com>, 
@@ -96,17 +95,17 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Valerio Setti <vsetti@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2507; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=kQsKTrzimpNVbFJe8eoL6eDhQnzqUkUfZdxwJpDxaho=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxdwPdih6zUz8eE47Zc8X0QLVEs7OA18cfocve+72w
- NE7baJbRykLgxgXg6yYIgvL9Hu/C0rVHhonnCyAmcPKBDKEgYtTACYy243hv1vnxX2cooYO8/un
- TRESn7ZsdWnl4fB3V1+YS8vm8W7nW8jI0Cb++ZOmp03Z/fu3f99+XPyk/M+UoJhXf6Rn71j04vv
- 8TTwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1482; i=vsetti@baylibre.com;
+ h=from:subject:message-id; bh=KsaDhybMkLGTxWiiF5S/+IFh0Ltf4+5Cw0KRez9dhy4=;
+ b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxdxclw7dKjzCsEh+us2tyF31NvmHWVIX2edmt/l8P
+ ejuOP9uRykLgxgXg6yYIgvL9Hu/C0rVHhonnCyAmcPKBDKEgYtTACayx5GR4Z93XaL29Wu36yqU
+ vJq6H93+o3baOm1LvOH8y2ueBt85/YLhr8iy1ov9j2Z+vqW3dKa/0EvZlZ3Pc6zetIWJSR68sGD
+ TWxYA
 X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
  fpr=0497DEFB707526E13360C970DE4B936DD13A0100
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_031635_703242_D8BEB118 
-X-CRM114-Status: GOOD (  19.91  )
+X-CRM114-CacheID: sfid-20261216_031638_601766_E530F541 
+X-CRM114-Status: GOOD (  12.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,62 +125,44 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A recent Sashiko review [1] on this code revealed the following problem:
+Add capture stream to CPU_I2S_ENCODER making it able to handle both
+playback and capture streams. Captured data is formatted from
+"audin-formatter-i2s" widget, buffered from "audin-fifo" into an internal
+FIFO and then bulk transmitted into RAM when the FIFO is full.
 
-  If a user opens both streams so snd_soc_dai_active(dai) evaluates to 2,
-  and explicitly calls SNDRV_PCM_IOCTL_HW_FREE before closing them,
-  snd_soc_dai_active(dai) remains 2. This skips disabling the clock
-  divider.
-  When the streams are subsequently closed, the ALSA core skips invoking
-  hw_free again because the state was already changed to
-  SNDRV_PCM_STATE_OPEN. This would leave the clock divider permanently
-  enabled, potentially draining battery or blocking system suspend.
+As for the naming of the stream "I2S Encoder" is kept as base following
+the same pattern used for the playback stream and with the goal to minimize
+changes.
 
-This commit resolves this problem by using the 'clk_enabled' field of
-'struct gx_stream'. In particular when 'hw_free()' is called on a stream
-the code check what is the status of the other stream and then only if
-both are off the clock divider is disabled.
+Supported format for capture is currently limited to S16_LE because it's
+the only one that has been tested. According to the manual also S24_LE
+should be supported, but this is kept as follow-up.
 
-[1]: https://lore.kernel.org/all/20260917212019.4ECE61F00893@smtp.kernel.org/
-
+Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
 Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 ---
-This patch is unchanged since v4 because, as I mentioned in my reply [2],
-based on my understanding the race condition should not happen. In case
-I missed some corner case please let me know and I'll be glad to fix it.
+ sound/soc/meson/aiu.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-[2]: https://lore.kernel.org/all/d90324be-c43d-4d28-9f1a-e28e437031e8@baylibre.com/
----
- sound/soc/meson/aiu-encoder-i2s.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/sound/soc/meson/aiu-encoder-i2s.c b/sound/soc/meson/aiu-encoder-i2s.c
-index 58dce9f08c9d..70ea39c77b32 100644
---- a/sound/soc/meson/aiu-encoder-i2s.c
-+++ b/sound/soc/meson/aiu-encoder-i2s.c
-@@ -219,16 +219,14 @@ static int aiu_encoder_i2s_hw_free(struct snd_pcm_substream *substream,
- 				   struct snd_soc_dai *dai)
- {
- 	struct gx_stream *ts = snd_soc_dai_get_dma_data(dai, substream);
-+	struct gx_stream *other = snd_soc_dai_dma_data_get(dai, !substream->stream);
- 	struct snd_soc_component *component = dai->component;
- 
--	/*
--	 * If this is the last substream being closed then disable the i2s
--	 * clock divider.
--	 */
--	if (snd_soc_dai_active(dai) <= 1)
--		aiu_encoder_i2s_divider_enable(component, 0);
--
- 	if (ts->clk_enabled) {
-+		/* Disable the clk divider only if also the other stream is not using it */
-+		if (!other || !other->clk_enabled)
-+			aiu_encoder_i2s_divider_enable(component, false);
-+
- 		clk_disable_unprepare(ts->iface->mclk);
- 		ts->clk_enabled = false;
- 	}
+diff --git a/sound/soc/meson/aiu.c b/sound/soc/meson/aiu.c
+index cc890579487a..7be288cbdec6 100644
+--- a/sound/soc/meson/aiu.c
++++ b/sound/soc/meson/aiu.c
+@@ -153,6 +153,13 @@ static struct snd_soc_dai_driver aiu_cpu_dai_drv[] = {
+ 			.rates = SNDRV_PCM_RATE_8000_192000,
+ 			.formats = AIU_FORMATS,
+ 		},
++		.capture = {
++			.stream_name = "I2S Encoder Capture",
++			.channels_min = 2,
++			.channels_max = 2,
++			.rates = SNDRV_PCM_RATE_8000_192000,
++			.formats = SNDRV_PCM_FMTBIT_S16_LE,
++		},
+ 		.ops = &aiu_encoder_i2s_dai_ops,
+ 		.symmetric_rate = 1,
+ 	},
 
 -- 
 2.47.3
