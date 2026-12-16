@@ -2,70 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2AE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 14:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDA1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 14:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p7aypecw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1CNNcli
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fXg+XHGu;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=xrjmosj8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=hJqqTlR7DUf2R29u2D2/7KyF+7tmciyKHKW2xCappGk=; b=p7aypecw4UzI6q8d8hB8sNrp8e
-	NroZWhbA5MwmxcncUDrP3S9+ML4zwWYWwliRyAl34EfeS72lFpERv4S1iN65l3vIREFYsJx9D6SVZ
-	undzWUKVjAZRg4B61WEc4g86ThCyRYgKGeB3e37JuSRyeFpnJqs7sxaJUIBxKLylwFOUkXykIuy6I
-	gy9deqOPkOEibR7cW/3y5S1JGYFCPKaKSb/GiGKSFZ5bZK3icHT7pJp8xG30puih00h1HIq3GMw1h
-	YnO+K3HzFvJCx7aT5G/lzj679e1r1WcqY9iJTErffeMyMLQvdAFpHWWRB4/pIgnSYrllfPfV6dJno
-	ysUMenlQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=zaoQv16XB+Twgq/JAMEs6dHy9L4GWcZ7rC3L+YfI/6Q=; b=fXg+XHGub8e/Ic
+	f1UCUaUxe/ujOyyjxYk2qm2P4AZV9jVmi8TEtRW7ycz/BoHhBGGqxu1/yLfeozzR7kDaRy98+63cL
+	HHgz+4SwJ0w3xLEw2AXQBdJDQRnz5MUrSdacECQEDjlNoUJL6SvmEbT+th+JA+8R+TtQTvatXRurV
+	/Ks9pzh3NUBpwiruMxbUxycSX+nqgDM7R5mO9OviiZflg9lQIG5tqDceHWgo9j1Hl8U7MbxrNhKDP
+	u9ihVHAUCZDc3GSbSdqhfqyTjDtQGIlLPCyqxLWyxQVGiPK9RbDei1yMWyQEsj76qFh3h7cVKyBwE
+	xqsk5VCNqfCNLdn2qP+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdq4O-0000000E2Yz-1nGi;
-	Wed, 16 Dec 2026 14:33:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdq50-0000000E2gt-3Bpu;
+	Wed, 16 Dec 2026 14:34:07 +0000
+Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdq4M-0000000E2Ym-1YKK;
-	Wed, 16 Dec 2026 14:33:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5FA161E0B;
-	Wed, 16 Dec 2026 14:33:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E0C1F01567;
-	Wed, 16 Dec 2026 14:33:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431605;
-	bh=hJqqTlR7DUf2R29u2D2/7KyF+7tmciyKHKW2xCappGk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N1CNNclin9tSReHeESp/23/KzLe46IMq8CJ8MwYm8yisla/3pFXdcgn6xzUiKgVBP
-	 BXNFHFUVqiz9zmMx9PNB1uUhDkbimtSD2DgawYgoKoNMzRNRTpf1Q1zmEfmXc8Uk1W
-	 1c2IRPUua6d9C9taGte+u1fsx/pqwFWjjB5rmrUgX/ij4C8dtRAaIykRYzeKn3GwJd
-	 vgPbqwFuwgErlr3Bo9QeYhyp1La3nZrbAaI4G/UpvkQd3fgsYOPE9OiXCQItMsBDdV
-	 H3uhmxubWBEATq8YSRYK4SrT7a/R7SPnKoEPW641BAiBsUzA4dNzT20lWq0yrkJqK8
-	 IjPOrJHetSx9A==
-Date: Wed, 16 Dec 2026 14:33:20 +0000
-From: Simon Horman <horms@kernel.org>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, Ho Jie Feng <hjf3108@gmail.com>
-Subject: Re: [PATCH net v2 0/3] net: ethernet: mtk_eth_soc: fix PDMA transmit
- DMA bookkeeping
-Message-ID: <20261216143320.GG192805@horms.kernel.org>
-References: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+	id 1xdq4y-0000000E2gB-196n
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 14:34:05 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=zaoQv16XB+Twgq/JAMEs6dHy9L4GWcZ7rC3L+YfI/6Q=; t=1797431644; x=1798641244; 
+	b=xrjmosj8toPfglA0TR68RwxRv0TqCE1KZYbin3YSrp0cY9j5rEDHiMf7YUHYeefPVTLXYVDueKV
+	S00DpPrqfNgrrXx1yB+1+4+GozyLG/niVWEMyGJeUFVV8HxGOs95DKr/SYBbRgik7zEzrNOA3UkYM
+	YmD4B6oMdNC47mXUs8zdyefdg57t8W893AQ/MC2c5v/bn+e91WrqZSbTNlv93e6SN+j3e9l7ee+3R
+	ej3VJ3f2EhgeFIZzz+7gjlmdyLqMCX4ABjY+xPlpdA/WqT0/U3r8CzIg+BHLAccYwlUtn8c/QVf4T
+	eNfn++oImIizXhddNlIpB50unuKwKXIfoY/w==;
+Date: Wed, 16 Dec 2026 15:32:39 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Lee Jones <lee@kernel.org>
+Cc: Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, Frank Li
+ <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix
+ Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <20261216153239.4107a2ef@kemnade.info>
+In-Reply-To: <179681574315.43862.5332645907446183833@kernel.org>
+References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+	<179681574315.43862.5332645907446183833@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_063404_314559_C5C47824 
+X-CRM114-Status: UNSURE (   8.81  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,43 +76,31 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 03:31:29PM +0000, Gleb Pesin wrote:
-> PDMA packs two buffers in one TX descriptor and completes descriptors
-> one at a time. Keep the skb until its last descriptor completes, match
-> each unmap with its original mapping and clear the saved lengths on
-> completion. The mapping-error unwind in the first patch is shared with
-> QDMA.
-> 
-> The third patch resets the software TX completion index when allocating
-> a PDMA ring. This lets the poll loop reclaim buffers from slot zero
-> after the interface is reopened.
-> 
-> These issues were found by code inspection while developing the MT7620
-> port. The driver object builds on little-endian MIPS and arm64 with W=1
-> and KCFLAGS=-Werror. A host test using the driver's PDMA setup and poll
-> code with mocked hardware reproduced the stale cursor and verified the
-> reset. Hardware testing of this standalone series is pending.
-> 
-> OpenAI Codex assisted with analysis, preparation and validation.
-> 
-> ---
-> Changes in v2:
-> - Shorten the slot-zero DMA unmap calls in patch 1 to fit 80 columns.
-> - Add Ho Jie Feng's Reviewed-by to patches 1 and 2.
-> - Include my original PDMA completion-index reset as patch 3. Ho Jie
->   Feng carried it in RT3883 v1 and offered to drop it from his v2.
-> - Link to v1: https://patch.msgid.link/20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com
+On Tue, 15 Dec 2026 13:20:50 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-For the series:
+> --- checkpatch.pl (1 issue) ---
+> Line 497: WARNING: DT compatible string "awinic,aw99703" appears un-documented -- check ./Documentation/devicetree/bindings/
+> ----------------------------------
+> 
+hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
+end mess up with the parallel submission of two drivers for the same chip?
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+In general before doing anything else, do your review comments indicate that
+you are fine with having two separate drivers for AW99703/6? Looking at the
+diffstat for adding AW99703 support to the AW99706 deos not look like much
+similarity.
+No strong preference on my side. But I do not want to continue into a dead
+road.
 
+Regards,
+Andreas
 
