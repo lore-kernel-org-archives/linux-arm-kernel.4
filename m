@@ -2,85 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A174606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812AE606A322
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zadq6WWd;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=I/1EdLlN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lFHCTOnW;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Xza2onzG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MnxNF/5yfJgK3pFmar8QnobQk02iPAGrh5sri9tvhy0=; b=zadq6WWdRwOA73
-	tnUQ0dRU5S87wn/e8kyPJ+z8BmnejokpWzfXHKTqc8uF4dpWvQol4K1gpAcGPSOiBroeK1bk8syxM
-	Sr1+uFjfvlKz0Q7VDtJ/rzYgKT2cg3y7Uj0cPHbeweY6NN2i9SGNZFwaA38iCYVTG1YzFYUJ8+UiB
-	q3avFIT4keqk662yzLsK312sMoA2eYatPqBTN8EdBi1VehQUwftvIvehKi0xGcPRs0vURRGUgfA1P
-	FajyTxDS+atRF45e78Ttvc9P6Bn5hMtcrLqn6bMWxfdzkOPUcG8Lj1sM33dRwAG85hPk5aLmci9Oc
-	l+xEByzHUGtqEFUfjabA==;
+	List-Owner; bh=ql5OfhnNIZQQExU9WaPZqPLfAEC5gNxOF/lTTEpw2wc=; b=lFHCTOnWv1FcSV
+	50aeuLJBHGcTPv0pp2Jf96j6+3L6zjMTOSHzRr4d82K6SU1Xmyn8jKDQ5D4pfha+5DpFEBp2hMY6V
+	n3C9BzRmydOSaw/M3JiYFX2mItQ9sGjYLNjLMcUrp4jysFVgxuVNrcGSRcnowD02V7DRRoFYHsnmQ
+	gsE6CJPab3qFBp2nD2c+A6Db7ek9dKE7TxC9tqzrPxU/n0Dm1HjG36a7ahrL1oArZDL9Rec6YLesy
+	iO1WQhc5csMLK0HU7h1J5GrY5jYC/3iHv+uVNdUSfoKb2Vc4bdkPrC0nmRIbdYHO85ePosdCTc+8j
+	qieuv9eOY2yrVafM0g9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlpv-0000000DHpf-2sPX;
+	id 1xdlpv-0000000DHpC-1TUf;
 	Wed, 16 Dec 2026 10:02:15 +0000
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlps-0000000DHnZ-3F7E
+	id 1xdlpm-0000000DHk9-2XSF
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 10:02:14 +0000
-Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1330958f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 02:02:12 -0800 (PST)
+	Wed, 16 Dec 2026 10:02:07 +0000
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso15636135e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 02:02:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797415331; x=1798020131; darn=lists.infradead.org;
+        d=pereq.eu; s=google; t=1797415325; x=1798020125; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MnxNF/5yfJgK3pFmar8QnobQk02iPAGrh5sri9tvhy0=;
-        b=I/1EdLlNfLQGyk/15GdnpCoHZzB6x2Nq3xX1VTm18SdwP1m9p0ifnZ6eNVah6SPt52
-         r8SEfmGRB0k1t/flTXr4kNlNm/gOx8H+KChC3UPXg8YiUdmEzdoZF+ZxaKgPXE9By4hn
-         PrDW2JQ82OTiDSAiNGNHPvLOyO4GjCuxPr386f1DFcIBSSeCQo8ArPO2SJr2XjSN/QOb
-         y7l32gpmb/OhFa0/dYC2mGilB+y8AWeeCGt0d4GZgELLMiPPgDGMwBHWoXQCmye27Onc
-         5ieLLG9seFQ4kQz4Y0Dan85mTEId3A8jMTMwVWE+DXnCzjfnZOuO89ghsirLqpv31t9g
-         biXA==
+        bh=ql5OfhnNIZQQExU9WaPZqPLfAEC5gNxOF/lTTEpw2wc=;
+        b=Xza2onzGoe0KqfxAlraiJCkcFhb4Dd76BPVf0Uaqajr3qdfJZ5UWPF4ktKHsPiHPNC
+         fOwSEME4bwGKWA2dT2IAPBxM0CKQPWFWNkyE1Fohi27ZH2Sh/QFvPC8pPHZv5ChwuyZb
+         C0j7VPyeQg2QCLV0hqu/g8WWtZdKBZFHnthB4re/kc9ovZHRKRdK2HJvrNw+Qa2XC2xt
+         gdyKs2ePccEj75prTIGE8kfjN6PBn3MD5RKJfdnBl56cfZr2mPqZccVFrWuzDh1FVb8H
+         czFHHz73JJxWWltaU9i4qgjVpWKYL+a1iPAaDtG76cjeZGp4ryM/oQYp6TEXRTdzbpFV
+         9k0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797415331; x=1798020131;
+        d=1e100.net; s=20260707; t=1797415325; x=1798020125;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MnxNF/5yfJgK3pFmar8QnobQk02iPAGrh5sri9tvhy0=;
-        b=fPg7RxAR3uejO0dmwvjEJQcdlWDsXIoZpXIxs1xz/byL1lVuRYDICpNk8Gopw6zico
-         dkrEokSiBcJBg1/LrLPPVnjtCBHEZUbM3SpR9bp5w13nbqWMHPSv7LRs9AWjo+uXwoOi
-         roOUkJBSLI6Q8G1LQzlZUV0oToWBtb1ZNZM3Gz4K3CRqeZbkrjtab7Vho9T2UVvwLRvQ
-         WQAeKNynNA9BaEg19Zl6WBuRh/5YXCPm9g8ljnQhIdxIc7sjKkqVXWYPOUZcVMaCpJRf
-         spU/CUSMjnKgsiAdEW5w9AqeoZ+MS8SDD8ByOg45rruLyQs09Q+lfS50Nf7kDObfdlPa
-         GvoQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8AkzUCRRS7cvc0ByBDZ2SeCtw8NxzD4lyWLwBz6oYSSNExLQX6e5qD2N9pG7YpJIkWMWg5QAUKwynYmfQT5bZ@lists.infradead.org
-X-Gm-Message-State: AB4q+uFR7lI+EQFjSZFF3VNTqAWJtXOqcFf3Qo7ryMTzs7jBfpGsN2CP
-	2DWVOYTUX+1fTpQXLEQoSy3Qf21JqfPDzZxSe39rc1fHkQWuUGimccdvR8AXnBKU3pg=
-X-Gm-Gg: AZFdTZcJbLMByrKXpOrGUGIMNpnDQ1LUIepv2b8IzMVcSQb4n4BMo7ha9XLAMvCJTyW
-	Gviu434q3I/+eT+JuyjaPg2A43ZFMQM3tHZskXLy1xM4nZe8Ff9zSd+SVEA5qqN/0HRWQ2S5Lw/
-	jqD41pkE7frQlzKk468jPsPucnQotFrQFYEroRjGqQQlixDMTZv3IaL8Q2cZYtTTdYHuSkYRbwZ
-	wwB3hrzWR2/EZKefhz0IAGa1QnfnuYmCPu8b8DVsXKK9GKuUAAH2VBrS4kNOj8NaN49jGNkfZcY
-	NsElq+Ld3IO0IvLc30NFT7lgcDmz4TiStLC6xaulnId/zzse15oWF1s+Rg/olK/7iVJX7s6t/VO
-	H/05Qco2Dy9dARvq7k5M1h22Ra4xko0yhPvDtP8hkH/nfSg/07427ClSSFoyzHVxWShJQYTTVMW
-	C3kUoZt+jKcywkqc0ZiZs0QmPEne/aseG0QEpKV7qCqGY9i6ShWuVpfUBE9D1A/v4b8HVMCTVsx
-	RvNPlNIFDBmBcOjWlcr5U0Rkwzry23ZwhcbWsKxT0HNBI0hoS8Oh6E2+uiUNWuqmVEfqkCde0PR
-	g3sDydTp6fKqTNf61zJRdpaZFX4leBCTZYokClU22g==
-X-Received: by 2002:a5d:6f0b:0:b0:48d:facb:5937 with SMTP id ffacd0b85a97d-4ea7a886af6mr2637865f8f.7.1797415330593;
-        Wed, 16 Dec 2026 02:02:10 -0800 (PST)
+        bh=ql5OfhnNIZQQExU9WaPZqPLfAEC5gNxOF/lTTEpw2wc=;
+        b=vgo3w5szAr9H6DcdlsSSOFdKs1BK3efO0fT+plNYhP9SDmU7543FJsvHjD7WjelUyx
+         qKLP7JYgs3paf0Znln/JbzIPAWhr1E1PKsBo+lgLRSQvXir1p50SERZZPa9QIHX+slWY
+         ++/qcmZnlAzYicREppk/l9yOiYH5uGxmCBfxU5IP0Av5lpV32O8zCKoDFE1XHQFeVh2H
+         l7z051daynjK7muEnhMu2LyjsWJieiKeAG5efnq/2lHCqtIof4FU+K3gIb7Z5QuHhxQI
+         xNdFtRYNFAd4qCO8y12DK7nqBcH+EnkqSnZw3eHVIqZ+O6SZ6Xb6ty7qSLMdu0OMYDDk
+         NcdA==
+X-Forwarded-Encrypted: i=1; AL+hErE+7W7E11VmOUvnYYAcG3bHhmr+/qidSQCxsuEGgnE42QUTNrrXlUFRfbdVptp+4+qnTFmIoRSo2rk5UuemabQ1@lists.infradead.org
+X-Gm-Message-State: AB4q+uFIHo5azPQsIqsUnKCyWklx23HKeFzKbhoL2Kb1GUvh2Nv5iJCb
+	EMPtiWNFyiAEnkAQlnA3jZcE3MNjb8j6yN/tukjB2Uxw+BGumB5ayliQTIthBsrOxNg=
+X-Gm-Gg: AZFdTZfmCTA6A2hpxlxJPHz5OINd5W9lm90ZiVpp9r/K+4HnMdXGjDHsG9QvvOg+DH0
+	8OvFg0Ffi67S4a9M4PYo3vCiz0RVTJpXdkneBUPEaJewOZ0a3DJm5/AwrVJ0ezuAoVDxRmIC9Vh
+	MCX4hw2jBHbpJ+k5fIc1ppzujkjZDADJSRx/jLrqtUccI0WJCq4wKcltSODysAc6p7J5QshDOJ2
+	KHs4YMjxKGKI0I52cXlTlWsC7unSOfZ2XYoL/9Ubs1VriWjEUmjBqqeerISxpiDSJjoMe5uh51u
+	BFQeyWVBjjR/4r7q+7mUmR3YFGQ7v6X9EvdDUi6blTkoUTaqyE9fY+jTPp61ilHbDOZYbXEDIbm
+	ByJ50YbxFg+MXH0pklKdyIFxN3/Zxn1gOIc4oGTLjmGK6oBupQoHxyrn5xDZInTXnNyjcxnoE8V
+	8QHdjPdzCSaIkNCGA4lkEnRAqGzsEsHZyUFCDWcSnG409Y2C1K/x2BL9SEibutYsRTpdmeVNCRe
+	c5rx6tg1QDnsXtZ5q0faXXnlusdkRxmeEKmdrWMxw5APoeb28JUoUy1vDGyyL58eVLQev+DAqZJ
+	DhSLM90hL8DaU6APm1UvvckksQw/n98hBt3gPeaypg==
+X-Received: by 2002:a05:600c:8b55:b0:4bd:87f3:b2c9 with SMTP id 5b1f17b1804b1-4bd93a096e3mr32778285e9.3.1797415324291;
+        Wed, 16 Dec 2026 02:02:04 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb38a70583sm440023f8f.15.2026.12.16.02.02.09
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm178452785e9.4.2026.12.16.02.02.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:02:10 -0800 (PST)
+        Wed, 16 Dec 2026 02:02:03 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Wed, 16 Dec 2026 13:01:29 +0300
-Subject: [PATCH v2 3/4] KVM: arm64: vgic-v2: Fix __is_be() for EL0 accesses
+Date: Wed, 16 Dec 2026 13:01:27 +0300
+Subject: [PATCH v2 1/4] KVM: arm64: vgic: Set the GIC addresses to
+ VGIC_ADDR_UNDEF at VM creation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-vgic-v2-proxy-v2-3-2f9b7b54a699@pereq.eu>
+Message-Id: <20261216-vgic-v2-proxy-v2-1-2f9b7b54a699@pereq.eu>
 References: <20261216-vgic-v2-proxy-v2-0-2f9b7b54a699@pereq.eu>
 In-Reply-To: <20261216-vgic-v2-proxy-v2-0-2f9b7b54a699@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -93,11 +94,11 @@ To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
 Cc: Karthik Bhargavan <karthik@pereq.eu>, 
  =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
  linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- Dan Carpenter <dan@pereq.eu>
+ Dan Carpenter <dan@pereq.eu>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_020212_887759_C5C93BA8 
-X-CRM114-Status: GOOD (  11.80  )
+X-CRM114-CacheID: sfid-20261216_020206_664649_2AEBC3F6 
+X-CRM114-Status: GOOD (  16.76  )
 X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,49 +118,72 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is similar to commit 69adec18e94f ("KVM: arm64: Fix reporting of
-endianess when the access originates at EL0"), where the endianness of
-EL1 and EL0 are different.  The SCTLR_ELx_EE bit is the endianness for
-EL1 and SCTLR_EL1_E0E is the endianness for EL0.  0 means little endian
-and 1 means big.  The __is_be() function assumes that we are in EL1 but
-we could be in EL0.
+Currently, the vgic base addresses are only set to VGIC_ADDR_UNDEF in
+kvm_vgic_create().  So, in a VM without an in-kernel vgic the
+->vgic_cpu_base address stays at zero which is a valid address.  QEMU
+puts its flash starting at address zero.
 
-It is very hard to trigger this bug.  You first have to have a GICv2
-host whose GICV region isn't page aligned which means KVM doesn't map
-GICV into the guest.  Then the guest kernel has to map its GIC CPU
-interface into userspace.  Finally, EL0 and EL1 have to use different
-endianness.
+To trigger this bug, set up a GICv2 host whose GICV region isn't page
+aligned.  For example, a 64K-page host booted with ACPI.  This host will
+print this at boot:
 
-Test SCTLR_EL1_E0E for EL0 accesses in __is_be().
+   kvm [1]: GICV region size/alignment is unsafe, using trapping (reduced performance)
+
+Then, boot a VM without a vgic such as QEMU with "kernel-irqchip=off".
+
+Here is where the second half comes into play.  The
+__vgic_v2_perform_cpuif_access() function checks:
+
+arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c
+    49          /* If not for GICV, move on */
+    50          if (fault_ipa <  vgic->vgic_cpu_base ||
+    51              fault_ipa >= (vgic->vgic_cpu_base + KVM_VGIC_V2_CPU_SIZE))
+    52                  return 0;
+
+The ->vgic_cpu_base is zero and KVM_VGIC_V2_CPU_SIZE is 8k.  (Although
+the second page can't be accessed).  So the vgic-v2-cpuif-proxy will
+try to emulate 32-bit reads and writes to the first 4k.  These accesses
+should go to QEMU's flash but will instead go to the host's GICV.
+(Instruction fetches work so the firmware can still execute from that
+page, only reads and writes are affected.)
+
+Reading from the host's GICV is a small information leak.  It exposes
+the GICV state left by the previous VM to run on that CPU.
+
+Fix this by setting dist->vgic_dist_base and dist->vgic_cpu_base to
+VGIC_ADDR_UNDEF in kvm_vgic_early_init().  This ensures that the
+"if (fault_ipa < vgic->vgic_cpu_base)" test in
+__vgic_v2_perform_cpuif_access() returns early.
 
 Fixes: bf8feb39642b ("arm64: KVM: vgic-v2: Add GICV access from HYP")
+Cc: stable@vger.kernel.org
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
-v2: new patch
----
- arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+v2: New patch.
 
-diff --git a/arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c b/arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c
-index fe931c6b8817..bfa593174f23 100644
---- a/arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c
-+++ b/arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c
-@@ -17,10 +17,14 @@
+Sashiko complained that ->vgic_cpu_base shares a union with the GICv3
+rd_regions list, but that's fine.  It's a list head and it needs to
+be initialized before it can be used.  Whether it's set to zero at the
+start or all ones, doesn't make a difference.  The INIT_LIST_HEAD()
+happens in kvm_vgic_create() for a GICv3 vgic and nothing uses it before
+that.
+---
+ arch/arm64/kvm/vgic/vgic-init.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
+index 7050e274b742..85b9347b44ff 100644
+--- a/arch/arm64/kvm/vgic/vgic-init.c
++++ b/arch/arm64/kvm/vgic/vgic-init.c
+@@ -54,6 +54,8 @@ void kvm_vgic_early_init(struct kvm *kvm)
+ 	struct vgic_dist *dist = &kvm->arch.vgic;
  
- static bool __is_be(struct kvm_vcpu *vcpu)
- {
-+	u64 bit;
-+
- 	if (vcpu_mode_is_32bit(vcpu))
- 		return !!(read_sysreg_el2(SYS_SPSR) & PSR_AA32_E_BIT);
- 
--	return !!(read_sysreg_el1(SYS_SCTLR) & SCTLR_ELx_EE);
-+	bit = vcpu_mode_priv(vcpu) ? SCTLR_ELx_EE : SCTLR_EL1_E0E;
-+
-+	return !!(read_sysreg_el1(SYS_SCTLR) & bit);
+ 	xa_init_flags(&dist->lpi_xa, XA_FLAGS_LOCK_IRQ);
++	dist->vgic_dist_base = VGIC_ADDR_UNDEF;
++	dist->vgic_cpu_base = VGIC_ADDR_UNDEF;
  }
  
- /*
+ /* CREATION */
 
 -- 
 2.53.0
