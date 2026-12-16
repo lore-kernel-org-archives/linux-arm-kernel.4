@@ -2,60 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A15606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 12:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEB3606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 12:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OZvLksQ+;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QASuKNS7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V6EOKDbR;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=KuZkXnLV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XPF+7UKqaHUqEGiE+rSuYyQEckBQr774e5GXfOk8zHA=; b=OZvLksQ+r9XwQSvC+XtZv5yLeX
-	l+2CSxO8PoiINGR0o7FDe8WhjLVRXV/jJ6IkA8WBcg+lXLiziSmNG4HH7H+iALLIzK8NRrsqstbBY
-	w1BW3IbuP1tU6frwb71z/WWct8bNqo6M/UDIQJDY/XVvo/dQm4K1O1t4PbV4YHvlFrySBxMGWFZWI
-	sRZLiM9wh8umQj5yaeROW5q/n/v43CBth7piXt8h8YXY4UJxfuuNgnl0eh8mo0c52tm8kALdrKkAn
-	0062HCAY/RVN+SuA+UCYmZn66bzWf/F7KkjXsipSe4hozAylQFX/Amz1hfyyK17Yv8jDZZVUJjNP2
-	6jHg7uyw==;
+	bh=1BYufvAVoT8cahkcDHpXV83DD4YZyKG/4cf3Nx9n7Gk=; b=V6EOKDbRe7KnAPU2LCWFgwiRdT
+	DV6bJ+3xB975PkXXU/ubjkyUpFusYdJZfiRX56yQ9ezaeqgav7p0HYUI3V6oqkBI2cKl8obgRrKPh
+	i5tek5CXDkuHOyhk21I44VhNYOlhgNZXLilu2j+V5uUr/J/D33fOghRgumkTm0PiHjvkEqKnqRMNB
+	moTXJYVoZ9BvB5ui6PlLmZnZyTKbcwy9CX29QHbQsoOBEwxDMZvPRhOrCUgCYYvCfaypxoZUMuZFJ
+	Ua3oak+OMH+dVBeCeiNSuH7hOsimfOnuB5zWjn9gMpqNgy4lyYGSzn7DnRhGd9ypR1jTvwRcJ9DQ+
+	H74at2NQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnnw-0000000DfGg-1WAr;
-	Wed, 16 Dec 2026 12:08:20 +0000
-Received: from esa.microchip.iphmx.com ([68.232.153.233])
+	id 1xdno2-0000000DfIr-1vaF;
+	Wed, 16 Dec 2026 12:08:26 +0000
+Received: from esa.microchip.iphmx.com ([68.232.154.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnnt-0000000DfFk-34OP
+	id 1xdnnw-0000000DfGp-3iU5
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 12:08:19 +0000
+	Wed, 16 Dec 2026 12:08:22 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797422897; x=1828958897;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=KSUvaNv3SvNY2m5fwL6k7+ry3mXzA2gZlbga1MF1Ai8=;
-  b=QASuKNS7f76zdsaiS85/OZLyiv/6nHJ0qp3GBXfAbB64hiWpa73zeTzK
-   MxDEHRl3uFdnN14AmQtxyDWSiHo7P0w2Q5shFWcbFTQQBY6Rtuyu8SxUv
-   HEbssLVahhaY2JX7uA95WJEi9eEa4/O1jF7fjhC0szFH6dj6HpT4saDdu
-   puWmg9Q/3kDs1Z8dv1sxwn67MvXESmiLfP5c+Vj6CwnhAHT8tN85P/Hqq
-   yjO+5OJG0UkRoxW01+xTFBBg9nloBDkOOT0W7OlvPifunx3BguHOfHSSA
-   lRb57JZcXrxNPfBvRDUmB/9dhzaaTW02vnXcKm60ep3QrbcpsLh+aO0Eg
+  t=1797422900; x=1828958900;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=dnRXAdTR+RlpQyXKR7uc8BvgL0W0fEej+Sd2hxAmBc0=;
+  b=KuZkXnLVlcyZ2vRC8Bw75KfVkV5bFgdAmPAil/z6d3QTx6UVdkYrT5dJ
+   5Lp/KGotmW7Vx+z3vA8Vq0hg5GQLSzrTQn7+LnJm8DXZy6qHghUNER0Il
+   B7cXgY1s6T6jjQjpw7xhVfJeQq/7Fo0Vo4+oaFGvO9wSVrLRFzuAOwAxs
+   sjc5JzqQ0StI0BznLaa/GmVb+COl5YPeoAFUW6F258KbMi4ql8JroNhh2
+   vuyH1CS15lGMUWg/GgrFUnzNqqUkaRtZcsXPYuJgBlzpgBCVFy63UvFzU
+   nMU31fUz99gn4kFW5BrClySCceH4NY6WsWBmwKDkiWjM7TWggbK6ANp7O
    g==;
-X-CSE-ConnectionGUID: RviBLkgyTb+geK26e6Pn+A==
-X-CSE-MsgGUID: SLT+w9eKQTe3HTtC54krEQ==
+X-CSE-ConnectionGUID: cZ4PLRasT1mmLAkQ0P4VfA==
+X-CSE-MsgGUID: +Bp8s7FoSkKVbzEr4jk39g==
 X-IronPort-AV: E=Sophos;i="6.29,107,1794898800"; 
-   d="scan'208";a="299406535"
+   d="scan'208";a="68194905"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:08:16 -0700
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:08:20 -0700
 Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 16 Dec 2026 05:08:15 -0700
+ 15.2.2562.57; Wed, 16 Dec 2026 05:08:19 -0700
 Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
  chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 16 Dec 2026 05:08:12 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 16 Dec 2026 05:08:16 -0700
 From: Varshini Rajendran <varshini.rajendran@microchip.com>
 To: Jonathan Cameron <jic23@kernel.org>
 CC: Varshini Rajendran <varshini.rajendran@microchip.com>, Eugen Hristev
@@ -65,18 +65,19 @@ CC: Varshini Rajendran <varshini.rajendran@microchip.com>, Eugen Hristev
  Belloni" <alexandre.belloni@bootlin.com>, Claudiu Beznea
 	<claudiu.beznea@tuxon.dev>, <linux-iio@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH 0/2] iio: adc: at91-sama5d2_adc: buffer fixes for sama7 devices
-Date: Wed, 16 Dec 2026 17:38:04 +0530
-Message-ID: <20261216120806.1636329-1-varshini.rajendran@microchip.com>
+Subject: [PATCH 1/2] iio: adc: at91-sama5d2_adc: skip the touch mask for unsupported devices
+Date: Wed, 16 Dec 2026 17:38:05 +0530
+Message-ID: <20261216120806.1636329-2-varshini.rajendran@microchip.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216120806.1636329-1-varshini.rajendran@microchip.com>
+References: <20261216120806.1636329-1-varshini.rajendran@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_040817_992037_DCBC2D4A 
-X-CRM114-Status: UNSURE (   8.37  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261216_040820_966967_C7320077 
+X-CRM114-Status: GOOD (  16.59  )
 X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,38 +89,100 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series includes several fixes listed below for the IIO device -
-AT91 ADC. This is a series generated as a follow up for the discussion
-in the mail chain [1].
+The SAMA7G5 and SAMA7D65 ADCs have no resistive touchscreen interface
+(no TSMR, XPOSR, YPOSR or PRESSR registers), so their platform data
+leaves touch_chan_x/y/p at 0. Probe still sets those indices in
+touch_st.channels_bitmask, which puts bit 0 there, and the driver then
+treats buffered capture of channel 0 as touchscreen use:
 
-- Remove Touch mask activation for unsupported devices
-- Remove temperature for buffer capture
-- Fix the corresponding xlate to get channel number for temperature
-  channel
+- channel 0 alone: at91_adc_current_chan_is_touch() returns true, the
+  buffer takes the touchscreen path and at91_adc_configure_touch() writes
+  the touchscreen settings to layout->TSMR, which is not defined for these
+  SoCs and so is offset 0x00, the control register CR. No data is
+  delivered.
+- channel 0 with any other channel: at91_adc_update_scan_mode() rejects
+  the mix of "touch" and regular channels with -EINVAL.
 
+The same happens whenever the lower max_index + 1 bits of the scan mask
+are empty, e.g. for the temperature channel (scan index 31) with the
+timestamp.
 
-[1] https://lore.kernel.org/lkml/b9f6771b-17ad-4e0c-b7bd-ea8d2d475932@microchip.com/
+Add a touch_supported flag, set it for SAMA5D2, and disable for
+unsupported devices - SAMA7G5 and SAMA7D65.
 
+Fixes: 840bf6cb983f ("iio: adc: at91-sama5d2_adc: add support for sama7g5 device")
+Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
+---
+ drivers/iio/adc/at91-sama5d2_adc.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Varshini Rajendran (2):
-  iio: adc: at91-sama5d2_adc: skip the touch mask for unsupported
-    devices
-  iio: adc: at91-sama5d2_adc: do not expose the temperature channel to
-    buffers
-
- drivers/iio/adc/at91-sama5d2_adc.c | 36 ++++++++++++++++++++++++------
- 1 file changed, 29 insertions(+), 7 deletions(-)
-
-
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
+index 78081cbfde5e..c4a99e008479 100644
+--- a/drivers/iio/adc/at91-sama5d2_adc.c
++++ b/drivers/iio/adc/at91-sama5d2_adc.c
+@@ -453,6 +453,7 @@ static const struct at91_adc_reg_layout sama7g5_layout = {
+  * @touch_chan_x:	index of the touchscreen X channel
+  * @touch_chan_y:	index of the touchscreen Y channel
+  * @touch_chan_p:	index of the touchscreen P channel
++ * @touch_supported:	the ADC has a resistive touchscreen interface
+  * @max_channels:	number of total channels
+  * @max_index:		highest channel index (highest index may be higher
+  *			than the total channel number)
+@@ -471,6 +472,7 @@ struct at91_adc_platform {
+ 	unsigned int				touch_chan_x;
+ 	unsigned int				touch_chan_y;
+ 	unsigned int				touch_chan_p;
++	bool					touch_supported;
+ 	unsigned int				max_channels;
+ 	unsigned int				max_index;
+ 	unsigned int				hw_trig_cnt;
+@@ -711,6 +713,7 @@ static const struct at91_adc_platform sama5d2_platform = {
+ 	.touch_chan_y = AT91_SAMA5D2_TOUCH_Y_CHAN_IDX,
+ #define AT91_SAMA5D2_TOUCH_P_CHAN_IDX	(AT91_SAMA5D2_TOUCH_Y_CHAN_IDX + 1)
+ 	.touch_chan_p = AT91_SAMA5D2_TOUCH_P_CHAN_IDX,
++	.touch_supported = true,
+ #define AT91_SAMA5D2_MAX_CHAN_IDX	AT91_SAMA5D2_TOUCH_P_CHAN_IDX
+ 	.max_channels = ARRAY_SIZE(at91_sama5d2_adc_channels),
+ 	.max_index = AT91_SAMA5D2_MAX_CHAN_IDX,
+@@ -1280,6 +1283,9 @@ static bool at91_adc_current_chan_is_touch(struct iio_dev *indio_dev)
+ {
+ 	struct at91_adc_state *st = iio_priv(indio_dev);
+ 
++	if (!st->soc_info.platform->touch_supported)
++		return false;
++
+ 	return !!bitmap_subset(indio_dev->active_scan_mask,
+ 			       &st->touch_st.channels_bitmask,
+ 			       st->soc_info.platform->max_index + 1);
+@@ -2327,12 +2333,14 @@ static int at91_adc_probe(struct platform_device *pdev)
+ 	indio_dev->channels = *st->soc_info.platform->adc_channels;
+ 	indio_dev->num_channels = num_channels;
+ 
+-	bitmap_set(&st->touch_st.channels_bitmask,
+-		   st->soc_info.platform->touch_chan_x, 1);
+-	bitmap_set(&st->touch_st.channels_bitmask,
+-		   st->soc_info.platform->touch_chan_y, 1);
+-	bitmap_set(&st->touch_st.channels_bitmask,
+-		   st->soc_info.platform->touch_chan_p, 1);
++	if (st->soc_info.platform->touch_supported) {
++		bitmap_set(&st->touch_st.channels_bitmask,
++			   st->soc_info.platform->touch_chan_x, 1);
++		bitmap_set(&st->touch_st.channels_bitmask,
++			   st->soc_info.platform->touch_chan_y, 1);
++		bitmap_set(&st->touch_st.channels_bitmask,
++			   st->soc_info.platform->touch_chan_p, 1);
++	}
+ 
+ 	st->oversampling_ratio = 1;
+ 
 -- 
 2.43.0
 
