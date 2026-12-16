@@ -2,96 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81393606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:10:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7959606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:11:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VgMwBgtW;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBREDrJh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0L3yoY2E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vhG7SY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=; b=VgMwBgtWPNl/YVoN0bVkmuJzBM
-	XqCDtClwI0sMML+Ol3Kc7R408V8L4ThkYyq8qsMkjbQQ+9kuHVDe0aLOasp8utGliW8NnykrRO/Fn
-	ihkwIHpVvhvo0ZphUA8byvkFeK1sMrgA6FSgWYWo8NSxrDcgyFDfkfe6zGKDIsjZZyjnvt+z4+fJV
-	sK2wBv1D4BGLOOQg3b9CXj/UzdnDbcOdV8O3m/lT3BGzZMTjLhVsDSRxFeFlFAjAgGsEFsC96FDbl
-	FdryHUCmnQ4GOO968BMRJtxM2rvyxG+c0waq1zLlbj2bg4eIJDsBSUCJHSrqMhGzzFjPP/LrMZxpo
-	s+8iMtkg==;
+	bh=KjMUK32sH8FLfSzVcmjH57glqO616usCVzEXVNVsDUc=; b=0L3yoY2EmeFF8CoudWAESK4yS7
+	s3TdRCWeD3H/We6Fl2xEI+wDxICv3IMyylaEesX8oyqkf/k2h7/goIc3GEn6dVZvJ6EqL5nrlnPBy
+	Hg+awpl6uP5GNLNqCOij5vNh3IE112wj2ZFBIeSjkX24Cii6ghux/SW1yWaCT3Uj9Xe2XZUWBmkuJ
+	rIbh0P92eqMCF6qe6uQIkQM9AgIMpDlWtkqhjMk1KhcCHNCH1yW4OfkJsjrbzx0nO9HcPxFs1lWps
+	EkX0wtjDE+3ciJhTGTvOZQb/kuIIKUOVO4DiNMBKluOvZJc2fF/29swUpWb/WRAnZypQjkeYIPpDW
+	jR/uJiqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsWN-0000000EaW7-1xod;
-	Wed, 16 Dec 2026 17:10:31 +0000
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+	id 1xdsWu-0000000EaiI-0AiR;
+	Wed, 16 Dec 2026 17:11:04 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsWK-0000000EaUT-3OSX
+	id 1xdsWs-0000000Eahe-0zrs
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 17:10:30 +0000
-Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-389abda70cbso3579021eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 09:10:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797441027; x=1798045827; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
-        b=nBREDrJhq0ZHE2LlhlKhPJjS5pRfCQUMhCiCpz31WrKS17+78kJ/r5qx0VLklcLw59
-         ZyDHihVbUWgo+zuoCnCApoYKFjgXtp3EtT4tbbOeuFkQxUkA7Zft1kspng/XmLXg2eyY
-         qSbV9n86XZkr8skiW6+iT+lMRtYgTHhh5pn15oxx0wPIWxw4APjeXO3l0+TT9lvahBhO
-         lGQcQ5JL//TI7qd1f0V4CxpcN7T0TiOu8Sc5L7tEWxk/vH8vW2VYK5Va9MxxxTtt5B8V
-         T84Bsqxe9Wd3IdCBhydeXANYFz7luGmi6QnW7wH4uRJs6X9s+ODil+cXb1J0I7vU0xdJ
-         JO/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441027; x=1798045827;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
-        b=mLgZkCN7mSEzKXeubKdXy/VIBJyefr0jcMF3cMZ2QK147BKmdP/T/4wGpMcuvDX1aJ
-         byoAcwctuaI1epWmjF2yTUvOtn1PcoPTSUifOAAseF1JElKUt/eIzubGcuCflRa2up3t
-         23IpQZygsJQr4sRDcWBhkO4kR1iEnXqCA6Org+5db6rDuReEiL+hMJMeB4R2pEqe2+33
-         rYDE4DiPCtpLumOXLWu0RgPopiRjLKlwQ6BUgo0O0GnctbraiYt8BIzFbzAGTsHXudUR
-         xBqWckF3d0tWDIVuJUmvDa8FbUtI5b7hVaJLUO0x+wCa2hg+ffhchTpk8BKpAknbh7uh
-         iMtQ==
-X-Forwarded-Encrypted: i=1; AL+hErHukfo4RcLDqe8ohXbrBS7HV8lWLHr3TEgs5V8hepykuQhZrOxCE5/61hdfXnWG+Ee8b4dNwo57ykomaA1/InBK@lists.infradead.org
-X-Gm-Message-State: AB4q+uFNyT4gUAlCRFIwJtCBFuujw8f8Ju6iQpoBd27sJUL0PqOgxI3C
-	elYXJRp4brMyryZfSeKt5RbgFv8gCeLqv8CMNc/LujMA0djATohEFZU=
-X-Gm-Gg: AZFdTZd+grjOSPki6Yj/zW6j4gR9wrLqx8B/FKS/QtwOWznefSFDAZSGHGk6YVwIrCJ
-	ORANprNiWmWQKDYJ0n1F5vx31+Fnjiuxi/1n02+PiLzezETEK7eidc90X95tJmaZThR0TQUznhS
-	miGUXOMN1f7+qyiulTsSqQNumZUEaG+3G+7M99p8lAuO2sgD8UKDxiENmFQuckITMPpG8ELlY7p
-	+etaaXcgTDJHygLjSvdWrmWQ07NE31Q6qK48SbSr4PT/wiQasYFsaBOFPuAXTHbDBapbQJWTxmh
-	EaSEcY/U8JGpK7Q66Pk9p7CFFr62ONvnvmQgYq7yBEiU3pXLpJoJASamQCO2gRfZSnKeyFgo6I1
-	Ri/0/PpkwyC8Y0tXvi+RMM+sfE4WH+fJS3CB3VY6szfVVVqfdiluW2urJHNrAWYvfz2CFDiSW85
-	Pk4A8k04hLZQAOgk3O3ZlgeRZRLkcYlz2puC/VRtFDEOPBLNwlLLiTKvr0WcEq3MpP0aoYmU2nd
-	VSMW3kBd3j+O7TJfHoEMoqScgwviLOj8m7WPWBCSLkrgfwLnPtParFmRqzh+SOWmeXQDFgluyCb
-	Ey71kJBdY2rPozlJ1m1IQLWwM1xdKZBlPc6vkH+lpTgbbIi1il3DljKPy9LU8Hd87/kN/EEwH1s
-	xLcPcUiQM8RNXLdkqq2GREa0b8o4eFvfiLII=
-X-Received: by 2002:a05:7301:9c84:b0:387:2e08:8085 with SMTP id 5a478bee46e88-38a54356fccmr4323911eec.31.1797441027145;
-        Wed, 16 Dec 2026 09:10:27 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a66bd1sm13703597eec.26.2026.12.16.09.10.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 09:10:26 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Nishanth Menon <nm@ti.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Wed, 16 Dec 2026 17:11:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 40C1962E96;
+	Wed, 16 Dec 2026 17:11:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733F01F01562;
+	Wed, 16 Dec 2026 17:10:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797441061;
+	bh=KjMUK32sH8FLfSzVcmjH57glqO616usCVzEXVNVsDUc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=B8vhG7SYgjZtM2kkhVuZ6r7glZWy3NhRkQqLfpNzEZKfPXOhCvUQyWUqu4ZvWgm6q
+	 4dO5PhW1k1xs6AEGYhy4HESRjCT/xPim6dYsr7IlTfMJSzapBbtFcsy3Zk9IkjtYkL
+	 yYBCiQAc2PpLLgvn6+SlAzjq2BQCzOUZrs65Zj3k9B7jPApK/MUm0b3OYnkSyX/l3Z
+	 sfJI+Yonl5OsmBzpmQmFcKOfye7c5bDmuYboaBy+ERaOGjJGE+y4VAuEAyi1Xom/17
+	 U90MXY2ISu4gDI4Hn0IT5WnQYSEygSiV0qiHw00frci+eLAcNZ+pqKYVpPlnHoRAQx
+	 pkmtEV+P1XCBg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] soc: ti: pm33xx: Fix nvmem reference leak on every suspend
-Date: Thu, 17 Dec 2026 01:10:20 +0800
-Message-ID: <rc-300c-20261202-vc-291-a46a1ec08f4f@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+Date: Wed, 16 Dec 2026 22:40:43 +0530
+Message-ID: <yq5a7bh9jgmk.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_091028_944014_1823140F 
-X-CRM114-Status: GOOD (  16.69  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,95 +109,75 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-am33xx_pm_end() calls devm_nvmem_device_get() on the RTC class device
-(&omap_rtc->dev) on every suspend attempt, am33xx_pm_begin() does the
-same for suspend-to-RAM with off-mode enabled, and am33xx_pm_rtc_setup()
-does it once per probe. Each call takes a reference on the nvmem device
-and on the rtc-omap module and adds a devres entry to the RTC device,
-which pm33xx does not own, and nothing in pm33xx puts them. They are
-only dropped when the RTC device is deleted, so every system suspend,
-which root or a user allowed to suspend can repeat, adds one more set
-until rtc-omap is unbound.
+Dave Hansen <dave.hansen@intel.com> writes:
 
-Use nvmem_device_get() instead and put the nvmem device after the last
-access to the scratch registers in each function. A failed lookup takes
-no reference, so the error paths are unchanged.
+> On 12/16/26 00:35, Aneesh Kumar K.V wrote:
+>> Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+>> zeroing guarantee and using that for CoCo private-to-shared conversion?
+>
+> Aneesh, something is wrong here. I think it's because this series is too
+> big and trying to do too many things at once. It's at v12 and on its way
+> to v120.
+>
+> This zeroing stuff should be its own series.
+>
+> When you do that, it would be nice to have a single, coherent list of
+> all the implementations you're trying to cover plus their required and
+> desired zeroing rules.
+>
+> I do agree with Boris that the current implementation seems to conflate
+> the memory allocation *user* need for memory zeroing with the platform need.
+>
+> Also, I suspect this is trying to prematurely optimize things that don't
+> particularly need optimization. In the TDX world, for instance,
+> converting a page is a really heavy-duty operation. It's
+> slooooooooooooow. If the page was cleared twice, nobody would notice or
+> care.
+>
+> A _simple_ implementation might be to do the pKVM-required behavior
+> (clear before convert) universally. It wouldn't be optimized for things
+> like TDX, but TDX also wouldn't even notice.
 
-Fixes: 5a99ae0092fe ("soc: ti: pm33xx: AM437X: Add rtc_only with ddr in self-refresh support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm (omap2plus_defconfig), GCC 14.2, W=1, CONFIG_SOC_AM33XX=y CONFIG_AMX3_PM=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: every system suspend (echo mem > /sys/power/state, rtcwake) on an AM335x/AM437x board where pm33xx has probed with the on-chip RTC; root, or a local user allowed to suspend through logind, controls it.
-Found by our LLM-integrated static analysis tool under development.
 
- drivers/soc/ti/pm33xx.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+The API I am adding, alloc_cc_shared(), need to guarantees that the
+returned memory is shared and zeroed.
 
-diff --git a/drivers/soc/ti/pm33xx.c b/drivers/soc/ti/pm33xx.c
-index 82979122417d..fa5cf828a091 100644
---- a/drivers/soc/ti/pm33xx.c
-+++ b/drivers/soc/ti/pm33xx.c
-@@ -276,11 +276,12 @@ static int am33xx_pm_begin(suspend_state_t state)
- 	struct nvmem_device *nvmem;
- 
- 	if (state == PM_SUSPEND_MEM && pm_ops->check_off_mode_enable()) {
--		nvmem = devm_nvmem_device_get(&omap_rtc->dev,
--					      "omap_rtc_scratch0");
--		if (!IS_ERR(nvmem))
-+		nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
-+		if (!IS_ERR(nvmem)) {
- 			nvmem_device_write(nvmem, RTC_SCRATCH_MAGIC_REG * 4, 4,
- 					   (void *)&rtc_magic_val);
-+			nvmem_device_put(nvmem);
-+		}
- 		rtc_only_idle = 1;
- 	} else {
- 		rtc_only_idle = 0;
-@@ -305,7 +306,7 @@ static void am33xx_pm_end(void)
- 	u32 val = 0;
- 	struct nvmem_device *nvmem;
- 
--	nvmem = devm_nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
-+	nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
- 	if (IS_ERR(nvmem))
- 		return;
- 
-@@ -328,6 +329,7 @@ static void am33xx_pm_end(void)
- 				   (void *)&val);
- 	}
- 
-+	nvmem_device_put(nvmem);
- 	rtc_only_idle = 0;
- 
- 	pm_ops->finish_suspend();
-@@ -452,8 +454,7 @@ static int am33xx_pm_rtc_setup(void)
- 			goto err_iounmap;
- 		}
- 
--		nvmem = devm_nvmem_device_get(&omap_rtc->dev,
--					      "omap_rtc_scratch0");
-+		nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
- 		if (!IS_ERR(nvmem)) {
- 			nvmem_device_read(nvmem, RTC_SCRATCH_MAGIC_REG * 4,
- 					  4, (void *)&rtc_magic_val);
-@@ -465,6 +466,7 @@ static int am33xx_pm_rtc_setup(void)
- 			val = pm_sram->resume_address;
- 			nvmem_device_write(nvmem, RTC_SCRATCH_RESUME_REG * 4,
- 					   4, (void *)&val);
-+			nvmem_device_put(nvmem);
- 		}
- 	} else {
- 		pr_warn("PM: no-rtc available, rtc-only mode disabled.\n");
+That means we need a memset() after set_memory_decrypted(), because
+memory zeroed before conversion may not remain zeroed afterwards. For
+pKVM and s390, we also need to clear it before conversion to avoid
+exposing private data to the host.
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+So one implementation could simply be:
+
+    alloc_pages(gfp | __GFP_ZERO, order);
+    set_memory_decrypted(...);
+    memset(...);
+
+with the usual error handling. Is that what you are suggesting?
+
+Another option would be to add a __weak arch_cc_make_shared() that calls
+set_memory_decrypted() and then memset(), as below. We could override it
+on s390 and arm64.
+
+int __weak arch_cc_make_shared(unsigned long addr, size_t size)
+{
+	int ret;
+
+	ret = set_memory_decrypted(addr, size >> PAGE_SHIFT);
+	if (ret)
+		return ret;
+
+	memset((void *)addr, 0, size);
+	return 0;
+}
+
+
+-aneesh
 
