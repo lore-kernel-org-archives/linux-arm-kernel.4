@@ -2,94 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A42606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 04:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C09606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 04:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cQ8n0ma0;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUt8xRdp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LGGhkF+Q;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUULsCfJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=QmwJ45rWtU20HvP22oW72BMexf6BLID9uThnVZwJLA4=; b=cQ8n0ma0B79AhKF0+W6RyOIJYb
-	TVOVlMoMbcmTj8psTK/6MzJUPokIMQOTUssZiR7S8Jyu/KygdtNBepNozN7VlIDwi9JRYARtcKKaZ
-	Ob7PsQDi01btMThbxCA99tQ4AEckPFUa/vqF+kLuGLobw2ekivB6nJLSF84oJXRgE+P+CUlOKZWmf
-	1yGlbMkH1ac6rCp0PYww8qZTf9J1gT2stvMFMmhKrsujWrSZvEBXlN9YgbwSa0ysk6vlFi/g7S/Cy
-	XJL8S74cbysmiNvYEZ4WRIT3Ye9mKL8eEFTpZ7HUMcXnqIqKnoep9h7M30lGc8RZoBPO2z1ad4fCz
-	gqyr8uOw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=z+3oME6QpGULjWJr2gAYKF+aIsPyJKpDYEE5Jv9FKuQ=; b=LGGhkF+Qp7jEDh
+	CHhcY+svGsrOHyc1Xs0JjfUT43jZYzjDNImADA7NqNBLdrOGmMTOGStHMgs1N4+ARujbRqpYUTG9p
+	neZ7L4tkPE4TP4hu7EsKNWRZO/yy3Ixpb37Z5Rwhg81HQqhxeZ76yoYZ8F/hNkAD2/Wh5bg+XwMr/
+	3gU0d1FuPe0y3wfYyrIQ4qxMmRxWODaw+WlEztt8nE1hmic4cjxCI7UrvZ8Gz/Ij2Qp11rujZAS3g
+	HO9sA++GXpCejIziEAlEG6fAvlfKFFYemXeY9DHPf4buV0tFKskH0rn8XoKe3by2iNmGB5JVVm7FE
+	xyJ7L8djf+rNBwr+X5Aw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgC2-0000000CLJJ-3L2u;
-	Wed, 16 Dec 2026 04:00:42 +0000
-Received: from mgamail.intel.com ([192.198.163.14])
+	id 1xdgFN-0000000CLfT-1eys;
+	Wed, 16 Dec 2026 04:04:09 +0000
+Received: from mail-oo2-x0b.google.com ([2607:f8b0:4864:31::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgBz-0000000CLIG-1RPB
+	id 1xdgFJ-0000000CLeB-2RrU
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 04:00:41 +0000
+	Wed, 16 Dec 2026 04:04:07 +0000
+Received: by mail-oo2-x0b.google.com with SMTP id 46e09a7af769-863208c7496so496522a34.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 20:04:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797393640; x=1828929640;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QmwJ45rWtU20HvP22oW72BMexf6BLID9uThnVZwJLA4=;
-  b=FUt8xRdpNl1CU1YKwAYu68Zytfrnwr+wWvnW9eEwS9i5uKbXgPz/cdXO
-   CblWZFVhcKkcU/nQn0fj53Ig20q0n8mH6/QR1hCKnQUCZnlV0RQrhihPD
-   1cohHB/ddYgshPHVmq93eCOHh7DWGvglMpGE2tHkH5BkPrreOnBdEksfD
-   wZw2Wf14omzahQFES34UZ9GVDO+syIEO0UE7/hA5PTOMhh5NEHYSU90bt
-   MW6iwoU/zc5RkFzCz+D7ee0/PA2CUULDoA/MBJcA8IpJcqkqUHFFdsRwv
-   cC915iRRrNDk5FaO/iewcAVZUlIDA0wcGTinDRAklPpdB6alYjPk3x+l5
-   A==;
-X-CSE-ConnectionGUID: uF47j6QjTNC65VUp0DTVGQ==
-X-CSE-MsgGUID: oIWk2XIERZyBVvmaoZGnXw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440266"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6440266"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:00:39 -0800
-X-CSE-ConnectionGUID: w///ToH2Qj+uqHKHKEW0Iw==
-X-CSE-MsgGUID: mCIu1bQkTyy3E7lwNxxsoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="18857358"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 15 Dec 2026 20:00:34 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdgBr-00000000KKZ-0vdG;
-	Wed, 16 Dec 2026 04:00:31 +0000
-Date: Wed, 16 Dec 2026 12:00:08 +0800
-From: kernel test robot <lkp@intel.com>
-To: Daniel Thompson <daniel@riscstar.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Daniel Thompson <daniel@riscstar.com>,
-	Alex Elder <elder@kernel.org>
-Subject: Re: [PATCH net-next 4/8] net: stmmac: add strict priority dcbnl
- support
-Message-ID: <20261216115406.e2V4n6VI-lkp@intel.com>
-References: <20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65@riscstar.com>
+        d=gmail.com; s=20260707; t=1797393844; x=1797998644; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z+3oME6QpGULjWJr2gAYKF+aIsPyJKpDYEE5Jv9FKuQ=;
+        b=WUULsCfJJV1cdTqmLT8s1zl/zjklM0Dk2vbfJneyMAzh/Boli9p3s3/VXfpGnhipvk
+         /LWVYfgPgCH7jlYDBcephuqUpfFeLpe/EHWnDT3nV5gGLcbErTaEZoShasBT26bef4hZ
+         859Mn4Q0+0EHJyXm7XScTyCIpvxeq4BKdKYL96N/Uiv+7DcfF6sLYh7YHYXYzxIcCIM8
+         JWEM7uflLuwTslr/sUVngMudRLbSkkmXQIHqxhSKV5RbGufn7BpoW0s4SEuopIyp0XQs
+         bzAqFAqQ2Gkmwwa8MPlQLNzvhLCMYHcYD+ZzMreUF4dBxXFIHrfCK2x7OAFX3pznfu/s
+         l50Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797393844; x=1797998644;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z+3oME6QpGULjWJr2gAYKF+aIsPyJKpDYEE5Jv9FKuQ=;
+        b=M8p4zr+YcYwS+1KFlSEAsVXDlf4YPf+AK6g+xuXe6XcqFK2BJ6j3Qiwh2lzcLzM1g/
+         Ag/qbmPIStDI94VlmCC0g3QTUXb34ta2lvHIKA1YcWLIdxno4IyG7gc9Vmj5/fIgOJ3t
+         KMUTlDEETUp+ZjQcfeFSVPlECIRLZBVToqD8cNUoTHyPCCtTou3/Tx5iffP1PQhpMlED
+         YpPXulaUA3+7Iy/laBJx4l+4WnNH5li9wsmGsR6OOUH15GPNUmbSAq+5SxeDaxP8JH7w
+         sJJU1n+0++PmlhkbALTu5g2R6WCv3zAGsix8xnlzuUXGNd3wrAsZgMqAjY95+JLBM4Yq
+         p3Dg==
+X-Forwarded-Encrypted: i=1; AL+hErEhgKnprcD7pjdI7Il+BEW5xKtknVFJSp+PvivxQKLUIPGnOPp5MVriUDvIvTp6vTHazjfgDoK40pIUf26i1D3U@lists.infradead.org
+X-Gm-Message-State: AB4q+uGjd0UbbyG6jN2NnOwmwXm3NaMKVpUb2qqG1uMAXRP2EgWV9K9L
+	f0ALcLnwG99BlZGIilpzWBl5dbrKi4XpvePdQ1/peozXGuDKoCcu1s0W
+X-Gm-Gg: AZFdTZdecWIods7AiBCvMdxD+SoU8dh34jpLthIPYfkCpVPv4Btnutv5Ffe4exLZQyd
+	xeZzoEW3malnvVSMnMHXsdtPZd/doeC/mRd/MRsMIU4nBRiO+5S4xybWKl68lWoUu8a1TX0d+Zv
+	Z5RyNAx++kFtS5VEPMTnheuxMvzgmDJIjj9q6Zn/u+Ta58XWdTy2pBdLH6CHUZe+Lzat84zomu0
+	vmI9lxkPXSA5You8eRAART0JN8xyoYVGyJixoMNqVHQJJ1Rs7xjjSb96Uh3B+HGb2STwhnU66Wp
+	A4fxky79RgroYLbzcW0XZbLPM3ManRg08NnHmuSnaFWtvlsjvWtdQHSIJqnyNMli/zEc4s1e3Xt
+	HktXTKRRKnqK1gJ/d3avh23Pb0CFdQpZ5W+MaydVcKjmADRRuIZgIM7XF3NS12b+S0rRRJ0HgSd
+	Be8Uxc786piHxF71xlw4GE13f3zb/h3C8dO9rikfQvi/RIQt0xzVYC4sV0iM38GviymcKTzB/Nu
+	2MR5wGJwAnIG9LH8MpqUYCm3Ouv7MKvwAXIop5p3/XYrPGqBnWQTbZyRmLjcwXpldB406h2kqtX
+	oWBr6KzTg5PrsTyoBU/SEsEvjx19MNlTVgCnwZfYU52X+hE/5qwxL//7LagzTASJgck=
+X-Received: by 2002:a4a:d84e:0:b0:6e5:5dc5:14e8 with SMTP id 006d021491bc7-71ff80b15bdmr647174eaf.86.1797393844434;
+        Tue, 15 Dec 2026 20:04:04 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::d500? ([2600:8804:5716:d800::d500])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bc012308sm3571453fac.13.2026.12.15.20.04.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 20:04:03 -0800 (PST)
+Message-ID: <42f6417c-112a-441c-bf78-bbdd91393b90@gmail.com>
+Date: Tue, 15 Dec 2026 22:04:00 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65@riscstar.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH linux-next 14/33] clk: mediatek: Fix MT8173 onecell IDs
+ after common probe migration
+To: Akari Tsuyukusa <akkun11.open@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: bmasney+clk@redhat.com, conor+dt@kernel.org, devicetree@vger.kernel.org,
+ jbrunet+clk@baylibre.com, krzk+dt@kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ matthias.bgg@gmail.com, miles.chen@mediatek.com, robh@kernel.org,
+ sboyd@kernel.org, wenst@chromium.org
+References: <20261129014745.3375923-15-akkun11.open@gmail.com>
+ <f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com>
+ <CAKr_iV67e_dtOh3KG4XWSKCPqoqyE3bWqaq0PyvZgEOsBf3KGg@mail.gmail.com>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <CAKr_iV67e_dtOh3KG4XWSKCPqoqyE3bWqaq0PyvZgEOsBf3KGg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_200039_420260_4E26ED0B 
-X-CRM114-Status: GOOD (  14.25  )
-X-Spam-Score: -5.9 (-----)
+X-CRM114-CacheID: sfid-20261215_200405_851645_B189BCF5 
+X-CRM114-Status: GOOD (  11.30  )
+X-Spam-Score: 1.4 (+)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,116 +111,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Daniel,
+On 12/15/26 12:10 PM, Akari Tsuyukusa wrote:
+> Thank you very much!
+> I've added your Tested-by tag to my tree for v2.
+>
+> Best regards,
+> Akari
 
-kernel test robot noticed the following build warnings:
+Thank you Akari. If you're not planning on changing this patch in your 
+v2, I'd like to ask Angelo if they could take this [1] with the rest of 
+the 7.5 clk changes, or as an early fix for -rc1.
 
-[auto build test WARNING on 32f501970f1d0449b2f30e037de77afc8adc0689]
+The infracfg conversion it fixes is in clk-next through 
+mtk-clk-for-v7.5-v2, but without this patch, every MT8173 board writes 
+one entry past the clock array at boot (KASAN crashes it), and loses 
+cpufreq entirely, on the A53s as well as the A72s, as in my test earlier 
+in the thread [2].
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Daniel-Thompson/net-stmmac-reset-priority-when-a-VLAN-flow-is-deleted/20261209-121806
-base:   32f501970f1d0449b2f30e037de77afc8adc0689
-patch link:    https://lore.kernel.org/r/20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65%40riscstar.com
-patch subject: [PATCH net-next 4/8] net: stmmac: add strict priority dcbnl support
-config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261216/20261216115406.e2V4n6VI-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216115406.e2V4n6VI-lkp@intel.com/reproduce)
+(Link below for easier discovery, since I'm replying to a reply of a 
+reply :p)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216115406.e2V4n6VI-lkp@intel.com/
+[1] 
+https://lore.kernel.org/all/20261129014745.3375923-15-akkun11.open@gmail.com/
+[2] 
+https://lore.kernel.org/all/f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com/
 
-All warnings (new ones prefixed by >>):
-
-   drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c: In function 'stmmac_ieee_setets':
->> drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c:96:22: warning: variable 'old_real_num_tx_queues' set but not used [-Wunused-but-set-variable]
-      96 |         unsigned int old_real_num_tx_queues;
-         |                      ^~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/old_real_num_tx_queues +96 drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
-
-    92	
-    93	static int stmmac_ieee_setets(struct net_device *ndev, struct ieee_ets *ets)
-    94	{
-    95		struct stmmac_priv *priv = netdev_priv(ndev);
-  > 96		unsigned int old_real_num_tx_queues;
-    97		struct ieee_ets old_settings;
-    98		int old_num_tc;
-    99		int num_tc;
-   100		int err;
-   101		int i;
-   102	
-   103		/* Refuse setets if there is an active qdisc */
-   104		if (priv->xmit_qdisc.enabled || (priv->est && priv->est->enable))
-   105			return -EBUSY;
-   106	
-   107		/* Refuse setets if the platform data included AVB queues (there is
-   108		 * no logic in this function to support peaceful co-existence)
-   109		 */
-   110		for (i = 0; i < priv->plat->tx_queues_to_use; i++)
-   111			if (priv->plat->tx_queues_cfg[i].mode_to_use != MTL_QUEUE_DCB)
-   112				return -EOPNOTSUPP;
-   113		for (i = 0; i < priv->plat->rx_queues_to_use; i++)
-   114			if (priv->plat->rx_queues_cfg[i].mode_to_use != MTL_QUEUE_DCB)
-   115				return -EOPNOTSUPP;
-   116	
-   117		/* Every priority must map to a traffic class */
-   118		if (!stmmac_dcb_ets_configured(ets->prio_tc))
-   119			return -EINVAL;
-   120	
-   121		num_tc = stmmac_dcb_num_tc(ets->prio_tc);
-   122	
-   123		if (num_tc > min(priv->plat->tx_queues_to_use,
-   124				 priv->plat->rx_queues_to_use))
-   125			return -EINVAL;
-   126	
-   127		/* For now, only strict prioritization is supported */
-   128		for (i = 0; i < num_tc; i++)
-   129			if (ets->tc_tsa[i] != IEEE_8021QAZ_TSA_STRICT)
-   130				return -EOPNOTSUPP;
-   131	
-   132		/* Save the previous configuration for the unwind */
-   133		old_settings = priv->dcbnl_settings;
-   134		old_num_tc = netdev_get_num_tc(ndev);
-   135		old_real_num_tx_queues = ndev->real_num_tx_queues;
-   136	
-   137		priv->dcbnl_settings = *ets;
-   138	
-   139		err = netdev_set_num_tc(ndev, num_tc);
-   140		if (err)
-   141			goto err_unwind;
-   142	
-   143		stmmac_dcb_update_netdev(priv);
-   144	
-   145		err = netif_set_real_num_tx_queues(ndev,
-   146						   priv->plat->tx_queues_to_use);
-   147		if (err)
-   148			goto err_unwind;
-   149	
-   150		stmmac_mac_reinit_tx_queues_prio(priv);
-   151		stmmac_mac_config_rx_queues_prio(priv, -1);
-   152		stmmac_fpe_map_preemption_class(priv, ndev, NULL, 0);
-   153	
-   154		return 0;
-   155	
-   156	err_unwind:
-   157		priv->dcbnl_settings = old_settings;
-   158		netdev_set_num_tc(ndev, old_num_tc);
-   159		stmmac_dcb_update_netdev(priv);
-   160	
-   161		return err;
-   162	}
-   163	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Best regards,
+Ryan Brue
 
