@@ -2,142 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7B6606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:31:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F8C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4rjRRaER;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=uMJieGBw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NRqQIlDS;
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=FhpQ8Gwx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=rnen5Q2/bFDnhiyXAvm9BbNpqc/cy7Ah67p8EB5teSE=; b=4rjRRaERfr48r6w51cdlsSY1NZ
-	MpFFLWjkyGYbs3jFQ9rAwpvLfdWi+xk11W5VbzpqvjHLB2Xa3xAG5bgU29sQcez/7gY+WLG9l4fGs
-	h5P15svzJVtadeHMNSrYm2pXV0xQgx0mlcdFmUAaQMcY2VZfIZS/SdNWWGdTIXE2KTV5cawsC3sf8
-	kf7F9LCK5q0xA+mRXyg8+JWEXgTLutT/jycUq0BKFgRVhXwQqO1m0MNxFbZxp2xIOfmmo2PRk1kDq
-	Bm1iFGypSgdNrgohboIi+tOtrMcmhYrkIkKcvQFRC2Zj0Rr4pKqfx1o1o2yQfwXus+PqxLpZq+hDb
-	NuqdjVxw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0FamT5kEwTeC0et8XVnNf6QsZ0khoDPbiSDQ5tOXNAI=; b=NRqQIlDSJ+ID9M
+	0BYGMDHL4DNNhRBFBUZ28ZCFh+fCd19tywA4mgaUBd4GqX8ykhkFrly8ajW/034VSusNfd7Zk6cO/
+	YW+Hwb3I6S2EJl3nmwTcIn7SlmIdviGtLGkFdPvLXJb/oHWP7TM2rV9v4TbTqcAWT1JyKC7C1mMiA
+	wNsJ+YQH+TO6xDyYh3EvY29pGPQ9Fw++o9Qo4H73OxHZ5qbQw/c/bcI167Vp+MHYH+Y/ulaaVnXhf
+	DOYceXb0YGpVYTl7V7MRhs2mVd4DISnK7GLHSANcPt/465L8qOL3hw5DETpUfuCkWvGuVW3Y5q+1n
+	dZM8dR6uyAFx4Mn187RA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduil-0000000EuQG-0bVI;
-	Wed, 16 Dec 2026 19:31:27 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xdukQ-0000000Eued-0t7Y;
+	Wed, 16 Dec 2026 19:33:10 +0000
+Received: from sonic311-21.consmr.mail.sg3.yahoo.com ([106.10.244.38])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduij-0000000EuPh-0mBo
+	id 1xdukN-0000000Eudq-0hyb
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 19:31:26 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cBKGY/n5zkLVTMfAt/bXu5qGNX/t3ZdQVk2oD9hUGJXDnz8HC3SpuVfSqyc3HjBjW34nwJBLkjylKpn1KTfX9ZVNjxTBHVQ4ftQG/Ar9p8Pj2Y/WIduWd65Q1w/YvwGon8sWU05lszhh4jdWUVeK8rVsgELYHrUtcEjdUdL9b048afLvKGhpI4q+sBiGQaqMRSHCef3gYXBAZ8oQY25JAkdcYVh0/mFvK9hSM1WqGUccFyKP36NQ3emTF+Z5GauYN8sloblH60K6ohzU+4IcblSxr70lEH/PZetFz9Ncz+DlTXmoJN9mbisWzIxdt7lu5Gsv3nj+OPBux6LZYLCb8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rnen5Q2/bFDnhiyXAvm9BbNpqc/cy7Ah67p8EB5teSE=;
- b=FPQM+caT1cbaj2ZRhOHeGiljH5qorLH/d5i7JBRpt6Vag0B8o2lN3dwKrGmwbVT9w+TyjG8U/CfmeZepSLK/RSBXLN7Q1dRWXOwu7es32Hn1IraiBG8AyQ9y7Wc0MyBZhcMeHZF9+bbHGatZbGmtX9w2aGK5ehl/gG6xfYv8KhXGhQR0EMuEd6a6DI9/HaqYVhxXqcG1JQw67c8nSe2TJMYYxX+g+VoYq56EQJgVkzeFQ/tlDYEzy5enRkV6MJ5fWjR9SEJEOKS+SiMICA9a7hjV3nbhsXgV21LAZKE7cjxZ5h8iTYduDuwRKejULdbDo1yWoT/uuo+0ZYDXit4BAw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rnen5Q2/bFDnhiyXAvm9BbNpqc/cy7Ah67p8EB5teSE=;
- b=uMJieGBwwjYzTJKaqpW5cCNjC9oEDxe513Xal//JgHfd3UZHW/UTtnteMN7ngjDSaRrG4451CLys8Hpg56Dwj+jXKgpA4bx/iac0OesXlo5/wbelOHI2x3SQMe41aggqw+4d76Wwx+EqWT7CBE7uKEZMspuznkQtGGPgqx9j7BcDUORjNjkejT851swdLJx3vNy+AA5HVbGioES41CneEr0LaUofoWKu+HcgFk8GRV6gPGzREsXoPCpZHviJ6kba+8y5I4stsFV+lJYYGkl8ke0dwePMnFUA+UtkY/yJ6rU/WfA8mESWJ3+Z27Yk3D1dFaRPgw3P5F7CUCzAqaaIJg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA4PR04MB8032.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 19:31:20 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 19:31:20 +0000
-Date: Wed, 16 Dec 2026 13:31:13 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Arnd Bergmann <arnd@arndb.de>,
-	Maxime Ripard <mripard@kernel.org>,
-	Jens Kuske <jenskuske@gmail.com>,
-	Jean-Francois Moine <moinejf@free.fr>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	Chengfeng Ye <cyeaa@connect.ust.hk>,
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>,
-	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 14/16] dmaengine: sun6i: bound allocator locking to
- one physical channel
-Message-ID: <ayLnAYOrTBqr4ufN@SMW015318>
-References: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
- <20261215-submit-sun6i-dma-lifetime-next-v1-v5-14-71b695390a7b@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-14-71b695390a7b@gmail.com>
-X-ClientProxiedBy: CPH2EPF0000012C.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::606) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Wed, 16 Dec 2026 19:33:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797449584; bh=0FamT5kEwTeC0et8XVnNf6QsZ0khoDPbiSDQ5tOXNAI=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=FhpQ8Gwx9Vx1Yxd8SObF26yTbyxIBCGC9FCX6/mq20/hbdPBede/8fMzUcerE8VhR7D5Uiyxzm/
+ EvoZW9GqYK+TCxUWODuOeaBP3TMQQfhVeDiizwVy/anCnLDP7aG0Tl06ls970GNdBXolFu+0bhx1U
+ bGPZXBm5WDzVRJhm429Kc8jsTSLul9bPFEocR/f3eyRQgk8jm+xYrSC/T8C/XBfxnMiCYm1HrfBNL
+ i/yLfmsuNRYKPTfOUBr6NaQ28sOcN0hcE6Uin8YAKd0kbYlWP16/eVj0TG1xdmyKZGiqRGxsEfwrw
+ Fob6OXZg1o7LdEarBN7HBTrILLkpCWgEHB6Q==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797449584; bh=dzpEkc8MHd73/QZo7WGS72AYMYhwbWvvHYKEV3Cb0uI=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=L7GFLz+KepIk97njpnlLfQqaifq
+ fgKhoDTLl5IOzQ/WFzzQi50DdBbkSkL03GBR/YRLIyvqG0jnI9aPGjfp0tPlcV2FQICutAVdSUxY8
+ HTem2+AS9+U0HLazxrH6H322X3taoGzgVSLaBggDutRLA2KGkgbVArwf2ni5k4iw888WuCyOl+J5J
+ C4UPoooIWxsqFPTtH9Q/ILpjKwqjAqEZEGd4e5ThkKIGKxlUADVykG3ZNe+UbfV6EZ801/4MxENWP
+ BxBowREWaf/pZ1wzlkSvc8NSbelGnYeHEpk21rp75xK1EXGhRmKjTatJlDdB4cBex403mUrH48jfw
+ GRn3/5g==
+X-YMail-OSG: RfERQlsVM1nSPlZFyNfsQL0TBNp3zOsEkgmWpBkH0yu_emYAm161mAFSdYknJRt
+ 5qOgP62FQ9._iWoBb8kPT.j2iJYzwQ7qfdvgGw27pbPzlPsQqeQZ0Y6.0s7FSd2Xc.Vz7fMNSqd9
+ DWs_fY2gQTY.doHzquG6QgqYIDE0FTRZYaB0H0tgppEquubYFrDrUCN0oHqAuEQceLa_eZa3CSa.
+ IAVMw8UQHt0WeypMmNK68529RmeiilHPihC.8QqbUD4_us0OEas.I5RhHlh7hgewgQcrIodVDHN2
+ 93iiY9ebEE7iDYi7tOpOfYmD0pAgVnK.nJNmq9C00MD1_A2pWNXgHy11FB45EXfRCRnXCau0IuF4
+ b_LaHJjGIXG9CNp9Spa8euBFrmdyRtT.q_asg7MByAhqOM9PrG2gK9HMeCkk88VC7xczSvLtvOba
+ ue3UkG.PIBN60RgdWgLLUuMDhmba86gSK3H5FrZRrydLWHjnc_yYizeqMAmfNpl6eHbDpeaRE3mN
+ UTqwsK53D7NMnSO9gF_oUBFfckR7zMLVhnQHa9heSgFRTIGfo51b4VWqp.OeVTnfjJBJFVLzlwqd
+ MMlK6MvwzN1Lrx6nmsMKIBIVkiqRmkQKxZaO40HGhZKYgAslfXhd6UDj_LirycygmAJPwHZzBndi
+ d4sWyDbGyXbFEUJzONlW5rsqnCN4jsPb_EApRpwKTtXWREG.91LJ8ylGrGGuK8G.YECHETuetmRR
+ UQNLjrSvBIShLuYgwe.EHwmP9bUHU2RSwELI98brFBtr5pelhL5DxIbNMkz0p0yTMMc32Rt5dPqq
+ QYnNpCQlQNJKxzJHBPx9GPjvEuGxUFkd3wSHxdrW.nLiRRhDFXeX1DDBfzzWhJuNuxf0fNJXqOCb
+ So.pspyjgvfp_E9e1d4E32QMl8FwHMNFwDuILaiO5yDpDxX.j8jwxpQk9T2QPORntA9DzkGKP8wN
+ 9QvFGv9cHyJqEsGv8TVu5AuYkgbEVZt.rZx4bM5hLDtQeSk16VbzdZLPf7xIhtFslZK7ZbVyerc4
+ OcXRY0sZNXe0NVa.rqV6RTkusaRlM9t8UFq2tJcrzwaaCn.hJsGo81tKGoLrBs69u6lENZatTRWV
+ T5X_1z8nej0YCmvE3bfuMDQFvistXeN9VY7uocpbUnQIOwuJGojD0g4ZJ.Fy9GO7vYT2YzEAJPHz
+ zq1qoTLIGVjqkFO5zcK_i3l.u7HJrzyp3CI.f2wv.jIZ66tRVgQ0r9T_5ihtFQ0B7bjLE6LHRgT.
+ Cpck83aq2MIsjpGJAZMeLwJ5uTEumLzhGvXpCiO77qbjPKksXX1._Gl30fme54rQy15hQct2iNV7
+ rzzoYrSeTMrFjwLF1zPKP4Y_6n.mgWgI20gYVB7P_VS7gkzh1TYa8ucT2iwv2_O0SwCcJMW4FLp4
+ LObrWh8b7KcHwWK998KQzTzQ5LrxLxMXySxrR_i93arcACLf_2IIIzxwnzHCqRHzdQTvka976fI3
+ s1632W9tu2gpJd8RZ5ea_DJTo6lH4VZjDqlUj2SEZ..BbB5UNSOPhAdAh8hU4_MDo8wQhFMqALkR
+ t2ccr_3Sae1zz3Cg4BD8In1wRMafuedsjrdSaxY3_054L4R3oWaZargOL06imYBOeWjgzFQfvARY
+ Heq0efH0BW3i9qWtdoxVVZMEaL6MelzyoYdFT5vq.wHSVHDfmlPVdLpi6ovP5IBnLQGxNUpHUqHH
+ e8UAaRwuE8NwUIatEFLTwcVniHxDID4UEYVqMYDHNo54B9WDyzc_.6eemb1OKIrpWTV3JEg8XlHq
+ qAz1uoTdXmUAx.5kSb9Bd.44fo5ufuQ1LwwZENAYBNKh8c4AM2qbyRiZ91lYr1x_zJ3LUfZx5nl4
+ EGB0VRp3BIIPgRbEheXCQtB87tRuq6ZKY8Szhh5ZQ23p.3.55J64FtSwlohK_nLh2R.QJ4gyl6J_
+ YLkjb.lYZahG7A984jSZxiS3lUIzLUDWL0IAJU53UDzddJb2hrgfAEQUTS698gCex7SWhTyn9PG_
+ hWZN5mK3AQbHCdyWlYpDfEkur5GuGRXL0vXkz13BQ5jxtBuUW.7DM.RfxB2hGRABv.dE5eAI2mTC
+ _nJC4TxLlOjMprJKDmYpvFm3EqmtBmQvMRgoj.k22qMNkIMTIKI4TF.M73FsbiLUfa60rydoTqMV
+ yE5K3G12w2_EqvddqyZR3aAVO3j7DQlBDKKJXkjzzPykX2e_nzgOYajOdPPrbeQYrW3zuh4IYHfQ
+ yrcoyT.wG.2WnTSllkWQkW_bOSZ0QxNlANGvbbrwdWsiPHyzXWw--
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 6e38801c-ba59-4c8d-b154-2fc515c418d8
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic311.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 19:33:04 +0000
+Received: by hermes--production-sg3-5ff9d6888d-5kb5h (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID f60a057e42b4ffd27c2a908b76926290;
+          Wed, 16 Dec 2026 19:32:59 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	angelogioacchino.delregno@collabora.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	matthias.bgg@gmail.com,
+	p.zabel@pengutronix.de,
+	ehristev@kernel.org,
+	chun-jie.chen@mediatek.com,
+	devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
+Date: Thu, 17 Dec 2026 01:02:52 +0530
+Message-ID: <20261216193252.855398-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com>
+References: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA4PR04MB8032:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 8f56935a-bd21-4510-aca9-9162f03030eb
-request-id: 709a2956-5934-43ab-a8f1-08df5bab2924
-X-MS-Office365-Filtering-Correlation-Id: 709a2956-5934-43ab-a8f1-08df5bab2924
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|7416014|19092799006|10067099003|261021123027099003|261026140227099003|261022075727099003|261021121427099003|261009223027099003|261028144727099003|261022105027099003|261026121527099003|261102123227099003|11063799006|4143699003|56012099006|18002099003|22082099003|41080700001;
-X-Microsoft-Antispam-Message-Info: UMyrWy6zNxmVHSwKiK6HrkhA+ZNKjHJb46oLo2hiJkl9jrV0CqDwTZTvb/DBo7nJEYsJsXpr03HXg0rPpx861bFFSc2bVL9GF9W6Pqo/d7Mnu+COUlvRmvoTVCMNl2brjLVNaNkLcJ5gfsd09EvWZDtF1cZeKfb+UdLDqVB8MECCg1r9ak1pgltj2CUh90gsQ/GmJtTA2x/FSszWo023UvxqvQQzL0n9OjgfAEpA/GvnCBpHVzpEssIWteAEuZ0J/sltTXqcJcP+ekbV+XrCqy+WJ6kSEsq71RZ74QADeaQdcQPLE78xeOt+e4ifa/Wx4SHu6zYgz0U9jBVEP9DsE4QzUY1m/YtyxCjtpV8g/TNP+XA1n6mHyB93SsJHz8eVnyPnrnKnDQWApp+FiEOBY06LLfMewXBAhBoufbKTD3+0T67aJZcwyi8KLg63dhIZL13aZLZd0yBCkQFem+LlVx/ugTKeCpNrZHquEB4msqZL2xlDWH8kVQHjWkb74POW4YLpPR79PoGDDQ6DtlO03amKMGoEQpYklW3zzosUnfb7ZeXkH/mySD9VQxTE9FPt5LOY+Hj5AX5SEX6dDpd0+4iFuJY6foqR2AiGcoQIrEJ8l9wkq3m7FqwiIPb4UJ4DlKkmagmrzQljpHorRs1pE88OvTed6CbajmDZJztuAJMV96fCdFWt0CShIGn5dMYf+Mht9Fo98nicYIdKkp525s04H9qZfUp55UDLJe5ye14=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(7416014)(19092799006)(10067099003)(261021123027099003)(261026140227099003)(261022075727099003)(261021121427099003)(261009223027099003)(261028144727099003)(261022105027099003)(261026121527099003)(261102123227099003)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(41080700001);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?nn62puLlsmm3S/1XTsQj/6gdo+2tOtxibnGQQYZF5VeMq1KVnUtYu4BnvX+P?=
- =?us-ascii?Q?WKL+IH7VNJ88XnqDGjow6cLrUFmGEQ9QbiDc4QnzisRWV8EI5+Ph4x43Nhfv?=
- =?us-ascii?Q?26AQeAo7gKsUs12IUMBr/x7Cnr9sb01eFBdnt6TukkJjYkwSLgByDlWgJnib?=
- =?us-ascii?Q?Lxe8/BrfqJybthBhgmVBG74YMJOaSkXFtyWPuH999qJZSxrET/+t/mjiDvTQ?=
- =?us-ascii?Q?N0Mdtu/Hd38CCy9TLaFPFDmqUL5uUtDPG2+OxAUaUKk4SIbZfh/2U75Z3whI?=
- =?us-ascii?Q?v/A4+JH8I0hwJIwomSPf0ebIfAww6kdLEBTK3qmIU9/w2/wEtKIqPBH/3pyb?=
- =?us-ascii?Q?j67XryQ2thJ0e22MFrzZGx7BgATdg43OTafPhdnCSpuzSE3rGDIMDfaYuNlE?=
- =?us-ascii?Q?ReSgkgWQI1hYjzAGEaU02y0QPpVCeo29dak3rmwB1IAfu9dBjF9B/hKfIJWL?=
- =?us-ascii?Q?lV9iD/aEhWzgmttUPhYXLlIuUvMerNNBMs7Bc5yWHh8AfWK1xsSpZXkfIbz1?=
- =?us-ascii?Q?B5/F5otqZ/RnY7KNk61zDWEHc+nu+ZLUyI0YOSI2f8KK/rNFOOgaW/rhjlZD?=
- =?us-ascii?Q?g8Fy2ohSmUNqGeOsAI3lFs5hUDn4PY7pgPQL9tnnShqGLml7YtrMF1CTuUtC?=
- =?us-ascii?Q?aRZEVf6UYyFTjn03ZQGK9fof24oqTeM9npIH6IddSGg7NUJ1xsAj3wlUo+TB?=
- =?us-ascii?Q?82fjUv9ValQDtkPmDs4jWpZ3xWtaC4zdFUEjYy0mBTfnOer2NvcjX3Wn/nQh?=
- =?us-ascii?Q?wdOXIkoDoXKg2xt5xDETGeqb2RRgyso/w93vCQRVvNHszKuPOsUT2Om0J5UF?=
- =?us-ascii?Q?z2p/rozYccKWHokFd042mkwZiJsFmrfSm1A5+FX7rygOrMus7aqu9zAGzOU/?=
- =?us-ascii?Q?1uqzdz2o4bZ6ACS8/nISFLqEsm1V18DIE/2vKex5xClkxkQzYezidG7hbyj4?=
- =?us-ascii?Q?gnbtw5YyuzTxEZNpyXt1iGRD5QteqwDWPXg1+DEOM59E4bXOPLw0jzt3uT5O?=
- =?us-ascii?Q?vLpwrlg5YXTBBCilVot91jIi6fnbyu3su7hL6ZgI/HNFmNlcR+ewQfHoEjBv?=
- =?us-ascii?Q?2KNkdhnUH7OQlEejPrbtqLsEIAaFKyAUSy2dapJWW08s0QLzeikorZmuAHf8?=
- =?us-ascii?Q?HOYO+6wnTGhpcMdUFY0l9ZP0c5oNgUREBMNdDNpcUTsjcHLGnwVFcV8DEfqP?=
- =?us-ascii?Q?HRKlWpMGx8BBDfrq71iUofJuWGyPH6RP4IhcjkV4JecxTPyDJtASAEcFBSXU?=
- =?us-ascii?Q?UQN8b1NiAqOX+kUssTMRLuVXf8l0zivv22VbntJvew9yXOBsSS8vzzzT/GD5?=
- =?us-ascii?Q?z51CLkhP+ldb3uO9+0oAoSHku8DGD1NdesefvTffCNQyUeYFbNTi4g5P4J7K?=
- =?us-ascii?Q?rnJT95B6gSgalHvjOyb6hHjyLLTBshZLIK/W+9GCUB26w4uFfVKyLm8io5q0?=
- =?us-ascii?Q?9zdMtT6K91MigmoKcFVcgi721hNkrFi3dyTgxvg0lvkxkYH5peW7SHDjGFiW?=
- =?us-ascii?Q?M1T1fugI0xeCI4T61rJK2hAcS4HquHk31vDrUFlMvL5/oovfvbX8Qi/AmNj/?=
- =?us-ascii?Q?v49X2zjmel3a2fzIst0acLEZFGqnbGbDbco27KFt1stvavU0o9Ws+U9+gWai?=
- =?us-ascii?Q?TIVNQX/rvdJb0eaGmuJG6e80ZBucLmH6V65eTdrg3s+oBNGxhDubW+MGk1a0?=
- =?us-ascii?Q?lGPbHkAGos/61ou2CvESabczlKWLwwndZ9bWxNIbRHRsTEKKArtj6f9MKhmp?=
- =?us-ascii?Q?JaLOBvahw5kzgrOur7oEz4c6oe5tG1ibpqkaIrTnt+oQ2v9BaoyN?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 709a2956-5934-43ab-a8f1-08df5bab2924
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:31:19.9797
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eetQy4x73MUKWrh4EC7YYL5T6KSdAb3yl+ZpQOKyuyaEmEcdq69EffNW5TG9BrdkG8Wpm0O1OgkB2oaTjW4W8DakhVU9bbiw9Bt4oWvcQZuLzNx8gwitYqsZQSONARS3
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB8032
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_113125_231179_AA1D73A0 
-X-CRM114-Status: GOOD (  25.69  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261216_113307_390162_9500FCD1 
+X-CRM114-Status: GOOD (  24.13  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,177 +122,136 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 05:03:13PM -0700, James Hilliard wrote:
-> While the allocator scans all virtual channels and programs transfers
-> under the device lock, unrelated interrupts cannot be acknowledged.
-> An A31 has 53 virtual channels but only 16 physical channels.
->
-> Visit each physical channel once and drop the lock between channels.
-> Skip active transfers. For an idle channel, try the current owner's
-> next transfer before assigning the channel to the first waiter. Keep
-> the lock across that decision and descriptor programming.
->
-> Only finite completions need the allocator. A cyclic period interrupt
-> leaves its physical channel busy and only needs the callback tasklet.
->
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
+Hi Roman,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+On Tuesday, December 15th, 2026, Roman Vivchar wrote:
+> Hi,
 
->  drivers/dma/sun6i-dma.c | 94 +++++++++++++++++++++++--------------------------
->  1 file changed, 45 insertions(+), 49 deletions(-)
+Thanks a lot for the detailed review. v2 is out, rebased on clk-next
+and with you on Cc:
+https://lore.kernel.org/r/20261217-aries-clk-v2-0-139ceab08d3f@yahoo.com
+
+>> +	PLL(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, MMPLL_CON3, 0xff000000,
+>> +	    HAVE_RST_BAR | PLL_AO, BIT(23), 22, MMPLL_CON1, 24, 0, 0, 0,
+>> +	    MMPLL_CON1, 0),
 >
-> diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-> index 863dbe93a211..97697f9e613d 100644
-> --- a/drivers/dma/sun6i-dma.c
-> +++ b/drivers/dma/sun6i-dma.c
-> @@ -534,67 +534,60 @@ static void sun6i_dma_schedule(struct sun6i_dma_dev *sdev)
->  		tasklet_schedule(&sdev->task);
->  }
+> Why this PLL is marked with PLL_AO?
+
+The MediaTek kernel votes for mmpll, univpll and imgpll through a
+hardware voter. I had used PLL_AO in place of that. In v2:
+
+ - imgpll loses PLL_AO. Only muxes that Linux enables itself use it.
+ - mmpll and univpll keep it, with a comment. mem_sub_sel is controlled
+   by firmware and never enabled by Linux, and it can select either PLL,
+   so nothing else would keep them running.
+
+>> +	PLL(CLK_APMIXED_MPLL, "mpll", MPLL_CON0, MPLL_CON3, 0, PLL_AO, 0, 22,
+>> +	    MPLL_CON1, 24, 0, 0, 0, MPLL_CON1, 0),
+>> +	PLL(CLK_APMIXED_IMGPLL, "imgpll", IMGPLL_CON0, IMGPLL_CON3, 0, PLL_AO
 >
-> -static void sun6i_dma_tasklet(struct tasklet_struct *t)
-> +static void sun6i_dma_service_pchan(struct sun6i_dma_dev *sdev,
-> +				    struct sun6i_pchan *pchan)
->  {
-> -	struct sun6i_dma_dev *sdev = from_tasklet(sdev, t, task);
-> -	struct sun6i_vchan *vchan;
-> -	struct sun6i_pchan *pchan;
-> -	unsigned int pchan_idx;
-> +	struct sun6i_vchan *vchan = pchan->vchan;
+> Same.
+
+No topckgen mux uses mpll, so Linux has nothing to manage there. v2
+doesn't register it.
+
+> This SoC has no apmixed gates?
+
+Not that I can find. The MediaTek kernel for MT6983 registers only PLLs
+in apmixedsys, while MT8188 and MT8195 have the SSUSB 26 MHz enable
+there.
+
+> I don't think this needs comment in the driver. You can put Link: tag in
+> the commit message for vendor driver reference.
+
+Done in v2.
+
+> Split to dt-bindings/{clock,reset}/mediatek,mt6983-infracfg-ao.h
+
+Done in v2: one clock header per block, plus reset headers for
+infracfg_ao and for the two ufscfg blocks.
+
+> Remove _ck suffix in both bindings and name. The _ck in their downstream
+> simply means 'clock'. Same for _rg.
+
+Done in v2. This gives apll12_divN and tl_p1_sel. The fmem gate is gone
+entirely, see below.
+
+>> +	/* I2C bus clock, not part of the I2C binding */
 >
-> -	spin_lock_irq(&sdev->lock);
-> -	if (sdev->tasklet_shutdown) {
-> -		spin_unlock_irq(&sdev->lock);
-> +	lockdep_assert_held(&sdev->lock);
-> +
-> +	if (pchan->desc)
->  		return;
-> -	}
+> Should the binding allow this clock instead?
+
+perao_iic and perao_ssusb_pclk are bus clocks of the whole I2C wrapper
+and of the SSUSB APB interface, not of a single controller. As on MT8196,
+v2 doesn't register them, so they stay as the bootloader left them, and
+nothing is marked critical.
+
+> Is clk26m a correct parent? If it's 250M, then it should be some PLL
+> divider.
+
+The MediaTek kernel says clk26m too, which can't be right for a 250 MHz
+clock. It most likely comes from the PCIe PHY. Nothing uses PCIe on this
+SoC yet, so v2 drops the PCIe gates. They can come back with PCIe support
+and a correct parent.
+
+> Is the ulposc clock defined anywhere?
+
+Only as a fixed-clock in the board DT, which isn't part of this series.
+v2 registers the 260 MHz oscillator in topckgen, as MT8188 does.
+
+> These look identical. Consider having single disp_parents and then using
+> it for disp and disp1 muxes. Same applies to other parents.
+
+Done in v2, for all identical arrays in topckgen and vlpckgen.
+
+> Don't abuse CLK_IS_CRITICAL for this. You can tell users to use
+> clk_ignore_unused until the DT is mature, or model it as power domain,
+> since mediatek driver allows to bind clocks for these.
+
+The MM_INFRA power domain already takes mminfra_sel in the DT, so v2
+just drops the flag.
+
+v2 has no CLK_IS_CRITICAL at all:
+
+ - As on MT8196, the bus muxes and the muxes of firmware-run blocks are
+   registered without their gate.
+ - The infracfg_ao gates used only by the secure world and the memory
+   subsystem aren't registered.
+
+I also booted without clk_ignore_unused, which I hadn't done before. Three
+more muxes must stay on, so v2 registers them without their gate too:
+
+ - mcu_acp_sel: turning it off hangs the SoC at once.
+ - peri_hf_fmem_sel: turning it off hangs the SoC at once.
+ - ap2conn_host_sel: turning it off makes the connectivity power domain's
+   bus protection time out.
+
+>> +	/* DVFS resource controller, not handled by Linux */
 >
-> -	list_for_each_entry(vchan, &sdev->slave.channels, vc.chan.device_node) {
-> +	/* Give the current owner first chance to start another transfer. */
-> +	if (vchan) {
->  		spin_lock(&vchan->vc.lock);
-> -
-> -		pchan = vchan->phy;
-> -
-> -		if (pchan && !pchan->desc) {
-> -			if (vchan->paused || sun6i_dma_start_desc(vchan)) {
-> -				/*
-> -				 * No current txd associated with this channel
-> -				 */
-> -				dev_dbg(sdev->slave.dev, "pchan %u: free\n",
-> -					pchan->idx);
-> -
-> -				/* The next owner must not inherit a pause request. */
-> -				if (vchan->paused)
-> -					writel(DMA_CHAN_PAUSE_RESUME,
-> -					       pchan->base + DMA_CHAN_PAUSE);
-> -
-> -				/* Mark this channel free */
-> -				vchan->phy = NULL;
-> -				pchan->vchan = NULL;
-> -			}
-> +		if (!vchan->paused && !sun6i_dma_start_desc(vchan)) {
-> +			spin_unlock(&vchan->vc.lock);
-> +			return;
->  		}
-> +
-> +		if (vchan->paused)
-> +			writel(DMA_CHAN_PAUSE_RESUME, pchan->base + DMA_CHAN_PAUSE);
-> +		dev_dbg(sdev->slave.dev, "pchan %u: free\n", pchan->idx);
-> +		vchan->phy = NULL;
-> +		pchan->vchan = NULL;
->  		spin_unlock(&vchan->vc.lock);
->  	}
+> Is it? There's dvfsrc driver, unless you mean some coprocessor (SSPM or SPM
+> )
+> controls it.
+
+You're right, the comment is wrong: mtk-dvfsrc exists, and its binding
+takes this clock. It doesn't support MT6983 yet, though, so nothing would
+enable dvfsrc_sel. Until it does, v2 registers dvfsrc_sel without its
+gate, as MT8196 does. Once MT6983 support lands in mtk-dvfsrc, it can
+become a normal gate that the dvfsrc node consumes.
+
+>> +	/* system timer (arch timer) */
 >
-> -	for (pchan_idx = 0; pchan_idx < sdev->num_pchans; pchan_idx++) {
-> -		pchan = &sdev->pchans[pchan_idx];
-> -
-> -		if (pchan->vchan || list_empty(&sdev->pending))
-> -			continue;
-> +	if (list_empty(&sdev->pending))
-> +		return;
->
-> -		vchan = list_first_entry(&sdev->pending,
-> -					 struct sun6i_vchan, node);
-> -		spin_lock(&vchan->vc.lock);
-> +	vchan = list_first_entry(&sdev->pending, struct sun6i_vchan, node);
-> +	spin_lock(&vchan->vc.lock);
-> +	list_del_init(&vchan->node);
-> +	pchan->vchan = vchan;
-> +	vchan->phy = pchan;
-> +	dev_dbg(sdev->slave.dev, "pchan %u: alloc vchan %p\n",
-> +		pchan->idx, &vchan->vc);
-> +	sun6i_dma_start_desc(vchan);
-> +	spin_unlock(&vchan->vc.lock);
-> +}
->
-> -		/* Remove from pending channels */
-> -		list_del_init(&vchan->node);
-> +static void sun6i_dma_tasklet(struct tasklet_struct *t)
-> +{
-> +	struct sun6i_dma_dev *sdev = from_tasklet(sdev, t, task);
-> +	unsigned int i;
->
-> -		/* Mark this channel allocated */
-> -		pchan->vchan = vchan;
-> -		vchan->phy = pchan;
-> -		dev_dbg(sdev->slave.dev, "pchan %u: alloc vchan %p\n",
-> -			pchan->idx, &vchan->vc);
-> -		sun6i_dma_start_desc(vchan);
-> -		spin_unlock(&vchan->vc.lock);
-> +	for (i = 0; i < sdev->num_pchans; i++) {
-> +		spin_lock_irq(&sdev->lock);
-> +		if (sdev->tasklet_shutdown) {
-> +			spin_unlock_irq(&sdev->lock);
-> +			return;
-> +		}
-> +		sun6i_dma_service_pchan(sdev, &sdev->pchans[i]);
-> +		spin_unlock_irq(&sdev->lock);
->  	}
-> -	spin_unlock_irq(&sdev->lock);
->  }
->
->  static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
-> @@ -605,6 +598,7 @@ static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
->  	struct sun6i_pchan *pchan;
->  	struct sun6i_desc *desc;
->  	unsigned long flags;
-> +	bool completed = false;
->  	int i, j, ret = IRQ_NONE;
->  	u32 status;
->
-> @@ -632,6 +626,7 @@ static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
->  					/* Completion transfers ownership to virt-dma. */
->  					pchan->desc = NULL;
->  					vchan_cookie_complete(&desc->vd);
-> +					completed = true;
->  				}
->  				spin_unlock(&vchan->vc.lock);
->  			}
-> @@ -639,9 +634,10 @@ static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
->  			status = status >> DMA_IRQ_CHAN_WIDTH;
->  		}
->
-> -		sun6i_dma_schedule(sdev);
->  		ret = IRQ_HANDLED;
->  	}
-> +	if (completed)
-> +		sun6i_dma_schedule(sdev);
->  	spin_unlock_irqrestore(&sdev->lock, flags);
->
->  	return ret;
->
-> --
-> 2.53.0
->
+> Are you sure about '(arch timer)' part? I think it's downstream comment,
+> but systimer doesn't feed arch timer on older SoCs.
+
+No. It came from a downstream comment, and v2 removes it.
+
+Best regards,
+Venkat
 
