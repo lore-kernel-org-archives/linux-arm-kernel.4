@@ -2,65 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7592606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 22:42:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD586606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 22:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iOByGABw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVrCXWbF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bHddIS3e;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlRfXXkU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:
-	Content-Transfer-Encoding:Mime-Version:Subject:From:To:Cc:Message-Id:Date:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VJoSpP7rky4Llvl88jkEAtbPAGIgA3fqtFgrnGABNgc=; b=iOByGABwjIhXRS
-	21+SohSreFPYaLXS2G/seh/3wiZXglhPz+2ezNea9fv3ATrUUHp45FI0fvCghFMbjoSoQclJnWGGd
-	MvREEaB3+pdSlJkF4l++unf1W7x9vWcXAImSCzEPvZbESwyPC3/tYLkTyK/e+QIK8md6UPQmTxT8D
-	iiJcFHQZdx1WEIwf5IOkh7/RBq5+WqHtYGcXZR+1/80CkWny/duhOqX3IlpzbpTwmjQy2IkcECj0q
-	YLO4m6eR9ur8GdlwFswJXJSEKTPeXBvmqVMbKPNYlVKF0F2ZTEtu8HVxUr4Rip7+shOa6flv1X8x1
-	QkCQ2zbcKr2T02ngpWlQ==;
+	List-Owner; bh=/xXgyExm1dedJNSGxKE8JEMO1UVS5n7rVNFcFgnquYQ=; b=bHddIS3e/7Y9UG
+	nTGjpHQvqzo823+c0tSY1i2Bvvq/MP2wLWHs+g4fhA5P8nVHWFuFDiLrloVimma7188pKfMTNyF/8
+	2lUawV4zF3kfC0UqQPJzwAQQi7E1wUre6+kh+2IczxIMLtdfOvguruvUOYHjnwYIOYRXZi3udTBkw
+	rV1YnqTX0trt8WIr+EFeYT9UOtACxCxuGR8qf00VNkZAdrSbxbIVlwoXQLAlaxo7LlDrsTd89nR8s
+	XKFRodhlwD6nDLEFMi2RPin0ZxfETWNknP0KYXEDnYCX5UfRONwKUXkrom8dH8QhXIRTPso/QSWTv
+	Dlb5RrPoFj9zPcqxNgUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdxhx-0000000FJJm-36Xg;
-	Wed, 16 Dec 2026 22:42:49 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdxiI-0000000FJNU-3iuN;
+	Wed, 16 Dec 2026 22:43:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdxhw-0000000FJJd-210h
+	id 1xdxiH-0000000FJN4-37Tr
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 22:42:48 +0000
+	Wed, 16 Dec 2026 22:43:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7C36860DA8;
-	Wed, 16 Dec 2026 22:42:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AE6F1F00936;
-	Wed, 16 Dec 2026 22:42:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D90A46180E;
+	Wed, 16 Dec 2026 22:43:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B9F1F00936;
+	Wed, 16 Dec 2026 22:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460967;
-	bh=VJoSpP7rky4Llvl88jkEAtbPAGIgA3fqtFgrnGABNgc=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=JVrCXWbFJG9L+XbJ1D1xMpcCYoHo8DxhUHE93QlDEhD5N7cRsId13Vv9tB1njms2f
-	 MtiKfYvis0m7ZjaFCuqJe0OVYJs2kigPwvU2yFW2LN/RxbSClEVnuUNgQdgTXI470j
-	 1+/r2whsZSDE3WAc2mnH4qGUrka9JgpdBMlGwxZ687BbcGkivLO1EWI432pqeuh2qJ
-	 pD3P/Cy/5dNo9OlC4/+sPWA3PkxZLK9647ASPYgPl3BZ5pikcMmoNySrIdDERTRIlG
-	 Gk6A/KKaOaEuF+qPa9Ez+XBIOOhnxHCpdzyXkirq2pcY2xjXaRGb/vdJ1E1kCum18F
-	 sAFvoK+ZpaHNQ==
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 23:42:43 +0100
-Message-Id: <DNMIQF7HZ6IJ.2VVVDCVPCXM5@kernel.org>
-Cc: "Johan Hovold" <johan@kernel.org>, "Saravana Kannan"
- <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, <driver-core@lists.linux.dev>,
- "Geert Uytterhoeven" <geert@kernel.org>, "Brian Masney"
- <bmasney@redhat.com>, <linux-pm@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-To: "Ulf Hansson" <ulf.hansson@oss.qualcomm.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
+	s=k20260515; t=1797460988;
+	bh=/xXgyExm1dedJNSGxKE8JEMO1UVS5n7rVNFcFgnquYQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KlRfXXkUXhZtMGT94HI6QidhGprpz3yZMU/NdG5ji0akOfJjn0ThpA9C7+WQR0LSR
+	 hAopVRXgqPucr6pB5Q8mGTn61t0EydxNZeMbQco6S/ZeHNSbcKGPBAvvg+o0rgJAxR
+	 au+ZUf1DSk8mQO/z22vo3F2IICqzUsyJpUHyfuP8nEXTENKzVsNdXTEorIwH4yNYCi
+	 uskbRTdmyH5o0XqUBxTORC6gzw/LrPUH4sXeSdaahhl9pCUAWtVOPEKVS7FYvLoRQE
+	 7UZOGH2jWQ85shvkv/tToNXG+EMpm9ydsUJUTIsDuMebIfiz6Zbv8XmOCoMfmAubcx
+	 /oUfMocXpJdMg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	driver-core@lists.linux.dev,
+	Geert Uytterhoeven <geert@kernel.org>,
+	Brian Masney <bmasney@redhat.com>,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 23:43:03 +0100
+Message-ID: <20261216224303.3775581-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
 References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
- <CAPx+jO8w4cBoG8Unu4fBZi-HZ14t+2gD1PpWc2hbP0yX5pjqmw@mail.gmail.com>
-In-Reply-To: <CAPx+jO8w4cBoG8Unu4fBZi-HZ14t+2gD1PpWc2hbP0yX5pjqmw@mail.gmail.com>
+X-Patch-Reply: applied
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,41 +77,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 16, 2026 at 4:31 PM CET, Ulf Hansson wrote:
-> On Wed, Dec 9, 2026 at 2:25=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qualc=
-omm.com> wrote:
->> Ulf Hansson (2):
->>   driver core: Fix race between sync_list flush and driver cleanup
+On Wed,  9 Dec 2026 14:25:23 +0100, Ulf Hansson wrote:
+> [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
 
-I think this patch intermediately introduces a potential UAF in
-device_links_driver_cleanup() because it introduces a path that can reach t=
-he
-dangling entry fixed by the subsequent patch below, which seems a bit
-unfortunate.
+Applied, thanks!
 
->>   driver core: Fix use-after-free for devs in the deferred_sync list
+  Branch: driver-core-testing
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-That said, it appears to me that simply flipping the order of the two patch=
-es
-does the trick.
+[2/2] driver core: Fix use-after-free for devs in the deferred_sync list
+      commit: 38069010dab4
+[1/2] driver core: Fix race between sync_list flush and driver cleanup
+      commit: f5cbf7b4fdcb
 
-In fact, this seems even cleaner since we now introduce the helper straight=
- away
-and simply reuse it in the subsequent patch.
+The patches will appear in the next linux-next integration (typically within 24
+hours on weekdays).
 
-> Danilo, would it be possible to pick this for v7.5? There is no need
-> to queue this for fixes for v7.4 in my opinion.
-
-I applied it with the order flipped, please let me know if there are any
-concerns with this.
-
-Thanks,
-Danilo
+The patches are in the driver-core-testing branch and will be promoted to
+driver-core-next after validation.
 
