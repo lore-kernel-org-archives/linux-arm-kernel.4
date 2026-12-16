@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8AD606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C575B606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ftQYDI9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaICbKfT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IDDobxbT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lyd1FIfB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xeujEG6P5Vs4Ct69bthR13hMZdCatXqj40F+w4zleic=; b=4ftQYDI9sXmhI0
-	ExGBzBQKD77gy0AaOh0X+2LASF65vlU2EynPP74QtiSnpWi0PZ0zSbo0lunVNDeuNZQea9AVppB3Z
-	Ipl9qpYvTxBlh61cB53/c9t//kdYfTttZ1lc8pSL6C0yIK0c99hOBuS4O+mMvH9aizaX1uqmt0Nj8
-	TC2veGvg7BUYE28ox+y94G5FXuUPvZ346Oe2cTOwa0iAshFNBeiSCDrYo7FXPvQY5849m8IZWB0wf
-	x/3G68AIMrpE7DU2boaL3z3YlAv8vZq1w4pFAlEkPEvZ2reZABEcSUuuBCrc5b3iVXZ4QUT4UMaPa
-	/pSq0mzfkOckI99esKtQ==;
+	List-Owner; bh=uvVQbIT8Jt/ERvJK4apn/BspCaQrtR9Nb/kdjU5Ady8=; b=IDDobxbTFKykGX
+	KEGTKpY1YFVQ3IsydLefKjKUAYSP8eCB4blmyWc8bVGuIvUOhOLIMnR/vycfvCPpNXn+6SXwxF9T0
+	C4wboRjrBWczw2pb8gOGyxYOHWkcU04Kkf7Rg28kXUDINhE3h4BwQGFL1OuwjRcZ4wvUs9gLHMhP8
+	CD1BTmmNY7X/+apfbUY98H1th5upxtVM8mksJjSIeQSqJVWHPgrTwB/0sPiWxM+xu00HFtDputi2Q
+	VqWRRK3aDRixH2npHvxVw1xarTUmFBzPAfmnZJqLfBa2Qh5OP6sDiBKiJJdHaWHzhr7eOXA4heEyx
+	sW4TVrdzaUrpiqX2tMbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhp4-0000000Cbk9-1XuX;
-	Wed, 16 Dec 2026 05:45:06 +0000
+	id 1xdhpH-0000000Cbtu-20ZW;
+	Wed, 16 Dec 2026 05:45:19 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhp2-0000000Cbi7-1NnL
+	id 1xdhpG-0000000Cbsc-120X
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 05:45:04 +0000
+	Wed, 16 Dec 2026 05:45:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BD768624F5;
+	by tor.source.kernel.org (Postfix) with ESMTP id 8968A6250C;
+	Wed, 16 Dec 2026 05:45:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446091F0156C;
 	Wed, 16 Dec 2026 05:45:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBF111F0157A;
-	Wed, 16 Dec 2026 05:44:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399902;
-	bh=xeujEG6P5Vs4Ct69bthR13hMZdCatXqj40F+w4zleic=;
+	s=k20260515; t=1797399917;
+	bh=uvVQbIT8Jt/ERvJK4apn/BspCaQrtR9Nb/kdjU5Ady8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YaICbKfTZRyWpxI+v15uDl8oub58JcTGuesJnXwXdgJ7kSl+3Hr6N+uXSGneD3Wpz
-	 Iby3zjPG3id8BIvwh5rQ50YKb0Q9byf6BptcHNc3Ej4MsA+RR8oc4USWHQP6nrduqv
-	 UNFiBT5zw5MGMUP2U7oGq0k0JJqiMlhzy5ea1CUUQ6s6K3wwoYZ7e1tPzkSj5z1cCX
-	 fwM2eRmqmdosaV8ihEZQPKKuofaQRzBOa+dWf+BFyuJfNk/WT085yk1J6ORRRaTT0b
-	 L9/SLed+zTC3NEzQy4g9Xr52aY9lWkQU24/Kci8eNTCZVKRSw9rPCb2aVBDo9xhz+o
-	 g0gBdJDoPsqMA==
+	b=Lyd1FIfB59WVB2XQ6Gvv00T4YoO7K0yVe4uTjZ/XNTlLqBVOVaWENQnGtBhmTFVQH
+	 kiGJftM0fREOV90qrnBawHXGiIjycRXjUsYob1ASrg0ws91Hiub8Ra5NoZjl9v9BPY
+	 VYnliT04AyYXu+sFLc75jKsDEgnjh5+Ab43ZNfWT16FcygxopSRWLFSvIByv28N16E
+	 dvhy5MN0095E9qcuFkFhd0M2UZzN6oVxzry3GMEUJTNbIPaviRj/K/yIu4cso7E2OO
+	 EWwPHCNCEBmzUxgTkU7asKXcTwlpNOGNbK16QmXjVanoe4DhqOJzh9Jx+qQwb0LR50
+	 3ZT2CUf11g5JQ==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -87,9 +87,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 27/37] dma-contiguous: Identify shared CMA allocations before release
-Date: Wed, 16 Dec 2026 11:07:57 +0530
-Message-ID: <20261216053807.127524-28-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 28/37] dma-direct: Use CoCo shared allocation and release
+Date: Wed, 16 Dec 2026 11:07:58 +0530
+Message-ID: <20261216053807.127524-29-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -114,129 +114,308 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add cma_contains() to check a page range against a CMA area's memory
-ranges. Add dma_is_cma_page() to check the device, per-NUMA or default
-CMA areas selected by the DMA contiguous allocator.
+Use dma_alloc_contiguous() with __DMA_ATTR_ALLOC_CC_SHARED for CMA
+allocations and alloc_cc_shared_node() for shared buddy fallback. Leave
+allocation-size rounding to these helpers.
 
-A page lying within a CMA area does not necessarily belong to a CMA
-allocation: movable buddy pages can borrow CMA pageblocks. Shared buddy
-allocations from alloc_cc_shared_node() are nonmovable, so this lookup
-can distinguish them from shared CMA allocations before selecting a
-private transition and release helper.
+Have __dma_direct_free_pages() identify CMA allocations before selecting
+the release path. Release CMA allocations through dma_free_contiguous()
+with matching attributes, shared buddy allocations through
+free_cc_shared(), and ordinary buddy allocations through
+free_pages_exact().
 
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- include/linux/cma.h         |  2 ++
- include/linux/dma-map-ops.h |  6 ++++++
- kernel/dma/contiguous.c     | 29 +++++++++++++++++++++++++++++
- mm/cma.c                    | 17 +++++++++++++++++
- 4 files changed, 54 insertions(+)
+ kernel/dma/direct.c | 128 +++++++++++++++-----------------------------
+ 1 file changed, 43 insertions(+), 85 deletions(-)
 
-diff --git a/include/linux/cma.h b/include/linux/cma.h
-index 8555d38a97b1..bd783b32d47c 100644
---- a/include/linux/cma.h
-+++ b/include/linux/cma.h
-@@ -49,6 +49,8 @@ extern int cma_init_reserved_mem(phys_addr_t base, phys_addr_t size,
- 					struct cma **res_cma);
- extern struct page *cma_alloc(struct cma *cma, unsigned long count, unsigned int align,
- 			      bool no_warn);
-+bool cma_contains(struct cma *cma, const struct page *pages,
-+		unsigned long count);
- extern bool cma_release(struct cma *cma, const struct page *pages, unsigned long count);
+diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+index 16c3144004ad..eb8612fa5b1c 100644
+--- a/kernel/dma/direct.c
++++ b/kernel/dma/direct.c
+@@ -11,10 +11,10 @@
+ #include <linux/scatterlist.h>
+ #include <linux/pfn.h>
+ #include <linux/vmalloc.h>
+-#include <linux/set_memory.h>
+ #include <linux/slab.h>
+ #include <linux/pci-p2pdma.h>
+ #include <linux/cc_platform.h>
++#include <linux/cc_shared.h>
  
- struct page *cma_alloc_frozen(struct cma *cma, unsigned long count,
-diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
-index 7bf99f837bbf..5022987e6c56 100644
---- a/include/linux/dma-map-ops.h
-+++ b/include/linux/dma-map-ops.h
-@@ -91,6 +91,7 @@ static inline void set_dma_ops(struct device *dev,
- #endif /* CONFIG_ARCH_HAS_DMA_OPS */
+ #include "direct.h"
  
- #ifdef CONFIG_DMA_CMA
-+bool dma_is_cma_page(struct device *dev, struct page *page);
- struct cma *dev_get_cma_area(struct device *dev);
- struct cma *dma_contiguous_get_area_by_idx(unsigned int idx);
+@@ -81,26 +81,6 @@ bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
+ 		min_not_zero(dev->coherent_dma_mask, dev->bus_dma_limit);
+ }
  
-@@ -109,6 +110,11 @@ void dma_free_contiguous(struct device *dev, struct page *page, size_t size,
- 
- void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
- #else /* CONFIG_DMA_CMA */
-+static inline bool dma_is_cma_page(struct device *dev, struct page *page)
-+{
-+	return false;
-+}
-+
- static inline struct cma *dev_get_cma_area(struct device *dev)
+-static int dma_set_decrypted(struct device *dev, void *vaddr, size_t size)
+-{
+-	int ret;
+-
+-	ret = set_memory_decrypted((unsigned long)vaddr, PFN_UP(size));
+-	if (ret)
+-		pr_warn_ratelimited("leaking DMA memory that can't be decrypted\n");
+-	return ret;
+-}
+-
+-static int dma_set_encrypted(struct device *dev, void *vaddr, size_t size)
+-{
+-	int ret;
+-
+-	ret = set_memory_encrypted((unsigned long)vaddr, PFN_UP(size));
+-	if (ret)
+-		pr_warn_ratelimited("leaking DMA memory that can't be re-encrypted\n");
+-	return ret;
+-}
+-
+ static struct page *dma_direct_alloc_swiotlb(struct device *dev, size_t size,
+ 		unsigned long attrs)
  {
+@@ -114,17 +94,22 @@ static struct page *dma_direct_alloc_swiotlb(struct device *dev, size_t size,
+ 	return page;
+ }
+ 
+-/* Backing can come from CMA or the exact-size buddy fallback. */
+ static void __dma_direct_free_pages(struct device *dev, struct page *page,
+ 		size_t size, unsigned long attrs)
+ {
+-	dma_free_contiguous(dev, page, size, attrs);
++	if (dma_is_cma_page(dev, page))
++		dma_free_contiguous(dev, page, size, attrs);
++	else if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
++		free_cc_shared(page_address(page));
++	else
++		free_pages_exact(page_address(page), size);
+ }
+ 
+ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+-		gfp_t gfp, bool allow_highmem)
++		gfp_t gfp, bool allow_highmem, unsigned long attrs)
+ {
+ 	int node = dev_to_node(dev);
++	bool shared = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
+ 	struct page *page;
+ 	u64 phys_limit;
+ 	void *va;
+@@ -132,18 +117,28 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+ 	WARN_ON_ONCE(!PAGE_ALIGNED(size));
+ 
+ 	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
+-	page = dma_alloc_contiguous(dev, size, gfp, 0, NULL);
++	page = dma_alloc_contiguous(dev, size, gfp, attrs, NULL);
+ 	if (page) {
+ 		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
+ 		    (allow_highmem || !PageHighMem(page)))
+ 			return page;
+ 
+-		__dma_direct_free_pages(dev, page, size, 0);
++		__dma_direct_free_pages(dev, page, size, attrs);
+ 	}
+ 
+-	while ((va = alloc_pages_exact_nid(node, size, gfp)) &&
+-	       !dma_coherent_ok(dev, virt_to_phys(va), size)) {
+-		free_pages_exact(va, size);
++	for (;;) {
++		if (shared)
++			va = alloc_cc_shared_node(node, gfp, size);
++		else
++			va = alloc_pages_exact_nid(node, size, gfp);
++
++		if (!va || dma_coherent_ok(dev, virt_to_phys(va), size))
++			break;
++
++		if (shared)
++			free_cc_shared(va);
++		else
++			free_pages_exact(va, size);
+ 
+ 		if (IS_ENABLED(CONFIG_ZONE_DMA32) &&
+ 		    phys_limit < DMA_BIT_MASK(64) &&
+@@ -209,7 +204,7 @@ static void *dma_direct_alloc_no_mapping(struct device *dev, size_t size,
+ {
+ 	struct page *page;
+ 
+-	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, true);
++	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, true, 0);
+ 	if (!page)
+ 		return NULL;
+ 
+@@ -309,8 +304,12 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 		return NULL;
+ 	}
+ 
+-	/* we always manually zero the memory once we are done */
+-	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, allow_highmem);
++	/*
++	 * Private allocations are zeroed below; shared allocators return zeroed
++	 * memory.
++	 */
++	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO,
++					allow_highmem, attrs);
+ 	if (!page)
+ 		return NULL;
+ 
+@@ -325,14 +324,6 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 		set_uncached = false;
+ 	}
+ 
+-	if (mark_mem_decrypt) {
+-		void *lm_addr;
+-
+-		lm_addr = page_address(page);
+-		if (set_memory_decrypted((unsigned long)lm_addr, PFN_UP(size)))
+-			goto out_leak_pages;
+-	}
+-
+ 	if (remap) {
+ 		pgprot_t prot = dma_pgprot(dev, PAGE_KERNEL, attrs);
+ 
+@@ -343,7 +334,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 		cpu_addr = dma_common_contiguous_remap(page, size, prot,
+ 					__builtin_return_address(0));
+ 		if (!cpu_addr)
+-			goto out_encrypt_pages;
++			goto out_free_pages;
+ 	} else {
+ 		cpu_addr = page_address(page);
+ 	}
+@@ -370,15 +361,10 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 	if (remap)
+ 		dma_common_free_remap(cpu_addr, size);
+ 
+-out_encrypt_pages:
+-	if (mark_mem_decrypt &&
+-	    dma_set_encrypted(dev, page_address(page), size))
+-		goto out_leak_pages;
+-
++out_free_pages:
+ 	if (!swiotlb_free(dev, page, size))
+-		__dma_direct_free_pages(dev, page, size, 0);
+-	return NULL;
+-out_leak_pages:
++		__dma_direct_free_pages(dev, page, size, attrs);
++
  	return NULL;
-diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
-index 4cb3c3cde1a8..6864c3aba18d 100644
---- a/kernel/dma/contiguous.c
-+++ b/kernel/dma/contiguous.c
-@@ -465,6 +465,35 @@ static struct page *__dma_alloc_contiguous(struct device *dev, size_t size,
- 	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
  }
  
-+/**
-+ * dma_is_cma_page() - check the DMA CMA areas for a page
-+ * @dev: Device used for allocation, or NULL.
-+ * @page: Page to check.
-+ *
-+ * Match the area selection in dma_free_contiguous(). Range membership alone
-+ * does not establish CMA ownership: movable buddy pages can also use CMA
-+ * pageblocks. Shared buddy allocations from alloc_cc_shared_node() are
-+ * nonmovable, so they cannot come from these areas.
-+ *
-+ * Return: true if @page lies in one of the selected CMA areas.
-+ */
-+bool dma_is_cma_page(struct device *dev, struct page *page)
-+{
-+	struct cma *cma;
-+
-+	if (dev && dev->cma_area)
-+		return cma_contains(dev->cma_area, page, 1);
-+
-+#ifdef CONFIG_DMA_NUMA_CMA
-+	cma = dma_contiguous_numa_area[page_to_nid(page)];
-+	if (cma_contains(cma, page, 1))
-+		return true;
-+
-+#endif
-+	cma = dma_contiguous_default_area;
-+	return cma_contains(cma, page, 1);
-+}
-+
- static void __dma_free_contiguous(struct device *dev, struct page *page,
- 		size_t size)
+@@ -386,7 +372,6 @@ void dma_direct_free(struct device *dev, size_t size,
+ 		void *cpu_addr, dma_addr_t dma_addr, unsigned long attrs)
  {
-diff --git a/mm/cma.c b/mm/cma.c
-index 9ec1d1fd5dff..14f9a9ff8fb3 100644
---- a/mm/cma.c
-+++ b/mm/cma.c
-@@ -997,6 +997,23 @@ static struct cma_memrange *find_cma_memrange(struct cma *cma,
- 	return cmr;
+ 	phys_addr_t phys;
+-	bool mark_mem_encrypted = false;
+ 	struct io_tlb_pool *swiotlb_pool;
+ 	unsigned int page_order = get_order(size);
+ 
+@@ -397,9 +382,6 @@ void dma_direct_free(struct device *dev, size_t size,
+ 	if (force_dma_unencrypted(dev))
+ 		attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
+ 
+-	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+-		mark_mem_encrypted = true;
+-
+ 	if (dma_direct_use_no_mapping(dev, attrs)) {
+ 		/* cpu_addr is a struct page cookie, not a kernel address */
+ 		__dma_direct_free_pages(dev, cpu_addr, size, 0);
+@@ -427,10 +409,6 @@ void dma_direct_free(struct device *dev, size_t size,
+ 
+ 	phys = dma_to_phys(dev, dma_addr);
+ 	swiotlb_pool = swiotlb_find_pool(dev, phys);
+-	if (swiotlb_pool)
+-		/* Swiotlb doesn't need a page attribute update on free */
+-		mark_mem_encrypted = false;
+-
+ 	if (is_vmalloc_addr(cpu_addr)) {
+ 		vunmap(cpu_addr);
+ 	} else {
+@@ -438,21 +416,11 @@ void dma_direct_free(struct device *dev, size_t size,
+ 			arch_dma_clear_uncached(cpu_addr, size);
+ 	}
+ 
+-	if (mark_mem_encrypted) {
+-		void *lm_addr;
+-
+-		lm_addr = phys_to_virt(phys);
+-		if (set_memory_encrypted((unsigned long)lm_addr, PFN_UP(size))) {
+-			pr_warn_ratelimited("leaking DMA memory that can't be re-encrypted\n");
+-			return;
+-		}
+-	}
+-
+ 	if (swiotlb_pool)
+ 		swiotlb_free_from_pool(dev, phys, swiotlb_pool);
+ 	else
+ 		__dma_direct_free_pages(dev, dma_direct_to_page(dev, dma_addr),
+-					size, 0);
++					size, attrs);
  }
  
-+/**
-+ * cma_contains() - check whether a page range lies within a CMA area
-+ * @cma: CMA area, or NULL.
-+ * @pages: First page of the range.
-+ * @count: Number of pages in the range.
-+ *
-+ * This does not distinguish CMA allocations from movable pages temporarily
-+ * allocated from CMA pageblocks by the buddy allocator.
-+ *
-+ * Return: true if the range lies within a single CMA memory range.
-+ */
-+bool cma_contains(struct cma *cma, const struct page *pages,
-+		unsigned long count)
-+{
-+	return find_cma_memrange(cma, pages, count) != NULL;
-+}
-+
- static void __cma_release_frozen(struct cma *cma, struct cma_memrange *cmr,
- 		const struct page *pages, unsigned long count)
+ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+@@ -482,38 +450,34 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 		goto setup_page;
+ 	}
+ 
+-	page = __dma_direct_alloc_pages(dev, size, gfp, false);
++	page = __dma_direct_alloc_pages(dev, size, gfp, false, attrs);
+ 	if (!page)
+ 		return NULL;
+ 
+ 	cpu_addr = page_address(page);
+ setup_page:
+-	if (mark_mem_decrypt) {
+-		if (dma_set_decrypted(dev, cpu_addr, size))
+-			goto out_leak_pages;
+-	} else {
++	if (!mark_mem_decrypt)
+ 		memset(cpu_addr, 0, size);
+-	}
+ 
+ 	*dma_handle = phys_to_dma_direct(dev, page_to_phys(page),
+ 					 attrs & __DMA_ATTR_ALLOC_CC_SHARED);
+ 	return page;
+-out_leak_pages:
+-	return NULL;
+ }
+ 
+ void dma_direct_free_pages(struct device *dev, size_t size,
+ 		struct page *page, dma_addr_t dma_addr,
+ 		enum dma_data_direction dir)
  {
++	unsigned long attrs = 0;
+ 	phys_addr_t phys;
+-	void *vaddr = page_address(page);
+ 	struct io_tlb_pool *swiotlb_pool;
++
+ 	/*
+ 	 * if the device had requested for an unencrypted buffer,
+ 	 * convert it to encrypted on free
+ 	 */
+-	bool mark_mem_encrypted = force_dma_unencrypted(dev);
++	if (force_dma_unencrypted(dev))
++		attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
+ 
+ 	/* If page is not from an atomic pool, dma_free_from_pool_page() fails */
+ 	if (IS_ENABLED(CONFIG_DMA_COHERENT_POOL) &&
+@@ -522,16 +486,10 @@ void dma_direct_free_pages(struct device *dev, size_t size,
+ 
+ 	phys = page_to_phys(page);
+ 	swiotlb_pool = swiotlb_find_pool(dev, phys);
+-	if (swiotlb_pool)
+-		mark_mem_encrypted = false;
+-
+-	if (mark_mem_encrypted && dma_set_encrypted(dev, vaddr, size))
+-		return;
+-
+ 	if (swiotlb_pool)
+ 		swiotlb_free_from_pool(dev, phys, swiotlb_pool);
+ 	else
+-		__dma_direct_free_pages(dev, page, size, 0);
++		__dma_direct_free_pages(dev, page, size, attrs);
+ }
+ 
+ #if defined(CONFIG_ARCH_HAS_SYNC_DMA_FOR_DEVICE) || \
 -- 
 2.43.0
 
