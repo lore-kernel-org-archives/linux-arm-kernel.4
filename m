@@ -2,116 +2,128 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12DF606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1A8606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:33:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zAQdf2/Y;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=KuvmsFeN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WTZ0hm/F;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H4EpihNx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:Date:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
+	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cGf1eD1lODSpbSgJEEY6nx/13Rql3tG3fQl4lvgy3kA=; b=zAQdf2/YvzWBSpN8HZatK3Rcmd
-	zQLLfbrzsa65YOsM5P07xVkM6fPdijbn+ngexu1w6S+AYHgFJ/q82PnePX7Q/bQ5nWl4+m23ndTDx
-	gOnwqunoKC5DTUyWzpGnPdr0Vci4DLay0ifGkwm5pZ5wQzbVvmIw5bXEst+l+hYnipnCLV6MfcyZR
-	zWZwghneLXHdLpTQWZYGhZwbW0P7mpb/iTd10oNMFBheHsWyIfKTjNJEGGfAzOgy7A52WFjOPBuWH
-	283C01ijzhoC0otLeL80PP5ZoibEWVW8CXLhKPemSFixzbD5GPGKW+aPZzHMx7k8bZBb2FzgHySmI
-	yuysJqsg==;
+	bh=zR/nvBsWHF4oPqH6nhgV0V8poind3swEhNlq4+TewBs=; b=WTZ0hm/FP8e2SJ461phjoMJDBz
+	obnFkpvY4IJ8LuczS/k2gnHn++g1GSHzIOCvqiLoniv3z+zT9oCSGFAjPaZj/20FmkRX9bO+nVykL
+	SPvcLXVGERM9Y//0CtlXdfVlzp7E/dlsbrr8RGZcQifayD3Y0dHvGWe/NkhvFabYmCyhl9FOih9Sf
+	moYAy9e+2LkDiwE99CQir2DXuG/4a4JcuMRyVIOSabfbJWAKU2NeF+rvE9DSNJwHLu5DdqniB/YjS
+	POhySDN/8YSGr5XKftjLZHZcGnQKiVEa26f3ZxmVSsSc9eEaa+PjhhcsG8oYt9rAsegornGhhSNOd
+	Q4wPeyfg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdruA-0000000EOwk-2UtE;
-	Wed, 16 Dec 2026 16:31:02 +0000
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+	id 1xdrwQ-0000000EPHO-0yEL;
+	Wed, 16 Dec 2026 16:33:22 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdru8-0000000EOvk-0k39
+	id 1xdrwN-0000000EPGB-0ykT
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 16:31:01 +0000
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1602056f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:30:59 -0800 (PST)
+	Wed, 16 Dec 2026 16:33:21 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so20080445e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:33:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797438658; x=1798043458; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cGf1eD1lODSpbSgJEEY6nx/13Rql3tG3fQl4lvgy3kA=;
-        b=KuvmsFeNggbN+SdgSP5/qlqv1OuD3vtj3T1blI1MEdjjLOplwP7RsuYSj5h6UXUruO
-         0M2Epsx0Hww6wFfF31hdx086SJvFLEd2uQdEnD0pnYFwTgTuqJtS+nKIEovw/C4U0MYV
-         FJJs/J394EpVJt0T+HGMt/dtJdg/xLz9YsA+eDmEgEd16+hejndh5MvmugWDTKgyMOwG
-         g3BV4hiV31ttam6ixJLHx6xmOCZt/6G5Fi4rMmFMv6KB31Fbu/E6ViXnsrXI3raQ2Ucx
-         IUx7po8JdZ+UP6V76BZt1L5om7ux9D2gk1yCZKpM4VfxPS860cKjNcldEE3GZH4EG7za
-         3X8g==
+        d=linaro.org; s=google; t=1797438797; x=1798043597; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zR/nvBsWHF4oPqH6nhgV0V8poind3swEhNlq4+TewBs=;
+        b=H4EpihNxnnAy6MLceKdqjBIpMp8N3f34vWoCx2yTHmQfenhiYpsaj9hRXnCsKCbrfj
+         IUglbu6Cy43ni5VIViN5DXbaNmpkKQ+dJBK8KBBndjr2zFEokzSR59L1RFFS5HR3EW9d
+         Fex5D98qJWMgbOVOzXpwNOhfbg2eC5VK0Z+GcmsofMyinhM9GicAzXZVWdniSB0orZYS
+         CAavasraROidQ6OP206gowcrF8a3cmtjnzlMEqzz/OyiB/lu9bjGx1Zd4xqqL0Mt7Sr0
+         NsX2ZjWINhfLoFyAiTAsLYR9Gb4yJF4148haeZs//A8ywVnmvvGJsepK8/1s2lPSMMcY
+         Ochw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438658; x=1798043458;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cGf1eD1lODSpbSgJEEY6nx/13Rql3tG3fQl4lvgy3kA=;
-        b=ZjOXpGn9XK7iYpsNBoydahCXl+T8kISsBuc8cPObZT6B1To7xxxvg8rqlffnf5G0k6
-         S7Nsu0VgkNCgxqvV9E96LLHgCyzSoN9nvtvTym8Km1mB9jTIaZXoW1dSe44eUiZ30Tth
-         FyGozEwiM9FflHee9DSh2ECehBrrFJ/Z7CCuXI02nE2Uyse1Ri7tOIoWqTvx9xL9W39K
-         eSZB7wAsazDqeWSrqJgBskQqjKIU1WkFvHBVCz7Vl1fPpyDClNyn0QivbGJX6dZE7Lhi
-         Dy6Ymz1d7gJ0sRR0ci1VvNhGpwZGbuyWzOnpsCTIIc3ZJAb7bN90crqEkjAVRpIsZdIx
-         AmxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhXJqLD98ueAQSpPBZQn/89/0PODGeOTtP9GPnvPCZYtZD6DQaxgeq2/jh2IHDNf5lOWVdUM68tei2V38c7TDz@lists.infradead.org
-X-Gm-Message-State: AB4q+uFU9Po2fhujBMWlrx6J8ezXdCYecZJzwncxdaNhwpPn1BJdnCsQ
-	tj23LdpTyh3IBBhqDZD5ljQ/x8Gz2+CmbUco2HJKn5oqCJZsTuEzNusyKXc1gubfWNo=
-X-Gm-Gg: AZFdTZd206tS0UI2uJZpnxxLf1NWB5coSKw6aHrx6PSwCUc6D0EfGnop1/j7zMcKBZk
-	Vi55rSFXD370Is3d+SDTXwxdAhf4IE59OjOm6y4f5iXCp2+hY2g/aBJ0iYXyE0Un4FjhjriVWQJ
-	/bW4rpK18uScdXw+5s8L9GkvHyg+kmXuFZ0Ojct3Ot1pBSz9iCl1sSPAdwOPdcEvnr/Bovsvz3g
-	euCxT5i+aO+qb6oF/HZz188EcncbTffsY5DpIVdahd2fedMwnvPfCjB1wPzdwCxiRy6CFQMtnlh
-	Fv/6Fiyvk8si5dGfXqRGvI1uugkT0RPrccGYvQU6wDvE96jF5k2SveNZZjQdmYQ8Fs4oz8O+29m
-	lX4+CYuK3xPrywX9SXS37OmY084RTQm0NQP+JzBjVNUMMw+ky4CA6k1+KMLAIJuE4EHEkHrLmPA
-	K+nsXpKMsR21nMzHDldXcRgTqqh50oUiKu4E4U7lPh9Krxq8zuoPbKXTeommLEU92+6VGsKfehl
-	fz9AxUtXwzZ+os3VyNvYBnTulf4enadfHbGZikSTMxlrinSa/xyNMzv+ffbApHJivdtKwmN32b7
-	vORot9Uj+w8u96tKZm8DsMAKrMiTewP0XIwiInwlgE5QFNee0A==
-X-Received: by 2002:a05:6000:4211:b0:492:3176:3d6f with SMTP id ffacd0b85a97d-4ea5de0967dmr6275122f8f.47.1797438658208;
-        Wed, 16 Dec 2026 08:30:58 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c819sm8009802f8f.29.2026.12.16.08.30.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:30:57 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Wed, 16 Dec 2026 17:35:03 +0100
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 04/28] dmaengine: bcm2835: Add NO_WAIT_RESP,
- DMA_WIDE_SOURCE and DMA_WIDE_DEST flag
-Message-ID: <ayK9t9H5s7O3nAnu@apocalypse>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-5-andrea.porta@suse.com>
- <axChhqXuweWTVyNN@SMW015318>
- <axliy_W_3n4D_MB-@apocalypse>
- <axlqLPbuTvcK6c_t@apocalypse>
- <axxxP6H1wmOuK6mN@SMW015318>
+        d=1e100.net; s=20260707; t=1797438797; x=1798043597;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zR/nvBsWHF4oPqH6nhgV0V8poind3swEhNlq4+TewBs=;
+        b=a3bFN2cxXQwmWWTMwEhmExr3XcugruGn8OdmYzYr0Lx55c3fcQk2COQpUdxm0ZsW/p
+         EAF6oYaK8fzaHJEAa5NSs+3H2UTDPUlJ+9VvEV0hxjJMGNbZt7hVGZtLNNciREmKuPwD
+         vyoqOXW0rUgEoZDq7/MZ3ub86V5dAM6LGgnKI0kVB94tHgKoMF/2TxH5kj42hspNAuZF
+         pHK6uDCe1MUN6AyxCMRTmBjpsIjoi7KjhTeTJvviLlub8pmHLN6bjvABwxK9XAVPbeKS
+         OK0ojIRDIFfrVGhEJHWP5wnhX7ItFOIFrjl8mDmNJbnn0OgDs0q54MOIjU1YfKdPKqJr
+         BfcA==
+X-Forwarded-Encrypted: i=1; AL+hErFJRsgBNAwBXdlNL1rNuS7HUwNq/6YTp4RrbYE7Mvvt32rw656Pik+yud5i1Lz7VIwAJ5rCroo4KuIGPxMD9ILZ@lists.infradead.org
+X-Gm-Message-State: AB4q+uFvstOLiC2W05VIbWrTpDo/0OoGk45xpvFQ3xgnedOEBW4VOENT
+	Bjomka3wwUBYHJxKPDqUuyZ/tZPDeSajGNDZ7z7rUdIDIv4CG2G+dIWKFGrT0L1nXfs=
+X-Gm-Gg: AZFdTZcdXfE4O5vizZ10Ji4AoBpOyI3fURNH0t4UJq+CQJQ8825cWIMTWCHh7Yei+ek
+	iuOq3ZflviY6jdBShUHMl5K2sJrfY2V0/I3p2KJh07YLOAEZdWBUQ/w66NSwQ1EMztr7QHueyrw
+	3UBg/IxBbVyAbDf2DtctFo3b3NV8bxi43blrvnsPgnV3DgeQXTBJLSZ+bsnZCflvPMiJqJGdWGV
+	gY8t2pedHPWQBm6kHX4sB8FXR4ZojAStJCmB9jhY0PFy8K1QIn+DySiZO9vFxbTaMweqdX2EQ8L
+	bRdyi35IyRwwM3q4O57kJ8om56STcptTTE8dCI2tFQ2gCsYrbpQimI7Xsb7j74ux4kBAnOEtcMp
+	5xKdwFLSbtC+uNfWup6jKPUrZAHikxAfveWQzbm/oLxp4rbF15Bb02KZqrMUZrztVuD9dXZmwkp
+	/hr2nbqUAo/AF2lC3raro706TXL7oHJLDpDAnJG2KGs5V7tBUSjYuRsXRmOTEGYOSODNMtM+loS
+	5dK+M3nwQqwciUxHIgaaHPAkkF03Hj7ry/qxcC4aCBl8G9WhpPHfDA6/L5bIA84a3beynixUWm1
+	+ly1Boq27ZF3q/3xB2u4V7ODOAf2eNOt/xssKVhiZv+KxjPiYIl7qEdDAe6oQKaU2hUSb7wYOPM
+	GFxNscHy+FNW5pCh25HgKgjiowiqdow==
+X-Received: by 2002:a05:600c:350e:b0:4bd:8751:8a59 with SMTP id 5b1f17b1804b1-4bd936bde51mr56210555e9.18.1797438796607;
+        Wed, 16 Dec 2026 08:33:16 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:77a8:e8de:7c85:22dd? ([2a01:e0a:106d:1080:77a8:e8de:7c85:22dd])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm119731915e9.9.2026.12.16.08.33.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 08:33:16 -0800 (PST)
+Message-ID: <d3e6a01f-87f3-40d1-8112-a6c8e20f5ffe@linaro.org>
+Date: Wed, 16 Dec 2026 17:33:15 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axxxP6H1wmOuK6mN@SMW015318>
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 2/3] soc: amlogic: clk-measure: enable the bus clock
+To: Lucas Tanure <tanure@linux.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org
+References: <20261216161258.1715473-1-tanure@linux.com>
+ <20261216161258.1715473-3-tanure@linux.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261216161258.1715473-3-tanure@linux.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_083100_241136_AA58997A 
-X-CRM114-Status: GOOD (  39.69  )
+X-CRM114-CacheID: sfid-20261216_083319_320297_14AAEAD2 
+X-CRM114-Status: GOOD (  17.28  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,105 +134,62 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frank,
-
-On 15:55 Fri 11 Dec     , Frank Li wrote:
-> On Wed, Dec 09, 2026 at 03:48:12PM +0100, Andrea della Porta wrote:
-> > Hi again,
-> >
-> > On 15:16 Wed 09 Dec     , Andrea della Porta wrote:
-> > > Hi Frank,
-> > >
-> > > On 16:53 Wed 02 Dec     , Frank Li wrote:
-> > > > On Fri, Nov 27, 2026 at 01:21:54PM +0100, Andrea della Porta wrote:
-> > > > > From: Phil Elwell <phil@raspberrypi.com>
-> > > > >
-> > > > > Use bit 27 of the dreq value (the DREQ cell of the DT DMA specifier) to
-> > > > > request that the WAIT_RESP bit is not set.
-> > > > >
-> > > > > Use bits 24 and 25 of the dreq value to request that wide source reads
-> > > > > or wide dest writes are required.
-> > > > >
-> > > > > These bits are only interpreted by the driver, which translates them
-> > > > > into the corresponding bits of the TI register (or of the info field of
-> > > > > the control blocks): they are never written to the hardware as they
-> > > > > are.
-> > > > >
-> > > > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> > > > > Signed-off-by: Phil Elwell <phil@raspberrypi.com>
-> > > > > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > > ---
-> > > > >  drivers/dma/bcm2835-dma.c | 22 ++++++++++++++++++----
-> > > > >  1 file changed, 18 insertions(+), 4 deletions(-)
-> > > > >
-> > > > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> > > > > index 5a9854a3c08e..7bd1fbb2c36d 100644
-> > > > > --- a/drivers/dma/bcm2835-dma.c
-> > > > > +++ b/drivers/dma/bcm2835-dma.c
-> > > > > @@ -154,6 +154,18 @@ struct bcm2835_desc {
-> > > > >  				      BCM2835_DMA_FLAG_WAIT_FOR_WRITES | \
-> > > > >  				      BCM2835_DMA_FLAG_DIS_DEBUG))
-> > > > >
-> > > > > +/*
-> > > > > + * Flags of the DMA specifier to be translated into TI register bits. They
-> > > > > + * are never written to the TI register as they are, as they occupy bits
-> > > > > + * which are either reserved or have a different meaning there.
-> > > > > + */
-> > > > > +#define WAIT_RESP(x) (((x) & BCM2835_DMA_FLAG_NO_WAIT_RESP) ? \
-> > > > > +		      0 : BCM2835_DMA_WAIT_RESP)
-> > > > > +#define WIDE_SOURCE(x) (((x) & BCM2835_DMA_FLAG_WIDE_SOURCE) ? \
-> > > > > +			BCM2835_DMA_S_WIDTH : 0)
-> > > > > +#define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
-> > > > > +		      BCM2835_DMA_D_WIDTH : 0)
-> > > > > +
-> > > > >  /* debug register bits */
-> > > > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> > > > >  #define BCM2835_DMA_DEBUG_FIFO_ERR		BIT(1)
-> > > > > @@ -617,8 +629,9 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
-> > > > >  {
-> > > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > > > >  	struct bcm2835_desc *d;
-> > > > > -	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC;
-> > > > > -	u32 extra = BCM2835_DMA_INT_EN | BCM2835_DMA_WAIT_RESP;
-> > > > > +	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> > > > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > > > +	u32 extra = BCM2835_DMA_INT_EN;
-> > > >
-> > > > why remove BCM2835_DMA_WAIT_RESP?  or previous is wrong for extra?
-> > >
-> > > You're right, there's no point in moving WAIT_RESP in info. Even though
-> > > it should only result in a performance issue (waiting for the response
-> > > on all frames instead of only on the last one), there's no point in doing
-> > > that.
-> >
-> > ... or so I thought. Checking downstream though, I've found that
-> > there is one specific commit that fixes exactly this (moving the WAIT_RESP
-> > flag from extra to info), for no spcified reason.
-> > I guess that not waiting for the response from every frame on a multi
-> > frames mem2mem transaction could led to instability (or maybe saturation)
-> > on the bus. After all, waiting for the response is already done in slave_sg
-> > and cyclica as well.
-> >
-> > This fix is needed though, maybe it's better to split this patch into a
-> > separate one dealing with only this bug.
+On 12/16/26 17:12, Lucas Tanure wrote:
+> On the T7, nothing enables the clock measurer bus clock, so it is
+> turned off at the end of boot as an unused clock. After that, every
+> clock in debugfs reads 0 Hz. Enable the clock when the device tree
+> gives one.
 > 
-> Yes, don't mix change, otherwise we don't know the reason why need such
-> change.
-
-Ack, I'll split into two patches in the next release, thanks!
-
-Andrea
-
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>   drivers/soc/amlogic/meson-clk-measure.c | 7 +++++++
+>   1 file changed, 7 insertions(+)
 > 
-> Frank
+> diff --git a/drivers/soc/amlogic/meson-clk-measure.c b/drivers/soc/amlogic/meson-clk-measure.c
+> index 645da75f3675..78d73006564b 100644
+> --- a/drivers/soc/amlogic/meson-clk-measure.c
+> +++ b/drivers/soc/amlogic/meson-clk-measure.c
+> @@ -7,6 +7,7 @@
+>   #include <linux/of_address.h>
+>   #include <linux/platform_device.h>
+>   #include <linux/bitfield.h>
+> +#include <linux/clk.h>
+>   #include <linux/err.h>
+>   #include <linux/seq_file.h>
+>   #include <linux/debugfs.h>
+> @@ -2000,6 +2001,7 @@ static int meson_msr_probe(struct platform_device *pdev)
+>   	struct dentry *root, *clks;
+>   	struct resource *res;
+>   	void __iomem *base;
+> +	struct clk *clk;
+>   	int i;
+>   
+>   	priv = devm_kzalloc_obj(&pdev->dev, struct meson_msr);
+> @@ -2026,6 +2028,11 @@ static int meson_msr_probe(struct platform_device *pdev)
+>   	if (IS_ERR(base))
+>   		return PTR_ERR(base);
+>   
+> +	clk = devm_clk_get_optional_enabled(&pdev->dev, NULL);
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(clk),
+> +				     "failed to get clock\n");
+> +
+>   	meson_clk_msr_regmap_config.max_register = resource_size(res) - 4;
+>   	priv->regmap = devm_regmap_init_mmio(&pdev->dev, base,
+>   					     &meson_clk_msr_regmap_config);
+
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+
+Thanks,
+Neil
 
