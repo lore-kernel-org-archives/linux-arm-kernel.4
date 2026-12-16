@@ -2,73 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BA0606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D644F606C074
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fvjnG5Bw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VV+HW/fx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nv9gkO4q;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxHdILbJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QOhdPZCTP57haJpLBpiAXQwSppjEgy4zzMLzeOGT7wo=; b=fvjnG5BwOxngjE
-	9aP/2oZmXtomezq14YEr8v3TxhvRWAQes3v8KAgn5acPyP4zDK1rNWQtCsliBt9U3PWJUCPgKB1jJ
-	6OTwkMiSJyxwYlfa1tILpbvLcma6VHtBoeAtropyMaflC2L+XrJm480tzYyU0TLbnen/G+WclEe9N
-	bzybkMC/9LevqQ2NpnnznkxGlh+/BlqXrEpqoVZQJVV6AbAKcuQTU27ov9xm1+4B2EF5VvmGhyYjM
-	53xBuRYZBDrsA4ZKsfnymvwx2nxmXsaUkyxgmvIHF/zGqoEGF3xHl0uff8yxdGz04HjnJvehqqsKF
-	l4Og7SFruzbc0dueipyw==;
+	List-Owner; bh=syFFlGXI6pMAMOmjJNHo68u3Arun9zzjOkKWXhW8u7I=; b=Nv9gkO4qZxK02r
+	By0DUYHqLhyL3rixAJqA1VMNoMOXIDZs/6IV5svr53m023r2vER+X85mb2PkslKbd2IiyPZcqrsXV
+	aGsDfyI7nmK2/HmFNoAd3x4YQzPcKo/pbxUwWtnctkt+bgx88ahjVNkGZn/I61MepQ1+UxkqPV0Sm
+	LE5TTOgKpbJRfFMROJMxEIGZcYMHOWa23yz1IC4voqoTqvJgh1J2xMQ4m0ErXs86DCgRjzPSmYi0Z
+	qNOtN/YWvoniyWkX9VAjRH1rtTYHPf+2t6py+gFRs0dZPhjYjJ/OfABCG0nWiGem6Wk3vh1Cm2mjZ
+	rAVAm4g2JRk4ITa+4rjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjxq-0000000CsvQ-45pQ;
-	Wed, 16 Dec 2026 08:02:19 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdjzX-0000000CtDb-2D07;
+	Wed, 16 Dec 2026 08:04:03 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjxp-0000000Csuk-1QMZ
+	id 1xdjzV-0000000CtCh-1qqq
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 08:02:17 +0000
+	Wed, 16 Dec 2026 08:04:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4C6B960D4D
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:02:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F441F00936
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:02:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DC6B24578C
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:04:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A321F01D7C
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:04:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408136;
-	bh=QOhdPZCTP57haJpLBpiAXQwSppjEgy4zzMLzeOGT7wo=;
+	s=k20260515; t=1797408240;
+	bh=syFFlGXI6pMAMOmjJNHo68u3Arun9zzjOkKWXhW8u7I=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VV+HW/fxhscP8kWFrm1Z5KfCUPTMeO0lGgjdVvM7f1NtyAAIXf4MmzrAfh2fbqH8S
-	 9fESj5J5ZVo+/LoV5epamHtC21Izu0tEd8Zn0rje8F3msCsEU0FtBaOA3k9LAUdQEK
-	 QukimiQ18ve+AWF2yhK+U2ME7ANEBJAW57Pz+oj6zuvkCKoyf30ttIY+7MxCGXj5QE
-	 haDbvSiAYmrG3wpT/DP0dc3h/yiu4Og6EV3rDiVkTcY+Z32nBlK1zqw0uhX/v7chSq
-	 CDaOxYChozuipN3ANyTgsPgMP4qTqlwNmafpQmy9LGFNv1sMcJu4jxXdAixdN6A0nW
-	 BXzl9leuxvvpQ==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b4f6cc712fso15360331fa.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 00:02:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGunTNUXkU8FXGsQMdjHBaxsBiGSoN7XdVno1UJjoBqEPULt6TrOXwurajyFUU8VrH590qUvlfo5Xe1Vkq9H6Ml@lists.infradead.org
-X-Gm-Message-State: AB4q+uGeuOjFUbzhsTzR9leNkV/SbJcRnFbWYfui16FGZzH29BDFnRhW
-	Pg4mi1WB9YBVM6ZoPGh2YikBsCojETFOSRxy2qI79pzzUiPH8TZeFkoR9DkHyFsyhIYtOYPTAt5
-	2aEy7Mzq/jtR2ahGhjzM8zs0emuxJGEA=
-X-Received: by 2002:a2e:bc05:0:b0:3ae:854f:d042 with SMTP id
- 38308e7fff4ca-3ba076e9b64mr3921631fa.12.1797408129848; Wed, 16 Dec 2026
- 00:02:09 -0800 (PST)
+	b=oxHdILbJErGK3b6drNxQmwJg4KUjU0hfq3I8WFvst4cZ1xkKjoMgnV0cXUIynmhSU
+	 eIuQlJQyDKi0w1YWzK62OlANj82xUIp4e5VzUwOqjmUM5fxi0nloq3XGbSkUKUw0X0
+	 e+WutreZJ/o30VhPvmow6S2H7c//ySf7/Ttsfpd7yQ1qTM9ROpOIAZsMPSkuSV0+Pk
+	 Z9xhmUh+6869AwOzaW/I+VU5U4mP348Qjb71Mmcz+kP5au7TJJxfc5kpxZa1eDkyeJ
+	 3bLw8hwt8Nstsl9KahbFkoRXlJ0AdOOiBEmx1gegNfpHdfOCALVQ4ScsYccCi0Jax1
+	 OAMaBFoKx0MaA==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so1072091e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 00:04:00 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFFAFok3fBs1Ryjgv83FZ4BzPj7Rjqit+d5+QJnekKVIpf2ntlNOhZ9dpODOquxYcME+pXkuYthDfVxc6TU+xxq@lists.infradead.org
+X-Gm-Message-State: AB4q+uEtGpEBxWFpC4rrzJTLrk0V1DA+DoE4zo7AIyjdZ8vDkeZXDvSV
+	teUTtgZrOmmvDfZn7K6c736yLQKzArYzze/vBuAotsBJDYPZQZV2l30X4n+awlPFQBAPbszuSAI
+	ul5ra2Wf6EL15yIAKF8xlOCNmQl63CJo=
+X-Received: by 2002:a05:6512:2206:b0:5c3:a346:280a with SMTP id
+ 2adb3069b0e04-5c54bfe9b3amr576398e87.54.1797408239568; Wed, 16 Dec 2026
+ 00:03:59 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261212054622.22107-1-shanshanzhang711@gmail.com>
-In-Reply-To: <20261212054622.22107-1-shanshanzhang711@gmail.com>
+References: <20261212104401.284051-1-maxin.john@gmail.com>
+In-Reply-To: <20261212104401.284051-1-maxin.john@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 09:01:56 +0100
-X-Gmail-Original-Message-ID: <CAD++jLk2juHnq3SziqwrPVQ7VNsHnDw-VmTMQq0PZ9KGmdoAig@mail.gmail.com>
-X-Gm-Features: Aa3M54qMBZopRXboqdTzm9_GZK-7yeReFRBCudSDQoDSMcJvPhMztbkuS6jQXGk
-Message-ID: <CAD++jLk2juHnq3SziqwrPVQ7VNsHnDw-VmTMQq0PZ9KGmdoAig@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: microchip-sgpio: Use raw locking for IRQ context
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Steen Hegelund <Steen.Hegelund@microchip.com>, 
-	Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev, 
-	Colin Foster <colin.foster@in-advantage.com>, Michael Walle <michael@walle.cc>, baijiaju1990@gmail.com
+Date: Wed, 16 Dec 2026 09:03:46 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnewuPBX+fHiCk6B93NWYeigGzPb=dk1K9Z7ykdCkwXjA@mail.gmail.com>
+X-Gm-Features: Aa3M54qkOizOf9dKk-ZFEkZ7by7x8zsoQXMIIb78-Vx8xOUT2509jr1nrZZ2uss
+Message-ID: <CAD++jLnewuPBX+fHiCk6B93NWYeigGzPb=dk1K9Z7ykdCkwXjA@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: sunplus: use for_each_hwgpio()
+To: "Maxin B. John" <maxin.john@gmail.com>
+Cc: Dvorkin Dmitry <dvorkin@tibbo.com>, Wells Lu <wellslutw@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -88,28 +84,20 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 6:46=E2=80=AFAM ShanShanZhang
-<shanshanzhang711@gmail.com> wrote:
+On Sat, Dec 12, 2026 at 11:44=E2=80=AFAM Maxin B. John <maxin.john@gmail.co=
+m> wrote:
 
-> The SGPIO IRQ chip callbacks run in genirq atomic context, and the
-> chained parent handler runs in hardirq context.  sgpio_readl(),
-> sgpio_writel() and sgpio_clrsetbits() access the MMIO regmap from those
-> paths.
+> Replace the hand-rolled loop in sppctl_gpio_dbg_show() with
+> for_each_hwgpio(), which handles duplicating and freeing line labels
+> across iterations. Drop the now-unused <linux/cleanup.h> include.
 >
-> On PREEMPT_RT the default regmap spinlock_t is sleeping, so set
-> .use_raw_spinlock to use a raw spinlock instead.  The MMIO bus uses
-> fast I/O and the protected sections only perform short register
-> accesses.
+> This relies on commit 78fe71a32cce ("gpiolib: fix kfree() of an error
+> pointer in for_each_hwgpio_in_range()") to avoid freeing an error
+> pointer on error paths.
 >
-> Also convert priv->lock to a raw spinlock; microchip_sgpio_irq_settype()
-> holds it across the IRQ register updates in atomic context.
->
-> Fixes: 2afbbab45c26 ("pinctrl: microchip-sgpio: update to support regmap"=
-)
-> Fixes: 7996c5f5ec7a ("pinctrl: microchip-sgpio: lock RMW access")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> Signed-off-by: Maxin B. John <maxin.john@gmail.com>
 
-Makes sense, patch applied.
+Patch applied.
 
 Yours,
 Linus Walleij
