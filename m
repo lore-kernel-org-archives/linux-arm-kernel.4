@@ -2,97 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963DF606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:00:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45AB6606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:01:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jYSrzGdJ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pZ/Fl3HW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RmqwW2SR;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nGziBeam
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Hk5xPHp5Z2SCerOUGU3hNhPUlMFd1QCeqgOt9DmPlTg=; b=jYSrzGdJqnRWxI
-	jBJg9NculFeffjte/6R/X1XnoLrd9ictykfH/3BDuy+vUL4boCnAcmQPpKjpDL/Qb6CpI6FdNo4hW
-	A1ghALsGPc/zHpPOOby6Q0oHvBZ9/wCV5orFyKT0AqPeV5tI+tj3uGDif6b+NFz7oKSCuuzzEbIam
-	rwgDTMGXL+WMmm/7Vz6N9FBAoCySYWzCVz+LOzyPxzT73UwXadnkE2oG17X3dG8t/e5I2/Y9Rxm+j
-	iUVWJ2wOHlr6Ve0SPSuy+KLp33RuL/7halJ09ktGz+pE4kVgBCmWdzJ/7VVKJI6K1HihsiYIlwwuU
-	Un5B11le8MVH3Ncu+wsA==;
+	List-Owner; bh=VBXsOL5fjfOwN2UvsB/ylNDdwCfSkJDbs9ldFFlnOck=; b=RmqwW2SR/aTxHy
+	+wOW2XIhRN9MSzJ8DXR9RlkuUEtVW/4MVp+fdh46HqIy5UOl9WIuk6Uaea49sNrnwxg18G3YfCnOF
+	j5e/v2ixro9d4XcjxKYIWfnxV8kd4qUptr/6bGLvHLAZIgFDkLrg/9Ru0uv6Lh+aZ8HYsEgHEGEi8
+	t016IupsPJIQYWznbCEDbsL8nMJa1NuE8SjLIowGKdLs/eof7qN4I8ZnMz3sKsKLnp8mXoRBX1w72
+	oSkUy29plaBeAovRBMdIa5aOMkUtuV3q2QUiSNA6JWExvfyqFtuX8gR0Q1lyDbA6GxtOwc9zkyhdD
+	Wq7P0jp+M3LrB0CbkHTw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmkZ-0000000DUMh-00nv;
-	Wed, 16 Dec 2026 11:00:47 +0000
-Received: from mail-ed2-x07.google.com ([2a00:1450:4864:33::7])
+	id 1xdmlM-0000000DUcK-0lew;
+	Wed, 16 Dec 2026 11:01:36 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmkU-0000000DUKc-0oti
+	id 1xdmlK-0000000DUb7-0TsL
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 11:00:43 +0000
-Received: by mail-ed2-x07.google.com with SMTP id 4fb4d7f45d1cf-6b85f086202so1032226a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:00:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797418840; x=1798023640; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Hk5xPHp5Z2SCerOUGU3hNhPUlMFd1QCeqgOt9DmPlTg=;
-        b=pZ/Fl3HWIWIgQhiZFCLPBdOlL0tL2sb3wmmmJWd47Eu8d7CvulKHKGPn/LtjEXvh7I
-         BlKnA3hWB8wueTmjp0WgvvwqKpJI6ewnwasjfGNmJNjXbenVvHb1Zz8qQPYOU/wAI8jM
-         Qgw2zE1smjDZRR5tED1whd8lAhedZYuXrYfV/aHRDkLnzoOJCIB6FVBnKCV1S5xNIv/g
-         3vAI4ZRyukboO94eTnmOGZM6c7tXtXz1Z/sekeITDpLu1I7VgR2cp4tuW2aUstyctpmi
-         mYMwuvn8IgC4Ji0y88G2+KQ0Mb3iKluseq4OQbmzYfWDJuZGBigebG80CNNUj+Xi74Lx
-         CZCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418840; x=1798023640;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hk5xPHp5Z2SCerOUGU3hNhPUlMFd1QCeqgOt9DmPlTg=;
-        b=Sr4EtxNZ1EOw8BmeWLf5R7YaXbO4FbGE/o6wrUJCdwLjLNB/FeW3/wX8Pxnk0JZiCn
-         U4HABTWSZSGepJ3kWBkP+KW/f6IrJDzLCyGFU2deW0IBhVQi+sgeoTTsFthpcYdrrKT/
-         wd1ib7RcbAu2g9EmfShHAZ1dPePPzAc4fbLE1WQQx3SKrYv1fToR9Jj/4kpXFeaIJHwc
-         KoRyz6r3LC2vjJYgLB2Z4DN1xSL9Fc+pyvwkcGZ00oUPb9Hkb2WQrgKKEyRcK5TmNVKG
-         MPNDXNyJWz4AGF/SEhM9ACPx1NHW8fu1PdTPfDFG0OPd5IgX986u7Cu5iG/byraHcIZ7
-         2uiw==
-X-Gm-Message-State: AB4q+uEE+TlksH9DCbud2caoVQxO+uVXIzj/SwXbjdas21sWXG52RrkI
-	PVBhAjX6OU5NZYrtIZ8iqlkD+eFtRDKtnsKWltB+v80Al85AQKJvrT+C
-X-Gm-Gg: AZFdTZcUAdSkBX3p+IP51NwxVNar1cU9b2CagURR/RGGpKwEOenqTUuyVFit908hmmY
-	zIwsxt4H4QJAaHFHTrUzm35IF6hVlMwyc1iz421P0YE0mPvZuUyaoUUTKxHs3e34hDrFkam15bJ
-	xmuzG1CwahNCHSwDvat91EQWWvf7OUOcvk/kwaIHUZpu/ZYDHs8DEe1lrky15OEJGgqIvDCu1cc
-	F4perYt2cKLm6N+7MEGYutQZIa2gKN/qJ3T5IICcAxUc8rxQ/BlWC2hcwhJsHlHI3kMp0oyCZ/E
-	0Y2hGu8RlyJuvkpB7mUVwwKNxaiHsqsAK/xEZzfqDSCCZYkMjTFoMITBK7iS1JnVkTaKeWgVRrf
-	NPK4LIega2vl3ynRVzeW75Ver+oiatRgkVXyr6FBBhJy5Ntbib0y1kXdiLG2TJYyI/XLtOa7Chu
-	oTnrlQUKLu9yABhydsE0sbvHbne1XTQMS4x20+c2iIvxozk0le/5wBSccnevtJjGT8hCsZt9VkJ
-	9NJNEPiDTBBf4N8GchVs9cWYXPh2ZpH8Q/l7oQxyn30uTswQpmrKo4J0exBNtlZBucWSWeTy3BY
-	DD3veW8h41r/AoGIz9jM8rBa2QI5bkYyGVQ+Y6+qeZp4MPbARE4tD4DE3lu93pqmDUOJAb/EFk3
-	TasNeQB74/fuGVEX9S9Y1n7ivGG0YJYOXM1J6IX2lIRecHyTOy+/TuE0hX62OY+eZu6wXmseFMr
-	5b/eFY4FNkzT0pVkPIF818cA==
-X-Received: by 2002:a17:907:661c:b0:c52:7015:5e88 with SMTP id a640c23a62f3a-c5675167f50mr128720166b.33.1797418839945;
-        Wed, 16 Dec 2026 03:00:39 -0800 (PST)
-Received: from thi-server.fritz.box (dslb-092-076-092-047.092.076.pools.vodafone-ip.de. [92.76.92.47])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef5ec3sm69020966b.73.2026.12.16.03.00.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:00:39 -0800 (PST)
-From: Thilo Zirnstein <thi.zirnstein@gmail.com>
-To: michal.simek@amd.com,
-	andi.shyti@kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Thilo Zirnstein <thi.zirnstein@gmail.com>,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Subject: [PATCH v5 2/2] i2c: i2c-xiic: fix waiting/clearing while atomic
-Date: Wed, 16 Dec 2026 12:00:32 +0100
-Message-ID: <20261216110032.351321-3-thi.zirnstein@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216110032.351321-1-thi.zirnstein@gmail.com>
-References: <20261216110032.351321-1-thi.zirnstein@gmail.com>
+	Wed, 16 Dec 2026 11:01:35 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5FE1C4E419E0;
+	Wed, 16 Dec 2026 11:01:31 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3458660887;
+	Wed, 16 Dec 2026 11:01:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 60DEE103C1DB4;
+	Wed, 16 Dec 2026 12:01:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797418890; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=VBXsOL5fjfOwN2UvsB/ylNDdwCfSkJDbs9ldFFlnOck=;
+	b=nGziBeamy0cn5hoK2Ad2vKFTxXrco42Kz0s1y+Ezf5eKzl+t80ddmTAMCoP6Hl1NFxXK3g
+	P9t3eNM9ZB1AXAw2Gehz11v94T+ezBJX+Zk0ontPKgjblzRW+nMV5iiyUOZCww7dx/BBob
+	PSkk11c4xNaFtDm5sdDUhKA19zk3KU7pNEQdn2JkbBpr7D1dOpwMgzsJKXFfJ9sWWlbAi9
+	XXrHUJ6ZR9fyak+VtCWTwAXp8rDYPnRzLJmZiUFYjj3HpeUDBuG7v3MXiUoIRAyFJO9Qf+
+	ztp5TRZv9DpnjER5IuHGULklCa971cystVhtCoZ/K/xixp37191L5uJEfVmy1A==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Jacky Huang <ychuang570808@gmail.com>,  Shan-Chun Hung
+ <schung@nuvoton.com>,  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+  Steam Lin <stlin2@winbond.com>,  linux-spi@vger.kernel.org,
+  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] spi: ma35d1-qspi: reschedule during long PIO transfers
+In-Reply-To: <8e654b1f-061d-413a-8c75-267687cbda63@sirena.org.uk> (Mark
+	Brown's message of "Fri, 11 Dec 2026 12:36:18 +0000")
+References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
+	<20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
+	<179692142444.176092.15328537165369399840.b4-review@b4>
+	<e04176cd-7539-4cf6-b4a3-081c37304c80@nuvoton.com>
+	<8e654b1f-061d-413a-8c75-267687cbda63@sirena.org.uk>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 12:01:26 +0100
+Message-ID: <874icdebg9.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_030042_253623_1C483CF5 
-X-CRM114-Status: GOOD (  12.96  )
+X-CRM114-CacheID: sfid-20261216_030134_294754_88E00105 
+X-CRM114-Status: GOOD (  18.22  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,86 +81,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use non jiffies based waiting functions,
-if in atomic context.
+Hi Mark,
 
-Reviewed-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Acked-by: Michal Simek <michal.simek@amd.com>
-Suggested-by: Andi Shyti <andi.shyti@kernel.org>
-Signed-off-by: Thilo Zirnstein <thi.zirnstein@gmail.com>
----
- drivers/i2c/busses/i2c-xiic.c | 30 +++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+On 11/12/2026 at 12:36:18 GMT, Mark Brown <broonie@kernel.org> wrote:
 
-diff --git a/drivers/i2c/busses/i2c-xiic.c b/drivers/i2c/busses/i2c-xiic.c
-index 6f4128e3d1ae..58c4ce8900c9 100644
---- a/drivers/i2c/busses/i2c-xiic.c
-+++ b/drivers/i2c/busses/i2c-xiic.c
-@@ -237,6 +237,8 @@ static const struct timing_regs timing_reg_values[] = {
- #define XIIC_BB_TIMEOUT_US	4
- /* timeout waiting for the controller to respond */
- #define XIIC_I2C_TIMEOUT	(msecs_to_jiffies(1000))
-+/* timeout waiting for the controller to respond in micro seconds */
-+#define XIIC_I2C_TIMEOUT_US	1000000
- /* timeout waiting for the controller finish transfers */
- #define XIIC_XFER_TIMEOUT	(msecs_to_jiffies(10000))
- /* timeout waiting for the controller finish transfers in micro seconds */
-@@ -359,16 +361,28 @@ static inline void xiic_irq_clr_en(struct xiic_i2c *i2c, u32 mask)
- 	xiic_irq_en(i2c, mask);
- }
- 
-+static int xiic_poll_rx_empty(struct xiic_i2c *i2c)
-+{
-+	if (xiic_getreg8(i2c, XIIC_SR_REG_OFFSET) &
-+	    XIIC_SR_RX_FIFO_EMPTY_MASK)
-+		return 1;
-+
-+	xiic_getreg8(i2c, XIIC_DRR_REG_OFFSET);
-+	return 0;
-+}
-+
- static int xiic_clear_rx_fifo(struct xiic_i2c *i2c)
- {
--	u8 sr;
-+	int rx_empty;
- 	unsigned long timeout;
- 
-+	if (i2c->atomic)
-+		return read_poll_timeout_atomic(xiic_poll_rx_empty,
-+				rx_empty, rx_empty, 10, XIIC_I2C_TIMEOUT_US,
-+				0, i2c);
-+
- 	timeout = jiffies + XIIC_I2C_TIMEOUT;
--	for (sr = xiic_getreg8(i2c, XIIC_SR_REG_OFFSET);
--		!(sr & XIIC_SR_RX_FIFO_EMPTY_MASK);
--		sr = xiic_getreg8(i2c, XIIC_SR_REG_OFFSET)) {
--		xiic_getreg8(i2c, XIIC_DRR_REG_OFFSET);
-+	while (!xiic_poll_rx_empty(i2c)) {
- 		if (time_after(jiffies, timeout)) {
- 			dev_err(i2c->dev, "Failed to clear rx fifo\n");
- 			return -ETIMEDOUT;
-@@ -383,6 +397,12 @@ static int xiic_wait_tx_empty(struct xiic_i2c *i2c)
- 	u8 isr;
- 	unsigned long timeout;
- 
-+	if (i2c->atomic)
-+		return read_poll_timeout_atomic(xiic_getreg32, isr,
-+				isr & XIIC_INTR_TX_EMPTY_MASK, 10,
-+				XIIC_I2C_TIMEOUT_US, 0, i2c,
-+				XIIC_IISR_OFFSET);
-+
- 	timeout = jiffies + XIIC_I2C_TIMEOUT;
- 	for (isr = xiic_getreg32(i2c, XIIC_IISR_OFFSET);
- 		!(isr & XIIC_INTR_TX_EMPTY_MASK);
--- 
-2.43.0
+> On Fri, Dec 11, 2026 at 01:19:51PM +0800, Jacky Huang wrote:
+>
+>> > > +             if (i && !(i % NUVOTON_QSPI_MAX_TRANSFER_SIZE))
+>> > > +                     cond_resched();
+>
+>> > This won't trigger for NUVOTON_QSPI_MAX_TRANSFER_SIZE or smaller
+>> > transfers but the driver asks the core to split the message into chunks
+>> > of that size so it should never trigger.
+>
+>> Thanks for taking a look. I agree that the condition won't be reached on=
+ the
+>> regular SPI message path, where the core splits transfers into chunks of
+>> at most 4 KiB.
+>
+>> For supported SPI-mem operations with native CS, spi_mem_exec_op()
+>> calls the controller's ->exec_op() directly, bypassing that splitting.
+>> With patch 1/3 applied, the driver passes the entire data phase to
+>> nuvoton_qspi_txrx(),
+>> so a data phase larger than 4 KiB can reach i =3D=3D 4096 and call
+>> cond_resched().
+>
+>> Since that's the path this patch is meant to cover, I think the code can
+>> stay as is.
+>
+> You just need to pick a slightly different number (say subtract 1) here.
 
+Are you sure about that? I tend to agree with Jacky. Regular SPI
+transfers are not concerned by this, it is mostly to allow scheduling on
+big spi-mem transfers (several pages, up to a block). In this path,
+spi_split_transfers_maxsize() is not called. The only size limitation
+that was enforced (through spi_mem_adjust_op_size()) has been dropped in
+patch 1/3.
+
+On a 2x 4kiB pages transfer, I would expect this condition to trigger
+exactly once (essentially in the middle). With the condition changed to
+4095 it would trigger twice (and also once near the end of each single
+page transfer, which is clearly not what I expect).
+
+Maybe I am overlooking something but I do not think the spi-mem path is
+splitting transfers and the condition should likely stay as-is.
+
+Thanks,
+Miqu=C3=A8l
 
