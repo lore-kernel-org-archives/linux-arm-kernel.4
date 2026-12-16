@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32F3606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:08:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AA0606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:08:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c0d5upNz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQwgbGWX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YeXgIMH5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWXkFA80
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=B3qtDl3jC5LiXEHmLC7XjIy76QOXiOlk/GFWBiPu/zU=; b=c0d5upNzcnRJnizhX9fbBXlHYk
-	PTEwxPFF0CWEMTK40yyr50kiLpZ6hKYJxzxZdrUDAKq3kpz+8tWCM2zIBxF4B0tx23SOnAhlLfVar
-	xLArSnmWyk3YBtMDS9rqnigEJof5k2Wx+L3T+6gMlqF6g0W9k7GWx7yjWG0WeMJPgtxSG2rchiiYQ
-	/vz3qDWWofptvD1qcfD6nG3iJVsPtmfoabdFr3Jc8kGGRADJfkIbX2ikvE3r2mhbTUc9nWPFj00rZ
-	S0p6EWp9NTnzMnITwBXJ3jP3R09HXpqJbhmIiEwu9fEH9V+uZ9k6DQcnaMxEI9N3jndJI00kA10iG
-	+Umxzbtg==;
+	bh=mAGS2kXAu8vfiaO9q9Q6p27yrKxoVS6r8u0+5hKyOl4=; b=YeXgIMH5Q2nKp+Px/hmGw1wCn1
+	zj8JknIOc2WUICdNncfTCKweZ1ZdGox6Qjc22mR8jEeOTmQzxAK27ulcG3x2IyiU1tbDdEtQYerm0
+	2LS4ZREowsKH3sbCkFpcgqQSHoWzL6knHqM61RIA03nzAtmQ6tZV3IAJS3bu/0l8zTZ8fR7eyD5RJ
+	/XsNH3AekYqc73hKVldLOkFqk3IQirjybXxYTz2mCKJfAf+7qg4eEJfOdXHm9NZb08WwSi49fa/Mt
+	iHZq9tX7FaRA9zVgDq/NPmGnfIAUcl/g8fGk39IQStd9RK/Lj7NsOXmRphBrhAsblxm/eeFQHt7kp
+	zX6MZICg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfNj-0000000CC1Q-0z31;
-	Wed, 16 Dec 2026 03:08:43 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdfNh-0000000CBx8-2aAz;
+	Wed, 16 Dec 2026 03:08:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfNZ-0000000CBeH-2FmX;
+	id 1xdfNZ-0000000CBeF-1mOz;
 	Wed, 16 Dec 2026 03:08:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1546145714;
-	Wed, 16 Dec 2026 03:08:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D2134621B3;
+	Wed, 16 Dec 2026 03:08:32 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797390513;
-	b=tlSszqcf7nD5vcLb92id6dggDaeDa8WCMkMq1R4/98kj5brFwjS4fJVXstVO8konfjU6
-	 F3gdFrVy8aNvtTTBVeisqMH96axcTsjm6Tq7PIf5Tq1R5aSY7DrxEOwGeL8RJ39ThTQSb
-	 VqnQy/JVcRSps6VpY38VePaeUx4TLW2IzS3ibL9bpWbAijTr9vKBktaSF481tAEVwSTRi
-	 LAVZfDGsDpIfaJoqvPzNFV1YyUN6EVFebewquMtI/Y7FzWISz4Bpgx1BUvehjXwgs5EjT
-	 GNf4mL90Q4jDDiPKe2wViYsU9SEenfMc2hUXMgmLyGAc21ftFI7RmyETIBRanQGpTnQ==
+	t=1797390512;
+	b=kCnJoKCo9hYF4RF6V27kGNCPek0aN9nWpq+Wj/VNBNOlpBIgcThJluYXq3p1t2DJZF7e
+	 oiScQMdDqPd4v+ekGOFy2Wa2VjYc3HXZJi62B1wNUaKsXf8zQDkkTRqKmK7aAZc9XNWpI
+	 B+pj+Sb26mEB8TUglfo0OwB1l2KAJvU5scR/BHzwvT+oMnSLQ6oeiK/U9vScuZTjHTWfJ
+	 JOv1kR8qYqR336AqYnxFjifieijxSV+0NmJDQR2Mq5Ub3JruMo0Bz7ADiLsZAT+aahqq9
+	 7AnzLOeb6I7ujMsq3x413xB0WYDlZoQ06Xh+hg9E8DYh2sOlZEIJ2WO8crscSPvzJYw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797390513;
+	c=relaxed/relaxed; t=1797390512;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=B3qtDl3jC5LiXEHmLC7XjIy76QOXiOlk/GFWBiPu/zU=;
-	b=D7AtmTtMVp10KW3IYblkpZwiZwHQgpEVTarpzB9vtuOeV4TBHgvfjU3jDaSkGH4+rUH3
-	 gR7VJj5I6x2ejvijMBsVOswSCspveVvENjzfyPG3m4ld1ejjYgZo63X+pIfYVbJbcxNPE
-	 AcemCXuA0kda4o+nuGuyRbA8k3OWpfG1GkHIDcLmkg9EcB8didJp898IitCMLLFH5ImEy
-	 maZ2wP7hqr38EceounO3OcbjlgHFJs3hCkDjKML1mgl6DpyDRGTJ6zT8lJffWZm1WxMPq
-	 6O9qpEQV63Ovh7jSRyx3+/oxsfSnU8gNFChe+f4sYCFzZIYW53qiQDBZFCMFm1TLixg==
+	bh=mAGS2kXAu8vfiaO9q9Q6p27yrKxoVS6r8u0+5hKyOl4=;
+	b=oHNACmh565qh4TWbZPYu5Ko9Xp+/ZBCo4CxPz6WSEfyCXQvBAaL60MdJy1Y/cN5UOiL0
+	 z4Uc2AWbaJB8/d1Y6H6TEW+0cogEfmBySENATihgVlDGXjslQ5dK2yJMaIZcgNGecVKcS
+	 aKvHmUb0VsNCWyotocdrcAON1HxmzNK4KXvUEdSz/BOtkGZHq4Ctj68IXHcGIBKjg4PRV
+	 KNyVS4cw1UxA8ZPRO32f/BHguAwrloUOYy2gI6JNfM3K7wvDNKxL/6352BNGfjaxCvobL
+	 URB2BFO3c8UdfqGefGgh9sTSv5iTTP7KLaWZm2sV828DeFlqMatqToopY3wgBRACFRQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1E3A71F01562;
+	by smtp.kernel.org (Postfix) with ESMTPS id 238D11F01573;
 	Wed, 16 Dec 2026 03:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797390512;
-	bh=B3qtDl3jC5LiXEHmLC7XjIy76QOXiOlk/GFWBiPu/zU=;
+	bh=mAGS2kXAu8vfiaO9q9Q6p27yrKxoVS6r8u0+5hKyOl4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JQwgbGWXVaKAmq8zd6dq9tjN7tCXELDDr7tmHHxuEKXc1Lgd7xJilZKjJXq3Y2O61
-	 LVUka48+FiCKUAdSuHthPBoajRgor0Wque+5tNn7kk2i+5SwocKF82DKhwyqs6kFRE
-	 LeWuT3NBpydHFQq72mue+h8MmwExDuvD8UFOOyNePD7ojdcd5nC/hQZ1Yn/ZP5+PQY
-	 peL2uGn4ecgI1c1LUXWdSnwraDR63of+PoZJhs8PL19996wTVonAPhcH7Z23zQlpXK
-	 WtNqKT6ifxJoli0BJ1x0l3F45OKHFeJnr+Zl5rq2O6yTl957GwZzlO6sZ41WkWZZ9X
-	 EhR/1+wSzcHLA==
+	b=EWXkFA80FJWPVgN8PPD2o9KJgY9G9LtB4tXThzsajJkdSYphN+WVrOTizriN7mZk8
+	 aal8Xu/AoSLzWVTv5g6pE7Vwi09r1pKQe3aLHQFxTNVlbOmk0LqEJp05r3ITIHy6h5
+	 tFZKg1pjXwZtN9dJYBssyHnhp+LwcULxRnxZqamCU1HkNolQD2BeK+uPtaJqBzrJSp
+	 aBYZBicTgu14TaLhc2n6dTzK0xwu5RD8tZM86fT6NimKLOrPGFYuUYMfr84bwkLprh
+	 pBAIT6J/QUbCtgK02v7a8hk3jI1TVXLHEu6bePbNCii8YCkPNWH5FUXiJmnMxFCjrU
+	 oHeQ+s9FENAXQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA79754488;
-	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1C42D5448B;
+	Wed, 16 Dec 2026 03:08:29 +0000 (UTC)
 From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Wed, 16 Dec 2026 03:07:27 +0000
-Subject: [PATCH RESEND net v10 07/10] can: rockchip_canfd: serialize TX
- with bus-off and restart
+Date: Wed, 16 Dec 2026 03:07:28 +0000
+Subject: [PATCH RESEND net v10 08/10] can: rockchip_canfd: retry the
+ outstanding TX buffer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-rockchip-canfd-restart-close-v10-7-5343c16241a2@qq.com>
+Message-Id: <20261216-rockchip-canfd-restart-close-v10-8-5343c16241a2@qq.com>
 References: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
 In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de, 
@@ -95,11 +95,11 @@ Cc: linux-can@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  linux-doc@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=13594;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=9789;
  i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=hr/Woo/iC9nWTa5wnNOQRQshc5U4vX5tj5O6hHH/ktw=;
- b=uj7fQDF4i4zukQGnQjhsJ+vxVjEdDIo1agO5XWio3uhriXVIdf6fLjLbYhCaJ1KK6Dyka9zEl
- q/EOkwVYHArBKhogoTh3LMigPsMfdYFA4RXBwKkJS9AubhftO6WDM4z
+ bh=krMvXVlpaUAQqoNkrnM9PRGFfPg8gK20na9fxWFAPko=;
+ b=GyZegW5Cuu5CXUpLC5esv85oGCI/iipEiiBQv0DCPQ8tkpp2PGO8AmflmWb0KYNoy5lE2JU2Q
+ uxa0fTdADIWCuwVqXDtAEgNcRpTkfnSQsWnPFVX1I10EwA7meizaSau
 X-Developer-Key: i=1579567540@qq.com; a=ed25519;
  pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
 X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
@@ -127,346 +127,260 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Cunhao Lu <1579567540@qq.com>
 
-The bus-off path can reset the controller while TX submission or RX-side
-echo handling is active. CAN restart flushes echo skbs before set_mode(),
-so disabling TX in that callback is too late to protect the echo ring.
+rkcanfd_xmit_retry() uses tx_head to select the buffer for an erratum 6
+retransmission. With two buffers and one outstanding frame, this selects
+the next submission slot instead of the slot holding that frame.
 
-Use tx_lock and tx_enabled to drain TX and RX-side echo users before
-publishing CAN_STATE_BUS_OFF. Return NETDEV_TX_BUSY while TX is disabled
-and drop consumed RX entries so self-transmitted frames cannot escape
-echo filtering as ordinary RX.
+A standard frame from another node can match the erratum 6 check while
+the original extended frame is still pending: its ID matches the low
+11 ID bits, and both have the same RTR flag and length. Data frames must
+also have matching payloads. The retry loads the extended frame from the
+shared TX registers into the other buffer. In RK3588 tests, the peer
+received the current extended frame twice and local sockets received the
+extra copy as ordinary RX. When a queued successor reused the buffer
+while the retry was active, it was lost, leaving its echo and BQL
+accounting pending and the TX queue stopped.
 
-Before restart, mask device interrupts and flush the mask write, suspend
-shared IRQ access, and drain active handlers and timestamp work. After
-reinitialization, restore carrier, TX, IRQ handling and the queue under
-tx_lock, so the old bus-off IRQ cannot leave carrier off and a new bus-off
-takes precedence. Keep synchronous waits outside the lock and other
-shared IRQ users enabled.
+Use tx_tail to retry the original slot. The original request may have
+completed by the time the driver processes the matching standard frame,
+with its echo still in the RX FIFO. Processing that echo can wake the
+queue while the retry is active, allowing a successor to overwrite the
+shared TX registers.
 
-Reset clears INT_MASK. Restore and flush the full mask immediately after
-deassertion so the remaining controller configuration stays masked.
+Stop the queue and mark the retry pending under tx_lock before issuing
+it. Complete the original echo and BQL accounting normally, but return
+NETDEV_TX_BUSY for new submissions without consuming their skbs. A worker
+polls both TX request bits with a one-jiffy delay, so progress does not
+depend on another RX interrupt. Once both bits clear, it releases the
+guard and wakes the queue if space is available. Repeated matches do not
+postpone a pending check, but worker scheduling can delay the next TX.
 
-Keep IRQ handling suspended until open completes and TX disabled on
-close or failed open. Initialize timestamp work once at probe.
+Disable retries before publishing BUS_OFF and at close entry so the
+retry worker cannot read TX request bits, requeue itself or wake the
+queue. Close frees the IRQ before draining the worker. Restart waits
+for in-flight IRQ handlers, then drains the worker before resetting the
+controller. Both paths wait for the worker outside tx_lock.
 
-Fixes: ff60bfbaf67f ("can: rockchip_canfd: add driver for Rockchip CAN-FD controller")
-Fixes: b6661d73290c ("can: rockchip_canfd: add TX PATH")
+On RK3588 with PREEMPT_RT, a higher-priority userspace task delayed the
+CAN IRQ thread. The peer had already received the original extended frame
+when the driver processed the matching standard frame. With only the
+tx_tail change, the peer received a frame with the original CAN ID and
+a payload containing bytes from a queued successor. The TX queue stalled.
+With new submissions blocked until both TX request bits cleared, the peer
+received all queued successors and no mixed frames in the same test.
+
+The guard prevents later submissions from overwriting the shared TX
+registers during a retry, but the driver can still filter out a matching
+standard frame from another node and send a second complete copy of the
+original extended frame.
+
+Fixes: a5605d61c7dd ("can: rockchip_canfd: enable full TX-FIFO depth of 2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Cunhao Lu <1579567540@qq.com>
 
 ---
-Changes in v9:
-- Restore and flush the full interrupt mask immediately after reset
-  deassertion, before the remaining controller configuration.
-- Count consumed RX FIFO entries discarded while TX is disabled.
-- Include asm/barrier.h directly for release/acquire operations.
+Changes in v10:
+- Block new submissions until both TX request bits clear after a retry.
+- Move this patch after the TX/IRQ lifecycle synchronization.
 
 Changes in v8:
-- Move skb ownership handling and running TX/RX critical sections to
-  the preceding TX patches.
-
-Changes in v7:
-- Introduce restart/IRQ synchronization and TX protection together.
-- Reuse prerequisite TX locking and adapt to the updated skb ownership.
-
-Changes in v6:
-- Defer the original skb's release until after unlocking.
-- Abort TX submission if echo preparation fails.
-
-Changes in v5:
-- Drop consumed RX FIFO entries when tx_enabled is false under tx_lock,
-  rather than skipping only echo filtering and delivering them as RX.
-
-Changes in v3:
-- Replace disable_irq()/enable_irq() with device interrupt masking,
-  mask readback, an irq_suspended flag and synchronize_irq().
-- Pair release/acquire accesses to publish reinitialized state before
-  the IRQ handler resumes, without disabling other shared IRQ users.
-- Initialize timestamp delayed work once at probe and synchronously
-  cancel it before reinitializing the timestamp state during restart.
-
+- Apply the retry-slot correction after TX serialization.
 ---
-
-Q: Does irq_suspended replace a lock around controller reinitialization?
-
-A: No. Restart masks and flushes device interrupts, sets irq_suspended
-and drains active handlers with synchronize_irq() before reinitializing
-the controller. The release/acquire pair publishes the initialized state
-when IRQ handling resumes. Open sets the gate before registering the
-handler, so there is no old handler to drain. This closes the window in
-which the IRQ handler could access the controller during restart.
-
-Q: Does this also protect the bus error counter getter?
-
-A: No. The getter can race with IRQ cache updates, RX/TX decrements and
-restart's cache reset. Its runtime PM reference protects power, not the
-cache. This race predates the patch. The IRQ gate adds no cache accesses
-and does not widen the race, so this patch does not fix it.
-
-Q: Can the first INT_MASK write after reset deassertion be lost?
-
-A: No lost write was observed on RK3588 rev2.2. Across open, close and
-idle restart callbacks, all 600 first reads of INT_MASK returned 0x3fff
-after a write of 0x7fff. A readback flushes the write but does not
-establish when reset completes. Reset already cleared INT_MASK before
-this patch; restoring the mask earlier shortens the unmasked window.
-These results do not rule out a lost write on other hardware, but give
-no basis for adding a delay here.
-
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261111-rockchip-canfd-restart-close-v9-0-6643f3825ba3%40qq.com
----
- drivers/net/can/rockchip/rockchip_canfd-core.c     | 66 ++++++++++++++++++++--
- drivers/net/can/rockchip/rockchip_canfd-rx.c       | 11 +++-
- .../net/can/rockchip/rockchip_canfd-timestamp.c    |  6 +-
- drivers/net/can/rockchip/rockchip_canfd-tx.c       |  4 ++
- drivers/net/can/rockchip/rockchip_canfd.h          |  6 +-
- 5 files changed, 84 insertions(+), 9 deletions(-)
+ drivers/net/can/rockchip/rockchip_canfd-core.c | 10 ++++
+ drivers/net/can/rockchip/rockchip_canfd-tx.c   | 77 +++++++++++++++++++++++++-
+ drivers/net/can/rockchip/rockchip_canfd.h      |  7 +++
+ 3 files changed, 92 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
-index d05264605efc..a5c6331191d1 100644
+index a5c6331191d1..38ffd06768a3 100644
 --- a/drivers/net/can/rockchip/rockchip_canfd-core.c
 +++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
-@@ -22,6 +22,8 @@
- #include <linux/pm_runtime.h>
- #include <linux/string.h>
- 
-+#include <asm/barrier.h>
-+
- #include "rockchip_canfd.h"
- 
- static const struct rkcanfd_devtype_data rkcanfd_devtype_data_rk3568v2 = {
-@@ -116,6 +118,10 @@ static void rkcanfd_chip_set_reset_mode(const struct rkcanfd_priv *priv)
- 	udelay(2);
- 	reset_control_deassert(priv->reset);
- 
-+	/* Reset clears INT_MASK; restore it before configuring the controller. */
-+	rkcanfd_write(priv, RKCANFD_REG_INT_MASK, RKCANFD_REG_INT_ALL);
-+	rkcanfd_read(priv, RKCANFD_REG_INT_MASK);
-+
- 	rkcanfd_write(priv, RKCANFD_REG_MODE, 0x0);
- }
- 
-@@ -325,6 +331,34 @@ static void rkcanfd_chip_start(struct rkcanfd_priv *priv)
- 		   rkcanfd_read(priv, RKCANFD_REG_MODE));
- }
- 
-+static void rkcanfd_tx_disable(struct rkcanfd_priv *priv)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&priv->tx_lock, flags);
-+	priv->tx_enabled = false;
-+	netif_stop_queue(priv->ndev);
-+	spin_unlock_irqrestore(&priv->tx_lock, flags);
-+}
-+
-+static void rkcanfd_chip_start_finish(struct rkcanfd_priv *priv)
-+{
-+	unsigned long flags;
-+
-+	/* Restore carrier after draining the old bus-off IRQ. Hold tx_lock
-+	 * through IRQ resumption and queue wake so a new bus-off takes
-+	 * precedence.
-+	 */
-+	spin_lock_irqsave(&priv->tx_lock, flags);
-+	netif_carrier_on(priv->ndev);
-+	priv->tx_enabled = true;
-+	/* Publish initialized state to the IRQ handler's acquire. */
-+	smp_store_release(&priv->irq_suspended, false);
-+	rkcanfd_chip_interrupts_enable(priv);
-+	netif_wake_queue(priv->ndev);
-+	spin_unlock_irqrestore(&priv->tx_lock, flags);
-+}
-+
- static void __rkcanfd_chip_stop(struct rkcanfd_priv *priv, const enum can_state state)
+@@ -270,6 +270,8 @@ static void rkcanfd_chip_start(struct rkcanfd_priv *priv)
  {
+ 	u32 reg;
+ 
++	rkcanfd_tx_retry_stop_sync(priv);
++
+ 	rkcanfd_chip_set_reset_mode(priv);
+ 
+ 	/* Receiving Filter: accept all */
+@@ -329,12 +331,15 @@ static void rkcanfd_chip_start(struct rkcanfd_priv *priv)
+ 
+ 	netdev_dbg(priv->ndev, "%s: reg_mode=0x%08x\n", __func__,
+ 		   rkcanfd_read(priv, RKCANFD_REG_MODE));
++	rkcanfd_tx_retry_start(priv);
+ }
+ 
+ static void rkcanfd_tx_disable(struct rkcanfd_priv *priv)
+ {
+ 	unsigned long flags;
+ 
++	rkcanfd_tx_retry_stop(priv);
++
+ 	spin_lock_irqsave(&priv->tx_lock, flags);
+ 	priv->tx_enabled = false;
+ 	netif_stop_queue(priv->ndev);
+@@ -377,6 +382,8 @@ static void rkcanfd_chip_stop(struct rkcanfd_priv *priv, const enum can_state st
+ 
+ static void rkcanfd_chip_stop_sync(struct rkcanfd_priv *priv, const enum can_state state)
+ {
++	rkcanfd_tx_retry_stop_sync(priv);
++
  	priv->can.state = state;
-@@ -356,9 +390,17 @@ static int rkcanfd_set_mode(struct net_device *ndev,
  
- 	switch (mode) {
- 	case CAN_MODE_START:
-+		rkcanfd_tx_disable(priv);
-+		rkcanfd_chip_interrupts_disable(priv);
-+		/* Flush the interrupt mask write before suspending the handler. */
-+		rkcanfd_read(priv, RKCANFD_REG_INT_MASK);
-+		WRITE_ONCE(priv->irq_suspended, true);
-+		/* Wait for handlers that already passed the suspended check. */
-+		synchronize_irq(ndev->irq);
-+		rkcanfd_timestamp_stop_sync(priv);
-+
- 		rkcanfd_chip_start(priv);
--		rkcanfd_chip_interrupts_enable(priv);
--		netif_wake_queue(ndev);
-+		rkcanfd_chip_start_finish(priv);
- 		break;
- 
- 	default:
-@@ -592,6 +634,11 @@ static int rkcanfd_handle_state_error_int(struct rkcanfd_priv *priv)
- 	 * handles cf == NULL.
- 	 */
- 	skb = rkcanfd_alloc_can_err_skb(priv, &cf, &timestamp);
-+	/* Drain TX before publishing BUS_OFF, which permits a manual
-+	 * restart to flush echo SKBs before calling our set_mode().
-+	 */
-+	if (new_state == CAN_STATE_BUS_OFF)
-+		rkcanfd_tx_disable(priv);
- 	can_change_state(ndev, cf, tx_state, rx_state);
- 
- 	if (new_state == CAN_STATE_BUS_OFF) {
-@@ -666,6 +713,10 @@ static irqreturn_t rkcanfd_irq(int irq, void *dev_id)
- 	struct rkcanfd_priv *priv = dev_id;
- 	u32 reg_int_unmasked, reg_int;
- 
-+	/* Pairs with smp_store_release() in rkcanfd_chip_start_finish(). */
-+	if (smp_load_acquire(&priv->irq_suspended))
-+		return IRQ_NONE;
-+
- 	reg_int_unmasked = rkcanfd_read(priv, RKCANFD_REG_INT);
- 	reg_int = reg_int_unmasked & ~priv->reg_int_mask_default;
- 
-@@ -733,6 +784,8 @@ static int rkcanfd_open(struct net_device *ndev)
- 	if (err)
- 		goto out_close_candev;
- 
-+	/* The shared IRQ handler may run before request_irq() returns. */
-+	WRITE_ONCE(priv->irq_suspended, true);
- 	rkcanfd_chip_start(priv);
- 	can_rx_offload_enable(&priv->offload);
- 
-@@ -740,13 +793,12 @@ static int rkcanfd_open(struct net_device *ndev)
- 	if (err)
- 		goto out_rkcanfd_chip_stop;
- 
--	rkcanfd_chip_interrupts_enable(priv);
--
--	netif_start_queue(ndev);
-+	rkcanfd_chip_start_finish(priv);
- 
- 	return 0;
- 
- out_rkcanfd_chip_stop:
-+	rkcanfd_tx_disable(priv);
- 	can_rx_offload_disable(&priv->offload);
- 	rkcanfd_chip_stop_sync(priv, CAN_STATE_STOPPED);
- 	pm_runtime_put(ndev->dev.parent);
-@@ -760,7 +812,7 @@ static int rkcanfd_stop(struct net_device *ndev)
+ 	rkcanfd_timestamp_stop_sync(priv);
+@@ -811,6 +818,8 @@ static int rkcanfd_stop(struct net_device *ndev)
+ {
  	struct rkcanfd_priv *priv = netdev_priv(ndev);
  
++	rkcanfd_tx_retry_stop(priv);
++
  	close_candev_cancel_restart_sync(ndev);
--	netif_stop_queue(ndev);
-+	rkcanfd_tx_disable(priv);
+ 	rkcanfd_tx_disable(priv);
  
- 	rkcanfd_chip_interrupts_disable(priv);
- 	free_irq(ndev->irq, priv);
-@@ -937,6 +989,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
- 	if (err)
- 		goto out_free_candev;
+@@ -976,6 +985,7 @@ static int rkcanfd_probe(struct platform_device *pdev)
+ 	priv->can.do_get_berr_counter = rkcanfd_get_berr_counter;
+ 	priv->ndev = ndev;
+ 	spin_lock_init(&priv->tx_lock);
++	rkcanfd_tx_retry_init(priv);
  
-+	rkcanfd_timestamp_work_init(priv);
-+
- 	err = rkcanfd_register(priv);
- 	if (err)
- 		goto out_can_rx_offload_del;
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-rx.c b/drivers/net/can/rockchip/rockchip_canfd-rx.c
-index 23476a334d6c..0eab00623e03 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-rx.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-rx.c
-@@ -91,7 +91,7 @@ rkcanfd_fifo_header_to_cfd_header(const struct rkcanfd_priv *priv,
- 	return len + cfd->len;
- }
- 
--/* Called with tx_lock held. */
-+/* Called with tx_lock held and TX enabled. */
- static int rkcanfd_rxstx_filter(struct rkcanfd_priv *priv,
- 				const struct canfd_frame *cfd_rx, const u32 ts,
- 				bool *tx_done)
-@@ -242,7 +242,16 @@ static int rkcanfd_handle_rx_int_one(struct rkcanfd_priv *priv)
- 		return 0;
- 	}
- 
-+	/* Drop consumed FIFO entries while TX is disabled to avoid delivering
-+	 * self-received frames as ordinary RX without echo filtering.
-+	 */
- 	spin_lock_irqsave(&priv->tx_lock, flags);
-+	if (unlikely(!priv->tx_enabled)) {
-+		spin_unlock_irqrestore(&priv->tx_lock, flags);
-+		stats->rx_dropped++;
-+		return 0;
-+	}
-+
- 	err = 0;
- 	if (rkcanfd_get_tx_pending(priv))
- 		err = rkcanfd_rxstx_filter(priv, cfd, header->ts, &tx_done);
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-index 72774cd2f94b..ad582afbbd68 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-@@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
- 	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
- }
- 
-+void rkcanfd_timestamp_work_init(struct rkcanfd_priv *priv)
-+{
-+	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
-+}
-+
- void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- {
- 	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
-@@ -73,7 +78,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- 	max_cycles = min(max_cycles, cc->mask);
- 	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
- 	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
--	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
- 
- 	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
- 		   priv->can.clock.freq / MEGA,
+ 	match = device_get_match_data(&pdev->dev);
+ 	if (match) {
 diff --git a/drivers/net/can/rockchip/rockchip_canfd-tx.c b/drivers/net/can/rockchip/rockchip_canfd-tx.c
-index caa71cf8e39a..7e3f478422e0 100644
+index 7e3f478422e0..745029c23645 100644
 --- a/drivers/net/can/rockchip/rockchip_canfd-tx.c
 +++ b/drivers/net/can/rockchip/rockchip_canfd-tx.c
-@@ -85,6 +85,10 @@ netdev_tx_t rkcanfd_start_xmit(struct sk_buff *skb, struct net_device *ndev)
- 		return NETDEV_TX_OK;
+@@ -39,6 +39,10 @@ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv)
+ {
+ 	lockdep_assert_held(&priv->tx_lock);
  
- 	spin_lock_irqsave(&priv->tx_lock, flags);
-+	if (unlikely(!priv->tx_enabled)) {
-+		netif_stop_queue(ndev);
-+		goto out_busy;
++	/* The original echo can precede completion of a retry. */
++	if (!priv->tx_retry_enabled || priv->tx_retry_pending)
++		return 0;
++
+ 	if (priv->devtype_data.quirks & RKCANFD_QUIRK_RK3568_ERRATUM_6 &&
+ 	    rkcanfd_tx_tail_is_eff(priv))
+ 		return 0;
+@@ -46,6 +50,68 @@ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv)
+ 	return rkcanfd_get_tx_free(priv);
+ }
+ 
++static void rkcanfd_tx_retry_work(struct work_struct *work)
++{
++	struct rkcanfd_priv *priv = container_of(to_delayed_work(work),
++						 struct rkcanfd_priv, tx_retry_work);
++	const u32 tx_req = RKCANFD_REG_CMD_TX0_REQ | RKCANFD_REG_CMD_TX1_REQ;
++	unsigned long flags;
++	u32 reg_cmd;
++
++	spin_lock_irqsave(&priv->tx_lock, flags);
++	if (!priv->tx_retry_enabled || !priv->tx_retry_pending)
++		goto out_unlock;
++
++	reg_cmd = rkcanfd_read(priv, RKCANFD_REG_CMD);
++
++	if (reg_cmd & tx_req) {
++		schedule_delayed_work(&priv->tx_retry_work, 1);
++		goto out_unlock;
 +	}
++
++	priv->tx_retry_pending = false;
++
++	if (rkcanfd_get_effective_tx_free(priv) >= RKCANFD_TX_START_THRESHOLD)
++		netif_wake_queue(priv->ndev);
++
++out_unlock:
++	spin_unlock_irqrestore(&priv->tx_lock, flags);
++}
++
++void rkcanfd_tx_retry_init(struct rkcanfd_priv *priv)
++{
++	INIT_DELAYED_WORK(&priv->tx_retry_work, rkcanfd_tx_retry_work);
++}
++
++void rkcanfd_tx_retry_start(struct rkcanfd_priv *priv)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&priv->tx_lock, flags);
++	priv->tx_retry_enabled = netif_running(priv->ndev);
++	priv->tx_retry_pending = false;
++	spin_unlock_irqrestore(&priv->tx_lock, flags);
++}
++
++void rkcanfd_tx_retry_stop(struct rkcanfd_priv *priv)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&priv->tx_lock, flags);
++	priv->tx_retry_enabled = false;
++	priv->tx_retry_pending = false;
++	netif_stop_queue(priv->ndev);
++	spin_unlock_irqrestore(&priv->tx_lock, flags);
++
++	cancel_delayed_work(&priv->tx_retry_work);
++}
++
++void rkcanfd_tx_retry_stop_sync(struct rkcanfd_priv *priv)
++{
++	rkcanfd_tx_retry_stop(priv);
++	cancel_delayed_work_sync(&priv->tx_retry_work);
++}
++
+ static void rkcanfd_start_xmit_write_cmd(const struct rkcanfd_priv *priv,
+ 					 const u32 reg_cmd)
+ {
+@@ -63,12 +129,19 @@ static void rkcanfd_start_xmit_write_cmd(const struct rkcanfd_priv *priv,
  
- 	if (!netif_subqueue_maybe_stop(priv->ndev, 0,
- 				       rkcanfd_get_effective_tx_free(priv),
+ void rkcanfd_xmit_retry(struct rkcanfd_priv *priv)
+ {
+-	const unsigned int tx_head = rkcanfd_get_tx_head(priv);
+-	const u32 reg_cmd = RKCANFD_REG_CMD_TX_REQ(tx_head);
++	const unsigned int tx_tail = rkcanfd_get_tx_tail(priv);
++	const u32 reg_cmd = RKCANFD_REG_CMD_TX_REQ(tx_tail);
+ 
+ 	lockdep_assert_held(&priv->tx_lock);
+ 
++	if (!priv->tx_retry_enabled)
++		return;
++
++	priv->tx_retry_pending = true;
++	netif_stop_queue(priv->ndev);
++
+ 	rkcanfd_start_xmit_write_cmd(priv, reg_cmd);
++	schedule_delayed_work(&priv->tx_retry_work, 1);
+ }
+ 
+ netdev_tx_t rkcanfd_start_xmit(struct sk_buff *skb, struct net_device *ndev)
 diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
-index 077dd57d42de..8fdb59025bfa 100644
+index 8fdb59025bfa..07fc5bc605df 100644
 --- a/drivers/net/can/rockchip/rockchip_canfd.h
 +++ b/drivers/net/can/rockchip/rockchip_canfd.h
-@@ -475,7 +475,7 @@ struct rkcanfd_priv {
- 	struct can_rx_offload offload;
- 	struct net_device *ndev;
+@@ -487,10 +487,13 @@ struct rkcanfd_priv {
  
--	/* Protect running TX/RX echo state, queue updates and TX commands. */
-+	/* Serialize TX submission/completion with bus-off and restart. */
- 	spinlock_t tx_lock;
- 	void __iomem *regs;
- 	unsigned int tx_head;
-@@ -485,6 +485,9 @@ struct rkcanfd_priv {
- 	u32 reg_int_mask_default;
- 	struct rkcanfd_devtype_data devtype_data;
+ 	bool tx_enabled;
+ 	bool irq_suspended;
++	bool tx_retry_enabled;
++	bool tx_retry_pending;
  
-+	bool tx_enabled;
-+	bool irq_suspended;
-+
  	struct cyclecounter cc;
  	struct timecounter tc;
  	struct delayed_work timestamp;
-@@ -554,6 +557,7 @@ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
++	struct delayed_work tx_retry_work;
+ 	unsigned long work_delay_jiffies;
  
- void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
- 			       struct sk_buff *skb, const u32 timestamp);
-+void rkcanfd_timestamp_work_init(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_start(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
+ 	struct can_berr_counter bec;
+@@ -564,6 +567,10 @@ void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_stop_sync(struct rkcanfd_priv *priv);
+ 
+ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv);
++void rkcanfd_tx_retry_init(struct rkcanfd_priv *priv);
++void rkcanfd_tx_retry_start(struct rkcanfd_priv *priv);
++void rkcanfd_tx_retry_stop(struct rkcanfd_priv *priv);
++void rkcanfd_tx_retry_stop_sync(struct rkcanfd_priv *priv);
+ void rkcanfd_xmit_retry(struct rkcanfd_priv *priv);
+ netdev_tx_t rkcanfd_start_xmit(struct sk_buff *skb, struct net_device *ndev);
+ void rkcanfd_handle_tx_done_one(struct rkcanfd_priv *priv, const u32 ts,
 
 -- 
 2.53.0
