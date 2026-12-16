@@ -2,69 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88113606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:12:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3FB606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eazl35wN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYDrqDqL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=inugOC3P;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYVDLfGo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pA3wvJY9pgntebjkZCJRlf0LNF0zIH/RK5N1g6gR2EQ=; b=Eazl35wNBn0V8yxiiNB1HE1Qsb
-	S5/jQrda4qGpLTHMYo1gQPkjEc6/XyU3bsKkWU2ZA0XuSmXSvoEXI+u8WgRqbw4nABWBajpG6jqe6
-	Rudh0Yh78oksQe3mg/lcTyY6NmHMz8K0ZtmgEccbiYdJg6d2mlMYrjQLeifUG9SPktQBosyWUFYiv
-	Jpm6YZUnU0ccxq4JHqd8GJDcykUqumVF4vngmyqN/Si3hK2dmugb75DPMwoqM+eQ+zA6OU2u9I+xa
-	xC2bO9GyjCvhGVy9FiAlv9xLxWSPcKMyNmtmEBdBfuLKg2KehoUI7JDEYuCWMMuof/Hqun4YDku/C
-	chysDoDQ==;
+	bh=xsLAaQHquEyqtYqXKXWoSl/jQqd7PPHcjYv/VbKtDT8=; b=inugOC3P+K8j4GWjEnMpF6nQqa
+	FPHatj6qo/zkbltZIFpjSTyz5nLIl7pJPBFwnxQ7LZKgZ4GFyIXePL0UGtCYEfj8H/IO/JmN5cEQ0
+	2TevP8LpzVeqSZz0eRlgDGUx9n1NCKD57g+RXUkbAELxekc+lyLXEWjTVtiNlikyV98Lo8JL96eLy
+	7dlU+vOUBNul8Q4u3NOfSHysGXchLr1at0Q9MQLasX3D0aeNzsH24tvbo4VoUUMFXiigSPf9XqtMZ
+	CeiO3dI5b6LRVOT4FzjKGy6IGtPpi+nacGd76fwBXvClay6Xj5pdjiZ0jwO59W/AmfgtNw3AhVg9g
+	ykJNQYgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduPs-0000000Es2B-14AQ;
-	Wed, 16 Dec 2026 19:11:56 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xduWY-0000000Esay-1C3U;
+	Wed, 16 Dec 2026 19:18:50 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduPq-0000000Es1b-1Aeh;
-	Wed, 16 Dec 2026 19:11:54 +0000
+	id 1xduWW-0000000Esaq-2jC7
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 19:18:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5C0160612;
-	Wed, 16 Dec 2026 19:11:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CC51F00936;
-	Wed, 16 Dec 2026 19:11:51 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 28E4A40486;
+	Wed, 16 Dec 2026 19:18:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB03B1F00936;
+	Wed, 16 Dec 2026 19:18:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797448313;
-	bh=pA3wvJY9pgntebjkZCJRlf0LNF0zIH/RK5N1g6gR2EQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OYDrqDqLcd02iBcgBvHsL5Yr4cxyBCZr4Cb6FndLGFk4U3yYHiWi9Wd1tZuVm0T9K
-	 iPR0gowVv+Cp7zmiRQE9NLoZC95J35hV+HDYrLH8UDPl0Bd3Z3oEzebHmMEgfxqrwO
-	 qfWu/7rmqRo1joPgjbgKrDa3xVhLPgSD5+4OGy52A3d6CTn7bbQWN33czvnRpL918t
-	 ow2nAnslvyJqFJXteo8noZm8KJRvHYDilO7j3+0UjQUsGIlZYo/TxPOxJDzE/Vk6jW
-	 n+x21mqxX6JVMg24XrJx8COlci5kxihXwKNaU/tOg14iDqsxBLVa8mXoQ5kbMfS6Oo
-	 2jnx0ETeQIzvg==
-Date: Wed, 16 Dec 2026 19:11:49 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Lucas Tanure <tanure@linux.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH 1/3] dt-bindings: soc: amlogic: clk-measure: add the T7
- bus clock
-Message-ID: <20261216-ambitious-sculpture-a7cbc5c9d874@spud>
-References: <20261216161258.1715473-1-tanure@linux.com>
- <20261216161258.1715473-2-tanure@linux.com>
+	s=k20260515; t=1797448728;
+	bh=xsLAaQHquEyqtYqXKXWoSl/jQqd7PPHcjYv/VbKtDT8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=oYVDLfGoKv8lNmHvw1WyhaN/oj1aFVdRa4/3i6j90jEKHIDRTFoC4htp9X8gxbEyK
+	 +Osygxe/hDIGTsHSKcvQOGwzsjEmBYI0AD/Eo1oLiHdO+pEz5f9PjfhPf5lQrzjml3
+	 UQQTxDGhGecrfXdVf5zm6oE/ELXef33w/nZodpelG3NSn6Jrbr3m8m3n3kuKyAcFyF
+	 savKompDiqDbygQtfi2c7zu8ADhM/HyTwQTP8SlOA0LnsMqxHQMqSsKBeeejkZYdWH
+	 1FuNXUhtdMw4asrWxlVnzepkVJnrBNqk4ud65AC7qwMUM7i24BENupJbMMw4ENBzzH
+	 SDr5pN/Wbmwyg==
+Subject: Re: [PATCH net-next v6 5/7] net: stmmac: dwmac-sun8i: serialize
+ receive control updates
+From: netdev-bot+sashiko@kernel.org
+To: james.hilliard1@gmail.com
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
+ clabbe.montjoie@gmail.com, willemb@google.com, nbb@tipi-net.de,
+ boon.leong.ong@intel.com, kuba@kernel.org, cfsworks@gmail.com,
+ o.rempel@pengutronix.de, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev
+Date: Wed, 16 Dec 2026 19:18:46 +0000
+Message-ID: <179744872639.3136.10728633375371763433@kernel.org>
+In-Reply-To: <20261215-submit-sun8i-rxall-v1-v6-5-784f50f01fcb@gmail.com>
+References: <20261215-submit-sun8i-rxall-v1-v6-5-784f50f01fcb@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="P08YDmzPyrE8iCRN"
-Content-Disposition: inline
-In-Reply-To: <20261216161258.1715473-2-tanure@linux.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,89 +75,128 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---P08YDmzPyrE8iCRN
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On Wed, Dec 16, 2026 at 04:12:56PM +0000, Lucas Tanure wrote:
-> On the T7, the clock measurer registers sit behind a bus clock gate.
-> The binding has no clocks property, so the gate cannot be described,
-> and it is turned off at the end of boot as an unused clock. After
-> that, every measured clock reads 0 Hz.
->=20
-> Only the T7 is known to have this gate, so allow the clock only there.
->=20
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  .../soc/amlogic/amlogic,meson-gx-clk-measure.yaml | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-=
-gx-clk-measure.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic=
-,meson-gx-clk-measure.yaml
-> index 16893f427532..be5955e14559 100644
-> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-clk-=
-measure.yaml
-> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-clk-=
-measure.yaml
-> @@ -36,10 +36,25 @@ properties:
->    reg:
->      maxItems: 1
-> =20
-> +  clocks:
-> +    items:
-> +      - description: bus clock of the measurer registers
-> +
->  required:
->    - compatible
->    - reg
-> =20
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: amlogic,t7-clk-measure
-> +    then:
-> +      properties:
-> +        clocks: false
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Sounds from the commit message that this clock should be made required
-on t7, not just disallowed elsewhere. The device doesn't function
-without the clock.
-pw-bot: changes-requested
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
-Conor.
+- [Medium] The patch fixes the XDP-vs-phylink read-modify-write race only
+  for sun8i's EMAC_RX_CTL0.
 
-> +
->  unevaluatedProperties: false
-> =20
->  examples:
-> --=20
-> 2.56.1
->=20
+--
 
---P08YDmzPyrE8iCRN
-Content-Type: application/pgp-signature; name=signature.asc
+net: stmmac: dwmac-sun8i: serialize receive control updates
 
------BEGIN PGP SIGNATURE-----
+This commit puts the per-MAC spinlock around the EMAC_RX_CTL0/EMAC_TX_CTL0
+read-modify-write sequences in sun8i_dwmac_set_mac() and
+sun8i_dwmac_flow_ctrl(). Without the lock, an XDP attach or detach during
+link-up can undo the negotiated RX pause setting. The commit also renames
+irq_ctrl_lock to reg_lock and updates all users.
 
-iHQEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLidQAKCRB4tDGHoIJi
-0jmYAPjSGKZWnHEBRNDBhV76HLUPPPRBV6kcfQzxluyiSm9yAP9XjFleYP9e+jxT
-cEqUzL6ndSc7zDuvRgCR6QHRdL7oBQ==
-=Wypw
------END PGP SIGNATURE-----
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+> index add63eea97fa2..3ccd84fad2f98 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> @@ -655,10 +655,8 @@ struct mac_device_info {
+>  	bool additional_32_addr;
+>  	bool additional_64_addr;
+>  
+> -	/* This spinlock protects read-modify-write of the interrupt
+> -	 * mask/enable registers.
+> -	 */
+> -	spinlock_t irq_ctrl_lock;
+> +	/* Serializes updates to shared MAC control registers. */
+> +	spinlock_t reg_lock;
+>  };
 
---P08YDmzPyrE8iCRN--
+[Severity: Medium]
+The commit message blames the generic XDP path ("The XDP path stops and
+restarts the MAC without stopping phylink"). The Fixes: tag points at the
+generic XDP commit ac746c8520d9. Is the same race still open on the
+non-sun8i cores?
+
+stmmac_xdp_set_prog() calls stmmac_xdp_release() and stmmac_xdp_open()
+under RTNL. Both toggle the MAC through stmmac_mac_set() while phylink
+keeps running.
+
+The phylink resolve worker does not take RTNL, so stmmac_mac_link_up() can
+run at the same time. It does an unlocked read-modify-write of
+MAC_CTRL_REG:
+
+drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_mac_link_up() {
+    ...
+	old_ctrl = readl(priv->ioaddr + MAC_CTRL_REG);
+	ctrl = old_ctrl & ~priv->hw->link.speed_mask;
+    ...
+	if (ctrl != old_ctrl)
+		writel(ctrl, priv->ioaddr + MAC_CTRL_REG);
+    ...
+}
+
+The generic set_mac callbacks change the same register without reg_lock:
+
+drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c:stmmac_set_mac() {
+    ...
+	old_val = readl(ioaddr + MAC_CTRL_REG);
+	value = old_val;
+    ...
+	if (value != old_val)
+		writel(value, ioaddr + MAC_CTRL_REG);
+}
+
+stmmac_dwmac4_set_mac() does the same on GMAC_CONFIG, and
+dwxgmac2_set_mac() does it on XGMAC_TX_CONFIG. Both registers are at
+offset 0x0, the register stmmac_mac_link_up() treats as MAC_CTRL_REG.
+
+Consider this sequence:
+
+stmmac_xdp_open()->stmmac_mac_set(true)
+    reads MAC_CTRL_REG (old speed, RE/TE clear)
+
+stmmac_mac_link_up()
+    writes the new speed/duplex to MAC_CTRL_REG
+
+stmmac_xdp_open()->stmmac_mac_set(true)
+    writes back the old speed with RE/TE set
+
+stmmac_mac_link_up()->stmmac_mac_set(true)
+    sees RE/TE already set, value == old_val, writes nothing
+
+Couldn't this leave dwmac100, dwmac1000, dwmac4/5 or xgmac running at a
+stale speed/duplex while phylink reports the negotiated mode? That would
+last until the next link change.
+
+The RX pause symptom does look sun8i-specific, because the generic
+flow_ctrl callbacks write separate flow control registers. The speed/duplex
+form of the same race still seems reachable, though.
+
+The new comment says reg_lock "Serializes updates to shared MAC control
+registers". However, MAC_CTRL_REG is still updated without it. Would it
+make sense to do one of these?
+
+- Narrow the comment and the commit message to the sun8i registers.
+
+- Also serialize the generic set_mac callbacks and the MAC_CTRL_REG update
+  in stmmac_mac_link_up(). fix_mac_speed() may sleep, so this would need
+  to re-read the register under the lock right before the write.
+
+- Stop the XDP path from toggling the MAC behind phylink's back.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-submit-sun8i-rxall-v1-v6-0-784f50f01fcb%40gmail.com
 
