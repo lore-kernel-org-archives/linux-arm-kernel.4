@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7753606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 02:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7379D606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 02:47:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=saxd823X;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=bWDUlvDS;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ua8QfprV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MykK+q4c;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=pOWTET0F;
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=mW9iAVl4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -15,55 +15,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JxsUF3LxImpjvfyKb3eWrMGNyRyLu3qNxR2hGD2EsMA=; b=saxd823XTm9RNxMH/5ByzdirIk
-	5lo7mt0SKlIzmrozxp5m6rCT7e0l19lU6YdLyeiOuEyWnsFNCDe4b7mhBKlRque6TTABVl6LrvEhh
-	gUyjZV56ysdp97VVcCEmtILUcGBJUBmICLCKjzigPCPyzEgw7+ee0/jaXvlMpZBOoKxPmIvB0wcXJ
-	M7ZoLLMhqRlWB8EWbIY2gpi5hnPa4gzlRsBZbGEjHkxqlKqeGY/PSMzQqUm+8pUYVRM/40clWxnPI
-	pyfg66BNNORIkbKXVl03FZbrb7ZFCkOVEJ8HGRg9HFXfzrvmpL0yAV5mdAR5Z4sYsxDpQ6Vm115EL
-	qYORtQrQ==;
+	bh=tz43p7GtjwZaWkSJSVmtKVNeErPx+e88V9dGDyiY2tE=; b=MykK+q4cFDafIuSjbX4yUBfzpW
+	ir0b0s3kJQaTWxW+j8KQ0vSuT5VMYLJUsUldSZ8BZIvbARMj1sgiWSLxpyKR9OF8HViccgFK5iIQn
+	9gkuJ6kP0ReHf0LH/5K5SiwQ2aqTSsijvAxB/27eDivF5qne2OlaNSrtrbZSBpM9PYosg5Kv7LQnO
+	gpuIN5jRseQsz11UjgBskJEapASifhHEElSJ88qf4FkyuvQQMMgTZCwjose0YQ26dNH/HnY+CvfTQ
+	f/e/f7MqmCYA/JOYlDhkcvntvUcTZTPJDI5nZtA8g24owrxqgPKiT+cGlJZAfokr9A+xJp9HyXTb6
+	7S4358tQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdf3M-0000000C80u-2UpA;
+	id 1xdf3M-0000000C81E-30iC;
 	Wed, 16 Dec 2026 02:47:40 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdf3A-0000000C7wb-3Rbp;
+	id 1xdf3A-0000000C7wZ-2wkG;
 	Wed, 16 Dec 2026 02:47:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Content-Type:Content-Transfer-Encoding
 	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From:
 	Sender:Reply-To:Content-ID:Content-Description;
-	bh=JxsUF3LxImpjvfyKb3eWrMGNyRyLu3qNxR2hGD2EsMA=; b=bWDUlvDSVrEDcW4leBQGXcB5ZP
-	0JbBXhNwmLdz6TyLV2wZXx6JsvZd/vlWE3DKuNagl5IAbnMzxx9nj4mxRh+zN4s8fVWESZrT+R4gz
-	/oevx9g4CmYZeFUj+V1cq6oMIRtI3zDj4+CJXKyGjViybVmQNqPd7tQZHa7+1FyWakoL6AV8dBq3E
-	j1QZ0ZSLfZhqztDuY1kz6p6uQb0URw0+KzgOXaMMzcf6R+V0DlZb1wmREtZI33ft8Mhs+LFvd01rU
-	mV9GW/lMltNPfWWOpXupEAk9niNan/gGvG17vzzDGl4mtKQNfsnHYOumadamcgcZQBvmnP7SJcKEV
-	2GGp5PFA==;
+	bh=tz43p7GtjwZaWkSJSVmtKVNeErPx+e88V9dGDyiY2tE=; b=pOWTET0FovTXl9omiwOE+clene
+	L4hSOBBw0HtfFRmn/PN35GHhdJCaxSaaJVjpGGWg7LustHDMhQFnFcxaNcvTQ02OllVRX43kp7lcZ
+	BbyzZqgpePXx9jMP+xMThDZSkzbUZHrLEWVKH5xD96JLAvxlxXn72ikmocRJPgWGBxkPCTXPwl0ij
+	SiQoZBavNgkLZWDtq1zuB92+zFAZF0QVMo6jZ4IqwI+2EVq6aMJ1dUURM9CycscIyMVLTN7smHMBl
+	PSeSIfA5JSgkTDI6CveMIUs5PPE1ViUM2WrQU37xlV8SEuP/Hvy0uqPZLTPe8tVok4Z1Ix+1F2zIX
+	26ajQfjQ==;
 Received: from rtits2.realtek.com ([211.75.126.72] helo=rtits2.realtek.com.tw)
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdf34-000000066W2-0EAF;
+	id 1xdf34-000000066W3-0Et5;
 	Wed, 16 Dec 2026 02:47:27 +0000
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2keaG7414605, This message is accepted by code: ctloc85258
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2kfVpB414647, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797389200; bh=JxsUF3LxImpjvfyKb3eWrMGNyRyLu3qNxR2hGD2EsMA=;
+	t=1797389201; bh=tz43p7GtjwZaWkSJSVmtKVNeErPx+e88V9dGDyiY2tE=;
 	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=ua8QfprV/pkVkKT11S9jIvV6Tc5YCQQHf8f9V/Os/JzLkMB5nF2MVI6zWubyDQvF4
-	 6To1n/ZXafIMKE08bKHzBB95YUPsxHyWTWr0g256T1n5XoZ0iejBpkSWMwW/adQvFe
-	 cYsjqXlbhz18jKVOBvOZdBo/sicg995pRGa7NUlWPk2OAUyNPvMkab/aEFnb8BeVld
-	 A69Qrq/E5nNf2rhIQNpAIRNsuuC/TJQy3ra+1sWoSRSBgZny4p9JZV021DW0rpIMlm
-	 86fU8k5+ikTJftRkldKJXJeBr0l6oGZJ3DJsj7CuNlzMtuYm2Z3FVg0/UyQ6Az2xKx
-	 e6YR0uUfjKgVA==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2keaG7414605
+	b=mW9iAVl4+0hXt+qncv1RRB3q6WW2BAl5KnXKpwj4j9Qzrp6ayLVVPxyo+MMF7f91c
+	 zVG/tIYsS7yzCmzbQuCgSqkpMJw6G/DAjvXjqW4VohLQ0vy4MCUj4csE7PWAI10HWp
+	 L/TRgld91YqP4nBJHs0D71FGNpe6WkR+aDK4qg6Kc8kARl9iW5jx4ULDwHVVvrvk1s
+	 8Vu9KuAd37MkioNDcEDUyUIMgumLwWEXyHp9O330jwEWkZMIPpkibCctmtJit8GGXK
+	 748aX4b56y8WBdonr9VkkIF8GVT5gEIFl4QqZhTp6RK4n8sqB7OaNesDKrUQgyOo2j
+	 tsHOI8eMXvJsg==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2kfVpB414647
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 10:46:40 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 10:46:40 +0800
+	Wed, 16 Dec 2026 10:46:41 +0800
 Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.58; Wed, 16 Dec 2026 10:46:40 +0800
 Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS04.realtek.com.tw
@@ -78,9 +74,9 @@ CC: <linux-clk@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-realtek-soc@lists.infradead.org>, <james.tai@realtek.com>,
 	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
 	<eleanor.lin@realtek.com>
-Subject: [PATCH v18 3/9] clk: realtek: Add support for phase locked loops (PLLs)
-Date: Wed, 16 Dec 2026 10:46:33 +0800
-Message-ID: <20261216024639.3411373-4-eleanor.lin@realtek.com>
+Subject: [PATCH v18 6/9] clk: realtek: Add support for MMC-tuned PLL clocks
+Date: Wed, 16 Dec 2026 10:46:36 +0800
+Message-ID: <20261216024639.3411373-7-eleanor.lin@realtek.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261216024639.3411373-1-eleanor.lin@realtek.com>
 References: <20261216024639.3411373-1-eleanor.lin@realtek.com>
@@ -89,8 +85,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_024723_668837_5801A70D 
-X-CRM114-Status: GOOD (  24.28  )
+X-CRM114-CacheID: sfid-20261216_024723_668708_D933DFA0 
+X-CRM114-Status: GOOD (  21.22  )
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,396 +108,574 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Cheng-Yu Lee <cylee12@realtek.com>
 
-Provide a full set of PLL operations for programmable PLLs and a read-only
-variant for fixed or hardware-managed PLLs.
+Add clk_pll_mmc_ops for enable/disable, rate control, and status operations
+on MMC PLL clocks.
+
+Also add clk_pll_mmc_phase_ops to support phase get/set operations.
 
 Signed-off-by: Cheng-Yu Lee <cylee12@realtek.com>
+Co-developed-by: Jyan Chou <jyanchou@realtek.com>
+Signed-off-by: Jyan Chou <jyanchou@realtek.com>
 Co-developed-by: Yu-Chun Lin <eleanor.lin@realtek.com>
 Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
 ---
 Changes in v18:
-- Change the frequency-ready poll interval from 1us to 10us.
-- Split each power-on sequence into seq_power_on and seq_post_power_on,
-and moved the usleep_range() into .prepare(). The MMIO regmap keeps its
-fast, spinlocked path instead of having to allow sleeping callers.
-- If the PLL never reports ready, .prepare() now runs the power-off sequence.
+- Dropped linux/limits.h from freq_table.c.
 ---
- drivers/clk/realtek/Makefile         |   2 +
- drivers/clk/realtek/clk-regmap-pll.c | 201 +++++++++++++++++++++++++++
- drivers/clk/realtek/clk-regmap-pll.h |  47 +++++++
- drivers/clk/realtek/freq_table.c     |  38 +++++
- drivers/clk/realtek/freq_table.h     |  45 ++++++
- 5 files changed, 333 insertions(+)
- create mode 100644 drivers/clk/realtek/clk-regmap-pll.c
- create mode 100644 drivers/clk/realtek/clk-regmap-pll.h
- create mode 100644 drivers/clk/realtek/freq_table.c
- create mode 100644 drivers/clk/realtek/freq_table.h
+ drivers/clk/realtek/Kconfig              |   3 +
+ drivers/clk/realtek/Makefile             |   2 +
+ drivers/clk/realtek/clk-regmap-pll-mmc.c | 443 +++++++++++++++++++++++
+ drivers/clk/realtek/clk-regmap-pll-mmc.h |  69 ++++
+ 4 files changed, 517 insertions(+)
+ create mode 100644 drivers/clk/realtek/clk-regmap-pll-mmc.c
+ create mode 100644 drivers/clk/realtek/clk-regmap-pll-mmc.h
 
+diff --git a/drivers/clk/realtek/Kconfig b/drivers/clk/realtek/Kconfig
+index fc16fd71c50b..f3197031f753 100644
+--- a/drivers/clk/realtek/Kconfig
++++ b/drivers/clk/realtek/Kconfig
+@@ -19,4 +19,7 @@ config RTK_CLK_COMMON
+ 	select AUXILIARY_BUS
+ 	select REGMAP_MMIO
+ 
++config RTK_CLK_PLL_MMC
++	bool
++
+ endif
 diff --git a/drivers/clk/realtek/Makefile b/drivers/clk/realtek/Makefile
-index 13000ed4ba11..6fbe6e07b760 100644
+index 4be39e2dd5b4..5fefe9bf901f 100644
 --- a/drivers/clk/realtek/Makefile
 +++ b/drivers/clk/realtek/Makefile
-@@ -2,3 +2,5 @@
- obj-$(CONFIG_RTK_CLK_COMMON) += clk-rtk.o
- 
- clk-rtk-y += clk-rtk-common.o
-+clk-rtk-y += clk-regmap-pll.o
-+clk-rtk-y += freq_table.o
-diff --git a/drivers/clk/realtek/clk-regmap-pll.c b/drivers/clk/realtek/clk-regmap-pll.c
+@@ -6,3 +6,5 @@ clk-rtk-y += clk-regmap-gate.o
+ clk-rtk-y += clk-regmap-mux.o
+ clk-rtk-y += clk-regmap-pll.o
+ clk-rtk-y += freq_table.o
++
++clk-rtk-$(CONFIG_RTK_CLK_PLL_MMC) += clk-regmap-pll-mmc.o
+diff --git a/drivers/clk/realtek/clk-regmap-pll-mmc.c b/drivers/clk/realtek/clk-regmap-pll-mmc.c
 new file mode 100644
-index 000000000000..ead1de2cc7ce
+index 000000000000..91f9982be972
 --- /dev/null
-+++ b/drivers/clk/realtek/clk-regmap-pll.c
-@@ -0,0 +1,201 @@
++++ b/drivers/clk/realtek/clk-regmap-pll-mmc.c
+@@ -0,0 +1,443 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Copyright (C) 2024-2026 Realtek Semiconductor Corporation
++ * Copyright (C) 2021-2026 Realtek Semiconductor Corporation
 + * Author: Cheng-Yu Lee <cylee12@realtek.com>
 + */
 +
++#include <linux/bitfield.h>
++#include <linux/bits.h>
 +#include <linux/delay.h>
 +#include <linux/export.h>
++#include <linux/math64.h>
 +#include <linux/regmap.h>
-+#include "clk-regmap-pll.h"
++#include "clk-regmap-pll-mmc.h"
++#include "freq_table.h"
 +
-+#define FREQ_READY_POLL_US	10
-+#define FREQ_READY_TIMEOUT_US	500
++#define RTK_PLL_EMMC1_OFFSET            0x0
++#define RTK_PLL_EMMC2_OFFSET            0x4
++#define RTK_PLL_EMMC3_OFFSET            0x8
++#define RTK_PLL_EMMC4_OFFSET            0xc
++#define RTK_PLL_SSC_DIG_EMMC0_OFFSET    0x0
++#define RTK_PLL_SSC_DIG_EMMC3_OFFSET    0xc
++#define RTK_PLL_SSC_DIG_EMMC4_OFFSET    0x10
 +
-+static inline struct rtk_clk_regmap_pll *to_rtk_clk_regmap_pll(struct clk_hw *hw)
++#define RTK_PLL_EMMC1_PHRT0		BIT(1)
++#define RTK_PLL_SSCPLL_RS_MASK          GENMASK(12, 10)
++#define RTK_PLL_SSCPLL_ICP_MASK         GENMASK(9, 5)
++#define RTK_PLL_SSC_DIV_EXT_F_MASK      GENMASK(25, 13)
++#define RTK_PLL_PI_IBSELH_MASK          GENMASK(28, 27)
++#define RTK_PLL_SSC_DIV_N_MASK          GENMASK(23, 16)
++#define RTK_PLL_NCODE_SSC_EMMC_MASK     GENMASK(20, 13)
++#define RTK_PLL_FCODE_SSC_EMMC_MASK     GENMASK(12, 0)
++#define RTK_PLL_GRAN_EST_EM_MC_MASK     GENMASK(20, 0)
++#define RTK_PLL_SSC_DIG_EMMC0_OC_EN     BIT(0)
++#define RTK_PLL_SSC_DIG_EMMC0_EN_SSC    BIT(1)
++#define RTK_PLL_FLAG_INITIAL_EMMC_MASK  BIT(8)
++
++#define CYCLE_DEGREES                   360
++#define PHASE_STEPS                     32
++#define PHASE_SCALE_FACTOR              1125
++
++static inline struct rtk_clk_regmap_pll_mmc *to_clk_pll_mmc(struct clk_hw *hw)
 +{
 +	struct rtk_clk_regmap *clkr = to_rtk_clk_regmap(hw);
 +
-+	return container_of(clkr, struct rtk_clk_regmap_pll, clkr);
++	return container_of(clkr, struct rtk_clk_regmap_pll_mmc, clkr);
 +}
 +
-+static int wait_freq_ready(struct rtk_clk_regmap_pll *clkp)
++static inline struct rtk_clk_pll_mmc_phase *to_clk_pll_mmc_phase(struct clk_hw *hw)
 +{
-+	u32 pollval;
++	struct rtk_clk_regmap *clkr = to_rtk_clk_regmap(hw);
 +
-+	/*
-+	 * Optional register: return success if not provided.
-+	 */
-+	if (!clkp->freq_ready_reg)
-+		return 0;
-+
-+	return regmap_read_poll_timeout(clkp->clkr.regmap, clkp->freq_ready_reg, pollval,
-+					(pollval & clkp->freq_ready_mask) == clkp->freq_ready_val,
-+					FREQ_READY_POLL_US, FREQ_READY_TIMEOUT_US);
++	return container_of(clkr, struct rtk_clk_pll_mmc_phase, clkr);
 +}
 +
-+static bool is_power_on(struct rtk_clk_regmap_pll *clkp)
++static inline int get_phrt0(struct rtk_clk_regmap_pll_mmc *clkm, u32 *val)
 +{
++	u32 reg;
++	int ret;
++
++	ret = regmap_read(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC1_OFFSET, &reg);
++	if (ret)
++		return ret;
++
++	*val = FIELD_GET(RTK_PLL_EMMC1_PHRT0, reg);
++
++	return 0;
++}
++
++static inline int set_phrt0(struct rtk_clk_regmap_pll_mmc *clkm, u32 val)
++{
++	return regmap_update_bits(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC1_OFFSET,
++				  RTK_PLL_EMMC1_PHRT0, FIELD_PREP(RTK_PLL_EMMC1_PHRT0, val));
++}
++
++static inline int clk_pll_emmc_set_sscpll_rs(struct rtk_clk_regmap_pll_mmc *clkm, u32 val)
++{
++	return regmap_update_bits(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC2_OFFSET,
++				  RTK_PLL_SSCPLL_RS_MASK, FIELD_PREP(RTK_PLL_SSCPLL_RS_MASK, val));
++}
++
++static inline int clk_pll_emmc_set_sscpll_icp(struct rtk_clk_regmap_pll_mmc *clkm, u32 val)
++{
++	return regmap_update_bits(clkm->clkr.regmap,
++				  clkm->pll_ofs + RTK_PLL_EMMC2_OFFSET,
++				  RTK_PLL_SSCPLL_ICP_MASK,
++				  FIELD_PREP(RTK_PLL_SSCPLL_ICP_MASK, val));
++}
++
++static inline int clk_pll_emmc_set_ssc_div_ext_f(struct rtk_clk_regmap_pll_mmc *clkm, u32 val)
++{
++	return regmap_update_bits(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC2_OFFSET,
++				  RTK_PLL_SSC_DIV_EXT_F_MASK,
++				  FIELD_PREP(RTK_PLL_SSC_DIV_EXT_F_MASK, val));
++}
++
++static inline int clk_pll_emmc_set_pi_ibselh(struct rtk_clk_regmap_pll_mmc *clkm, u32 val)
++{
++	return regmap_update_bits(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC2_OFFSET,
++				  RTK_PLL_PI_IBSELH_MASK, FIELD_PREP(RTK_PLL_PI_IBSELH_MASK, val));
++}
++
++static inline int clk_pll_emmc_set_ssc_div_n(struct rtk_clk_regmap_pll_mmc *clkm, u32 val)
++{
++	return regmap_update_bits(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC3_OFFSET,
++				  RTK_PLL_SSC_DIV_N_MASK, FIELD_PREP(RTK_PLL_SSC_DIV_N_MASK, val));
++}
++
++static inline int set_pow_ctl(struct rtk_clk_regmap_pll_mmc *clkm, u32 val)
++{
++	return regmap_write(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC4_OFFSET, val);
++}
++
++static inline int get_pow_ctl(struct rtk_clk_regmap_pll_mmc *clkm, u32 *val)
++{
++	u32 raw_val;
++	int ret;
++
++	ret = regmap_read(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC4_OFFSET, &raw_val);
++	if (ret)
++		return ret;
++
++	*val = raw_val;
++
++	return 0;
++}
++
++static inline int clk_pll_emmc_set_phsel(struct rtk_clk_pll_mmc_phase *clkm, u32 val)
++{
++	return regmap_update_bits(clkm->clkr.regmap, clkm->pll_mmc->pll_ofs + RTK_PLL_EMMC1_OFFSET,
++				  clkm->phsel_mask, field_prep(clkm->phsel_mask, val));
++}
++
++static inline int clk_pll_emmc_get_phsel(struct rtk_clk_pll_mmc_phase *clkm, u32 *val)
++{
++	unsigned int raw_val;
++	int ret;
++
++	ret = regmap_read(clkm->clkr.regmap, clkm->pll_mmc->pll_ofs + RTK_PLL_EMMC1_OFFSET,
++			  &raw_val);
++	if (ret)
++		return ret;
++
++	*val = field_get(clkm->phsel_mask, raw_val);
++
++	return 0;
++}
++
++static int rtk_clk_regmap_pll_mmc_phase_set_phase(struct clk_hw *hw, int degrees)
++{
++	struct rtk_clk_pll_mmc_phase *clkm = to_clk_pll_mmc_phase(hw);
++	int ret;
 +	u32 val;
 +
-+	/*
-+	 * If the PLL does not provide a power register, it is considered
-+	 * to be always powered.
-+	 */
-+	if (!clkp->power_reg)
-+		return true;
++	val = DIV_ROUND_CLOSEST(degrees * 100, PHASE_SCALE_FACTOR);
 +
-+	if (regmap_read(clkp->clkr.regmap, clkp->power_reg, &val))
-+		return false;
-+
-+	return (val & clkp->power_mask) == clkp->power_val_on;
-+}
-+
-+static void rtk_clk_regmap_pll_power_off(struct rtk_clk_regmap_pll *clkp)
-+{
-+	if (!clkp->seq_power_off)
-+		return;
-+
-+	regmap_multi_reg_write(clkp->clkr.regmap, clkp->seq_power_off,
-+			       clkp->num_seq_power_off);
-+}
-+
-+static int rtk_clk_regmap_pll_is_prepared(struct clk_hw *hw)
-+{
-+	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
-+
-+	return is_power_on(clkp);
-+}
-+
-+static int rtk_clk_regmap_pll_prepare(struct clk_hw *hw)
-+{
-+	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
-+	int ret;
-+
-+	if (!clkp->seq_power_on)
-+		return 0;
-+
-+	if (is_power_on(clkp))
-+		return 0;
-+
-+	ret = regmap_multi_reg_write(clkp->clkr.regmap, clkp->seq_power_on,
-+				     clkp->num_seq_power_on);
++	ret = clk_pll_emmc_set_phsel(clkm, val);
 +	if (ret)
 +		return ret;
 +
-+	if (clkp->power_on_delay_us)
-+		usleep_range(clkp->power_on_delay_us, clkp->power_on_delay_us * 2);
-+
-+	if (clkp->seq_post_power_on) {
-+		ret = regmap_multi_reg_write(clkp->clkr.regmap, clkp->seq_post_power_on,
-+					     clkp->num_seq_post_power_on);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = wait_freq_ready(clkp);
-+	if (ret) {
-+		rtk_clk_regmap_pll_power_off(clkp);
-+		return ret;
-+	}
++	usleep_range(10, 20);
 +
 +	return 0;
 +}
 +
-+static void rtk_clk_regmap_pll_unprepare(struct clk_hw *hw)
++static int rtk_clk_regmap_pll_mmc_phase_get_phase(struct clk_hw *hw)
 +{
-+	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
-+
-+	rtk_clk_regmap_pll_power_off(clkp);
-+}
-+
-+static int rtk_clk_regmap_pll_determine_rate(struct clk_hw *hw,
-+					     struct clk_rate_request *req)
-+{
-+	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
-+	const struct rtk_freq_table *ftblv = NULL;
-+
-+	if (clkp->expected_parent_rate &&
-+	    req->best_parent_rate != clkp->expected_parent_rate)
-+		return -EINVAL;
-+
-+	ftblv = ftbl_find_closest_by_rate(clkp->freq_tbl, req->rate,
-+					  req->min_rate, req->max_rate);
-+	if (!ftblv)
-+		return -EINVAL;
-+
-+	req->rate = ftblv->rate;
-+
-+	return 0;
-+}
-+
-+static unsigned long rtk_clk_regmap_pll_recalc_rate(struct clk_hw *hw,
-+						    unsigned long parent_rate)
-+{
-+	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
-+	const struct rtk_freq_table *fv;
-+	u32 freq_val;
-+
-+	if (regmap_read(clkp->clkr.regmap, clkp->freq_reg, &freq_val))
-+		return 0;
-+
-+	fv = ftbl_find_by_val_with_mask(clkp->freq_tbl, clkp->freq_mask,
-+					freq_val);
-+
-+	return fv ? fv->rate : 0;
-+}
-+
-+static int rtk_clk_regmap_pll_set_rate(struct clk_hw *hw, unsigned long rate,
-+				       unsigned long parent_rate)
-+{
-+	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
-+	const struct rtk_freq_table *fv;
++	struct rtk_clk_pll_mmc_phase *clkm = to_clk_pll_mmc_phase(hw);
 +	int ret;
++	u32 val;
 +
-+	if (clkp->expected_parent_rate && parent_rate != clkp->expected_parent_rate)
-+		return -EINVAL;
-+
-+	fv = ftbl_find_by_rate(clkp->freq_tbl, rate);
-+	if (!fv || fv->rate != rate)
-+		return -EINVAL;
-+
-+	if (clkp->seq_pre_set_freq) {
-+		ret = regmap_multi_reg_write(clkp->clkr.regmap, clkp->seq_pre_set_freq,
-+					     clkp->num_seq_pre_set_freq);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = regmap_update_bits(clkp->clkr.regmap, clkp->freq_reg,
-+				 clkp->freq_mask, fv->val);
++	ret = clk_pll_emmc_get_phsel(clkm, &val);
 +	if (ret)
 +		return ret;
 +
-+	if (clkp->seq_post_set_freq) {
-+		ret = regmap_multi_reg_write(clkp->clkr.regmap, clkp->seq_post_set_freq,
-+					     clkp->num_seq_post_set_freq);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (is_power_on(clkp))
-+		return wait_freq_ready(clkp);
-+
-+	return 0;
++	return DIV_ROUND_CLOSEST(val * CYCLE_DEGREES, PHASE_STEPS);
 +}
 +
-+const struct clk_ops rtk_clk_pll_ops = {
-+	.prepare        = rtk_clk_regmap_pll_prepare,
-+	.unprepare      = rtk_clk_regmap_pll_unprepare,
-+	.is_prepared    = rtk_clk_regmap_pll_is_prepared,
-+	.recalc_rate    = rtk_clk_regmap_pll_recalc_rate,
-+	.determine_rate = rtk_clk_regmap_pll_determine_rate,
-+	.set_rate       = rtk_clk_regmap_pll_set_rate,
++const struct clk_ops rtk_clk_pll_mmc_phase_ops = {
++	.set_phase = rtk_clk_regmap_pll_mmc_phase_set_phase,
++	.get_phase = rtk_clk_regmap_pll_mmc_phase_get_phase,
 +};
-+EXPORT_SYMBOL_NS_GPL(rtk_clk_pll_ops, "CLK_REALTEK");
++EXPORT_SYMBOL_NS_GPL(rtk_clk_pll_mmc_phase_ops, "CLK_REALTEK");
 +
-+const struct clk_ops rtk_clk_pll_ro_ops = {
-+	.is_prepared = rtk_clk_regmap_pll_is_prepared,
-+	.recalc_rate = rtk_clk_regmap_pll_recalc_rate,
-+};
-+EXPORT_SYMBOL_NS_GPL(rtk_clk_pll_ro_ops, "CLK_REALTEK");
-diff --git a/drivers/clk/realtek/clk-regmap-pll.h b/drivers/clk/realtek/clk-regmap-pll.h
-new file mode 100644
-index 000000000000..6f2f11bb9cc9
---- /dev/null
-+++ b/drivers/clk/realtek/clk-regmap-pll.h
-@@ -0,0 +1,47 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
-+ * Copyright (C) 2017-2026 Realtek Semiconductor Corporation
-+ * Author: Cheng-Yu Lee <cylee12@realtek.com>
++ * Default operating points of the eMMC PLL, used by SoCs that do not provide
++ * their own table. The same PLL serves two modes: 196,999,969 Hz with SSC
++ * enabled for eMMC, and 99,999,206 Hz with SSC disabled for SPI-NAND.
 + */
-+
-+#ifndef __CLK_REALTEK_CLK_PLL_H
-+#define __CLK_REALTEK_CLK_PLL_H
-+
-+#include "clk-rtk-common.h"
-+#include "freq_table.h"
-+
-+struct reg_sequence;
-+
-+struct rtk_clk_regmap_pll {
-+	struct rtk_clk_regmap clkr;
-+	const struct reg_sequence *seq_power_on;
-+	u32 num_seq_power_on;
-+	const struct reg_sequence *seq_post_power_on;
-+	u32 num_seq_post_power_on;
-+	u32 power_on_delay_us;
-+	const struct reg_sequence *seq_power_off;
-+	u32 num_seq_power_off;
-+	const struct reg_sequence *seq_pre_set_freq;
-+	u32 num_seq_pre_set_freq;
-+	const struct reg_sequence *seq_post_set_freq;
-+	u32 num_seq_post_set_freq;
-+	const struct rtk_freq_table *freq_tbl;
-+	u32 freq_reg;
-+	u32 freq_mask;
-+	u32 freq_ready_mask;
-+	u32 freq_ready_reg;
-+	u32 freq_ready_val;
-+	u32 power_reg;
-+	u32 power_mask;
-+	u32 power_val_on;
-+
-+	/* Expected input rate for the preset frequency table; zero disables check. */
-+	unsigned long expected_parent_rate;
++static const struct rtk_clk_pll_mmc_rate rtk_clk_pll_mmc_default_rate_tbl[] = {
++	{ .rate = 99999206,  .ssc_div_n = 12, .ssc_div_ext_f = 6674 },
++	{ .rate = 196999969, .ssc_div_n = 27, .ssc_div_ext_f = 1517,
++	  .ncode = 27, .fcode = 321, .gran_est = 5985, .ssc = 1 },
++	FREQ_TABLE_END,
 +};
 +
-+#define __rtk_clk_regmap_pll_hw(_ptr)  __rtk_clk_regmap_hw(&(_ptr)->clkr)
-+
-+extern const struct clk_ops rtk_clk_pll_ops;
-+extern const struct clk_ops rtk_clk_pll_ro_ops;
-+
-+#endif /* __CLK_REALTEK_CLK_PLL_H */
-diff --git a/drivers/clk/realtek/freq_table.c b/drivers/clk/realtek/freq_table.c
-new file mode 100644
-index 000000000000..3446657a437b
---- /dev/null
-+++ b/drivers/clk/realtek/freq_table.c
-@@ -0,0 +1,38 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/types.h>
-+#include "freq_table.h"
-+
-+#define IS_FREQ_TABLE_END(_f) ((_f)->rate == 0)
-+
-+const struct rtk_freq_table *ftbl_find_by_rate(const struct rtk_freq_table *ftbl,
-+					       unsigned long rate)
++static const struct rtk_clk_pll_mmc_rate *
++rtk_clk_regmap_pll_mmc_get_rate_tbl(const struct rtk_clk_regmap_pll_mmc *clkm)
 +{
-+	const struct rtk_freq_table *best = NULL;
-+	unsigned long best_rate = 0;
++	if (clkm->rate_tbl)
++		return clkm->rate_tbl;
 +
-+	for (; !IS_FREQ_TABLE_END(ftbl); ftbl++) {
-+		if (ftbl->rate == rate)
-+			return ftbl;
-+
-+		if (ftbl->rate > rate)
-+			continue;
-+
-+		if (ftbl->rate > best_rate) {
-+			best_rate = ftbl->rate;
-+			best = ftbl;
-+		}
-+	}
-+
-+	return best;
++	return rtk_clk_pll_mmc_default_rate_tbl;
 +}
 +
-+const struct rtk_freq_table *ftbl_find_by_val_with_mask(const struct rtk_freq_table *ftbl,
-+							u32 mask, u32 value)
++static const struct rtk_clk_pll_mmc_rate *
++rtk_clk_regmap_pll_mmc_find_rate(const struct rtk_clk_regmap_pll_mmc *clkm, unsigned long rate)
 +{
-+	for (; !IS_FREQ_TABLE_END(ftbl); ftbl++) {
-+		if ((ftbl->val & mask) == (value & mask))
-+			return ftbl;
-+	}
++	const struct rtk_clk_pll_mmc_rate *entry;
++
++	for (entry = rtk_clk_regmap_pll_mmc_get_rate_tbl(clkm); entry->rate; entry++)
++		if (entry->rate == rate)
++			return entry;
++
 +	return NULL;
 +}
-diff --git a/drivers/clk/realtek/freq_table.h b/drivers/clk/realtek/freq_table.h
-new file mode 100644
-index 000000000000..5a6a929e49b3
---- /dev/null
-+++ b/drivers/clk/realtek/freq_table.h
-@@ -0,0 +1,45 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __CLK_REALTEK_FREQ_TABLE_H
-+#define __CLK_REALTEK_FREQ_TABLE_H
 +
-+#include <linux/limits.h>
-+#include <linux/math.h>
-+#include <linux/types.h>
++static int rtk_clk_regmap_pll_mmc_enable(struct clk_hw *hw)
++{
++	struct rtk_clk_regmap_pll_mmc *clkm = to_clk_pll_mmc(hw);
++	int ret;
 +
-+struct rtk_freq_table {
-+	u32 val;
-+	unsigned long rate;
++	ret = set_pow_ctl(clkm, 7);
++	if (ret)
++		return ret;
++
++	ret = set_phrt0(clkm, 1);
++	if (ret)
++		return ret;
++
++	udelay(10);
++
++	return 0;
++}
++
++static void rtk_clk_regmap_pll_mmc_disable(struct clk_hw *hw)
++{
++	struct rtk_clk_regmap_pll_mmc *clkm = to_clk_pll_mmc(hw);
++
++	set_phrt0(clkm, 0);
++	udelay(10);
++	set_pow_ctl(clkm, 0);
++}
++
++static int rtk_clk_regmap_pll_mmc_is_enabled(struct clk_hw *hw)
++{
++	struct rtk_clk_regmap_pll_mmc *clkm = to_clk_pll_mmc(hw);
++	u32 pow_val, phrt_val;
++	int ret;
++
++	ret = get_pow_ctl(clkm, &pow_val);
++	if (ret)
++		return 1;
++
++	ret = get_phrt0(clkm, &phrt_val);
++	if (ret)
++		return 1;
++
++	return (pow_val != 0x0) && (phrt_val == 0x1);
++}
++
++static unsigned long clk_pll_mmc_calc_rate(unsigned long parent_rate,
++					   u32 div_n, u32 div_ext_f)
++{
++	u64 rate = (u64)parent_rate * (div_n + 2);
++
++	rate += (u64)parent_rate * div_ext_f / 8192;
++
++	return div64_u64(rate, 4);
++}
++
++static unsigned long rtk_clk_regmap_pll_mmc_recalc_rate(struct clk_hw *hw,
++							unsigned long parent_rate)
++{
++	struct rtk_clk_regmap_pll_mmc *clkm = to_clk_pll_mmc(hw);
++	u32 emmc2, emmc3, val, ext_f;
++
++	if (regmap_read(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC2_OFFSET, &emmc2))
++		return 0;
++
++	if (regmap_read(clkm->clkr.regmap, clkm->pll_ofs + RTK_PLL_EMMC3_OFFSET, &emmc3))
++		return 0;
++
++	val = FIELD_GET(RTK_PLL_SSC_DIV_N_MASK, emmc3);
++	ext_f = FIELD_GET(RTK_PLL_SSC_DIV_EXT_F_MASK, emmc2);
++
++	return clk_pll_mmc_calc_rate(parent_rate, val, ext_f);
++}
++
++static int rtk_clk_regmap_pll_mmc_determine_rate(struct clk_hw *hw,
++						 struct clk_rate_request *req)
++{
++	struct rtk_clk_regmap_pll_mmc *clkm = to_clk_pll_mmc(hw);
++	const struct rtk_clk_pll_mmc_rate *entry;
++
++	entry = ftbl_find_closest_by_rate(rtk_clk_regmap_pll_mmc_get_rate_tbl(clkm),
++					  req->rate, req->min_rate, req->max_rate);
++	if (!entry)
++		return -EINVAL;
++
++	req->rate = entry->rate;
++
++	return 0;
++}
++
++static const struct rtk_clk_pll_mmc_div_cfg clk_pll_emmc_default_div_cfg[] = {
++	{ 31, 46, 3, 3, 2 },
++	{ 20, 30, 2, 3, 1 },
++	{ 10, 19, 1, 2, 1 },
++	{  5,  9, 0, 2, 0 },
 +};
 +
-+#define FREQ_TABLE_END    \
-+	{                 \
-+		.rate = 0 \
++static const struct rtk_clk_pll_mmc_div_cfg *
++clk_pll_emmc_find_div_cfg(struct rtk_clk_regmap_pll_mmc *clkm, u32 div)
++{
++	const struct rtk_clk_pll_mmc_div_cfg *tbl = clkm->div_cfg;
++	u32 num = clkm->num_div_cfg;
++
++	if (!tbl) {
++		tbl = clk_pll_emmc_default_div_cfg;
++		num = ARRAY_SIZE(clk_pll_emmc_default_div_cfg);
 +	}
 +
-+#define ftbl_find_closest_by_rate(_tbl, _rate, _min, _max) ({		\
-+	typeof(_tbl) __tbl = (_tbl);					\
-+	typeof(&(__tbl)[0]) __best = NULL, __e;				\
-+	unsigned long __r = (_rate), __lo = (_min), __hi = (_max);	\
-+	unsigned long __best_delta = ULONG_MAX;				\
-+									\
-+	for (__e = (__tbl); __e->rate; __e++) {				\
-+		unsigned long __d;					\
-+									\
-+		if (__e->rate < __lo || __e->rate > __hi)		\
-+			continue;					\
-+									\
-+		__d = abs_diff(__e->rate, __r);				\
-+		if (__d < __best_delta) {				\
-+			__best_delta = __d;				\
-+			__best = __e;					\
-+		}							\
-+	}								\
-+	__best;								\
-+})
++	for (unsigned int i = 0; i < num; i++) {
++		if (div >= tbl[i].div_min && div <= tbl[i].div_max)
++			return &tbl[i];
++	}
 +
-+const struct rtk_freq_table *ftbl_find_by_rate(const struct rtk_freq_table *ftbl,
-+					       unsigned long rate);
-+const struct rtk_freq_table *
-+ftbl_find_by_val_with_mask(const struct rtk_freq_table *ftbl, u32 mask, u32 value);
++	return NULL;
++}
 +
-+#endif /* __CLK_REALTEK_FREQ_TABLE_H */
++static int clk_pll_emmc_program_div_cfg(struct rtk_clk_regmap_pll_mmc *clkm, u32 div)
++{
++	const struct rtk_clk_pll_mmc_div_cfg *t = clk_pll_emmc_find_div_cfg(clkm, div);
++	int ret;
++
++	if (!t)
++		return -EINVAL;
++
++	ret = clk_pll_emmc_set_pi_ibselh(clkm, t->ibselh);
++	if (ret)
++		return ret;
++
++	ret = clk_pll_emmc_set_sscpll_rs(clkm, t->rs);
++	if (ret)
++		return ret;
++
++	return clk_pll_emmc_set_sscpll_icp(clkm, t->icp);
++}
++
++static int rtk_clk_regmap_pll_mmc_set_rate(struct clk_hw *hw, unsigned long rate,
++					   unsigned long parent_rate)
++{
++	struct rtk_clk_regmap_pll_mmc *clkm = to_clk_pll_mmc(hw);
++	const struct rtk_clk_pll_mmc_rate *entry = rtk_clk_regmap_pll_mmc_find_rate(clkm, rate);
++	int ret;
++
++	if (!entry)
++		return -EINVAL;
++
++	ret = regmap_update_bits(clkm->clkr.regmap,
++				 clkm->ssc_dig_ofs + RTK_PLL_SSC_DIG_EMMC0_OFFSET,
++				 RTK_PLL_FLAG_INITIAL_EMMC_MASK,
++				 FIELD_PREP(RTK_PLL_FLAG_INITIAL_EMMC_MASK, 0));
++	if (ret)
++		return ret;
++
++	ret = clk_pll_emmc_set_ssc_div_n(clkm, entry->ssc_div_n);
++	if (ret)
++		return ret;
++
++	ret = clk_pll_emmc_set_ssc_div_ext_f(clkm, entry->ssc_div_ext_f);
++	if (ret)
++		return ret;
++
++	ret = clk_pll_emmc_program_div_cfg(clkm, entry->ssc_div_n);
++	if (ret)
++		return ret;
++
++	if (entry->ssc) {
++		ret = regmap_update_bits(clkm->clkr.regmap,
++					 clkm->ssc_dig_ofs + RTK_PLL_SSC_DIG_EMMC3_OFFSET,
++					 RTK_PLL_NCODE_SSC_EMMC_MASK,
++					 FIELD_PREP(RTK_PLL_NCODE_SSC_EMMC_MASK, entry->ncode));
++		if (ret)
++			return ret;
++
++		ret = regmap_update_bits(clkm->clkr.regmap,
++					 clkm->ssc_dig_ofs + RTK_PLL_SSC_DIG_EMMC3_OFFSET,
++					 RTK_PLL_FCODE_SSC_EMMC_MASK,
++					 FIELD_PREP(RTK_PLL_FCODE_SSC_EMMC_MASK, entry->fcode));
++		if (ret)
++			return ret;
++
++		ret = regmap_update_bits(clkm->clkr.regmap,
++					 clkm->ssc_dig_ofs + RTK_PLL_SSC_DIG_EMMC4_OFFSET,
++					 RTK_PLL_GRAN_EST_EM_MC_MASK,
++					 FIELD_PREP(RTK_PLL_GRAN_EST_EM_MC_MASK, entry->gran_est));
++		if (ret)
++			return ret;
++	}
++
++	ret = regmap_update_bits(clkm->clkr.regmap,
++				 clkm->ssc_dig_ofs + RTK_PLL_SSC_DIG_EMMC0_OFFSET,
++				 RTK_PLL_SSC_DIG_EMMC0_EN_SSC,
++				 FIELD_PREP(RTK_PLL_SSC_DIG_EMMC0_EN_SSC, entry->ssc));
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(clkm->clkr.regmap,
++				 clkm->ssc_dig_ofs + RTK_PLL_SSC_DIG_EMMC0_OFFSET,
++				 RTK_PLL_SSC_DIG_EMMC0_OC_EN,
++				 FIELD_PREP(RTK_PLL_SSC_DIG_EMMC0_OC_EN, 1));
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(clkm->clkr.regmap,
++				 clkm->ssc_dig_ofs + RTK_PLL_SSC_DIG_EMMC0_OFFSET,
++				 RTK_PLL_SSC_DIG_EMMC0_OC_EN,
++				 FIELD_PREP(RTK_PLL_SSC_DIG_EMMC0_OC_EN, 0));
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(clkm->clkr.regmap,
++				 clkm->ssc_dig_ofs + RTK_PLL_SSC_DIG_EMMC0_OFFSET,
++				 RTK_PLL_FLAG_INITIAL_EMMC_MASK,
++				 FIELD_PREP(RTK_PLL_FLAG_INITIAL_EMMC_MASK, 1));
++	if (ret)
++		return ret;
++
++	usleep_range(10, 20);
++
++	return 0;
++}
++
++const struct clk_ops rtk_clk_pll_mmc_ops = {
++	.enable           = rtk_clk_regmap_pll_mmc_enable,
++	.disable          = rtk_clk_regmap_pll_mmc_disable,
++	.is_enabled       = rtk_clk_regmap_pll_mmc_is_enabled,
++	.recalc_rate      = rtk_clk_regmap_pll_mmc_recalc_rate,
++	.determine_rate   = rtk_clk_regmap_pll_mmc_determine_rate,
++	.set_rate         = rtk_clk_regmap_pll_mmc_set_rate,
++};
++EXPORT_SYMBOL_NS_GPL(rtk_clk_pll_mmc_ops, "CLK_REALTEK");
+diff --git a/drivers/clk/realtek/clk-regmap-pll-mmc.h b/drivers/clk/realtek/clk-regmap-pll-mmc.h
+new file mode 100644
+index 000000000000..53badf89d5d0
+--- /dev/null
++++ b/drivers/clk/realtek/clk-regmap-pll-mmc.h
+@@ -0,0 +1,69 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2026 Realtek Semiconductor Corporation
++ */
++
++#ifndef __CLK_REALTEK_CLK_PLL_MMC_H
++#define __CLK_REALTEK_CLK_PLL_MMC_H
++
++#include "clk-rtk-common.h"
++
++/* SSCPLL charge-pump settings per divider range */
++struct rtk_clk_pll_mmc_div_cfg {
++	u16 div_min;
++	u16 div_max;
++	u8 ibselh;
++	u8 rs;
++	u8 icp;
++};
++
++/* Register settings for a specific eMMC PLL rate */
++struct rtk_clk_pll_mmc_rate {
++	unsigned long rate;
++	u32 ssc_div_n;
++	u32 ssc_div_ext_f;
++	u32 ncode;
++	u32 fcode;
++	u32 gran_est;
++
++	/*
++	 * Enable SSC and program its modulation parameters. When clear,
++	 * set_rate() leaves NCODE/FCODE/GRAN_EST unchanged and disables SSC.
++	 */
++	u32 ssc: 1;
++};
++
++struct rtk_clk_regmap_pll_mmc {
++	struct rtk_clk_regmap clkr;
++	unsigned int pll_ofs;
++	unsigned int ssc_dig_ofs;
++
++	/*
++	 * Optional per-SoC tuning table. When NULL, the driver's default table
++	 * is used and num_div_cfg is ignored.
++	 */
++	const struct rtk_clk_pll_mmc_div_cfg *div_cfg;
++	u32 num_div_cfg;
++
++	/*
++	 * Optional per-SoC operating points. When NULL, the driver's default
++	 * table is used. A table is terminated by an entry with .rate == 0.
++	 */
++	const struct rtk_clk_pll_mmc_rate *rate_tbl;
++};
++
++#define __rtk_clk_regmap_pll_mmc_hw(_ptr)  __rtk_clk_regmap_hw(&(_ptr)->clkr)
++
++extern const struct clk_ops rtk_clk_pll_mmc_ops;
++
++struct rtk_clk_pll_mmc_phase {
++	struct rtk_clk_regmap clkr;
++	struct rtk_clk_regmap_pll_mmc *pll_mmc;
++	u32 phsel_mask;
++};
++
++#define __rtk_clk_regmap_pll_mmc_phase_hw(_ptr) __rtk_clk_regmap_hw(&(_ptr)->clkr)
++
++extern const struct clk_ops rtk_clk_pll_mmc_phase_ops;
++
++#endif /* __CLK_REALTEK_CLK_PLL_MMC_H */
 -- 
 2.43.0
 
