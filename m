@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE33606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B37606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nJED+AD9;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LoK9l4/9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E+gGBb1r;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eLME93IM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,49 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1Ey0FZZ1UctZ4ELRS7VirgvYK9F7PIe4dMKXyPf3T5k=; b=nJED+AD9MVubf9FSuJtT+BDRVj
-	mtX85Hu2FNwoLlg2ftSDQ7pIhlZ5B9rHhY+Uaorw+4dIWGQQbDYO9qicPQgN2WKLKNEX8bI5xeKBR
-	scPfyw1FBigNfh9uDNAq/O6fafdEx7i9pDvf7A9QSA9g9JVWFXSkuEBIaEgf0xCMAI/aqa3m14pzi
-	c/amCTEEwUrifEJNUlTEhAU3RApaJn6VFQj4hNOoP2kIWx1aTSv4VR16HJtWYK76V0YDaK7wbwfQu
-	U362DpQHqXywx53q3L1fG10coz6/OuKCXMg3KS/NhpmG4+UrwFa1vfxWc++DCsi+/4QgaCWcK0fPK
-	kDKdyVqQ==;
+	bh=p/s+oTGYtxYv/qP4TLxfwWWI65pBxszhcEXZmCWi9C0=; b=E+gGBb1rjrk9Cpa1GbizN8IXCN
+	pT54aBbhnc6R8LCDTp7y/oEFJ2G3hYljRCp630UOM4/dAnDnjz1qjxTZfZEM8X3q0UOwmp1u1K7Kc
+	PQX5mlYTlJsVu+tMu7MsJC+af6hrBY2vZrUySh06O9OIWLBm4SQmIcOk+WxHUEPG3D4YGKh1yNk5r
+	/3xvpsFNo57YOZF/IUQ/s5XLGOVl4F2lq2y/0RU0XUj9LFKgIb1Ar6ulDYUVpRZvDGeJCmw37fOOl
+	7rp6domy+hTPkwxk31/OAKYdxyZl6emQZThkZfj21GoSDGKYGwIumsxQ+AL2+ZiIMHpf1WefneIuN
+	62wWypVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdt9t-0000000EgBt-1YsU;
-	Wed, 16 Dec 2026 17:51:21 +0000
-Received: from mgamail.intel.com ([198.175.65.13])
+	id 1xdtCT-0000000EgbF-34g2;
+	Wed, 16 Dec 2026 17:54:02 +0000
+Received: from mgamail.intel.com ([192.198.163.8])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdt9p-0000000EgBP-42B0
+	id 1xdtCQ-0000000Egai-2PM1
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 17:51:19 +0000
+	Wed, 16 Dec 2026 17:53:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797443478; x=1828979478;
+  t=1797443638; x=1828979638;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=1Ey0FZZ1UctZ4ELRS7VirgvYK9F7PIe4dMKXyPf3T5k=;
-  b=LoK9l4/9VPt8yXxuaaHMZt+hGllXr2PbYxE+nJdKUbb3pt7zkx6yRqtf
-   yO7b2STWVXXC80YeRCBjtZoEYbQWb/4JaZO/mN9CZ1ISOvQYBvjOV4s90
-   e37WTn91IBvEEqHGMK6f6nt6dzzrAXAMmHL+Lfp9E1K5a6Zxf9TvdKT6G
-   ZjDhxSYzIcYDxWWzDbNKTQpODU5KshOs0FAVIMMvQu57/UsQoAi7ObYUU
-   hjXZsO1qe2WJ0FMZu3Loq44XYWoLORMTYE+a/5vzuAcKCHh866GU/Vyci
-   S8LR6u1P9vTUmmGK4mErRngjWpCnnLpAiFh69f/PyXTW887dsai7nQE4V
+  bh=p/s+oTGYtxYv/qP4TLxfwWWI65pBxszhcEXZmCWi9C0=;
+  b=eLME93IMVticQqmOwkthfCBHMdKLHDzN31XBHkjMKQy1JmP/R72ASu9/
+   fVtt5sg+v4LKUEOzP7vhlRC0NSHtXcfTM8o4hk566C7Z8bHQBFquOyCg6
+   0V9Rfeo5x5EQG79jhTZQBFMoBlTHKujJszUQ7zn6NQIekqlxnO6jwaxDo
+   BFc7o/RuV1CPs75wZVitUpA2AEHkHNgiXg6p4XU907cN+1HMBuyIo/8ZY
+   DScZTkzJFHdchCr7ySgtIIlYzbY9i9qAbz4rH+VbndkcqjnS4Rwfuv4Mc
+   EZCNj+xhOrwjX2kcK30mlDIxTq+V5SVeZ85pmS+XQj/pYyEmbzQwZsrrt
    w==;
-X-CSE-ConnectionGUID: mGHVIQFuSd2kXLjpACJiYQ==
-X-CSE-MsgGUID: f+1Pa7ozR/aefORQMhlzgw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6459436"
+X-CSE-ConnectionGUID: c+vOzklVTIeFnl7GxN3LPg==
+X-CSE-MsgGUID: BYfxX/luT+SwlDfXr+Fe2g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6420694"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6459436"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:51:17 -0800
-X-CSE-ConnectionGUID: iuRKeFo6R5mNsEvkOHJx7w==
-X-CSE-MsgGUID: ZanrZUbYRP6uPfYEBbTUrg==
+   d="scan'208";a="6420694"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:53:58 -0800
+X-CSE-ConnectionGUID: N3fFCbt2RViwrW7KiYLToA==
+X-CSE-MsgGUID: j+7ZcfV8SXiwVTxRTvP33A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17576729"
+   d="scan'208";a="18097691"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:51:14 -0800
-Date: Wed, 16 Dec 2026 19:51:12 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:53:55 -0800
+Date: Wed, 16 Dec 2026 19:53:53 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Varshini Rajendran <varshini.rajendran@microchip.com>
 Cc: Jonathan Cameron <jic23@kernel.org>,
@@ -68,21 +68,21 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
 	linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/2] iio: adc: at91-sama5d2_adc: skip the touch mask for
- unsupported devices
-Message-ID: <ayLPkMtny344Rsj3@ashevche-desk.local>
+Subject: Re: [PATCH 2/2] iio: adc: at91-sama5d2_adc: do not expose the
+ temperature channel to buffers
+Message-ID: <ayLQMQDCxa-7T2OO@ashevche-desk.local>
 References: <20261216120806.1636329-1-varshini.rajendran@microchip.com>
- <20261216120806.1636329-2-varshini.rajendran@microchip.com>
+ <20261216120806.1636329-3-varshini.rajendran@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216120806.1636329-2-varshini.rajendran@microchip.com>
+In-Reply-To: <20261216120806.1636329-3-varshini.rajendran@microchip.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_095118_077090_5F2B8889 
-X-CRM114-Status: GOOD (  15.04  )
+X-CRM114-CacheID: sfid-20261216_095358_654569_E617C47B 
+X-CRM114-Status: GOOD (  18.61  )
 X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,41 +101,42 @@ X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 05:38:05PM +0530, Varshini Rajendran wrote:
-> The SAMA7G5 and SAMA7D65 ADCs have no resistive touchscreen interface
-> (no TSMR, XPOSR, YPOSR or PRESSR registers), so their platform data
-> leaves touch_chan_x/y/p at 0. Probe still sets those indices in
-> touch_st.channels_bitmask, which puts bit 0 there, and the driver then
-> treats buffered capture of channel 0 as touchscreen use:
+On Wed, Dec 16, 2026 at 05:38:06PM +0530, Varshini Rajendran wrote:
+> The temperature channel has scan_index 31, so it shows up in
+> scan_elements (in_temp_en) although it cannot be captured in buffered
+> mode: it has no scan_type, so with storagebits 0 a temp-only scan is
+> rejected by the IIO core, temp + voltage is rejected as well, and temp +
+> timestamp is accepted but delivers only the timestamp, since the trigger
+> handlers only walk active_scan_mask up to num_channels. It also places a
+> scan element after the timestamp (scan_index 24), while the timestamp
+> must be the last one.
 > 
-> - channel 0 alone: at91_adc_current_chan_is_touch() returns true, the
->   buffer takes the touchscreen path and at91_adc_configure_touch() writes
->   the touchscreen settings to layout->TSMR, which is not defined for these
->   SoCs and so is offset 0x00, the control register CR. No data is
->   delivered.
-> - channel 0 with any other channel: at91_adc_update_scan_mode() rejects
->   the mix of "touch" and regular channels with -EINVAL.
+> Set scan_index to -1 for the temperature channel so it is not offered for
+> buffered capture.
 > 
-> The same happens whenever the lower max_index + 1 bits of the scan mask
-> are empty, e.g. for the temperature channel (scan index 31) with the
-> timestamp.
-> 
-> Add a touch_supported flag, set it for SAMA5D2, and disable for
-> unsupported devices - SAMA7G5 and SAMA7D65.
+> at91_adc_fwnode_xlate() looks channels up by scan_index, and device trees
+> refer to the temperature channel as <&adc 31>. Add a special case there
+> and match it on its channel number instead.
 
 ...
 
-> struct at91_adc_platform {
+> +	int i;
 
->  	unsigned int				touch_chan_x;
->  	unsigned int				touch_chan_y;
->  	unsigned int				touch_chan_p;
-> +	bool					touch_supported;
->  	unsigned int				max_channels;
->  	unsigned int				max_index;
->  	unsigned int				hw_trig_cnt;
+It's local to the loop.
 
-Is this the best layout? Can you confirm this with `pahole` tool?
+> +	/*
+> +	 * The temperature channel cannot be captured in buffered mode, so it
+> +	 * has scan_index -1 and at91_adc_chan_xlate() cannot find it. Device
+> +	 * trees refer to it by its channel number (e.g. <&adc 31> for
+> +	 * AT91_SAMA7G5_ADC_TEMP_CHANNEL), so match it on that instead.
+> +	 */
+> +	for (i = 0; i < indio_dev->num_channels; i++) {
+> +		if (indio_dev->channels[i].type == IIO_TEMP &&
+> +		    indio_dev->channels[i].channel == iiospec->args[0])
+> +			return i;
+> +	}
+> +
+>  	return at91_adc_chan_xlate(indio_dev, iiospec->args[0]);
 
 -- 
 With Best Regards,
