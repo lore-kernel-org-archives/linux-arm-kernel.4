@@ -2,152 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE9B606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80733606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rFSMeFC8;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dd6tvqBZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hXYy1cno;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwMjVd8s
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=; b=rFSMeFC8kUZgIz
-	JA/bOsw0LMhsZPSW9H2XC1wlr7ESN+sd73QOFLYXFTKxH2DPU0JF5sD9sDA4tImYdwEa1K3ZQp/2/
-	MLj2gMBy71HPYa27C4Vr7SS3QHkw81lXp9U40EigQcNh38CMM3Oubr9xOGyTk0ipxY4SEkhEdq+Bt
-	kbvJ3pApjfddHIrkBWN2Wn1I4lvcVcklzDPiW/gkJubcT/8Rq9ILa4HSwqn+fff3iHH5mtaYuugRR
-	0Ii1YS/9ST97SwJCbDMGHohPGJdcSX1Y+jG3p4IYYI7gaPfEodLNBU16q9jm2yP8CO9hR4au1YmUZ
-	YinzadhMJO/YO5z21JvA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=; b=hXYy1cnobi6eSzzjeDSklp1Oeh
+	SFLUVwp3BF4W2L7g7pAoruGYZGRkerkgai6OfDcboO13aMLczp7HGIfcqQcvBSp6AIaCl3TFcghY2
+	YMdvlmLDpTumkUGCcna/17zggPxBOKqrECSXhXWr4PDGNui6Wsf3slltZt0ldMavl+97NO6ZLh5Cv
+	EsEPEZ7//MkSSENTh1hrCGhGm59meKwOJzAm+PyxLlX7jSX0Mhyq12wQ6fP1D1abqmQR3L2VceQmL
+	h0exwlf3nlgDCGng5839AcjRnBkqSCDloEV0NruK9BHlTlFlP3u5Qks89f0jRz40FkJ3rf1lk5LA/
+	PIjNfwyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduPL-0000000Erms-1IAS;
-	Wed, 16 Dec 2026 19:11:23 +0000
-Received: from mgamail.intel.com ([192.198.163.10])
+	id 1xduPU-0000000ErsE-1ivM;
+	Wed, 16 Dec 2026 19:11:32 +0000
+Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduPI-0000000Erlw-2Bgg
+	id 1xduPO-0000000EroX-0rro
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 19:11:21 +0000
+	Wed, 16 Dec 2026 19:11:28 +0000
+Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f037bc348dso17309695ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 11:11:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797448281; x=1828984281;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=;
-  b=dd6tvqBZM/yag/z4V3CB29SUNJaK84JjaDCU6ll3twROp5oM6bzqnOKM
-   cGquy6uBp6MN0XBGAd5i2D6HOBISpYr/bwgCWc2Y7cqhzWe7TbJmTcewH
-   O8DZjBqk2iUWRIOTEa/FuL0O1t0LEDQyKdLtAFKrKGtd0/kHjHomPiKsA
-   ZoDqW1L9iyEqct+EUCjfqhEFgbFTxrPZya/nhqnBJ78tjosuGRaSV371D
-   CIM0dS+orB2NI8WtPzv/sd281IpXC8UYQTCm1BSaPl8Qe/HrUwGpAiT0+
-   //dqIPRLmLMLtKTlmsDmcpMJCJ2oT47caM8TjC2pKgf+M3fehtGII3zv0
-   w==;
-X-CSE-ConnectionGUID: qZimBDPrRuG/RDd8it7TrA==
-X-CSE-MsgGUID: eaQvoArHQ7uS1m76aTDKhA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6438152"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6438152"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:20 -0800
-X-CSE-ConnectionGUID: zaG2MQkAQzmprKpCQAZP5w==
-X-CSE-MsgGUID: WgmFVn8VTAeMhN2tFNLMvg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17360757"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:18 -0800
-Message-ID: <84a73278-1e56-40cd-8351-fb9db245778e@intel.com>
-Date: Wed, 16 Dec 2026 11:11:15 -0800
+        d=gmail.com; s=20260707; t=1797448285; x=1798053085; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
+        b=CwMjVd8s1tpIakTdcMWgu49kvO8427bBwyzbWBNZR/rxRlfo3R6qCnAUEEN3UnjLEA
+         EQFpBZKI5GwKppwQ+pskLhfebNTHJMbnR0A/tG3hSMUnSxQEo6aYgNSt2tPgvITKgmXu
+         GKkEqGhiv0L8DYrZyBHOMnb2N17MUNYdQaax045eDShayAr8Y//jIW+49q4gHUSSIAsR
+         R4O4/CoelbAEBDDnr/c3a5v3+GsQcIDUTPvwJQcFLe3eaBO99CV3+Ze4x5bjvBILXwKT
+         5ictuDnUzHExiodjPRgFk1ADJAR/1eRkkHRZoVMSqTgfElL08QwS8y6s/3APsohXuh0I
+         Om5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797448285; x=1798053085;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
+        b=IsPuLfAuV9VgrOUGAqt7msPzuE18bg0/nRbCo+Y57txACwhMmNGU9QgiCT8FkRnOkq
+         hrci5FtG5KRxrdL4KtiESzKwT+cZl9xXyc9p1xt+OXfM9RFqE6+ra/JTWvAfGGIc61zE
+         ljPOeyg9ehrM6/VoVs1FyvvcNGkdGIGQyzKyCCXAZGQUg4vhyYzl5mHN/t1hXnuOS5VG
+         Jp+ZrEeVMlKCFi5ku9fHBVEzQILoI/bkq5+aUEBjs6JFtCjPtYa19h8vDVS71pWJfFYX
+         2tYdVxmz3ImVovWN+gnIX8J+/Vb8QxHn+W3y0WKL4R2gBbhwh6300pgtlbUdVxf7LQaL
+         IugQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnFq8SIIDr2lwFKbwF5gw0E3PJpU4hzb7tZs/ezXljxlVWk+gf8ipc3fkyNKvqWSJLNM8GfAd0+v5LWWeZ/6wy@lists.infradead.org
+X-Gm-Message-State: AB4q+uEvK/yQN//w0jcP1l+dGB7xH8XbAB7LsLh14AhZRwZr2kDOfHdE
+	ubOt80TwhCqDJL/r8uGIygE9TzsNgAm2d0vlHLrYfFN33GV8WVKAq+U=
+X-Gm-Gg: AZFdTZfSGKCKRxB3u98mox0cAUoePUhJUkNhJZgqlH5vAtl1hZH6UKAiMqOLHX1MlQq
+	jZWdjFLu5Fg1w0ew8yoG4v0ofmni3SOv7sTnGSyV4Q0K9QfgYIiMCykqdfFdHT+knY81w/QebJo
+	3d+W7Tt/XLPel88w1vmXOBfNqb0faSPX2r09CtA4cJtZpklKUayWb1xWUa/RTW4iRrRP1u2Q1Q2
+	mOApWpG1xFJrG6U4RHJIBiNL5ujlboXB3cImoTEL2JlgKJgO51itviyBZaoBT+eW5nOSvIjzlmt
+	x8qoM+ZzdG3bIkcbmE9XQ6G2WXbC12wYkTSCLODQEF51qjF4chwlEU6hFv13yclizNxOXWfMl4I
+	4AHjrWxpvpIl86gHagt2Yj+NnlGpSHSOnr9mrUPXh3Xs0p+1HgWnZW/vhluYa/pwSxY6hife7JC
+	lJ2xo0n0gKnrfLiAgp3sZIjOar0r6RnOoGq8CPkE2qBEC46ZvjjvWKT+0cx+yDH6zoEwGSNmULg
+	SmZzZR70M+sE+GrIfDVJvs3UERknKGJEK/YWSmEmxpIxLoBLGPqQcTDBQwLMU4o3V0AgU+z1RNJ
+	T2q0oLi2w67V1vbcdkUnL1GHayeqVz6zrQN4O+qQkqbhF+hfkqQ6RvzpteAESUCzRl05Mv5zESF
+	QRBXIF3KEGhZUOYraApOvqa1u0nPv5klfSqs=
+X-Received: by 2002:a17:902:f645:b0:2ed:edf:4e7b with SMTP id d9443c01a7336-2f51ff8d21fmr36677525ad.38.1797448285063;
+        Wed, 16 Dec 2026 11:11:25 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm55784375ad.9.2026.12.16.11.11.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 11:11:24 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/exynos: g2d: fix GEM object leak on repeated buffer register
+Date: Thu, 17 Dec 2026 03:11:17 +0800
+Message-ID: <rc-300c-20261202-vc-245-ee4c8ef8d715@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>,
- linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
- <20261216185959.GB4979@nvidia.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261216185959.GB4979@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_111120_818232_2A184478 
-X-CRM114-Status: UNSURE (   8.96  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261216_111127_385949_B919F204 
+X-CRM114-Status: GOOD (  13.77  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -158,22 +109,69 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 10:59, Jason Gunthorpe wrote:
->> Aneesh, something is wrong here. I think it's because this series is too
->> big and trying to do too many things at once. It's at v12 and on its way
->> to v120.
-> I think you should try to implement an allocator API and come with
-> *simple* conversions in one series to consume it. It can be
-> ineffecient with extra memzeroing.
+g2d_check_reg_offset() lets a cmdlist set the same buffer register,
+e.g. G2D_PAT_BASE_ADDR, more than once. g2d_map_cmdlist_gem() takes a
+GEM reference for each entry but stores it in buf_info->obj[reg_type],
+so each repeat overwrites the reference stored before it, and
+g2d_unmap_cmdlist_gem() puts only the one stored last. The overwritten
+objects keep their reference and are never freed, even after their
+handles and the DRM file are closed. Any user who can open the render
+node can repeat this with DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST and leak GEM
+buffers without bound. The Sashiko AI review bot reported this leak in
+July 2026, in reply to Pengpeng Hou's patch that bounds cmd_buf_nr by
+MAX_REG_TYPE_NR; that bound alone still accepts repeated entries.
 
-I just want to double down on this point. I'm a million percent in
-agreement with Jason on this.
+Reject a buffer register that is already set in the same cmdlist,
+before any reference is taken. The kernel appends the only
+G2D_BITBLT_START after all buffer entries, so a repeated buffer
+register has no use. This also limits the buffer entries to
+MAX_REG_TYPE_NR, which keeps buf_info->reg_types[] in bounds.
+
+Fixes: 9963cb6ef9e6 ("drm/exynos: Deal with g2d buffer info more efficiently")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/20260722040832.80135-1-pengpeng@iscas.ac.cn/
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM=y CONFIG_DRM_EXYNOS=y CONFIG_DRM_EXYNOS_G2D=y (object only, no new warnings).
+Not runtime-tested.
+Trigger: any process that can open the Exynos DRM render node (kernel built with CONFIG_DRM_EXYNOS_G2D=y, on a board whose G2D is bound, e.g. Exynos4412) calls DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST with the same buffer register twice, e.g. two G2D_PAT_BASE_ADDR entries.
+Found by our LLM-integrated static analysis tool under development.
+
+ drivers/gpu/drm/exynos/exynos_drm_g2d.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
+index 280c1a41342a..df7081597260 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
+@@ -1026,6 +1026,7 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
+ 				int nr, bool for_addr)
+ {
+ 	struct g2d_cmdlist *cmdlist = node->cmdlist;
++	unsigned long buf_mask = 0;
+ 	int reg_offset;
+ 	int index;
+ 	int i;
+@@ -1056,6 +1057,11 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
+ 
+ 			reg_type = g2d_get_reg_type(g2d, reg_offset);
+ 
++			/* each buffer register can be set only once */
++			if (buf_mask & BIT(reg_type))
++				goto err;
++			buf_mask |= BIT(reg_type);
++
+ 			/* check userptr buffer type. */
+ 			if ((cmdlist->data[index] & ~0x7fffffff) >> 31) {
+ 				buf_info->types[reg_type] = BUF_TYPE_USERPTR;
+
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
 
