@@ -2,66 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5E1606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:37:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A9260A3808
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GEO3012C;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sgnAbUco
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S5sq2oU+;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gyOIKOo7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=L3qkJllZdVOGQrJIbH5aP3xl8XvJtCmzCOkdSAdBp6w=; b=GEO3012CNzoHN6I5dCrkX9OUhz
-	stMkntmBvY4Yz2i9DSF2UOKnY3iPKejthxPTQaQTzvAimh2EIquFb4SKaq4QC2IeiH5jd46cz8gWM
-	qVPf0G3Sn3l7XfpAy0PvycwDTJMJ5y1/SOO3qb75WTj+yxtNoN5VlXmfLDEoZs6Bz89/69v5b5AiO
-	/MX42wafDKpqRtKo50NdCEPiPYqcKmdgIIzmCxcQaNTqwh+4/kb0Nh6Jf9f/k8gG2OnMmoBwPldpU
-	K4dic2VrNqQMIdXP1uroDUM70YINjUyGMpxGeYVMUnPCrG1eupj1AIudGNWlXeSWUuo1XPvmgrQpE
-	/v1sCV1Q==;
+	bh=m306rtB8yxF2j6kG61wWyvnly+eRChUcW7kXYWWwBJk=; b=S5sq2oU+1WRWOJ2oodrKcWHVqz
+	KYIEK4T0mAE5hgjZ6p0g6mTqlugJ+5DKDMuTnxf75t4/1W5zV9bhseeNG81HdKrJqtvNwy/pkMbaS
+	cOxa48CJmSWkfKm71/QypyfSXuViegsaxVtC4FtvV1bEmW6ryuD/c7BifVOtsG9h0eRv7qws93kzF
+	1mfCAU78zam7M3JLyPGDsQZfP/Y0iN31FeIGVjj5+UfOPRVy0N+KuAsvfZVXDVxHkZ5ouNNfF40S2
+	OBehei1ftuMBaE31r7Qt2qlQzxV0caZ8MzceszzbehemRNce9urdAO3b6bAiiJ7dw7iM/NaFyK8gQ
+	MsSFjZVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmNj-0000000DPoa-2ruX;
-	Wed, 16 Dec 2026 10:37:11 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmNh-0000000DPnp-2DfO
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 10:37:10 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B4ED5143D;
-	Wed, 16 Dec 2026 02:37:03 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 241BB3F628;
-	Wed, 16 Dec 2026 02:37:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797417426; bh=yijBdOW57MToOdLghjNpHq+4NLoFo8FCT0quNhbi03U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=sgnAbUcoGJDqCeGb9/xg36yksT29KUuhXS2TO0sNmpexcUOEdaj/sNdOiSZ8OYEFa
-	 FeU78+IUnYITyptZiXSb3E1658eDcDWtFIL+7aZiSAUbWBknIju1uTvAgjmSWMECnG
-	 cZibXpx7wPFzQYhOGFF2lJKMoE/TZHw2k/dV/sdY=
-Date: Wed, 16 Dec 2026 10:36:54 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org, sudeep.holla@kernel.org,
-	philip.radford@arm.com, tanure@linux.com
-Subject: Re: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES
- with missing latency
-Message-ID: <ayJpubixCgRua4qx@pluto>
-References: <20261129193702.3730319-1-cristian.marussi@arm.com>
- <CAMuHMdXhDwE+SA6g5PLpb_CJT=g_0vLPiYGES0TZcMGTqnCkeQ@mail.gmail.com>
+	id 1xdmQV-0000000DRET-0Xi5;
+	Wed, 16 Dec 2026 10:40:03 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdmQS-0000000DRCQ-479C;
+	Wed, 16 Dec 2026 10:40:02 +0000
+X-UUID: 07dc327ef93d11f1a36277631523a8d6-20261216
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=m306rtB8yxF2j6kG61wWyvnly+eRChUcW7kXYWWwBJk=;
+	b=gyOIKOo7y4SLdr5aWR0vpwLwGY/ZrJrYEOAfE+/Qu6wqql39uUXnkyoGv+y9lEQZjWghSLG2r7tVAaSxXsdrdmKtUTY5W+cQrAjkgmbq4ZlRcGBOlFnqdMgZpeC4YTmSOZzST9enU+KgZ0iDAzvfWYxMhgV5fVlyN90GdkgNpFE=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:8d54df60-96ce-4a84-afb7-6679dd45960b,IP:0,U
+	RL:25,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:035a66d4-0044-43bb-a2c6-bc47c0fbb17f,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:11|97|99|83|106|1,File:130|132|133,RT:0,Bulk:ni
+	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
+	:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 07dc327ef93d11f1a36277631523a8d6-20261216
+Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
+	(envelope-from <justin.yeh@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 150703677; Wed, 16 Dec 2026 03:39:54 -0700
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 18:39:52 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 18:39:51 +0800
+From: Justin Yeh <justin.yeh@mediatek.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: <Project_Global_Chrome_Upstream_Group@mediatek.com>,
+	<linux-media@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Justin Yeh <justin.yeh@mediatek.com>
+Subject: [PATCH v8 1/5] dt-bindings: media: mediatek: Add MT8188 AIE
+Date: Wed, 16 Dec 2026 18:39:04 +0800
+Message-ID: <20261216103924.1202381-2-justin.yeh@mediatek.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261216103924.1202381-1-justin.yeh@mediatek.com>
+References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMuHMdXhDwE+SA6g5PLpb_CJT=g_0vLPiYGES0TZcMGTqnCkeQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_023709_611335_59209AAE 
-X-CRM114-Status: GOOD (  18.28  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261216_024001_069237_095CEBC4 
+X-CRM114-Status: GOOD (  13.85  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,65 +91,117 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 02:32:59PM +0100, Geert Uytterhoeven wrote:
-> Hi Cristian,
-> 
-> On Sun, 29 Nov 2026 at 20:38, Cristian Marussi <cristian.marussi@arm.com> wrote:
-> > Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
-> >
-> > Reported-by: Lucas Tanure <tanure@linux.com>
-> > Closes: https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-> > Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
-> 
-> Thanks for your patch, which is now commit 37032253839ac81f ("firmware:
-> arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency")
-> in scmi/for-linux-next.
-> 
-> > --- a/drivers/firmware/arm/scmi/quirks.c
-> > +++ b/drivers/firmware/arm/scmi/quirks.c
-> > @@ -172,6 +172,7 @@ struct scmi_quirk {
-> >  /* Global Quirks Definitions */
-> >  DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
-> >  DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
-> > +DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
-> >
-> >  /*
-> >   * Quirks Pointers Array
-> > @@ -182,6 +183,7 @@ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
-> >  static struct scmi_quirk *scmi_quirks_table[] = {
-> >         __DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
-> >         __DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
-> > +       __DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
-> >         NULL
-> >  };
-> >
-> > diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
-> > index d8ba60b95652..11b57ffb2d4d 100644
-> > --- a/drivers/firmware/arm/scmi/quirks.h
-> > +++ b/drivers/firmware/arm/scmi/quirks.h
-> > @@ -48,5 +48,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
-> >  /* Quirk delarations */
-> >  DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
-> >  DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
-> > +DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
-> >
-> >  #endif /* _SCMI_QUIRKS_H */
-> 
-> Is there any sorting policy w.r.t. adding new entries?
-> E.g. imposing alphabetical sort order can avoid the typical conflicts
-> arising from always appending at the end.
+Add the device tree binding for the MediaTek AI Engine (AIE) found in the
+MT8188 SoC. The AIE is a hardware accelerator for face detection, facial
+landmark detection and face attribute analysis.
 
-That is a good point and would have been a nice review feedback to have :D,
-but now I think we will fix this ordering style when the next quirk will come in...
+Signed-off-by: Justin Yeh <justin.yeh@mediatek.com>
 
-Thanks,
-Cristian
+---
+ .../bindings/media/mediatek,mt8188-aie.yaml   | 85 +++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+
+diff --git a/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+new file mode 100644
+index 000000000000..5ed08077e194
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+@@ -0,0 +1,85 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/mediatek,mt8188-aie.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MediaTek AI Engine (AIE) for Face Detection
++
++maintainers:
++  - Justin Yeh <justin.yeh@mediatek.com>
++
++description: |
++  The MediaTek AI Engine (AIE) provides hardware-accelerated face detection,
++  facial landmark detection, and face attribute analysis. It is found in the
++  IPE (Image Processing Engine) subsystem of MediaTek SoCs.
++
++properties:
++  compatible:
++    enum:
++      - mediatek,mt8188-aie
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: clock for imgsys main ipe
++      - description: clock for ipe fdvt
++      - description: clock for ipe smi larb12
++      - description: clock for ipe top
++
++  clock-names:
++    items:
++      - const: img-ipe
++      - const: ipe-fdvt
++      - const: ipe-smi-larb12
++      - const: ipe-top
++
++  interrupts:
++    maxItems: 1
++
++  power-domains:
++    maxItems: 1
++
++  iommus:
++    minItems: 1
++    maxItems: 8
++
++  mediatek,larb:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: phandle to the local arbiter (LARB) node
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++  - power-domains
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/mediatek,mt8188-clk.h>
++    #include <dt-bindings/power/mediatek,mt8188-power.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        aie@15310000 {
++            compatible = "mediatek,mt8188-aie";
++            reg = <0 0x15310000 0 0x1000>;
++            clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
++                     <&ipesys CLK_IPE_FDVT>,
++                     <&ipesys CLK_IPE_SMI_LARB12>,
++                     <&ipesys CLK_IPESYS_TOP>;
++            clock-names = "img-ipe", "ipe-fdvt",
++                          "ipe-smi-larb12", "ipe-top";
++            interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0>;
++            power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
++        };
++    };
+-- 
+2.45.2
+
 
