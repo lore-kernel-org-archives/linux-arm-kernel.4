@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EBE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:41:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD3D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:41:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZvEXzLVb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrePUrCB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r8mV2Re0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvESj9kM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FOH0nSaRDAdxity6r24+wPQsbL7ss9aM3Rz3RhcpKp0=; b=ZvEXzLVbJHxzFN
-	QyRrV4wxrsVrLYGHG0RpoXohD/kTiFvsvw/wSJZfxeBmX9SMWSBhu7pJSGD2YwbE6EgKdhLt78fQ6
-	I7nPKvTaIrjzCVPbBZIg3yrizZNKX8k8fafI3OrmnXt+/HsBVo2ZIwfmivZ5+TE9l7bs0RL8WfG5q
-	aLktC7D4MMqFVq4xJqOs7J8WvqejwafjZ2ZcD9UDZJ6f/bmtHsrAMoi4wdkoSy1RMTFZoPnAGCmKd
-	rGFie0Cj6hL5Y0Fs4wGwRnzwuCVA5KaT2UnDu6N3htoWPx/VljtsCfHKp+GMoBaavGyhFFRATOuMe
-	Bsb2vHdCxv/NtTSPqMjQ==;
+	List-Owner; bh=SzOxUqvBuCqbOawgOTLxUwKcNS1a0+Iz3brg2nlP9h4=; b=r8mV2Re0EMh3I0
+	TMI9X4bhAjx4/g65WrhsM3WTFzjXVP3SwiyedUxSELlq3+WlB815rSb/XwD5G+qrDcGmlfKSxsdpu
+	uD2riVObpSmPVM1+Z3hL6z/rian2RzPzebni3s2wPuqKhUIYbZ+xC8qreQG9F4bZ7soSzvTDk/jHG
+	9itPfLfCpZMX2NGS1B4J1uqCM6EApw50VtXzBresHjD1mXN3PBpySPnVg7qwLdiL3mog2Yxbj156x
+	ks0TcMaKem7weCeqtutXT62m1P6nBae2tj1bQ0BLUwvhWRlCUXT3leue2eTBGTuS8AyFrtkEpmXKR
+	P/7mRJuFY7M++DLjeajQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhlI-0000000CZvR-2Iu5;
-	Wed, 16 Dec 2026 05:41:12 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdhlW-0000000Ca1s-2jfe;
+	Wed, 16 Dec 2026 05:41:26 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhlH-0000000CZv3-3U9q
+	id 1xdhlV-0000000Ca1F-1p5a
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 05:41:11 +0000
+	Wed, 16 Dec 2026 05:41:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 46A6661CFA;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1872F433DD;
+	Wed, 16 Dec 2026 05:41:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6C6A1F00936;
 	Wed, 16 Dec 2026 05:41:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF9CB1F01570;
-	Wed, 16 Dec 2026 05:40:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399671;
-	bh=FOH0nSaRDAdxity6r24+wPQsbL7ss9aM3Rz3RhcpKp0=;
+	s=k20260515; t=1797399685;
+	bh=SzOxUqvBuCqbOawgOTLxUwKcNS1a0+Iz3brg2nlP9h4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DrePUrCBAyEOAUWu/Y3sHhQmUiZzrrA1V2hs0CES2UAUpUBvr9cIt1G+Z+kGiGSvo
-	 cz2DXYtcqoA5RqmoWgv825xjVmaq5q3ji9xemrGiiLyUwFuSU9KpWk2P7X4pCAd1Qe
-	 BsKFrH09eSXllTi4clpNUzM55jc0I2h5scCMNb5HvEzsseAHXo0vNn0k3OR3LMYnWw
-	 morC028SyZDXISO40um/eteecwIkBpQzZElyHO4oCDGrNuLi7WRaIeAnhlnFcAWRK5
-	 NLthrfpHzSgX/4AHcOpnXMmMwsHWF+gPk8ZbADndC6uAiK2SBJgWz+A0ZQS8Cfnnbn
-	 imHpWv0pEDwqw==
+	b=KvESj9kM+xfglrupDRJ8FoU7WdTygW18pB5+tC5fIIjLyVuqB66Pf3QO6ifk415wP
+	 V+qPlle6Pk70Sd6Oh/b0cPp84J0uD/zqv2bxRDmiJfOed3awSyQqL76wQeDRhGDNAA
+	 SyX94g9wLXVwVbCpxdLSCQl7JE+N9PpcVW0ajSTkbe6IsHJHy9Lsp1TfdkTDWFLYK5
+	 W5S5xqCZ5zxChLegbq2Y/doCGTHaPR+SOagxwIked0dXe1N1L93a+BbgAXCVDMem5x
+	 zLY8ngAq4MoNp/4aYPudvHssmLIq+nKWB7nzsOcEy7DUb2QXTN3HnQtFOLWn/oEDUE
+	 2fLU8Avr95X6w==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -87,9 +87,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 11/37] drivers: hv: Remove redundant clearing after decryption
-Date: Wed, 16 Dec 2026 11:07:41 +0530
-Message-ID: <20261216053807.127524-12-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 12/37] dma-direct: Avoid redundant clearing of shared allocations
+Date: Wed, 16 Dec 2026 11:07:42 +0530
+Message-ID: <20261216053807.127524-13-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -114,88 +114,101 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Successful set_memory_decrypted() calls now return zeroed memory. Remove
-redundant post-transition clears from the Hyper-V allocation paths. Keep
-explicit clearing when a path does not call the transition helper.
+A successful decryption transition now clears the shared allocation.
+Avoid a second memset() on that path, while retaining explicit zeroing
+for allocations that do not undergo a transition.
 
-Cc: Haiyang Zhang <haiyangz@microsoft.com>
-Cc: Wei Liu <wei.liu@kernel.org>
-Cc: Dexuan Cui <decui@microsoft.com>
-Cc: x86@kernel.org
+Keep the explicit clear after remapping for potentially highmem buffers.
+
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/hyperv/hv_init.c |  1 -
- drivers/hv/connection.c   |  7 -------
- drivers/hv/hv.c           | 10 ++++++----
- drivers/hv/hv_common.c    |  2 --
- 4 files changed, 6 insertions(+), 14 deletions(-)
+ kernel/dma/direct.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
-index b90e6f487533..8b3e34a9d8de 100644
---- a/arch/x86/hyperv/hv_init.c
-+++ b/arch/x86/hyperv/hv_init.c
-@@ -157,7 +157,6 @@ static int hv_cpu_init(unsigned int cpu)
- 			 */
- 			if (*hvp && !ms_hyperv.paravisor_present && hv_isolation_type_snp()) {
- 				WARN_ON_ONCE(set_memory_decrypted((unsigned long)(*hvp), 1));
--				memset(*hvp, 0, PAGE_SIZE);
- 			}
- 		}
+diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+index 25e9a86835fd..9518ca3b09fd 100644
+--- a/kernel/dma/direct.c
++++ b/kernel/dma/direct.c
+@@ -221,7 +221,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 		dma_addr_t *dma_handle, gfp_t gfp, unsigned long attrs)
+ {
+ 	bool remap = false, set_uncached = false;
+-	bool mark_mem_decrypt = false;
++	bool mark_mem_decrypt;
+ 	bool allow_highmem = true;
+ 	struct page *page;
+ 	void *cpu_addr;
+@@ -229,7 +229,8 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 	if (force_dma_unencrypted(dev))
+ 		attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
  
-diff --git a/drivers/hv/connection.c b/drivers/hv/connection.c
-index 818667ef9c74..856b30462a7d 100644
---- a/drivers/hv/connection.c
-+++ b/drivers/hv/connection.c
-@@ -279,13 +279,6 @@ int vmbus_connect(void)
- 		goto cleanup;
+-	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED) {
++	mark_mem_decrypt = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
++	if (mark_mem_decrypt) {
+ 		/*
+ 		 * Unencrypted/shared DMA requires a linear-mapped buffer
+ 		 * address to look up the PFN and set architecture-required PFN
+@@ -237,7 +238,6 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 		 * allocation.
+ 		 */
+ 		allow_highmem = false;
+-		mark_mem_decrypt = true;
  	}
  
--	/*
--	 * Set_memory_decrypted() will change the memory contents if
--	 * decryption occurs, so zero monitor pages here.
--	 */
--	memset(vmbus_connection.monitor_pages[0], 0x00, HV_HYP_PAGE_SIZE);
--	memset(vmbus_connection.monitor_pages[1], 0x00, HV_HYP_PAGE_SIZE);
--
- 	msginfo = kzalloc(sizeof(*msginfo) +
- 			  sizeof(struct vmbus_channel_initiate_contact),
- 			  GFP_KERNEL);
-diff --git a/drivers/hv/hv.c b/drivers/hv/hv.c
-index fe50090dcc01..9f23c687b57b 100644
---- a/drivers/hv/hv.c
-+++ b/drivers/hv/hv.c
-@@ -123,12 +123,14 @@ static int hv_alloc_page(void **page, bool decrypt, const char *note)
- 	if (!*page)
- 		return -ENOMEM;
+ 	size = PAGE_ALIGN(size);
+@@ -341,7 +341,9 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 		cpu_addr = page_address(page);
+ 	}
  
--	if (decrypt)
-+	if (decrypt) {
- 		ret = set_memory_decrypted((unsigned long)*page, 1);
--	if (ret)
--		goto failed;
-+		if (ret)
-+			goto failed;
+-	memset(cpu_addr, 0, size);
++	/* Zero after remapping because the page may be in HighMem. */
++	if (!mark_mem_decrypt)
++		memset(cpu_addr, 0, size);
+ 
+ 	if (set_uncached) {
+ 		void *uncached_cpu_addr;
+@@ -451,10 +453,13 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 	unsigned long attrs = 0;
+ 	struct page *page;
+ 	void *cpu_addr;
++	bool mark_mem_decrypt;
+ 
+ 	if (force_dma_unencrypted(dev))
+ 		attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
+ 
++	mark_mem_decrypt = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
++
+ 	if ((attrs & __DMA_ATTR_ALLOC_CC_SHARED) && dma_direct_use_pool(dev, gfp))
+ 		return dma_direct_alloc_from_pool(dev, size, dma_handle,
+ 						  &cpu_addr, gfp, attrs);
+@@ -465,6 +470,7 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 			return NULL;
+ 
+ 		cpu_addr = page_address(page);
++		mark_mem_decrypt = false;
+ 		goto setup_page;
+ 	}
+ 
+@@ -473,11 +479,14 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 		return NULL;
+ 
+ 	cpu_addr = page_address(page);
+-	if ((attrs & __DMA_ATTR_ALLOC_CC_SHARED) &&
+-	    dma_set_decrypted(dev, cpu_addr, size))
+-		goto out_leak_pages;
+ setup_page:
+-	memset(cpu_addr, 0, size);
++	if (mark_mem_decrypt) {
++		if (dma_set_decrypted(dev, cpu_addr, size))
++			goto out_leak_pages;
 +	} else {
-+		memset(*page, 0, PAGE_SIZE);
++		memset(cpu_addr, 0, size);
 +	}
- 
--	memset(*page, 0, PAGE_SIZE);
- 	return 0;
- 
- failed:
-diff --git a/drivers/hv/hv_common.c b/drivers/hv/hv_common.c
-index df2577896271..404d2436346e 100644
---- a/drivers/hv/hv_common.c
-+++ b/drivers/hv/hv_common.c
-@@ -534,8 +534,6 @@ int hv_common_cpu_init(unsigned int cpu)
- 				/* It may be unsafe to free 'mem' */
- 				return ret;
- 			}
--
--			memset(mem, 0x00, pgcount * HV_HYP_PAGE_SIZE);
- 		}
- 
- 		/*
++
+ 	*dma_handle = phys_to_dma_direct(dev, page_to_phys(page),
+ 					 attrs & __DMA_ATTR_ALLOC_CC_SHARED);
+ 	return page;
 -- 
 2.43.0
 
