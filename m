@@ -2,109 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF8D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 07:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48625606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 07:13:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UOtAKaaX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeOZ9GU0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0J6rs3Eq;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=DcEhr7DS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=; b=UOtAKaaXFH2dVT9vy/kYJhil0i
-	hCZ6F5GiKf5jiTSNWSuXbOnOy8gKjeGytpQPgEcUONwD/jmLKstNRwO2Ege5y9UnFOHbEJ5u0t+G4
-	sR8wMPq9nDMIgiA8f8Z7y++vx/V/W5p7Vt8BxNPbkS9RkTnui/oCWwM0UwgtMCEyqtL6fWAK13znE
-	Op3jr5MDqrgaOtKXef4gST378Nzqy6OFkXLuw2fsTyQB8vJCS4tIeEEZgBt65uRpAZ/hibmC8a5WX
-	TUQCVTlJZ5MtRqp//jSDcQgKW6ENAQMOtAUic7tmk+JLChuKWlbT204ypIa0exzCpxKOfJMCxmiG5
-	KlM8gppg==;
+	bh=NBSa4LHWyjLQa6UoAFqmYEaiPC5nNGpx7vsrAx5OfHQ=; b=0J6rs3Eq7+WyJwwItGYmuC96Uv
+	BP3NP4c9Zmiz7TirYpjF0HWHbR/3rpp5rTTDo+owIVBF01CEy9w88I8oN4RB+cgTKYbjWDtmPp1Zr
+	AqOt6L8Vm7JCFiY2GPkorPJRDMtCSOOKG/ReOVVKqvCRzEyQbG3NNPhnE72GoRM6QEHjp+V6v5gxp
+	xDbmyobcFm1iV4GmyROabyWtU9ho6Sn7jWyfeRWPh5OUUMn4PGScym3EMt8I6Ny48ikv39CUuKZHg
+	W/67ukOSLnAgAgj9FjEMo8wiJoUOmWoNW0AmufLq5lKiX1zF7z7+t0oDnd4uJZyGMahPjd4TU+zeF
+	yZe5QCpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjAP-0000000Cn2Q-3kFt;
-	Wed, 16 Dec 2026 07:11:13 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdjCT-0000000CnJU-0xpf;
+	Wed, 16 Dec 2026 07:13:21 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjAP-0000000Cn2H-06n9
+	id 1xdjCQ-0000000CnIW-17eb
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 07:11:13 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7B2AE43970;
-	Wed, 16 Dec 2026 07:11:12 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797405072;
-	b=D8bRS5BqAKE6+G1sZQyzGBEGS5yxc9RS1dO+D+5sBHoGHTWAcgs28WO+xoK66nwO5M7j
-	 C7pdAxawVzOpOL1qRMkUFKQUbSGr9Bn6uyrogoiGjsDHOQdVGAmPAAnmhH+2ql0OheA84
-	 y0ry7UK8y4yj62PGYHwCMPKip+9kXaYeOFXZSuXrKBQ3sxgerVbesvoA2GOEwEJBdTtJ5
-	 P6R54hX81zKC5XRJ7DjI4tiqhtJtwU+nKy5CYs3fCqa3YnQUYsjkUQQBe8XBWZcIHq+i4
-	 vnCa6YmPDvoVlo/lOwYxbcv8aXcARXQ+zYQeCEJSrVSB2LvTM6eAKjpnj/D9MkN+B1A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797405072;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
-	b=riX+v7gwHX6gOLtE98fR04MzXQkIqhj9oVRjH6Q9mp4lTM07iMt2yx+sAIpjcMTkoiN8
-	 zYVD5K28VApcMYZlU4SO4KNL6+wNMKm5+n4E8Hb7MarMeG3swLGEDH5j5ZMR+sDCjbFQa
-	 hLuZM2W1iF7bjKwsXDEz/L+cM/wqe+dOT+CTDGyTRy4Wl8be7AGr4fEEXGtOMltWSL5pJ
-	 sSb4aPxqrcvPpvJ0DIbxbJNh1tTlPRKeYL5SLEP2su2nkvcvyVfmD2wwqTvT7uQ4ri96S
-	 VKZrhW7dt43vsUsqDI3mc3VArD1pgiSbUcAKED58vVGEjzLQxJdy7EII3H/61sHwX2Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D97BE1F00936;
-	Wed, 16 Dec 2026 07:11:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797405072;
-	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IeOZ9GU0uywszBW5TS1+Ws5f0nt4SCjAh88YWE2uLjGWqzvrW4dmiwCK7duP/hj/d
-	 fZJfVZBOQqYCVmOAG97oCSlW10G0g6IJObqA7gC2ym01u9p+gobrtwTVgkNgxc7qp7
-	 FkbJSYq6A9cItB1n5GXvwCsthCIqBAFeV+zIkqKtcPNo+zmmYFgiJaFoZ9RhYiRDXH
-	 6eYwpcUywQPJwYylhmb4PLjPap60rRnjgv2wQwHv4PvsGJwbwo68+hSlNxJmM0iJId
-	 CwRh6jOakI1LOOrhEHgA58qOsOKBSrMMiVI3H8TJK+hIlU/GjcfKQtYHgUxSFWYw5K
-	 TziuOEAbaQwww==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3FEA25453D;
-	Wed, 16 Dec 2026 07:11:11 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 14:11:10 +0700
-Subject: [PATCH] media: stm32: dcmi: Clear prepared flag in buf_cleanup
+	Wed, 16 Dec 2026 07:13:19 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso13898095e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 23:13:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1797405196; x=1798009996; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NBSa4LHWyjLQa6UoAFqmYEaiPC5nNGpx7vsrAx5OfHQ=;
+        b=DcEhr7DS4Q1N7Jld5tudjTEVDy6xVGhT+TfjGnHstf9mCbJIvOMzeEUmySmPtx2obY
+         LfYVGcws8d8/jElmvxoiWo6hCaUXPilNhkkVpF1w9BMycHwNidHDIF4hiHz7QCGsQQ7B
+         k/jBPQ0AUCrDVjvRZoo4D6OzTHN/YfbmfRo7gtLrxn0r4i5UW/yU0VbSLutm+mR91J22
+         HK/GsoxHD8MIMLmDHlHOJwZHRMiNs1Lx8e9ecgcGo4An0JlaZBQMIdvvXIhRBdQeNio5
+         STbIb2xqvbYXuOdkhSJo7HScpQCX1pm/F5K5U2xrpwzIn8liscZl/aVQy0M6i/oR2HrT
+         ZFdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797405196; x=1798009996;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NBSa4LHWyjLQa6UoAFqmYEaiPC5nNGpx7vsrAx5OfHQ=;
+        b=LX9xsV/tat0zrdh9PGclfTZgz57VAkEGkbR59g2x6k5sSl51M+GK+MWDw3SZOivnc5
+         A3viBYFP9gW6yobrVSpvC2qpMG8y4fiZ8CwFI/IDPcZC5Zkni+Xm19PUdphID0U5ro7J
+         Aaa2dU3aie7PZqco4ULD+y/3/Z3cmrqmSevQ+riHbpvzTQS2Dl9yisXJyGZSJzGLux3R
+         C+wJoTAzT2skP+0+PXhtI7xGy0GXTk3ZieM3kKC5Xd4KY1NGy0rlUIlIPFxSgFvUkP7y
+         rry3M96MaOBx3d7YCwKVI7AVwuocZ85JSlwbqld31cGfhBnO+Aqisu93vKn7J6AfzIRV
+         1tJA==
+X-Forwarded-Encrypted: i=1; AL+hErE8ZaE9juCC0oKpTZObHIq0BYpS1JWqyyWMePd2QRlLZeCNSbALxx/w1uXYCvQWXO8/Lb/sAP+f6z1Recxsta2I@lists.infradead.org
+X-Gm-Message-State: AB4q+uGuFr1BvMxrpffhQ9kfHjPuCdfJrQVcsbWu1PfMs0HJy6n/y/5J
+	Qpp52ON/74Dcl2GjSlEe8e8mWKed5oNHADuWwhnN0mLbYOGlbd4NFzTj93M5EEqRq7o=
+X-Gm-Gg: AZFdTZf2mtPHznKA81+nva+yoWDf1dtu1kfF2u9txdpyxBQwm1A5PLDa18eINPcI4yg
+	keLwwvXAY3+mR2xCjnRacgWowvRFgtFGrEcxevr22HOzZWzQPz5vELOFvtFJ+FH/bMXjGHNCQRc
+	viCAIijfAoEMNDrLfWM1mdtu7aEfOduSEzGEo9CLx5dg0DkXF6UlNO6LJ7vVxnDZ+COjdboasqW
+	KdX75/mnlvfUl6qjjszGUF6iojPydRKexzzfVXLQakzqhvxKV2KD23AaRYGlo7UKvAOHzBusotH
+	Rrqmb7izkOe+6AsvJfM4EfS76W5fvyzL+YnOlSiMQsmIXhdmfNJOAVlss7tDBIGZM1rgJ4WKW6+
+	6hr445sU0SGhlRG8ZvjT8S5PMG+7jCqkgCyWa1slxGp3Xcvndfc6RLnAosyMuMoUGZ4AhQNnO5e
+	n3f/Pb3GQ9x2gRu8U+hBa7lVOl4ts4fu0jgXpYWF1372tjLEYm0n1KcvnZ/ZxBQwutqe1q0/mBV
+	DkITCLeh3VUtOfaPlPtWPpB/0Z2YWIVK7wJakQuTRKyEtLe28wYiozrxIcXUHnHX6KSPzwAT2s1
+	kQZeaQD9PqTh1+PkmOAT0RwnmAwhq/lKCeYovKyrOQ==
+X-Received: by 2002:a05:600c:a10f:b0:4bc:6f51:e8cd with SMTP id 5b1f17b1804b1-4bd938cbd8amr19547705e9.1.1797405195892;
+        Tue, 15 Dec 2026 23:13:15 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f2715sm3663385f8f.49.2026.12.15.23.13.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 23:13:15 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH 0/3] KVM: arm64: selftests: Add a couple selftests
+Date: Wed, 16 Dec 2026 10:13:09 +0300
+Message-Id: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-kbug-l2557-v1-1-33002bef6db6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAI05ImsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Mz3eyk0nTdHCNTU3PdxGRjcxMTixSzFHMjJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAFXBbZ5uAAAA
-X-Change-ID: 20261216-kbug-l2557-ac37448d6d72
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>, 
- Alain Volmat <alain.volmat@foss.st.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- linux-media@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797405070; l=2358;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=4ISRHt6jzY9BvSk3Ug/PVZnGGeguMe9/tFse0STI+8Q=;
- b=CBE+AThXSLP+Q5M8j9mp12YBfsQB2pI9szT9lryC+28xHsRReNAhOv5Av3kOgkXhKhWmrD4lx
- Jye01NdfTM7DXDDRJ0GOAS82aUGl2U1uWuIR9bN4rpr1mv+irIqCVj6
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WMywrCMBBFf6XM2gETSAj+irhI0ts2RaJkYhFK/
+ 91EVy7PfZydBCVB6DLsVLAlSY/cQJ0GiovPMziNjUmftVVaGc4bC+5ThVRhZ020ZnQOBtQuz4I
+ pvb+66+3H8gorYu2OvghewKH4HJce/dl6R8fxASddzgCUAAAA
+X-Change-ID: 20261215-nv-selftests-865c65d88e5e
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
+Cc: Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
+X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_231318_340769_E239DA71 
+X-CRM114-Status: GOOD (  10.66  )
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,7 +112,6 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: anhnh.4work@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -124,64 +121,32 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+These are a couple selftests that I had promised earlier.  The
+first patch is necessary to make the first selftest pass. Together
+both tests take about 6 minutes to run on QEMU but they would
+probably be faster on real ARM hardware.
 
-dcmi_buf_cleanup() frees the DMA descriptors and sg tables of a buffer
-but leaves buf->prepared set. When a DMABUF buffer is queued again with
-a different dmabuf, vb2 calls buf_cleanup and then buf_prepare on the
-same buffer, and dcmi_buf_prepare() skips the rebuild. The freed
-descriptors are then submitted, causing a use-after-free, and the
-capture is still written to the address of the previous dmabuf. The
-descriptors are freed a second time when the buffer is released.
+Checkpatch really doesn't like these selftests but I'm willing to
+live with that.
 
-Clear buf->prepared in dcmi_buf_cleanup().
-
-Not tested on STM32 hardware. Tested under KASAN in a KVM guest with
-models of the DCMI registers, the DMA engine (built on virt-dma, like
-stm32-dma) and the sensor. On the unpatched kernel, queueing a buffer
-with a different dmabuf gives a slab-use-after-free in
-dcmi_start_capture(), then an oops in vchan_tx_submit() on the poisoned
-list node or, with CONFIG_DEBUG_LIST, a list_del corruption warning and
-the next frame written to the old dmabuf. On the patched kernel every
-frame lands in the dmabuf that was queued and KASAN reports nothing.
-
-Found by a static analysis tool.
-
-Fixes: 9b6f6208f40d ("media: stm32: dcmi: only create dma descriptor once at buf_prepare")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+Dan Carpenter (3):
+      KVM: arm64: nv: Make non-shareable range TLBIs UNDEF if not advertised
+      KVM: arm64: selftests: Test the stage-2 TLBIs by IPA of a guest hypervisor
+      KVM: arm64: selftests: Test exceptions injected with KVM_SET_VCPU_EVENTS
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/media/platform/st/stm32/stm32-dcmi.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
+ arch/arm64/kvm/sys_regs.c                          |   2 +-
+ tools/testing/selftests/kvm/Makefile.kvm           |   2 +
+ .../testing/selftests/kvm/arm64/nv_s2_tlbi_test.c  | 881 +++++++++++++++++++++
+ .../selftests/kvm/arm64/pending_exceptions.c       | 562 +++++++++++++
+ 4 files changed, 1446 insertions(+), 1 deletion(-)
 ---
- drivers/media/platform/st/stm32/stm32-dcmi.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmi.c b/drivers/media/platform/st/stm32/stm32-dcmi.c
-index 3d774cb4907b..3e1de0a34425 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmi.c
-+++ b/drivers/media/platform/st/stm32/stm32-dcmi.c
-@@ -647,6 +647,8 @@ static void dcmi_buf_cleanup(struct vb2_buffer *vb)
- 		dev_err(dcmi->dev, "%s: Failed to free the mdma descriptor (0x%x)\n",
- 			__func__, ret);
- 	sg_free_table(&buf->sgt);
-+
-+	buf->prepared = false;
- }
- 
- static void dcmi_buf_queue(struct vb2_buffer *vb)
-
----
-base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
-change-id: 20261216-kbug-l2557-ac37448d6d72
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-nv-selftests-865c65d88e5e
 
 Best regards,
 --  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+Dan Carpenter <dan@pereq.eu>
 
 
