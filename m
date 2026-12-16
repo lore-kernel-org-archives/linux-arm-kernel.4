@@ -2,103 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EF8606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A42606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 04:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WtLHKRk7;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DF+PoyhC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cQ8n0ma0;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUt8xRdp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tfBKjp8ZAAwecsxsDGNm6so8Z6MjBz5nVWCHRb/dXTM=; b=WtLHKRk7SUdKtv
-	TGM8qYTZECgmZiJobyBKEIgHF0EMTyyvDvNVI7zoEzTKhd4gVMSKFi9K268JAkMxH8vx8PPIdgxGN
-	tczlQRo47imA3rV+EuXN8UxhB8zSZ+xcota3QgFPG6x3f1/AKLuU01esKwgK34325H1SKuNM8M+F7
-	T18Dq7NCzkdI1l+VfFmtfgnvyMKSpNjP/k8xqWxQ+4diEM0PcfmxRqthi+29/32fPtjow8a9FIcrT
-	HpGaK7atgfvU8JGYRFGMs935BJvr3VOfl00npJ45KweyBjACBPaQ5Eti+Jq+R2IOsVraR+B32JMxd
-	ytIQ21NxccAvAWcFOtiA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QmwJ45rWtU20HvP22oW72BMexf6BLID9uThnVZwJLA4=; b=cQ8n0ma0B79AhKF0+W6RyOIJYb
+	TVOVlMoMbcmTj8psTK/6MzJUPokIMQOTUssZiR7S8Jyu/KygdtNBepNozN7VlIDwi9JRYARtcKKaZ
+	Ob7PsQDi01btMThbxCA99tQ4AEckPFUa/vqF+kLuGLobw2ekivB6nJLSF84oJXRgE+P+CUlOKZWmf
+	1yGlbMkH1ac6rCp0PYww8qZTf9J1gT2stvMFMmhKrsujWrSZvEBXlN9YgbwSa0ysk6vlFi/g7S/Cy
+	XJL8S74cbysmiNvYEZ4WRIT3Ye9mKL8eEFTpZ7HUMcXnqIqKnoep9h7M30lGc8RZoBPO2z1ad4fCz
+	gqyr8uOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdg73-0000000CKHt-0U1C;
-	Wed, 16 Dec 2026 03:55:33 +0000
-Received: from mail-oo2-x08.google.com ([2607:f8b0:4864:31::8])
+	id 1xdgC2-0000000CLJJ-3L2u;
+	Wed, 16 Dec 2026 04:00:42 +0000
+Received: from mgamail.intel.com ([192.198.163.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdg70-0000000CKGv-2PaV
+	id 1xdgBz-0000000CLIG-1RPB
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 03:55:31 +0000
-Received: by mail-oo2-x08.google.com with SMTP id 46e09a7af769-860f8b7b943so609079a34.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 19:55:29 -0800 (PST)
+	Wed, 16 Dec 2026 04:00:41 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797393329; x=1797998129; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tfBKjp8ZAAwecsxsDGNm6so8Z6MjBz5nVWCHRb/dXTM=;
-        b=DF+PoyhCuHrAWYQB1ZoxWkldDVGM3FRJj4nNEKN6YQrhPRZ0MFznnSoVYwUnisvxZ8
-         +JXSh231FaFOEVOL1aiFbvE4h8GztEZE/Rsopx9k5kEC3ODsafsJVSV5W8YGsDfq94/R
-         HRdwN9cLmiJqLhNq04VIFM8dGu9HqPR8s4Sd+hSz7TqOYYJkOA6/q3QpmN5gcsERAEez
-         V3U/QRoiIhxfJUD0QMyqTz1TvzkalbhPHOVkodYVON+6T20am/CrzMyeVxgLZsxAyO9S
-         w+TvI4cdjM6z78alcUewvys3RlcBYtrnIMYvvlo1UyZ56ziDNxFjdcCpcC3/YRQ3nHP9
-         ljlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393329; x=1797998129;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tfBKjp8ZAAwecsxsDGNm6so8Z6MjBz5nVWCHRb/dXTM=;
-        b=I7QjxUYBO5t47/iMJNDdqDTY4Z7NSCEhGPIzJwImwkWwv45vLDrNwxdMUY8cSravIf
-         IXL/pz36LPv6H475TnWimVq4DxxtlwKudoDkv/sLmG/zbEEwkcwVa6mkzWWWqCLODJmi
-         YehXDGrCM9XQ/4R+eXxHmll53lNaCvZw0vMLKkrQ0bODDUXJOYZtrKE0q1i6fEBoxZoQ
-         LzpBtQ8KuY5GGqX0Nq4ExyH9QccMfCHpykVQzyvvu+Uw0Ei5AN07m+yTZiIPi99VoOTk
-         mnoRXigNYfvTVGG4lzOsXlPc7eYDGY8E/wk87R7V49QTYvmIH2RprD5N+edPHx6KlcD6
-         NlIw==
-X-Forwarded-Encrypted: i=1; AL+hErGW/+JQ6Ke4l+I3Qlb+1negTFrKo9PBwehsxHhP4IbhU5lbMk29TMkwOKe/KWxgfgpqaD3MZ4ZXCl7RSekITyQ5@lists.infradead.org
-X-Gm-Message-State: AB4q+uF+ggfiTtBzIdbuAjvV3Ojtc1vvHTKJx5Qi1b6AXYK1Y9vYLElR
-	SjKVL1AM1l7KKvZ2e4tZ3nYZ4OfeyTpCSFxoOXQ7FEWHGftRpIf7wEX3
-X-Gm-Gg: AZFdTZdfB1Fq5kXRI2QIPRKI4Nj6EE7T0lBY227caeG3vs5rSnUutadTmXmkolc7Z4D
-	SM3hNMeeV8ky1Tj1PyFink4S53ZkMdkFR9ohx0puM2K2ERSP1YXL7Kp956n8YLxjx06ozwqeEgK
-	gA+S5ScKPyV2Wo1SJ2R6K/uMk3oUU3XriEwIOdSBHmmVC94FJz6h6kVJwUr/VuuzQCVYs8V3ujU
-	fxYIOqv2YmJ7r09PjYhhv+Wgihxaw/H05N1trVqJjyrRWIHGtACda5hvFHDpgaLq75d7eotZ8Mu
-	C255ujR06s41SM+eke33LY/ODX+D+hkIGISNC/xVOUrP0sZ4p9RPmcrHBVofeT0ceXcTTaJZAFY
-	aS0j6O1oxOTA8FQBtZ8Tq/gnx7ScLcjCYQ7flzA2HndWvohMEh9+7ydyzs2PYEGO8QVFZYNQpos
-	nZ4um4nFzW+5vl/XBvdF1u+rEZP5AaddFLYF+SdG4AX6BmyV5d5qhH7GIMKRiJhqdrnnpI636lq
-	duBmt2eBIFKjRNko2uEWiNNJPLF60Y6dIXI07I++mlDq00cv5RW2czr0ERtM4vKxyyHZX55g3lV
-	5teKs+ePSIR9p2+AG1s9Z7qdlmITY8ffr2O67feiTq8WewCZue53eTkgFtAwQbHAIZI=
-X-Received: by 2002:a05:6820:2010:b0:71a:f390:ae61 with SMTP id 006d021491bc7-71f6e3fc777mr1153396eaf.86.1797393328998;
-        Tue, 15 Dec 2026 19:55:28 -0800 (PST)
-Received: from ?IPV6:2600:8804:5716:d800::d500? ([2600:8804:5716:d800::d500])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-7214e2407d5sm94118eaf.13.2026.12.15.19.55.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 19:55:27 -0800 (PST)
-Message-ID: <1be03ce9-7e11-4293-a5e7-88bef43812b7@gmail.com>
-Date: Tue, 15 Dec 2026 21:55:25 -0600
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797393640; x=1828929640;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QmwJ45rWtU20HvP22oW72BMexf6BLID9uThnVZwJLA4=;
+  b=FUt8xRdpNl1CU1YKwAYu68Zytfrnwr+wWvnW9eEwS9i5uKbXgPz/cdXO
+   CblWZFVhcKkcU/nQn0fj53Ig20q0n8mH6/QR1hCKnQUCZnlV0RQrhihPD
+   1cohHB/ddYgshPHVmq93eCOHh7DWGvglMpGE2tHkH5BkPrreOnBdEksfD
+   wZw2Wf14omzahQFES34UZ9GVDO+syIEO0UE7/hA5PTOMhh5NEHYSU90bt
+   MW6iwoU/zc5RkFzCz+D7ee0/PA2CUULDoA/MBJcA8IpJcqkqUHFFdsRwv
+   cC915iRRrNDk5FaO/iewcAVZUlIDA0wcGTinDRAklPpdB6alYjPk3x+l5
+   A==;
+X-CSE-ConnectionGUID: uF47j6QjTNC65VUp0DTVGQ==
+X-CSE-MsgGUID: oIWk2XIERZyBVvmaoZGnXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440266"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6440266"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:00:39 -0800
+X-CSE-ConnectionGUID: w///ToH2Qj+uqHKHKEW0Iw==
+X-CSE-MsgGUID: mCIu1bQkTyy3E7lwNxxsoQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="18857358"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 15 Dec 2026 20:00:34 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdgBr-00000000KKZ-0vdG;
+	Wed, 16 Dec 2026 04:00:31 +0000
+Date: Wed, 16 Dec 2026 12:00:08 +0800
+From: kernel test robot <lkp@intel.com>
+To: Daniel Thompson <daniel@riscstar.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Daniel Thompson <daniel@riscstar.com>,
+	Alex Elder <elder@kernel.org>
+Subject: Re: [PATCH net-next 4/8] net: stmmac: add strict priority dcbnl
+ support
+Message-ID: <20261216115406.e2V4n6VI-lkp@intel.com>
+References: <20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65@riscstar.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND] usb: mtu3: keep interrupts disabled in gadget
- completion callbacks
-To: Alan Stern <stern@rowland.harvard.edu>
-Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@kernel.org
-References: <20261130-usb-mtu3-callbacks-irqs-off-v1-1-b3180defb60c@gmail.com>
- <449e050f-4dab-4403-b507-f20514863b26@rowland.harvard.edu>
- <8c827a28-e424-4a32-8c16-e8389c5c69ce@gmail.com>
- <4d821b60-cc59-4a17-89fd-d9329c2b9384@rowland.harvard.edu>
-Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <4d821b60-cc59-4a17-89fd-d9329c2b9384@rowland.harvard.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65@riscstar.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_195530_627020_89B28B43 
-X-CRM114-Status: GOOD (  22.98  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_200039_420260_4E26ED0B 
+X-CRM114-Status: GOOD (  14.25  )
+X-Spam-Score: -5.9 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,89 +100,116 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alan, I got busy the last few weeks, so sorry for the late response.
+Hi Daniel,
 
-On 12/2/26 12:49 PM, Alan Stern wrote:
-> On Tue, Dec 01, 2026 at 10:44:31PM -0600, Ryan Brue wrote:
->>    WARNING: kernel/softirq.c:430 at __local_bh_enable_ip+0x17c/0x188
->>      netif_rx
->>      rx_complete [u_ether]
->>      usb_gadget_giveback_request
->>      mtu3_req_complete
->>      ...
->>      mtu3_irq
->>      irq_thread_fn
-> I'm confused.  At the start of __local_bh_enable_ip() in 7.4-rc3 I see:
->
-> 	WARN_ON_ONCE(in_hardirq());
->
-> and preempt.h defines in_hardirq() as:
->
-> #define in_hardirq()		(hardirq_count())
->
-> So the warning shouldn't fire, since hardirq_count() is zero.  Am I
-> looking at the wrong warning?
+kernel test robot noticed the following build warnings:
 
-Yeah, wrong line, it's the one after it. On v7.4-rc7, it's 
-kernel/softirq.c:453:
+[auto build test WARNING on 32f501970f1d0449b2f30e037de77afc8adc0689]
 
-     lockdep_assert_irqs_enabled();
+url:    https://github.com/intel-lab-lkp/linux/commits/Daniel-Thompson/net-stmmac-reset-priority-when-a-VLAN-flow-is-deleted/20261209-121806
+base:   32f501970f1d0449b2f30e037de77afc8adc0689
+patch link:    https://lore.kernel.org/r/20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65%40riscstar.com
+patch subject: [PATCH net-next 4/8] net: stmmac: add strict priority dcbnl support
+config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261216/20261216115406.e2V4n6VI-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216115406.e2V4n6VI-lkp@intel.com/reproduce)
 
-Sorry for the confusion. It only fires when lockdep is enabled.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216115406.e2V4n6VI-lkp@intel.com/
 
-> (Logically the behavior you describe is inconsistent.  There's nothing
-> wrong with disabling interrupts while in process context, and there's
-> nothing wrong with disabling BHs while in process context with
-> interrupts disabled, but then enabling BHs again provokes a warning?
-> Even though it's merely restoring the state we entered earlier with no
-> indication of a problem?)
+All warnings (new ones prefixed by >>):
 
-local_bh_enable() doesn't only restore the count. If a softirq was 
-raised in the meantime it runs it right there, and netif_rx() in this 
-case has just raised NET_RX. Softirq processing runs with interrupts 
-enabled, with handle_softirqs() turning them on, so doing that inside 
-the caller's spin_lock_irqsave() section would re-enable interrupts 
-under it quietly. The assertion is there to catch that.
+   drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c: In function 'stmmac_ieee_setets':
+>> drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c:96:22: warning: variable 'old_real_num_tx_queues' set but not used [-Wunused-but-set-variable]
+      96 |         unsigned int old_real_num_tx_queues;
+         |                      ^~~~~~~~~~~~~~~~~~~~~~
 
-Disabling BH with interrupts off is fine, the problem is only at the enable.
 
-> Would holding an otherwise unused spinlock around the netif_rx() call in
-> rx_complete() avoid the __local_bh_enable_ip() warning?
+vim +/old_real_num_tx_queues +96 drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
 
-I don't think so. spin_lock() only disables preemption. netif_rx() would 
-still see softirq_count() == 0 and do its own BH disable/enable.
+    92	
+    93	static int stmmac_ieee_setets(struct net_device *ndev, struct ieee_ets *ets)
+    94	{
+    95		struct stmmac_priv *priv = netdev_priv(ndev);
+  > 96		unsigned int old_real_num_tx_queues;
+    97		struct ieee_ets old_settings;
+    98		int old_num_tc;
+    99		int num_tc;
+   100		int err;
+   101		int i;
+   102	
+   103		/* Refuse setets if there is an active qdisc */
+   104		if (priv->xmit_qdisc.enabled || (priv->est && priv->est->enable))
+   105			return -EBUSY;
+   106	
+   107		/* Refuse setets if the platform data included AVB queues (there is
+   108		 * no logic in this function to support peaceful co-existence)
+   109		 */
+   110		for (i = 0; i < priv->plat->tx_queues_to_use; i++)
+   111			if (priv->plat->tx_queues_cfg[i].mode_to_use != MTL_QUEUE_DCB)
+   112				return -EOPNOTSUPP;
+   113		for (i = 0; i < priv->plat->rx_queues_to_use; i++)
+   114			if (priv->plat->rx_queues_cfg[i].mode_to_use != MTL_QUEUE_DCB)
+   115				return -EOPNOTSUPP;
+   116	
+   117		/* Every priority must map to a traffic class */
+   118		if (!stmmac_dcb_ets_configured(ets->prio_tc))
+   119			return -EINVAL;
+   120	
+   121		num_tc = stmmac_dcb_num_tc(ets->prio_tc);
+   122	
+   123		if (num_tc > min(priv->plat->tx_queues_to_use,
+   124				 priv->plat->rx_queues_to_use))
+   125			return -EINVAL;
+   126	
+   127		/* For now, only strict prioritization is supported */
+   128		for (i = 0; i < num_tc; i++)
+   129			if (ets->tc_tsa[i] != IEEE_8021QAZ_TSA_STRICT)
+   130				return -EOPNOTSUPP;
+   131	
+   132		/* Save the previous configuration for the unwind */
+   133		old_settings = priv->dcbnl_settings;
+   134		old_num_tc = netdev_get_num_tc(ndev);
+   135		old_real_num_tx_queues = ndev->real_num_tx_queues;
+   136	
+   137		priv->dcbnl_settings = *ets;
+   138	
+   139		err = netdev_set_num_tc(ndev, num_tc);
+   140		if (err)
+   141			goto err_unwind;
+   142	
+   143		stmmac_dcb_update_netdev(priv);
+   144	
+   145		err = netif_set_real_num_tx_queues(ndev,
+   146						   priv->plat->tx_queues_to_use);
+   147		if (err)
+   148			goto err_unwind;
+   149	
+   150		stmmac_mac_reinit_tx_queues_prio(priv);
+   151		stmmac_mac_config_rx_queues_prio(priv, -1);
+   152		stmmac_fpe_map_preemption_class(priv, ndev, NULL, 0);
+   153	
+   154		return 0;
+   155	
+   156	err_unwind:
+   157		priv->dcbnl_settings = old_settings;
+   158		netdev_set_num_tc(ndev, old_num_tc);
+   159		stmmac_dcb_update_netdev(priv);
+   160	
+   161		return err;
+   162	}
+   163	
 
-spin_lock_bh() would set the count, but spin_unlock_bh() would then hit 
-the same local_bh_enable() with interrupts off.
-
-> Yes, I agree some fix is needed.  It seems very odd that _all_ gadget
-> completion handlers should be forced to run with BHs disabled merely
-> because one particular gadget has this requirement.  There ought to be a
-> way to do what we want without affecting other gadgets.  (The same goes
-> for dwc3.)
->
-> Alan Stern
-
-Running iwth BHs disabled is what gadgets got before. mtu3 called its 
-completions in hardirq context until 13118959cb1a, and a UDC with a 
-primary handler still does, so no softirq can run until the handler 
-returns. The threaded handler is what changed that, and the BH 
-bracketing would only put it back, the same way the IRQ core does for 
-force-threaded handlers and dwc3 does for its thread.
-
-Making u_ether independent of this would mean netif_rx() out of the 
-completion (work item, or NAPI), which would affect every UDC. I could 
-look at that separately, but I think mtu3 should keep its completions 
-where they were in the meantime.
-
-Best regards,
-Ryan Brue
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
