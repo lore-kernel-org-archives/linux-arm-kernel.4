@@ -2,96 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204BD606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:47:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F48606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FTt3iDLk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AQvYvsIN;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9cmHPW8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CukeYUDb99ckCA74RGFKI1yCIdcyM5REeVdGXbPoetA=; b=FTt3iDLkAPzjM4
-	hUMlAcDAktodr2zhMZy2EinERAPSDJi1Hu41MK2nrv7sFGE0dKi4S7QEteacqE3/+wdNaj1F8XZLp
-	nE4KY5XNiHMx08mfX31oFNPMP+NZLCOd+ilqgiTnEfOvEwuPvx8i741XkLWA2Un19P+A5HeQtRdLq
-	DG3x9XuoILHHeCRRf8PTPif6thkraiykX5tl9dyK0nYykIGREeCJBE+9/tfo7LthcTyl0GaNsqam+
-	WxnLr1z/F4IOP28nTHbiKS7r+Kmx/d7jy3vTv1Q4JWmjoLHDAGhO1vhiBT1AsvHUffQPHGjrmMQCW
-	r2xsQgzbdV+K6cGGdPlg==;
+	List-Owner; bh=mK9EbPJAacAyfGUtMRJfP1vQ2EXg+73Y8rXy8VWEPUU=; b=AQvYvsIN35QAYC
+	NS/bGMT1+9XKHjWsnRgSNewLiNbAb295vlMzmuSx8fMSqJExpFGLp+yXPXx7fKE2YYtTDpZ2PKy8t
+	ev+ad0Ct2C1TgUO6qM0qHSlayzzFaAnu76WlZ8o7XFN9aiWmjFRo7BwbO8EZhBZ1nKhxGtnwNlOUH
+	x3Iq0WNF/WxBn8mqnclGusVplxszWbquwuGxh0unHVKbVtHRtQbxasS55mEqJ4u8KX1uCWmZvGG7g
+	eTRL8Wd0xPRqVhUbXqR+hYEQNCB5smx3LYmGfKtrnb8l9cad9iu5ISAOG5L0wXgHuGv5XIKrcKolX
+	7L6WoF4sukpHbGvpWRDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwq6-0000000FFuj-0z7X;
-	Wed, 16 Dec 2026 21:47:10 +0000
-Received: from mail-wm1-f43.google.com ([209.85.128.43])
+	id 1xdwvZ-0000000FG9m-3RZv;
+	Wed, 16 Dec 2026 21:52:49 +0000
+Received: from mail-lj1-x22c.google.com ([2a00:1450:4864:20::22c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwq3-0000000FFty-1Omv
+	id 1xdwvX-0000000FG9M-3smI
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 21:47:10 +0000
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so801655e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 13:47:06 -0800 (PST)
+	Wed, 16 Dec 2026 21:52:49 +0000
+Received: by mail-lj1-x22c.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so1140761fa.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 13:52:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797457965; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Zg7YPalCQoG4JQW5O5jfbcH66z5jjzs7x5z9Q1B+K5/Nz4VHQ11D2DrXdlBFO+yFVf
+         arAQZYKeqLENh4LicOFg5JzE96+woQNi8v+QNUxAZfgAApukwrvAY1/Q+hbCQfSz/bHm
+         BUOOxjvaxDEzA1FLwNfXiKBzohA7oXGKAF1BrGHGBvpI5wkdr2OWh5tVDhs8uzWy4CQj
+         UE/oJyrV4fxpTnpeY9R/lTyybFjTWILrm0uV2grFH0OJrRnLkbxuVxsucBLMeGYqZHfz
+         3EmU4xs5TkIhEmgmGuZuhcDIA+16xbLDNrDYUf3n0IWvEH5+MIq1xmznGoETks2ZHSJF
+         ISdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mK9EbPJAacAyfGUtMRJfP1vQ2EXg+73Y8rXy8VWEPUU=;
+        fh=F4A7JQ0h6cwiRC4sfGp0bcr+H4NWhEjj4kXObPPCNxo=;
+        b=OjjceecUUrRKUsBkcZt7deH7kxjQpnjAtRiXovewymM3UmT7qTJZG+QC8WTGpBryAk
+         4iwwYmmby3Q9dWBPp2PezeyhyMA0IGUbQ7MUMEJODp/IZvQAIzv+xfdOYfogevkmNptb
+         QCuZHEUE3/NBaic0RpP9vrC1X5+dE5JweaARdjrgYzERJojwtBtI8Ph976sMqVtAmehR
+         IEj8fr4V+5P3cQTIPrT+zZBENrvJ1zKn2jiZCZuArS+S3WaI9oDhEplnupfGBzqMpzzs
+         4xoIpxuBC8PH1wp5WX46dgtVaRRzfMWqESNXOVWHWCt4GqD2dJsAlg+s2t3BRCU79FJu
+         gdJA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797457965; x=1798062765; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mK9EbPJAacAyfGUtMRJfP1vQ2EXg+73Y8rXy8VWEPUU=;
+        b=k9cmHPW8RfUMTvwSQnVmi3OokTTuXYzX+CaqURsGlKjYourqOTzMUCRUAisn23dumm
+         9eJziqN/GIgoY5a3rOY6Y7Rvwk6lu2/E/DdyHesTAPy0abtC52eN1HdajDNwgW/Q2sK1
+         9VCfJC8mKvVtUeqNEoQ7Jh+Op6RfOweWcPoc0rXGFEYt0MLcjHuuO/Sy9wsoEkO1nq9m
+         YWmX7ctTYNQno63bkIqCwHkDkAlJG6yw7kG2DkabFsp5sUtyPcm+NBKdgXKffeByPSEi
+         cEEpnV0FHURqu0lIdqLpLQPupb865qdz6nXzQc3d2vYC5/MkkUxQQDSLR2abxOkgDWqy
+         xi+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457625; x=1798062425;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797457965; x=1798062765;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CukeYUDb99ckCA74RGFKI1yCIdcyM5REeVdGXbPoetA=;
-        b=WZBVexDhomnazPcHyK8VbfwqWYjiUfJJwxC+psvuVm7tN3ziBJoLuH5fcyWVKVLc1c
-         ySAuy+mqurz7jVCoSL42NIWBF6rgLqWORyyexiPJQrHOog9N7CXA8owVUrYowS78p4+2
-         8Ig2BjLtM+Ym6Di/DTCAWkiPoY2IAQt5tPa6XeBLjv93PJ1hza/LsjXk76oa4egxNc4d
-         uCdj3QS4fzHTyLBDF6P22fN1tleDuJSyzlmeGVF54cg10BvBatOuXykltRYuSFDbBSCX
-         PtTMbt3CIB1Yv0++FBHYFte+b6Ke3ruLTxnw0xR+t9HWJnCcoLyrD3+iFOu3kvgonCnL
-         HWJA==
-X-Forwarded-Encrypted: i=1; AL+hErE4P0yr1JJ/OZcYGZI7dBAxxmlk6+/XLiI0Bpsjvnlnr3+id4R3SxJXdZfZDE5VgFQqCOQ8aruxnFNLLrsiLN8c@lists.infradead.org
-X-Gm-Message-State: AB4q+uEofdVXqTpa8PeOvtk2DmwtjpSJ7N+iqsQWepjLXdQ0/qOHgXwk
-	tgDTpegevfpp+1kSJCN8My5RMHms9c6dCnrBjsY9s2qkejcEnUPiz3+X
-X-Gm-Gg: AZFdTZern4unzAagKuezinGtDw9cL7884/7a8FIzvr+W6pFbok5tc2wXgzCnSKuzpxj
-	c3vWZq4qD8cKjIj4Lg6GuomSCn6C0s8DceUE9JGdATewho5Hu5L7KGPoEgLG5q3FSFJs88K1ebw
-	xWmS119zPl+6olWcxjCyI1348fSzzl8jkyRIFCv0ui+AgbVrGF1EYu2Gc4yKgYh6t0zpPET7ZYk
-	Us4ttXjIljDhxKspm/XaM/XoIsi+GPO5nK2Gk3RGjPhdO+CN2Fn9JaEPae2ywyL/1Cdkk+XfNrP
-	G1z/OFKvalaBO7hC9OJl1DcHDs4yB0vO66QM1TbDqi1Oc5ja9lPCLJUWwcGIrMJJbkeXBQdYaVq
-	Fy63IlSZZvDXinbu66SSKBXRgGsuh82ZrLbpqS6RiUwr7ShtToHgqc90uhqb+qp+dNo+7DdxXOs
-	Mji9GdOwPF1JswdQtMlpO39v5eEqWvIN5y5C4tqiufylen3U1wPlDiCXIfDHwMXZjASsY1zssxi
-	ij5T7Pc5a9YgbASdzWnyp7oUP059PBHThWG/rPwS83ILWQWt2uyZoXlTY2ab2SerKFoU9RFEUsS
-	9rJ3yixfupsvQcgYecytqa+WsBDsydy9GMlpRvzHqfM75jLiocjbKzIug1fG3t2uPNXmHu1y3J+
-	VGXTc/T0XmU1jHUDqbHwFM2I3ngcle+PYSeNMphZxm6vg4g==
-X-Received: by 2002:a05:600c:4ecc:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bd940be0a4mr66132235e9.25.1797457625044;
-        Wed, 16 Dec 2026 13:47:05 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm8493886f8f.53.2026.12.16.13.47.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:47:04 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-pwm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH v5 0/3] Add T7 PWM bus clock support
-Date: Wed, 16 Dec 2026 21:47:02 +0000
-Message-ID: <20261216214702.1919282-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
-References: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
+        bh=mK9EbPJAacAyfGUtMRJfP1vQ2EXg+73Y8rXy8VWEPUU=;
+        b=FSxAOGHxAymyjVm/LjwYd7Cubkl6pwA+wsy+zuFUJf8sOJ1GnxdR07jApw3txBz2mr
+         rTvwHEHb29W5nhOFBxonJFF/0i+lDKmzuqGw8BDgnR1S/+cIYfMXDnmLE2BrVVNkWAA5
+         r6RkXU0DnI8fy/znk7RiUrZNsWhYf8MGLZEc/SZVm8tXwLRfoAmg86r5HCR9cDZSD+OH
+         HzDFq+2fgY59mGky7rQIAJbvomdHw2XUkdv0FHGxJ/BLwhM13L6wpFunq9B0SVn6iT0s
+         hkgFo5SVnabe6u53Qn9Kv4xsNLti5b3DOjoy4ZJOrgRbzaJMJeb6eQT+sABtbK3HEB8F
+         o+2w==
+X-Forwarded-Encrypted: i=1; AL+hErGXBtMNovAL6f2iv7ygnGfQxBokKKPWjm8oIfiV8N7PeoI6eSow5m4WKozTAidbK5i7oak5qUeuQPzIT4QZA9c/@lists.infradead.org
+X-Gm-Message-State: AB4q+uE4lxufu6PC6V8yGefG5MdE9ljclGXWgjEtOaaIEvk+KJ8+LII/
+	WMSCNnbRpMidfmTY91K+UZg916oAgu6NRNxuVPXBst49jh2NkGmxKgLpSeiDGxTshWKjwXAhoaM
+	F69ao6p+i4w5/bnEdKKzYYf/PH+iuv9A=
+X-Gm-Gg: AZFdTZcoZTdt79u+Dyp6lpGUIVYHVI3gDFgseFBQAW7KVCWzL+aJg2t7dRCMLZqB0PA
+	7ch+bVrlmVakKaXL/teiW9Xx+xQPUbHFHP0zw3+jG2nnw0bglPgoe85xgvUScWSRbayYCNY+Xn1
+	oUabewpK/G88OKXz6n+7vxZp5KoxvVg/TSV98Q3sYTC6njQuL4MdC5/vgKEA8kduF8Cl4bpIniC
+	zjGOyGrnB6OhlkmSKRmqY2tIwqDJGT/CcjiIxzl6EutKLBVwt11Xz3y4fJsH0p4T5hqv+c7D6Su
+	JU1Au/b/MPcBNbKSXhQ8Q+d6lLIFKXQmChgx4ILeEUpCxFurEO4Xk4TWDghAiBGOMcA1jheMmzB
+	rV7T+MZ7sNzrFEtdAgo7Q2EiK45M6jb+z8KxuwjOR+sHnU8siPjQuPcjwsUrnvv8rReTxyHwrIQ
+	OzpnsyyGLt/puFBVJctJzOqGmTaSmJJjdIRmChnybnNjCxPtgcAu1Z8ESuEDxDRYG+TjsCZ0XzP
+	A32b+Od
+X-Received: by 2002:a2e:bea5:0:b0:3b0:1d6e:da45 with SMTP id
+ 38308e7fff4ca-3ba09a30241mr11028011fa.29.1797457965174; Wed, 16 Dec 2026
+ 13:52:45 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261215232227.2415847-1-christophm30@gmail.com> <ayHZ6xRKswCgFldZ@ashevche-desk.local>
+In-Reply-To: <ayHZ6xRKswCgFldZ@ashevche-desk.local>
+From: =?UTF-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
+Date: Wed, 16 Dec 2026 22:52:33 +0100
+X-Gm-Features: Aa3M54rV2Kw0WoowG5C7nSv17lwxfblF_teN1StrgLatj8xAoX6ZR-AxAw1y35M
+Message-ID: <CAHB2gtQqzKGZ_44mLNQLaKvLjJjnUO0bLt-mDeav__oyu4e9VA@mail.gmail.com>
+Subject: Re: [PATCH] spi: pxa2xx: Load idma64 before the platform driver
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Mark Brown <broonie@kernel.org>, Daniel Mack <daniel@zonque.org>, 
+	Haojian Zhuang <haojian.zhuang@gmail.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
+	linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_134707_401573_DE54B881 
-X-CRM114-Status: UNSURE (   9.30  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261216_135247_988118_3DB645B6 
+X-CRM114-Status: GOOD (  27.68  )
+X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,31 +121,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ronald,
+On Wed, Dec 16, 2026 at 1:23=E2=80=AFAM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Wed, Dec 16, 2026 at 12:22:27AM +0100, Christoph M=C3=BCllner wrote:
+> > On Intel LPSS, the DMA channels of the SPI controller come from idma64.
+> > If both drivers are modules, spi-pxa2xx-platform may probe the controll=
+er
+> > before idma64 is loaded. As it requests the DMA channels only when it
+> > probes, the controller then stays in PIO mode:
+> >
+> >   pxa2xx-spi pxa2xx-spi.5: no DMA channels available, using PIO
+> >
+> > This happens on every boot of a Huawei MateBook 16s (CREF-XX) with the
+> > Fedora kernel: spi-pxa2xx-platform is loaded from the initramfs, and
+> > idma64 about three seconds later from the root file system.
+> >
+> > In PIO mode the interrupt handler can't keep the Tx FIFO filled. On thi=
+s
+> > machine a loopback transfer takes about 4.5 us per byte at 5 MHz as wel=
+l
+> > as at 10 MHz, so at 10 MHz the clock is stopped for most of the time. W=
+ith
+> > DMA it takes 0.8 us per byte at 10 MHz, which is the time on the wire.
+> >
+> > The fingerprint reader of this laptop (Goodix GDIX51C0) needs the DMA
+> > mode: it drops the end of a reply that is read with pauses or at less
+> > than about 4 MHz.
+>
+> > intel-lpss has a soft dependency on idma64, but this has no effect if
+> > intel-lpss is built-in, as e.g. in the Fedora kernel. So other machines
+> > with an LPSS SPI controller are probably affected, too.
+> >
+> > Add idma64 to the soft dependencies of spi-pxa2xx-platform, so that it =
+is
+> > loaded first and gets added to the initramfs, too.
+>
+> Yeah, I saw something like this but on the platform with PCI enumerated S=
+PI.
+> So, what about moving these soft dependencies to the core module
+> drivers/spi/spi-pxa2xx.c?
 
-On 14/12/26 20:59, Ronald Claveau wrote:
-> The PWM controllers on the Amlogic S4 SoC have a system clock that
-> controls access to the controller, in addition to the two input
-> clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
-> this third clock too.
+Makes sense. I moved the line to spi-pxa2xx.c and tested it on the
+MateBook 16s: modules.softdep has "spi_pxa2xx_core pre: dw_dmac idma64",
+dracut picks up both modules, idma64 probes before the SPI controller
+and the "using PIO" message is gone.
 
-Tested on the Khadas VIM4 (T7), on next-20261215, without
-clk_ignore_unused.
-
-Without this series, the PWM A/B bus clock is switched off as unused at
-boot, the 32 kHz pwm-clock for the WiFi module (BCM43752 on SDIO) stops,
-and brcmfmac fails with "brcmf_sdio_htclk: HT Avail timeout". With it,
-the firmware loads, and WiFi scans, connects (WPA2) and gets an address.
-
-Tested-by: Lucas Tanure <tanure@linux.com>
+I'll send a v2 with that.
 
 Thanks,
-Lucas
+Christoph
+
+>
+>
+> --
+> With Best Regards,
+> Andy Shevchenko
+>
+>
 
