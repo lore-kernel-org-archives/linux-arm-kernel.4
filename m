@@ -2,145 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18202606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A8D606A6AD
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ri7rV5Lv;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VDLfBImP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jcx47/Ni;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmfLTQq/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TWD+4oqd6g9l2e7kariINVZ18M772L/tAmOyEyzSfWA=; b=ri7rV5LvKj+/p/AGK75SZ8bJD8
-	pDAqq2n3XUk2GAwPE6eM2tMmNasGGuyd04WHQDxB+msIX3jOYhQaQbrPl6MTzUlzIWN9ZwEf8ceG4
-	Ofd2GUlLNs68RAo4sq3J9MJnPov6/b4UMfS7H+j/Qqr2MLb6suwI0ost2pLidtgVLiv8NiGt1pUS5
-	0bVgljpOqK0axQ76+KRM4I4xxV2wBMVc24SpMNw62LBmkwTycGKf3LN2MwQn4NDyJreaVD7cc19dM
-	prRoqUO6Z451jwZqh3TZP1kDiUwtXJRRRmQhBtQFfXdiE3QhFYKDpN/7j91UOWGrL1mfKGlAMp/lK
-	1aQiDsvQ==;
+	bh=Sv2Oi0Xz3vp3KoAEXLcIx1HA9YBJR4LC6NpV+RP0sI0=; b=Jcx47/NiNBspTnkic0Lkpp6Kfi
+	DZ7671HzFBRt8Vpzb8F8x0pfyeoxy4pT35jU6Ui1UcXnFL6llVpYGwfnkAsfEYR49mEVruVj+DxlW
+	TCGQixum/F36FQroWrtzzq9B0i49T1fyN0Y7pRlThd1o5tHrXraV+Q61iQp9Llc3eSxpX6kXJ+aKM
+	mBJAkWszfUcxfbpu5Bd417ez+tfRxdXeII8U8GXKiN+2QJa8kaF/noWUEHbLfU80MDUdgMIuCuzwV
+	21CldxnsIMOeRfa7RFytcapjXXB6MKQNIem1fn7y7uEtjzWZHt4g4Y79JVHheg8V27oANqB1U7pLZ
+	4btJsiJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsRO-0000000EYTr-2wRp;
-	Wed, 16 Dec 2026 17:05:22 +0000
-Received: from mail-westus2azlp170120002.outbound.protection.outlook.com ([2a01:111:f403:c007::2] helo=MW6PR02CU001.outbound.protection.outlook.com)
+	id 1xdsRv-0000000EYbv-3wjY;
+	Wed, 16 Dec 2026 17:05:55 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsRM-0000000EYS7-0Epr
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 17:05:22 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rp5ZnJWGqDRGHnca3YH0K3xNhSZPlLBlbdWz7Q3YhOl2laINRBdX7tqOfrEGw/BQxd57PMMu9QEe14h46NBm51c3ypY/C/FbHJgS22NdHvyT8oLx+iRqY6poc5PZynhbeXomsCj0T/W1cth9Lve0Z1eFcy+XFg0zr7NCqTw4RFT4IHwVHL/hFBhRA3Dx6xM2v+LnymlbjAkPcYElDoc6j6ANpDVKY7YrNaJc2jrP2ukDVq7nmUrNkXC209Q4aXXSiSTd7NEVPlzjxpXx48HqlAaPmXEj2t1DHB2QNgJGwDVmJchNkvEy0c6+jNJR1xdGQKF7iorvLkgQtj7TrF15Zg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TWD+4oqd6g9l2e7kariINVZ18M772L/tAmOyEyzSfWA=;
- b=w4GDk1FcCQtaDbv+AAeZJJhQuf2zwdGymS2DlZjftqRv5ZvfW6aVLGdLn/MAkHGcDJuOJKJ3tQ248nmV3ebTLoZyzHwSvztFBQbVxqMp97DZlKM+jCLKzgbslr9bKKaCZgKmRHwAxTk335okm1WdDa/KrSlkML0jGHfQLTl0SxCEKmNOn0Cvt6BCsUvAVRe0QFn/2zIEH1TLW48JebjKJnKU/6zS04EulNYt0vSuchyYtWG8BvnBrNja17vhU7xH7AIiyV5qNOdj3pvFd5Z2ds/MaJyQcS5VNsItdJTZOh+HLANUsohLfEoqTXkLGqU6STdkSvg7XaUiKgXm7HnfzQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TWD+4oqd6g9l2e7kariINVZ18M772L/tAmOyEyzSfWA=;
- b=VDLfBImPzKZctxOQUhwTfupzi+aAYH2bBAhq1tSUOFklInFPfREQNb6KJjoGAEJJQM9MQ0d4b+5MX1WPlpmAE5edyEdVmS2Foq8FzZP+aEM44sTuKYTV54aVBK3tqI61mZwgWjQj5VEbVmnN4rPTcEpTaU+3qf3tHElZRJWDiho=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from IA0PR12MB8695.namprd12.prod.outlook.com (2603:10b6:208:485::8)
- by MW6PR12MB8999.namprd12.prod.outlook.com (2603:10b6:303:247::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 17:05:09 +0000
-Received: from IA0PR12MB8695.namprd12.prod.outlook.com
- ([fe80::5ac3:10c4:b749:65e4]) by IA0PR12MB8695.namprd12.prod.outlook.com
- ([fe80::5ac3:10c4:b749:65e4%6]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 17:05:09 +0000
-Message-ID: <284a6f95-c407-4cd8-a3f7-d9273d3fa8c7@amd.com>
-Date: Wed, 16 Dec 2026 09:05:05 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/4] remoteproc: amd_mbv_bram: Add RPMsg support
-To: Mathieu Poirier <mathieu.poirier@linaro.org>,
- Ben Levinsky <ben.levinsky@amd.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, michal.simek@amd.com, tanmay.shah@amd.com,
- linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261203175731.661503-1-ben.levinsky@amd.com>
- <20261203175731.661503-5-ben.levinsky@amd.com> <ayK_iFlVOtlyLf4P@p14s>
-Content-Language: en-US
-From: Ben Levinsky <blevinsk@amd.com>
-In-Reply-To: <ayK_iFlVOtlyLf4P@p14s>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0218.namprd04.prod.outlook.com
- (2603:10b6:303:87::13) To IA0PR12MB8695.namprd12.prod.outlook.com
- (2603:10b6:208:485::8)
+	id 1xdsRv-0000000EYaw-0ARd;
+	Wed, 16 Dec 2026 17:05:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AFFEA43F04;
+	Wed, 16 Dec 2026 17:05:54 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797440754;
+	b=XcCG9pLa0Pk2AeoNrJugQV16xmb1QfAfjZTPLok8ZaWh9GH0BIEWlNg8r4rXF9xSME+w
+	 xtfO7JkCGRD8UwuJOPNx4QL3M3FVl1OHLz3uj8J0qIJpmTsvV2hJWx38aMVYiZaFcGt4l
+	 yGwL3fqU4cwo8MiYr9Fw0ukI518fjKO8Z4R9JtMwu2DpIG7+JCNlnY7967pjXlKDkNzXt
+	 G4ig5+vtsWA6EeqQxIonA9m1YVE6u8N09y9Pm8kKFh6EiK6Uf20VV2wPmbFQi5EBLBby4
+	 qwBIRMgWoXrmNa9KWKDGETQmDLByT03uwAedKiovBi6mFKODtWd15YYCfB/VH3b+rdw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797440754;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Sv2Oi0Xz3vp3KoAEXLcIx1HA9YBJR4LC6NpV+RP0sI0=;
+	b=oZJUApL1bLpO8MWa5f3246OTDaYZGf0taN1UX5eDK2qvNPbjs041aTU7usX41UMzmBSB
+	 TjcmF3SK4wxRR/rZss47N9GnYMbu2O2V1mCG+/waRyqH33f0D+Lo2terFyS4EJQkEVfnq
+	 nPYaJ5iIsyvarLbARQw2akH/LWOSFc8OcO3hqoibtBrlT0OE8ijo2R/JifrTDdMPBEk0B
+	 3nN60KzPMnj56B3Ot3Z4QJjiEhfigRxFAiFpkRkjMdJ8tcnuzj2CFiUZCkuf82xWldJej
+	 qWI2HeFb1dzPQg2wWFa3TvwJHqTd8MmZjiasZJpfzaTKGr5ZANdZkXllqwlI69nSJsg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EBA111F01565;
+	Wed, 16 Dec 2026 17:05:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440754;
+	bh=Sv2Oi0Xz3vp3KoAEXLcIx1HA9YBJR4LC6NpV+RP0sI0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=YmfLTQq/MTdwerE0TC9fnVKCI7eCzqv0Oq6qpoVWQ7bvvQFODK9tnE//PSmrTtTxC
+	 KdLCwxGMPot9iPcpVtWR8TvUZOKpbRLlRJslQxsX2P3Qbzhqmqb9smx+VXeEpieN/J
+	 3eukGE9yXkYtajPNL7Yc4NWkntrWR52FHrphqfgHfQiu8ldVp2Xrad+tDp3ZTG8M4m
+	 8GyingWUBxj+5hLxztgcxjCinLtBnpO2wnhcS10ENRl1cC7S8PyUvyPF36GHSgp6pi
+	 Hz5Xlc4HyIBsUTL3yVVYsQMLz/RLZtu6ZWOQHNMw/4JDByMFOAWSmPwdjEW5Baf9RL
+	 eZHusR6/SZ8rw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 77FFD54820;
+	Wed, 16 Dec 2026 17:05:53 +0000 (UTC)
+From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 12:05:53 -0500
+Subject: [PATCH net-next v2 1/2] net: ethernet: mtk_eth_soc: enable the PPE
+ MIB cache
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8695:EE_|MW6PR12MB8999:EE_
-X-MS-Office365-Filtering-Correlation-Id: 318f823d-bd88-4c6d-b6a4-08df5b96bd5e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|4143699003|11063799006|261021135927099003|261022105027099003|261021123027099003|18002099003|22082099003|56012099006|261026140227099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: rrGtSTRC6t5MkGMo++4hHAq3v3ak0Lmea2R6eMEtlN+Fq5CgXDXPl+yo0amEFdw6NgUXk92XbLCAwn18BnFCyJrROLVW3tBO6V+S9pcrFC/VGIveZHrXaPh+5aVzqC0dtEOEwwrts3/X76UbIOJw1xvSBev53M34bgi4WCeuhRQp2O831n80/y4Y7bnHCbq8CrY/5uC6mwAns0F9HN1RNy3yaabdoqEaBM7nYVHXWUkgbhLqUOObeFv4UTVYWWd5BGw3ysCsowvo0IhIIBb1PouHOXI5UbmzV7O4YQMCRgDq1bepQl2NzPXDBJn2qHbBcTc71fvKMMQ5qZuZ0mgsL8mE85Jl5++taaSNnZZRGu7eYDUCKlDAgheHYOe7u4Ukck+ciaQOkWYgStONxVNnfHjpkpK3d1gw/t6H1FLs1LtN9VqQNFCswYC/8fm7SYOhfNBrLmy2wKLerIPNuOhxaC9V2BxfHQJnRXK3iKtPqEDEoMyOXuPrL0vD6serKY5ILoeg/rfEf+toeCGG6eDn0do5cTQUgTGS7O9R5NBOGD3WkBRybnAfe1CUI4+A9oKoFFr0tt/8r8G4i6Xujbi0Nsy4kOtX0eLAkVvmtfoVjmh/NhYW7LrxCkSQdDZwgy6ooWyfMnmUjr0ucRkvoGh7djPxLpfDCQ1C433P1EQTYLI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8695.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(4143699003)(11063799006)(261021135927099003)(261022105027099003)(261021123027099003)(18002099003)(22082099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SFFTdjFTZnpDMVF4RXU0TmRRcnVNOVBNeVJxZ1AxNDdVa1hQVmwxZlhkbFg1?=
- =?utf-8?B?WG5hT1JBaS9QWEJRNlg5UTRYM2loNkJhSXlJdGZtRTBHTmlER0NxQmQrTmZU?=
- =?utf-8?B?SEE1VXEyK1Bob2ticnFpb3FjMDFLL3JhcklVTTcyZmdGdGtyOHpJKysyRDQw?=
- =?utf-8?B?b0VadnlzZTlqaUVucmFsbEViRWc3TFhIc0JZV25JSFJlUDVYdlhWVDhhNGMx?=
- =?utf-8?B?RGtHRnNJQmplUnBNNWNKWGVGTTZPYVpXVW5WSkxZRUhVWkVFd21LbnpYTEdT?=
- =?utf-8?B?aWpnM21FVmJWUWlBSGE3dmNLRXU3cU1nWGFFbjRGUG1QcmVma3NDZjkwSzN6?=
- =?utf-8?B?R0pyRjhqM0UrRURVYVh6ZGU2K1czVWNSdUEyTnllellNQzNneGxjSnY1eVRj?=
- =?utf-8?B?ZHd2NEpublpoaTJrYWVwRDluR1Izc1F5RW5nUWVyVERrdHBpYUxONHRHejBK?=
- =?utf-8?B?bGY3ZW1oazBucjdIQzRycFlFQWtNdlBpbVR3UzRvRTdML2JETkpWcVlQanhC?=
- =?utf-8?B?TElydHR3YStmb05SY1lHQmR1VWdFeEM2VitsQ0JMZStsYnVUZ2Z1NHZJUjhp?=
- =?utf-8?B?eEdCdjNNYzgyL2FSQkluOWI4aWtoZmpJaWI5NHREVjczenFkQUY5MTBMQStx?=
- =?utf-8?B?Um5jaHY1NjhJMWhQWXZaekZiS2w3NDVRc09waThvSk52bHpUcXBXNzFPUks5?=
- =?utf-8?B?VndYTmZKQzVTTmtNTXlZTVRVTk9GdGdSbmdKUGl4THlHaXhYclJ4VDRuYTdG?=
- =?utf-8?B?WXJsc0ZDblR6MEJvNXVYWlRFaStidEhkUUYwM3Nib1J1L2dvLzZGUi9jOHB0?=
- =?utf-8?B?K0ZzVm9ROEMvZE8rdUVZdUNqWi9hS05tV3lSYjQvS0NDRjAzdm1RMWl0NjJV?=
- =?utf-8?B?cG54U2VHWklnYkdwMkQzd2JCK01GQS9EalZLRUtzNTF0UjNxUVc0dkhicDlk?=
- =?utf-8?B?L1hvYlZLbmYvTGlyNXg3dUU0MFRoakxLVGlBWkdOTlFJRGdjSkJOaHd0QW1m?=
- =?utf-8?B?b2FJTkNOeGpHd1lkS0QzY21FazV2YmlxRCsycVYwdkN4TDdHbkVqc204QlBj?=
- =?utf-8?B?TnZBOG9YMEN5RUtSWVZNazJEaVFEb1orYW00Ky80NXlucTZBOUQwVkU5VGpR?=
- =?utf-8?B?clFSM215NUhsNkYyZC9JL05SUTdTR2poMmlOalp3YkZSTUhEZTB1dkY0M3Va?=
- =?utf-8?B?dkNsemxDczRHdW0rUGJTZ2ZuWjA5YlFBWFZUdnJScSs0RGNGY0l0elVhcE15?=
- =?utf-8?B?bHNVUGt6Q0JhZ1ZhK1RCTytPdkNLR3FqOU1ubVdPWk1uckZid21aVnZUbGhk?=
- =?utf-8?B?b3VaTHVscUozekh2em9hNFJ0czdyN3QzbmFrUURXazcxa0xtekoxeEdGeHJJ?=
- =?utf-8?B?a3FqZDcrTjBUd3BocG5kT0d2M0w1S3hIczVJaktSS1JpREhWcTVRNHJxYjNw?=
- =?utf-8?B?RWxHS3JoRUJubjVJcVRJL0FJSlBLb0ZvL0JLN0NQRlAxcWFRR29ndHpvVTdH?=
- =?utf-8?B?VXRrakVtejYwaUJnRXp5T3NUQ2o1c0dOdy9MckFqSHEwL1F5blVua1l3ZCtC?=
- =?utf-8?B?dVZUeXMzYkJyL2N6c0ZmZnRoNmdWUGRTcjA1MTF4UTJpaUFRdVJVR1hTYld2?=
- =?utf-8?B?aEYzVlBJTmhObVB4SklERmJqc1ZUdGsrb0lnYy9TTXhHKzl5Tkk5T1phSnVF?=
- =?utf-8?B?V3ZITS9zQUNvVjQ4S2hKdkw1akZCMS81OGpITmxJdnNDYmpxN3pRaU5QaFJR?=
- =?utf-8?B?ZmRwYWV6VHVCYVY3T0dqbzVWSFhYTDFRYTJ4b2hsYWJWTUVTRFJ3QlFOY2xP?=
- =?utf-8?B?YWRCZ0tCemlRcDhDSUpaS0s1QWs0U0RDQU0vUm9sQ21vK3FSOVVJVkRKSTRM?=
- =?utf-8?B?MUNrS1Z5MUMrQjNWQkxBWUgya2ZyLzkwV2Z3LzN1SHhMSkl5L2FtVnZqT2dL?=
- =?utf-8?B?anNacFhGTHVFbHo2MkJSaGRlWUxYN3AyWSs0UEwzZ1hMK2xkZ1pMa0NMb0Yw?=
- =?utf-8?B?anpvcDFZemE1WTdHRnZjOTJDTWZ6Q0YrNDZQMERrcjcwRVc1cGpaOGl4T2JW?=
- =?utf-8?B?cHp3YkJkbCtjRFNCdkJMck5ZL2dFNUhQdHNCYUtzWlpUT1FQVGY2U3NYenU5?=
- =?utf-8?B?OVdpcEd5MkNxOHM1QXVheUR5OGFVLy9SVnE0NDIvdVgxRGlTN3h1Y3ZNU3ZU?=
- =?utf-8?B?amNXdUh3VWFXbG9PUk9KKzkxd1oxbWx0Ti9ZUCtzdU1lT3BMT0ZMUFVwWjV2?=
- =?utf-8?B?bi9KWHhoaWxlY012ZWU5djh3QTdpZlBhVXJJek5QNktSbW4waUlMWnpQM2s1?=
- =?utf-8?B?ZWRuSE05NWRCeGpMSzFGL1dtM0F0YUNpZW9DL2t4Z01CNTBCZzYvZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 318f823d-bd88-4c6d-b6a4-08df5b96bd5e
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8695.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 17:05:09.3079
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M1DloOUC5sbK1AXNmvGEproL0Lp3ghJ8GBifmk0kZiJ1FSHneHgc6JDG9RvzZThaUuxsbVIbl4YqZNZtNCVUNA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8999
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_090520_142459_8DB4C919 
-X-CRM114-Status: GOOD (  17.17  )
-X-Spam-Score: -3.4 (---)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-mtk-ppe-mib-counting-v2-1-9c013ce46845@gmail.com>
+References: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+In-Reply-To: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Daniel Golle <daniel@makrotopia.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Brien Oberstein <coderbri@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440752; l=4329;
+ i=coderbri@gmail.com; h=from:subject:message-id;
+ bh=pZRYQkmLFiwP5kQKhJD1dVx+YpT4dO+5yw2SnVTOYeY=;
+ b=jYGdfxeURcUvUALPt97/hvUO7YYCLZJeVH+w8yBE4V9EeQKiR4h5lTdxmliAQT1WpCycWRzbx
+ QngM7VCSOr0AFyj3+beoad1Bl3F2k8TnBnagxm5aSAYkOFE0DZE1oLW
+X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
+ pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
+X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
+ auth_id=1844
+X-Original-From: Brien Oberstein <coderbri@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -150,96 +113,106 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: coderbri@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mathieu,
+From: Brien Oberstein <coderbri@gmail.com>
 
-Thanks for your review
+mtk_ppe_start() means to enable the MIB counter cache, but it passes
+MTK_PPE_MIB_CFG_RD_CLR, bit 1 of MIB_CFG, as the value to set in
+MIB_CACHE_CTL under the mask of bit 0, its enable bit. The update clears
+the enable bit, and bit 1 does not stay set, so the cache has been off
+on every SoC with flow accounting since accounting was added.
 
-On 12/16/26 8:42 AM, Mathieu Poirier wrote:
-> On Thu, Dec 03, 2026 at 09:57:31AM -0800, Ben Levinsky wrote:
-...
->> +	  RPMsg communication additionally needs the mailbox controller
->> +	  referenced by the mboxes property, such as AMD_PL_MAILBOX, and
->> +	  RPMSG_VIRTIO.
->> +
-> 
-> Please remove.  
+With the cache off, each packet the PPE forwards takes about 150 ns
+longer. On MT7986, a UDP flow routed through the PPE and timed with the
+receiving NIC's hardware timestamps took a median 34.262 us with the
+cache off and 34.109 us with it on, and every percentile from p10 to p99
+moved by 125 to 300 ns. The forwarding rate (tested up to 0.7 Mpps) did
+not change, and a flow's packet count stayed exact with the cache on.
 
-I'll drop the added Kconfig help paragraph in v5.
+Set MTK_PPE_MIB_CACHE_CTL_EN, as intended. MediaTek's own SDK driver
+sets bit 0 of this register on every SoC where it counts flows, and
+those include every SoC this driver sets up a PPE with accounting for:
+MT7622, MT7981, MT7986 and MT7988.
 
-> 
-...
->>  
->> @@ -31,13 +36,266 @@
->>   * @dev: device pointer
->>   * @reset: GPIO descriptor for reset control (active-low)
->>   * @clk: processor clock
->> + * @rproc: remote processor instance
->> + * @tx_client: mailbox client used for virtqueue kicks
->> + * @rx_client: mailbox client used for remote notifications
->> + * @tx_chan: transmit mailbox channel
->> + * @rx_chan: receive mailbox channel
->> + * @notify_msgs: persistent mailbox payload storage indexed by notify ID
->> + * @pending_notify_ids: notifications awaiting process-context dispatch
->> + * @rx_work: work item that dispatches received virtqueue notifications
->>   */
->>  struct amd_bram_rproc {
->>  	struct device *dev;
->>  	struct gpio_desc *reset;
->>  	struct clk *clk;
->> +	struct rproc *rproc;
->> +	struct mbox_client tx_client;
->> +	struct mbox_client rx_client;
-> 
-> Any specific reason to use two mbox_client rather than a single one for both
-> tx_chan and rx_chan?  I don't see one.
-> 
-> I will continue reviewing your work tomorrow.
-> 
-> Thanks,
-> Mathieu
+With the cache running, mtk_ppe_stop() has to turn it off, as it does
+the entry cache. Otherwise counts still held in the cache outlive the
+stop, mtk_ppe_start() sets the enable bit again over a cache that is
+still running, and on unbind the cache stays on over a counter table
+that is then freed. Switched off at run time, MIB_CACHE_CTL reads 0x6,
+bit 2 (MTK_PPE_MIB_CACHE_CTL_FLUSH) set by the hardware, and then 0:
+the cache writes itself back as it turns off. The write-back finishes
+only while the PPE is enabled: turned off after MTK_PPE_GLO_CFG_EN is
+cleared, the cache stays at 0x6 and the wait times out. So once the
+PPE is idle, and before it is disabled, clear the enable bit and wait
+for bit 2 to clear, and the counts reach the table before anything
+can free it. MediaTek's SDK driver never turns this cache off.
 
-  I used separate clients to attach the receive callback only to the RX
-  channel. The controller delivers receive notifications through the RX
-  channel, so one client is sufficient. I'll use a single mbox_client
-  and keep the two channel handles.
+The bug was found by an AI coding assistant (Claude) comparing this
+driver with MediaTek's SDK driver. It was confirmed by reading the
+register back with a loadable module: MIB_CACHE_CTL read 0 on both of
+MT7986's PPEs. The latency above was measured by setting and clearing
+bit 0 at run time from the same module. With this patch applied,
+MIB_CACHE_CTL reads 0x3 on both PPEs (bit 1 is set by the hardware while
+the cache runs).
 
-  Thanks,
-  Ben
+Tested on MT7986 with OpenWrt's 6.12 kernel, with other fixes to this
+driver. The disable in mtk_ppe_stop() ran when every frame engine
+interface was taken down and brought back up, which stops and starts
+the PPEs with no reset between: MIB_CACHE_CTL read 0 on both PPEs while
+down, with no timeout, and 0x3 again after. It read 0x3 again after an
+FE reset too. Build-tested on net-next (arm64, W=1, no new
+warnings). No kernel selftest covers this hardware. The patch and
+this message were written with Claude.
 
-> 
->> +	struct mbox_chan *tx_chan;
->> +	struct mbox_chan *rx_chan;
->> +	struct zynqmp_ipi_message *notify_msgs[256];
->> +	DECLARE_BITMAP(pending_notify_ids, 256);
->> +	struct work_struct rx_work;
->>  };
->>  
->> +static void amd_bram_rproc_rx_work(struct work_struct *work)
->> +{
->> +	struct amd_bram_rproc *priv =
->> +		container_of(work, struct amd_bram_rproc, rx_work);
->> +	unsigned long notifyid;
->> +
->> +	for_each_set_bit(notifyid, priv->pending_notify_ids,
->> +			 ARRAY_SIZE(priv->notify_msgs)) {
->> +		clear_bit(notifyid, priv->pending_notify_ids);
->> +		if (rproc_vq_interrupt(priv->rproc, notifyid) == IRQ_NONE)
->> +			dev_dbg(priv->dev, "no virtqueue for notifyid %lu\n",
->> +				notifyid);
->> +	}
->> +}
->> +
+Fixes: 3fbe4d8c0e53 ("net: ethernet: mtk_eth_soc: ppe: add support for flow accounting")
+Signed-off-by: Brien Oberstein <coderbri@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_ppe.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+index 244522cb93d1..0601be5a8997 100644
+--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+@@ -1098,7 +1098,7 @@ void mtk_ppe_start(struct mtk_ppe *ppe)
+ 		ppe_m32(ppe, MTK_PPE_MIB_CFG, MTK_PPE_MIB_CFG_RD_CLR,
+ 			MTK_PPE_MIB_CFG_RD_CLR);
+ 		ppe_m32(ppe, MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CACHE_CTL_EN,
+-			MTK_PPE_MIB_CFG_RD_CLR);
++			MTK_PPE_MIB_CACHE_CTL_EN);
+ 	}
+ }
  
+@@ -1131,6 +1131,17 @@ int mtk_ppe_stop(struct mtk_ppe *ppe)
+ 	if (mtk_ppe_wait_busy(ppe))
+ 		return -ETIMEDOUT;
+ 
++	if (ppe->accounting) {
++		/* the counter cache writes its counts back to the table as it
++		 * turns off, and finishes only while the PPE is enabled
++		 */
++		ppe_clear(ppe, MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CACHE_CTL_EN);
++		if (readl_poll_timeout(ppe->base + MTK_PPE_MIB_CACHE_CTL, val,
++				       !(val & MTK_PPE_MIB_CACHE_CTL_FLUSH),
++				       20, MTK_PPE_WAIT_TIMEOUT_US))
++			dev_err(ppe->dev, "PPE MIB cache flush timed out");
++	}
++
+ 	/* disable offload engine */
+ 	ppe_clear(ppe, MTK_PPE_GLO_CFG, MTK_PPE_GLO_CFG_EN);
+ 	ppe_w32(ppe, MTK_PPE_FLOW_CFG, 0);
+
+-- 
+2.53.0
 
 
 
