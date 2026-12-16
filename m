@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDF5606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:40:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48509606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:41:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e/Pm1a7g;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpkxW/me
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BMYd22Xu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJaqlA7z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VHsLTIeZexubb5I2YUP9sK2kOfuoccyfSpY1SAnjt/A=; b=e/Pm1a7gLhDOrg
-	tRZAFry73J73kyhn+sfvh2f5l1V8HsAZwuWdvQgU9je+V4tHHT5gvg0RHLtBO4Qy841ZkRxDv89eK
-	hmwh9skX88U7BPjYxUdbMtwSHLdBOIonHmqDCL3sRpFeqpO8MyRtvf+5qEXe7BOLW0fBMMTcTKLG6
-	lmhzIOeDY0TjdcrdBG4R0JYQ0n74Jb2yXaVjVCedAMhHYJ+SjE4LzNS/A/Z2PXVv7/d4meSwkmfow
-	41OhEuhafiWJwLDWiCV2DJeLHbbmCAqQ8pyPCKiWnP9ZSLgc8W4srOTkLsNRxfDJazUcHzbDH8qbY
-	lzOBCZsRgVIqP6/r6E6A==;
+	List-Owner; bh=huEssHtkFTTBYIhOPLmOb/3+lORTnB9fmBDuszd0SUA=; b=BMYd22Xu7C3//R
+	8JP8n+BtosJi+0DZ2X+Lllz6O4KDn0h5BfI1/aN4MEBiuSHGiryssSCdC+gKKfQSoB7+3zf/w9BDw
+	/okS3M2dqQvCsTJCOzCOrFAr7pp0yWAvsRBNp1SK2YNBl8tBrUenywnvur7ZqhmEovPvaOselTJU3
+	jxr+QMEj2J/xhLUURnWFQxG2mo9YtqiKgZPGRNPYPZw2YOuH4wiamuELx8Ws6Rq/8W6a08pRAYN4O
+	xC4KXwzH38/+32ClF+Zpsp+2Xiz5Uoe4qD8lQCEJgnda0b4HO9+zGwwv/1jRLv4EA75musllaBd6w
+	G4ar2mpf3uFzOPYh+apg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhkq-0000000CZj4-1yjk;
-	Wed, 16 Dec 2026 05:40:44 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdhl4-0000000CZpJ-3j3n;
+	Wed, 16 Dec 2026 05:40:59 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhkp-0000000CZif-1AaN
+	id 1xdhl3-0000000CZof-1KS6
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 05:40:43 +0000
+	Wed, 16 Dec 2026 05:40:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AD56860F7C;
+	by sea.source.kernel.org (Postfix) with ESMTP id 12D7E41595;
+	Wed, 16 Dec 2026 05:40:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB2F1F00936;
 	Wed, 16 Dec 2026 05:40:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B92E1F01562;
-	Wed, 16 Dec 2026 05:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399642;
-	bh=VHsLTIeZexubb5I2YUP9sK2kOfuoccyfSpY1SAnjt/A=;
+	s=k20260515; t=1797399657;
+	bh=huEssHtkFTTBYIhOPLmOb/3+lORTnB9fmBDuszd0SUA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EpkxW/meMcNXtc+yygs59z8//kvv3395zBjLM/Ikglb+ppOWtsFRhIY//IOZLhYws
-	 lwgYZ/vB8029udZ7lhq8DRNmza98eNUGhkUJjlTAZQElZcNITTY7a4+FcXsT/BqWJV
-	 H4rLDHIW12hk35NmH9YzBbxwmje3h+l/671CqfTaIyM3bxK50LbVXQn0YFTNULVhLK
-	 +l3/kuv0rrF+K+I6w7iHF2kRTDxXwLg14OAaoU1QNgDA83sZZFFkgwVbdmDCEc9UHZ
-	 UD0Uzr3cOyIMa69lij5XXrrI/CNUZY8jawHdP3++EXB5wkT3myUFkixo78y+mQjm/8
-	 RIP9xOIETxEJw==
+	b=DJaqlA7ztMyDaAThxQg3uNei9r4KnwwRZlh4GCoJQr16X0nFfHJGYVMHKlZ5uxSDc
+	 nHalTNXoUS4dBc+Z0qURTMJFgv2tdsFUealjn3LGmStp/h1fXnXCh0tYaIwgKHQ70U
+	 mwXy02kixe2B6/O7THTK4jQBxFTzkuFlxPLGqEYsDtVRtvHcmaJ1xXN/hFRBz+N7l1
+	 SmmbV165MGhEtaHrgyCcIq8e7k7OoplqURjgVPX5g4LhbRttcx0WKn8B+jPIPIU9Od
+	 62E6bE46Rs3jv69uQEdf8YmOHZYyleYsn9zrhnGIdF3rFFdCA1IaVTYTzVEZpxjI3w
+	 IrGiv9XP8Poxw==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -87,9 +87,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 09/37] x86/mm: Clear memory after successful decryption transitions
-Date: Wed, 16 Dec 2026 11:07:39 +0530
-Message-ID: <20261216053807.127524-10-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 10/37] mm: Document zeroing by set_memory_decrypted() and update the fallback
+Date: Wed, 16 Dec 2026 11:07:40 +0530
+Message-ID: <20261216053807.127524-11-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -109,51 +109,53 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Clear the final mapping after __set_memory_enc_dec() succeeds.
-Conversion may change the contents, so zeroing must follow the
-successful transition. This applies to the common x86 wrapper, including
-when no encryption change is needed.
+The architecture implementations now clear memory during successful
+private-to-shared transitions. Make the no-encryption generic fallback
+clear the supplied range too.
 
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Andy Lutomirski <luto@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ include/linux/set_memory.h | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index 2aea3c72dd75..17379586093e 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+index 27c32fbabfec..43ab0d62b87e 100644
+--- a/include/linux/set_memory.h
++++ b/include/linux/set_memory.h
+@@ -5,6 +5,10 @@
+ #ifndef _LINUX_SET_MEMORY_H_
+ #define _LINUX_SET_MEMORY_H_
  
- int set_memory_decrypted(unsigned long addr, int numpages)
++#include <linux/string.h>
++
++#include <asm/page.h>
++
+ /**
+  * DOC: Kernel page table permissions
+  *
+@@ -21,7 +25,8 @@
+  *
+  * When an architecture does not implement these APIs they succeed without
+  * doing anything, so a return value of 0 does not mean that the permissions
+- * were actually changed.
++ * were actually changed. set_memory_decrypted() also clears the range,
++ * including when no encryption change is needed.
+  *
+  * Callers that depend on the permissions being applied must ensure that the
+  * architecture supports the required operation for the target addresses. The
+@@ -186,6 +191,7 @@ static inline int set_memory_encrypted(unsigned long addr, int numpages)
+ 
+ static inline int set_memory_decrypted(unsigned long addr, int numpages)
  {
--	return __set_memory_enc_dec(addr, numpages, false);
-+	int ret = __set_memory_enc_dec(addr, numpages, false);
-+
-+	/*
-+	 * Firmware may scrub pages with nonzero values during private-to-shared
-+	 * conversion. Clear the final shared mapping after the transition so
-+	 * that callers receive zeroed memory.
-+	 */
-+	if (!ret)
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-+
-+	return ret;
++	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(set_memory_decrypted);
- 
+ #endif /* CONFIG_ARCH_HAS_MEM_ENCRYPT */
 -- 
 2.43.0
 
