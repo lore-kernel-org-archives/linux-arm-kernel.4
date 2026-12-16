@@ -2,82 +2,160 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BA2606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 15:15:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257BA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 15:32:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CrROvG34;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFg9JO5u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4RD1tujw;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X/sl9cew;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U0upNa9W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=QRTzZ4q/nBKdeKs5/wd4t1WVelWK3W0K2Py785V4/pA=; b=CrROvG34bmoydwqxv8Rp3+qKv5
-	OaofRA17fIPN8lIBggs3oH0pACQtqv0eiqZ3RSIzUtMegTf9SZW8eN01Hf8xyV4p+d7kXNYXO+F2/
-	pz2VCGAitZ7WvJfy+X9XBKNrvbZLrDA7Viqly/J2VJOBB9I8mS9JfR++vjMDffHm0+vnvSLmkHKgB
-	IFT6pd7osnAWvv69scg2KtjaesMFBAelbNMbDHBkX+kldMpaeW1r/s4kzLrenAVYLtAo+HeR3j8KF
-	gw8gL4SP49Ydrgp6je6cqSb1kaNlLXh/BE7BwzDbIH8GEgSr5Q254LlFS5h4PISW7barDWxjpq1HL
-	nwbgsn0A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=uhdorp9dieefMNTnifaBFp8SECmV2enEk8elxGjh7GU=; b=4RD1tujwg0DyQ3
+	FltVr4c5/y2YoB+AFYqbIF35KvnAMDMdxjaKyWygv3Ks9nQ9jC8KQrBQIsheCIor1o/TQ/7T48erf
+	sGtYJum2E2mDyNRDX3w4ayhZmlJCDZcF2WRKNhwfEFoXVb9nGpfeKMDzjfiWdiqAUNExfmHMOjo0h
+	KkuOhOcS2CzvNwcytizAnvYZ/wLPtNIfBZGvyNY6kbWXl39YD0WOeftumKckGv3vzUu6Jdr+IkOvk
+	+Nm//x3F2IaF8QNMYtvxBE227IiNVP6EuCPT8RJCxIjekEMBNFW/BhH6esdJGe6aBsjrv7AkFVKls
+	lRW2GofTuHENQngJHxKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdqj0-0000000EA7T-06XL;
-	Wed, 16 Dec 2026 15:15:26 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdqzH-0000000EBbL-1BkY;
+	Wed, 16 Dec 2026 15:32:15 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdqiy-0000000EA7F-1ais
+	id 1xdqzE-0000000EBaL-2bN3
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 15:15:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0C62E43E2F;
-	Wed, 16 Dec 2026 15:15:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08D5C1F00936;
-	Wed, 16 Dec 2026 15:15:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434123;
-	bh=QRTzZ4q/nBKdeKs5/wd4t1WVelWK3W0K2Py785V4/pA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AFg9JO5ud0mfx2698ObQBcaX/7qt/NwtflJxQM6KqGmM5/L8vHUvOkq21ocIKk/Sw
-	 91tQSSxxHQnY7/xff59OWSZdX7UqEsXloRGsCTwI6jzTRi3nR6Lv/LRcNWyAtYs/HV
-	 Dg5qY7pGe6WwhPCrjyMMdGwr6oz2y7482ZkW/EqnQ9mEFVHFesy/gUmCljNvvZSdq6
-	 pJRpKzoK4wBaZ4amXjGFRzj6isvhaWbf1YdQhae5oi8AWeT+WVmbOkKntki++tWszK
-	 2pgfr0gTUu1PFCxGI3F3Z5jQIeIQVcT7iUqvp3aBKjD9bMXu0XWt/+gMcidO3dHDRj
-	 jvXKLBgqVBQPg==
-Date: Wed, 16 Dec 2026 15:15:16 +0000
-From: Lee Jones <lee@kernel.org>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>,
-	Andrew Bresticker <abrestic@chromium.org>,
-	Andrew Davis <afd@ti.com>,
-	Ezequiel Garcia <ezequiel.garcia@imgtec.com>,
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
-	Grant Erickson <marathon96@gmail.com>, imx@lists.linux.dev,
-	Joachim Eastwood <manabian@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-pwm@vger.kernel.org,
-	Lokesh Vutla <lokeshvutla@ti.com>,
-	Naidu Tellapati <naidu.tellapati@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	NeilBrown <neil@brown.name>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Sai Masarapu <Sai.Masarapu@imgtec.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
-	Xiubo Li <Li.Xiubo@freescale.com>
-Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
-Message-ID: <20261216151516.GS87716@kernel.org>
-References: <20261210201114.3564859-1-lee@kernel.org>
- <ayJ_Nt2-GykWCyDI@monoceros>
+	Wed, 16 Dec 2026 15:32:13 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb6283380538
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 15:32:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	uhdorp9dieefMNTnifaBFp8SECmV2enEk8elxGjh7GU=; b=X/sl9cew6o+4USjT
+	vEU16SDV2Nxlw/WMpMfbEjLfqNzYVhbMqrMrpKs3uJBodCRlw5F0wYMECnD753D6
+	02SvcB5akXFIninftt8EnQUOuQL61Oe39TWDvFf/edLUilcOjb9a29nMqna2QSZN
+	Awp9ZlRE0/B/EbIGaelH5j0+3MvRstn+mVXpw/vMxjOizRKzc0HHuaSTir/mGbl0
+	INYsQIOGaZq0q27r7nfkA+8fnBwIbBfyEdsy5EoYKWzI3y6dsujA2RD8HPcG2uo3
+	u9DOGPek4uwWQFQYS+OCnjUlEkRZ03+e4OKybQT7YTm4yGFLIWOlSfa68nW7SdVR
+	CDXE8A==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9a9sa5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 15:32:08 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e1b177df04so1501211b3a.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 07:32:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797435128; cv=none;
+        d=google.com; s=arc-20260327;
+        b=g0PKGuKHL1kAv8HcJTXsZ2cVfPx/3Jgq2QYTeGXEyB5oyFx0EzOPvJ4nQeQUkzj71R
+         DtrCJPKJw6BRO4JZ8ls9iFQ3jXMq+MojXC+4qFGUjycaa4zhCbuDtUEaY969IDiuZInu
+         woMCaznMGCze5QtV8OuKXb6jmnkx/w8MYYrLQdBCo+v1jmg92OThfvp7hM/Q26Neij3H
+         zLG579D3ebmBRy2BTaaUVPDlRgBkxJ+hjz9sQvKHc55LN/L0XwEbmUakwZHFAN1BU1xx
+         4wafcKBntu424yDMAPNhUqFxiK2F6rc4nys+MfH/gp0pAW8IA8j1sP38uwDeYo4v8OUN
+         8Amw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uhdorp9dieefMNTnifaBFp8SECmV2enEk8elxGjh7GU=;
+        fh=n5n5NOpJkTE89gtY0QOzbteCa0OXTTXclXwy/suLBxg=;
+        b=T5sqYVnwcQlr1dCJkpQBCFY1lMC+/29i6WTPiYXMHuA37kamBUFfLeakFHS64cs0Hz
+         VGWW68Z+sMpmaFp0Jsoacin8qqXW+WUC5VHa+sdC8MvBbS1DbvCplDjunF69h7OZi0AT
+         Q8lLC3lrdevUlbigw9DJM2ePRPSYTZpTPMdcHJqHfqFVqeX5jOrevOPmCL2S9siUZJPW
+         VVQNBf7x5NKxsi9SBcaks5uZsU4Lj+tQTP49TltinBbz/w9Oys7ezG0sN9112228GRpg
+         NKBeSmhu/nVZ46Kq25MUlKMXm3UCLEqwKevmUX24trWRxqJqT5tmkhoMp3E/1YYOEcM7
+         wqfA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797435128; x=1798039928; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uhdorp9dieefMNTnifaBFp8SECmV2enEk8elxGjh7GU=;
+        b=U0upNa9WiHuNNSO8tZRK3rmtYHTIQExwKTWiXVNfwzs4Vy+u17pyDu+N06vvIuQVyi
+         k8J+aBoYsHR5RcuN8FMyYXPdGekusYWGde4ZQstzOoJkhgjM6HA+XKUmE7hAjO3dAgiJ
+         9rSIYMGCOPVqpddphupcGKOBHfoUGdvRMh5vq2tzR9uBEgliF0nCmsLd36HK0tnuaRuN
+         YMsRIy/h6IraiSLstO8UZ9NOcOUG+G3JiQy9RHgBDw5FtfByJ/V3Dy8w+TSnsncQcT64
+         4phqWo3Anl+D0E5M54ny5a0ZBITHFqT9SXJlI/fBsviaYdmxVibKUK6xk7qlHX0YY7/0
+         z2eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797435128; x=1798039928;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uhdorp9dieefMNTnifaBFp8SECmV2enEk8elxGjh7GU=;
+        b=JRzAb1juMyPJXmz51QxfX0bDztPos9pWUQk1pTyYs1SQ38VRXbvxA/qJ87E20XPrM3
+         Q74PQ+OS5Xhw5UOqEthrea1hLtK9xHfYj8Izddy0KGo/TudIZoCQ3ssh7Q0WNfruiamx
+         KSm6WMpxM5tvXk8aPLafprD7ERxeuN/JMPiWkPOin/VbKlmhQ7wNdD0GRDKswEMeSLa4
+         t1e+xpXAN+9fmrlvLFaKxE1pBGZ2CoSd8Z5OB3jw0fnMmBaC2lAA/HVBb7kxDLWMv34/
+         BMiNqrZzBT2KeEtDJJ8sk6K785NWuHgsgKLaBtz2kQzWSnlPBi5qrPSHR08Q+Y4zN4eo
+         PBrg==
+X-Forwarded-Encrypted: i=1; AL+hErHUV7eNvTNJPKdDtMENRVYQb0UQg6lSsGgbercs5KG0WV/u5YPAy0fHmE19QdRSbf38RCAjMx8XLuDYag4hfXMb@lists.infradead.org
+X-Gm-Message-State: AB4q+uHziFXJ4VeMRqfJgmBivjfi13l6rf9rDGyLHtlE8Sm6BCvTAWPC
+	KtPUDXxF9hgZzUPSaD/G+h1m53fI7sJ+qeM4m+KBTuOGrh/je9uQQ8bw4b0JZDadk6BzGzx+Sjw
+	mWFk5RuMA2hPnMJhwlMtYMIJX5rvrrkmeDCvixpzX2Rk3+UfbWzR0oE23Q2/osPeLT0NuHs9WFQ
+	U2WegjNnIHI5t77jucDVKx887Cs6NVEOlXsCL+hjTDj8Jld6S9GKrK
+X-Gm-Gg: AZFdTZehjhbfyfEesNbCLMyghzq+1nAKavInN9ZTPPqnj8s5MRFEryxl0BNUSkG2leS
+	B//3eE5K1eiuemiPFG7g5PUM1D3R00R3q5F4oxYowRfckIaaaNN3TfYFs0KG+4TNdfPE1fillSc
+	B7TeN59X9k5wmeL0E+xlCih6xL4D9NE6XQOMUeM8kt3MAsE95UAan3q5Hk6X0opTPxMO7n
+X-Received: by 2002:a17:903:98d:b0:2f0:21d5:7cc0 with SMTP id d9443c01a7336-2f51f23cff3mr25083065ad.41.1797435127888;
+        Wed, 16 Dec 2026 07:32:07 -0800 (PST)
+X-Received: by 2002:a17:903:98d:b0:2f0:21d5:7cc0 with SMTP id
+ d9443c01a7336-2f51f23cff3mr25082665ad.41.1797435127382; Wed, 16 Dec 2026
+ 07:32:07 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayJ_Nt2-GykWCyDI@monoceros>
+References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 16:31:55 +0100
+X-Gm-Features: Aa3M54oNUyuHPAwsOPY7eygA1I4_fzuMCvzyFgQh5vxzs-HKhkmfX4wSQWjDmOM
+Message-ID: <CAPx+jO8w4cBoG8Unu4fBZi-HZ14t+2gD1PpWc2hbP0yX5pjqmw@mail.gmail.com>
+Subject: Re: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
+To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        driver-core@lists.linux.dev
+Cc: Geert Uytterhoeven <geert@kernel.org>, Brian Masney <bmasney@redhat.com>,
+        linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b22aef8 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8 a=OQqmx2codgoiUXTpA70A:9
+ a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-ORIG-GUID: N_C8JEF3QIJNazQlq-3jiEvCCW7_uwkd
+X-Proofpoint-GUID: N_C8JEF3QIJNazQlq-3jiEvCCW7_uwkd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MSBTYWx0ZWRfX3JdtdqXJZ/WM
+ EMz8yUaOOIlBFJ7UuHqGlvni/C5OWWur5oBXOudwcP2nf64f9sKfAcXNEcVSXRmeZYuDalMXAZu
+ zGnFH7QyAzOEcftUgp9IqlpIqcEASgo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MSBTYWx0ZWRfXxrg7UqD9kHO8
+ fqBz/8N3DnxqOH2Av9p1Mj1vPs0nGLCEKZWh6TEHQCd2HzfmQENkS1d7h2S0t3j3/6T5WxvHayP
+ GR4ObEgRkLcFpEY2HMny67UA0xD/sXxCdUwBB96vZEC2bCR2kJrciZYNvmsCm2nka9zcrVG4kPK
+ P40UgoyKfCfnlrgWyYhjiN6fwpJnuNfs+m6+qWiWBSLBWEED40JuuNdUUHL4EOfmJ1Zisa66GI7
+ iRzXb67IbsiSyd6V7SC6gyzfpEwUfiDyGz99K90iGlfqWQxBRlg0JnpKVM0kwqBbqKU0qNQjNUu
+ +xt/xIcNsoq3qeXiHYV8bKq/NllBBQqVx1iXrPg/cOM5WhGdCLMdQldIMMn4ehBBgkKABTolXdT
+ b8TwiIYEy0rN69nP7tQt17UbmLrA4o3TbXTuEaISai91HZ26PwA83t5x3MwI3GwZBkKdSJcgwCI
+ 0WKUb2dLrS13EShLZuw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
+ suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160061
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_073212_663012_755412B6 
+X-CRM114-Status: GOOD (  18.00  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,31 +166,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026, Uwe Kleine-König wrote:
+On Wed, Dec 9, 2026 at 2:25=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qualcom=
+m.com> wrote:
+>
+> While working on fine grained sync_state support for genpd I stumbled ove=
+r a
+> couple of related problems around how the driver core manages the devices=
+ and
+> the corresponding lists for sync_state. This series addresses there probl=
+ems.
+>
+> More details are available in the commit messages.
+>
+> Kind regards
+> Ulf Hansson
+>
+>
+> Ulf Hansson (2):
+>   driver core: Fix race between sync_list flush and driver cleanup
+>   driver core: Fix use-after-free for devs in the deferred_sync list
+>
+>  drivers/base/core.c | 16 +++++++++++++++-
+>  1 file changed, 15 insertions(+), 1 deletion(-)
+>
+> --
+> 2.43.0
 
-> Hello,
-> 
-> On Thu, Dec 10, 2026 at 08:10:42PM +0000, Lee Jones wrote:
-> > Lee Jones (5):
-> >   pwm: mxs: Return early when disabling and fix error-path clock leak
-> >   pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
-> >   pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
-> >   pwm: tiehrpwm: Enable runtime PM before registering PWM chip
-> >   pwm: img: Unregister PWM chip before disabling runtime PM and clocks
-> 
-> Applied patches #1-#4. #5 has feedback by Sashiko which (I think)
-> contains a valid concern. As noted separately I dropped the stable tag
-> on two of the patches, please disagree in reply to there if applicable.
+Danilo, would it be possible to pick this for v7.5? There is no need
+to queue this for fixes for v7.4 in my opinion.
 
-No problem from me.  Thanks.
+Sashiko suggested updating the fixes tag to 26e77708fdc2 ("driver
+core: Allow device link operations inside sync_state()"). Feel free to
+do that when/if applying.
 
--- 
-Lee Jones
+Kind regards
+Uffe
 
