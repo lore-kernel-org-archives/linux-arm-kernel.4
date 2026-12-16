@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C63F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0F4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:39:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=27UaVz9B;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jllW6wt1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IN97U80G;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR8KOH9d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6X/sqK7BgDLv+vqJNQXcdDfMAkyAbs+N39t97C4Xbsc=; b=27UaVz9BGvXjSP
-	kVAk+LW4MW7rMGpRAFF2j5y2L5WUpWiaiBtA5Uhl4VeGH9quMVq2r93R+Y5V1OM7LR5BZW4OF8PEf
-	AqqVHDgyZ6TPQ3D+RMgD6irsDzoEh9Asi60qJdNTWv8HGNreK+TBOVnl7y0L8RrTzRoUGkXMksb0l
-	7eTYrlsvAlI8uTubqRtOr6vgE9ZsTCfYOwmBUPAypHMKebo7jjKK2A3wloEoEEvacS3nLzq1fCK1i
-	vyOnUkU7x/wLuTt6B2OOV4ZR6DK/KBWa6HEuBDUqUb33kUhp4OCYvNLzz6UvKEnzASDHfMLEsGiR/
-	Mjzx3zjr5TWO7FdOUssw==;
+	List-Owner; bh=FlkQyuR4+McvuxWLS5Lp5NlWtzDB1aXeUnjIH9C+kwc=; b=IN97U80G9Et9C3
+	VF7lfb5RY7aHI/wPM3Oq4sVOqEHf9i6CJisJOS4nkuAN2GO/W/RHmpruy3AKrIsQfIF2FC5ncArg3
+	vxkkmWSp4t5m0hm36X7ZNxn0KnBEMKRPdq25NEH537pb/6jipvydMC7d2Hdmu24VF+NSzbzvcUuNI
+	BpzFtK+LxXu79wSe9h0VsF23lpadkeSvDF7BcBSJnH3578UPaXDOnQFc5RJU1NOGphqd3ZPw70N8t
+	IiWgTUx6TffoDWXPOddPN2YOTpVlRywm+rgGwxTsCeS6Y8XLJeL5zcD355t4FezsOsxFF0kVQwRS9
+	3eMN+XMZsTrO0UC2/2XA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhje-0000000CZ7Z-2ktR;
-	Wed, 16 Dec 2026 05:39:30 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdhjt-0000000CZFV-3b4A;
+	Wed, 16 Dec 2026 05:39:45 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhjd-0000000CZ70-3oAO
+	id 1xdhjs-0000000CZEw-1bFa
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 05:39:30 +0000
+	Wed, 16 Dec 2026 05:39:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2D6A060A54;
+	by tor.source.kernel.org (Postfix) with ESMTP id CA9D66137F;
+	Wed, 16 Dec 2026 05:39:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90741F00936;
 	Wed, 16 Dec 2026 05:39:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E021F00936;
-	Wed, 16 Dec 2026 05:39:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399568;
-	bh=6X/sqK7BgDLv+vqJNQXcdDfMAkyAbs+N39t97C4Xbsc=;
+	s=k20260515; t=1797399583;
+	bh=FlkQyuR4+McvuxWLS5Lp5NlWtzDB1aXeUnjIH9C+kwc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jllW6wt18ogzvCT2/X67K9Y2/QuealhR0NEMiKXV0FrISm8K0ySxm46l1QFpAJ+1+
-	 ALzCsYW6eBvkaleOktV1Hx/PXgpgaNZTlkGBYJNhcdLBfd0JquaLujb8LJNpefEZqv
-	 XtZOpiO8pTfV8c+GChKnXGSqInNDdQGP3xpNNbCIR3eaGmVq225NngFmFylNxQqCaY
-	 DJjtpPFQVghKAu8Z6vFJ1R8fULnHT+l6S8J2whniJFXY6pvDT1WYskPWjbArvyLtC5
-	 Z37waDwJ6bAxKByw7l1fcasuj1kIHMIv52Boime6sEqydvfzLbr4rtfyQJye3eTswL
-	 g7lXTNoHMfl2g==
+	b=MR8KOH9d3lfRkPEi03UEBNlto0u+Pt+QkfIiRCKaH9djlq89qKW60sm0OH+5FN9WF
+	 Xh6rRG5C5laL1ZL0A0hMaopKGG9Xe2trNxS9wWro54/Wy6ZYc5zJwrgMAcVt5ngzip
+	 h28gCNpM3AjY4aI/m9Fgpimy4c3kpN9itwf/Alz2sCna7uORbU0Z8s3LWcuvJuQSnq
+	 YQgbX3ys+Mvz+tkUhBJ3bF4WBdRlIWRUhCJsOVUNI849S+XGhz1jMUmZWBJprqOj9K
+	 Dr+DQnEwXgR5xbbVeqf+wdoSC9opBzE8fFEB39DlhdF67SN1nVPZ7Uw4rcaI/bsP8y
+	 rwh6eh9EF/pEQ==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -87,9 +87,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
-Date: Wed, 16 Dec 2026 11:07:34 +0530
-Message-ID: <20261216053807.127524-5-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 05/37] powerpc/pseries: Clear memory after making it shared
+Date: Wed, 16 Dec 2026 11:07:35 +0530
+Message-ID: <20261216053807.127524-6-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -114,48 +114,51 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The comment in share() warns that sharing operates on whole pages and
-can expose unintended data to the hypervisor. Memory whose previous
-contents must remain private therefore needs to be cleared before
-uv_set_shared() makes it accessible to the host.
+Clear the final shared mapping after uv_share_page(). Firmware may scrub
+memory with nonzero values during conversion, so clearing before sharing
+would not guarantee a zeroed result. Also clear the range when memory
+encryption is inactive.
 
-The common CoCo allocator masks __GFP_ZERO because a private-to-shared
-transition may modify memory contents, and currently clears the
-allocation after sharing. On s390, that ordering could expose previous
-contents before the clear.
-
-Clear the range in set_memory_decrypted() before calling
-uv_set_shared(). This also establishes the zeroing guarantee that
-subsequent patches will use to remove redundant caller-side clears.
-
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/s390/mm/init.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/powerpc/platforms/pseries/svm.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-index be7e009e7b59..fdacd9380286 100644
---- a/arch/s390/mm/init.c
-+++ b/arch/s390/mm/init.c
-@@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
- int set_memory_decrypted(unsigned long vaddr, int numpages)
+diff --git a/arch/powerpc/platforms/pseries/svm.c b/arch/powerpc/platforms/pseries/svm.c
+index 7a403dbd35ee..0970f1fb76d7 100644
+--- a/arch/powerpc/platforms/pseries/svm.c
++++ b/arch/powerpc/platforms/pseries/svm.c
+@@ -9,6 +9,7 @@
+ #include <linux/mm.h>
+ #include <linux/memblock.h>
+ #include <linux/mem_encrypt.h>
++#include <linux/string.h>
+ #include <linux/cc_platform.h>
+ #include <asm/machdep.h>
+ #include <asm/svm.h>
+@@ -53,13 +54,17 @@ int set_memory_encrypted(unsigned long addr, int numpages)
+ 
+ int set_memory_decrypted(unsigned long addr, int numpages)
  {
- 	int i;
-+
+-	if (!cc_platform_has(CC_ATTR_MEM_ENCRYPT))
+-		return 0;
+-
+ 	if (!PAGE_ALIGNED(addr))
+ 		return -EINVAL;
+ 
+-	uv_share_page(PHYS_PFN(__pa(addr)), numpages);
++	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT))
++		uv_share_page(PHYS_PFN(__pa(addr)), numpages);
 +	/*
-+	 * uv_set_shared() exposes existing contents to the host; see the data
-+	 * leakage warning in share() in asm/uv.h. Clear private data first.
++	 * Firmware may scrub pages with nonzero values during
++	 * private-to-shared conversion. Clear the final shared mapping
++	 * after the transition so that callers receive zeroed memory.
 +	 */
-+	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
-+
- 	/* make specified pages shared (swiotlb, dma_alloca) */
- 	for (i = 0; i < numpages; ++i) {
- 		uv_set_shared(virt_to_phys((void *)vaddr));
++	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+ 
+ 	return 0;
+ }
 -- 
 2.43.0
 
