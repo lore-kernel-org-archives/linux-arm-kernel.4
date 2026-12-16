@@ -2,67 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1068606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 14:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50320606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 14:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u9+pnv6Y;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikdwkgws
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=az4ql6wc;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=efFR0oc2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=u6I4AIjjn4nocUVQ6CTGh6FKUI1dhT/wjtO/fVLmhFI=; b=u9+pnv6Yj4ChQcH6QOwNjSH0pk
-	/P7W8+/iWhWkDodeF8rTZ9dztkQCxCi3wtsYfNLtzwAlYmmTz9osl3y+st2GjIlO1xmWWvcVtEe0M
-	rzHHmu+libZ1cddeEPFR8kk3TXL+YN+u5xWOApuhRzJZhaUwoNCOO0IiihfhLOdaYA9m+1qsQEJ6r
-	MmpRKSa0j2LplonYE60Qv0D24pllVFmTslXcy8lFy2Tdv3upeLbDVLlleGo8IWUTNv7pqdxO6s+Ta
-	GQEa1wOP17tdh1P+Dl48xzvaS19qRJwRkN+10PVfnJzM8YBiAllZUfLFodoh3LDEpyYW8vIUWcoP+
-	VWYLSGog==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=njTIMqn5+wV4k8+z9IrqmYxfRAZuYHm3v6vQiRdmMAc=; b=az4ql6wcDoKIgA
+	JW3E6ekiv4SaHK43XsfwT+UD6QLzYWsdaknCHMMa1qVwWoF2hYkiS6dHMtF0EYQiFYYYz5a9aXbWB
+	gK9bfLOuqQZa6Y7G3g4z379lN5pdwtAcDIuiVG80DdeCi7NWagIIa2fqpdyjCnahfaUV3Mxbu2SjB
+	Osl1HH5PwviTwATlVsPeAOlSh+JRQljEZi1Tk549Zo8r+CT4Z7xJ7JCveQesHThqsX4uwjRDhFVWI
+	A13ChRszMpYtduxiUQWl3v0z1l+Pkh/XpR4QfZ+whwblB56qMp112ho3lLH1m207KB2sNSJVn0nu9
+	evEws7KYE0jRx6mpE6Mw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdq81-0000000E2zi-1dFs;
-	Wed, 16 Dec 2026 14:37:13 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdqCd-0000000E3Zi-2cp8;
+	Wed, 16 Dec 2026 14:41:59 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdq80-0000000E2zP-02Tx
+	id 1xdqCN-0000000E3Xh-1j93
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 14:37:12 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 7D59F43E6C;
-	Wed, 16 Dec 2026 14:37:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 868D91F0156A;
-	Wed, 16 Dec 2026 14:37:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431831;
-	bh=u6I4AIjjn4nocUVQ6CTGh6FKUI1dhT/wjtO/fVLmhFI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ikdwkgwsdIsUuZTW8ydz3b98ildmTv99RVnNcgA2vaf+PuYgJX3iggZgE8oyshqMr
-	 jncZgITVFH3F3xK17bgZSV3ZfYiQ7cKkz/c/3ABJDBaOGk6VRK2lUIG6t93MIdieaA
-	 j0Ppt55Jln/tMeUsyC/CQAZzjQTnsz0KShQwiDdoRquIqRPJmGqVE7XeSzPs4v2Brz
-	 6PVUlm4imilUPiQRPoiUye199U61fslyffxREhzILWwK2562rMhNf7LXFHIKs7tAVZ
-	 msAInKifGUDbPyS2fiSF1N1BS2MxmS5gVP6pIdAY8g+jUGgmUdtAT7RZNtk2qdXEJl
-	 a5UQf+VyA7PMg==
-Date: Wed, 16 Dec 2026 15:37:07 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Linus Walleij <linusw@kernel.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, James Clark <jjc@jclark.com>, Will Deacon <will@kernel.org>, 
-	Thorsten Leemhuis <regressions@leemhuis.info>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	"open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building
- the onboard USB hub
-Message-ID: <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
-References: <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
- <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
+	Wed, 16 Dec 2026 14:41:56 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 50A4AC07290;
+	Wed, 16 Dec 2026 14:41:58 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2BBC260887;
+	Wed, 16 Dec 2026 14:41:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 368C4103C1EF7;
+	Wed, 16 Dec 2026 15:41:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797432100; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=njTIMqn5+wV4k8+z9IrqmYxfRAZuYHm3v6vQiRdmMAc=;
+	b=efFR0oc26Kv4fHDd+ltHVR2ziIWHXW5+snQmVuQG+G/PH1II2TvNACtYz5w42WqJMyGfZj
+	8vGvdQ3mxjEV3nCMUYkxW+Wp1Ggd5ADFNc//FWsk87/l0lerLzdM7KWC+P5fAZ/LhsZxsW
+	/lQzdXSLuqLcxk8KuSNQVd+CQKlvmJGGN2Qm9z9bKm58OBqhBzY7+eaR06x4nxX5xdZuDJ
+	NTA8ec3bx+IyBIcbgJu+LeY2nCb60fEe+AWPJ4DYgYXju71LwjO9z/kVT9K5TfUlK/Mp+0
+	i1HIdqjOk1FvQa16TGarDuzeWtFxvGemZjE+8AbduIMDs1bNlQANBGWF7Gu4Vg==
+Message-ID: <8e43b00f-9390-4db6-b753-82b9f19c0ef3@bootlin.com>
+Date: Wed, 16 Dec 2026 15:41:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 2/3] net: stmmac: selftests: program the RX
+ filter synchronously
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev
+References: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
+ <20261215-stmmac-rxc-clock-fix-p0-v3-2-1abd8c0394ad@oss.qualcomm.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261215-stmmac-rxc-clock-fix-p0-v3-2-1abd8c0394ad@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_064151_155555_E8D68239 
+X-CRM114-Status: GOOD (  19.32  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,80 +85,142 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 02:34:28PM +0100, Arnd Bergmann wrote:
-> On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
-> > ---
-> > FWIW this could work as the alternative to reverting "arm64: enable
-> > HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
-> > sailed...
-> 
-> Right, I'm about to send the pull request for that, but I agree
-> we should fix it properly for the merge window and go back to
-> having it enabled unconditionally.
-> 
-> > --- a/drivers/gpio/Kconfig
-> > +++ b/drivers/gpio/Kconfig
-> > @@ -2224,6 +2224,7 @@ config GPIO_SIM
-> > 
-> >  config GPIO_SHARED_PROXY
-> >  	tristate "Proxy driver for non-exclusive GPIOs"
-> > +	default y if USB_ONBOARD_DEV
-> >  	default m
-> 
-> I see that this only changes the default, but still leaves =m
-> as a valid option regardless of GPIO_SHARED_PROXY.
-> 
-> What I have not been able to figure out yet is what exactly
-> happens with USB_ONBOARD_DEV=m GPIO_SHARED_PROXY=m, does
-> that end up working through deferred probe?
-> 
-> If it does, then I think this version would be more reliable:
-> 
-> diff --git a/drivers/usb/misc/Kconfig b/drivers/usb/misc/Kconfig
-> index 91b62acb537b..ec817a1f7beb 100644
-> --- a/drivers/usb/misc/Kconfig
-> +++ b/drivers/usb/misc/Kconfig
-> @@ -335,6 +335,7 @@ config BRCM_USB_PINMAP
->  config USB_ONBOARD_DEV
->  	tristate "Onboard USB device support"
->  	depends on OF
-> +	select GPIO_SHARED_PROXY if GPIO_SHARED
+Hi,
 
-I think you meant "if HAVE_SHARED_GPIOS"? In any case: I prefer the
-version below.
+On 12/15/26 11:46, Lorenzo Bianconi wrote:
+> After the switch to ndo_set_rx_mode_async(), the rx-mode update triggered
+> by dev_{uc,mc}_{add,del}() is deferred to the netdev work, which runs
+> under RTNL. The selftests run with RTNL held (ethtool -t), so the
+> deferred update cannot run before the loopback checks: the MAC filter
+> tests (hfilt, pfilt, mcfilt and ucfilt) time out, and an address removed
+> in a test cleanup stays in the hardware filter for the following tests.
+> The flowctrl test is not affected, since dev_set_promiscuity() already
+> programs the filter synchronously.
+> 
+> Make stmmac_set_rx_mode() non-static and call it after each address list
+> change, so the hardware filter is up to date before the loopback checks
+> and before the next test runs. RTNL is already held by the ethtool core,
+> as stmmac_set_rx_mode() requires. The rx-mode update queued by the core
+> still runs once RTNL is released and reprograms the same filter, which
+> is harmless.
+> 
+> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
->  	help
->  	  Say Y here if you want to support discrete onboard USB devices
->  	  that don't require an additional control bus for initialization,
+All clear \o/
+
+https://minimaxwell.github.io/stmmac-ci/series.html#s-bfebc659555d-stmmac-selftests
+
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+Maxime
+
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac.h           | 1 +
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c      | 2 +-
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c | 8 ++++++++
+>  3 files changed, 10 insertions(+), 1 deletion(-)
 > 
-> Or for the same effect but avoiding the select: 
-> 
-> diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-> index 55e4280029d8..894349fd3286 100644
-> --- a/drivers/gpio/Kconfig
-> +++ b/drivers/gpio/Kconfig
-> @@ -2172,7 +2172,8 @@ config GPIO_SIM
->  	  driver.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> index db5d144adbc9..d682c5dc3d83 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> @@ -425,6 +425,7 @@ int stmmac_get_phy_intf_sel(phy_interface_t interface);
+>  int stmmac_resume(struct device *dev);
+>  int stmmac_suspend(struct device *dev);
+>  void stmmac_dvr_remove(struct device *dev);
+> +void stmmac_set_rx_mode(struct net_device *dev);
+>  int stmmac_dvr_probe(struct device *device,
+>  		     struct plat_stmmacenet_data *plat_dat,
+>  		     struct stmmac_resources *res);
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 10ad63211c1e..38d34d6d47d8 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -6341,7 +6341,7 @@ static int stmmac_set_rx_mode_async(struct net_device *dev,
+>  	return 0;
+>  }
 >  
->  config GPIO_SHARED_PROXY
-> -	tristate "Proxy driver for non-exclusive GPIOs"
-> +	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
-> +	default y if USB_ONBOARD_DEV=y
->  	default m
->  	depends on GPIO_SHARED || COMPILE_TEST
->  	select AUXILIARY_BUS
+> -static void stmmac_set_rx_mode(struct net_device *dev)
+> +void stmmac_set_rx_mode(struct net_device *dev)
+>  {
+>  	struct stmmac_priv *priv = netdev_priv(dev);
+>  
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> index df696e2c1528..4e07752ea9e2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> @@ -621,6 +621,7 @@ static int stmmac_test_hfilt(struct stmmac_priv *priv)
+>  	if (ret)
+>  		return ret;
+>  
+> +	stmmac_set_rx_mode(priv->dev);
+>  	attr.dst = gd_addr;
+>  
+>  	/* Shall receive packet */
+> @@ -636,6 +637,7 @@ static int stmmac_test_hfilt(struct stmmac_priv *priv)
+>  
+>  cleanup:
+>  	dev_mc_del(priv->dev, gd_addr);
+> +	stmmac_set_rx_mode(priv->dev);
+>  	return ret;
+>  }
+>  
+> @@ -665,6 +667,7 @@ static int stmmac_test_pfilt(struct stmmac_priv *priv)
+>  	if (ret)
+>  		return ret;
+>  
+> +	stmmac_set_rx_mode(priv->dev);
+>  	attr.dst = gd_addr;
+>  
+>  	/* Shall receive packet */
+> @@ -680,6 +683,7 @@ static int stmmac_test_pfilt(struct stmmac_priv *priv)
+>  
+>  cleanup:
+>  	dev_uc_del(priv->dev, gd_addr);
+> +	stmmac_set_rx_mode(priv->dev);
+>  	return ret;
+>  }
+>  
+> @@ -711,6 +715,7 @@ static int stmmac_test_mcfilt(struct stmmac_priv *priv)
+>  	if (ret)
+>  		return ret;
+>  
+> +	stmmac_set_rx_mode(priv->dev);
+>  	attr.dst = uc_addr;
+>  
+>  	/* Shall receive packet */
+> @@ -726,6 +731,7 @@ static int stmmac_test_mcfilt(struct stmmac_priv *priv)
+>  
+>  cleanup:
+>  	dev_uc_del(priv->dev, uc_addr);
+> +	stmmac_set_rx_mode(priv->dev);
+>  	return ret;
+>  }
+>  
+> @@ -757,6 +763,7 @@ static int stmmac_test_ucfilt(struct stmmac_priv *priv)
+>  	if (ret)
+>  		return ret;
+>  
+> +	stmmac_set_rx_mode(priv->dev);
+>  	attr.dst = mc_addr;
+>  
+>  	/* Shall receive packet */
+> @@ -772,6 +779,7 @@ static int stmmac_test_ucfilt(struct stmmac_priv *priv)
+>  
+>  cleanup:
+>  	dev_mc_del(priv->dev, mc_addr);
+> +	stmmac_set_rx_mode(priv->dev);
+>  	return ret;
+>  }
+>  
 > 
->      Arnd
 
-Yes, this looks better. Do you want to send a patch since this is your
-idea?
-
-Bart
 
