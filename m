@@ -2,96 +2,166 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54820606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:36:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C702D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ToSApRED;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QmbSbF9r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dZnqSGgF;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ap3/hfBg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KfzSlgdXL2/sVUYnYk2XY1WB4VEInadjNrgA3nyvNEI=; b=ToSApREDw+WuuQ3Aq4Gt2LBURW
-	DptaEJGCW3SzAYF/kxH2tfa5cwNWEg18pqCme6V7EnguNXN4uTWNOfQZnFsCFqzCW87kdpTm7cf+6
-	LtYs5bUX62PmWO0oq7Yxc8duL3n6hGK2qy5aIh8UYX+QWlNBcDSIlrR1LjBc0m7+FlSx5WK46qAk+
-	bQ2J6FVXtxvojxCkHewICaOceUWMdTbFO4iKzr9RsM7ydCEXppgo+vTPuw/kmzaaPDL9wfGkyiScT
-	Kdb+FmnwWxJFftwKZmE6Kb+MdWwN8AK2QXglPCPxD2kb2g2yzmUjyOjHZQ5X2E7SAIDn623iS8nCp
-	2XQFeJQg==;
+	bh=4wWqeX1EIz0c92gFxgG9/0lEIvt7wZf/wNIxSIBZ5yw=; b=dZnqSGgFJFT18owZCYjwEZGXth
+	aAjG6Fd1Gd22ktaLv2KNGkFDpIhe1YrUCQKnR/z1vmQHN8ozr4kyttQ/1z9Z3+rwiafsrOslP6P7P
+	MyfqMdeMnfRb3FAAEb0n2S6Ma6FuGjr4FwhPTbGMG1O3kPfXkUgHix/mFkPuCgese1JPKHNC8aWSg
+	WQBHn80LgGsEixvqy2vB9kqUHjAQ1hVLK+Evhk1NmSUoIaU08eszE9r/SoXWHmwtjVNwVO2CmYagT
+	AiyPAvB9r/d6BMqU50obrUAH2WOTIBaSxgQBcECgTolsL76JqScFCXdAASxPW4bdpdMj24abmBaSO
+	or+Mp4yw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhdo-0000000CW2v-3SLh;
-	Wed, 16 Dec 2026 05:33:29 +0000
-Received: from mail-oi1-x248.google.com ([2607:f8b0:4864:20::248])
+	id 1xdhhH-0000000CYSb-0jU5;
+	Wed, 16 Dec 2026 05:37:03 +0000
+Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhdN-0000000CVNX-1uMj
+	id 1xdhhD-0000000CYRl-1lfB
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 05:33:14 +0000
-Received: by mail-oi1-x248.google.com with SMTP id 5614622812f47-4c734afb8deso1692409b6e.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 21:33:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797399180; x=1798003980; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KfzSlgdXL2/sVUYnYk2XY1WB4VEInadjNrgA3nyvNEI=;
-        b=QmbSbF9rU7CKhhGqOm8AtFY2fWeP3GmUkoAs+ihkM4ARx3bVzRvlXE+e+vIF4AykUN
-         eMa/WH9NS9tG/u5piBj/D7nNbE1peT3S00zhzPunN4kUK2zh9OG9crfFZyE8IGF4Xwdj
-         ZcdNpMOqjIU2XkLXe4k/CELBRmp8HbhxKga0BZwVvVhm9l5cwCCx4+gqfQ9z53NdNT2o
-         EtbmITb+5+3xIzEihHJU23YRKILBUXT+43A5HYArXwZU7Wsh85Sv9H5Ls4lyQGDx6PiK
-         uuug01p6q83AkNMKCr2XZ0hNYOe6JNcNyZ+rJoDlVnQvXl3Uaj6Hz/r0VGIS39e2A19B
-         x37w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797399180; x=1798003980;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KfzSlgdXL2/sVUYnYk2XY1WB4VEInadjNrgA3nyvNEI=;
-        b=RbDVV52d2bLwonKOfyb18fQASfIAfR2ceQRSJ82Agd8xNkimTTlgmU1gyLW54I6Abv
-         zUbavyBSBayppowf04ofPJxaBgGM1XEFEXeN/J4BsY7xrLtECohBr2irthyA90cnM/w9
-         e55o9SkKC+WageV9IaNveQPRKZCBMeO7izhT9tgLfhInU70P9GvgcQG34I8uZbjWQ746
-         rjrabMW89GsDzCMnLeCHnTO4R7pQMzl96/Aql8lkalPD/OFWZuy7xkZEviO8NmgSDfcb
-         QsSxRKQvh1j8qzPd/tBVuJh4cw4kaX8Jk3B2w9c/zMWP3tmbQsqqbNm5sbbAMQN4BdpL
-         SQ5w==
-X-Forwarded-Encrypted: i=1; AL+hErGBGEq95Wc1CTOjkHWQSUnhaVoPo5tUsdQQpTM3txWZ9QBouLSndKftr/O2vYO2D9KEJJ79pBRQph+MnQRTVBGm@lists.infradead.org
-X-Gm-Message-State: AB4q+uEhOE6PA8zEvMKREvleD53gB9Tlmu748oQkZPDHAsdTBauJfuVd
-	B+8Q/pWAWnzyfutZnabn4qe46Qc1OfGAJE8Z3E8OaDnjl2f3q53ybWW694E5tzOjkCe/GJZfMfk
-	ILNWUMEEMbw==
-X-Received: from oibjk9.prod.google.com ([2002:a05:6808:1dc9:b0:56d:7b0c:945f])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:6415:b0:4f4:73a9:f853
- with SMTP id 5614622812f47-582422f0fbbmr1066531b6e.1.1797399179428; Tue, 15
- Dec 2026 21:32:59 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:32:23 -0800
-In-Reply-To: <20261216053228.145757-1-irogers@google.com>
+	Wed, 16 Dec 2026 05:37:01 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KUvo/AaKTqYzLzcaSHJsgMyoOsR77LRh1Uv/dCwH2NfxT1k0jN+vIzoWFvWUQzQrfSaylch/IVN4hipKMHATE5HbWXFZxTqePtaiE+dNKzIRQvO2B6rrgmBmikqKkb50yukAdwotcmLJOPsaZADfpv1WH61kJifo7NXY80MHw35l4QGJuGSAKfr0NUijDbPNSk+3Ft9C4iurCdA3npeF6Sy5pUswSDhjOKW7r8k0ST1zkOvQn3k28+RdY8OobQ5L1OM1R+2YQYQd0mf9B9crP8c/XM7IbXPiIIVMc4rA/U4VmSOdmtdAeX0P8ZJxXzCns2ANllt/O164rAHS+pED1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4wWqeX1EIz0c92gFxgG9/0lEIvt7wZf/wNIxSIBZ5yw=;
+ b=ROTy0T6OwozrLFu0vFy/jczxlyHp2CGaoHFC0Qe8e/8wfuoDBvsa9jJcbjjR9AuvfEwY1CrH13tjzUTshZ9vxLFDdtFws2bvw+25jexkL8SBkF6i/tvIUpoNZID3nux7fhwNgR84gBdFrZ61Aa9vQWOmmWAdcXsfkBXpzBlvS9jdI4pPYkJ/+c4/AStXh/rPZH75J2kOzs5XOy9urFzODkqbn6WZVdriAnFOmi7+GA85MJPx8TLmiTJ30cLMo0pC5cU4OcjPeEKJIvH96k1NiQtDnVfWTgvC2CNcRJ9Lb6shpDuPZgSnO+PBoAUiEgl8ob0SALpDuyx1CDWNV+gNRg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4wWqeX1EIz0c92gFxgG9/0lEIvt7wZf/wNIxSIBZ5yw=;
+ b=ap3/hfBgcbXgBeMEmYcCVsPYq7tjc0WerbaQBNVEhPx7ucNjO9C6mLg6SKHHRCVy0It+JHxX8uRmE7Ib3NaueQMzk8zbuzS+0iqAL0c+84VCaV1vQJXOYHBzJgOQVo1f+S2IMicMzqyJjWovUH37dG27sCXRVUGFpcV1h5RPdeU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by DS7PR12MB5839.namprd12.prod.outlook.com
+ (2603:10b6:8:7a::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 05:36:54 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 05:36:54 +0000
+Message-ID: <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+Date: Wed, 16 Dec 2026 16:36:42 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
+ sharing granule
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY6PR01CA0042.ausprd01.prod.outlook.com
+ (2603:10c6:10:e9::11) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261216053228.145757-1-irogers@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216053228.145757-12-irogers@google.com>
-Subject: [RFC PATCH v5 11/16] s390: unwind_user: Support Minimal DWARF CFI
- user unwinding
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
-	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
-	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
-	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
-	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com, 
-	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org, arnd@arndb.de, 
-	linux-arch@vger.kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org, 
-	acme@kernel.org, namhyung@kernel.org, linux-perf-users@vger.kernel.org, 
-	wnliu@google.com, dylanbhatch@google.com, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DS7PR12MB5839:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5a877d7e-410d-47b3-b433-08df5b36978e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|10067099003|261102123227099003|261009223027099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261022075727099003|261026140227099003|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: aa5Vppa4r9ZIyo1VvydGrpduY52K3SSM+zjnU2tp8iw9HeRoAtgvIXJ4R5O9lD8QXhQ6ufvNUC8p1RDYZ4UQHbHEIDZdbQT7eo5riBY/F8Ompw1soJsQ7VqvqmmEjbyaIwRnzNinuqVzExM5Q6A3s1rHDw5UP+CWeJoSgvjDMn9hm9omqRWXcvRqz6whcq0giW1rvzmMlD89tivZJjrTrEa+bxp1ET2usFQKhb9zxMMwM2QYOlSzoJh4Bgd7fjf8V3Rze37CLg6UXzMYYicNZ/OTE5x0oF+7DG/t71OwzHbmuRjQyKx27CRE/qS7LRi3MGkaXf8+3L7n/iJ4oyy4XHRbyvNOShz0Xb1Y82ctMiuCmgPBSQ97griunBa4h7b/HsEtk199KVyb0SBYUgh8kd25vNkTvXUJMZxv4F8hB9ktLlMlUvaawsfEepkis+vBYqJQ2+PCnHaL4OLLWPz5DivFSS8NBBcE/UEq/DBV5IHiVHhFuO51U51a2AWI7yfGb6aSb5ATUzohxrJDoUej3V9nnpgWFNAWti9+nqGHsw9hLu2bBCtmhYb2NcDAdMXPeOKRSmXM0t4HBc2MeCCaA0y9tXwQf8TyEzb/lc9N4ibIvjZmG9g4xEyJcRGkwBza
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261009223027099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261022075727099003)(261026140227099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TTRJV0pZTyswSEZmc1htWk5rRVR6UzZCUTNvUGk3NjlkbW1CaGN3YnRDSjBN?=
+ =?utf-8?B?MG1OQXpXakVCaXh1ZnNSSWRsQ0dNRStabm5XNmpsYzV5TTlscnZXMFFmZkxn?=
+ =?utf-8?B?d2RmeVkxSUEzUkl1bzZuOVFQN2NKNm1PeUpneFVQaTBOa2M0Z1ZoWURlNEhh?=
+ =?utf-8?B?d0VMUTQxdGNZY2ZjaVp6NG5ubXNXRjlKaGhFMGhpYlpCaGErUE9qUFNUa1ZB?=
+ =?utf-8?B?NmF2QmR1M3NuY3Vuc05zOUFWcHkwdCtRU25MWTcwQnR1ZndMUjNEbi9TOHR3?=
+ =?utf-8?B?MkdxLzhtdWFiWEdFMk04cWpQSzVhb3dpRUxuanV2d1VSYzB3M3dJbzhQTStn?=
+ =?utf-8?B?SmdSeHpkREtxd3pCZjgzR2JXK0hLaWY5d1NkaVZPRW9QdStCU0FLZ0o1dGVy?=
+ =?utf-8?B?OUhMbGRHK1g5OHhLcFdmZk9hT0JWdVpuOExoVmhpUXRYRmw5UEx2SlhSZXNl?=
+ =?utf-8?B?Z2ZkU21ia28zTE85dnRVaGhSZnhoTVhrMzZwcEdobmxFb3FkSXZlSFBMN1ly?=
+ =?utf-8?B?VmJvRCt4MDIybldrRjBMeHc3V0RBMEo4bjQrVHZmemI4YU9yMllwR0JCdndW?=
+ =?utf-8?B?d1BMV0VlUXNKU1dqYlFVR096VzlCSlY5anZQNWJ5TnluREVMTlZKeEhzaStt?=
+ =?utf-8?B?dDNWVVcvOTdrZ0NVTWxFcXkvNExIRHo5RHRtamxjUnVtZVJVbW9SQ1N6STd5?=
+ =?utf-8?B?aGp4YzAxZVFScG1LZkdZT1h0RU5hS0dkTGR5bUIvZ2NNYWxqdDBTRnVRWW8w?=
+ =?utf-8?B?K0wxOHk1RmQ4OUtxaEhvTUkvc0N2LzNTaWkwMEEyK3l0OG9KS1VMN3JpMFpN?=
+ =?utf-8?B?WHNNUXlsT2RYSmFxd1M3UGFLdkdBUFdrUEFkZWptdG9UWmM0QWgrdW1tZ0Nh?=
+ =?utf-8?B?RTVJUGcvMVA1cGRiYU1YbStXN2tUdDhCaFl5RTI0QlRUcEMwZ1pPemw5a0x4?=
+ =?utf-8?B?K2E1U3lnNS9lTjRIem1KdDRROE85WWhhci9tTFlXT1BrSUVvR1BmVHAzTTNM?=
+ =?utf-8?B?eXczQXQ2eDhYZXQ3YmRVeUdmTlFTNXB4ZWJIVVJlTlJPSW5vd0pab1dRVjRu?=
+ =?utf-8?B?b0xmNUJVM1FObnZyTWJWMXVQL24vU3BoYXZZR1MwM0dIV0wzNU9USWZyTHFm?=
+ =?utf-8?B?UnhWMG1zZ0dXdWNWZkhPZ2N0ODg1TjNycjNaS0NHRUUxdlZRRmlVdTNKczBL?=
+ =?utf-8?B?MERGSGwyN2UxOXltdml1b2h5WmcyZTJQRW5LZTV2RU95YjVXaXBWMC9mOSsy?=
+ =?utf-8?B?Mm5qanNuUG8ya2xvSXBpWnlXZkZ4OGF1SkRDQ0pTZDV2UDF2NzBta0JiRmxl?=
+ =?utf-8?B?eFg4V0lVWnVURTZVVU16SXhDUG1RZjUvNjVpYVc0VnNJb2FzejBxdTY1WjVy?=
+ =?utf-8?B?bEVGc0Q4MkFNdkpQekxYaXBBd2Q0OG8wdUMwcEJIbUlqcUxlYm1oTzhMelFv?=
+ =?utf-8?B?RzM1cVBXOWlYeXJwa1U5NHN6NTAwdE9GQVJtVm85YUNmaXo5SHNDdWJheVF5?=
+ =?utf-8?B?d1A5N1h5aCtwMG1HNldIZUg0NFNnYUJxNmJ0Nk9DTU9uY3hiMlA5VVVYcnFj?=
+ =?utf-8?B?NWFlREJrYjAxNTNaOFNyU3lEQkVDZ3l0MWh6cG0xSXdYRVFvZEJFQkw1MlE0?=
+ =?utf-8?B?cXJwMUFLSlFlMENiQktVUTJXTXBPQWh6VnB6eDR0NWk2bE1QeGtNT09pRytC?=
+ =?utf-8?B?aVdBWndHL0pWZ0k0NFdKQUY1Y2NidS9KK3c5S3kyN0NzRXMwL096dWpILzVw?=
+ =?utf-8?B?NVJQVlhWbk1UTm9uaThFNUF2TklPMVVTS3A5MnZEY3VwYkNEbVZmRGwrY2di?=
+ =?utf-8?B?cGFSdTJvZ2xWcXlHSzZwWmdFWFhNVng2aWFIaE9Wd3pGSDJSUWFDNFJKemRI?=
+ =?utf-8?B?clRsaERYbm5jeTNwa0VMYnEwalc2RzhzZGpMVjA0d2RFSEx4bzZuM2tMVGpU?=
+ =?utf-8?B?SzA4TFBBejBrb0pvSVA5WXUyNGtUY243bXpLK1UwY2FnSmQxZi9MQlRFUGFH?=
+ =?utf-8?B?WE9wT05KMm1jdGtkaFBvbjFIZHBIT25CY3pXTThyTEV2WWZHWmFiUkdrQkdR?=
+ =?utf-8?B?RWYwcXF3RllvNHRwWG8xRndkZDBFR1c5T0lkNEg1d01uSXFQRWFYMDRPTEE2?=
+ =?utf-8?B?N1BLWDFtU2RVbHJtRXNUTnIrTDRKelIyWFBERW5qdzVDbWdTTlJYUWY2R0Fa?=
+ =?utf-8?B?MDZnNkJOU3BKQkx1VmV4cE9XT0x6SkM5cWNpQTRKMzNVRCtFT3lEQWY2Mys0?=
+ =?utf-8?B?eFQzdStpUDBOUldXalZ1TjU5OTNNVUxsL0VkRUdYNjdZMzBwUEtFVVU1VmhO?=
+ =?utf-8?B?WXZzb3hHd3paUzJPRVR5cTBrRTRMbUgrZnYyS04zakx0cG1vUmlPZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5a877d7e-410d-47b3-b433-08df5b36978e
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:36:54.0228
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YLRZqEZrsP7Ed6NpyLMJADFbAzbqOjtge0T204z7V7a2l3mQ4pdgYqwjsiWstYEvto90hrg65947vYPepWMogw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5839
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_213301_561586_C29188AB 
-X-CRM114-Status: GOOD (  29.86  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261215_213659_535250_E0DA9321 
+X-CRM114-Status: GOOD (  25.28  )
+X-Spam-Score: -3.6 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,361 +172,141 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jens Remus <jremus@linux.ibm.com>
+On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+> Atomic DMA allocations cannot perform a potentially sleeping
+> private/shared state transition at allocation time. The atomic DMA pools
+> avoid this by transitioning their backing allocations in a sleepable
+> context and suballocating memory that is already shared.
+> 
+> Architectures may require these transitions to use a shared granule size
+> larger than PAGE_SIZE. The existing fallback loop can reduce the backing
+> allocation below the order required by that size, producing a range that
+> cannot be safely transitioned.
+> 
+> For pools marked cc_shared, round the requested pool size up to a multiple
+> of the shared granule size and prevent allocation fallback below the order
+> required by that size. Pass __DMA_ATTR_ALLOC_CC_SHARED to
+> dma_alloc_from_contiguous() so it enforces the mandatory alignment. If CMA
+> cannot satisfy it, fall back to the buddy allocator. Non-shared pools pass
+> zero attributes and retain the existing CMA alignment policy.
+> 
+> Use the cc_make_shared() and cc_make_private() helpers to transition the
+> backing allocation and validate its address and size.
+> 
+> Individual atomic allocations may remain smaller than the shared granule
+> size because the backing allocation remains owned by the pool and in the
+> shared state.
+> 
+> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   kernel/dma/pool.c | 29 +++++++++++++++++++++++------
+>   1 file changed, 23 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+> index 088149b99103..cd467ee64823 100644
+> --- a/kernel/dma/pool.c
+> +++ b/kernel/dma/pool.c
+> @@ -4,12 +4,12 @@
+>    * Copyright (C) 2020 Google LLC
+>    */
+>   #include <linux/cma.h>
+> +#include <linux/cc_shared.h>
+>   #include <linux/debugfs.h>
+>   #include <linux/dma-map-ops.h>
+>   #include <linux/dma-direct.h>
+>   #include <linux/init.h>
+>   #include <linux/genalloc.h>
+> -#include <linux/set_memory.h>
+>   #include <linux/slab.h>
+>   #include <linux/workqueue.h>
+>   #include <linux/cc_platform.h>
+> @@ -85,6 +85,9 @@ static bool cma_in_zone(gfp_t gfp)
+>   static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>   			      gfp_t gfp)
+>   {
+> +	size_t shared_size;
+> +	unsigned long attrs = 0;
+> +	unsigned int min_order = 0;
+>   	unsigned int order;
+>   	struct page *page = NULL;
+>   	bool leak_pages = false;
+> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>   	int ret = -ENOMEM;
+>   	pgprot_t prot __maybe_unused;
+>   
+> +	if (dma_pool->cc_shared) {
+> +		int err;
+> +
+> +		err = cc_shared_round_size(pool_size, &shared_size);
+> +		if (err)
+> +			return err;
+> +
+> +		pool_size = shared_size;
+> +		min_order = get_order(cc_shared_granule_size());
+> +		if (min_order > MAX_PAGE_ORDER)
+> +			return -E2BIG;
+> +
+> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
 
-Select HAVE_UNWIND_USER_CFI and provide the s390 hooks required by the
-generic DWARF CFI based user space unwinder:
 
-- unwind_user_word_size(): Always 8.  s390 has no 32-bit compat support.
+am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
 
-- unwind_user_cfi_arch(): The ABI defines the CFA as caller's SP plus
-  160 bytes (size of the caller-provided register save area).  Compilers
-  emit no rule for SP (r15).  Use r15 as designated SP, r11 as preferred
-  FP, r14 as designated RA, and an SP value offset of -160 from the CFA.
+> +	}
+> +
+>   	/* Cannot allocate larger than MAX_PAGE_ORDER */
+>   	order = min(get_order(pool_size), MAX_PAGE_ORDER);
+>   
+> @@ -99,10 +117,10 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>   		pool_size = 1 << (PAGE_SHIFT + order);
+>   		if (cma_in_zone(gfp))
+>   			page = dma_alloc_from_contiguous(NULL, 1 << order,
+> -							 order, 0, false);
+> +							 order, attrs, false);
+>   		if (!page)
+>   			page = alloc_pages(gfp | __GFP_NOWARN, order);
+> -	} while (!page && order-- > 0);
+> +	} while (!page && order-- > min_order);
+>   	if (!page)
+>   		goto out;
+>   
+> @@ -111,8 +129,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>   	 * shrink so no re-encryption occurs in dma_direct_free().
+>   	 */
+>   	if (dma_pool->cc_shared) {
+> -		ret = set_memory_decrypted((unsigned long)page_to_virt(page),
+> -					   1 << order);
+> +		ret = cc_make_shared(page_to_virt(page), pool_size);
 
-- ARCH_UNWIND_USER_REGS: Provide all GPRs and FPRs as register state of
-  the interrupted context.  SP (r15), preferred FP (r11), and RA (r14)
-  alias their GPR.  This allows to resolve register rules and a CFA based
-  on any GPR, which GCC emits for stack clash protection, and register
-  rules for FPRs, as GCC saves call-saved GPRs in FPRs in leaf functions.
 
-- unwind_user_init_regs(): Copy the GPRs and FPRs of the interrupted
-  context.  This also provides r15 as SP, r11 as FP, and r14 as RA.  The
-  FPRs are the high half of the corresponding vector registers, which
-  requires saving the user FPU state.  HAVE_UNWIND_USER_FP is not
-  selected, but CFI may define the CFA relative to r11 as preferred FP.
+cc_make_shared() is "if (!cc_validate_transition() set_memory_decrypted()" and all the checks in cc_validate_transition() seem useless as just above cc_shared_round_size/cc_shared_granule_size were called, and then memory allocated (so page is valid) and so on...
 
-- unwind_user_get_reg(): Resolve DW_CFA_register rules from the register
-  state.  Support GPRs (DWARF registers 0..15) and FPRs (16..31).  DWARF
-  FPR numbers are not in hardware order, so convert them.
+thanks,
 
-Implement unwind_user_sigreturn() to unwind signal frames.  A signal
-frame is recognized by the IP pointing at "svc __NR_sigreturn" or
-"svc __NR_rt_sigreturn" and not by a vDSO symbol address.  That also
-covers SA_RESTORER stubs in user space.  The interrupted PSW address
-as IP and the GPRs, including r15 as SP, r11 as preferred FP, and r14
-as RA, as well as the FPRs are taken from the _sigregs in the signal
-frame.  The IP and SP alignment is validated, as is the saved IP.
 
-Signed-off-by: Jens Remus <jremus@linux.ibm.com>
-[irogers: validate sigframe user range against overflow before offset
- arithmetic, set state->done when sigframe recovery fails, and omit the
- on_sig_stack() monotonic SP check so SS_AUTODISARM altstacks are not
- falsely rejected (generic unwind_user_next() already bounds signal
- frames via UNWIND_USER_MAX_SIGNALS)]
+>   		/*
+>   		 * On failure the encryption state of the pages is unknown,
+>   		 * so they must not be returned to the page allocator or CMA.
+> @@ -153,7 +170,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>   encrypt_pages:
+>   #endif
+>   	if (dma_pool->cc_shared &&
+> -	    set_memory_encrypted((unsigned long)page_to_virt(page), 1 << order))
+> +	    cc_make_private(page_to_virt(page), pool_size))
+>   		leak_pages = true;
+>   
+>   	if (!leak_pages &&
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- arch/s390/Kconfig                         |   1 +
- arch/s390/include/asm/unwind_user.h       | 132 ++++++++++++++++++++++
- arch/s390/include/asm/unwind_user_types.h |  26 +++++
- arch/s390/kernel/signal.c                 |  89 +++++++++++++++
- 4 files changed, 248 insertions(+)
- create mode 100644 arch/s390/include/asm/unwind_user.h
- create mode 100644 arch/s390/include/asm/unwind_user_types.h
-
-diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
-index 7138d923d86f..e5c4ca498be2 100644
---- a/arch/s390/Kconfig
-+++ b/arch/s390/Kconfig
-@@ -257,6 +257,7 @@ config S390
- 	select HAVE_SOFTIRQ_ON_OWN_STACK
- 	select HAVE_STACKPROTECTOR if CC_HAS_STACKPROTECTOR_GLOBAL
- 	select HAVE_SYSCALL_TRACEPOINTS
-+	select HAVE_UNWIND_USER_CFI
- 	select HAVE_VIRT_CPU_ACCOUNTING
- 	select HAVE_VIRT_CPU_ACCOUNTING_IDLE
- 	select HOTPLUG_SMT
-diff --git a/arch/s390/include/asm/unwind_user.h b/arch/s390/include/asm/unwind_user.h
-new file mode 100644
-index 000000000000..f172b988396f
---- /dev/null
-+++ b/arch/s390/include/asm/unwind_user.h
-@@ -0,0 +1,132 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _ASM_S390_UNWIND_USER_H
-+#define _ASM_S390_UNWIND_USER_H
-+
-+#ifdef CONFIG_UNWIND_USER
-+
-+#include <linux/array_size.h>
-+#include <linux/build_bug.h>
-+#include <linux/errno.h>
-+#include <linux/sched.h>
-+#include <linux/sched/task_stack.h>
-+#include <linux/stddef.h>
-+#include <linux/string.h>
-+#include <linux/unwind_dwarf_cfi.h>
-+#include <linux/unwind_user_types.h>
-+#include <asm/fpu.h>
-+#include <asm/ptrace.h>
-+
-+static_assert(offsetof(struct unwind_user_regs, fp) ==
-+	      offsetof(struct unwind_user_regs, gprs[11]));
-+static_assert(offsetof(struct unwind_user_regs, ra) ==
-+	      offsetof(struct unwind_user_regs, gprs[14]));
-+static_assert(offsetof(struct unwind_user_regs, sp) ==
-+	      offsetof(struct unwind_user_regs, gprs[15]));
-+
-+/**
-+ * unwind_user_word_size() - Return the user-space word size in bytes on s390
-+ * @regs: User-mode register state.
-+ *
-+ * Return: Always 8. 32-bit compat is no longer supported on s390.
-+ */
-+static inline int unwind_user_word_size(struct pt_regs *regs)
-+{
-+	return 8;
-+}
-+
-+/**
-+ * unwind_user_init_regs() - Populate the register state from @regs
-+ * @state: Unwind state to populate.
-+ * @regs: User-mode register state.
-+ *
-+ * Copy all GPRs, which includes the SP (r15), the preferred frame pointer
-+ * (r11), and the link register (r14).  s390 has no HAVE_UNWIND_USER_FP, but
-+ * CFI may define the CFA relative to r11.  Also copy all FPRs, which requires
-+ * saving the user FPU state.  GCC saves call-saved GPRs in FPRs in leaf
-+ * functions.
-+ */
-+static inline void unwind_user_init_regs(struct unwind_user_state *state,
-+					 struct pt_regs *regs)
-+{
-+	int i;
-+
-+	memcpy(state->gprs, regs->gprs, sizeof(state->gprs));
-+	save_user_fpu_regs();
-+	for (i = 0; i < ARRAY_SIZE(state->fprs); i++)
-+		state->fprs[i] = current->thread.ufpu.vxrs[i].high;
-+	state->sp_valid = true;
-+	state->ra_valid = true;
-+	state->regs_valid = true;
-+}
-+
-+#define unwind_user_init_regs unwind_user_init_regs
-+
-+/**
-+ * unwind_user_cfi_arch() - Populate s390 64-bit (s390x) DWARF register numbers
-+ * @ws: User word size in bytes (8).
-+ * @arch: Output DWARF CFI architecture descriptor.
-+ *
-+ * On s390, the CFA is defined as the SP at the call site plus 160 (size of
-+ * the register save area).  Compilers emit no rule for SP (r15), hence the
-+ * SP offset of -160 from the CFA.
-+ *
-+ * Return: true if @ws is 8, false otherwise.
-+ */
-+static inline bool unwind_user_cfi_arch(unsigned int ws,
-+					struct dwarf_cfi_arch *arch)
-+{
-+	if (ws != 8)
-+		return false;
-+	*arch = (struct dwarf_cfi_arch){
-+		.ws	= 8,
-+		.sp_reg	= 15,	/* r15 (SP) */
-+		.fp_reg	= 11,	/* r11 (preferred FP) */
-+		.ra_reg	= 14,	/* r14 (RA) */
-+		.sp_off	= -160,	/* caller SP = CFA - 160 */
-+	};
-+	return true;
-+}
-+
-+/**
-+ * unwind_user_get_reg() - Fetch a user register by DWARF register number
-+ * @state: Current user unwind state.
-+ * @val: Output register value.
-+ * @regnum: DWARF register number (0..15 GPRs, 16..31 FPRs).
-+ *
-+ * Resolves register rules in the topmost frame and in a frame interrupted by
-+ * a signal.  GCC saves call-saved GPRs in FPRs in leaf functions.
-+ *
-+ * Return: 0 on success, or -EINVAL for an unsupported register number.
-+ */
-+static inline int unwind_user_get_reg(struct unwind_user_state *state,
-+				      unsigned long *val, unsigned int regnum)
-+{
-+	if (regnum <= 15) {
-+		*val = state->gprs[regnum];
-+		return 0;
-+	}
-+	if (regnum <= 31) {
-+		unsigned int fpr;
-+
-+		/*
-+		 * Convert the DWARF FPR number (16..31) to the FPR number
-+		 * (0..15): rotate the lower three bits left, keep bit 3.
-+		 */
-+		fpr  = (regnum & 3) << 1;
-+		fpr |= (regnum & 4) >> 2;
-+		fpr |= (regnum & 8);
-+
-+		*val = state->fprs[fpr];
-+		return 0;
-+	}
-+	return -EINVAL;
-+}
-+
-+#define unwind_user_get_reg unwind_user_get_reg
-+
-+bool unwind_user_sigreturn(struct unwind_user_state *state);
-+#define unwind_user_sigreturn unwind_user_sigreturn
-+
-+#endif /* CONFIG_UNWIND_USER */
-+
-+#endif /* _ASM_S390_UNWIND_USER_H */
-diff --git a/arch/s390/include/asm/unwind_user_types.h b/arch/s390/include/asm/unwind_user_types.h
-new file mode 100644
-index 000000000000..f9bbc5446142
---- /dev/null
-+++ b/arch/s390/include/asm/unwind_user_types.h
-@@ -0,0 +1,26 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _ASM_S390_UNWIND_USER_TYPES_H
-+#define _ASM_S390_UNWIND_USER_TYPES_H
-+
-+/*
-+ * Register state of the interrupted context: All GPRs and FPRs, to resolve
-+ * register rules, such as CFA in r1 with stack clash protection, or call-saved
-+ * GPRs saved in other GPRs or in FPRs in leaf functions.
-+ *
-+ * The SP (r15), preferred FP (r11), and RA (r14) alias their GPR.  The FPRs
-+ * are in hardware order, i.e. not in DWARF register order.
-+ */
-+#define ARCH_UNWIND_USER_REGS				\
-+	union {						\
-+		unsigned long gprs[16];			\
-+		struct {				\
-+			unsigned long __gprs0[11];	\
-+			unsigned long fp;		\
-+			unsigned long __gprs12[2];	\
-+			unsigned long ra;		\
-+			unsigned long sp;		\
-+		};					\
-+	};						\
-+	unsigned long fprs[16];
-+
-+#endif /* _ASM_S390_UNWIND_USER_TYPES_H */
-diff --git a/arch/s390/kernel/signal.c b/arch/s390/kernel/signal.c
-index 70094d533866..f01dac397239 100644
---- a/arch/s390/kernel/signal.c
-+++ b/arch/s390/kernel/signal.c
-@@ -16,6 +16,7 @@
- #include <linux/mm.h>
- #include <linux/smp.h>
- #include <linux/kernel.h>
-+#include <linux/limits.h>
- #include <linux/signal.h>
- #include <linux/entry-common.h>
- #include <linux/errno.h>
-@@ -28,6 +29,7 @@
- #include <linux/binfmts.h>
- #include <linux/syscalls.h>
- #include <linux/uaccess.h>
-+#include <linux/unwind_user.h>
- #include <asm/ucontext.h>
- #include <asm/vdso-symbols.h>
- #include <asm/access-regs.h>
-@@ -470,3 +472,90 @@ void arch_do_signal_or_restart(struct pt_regs *regs)
- 	/* If there's no signal to deliver, put the saved sigmask back. */
- 	restore_saved_sigmask();
- }
-+
-+#ifdef CONFIG_UNWIND_USER
-+
-+#define S390_SVC_OPCODE			0x0a
-+#define S390_INSN_SVC_SIGRETURN		((S390_SVC_OPCODE << 8) | __NR_sigreturn)
-+#define S390_INSN_SVC_RT_SIGRETURN	((S390_SVC_OPCODE << 8) | __NR_rt_sigreturn)
-+
-+/**
-+ * unwind_user_sigreturn() - Unwind an s390 signal frame
-+ * @state: Current user unwind state.
-+ *
-+ * A signal frame has the IP pointing at svc __NR_sigreturn or
-+ * svc __NR_rt_sigreturn, either in the vDSO or in a SA_RESTORER stub in user
-+ * space, and the SP pointing at the signal frame. Recover the interrupted
-+ * IP, all GPRs, including SP (r15), FP (r11) and RA (r14), and all FPRs from
-+ * the frame's _sigregs, so that interrupted leaf functions, which may have
-+ * register rules for GPRs and FPRs, and alternate signal stacks unwind
-+ * accurately.
-+ *
-+ * Return: true if @state was at a sigreturn trampoline and advanced to the
-+ * interrupted user context, false otherwise.
-+ */
-+bool unwind_user_sigreturn(struct unwind_user_state *state)
-+{
-+	const _sigregs __user *sr;
-+	struct unwind_user_regs regs;
-+	unsigned long ip;
-+	unsigned short insn;
-+	size_t frame_end;
-+
-+	if (!state->sp_valid)
-+		return false;
-+	/* The ABI requires the IP to be 2-byte and the SP 8-byte aligned */
-+	if ((state->ip & 1) || (state->sp & 7))
-+		return false;
-+	if (get_user(insn, (unsigned short __user *)state->ip))
-+		return false;
-+
-+	switch (insn) {
-+	case S390_INSN_SVC_SIGRETURN:
-+		frame_end = offsetofend(struct sigframe, sregs);
-+		if (state->sp > ULONG_MAX - frame_end ||
-+		    !access_ok((const void __user *)state->sp, frame_end))
-+			goto bad_sigframe;
-+		sr = &((const struct sigframe __user *)state->sp)->sregs;
-+		break;
-+	case S390_INSN_SVC_RT_SIGRETURN:
-+		frame_end = offsetofend(struct rt_sigframe, uc.uc_mcontext);
-+		if (state->sp > ULONG_MAX - frame_end ||
-+		    !access_ok((const void __user *)state->sp, frame_end))
-+			goto bad_sigframe;
-+		sr = &((const struct rt_sigframe __user *)state->sp)->uc.uc_mcontext;
-+		break;
-+	default:
-+		return false;
-+	}
-+
-+	BUILD_BUG_ON(sizeof(regs.gprs) != sizeof(sr->regs.gprs));
-+	BUILD_BUG_ON(sizeof(regs.fprs) != sizeof(sr->fpregs.fprs));
-+	BUILD_BUG_ON(sizeof(regs) != sizeof(regs.gprs) + sizeof(regs.fprs));
-+	if (get_user(ip, &sr->regs.psw.addr) ||
-+	    copy_from_user(regs.gprs, &sr->regs.gprs, sizeof(regs.gprs)) ||
-+	    copy_from_user(regs.fprs, &sr->fpregs.fprs, sizeof(regs.fprs)))
-+		goto bad_sigframe;
-+
-+	if (!ip || (ip & 1) || (regs.sp & 7))
-+		goto bad_sigframe;
-+
-+	state->ip = ip;
-+	state->regs = regs;
-+	state->ra_valid = true;
-+	state->sp_valid = true;
-+	state->regs_valid = true;
-+	state->signal = true;
-+	state->topmost = false;
-+	return true;
-+
-+bad_sigframe:
-+	/*
-+	 * Avoid falling through to the empty vDSO sigreturn FDE when a
-+	 * sigframe cannot be recovered.
-+	 */
-+	state->done = true;
-+	return false;
-+}
-+
-+#endif /* CONFIG_UNWIND_USER */
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Alexey
 
 
