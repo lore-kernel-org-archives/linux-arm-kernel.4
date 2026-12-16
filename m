@@ -2,108 +2,130 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C294606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 00:04:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AFB4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 00:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MLty7LEn;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q8qnEh+g
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AqTeukVx;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YKWSqfYC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1hAPItWLbNTc1vpqulqh3HN1gWqFnfBjywhYVxzcR8U=; b=MLty7LEnrQeDHX
-	511pBqoSqrIFqH/uuKFPi0846vt/r+HTxYh2A0jFDkpH9bfMXeeDmmu9If8P/Q3DDk+qM8ESwMgDV
-	wO8U8+Mqs4Pp+g7mBvuIQ8mpFi522Z4Rp7Iyygd09hueYd/iQWz98QiKD+uTlTQm0WTDNzvGfXrC6
-	ujXpaioY0ptAhU2qiFHafD7ypc+zvgCaIBjFn3RM5cJTZEXTbLTHHsXV1dTMOZnJ6/vFVxdF1psA1
-	D81m3+OvDBR/NzEvMtpOm4MBE0o4n9DPr8BUoTHSRvA7DIuG9FeHj8N7n+SwWnxU2c3QLFgE2NfNn
-	n9oh7TO08zfYhlSk1p8w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:MIME-Version:Message-Id:Date:Subject:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=; b=AqTeukVxCDfypbzIEqLEP2JxqI
+	Z4rCZ4xji9pyC+gV4WIjXI3ev5EzjsSjSJPPkVmZdnBTwwHz1PHCtEZEIfgBuCAnqYYBGpqHyLwlu
+	RDT8BVAEZuClwuV51pYRBbne9lvDxrepnSqJ7UyXuoE6gmLc3a2ONc3Rm+nzh01Vad4VVBS5EXtbG
+	EKyyhWSUxs2bXJ7N1FFnQHCJeRynoGqe8s35vG72MAuyBXzELwH+7DJ4hqh3Iu3a00ruXCWFcjDRa
+	kdE91tNT/uUmiJ4+XQ2GwB34sMZWcXeDhrrUl3wdOcy/gXU9YxO5E/bwINvbsCkhS3ix+P7BF7SPU
+	u+sIbiSQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdcVA-0000000BtTB-0fVe;
-	Wed, 16 Dec 2026 00:04:12 +0000
-Received: from mail-ot1-x32b.google.com ([2607:f8b0:4864:20::32b])
+	id 1xdchF-0000000BuvK-0tXQ;
+	Wed, 16 Dec 2026 00:16:41 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdcUq-0000000BtCg-1G8t
+	id 1xdchC-0000000ButU-1dX7
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 00:03:54 +0000
-Received: by mail-ot1-x32b.google.com with SMTP id 46e09a7af769-847ac7ccd85so1286172a34.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:03:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797379431; x=1797984231; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1hAPItWLbNTc1vpqulqh3HN1gWqFnfBjywhYVxzcR8U=;
-        b=q8qnEh+g/lnlvgW8qfNCgomKOEoGduXyTLQ2JY6Tw834QCOsaIn+V1di1lCIWmLuDD
-         pqPqaU74fDYtwVXJ33JNMPBEpvEhj5E88ckMBpFs8kILfwcPF1a/WQhC1u46yl43WFH1
-         ZYjo7i1erT+kF1WpSMM94Nawc0ralwskGfefDNm8Bg8g1hErnbwpt5DPmVp8tMOq2ieU
-         cEgepI5We8X1D+dWC8V0OmnA0YKiwZpGXGkbNwYdAkv9ECEqHukxG34myehdRD/Ch64w
-         Y1qA3ZxHTRK6HOmelRp+a3qXvATHXUJ9IKxvFElLUFT1mxdJAatggEbbt0EgSnKtdzSB
-         vnoA==
+	Wed, 16 Dec 2026 00:16:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797380196;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+	b=YKWSqfYC4bxn+vcf4cAST5Lc5AMwfYudmqWWPrn/d4MS8e/xrsVEiD9QNX3LTOEbuHIP2V
+	fVYoGLQEXVPd975qaKQtygXmc031EDjfirDc91iZaIcZvxGm/Pjwn3usr4DSwcDye9SjFr
+	SHhz2FVrdD7p/5ccUSG2TmTTWD2Ek0o=
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-501-bqhN7IxvNvKEv4aNsTRQog-1; Wed, 16 Dec 2026 00:16:32 +0000
+X-MC-Unique: bqhN7IxvNvKEv4aNsTRQog-1
+X-Mimecast-MFC-AGG-ID: bqhN7IxvNvKEv4aNsTRQog_1797380192
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-341eff9e381so2340452eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:16:32 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379431; x=1797984231;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1hAPItWLbNTc1vpqulqh3HN1gWqFnfBjywhYVxzcR8U=;
-        b=n5jrIqgyLrHkvLZlDuyWeUTYTpjDa2RikW3EYLxhPP7dWQB9g/8NeEnu09JAJeusMF
-         LwsrDcOl7bRqrs+pgKqBw02geW/IBJ28oZR7GQscnINdLOrJjx089xoaXVEzcEbzcIC+
-         fDbP3D5AJU+NgtrQYDoWV1fCnU4mRA1ekUuHOGzKXs77vACO/TNmILYNnpbwaQ/NMdmq
-         XfpDc+n7GBUPr74k0i1XDzVbGTtqvkF9Hx0kpA9Ifj0pMtI7Yju87N7tfc5T4lIrpqT8
-         6WL+6MQ7B9kw9FOkQLr9DEJGUpAOlKNG/bvTiFvHenRSrm3i0h5g5izZFoZAhCmdGl+7
-         W1DQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmpqlBf03axHsW1DNki6cYOveZLDcTMZar7P9C/8WhGFO6G/MVOQJwDQO/+UE63uoBwGFSgx46Zqba6d+g7Fdr@lists.infradead.org
-X-Gm-Message-State: AB4q+uFTPkHWPiclZ8gnVyliiz9kniTjznCKaTMBck5dZJyXBjk+XqbO
-	+lV2Az4EclxG7bPbLDEIbPiZBOYw+FwSYKRTeqPsZcfXbmpex7ZpmuJW
-X-Gm-Gg: AZFdTZfTIAskEZLLVH9bljmwX2UCiaOTDUHRRIpy9sG4UeVMrMCbfgFq/1qCjrriqMB
-	kC9cKwRgTuGcmTuq9CFfwCQYFRG/ByX0Sci7Bi+TH7WIkg4MLecF855e5oQmxFZLhZ3URex+F1P
-	lnovE3q08doZGFCovQ+QDAat6EmGUbQZt4cCJqrB8XJ2fpfE/YpDcjEXtnkeRo16bcVHonThmdZ
-	IlvLji2+53MmEGpypqXtdU/KxR2FkCgHvcN0wB1gUS5FFHIyY+0p160U81Bhquo8G2bep7YHT6I
-	cEgg2bCHI0O/XnLQckLYeHLNRCmd9rEWt5SmnQXA7O58+Oj/MGiamtcmvjj5k3lt1jI+1PePJtE
-	f4lgb/rKdOJBTttAeST7UujAX+phbaV+qPMfP8722VQVmidnItNpxa+H67ZPeOlcWwMVgNeF1WN
-	BT8/T0pgcAPOXtD5wYir0dfbwPkmGLB4CydWp8KDH7UczZ8xDR44oNhM67kTo7CI3JMr4Dn+f7R
-	9ZhYd9ZWKe/IChmV+3XAiJJIRfkXnzsw6T4d/nRX74XhIw57S2Ha9KgYJRX7tfjtc8Tx0EOwWQ1
-	K21zkAYJa1/VJWftLBUm4m83PUIKI4nKFSsqRKomDzHeMGZrTCuw4g/3VfnKtTgic0LdyvU8BsD
-	g4H+cxaZqB+qn3+IqWrnQUVULhvI0Rqn/fLYaFB0DGNu7D+n2MAoG7nLOLVybSNAEL6XNKQ/3xb
-	EQPtHxC+5FZQ9P7/iJelS8Qy5z8kjEekvrOQy1CGHHHaOCPWUThQapCR7LNHLHfvGyYv89U0fVU
-	8A=
-X-Received: by 2002:a05:6830:3488:b0:862:a48e:24c8 with SMTP id 46e09a7af769-866196e6738mr1195704a34.14.1797379431254;
-        Tue, 15 Dec 2026 16:03:51 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86618ab6da5sm1069285a34.0.2026.12.15.16.03.50
+        d=1e100.net; s=20260707; t=1797380191; x=1797984991;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+        b=w86Hoq0xGW9xRA4OtKzoKPyzl4HK5ccaac5n6qnvJGjjksGLl/DbvuTKTO+T4k2181
+         /23xArV8iB0AMX5x/5cnPG/AybHOnJNhuZifNOn/KG40RsI40q2IejTuvcHEC42pvGdB
+         qrA6gcy/sop/jmkS1F1Pdb8+sGIkKkendzMucVc6Hnilh7hSmQEuXMtttpvvkV8HQSQr
+         u3GWe0fsjfp1bm6a+qz2uRvGNMS+zyPmSZ4TgoGIbHlbMZh74xemlCFowGH3sDGDh/oE
+         Psfc96FG1o30F8ZLV8eG0L/OUTaVS2I9421Rkf0HFoo0DrLzF/lqZiOWiQjSE6sS1cVW
+         chsA==
+X-Gm-Message-State: AB4q+uHA09fsH90OmvheZgujppS4pLg+UHHxzJQFViaASvZ2JJw8bDVZ
+	wevmfOmHE2eRZuHo7aRmQr7Fz5BXkgFWNKH7W2JhAmUkQQyNAJQ1aIhEnPV1hFJ8N4YtfGdwkHO
+	+EZurYMo1JQBzJCkYNVhogZH1nmBpX1ipYkuK2fjE/YAxnwyd183APTmT859rxUraEzNu7zVrJo
+	wprbmYiOLD
+X-Gm-Gg: AZFdTZcxIz45FCyGcAg/74q0Uw67J/hyyjRCN1chSXKrEo20GNTW3xIN0xl+kIvfuzx
+	/7CqtM5z0auSlOcgk2CnljggTeCYoUwCkmC3r9ZN0o25QBkmWQLZN9yaZh75xPu0xVx0EdTO0Ck
+	wheyEL99AqSOgPrxBW+uO01Dxf0G9MBqA0aWsm038eq8EAFBf4ynDH63y+BoUOVt2oYe8QH9egk
+	zw7aaaUI92sCeKbtQRAn+f3Um9WE1Tio7n5Ycm77wQt/ZZj0jYFLK2utSM7mLu53l3bL3Eo2SRP
+	1RW4CW6HuG08hlII63jPVvTuBt+ZTSDK/v4xt3Xfia60dxa6OD6Vu495hZhR7kIFOAaaiTDPNOe
+	LhQ5mjHYTocBe1koUqOGnrwXx9dT0u06GZgOCeB4cHwj7oIK1M9xbZnzlgV/Y09+jrgbERhQv8d
+	w9uVSrwreYebYvXpMX0q67PhOm3AE=
+X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr323426eec.10.1797380191436;
+        Tue, 15 Dec 2026 16:16:31 -0800 (PST)
+X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr323387eec.10.1797380190879;
+        Tue, 15 Dec 2026 16:16:30 -0800 (PST)
+Received: from bmasney-x1.rmtuswv.csb ([69.43.42.202])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7884798eec.6.2026.12.15.16.16.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:03:50 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 17:03:15 -0700
-Subject: [PATCH v5 16/16] dmaengine: sun6i: keep transfer status queries
- local to the channel
+        Tue, 15 Dec 2026 16:16:30 -0800 (PST)
+From: Brian Masney <bmasney@redhat.com>
+Subject: [PATCH v2 0/3] dmaengine: convert to subsys_platform_driver() and
+ subsys_platform_driver_probe()
+Date: Tue, 15 Dec 2026 19:15:56 -0500
+Message-Id: <20261215-dmaengine-subsys-v2-0-3b1313a6c2cd@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQ6CMBBFr0JmbU2nKBhX3sOwgHYKY0IxHSQSw
+ t0tGFcuX/L++wsIRSaBa7ZApImFh5DAHDKwXR1aUuwSg9GmQNRn5fqaQsuBlLwamUWhsyUWmGu
+ PJ0izZyTP7z15r76czAfZcetsRscyDnHePyfcvF+++M9PqLQqL5rIucbn5G+RXFePRzv0UK3r+
+ gHYOZrRwwAAAA==
+X-Change-ID: 20261105-dmaengine-subsys-1dc716130f14
+To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Paul Cercueil <paul@crapouillou.net>, Viresh Kumar <vireshk@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Linus Walleij <linusw@kernel.org>, 
+ Zhang Wei <zw@zh-kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ imx@lists.linux.dev, linux-actions@lists.infradead.org, 
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+ Brian Masney <bmasney@redhat.com>, Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.17-dev-7ca47
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1581; i=bmasney@redhat.com;
+ s=20250903; h=from:subject:message-id;
+ bh=vWC1hF9/D8PQuS0lvw4agVr53R92crZh0ACLAT7qYsI=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIVb/iG/sudOjV51aGcPSVrPdc53O2MkjKX+b5irev1p
+ J3cEg/6O0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZiI8h9GhhOavSzh3xTbFz6w
+ rvXfEuImyhRbs/CEhFnvnvWNbtO8exj+1+r+n5flZDt3Ssx+m8bFvSb3HrctPvS/lashXWDGFaO
+ FfAA=
+X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 1adFOXO9-3SOGqer1zE03ilygwtcopoPAfadxxOoD_M_1797380192
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-16-71b695390a7b@gmail.com>
-References: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
-In-Reply-To: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Arnd Bergmann <arnd@arndb.de>, 
- Maxime Ripard <mripard@kernel.org>, Jens Kuske <jenskuske@gmail.com>, 
- Jean-Francois Moine <moinejf@free.fr>, 
- Robert Jarzmik <robert.jarzmik@free.fr>
-Cc: Hongling Zeng <zenghongling@kylinos.cn>, 
- Chengfeng Ye <cyeaa@connect.ust.hk>, 
- Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>, 
- dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_160352_434049_845D3BA1 
-X-CRM114-Status: GOOD (  15.29  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261215_161638_493236_30294E41 
+X-CRM114-Status: UNSURE (   7.95  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,89 +136,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-25.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Polling a long scatterlist can delay interrupt handling and starts
-on unrelated physical channels while the driver retries the register
-snapshot or walks the link chain under the controller lock.
+Reduce boilerplate code in these drivers and convert them over to use
+the macros subsys_platform_driver() and subsys_platform_driver_probe().
 
-Assignment, completion and termination already take both the device
-and virtual channel locks. Take the virtual channel lock when pausing
-as well, in the same order as resume. Holding that lock alone then
-keeps the physical channel and descriptor stable throughout a status
-query and serializes the query with pause and resume.
-
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
- drivers/dma/sun6i-dma.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Changes in v2:
+- Rebased onto next-20261215
+- Link to v1: https://patch.msgid.link/20261106-dmaengine-subsys-v1-0-780eeddbf3ef@redhat.com
 
-diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index 0f71bba0cc4a..bac82b2bc527 100644
---- a/drivers/dma/sun6i-dma.c
-+++ b/drivers/dma/sun6i-dma.c
-@@ -219,7 +219,9 @@ struct sun6i_dma_dev {
- 	struct clk		*clk_mbus;
- 	int			irq;
- 	/*
--	 * Physical channels, pending list and registers; nests outside vc.lock.
-+	 * Physical channel assignment, pending list and shared registers.
-+	 * Nest outside vc.lock when changing ownership or pause state so
-+	 * tx_status can sample its own channel under vc.lock alone.
- 	 * virt-dma also takes vc.lock independently for its lists and cookies.
- 	 */
- 	spinlock_t		lock;
-@@ -957,6 +959,7 @@ static int sun6i_dma_pause(struct dma_chan *chan)
- 	dev_dbg(dmaengine_chan_dev(chan), "vchan %p: pause\n", &vchan->vc);
- 
- 	spin_lock_irqsave(&sdev->lock, flags);
-+	spin_lock(&vchan->vc.lock);
- 	vchan->paused = true;
- 	pchan = vchan->phy;
- 	if (pchan) {
-@@ -967,6 +970,7 @@ static int sun6i_dma_pause(struct dma_chan *chan)
- 	} else {
- 		list_del_init(&vchan->node);
- 	}
-+	spin_unlock(&vchan->vc.lock);
- 	spin_unlock_irqrestore(&sdev->lock, flags);
- 
- 	return 0;
-@@ -1078,15 +1082,13 @@ static enum dma_status sun6i_dma_tx_status(struct dma_chan *chan,
- 					   dma_cookie_t cookie,
- 					   struct dma_tx_state *state)
- {
--	struct sun6i_dma_dev *sdev = to_sun6i_dma_dev(chan->device);
- 	struct sun6i_vchan *vchan = to_sun6i_vchan(chan);
- 	struct sun6i_pchan *pchan;
- 	enum dma_status ret;
- 	unsigned long flags;
- 	size_t bytes;
- 
--	spin_lock_irqsave(&sdev->lock, flags);
--	spin_lock(&vchan->vc.lock);
-+	spin_lock_irqsave(&vchan->vc.lock, flags);
- 	ret = dma_cookie_status(chan, cookie, state);
- 	if (ret == DMA_IN_PROGRESS && vchan->paused)
- 		ret = DMA_PAUSED;
-@@ -1101,8 +1103,7 @@ static enum dma_status sun6i_dma_tx_status(struct dma_chan *chan,
- 
- 	dma_set_residue(state, bytes);
- out:
--	spin_unlock(&vchan->vc.lock);
--	spin_unlock_irqrestore(&sdev->lock, flags);
-+	spin_unlock_irqrestore(&vchan->vc.lock, flags);
- 
- 	return ret;
- }
+---
+Brian Masney (3):
+      dmaengine: convert to subsys_platform_driver()
+      dmaengine: convert to subsys_platform_driver_probe()
+      dmaengine: fsldma: convert to subsys_platform_driver()
 
--- 
-2.53.0
+ drivers/dma/at_xdmac.c          | 12 +-----------
+ drivers/dma/bestcomm/bestcomm.c | 18 +-----------------
+ drivers/dma/dma-jz4780.c        | 12 +-----------
+ drivers/dma/dw/platform.c       | 12 +-----------
+ drivers/dma/fsl-edma-main.c     | 12 +-----------
+ drivers/dma/fsldma.c            | 14 +-------------
+ drivers/dma/imx-dma.c           |  6 +-----
+ drivers/dma/mcf-edma-main.c     | 12 +-----------
+ drivers/dma/moxart-dma.c        | 12 +-----------
+ drivers/dma/owl-dma.c           | 12 +-----------
+ drivers/dma/sa11x0-dma.c        | 12 +-----------
+ drivers/dma/sf-pdma/sf-pdma.c   | 14 +-------------
+ drivers/dma/ste_dma40.c         |  6 +-----
+ drivers/dma/ti/omap-dma.c       | 12 +-----------
+ 14 files changed, 14 insertions(+), 152 deletions(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+change-id: 20261105-dmaengine-subsys-1dc716130f14
+
+Best regards,
+--  
+Brian Masney <bmasney@redhat.com>
 
 
