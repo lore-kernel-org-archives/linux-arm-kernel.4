@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F93E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF8E606A337
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pJGjOQ5J;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZzufHrB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ADlWlqtm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbAqgU7T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=U42klSGEeodD1o8d9UcFJF938aLTWdsYzUhp1iimajs=; b=pJGjOQ5JHA1ANY+Qg93t3TKbJI
-	PaP5w7S9lbDtIb5T1PAkNzOc43YhxyrYJZYeujaY0f2tT2zK1GGob7+arKUSoKCgVOP0Q71t3PhkA
-	8wG4Icc2W4Dw/l0C9+27t/vrxJV03HO8H2XRXC+ILIXM4gC8xGjwyN52o5hQB3j9WDzgvGLJZGgZF
-	C6ulIPD7K4Zktdd6JYEx5ttkZEeWa2WrEERKEnIdFt6su8IDkSz8poULb+1OV0/QjJHp/ErV36T46
-	3xZ2JXzM3zb526F5i/Z7PASUxLivfeYjbSKrlqjj0FPHnW7w/kjYsWjBHIloyZmwImYTSmYHyWLV5
-	Acj7GlcQ==;
+	bh=ohzG6g6ihQV6PRheYgTzIg/PLTQa3zBg5DxC2w/a/HA=; b=ADlWlqtm/Ic1+5y69UdHdmwkXj
+	JWtqFlfdeoEuFcBjbuy+MpWCep168idEyfq/nVRDTZd3YAQ072Hz1JZubdNLKELJecsSf21/cANkZ
+	P0L5pCxqblNtxZcuQZ/fWkBNtUxM8Sm7sw8XEIbzJoKu/06QaE1WMeV+pGzd0NM+2301CUNr2Ip0U
+	fDO9/FjMV3mrnjd8ZowbQgOHr4XbNI+CowqC0DSARXz8Fweu5hFhLxuZHDWGQD1VjRrcDOQeVzKgg
+	SLU3ecr29a7UHVIGD5aXkFEfh18jPXWA8CR7q+/8lrzZrluL2f7ZMr2e/xBHG0XYwf8lUS5HzyJXd
+	IDbaC6NA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrSv-0000000EGoi-16uH;
-	Wed, 16 Dec 2026 16:02:53 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdrSu-0000000EGoM-3Njf;
+	Wed, 16 Dec 2026 16:02:52 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrSn-0000000EGjm-2QLL;
+	id 1xdrSo-0000000EGjq-1iNm;
 	Wed, 16 Dec 2026 16:02:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3BD8745CD0;
+	by sea.source.kernel.org (Postfix) with ESMTP id C915345ED5;
 	Wed, 16 Dec 2026 16:02:45 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797436965;
-	b=Ce4575MRxHWYEm9Qf0uqy9PSNFbNXOK/9lQJZdpq0xhqipk37JAsdFCdbJw5sJCF8bYQ
-	 Hz1GqYaamJXdZrMQFWAs6kVj+7/pcrxTx9nA8GFgiv0Jgr7AmkDrV65jWm4sBqB/F3jwE
-	 p0LFz3nVaXvW8veigcVdLt5hIQ+im4fVea8a5uwAbpf4IZgWDpzezf478K45yZm/2niFe
-	 jaj7DVJUiqJEHCUlV8PraZkNpbIvY94xMx2Vx9eRp/+3MmCYsYN5nWOrum0oBgbbyv/oP
-	 wnixvelP4aw25r7E8DYBaBGVxzfOYd+iiC4fX0toZwWlXgxRB96JCLBYq+SybQUlUKw==
+	b=y+j0XJWQ7JUFynQRz1uPDHqLhpi6g25k/woawTLkJp0F2G/uYtEE6pcDM0LpYNSK/h3C
+	 Ef7y2lqlVM+WgXc0Vy0bVZXPzllrLUewwUlxsuq1NlNCZdYx5vgS2F2pjP35W3IZhSQFb
+	 +QVDd+sD5TpjvCsoie18XVCjwsy/ZuS8ofSVrD7VBROaGKxWMuJB7+xpeXEABAOjElsrt
+	 meu8aWC3njFZM+wnMkb5jd8Rszpcg8DRk9FjftKagbMHgp+zCv1fEQB5+F11eDbB1YfJ8
+	 R2ZTyKjEux3ECrYL8fVPEzWN8JvUjWGdD+pdVByrM5bBYJwnKNkrtOdXgeqhE2aok0w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797436965;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=U42klSGEeodD1o8d9UcFJF938aLTWdsYzUhp1iimajs=;
-	b=xvHkyibhadV6hmHrPmHum78qdBEOGXvEh98Tl8v+TvxBaobBcRFC/BJHSYy4qFhdEf9m
-	 TPpkygm5trqJNFP03PW7fkpWrPJfjgjjL5dRa+7GrtNgSJA+OuX1cu4SYTGsiwWo5WKj7
-	 uzcSYdx3hB+lYkMO9i1IIusOZ4QzIS4Wc/uq2kljLsi2UP5rxP+ejxNSkCVwv+YF0Pku6
-	 r6dnjpS4tyqLrI+cvZrGv2VXtG1/uyvkMg3Bzl3pY03CzpAt7+oUe6edqiUW7o/uy8wCc
-	 eTmq/jLo7WVTJmNczc7Y34wc7Xe0VMaukjM8JVWeRrAl4nBznqWYaOnpKza94+q8iBw==
+	bh=ohzG6g6ihQV6PRheYgTzIg/PLTQa3zBg5DxC2w/a/HA=;
+	b=TXKsa9summ1vTDviAjxAVvhFuCatwCmd1Vl1+sZiTrb5RqQcwpaGBXbirvU/BBxqEAOx
+	 DkBS2nM2F4/BvY2NqcBiZxJWFcbpT2TK2gOu1q1VL7l/TRk2fJOXA0vQm6DXJG829v7hG
+	 smTsRUBkk8OiooTaEeL4IQmP1kusdUi1AwxaMz8ThXr06OFQ5eemeRpJ9QjsQt3vttUxY
+	 YYFSnY8Wd5KmSsD63tkDB52R+LowehwWul1Dnb/6gO8iPh3oBqtE0g+3BB8eKhCO4mIVZ
+	 rlUU6Gd4jFtthNZG6ZzLWQUzA86wEoa6B6Cv1OxHyhuKslNV6DCZ6tnOPC4X3BHbIsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1A5C51F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id C7D221F00936;
 	Wed, 16 Dec 2026 16:02:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797436965;
-	bh=U42klSGEeodD1o8d9UcFJF938aLTWdsYzUhp1iimajs=;
+	bh=ohzG6g6ihQV6PRheYgTzIg/PLTQa3zBg5DxC2w/a/HA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HZzufHrBX4XQZX7OhwhYPo+NEEXyUw46BzrmyH6YPBwBpbO0jwaCERdP4zsuRrnft
-	 BW/sGq+V03w+MB8V94N3PhqrMZRQ54T9rffMVPP418RQL1j50kZxDcSsxtdKzV5ima
-	 T2a+C7hMmgUTlPIlBMVupCc7LyQxrAWf09YVzscvr1IflVTPdmvx/NvjVvkRlA8wXK
-	 lAzd9aUjV0+eNGM8FQOhut1lFWnLs2vVvjVjnLZnvzrhxk+Q4gbS1OQRa4urQTtU/o
-	 nj8ZulAAxOJ/lhnBm7/oalun15vQ6p24qE0xvaVJl0H09VXqUxau/7KJXpElgXKkAL
-	 QwEzKbn+3N8gg==
+	b=mbAqgU7T6K4c2q/Y/wPQ+WxAZLKEarlCXLr0hyrOEvM/fctkisLv0m1pKd8yFiRFc
+	 wH89K6yIaSTdd0OMzrYV0JhZb68TvaQoxOk++RxcxUWQQUFM0+zroEsFZEdH4EI5a5
+	 Ncurj6NLMpbrTEP+XGzQVAopZ1/nzNYT8Y/QPQ8+0aLrOvNvr0EtKwdwV7gXmIEySF
+	 dnN9sK753ml9pZbcp9VgJ+Dy0LJuNCkyp1IGxGNwl4DpwFWrEXqO8RnzkdeCXliz4J
+	 vy+URK+XbwBgcJLgZ//CxQFzSnyxtFX9IldKVR3zRXlYnWw23jVv8S1S7IhcTlURdE
+	 Jd3RBCBozFCfg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9BE7F547C1;
-	Wed, 16 Dec 2026 16:02:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 52A9E547D1;
+	Wed, 16 Dec 2026 16:02:44 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Wed, 16 Dec 2026 21:32:41 +0530
-Subject: [PATCH v2 01/14] ASoC: mediatek: mt8192: Skip audio pin states a
- board doesn't define
+Date: Wed, 16 Dec 2026 21:32:44 +0530
+Subject: [PATCH v2 04/14] ASoC: dt-bindings: Add MediaTek MT6338
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-aries-audio-v2-1-1bfa21fab238@yahoo.com>
+Message-Id: <20261216-aries-audio-v2-4-1bfa21fab238@yahoo.com>
 References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
 In-Reply-To: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -97,11 +96,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436961; l=1672;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436961; l=2144;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=LspvCp5f0vlDyVzuUg/RODAyTnQnNeT5mX6g3Ew6fCQ=;
- b=7od19xeST1WMyLfbvU+U3KpboMYbpX34zjhjaTrvubc69qz5kpcFjVcPkxioJ+ew0rdSAbUjM
- DWMQRJ/gG8ZB/UHdEtjehO8Wsx5KNES3Vj8j9MoWOQvN26+tQN/TzwM
+ bh=ma2eZQIcVmGrZxdl+bemrL3fMZWkht9OP9dtWkDng1I=;
+ b=ygfXTvQLTB4bRM4nVSRgANcSCvMHmlEdfT2dkAMJpy5AgrgEAC8C8xJ5t13B6TGh7myaFK12F
+ pKVp4w8toR9Atg+Qauhbnf4UKszedzHXu3W79tfZ2UaVQ396tqkJZlE
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -129,46 +128,82 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-mt8192_afe_gpio_select() returns -EIO for a pin state the board doesn't
-define, and the ADDA DAI events now propagate that error. Only the
-mt8192-mt6359 machine driver looks the per-function pin states up, so
-on a board that sets the audio pins up once, with its default pinctrl
-state, every ADDA playback and capture start fails:
+Add the MT6338 audio codec found on MT6983 (Dimensity 9000) boards. It
+is controlled over I2C, and returns its analog microphone inputs to the
+AFE of the SoC over MTKAIF.
 
-  mt6983-sound sound: ASoC: PRE_PMU: ADDA Capture Enable event failed: -5
-
-A state that isn't defined has nothing to switch: skip it, as the
-events did before they checked the result. pinctrl_select_state()
-failures are still returned.
-
-Fixes: eed9414a1b07 ("ASoC: mediatek: mt8192: Propagate mt8192_afe_gpio_request() errors in ADDA DAI")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/mt8192-afe-gpio.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../devicetree/bindings/sound/mediatek,mt6338.yaml | 61 ++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-gpio.c b/sound/soc/mediatek/mt8192/mt8192-afe-gpio.c
-index d2e99c55b8c6..de23acd17316 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-gpio.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-gpio.c
-@@ -111,10 +111,14 @@ static int mt8192_afe_gpio_select(struct device *dev,
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * Boards that set the audio pins up once, with a default pinctrl
-+	 * state, have no per-function states: nothing to switch then.
-+	 */
- 	if (!aud_gpios[type].gpio_prepare) {
--		dev_warn(dev, "%s(), error, gpio type %d not prepared\n",
--			 __func__, type);
--		return -EIO;
-+		dev_dbg(dev, "%s(), gpio type %d not defined, skipped\n",
-+			__func__, type);
-+		return 0;
- 	}
- 
- 	ret = pinctrl_select_state(aud_pinctrl,
+diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6338.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6338.yaml
+new file mode 100644
+index 000000000000..f60da7e199d2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/mediatek,mt6338.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/mediatek,mt6338.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MediaTek MT6338 Audio Codec
++
++maintainers:
++  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++
++description:
++  The MT6338 is an audio codec controlled over I2C, found on boards with
++  the MediaTek Dimensity 9000 (MT6983). Its analog microphone inputs are
++  returned to the AFE of the SoC over the MTKAIF interface.
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    const: mediatek,mt6338
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: 26 MHz audio reference clock
++
++  '#sound-dai-cells':
++    const: 0
++
++  mediatek,micbias0-microvolt:
++    description: Output voltage of microphone bias 0.
++    enum: [1700000, 1800000, 1900000, 2000000,
++           2100000, 2500000, 2600000, 2700000]
++    default: 1700000
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - '#sound-dai-cells'
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        audio-codec@6b {
++            compatible = "mediatek,mt6338";
++            reg = <0x6b>;
++            clocks = <&audio_xo>;
++            #sound-dai-cells = <0>;
++            mediatek,micbias0-microvolt = <2700000>;
++        };
++    };
 
 -- 
 2.56.1
