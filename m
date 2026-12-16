@@ -2,70 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFAA606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:32:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28775606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hiTkb/gw;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fRbOgyAj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rxyc5Zhb;
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=B3hJhMva
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BUlEtGayn6wTN2pCxUEessVm1BtXKdXbYi1IMY5pADQ=; b=hiTkb/gw7U1VHi
-	cSsuG9r+lPNrNVcXvaePeWFYzltD+SgefFeOUR3oze3hQtmmtCZrIzinC4l/TKoUeTJDQWuRlovTW
-	t6/hPhWeda/hwhB9PII9ZEK2oDqM4hpwXwjQfsTnRjivMDJ9M0AIbhvtIPcwNsGCz7DDNlz7roNrv
-	Y2Keudw1qFR+XO9jTQpfShsAR8xXzJ9ixI/+nJIq4wXuYzOQqW+oNZ/b280nXpwtYKZPusmfSsInb
-	Np6yNWg18hHGNO5Yr13bTeTo7CMRZGqUGdt2oBsDCoRVrJLZwDftQP4OvdLfGtN4x+0Tf7Rs4lU2R
-	a72KAtIMlLry2quawkYQ==;
+	List-Owner; bh=VjlaFKP9K16QF2XRQP0Hac4xXuNNyA/1vL4Srdlm1A0=; b=rxyc5ZhbBi8eyC
+	5IXmB+/CkLyoXE2AUBngAVbDLwaG3OhbjeyTqslVg2DGOea6v5nSk+Uh9wxIsfCSjEXJBtNwJ+jvn
+	3+3UNMSKme3o0JaLlrEHkZ+ekerSw+2iNJidShtTx0v7m3idinjAD4Al9xA+TYh2nmJ5RjaVX9e/l
+	Lu/1ISE5NH210YX6cpk8OWCYGVvTBQfb53y24RIC020I9pgBjztQECw289YCZFyFNNM2NYVdsws05
+	hBb4QPeJntD/01ig+tkrX3WLjv2ee7aN4VvxNg7hGh5bE96yv1KgYD8tGHtS4Oah/jxgwtvBlc+TO
+	VCUaJkiq9S88jjlRUIHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkQg-0000000CxEN-2MHN;
-	Wed, 16 Dec 2026 08:32:06 +0000
-Received: from mail-m16023652136.xmail.ntesmail.com ([160.236.52.136])
+	id 1xdkRo-0000000CxcX-3oiY;
+	Wed, 16 Dec 2026 08:33:16 +0000
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkQc-0000000CxD2-3N43;
-	Wed, 16 Dec 2026 08:32:05 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7122372bb;
-	Wed, 16 Dec 2026 16:31:57 +0800 (GMT+08:00)
-Message-ID: <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com>
-Date: Wed, 16 Dec 2026 16:31:57 +0800
+	id 1xdkRm-0000000Cxar-1QsW
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 08:33:15 +0000
+Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c527383d51eso283226366b.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 00:33:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797409992; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fhIjCC4gWY1PuRaeauOybe6l4YOdrxI37MGciVROCjeFLJFHOG5ekyPZhXdl81zSWv
+         k5+Opxf4lNjSsdqTp4n6kQneqwi5KzZePIFWZhTqyrRVHqNoQ6g2FJbkEHGylF9qmeZP
+         vBELW4tQwcD/rGWagbf5h0xTMJiO/6GEP+SSp6hbMlUFuc4ENpoApqfjrqAa59eJxgX0
+         jA4ehMJ1ExdLCyE2hqWypEW4rIKf2FjnlsZ3y1Iy+vO+liKD2yiH0K9H5ZirocFx8TgQ
+         EDak4Z8G5j61Mqv7DL4lTyG9SMJOYrdqoYm7h8KvM96DR9HJtBmWmEXqYOrlROsDXYKE
+         V5nQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VjlaFKP9K16QF2XRQP0Hac4xXuNNyA/1vL4Srdlm1A0=;
+        fh=KAUsdk2AywnoY/4fSKoQmBBZv6AQFT68jBcsLEL0vrg=;
+        b=YHok285PvDYBSBRHqq73IncsfuUlyKYRw8sERPeoCEOFOZIlUm8oKN+0cCnojfZRPj
+         LNuuJ8bfqDJlwB8LicAL8NV86ZZ6TqGNMmawrUGJhmpKPx8lv4wFs8//DQjHZf5ei/4P
+         AoqY2YS42j1JLbV21AW9rANRyf4+KMWuC2qoTXAM//kMz9q63GdweWvQJ6/ZjhCp7QCB
+         KUeQBg6OAXxiHznE3cpDpVnADN/LVKUIjaZoSJnHFV3Z0aQ2vkCo+l2nip7FFhRvCzXs
+         nuX2zt/XMTy5s75IZFZsbuQxGVvhbly8zVBS+/CE0Jv/dGtQ0TY9vDb3bPT3u7wIANnR
+         ohrQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797409992; x=1798014792; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VjlaFKP9K16QF2XRQP0Hac4xXuNNyA/1vL4Srdlm1A0=;
+        b=B3hJhMvaVdbsNRo4Vhg9GRF8aDM72iFdHVxOkMEQbBOehmxK2TfndWh51N5ckTocng
+         x8b2pIukOfK78a6ZxzI7i9gBishCrrcAX9D4GvuiWAq8kjodU2U7SjX0q07wwoSAsArK
+         ssljzMniPa+gXXkAPTyRSZ2getzZYtD24LI8hsoA88TsorA1PGDTdxQwgTVS48a7mVed
+         pAHrtO5wbTCaidhnQYa6frOWbyUT+jySWQUNt97cjHXgYImMYXnwLc7eBvWkg+slo8Fk
+         iU94SZ62LBW7rEXPjBuKwGVZ8bavT2dtVqtL1wQZaqhCK7TVVSpVe68bi5QVgfYCHPbq
+         aguw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797409992; x=1798014792;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VjlaFKP9K16QF2XRQP0Hac4xXuNNyA/1vL4Srdlm1A0=;
+        b=i6mXeU8U33V0z9amXpJwBRqL2W5AWMexJplC6xP9BXg36dhXlb7Ul4mBlJHmh1y+WL
+         9YdGbaTJTOxL2ktbEPrNX/UOUZuVVJVhfLoIqDij2yQ3hXBdPxekTdpTVVnDc1rjLfSw
+         Zzob3mKNSjXwDUlaHOtNYm7B4UJvoRXAQo0eGzWZ10IhV1TpooIyFIHLgzU7b/EKsU0l
+         X9FdbMv1GIPMoMHQ0g/8OlupZzskGj+7kr3Sp9/OjfOCJF+QRH+egyJqAr8a2My0OUai
+         9eWkwKRPsiGyorkGsS8oF+RIm2pkRB9O3LIJpz1ye4FdoV+9LWs0kshaM8Jis73Rm2h5
+         DaJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFjyJvEYJyqOy9DLty2QLZly15I3zY4UuvYg7oV3aEtYaelvdym3iHsUlrRcw1gAWNVeafdObdmVMM+cd9u9BeK@lists.infradead.org
+X-Gm-Message-State: AB4q+uE3UxDzC6BlRR6RfvqztGCUWik54/cY/trh+6XJZWdg3314sIY+
+	VgtfaDBAGwbwsn5cfbaNHDVkrn/mVaVV5KPQknEqZF44GI7DI4HKjP8KcThM8zWVsu1D1PdMX7w
+	8MoipYjILvVYjr1YQwu4RNyIZcD4VfrUs+BpU4rwCDg==
+X-Gm-Gg: AZFdTZdblB31efenvrMufx1KZH9E4vsFVhNY7zFopTwddPTI3YtnM/tNSeHtlExSJy6
+	8921XyUdpBKelZEmElGy0KjuSU2CPol4udazDzYO/mOTaAG4ieVj0cB7l3dpb77HWj/+hb9au9m
+	CqkEYzcV/2u1Y+CVwPYv/9JM1mGy1Z3x+WzhJWbWXZMS7a1Yu7HVGsw/ELeioiX4Vc88I57wIQu
+	wrTUjxRmK0nylkFF6ra5mRCaZq2H8n35mC1G5pw+N0QftsdO5UfLf+QYce6i/iG5W3lNn3sYlnw
+	pyZFBpRe3JwsWQrSHqd17sagqOVfRQq1CIm9D5ZKoz+AgsG+n6ioiiAuHggtYWySJ2sQbGzW3QI
+	Xu1f0MEYjrbzXcCX7E8KerYyi9tx4V/E/V6CgnA+yChZ++tSjBuG3FaDTanBCZymTuz2M4X3kOB
+	SHcpm+3Vofv4CEGw==
+X-Received: by 2002:a17:907:944b:b0:c55:a2bc:f847 with SMTP id
+ a640c23a62f3a-c5674a79d52mr112905366b.0.1797409992279; Wed, 16 Dec 2026
+ 00:33:12 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
-To: Alexey Charkov <alchark@flipper.net>, Chaoyi Chen <kernel@airkyi.com>
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
- <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27dfacba203a7kunm35a4229b923bfc
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ0JNVkJKHkweQh0dQxgYSFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=fRbOgyAjXlXVKedEkJr1QGzsGqcs0r+YCy27nzlJeE3Fdx9bwoz7yEYY+1arVsDGd82egvM/rOQdr6qXWzzSeO4UIVY/c6gklc4RdinF7BJPR2JmmtMSKw2NjsHCoM5SAXVn8+69br+Bj3smfPYY8ACXzwK/wF//7dspqwjeCnY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=BUlEtGayn6wTN2pCxUEessVm1BtXKdXbYi1IMY5pADQ=;
-	h=date:mime-version:subject:message-id:from;
+References: <6b204aeb.f2bb4143.1bef7e.878e@mx.google.com>
+In-Reply-To: <6b204aeb.f2bb4143.1bef7e.878e@mx.google.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Wed, 16 Dec 2026 12:33:04 +0400
+X-Gm-Features: Aa3M54pQ830Q9mz0MZJQLNbSEk6yfSYmqludUd5nsor4Dyl52w6QssTG_4D5GMQ
+Message-ID: <CAKTNdwHmi=3jKMuZBzWEVKMOvSD=zt_3Lde2OdvgjtSTQ_RdYw@mail.gmail.com>
+Subject: Re: [PATCH] arm64: dts: rockchip: Fix USB Type-A wiring on NanoPi
+ NEO3 Plus
+To: Nikolay Vostrikov <anergo@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_003203_505466_9DF3F93C 
-X-CRM114-Status: GOOD (  17.62  )
+X-CRM114-CacheID: sfid-20261216_003314_400185_66D91215 
+X-CRM114-Status: GOOD (  29.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,78 +121,94 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alexey,
+Hi Nikolay,
 
-On 12/16/2026 4:24 PM, Alexey Charkov wrote:
-> Hi Chaoyi,
-> 
-> On Tue, Dec 15, 2026 at 3:44 PM Chaoyi Chen <kernel@airkyi.com> wrote:
->>
->> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>
->> HDMI and DP generally require an accurate pixel clock, otherwise it
->> may cause display glitches.
->>
->> Let's check it in vop2_crtc_atomic_check().
->>
->> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->> ---
->>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 29 ++++++++++++++++++++++++++++
->>  1 file changed, 29 insertions(+)
->>
->> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->> index 76d151b8bc52..16c0e4ae24d1 100644
->> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->> @@ -2053,6 +2053,31 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
->>         return 0;
->>  }
->>
->> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
->> +                                       struct drm_crtc *crtc,
->> +                                       struct drm_atomic_commit *state,
->> +                                       struct drm_crtc_state *crtc_state)
->> +{
->> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
->> +       unsigned long request_rate, round_rate;
->> +
->> +       if (crtc_state->active &&
->> +           drm_atomic_crtc_needs_modeset(crtc_state) &&
->> +           (vcstate->output_type == DRM_MODE_CONNECTOR_HDMIA ||
->> +            vcstate->output_type == DRM_MODE_CONNECTOR_DisplayPort)) {
->> +               request_rate = crtc_state->mode.clock;
->> +               round_rate = clk_round_rate(vp->dclk, request_rate * 1000) / 1000;
->> +               if (round_rate != request_rate) {
-> 
-> This looks overly strict. I'm pretty sure the VESA spec allows for a
-> ~0.5% tolerance around the requested rate, so this check will fail on
-> perfectly workable pixel clocks for weird display modes (i.e. not 594,
-> not 1188 but some obscure non-round rate - I've run into a lot of
-> those when sampling a dozen of different monitors my colleagues had
-> access to).
-> 
-> Should the check be on a range around the requested rate instead? In
-> my testing, up to ~0.2% deviation worked fine, but not necessarily
-> 0.5%. This is important because we only use a table lookup for PLL
-> rates in Linux, lacking the automatic parameter calculation that the
-> vendor kernel and U-Boot use. We cannot realistically anticipate the
-> parameters for every single obscure dclk rate that every display
-> vendor decided to include in their EDID.
-> 
+On Mon, Dec 14, 2026 at 7:59=E2=80=AFPM Nikolay Vostrikov <anergo@gmail.com=
+> wrote:
+>
+> The USB1 Type-A connector on the NanoPi NEO3 Plus is wired to OTG0.
+> Its USB 2.0 data lines go to the OTG port of the USB2 PHY used by
+> DWC3. R3922 pulls the ID pin low for host operation.
+>
+> The USB_HOST_5V switch supplies this connector, but its regulator
+> is assigned to the separate host port used by EHCI and OHCI.
+> This ties VBUS to the wrong PHY. Move phy-supply to usb2phy_otg
+> and configure DWC3 as a fixed host without the extcon reference.
+>
+> Fixes: 6782665f70d6 ("arm64: dts: rockchip: Add FriendlyElec NanoPi NEO3 =
+Plus board")
+> Link: https://wiki.friendlyelec.com/wiki/images/a/ae/NanoPi_NEO3_Plus_260=
+1_SCH.pdf#page=3D15
+> Signed-off-by: Nikolay Vostrikov <anergo@gmail.com>
+> ---
+> Hi Heiko and Jonas,
+>
+> I based this change on the Rockchip v7.5-armsoc/dts64 branch.
+> The schematic for PCB 2601 shows the SoC connections on page 7,
+> GPIO4_B5 on page 9 and the connector and power switch on page 15.
+>
+> I tested the Type-A port on a NanoPi NEO3 Plus (RK3528A, PCB 2601)
+> with OpenWrt on Linux 6.18.67 and with Linux v7.4-rc7. Both kernels
+> used the standard USB2 PHY driver. A DN2101 enumerated at 480 Mbit/s
+> and an RTL9201 USB-to-SATA bridge at 5000 Mbit/s. I tested hotplug,
+> SSD reads and a reboot with the SSD attached. I did not test the
+> Type-C data path.
+>
+> For these tests I kept the VO bus active to work around an early
+> boot failure. The separate RFC is titled "pmdomain: rockchip: Keep
+> the RK3528 VO bus active". This DTS change applies independently.
+>
+> I built the DTB on the Rockchip branch and ran dt-validate on it.
+> The only W=3D1 dtc warning concerns /soc in rk3528.dtsi and is
+> present with and without this change.
+>
+> I used OpenAI Codex to help compare the schematic with the DTS,
+> draft the change and commit message, and check the UART logs.
+>
+> Thanks,
+> Nikolay
+>
+>  arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts b/a=
+rch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+> index 26f7aa4fe1ae..24bd7ce98760 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+> @@ -78,7 +78,7 @@
+>  };
+>
+>  &usb_host0_xhci {
+> -       extcon =3D <&usb2phy>;
+> +       dr_mode =3D "host";
+>         status =3D "okay";
+>  };
+>
+> @@ -87,10 +87,10 @@
+>  };
+>
+>  &usb2phy_host {
+> -       phy-supply =3D <&usb_host_5v>;
+>         status =3D "okay";
+>  };
+>
+>  &usb2phy_otg {
+> +       phy-supply =3D <&usb_host_5v>;
 
-Yes, the current implementation is still quite rough. The main reason 
-I did this is that the HDMI PLL can basically generate any frequencies
-we want . I will relax the requirements in the next version.
+Why phy-supply though? If this regulator only feeds the connector's
+VBUS, you can use a connector node with compatible =3D "usb-a-connector"
+and vbus-supply =3D <&usb_host_5v>. It doesn't really power the PHY,
+does it?
 
--- 
-Best, 
-Chaoyi
+Best regards,
+Alexey
 
