@@ -2,66 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F9F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:27:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B04606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:32:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MqEb3eC+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8muTOUo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M+9WANiI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSv1TjKI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
+	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3qhn7es9QOZfD3STqlJVRFLDtpo7LQwYtUEuXOd8eDw=; b=MqEb3eC+WUR5esB5ZKK8AAwwgq
-	FaveVT6znIDwSu6m55WZjSSNUILCAqm9d3P9NKzJkxPMrlBH3rUh/RJ4IrDw5btl6Iu9YUVDCATQB
-	GIR+R6UDzyRhUO1OKMgatc/GRFOM72y6mg5xF3M/wAJAJ94yBLX7WB2tM8WsHj2Ve58ChqVRsKykh
-	wsUnlD8QhOF9KNrUFqpshzCol89Z2h9FV6u6gw6S7tqRC7mZITtNnWMpiuLqLTwJ6u6k1sR6naUHg
-	RBEYX7ml1g4lEt0Rk8FJWhFcqPTN1outEiHMLn5PZfBRllSn5T4qdevVGYpMKt2T8IUVhwVi8ZqXj
-	vBsv0MCw==;
+	bh=dsVuFDqnvzv4Jf4sYnRxYYkhEdEIBJRRXeYKuxfs3iI=; b=M+9WANiIOildh+kP4W7rNlgWVF
+	crMKqDeb1nTZRX99hurVW8vglz/jPazxSWhBkbAMCDwQi0rvPfelZIqVGNAsCOf1Wja8tckn0iPhZ
+	sGNSI4QSAPmgVeBfeLO782/SCWmklqjqRERNCJm3LKi6uT9LqozfNTjMCdZrTgzeyb/RWGTYz9tbj
+	o57a47adpSZNpmybKbHE8JfZIJ2MKLgZ0fmDgJIY8uhqIOjDL7GtYSbF41u+0ge/7AayCitcaeuWm
+	NdIR+O7zbQs9sWr01fzpYSAOucHCbX6eSYRy+ngFmQrfIUhp21t7HgI7oR9cAave+Ml+WCRDbU1iS
+	sactM2HQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtiT-0000000Eka4-1OI7;
-	Wed, 16 Dec 2026 18:27:05 +0000
+	id 1xdtn7-0000000El4C-3wkC;
+	Wed, 16 Dec 2026 18:31:53 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdtiF-0000000EkXH-0uOl
+	id 1xdtn6-0000000El40-291G
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 18:26:51 +0000
+	Wed, 16 Dec 2026 18:31:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 81D8740835;
-	Wed, 16 Dec 2026 18:26:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE791F01565;
-	Wed, 16 Dec 2026 18:26:49 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 04E6540051;
+	Wed, 16 Dec 2026 18:31:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44DC1F01568;
+	Wed, 16 Dec 2026 18:31:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445610;
-	bh=3qhn7es9QOZfD3STqlJVRFLDtpo7LQwYtUEuXOd8eDw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=l8muTOUowkNSSeqQQGPdNpTAQQU6oWilhNR2w9peMV11VFrJZ1aIztkvThAmDCQ1V
-	 ukQLGQFRFtdtayCi4R1PKVYCw03rnPNQUlIU1cR3r/IpjbqjOoXw6Bg6Ooc4CKlDwl
-	 wgYXtJPyiTiEjjLxv5qlAj9k8zzGoGH26epCpRkZ2FllVaEVvgI+yLzndCYIk6Jcw5
-	 bQ5TwtJvcew2E5NC328HMsQVgm8RRy9rZADosZNXeLbiZ4oHhv8ppV2Xn8v2dnBzW5
-	 N2+6EmTy2S8Dz82gMahJOvrriF4Cj1vkdF+Sx2wYWUHc75vs/RD3dqSCJYAvUPFdIK
-	 K/ZThKfNos7Ig==
-Subject: Re: [PATCH net v2 2/2] net: stmmac: align BUF_SIZE_8KiB to 16 bytes
- within 13-bit descriptor field
-From: netdev-bot+sashiko@kernel.org
-To: wens@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- aiyengar1990@gmail.com, david.laight.linux@gmail.com,
- james.hilliard1@gmail.com, lorenzo.bianconi@oss.qualcomm.com
-Date: Wed, 16 Dec 2026 18:26:49 +0000
-Message-ID: <179744560913.3136.10582322612845886234@kernel.org>
-In-Reply-To: <20261213112607.477267-3-wens@kernel.org>
-References: <20261213112607.477267-3-wens@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797445911;
+	bh=dsVuFDqnvzv4Jf4sYnRxYYkhEdEIBJRRXeYKuxfs3iI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QSv1TjKIdmfc2bdaVBLVCdIS9Lmf8HBEZCbxV5UD+ySVuG+2tgGu4xsUlG8Ed6vuL
+	 2mPzRlVIkpytBuOusESCia9rc+TcAq/EfgW0VrdkESEutgQXzOJ4x6jqL/RmPFaAF+
+	 tcSO9FjZkv04aAqsCBePEHUIVyC5rxYoHEJBRJemB0CLXyEsiYZxA6yNnXNW63j4FC
+	 NzN1ogb8xdzvKaI0mGa33rWmgVc0FK4ujY0HRbYWJgpbdAs11aghG6XKrIk/AnLOMG
+	 S4NTUvCOIl38l02qjeo8t5Z6kHGhz1IQ0jGOHxAQHGUKoG6XaMpUt4SdHlexqIxSU7
+	 kPXdBzuBhoXGg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdtn3-0000000CHBH-2ZL3;
+	Wed, 16 Dec 2026 18:31:49 +0000
+Date: Wed, 16 Dec 2026 18:31:49 +0000
+Message-ID: <864icduley.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Troels Vognbjerg <hekatombe@gmail.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] arm64: SMCCC v1.1 register clobbering on Qualcomm Glymur
+In-Reply-To: <ayKphRtVkbZn13tj@J2N7QTR9R3.cambridge.arm.com>
+References: <CAPMyOuAcfkwkmUfBui8V52ySTkmC_xFxGWpum7D_c=6c_TtMpQ@mail.gmail.com>
+	<ayKphRtVkbZn13tj@J2N7QTR9R3.cambridge.arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: mark.rutland@arm.com, hekatombe@gmail.com, lpieralisi@kernel.org, sudeep.holla@kernel.org, catalin.marinas@arm.com, will@kernel.org, andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,64 +97,58 @@ X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Wed, 16 Dec 2026 15:08:53 +0000,
+Mark Rutland <mark.rutland@arm.com> wrote:
+>=20
+> On Sun, Dec 13, 2026 at 12:55:32PM +0100, Troels Vognbjerg wrote:
+> > Hi,
+>=20
+> Hi,
+>=20
+> > While testing a KASAN-enabled kernel on ASUS Zenbook A14 (UX3407NA,
+> > Qualcomm Glymur, BIOS 316), I encountered an early boot panic in
+> > arm_smccc_hypervisor_has_uuid().
+> > As far as I can tell this is caused by Glymur firmware clobbering the
+> > x4 register during the SMC call.
+> > Changing arm_smccc_hypervisor_has_uuid to explicitly declare x4=E2=80=
+=93x17
+> > as potentially clobbered by the SMC call made the kernel bootable again.
+> > However the system still struggles with odd lockups and spontaneous res=
+ets
+> > that I haven't been able to pin down the reason for.
+> >=20
+> > The panic message:
+> > [    0.000000] KernelAddressSanitizer initialized (generic)
+> > [    0.000000] psci: probing for conduit method from DT.
+> > [    0.000000] psci: PSCIv1.1 detected in firmware.
+> > [    0.000000] psci: Using standard PSCI v0.2 function IDs
+> > [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+> > [    0.000000] psci: SMC Calling Convention v1.1
+>=20
+> Given FW rports it implements SMCCCv1.1, this is a clear FW bug, and
+> presumably it might be clobbering registers across other SMCCC calls.
+>=20
+> From SMCCCv1.1 onwards, registers r4 to r17 must be preserved unless
+> they contain results. The SMCCC spec is pretty clear about that. See
+> section 2.6 ("SMC32/HVC32 argument passing"), and section 2.7
+> ("SMC64/HVC64 argument pass") in DEN0028:
+>=20
+>   https://support.arm.com/documentation/den0028/hb/
+>=20
+> Is there any way to report this bug to Qualcomm?
 
-Low priority / nit picks for your consideration:
+The Cc list has at 3 QC employees...
 
-- [Low] The commit message undersells what the new chain-mode cap in
-  stmmac_setup_dma_desc() changes.
+FWIW, the QN10 (same SoC, same manufacturer) seems to suffer from
+something similar, as enabling KASAN results in a non-booting machine
+(I don't have a serial console on this box, unfortunately, so no way
+to capture a ).
 
---
+Also, given that this stuff relies on firmware interfaces for power
+management, random clobbering of registers is likely to be fatal.
 
-net: stmmac: align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor field
+	M.
 
-This commit lowers BUF_SIZE_8KiB from 8188 to 8176. That makes the RX
-buffer size a multiple of the 16-byte DMA bus width, and two 8 KiB
-buffers then fit within BUF_SIZE_16KiB in enhanced ring mode. It also
-caps dma_buf_sz to BUF_SIZE_8KiB in stmmac_setup_dma_desc() for
-enhanced descriptors in chain mode.
-
-> Also cap dma_buf_sz to BUF_SIZE_8KiB in stmmac_setup_dma_desc() for
-> enhanced descriptors in chain mode, where des3 holds the next-descriptor
-> pointer and hardware can only write up to BUF_SIZE_8KiB bytes into
-> buffer 1. Otherwise, lowering BUF_SIZE_8KiB shifts the stmmac_set_bfsize()
-> 8 KiB/16 KiB threshold down to MTU 8151..8162 and allocates 16 KiB
-> buffers that chain-mode descriptors cannot use.
-
-[Severity: Low]
-Does this paragraph describe the full effect of the new cap? In enhanced
-chain mode, the cap in stmmac_setup_dma_desc() changes dma_buf_sz for
-every MTU above 8150, not only for the 8151..8162 window.
-
-chain_mode_ops in drivers/net/ethernet/stmicro/stmmac/chain_mode.c has no
-.set_16kib_bfsize callback. So stmmac_set_16kib_bfsize() returns -EINVAL,
-bfsize becomes 0, and the code falls through to stmmac_set_bfsize(len):
-
-drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_set_bfsize() {
-	if (len > BUF_SIZE_8KiB)
-		ret = BUF_SIZE_16KiB;
-    ...
-}
-
-With the old BUF_SIZE_8KiB of 8188, this already returned BUF_SIZE_16KiB
-for MTU 8163..9000 (len = mtu + 26 > 8188). Chain mode never programs
-buffer 2, so the second half of those buffers was never used.
-
-After this patch, those MTUs get a dma_buf_sz of 8176 instead of 16368.
-On 4 KiB pages, __alloc_dma_rx_desc_resources() then computes num_pages
-as 3 instead of 5:
-
-	pp_params.order = order_base_2(num_pages);
-
-As a result, the page pool order drops from 3 to 2, which halves the RX
-memory used per buffer at those MTUs.
-
-The code change itself looks fine. Since the patch carries a Fixes: tag,
-could the commit message also say that the cap changes RX buffer
-allocation for the existing MTU 8163..9000 range in enhanced chain mode?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213112607.477267-1-wens%40kernel.org
+--=20
+Without deviation from the norm, progress is not possible.
 
