@@ -2,89 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736C1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFCB606A321
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 00:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rvONs2t0;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjxdpbL1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cPfoQFb3;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XdzV4YzO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xZcLbCZhu351hVsxo45WrKu9winEg177BeBM+YaYLM0=; b=rvONs2t0v+hhRH
-	aqe/2dwhrdBOWGosKUon7uAU1+FviuYkbaQWHNRqZAfmv6xwn5tYhbEWsiVZUg9TP3gi4yO3MAb8r
-	SYg/8F0RjknMEEvtCCHXb/5UMUZpszM/TX4l2Ut68G7qIwVgg8xjPca0PeZeqpcSX55MDJOYQbUS4
-	lfz2hNayjlF15KIOg7a6fkdpafI2v2wzTEmFZnYPO3Bp6q9aFx/zU9VSYlitg1fSFTwrTtEGRXXDT
-	Z+/pUJDI3qUvsC4rho1Seko6uAVFnN8wlla7ckw3oF222xPknzNMj6IF2LRJkBkMTTVWXEyCAMP4/
-	ReR9uOqgBoc9Jj3Evwkg==;
+	List-Owner; bh=79/jw4Qk0KWP3WoMrfgh4OEztL4XSp3FICFP48GnQLc=; b=cPfoQFb3LQ6JCy
+	tgwa3J0vSc5Gu7AGGTgx2EHblZ5Kg/ll9CvFl1I72FXGkHtqb9rlhxSIdyq8hVHtCeHNhJvmAOc8O
+	SwNNlJltNmOdn2UXrFe/XQo54C9gN+7VGpk9IAn59sBOpHCNt+rlyjwRdQI2ZxMTDmFOv243wfvXT
+	NSu3qj8HDfpuRk5gRGCqT1VPScMmWPgfl9wEUK64GED8PjVpmXpGMHGmgoRxwmcAIbY7vo2GGzz/u
+	JPD27qVk1QfCpa+U+XXwfjPBANjCZhdmXGe7XDCtdfDMeYrljdk9bd2a7lTXlbCWNol/wrYF6crPw
+	ZE3X7CHGaIT4Daj023Ow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdcV8-0000000BtR2-3IQD;
-	Wed, 16 Dec 2026 00:04:10 +0000
-Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
+	id 1xdcV9-0000000BtRV-0eVZ;
+	Wed, 16 Dec 2026 00:04:11 +0000
+Received: from mail-ot1-x333.google.com ([2607:f8b0:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdcUm-0000000Bt9j-1qdK
+	id 1xdcUp-0000000BtCU-1D4D
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 00:03:49 +0000
-Received: by mail-ot1-x331.google.com with SMTP id 46e09a7af769-86448194350so768351a34.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:03:48 -0800 (PST)
+	Wed, 16 Dec 2026 00:03:53 +0000
+Received: by mail-ot1-x333.google.com with SMTP id 46e09a7af769-86588998470so942690a34.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:03:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797379428; x=1797984228; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797379430; x=1797984230; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xZcLbCZhu351hVsxo45WrKu9winEg177BeBM+YaYLM0=;
-        b=GjxdpbL1hMCDFu15nJD83R2z39vzAwGhuGeHes1HffB17Y4RB7/UZBKVWiBAWLETEh
-         lAHR4/mOU4PRL0lwecP0qSfMDHx5kgLnvCTxBSg9ytRWy2yJy49gZ9cPJo4NGLMSWmv2
-         NCl9KukCGS3Y9+vevypoHp8xnzF2tfYGF3slnDbNNS0KXMcPThBXFAsPu4SmmZBq4tai
-         MNkkkELH/lgnZJn/qRGgigRU6BbmYXXA46xW5haGi0kqbETo88WLSxiIynzB069K5gQr
-         bTLgZ3uLir4O8wgTiaBNIO94a3aR46SdO14xYPJrqyXCoZj8F94K7RYlm3HUXbGRoMiK
-         /UmA==
+        bh=79/jw4Qk0KWP3WoMrfgh4OEztL4XSp3FICFP48GnQLc=;
+        b=XdzV4YzONCWg1cOot6z+3bhW2VIAaPXPzFm/wYWblkypYsW27kUZ5SLhdXz/1atJJP
+         EfET+67d0hp3rV+2g6UDy62gASRWtEFgi1YSk9laK0adnEEmv15//oPzq+/RB0J3tqia
+         zg1+9RTL96yAUlFwKVhhQdYAdALbVq078MXBPRLk1+TWe+0ej5Sfra6IjnKLMzB6VoLO
+         56ge6Opl3fkse2SGEoYZz6XgXUGYm5is84okws7SrzE7l7RIZdrbQtoh/jfovqThSCDz
+         1VIR8ksFGMB/5T1ji8fYj1/vpIFy7/LUcyFqyQF2KrrZ2u36ceF6DWXih0QBa/dz80cD
+         vPpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379428; x=1797984228;
+        d=1e100.net; s=20260707; t=1797379430; x=1797984230;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xZcLbCZhu351hVsxo45WrKu9winEg177BeBM+YaYLM0=;
-        b=TyCX5F6mJbOavv22rcgh/lj0AR6NCgT3f3OMFfLUJ4A5XPVZCw8PRxPmHxEypbkLMt
-         u94pufi5YUGW1WQScAbpeM7HwiGBioqR0YTRLxmd3u9PrjQ3z6Q8k6Ln4ZuzyLlPqeoN
-         Jsh1LrgSgp396Y5hKEPdbEdrTWDiclKvc7Yj6AkFrXLQ8xVCR930WZn3/u1nppIlOjec
-         Xjzepuq/MspjIy/SY+MuvRLJgelw2EsyjUz8Q47xvHiwhZppy8KR+Dqta9ZMaV4fiER7
-         P+XT64JuFI/zcJ5osSKvZeJ+R+8iqU1yb4k3B8FRJI9RMTkJH5Jq2ij28EoyM4u2/g9L
-         rwVQ==
-X-Forwarded-Encrypted: i=1; AL+hErGxLkNk7IHPQg5IPYzIQDUDDSgPvL0BNI+o/GTNdeXjQLmh7LDTzW87/dtbFA91qNB4/WCxRWprGI8RxPyrIUgB@lists.infradead.org
-X-Gm-Message-State: AB4q+uGpkvpP5Qoyzda1wNOo37Ae+usFWhk/lFp6EyQ/4cbmiok1D0vJ
-	hTeIi4F2NWVK0Jk+rCoaFKAOwLohf43h+rxFIveeohE7UzarWrpvC/Ut
-X-Gm-Gg: AZFdTZdQC5rU2ThB2rkDCDfB5hU1qy+kEh/hGkzEDUbCAN9Wf7Pp13G3aZuOsTyJA50
-	X0lVubS+QT3X+OdJBzCLnAfxa7HMKpKlyaVd19WBGRpV37J9lOGAilHCkkuUmZVX8+VUzMcVT51
-	AE+hVn9wk8aeD46BMZECpYsTALeRPJk6UqkG3zyJi7zG7r2GAXSaYprV9b+mbeU1kb+55UQU4no
-	BS/n1bCkKU330b87y+JN/djrL4zLtbh5jbn8/v3GX9gfpZNBL2s1dPYdhQZsDrx2J/HKScS265O
-	kbp2nZOnN6ykbNGHxF+kgDmwuAPX0y39aU9Uf0HG20KxKX8HcFJKwXafjsTyDtLTOICxEcy7Swf
-	zjDURnghKhcP5y2K6/EPgOI7YdiziUidDytiFPzCHwoic6tWYwkZq72dXLs4qEBJlKvEahPzeZT
-	iOP6IigcXwpIqtfTe6xhrJ/TK503FSV8dbzQwdNafih7AYms0KyE1HkNVpb5TiJ3/nlb/4nv8Zw
-	4DdulO27kwM2nMEAYhjyFp/i3RyHswha1Y88Fw+7aAIWEFLUPdWr/heEnIofKOQxxhRv/XehnLS
-	xQFVKa461RoB9rfURmUVgOi+0T4QtRw38gLluHecatjUCAktgaIDqmWxBgf6Uc7eEuEJcN20b3c
-	x2lyOhespEiuRTf2DwrUHvz3BcTA5UM1gbZEzNdCAZwzuy2vMcuqHt9kaD3ci5csQ2a6o5X1CAD
-	xLPRp7fc4ftcpeeCMsx4o0FA6JaOISua8lJRCMI3nkWvLMwS0522q6cg5PEykt41YoGHugKXv98
-	RQ=
-X-Received: by 2002:a05:6820:616:b0:71b:1715:7cee with SMTP id 006d021491bc7-71fefa873d8mr372842eaf.35.1797379427540;
-        Tue, 15 Dec 2026 16:03:47 -0800 (PST)
+        bh=79/jw4Qk0KWP3WoMrfgh4OEztL4XSp3FICFP48GnQLc=;
+        b=JD34ChtsIprmASMJ3BmtX3pE3u03DdwyhFSrdhbqCQgy0jFMdepfIUxwZFqZJB08LV
+         YRS0/SmTCXg1tybr4B9vVX7tcz/oeUP3/kE9nFDQ38YlpYtamv4Sr4Nv4x/kqliVilY1
+         g7u2LIGIcAqWyDc7ForVFt6KfGLCT89e5u27pQQYtkr5DmdDOjhlwmGQZHY/OPUVSd0p
+         gxcmYs/CkMe1UqC82+DzreCZoJlKIeNEXf5QW2FWuD05i0HNz0qpf3kJcQbqesdkJAnF
+         ONSaRptlXL3OTj75+U1PTNqgOLuHQAaOUG1HKkc++aTHtoD99y1rebJbRjcKyOZUT4o0
+         4NUg==
+X-Forwarded-Encrypted: i=1; AL+hErEo9x+xlKo1Ons+2aJOFH2sFX7GUCtw5VItYeyklrtPgGfcLLuhPEB69azvMn4wobGcztwiySS7bg2/2P+idIvD@lists.infradead.org
+X-Gm-Message-State: AB4q+uEf/b98goPkdntZdJ0WSUncXcRfZX7I7daYmTJ1yFa10NGm+awl
+	Dmi6c0TNSrWAnzPcF3CHsy5H8OYSc72l1nlND9CYokFIw+8LwwG9PCcu
+X-Gm-Gg: AZFdTZcL7rO346UHX+yQSKHoMqwMquXX38fOeFR6bBOijqGaR/YojEbZgbyh3nH/mq+
+	giuv2p1w7aNtphE55bbsO6RM8p6es0/L2e+dBI6XKqTcSJQgUoX6KowXSm7aIu4r0VeTqI7W0zj
+	wP6T4oqkoQAl0RzwKKl6SuNy+qGu8tixNLTbFQjaN6BGxve1k7h2Bh9xq9+Hux25Bf6WKTikCbb
+	Zw2lYdrNyfJYpjlwAUMhayPdEkJt5cqz9OwI7ET6w0lsWdInLA4XYmk15I7oO/nyprs5+Y8HXQ9
+	ik6eyN3M3433YBCWEPSfIAIRqrsMq2nkwYSituiqv793VGBqOUQskyqJKQm+yMYaVnmukpqnP9S
+	TPU262TRDDr41/Y6VQ2LVAtaiKaLQ85KIw5euu2dGEtj2pM8BycnB5NO8JIsEbZQBNAJo1kUrz5
+	Ktst5DXuqD79MUyB0A583X+7/X5n7IhssuZ+GgB9Pg0epiToFrnfgrghVBeQaZdoieCJ15SkXkz
+	ao0NRfC63YDQHXZBaMBk+ODLHaVK2Iqc2xHL25v3gieHSqRi1+uusjkXhIy3ArUgFsmLBqN909l
+	5fav7aDAKPqVxjQGpAf0+WYbrEAALGsboR7QJkGCrJbM3yS5cd5c6IS4O920/NqX+X0SvXbxYvd
+	lh+9lzc5DFNSDuO/+hhc8Ze75EZOxf1y0TBIr0lqCV40ze2VDwEOY6zz1U0sRfe06kbZ+GgR1Io
+	6OO+pWM3+qfnOQE1aISwcFFU39V+kYnLMntbdsDTnJgZJaWMVTdyo8USR10jqSm4QfBbZAwNRrq
+	Co=
+X-Received: by 2002:a05:6830:230d:b0:823:38f9:ea5d with SMTP id 46e09a7af769-866196b9fdamr1106910a34.11.1797379430212;
+        Tue, 15 Dec 2026 16:03:50 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86618ab6da5sm1069285a34.0.2026.12.15.16.03.45
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86618ab6da5sm1069285a34.0.2026.12.15.16.03.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:03:46 -0800 (PST)
+        Tue, 15 Dec 2026 16:03:49 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 17:03:12 -0700
-Subject: [PATCH v5 13/16] dmaengine: sun6i: keep cyclic state with the
- prepared descriptor
+Date: Tue, 15 Dec 2026 17:03:14 -0700
+Subject: [PATCH v5 15/16] dmaengine: sun6i: report paused transfers and fix
+ initial residue
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-13-71b695390a7b@gmail.com>
+Message-Id: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-15-71b695390a7b@gmail.com>
 References: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
 In-Reply-To: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
@@ -98,11 +98,11 @@ Cc: Hongling Zeng <zenghongling@kylinos.cn>,
  Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>, 
  dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, Frank Li <Frank.Li@nxp.com>
+ James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_160348_510034_FE93751A 
-X-CRM114-Status: GOOD (  15.43  )
+X-CRM114-CacheID: sfid-20261215_160352_021252_764CF6F3 
+X-CRM114-Status: GOOD (  21.66  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,88 +122,134 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Preparing a cyclic transfer sets vchan->cyclic before the descriptor is
-submitted. A finite transfer on that channel can then select package
-interrupts and take the cyclic callback path instead of completing its
-cookie. Merely preparing an unrelated future transfer must not change
-the active transfer or the meaning of queued descriptors.
+When the 8250 driver flushes RX DMA, it pauses the channel and checks
+the transfer status before terminating it. Reporting DMA_IN_PROGRESS
+causes the completion helper to ignore the partial buffer and leave
+rx_running set, preventing the next receive from being submitted.
 
-Store the flag in sun6i_desc and consult the active descriptor when
-selecting interrupts, completing a transfer and terminating it. Finite
-descriptors retain their zero-initialized flag. This also makes callback
-retirement depend on the descriptor whose lifetime is being ended.
+Report DMA_PAUSED for incomplete cookies on a paused virtual channel,
+even if the caller does not request residue. Keep returning DMA_COMPLETE
+for completed cookies.
 
-The shared state was identified during the H616 cyclic UART RX review.
+The same helper subtracts the residue from the buffer length to decide
+how many bytes to pass to the tty layer. Reporting DMA_PAUSED with zero
+residue before the first link is fetched would therefore make an empty
+buffer look full.
 
-Fixes: a90e173f3faf ("dmaengine: sun6i: Add cyclic capability")
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+The current byte counter belongs to the fetched link. On an H616
+channel enabled while paused, the link address still pointed to the
+first link and the counter read zero. Use the full transfer length
+while the first fetch is outstanding. A cyclic chain also points back
+to its first link during the last period, so keep using the counter
+there.
+
+A submitted cookie can also be waiting for issue_pending(). In that
+case vchan_find_desc() misses it because it only scans issued work.
+Only read the hardware for the active cookie and check both queues
+for the others. Accumulate the length when building the chain so
+neither case needs a walk over all its links under the lock.
+
+Fixes: 555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 DMA controller")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/dma/sun6i-dma.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/dma/sun6i-dma.c | 44 +++++++++++++++++++++++++++++---------------
+ 1 file changed, 29 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index 3d261c544284..863dbe93a211 100644
+index 97697f9e613d..0f71bba0cc4a 100644
 --- a/drivers/dma/sun6i-dma.c
 +++ b/drivers/dma/sun6i-dma.c
 @@ -191,6 +191,7 @@ struct sun6i_desc {
  	struct virt_dma_desc	vd;
  	dma_addr_t		p_lli;
  	struct sun6i_dma_lli	*v_lli;
-+	bool			cyclic;
++	size_t			len;
+ 	bool			cyclic;
  };
  
- struct sun6i_pchan {
-@@ -207,7 +208,6 @@ struct sun6i_vchan {
- 	struct sun6i_pchan	*phy;
- 	u8			port;
- 	u8			irq_type;
--	bool			cyclic;
- 	bool			paused;
- };
+@@ -400,6 +401,10 @@ static size_t sun6i_get_chan_size(struct sun6i_pchan *pchan)
+ 		bytes = readl(pchan->base + DMA_CHAN_CUR_CNT);
+ 	} while (pos != readl(pchan->base + DMA_CHAN_LLI_ADDR));
  
-@@ -509,7 +509,7 @@ static int sun6i_dma_start_desc(struct sun6i_vchan *vchan)
- 			     (DMA_IRQ_HALF | DMA_IRQ_PKG | DMA_IRQ_QUEUE) <<
- 			     (irq_offset * DMA_IRQ_CHAN_WIDTH));
++	/* Only a cyclic chain can point back to the first LLI after fetch. */
++	if (!txd->cyclic && pos == txd->p_lli)
++		return txd->len;
++
+ 	if (pos == LLI_LAST_ITEM)
+ 		return bytes;
  
--	vchan->irq_type = vchan->cyclic ? DMA_IRQ_PKG : DMA_IRQ_QUEUE;
-+	vchan->irq_type = pchan->desc->cyclic ? DMA_IRQ_PKG : DMA_IRQ_QUEUE;
+@@ -419,9 +424,10 @@ static void *sun6i_dma_lli_add(struct sun6i_dma_lli *prev,
+ 			       dma_addr_t next_phy,
+ 			       struct sun6i_desc *txd)
+ {
+-	if ((!prev && !txd) || !next)
++	if (!txd || !next)
+ 		return NULL;
  
- 	irq_val = sun6i_read_irq_en(sdev, irq_reg);
- 	irq_val &= ~((DMA_IRQ_HALF | DMA_IRQ_PKG | DMA_IRQ_QUEUE) <<
-@@ -626,7 +626,7 @@ static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
- 			desc = pchan->desc;
- 			if (vchan && desc && (status & vchan->irq_type)) {
- 				spin_lock(&vchan->vc.lock);
--				if (vchan->cyclic) {
-+				if (desc->cyclic) {
- 					vchan_cyclic_callback(&desc->vd);
- 				} else {
- 					/* Completion transfers ownership to virt-dma. */
-@@ -926,7 +926,7 @@ static struct dma_async_tx_descriptor *sun6i_dma_prep_dma_cyclic(
++	txd->len += next->len;
+ 	if (!prev) {
+ 		txd->p_lli = next_phy;
+ 		txd->v_lli = next;
+@@ -1053,6 +1059,21 @@ static int sun6i_dma_terminate_all(struct dma_chan *chan)
+ 	return 0;
+ }
  
- 	prev->p_lli_next = txd->p_lli;		/* cyclic list */
++static size_t sun6i_dma_queued_bytes(struct virt_dma_chan *vc, dma_cookie_t cookie)
++{
++	struct virt_dma_desc *vd;
++
++	vd = vchan_find_desc(vc, cookie);
++	if (vd)
++		return to_sun6i_desc(&vd->tx)->len;
++
++	list_for_each_entry(vd, &vc->desc_submitted, node)
++		if (vd->tx.cookie == cookie)
++			return to_sun6i_desc(&vd->tx)->len;
++
++	return 0;
++}
++
+ static enum dma_status sun6i_dma_tx_status(struct dma_chan *chan,
+ 					   dma_cookie_t cookie,
+ 					   struct dma_tx_state *state)
+@@ -1060,30 +1081,23 @@ static enum dma_status sun6i_dma_tx_status(struct dma_chan *chan,
+ 	struct sun6i_dma_dev *sdev = to_sun6i_dma_dev(chan->device);
+ 	struct sun6i_vchan *vchan = to_sun6i_vchan(chan);
+ 	struct sun6i_pchan *pchan;
+-	struct sun6i_dma_lli *lli;
+-	struct virt_dma_desc *vd;
+ 	enum dma_status ret;
+ 	unsigned long flags;
+-	size_t bytes = 0;
++	size_t bytes;
  
--	vchan->cyclic = true;
-+	txd->cyclic = true;
+ 	spin_lock_irqsave(&sdev->lock, flags);
+ 	spin_lock(&vchan->vc.lock);
+ 	ret = dma_cookie_status(chan, cookie, state);
++	if (ret == DMA_IN_PROGRESS && vchan->paused)
++		ret = DMA_PAUSED;
+ 	if (ret == DMA_COMPLETE || !state)
+ 		goto out;
+-	pchan = vchan->phy;
  
- 	return vchan_tx_prep(&vchan->vc, &txd->vd, flags);
+-	vd = vchan_find_desc(&vchan->vc, cookie);
+-
+-	if (vd) {
+-		struct sun6i_desc *txd = to_sun6i_desc(&vd->tx);
+-		for (lli = txd->v_lli; lli != NULL; lli = lli->v_lli_next)
+-			bytes += lli->len;
+-	} else if (!pchan || !pchan->desc) {
+-		bytes = 0;
+-	} else {
++	pchan = vchan->phy;
++	if (pchan && pchan->desc && pchan->desc->vd.tx.cookie == cookie)
+ 		bytes = sun6i_get_chan_size(pchan);
+-	}
++	else
++		bytes = sun6i_dma_queued_bytes(&vchan->vc, cookie);
  
-@@ -1016,13 +1016,12 @@ static int sun6i_dma_terminate_all(struct dma_chan *chan)
- 		struct virt_dma_desc *vd = &pchan->desc->vd;
- 
- 		/* A cyclic callback may still hold this descriptor outside vc.lock. */
--		if (vchan->cyclic)
-+		if (pchan->desc->cyclic)
- 			vchan_terminate_vdesc(vd);
- 		else
- 			list_add_tail(&vd->node, &head);
- 	}
- 
--	vchan->cyclic = false;
- 	vchan->paused = false;
- 	/* Leave terminated cyclic descriptors for the sleepable synchronize. */
- 	list_splice_tail_init(&vchan->vc.desc_allocated, &head);
+ 	dma_set_residue(state, bytes);
+ out:
 
 -- 
 2.53.0
