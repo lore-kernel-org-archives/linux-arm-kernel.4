@@ -2,110 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AA0606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:08:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA83A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YeXgIMH5;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWXkFA80
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y6gdBt2L;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=EQLp/DjE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=mAGS2kXAu8vfiaO9q9Q6p27yrKxoVS6r8u0+5hKyOl4=; b=YeXgIMH5Q2nKp+Px/hmGw1wCn1
-	zj8JknIOc2WUICdNncfTCKweZ1ZdGox6Qjc22mR8jEeOTmQzxAK27ulcG3x2IyiU1tbDdEtQYerm0
-	2LS4ZREowsKH3sbCkFpcgqQSHoWzL6knHqM61RIA03nzAtmQ6tZV3IAJS3bu/0l8zTZ8fR7eyD5RJ
-	/XsNH3AekYqc73hKVldLOkFqk3IQirjybXxYTz2mCKJfAf+7qg4eEJfOdXHm9NZb08WwSi49fa/Mt
-	iHZq9tX7FaRA9zVgDq/NPmGnfIAUcl/g8fGk39IQStd9RK/Lj7NsOXmRphBrhAsblxm/eeFQHt7kp
-	zX6MZICg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=k/4BIm5hsmKS5UWdXXvGZXqrl9ryuF7/s4jryjORbPs=; b=y6gdBt2LJos/Zc
+	UXU3+PMugJxGkp1oTJF4ExRYTtT5HZ9qswzAs0fJQ1dxWHBxw7SMDgcEPk94ZN60ibjnfxBW75nyT
+	cBJC2hTRIYKQNsuxi7WhfvdnGHPiazGvzBfKYkyrr0WsbsSHZN2FPnMz8DI8rH/EhjcU/I9kQZpXV
+	65iApz6MMAqCYj6R/U6JG3Y3xXcbPbXtYfD+6bDYDOyxk7HJqVNDGMEFSe+Oy+jqBW7M2DmczQjDA
+	uXP59hnAPyr3HUSdF7jCuEmuC2GF1I65DpdQOEsYDUs+GCi8GhoK/Qc3ktLSqxm27XWUJAm8ZWn9k
+	s0EDDrDv7QQgOj9fXUMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfNh-0000000CBx8-2aAz;
-	Wed, 16 Dec 2026 03:08:41 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdfUS-0000000CDVq-2TOs;
+	Wed, 16 Dec 2026 03:15:40 +0000
+Received: from mail-m60128.netease.com ([210.79.60.128])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfNZ-0000000CBeF-1mOz;
-	Wed, 16 Dec 2026 03:08:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D2134621B3;
-	Wed, 16 Dec 2026 03:08:32 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797390512;
-	b=kCnJoKCo9hYF4RF6V27kGNCPek0aN9nWpq+Wj/VNBNOlpBIgcThJluYXq3p1t2DJZF7e
-	 oiScQMdDqPd4v+ekGOFy2Wa2VjYc3HXZJi62B1wNUaKsXf8zQDkkTRqKmK7aAZc9XNWpI
-	 B+pj+Sb26mEB8TUglfo0OwB1l2KAJvU5scR/BHzwvT+oMnSLQ6oeiK/U9vScuZTjHTWfJ
-	 JOv1kR8qYqR336AqYnxFjifieijxSV+0NmJDQR2Mq5Ub3JruMo0Bz7ADiLsZAT+aahqq9
-	 7AnzLOeb6I7ujMsq3x413xB0WYDlZoQ06Xh+hg9E8DYh2sOlZEIJ2WO8crscSPvzJYw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797390512;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mAGS2kXAu8vfiaO9q9Q6p27yrKxoVS6r8u0+5hKyOl4=;
-	b=oHNACmh565qh4TWbZPYu5Ko9Xp+/ZBCo4CxPz6WSEfyCXQvBAaL60MdJy1Y/cN5UOiL0
-	 z4Uc2AWbaJB8/d1Y6H6TEW+0cogEfmBySENATihgVlDGXjslQ5dK2yJMaIZcgNGecVKcS
-	 aKvHmUb0VsNCWyotocdrcAON1HxmzNK4KXvUEdSz/BOtkGZHq4Ctj68IXHcGIBKjg4PRV
-	 KNyVS4cw1UxA8ZPRO32f/BHguAwrloUOYy2gI6JNfM3K7wvDNKxL/6352BNGfjaxCvobL
-	 URB2BFO3c8UdfqGefGgh9sTSv5iTTP7KLaWZm2sV828DeFlqMatqToopY3wgBRACFRQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 238D11F01573;
-	Wed, 16 Dec 2026 03:08:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797390512;
-	bh=mAGS2kXAu8vfiaO9q9Q6p27yrKxoVS6r8u0+5hKyOl4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EWXkFA80FJWPVgN8PPD2o9KJgY9G9LtB4tXThzsajJkdSYphN+WVrOTizriN7mZk8
-	 aal8Xu/AoSLzWVTv5g6pE7Vwi09r1pKQe3aLHQFxTNVlbOmk0LqEJp05r3ITIHy6h5
-	 tFZKg1pjXwZtN9dJYBssyHnhp+LwcULxRnxZqamCU1HkNolQD2BeK+uPtaJqBzrJSp
-	 aBYZBicTgu14TaLhc2n6dTzK0xwu5RD8tZM86fT6NimKLOrPGFYuUYMfr84bwkLprh
-	 pBAIT6J/QUbCtgK02v7a8hk3jI1TVXLHEu6bePbNCii8YCkPNWH5FUXiJmnMxFCjrU
-	 oHeQ+s9FENAXQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1C42D5448B;
-	Wed, 16 Dec 2026 03:08:29 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Wed, 16 Dec 2026 03:07:28 +0000
-Subject: [PATCH RESEND net v10 08/10] can: rockchip_canfd: retry the
- outstanding TX buffer
+	id 1xdfUQ-0000000CDVM-0DOz;
+	Wed, 16 Dec 2026 03:15:39 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71166b994;
+	Wed, 16 Dec 2026 11:15:33 +0800 (GMT+08:00)
+Message-ID: <52910b9b-4eb8-4da8-ab4b-dd5870b81399@rock-chips.com>
+Date: Wed, 16 Dec 2026 11:15:31 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-rockchip-canfd-restart-close-v10-8-5343c16241a2@qq.com>
-References: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
-In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de, 
- Vincent Mailhol <mailhol@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Oliver Hartkopp <socketcan@hartkopp.net>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Wolfgang Grandegger <wg@grandegger.com>
-Cc: linux-can@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=9789;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=krMvXVlpaUAQqoNkrnM9PRGFfPg8gK20na9fxWFAPko=;
- b=GyZegW5Cuu5CXUpLC5esv85oGCI/iipEiiBQv0DCPQ8tkpp2PGO8AmflmWb0KYNoy5lE2JU2Q
- uxa0fTdADIWCuwVqXDtAEgNcRpTkfnSQsWnPFVX1I10EwA7meizaSau
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/15] accel: rocket: Keep the IOMMU domain attached
+ across jobs
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
+ ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-6-midgy971@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-6-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27cd91ed403a7kunm83c951008d5e3d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUwZVkkdGE0aTR1OHk5NTFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=EQLp/DjE6Mj2NEcGklgK2Ni36wB1hK6HCWf3UZ7dLKJ4C8wdOkbvwl7GFb+scVzPZN9z2OKalxqFstAkNVA1t9V90F0kRAXyPrmYCLgCu95oDHbj5mnvSIpNaTevzr2SdVVGBUFwFnZdplPvmrfGjzsCAt1bvBNpEzSwWEMqcUU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=k/4BIm5hsmKS5UWdXXvGZXqrl9ryuF7/s4jryjORbPs=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_191538_333701_C778BD19 
+X-CRM114-Status: GOOD (  21.77  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,275 +73,154 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: 1579567540@qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Cunhao Lu <1579567540@qq.com>
+Hi,
 
-rkcanfd_xmit_retry() uses tx_head to select the buffer for an erratum 6
-retransmission. With two buffers and one outstanding frame, this selects
-the next submission slot instead of the slot holding that frame.
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
+> 
+> Attach the job's IOMMU domain only when it differs from the one already
+> attached. Re-attaching per job toggles the rk_iommu stall/reset
+> handshake on an idle NPU MMU, which is slow and noisy; keep the domain
+> attached across jobs instead. On reset, drop the attached domain to
+> force the next job to re-attach and reprogram the page-table base.
+> 
+> Adapted to v7.4-rc4's job->vm->domain (struct iommu_domain *) instead
+> of v4's rocket_iommu_domain wrapper.
+> 
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  drivers/accel/rocket/rocket_core.c | 13 ++++++++++++-
+>  drivers/accel/rocket/rocket_core.h |  1 +
+>  drivers/accel/rocket/rocket_job.c  | 30 +++++++++++++++++++++++++-----
+>  3 files changed, 38 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+> index 336354524..c8cbb96e0 100644
+> --- a/drivers/accel/rocket/rocket_core.c
+> +++ b/drivers/accel/rocket/rocket_core.c
+> @@ -13,6 +13,7 @@
+>  #include <linux/reset.h>
+>  
+>  #include "rocket_core.h"
+> +#include "rocket_drv.h"
+>  #include "rocket_job.h"
+>  
+>  int rocket_core_init(struct rocket_core *core)
+> @@ -116,9 +117,19 @@ void rocket_core_fini(struct rocket_core *core)
+>  {
+>  	pm_runtime_dont_use_autosuspend(core->dev);
+>  	pm_runtime_disable(core->dev);
+> +
+> +	/*
+> +	 * Stop the scheduler before tearing down the IOMMU so an in-flight
+> +	 * job can no longer touch the (about to be detached) domain.
+> +	 */
+> +	rocket_job_fini(core);
+> +
+> +	if (core->attached_domain) {
+> +		iommu_detach_group(NULL, core->iommu_group);
+> +		core->attached_domain = NULL;
+> +	}
+>  	iommu_group_put(core->iommu_group);
+>  	core->iommu_group = NULL;
+> -	rocket_job_fini(core);
+>  }
+>  
+>  void rocket_core_reset(struct rocket_core *core)
+> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
+> index db5f9a8a0..5a600bec2 100644
+> --- a/drivers/accel/rocket/rocket_core.h
+> +++ b/drivers/accel/rocket/rocket_core.h
+> @@ -68,6 +68,7 @@ struct rocket_core {
+>  	struct reset_control_bulk_data resets[2];
+>  
+>  	struct iommu_group *iommu_group;
+> +	struct iommu_domain *attached_domain;
+>  
+>  	struct mutex job_lock;
+>  	struct rocket_job *in_flight_job;
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+> index 10ed89725..ccd46ad59 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+> @@ -11,6 +11,7 @@
+>  #include <linux/interrupt.h>
+>  #include <linux/overflow.h>
+>  #include <linux/iommu.h>
+> +#include <linux/kref.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+>  
+> @@ -349,9 +350,22 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
+>  	if (ret < 0)
+>  		goto err_put_fences;
+>  
+> -	ret = iommu_attach_group(job->vm->domain, core->iommu_group);
+> -	if (ret < 0)
+> -		goto err_put_pm;
+> +	/*
+> +	 * Attach the job's IOMMU domain only when it differs from the one
+> +	 * already attached. Re-attaching per job toggles the rk_iommu
+> +	 * stall/reset handshake on an idle NPU MMU, which is slow and
+> +	 * noisy; keep the domain attached across jobs instead.
+> +	 */
 
-A standard frame from another node can match the erratum 6 check while
-the original extended frame is still pending: its ID matches the low
-11 ID bits, and both have the same RTR flag and length. Data frames must
-also have matching payloads. The retry loads the extended frame from the
-shared TX registers into the other buffer. In RK3588 tests, the peer
-received the current extended frame twice and local sockets received the
-extra copy as ordinary RX. When a queued successor reused the buffer
-while the retry was active, it was lost, leaving its echo and BQL
-accounting pending and the TX queue stopped.
+Drop this comment.
 
-Use tx_tail to retry the original slot. The original request may have
-completed by the time the driver processes the matching standard frame,
-with its echo still in the RX FIFO. Processing that echo can wake the
-queue while the retry is active, allowing a successor to overwrite the
-shared TX registers.
+> +	if (core->attached_domain != job->vm->domain) {
+> +		if (core->attached_domain)
+> +			iommu_detach_group(NULL, core->iommu_group);
+> +
+> +		ret = iommu_attach_group(job->vm->domain, core->iommu_group);
+> +		if (ret < 0)
+> +			goto err_put_pm;
 
-Stop the queue and mark the retry pending under tx_lock before issuing
-it. Complete the original echo and BQL accounting normally, but return
-NETDEV_TX_BUSY for new submissions without consuming their skbs. A worker
-polls both TX request bits with a one-jiffy delay, so progress does not
-depend on another RX interrupt. Once both bits clear, it releases the
-guard and wakes the queue if space is available. Repeated matches do not
-postpone a pending check, but worker scheduling can delay the next TX.
+I think you should set core->attached_domain to NULL in error path.
 
-Disable retries before publishing BUS_OFF and at close entry so the
-retry worker cannot read TX request bits, requeue itself or wake the
-queue. Close frees the IRQ before draining the worker. Restart waits
-for in-flight IRQ handlers, then drains the worker before resetting the
-controller. Both paths wait for the worker outside tx_lock.
+> +
+> +		core->attached_domain = job->vm->domain;
+> +	}
+>  
+>  	scoped_guard(mutex, &core->job_lock) {
+>  		core->in_flight_job = job;
+> @@ -388,7 +402,6 @@ static void rocket_job_handle_irq(struct rocket_core *core)
+>  				return;
+>  			}
+>  
+> -			iommu_detach_group(NULL, core->iommu_group);
+>  			dma_fence_signal(core->in_flight_job->done_fence);
+>  			pm_runtime_put_autosuspend(core->dev);
+>  			core->in_flight_job = NULL;
+> @@ -436,7 +449,14 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
+>  	 */
+>  	rocket_core_reset(core);
+>  
+> -	iommu_detach_group(NULL, core->iommu_group);
+> +	/*
+> +	 * The reset wipes the IOMMU page-table base, so drop the attached
+> +	 * domain to force the next job to re-attach and reprogram it.
+> +	 */
 
-On RK3588 with PREEMPT_RT, a higher-priority userspace task delayed the
-CAN IRQ thread. The peer had already received the original extended frame
-when the driver processed the matching standard frame. With only the
-tx_tail change, the peer received a frame with the original CAN ID and
-a payload containing bytes from a queued successor. The TX queue stalled.
-With new submissions blocked until both TX request bits cleared, the peer
-received all queued successors and no mixed frames in the same test.
+Drop this comment.
 
-The guard prevents later submissions from overwriting the shared TX
-registers during a retry, but the driver can still filter out a matching
-standard frame from another node and send a second complete copy of the
-original extended frame.
-
-Fixes: a5605d61c7dd ("can: rockchip_canfd: enable full TX-FIFO depth of 2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-
----
-Changes in v10:
-- Block new submissions until both TX request bits clear after a retry.
-- Move this patch after the TX/IRQ lifecycle synchronization.
-
-Changes in v8:
-- Apply the retry-slot correction after TX serialization.
----
- drivers/net/can/rockchip/rockchip_canfd-core.c | 10 ++++
- drivers/net/can/rockchip/rockchip_canfd-tx.c   | 77 +++++++++++++++++++++++++-
- drivers/net/can/rockchip/rockchip_canfd.h      |  7 +++
- 3 files changed, 92 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
-index a5c6331191d1..38ffd06768a3 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-core.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
-@@ -270,6 +270,8 @@ static void rkcanfd_chip_start(struct rkcanfd_priv *priv)
- {
- 	u32 reg;
- 
-+	rkcanfd_tx_retry_stop_sync(priv);
-+
- 	rkcanfd_chip_set_reset_mode(priv);
- 
- 	/* Receiving Filter: accept all */
-@@ -329,12 +331,15 @@ static void rkcanfd_chip_start(struct rkcanfd_priv *priv)
- 
- 	netdev_dbg(priv->ndev, "%s: reg_mode=0x%08x\n", __func__,
- 		   rkcanfd_read(priv, RKCANFD_REG_MODE));
-+	rkcanfd_tx_retry_start(priv);
- }
- 
- static void rkcanfd_tx_disable(struct rkcanfd_priv *priv)
- {
- 	unsigned long flags;
- 
-+	rkcanfd_tx_retry_stop(priv);
-+
- 	spin_lock_irqsave(&priv->tx_lock, flags);
- 	priv->tx_enabled = false;
- 	netif_stop_queue(priv->ndev);
-@@ -377,6 +382,8 @@ static void rkcanfd_chip_stop(struct rkcanfd_priv *priv, const enum can_state st
- 
- static void rkcanfd_chip_stop_sync(struct rkcanfd_priv *priv, const enum can_state state)
- {
-+	rkcanfd_tx_retry_stop_sync(priv);
-+
- 	priv->can.state = state;
- 
- 	rkcanfd_timestamp_stop_sync(priv);
-@@ -811,6 +818,8 @@ static int rkcanfd_stop(struct net_device *ndev)
- {
- 	struct rkcanfd_priv *priv = netdev_priv(ndev);
- 
-+	rkcanfd_tx_retry_stop(priv);
-+
- 	close_candev_cancel_restart_sync(ndev);
- 	rkcanfd_tx_disable(priv);
- 
-@@ -976,6 +985,7 @@ static int rkcanfd_probe(struct platform_device *pdev)
- 	priv->can.do_get_berr_counter = rkcanfd_get_berr_counter;
- 	priv->ndev = ndev;
- 	spin_lock_init(&priv->tx_lock);
-+	rkcanfd_tx_retry_init(priv);
- 
- 	match = device_get_match_data(&pdev->dev);
- 	if (match) {
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-tx.c b/drivers/net/can/rockchip/rockchip_canfd-tx.c
-index 7e3f478422e0..745029c23645 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-tx.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-tx.c
-@@ -39,6 +39,10 @@ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv)
- {
- 	lockdep_assert_held(&priv->tx_lock);
- 
-+	/* The original echo can precede completion of a retry. */
-+	if (!priv->tx_retry_enabled || priv->tx_retry_pending)
-+		return 0;
-+
- 	if (priv->devtype_data.quirks & RKCANFD_QUIRK_RK3568_ERRATUM_6 &&
- 	    rkcanfd_tx_tail_is_eff(priv))
- 		return 0;
-@@ -46,6 +50,68 @@ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv)
- 	return rkcanfd_get_tx_free(priv);
- }
- 
-+static void rkcanfd_tx_retry_work(struct work_struct *work)
-+{
-+	struct rkcanfd_priv *priv = container_of(to_delayed_work(work),
-+						 struct rkcanfd_priv, tx_retry_work);
-+	const u32 tx_req = RKCANFD_REG_CMD_TX0_REQ | RKCANFD_REG_CMD_TX1_REQ;
-+	unsigned long flags;
-+	u32 reg_cmd;
-+
-+	spin_lock_irqsave(&priv->tx_lock, flags);
-+	if (!priv->tx_retry_enabled || !priv->tx_retry_pending)
-+		goto out_unlock;
-+
-+	reg_cmd = rkcanfd_read(priv, RKCANFD_REG_CMD);
-+
-+	if (reg_cmd & tx_req) {
-+		schedule_delayed_work(&priv->tx_retry_work, 1);
-+		goto out_unlock;
-+	}
-+
-+	priv->tx_retry_pending = false;
-+
-+	if (rkcanfd_get_effective_tx_free(priv) >= RKCANFD_TX_START_THRESHOLD)
-+		netif_wake_queue(priv->ndev);
-+
-+out_unlock:
-+	spin_unlock_irqrestore(&priv->tx_lock, flags);
-+}
-+
-+void rkcanfd_tx_retry_init(struct rkcanfd_priv *priv)
-+{
-+	INIT_DELAYED_WORK(&priv->tx_retry_work, rkcanfd_tx_retry_work);
-+}
-+
-+void rkcanfd_tx_retry_start(struct rkcanfd_priv *priv)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&priv->tx_lock, flags);
-+	priv->tx_retry_enabled = netif_running(priv->ndev);
-+	priv->tx_retry_pending = false;
-+	spin_unlock_irqrestore(&priv->tx_lock, flags);
-+}
-+
-+void rkcanfd_tx_retry_stop(struct rkcanfd_priv *priv)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&priv->tx_lock, flags);
-+	priv->tx_retry_enabled = false;
-+	priv->tx_retry_pending = false;
-+	netif_stop_queue(priv->ndev);
-+	spin_unlock_irqrestore(&priv->tx_lock, flags);
-+
-+	cancel_delayed_work(&priv->tx_retry_work);
-+}
-+
-+void rkcanfd_tx_retry_stop_sync(struct rkcanfd_priv *priv)
-+{
-+	rkcanfd_tx_retry_stop(priv);
-+	cancel_delayed_work_sync(&priv->tx_retry_work);
-+}
-+
- static void rkcanfd_start_xmit_write_cmd(const struct rkcanfd_priv *priv,
- 					 const u32 reg_cmd)
- {
-@@ -63,12 +129,19 @@ static void rkcanfd_start_xmit_write_cmd(const struct rkcanfd_priv *priv,
- 
- void rkcanfd_xmit_retry(struct rkcanfd_priv *priv)
- {
--	const unsigned int tx_head = rkcanfd_get_tx_head(priv);
--	const u32 reg_cmd = RKCANFD_REG_CMD_TX_REQ(tx_head);
-+	const unsigned int tx_tail = rkcanfd_get_tx_tail(priv);
-+	const u32 reg_cmd = RKCANFD_REG_CMD_TX_REQ(tx_tail);
- 
- 	lockdep_assert_held(&priv->tx_lock);
- 
-+	if (!priv->tx_retry_enabled)
-+		return;
-+
-+	priv->tx_retry_pending = true;
-+	netif_stop_queue(priv->ndev);
-+
- 	rkcanfd_start_xmit_write_cmd(priv, reg_cmd);
-+	schedule_delayed_work(&priv->tx_retry_work, 1);
- }
- 
- netdev_tx_t rkcanfd_start_xmit(struct sk_buff *skb, struct net_device *ndev)
-diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
-index 8fdb59025bfa..07fc5bc605df 100644
---- a/drivers/net/can/rockchip/rockchip_canfd.h
-+++ b/drivers/net/can/rockchip/rockchip_canfd.h
-@@ -487,10 +487,13 @@ struct rkcanfd_priv {
- 
- 	bool tx_enabled;
- 	bool irq_suspended;
-+	bool tx_retry_enabled;
-+	bool tx_retry_pending;
- 
- 	struct cyclecounter cc;
- 	struct timecounter tc;
- 	struct delayed_work timestamp;
-+	struct delayed_work tx_retry_work;
- 	unsigned long work_delay_jiffies;
- 
- 	struct can_berr_counter bec;
-@@ -564,6 +567,10 @@ void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_stop_sync(struct rkcanfd_priv *priv);
- 
- unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv);
-+void rkcanfd_tx_retry_init(struct rkcanfd_priv *priv);
-+void rkcanfd_tx_retry_start(struct rkcanfd_priv *priv);
-+void rkcanfd_tx_retry_stop(struct rkcanfd_priv *priv);
-+void rkcanfd_tx_retry_stop_sync(struct rkcanfd_priv *priv);
- void rkcanfd_xmit_retry(struct rkcanfd_priv *priv);
- netdev_tx_t rkcanfd_start_xmit(struct sk_buff *skb, struct net_device *ndev);
- void rkcanfd_handle_tx_done_one(struct rkcanfd_priv *priv, const u32 ts,
+> +	if (core->attached_domain) {
+> +		iommu_detach_group(NULL, core->iommu_group);
+> +		core->attached_domain = NULL;
+> +	}
+>  
+>  	if (put_job_ref)
+>  		pm_runtime_put_autosuspend(core->dev);
 
 -- 
-2.53.0
-
-
+Best, 
+Chaoyi
 
