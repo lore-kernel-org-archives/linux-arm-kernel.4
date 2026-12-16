@@ -2,71 +2,166 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216B9606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1E4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o+JR6PBx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQmurH0B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oHPidhpN;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ib3sfYnH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fnFlLDGqL81nclyXcSCF4UjyuY2hiKnkLa6fTUoDe20=; b=o+JR6PBx4GuaMAR32aQnGTE1qS
-	zF5D4sWRcYKpFZVVklfEV3lWqFTOAn75jbgqOnDq0ByJviMs031HusmhKmUVUwTtZnX4rq4PxOxUo
-	E2tuILRqey/NZE8/9eDFuTJHbUmY6MPypSWiX0AKKwvGBfBZt9wj3Pzr/3mthEWGfpiEk7m3o/ZYO
-	4Ks338r5/KHm2ndXfoyjd5yYoQSSFhIoNiybsTWEuTuT2dF6M6RQBy2PmEX3u4kNRZGpSAtxYcf7x
-	45xz+tn6tPlvnxcT/N8mLOW1B24C44+lhJtuHWNbNSn3w/W1qTw17MTpxHCu9LKNxBW7vmI4S+/be
-	8BQuyfzQ==;
+	bh=ULa0XzBA+KCSlwLoYq0tbvIgHfKXwPOh1vTPOeT5zzw=; b=oHPidhpNcSC4UFcDyfRLvyNJKz
+	DTco9eHEIuF88WUtDXOPGvLY3lU5vN/zwSxHuKVfMcJ5AAqgM7LjDjJfOqPKd+Tm6edWfC9iecDki
+	jrN+MqZw5QY4zQzQC48UM20vG4mwVAFx/5LwlMKezHKSMGXzWLkKzVvvOgsEvvLxd9RkhQpcC8jYR
+	eAWmJ9NpK51QXjfRzDnCXGbJzuY7scnOX1dlwdgYYKnpnKuqtxuf2cGDq0Qht7EwYhpQSsjOYtEmo
+	JI4dsDH0cgH/ZKR6D6r8Am9KNsUuJSgzJUnbJb4oOII+BBvnhnOE/7H80xRyrBcK1zIan6BZV+7ss
+	Bn7HqH1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduEU-0000000EqIu-3p56;
-	Wed, 16 Dec 2026 19:00:10 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xduEd-0000000EqLn-0qx6;
+	Wed, 16 Dec 2026 19:00:19 +0000
+Received: from mail-centralusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c111::5] helo=DM1PR04CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduES-0000000EqIl-1FtN
+	id 1xduEa-0000000EqKU-1w2s
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 19:00:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B73D562718;
-	Wed, 16 Dec 2026 19:00:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE91D1F01565;
-	Wed, 16 Dec 2026 19:00:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447607;
-	bh=fnFlLDGqL81nclyXcSCF4UjyuY2hiKnkLa6fTUoDe20=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nQmurH0Bjz8ceMh2V7tV20O8ZI9HUwpWPXFYiPmvYF13VW1oa4NgDZ3ydgBvMY+lJ
-	 z//HqLqc/T931c2s2d6/14itejJIcF5OfG5ijbbxnOTRBH1CI9sXtrtO5gfS6YKnBn
-	 /lpr7LJt6EVdLeeppBuNGFA7NPElC/sZkKKSZOwBXG9jcol/gaWQ0E40ESZ1fvG3O9
-	 hx+Y1FLxou2J6JPE2tJArsbvIiuUZf2TbI6523CifpdvvV1549aBzhHOn9UvMdYdjU
-	 Gf0ERPfZJO8HWrRjGEmgCr0rX7YxVbuuATNv4Ml1HrukW/1bZbvp6NEaIfyA6Oj4SZ
-	 P+p5ZH+bbC+GQ==
-Date: Wed, 16 Dec 2026 19:00:02 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: clock: Add SigmaStar SSD20xD CLKGEN
-Message-ID: <20261216-blatancy-heavily-054e5ada9ff6@spud>
-References: <20261216092127.1096401-1-angelo.compagnucci@gmail.com>
- <20261216092127.1096401-2-angelo.compagnucci@gmail.com>
+	Wed, 16 Dec 2026 19:00:17 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=K+JoUPsNjGxK8++aUbsoZx7m7Kau7UVtTTFcwlHjFxO3N9gACJUODMjpkDRc7IR8NyFA1rLHb8/Ibcn0FLxjb57Ix/oS5HzBXUMFO3Wq7NgAw8NteGyJMo4pJeEbxW/4ocahv5v9CPGj5SGAj0sKTTrRzkLryDD45a+kV+2FWpUCiSPdjzsLtW3Q0TOxs1HjFfyUAjgdbHZ89zPMjJ7EHAGhLUCm+5HKA4uw05yCuZHiLz1LQ7Bb6JrK/ieqzppnrlWxhZL1fponWnT0h8ItAdGDo3RgxNVSD4YuwuqqOpNqpjMB/gbSJvVFYRtJ+4TIeA6sMS6BFpTrtex5dDiE6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ULa0XzBA+KCSlwLoYq0tbvIgHfKXwPOh1vTPOeT5zzw=;
+ b=C99CqLjzDdCV7dogPrYWGyp+YjIxGSgsLKM0C0psIKZ+jsZo0qKEhPA6QL2Jm3sb9g1qbY6f4vgCFvtRHMcvUDBfONdDTEHRMiW5R41uLNTxhLHgpxAS0pvyeYMgC+fC8r6fyYTm9TWcq6+djjStqHEso0k+FhgydNPsvRO92bVaFQj9lb+MqeV8MRPdgQBl5uB6DSqXRv3Nysvh+mZMAFcBGGGRm3LIm42NBb2E2E2BNgQs6caZxhnUmYiLSZOTulc9xDnVtRPcqiOuNDAqI6cq5qrbguGyizsKx8KxssF5PhSPJ9mnFsFuz0utzarXOXJvzTqD6op2ExbTt11s+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ULa0XzBA+KCSlwLoYq0tbvIgHfKXwPOh1vTPOeT5zzw=;
+ b=Ib3sfYnHpeaELOFFWwrDfntYlD77yNyZrGOZMgGzwk2QwA5URQNtT47+1/LEW+UYLWSMAM0aUiziJaHTAdGUhemwAt30uGehzNixJI/3Ell/D56GYQ8saWJo+BuN/hQXg/8/uOrAWlGWjSpefmX7F3cqcgPdy0QvddkfSeycWO5NRpZt/SxBHOUJVD5tjzYoUdLiLZ7/E+e4aDoCP8ro5/i72mCGkkai2zgD966vlbJyy1z0NVu0Oo8K2Gs03kX4L0pTngxzU/PTPf03wIYb3r/Iw03GhlMzIb3xUA7XcD6VFXWUWrHoHVrtAct0V7+ChwVrgkBVb6xSUcSusGu0ng==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by CH3PR12MB8533.namprd12.prod.outlook.com
+ (2603:10b6:610:159::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 19:00:01 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
+ 19:00:01 +0000
+Date: Wed, 16 Dec 2026 14:59:59 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261216185959.GB4979@nvidia.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+X-ClientProxiedBy: SA9PR13CA0120.namprd13.prod.outlook.com
+ (2603:10b6:806:24::35) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p2w5bP4ff3Jt66G6"
-Content-Disposition: inline
-In-Reply-To: <20261216092127.1096401-2-angelo.compagnucci@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CH3PR12MB8533:EE_
+X-MS-Office365-Filtering-Correlation-Id: e4366926-d23f-4ee2-bc35-08df5ba6c945
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|7416014|4143699003|8126099003|11063799006|261021121427099003|261022105027099003|22082099003|18002099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Izo5Tqi9NCfhwn6dYg1tXRufhe9fWJ9acYNouQbaYlBbuwmqyfuCYaXfycdFCEjYrvtfhJqnyBcF3j5T+wNMJSMmLN+ilSONFAbk0+OC5wusJSDb3Wp7GSROxF8jlczrawHreOxEasxPDcDGAqNAlckiClzXQkZfO7RdxiHKmq7Fqf4GSHXbuvyh4D6VurU5NuS/x9fniO0KCSCsR2ncLdWQAioZwEmT91wU+CM1+j/GMjRI2Q4mk7OCsCcWWcXk338gjjLO7cUDPg2bXnhIGzGLg4GcyP483qXJ8RzHMYvha7TfgrZDrqXH38Yg50cVkVIgmqCWmsg4X1EVrffHx0UZPtWGXCxB6c0bMkOQ1c2+WvJcE80hp6uDicTxlfMvqYHvfeYp8Hoyrb4NnxVCyHo4XKcCAvLeZui6JGtM8kNo1KwVXiDyXz15+rNZnjPI8+332kjSVa6dPXAolKCH77dLUF7hr+C9yclrngGJsH8L7lQenlv150a4DVA1FJQZi3NCsqIWk/GDonWsjd+WXd3wIum4AqykljxVOAVlvRoiAtqzOB5IbyMm3hJsqNXrLTzgfn8sCrvWGKWuLVXiEBlrXEv+We2Ir7aYk9L2WLcqaRFf9nLTBlKshwVlD6u0yDrtEvYnHB+bQJjXwYs2b9cBxJpObN/QSzRTmyMvqjc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(7416014)(4143699003)(8126099003)(11063799006)(261021121427099003)(261022105027099003)(22082099003)(18002099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?cbMP4qikuaz4ldnhMVBw8TF/iPUKtEgkc57disuJmlHO1oRAxJwg4eXN4Ixk?=
+ =?us-ascii?Q?DPqBTOdCLk86Lr7vKKDeZVEtnjXkh8/Upnp8xeSSbhUXsgY6/lpdIfxkZZBf?=
+ =?us-ascii?Q?2CdYIPeuhnfYT+g+tXuqMQs4JII5dHuobceAKHvMGW9Z+kwEYiaJBYL0aHcu?=
+ =?us-ascii?Q?0AyA8xOnsm09mS9eK7oepWPnKRAdmexypGkq+S1meg6RdWui8h/mv27BltwV?=
+ =?us-ascii?Q?zHs4Nlz+xqQvNJ2pkYMPmb6tc1mYDx3SxHLM9cBYj2wAkDvYDrMOpTzdf/FA?=
+ =?us-ascii?Q?ApuEps/dpHIR1YqN5yxSiGKDsQofvkVxBzQ5dHmVSSBNyAk+Uh1r21VgZwMf?=
+ =?us-ascii?Q?E/Ql4iU0zq6j6PmjntWFgiHVsg3eIosUCCS7zRjY+KkF3Ch8iQ5dgvK2ymdM?=
+ =?us-ascii?Q?X/gCgKOj+DD12Gdimna6bzNce1HkIUGsvugf0vnW++ZqjCeScLv+frf7sc1j?=
+ =?us-ascii?Q?LamSfxxmBBlHzsCGze+RcYIR7UFsT9V3r/I+4waPCcnVMWjR3Dg80HxP/Dqh?=
+ =?us-ascii?Q?AYZ6uCPfMoaNuq0v9/WbM3hUoG/N5lWfSCXV5tMUd+RUHfEJLR3lOGOPyeis?=
+ =?us-ascii?Q?b6OuPtjSxiYLQ/PhPFPPX4NvUFRh0C1/HFnuguhTKW3FH2jkcVpOE1PIy6sh?=
+ =?us-ascii?Q?l19HlCBHNEYvwdmiG/As5CMIIWWBYLvPVD2Xvgdi/W5ZCfA85pzfd7xOtnqm?=
+ =?us-ascii?Q?2qOJG2+4KDuVIAmGdtyvrNAhIR9Udzc2JWdjRQPhw305LY3JjoXpQHlrzxVs?=
+ =?us-ascii?Q?zfZ2Kn3dze39t9/fPhUpqz/2g8/5N9xMuaqis995+t+8Uq7QtCnTsLiem2XB?=
+ =?us-ascii?Q?9bj69Tex5ANrfZSRGIuKCrVziDCgLcbWFcxQsXFhFL84v31pQog0wqVP43X2?=
+ =?us-ascii?Q?Gwz7/gUYM2f/FZlYXc1MQKH0J7TQhLNKONHJ/kLFPo3TrY4cT+jAxGxG3qEB?=
+ =?us-ascii?Q?mcKhMewtuudmb4ht2QaBzCdhjnU0l+0S53x6zcN/BhOeUSi/7n+0INM3mdoS?=
+ =?us-ascii?Q?/2pcEj/A3Z9x4qPSPQ0LEmqz4YzsvfErjuUH5ES54vosigb3SRb4PFGtCrn/?=
+ =?us-ascii?Q?mbsVl3SYKphfNH9eoiGxv4wu6d7640QHqPuetOSKmolCsYHySck9yYs28ASm?=
+ =?us-ascii?Q?V8HCAB2HixjixrvokNb/fg6wVDYxKTHyFfVLcyO3PzIfX3/TvjcnmN624KQt?=
+ =?us-ascii?Q?KMltNCL+fxoMBDT6ZTY2a9BQf+N174TPTTje+uRz381x1mfpYlZn3lVfxQL2?=
+ =?us-ascii?Q?Ur6jHIfkXW9r0sm6QhreSTRgl5z/R7jQHMLA3ZjRLgDMhJsc2L6cde7yewP4?=
+ =?us-ascii?Q?dSGaL5B5hBXcBqh/X4x9Pch2AyjcBrSplvxWq0com4r8Vs5oDalkpPwPrTVD?=
+ =?us-ascii?Q?Cdg3BbAXd//tPxQ+8VSLGIoMvXq7xPPROSNm5BUf7u6exghBsXAkVYT82OsZ?=
+ =?us-ascii?Q?eu4CG97Tlq2i5QiRIzLCwq4rM6uTKuMdxTv8OJJ4kn1w06MkBd+6SnfQtlQi?=
+ =?us-ascii?Q?WZMoVQ04gMhvQIvTaQePG/AeVZV1LXhh84WPytyFynV01lIuyUAm4sONwquH?=
+ =?us-ascii?Q?51LP72f8G/dNVUxTm1RrLJ+NPW6xm40xq1r1dLXvTvJOTfgKEn9pYdyWza+z?=
+ =?us-ascii?Q?UpFd702+w3xnRlthCCLa2ROtabX3A946p0oM+PfgXTeS+ovJAZDCTqUWGQP5?=
+ =?us-ascii?Q?eJGW8olrfJYxCa9qArkqHcur1C/V7MdR0/K2k+q6Kl9KUFUj?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e4366926-d23f-4ee2-bc35-08df5ba6c945
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:00:01.0393
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5fza3sn+u4CKlRP4iSGad4JRno4YOHzEms7QJwElBrSBGSE0pwNAKirTKpfbP3MD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8533
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_110016_506663_81C65F3C 
+X-CRM114-Status: GOOD (  14.86  )
+X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,213 +172,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---p2w5bP4ff3Jt66G6
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Wed, Dec 16, 2026 at 08:33:35AM -0800, Dave Hansen wrote:
+> On 12/16/26 00:35, Aneesh Kumar K.V wrote:
+> > Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+> > zeroing guarantee and using that for CoCo private-to-shared conversion?
+> 
+> Aneesh, something is wrong here. I think it's because this series is too
+> big and trying to do too many things at once. It's at v12 and on its way
+> to v120.
 
-On Wed, Dec 16, 2026 at 10:21:26AM +0100, Angelo Compagnucci wrote:
-> The clock generator (CLKGEN) of the SigmaStar SSD201 and SSD202D provides
-> the clocks of most peripherals. Each clock has a gate and a mux that
-> selects one of the MPLL outputs or the 12 MHz reference.
->=20
-> Describe the block as one clock provider. It takes the MPLL outputs and
-> the reference as input clocks.
->=20
-> The ID header has the clocks of the UARTs, the SPI and I2C masters, the
-> EMAC bus and the memory-mapped window of the SPI flash controller. More
-> IDs can be added at the end later.
->=20
-> The compatible names the SSD20xD family, like sstar,ssd20xd-gpio,
-> sstar,ssd20xd-timer and sstar,ssd20xd-qspi. The SSD201 and SSD202D
-> report the same chip ID and differ in the DRAM in the package (64 MB of
-> DDR2 and 128 MB of DDR3). Their device trees already share one dtsi, so
-> a compatible per SoC would not tell them apart.
->=20
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> ---
-> Changes in v2:
-> - Add the clock of the memory-mapped window of the SPI flash
->   controller (SSD20XD_CLK_SPI).
-> - Add the files to the ARM/MStar entry of MAINTAINERS.
-> - s/makes/provides/ in the description, as in the driver help.
-> - Explain the family compatible in the commit message.
->=20
->  .../bindings/clock/sstar,ssd20xd-clkgen.yaml  | 80 +++++++++++++++++++
->  MAINTAINERS                                   |  2 +
->  .../dt-bindings/clock/sstar,ssd20xd-clkgen.h  | 22 +++++
->  3 files changed, 104 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/clock/sstar,ssd20xd=
--clkgen.yaml
->  create mode 100644 include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen=
-=2Eyaml b/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
-> new file mode 100644
-> index 0000000000000..d479c73db23dd
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
-> @@ -0,0 +1,80 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/sstar,ssd20xd-clkgen.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: SigmaStar SSD20xD clock generator
-> +
-> +maintainers:
-> +  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> +
-> +description: |
-> +  The clock generator (CLKGEN) of the SigmaStar SSD201 and SSD202D provi=
-des
+I think you should try to implement an allocator API and come with
+*simple* conversions in one series to consume it. It can be
+ineffecient with extra memzeroing.
 
-Same here as with pinctrl.
-pw-bot: changes-requested
+Then do the DMA API in its own series when you have the allocator
+primitives..
 
-Thanks,
-Conor.
+Lets not loose sight of the goal, we want to remove substantially all
+the calls to set_memory_decrypted() and move those uses to one of the
+allocator based interfaces.
 
-> +  the clocks of most peripherals. Each clock has a gate and a mux that
-> +  selects one of the MPLL outputs or the 12 MHz reference, some of them
-> +  divided by a fixed factor. The clock of the memory-mapped window of the
-> +  SPI flash controller can also select the memory clock.
-> +
-> +  The clock IDs are in include/dt-bindings/clock/sstar,ssd20xd-clkgen.h.
-> +
-> +properties:
-> +  compatible:
-> +    const: sstar,ssd20xd-clkgen
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: 12 MHz reference
-> +      - description: MPLL 432 MHz output
-> +      - description: MPLL 288 MHz output
-> +      - description: MPLL 216 MHz output
-> +      - description: MPLL 172.8 MHz output
-> +      - description: MPLL 144 MHz output
-> +      - description: MPLL 123.4 MHz output
-> +      - description: MPLL 86.4 MHz output
-> +
-> +  clock-names:
-> +    items:
-> +      - const: xtal
-> +      - const: mpll-432
-> +      - const: mpll-288
-> +      - const: mpll-216
-> +      - const: mpll-172
-> +      - const: mpll-144
-> +      - const: mpll-123
-> +      - const: mpll-86
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - "#clock-cells"
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/mstar-msc313-mpll.h>
-> +
-> +    clock-controller@1f207000 {
-> +        compatible =3D "sstar,ssd20xd-clkgen";
-> +        reg =3D <0x1f207000 0x200>;
-> +        clocks =3D <&xtal_div2>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV2>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV3>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV4>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV5>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV6>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV7>,
-> +                 <&mpll MSTAR_MSC313_MPLL_DIV10>;
-> +        clock-names =3D "xtal", "mpll-432", "mpll-288", "mpll-216",
-> +                      "mpll-172", "mpll-144", "mpll-123", "mpll-86";
-> +        #clock-cells =3D <1>;
-> +    };
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index bd762641de1df..0ec8c35e772dd 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3346,6 +3346,7 @@ W:	http://linux-chenxing.org/
->  T:	git https://github.com/linux-chenxing/linux.git
->  F:	Documentation/devicetree/bindings/arm/mstar/*
->  F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
-> +F:	Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
->  F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
->  F:	arch/arm/boot/dts/sigmastar/
->  F:	arch/arm/mach-mstar/
-> @@ -3355,6 +3356,7 @@ F:	drivers/gpio/gpio-msc313.c
->  F:	drivers/rtc/rtc-msc313.c
->  F:	drivers/watchdog/msc313e_wdt.c
->  F:	include/dt-bindings/clock/mstar-*
-> +F:	include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
->  F:	include/dt-bindings/gpio/msc313-gpio.h
-> =20
->  ARM/NOMADIK/Ux500 ARCHITECTURES
-> diff --git a/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h b/include/d=
-t-bindings/clock/sstar,ssd20xd-clkgen.h
-> new file mode 100644
-> index 0000000000000..f0a978297cd92
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
-> @@ -0,0 +1,22 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
-> +/*
-> + * Clock IDs of the SigmaStar SSD20xD CLKGEN
-> + *
-> + * Copyright (C) 2026 Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLOCK_SSTAR_SSD20XD_CLKGEN_H
-> +#define _DT_BINDINGS_CLOCK_SSTAR_SSD20XD_CLKGEN_H
-> +
-> +#define SSD20XD_CLK_UART0	0
-> +#define SSD20XD_CLK_UART1	1
-> +#define SSD20XD_CLK_UART2	2
-> +#define SSD20XD_CLK_FUART	3
-> +#define SSD20XD_CLK_MSPI0	4
-> +#define SSD20XD_CLK_MSPI1	5
-> +#define SSD20XD_CLK_MIIC0	6
-> +#define SSD20XD_CLK_MIIC1	7
-> +#define SSD20XD_CLK_EMAC_AHB	8
-> +#define SSD20XD_CLK_SPI		9
-> +
-> +#endif
-> --=20
-> 2.53.0
->=20
->=20
+Try to go step by step to get the new interfaces and then things
+converted.
 
---p2w5bP4ff3Jt66G6
-Content-Type: application/pgp-signature; name=signature.asc
+> A _simple_ implementation might be to do the pKVM-required behavior
+> (clear before convert) universally. It wouldn't be optimized for things
+> like TDX, but TDX also wouldn't even notice.
 
------BEGIN PGP SIGNATURE-----
+I'm pretty adament that anything that needs this must have a dedicated
+special purpose API. I don't know what what looks like and I don't
+know if we even have a user, but it should not be abusing the very low
+level arch helpers and assuming pkvm semantics..
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLfsgAKCRB4tDGHoIJi
-0iThAP49UsVgD0ePLXV+APOx5YFyjOrXjJ75eFMWKUfjseE9KgEAsHr9bXTap9kU
-Mex8+g53R+pPsAiKNsXYxosvXs398QQ=
-=mPkP
------END PGP SIGNATURE-----
-
---p2w5bP4ff3Jt66G6--
+Jason
 
