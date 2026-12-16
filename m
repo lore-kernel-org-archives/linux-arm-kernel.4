@@ -2,90 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE52606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB066606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QNaQdyPF;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJGTAetg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iX/zKJ/Q;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oL2zYZ6v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=; b=QNaQdyPFYL9BneiLsyzYMb26+b
-	IIn7vLgYx4BFr6VuPlImTB7/wqfJM3V28+9+uQIRmXXaMtPAOA1oIGLvb4XBHYDk4zBTaS1ODBUuR
-	ucqiptQBt0vmjutIUBNr3cEYMCvPFqpIKIe04C3h+dOjfMz+pf6D5Byh810u1BfwVXSHvg66OwK/a
-	mVBYc4rZWH5O5kGEIxukdjJEWwrELWD3dQNuT+CRLsRPJRW7Arc6mSTYp4hY4iIVzr+y5Zhb55QmU
-	nxUwgECDkoOGLkpk4lc6bmJfUaNbXuiX9tiYnTx1bgl+UTHE5jBZaMQR8Umcr6RKhAzUxli+4U5kN
-	MMlR+ktg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=inNCy1s9iM0jC+FmkCAL54AYYty3bH63bO6/hKi6YaU=; b=iX/zKJ/QG4h7Zl
+	p2AAGEGNFnP6QLwVuoeMPcaR6IkvqhtyCsDanDB7vO/2fdh4PUsoeWko4uTISKELlipoR+LL52h1M
+	qMxWtuMU9OeS2+8HJV03C9QKZqAN6759H2/bu/ZCEp9FhOHegePGvIB1HLuADoMD1Zngom0nOz56N
+	CPMQEupe8sNFbNkIYNK1uyqdxEoZ5KoHKQ4RxrqK+H/1W+olamjcRL2QmGMPUie2bULWix2sx/zkl
+	92R88Q1+zGeLgAn6EHpw0kmD6HABGxeHWqKsUJgmEztdDmRHv0remUE+Hw7bCHnzKZ41ynqDIX9Yu
+	1ujixeKn/m4fSg/y5wAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdswQ-0000000EeXn-439R;
-	Wed, 16 Dec 2026 17:37:27 +0000
-Received: from mail-dl1-x1235.google.com ([2607:f8b0:4864:20::1235])
+	id 1xdswX-0000000Eebo-1V1x;
+	Wed, 16 Dec 2026 17:37:33 +0000
+Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdswO-0000000EeX3-2IP4
+	id 1xdswQ-0000000EeXm-2fto
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 17:37:25 +0000
-Received: by mail-dl1-x1235.google.com with SMTP id a92af1059eb24-1b546061d58so5233446c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 09:37:23 -0800 (PST)
+	Wed, 16 Dec 2026 17:37:28 +0000
+Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-38a456f1491so6175244eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 09:37:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442643; x=1798047443; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
-        b=CJGTAetgCkx19RLnSWwxqZ6nDqYwG8/2r+HUzZ1ynJrNESmHufbAY4YlCFH07PnDWH
-         /NUSZVv8ZowgX3GLkrNJ9bZWPz/6HIYseNk2VdFA1W/aqvaGNesvfZVm3Y/687IXR7H3
-         76BOoCJQL/lVmv1HVAIHiO3BAUDfaeGp3FamwD+0Wg/H9eYtmD6yXdGKJU43Esz8Msie
-         BG6AJdn7VzhtggnxvqyCw8iXditxAQuiVVAwZmpHe6y8zNY5M3HGcActrIDZIQUxZq91
-         W2De3AhDIAgDxiFmMjhH+KAdicwHZNV34gO5CmbndbtNsrUJW0ixZyljSGk/yqCYbxL+
-         mJpQ==
+        d=gmail.com; s=20260707; t=1797442646; x=1798047446; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=inNCy1s9iM0jC+FmkCAL54AYYty3bH63bO6/hKi6YaU=;
+        b=oL2zYZ6vh28aDxPN8K5bldgPK2nmwaWPA7RJvfmp6Nx6Gc7/kBAWIQZ7gmfxyhQLkS
+         oXQ2LwNjf0y42lfMjMGQ1lAyq8ce3x8r3GX+3zVhgZj3B9PD+k5eO489dTxtfqS001j3
+         Qr2DD4yZzpGE8zhp8EyQBLFH4w1Ac0e73FXrdS1zrUV+TvZ1WoVJHGy3tzdHO63/aXjf
+         HRs56nXqWKoUEUJZl4Rj+AHWjqwLcmICJXwmoqfgSAimzmUrCZYfgId6Ssw/TrO3rAG6
+         kvoGFQCp/oJop1iZ0+34ehDaVQljTM+gJHjfDoZJStlXeD1Rct8ZrrQlRVFGfn5c3uXS
+         38zQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442643; x=1798047443;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
-        b=md1abTzN1ZQQTXM/NUyi71paogonghZGjR/68lFIJP88LnjN41pTBM+d6pgkrNZWZX
-         Fp5dBkVLCP/InEOxKIxyHuqNXQs5pgf/NjUXnTyZkcXSFESQPPnVRmpvf9IjvmXA8HfF
-         a07tTOQ9UvTgMzZukV+vb5/wfAJnFPC/N9wq4h2ewQjD3FfTbBp7x2Y8RfSFiS2xU5D+
-         6UJJHqR3CSJgr95qWE+IQgLEszFaDOO1hW9BgMUo8r0weevu/u78i5EKhIlsv+PUqf0e
-         s12WSjKfHvRM8vWpBW4COFvNbonopoeX2KJuL9o2G9ZJ5D8MC0x5szLLRJAhopLj7SEM
-         BwFw==
-X-Forwarded-Encrypted: i=1; AL+hErGvd8TmjDWEp9ybOgILDLyLzXRsW5m1xc0fXs0x3iQB2gqEGU/phnkXGugCLG3gCMM54O3Y1cVpgrrF1i2oaoR6@lists.infradead.org
-X-Gm-Message-State: AB4q+uHwUJQ+IGH8AlFYp4Kqip1mrxzq9y4PIUJzlMZN5r77x0E+1u4j
-	/zPwTzRxkgGnYaxCJb+EqKZOfn1cT65YWoGg9KL/iVJGySakE2VID7Yq
-X-Gm-Gg: AZFdTZfam2ICiga/rmR/Vhg8KJp4fckWfHR+5m5/AFcteA482Gc7GSfMLWIHO5psUU+
-	WSiP6F+Zp/4Pt7alGcdLhQNZNOBHm0Bg+xOwivyAj9Z3PzRZ9CLy7ZfFPyTqsVuANleqT8GddAT
-	bvwV/ceF4UZDJGQNb0DmdDQiISEEeFK6H1zsFfS5lI9nIA5OC7Vjb02+aMbwz9/zW88NR831Hri
-	pkMZLqi3K4C8BUDlfc0NDJklD5buAU0KHPSlqh1aRlPbHvel0nOsamYEQ0Kypx69/GBeV3YgQQL
-	1JstuaeJtSC7qVZQ1OczOV/RgbU2uzaCi4TpFdgYU0x+r9YvePnrcBHe/yz04IQ402mOFaS4iLa
-	3WKBwsjZTURD6q6kbcfb4nHUY/ajd6AzN4p2Jpzolk8q5Gar4tHse/nIS2idmVd+6T7/vAoDtKQ
-	vAjCUi3IG9++pcikBfLi9Rd0yIJHROnyU1OcT5hOqL5xqhRNPu7eJZADoBTUl430KurcXQD5b1J
-	HYOjhZfj5Wg0RSVtefUl5WobnsPlWdP8Ldc+0UK/STMB0C4ghSsnEvZkg89E3AQMnbbsXsQWEWD
-	J+x1ne+hHRJdrM0ny2yTL7tPbu7rsTtfCr1Jd7NXbWVmhqevHSJw2XBr/XjzQPAs2qHDSH+qaA+
-	DysMpJjos5cLgiViL4H7WoEOmAZMDVg==
-X-Received: by 2002:a05:7023:d21c:10b0:1b7:71dc:8d7c with SMTP id a92af1059eb24-1b8e7ed6bcbmr3166324c88.1.1797442642914;
-        Wed, 16 Dec 2026 09:37:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797442646; x=1798047446;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=inNCy1s9iM0jC+FmkCAL54AYYty3bH63bO6/hKi6YaU=;
+        b=VyWdbmmrR78FDWPyZRbaWZYTAD3IXvddxO8SUpB9u7HNRPWV4mg19SZgJ1nJOzsH0o
+         surAzrmPJKrHESgDaDTN7U/mlw5F3pSuMgD0h6mdKSwZD1Il/jrQATMmMiGN9ht3mPDS
+         gKX7n0SzNny2lZ9UD0tqS7Ik79WoSnfeTIHR1N5GcgMeN8uT6zxVN2s4ABrHWfmun/zS
+         6h+RjG4cxu4+P/zifY0a+5N3JGdjjMKSLzZGzfXQHGit+a3mE3L/ABNvxkuEXdDRInpr
+         jdSTTIYZckDBEX8YGSrNncJVFQRC1o7c1VzUiRENn8lfDp+jMgMVOAcQG48CO9G8PbUi
+         CX3A==
+X-Forwarded-Encrypted: i=1; AL+hErGNZskhRhwDz1LgvKmewXIykX/1Bho1Z+A23/B27+RYS7/UcDGTRU4vvUjL538NEEgX9tZ8GjJEK+U7gu6ivnRL@lists.infradead.org
+X-Gm-Message-State: AB4q+uEGSX8/ek6prcfHaAVnzuOTwLxHwoxlEku0nukDmWod+whDcFbr
+	leNKEcwYJrS55cVRFfSCipvcwbL98EMC9xDMi05CtRYK24CjH7OCJ6HR
+X-Gm-Gg: AZFdTZdqwi2ljoWRFlfjq0Csk/o5GHt80uV9sB4CqX09qQNIQ4UPP0h8dsdUXkQkkiV
+	IjPERKlicko1nNcdEJu4DJZjg7qio7J/C/VEfsBUzSLQ/1oWoYUK3y+OI6MM0naNy8foF/zbsFj
+	24TibqEu0CJx3Br5E2DBC+NftgD2ZqQcM1M/tKv2LsXA/+gu8qxRRJRESGpVHPCPM0T1PSbs7au
+	cGfqSjZGbW3/OK646Mfdk67HcFnbuOhaCPzItPufzDd/A3lBK4HN2gLWK7aYpRMGg2OsG10njCG
+	FZXUqxfPIWahBtSKT5iYNWlrsxDjXJCejFazGpF2kzMFeZqi9WCf+AbGp1yrtv8BPbc5+Bl0f1C
+	rd4ZUqieGbILt7xJ6yf3qFdsc0RnzDVRvMVrSD1lzYNR3MTjW755qUviUh3xz05C5rZBovU/ri1
+	K5vR5jCVbhs9ZQS5qlpCSOgnZA7SHh0NmDQBxy+2Kf2b40eYtWGjxNt+kWwTD9IJIKDNz/Bk/7S
+	lBTJeTVS1t5A8hT5WkUSYmOyG56V2F+dIKaiTT1DpbZxqJulAiZsq7OopRV+oZN3Ai5AG4YBQ4c
+	LmHmCsYql+dr+Weczstm+nqtzwhD4KYqWS0rJdTC4Lk3U7Z78c6GyPcyZ/M3A+Ywdis2lYDWbQH
+	MK0LkMa5F35VWCjaf3mB0i50YEq8X5A==
+X-Received: by 2002:a05:7300:6da2:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38a5460dfb5mr5061692eec.14.1797442645539;
+        Wed, 16 Dec 2026 09:37:25 -0800 (PST)
 Received: from LAPTOP-7QFHI5BH.localdomain (p1188144-ipoe.ipoe.ocn.ne.jp. [122.26.33.143])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm12239515c88.1.2026.12.16.09.37.19
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm12239515c88.1.2026.12.16.09.37.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:37:22 -0800 (PST)
+        Wed, 16 Dec 2026 09:37:25 -0800 (PST)
 From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Subject: [PATCH 0/3] pinctrl: mediatek: mt7981: Fix wm_aice group names
-Date: Thu, 17 Dec 2026 02:37:18 +0900
-Message-Id: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
+Date: Thu, 17 Dec 2026 02:37:19 +0900
+Subject: [PATCH 1/3] dt-bindings: pinctrl: mediatek,mt7981: Fix names of
+ wm_aice groups
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nz3dwSc0sLQ93yXN3EzORUXRPzpOS0FAsDy8TkZCWgpoKi1LTMCrC
- B0bEQfnFpUlZqcgnIFKXaWgBQZix1cgAAAA==
-X-Change-ID: 20261217-mt7981-wm-aice-47bcfd809acc
+Message-Id: <20261217-mt7981-wm-aice-v1-1-f98ec6b99943@gmail.com>
+References: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
+In-Reply-To: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -94,20 +93,18 @@ To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
  Daniel Golle <daniel@makrotopia.org>, Sean Wang <sean.wang@kernel.org>
 Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Minase Ray <nemu1.2500.o.o@gmail.com>, 
- stable@vger.kernel.org
+ linux-mediatek@lists.infradead.org, Minase Ray <nemu1.2500.o.o@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442639; l=1053;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442639; l=1671;
  i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=5Ph5XaWLCIm6TYAILaoKBagnyyad6YrnZyYi8y8hoAY=;
- b=/88hVqp3EUEkEuqiVnklsE7VX63+FsZmRYpIw3ZXVw0mDaAtBUMVn8yLIRly3lTEyVHLi5+Fb
- nQsEopaV7bfA9osT5Vja6SakptMDyM2KYm0UG6y1MBiM9Ete+QQDEm4
+ bh=l9m2SZ51l3NHQsS/adFjGyo2tS6FZ+paO6Ecl24boiM=;
+ b=dw8+EcgsJ70PstIYDkV0NWYIOPSjzbXbD4l5UhhPDi+x7CFAvvZksvQbV9RiM0owufaNX4MSa
+ 2/amEuD5HX+BMvqwzd4hB4EUqZtrljZX5faZo0a2nbRHp4Jp379J785
 X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
  pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_093724_592828_5C14A44D 
-X-CRM114-Status: UNSURE (   9.72  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261216_093726_784641_B854A1F5 
+X-CRM114-Status: GOOD (  14.79  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -127,31 +124,43 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The wm_aice1 and wm_aice2 pin groups of MT7981 cannot be used. The
-binding and the driver's function list both use names that do not exist.
-Fix both, and correct a typo in the pin table of the binding.
+The table in the description lists the groups wm_aice1 and wm_aice2, and
+the driver registers them under these names. The schema however only
+allows wm_aice1_1 and wm_aice1_2, which do not exist.
 
-Patch 2/3 can be applied independently of the binding patches.
+Use the names from the table. The old names never worked, because the
+driver cannot find a group with such a name, and no devicetree in the
+kernel uses them.
 
-Tested with dt_binding_check and a compile test, not on hardware.
-Prepared with the help of Claude Code.
+The driver's function list also contains the same wrong names. That is
+fixed by a separate patch in this series, so these groups cannot be
+used until both changes are applied.
 
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message. Tested with dt_binding_check, not on
+hardware.
+
+Fixes: d4059de43328 ("dt-bindings: pinctrl: add bindings for MT7981 SoC")
 Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 ---
-Minase Ray (3):
-      dt-bindings: pinctrl: mediatek,mt7981: Fix names of wm_aice groups
-      pinctrl: mediatek: mt7981: Fix names of wm_aice groups
-      dt-bindings: pinctrl: mediatek,mt7981: Fix pins of wa_aice3 group
+ Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- .../devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml          | 4 ++--
- drivers/pinctrl/mediatek/pinctrl-mt7981.c                             | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261217-mt7981-wm-aice-47bcfd809acc
+diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
+index 74d52a741..eddbd73f1 100644
+--- a/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
+@@ -176,7 +176,7 @@ patternProperties:
+             then:
+               properties:
+                 groups:
+-                  enum: [wa_aice1, wa_aice2, wm_aice1_1, wa_aice3, wm_aice1_2]
++                  enum: [wa_aice1, wa_aice2, wm_aice1, wa_aice3, wm_aice2]
+           - if:
+               properties:
+                 function:
 
-Best regards,
---  
-Minase Ray <nemu1.2500.o.o@gmail.com>
+-- 
+2.53.0
 
 
