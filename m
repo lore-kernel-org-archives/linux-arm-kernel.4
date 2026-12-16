@@ -2,166 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD9D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 06:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18622606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 06:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rVGyhAID;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=t5WtJWfQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TW+C0ZyT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=FwYuSemV;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fb3+Dz4n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=g/4U0Yy/3SFszEYw72G1S2sfmTEZRaDhdAJc73Q27lI=; b=rVGyhAIDQUpWQdigyl0YxlcjgR
-	hVgsj6m8ff5vDcBIt7AsvKY9IU9hAFR2HhWLEG3isNuQchfH3DIiV14dev8cWi9cl7GecQdKiLYPh
-	jOAD251EGlN7HWaaOUqEnxLrwXlWjOCEoh6IhykygMpteq8Nf0hfmdA2cU0ejJOtVt/lEY8dmNIjs
-	ByejcDrwRBk3eNY1h7HJ1sK60m7k8CcZVHXJ2O8S76sjOgSnetqwtI0EnWoatzB2mvOkAhEcJ/gyr
-	WAXz3k8QbI1pzzYnhxtaTos+6ORRjHBfJG17rePzdCl+/lUcp9XMr/0QcD6w0DZhtxRUngyiSTiAb
-	slAx/S1g==;
+	bh=w0xiaCkTKO0MAJYEuB8Ip8C8Jvm/V/OqdY62Isvbnk0=; b=TW+C0ZyT8huLCJ5bsVs4ic2KYE
+	n0FlsP/IZ9MX+Ydnbil5MOs0ZZeMiDd3ZAUZxCBnDysUGeQ6q9R5C+Pwr0DgLcU8vNkCZ2gtyQVRQ
+	iz6Hj66+dPAT0DjPHoEtnjxbL+z1iBKehs1Rl2IaKufcrA6dbZcXziKZK+JBNIqCtR6TtDQqd0WwD
+	JUiNaAjMpxRY0RFG3lGrRob/98+1mViME1DFqt1GC4xNhlGQXGTGr2Fh8fL3TJ91QAl7retLPI9tx
+	aLJDPfbK8dEk+vJZEgdGt6L0zPo5uqcdr0/PzOBJr3PtYbzOEkbviv9SA72lT194cUHsM7Mv2q3a7
+	9yIUyQ/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdiQX-0000000Chd9-0aQ3;
-	Wed, 16 Dec 2026 06:23:49 +0000
-Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
+	id 1xdhe3-0000000CWZu-0P79;
+	Wed, 16 Dec 2026 05:33:43 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdiQU-0000000Chcj-1g0S
+	id 1xdhdl-0000000CVvA-39Pv
+	for linux-arm-kernel@bombadil.infradead.org;
+	Wed, 16 Dec 2026 05:33:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Type:Cc:To:From:Subject:
+	Message-ID:References:Mime-Version:In-Reply-To:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=w0xiaCkTKO0MAJYEuB8Ip8C8Jvm/V/OqdY62Isvbnk0=; b=FwYuSemV3iLCQnE5JsvRUSK1a1
+	K085GthRTXYYFmpALr7IjmMm+nQroDiLmyMnwq2O8nw92fDxwWsZMQ5iIpgCzJkgn88aTkTDaQREN
+	DTSmj0rLFl3IvtHJ61+9cvO0HmsyhCZS5qpEEdAhTCmUQLnbgq83E1M1x7DNXbwOL5vUpLep1fH0A
+	6TYP3wYiMBii9Cghpl+iEspoq1g3ZUkIP6QhsooY6W12SHm7fq1oaMoEZRC3MkjVX3/znVE48okR5
+	/c5rJ8MapLxaZx6/P2cRBLKhU+40AXWmJ/W9nNDW1HEG72gNxMJ9wGv+7YeEghOJUpk+m7H47uoXb
+	frlT2q8w==;
+Received: from mail-dy1-x1348.google.com ([2607:f8b0:4864:20::1348])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdhdY-00000006Tt9-0Yrs
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 06:23:48 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OU3gyPA1rw9Y9etkerxRwNsFFcXsFRo+PUgo51x3UjM4o3D3p+2eL1Z0HQP6G1AGKdhuTA2nt5SON/4UP94ociD5rR2nGnMBS5Zpg4+zI+4q2/XvMAAecBxr0I+OvPpHW3tfjBA8fgAAg3R7FPZdzWLwAnZIwHNZDzQ9zugkcljphQ8S+IDXwctDE7d0QGnIApgcvDLOkmjgFpP6xLTLeXb2RilDb1WjOEIlS3Vic1X11TX/r1Q0N88HVU5NMM8XOxJxSKbCmow3U7/62BO5zBPzc6PsN110qkFelannGt+jNoYsY44FYmq7VQl34ggtxuhaE465OrDhO2qgICak5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=g/4U0Yy/3SFszEYw72G1S2sfmTEZRaDhdAJc73Q27lI=;
- b=ZMfQ0cwdGQS//v/8I3SO68QYIk3Oq1usBN0DT9vvDqoOHsD6kUMU51usdj3MeLK6RyzFRZgBk5DLNT4DF+6yjyp0kcF+/udkq0FFtOOXAK53Zk7K3L7TACaGlJ8z6QbMnX1e5GCq6ZKAFKPeRsGdQkGtS69dvdqdL28pcDACpU13LtsdmT4soebxAYOU9CmNMjSGm1tmP527bkEki6aeOI5Vw1Vphexu7xLh8XymR8zhZ8Dyhq0Ub94XHTXGv1SleZWSSUh7ouOgJhVGG+9KB7cAKZGqlkCGKquxpaMY/td/h953XLdVa4b5SsmGGm2qcl9KtYFuK1sCrEr6mg2QIA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=g/4U0Yy/3SFszEYw72G1S2sfmTEZRaDhdAJc73Q27lI=;
- b=t5WtJWfQo7G5pmxZjlxcs+UdNXooMyAviI/g2oeJhariTg1ZjwDutH7GXtnLscyrNeumUr1raYaPAzNhKXJ52BpWJnofW3/xtPINmSN3s8Am4cH02x1fcCG3h0I9/LMEGg2WKCRGh6clnnhjc8Vt4g7lSVJFbSuFbMb9UqIrohc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by DS2PR12MB9775.namprd12.prod.outlook.com
- (2603:10b6:8:2bb::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 06:23:41 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 06:23:40 +0000
-Message-ID: <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
-Date: Wed, 16 Dec 2026 17:23:28 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
- allocatable
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-24-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261202095446.2029567-24-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5PR01CA0091.ausprd01.prod.outlook.com
- (2603:10c6:10:207::8) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	Wed, 16 Dec 2026 05:33:24 +0000
+Received: by mail-dy1-x1348.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso4490854eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 21:33:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797399188; x=1798003988; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w0xiaCkTKO0MAJYEuB8Ip8C8Jvm/V/OqdY62Isvbnk0=;
+        b=fb3+Dz4nFRvUr1kYoxs/Ml5n9PzH9J1Bim7Rr/vqxVBYnQa8CltLuGQOcxsIneDkui
+         cWVqsAu3qy9c/mtE892V2Ly93/XxoRyzLYpcw2cxTNbYw2uRiEwL+3Z/wZRTisNM4SbH
+         FRyONjcbMWLV8jjemoGqho3ALHwBZyxd05z5R4cSnyg6IPcNHRQivUThFIZ8WbjD5iTc
+         rvt6g0t+GId4oL249WozjUsQ5QBJQ5+s5qgQprODJu8gGq1GSu66su5Cl3BfrmEega85
+         AWwi66lI/3nFFAVZO2aJyFEuVEDw9iHzkJY49K3MPAM4Y6ziOtQDgloIqSb/1nWgUj6y
+         PJng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797399188; x=1798003988;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w0xiaCkTKO0MAJYEuB8Ip8C8Jvm/V/OqdY62Isvbnk0=;
+        b=ZnxqjHTDsdETFJjEdiVnqrMaFQDA6nV+MdIE+/sCft7DCTS6Owz1qFWGymp+DaW5yr
+         KXzxETcSzqEMWJQFX1sPPbL44J/Newr+mGNQq/fXTz9fQwN+r/2GQEhYrZJNaHZa40R/
+         Vg1HqSXvYqhmnlRWwn+aFoISY1XSjmrTlJSuGUTG/KtKRKSq5ce/b7vuGvrOQmwouajN
+         hoP9S6bnnoTaceAQc16kNovHxkbbIM46+qwDudOQMYaEY443v/Wb3Mrrn51/3HrMHGiy
+         vK3VdFyh4F6JPq3F0K2LaxYnGTj6attc0aRAMyagPpKKBPn/8CV9VuxUzuICT70aam4F
+         144Q==
+X-Forwarded-Encrypted: i=1; AL+hErFlIyUVR8uJOqey2Y5f1Qxar5z4XxVYEc1KIoX6aF6h3O9PADi3Lt+es2mFAyiLlhxy6pqKZoCJEn4fJXjWP6VN@lists.infradead.org
+X-Gm-Message-State: AB4q+uHUz/KdWIb6bIgyY19HoVo9z2/Lk4+GWBFdoiqQDK994ciXkCY4
+	9LVimXT+PwHcwDuSUljSqWH3b/Guywui/PlICX8Q5s49wdMK27+/w/sGy8Cb8QPBvL5Xy9YZ/p2
+	1ITDVQc3kfA==
+X-Received: from dycpp11.prod.google.com ([2002:a05:7301:dd8b:b0:387:4168:a9bb])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:148b:b0:386:ebc5:4747
+ with SMTP id 5a478bee46e88-38a5760571fmr1475645eec.11.1797399187002; Tue, 15
+ Dec 2026 21:33:07 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:32:25 -0800
+In-Reply-To: <20261216053228.145757-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DS2PR12MB9775:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5cb8b5ef-c02e-441a-0212-08df5b3d206c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|7416014|23010399003|376014|5023799004|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: ateIzTVW17atdJQsOuW20OAtbMGQnFsA+7dr8SY5orx4RagUjhM5/5k7nKw/XX8RGFcdneqp6fYlXK5NgP3TFLBK1fG7427D60/L5a6JFTIykjaM0Sm+VSRi3eziNbjiHE7mI7ryDSBwHOvFOq8duDl5uuoZHpGWIk/31PW9KAF8S+SgwjmPSP5cmmesrR+o0/kTgVFNXl/8Iow5tlWxr+h8HViD7hFjZfx+9fUNvSKhWkLaP0l30K8Pv1UatMeh81bvZrqcIWnDHMSdeGiIJMN59kxpZEIbY/Vz/pBf7cUPvH+TwzxHLwwHZCbl1gYfbE775wHbMm/KCl7NIL9LGbId8gD51RtXNY/Q048SGw1xy1xdx9tEpLofIw4glKuL1nWu+6xV4lV+toRi+bHWqiPBjnasifo38lD+J0VSD9eDiRr8ggWKIuu/R1t/Sumk+ybNm9YLKfSHLd6cR60OaoaonT9QO+MqXgEis0m+ei5HSetmDS8SHG6zBwkKHePLUy9SuYAvKqOEHDBxOlD2Z5vgLqUuoIOjk5ERKZXPtXtCaTR9IoKFhs7oFr13pOariRKnkrDYGuGfq/YMU+0gFzC+xrYOOhR1gpMW64e4LQawZ3OWU//jJOiyqRkOY0956POlznyXOjmT0RuTMaTeH0ONQNjG4I7gquFOkxkXyQM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(23010399003)(376014)(5023799004)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N0tDeHZGSnNtS2FXc0QwcGt4VEVJbkVKSzRYS2hkYTVwNjBtOGhQNVRaUUdV?=
- =?utf-8?B?ODRGYUF0Smpqd2h6MEE3TFNzTlFXa1FtVnJCS1ltRVgyRTlNSkdTN2hOd3dZ?=
- =?utf-8?B?cXViM1Z6UitqVUdtNHVwVVhBUU52Ni9WQkF6aVRCVVMrdUhqd2ltc1NCc1hP?=
- =?utf-8?B?N0NkL2E1S21nbk5PU0pVOWJvWUJXaWNMMW9NOG1uM3VIam04MGhWS0V1cndS?=
- =?utf-8?B?ZHcwdDFLbWNVem1TTjhJQkl2RFA5TEQvcXFaUTRiWE9iUjBoTlp6NTR5d2tH?=
- =?utf-8?B?UXU0NU5ScGk5Ymc0UGFMelo0WDVNWUZTUXNMU1hSTTNnemg2MG9XSUNMek5X?=
- =?utf-8?B?S2d4RHoyM0dmalpBQSthU1VGQlBkYWNRTUpEL0NuZjVuelVUdDNVc25JLzJx?=
- =?utf-8?B?WDJaNndFSTBXRHdvbG91cEVBRytCcThobGRiR2Vzc0tDbDYrdHEwNHBHK1Zu?=
- =?utf-8?B?bkdzT0FVWjVlSVZQemJPSU1qVnI1WmVZcFVBTW01WXBBSnpHczlYTmxQeUN5?=
- =?utf-8?B?OTRRSlpMeWFVZmdyUjhpSERlYkFRNTJGdzlmZnNZRUt4blN3ZTdwcFNuVysr?=
- =?utf-8?B?bHl4N0JWMllqOVJWMHpPWFNlSXplMjJaN1hTT2ozYmtLYnBrWHJZbzNoSElU?=
- =?utf-8?B?d0NXOGdiSVlhVXpvNXZ4RHNySjM2aEExRURaaEZPbUFySmxzMUxINjhVeDhB?=
- =?utf-8?B?UlRjeFlLWlpwbnVoeDZxZ2Z6OXljZ2hNTFZZYjZJeHlxdUpKWWdYZndMT3Rl?=
- =?utf-8?B?blRCb0M4SUxiVHZIanJVbmY4dGg1bmNtU0ZOVkVKQjlHK0xSU1k5MWo1SXFH?=
- =?utf-8?B?VVJFZWpNRER6L3pobnJvbGZ2N3hRa2ROcDVEMS90S1RJMjRiVmtTcjlLUzN4?=
- =?utf-8?B?cFNHVk9XY1RXWjRUZEROSG1CNjhheDJnOE9SaXN2dG83QTRYek1ISGRBM1N6?=
- =?utf-8?B?blZXbXBMbklxYjZoV2thdWlCeFkxYnRpWDNGRkRHUEtLVlpzYWRCNTJiSEh0?=
- =?utf-8?B?bDB4KzZaZldyUXJId2hmcXk1dVRML2h4NFdvcXQ2N2IwNk5sazlndklxWUlH?=
- =?utf-8?B?b3FLdk0xTXdOa0FHRW9qM3ZKWXpiSDMwczFCOWoyOWpVRkJYZXdtVUFUNGRR?=
- =?utf-8?B?ZUpRcm12emM2NnU5c1NKd0JUNzV0Q2V6TnJnbmhicGFubUsyWnZOMGoxM0RI?=
- =?utf-8?B?UXpJaVd3bWN5MlRVTThCcHJZUWdJM0pMbjYydzF1eS85MmhIR2NoK1Z4NFZX?=
- =?utf-8?B?bGdCZ1hqNmVzWjNTTWp3QUVKQldGRDFZNFlyWWNRYTNuTGZLcm9JYXhFc2ZN?=
- =?utf-8?B?cGs0dThIL0dwaml5QUZNV01kTXhPQ0c1bkZTVjM3c3ZVWndackh5Z0NZWkF1?=
- =?utf-8?B?eGljSGtuNk1mVjRVc05GM1VLeDd1TWhlL1NRZE1nVEt0MkV4aDdPMExzWWNY?=
- =?utf-8?B?dmVQRlgrNTNodEhNeGNpL1NZYkFYSnNXVFBtTU4vdzRIM1N2VmN2L3VpRHl0?=
- =?utf-8?B?d1R4K3ZzcXNHckhDSGJuVXU0RnpoaTdhOGRTVjlTeSsrN04vdWxiOVYrT3Br?=
- =?utf-8?B?Q2JscTFZWUcyc2lqOW5vTldpQnZoVkVMenVia2ZDYU5nUlhBbFRXOStNME81?=
- =?utf-8?B?RERtRWsxK2p0cDBBS2toeFh1RlpzS1I1elVpc0lNbFpOSi9ucElkMUk0UDhm?=
- =?utf-8?B?ck9iWjdwODBZdUU5eUVIQldZeEU1dzN4L3A4aXNNS1d1WnRlcEg0VnFuZ3lP?=
- =?utf-8?B?VktOeXBJSFFYT2ZNalBaZlVhQVdhOUJtMlBsZUZpeUhoK0hMTlA0cVVJUjBv?=
- =?utf-8?B?UjgvNElqYW01NW9PZ2ZzSHdSc1ZQSDRqdlNGRHRORS8wUkQ0dFZBY1NKNWhm?=
- =?utf-8?B?THBiTVV3dmZnVnkzQXFucStJaFprRnZnbEFUVlU2SFFoZVk2MVJMOEpSZ3Mw?=
- =?utf-8?B?RHdFTGI2QWhrM25UYm43TGRwc0p0ejgvT3JBZGZyWHAweHY0aHpBSUloVE9K?=
- =?utf-8?B?Yzh3RlBZdmtTMm1sdk5GdW5UMXd5UzFLSjVVYnJ3SnIvbCtreHBIU2hWQ1pj?=
- =?utf-8?B?YTVERkJmc1loeW01ZlZaQ242YmpMYlJNdlptYi9OeHU0QnlDdzBsU2ZMeTZm?=
- =?utf-8?B?Qzk4enBoSWNZQU9SNUR6TXhWOERJdmZ5TDF1c0pmZEFQRnJJVGkycEdDY0kv?=
- =?utf-8?B?OUtGK3RqRFpBZ1F3bGdmR1d0cUgvbGt5R2Q2WnRSZmFLbmZodUg4OUtzeGR2?=
- =?utf-8?B?WlJQKzZFMkpmV1dZYlh3QVI5QmVBbjJ5eno1UlNZVDRVRGpNRDZ6QnpyOHJO?=
- =?utf-8?B?U3ZVZlY0WkExRTBka3dpY3hTYWllOTNIeitRbm15Q3hVK3FiWGoyQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5cb8b5ef-c02e-441a-0212-08df5b3d206c
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:23:40.8042
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0GsLvlyyIEYpWUtg1qocClZhwsXz96WXi5UfJdRmX46hUIiaUGkJy+ZvOnZCikgNX7yk8/w1y/JLgr+azZh/jA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9775
+Mime-Version: 1.0
+References: <20261216053228.145757-1-irogers@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216053228.145757-14-irogers@google.com>
+Subject: [RFC PATCH v5 13/16] selftests/perf_events: Add Minimal DWARF CFI
+ deferred user unwind test
+From: Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	jremus@linux.ibm.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
+	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
+	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
+	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com, 
+	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org, arnd@arndb.de, 
+	linux-arch@vger.kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org, 
+	acme@kernel.org, namhyung@kernel.org, linux-perf-users@vger.kernel.org, 
+	wnliu@google.com, dylanbhatch@google.com, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_222346_553538_60A79DBD 
-X-CRM114-Status: GOOD (  27.78  )
-X-Spam-Score: -3.6 (---)
+X-CRM114-CacheID: sfid-20261216_053312_225721_1BC95D3B 
+X-CRM114-Status: GOOD (  20.54  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -172,195 +118,1108 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
-> CoCo shared memory may need to be allocated and transitioned in units larger
-> than the requested object. Before this change, users handled the resulting
-> capacity as follows:
-> 
->    User                         Rounded capacity reused
->    dma-buf system heap          no
->    DMA-direct                   no
->    regular GIC tables           no
->    small GIC ITTs               yes, through a gen_pool
->    early SWIOTLB pool           no
->    late SWIOTLB pool            yes
->    persistent dynamic SWIOTLB   no
->    transient dynamic SWIOTLB    no, one mapping only
->    atomic DMA pools             yes, through a gen_pool
->    restricted SWIOTLB pool      no additional padding
-> 
-> Improve the early and persistent dynamic SWIOTLB pools. They already own
-> and transition backing rounded to the shared granule size, and SWIOTLB
-> is itself a suballocator. Advertise the rounded extent as slots, size
-> the slot metadata to match. This makes the extra capacity available
-> without reserving more backing memory.
-> 
-> Record the rounded capacity for buddy-backed shared transient pools too.
-> Keep the original suballocation size for non-blocking shared transient
-> pools, which allocate from the atomic DMA pools.
-> 
-> With pool start and end recording the rounded backing extent, use the
-> recorded size for memory transitions and freeing without aligning it
-> again. Keep the atomic-pool return first in swiotlb_free_tlb(), so those
-> suballocations are returned using their original size.
-> 
-> Do not attempt the same optimization for dma-buf, DMA-direct or regular
-> GIC objects. Those allocations have independent caller-visible sizes and
-> lifetimes. Reusing their padding requires a shared-granule suballocator
-> with reference counting, per-object mappings and accounting.
-> 
-> Note:
-> For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
-> already multiples of the 256 KiB IO_TLB segment size. Consequently, the
-> rounding does not change any runtime values on current CCA systems. It
-> instead makes the code express the intended invariant that pool metadata
-> describes the complete shared-granule-aligned backing allocation.
-> 
-> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   kernel/dma/swiotlb.c | 40 +++++++++++++++++++++++++++++-----------
->   1 file changed, 29 insertions(+), 11 deletions(-)
-> 
-> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-> index dbeb600cbf24..2ef9cdda4d7b 100644
-> --- a/kernel/dma/swiotlb.c
-> +++ b/kernel/dma/swiotlb.c
-> @@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
->   	return DIV_ROUND_UP(val, IO_TLB_SIZE);
->   }
->   
-> +static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
-> +{
-> +	unsigned long bytes = nslabs << IO_TLB_SHIFT;
-> +
-> +	bytes = ALIGN(bytes, cc_shared_granule_size());
-> +
-> +	return bytes >> IO_TLB_SHIFT;
-> +}
-> +
->   static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
->   {
->   	unsigned long i;
-> @@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
->   	if (!mem->nslabs || mem->late_alloc)
->   		return;
->   
-> -	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
-> +	bytes = mem->nslabs << IO_TLB_SHIFT;
->   
->   	if (io_tlb_default_mem.cc_shared) {
->   		int ret;
-> @@ -432,11 +441,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
->   }
->   
->   static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
-> -		unsigned int flags,
-> +		unsigned long *alloc_nslabs, unsigned int flags,
->   		int (*remap)(void *tlb, unsigned long nslabs))
->   {
-> +	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
-> +	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
->   	void *tlb;
-> -	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
->   
->   	/*
->   	 * By default allocate the bounce buffer memory from low memory, but
-> @@ -454,12 +464,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
->   		return NULL;
->   	}
->   
-> -	if (remap && remap(tlb, nslabs) < 0) {
-> +	if (remap && remap(tlb, aligned_nslabs) < 0) {
->   		memblock_free(tlb, bytes);
->   		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
->   		return NULL;
->   	}
->   
-> +	*alloc_nslabs = aligned_nslabs;
->   	return tlb;
->   }
->   
-> @@ -472,6 +483,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->   {
->   	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
->   	unsigned long nslabs;
-> +	unsigned long alloc_nslabs;
->   	unsigned int nareas;
->   	size_t alloc_size;
->   	void *tlb;
-> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->   		swiotlb_adjust_nareas(num_possible_cpus());
->   
->   	nslabs = default_nslabs;
-> -	nareas = limit_nareas(default_nareas, nslabs);
-> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
-> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
-> +					     remap)) == NULL) {
->   		if (nslabs <= IO_TLB_MIN_SLABS)
->   			return;
->   		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+Add a multi-architecture kselftest (unwind_user_cfi) under
+tools/testing/selftests/perf_events/ exercising deferred user-space
+callchain unwinding (PERF_RECORD_CALLCHAIN_DEFERRED) compiled with
+-O2 -fomit-frame-pointer -fasynchronous-unwind-tables across:
+ 1. Standard SP-based frames with the architectural frame-pointer
+    register (%rbp / x29 / s0) explicitly clobbered
+ 2. Dynamic alloca() VLA FP-based frames (DW_CFA_def_cfa_register)
+ 3. 64-byte stack-realigned frames (DRAP on x86-64)
+ 4. Shrink-wrapped early-return functions (remember_state/restore_state)
+ 5. Anonymous RX JIT-style frame-pointer stubs lacking .eh_frame_hdr
+    (including a >16-byte AArch64 frame testing state->sp_valid across
+    FP -> CFI transitions), exercising per-frame CFI -> FP -> CFI -> FP
+    -> CFI fallback and negative VMA caching in find_user_eh_frame_hdr()
+ 6. Signal-interrupted canonical PLT stubs lacking .eh_frame FDEs (as
+    emitted by ld.lld), exercising signal trampoline unwinding and
+    unwind_user_cfi_plt_frame() recovery back to an FP-clobbered caller
+ 7. Self-contained x86-64 and i386 leaf assembly routines matching
+    OpenSSL/BoringSSL perlasm patterns (no libcrypto dependency):
+    dynamically realigned stack frames using DW_CFA_def_cfa_expression
+    with trailing DW_OP_plus_uconst (*(SP + off) + ws) and
+    scratch-register CFA frames (DW_CFA_def_cfa_register %r9 / %edx)
+    resolved via unwind_user_get_reg()
 
+Define __always_inline locally, clear Thumb bit 0 on __arm__ in
+caller_return_ip(), read data_head without 64-bit libatomic helpers,
+preserve errno across cleanup on setup errors, and inspect
+PERF_RECORD_SAMPLE records for PERF_CONTEXT_USER_DEFERRED so the test
+only skips when the kernel lacks CONFIG_UNWIND_USER and fails if deferred
+delivery was promised without emitting PERF_RECORD_CALLCHAIN_DEFERRED.
+Failing perf ioctls exit with a failure, a PLT setup failure (sigaction()
+or mprotect()) is reported as an error rather than a skip, and a missing
+JIT stub is noted in the output.
 
-The loop is trying to allocate 2 times fewer memory on every iteration but swiotlb_memblock_alloc() bumps the nslabs to the granule size if the requested memory for nslabs is smaller than cc_shared_granule_size()). Hardly possible in the real life I suppose (although I am considering making cc_shared_granule_size() return 2MB on AMD) but confusing, do I miss something?
+The PLT and perlasm leaf stubs are written in top-level asm(), so define
+their symbols as global, hidden functions and mark plt_test_got used
+(and externally_visible where supported) so the test also links with
+-flto, and disable RISC-V linker relaxation around the stub so the
+auipc + ld + jalr sequence matched by unwind_user_cfi_plt_frame() is
+not rewritten into a gp-relative load.
 
-Thanks,
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ .../testing/selftests/perf_events/.gitignore  |    1 +
+ tools/testing/selftests/perf_events/Makefile  |    4 +-
+ .../selftests/perf_events/unwind_user_cfi.c   | 1017 +++++++++++++++++
+ 3 files changed, 1021 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/perf_events/unwind_user_cfi.c
 
-
-
-> -		nareas = limit_nareas(nareas, nslabs);
->   	}
->   
-> +	nslabs = alloc_nslabs;
-> +	nareas = limit_nareas(default_nareas, nslabs);
-> +
->   	if (default_nslabs != nslabs) {
->   		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
->   			default_nslabs, nslabs);
-> @@ -684,7 +698,7 @@ void __init swiotlb_exit(void)
->   	io_tlb_default_mem.nslabs = 0;
->   #endif
->   	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
-> -	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
-> +	tbl_size = mem->end - mem->start;
->   	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
->   
->   	if (io_tlb_default_mem.cc_shared) {
-> @@ -824,9 +838,6 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
->   	    dma_free_from_pool(NULL, vaddr, bytes))
->   		return;
->   
-> -	if (cc_shared)
-> -		bytes = ALIGN(bytes, cc_shared_granule_size());
-> -
->   	/* Intentional leak if pages cannot be encrypted again. */
->   	if (!cc_shared ||
->   	    !cc_make_private(vaddr, bytes))
-> @@ -883,6 +894,13 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
->   		tlb_size = nslabs << IO_TLB_SHIFT;
->   	}
->   
-> +	/* Account for granule rounding in buddy-backed shared allocations. */
-> +	if (mem->cc_shared &&
-> +	    (!dev || gfpflags_allow_blocking(gfp))) {
-> +		nslabs = swiotlb_align_nslabs(nslabs);
-> +		tlb_size = nslabs << IO_TLB_SHIFT;
-> +	}
-> +
->   	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
->   	pool->slots = (struct io_tlb_slot *)
->   		__get_free_pages(gfp, slot_order);
-
+diff --git a/tools/testing/selftests/perf_events/.gitignore b/tools/testing/selftests/perf_events/.gitignore
+index 4931b3b6bbd3..4567b6563646 100644
+--- a/tools/testing/selftests/perf_events/.gitignore
++++ b/tools/testing/selftests/perf_events/.gitignore
+@@ -3,3 +3,4 @@ sigtrap_threads
+ remove_on_exec
+ watermark_signal
+ mmap
++unwind_user_cfi
+diff --git a/tools/testing/selftests/perf_events/Makefile b/tools/testing/selftests/perf_events/Makefile
+index 2e5d85770dfe..6a3a774544e8 100644
+--- a/tools/testing/selftests/perf_events/Makefile
++++ b/tools/testing/selftests/perf_events/Makefile
+@@ -2,5 +2,7 @@
+ CFLAGS += -Wl,-no-as-needed -Wall $(KHDR_INCLUDES)
+ LDFLAGS += -lpthread
+ 
+-TEST_GEN_PROGS := sigtrap_threads remove_on_exec watermark_signal mmap
++TEST_GEN_PROGS := sigtrap_threads remove_on_exec watermark_signal mmap unwind_user_cfi
+ include ../lib.mk
++
++$(OUTPUT)/unwind_user_cfi: CFLAGS += $(TOOLS_INCLUDES) -O2 -fomit-frame-pointer -fasynchronous-unwind-tables
+diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tools/testing/selftests/perf_events/unwind_user_cfi.c
+new file mode 100644
+index 000000000000..8d2da9ae06dc
+--- /dev/null
++++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
+@@ -0,0 +1,1017 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * unwind_user_cfi.c - Multi-arch selftest for Minimal DWARF CFI user unwinding.
++ *
++ * Verifies that deferred user-space stack unwinding (PERF_RECORD_CALLCHAIN_DEFERRED)
++ * accurately walks user callchains compiled with -fomit-frame-pointer across:
++ *   1. Standard SP-based frames with the frame-pointer register (%rbp / x29 / s0)
++ *      explicitly clobbered to defeat FP unwinding
++ *   2. Dynamic alloca()/VLA FP-based frames (DW_CFA_def_cfa_register)
++ *   3. 64-byte aligned stack-realigned frames (DRAP on x86-64)
++ *   4. Multi-return shrink-wrapped epilogue functions (remember/restore_state)
++ *   5. Anonymous RX JIT-style frame-pointer stubs lacking .eh_frame_hdr,
++ *      verifying per-frame CFI -> FP -> CFI -> FP -> CFI hybrid fallback and
++ *      negative VMA caching in find_user_eh_frame_hdr()
++ *   6. Signal-interrupted canonical PLT stubs lacking .eh_frame FDEs
++ *      (as emitted by ld.lld), verifying unwind_user_cfi_plt_frame() recovery
++ *      across signal trampoline -> PLT stub -> FP-clobbered caller -> main
++ *   7. Hand-written x86 leaf assembly routines matching OpenSSL/BoringSSL
++ *      perlasm patterns: dynamically realigned stacks using
++ *      DW_CFA_def_cfa_expression with trailing DW_OP_plus_uconst
++ *      (*(SP + off) + ws) and scratch-register CFA definitions
++ *      (DW_CFA_def_cfa_register %r9 / %edx) resolved via unwind_user_get_reg()
++ */
++
++#define _GNU_SOURCE
++#include <alloca.h>
++#include <endian.h>
++#include <errno.h>
++#include <inttypes.h>
++#include <link.h>
++#include <linux/perf_event.h>
++#include <signal.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
++#include <time.h>
++#include <unistd.h>
++
++#include "kselftest.h"
++
++#undef __always_inline
++#define __always_inline	inline __attribute__((always_inline))
++#define noinline	__attribute__((noinline))
++#if __has_attribute(noclone)
++#define __noclone	__attribute__((noclone))
++#else
++#define __noclone
++#endif
++#define __aligned(x)	__attribute__((aligned(x)))
++#define __CFI_STR(x)	#x
++#define CFI_STR(x)	__CFI_STR(x)
++
++struct perf_record_sample_cc {
++	struct perf_event_header header;
++	uint64_t ip;
++	uint64_t nr;
++	uint64_t ips[];
++};
++
++struct perf_record_deferred {
++	struct perf_event_header header;
++	uint64_t cookie;
++	uint64_t nr;
++	uint64_t ips[];
++};
++
++/*
++ * Tiny architecture-specific machine-code stubs for:
++ *   int jit_stub(int (*fn)(int), int arg);
++ *
++ * Mapped into an anonymous PROT_READ | PROT_EXEC VMA without an ELF header or
++ * PT_GNU_EH_FRAME segment. Each stub establishes a standard architectural
++ * frame-pointer record before calling fn(arg), forcing unwind_user_next() to
++ * fall back from UNWIND_USER_TYPE_CFI to UNWIND_USER_TYPE_FP on the JIT frames
++ * and resume UNWIND_USER_TYPE_CFI on the surrounding -fomit-frame-pointer C
++ * frames.
++ */
++#if defined(__x86_64__)
++#define HAVE_JIT_FP_STUB 1
++static const uint8_t jit_stub_code[] = {
++	0xf3, 0x0f, 0x1e, 0xfa,		/* endbr64 */
++	0x55,				/* push   %rbp */
++	0x48, 0x89, 0xe5,		/* mov    %rsp, %rbp */
++	0x48, 0x89, 0xf8,		/* mov    %rdi, %rax */
++	0x89, 0xf7,			/* mov    %esi, %edi */
++	0xff, 0xd0,			/* call   *%rax */
++	0x5d,				/* pop    %rbp */
++	0xc3,				/* ret */
++};
++#elif defined(__i386__)
++#define HAVE_JIT_FP_STUB 1
++static const uint8_t jit_stub_code[] = {
++	0xf3, 0x0f, 0x1e, 0xfb,		/* endbr32 */
++	0x55,				/* push   %ebp */
++	0x89, 0xe5,			/* mov    %esp, %ebp */
++	0x83, 0xec, 0x04,		/* sub    $4, %esp */
++	0xff, 0x75, 0x0c,		/* pushl  12(%ebp) */
++	0xff, 0x55, 0x08,		/* call   *8(%ebp) */
++	0x83, 0xc4, 0x08,		/* add    $8, %esp */
++	0x5d,				/* pop    %ebp */
++	0xc3,				/* ret */
++};
++#elif defined(__aarch64__)
++#define HAVE_JIT_FP_STUB 1
++#define HAVE_JIT_FP_STUB_LE32 1
++/*
++ * Allocate a 32-byte frame (> 16 bytes) with {x29, x30} at [sp, #0] per
++ * AArch64 PCS so fp + 16 != caller_sp, exercising state->sp_valid tracking.
++ */
++static const uint32_t jit_stub_code[] = {
++	0xd503245fU,			/* bti    c */
++	0xa9be7bfdU,			/* stp    x29, x30, [sp, #-32]! */
++	0x910003fdU,			/* mov    x29, sp */
++	0xaa0003e9U,			/* mov    x9, x0 */
++	0x2a0103e0U,			/* mov    w0, w1 */
++	0xd63f0120U,			/* blr    x9 */
++	0xa8c27bfdU,			/* ldp    x29, x30, [sp], #32 */
++	0xd65f03c0U,			/* ret */
++};
++#elif defined(__riscv) && __riscv_xlen == 64
++#define HAVE_JIT_FP_STUB 1
++#define HAVE_JIT_FP_STUB_LE32 1
++static const uint32_t jit_stub_code[] = {
++	0xff010113U,			/* addi   sp, sp, -16 */
++	0x00813023U,			/* sd     s0, 0(sp) */
++	0x00113423U,			/* sd     ra, 8(sp) */
++	0x01010413U,			/* addi   s0, sp, 16 */
++	0x00050313U,			/* mv     t1, a0 */
++	0x00058513U,			/* mv     a0, a1 */
++	0x000300e7U,			/* jalr   ra, 0(t1) */
++	0x00813083U,			/* ld     ra, 8(sp) */
++	0x00013403U,			/* ld     s0, 0(sp) */
++	0x01010113U,			/* addi   sp, sp, 16 */
++	0x00008067U,			/* ret */
++};
++#else
++#define HAVE_JIT_FP_STUB 0
++#endif
++
++static int (*g_jit_fn)(int (*fn)(int), int arg);
++
++static uintptr_t expect_ip_leaf;
++static uintptr_t expect_ip_shrink;
++static uintptr_t expect_ip_jit;
++static uintptr_t expect_ip_bridge;
++static uintptr_t expect_ip_drap;
++static uintptr_t expect_ip_vla;
++static uintptr_t expect_ip_clobber;
++static uintptr_t expect_ip_main;
++
++static __always_inline uintptr_t caller_return_ip(void)
++{
++	uintptr_t ip = (uintptr_t)__builtin_extract_return_addr(__builtin_return_address(0));
++
++#ifdef __arm__
++	ip &= ~(uintptr_t)1;
++#endif
++	return ip;
++}
++
++#if defined(__x86_64__) || defined(__i386__) || defined(__aarch64__) || \
++	defined(__riscv)
++#define HAVE_PLT_STUB_TEST 1
++
++static uintptr_t expect_ip_plt_main;
++
++/*
++ * Canonical PLT stub emitted in .text without .cfi_startproc (no FDE) plus a
++ * page-aligned GOT slot. Protecting plt_test_got with PROT_NONE forces a
++ * deterministic SIGSEGV right on the PLT GOT dereference; the signal handler
++ * restores PROT_READ | PROT_WRITE and sleeps to capture a deferred unwind
++ * walking signal handler -> sigreturn -> PLT stub -> FP-clobbered caller.
++ *
++ * The stub and its return target are defined in top-level asm() but called
++ * from C, so PLT_TEST_FUNC() makes them global, hidden and typed functions:
++ * a bare asm label is local to the asm's object and fails to resolve when
++ * -flto places the asm and its C callers in different partitions.
++ * plt_test_got is only referenced by name from the asm, so it must be marked
++ * used (and, for GCC, externally_visible) to stop LTO discarding or
++ * privatizing it.
++ */
++union plt_got_page {
++	void (*fn)(void);
++	uint8_t page[65536];
++};
++
++#if __has_attribute(externally_visible)
++#define __plt_got_visible	__attribute__((used, externally_visible))
++#else
++#define __plt_got_visible	__attribute__((used))
++#endif
++
++extern union plt_got_page plt_test_got;
++union plt_got_page __aligned(65536) __plt_got_visible plt_test_got;
++
++extern void plt_test_stub(void);
++extern void plt_test_ret(void);
++
++#if defined(__aarch64__)
++#define PLT_TEST_FUNC_TYPE	"%function"
++#else
++#define PLT_TEST_FUNC_TYPE	"@function"
++#endif
++#define PLT_TEST_FUNC(name)						\
++	".globl " #name "\n"						\
++	".hidden " #name "\n"						\
++	".type " #name ", " PLT_TEST_FUNC_TYPE "\n"			\
++	#name ":\n"
++
++#if defined(__x86_64__)
++asm(
++	".pushsection .text\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_ret)
++	".byte 0xf3, 0x0f, 0x1e, 0xfa\n" /* endbr64 */
++	"ret\n"
++	".p2align 4\n"
++	"plt_test_plt0:\n"
++	".byte 0xff, 0x35, 0, 0, 0, 0\n"
++	".byte 0xff, 0x25, 2, 0, 0, 0\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_stub)
++	"jmp *plt_test_got(%rip)\n"
++	".byte 0x68, 0, 0, 0, 0\n"
++	".byte 0xe9\n"
++	".long plt_test_plt0 - (. + 4)\n"
++	".popsection\n"
++);
++#elif defined(__i386__)
++asm(
++	".pushsection .text\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_ret)
++	".byte 0xf3, 0x0f, 0x1e, 0xfb\n" /* endbr32 */
++	"ret\n"
++	".p2align 4\n"
++	"plt_test_plt0:\n"
++	".byte 0xff, 0xb3, 4, 0, 0, 0\n"
++	".byte 0xff, 0xa3, 8, 0, 0, 0\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_stub)
++	".byte 0xff, 0xa3, 0, 0, 0, 0\n"
++	".byte 0x68, 0, 0, 0, 0\n"
++	".byte 0xe9\n"
++	".long plt_test_plt0 - (. + 4)\n"
++	".popsection\n"
++);
++#elif defined(__aarch64__)
++asm(
++	".pushsection .text\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_ret)
++	".inst 0xd503245f\n" /* bti c */
++	"ret\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_stub)
++	"adrp x16, plt_test_got\n"
++	"ldr x17, [x16, :lo12:plt_test_got]\n"
++	"add x16, x16, :lo12:plt_test_got\n"
++	"br x17\n"
++	".popsection\n"
++);
++#elif defined(__riscv)
++#if __riscv_xlen == 64
++#define RV_PLT_LD "ld"
++#else
++#define RV_PLT_LD "lw"
++#endif
++/*
++ * norvc keeps the 4-byte encodings unwind_user_cfi_plt_frame() matches, and
++ * norelax stops the linker rewriting auipc + ld/lw into a gp-relative load
++ * when plt_test_got lies within +/- 2 KiB of __global_pointer$ (non-PIE and
++ * static builds).
++ */
++asm(
++	".pushsection .text\n"
++	".option push\n"
++	".option norvc\n"
++	".option norelax\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_ret)
++	"ret\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_stub)
++	"1:\n"
++	"auipc t3, %pcrel_hi(plt_test_got)\n"
++	RV_PLT_LD " t3, %pcrel_lo(1b)(t3)\n"
++	"jalr t1, t3\n"
++	"nop\n"
++	".option pop\n"
++	".popsection\n"
++);
++#endif
++
++static volatile sig_atomic_t plt_sigsegv_hits;
++static size_t plt_prot_sz;
++
++noinline __noclone
++static void plt_sigsegv_handler(int sig)
++{
++	struct timespec ts = { .tv_sec = 0, .tv_nsec = 1000 * 1000 };
++
++	(void)sig;
++	if (plt_sigsegv_hits++)
++		_exit(1);
++
++	if (syscall(__NR_mprotect, &plt_test_got, plt_prot_sz,
++		    PROT_READ | PROT_WRITE) != 0)
++		_exit(1);
++
++	nanosleep(&ts, /*rem=*/NULL);
++}
++
++noinline __noclone
++static int cfi_plt_caller(int x)
++{
++#if defined(__x86_64__)
++	register long bad_fp asm("rbp") = 0x2468ace0L + x;
++#elif defined(__aarch64__)
++	register long bad_fp asm("x29") = 0x2468ace0L + x;
++#elif defined(__riscv)
++	register long bad_fp asm("s0") = 0x2468ace0L + x;
++#else
++	long bad_fp = 0x2468ace0L + x;
++#endif
++	char pad[32];
++
++	expect_ip_plt_main = caller_return_ip();
++	asm volatile("" : "+r"(x));
++	memset(pad, x, sizeof(pad));
++	asm volatile("" : "+r"(bad_fp), "+m"(pad) :: "memory");
++#if defined(__i386__)
++	{
++		void *got_ptr = &plt_test_got;
++
++		asm volatile("xchgl %%ebx, %%eax\n\t"
++			     "call plt_test_stub\n\t"
++			     "xchgl %%ebx, %%eax\n\t"
++			     : "+a"(got_ptr) : : "cc", "memory");
++	}
++#else
++	plt_test_stub();
++#endif
++	return (int)bad_fp ^ pad[0];
++}
++#else
++#define HAVE_PLT_STUB_TEST 0
++#endif
++
++#if defined(__x86_64__) || defined(__i386__)
++#define HAVE_PERLASM_LEAF_TEST 1
++
++struct perlasm_timespec {
++	long tv_sec;
++	long tv_nsec;
++};
++
++static uintptr_t expect_ip_perlasm_ind_main;
++static uintptr_t expect_ip_perlasm_reg_main;
++
++extern void cfi_perlasm_indirect_leaf(const struct perlasm_timespec *ts);
++extern char cfi_perlasm_indirect_leaf_end[];
++extern void cfi_perlasm_reg_cfa_leaf(const struct perlasm_timespec *ts);
++extern char cfi_perlasm_reg_cfa_leaf_end[];
++
++#define PERLASM_END_LABEL(name)						\
++	".size " #name ", . - " #name "\n"				\
++	".globl " #name "_end\n"					\
++	".hidden " #name "_end\n"					\
++	#name "_end:\n"
++
++/*
++ * Self-contained leaf assembly functions modeling OpenSSL/BoringSSL x86
++ * perlasm routines without requiring a libcrypto dependency:
++ *  - cfi_perlasm_indirect_leaf() dynamically realigns SP, saves entry SP on
++ *    the stack, clobbers FP, and defines CFA via DW_CFA_def_cfa_expression:
++ *    DW_OP_breg(SP) +24, DW_OP_deref, DW_OP_plus_uconst <ws>.
++ *  - cfi_perlasm_reg_cfa_leaf() saves entry SP in a scratch register (%r9 on
++ *    x86-64, %edx on i386 to also verify swapped i386 ecx/edx DWARF register
++ *    numbers), dynamically realigns SP, clobbers FP, and defines CFA via
++ *    DW_CFA_def_cfa_register so unwind_user_get_reg() resolves the topmost
++ *    frame directly from pt_regs.
++ */
++#if defined(__x86_64__)
++asm(
++	".pushsection .text\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(cfi_perlasm_indirect_leaf)
++	".cfi_startproc\n"
++	".byte 0xf3, 0x0f, 0x1e, 0xfa\n" /* endbr64 */
++	"movq %rsp, %rax\n"
++	".cfi_def_cfa_register %rax\n"
++	"pushq %rbp\n"
++	".cfi_offset %rbp, -16\n"
++	"andq $-64, %rsp\n"
++	"subq $64, %rsp\n"
++	"movq %rax, 24(%rsp)\n"
++	/* DW_CFA_def_cfa_expression: DW_OP_breg7 +24, DW_OP_deref, DW_OP_plus_uconst 8 */
++	".cfi_escape 0x0f, 5, 0x77, 0x18, 0x06, 0x23, 0x08\n"
++	"movabsq $0x13579bdf2468ace0, %rbp\n"
++	"movl $" CFI_STR(__NR_nanosleep) ", %eax\n"
++	"xorl %esi, %esi\n"
++	"syscall\n"
++	"movq 24(%rsp), %rsi\n"
++	".cfi_def_cfa %rsi, 8\n"
++	"movq -8(%rsi), %rbp\n"
++	".cfi_restore %rbp\n"
++	"movq %rsi, %rsp\n"
++	".cfi_def_cfa_register %rsp\n"
++	"ret\n"
++	".cfi_endproc\n"
++	PERLASM_END_LABEL(cfi_perlasm_indirect_leaf)
++	".p2align 4\n"
++	PLT_TEST_FUNC(cfi_perlasm_reg_cfa_leaf)
++	".cfi_startproc\n"
++	".byte 0xf3, 0x0f, 0x1e, 0xfa\n" /* endbr64 */
++	"movq %rsp, %r9\n"
++	".cfi_def_cfa_register %r9\n"
++	"pushq %rbp\n"
++	".cfi_offset %rbp, -16\n"
++	"andq $-64, %rsp\n"
++	"subq $64, %rsp\n"
++	"movabsq $0x13579bdf2468ace0, %rbp\n"
++	"movl $" CFI_STR(__NR_nanosleep) ", %eax\n"
++	"xorl %esi, %esi\n"
++	"syscall\n"
++	"movq -8(%r9), %rbp\n"
++	".cfi_restore %rbp\n"
++	"movq %r9, %rsp\n"
++	".cfi_def_cfa_register %rsp\n"
++	"ret\n"
++	".cfi_endproc\n"
++	PERLASM_END_LABEL(cfi_perlasm_reg_cfa_leaf)
++	".popsection\n"
++);
++#elif defined(__i386__)
++asm(
++	".pushsection .text\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(cfi_perlasm_indirect_leaf)
++	".cfi_startproc\n"
++	".byte 0xf3, 0x0f, 0x1e, 0xfb\n" /* endbr32 */
++	"movl %esp, %eax\n"
++	".cfi_def_cfa_register %eax\n"
++	"pushl %ebp\n"
++	".cfi_offset %ebp, -8\n"
++	"pushl %ebx\n"
++	".cfi_offset %ebx, -12\n"
++	"andl $-64, %esp\n"
++	"subl $64, %esp\n"
++	"movl %eax, 24(%esp)\n"
++	/* DW_CFA_def_cfa_expression: DW_OP_breg4 +24, DW_OP_deref, DW_OP_plus_uconst 4 */
++	".cfi_escape 0x0f, 5, 0x74, 0x18, 0x06, 0x23, 0x04\n"
++	"movl 4(%eax), %ebx\n"
++	"movl $0x13579bdf, %ebp\n"
++	"movl $" CFI_STR(__NR_nanosleep) ", %eax\n"
++	"xorl %ecx, %ecx\n"
++	"int $0x80\n"
++	"movl 24(%esp), %edx\n"
++	".cfi_def_cfa %edx, 4\n"
++	"movl -8(%edx), %ebx\n"
++	".cfi_restore %ebx\n"
++	"movl -4(%edx), %ebp\n"
++	".cfi_restore %ebp\n"
++	"movl %edx, %esp\n"
++	".cfi_def_cfa_register %esp\n"
++	"ret\n"
++	".cfi_endproc\n"
++	PERLASM_END_LABEL(cfi_perlasm_indirect_leaf)
++	".p2align 4\n"
++	PLT_TEST_FUNC(cfi_perlasm_reg_cfa_leaf)
++	".cfi_startproc\n"
++	".byte 0xf3, 0x0f, 0x1e, 0xfb\n" /* endbr32 */
++	"movl %esp, %edx\n"
++	".cfi_def_cfa_register %edx\n"
++	"pushl %ebp\n"
++	".cfi_offset %ebp, -8\n"
++	"pushl %ebx\n"
++	".cfi_offset %ebx, -12\n"
++	"andl $-64, %esp\n"
++	"subl $64, %esp\n"
++	"movl $0x13579bdf, %ebp\n"
++	"movl 4(%edx), %ebx\n"
++	"movl $" CFI_STR(__NR_nanosleep) ", %eax\n"
++	"xorl %ecx, %ecx\n"
++	"int $0x80\n"
++	"movl -8(%edx), %ebx\n"
++	".cfi_restore %ebx\n"
++	"movl -4(%edx), %ebp\n"
++	".cfi_restore %ebp\n"
++	"movl %edx, %esp\n"
++	".cfi_def_cfa_register %esp\n"
++	"ret\n"
++	".cfi_endproc\n"
++	PERLASM_END_LABEL(cfi_perlasm_reg_cfa_leaf)
++	".popsection\n"
++);
++#endif
++
++noinline __noclone
++static int cfi_perlasm_ind_caller(int x)
++{
++#if defined(__x86_64__)
++	register long bad_fp asm("rbp") = 0x3579bdf1L + x;
++#else
++	long bad_fp = 0x3579bdf1L + x;
++#endif
++	struct perlasm_timespec ts = { .tv_sec = 0, .tv_nsec = 1000 * 1000 };
++	char pad[32];
++
++	expect_ip_perlasm_ind_main = caller_return_ip();
++	asm volatile("" : "+r"(x));
++	memset(pad, x, sizeof(pad));
++	asm volatile("" : "+r"(bad_fp), "+m"(pad) :: "memory");
++	cfi_perlasm_indirect_leaf(&ts);
++	return (int)bad_fp ^ pad[0];
++}
++
++noinline __noclone
++static int cfi_perlasm_reg_caller(int x)
++{
++#if defined(__x86_64__)
++	register long bad_fp asm("rbp") = 0x468ace12L + x;
++#else
++	long bad_fp = 0x468ace12L + x;
++#endif
++	struct perlasm_timespec ts = { .tv_sec = 0, .tv_nsec = 1000 * 1000 };
++	char pad[32];
++
++	expect_ip_perlasm_reg_main = caller_return_ip();
++	asm volatile("" : "+r"(x));
++	memset(pad, x, sizeof(pad));
++	asm volatile("" : "+r"(bad_fp), "+m"(pad) :: "memory");
++	cfi_perlasm_reg_cfa_leaf(&ts);
++	return (int)bad_fp ^ pad[0];
++}
++#else
++#define HAVE_PERLASM_LEAF_TEST 0
++#endif
++
++static long sys_perf_event_open(struct perf_event_attr *attr, pid_t pid,
++				int cpu, int group_fd, unsigned long flags)
++{
++	return syscall(__NR_perf_event_open, attr, pid, cpu, group_fd, flags);
++}
++
++noinline __noclone
++static void cfi_do_nanosleep(const struct timespec *ts)
++{
++	expect_ip_leaf = caller_return_ip();
++	asm volatile("" ::: "memory");
++	nanosleep(ts, /*rem=*/NULL);
++	asm volatile("" ::: "memory");
++}
++
++noinline __noclone
++static void cfi_leaf_sleep(void)
++{
++	struct timespec ts = { .tv_sec = 0, .tv_nsec = 1000 * 1000 };
++
++	expect_ip_shrink = caller_return_ip();
++	asm volatile("" ::: "memory");
++	cfi_do_nanosleep(&ts);
++	asm volatile("" ::: "memory");
++}
++
++/* 4. Shrink-wrapped early-return epilogue before main call */
++noinline __noclone
++static int cfi_shrink_wrap(int mode)
++{
++	expect_ip_jit = caller_return_ip();
++	if (mode < 0)
++		return -1;
++
++	{
++		char pad[32];
++
++		memset(pad, mode, sizeof(pad));
++		asm volatile("" : "+m"(pad) :: "memory");
++		cfi_leaf_sleep();
++		return pad[0];
++	}
++}
++
++/*
++ * 5. Hybrid CFI -> FP -> CFI -> FP -> CFI bridge:
++ *    cfi_pre_jit -> jit_stub #1 -> cfi_jit_bridge -> cfi_mid_jit ->
++ *    jit_stub #2 -> cfi_shrink_wrap
++ *
++ * Invoking the anonymous RX JIT stub twice with -fomit-frame-pointer C frames
++ * in between exercises both per-frame CFI<->FP transitions and negative VMA
++ * cache insertion + hit in find_user_eh_frame_hdr().
++ */
++noinline __noclone
++static int cfi_mid_jit(int x)
++{
++	size_t sz;
++	char *pad;
++	int res;
++
++	expect_ip_bridge = caller_return_ip();
++	asm volatile("" : "+r"(x));
++	sz = (size_t)((x & 0xf) + 32);
++	pad = alloca(sz);
++	memset(pad, x + 5, sz);
++	asm volatile("" : "+m"(*(char (*)[32])pad) :: "memory");
++	res = g_jit_fn ? g_jit_fn(cfi_shrink_wrap, x) : cfi_shrink_wrap(x);
++	asm volatile("" : "+m"(*(char (*)[32])pad) :: "memory");
++	return res + pad[0];
++}
++
++noinline __noclone
++static int cfi_jit_bridge(int x)
++{
++	char pad[32];
++	int res;
++
++	memset(pad, x + 7, sizeof(pad));
++	asm volatile("" : "+m"(pad) :: "memory");
++	res = cfi_mid_jit(x);
++	asm volatile("" : "+m"(pad) :: "memory");
++	return res + pad[0];
++}
++
++noinline __noclone
++static int cfi_pre_jit(int x)
++{
++	size_t sz;
++	char *pad;
++	int res;
++
++	expect_ip_drap = caller_return_ip();
++	asm volatile("" : "+r"(x));
++	sz = (size_t)((x & 0xf) + 32);
++	pad = alloca(sz);
++	memset(pad, x + 9, sz);
++	asm volatile("" : "+m"(*(char (*)[32])pad) :: "memory");
++	res = g_jit_fn ? g_jit_fn(cfi_jit_bridge, x) : cfi_jit_bridge(x);
++	asm volatile("" : "+m"(*(char (*)[32])pad) :: "memory");
++	return res + pad[0];
++}
++
++/* 3. 64-byte aligned local buffer forcing stack realignment (DRAP on x86-64) */
++noinline __noclone
++static int cfi_drap_realigned(int x)
++{
++	uint8_t __aligned(64) aligned_buf[128];
++
++	expect_ip_vla = caller_return_ip();
++	memset(aligned_buf, x + 3, sizeof(aligned_buf));
++	asm volatile("" : "+m"(aligned_buf) :: "memory");
++	return cfi_pre_jit(x) + aligned_buf[0];
++}
++
++/* 2. Dynamic VLA / alloca() forcing FP-based CFA (DW_CFA_def_cfa_register) */
++noinline __noclone
++static int cfi_vla_fp_frame(int n)
++{
++	size_t sz;
++	char *dyn;
++	int res;
++
++	expect_ip_clobber = caller_return_ip();
++	asm volatile("" : "+r"(n));
++	sz = (size_t)((n & 0x3f) + 32);
++	dyn = alloca(sz);
++
++	memset(dyn, n, sz);
++	asm volatile("" : "+m"(*(char (*)[32])dyn) :: "memory");
++	res = cfi_drap_realigned(n + dyn[0]);
++	asm volatile("" : "+m"(*(char (*)[32])dyn) :: "memory");
++	return res + dyn[1];
++}
++
++/* 1. SP-based frame with FP (%rbp / x29 / s0) clobbered to defeat FP unwinding */
++noinline __noclone
++static int cfi_clobber_fp(int x)
++{
++#if defined(__x86_64__)
++	register long bad_fp asm("rbp") = 0x13579bdfL + x;
++#elif defined(__aarch64__)
++	register long bad_fp asm("x29") = 0x13579bdfL + x;
++#elif defined(__riscv)
++	register long bad_fp asm("s0") = 0x13579bdfL + x;
++#else
++	long bad_fp = 0x13579bdfL + x;
++#endif
++	char pad[48];
++
++	expect_ip_main = caller_return_ip();
++	asm volatile("" : "+r"(x));
++	memset(pad, x, sizeof(pad));
++	asm volatile("" : "+r"(bad_fp), "+m"(pad) :: "memory");
++	return cfi_vla_fp_frame(x + 1) ^ (int)bad_fp ^ pad[1];
++}
++
++static int check_main_eh_frame_cb(struct dl_phdr_info *info, size_t size,
++				  void *data)
++{
++	bool *has_eh_frame = data;
++
++	(void)size;
++	if (!info->dlpi_name || info->dlpi_name[0] != '\0')
++		return 0;
++
++	for (int i = 0; i < info->dlpi_phnum; i++) {
++		if (info->dlpi_phdr[i].p_type == PT_GNU_EH_FRAME &&
++		    info->dlpi_phdr[i].p_memsz > 0) {
++			*has_eh_frame = true;
++			return 1;
++		}
++	}
++	return 1;
++}
++
++int main(void)
++{
++	struct perf_event_attr attr;
++	struct perf_event_mmap_page *mpage;
++	size_t page_sz = (size_t)sysconf(_SC_PAGESIZE);
++	size_t mmap_len = (1 + 16) * page_sz;
++	void *jit_page = MAP_FAILED;
++	uint8_t *ring;
++	uint64_t head, tail;
++	bool got_deferred = false, saw_deferred_context = false;
++	bool saw_leaf = false, saw_shrink = false, saw_jit = false;
++	bool saw_bridge = false, saw_drap = false, saw_vla = false;
++	bool saw_clobber = false, saw_main = false;
++	bool saw_full_chain = false;
++	bool plt_ran = false, saw_plt_stub = false, saw_plt_main = false;
++	int plt_err = 0;
++	bool saw_plt_chain = false;
++	bool saw_perlasm_ind = false, saw_perlasm_reg = false;
++	bool has_eh_frame = false;
++	int fd, arg = 1;
++
++	ksft_print_header();
++
++#if !defined(__x86_64__) && !defined(__i386__) && !defined(__aarch64__) && \
++	!defined(__arm__) && !defined(__riscv)
++	ksft_exit_skip("Architecture lacks Minimal DWARF CFI user unwind support\n");
++#endif
++
++	dl_iterate_phdr(check_main_eh_frame_cb, &has_eh_frame);
++	if (!has_eh_frame)
++		ksft_exit_skip("Test binary lacks PT_GNU_EH_FRAME\n");
++
++#if HAVE_JIT_FP_STUB
++	jit_page = mmap(/*addr=*/NULL, page_sz, PROT_READ | PROT_WRITE,
++			MAP_PRIVATE | MAP_ANONYMOUS, /*fd=*/-1, /*offset=*/0);
++	if (jit_page != MAP_FAILED) {
++#ifdef HAVE_JIT_FP_STUB_LE32
++		uint32_t *dst = jit_page;
++
++		for (size_t i = 0; i < sizeof(jit_stub_code) / sizeof(jit_stub_code[0]); i++)
++			dst[i] = htole32(jit_stub_code[i]);
++#else
++		memcpy(jit_page, jit_stub_code, sizeof(jit_stub_code));
++#endif
++		if (mprotect(jit_page, page_sz, PROT_READ | PROT_EXEC) == 0) {
++			__builtin___clear_cache((char *)jit_page,
++						(char *)jit_page + sizeof(jit_stub_code));
++			g_jit_fn = (int (*)(int (*)(int), int))jit_page;
++		} else {
++			ksft_print_msg("W^X JIT mprotect unavailable (%s); skipping JIT stub\n",
++				       strerror(errno));
++			munmap(jit_page, page_sz);
++			jit_page = MAP_FAILED;
++		}
++	} else {
++		ksft_print_msg("JIT stub mmap failed (%s); skipping JIT stub\n",
++			       strerror(errno));
++	}
++#endif
++
++	memset(&attr, 0, sizeof(attr));
++	attr.type = PERF_TYPE_SOFTWARE;
++	attr.size = sizeof(attr);
++	attr.config = PERF_COUNT_SW_CONTEXT_SWITCHES;
++	attr.sample_period = 1;
++	attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_CALLCHAIN;
++	attr.disabled = 1;
++	attr.defer_callchain = 1;
++	attr.defer_output = 1;
++
++	fd = (int)sys_perf_event_open(&attr, /*pid=*/0, /*cpu=*/-1,
++				      /*group_fd=*/-1, /*flags=*/0);
++	if (fd < 0) {
++		int err = errno;
++
++		if (jit_page != MAP_FAILED)
++			munmap(jit_page, page_sz);
++		if (err == EACCES || err == EPERM || err == EINVAL ||
++		    err == ENOSYS)
++			ksft_exit_skip("perf_event_open(defer_callchain) unavailable: %s\n",
++				       strerror(err));
++		ksft_exit_fail_msg("perf_event_open failed: %s\n",
++				   strerror(err));
++	}
++
++	mpage = mmap(/*addr=*/NULL, mmap_len, PROT_READ | PROT_WRITE,
++		     MAP_SHARED, fd, /*offset=*/0);
++	if (mpage == MAP_FAILED) {
++		int err = errno;
++
++		if (jit_page != MAP_FAILED)
++			munmap(jit_page, page_sz);
++		close(fd);
++		ksft_exit_fail_msg("mmap failed: %s\n", strerror(err));
++	}
++
++	/* Exit (leaving cleanup to the kernel) rather than misreport a skip. */
++	if (ioctl(fd, PERF_EVENT_IOC_RESET, 0) ||
++	    ioctl(fd, PERF_EVENT_IOC_ENABLE, 0))
++		ksft_exit_fail_msg("PERF_EVENT_IOC_RESET/ENABLE failed: %s\n",
++				   strerror(errno));
++
++	asm volatile("" : "+r"(arg));
++	cfi_clobber_fp(arg);
++
++#if HAVE_PLT_STUB_TEST
++	if (page_sz <= sizeof(plt_test_got)) {
++		struct sigaction sa, old_sa;
++
++		plt_prot_sz = page_sz;
++		plt_sigsegv_hits = 0;
++		plt_test_got.fn = plt_test_ret;
++		memset(&sa, 0, sizeof(sa));
++		sa.sa_handler = plt_sigsegv_handler;
++		if (sigaction(SIGSEGV, &sa, &old_sa) == 0) {
++			if (mprotect(&plt_test_got, page_sz, PROT_NONE) == 0) {
++				plt_ran = true;
++				cfi_plt_caller(arg);
++			} else {
++				plt_err = errno;
++			}
++			sigaction(SIGSEGV, &old_sa, /*oldact=*/NULL);
++		} else {
++			plt_err = errno;
++		}
++	}
++#endif
++
++#if HAVE_PERLASM_LEAF_TEST
++	cfi_perlasm_ind_caller(arg);
++	cfi_perlasm_reg_caller(arg);
++#endif
++
++	if (ioctl(fd, PERF_EVENT_IOC_DISABLE, 0))
++		ksft_exit_fail_msg("PERF_EVENT_IOC_DISABLE failed: %s\n",
++				   strerror(errno));
++
++	ring = (uint8_t *)mpage + page_sz;
++	head = *(const volatile __typeof__(mpage->data_head) *)&mpage->data_head;
++	__atomic_thread_fence(__ATOMIC_ACQUIRE);
++	tail = mpage->data_tail;
++
++	while (tail < head) {
++		size_t mask = 16 * page_sz - 1;
++		struct perf_event_header *hdr =
++			(struct perf_event_header *)(ring + (tail & mask));
++
++		if (!hdr->size)
++			break;
++
++		if (hdr->type == PERF_RECORD_SAMPLE &&
++		    hdr->size >= sizeof(struct perf_record_sample_cc)) {
++			struct perf_record_sample_cc *sample = (void *)hdr;
++			uint64_t max_nr = (hdr->size - sizeof(*sample)) /
++					  sizeof(sample->ips[0]);
++			uint64_t nr = sample->nr < max_nr ? sample->nr : max_nr;
++
++			for (uint64_t i = 0; i < nr; i++) {
++				if (sample->ips[i] == PERF_CONTEXT_USER_DEFERRED)
++					saw_deferred_context = true;
++			}
++		} else if (hdr->type == PERF_RECORD_CALLCHAIN_DEFERRED &&
++			   hdr->size >= sizeof(struct perf_record_deferred)) {
++			struct perf_record_deferred *rec = (void *)hdr;
++			uint64_t max_nr = (hdr->size - sizeof(*rec)) /
++					  sizeof(rec->ips[0]);
++			uint64_t nr = rec->nr < max_nr ? rec->nr : max_nr;
++			bool c_leaf = false, c_shrink = false, c_bridge = false;
++			bool c_drap = false, c_vla = false, c_clobber = false;
++			bool c_main = false, c_jit_ok = false;
++			bool c_plt_stub = false, c_plt_main = false;
++			bool c_ind_leaf = false, c_ind_main = false;
++			bool c_reg_leaf = false, c_reg_main = false;
++			unsigned int c_jit_hits = 0;
++
++			got_deferred = true;
++			for (uint64_t i = 0; i < nr; i++) {
++				uintptr_t ip = (uintptr_t)rec->ips[i];
++
++				if (ip == expect_ip_leaf)
++					c_leaf = true;
++				else if (ip == expect_ip_shrink)
++					c_shrink = true;
++				else if (ip == expect_ip_jit)
++					c_jit_hits++;
++				else if (ip == expect_ip_bridge)
++					c_bridge = true;
++				else if (ip == expect_ip_drap)
++					c_drap = true;
++				else if (ip == expect_ip_vla)
++					c_vla = true;
++				else if (ip == expect_ip_clobber)
++					c_clobber = true;
++				else if (ip == expect_ip_main)
++					c_main = true;
++#if HAVE_PLT_STUB_TEST
++				if (ip >= (uintptr_t)plt_test_stub &&
++				    ip < (uintptr_t)plt_test_stub + 16)
++					c_plt_stub = true;
++				else if (expect_ip_plt_main &&
++					 ip == expect_ip_plt_main)
++					c_plt_main = true;
++#endif
++#if HAVE_PERLASM_LEAF_TEST
++				if (ip >= (uintptr_t)cfi_perlasm_indirect_leaf &&
++				    ip < (uintptr_t)cfi_perlasm_indirect_leaf_end)
++					c_ind_leaf = true;
++				else if (expect_ip_perlasm_ind_main &&
++					 ip == expect_ip_perlasm_ind_main)
++					c_ind_main = true;
++				if (ip >= (uintptr_t)cfi_perlasm_reg_cfa_leaf &&
++				    ip < (uintptr_t)cfi_perlasm_reg_cfa_leaf_end)
++					c_reg_leaf = true;
++				else if (expect_ip_perlasm_reg_main &&
++					 ip == expect_ip_perlasm_reg_main)
++					c_reg_main = true;
++#endif
++			}
++
++#if HAVE_JIT_FP_STUB
++			if (g_jit_fn) {
++				uintptr_t jb = (uintptr_t)jit_page;
++
++				c_jit_ok = expect_ip_jit >= jb &&
++					   expect_ip_jit < jb + sizeof(jit_stub_code) &&
++					   c_jit_hits >= 2;
++			} else {
++				c_jit_ok = c_jit_hits >= 1;
++			}
++#else
++			c_jit_ok = c_jit_hits >= 1;
++#endif
++			saw_leaf |= c_leaf;
++			saw_shrink |= c_shrink;
++			saw_jit |= c_jit_ok;
++			saw_bridge |= c_bridge;
++			saw_drap |= c_drap;
++			saw_vla |= c_vla;
++			saw_clobber |= c_clobber;
++			saw_main |= c_main;
++
++			if (c_leaf && c_shrink && c_jit_ok && c_bridge &&
++			    c_drap && c_vla && c_clobber && c_main)
++				saw_full_chain = true;
++
++			saw_plt_stub |= c_plt_stub;
++			saw_plt_main |= c_plt_main;
++			if (c_plt_stub && c_plt_main)
++				saw_plt_chain = true;
++
++			if (c_ind_leaf && c_ind_main)
++				saw_perlasm_ind = true;
++			if (c_reg_leaf && c_reg_main)
++				saw_perlasm_reg = true;
++		}
++		tail += hdr->size;
++	}
++
++	munmap(mpage, mmap_len);
++	if (jit_page != MAP_FAILED)
++		munmap(jit_page, page_sz);
++	close(fd);
++
++	if (!got_deferred) {
++		if (saw_deferred_context)
++			ksft_exit_fail_msg("PERF_CONTEXT_USER_DEFERRED without deferred sample\n");
++		ksft_exit_skip("Kernel lacks CONFIG_UNWIND_USER (no deferred samples)\n");
++	}
++
++	ksft_set_plan(3);
++	ksft_print_msg("def=%d ok=%d leaf=%d shr=%d jit=%d br=%d drap=%d vla=%d fp=%d "
++		       "entry=%d plt=%d/%d perlasm=%d/%d\n",
++		       got_deferred, saw_full_chain, saw_leaf, saw_shrink,
++		       saw_jit, saw_bridge, saw_drap, saw_vla, saw_clobber,
++		       saw_main, saw_plt_stub, saw_plt_main,
++		       saw_perlasm_ind, saw_perlasm_reg);
++
++	ksft_test_result(saw_full_chain,
++			 "unwind_user Minimal DWARF CFI across SP, VLA, DRAP, shrink-wrap, and hybrid JIT FP frames\n");
++	if (HAVE_JIT_FP_STUB && !g_jit_fn)
++		ksft_print_msg("JIT stub unavailable: hybrid JIT FP frames were not exercised\n");
++	if (plt_ran)
++		ksft_test_result(saw_plt_chain,
++				 "unwind_user Minimal DWARF CFI across signal-interrupted FDE-less PLT stub\n");
++	else if (plt_err)
++		ksft_test_result_error("FDE-less PLT stub test setup failed: %s\n",
++				       strerror(plt_err));
++	else
++		ksft_test_result_skip("FDE-less PLT stub test unavailable on this target\n");
++#if HAVE_PERLASM_LEAF_TEST
++	ksft_test_result(saw_perlasm_ind && saw_perlasm_reg,
++			 "unwind_user Minimal DWARF CFI across leaf realigned (DW_OP_plus_uconst) and scratch-reg CFA frames\n");
++#else
++	ksft_test_result_skip("x86 perlasm leaf CFA test unavailable on this target\n");
++#endif
++	ksft_finished();
++}
 -- 
-Alexey
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
 
