@@ -2,82 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13789606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 00:23:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF21606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 00:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t0g1jHvB;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WsRfeHFD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uVVdzRof;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CuutmWH5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=61AgZWlOD3utBwPKDS9ppAuxag+KU5wS/YDlZp+e3KE=; b=t0g1jHvB1IB2l4Un0IFaeUtpI4
-	4xW3xCP14+BMaeJKaeicBihb9zHruLKJQf96t8kZh9+FqINkk9/kwdraAYVorVaqYrSaqKYVuC2it
-	1/B4Ghphh2LTptSgKMrEDZMtikX0/UeHXCmyKPagnM7NLYZ587FWKIWX8/FUhngDymmQ78IN3rqAY
-	aDFNCMF75Z6dqbJ94nyJBvdNzU6iujlBv+Oxo9v6ejE+da1/pUi/5t3jD4InFSJhzeC8xOHJdWO1f
-	n9H2xdnxTK/P8ZZ+CFpPSSrLDfL6drA5Al9YdoPQwBViPWeAqtRxdqplneeVJFMnlT4aPSpDzxEoK
-	7YHpBf3A==;
+	bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=; b=uVVdzRof9+mSeSwMn27Lw079F7
+	qGtuai/u8vBxbasSDVV7SMMxg2dscEdrID+Ut0nmqESR48oqFCMIPj7SeYIqmSPASE0UvgmPvJ5ti
+	pzvXfT1ZcKgS0A9+KFBc7E+e78cw9oZhn2KD53MwaNs8C+OSeylhdQxVwyV5g4gKA2OR5Cti3mGH3
+	ws12qSf6Gs+tclXNA8hZ1BHu+JcKDxqk6NTdkmuY5I0wWS22L/xxgj+yaYsXD/5YdGU5So7wqtKjd
+	uY22LqYimhfFYwiQeu0U8Ui28tTz3EZdN+9+AKHLeXoPcrEINZ9bIoTMs2TzR2ERCFbBAsxdsdbW4
+	daE1cwgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdcnb-0000000Bvxr-3vyp;
-	Wed, 16 Dec 2026 00:23:15 +0000
-Received: from mgamail.intel.com ([192.198.163.17])
+	id 1xdd0h-0000000BxEN-44xK;
+	Wed, 16 Dec 2026 00:36:47 +0000
+Received: from mail-yw1-x1145.google.com ([2607:f8b0:4864:20::1145])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdcnZ-0000000BvxO-1fFv
+	id 1xdd0f-0000000BxDP-2eDN
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 00:23:14 +0000
+	Wed, 16 Dec 2026 00:36:47 +0000
+Received: by mail-yw1-x1145.google.com with SMTP id 00721157ae682-8b4fc2d32caso21695387b3.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:36:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797380593; x=1828916593;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=61AgZWlOD3utBwPKDS9ppAuxag+KU5wS/YDlZp+e3KE=;
-  b=WsRfeHFDxb2KWNcrRrZKreQIKUwcBGW7o4i0Wqdq/gY6b+YJ4Uy2RKmp
-   07iE7DqxVOtBNqLbuSSxXIVUV9ZDk8ZFZphERNnhB+3CjWU3yX/c2FdTI
-   UhU7s+Ue2vGpbeNqH/t34MNovaku4u98p9BtHrok74A3dThkdWUATKixc
-   giISwcgeu00w1evEGh6/2/arWcihHPxXYfVleO6zvT+1T9KZyBF2PQk90
-   nAVnSYTW2YnJjrQGs1/fmSkhX9JNYWE6vIOI1DnSKJ0HvVfqv1ItHoNl1
-   FdXckrsrO2HPlAQfpROqHU4Qu4+MPjswRRmfMGLfsEsVwL/JjzG4gR1Ho
-   A==;
-X-CSE-ConnectionGUID: hblASFMXQ5CBJWdEoSRTpg==
-X-CSE-MsgGUID: CZayb3T4Q2+HefkeqWAfow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6475432"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6475432"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:23:12 -0800
-X-CSE-ConnectionGUID: MKFajhllQ8efADje/VFSlQ==
-X-CSE-MsgGUID: YzZ5aKH3QM6hoApZfFdaHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17123096"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:23:09 -0800
-Date: Wed, 16 Dec 2026 02:23:07 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] spi: pxa2xx: Load idma64 before the platform driver
-Message-ID: <ayHZ6xRKswCgFldZ@ashevche-desk.local>
-References: <20261215232227.2415847-1-christophm30@gmail.com>
+        d=google.com; s=20260707; t=1797381404; x=1797986204; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=;
+        b=CuutmWH5wxRKquFFjyT/dgP8oBhsoWY4EVok78V0RtJd6+osOOvwc964Yi4KYbeeVo
+         /nlECZAlURxmAuCQfYlVvYCd4Y9Rnyk0tRJUpTQDfbdX09vR6XHK5OG2UB4g2YMQT/4h
+         +GKwMJ2k8P7JRFditQYRHKSAo7av7u+ZJ9CMhcq0l8X7N6RYQHwzAnkgt4rn3+V0VYwW
+         uH90TTclS9pEI2wBlQ93ugJYcf+6TTSszP/vKjCqK9zbk1wEIyD9+0WnDD09wljJ9JlM
+         WjGhfIYzuqsBsUXbl8u4kOsdSmzBH4WFuoprCGjdK9JQNaJ7sSG59BV+um5Xj5wX5UyO
+         4BqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797381404; x=1797986204;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=;
+        b=Z5fHNC4WD8nB9NFmMhWCzYK4RzmO8X2hyTcnLIS9EkVkTJ/8/Tv3FeX0h0c3v9iuUC
+         yMi6Tnb+lbNNdEXJoR8pDVFY6PUHCm/TJOBbhScuPHAGqABIqimauaYP4DayZECfvmJ1
+         LxwYoN8HYLwKPCUnPNS2Fi/TUjeH6R4pQilyN8tl2tI9ulDSRk+fCs0FiPuCUWWknvGn
+         nsDqKb65JxqXJTAIYelUn0ODt48pxomnIuZoS5yi8OTUJ6UeMdA6wZGj3TEGkqfwE6Mu
+         aQtjvwV86Aqd0oBAZEsooZjzOUUdzMINAaOrFVnk/0BNFOgGVzJsPfHPPbUKJAiSjnz/
+         hBGQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9AWd9gcFL9gOHHOeAcI+CzDDiraqTzol82FwuuPEcY8P2UHAVvVX1jjAXwU6ywZxNN0XRUMzPvkza6zHvE90n@lists.infradead.org
+X-Gm-Message-State: AB4q+uFOyW6JuLm9rcPMZP9L2YEmQJgwCelMvUE6zfb/xP2cxeJdoENC
+	TzBir3ec8X4fqQtGVNZy41JCrvZOUTH96OLFCFYfXmaNXD7mqQLTsfHwG8S0angK6PYY7v5xVec
+	V+rccoa0OEg==
+X-Received: from ywg25-n2.prod.google.com ([2002:a05:690c:a0d9:20b0:8b4:f811:cf45])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690c:e184:20b0:8b5:5b0b:9061
+ with SMTP id 00721157ae682-8b7bf2b6a24mr776467b3.98.1797381403612; Tue, 15
+ Dec 2026 16:36:43 -0800 (PST)
+Date: Tue, 15 Dec 2026 19:36:42 -0500
+In-Reply-To: <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215232227.2415847-1-christophm30@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+References: <20261207013537.329845-1-ansuelsmth@gmail.com> <willemb.16d57a3650fc6@google.com>
+ <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
+Message-ID: <willemb.35888e0882403@google.com>
+Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for AN7581/3
+From: Willem de Bruijn <willemb@google.com>
+To: Christian Marangi <ansuelsmth@gmail.com>, Willem de Bruijn <willemb@google.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_162313_443590_E0EF06E9 
-X-CRM114-Status: GOOD (  20.80  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261215_163645_690839_A12601A8 
+X-CRM114-Status: GOOD (  43.01  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,49 +97,158 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 12:22:27AM +0100, Christoph Müllner wrote:
-> On Intel LPSS, the DMA channels of the SPI controller come from idma64.
-> If both drivers are modules, spi-pxa2xx-platform may probe the controller
-> before idma64 is loaded. As it requests the DMA channels only when it
-> probes, the controller then stays in PIO mode:
+Christian Marangi wrote:
+> On Mon, Dec 14, 2026 at 10:20:59PM -0500, Willem de Bruijn wrote:
+> > Christian Marangi wrote:
+> > > This small series adds calibration support for Airoha AN7581 and
+> > > AN7583 integrated PHYs.
+> > > 
+> > > The calibration logic is quite big so I decided to split
+> > > the driver from the mediatek one to keep things organized.
+> > > 
+> > > Minor change were needed and just additional symbol to use what
+> > > is common between mediatek and airoha PHYs.
+> > > 
+> > > I followed the naming pattern of mtk by calling the new source
+> > > airoha-ge-soc and related config.
+> > > 
+> > > The calibration use lots of static table and software calibration
+> > > at runtime instead of using efuse to calibrate.
+> > > 
+> > > There is one pecularity where some register and calibration needs
+> > > to be done on port0 first and then with the related port.
+> > > 
+> > > This is O.K. as port0 presence is mandatory for the functionality
+> > > of the integrated switch and it's assumed to be always present
+> > > on the MDIO bus.
+> > > 
+> > > MAINTAINERS is updated to reflect the changed code.
+> > > 
+> > > (this was tested from a long time and also verified by Airoha for
+> > > correct order of calibration)
+> > > 
+> > > Changes v7:
+> > > - Readd missing patch for __mtk_tr_write
+> > > - Better handle EEE
+> > > - Better handle master-slave config
+> > > - Better handle locking on trasformer selection
+> > > 
+> > > Changes v6:
+> > > - Fix deadlock with phy_package
+> > > - Lock the bus when using the MMD package OPs
+> > > - Better clear and handle cross PHY register
+> > > - Fix non negative offset in calib table
+> > > - Add imply for Airoha SoC DSA driver
+> > > - Fix wrong documentation description for function
+> > > 
+> > > Changes v5:
+> > > - Add review tag
+> > > - Add additional helper for phy package
+> > > - Use __phy_package helper instead of phydev_p0
+> > > - Better use lock and unlock for phy package
+> > > - Configure base address for the phy package
+> > > 
+> > > Changes v4:
+> > > - Fix typo in Kconfig
+> > > - Prevent out-of-bounds for zcal_ctrl
+> > > - Protect concurrent rext_sw_calib_done
+> > > - Validate port 0 presence for calibration
+> > > - Correctly set shared local variable
+> > > - Use phy_package_init_once for shared tables
+> > > - Better handle early exit restore
+> > > - Better handle phy_select_page
+> > > 
+> > > Changes v3:
+> > > - Address comments from sashiko bot
+> > > - Apply review and suggested changes from Airoha
+> > > - Rebase on top of net-next
+> > > 
+> > > Changes v2:
+> > > - Split header register patch from cal_cycle part
+> > > - Fix missing EXPORT_SYMBOL_GPL
+> > > 
+> > > Christian Marangi (7):
+> > >   net: phy: mediatek: export __mtk_tr_write
+> > >   net: phy: mediatek: move MTK GE SoC registers define to dedicated
+> > >     header
+> > >   net: phy: add additional helper for PHY package
+> > >   net: phy: mediatek: split Airoha code to dedicated source
+> > >   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
+> > >   net: phy: mediatek: add calibration logic for AN7581
+> > >   net: phy: mediatek: add calibration logic for AN7583
+> > > 
+> > >  MAINTAINERS                              |    9 +
+> > >  drivers/net/dsa/Kconfig                  |    1 +
+> > >  drivers/net/phy/mediatek/Kconfig         |   23 +-
+> > >  drivers/net/phy/mediatek/Makefile        |    1 +
+> > >  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
+> > >  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
+> > >  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
+> > >  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
+> > >  drivers/net/phy/mediatek/mtk.h           |   16 +
+> > >  drivers/net/phy/phy_package.c            |   59 +
+> > >  drivers/net/phy/phylib.h                 |   78 +
+> > >  11 files changed, 2686 insertions(+), 531 deletions(-)
+> > >  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
+> > >  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+> > > 
+> > > -- 
+> > > 2.55.0
+> > > 
+> > 
+> > Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
+> > drivers/net/phy/phy_package.c (missing return value descriptions), which
+> > failed the kdoc and contest gate checks, and repost as v8.
+> >
 > 
->   pxa2xx-spi pxa2xx-spi.5: no DMA channels available, using PIO
+> Ok but it's getting quite annoying to post revision... sashiko signal a
+> single medium problem... fix it and they magically become 14... and on
+> other series you post patch, they are ok... then after 5 days magically
+> "cross-review" and you have even more problems and you also have those
+> review embargoed (for not a specific reason since the embargo is to prevent
+> user from spamming net mailing list and wait for the 24h wait time, so you
+> have to wait even more days to check what the bot imagined as an issue...)
 > 
-> This happens on every boot of a Huawei MateBook 16s (CREF-XX) with the
-> Fedora kernel: spi-pxa2xx-platform is loaded from the initramfs, and
-> idma64 about three seconds later from the root file system.
+> This is personally not working out at all.
+
+Sashiko is a bit non-deterministic in this way.
+
+The cross review is the important one and cross review generally weeds
+out false positives.
+
+It's not perfect and sorry if you're hitting a particularly bad cycle.
+Haven't checked that. When that happens speak up. In the end a human
+reviews and can overrule Sashiko.
+
+> > Also, you have 22 outstanding patches on net-next, above the limit of 15.
+> > 
 > 
-> In PIO mode the interrupt handler can't keep the Tx FIFO filled. On this
-> machine a loopback transfer takes about 4.5 us per byte at 5 MHz as well
-> as at 10 MHz, so at 10 MHz the clock is stopped for most of the time. With
-> DMA it takes 0.8 us per byte at 10 MHz, which is the time on the wire.
+> I'm greatly confused on this now. Considering the patch gets flagged as
+> changes requested when sashiko found the minimal error, I'm not sure where
+> the 22 outstanding patch are. To my count it's really 3 pending (actually 0
+> due to cross-review) on net and they are some fix to phylink.
 > 
-> The fingerprint reader of this laptop (Goodix GDIX51C0) needs the DMA
-> mode: it drops the end of a reply that is read with pauses or at less
-> than about 4 MHz.
-
-> intel-lpss has a soft dependency on idma64, but this has no effect if
-> intel-lpss is built-in, as e.g. in the Fedora kernel. So other machines
-> with an LPSS SPI controller are probably affected, too.
+> Also "above the limit of 15. Did something change and now the 15 patch
+> limit transitioned to "from each series" to "globally for each email?"
 > 
-> Add idma64 to the soft dependencies of spi-pxa2xx-platform, so that it is
-> loaded first and gets added to the initramfs, too.
+> Last time I checked the rule it was 15 patch max for series...
+> Would really appreciate if you can clarify this to me...
 
-Yeah, I saw something like this but on the platform with PCI enumerated SPI.
-So, what about moving these soft dependencies to the core module
-drivers/spi/spi-pxa2xx.c?
+15 patch per series and 15 patches per tree.
 
+https://docs.kernel.org/process/maintainer-netdev.html#limit-patches-outstanding-on-mailing-list
 
--- 
-With Best Regards,
-Andy Shevchenko
+Against net-next you also have the 15 patch series
+"net: pcs: Introduce support for fwnode PCS"
 
+https://patchwork.kernel.org/project/netdevbpf/list/?submitter=172773
 
 
