@@ -2,126 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3C1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 01:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E96D606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 02:04:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AFSC9eU2;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KF8nYjEY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k87zdXeT;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=M3QCVOk+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=; b=AFSC9eU2o8BwMf
-	/m8nv6qBPr8o/hjBgP87mUvCZmxw2zWZtFS0X5WE5xxyb84ul+LIQB+qtwnWruTGjKWH3H+lsld08
-	gfumRIEytKNkqPGb/j0kPOz/zQ0lEeVZ4NdseDMIj/L7C1BFmz81RqSTvFkvqV67a8hFwBZoC3cCs
-	HqNf3tGeT3PIBrM0lmRxOCnYm7lQKh+ZbTensc/FqxpGZHdjDK8Rmao3zadptiwx/QSxNbgvsS47T
-	dgDi45sE0BuTbi4rPJfdufxynChw99ujFFY/jqCmYaiB5TNeW4eSrWyLi25gCJoVbhDAqclRvDdeC
-	P/7bQLEk1Y2x3LngwtKA==;
+	List-Owner; bh=DZyp+eF025i+3LrFsBIP9TRzcxul+lhcruZdeWCv+t0=; b=k87zdXeT0F8Slo
+	hEJuwpjSVTZHQB+s96qN32tyc2jqFHpJL3q1EN/Ej+VQCAOUsXuyto//ZwXPuOH2BdHHD5IKw36vL
+	Tpp1S7gfpHj0uO+vCyfMEfI+CKVyVCrjNQrSibCelzhbb8HdyTXUtQwJd30glq/2NZL87+aiiNuP5
+	/Ci80ybPMDRZwr5e21BNePZgLKDBtdtIC3Eol+ZTQZjn+g5PM1GzFcqje6bwCzc1wBNyx7RZtOI/9
+	ivgg0LjMhvdDJ1VTNKEYWNbys5gvurxQmUbylQqeehYDKuQScCEDG+T+qQFrd8X06l5ZyeRlgM+V0
+	qL4WwjpUoGHC++BkbmBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdeJ5-0000000C4XV-1ZWm;
-	Wed, 16 Dec 2026 01:59:51 +0000
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+	id 1xdeNV-0000000C4iu-02GK;
+	Wed, 16 Dec 2026 02:04:25 +0000
+Received: from mail-m82227.xmail.ntesmail.com ([156.224.82.227])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdeJ2-0000000C4Wh-2cml
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 01:59:50 +0000
-Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c5578d07096so276802766b.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 17:59:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797386382; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iJNa8b6uM55OTEBQHtHEpDTXaumXRzHnA0D1MzMu4mcCM4UE7vS8B3FeAdCSVGgEFC
-         LoFaIHBAUBTJu3xHmfKxAdfyDcCxD5cMA5UXsoibuc08aQF4wOnfGmtO7+aSDi3T8pqB
-         YDg0XiBAyK8XW14SRRcpk+/68yAeSks+6ypS1FhadEGC69Y/y1qQ5Vc4iqsqyS2E81Ub
-         aknD6t5mv5/pf83L2NSxSltF6TngwZpRKCHlIojo1P3ry959dwCzMTJGtx6CQvfa8qGd
-         cbDNZOwnmdXqsD4NaV54KCO+pM6yBEDYE2DtTjhiYoULmRFF+/Ge3oxDASwK17u9oIPM
-         MOZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
-        fh=+LxllPCv9Sapu8MpLSbmRxSk4zwuNu8Fd3Z7YiMxYmk=;
-        b=K9kf/6IBQ4+FW3kkjXn4ARwbV0k+Gz8H4gAeuMUljyXg/H1NVPFbE11qo9Xsa9LUAW
-         1Jr5fH7U6ZWOlZ/zBWbaNZHoSXn9PdBIU0aAIk8AwtGacJFQ2e0JRjfwYa4p0ZyqSLR8
-         4XPgThB0MbqX6ePSqY4aV3i/K4TkyQ2vfBIztQXq64fuM6DVXUw66pRwisl6IGA25sMs
-         BaEQVkFgRy+pYxIgXJgadOqh4Fbg3Dtgivx1I461+7lP/2x/ge2Xa10b9One9AzrkA5C
-         D3VSuk8G89ZRXwJAlV3gwayToQ0EUI7ehJOT7yFRIP3rpb/hrG99s5UpFyHfQ0vW8n96
-         5fJw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797386382; x=1797991182; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
-        b=KF8nYjEYqpfYIKGGioTJwsGWjUiZYn5+KcJ+qyCyVKz1QSKOuuNQAW5NlUO6eFDcH7
-         qDZMq5WzY8MAMRuQM3n0W3o4deimQaLnUjDgx3ncI83ifrGsHCLfWMQFdDz74Gh0z14U
-         ewq4NM2K+zJMVvIASsqkT1/tG8CsT+t7l1LxmICjl/QfPLd0EmXWbEdU3G6uTCHSwVrU
-         75op2fjl+xd45Ie4L9utpFH/PsKP6jwMyXeDLUlpeQRGovpsQCZLAv7q2U+vlYonYoWB
-         4i3Jpzmk6DdOjfUll6JO5VjnXuyh6p+Q1Cr/gbgX35XqUH3dX26v0QXUdDswVAKClen3
-         mB1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386382; x=1797991182;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
-        b=gAu2m5Z6RDcI7diE1qyg1WVfr3QcyY7DJgbTlujuJH6y1wJD4i1l6wXb5EtACtzDkp
-         4otyWxqTRcsmGKIN4Umu3tE9Efy0idGAnII85ra66mNaz9AowEW7Ed+bA9W/LVUjvU3d
-         xgUe9/LYkCv+/Wt0qZMwFeqoYw7aPZzvEeVDrigXgH8E6zUBn+W0ulYpN8YEg4qHa+vq
-         49QJiUUkqfMna7P8mzFhzTArdwwL3zvyCmobaGHKamdACeJKmEuqJqFwgw613pq/ccYh
-         6/fCdMMX/rJjzvGP8NNXSUtVAf6PkA7D35+8Fl/AIUrQcF8bZ1rcEy1++EnkVkgpahXY
-         gtMg==
-X-Forwarded-Encrypted: i=1; AL+hErHvVjZSacwYzinXzpP7GZoU+79brsX+tq3oQWuXqVOAl5Wyg2ilQ/7iA9BsQ381S2GZ+8h6PKUugOVNDLRhUJb0@lists.infradead.org
-X-Gm-Message-State: AB4q+uFFXNx3VxuZAzt9aDzKrB7p3EX3P4y/iuHTs4PJPmpPbP0CIzbI
-	IPpGM1bj2ni392MAbF9tBWddUdvHco0e5wM7opAIg6kYOR1t9uDDoPFQ+SxEYJw00gdMUcqTbeW
-	3SNrnlM6MU8cSqsm/3zQqq0/14llQKZJeWEI0QtiC8A==
-X-Gm-Gg: AZFdTZeCBdwtw9tIpJAVNLATZXcKxqQLW1SGwsswSVMGaW3jganv7hc+s7mdYe12gKo
-	Qim8YYmfLqbHDItYZbngTqi47wixsHvQVr5HuMxAgsAYFmlL6sLB18baYzVh6uMwQF4pMHZmx1s
-	0nRXbiq1I7gYPjNymQ9GRNO/m/fOM5Y647knY1YMGnHOEreSUnxWY9xD6PwPa3+BCuDCN3E8zyp
-	IH4X8WaSdHvJa36WVlExErHV1dn5NUw2DvXiGALJrc3pmoG1lCYvnmqWHGB84ELwkmY2yBWStJg
-	frkt3ZAxBWRTkDvB97O9gRtYvPCoX5BZ7YCf/Bd4n5TyoYgwl1lhYfDutJ2sZDXW/mekFiyQr4i
-	Q3h/lHcgXIlJ8QLhE0TxO3ns3/UnA4IPi4YZuGzM2psII5506wZB0L81SOpwbNaTPUW5EcKjGiE
-	8sbguTYGUbAQ==
-X-Received: by 2002:a17:906:4fce:b0:c55:5ed1:4583 with SMTP id
- a640c23a62f3a-c5674bb5557mr43913666b.7.1797386382073; Tue, 15 Dec 2026
- 17:59:42 -0800 (PST)
+	id 1xdeNR-0000000C4iM-0ocL;
+	Wed, 16 Dec 2026 02:04:23 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 711368943;
+	Wed, 16 Dec 2026 10:04:15 +0800 (GMT+08:00)
+Message-ID: <f1ebcf51-8b76-473d-8a75-16c5bbad7079@rock-chips.com>
+Date: Wed, 16 Dec 2026 10:04:13 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1794437052.git.babu.moger@amd.com> <CAEEQ3wn8n6R8CTxp4Z0ZWL+PZtgThCE4wbEbx6+M4vDqV3+6fg@mail.gmail.com>
- <e7a33d55-a988-4e80-8986-db790e3e2376@amd.com> <CAEEQ3wmfHq6txCtD20Y3PQFe4x2RV3vpyxqM-wNv7GioPi_Yjw@mail.gmail.com>
- <dc392f68-a402-472b-a1f2-9f701b016072@amd.com>
-In-Reply-To: <dc392f68-a402-472b-a1f2-9f701b016072@amd.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Wed, 16 Dec 2026 09:59:26 +0800
-X-Gm-Features: Aa3M54rJC-G4zWh6Jyhoe91j3oaUoKCHwKNu4VAS6rUYEwnxD3eJIn6sLLKcSCo
-Message-ID: <CAEEQ3wkZoifo938XQnARQ2+zO9KXJnk1rRfzV6Eo-UxH4SZpUg@mail.gmail.com>
-Subject: Re: [External] [PATCH v7 00/19] x86,fs/resctrl: Add kernel-mode
- (e.g., PLZA) support to the resctrl subsystem
-To: "Moger, Babu" <bmoger@amd.com>
-Cc: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, reinette.chatre@intel.com, 
-	ben.horgan@arm.com, Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, 
-	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
-	rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com, 
-	dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com, 
-	jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com, 
-	binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com, 
-	peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com, 
-	prathyushi.nangia@amd.com, kim.phillips@amd.com, 
-	ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/15] RK3568 NPU support for the rocket accelerator (RFC
+ v5)
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
+ ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-1-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27c97d67603a7kunm9941a2ed8c2c6b
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSx1IVh8fSB8aTBpDGkMaTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=M3QCVOk+NMLZu2WZ2w17dR3QfgnGS+++mrhCuL7e9FMzFKQ9W7xRUmGMPqn3o3CuMY8sISvfeA42RVVaCRKK1xlaKgNE++3IOwKfQW/wpjQ/V31Stxj/JPRqQNBUuHRODqU9ePUIlRT9dCyyZXzBH8rGqlokJEKNXYwiejPj32I=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=DZyp+eF025i+3LrFsBIP9TRzcxul+lhcruZdeWCv+t0=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_175948_900591_2BBCC8CB 
-X-CRM114-Status: GOOD (  30.15  )
+X-CRM114-CacheID: sfid-20261215_180421_889094_FDBED28D 
+X-CRM114-Status: GOOD (  16.52  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,131 +73,92 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Babu,
+Hi,
 
-On Wed, Dec 16, 2026 at 6:20=E2=80=AFAM Moger, Babu <bmoger@amd.com> wrote:
->
-> Hi Yunhui,
->
-> On 12/15/2026 5:02 AM, yunhui cui wrote:
-> > Hi Babu,
-> >
-> > On Sat, Dec 12, 2026 at 1:18=E2=80=AFAM Babu Moger <babu.moger@amd.com>=
- wrote:
-> >>
-> >> Hi Yunhui,
-> >>
-> >>
-> >> On 11/26/26 06:33, yunhui cui wrote:
-> >>> Hi Babu,
-> >>>
-> >>> On Thu, Nov 12, 2026 at 6:56=E2=80=AFAM Babu Moger <babu.moger@amd.co=
-m> wrote:
-> >>>>
-> >>>>
-> >>>> Hi All,
-> >>>>
-> >>>> This series adds support for AMD's Privilege-Level Zero Association =
-(PLZA),
-> >>>> which allows the CPU to use a different CLOSID and/or RMID associati=
-on
-> >>>> while executing in kernel mode than it does in user mode.
-> >>>>
-> >>>> The implementation is integrated through a generic kernel mode ("kmo=
-de")
-> >>>> framework in fs/resctrl, enabling future architectures to support si=
-milar
-> >>>> functionality without requiring changes to the core resctrl code. Th=
-e
-> >>>> intent is to provide a common infrastructure that architecture-speci=
-fic
-> >>>> implementations can hook into, minimizing future resctrl core
-> >>>> modifications.
-> >>>>
-> >>>> The features are documented in:
-> >>>>
-> >>>>      AMD64 Zen6 Platform Quality of Service (PQOS) Extensions,
-> >>>>      Publication # 69193 Revision 1.00, Issue Date March 2026
-> >>>>
-> >>>> available at https://bugzilla.kernel.org/show_bug.cgi?id=3D206537
-> >>>>
-> >>>> The patches are based on top of commit (tip/master):
-> >>>>
-> >>>>     c6279551a44c Merge branch into tip/master: 'x86/sev'
-> >>>>
-> >>>> Any feedback is appreciated.
-> >>>>
-> >>>> Background
-> >>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >>>>
-> >>>> When memory bandwidth associated with a CLOSID is aggressively throt=
-tled,
-> >>>> and a task with that CLOSID moves into kernel mode, the kernel opera=
-tions
-> >>>> are also aggressively throttled. This can stall forward progress and
-> >>>> eventually degrade overall system performance.
-> >>>>
-> >>>> Privilege-Level Zero Association (PLZA) allows the user to specify a=
- CLOSID
-> >>>> and/or RMID for execution at Privilege Level Zero. When PLZA is enab=
-led on
-> >>>> a CPU, kernel work at PL0 uses the CLOSID and/or RMID from MSR
-> >>>> PQR_PLZA_ASSOC; otherwise, the CPU uses the CLOSID and RMID from PQR=
-_ASSOC.
-> >>>
-> >>> Could you please share any available performance data on the benefits
-> >>> of enabling PLZA on your platform?
-> >>
-> >>
-> >> This feature helps prevent priority inversions in certain cases.
-> >>
-> >> Here is the text from PATCH 1.
-> >> "When memory bandwidth associated with a CLOSID is aggressively
-> >> throttled, and a task with that CLOSID moves into kernel mode, the
-> >> kernel operations are also aggressively throttled. This can stall
-> >> forward progress and eventually degrade overall system performance."
-> >>
-> >> Sorry, I don't have any performance data for this feature.
-> >
-> > In the RFC thread you mentioned "We have seen this happening in certain
-> > workloads" -- a throttled thread holding a global kernel lock, stalling
-> > a high-priority thread -- and earlier cover letters mentioned a
-> > customer-identified issue with QoS bandwidth control.
-> >
-> > Could you describe what that workload or scenario was, and what was
-> > observed after enabling PLZA? Even a qualitative before/after (workload
-> > type, symptom, whether the stall disappeared) is fine.
->
-> Here is the generic scenario:
->
-> While ago, a customer reported significant increase in softirq CPU
-> utilization was observed on AMD  systems when memory bandwidth limits
-> were applied using PQoS. A network-intensive online workload was running
-> alongside a bandwidth-limited offline workload. Softirq utilization
-> increased from approximately 10% to 30%.
->
-> We identified this as a priority inversion issue, where the
-> bandwidth-limited offline workload negatively impacted the performance
-> of the higher-priority online workload. The issue was resolved by
-> applying the same maximum memory bandwidth limit to both workloads.
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
+> 
+> RFC v5: RK3568 support for the mainline rocket accel driver, on top of
+> v7.4-rc4. Tested on a Radxa ROCK 3B (RK3568, 8 GiB) with Mesa Teflon
+> (gahingwoo's rk356x-teflon branch): conv2d-cal int8 matches CPU with
+> maxdiff=1 (stable across runs) and MobileNetV1 int8 classifies cat.bmp
+> with top1 match, maxdiff=1, exact=99.2%.
+> 
+> Patches 1-5 are the generic teardown fixes (also posted separately as
+> Arun Iyengar's accel/rocket v4 series). 6-8 add the DT nodes, 9-10 are
+> Jiaxing Hu's two fixes (command-stream scale=1, no probe-time 1 GHz
+> clock kick) with his Co-developed-by. 11-12 fix the NPU MMU compatible
+> and power the NPU power domain on ROCK 3B. 13-14 are the 8 GiB fixes
+> found while testing on the 8 GiB ROCK 3B: the RK3568 NPU AXI master and
+> MMU page walker are 32-bit, so both GEM pages and IOMMU page tables
+> must stay below 4 GiB. Patch 15 is Jiaxing Hu's submit error
+> propagation (from Armbian build PR #11860), kept with him as author;
+> his rate-change quiesce patch from the same PR targets rocket_devfreq,
+> which does not exist in the v7.4-rc4 base, so it is not included.
+> 
+> Known issue: a WARN_ON in rk_iommu_domain_free fires from
+> rocket_postclose when the last file closes with the domain still
+> attached (harmless, output unaffected).
+> 
+> Tooling disclosure (per Documentation/process/generated-content.rst):
+> portions of this series authored by the submitter (notably the code and
+> changelogs of patches 1-8 and 11-14) were drafted with AI assistance
+> (Mistral Vibe), then reviewed, modified and verified by the author
+> on a ROCK 3B board as described above; patches 9, 10 and 15
+> are Jiaxing Hu's own work. All Signed-off-by tags are the human
+> authors'. Testing: conv2d-cal int8 maxdiff=1 (3/3 runs) and
+> MobileNetV1 int8 top1 match on the board; series builds clean on
+> v7.4-rc4 (aarch64).
+> 
+> Jiaxing Hu (1):
+>   accel: rocket: Return the error when a job of a submit fails
+> 
+> Midgy BALON (14):
+>   accel: rocket: Introduce per-SoC rocket_soc_data
+>   accel: rocket: Derive DMA width and core count
+>   accel: rocket: Add RK3568 SoC support
+>   accel: rocket: Reset the NPU before detaching
+>   accel: rocket: Keep the IOMMU domain attached across jobs
+>   dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+>   arm64: dts: rockchip: rk356x: Add the NPU and
+>   arm64: dts: rockchip: rk3568-rock-3b: Enable the
+>   accel: rocket: Count the RK3568 command stream in single entries
+>   accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe
+>   arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the
+>     NPU MMU
+>   arm64: dts: rockchip: rk3568-rock-3b: power the NPU power domain
+>   accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+>   iommu: rockchip: Use a 32-bit DMA mask for RK3568 v2 IOMMUs
 
-Thanks for sharing the customer example. Could you include it in the
-cover letter for the next revision, along with any logs or
-measurements you can share? The increase in softirq CPU utilization
-from about 10% to 30% and the workaround you described give readers a
-concrete example of the problem that motivates the series.
+It appears that these titles are corrupted...
 
-Thanks,
-Yunhui
+Additionally, please consider ordering and splitting your patches
+appropriately so that people from multiple subsystems can review them.
 
->
-> Thanks
-> Babu
+> 
+>  .../npu/rockchip,rk3588-rknn-core.yaml        | 27 +++++++++-
+>  .../boot/dts/rockchip/rk3568-rock-3b.dts      | 24 ++++++++-
+>  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 38 +++++++++++++
+>  drivers/accel/rocket/rocket_core.c            | 20 ++++++-
+>  drivers/accel/rocket/rocket_core.h            | 20 +++++++
+>  drivers/accel/rocket/rocket_device.c          | 16 ++----
+>  drivers/accel/rocket/rocket_device.h          |  3 +-
+>  drivers/accel/rocket/rocket_drv.c             | 28 +++++++++-
+>  drivers/accel/rocket/rocket_gem.c             | 17 ++++++
+>  drivers/accel/rocket/rocket_job.c             | 53 +++++++++++++++----
+>  drivers/iommu/rockchip-iommu.c                | 25 +++++++++
+>  11 files changed, 242 insertions(+), 29 deletions(-)
+> 
+
+-- 
+Best, 
+Chaoyi
 
