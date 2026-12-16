@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DDA606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 20:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB8460A5BE5
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 20:21:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iG8UhFiz;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=N/8yE1tW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=phVq+Ivh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kg7lfPio
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,71 +14,61 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=e8IrpwJuzvBCLQEalzxX9AvU5jI6Iu8UBc+YD0+7Dmc=; b=iG8UhFiz/tqGinPkxZbkxO5K52
-	AEXrY/VxyLDbmDuVBkyuOEBh+Y4GJ4FYNpmYSyy3oeoKyMV87hMP3rOIX1HL4jSZfICS5GuzwLXFL
-	WeEXXUhjJlXE3tPpXRDLYd93mTDTMMvbkftbXRhMg6K2tT+5UeumGZakHqS/dtzY6pt96AJw59WdJ
-	CaTEdFurTSKP+6Us/mW+e5PAK8kSeuwADpyaxPKqt2Zjk7rDQo6jmekrpI73qkfigP2vRnQtx+Q0t
-	4sMzHJUTS70nBoJSzXAWdBXXGxqlXIWCipFTKbvTyiZceKk49MK/I4RcPA1V/mfdUNMoxCN2CuZaw
-	tsP+kYfg==;
+	bh=erRHes+66jjt9/D6pJkRaQo6JcJ67yt9uS6AJv/2y/k=; b=phVq+Ivho45QWPMIYvJAwqHYoZ
+	vbLsVeG99X9ETYIsgo8EZ8cj42LHIKznHAHgUjZRyeTbZ+Mg484CGXkIckgi1vzxyDkRS74MzC43k
+	AAik/ohKs6O5FKELXPBAZnm2oYnTMnsQXQO07dyhvzvyNEbBS8QTiCxZJpfrHgdQzf1vX9JXYbbe2
+	c9e87OIKh6YQggT6f3ypw4W3oeFL3+tRY52nw4C2PcAkHzIFU0xs/DERUgNZY7eMwLFYRb1FHOrJm
+	Q/ukG4EzdN4eV73WyLe8iDJpIDtJT+LY18IW6Qmbe1Q+dYyYx9W4XYpQiE8BqoLZa6jlc/8hoYqIS
+	DwcZeIAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdvST-0000000F4FG-3eDo;
-	Wed, 16 Dec 2026 20:18:41 +0000
-Received: from vps0.lunn.ch ([156.67.10.101])
+	id 1xdvUo-0000000F4Zq-0VFC;
+	Wed, 16 Dec 2026 20:21:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdvSO-0000000F4DK-28x1
+	id 1xdvUn-0000000F4ZY-0L0f
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 20:18:40 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=e8IrpwJuzvBCLQEalzxX9AvU5jI6Iu8UBc+YD0+7Dmc=; b=N/8yE1tW8zTO/r6sHiCZd2wmCe
-	Kgli6uY0qToLRn5y2eNra+ISHQgerD20c67nacSkfcKeE6pw/4gGSKbb0qfzFMbHwBBe/xEb007e1
-	TCAfk+4iOjMACe8Txvhdb6otzVLm1/848l80LnpoxJWiApV/70qKXzXQsQEuZWRJH8Fc=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdvRv-005Z6F-0S; Wed, 16 Dec 2026 21:18:07 +0100
-Date: Wed, 16 Dec 2026 21:18:06 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-	Jose Abreu <joabreu@synopsys.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v5 05/10] net: stmmac: qcom-ethqos: add
- DLL-bypass for PHY-managed RGMII delays
-Message-ID: <3f400afe-e157-480c-a08f-e77e979d590a@lunn.ch>
-References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
- <20261214-shikra_ethernet-v5-5-ea0221089a80@oss.qualcomm.com>
+	Wed, 16 Dec 2026 20:21:05 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 88DE743FD7;
+	Wed, 16 Dec 2026 20:21:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78E131F01809;
+	Wed, 16 Dec 2026 20:20:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797452464;
+	bh=erRHes+66jjt9/D6pJkRaQo6JcJ67yt9uS6AJv/2y/k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kg7lfPioN7J6tcUeDpk5akgPhSvOxRYfHEGIehQBkdX5RLMQmOFjQmAIyxDqT8mm1
+	 nt581t4WhUoidpF276gX12GwytVRl6YFqSjKMl8tYJY+fFR2AQL1KsC+S/Vb3G0su5
+	 mEQYbawFBSZOPqlbEDVChNZzBSP4NvWRDAlIluVGPfMdosAFUiHD5TZLZZYqqJJGCb
+	 1Mu/Nvri/PzewNhnCEXNoT890LlOFny/eMu9HVGyLISnBc3Lzs3UunA22Rz+MeMT84
+	 YvIzWPm5vwGAbwEZDNathGGoozPuD8mTOT1v635tUHgtT1NX7X/mOC5hNJZjPEd0Pk
+	 J+hnL82P6PiIA==
+Date: Wed, 16 Dec 2026 12:20:51 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, x86@kernel.org,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Message-ID: <20261216202051.GG2008@quark>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+ <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-shikra_ethernet-v5-5-ea0221089a80@oss.qualcomm.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_121838_545609_A8AA75DC 
-X-CRM114-Status: GOOD (  11.43  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,37 +79,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 08:23:12PM +0530, Mohd Ayaan Anwar wrote:
-> When "rgmii-id" is selected the PHY supplies both TX and RX delays, so
-> the MAC must not add its own. The driver currently falls through to the
-> generic DLL initialisation path which programs it to add a delay.
+On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
+> I agree with the patch in principle but this justification is bogus.
+> 
+> The data object in question is 64-byte aligned, so it never shares an
+> I-cache line with actual code.
+> 
+> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
+> that mark code and data regions in executable sections. Teaching
+> objtool to parse those seems like a more future proof approach here,
+> rather than tweaking the code to placate the tool (which is something
+> we should really stop doing imho).
+> 
+> However, I do agree that explicitly putting data in a code section
+> like this driver does is something that should be avoided, for the
+> mere reason that it does not *need* to be there (and who knows
+> which instructions those SHA constants disassemble to).
+> 
+> As Will points out, touching the perlasm we incorporate from
+> OpenSSL/Cryptogams is best avoided in general, but there is prior
+> art for tweaks such as this one, so I don't think that is a
+> showstopper here.
+> 
+> Given that this code is incorporated into the same module that
+> carries the generic fallback (since the SHA-2 instructions are
+> optional in the architecture), we might just as well replace
+> those references with sha256_K[]/sha512_K[] (assuming Eric is on
+> board with that) and move the #ifndef __KERNEL__ to the module's
+> own tables are omitted from the build.
 
-This is only part of the story.
+Yes, using the already-existing rodata copies of the same table in the C
+code (sha256_K and sha512_K) would be ideal.  When I looked into it a
+while ago there were some issues with assembly code requiring alignment
+or padding that the C code didn't, but that could be added
+unconditionally.  The tables would have to be made global symbols rather
+than static.  I vaguely remember there being another problem too.
+Regardless, it should be possible.
 
-"rgmii-rx" and "rgmii-tx" mean the PCB provides some of the delays,
-and the MAC/PHY combination needs to provide the other deal. "rgmii"
-means the PCB provides both delays, and so the MAC/PHY should not
-provide any delays.
-
-> +	if (!ethqos->data->phy_managed_delays ||
-> +	    ethqos->phy_mode != PHY_INTERFACE_MODE_RGMII_ID ||
-
-So this is not fully correct. The value of ethqos->phy_mode should not
-matter. Just don't do delays at all if phy_managed_delays is true,
-pass ethqos->phy_mode as is to the PHY and it should do the correct
-thing.
-
-    Andrew
-
----
-pw-bot: cr
-
-
+- Eric
 
