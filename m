@@ -2,60 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18FF606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 13:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8918606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 13:57:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wdI5U3ac;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ymgec23g4bg2xgmwho4tlhlo2a.protonmail2 header.b=Mh5nsZgW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u/06nyCZ;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MBJeHaYp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=gC2XUOSA33fYRixKpBMQnZUcKnaqs54SCA0wv8/pas0=; b=wdI5U3acRsITsw9HSiUiQQUtj/
-	R3zibd52CPZZegzWytOkSyKQMfHCjjXYkPYh6WElmg6VsVyyHrV6I5zV5rmq54Gh3IJbwsglgygAG
-	NBo0fP7MOWRaNtmx2q274CTEP370Ch5MtS9vbOvQ5PgXAdJlXjEqt9GQzdq2DskBObGxNqjwucTg6
-	PrEaJ8bOqsjeZy1aRYA64OSJ7zUODG5cvymo6DYkFmkrveDm38yWMIGxRPUlb3wI+Et4U7AczQBjR
-	Yh740gtAUe3xraRQx1uinMQTyUPBf9Lrkgcz/D+MqO599aKI65CkfyFe+ifxS9NIOm8yo8JCj5VUR
-	brCOfl6A==;
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=nTVe53SDeUoSv8XWEZIZJcQQflttUQr6si4ailzrqFQ=; b=u/06nyCZQqJ9Cb
+	4rDCITEZ9T4XHFftLAGlc2NCyUYAMkMPao4ZRt25yF1WrIX/MkfVM/mTJNq8P+zLdkb1WWsFmi/td
+	atqu225zgMVrClziHDYOdlOH7cTniZFE3CI6teiaCK2URVCjUupAgLUe7Q0w3EaxXGdyEE8UFCRVj
+	E82n01s9kdeJOxfEGDragOS+8rEefZadZ4kQ+qRZZr7xGmHhLTp0jVAb3P/s/eacO5BwFO2SyEsbX
+	4UNzik0jhCj3c5WYmWhCkLk1j5bakuQML3MYwnyO2AH1FCTpTzm7Bwoa3NBlYCAdDyEcr8cVo8bIn
+	Ungca0tu/kCvXUCl0qcg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpVA-0000000DwOm-0xJf;
-	Wed, 16 Dec 2026 13:57:04 +0000
-Received: from mail-43166.protonmail.ch ([185.70.43.166])
+	id 1xdpVg-0000000DwXC-2CNf;
+	Wed, 16 Dec 2026 13:57:36 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpV7-0000000DwO1-2DZe;
-	Wed, 16 Dec 2026 13:57:02 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=ymgec23g4bg2xgmwho4tlhlo2a.protonmail2; t=1797429417;
-	x=1797688617; bh=gC2XUOSA33fYRixKpBMQnZUcKnaqs54SCA0wv8/pas0=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Mh5nsZgWfrSjgsby+24+sVdhKaWqT+NvSjEStRwqIvunPr2tcEfMAbHECQBXinv9b
-	 wY5M1d5NTMRaJsnbgrVVlm0XSNbc5674jeFxHdrpv2uGa3hOozLWnPUcwAtM1iUi+5
-	 AtAE3nPGvgow3MjeRb28X+PRgTVW4oWMfbUQ5Le2oWMw4jZh+X4gWCvJpWWU1fa3/N
-	 9XCSkf0PQFyQwxcoCT92R9K6MbmeUTYgL9BayVcICJgRP+n1lSnsA7lre1q2pWOgHF
-	 OgUH7GYHOP1jF3jxoRVrRJVpuk1s7EN9xbeKN0dPZJDHf0H81eJ+7ph9uP8BS89Kd5
-	 YHxMcH3+X2AxQ==
-Date: Wed, 16 Dec 2026 13:56:53 +0000
-To: Liam Girdwood <lgirdwood@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, Alexandre Mergnat <amergnat@baylibre.com>
-Subject: [PATCH] ASoC: mediatek: Release common platform and ADSP OF nodes
-Message-ID: <6IYM7tHvcoynijdbdpzQKGMK1Amcj3yBpyl6ngr-s5ZL0xc9XUL5xBCajAaXW53wkpQwa5lLxPBvwIlvWoGxdTSrkSGhqD-KKIPxStzEiPg=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: b3b85726d6241f2f513ca36bacbf56f19a45c167
+	id 1xdpVY-0000000DwVW-2F0A
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 13:57:33 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 8A6DC1A1ADC;
+	Wed, 16 Dec 2026 13:57:26 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 56A0860887;
+	Wed, 16 Dec 2026 13:57:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B7218103C1D3A;
+	Wed, 16 Dec 2026 14:57:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797429444; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=nTVe53SDeUoSv8XWEZIZJcQQflttUQr6si4ailzrqFQ=;
+	b=MBJeHaYpzc+YUY3vVNqVsqFLaAQm8WUNSABwHNdVaNGOYysIJBbiRyTKNk5nxUUeqrLoiX
+	vCpW9uBzxrQ0QFa/GsfykCuHb2tfcwCIgZF3TF2U6KYxQ5109VrXAZjBkFmdESamU/+9yF
+	b4iNc6K+6geNOD4xhpDltD9ncI3OBPlqA0Rl/uhAP/iMgPXtlVsrnJ74kwkfOdhCZ6IWDr
+	f/nuaE0wBt2GJ3CY3prnoOGUwyX7TOrzvtRaGXMWYWX+BwXfDEw4VYNbalKitiRBIuMOwe
+	W8Glq/eKgqPuPr5UC/4Q3Sf4I4ssyOjwpnX/cBD6KjqaYkoSCnQqFQMgDId3ug==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,  Abel Vesa
+ <abelvesa@kernel.org>,  Peng Fan <peng.fan@nxp.com>,  Stephen Boyd
+ <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,  Jerome Brunet
+ <jbrunet+clk@baylibre.com>,  Frank Li <Frank.Li@nxp.com>,  Sascha Hauer
+ <s.hauer@pengutronix.de>,  Pengutronix Kernel Team
+ <kernel@pengutronix.de>,  Fabio Estevam <festevam@gmail.com>,
+  stable@vger.kernel.org,  linux-clk@vger.kernel.org,  imx@lists.linux.dev,
+  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] clk: imx95-blk-ctl: Don't take prepare_lock in
+ runtime PM callbacks
+In-Reply-To: <ayAGFOTM5NX84IrY@SMW015318> (Frank Li's message of "Mon, 14 Dec
+	2026 09:07:00 -0600")
+References: <20261214-imx95-blk-ctl-fixes-v1-0-7470d3fd7879@oss.nxp.com>
+	<20261214-imx95-blk-ctl-fixes-v1-2-7470d3fd7879@oss.nxp.com>
+	<ayAGFOTM5NX84IrY@SMW015318>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 14:57:20 +0100
+Message-ID: <87ik0tba67.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_055701_714519_B287848A 
-X-CRM114-Status: UNSURE (   7.61  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261216_055728_934694_8006A2EF 
+X-CRM114-Status: GOOD (  23.33  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,80 +84,110 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The machine driver retains the common platform and ADSP OF node references
-in DAI links. Neither card registration failure nor device removal returns
-the references.
+Hi Frank,
 
-Register managed node cleanup before card registration, so the references
-remain valid through card teardown and are returned afterward. A QEMU
-KUnit test checks both node puts on release.
+On 14/12/2026 at 09:07:00 -06, Frank Li <Frank.li@oss.nxp.com> wrote:
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+> On Mon, Dec 14, 2026 at 02:49:27PM +0000, Laurentiu Palcu wrote:
+>> The clk core runtime resumes clock provider devices with the global
+>> prepare_lock held (clk_core_prepare(), clk_core_set_rate_nolock(),
+>> clk_change_rate(), ...), and rpm_resume() waits for a transition of the
+>
+> Add Miquel Raynal (who try to solve clock global lock problem)
 
-Fixes: bce93a162505 ("ASoC: mediatek: Add common machine soundcard driver p=
-robe mechanism")
+Thanks for adding me in the loop :-)
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- .../mediatek/common/mtk-soundcard-driver.c    | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Since I had two main "issues" with the CCF I was waiting for the "first"
+one to be fixed before continuing further, which should hopefully happen
+soon since there are now two acceptable solutions brought by the
+maintainers themselves.
 
-diff --git a/sound/soc/mediatek/common/mtk-soundcard-driver.c b/sound/soc/m=
-ediatek/common/mtk-soundcard-driver.c
-index d0a7dd619feb37735e16d4eee2702fe5d450abe4..227eab6893c92e1bcfaae409389=
-20bda973c328e 100644
---- a/sound/soc/mediatek/common/mtk-soundcard-driver.c
-+++ b/sound/soc/mediatek/common/mtk-soundcard-driver.c
-@@ -134,6 +134,11 @@ static void mtk_soundcard_put_card_reference(void *dat=
-a)
- =09clean_card_reference(data);
- }
-=20
-+static void mtk_soundcard_put_node(void *data)
-+{
-+=09of_node_put(data);
-+}
-+
- int mtk_soundcard_startup(struct snd_pcm_substream *substream,
- =09=09=09  enum mtk_pcm_constraint_type ctype)
- {
-@@ -351,6 +356,22 @@ int mtk_soundcard_common_probe(struct platform_device =
-*pdev)
- =09}
-=20
- =09if (!needs_legacy_probe) {
-+=09=09/* The links keep these nodes until the card is unregistered. */
-+=09=09ret =3D devm_add_action_or_reset(&pdev->dev,
-+=09=09=09=09=09       mtk_soundcard_put_node,
-+=09=09=09=09=09       platform_node);
-+=09=09if (ret) {
-+=09=09=09of_node_put(adsp_node);
-+=09=09=09goto err_restore_dais;
-+=09=09}
-+=09=09if (adsp_node) {
-+=09=09=09ret =3D devm_add_action_or_reset(&pdev->dev,
-+=09=09=09=09=09=09       mtk_soundcard_put_node,
-+=09=09=09=09=09=09       adsp_node);
-+=09=09=09if (ret)
-+=09=09=09=09goto err_restore_dais;
-+=09=09}
-+
- =09=09ret =3D parse_dai_link_info(card);
- =09=09if (ret)
- =09=09=09goto err_restore_dais;
+Link: https://lore.kernel.org/all/atjBBPgt72Pug6IY@redhat.com/
+Link: https://lore.kernel.org/all/87h5icnzs9.fsf@bootlin.com/
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
+>> device that is already in progress. The runtime PM callbacks of this
+>> driver call clk_prepare_enable() and clk_disable_unprepare() on the APB
+>> clock, so they need prepare_lock too. When such a transition runs in
+>> another task than the one holding prepare_lock, the two tasks deadlock.
+>> Any path that changes the runtime PM state of the CSR without holding
+>> prepare_lock can be that other task: clk_disable_unused() and the
+>> clk_summary and clk_dump debugfs files (clk_pm_runtime_get_all() and
+>> clk_pm_runtime_put_all()), or the power/control sysfs file.
+>>
+>> On i.MX94 the LDB is a child of the LVDS CSR, so no device link resumes
+>> the CSR before fsl_ldb_atomic_enable() prepares the LDB clock. Unblanking
+>> fbcon while reading clk_summary hangs on i.MX943 EVK:
+>>
+>>   cat clk_summary                       echo 0 > fb0/blank
+>>   clk_summary_show()                    drm_fb_helper_blank()
+>>     clk_pm_runtime_get_all()              ...
+>>       rpm_resume(LVDS CSR)                fsl_ldb_atomic_enable()
+>>         imx95_bc_runtime_resume()           clk_prepare(ldb)
+>>           clk_prepare(clk_apb)                clk_core_prepare()
+>>             clk_prepare_lock()                  clk_pm_runtime_get()
+>>                                                   rpm_resume(LVDS CSR)
+>>                                                     waits for RPM_RESUMI=
+NG
+>>
+>> clk_disable_unused() takes the same path at boot. Toggling power/control
+>> of the LVDS CSR instead hangs the suspend side, with pm_wq blocked on
+>> prepare_lock in imx95_bc_runtime_suspend().
+>>
+>> The clk core can't avoid calling into runtime PM with prepare_lock held =
+as
+>> long as the lock is global, see [1]. Prepare the APB clock once at probe
+>> and only enable/disable it in the runtime PM callbacks, as done in
+>> commit 048bbbdbf85e ("i2c: stm32f7: Do not prepare/unprepare clock
+>> during runtime suspend/resume").
+>>
+>> With the SCMI mailbox transport, clk-scmi implements gating in
+>> .prepare/.unprepare only. To still release the clock during system sleep,
+>> instances using runtime PM now unprepare it in .suspend_late and prepare=
+ it
+>> again in .resume_early, around pm_runtime_force_suspend() and
+>> pm_runtime_force_resume(). Runtime PM is disabled in these phases, so the
+>> runtime PM callbacks can't run on an unprepared clock. If the clock can't
+>> be prepared in .resume_early, still call pm_runtime_force_resume() to
+>> enable runtime PM again, and fail runtime resume until a later system
+>> resume prepares the clock. Instances without runtime PM keep the existing
+>> .suspend/.resume handling. The sleep callbacks tell the two apart by
+>> pdata->rpm_enabled, which relies on probe failing if runtime PM can't be
+>> enabled, as done by "clk: imx95-blk-ctl: Fix runtime PM and APB clock
+>> handling on probe errors".
+>>
+>> At runtime the APB clock now stays prepared while the CSR is runtime
+>> suspended; its power domain is still turned off. With the current System
+>> Manager firmware this changes nothing on i.MX94 and i.MX95: the agent is
+>> not granted state control of the APB bus clocks (DISPAPB, VPUAPB, ...), =
+so
+>> clk-scmi has no .prepare/.unprepare for them and the firmware keeps them
+>> on. With a firmware that grants control, the clock is still released
+>> during system sleep.
 
+I fully understand the reason why you would like this merged, but this
+is still papering over the problem, locally. The choices made are driven
+by the whish to find a workaround and should at least be flagged as
+such.
 
+>> [1] https://lore.kernel.org/all/20240325184204.745706-1-sboyd@kernel.org/
+
+Same for Marek's commit pointed above. The switch from the
+disable_unprepare() to just disable() is not motivated by the need to
+avoid sleeping as it is supposed to be, but just to avoid the lock to be
+taken. This is a workaround, not a proper fix.
+
+I have the feeling that all those situations where the choice to call
+into enable/disable instead of the full prepare/unprepare logic should
+be flagged as "to be reverted" the day the rootfs of these problems are
+properly solved.
+
+Thanks,
+Miqu=C3=A8l
 
