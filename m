@@ -2,64 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A2E606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6611A606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SUjd/+t4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXJ8lNId
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eQ3nXRpV;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7QtgpkH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qcIZRdz0TQS1lnjkdxl/1rwW3B2FBZIZvcf+RmIgwjY=; b=SUjd/+t4Q1N7uh
-	gT2Frd60TUJz3+tkUoNSF69yvzBDV5OfcvkBEx9ayviv3O0y8L8/I3ZdoyglC5HYKLdHH5TR/tOsd
-	JU9f2txl9kuxTpihLy3sDtYRf0rZX2g7unqTZZnB6mXlel9ORaJs969UCM8u9ba5UBzH1czdNqy1X
-	OUvj1ANt3hPTu/C3+oCWlemPRZBjfSsKDn6U4Nrcs9mRmeokoK7i3bRpLkT8m+PaJbHDI77+qzy/F
-	xnQOus4Cf9n15HTo+pyTkoj4J3yfXR6C1siZowRSY18UeK2Q9ucJ5tQOrFHBMsX4kLIwPpbnRXt/p
-	Z0rvB8aE6vqm0M25BNQQ==;
+	List-Owner; bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=; b=eQ3nXRpVvy4k3+
+	sdWLyJHSLSOYiX8+ZQ3BeQ5T0NxBfMXD7u9jHcH64DNtcKOQHjJHw92BEb7URf9zbo5dMEJGTdEX5
+	GhcLDQ6Z1QSCB52lIRH4IjEU0LF8i5n8f1iWhLDkPfnql3pbeN0Jf++va9tDw4BuvhB8CGGDhiQhU
+	AW7Ja36vd/C0njjxWyFLw5Qd4IeekRSssI2H9xdz2OXpW4UH8jViWZTQiai3txWWz7iRuGb7Aivt2
+	idJEoaxe+Tf2nGlNsqqwtanRuJ+/UweS0Etp41aiQzDDA45Y6XkkB4hoVDFslINBUgXCINLhpgUyX
+	pWNjtbNo23aORlgQYXfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmef-0000000DTTX-3meo;
-	Wed, 16 Dec 2026 10:54:41 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdmiE-0000000DU5L-1Z6s;
+	Wed, 16 Dec 2026 10:58:22 +0000
+Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmef-0000000DTTH-00IR;
-	Wed, 16 Dec 2026 10:54:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 25B9B60E5C;
-	Wed, 16 Dec 2026 10:54:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52381F01562;
-	Wed, 16 Dec 2026 10:54:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418479;
-	bh=qcIZRdz0TQS1lnjkdxl/1rwW3B2FBZIZvcf+RmIgwjY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=cXJ8lNIdg8ZEVv+5KIN8EPFi2zXPFp3sbnWThVp5pEGNBU5v2B19kc9sQGNQ2Yk0G
-	 N4BnKxsbgkbsEqEOO8lK+gUD7hSoHtgjtOkyh58o8qJexS56XijJkf4rzFacp2h+Xa
-	 7KbfOY39iI2QnQenSUfKVmuV1p2q5+BooNaMk9aNooNnpWv8/RZStuEme4cJEY1MfT
-	 dOeRPCx7dHHLaYUUKrp4DVPxB6cPGMTg05vCJK0jPV9mAwQzDTc66f1nKC/veN7tn3
-	 ZlaIbpE4AlDgp1kQI3hlYphEIn8uRxhGSDHVSjBFwkrETwMR+Q6w387EtIvpNeIvpc
-	 PXsRHvM1GeJ2Q==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Trevor Wu <trevor.wu@mediatek.com>
-Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Weiyi Hsieh <weiyi.hsieh@mediatek.com>, David Cemin <dcemin@nvidia.com>
-In-Reply-To: <20261211100320.55882-1-trevor.wu@mediatek.com>
-References: <20261211100320.55882-1-trevor.wu@mediatek.com>
-Subject: Re: [PATCH 00/15] ASoC: mediatek: add MT8901 audio support
-Message-Id: <179735671902.5619.17136034217708297842.b4-ty@b4>
-Date: Tue, 15 Dec 2026 17:45:19 +0000
+	id 1xdmiB-0000000DU4C-28Pf
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 10:58:20 +0000
+Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bd84544573so13489305e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 02:58:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797418698; x=1798023498; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
+        b=O7QtgpkHa+nX5WXQn+Iz305usNmJKXRnBfQUn2JS04sXjpvN031RwAjjid4UqZHY8J
+         AhdjXOgFFLKK4JWWU5L+irQbeF0hmVjk4bWzz0t4Gfdio6KMGAPeHlNdnDBnsEZ0nebk
+         Z9FZXdK0wL9DrmFpY0i1WRcoEii07iOUle/N8PYEsF2Bm9Qis20CB9fPhyxnFaG7TI1e
+         dqA4E3z3NctKdE6K4FvcQgLOTjuqX2Fc7ksIIhjRZSwQbd2bdFg7P0G/CwuO57D8aPPn
+         ZQlMXtS5WsK2sypR5+ckg8IsdBrMfdiQeEkMsPkcnezJg4RhB+DubdwzKx71b1N/w+Gf
+         LtIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797418698; x=1798023498;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
+        b=YLEhPTum8UHzy1320DAHCSgoAosYd6A/8kTwIhJkrhS5HKov3hM5YXd0PwMZm9+kM5
+         YByjuOfzDGMAEki9szmYbhgV7lC5cpc+qDZ9eONEHWc8num9EN/yR33IaxZVCDpwLgBh
+         0UG4bitKFjHtq1NE9PNUjlRfXJ9u9dgKwTVX9N+2r5+mryWsOBDeXI5vspdXK8y7AsAN
+         1bQyvuCMIZJ26Tw5qQLOEu72dsjpsRAm2G+YnpOXsAqBO2uXn4f0Kcf9Jt0OhLLdZuID
+         6UiXN4YnNp3MtEF08zEKcjBWBO2MjXV287lnCaDKzERe/q++B1xlA7m0C7tGNzYqmwFs
+         Ay6A==
+X-Forwarded-Encrypted: i=1; AL+hErFvDaGM+CWgmg0sCeVFmZoWFVAqafXccr1cNTAtovmMoFS/lDmdDjIWcpH+TU3Omi9b2c7tLV+REJMYNXBBSgnh@lists.infradead.org
+X-Gm-Message-State: AB4q+uGQWIxokIO7Lv16WmHWvFoKKyQv38HqDc6QeReydATNuMPk8tta
+	Qq/D6GtVvI82DYHsAV42M21W7RPOZR7gMZxRo8e0JaOrWp4Mw40vm8d4
+X-Gm-Gg: AZFdTZfurJB/o6bBXnTEXWC7UGoBNWyk+X9BUJKDXLyEG75DLObdpdiYLcVCjOv20DD
+	QHhX667u1V9LeE2vN8avj3aBADl9LJzbrJPZOsbh1ob2TgAGJeujDEjaieWYjX9Yex+yeV6Ie8j
+	nY3nnGUF8tamiyUomp/bHRABH4hb3XRUksilzqIO1XReih6uAwsjWt+98g99ycBqUoGwz+8kMwP
+	H+tjP+WhIGgi8uDgEZHlIBqwoLlYq0O3EhAig0ru9ZVV6iLBS6JPlPof0ht6Fc2ogVmjSyjTahA
+	0JN9+UGFGAcf7P9q2Vq8ZuEiA5MFK/jzh4VpNHTXCTW05H4D4klnDiwq7L9l8ztUkon4F3H3i3/
+	VyA06q6o9Qk60eziEteZiNnssL5RIwQ/6TuFcx45JkzNPMJc7ZZNi/6DUN8ukn7HfE2tvStnFGH
+	hslJNd4auHdZTcoP1dM8CSRbUKCf5wSZ9emNDbpl3perB5exGY6kUrEElVGixpOUhOLNbzgHqG9
+	6c87n151jWAo6NC2rERwfClv55ZVTM65PGd1YuarOdW3LMIsv/U/NGNBWgmiivHVxajXzcCKVze
+	k03yjxeWihDKIOvq1wCcO+fGZZfilNoPPso5RJPitdoAUebnP0TDFVPgngdK7Taz
+X-Received: by 2002:a05:600c:8b72:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bd92e6297emr38638805e9.35.1797418697456;
+        Wed, 16 Dec 2026 02:58:17 -0800 (PST)
+Received: from shan-YTG-XXX.. ([64.118.158.203])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm4799425f8f.51.2026.12.16.02.58.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:58:17 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: ShanShanZhang <shanshanzhang711@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Lee Jones <lee@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
+Date: Wed, 16 Dec 2026 18:58:10 +0800
+Message-ID: <20261216105810.154876-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
+References: <20261209124817.322096-1-shanshanzhang711@gmail.com> <20261210074442.386124-1-shanshanzhang711@gmail.com> <20261211051729.542007-1-shanshanzhang711@gmail.com> <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_025819_559116_65378C86 
+X-CRM114-Status: GOOD (  10.09  )
+X-Spam-Score: 2.8 (++)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,79 +113,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 18:03:05 +0800, Trevor Wu wrote:
-> ASoC: mediatek: add MT8901 audio support
-> 
-> This series adds audio support for the MediaTek MT8901 SoC. The audio
-> front end (AFE) is described by ACPI and its memory interfaces are
-> connected to SoundWire links, so the series adds the AFE platform
-> driver, a SoundWire DAI, and a machine driver for boards whose codecs
-> are attached through SoundWire without a DSP.
-> 
-> [...]
+Hi Linus,
 
-Applied to
+Thanks for the review. I posted v4 as a new thread with your four
+points addressed:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+  https://lore.kernel.org/all/20261216092244.125599-1-shanshanzhang711@gmail.com/
 
-Thanks!
+On the Kconfig question ("So if we have pin control we select sys
+control? Why?"): the select is gone. As you suspected, the provider
+already defaults to y for ARM64 ARCH_AIROHA; PINCTRL_AIROHA now also
+defaults to y there per your "otherwise make it", so the select was
+redundant.
 
-[01/15] ASoC: mediatek: common: add memif and IRQ parameters
-        https://git.kernel.org/broonie/sound/c/e227ebf87160
-[02/15] ASoC: mediatek: mt8188: drop channel number register write
-        https://git.kernel.org/broonie/sound/c/aa6e997c1986
-[03/15] ASoC: mediatek: mt8195: drop channel number register write
-        https://git.kernel.org/broonie/sound/c/469f340fd66e
-[04/15] ASoC: mediatek: mt8196: drop channel number register write
-        https://git.kernel.org/broonie/sound/c/58d9c8520979
-[05/15] ASoC: mediatek: mt8901: add register definitions
-        https://git.kernel.org/broonie/sound/c/fb9a44996cd4
-[06/15] ASoC: mediatek: mt8901: add channel merge support
-        https://git.kernel.org/broonie/sound/c/eb7a4de7dda1
-[07/15] ASoC: mediatek: mt8901: add memif and IRQ helpers
-        https://git.kernel.org/broonie/sound/c/9df07cc3c75b
-[08/15] ASoC: mediatek: mt8901: add front-end DAIs
-        https://git.kernel.org/broonie/sound/c/d6c80bea1c05
-[09/15] ASoC: mediatek: mt8901: add mixer controls, DAPM widgets and routes
-        https://git.kernel.org/broonie/sound/c/ad954763bf54
-[10/15] ASoC: mediatek: mt8901: add memif data, regmap and IRQ handling
-        https://git.kernel.org/broonie/sound/c/3b92a5949359
-[11/15] ASoC: mediatek: mt8901: add SoundWire DAI
-        https://git.kernel.org/broonie/sound/c/615182d19bd7
-[12/15] ASoC: mediatek: mt8901: add probe
-        https://git.kernel.org/broonie/sound/c/7db4db145686
-[13/15] ASoC: mediatek: mt8901: add SoundWire legacy machine driver
-        https://git.kernel.org/broonie/sound/c/1113b44d452f
-[14/15] ASoC: mediatek: mt8901: set the card SSID from the machine parameters
-        https://git.kernel.org/broonie/sound/c/9547a1133460
-[15/15] ASoC: mediatek: mt8901: add Kconfig and Makefile
-        https://git.kernel.org/broonie/sound/c/14f6f99a6ece
+On the registration: subsys_platform_driver() as you suggested. A
+plain builtin_platform_driver() registration would happen at
+device_initcall level, the same level as the pinctrl child driver, and
+the built-in initcall order follows the drivers/Makefile link order
+where pinctrl/ comes before soc/, so the pinctrl driver would probe
+first and publish the sleeping regmap. subsys_platform_driver()
+registers at subsys_initcall level, which is strictly earlier.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+That ordering also answers "Have you tested?": no hardware was
+available, so there is no runtime test. The children are created by
+of_platform_default_populate_init() at arch_initcall_sync time and
+have no fw_devlink dependency on the parent node;
+device_node_to_regmap() silently creates a generic regmap instead of
+returning -EPROBE_DEFER, so the provider must publish the raw regmap
+before any child driver registers. PROBE_FORCE_SYNCHRONOUS only guards
+against driver_async_probe=; the probe maps MMIO and registers the
+regmap, so it never defers.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+On "This never is removed?": of_syscon_register_regmap() has no
+unregister counterpart and the publication is permanent. An unbind
+after publication would free the regmap through devres while the
+syscon list still references it, so the driver is built-in only with
+suppress_bind_attrs=true, and the publication is the last step in
+probe.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Best regards,
+ShanShanZhang
 
