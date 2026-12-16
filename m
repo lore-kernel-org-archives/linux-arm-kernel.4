@@ -2,78 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AB4606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 15:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79772606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 15:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dKZthwKu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qc6pFyMY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejQb/uNH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6k+W2ZWKXSjKtZVShU2sGUCao38oGW0WdFVzuR2GMZE=; b=dKZthwKuHkmYQN
-	Py1TCsJKIy7y9Lr7T+KDc8/9QtHg+RHnVOYc+0s1N7xIAtvQSEjChOAfrbT/Qg8gSh8KCSv+ncNOi
-	c5qGIvUcKUTeRHceUGiyfLM3sUjD+9sJcvLPWlWi5Q6iAJW4t68BLz1Z1urUdsfxeybBC8NLc/j9Q
-	FUzkpZj5o5qQayQ/PnLAWcSaxGXlfFfuorQyM3jusTsxjd74iIO5ZSR6WmLGZwFjCugxhipG6bs+6
-	uXfFZLZ9d2CdnwPec557xZkRCNmoIepV/0uyuMKCOAWnX4ZJB9OkJktmJ/LsLl6jpSPN6ztAgryzx
-	q9GMJGI17vtYCVoYxFEw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=eIOVC+H5HgYL/u3mEw4cpYwATwk9belNN+m2YYuJRes=; b=Qc6pFyMYJ5k1G18bEX+FJxxfxa
+	rBfKLBE+4RVxIkC5Nbnr1pmoycd+0ui+MeebeEuk/6v/1RIvbbHHGLQVEYF+sV1pGRGECpaGlkRzP
+	ySbTJMRAB/BafPJgpzfg/5d7PAaPFvYLkTWMZfYDOZ5s27WkknyodpVzqlJ74J4wWvgu7w4/3kiJM
+	msyElG9qtr45oOoowfD6as0yy+A/+HNj0zqo0x4FFu4ynpVUgydfjavoDHrow99+j2BAbB7+O25xE
+	zHOguVEUcaJ6FVKHp7mFcrjy6ItRHtcE/lzAGmBvSvQ2hmXNRuuY7XVglrjjscI/FZuH9SrYryz49
+	UNQYm7Ow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdqe1-0000000E9Ax-1h2A;
-	Wed, 16 Dec 2026 15:10:17 +0000
-Received: from mail-e681.seohost-mail.eu ([213.239.133.36])
+	id 1xdqhE-0000000E9kf-18vY;
+	Wed, 16 Dec 2026 15:13:36 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdqdv-0000000E982-3Inb;
-	Wed, 16 Dec 2026 15:10:15 +0000
-Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
-	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <piotr@kubik.pl>)
-	id 1xdqdq-00000002IZ9-3dBA;
-	Wed, 16 Dec 2026 16:10:06 +0100
-From: Piotr Kubik <piotr@kubik.pl>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Frank Wunderlich <frank-w@public-files.de>,
-	=?UTF-8?q?Ar=C4=B1n=C3=A7=20=C3=9CNAL?= <arinc.unal@arinc9.com>,
-	John Crispin <john@phrozen.org>,
-	Michael Lee <igvtee@gmail.com>,
-	Stefan Roese <sr@denx.de>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	bpf@vger.kernel.org,
-	Piotr Kubik <piotr@kubik.pl>
-Subject: Re: [PATCH net 2/3] net: ethernet: mtk_eth_soc: track DMA ownership per MAC
-Date: Wed, 16 Dec 2026 16:08:53 +0100
-Message-ID: <20261216150853.3120865-1-piotr@kubik.pl>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
-References: <20261215-mtk-eth-resource-fixes-v1-0-e5e84e87f940@gmail.com> <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
+	id 1xdqhC-0000000E9kW-0OU2
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 15:13:34 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D3006405E0;
+	Wed, 16 Dec 2026 15:13:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D898C1F01567;
+	Wed, 16 Dec 2026 15:13:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797434013;
+	bh=eIOVC+H5HgYL/u3mEw4cpYwATwk9belNN+m2YYuJRes=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ejQb/uNH2FZURB8G94J7OpxqkKxUeG+AHZ9ooc1Fi2TQNzoFv9JyFgcDaV83Fjs+4
+	 FV1uuQZcILt9sarQZuRMQAKLifKS4k2eehy5SCAwIXoarqUoezzBDvdDYb5EZ+JdRp
+	 rsPQVBwViNv2liO5msrwg0upzBg+leUakMVUq6n6pVOluMkY94SulEyMWHjvGqugLo
+	 WwRCtfWxhTNbiBPQml52wt8wY/sCrG/BEZUvHcn6fcwRgTwbGe6sHVYjw7z3VEwkN4
+	 U98dYTeIrwhqI1MYYipbZqIG+Kdzyq8vK6RlQKuFKM999VQRT1KXZ6J5TcKcCWK4eT
+	 8E/9MGA+hogRQ==
+Date: Wed, 16 Dec 2026 15:13:26 +0000
+From: Lee Jones <lee@kernel.org>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Rafal Milecki <rafal@milecki.pl>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+Subject: Re: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain
+ and Reset due for the v7.5 merge window
+Message-ID: <20261216151326.GR87716@kernel.org>
+References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+ <20261211090722.GH49569@kernel.org>
+ <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
+ <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
+ <CAPx+jO8yNPnn3CHRj-+_FeSivOk44Vd-DEzgTE9P98vAKRaxMw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: piotr@kubik.pl
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_071012_001213_9D74910B 
-X-CRM114-Status: GOOD (  13.34  )
-X-Spam-Score: -1.9 (-)
+In-Reply-To: <CAPx+jO8yNPnn3CHRj-+_FeSivOk44Vd-DEzgTE9P98vAKRaxMw@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,55 +91,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 00:12:32 +0000, Gleb Pesin wrote:
-> MAC keeps its reference and NAPI until its own close. I did not
-> test the failure on multi-MAC hardware or run kernel selftests.
+On Fri, 11 Dec 2026, Ulf Hansson wrote:
 
-I tested patches 1/3 and 2/3 on an MT7988 board with two running
-GMACs: one with a fixed 10GBASE-R link to an external switch, and one
-USXGMII port with an Aquantia PHY and no link partner. The kernel is a
-vendor 6.18.60 tree with the two patches backported. Its mtk_open()
-and mtk_stop() differ from net (an RSS block and early returns for an
-Ethernet mux), so this is not a test of net itself.
+> On Fri, Dec 11, 2026 at 2:16 PM Linus Walleij <linusw@kernel.org> wrote:
+> >
+> > On Fri, Dec 11, 2026 at 12:29 PM Ulf Hansson
+> > <ulf.hansson@oss.qualcomm.com> wrote:
+> >
+> > > Alright, so it looks like you decided to pick up the bcm pmdomain
+> > > changes as well. I still don't have anything queued for that, so this
+> > > should be fine as is.
 
-A test-only change makes one step of the reopen in mtk_pending_work()
-fail once, and a local debugfs trigger starts the reset:
+What's what happens when I see Acked/Reviewed tags in MFD sets. :)
+> > >
+> > > Rather than pulling this, I will just defer to queue anything for the
+> > > bcm pmdomain until the next release cycle, to make sure we prevent
+> > > conflicts.
+> >
+> > The driver is pretty simplistic so I don't foresee any urgent fixes
+> > for it this year.
+> 
+> With AI, I'm sure one can find something. :-)
+> 
+> >
+> > Maybe this was the first MFD driver with a power domain cell?
+> 
+> We have more I think, but usually it's better suited to use an
+> auxiliary device/bus, at least if it's the same device node that is
+> being shared.
+> 
+> >
+> > I'm kind of used to Lee's large-ish immutable branches since there
+> > are often GPIO and pin control in the MFDs. If I see conflicts or
+> > new development I just take a deep breath and pull it all in and
+> > put some fixes on top.
+> 
+> To me it is case by case, depending on how much there is going on for
+> the driver in question. If much, it's better to get an immutable
+> branch with only the minimal dependent parts.
+> 
+> >
+> > The only problem is that all the other commits from that branch
+> > end up in my shortlog in the pull request to Torvalds, but I usually
+> > just write that in my pull request letter and that's fine.
 
-- mtk_open() of the second GMAC returns -ENODEV in place of the PHY
-  connect. Without the patches, the next transmit on the first GMAC
-  oopses in the TX path (pc in mtk_tx_map_set_txd(), a vendor helper
-  called from mtk_start_xmit()) and the kernel panics. With the
-  patches, the first GMAC keeps passing traffic, the second one is
-  closed, and "ip link set <dev> up" opens it again and attaches its
-  PHY.
+Thanks chaps.  Let me know if you need anything else.
 
-- mtk_start_dma() returns -ENOMEM. Without the patches, the kernel
-  prints "refcount_t: underflow; use-after-free." and then
-  "refcount_t: saturated; leaking memory.", and the next ifup of the
-  first GMAC panics in the same place. With the patches, no warning
-  appears, and the GMAC passes traffic again after the ifup.
-
-The code of patch 1/3 runs only on NETSYS v1, so this board does not
-exercise it. Not tested: the XDP path, mtk_remove(), NETSYS v1 and v2
-SoCs, and a real allocation or PHY failure.
-
-An AI code review agent found the same fault in November, while it
-reviewed a local change to the frame-engine reset. The fault was then
-reproduced on the same kind of board with the same fault injection,
-and I had a local patch with the same approach, so I dropped it in
-favour of this series.
-
-The test of this series was done with Claude Code (Claude Opus 5.5)
-under my direction: it ported patches 1/3 and 2/3 to the vendor tree,
-built and flashed the images, ran both cases with and without the
-patches.
-
-Tested-by: Piotr Kubik <piotr@kubik.pl>
+-- 
+Lee Jones
 
