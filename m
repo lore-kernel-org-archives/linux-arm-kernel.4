@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7153E606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 13:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695D3606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 13:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QDMs/Url;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=apjvxxa7ezaqrdovlitdynzwfa.protonmail2 header.b=ATSSdsg8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BCGFivN9;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=aLL3AYk7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,47 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9LiowJYF4/tIsMpf5h3g957rxIoL0BtGrXtMnTm5X90=; b=QDMs/UrlbdVzoJ+4z08VYR5udn
-	Ov0wJoQRE06emgO0Jt/ZcZHrp7mj4nAZxlTCdl/LqVvbImKVdj3JC99u4o+UeixE1zXIGZ82nBCdX
-	AUoHdw7xroVX/MOuLeOgkyJ5by/UYR+eJLwCJDDsoLQpDjaN3sgMge6PjHBfSj/xAJN2CIVqlFoGd
-	Hd6KXZt4+GgrFUGRWJ/TXC6m7SDEk+woxwRWk9vCJMj4EWfKHZCUtgFKQeEr6D+PrfY5V4J8rNZtj
-	vGv59DdwRF19T1CdCKLu/gmXd5cIp9zbt2NTXzMXgO26MsAP4T0Vox/RQV8tB41vopdG2bzFseEh4
-	LZdNEULw==;
+	bh=HBB23eR67Dy7pLebgIEKQO2i3ibNRnwMJEdVq4uPKmI=; b=BCGFivN9nNM/7KXhmuOGrFKJMb
+	NubaSk/5MnpAq4hgijsFu9xl2eK5ztyGTC8XXq1lnlnOg4iGsxy2ccsiaaMW8yinJBEOJ32oAMFgD
+	Pis+OohnAmu3SEw2vXN7X8lVMlCtM9yzzqvrJVK4vP6CkYf89vrjKufwRS0mMfTdK+HlPj/Z2LWvR
+	laj+zJEVZ016YcCWEqpWARB/V1xaRKvvirS0lyGIKZftCIP9a3QyrDnWsJaxcOq0FfRZErLloGN+a
+	vKxuvEpJXZAMfUFsEO/XvVQoMxq+ttQlIZDtyO5B3YWv2wotriYkGSyjcH0Lezw00RSL/3mIdMgbI
+	bOTPGu2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpSr-0000000Dvsk-1x1l;
-	Wed, 16 Dec 2026 13:54:41 +0000
-Received: from mail-10697.protonmail.ch ([79.135.106.97])
+	id 1xdpU3-0000000Dw7s-0d7w;
+	Wed, 16 Dec 2026 13:55:55 +0000
+Received: from mail-106104.protonmail.ch ([79.135.106.104])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpSn-0000000Dvrc-3cwQ
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 13:54:39 +0000
+	id 1xdpU0-0000000Dw6m-1z4E;
+	Wed, 16 Dec 2026 13:55:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=apjvxxa7ezaqrdovlitdynzwfa.protonmail2; t=1797429275;
-	x=1797688475; bh=9LiowJYF4/tIsMpf5h3g957rxIoL0BtGrXtMnTm5X90=;
+	s=protonmail2; t=1797429349; x=1797688549;
+	bh=HBB23eR67Dy7pLebgIEKQO2i3ibNRnwMJEdVq4uPKmI=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ATSSdsg8Wj2qJKj4rBokbiTePrO/WI04BO/D9nC8k5KzXtHMNj9lYXk22HoxhNWCh
-	 Fs0CSen4HlP3Ak6K6fXctBBwA0OD1hw7WJjTumC3ZcMxfQv6buq1Om/MVAU/vDgpSs
-	 CBa7a/TuGeLBFQOHvz5zpdeOptEjOmUJ4PSluXobJltYM8+hsU+rt/CsOWKgUFzLUP
-	 6UAchy7ma5RfG8U1iJnus8e/pEYXPSglmRa6qyAueyoC1o7hpM9Z196Kk1Yc8e7qI5
-	 eIpJ46AKf13dXv3g8rDGlMsaP5965XKQkk2cB1FneKLgqpst0ZalHdXKm8OuylxtjR
-	 qgAfAC1029yIA==
-Date: Wed, 16 Dec 2026 13:54:25 +0000
+	b=aLL3AYk7iEO7s+yAbZW1hIH+/fDTm4Bwyc+BzCL1xs2etiyiQegsUAJgmXH0unjyB
+	 4i7993y0bATNH0BJ0C6edwQFw6aHDAyfru7I/EP7UgMoPibEvFROsbmpRXbwjiIy8i
+	 VKEM6TO2NW6omXUVcj4rjl3Rf8M3Tm4+khWzbLrCRy+EyIWZoAS7y3fRD0KDZzWtVx
+	 voJTJwJnxANHVTEygJp2SeoZJaQJi2B/Y99q4baY13PWzY9JeqM4b/rUqS0HUhpgiy
+	 w9PboAdfaXU6hE3n+58fDpYKVmpfJSQNzyGKGkK3/mMiS169Ut/AWBRWFDaD251uPF
+	 uIupH+86Jj9nA==
+Date: Wed, 16 Dec 2026 13:55:45 +0000
 To: Liam Girdwood <lgirdwood@gmail.com>
 From: Minwoo Choi <binast.c@proton.me>
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
-Subject: [PATCH] ASoC: mediatek: mt8195: Release legacy codec node references
-Message-ID: <do51ynm5yYBKv4mcvTDlUX5I--tlxWLc2YU_y7i8VharMpCjqYl1Y6YzXWp-Xlo-vhMxnQYTL3DePkJsOTbCxDvQmPW9Mai5Gfs6nLX-0q4=@proton.me>
+Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>, Matthias Kaehlcke <mka@chromium.org>, Jeffy Chen <jeffy.chen@rock-chips.com>
+Subject: [PATCH] ASoC: rockchip: gru: Release CPU OF node references
+Message-ID: <F3lb-E-q3et6ysxWRU9OTCn4kQajFEVabxq1Fbbd-S2CsYRAb3Mk12Mxv9oNz3ar1l4ioJzOdVTIMwpBAKKCwy8s8Olj9bVP30c1wD1mIr8=@proton.me>
 Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 30f6bcf04dffbae6794f8723da7851db41934f75
+X-Pm-Message-ID: 156ba609c5249b2c1625de66df62a2787d6792da
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_055438_064051_D39555EF 
-X-CRM114-Status: UNSURE (   9.40  )
+X-CRM114-CacheID: sfid-20261216_055552_879438_D025B7C5 
+X-CRM114-Status: UNSURE (   7.81  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -70,94 +69,82 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The legacy MT8195 sound card probe obtains codec, DP, and HDMI OF nodes
-but never drops their references. Keep the references while the DAI
-links can be used for a deferred card bind, then release them after
-the device-managed card is unregistered.
+rockchip_sound_of_parse_dais() takes references to both rockchip,cpu
+nodes. It may store them in DAI links, but neither reference is ever
+released, including when no codec link uses a CPU node.
 
-Register one device-managed cleanup action for the three nodes. This
-also releases them if card registration fails.
+Register device-managed put actions immediately after parsing each
+node. The actions run after the managed sound card is unregistered,
+so DAI links can retain their nodes throughout the card lifetime.
 
-An x86_64 QEMU KUnit test ran the legacy probe with synthetic nodes.
-Each node's put count changed from zero to one at devres cleanup.
+An x86_64 QEMU KUnit test parsed synthetic CPU nodes and released the
+device resources. Each node's put count changed from zero to one.
 
 OpenAI Codex assisted with source analysis, code and commit-message
 drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-Fixes: 6718e1ed93cc ("ASoC: mediatek: mt8195: Migrate to mtk_soundcard_comm=
-on_probe")
+Fixes: 0d52954ffe80 ("ASoC: rockchip: Parse dai links from dts")
 
 Signed-off-by: Minwoo Choi <binast.c@proton.me>
 ---
- sound/soc/mediatek/mt8195/mt8195-mt6359.c | 26 ++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ sound/soc/rockchip/rk3399_gru_sound.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/mediatek/mt8195/mt8195-mt6359.c b/sound/soc/mediatek=
-/mt8195/mt8195-mt6359.c
-index 0040787df22fd98894c5e4f1ecddfd291ddcb1a1..90ed77a95b8d411ecdbf60aa765=
-b2dda8e1bbc6d 100644
---- a/sound/soc/mediatek/mt8195/mt8195-mt6359.c
-+++ b/sound/soc/mediatek/mt8195/mt8195-mt6359.c
-@@ -1272,16 +1272,36 @@ static int mt8195_dai_link_fixup(struct snd_soc_pcm=
-_runtime *rtd,
- =09return ret;
+diff --git a/sound/soc/rockchip/rk3399_gru_sound.c b/sound/soc/rockchip/rk3=
+399_gru_sound.c
+index 0ace657c41c0543551f961559b866e6fb290853d..a3c8632d17faa15be9bd305b107=
+052376e0517b2 100644
+--- a/sound/soc/rockchip/rk3399_gru_sound.c
++++ b/sound/soc/rockchip/rk3399_gru_sound.c
+@@ -505,6 +505,11 @@ static int rockchip_sound_codec_node_match(struct devi=
+ce_node *np_codec)
+ =09return -1;
  }
 =20
-+struct mt8195_legacy_node_refs {
-+=09struct device_node *codec;
-+=09struct device_node *dp;
-+=09struct device_node *hdmi;
-+};
-+
-+static void mt8195_legacy_put_nodes(void *data)
++static void rockchip_sound_put_node(void *data)
 +{
-+=09struct mt8195_legacy_node_refs *refs =3D data;
-+
-+=09of_node_put(refs->codec);
-+=09of_node_put(refs->dp);
-+=09of_node_put(refs->hdmi);
++=09of_node_put(data);
 +}
 +
- static int mt8195_mt6359_legacy_probe(struct mtk_soc_card_data *soc_card_d=
-ata)
+ static int rockchip_sound_of_parse_dais(struct device *dev,
+ =09=09=09=09=09struct snd_soc_card *card)
  {
- =09struct mtk_platform_card_data *card_data =3D soc_card_data->card_data;
- =09struct snd_soc_card *card =3D card_data->card;
-+=09struct mt8195_legacy_node_refs *refs;
- =09struct device_node *codec_node, *dp_node, *hdmi_node;
- =09struct snd_soc_dai_link *dai_link;
- =09struct device *dev =3D card->dev;
- =09bool is5682s, init6359 =3D false;
- =09int i;
+@@ -512,7 +517,7 @@ static int rockchip_sound_of_parse_dais(struct device *=
+dev,
+ =09struct device_node *np_codec;
+ =09struct snd_soc_dai_link *dai;
+ =09struct snd_soc_dapm_route *routes;
+-=09int i, index;
++=09int i, index, ret;
+ =09int num_routes;
 =20
-+=09refs =3D devm_kzalloc(dev, sizeof(*refs), GFP_KERNEL);
-+=09if (!refs)
-+=09=09return -ENOMEM;
-+
- =09if (strstr(card->name, "_5682s")) {
- =09=09codec_node =3D of_find_compatible_node(NULL, NULL, "realtek,rt5682s"=
-);
- =09=09is5682s =3D true;
-@@ -1369,7 +1389,11 @@ static int mt8195_mt6359_legacy_probe(struct mtk_soc=
-_card_data *soc_card_data)
- =09=09}
- =09}
+ =09card->dai_link =3D devm_kzalloc_objs(dev, *card->dai_link,
+@@ -529,7 +534,19 @@ static int rockchip_sound_of_parse_dais(struct device =
+*dev,
+ =09card->dapm_routes =3D routes;
 =20
--=09return 0;
-+=09refs->codec =3D codec_node;
-+=09refs->dp =3D dp_node;
-+=09refs->hdmi =3D hdmi_node;
-+
-+=09return devm_add_action_or_reset(dev, mt8195_legacy_put_nodes, refs);
- }
+ =09np_cpu0 =3D of_parse_phandle(dev->of_node, "rockchip,cpu", 0);
++=09if (np_cpu0) {
++=09=09ret =3D devm_add_action_or_reset(dev, rockchip_sound_put_node,
++=09=09=09=09=09       np_cpu0);
++=09=09if (ret)
++=09=09=09return ret;
++=09}
+ =09np_cpu1 =3D of_parse_phandle(dev->of_node, "rockchip,cpu", 1);
++=09if (np_cpu1) {
++=09=09ret =3D devm_add_action_or_reset(dev, rockchip_sound_put_node,
++=09=09=09=09=09       np_cpu1);
++=09=09if (ret)
++=09=09=09return ret;
++=09}
 =20
- static int mt8195_mt6359_soc_card_probe(struct mtk_soc_card_data *soc_card=
-_data, bool legacy)
+ =09card->num_dapm_routes =3D 0;
+ =09card->num_links =3D 0;
 
 base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 --=20
