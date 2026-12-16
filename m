@@ -2,139 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BED606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:55:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913C3606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 18:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CfWzV0pP;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MGGSIN2O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WZZ/CUy1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RllgQ1D4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1z/w9vUZTs4mRRCAMfwK5t8Vlk1Tkxl1qSlsgXiv+Cg=; b=CfWzV0pPcXJIBK3Xppx8cgr3+1
-	jNhkelGhhS1BICwbVtiSw87xl1OCS67iCOCfgAL86aHpQ8e2rDnXtrGAnm7COr0aXrr2c0zYq14un
-	inQQWhAutIiZsuIqp1H1zQF+JilKuT7iJp1zG5ozqNt3sIgn0rKvqPKOzdWJha0i1NjWWHLIL6T5a
-	/tedcUrPSwRmDJcLHY6H2Heu6wofBl68MOZiVziWJ2FsBMdmWI60pcNVnZxdkolY3s2p47R90xVlF
-	CybnYHnTGGoPl4tb2MtWHygDaFnvRkpg3pAAJl0aCHvLoaMS3ZAayuYZqXmSq4rzXEXcq54tUzylk
-	r5aFuUiw==;
+	bh=Phfb4rb7XZYmrWCSk8E16I8Zk7pn/GfYBSD6+hkjOdE=; b=WZZ/CUy1TeIuQIiGGOWy8FWoGN
+	35U/2O3wR89kR2SPp3/tzbydbuNAHETvUrbQ0WUn/v7TPPZ43lDfr36aAYTAIzv6gDqG3z1g38zim
+	bMc0aLeGgLttVBakMkJW9NkS11xAKT1+/wkt62CdKO5Yz5As8q/a2EkhHed38UAZ66iF2Tsrs6ahR
+	q9ZyruwFGo206qosajWNncmSmtIOakT6VsWSTVFEB+peIQeM8UxWVwP0fTaAdHISnjwUXFb2Ftmg9
+	fKbMjtRtsR95Rq2+lKbYOYgo3FLxAz9MsIkpnS904GXnTzYsIby2DyFyCn04bfKt4sgc05ud9LWvy
+	fcpf8WVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdu9N-0000000EoaS-1IIa;
-	Wed, 16 Dec 2026 18:54:53 +0000
-Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
+	id 1xdu9n-0000000Eomq-2M9G;
+	Wed, 16 Dec 2026 18:55:19 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdu9B-0000000EoXa-1vwq
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 18:54:42 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dMwEgNyo6qNekKTQzjmOFiJIBJuW7mhzY/gr/Gx+H/+gf6YQ5J30bXiOQkMKPBqkQIMy8w+4+R6y3oxEVu9wSkevmUf1a9bUavPS+frzOu3T4bA9ScF8HgnLCccafh+8/8msdwsT/D4j5eBJnsbXY/tvfqfMm3mWAVdqoqCuv1UGcdRtc/HwGJSP2nDqgXTKqixipddzs2vlCQ4T92p5LA7FEE24YZXitTyXticylNY8t2g1dzfXzD9fd/mqGc+WU+I1aNYJc7RM9POnpeuxIh18Co+de/QyVUNyf7gUgQgNI+rL9AG/1A5+DEVfnG7SYABIk4fujlDAwTqP72E0Uw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1z/w9vUZTs4mRRCAMfwK5t8Vlk1Tkxl1qSlsgXiv+Cg=;
- b=gMpoDdIBZdX1en3dP4/pi2iyjeNbO+i9qIU3irsMOoNGBL02p8vEWit5dAjZdRI3+UF0XJ+4S+ELHNRDIouwTSVORCfxq35CVOHss6yGBc4N/Wrgjdtd3XTCHGJf+GNTBUqQ79278QL2wFMyea6J+q719HI5ZIsPLmH0Sr4KgLaYsOWySKpJ/ZK6KEdIGkAKYMvdtX+djfnlniup0beYMCJsxAMPWerQ2Ccri0q9tC+/CRu11vGVB1YXk0tBv6Y9dULtqt2GtNM10QfEn4hzb9xIuyrbTL8HT84t9uOZZqICDVESe4cmbN9AwRXHtv4fFoM3hfmbHlQ/YoLs5/C9qw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1z/w9vUZTs4mRRCAMfwK5t8Vlk1Tkxl1qSlsgXiv+Cg=;
- b=MGGSIN2OY8/w0BDks0hoXODCRNUJPcrNZSZsLzQD5clE+SHs3fwCgLhBvTsbsmnJcrnl3WV+hSYOjJZ4asGEIOAWyxO3Mhg7p2sTjdlBN+2cox0GU6RsVirsgycnJmcKTXRfO5E4W4jMky9GAtnBg4bh9+3k7CWSMhcYZpGbCsk7ymzksGA44eTVjI4gAzZf1agksfN1uFqvgfDDKbKsPHxSy9mk11DRLLgY7f3yESlmTKtE0DOvTOkOVKvE/eKCjmigJDvwTYH2u8CY/1FoZHSqi0cD0MD6BEq8uqopTFvEw/U6N4wMnzbA/aSOsH8NT2Cj8P33zLgs+udTM+K6Kg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DUZPR04MB10039.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 18:54:35 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 18:54:35 +0000
-Date: Wed, 16 Dec 2026 12:54:26 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-Cc: Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org,
-	linux-clk@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 1/3] clk: imx95-blk-ctl: Fix runtime PM and APB clock
- handling on probe errors
-Message-ID: <ayLeYpNjaq0Qu3Zy@SMW015318>
-References: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
- <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
-X-ClientProxiedBy: PH8PR20CA0014.namprd20.prod.outlook.com
- (2603:10b6:510:23c::24) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	id 1xdu9m-0000000Eomc-2ql1;
+	Wed, 16 Dec 2026 18:55:18 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7085F41637;
+	Wed, 16 Dec 2026 18:55:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526FA1F01562;
+	Wed, 16 Dec 2026 18:55:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447318;
+	bh=Phfb4rb7XZYmrWCSk8E16I8Zk7pn/GfYBSD6+hkjOdE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RllgQ1D482HUqW6w/6dr2gPiY7QzJx31XueMPDykPIcjiCnRazm5uwziiSVKedhon
+	 6gCxcxzTFoWwut4fRAlXW5hkoRokkdSc6LtuywHlNKaeOjvA3etYFdxPKOSzhM1U+U
+	 C1z0TwkmvxIKm1HKX42wcdGxpD6Z2/nUVE4B7gIPqGIC+CJlIw7OFcBO8sVYsDE3JH
+	 6xPksv67UrRIuFyEWY0n3jpU+pHApDBDUPAwyHE10NiwLBn78AeGahA62pmQ2G1YCU
+	 rpBlxfnm6HhcuVP9wtY5Pal9SXOXToimSddfJWMK239511klwT5/CZwSx5UsMTL06E
+	 zR3VFHGooVwng==
+Date: Wed, 16 Dec 2026 18:55:13 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>
+Subject: Re: [PATCH 01/13] dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+ RK3568
+Message-ID: <20261216-prankster-citrus-f1612b98d4b7@spud>
+References: <20261216095343.2504526-2-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DUZPR04MB10039:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 530103eb-1494-45a3-af87-e4e96733f1fd
-request-id: e2f45912-4451-4a0a-82c1-08df5ba606e1
-X-MS-Office365-Filtering-Correlation-Id: e2f45912-4451-4a0a-82c1-08df5ba606e1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|19092799006|366016|7416014|1800799024|376014|22082099003|18002099003|10067099003|261102123227099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261021123027099003|261028144727099003|261009220027099003|261009221227099003|261009223027099003|261009223327099003|261009221727099003|6133799003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: os57vGJpmiATZj8RYaNmJgxoVDpYU9yEzOHopyBuo+QfRU/MMS5J2GIWILD0tTBIlNRva5v1HEGUAFOa6mfgeIsTi9E4vCwQnXgbyK+RxXTHRqsrPRWWS8uTJUGZmnAY+rc1b8+xhAsBH4EYv1wyjDu5vpwwYS9JI82QL5mn6/vxyoeQra+jAchU1qD+gnJIbiikJf+3XI4LOfgk+7VFky78I0dak/ToTT7zs7kXWlq+HgIjnKR7JtlP/8f1DPDtAhXlV4uFH+p6DDm4QcPIRTKRktU1dT2vB5bRw8i4UBA8ixRiTPZTH+UZtFRLiF5HkjxIJ/dNyAdCCDhGQfFx5rAvU1EuuOueAVahgR6e/tuOfyCCVPSC3UvzkejU7OLftj3R3SVABX2PJo+iJen537kVEKOYosj/IU4gutyN4G6r2athRkvz9BUqYy/1GaAHdIjWPxpUWaRiso+1fE8CFOvQd4qpp7YGPzoBOMG1/Y9CfzA4ixnmNhTzNucotgu4ZLmF7A5qD7BGNKqKiN1yC3DJx8MbK8VxpfZf1W/MOLQjfP2BZU9NB003NmTSy8B6bDt7bbDNbD/kMxzdUikLdOFUdXMBjDhEmzKwzAbp1D1Tk/qun6xasEtT/rWiigEW2cOCWyOBAusv/YFx7LJe5IVZHpFwU1DkF+OMKkMuThA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(7416014)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261102123227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261021123027099003)(261028144727099003)(261009220027099003)(261009221227099003)(261009223027099003)(261009223327099003)(261009221727099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?A5U7VxLpGDGcAegTIu9bG4X0xs6PI15iHNeMk8fjYrogphcWxzHB36Ecyrf4?=
- =?us-ascii?Q?SyNeepAeoA8ubi54D8zzZl2HWo6daFG6oWMkVeVUDC/9P+18NCYlWLkuFlu+?=
- =?us-ascii?Q?sP3R/6e4vK5miq1MvLHH02vXVAJrqaFajCIdpazYO9Iwv08/Gud0NjHCoH7C?=
- =?us-ascii?Q?8awpcrBpfi7Vr2Cm118e0fyMNP7Y9SLCDs7fCkQfRdJsvjkyWQ6JGC107daO?=
- =?us-ascii?Q?avR4+GpDWOvYQGLUBYkDN1YP0RXDRv8OzrKoI1WxkxizX2ObeIJhy2q09qOU?=
- =?us-ascii?Q?ni6WyQDJuPVLm9uHdD19dG9nuDSoYRmNdEYIIdFdy3LdmH8YKIhgmsmJfvxj?=
- =?us-ascii?Q?P0Ki3q1KUh2u15xrQi9D9mZJLujvsyFp3GQUsYNNegNvomqzta8/sIjW5Esl?=
- =?us-ascii?Q?u6t6z3xyw+RJpG+bF72eIxTku8chNbyVlTQVt3UmOM/0S6+QqZ6BGF4v5lvj?=
- =?us-ascii?Q?ZaRpUUEo4xBnXjFjnxp6Gx1HMRXDKZPJWF6CbwJCzPQ3ngRF70iBsWNOAJs5?=
- =?us-ascii?Q?wsHX+LA9DKDPQXzlFz4ziTzaVnU2qokiAb8kfgWFELHgXuX60EyVyZEdAbAr?=
- =?us-ascii?Q?FjIqDsK/Gaz28rRRpNM2BAQjH0zUI8C0LT+wHra9Qx3g/FHbZ8aqK2YJ7+V6?=
- =?us-ascii?Q?IwvLM1aYy7g5IKBz8eksx8SZ9fhvzye4V2VrT1xY3fWMF0iPrjOnkDxcucRG?=
- =?us-ascii?Q?skO4+7rV0Rmm1sXbGQ+b7CO8CN3D6X4PE9WarzVgbW+2XWyvBcPgGG4tUMoA?=
- =?us-ascii?Q?hs1XBUywu9OadkS9UPQS7bpniW7FH9gZ0YVvaEe38z3PXgCVYMMlTIIwhusb?=
- =?us-ascii?Q?w5D1239VakIFDGILibmQTvbyIz6shkj4QCfkZlTw3aEy/9AMd+cWsgWGKEpx?=
- =?us-ascii?Q?yfHxxmk1kSgooGh4gLuQ5NbmcDPXXwMcbE7/XPDYqPJJcyqAt2G7snGo1Jgf?=
- =?us-ascii?Q?/IuiRiMyH+Xyq09gof/SuM/0gNl2+sGVku+cAUw+pWFXHuaePTi8+/EL4wOs?=
- =?us-ascii?Q?3lxyZebNdvEQEZWHrorZb+nFFhAn+wJYo8YyltV5YPlr4z4m47Ha5i44jEpr?=
- =?us-ascii?Q?tWioCaUcNXsLW5Kzu0k0w7DRTWtCewVPF/25anFiqW6Cq1HGNxRpjkGA6CmO?=
- =?us-ascii?Q?4r4B1rJ82Higo9uxfqXaDSbj7Z5Xx9YbOegUBgryX9O11yZOb4/Iupz/TnXb?=
- =?us-ascii?Q?DAJDgkVB28V7OkyPLWKbK7yDI4izrsD/mcz5fW9/d4HjkdwoNcis7LhtXxk0?=
- =?us-ascii?Q?8NNMRztuQRIZKJyIJNjhpJ/VDKz+Qza6QQdwktIqwVd7aWjJK5rP+0aK5hqG?=
- =?us-ascii?Q?MbELNwOiTdJ6Mdep/7KumuIY1yB8cb3/oO113uYKKLn4rWRJPstzMfKFI088?=
- =?us-ascii?Q?O449jpIXbexbgMNttwsRL3v8T+3uxyqL113aZpH56P/j8aZpri2A1RuFZc3W?=
- =?us-ascii?Q?QbPZjKcuxCKVwqQAh5YmB6Ety6kbWBMFQhunvhIFeMXRtTv1COaSwiM7VArV?=
- =?us-ascii?Q?y1pozDhNhMkxP70KJ/nbWdgM3h8CZq1Z3CUi/wMaDYr2wYWGqDin5FLeo59U?=
- =?us-ascii?Q?ULNZCds4i/I8BdkkzEuNBnWDAvYn2vn/KZwO883HvSyDRQKHnABZobqTg3Vv?=
- =?us-ascii?Q?+mesDvyNhMkLanjkVxM6fj0Mey3AeWHJnP4Mg/sA6j8eiA5PX5Po/v7bTWOT?=
- =?us-ascii?Q?MEWCrEIrwc66WverJRpkJzvFHP0Ozb94Ocmo6DL12LAaElakcSwX8jYEScr2?=
- =?us-ascii?Q?hMZqgsXUrMZccKFHIfESbOvNm0jE5orJNe80QLeO0+BoIZt6YpPN?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e2f45912-4451-4a0a-82c1-08df5ba606e1
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:54:35.0449
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 27V+2k63lBAGjNJ6u+rF35uKEDpc4eN2egf4xcwZlgtCUeNnI9K3j99dn0TgZhaW8kt2rlh4ysWU7qTK+awvqmKchtrATK/OxQa5fat7UV2KTbeLMM9AkdHltJE5SiVP
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUZPR04MB10039
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_105441_507506_00ED5E73 
-X-CRM114-Status: GOOD (  29.07  )
-X-Spam-Score: 0.0 (/)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Hq4vCbKlErcLEA51"
+Content-Disposition: inline
+In-Reply-To: <20261216095343.2504526-2-midgy971@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -145,131 +76,88 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:23:27AM +0000, Laurentiu Palcu wrote:
-> imx95_bc_probe() prepares and enables the APB clock first, but none of
-> its error paths release it: a failed devm_kzalloc_flex(), a failed
-> devm_of_platform_populate() for instances without match data, and every
-> path to the cleanup label return with the clock still prepared and
-> enabled. The cleanup path also leaks the runtime PM usage count taken by
-> pm_runtime_resume_and_get().
->
-> The return value of pm_runtime_resume_and_get() is ignored as well. If
-> it fails, it has already dropped the usage count, so the
-> pm_runtime_put_sync() at the end of probe triggers a "Runtime PM usage
-> count underflow!" warning.
->
-> Dropping the usage count in the cleanup path is not enough: the runtime
-> resume in probe takes a second APB clock enable, which is only released
-> if the device runtime suspends again. It doesn't if runtime PM was
-> forbidden through power/control before the driver bound, or if a child
-> is still active, and after the failed probe the device is marked
-> suspended without the runtime suspend callback running.
->
-> Mark the device active with pm_runtime_set_active() before enabling
-> runtime PM instead, so that the APB clock enable taken by probe is the
-> one of the active state and the runtime resume callback doesn't run in
-> probe. The PM domain is powered on when it is attached, and genpd sees
-> the device as active, so it stays on while the clocks are registered, as
-> required by commit b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous
-> abort"). On errors, disable runtime PM before marking the device
-> suspended and releasing the clock, so that no runtime PM callback can
-> run in between. As runtime PM is disabled explicitly, enable it with
-> pm_runtime_enable() instead of devm_pm_runtime_enable(), which would
-> disable it a second time. The driver has no .remove callback and can't be
-> unbound cleanly anyway, as it never unregisters its clocks. Release the
-> APB clock on all other error paths as well.
->
-> Fixes: 5224b189462f ("clk: imx: add i.MX95 BLK CTL clk driver")
-> Fixes: b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous abort")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+--Hq4vCbKlErcLEA51
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Wed, Dec 16, 2026 at 10:53:31AM +0100, Midgy BALON wrote:
+> The RK3568 carries a single core of the same NVDLA-derived NPU IP as
+> the RK3588.  Add its compatible.
+>=20
+> The RK3568 NPU has no dedicated SRAM rail, so sram-supply is required
+> only on RK3588 and disallowed on RK3568.  NPU power gating and NoC
+> bus-idle are already handled by the RK3568_PD_NPU power domain, so no
+> rockchip,pmu phandle is added to the binding.
+>=20
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+
+Please fix your threading.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
+
 > ---
->  drivers/clk/imx/clk-imx95-blk-ctl.c | 39 +++++++++++++++++++++++++++----------
->  1 file changed, 29 insertions(+), 10 deletions(-)
->
-> diff --git a/drivers/clk/imx/clk-imx95-blk-ctl.c b/drivers/clk/imx/clk-imx95-blk-ctl.c
-> index 84b6609343b15..c81a3cc0bde3b 100644
-> --- a/drivers/clk/imx/clk-imx95-blk-ctl.c
-> +++ b/drivers/clk/imx/clk-imx95-blk-ctl.c
-> @@ -394,17 +394,29 @@ static int imx95_bc_probe(struct platform_device *pdev)
->  	}
->
->  	bc->pdata = of_device_get_match_data(dev);
-> -	if (!bc->pdata)
-> -		return devm_of_platform_populate(dev);
-> +	if (!bc->pdata) {
-> +		ret = devm_of_platform_populate(dev);
-> +		if (ret)
-> +			goto disable_apb;
+>  .../bindings/npu/rockchip,rk3588-rknn-core.yaml   | 15 ++++++++++++++-
+>  1 file changed, 14 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-c=
+ore.yaml b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.=
+yaml
+> index caca2a490..e5d093dad 100644
+> --- a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+> +++ b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+> @@ -21,6 +21,7 @@ properties:
+> =20
+>    compatible:
+>      enum:
+> +      - rockchip,rk3568-rknn-core
+>        - rockchip,rk3588-rknn-core
+> =20
+>    reg:
+> @@ -75,7 +76,19 @@ required:
+>    - resets
+>    - reset-names
+>    - npu-supply
+> -  - sram-supply
 > +
-> +		return 0;
-> +	}
->
->  	clk_hw_data = devm_kzalloc_flex(dev, *clk_hw_data, hws,
->  					bc->pdata->num_clks);
-> -	if (!clk_hw_data)
-> -		return -ENOMEM;
-> +	if (!clk_hw_data) {
-> +		ret = -ENOMEM;
-> +		goto disable_apb;
-> +	}
->
->  	if (bc->pdata->rpm_enabled) {
-> -		devm_pm_runtime_enable(&pdev->dev);
-> -		pm_runtime_resume_and_get(&pdev->dev);
-> +		/* The APB clock enabled above belongs to the active state */
-> +		ret = pm_runtime_set_active(dev);
-> +		if (ret)
-> +			goto disable_apb;
-> +
-> +		pm_runtime_get_noresume(dev);
-> +		pm_runtime_enable(dev);
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: rockchip,rk3588-rknn-core
+> +    then:
+> +      required:
+> +        - sram-supply
+> +    else:
+> +      properties:
+> +        sram-supply: false
+> =20
+>  additionalProperties: false
+> =20
+> --=20
+> 2.39.5
+>=20
+>=20
 
-why not use devm_pm_runtime_set_active_enabled()?
+--Hq4vCbKlErcLEA51
+Content-Type: application/pgp-signature; name=signature.asc
 
-Frank
+-----BEGIN PGP SIGNATURE-----
 
->  	}
->
->  	clk_hw_data->num = bc->pdata->num_clks;
-> @@ -448,10 +460,8 @@ static int imx95_bc_probe(struct platform_device *pdev)
->  		goto cleanup;
->  	}
->
-> -	if (pm_runtime_enabled(bc->dev)) {
-> -		pm_runtime_put_sync(&pdev->dev);
-> -		clk_disable_unprepare(bc->clk_apb);
-> -	}
-> +	if (bc->pdata->rpm_enabled)
-> +		pm_runtime_put_sync(dev);
->
->  	return 0;
->
-> @@ -462,6 +472,15 @@ static int imx95_bc_probe(struct platform_device *pdev)
->  		clk_hw_unregister(hws[i]);
->  	}
->
-> +	if (bc->pdata->rpm_enabled) {
-> +		pm_runtime_disable(dev);
-> +		pm_runtime_set_suspended(dev);
-> +		pm_runtime_put_noidle(dev);
-> +	}
-> +
-> +disable_apb:
-> +	clk_disable_unprepare(bc->clk_apb);
-> +
->  	return ret;
->  }
->
->
-> --
-> 2.53.0
->
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLekQAKCRB4tDGHoIJi
+0g7LAPoCGMKIWAuBDlZG2kUeP8lNOVS5DZo5sRhBU2gyB+QHLwEApr9OFKhViDqn
+i3eOvzNFT69o3w7DInKoOT2MT2rKUww=
+=PuBR
+-----END PGP SIGNATURE-----
+
+--Hq4vCbKlErcLEA51--
 
