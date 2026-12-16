@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD50606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725FA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J3ADIFq3;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqZqS78z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RCqZrQaM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btzDpY6Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=nCJu1cnBIyLfTU/B4a0reIl4igeNKbsStHYQ/bPEQEg=; b=J3ADIFq327PKzPebJdH67BwKDj
-	3gk5PgUOcgyRLy+ZKNhPjNWSCxoH+lpEFGZvlpwTkCUws7dSwm0MRA1FY7yVb5wJkOu2mCl2JlNx2
-	5Zbk1UyMkvOShkZf5luMNHWjcxUrdKQunwIpIjrZpicTDgNYjhmbp2bb1MtRyA2Z4iyZV5UPF+FEn
-	0WtIJAcgPg4cRsfinufacfNZEqjLOOy1RtwpfgBrpDJIH1c/3y6FSwwu/qByHMf/GZpGUfL0F3IQh
-	qUlVMlmdK1WUU/c0aqbUqJvJrVsZHfoPAqmboWU+v+Gy/yc5yqedy/onY62I8hFugVgISHFoilDBJ
-	31m1Fiyw==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=3CI3DiAPEbvFBg8Oe78oAhKe43JyGdtqBuWme+gj9zI=; b=RCqZrQaMH3mtOq
+	IE9HyH17manr5c5B0auBj9QILFiBEGXdM69u/1TNVQZIgET+C0MuwFWAkPYnnYe1o1Cg3GeefOuH5
+	V74zLknk2P9yGKRZDfI/O/Hdn2cJ3V6ScvE5dj1aUsHpVRJ9xEEmcje5aNckqhhwoEnG88X80sJQN
+	dk/nWvanttDvSBZIkqrh6OFyiW5CLZObHlq9OD7hOWnB1Z6JegeVXewT6s8InsXw5VV3mCPQg01/k
+	17iMDGX8TA2RSxvgvQyVawAP+toGzAKjC1yVU8t4OitrHl/KdQwy9eCyt+/q0KSa4lmSeR49sThPZ
+	tgGjzgwkSwAxP8n5fvwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlCY-0000000D72G-40W3;
-	Wed, 16 Dec 2026 09:21:34 +0000
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+	id 1xdlCe-0000000D73W-0CwH;
+	Wed, 16 Dec 2026 09:21:40 +0000
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlCV-0000000D71B-2DAI
+	id 1xdlCW-0000000D71P-3hms
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 09:21:32 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-49412eb1474so1021781f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:21:30 -0800 (PST)
+	Wed, 16 Dec 2026 09:21:34 +0000
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so17877035e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:21:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797412889; x=1798017689; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nCJu1cnBIyLfTU/B4a0reIl4igeNKbsStHYQ/bPEQEg=;
-        b=nqZqS78zUi0OFcNDahxnmD/1JRCte2CPJfS6zlwbvOwoJvupWRmcuHNbac0FeQyPOK
-         SmbN6DHxnc2Bv9aINkvMrWMvmjmGaW5P8y1CqZzB6EZDg2/+Y9gz/ywpWasQhPbWq5QI
-         cIiHtThcL4GPqs68Rc1UvVsQ6FBhjmPk2u7k2P6co1mKf0b9lGTnZKZcbEC0DAGKKGZS
-         x/jsU8Bus7RebC7SkpGUmQKPMdu2B2QHXOqM30FuTeuF8Msy4oAUSDLzeOpX6M8eUe3A
-         wHbYYojeqYlbvWT9QvUs7eprKpWJSNL4j7BCdj1UaCeFqDGaqu2eyXl4bhbhK5LuRJUt
-         hJzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412889; x=1798017689;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797412891; x=1798017691; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nCJu1cnBIyLfTU/B4a0reIl4igeNKbsStHYQ/bPEQEg=;
-        b=DIyNl3UxyyOFCwZwvszxudLJprSuJTA62qNRHIxmc2MV/iGcLTeWy3kKhqYWKsGo0x
-         4Pangoh1KovDDGTQFjSxQ6YsGbhFum7o422UKOllsqgEbFdLc5trO/Ecx5fh9pfpAVa6
-         ZseTw8rPLe/3j1qeFnp8gTPxt4aXTAJi+h4tcVeYM8EsVLCLZicUwaydBnGUTUFeNUsU
-         twUqUYq3OsHBrruM8pur6FAcOo4K6VteyyTWgdvgFKxAhC6G8bsdmOyGR288kLfHjU/P
-         2P5AzTbxdK1WzVUe5p6QkKEfvJoNDrgSb2H/jAjosSmXDQf6Qb8OGS+gQPPhhpmmScdJ
-         tFaw==
-X-Forwarded-Encrypted: i=1; AL+hErEwQBxor9gv7IcBacW12p8EDVWVQZwD+aLhehkv6rceyM7fZHxaTQMOtM6RC9NIXsqKLbHEpCyfIWDEbUxc+wsV@lists.infradead.org
-X-Gm-Message-State: AB4q+uE4uPCqFfMjsq0rcthzSTTF1pgh28pSCAmH5X230u6X0i1Y13uN
-	sxPY5YvxwNnV95mwVP03rupPputKcZYEbKtq7osYtCzJFfVm7wimQvcU
-X-Gm-Gg: AZFdTZeeb/h5dSSnUWt6d6R3QVB6A5cajU0YKNv2H8kCkCkftjEys4YLK2drkBcnIEW
-	ACWIqy/DHYTukLHucNqCadEOgUMAedMdPhuXT+tkjbdfoeQHNj01qdeYPOTa5w0Rqyl9Hiu3KWv
-	F1CU3rcr4OoQx456qZ5FQIKIV62t5PaFyGFFjC/3tbEiJ6exoZz9PfcMMbBIqPBnWadPbmjMx1x
-	e2N1dbYRdcmvrcclF6uc/hizRz5a3U2uqMqpvXsaqOhbKWnzMnQ7Q8P9XyEwUvCTmQH0E45Jmo5
-	Mh7dVd5dOpgfFR3oOC2dXK7QSJT+2JL5L7ms/2bSOFJoBllBlc4HBQRHahq7Tpniny3I60KcapO
-	ytA9ARlPPnS9PYcylnM4K2ZmFNxU+hVA8uayTClKd5cQFurSVQYLdKbnOBQxtZ5W++l+981cAII
-	JCupJZWb7pQdX7tm+w0L+dvc9d0tCZmdLVs0nFV7tbNP370ip7zW7vAZdxdjd7Hag9uBzUNS31C
-	mg5HJX3aKtB0YjBzm8hxpLbJijeIag6Cx4Jfhu0BhVY39nHC3uOdcDY2CLW+1wCuossk+vfmqT1
-	BoQf9C3jb7+aSi9WYgnmx4Lq7DOqrsopZuA/XloxS0cJti9pn+vbcyBvqD2dnx/SXL0cV7q3xC8
-	a48kYZLU2kqSF9o0YFVPB
-X-Received: by 2002:a05:6000:2405:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4ea5cbc8dbbmr3325373f8f.45.1797412889341;
-        Wed, 16 Dec 2026 01:21:29 -0800 (PST)
+        bh=3CI3DiAPEbvFBg8Oe78oAhKe43JyGdtqBuWme+gj9zI=;
+        b=btzDpY6ZRRQoS5/mdQDB90IXClrPTEbh82X1yzecOjH4Zs70Ru/8hG6yptYN7sXpYc
+         m+1gKS0MSQATLDrRR82FhVMPYa49DfGW8d+jslidGQZ5zHMMlR/QWXGnOJ32nNUV93/3
+         KsN/ZNmgng5FB06GhPkgOjxz1mnc2HcoXrgTwiKVca4OJAW94CK8OEzc3PCX2kflB2VC
+         7L0AdTqm6xZrgPMxT023cnYtFlw6NOVH3wWK9RZGt+PzMb+ASDxXq4RXTaVCokFbzwWm
+         ngIBwGmPTOnSWTiD3sVIssO921dIKCB2TEI8WMcfjz+Q0jE8qO8k/O6/U46H2xX8EtKn
+         5JJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797412891; x=1798017691;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3CI3DiAPEbvFBg8Oe78oAhKe43JyGdtqBuWme+gj9zI=;
+        b=krBSgq7/+wiJj/w0U4VHJ9VL3jS1r41OlunF79UZwfhKZ6kE6GJc2sQQw0yMR9sUwF
+         73YSwvd5ZQnPL58/tD3QQQdkRssxjbCMCILUSaWNZjfbKFAtr3kRHGvffThT5f5qiTh8
+         o6j56KouagQWfa9dTpElavgIcrGJUsNN6F3WMKgLXrzBpehDIxybQxPH2zfph4WXwezC
+         PJ6/UQLpb6apLUeYgfPM6yViWr8jT+LrqSN6CNuI7dku6tDRDM5FtztjgysgPMxmnFHz
+         5h32pUxAoKfw9CHY3+Pr0pqePI02v3MysZSFgvFmVT3y+z/gjbl4riF732Y42r1inEsZ
+         Fc8A==
+X-Forwarded-Encrypted: i=1; AL+hErG7HGrscaIOtb6yOQjEUcFg1cyu5oP4qk4EnrrOV/d5AmHQZTSczkskkiAYxNzdvEV1YCvKQqLUpUZrKQqy9+xJ@lists.infradead.org
+X-Gm-Message-State: AB4q+uHi/JBwBD3PXrgx/UhG4JECaZ4ZZ6cVvM7DN6OEYqj/9Hpe85w/
+	PBntralZgh2bZG+s7vry53gV/SbBmXRaxonmP27MoEuh+KP7pMyT3nwb/HJY77lH
+X-Gm-Gg: AZFdTZe37CsMoaWElXoK98FWL70yLPGutL+hKVOjrnQ9EqYr91yY3foFyJHtCor0W3P
+	f/3aYZe8p1hKTGj705vxrvzsTAPoxaW8QVNeqYSj3MSZJwHPukvnWuyscakrYH6wRsF04Xqo1E4
+	jfZhT3c9E9pEqJnMS1if6vqr2csZ0/kEmsnON/H55r4Qz2xPYs0g6vFe8g+bANC7adLB/+r091a
+	+8T7/xMtMYbIlz/tNAcP0FdsfU/n9kz35cf5ytO0ZP7I6YplQxUSbGiLOOyHXuQgLM9aXtiymED
+	hz3jLzYFNyvo+yvX9yva4Di07p//YwKuQzXGeRE7fJa+L2sMVDrtFwZrf+55OkJKH7qdGr+iZkG
+	VhusNajfGEgPhWeNdgzr8gJlLskHTxUuXH/Xh1Rh8GKtgiiIS54xWhAvnmhg+j+6Bt+0U6uQDPc
+	YLO6msSbhaS3HjoaoHXfNXec5mAsW6bQ52TOddfSadFozIqXSDL4/YL7stUbahDk8Ip/EU+7FKZ
+	LaSbU1J8BQirdAVbZdmsPaA/gfY1y8gc/4Vxo/tDR8vxJAsgoQzx2nOgzi0OQzq1H+OIsTx9fXa
+	LQ2KKS5juNjSS96FuyINRB84NJs9VNLSoqNBkFWgFQGkTq339M1z06mtAPscUlZu0xLggUcW80w
+	=
+X-Received: by 2002:a05:600c:698e:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bd936aba30mr34472865e9.15.1797412890797;
+        Wed, 16 Dec 2026 01:21:30 -0800 (PST)
 Received: from angelo-Precision-7550 ([45.139.101.255])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327a1dsm4292427f8f.34.2026.12.16.01.21.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327a1dsm4292427f8f.34.2026.12.16.01.21.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:21:28 -0800 (PST)
+        Wed, 16 Dec 2026 01:21:30 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
@@ -88,16 +88,18 @@ Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v2 0/2] Add the SigmaStar SSD20xD clock generator
-Date: Wed, 16 Dec 2026 10:21:25 +0100
-Message-ID: <20261216092127.1096401-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH v2 1/2] dt-bindings: clock: Add SigmaStar SSD20xD CLKGEN
+Date: Wed, 16 Dec 2026 10:21:26 +0100
+Message-ID: <20261216092127.1096401-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216092127.1096401-1-angelo.compagnucci@gmail.com>
+References: <20261216092127.1096401-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_012131_578719_C3C6B02E 
-X-CRM114-Status: GOOD (  14.92  )
+X-CRM114-CacheID: sfid-20261216_012132_958217_4A197C66 
+X-CRM114-Status: GOOD (  19.64  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,55 +111,181 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds the clock generator (CLKGEN) of the SigmaStar SSD201
-and SSD202D: the binding with its clock ID header, then the driver. The
-driver includes the new header, so both patches should go through the
-clk tree.
+The clock generator (CLKGEN) of the SigmaStar SSD201 and SSD202D provides
+the clocks of most peripherals. Each clock has a gate and a mux that
+selects one of the MPLL outputs or the 12 MHz reference.
 
-v2 addresses Uwe's review of v1 [1]. It also adds the clock of the
-memory-mapped window of the SPI flash controller, which the SigmaStar
-QSPI driver [2] uses. The compatible still names the SSD20xD family,
-like the gpio, timer and qspi bindings of the same SoCs; the commit
-message of patch 1 explains why.
+Describe the block as one clock provider. It takes the MPLL outputs and
+the reference as input clocks.
 
-I tested v2 on a Purple Pi R1 (SSD202D), with the UARTs and the QSPI
-controller taking their clocks from CLKGEN and without
-clk_ignore_unused. The console keeps working after the unused clocks are
-disabled, the unused gates are turned off, and the window clock is
-enabled with bit 5 set even after I clear it from U-Boot. The QSPI
-driver reads the SPI NAND through the window, and UBI attaches to the
-rootfs partition with no corrupted blocks.
+The ID header has the clocks of the UARTs, the SPI and I2C masters, the
+EMAC bus and the memory-mapped window of the SPI flash controller. More
+IDs can be added at the end later.
 
-The DTS changes that use the block will be sent separately.
+The compatible names the SSD20xD family, like sstar,ssd20xd-gpio,
+sstar,ssd20xd-timer and sstar,ssd20xd-qspi. The SSD201 and SSD202D
+report the same chip ID and differ in the DRAM in the package (64 MB of
+DDR2 and 128 MB of DDR3). Their device trees already share one dtsi, so
+a compatible per SoC would not tell them apart.
 
-[1] https://lore.kernel.org/r/20261211153336.1657776-2-angelo.compagnucci@gmail.com
-[2] https://lore.kernel.org/r/20261211204902.2497797-2-angelo.compagnucci@gmail.com
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+Changes in v2:
+- Add the clock of the memory-mapped window of the SPI flash
+  controller (SSD20XD_CLK_SPI).
+- Add the files to the ARM/MStar entry of MAINTAINERS.
+- s/makes/provides/ in the description, as in the driver help.
+- Explain the family compatible in the commit message.
 
-Angelo Compagnucci (2):
-  dt-bindings: clock: Add SigmaStar SSD20xD CLKGEN
-  clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
-
- .../bindings/clock/sstar,ssd20xd-clkgen.yaml  |  80 +++++++
- MAINTAINERS                                   |   2 +
- drivers/clk/mstar/Kconfig                     |  11 +
- drivers/clk/mstar/Makefile                    |   1 +
- drivers/clk/mstar/clk-ssd20xd-clkgen.c        | 222 ++++++++++++++++++
- .../dt-bindings/clock/sstar,ssd20xd-clkgen.h  |  22 ++
- 6 files changed, 338 insertions(+)
+ .../bindings/clock/sstar,ssd20xd-clkgen.yaml  | 80 +++++++++++++++++++
+ MAINTAINERS                                   |  2 +
+ .../dt-bindings/clock/sstar,ssd20xd-clkgen.h  | 22 +++++
+ 3 files changed, 104 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
- create mode 100644 drivers/clk/mstar/clk-ssd20xd-clkgen.c
  create mode 100644 include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
 
-
-base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+diff --git a/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml b/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
+new file mode 100644
+index 0000000000000..d479c73db23dd
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
+@@ -0,0 +1,80 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/sstar,ssd20xd-clkgen.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SigmaStar SSD20xD clock generator
++
++maintainers:
++  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
++
++description: |
++  The clock generator (CLKGEN) of the SigmaStar SSD201 and SSD202D provides
++  the clocks of most peripherals. Each clock has a gate and a mux that
++  selects one of the MPLL outputs or the 12 MHz reference, some of them
++  divided by a fixed factor. The clock of the memory-mapped window of the
++  SPI flash controller can also select the memory clock.
++
++  The clock IDs are in include/dt-bindings/clock/sstar,ssd20xd-clkgen.h.
++
++properties:
++  compatible:
++    const: sstar,ssd20xd-clkgen
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: 12 MHz reference
++      - description: MPLL 432 MHz output
++      - description: MPLL 288 MHz output
++      - description: MPLL 216 MHz output
++      - description: MPLL 172.8 MHz output
++      - description: MPLL 144 MHz output
++      - description: MPLL 123.4 MHz output
++      - description: MPLL 86.4 MHz output
++
++  clock-names:
++    items:
++      - const: xtal
++      - const: mpll-432
++      - const: mpll-288
++      - const: mpll-216
++      - const: mpll-172
++      - const: mpll-144
++      - const: mpll-123
++      - const: mpll-86
++
++  "#clock-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - "#clock-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/mstar-msc313-mpll.h>
++
++    clock-controller@1f207000 {
++        compatible = "sstar,ssd20xd-clkgen";
++        reg = <0x1f207000 0x200>;
++        clocks = <&xtal_div2>,
++                 <&mpll MSTAR_MSC313_MPLL_DIV2>,
++                 <&mpll MSTAR_MSC313_MPLL_DIV3>,
++                 <&mpll MSTAR_MSC313_MPLL_DIV4>,
++                 <&mpll MSTAR_MSC313_MPLL_DIV5>,
++                 <&mpll MSTAR_MSC313_MPLL_DIV6>,
++                 <&mpll MSTAR_MSC313_MPLL_DIV7>,
++                 <&mpll MSTAR_MSC313_MPLL_DIV10>;
++        clock-names = "xtal", "mpll-432", "mpll-288", "mpll-216",
++                      "mpll-172", "mpll-144", "mpll-123", "mpll-86";
++        #clock-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bd762641de1df..0ec8c35e772dd 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3346,6 +3346,7 @@ W:	http://linux-chenxing.org/
+ T:	git https://github.com/linux-chenxing/linux.git
+ F:	Documentation/devicetree/bindings/arm/mstar/*
+ F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
++F:	Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
+ F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
+ F:	arch/arm/boot/dts/sigmastar/
+ F:	arch/arm/mach-mstar/
+@@ -3355,6 +3356,7 @@ F:	drivers/gpio/gpio-msc313.c
+ F:	drivers/rtc/rtc-msc313.c
+ F:	drivers/watchdog/msc313e_wdt.c
+ F:	include/dt-bindings/clock/mstar-*
++F:	include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
+ F:	include/dt-bindings/gpio/msc313-gpio.h
+ 
+ ARM/NOMADIK/Ux500 ARCHITECTURES
+diff --git a/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h b/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
+new file mode 100644
+index 0000000000000..f0a978297cd92
+--- /dev/null
++++ b/include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * Clock IDs of the SigmaStar SSD20xD CLKGEN
++ *
++ * Copyright (C) 2026 Angelo Compagnucci <angelo.compagnucci@gmail.com>
++ */
++
++#ifndef _DT_BINDINGS_CLOCK_SSTAR_SSD20XD_CLKGEN_H
++#define _DT_BINDINGS_CLOCK_SSTAR_SSD20XD_CLKGEN_H
++
++#define SSD20XD_CLK_UART0	0
++#define SSD20XD_CLK_UART1	1
++#define SSD20XD_CLK_UART2	2
++#define SSD20XD_CLK_FUART	3
++#define SSD20XD_CLK_MSPI0	4
++#define SSD20XD_CLK_MSPI1	5
++#define SSD20XD_CLK_MIIC0	6
++#define SSD20XD_CLK_MIIC1	7
++#define SSD20XD_CLK_EMAC_AHB	8
++#define SSD20XD_CLK_SPI		9
++
++#endif
 -- 
 2.53.0
 
