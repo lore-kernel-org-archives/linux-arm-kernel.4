@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F962606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76BE606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4JnabrJr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3355BA6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fpC/vxMe;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBvdYm9X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Sy5j9t8Zjk8kxFwrC95Kl1frYajKEUKWpKEna1+njF0=; b=4JnabrJrauRtNauVrEjp4h1mnz
-	fiQtgHz1e8UuJASCKnPy+i4yNbztPMkZ2VB3bURAzhf7ORarIpRChSlFwkEe5r+NVZHNB8Eqolq4V
-	yFqLgCzzuK9qGilbMT8/WbrL1T6yQcwiCXiDvRm4gZDIWwWPkvYPrB3jyYohDVeVngBtbuCo9GOiM
-	JI75rMj9Hv/q53DNpYGhn7QxVAY8yEiUE6g7Hau4piFZ5W/BH/guK4+CvLhDSPBFCesaRy2HNthAo
-	ObRs/mTbsVyh7hKfM6un+jb4XkUJ9oW/da9dxVck6xXxVi7kj5pDfvQYGM7OWg+SBrtGDTe8y6Lop
-	8M3GKPkQ==;
+	bh=O3hy2n6l3mFFMGno6LRLiUjzaMUrWl4Vsnme0oTFuy0=; b=fpC/vxMeuSTZEFxUxNfZ7LB472
+	rhpUBEPz9chRKKJdePmtzbxUuNeTE49yZCytqX01hcmre7ohOkaUq6AozqzTwYSiNUDeG0ez3KV2L
+	2PYAWGx7zBUhGDtPtyFb6TK1bPnc8ZLkvtvJ+9Nm+77VOFgVqvJWidrzdNIZdloY/9185LSBBSA0o
+	IBProbrJxIitlqUercypTjiiWv19DV8PZ3WF7LzYmn9e4awFVJ8svQbwqOWoyHVgHLVJ+QG6Fb4wi
+	zOxodsrmAkm+g9S8PYoYJeghXuCoxTWQ9HdUwMsc7v4LdyUOnipN/GqNvCnqiSa2HeceLytI/nFgc
+	9lHW6LTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdl82-0000000D6MT-2aYb;
-	Wed, 16 Dec 2026 09:16:54 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdl8g-0000000D6Vg-3YXd;
+	Wed, 16 Dec 2026 09:17:34 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdl81-0000000D6MN-1tZU
+	id 1xdl8f-0000000D6Um-3y6R
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 09:16:53 +0000
+	Wed, 16 Dec 2026 09:17:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BC14E600E7;
-	Wed, 16 Dec 2026 09:16:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C301F00936;
-	Wed, 16 Dec 2026 09:16:51 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 875C144F84;
+	Wed, 16 Dec 2026 09:17:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88D131F00936;
+	Wed, 16 Dec 2026 09:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412612;
-	bh=Sy5j9t8Zjk8kxFwrC95Kl1frYajKEUKWpKEna1+njF0=;
+	s=k20260515; t=1797412653;
+	bh=O3hy2n6l3mFFMGno6LRLiUjzaMUrWl4Vsnme0oTFuy0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l3355BA6utdf3p1f4T+OTJNvD0fbOPTTDeF6nNmNiDIvY4Bg1pbkQF5HMWkm0lhXx
-	 CrCiUdl3em9JqJg47zh+7qfVtzuFbDL9c9UmGE0Wpn3SCtSBs4V1B6rjBtcHwtBhh8
-	 Hn9QpYJMj5f12T14Dh9Ka2UQQx+X0vHRYmN+cNdxenbiXaKeqTxYhhdrhIN1qkyYr9
-	 44AT+UkgY2XiZrq9NCv3iQRcy9w44b9PxcoXVuzfTzXgF7MoTI/X6rm4lwcwOR8n9Z
-	 F3JYcpKkiTxo9G+om0BmjRrg4r3gbvzWWbfFauq9ZMBVAZzf9WWHCUyO326dmAK3KI
-	 Q0NPK6Ep0bWdg==
-Date: Wed, 16 Dec 2026 10:16:48 +0100
+	b=hBvdYm9Xlxl0Hv8RlXsEZihdljOo5707eWEo0z4+ZtN6ja7/MxkgOPS8Cl2YDRyKV
+	 GH8CRoKZM9YQsS9Tz/hhooQsMQgtzH7nVZMjUrrDzwYIAiTYPFG3JjghvXJYesRyga
+	 YcPfeeAmA4M5IrBp7oKKoWoZnW/qJL1qXk+XJ3NlzpaYYZNelOW+UPTzRI8ay0dBti
+	 P3+tc95whrOss7mRrzUs3kX2nt7t9lfPFcv9xCHnOc61DeEWefdoUCVoQR62ebnDyj
+	 3I9M6SAeAf6lML09lowcBjFfORWgiC7psSbosYInEJP7EF+SPDVCLj4z7j+LrtD0dG
+	 V8v1TvOdlAhLA==
+Date: Wed, 16 Dec 2026 10:17:30 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Moteen Shah <m-shah@ti.com>
 Cc: conor+dt@kernel.org, robh@kernel.org, krzk+dt@kernel.org, nm@ti.com, 
@@ -52,16 +52,16 @@ Cc: conor+dt@kernel.org, robh@kernel.org, krzk+dt@kernel.org, nm@ti.com,
 	afd@ti.com, a-limaye@ti.com, y-abhilashchandra@ti.com, johan@kernel.org, 
 	kees@kernel.org, jm@ti.com, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v5 1/4] dt-bindings: soc: ti: Document the
- ti,tda54-mcu-scm-conf
-Message-ID: <20261216-comical-enigmatic-frog-e4bafe@quoll>
+Subject: Re: [PATCH v5 4/4] soc: ti: Add TDA54 SCM configuration syscon
+ support
+Message-ID: <20261216-olivine-grebe-of-symmetry-4c841f@quoll>
 References: <20261215135147.1094419-1-m-shah@ti.com>
- <20261215135147.1094419-2-m-shah@ti.com>
+ <20261215135147.1094419-5-m-shah@ti.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215135147.1094419-2-m-shah@ti.com>
+In-Reply-To: <20261215135147.1094419-5-m-shah@ti.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,161 +72,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 07:21:44PM +0530, Moteen Shah wrote:
-> TDA54's MCU domain exposes a shared scm_conf syscon region that other
-> peripherals, including chipid, access into rather than owning a
-> dedicated register window. Rather than a bare fallback entry in the
-> generic syscon compatible list, give it a dedicated binding
-> describing the region and the proxy/claim/lock arbitration scheme
-> that gates write access to a subset of its registers.
+On Tue, Dec 15, 2026 at 07:21:47PM +0530, Moteen Shah wrote:
+> Add the TDA54 SCM configuration driver providing access to the SCM register
+> space through regmap/syscon.
 > 
-> Some of the claimable registers are gate clock controls, so also
-> document the required "#clock-cells" property that lets the node be
-> referenced directly as a clock provider for those gates. The clock
-> specifier selects the ePWM time-base gate by instance number.
+> The driver handles proxy-based register access and SCM unlock/claim
+> handling, and registers TDA54 SoC information using the common K3 SoC
+> info helper exported by k3-socinfo, for which the TDA54 part number is
+> added to the SoC ID table.
 > 
-> Co-developed-by: Aniket Limaye <a-limaye@ti.com>
-> Signed-off-by: Aniket Limaye <a-limaye@ti.com>
-> Signed-off-by: Moteen Shah <m-shah@ti.com>
-> ---
-> Changes since v4:
-> - Drop ti,proxy-id and the 0x20000 byte reg. The node now describes only the
->   0x4000 byte proxy window visible to the host (or VM), as suggested by
->   Krzysztof.
-> - Add ti,unclaimed-write-access to mark the proxy-0 window, whose claim bits
->   are tied low, so that it can only write registers no other proxy claimed.
-> - Describe the proxy windows in the binding description.
-> - Add an example for a non-zero proxy window and drop the unused scm_conf1
->   label from the examples.
-> 
-> Changes since v2:
-> - Drop the additional "binding" from the commit subject
-> 
->  .../soc/ti/ti,tda54-mcu-scm-conf.yaml         | 93 +++++++++++++++++++
->  1 file changed, 93 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml b/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
-> new file mode 100644
-> index 0000000000000..8e6c5de90eb53
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
-> @@ -0,0 +1,93 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/soc/ti/ti,tda54-mcu-scm-conf.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Texas Instruments TDA54 SoC MCU Domain System Control Module Configuration registers
-> +
-> +maintainers:
-> +  - Aniket Limaye <a-limaye@ti.com>
-> +  - Moteen Shah <m-shah@ti.com>
-> +
-> +description: |
-> +  The TDA54 SoC's MCU domain exposes a System Control Module configuration
-> +  register region (scm_conf) containing miscellaneous control and status
-> +  registers for MCU domain peripherals, including the JTAGID/device
-> +  identification registers, boot configuration and status registers, and
-> +  device feature registers.
+> Default the option to m on ARCH_K3, so that the driver gets built for TDA54
+> boards without requiring a defconfig change.
 
-This says you have ONE register region...
-> +
-> +  A subset of these registers is write-protected by a proxy/claim scheme:
-> +  the register space is mirrored across 8 proxy windows of 0x4000 bytes each,
-> +  and a host must unlock via LOCK_KICK. Any proxy other than proxy-0 must also
-> +  claim a register through its CLAIM register before writing through that
-> +  proxy. Proxy-0 is the default access proxy: its claim bits are tied low, so
-> +  it cannot claim anything, but it can write any register that is not claimed
-> +  by another proxy. For example: Proxy0's CLAIM0 register sits at offset
-> +  0x3100, while the same register mirrored at ProxyN sits at
-> +  N * 0x4000 + 0x3100.
-> +
-> +  The node describes only the proxy window that is visible to the host
-> +  (or VM) it belongs to, so that each host accesses the registers through its
-> +  own window.
-> +
-> +  Each of the 8 proxy windows also has its own fault status and
-> +  interrupt registers, but a fault can only be handled through proxy-0.
-> +  Hence, interrupt/fault handling is not described by this binding.
-> +
-> +  Some of the claimable registers are gate clock controls (e.g. the
-> +  ehrpwm_tbclk gates). This node is the clock provider for those gates;
-> +  writes to them are still routed through the proxy claim scheme described
-> +  above.
-> +
-> +properties:
-> +  compatible:
-> +    const: ti,tda54-mcu-scm-conf
-> +
-> +  reg:
-> +    maxItems: 1
-> +    description:
-> +      The 0x4000 byte proxy window of the register space used by this host.
-> +      Window N starts at N * 0x4000 from the start of the register space.
-> +
-> +  ti,unclaimed-write-access:
-> +    type: boolean
-> +    description:
-> +      Set when reg is the proxy-0 window. The claim bits of proxy-0 are tied
-> +      low, so it cannot claim registers, and a register can only be written
-> +      through it while no other proxy has claimed that register. The other
-> +      proxy windows have working claim bits and claim a register through
-> +      their own CLAIM registers.
+Where is the DTS patch?
 
-But this and example suggest you have more. Why this is not implied by
-the compatible? You have multiple EXACTLY the same devices with same
-registers, but some devices have this proxy access scheme?
+Best regards,
+Krzysztof
 
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +    description:
-> +      The cell selects the ePWM time-base clock gate. Values 0 to 12 select
-> +      ehrpwm_tbclk0 to ehrpwm_tbclk12, i.e. the gate for ePWM instance N is
-> +      specifier N.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - "#clock-cells"
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +
-
-Drop blank line
-
-> +  - |
-> +    syscon@5e800000 {
-> +        compatible = "ti,tda54-mcu-scm-conf";
-> +        reg = <0x5e800000 0x4000>;
-> +        #clock-cells = <1>;
-> +        ti,unclaimed-write-access;
-> +    };
-> +
-> +  - |
-> +    syscon@5e804000 {
-> +        compatible = "ti,tda54-mcu-scm-conf";
-
-Drop second example, it's the same except one property.
-
-> +        reg = <0x5e804000 0x4000>;
-> +        #clock-cells = <1>;
-> +    };
-> +
-> +...
-> -- 
-> 2.34.1
-> 
 
