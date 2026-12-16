@@ -2,134 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC4B606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C67606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zaa9xbNz;
-	dkim=pass (1024-bit key, unprotected) header.d=tesla.com header.i=@tesla.com header.a=rsa-sha256 header.s=selector1 header.b=ImrWDlLq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hRkJZuK4;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=lVUVerEy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=I3K0YdzpG6GwGtP0g5IfGnARRDK6CCVYA2OpJ/EHXK0=; b=Zaa9xbNzzBaLHu0pt7u1y2wdCK
-	Toj34Ra3sfYV8ctfSf45BJbQN8Hn84lU2U/us1rh0+g6hEU5Y9vLv+AZQQoXORHdBNlb0y2bIb2gV
-	u9W2fLw7jXjw0bPpgFCanDChzx0wh6aiMoQ/MCEzSzi8S+aVPM/K8yrvRZImtlfDWr1oaBp6uD6iG
-	b2k7FTaZZ1+xsjSlqwjWPl36T33GymAoGlZDmMACF3Ep5h8O5BXaicuLHogCZoK2nQBY1AmZRb273
-	kvK5hXVPCG0y6DYWCxwGUETf6d3eK/eNkR+zNQFYwKmAObvLgM+y03hEuGeyUHi/6dLbD/KoEOeyE
-	XxVk8OjA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0q8l+HCXjxy2RnUHQF5qmaRxe04MLXeNSY6u8rU/e0Y=; b=hRkJZuK4MEslri
+	m4TxGYJ6/NaWkRNcLSyT863wy9/pQEjvELwgHRh2iyaVIgVmtHNg6pmydzpa8FegYvhs7y9oEZk9w
+	ndynViOnjY3LKN4lZlqs/jSmJR+//ZwTglGzVTNezl5wzw4AfLg6OBfPpNvBnIBHAClqcQgv9eeNp
+	/CeuihxpIJeGgTOLhk4cF07+l1ifQyiiyFCxjvWnmg2D60sgyInaSqtfyYjA7coNtC3TQYFc/Y/w3
+	cAIttxhyYSUZ828Ked/R/YgGDhYdVOJJsc6Is5gxKlDeiTBjZIxCphSkpv38K6AYavPqAnzoeWMSa
+	um8p59VEHSWT+fy3SQ1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkxS-0000000D4t5-2WIC;
-	Wed, 16 Dec 2026 09:05:58 +0000
-Received: from mail-westusazlp170120002.outbound.protection.outlook.com ([2a01:111:f403:c001::2] helo=SJ2PR03CU001.outbound.protection.outlook.com)
+	id 1xdkzJ-0000000D5KT-3SjJ;
+	Wed, 16 Dec 2026 09:07:53 +0000
+Received: from mail-yx1-xb12b.google.com ([2607:f8b0:4864:20::b12b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkxH-0000000D4jY-0nBP
+	id 1xdkzH-0000000D5K4-0ZkK
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 09:05:50 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eXS6x9ihe0TnhmWe8q3rG9vkb5QVsMF+Ee3JyUND2RyD74JuFG+DI4fhiHyDas9vZGiRWOM8UDmFdPQ4C0myQrn4YcOHq7zIAneHEMyp6JJrnUREE8942vffZnb+0ARnoPdRMZIDlp8EUDFDdvW0g1zof61D7xWIVbAVvXkRNdk6gXIooPl1nOUwic+tMH7fCQHtdY2q299HZj+M/NvKeOH8eR+z6F3LzYJxukAZBqvBSScKMkNiSlTcC5/VmGfcVov/aOnaUx1ahlHG3jBO3MfokFSV06BVoacygCgkz2ixNCmUvP0bFvdngKTaq3f5hv3hGstiFBS8zL8QDCOxug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I3K0YdzpG6GwGtP0g5IfGnARRDK6CCVYA2OpJ/EHXK0=;
- b=MuJM118rcyN94hpEg0DBxiY1sCp90uvl4RrkckaCTbu4+0uExOZseUSSsnWFcFNruJDmrKPA5HtI+ja0B6Aws74yHIuknXa8pMwgf5Mj6haPqOyPT7q30QkTeUFxtwuqoh2sfOZJ+lgErZasEfx8Cli1vDdtItFmXq1iTShgilYAZZ3NK7y3VPelHHetDLrbz13OyTTKPBrG2fFVvg2lhr2/Sh+B9vnDql8084dES7ZwBJM3IR/UCQJw+jU2gfAiTd9OCAvT8ZQssXupklQ9vfTwKso6BdF4JuK67J4Oxe1Bu2QRr1YNdorvCekdeR53H12q+FZWwwk5jn4VeQxwgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=tesla.com; dmarc=pass action=none header.from=tesla.com;
- dkim=pass header.d=tesla.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tesla.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I3K0YdzpG6GwGtP0g5IfGnARRDK6CCVYA2OpJ/EHXK0=;
- b=ImrWDlLq6uCmvASLqXsrMpIItmiWHgPTpm0BlJ8SN40omXGRSckdzDm87VO8arXswBnrL5KWJtEYK49gjucTgVcrqeUBNOJQw8Jyr3HqjqUUFw1RyWr4j/tSp2HssxrmWqqc7rJaSlxonXunr0iLg6kINyh/wLw1+jLBIoZSOSU=
-Received: from BN7PPF175DB1016.namprd16.prod.outlook.com
- (2603:10b6:40f:fc02::706) by CO6PR16MB4019.namprd16.prod.outlook.com
- (2603:10b6:303:a1::22) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 09:05:42 +0000
-Received: from BN7PPF175DB1016.namprd16.prod.outlook.com
- ([fe80::2cdd:b03b:e52f:13ce]) by BN7PPF175DB1016.namprd16.prod.outlook.com
- ([fe80::2cdd:b03b:e52f:13ce%8]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 09:05:42 +0000
-From: Charlie Jenkins <charjenkins@tesla.com>
-To: Catalin Marinas <catalin.marinas@arm.com>
-CC: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Qiao
- Zhou <qiaozhou@asrmicro.com>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH] arm64: traps: release die_lock before oops_exit()
-Thread-Topic: [PATCH] arm64: traps: release die_lock before oops_exit()
-Thread-Index: AQHdjEaQHhomak6+IEmZBYEqzIfiLLdeTqWAgAESDYA=
-Date: Wed, 16 Dec 2026 09:05:42 +0000
-Message-ID: <ayJUZQRCmVFr2zho@LUSHFWLN903JX.teslamotors.com>
-References: <20261214-die_locks-v1-1-c73dc4f83c0c@tesla.com>
- <ayFugStZolegSapD@arm.com>
-In-Reply-To: <ayFugStZolegSapD@arm.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=tesla.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN7PPF175DB1016:EE_|CO6PR16MB4019:EE_
-x-ms-office365-filtering-correlation-id: bae54545-d80f-4dab-8d95-08df5b53c329
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261022105027099003|261021121427099003|261021123027099003|261021135927099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|6133799003|5023799004|56012099006|11063799006|4143699003|3023799007;
-x-microsoft-antispam-message-info: wWcFhpiui6bioiwh7J/1Y2DW8AQ7I2mV8fEUR4TiRu2XWBO5s5SRHokEF2hY+Mw5BdT7Wx/FmzxMLobZnWOiZEdeJhYRKyL0/qR5XQ5BZwJYsNpLB9LN4ShBXPUKxvvLSmUsi4BJaHaYydNqAjwHSb3NQ1aUXiwgLP+xRwhSbB2ehWB/Fb3uX3WzL79ThIl0N6aLRYF5rzdaELIa+ETBEjXjUvHG3t9RmP0tLjsFVm8RYASMQ3v4x40Mgw6VaN+koibeDbSyH1i2jqUhTHSK423Nee2GjLHLYFjnqE1GDyvCb+K5UbcpHYUBEz8SDBwyP/0nudakLheJKzcRf6k7r0vp/KsQCdmte/kVBw97i0+LDimdJJdeNxcjHADPO+tABj4PGUU/Bgk9LhSOrtxnbFPFHwUQZj7j6iMEUWkBUIj9xj46NLbjgcO5OkkbBrdIU83GOfw2R+1+EkqHGfdJ0RQZz6f0Iivyimeb34ZywdSHgWEFCfsRFeuWubsMpngAZ2uI02SwzlJeFmRhcayVp1WBlxXrIhWQSlRVby/3lq2g/qjKvT3ndrOn+kaNG28I6Uc1vgzQRo/LH1TQEqJHt1Jfirfxe7ctfslpBS71e5GWm4403u42J30TU+sp8b+Oc26sLR2Hv4FMpUCtR1/JZRnWlqelA7EV1VdCRGQqTJSjR/3FzPuZE876zc5+jXqStMarUUFQAAN5oWx5KzRum6F1bY0VXFDNDNzQUPqUaP8=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN7PPF175DB1016.namprd16.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261021135927099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(6133799003)(5023799004)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?E1JaM14CFsvsnfnwf1Nz5TwDrFvyjnEwaNmN3f5YgsALHmbiKC6D/JRJVpvR?=
- =?us-ascii?Q?HG3wu+jKW1ktLSK1qbnYiQMYKDFrCsZoZxyosWsEoFNtWffUqqE72nPN915G?=
- =?us-ascii?Q?VGVWJ5boAT4pbDShknvBYNf13WfEd7KzFNbh61BWuJJrwnUce45VfyIoObLd?=
- =?us-ascii?Q?+V1WvcAddby+OcAyytEJErstl+Ekh8QMorWzHQf5o8rW7X1c6uF8rbFqgnIF?=
- =?us-ascii?Q?JM0aUTMpj3+R4vJM+nlD2CSXNfxVuDm0W2mVd86mVQXIYawTGCo7ib7k6MXZ?=
- =?us-ascii?Q?e6w+mRk6WL5FIw2hvWUROON45no9QIjfnGUqnffCmjazqlD2tbkrknBugJL4?=
- =?us-ascii?Q?+7lpB9MeprigOkJXLyEcrxK0qvM/HXPYhuxlJK/eTipfy6qMQiQwFFYj7eRk?=
- =?us-ascii?Q?97RYzlQTc/Ru6eBBxSb20cDJvSBz3YUCxcEiwuXkevRtpO+Pf3sQGQQLtgrj?=
- =?us-ascii?Q?tg3JfyEhENnGV5R9uLnI+cAFBK3Xz4m2Fx0BvVKKcpWgAus10eCLXrI0l3rv?=
- =?us-ascii?Q?5mVEk+yaM58h4kqhn5dsH5C8NgAy+HPwHPgCCtLqqxlZ3j8nJRlihYXxNwyr?=
- =?us-ascii?Q?AnXWKswdj9dypVpYKSxIBO3zoRyjYkBJ0DhrjrL2kk8eN5nFnEWwovU89gfB?=
- =?us-ascii?Q?BXoroadv+rFJwy16gD4F6hkpgMKZnlQEDvNUILwTlwS0SWcaEYXHJBSg5WjR?=
- =?us-ascii?Q?8LRe32MS3YIJ1Arv61uAnfBvndHeA8BMDZ52ete6jfdyNrkg1/bKEJpL59dy?=
- =?us-ascii?Q?zDXn3/nY6zHA9QlwjocYkv+3A8LU4AqCQsgYt4/sQXUMxybgx+OXssE5JR7j?=
- =?us-ascii?Q?vgjjorSb8oIJCRR31Xk4EV2BfwS1W1Y/o+sBYM/6js8YUBb3WTWXBZ41sqUI?=
- =?us-ascii?Q?8oiw4dHRjj+sPEmlfQBGXu8icTePqz2wk46JOkJb1d2YTMwdiZGDptPBtSAS?=
- =?us-ascii?Q?Lhi9QBIngGAQdAz4fvvAko4WjDVLzqQ06d2MjYcEPj9nwycm0gQfjZQnAb6z?=
- =?us-ascii?Q?PKFjLhNk3a1X71q3IwzkhsYYYL+B3PhsDmv9Wk/67Prb922d/OM6RFac1a1y?=
- =?us-ascii?Q?NrWEFyM+R6j8FXkh3a08x1aTFv3L24mFRH1vBWE/C1UWqiAHFscj+ZURhJWW?=
- =?us-ascii?Q?5U/UFcyoAhdk4RvVIDX7FxD3FCYG2wijKHSwoLuFQatQJmHS2r+2csCdYcvc?=
- =?us-ascii?Q?sYC4MgLAtloLRP8q69kwcj5g6mzAxJClTivmXoFvKh6ZSjzDg6jmcRrTO1p+?=
- =?us-ascii?Q?9g29aylcrOB8aJOtjIuZRA0A71N8Wzf2HvpUIgn38euuymBF4wxIrS7kSW2y?=
- =?us-ascii?Q?bCprd5Ml9sDXlePameYWEdRdfAj/8+kCyzTrl08c0StEIQ7GgRtjG9iV8m0h?=
- =?us-ascii?Q?ZEtWlWM79Y2XvJ276gknQil3KwSpvm+lNCbqSn9QT/rQilbOs8MJSz2/SlHh?=
- =?us-ascii?Q?HVFJiO/4FGr0abmoVa1DBNypjD/NtAM7h3/RNjYfjF+fG85AdjwNKhY803Du?=
- =?us-ascii?Q?occlKSPU2PxFv5Splt7TKEOM4O/4DMsnHOs/zkX/ug9uZxfP74sIgXbtmZ5j?=
- =?us-ascii?Q?aM9CZUe3td1uwbdS4Rau/Obv/6/AhI/u9k9Kvzq9wFEz1rHd1WxXH969kMlY?=
- =?us-ascii?Q?WxHA/rWsnEJx0E7jRZRREfjumrtlB2bMrLBCzPvTcK8BaGvCyIGWRYYUuoI9?=
- =?us-ascii?Q?luxTHYpgS93N+dNMaXa/pzgVPw1qGkYPAGbOZ1T8nflRVI7h?=
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <EEFE49AA0B01134BA57E3FC15642B13E@namprd16.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+	Wed, 16 Dec 2026 09:07:52 +0000
+Received: by mail-yx1-xb12b.google.com with SMTP id 956f58d0204a3-67db23d8892so1659598d50.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:07:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797412069; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ihPUU5ObaXRMKlwTOC8DGD8JpO1vWg7wbtpKsHKyLJTbdLUE05B28s3xGQEDP55arR
+         gz6Twx6ySSgsyp/DBukPw7e6tZHmBj9dW9X/idai46MSnZfvZhGBP3WejJMoIzbT4qcy
+         hQ81vAhCdpVHC3nf4inVkl8Rm2WXwyidh+DP1SMwgX8YFsdYs+KUnrgZMj/tV8StelVC
+         W01Wmv6IwjvF/RjkvzC3uw06oIQcrxuDyPA3o4TACdpcMg9Za0MHQ+IsHEzPiuWri5Mu
+         6rP+rWzLi5XguAF7mfWYuPOmUmGf8qXwz3GmLqa8NmQHgaYql7uGoUbX4+CZ8I61MUg6
+         l4bw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0q8l+HCXjxy2RnUHQF5qmaRxe04MLXeNSY6u8rU/e0Y=;
+        fh=uk2kwqc6QKhMDEnPmA35qgqUT1VdfqYy1cOAnltI3Xo=;
+        b=L0Q2jbbIgiNqEg3g2B1KjkGv6OeOtgXELZqkEllhFPVlErM7BLdu2zmrVal28dkbiP
+         bCsYh9KKc3E2k6A7Oim21x8+JI8alDGy1b7kCBL2RPevw3PW1pGtkg+BRK07A56otFuk
+         Pwk+cPQGHLs8bwv/yDNWRMH2W8SBINNEHjg47AUdd8b4tE3rckA0pKxFN1b3pICo+KcU
+         5mJVoJzylzS4j4tFsBJlTSq7uvoxJbsZahaVKoN/BJYCTYhacdpYT0S+1mcU6eXrvjtY
+         Dzd1HHZYV1yi35SXFVThlgdv1DvbeK/zY90f2cWLEKpK550SG4lvSfkyuaMQUYnGOC9P
+         rYiw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797412069; x=1798016869; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0q8l+HCXjxy2RnUHQF5qmaRxe04MLXeNSY6u8rU/e0Y=;
+        b=lVUVerEygGlebTyr8zMQO50lFpQgqmIXGYtQCfcWw0eQZpKjN8i04yRr0KK34VnxbW
+         yqajPAb1YjkKFhzZPNFKrnpk8e1y7lVJhnyfPc12YgrqbfzRuqcvie3BDArq0gpB6JdV
+         PdeifgB0dHoYTF35d5WQdmukQFCLR9PEg8h2w=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797412069; x=1798016869;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0q8l+HCXjxy2RnUHQF5qmaRxe04MLXeNSY6u8rU/e0Y=;
+        b=z6I968jYM3oWKXFehWyhuiEoaHYIODhGh99XUiDH9KL8uUbC0rNdy2NYnj7j4ig3TE
+         pHOXA4D4AElQT9uNCcHecbmu0ttqiHxiESfcw30K0Oy6xn/RPr/1MlhMB8xp+Lrf3XMh
+         G08JBl6e9953CgzYc9v8yllCHzxuS54EbLjTZL5leBe3L7ZtXl1gIPByr6kkww6BSJYh
+         docdGTtLfojZrukswDmt8mB1gcSRbfs1b5TA8IsM6u06UAh4enFL3N2es/J1K5f7DfzY
+         jKAKlR5LffP+tJBWPXWRgXr3AqrZTU1biEdltOjOcvPRyFfHjZOSPet7vL1kismfCVVZ
+         E9WA==
+X-Forwarded-Encrypted: i=1; AL+hErFvhsclz6ySlGY8iZ0JFOZmt/s2yRV+AudiLpYHxvzEsM1plE3X2IIBt+VtxaXfEm+khmnFfQGn3v22MLBtr2I6@lists.infradead.org
+X-Gm-Message-State: AB4q+uFowSS6vM9EoXV0O2VuLJRBj9g6ao5K9wN0UWgpYm4G2PusMJFC
+	Vw2ZmqZAh6l2w2ZDn3s9SAZxZipWi97vxXspvZDu6kcqrZvPsmZj9f93oFO0kB5svOB1YVweYYg
+	yP7u2izk6NDElFiGOzqSCD4F1TK44fBn9kEv9m2yP
+X-Gm-Gg: AZFdTZc3sqSa5+6KvwE8QOY1b3QBZOjdwyFOG6mOPWUQfo/XPALgP357v9zF2Plk2yp
+	jO4L7uNLVfxpW5xpMaC7TanVIXXXsk4uwEpZq/pELA+jUFtStML/e6zlUHlrDEVneDtT/1k4MY+
+	3f83mJ54XN++fWmpgiDrVGaiSDcutZKJwMibFtxxJUDua9JFN9usCx/JpazTq1nGVMYpfeCvsbh
+	tsn18XbOUKfAXoqKzDmokxC59gDuHcV2jon9Sf3B4GQP+JozLKDj7RauX2NXEDfqX6w5kQu824a
+	Pj5w6uN8NyNgm1VABaji0k9KJa+hyTKBA+8/yQn5g2vPnIlibTpN/VybPN/fVcYqPTJjCKxaFJ2
+	JzdBa0u4wVsFzqUoQe44LsQYbZLAYkMfPVbl5GCLR9/SECA80m2ra2KPdY/9Rt7vx+neuFh9yC5
+	m5yOmcGdfYi5VM
+X-Received: by 2002:a05:690e:4193:b0:67d:c29e:944e with SMTP id
+ 956f58d0204a3-680a445da40mr591527d50.48.1797412069508; Wed, 16 Dec 2026
+ 01:07:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: tesla.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN7PPF175DB1016.namprd16.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bae54545-d80f-4dab-8d95-08df5b53c329
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 09:05:42.4410
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 9026c5f4-86d0-4b9f-bd39-b7d4d0fb4674
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: FoQQFalVfUUzJGVwZwVgWDjtQOW6BdLUn6Dga0p9ilhGUlGSZ/p3vfTjrUMEAEvpxewerfKcqusKvx7V11+xoA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO6PR16MB4019
+References: <20261215072415.2975393-1-wenst@chromium.org> <20261215072415.2975393-2-wenst@chromium.org>
+ <CAAQKjZOwYXDZBnDju9D_kdqJEdaFfH5ARbfTuPOtL5MWvx-bSg@mail.gmail.com>
+In-Reply-To: <CAAQKjZOwYXDZBnDju9D_kdqJEdaFfH5ARbfTuPOtL5MWvx-bSg@mail.gmail.com>
+From: Chen-Yu Tsai <wenst@chromium.org>
+Date: Wed, 16 Dec 2026 17:07:37 +0800
+X-Gm-Features: Aa3M54q0eIKBDOvUiU3Da--5W26GtUy7paIfuPiaUthegwYcBFZs8qWDulUsXe4
+Message-ID: <CAGXv+5EfD8Cyze3Pzqx36NtgSHyf_3=FooCSVFhDYYg-89Ti4A@mail.gmail.com>
+Subject: Re: [PATCH 1/3] drm/exynos: hdmi: Convert hdmi_mode_fixup() to atomic_check
+To: Inki Dae <daeinki@gmail.com>
+Cc: Seung-Woo Kim <sw0312.kim@samsung.com>, Kyungmin Park <kyungmin.park@samsung.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_010547_503547_2959E1F8 
-X-CRM114-Status: GOOD (  27.91  )
-X-Spam-Score: -3.6 (---)
+X-CRM114-CacheID: sfid-20261216_010751_253610_A8A6BBCB 
+X-CRM114-Status: GOOD (  35.60  )
+X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,107 +128,180 @@ X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 04:44:49PM +0000, Catalin Marinas wrote:
-> On Mon, Dec 14, 2026 at 07:44:09PM -0800, Charlie Jenkins via B4 Relay wr=
-ote:
-> > From: Charlie Jenkins <charjenkins@tesla.com>
-> >=20
-> > die_lock serializes oops reporting so that concurrent oopses on
-> > different CPUs do not interleave their __die() output. Commit
-> > 6f44a0bacb79 ("arm64: traps: disable irq in die()") extended the locked=
-,
-> > IRQs-off region to cover the panic() calls, which also moved oops_exit(=
-)
-> > under die_lock.
-> >=20
-> > oops_exit() runs the kmsg dumpers. If one of them takes a synchronous
-> > exception, die() is re-entered on the same CPU and deadlocks on the
-> > die_lock it already holds, with IRQs disabled. The original oops is
-> > never dumped in this case.
-> >=20
-> > Nothing in oops_exit() needs die_lock.
-> >=20
-> > Drop die_lock after add_taint() and before oops_exit(), but keep IRQs
-> > disabled until the end of die() so that panic() is still called with
-> > IRQs off.
-> >=20
-> > Fixes: 6f44a0bacb79 ("arm64: traps: disable irq in die()")
-> > Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
+On Wed, Dec 16, 2026 at 4:50=E2=80=AFPM Inki Dae <daeinki@gmail.com> wrote:
+>
+> Hi Chen-Yu Tsai,
+>
+> 2026=EB=85=84 12=EC=9B=94 15=EC=9D=BC (=ED=99=94) =EC=98=A4=ED=9B=84 4:24=
+, Chen-Yu Tsai <wenst@chromium.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+> >
+> > hdmi_mode_fixup() currently scans all connectors looking for one whose
+> > legacy connector->encoder matches the HDMI encoder, and runs on every
+> > atomic commit that includes the connector.
+> >
+> > This causes two issues under atomic modesetting:
+> > - On an initial enable from a disabled CRTC, legacy connector->encoder
+> >   is still NULL during atomic check, so hdmi_mode_fixup() skips mode
+> >   adjustment on the first modeset.
+> > - drm_atomic_helper_check_modeset()'s mode_fixup() invokes encoder
+> >   ->mode_fixup() even when neither mode_changed nor connectors_changed
+> >   is set. On a subsequent non-modeset commit that includes the
+> >   connector, connector->encoder now matches and hdmi_mode_fixup() can
+> >   silently replace crtc_state->adjusted_mode with a fallback mode from
+> >   connector->modes without triggering a modeset, leaving hardware state
+> >   (such as Mixer's MXR_BIT_INTERLACE) out of sync with adjusted_mode an=
+d
+> >   skipping drm_atomic_add_affected_planes().
+> >
+> > Convert hdmi_mode_fixup() to .atomic_check(), use &hdata->connector
+> > directly instead of scanning legacy connector->encoder pointers, and
+> > return early when neither mode_changed nor connectors_changed is set so
+> > adjusted_mode is only modified during actual modesets. Also call
+> > drm_mode_set_crtcinfo() after copying a fallback mode into
+> > adjusted_mode.
+> >
+> > This bug was identified and the fix and commit message were drafted wit=
+h
+> > an AI coding assistant (Antigravity / Gemini 4 Neon). Compile-tested fo=
+r
+> > arm64 with LLVM=3D1 W=3D1; not runtime-tested on Exynos hardware.
+> >
+> > Fixes: 47a7deff3606 ("drm/exynos: atomic phase 3: use atomic .set_confi=
+g helper")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
 > > ---
-> >  arch/arm64/kernel/traps.c | 3 ++-
-> >  1 file changed, 2 insertions(+), 1 deletion(-)
-> >=20
-> > diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
-> > index d6391ab20db38..409c99331e9c0 100644
-> > --- a/arch/arm64/kernel/traps.c
-> > +++ b/arch/arm64/kernel/traps.c
-> > @@ -221,6 +221,7 @@ void die(const char *str, struct pt_regs *regs, lon=
-g err)
-> > =20
-> >  	bust_spinlocks(0);
-> >  	add_taint(TAINT_DIE, LOCKDEP_NOW_UNRELIABLE);
-> > +	raw_spin_unlock(&die_lock);
-> >  	oops_exit();
-> > =20
-> >  	if (in_interrupt())
-> > @@ -228,7 +229,7 @@ void die(const char *str, struct pt_regs *regs, lon=
-g err)
-> >  	if (panic_on_oops)
-> >  		panic("%s: Fatal exception", str);
-> > =20
-> > -	raw_spin_unlock_irqrestore(&die_lock, flags);
-> > +	local_irq_restore(flags);
->=20
-> It looks correct and matches what x86 does (releasing die_lock before
-> oops_exit()), so:
->=20
-> Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
->=20
-> However, I think there is pstore_dump() that can deadlock down the line
-> with such recursion. Other dumpers like mtdoops_do_dump() have some
-> recursion check. Which dumper did you use to test this?
+> >  drivers/gpu/drm/exynos/exynos_hdmi.c | 40 ++++++++++------------------
+> >  1 file changed, 14 insertions(+), 26 deletions(-)
+> >
+> > diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exy=
+nos/exynos_hdmi.c
+> > index ad36446c6bbb..a961bf3718e3 100644
+> > --- a/drivers/gpu/drm/exynos/exynos_hdmi.c
+> > +++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
+> > @@ -993,34 +993,24 @@ static int hdmi_create_connector(struct drm_encod=
+er *encoder)
+> >         return ret;
+> >  }
+> >
+> > -static bool hdmi_mode_fixup(struct drm_encoder *encoder,
+> > -                           const struct drm_display_mode *mode,
+> > -                           struct drm_display_mode *adjusted_mode)
+> > +static int hdmi_atomic_check(struct drm_encoder *encoder,
+> > +                            struct drm_crtc_state *crtc_state,
+> > +                            struct drm_connector_state *conn_state)
+> >  {
+> > -       struct drm_device *dev =3D encoder->dev;
+> > -       struct drm_connector *connector;
+> > +       struct hdmi_context *hdata =3D encoder_to_hdmi(encoder);
+> > +       struct drm_display_mode *adjusted_mode =3D &crtc_state->adjuste=
+d_mode;
+> > +       struct drm_connector *connector =3D &hdata->connector;
+>
+> Using the HDMI connector directly fixes the first enable, when the
+> legacy connector->encoder pointer may still be NULL.
+>
+> >         struct drm_display_mode *m;
+> > -       struct drm_connector_list_iter conn_iter;
+> >         int mode_ok;
+> >
+> > -       drm_mode_set_crtcinfo(adjusted_mode, 0);
+> > -
+> > -       drm_connector_list_iter_begin(dev, &conn_iter);
+> > -       drm_for_each_connector_iter(connector, &conn_iter) {
+> > -               if (connector->encoder =3D=3D encoder)
+> > -                       break;
+> > -       }
+> > -       if (connector)
+> > -               drm_connector_get(connector);
+> > -       drm_connector_list_iter_end(&conn_iter);
+> > +       if (!crtc_state->mode_changed && !crtc_state->connectors_change=
+d)
+> > +               return 0;
+>
+> This early return preserves adjusted_mode on commits that leave the
+> mode and connector configuration unchanged.
+>
+> >
+> > -       if (!connector)
+> > -               return true;
+> > +       drm_mode_set_crtcinfo(adjusted_mode, 0);
+> >
+> >         mode_ok =3D hdmi_mode_valid(connector, adjusted_mode);
+> > -
+> >         if (mode_ok =3D=3D MODE_OK)
+> > -               goto cleanup;
+> > +               return 0;
+> >
+> >         /*
+> >          * Find the most suitable mode and copy it to adjusted_mode.
+>
+> The fallback below walks connector->modes. That list is protected by
+> mode_config.mutex, which the encoder atomic check need not hold.
+> Connector probing can sort the list after dropping the connection
+> lock. If we keep the fallback, how do we protect this walk against
+> reprobe?
+>
+> > @@ -1032,20 +1022,18 @@ static bool hdmi_mode_fixup(struct drm_encoder =
+*encoder,
+> >                         DRM_INFO("desired mode doesn't exist so\n");
+> >                         DRM_INFO("use the most suitable mode among mode=
+s.\n");
+> >
+> > -                       DRM_DEV_DEBUG_KMS(dev->dev,
+> > +                       DRM_DEV_DEBUG_KMS(hdata->dev,
+> >                                           "Adjusted Mode: [%d]x[%d] [%d=
+]Hz\n",
+> >                                           m->hdisplay, m->vdisplay,
+> >                                           drm_mode_vrefresh(m));
+> >
+> >                         drm_mode_copy(adjusted_mode, m);
+> > +                       drm_mode_set_crtcinfo(adjusted_mode, 0);
+>
+> This updates adjusted_mode, but hdmiphy_conf_apply() still looks up
+> state->mode.clock. The check can therefore pass with a fallback mode
+> and fail to find a PHY configuration at enable time. Could v2 validate
+> the clock the PHY will use and return -EINVAL if it is unsupported?
+>
+> That would also let us drop the fallback walk. If we keep it, the PHY
+> and HDMI timings both need to use the selected mode.
 
-Yeah, pstore_dump() can deadlock and this change does not fix that. I did
-actually hit this with pstore_dump() faulting during deflate, but because o=
-f
-the die_lock spinning, the oops from that fault was never printed.
+Indeed this is what v2 (sent a few minutes before your reply) does.
+The list is no longer walked, and invalid clocks are rejected in
+hdmi_mode_valid(), which is now an encoder callback.
 
-To test this change in isolation, I used this little toy dumper that oopses=
-:
+v2: https://lore.kernel.org/all/20261216084621.861491-1-wenst@chromium.org/
 
-// SPDX-License-Identifier: GPL-2.0
-#include <linux/module.h>
-#include <linux/kmsg_dump.h>
 
-static void fault_dump(struct kmsg_dumper *dumper,
-                       struct kmsg_dump_detail *detail)
-{
-        pr_emerg("fault_dumper: faulting inside kmsg dumper\n");
-        *(volatile int *)NULL =3D 0;
-}
-
-static struct kmsg_dumper fault_dumper =3D {
-        .dump =3D fault_dump,
-        .max_reason =3D KMSG_DUMP_OOPS,
-};
-
-static int __init fault_dumper_init(void)
-{
-        return kmsg_dump_register(&fault_dumper);
-}
-
-static void __exit fault_dumper_exit(void)
-{
-        kmsg_dump_unregister(&fault_dumper);
-}
-
-module_init(fault_dumper_init);
-module_exit(fault_dumper_exit);
-MODULE_LICENSE("GPL");
-
-- Charlie
-
->=20
-> --=20
-> Catalin=
+> >                         break;
+> >                 }
+> >         }
+> >
+> > -cleanup:
+> > -       drm_connector_put(connector);
+> > -
+> > -       return true;
+> > +       return 0;
+>
+> If the fallback stays, please return an error when the loop finds no
+> usable mode. This return currently reports success in that case too.
+>
+> >  }
+> >
+> >  static void hdmi_reg_acr(struct hdmi_context *hdata, u32 freq)
+> > @@ -1580,7 +1568,7 @@ static const struct drm_encoder_funcs exynos_hdmi=
+_encoder_funcs =3D {
+> >  };
+> >
+> >  static const struct drm_encoder_helper_funcs exynos_hdmi_encoder_helpe=
+r_funcs =3D {
+> > -       .mode_fixup     =3D hdmi_mode_fixup,
+> > +       .atomic_check   =3D hdmi_atomic_check,
+> >         .enable         =3D hdmi_enable,
+> >         .disable        =3D hdmi_disable,
+> >  };
+> > --
+> > 2.56.1.987.g2ec0ab4260-goog
+> >
+> >
 
