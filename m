@@ -2,77 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD66606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:33:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C70606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sz0D5yrk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bB0KUkE2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zD8leOaK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZvez0Cp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4MUtatBSHEQWylJw+yk4tGhCdVxopzOeNd40CZtMUBQ=; b=sz0D5yrkQCPGxv
-	Cwc7KdTTRaTIgap4BfO8ZW+RC+9Xx7mKCGEgPxV3ZXAcnz3qXLppp+JXuYS9havCGul1uW1nN1U77
-	ZaCFTzIYIFsSH1d5t05OZeUYrEGpLu0X7mIvvuhaTyoVzb7Lk84YNcpnibo8sOgWZ9DwVlIZ8zqR4
-	yjqE4+QxBtLAbiiIMyfBtuS39ABHhgNHJI3bbibDr1WAiRFbM9RVO2U901sbhA07n2C4nY8UK09iV
-	Sb69dkiwOux+Aze0fh1qK1+TNXDvc2JcyguP7Ee2LYqLksn5bGT5r3yaFemucDsxaSgIEZaJLiSiD
-	6I4oYkqKG0EszYEhxndQ==;
+	List-Owner; bh=w4Ibvde1fnbBq6wyzP37uLoYBpkLWmTSVqnA3y8oS/E=; b=zD8leOaKGZUwL6
+	S0n2f8JV93qymBlLy4zA2prAs2YV+h/OZYr2VBA4ufYoYnRueWHWF8wJT/o1fz+LhYPEtHqnr8RZZ
+	oOh9vr+ZoL0n3kEN6JQOTPFmTrMxxoMbmAnYzlupPoYOyIopUPGFWteRbMihX4uPZTcElCDimASUl
+	NQtS1IaedafsFZKaOeuAuNv1ZFeLpwnbTl7QGiABxHPZgQo/3RqNS1l/f2BMNMfJx4OtObEk7oU3Y
+	UuWvD6ZsbimhMvMQb2eHvXm9GTsNuAvOmyBXaXsuWBHTSRwlVzQz0DBu+HVH5XU3NvAqBBPLQUzYP
+	c4qPQhok1uSOTm5F+yGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkS5-0000000Cxka-0XMn;
-	Wed, 16 Dec 2026 08:33:33 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdkTK-0000000Cxz8-1F2R;
+	Wed, 16 Dec 2026 08:34:50 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkS4-0000000CxkK-2FB9
+	id 1xdkTJ-0000000Cxyq-1otK
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 08:33:32 +0000
+	Wed, 16 Dec 2026 08:34:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E49A461EFE
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:33:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98B621F0156B
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:33:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CBB17453FE
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:34:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF9BA1F01571
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 08:34:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410011;
-	bh=4MUtatBSHEQWylJw+yk4tGhCdVxopzOeNd40CZtMUBQ=;
+	s=k20260515; t=1797410088;
+	bh=w4Ibvde1fnbBq6wyzP37uLoYBpkLWmTSVqnA3y8oS/E=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=bB0KUkE2Hexj/HFHEVMoCVxLN2L6KMVIr0Jy7nnaKIjZvTrVmT8XMgRtHe2nDvf/w
-	 qC5aNgbWNYEj0Xoge7VuzvgoVnwoWgOycWzpS/cJblawEUgtH6LmWKgtbpOCWsMlIW
-	 PNe7Su7+asiGMsO9ZiqUupeZGBvL3CWgxlDRxR8dEFGxilCwiKZEt6zp6aeN0NKpkX
-	 3JmWX3oEycR+bON8dtZRV+OH2Yjvvx4/KDo0aY/Kl4C6R+GPdUDLC795B4oIi9sqMH
-	 1RDr0KjgvPb3o8J9AytANcI4PQ00+4XjvI6M346JYvCX4ANSoU62UW+2HNEkkcPvss
-	 i0f/Rjlp3MRSA==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso1202834e87.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 00:33:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGZ9OVUJPYVYChkLF0Zr7M1mLXA85gNL3XDyYNwtiJlodDmqRZBRFbZDVnfQwbd4DUeSuEDIpz5MO3xoh+qF50Y@lists.infradead.org
-X-Gm-Message-State: AB4q+uE8+3P5Ke17mySiYJISc9CE8THXyiTw4nVI+Ei2z1W3E+gQAZLM
-	8s39jQIq/7I3ihckdTOn/tEYK2aBTRblZEm/6kmDGw6Qt2y4EIlcOAQ084u/RAsiDN/LMPM16Ga
-	br3pvp/vcbwKG4fi6ID4iAyQo0F847lY=
-X-Received: by 2002:a05:6512:1255:b0:5c5:49fd:1b43 with SMTP id
- 2adb3069b0e04-5c54dd11ee6mr514341e87.15.1797410010418; Wed, 16 Dec 2026
- 00:33:30 -0800 (PST)
+	b=YZvez0Cp6Kq4iYmsRLmhaYBz3BkOjrQNJE1TB17oHcVdxnDTLKnkIs1yv2JWtJLf9
+	 2hBchCtojQmTXCIEKw7uzalGSqziZvu7uUIsxbERE11P+fB1JlbRKVnXcaixCI9V29
+	 TCMmMBHASaaIBqqA1rveENzoRDLIE0MQslFa2oYygCJb0qdtkKYspw0OIfuj7szGsd
+	 tq8qrN5kMg8hncrLLutnowCo0zDAsh1CmaOD7p57xk13yIL24jNPEDseoRfi5ZRRdT
+	 O7HBLErMF43Q517cdwbzyN1kI1arS15Wwk9TgleHXgsiqIv4pcHa78AfTKkprcPLat
+	 RQIZUaiJdV88w==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3974c774fso1375092e87.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 00:34:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFzqUzCsZqtr0kx+uTvPaWf1P7rRJBdd6hqfHZn4quXlJgFs9sr9LRpMY5bruXZ3B5RAy/jRbVDv+wOro9qKRgw@lists.infradead.org
+X-Gm-Message-State: AB4q+uErx30pIvEYuNvj/xYZIpNxknDlxp2Juq8xJORpKo1Hocujc0FC
+	0a8cWg7B8TbtzvT9CGo8UHlC72FGJIjbCM2KtGSRDFctDdGcGiT0OqMc5AbZRym7aT+xXkolMab
+	Zc74tzmsuM0eB7tkqMpmGvOiqHMfiLG4=
+X-Received: by 2002:a05:6512:3b88:b0:5c0:bca:77cd with SMTP id
+ 2adb3069b0e04-5c54dd37c8fmr459171e87.42.1797410087494; Wed, 16 Dec 2026
+ 00:34:47 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209155314.2686390-1-mwalle@kernel.org> <20261209155314.2686390-3-mwalle@kernel.org>
- <CAD++jLnR-yw2tE5k7-vt=nVdcGEu0LOg1V77PVWZF5V8mEMECA@mail.gmail.com> <DNKAJM6Z73NV.2HCR6O8RSDJCT@kernel.org>
-In-Reply-To: <DNKAJM6Z73NV.2HCR6O8RSDJCT@kernel.org>
+References: <20261209155314.2686390-1-mwalle@kernel.org> <20261209155314.2686390-4-mwalle@kernel.org>
+ <CAD++jLmx=xYwdsvbuMMvZ_knweMm2MQ3iwZyGvKbwb-6eEWbvA@mail.gmail.com> <DNKASRC6Z54Y.MPBXYMCMCK68@kernel.org>
+In-Reply-To: <DNKASRC6Z54Y.MPBXYMCMCK68@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 09:33:18 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn=gMq+zbXwNq2ViLgUW3aPXfrRgX700Pce8T4kkTM8sw@mail.gmail.com>
-X-Gm-Features: Aa3M54rhCknLeSlCq0iWBWLiEOofbXA_Grk-T9nLqA0Ff4whm4T3EnSYJDTHqJo
-Message-ID: <CAD++jLn=gMq+zbXwNq2ViLgUW3aPXfrRgX700Pce8T4kkTM8sw@mail.gmail.com>
-Subject: Re: [PATCH v3 02/14] gpio: regmap: remove gpiochip before tearing
- down irqchip
+Date: Wed, 16 Dec 2026 09:34:34 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn_euZ5Gw+usN2A8m9YZneD9_UxsgS_LtCBq7Xr0g1oNQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r7KXCQ4gffsS4YR5kd_kon04RArpt_AuxnV1wVLM9PG03eM8G-5xpKcfg
+Message-ID: <CAD++jLn_euZ5Gw+usN2A8m9YZneD9_UxsgS_LtCBq7Xr0g1oNQ@mail.gmail.com>
+Subject: Re: [PATCH v3 03/14] gpio: regmap: add callbacks to handle IRQ domains
 To: Michael Walle <mwalle@kernel.org>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, William Breathitt Gray <wbg@kernel.org>, 
+Cc: William Breathitt Gray <wbg@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
 	Petar Stepanovic <pstepanovic@axiado.com>, SriNavmani A <srinavmani@axiado.com>, 
 	Prasad Bolisetty <pbolisetty@axiado.com>, Tzu-Hao Wei <twei@axiado.com>, 
 	Karthikeyan Mitran <kmitran@axiado.com>, 
 	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, Lee Jones <lee@kernel.org>, 
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Long Zhao <longzhao@ambarella.com>, 
 	Joseph Telaak <joseph@telaak.dev>, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
+	linux-arm-kernel@lists.infradead.org, Long Zhao <zl020895@163.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -85,26 +84,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 8:52=E2=80=AFAM Michael Walle <mwalle@kernel.org> w=
+On Mon, Dec 14, 2026 at 9:04=E2=80=AFAM Michael Walle <mwalle@kernel.org> w=
 rote:
 
-> IMHO that should be fixed in gpiolib and it should provide a
-> gpiochip_irqchip_release_domain() or similar to keep the gpio_device
-> alive until the external domain is gone. Any users would then have
-> to call that. Bartosz, I'd keep that for a second series if that's
-> OK?
+> On Thu Dec 10, 2026 at 11:36 PM CET, Linus Walleij wrote:
+> > thanks for your patch!
+> >
+> > On Wed, Dec 9, 2026 at 4:53=E2=80=AFPM Michael Walle <mwalle@kernel.org=
+> wrote:
+> >
+> >> @@ -545,6 +556,16 @@ struct gpio_regmap *gpio_regmap_register(const st=
+ruct gpio_regmap_config *config
+> >>         if (ret < 0)
+> >>                 goto err_free_bitmap_output;
+> >>
+> >
+> > Maybe insert a check here like this:
+> >
+> > if (config->irq_domain && config->create_irq_domain) {
+> >      pr_err("passed a domain and also asked to create one?\n");
+> >      return -EINVAL;
+> > }
+>
+> The check is added few hunks above - except for the error message.
+> I'm a bit reluctant to add the error message because it would be the
+> only check that yells ;)
 
-Yeah. We need to avoid this tendency of Sashiko to expand
-patch series until they become an eternally long string of pearls.
-
-Go ahead with this!
+OK then!
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
 Linus Walleij
