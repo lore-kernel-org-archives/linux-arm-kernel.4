@@ -2,109 +2,160 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC6A606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:23:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCCB606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NKTP3TSX;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XacJ80C7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DIe40OKs;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JIz6N6uW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RzItahQe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=W1LM+Ht30emISB8tJFqpE+7ATuu+7jD2MJV4XOYTsYs=; b=NKTP3TSXgSxV29ZAiEHJ2sjLMG
-	qUbqytzs9R+CMtf5iik1RMvxcEivByS6JYNBqqB5rpMLebs08C4MgSQjLpwjcq0koouH62zy5Br5d
-	rzNiak4921qJg+OpKRjOEBUVQatzedmu4bnCwVoyV0XQnldTcD39Hj4aalwbmamnbt2wHeTVd3i5j
-	eZjlDHz7ZUx553ncKmEmItz9lvySaljlSiawVi1D3JZH21FNf4EZCmh9eX48YZTn4iD4IHrbrk+Qh
-	A5eM1IuUMoOrR6ck0JygaV0B4cGN+5tsHjdaq36y0YP03AeBBuzMSsOKmV2He3cw7Sa2BzgAgaALr
-	tEviK2RQ==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=bn482wI5NBwHitdaM37itVERqRS+qGRSonilUuDLGxI=; b=DIe40OKs6bsL7H
+	CWAi8B+tGGVZfDXkQoJsR5JW/YgFGK5hmF6DoCmMuIfYWMwASPJJlCLuRdmsoKsoKLRx9x3DqjEo1
+	Evt3Ume/6Kw3+IM9ne9jds5OeUHnNCq/t6zSBEYyaMn+XUy+mqWQSxKHl9czEV6T9QLFAgS/4ehnI
+	GD81xwp+KY6ePTksFSywnKuHu2sZRM4IxhuvwT5OLBqFG07W2okI8Vq09sbPfkS/ckkYWYZOyKn+b
+	ZIITDJunmyC5U4MdX8EOy3LRHGG6hV/VzPjc82OihrM5ZcxH0EUcl8R4I8cfrkRfb59L8sZMcDsgi
+	IRjS2BB268hmesVr1nrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlE4-0000000D7P0-2rfN;
-	Wed, 16 Dec 2026 09:23:08 +0000
-Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
+	id 1xdlEM-0000000D7Vr-098d;
+	Wed, 16 Dec 2026 09:23:26 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlE1-0000000D7Nk-0S2g
+	id 1xdlEJ-0000000D7UZ-12j0
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 09:23:07 +0000
-Received: by mail-pl1-x633.google.com with SMTP id d9443c01a7336-2f01f296937so13481125ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:23:04 -0800 (PST)
+	Wed, 16 Dec 2026 09:23:24 +0000
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BCYu1558833
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 09:23:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	bn482wI5NBwHitdaM37itVERqRS+qGRSonilUuDLGxI=; b=JIz6N6uW4cA7eqVD
+	X7fgP9O4iTCzvvbSsKrhoktBXrLqh0sGk8BuDAeWegSg8hYRE96WW09lM1y593nr
+	CC/o7cGsimKZffkDiYbA135Di5qVtSYb5X0rp5MscFhhngNAQciBLqJlK4NHGSZl
+	67M5jg4Ni/pX7Tp7GiZ+aATkKwc3pbc6VragNp5c0ZXc10V8CRI1atffH9V1QJI6
+	qLw8aceTYPkdxzdfdAIFVJhFJ8p3dgr11YZYHWPU1IphrYJICjAqQtjFt4FeWDF+
+	yjCnUTP3JP31U756tJ9g85Qu0wP33QNH38a1kWkao3bVDZBNBLq+7BjibubjDFSn
+	9zNrqg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhhjhma4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 09:23:22 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b3ed724ecso33036885a.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:23:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797412984; x=1798017784; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797413002; x=1798017802; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=W1LM+Ht30emISB8tJFqpE+7ATuu+7jD2MJV4XOYTsYs=;
-        b=XacJ80C7PXufef7EUf8IMbG9psGemhHvTuKeJlJd+FAa3/x2Xth9mL1t1lUBqAzK68
-         w9DCYR/TBDMFoZD2y/yJZvWvswVjuWbNprq/H7vdl0kcJO6GIZlXREdIRraQsM+wOxj+
-         OUkSZQQXKiE3LFmkTZpCpjDmFjG23kK++iZynGJKKyU28GZOHSgW3cwCqmxkKZL6CXKR
-         Cmx9DoEYAusgY4C8QzKiM41Wa1v/fjTCxRbXCHMGJeQTyWVCu2zbqMEEDPWz/bZlH9Z7
-         q1/qP8NQMIE0VJw0zLqN5nZbMsH6qoU+dWlQIc9MZr1P3yzvzy5Xt+OzAOG+I17psWv/
-         jwGg==
+        bh=bn482wI5NBwHitdaM37itVERqRS+qGRSonilUuDLGxI=;
+        b=RzItahQenPYDigXtESQmZJSSRCOz1AVtOxapaV3ark1ux3XGnFWK2vMdFeKsRTTmVA
+         BiMlXWA7zQxB4EC4UMZ6A/nXUvzNGTOfdH3gwL1ZQjasTDgc0bQ5rCB3eAhB7NvJO2fs
+         0dSKMTE+fSfaTjsSXVrAJEKqxlP/UHkq86pjcEY7l7NS96bL9vFDlnmB4uReGWU8TPic
+         j8hJ0x+lu4bUp75ObtfJ0UqS4TiyvWw5xzNdRpPFH2P4t3BE+LNusnlCZOYJcJXoH4Bq
+         CpNennkmRvSGAMykdu+oSMTGBgfA7IEz/JfQfmym1LR2YHMIKJhxEcmEIPFJU7gprE1g
+         jYVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412984; x=1798017784;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=W1LM+Ht30emISB8tJFqpE+7ATuu+7jD2MJV4XOYTsYs=;
-        b=BRYAZ/AC1qXjxm4oj3Kb07h4tOK23svGFNKgKZuFgdJl/k2L+1y+NwkBKm5a/XnLjz
-         VBBTZhxSkJ+qFnMR66iZTOrCdLkQe+GGAk5f9WDN+R4zA5K0755KyCv96vqugDM5QI0h
-         qqSGRWlu//fMiQMN7Mr331gQZtZqBtE2dARfdpcI9yRpAOiAMoaR0hMxr/bBftZTAlHU
-         1/PF8BzgW8jFLwcX4wEtxJjkP65WVGWkeC599I2Av5XZBsMqouJQRBEoC9CtdO6lLL8A
-         nRO1ENpNBIA9CNCYDJR2a0l+OJV93pmghPv7oz4nt+Art2AOiCvDf4Oqy53JioowB8hh
-         2sLQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5cBCVYp8/I3X7+k7ihghCIWJte494X7D+Z83U1bSxQVAA1tXDOImGMuhnhQJV+v5N54u/iSPn6mKXBDMWgBr4@lists.infradead.org
-X-Gm-Message-State: AB4q+uGjmbnvi6nqPseMEHXqLr2VDizyu4DppQ8bPHmiFXMZKRbRyUGe
-	z3RX1cHvjxZetzdqh2qDuWyaPiaXv9EVeiTHi+3Jx/BGio6JbaOBI5wI
-X-Gm-Gg: AZFdTZf/XXUegzvGc6SUeETiHnIlw+lQRFsOYbqV9HUZQSfDRdAKHLPeVlbHCc+KTQg
-	yuL+XxGOAdZ5isfkcDQI3sfGEv7kP/DLlpHWbGjK0GypieDnn0egW5IfNUmWCfWmLtcmFr2VOuz
-	S+Y29Ap4YCwbKtbxXO3jBtqHi7meRs0NUErv+cA4/KmZGMvkJMWMTI71ySw3Y3yM0Ye7/MXdoJA
-	Criez0HdgGcDyn4iEv1jhoQpa9QRcujKGKdhdfebKZe7kNxgj/Wwdz5F7iGz9YJu3tTDMhtyHC2
-	8fQ/EM3/e+0kkm9eleD3K9RJUah96Xjd2ZRBNkx8E43LOmol4N54B1uf8l/LHvv1hQsV0dfg4H2
-	fedqahTrTp7ijNvjEKoi/Ez5kuCPAQWf42aOYV4KnUlRXUlgC3zRnToyS8Sa8UVFA2Qv1YHzVwg
-	IuWWNoyXmjscPf1YhlL3OP0ofyfmNRdvelvbQDC+D4b+RHIOY7HuWSySdZOqEa1JkTV7UN6pV3w
-	aO/RBDstvPDryMyk4SvC6JMa/7v/N1PE6CUPwJNvLgf0fenrOotswmTgfezitcaFqlbNsasio5J
-	RWe4Y418pNurJKFjU3r8IWt+BHyfXsOlOHax3Cv4PFBw+LnMD3CMwV7VX8DH
-X-Received: by 2002:a17:903:3c67:b0:2f1:3a0e:e66a with SMTP id d9443c01a7336-2f51ffce729mr17058095ad.61.1797412983581;
-        Wed, 16 Dec 2026 01:23:03 -0800 (PST)
-Received: from shan-YTG-XXX.. ([64.118.131.22])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e39sm40993995ad.23.2026.12.16.01.22.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:23:03 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: Lee Jones <lee@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	soc@kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v4] soc: airoha: Add EN7581 GPIO system controller provider
-Date: Wed, 16 Dec 2026 17:22:44 +0800
-Message-ID: <20261216092244.125599-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797413002; x=1798017802;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bn482wI5NBwHitdaM37itVERqRS+qGRSonilUuDLGxI=;
+        b=RyWkv6FzOjr16+Nxm39QQ07h8cLyJYC5mwiQtyTZ6OISR2RKdJXA69HyJr5MYMFgfQ
+         xYyyOy40zUmiL5PmT2MA8CRIzQYor//aG7Zx0CR8RtT1UdHbZdMH83UfYA++2e3I4gXU
+         B82itBgW9B6EzKCAEsfcksj2PF2zPGMtwf/wr4at1XHJw12F2nYvMH+M3jeHmYcLKoB6
+         4Lo5hrSYX1tCw9TII7i/QSa6rQqKFiw2cZduZYoSplxqmoSmmvU0t4bFMm0FtR5TnAlb
+         AV+pV3LGBF1yFNIwKRFTMLfzT7KKyMZDhbD/SueJ5ZK+NUSQekJoAHTbNBIRpwSjqW2U
+         /YlQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9mbdatXu+Nsw/brGNIh/I8uK7IhL4u/MckWPZ7JGdzyuXa1p/lGxluNRlqTwoo4oOX4q7H6qjSQMyJRJUrF97@lists.infradead.org
+X-Gm-Message-State: AB4q+uHkpdV9B37/VhY1yOF3GhfCrciSJgISfnH3LkPzmZrMivtw/JIK
+	Rp/lntUc0CWTUE4m/utxODFZG586kRE4OtoVaZLOMwWzPX2d0rDiWooQTROH8m/YqSbYODye31x
+	wXrA5/XADXQbYYKzndjaOaKchoh7hPSixj6xHjK5VPKWnVwDp1dFeqA6oRUxtzxhXWVsiZYs8rx
+	w8SA==
+X-Gm-Gg: AZFdTZcMn/mokteAA3DuzHgL+yr1n3OanaVFVimUHm9hxvmfH+odvQvvtjagEViDkwb
+	80Wc7i4VHTih9AuzYwOjYHpf5noYKVNYdez0/h2f4dLWRjzBhZsZu/eJ/wEl7/C0YjJ/2bxN/zE
+	14KVGODjcUyr8r0HAvZTh+PFYJwyqs0guydt/Wzsg/CS14lU51mkKK5D4kPukldgjrNT9mKcBU9
+	rB/0BebI+6OO46cNOhaTeuFO6oAZ2H8GXgevIi0OfMeG3Xm1PXCGlS1H+Hzc2pLCtLKyJL2egLx
+	5N/S5riiUMWltLJ697/k708VhcxP5eGrQK0ij4Bpc4g35Ti6bP8Xn/xjTwHLoG8DG18nREjZMc7
+	dKSex1/4m+1jFHCi/Yw/y1TymtpydL+PkKYQT0gwYzI1TxyZJpWUx8hb3Wjpm8FQzGUWW3QAZtP
+	Xl4MfHwA==
+X-Received: by 2002:a05:620a:a7de:10b0:94a:e44a:b3f9 with SMTP id af79cd13be357-94d4898e352mr331074985a.3.1797413001665;
+        Wed, 16 Dec 2026 01:23:21 -0800 (PST)
+X-Received: by 2002:a05:620a:a7de:10b0:94a:e44a:b3f9 with SMTP id af79cd13be357-94d4898e352mr331070585a.3.1797413001053;
+        Wed, 16 Dec 2026 01:23:21 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c803625fc5sm1699501a12.3.2026.12.16.01.23.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:23:20 -0800 (PST)
+Message-ID: <8ca2cf12-82d6-4dd1-a426-f9ec29ae68f6@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 10:23:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for instances
+ on MSM8974
+To: Luca Weiss <luca.weiss@fairphone.com>,
+        =?UTF-8?Q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org
+References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com>
+ <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
+ <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
+ <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
+ <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: n76lAnHvRFbhvZg6CrZRD9MEtwC7rVRZ
+X-Proofpoint-ORIG-GUID: n76lAnHvRFbhvZg6CrZRD9MEtwC7rVRZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzNyBTYWx0ZWRfX4ioNiFegBW9I
+ tgYovaqG/ixxZjNY8q78TcM9mfeEXeBzFL+Gs+4r6Red5r/6wggQv9KgfBmoQS2sGNv/MBwQhSh
+ ywr7P6YhGP+GECeJkq2Xrr6Qm1GQJN4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzNyBTYWx0ZWRfXyb16Po6t3oV6
+ uOskcO6ejs29FhXunMvBX6+QPhhsXMYOoz8bk52KAg9sGthGGi+h7WnqXE5dK8eGEIuHXvSZY1T
+ nxchvd7I8BfCxFh849ogRgcgD1fgTXF7QR0HSykDJkTdwHPtQX+dd6ZY2kIIFC8bNxksir68TGO
+ AIJp1sxYu52AdFEaUw6z2kyhZWdxySXpZWQzHECXVQ24QHTKlLC2UUP2CFkZwis40phh/wUIjxs
+ bnlrY+fWO3Bss1NEM48HPXunWAIQGveDPpd34O6T+xql48GY851YURzz0tR2yt6dhO1Wcl5XlHp
+ R3pAlcu1mKGOsYuli84zTdAUq2OP5ktUattSpGnBJguT9v6IkTJ1a5O4s9jDNZ7BdHn08rNwjH8
+ 0vDvWUBha0YNBtoOfsvjaNyhKbzwLtfWuJdC3aBBlACLgmliBD0ZByJMQ5UNgDueNP6FZlC03xV
+ lxWo+5r9vDk2kw8e3jA==
+X-Authority-Analysis: v=2.4 cv=M/bYuCws c=1 sm=1 tr=0 ts=6b22588a cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EjmIwaLd5PXH7R5RTJIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 adultscore=0 malwarescore=0 spamscore=0
+ suspectscore=0 impostorscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160037
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_012305_159868_9795E513 
-X-CRM114-Status: GOOD (  31.64  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261216_012323_295563_B2BE2689 
+X-CRM114-Status: GOOD (  15.04  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,296 +166,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The EN7581 GPIO system controller is described as a generic syscon and
-simple-mfd device. Its pinctrl child fetches the regmap of the parent
-DT node with device_node_to_regmap(), which creates a generic sleeping
-syscon regmap on the first miss instead of returning -EPROBE_DEFER.
-The PWM controller binding defines a second child of the same node, and
-the driver fetches the regmap from its parent device node the same way.
-Child probe order therefore determines the regmap lock type.
+On 12/16/26 10:03 AM, Luca Weiss wrote:
+> On Mon Dec 14, 2026 at 5:24 PM CET, Luca Weiss wrote:
+>> On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
+>>> On Thu Oct 15, 2026 at 9:59 PM CEST, Michał Szczepaniak wrote:
+>>>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
+>>>>
+>>>>> Qualcomm MSM8974 platform has five SMMU instances, used by display, GPU,
+>>>>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
 
-The IRQ core holds the raw interrupt descriptor lock and then calls the
-GPIO irq_chip callbacks. Those callbacks use regmap update, clear and
-write helpers, so the access path is:
+[...]
 
-  raw desc->lock
-    -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
-      -> regmap helpers
-        -> generic syscon regmap lock
 
-The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
-syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
-regmap only in the pinctrl probe is not robust: any child can create
-the generic regmap first, in which case
-of_syscon_register_regmap() fails with -EEXIST.
+>>> @Dmitry: I still need to try your suggestion... didn't have much time
+>>> for this platform lately :(
+>>
+>> Quick self-update: tried with this diff that I made a while ago and it
+>> works much much better! When starting up kmscube there's still a hang
+>> but after it works.
+> 
+> So I tried a bit more now, just oxili_gdsc is not enough but ".flags =
+> ALWAYS_ON," for oxilicx_gdsc (which also keeps oxili_gdsc on since
+> that's the parent) is what's making it work (with that initial hang, but
+> still)!
+> 
+> Dmitry, any clue what a proper fix would be?
 
-Add a dedicated SoC provider driver and register a raw-spinlock regmap
-before the pinctrl and PWM platform drivers probe. The simple-mfd
-children are created at arch_initcall_sync time and both child drivers
-use module_platform_driver(), which registers at device_initcall level.
-This provider is registered at subsys_initcall level with
-subsys_platform_driver(), so the shared raw regmap is published before
-a child driver can create a generic regmap for the same node. A plain
-builtin_platform_driver() registration would happen at device_initcall
-level as well, and the built-in initcall order follows the
-drivers/Makefile link order,
-where pinctrl/ comes before soc/, so the pinctrl driver would probe
-first and publish the sleeping regmap.
+oxilicx_gdsc powers the MMU. Downstream also takes the gx(/non-cx)
+gdsc vote on that (also on a4xx, but not on a5xx onwards)
 
-PROBE_FORCE_SYNCHRONOUS keeps the probe out of the asynchronous probe
-workqueue. The probe only maps MMIO and registers the regmap, so it
-never returns -EPROBE_DEFER.
-
-Map the register window with devm_ioremap() rather than
-devm_ioremap_resource(), like of_syscon_register() does with of_iomap().
-devm_ioremap_resource() would take an exclusive request_mem_region() on
-the whole window and lock out any future DT child whose reg falls
-within it with -EBUSY, which is not the semantics of the generic syscon
-this node claims to be.
-
-The driver is built-in only and suppresses bind attributes on purpose:
-of_syscon_register_regmap() publishes the regmap in the global syscon
-list and has no unregister counterpart, so an unbind after publication
-would free the regmap through devres while the syscon list still
-references it. The registration is the last operation in probe, so no
-failure path can release a published regmap.
-
-Make PINCTRL_AIROHA default y on ARM64 ARCH_AIROHA so that Airoha
-arm64 platforms get their pin controller without extra configuration,
-as requested during review. imply is a weak select: the implied child
-drivers with satisfied dependencies then default to y and can still be
-turned off by hand, so AN7581/AN7563/AN7583 default y on arm64, while
-the EN7523/EN7528 entries depend on 32-bit arm/ECONET and stay n there.
-The provider keeps its own default y for ARM64 ARCH_AIROHA, which is
-why the select from the EN7581 pinctrl is no longer needed.
-
-Keep the generic syscon DT ABI by accepting any reg window of at least
-one 32-bit register and deriving max_register from its actual size
-instead of requiring exactly 0xc0 bytes.
-
-This was found by static analysis; no runtime trace is available and no
-EN7581 hardware was available for runtime testing. The provider,
-pinctrl-airoha, pinctrl-an7581 and pwm-airoha objects were built with
-COMPILE_TEST=y and CONFIG_PREEMPT_RT=y under W=1 without warnings, and
-checkpatch.pl --strict is clean.
-
-Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Changes in v4:
-- Start a new thread instead of replying to v3, as requested by Lee
-  Jones.
-- Remove Suggested-by: Uwe Kleine-König's review only asked to drop
-  <linux/mod_devicetable.h>; the provider design was not his suggestion.
-- Drop the pinctrl->sysctl select and make PINCTRL_AIROHA default y on
-  ARM64 ARCH_AIROHA, as suggested by Linus Walleij.
-- Use subsys_platform_driver() instead of a manual subsys_initcall
-  registration, as suggested by Linus Walleij.
-- Use devm_ioremap() instead of devm_ioremap_resource() to keep the
-  generic syscon no-reservation mapping semantics.
-- Drop MODULE_DEVICE_TABLE() and the MODULE_* macros from the built-in
-  only driver.
-- Drop Cc: stable: the fix uses subsys_platform_driver(), which only
-  exists since v7.4; older trees need a manual subsys_initcall variant
-  for a backport, so only Fixes: carries the reference.
-- Add drivers/soc/airoha/ to the Airoha MAINTAINERS entry.
-- Explain why the provider cannot be unbound and why a plain
-  builtin_platform_driver() would publish the sleeping regmap first, as
-  asked by Linus Walleij.
-
-Link: https://lore.kernel.org/all/20261211051729.542007-1-shanshanzhang711@gmail.com/
-Link: https://lore.kernel.org/all/axnG1S3C390grrCm@monoceros/
----
- MAINTAINERS                                   |  1 +
- drivers/pinctrl/airoha/Kconfig                |  1 +
- drivers/soc/Kconfig                           |  1 +
- drivers/soc/Makefile                          |  1 +
- drivers/soc/airoha/Kconfig                    | 13 +++
- drivers/soc/airoha/Makefile                   |  3 +
- .../soc/airoha/airoha-en7581-gpio-sysctl.c    | 87 +++++++++++++++++++
- 7 files changed, 107 insertions(+)
- create mode 100644 drivers/soc/airoha/Kconfig
- create mode 100644 drivers/soc/airoha/Makefile
- create mode 100644 drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0382e6e5f600..575fcae7b32e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2584,6 +2584,7 @@ L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
- S:	Odd Fixes
- F:	arch/arm/boot/dts/airoha/
- F:	arch/arm64/boot/dts/airoha/
-+F:	drivers/soc/airoha/
- 
- ARM/Allwinner SoC Clock Support
- M:	Emilio López <emilio@elopez.com.ar>
-diff --git a/drivers/pinctrl/airoha/Kconfig b/drivers/pinctrl/airoha/Kconfig
-index 0f0986c81219..09f213dc7e26 100644
---- a/drivers/pinctrl/airoha/Kconfig
-+++ b/drivers/pinctrl/airoha/Kconfig
-@@ -6,6 +6,7 @@ config PINCTRL_AIROHA
- 	tristate "Airoha pin control"
- 	depends on OF
- 	depends on ARCH_AIROHA || ECONET || COMPILE_TEST
-+	default ARM64 && ARCH_AIROHA
- 	select PINMUX
- 	select GENERIC_PINCONF
- 	select GENERIC_PINCTRL_GROUPS
-diff --git a/drivers/soc/Kconfig b/drivers/soc/Kconfig
-index 483cbdcae153..46f8d227dd48 100644
---- a/drivers/soc/Kconfig
-+++ b/drivers/soc/Kconfig
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0-only
- menu "SOC (System On Chip) specific Drivers"
- 
-+source "drivers/soc/airoha/Kconfig"
- source "drivers/soc/amlogic/Kconfig"
- source "drivers/soc/apple/Kconfig"
- source "drivers/soc/aspeed/Kconfig"
-diff --git a/drivers/soc/Makefile b/drivers/soc/Makefile
-index 5a3efd68355c..a71f59b69b22 100644
---- a/drivers/soc/Makefile
-+++ b/drivers/soc/Makefile
-@@ -3,6 +3,7 @@
- # Makefile for the Linux Kernel SOC specific device drivers.
- #
- 
-+obj-y				+= airoha/
- obj-y				+= apple/
- obj-y				+= aspeed/
- obj-$(CONFIG_ARCH_AT91)		+= atmel/
-diff --git a/drivers/soc/airoha/Kconfig b/drivers/soc/airoha/Kconfig
-new file mode 100644
-index 000000000000..587f805026fa
---- /dev/null
-+++ b/drivers/soc/airoha/Kconfig
-@@ -0,0 +1,13 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config AIROHA_EN7581_SYSCTL
-+	bool "Airoha EN7581 GPIO system controller"
-+	depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_TEST)
-+	select MFD_SYSCON
-+	select REGMAP_MMIO
-+	default ARM64 && ARCH_AIROHA
-+	help
-+	  Register the EN7581 GPIO system controller as a regmap provider
-+	  before the pinctrl and PWM child drivers probe. The shared regmap
-+	  uses a raw spinlock so it can also be reached from GPIO interrupt
-+	  callbacks on PREEMPT_RT kernels.
-diff --git a/drivers/soc/airoha/Makefile b/drivers/soc/airoha/Makefile
-new file mode 100644
-index 000000000000..eecf06ec20de
---- /dev/null
-+++ b/drivers/soc/airoha/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+obj-$(CONFIG_AIROHA_EN7581_SYSCTL) += airoha-en7581-gpio-sysctl.o
-diff --git a/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-new file mode 100644
-index 000000000000..ca062244aab8
---- /dev/null
-+++ b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Airoha EN7581 GPIO system controller
-+ *
-+ * Copyright (C) 2026 ShanShanZhang <shanshanzhang711@gmail.com>
-+ */
-+
-+#include <linux/init.h>
-+#include <linux/io.h>
-+#include <linux/ioport.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+static int airoha_en7581_gpio_sysctl_probe(struct platform_device *pdev)
-+{
-+	const struct resource *res;
-+	struct regmap *regmap;
-+	void __iomem *base;
-+	resource_size_t size;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res)
-+		return -EINVAL;
-+
-+	size = resource_size(res);
-+	if (size < sizeof(u32))
-+		return -EINVAL;
-+
-+	/*
-+	 * Use devm_ioremap() instead of devm_ioremap_resource() so, like
-+	 * of_syscon_register(), no exclusive request_mem_region() is taken
-+	 * and future DT children within this window are not locked out.
-+	 */
-+	base = devm_ioremap(&pdev->dev, res->start, size);
-+	if (!base)
-+		return -ENOMEM;
-+
-+	const struct regmap_config config = {
-+		.name = "airoha-gpio-sysctl",
-+		.reg_bits = 32,
-+		.reg_stride = 4,
-+		.val_bits = 32,
-+		.max_register = size - sizeof(u32),
-+		.max_register_is_0 = size == sizeof(u32),
-+		.fast_io = true,
-+		.use_raw_spinlock = true,
-+	};
-+
-+	regmap = devm_regmap_init_mmio(&pdev->dev, base, &config);
-+	if (IS_ERR(regmap))
-+		return PTR_ERR(regmap);
-+
-+	/*
-+	 * The pinctrl and PWM children fetch the parent regmap. Registering
-+	 * it here makes the lock type independent of child probe order and
-+	 * lets the GPIO interrupt callbacks run on PREEMPT_RT.
-+	 */
-+	return of_syscon_register_regmap(pdev->dev.of_node, regmap);
-+}
-+
-+static const struct of_device_id airoha_en7581_gpio_sysctl_of_match[] = {
-+	{ .compatible = "airoha,en7581-gpio-sysctl" },
-+	{ }
-+};
-+
-+static struct platform_driver airoha_en7581_gpio_sysctl_driver = {
-+	.probe = airoha_en7581_gpio_sysctl_probe,
-+	.driver = {
-+		.name = "airoha-en7581-gpio-sysctl",
-+		.probe_type = PROBE_FORCE_SYNCHRONOUS,
-+		.of_match_table = airoha_en7581_gpio_sysctl_of_match,
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+
-+/*
-+ * The simple-mfd children are created at arch_initcall_sync time and their
-+ * drivers register at device_initcall level. Register this provider at
-+ * subsys_initcall level so the raw regmap is published before any child
-+ * driver can call device_node_to_regmap() and create a sleeping generic
-+ * regmap for the same node. PROBE_FORCE_SYNCHRONOUS keeps the probe out of
-+ * the asynchronous probe workqueue; the probe only maps MMIO and registers
-+ * the regmap, so it never returns -EPROBE_DEFER.
-+ */
-+subsys_platform_driver(airoha_en7581_gpio_sysctl_driver);
--- 
-2.43.0
-
+Konrad
 
