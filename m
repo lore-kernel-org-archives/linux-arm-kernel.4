@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B012D606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 02:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0827D606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 02:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CkeniyUZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=UG7z6c2D;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=iBFT7Tx8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vuh0MXla;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=bt/0rsGm;
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=NDSrN3w3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -15,60 +15,60 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ygDw6AI27KQMyC+uMk4A7Gq2CElXao65iLolwGvZ8V0=; b=CkeniyUZQ3cA6Rs47k2/ltEUob
-	4tcJtDDKuNGnl8MV7lPlqLM0ZKRpJ/vsyy+0pn/V0J5HdLGuWHawRm0x7hbhU1Tjp0bQ/V2Wbr/y4
-	10UqdBj7hqkAmN2kdkyCbizQ+feh4GmlzuDszF5by9DoSqAjwWgPI8EwSt73EraM5pGncX+Ab1H9W
-	3xBDWRu2GdvH2pP9kg6we8yFnceA53NXQbRAF2xUhKNbYC4VpMWlRvE3wQyVU+rW3e1DVvk3T14gP
-	byYpp6bLFRG2vFM8QpJ8Dt0i+woZA2w4YY3pIqwDYj9upn8C150ji/FIDlg/5GKVXHhb6RYf0PKCq
-	TZSG3vQg==;
+	bh=JEGWH1Q/ggu8SRYFqAkciduLUNckX4v1BxJCzVIhcMY=; b=Vuh0MXlaBKTHxBu0YkDq6c911b
+	uwcrh/Z8Aibc/oHsv+nswEUYTmXfM4SlfZIides7ewPwTHInAH/udrfmvS5XOkb/ox5IJ6Z0a1IPu
+	nHKw0exD7zcM0CWs6+PFu1ITj/dVqPJhNYNAOnjT5vU5dj+K91wWeqypo5dPbCcRB6zxcWs2dmggD
+	LvtGVngmPWcJdkPBw+8DXMwcl4jvjTp+aIDHilgueHa8PSRptBwuyt7MZ0J2vEpmvVe1muqTlmd/e
+	bfCwvMaeu5Mqz/TAiZRFgq7Vs02B1ssUY8A3WG7HpuEqeTJRg8kKBWIyJCf4XxT9AsAwA8CrD1WLi
+	D0ppskyg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdf3d-0000000C8BR-2aM6;
+	id 1xdf3d-0000000C8C9-3jC2;
 	Wed, 16 Dec 2026 02:47:57 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdf3L-0000000C7zt-2OrM;
+	id 1xdf3L-0000000C7zv-2ogm;
 	Wed, 16 Dec 2026 02:47:39 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Content-Type:Content-Transfer-Encoding
 	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From:
 	Sender:Reply-To:Content-ID:Content-Description;
-	bh=ygDw6AI27KQMyC+uMk4A7Gq2CElXao65iLolwGvZ8V0=; b=UG7z6c2Dd6NMuKKFfUMUAmf5rb
-	1YSaYCUkXHKP9RROUcw4iQe7UxSq9fD4OkjqnCX836qPeEoRhaD4MnaKpq8x39QLqw4CRcr0wy7+i
-	aWiTZY98MEpo0ZstRyG5D72sGu054X1w49uAND3GK7GqI9RGvbBNekkAqIUHhaQClY60lJlCkjVR9
-	8DQ4LGj/kI+5esDqKUrcNWTCi62tEB8YJ9hn2CeltNBTAh273MZG7uHTGhOj4uivBO7F59YvG4eVB
-	aZgp6BIfkFp5lUug2LmMl0KWfD+kP7i6T75kGiQFyr8tH+SHoXQjVK7RjzRszXRcbcigLTLcDXYez
-	WJv25seg==;
+	bh=JEGWH1Q/ggu8SRYFqAkciduLUNckX4v1BxJCzVIhcMY=; b=bt/0rsGmrzJMrDYnneh7QAo5Al
+	v+TiYAhoASF9sBD06U06KsUJ8ozny3ipWtNLFFuVO5Fp73PHsEKUEQIHmQAUCgkoh8Zyktu1M7/lG
+	N2qWb23yIv6P4njAUEdQAxRO3F3TnSGt706ArMemZBSTO13lI6zUq03n8lCbWd3BofYNRosrg6RP1
+	gD7PDqiAvwgQR1ekZjiqF8IxtGfNw9Ct44ffJrmuAQ/igFoTtGEcHC7JwhKR1G2UbQeZZ63+lKti9
+	GmaDTCIv/b/iBDT269Ayys020pGqHgbAebF0we03NMh8MD/8mLNVYv80ryxrnnoFkm6dK9OT6eLor
+	xLta3Jrw==;
 Received: from rtits2.realtek.com ([211.75.126.72] helo=rtits2.realtek.com.tw)
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdf34-000000066W1-0gsg;
-	Wed, 16 Dec 2026 02:47:36 +0000
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2kfLuB414756, This message is accepted by code: ctloc85258
+	id 1xdf34-000000066Vz-10ow;
+	Wed, 16 Dec 2026 02:47:38 +0000
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2keq37414611, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797389201; bh=ygDw6AI27KQMyC+uMk4A7Gq2CElXao65iLolwGvZ8V0=;
+	t=1797389200; bh=JEGWH1Q/ggu8SRYFqAkciduLUNckX4v1BxJCzVIhcMY=;
 	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=iBFT7Tx8Crt5ZwKGFm8+SeE0422kxFbbkun3lx0LYIHUwhKvVn5Is3djqTvandWLa
-	 h62DMJDV1UgYa4BS5dvv7WnIGD9VC9UJYsX0r86lAroLC3obIGS3PZGHjTiV1EgGCN
-	 wpx5s9svze6fgmmv/s9TPEPwGPjNP9AnQvH87zggrJPq9GikBXlrxiNF5nFKNg+W97
-	 LXPTDD5P9NL5HC3E403tkREWg43flHtjkfsK0jUIYTufIShNI+W1w1uVibt4eRFPf/
-	 VsLTuY15zv/YR/WRrwa0TnQIiuJihmEKKwQqHjak+UNJ8FOBvKJ+FG6PlCy5oaKbHw
-	 i3wjDyd2wR78Q==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2kfLuB414756
+	b=NDSrN3w3DKhtayxfDBWlpjjMw9Pv7Nbnb8yvdBYbduir/EfEOIaZDCPl5vcFKWHJi
+	 iqgpSJkXhAU6HmU+XIgO7nrwh0idQDbmHDOZiRzTtDJvh96hSnm8eCCIc+QvfJz0KN
+	 /tKFvqiufr6T/K8jP3xYPxA+4iOtMRf0PzclkYMFzvyygANRwqUwi2/9dUkYPSnxP7
+	 ISbQ2k23PlY4s0+b+nuXAZiWWokN+qUTWEpm4M/RHYnxBjpcWFcKZ4XfA7UkcZRcan
+	 8kifWLVwQiATPjJVcmJuRoCRxjQ5G6m6hha9OQr7Hv3vxtAl3fooZP/hVBemb+SG66
+	 zJOh5OS/n5msg==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2keq37414611
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 10:46:41 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+	Wed, 16 Dec 2026 10:46:40 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 10:46:42 +0800
+ 15.2.2562.58; Wed, 16 Dec 2026 10:46:40 +0800
 Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 10:46:41 +0800
+ 15.2.2562.58; Wed, 16 Dec 2026 10:46:40 +0800
 Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS04.realtek.com.tw
  (10.21.1.54) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
- Transport; Wed, 16 Dec 2026 10:46:41 +0800
+ Transport; Wed, 16 Dec 2026 10:46:40 +0800
 From: Yu-Chun Lin <eleanor.lin@realtek.com>
 To: <sboyd@kernel.org>, <bmasney+clk@redhat.com>, <jbrunet+clk@baylibre.com>,
 	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
@@ -78,9 +78,9 @@ CC: <linux-clk@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-realtek-soc@lists.infradead.org>, <james.tai@realtek.com>,
 	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
 	<eleanor.lin@realtek.com>
-Subject: [PATCH v18 8/9] clk: realtek: Add RTD1625-ISO clock controller driver
-Date: Wed, 16 Dec 2026 10:46:38 +0800
-Message-ID: <20261216024639.3411373-9-eleanor.lin@realtek.com>
+Subject: [PATCH v18 5/9] clk: realtek: Add support for mux clock
+Date: Wed, 16 Dec 2026 10:46:35 +0800
+Message-ID: <20261216024639.3411373-6-eleanor.lin@realtek.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261216024639.3411373-1-eleanor.lin@realtek.com>
 References: <20261216024639.3411373-1-eleanor.lin@realtek.com>
@@ -89,8 +89,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_024735_397863_FC0B5AB9 
-X-CRM114-Status: GOOD (  19.31  )
+X-CRM114-CacheID: sfid-20261216_024735_762300_69A0038A 
+X-CRM114-Status: GOOD (  16.93  )
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,14 +112,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Cheng-Yu Lee <cylee12@realtek.com>
 
-Add support for the ISO (Isolation) domain clock controller on the Realtek
-RTD1625 SoC. This controller manages clocks in the always-on power domain,
-ensuring essential services remain functional even when the main system
-power is gated.
+Add a simple regmap-based clk_ops implementation for Realtek mux clocks.
 
-Because the reset controller shares the same register space with this ISO
-clock controller, this driver also acts as the parent device and registers
-the reset controller as an auxiliary device on the auxiliary bus.
+The implementation supports parent selection and rate determination through
+regmap-backed register access.
 
 Signed-off-by: Cheng-Yu Lee <cylee12@realtek.com>
 Co-developed-by: Yu-Chun Lin <eleanor.lin@realtek.com>
@@ -128,166 +124,118 @@ Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
 Changes in v18:
 - None.
 ---
- drivers/clk/realtek/Makefile          |   1 +
- drivers/clk/realtek/clk-rtd1625-iso.c | 140 ++++++++++++++++++++++++++
- 2 files changed, 141 insertions(+)
- create mode 100644 drivers/clk/realtek/clk-rtd1625-iso.c
+ drivers/clk/realtek/Makefile         |  1 +
+ drivers/clk/realtek/clk-regmap-mux.c | 40 ++++++++++++++++++++++++++
+ drivers/clk/realtek/clk-regmap-mux.h | 42 ++++++++++++++++++++++++++++
+ 3 files changed, 83 insertions(+)
+ create mode 100644 drivers/clk/realtek/clk-regmap-mux.c
+ create mode 100644 drivers/clk/realtek/clk-regmap-mux.h
 
 diff --git a/drivers/clk/realtek/Makefile b/drivers/clk/realtek/Makefile
-index dd4c667e9808..04990a44c88a 100644
+index 9397d677f52d..4be39e2dd5b4 100644
 --- a/drivers/clk/realtek/Makefile
 +++ b/drivers/clk/realtek/Makefile
-@@ -9,3 +9,4 @@ clk-rtk-y += freq_table.o
+@@ -3,5 +3,6 @@ obj-$(CONFIG_RTK_CLK_COMMON) += clk-rtk.o
  
- clk-rtk-$(CONFIG_RTK_CLK_PLL_MMC) += clk-regmap-pll-mmc.o
- obj-$(CONFIG_CLK_RTD1625) += clk-rtd1625-crt.o
-+obj-$(CONFIG_CLK_RTD1625) += clk-rtd1625-iso.o
-diff --git a/drivers/clk/realtek/clk-rtd1625-iso.c b/drivers/clk/realtek/clk-rtd1625-iso.c
+ clk-rtk-y += clk-rtk-common.o
+ clk-rtk-y += clk-regmap-gate.o
++clk-rtk-y += clk-regmap-mux.o
+ clk-rtk-y += clk-regmap-pll.o
+ clk-rtk-y += freq_table.o
+diff --git a/drivers/clk/realtek/clk-regmap-mux.c b/drivers/clk/realtek/clk-regmap-mux.c
 new file mode 100644
-index 000000000000..f7fd346ea964
+index 000000000000..ba86f314bb5e
 --- /dev/null
-+++ b/drivers/clk/realtek/clk-rtd1625-iso.c
-@@ -0,0 +1,140 @@
++++ b/drivers/clk/realtek/clk-regmap-mux.c
+@@ -0,0 +1,40 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Copyright (C) 2024-2026 Realtek Semiconductor Corporation
++ * Copyright (C) 2017-2026 Realtek Semiconductor Corporation
 + * Author: Cheng-Yu Lee <cylee12@realtek.com>
 + */
 +
-+#include <dt-bindings/clock/realtek,rtd1625-clk.h>
-+#include <linux/array_size.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include "clk-regmap-gate.h"
++#include <linux/clk-provider.h>
++#include <linux/export.h>
++#include <linux/regmap.h>
++#include "clk-regmap-mux.h"
 +
-+#define RTD1625_ISO_CLK_MAX	19
-+#define RTD1625_ISO_S_CLK_MAX	5
-+
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_usb_p4, "clk_sys", 0, 0x4, 0, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_usb_p3, "clk_sys", 0, 0x4, 1, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_misc_cec0, "clk_en_misc", 0, 0x4, 2, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_cbusrx_sys, "clk_sys", 0, 0x4, 3, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_cbustx_sys, "clk_sys", 0, 0x4, 4, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_cbus_sys, "clk_sys", 0, 0x4, 5, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_cbus_osc, "osc27m", 0, 0x4, 6, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_i2c0, "clk_ddsa_div4", 0, 0x4, 9, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_i2c1, "osc27m", 0, 0x4, 10, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_etn_250m, "clk_sys", 0, 0x4, 11, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_etn_sys, "clk_sys", 0, 0x4, 12, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_usb_drd, "clk_sys", 0, 0x4, 13, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_usb_host, "clk_sys", 0, 0x4, 14, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_usb_u3_host, "clk_sys", 0, 0x4, 15, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_usb, "clk_sys", 0, 0x4, 16, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_vtc, "osc27m", 0, 0x4, 17, 0);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_misc_vfd, "clk_en_misc", 0, 0x4, 18, 0);
-+
-+static struct rtk_clk_regmap *rtd1625_iso_clk_regmap_list[] = {
-+	&clk_en_usb_p4.clkr,
-+	&clk_en_usb_p3.clkr,
-+	&clk_en_misc_cec0.clkr,
-+	&clk_en_cbusrx_sys.clkr,
-+	&clk_en_cbustx_sys.clkr,
-+	&clk_en_cbus_sys.clkr,
-+	&clk_en_cbus_osc.clkr,
-+	&clk_en_i2c0.clkr,
-+	&clk_en_i2c1.clkr,
-+	&clk_en_etn_250m.clkr,
-+	&clk_en_etn_sys.clkr,
-+	&clk_en_usb_drd.clkr,
-+	&clk_en_usb_host.clkr,
-+	&clk_en_usb_u3_host.clkr,
-+	&clk_en_usb.clkr,
-+	&clk_en_vtc.clkr,
-+	&clk_en_misc_vfd.clkr,
-+};
-+
-+static struct clk_hw_onecell_data rtd1625_iso_clk_data = {
-+	.num = RTD1625_ISO_CLK_MAX,
-+	.hws = {
-+		[RTD1625_ISO_CLK_EN_USB_P4]      = &__rtk_clk_regmap_gate_hw(&clk_en_usb_p4),
-+		[RTD1625_ISO_CLK_EN_USB_P3]      = &__rtk_clk_regmap_gate_hw(&clk_en_usb_p3),
-+		[RTD1625_ISO_CLK_EN_MISC_CEC0]   = &__rtk_clk_regmap_gate_hw(&clk_en_misc_cec0),
-+		[RTD1625_ISO_CLK_EN_CBUSRX_SYS]  = &__rtk_clk_regmap_gate_hw(&clk_en_cbusrx_sys),
-+		[RTD1625_ISO_CLK_EN_CBUSTX_SYS]  = &__rtk_clk_regmap_gate_hw(&clk_en_cbustx_sys),
-+		[RTD1625_ISO_CLK_EN_CBUS_SYS]    = &__rtk_clk_regmap_gate_hw(&clk_en_cbus_sys),
-+		[RTD1625_ISO_CLK_EN_CBUS_OSC]    = &__rtk_clk_regmap_gate_hw(&clk_en_cbus_osc),
-+		[RTD1625_ISO_CLK_EN_I2C0]        = &__rtk_clk_regmap_gate_hw(&clk_en_i2c0),
-+		[RTD1625_ISO_CLK_EN_I2C1]        = &__rtk_clk_regmap_gate_hw(&clk_en_i2c1),
-+		[RTD1625_ISO_CLK_EN_ETN_250M]    = &__rtk_clk_regmap_gate_hw(&clk_en_etn_250m),
-+		[RTD1625_ISO_CLK_EN_ETN_SYS]     = &__rtk_clk_regmap_gate_hw(&clk_en_etn_sys),
-+		[RTD1625_ISO_CLK_EN_USB_DRD]     = &__rtk_clk_regmap_gate_hw(&clk_en_usb_drd),
-+		[RTD1625_ISO_CLK_EN_USB_HOST]    = &__rtk_clk_regmap_gate_hw(&clk_en_usb_host),
-+		[RTD1625_ISO_CLK_EN_USB_U3_HOST] = &__rtk_clk_regmap_gate_hw(&clk_en_usb_u3_host),
-+		[RTD1625_ISO_CLK_EN_USB]         = &__rtk_clk_regmap_gate_hw(&clk_en_usb),
-+		[RTD1625_ISO_CLK_EN_VTC]         = &__rtk_clk_regmap_gate_hw(&clk_en_vtc),
-+		[RTD1625_ISO_CLK_EN_MISC_VFD]    = &__rtk_clk_regmap_gate_hw(&clk_en_misc_vfd),
-+	},
-+};
-+
-+static const struct rtk_clk_desc rtd1625_iso_desc = {
-+	.clk_data = &rtd1625_iso_clk_data,
-+	.clks     = rtd1625_iso_clk_regmap_list,
-+	.num_clks = ARRAY_SIZE(rtd1625_iso_clk_regmap_list),
-+	.aux_name = "rtd1625_iso_rst",
-+};
-+
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_irda, "osc27m", 0, 0x4, 6, 1);
-+static RTK_CLK_REGMAP_GATE_FW_NAME(clk_en_ur10, "osc27m", 0, 0x4, 8, 1);
-+
-+static struct rtk_clk_regmap *rtd1625_iso_s_clk_regmap_list[] = {
-+	&clk_en_irda.clkr,
-+	&clk_en_ur10.clkr,
-+};
-+
-+static struct clk_hw_onecell_data rtd1625_iso_s_clk_data = {
-+	.num = RTD1625_ISO_S_CLK_MAX,
-+	.hws = {
-+		[RTD1625_ISO_S_CLK_EN_IRDA] = &__rtk_clk_regmap_gate_hw(&clk_en_irda),
-+		[RTD1625_ISO_S_CLK_EN_UR10] = &__rtk_clk_regmap_gate_hw(&clk_en_ur10),
-+	},
-+};
-+
-+static const struct rtk_clk_desc rtd1625_iso_s_desc = {
-+	.clk_data = &rtd1625_iso_s_clk_data,
-+	.clks     = rtd1625_iso_s_clk_regmap_list,
-+	.num_clks = ARRAY_SIZE(rtd1625_iso_s_clk_regmap_list),
-+	.aux_name = "rtd1625_iso_s_rst",
-+};
-+
-+static int rtd1625_iso_probe(struct platform_device *pdev)
++static u8 rtk_clk_regmap_mux_get_parent(struct clk_hw *hw)
 +{
-+	const struct rtk_clk_desc *desc;
++	struct rtk_clk_regmap_mux *clkm = to_rtk_clk_regmap_mux(hw);
++	u32 val;
++	int ret;
 +
-+	desc = device_get_match_data(&pdev->dev);
-+	if (!desc)
-+		return -EINVAL;
++	ret = regmap_read(clkm->clkr.regmap, clkm->mux_ofs, &val);
++	if (ret)
++		return 0xff;
 +
-+	return rtk_clk_probe(pdev, desc);
++	val = (val >> clkm->shift) & clkm->mask;
++
++	return val;
 +}
 +
-+static const struct of_device_id rtd1625_iso_match[] = {
-+	{ .compatible = "realtek,rtd1625-iso-clk", .data = &rtd1625_iso_desc },
-+	{ .compatible = "realtek,rtd1625-iso-s-clk", .data = &rtd1625_iso_s_desc },
-+	{ /* sentinel */ }
++static int rtk_clk_regmap_mux_set_parent(struct clk_hw *hw, u8 index)
++{
++	struct rtk_clk_regmap_mux *clkm = to_rtk_clk_regmap_mux(hw);
++
++	return regmap_update_bits(clkm->clkr.regmap, clkm->mux_ofs,
++				  clkm->mask << clkm->shift, (u32)index << clkm->shift);
++}
++
++const struct clk_ops rtk_clk_regmap_mux_ops = {
++	.set_parent = rtk_clk_regmap_mux_set_parent,
++	.get_parent = rtk_clk_regmap_mux_get_parent,
++	.determine_rate = __clk_mux_determine_rate,
 +};
-+MODULE_DEVICE_TABLE(of, rtd1625_iso_match);
++EXPORT_SYMBOL_NS_GPL(rtk_clk_regmap_mux_ops, "CLK_REALTEK");
+diff --git a/drivers/clk/realtek/clk-regmap-mux.h b/drivers/clk/realtek/clk-regmap-mux.h
+new file mode 100644
+index 000000000000..1d86a7f42efd
+--- /dev/null
++++ b/drivers/clk/realtek/clk-regmap-mux.h
+@@ -0,0 +1,42 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2017-2026 Realtek Semiconductor Corporation
++ * Author: Cheng-Yu Lee <cylee12@realtek.com>
++ */
 +
-+static struct platform_driver rtd1625_iso_driver = {
-+	.probe = rtd1625_iso_probe,
-+	.driver = {
-+		.name = "rtk-rtd1625-iso-clk",
-+		.of_match_table = rtd1625_iso_match,
-+		.suppress_bind_attrs = true,
-+	},
++#ifndef __CLK_REALTEK_CLK_REGMAP_MUX_H
++#define __CLK_REALTEK_CLK_REGMAP_MUX_H
++
++#include "clk-rtk-common.h"
++
++struct rtk_clk_regmap_mux {
++	struct rtk_clk_regmap clkr;
++	unsigned int mux_ofs;
++	unsigned int mask;
++	unsigned int shift;
 +};
 +
-+module_platform_driver(rtd1625_iso_driver);
++#define __rtk_clk_regmap_mux_hw(_p) __rtk_clk_regmap_hw(&(_p)->clkr)
 +
-+MODULE_DESCRIPTION("Realtek RTD1625 ISO Clock Controller Driver");
-+MODULE_AUTHOR("Cheng-Yu Lee <cylee12@realtek.com>");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("CLK_REALTEK");
++#define __RTK_CLK_REGMAP_MUX_HW(_name, _parents, _ops, _flags, _ofs, _sft, _mask) \
++struct rtk_clk_regmap_mux _name = { \
++	.clkr.hw.init = CLK_HW_INIT_PARENTS_HW(#_name, _parents, _ops, _flags), \
++	.mux_ofs = _ofs, \
++	.shift = _sft, \
++	.mask = _mask, \
++}
++
++#define RTK_CLK_REGMAP_MUX_HW(_name, _parents, _flags, _ofs, _sft, _mask) \
++	__RTK_CLK_REGMAP_MUX_HW(_name, _parents, &rtk_clk_regmap_mux_ops, _flags, _ofs, \
++				_sft, _mask)
++
++static inline struct rtk_clk_regmap_mux *to_rtk_clk_regmap_mux(struct clk_hw *hw)
++{
++	struct rtk_clk_regmap *clkr = to_rtk_clk_regmap(hw);
++
++	return container_of(clkr, struct rtk_clk_regmap_mux, clkr);
++}
++
++extern const struct clk_ops rtk_clk_regmap_mux_ops;
++
++#endif /* __CLK_REALTEK_CLK_REGMAP_MUX_H */
 -- 
 2.43.0
 
