@@ -2,108 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E85606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E952606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:04:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zP+YsWp7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dYNy/duY;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CF0tiGZw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CkMH/Fwa;
+	dkim=pass (2048-bit key, unprotected) header.d=variscite.com header.i=@variscite.com header.a=rsa-sha256 header.s=selector2 header.b=K1ykieXs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Qy/pGK8CIk/A7d2YtnRr+44U/3KBmtOgtKtYOp+MMcY=; b=zP+YsWp7hpo+wny5YqGcnjWdd2
-	AsCW7UXIV8SlIGamzUsS4u4EbvFO7H0fS0KncYj5VnQp2/F5nZ9CN5f4FISkcnuycx4iwc+ybznui
-	rTwsR/pwf5euXadOk4KxAyYBPvCl1UeO8rVj/J/KB2EjQbMHC7BzOM8ywL4Nt55tt2+9t07A1vhv/
-	25gg1HC6GkdVos2X45KiKNigqGKMVVzamXJ72CFcPq2APvXB/yj6tQr2JkCiIZ2yIJE2AJpgAmL61
-	MP8pgB4gwnpIXHeg1O7oJBbdSABajTYpdpCipizWQUSyGVKUkNE2UGRRiH0pi2G9VYIlF0JX79xsZ
-	fsG/q1Kw==;
+	bh=gjtxwA7B3b9h3fmE40oZftL2QwTWP63Obl7X6qQAS8c=; b=CkMH/FwaBUl46AJbhvwhrmOz45
+	c/EvjfANKyttVspwhY99uk8yiVLhtlalPsRoAkiAs92JjS3H0a0Q6V1jvuiE3fZ1HAeMg/BJZ+N3Q
+	PshjcxGlGpeZL43RRCo2zOhGtr7C7MvGU5sd7XRXW+YXMOq8/KWR/H9u1Q4gVSNcKHBIUe6K9jjUL
+	bVKkIcj+xy4S/edoYwSM98t5rc/Cg1SHPWbi5EUQ/h0Rpb0hdBAgOmfWQv5w49KHV+Gj39V9z//IU
+	m8OID16yQyJtSRebtnY6l/L+bd+8nlOp/5wjuiki3hcgaOduyZDjLhiP8Sz0ARjqxsDDKCuQQKG6g
+	BBElLYoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNt-0000000EXWw-43GD;
-	Wed, 16 Dec 2026 17:01:46 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xdsQa-0000000EYIR-21ss;
+	Wed, 16 Dec 2026 17:04:32 +0000
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNr-0000000EXU8-3PsN
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 16 Dec 2026 17:01:43 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Type:Content-Transfer-Encoding
-	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=Qy/pGK8CIk/A7d2YtnRr+44U/3KBmtOgtKtYOp+MMcY=; b=dYNy/duYRDhgUGkx0UD88qvIH0
-	fsqrrgyNd5X1peadC4tisFdXvUZO/EGjEBtSE/YaM4TRWJjSsS51vosRhVpRGE5soUJlQCXaaoUGl
-	ZHQ4UbQ6J1kKLnVzKExl5ydNvqGOyg+c3c1C5l5yrEm9y0NCDKXkJP43MrYu/lMCY6OtcsoeFTydj
-	VAC0KTP30ea2v+iN2UKLLZA7bqzHLQlKbNtyMp5EM+PUzEggrQ6Q81RsmHspl0GqqMvi+tI2m3YCn
-	T0GDLx6z99mqXZA/m3soEjjhzoWf5MyfS5PudV0nGNiJS/GqEz7Ud3/GYHWVgmMtBRMX2hL7JujMK
-	olBRf7pg==;
-Received: from smtpout-02.galae.net ([185.246.84.56])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNm-00000006mVr-0Zj9
+	id 1xdsQX-0000000EYHg-3gJK
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 17:01:41 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 598811A1AE3;
-	Wed, 16 Dec 2026 17:01:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 21C0E60887;
-	Wed, 16 Dec 2026 17:01:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA925103C1F9F;
-	Wed, 16 Dec 2026 18:01:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797440493; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Qy/pGK8CIk/A7d2YtnRr+44U/3KBmtOgtKtYOp+MMcY=;
-	b=CF0tiGZwHWkUI9imjcoTJThMw/U1Asl6G/VEKLPB2s/bTIx5407HgD9oxM2P1UbWVUT/P8
-	LJekl/56u8CgKhAEtkTaSeshLXFjtBGe2I8LUTQf8K4+TrThVKNPDXS6X+Yx33W3xA6GZZ
-	oirsPkj+KZYkq9OyN+BDv1pk+d3bpMVvF/2gAzGCOmSryzAdQePtSoHVybQ2wFDrg6yOci
-	kV2OgvtNAGm3ouJrHWuOS+eZkwgS29WA7wGp/2aPbDEqMcx7s9MwcwbMXO1tS9JPsKO63F
-	agsi0LU1EcgaULHDWD3Li7V3n4OASrHMJXM1CBVF7UcCSAQe3X0a+Em9H1eJUQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org
-Subject: Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset handles only
- on success
-Date: Wed, 16 Dec 2026 18:01:19 +0100
-Message-ID: <q4AqVlWFShyPT7omRhD7xg@bootlin.com>
-In-Reply-To: <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
- <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
+	Wed, 16 Dec 2026 17:04:31 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JEVvbU3/LCDfw/TgPV6l6b8MvVo6wmKE/SKNzX3lVKn1yjfr4la4JlLmyKXgfrUIcOJOlZMWbRycXOWPgtoghkQbu3hguhncrr7EQGPX2paqOy25A123gZtCrDAfCQ0isZ9d2VmgtqgfwQptQ3TSoYCWZ/pKM2DZ06zYInf3+fUMtx/n7HbV7z5424pvMlSuGwGe7sD/IIiQZQkHT9/1ryzDEn5JCGkpS0GdI0wuxQGtMsPwERUmb5c0zqOJN4ej6HydnCsS6WH2n1PhxxH885Zy4KrHEXyTZqLF08MPtyOnh6vatQvzb6N1AG6ip4cmmlPxOvau27T93RbL2OLe6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gjtxwA7B3b9h3fmE40oZftL2QwTWP63Obl7X6qQAS8c=;
+ b=W0Jvbg5pFPTsXlVGcstpQXI7HQe63nuX85FQHkJUGUtiL3Fz1sQRanivpw2vain7txSnV6HlDZAiGDY/8Xg0+0vIxkhe9Lqr+DquPKxUqAq9WlZgvSrbI+D+cGpJF/0obHc/CQDkFEgZYzXVQZ8q8h+w5XY+OaA/JjXCMGj7oG0NZKE+twvUK5x0UId3qzQcnziKPKoG7HIz6rpaLVyw76HrX0eBnAVRUc4r6w1IkQVwr6LHSptDyRwlRmuPi1E4gZv4PbL/HkbAuSFzMRjbrcNrplkG4DLUfS1qh8MivKM4o4TmZFnKHs0kjiJco25jEfUpdr2OiUWtG1Yd+QLTYg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=variscite.com; dmarc=pass action=none
+ header.from=variscite.com; dkim=pass header.d=variscite.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=variscite.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gjtxwA7B3b9h3fmE40oZftL2QwTWP63Obl7X6qQAS8c=;
+ b=K1ykieXsTihkt74zQA3o3/27vGmogi/as5k3p5WgLTq1y3otATpOOkpSW+Ho4tS8pY0T1IGBK8XE65nTjp82rSAgGMc+t1ZFnP8Xm8eSTRa4ylZmfuFhXbMQ5YIYhd0UnLs2Co/t+EVG3fS56+swfS86CeqjwAyM6nLcRbhzaUoLCT7fbO2BYAa9iahBVtLA2I+ylm4X/j4lkiW/qdyzHLfH3lFY/0e5ba6PZ2iyu2lTr+RPJ5bNQzuamsYX+O1bO8Xc7DHwYpn9S5eohnOpx/++J1xMrDyOFsvOWZfj4koaU6kL71fWS2eux+V3ZfAT2H2KOmREZC+UEbwDryYx8w==
+Received: from AM6PR08MB5256.eurprd08.prod.outlook.com (2603:10a6:20b:e7::32)
+ by VE1PR08MB5824.eurprd08.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 17:04:19 +0000
+Received: from AM6PR08MB5256.eurprd08.prod.outlook.com
+ ([fe80::5caf:2af8:a051:9b55]) by AM6PR08MB5256.eurprd08.prod.outlook.com
+ ([fe80::5caf:2af8:a051:9b55%5]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 17:04:19 +0000
+From: Stefano Radaelli <stefano.r@variscite.com>
+To: Fabio Estevam <festevam@gmail.com>, "Peng Fan (OSS)"
+	<peng.fan@oss.nxp.com>
+CC: "Frank.Li@nxp.com" <Frank.Li@nxp.com>, "robh@kernel.org"
+	<robh@kernel.org>, "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+	"conor+dt@kernel.org" <conor+dt@kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select
+ as <1>
+Thread-Topic: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock
+ select as <1>
+Thread-Index: AQHdiYLt/COPcK+fukazTceuv5bRPrdZGCaAgANt6ACAADo4m4ADK0ry
+Date: Wed, 16 Dec 2026 17:04:18 +0000
+Message-ID: <AM6PR08MB52569F1E5C70324B3C67E9A7E95E2@AM6PR08MB5256.eurprd08.prod.outlook.com>
+References: <20261211151831.898287-1-festevam@gmail.com>
+ <20261212084842.1569261-1-peng.fan@oss.nxp.com>
+ <CAOMZO5Ae==w4TtAEfy97VfuH_p3=VXKO_sgrQCnzMzn1nO-0XQ@mail.gmail.com>
+ <AM6PR08MB52561FD638B0F554BBAE9260E9502@AM6PR08MB5256.eurprd08.prod.outlook.com>
+In-Reply-To: <AM6PR08MB52561FD638B0F554BBAE9260E9502@AM6PR08MB5256.eurprd08.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=variscite.com;
+x-ms-traffictypediagnostic: AM6PR08MB5256:EE_|VE1PR08MB5824:EE_
+x-ms-publictraffictype: Email
+client-request-id: 1297f395-b309-4624-b25c-4b49c6ed2cdc
+request-id: 6a7b187c-dd79-4ef3-e828-08df5b969f98
+x-ms-office365-filtering-correlation-id: 6a7b187c-dd79-4ef3-e828-08df5b969f98
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|38070700021|10067099003|261009223027099003|261021123027099003|261102123227099003|261021121427099003|261022075727099003|4143699003|56012099006;
+x-microsoft-antispam-message-info: 1LKPOfbo1ckoSSJFeyQeOxT0apVRpJzrY9XCpW6oYuWz/JDUnUPpfq0mladYJVAkl309I3uL6suRND+l7umHkbnPbbTNx59rm4hN12iYpq7oPPSp5wZnewsNoU3LvgX+SQXpiR7B90TNT/atBCqHWC8RuDIIQnm+gHaRH2YfDvCu3q4Hh5UKm8Sxn9/iPjixRq8GzG1HqhGdezRkwCmWCQbK1UWm9qLZVGLdGKjrOLKtg3J32XaTMKtNoKNcLGnLKoVIEpcAsra+PAFcVdfLnQKxVl3VMUTw+OOxll3QtwsJun345p54kf8DWdTjvhqwL4exFReBgb2wn7N40p7BiXF4iyB1rfPK/wQkzvaX1ZH56T+q0eYT5bQvksmwmSBsz3JQNcjz3My/rbZzvjKLKVc1BHByNCxB+riRbeRl8y2hRSO2ogFtQtKIEIL5W4RhQNTzpArp6aILyP16qSFnVpiaerTRv6iVD9kCuA918/JVaPkpTv6OtT4TiD98bdMRZjBiqu0ZttAQ8fDwNeu7taeweBV7zrRFSQJvRUw/RuaOGl4ZzlbJQdYNyBtp5j0AkeOWH76ZcRE2WHXGiux2U9JbB9BRqB7aQt9I8/f37+ob5zoyAZaZ78F3oLU3+zatnrJ4vdPFIDqCysCkf7ZzZybZCz8eG9HosNcugfN0RjM=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261009223027099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022075727099003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?Windows-1252?Q?ebLC4qdwJ6FkHp23AIuYaY22wxm2WX4h1+FrQGdkQt38dJ1qv3LBLMC4?=
+ =?Windows-1252?Q?Q0COwdEouNv74Pvf7fLyzSx4/9wH5j1ILy3+zpoTT/TOi5AWtBj8XpSH?=
+ =?Windows-1252?Q?/LGnnwkPV7N5PA7CFmzYCZ5yIB4oWk2qbsEWn2RSUVIXN8YbBaV5zRr7?=
+ =?Windows-1252?Q?g3bVMOPnSoY0nVCdkLbTFgmGunph9IgVSlmnXRg7Jm7rLLAu5pE0zagZ?=
+ =?Windows-1252?Q?OTDnvD95+iQZ7FZcbCgbb2StHpLvpG429QPmJAu+JuZLxDkZdF32urAg?=
+ =?Windows-1252?Q?KhpxIFr3PWU64p1BXxMRwCq3cAO0qo+zk6rGshzzuguWdO7NBXdJv0kT?=
+ =?Windows-1252?Q?2bqlvNkIwyBTQfj8aNkWjKhAnGBK/q2tg+pT+KmXewlPqgduG6Hl3AiT?=
+ =?Windows-1252?Q?hJMAwoka4AaYy/0WxNY5L3mgVGOg2/80ETtaAyikP3CcoNLH/4fzepGK?=
+ =?Windows-1252?Q?wE17t9HHASdkBW2X5oStsxFCh3YTsWubEN2CVpwitXN9jNIkfRaTu/zs?=
+ =?Windows-1252?Q?6OPxAEyE5lYdua8pzCNFMutHd7RybXcrPLk84FwLpXwVtS09mnhCRs63?=
+ =?Windows-1252?Q?NP+w67kKYvpQ/FGxq8Dm2lv+Gc8b+kXjGKaTYmieHgjwQLHc+NDfrhYr?=
+ =?Windows-1252?Q?2zyBayPYVCM14V9riaaVu9xbVXPE0R0YalqGlVg+5QBMIUjfpOHxtvuo?=
+ =?Windows-1252?Q?YHrywXw41Knv8Kq5k5opUrtKGSquxQaAgX6NBtZKaFz7d5v9L7FcMRuf?=
+ =?Windows-1252?Q?KydvK4r9/pakzbCHrKVAxrYQNnl24UEBxWx/PlNAStn258coYwZ2N5WK?=
+ =?Windows-1252?Q?kXp4Cl33OBDeTzOO5tXsjYa0Ynsj8Jr0OGqJhX8XjITXzm1VkoUuMFts?=
+ =?Windows-1252?Q?gUs2e2EU6Px88jO23dZnDQTHyNFcmi/WovHIG4zTp77MpLoZXyQLtwfP?=
+ =?Windows-1252?Q?jxI329iOCCxV+3nAtkn4UfZvMZR2DUntBKsofczdarI5UaQbAmGLMLgk?=
+ =?Windows-1252?Q?wWO79FzoXSDdsuAWH/A2FmKYMFV7cAD/sPtWPkM4knITTBDKfeFZhrWi?=
+ =?Windows-1252?Q?nmHfESQmL9wPTeO3/76h03q5Z8321E49+7Oa/7GdvDzneyZI3X909KtX?=
+ =?Windows-1252?Q?OY+7qgx+oV2VpYlyTBaT8ZOt28FOpYTc/D+SuxieQxdDnUbW/mG6XpxC?=
+ =?Windows-1252?Q?K6L6jH5+XFd0P10j9PpfXc2BZDc0REwQtEdat2qbmNmcSO/JD7tPFZuZ?=
+ =?Windows-1252?Q?25hFct7f1On9C/HeiQPSl1It63nhEW4ovMe19u0YAW9MRyfgiKg6hCHD?=
+ =?Windows-1252?Q?4KUESjCHxEdd8OU1jNYBOK3YbK5VluhHPSA6EQ2GehOiFoYypE8Vb2wk?=
+ =?Windows-1252?Q?OrbAlIv3iqgoCUZ/u07jLw2vJm2O5DgihGE0BbaFeEAOJ2FQTAN/e41y?=
+ =?Windows-1252?Q?VNfgZZyzoH78OUa+aG7JrW66m7iJXJ09+Vm9UPSuZOS9U8YcGF0b7krA?=
+ =?Windows-1252?Q?wI54KR3SBQe5Cmmjf6fO3csCicBKKut5tTwXslZa3KV3kR1LLvE2v3Jb?=
+ =?Windows-1252?Q?7QrbiAovSdBhez4b92G9bJJkiqJf5jv/11ZeWHslVsPHiZawKKp9foCU?=
+ =?Windows-1252?Q?zb/25BSyeIY8ETNiG1EP3iQYAhZmEsHFp6tEHCzrbaB5BQLKqE99EqB8?=
+ =?Windows-1252?Q?gDGz9tI1BKB/paeIBYLg8mS5y/NmJTdY3TEu6sj1Kw7JJ9Rxg5Z1mjJm?=
+ =?Windows-1252?Q?2NASrBB272PXEGi7Ny/ytHYN0eeZ88yHRecQPfRyRxPQW0bd07t9Qnnm?=
+ =?Windows-1252?Q?MxLR6ijRJheotnD5Jx3zZTte8BJGw3HJoUkDayWMvEziBf/m4OC+gsAV?=
+ =?Windows-1252?Q?xJfll3NZkGXLGQ=3D=3D?=
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+X-OriginatorOrg: variscite.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR08MB5256.eurprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a7b187c-dd79-4ef3-e828-08df5b969f98
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 17:04:18.9859
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 399ae6ac-38f4-4ef0-94a8-440b0ad581de
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: MRIR1dTTypYYcw+z63bXMTOjRSqMOJqgGfX2Lw3qgKeG0p7/tMdV6QvsbepxrohZsQOCGRf+ExrcMWgAUEUbUQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR08MB5824
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_170138_044587_2C6B2FCC 
-X-CRM114-Status: GOOD (  25.73  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261216_090429_927637_D34279FC 
+X-CRM114-Status: UNSURE (   7.01  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,91 +151,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 at 5:39=E2=80=AFPM, Philipp Zabel wrote:
-> On Do, 2026-12-10 at 16:33 +0100, Benjamin Robin wrote:
-> > On Thursday, December 10, 2026 at 4:20=E2=80=AFPM, Philipp Zabel wrote:
-> > > On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
-> > > > Retrieve clock and reset handles into local variables in tp_of_get_=
-clk()
-> > > > and tp_of_get_reset(), and store them in tp_data only after a succe=
-ssful
-> > > > lookup. A failed lookup then leaves the corresponding zero-initiali=
-zed
-> > > > field NULL instead of storing an error pointer, simplifying subsequ=
-ent
-> > > > error handling.
-> > > >=20
-> > > > No functional change intended.
-> > > >=20
-> > > > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > > > ---
-> > > >  drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++--=
-=2D-----------
-> > > >  1 file changed, 23 insertions(+), 19 deletions(-)
-> > > >=20
-> > > > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/ph=
-y/cadence/phy-cadence-torrent.c
-> > > > index 05ebed86c5db..62fc47e15de7 100644
-> > > > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > > > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > > > @@ -2422,38 +2422,42 @@ static int tp_clk_register(struct tp_data *=
-tp_data)
-> > > >  static int tp_of_get_reset(struct tp_data *tp_data)
-> > > >  {
-> > > >  	struct device *dev =3D tp_data->dev;
-> > > > +	struct reset_control *rst;
-> > > > =20
-> > > > -	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(de=
-v, 0);
-> > > > -	if (IS_ERR(tp_data->phy_rst)) {
-> > > > -		dev_err(dev, "%s: failed to get reset\n",
-> > > > -			dev->of_node->full_name);
-> > > > -		return PTR_ERR(tp_data->phy_rst);
-> > > > +	rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
-> > >=20
-> > > Is there a reason this reset control is not requested by its name
-> > > "torrent_reset"?
-> >=20
-> > Hello, yes, it is simply for compatibility reasons. In most device
-> > trees, the reset has no name since it is the only reset. Only the device
-> > trees with "torrent_reset" and "torrent_apb" resets have names specifie=
-d.
->=20
-> Makes sense, thanks. Could you replace this with:
->=20
-> 	rst =3D devm_reset_control_get_exclusive(dev, NULL);
->=20
-> ? It maps to the same call:
->=20
-> 	__devm_reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE);
->=20
-> I'd like to remove the _by_index() API once all users are moved away
-> from it.
-
-I may have spoken too soon: I was convinced that `reset-names` was
-optional in the past.
-
-In v5.10, commit 4feac940ec14 ("dt-bindings: phy: cdns,torrent-phy: add
-reset-names") made reset-names a required property, and every Torrent PHY
-node in the upstream device trees, all added after this commit, declares
-the "torrent_reset" reset.
-
-So I will get the reset by name in v4 since it is cleaner and it is not
-going to break any user.
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+Hi Peng, Hi Fabio,=0A=
+=0A=
+> Sorry for the delayed reply. I=92m checking with our hardware team to=0A=
+> confirm how the PHY reference clock is wired on both ENET1 and ENET2.=0A=
+> I=92ll follow up here as soon as I have an update.=0A=
+=0A=
+We have completed our hardware tests and I can confirm that both PHYs=0A=
+receive a 50 MHz reference clock from the SoC.=0A=
+=0A=
+We removed the micrel,rmii-reference-clock-select-25-mhz property and=0A=
+the 25 MHz fixed clock, using the corresponding SoC reference clocks=0A=
+instead. Both Ethernet interfaces worked correctly at 100 Mbps full=0A=
+duplex.=0A=
+=0A=
+We are about to submit v7 of our series extending Variscite i.MX6UL=0A=
+support [1] and will include these changes as well. Feel free to drop=0A=
+this patch in favor of the upcoming series.=0A=
+=0A=
+Thanks for pointing this out!=0A=
+=0A=
+[1] https://patchwork.kernel.org/project/imx/list/?series=3D1234801=0A=
+=0A=
+Best regards,=0A=
+Stefano=
 
