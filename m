@@ -2,73 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB8460A5BE5
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 20:21:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA09606A6A3
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 20:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=phVq+Ivh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kg7lfPio
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WmvAVIsf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=An0HWNJk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=erRHes+66jjt9/D6pJkRaQo6JcJ67yt9uS6AJv/2y/k=; b=phVq+Ivho45QWPMIYvJAwqHYoZ
-	vbLsVeG99X9ETYIsgo8EZ8cj42LHIKznHAHgUjZRyeTbZ+Mg484CGXkIckgi1vzxyDkRS74MzC43k
-	AAik/ohKs6O5FKELXPBAZnm2oYnTMnsQXQO07dyhvzvyNEbBS8QTiCxZJpfrHgdQzf1vX9JXYbbe2
-	c9e87OIKh6YQggT6f3ypw4W3oeFL3+tRY52nw4C2PcAkHzIFU0xs/DERUgNZY7eMwLFYRb1FHOrJm
-	Q/ukG4EzdN4eV73WyLe8iDJpIDtJT+LY18IW6Qmbe1Q+dYyYx9W4XYpQiE8BqoLZa6jlc/8hoYqIS
-	DwcZeIAQ==;
+	bh=EG1jXRW0TWRYzEwDg6KOBfsPXlZujbND/jqxPhpHTkQ=; b=WmvAVIsfcAv3a1qS+bQDjIFrlP
+	n/gNadQhMyK+fey7V9IBcXfoK7Iz7gAVIzh+GcgSj1k9RBs1R6svt+Oe2AU9xMUKWrGwx43dqjXqu
+	+3kjWcRYYw3YASmJxYY918mTaplZT+Y7Zcre11xmfdhT3PFgZN05PNI7QVx4zaVKAXXCNwS+bV1k6
+	F8lx3HvF5cTOcDuDFDn9QjfAiq9q7se1UlOlqUYU72Idvnw2rXpjHBsRq85KbSIYEHcL2IeYOHZWq
+	XnEoAEqueojr4zIOtgKkNq92c7rf+lwM3lePQkXCxwDwq8Mt6WE5668Poa3U2VgCoYHt0Bw9Ut9c7
+	zfy98lcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdvUo-0000000F4Zq-0VFC;
-	Wed, 16 Dec 2026 20:21:06 +0000
+	id 1xdvf6-0000000F6BL-2r4h;
+	Wed, 16 Dec 2026 20:31:44 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdvUn-0000000F4ZY-0L0f
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 20:21:05 +0000
+	id 1xdvev-0000000F69V-0UNO;
+	Wed, 16 Dec 2026 20:31:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 88DE743FD7;
-	Wed, 16 Dec 2026 20:21:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78E131F01809;
-	Wed, 16 Dec 2026 20:20:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C68E446A0E;
+	Wed, 16 Dec 2026 20:31:32 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797453092;
+	b=aJ6qTtEut0Fa9LT1Msr1oIfvgNRNmPWN+icsmoR5NF7iRLwdu8MBszJNHpQ4/FaIng07
+	 g5THzFMVbOwZ62L4bZ+iP2BVLo7YK2yVvcO9X2zwZq0qmK8IzBtRtSPaaND1TOPWN+4NQ
+	 cD9vMlpZpL8aqZa+R4wcYIoyAp8J3KJ2eNmB6+4khOyEPK044t5SC9JQMRVGhuY3pGU4e
+	 jHT8YMdLliXlfFgFX79GkgKJWX8NbpZoBfo+BMU50ZIDDSzxtdsXcE9YckEP4Oh7f0trN
+	 eloOgwFCBze2DHZRvgyDcKUPowH7iN+a3kb+8GqlFIX9zR9yqHPyOsLBN/PPaWBX40w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797453092;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EG1jXRW0TWRYzEwDg6KOBfsPXlZujbND/jqxPhpHTkQ=;
+	b=1XI3Lja+LJpXYW8viKNyjnrZNBYMjjo/kNJd2XeI+3bC0ca9T4TrsXFTJcxZ1x8NYpIA
+	 E9vfQLjKS1lr85xrzQTHp5d7N+yC0r/T5DJw31QkyfAJDMMK4r14Pk0hDjBCJ/DWrvo/2
+	 see/7gE40ua9jatjqkYaCKsCzhNiavDrGlilnxL7qyX0pJY/ujT8xnd0DLzYxfQoj383t
+	 3zpIzOt7H/qQEM9xsvviY5N67sQsXmvdDlneGs9viu+GG5lp6VBy1tmKD/CexzlB7r1G9
+	 og4N5vbC5yDn9XJuQ0MEQpXXoR7ENn7FbsXd2E+PLcqHADxotVR0/dZEejp9+EzHb0A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 281BA1F01567;
+	Wed, 16 Dec 2026 20:31:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452464;
-	bh=erRHes+66jjt9/D6pJkRaQo6JcJ67yt9uS6AJv/2y/k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kg7lfPioN7J6tcUeDpk5akgPhSvOxRYfHEGIehQBkdX5RLMQmOFjQmAIyxDqT8mm1
-	 nt581t4WhUoidpF276gX12GwytVRl6YFqSjKMl8tYJY+fFR2AQL1KsC+S/Vb3G0su5
-	 mEQYbawFBSZOPqlbEDVChNZzBSP4NvWRDAlIluVGPfMdosAFUiHD5TZLZZYqqJJGCb
-	 1Mu/Nvri/PzewNhnCEXNoT890LlOFny/eMu9HVGyLISnBc3Lzs3UunA22Rz+MeMT84
-	 YvIzWPm5vwGAbwEZDNathGGoozPuD8mTOT1v635tUHgtT1NX7X/mOC5hNJZjPEd0Pk
-	 J+hnL82P6PiIA==
-Date: Wed, 16 Dec 2026 12:20:51 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, x86@kernel.org,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Message-ID: <20261216202051.GG2008@quark>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
- <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+	s=k20260515; t=1797453092;
+	bh=EG1jXRW0TWRYzEwDg6KOBfsPXlZujbND/jqxPhpHTkQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=An0HWNJkXryVAlisr29lXmNOr/HB/x/vWiYx1y0GYjE637J/ddO3UF9ctxu8GzJTw
+	 /e5UzwvyXcWGpCACe5uNQP9GM8LQwiD4UVjw2aGCvVvZhjy9pNNz2bCamGstDQJimH
+	 urQ89qjr74ihsngRVb30Cn0jAyn2A/mEMxY2/LwuWtVJCHFAJ0DatMSbflKXREmojL
+	 RCrsRRWUW8EHsjRQrQk2kr0ib1H/9OjFIwhdceBbAfa26EbLV7IqUQpTxg2EvHNq67
+	 dZEF3Q6OiPt34amYtc1XzBRr/jwCxmZTkgGOlV4+jMdLe5KVtMzlN9bmeAlxuP/dIi
+	 ARlg1jOj4QsZg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A71B6548DF;
+	Wed, 16 Dec 2026 20:31:31 +0000 (UTC)
+From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 22:31:12 +0200
+Subject: [PATCH 1/3] dt-bindings: mfd: mediatek,mt8195-scpsys: add mt6768
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-6768-pd-v1-1-290fc3556bfb@protonmail.com>
+References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
+In-Reply-To: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Matthias Brugger <mbrugger@suse.com>, 
+ linux-pm@vger.kernel.org, Roman Vivchar <rva333@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797453089; l=789;
+ i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
+ bh=VNUXTb2zQQpa31fAV80eMHUGXyHl7Yek5FfsOQ36Rc4=;
+ b=viPZbvfZEiXpu9daNvyfvsMEkUZWK2CpJsPxBLCqFxVxwCQtinJb4vNJvtj3DattrriGqt0NM
+ JTBnTC9z9YmDjnhBwM5bzHC9G9MKyuz5Ex//6w+fSQOgua8O8XHiqrF
+X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
+ pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
+X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
+ auth_id=777
+X-Original-From: Roman Vivchar <rva333@protonmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,50 +112,40 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: rva333@protonmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
-> I agree with the patch in principle but this justification is bogus.
-> 
-> The data object in question is 64-byte aligned, so it never shares an
-> I-cache line with actual code.
-> 
-> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
-> that mark code and data regions in executable sections. Teaching
-> objtool to parse those seems like a more future proof approach here,
-> rather than tweaking the code to placate the tool (which is something
-> we should really stop doing imho).
-> 
-> However, I do agree that explicitly putting data in a code section
-> like this driver does is something that should be avoided, for the
-> mere reason that it does not *need* to be there (and who knows
-> which instructions those SHA constants disassemble to).
-> 
-> As Will points out, touching the perlasm we incorporate from
-> OpenSSL/Cryptogams is best avoided in general, but there is prior
-> art for tweaks such as this one, so I don't think that is a
-> showstopper here.
-> 
-> Given that this code is incorporated into the same module that
-> carries the generic fallback (since the SHA-2 instructions are
-> optional in the architecture), we might just as well replace
-> those references with sha256_K[]/sha512_K[] (assuming Eric is on
-> board with that) and move the #ifndef __KERNEL__ to the module's
-> own tables are omitted from the build.
+From: Roman Vivchar <rva333@protonmail.com>
 
-Yes, using the already-existing rodata copies of the same table in the C
-code (sha256_K and sha512_K) would be ideal.  When I looked into it a
-while ago there were some issues with assembly code requiring alignment
-or padding that the C code didn't, but that could be added
-unconditionally.  The tables would have to be made global symbols rather
-than static.  I vaguely remember there being another problem too.
-Regardless, it should be possible.
+Add a compatible string for the mt6768 SoC.
 
-- Eric
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+---
+ Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
+index 9f073d0c28ef..1b0305feaa76 100644
+--- a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
++++ b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
+@@ -19,6 +19,7 @@ properties:
+   compatible:
+     items:
+       - enum:
++          - mediatek,mt6768-scpsys
+           - mediatek,mt6795-scpsys
+           - mediatek,mt6893-scpsys
+           - mediatek,mt8167-scpsys
+
+-- 
+2.56.1
+
+
 
