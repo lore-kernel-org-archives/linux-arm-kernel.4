@@ -2,71 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F0B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 13:53:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7153E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 13:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MobbZVhC;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ob9zgIxh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QDMs/Url;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=apjvxxa7ezaqrdovlitdynzwfa.protonmail2 header.b=ATSSdsg8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=r4GrW6xbJiwqa+xBUUDCyIcsiqMxMmdS2WAGfySaois=; b=MobbZVhCqpEWdFZsCACVr3sqEd
-	Iae4yIadRFbp1oWYUUiHSAqp4yBE0UG92AWCFEjEiUMqdsBNWDbHz61myZcUGIFqUfOwqjE9zmwOz
-	omV/NYFxfIg5d+sefHs6gVZQITneHEWWki4Jxd3Tp6OGlhLyDO6t7ECpflsifPvXcVf6QpGLnZKhm
-	6C+Cja13/yF6OYWSjmy6Nt73ONIsz0bBf5kBJAWWrlnEOMKIEt2zWJiigM6bAZaZSlqG8iAKRjDNG
-	d15Y+IhYg8zDwWL4r3gbe9383Nv3W0VtQgKima/mu7XKCWCdqwIkAF4vDmQNc3UyXHK86jc32CPoY
-	klwy6dxg==;
+	bh=9LiowJYF4/tIsMpf5h3g957rxIoL0BtGrXtMnTm5X90=; b=QDMs/UrlbdVzoJ+4z08VYR5udn
+	Ov0wJoQRE06emgO0Jt/ZcZHrp7mj4nAZxlTCdl/LqVvbImKVdj3JC99u4o+UeixE1zXIGZ82nBCdX
+	AUoHdw7xroVX/MOuLeOgkyJ5by/UYR+eJLwCJDDsoLQpDjaN3sgMge6PjHBfSj/xAJN2CIVqlFoGd
+	Hd6KXZt4+GgrFUGRWJ/TXC6m7SDEk+woxwRWk9vCJMj4EWfKHZCUtgFKQeEr6D+PrfY5V4J8rNZtj
+	vGv59DdwRF19T1CdCKLu/gmXd5cIp9zbt2NTXzMXgO26MsAP4T0Vox/RQV8tB41vopdG2bzFseEh4
+	LZdNEULw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpRV-0000000Dve1-0Ul3;
-	Wed, 16 Dec 2026 13:53:17 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpRO-0000000Dvc9-17ae
+	id 1xdpSr-0000000Dvsk-1x1l;
+	Wed, 16 Dec 2026 13:54:41 +0000
+Received: from mail-10697.protonmail.ch ([79.135.106.97])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdpSn-0000000Dvrc-3cwQ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 13:53:13 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6BB51476
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 05:53:05 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 57C783F632
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 05:53:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797429188; bh=IIzersbEzNd94Uv738S4hwlX/1GhYSnLrwGjQy8cepk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ob9zgIxhqH0H6tjT4y5TELtCngvxAsRlrad5gnbMefx+HkcQ30i5az+BK4edHkbXl
-	 r0L5YUWAZPuoJxo8YVJ5m/tJmRVDtewTBoVdocTKkZKBINBbppC2/goPjfdxdYeqjx
-	 ML591SnPe4xSHsmpRzk9yqbKhiXZx/zMKwM3KHxs=
-Date: Wed, 16 Dec 2026 13:52:48 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v5 1/5] drm/panthor: Add optional external reset support
-Message-ID: <ayKXsKwgLwrOk8U9@e142607>
-References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
- <20261216123226.1848422-2-cunyuan.liu@cixtech.com>
+	Wed, 16 Dec 2026 13:54:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=apjvxxa7ezaqrdovlitdynzwfa.protonmail2; t=1797429275;
+	x=1797688475; bh=9LiowJYF4/tIsMpf5h3g957rxIoL0BtGrXtMnTm5X90=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ATSSdsg8Wj2qJKj4rBokbiTePrO/WI04BO/D9nC8k5KzXtHMNj9lYXk22HoxhNWCh
+	 Fs0CSen4HlP3Ak6K6fXctBBwA0OD1hw7WJjTumC3ZcMxfQv6buq1Om/MVAU/vDgpSs
+	 CBa7a/TuGeLBFQOHvz5zpdeOptEjOmUJ4PSluXobJltYM8+hsU+rt/CsOWKgUFzLUP
+	 6UAchy7ma5RfG8U1iJnus8e/pEYXPSglmRa6qyAueyoC1o7hpM9Z196Kk1Yc8e7qI5
+	 eIpJ46AKf13dXv3g8rDGlMsaP5965XKQkk2cB1FneKLgqpst0ZalHdXKm8OuylxtjR
+	 qgAfAC1029yIA==
+Date: Wed, 16 Dec 2026 13:54:25 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>
+From: Minwoo Choi <binast.c@proton.me>
+Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: [PATCH] ASoC: mediatek: mt8195: Release legacy codec node references
+Message-ID: <do51ynm5yYBKv4mcvTDlUX5I--tlxWLc2YU_y7i8VharMpCjqYl1Y6YzXWp-Xlo-vhMxnQYTL3DePkJsOTbCxDvQmPW9Mai5Gfs6nLX-0q4=@proton.me>
+Feedback-ID: 240701770:user:proton
+X-Pm-Message-ID: 30f6bcf04dffbae6794f8723da7851db41934f75
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216123226.1848422-2-cunyuan.liu@cixtech.com>
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_055310_959563_4EB77C22 
-X-CRM114-Status: GOOD (  20.70  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261216_055438_064051_D39555EF 
+X-CRM114-Status: UNSURE (   9.40  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,102 +70,98 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 08:32:22PM +0800, Cunyuan Liu wrote:
-> The GPU on CIX Sky1 needs an external reset before the driver accesses
-> the hardware. Without this reset, the GPU hardware cannot be accessed
-> correctly.
-> 
-> Acquire an optional exclusive reset for all platforms and apply it after
-> enabling the clocks on resume. Platforms without a reset keep working
-> through the reset framework NULL handling.
-> 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+The legacy MT8195 sound card probe obtains codec, DP, and HDMI OF nodes
+but never drops their references. Keep the references while the DAI
+links can be used for a deferred card bind, then release them after
+the device-managed card is unregistered.
 
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Register one device-managed cleanup action for the three nodes. This
+also releases them if card registration fails.
 
-Best regards,
-Liviu
+An x86_64 QEMU KUnit test ran the legacy probe with synthetic nodes.
+Each node's put count changed from zero to one at devres cleanup.
 
-> ---
->  drivers/gpu/drm/panthor/panthor_device.c | 11 +++++++++++
->  drivers/gpu/drm/panthor/panthor_device.h |  5 +++++
->  2 files changed, 16 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/panthor/panthor_device.c
-> index 9687c59de350..3ae0acf95af0 100644
-> --- a/drivers/gpu/drm/panthor/panthor_device.c
-> +++ b/drivers/gpu/drm/panthor/panthor_device.c
-> @@ -229,6 +229,11 @@ int panthor_device_init(struct panthor_device *ptdev)
->  		return ret;
->  	}
->  
-> +	ptdev->reset_control = devm_reset_control_get_optional_exclusive(ptdev->base.dev, NULL);
-> +	if (IS_ERR(ptdev->reset_control))
-> +		return dev_err_probe(ptdev->base.dev, PTR_ERR(ptdev->reset_control),
-> +				     "Failed to get GPU reset\n");
-> +
->  	ret = panthor_devfreq_init(ptdev);
->  	if (ret)
->  		return ret;
-> @@ -511,6 +516,10 @@ int panthor_device_resume(struct device *dev)
->  	if (ret)
->  		goto err_disable_stacks_clk;
->  
-> +	ret = reset_control_reset(ptdev->reset_control);
-> +	if (ret)
-> +		goto err_disable_coregroup_clk;
-> +
->  	panthor_devfreq_resume(ptdev);
->  
->  	if (panthor_device_is_initialized(ptdev) &&
-> @@ -553,6 +562,8 @@ int panthor_device_resume(struct device *dev)
->  
->  err_suspend_devfreq:
->  	panthor_devfreq_suspend(ptdev);
-> +
-> +err_disable_coregroup_clk:
->  	clk_disable_unprepare(ptdev->clks.coregroup);
->  
->  err_disable_stacks_clk:
-> diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
-> index 31f9341b5aed..562606be9093 100644
-> --- a/drivers/gpu/drm/panthor/panthor_device.h
-> +++ b/drivers/gpu/drm/panthor/panthor_device.h
-> @@ -21,6 +21,8 @@
->  
->  #include "panthor_device_io.h"
->  
-> +struct reset_control;
-> +
->  struct panthor_csf;
->  struct panthor_csf_ctx;
->  struct panthor_device;
-> @@ -169,6 +171,9 @@ struct panthor_device {
->  	/** @soc_data: Optional SoC data. */
->  	const struct panthor_soc_data *soc_data;
->  
-> +	/** @reset_control: Optional external GPU reset. */
-> +	struct reset_control *reset_control;
-> +
->  	/** @phys_addr: Physical address of the iomem region. */
->  	phys_addr_t phys_addr;
->  
-> -- 
-> 2.53.0
-> 
+OpenAI Codex assisted with source analysis, code and commit-message
+drafting, and KUnit test preparation. KUnit was run in QEMU.
 
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+Fixes: 6718e1ed93cc ("ASoC: mediatek: mt8195: Migrate to mtk_soundcard_comm=
+on_probe")
+
+Signed-off-by: Minwoo Choi <binast.c@proton.me>
+---
+ sound/soc/mediatek/mt8195/mt8195-mt6359.c | 26 ++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/sound/soc/mediatek/mt8195/mt8195-mt6359.c b/sound/soc/mediatek=
+/mt8195/mt8195-mt6359.c
+index 0040787df22fd98894c5e4f1ecddfd291ddcb1a1..90ed77a95b8d411ecdbf60aa765=
+b2dda8e1bbc6d 100644
+--- a/sound/soc/mediatek/mt8195/mt8195-mt6359.c
++++ b/sound/soc/mediatek/mt8195/mt8195-mt6359.c
+@@ -1272,16 +1272,36 @@ static int mt8195_dai_link_fixup(struct snd_soc_pcm=
+_runtime *rtd,
+ =09return ret;
+ }
+=20
++struct mt8195_legacy_node_refs {
++=09struct device_node *codec;
++=09struct device_node *dp;
++=09struct device_node *hdmi;
++};
++
++static void mt8195_legacy_put_nodes(void *data)
++{
++=09struct mt8195_legacy_node_refs *refs =3D data;
++
++=09of_node_put(refs->codec);
++=09of_node_put(refs->dp);
++=09of_node_put(refs->hdmi);
++}
++
+ static int mt8195_mt6359_legacy_probe(struct mtk_soc_card_data *soc_card_d=
+ata)
+ {
+ =09struct mtk_platform_card_data *card_data =3D soc_card_data->card_data;
+ =09struct snd_soc_card *card =3D card_data->card;
++=09struct mt8195_legacy_node_refs *refs;
+ =09struct device_node *codec_node, *dp_node, *hdmi_node;
+ =09struct snd_soc_dai_link *dai_link;
+ =09struct device *dev =3D card->dev;
+ =09bool is5682s, init6359 =3D false;
+ =09int i;
+=20
++=09refs =3D devm_kzalloc(dev, sizeof(*refs), GFP_KERNEL);
++=09if (!refs)
++=09=09return -ENOMEM;
++
+ =09if (strstr(card->name, "_5682s")) {
+ =09=09codec_node =3D of_find_compatible_node(NULL, NULL, "realtek,rt5682s"=
+);
+ =09=09is5682s =3D true;
+@@ -1369,7 +1389,11 @@ static int mt8195_mt6359_legacy_probe(struct mtk_soc=
+_card_data *soc_card_data)
+ =09=09}
+ =09}
+=20
+-=09return 0;
++=09refs->codec =3D codec_node;
++=09refs->dp =3D dp_node;
++=09refs->hdmi =3D hdmi_node;
++
++=09return devm_add_action_or_reset(dev, mt8195_legacy_put_nodes, refs);
+ }
+=20
+ static int mt8195_mt6359_soc_card_probe(struct mtk_soc_card_data *soc_card=
+_data, bool legacy)
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+--=20
+2.54.0 (Apple Git-157)
+
+
 
