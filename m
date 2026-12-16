@@ -2,89 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40AB606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 00:16:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE32606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 00:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HXoZJp9F;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GPoNAuEU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k1Mch8fx;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HTxLUwPn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:In-Reply-To:References:Message-Id:MIME-Version:Subject:
 	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qgORKOu3stJUB5O9+Kr1DbJL/FKTbt23O6j7hO/gEa4=; b=HXoZJp9FSK2K7k
-	lmnpBZsX2a569sRigTZcOfk9NpUhhWYrJJpzL7gBvB2YLIrtnYBK/Yu50PQihImtWjLmu13wDoMFr
-	e3gUd/vlw7wX5JXMRXtFjruoCD3xVVGEhHwk8gwTPbK6xsctoh49VUJ+yCwy+jNN0ZPO5Fmf7G5e6
-	+wr4hrQqdu3mCKp4L/sEP0qKFBojIhUnOdYHv6jcJcW4eKg3DAHUGsdRHdhfKiJ7kQHiEgUr5dOFc
-	1J6xbUWXp0lTxzDQe0MbLvPYKJpsx+sAOAhpgycA80ErpUewyWAJZyHMex28FzOiDcaDchWNa9qOJ
-	SciAE0QN4UNahi01Rkvw==;
+	List-Owner; bh=WyPBH39w6RN6jYOX4cg5sNV99GF9zvlSPyViJFleuJA=; b=k1Mch8fx9I44r9
+	5pFQqUpVlTj9qD6HGu97qAYX97DHt1jR2fbN7HDOnfvHrBIspEEggeIx1vgoQS2sLhq99OZWFCR2E
+	KjXh+i5RnUJQHqFZMalE0qpLpXaDuOLkM6MikeEFcC89bhxHK5j+thGYiM1TpbP1zhiY9M8ruswvZ
+	bwA+lUYvytHXKqibWoiVnJvDWBvImBC7pd83JPPULWskUb9R9HEgegoyNfbgUVSj2GitK8vw4aTR8
+	m6UeT3BTVH5ucsq061unsJRbf7QOTkRpu/mmZ4ZVGYV34JACeHWOgIlsenPTIcVn2LNf9evuGTE9X
+	6k7/NmVuoLX1DK9QTimQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdchM-0000000Bv05-3GSF;
-	Wed, 16 Dec 2026 00:16:48 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+	id 1xdchY-0000000BvDi-32tD;
+	Wed, 16 Dec 2026 00:17:00 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdchF-0000000BuvB-2Q5G
+	id 1xdchI-0000000Buxb-3dE1
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 00:16:43 +0000
+	Wed, 16 Dec 2026 00:16:46 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797380200;
+	s=mimecast20190719; t=1797380204;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qgORKOu3stJUB5O9+Kr1DbJL/FKTbt23O6j7hO/gEa4=;
-	b=GPoNAuEU0N7xKcwFPd9nGmDmXcOFYdfZ1wy2ePxix7qd51EaahJCGG37EKFUs+BdFMW9NW
-	E7nqCASSkehzapk/QvFHAx2iPlXG77WcB6hk1YoHddAmTOj01MzREgTXfdZS0eCq2QXRVo
-	Kbk5R19+XkE0hgRKEq+0coc5D5EmAQc=
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=WyPBH39w6RN6jYOX4cg5sNV99GF9zvlSPyViJFleuJA=;
+	b=HTxLUwPnpeamLttBQ/13LbwoDkrIq1971Wu7dRaxKFlxeOnEb7intdQVPHrf5rbl3fabBK
+	7M8BDz47zAbNNE78bMB4KuEwt4602LnYxKrSiXDRs4/+mSpXkrghsh1QZ/nrPnbXY+iNrs
+	vd0+jyzeClM+uDDcnGbBaGvporNQlKc=
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-695-0ejNBMzONkSl6A52n3SQqA-1; Wed, 16 Dec 2026 00:16:39 +0000
-X-MC-Unique: 0ejNBMzONkSl6A52n3SQqA-1
-X-Mimecast-MFC-AGG-ID: 0ejNBMzONkSl6A52n3SQqA_1797380198
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a65fca25so1705597eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:16:39 -0800 (PST)
+ us-mta-500-XQwzzv9jPiq83QKMivoblQ-1; Wed, 16 Dec 2026 00:16:42 +0000
+X-MC-Unique: XQwzzv9jPiq83QKMivoblQ-1
+X-Mimecast-MFC-AGG-ID: XQwzzv9jPiq83QKMivoblQ_1797380201
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-375bac6bd21so1399622eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 16:16:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797380198; x=1797984998;
+        d=1e100.net; s=20260707; t=1797380201; x=1797985001;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qgORKOu3stJUB5O9+Kr1DbJL/FKTbt23O6j7hO/gEa4=;
-        b=X2jxyK0H8E5VLJS6Sey/MZxhC5jqimVvksX9/PE1gbOkLEtY2x7xbqVnCSXCq3Tb2A
-         uljkL+LxEk9UR+DQT2GO+7EDRnbksyzAGe6vJ16eWZQ86vg1XLHPrM3HYwq6RzZ5JxGS
-         UzqByG1d7UGMX967SmDEFdDQ5sZiuuITdM+Y0gDQzp4BMOLPJmurh6vruBLfHYTtgqyc
-         /2ncTU6jz8L+97ZKu3SiFdM5HX6xgNgqKu3mIPmgeiPRB9usrwlnk+5WGlnmzDgnLYfG
-         PlSHsNP9bZx5KLZiA8rkXMbcduqVXqLvdHyFoBFxoec5e2imRM3QE/Y3A8ll2gzJ/2V2
-         Ctfg==
-X-Gm-Message-State: AB4q+uG0aaKfTCJnwehS44oJprfrMpBGlqTdXGDQzc6ggHvLd0P4aJ8w
-	zpaiOWUYsYWI1XGT/R621VDjG5KYfx6FYLSA7DmLCtB24n6CPROqvCmfP3CzSb7hpyhHm/UC+qk
-	s4VEQcPDbxKW6K/SUZ+9Um+9v3z8Y7x9/DhFdukvpEZ/27/6JeQkqVqWvMNzN9Zfxn72uVdjuI1
-	gl
-X-Gm-Gg: AZFdTZc4+HNTRQ/INuigHqvrwkDHPo4ZE6m7YX/q9Nc20JpqVqGyfXG4eIel1hQSm1N
-	CtpwWt50qqhswOeLA8eynT/HwBe/c5qJSLCek/RmD4Iw8xYj8NGdcZvnEgAKlOxT+9UaUppbSU9
-	sG1TtD87kKrDqjHglYzbTuJFi0sc1226msD5BSJPW8H2nMvsCjVN8smAaD8jjrQ94V6NE3wrzDU
-	UllgtB4o8h1WoPmaCnNNdGn7R6DDxcrmE9aYt06m3tO0ZlanJpNWwysxFsLrd2mXsFGQmEMSFxl
-	1GWFZtiTLo9wx1MAVT5T6D+e4cbspRLAnfvOpGfaIxii+VcfZYTyGzeW6JUoaQL+qlmSY7wXg1i
-	E9IyA9a6KCAasBZjP9gjbWWw/gG0kyOi8K06FWk8L3Evqldk30+vbw/Ti61c5uvxAqOaZeHrRFc
-	FZKjaskRxY19DleaXmyAdnIcnJrBY=
-X-Received: by 2002:a05:7300:730e:b0:38a:45de:f6dc with SMTP id 5a478bee46e88-38a577b9953mr454210eec.22.1797380197889;
-        Tue, 15 Dec 2026 16:16:37 -0800 (PST)
-X-Received: by 2002:a05:7300:730e:b0:38a:45de:f6dc with SMTP id 5a478bee46e88-38a577b9953mr454156eec.22.1797380197253;
-        Tue, 15 Dec 2026 16:16:37 -0800 (PST)
+        bh=WyPBH39w6RN6jYOX4cg5sNV99GF9zvlSPyViJFleuJA=;
+        b=vVZncBjYI3Gob+3tIm3QY4Fs91XGy8wItwyONiCecWtF8BaFt33HejOoBUS+nZpP7q
+         IKnYl0lTaaplEz/Yk95Epy0grAc15Xf/ZcozYeJe9Dxic7zdsz8E/fNl5rGInIWnZ/Yg
+         ajyN5q9/aPWDwfYjKenU7fZX5ky+6snTnXo6MXN55gZaxgz3GDKSanSpk8hnQd2Mh1G7
+         79pE/zU0imXM0OBBxcC0/RWQlqMGL2ibms60MYbyGxkJ4MMT34Ab0K41oVoynE8XPphU
+         vzaWkvoBzgoRDVq5OzmKpSAYWxBVVdpFLl1376U8uUpkFgpaTVQwi/OHwpaBnVLbrOUb
+         Grow==
+X-Gm-Message-State: AB4q+uHSOwdW2W3qR2R9tX/ouofLiHXgS5KMfCTHw1ywq3w2WmuX1vVj
+	oK0cwmuxYLuhSgKjoNLfHlCExZMaGmfsZrsgpXa0f502UwO5+OsHdBZdZAqAyCLSNenTNyDJ4uU
+	IRjggdjwj8ASqNHl8r5VsJV34PhDMWNU6CSd+t6eCJlTLXSNmzksYvmo4URxlBJB2hGyr3RO0TA
+	ne
+X-Gm-Gg: AZFdTZe8xcZ3q8N3+qP0TFrnTYcMb8rYPnze1AtA28rjrdT+i2VgPPx0ps5+YImANyo
+	lu7IgeHouezkg88+VUKWXknPvSSkuxLS2AE3o/uNLlB/w6qcB6f8LPssYqsBngyLaiZdgjgMHqB
+	WQGvav+elNXPvA0RmeuRxhtCIq2BD8hv3W667uxCqbPs5OFiKFCo/o06nQbPdIhhHRpin3bC+EJ
+	25Y82NiPz8NbQnvg6tb+fJRTOpF4kkWHyyjWu8AWIokHCZ9fspjmo6ZiIniicaxy/d4LAU9+YDh
+	W7bA8SHeGzf4NvhOBbme/1efce+6G17vsBeHc2za92D1cVeYFGnIhcO5teOf1JGSz0veTxYOcIz
+	IG/ZLH9zOB4OJN7Wh/be7QOdgHgTVb6anJQDTy9IXuDM6S9hLtECrDZWOVR8VDpWu/SZeb53YsS
+	0VABeUNUz/6T9R36E/sc+8I4ISogY=
+X-Received: by 2002:a05:7301:1689:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38a578f5068mr448678eec.1.1797380201096;
+        Tue, 15 Dec 2026 16:16:41 -0800 (PST)
+X-Received: by 2002:a05:7301:1689:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38a578f5068mr448611eec.1.1797380200425;
+        Tue, 15 Dec 2026 16:16:40 -0800 (PST)
 Received: from bmasney-x1.rmtuswv.csb ([69.43.42.202])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7884798eec.6.2026.12.15.16.16.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7884798eec.6.2026.12.15.16.16.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:16:36 -0800 (PST)
+        Tue, 15 Dec 2026 16:16:39 -0800 (PST)
 From: Brian Masney <bmasney@redhat.com>
-Date: Tue, 15 Dec 2026 19:15:58 -0500
-Subject: [PATCH v2 2/3] dmaengine: convert to
- subsys_platform_driver_probe()
+Date: Tue, 15 Dec 2026 19:15:59 -0500
+Subject: [PATCH v2 3/3] dmaengine: fsldma: convert to
+ subsys_platform_driver()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261215-dmaengine-subsys-v2-2-3b1313a6c2cd@redhat.com>
+Message-Id: <20261215-dmaengine-subsys-v2-3-3b1313a6c2cd@redhat.com>
 References: <20261215-dmaengine-subsys-v2-0-3b1313a6c2cd@redhat.com>
 In-Reply-To: <20261215-dmaengine-subsys-v2-0-3b1313a6c2cd@redhat.com>
 To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
@@ -105,23 +105,23 @@ Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org,
  linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
  Brian Masney <bmasney@redhat.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.17-dev-7ca47
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1446; i=bmasney@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1269; i=bmasney@redhat.com;
  s=20250903; h=from:subject:message-id;
- bh=glb1tefg6tnOrey05WgYD/KGe8MNed3/UOoj5APyEcw=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIVbwRPk/YrvNO0fANbaMPFsw9vvPjpPCnUZvW/tjdr5
- I8YXJJw6ihlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiG5kZ/ulum3//9f5ixfLF
- /Q01n96z3D/8ovPmmtCIV69M9uvt9Whj+F8ixjB3jm9y150ZUZ/F9iw2/eF/ueFgkN+j3K1mr3u
- THjMAAA==
+ bh=4Tmbu8lGeQaZL/DXr9wvzNR0+qaGHWPJMjK4TlBKq70=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIVb4QG5r66VrA5f96L1WGf/Z6sk9E6U//xR8Syp5Hfp
+ 2/gWFNW0lHKwiDGxSArpsiyJNeoICJ1le29O5osMHNYmUCGMHBxCsBELt1m+Gdr3rh2BVfQyl+Z
+ JxtP/OW6G6+itnFD7H5jmfiSswVed7YwMsyze5x917hou7f5i7erNnU13fY/v3DS0WWhT3dMVfy
+ b+JIRAA==
 X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: l1Ec1GxWg7-1xC48Cdx6IO0iE7_Vf5-JApRdJXI0gMs_1797380198
+X-Mimecast-MFC-PROC-ID: AMBZc8mXuD1IGLgpPn9YW7pPpZjqzCHj1zaEQN1uXak_1797380201
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_161641_696373_37006FBC 
-X-CRM114-Status: GOOD (  11.41  )
+X-CRM114-CacheID: sfid-20261215_161645_067205_8F5950AA 
+X-CRM114-Status: GOOD (  11.96  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -141,48 +141,43 @@ X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reduce boilerplate code in these drivers and convert them over to use
-the macro subsys_platform_driver_probe().
+Reduce boilerplate code in this driver and convert it over to use
+the macro subsys_platform_driver().
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Note that this driver previously displayed a log message during init
+time, and this change drops that message.
+
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
- drivers/dma/imx-dma.c   | 6 +-----
- drivers/dma/ste_dma40.c | 6 +-----
- 2 files changed, 2 insertions(+), 10 deletions(-)
+ drivers/dma/fsldma.c | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
 
-diff --git a/drivers/dma/imx-dma.c b/drivers/dma/imx-dma.c
-index ca1d08e90a06..edec09a8b4d1 100644
---- a/drivers/dma/imx-dma.c
-+++ b/drivers/dma/imx-dma.c
-@@ -1238,11 +1238,7 @@ static struct platform_driver imxdma_driver = {
- 	.remove		= imxdma_remove,
- };
+diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
+index 99a878ed1444..fd3dca7616a8 100644
+--- a/drivers/dma/fsldma.c
++++ b/drivers/dma/fsldma.c
+@@ -1431,19 +1431,7 @@ static struct platform_driver fsldma_of_driver = {
+ /* Module Init / Exit                                                         */
+ /*----------------------------------------------------------------------------*/
  
--static int __init imxdma_module_init(void)
+-static __init int fsldma_init(void)
 -{
--	return platform_driver_probe(&imxdma_driver, imxdma_probe);
+-	pr_info("Freescale Elo series DMA driver\n");
+-	return platform_driver_register(&fsldma_of_driver);
 -}
--subsys_initcall(imxdma_module_init);
-+subsys_platform_driver_probe(imxdma_driver, imxdma_probe);
- 
- MODULE_AUTHOR("Sascha Hauer, Pengutronix <s.hauer@pengutronix.de>");
- MODULE_DESCRIPTION("i.MX dma driver");
-diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 531d1066f6d1..0991f910cfcd 100644
---- a/drivers/dma/ste_dma40.c
-+++ b/drivers/dma/ste_dma40.c
-@@ -3982,8 +3982,4 @@ static struct platform_driver d40_driver = {
- 	},
- };
- 
--static int __init stedma40_init(void)
+-
+-static void __exit fsldma_exit(void)
 -{
--	return platform_driver_probe(&d40_driver, d40_probe);
+-	platform_driver_unregister(&fsldma_of_driver);
 -}
--subsys_initcall(stedma40_init);
-+subsys_platform_driver_probe(d40_driver, d40_probe);
+-
+-subsys_initcall(fsldma_init);
+-module_exit(fsldma_exit);
++subsys_platform_driver(fsldma_of_driver);
+ 
+ MODULE_DESCRIPTION("Freescale Elo series DMA driver");
+ MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
