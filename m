@@ -2,89 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB01C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF098606A32E
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:29:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=usQNO2yF;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYk838FM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EwLIwJ4u;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QITEQpZZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RH1FaArvbpG8pMPizkzY4hGYwnLLXa6KcNxxRdh1DdY=; b=usQNO2yFYrWFMD
-	s8tRzqs79JlGkaiULzx6Luy1167B+d7lSzIEVzrepzm6T6WSBqdCW1P2jWuosXBdFOJlDGbE4EPxN
-	i2izr70M/lXPQ6/PGGPCFB8lQn657uueD2B5iesGLiNV5FGT+GFOy5ZQOqzM5iVvOY/MO7DRCZgGA
-	L8HlnRrPttzQi75SVwStG5ONYeDJTc6VYHDegbYygKHezUccFbMhFJ4fJ8lgiGv7v+2JOdt/cq718
-	NTFBuTLdS3BvmoOnbAftOKYx6+e5Enn4WVMdhpPbwIcSWEgSVAZVD/sPDFL/0kxdH5635PXgnfSvM
-	F8bqCrlZWCGWEW9KEmMA==;
+	List-Owner; bh=kaHv3reyfiD2RK05QJ1A91TRmLX1M73YQ9XGHHaAN/E=; b=EwLIwJ4uW+g+5H
+	+AykeOLwlCNFgboQtY60U0B61C/fYv6GeE4otkBHbt8E6cW0W2iZq/+UiTTl2xuzABJ12BIe0HEsN
+	FeASQZSz2//9cF7E3dx/uexCZezPXygVy+oYIuW5cPPWvC5X2unNefNmUDaCdx3b22ileojLa34On
+	yFI+CNrcqxf3iB7SomXZ3H4JUsswFgx36D+b6VLRJ3VyEm3vgi0Q+D1WvV8FUIsHs0U/OOMRH8kMI
+	/EBsiZe0Y5WnZTjG30K1+G9MDESe1/hCDK9vcxnw8E5A3vILeWqYDs5CZ6Cp0xPFR7yUQjqqiTE+v
+	0P19iafVL16RO/Gvxh2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfhm-0000000CGI9-3QN6;
+	id 1xdfhm-0000000CGGL-02ec;
 	Wed, 16 Dec 2026 03:29:26 +0000
-Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
+Received: from mail-ot1-x32c.google.com ([2607:f8b0:4864:20::32c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfhg-0000000CG9Y-25TT
+	id 1xdfhd-0000000CG65-1i2r
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 03:29:22 +0000
-Received: by mail-ot1-x332.google.com with SMTP id 46e09a7af769-8651abf0325so886949a34.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 19:29:20 -0800 (PST)
+	Wed, 16 Dec 2026 03:29:18 +0000
+Received: by mail-ot1-x32c.google.com with SMTP id 46e09a7af769-86473d9d91eso740099a34.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 19:29:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797391760; x=1797996560; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797391756; x=1797996556; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RH1FaArvbpG8pMPizkzY4hGYwnLLXa6KcNxxRdh1DdY=;
-        b=tYk838FM+6Vpa8/XIw8zdboD91h913sCsFR0LwJEtQFBcc9ds9JUFApAcK396cCqlE
-         7xqF0wBjQhAqTpDd5I0UXYsKYpjgo7TX2sxl+GpmFBS1Kqp0+6EOs2LSbxzmkSKojoT3
-         ruiekXU+o7UqU9OnawoFix7RbPvSlT3oMhmNBGRBeBzsmOTU4A+lPQhL8yV8MmvqKz1e
-         +N47H30gqtn0hnkZXbzHx5Yh59pD4br/gK0k1RJXRPUbPadN+h76qjTrhW8KxEHliOmR
-         Uy00r1mWyTxDxO9dVR46UI+OFj7KMRmxptsgIAK3f4099VmbMYXlM5mUIhTME3gmIh2V
-         5oRQ==
+        bh=kaHv3reyfiD2RK05QJ1A91TRmLX1M73YQ9XGHHaAN/E=;
+        b=QITEQpZZHD+Ut1gy7P+ADEOkRV8JP3YDtJsx2cTtqHD18No7va11CmECkNfyr+M6bs
+         OxqjtMoUvHguCTgLNEZ3WE9qzwmf7/n926j25eicMQtm2ztgi/lNwE3mDyBuGvPi8GPQ
+         HAEz9KjdofNVKjiNUPPJ5NizGmXtKVw6W4QlJDXNIEF1hiO2konEl0zxdXKRQuddWFbt
+         86nUVjr3t+FirdqdmLjDOo5U59+ks+M3xiRa5Q1xsse5elY9f+PrTYtNTCV3j2HwrKYm
+         YaVD3AR7IZPvpi8GFrgBnKYR/jMGuupUJkZP2nXelgx2OTNDtEwL+r6WLnXb6t1AJeJr
+         MB/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797391760; x=1797996560;
+        d=1e100.net; s=20260707; t=1797391756; x=1797996556;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RH1FaArvbpG8pMPizkzY4hGYwnLLXa6KcNxxRdh1DdY=;
-        b=gI01TgCadXOObIZtT9RZGix5vmMOF3sMG/NRoCYFYpxGUaxOJzGAjkzBgOu8y5qDsL
-         qUFUTt1Oc/0Eoq/LtOZx0JNh30qPTyM24ihj7rFRibdN/rRhn2YKklqX6L9a6buJ8SaN
-         je+3kNmpl1CqYYpUVn+5Yuo7+hEDLMwBXT0cjbAzt3b198hqRjcik9hnQtfAc9Y9S0J7
-         x8NzaK+i10Mtncd1UFDIsLwIS2aXKsl2DsP72EN1tUcPiXchO0M1y9ThR49oU3b6Jb0e
-         n0a3rTP9DpAtDW35O6g/0uNftiwKiwTiWd/cDFW0HzV368M+cdyXuzR3nG8kaRFHxk0Q
-         iJGA==
-X-Forwarded-Encrypted: i=1; AL+hErGSxnjKD047VTAW5EjBaXOXsS9aTCgVfe64+E12GrouQq+o+hm85yYt4DgwgT70XeQ8n17ghQwCasUNWfUSrF2n@lists.infradead.org
-X-Gm-Message-State: AB4q+uHPvURyEtpXYPc/SzmMXBPzCNIxWXRyzACGCP4js0i0Lv6+veA+
-	+4XOslN4EcSwqjChcTv2QHSofdlnwUpMQD9IZI2fcz0IxsiLMzrKzheW
-X-Gm-Gg: AZFdTZearmMvh8pq9H2XPN9Q6ZcTMd6zQP9We8je5r8c3XTtwvbCZaPQgIvl+SL/RPN
-	9CSC09muKUYD0nmW7+chJsNU0mggxjv85flBoLXkU7jwYD3YX+HnDdwbh1O/sltCc6q2vYeJ8U9
-	xQ9rnbJmlYkK35ApnOEVl9GlX4hN5hYfxNT9ncqZu23Yi7ytUhyM4yvnGxoI1ue3sA5vqH8v6F5
-	S5gJfNOBUGlBvRnZf/i+VWkStFhJcRUyzNJAVVEZvd7hFkVOeIkw7CVC8oZauC34dAJLLclPV7K
-	igO1wUyACnj7JGEL6SFHNQ7Ef39xISqmKmsoN7gmwqzYNVYmmbzJAHVEGqBbJzd95zFfErZGY/d
-	f6EKLwzfY8iuDATtd6+HOLlSOoLu9IsvPjyMcaw2PCLaUBzqxjrh5bIy6BqXFDbXrvZdh5WYKEp
-	Df+lhnnzDaTmliMEVGWuA+rz0G8TdGPZWjgon5tNIkP0pxEvclxvl1Dwin0VWzRn7UBa639qCqc
-	Kxg95SJvEYekHzaUTzuud3WerDKknNBRlxsVWJcn8ME+H1Dijz7GsRoXigHbcEc8wNo2uf8VTD9
-	EbIQlJaZa1pq9Thzxvn48VKHn6nJDknvLNE6TuiBddoygt1qJsAGfd/u3mpBf6lW/kW50AMGH63
-	aRJobMBbWGxzJ7VHRp/Oq5UnqXK13vvmQCjx39VkAC81T42u+Xza1M7OfFJ2XTLAIDI52q1wW3v
-	LsCV25cDEZkI3ejncQMMbchX5KYfUH9reZ5u5Cf5q2RKAzvWiuxAkisd3DWZ7CwyiYAVOiDEDNg
-	+E=
-X-Received: by 2002:a05:6830:264b:b0:85d:4ed7:1caa with SMTP id 46e09a7af769-8661cf7dc34mr692145a34.29.1797391759656;
-        Tue, 15 Dec 2026 19:29:19 -0800 (PST)
+        bh=kaHv3reyfiD2RK05QJ1A91TRmLX1M73YQ9XGHHaAN/E=;
+        b=kWLywKGvVF/5EYrr2IIrisv8c5nI+ap0dk7ct/y8bin22b1ciAF4QKr+pSxHcniG/9
+         iRRSTrVBnfZcGscrQiCn2nXHnjq0GvtUXRhIFAx8Tlj59yE/Iq5SJYD6OGCIxAsqj7mD
+         nBaKwXMOLq2VSBokjZa4qe9u8YX881d3Wok7GHJJIRq0ndlAWcrDqzKE3CqXHoZf41ee
+         Cb15GYsMvC+VMQcsT0uTcCDADpQ0tTJEoEXIDJuJoiKzLigynanSO/zzASs8JqC6It6I
+         Cai27ucma2yxUsYzjuyN5S1xM5x1+ey1/JRdPY75bTlz3dZXQT+GauUJPvzLTTvwOsmB
+         /AHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKwqPgspRu/nkqVpENDXSsX2oZbHYK/QMUfMzWJG1Qey1VEnyioN3Y3d5/bFVxEruIVyROHJUUL2mjNRKQUeyy@lists.infradead.org
+X-Gm-Message-State: AB4q+uF+XNpNOrF6BKb+PzxFtr2kpCq+kyz2aNOuoYvm3gl2Te6A5VFo
+	7Zl3Tb/NdjICEQyCMZMbk8XnLAGIww+5hNRsouCfqZcvtrCOvvrRULTP
+X-Gm-Gg: AZFdTZcNs3LhXhu+zUqHx8/j6l098EQLBX9B7HYWOvrHB0dtk8QBxUVQCyCogY8tJCM
+	Q+rajjCmGw6y2qTEmQtXar1DfH/1+mg3GWswdJNlIdxQhmRSNLBj3oWKSLSlL6Su6fxgO95Fy4o
+	FKpBFZ7qh2CkyFJKxe6XOqB72GTCYSJsfw4tARjTYX/buMesNihfx4BNvCeMo7Wc0AlT5wBCuOS
+	48Fw3ZmPyk1U/4E2tVZA8NYfjO1/UWdiHovtdJ1mm3DZxbBTokktkjnR8o+2H7ZMrL+REV7vaqP
+	DBBfpr17eY/19moyDx+DHolLtvEH3WqXEJ26anNGKIfcJCAaYVMHWB3ARcH5rTUWvtsSM43JtlR
+	8WwyXT7DpMe6nGz1ouFxx2FSS7iRKstBA7Veid5vuC98Y7lFrt1rCab2qG8TODZYs7AZtDK8k/7
+	ipY6erajLFtZrWP9AfRSlmBL/haEYmD2M3CmOcYSlAh6lKPmyCsjGyiPlQB0V01DwifqgRzMKLP
+	RrTxV5yIM048GDShIxTDcevpfs/5t+a1/U32mP5qxn0SqfYqDbrpyjNsFV3NcViz97vEa5GGB3D
+	clLFsDbqL6rN8Po9HRdmvLgpuvkCogZdCCNBbib4O3onOt7yRUu41ObD+YbhfRxmZ4ZU5sE8hue
+	VQPpRmTkWbrWLwV0wNybT7Gl9FDZsrBBWSttZSSFvL6uX/wIT7TJObUqfg5pAw/DkJL/Z8//BLi
+	hLqsECoFvaOGMn5flB06bWjuZrmXIeEyFT39w77h/Zlhub3/59K6tOerILpXfhnEPac2qrXeyKh
+	mM=
+X-Received: by 2002:a05:6830:916:b0:864:4466:cceb with SMTP id 46e09a7af769-8661cc674a0mr623702a34.20.1797391756217;
+        Tue, 15 Dec 2026 19:29:16 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e02a5sm4039854a34.23.2026.12.15.19.29.18
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e02a5sm4039854a34.23.2026.12.15.19.29.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:29:19 -0800 (PST)
+        Tue, 15 Dec 2026 19:29:15 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 20:29:08 -0700
-Subject: [PATCH v14 11/13] dt-bindings: serial: snps-dw-apb-uart: add
- Allwinner A523
+Date: Tue, 15 Dec 2026 20:29:05 -0700
+Subject: [PATCH v14 08/13] serial: 8250_dw: derive RX trigger thresholds
+ from the FIFO depth
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-h616-uart-fifo-v1-v14-11-5236b215cfdb@gmail.com>
+Message-Id: <20261215-submit-h616-uart-fifo-v1-v14-8-5236b215cfdb@gmail.com>
 References: <20261215-submit-h616-uart-fifo-v1-v14-0-5236b215cfdb@gmail.com>
 In-Reply-To: <20261215-submit-h616-uart-fifo-v1-v14-0-5236b215cfdb@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
@@ -100,13 +100,11 @@ To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 Cc: Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
  linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_192920_544959_BC94E650 
-X-CRM114-Status: UNSURE (   9.54  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261215_192917_474858_4940B5FF 
+X-CRM114-Status: GOOD (  24.51  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,33 +124,242 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The A523 UART integration has different FIFO depths across its controllers
-and reports each controller's depth in the FIFO Clock Control register.
-The receive thresholds follow the standard DesignWare FIFO-relative
-mapping, while the optional-register layout differs from the generic
-DesignWare integration.
+DW_apb_uart uses receive thresholds of one byte, one quarter full,
+one half full and two bytes below full. The generic 16550A table describes
+these encodings only for a 16-byte FIFO. For example, the half-full setting
+on a 64-byte DW FIFO is reported as eight bytes instead of 32, and a sysfs
+request for 32 bytes selects the 62-byte encoding.
 
-Add a compatible for this integration, also used by A527 and T527, with
-snps,dw-apb-uart as a fallback.
+Build a per-port threshold table from the discovered FIFO depth in dwlib
+and install receive-trigger callbacks for CPR-described FIFOs, including
+LPSS ports. Keep the setup helper available to integrations which obtain
+the depth without probing the optional DW registers. Validate that each
+threshold is positive and representable before constructing the table.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Serial core can reconfigure the port while rx_trig_bytes remains
+visible. Take the tty-port mutex in both callbacks to serialize with
+serial8250_config_port(), which resets the cached FCR without holding
+the UART lock. Reject accesses if the port type is unknown or the
+port no longer has a usable FIFO.
+
+Keep the UART lock around FCR accesses to serialize with termios.
+On writes, acquire a runtime PM reference before taking the UART lock
+and propagate resume errors without changing the shadow or hardware.
+Update only the trigger field to preserve the FIFO contents.
+
+Enable runtime PM before registering the platform port: registration
+publishes rx_trig_bytes, and its first write must be able to acquire a
+reference even before probe returns. Hold the UART active throughout
+registration and disable runtime PM again if registration fails.
+
+The FCR mapping is documented in the DW_apb_uart databook, section 6,
+FIFO Control Register. The existing default FCR encoding is unchanged.
+
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/tty/serial/8250/8250_dw.c    |  12 ++--
+ drivers/tty/serial/8250/8250_dwlib.c | 109 +++++++++++++++++++++++++++++++++++
+ drivers/tty/serial/8250/8250_dwlib.h |   2 +
+ 3 files changed, 118 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index 35555f3bd309..7ba89b02fcf5 100644
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -60,6 +60,7 @@ properties:
-       - items:
-           - enum:
-               - allwinner,sun50i-h616-uart
-+              - allwinner,sun55i-a523-uart
-               - ambarella,cv75-uart
-               - anlogic,dr1v90-uart
-               - brcm,bcm11351-dw-apb-uart
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 581643698c89..d0106893f177 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -869,15 +869,17 @@ static int dw8250_probe(struct platform_device *pdev)
+ 	/* Use the platform BUSY handling even when dwlib detected DLF. */
+ 	p->set_divisor = dw8250_set_divisor;
+ 
+-	data->data.uport = serial8250_register_8250_port(up);
+-	if (IS_ERR(data->data.uport))
+-		return PTR_ERR(data->data.uport);
+-
+ 	platform_set_drvdata(pdev, data);
+ 
++	/* Keep the port active while registration publishes its attributes. */
++	guard(pm_runtime_noresume)(dev);
+ 	pm_runtime_enable(dev);
+ 
+-	return 0;
++	data->data.uport = serial8250_register_8250_port(up);
++	if (IS_ERR(data->data.uport))
++		pm_runtime_disable(dev);
++
++	return PTR_ERR_OR_ZERO(data->data.uport);
+ }
+ 
+ static void dw8250_remove(struct platform_device *pdev)
+diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
+index 31d0c58e1d80..12f7f0f1dbde 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.c
++++ b/drivers/tty/serial/8250/8250_dwlib.c
+@@ -1,18 +1,27 @@
+ // SPDX-License-Identifier: GPL-2.0+
+ /* Synopsys DesignWare 8250 library. */
+ 
++#include <linux/array_size.h>
+ #include <linux/bitops.h>
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/kernel.h>
++#include <linux/limits.h>
+ #include <linux/math.h>
++#include <linux/mutex.h>
++#include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <linux/serial_8250.h>
+ #include <linux/serial_core.h>
+ 
+ #include "8250_dwlib.h"
+ 
++/* DesignWare FIFO-relative receive thresholds */
++#define DW_UART_RXTRIG_QUARTER_DIV	4
++#define DW_UART_RXTRIG_HALF_DIV		2
++#define DW_UART_RXTRIG_FULL_MARGIN	2
++
+ /*
+  * divisor = div(I) + div(F)
+  * "I" means integer, "F" means fractional
+@@ -220,11 +229,107 @@ static const struct serial_rs485 dw8250_rs485_supported = {
+ 		 SER_RS485_ADDR_DEST,
+ };
+ 
++/* The trigger is the masked FCR receive trigger field, in register position */
++static unsigned int dw8250_rxtrig_bytes(struct uart_port *p, unsigned int trigger)
++{
++	switch (trigger) {
++	case UART_FCR_TRIGGER_1:
++		return 1;
++	case UART_FCR_TRIGGER_4:
++		return p->fifosize / DW_UART_RXTRIG_QUARTER_DIV;
++	case UART_FCR_TRIGGER_8:
++		return p->fifosize / DW_UART_RXTRIG_HALF_DIV;
++	default:
++		return p->fifosize - DW_UART_RXTRIG_FULL_MARGIN;
++	}
++}
++
++static int dw8250_check_rxtrig(struct uart_8250_port *up)
++{
++	lockdep_assert_held_once(&up->port.state->port.mutex);
++
++	if (up->port.type == PORT_UNKNOWN)
++		return -EOPNOTSUPP;
++	if (!(up->capabilities & UART_CAP_FIFO) || up->port.fifosize <= 1)
++		return -EINVAL;
++
++	return 0;
++}
++
++static int dw8250_get_rxtrig(struct uart_port *p)
++{
++	struct dw8250_port_data *pd = p->private_data;
++	struct uart_8250_port *up = up_to_u8250p(p);
++	int ret;
++
++	guard(mutex)(&p->state->port.mutex);
++
++	ret = dw8250_check_rxtrig(up);
++	if (ret)
++		return ret;
++
++	guard(uart_port_lock_irqsave)(p);
++
++	return pd->rxtrig_bytes[UART_FCR_R_TRIG_BITS(up->fcr)];
++}
++
++static int dw8250_set_rxtrig(struct uart_port *p, u16 bytes)
++{
++	struct dw8250_port_data *pd = p->private_data;
++	struct uart_8250_port *up = up_to_u8250p(p);
++	int fcr, ret;
++
++	fcr = serial8250_bytes_to_fcr(pd->rxtrig_bytes, bytes);
++	if (fcr < 0)
++		return fcr;
++
++	guard(mutex)(&p->state->port.mutex);
++
++	ret = dw8250_check_rxtrig(up);
++	if (ret)
++		return ret;
++
++	PM_RUNTIME_ACQUIRE_IF_ENABLED(p->dev, pm);
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return ret;
++
++	guard(uart_port_lock_irqsave)(p);
++
++	FIELD_MODIFY(UART_FCR_TRIGGER_MASK, &up->fcr, UART_FCR_R_TRIG_BITS(fcr));
++	/* Changing the trigger alone preserves the FIFO contents */
++	serial_port_out(p, UART_FCR, up->fcr);
++
++	return 0;
++}
++
++int dw8250_setup_rxtrig(struct uart_port *p)
++{
++	struct dw8250_port_data *pd = p->private_data;
++
++	/* Each FIFO-relative threshold must be positive and fit in the table */
++	if (p->fifosize < DW_UART_RXTRIG_QUARTER_DIV ||
++	    p->fifosize - DW_UART_RXTRIG_FULL_MARGIN > U16_MAX)
++		return -EINVAL;
++
++	for (unsigned int i = 0; i < ARRAY_SIZE(pd->rxtrig_bytes); i++) {
++		unsigned int trigger = FIELD_PREP(UART_FCR_TRIGGER_MASK, i);
++
++		pd->rxtrig_bytes[i] = dw8250_rxtrig_bytes(p, trigger);
++	}
++	p->get_rxtrig = dw8250_get_rxtrig;
++	p->set_rxtrig = dw8250_set_rxtrig;
++
++	return 0;
++}
++EXPORT_SYMBOL_NS_GPL(dw8250_setup_rxtrig, "SERIAL_8250");
++
+ int dw8250_setup_port(struct uart_port *p)
+ {
+ 	struct dw8250_port_data *pd = p->private_data;
+ 	struct uart_8250_port *up = up_to_u8250p(p);
+ 	u32 reg, old_dlf;
++	int ret;
+ 
+ 	pd->hw_rs485_support = dw8250_detect_rs485_hw(p);
+ 	if (pd->hw_rs485_support) {
+@@ -270,6 +375,10 @@ int dw8250_setup_port(struct uart_port *p)
+ 		p->flags |= UPF_FIXED_TYPE;
+ 		p->fifosize = DW_UART_CPR_FIFO_SIZE(reg);
+ 		up->capabilities = UART_CAP_FIFO | UART_CAP_NOTEMT;
++
++		ret = dw8250_setup_rxtrig(p);
++		if (ret)
++			return dev_err_probe(p->dev, ret, "invalid FIFO size %u\n", p->fifosize);
+ 	}
+ 
+ 	if (reg & DW_UART_CPR_AFCE_MODE)
+diff --git a/drivers/tty/serial/8250/8250_dwlib.h b/drivers/tty/serial/8250/8250_dwlib.h
+index 7a823362e884..a2ac7400a909 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.h
++++ b/drivers/tty/serial/8250/8250_dwlib.h
+@@ -86,6 +86,7 @@ struct dw8250_port_data {
+ 	struct uart_8250_dma	dma;
+ 
+ 	/* Hardware configuration */
++	u16			rxtrig_bytes[UART_FCR_R_TRIG_MAX_STATE];
+ 	u32			cpr_value;
+ 	u8			dlf_size;
+ 
+@@ -99,6 +100,7 @@ struct dw8250_port_data {
+ 
+ void dw8250_set_divisor_dlf(struct uart_port *p, unsigned int quot_frac);
+ void dw8250_do_set_termios(struct uart_port *p, struct ktermios *termios, const struct ktermios *old);
++int dw8250_setup_rxtrig(struct uart_port *p);
+ int dw8250_setup_port(struct uart_port *p);
+ 
+ static inline u32 dw8250_readl_ext(struct uart_port *p, int offset)
 
 -- 
 2.53.0
