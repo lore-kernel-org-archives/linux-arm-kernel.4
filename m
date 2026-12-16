@@ -2,67 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C7E60A2624
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:08:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90FF60A263D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XuWAQKvl;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Iy6fCH34
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=okHOSlXE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HogDegRT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EVHP+wfZD+D/XRgTVbvWMRkaEiiTMUmcpPAA0Vy/ats=; b=XuWAQKvlc8Oh8a
-	hk1HSv+h4SUZNzjxHEdBtW5Cc/2okQKf4Nke1LxdcdDDcWLaPynJHZOxgPmHTjCCb81Cb7Musn6MR
-	FTr2gXs8b/P46GUZYZvOtzhi/ttTTvTb6ni/6EUeUMeCbCl4muuMmOd5ykPOqbZVJWLAfrgIzzX6q
-	TETGqtgNRgKq36ltSbDFM0Vvb29d/IemLlM4ZblkaTb4USBxUNjnrPQi/qqpFa2iCUQd/XI265/03
-	obO8C/05psu80KCPFYY6XXA+56J3GhRnrTtjvv5rTuuszfGrGjV/qUxSYPtIE1Wf/nJNtZlkD8jsn
-	Y/tXqm1sUary2CW77hJQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=YVXy0iEh+Se+6N5gLtIr8z+Y09iEKNWzxmsGxvYb0QM=; b=okHOSlXE4VDd9nmL5D7kREolWU
+	8UBZa9yEwtAcX48R+1RdegLXW/L5DyyETVlyfYK6k+ZNCodn+HDhqL/STk2y9TLmdOTDyGEHVEPzX
+	zxz00h782V3A6+MgXaNyvktKpCDFWY4LKu+NRRjjFg58dcrNea2dbsqFax6ioXj9ubxV/TFqhEdTn
+	38ynTilqPa8YFFtaXLBbrW2TQpMBDqngTpnSj8qXxIoO/uKdrW9fpek8V/yNBnOTZKiq6Toq6DR+x
+	fSWe4LtBlZiShd1Ut3K/Q2WrjXNcv8l9izM0ux8SbYwwuPBz0x2GWHY8CB54maJpp+l0s0Vq9qpDT
+	mtjRfzQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfNT-0000000CBbH-2Qye;
-	Wed, 16 Dec 2026 03:08:27 +0000
-Received: from mail-m128229.netease.com ([103.209.128.229])
+	id 1xdfNa-0000000CBfW-2qrw;
+	Wed, 16 Dec 2026 03:08:34 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfNP-0000000CBai-0IE1;
-	Wed, 16 Dec 2026 03:08:26 +0000
-Received: from [172.16.12.90] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 711621132;
-	Wed, 16 Dec 2026 11:08:14 +0800 (GMT+08:00)
-Message-ID: <de168a09-72db-42e6-aa00-e731ea001815@rock-chips.com>
-Date: Wed, 16 Dec 2026 11:08:12 +0800
+	id 1xdfNV-0000000CBbh-1L2J;
+	Wed, 16 Dec 2026 03:08:29 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CE6A645140;
+	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797390508;
+	b=vHiiDlx/FEl77+Qngdx4sJQoqgVRBGrLyR8IynhN4IKg02OoVpvdBepRYzg18HLCrSNh
+	 rlOBSRfHfR2BdpwdlfnEVkh5d+GB5IvgyOZV0m8XEjNOX1XKe9g4yMwDso1KNwqKRKiBw
+	 uCtsEtDKEZjk2KPwvs6s1tjgcscflT939JQi2gKfE+Q2WP6bpPHVfGA3DHNThO56cgBKr
+	 bFk/QJCFp78EKPr9Pgji9GS8IVg/5VICYInNaa3ScuGwb6YX00lvwq6r+EB4CiGcGkAs6
+	 oQoPKaWs5mqFX5ytZOMv+3ejUX8VupPKYFcfc/eAxew3KzaMTxStssJF2W/v6qvapMA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797390508;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=YVXy0iEh+Se+6N5gLtIr8z+Y09iEKNWzxmsGxvYb0QM=;
+	b=BHsr7ju9f94Ud1fthttN7nL+zkM0qM+oQLVXIyVGIi8zHvQij9gOJ11ugvk38HBRpn/H
+	 mMrtFhOcQSM6orsHewWFTydeIgy5n0cSmCrkH4f+yZTr4RNNtwqrktuZDLKvdLB+jTnAJ
+	 l6bHmBPM3qyr+Z/WmFSvf5I+EA0qY1hEWNTNdd+zHGv2Yu4Jka99p41jsHr1r5n+pqJ10
+	 blt6ylJkfvD/dFQAm4pnbY01wAmb9KnKcp4bYQcTT1P2IQ2CwjrrkToGjx4wcRlzkpvJN
+	 hREPz/+WnVaL26sI9tuGp44LAQyfAdHR262OOtd9iWgmKRGIu6uTayGxh4GaHS/VwiA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B34741F01562;
+	Wed, 16 Dec 2026 03:08:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797390508;
+	bh=YVXy0iEh+Se+6N5gLtIr8z+Y09iEKNWzxmsGxvYb0QM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HogDegRTDAkP3gzWY7svTifu3lQyPsdBZm8g4af9uMmQSomYbrzfRwIRfIg0D4zIT
+	 +e42f3gpdjhCPrqGxeSzYS/drz4CdBdXW9moMLVuN6hdERCQRgs4bbc3w1GB4ddS34
+	 MTrOVU1D9t+odnefwqVxU7y2exSWuRIlZdoWnFEmn1MaELCB8aWihbo8KCAn7E2YXP
+	 Xftug2BZSo2CaiXLYwjUwkp8rzcAywnDJXudBaOr4+hTdi9Tw+Wt5oO7Fd3MM8vQVZ
+	 Q6LnT1WgHT2SCzJZ4RsJS/1MP0RB8QEwVQyfMeaOcvlmaXUy7Gfp8Q1HY/3UAkdCY0
+	 JNF20gybXzoRg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 15C2B54468;
+	Wed, 16 Dec 2026 03:08:27 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Subject: [PATCH RESEND net v10 00/10] can: fix Rockchip TX stalls and
+ bus-off restart/close races
+Date: Wed, 16 Dec 2026 03:07:20 +0000
+Message-Id: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/15] accel: rocket: Add RK3568 SoC support
-To: MidG971 <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
- ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org
-References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-4-midgy971@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261215104332.1959585-4-midgy971@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa27cd26b8a03a7kunm4ac26b838d3dae
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGUgdHVZJHUhDS0tKTx
-	hNQ0NWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=Iy6fCH347o6kPYre1Q9/7HGP8nncst2b72JZK2lNYCRKBjmlUuuxyqsxFWvpZLTGErDjFL2AiBqQ/mp0hilpZ5u7aYgGPzecxRcfWlvUZzmOpfaig4FxduNiqcmTbjnzZV+X6hnU3H2WKwqE03HKtxF9eezGFVgIuDY9LQFd7oI=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=EVHP+wfZD+D/XRgTVbvWMRkaEiiTMUmcpPAA0Vy/ats=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_190824_521401_DD13940E 
-X-CRM114-Status: GOOD (  28.17  )
-X-Spam-Score: -2.1 (--)
+To: Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de, 
+ Vincent Mailhol <mailhol@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Wolfgang Grandegger <wg@grandegger.com>
+Cc: linux-can@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=10600;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=mxhpZVZxz7jdkUKVqjEPHyt21jzRh6YbN+iUGRWURLs=;
+ b=HnIXklfXAENB+TY1V9slCXxnYU7bwioVIrDYHZsIbpEMVsNGht8KOOGzbkZ6rhq9Aha7ZSFsC
+ qhtBx2WhE02CvakhX0cggE25qrao78boYqhrCMuSULeoKysC6s3Cd/4
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,141 +113,225 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: 1579567540@qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On a production robot using a LubanCat-5IO with an RK3588, the CAN TX
+queue remained stopped while RX continued, and subsequent sends returned
+ENOBUFS. The interface still reported ERROR-ACTIVE, with neither a
+hardware bus-off condition nor a pending TX request.
 
-On 12/15/2026 6:43 PM, MidG971 wrote:
-> From: Midgy BALON <midgy971@gmail.com>
-> 
-> The RK3568 has a single core of the same NVDLA-derived NPU IP as the
-> RK3588, with a 32-bit AXI master.  Add rk3568_soc_data and its
-> compatible.
-> 
-> Unlike the RK3588, the RK3568 NPU's compute clock is a PVTPLL managed by
-> TF-A via SCMI; start it from an noc_init callback with a real rate change
-> (an intermediate rate defeats the clock framework's unchanged-rate
-> shortcut).  Powering on and de-idling the NPU NoC are left to the power
-> domain (genpd), which performs them when the IOMMU supplier is resumed,
-> so the driver does not poke the PMU directly.
-> 
-> If noc_init fails, unwind through rocket_core_fini() so the core is torn
-> down completely rather than leaking the runtime-PM and IOMMU state.
-> 
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/accel/rocket/rocket_core.c |  9 +++++++++
->  drivers/accel/rocket/rocket_core.h |  3 +++
->  drivers/accel/rocket/rocket_drv.c  | 30 ++++++++++++++++++++++++++++++
->  3 files changed, 42 insertions(+)
-> 
-> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
-> index bacd4456d..336354524 100644
-> --- a/drivers/accel/rocket/rocket_core.c
-> +++ b/drivers/accel/rocket/rocket_core.c
-> @@ -92,6 +92,15 @@ int rocket_core_init(struct rocket_core *core)
->  		return err;
->  	}
->  
-> +	if (core->soc_data->noc_init) {
-> +		err = core->soc_data->noc_init(core);
-> +		if (err) {
-> +			pm_runtime_put_sync(dev);
-> +			rocket_core_fini(core);
-> +			return err;
-> +		}
-> +	}
-> +
->  	version = rocket_pc_readl(core, VERSION);
->  	version += rocket_pc_readl(core, VERSION_NUM) & 0xffff;
->  
-> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-> index de71749db..db5f9a8a0 100644
-> --- a/drivers/accel/rocket/rocket_core.h
-> +++ b/drivers/accel/rocket/rocket_core.h
-> @@ -18,10 +18,13 @@ struct rocket_core;
->   * struct rocket_soc_data - per-SoC configuration data
->   * @num_cores: Number of NPU cores in this SoC.
->   * @dma_bits: Physical address width reachable by the NPU's AXI master.
-> + * @noc_init: Optional callback to bring up the NPU before it is reachable.
-> + *            Used on RK3568 to start the PVTPLL compute clock via SCMI.
->   */
->  struct rocket_soc_data {
->  	unsigned int num_cores;
->  	unsigned int dma_bits;
-> +	int (*noc_init)(struct rocket_core *core);
->  };
->  
->  #define rocket_pc_readl(core, reg) \
-> diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-> index 62ca2b209..cb1e16bc9 100644
-> --- a/drivers/accel/rocket/rocket_drv.c
-> +++ b/drivers/accel/rocket/rocket_drv.c
-> @@ -10,6 +10,7 @@
->  #include <linux/err.h>
->  #include <linux/iommu.h>
->  #include <linux/of.h>
-> +#include <linux/of_clk.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
->  
-> @@ -252,12 +253,41 @@ static void rocket_remove(struct platform_device *pdev)
->  	}
->  }
->  
-> +/*
-> + * The NPU compute clock is a PVTPLL managed by TF-A via SCMI; spin it up
-> + * with a real rate change (an intermediate rate defeats the clock
-> + * framework's unchanged-rate shortcut).  Powering on and de-idling the NPU
-> + * NoC are handled by the power domain (genpd) before the NPU is accessed.
-> + */
-> +static int rk3568_noc_init(struct rocket_core *core)
-> +{
-> +	struct clk *npu_clk;
-> +
-> +	npu_clk = of_clk_get_by_name(core->dev->of_node, "npu");
-> +	if (IS_ERR(npu_clk))
-> +		return dev_err_probe(core->dev, PTR_ERR(npu_clk),
-> +				     "failed to get the NPU SCMI clock\n");
-> +
-> +	clk_set_rate(npu_clk, 600000000UL);
-> +	clk_set_rate(npu_clk, 1000000000UL);
-> +	clk_put(npu_clk);
-> +
+During CAN traffic, the driver also repeatedly reported an inconsistent
+TX echo state:
 
-I don't see what this has to do with the noc. It seems to be just
-adjusting the frequency. 
+  rockchip_canfd fea60000.can can0: rkcanfd_tx_tail_is_eff:
+  echo_skb[0]=NULL tx_head=0x00060f7d tx_tail=0x00060f7c
 
-Doesn't the NPU work properly when you don't change this frequency?
+The Rockchip CAN-FD driver completes transmissions by matching
+self-received frames with entries in the echo skb ring. A race between its
+transmit and completion paths can expose a partially updated echo entry,
+dereference an skb queued for NAPI, or stop the TX queue without a later
+completion to wake it. If the driver cannot install an echo skb, it now
+drops the frame before issuing a TX request. Retries use the outstanding
+frame's slot and block new TX until both request bits clear, even if the
+original echo arrives first.
 
-> +	return 0;
-> +}
-> +
-> +static const struct rocket_soc_data rk3568_soc_data = {
-> +	.num_cores = 1,
-> +	.dma_bits = 32,
-> +	.noc_init = rk3568_noc_init,
-> +};
-> +
->  static const struct rocket_soc_data rk3588_soc_data = {
->  	.num_cores = 3,
->  	.dma_bits = 40,
->  };
->  
->  static const struct of_device_id dt_match[] = {
-> +	{ .compatible = "rockchip,rk3568-rknn-core", .data = &rk3568_soc_data },
->  	{ .compatible = "rockchip,rk3588-rknn-core", .data = &rk3588_soc_data },
->  	{}
->  };
+While testing the echo-loss fix with fault injection, I discovered a
+separate race between bus-off restart and device close.
 
+Rockchip currently cancels restart_work in close_candev(), after freeing
+the IRQ, disabling RX offload and stopping the controller. A concurrent
+restart can re-enable the controller and interrupts after IRQ teardown,
+and requeue timestamp work that accesses registers after runtime suspend
+has disabled the controller clocks.
+
+The CAN core skips scheduling or starting recovery when its
+netif_running() check observes the interface down. These checks apply to
+CAN core software recovery and do not serialize it with device close.
+Rockchip waits for active core restart work before freeing the IRQ and
+stopping the controller. The final close_candev() call still cancels
+restart work and flushes the echo ring.
+
+Rockchip restart masks the device's interrupts and drains active IRQ
+handlers without disabling the shared interrupt line. It also drains
+timestamp work before reinitializing the controller and timecounter.
+The reset path restores and flushes the interrupt mask immediately after
+reset deassertion. The Rockchip IRQ handler stays suspended until
+initialization is complete.
+
+Disabling timestamp work prevents workers from rearming after bus-off.
+Timestamp locking keeps timestamp conversions consistent with timecounter
+updates.
+
+The bus-off path drains TX submission and RX-side echo users before
+publishing BUS_OFF. Consumed RX FIFO entries are dropped while TX is
+disabled to prevent self-transmitted frames from reaching ordinary RX.
+Startup serializes carrier restoration, IRQ resumption and queue wake
+with a new bus-off. The series also fixes RX offload cleanup when
+request_irq() fails during open.
+
+Hardware testing used a LubanCat-5IO running Linux 6.18 PREEMPT and
+PREEMPT_RT kernels with v7 and the applicable prerequisites backported.
+Tests on each kernel covered 600 seconds of bidirectional classic CAN
+traffic, plus CAN FD and CAN FD+BRS. Local echo and both software and
+hardware TX timestamps were also verified.
+
+All 1,000 socket-close iterations passed. Instrumentation captured
+1,150 cases where the last TX skb of a closed socket was destroyed,
+all after releasing tx_lock and with IRQs enabled.
+
+All 200 injected echo clone failures dropped the frame without
+submitting TX, advancing tx_head or adding BQL bytes; subsequent sends
+succeeded after removing the injection. BUSY, occupied slots, missing
+echo skbs and invalid indices were also tested, along with automatic and
+manual recovery from hardware bus-off triggered by bitrate mismatches.
+All passed.
+
+Test-only instrumentation captured 20 restart/close and 20 close/FIFO
+interleavings. No timestamp worker ran during about 300 seconds after
+close, and no WARN/Oops, deadlocks or persistent TX stalls were observed
+during CAN testing.
+
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+
+---
+Changes in v10:
+- Move the retry fix (v9 03) after TX/IRQ synchronization and block new
+  submissions after a retry until both TX request bits clear.
+- Limit the recovery documentation to CAN core software recovery and
+  clarify that running checks do not serialize recovery with shutdown.
+- Link to v9:
+  https://patch.msgid.link/20261111-rockchip-canfd-restart-close-v9-0-6643f3825ba3@qq.com
+
+Changes in v9:
+- Use workqueue disable/enable operations to prevent timestamp work from
+  rearming after bus-off, balancing repeated stop calls.
+- Move worker requeueing and initial scheduling outside timestamp_lock.
+- Restore and flush device interrupt masking immediately after hardware
+  reset, before the remaining controller configuration.
+- Count consumed RX FIFO entries discarded while TX is disabled.
+- Link to v8:
+  https://patch.msgid.link/20261108-rockchip-canfd-restart-close-v8-0-3e7a23fd9eae@qq.com
+
+Changes in v8:
+- Merge the previously submitted Rockchip TX fixes, with TX serialization
+  before the retry fix.
+- Move retained-skb handling and the missing-echo guard into the echo
+  failure fix, using the original skb as the frame-data source.
+- Establish the TX/RX critical sections and caller-held helper locking in
+  the TX serialization patch, covering queue updates, TX diagnostics and
+  RX pending checks, with assertions for command writes.
+- Reuse those critical sections in the bus-off/restart lifecycle patch.
+- Rebase onto the latest testing branch in the mkl/linux-can-next repository.
+- Link to the Rockchip TX fixes:
+  https://lore.kernel.org/linux-can/tencent_E25C9BE6689264E4138A464803B810FDFD09@qq.com
+- Link to v7:
+  https://patch.msgid.link/20261106-rockchip-canfd-restart-close-v7-0-accdb11bc845@qq.com
+
+Changes in v7:
+- Clarify that running checks do not serialize recovery with close, and
+  keep the restart-ms example tied to configuration while down.
+- Introduce Rockchip restart/IRQ synchronization and TX protection
+  together, keeping close cancellation and open failure cleanup in
+  separate patches.
+- Build on the CAN skb and Rockchip TX fixes, reusing the TX lock and
+  adapting failure cleanup to the updated skb ownership contract.
+- Link to v6:
+  https://patch.msgid.link/20261017-rockchip-canfd-restart-close-v6-0-ed605feb4b6e@qq.com
+
+Changes in v6:
+- Update the can_bus_off() comment and document the running-interface
+  requirement for automatic recovery.
+- Explain Rockchip's use of the cancellation helper.
+- Release the original TX skb after unlocking.
+- Abort TX submission if echo preparation fails.
+- Link to v5:
+  https://patch.msgid.link/20261015-rockchip-canfd-restart-close-v5-0-ae77327037c9@qq.com
+
+Changes in v5:
+- Drop consumed RX FIFO entries under tx_lock when TX is disabled
+  instead of only skipping echo filtering.
+- Link to v4:
+  https://patch.msgid.link/20261015-rockchip-canfd-restart-close-v4-0-ad149ff79450@qq.com
+
+Changes in v4:
+- Serialize timecounter_cyc2time() with the worker's timecounter_read()
+  and startup's timecounter_init() using timestamp_lock.
+- Update rkcanfd_skb_set_timestamp() to take a non-const private pointer
+  and document the expanded scope of timestamp_lock.
+- Link to v3:
+  https://patch.msgid.link/20261014-rockchip-canfd-restart-close-v3-0-f0eb41090242@qq.com
+
+Changes in v3:
+- Replace disable_irq()/enable_irq() in Rockchip restart with device
+  interrupt masking, mask readback, irq_suspended and synchronize_irq().
+- Use release/acquire ordering when resuming the IRQ handler.
+- Initialize timestamp delayed work once at probe and synchronously
+  cancel it before restart reinitializes the timecounter.
+- Balance RX offload enablement when request_irq() fails during open.
+- Prevent timestamp work from reading the counter or rearming after
+  deactivation, with cancellation outside the lock.
+- Drain TX submission and RX-side echo users before publishing BUS_OFF,
+  protecting the core's pre-restart echo flush.
+- Serialize carrier restoration, IRQ enablement and queue wake with a new
+  bus-off; suspend shared IRQ handling during open until startup finishes.
+- Link to v2:
+  https://lore.kernel.org/linux-can/tencent_82C93561D200C84C24608C80049C23EEF80A@qq.com/
+
+Changes in v2:
+- Split the series into the common checks, the cancellation helper, and
+  its use in Rockchip.
+- Check netif_running() after the do_set_mode capability check and before
+  the restart notification, echo cleanup, and carrier update.
+- Only queue automatic recovery for a running interface; keep reporting
+  bus-off and make the log message match the scheduling decision.
+- Add close_candev_cancel_restart_sync() in linux/can/dev.h and use it in
+  close_candev() without changing the existing cleanup order.
+- Replace the Rockchip mutex and closing flag with an early call to the
+  helper. Drop the extra close-path IRQ synchronization and mask readback.
+- Retain IRQ exclusion around hardware reinitialization in the restart
+  callback.
+- Link to v1:
+  https://lore.kernel.org/linux-can/tencent_5802EE88434010229EDF7A53084D994C6106@qq.com/
+
+---
+Cunhao Lu (10):
+      can: rockchip_canfd: prevent TX stall on echo skb failure
+      can: rockchip_canfd: serialize TX state and command writes
+      can: dev: check netif_running() before bus-off recovery
+      can: dev: add close_candev_cancel_restart_sync()
+      can: rockchip_canfd: cancel bus-off restart before closing the device
+      can: rockchip_canfd: disable RX offload on open failure
+      can: rockchip_canfd: serialize TX with bus-off and restart
+      can: rockchip_canfd: retry the outstanding TX buffer
+      can: rockchip_canfd: prevent timestamp work from rearming after bus-off
+      can: rockchip_canfd: serialize timecounter timestamp conversion
+
+ Documentation/networking/can.rst                   |   9 +-
+ drivers/net/can/dev/dev.c                          |  17 ++-
+ drivers/net/can/rockchip/rockchip_canfd-core.c     |  79 ++++++++++++-
+ drivers/net/can/rockchip/rockchip_canfd-rx.c       |  30 +++--
+ .../net/can/rockchip/rockchip_canfd-timestamp.c    |  41 ++++++-
+ drivers/net/can/rockchip/rockchip_canfd-tx.c       | 124 +++++++++++++++++++--
+ drivers/net/can/rockchip/rockchip_canfd.h          |  19 +++-
+ include/linux/can/dev.h                            |  17 +++
+ 8 files changed, 303 insertions(+), 33 deletions(-)
+---
+base-commit: 48bcad36a131fa67a29a5ac430aceedf2d6f3d0f
+change-id: 20261013-rockchip-canfd-restart-close-ebde5954f1bf
+
+Best regards,
+--
+Cunhao Lu <1579567540@qq.com>
 -- 
-Best, 
-Chaoyi
+Cunhao Lu <1579567540@qq.com>
+
+
 
