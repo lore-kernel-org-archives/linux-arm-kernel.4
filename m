@@ -2,104 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F129960A3823
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB76606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jgu7JmF8;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=KREwcBDh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MB0gTwJi;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJhnAZeb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kt06A0MH+qfG9ZvKxjypQZh5+ddUmNw+wBhAmL1WFHU=; b=jgu7JmF8CGzLGH
-	PvA5Fbx9DsWTLjJzJIHQRYFHsTAvqGT4StqSZQjLyjnNvpbsgdJiEoMXVVA6X2AFapHMuqqrlzdGB
-	Iqw0Zzl4BnvFMWxrrvVmne1fQ2dSOylHr1+BOyJnko/RFtOQt8wJV4vq1XIBlUGpjy/Km7F72BFxe
-	czq46ms8EWFioTwbpJWSHzQsnPeWKueSKSu0MDqETn+O5niIQubTkYPYBy3KKS7MWRvIz2vvqsC5q
-	1xsGCD9UPak+71BdjPqNOfkexc7lawAD8vawHh3TFi31pnKvTVEkoWTsVzsz9TDoTcyrfRNHlvVRC
-	9HKvLT3eM+YV20WGihIg==;
+	List-Owner; bh=hR91UODAx/Wq46Oqvker2+0oOGfN/938YgVkttuCpCs=; b=MB0gTwJibwYETo
+	JBQYCt6PY+BoyJF/cdH1G1tQ5kAcaCpQzN3r73bnkNTWDVzzNl3LofeNUOCzCbAZAg21iA3MlcSSb
+	eM/4z7fZTq07O3Zn9tlUIImEEauZmyPxMYdF7oeF7AI6ihoY6YjsoOrM1CmrqQhCiGA68uIAIk7B8
+	0ZIuh0VIwlNzYOgjhNfv/hPEq9Q9YXDrjzburyJClxFIt3psjSpFtudWCckQVvF8GYXrGgrfB8m7s
+	DmUuvYqdhnXjwNyJtHrHLcSGt1Y0/volHQet0fP2Zm2yQCyACFdg8do/zF64TByIqNns3H8okGRZT
+	DvWqTPvtDJfoo7aGU9hw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkum-0000000D31j-3thb;
-	Wed, 16 Dec 2026 09:03:12 +0000
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
+	id 1xdkvv-0000000D48W-2HRc;
+	Wed, 16 Dec 2026 09:04:23 +0000
+Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkuj-0000000D311-34eW
+	id 1xdkvt-0000000D47W-0hSd
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 09:03:11 +0000
-Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c55abbe80d3so128933966b.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:03:08 -0800 (PST)
+	Wed, 16 Dec 2026 09:04:22 +0000
+Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c516a574bffso321739166b.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:04:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797411859; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BZnlxsPtqS2uEhCXwBzqEPHaSOIR+TCRp02NdMyNrfgyTZl7lv71oDusm93vnIPBAK
+         /eInfX4MP9xlJKbR+7vRqrdkJsGV4DEhNveh7qfxcWflISJs6DIZhAt097vjnJuID2HW
+         B7dFDZJVc6L1Hjz1nN0YFpvE1GW6wkbfrWDEydvMK8vfql9negkt+0YDV9p/RMBZZnKm
+         uXEylPWINZqDqdNwylmlWyKv/igAod9Q1hUyPAIXhlXTjvvpPQaovH1QP10vui2zVLhX
+         1vLjm7HCV8CqB7DNTBtiJ/0lMHb/JQIAy7RkKXh8Fau0ooC13ykcP8WVrKD+MyLlJgEV
+         utNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hR91UODAx/Wq46Oqvker2+0oOGfN/938YgVkttuCpCs=;
+        fh=PSLRfcrOZeOVySfhHvSxarmdyAWE/KV5Vpt/KKQpbBg=;
+        b=oCacNkG64EVNl8bfSdGdHK276ohlynihJ3BEZJjobmHLNOIYhzS8QILANphQMhlcfB
+         vWqmbwRIqLRv5XnOxS3qszPoY2PPedP14fE9v/yNw+wlkmxEHCG6YaFY7ISitDqke5AC
+         x3UEx4PZge5BE6A5xyMp0obIkMoqZ3yRVM/N2MAWtCduBnZSTzfvghjQHSTnXTW9XWQ4
+         6bJoBWrKmZpO6J/G4CAdLOQMi+X/YInKnhzzfyFs8uZIP26s8ZSN7CYz8MkOaBZFxScc
+         ifQQdN1aAP5hcJIvvIeLF4Ob54nrTqUQ3plh181T3ORh3yA1jL3HVzk4+chGeVKMA1xx
+         sLZg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1797411787; x=1798016587; darn=lists.infradead.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kt06A0MH+qfG9ZvKxjypQZh5+ddUmNw+wBhAmL1WFHU=;
-        b=KREwcBDhhQalcVr0yCduhqfb2wYVMsskkwfgxi5IaXrNmZToipzb1X1k6d1nMZaxs6
-         MmA1/FfOIpKHOlrQeM+64HnKvA37bTxitFfjGrFuRBbFA+ZSjfLthavc9o3433E7UKnd
-         iexN3lytAAbg/SaZlzx9gZs+bjsv7R0TANPK1SPCzAS4O7viqA5FB6rJEvqxNBfMFLmF
-         W/YgBnJjVE/SPK7jeE1+Ky1mg/LBx4Gyifw8mhKEYw6dGHZjDSNW7MYceLg2WnWj5JCN
-         DLtIkAF/0vFaFyzB89+IzGE1C0qsVP9EZy/Fm/bqonbebk0N8e/x3+i4+I2EoYOlT92E
-         NSHA==
+        d=gmail.com; s=20260707; t=1797411859; x=1798016659; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hR91UODAx/Wq46Oqvker2+0oOGfN/938YgVkttuCpCs=;
+        b=VJhnAZeboCO5UnMn5yoM7U+ec4ZNPXbkfLj4RFSPfDavT+q6bR5PRRoBxEwaZ+jXi2
+         cqSf+qEDhJzIvO58qThXBRMCeFqkMHc6EWh0igsu6GT60JGroaLo84rW/orJg1rVsg7w
+         XZ+CCwEaPtLE0oSVG+2LYpBDce59q3K1kH+d5Wfg7cXY7bWg0oEG/kq3b/zZoCMihZ8u
+         gdYvTVnm91WX82HIjmpa+ymkYsSxcVzEhgvpBi72iwY30/91n0z1e8W3DggmsWxcDEjz
+         kLomvUKVGeaP68W32UjEhh1zOnBvy+RlHIWtfO5gHhfD7tWX9wdXllWZWapbqLn6EOni
+         mOQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797411787; x=1798016587;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797411859; x=1798016659;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kt06A0MH+qfG9ZvKxjypQZh5+ddUmNw+wBhAmL1WFHU=;
-        b=LPeiMoFV+8PPUCretYZpqAQ/zPPyA3a3DATl1kXNSYjVkvjFSPZDJYe9IDHJ5FH6oQ
-         IZoBXhEDKKQBkH8Lx+homzIS60R2M3nX5Q0Sw9f83dk0wfhiatafATnSZHqW8PCY9igC
-         zZa0Aiuw72DB/VYBSdCzyuqU3VgAj4HtuikY2TDbjdLab9qyE62x9mlhPpqKdRTJRg7k
-         HKtS8xGHJcqlSCjO6dKdURvceJXKackt8TVoFeA26Qe+4eYnlNVj2gBi3yyf7p7CgiPo
-         hz6pJ4WTmFYCVRs9gcyhNFbZp5zDJeoAWaLJOH2PfxksCsPOUiI3tENIjoB1lKSyomyU
-         iB3g==
-X-Forwarded-Encrypted: i=1; AL+hErFUamXIJET4Hd4t+7OlR2Hmaoy3fZaf1q4IqIGMUAQIs5v4dCDqAf4qyQ4s8AalK0EHDRVB402iyby9K1EJ9JgB@lists.infradead.org
-X-Gm-Message-State: AB4q+uEd9PnC8XVDg/rQv5TvZTYHTlF0EAzMMZeK74o3qoT7Qr8gXFgT
-	gJVt1ouf3Xl9S+eY6wSC4OFN9jkSKYV88KoqQ30kK2yV5MCYFfo0eJgpzMxdsmjGTUU=
-X-Gm-Gg: AZFdTZcIcmYSPOXGV96b2R7ZOiI2X1MVYedSfvoPS54XhO6XzNwf6613V9noeNTTzO5
-	wGkSTH2KsIv6RqBAM+JzOjU/D4h2iYr+IJ376+EZp9Ut2X2ZVUPearnwmlLmbwmHg/KPyW225v+
-	AkYRb67dTjbiwT6nGVHTFznk6yvVUC+6We8P7C/U/NGa5tVXlYop2MW9l/ig9m7Sf4lwrSZ0Xk9
-	DPBHZb459ucaCpPLuFRp9mCwQAn8j4PmkofMzMThW7P49wYYfugzTjAXvTXuMMDZv9/5nkXqkFH
-	vspiV23bcoa7ja7tO6ioo5d1/9cV+q6sy/LxMwkO6aG2buaLHY7VazpRJ25XvPo26FX0HINFWfh
-	IX2WIsXx8bGdlEsZIqELUV6b7Hi2dpephzJVwBOQ32Pf8MVVx99w/2fs64TaGcqsmdSRZ5lA0QH
-	q2um2MRH+QfoELYvn/oWCB1y28hATfB7wSaExUg1DhQdfE3dgX0HB+t6SNyGJ2/Euz7W3jXxWQ3
-	03pzMn5agjK1VzsoHEsIUTz+go0asBfkITQgLyD/q3v0mMi+K2+wzMTHesNE4A9X+bXs7j19fLy
-	5UVG1xj0PuTbB55I1ITQcSZFMWSfeJ+CnhxYTeLkGVwfnf7b0wW3fnr1XpQH9BgJZN8NoKNSJnF
-	5JGTwNiBArhr2tEGqwNi0GK2t/soLt/tkFeREV0eS
-X-Received: by 2002:a17:906:4fce:b0:c51:9ab1:d1e8 with SMTP id a640c23a62f3a-c566e626aa7mr188778566b.47.1797411787100;
-        Wed, 16 Dec 2026 01:03:07 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90830sm61102066b.14.2026.12.16.01.03.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 01:03:06 -0800 (PST)
+        bh=hR91UODAx/Wq46Oqvker2+0oOGfN/938YgVkttuCpCs=;
+        b=ApJ5Xq53ueLWu9fwhWivAdgOLoU6rXN6FL/ADbi9u9hFZ3P2MSDRgOOVius8Q61UNz
+         qLq5VBVblYTKbG/H6dTvhHj0RiBM9MR11Pl4QhTqtZJ+1Db9ASG7DvXDtudHvsou1CoT
+         QNx9LeHtee/T+eZjvOpCdbUxTWu0lgzy+zwRVwFbsX5yiZwfbcMM1BQfbAWV73HIQnC+
+         H5JWBfdxxtfgZFwkspFeprVNauFGn4f4zinWvz/ZpF6UWKTGHn/eXFNot4Tc7lBS74g5
+         FLjRTCg6UBE5mb/s1LtU1cuwD4vr1rgSJCWMy3lz7x+sogtfPBv5G7+Sg5dnxblNMQYK
+         2Lsw==
+X-Forwarded-Encrypted: i=1; AL+hErHsUZUbiMZ+tumYRPGg+ZEwfjMWzZG/p8ngiWjxsSejlqNUxX1BrCrofBNH+dzArwIwv8ETw+3DzhVg7Ht+AjtX@lists.infradead.org
+X-Gm-Message-State: AB4q+uFDJC8Lm9O7HUQoTBCkZdMkfW7eqaXafx6BC0ljG09nXS0Qr5c2
+	V4IEoNv84y0zVgctx9GBH3qPsRR7zuAUlkZ50EcDwvzinFldkw+Ry1ca27UPL/tMHPnF6Gx+zbY
+	M3kwV/ghpNxMdZcx5wZIB1/1Vj0oixgE=
+X-Gm-Gg: AZFdTZeF/gYBDst0RD6MYxICnXcyhlJf41lL61e1qZ/92IQBwy/dz5D2//JNSjlySBa
+	xcnt7lLiRyiSDsdns6svmaO+qS6wLKZG+teRjtLV9HyNY8cgFz/AVwnKETRbIaWf6DEx6NfzfCl
+	jnmNY5oO88lBfM/yMUJD2giTnB5dMSj4u0T9b3B9EkDe3YAkcDQ/4fDKG4jzLNtwMldFoUpMD+v
+	3eB2/N//YJzG9+4CrZrT3ZyRLT8k1n6IAiPxIharG++zjWd+aDmccEId838Zi+WoCQ6jQUqHruf
+	jv48UBK/kuB8beMXQ1psfpXX7Jqz93tADXLA8dJEI0N+80ML+hxw/fuxFjncYrxd6S9cUIZ6dr2
+	y1Hr1Sfxtnljxwy9/+PeiLAm3je7wuBTd0YPG1LQn25OIq2NmfP+JZx0Tj4pKYBbRdyomJBze1U
+	Mqkrel4r9i/ZMh
+X-Received: by 2002:a17:906:d554:b0:c55:a2bc:f868 with SMTP id
+ a640c23a62f3a-c56751cf158mr106730466b.48.1797411858872; Wed, 16 Dec 2026
+ 01:04:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261216084621.861491-1-wenst@chromium.org> <20261216084621.861491-2-wenst@chromium.org>
+In-Reply-To: <20261216084621.861491-2-wenst@chromium.org>
+From: Inki Dae <daeinki@gmail.com>
+Date: Wed, 16 Dec 2026 18:03:40 +0900
+X-Gm-Features: Aa3M54o00qqeQ4fB5-VA6OoZ2CwUjPQbXCUJRfD_zwR4ezisUcy927loAdlItQk
+Message-ID: <CAAQKjZM5ESUQ_BcxA1dox4i8mYNp=n=ywoMiV6fYiD0=iK2D9w@mail.gmail.com>
+Subject: Re: [PATCH v2 1/3] drm/exynos: hdmi: Move mode_valid to encoder and
+ replace mode_fixup
+To: Chen-Yu Tsai <wenst@chromium.org>
+Cc: Seung-Woo Kim <sw0312.kim@samsung.com>, Kyungmin Park <kyungmin.park@samsung.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 10:03:06 +0100
-Message-Id: <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com>
-Cc: <linux-arm-msm@vger.kernel.org>, <iommu@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for
- instances on MSM8974
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Luca Weiss" <luca.weiss@fairphone.com>,
- =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>, "Dmitry
- Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Joerg Roedel (AMD)"
- <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy"
- <robin.murphy@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Konrad Dybcio" <konradybcio@kernel.org>, "Rob Clark"
- <robin.clark@oss.qualcomm.com>, "Bjorn Andersson" <andersson@kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com> <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com> <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com> <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
-In-Reply-To: <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_010309_841939_310A6EAC 
-X-CRM114-Status: GOOD (  18.56  )
+X-CRM114-CacheID: sfid-20261216_010421_243211_6DCA4401 
+X-CRM114-Status: GOOD (  27.51  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,83 +123,185 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Dec 14, 2026 at 5:24 PM CET, Luca Weiss wrote:
-> On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
->> On Thu Oct 15, 2026 at 9:59 PM CEST, Micha=C5=82 Szczepaniak wrote:
->>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
->>>
->>>> Qualcomm MSM8974 platform has five SMMU instances, used by display, GP=
-U,
->>>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
->>>
->>> Hi Dmitry,
->>>
->>> sorry to barge in but I just wanted to let you know that I=C2=A0
->>> gave this series a try on the Motorola Moto X 2014 (victara,
->>> MSM8974PRO-AC, PM8941 + PM8841) on top of v7.3-rc7 with the
->>> msm8974-mainline patches and "clk: qcom: mmcc-msm8974: add
->>> GENPD_FLAG_NO_STAY_ON".
->>>
->>> Display (command mode panel) works through the MDP IOMMU. The GPU
->>> works too: the Sailfish OS compositor renders on freedreno (Mesa
->>> 25.1.8) through the GPU IOMMU, and I don't see the reboot reported
->>> on FP2. I tried 3D acceleration, and it works without issues.
->>
->> Could you please share your kernel branch, .config and kernel cmdline?
->>
->> Even trying on exactly v7.3-rc7 with the changes I hit the same issue
->>
->> [   63.961164] msm_mdp fd900100.display-controller: [drm:adreno_request_=
-fw [msm]] loaded qcom/a330_pm4.fw from new location
->> [   63.963249] msm_mdp fd900100.display-controller: [drm:adreno_request_=
-fw [msm]] loaded qcom/a330_pfp.fw from new location
->> [   64.963997] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting=
- to drain ringbuffer 0 rptr/wptr =3D 20/12
->> (and then many many kernel errors on screen, but USB is already dead
->> apparently)
->>
->> I'm essentially on a branch with these commits:
->>
->>
->> * ARM: dts: qcom: msm8974: add MDSS reset
->> * clk: qcom: mmcc-msm8974: add GENPD_FLAG_NO_STAY_ON
->>
->> * dt-bindings: iommu: qcom,iommu: document the MSM8974 IOMMUs
->> * iommu: arm-smmu: add global register definitions used by the QSMMU
->> * iommu: qcom_iommu: extract context bank programming into a helper
->> * iommu: qcom_iommu: support the short-descriptor pagetable format
->> * iommu: qcom_iommu: handle the SMMU global register space
->> * iommu: qcom_iommu: support non-TZ-managed instances
->> * iommu: qcom_iommu: restore context bank state after power collapse
->> * iommu: qcom_iommu: halt the micro-MMU while programming context banks
->> * iommu: qcom_iommu: allow faulting transactions to terminate
->> * iommu: qcom_iommu: program BFP (prefetch) settings
->> * iommu: qcom_iommu: add the MSM8974 instances
->> * ARM: dts: qcom: msm8974: add the IOMMUs
->>
->> Kernel cmdline being "cma=3D256m console=3Dtty0"
->>
->> @Dmitry: I still need to try your suggestion... didn't have much time
->> for this platform lately :(
+Hi,
+
+Moving mode_valid to the encoder and dropping the fallback logic
+resolves the issues I raised in v1. This looks good to me.
+You can ignore my review comment on v1.
+
+Thanks,
+Inki Dae
+
+2026=EB=85=84 12=EC=9B=94 16=EC=9D=BC (=EC=88=98) =EC=98=A4=ED=9B=84 5:46, =
+Chen-Yu Tsai <wenst@chromium.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
 >
-> Quick self-update: tried with this diff that I made a while ago and it
-> works much much better! When starting up kmscube there's still a hang
-> but after it works.
-
-So I tried a bit more now, just oxili_gdsc is not enough but ".flags =3D
-ALWAYS_ON," for oxilicx_gdsc (which also keeps oxili_gdsc on since
-that's the parent) is what's making it work (with that initial hang, but
-still)!
-
-Dmitry, any clue what a proper fix would be?
-
-Regards
-Luca
+> hdmi_mode_fixup() currently scans all connectors looking for one whose
+> legacy connector->encoder matches the HDMI encoder, and falls back to
+> copying the first valid mode from connector->modes into adjusted_mode
+> whenever the requested pixel clock is unsupported.
+>
+> This causes several issues under atomic modesetting:
+> - On an initial enable from a disabled CRTC, legacy connector->encoder
+>   is still NULL during atomic check, so hdmi_mode_fixup() skips mode
+>   validation on the first modeset.
+> - drm_atomic_helper_check_modeset()'s mode_fixup() invokes encoder
+>   ->mode_fixup() even when neither mode_changed nor connectors_changed
+>   is set. On a subsequent non-modeset commit that includes the
+>   connector, connector->encoder now matches and hdmi_mode_fixup() can
+>   silently replace crtc_state->adjusted_mode without triggering a
+>   modeset, leaving hardware state (such as Mixer's MXR_BIT_INTERLACE)
+>   out of sync with adjusted_mode and skipping
+>   drm_atomic_add_affected_planes().
+> - Even on a real modeset, substituting a fallback mode into
+>   adjusted_mode leaves the HDMI PHY and timing generator programmed for
+>   the unadjusted crtc->state->mode (failing the PHY configuration
+>   lookup) while Mixer uses the fallback adjusted_mode, and traverses
+>   connector->modes without holding dev->mode_config.mutex.
+>
+> Move hdmi_mode_valid() from hdmi_connector_helper_funcs to
+> exynos_hdmi_encoder_helper_funcs so both mode probing (via
+> drm_mode_validate_pipeline()) and atomic modesets (via
+> drm_atomic_helper_check_modeset()) validate the HDMI PHY pixel clock and
+> reject unsupported modes cleanly. Replace hdmi_mode_fixup() with a
+> minimal hdmi_atomic_check() that drops the broken fallback loop and only
+> calls drm_mode_set_crtcinfo() when mode_changed or connectors_changed is
+> set.
+>
+> This bug was identified and the fix and commit message were drafted with
+> an AI coding assistant (Antigravity / Gemini 4 Neon). Compile-tested for
+> arm64 with LLVM=3D1 W=3D1; not runtime-tested on Exynos hardware.
+>
+> Fixes: 47a7deff3606 ("drm/exynos: atomic phase 3: use atomic .set_config =
+helper")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+> ---
+>  drivers/gpu/drm/exynos/exynos_hdmi.c | 65 +++++-----------------------
+>  1 file changed, 11 insertions(+), 54 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exyno=
+s/exynos_hdmi.c
+> index ad36446c6bbb..149dcd9492df 100644
+> --- a/drivers/gpu/drm/exynos/exynos_hdmi.c
+> +++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
+> @@ -930,10 +930,10 @@ static int hdmi_find_phy_conf(struct hdmi_context *=
+hdata, u32 pixel_clock)
+>         return -EINVAL;
+>  }
+>
+> -static enum drm_mode_status hdmi_mode_valid(struct drm_connector *connec=
+tor,
+> +static enum drm_mode_status hdmi_mode_valid(struct drm_encoder *encoder,
+>                                             const struct drm_display_mode=
+ *mode)
+>  {
+> -       struct hdmi_context *hdata =3D connector_to_hdmi(connector);
+> +       struct hdmi_context *hdata =3D encoder_to_hdmi(encoder);
+>         int ret;
+>
+>         DRM_DEV_DEBUG_KMS(hdata->dev,
+> @@ -952,7 +952,6 @@ static enum drm_mode_status hdmi_mode_valid(struct dr=
+m_connector *connector,
+>
+>  static const struct drm_connector_helper_funcs hdmi_connector_helper_fun=
+cs =3D {
+>         .get_modes =3D hdmi_get_modes,
+> -       .mode_valid =3D hdmi_mode_valid,
+>  };
+>
+>  static int hdmi_create_connector(struct drm_encoder *encoder)
+> @@ -993,59 +992,16 @@ static int hdmi_create_connector(struct drm_encoder=
+ *encoder)
+>         return ret;
+>  }
+>
+> -static bool hdmi_mode_fixup(struct drm_encoder *encoder,
+> -                           const struct drm_display_mode *mode,
+> -                           struct drm_display_mode *adjusted_mode)
+> +static int hdmi_atomic_check(struct drm_encoder *encoder,
+> +                            struct drm_crtc_state *crtc_state,
+> +                            struct drm_connector_state *conn_state)
+>  {
+> -       struct drm_device *dev =3D encoder->dev;
+> -       struct drm_connector *connector;
+> -       struct drm_display_mode *m;
+> -       struct drm_connector_list_iter conn_iter;
+> -       int mode_ok;
+> -
+> -       drm_mode_set_crtcinfo(adjusted_mode, 0);
+> -
+> -       drm_connector_list_iter_begin(dev, &conn_iter);
+> -       drm_for_each_connector_iter(connector, &conn_iter) {
+> -               if (connector->encoder =3D=3D encoder)
+> -                       break;
+> -       }
+> -       if (connector)
+> -               drm_connector_get(connector);
+> -       drm_connector_list_iter_end(&conn_iter);
+> -
+> -       if (!connector)
+> -               return true;
+> -
+> -       mode_ok =3D hdmi_mode_valid(connector, adjusted_mode);
+> -
+> -       if (mode_ok =3D=3D MODE_OK)
+> -               goto cleanup;
+> -
+> -       /*
+> -        * Find the most suitable mode and copy it to adjusted_mode.
+> -        */
+> -       list_for_each_entry(m, &connector->modes, head) {
+> -               mode_ok =3D hdmi_mode_valid(connector, m);
+> -
+> -               if (mode_ok =3D=3D MODE_OK) {
+> -                       DRM_INFO("desired mode doesn't exist so\n");
+> -                       DRM_INFO("use the most suitable mode among modes.=
+\n");
+> -
+> -                       DRM_DEV_DEBUG_KMS(dev->dev,
+> -                                         "Adjusted Mode: [%d]x[%d] [%d]H=
+z\n",
+> -                                         m->hdisplay, m->vdisplay,
+> -                                         drm_mode_vrefresh(m));
+> -
+> -                       drm_mode_copy(adjusted_mode, m);
+> -                       break;
+> -               }
+> -       }
+> +       if (!crtc_state->mode_changed && !crtc_state->connectors_changed)
+> +               return 0;
+>
+> -cleanup:
+> -       drm_connector_put(connector);
+> +       drm_mode_set_crtcinfo(&crtc_state->adjusted_mode, 0);
+>
+> -       return true;
+> +       return 0;
+>  }
+>
+>  static void hdmi_reg_acr(struct hdmi_context *hdata, u32 freq)
+> @@ -1580,7 +1536,8 @@ static const struct drm_encoder_funcs exynos_hdmi_e=
+ncoder_funcs =3D {
+>  };
+>
+>  static const struct drm_encoder_helper_funcs exynos_hdmi_encoder_helper_=
+funcs =3D {
+> -       .mode_fixup     =3D hdmi_mode_fixup,
+> +       .mode_valid     =3D hdmi_mode_valid,
+> +       .atomic_check   =3D hdmi_atomic_check,
+>         .enable         =3D hdmi_enable,
+>         .disable        =3D hdmi_disable,
+>  };
+> --
+> 2.56.1.987.g2ec0ab4260-goog
+>
+>
 
