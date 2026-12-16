@@ -2,73 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D933E606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD50606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4qvdYbNl;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CFru4WEx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J3ADIFq3;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqZqS78z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mo8+rNQrvQo/l2qujX97Iv5OIjkp7Cso6EFbsg5jLII=; b=4qvdYbNlN+C5AH
-	V2S+3nZIVQqOa/3NfbpocPYGSABa4Z1VLmR0UPKiAZDWppUVpTVd/4jdrrVekVrJdhSXxcG1QBvG5
-	ToMYkye39kK33Ici4+03HmJsq2D7WZL5zDw2W3kljXtmlBRRcUOelF8weSUVPzioGgNzz3TBaYHt5
-	F5dSrRv0NC5RBQUtLZmEqziISFcA1wmulCrbzr/3eLCX8sPTzFXg1SugffSzfjt5r2BbZ+fN6dFpO
-	USJwAs5TofDtIHjuglvmTx0ZpHgxI0+udB5N3s5XF2m48HozEAjVuNXtIsMp8r+EOs4lyWWibeZMb
-	2JDALyfZ9/4uoKI/vYqg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=nCJu1cnBIyLfTU/B4a0reIl4igeNKbsStHYQ/bPEQEg=; b=J3ADIFq327PKzPebJdH67BwKDj
+	3gk5PgUOcgyRLy+ZKNhPjNWSCxoH+lpEFGZvlpwTkCUws7dSwm0MRA1FY7yVb5wJkOu2mCl2JlNx2
+	5Zbk1UyMkvOShkZf5luMNHWjcxUrdKQunwIpIjrZpicTDgNYjhmbp2bb1MtRyA2Z4iyZV5UPF+FEn
+	0WtIJAcgPg4cRsfinufacfNZEqjLOOy1RtwpfgBrpDJIH1c/3y6FSwwu/qByHMf/GZpGUfL0F3IQh
+	qUlVMlmdK1WUU/c0aqbUqJvJrVsZHfoPAqmboWU+v+Gy/yc5yqedy/onY62I8hFugVgISHFoilDBJ
+	31m1Fiyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdl9k-0000000D6nR-3046;
-	Wed, 16 Dec 2026 09:18:40 +0000
-Received: from mail-m82204.xmail.ntesmail.com ([156.224.82.204])
+	id 1xdlCY-0000000D72G-40W3;
+	Wed, 16 Dec 2026 09:21:34 +0000
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdl9d-0000000D6l4-25iL;
-	Wed, 16 Dec 2026 09:18:38 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71244feef;
-	Wed, 16 Dec 2026 17:18:28 +0800 (GMT+08:00)
-Message-ID: <76c21597-ddf8-4b0f-bd97-1d2d3d662c07@rock-chips.com>
-Date: Wed, 16 Dec 2026 17:18:27 +0800
+	id 1xdlCV-0000000D71B-2DAI
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 09:21:32 +0000
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-49412eb1474so1021781f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:21:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797412889; x=1798017689; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nCJu1cnBIyLfTU/B4a0reIl4igeNKbsStHYQ/bPEQEg=;
+        b=nqZqS78zUi0OFcNDahxnmD/1JRCte2CPJfS6zlwbvOwoJvupWRmcuHNbac0FeQyPOK
+         SmbN6DHxnc2Bv9aINkvMrWMvmjmGaW5P8y1CqZzB6EZDg2/+Y9gz/ywpWasQhPbWq5QI
+         cIiHtThcL4GPqs68Rc1UvVsQ6FBhjmPk2u7k2P6co1mKf0b9lGTnZKZcbEC0DAGKKGZS
+         x/jsU8Bus7RebC7SkpGUmQKPMdu2B2QHXOqM30FuTeuF8Msy4oAUSDLzeOpX6M8eUe3A
+         wHbYYojeqYlbvWT9QvUs7eprKpWJSNL4j7BCdj1UaCeFqDGaqu2eyXl4bhbhK5LuRJUt
+         hJzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797412889; x=1798017689;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nCJu1cnBIyLfTU/B4a0reIl4igeNKbsStHYQ/bPEQEg=;
+        b=DIyNl3UxyyOFCwZwvszxudLJprSuJTA62qNRHIxmc2MV/iGcLTeWy3kKhqYWKsGo0x
+         4Pangoh1KovDDGTQFjSxQ6YsGbhFum7o422UKOllsqgEbFdLc5trO/Ecx5fh9pfpAVa6
+         ZseTw8rPLe/3j1qeFnp8gTPxt4aXTAJi+h4tcVeYM8EsVLCLZicUwaydBnGUTUFeNUsU
+         twUqUYq3OsHBrruM8pur6FAcOo4K6VteyyTWgdvgFKxAhC6G8bsdmOyGR288kLfHjU/P
+         2P5AzTbxdK1WzVUe5p6QkKEfvJoNDrgSb2H/jAjosSmXDQf6Qb8OGS+gQPPhhpmmScdJ
+         tFaw==
+X-Forwarded-Encrypted: i=1; AL+hErEwQBxor9gv7IcBacW12p8EDVWVQZwD+aLhehkv6rceyM7fZHxaTQMOtM6RC9NIXsqKLbHEpCyfIWDEbUxc+wsV@lists.infradead.org
+X-Gm-Message-State: AB4q+uE4uPCqFfMjsq0rcthzSTTF1pgh28pSCAmH5X230u6X0i1Y13uN
+	sxPY5YvxwNnV95mwVP03rupPputKcZYEbKtq7osYtCzJFfVm7wimQvcU
+X-Gm-Gg: AZFdTZeeb/h5dSSnUWt6d6R3QVB6A5cajU0YKNv2H8kCkCkftjEys4YLK2drkBcnIEW
+	ACWIqy/DHYTukLHucNqCadEOgUMAedMdPhuXT+tkjbdfoeQHNj01qdeYPOTa5w0Rqyl9Hiu3KWv
+	F1CU3rcr4OoQx456qZ5FQIKIV62t5PaFyGFFjC/3tbEiJ6exoZz9PfcMMbBIqPBnWadPbmjMx1x
+	e2N1dbYRdcmvrcclF6uc/hizRz5a3U2uqMqpvXsaqOhbKWnzMnQ7Q8P9XyEwUvCTmQH0E45Jmo5
+	Mh7dVd5dOpgfFR3oOC2dXK7QSJT+2JL5L7ms/2bSOFJoBllBlc4HBQRHahq7Tpniny3I60KcapO
+	ytA9ARlPPnS9PYcylnM4K2ZmFNxU+hVA8uayTClKd5cQFurSVQYLdKbnOBQxtZ5W++l+981cAII
+	JCupJZWb7pQdX7tm+w0L+dvc9d0tCZmdLVs0nFV7tbNP370ip7zW7vAZdxdjd7Hag9uBzUNS31C
+	mg5HJX3aKtB0YjBzm8hxpLbJijeIag6Cx4Jfhu0BhVY39nHC3uOdcDY2CLW+1wCuossk+vfmqT1
+	BoQf9C3jb7+aSi9WYgnmx4Lq7DOqrsopZuA/XloxS0cJti9pn+vbcyBvqD2dnx/SXL0cV7q3xC8
+	a48kYZLU2kqSF9o0YFVPB
+X-Received: by 2002:a05:6000:2405:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4ea5cbc8dbbmr3325373f8f.45.1797412889341;
+        Wed, 16 Dec 2026 01:21:29 -0800 (PST)
+Received: from angelo-Precision-7550 ([45.139.101.255])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327a1dsm4292427f8f.34.2026.12.16.01.21.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:21:28 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH v2 0/2] Add the SigmaStar SSD20xD clock generator
+Date: Wed, 16 Dec 2026 10:21:25 +0100
+Message-ID: <20261216092127.1096401-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Chaoyi Chen <kernel@airkyi.com>, Sandy Huang <hjc@rock-chips.com>,
- =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
- <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
- <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com>
- <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com>
- <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
- <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27e255ee403a7kunmc220c0c5930046
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT04YVklLQ0JNS0sfShhPTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=CFru4WExhDitRmnQLhR0PKhVD4GjfCb8DW2T5E4KADnfzbdNXsdcSsARD/KQ7zw5Dpqe4FCxjs4BWGnyqPPFCrJNFc5AWGmsKY1KIRSOlqQPOtHA9HquTK5pLJjarT72Z8coQ/g+l+hUJXnJFDScwHKD9qXZbVUzlPdXFlAh8mY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=mo8+rNQrvQo/l2qujX97Iv5OIjkp7Cso6EFbsg5jLII=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_011834_248092_E61C4722 
-X-CRM114-Status: GOOD (  18.60  )
+X-CRM114-CacheID: sfid-20261216_012131_578719_C3C6B02E 
+X-CRM114-Status: GOOD (  14.92  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,105 +109,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/2026 4:55 PM, Chaoyi Chen wrote:
-> On 12/16/2026 4:41 PM, Alexey Charkov wrote:
->> On Wed, Dec 16, 2026 at 12:32 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
->>>
->>> Hi Alexey,
->>>
->>> On 12/16/2026 4:24 PM, Alexey Charkov wrote:
->>>> Hi Chaoyi,
->>>>
->>>> On Tue, Dec 15, 2026 at 3:44 PM Chaoyi Chen <kernel@airkyi.com> wrote:
->>>>>
->>>>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>>>>
->>>>> HDMI and DP generally require an accurate pixel clock, otherwise it
->>>>> may cause display glitches.
->>>>>
->>>>> Let's check it in vop2_crtc_atomic_check().
->>>>>
->>>>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>>>> ---
->>>>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 29 ++++++++++++++++++++++++++++
->>>>>  1 file changed, 29 insertions(+)
->>>>>
->>>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> index 76d151b8bc52..16c0e4ae24d1 100644
->>>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> @@ -2053,6 +2053,31 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
->>>>>         return 0;
->>>>>  }
->>>>>
->>>>> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
->>>>> +                                       struct drm_crtc *crtc,
->>>>> +                                       struct drm_atomic_commit *state,
->>>>> +                                       struct drm_crtc_state *crtc_state)
->>>>> +{
->>>>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
->>>>> +       unsigned long request_rate, round_rate;
->>>>> +
->>>>> +       if (crtc_state->active &&
->>>>> +           drm_atomic_crtc_needs_modeset(crtc_state) &&
->>>>> +           (vcstate->output_type == DRM_MODE_CONNECTOR_HDMIA ||
->>>>> +            vcstate->output_type == DRM_MODE_CONNECTOR_DisplayPort)) {
->>>>> +               request_rate = crtc_state->mode.clock;
->>>>> +               round_rate = clk_round_rate(vp->dclk, request_rate * 1000) / 1000;
->>>>> +               if (round_rate != request_rate) {
->>>>
->>>> This looks overly strict. I'm pretty sure the VESA spec allows for a
->>>> ~0.5% tolerance around the requested rate, so this check will fail on
->>>> perfectly workable pixel clocks for weird display modes (i.e. not 594,
->>>> not 1188 but some obscure non-round rate - I've run into a lot of
->>>> those when sampling a dozen of different monitors my colleagues had
->>>> access to).
->>>>
->>>> Should the check be on a range around the requested rate instead? In
->>>> my testing, up to ~0.2% deviation worked fine, but not necessarily
->>>> 0.5%. This is important because we only use a table lookup for PLL
->>>> rates in Linux, lacking the automatic parameter calculation that the
->>>> vendor kernel and U-Boot use. We cannot realistically anticipate the
->>>> parameters for every single obscure dclk rate that every display
->>>> vendor decided to include in their EDID.
->>>>
->>>
->>> Yes, the current implementation is still quite rough. The main reason
->>> I did this is that the HDMI PLL can basically generate any frequencies
->>> we want . I will relax the requirements in the next version.
->>
->> HDMI yes, but DP less so, as it relies on a system PLL for its dclk
->> sourcing. Furthermore, our current defaults leave the dclk parents at
->> a shared system PLL rather than a dedicated fractional PLL, which
->> further complicates things for DP. In my local Flipper tree I'm
->> reparenting RK3576 VP0/VP1 dclks onto VPLL. This has been working fine
->> for some months in our testing, so I'll probably send patches for that
->> after the merge window (though I can't vouch for other SoCs).
->>
-> 
-> What patch are you referring to? Do you mean adding some special
-> frequency points to the PLL table?
-> 
->> For HDMI I would expect that this check always passes anyway - doesn't it?
->>
-> 
-> Basically yes. More generally, it depends on whether the parent clock can be
-> assigned to the HDMI PLL.
-> 
+This series adds the clock generator (CLKGEN) of the SigmaStar SSD201
+and SSD202D: the binding with its clock ID header, then the driver. The
+driver includes the new header, so both patches should go through the
+clk tree.
 
-And no.. If pixel clock > 600MHz，the HDMI PLL will be used by FRL,
-so in that case we have to use the CRU like VPLL.
+v2 addresses Uwe's review of v1 [1]. It also adds the clock of the
+memory-mapped window of the SPI flash controller, which the SigmaStar
+QSPI driver [2] uses. The compatible still names the SSD20xD family,
+like the gpio, timer and qspi bindings of the same SoCs; the commit
+message of patch 1 explains why.
 
+I tested v2 on a Purple Pi R1 (SSD202D), with the UARTs and the QSPI
+controller taking their clocks from CLKGEN and without
+clk_ignore_unused. The console keeps working after the unused clocks are
+disabled, the unused gates are turned off, and the window clock is
+enabled with bit 5 set even after I clear it from U-Boot. The QSPI
+driver reads the SPI NAND through the window, and UBI attaches to the
+rootfs partition with no corrupted blocks.
+
+The DTS changes that use the block will be sent separately.
+
+[1] https://lore.kernel.org/r/20261211153336.1657776-2-angelo.compagnucci@gmail.com
+[2] https://lore.kernel.org/r/20261211204902.2497797-2-angelo.compagnucci@gmail.com
+
+Angelo Compagnucci (2):
+  dt-bindings: clock: Add SigmaStar SSD20xD CLKGEN
+  clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
+
+ .../bindings/clock/sstar,ssd20xd-clkgen.yaml  |  80 +++++++
+ MAINTAINERS                                   |   2 +
+ drivers/clk/mstar/Kconfig                     |  11 +
+ drivers/clk/mstar/Makefile                    |   1 +
+ drivers/clk/mstar/clk-ssd20xd-clkgen.c        | 222 ++++++++++++++++++
+ .../dt-bindings/clock/sstar,ssd20xd-clkgen.h  |  22 ++
+ 6 files changed, 338 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/clock/sstar,ssd20xd-clkgen.yaml
+ create mode 100644 drivers/clk/mstar/clk-ssd20xd-clkgen.c
+ create mode 100644 include/dt-bindings/clock/sstar,ssd20xd-clkgen.h
+
+
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
 -- 
-Best, 
-Chaoyi
+2.53.0
 
 
