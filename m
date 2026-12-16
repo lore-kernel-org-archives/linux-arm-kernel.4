@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87774606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC05D606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:03:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pVSPTf/d;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bB0AHrzO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NAHY2n6k;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4IO29UL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=B1VT9WOWVfFu/FJU/BhuDtslgltxS3p0HLvc/vUngKc=; b=pVSPTf/dqiLnGDyISX86hR+Bve
-	645bzgCmDVl5Liw9RAsJhylQYlQ+8m1w0431aCnVZI0gz+aBskpo/PJEIfqz3b79y5DXwyIR5/VmU
-	N0dT/wf7CggXZSpdzX2KO3M78THTirNdgddCKOe5j24rL/A8FsYhdM0NSkKAKv/JCQkXsVEH6zZsx
-	L/IeZCw4D2m5qiCqYFCsv0T33VcEZjwE3A7j3bFZgNz2qmrCLg7rSPbCe0vqF2p2b8art5mOO6mDO
-	k1WlXaTLgDk9VMV4f2UEVDNUojQtbHen4d73ag219ovcv66YcMqvQBX5phwtJ7guQX/Q8uN02t1/4
-	KCzKQ8SA==;
+	bh=MyVZFcqz0Zz9KgTPcoKLnSuLlOUBt+4uBzepjuZOsLw=; b=NAHY2n6kwBjUCNRUFpuUbA7Bmm
+	dQK5kAE1Bzis9AyoBcEf0MNXoebpSmk5awnbRhjOWv0lYQZFsUtl4iNT8ddIV5+BRLzHoNzKpOWNU
+	ZYm22/+GCOXJ+TLklP09Ml1b14Se8ql3tI++I0+SNvxzrEW2BH2GFjWEgoGn9QQs9+gcD4r0dkQoN
+	5jFPbAAusQIZJ3oQCjFOzeX042BmFS3U9zu1HxS0SE5XkVC+d64w3S2L9eM8kLDygyd6lHI3vOT0h
+	xlU4c6YZDPEHt9T/p1cS1yDJ/jRif6T4UJWV3cNz1/9E1itidd33hxSFJ5/lMXn3+cmcxN8K5Xchz
+	Z8xE4nrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlr5-0000000DIP8-1Key;
+	id 1xdlr5-0000000DIPQ-2DaB;
 	Wed, 16 Dec 2026 10:03:27 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlqy-0000000DIMO-36FK
+	id 1xdlr0-0000000DINB-0RAz
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 10:03:20 +0000
+	Wed, 16 Dec 2026 10:03:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1BA96626D8;
+	by tor.source.kernel.org (Postfix) with ESMTP id 8C7B3626DC;
+	Wed, 16 Dec 2026 10:03:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94CA71F01565;
 	Wed, 16 Dec 2026 10:03:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A4C71F01567;
-	Wed, 16 Dec 2026 10:03:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415399;
-	bh=B1VT9WOWVfFu/FJU/BhuDtslgltxS3p0HLvc/vUngKc=;
+	s=k20260515; t=1797415401;
+	bh=MyVZFcqz0Zz9KgTPcoKLnSuLlOUBt+4uBzepjuZOsLw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bB0AHrzO3jnUaunSEIZoLO6oYUoxUfetn9aN/BDWbI3iVsdg0wd5Zozs4k5uqBrux
-	 kdvy99GOjYxSRC7XIduY1butyASlXxhbGBvgt/1spfK48NPHWP03AbudQy4aNbyGSJ
-	 7+5BwB9Fuw6eTl3fFNwFH6FWmLaezDvu/UYziqGoBgpTr7QczzSlfmvixAL9X7GMgV
-	 w4dI7IRili5/LO9u/XAm8aZDkLMz1t3la7OP9nubGiZPV6dgWjG8pkTiiv45WMxm/Q
-	 QC5ggqcM7EoUrTozzWFbMhB5xUINB+xwE18Pa8P01p9LsGLJXtr3Yq+1mb+RRoDdca
-	 r9+1N6r1t8mcA==
-Subject: Re: [PATCH net-next v3 07/10] net: sparx5: vcap: add lpm vcap implementation
+	b=A4IO29ULwm0K8przOEb0BL691irs/95YcSaQuRA1BNdWC30P1Zpq4A1bmRrs/WxhW
+	 0blMV8eRzB1bFuTgcba8hM5bnh61fBnWn9byQW8TmNXq2BWXOLvVQrj0+x1vzQxU/m
+	 LzsuDljn74m3SA5AebfzkTN8VPfePYdDqxunlSHfIv8cNpwIZyxSQDd0hhCtKxSX0A
+	 XFn6pj0F9SYr7ZqqCJwFKzxB0+oyRpviclsCV18Z5dsehNXHnUXhF/4Ga7jPLWQEFj
+	 hzCn0DwMuKwgvWEFmosh4i6u0ZLRJS5q3/WtZWFnnDf7lvQ5iiwYiCVxWXJ5W4Es/w
+	 vdwQbKr3ciqkQ==
+Subject: Re: [PATCH net-next v3 08/10] net: sparx5: track IPv4 and IPv6 FIB entries
 From: netdev-bot+sashiko@kernel.org
 To: jensemil.schulzostergaard@microchip.com
 Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
@@ -52,11 +52,11 @@ Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horatiu.vultur@microchip.com, linux-arm-kernel@lists.infradead.org,
  netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 10:03:18 +0000
-Message-ID: <179741539868.3136.4563821036678994377@kernel.org>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-7-5f6325333bea@microchip.com>
-References: <20261215-sparx5-l3-fib-tracking-v3-7-5f6325333bea@microchip.com>
-X-sashiko-severity: Low
+Date: Wed, 16 Dec 2026 10:03:20 +0000
+Message-ID: <179741540011.3136.17134179689042328103@kernel.org>
+In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-8-5f6325333bea@microchip.com>
+References: <20261215-sparx5-l3-fib-tracking-v3-8-5f6325333bea@microchip.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -78,116 +78,128 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The commit message does not mention that this patch changes TC
-  flower and TC matchall offload, which userspace can see.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In sparx5_rr_fib_event()
+  (drivers/net/ethernet/microchip/sparx5/sparx5_router.c), a failed…
+- [Low] In drivers/net/ethernet/microchip/sparx5/sparx5_router.c,
+  sparx5_rr_fib_event() returns a bare NOTIFY_BAD when a GFP_ATOMIC…
 
 --
 
-net: sparx5: vcap: add lpm vcap implementation
+net: sparx5: track IPv4 and IPv6 FIB entries
 
-This adds an LPM VCAP instance for sparx5 and lan969x. It is allocated
-from the Super VCAP blocks: block 9 is taken from IS0 CLM-0 on sparx5,
-and the previously unused block 5 is used on lan969x. The existing Super
-VCAP helpers are reused for LPM, with a static keyset selection and no
-default fields.
+This commit registers a FIB notifier and keeps a software copy of every
+route in the main and local tables. Each entry is keyed by prefix, prefix
+length and table, and holds references to the kernel fib_info or to the
+fib6_info siblings. FIB events are moved out of atomic context onto the
+ordered router workqueue, and no LPM rules are programmed yet.
 
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_tc_flower.c b/drivers/net/ethernet/microchip/sparx5/sparx5_tc_flower.c
-> index a171439535025..ad32894d17907 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_tc_flower.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_tc_flower.c
-
-[ ... ]
-
-> @@ -314,8 +315,10 @@ static int sparx5_tc_flower_action_check(struct vcap_control *vctrl,
->  	 */
->  	if (last_actent->id == FLOW_ACTION_GOTO) {
->  		/* Check if the destination chain is in one of the VCAPs */
-> +		admin = vcap_find_admin(vctrl, last_actent->chain_index);
->  		if (!vcap_is_next_lookup(vctrl, fco->common.chain_index,
-> -					 last_actent->chain_index)) {
-> +					 last_actent->chain_index) ||
-> +		    (admin && admin->vtype == VCAP_TYPE_LPM)) {
->  			NL_SET_ERR_MSG_MOD(fco->common.extack,
->  					   "Invalid goto chain");
->  			return -EINVAL;
-> @@ -1569,7 +1572,7 @@ int sparx5_tc_flower(struct net_device *ndev, struct flow_cls_offload *fco,
->  	/* Get vcap instance from the chain id */
->  	vctrl = port->sparx5->vcap_ctrl;
->  	admin = vcap_find_admin(vctrl, fco->common.chain_index);
-> -	if (!admin) {
-> +	if (!admin || admin->vtype == VCAP_TYPE_LPM) {
->  		NL_SET_ERR_MSG_MOD(fco->common.extack, "Invalid chain");
->  		return err;
->  	}
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_tc_matchall.c b/drivers/net/ethernet/microchip/sparx5/sparx5_tc_matchall.c
-> index 4961b49fe1831..2d7f6f493a98b 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_tc_matchall.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_tc_matchall.c
+> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
+> index 068bf8c71b78c..06c6ff7830dd0 100644
+> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
+> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
 
 [ ... ]
 
-> @@ -68,6 +69,23 @@ static int sparx5_tc_matchall_replace(struct net_device *ndev,
->  	}
->  	action = &tmo->rule->action.entries[0];
+> @@ -487,6 +1078,72 @@ static int sparx5_rr_inetaddr_event_handle(struct sparx5 *sparx5,
+>  	return NOTIFY_DONE;
+>  }
 >  
-> +	if (action->id == FLOW_ACTION_GOTO) {
-> +		admin = vcap_find_admin(port->sparx5->vcap_ctrl,
-> +					tmo->common.chain_index);
-> +		if (admin && admin->vtype == VCAP_TYPE_LPM) {
-> +			NL_SET_ERR_MSG_MOD(tmo->common.extack, "Invalid chain");
-> +			return -EINVAL;
-> +		}
+> +/* Handle fib events. Called in atomic context, with rcu_read_lock(). */
+> +static int sparx5_rr_fib_event(struct notifier_block *nb, unsigned long event,
+> +			       void *ptr)
+> +{
+
+[ ... ]
+
+> +	router = container_of(nb, struct sparx5_router, fib_nb);
 > +
-> +		admin = vcap_find_admin(port->sparx5->vcap_ctrl,
-> +					action->chain_index);
-> +		if (admin && admin->vtype == VCAP_TYPE_LPM) {
-> +			NL_SET_ERR_MSG_MOD(tmo->common.extack,
-> +					   "Unsupported goto chain");
-> +			return -EOPNOTSUPP;
-> +		}
-> +	}
-> +
+> +	fib_work = kzalloc_obj(*fib_work, GFP_ATOMIC);
+> +	if (!fib_work)
+> +		return NOTIFY_BAD;
 
 [Severity: Low]
-This isn't a bug, but should the commit message mention these tc
-changes? Userspace can see them, and the commit message doesn't
-describe them.
+What errno does userspace get when this GFP_ATOMIC allocation fails?
 
-Before this patch, no vcap_admin covered chains 6000000-6099999. tc
-requests on that range were rejected only because vcap_find_admin()
-returned NULL. With the new LPM admin, vcap_find_admin() and
-vcap_is_next_lookup() now succeed for that range. The patch therefore
-adds explicit rejections in four places:
+call_fib_notifiers() passes the result through notifier_to_errno().
+NOTIFY_BAD is NOTIFY_STOP_MASK | 0x0002. Once the mask is stripped, the
+result is NOTIFY_OK - 2, which is -EPERM.
 
-  sparx5_tc_flower(): "Invalid chain" (-EINVAL)
-  sparx5_tc_flower_action_check(): "Invalid goto chain" (-EINVAL)
-  sparx5_tc_matchall_replace(): "Invalid chain" (-EINVAL) for an LPM
-    source chain
-  sparx5_tc_matchall_replace(): "Unsupported goto chain" (-EOPNOTSUPP)
-    for an LPM goto target
+fib_table_insert() and fib6_add_rt2node() reject and undo the route on any
+non-zero notifier result. So "ip route add" would fail with "Operation not
+permitted" and no extack message, rather than -ENOMEM.
 
-The error for a matchall goto to chain 6000000 also changes. It used to
-fail in vcap_enable_lookups()->vcap_enable() with -ENOENT ("Could not
-enable VCAP lookups"). It now fails earlier with -EOPNOTSUPP
-("Unsupported goto chain").
+The allocation also runs before any filtering.
+sparx5_rr_fib_info_should_track() and sparx5_rr_fib_info_should_ignore()
+only run later in the work item. Routes the driver never tracks can be
+vetoed too, such as routes in other tables or IPv6 multicast and
+link-local routes.
 
-These checks reserve the LPM block for the L3 user. They are also the
-only thing keeping tc away from helpers that don't handle LPM, such as
-sparx5_vcap_get_port_keyset(), sparx5_vcap_set_port_keyset() and
-sparx5_vcap_is_known_etype().
+The same path runs during the initial dump in register_fib_notifier().
+fib_net_dump() returns the error directly and nothing retries it, so a
+temporary allocation failure would make sparx5_rr_router_init() fail with
+-EPERM.
 
-Could the commit message describe this policy and the dependency on
-these checks?
+The err_free_work path behaves the same way when sparx5_rr_fib6_work_init()
+fails to allocate rt_arr.
 
->  	mall_entry = kzalloc_obj(*mall_entry);
->  	if (!mall_entry)
->  		return -ENOMEM;
+Would it be better to return notifier_from_errno(-ENOMEM) here? Could the
+table and ignore filtering also run before the allocation?
+
+[Severity: Medium]
+What happens to the tracked entry if this allocation fails for a
+FIB_EVENT_ENTRY_DEL event? The same question applies to the rt_arr
+allocation in sparx5_rr_fib6_work_init().
+
+No work is queued, so sparx5_rr_fib4_del() and sparx5_rr_fib6_del() never
+run. The core ignores notifier errors on delete:
+
+net/ipv4/fib_trie.c:fib_notify_alias_delete() {
+    ...
+	call_fib_entry_notifiers(net, fib_event, key, KEYLENGTH - slen,
+				 fa_to_notify, extack);
+    ...
+}
+
+fib6_del_route() also ignores the return value of
+call_fib6_entry_notifiers(). The kernel removes the route anyway.
+
+The sparx5_rr_fib_entry then stays in fib_ht and fib_list. It keeps the
+reference taken in sparx5_rr_fib_entry_fib4_info_set() or
+sparx5_rr_fib_entry_fib6_info_add(). Only a later REPLACE for the same key,
+a dump flush, or sparx5_rr_router_deinit() releases that reference.
+
+Can this leak the fib_info and pin the egress netdev? fib_check_nh*() takes
+netdev_hold() on the nexthop device. The matching netdev_put() in
+fib_nh_common_release() only runs after fib_clntref drops to zero.
+
+Every main and local route is tracked, whatever its egress device. Suppose
+a DEL is lost during a device teardown flush. Could unregister_netdevice()
+then keep waiting for that device to become free until the sparx5 router
+is torn down?
+
+NOTIFY_BAD also sets NOTIFY_STOP_MASK, so FIB notifiers registered after
+this one would not see the DEL either.
+
+In the later patches of the series, the stale entry would also keep an LPM
+trap rule programmed in hardware. This code is unchanged at the end of the
+series.
+
+> +
+> +	fib_work->sparx5 = router->sparx5;
+> +	fib_work->event = event;
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea%40microchip.com
