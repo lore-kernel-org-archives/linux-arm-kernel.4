@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F268606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:12:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36190606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KgugD6yr;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJT/jPxu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VbeFoXYj;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RZI8AGEJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MliKtp/jlwNSf/lRYDpSh3lfq3RTpXzZrQPGdnyDFoI=; b=KgugD6yr+mkA+X
-	75iH9b9+GetkioNX5+noufVf+pgYMsIGqXIYXyITQ+jwNI2nuT73AGxHlIzlrG0zbClh00F2ykK0p
-	L0NaXfJIYkOAHaZ6JUO3qKWnvclqyMjxDHvMT47CvVTo+DcWE9AYPnXhvO7uYox4Ru0DCKdhgV9XS
-	+jY0HAHCrf5on3bv0H7SxhoEWB7ucziq4gryJmPpqkOXU6xArpUNrKl5C7S3M7VghBx4C0QCZdinb
-	YpeFDJeRZE7iEUGGlCBPDn3hlIVDh1GOJGKBzKMtFbyYS/5+C6h7O6XHUBHcStmWZaxOeTTWNQ1fF
-	hZphuV81WKr6V8SMZ7Jg==;
+	List-Owner; bh=W3cvSpKT4oZrko7jgMqOU4M2cX5z9FLTG2lAYIjFdUM=; b=VbeFoXYjwpRji3
+	dPqNDBOnZ+NIpSUrcgvY8lRZ9TZP/gsd+2J1ccvYVLlwcwXCHQuKVlaC8shWbUSEQka5tqyMZWPbf
+	serCcZt8f1hIXSxhB1QFNv0SfAf54noK9eXAyj7On0RD35bkuswYaTqS5v1jU4FSh3xaemS3r/glx
+	aNgdxGbMBMqSAAus+0Crx4xkv68kbGlFllQdBnRv4du/fq8/w4kK4MVDGZTr625Kmf5f2UbPs+FXn
+	DgC2+P/jJFjh8z8RnGq3LkX8SWHIRO8CiK+RH2hxL0RIX77BRXJkcVL3nkOUV2MD+r1l6D3lELhfr
+	68zgz1MNsiIoaBBnhKWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdk7I-0000000CuFo-2iYc;
-	Wed, 16 Dec 2026 08:12:04 +0000
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+	id 1xdk7O-0000000CuXZ-3AYl;
+	Wed, 16 Dec 2026 08:12:10 +0000
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdk77-0000000Ctum-3WhQ
+	id 1xdk7A-0000000CtxS-3RTN
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 08:11:55 +0000
-Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo75539f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 00:11:53 -0800 (PST)
+	Wed, 16 Dec 2026 08:11:58 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1007662f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 00:11:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797408712; x=1798013512; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797408715; x=1798013515; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MliKtp/jlwNSf/lRYDpSh3lfq3RTpXzZrQPGdnyDFoI=;
-        b=MJT/jPxumjnwhFtMqZVZY/J4PF4Vhl9XXuzJTZ3QNF1B6TmRJOR700atpYuAm8kv8H
-         rVKp9CIkhbr5vvvbLIC5GrzwNTrWKuS8XnvLvzXsPkL3X6nQA9EK9tQr3zzRmJm2RlRe
-         s7mG5J+KxYYp/ItCiwBJf4m/f67YeS0ywV56rw9LvOPpsB75+k8j1PqaJLX65TFQdzlC
-         pXyKPwEXjYBtWbyUi1ZCXTI8o6QBxiboeLSm7jd9bFBWnUQlYAz09eAWGqCK4RyPOORO
-         1SldsxzHoXPWaFbNIqc5mRiJAMVzezQPi55vVlleCRIbyKnlEh4+Fu/c44fHKnZb5gP6
-         MbNw==
+        bh=W3cvSpKT4oZrko7jgMqOU4M2cX5z9FLTG2lAYIjFdUM=;
+        b=RZI8AGEJw+IznWT9h1s9iO8SNeWg5/0fCFZWnXBX/gKwJmfDn1/zlHFTBLCPvP1DeF
+         S6pvNOVxvM6aifRl5ZF1ZmNNkps7EtHGEDV4Y9uu4oioPe7hsX0N5qxXUeFtA+Uin5O1
+         k52iE/2Fb+AOouxObRtBGSoQnhOwLc0bezv/dICTR4RI819fX8b+OjLeGcCPVuSdvhJm
+         W7tQLTasu9eRE4FyeSOCjZWtJiEqiHx428ET8IeXFK24JI2FdQSaTD6zcY+RddHja4t3
+         1lR+HJsw3QsbTT2HHEVOJpXxyur/WmfiOcB9KPsMtEa0wXurT5+cDyAsyCtNCssVqfDf
+         QzGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408712; x=1798013512;
+        d=1e100.net; s=20260707; t=1797408715; x=1798013515;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MliKtp/jlwNSf/lRYDpSh3lfq3RTpXzZrQPGdnyDFoI=;
-        b=tjks38OD21/aYJ8W56WXBg/1c9p6nLOd0446oNfXb53v/cyXL0v2xS3TWHlbIfyPmh
-         i/awr68HE5qkBMPEnopbSGKG/oL880NQ00Ngt0ALn2eyarar4DY/D8OtdW8+WftS/fLk
-         4v1ud4aPwo1mPl/ONVZnUKsKxfWHGhk0YeCbSXhttI+I7L45McXfIqLkB5VNiN6GR+hX
-         DcvmWslZNdadCFH4GW44Q5IhTmszgB8sEgaGzQXu/PWq7RhYMwc1uTltSeyoLzfqBuuc
-         GH3kfEKDqZwxLDoA50qYo0qthZF3kQ5u/em/ACGtZO/1NVzfJ/UImEXUvUHz3yZ4zpmJ
-         2Oig==
-X-Forwarded-Encrypted: i=1; AL+hErGTYsfUYcDjlhrLJh4Am8DbZMiN7/CCiNnovm2EAJLYAnNn71kyTnxkOcgMtCSNyC/Fl2gV3Fmjfq1HfftE9Xck@lists.infradead.org
-X-Gm-Message-State: AB4q+uFGh+ozETLramCBLpMqkPcc675C9UTSpNQrZ2rn0gAGSZIvZ612
-	Ip7FboMAG1yBTsGhBqyRCrzOmbmg9bAIlyjbsUt0zUzBt4VrU5d19f0e
-X-Gm-Gg: AZFdTZdSmlaWCXFzsuCV2QkUS/YksQEJf6dhzbXz5xf4NGSQPetuxghEeDeGoTXP4qz
-	X7WaccyvVias6r//DvWQT0ha8p4WEOWhw2nYWokOaYCclW2VzX51lBLBJRtkzDlc1kn35fy56OU
-	PRlY+AKjX0rHo2h4pvfPbRf4ZiWh3xPYh1PSixAWyXQkHL4KUwVhOJBmMeYkh+MP2qRIy+z6JBK
-	8oxZfBtLJGSl6fiPDEFV/jqd3X4YdCDmCG60xUl+LBb5HKLdbu9hvrpopkO8zaNvnGl3fhdjl1M
-	bScwzX6HyOfnSRdg/Xk8pZxUAq4r+JcEuCA5tap4b2wv8u9+SVLyqE6D3TeEeprloldX6gmqTR/
-	4fpL7+WrMzjR1UeJc6xA9Ab21zCTNLd3J/9MNHkBo4nNA2Pf2OZ9LMG8yOSH/86d6O8Mff/QlJh
-	cWNdUO4dDvBvLO/U1k8gPn1ytDJaXyu/cT7qmVsJvG6M/GkmCB305sx7C7y6Zpkd84Zh8Wf2Ib8
-	pNI60/BFhqiU2VXix74Qx3EILftG5gMyzFZqj/WV6sm8GOKuQTmBOUQeoRo9zw8BUcO8jo545Ke
-	DmMZ1YK421Imu+jbRRg5NjcCl8q8YWOWB8+cJGUCy4vV4W4OHxx9g/KObEMbHtand+BTyrIgJwh
-	YrOxkPHr/JVFqPMmwV3lL
-X-Received: by 2002:a05:6000:1869:b0:48d:db77:d124 with SMTP id ffacd0b85a97d-4ea7bfaaf75mr2483849f8f.6.1797408711813;
-        Wed, 16 Dec 2026 00:11:51 -0800 (PST)
+        bh=W3cvSpKT4oZrko7jgMqOU4M2cX5z9FLTG2lAYIjFdUM=;
+        b=SfVbhR50Q0V80jjExQVtMyotOmuU3rZx5wCs3T17HOO0VdsaeQbimvBQCm3JTWOypH
+         ifog7DH3ech8gLni6mXehzJY1RVp5zx1nUriEh3PODLPJRKqvJciOyDcLgvwKzZzalnK
+         Acbmmgc96MLQwjyNUTfHg/qwJsTWxKV+tpWoQAS/cZ4Lx9V7LNsKE99W1MJaNQrq5yjT
+         jX0QSzfQFwWk+85B3pqVnDSG9psr5+C+447QmpGhtSGvpSKIfu/CuT/ph6hioYR9/A7c
+         ePbfl3xuP+5+40VSTgSH+bluK4UUrmusXLwHPd8LPsOxZU0YbsIGl/IOjOnnltivEIUZ
+         4iyg==
+X-Forwarded-Encrypted: i=1; AL+hErHzPpW9H5LTQ3yDK3xxeSuTToWnzWKRnZkdxwqt6rBExAnj7OJrSydCowbTlc7eJmLAeyIQ/MnmNCTxM0om6pas@lists.infradead.org
+X-Gm-Message-State: AB4q+uExn4h1pQfoTTi3ArnnH5UDQRUJNe8A/14WBj+FcM+x294ZN5uc
+	USP5txXMgeb6Rp4KGgF4ryd465KkRtsUGB5wyFqM5hT6GPWFasf/pFfk
+X-Gm-Gg: AZFdTZda4c/hF1OSOEqvSi5pGMRrrEPrP8dqHBJdMBFDaHxmyDHzGQ72n3375QKFKr5
+	PBfsmcBaY10P4aiL/m552Xf77HwLoGszCrm7nEHiK9ez6qcjPTfwl6yVGwLwxswCMZ8GwMNyzQR
+	KeZPG+dnWwLKkvKdrWnvrAyccBS5ti5Eglz68ZKXtqBNrdaWtYmMOezTFeMUV/yXQ1dqehf3yn4
+	zCNMGYl0rdND0ih/m4QQkWgwJW6xLgJ0zo/CptlIzS+6Bk3KY8GAi+7I4msyRUGTeD0f8vfIhz+
+	WUsuiO7By+J9W5M+3RkDod3TW56cOcdb/3aEiuXhS1+DPhHMT4nJbn0sEjg/Rbl8ufSHgwb45Sm
+	/ZbUqX8UZFamsYR6/+8EUATpjo3u1jt51h+OK+O9MUFmgqNbdCH+8OvUnPmg7fo/3p8mSDg1FIk
+	en8rrOrMW1Wf1hRErtu2rjSbR43LZlUbfzfcGDP/K9KnEAq65ZYCtUePgbFcjD1U+yYi6Y99qvM
+	31yOxlbZ8lJlx0jIZZMea1wqWcBLWy1bDHEagAKp8v6+4PiYJ75QffscSr1hePfnuNZSHg88e0A
+	OrNY35Puj4/BNshwfP3+UymudiYGSu2PydzgzwN6ijLHP4JhvcIDtolNiVMR5bHT4pg5pGkQl/D
+	uPYbQsSVl2Qu+Nxf90Umm
+X-Received: by 2002:a05:6000:4a04:b0:4df:5f43:cdec with SMTP id ffacd0b85a97d-4ea800fdc18mr2539945f8f.55.1797408715191;
+        Wed, 16 Dec 2026 00:11:55 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c76csm3789773f8f.28.2026.12.16.00.11.51
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c76csm3789773f8f.28.2026.12.16.00.11.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:11:51 -0800 (PST)
+        Wed, 16 Dec 2026 00:11:54 -0800 (PST)
 From: MidG971 <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
@@ -90,9 +90,9 @@ Cc: tomeu@tomeuvizoso.net,
 	xxm@rock-chips.com,
 	gahing@gahingwoo.com,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH 08/13] accel: rocket: Reset the NPU before detaching the IOMMU on timeout
-Date: Wed, 16 Dec 2026 09:11:38 +0100
-Message-Id: <20261216081143.2332759-10-midgy971@gmail.com>
+Subject: [PATCH 12/13] accel: rocket: Return the error when a job of a submit fails
+Date: Wed, 16 Dec 2026 09:11:42 +0100
+Message-Id: <20261216081143.2332759-14-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261216081143.2332759-1-midgy971@gmail.com>
 References: <20261216081143.2332759-1-midgy971@gmail.com>
@@ -100,8 +100,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_001153_921539_8AC91930 
-X-CRM114-Status: GOOD (  12.90  )
+X-CRM114-CacheID: sfid-20261216_001156_873137_9907C061 
+X-CRM114-Status: GOOD (  13.24  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,58 +121,41 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Midgy BALON <midgy971@gmail.com>
+From: Jiaxing Hu <gahing@gahingwoo.com>
 
-On a job timeout the NPU AXI master can be left wedged with
-outstanding transactions. rocket_reset() detached the IOMMU group
-before resetting the hardware, so iommu_detach_group() ->
-__iommu_group_set_core_domain() asked the rk_iommu to stall and wait
-for the in-flight transactions to drain. They never did, the stall
-request timed out (-ETIMEDOUT) and the IOMMU core WARNed:
-
-  WARNING: drivers/iommu/iommu.c:157 __iommu_group_set_core_domain
-    iommu_detach_group
-    rocket_reset
-    rocket_job_timedout
-
-Assert the core reset first: it quiesces the AXI master so the
-following IOMMU detach completes cleanly. Move the detach after
-rocket_core_reset() and out of the job_lock (it does not touch
-in_flight_job).
+rocket_ioctl_submit() ignored what rocket_ioctl_submit_job() returned,
+so a job that could not be set up (a bad BO handle, a BO on both the in
+and the out list, an allocation failure) was dropped while the ioctl
+reported success, and userspace read back buffers the NPU never wrote.
+Stop at the first job that fails and return its error. Jobs before it
+have been queued already, as before; the ioctl returns the real error
+(not -ERESTARTSYS), so it is not restarted and replayed.
 
 Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
-Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_job.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/accel/rocket/rocket_job.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 454d465a3..9bc66dbdc 100644
+index 464c5768f..8e2fd9452 100644
 --- a/drivers/accel/rocket/rocket_job.c
 +++ b/drivers/accel/rocket/rocket_job.c
-@@ -424,14 +424,18 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
- 	scoped_guard(mutex, &core->job_lock) {
- 		put_job_ref = core->in_flight_job;
- 
--		iommu_detach_group(NULL, core->iommu_group);
--
- 		core->in_flight_job = NULL;
+@@ -728,8 +728,11 @@ int rocket_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
  	}
  
--	/* Proceed with reset now. */
-+	/*
-+	 * Reset first: a wedged AXI master would make the IOMMU detach stall
-+	 * time out.  The reset also wipes the page-table base, so the attached
-+	 * domain is dropped below to force re-attach.
-+	 */
- 	rocket_core_reset(core);
  
-+	iommu_detach_group(NULL, core->iommu_group);
-+
- 	if (put_job_ref)
- 		pm_runtime_put_autosuspend(core->dev);
+-	for (i = 0; i < args->job_count; i++)
+-		rocket_ioctl_submit_job(dev, file, &jobs[i]);
++	for (i = 0; i < args->job_count; i++) {
++		ret = rocket_ioctl_submit_job(dev, file, &jobs[i]);
++		if (ret)
++			break;
++	}
  
+ exit:
+ 	kvfree(jobs);
 -- 
 2.39.5
 
