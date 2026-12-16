@@ -2,97 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04F8606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:46:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF74606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 08:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GPCvqfHI;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqJhYH21
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a97SB0+L;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eIMiAFWV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yXx/Z/ErIwfOfOiA7WzX6Bu6Hppk7ALX3KfhO4o6rnk=; b=GPCvqfHIp296JqJck1E10mlh+r
-	PQv3flu3A2sKfIVXLuVd+v+9rQVCKRn8B1k22t0l0ON9wXy2mc09evmX3sPcuvnpKbZgG4HW40JKM
-	3Pt6iEBSDiutd2dcAorGwWTUxgegTImCFUziOd6sDxZuvY+9j/h5bxIvWX93zQLBW6AFr5IdrMIK/
-	CAah8csXp3kyS1fSlgPJ7dpelemxdB43cgoKuCBlEs1SyvnItlSz7T5UFJpZrzIY0Qu5ZhC+5tBCv
-	3K8bn+pa79+PGNvnHbiY6RcZl94HC03CoUpVpOGe3axcZik3J4DXIScUb9qXhE07LwAZGNxsD+0Yi
-	vQtoAxiw==;
+	bh=E5RFiZF93B6anVbPFj1hbNDcN878vBdcVIYhTOcghrs=; b=a97SB0+L0Pc1dpBOmpQoiDGq5/
+	WyttB9dDDxyg702c0pvrIK0f8pG8rv6LOLvXOmRxagzxwJQT8lSw8Z3LdWvlkyrkIRpSld2MRBvwU
+	RD7EYVr+ORSwVNfz07lr+RtFL2OtnadaBwmti6jUitd39m/e6sIR9YGbNEXbLwVlRurqBOktzRNxL
+	AFhGWrIG6ttyypT4z3jWbuolQvUeVt/8LSyP6T3FehcFXnU02/UiGxHQa/k21PReM1XwQQ7IKl90n
+	El/acfDg1n2/Ky0MewDiz4GSjszuXUoADLBPr2rTPIN/rbNGhUlbsSDWBVif0JKpHqPIQcqDuHVG0
+	vG503H3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdke7-0000000CzdY-0YL2;
-	Wed, 16 Dec 2026 08:45:59 +0000
-Received: from mgamail.intel.com ([192.198.163.7])
+	id 1xdked-0000000Czko-143P;
+	Wed, 16 Dec 2026 08:46:31 +0000
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdke0-0000000Czac-2mXu;
-	Wed, 16 Dec 2026 08:45:53 +0000
+	id 1xdkea-0000000Czjo-25zl
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 08:46:29 +0000
+Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso859774a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 00:46:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797410753; x=1828946753;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=yXx/Z/ErIwfOfOiA7WzX6Bu6Hppk7ALX3KfhO4o6rnk=;
-  b=YqJhYH21SC31TNu2BUWk9BxRQujcloJKZVsrwVneKiPQdvD846jd4L7D
-   MDgbNP+DUFxKw7bCQwulC+SyYHVEPkoHbB6Ss7psMZwcFKbfPklkev7HR
-   9UCyNm7s54QpDWlsoGc5qMlSjcfQiP6SlrsqYiUtAYggSl7evIPzCKkNB
-   VyksAvOa6i0Om1qg3itqw4FHS/ARY1pHT9A2hYzGpSHsRuV5XaW5HX2d6
-   TbAT3giFexLPzOm6r9YikByev/PL5UTNFTTrYXjxQpMCk5f7F5rawzjqe
-   rZWf/7eeuiBM6qfzQb1ZS69sE8MjIRyh8nZpsbD9Xm4ksdTow4afUl4o4
-   g==;
-X-CSE-ConnectionGUID: kRFrb767QRiZZKPAjY0aKQ==
-X-CSE-MsgGUID: NyhtVHIDSpaTYXzPiRElDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6351997"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6351997"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:45:52 -0800
-X-CSE-ConnectionGUID: ZzPiPMYpTbekznmR6Zj9hA==
-X-CSE-MsgGUID: v3whdB+wTfWsssEjMdJS1A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17234634"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:45:46 -0800
-Date: Wed, 16 Dec 2026 10:45:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
-	Raul E Rangel <rrangel@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ferry Toth <ftoth@exalondelft.nl>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        d=chromium.org; s=google; t=1797410787; x=1798015587; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E5RFiZF93B6anVbPFj1hbNDcN878vBdcVIYhTOcghrs=;
+        b=eIMiAFWVgRJlRQxOFCPUxdgeOsNlCpIJ8Mihe24Ag0dwRs4/1ExstbStkAD0eckn0L
+         eiScCnrLyAGfBuZzxEanI9kD9XR9QaoDsDI8zcS7jDR4qRLgUaS7H6CxBVYzLqM/HNiV
+         6s9Hlbs5GhjsDM1YjBzDNAnvawPisatdfg+AM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797410787; x=1798015587;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E5RFiZF93B6anVbPFj1hbNDcN878vBdcVIYhTOcghrs=;
+        b=Dx9QUKrj9Z59xXIC6XX3q2gX/LXkYoyfZO5s9UO/YP+Bn3ubvFCkBW6NALgmJ0FW4G
+         kG7MsCJ+gsnKVFqXG4SzDwrLjZ4EMEttN6svi+AJwDcb5uEK0Rkqt1ur25GNrwLwBNvI
+         xlN175SoDfWe6/Ut6gwNnoru4UGyLv5L+A+zdCQop9J6rI+hGy9nla3K5/4ftM7ODwh8
+         j41mmufwD/86FyAMELPpKh3zLTdlx/Nlqd+Z4MBeuWD1kBoewGxBANEmDeoqSYBge5gF
+         +d2g24B7J87bQLHb1wz1qzImoO6uhuixgNLNvYRw7+skJaXeIl08u0nAp+jrVex46dHJ
+         N9jw==
+X-Forwarded-Encrypted: i=1; AL+hErE7zJ3SZBKyHJb4R/XKL7T9cE3CiIkIsMeASpL8ssFpt5jhbKt8kjKCC3WnhtC9rrhLmNxLV1/aY7Cb4DUc9ACX@lists.infradead.org
+X-Gm-Message-State: AB4q+uEm6QJ6COR1ZfcVYlqxf8oHWcJeGmVvlTPRip5L2MDUXMd+ka+s
+	gbV20ScimqE/0pio7a2WX1iDcWI8qSsbBWJlOQwH+OpQfxS8r9jLi87C4iwQkfCfPg==
+X-Gm-Gg: AZFdTZeieugZxgX6eJvGJj7mc0u68ls31+aCag2Yu8eEkURxvyYsFwI9QHaxAZcdFZX
+	QqYAm9q+BcfwkBroR7OnEvKMhF3+BI+0dMLCiNosH1IOkiBBm1J/YyuEJ+BABBCxpWn0I1jKFXp
+	5fF6ISlBhHZLvprQp5vTYEQIPQFxak5mu/wSg647BbFMrRRgHwlybRSonjGCNgL0dK23soRYeRP
+	ysKlZwYPApVX7pqss8tYJ+fY/DVmeV7Ss7p8hZZ05FJKRM2WNcrv49p/O9NB9wO9vPDYIb8egbo
+	np7RgLFI1r8X/Ezh52wZAnHpz8iAlAKLu+GUvdHfH6pDTUrnF9+JoIe0J7qjkzWiVlfcIxKHTuk
+	kTEzltxRLz2yxAxbeyKsX/P3E+N3VNkYCuvSzz8mGY+oCqFCI26axbRu/oh+tmF9UpRF1Umf8hi
+	Z7LkbxfCpOKFtC5lCw26FT4LxpDJjw7xBkHzlQCH3hjMmxRsQvF+lNDDYTKzI1/kSpneAep10lI
+	0jIeHMYRhuDq5I5GEO+MlBKOe/SSsI4nuIK6tBxBXcM2YUIc+9XKYY4dfWpnty7WHkG+z9LGnuG
+	/GRe8ftv5ymiLyIJAHYRAm9mFhXL6ogs9TG1n1o0KVE+/bJPAb6Xx3EAE1YgSpnth7jAW6a7+5Y
+	SQvYXaA==
+X-Received: by 2002:a17:90b:39c5:b0:3b5:35eb:5e89 with SMTP id 98e67ed59e1d1-3b94c96d42bmr1145681a91.37.1797410787102;
+        Wed, 16 Dec 2026 00:46:27 -0800 (PST)
+Received: from localhost ([2a00:79e0:203d:7:c7f7:bb47:1ee2:f28c])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b94aee8acdsm1589287a91.2.2026.12.16.00.46.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 00:46:26 -0800 (PST)
+From: Chen-Yu Tsai <wenst@chromium.org>
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Chen-Yu Tsai <wenst@chromium.org>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-samsung-soc@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Tony Lindgren <tony@atomide.com>,
-	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	John Keeping <jkeeping@inmusicbrands.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
- DMA handling
-Message-ID: <ayJPtwzHK0gRStfQ@ashevche-desk.local>
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] drm/exynos: Fix interlaced VP scanout validation
+Date: Wed, 16 Dec 2026 16:46:17 +0800
+Message-ID: <20261216084621.861491-1-wenst@chromium.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_004552_720333_763A1A75 
-X-CRM114-Status: GOOD (  14.21  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261216_004628_571289_89BE40E6 
+X-CRM114-Status: GOOD (  14.25  )
+X-Spam-Score: -3.6 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,50 +106,85 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 07:26:37PM -0700, James Hilliard wrote:
-> This series combines eight previously posted 8250 submissions and
-> applies directly to tty-next.
-> 
-> Patches 1-5 prevent a reused port from calling the previous driver's
-> divisor or RX trigger handlers and fix baud rate changes on busy
-> DesignWare UARTs.
-> 
-> Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
-> account for dropped input and fall back to PIO if DMA setup fails.
-> 
-> Patches 9-10 program the Renesas RZ/N1 UART with the length of the
-> current DMA block, including when the transmit buffer wraps.
-> 
-> Patch 11 accounts for completed transfers and stops DMA callbacks
-> from restarting a closing port. Patch 12 lets serial core shut down
-> OMAP ports on removal so shutdown cannot race the first open.
-> 
-> Patches 13-15 keep software RS-485 direction changes in sync with
-> the transmitter across timer expiry, DMA flushes and live changes
-> to the port configuration.
-> 
-> Patch 16 blocks late TX starts during shutdown, honors the RS-485
-> post-send delay and releases the transmit runtime PM reference.
+Hi everyone,
 
-It's already like 20 versions of this series and still counting...
-You need to do something on your side to make sure one of them is
-kinda stable. Before doing that there is no sense even look into
-them.
+This is v2 of the series fixing interlaced VP scanout validation in
+Exynos DRM.
 
-FWIW, last 5+ version of the series I just dropped from my mailbox
-without even looking into them (and yes, I was right to expect more
-to come).
+Changes since v1:
+- Moved hdmi_mode_valid() to exynos_hdmi_encoder_helper_funcs and
+  dropped the broken connector->modes fallback loop in Patch 1 to avoid
+  desyncing the HDMI PHY from Mixer and to eliminate the unlocked
+  connector->modes traversal (Sashiko AI review).
+- Updated Patch 2's commit message to drop the reference to the removed
+  hdmi_atomic_check() fallback and the inaccurate claim that exynos_drm
+  does not call drm_crtc_vblank_reset().
+- Tightened Patch 3's mixer_atomic_check() to require fb->height to be a
+  non-zero multiple of 2 * fb->format->vsub (catching 4k + 2 heights
+  with odd chroma scanline counts) and dropped the drm_gem_fb_create()
+  description from Patch 3's commit body (Sashiko AI review).
+- Link to v1:
+  https://lore.kernel.org/all/20261215072415.2975393-1-wenst@chromium.org/
+
+This short series fixes an out-of-bounds DMA read in Exynos Mixer's
+Video Processor (VP) interlaced scanout path, reported by Sashiko AI
+review on "[PATCH] drm/exynos: Switch to drm_gem_fb_create()" [1], along
+with two prerequisite atomic state-handling fixes that prevent the new
+validation from being bypassed:
+
+- Patch 1 moves hdmi_mode_valid() to exynos_hdmi_encoder_helper_funcs so
+  both mode probing and atomic modesets validate the HDMI PHY pixel
+  clock and reject unsupported modes cleanly, and replaces
+  hdmi_mode_fixup() (and its legacy connector->encoder scan and broken
+  connector->modes fallback) with a minimal hdmi_atomic_check() that
+  only updates crtcinfo on actual modesets.
+- Patch 2 moves the MXR_BIT_INTERLACE flag update out of
+  mixer_mode_fixup() back into mixer_commit() using adjusted_mode->flags
+  and atomic bitops, and switches MXR_BIT_VSYNC in
+  mixer_enable_vblank()/mixer_disable_vblank() to atomic bitops as well
+  so all runtime updates to ctx->flags are atomic and MXR_BIT_INTERLACE
+  stays in sync with adjusted_mode.
+- Patch 3 adds mixer_atomic_check() to reject interlaced modes when the
+  VP plane framebuffer height is smaller than, or not a multiple of,
+  2 * fb->format->vsub, keeping both top- and bottom-field DMA accesses
+  within validated buffer bounds.
+
+This series has no dependency on [1] and should ideally be applied
+before it so that the drm_gem_fb_create() conversion does not widen the
+out-of-bounds read window.
+
+Note: mixer_mode_fixup() also mutates ctx->scan_value during atomic
+check; that pre-existing issue is orthogonal to interlaced VP scanout
+and is left out of scope for this series.
+
+These fixes and commit messages were identified and drafted with an AI
+coding assistant (Antigravity / Gemini 4 Neon) following the Sashiko AI
+review reports on [1] and v1. All patches were compile-tested for arm64
+with LLVM=1 W=1, and have not been runtime-tested on Exynos hardware.
+
+[1] https://lore.kernel.org/all/20261209092741.3169037-1-wenst@chromium.org/
+
+Thanks
+Chen-Yu
+
+Chen-Yu Tsai (3):
+  drm/exynos: hdmi: Move mode_valid to encoder and replace mode_fixup
+  drm/exynos: mixer: Update MXR_BIT_INTERLACE in mixer_commit()
+  drm/exynos: mixer: Validate VP framebuffer height in interlaced mode
+
+ drivers/gpu/drm/exynos/exynos_hdmi.c  | 65 +++++----------------------
+ drivers/gpu/drm/exynos/exynos_mixer.c | 56 ++++++++++++++++++++---
+ 2 files changed, 60 insertions(+), 61 deletions(-)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1.987.g2ec0ab4260-goog
 
 
