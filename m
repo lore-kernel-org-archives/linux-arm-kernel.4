@@ -2,106 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B304B606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81393606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 17:10:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oWs43Gk7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUjuahMs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VgMwBgtW;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBREDrJh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=; b=oWs43Gk7mNe08k3ZdMFfM3/0v/
-	Z74Z6L/4xXgk6UQ5iGAbTJULMop3IdAABLqEeqcf9wU8kL+/8q3YTldeNoZRwBBQFUpMAdQGFSunw
-	fnOXmCex864aRTeT/FSN3G84FZt9qjmlFVU2YW4rEsOlCx2DFw7PLyvMM+F1d2sJYiJDWOh08Mcn8
-	SLrpzaD4Br6Loo8uaFI47jf1NtE9N61RkRvIrc0CDl2rf+PnBv4uN764YTHqOHOqwkvzoep/FW4CG
-	qjI1YLVsL8NpkeAW2cvulI1VgLCFg1GTaNPzD192mYWs9FQ8GAIMV6DfBgeI3h6BJIFlOSuW9CngO
-	9O9HIdMQ==;
+	bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=; b=VgMwBgtWPNl/YVoN0bVkmuJzBM
+	XqCDtClwI0sMML+Ol3Kc7R408V8L4ThkYyq8qsMkjbQQ+9kuHVDe0aLOasp8utGliW8NnykrRO/Fn
+	ihkwIHpVvhvo0ZphUA8byvkFeK1sMrgA6FSgWYWo8NSxrDcgyFDfkfe6zGKDIsjZZyjnvt+z4+fJV
+	sK2wBv1D4BGLOOQg3b9CXj/UzdnDbcOdV8O3m/lT3BGzZMTjLhVsDSRxFeFlFAjAgGsEFsC96FDbl
+	FdryHUCmnQ4GOO968BMRJtxM2rvyxG+c0waq1zLlbj2bg4eIJDsBSUCJHSrqMhGzzFjPP/LrMZxpo
+	s+8iMtkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsSA-0000000EYlp-3sfH;
-	Wed, 16 Dec 2026 17:06:10 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdsWN-0000000EaW7-1xod;
+	Wed, 16 Dec 2026 17:10:31 +0000
+Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsS6-0000000EYig-3Py8;
-	Wed, 16 Dec 2026 17:06:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4756C4447E;
-	Wed, 16 Dec 2026 17:06:06 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797440766;
-	b=1cVzj7Yi+mN8IUvuAIVIvrFx99FvQDrkbEwB6wiHBlPcLM93y3NHFmo/22/ev+A7bOdv
-	 ZIU1UWu2SMRL2fn7X/ebsSUq5G4N/2Uo1MayP4qLjlsSI0MiOjalkWfGLa4NWA77QHjms
-	 4wdOPfEVRKzZ8IHpMtGZL0rinYHrwqlrB05qalcpPCSpMV9595r0gpL5w5T+cu0R4HUjE
-	 QHQy8FOBqrTCe01tXC3OgXlbV6/rjjwlMEAq4MtZbrcYPdn8+aV1u8y/XAxt+zMbNLlay
-	 PRyAuXZuBfPPrgV0/j1OK8da3JonfchxKSkKWTUbGOsQIEGa7dWHofkByGwnB0J5GuQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797440766;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
-	b=0+jaus0aZvZe7Erv048+R+WAruByayeLxSKYAmQkND8fw6vObXNbB8POffaK/bIxUjoC
-	 GODZ2vIjYSSSSrmXKY8S/lZtB0k0lIaliiTI044+AaXB7FXIBvq5NihmnRny+gQ5zkbBQ
-	 r06TxEmT1X51CqFnG8n7pbj9tknRjR/rLvXdJyUEoudFEJGpmTNDbUOFZZtyj8ztt2kZi
-	 qjn7HoEY6O6fhDDxuOvgSJK7y4eYedK7FnHw1JMoC9Tw6cRztEQaFJQMYzeMtIf/9RFh7
-	 +qaRUgDkM9EBrtc/6M+JSS+5kTaPJVYJe1zz6Q8kSLRGBvPmF/bjKIJA5Xe2bgwSYAw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E14C91F0156E;
-	Wed, 16 Dec 2026 17:06:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440766;
-	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PUjuahMsD/SBdv/PCF9G+DmvI4NEbuEh5qeTmUr9ZBu1lYrWYCAZ5eHaGNAGvBpdX
-	 KEUgbVyzuhdlJ/8wef/+MD34WCd/zMIA4/Vry4/LVZR0e8f25bZw0x8MrAhnA/gw+6
-	 LimN7xmfK8bRfSHiLjdr/Hgz3MwJkKDlcOhYh7BFcGzKLbFThGxkCz0sKCEVNHh01n
-	 LzQQPAWFMd3rI0vQB/c/lt0SQYKk+BUqMd6CsM6SaH9v44lJjHnxUEYjBTZKiggI+C
-	 q161nm4xvlrCpbZPz+tx9VvqHD6BLGTtq73ZWFi0tUucP8kWf3rlBUWt0PllS7UlsO
-	 xwV+wlOposgrw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70BF654813;
-	Wed, 16 Dec 2026 17:06:04 +0000 (UTC)
-From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 20:06:03 +0300
-Subject: [PATCH] pmdomain: mediatek: Release a partly set bus protection on
- failure
+	id 1xdsWK-0000000EaUT-3OSX
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 16 Dec 2026 17:10:30 +0000
+Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-389abda70cbso3579021eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 09:10:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797441027; x=1798045827; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
+        b=nBREDrJhq0ZHE2LlhlKhPJjS5pRfCQUMhCiCpz31WrKS17+78kJ/r5qx0VLklcLw59
+         ZyDHihVbUWgo+zuoCnCApoYKFjgXtp3EtT4tbbOeuFkQxUkA7Zft1kspng/XmLXg2eyY
+         qSbV9n86XZkr8skiW6+iT+lMRtYgTHhh5pn15oxx0wPIWxw4APjeXO3l0+TT9lvahBhO
+         lGQcQ5JL//TI7qd1f0V4CxpcN7T0TiOu8Sc5L7tEWxk/vH8vW2VYK5Va9MxxxTtt5B8V
+         T84Bsqxe9Wd3IdCBhydeXANYFz7luGmi6QnW7wH4uRJs6X9s+ODil+cXb1J0I7vU0xdJ
+         JO/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797441027; x=1798045827;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WY9aYcXOrZHZ4clX6RR9sICYnuwv8vwX/dN8KwASSDs=;
+        b=mLgZkCN7mSEzKXeubKdXy/VIBJyefr0jcMF3cMZ2QK147BKmdP/T/4wGpMcuvDX1aJ
+         byoAcwctuaI1epWmjF2yTUvOtn1PcoPTSUifOAAseF1JElKUt/eIzubGcuCflRa2up3t
+         23IpQZygsJQr4sRDcWBhkO4kR1iEnXqCA6Org+5db6rDuReEiL+hMJMeB4R2pEqe2+33
+         rYDE4DiPCtpLumOXLWu0RgPopiRjLKlwQ6BUgo0O0GnctbraiYt8BIzFbzAGTsHXudUR
+         xBqWckF3d0tWDIVuJUmvDa8FbUtI5b7hVaJLUO0x+wCa2hg+ffhchTpk8BKpAknbh7uh
+         iMtQ==
+X-Forwarded-Encrypted: i=1; AL+hErHukfo4RcLDqe8ohXbrBS7HV8lWLHr3TEgs5V8hepykuQhZrOxCE5/61hdfXnWG+Ee8b4dNwo57ykomaA1/InBK@lists.infradead.org
+X-Gm-Message-State: AB4q+uFNyT4gUAlCRFIwJtCBFuujw8f8Ju6iQpoBd27sJUL0PqOgxI3C
+	elYXJRp4brMyryZfSeKt5RbgFv8gCeLqv8CMNc/LujMA0djATohEFZU=
+X-Gm-Gg: AZFdTZd+grjOSPki6Yj/zW6j4gR9wrLqx8B/FKS/QtwOWznefSFDAZSGHGk6YVwIrCJ
+	ORANprNiWmWQKDYJ0n1F5vx31+Fnjiuxi/1n02+PiLzezETEK7eidc90X95tJmaZThR0TQUznhS
+	miGUXOMN1f7+qyiulTsSqQNumZUEaG+3G+7M99p8lAuO2sgD8UKDxiENmFQuckITMPpG8ELlY7p
+	+etaaXcgTDJHygLjSvdWrmWQ07NE31Q6qK48SbSr4PT/wiQasYFsaBOFPuAXTHbDBapbQJWTxmh
+	EaSEcY/U8JGpK7Q66Pk9p7CFFr62ONvnvmQgYq7yBEiU3pXLpJoJASamQCO2gRfZSnKeyFgo6I1
+	Ri/0/PpkwyC8Y0tXvi+RMM+sfE4WH+fJS3CB3VY6szfVVVqfdiluW2urJHNrAWYvfz2CFDiSW85
+	Pk4A8k04hLZQAOgk3O3ZlgeRZRLkcYlz2puC/VRtFDEOPBLNwlLLiTKvr0WcEq3MpP0aoYmU2nd
+	VSMW3kBd3j+O7TJfHoEMoqScgwviLOj8m7WPWBCSLkrgfwLnPtParFmRqzh+SOWmeXQDFgluyCb
+	Ey71kJBdY2rPozlJ1m1IQLWwM1xdKZBlPc6vkH+lpTgbbIi1il3DljKPy9LU8Hd87/kN/EEwH1s
+	xLcPcUiQM8RNXLdkqq2GREa0b8o4eFvfiLII=
+X-Received: by 2002:a05:7301:9c84:b0:387:2e08:8085 with SMTP id 5a478bee46e88-38a54356fccmr4323911eec.31.1797441027145;
+        Wed, 16 Dec 2026 09:10:27 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a66bd1sm13703597eec.26.2026.12.16.09.10.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 09:10:26 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Nishanth Menon <nm@ti.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] soc: ti: pm33xx: Fix nvmem reference leak on every suspend
+Date: Thu, 17 Dec 2026 01:10:20 +0800
+Message-ID: <rc-300c-20261202-vc-291-a46a1ec08f4f@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-mtk-pm-bus-prot-undo-v1-1-fba03880589d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBA0auUWTvQDJJSryIu0mbUaWkSMokIp
- Xc36vIt/t9BOQsrXLodMr9EJYYGc+pgfrrwYBTfDNSTNWQsbmXFtOFUFVOOBWvwEckPNNrz4Bw
- TtDRlvsv7t73e/tY6LTyX7wuO4wM4Su7MeAAAAA==
-X-Change-ID: 20261216-mtk-pm-bus-prot-undo-2d729647aae2
-To: Ulf Hansson <ulfh@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Karp Arabachyan <karpacho8@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440763; l=5485;
- i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=btQ4G0Au/S1H2HLfj9I4gPlEr3I5RZIMrmbnRGqe7kQ=;
- b=HXlvFKoG2EX+PhM9wea1rqWtxyJWAzM54RY9Zriq5he9fPPJBjpt4Gj4ISVoH3V7qGCt6Age+
- FxfGK7LuM0EA5I5rsEKXZzHS5T4RBu4RRY9Mh5yb2FMGia7UNDjD8UJ
-X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
- pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
-X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
- auth_id=1881
-X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_091028_944014_1823140F 
+X-CRM114-Status: GOOD (  16.69  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,164 +101,96 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: karpacho8@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Karp Arabachyan <karpacho8@gmail.com>
+am33xx_pm_end() calls devm_nvmem_device_get() on the RTC class device
+(&omap_rtc->dev) on every suspend attempt, am33xx_pm_begin() does the
+same for suspend-to-RAM with off-mode enabled, and am33xx_pm_rtc_setup()
+does it once per probe. Each call takes a reference on the nvmem device
+and on the rtc-omap module and adds a devres entry to the RTC device,
+which pm33xx does not own, and nothing in pm33xx puts them. They are
+only dropped when the RTC device is deleted, so every system suspend,
+which root or a user allowed to suspend can repeat, adds one more set
+until rtc-omap is unbound.
 
-A domain's power-off sets its bus protection step by step and waits for
-each step to be acknowledged. When an acknowledge does not come,
-scpsys_bus_protect_enable() returns the error and leaves set what it
-has set so far, the failed step included. The power-off fails and genpd
-keeps the domain on, but with its bus closed; since genpd counts the
-domain as on, no power-on comes to release it, and its devices stall
-at their next bus access.
+Use nvmem_device_get() instead and put the nvmem device after the last
+access to the scratch registers in each function. A failed lookup takes
+no reference, so the error paths are unchanged.
 
-Release the failed step and the ones set before it, in reverse order,
-and log it. The release is not waited for: if it is not acknowledged
-either, there is nothing more to undo.
-
-Fixes: 916d6d71ba56 ("soc: mediatek: pm-domains: Add bus protection protocol")
-Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
+Fixes: 5a99ae0092fe ("soc: ti: pm33xx: AM437X: Add rtc_only with ddr in self-refresh support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
-Found on a Samsung Galaxy A13 (SM-A137F, MT6768), with MT6768 power
-domain data from my port, which is not upstream: one step of the camera
-domain's bus protection was never acknowledged, the domain stayed on
-with its bus closed, and the camera's DMA stalled at its first request.
+Compile-tested: arm (omap2plus_defconfig), GCC 14.2, W=1, CONFIG_SOC_AM33XX=y CONFIG_AMX3_PM=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: every system suspend (echo mem > /sys/power/state, rtcwake) on an AM335x/AM437x board where pm33xx has probed with the on-chip RTC; root, or a local user allowed to suspend through logind, controls it.
+Found by our LLM-integrated static analysis tool under development.
 
-Rebased onto next-20261214, builds without new warnings with W=1
-(arm64), passes checkpatch --strict.
+ drivers/soc/ti/pm33xx.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-How this patch was made: the fix comes from my port of Linux to this
-phone, whose code Claude (an AI coding assistant by Anthropic) and I
-write together. I decided what to fix and how, and tested the fix on
-the phone. The version posted here is Claude's work: Claude brought it
-to upstream standards, rebased it onto linux-next, found the commit
-that introduced the stepwise bus protection and wrote this message. I
-have read the code and I am responsible for it.
----
- drivers/pmdomain/mediatek/mtk-pm-domains.c | 61 ++++++++++++++++++++++++------
- 1 file changed, 49 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 6ec77ed0d..6d448dcaf 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -214,6 +214,23 @@ static struct regmap *scpsys_bus_protect_get_sta_regmap(struct scpsys_domain *pd
- 	return scpsys->bus_prot[block_idx];
- }
+diff --git a/drivers/soc/ti/pm33xx.c b/drivers/soc/ti/pm33xx.c
+index 82979122417d..fa5cf828a091 100644
+--- a/drivers/soc/ti/pm33xx.c
++++ b/drivers/soc/ti/pm33xx.c
+@@ -276,11 +276,12 @@ static int am33xx_pm_begin(suspend_state_t state)
+ 	struct nvmem_device *nvmem;
  
-+static void scpsys_bus_protect_write(struct regmap *regmap,
-+				     const struct scpsys_bus_prot_data *bpd,
-+				     bool set)
-+{
-+	u32 mask = bpd->bus_prot_set_clr_mask;
-+
-+	if (bpd->flags & BUS_PROT_REG_UPDATE) {
-+		if (set)
-+			regmap_set_bits(regmap, bpd->bus_prot_set, mask);
-+		else
-+			regmap_clear_bits(regmap, bpd->bus_prot_clr, mask);
-+	} else {
-+		regmap_write(regmap, set ? bpd->bus_prot_set : bpd->bus_prot_clr,
-+			     mask);
-+	}
-+}
-+
- static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
- 				    const struct scpsys_bus_prot_data *bpd)
- {
-@@ -225,10 +242,7 @@ static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
+ 	if (state == PM_SUSPEND_MEM && pm_ops->check_off_mode_enable()) {
+-		nvmem = devm_nvmem_device_get(&omap_rtc->dev,
+-					      "omap_rtc_scratch0");
+-		if (!IS_ERR(nvmem))
++		nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
++		if (!IS_ERR(nvmem)) {
+ 			nvmem_device_write(nvmem, RTC_SCRATCH_MAGIC_REG * 4, 4,
+ 					   (void *)&rtc_magic_val);
++			nvmem_device_put(nvmem);
++		}
+ 		rtc_only_idle = 1;
+ 	} else {
+ 		rtc_only_idle = 0;
+@@ -305,7 +306,7 @@ static void am33xx_pm_end(void)
+ 	u32 val = 0;
+ 	struct nvmem_device *nvmem;
  
- 	expected_ack = (bpd->bus_prot_sta_block == BUS_PROT_BLOCK_INFRA_NAO ? sta_mask : 0);
+-	nvmem = devm_nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
++	nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
+ 	if (IS_ERR(nvmem))
+ 		return;
  
--	if (bpd->flags & BUS_PROT_REG_UPDATE)
--		regmap_clear_bits(regmap, bpd->bus_prot_clr, bpd->bus_prot_set_clr_mask);
--	else
--		regmap_write(regmap, bpd->bus_prot_clr, bpd->bus_prot_set_clr_mask);
-+	scpsys_bus_protect_write(regmap, bpd, false);
- 
- 	if (bpd->flags & BUS_PROT_IGNORE_CLR_ACK)
- 		return 0;
-@@ -246,10 +260,7 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
- 	u32 sta_mask = bpd->bus_prot_sta_mask;
- 	u32 val;
- 
--	if (bpd->flags & BUS_PROT_REG_UPDATE)
--		regmap_set_bits(regmap, bpd->bus_prot_set, bpd->bus_prot_set_clr_mask);
--	else
--		regmap_write(regmap, bpd->bus_prot_set, bpd->bus_prot_set_clr_mask);
-+	scpsys_bus_protect_write(regmap, bpd, true);
- 
- 	return regmap_read_poll_timeout(sta_regmap, bpd->bus_prot_sta,
- 					val, (val & sta_mask) == sta_mask,
-@@ -258,9 +269,11 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
- 
- static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
- {
--	for (int i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
--		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
--		int ret;
-+	const struct scpsys_bus_prot_data *bpd;
-+	int i, ret;
-+
-+	for (i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
-+		bpd = &pd->data->bp_cfg[i];
- 
- 		if (!bpd->bus_prot_set_clr_mask)
- 			break;
-@@ -274,10 +287,34 @@ static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
- 		else
- 			ret = scpsys_bus_protect_set(pd, bpd);
- 		if (ret)
--			return ret;
-+			goto err_release;
+@@ -328,6 +329,7 @@ static void am33xx_pm_end(void)
+ 				   (void *)&val);
  	}
  
- 	return 0;
-+
-+err_release:
-+	/*
-+	 * A domain whose power-off fails stays on for genpd, so it must stay
-+	 * usable: release the step that was not acknowledged and the ones
-+	 * set before it, in reverse order. The release is not waited for:
-+	 * if it is not acknowledged either, there is nothing more to undo.
-+	 */
-+	dev_err_ratelimited(pd->scpsys->dev,
-+			    "%s: bus protection step %d not acknowledged (%d), released\n",
-+			    pd->genpd.name, i, ret);
-+
-+	for (; i >= 0; i--) {
-+		bpd = &pd->data->bp_cfg[i];
-+
-+		if ((bpd->flags & BUS_PROT_IGNORE_SUBCLK) !=
-+		    (flags & BUS_PROT_IGNORE_SUBCLK))
-+			continue;
-+
-+		scpsys_bus_protect_write(scpsys_bus_protect_get_regmap(pd, bpd), bpd,
-+					 bpd->flags & BUS_PROT_INVERTED);
-+	}
-+
-+	return ret;
- }
++	nvmem_device_put(nvmem);
+ 	rtc_only_idle = 0;
  
- static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags)
+ 	pm_ops->finish_suspend();
+@@ -452,8 +454,7 @@ static int am33xx_pm_rtc_setup(void)
+ 			goto err_iounmap;
+ 		}
+ 
+-		nvmem = devm_nvmem_device_get(&omap_rtc->dev,
+-					      "omap_rtc_scratch0");
++		nvmem = nvmem_device_get(&omap_rtc->dev, "omap_rtc_scratch0");
+ 		if (!IS_ERR(nvmem)) {
+ 			nvmem_device_read(nvmem, RTC_SCRATCH_MAGIC_REG * 4,
+ 					  4, (void *)&rtc_magic_val);
+@@ -465,6 +466,7 @@ static int am33xx_pm_rtc_setup(void)
+ 			val = pm_sram->resume_address;
+ 			nvmem_device_write(nvmem, RTC_SCRATCH_RESUME_REG * 4,
+ 					   4, (void *)&val);
++			nvmem_device_put(nvmem);
+ 		}
+ 	} else {
+ 		pr_warn("PM: no-rtc available, rtc-only mode disabled.\n");
 
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261216-mtk-pm-bus-prot-undo-2d729647aae2
-
-Best regards,
---  
-Karp Arabachyan <karpacho8@gmail.com>
-
-
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
 
