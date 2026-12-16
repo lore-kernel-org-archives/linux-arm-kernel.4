@@ -2,182 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B91606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57989606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ajHeZWiQ;
-	dkim=pass (2048-bit key, unprotected) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=SPZfdcEc;
-	dkim=pass (2048-bit key) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=SPZfdcEc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r+9+9nEL;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIN6Y8S5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=; b=ajHeZWiQ+NVQQwHIfCKCPUxSoM
-	UIeT8owZmqUFGncJQM4A7SqAbpjh3DAc+tEiOlbxnW6n/IHYSQFnk8gzFs7FR6S6Lu2SwvCkLFLi7
-	PTpLbto2xkOXDBK1HWGGwpt7D1VPW5ofYogIVr5oB64PzF7WDNcN/ND6FvyjZhlzjBdGKC5e7WQQL
-	kGkQMtlwEPmTp/Phh8lgHngH3jKpD0XjnaOtrmQNB9/HnftC+WbYZZRZeDbWLWg56LNqe4faVWtIk
-	ySOWO7QCyAqS8KCFiaZctm5OYrQBcXMsLvnmLY1c51JeTsujL+YubcB09pdqV7hozDXERRe4n4W3Y
-	DfqKXgOQ==;
+	bh=CKtc8mLNg2GmOK9eooar+sHTpLbqspDiwsKM/tUVR40=; b=r+9+9nEL0IYJsQ8Px0GrSnm5lj
+	NxwOlaUYFmWfsMVsASSRHGihQg6lJk+rZJLzYBiYqpKRL91pEkpU5Hr+RZhE4+uF04M8CNkXN5HgN
+	IAeO1W0r2BpMehvb/AkZ+hOSX8V+jqTcIPVPePGFQ1ddpouMKLoyF1WERCTgg83MAGN4egd3n7Gb4
+	c7PPiRQzizEwweAg1BKIgpg9PmlmA9ZZCeiavaLaYy54VejC6eatjtJF1U4QopWMlYEJTHDDizI6O
+	S594qxQ6GIHfiIbMa32t9O3jb/Kw4xFrixv8f3tvv+sO+TZZxrKjGoNUWMIOtSssvBhtNwyVqP4dF
+	yChzp57A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnEi-0000000DZpc-3Cg6;
-	Wed, 16 Dec 2026 11:31:57 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xdnHg-0000000DaAi-2BMC;
+	Wed, 16 Dec 2026 11:35:00 +0000
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnEf-0000000DZol-2xgY
+	id 1xdnHe-0000000Da9w-2r8P
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 11:31:55 +0000
-ARC-Seal: i=3; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=i7Gu3XNcLkbzpeni3anGTYnGrKAJSYqvmFtzSnv01NROGqdD/t7RpGiyBcqS6r1sbvPG3oPIvCtUwUn7DwUCv4ng/O2oX3/F8hMSfNP8hUoiEqP9OmVxWwO1H1Xsv/vEA1gfjKT8ydaGvrDeMY1fOuigraaWl1WitogmXVPmnA/m2pFT0IMPbkbVPB+JLbGaSe4lCDprd0IL7s+N1QfhjQDhsxQTNsOe4I6RZAo7N2T2fBG3pWpVTCu9jxzLZk6563qM/7xA9APvmWL5a6/nKVPZySXQuSIdYEXToCaWoZCdzxsYMRqbXvbYI5xiR0U9aJ4TxFE9+J6z+cO93cRYkA==
-ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
- b=Mqd+VZDFkhq6jHbi1FXEzZNv+xrfojO+/3tKRR9H0KKo5SB+u2sapcSRU371LC7w2mzl6nFoZvQ9qnnOzew5GiZRy+fIfTryaYVGihp4G88Q0swT2I2yCeTIHqucKBkSlX2fBCMwmaTLtOf55e9EO82vKejIQIhZpzbaOtFo75GKI0omj6lE7bhm9H/oMjvv3hfE3ueJPL4tKDVKxbfQtStnRCjRuyRXqE/pXUSEhHaMGtx+nUbl3hlWE9ipAi8kfBGmVoGdm1rFaUI5r9fWFkG1zhAQjCbuLHhReGtiR0cuwPOBQzwfBdw1N3+URQTrypQKeMqdBuCgAwVJMn3Dzw==
-ARC-Authentication-Results: i=3; mx.microsoft.com 1; spf=fail (sender ip is
- 52.17.62.50) smtp.rcpttodomain=kernel.org smtp.mailfrom=solid-run.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none
- header.from=solid-run.com; dkim=pass (signature was verified)
- header.d=solid-run.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=solid-run.com] dkim=[1,1,header.d=solid-run.com]
- dmarc=[1,1,header.from=solid-run.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=solid-run.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
- b=SPZfdcEcCaTR6HFvB8CJik3hgNbryBXCipM38dUAEiHCquUABTNCIU+9TF1jpHiKIKFsljBGwQbcx4w1pHJrv+J+NXdsap71BWT+Bny+9i9cm0LGR1uQAlddLEi0hNJdZYaa5RjQcSUyOGTMi6QOJHg+12pT79ZTwdALW+GTfcZIsaLl5pg2FHcWpXgif4NA+5qUyb4aahSC8QPuuQBhMPohaJrUYq0RXoMcGW0VZR7cRbKrZKmOIG4KNIYHmuxZGRBYwa1ushJbsHUX4J/qRDr5M27wRurefrpYUMdn6LpR31LslwWOsTZhV+ggN20JqvlGqfXpHf5eYHkzo8loWA==
-Received: from PA7P264CA0475.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:3dc::14)
- by VI1PR04MB10003.eurprd04.prod.outlook.com (2603:10a6:800:1e1::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 11:31:44 +0000
-Received: from ZR1PEPF0000E45F.eurprd04.prod.outlook.com
- (2603:10a6:102:3dc:cafe::29) by PA7P264CA0475.outlook.office365.com
- (2603:10a6:102:3dc::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 11:31:43 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 52.17.62.50) smtp.mailfrom=solid-run.com; dkim=pass (signature was
- verified) header.d=solid-run.com;dmarc=pass action=none
- header.from=solid-run.com;
-Received-SPF: Fail (protection.outlook.com: domain of solid-run.com does not
- designate 52.17.62.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=52.17.62.50; helo=eu-dlp.cloud-sec-av.com;
-Received: from eu-dlp.cloud-sec-av.com (52.17.62.50) by
- ZR1PEPF0000E45F.mail.protection.outlook.com (10.167.241.55) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Wed, 16 Dec 2026 11:31:43 +0000
-Received: from emails-5172536-12-mt-prod-cp-eu-2.checkpointcloudsec.com (ip-10-20-6-148.eu-west-1.compute.internal [10.20.6.148])
-	by mta-outgoing-dlp-526-mt-prod-cp-eu-2.checkpointcloudsec.com (Postfix) with ESMTPS id 5E7157F290;
-	Wed, 16 Dec 2026 11:31:43 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=checkpointcloudsec.com;
- s=arcselector01; t=1797420703;
- b=ckgLX/TVComWLPZ2+SBXgfcboDD55/PLoQ3dg0MiMLx2MYwoHLnJhSq01+FcP446zXEmF
- 398stC30UOp4BL9TaEiMi9dJXSIIzbCpIRak0CD7WJ/OT7nAhfT8c0uj/eEm9m22wi3D1p2
- XY4QPNh0BIxX11Qbryu9tsz3IVt8l+c=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=checkpointcloudsec.com; s=arcselector01; t=1797420703; h=from : to :
- subject : date : message-id : content-type : mime-version;
- bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
- b=MT2bHf4rOxxWTNPCz7oW+qWLuV/VoWZkNm/AUbfT6pVj5/8hyhT3GiloKjBHd83tu8kU4
- BqAPXihkpBVi9t5fX9fz6oG2nf5noIE9MiZIeKZTpvOewBNto2ea5FwVzS6IFPN2VF19d85
- zDU66Gzq3jU8ghL4wJHaGkTlK3mKcgU=
-ARC-Authentication-Results: i=2; mx.checkpointcloudsec.com;
- arc=pass;
- dkim=none header.d=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=solid-run.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
- b=SPZfdcEcCaTR6HFvB8CJik3hgNbryBXCipM38dUAEiHCquUABTNCIU+9TF1jpHiKIKFsljBGwQbcx4w1pHJrv+J+NXdsap71BWT+Bny+9i9cm0LGR1uQAlddLEi0hNJdZYaa5RjQcSUyOGTMi6QOJHg+12pT79ZTwdALW+GTfcZIsaLl5pg2FHcWpXgif4NA+5qUyb4aahSC8QPuuQBhMPohaJrUYq0RXoMcGW0VZR7cRbKrZKmOIG4KNIYHmuxZGRBYwa1ushJbsHUX4J/qRDr5M27wRurefrpYUMdn6LpR31LslwWOsTZhV+ggN20JqvlGqfXpHf5eYHkzo8loWA==
-Received: from MMZPR04MB400504.eurprd04.prod.outlook.com (2603:10a6:190:28::8)
- by DU2PR04MB8662.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 11:31:33 +0000
-Received: from MMZPR04MB400504.eurprd04.prod.outlook.com
- ([fe80::2f52:2d22:c7b3:4292]) by MMZPR04MB400504.eurprd04.prod.outlook.com
- ([fe80::2f52:2d22:c7b3:4292%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 11:31:33 +0000
-From: Josua Mayer <josua@solid-run.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Ioana Ciornei
-	<ioana.ciornei@nxp.com>
-CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Haiying Wang
-	<haiying.wang@nxp.com>, Stuart Yoder <stuart.yoder@nxp.com>, Roy Pledge
-	<Roy.Pledge@nxp.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linuxppc-dev@lists.ozlabs.org"
-	<linuxppc-dev@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH] soc: fsl: dpio: Unlink the notification context on
- registration failure
-Thread-Topic: [PATCH] soc: fsl: dpio: Unlink the notification context on
- registration failure
-Thread-Index: AQHdi8AhzAO6wEjfu0ORGzmU5daUv7deTX+AgAAb+QCAASEIgA==
-Date: Wed, 16 Dec 2026 11:31:33 +0000
-Message-ID: <0bbaf123-5ed0-4a67-8d9a-2134096a070b@solid-run.com>
-References: <20261214-dpio-notify-ctx-unlink-v1-1-7290298d033b@solid-run.com>
- <zkwxokeuu7ggjohospgavaq43lprnvcruzwmh5vyf6d2etca3a@xhrulmducwzc>
- <8f0537dd-b1fa-4b91-aa7d-3cbbe32f42ad@kernel.org>
-In-Reply-To: <8f0537dd-b1fa-4b91-aa7d-3cbbe32f42ad@kernel.org>
-Accept-Language: de-DE, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=solid-run.com;
-x-ms-traffictypediagnostic: MMZPR04MB400504:EE_|DU2PR04MB8662:EE_|ZR1PEPF0000E45F:EE_|VI1PR04MB10003:EE_
-client-request-id: a44eb45d-7577-4584-b5b0-2d79268663ec
-request-id: 9ab12905-179b-4bdd-bba1-08df5b68232e
-X-MS-Office365-Filtering-Correlation-Id: 6b81dcbb-f4f2-4091-99f1-08df5b682953
-x-cloud-sec-av-info: solidrun,office365_emails,sent,inline
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|56012099006|4143699003|7136999003|261009223027099003|38070700021|22082099003|18002099003|261026121527099003|261026140227099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info-Original: k86gbczJNO6Wqf/PemBWaduPW49OpH8SJNEsKA2hYMO7Sv2exJfYQ0BMW8TPWXQLRD1gREob+HEnq6oLlAA76l5f3SMvFcMh7DQhlbsgWWCkZE+fEx+KwGN0vG9YV7RKfcg1gJ/ZutCQV1Vg/VxCi6PNKPsesfU88Vb6ukMVeTSJvDVUjAK500bEcJrbfomRwzSpEUddbWvB+X2WlK789QhAi1hySqn67wUvbkUIekaPxaX9IKHBGH/P/USv7E7pqfal+n14zIVkTh0oDp3rQ+NB+I4WMCjwbuQofD6JZsko2LqOEedp/2Ds3ilRWZ7srPHqzFjkeEAXkOrqoIaEChNyslQl/++Sfx2gqLk6yQsyV/LkeBj6+4b4wMRetbO6T3kALPkMmthgH/LT3Srq3FFhql9dr7+v9Xtsskh3eC2NACeXT1vqHYMKKBy+3g9DRjMWdTeOEoK7/RJ1vJw6VMIV1KPivrEz8BCXvehIwvGXxN8Et8vCCVURbugzBOjWSGXzBz0gOLstwYn8mbd2/qFd9LAn0/xLFtN9+yD9OP5BeTmNESstXUEMg907im5WNferKFxL5JWehPpBWf2UrR6fcxkMpTcBUg5MdjPV8vhah04xquSqNS+B+QGDPhLDbz508FZPDYADE3ASQNGI/LEjqBS0jmHY97F5yOYIUA4Fo2OJ65A3tpE6ASvCnlcc2G//DygJLhrVQ9tgVca7IiAZLaRKV69mkhlQOtEo8UI=
-X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(56012099006)(4143699003)(7136999003)(261009223027099003)(38070700021)(22082099003)(18002099003)(261026121527099003)(261026140227099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <8594093898494D429B4FFB2C1D536ED6@eurprd04.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	Wed, 16 Dec 2026 11:34:59 +0000
+Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f03f3631b2so10325855ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:34:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797420897; x=1798025697; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CKtc8mLNg2GmOK9eooar+sHTpLbqspDiwsKM/tUVR40=;
+        b=FIN6Y8S5/CEeV5L8SQdNlV73kwMbHxpovbwtSEqPetmxiQonsP8JWFEGNbzRcT7NLo
+         ivibc6kooeTeMqA6kt8GEstAxn+RdIfxg++WZe+JhS3tp6VE/lZ5rftzy3LDOIZpT3KJ
+         wLXRZtxJDjM0ypTiZ0FJPLEFNCy1oHVd1QoMN/m6159TZbSje0z23oncC+19SuPQ0Yoh
+         VZmpIh09ARdvF8Nmd7YXMZyZW+dMxP0iw6YaWqcdnKxZyBsl66VMMAQZaKmMdGfbtr2e
+         //VyDwtzRQJynBcxRMO5MXuDj5HsHaKtnQzQGgiusPKKpan+KkutLgVtrEmj4PP9kqRV
+         aAjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797420897; x=1798025697;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CKtc8mLNg2GmOK9eooar+sHTpLbqspDiwsKM/tUVR40=;
+        b=uWmL2N4PC7h6jTB82m/n2UMXsDSmyPpCCqnKENFYxk9yZfGufLgU0WfIcb3bwdMeF7
+         uKN1ArQt1gKMNsotEoH38A+qQiq9fZjAfef5IyPWd/+35Gh4IOXEVCp18ffOTRAFj+Ji
+         adlGsdlsl4zviqgK7vE5E7BcdoTM/v/0VMiNNFpq7EOGRiUQlL6L4GYL6Fq4UBTOMd1C
+         FoSh+V4ZUtruIfyI2nDfOSNG0UBQiUS3BpCZ6Pz1IojcI5A3/wr5VrLABRzY6JcE9m0s
+         u3IapRqx5h5l6WPjD36CzAGsHBks5GmJbVuvpFtD+D4pBIB2XGwapupfQqcDUmObbjtq
+         A/nQ==
+X-Forwarded-Encrypted: i=1; AL+hErGtOXN4EOwZqSR8mrV/oXIsxqoQXEeIPT8v0dLTxFHego3d2Y4T+q1lFZzALMFe3XGGwC9tZoBt7A7GNVZaHXxb@lists.infradead.org
+X-Gm-Message-State: AB4q+uEOTr7m8OrSsQlBTMxNT+pKNCPF4D/waL2K5dsBHaBCmuFDESuZ
+	rITduO+z/WdLhQQxDkLZyellYFVxGL3TbuBpA56UkyVnr/k6I2HUn56oMDfdbCUlEq0=
+X-Gm-Gg: AZFdTZciQ6p5nFgWYP8YKyC+F1hvCPFfvdj4SdFTPY29L88F7EfJaByv40kbhWbv80a
+	jg2VuMfGfPJFGfpbU275T8MmTHbDV+ZsIEtwOQ6fvmUWcBjwHUCuoJypywaNciZg89Pw/AIduiQ
+	TTimV6x6UTHZ7uwxop9FjaO8+ZGtiMU7+hRLLVCRfVv0lFA7vm9B5Y47KO1xQt8JoSysaahBBpc
+	UgnEdDoQEf54jnbnLPttS3vWvNM3uWzZDFFn4oZei0lEzz8VO5c9NVV+rZzzEf1LbqOg5UPETD/
+	DLt/bwNLqRH3BdjeYgeA28OgKdjif9276yzynEltMFYtTJXPJLQRSOgPQlHP6IdGlhpZa9kE2Pp
+	LBj1JS5F5tVnZ6LZ1QW+azhMd8g+K010LwbvxozVpUrt3OjWqLa5vX75LJgtZTzvFewl6ZlTDuB
+	GSYmEiBqSgn8HZekoYObAxfclxVWayQjcjd6J3n99+dXEhf7Kr8Pj9oLMFwqKc9nTChqRb5sCwQ
+	kLoO5NrPqvcHZTbHbY8+HbZp5MQjDrndFsTtixpqAw/2N/pawE6xvZB7vNOHJafcq86LaHnGGie
+	b2Hy6YzPG1OfsmAOsNfOoth1V/DRETvRCsAbVZ31ECTJL4rm8vlM0jg=
+X-Received: by 2002:a17:903:1b6b:b0:2f0:25ea:8fb7 with SMTP id d9443c01a7336-2f51f1b1a89mr18571335ad.3.1797420897357;
+        Wed, 16 Dec 2026 03:34:57 -0800 (PST)
+Received: from [127.0.1.1] ([2001:fb1:d9:ff42:dddf:39c6:d718:98e9])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a563a5sm48720735ad.28.2026.12.16.03.34.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 03:34:56 -0800 (PST)
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+Subject: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
+ support on H6/H616
+Date: Wed, 16 Dec 2026 18:34:24 +0700
+Message-Id: <20261216-hmac-v1-0-c8228105579b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: AEYLhJTSVJosnp98sKY9toyu02rem5EzHev7mEB+jlIl+xFetTJOGeB8p6SnhjO3F/LQfoqOVNg+Awh1z+JFHwX50vjTFrllSv02LpROnoDepQCXssgLyI5hQSjaDZZhyq1juOcKsPIZ/sRRAIuMzoW8jJ4cjJ0YxqkpX8HrD1MVmzsujd+kt5KaZYKi1E1d+dEACcEhXgRm2sWTUN0KxyFk8A6uzbe4MApg1sevtDQki9jdVEF90kpfpHp2Z1kruR5hhvBw1QCa0hiL6iZYwjTr4q9sCmRD8HSDonrDsQS0CVRDPf9Vh8gFpSw+JHz7+jvY91DcFEclDvyoKMn/2w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8662
-X-CLOUD-SEC-AV-UUID: ade7e3af8f14454895a7f261cf1d5184:solidrun,office365_emails,sent,inline:69ebfb4fdd620a8b3a3d63e619c39298
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dZzon2palEhwb32k9E9CXIbIGl9O0ZLk1kMSutGsXPbuz+CVvu7lDAc/QmGfaD0He2gfTGsgmtOyQheNpBEjxJiOREvFqAvU2czm4C2kLENhr/ptKeuoFOTjf32Pg82dC5HDx1Uhc6lLr/sKSACzWblPJb6gk2tu3Vqx48P8FZB+q4TA5WA2lKzwSWSXg3ad6sS6AEspkbJMBqvpY+UzI1gl7C8juwKO2z/7844pbgmiUC6sQ2Th/6qqz+5m37vGI31VJyuHejPMIqhOWv5bA2dcDHWqpEOpHgUIYgfdllXOssWkuEJLPy5gRZpoX8uReKtQsdcRiSlnLwaudtVHaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
- b=aDkz1e+LZnAhBU5G13bqvSkKEPD88cSfrEL0Y3mOTnN5+GfQ7d/6cMcr8yc46SxRkqii0KvJYqjkh5PHt75nFPeDfZ6x56ylTgNjezcdEr7gGuYeFXHOlIzG+b8P0Is19xYhec5Oh5dbTbmijR6CQj+vPhm+LO6k1pDuvVMkKyLHy4Rkic8WO8S9L33WQn0Rx+txV7AD4vp8WuXnzzUtilkPCDrqw9KrK6sfDsoQ/IpfqMRXDsnGa6CqNwVhgHUiHYJ0EqHM9e+z+Mevaz9YkZmFbLuDasefpKSUDMLm/kpj6gXPJyzU1HZhuAv1Njg83xDJiRthAmXbXKCJ946fPA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=solid-run.com; dmarc=pass action=none
- header.from=solid-run.com; dkim=pass header.d=solid-run.com; arc=none
-Authentication-Results-Original: mx.checkpointcloudsec.com; arc=pass;
- dkim=none header.d=none
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: ZR1PEPF0000E45F.eurprd04.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: 9ab12905-179b-4bdd-bba1-08df5b68232e
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|35042699022|36860700016|1800799024|376014|14060799003|56012099006|4143699003|261009223027099003|7136999003|18002099003|22082099003|261022105027099003|261026121527099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: GZ6fnetvitQzh/RsPDoENpUvMSTDSFoqAiHDEeTiNX52ZcG2+0mup9vzcoTFhllbQn6hXoWe+mqV9IUKVH9Un1ONiwXpu8nho9UnOAnjUBRfSyxsOoTHnMfSeLWBItGv5J4eMZ8lsaerTE+AlqGpX0MhxNkqyNGWIzIUE/qYKPQFGBz9zvXGaU3PY84QYywsLxlY8hHWanSzLJIVqpUCbZA53Eq2GkEz1qgyOBDqIqXNP0bb+1LT2uctSob30fjbtLG+VFJ3O4Bc0uglRkCn1tL2qq4rthxQoh/qJdIOZzc9/1aPpMuGHISYFuS76oIDAo0AeiGAaREC144Kvrcxd1qhro3dAxqDC8V9YerQd4zsf+SFhJVQinZsu5Yj6Nzh9Lgcixo9TMO2KPRcI3exHUm6vSvnRO3yeJ7TBwd0FYjfcDpGHI8CF/4WA2XnWhvP0kjFUbZFhM7/BL9uLfmGOMReMU7jrMuZYzhCQg1WTB3ayY+eBR9N90X144Hii5AS+v5BxIZSGXHFqdKLct9E5xaEimCtY6nRRBNlBAyGefOD3HdV5e/Y43UlDU00+dMgo+XV0zjf1/lFVRmlIPkOljkYP/Ml1LcMNyz8VY5xO2WPcTsTwkRIRlJZnoGbM+psNZLp6mQKti9T8/QzzPoFIGfQISXp2OkwyPYhr6+5Bu3hpITfzbuIuUjff2edrhmoAQk9ogbuM4BIvAPlxizsDA==
-X-Forefront-Antispam-Report: CIP:52.17.62.50;CTRY:IE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:eu-dlp.cloud-sec-av.com;PTR:eu-dlp.cloud-sec-av.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(35042699022)(36860700016)(1800799024)(376014)(14060799003)(56012099006)(4143699003)(261009223027099003)(7136999003)(18002099003)(22082099003)(261022105027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: kwsm3wJZQ0I9sTYjYhHMf1iLwoGm+/2mTWlvBePxtHey4X94RlFQpmXnT4ImO4zjwa0ROWCA8QAl0ez9A5FYuqAp59rWvt4MpWAQ1aEFleVP12Jouh+9u0GWdSMM3GfBlV5MdIQcZxMFsVqFtIefWPqMckbHp7L4RMRvQJGlTblh9Pk5V1H6lL3k1wctcBIcCMkx71eXIz80POeMy/zKV0UQRg65NvdkxJoHOPHKA8pfdUP30mc5Vegt8j0bw1Y0etZq//ARVkBBQf8p3gNc0Bqja9f8KcWJ4iV3u028FW58Qx7v9FBZCCDN3gPodUrZgFr3a3a6Uhzuvv1Hj0KxjObSbXmTb/Q2JQEaj8pFZ6dJZwAUZrUkR3zQVd4rd3svgphZWjAlIshrawJJl4cn9DoaHrbwZ+q/gF5C9vhAXmtXT6bppoozurbuVumzs5LD
-X-OriginatorOrg: solid-run.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:31:43.6745
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6b81dcbb-f4f2-4091-99f1-08df5b682953
-X-MS-Exchange-CrossTenant-Id: a4a8aaf3-fd27-4e27-add2-604707ce5b82
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=a4a8aaf3-fd27-4e27-add2-604707ce5b82;Ip=[52.17.62.50];Helo=[eu-dlp.cloud-sec-av.com]
-X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E45F.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB10003
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3YzcxGRdS2PzlOQ0wzRjsyRjJaDSgqLUtMwKsDHRsbW1APkBF9x
+ WAAAA
+X-Change-ID: 20261216-hmac-937dcf1f36b3
+To: Corentin Labbe <clabbe.montjoie@gmail.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420894; l=2212;
+ i=woradorn.laon@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=/2eJ33zQB1P1FanpFo+eKQsijbCBW3oM0ZvES0BKpyI=;
+ b=8X+o6BlGzSeRn4Gba1vhNURaKOg8SQlEosmQ8WvMjZpdcVFfWPrVhjkaicvoZ61y8ZdB72JLa
+ Y9PKnRt3gT6CwrBmjw38fa8JnwWIFpQT4udZ5WKljyve/1+xzy8DhKd
+X-Developer-Key: i=woradorn.laon@gmail.com; a=ed25519;
+ pk=09CG5tPzKdbxTZ2p/lBj8R4qtV1fkOfvb7kxtXCzPdw=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_033153_936395_4C829CB8 
-X-CRM114-Status: GOOD (  13.32  )
+X-CRM114-CacheID: sfid-20261216_033458_728787_64EEB224 
+X-CRM114-Status: GOOD (  10.53  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -189,30 +116,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQpBbSAxNS4xMi4yNiB1bSAxOToxNyBzY2hyaWViIENocmlzdG9waGUgTGVyb3kgKENTIEdST1VQ
-KToNCj4NCj4NCj4gTGUgMTUvMTIvMjAyNiDDoCAxNzozNiwgSW9hbmEgQ2lvcm5laSBhIMOpY3Jp
-dMKgOg0KPj4gT24gTW9uLCBEZWMgMTQsIDIwMjYgYXQgMTI6NDE6NTZQTSArMDEwMCwgSm9zdWEg
-TWF5ZXIgd3JvdGU6DQo+Pj4gZHBhYTJfaW9fc2VydmljZV9yZWdpc3RlcigpIGFkZHMgdGhlIG5v
-dGlmaWNhdGlvbiBjb250ZXh0IHRvIHRoZSBEUElPJ3MNCj4+PiBsaXN0IGJlZm9yZSBlbmFibGlu
-ZyBDREFOIGdlbmVyYXRpb24uIElmIGVuYWJsaW5nIGZhaWxzLCB0aGUgZXJyb3IgaXMNCj4+PiBy
-ZXR1cm5lZCB3aXRoIHRoZSBjb250ZXh0IHN0aWxsIG9uIHRoZSBsaXN0LiBDYWxsZXJzIHN1Y2gg
-YXMNCj4+PiBkcGFhMl9ldGhfc2V0dXBfZHBpbygpIHRoZW4gZnJlZSB0aGUgY2hhbm5lbCB0aGF0
-IGVtYmVkcyB0aGUgY29udGV4dCwNCj4+PiBsZWF2aW5nIGEgZGFuZ2xpbmcgbGlzdCBlbnRyeSB0
-aGF0IGxhdGVyIGxpc3Qgb3BlcmF0aW9ucyB3cml0ZSB0aHJvdWdoLg0KPj4+DQo+Pj4gUmVtb3Zl
-IHRoZSBjb250ZXh0IGZyb20gdGhlIGxpc3Qgd2hlbiBlbmFibGluZyBDREFOIGdlbmVyYXRpb24g
-ZmFpbHMuDQo+Pj4NCj4+PiBGaXhlczogNzgwYjYyNjMyM2Q3ICgiYnVzOiBmc2wtbWM6IGRwaW86
-IGFkZCB0aGUgRFBBQTIgRFBJTyBzZXJ2aWNlIA0KPj4+IGludGVyZmFjZSIpDQo+Pj4gQXNzaXN0
-ZWQtYnk6IExMTQ0KPg0KPiBUaGlzIGlzIG91dGRhdGVkLCBzZWUgY29tbWl0IDFlMDM1Mjk3ZmZk
-YSAoImRvY3M6IHJlbW92ZSBBc3Npc3RlZC1ieSANCj4gcmVmZXJlbmNlcyIpDQpJJ2xsIGtlZXAg
-aXQgaW4gbWluZCBmb3IgZnV0dXJlIHN1Ym1pc3Npb24hDQo+DQo+IEkgd2lsbCByZW1vdmUgaXQg
-d2hpbGUgYXBwbHlpbmcuDQpUaGFua3MhDQo+DQo+Pj4gU2lnbmVkLW9mZi1ieTogSm9zdWEgTWF5
-ZXIgPGpvc3VhQHNvbGlkLXJ1bi5jb20+DQo+Pg0KPj4gUmV2aWV3ZWQtYnk6IElvYW5hIENpb3Ju
-ZWkgPGlvYW5hLmNpb3JuZWlAbnhwLmNvbT4NCj4+DQo+
+This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
+Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
+
+The Allwinner H6/H616 user manual only notes that t_ctr holds the "HMAC
+K1 address" without documenting the full descriptor layout or padding
+requirements. The exact descriptor layout was determined empirically
+on al Allwinner H618 board.
+
+The Allwinner H6/H616 CE evaluates HMAC using the following hardware
+pipeline:
+
+        SHA(key || SHA(data))
+
+where:
+  - key is the block sized key, hashed with SHA if longer than block size
+    or padded with zero if shorter. The hardware does the outer 0x5C XOR
+    internally, so the block sized key is passed directly via t_ctr.
+  - data = ipad || msg, where ipad is the block sized key XOR with 0x36.
+
+With hardware padding enabled, the trailing SG is no longer reserved for
+padding, allowing ipad to be placed in sg[0] and the data in sg[1] to
+sg[7].
+
+Patch 1 enable hardware padding for hash, it is the prerequisite for HMAC.
+Patch 2 keep the document sync.
+Patch 3 and patch 4 enable hamc(sha1) and hmac(sha256) resectively.
+
+Tested on Allwinner H618 board using CONFIG_CRYPTO_SELFTESTS_FULL and
+CONFIG_CRYPTO_SELFTESTS.
+
+H6 and H616/H618 variants share the same driver path, but this series
+was tested on H618 harware so far.
+Testing and Tested-by tags from anyone with Allwinner H6 board would be
+appreciated.
+
+Signed-off-by: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+---
+Woradorn Laodhanadhaworn (4):
+      crypto: sun8i-ce - enable hardware hash padding on H6/H616
+      crypto: sun8i-ce - fix comments for struct ce_variant
+      crypto: sun8i-ce - enable hmac(sha1) on H6/H616
+      crypto: sun8i-ce - enable hmac(sha256) on H6/H616
+
+ drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c |  92 +++++++++-
+ drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c | 199 ++++++++++++++++++----
+ drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h      |  51 +++++-
+ 3 files changed, 298 insertions(+), 44 deletions(-)
+---
+base-commit: 4ea3d6cc1be2fcc91a3531626bec0a4d01dc85f2
+change-id: 20261216-hmac-937dcf1f36b3
+
+Best regards,
+-- 
+Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+
 
