@@ -2,102 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25154606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 12:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A182C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 12:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BT+2pz4y;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+LwpeNP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OXU5ZW5E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQE0a/u1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=; b=BT+2pz4yfiiobF
-	gHn05qzwRgpD+cFawRiRii2ChwwqhASeGy7QEeWhQ3nlGSS1RHNVElOjwi+lBGHegPdm/l2q7Q0vm
-	Icn+XVDG7lWLxoIzYgm+1akX3UMuRL8iNIftGCE9JL1JMbgVzP6inR6r8Ij/HWLa16eizMss/pbo5
-	W3uds2H9JJRJWq4Ip98iZ6k/hCZ+SeQqwT4FFDMdY2uVL+JLai+dFNH/fOLK3UcljHLGymqEqilV1
-	1JMAOd9XLRgGXbPVogjdZxSZtdXPiPVBXl1qjkw0wJzwIRWWxRiZjB04ZrL0sD7447XSTFhYXKrGy
-	0yQlFaMhTyPQqWqhXpow==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=z7Bov4lJipRtjFpr5ZikdjdpMWYsCBWWlBIaWGXBDls=; b=OXU5ZW5ErpxvE7Gi/OJ4DMaL8s
+	bAPqaT+NSgvrasnavVNpqw1cdHldWIzxxxkEf/Zuva8dPKYFVFs/3RxgQ3QbJdZZVBhuvj1nNLfYZ
+	2Lz0xOZfAyX65ugOCyBu/DL1OnwjNRroX32NjmJzIgQDdN5UqmUGNt58VfTKLk8G5rzbCdfQIGWBD
+	uAxjhPjkRvunoK53e6ZQINEhxxkDCeRr+ocM7CaQIg4iRKmQhvoI80QTaYG9anNNLGyMVaOvOw4Q4
+	sCbMhEMia/UTHqSf8WWZlvOvxdXdVw9eANkrm9fs45zDlXrzMCGY8bCx7L47R9sBcsRQVnqasJUL3
+	HD+tJU7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdngR-0000000Dd0E-0XkJ;
-	Wed, 16 Dec 2026 12:00:35 +0000
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+	id 1xdngt-0000000DdAO-0IJu;
+	Wed, 16 Dec 2026 12:01:03 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdngK-0000000Dcur-1Ktl
+	id 1xdngr-0000000Dd9D-0CpZ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 12:00:30 +0000
-Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so1869757a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 04:00:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797422427; x=1798027227; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=;
-        b=i+LwpeNPq/scc4spMSGkYcb+EPiGhXBqAAoyH1zjbfOTj4vZOKxIvHwIuXfTwu52la
-         eSDuuYQT5IZ21hcW2U9uEnLSq5RlkDfXZpVBjz5ph0P50Naebq94Bz669uHIjGPjK2wd
-         AoazK1Rv1SddVj4KULeWqRPUQRJMzw9PEIjQhb2LOwHH3vhFX+ISOgpGc+fgw1uSWVDK
-         mZNYX6NKpBotQEbQPXGNMrUo25r9K9F5+UmiQEeJGikI9DtRn+jor8z/O0U/O89aG+cz
-         uj5EO5f/vLeWoZ6AQyE6P/VelKZ/A+WqgP9gV9M/+qTbUYtZPIbOkttTmFmQ7nwgsEWO
-         DIag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797422427; x=1798027227;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=;
-        b=JUEOwNiUMtcFlKTEZNAFMGYPgFx2LWZ7i04F98YtJz3YCyU5h+7LJA4SCJ4c9ff+up
-         gAhc/oRhEGKbQfNCTfiz2KRiPmQMeBYERi3GViUCNUbT+tSNHd4huYnRkAxVUGQcRugo
-         1FArRvXB/CzrVn7t+RMHmlIFmYdhP2AeSsca2/l5yokGPJ8bGgL0XaIiLBLApDjejdKR
-         2+RWGxyzFttQ3WfpMLUwGRqbszXV2ftIRg0H5UMLhr/cfV2zFcovRZL07Sl1VlG50XsW
-         rShRWQHgRjL21LZqhxvEyI2g9AL4HMvDr+JnlmUz9ND3KQ+jzLSFnevG+q5ZVi+PxG1R
-         Qywg==
-X-Forwarded-Encrypted: i=1; AL+hErHpZawFr+jHivg5KVMXoa0l6AeqdrqDA7fnSriEwvT4nlkim2UY6T+LVzB1QzvM+Dh0/z1yxJT3vFls9ZPZrmrG@lists.infradead.org
-X-Gm-Message-State: AB4q+uELzUCTXtK16pkGe4GojEzxEf76UxSg8q00K1c+6Rpj5ER+ENy5
-	ZpnjXNoK72ZQUQEzME4kEsWk+GAWEzFclwZ8tAbgftWD+c+SbhPDGZCC
-X-Gm-Gg: AZFdTZfaYa1kty/SIZAQmfFhfGpuTpEIyAm4I54wgA4YYwbA/hlP3HmewwKztsKEKtP
-	XXqifH9ykEAjJmNTOa0NlklixOKlyDhh76Pxhr98GRDLSP5270N36/6isBUwUnchLv+p1/nCmGW
-	uyLTc5Wv7Z1ys+pOxh36y04aDh1PqKt1p8QhcMFuW3WNihFT5q/MpFLUVsPoh6+pdYJ6EK054JE
-	LEfwbst0G3dNPvkwlapBCCtDsmCXWADpVwzSEzv8ZkQ51jhR+OV+t/+hLqSdi1wJeFwVFZRM71u
-	3GLryhtH7FCPRkpKvcd3IzV7uCq5ULg5Qsu0eocGq9zBOOnw36xp5HIDvFjjX1WuJ3NnqlqwBu6
-	WbaR6xlh/O8gD+rfC2JpMKqxTx2isU0xBo+gN20oQTPe+T3wvg+GbaugjdwrQ4sHpZDb83wy7tT
-	dG6LlgLlYoJqhFvIcGuVA/sJz5vkQFjG24tTiyPwO0kp9tpys5fl7bsxYGPJu/kYzrsibVByxp6
-	fA8iRVwR77oXzz5KLQw6GN+jGf/q0vS3qNcQ2Zf2oNzVO/P9RDuwSHrrGlvrr3mbC54B90kS42t
-	356PlilZimrXMoMnNZH1qpwik5LZ1C9YdyE9EwkZg0zvzDIIVe4HWnfFO6MTdVs3+1VUGxLTLHW
-	O09hFS1l+dCAG5bImY17zY6/UOcWiYlHByBE4oZT8sSARKX/t7xEWAJxKo4tVpVprbPtr54Q6Vn
-	MSkAjmhyrtrwUQK2irotK6/b9kn7s=
-X-Received: by 2002:a17:90b:4a43:b0:3b3:b414:9aaf with SMTP id 98e67ed59e1d1-3b94d17a6f2mr1176060a91.27.1797422427291;
-        Wed, 16 Dec 2026 04:00:27 -0800 (PST)
-Received: from localhost.localdomain ([2001:ee0:8204:a678:cc19:40b8:6400:d405])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b950d5bc7csm3549270a91.10.2026.12.16.04.00.24
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 04:00:26 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v3 2/2] ASoC: rockchip: rockchip_sai: Propagate optional IRQ lookup errors
-Date: Wed, 16 Dec 2026 18:59:50 +0700
-Message-Id: <20261216115950.999-3-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
-In-Reply-To: <20261216115950.999-1-phucduc.bui@gmail.com>
-References: <20261216115950.999-1-phucduc.bui@gmail.com>
+	Wed, 16 Dec 2026 12:01:01 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3906561CA6;
+	Wed, 16 Dec 2026 12:01:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39C881F00936;
+	Wed, 16 Dec 2026 12:00:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797422459;
+	bh=z7Bov4lJipRtjFpr5ZikdjdpMWYsCBWWlBIaWGXBDls=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cQE0a/u1T1Tsu3h1o2mp1rSXyBlQvS/pERpOTmwGYZHH4J1X8hKzP7XiGdWtE7pOW
+	 AGel+cNvFmqiqoFbygw+9HyUdwv2jq+Qmf6vI3S0fLRSqB3U85Y/NNpFY8DHxNWmbZ
+	 JcjwCBK5lJwdokH/adVeztYXUKhGCkmTZKFbdZWR4k6ySyVNQVOPfKxtzvY1utVmXs
+	 YyDrtqCqB3/RLxnXKbUNXvb4B+NFrFgkr26t5pXoelmSt/yQxZwD9bi6Lbca1tBdNb
+	 uy39pkConePgPLfywJ6GGLtUhoJJZz7vbZPLhJg++LREn++Yi9zeV4u7CGZV0sd9us
+	 vWBqikIR2K9JA==
+Date: Wed, 16 Dec 2026 12:00:55 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Jacky Huang <ychuang570808@gmail.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] spi: ma35d1-qspi: reschedule during long PIO
+ transfers
+Message-ID: <c352e98d-18d6-4fc2-aa06-76a31407d9f4@sirena.org.uk>
+References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
+ <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
+ <179692142444.176092.15328537165369399840.b4-review@b4>
+ <e04176cd-7539-4cf6-b4a3-081c37304c80@nuvoton.com>
+ <8e654b1f-061d-413a-8c75-267687cbda63@sirena.org.uk>
+ <874icdebg9.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_040028_357622_0D25F743 
-X-CRM114-Status: GOOD (  12.79  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Xj0/RXo8zgiSAHWw"
+Content-Disposition: inline
+In-Reply-To: <874icdebg9.fsf@bootlin.com>
+X-Cookie: Auction:
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,45 +78,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: bui duc phuc <phucduc.bui@gmail.com>
 
-platform_get_irq_optional() can return errors other than
--EPROBE_DEFER. Propagate these errors instead of silently
-continuing, while treating -ENXIO as the absence of an IRQ.
+--Xj0/RXo8zgiSAHWw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) driver")
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
+On Wed, Dec 16, 2026 at 12:01:26PM +0100, Miquel Raynal wrote:
+> On 11/12/2026 at 12:36:18 GMT, Mark Brown <broonie@kernel.org> wrote:
+> > On Fri, Dec 11, 2026 at 01:19:51PM +0800, Jacky Huang wrote:
 
-Changes since v1:
- - Add a Fixes tag as suggested by Sashiko.
- - Remove my own Tested-by tag.
+> >> For supported SPI-mem operations with native CS, spi_mem_exec_op()
+> >> calls the controller's ->exec_op() directly, bypassing that splitting.
+> >> With patch 1/3 applied, the driver passes the entire data phase to
+> >> nuvoton_qspi_txrx(),
+> >> so a data phase larger than 4 KiB can reach i == 4096 and call
+> >> cond_resched().
 
- sound/soc/rockchip/rockchip_sai.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> >> Since that's the path this patch is meant to cover, I think the code can
+> >> stay as is.
 
-diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockchip_sai.c
-index 3fcb8cfa51e8..d0e6a1da370b 100644
---- a/sound/soc/rockchip/rockchip_sai.c
-+++ b/sound/soc/rockchip/rockchip_sai.c
-@@ -1467,7 +1467,7 @@ static int rockchip_sai_probe(struct platform_device *pdev)
- 				     "Failed to initialize regmap\n");
- 
- 	irq = platform_get_irq_optional(pdev, 0);
--	if (irq == -EPROBE_DEFER)
-+	if (irq < 0 && irq != -ENXIO)
- 		return irq;
- 
- 	sai->mclk = devm_clk_get(&pdev->dev, "mclk");
--- 
-2.43.0
+> > You just need to pick a slightly different number (say subtract 1) here.
 
+> Are you sure about that? I tend to agree with Jacky. Regular SPI
+> transfers are not concerned by this, it is mostly to allow scheduling on
+> big spi-mem transfers (several pages, up to a block). In this path,
+> spi_split_transfers_maxsize() is not called. The only size limitation
+> that was enforced (through spi_mem_adjust_op_size()) has been dropped in
+> patch 1/3.
+
+This is also called from _transfer_one() which will have an issue if you
+get something like a firmware download going through the device.  It's
+not going to be the common case, it's far more likely that a flash would
+see large transfers, but for how simple the change would be it seems
+reasonable.
+
+--Xj0/RXo8zgiSAHWw
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsifXYACgkQJNaLcl1U
+h9Dd+gf5ASVFC4emOCYzCEi0Yqr+IudR8GgB3x4LN+/OeVmsEBUVhRb/UsPDAmRY
+P7f3u/cvmEVrTriJRsaVgIvL3HwnRN0LKFto3QwNoyGKehX1hF3Y5WWnd8mQXHaE
+SSgJCeWa6BKjIDOoHqSDHhqkfRvXT/Nn1lyksaE70pcY02heIBshdlzCLoTsm34i
+8a4zGZI0jjaQ4Xs8iMtvTN4UbUBalklX0BcoM+fgWG+iElPC3AG9dUUxUwihf1kQ
+XFC8HZsFSyFwtwaWLN6ApbM6c8GNaKstkCYHnTLz/unaicF0QXsnw3j/Shph8ZRz
+RjjUC3MgvxJ/y9E/GN8whC+azQrJIw==
+=+TPc
+-----END PGP SIGNATURE-----
+
+--Xj0/RXo8zgiSAHWw--
 
