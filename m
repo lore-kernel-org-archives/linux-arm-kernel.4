@@ -2,107 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6611A606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D733B606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:00:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eQ3nXRpV;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7QtgpkH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H+jcJBJK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M3zp/Mvh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=; b=eQ3nXRpVvy4k3+
-	sdWLyJHSLSOYiX8+ZQ3BeQ5T0NxBfMXD7u9jHcH64DNtcKOQHjJHw92BEb7URf9zbo5dMEJGTdEX5
-	GhcLDQ6Z1QSCB52lIRH4IjEU0LF8i5n8f1iWhLDkPfnql3pbeN0Jf++va9tDw4BuvhB8CGGDhiQhU
-	AW7Ja36vd/C0njjxWyFLw5Qd4IeekRSssI2H9xdz2OXpW4UH8jViWZTQiai3txWWz7iRuGb7Aivt2
-	idJEoaxe+Tf2nGlNsqqwtanRuJ+/UweS0Etp41aiQzDDA45Y6XkkB4hoVDFslINBUgXCINLhpgUyX
-	pWNjtbNo23aORlgQYXfQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=iFIaPi08BCSJUUrEB4ZmGpbS9sG63Ee9NVnrzInt6Yg=; b=H+jcJBJK42j9hL3Rphqcv8LCcV
+	qO6X8U/MlnL/Yg2BoF0oIxhHjjADmAEoH2aYeWBKOR+P1VSflO2FUjbrda5mMH+LXC4carnA5u5gX
+	8nyKSwrwCRBE+xotB6jFOK/Hh8Kxq81S73qua7Jtv8aO8q9K32mb6tPl5NwRa/dVomn1nAelKQM3u
+	0u1ebsEk6+RV2KzNR+X1t8j88QfBM7KqYPAhXdDyQfoUM+p6xSPnUsCKsR3RxYDoh8Clw9E5GKkEZ
+	ASJdIgRByqIEPcb4rZogAf9qaMR6W2L095VeB/DWWD2FAHC2Vd5D2MoweDcEZLca2WmNZy+gtu8tG
+	EcNUEXwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmiE-0000000DU5L-1Z6s;
-	Wed, 16 Dec 2026 10:58:22 +0000
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	id 1xdmkT-0000000DUKr-3I8p;
+	Wed, 16 Dec 2026 11:00:41 +0000
+Received: from mail-ej2-x0b.google.com ([2a00:1450:4864:34::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmiB-0000000DU4C-28Pf
+	id 1xdmkR-0000000DUK7-1LVz
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 10:58:20 +0000
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bd84544573so13489305e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 02:58:19 -0800 (PST)
+	Wed, 16 Dec 2026 11:00:40 +0000
+Received: by mail-ej2-x0b.google.com with SMTP id a640c23a62f3a-c526a1ed0d2so83125066b.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:00:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797418698; x=1798023498; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
-        b=O7QtgpkHa+nX5WXQn+Iz305usNmJKXRnBfQUn2JS04sXjpvN031RwAjjid4UqZHY8J
-         AhdjXOgFFLKK4JWWU5L+irQbeF0hmVjk4bWzz0t4Gfdio6KMGAPeHlNdnDBnsEZ0nebk
-         Z9FZXdK0wL9DrmFpY0i1WRcoEii07iOUle/N8PYEsF2Bm9Qis20CB9fPhyxnFaG7TI1e
-         dqA4E3z3NctKdE6K4FvcQgLOTjuqX2Fc7ksIIhjRZSwQbd2bdFg7P0G/CwuO57D8aPPn
-         ZQlMXtS5WsK2sypR5+ckg8IsdBrMfdiQeEkMsPkcnezJg4RhB+DubdwzKx71b1N/w+Gf
-         LtIA==
+        d=gmail.com; s=20260707; t=1797418837; x=1798023637; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iFIaPi08BCSJUUrEB4ZmGpbS9sG63Ee9NVnrzInt6Yg=;
+        b=M3zp/MvhQXN4MqXhGnLoYqAtcFT0CusSvo56Q1gNDCb3TNMb7hiKxKaRDylTPXaCyC
+         pkjwaYZId8wtW6sYU2bngvrMyXOBmBgokSUS9sq22KMtJLXGLU3Zyvrb23oglerBj+sz
+         tsI7DjI8SSqlHWi6Lyw4Va/vPNURb8l1RxCiWbKLwMRtqjpuxzLUNMlkgXEo6+jCT3BP
+         JFBzarZMHuU9AGzR1cJWmfwB93hXkZB7UiUXiZ3jl/i492ZgZnQRSQCbwD3uLtkDd1ZU
+         LxvdBNMR1qBXdrdQGRFmwsMFMMymyX6vHn9aeiVAnebDT+LsEEop+fApH2ykQPsMLQwJ
+         0Kpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418698; x=1798023498;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
-        b=YLEhPTum8UHzy1320DAHCSgoAosYd6A/8kTwIhJkrhS5HKov3hM5YXd0PwMZm9+kM5
-         YByjuOfzDGMAEki9szmYbhgV7lC5cpc+qDZ9eONEHWc8num9EN/yR33IaxZVCDpwLgBh
-         0UG4bitKFjHtq1NE9PNUjlRfXJ9u9dgKwTVX9N+2r5+mryWsOBDeXI5vspdXK8y7AsAN
-         1bQyvuCMIZJ26Tw5qQLOEu72dsjpsRAm2G+YnpOXsAqBO2uXn4f0Kcf9Jt0OhLLdZuID
-         6UiXN4YnNp3MtEF08zEKcjBWBO2MjXV287lnCaDKzERe/q++B1xlA7m0C7tGNzYqmwFs
-         Ay6A==
-X-Forwarded-Encrypted: i=1; AL+hErFvDaGM+CWgmg0sCeVFmZoWFVAqafXccr1cNTAtovmMoFS/lDmdDjIWcpH+TU3Omi9b2c7tLV+REJMYNXBBSgnh@lists.infradead.org
-X-Gm-Message-State: AB4q+uGQWIxokIO7Lv16WmHWvFoKKyQv38HqDc6QeReydATNuMPk8tta
-	Qq/D6GtVvI82DYHsAV42M21W7RPOZR7gMZxRo8e0JaOrWp4Mw40vm8d4
-X-Gm-Gg: AZFdTZfurJB/o6bBXnTEXWC7UGoBNWyk+X9BUJKDXLyEG75DLObdpdiYLcVCjOv20DD
-	QHhX667u1V9LeE2vN8avj3aBADl9LJzbrJPZOsbh1ob2TgAGJeujDEjaieWYjX9Yex+yeV6Ie8j
-	nY3nnGUF8tamiyUomp/bHRABH4hb3XRUksilzqIO1XReih6uAwsjWt+98g99ycBqUoGwz+8kMwP
-	H+tjP+WhIGgi8uDgEZHlIBqwoLlYq0O3EhAig0ru9ZVV6iLBS6JPlPof0ht6Fc2ogVmjSyjTahA
-	0JN9+UGFGAcf7P9q2Vq8ZuEiA5MFK/jzh4VpNHTXCTW05H4D4klnDiwq7L9l8ztUkon4F3H3i3/
-	VyA06q6o9Qk60eziEteZiNnssL5RIwQ/6TuFcx45JkzNPMJc7ZZNi/6DUN8ukn7HfE2tvStnFGH
-	hslJNd4auHdZTcoP1dM8CSRbUKCf5wSZ9emNDbpl3perB5exGY6kUrEElVGixpOUhOLNbzgHqG9
-	6c87n151jWAo6NC2rERwfClv55ZVTM65PGd1YuarOdW3LMIsv/U/NGNBWgmiivHVxajXzcCKVze
-	k03yjxeWihDKIOvq1wCcO+fGZZfilNoPPso5RJPitdoAUebnP0TDFVPgngdK7Taz
-X-Received: by 2002:a05:600c:8b72:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bd92e6297emr38638805e9.35.1797418697456;
-        Wed, 16 Dec 2026 02:58:17 -0800 (PST)
-Received: from shan-YTG-XXX.. ([64.118.158.203])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm4799425f8f.51.2026.12.16.02.58.13
+        d=1e100.net; s=20260707; t=1797418837; x=1798023637;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iFIaPi08BCSJUUrEB4ZmGpbS9sG63Ee9NVnrzInt6Yg=;
+        b=R+N3TD/JL9BYjFikW0sdZtAp1y/t7zBOPlgbMh+cdE9nLT+3Rv8Bel9EB3Or3jBoNA
+         CXg2+bM3Abb1BQ8Q/6xff1bJYQxyg0F2Eg+WJ88nXsmJGgQDnllT7WFgE1gPcim+U86j
+         Qu8WDH3e6jSWoTwlIDK++nFMxml6GiwS+xbjzSYoxX7NhyKjkczxV3BKMCeyF6oDYy1p
+         HbcxOrRKuFLDv/16pdrsDc6KAhWnFFWDtgfFf6x+W5Xmsvoz/J8vQNBgVpYjXtuNfZmv
+         Aet8GHF1ridcxQ+1LN7uOXVxkK49AB3mKiXlcQPg43bYD+poEYDa0fKp1Yfw3PF4iSAP
+         qaYg==
+X-Gm-Message-State: AB4q+uHR5eql3OxFBTkCCetboEkgjy/EFVB0RN85ZUy7WWT2y31pbgvI
+	8ePuDFK6OZdkAt+N1Rv6Fp9b4Am4QIFo/HWGkCktcEMBA6iNl5PX781oRhXbItbs
+X-Gm-Gg: AZFdTZfBe4w3Dy0nK0EtqfT7KAmLUc7xxgokMStq7/ElXZIY/4SCtSNQGVukEkipC3m
+	JAsSU9cMnb26uY5wfNm13MJQVCKWdsp+BDU1bTbp7ob9BfnY+Xjspwvoq24G8yS1sCC9vNvWF3X
+	0pJfHfy2wdREk5tS8xfMVhvVCnTajbHlP3KKUuImyyZfPLZvzmONRmNR3NkqPPeQJqzHOdtDmV8
+	d7EEx4upXLha17ziP1jaMNpiIz+WDgazT7HbWJzz2xxSpZOH5Xt0USJwmP97sW7jMfKevn+a5MG
+	bXyF6fEMQMJcCFY+AD/+1cI2489xj8a6T0nf+WoKByQv3hEFzdUqzzQ2An29NMNgy3JK3eiJmZZ
+	hSTE7xSOT4HjM87/9qE2ATDV7wdkQUZO8/iXp0Hlpj0IqCboINo8/fFBYTopRIsliowjWPGh3ML
+	zaU5LHd98XmkrQqIL7CBxQzlufDt7ZYZz2eR2yULiR/hmsvwJRt2q9oslVFcROz9s9TEBh2Kj2Q
+	PNtqI8YX0NDbpTan0pRU9ck9Iu/ojwmvbyUpcuf0rwgP8w3hLlAzwKEFfw3FbCgoReNrweEtcl6
+	dRKS/ilWktgPz2hYcU+N9Q/sYNk8mnF8I62C+A+C7Ko09LJ5Y9PEvLAAKXBjr8P4bhQfZXCa9aV
+	D40lupszIO1h3MyAKTOCSIVZ4N0OKex0f41OYQkBcdoN0LI2eE5yerYxT/t5LQPH2pc2UHfFYit
+	jC
+X-Received: by 2002:a17:906:478d:b0:c55:a853:5d98 with SMTP id a640c23a62f3a-c567516dccfmr129834866b.10.1797418836359;
+        Wed, 16 Dec 2026 03:00:36 -0800 (PST)
+Received: from thi-server.fritz.box (dslb-092-076-092-047.092.076.pools.vodafone-ip.de. [92.76.92.47])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef5ec3sm69020966b.73.2026.12.16.03.00.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:58:17 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: ShanShanZhang <shanshanzhang711@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Lee Jones <lee@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
+        Wed, 16 Dec 2026 03:00:35 -0800 (PST)
+From: Thilo Zirnstein <thi.zirnstein@gmail.com>
+To: michal.simek@amd.com,
+	andi.shyti@kernel.org
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
-Date: Wed, 16 Dec 2026 18:58:10 +0800
-Message-ID: <20261216105810.154876-1-shanshanzhang711@gmail.com>
+	Thilo Zirnstein <thi.zirnstein@gmail.com>
+Subject: [RESEND PATCH v5 0/2] i2c: i2c-xiic: fix clearing of bnb irq and waiting/ clearing while atomic
+Date: Wed, 16 Dec 2026 12:00:30 +0100
+Message-ID: <20261216110032.351321-1-thi.zirnstein@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
-References: <20261209124817.322096-1-shanshanzhang711@gmail.com> <20261210074442.386124-1-shanshanzhang711@gmail.com> <20261211051729.542007-1-shanshanzhang711@gmail.com> <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_025819_559116_65378C86 
-X-CRM114-Status: GOOD (  10.09  )
-X-Spam-Score: 2.8 (++)
+X-CRM114-CacheID: sfid-20261216_030039_400978_B4A37F30 
+X-CRM114-Status: GOOD (  10.08  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,52 +101,80 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Linus,
+Dear all,
 
-Thanks for the review. I posted v4 as a new thread with your four
-points addressed:
+Resend due to inactivity since Nov 24. 
+Is it ready or is something missing ? 
 
-  https://lore.kernel.org/all/20261216092244.125599-1-shanshanzhang711@gmail.com/
+This patch-series fixes the clearing routine for the bus not busy (bnb) irq
+plus the waiting and clearing routines while in atomic context.
 
-On the Kconfig question ("So if we have pin control we select sys
-control? Why?"): the select is gone. As you suspected, the provider
-already defaults to y for ARM64 ARCH_AIROHA; PINCTRL_AIROHA now also
-defaults to y there per your "otherwise make it", so the select was
-redundant.
+The bnb is used to indicate that the current transfer is done.
+A high level view of the software flow for tx:
 
-On the registration: subsys_platform_driver() as you suggested. A
-plain builtin_platform_driver() registration would happen at
-device_initcall level, the same level as the pinctrl child driver, and
-the built-in initcall order follows the drivers/Makefile link order
-where pinctrl/ comes before soc/, so the pinctrl driver would probe
-first and publish the sleeping regmap. subsys_platform_driver()
-registers at subsys_initcall level, which is strictly earlier.
+* init i2c controller
+* prepare all registers ( fill fifo, enable irqs, ... )
+* start i2c txfer
+* clear and enable bnb
+* wait for completion
+* ( serve interrupts )
+* ( bnb interrupt ): complete completion
 
-That ordering also answers "Have you tested?": no hardware was
-available, so there is no runtime test. The children are created by
-of_platform_default_populate_init() at arch_initcall_sync time and
-have no fw_devlink dependency on the parent node;
-device_node_to_regmap() silently creates a generic regmap instead of
-returning -EPROBE_DEFER, so the provider must publish the raw regmap
-before any child driver registers. PROBE_FORCE_SYNCHRONOUS only guards
-against driver_async_probe=; the probe maps MMIO and registers the
-regmap, so it never defers.
+The datasheet ( pg090-axi-iic, Interrupt-Status-Register ISR)
+states that the bnb bit can only be cleared if
+the bus busy bit in the status register is set.
+So the iic controller must have recognized that their is some activity
+on the bus. ( Start condition )
 
-On "This never is removed?": of_syscon_register_regmap() has no
-unregister counterpart and the publication is permanent. An unbind
-after publication would free the regmap through devres while the
-syscon list still references it, so the driver is built-in only with
-suppress_bind_attrs=true, and the publication is the last step in
-probe.
+Currently the bnb bit is cleared without checking or waiting for this
+condition. This can lead to spurious bnb interrupts.
 
-Best regards,
-ShanShanZhang
+Andi suggested to use an atomic-save function to wait for bnb.
+This was applied for other waiting/ clearing functions, too.
+
+Kind regards,
+
+Thilo Zirnstein
+---
+
+RESEND v4
+- Add Reviewed-by and Acked-by Tag
+
+Changes in v5
+- Fix timeout for polling bnb bit, set to 4us
+- Link to RESEND v4: https://lore.kernel.org/all/20261118101147.3350796-1-thi.zirnstein@gmail.com/
+
+RESEND v4
+- Add Reviewed-by Tag
+
+Changes in v4
+- Fix timeout argument of polling in atomic context
+
+Changes in v3
+- Use atomic-save functions for waiting and clearing.
+- Fix intendation
+- Unintentional changes removed
+
+Changes in v2:
+- Unintentional changes removed.
+---
+
+Thilo Zirnstein (2):
+  i2c: i2c-xiic: fix clearing of bnb irq
+  i2c: i2c-xiic: fix waiting/clearing while atomic
+
+ drivers/i2c/busses/i2c-xiic.c | 70 ++++++++++++++++++++++++++++-------
+ 1 file changed, 57 insertions(+), 13 deletions(-)
+
+-- 
+2.43.0
+
 
