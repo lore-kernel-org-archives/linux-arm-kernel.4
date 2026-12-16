@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F25A606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD9CE606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ItJxRZZG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQPDDeEx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cgq77ll/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU47jOJ9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IGKtMDKdzwk5keZmJuzM6R8DqaW45bY4vlqAm+lt2j8=; b=ItJxRZZGQ/fKbO
-	vVBPf9Y2PzUDF8/7rrfI5pzbinvjNq6nwcV+EnzzL3qg3mdY05JbVbM6bKcM8SDYhv/hq7g+R/Is5
-	YecSitHBtXDLlKLrf8S6Uk1bbjwDR1LEU1xudVHWTSQY0Ji5RTDmNvkgHshsa9ynZK4NuI7bw+/sm
-	Qu/d7vXCtRp6HhumcnGqGYOGhJWt92ppSxkYRcJygvLatXc4XJQJYIIUiKLuYzwaHHOYKFE3zWraj
-	2mLLUh1pjIZNpq93xMKctQcx9Q0dlLz1v1mhCI0iphyhI/QGstAaLb8UX9GgU3tIikp/NyPf7Cc1s
-	BCugsxPI+H4gA/4G4M6Q==;
+	List-Owner; bh=V52t8YUSz9ptK3atJLyRMXqBK4ID89bS9YGe7MarFV4=; b=Cgq77ll/Cjtay2
+	9HFZK4a0H9zCKK3ssh1/xlIgRF04RoYwTkWq9ap/4anGaq73Wzlp9/LPt/N6OelijfN4tDDZpwVQ7
+	19QT6JuA+HrSxykDH/NSe1mRzBtELSHTbFjOt1GogSr4sxmt6V5/gugKZLZd0cFo2EHtMJA0GT4p/
+	nsPuXuL0QDfggwu0tDI5DtViMps9eY5fHocokonorifFKSCCkZesvCV+lT5Olduw4U7Ps9D3mTya2
+	C3QsUnnIzY7hNkzhmpj4dkjYkAJYOVXGId+BEDbYuG4VBkUNVprU2tU0b1RfhvfJcNolXEV9YAenp
+	iiIQNMCPizF4w1MXCgBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhkN-0000000CZTc-0jFj;
-	Wed, 16 Dec 2026 05:40:15 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdhkb-0000000CZb8-1UKx;
+	Wed, 16 Dec 2026 05:40:29 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhkL-0000000CZSm-0MqG
+	id 1xdhka-0000000CZaj-2syX
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 05:40:13 +0000
+	Wed, 16 Dec 2026 05:40:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D134F448F6;
-	Wed, 16 Dec 2026 05:40:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0653E1F01566;
-	Wed, 16 Dec 2026 05:39:58 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 251376137F;
+	Wed, 16 Dec 2026 05:40:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B511F0156B;
+	Wed, 16 Dec 2026 05:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399612;
-	bh=IGKtMDKdzwk5keZmJuzM6R8DqaW45bY4vlqAm+lt2j8=;
+	s=k20260515; t=1797399627;
+	bh=V52t8YUSz9ptK3atJLyRMXqBK4ID89bS9YGe7MarFV4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aQPDDeExSG7znz2eVy4c8jFgR/R8gio8NE+BaXXduHbjlOdqRYjVooyJdTWkap4te
-	 zy7UGHKQ8XhNWocx8wfjHMh3EweUeqi4L/95+bWnVKBrEs4HDOI2VtNR410NDTz2YF
-	 2EX36wKUG2wrgX/kNJmv/G7PA1N5G+G1D7w9tmWjZ1R6n3dPB9HVkumDa6BeLhl7j7
-	 dOMzacuJGEIEvZBgmt5sn+IjhDPYJLeXnguZRQz4ox05mlWZiWArMribVPtOwHvkoW
-	 jaufGWyDnvGu80TyALVbUSW46AJMwwwuWGaSb/804yNCPTIGRhQyqJDxM1NNMP7TTW
-	 /+L5BhINmvf2Q==
+	b=nU47jOJ9E98rDKBvJZHIfxRdF6w5+QTQgjz+yymvUS2q3amTUrokjapmF1Ud+m9Ko
+	 vxeeSjOODwTWD/KwS07xfWEl8XkqyhCFugLyccT0VRKgqm8YNPgLZRS4jmlRQQakmg
+	 YaYFZrjcjFK7cNie+SI0ih/1DyfxCxGxrIBJGuZC4LccHOlVkyftF5akuVU5FCb6es
+	 nv4Xcl+kDYc2dJf5PsbRLlYq65Lex+XkCqV5wNDgORJzKSOOzjuWULLpVy7HBqloJy
+	 ezg3QEUgyBNDK97e3mfUOzPbgjrFBpOWBWF7viaYCve51C2M9yh/7M4dseYQ7KBAAY
+	 kG26Tfe2m705A==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -87,9 +87,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 07/37] x86: Preserve nonzeroing behavior for SME mappings
-Date: Wed, 16 Dec 2026 11:07:37 +0530
-Message-ID: <20261216053807.127524-8-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 08/37] x86/sev: Preserve nonzeroing behavior for guest request buffers
+Date: Wed, 16 Dec 2026 11:07:38 +0530
+Message-ID: <20261216053807.127524-9-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -114,61 +114,35 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use set_memory_decrypted_nozero() for the real-mode trampoline, KVM PAE
-root and SME kexec pages before set_memory_decrypted() gains explicit
-zeroing.
+Use set_memory_decrypted_nozero() for the SNP guest request and response
+buffers. These allocations did not previously request zeroed pages or
+explicitly clear them at allocation time. Preserve that behavior before
+set_memory_decrypted() starts clearing memory after successful
+transitions.
 
-These callers need to change the encryption mapping without introducing
-an unconditional full-range clear. Leave initialization to the existing
-caller-specific paths, including kexec's conditional __GFP_ZERO handling.
+These guest allocations can possibly be switched to alloc_cc_shared().
+Defer that conversion, including its zeroing and transition failure
+handling, to keep this patch limited to preserving behavior.
 
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/kernel/machine_kexec_64.c | 2 +-
- arch/x86/kvm/mmu/mmu.c             | 2 +-
- arch/x86/realmode/init.c           | 3 ++-
- 3 files changed, 4 insertions(+), 3 deletions(-)
+ arch/x86/coco/sev/core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
-index c3f4a389992d..6516bb4684fd 100644
---- a/arch/x86/kernel/machine_kexec_64.c
-+++ b/arch/x86/kernel/machine_kexec_64.c
-@@ -693,7 +693,7 @@ int arch_kexec_post_alloc_pages(void *vaddr, unsigned int pages, gfp_t gfp)
- 	 * pages are not encrypted because when we boot to the new kernel the
- 	 * pages won't be accessed encrypted (initially).
- 	 */
--	return set_memory_decrypted((unsigned long)vaddr, pages);
-+	return set_memory_decrypted_nozero((unsigned long)vaddr, pages);
- }
+diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
+index eb2e853e950a..30f86eb3c44d 100644
+--- a/arch/x86/coco/sev/core.c
++++ b/arch/x86/coco/sev/core.c
+@@ -1517,7 +1517,8 @@ static void *alloc_shared_pages(size_t sz)
+ 	if (!page)
+ 		return NULL;
  
- void arch_kexec_pre_free_pages(void *vaddr, unsigned int pages)
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index b122061b1fab..4498645224b6 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -6952,7 +6952,7 @@ static int __kvm_mmu_create(struct kvm_vcpu *vcpu, struct kvm_mmu *mmu, struct k
- 	 * by 32-bit kernels (when KVM itself uses 32-bit NPT).
- 	 */
- 	if (!tdp_enabled)
--		set_memory_decrypted((unsigned long)mmu->pae_root, 1);
-+		set_memory_decrypted_nozero((unsigned long)mmu->pae_root, 1);
- 	else
- 		WARN_ON_ONCE(shadow_me_value);
- 
-diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
-index 65110b2ee1a1..51086186ba56 100644
---- a/arch/x86/realmode/init.c
-+++ b/arch/x86/realmode/init.c
-@@ -111,7 +111,8 @@ static void __init setup_real_mode(void)
- 	 * successfully. This is not needed for SEV.
- 	 */
- 	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT))
--		set_memory_decrypted((unsigned long)base, size >> PAGE_SHIFT);
-+		set_memory_decrypted_nozero((unsigned long)base,
-+					    size >> PAGE_SHIFT);
- 
- 	memcpy(base, real_mode_blob, size);
- 
+-	ret = set_memory_decrypted((unsigned long)page_address(page), npages);
++	ret = set_memory_decrypted_nozero((unsigned long)page_address(page),
++					  npages);
+ 	if (ret) {
+ 		pr_err("failed to mark page shared, ret=%d\n", ret);
+ 		__free_pages(page, get_order(sz));
 -- 
 2.43.0
 
