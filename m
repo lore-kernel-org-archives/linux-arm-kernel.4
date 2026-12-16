@@ -2,116 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F8C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93324606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:34:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NRqQIlDS;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=FhpQ8Gwx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3LVkq55n;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TlfJO+21
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0FamT5kEwTeC0et8XVnNf6QsZ0khoDPbiSDQ5tOXNAI=; b=NRqQIlDSJ+ID9M
-	0BYGMDHL4DNNhRBFBUZ28ZCFh+fCd19tywA4mgaUBd4GqX8ykhkFrly8ajW/034VSusNfd7Zk6cO/
-	YW+Hwb3I6S2EJl3nmwTcIn7SlmIdviGtLGkFdPvLXJb/oHWP7TM2rV9v4TbTqcAWT1JyKC7C1mMiA
-	wNsJ+YQH+TO6xDyYh3EvY29pGPQ9Fw++o9Qo4H73OxHZ5qbQw/c/bcI167Vp+MHYH+Y/ulaaVnXhf
-	DOYceXb0YGpVYTl7V7MRhs2mVd4DISnK7GLHSANcPt/465L8qOL3hw5DETpUfuCkWvGuVW3Y5q+1n
-	dZM8dR6uyAFx4Mn187RA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=uzkfx8Ic7K+BnGsZbCUG1m2Yg92G6lfQ1BBkTyQOOSM=; b=3LVkq55ncATEIpyGvtQPlC+gJO
+	Za1umDZWHEfYt4NkJxlsp68wlQkBtng3h/ABvAMzvah0VxVZPxOx5bzA92d4+VpZ25kAg7R5i//M3
+	ioDunmf0QSD2oop1xZ4vTWVaiWVR+2pwdKJKvZjwWNmndFbjWF5uhvQhsImOt2xq/a3fJ609jhYLW
+	qJ9kbIeEG7ctvcpc7oAB08G3GgGuwO2D31jRUMdf4vggf1iFs3PGQCPcbrvDyZ24zf4IBMFSOB4tf
+	ONwmd5xZOlcyvDb4zzc9+QrNLYhSJEN3cTTFsy7XSrUHr1AIcvvJI/PDd0uAmzcdwXipAiC+LxSvb
+	s6zJGhIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdukQ-0000000Eued-0t7Y;
-	Wed, 16 Dec 2026 19:33:10 +0000
-Received: from sonic311-21.consmr.mail.sg3.yahoo.com ([106.10.244.38])
+	id 1xduld-0000000Eut1-0zTg;
+	Wed, 16 Dec 2026 19:34:25 +0000
+Received: from mail-eastusazlp170120007.outbound.protection.outlook.com ([2a01:111:f403:c101::7] helo=BL0PR03CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdukN-0000000Eudq-0hyb
+	id 1xdulX-0000000EurD-01ea
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 19:33:09 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797449584; bh=0FamT5kEwTeC0et8XVnNf6QsZ0khoDPbiSDQ5tOXNAI=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=FhpQ8Gwx9Vx1Yxd8SObF26yTbyxIBCGC9FCX6/mq20/hbdPBede/8fMzUcerE8VhR7D5Uiyxzm/
- EvoZW9GqYK+TCxUWODuOeaBP3TMQQfhVeDiizwVy/anCnLDP7aG0Tl06ls970GNdBXolFu+0bhx1U
- bGPZXBm5WDzVRJhm429Kc8jsTSLul9bPFEocR/f3eyRQgk8jm+xYrSC/T8C/XBfxnMiCYm1HrfBNL
- i/yLfmsuNRYKPTfOUBr6NaQ28sOcN0hcE6Uin8YAKd0kbYlWP16/eVj0TG1xdmyKZGiqRGxsEfwrw
- Fob6OXZg1o7LdEarBN7HBTrILLkpCWgEHB6Q==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797449584; bh=dzpEkc8MHd73/QZo7WGS72AYMYhwbWvvHYKEV3Cb0uI=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=L7GFLz+KepIk97njpnlLfQqaifq
- fgKhoDTLl5IOzQ/WFzzQi50DdBbkSkL03GBR/YRLIyvqG0jnI9aPGjfp0tPlcV2FQICutAVdSUxY8
- HTem2+AS9+U0HLazxrH6H322X3taoGzgVSLaBggDutRLA2KGkgbVArwf2ni5k4iw888WuCyOl+J5J
- C4UPoooIWxsqFPTtH9Q/ILpjKwqjAqEZEGd4e5ThkKIGKxlUADVykG3ZNe+UbfV6EZ801/4MxENWP
- BxBowREWaf/pZ1wzlkSvc8NSbelGnYeHEpk21rp75xK1EXGhRmKjTatJlDdB4cBex403mUrH48jfw
- GRn3/5g==
-X-YMail-OSG: RfERQlsVM1nSPlZFyNfsQL0TBNp3zOsEkgmWpBkH0yu_emYAm161mAFSdYknJRt
- 5qOgP62FQ9._iWoBb8kPT.j2iJYzwQ7qfdvgGw27pbPzlPsQqeQZ0Y6.0s7FSd2Xc.Vz7fMNSqd9
- DWs_fY2gQTY.doHzquG6QgqYIDE0FTRZYaB0H0tgppEquubYFrDrUCN0oHqAuEQceLa_eZa3CSa.
- IAVMw8UQHt0WeypMmNK68529RmeiilHPihC.8QqbUD4_us0OEas.I5RhHlh7hgewgQcrIodVDHN2
- 93iiY9ebEE7iDYi7tOpOfYmD0pAgVnK.nJNmq9C00MD1_A2pWNXgHy11FB45EXfRCRnXCau0IuF4
- b_LaHJjGIXG9CNp9Spa8euBFrmdyRtT.q_asg7MByAhqOM9PrG2gK9HMeCkk88VC7xczSvLtvOba
- ue3UkG.PIBN60RgdWgLLUuMDhmba86gSK3H5FrZRrydLWHjnc_yYizeqMAmfNpl6eHbDpeaRE3mN
- UTqwsK53D7NMnSO9gF_oUBFfckR7zMLVhnQHa9heSgFRTIGfo51b4VWqp.OeVTnfjJBJFVLzlwqd
- MMlK6MvwzN1Lrx6nmsMKIBIVkiqRmkQKxZaO40HGhZKYgAslfXhd6UDj_LirycygmAJPwHZzBndi
- d4sWyDbGyXbFEUJzONlW5rsqnCN4jsPb_EApRpwKTtXWREG.91LJ8ylGrGGuK8G.YECHETuetmRR
- UQNLjrSvBIShLuYgwe.EHwmP9bUHU2RSwELI98brFBtr5pelhL5DxIbNMkz0p0yTMMc32Rt5dPqq
- QYnNpCQlQNJKxzJHBPx9GPjvEuGxUFkd3wSHxdrW.nLiRRhDFXeX1DDBfzzWhJuNuxf0fNJXqOCb
- So.pspyjgvfp_E9e1d4E32QMl8FwHMNFwDuILaiO5yDpDxX.j8jwxpQk9T2QPORntA9DzkGKP8wN
- 9QvFGv9cHyJqEsGv8TVu5AuYkgbEVZt.rZx4bM5hLDtQeSk16VbzdZLPf7xIhtFslZK7ZbVyerc4
- OcXRY0sZNXe0NVa.rqV6RTkusaRlM9t8UFq2tJcrzwaaCn.hJsGo81tKGoLrBs69u6lENZatTRWV
- T5X_1z8nej0YCmvE3bfuMDQFvistXeN9VY7uocpbUnQIOwuJGojD0g4ZJ.Fy9GO7vYT2YzEAJPHz
- zq1qoTLIGVjqkFO5zcK_i3l.u7HJrzyp3CI.f2wv.jIZ66tRVgQ0r9T_5ihtFQ0B7bjLE6LHRgT.
- Cpck83aq2MIsjpGJAZMeLwJ5uTEumLzhGvXpCiO77qbjPKksXX1._Gl30fme54rQy15hQct2iNV7
- rzzoYrSeTMrFjwLF1zPKP4Y_6n.mgWgI20gYVB7P_VS7gkzh1TYa8ucT2iwv2_O0SwCcJMW4FLp4
- LObrWh8b7KcHwWK998KQzTzQ5LrxLxMXySxrR_i93arcACLf_2IIIzxwnzHCqRHzdQTvka976fI3
- s1632W9tu2gpJd8RZ5ea_DJTo6lH4VZjDqlUj2SEZ..BbB5UNSOPhAdAh8hU4_MDo8wQhFMqALkR
- t2ccr_3Sae1zz3Cg4BD8In1wRMafuedsjrdSaxY3_054L4R3oWaZargOL06imYBOeWjgzFQfvARY
- Heq0efH0BW3i9qWtdoxVVZMEaL6MelzyoYdFT5vq.wHSVHDfmlPVdLpi6ovP5IBnLQGxNUpHUqHH
- e8UAaRwuE8NwUIatEFLTwcVniHxDID4UEYVqMYDHNo54B9WDyzc_.6eemb1OKIrpWTV3JEg8XlHq
- qAz1uoTdXmUAx.5kSb9Bd.44fo5ufuQ1LwwZENAYBNKh8c4AM2qbyRiZ91lYr1x_zJ3LUfZx5nl4
- EGB0VRp3BIIPgRbEheXCQtB87tRuq6ZKY8Szhh5ZQ23p.3.55J64FtSwlohK_nLh2R.QJ4gyl6J_
- YLkjb.lYZahG7A984jSZxiS3lUIzLUDWL0IAJU53UDzddJb2hrgfAEQUTS698gCex7SWhTyn9PG_
- hWZN5mK3AQbHCdyWlYpDfEkur5GuGRXL0vXkz13BQ5jxtBuUW.7DM.RfxB2hGRABv.dE5eAI2mTC
- _nJC4TxLlOjMprJKDmYpvFm3EqmtBmQvMRgoj.k22qMNkIMTIKI4TF.M73FsbiLUfa60rydoTqMV
- yE5K3G12w2_EqvddqyZR3aAVO3j7DQlBDKKJXkjzzPykX2e_nzgOYajOdPPrbeQYrW3zuh4IYHfQ
- yrcoyT.wG.2WnTSllkWQkW_bOSZ0QxNlANGvbbrwdWsiPHyzXWw--
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 6e38801c-ba59-4c8d-b154-2fc515c418d8
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic311.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 19:33:04 +0000
-Received: by hermes--production-sg3-5ff9d6888d-5kb5h (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID f60a057e42b4ffd27c2a908b76926290;
-          Wed, 16 Dec 2026 19:32:59 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	angelogioacchino.delregno@collabora.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	matthias.bgg@gmail.com,
-	p.zabel@pengutronix.de,
-	ehristev@kernel.org,
-	chun-jie.chen@mediatek.com,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
-Date: Thu, 17 Dec 2026 01:02:52 +0530
-Message-ID: <20261216193252.855398-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com>
-References: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com>
+	Wed, 16 Dec 2026 19:34:22 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hlkLJpIRWwREQCqndbXHgoLqK7YK9fDYQ5E7OUuZAFQEPvBbA7Lwo0DiToqF2p87LipPHQy29ddK3zeD8gcY1CHGrjqoJhkIN7xmcWRTIKZDUk1mgwwtS2NwnZ3FBQOKqbH6LY/uY8zBczN0iO9kWaFDJQK7UtVUx4Ngg/wb+QpGEuvf+ppgWCegGQjlz5VTh5Kdg8VAQjuythTXXll0wiLRUaWrWfa/qnE2r1QoSJ1cwTZJsUc1LbFps7KfQQWb/ZwEXMgCPV3CrJW9fWP9XkxEr71aHnkfrvJ/ZcuU7bGUq0ntgUTqVaSIkSQVWXhY8DRMGPq9dHzg6sZ4pTDu0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uzkfx8Ic7K+BnGsZbCUG1m2Yg92G6lfQ1BBkTyQOOSM=;
+ b=PFyPzn7ZY6/WcP+Oj+3ZCX167HaiknA+5CdgVqzMmBF33RYYHCKadF90hriBIjGJQOO6YXuann9JVOw312HtNtKkg0U0ivAzmBpqC4hsHYwJt/JwYunVxuOCsxc+9bB1Ef8QbIDSkZvurnFNT34GPVuVmfNXg124jtati89FVx9MH2sHUOW63AkQ898teheGz0NBAqETLJfVHYz/pUD2q47F+s6PL6cAJA3dW3ryRKX/rpEFJRRAmFQr5HdCb3cl6jVSFXkedfkrcbEY4USEhSXuyyhXMcecx1ym4iYgdLdcPqrctjsFFb8RhDUWZAj89rt+E/lSUhbT4YvA5335YQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uzkfx8Ic7K+BnGsZbCUG1m2Yg92G6lfQ1BBkTyQOOSM=;
+ b=TlfJO+21FuSp0LSzRArMpGKpwDDcnrCHz36zgHukGFjuJINgJ1cPJYuN6qokPbqs51m/WDmFDc5GCWvqqSaPxoOyoEBEzwQZN0iXPTdUJlNLp2iPy/cdFxT07QxSEs+DZPnIE+hfgmbx3YVDOB8XEh6ZYyL/cI1gIvAHejm/Ins=
+Received: from PH8PR15CA0005.namprd15.prod.outlook.com (2603:10b6:510:2d2::12)
+ by DS6PR12MB764263.namprd12.prod.outlook.com (2603:10b6:8:499::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 19:34:12 +0000
+Received: from PH7PEPF0000000E.namprd21.prod.outlook.com
+ (2603:10b6:510:2d2:cafe::1) by PH8PR15CA0005.outlook.office365.com
+ (2603:10b6:510:2d2::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 19:34:12 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ PH7PEPF0000000E.mail.protection.outlook.com (10.167.243.100) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.3 via Frontend Transport; Wed, 16 Dec 2026 19:34:12 +0000
+Received: from bmoger-ubuntu.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 13:34:10 -0600
+From: Babu Moger <babu.moger@amd.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<bp@alien8.de>
+CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+	<x86@kernel.org>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
+	<babu.moger@amd.com>, <fustini@kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
+	<fenghuay@nvidia.com>, <kmehltretter@gmail.com>, <arnd@arndb.de>,
+	<rppt@kernel.org>, <dapeng1.mi@linux.intel.com>, <elver@google.com>,
+	<enelsonmoore@gmail.com>, <luiz.capitulino@linux.dev>, <seanjc@google.com>,
+	<binbin.wu@linux.intel.com>, <ewanhai-oc@zhaoxin.com>, <nikunj@amd.com>,
+	<ricardo.neri-calderon@linux.intel.com>, <ashish.kalra@amd.com>,
+	<peterz@infradead.org>, <thomas.lendacky@amd.com>, <superm1@kernel.org>,
+	<kim.phillips@amd.com>, <prsampat@amd.com>, <prathyushi.nangia@amd.com>,
+	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<eranian@google.com>, <peternewman@google.com>
+Subject: [PATCH v8 00/20] x86,fs/resctrl: Add kernel-mode (e.g., PLZA) support to the resctrl subsystem
+Date: Wed, 16 Dec 2026 13:33:33 -0600
+Message-ID: <cover.1797449633.git.babu.moger@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF0000000E:EE_|DS6PR12MB764263:EE_
+X-MS-Office365-Filtering-Correlation-Id: 96c0a7af-49c7-40ec-aff6-08df5bab8ffc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|23010399003|82310400026|36860700016|376014|261102124527099003|18002099003|260925022911599003|10067099003|261028144727099003|260925021311599003|260925021911599003|261022105027099003|261026140227099003|261022113327099003|261022075727099003|261021123027099003|261026121527099003|261021121427099003|261102123227099003|6133799003|5023799004|11063799006|56012099006|261009223027099003|3023799007;
+X-Microsoft-Antispam-Message-Info: c60p0UMRM5klMTiltkPoAic/I6SHS5QDUomZolfSfolTecBKoaubfI3OMdogmADct9uA0pD3cDi9wtd0TJeA754JJZaj/TZVDWcFpT7hTH4Ta1Rotot5Sam7M8L+4P076slHMNZFLBs1IRVvOyEYldjSlTU9rwRVJJF6EYmhuJATZvdoh2EPK+/4wKrtwvDBdRUXJvBqRjCTfNR16xxjVxoj7pFhIwD+H++9YY6+ToSZZc0F5QroqO3tV9oapH93wJyw2zLBAUzh4OEyDgQzUeyUgGCrFjyd7qvjDDcY/qelzhRAKDAlqKGwGliAGaYHgWL65mwN/AIBm9oDv7wukaczJMyL3Vc3qrjtcupJgmSfkRknVCltzlkNytXVeNEiZHqKhHMHD5xid2Luv/J029RQmiuk0xZm6MvNyPDDb2YEwGMsy5Ro5YAoARehe4c8l0ozyk8GLgm+zORn87KElRJJZc/Tt8wLUla/NALz0qSWgpI9IjXV06Riv4hcmkioKPNLKVigJrxBXkEeZDiqp1snmM7F5i3hbPkfR0YiqZxyIZrt8YyklOuh+SwRw5E8k8rwfEJhb9LrKAYio6yvr1d0JLSOCp+JVDLPnomktGWcpEw/TleziPhNxHFAr3yRvPPJ2SBcS0i8hmhHHR8RTg==
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(23010399003)(82310400026)(36860700016)(376014)(261102124527099003)(18002099003)(260925022911599003)(10067099003)(261028144727099003)(260925021311599003)(260925021911599003)(261022105027099003)(261026140227099003)(261022113327099003)(261022075727099003)(261021123027099003)(261026121527099003)(261021121427099003)(261102123227099003)(6133799003)(5023799004)(11063799006)(56012099006)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: CgYit6bAh6UfU1gprNFrLVuINPdyEArrnc/BQaedBqIhCSXb4rRi2enonWR1chWegcsegLlRfhFE+AqgcqxTjPlSDFdyaMHFnUXw9cqZQ00zR0GdAFo3nF9CoitrnSlDow5cBVWKCEprYRWITwiETKOpE2Y4aEZfaKUzvwq/2NAQMrljK6e6oHImVVj8FFFAqe0ozAC7lvvulg/6aNnRVBWutakMFf/oQMhF4kCCtIb3e+Q/5A/howNMeXV9kGRzcy6Rrr2yubVGjZYnKEZoi7TitbYom/85h+rrXxHjkv5yj2rh6YKtrs6hRNTegPVD8jKetFJjVKZmvilIQwZ9uBndZkCp1MYChFxEH1FpD2GFWJFmxt/qGOVHMwcCTJoFnTKrPWBJ5SkHVMa+B1lXfaD8v9G23zzapUnMg/zeb3HxiiilXk+amwEGrIqTgh5a
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:34:12.2338
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 96c0a7af-49c7-40ec-aff6-08df5bab8ffc
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: PH7PEPF0000000E.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB764263
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_113307_390162_9500FCD1 
-X-CRM114-Status: GOOD (  24.13  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_113419_169537_A88F6595 
+X-CRM114-Status: GOOD (  26.42  )
+X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,136 +130,426 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Roman,
 
-On Tuesday, December 15th, 2026, Roman Vivchar wrote:
-> Hi,
+Hi All,
 
-Thanks a lot for the detailed review. v2 is out, rebased on clk-next
-and with you on Cc:
-https://lore.kernel.org/r/20261217-aries-clk-v2-0-139ceab08d3f@yahoo.com
+This series adds support for AMD's Privilege-Level Zero Association (PLZA),
+which allows the CPU to use a different CLOSID and/or RMID than the ones it
+uses in user mode while executing in kernel mode.
 
->> +	PLL(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, MMPLL_CON3, 0xff000000,
->> +	    HAVE_RST_BAR | PLL_AO, BIT(23), 22, MMPLL_CON1, 24, 0, 0, 0,
->> +	    MMPLL_CON1, 0),
->
-> Why this PLL is marked with PLL_AO?
+The implementation is integrated through a generic kernel mode ("kmode")
+framework in fs/resctrl, enabling future architectures to support similar
+functionality without requiring changes to the core resctrl code. The
+intent is to provide a common infrastructure that architecture-specific
+implementations can hook into, minimizing future resctrl core
+modifications.
 
-The MediaTek kernel votes for mmpll, univpll and imgpll through a
-hardware voter. I had used PLL_AO in place of that. In v2:
+The features are documented in:
 
- - imgpll loses PLL_AO. Only muxes that Linux enables itself use it.
- - mmpll and univpll keep it, with a comment. mem_sub_sel is controlled
-   by firmware and never enabled by Linux, and it can select either PLL,
-   so nothing else would keep them running.
+   AMD64 Zen6 Platform Quality of Service (PQOS) Extensions,
+   Publication # 69193 Revision 1.00, Issue Date March 2026
 
->> +	PLL(CLK_APMIXED_MPLL, "mpll", MPLL_CON0, MPLL_CON3, 0, PLL_AO, 0, 22,
->> +	    MPLL_CON1, 24, 0, 0, 0, MPLL_CON1, 0),
->> +	PLL(CLK_APMIXED_IMGPLL, "imgpll", IMGPLL_CON0, IMGPLL_CON3, 0, PLL_AO
->
-> Same.
+available at https://bugzilla.kernel.org/show_bug.cgi?id=206537
 
-No topckgen mux uses mpll, so Linux has nothing to manage there. v2
-doesn't register it.
+The patches are based on top of commit (tip/master):
 
-> This SoC has no apmixed gates?
+  7e22d14989b0 Merge branch into tip/master: 'x86/tdx'
 
-Not that I can find. The MediaTek kernel for MT6983 registers only PLLs
-in apmixedsys, while MT8188 and MT8195 have the SSUSB 26 MHz enable
-there.
+Any feedback is appreciated.
 
-> I don't think this needs comment in the driver. You can put Link: tag in
-> the commit message for vendor driver reference.
+Background
+==========
 
-Done in v2.
+When memory bandwidth associated with a CLOSID is aggressively throttled,
+and a task with that CLOSID moves into kernel mode, the kernel operations
+are also aggressively throttled. This can stall forward progress and
+eventually degrade overall system performance.
 
-> Split to dt-bindings/{clock,reset}/mediatek,mt6983-infracfg-ao.h
+Privilege-Level Zero Association (PLZA) allows the user to specify a CLOSID
+and/or RMID for execution at Privilege Level Zero. When PLZA is enabled on
+a CPU, kernel work at PL0 uses the CLOSID and/or RMID from MSR
+PQR_PLZA_ASSOC; otherwise, the CPU uses the CLOSID and RMID from PQR_ASSOC.
 
-Done in v2: one clock header per block, plus reset headers for
-infracfg_ao and for the two ufscfg blocks.
+Here is the generic scenario:
 
-> Remove _ck suffix in both bindings and name. The _ck in their downstream
-> simply means 'clock'. Same for _rg.
+While ago, a customer reported significant increase in softirq CPU
+utilization was observed on AMD  systems when memory bandwidth limits
+were applied using PQoS. A network-intensive online workload was running
+alongside a bandwidth-limited offline workload. Softirq utilization
+increased from approximately 10% to 30%.
 
-Done in v2. This gives apll12_divN and tl_p1_sel. The fmem gate is gone
-entirely, see below.
+We identified this as a priority inversion issue, where the
+bandwidth-limited offline workload negatively impacted the performance
+of the higher-priority online workload. The issue was resolved by
+applying the same maximum memory bandwidth limit to both workloads.
 
->> +	/* I2C bus clock, not part of the I2C binding */
->
-> Should the binding allow this clock instead?
+Design
+======
 
-perao_iic and perao_ssusb_pclk are bus clocks of the whole I2C wrapper
-and of the SSUSB APB interface, not of a single controller. As on MT8196,
-v2 doesn't register them, so they stay as the bootloader left them, and
-nothing is marked critical.
+A new sysfs file, info/kernel_mode, selects the kernel mode for resource
+allocation and monitoring of kernel work and, when the mode needs one, the
+resource group that backs it. Reads list the supported modes, with the
+active mode in square brackets. Writes use the same line without the
+brackets. Look at the thread below for design discussion.
+https://lore.kernel.org/lkml/14a8ad0a-e842-4268-871a-0762f1169e03@intel.com/
+https://lore.kernel.org/lkml/e4c95002-ae8a-48d0-bedd-772db58b937e@intel.com/
 
-> Is clk26m a correct parent? If it's 250M, then it should be some PLL
-> divider.
+Two kernel modes are exposed:
 
-The MediaTek kernel says clk26m too, which can't be right for a 250 MHz
-clock. It most likely comes from the PCIe PHY. Nothing uses PCIe on this
-SoC yet, so v2 drops the PCIe gates. They can come back with PCIe support
-and a correct parent.
+- inherit_user: kernel work uses the allocation and monitoring
+  associations of the user task on whose behalf it runs. It takes no
+  parameters.
 
-> Is the ulposc clock defined anywhere?
+- global_enable_per_cpu: kernel work uses the allocation and/or
+  monitoring association of a backing CTRL_MON or MON group. ctrl= and
+  mon= select assign or inherit for each. group= names the group and
+  must be the last parameter, because a group name may contain ';'.
 
-Only as a fixed-clock in the board DT, which isn't part of this series.
-v2 registers the 260 MHz oscillator in topckgen, as MT8188 does.
+  When mon=assign, a CTRL_MON group is shown as <CTRL_MON>// and a MON
+  group as <CTRL_MON>/<MON>/. When mon=inherit, or monitoring is
+  unsupported, a CTRL_MON group is shown as <CTRL_MON>/.
 
-> These look identical. Consider having single disp_parents and then using
-> it for disp and disp1 muxes. Same applies to other parents.
+  An omitted ctrl=, mon=, or group= keeps the value shown in
+  info/kernel_mode while global_enable_per_cpu is active. While it is
+  not active, an omitted parameter takes the default: assign where the
+  platform supports it, and the default CTRL_MON group. The resulting
+  configuration is validated before it replaces the active one, so a
+  rejected write, such as one leaving both ctrl and mon as inherit or
+  one selecting a MON group with mon=inherit, leaves the current
+  association in place. The CTRL_MON group, or the parent of a MON group,
+  must be in shareable mode only when ctrl=assign, as only then is the
+  CLOSID shared between kernel work and the tasks of the group.
 
-Done in v2, for all identical arrays in topckgen and vlpckgen.
+Per-rdtgroup files kmode_cpus and kmode_cpus_list scope the association
+to a subset of online CPUs. They are visible only on the group that
+backs the active association. A write enables the association on CPUs
+added to the mask and disables it on CPUs removed from the mask. An
+empty mask disables the association on every currently online CPU. A
+new global_enable_per_cpu association sets the mask to every online
+CPU. A CPU that comes online later joins the association, including
+after a narrowed or empty mask. A CPU that goes offline is removed from
+the mask and returned to the default configuration.
 
-> Don't abuse CLK_IS_CRITICAL for this. You can tell users to use
-> clk_ignore_unused until the DT is mature, or model it as power domain,
-> since mediatek driver allows to bind clocks for these.
+A group that backs the association, or a control group whose monitor
+group does, cannot change mode, including entering pseudo-lock setup.
+Reparenting a backing monitor group is rejected. The backing group
+cannot be renamed until the association is cleared. Removing the backing
+group, or unmounting resctrl, deactivates the mode and restores
+inherit_user.
 
-The MM_INFRA power domain already takes mminfra_sel in the DT, so v2
-just drops the flag.
+The arch hook, resctrl_arch_configure_kmode_global(), keeps the
+fs/resctrl layer arch-neutral. enable=false disables the mode on the
+given CPUs and still writes the same CLOSID, RMID, and per-ID enables,
+which is what the PLZA domain rule requires. It does not by itself
+switch the active mode back to inherit_user.
 
-v2 has no CLK_IS_CRITICAL at all:
+resctrl_set_kmode_support() lets architecture code register each extra
+mode during resctrl initialization. inherit_user is registered by
+default. On AMD, PLZA registers global_enable_per_cpu when the feature
+is available and the platform can allocate or monitor.
 
- - As on MT8196, the bus muxes and the muxes of firmware-run blocks are
-   registered without their gate.
- - The infracfg_ao gates used only by the secure world and the memory
-   subsystem aren't registered.
+Only AMD PLZA is wired up here; Intel and ARM can add their own support
+later by implementing the hooks.
 
-I also booted without clk_ignore_unused, which I hadn't done before. Three
-more muxes must stay on, so v2 registers them without their gate too:
+Examples
+========
 
- - mcu_acp_sel: turning it off hangs the SoC at once.
- - peri_hf_fmem_sel: turning it off hangs the SoC at once.
- - ap2conn_host_sel: turning it off makes the connectivity power domain's
-   bus protection time out.
+(See Documentation/filesystems/resctrl.rst, "kernel_mode", "kmode_cpus",
+and "Examples on working with kernel_mode", for the full UAPI.)
 
->> +	/* DVFS resource controller, not handled by Linux */
->
-> Is it? There's dvfsrc driver, unless you mean some coprocessor (SSPM or SPM
-> )
-> controls it.
+  # Mount resctrl
+  # mount -t resctrl resctrl /sys/fs/resctrl
+  # cd /sys/fs/resctrl
 
-You're right, the comment is wrong: mtk-dvfsrc exists, and its binding
-takes this clock. It doesn't support MT6983 yet, though, so nothing would
-enable dvfsrc_sel. Until it does, v2 registers dvfsrc_sel without its
-gate, as MT8196 does. Once MT6983 support lands in mtk-dvfsrc, it can
-become a normal gate that the dvfsrc node consumes.
+  # Read the supported modes.  The active mode is bracketed for display
+  # only; do not include brackets when writing. While inherit_user is
+  # active, the global_enable_per_cpu line lists the default values.
+  # cat info/kernel_mode
+  [inherit_user]
+  global_enable_per_cpu:ctrl=assign;mon=assign;group=//
 
->> +	/* system timer (arch timer) */
->
-> Are you sure about '(arch timer)' part? I think it's downstream comment,
-> but systimer doesn't feed arch timer on older SoCs.
+  # Create a CTRL_MON group and back kernel-mode allocation with it.
+  # mon=inherit, so the group is shown as <CTRL_MON>/.
+  # mkdir ctrl1
+  # echo "global_enable_per_cpu:ctrl=assign;mon=inherit;group=ctrl1/" \
+          > info/kernel_mode
+  # cat info/kernel_mode
+  inherit_user
+  [global_enable_per_cpu:ctrl=assign;mon=inherit;group=ctrl1/]
 
-No. It came from a downstream comment, and v2 removes it.
+  # kmode_cpus and kmode_cpus_list are visible only on the backing group.
+  # ls ctrl1/kmode_cpus*
+  ctrl1/kmode_cpus  ctrl1/kmode_cpus_list
 
-Best regards,
-Venkat
+  # Restrict the association to a CPU subset. The association is enabled
+  # on CPUs added to the mask and disabled on CPUs removed from it.
+  # echo 0-3 > ctrl1/kmode_cpus_list
+  # cat ctrl1/kmode_cpus
+  f
+  # cat ctrl1/kmode_cpus_list
+  0-3
+
+  # Move the mode to a monitor group. ctrl= is omitted, so it keeps the
+  # active ctrl=assign. A monitor group requires mon=assign.
+  # mkdir ctrl1/mon_groups/mon1
+  # echo "global_enable_per_cpu:mon=assign;group=ctrl1/mon1/" \
+          > info/kernel_mode
+  # cat info/kernel_mode
+  inherit_user
+  [global_enable_per_cpu:ctrl=assign;mon=assign;group=ctrl1/mon1/]
+
+  # A configuration that is not valid for the active group is rejected
+  # and the active configuration is unchanged.
+  # echo "global_enable_per_cpu:mon=inherit" > info/kernel_mode
+  bash: echo: write error: Invalid argument
+  # cat info/last_cmd_status
+  A monitor group requires mon=assign parameter
+
+  # Return to inherit_user. The inactive global_enable_per_cpu line
+  # shows the defaults again.
+  # echo "inherit_user" > info/kernel_mode
+  # cat info/kernel_mode
+  [inherit_user]
+  global_enable_per_cpu:ctrl=assign;mon=assign;group=//
+
+Tested on AMD with PLZA; builds on x86 without PLZA and does not expose
+global_enable_per_cpu unless the feature is available.
+
+Layout
+======
+
+  01-03  x86: PLZA CPU feature, command-line option, and MSR definitions.
+  04-07  fs/resctrl: kernel mode enum, arch hook, kmode state, and
+         resctrl_set_kmode_support().
+  08     x86/resctrl: register global_enable_per_cpu when PLZA is
+         available.
+  09     fs/resctrl: document last_cmd_status under a top-level info
+         section.
+  10     fs/resctrl: info/kernel_mode read interface.
+  11     fs/resctrl: hidden rdtgroup files.
+  12     fs/resctrl: per-rdtgroup kmode_cpus/kmode_cpus_list.
+  13     fs/resctrl: CPU hotplug for the active association.
+  14     x86/resctrl: reset the PLZA association when a CPU comes online,
+         which also clears it across kexec.
+  15     fs/resctrl: deactivate the association when a group is removed.
+  16     fs/resctrl: info/kernel_mode write interface.
+  17     fs/resctrl: reject mode changes and reparenting while a group
+         backs the association.
+  18     fs/resctrl: show or hide kmode_cpus on the backing group.
+  19     fs/resctrl: kmode_cpus/kmode_cpus_list writes.
+  20     fs/resctrl: documentation and examples.
+
+Changelog
+=========
+v8:
+  - Rebase onto tip/master 7e22d14989b0 ("Merge branch into tip/master:
+    'x86/tdx'").
+  - Updated the changelogs and code comments in most of the patches based
+    on the feedback from Reinette. Use "kernel mode" and
+    "global_enable_per_cpu" consistently instead of "global per-CPU" and
+    drop the "association and transition" wording.
+  - Patch 1: Dropped the Reviewed-by and Acked-by tags because the commit
+    message has changed. Please confirm if it is ok to restore them.
+  - Patch 3: Rename MSR_IA32_PQR_PLZA_ASSOC to MSR_AMD64_PQR_PLZA_ASSOC
+    and update all of its references.
+  - Patch 4: Address the sashiko feedback and document
+    @RESCTRL_KMODE_LAST.
+    https://sashiko.dev/#/patchset/cover.1794437052.git.babu.moger%40amd.com?part=4
+  - Patch 6: Add cpu_mask to struct resctrl_kmode_cfg and update the
+    kmode_state comments.
+  - Patch 10: Simplify the kernel_mode show handler now that rdtgrp is
+    never NULL.
+  - Patch 12: Move the CPU mask to struct resctrl_kmode_cfg and add the
+    rdtgroup_backs_kmode_global() helper. Document the hidden file
+    synchronization and report an error in last_cmd_status when the group
+    does not back the mode.
+  - Patch 13: Reset the kernel mode configuration of a CPU going offline
+    with the new resctrl_reset_kmode_global(), and use
+    resctrl_kmode::cpu_mask instead of rdtgroup::kmode_cpu_mask.
+  - Patch 14: New patch. Split the kexec reset of
+    MSR_AMD64_PQR_PLZA_ASSOC out of the hotplug patch as requested in
+    review.
+  - Patch 15: Deactivate the mode through rdtgroup_backs_kmode_global()
+    and reset all online CPUs. Restore the default inherit_user state and
+    document the removal behavior.
+  - Patch 16: Significant rework, may need at least one more revision.
+    Omitted parameters keep their active values. Represent an unsupported
+    feature with a NULL pointer. Parse group= with str_has_prefix() and
+    the other parameters with strsep() and strim(). Apply the shareable
+    mode requirement only when ctrl=assign. Report a configuration with
+    neither ctrl= nor mon= assigned with a message that names the
+    requirement. Reactivate without deactivating first when the backing
+    group is unchanged, and return early when the configuration is
+    unchanged. Return -EOPNOTSUPP when the requested kernel mode is not
+    available.
+  - Patch 17: Reword the reason for rejecting mode changes so it does not
+    depend on the shareable mode requirement, and apply the checks only
+    when global_enable_per_cpu is active.
+  - Patch 18: Rename the helper to rdtgroup_kmode_global_files_show() and
+    explain in the changelog why the files are specific to
+    global_enable_per_cpu and why they are created hidden.
+  - Patch 19: Use resctrl_kmode.cpu_mask and
+    rdtgroup_backs_kmode_global(), and fix the kernel-doc.
+  - Patch 20: Add an example that moves the mode to a monitor group with
+    ctrl= omitted, an example of a rejected configuration, and describe
+    the default values listed while inherit_user is active.
+
+v7:
+  - Used "CLOSID and/or RMID association" throughout the series because
+    feature operates on the MSR_IA32_PQR_PLZA_ASSOC association register.
+    The association concept is already known in the resctrl subsystem.
+    Please let me know if you see a better alternative.
+  - Rebase onto tip/master c6279551a44c ("Merge branch into tip/master:
+    'x86/sev'").
+  - Document last_cmd_status in a new "Top level files" section of the
+    info directory, before kernel_mode.
+  - info/kernel_mode includes the monitor component of group= only when
+    mon=assign. A CTRL_MON group then reads as <CTRL_MON>//. When
+    mon=inherit, or monitoring is unsupported, it reads as <CTRL_MON>/.
+  - An omitted ctrl=, mon=, or group= selects the defaults (assign
+    where the platform supports it, and the default CTRL_MON group).
+    A partial write restores the omitted fields and programs every
+    online CPU.
+  - Reject ctrl=inherit together with mon=inherit. With both enables
+    clear, CPL0 keeps the user task's IDs, which is inherit_user.
+  - group= is the last parameter, so a group name may contain ';'.
+  - Drop resctrl_kmode_switch(). Deactivation restores inherit_user
+    and the default ctrl and mon values.
+  - Move kmode_cpus visibility to after activation and deactivation,
+    and move the mode-change and reparent checks to after the
+    kernel_mode write interface.
+  - Clear MSR_IA32_PQR_PLZA_ASSOC from clear_closid_rmid() so a kexec
+    boot does not keep a previous kernel's PLZA state.
+
+v6:
+  - Addressed all the comments as discussed in v5. Anything missing
+    is not intentional. Please feel free to comment on any mistake.
+  - Rename assign_global_enable_per_cpu to global_enable_per_cpu and
+    describe the interface as a kernel mode rather than a policy.
+  - Flatten kernel mode state into resctrl_kmode. The arch hook is
+    resctrl_arch_configure_kmode_global().
+  - An omitted ctrl=, mon=, or group= keeps the value shown by reading
+    info/kernel_mode. inherit_user takes no parameters.
+    ctrl=inherit;mon=inherit remains global_enable_per_cpu.
+  - Selecting a new global_enable_per_cpu association sets that group's
+    kmode_cpus to every online CPU. A CPU that comes online later joins
+    the association even if user space had removed it from the mask.
+  - kmode_cpus files are created hidden and shown only while the group
+    backs the active association.
+  - A monitor group requires mon=assign. Removing a control group
+    detaches a child that backs the association before the parent's
+    CLOSID is freed.
+  - Reject a mode change when the group or one of its monitor groups
+    backs the association.
+  - Split kmode_cpus visibility and the mode-change rejection into
+    their own patches.
+  - Use the parsing similar to ctrlmondata.c:parse_line(),
+    ctrlmondata.c:resctrl_io_alloc_parse_line(),
+    monitor.c:resctrl_parse_mbm_assignment().
+  - Re-wrote the changelog as a feature and not as a bug-fix.
+  - Remove implementation details in function headers.
+
+v5:
+  - Collapse the two v4 global-assign modes into a single
+    assign_global_enable_per_cpu policy with ctrl= and mon= options.
+  - Use "association" terminology consistently in code, errors, and
+    documentation.
+  - Register assign_global_enable_per_cpu once during x86 resource
+    discovery when PLZA is available.
+  - Reject mon=inherit when group= selects a monitor group.
+  - Split hidden-file support, deactivation-on-teardown, and PLZA mode
+    registration into separate patches for easier review.
+  - Fix msr_pqr_plza_assoc truncation on 32-bit systems by using u64.
+  - Refresh documentation and add a readable end-to-end example walkthrough.
+  - Block pseudo-lock setup on kernel-mode-associated groups.
+  - Reject mode changes and rename while a group backs the active
+    association.
+
+v4:
+  - Reorder and split the series into 15 patches: separate read-only
+    info/kernel_mode display from the write path; add hotplug support
+    when a CPU comes online; add an end-to-end documentation/examples
+    patch.
+  - Introduced resctrl_set_kmode_support() so architecture code can
+    register supported kernel-mode policies during resctrl initialization.
+  - info/kernel_mode write: validate group type; run fail paths before
+    tearing down the active association so errors retain the old state.
+  - kmode_cpus / kmode_cpus_list: writable with incremental enable/disable
+    deltas; empty masks allowed; offline CPUs rejected.
+  - Hotplug: newly online CPUs are added to the associated group's
+    kmode_cpu_mask and programmed when assign_global_enable_per_cpu is
+    active.
+
+v3:
+  - Generalise the layer beyond AMD: rename "PLZA mode" to "kernel mode"
+    (kmode) in code, sysfs, and Documentation.
+  - Reset the association when the associated rdtgroup is removed,
+    instead of leaving stale state.
+
+v2:
+  - Similar to RFC with a new proposal; interface names were not final.
+  - Separated Global Bandwidth Enforcement (GLBE) from PLZA; this series
+    only adds PLZA support.
+  - Used "kmode" instead of "PLZA" in the generic layer.
+
+Previous versions:
+v7: https://lore.kernel.org/lkml/cover.1794437052.git.babu.moger@amd.com/
+v6: https://lore.kernel.org/lkml/cover.1790867441.git.babu.moger@amd.com/
+v5: https://lore.kernel.org/lkml/cover.1787772750.git.babu.moger@amd.com/
+v4: https://lore.kernel.org/lkml/cover.1783461016.git.babu.moger@amd.com/
+v3: https://lore.kernel.org/lkml/cover.1777591496.git.babu.moger@amd.com/
+v2: https://lore.kernel.org/lkml/cover.1773347820.git.babu.moger@amd.com/
+v1: https://lore.kernel.org/lkml/cover.1769029977.git.babu.moger@amd.com/
+
+
+Babu Moger (20):
+  x86/cpufeatures: Support Privilege Level Zero Association (PLZA)
+  x86/resctrl: Add PLZA support to command-line options
+  x86/resctrl: Add PLZA MSR definition and field layout
+  fs/resctrl: Introduce kernel mode enum
+  arm,x86,fs/resctrl: Introduce arch hook to program global per-CPU
+    kernel mode
+  fs/resctrl: Introduce data structures for kernel mode configuration
+  fs/resctrl: Introduce resctrl_set_kmode_support() to register
+    supported modes
+  x86/resctrl: Register RESCTRL_GLOBAL_ENABLE_PER_CPU when PLZA is
+    available
+  fs/resctrl: Rearrange top-level files in info directory
+  fs/resctrl: Add interface to display kernel mode status
+  fs/resctrl: Add support for hidden resource group files
+  fs/resctrl: Introduce kmode_cpus/kmode_cpus_list per rdtgroup
+  fs/resctrl: Add CPU hotplug support for kernel mode
+  x86/resctrl: Reset kernel mode configuration when a CPU comes online
+  fs/resctrl: Deactivate kernel mode when the backing group is removed
+  fs/resctrl: Extend info/kernel_mode to configure the kernel mode
+  fs/resctrl: Reject mode changes for groups backing kernel mode
+  fs/resctrl: Control visibility of global_enable_per_cpu group files
+  fs/resctrl: Allow userspace to write kmode_cpus/kmode_cpus_list
+  fs/resctrl: Add kernel mode documentation and examples
+
+ .../admin-guide/kernel-parameters.txt         |   2 +-
+ Documentation/filesystems/resctrl.rst         | 281 ++++++-
+ arch/x86/include/asm/cpufeatures.h            |   1 +
+ arch/x86/include/asm/msr-index.h              |   1 +
+ arch/x86/kernel/cpu/resctrl/core.c            |   9 +
+ arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +
+ arch/x86/kernel/cpu/resctrl/internal.h        |  49 ++
+ arch/x86/kernel/cpu/scattered.c               |   1 +
+ drivers/resctrl/mpam_resctrl.c                |   7 +
+ fs/resctrl/internal.h                         |  34 +
+ fs/resctrl/rdtgroup.c                         | 736 ++++++++++++++++++
+ include/linux/resctrl.h                       |  64 ++
+ 12 files changed, 1211 insertions(+), 12 deletions(-)
+
+-- 
+2.43.0
+
 
