@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC05D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:03:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2ED606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:03:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NAHY2n6k;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4IO29UL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n5XU/3rp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMBaTh7D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MyVZFcqz0Zz9KgTPcoKLnSuLlOUBt+4uBzepjuZOsLw=; b=NAHY2n6kwBjUCNRUFpuUbA7Bmm
-	dQK5kAE1Bzis9AyoBcEf0MNXoebpSmk5awnbRhjOWv0lYQZFsUtl4iNT8ddIV5+BRLzHoNzKpOWNU
-	ZYm22/+GCOXJ+TLklP09Ml1b14Se8ql3tI++I0+SNvxzrEW2BH2GFjWEgoGn9QQs9+gcD4r0dkQoN
-	5jFPbAAusQIZJ3oQCjFOzeX042BmFS3U9zu1HxS0SE5XkVC+d64w3S2L9eM8kLDygyd6lHI3vOT0h
-	xlU4c6YZDPEHt9T/p1cS1yDJ/jRif6T4UJWV3cNz1/9E1itidd33hxSFJ5/lMXn3+cmcxN8K5Xchz
-	Z8xE4nrA==;
+	bh=2XZQLdEuRSs9cIbQ5G9b1ajx/T+h7kHpiOV5T29C64I=; b=n5XU/3rp3MjEMRo4DVACguFrbV
+	ygbnxACceLdoVHWZnW0X0dX3Ab287WTM+GJN3l+EYBvbAk4b12qaDKAnHG3yqEKqp9CB48U6sPBKN
+	qablquD48Cy/CmnRnz6RVD10BQELji126/93sxgG+gv1Hyy4cDB5d/26DWUMbyLlY+tUapmtX18sJ
+	WudjIr7gBZ+VVRrTSvDgoNTxeWxbbCeAXcA1TSdSUm4jUy7Jol+rft7GAsnKCNEWt59EWlbr6Cw89
+	Cn5Gd2KG14cy110sQh0yekDOju3HmZQdcaWeeuGEQ/j8DlgBGWNMC41v0sI5SMMvo0WZbfAhX9vsa
+	HyhmfV9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlr5-0000000DIPQ-2DaB;
-	Wed, 16 Dec 2026 10:03:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdlr6-0000000DIQj-0lnt;
+	Wed, 16 Dec 2026 10:03:28 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlr0-0000000DINB-0RAz
+	id 1xdlr1-0000000DIO8-0LAH
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 10:03:22 +0000
+	Wed, 16 Dec 2026 10:03:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8C7B3626DC;
+	by sea.source.kernel.org (Postfix) with ESMTP id D230D449A0;
+	Wed, 16 Dec 2026 10:03:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067D61F00936;
 	Wed, 16 Dec 2026 10:03:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94CA71F01565;
-	Wed, 16 Dec 2026 10:03:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415401;
-	bh=MyVZFcqz0Zz9KgTPcoKLnSuLlOUBt+4uBzepjuZOsLw=;
+	s=k20260515; t=1797415402;
+	bh=2XZQLdEuRSs9cIbQ5G9b1ajx/T+h7kHpiOV5T29C64I=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=A4IO29ULwm0K8przOEb0BL691irs/95YcSaQuRA1BNdWC30P1Zpq4A1bmRrs/WxhW
-	 0blMV8eRzB1bFuTgcba8hM5bnh61fBnWn9byQW8TmNXq2BWXOLvVQrj0+x1vzQxU/m
-	 LzsuDljn74m3SA5AebfzkTN8VPfePYdDqxunlSHfIv8cNpwIZyxSQDd0hhCtKxSX0A
-	 XFn6pj0F9SYr7ZqqCJwFKzxB0+oyRpviclsCV18Z5dsehNXHnUXhF/4Ga7jPLWQEFj
-	 hzCn0DwMuKwgvWEFmosh4i6u0ZLRJS5q3/WtZWFnnDf7lvQ5iiwYiCVxWXJ5W4Es/w
-	 vdwQbKr3ciqkQ==
-Subject: Re: [PATCH net-next v3 08/10] net: sparx5: track IPv4 and IPv6 FIB entries
+	b=IMBaTh7DEat/gCTOJTUS6F9TBv6xsq1kmAN6xwVV2XFFz+QoUj8k3bLRSkwNsA8/e
+	 Wg+CR4UtOTIN1ob7Cg8+7vEah36VJh6IwESdr3XGh2+cxpQSyWSF/e8msjj7Jxh75i
+	 xVAq+En1KYO9ItLUmL9bvPAxhhQaPXqWzz6UFXLYmtTMJi5Q/triphmkDiwQI0xgRk
+	 GEr/xsVmPcKmVU2fFIUDCFWqfMD+ceznJuqmve0vOKavGknZoPfhK6nXWg5UCuIkYN
+	 UKk4lZ0MOSI6ToxsEFsQSATe1FgWG/Ls+VlhLck77nPPUDQ35/jjAEiZFSeA9ZkIdn
+	 gS+rcpTOpe6ow==
+Subject: Re: [PATCH net-next v3 10/10] net: sparx5: report the offload state
+ of trapped routes
 From: netdev-bot+sashiko@kernel.org
 To: jensemil.schulzostergaard@microchip.com
 Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
@@ -52,11 +53,11 @@ Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horatiu.vultur@microchip.com, linux-arm-kernel@lists.infradead.org,
  netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 10:03:20 +0000
-Message-ID: <179741540011.3136.17134179689042328103@kernel.org>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-8-5f6325333bea@microchip.com>
-References: <20261215-sparx5-l3-fib-tracking-v3-8-5f6325333bea@microchip.com>
-X-sashiko-severity: Medium
+Date: Wed, 16 Dec 2026 10:03:21 +0000
+Message-ID: <179741540156.3136.3889594020301639830@kernel.org>
+In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-10-5f6325333bea@microchip.com>
+References: <20261215-sparx5-l3-fib-tracking-v3-10-5f6325333bea@microchip.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -78,126 +79,86 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In sparx5_rr_fib_event()
-  (drivers/net/ethernet/microchip/sparx5/sparx5_router.c), a failed…
-- [Low] In drivers/net/ethernet/microchip/sparx5/sparx5_router.c,
-  sparx5_rr_fib_event() returns a bare NOTIFY_BAD when a GFP_ATOMIC…
+- [Low] In drivers/net/ethernet/microchip/sparx5/sparx5_router.c, the new
+  field `struct sparx5_rr_fib_entry::offload_fail` is never true for an…
 
 --
 
-net: sparx5: track IPv4 and IPv6 FIB entries
+net: sparx5: report the offload state of trapped routes
 
-This commit registers a FIB notifier and keeps a software copy of every
-route in the main and local tables. Each entry is keyed by prefix, prefix
-length and table, and holds references to the kernel fib_info or to the
-fib6_info siblings. FIB events are moved out of atomic context onto the
-ordered router workqueue, and no LPM rules are programmed yet.
+This commit sets the route hardware flags for each FIB entry the sparx5
+router tracks. A route with an installed rule is reported as trap. A route
+the driver failed to hold is reported as offload_failed, and the flags are
+cleared before the driver drops its reference to a route.
 
 > diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> index 068bf8c71b78c..06c6ff7830dd0 100644
+> index e204e8a0f2554..63fd68758a722 100644
 > --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
 > +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
+> @@ -127,6 +127,7 @@ struct sparx5_rr_fib_entry {
+>  	struct list_head fib_node; /* Router member, all fib entries */
+>  	struct sparx5_rr_hw_route hw_route;
+>  	struct sparx5_rr_fib_info fi;
+> +	bool offload_fail;
+>  };
 
 [ ... ]
 
-> @@ -487,6 +1078,72 @@ static int sparx5_rr_inetaddr_event_handle(struct sparx5 *sparx5,
->  	return NOTIFY_DONE;
->  }
->  
-> +/* Handle fib events. Called in atomic context, with rcu_read_lock(). */
-> +static int sparx5_rr_fib_event(struct notifier_block *nb, unsigned long event,
-> +			       void *ptr)
+> +static void
+> +sparx5_rr_fib_entry_offload_mark(struct sparx5_rr_fib_entry *fib_entry)
 > +{
-
-[ ... ]
-
-> +	router = container_of(nb, struct sparx5_router, fib_nb);
-> +
-> +	fib_work = kzalloc_obj(*fib_work, GFP_ATOMIC);
-> +	if (!fib_work)
-> +		return NOTIFY_BAD;
+> +	/* Every rule the driver programs traps to the CPU. */
+> +	sparx5_rr_fib_info_offload_mark(&fib_entry->fi, false,
+> +					fib_entry->hw_route.vrule_id_valid &&
+> +					!fib_entry->offload_fail,
+> +					fib_entry->offload_fail);
+> +}
 
 [Severity: Low]
-What errno does userspace get when this GFP_ATOMIC allocation fails?
+This isn't a bug, but can fib_entry->offload_fail ever be true when this
+helper runs?
 
-call_fib_notifiers() passes the result through notifier_to_errno().
-NOTIFY_BAD is NOTIFY_STOP_MASK | 0x0002. Once the mask is stripped, the
-result is NOTIFY_OK - 2, which is -EPERM.
+Only two places set it to true, and both destroy the entry right away.
+The first is in sparx5_rr_fib_replace():
 
-fib_table_insert() and fib6_add_rt2node() reject and undo the route on any
-non-zero notifier result. So "ip route add" would fail with "Operation not
-permitted" and no extack message, rather than -ENOMEM.
+	fib_entry->offload_fail = !!err;
+	if (err)
+		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
 
-The allocation also runs before any filtering.
-sparx5_rr_fib_info_should_track() and sparx5_rr_fib_info_should_ignore()
-only run later in the work item. Routes the driver never tracks can be
-vetoed too, such as routes in other tables or IPv6 multicast and
-link-local routes.
+The second is in sparx5_rr_fib6_append():
 
-The same path runs during the initial dump in register_fib_notifier().
-fib_net_dump() returns the error directly and nothing retries it, so a
-temporary allocation failure would make sparx5_rr_router_init() fail with
--EPERM.
+		fib_entry->offload_fail = true;
+		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
 
-The err_free_work path behaves the same way when sparx5_rr_fib6_work_init()
-fails to allocate rt_arr.
+In all other cases it keeps the zero value from kzalloc_obj() in
+sparx5_rr_fib_entry_create(). So every live entry passed to
+sparx5_rr_fib_entry_offload_mark() has offload_fail == false. That means
+the !fib_entry->offload_fail term is always true, and the offload_failed
+argument is always false.
 
-Would it be better to return notifier_from_errno(-ENOMEM) here? Could the
-table and ignore filtering also run before the allocation?
+The same is true of the new assignment in sparx5_rr_fib_flush():
 
-[Severity: Medium]
-What happens to the tracked entry if this allocation fails for a
-FIB_EVENT_ENTRY_DEL event? The same question applies to the rt_arr
-allocation in sparx5_rr_fib6_work_init().
+		/* Nothing offloads the tracked routes now, clear the flags. */
+		fib_entry->offload_fail = false;
+		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
 
-No work is queued, so sparx5_rr_fib4_del() and sparx5_rr_fib6_del() never
-run. The core ignores notifier errors on delete:
+Every entry on fib_list already has offload_fail == false, so this line
+does nothing. The comment suggests it resets a lasting failure state, but
+no such state can exist. The flags are actually cleared by the
+sparx5_rr_fib_info_offload_mark() call inside
+sparx5_rr_fib_entry_destroy().
 
-net/ipv4/fib_trie.c:fib_notify_alias_delete() {
-    ...
-	call_fib_entry_notifiers(net, fib_event, key, KEYLENGTH - slen,
-				 fa_to_notify, extack);
-    ...
-}
-
-fib6_del_route() also ignores the return value of
-call_fib6_entry_notifiers(). The kernel removes the route anyway.
-
-The sparx5_rr_fib_entry then stays in fib_ht and fib_list. It keeps the
-reference taken in sparx5_rr_fib_entry_fib4_info_set() or
-sparx5_rr_fib_entry_fib6_info_add(). Only a later REPLACE for the same key,
-a dump flush, or sparx5_rr_router_deinit() releases that reference.
-
-Can this leak the fib_info and pin the egress netdev? fib_check_nh*() takes
-netdev_hold() on the nexthop device. The matching netdev_put() in
-fib_nh_common_release() only runs after fib_clntref drops to zero.
-
-Every main and local route is tracked, whatever its egress device. Suppose
-a DEL is lost during a device teardown flush. Could unregister_netdevice()
-then keep waiting for that device to become free until the sparx5 router
-is torn down?
-
-NOTIFY_BAD also sets NOTIFY_STOP_MASK, so FIB notifiers registered after
-this one would not see the DEL either.
-
-In the later patches of the series, the stale entry would also keep an LPM
-trap rule programmed in hardware. This code is unchanged at the end of the
-series.
-
-> +
-> +	fib_work->sparx5 = router->sparx5;
-> +	fib_work->event = event;
+The field's only real job is to act as a hidden argument from the two
+error paths into sparx5_rr_fib_entry_destroy(). Would an explicit
+offload_failed parameter to sparx5_rr_fib_entry_destroy() be clearer?
+That would remove the struct field, the always-true condition and the
+no-op assignment in the flush loop.
 
 [ ... ]
 
