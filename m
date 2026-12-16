@@ -2,126 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58ACC606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4279B606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4jXabXvQ;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1Gl8nFbi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eiwjkGuF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j291BEkO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=paXhmrdx9DzAiPKwrTkhwGlcog979xbC0pnZoYeMcsM=; b=4jXabXvQBIfcVZTElNawB2mYBP
-	1FADvdn9urkBVNiyaHKrF9WRBFTBYnmu1uxrdTNCKbFGZwo6UM2szzPRlFLht47q6ZYErD+GQYLuD
-	hVIeaVs4tbirVdnAs3RpV6Hd4fN6AEiAU0zw02gU4z+EykD0NPpbFpOaoa19peRpmxfKh2p9SVBpM
-	PxkR+GE5bjv+YuHcZ/jOjA9vQ6OxWDsbevo55Px8nsEJtKmQE2ecNtnPNy1zNgb2/F1re+KppMuMi
-	/T6tyNVw9v4h/yPTUEsmYrx7XRqnhAQQR78EDlvVZGBiFMmO0vL/KxTyfh+zB6ybofxd7E8r1j9Oc
-	wGvgQ+qQ==;
+	bh=e7m3N356bz8tPSUV/umLqG+DAk6B/2DCfvY5L7SCCUk=; b=eiwjkGuFXbhVR6zUdKlDhal3Nh
+	o6UYgjBD9TOfutrKOJ9pSkFF4gtjoSD3WTkHHIgTRayzjVMk64rn1Ph8aCFO1nbe7dJZM5U6YdEDi
+	Tb1gGR0x0pCQ5Cm8ja6XuecP0X30NY1OSBpShrXR4sEK3RP/gz1y2zdSL8VXC5qIizkBuXdYRyN51
+	fDE0gmV4gBfGd1CHcZ4oW7bEZJhte6BJ7816W/mMvAqKIftgfIsICjumem8SxkeNMcVmp6DrLCfUS
+	bk3Sqf8ToqIlCL+jVyGP1LIhskG1LKiNmjqKQ8L714umgnOxHMbCf6WLpFUAB6JhDvYgDV/9kcMDR
+	gaz7+DNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduqz-0000000EyEl-3aUr;
-	Wed, 16 Dec 2026 19:39:57 +0000
-Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
+	id 1xdumb-0000000EvNL-40ua;
+	Wed, 16 Dec 2026 19:35:25 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduqw-0000000EyCq-2Zrt
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 19:39:55 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mNNpsu8NvYJty2FDLDBFzoEWhJXaR3KQwtSaan0bUEZ5sVD5P7Rjeiw/ZsUjXJNiLow4iaqlMyJxI7b4gFGNrsZpPkCBn2gFctaZ8tDjjt2BsUY6F5EDTMlv2fQaQ9MIYh5/VpMsyY157p7fkGdkpSB95UEZUwGIJpSMXXmzRs2KsrXWIEElkibAz6Ix6LHPT1QycDOUE3ecxeeCNzshFji19FS33MMrrda1DRFeMAlh3p6+Le+1Cec/ZgS/ocgkRREui4zGRli4tbp6zG0wvhZBNIfTBckyh4yli9UiacQEhGNP9gnOVhrh/h/lk6v0zVv1Fm+TjG8iAHbKPsr1PA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=paXhmrdx9DzAiPKwrTkhwGlcog979xbC0pnZoYeMcsM=;
- b=xe2XnvRwCtQwnC0Y3hSruTjjOtPGVeFG+yh5g2X1k+QUeacsAGOj24NpwrMM5+naAv1/k8j6LijwWO4Sl41A2x/McXYaqpFKprDr34Hvvy4l72nbBJFEDc96U/SjAVaUmGQZlZx7UVvlaALxUhjNrGIVgQ0j9CaaBc9S/MoltYv9wcMVbr/7bWCns1Qm5XyV/EFMW69cDeQlE7uP9s4ym3lhhx1qS5rCPj8hvbvLlpc+seqO1/+vpauXM/d4ePJanzSfFubFoEuTgvQFiAFQqFbEipIVGEHG9GuvzI4lYbVaiwzScr6+41e0paY24br0TXjc8DclDPBUZwNChFU5VA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=paXhmrdx9DzAiPKwrTkhwGlcog979xbC0pnZoYeMcsM=;
- b=1Gl8nFbix2FQftBSu+Y9vcX71UPUsd6DN0rOoSWXNpk/J6bhb6pZNJ1b7pZ2sYt5oWNx43aUmEztE21oTZUy8WI7R0CdT5Ayy1y8k8jW8SmoK9nImCIluLJSHrr1ndxgEJmB2ElSMSVegMHZmMnucIGZKDHsCQkGmCHIbZYfZ0M=
-Received: from CH2PR11CA0012.namprd11.prod.outlook.com (2603:10b6:610:54::22)
- by DM3PR12MB9351.namprd12.prod.outlook.com (2603:10b6:8:1ac::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 16 Dec
- 2026 19:39:35 +0000
-Received: from CH01EPF000BE949.namprd02.prod.outlook.com
- (2603:10b6:610:54:cafe::5c) by CH2PR11CA0012.outlook.office365.com
- (2603:10b6:610:54::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 19:39:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CH01EPF000BE949.mail.protection.outlook.com (10.167.244.197) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 19:39:34 +0000
-Received: from bmoger-ubuntu.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 13:39:32 -0600
-From: Babu Moger <babu.moger@amd.com>
-To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<bp@alien8.de>
-CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<x86@kernel.org>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
-	<babu.moger@amd.com>, <fustini@kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<fenghuay@nvidia.com>, <kmehltretter@gmail.com>, <arnd@arndb.de>,
-	<rppt@kernel.org>, <dapeng1.mi@linux.intel.com>, <elver@google.com>,
-	<enelsonmoore@gmail.com>, <luiz.capitulino@linux.dev>, <seanjc@google.com>,
-	<binbin.wu@linux.intel.com>, <ewanhai-oc@zhaoxin.com>, <nikunj@amd.com>,
-	<ricardo.neri-calderon@linux.intel.com>, <ashish.kalra@amd.com>,
-	<peterz@infradead.org>, <thomas.lendacky@amd.com>, <superm1@kernel.org>,
-	<kim.phillips@amd.com>, <prsampat@amd.com>, <prathyushi.nangia@amd.com>,
-	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<eranian@google.com>, <peternewman@google.com>
-Subject: [PATCH v8 20/20] fs/resctrl: Add kernel mode documentation and examples
-Date: Wed, 16 Dec 2026 13:33:53 -0600
-Message-ID: <3a8bd921f74c123c3396b859b83cad80370ec69a.1797449633.git.babu.moger@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797449633.git.babu.moger@amd.com>
-References: <cover.1797449633.git.babu.moger@amd.com>
+	id 1xdumY-0000000EvKX-38l8;
+	Wed, 16 Dec 2026 19:35:22 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2318061F27;
+	Wed, 16 Dec 2026 19:35:22 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797449721;
+	b=suSv2Cqaz5LQAuSRJh/836oBXSB/YIOQ7oQfoNTOfLhNL+ROsLhb++QI1Hth0P0cFqIq
+	 RxctGs69DcV+bFCr/8bzsHZlaxH5k/tsEp1Aa4habJCbKr2BNKoFq/sPL0Zg964IhYSHP
+	 A4ah+YZRkVglRxUrLxebdRktaFPsT2s4FhqAq57P/OKXC9qHyl0Mv+JuvJW6B9ylv4stS
+	 ixg9vZHaMZJg+dKQ8xcIGQGbmNpBNRkexxrCIm5Ur7Rri+X9T8p5rlYzL1vhBYdxVVaXs
+	 +VzmrduaJBxkOvIPvHmgJuellzvPXVAT4UrOHDE+fi0VmIXDeETSB+EZraAxMDu0CNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797449721;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=e7m3N356bz8tPSUV/umLqG+DAk6B/2DCfvY5L7SCCUk=;
+	b=v91EB3HtuHuqFoGzxpzv6EwNwzng6RN7Rm5yKCukFJf70/4KQ4i/HON08uqvmyjjySR0
+	 GqQl04b75x7zOCOd8GEDTatOEFtaO8sHfgjAX5jURPmvXFHWnenZBD1h6JughcHMh1Icl
+	 U4rgdEJM0vcu8PqFegtZfBn1ZNXU/btLKe14+uYTwBtJRjEVVGXJ1jEbv1fXuzUhn0rVQ
+	 5nekF1tX83rUP/LJaEgub3MJKSUDN/oDVJGW+W3U1BfbxBae92gUMypi2bbGmub4OQc7d
+	 8jVUwde93SGon4ulxiygWRDsD3v2xPBKWVNUfYeAL8sT1GUCk7r5ajkuScVsIhlSSFQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2C7851F01565;
+	Wed, 16 Dec 2026 19:35:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797449721;
+	bh=e7m3N356bz8tPSUV/umLqG+DAk6B/2DCfvY5L7SCCUk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=j291BEkOWfV1QQPTj1F6ktL0N3WUQYTk/EkCtgqWyIS1bFxXOJwwHhSOfVVm6voJC
+	 DejMrWSA/kOWvBfZ18AxFR66L8dicin/f0RZJ27oaoX3mxzNyAkdQZ7jxdrtGPd+Fn
+	 E7o/M59mTzBeaRWpn2cmTonjs9xk6LR4RCz9/o9Qvym5kLbZolkS9cyGpvNDN99Sou
+	 l1+iEXaQSLOZFcXYjXSFtSc9oi5c9uMNM53wz8zsVtaRTvxTOsMboFI7zv9Beea0Lc
+	 s1DPE5GnEvwxzeSmkLie5pddOnC/BbX4L2Lj1i5A4tld4qyEbh0/aE0E8hTa5JeNoj
+	 3CD5SLvNAFLMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AD03B5489F;
+	Wed, 16 Dec 2026 19:35:19 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Thu, 17 Dec 2026 01:05:19 +0530
+Subject: [PATCH v2 3/4] clk: mediatek: Add MT6983 I2C, UFS and audio clock
+ controllers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE949:EE_|DM3PR12MB9351:EE_
-X-MS-Office365-Filtering-Correlation-Id: 535693e9-bfe8-45f0-c703-08df5bac5041
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|376014|82310400026|1800799024|23010399003|7416014|22082099003|18002099003|10067099003|261026121527099003|261028144727099003|261026140227099003|261022075727099003|261021123027099003|261022105027099003|261021121427099003|261102123227099003|6133799003|11063799006|56012099006|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: SH8Mg+ECzwcUHasU4BbyNru2HuMO+gFuQJSzCHXiglhbY09Azg632CoOV1X/tFSXXcjsasrNEhsb+tMxUEZFZvCW6TF7zQkeBWqtT1VvsQRmCAPOB5hnkHS22o8UHWVXXdOz3L/C7gikU67t6bq1q8jCuDN8fw/oQB/YdR0POBpGhkcuRaOKW5WW8VIQiGyRdRhiMeucByPuhdlg3Ql8lYS0cosQiQnu4LXt79iPxffK3RcCyYQk0r6zuorOhqfxEqY9+ShZx9QYwr6x87g55Nts8YyyPdkF4DC/BG6pjMQlPRBl+3u/T2DGOkE7DGN+vnE2hL28pIXgOTJ7koKXTX5ke6+GoS9jCB05TT/UDgV5sFTT3nq0GhSwtiJSDmYo2QRMfR4MwLqJUpIVHIwQwiBD8sHpc1hHkjC5I0ZBXp4dhqLnb5I7Fc5yY9ZMLoZp7k6fKD8YbN95mayvSxWlh/yZ8AESagYVsCw2xZ+PnfCNROvbHpLNAI+TWnMrp1AowHJoYnChwTANdwML3+dpaipb5k24FnRrhNIRmToijzhi2sFRO3+ts7ssT+tr8Be/1aOshtIiyI4VmH/EZf8VhIPj0Adn8r+YQLMsThHtYMMPptemyHoWqfvZL2pEbaJTjAGNyc3bic5hA1ZA03zQ+yaZbDEvLPYqK+e85j46nj/4ffZV83KyYoX5BOWhPjxIqJ0y9Fh794zLLa/rYCYnLw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(82310400026)(1800799024)(23010399003)(7416014)(22082099003)(18002099003)(10067099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021123027099003)(261022105027099003)(261021121427099003)(261102123227099003)(6133799003)(11063799006)(56012099006)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: gtlDNRYzkPVHYAIdNU+TvW4mQgTcYf8pe/IhxwkspmD/JvOuhxYUxUXDrAan61GULXn+qSd7CVyzxu5KWjVLDm7riA9cN9xKEMYMBkv8Yq6Z5a+FcCLlrUZM6CrT8APEzxbSCZkJyWmrze/3PwmjSkZTBNu7oRfAbdmAArtYyDQth+zg5OSxF9CYR8c3FmwmONbMfIDSlcuiyuIKkfbSysSTpNBCEm/+emvELG37DV0X6yu1PLQm4mtetBXYUTfMInxfAakxwNTDYStcNQeL7c8tBW3tYu4zc7mx7Y2SY/VwCMtwhunLnVCFK5o4h9mhFllHyIZMbtE1tzyrjcfZxMT/AU+Irofw7Ec6T8fSQEek9KZS1H4s9aannCJBQhmu3TSpXeU8ujIjfjXrZ4r3La6SvkWjmP5mT96k7gI8lyeMclbPnvDX3nO+2iOLUibi
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:39:34.8347
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 535693e9-bfe8-45f0-c703-08df5bac5041
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH01EPF000BE949.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9351
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_113954_660349_70174DC1 
-X-CRM114-Status: GOOD (  21.70  )
-X-Spam-Score: -3.4 (---)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-aries-clk-v2-3-812507bed2a1@yahoo.com>
+References: <20261217-aries-clk-v2-0-812507bed2a1@yahoo.com>
+In-Reply-To: <20261217-aries-clk-v2-0-812507bed2a1@yahoo.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Eugen Hristev <ehristev@kernel.org>, 
+ Chun-Jie Chen <chun-jie.chen@mediatek.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Roman Vivchar <rva333@protonmail.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797449716; l=13394;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=ubETYwJSDmTWf62ihMkTdQQDnksSAvoN1WZmf/zE/xo=;
+ b=kuOJQS4BN1X+TdBffYmsx8xEoEXTowM1yVB0NA0cb/XPh6NbOdEshIKzXQUHMTKBR3sbrKVjz
+ tDdXlOsY8cJARbF2BzAXBfTWyOnihGCb0GThq8WJs64FedKaSEDDxSV
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -131,175 +117,369 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: venkat.yadlapati@yahoo.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The info/kernel_mode, kmode_cpus and kmode_cpus_list files configure the
-global_enable_per_cpu kernel mode and the CPUs on which it is enabled. How
-they work together, such as the parameters that keep their value when
-omitted and the requirements of the backing group, is not apparent from the
-descriptions of the individual files.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a walkthrough that queries the supported kernel modes, activates
-global_enable_per_cpu on a control group and on a monitor group, changes
-the CPUs on which the mode is enabled, shows a rejected configuration and
-returns to inherit_user.
+Add the clock drivers for the MT6983 imp_iic_wrap I2C controller gates,
+the ufscfg_ao and ufscfg_pdn UFS host controller resets, and the audsys
+audio front end gates. The ufscfg blocks also hold clock gates, which the
+MediaTek kernel does not describe on this SoC: only their resets are
+registered for now.
 
-Signed-off-by: Babu Moger <babu.moger@amd.com>
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-v8: Use "kernel mode" and "global_enable_per_cpu" consistently.
-    Describe the default values listed while inherit_user is active.
-    Omit ctrl= when moving the mode to the monitor group to show that an
-    omitted parameter keeps its active value.
-    Add an example of a configuration rejected for the active group.
-    Reword the changelog.
+ drivers/clk/mediatek/Kconfig                   |  31 +++++++
+ drivers/clk/mediatek/Makefile                  |   3 +
+ drivers/clk/mediatek/clk-mt6983-aud.c          | 107 +++++++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c |  82 +++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-ufs.c          |  70 ++++++++++++++++
+ 5 files changed, 293 insertions(+)
 
-v7: Changelog update.
-    Documentation update.
-
-v6: Renamed assign_global_enable_per_cpu to global_enable_per_cpu in the
-    examples. Replaced "policy" with "mode" throughout.
-
-v5: Update the example for the collapsed kernel mode model:
-    inherit_user and assign_global_enable_per_cpu with ctrl=/mon=
-    association options, and <CTRL_MON group>/<MON group>/ paths.
-
-v4: New patch. Added examples in the documentation.
----
- Documentation/filesystems/resctrl.rst | 113 ++++++++++++++++++++++++++
- 1 file changed, 113 insertions(+)
-
-diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index e2d60e387ae1..4d9a19519795 100644
---- a/Documentation/filesystems/resctrl.rst
-+++ b/Documentation/filesystems/resctrl.rst
-@@ -1942,6 +1942,119 @@ View the llc occupancy snapshot::
-   11234000
+diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+index bc57ba373bb3..327aec40ff7e 100644
+--- a/drivers/clk/mediatek/Kconfig
++++ b/drivers/clk/mediatek/Kconfig
+@@ -384,6 +384,37 @@ config COMMON_CLK_MT6983
+ 	  They are needed by nearly every peripheral of the SoC, so say Y
+ 	  here when building a kernel for an MT6983 based device.
  
- 
-+Examples on working with kernel_mode
-+====================================
-+The kernel mode interface spans three files:
++config COMMON_CLK_MT6983_AUDSYS
++	tristate "Clock driver for MediaTek MT6983 audsys"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
++	help
++	  This driver supports the clock gates of the MediaTek MT6983
++	  audio subsystem, which feed the audio front end, its interfaces
++	  and the audio codec connection.
++	  Say Y or M here if you want audio on an MT6983 based device.
 +
-+- ``info/kernel_mode`` - select the kernel mode, configuration and backing group
-+- ``kmode_cpus`` / ``kmode_cpus_list`` - view or adjust the CPU scope of the
-+  active mode (visible only on a backing group)
++config COMMON_CLK_MT6983_IMP_IIC_WRAP
++	tristate "Clock driver for MediaTek MT6983 imp_iic_wrap"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
++	help
++	  This driver supports the clock gates of the MediaTek MT6983
++	  IMP IIC wrappers, which feed the I2C controllers of the SoC.
++	  Most boards have their PMIC companions, sensors and touch
++	  controllers on I2C, so say Y or M here.
 +
-+The walkthrough below covers a typical workflow on a platform with PLZA
-+(Privilege Level Zero Association) support:
++config COMMON_CLK_MT6983_UFS
++	tristate "Reset driver for MediaTek MT6983 ufscfg"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983 && SCSI_UFS_MEDIATEK
++	help
++	  This driver supports the resets of the MediaTek MT6983 UFS
++	  host controller, its crypto engine and its UniPro layer, in
++	  the UFSCFG_AO and UFSCFG_PDN blocks. The UFS host controller
++	  driver needs them, so say Y or M here if the device boots from
++	  UFS storage.
 +
-+a. Discover supported kernel modes
-+::
+ config COMMON_CLK_MT7622
+ 	tristate "Clock driver for MediaTek MT7622"
+ 	depends on ARCH_MEDIATEK || COMPILE_TEST
+diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
+index b0591c08aa62..7c2ce1a62706 100644
+--- a/drivers/clk/mediatek/Makefile
++++ b/drivers/clk/mediatek/Makefile
+@@ -37,6 +37,9 @@ obj-$(CONFIG_COMMON_CLK_MT6797_VENCSYS) += clk-mt6797-venc.o
+ obj-$(CONFIG_COMMON_CLK_MT6983) += clk-mt6983-apmixedsys.o clk-mt6983-topckgen.o \
+ 				   clk-mt6983-vlpckgen.o clk-mt6983-infra_ao.o \
+ 				   clk-mt6983-peri_ao.o
++obj-$(CONFIG_COMMON_CLK_MT6983_AUDSYS) += clk-mt6983-aud.o
++obj-$(CONFIG_COMMON_CLK_MT6983_IMP_IIC_WRAP) += clk-mt6983-imp_iic_wrap.o
++obj-$(CONFIG_COMMON_CLK_MT6983_UFS) += clk-mt6983-ufs.o
+ obj-$(CONFIG_COMMON_CLK_MT2701) += clk-mt2701.o
+ obj-$(CONFIG_COMMON_CLK_MT2701_AUDSYS) += clk-mt2701-aud.o
+ obj-$(CONFIG_COMMON_CLK_MT2701_BDPSYS) += clk-mt2701-bdp.o
+diff --git a/drivers/clk/mediatek/clk-mt6983-aud.c b/drivers/clk/mediatek/clk-mt6983-aud.c
+new file mode 100644
+index 000000000000..85665c98a91d
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-aud.c
+@@ -0,0 +1,107 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2020 MediaTek Inc.
++ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++ */
 +
-+  # mount -t resctrl resctrl /sys/fs/resctrl/
++#include <dt-bindings/clock/mediatek,mt6983-audsys.h>
++#include <linux/clk-provider.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
 +
-+  # cat /sys/fs/resctrl/info/kernel_mode
-+  [inherit_user]
-+  global_enable_per_cpu:ctrl=assign;mon=assign;group=//
++#include "clk-gate.h"
++#include "clk-mtk.h"
 +
-+``inherit_user`` is the active mode. Kernel work inherits the resource
-+allocation and monitoring of the current user task. The second line
-+shows that ``global_enable_per_cpu`` is available and lists the default
-+values used for parameters that are not written when it is activated. In
-+later reads, the square brackets move to the active mode.
++static const struct mtk_gate_regs aud0_cg_regs = {
++	.set_ofs = 0x0,
++	.clr_ofs = 0x0,
++	.sta_ofs = 0x0,
++};
 +
-+b. Create a control group "ctrl1". Activate global_enable_per_cpu mode on the
-+control group.
-+::
++static const struct mtk_gate_regs aud1_cg_regs = {
++	.set_ofs = 0x4,
++	.clr_ofs = 0x4,
++	.sta_ofs = 0x4,
++};
 +
-+  # mkdir /sys/fs/resctrl/ctrl1
-+  # echo "global_enable_per_cpu:ctrl=assign;mon=inherit;group=ctrl1/" > \
-+        /sys/fs/resctrl/info/kernel_mode
++static const struct mtk_gate_regs aud2_cg_regs = {
++	.set_ofs = 0x8,
++	.clr_ofs = 0x8,
++	.sta_ofs = 0x8,
++};
 +
-+  # cat /sys/fs/resctrl/info/kernel_mode
-+  inherit_user
-+  [global_enable_per_cpu:ctrl=assign;mon=inherit;group=ctrl1/]
++#define GATE_AUD0(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud0_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
 +
-+``ctrl=assign`` uses ctrl1's allocation.
++#define GATE_AUD1(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud1_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
 +
-+``mon=inherit`` uses the monitoring of the user task.
++#define GATE_AUD2(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud2_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
 +
-+With ``mon=inherit`` the group is shown and written as ``<CTRL_MON>/``, so
-+``ctrl1/`` selects the control group.
++static const struct mtk_gate aud_clks[] = {
++	GATE_AUD0(CLK_AUD_AFE, "aud_afe", "audio_sel", 2),
++	GATE_AUD0(CLK_AUD_22M, "aud_22m", "aud_engen1_sel", 8),
++	GATE_AUD0(CLK_AUD_24M, "aud_24m", "aud_engen2_sel", 9),
++	GATE_AUD0(CLK_AUD_APLL2_TUNER, "aud_apll2_tuner", "aud_engen2_sel", 18),
++	GATE_AUD0(CLK_AUD_APLL_TUNER, "aud_apll_tuner", "aud_engen1_sel", 19),
++	GATE_AUD0(CLK_AUD_TDM, "aud_tdm", "aud_1_sel", 20),
++	GATE_AUD0(CLK_AUD_ADC, "aud_adc", "audio_sel", 24),
++	GATE_AUD0(CLK_AUD_DAC, "aud_dac", "audio_sel", 25),
++	GATE_AUD0(CLK_AUD_DAC_PREDIS, "aud_dac_predis", "audio_sel", 26),
++	GATE_AUD0(CLK_AUD_TML, "aud_tml", "audio_sel", 27),
++	GATE_AUD0(CLK_AUD_NLE, "aud_nle", "audio_sel", 28),
++	GATE_AUD1(CLK_AUD_GENERAL3_ASRC, "aud_general3_asrc", "audio_sel", 11),
++	GATE_AUD1(CLK_AUD_CONNSYS_I2S_ASRC, "aud_connsys_i2s_asrc", "audio_sel", 12),
++	GATE_AUD1(CLK_AUD_GENERAL1_ASRC, "aud_general1_asrc", "audio_sel", 13),
++	GATE_AUD1(CLK_AUD_GENERAL2_ASRC, "aud_general2_asrc", "audio_sel", 14),
++	GATE_AUD1(CLK_AUD_DAC_HIRES, "aud_dac_hires", "audio_h_sel", 15),
++	GATE_AUD1(CLK_AUD_ADC_HIRES, "aud_adc_hires", "audio_h_sel", 16),
++	GATE_AUD1(CLK_AUD_ADC_HIRES_TML, "aud_adc_hires_tml", "audio_h_sel", 17),
++	GATE_AUD1(CLK_AUD_ADDA6_ADC, "aud_adda6_adc", "audio_sel", 20),
++	GATE_AUD1(CLK_AUD_ADDA6_ADC_HIRES, "aud_adda6_adc_hires", "audio_h_sel", 21),
++	GATE_AUD1(CLK_AUD_ADDA7_ADC, "aud_adda7_adc", "audio_sel", 22),
++	GATE_AUD1(CLK_AUD_ADDA7_ADC_HIRES, "aud_adda7_adc_hires", "audio_h_sel", 23),
++	GATE_AUD1(CLK_AUD_3RD_DAC, "aud_3rd_dac", "audio_sel", 28),
++	GATE_AUD1(CLK_AUD_3RD_DAC_PREDIS, "aud_3rd_dac_predis", "audio_sel", 29),
++	GATE_AUD1(CLK_AUD_3RD_DAC_TML, "aud_3rd_dac_tml", "audio_sel", 30),
++	GATE_AUD1(CLK_AUD_3RD_DAC_HIRES, "aud_3rd_dac_hires", "audio_h_sel", 31),
++	GATE_AUD2(CLK_AUD_I2S5_B, "aud_i2s5_b", "audio_sel", 0),
++	GATE_AUD2(CLK_AUD_I2S6_B, "aud_i2s6_b", "audio_sel", 1),
++	GATE_AUD2(CLK_AUD_I2S7_B, "aud_i2s7_b", "audio_sel", 2),
++	GATE_AUD2(CLK_AUD_I2S8_B, "aud_i2s8_b", "audio_sel", 3),
++	GATE_AUD2(CLK_AUD_I2S9_B, "aud_i2s9_b", "audio_sel", 4),
++	GATE_AUD2(CLK_AUD_ETDM_IN0_B, "aud_etdm_in0_b", "audio_sel", 5),
++	GATE_AUD2(CLK_AUD_ETDM_OUT0_B, "aud_etdm_out0_b", "audio_sel", 6),
++	GATE_AUD2(CLK_AUD_I2S1_B, "aud_i2s1_b", "audio_sel", 7),
++	GATE_AUD2(CLK_AUD_I2S2_B, "aud_i2s2_b", "audio_sel", 8),
++	GATE_AUD2(CLK_AUD_I2S3_B, "aud_i2s3_b", "audio_sel", 9),
++	GATE_AUD2(CLK_AUD_I2S4_B, "aud_i2s4_b", "audio_sel", 10),
++	GATE_AUD2(CLK_AUD_ETDM_IN1_B, "aud_etdm_in1_b", "audio_sel", 23),
++	GATE_AUD2(CLK_AUD_ETDM_OUT1_B, "aud_etdm_out1_b", "audio_sel", 24),
++};
 +
-+When the mode is active:
++static const struct mtk_clk_desc aud_desc = {
++	.clks = aud_clks,
++	.num_clks = ARRAY_SIZE(aud_clks),
++	.populate_children = true,
++};
 +
-+- ``ctrl1/kmode_cpus`` and ``ctrl1/kmode_cpus_list`` become visible.
-+- All currently online CPUs are added initially.
-+- CPUs that come online later are added automatically.
++static const struct of_device_id of_match_clk_mt6983_aud[] = {
++	{ .compatible = "mediatek,mt6983-audsys", .data = &aud_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_aud);
 +
-+c. Narrow the CPU scope to 0-3
-+::
++static struct platform_driver clk_mt6983_aud_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6983-aud",
++		.of_match_table = of_match_clk_mt6983_aud,
++	},
++};
++module_platform_driver(clk_mt6983_aud_drv);
 +
-+  # echo 0-3 > /sys/fs/resctrl/ctrl1/kmode_cpus_list
-+  # cat /sys/fs/resctrl/ctrl1/kmode_cpus
-+  f
-+  # cat /sys/fs/resctrl/ctrl1/kmode_cpus_list
-+  0-3
++MODULE_DESCRIPTION("MediaTek MT6983 audio clocks driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c b/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c
+new file mode 100644
+index 000000000000..fa9a98017760
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c
+@@ -0,0 +1,82 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2020 MediaTek Inc.
++ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++ */
 +
-+The write replaces the CPU mask:
++#include <dt-bindings/clock/mediatek,mt6983-imp-iic-wrap.h>
++#include <linux/clk-provider.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
 +
-+- The mode is enabled on CPUs added to the mask.
-+- The mode is disabled on CPUs removed from the mask.
-+- Offline CPUs in the mask are rejected.
-+- An empty mask disables the mode on all currently online CPUs, but later
-+  hotplug CPUs are still added automatically.
++#include "clk-gate.h"
++#include "clk-mtk.h"
 +
-+d. Create a monitor group and activate the mode on the monitor group.
-+::
++static const struct mtk_gate_regs imp_cg_regs = {
++	.set_ofs = 0xe08,
++	.clr_ofs = 0xe04,
++	.sta_ofs = 0xe00,
++};
 +
-+  # mkdir /sys/fs/resctrl/ctrl1/mon_groups/mon1
-+  # echo "global_enable_per_cpu:mon=assign;group=ctrl1/mon1/" > \
-+        /sys/fs/resctrl/info/kernel_mode
++#define GATE_IMP(_id, _name, _parent, _shift)			\
++	GATE_MTK_FLAGS(_id, _name, _parent, &imp_cg_regs, _shift,	\
++		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 +
-+  # cat /sys/fs/resctrl/info/kernel_mode
-+  inherit_user
-+  [global_enable_per_cpu:ctrl=assign;mon=assign;group=ctrl1/mon1/]
++static const struct mtk_gate imp0_clks[] = {
++	GATE_IMP(CLK_IMPC_I2C10, "imp_i2c10", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPC_I2C11, "imp_i2c11", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPC_I2C12, "imp_i2c12", "i2c_sel", 2),
++	GATE_IMP(CLK_IMPC_I2C13, "imp_i2c13", "i2c_sel", 3),
++};
 +
-+``ctrl=`` is not written, so it keeps the active ``ctrl=assign``. A monitor
-+group requires ``mon=assign``, so ``mon=`` is changed from ``inherit`` to
-+``assign``. Kernel work uses ctrl1's allocation (``ctrl=assign``) and mon1's
-+monitoring (``mon=assign``). The group is shown as ``<CTRL_MON>/<MON>/``.
++static const struct mtk_clk_desc imp0_desc = {
++	.clks = imp0_clks,
++	.num_clks = ARRAY_SIZE(imp0_clks),
++};
 +
-+Moving the mode to another group:
++static const struct mtk_gate imp1_clks[] = {
++	GATE_IMP(CLK_IMPS_I2C1, "imp_i2c1", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPS_I2C2, "imp_i2c2", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPS_I2C3, "imp_i2c3", "i2c_sel", 2),
++	GATE_IMP(CLK_IMPS_I2C4, "imp_i2c4", "i2c_sel", 3),
++	GATE_IMP(CLK_IMPS_I2C7, "imp_i2c7", "i2c_sel", 4),
++	GATE_IMP(CLK_IMPS_I2C8, "imp_i2c8", "i2c_sel", 5),
++	GATE_IMP(CLK_IMPS_I2C9, "imp_i2c9", "i2c_sel", 6),
++};
 +
-+- Resets the CPU scope to all currently online CPUs.
-+- Hides ``kmode_cpus`` and ``kmode_cpus_list`` on the previous group.
-+- Shows them under ``ctrl1/mon_groups/mon1/``.
++static const struct mtk_clk_desc imp1_desc = {
++	.clks = imp1_clks,
++	.num_clks = ARRAY_SIZE(imp1_clks),
++};
 +
-+e. A configuration that is not valid for the active group is rejected
-+::
++static const struct mtk_gate imp2_clks[] = {
++	GATE_IMP(CLK_IMPW_I2C0, "imp_i2c0", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPW_I2C5, "imp_i2c5", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPW_I2C6, "imp_i2c6", "i2c_sel", 2),
++};
 +
-+  # echo "global_enable_per_cpu:mon=inherit" > /sys/fs/resctrl/info/kernel_mode
-+  bash: echo: write error: Invalid argument
-+  # cat /sys/fs/resctrl/info/last_cmd_status
-+  A monitor group requires mon=assign parameter
++static const struct mtk_clk_desc imp2_desc = {
++	.clks = imp2_clks,
++	.num_clks = ARRAY_SIZE(imp2_clks),
++};
 +
-+``group=`` is not written, so the active group mon1 is kept and it requires
-+``mon=assign``. The active configuration is unchanged. Likewise, a write that
-+would leave both ``ctrl=`` and ``mon=`` as ``inherit`` is rejected.
++static const struct of_device_id of_match_clk_mt6983_imp_iic_wrap[] = {
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-c", .data = &imp0_desc },
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-s", .data = &imp1_desc },
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-w", .data = &imp2_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_imp_iic_wrap);
 +
-+f. Return to inherit_user
-+::
++static struct platform_driver clk_mt6983_imp_iic_wrap_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6983-imp-iic-wrap",
++		.of_match_table = of_match_clk_mt6983_imp_iic_wrap,
++	},
++};
++module_platform_driver(clk_mt6983_imp_iic_wrap_drv);
 +
-+  # echo "inherit_user" > /sys/fs/resctrl/info/kernel_mode
-+  # cat /sys/fs/resctrl/info/kernel_mode
-+  [inherit_user]
-+  global_enable_per_cpu:ctrl=assign;mon=assign;group=//
++MODULE_DESCRIPTION("MediaTek MT6983 imp_iic_wrap clocks driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/mediatek/clk-mt6983-ufs.c b/drivers/clk/mediatek/clk-mt6983-ufs.c
+new file mode 100644
+index 000000000000..7efd15f0bf45
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-ufs.c
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2020 MediaTek Inc.
++ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++ */
 +
-+Writing ``inherit_user`` clears the active kernel mode and hides ``kmode_cpus``
-+and ``kmode_cpus_list`` because no group is backing the kernel mode.
++#include <dt-bindings/reset/mediatek,mt6983-ufscfg.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
 +
- Examples on working with mbm_assign_mode
- ========================================
- 
++#include "clk-mtk.h"
++#include "reset.h"
++
++/* Writing a 1 asserts a reset at UFSCFG_RST_SET, deasserts it at +0x4 */
++#define UFSCFG_RST_SET		0x44
++
++static u16 ufscfg_rst_ofs[] = { UFSCFG_RST_SET };
++
++static u16 ufsao_rst_idx_map[] = {
++	[MT6983_UFSAO_RST_UNIPRO] = 1,
++};
++
++static u16 ufspdn_rst_idx_map[] = {
++	[MT6983_UFSPDN_RST_CRYPTO] = 0,
++	[MT6983_UFSPDN_RST_UFSHCI] = 1,
++};
++
++static const struct mtk_clk_rst_desc ufsao_rst_desc = {
++	.version = MTK_RST_SET_CLR,
++	.rst_bank_ofs = ufscfg_rst_ofs,
++	.rst_bank_nr = ARRAY_SIZE(ufscfg_rst_ofs),
++	.rst_idx_map = ufsao_rst_idx_map,
++	.rst_idx_map_nr = ARRAY_SIZE(ufsao_rst_idx_map),
++};
++
++static const struct mtk_clk_rst_desc ufspdn_rst_desc = {
++	.version = MTK_RST_SET_CLR,
++	.rst_bank_ofs = ufscfg_rst_ofs,
++	.rst_bank_nr = ARRAY_SIZE(ufscfg_rst_ofs),
++	.rst_idx_map = ufspdn_rst_idx_map,
++	.rst_idx_map_nr = ARRAY_SIZE(ufspdn_rst_idx_map),
++};
++
++static const struct mtk_clk_desc ufsao_desc = {
++	.rst_desc = &ufsao_rst_desc,
++};
++
++static const struct mtk_clk_desc ufspdn_desc = {
++	.rst_desc = &ufspdn_rst_desc,
++};
++
++static const struct of_device_id of_match_clk_mt6983_ufs[] = {
++	{ .compatible = "mediatek,mt6983-ufscfg-ao", .data = &ufsao_desc },
++	{ .compatible = "mediatek,mt6983-ufscfg-pdn", .data = &ufspdn_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_ufs);
++
++static struct platform_driver clk_mt6983_ufs_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6983-ufs",
++		.of_match_table = of_match_clk_mt6983_ufs,
++	},
++};
++module_platform_driver(clk_mt6983_ufs_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6983 UFS configuration resets driver");
++MODULE_LICENSE("GPL");
+
 -- 
-2.43.0
+2.56.1
+
 
 
