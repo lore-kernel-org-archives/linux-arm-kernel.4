@@ -2,104 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF7BE606A69C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:05:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CCE606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 16:06:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DQWPw5Y/;
-	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=VKhrNsYC;
-	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=NomhCay7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vKTg1y1i;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=I3oNsEYz;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=GcsRPV5K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sAocjYrzFAJONp+ZuM9Dmnk99z60baa3PY28K2Sm5HU=; b=DQWPw5Y/gmWocdbT+b4jmifeb4
-	w9B8NIybvpwjC7lx8sMnL6MrMNP7SsKcyALM7Yu/gximr1DSLClnB2DNHOfIMlujku7+tIm/QuKho
-	jGyn9JHZn5gjIhhUXNaTUbfcn98XXKrlmj5CIlsCGGsup8dmIceOwbdBAXFjYyoKh+BqfE2696VfJ
-	oFY3LPH5yr1v/7wt/7Ub69M8X/FNc/jDJjlrsEYT6u3XkHOia8rPFuTq98ls3axPrCoOUgWqxOZ3R
-	6agnWUeggEGTlMBqLdRix8l6+vEEAwJ8q7xIYcyDgvUXEC0AiYAH7aRfzOFjy4UaHNUEtJvq+tMtO
-	n4qWDTdQ==;
+	bh=EBLKleper8/PlFCL/p3oaJalrOkmhvQ71TvI6kHGMy4=; b=vKTg1y1i4hMGsqLkBTtWnqnl6r
+	yQpVfJsHjTLAG439l0jhQAKBd4IEYK101YuN2mM9zTFDyvi1lfcpRy53SVoPcLKTqKi0JUwOxBCCZ
+	8o0Czf6XEsLk2ZfsRhhQuTT+s9M/6HoCWbNOZNMWQBvOOnycgDCLC8MStIsrlOKgUbaUyo2Zni5zX
+	rZfVzQqM3lsOmUMZfoCBizKCT6/+1aSN8WNVwTTxVzauRS8opGumIbgoNcMammcOO6DVgOddLszVn
+	w8KFULpm39uSjrcbhi9NKDeDOYBj6f2GwNlbb4TJopf1PtBb5+EGyUybZeiD+dlleuUQ5F3PLtdgU
+	dMGH2t0g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrVn-0000000EIoS-0Jx7;
-	Wed, 16 Dec 2026 16:05:51 +0000
-Received: from mx0a-0002e601.pphosted.com ([148.163.150.75])
+	id 1xdrWH-0000000EIzj-05Z9;
+	Wed, 16 Dec 2026 16:06:21 +0000
+Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrVh-0000000EImK-1kcU
+	id 1xdrWD-0000000EIyj-3znL
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 16:05:49 +0000
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BGFoYca2723661;
-	Wed, 16 Dec 2026 10:04:33 -0600
+	Wed, 16 Dec 2026 16:06:19 +0000
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFoWJ33918003;
+	Wed, 16 Dec 2026 10:05:13 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=sAocjYrzFAJON
-	p+ZuM9Dmnk99z60baa3PY28K2Sm5HU=; b=VKhrNsYCyuMfZsKD6oRHGd/8KN7It
-	7g+gHWY8LLnTMssLTL5jU6frm4S9s/BCG2IjUlmOBI1sfrE93d1NgUF0gDQlcZpM
-	3UUZ/Xb2SQIiOFIrefoTok9BUReAGF+7K+AHrb0i8u+hlkKychV/sKjRlIocHMzr
-	VFSAgsp1n9c1zl5LD7oCWts1hHD4jxF0XhPcZmh9Q8lzzsElUcmpZHmy8+GSdxPM
-	lmWGVUV+a8m4x2vLz3dtF3JlW/DAlzuQaza14gp4hOOTJO15aTrufOqD/MXHDybE
-	8sbcIUE8JHVwAxFfl+8lS/DjVd1absTyct+jxDxUNyIJAcjwb3SHFLPPQ==
-Received: from sj2pr03cu001.outbound.protection.outlook.com (mail-westusazon11012007.outbound.protection.outlook.com [52.101.43.7])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jkgq3cm5s-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=EBLKleper8/PlFCL/p3oaJalrOkmhvQ71TvI6kHGM
+	y4=; b=I3oNsEYz50rZRStQVv57AF+BfULdQpYocUAFhgILFWP0krii731rfGVPf
+	Yzv44pETPbJ5JiN4Bj+K26lcOYmI2fkKt6B2xDxc3/m6X+1aYJW+pkd75cxMLgzG
+	zBw6PMnfV1ugUrzlAr5/8tncDAauRIQU/K9s2kiYGsa+4GgEWN1BiqvCS28IgkJS
+	7uDVtdJk2gzAtH7FyRh2m03UeV1sQITRIYgHmOrHUC5zkgU9EIXyRZYdCPn6AubL
+	HQSC69GTbZN3XAWiFSbjrYvFurGOFOa4WWAoLyBpDZ6kaN8A3K+0sAY+c8/y/cPy
+	ouM1KnH+z18fMysbNnQVOrL2KGTcw==
+Received: from byapr05cu005.outbound.protection.outlook.com (mail-westusazon11010024.outbound.protection.outlook.com [52.101.85.24])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jkqwpj5us-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:04:33 -0600 (CST)
+	Wed, 16 Dec 2026 10:05:13 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=d/9PJN/s2Itt2qt1n6CcbGadCw/nrMe46AHdUqx+a8at/1THnOZs//G7/zPTe5x4t2RzO+32iQeOoiFrj8Sk7zlosIVXmI+7Pz3mL7epaqhRrDyVS4HUzfDx9Q/azH/HGCvaYoa3vRkKnD+V0jNo4Ks/P1skqxXY4tICQnm9GIlm/WlbHutynZjaGCLXfaX0+0MqHx+dvUjmweTvYHM29Ixfj2/nWvnSs8t2DzejPI7A0TPpb6w0dXqhiM+s4vTYXvD8JwCFylDIBmT0k+/mYUnH9XqSmDXF/UTkY5QNmjyrwtaCZ5nS9BnaPxvdralLz9cugHpW5EH8hgU3MDyxiQ==
+ b=jK4xrGJqHFi+n+4y+FJAUUBATW7n7gAudjSo8cHvfTzc3JFfL6fui4ZwJlacYLkSkXg4WPkeNtH6IP9zCvO57tHFcSrUN3+fsb9inWHn481C8OHntSswapKrY1PvuPvPpnrrZLN4C3tTeuqKLKF1i+p0N+qt/hfhWXmZrpFlq0sq0Ztv70AeoDoRddGcXs2ZZUNko/SRJ4LNQ3v+mNECFsQYTOLUrn9U6/MG5rrurVfVRTDbWh0nZcSSlCUfKwa5yAcrlN4Z6feheXz93lDIJbRm14C1S8zayWiXBKvi3CLcz3Va05iS7keYRvR2SUb+Ko4VVQaMsGjkIz5jR4mgWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sAocjYrzFAJONp+ZuM9Dmnk99z60baa3PY28K2Sm5HU=;
- b=aCf/NoR6uFnSNcB3aASqYSuzU+LVXjXT/i8VnMYbQb9e9bw4bCTe5kDE7lmmHREgQ6wLEHi/A190210rkdOTUQeBJEfyYnHfnpOMCq1CimVizkPkYG8deHqcjO1CLk9H6561aNjfzaVCSMVY4iZ93PquZjDx3vwcjyn3D0ppf8CxJ6ULNRoItafew4HqXv5iESekU+O36x4ea2hPqbCSBB0UH5e140zz30lnu5j7T42DE6E0FSBNwRQIZujBpKetPgnftiVIypZZtrbbu9dQoYc5NLo8K2s0EaFSrSx6ECW+5tir4k532xuXx/vqffTKS3cIhOhCAB5bP9s2z3BrOw==
+ bh=EBLKleper8/PlFCL/p3oaJalrOkmhvQ71TvI6kHGMy4=;
+ b=hT7Lz/+Ar/Kd0U7Uh5Xic6tMHC9dC+I7SGgkA/xQpdxvD09tPbMwLj4oDR+ioeMoGPRsk1+7EjTaI5UbQFVnSydPHsKXazOTEFRs+YyAJvbXKQoe5sOJfDEHzDYyzVhWR4EwAWbFxiISFeUubFajxfv+q3w8SnJiIGYGhhFnffqWsSyF2+YsJJixieghO3j2Dpk+AFMFLR9S3p0VcZOIFtnNTgwZ5kcqa1aqC2dKBi3X9UBXUwHeCUqy4DDGFNeb4Fxp1xZSI7DVXYyqBRH2nECUfM8TrotpqxRJB5RoXaoTo39qDp1ZfQjn1eAYcPM0qbthApx4DqlT+8y2fs51Cw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=nvidia.com smtp.mailfrom=ti.com; dmarc=pass
+ 198.47.21.195) smtp.rcpttodomain=nvidia.com smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
  (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sAocjYrzFAJONp+ZuM9Dmnk99z60baa3PY28K2Sm5HU=;
- b=NomhCay7Pi/l8sKER9o7nBr3XNsjvQFXf7447V/rY71DVnrYqzvgaW0Gs1ddWaAG+ZsTh0zcQUd1hy9nBv1UVFhvtFFEPKLlWZaE31m6vpETmxmZITJ93To6OAtHvAM9d7J8EKG1VmFRkkb1Kjxd133mlziNliz2U1+vxjamM+Q=
-Received: from CH5PR05CA0009.namprd05.prod.outlook.com (2603:10b6:610:1f0::15)
- by CO1PR10MB4563.namprd10.prod.outlook.com (2603:10b6:303:92::6) with
+ bh=EBLKleper8/PlFCL/p3oaJalrOkmhvQ71TvI6kHGMy4=;
+ b=GcsRPV5K/RQSml5VzBaKPUmGsCz6QnHh9z7HQR6aqaAbno20GO3sPrsLpp6PP2pH4HUOZIxDJUwgDZjYrNDotugFeA6Ovnzuz46c8sIeuyMQbn/NBlr/bR6OKvw5POztdkOQrNwC9HNbm0fSng/2XLt/of7pgrH+gMolMOmiOZM=
+Received: from CYXP220CA0012.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:ee::6) by
+ DS0PR10MB998081.namprd10.prod.outlook.com (2603:10b6:8:426::20) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 16:04:31 +0000
-Received: from DS2PEPF0000710A.namprd05.prod.outlook.com
- (2603:10b6:610:1f0:cafe::9e) by CH5PR05CA0009.outlook.office365.com
- (2603:10b6:610:1f0::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Wed, 16
- Dec 2026 16:04:31 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 16:05:06 +0000
+Received: from MWH0EPF000D8952.namprd05.prod.outlook.com
+ (2603:10b6:930:ee:cafe::a2) by CYXP220CA0012.outlook.office365.com
+ (2603:10b6:930:ee::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 16:05:06 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- DS2PEPF0000710A.mail.protection.outlook.com (10.167.23.73) with Microsoft
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ MWH0EPF000D8952.mail.protection.outlook.com (10.167.249.218) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 16:04:30 +0000
-Received: from DLEE203.ent.ti.com (157.170.170.78) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 16:05:04 +0000
+Received: from DFLE201.ent.ti.com (10.64.6.59) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
- 2026 10:03:48 -0600
-Received: from DLEE202.ent.ti.com (157.170.170.77) by DLEE203.ent.ti.com
- (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 10:03:59 -0600
+Received: from DFLE201.ent.ti.com (10.64.6.59) by DFLE201.ent.ti.com
+ (10.64.6.59) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
- 2026 10:03:48 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE202.ent.ti.com
- (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 10:03:59 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE201.ent.ti.com
+ (10.64.6.59) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 16 Dec 2026 10:03:48 -0600
-Received: from fllv0122.itg.ti.com (fllv0122.itg.ti.com [10.247.120.72])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BGG3mGs3865278;
-	Wed, 16 Dec 2026 10:03:48 -0600
+ Transport; Wed, 16 Dec 2026 10:03:59 -0600
+Received: from lelv0854.itg.ti.com (lelv0854.itg.ti.com [10.181.64.140])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BGG3xEa584965;
+	Wed, 16 Dec 2026 10:03:59 -0600
 Received: from localhost (meghana.dhcp.ti.com [172.24.231.93] (may be forged))
-	by fllv0122.itg.ti.com (8.14.7/8.14.7) with ESMTP id 6BGG3lnK010509;
-	Wed, 16 Dec 2026 10:03:47 -0600
+	by lelv0854.itg.ti.com (8.14.7/8.14.7) with ESMTP id 6BGG3wfK007981;
+	Wed, 16 Dec 2026 10:03:58 -0600
 From: Meghana Malladi <m-malladi@ti.com>
 To: <icheng@nvidia.com>, <marco.crivellari@suse.com>,
         <kees+treewide@kernel.org>, <laixiangwu@cmss.chinamobile.com>,
@@ -113,69 +114,69 @@ CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, <srk@ti.com>,
         Vignesh Raghavendra
 	<vigneshr@ti.com>
-Subject: [PATCH net-next v11 0/3] Add Frame Preemption MAC Merge support for ICSSG
-Date: Wed, 16 Dec 2026 21:33:39 +0530
-Message-ID: <20261216160344.166468-1-m-malladi@ti.com>
+Subject: [PATCH net-next v11 3/3] net: ti: icssg-prueth: Add ethtool ops for Frame Preemption MAC Merge
+Date: Wed, 16 Dec 2026 21:33:42 +0530
+Message-ID: <20261216160344.166468-4-m-malladi@ti.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216160344.166468-1-m-malladi@ti.com>
+References: <20261216160344.166468-1-m-malladi@ti.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF0000710A:EE_|CO1PR10MB4563:EE_
-X-MS-Office365-Filtering-Correlation-Id: 780e07a5-5272-45ec-0fb2-08df5b8e44ee
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D8952:EE_|DS0PR10MB998081:EE_
+X-MS-Office365-Filtering-Correlation-Id: 58c7f48f-9b2f-4805-ce04-08df5b8e593a
 X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|7416014|82310400026|36860700016|1800799024|56012099006|6133799003|921020|18002099003|261021121427099003|261021123027099003|261102123227099003|261022105027099003|261009223027099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: TuhDHallewWQr6ntFK2xJhh5ZzkbXgHyhZ6Au1st/5M6SbJvP36VVmbGq+2iVgu8Z8zyRAvNNOfHGYIZGG3CloYlTm43UpshMm+5Bv/6P6qT3qJknNnBhxhAcm03FEFnIZKByLAknCihJv2piqoRUZO25pU0GIXwwgh4D5IXQPNLexXH4EoYet1AG5VI0ZNqD5q5x093tTmno5Uu6CPe6OekfzL08N0wRmA3hhNlK1VazTVLMevjr8Z67I4EDrzrWaLTLnv6Y5LxHiv6e6Ek4K57K0Cp616ZwpliF/0axFD4afWlqAwfbhsqg90pQrigLhT+uUNzKn22maBHGwFDDxgbEDwifcIwucmrkN36ICSDU2SA617uiw3cc+/N8XH6BfivyAy/NvsHlQMNfnQykApztg0YWzTwVQHPhPF5cIb4iV5PjNtrfaJvziPpScaWVuaMeVynrtpaBeT6xT78Hmdm0vYZ5E82631rS0yFUDfhim524m4+ADZ4aag/idza/gSyAPP+NhKrLDSqpCsptVUN5uTSOcflTqefqtGZIJdokqSJ5bnX2VPrHfRhl4Rs9DtGrhRfCvRMUSU26buPAHmqngqxeRmfkTI0Ic10ZEXL2QyGZVq1UAviS77ZsTpGi1NBWGq+TpX9iY1YHItZ1sd4hFArmej2ED7RfzjN7i/CQBwLz5FtP7OQH5WAbUbFJZjM18BbI794LOIVKwQMBQ==
-X-Forefront-Antispam-Report: CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(7416014)(82310400026)(36860700016)(1800799024)(56012099006)(6133799003)(921020)(18002099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022105027099003)(261009223027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|7416014|23010399003|1800799024|36860700016|376014|18002099003|22082099003|921020|10067099003|261021123027099003|261102130727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261022075727099003|261028144727099003|261022105027099003|261009223027099003|6133799003|56012099006;
+X-Microsoft-Antispam-Message-Info: eLNcRT/giGAwrbYG3UrBiHfCqQaembPBw3QcL9QAs8acvR0LKfE7YhNmqj+ErzyUTTrRDuLV2lp8J0XnKj4sYQ37o8xiKabr2V2CZ3+V1XQik7IGHVX7dXD9Qccju6+S0NlOJ7qqn0DoPeFbJDkn2/hgfQnTI0ew+4lC8pLcEoxLVyPmZCbFL0LkJFkHbIZ5X/BvZkSDRLCdv+KqIm8ll9Ij6kWzAd/oF4JuCF4uaJr8aQFAoAronz6DHhA7hXJvpYdR7CgCzF4bpO7zkxEYHs7O9kC7kWdMTnHEzWml2m9mh9sLhVmape7CI1icaAzVDjCK7OFWFivqndG7HwRxkMiIN9N6j084ZSWomClJO0O52RNAJZwb49GlGt5l0XNXQQYsGWoES823zOWAB9HckSi+6izPd5ouiWMbBklFqIKu2SKln997q89Q8nqy5FRP7cYXf0DYMGNoMTMLoLBxrA6KwH4WKmhVR024O5kZ+SDo6s589VyHlR81z9bBFX40qZs4IIjMpFa8CrZCUWUe6eBvwi3WUummbBGqUafxfnSKepWULefpwz1ahtxU4e/RfQqrT+fzOMQNLfHDS8shlbVVXYjhLTMYyyBPfFCupDpEngKOLbPkYTjwmdQCDF7SfZSgHr7nm6wJ7heE28Icub8olU9stb1jBEJA/RLqfjEvA7FAyoAiyo8sTKcIm7qqvJuU3ERPFhoxR3JVVuy4c1LcT/LAI3oj9wbBc4Mgqs3vwfsZWRhYsN/jALjqRQJV
+X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(7416014)(23010399003)(1800799024)(36860700016)(376014)(18002099003)(22082099003)(921020)(10067099003)(261021123027099003)(261102130727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261022075727099003)(261028144727099003)(261022105027099003)(261009223027099003)(6133799003)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: I5fLZ2Pg5gCJNWpacYYgP0ycscuWnpX51GCmJ/vtDDjr564wDtf/UQC2J5KxyI9bbVJ/TSIPkekN05tSjbbqiH1yUOujSOpzHRw8/O0YMgnHBbyYEn/EJARYEL50jP826pn2c6x32Q+lJYCn4gvfc5NMCJHe23iahY5MR1Z7+xB90ysXDe0wDhEr32Z6E8LCy8DK+voP5KXgKRoabJL9DC/YQpDyG2gEqPLl50KoG6pLMWrJbUuYtdOCFRePny1uzcsyBfeZNaZQ7HYRAybejbomwg93RtR/YngiZ0DxknO+mbcnOxDpFcjPwEIuJuH+ypotD11h0ZO4thH6zTQG5+ttYJWWlHxOp+gLU6vTJR2keO2eLw6vDGx8Gv59PzpeO3K7oWyVI4/jly8bQ1KywQZi+lTTl04XCf9qZP/QIANk9sk8gu0G3UzYBKn/xCI4
-X-Exchange-RoutingPolicyChecked: PVj3/itDDGrieHE1Z8PY3Su8slOCS/kkpOtD/3OCFVCnJV47GecuU4makY3fyHmQo+psVYpqD8Vla54CtHHItiyMiDRh93a00tfizkviEVXTw0xWL1MFvE2kBK1U7yJ4oj5e0E0ztZYcMB8xpo8WN2Vsn6G2QbpqXNe+D+CND+zdengEKF2o/WWXMiw5HMqDMJA5Ybdt18IuUuvn5opUMrHkultRo7gwLfVBBs8pri+cOhRKLU52chgygaPo7WH5ue68a9gsLQ4GiY2DL9KBs7x31/ubAAgDUki4BIqON6az1UfR76xbyEvO/m4zrZlQvoytxKBFPvs0h3ceugTLkA==
+X-MS-Exchange-AntiSpam-MessageData-0: xYCeWpPNmoOGS6nVF/Qo2K5/Lm3Q9OXQCrA5QlT9LcUOvgjo8oY62PcLKBpQMDMe0aNgd/CC4qHPjC/sO7nOy31Hi0cAZeP6Z2Ct31QmlwdDB9Fm7v0Ify6SgxkgIfgZ32nVWN2sZwnAus0zTIMkHPAD4S+ev69LRVIM917DtBp+uTMpeniMBD66bkrA+GeVTr5TccsufcaThPPcBn6243yaDSbo58LAX2qMatMcOvX1PPK2mceYYtt4gWF9SKiYkw8+7ggY0giP3DORXpKKkA92eFxY25T+JBwhIdSbgzZRogwtn9n24YQtwgEJshYTWF1yrHVw/BOCSyVlWR9cIewcbm0L6SNw/WdEGt9sfhJ+vuBnRhlr/xlmgD5XFr7qpa8/7H5qOYHV/KFnVcF8PcewR97/1AqM73+kDDSAmVmYZrqKX9uiro9BGQY9pabE
+X-Exchange-RoutingPolicyChecked: b3MhKW0SvMop0k4DkFlfj8aD2y1OmWt8qqoJkkDtPkyXX9n9pC/gSXvXnanPJ0VnqQ4FVQ68nmq3zXX9Y4bgNPgxpB8bRGkY1v3GdfXjR+MTNs+fX8yPiJeU8FW0KrIC8jXuTQYoiF7mk+J4KU3XRbsau/OGUtCzS1jopDwTCLbaNIj5Z1WQg7q2G4lvrqSkUVzNBl32Uj/0VccpZOm1Yu055cIaJNvnk7hNU/ZgG7jICj+tpQQ6KpxcYyoyWn3xyhDHUxw9GXGiw1xFcZSChh0xtVQii+CJkyzpMTqylYgPja6e9A0fREnCUu/E8lkECS1/YhDP9mE0LaxfJRYUrg==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:04:30.8803
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:05:04.9024
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 780e07a5-5272-45ec-0fb2-08df5b8e44ee
+X-MS-Exchange-CrossTenant-Network-Message-Id: 58c7f48f-9b2f-4805-ce04-08df5b8e593a
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF0000710A.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000D8952.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR10MB4563
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfXybwl1fkVKJs3
- b6XUnHkvRe8JLW1ccc6qqwejt1x0RuZaMYDXog0nwqei/V5yQPTUGeXGtRLfjABwaSrnBTkdT88
- nxtJu28MABRo3gouZzpdYG4zF2o4MP6RCd9/uPXfUC9C/QZqklPpT+wBLDGSWJ8IWdUeAXMuQvK
- 8rL5k3UOXhzrD/YQckkWJ60pqc1pu6TDQwZh8hInifdXr/dz5MK5zMSzYACC8rdkJ5IUrjMkQ9m
- ir40OzZvEndBvBAq61E0qG6oQqMQsbSDWptkV+u+pqacfss0N40gXyRJwc/FsXw9heI3nElroOj
- jHmxoB/KdcFHXTqg106/TWVdxLq4oAzP/d4KPn3btqfoG3o2Q3bApLD74PEfDzJqGY8E7xzE4pN
- c4m3ph4o1WTIM4I6aABNVtfw0GdGj+cMW5y1SzrA/jjQRms7Ayvx9OJsus6o610aq97SgC2IGTP
- P3wTi7a6AFqEJrTMziw==
-X-Proofpoint-ORIG-GUID: eN1bVkKubXZTMJWArLIebp5ni7MW06tB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX+shIeThEQPzA
- j/P3IfcMQetsTrtghHVrHi9+GCsrt/lZB4oL+gMw78eBvj6qqeVgzMsYvfXJjPmd1dOd0DAP3jA
- b0zcQZzuoRVv1tvBw1jBiT4EkPY+2Nk=
-X-Authority-Analysis: v=2.4 cv=eLaGH3p1 c=1 sm=1 tr=0 ts=6b22b691 cx=c_pps
- a=Qv0FdJiMAyQkWbHkl99ofg==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=taLDd7a_hP9WKsMzeGRc:22 a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8
- a=9nC8oKGwbi5CdhWvbosA:9
-X-Proofpoint-GUID: eN1bVkKubXZTMJWArLIebp5ni7MW06tB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB998081
+X-Proofpoint-GUID: H02pXufCbYKAiDwPMI3RnMNUDww2UYzI
+X-Authority-Analysis: v=2.4 cv=aKtlOr9m c=1 sm=1 tr=0 ts=6b22b6b9 cx=c_pps
+ a=N6jWaT6qAb3kxWP2Z7atcw==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22
+ a=sozttTNsAAAA:8 a=RMQGRBja2PwdEXXW-34A:9
+X-Proofpoint-ORIG-GUID: H02pXufCbYKAiDwPMI3RnMNUDww2UYzI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX6K7nUKvDfW4H
+ FUktKLxhUhbHuJIcSKIMFIcHC6fDLYGh5150dpu3f7yI53nRwA6wBZhNPmmO2eOYmyR0d4cv5Sz
+ hgws7k2YTWZG2OR1mzsu+fsSg3mME1nPAvscY6o2cGqhc9gnREzdFxVFOjTxawpbIsNAPd4Qqtd
+ 47mF2coTtVWi7gBG/kcJ8TaJiYNJltud86cKNNpQaNZNlqljcBylx/TtVPUs0PpsDs7PtCazZf7
+ 8C4GU9uMIJzvDeu/hwXk9B3rz49+KPzuDFHy0coIOxpOSW6ckX2r+aR6fvHgseBL370ViDNqozO
+ Ht+4HoEU7wPrbD7Oe5sA1KBUwrtNTMUtcTCw8FNtnm9AeE5vaBubIoMLTwnlRUeVMVcIFdXW/hg
+ DxUirhcLG697fHZKiMN//3o0kBCslPqEzQqxHFSQ38/0o0I2MpC1x8EQ7p85RTWQZWdEBKBn2AS
+ 90pKE/F3WMPUdKGnSAA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfXycrTdKky/MH+
+ 4kbmeaRXhc0bs/zboFdFk5jv+Dd/QfnMQyfsAhTfDfZSTQWWHz3ueQn17u97SZaxiHa0238Ha9Q
+ P+UgZ+IMJ7yaBi41xCTSKM88PabNICk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 suspectscore=0 clxscore=1011
- impostorscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0 adultscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ malwarescore=0 clxscore=1011 phishscore=0 spamscore=0 suspectscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160063
+ definitions=main-2612160064
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_080547_356276_2867FC41 
-X-CRM114-Status: UNSURE (   8.64  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261216_080618_261224_B8EF5F15 
+X-CRM114-Status: GOOD (  14.88  )
 X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -187,69 +188,447 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds IEEE 802.3br Frame Preemption (FPE) / MAC Merge support                                                                                                               
-to the ICSSG Ethernet driver, including firmware configuration, ethtool
-get/set_mm and get_mm_stats ops, and MQPRIO preemptible traffic class                                                                                                                  
-offload.
+Adds .get_mm(), .set_mm() and .get_mm_stats() to the icssg ethtool ops,
+along with new PA stats registers for the preemption counters. Also
+moves the stat table sizes to ARRAY_SIZE() so the counts stay in sync
+with the tables automatically.
 
-v11 adds a preparatory phylink migration patch (patch 1) and
-addresses all v10 review comments from the sashiko automated review.
-                                                                                                                                                                                         
-Changes in v11:                        
-- New patch 1: migrate SR2 from phylib to phylink. This removes                                                                                                                      
-  phydev->lock from all FPE code paths, which was the root cause of                                                                                                                  
-  the NULL-pointer hazard in ndo_setup_tc/set_mm teardown, the lock                                                                                                                  
-  ordering violation in the firmware restart path, and the concern                                                                                                                   
-  about holding phydev->lock during the 384 ms verify handshake.                                                                                                                     
-- [Patch 2] Fix fpe_active not cleared before firmware restart;                                                                                                                      
-  rebooted firmware now correctly receives PREMPT_TX_ENABLE.                                                                                                                         
-- [Patch 2] Eliminate spurious PREMPT_TX_DISABLE on every link-up for                                                                                                                
-  non-FPE users.                                                                                                                                                                     
-- [Patch 2] Initialize fpe_lock in SR1 driver via icssg_qos_init/exit.                                                                                                               
-- [Patch 3] Guard against re-arming when FPE already active to prevent                                                                                                               
-  verify timeout tearing down working FPE.                                                                                                                                           
-- [Patch 3] Clear PRE_EMPTION_ACTIVE_TX before non-verify enable arm                                                                                                                 
-  to prevent false-positive activation from a stale register.                                                                                                                        
-- [Patch 3] Fix verify_status: timeout reports FAILED; link-down with                                                                                                                
-  verify configured reports INITIAL; status reset to VERIFYING at arm.                                                                                                               
-- [Patch 3] Fix emac_get_rmon_stats() to return early for PMAC src                                                                                                                   
-  (ICSSG has eMAC-only MIIG counters).                                                                                                                                               
-- [Patch 3] Remove phydev->lock from emac_set_mm().                                                                                                                                  
-- [Patch 3] Various style/hygiene fixes flagged by checkpatch.
+emac_set_mm() assigns the user-supplied configuration to driver state
+and then delegates all hardware programming to icssg_config_ietfpe().
+fpe_enabled is kept as the administrative state and is not cleared on
+failure; fpe_active and verify_status carry the operational result so
+that get_mm() reports them accurately per the ethtool MM uAPI contract.
 
-v10: https://lore.kernel.org/all/20261202191238.2221903-1-m-malladi@ti.com/#t
+tx_min_frag_size is validated using ethtool_mm_frag_size_min_to_add(),
+consistent with other MM drivers, since the firmware requires the
+fragment size including FCS to be a multiple of 64 bytes.
 
-Meghana Malladi (3):
-  net: ti: icssg-prueth: Migrate from phylib to phylink
-  net: ti: icssg-prueth: Add Frame Preemption MAC Merge support
-  net: ti: icssg-prueth: Add ethtool ops for Frame Preemption MAC Merge
+emac_get_mm_stats() uses a u64-returning accessor to avoid truncating
+the PA stats accumulators through the existing int-returning helper.
 
- drivers/net/ethernet/ti/Kconfig               |   2 +-
- drivers/net/ethernet/ti/Makefile              |   3 +-
- drivers/net/ethernet/ti/icssg/icssg_config.c  |   2 +
- drivers/net/ethernet/ti/icssg/icssg_config.h  |   9 -
- drivers/net/ethernet/ti/icssg/icssg_ethtool.c | 147 ++++++-
- drivers/net/ethernet/ti/icssg/icssg_prueth.c  | 277 ++++++++------
- drivers/net/ethernet/ti/icssg/icssg_prueth.h  |  17 +-
- .../net/ethernet/ti/icssg/icssg_prueth_sr1.c  |   4 +
- drivers/net/ethernet/ti/icssg/icssg_qos.c     | 360 ++++++++++++++++++
- drivers/net/ethernet/ti/icssg/icssg_qos.h     |  70 ++++
- drivers/net/ethernet/ti/icssg/icssg_stats.c   |  16 +
- drivers/net/ethernet/ti/icssg/icssg_stats.h   |  86 +++--
- .../net/ethernet/ti/icssg/icssg_switch_map.h  |   9 +-
- 13 files changed, 831 insertions(+), 171 deletions(-)
- create mode 100644 drivers/net/ethernet/ti/icssg/icssg_qos.c
- create mode 100644 drivers/net/ethernet/ti/icssg/icssg_qos.h
+icssg_stats.h is made self-contained by directly including linux/ethtool.h,
+linux/stddef.h, and icssg_switch_map.h, which it uses but previously
+relied on icssg_prueth.h to pull in transitively.
 
+Co-developed-by: MD Danish Anwar <danishanwar@ti.com>
+Signed-off-by: MD Danish Anwar <danishanwar@ti.com>
+Signed-off-by: Meghana Malladi <m-malladi@ti.com>
+---
 
-base-commit: e88a6476165f448f65b13e6a849fe1ff71779c40
+Changelog from v10 (v11-v10):
+- Remove pyddev->lock from emac_set_mm(); prerequisite phylink patch
+  (patch 1) makes it unnecessary.                                                                                                                                                    
+- Add disable-before-re-enable guard in emac_set_mm(): when FPE is
+  already active and tx_enabled, disable first so the firmware                                                                                                                       
+  processes a clean enable with the updated settings.                                                                                                                                
+- Add comment in emac_set_mm() explaining that add_frag_size from                                                                                                                    
+  ethtool_mm_frag_size_min_to_add() is used for input validation only;                                                                                                               
+  PRE_EMPTION_ADD_FRAG_SIZE_LOCAL expects a byte count including FCS.                                                                                                                
+- Fix emac_get_rmon_stats(): return early for ETHTOOL_MAC_STATS_SRC_PMAC                                                                                                             
+  since ICSSG tracks eMAC-side MIIG counters only.                                                                                                                                   
+- Remove spurious empty if(err) block.                                                                                                                                               
+- Remove stale commit message paragraph describing a change already                                                                                                                  
+  made in the parent patch.          
+- Fix line lengths and double blank line in icssg_qos.h.
+
+ drivers/net/ethernet/ti/icssg/icssg_ethtool.c | 147 +++++++++++++++++-
+ drivers/net/ethernet/ti/icssg/icssg_prueth.h  |  12 +-
+ drivers/net/ethernet/ti/icssg/icssg_stats.c   |  16 ++
+ drivers/net/ethernet/ti/icssg/icssg_stats.h   |  86 +++++-----
+ .../net/ethernet/ti/icssg/icssg_switch_map.h  |   5 +
+ 5 files changed, 223 insertions(+), 43 deletions(-)
+
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_ethtool.c b/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
+index b715af21d23ac..beb5f0e823587 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
++++ b/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
+@@ -74,7 +74,8 @@ static int emac_get_sset_count(struct net_device *ndev, int stringset)
+ 		if (emac->prueth->pa_stats)
+ 			return ICSSG_NUM_ETHTOOL_STATS;
+ 		else
+-			return ICSSG_NUM_ETHTOOL_STATS - ICSSG_NUM_PA_STATS;
++			return ICSSG_NUM_ETHTOOL_STATS -
++			       (ICSSG_NUM_PA_STATS - ICSSG_NUM_PA_STANDARD_STATS);
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+@@ -93,7 +94,8 @@ static void emac_get_strings(struct net_device *ndev, u32 stringset, u8 *data)
+ 				ethtool_puts(&p, icssg_all_miig_stats[i].name);
+ 		if (emac->prueth->pa_stats)
+ 			for (i = 0; i < ARRAY_SIZE(icssg_all_pa_stats); i++)
+-				ethtool_puts(&p, icssg_all_pa_stats[i].name);
++				if (!icssg_all_pa_stats[i].standard_stats)
++					ethtool_puts(&p, icssg_all_pa_stats[i].name);
+ 		break;
+ 	default:
+ 		break;
+@@ -114,7 +116,8 @@ static void emac_get_ethtool_stats(struct net_device *ndev,
+ 
+ 	if (emac->prueth->pa_stats)
+ 		for (i = 0; i < ARRAY_SIZE(icssg_all_pa_stats); i++)
+-			*(data++) = emac->pa_stats[i];
++			if (!icssg_all_pa_stats[i].standard_stats)
++				*(data++) = emac->pa_stats[i];
+ }
+ 
+ static int emac_get_ts_info(struct net_device *ndev,
+@@ -189,6 +192,13 @@ static void emac_get_rmon_stats(struct net_device *ndev,
+ {
+ 	struct prueth_emac *emac = netdev_priv(ndev);
+ 
++	/* ICSSG has a single set of MIIG counters (eMAC side only).
++	 * pMAC RMON counters are not separately tracked, so leave
++	 * stats at zero for PMAC requests.
++	 */
++	if (rmon_stats->src == ETHTOOL_MAC_STATS_SRC_PMAC)
++		return;
++
+ 	*ranges = emac_rmon_ranges;
+ 
+ 	rmon_stats->undersize_pkts = emac_get_stat_by_name(emac, "rx_bucket1_frames") -
+@@ -294,6 +304,134 @@ static int emac_set_per_queue_coalesce(struct net_device *ndev, u32 queue,
+ 	return 0;
+ }
+ 
++static int emac_get_mm(struct net_device *ndev, struct ethtool_mm_state *state)
++{
++	struct prueth_emac *emac = netdev_priv(ndev);
++	struct prueth_qos_iet *iet = &emac->qos.iet;
++	enum icssg_ietfpe_verify_states verify_status;
++
++	if (emac->is_sr1)
++		return -EOPNOTSUPP;
++
++	mutex_lock(&iet->fpe_lock);
++	state->tx_enabled = iet->fpe_enabled;
++	state->tx_min_frag_size = iet->tx_min_frag_size;
++	state->verify_enabled = iet->mac_verify_configure;
++	state->verify_time = iet->verify_time_ms;
++	state->tx_active = iet->fpe_active;
++	verify_status = iet->verify_status;
++	mutex_unlock(&iet->fpe_lock);
++
++	state->rx_min_frag_size = ETH_ZLEN;
++	state->pmac_enabled = true;
++
++	switch (verify_status) {
++	case ICSSG_IETFPE_STATE_DISABLED:
++		state->verify_status = ETHTOOL_MM_VERIFY_STATUS_DISABLED;
++		break;
++	case ICSSG_IETFPE_STATE_INITIAL:
++		state->verify_status = ETHTOOL_MM_VERIFY_STATUS_INITIAL;
++		break;
++	case ICSSG_IETFPE_STATE_VERIFYING:
++		state->verify_status = ETHTOOL_MM_VERIFY_STATUS_VERIFYING;
++		break;
++	case ICSSG_IETFPE_STATE_SUCCEEDED:
++		state->verify_status = ETHTOOL_MM_VERIFY_STATUS_SUCCEEDED;
++		break;
++	case ICSSG_IETFPE_STATE_FAILED:
++		state->verify_status = ETHTOOL_MM_VERIFY_STATUS_FAILED;
++		break;
++	default:
++		state->verify_status = ETHTOOL_MM_VERIFY_STATUS_UNKNOWN;
++		break;
++	}
++
++	/* 802.3-2018 clause 30.14.1.6, says that the aMACMergeVerifyTime
++	 * variable has a range between 1 and 128 ms inclusive. Limit to that.
++	 */
++	state->max_verify_time = ETHTOOL_MM_MAX_VERIFY_TIME_MS;
++
++	return 0;
++}
++
++static int emac_set_mm(struct net_device *ndev, struct ethtool_mm_cfg *cfg,
++		       struct netlink_ext_ack *extack)
++{
++	struct prueth_emac *emac = netdev_priv(ndev);
++	struct prueth_qos_iet *iet = &emac->qos.iet;
++	u32 add_frag_size;
++	int err;
++
++	if (emac->is_sr1)
++		return -EOPNOTSUPP;
++
++	if (!cfg->pmac_enabled) {
++		NL_SET_ERR_MSG_MOD(extack, "preemptible MAC is always enabled");
++		return -EOPNOTSUPP;
++	}
++
++	/*
++	 * ethtool_mm_frag_size_min_to_add() validates that tx_min_frag_size
++	 * is one of the four IEEE 802.3 valid values (60, 124, 188, 252 bytes).
++	 * The firmware DRAM register PRE_EMPTION_ADD_FRAG_SIZE_LOCAL expects a
++	 * byte count including FCS, not the 0..3 addFragSize encoding, so
++	 * add_frag_size is used here only for input validation and not stored.
++	 */
++	err = ethtool_mm_frag_size_min_to_add(cfg->tx_min_frag_size,
++					      &add_frag_size, extack);
++	if (err)
++		return err;
++
++	mutex_lock(&iet->fpe_lock);
++	iet->verify_time_ms = cfg->verify_time;
++	iet->tx_min_frag_size = cfg->tx_min_frag_size;
++	iet->fpe_enabled = cfg->tx_enabled;
++	iet->mac_verify_configure = cfg->verify_enabled;
++	/* If FPE is active and being re-enabled, disable first so the firmware
++	 * processes a clean enable with the updated settings. Without this, a
++	 * repeated PREMPT_TX_ENABLE may be ignored and the verify handshake
++	 * would time out, tearing down working FPE.
++	 */
++	if (iet->fpe_active && cfg->tx_enabled)
++		icssg_config_ietfpe(ndev, false);
++	err = icssg_config_ietfpe(ndev, cfg->tx_enabled);
++	mutex_unlock(&iet->fpe_lock);
++
++	return err;
++}
++
++static void emac_get_mm_stats(struct net_device *ndev,
++			      struct ethtool_mm_stats *s)
++{
++	struct prueth_emac *emac = netdev_priv(ndev);
++
++	if (emac->is_sr1)
++		return;
++
++	if (!emac->prueth->pa_stats)
++		return;
++
++	emac_update_hardware_stats(emac);
++
++	/* Hold stats_lock to prevent icssg_stats_work_handler from updating
++	 * pa_stats[] between reads, which could yield a torn u64 value on
++	 * 32-bit architectures.
++	 */
++	spin_lock(&emac->prueth->stats_lock);
++	/* MACMergeHoldCount stats is not tracked by the firmware */
++	s->MACMergeFrameAssOkCount =
++		emac_get_pa_stat_u64_by_name(emac, "FW_PREEMPT_ASSEMBLY_OK");
++	s->MACMergeFrameAssErrorCount =
++		emac_get_pa_stat_u64_by_name(emac, "FW_PREEMPT_ASSEMBLY_ERR");
++	s->MACMergeFragCountRx =
++		emac_get_pa_stat_u64_by_name(emac, "FW_PREEMPT_FRAG_CNT_RX");
++	s->MACMergeFragCountTx =
++		emac_get_pa_stat_u64_by_name(emac, "FW_PREEMPT_FRAG_CNT_TX");
++	s->MACMergeFrameSmdErrorCount =
++		emac_get_pa_stat_u64_by_name(emac, "FW_PREEMPT_BAD_FRAG");
++	spin_unlock(&emac->prueth->stats_lock);
++}
++
+ const struct ethtool_ops icssg_ethtool_ops = {
+ 	.get_drvinfo = emac_get_drvinfo,
+ 	.get_msglevel = emac_get_msglevel,
+@@ -317,5 +455,8 @@ const struct ethtool_ops icssg_ethtool_ops = {
+ 	.set_eee = emac_set_eee,
+ 	.nway_reset = emac_nway_reset,
+ 	.get_rmon_stats = emac_get_rmon_stats,
++	.get_mm = emac_get_mm,
++	.set_mm = emac_set_mm,
++	.get_mm_stats = emac_get_mm_stats,
+ };
+ EXPORT_SYMBOL_GPL(icssg_ethtool_ops);
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth.h b/drivers/net/ethernet/ti/icssg/icssg_prueth.h
+index ac9a35c26dfc9..0113f2a18d44d 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_prueth.h
++++ b/drivers/net/ethernet/ti/icssg/icssg_prueth.h
+@@ -46,6 +46,7 @@
+ #include "icss_iep.h"
+ #include "icssg_switch_map.h"
+ #include "icssg_qos.h"
++#include "icssg_stats.h"
+ 
+ #define PRUETH_MAX_MTU          (2000 - ETH_HLEN - ETH_FCS_LEN)
+ #define PRUETH_MIN_PKT_SIZE     (VLAN_ETH_ZLEN)
+@@ -59,12 +60,16 @@
+ 
+ #define ICSSG_MAX_RFLOWS	8	/* per slice */
+ 
+-#define ICSSG_NUM_PA_STATS	32
+-#define ICSSG_NUM_MIIG_STATS	60
++#define ICSSG_NUM_PA_STATS	ARRAY_SIZE(icssg_all_pa_stats)
++#define ICSSG_NUM_MIIG_STATS	ARRAY_SIZE(icssg_all_miig_stats)
+ /* Number of ICSSG related stats */
+ #define ICSSG_NUM_STATS (ICSSG_NUM_MIIG_STATS + ICSSG_NUM_PA_STATS)
++/* MIIG stats with standard uAPI equivalents (excluded from ethtool -S) */
+ #define ICSSG_NUM_STANDARD_STATS 31
+-#define ICSSG_NUM_ETHTOOL_STATS (ICSSG_NUM_STATS - ICSSG_NUM_STANDARD_STATS)
++/* PA stats with standard uAPI equivalents, exposed via get_mm_stats only */
++#define ICSSG_NUM_PA_STANDARD_STATS 5
++#define ICSSG_NUM_ETHTOOL_STATS (ICSSG_NUM_STATS - ICSSG_NUM_STANDARD_STATS - \
++				 ICSSG_NUM_PA_STANDARD_STATS)
+ 
+ #define IEP_DEFAULT_CYCLE_TIME_NS	1000000	/* 1 ms */
+ 
+@@ -464,6 +469,7 @@ int emac_fdb_flow_id_updated(struct prueth_emac *emac);
+ void icssg_stats_work_handler(struct work_struct *work);
+ void emac_update_hardware_stats(struct prueth_emac *emac);
+ int emac_get_stat_by_name(struct prueth_emac *emac, char *stat_name);
++u64 emac_get_pa_stat_u64_by_name(struct prueth_emac *emac, char *stat_name);
+ 
+ /* Common functions */
+ void prueth_cleanup_rx_chns(struct prueth_emac *emac,
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_stats.c b/drivers/net/ethernet/ti/icssg/icssg_stats.c
+index 7d6d6692d8192..7c912cd162676 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_stats.c
++++ b/drivers/net/ethernet/ti/icssg/icssg_stats.c
+@@ -93,3 +93,19 @@ int emac_get_stat_by_name(struct prueth_emac *emac, char *stat_name)
+ 	netdev_err(emac->ndev, "Invalid stats %s\n", stat_name);
+ 	return -EINVAL;
+ }
++
++u64 emac_get_pa_stat_u64_by_name(struct prueth_emac *emac, char *stat_name)
++{
++	int i;
++
++	if (!emac->prueth->pa_stats)
++		return 0;
++
++	for (i = 0; i < ARRAY_SIZE(icssg_all_pa_stats); i++) {
++		if (!strcmp(icssg_all_pa_stats[i].name, stat_name))
++			return emac->pa_stats[i];
++	}
++
++	netdev_err(emac->ndev, "Invalid PA stats %s\n", stat_name);
++	return 0;
++}
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_stats.h b/drivers/net/ethernet/ti/icssg/icssg_stats.h
+index 5ec0b38e0c67d..4e73ee04cb1cd 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_stats.h
++++ b/drivers/net/ethernet/ti/icssg/icssg_stats.h
+@@ -8,7 +8,9 @@
+ #ifndef __NET_TI_ICSSG_STATS_H
+ #define __NET_TI_ICSSG_STATS_H
+ 
+-#include "icssg_prueth.h"
++#include <linux/ethtool.h>
++#include <linux/stddef.h>
++#include "icssg_switch_map.h"
+ 
+ #define STATS_TIME_LIMIT_1G_MS    25000    /* 25 seconds @ 1G */
+ 
+@@ -155,50 +157,60 @@ static const struct icssg_miig_stats icssg_all_miig_stats[] = {
+ 	ICSSG_MIIG_STATS(tx_bytes, true),
+ };
+ 
+-#define ICSSG_PA_STATS(field)	\
+-{				\
+-	#field,			\
+-	field,			\
++#define ICSSG_PA_STATS(field, std)	\
++{					\
++	#field,				\
++	field,				\
++	std,				\
+ }
+ 
+ struct icssg_pa_stats {
+ 	char name[ETH_GSTRING_LEN];
+ 	u32 offset;
++	bool standard_stats;
+ };
+ 
+ static const struct icssg_pa_stats icssg_all_pa_stats[] = {
+-	ICSSG_PA_STATS(FW_RTU_PKT_DROP),
+-	ICSSG_PA_STATS(FW_Q0_OVERFLOW),
+-	ICSSG_PA_STATS(FW_Q1_OVERFLOW),
+-	ICSSG_PA_STATS(FW_Q2_OVERFLOW),
+-	ICSSG_PA_STATS(FW_Q3_OVERFLOW),
+-	ICSSG_PA_STATS(FW_Q4_OVERFLOW),
+-	ICSSG_PA_STATS(FW_Q5_OVERFLOW),
+-	ICSSG_PA_STATS(FW_Q6_OVERFLOW),
+-	ICSSG_PA_STATS(FW_Q7_OVERFLOW),
+-	ICSSG_PA_STATS(FW_DROPPED_PKT),
+-	ICSSG_PA_STATS(FW_RX_ERROR),
+-	ICSSG_PA_STATS(FW_RX_DS_INVALID),
+-	ICSSG_PA_STATS(FW_TX_DROPPED_PACKET),
+-	ICSSG_PA_STATS(FW_TX_TS_DROPPED_PACKET),
+-	ICSSG_PA_STATS(FW_INF_PORT_DISABLED),
+-	ICSSG_PA_STATS(FW_INF_SAV),
+-	ICSSG_PA_STATS(FW_INF_SA_DL),
+-	ICSSG_PA_STATS(FW_INF_PORT_BLOCKED),
+-	ICSSG_PA_STATS(FW_INF_DROP_TAGGED),
+-	ICSSG_PA_STATS(FW_INF_DROP_PRIOTAGGED),
+-	ICSSG_PA_STATS(FW_INF_DROP_NOTAG),
+-	ICSSG_PA_STATS(FW_INF_DROP_NOTMEMBER),
+-	ICSSG_PA_STATS(FW_RX_EOF_SHORT_FRMERR),
+-	ICSSG_PA_STATS(FW_RX_B0_DROP_EARLY_EOF),
+-	ICSSG_PA_STATS(FW_TX_JUMBO_FRM_CUTOFF),
+-	ICSSG_PA_STATS(FW_RX_EXP_FRAG_Q_DROP),
+-	ICSSG_PA_STATS(FW_RX_FIFO_OVERRUN),
+-	ICSSG_PA_STATS(FW_CUT_THR_PKT),
+-	ICSSG_PA_STATS(FW_HOST_RX_PKT_CNT),
+-	ICSSG_PA_STATS(FW_HOST_TX_PKT_CNT),
+-	ICSSG_PA_STATS(FW_HOST_EGRESS_Q_PRE_OVERFLOW),
+-	ICSSG_PA_STATS(FW_HOST_EGRESS_Q_EXP_OVERFLOW),
++	ICSSG_PA_STATS(FW_RTU_PKT_DROP, false),
++	ICSSG_PA_STATS(FW_Q0_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_Q1_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_Q2_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_Q3_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_Q4_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_Q5_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_Q6_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_Q7_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_DROPPED_PKT, false),
++	ICSSG_PA_STATS(FW_RX_ERROR, false),
++	ICSSG_PA_STATS(FW_RX_DS_INVALID, false),
++	ICSSG_PA_STATS(FW_TX_DROPPED_PACKET, false),
++	ICSSG_PA_STATS(FW_TX_TS_DROPPED_PACKET, false),
++	ICSSG_PA_STATS(FW_INF_PORT_DISABLED, false),
++	ICSSG_PA_STATS(FW_INF_SAV, false),
++	ICSSG_PA_STATS(FW_INF_SA_DL, false),
++	ICSSG_PA_STATS(FW_INF_PORT_BLOCKED, false),
++	ICSSG_PA_STATS(FW_INF_DROP_TAGGED, false),
++	ICSSG_PA_STATS(FW_INF_DROP_PRIOTAGGED, false),
++	ICSSG_PA_STATS(FW_INF_DROP_NOTAG, false),
++	ICSSG_PA_STATS(FW_INF_DROP_NOTMEMBER, false),
++	/* MAC Merge counters: exposed via .get_mm_stats standard uAPI,
++	 * not duplicated in the private ethtool -S table.
++	 */
++	ICSSG_PA_STATS(FW_PREEMPT_BAD_FRAG, true),
++	ICSSG_PA_STATS(FW_PREEMPT_ASSEMBLY_ERR, true),
++	ICSSG_PA_STATS(FW_PREEMPT_FRAG_CNT_TX, true),
++	ICSSG_PA_STATS(FW_PREEMPT_ASSEMBLY_OK, true),
++	ICSSG_PA_STATS(FW_PREEMPT_FRAG_CNT_RX, true),
++	ICSSG_PA_STATS(FW_RX_EOF_SHORT_FRMERR, false),
++	ICSSG_PA_STATS(FW_RX_B0_DROP_EARLY_EOF, false),
++	ICSSG_PA_STATS(FW_TX_JUMBO_FRM_CUTOFF, false),
++	ICSSG_PA_STATS(FW_RX_EXP_FRAG_Q_DROP, false),
++	ICSSG_PA_STATS(FW_RX_FIFO_OVERRUN, false),
++	ICSSG_PA_STATS(FW_CUT_THR_PKT, false),
++	ICSSG_PA_STATS(FW_HOST_RX_PKT_CNT, false),
++	ICSSG_PA_STATS(FW_HOST_TX_PKT_CNT, false),
++	ICSSG_PA_STATS(FW_HOST_EGRESS_Q_PRE_OVERFLOW, false),
++	ICSSG_PA_STATS(FW_HOST_EGRESS_Q_EXP_OVERFLOW, false),
+ };
+ 
+ #endif /* __NET_TI_ICSSG_STATS_H */
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_switch_map.h b/drivers/net/ethernet/ti/icssg/icssg_switch_map.h
+index cd78142783149..6b43ee36ff573 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_switch_map.h
++++ b/drivers/net/ethernet/ti/icssg/icssg_switch_map.h
+@@ -256,6 +256,11 @@
+ #define FW_INF_DROP_PRIOTAGGED		0x0148
+ #define FW_INF_DROP_NOTAG		0x0150
+ #define FW_INF_DROP_NOTMEMBER		0x0158
++#define FW_PREEMPT_BAD_FRAG		0x0160
++#define FW_PREEMPT_ASSEMBLY_ERR		0x0168
++#define FW_PREEMPT_FRAG_CNT_TX		0x0170
++#define FW_PREEMPT_ASSEMBLY_OK		0x0178
++#define FW_PREEMPT_FRAG_CNT_RX		0x0180
+ #define FW_RX_EOF_SHORT_FRMERR		0x0188
+ #define FW_RX_B0_DROP_EARLY_EOF		0x0190
+ #define FW_TX_JUMBO_FRM_CUTOFF		0x0198
 -- 
 2.43.0
 
