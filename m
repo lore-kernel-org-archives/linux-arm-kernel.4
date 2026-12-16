@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4623D606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14648606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yzo0Yxot;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7iBKCRI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SlZ7xWnC;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uGlC0/IN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=QeOWK4vIPcwlHBemX5voBMiMiWl5E3HikMGiCq9Ndxk=; b=yzo0YxotJxSdIM7xpYx9YH+W4b
-	ARbt+6HM4sQTH+q8Bblob++nF5oJM7V33SWu7ov+t6Zu5yFQG1cs4tyHI/H/C4sASV1vLgBLPfjCJ
-	BN0Ds2ZPNLH8foFo0b496WJVsLAC/csghCxInnClmXu2Q/xxSYb60Gb1JlZjZpYQklwYXcYYaKEer
-	bYSv2z//VcuwNWsI2yaE7hR8P6YrEeAB8DL8oWunvgaEhMHPAZ0JCJYD5EnmGC3yX/sBYh1OC/c+9
-	QowP+SZ44w4mQIqNuLZcPq4V1QHcPQmXbzkXS7fNsDV0jTK5UhoezvvlxmRkDP6CGPkfDheQcKmDa
-	u7Lwj8Jg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kQCZxZZtO64lLfyFCXXBPJZfcDkUx+EdoL3x3RlKTNs=; b=SlZ7xWnCeL7uQZ
+	Sh2vyikPUYikM+BHd377KCQwxP15K7+DbXtlDzKpsMEv6tDmlQ+7gGNkJ0xE3rmhV8ARffwQZQD5n
+	3OqZBlVO5KW/zsNb5WjtTsY9qFKZ3rP6kftdK5hhIq7HDjA7c4ELa+Vh7WZarm8/nNsFG3K/MJa/S
+	T6byvO79a8GRV4qA1hYWuWsN8ACxWk0274udt91AE4szP5S37xXmp7op2TAsspyELkUtUz5pQW9rx
+	8WzqqZI2k6meNr74jwf70ZUfPXlnAfYJcMMaFABOBSgGQwXrpcIQSFM4pEdN/vMCSF9L9uPhLZXrs
+	3YEuDPdayI+ob5Zs0LTw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfhA-0000000CFt8-3piv;
-	Wed, 16 Dec 2026 03:28:48 +0000
-Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+	id 1xdfhG-0000000CFud-00js;
+	Wed, 16 Dec 2026 03:28:54 +0000
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfh7-0000000CFsk-2RCB
+	id 1xdfhD-0000000CFtQ-2HNx
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 03:28:46 +0000
-Received: by mail-pf1-x42a.google.com with SMTP id d2e1a72fcca58-8b2f59de176so990494b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 19:28:45 -0800 (PST)
+	Wed, 16 Dec 2026 03:28:52 +0000
+Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so752706a91.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 19:28:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797391725; x=1797996525; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QeOWK4vIPcwlHBemX5voBMiMiWl5E3HikMGiCq9Ndxk=;
-        b=y7iBKCRIA7I5vhFCmT7TyXDZRKPp7LB4tEG+L0sXcjezts8QvGWHP8Kv2CVZ9NdHeG
-         5zaCV68SQnRpp14tA+iSzD4jMJTR3MN6hOnDlCkJ690grklDdjiqNmFWJVQ3K4ysG+bT
-         Qg/MWal/Te6zQkpMTYGQg8U8f/GxHF/0JTkDKefh1wQY1ZwHaK2wK2iN0OplLV5AQv/+
-         9oJiK2tWxLDmBmukbf5uGbXTqG8ADigwtnKc9PVy6bgoFl77IJpF/36Nu1CAWHp52baZ
-         uW4thI8sx+dwx7OaeqL2WIz/wkCf7uKWguBPrQSRW2GD2utGmzuHmWp3P8a0AsJ3jAtY
-         i66Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797391725; x=1797996525;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797391731; x=1797996531; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QeOWK4vIPcwlHBemX5voBMiMiWl5E3HikMGiCq9Ndxk=;
-        b=Uo9UsmRj6rFm5qwHBuv9jUFDs0wyIC6OV0ZTpKwOasttYdhAgn6xU2RcfyJiQpM+/M
-         S3ny5oPc6ADDPNyLqhN/vN3GLEHgQLNc7arW9zzlUS9ugINCpp3nCN5DGAY4xOO5JGwk
-         wAwkxNu7Oa14kZObVgkBPjhLm9RA/v5zEzknCHDvb8dh4CkZ39eaIMj66a+shsa7J60W
-         3Z7VAAXP6alVGa7J7GSB8wJL5GOK+ZPYTCR5QkTPFNxn+4O3W7cmneNrOcx/x263WQjb
-         UYm4Sr0NNJSJbgHjcfDiIWkWbhkalUS4N/WqL7Kx5VMmZpn8H0dCaS4bgVu23soXLmV5
-         z6Ew==
-X-Forwarded-Encrypted: i=1; AL+hErFxkTfqN4JqKRzisuQfxLPtrUqXctEnIm+eN5TfMFaG4sfCEw8j7Kmzqn97uvxah/bClxVXuQ0rPtmE2IgqK8Ho@lists.infradead.org
-X-Gm-Message-State: AB4q+uFDALbDIGRiqTZGUY6S5gMmB8Eafzs23mAhuYhbDpzMTKCGkVVZ
-	bls4IPR5PRUBrALy0Y4hXC18aUNyoKBCZsV9T3HeN0j5sgeS2lT+9a8E
-X-Gm-Gg: AZFdTZc+SB1vT/smyBiS1C8L4SvoIuxVf7EQCVUILBz2dV7biUBOpuekPt79aLgiQvl
-	r9Ux2cB5/j9k9DSiGMUNVY6aF0teuIvdKs1I4adoqtwl0M5gir4KBec/yv90nw3/aMr03+pKGl7
-	zSFX3xsto0bwzfYxPoUfH9pMpx/IIffFMF5mbhBe1Q0ZZyZn3hl1Wr6OWFxUJmaNZeOpJ5vSrqU
-	ejn9sv3wfh+H+RrhIQfjsMon8iVkAlRWI8F6HHB6i/fKgjl7lX2vSBHyqgbQZLaCsJqV6locvTa
-	XzyYuQh91m0zCSof8hGVd6awN0x2VYbOeycX6pPcDbgm6Us/XNp3OAhst9gX83oUFTPff3Zh7Hp
-	8CVlvdmNR+MZTwgxfQuvUTOJhcb1W37F8E7jAgU05oXfJTg8cfoSOJ5T9zlc9JY20S5wOx0FSj5
-	RJUQvBMF+zSrqkbOzNtECP90QTQjKv0byTGE+opB7Ir8Uy698pN4SAMCePedgfN5EXyV8bgDf6X
-	u3XDy7i40wPUyB31e7aAn9I4Lv78nT3B8WEmqd70jDt6PUSXWBJueZLlC8hAzKwnF10AhA612+m
-	8537eE1hW2Z5ta67k+GTqXs6/CUWaV7Koh2QE9Uiss/fLuQKUknGt3Mk0KRrAsH/bUTW
-X-Received: by 2002:a05:6a00:194b:b0:8e3:beab:f56e with SMTP id d2e1a72fcca58-8f0a3fc80f8mr752314b3a.37.1797391724600;
-        Tue, 15 Dec 2026 19:28:44 -0800 (PST)
+        bh=kQCZxZZtO64lLfyFCXXBPJZfcDkUx+EdoL3x3RlKTNs=;
+        b=uGlC0/INkism5gr83SpxSo0Fl6nN3WDCwGFDQ6gGUiFehqjmPcgFAeNIdZh+Ynu8WO
+         RpaDk8goRCG7s8J30D+nMhF5k6Jz7Kq0olHjJIwftO2hRfPAh91pWn8V+Ie9/gDQX48X
+         Gih/hO3t0Z6kEvdoNRnWUmJoY25rcEo/YArakmmj3KimFmfJx1EX2SXgv8xLmp7RR81n
+         u92mY/CmDcMtt27OukDvDK2q49iogokjkP7Uxev5wD12LolzwJg/NyRxSsUUzGfLaFPt
+         MRi+bBLyR0sqN6jCQlHhH+ZVnR3hU2JEexFdsQDlhfktOH95wg5TWVpLCWb/jzgfXo5Z
+         8Zzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797391731; x=1797996531;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kQCZxZZtO64lLfyFCXXBPJZfcDkUx+EdoL3x3RlKTNs=;
+        b=aCKWWbJinrizyJbELABqXh3IQY6FtQ8AgpPQBZFwuzQVsDKs/i/Z8A7Rl5smcHukwp
+         s96002qNcIgqaVm8/b90yKHmTo1u/dg96G6r9s4bfFzH/auznAkoHPVRV9bllCbniI79
+         wLypaUohU/9uWWbNFvfWayfKpuoyNP0KW4OJeDGhsEUawmjgWz4X+dtUQZ1MjeJ/BJgd
+         sSifC4YHpHGsCfLolL0+tecfxjOCtXYUo8i8tZknKZeHpcLvV/piD3wO5wPdc33AIyIj
+         Hb6kiq0+oE9jvGlbtqoUZb75x08319wJyQwcAsXPsp9iAYtBnk2xpAyIb5VPTrOya+/A
+         Kk9Q==
+X-Forwarded-Encrypted: i=1; AL+hErHXpOaQOvc3rggxBlLZr51qYgQ5zcPFUB+yPwV9+cVieKIOMJkZp9X/8Ivux6TYFEUmDO0aKFPR9T7pO7n3xvq9@lists.infradead.org
+X-Gm-Message-State: AB4q+uHg3T4gP251/33KAmqB4xVNCznMnPZGdKK2bc+QncugLvJPmYiO
+	SyFUl1jycx+w994ExMd/8CbORDvAfN1ZAcXhTYutRMoqnhrcKJS+fB0b
+X-Gm-Gg: AZFdTZeWOWa152X57yg7UTMdR8CYVmBX2bmhD+43UkfgiNMZMcfyEg6cHIj0UA9MkDa
+	RZAdK7W4PzFLK6YGinoosVcd37ua6TdFa7i2nHOiDzwKEiECNvPhrrlicrqB60xEsBpRW2z6ixc
+	kZ1QyaHmp8H4ym3DsOn8oVSIN/PR5TcvEISmvmfFlCA2fzaXnxEkATZwqnxCdfd9hBLC5mEBhTR
+	mGxsK4kBk3oSah6V3Rm+PGWDSIMKkjf+o/Ve+d56yKJwTNBbFl1feICbppVNvpMccUVwmko4Z75
+	UR4eAtriQCBhXR7jad8MXHHWLgfCID/kwXPrQk+uft7+MUYm5Ec6YPj7kKaS7iBiToZBLDpO0dl
+	AJIn0cuutbb6lA3JcTeeC22Q3NxaMRI56x5eATrDG12mr0zK4qx9YXwDtsUbYvmjwxwwv3cuI3w
+	R1S4Xft3BC3Drz+EzBMgXIEqpXw4FcthH8hbVDuXiJ6+H9fvEHPf22+qgV95m4/mll4uuTxf9Gq
+	R3kr6OVEiV9j4O9eyi56Kf0waouMIXiyXfHdjVUcPR6LbMopxqHdCMjA0x5ZfbuHR0AeBAjo8FV
+	11cb63GuqqAeNLRCPCuUXocJ33/3abz4Rln7zwG8gnGg7jSN7EuArw6crpIvNIG8t9Uo
+X-Received: by 2002:a17:90b:268c:b0:3ad:47ce:3876 with SMTP id 98e67ed59e1d1-3b94c9eaa8dmr551501a91.61.1797391730376;
+        Tue, 15 Dec 2026 19:28:50 -0800 (PST)
 Received: from debian.prasanth ([103.183.205.154])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm3570831b3a.22.2026.12.15.19.28.40
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm3570831b3a.22.2026.12.15.19.28.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:28:44 -0800 (PST)
+        Tue, 15 Dec 2026 19:28:50 -0800 (PST)
 From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
 	Rob Herring <robh@kernel.org>,
@@ -86,17 +86,19 @@ Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Subject: [PATCH v1 0/2] ASPEED AST2600 SWVIC mailbox support
-Date: Wed, 16 Dec 2026 08:58:16 +0530
-Message-ID: <20261216032818.40643-1-prasanth.padarthi10@gmail.com>
+Subject: [PATCH v1 1/2] dt-bindings: mailbox: Add ASPEED AST2600 SWVIC
+Date: Wed, 16 Dec 2026 08:58:17 +0530
+Message-ID: <20261216032818.40643-2-prasanth.padarthi10@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261216032818.40643-1-prasanth.padarthi10@gmail.com>
+References: <20261216032818.40643-1-prasanth.padarthi10@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_192845_622163_5824EFC1 
-X-CRM114-Status: GOOD (  11.42  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261215_192851_591844_C2E3F924 
+X-CRM114-Status: GOOD (  13.40  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,46 +109,94 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AST2600 software interrupt controller (SWVIC) provides fifteen
-bidirectional doorbells between the Cortex-A7 and Cortex-M3. It has
-no payload buffer or separate transmit-completion interrupt. The
-receiver clears the pending bit, which lets the mailbox framework
-detect completion by polling. Clients can use the doorbells without
-accessing the controller registers directly.
+AST2600 provides fifteen bidirectional software interrupts between its
+Cortex-A7 and Cortex-M3. The A7 receives each channel on a separate
+interrupt. Use a channel index to describe both directions of a doorbell
+to the mailbox framework.
 
-The aspeed-g6.dtsi node and the SSP remoteproc consumer will follow
-in a separate series.
-
-On Linux 7.4-rc6, the prior revision passed ARM and ARM64 COMPILE_TEST
-driver-object builds with W=1. The binding and compiled example
-passed targeted schema validation. The final driver edits are
-pending build verification.
-
-A separate B650D4U lab implementation on AST2600 A3 verified both
-directions of channels 0 and 1 (GIC SPIs 182 and 183).
-
-AI assisted with driver revisions and patch text. The submitter ran the hardware tests.
-
-Prasanth Kumar Padarthi (2):
-  dt-bindings: mailbox: Add ASPEED AST2600 SWVIC
-  mailbox: Add ASPEED AST2600 SWVIC driver
-
- .../mailbox/aspeed,ast2600-swvic.yaml         |  63 +++++++
- drivers/mailbox/Kconfig                       |  12 ++
- drivers/mailbox/Makefile                      |   1 +
- drivers/mailbox/aspeed-swvic.c                | 168 ++++++++++++++++++
- 4 files changed, 244 insertions(+)
+Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+---
+ .../mailbox/aspeed,ast2600-swvic.yaml         | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/mailbox/aspeed,ast2600-swvic.yaml
- create mode 100644 drivers/mailbox/aspeed-swvic.c
 
+diff --git a/Documentation/devicetree/bindings/mailbox/aspeed,ast2600-swvic.yaml b/Documentation/devicetree/bindings/mailbox/aspeed,ast2600-swvic.yaml
+new file mode 100644
+index 000000000000..db815696c0d8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/aspeed,ast2600-swvic.yaml
+@@ -0,0 +1,63 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/aspeed,ast2600-swvic.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ASPEED AST2600 software interrupt mailbox
++
++maintainers:
++  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
++
++description:
++  The software interrupt controller provides 15 bidirectional doorbells
++  between the Cortex-A7 and Cortex-M3. Each Cortex-A7 receive channel has
++  its own interrupt, listed in channel order from 0 to 14.
++
++properties:
++  compatible:
++    const: aspeed,ast2600-swvic
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    minItems: 15
++    maxItems: 15
++
++  "#mbox-cells":
++    const: 1
++    description: Zero-based bidirectional channel number, from 0 to 14.
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - "#mbox-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    mailbox@1e6c0000 {
++        compatible = "aspeed,ast2600-swvic";
++        reg = <0x1e6c0000 0x80>;
++        interrupts = <GIC_SPI 182 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 183 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 187 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 189 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 190 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 191 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 192 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 193 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 194 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 195 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH>;
++        #mbox-cells = <1>;
++    };
 
 base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
 -- 
