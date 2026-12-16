@@ -2,109 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9970606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 07:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3DF1606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 07:26:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xrC/S/VR;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=gB5GdmH/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wEiYCrdf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVg0M0fm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=30UrNdjIyH4ngzngbhU/fzV0bQCyv9cgUubcUgdvfjg=; b=xrC/S/VRYSs3rRXwI6Vwqjw6ST
-	BpwEGP55P2oW0VyQWvwhbwuYyGEJbFDKwhEA4n+UQNgQPAQyNxb7w2u+ICq80v96P/T1tUcD+6QJp
-	pX6biAKANk8urWSlWqdiS4uxLeyYBSBYaTDIIM49i1TXvBZsNOyA5gUuGtLaT4fM0l+z0270YyLX5
-	LV8RQJfwLYVoBiNkn1RL+pdiajp3FvNgvjsmIlTF7W6/JT8VXBQAo2vZBHRZ9gL9jCwuSXv/wAG/f
-	GSYgd8yOTYUG7kFWueLR/MTGFK3dnsDkF+dle1olZD99nDQ1Rk+87Gmlowi+FtcHuMuBrxIlngyzt
-	GnQLO5vw==;
+	bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=; b=wEiYCrdfYhPkvcnmOKBZ99DczO
+	D1C2CMQCtzAtZqPdqYhhCqwZSCI/9AZfEjxxcFEzb8moqCG808I5SH36NgOnJvcnWcBIoWVNql/gA
+	j4wMUjhSGTHTYbvGXeF4mGEboeM3InZwBZPBl5GgDMROPkY1dduAjq+eaCQG0lYMHpq+BfO5xNfYD
+	OzB62yN9sQWUwEvk9LZqAy2hCizxkhelYn3GpV7U3iPZwfvfILzdAzmHsrlgxWAUWkzLl8Y6/H++r
+	UTlDyw6qxFpWeBL+9hdpSFZ+VqSrAgPUqS4AMT8WeAo6Woj/VTo234Q782i/WJI99UbygEmxBl+c7
+	fbGZfUjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjJn-0000000CoSy-3Z2t;
-	Wed, 16 Dec 2026 07:20:55 +0000
-Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
+	id 1xdjPB-0000000Cp8O-1sjs;
+	Wed, 16 Dec 2026 07:26:29 +0000
+Received: from mail-ot1-x32b.google.com ([2607:f8b0:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjJk-0000000CoRj-1eAH
+	id 1xdjP8-0000000Cp84-3F90
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 07:20:54 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 5B2CD40E021D;
-	Wed, 16 Dec 2026 07:20:45 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id ISBVouOnCGW0; Wed, 16 Dec 2026 07:20:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797405641; bh=30UrNdjIyH4ngzngbhU/fzV0bQCyv9cgUubcUgdvfjg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=gB5GdmH/h604Rc/8HG1XwPZg/iKqujTHZra3O+l86ezfDPf/+0iNMwLOrlplaB4SR
-	 YtbR70IsNVowk/pS5LS2vns1xvnauMtNp8yyHFI/DvfsI/ibGl9Y9qq2jIMC4K1SD6
-	 aINGulnmTPXIgMHACynQc9tzWXzw+bNmG1yqUEC+cQ8qjAAspz4TcaIyjKSyJa2y5H
-	 bOR4RmjLGncXwO3KiWSk8aBXN4qWoCZzLJxojEiELILx1mcRVlNE2MlZ8QyfugCh44
-	 8ulCImpQCBjhQDpMcoh5/oAIPN7eE1spgzXbGITxWB4Se/OhR6Vw40vLR+MSxcaSAe
-	 fy+q/MWujYywdGIMcKNpGXQ7yRFIUSiuj7wLViypS/fLmGvYUtmxlJM32cHeHGfZbF
-	 AYDt/YUE1ck9y+S/0TeqNozuuJ4JSLU7EMfJlkGVjxvQTasj/kFMWpnv/TwEugS/Uj
-	 AvlrNd2Kq5ThlueSIWYEbqzzhVgyucYHn0dd9sAY2qhFWwOgwVkGsO+0CwHHspX/fJ
-	 pBR+1pEL8dpxwUTW6xYRVB8+9PDfZyv3hYLUIK3SvaO8Z025CDCYuEGiWYb8pcAbvx
-	 gk/Ax9no6xHFjcpjQR+LImk+xqFSukfvAf4cw66ckCRjTAAloQn3FAhsFgTA2gZDiX
-	 8erNPIpvqz9/4d16lNRAJWHY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5A5B940E01B4;
-	Wed, 16 Dec 2026 07:19:58 +0000 (UTC)
-Date: Tue, 15 Dec 2026 23:19:55 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
+	Wed, 16 Dec 2026 07:26:28 +0000
+Received: by mail-ot1-x32b.google.com with SMTP id 46e09a7af769-8643d4fae53so681667a34.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 23:26:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797405985; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GQlBFYImVTCNpDtpt1L+6d0aONRvzG4wWJk86IPZhD4Xp1Soz0E6SL3aShAF5hISHq
+         vt45LuJvs4+ejrUOW4QF8GTyXLZdf2DXJbVzOtgciWBBxUxab/yhGAmoMLQJc1UoTh4o
+         y6cqp2Dl0oXarwX3OAByuOpQRi4JomPJiJYgf4+TTzd0SZf3t+2XgRWfjgu5oYk9Vwm5
+         66fU2awADwZcR6f/xiFd1Y241IGuF4NG+n1eL+C5c2ZjWmIkdbdkGXO80WtyFzIkRAZY
+         RzHxvLx8M1P5LaSACmEI93HdhsPktp3lWMYTH53exZnrdW0BzEVy0Rr2+mm9Q4plYqay
+         emyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        fh=Tn5g3baML8nxfMeRuqK/DDS5Ww51DK3nv738E5/luwg=;
+        b=F5nEMXQ53FTuhZucET/J3MoX1pfgMzKFjx8Y70FkhYeqnYaEby+wWZQYBLqm0FuF7q
+         OVD3AsfNMSVkFc1FeUHFGXoZDg6BxjtyudxAik4OQSAGJjdJRIzfpvRxwN4WCRdixoMR
+         cl10izJgI4zw6cIzsCSppwrP2yh12yLRRBSWK0vzGjRcRIphJa5A7vDN4OHkV3kWzFS0
+         Glld4JGnDRQufHNrDd0KaLckPbDRk9sU89kXDGkUaRJE7va892Z7iH49qLahjD1dCbeF
+         vTFS9sBHCSK9HyPoAMWYmLERv0qJ1Eq7MIfEZazYjlNKJcrzwrNJICfd+c4SDz2AxSoh
+         B6QQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797405985; x=1798010785; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        b=rVg0M0fm7V8ZJgujSV+fcMLtyZvBKlKFOG18NkKPpjCZpyvYA82t1jlqDsfIEuQOib
+         aLfvEamO57FQwY5B8y5sne0uD1kb7qRmkcTjbQFAnwmhPMoCENosJZtdO9/5cb4jaHdK
+         XpuFqtrvSFCJbDBzy5UbDIog7qZeetcW+ZPtmOYtFjZsfNYHfNMFoVA70ARR1u0CRXfQ
+         nIjPE38uZ5qx0Ny4lkrlWTCnEriR+hSFJ0y1QEuBKav1k0JNqSWBDNsbrKAVEpaP4XsQ
+         PWIA12H3e4liMw+DJFDlgVKus7OoTZW8M/sXyBcNuAm6FjQAJIbtgrKm2fbWVl74ar8A
+         0VBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797405985; x=1798010785;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        b=RSf/JwLca3OT3jvAC67ceW3QvT2pAM4+o8O90PKlO2oe/nCPtBiFaMsXdxWasSozzg
+         l6+WtHe6iBrvKqtQ+heid/FWKNjysVoiZu9RMyTdKYTE4NRS6kjkK3E8Wb5xKc61l9RF
+         ljWI9q2urgsT+op484sgts0j8AZXg5lcxFyrrOx3wTJRpSqNF2BUTfB84F28YN/0wwdo
+         OzZhJ10KrygWjR6k5BFmaYtDlRe6dFEDlA6fZ/0EjUibnShJ+KfUz6DDJKRONQ1BCTvQ
+         OhCJXhA3CDP5Co1AZa2WTFvGeY1ihB6DRo1rjTQ8Dn6+clanwWf4NK44Bhrd0rXkaPq3
+         ZfgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFGVzFjesLCZilqwEp9v/ZIU5NlUT1r4rPq4UVOlJfGUdlayl2au91LVxvmuzxOeSDP47VOvc3POCtZvUL+cMuR@lists.infradead.org
+X-Gm-Message-State: AB4q+uHMJy+wLtVsVmVYxAxY3oQyrl8TfTJe8e2s+WwDxWJyaVKfEaew
+	kH+SBRTppjrxtNIqWlAUN61OpurkVIB+QwFEy/2RRVZcidQWTH1Ww7WUt9AO6JyBosuXtbDb8FJ
+	Zh6SgLIwks3CXL28bP9dI7VzYSIxf/CE=
+X-Gm-Gg: AZFdTZev5kd8hnnRy7Z/6r8wnFPc/wHwEaP9IbK/vwd4rHWBwsber+RiE057mOzf1aE
+	P12razvhi1foJQ635fsvKZqTqJRYqKM9mO5efAO4XC4+TF1B1xzpJQsly0pn8VkWs1y/yZyqzUZ
+	sStNQBI3b5W/9x/JexFNA9h26ROQrdPheX1aTRLM1Med1RYjkRfaPOSDCw7n5LCKjqYScnXcEXv
+	Xcp3fX2rG9CGFUoRkyM94Gv8p3JGfmIaIbLJ48YrkvbEUqQaBkUqQ7EVOkZ0Fm68ayqGO5gOIMD
+	SJliuc3rK4iijMMXXHVLtNe2r+HCtQUq37m7FTSuG+91z6U4OgS47LsJVNNFQs3eXmcWCwhbWQo
+	dQdSWFkauKcPDnVgAWcxpdtZz7MsuN330JgdLMiovVhYrXGxP4U5J455dbaKfmeSsO9sZycNgz8
+	TpiLF+IEAcG20DSRA5/tYIXOeHzBeXeLN9coTZOmn05owWaE0=
+X-Received: by 2002:a05:6820:624:b0:716:d887:17c6 with SMTP id
+ 006d021491bc7-71fe49e348emr1237722eaf.10.1797405985413; Tue, 15 Dec 2026
+ 23:26:25 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216053807.127524-10-aneesh.kumar@kernel.org>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSW5NmM6i3NanagqRQgHJAoNK7hQjVaU80V4BTT9n8f7yg@mail.gmail.com>
+ <20261214072718.2754386-1-wafgo01@gmail.com>
+In-Reply-To: <20261214072718.2754386-1-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Tue, 15 Dec 2026 23:25:49 -0800
+X-Gm-Features: Aa3M54pc4W8EoWKY5mDSy1pKeTuoE12sH01r_B4LXwVFs6D4fPM5_3fp5nBHMJI
+Message-ID: <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-wireless@vger.kernel.org, 
+	Arend van Spriel <arend.vanspriel@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Ulf Hansson <ulfh@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	bcm-kernel-feedback-list@broadcom.com, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_232052_590006_F5DA4537 
-X-CRM114-Status: GOOD (  25.71  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_232626_839109_6D6867DD 
+X-CRM114-Status: GOOD (  26.47  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,101 +127,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
-> Clear the final mapping after __set_memory_enc_dec() succeeds.
-> Conversion may change the contents, so zeroing must follow the
-> successful transition. This applies to the common x86 wrapper, including
-> when no encryption change is needed.
-> 
-> Cc: Dave Hansen <dave.hansen@linux.intel.com>
-> Cc: Andy Lutomirski <luto@kernel.org>
-> Cc: Peter Zijlstra <peterz@infradead.org>
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Borislav Petkov <bp@alien8.de>
-> Cc: x86@kernel.org
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> index 2aea3c72dd75..17379586093e 100644
-> --- a/arch/x86/mm/pat/set_memory.c
-> +++ b/arch/x86/mm/pat/set_memory.c
-> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
->  
->  int set_memory_decrypted(unsigned long addr, int numpages)
->  {
-> -	return __set_memory_enc_dec(addr, numpages, false);
-> +	int ret = __set_memory_enc_dec(addr, numpages, false);
-> +
-> +	/*
-> +	 * Firmware may scrub pages with nonzero values during private-to-shared
-> +	 * conversion.
+On Sun, 13 Dec 2026 at 23:27, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> Hi Jie,
+>
+> On Sun, Dec 13, 2026 at 12:38:17PM -0800, Jie Feng wrote:
+> > I have something similar, but completely clean room, not sure if
+> > disassembly is going to be a problem.
+>
+> It is not a two-team clean room. I read the disassembly of wl.ko and
+> compared with register dumps of the running vendor driver. I did not
+> use vendor source code. If this is a problem for upstream, I want to
+> know it early, so maintainers please say so.
+>
+> > Very big patch, recommend splitting it into:
+> >
+> > 1. pmb support
+> > 2. bcma support
+> > 3. small wifi driver.
+>
+> Agreed. v2 will be three series: bcm-pmb, bcma (with the brcm,bus-axi
+> binding), and the driver as RFC with the DT nodes.
+>
+> > - I have set of patches in
+> > https://github.com/openwrt/openwrt/pull/27323/changes/4d3fd7e6dee27e214276e145f0f855e48d082869
+>
+> I looked at them. We fix the same three things (revision >= 128, slave
+> port at 0, window translation), only the code is different. Mine also
+> resets the second master wrapper and pulses FGC for d11 rev 128-132,
+> the 802.11 core needs both here. Two bcma series for the same fix make
+> no sense. Do you plan to send yours to wireless-next soon? Then I can
+> rebase on yours and send only the wrapper and FGC parts on top.
+> Otherwise I send mine and Cc you. Which way do you prefer?
+Doesn't make sense to have two people send it. You can add my
+signed-off-by for the patches I put on openwrt.
 
-Which firmware? Where?
-
->	 * Clear the final shared mapping after the transition so
-> +	 * that callers receive zeroed memory.
-> +	 */
-> +	if (!ret)
-> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-
-So I looked.
-
-Lemme see if I understand it correctly:
-
-"Zero memory at the point required by each arm64 sharing implementation."
-- that sounds like some ARM requirement.
-
-So you're adding alloc_cc_shared() and basically making it a rule that if some
-sort of memory encryption is in use, then memory should always be zeroed.
-I fail to find an explanation why, maybe there is one.
-
-Oh and caller should be careful not to zero it twice.
-
-Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
-a good place to unconditionally clear memory - the name is fitting </irony>
-- so let's do it there. You're basically dancing around a bad choice
-- something I've been trying to explain so many times already - by toggling
- the GFP flags.
-
-Dunno, I would've done the straight-forward thing:
-
-void *alloc_cc_shared_node(int nid, gfp_t gfp
-
-...
-
-	if (encrypted && cc_make_shared(addr, size)) {
-		...
-	}
-
-	if (gfp &= __GFP_ZERO)
-		memset()
-
-That's it. Plain and simple. Clear the memory when the caller requests it.
-
-No hijacking of existing interfaces, no adding of a _nozero() new ones.
-Setting memory to decrypted did not really have anything to do with clearing
-that memory.
-
-But maybe I'm missing an aspect and this needs to be that unnecessarily
-confusing for some reason.
-
-Thx.	
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+> For PMB I extend the existing bcm-pmb driver (PMC3 keyhole for the
+> two WLAN domains). Your bcmbca-pmb in OpenWrt is a different driver,
+> so I keep the mainline one unless the pmdomain people want something
+> else.
+>
+> > Naming wise, it doesn't use brcmutil and the structure looks very
+> > b43-like, recommend putting it out of brcm80211, and beside b43, maybe
+> > change the name to b67 like b43?
+>
+> Fine with me, I have no strong opinion. I keep brcmax for v2 and
+> rename/move it when Arend or Johannes say where it should go.
+>
+> Thanks,
+> Wadim
 
