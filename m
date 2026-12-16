@@ -2,179 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032D4606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF55606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 11:16:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qc+v+8gi;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=LGAdKQjG;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=OuMiYBb0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oozuqbOl;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ke85c6It
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:CC:To:Subject:From:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+Y4uPhk6XV69pSJoaOKAbd0949ZZFgWTle6ZIk8JQaQ=; b=Qc+v+8gidvgVOS
-	ImbQda2XQJYapcsNFc2kKY5aUKhiA0CK6xLUznSnkqKnqptE/oTh2XowF+XVKig5irFbycffsJ+az
-	fYWUgoGCQnzoX7Pce7Q2aJG0ixkL/+vO7zy4xLE2E7fL22kS6XseLJ6ewHD8Ahclz0xmkUZTJgHsI
-	Pjdmtmou17pQ/0EXPGnt4Vupu64m3ZxzStk7vUAITxu3q4aiAbq8eFDrD+/Q+vjqxNcvtIj06sNsz
-	Nx08eUCwNRgipwJlkMBV3Pn73iOkUUhfU/jckcRl5se3ENbEbaZ+CQkjyc8blvNenKxVVw0VKMHYD
-	S9MxybJUZe9h/adpXeZA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=rx735uXLvmdSiqmULdlnz2jYtdZT70GMR1zmBKg80Bc=; b=oozuqbOlSOJnXnsAaYTtaDt4ci
+	v0M8X5/5sG25GBjbUnvHXo0Q1k8XAcmzNBybnMTTQCVkT7u4niiesZYtHQHzXz2ZtS4rY+WxL/vGG
+	ubCwDBys0QQvi6+TNRRxgDVt3VsSLBiSQ+oDRa2K6s/sxzti1khkSBBeGrg+PBms4zWP1dUHqTPPt
+	uTh+Ovi0Atm/Xze1wasmPeGrsWxWAruMz0CKJuSt2ITwi0lx8DYyZNu/L+AV/Lq80lvcVHGozAQC5
+	MXp96L2HuoYU3isGt1NaZ3ygQsk5ytuOMSgi6cxhc8x21fAZKB9oIP95t6Yu+hf+Q9NghegsEoq4b
+	q5DF7qqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmtm-0000000DVwc-2VAe;
-	Wed, 16 Dec 2026 11:10:18 +0000
-Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
+	id 1xdmzs-0000000DWck-44HX;
+	Wed, 16 Dec 2026 11:16:36 +0000
+Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmtj-0000000DVvM-12LA
+	id 1xdmzo-0000000DWZV-2uih
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 11:10:17 +0000
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8AQY03789781;
-	Wed, 16 Dec 2026 05:10:10 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=+Y4uPhk6XV69pSJoaOKAbd0949ZZFgWTle6ZIk8JQ
-	aQ=; b=LGAdKQjGFf0XDzaMec6byKaWvdy/ps59DzZjAnYkA6TTQqvBN5RySX1A9
-	5ZQmIaARPqEGO9W1pK75j0YrrT8wz4rGrK5uFay0KUc9b4USrI6J9H2V38bzB8ah
-	sfIMwtxBwJnKOVQcj2tYhiYN83il/n5Cns8ugy92qkWZIE/2N9PGZd99wXiB6ThP
-	Nlrb1ZetQNN2eusWR4Y0G0GwmuAPIzUlkCmgAD8oZYs6haqfZCr1aLNnCqYbWotC
-	ju6BRBZgUji662qXn7wfb1ANiAPbyF62eAdTtOHmND+llq8fAHOLY56rBDlRMW15
-	w6EdzgPWMQ918rMFbmKC7M6Nv9+BQ==
-Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11013030.outbound.protection.outlook.com [40.107.201.30])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jkgquty1v-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 05:10:10 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Yxr6vVlavOPk6t1kjJx+ogIkeqMheFHMNKPIvFucCR3Afmega4viZdAkpN7jZ3XJLBeKF6rbhBNqeruJ2kwVcTD2ayvcio8gJ8uVch+uM0jBjSOcFPJQw7rRXf6PsCXRD6WcDQ21wcd3LGG159jOybQIBPrOAo1xlu/VBQvRzqcuFaavHqAy2oDneELF7Xjm24Wvz6l3xFTjmq88z0IuhJry0zSYjV+A9uuCct+kNPvGbEr9FVGiP3j8WMhWp+mH2GoRyLWyy5sLxEQhgsqKeXLPlBM9KGSppdhTCCV62TL1mvfbV1F6hUmx/L3zsO+DAdWf+l7c9xeDp/Pno88Jqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+Y4uPhk6XV69pSJoaOKAbd0949ZZFgWTle6ZIk8JQaQ=;
- b=W3wYmM5mQbv5Da/12YIenfjy+tM2FedR/Qv5oEwERDL6qxuhzJZ81GiNF/am2ihNqAFwcr+hmgaKStAgRqt/7kAjyAsiFi/L8RwCbD557MovvrEx+qloMdIyxS2Fg94mtfogYq1yOwoWqwIpf7jZxj5xxYP3znPTvUWxluwh4LJgjtNIa9e/qUWRbjAnvkBuXuQVRZmUy6KORKVH6ef4A1SPzt4px0ox0S2aTkZ4T7HiyrQKBZA1iGvoiS3RP0qZCAObvM4rOdsNIhjJ+6DkgL0Cw/5fgvedqxn7qZztB9OiFnNEiycNTXrTCN6tkXuaHNM37b+UaP2mIwebhA1sig==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	Wed, 16 Dec 2026 11:16:34 +0000
+Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1194524f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 03:16:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+Y4uPhk6XV69pSJoaOKAbd0949ZZFgWTle6ZIk8JQaQ=;
- b=OuMiYBb0QOza0NCyYRp2cP9TXsbQ1K6fEiaPj4SKVIHIxEQjhyAUUe2cDO0EopAHqTz9Ovk4RnBkDgMQGwR04qK3CCQQfRZ68sDTIcesFnhcegSMp5sxG6tMYfLS8qAQeIeOU3+9/K92cMnWUWOdMmAkQoSZfGgfIkk5+rhtNxk=
-Received: from BN0PR02CA0028.namprd02.prod.outlook.com (2603:10b6:408:e4::33)
- by IA3PR10MB311380.namprd10.prod.outlook.com (2603:10b6:208:60f::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 11:10:08 +0000
-Received: from BN3PEPF00022BCB.namprd03.prod.outlook.com
- (2603:10b6:408:e4:cafe::25) by BN0PR02CA0028.outlook.office365.com
- (2603:10b6:408:e4::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
- 16 Dec 2026 11:10:08 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- BN3PEPF00022BCB.mail.protection.outlook.com (10.167.248.168) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 11:10:07 +0000
-Received: from DFLE201.ent.ti.com (10.64.6.59) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
- 2026 05:09:28 -0600
-Received: from DFLE202.ent.ti.com (10.64.6.60) by DFLE201.ent.ti.com
- (10.64.6.59) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
- 2026 05:09:28 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE202.ent.ti.com
- (10.64.6.60) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 16 Dec 2026 05:09:28 -0600
-Received: from [10.24.68.129] (a0507033-hp.dhcp.ti.com [10.24.68.129])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BGB9NcJ3443334;
-	Wed, 16 Dec 2026 05:09:24 -0600
-Message-ID: <cbe855db-36bf-41d6-8b08-e5dae58da6b9@ti.com>
-Date: Wed, 16 Dec 2026 16:39:23 +0530
+        d=baylibre.com; s=google; t=1797419790; x=1798024590; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rx735uXLvmdSiqmULdlnz2jYtdZT70GMR1zmBKg80Bc=;
+        b=ke85c6ItLSsqXGFQcIQuFCBk2y2erTqh8o3uOIRjDZOXZlTDb5c9CHj1iOWE6y3LVS
+         KHV7i0C6KmGUcRkVJw+E+hV6KBss0WrDpTVE8Bqme34Q5ORXoho6WdadQ3xoT13oMkiW
+         XUubNAG2BIywK6KxM6T2CNCGgMDB5XQNIlFhrdDBZfHRdJcfEDINMEpNky/WPn3Zb1Jr
+         MwBKJ7uTaEDzPa47N7PvxgZHRAibtN4kJQMca6JNe05FmYzfnV78i3T039WiUECyAMXv
+         POl5ovdfzGo59oz4n5ZCCaZLf/LDYFPSgMgMOPM9Fy//XlaXvhJl+qUedJZ/ZGcETAzf
+         DTQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797419790; x=1798024590;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rx735uXLvmdSiqmULdlnz2jYtdZT70GMR1zmBKg80Bc=;
+        b=PBvDncPtYkjCvwXHl19bOguTWFLD9XL/Kgtbiv9m/4zB8r8t82u82l3XCYl2GfPyK7
+         wXp1PzE28lsUPopxk+w1ngSFFzy60KAigqi+IlU0KymqTx+JjhmhraFQyg/7dt6EnSbo
+         VMw4AIfBjIdQgmhTOIXSCeuRha+adAtazNwCziMWl3Qn5LZtp0loQ/ZXs0h2GriDZtUf
+         nGxsO0AocLfxwQpex2sRf8vxGQ5Ye3sM470AZQbfFK22peFEeyCmnT3SPxDQYEV6EEn3
+         q7ejQETLJBg+gzT1RkaZmb0opb8f/HRHYBRgNg6B0Pu9NzqfFH2IgMvxcKUDR2FXNp0C
+         SniA==
+X-Forwarded-Encrypted: i=1; AL+hErG/lCBKZaVDr1SVYg3ms9NbtlCERUaTTQudc0Aap0uBbQPQnXkSlwPLOzVswvMFMX/xg+DTb0/FMwrIx+7Xd+ya@lists.infradead.org
+X-Gm-Message-State: AB4q+uFe87M3Fd75KAgXJVhSd9cQEvQ0hYRwZLaWR0JUBepHBL4US9C0
+	fgJ0Cm9/xjCVil8lpfDf78wVGj6f+tFlbjtaBBRc5hMemiMGqTWeGbSjrARJTJiSbD3aTsACG6J
+	z4FuY5eFe8Q==
+X-Gm-Gg: AZFdTZdZtEcGVjmF4C9NHvMKGPRLJdn6UwU0AGKbNm0OsvWmCBvylpDJv7qnaTQsxhL
+	5tSAW6+rceiQbo9Ds0u1N0d8ceKNhshn2VQBUjaaNDpfGaaV0sb0aDZrn3FsSvMVD9fcPRBz693
+	iCeJoqT7K9GfSLK0QOQcydAikRDiXJLnbDJW0bNhy3IcQokZsPBDkiFVMEGmAVhe5pAfKSwZNr/
+	qrdMXY6A6tRf2PDUI0KtaU/GlOkM0oAOLntAcwYEgBB/dfcuIybrfFXNQvvYI3O7BSU2Q+C01IL
+	qYfJXEWWt/ON4rNwSTpEB+xZwZW/Prk99TvqfqbwUrEGZnbtlliATKutaeH7Y7tKCw5Ug2Ey/uF
+	BfEuNeqVQe1H6erhJGcL+HyRuRTkguZW4eP2MuaSmdceUe+qeMQnVEkPM5zG8kJX51eUmvAca0k
+	xrasdSqLsojkkQfr+QqAgWd+H2vzM1mClqWLZ7w7oflaM/wucZvzpMIoABOmSKDnWE84zJSRMr1
+	TOA2rIOS+gzWixQABl3WMKS5s3No/L8wH5z3rMpHiPju5xuaCgIG9DnF3th9pNj55mDXjL+JG2N
+	9payqjLmVXx9FEPYlmtT8ot+2++f9abhYwrzL2/UZAgqysE1M8g4TgbHANIvUflZhCPU
+X-Received: by 2002:a05:6000:26cb:b0:4e9:e8e3:13eb with SMTP id ffacd0b85a97d-4ea7fe1ad5emr3386334f8f.47.1797419789776;
+        Wed, 16 Dec 2026 03:16:29 -0800 (PST)
+Received: from [127.0.1.1] ([151.42.79.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 03:16:29 -0800 (PST)
+From: Valerio Setti <vsetti@baylibre.com>
+Subject: [PATCH v6 0/7] ASoC: meson: gx: add base support for I2S audio
+ input
+Date: Wed, 16 Dec 2026 12:16:18 +0100
+Message-Id: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Aksh Garg <a-garg7@ti.com>
-Subject: Re: [PATCH] PCI: j721e: Check IS_ERR() on optional acspcie syscon
- lookup
-To: Elkin Cruz <elkin@google.com>, Vignesh Raghavendra <vigneshr@ti.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        "Manivannan
- Sadhasivam" <mani@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>
-CC: Siddharth Vadapalli <s-vadapalli@ti.com>, Rob Herring <robh@kernel.org>,
-        <linux-omap@vger.kernel.org>, <linux-pci@vger.kernel.org>,
-        <linux-arm-kernel@lists.infradead.org>, <llvm@lists.linux.dev>,
-        <irogers@google.com>, <linux-kernel@vger.kernel.org>,
-        <stable@vger.kernel.org>
-References: <20261214222953.2480329-1-elkin@google.com>
-Content-Language: en-GB
-In-Reply-To: <20261214222953.2480329-1-elkin@google.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BCB:EE_|IA3PR10MB311380:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9a1f84e8-d456-4c1f-6923-08df5b6524a2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|7416014|82310400026|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261026140227099003|261009223027099003|261028144727099003|261009223327099003|261009221727099003|261102123227099003|261009221227099003|261009220027099003|56012099006|13003099007;
-X-Microsoft-Antispam-Message-Info: wgOn3/a6SbV9drgrjqn6lPDdHJhpaw4Y+ew8sFliOQ3vn8cPbPQ9shoEGD3mc6IFDWW2y5vV9qWi77ZkiISJI/2dhvt2LAEaq6BaECgqIjDVvbTuDf0Qgc1Be+0BVcsDocQ1BavCmnz8eo8XnI6y/UzIorT2K7hO0ODyv5dNfaofeysU9BCjdMgPnWbE38nbgz1gi1JC8Kt17CqoyBsKIB98BMjB+jrwThxRbMDdC3BhVLbgw+z71w8ZxKQtnnKf/DMlCPRJaGUy4s8aPfWsRQkACNOldo7Lf8xk8zeLpEEq3aKxpx+ZFIqro/FdJh++AGUKtIUfU083XrqImzGAKu+W2JYFTZkimPv5ziDIJmyiEUYY508kQIcfPFdaAWBDI5bmzlePzgKpYAnSDYCok2LrbdxNP1gWkLMUCZ0JMLswjnfcZOiIKJkxWRKdTQwIOW7dQhI5T8J9yamFFjAhM9ru0psAGlI8N0z6Pf0pPNIjrDPJmTIscwoj8l6TQCUsG/ft8K0eK24OYws2IMRJE6/EanhJKDaM0pWWncmJ2mULAECC8zAjMtyQbvWGwL/UbtiaUUu9AgG8SeeS3sR0njJO9po1gnn20ClAgFhJvLELb0vJtLSA+L46bHc6IrEnZNL3GVXCoFgtzsHRrJ9baN6/bTzoyVXmIyrXOMXKcy0=
-X-Forefront-Antispam-Report: CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(7416014)(82310400026)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261026140227099003)(261009223027099003)(261028144727099003)(261009223327099003)(261009221727099003)(261102123227099003)(261009221227099003)(261009220027099003)(56012099006)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: ociRxArqEChyqkjhao9aaXT16U+Ix9J+AjoSUNSol4eA4FNdLSZnk/nnd8zOc4Bjpq/m6YOEYCzEEQUA6pNBjhh9pH2KVWaa3u0W9NeHE3x1PAtrYoFeD7bRtsp/oqqV0QiSCR2ZATag+l9rLO/rmgeika8gEb0y9ufgnOzR5SbrxgfpU2A7tHPsLJ5rYzsvaNpw4Sm4qIjgEsAmEDIFSs0wVwOIx18RHwkHj+jyJWyBvpGwUYW3KMtC5MA1YWtfrSPGnWM+LpDE5tCkgF+bHSZSa5EVfli78VjTY3QzG2dx1N34Bd2dhsQ4VkX2Acd5CjUJwk6Z25cDxXim2N5X7OvEzUP/nGhoni6Zt9VbVgVx5llwoVfY/KkOQDXUWFTt6gbeklxUVG4bac2HWYLCMdGIeMl1ndspCPWC9bov+4UUNsS66tEgRaE9pcFpimLY
-X-Exchange-RoutingPolicyChecked: iCklUXp49DNGEHWfmk3OG3BL12SHdMTbGLPMYfjeqq9nL7WOIxnox7YFC69xzlK1g8UaMbmGzf0YIj2S5LPgBY6YkAzO5gPsAZwtkQx9dteZyeEyKBb1YjAnkWRI9w7xSGcjtPX1CYwxH7BD9iQl4hbxWduwNB4ax6DT3NmdtkNgdnVpmNYtINWOmBZPRBa+naltg65Pxzm6TQNK+1APGAgEilpnjT4QRQmgNKM5cD8G2Lj6zRNzhDT/ESoQmUkwfckV9eZgnVfQvH1ma8pBo1JiWdOQUyXQGeEFfAVxUJ4kQqkrJwTdolrD5PADGPUpb6IoofSfGpgGxlOUmI9Zow==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:10:07.3201
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9a1f84e8-d456-4c1f-6923-08df5b6524a2
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BCB.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB311380
-X-Proofpoint-GUID: PJtSDNGgiyBrcHyIG1So_olA5KuGGqDx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NCBTYWx0ZWRfX4cOw6GVlCC60
- 3wjy7mhpm8xWt7jDPyB/wYCniq1rKz+kH0BzuWSwL15SwHOzcQCNGUPioPG64BLANlEa/CJOTV9
- U4QOdboTaMz1fDf+bB0xnI/nZvUX4eQ=
-X-Proofpoint-ORIG-GUID: PJtSDNGgiyBrcHyIG1So_olA5KuGGqDx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NCBTYWx0ZWRfX1B8CGTgEr6Cj
- 2fEhI+2t5TUUsbNhP1XOhrT0IQo0qCbGBf1y5jQgXvZa4dtkar6OwdM66afZOnVyWsmsLVUYT8O
- fJYZzLnuwVnrXWMRwZJxp2ytyB6r4C+nK7Dyu8jNl8xhJvPFy6q7nbdtEg6hzc+3OX9j/8mSyKk
- C1EksRSuIMXgmD/Cvt499GOEOWPRczf8qVjFz/XPxF69xluG/4oTUown1ZrtUpLO617crpV5bVg
- B57FYuBqb68dyei+PVs+pjd6S2YbSQEfDQrEpHGUUaF0y5VoIYmTVSK4BlM7jaf6g/ZHctXpTxQ
- wx5DnenlKWbP9WjJ+hC+CnhFU//gTb1pk/CHYad/X53nwgDfoHtx7eye++YY4H/yJ4HPvnthoSZ
- J5A4fovlFtupB0oDYWDpOWPB47FM5wi7/jwIyt6dJ9UdcNp7i/rrcsBUjqG7shKDeNueikJfE/X
- Pw7jRIEqBhRPc27jkTw==
-X-Authority-Analysis: v=2.4 cv=Y5ltIReN c=1 sm=1 tr=0 ts=6b227192 cx=c_pps
- a=8mz6MTC2HIKUG4doMpATJQ==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=fPAWb5peG099m5CrUpKH:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=1XWaLZrsAAAA:8
- a=GoE7aJhGNZcSd1BDYLIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 clxscore=1011 impostorscore=0
- adultscore=0 phishscore=0 spamscore=0 suspectscore=0 malwarescore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160044
+X-B4-Tracking: v=1; b=H4sIAAJzImsC/23PQWrDMBAF0KsEreuiGcmSnFXvUbqQxuNGpbWLl
+ YiE4LtHTupgipcf/vvDXEXiMXIS+91VjJxjikNfgnnZCTr4/pOr2JYsUKKRTkHlT23sq4Z8CLq
+ WRI0Wpfs7chfP9533j0dOp/DFdJzx3DjEdBzGy/1Qhrn32GwA/zYzVLKyXeCOG3QW4C34y3cMI
+ 7/S8CPm2YxraBeIBSrXsg4ELSu9AdUK4vOiKtBbIxUgSWtoA+onBCmX97MuELU1RhsAF+oNWK8
+ guAXWBergiEB5CIj/4DRNN6tuwsiTAQAA
+X-Change-ID: 20260831-audin-9cabb450cc94
+To: Jerome Brunet <jbrunet@baylibre.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Valerio Setti <vsetti@baylibre.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8016; i=vsetti@baylibre.com;
+ h=from:subject:message-id; bh=4bQkRP/Ebcfdw7LcxPGVPhut8J4bMjJ5yOjeWv0w6Yo=;
+ b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxez+XBmsyqIWW7J3LnDQcTQtrUkPNjPb+sLo3NfwQ
+ 3LJWes6SlkYxLgYZMUUWVim3/tdUKr20DjhZAHMHFYmkCEMXJwCMJHOWIb/UTsfX3H3FXj46lKh
+ 7Mtp1r4aptmTLuuFFjgsDE/3tls1j+F/vUftmbeedns4/a+7ubNPbPe+zFn+T7/Ywao879uNhQr
+ cAA==
+X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
+ fpr=0497DEFB707526E13360C970DE4B936DD13A0100
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_031015_410021_A5C4A51B 
-X-CRM114-Status: GOOD (  17.27  )
-X-Spam-Score: -3.4 (---)
+X-CRM114-CacheID: sfid-20261216_031632_786733_5C60C9FB 
+X-CRM114-Status: GOOD (  26.22  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -185,63 +124,171 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series is the 2nd part of the initial RFC [1] proposed to add audio
+input support to the Meson GX SoCs. After the AIU reshaping series [2] that
+has recently been merged, this one adds the audio input path itself.
 
+Apart from some glue commits, the core commit is the 4th one which adds
+the AUDIN driver. Following an offline discussion with Amlogic engineers
+it turned out that AUDIN includes several IPs, the most important of which
+are the I2S/SPDIF data formatters and input FIFOs, and PCM IN/OUT.
+Codewise AUDIN behaves almost the same as AIU: it gets the
+entire register range, it handles peripheral clock and reset, it
+instantiates the I2S data formatter as widget and FIFOs as DAIs.
 
-On 15/12/26 03:59, Elkin Cruz wrote:
-> syscon_regmap_lookup_by_phandle_optional() returns NULL only when the
-> optional property is absent (-ENODEV), and returns an ERR_PTR on other
-> lookup failures (such as -EPROBE_DEFER, -EINVAL, or -ENOMEM).
-> j721e_pcie_ctrl_init() only checks if (!syscon), passing an ERR_PTR into
-> j721e_enable_acspcie_refclk() and regmap_update_bits().
-> 
-> Check IS_ERR(syscon) and return PTR_ERR(syscon) to avoid passing an
-> error pointer to regmap operations.
-> 
-> Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
-> 
-> I am trying out new Clang static analysis checks for kernel bug
-> classes, and they flagged this code as possibly buggy. The findings
-> were triaged/fixed and commit descriptions were drafted with help of AI,
-> then checked against linux-next (not runtime-tested on hardware).
-> 
-> Thanks,
-> Elkin
+Resulting capture topology is:
+  pads --> AIU I2S Encoder -> AUDIN I2S Formatter -> AUDIN FIFO -> RAM
 
-Hi Elkin,
+This series only adds I2S input support, in 16-bit mode only. SPDIF, PCM
+and 24-bit modes will be done in follow-up series.
 
-This fix has already been posted: 
-https://lore.kernel.org/all/20261214093849.3877-1-a.s.protopopov@gmail.com/
+This series includes all the changes related to this work (dt-bindings,
+drivers and device-tree) in order to give the full picture in one single
+place.
 
-Regards,
-Aksh Garg
+Unfortunately, since no Meson GXBB/GXL board available in the tree features
+an I2S capture capable codec, this work cannot be directly tested out of
+the box. To test it an external codec must be connected to the SoC.
+When working on this series, a custom hat board with an NXP SGTL5000 codec
+has been plugged on top of an Odroid-C2 (GXBB). The last commit of this
+series fully details all the device-tree changes which are required to
+finalize the support for this scenario.
+With this hardware configuration it has been possible to successfully
+validate the implementation with:
+- alsa tools (arecord)
+- pcm-tests
 
-> 
->   drivers/pci/controller/cadence/pci-j721e.c | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
-> index ae29ab4194d4..961674ba3231 100644
-> --- a/drivers/pci/controller/cadence/pci-j721e.c
-> +++ b/drivers/pci/controller/cadence/pci-j721e.c
-> @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
->   						"ti,syscon-acspcie-proxy-ctrl");
->   	if (!syscon)
->   		return 0;
-> +	if (IS_ERR(syscon))
-> +		return PTR_ERR(syscon);
->   
->   	return j721e_enable_acspcie_refclk(pcie, syscon);
->   }
+[1]: https://lore.kernel.org/linux-sound/20260411-audin-rfc-v2-0-4c8a6ec5fcab@baylibre.com/
+[2]: https://lore.kernel.org/linux-sound/20260610-reshape-aiu-as-axg-v2-0-cac3663a8b51@baylibre.com/
+
+Signed-off-by: Valerio Setti <vsetti@baylibre.com>
+---
+Changes in v6:
+- Rebased on top of v7.4-rc6, which includes the following gx-formatter and
+  aiu-fifo fixes that this series now depends on:
+  https://lore.kernel.org/linux-sound/20261111-gx-formatter-use-spinlock-v2-0-763241aeca52@baylibre.com/
+  https://lore.kernel.org/linux-sound/20261113-aiu-fifo-fix-sleep-on-spinlock-v2-1-f72015c933bf@baylibre.com/
+- Use regmap_update_bits() instead of snd_soc_component_update_bits() in
+  the FIFO DAI 'trigger' callback. This aligns AUDIN with the fixes
+  done in AIU. [Sashiko]
+- Extended the AUDIN register range from 0x148 to 0x400. As confirmed
+  offline by Amlogic, AUDIN spans the whole 1KB range and it hosts more
+  IPs than the I2S/SPDIF supported by this series.
+- Added 'include/dt-bindings/sound/meson-audin.h' defining the indexes of
+  the AUDIN DAIs selectable through the sound-dai cell.
+- Krzysztof's 'Reviewed-by' tag on the dt-binding commit and Jerome's
+  'Reviewed-by' tag on the device-tree commit have been kept since the
+  changes above don't modify the structure of the binding/node, they only
+  extend the register range and add the DAI index macros. Please let me
+  know if you'd prefer to re-review them.
+- Martin's proposal of a generic 'amlogic,audin' fallback was dropped.
+  As agreed offline 'amlogic,gxbb-audin' is kept as the only fallback
+  compatible and he will use that also in Meson8/8b once AUDIN support
+  will be extended also there.
+- Link to v5: https://patch.msgid.link/20261018-audin-v5-0-4b8cc13a1b22@baylibre.com
+
+Changes in v5:
+- Take the PCM stream lock in the FIFO polling timer callback and skip
+  re-arming it if a trigger already did so, fixing a race on quick
+  PAUSE_PUSH -> PAUSE_RELEASE transitions. [Sashiko]
+- Cancel the FIFO polling timer in the DAI 'shutdown' callback, so the
+  timer is guaranteed to be stopped before the DAI data is freed on
+  driver unbind. [Sashiko]
+- Fixed commit message for commit 'ASoC: meson: aiu: add I2S Capture DAI'
+  as requested by Jerome. Since the code is unchanged I kept the
+  'Reviewed-by' tag.
+- Link to v4: https://patch.msgid.link/20261001-audin-v4-0-2476646118b5@baylibre.com
+
+Changes in v4:
+- Dropped the family compatible 'amlogic,gx-audin'. 'amlogic,gxbb-audin'
+  and 'amlogic,gxl-audin' are now the compatibles for GXBB and GXL SoCs,
+  respectively, with the former also used as fallback for the latter.
+  [Krzysztof]
+- Link to v3: https://patch.msgid.link/20260922-audin-v3-0-a760312c076c@baylibre.com
+
+Changes in v3:
+- Fixed i2s clock divider disabling in 'aiu-encoder-i2s' 'hw_free'.
+  [Sashiko]
+- Specified const value of "#sound-dai-cells" property in dt-binding.
+  [Sashiko]
+- Advance 'last_pos' by whole periods in the FIFO polling timer to avoid
+  drifting period notifications. [Sashiko]
+- Link to v2: https://patch.msgid.link/20260917-audin-v2-0-38de4bc1de34@baylibre.com
+
+Changes in v2:
+- Dropped FIFO child nodes from AUDIN in device-tree. Now AUDIN is the
+  only sound component and FIFOs are its DAIs. This is the same design
+  used in AIU. [Krzysztof]
+- Renamed driver compatible, using 'amlogic,gx-audin' as fallback and
+  'amlogic,gx[bb|l]-audin' as SoC specific. Fixed also other reported
+  comments on the binding. [Krzysztof]
+- Adjusted headers inclusion in 'audin.c' and spacing in the empty entry
+  of 'meson_gx_audin_of_match'. [Uwe]
+- Replaced 'snd_soc_component_read' with 'regmap_read' in 'audin_fifo_pos'
+  in order to prevent sleeping in atomic context. Also changed the hrtimer
+  from hard-irq to a soft-irq one. [Sashiko]
+- Added 'sync_stop' callback in 'audin_component' to ensure the hrtimer is
+  fully stopped before attempting to restart the stream in a
+  "start->stop->prepare->start" scenario.
+- Link to v1: https://patch.msgid.link/20260912-audin-v1-0-7fbefe928711@baylibre.com
+
+To: Jerome Brunet <jbrunet@baylibre.com>
+To: Liam Girdwood <lgirdwood@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Valerio Setti <vsetti@baylibre.com>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Kevin Hilman <khilman@baylibre.com>
+To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-sound@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-amlogic@lists.infradead.org
+
+---
+Valerio Setti (7):
+      ASoC: dt-bindings: add amlogic,gxbb-audin
+      ASoC: meson: build gx-formatter as a separate module
+      ASoC: meson: aiu-encoder-i2s: ensure clk divider gets disabled in hw_free
+      ASoC: meson: add AUDIN driver
+      ASoC: meson: aiu: add I2S Capture DAI
+      ASoC: meson: gx-card: add support for audin FIFO
+      arm64: dts: amlogic: gx: add AUDIN node
+
+ .../bindings/sound/amlogic,gxbb-audin.yaml         |  69 ++++
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   9 +
+ arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi        |   5 +
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi         |   6 +
+ include/dt-bindings/sound/meson-audin.h            |  11 +
+ sound/soc/meson/Kconfig                            |  14 +
+ sound/soc/meson/Makefile                           |   7 +-
+ sound/soc/meson/aiu-encoder-i2s.c                  |  12 +-
+ sound/soc/meson/aiu.c                              |   7 +
+ sound/soc/meson/audin-fifo.c                       | 405 +++++++++++++++++++++
+ sound/soc/meson/audin-formatter-i2s.c              | 174 +++++++++
+ sound/soc/meson/audin.c                            | 189 ++++++++++
+ sound/soc/meson/audin.h                            |  30 ++
+ sound/soc/meson/gx-card.c                          |  16 +-
+ 14 files changed, 939 insertions(+), 15 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20260831-audin-9cabb450cc94
+
+Best regards,
+--  
+Valerio Setti <vsetti@baylibre.com>
 
 
