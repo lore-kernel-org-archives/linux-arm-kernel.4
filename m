@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC186606A6A7
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:08:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38B660A2604
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 03:08:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A6rWB4cl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEMKuJ3z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LdBBqZ0n;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAYEdea7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JP85p51PvJNWlYT+AAnfd6TFcmbBnHEHIrrtQgQdHzw=; b=A6rWB4clQh3ku34EhnQhQe77dK
-	iwf0EwFZ2hS6K4bjXCYDgx0yYjuWQ3pm+VQ8R0hGm/U3dYNv5olFzUuWZbhCfQ+xxz6QstE656OIu
-	rfYrEo5vBzaTxiXKO+HGhr/vo7tB7i0C96aUel3N52bNr4LOQbSpXDA/QUmwo6jEuvKdwk1iiUAx3
-	saPSzy8b0oSv6tynfkkot2s/7DibyjOKx9nmN9ZwdAWxvgjUvx/yX2GNd41eEta+gcmgz0QHXY4bn
-	lEXrlegFLwUM6xQ2rFWN5CEmv6hIrwJJotfLt7sMhyRvAKpdP83es/raY4RDOj0chs6JsIIRE0bjg
-	U/cydx+w==;
+	bh=f0Fj8me6Y2lFtFDyaz4dRK7oNTqyHehkCuIy5hKaZOg=; b=LdBBqZ0nbLoGaXRTBqqutRlmbQ
+	ksN50RA7DTaekLzBnAWWziW20Ox/I/ss1jkAyB0QIGA21E0md4Kz2Gll62kgaWGKKzK+b/LZhYL2a
+	EUYOiscyBMVe2sRfmWso/2UkOjqYR63y0Et052fUaL46oK6VYHJnzGgnLvrX4vJV2iNB57JbbE/QU
+	PxbbmO67kI5UILAKHGH2e3kJ6wWUrPdd80c+lLYhD/8Gij0Tfz4xZRgKNElaYCehGRfXslBmccXtb
+	FrKWGUgFauEC3vZVSsDlb/b267HwinjPNDzwfu08LeR3RLGl+/Nm+YPC3Q5j4c6Pxj13IX7KzO/gl
+	o8MwJAeA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfNb-0000000CBi0-2OD9;
-	Wed, 16 Dec 2026 03:08:35 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdfNc-0000000CBjI-0JgS;
+	Wed, 16 Dec 2026 03:08:36 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfNX-0000000CBcY-0WSV;
+	id 1xdfNX-0000000CBcn-34Vc;
 	Wed, 16 Dec 2026 03:08:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 52DE360215;
+	by tor.source.kernel.org (Postfix) with ESMTP id D1C0B61289;
 	Wed, 16 Dec 2026 03:08:30 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797390510;
-	b=Rl3vABbkx22NvCIu7bOgSMYS5q8FKyvlxhbBFYHzA4soEivPqEB8WjvmaT0EPpXrDKor
-	 025LmX+uoIOraA49wat7CyVzs0ZnQqF2YATZ8zpblSjQdVe8bzXzBsMgLzJ8IQVCWCIqf
-	 8331DmRjw+wnWnFPVjl58VhzlGuuFe4PMOshFvmVkSTGt2oOjk4hEzZ/2X8c/HqcyPWW1
-	 wLQ0p0KrITktWTkPRJlXWKrox7rUM/GcoWqtaAOta3bpRtUP1NjrYdi+x0NkIEkdUeWsL
-	 rt9mi22npGJbX70Kfq4qUqCDKlq5rX1QPGhe0EtQuu5KM7ChHkzMUkqAqen6NDKLo/A==
+	b=l2MzLZKVoJIGvcVgHPfvJCstWbJUwD5tFypa1QGAK7UMwFo7KTfh/sO11S5b0RkcI9Lu
+	 iGRL/7dOzYhBq9Tq530I5aeC+OgbkRXGNtpEPQXmc9aIdlaaz8zWxGrdk0nZ2f+I/Flh/
+	 5PWiGuJWa77tzpgJztD3QliXd0Nh0o9v+jAPGL5+8+i2mDyw7ohNFO4WMKWJNxMYZyXoR
+	 6y5FwWI3AEhdvZFYYGyyURhIenp9KHIE2scmrjf+e1cFqyXkxmvRFMdfM3R8DCeHz5Y6P
+	 zuzb/WbPEOeHat5ha1WPETn06jMEvVk24HJjz46NLPyBIWz7rDF1gkZmeWp/rm/96JA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797390510;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JP85p51PvJNWlYT+AAnfd6TFcmbBnHEHIrrtQgQdHzw=;
-	b=BOHTH/f6HIV+OqTbPvWbLsNrebTjWYlQiSScJJk9dyEgAGVBI7BFPVfLpcZz9flQrVoY
-	 YBsFKqGdyRTqlHRaCbeB5nycFeFtoYjiJFfmuYX8mOJxyN6rD3XHxJfbDhOlvpT8+R6pp
-	 7qJllMKSGXWuVOIDoJfXgcs81SPJy4ojam5JywkPPtky9RhImAlZGsND0QgjaRD5PA6JU
-	 eBTBQPBiu07YqPdfPjamtzQcfUlND06jcv6CXs+ViIG52K6d9+Lhc1UXkiwR64uUPqZ2y
-	 jjLtnkVUSYrBMmaNHqK6gOh17G9BlRY50bNaKQ38pNCM+ytYQ59wtATYAXfoEaftgPg==
+	bh=f0Fj8me6Y2lFtFDyaz4dRK7oNTqyHehkCuIy5hKaZOg=;
+	b=ywx4iKBGRr5DeO07Dy1DWCa7w/lbx5jLfgcAp2/f6tF14lovJWSEVJ7gycW70LI0INxr
+	 MkCMA6R7nuL8TWA8qWZAfN/cl9Kg8+QvCVKcY9ywzngft0wT627r17eeVClQ7zTy3AgeB
+	 r7I4dSrsUYh2xthVbGbq93abwxoYs1sniW5P7eB+Vxdm92P4pd7ofyROP0AiSBqxMhEWJ
+	 M7yCobmcT/OB8dPz4Y8u/HiESEkGyp9BJFpO/qj9po9MBpcbjMkfP7DA6Z4tOH1csYayG
+	 wNS0X2ZkKT641JrEj+EC4oGUywkRtZwVHoOe729l8qkA2FaFH5dC+cc4hWdndRCkCRA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B0AEC1F01571;
-	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 463A81F0156E;
+	Wed, 16 Dec 2026 03:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797390510;
-	bh=JP85p51PvJNWlYT+AAnfd6TFcmbBnHEHIrrtQgQdHzw=;
+	bh=f0Fj8me6Y2lFtFDyaz4dRK7oNTqyHehkCuIy5hKaZOg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gEMKuJ3z5YyU1+gvpZ+1TNVGryXQyS3ophOFhgINWXsFy06k6W39CaLGCs1St3eKa
-	 OAhl/B3ljDBskimAQNxsdxrRVb9BOC6Tv+Gs4lmc8DLfIuaEjglJzFdUa1cQAaVYwV
-	 BVVI941KBXWW1x1vPf5E8sjB71aaNPeItU3pTO8y3XiW2djHHC2Zw7Hf3xkdLNPf61
-	 FuQxnStEWQtRV9oRazJnVC1QOnJheekSaCP19vYh81kgQKq7ysRqgqLke7KQqq31JF
-	 012Uvy1BY0KHtkg5i1Tq/xBOqsCSVBDJzFtyAbb2M7gdvshWCrEieGxx/HKKufJVYR
-	 Yh6gMq7cZYjWQ==
+	b=mAYEdea7Bl0UKF4TrViBZnpIXcZuz2YSc2QFUZ/XJ5LqgrChSdLeu78m3ex3iIvVF
+	 nBIVgcz53+55FqhERpDHKsDN6XgpYjgq9vtupTKrcrq6eZdECX8BzaKsEYOziCCfxa
+	 RFdO5gXqO9DqjJc9ZYR1+46FLrRawiSBfpoXtMaMOQLawgCyQrQSMpoA8zuDT3vTLG
+	 9UlvDVcGvBmjcDKdryezwDw4I5bAIlcuQtenNXVQEaqfCzB5ZP+FW+K0gxmnuFueXc
+	 lcLj9MRMcuZNHL7b9ZbWonilAIYuESLgttIMeIopFbcNUOlKhrXFTsmm/xkyyeCpCF
+	 uhPfS3NNbRKlQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3EDF85447C;
+	by lkml.kernel.org (Postfix) with ESMTP id 7230C54480;
 	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
 From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Wed, 16 Dec 2026 03:07:24 +0000
-Subject: [PATCH RESEND net v10 04/10] can: dev: add
- close_candev_cancel_restart_sync()
+Date: Wed, 16 Dec 2026 03:07:25 +0000
+Subject: [PATCH RESEND net v10 05/10] can: rockchip_canfd: cancel bus-off
+ restart before closing the device
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-rockchip-canfd-restart-close-v10-4-5343c16241a2@qq.com>
+Message-Id: <20261216-rockchip-canfd-restart-close-v10-5-5343c16241a2@qq.com>
 References: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
 In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de, 
@@ -95,11 +95,11 @@ Cc: linux-can@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  linux-doc@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=2569;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=1589;
  i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=KTn4wx1M/pj3xhNFQFQMT1bXizjEFNiTL9sDBRUUGyU=;
- b=g0xH35SIkKelLd5KCDBlMIqi1snyYPUtXpgF5FoWAC1Dfa0+5zV85TehPvVm1juobP4uX35U4
- XwO36s7D0CDBv/h3GEi7BdOBJKp6aiODzzA+KymjAAFp3MEMYiFgwHW
+ bh=BtiH+SpvjKvixfAAj78K/p0c/4nyK+OLusfbTHgtnRs=;
+ b=juCflY/AULZWVjWiTrjim7mesCkRr14EtggFF3OCvsci+SZla8C//+v9jZj0uJpP3FD0xueCM
+ /W3vekMbGMAB991nanCfx20kESoXX0AqopXvuem6rGgm0srfR5sB+SI
 X-Developer-Key: i=1579567540@qq.com; a=ed25519;
  pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
 X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
@@ -127,77 +127,43 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Cunhao Lu <1579567540@qq.com>
 
-Drivers may need to wait for bus-off recovery before tearing down the
-IRQ and hardware resources used by their restart callback. Calling
-close_candev() at that point also flushes echo skbs, which belongs after
-the driver has quiesced the users of those buffers.
+The close path cancels restart_work in close_candev() only after freeing
+the IRQ, disabling RX offload and stopping the controller. A concurrent
+restart can re-enable the controller and interrupts after IRQ teardown,
+or requeue timestamp work that accesses registers after runtime suspend
+has disabled the controller clocks.
 
-Extract the synchronous cancellation from close_candev() into
-close_candev_cancel_restart_sync(). Drivers can then cancel restart
-work early and call close_candev() after stopping its producers. The
-final close still cancels restart work before flushing echo skbs.
+Call close_candev_cancel_restart_sync() at the start of ndo_stop(), while
+the resources needed by a running restart are still available. Leave
+echo cleanup in close_candev().
 
-Cc: stable@vger.kernel.org # prerequisite for the Rockchip restart/close fix
+A bus-off IRQ can pass the scheduling check before close, then queue
+restart work after the early cancellation. The final cancellation after
+free_irq() drains that late work so it cannot survive close.
+
+Fixes: ff60bfbaf67f ("can: rockchip_canfd: add driver for Rockchip CAN-FD controller")
+Cc: stable@vger.kernel.org
 Signed-off-by: Cunhao Lu <1579567540@qq.com>
 
 ---
-Changes in v6:
-- Describe the helper's use by the following Rockchip fix.
+Changes in v7:
+- Keep close cancellation separate from restart and open error handling.
 ---
- drivers/net/can/dev/dev.c |  4 +---
- include/linux/can/dev.h   | 17 +++++++++++++++++
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ drivers/net/can/rockchip/rockchip_canfd-core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/can/dev/dev.c b/drivers/net/can/dev/dev.c
-index a893a49a3381..39271a3ef0fa 100644
---- a/drivers/net/can/dev/dev.c
-+++ b/drivers/net/can/dev/dev.c
-@@ -537,9 +537,7 @@ EXPORT_SYMBOL_GPL(of_can_transceiver);
-  */
- void close_candev(struct net_device *dev)
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
+index 1cae86973da5..59a79fe057e6 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-core.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
+@@ -758,6 +758,7 @@ static int rkcanfd_stop(struct net_device *ndev)
  {
--	struct can_priv *priv = netdev_priv(dev);
--
--	cancel_delayed_work_sync(&priv->restart_work);
-+	close_candev_cancel_restart_sync(dev);
- 	can_flush_echo_skb(dev);
- }
- EXPORT_SYMBOL_GPL(close_candev);
-diff --git a/include/linux/can/dev.h b/include/linux/can/dev.h
-index 346faddee02e..2a286f906394 100644
---- a/include/linux/can/dev.h
-+++ b/include/linux/can/dev.h
-@@ -22,6 +22,7 @@
- #include <linux/can/skb.h>
- #include <linux/ethtool.h>
- #include <linux/netdevice.h>
-+#include <linux/workqueue.h>
+ 	struct rkcanfd_priv *priv = netdev_priv(ndev);
  
- /*
-  * CAN mode
-@@ -115,6 +116,22 @@ struct can_priv *safe_candev_priv(struct net_device *dev);
++	close_candev_cancel_restart_sync(ndev);
+ 	netif_stop_queue(ndev);
  
- int open_candev(struct net_device *dev);
- void close_candev(struct net_device *dev);
-+
-+/**
-+ * close_candev_cancel_restart_sync() - cancel bus-off restart synchronously
-+ * @dev: CAN network device
-+ *
-+ * Call before tearing down resources used by the restart callback.
-+ * The driver must quiesce restart work producers before calling
-+ * close_candev() for the final cleanup.
-+ */
-+static inline void close_candev_cancel_restart_sync(struct net_device *dev)
-+{
-+	struct can_priv *priv = netdev_priv(dev);
-+
-+	cancel_delayed_work_sync(&priv->restart_work);
-+}
-+
- void can_set_default_mtu(struct net_device *dev);
- void can_set_cap_info(struct net_device *dev);
- int __must_check can_set_static_ctrlmode(struct net_device *dev,
+ 	rkcanfd_chip_interrupts_disable(priv);
 
 -- 
 2.53.0
