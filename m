@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D319606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 12:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCCB606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 12:11:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hc3H9h3C;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hyVkkyTV;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PwEadGCZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,60 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=; b=Hc3H9h3CMkbkhh/ATe98/RAZCY
-	IH/6A/LOkOvGgM53BMzJcCBuIFKOaJMPRQR4awS2FpIYdaRBw5Fjq7y7T/Ns+RWY5LDjinF9TQTdn
-	yFp38HXpTh41tHuUTRAkdOxtlFwXBmWHBW7Ka61DdHg70Vg3Mc22Te8wLX45zJpZ1FwcJkl3TK09E
-	8UADX2L2Q+VbBSUcI+qlfWiqgMJJUoDQJixWXaDVfhUADqtj7okPWm+2kAS1W+sgEiI5k4a7edW+B
-	lBDOkRRx5bx0DfdsZPP9J0JXZvEDU6VgT43C3HNt/IlKFIBWGc8PxfVxCu6a+3GQenMQ+0dvbP8Fx
-	BRf9gEIw==;
+	bh=tDUceW2ezD56l+eGchnjS8zGbT5GoLO5ci60FGXcxaM=; b=hyVkkyTVKqris/ZVtzN+SDdBD+
+	0DaOoUwA/GGVNncPoD0AC+7T//qZbrJ5cpxhpv8Lf4zeCt22MLHxgz1gKQi2B2gisYMkUpCaCe55L
+	FIVLKqSPzS7C/EHs9APCBvmwuqhX8YU5oRjiFhBvADHDFnEwMQQyw84fsh0XSIRUBHWy3JhGpmQr6
+	RwlSdPabpS7EFVLBvctnMNG87Weh87Yk7cErCxjhTv4X0Y8UiK8GMgfbkXT8//QrZpwa9BpXehGNX
+	b0PT8C7UZPtKP+okxHmA61dPeJh58TxkhYuLyTZK3aiaDCDtvxQTYY3rAgdPrpzm9rS1/HBeMagLn
+	eiOjdn+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnpb-0000000Dfkh-0Wu3;
-	Wed, 16 Dec 2026 12:10:03 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnpZ-0000000Dfk3-2Avd
+	id 1xdnqx-0000000Dfye-1lUE;
+	Wed, 16 Dec 2026 12:11:27 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdnqv-0000000DfyB-1ZtA
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 12:10:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A2DF761294;
-	Wed, 16 Dec 2026 12:10:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40F81F00936;
-	Wed, 16 Dec 2026 12:09:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423000;
-	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IGZmUeM6UIETr5r4aN2GR+e9WOfBNEN3CdcMMhUeTNbe/yN+TR9I9wR6VY8brkjrf
-	 JzA4Xhb60S7sA4unDWf8tFq3nNXyEt8f7k5KSCZ9zZMZ+uROQiqoDb8EAtJqGhsh0Y
-	 4AVOUumtLLzXyPjZydxhHlg2y0M5ZM0FKo4rF4A42DQwD1cCUrfoSQ6L6iQ9/JD9XJ
-	 PeCUZvTmA4pux9ojCZsNNAdjqRgtQjtdI22w6jzzO18TK+ToZtWprxrHbvTQ/lhXRB
-	 BUx8EXNc+3CDSCH3PV9l1xLyVl5ivwJyMw9oArjQcvw5byO0ip+2dMw010+t5+Ap/R
-	 4BQUg0ciQV70g==
-Date: Wed, 16 Dec 2026 13:09:58 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
-	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, Andrew Bresticker <abrestic@chromium.org>, 
-	Andrew Davis <afd@ti.com>, Ezequiel Garcia <ezequiel.garcia@imgtec.com>, 
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Grant Erickson <marathon96@gmail.com>, imx@lists.linux.dev, Joachim Eastwood <manabian@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-pwm@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
-	Naidu Tellapati <naidu.tellapati@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	NeilBrown <neil@brown.name>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Sai Masarapu <Sai.Masarapu@imgtec.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawn.guo@linaro.org>, 
-	Thierry Reding <thierry.reding@gmail.com>, Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>, 
-	Xiubo Li <Li.Xiubo@freescale.com>
-Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
-Message-ID: <ayJ_Nt2-GykWCyDI@monoceros>
-References: <20261210201114.3564859-1-lee@kernel.org>
+	Wed, 16 Dec 2026 12:11:26 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BA0E2143D;
+	Wed, 16 Dec 2026 04:11:18 -0800 (PST)
+Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 37A8A3F628;
+	Wed, 16 Dec 2026 04:11:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797423081; bh=WwpX/FPSEQiCcS68Ig4bjFv07MNTEAiGsEVjM+2vhXM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=PwEadGCZX0EVoicTywm2W00xzdyES8OSQqxl5H+HvWELky+nb0+ka79Qant0fo++I
+	 DqnZ5mCAq2/kr6o2I9m08mrDpck/MBsOaMQCgxy/zL8CLcJRdMIZ0+OXcwxCFuZvpM
+	 PQYV7PHZiCk/8R3XGkFwtvC3j7DINOoIRMIBUO3o=
+Date: Wed, 16 Dec 2026 12:11:17 +0000
+From: Mark Rutland <mark.rutland@arm.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] arm64/fpsimd: signal: Require ZA context when
+ restoring ZT context
+Message-ID: <ayJ_5Rllw2va3CUw@J2N7QTR9R3.cambridge.arm.com>
+References: <20261110221836.3265929-1-bradley.morgan@linux.dev>
+ <20261110221836.3265929-2-bradley.morgan@linux.dev>
+ <ee1998f2-69dc-419a-b388-dd4e08cc68d6@sirena.org.uk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="oczp32gs6itxbfzb"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
+In-Reply-To: <ee1998f2-69dc-419a-b388-dd4e08cc68d6@sirena.org.uk>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_041125_567563_AE7AEC04 
+X-CRM114-Status: GOOD (  17.85  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,51 +73,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Nov 16, 2026 at 10:48:26PM +0000, Mark Brown wrote:
+> On Tue, Nov 10, 2026 at 10:18:35PM +0000, Bradley Morgan wrote:
+> > When restoring the signal frame, restore_zt_context() checks whether ZA
+> > is enabled via thread_za_enabled(&current->thread). However, if user.za
+> > is omitted from the signal frame, restore_za_context() is skipped entirely.
+> > If the signal handler touched SME prior to rt_sigreturn(), ZA remains
+> > enabled in current->thread.svcr from the handler context, causing
+> > thread_za_enabled() to succeed and restore_zt_context() to write userspace
+> > ZT data without restoring ZA state.
+> > 
+> > Require user->za to be present in the signal frame before restoring ZT.
+> 
+> I supposed there's an argument that the signal handler might've intended
+> this but still, this does feel more sensible:
+> 
+> Reviewed-by: Mark Brown <broonie@kernel.org>
+> 
+> though as the Sashiko report identifies we still leave ZA untouched if
+> both ZA and ZT are omitted from the signal frame. 
 
---oczp32gs6itxbfzb
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
-MIME-Version: 1.0
+For the benefit of others, I don't think there is any real problem here.
+Sashiko has correctly identified that the documentation is inconsistent
+with reality, and I think that's a documentation bug.
 
-Hello,
+There are other issues with that documentation, and it really needs an
+audit+cleanup (ideally, merging the SVE and SME documentation). That's
+been on my TODO list since the last set of fixes...
 
-On Thu, Dec 10, 2026 at 08:10:42PM +0000, Lee Jones wrote:
-> Lee Jones (5):
->   pwm: mxs: Return early when disabling and fix error-path clock leak
->   pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
->   pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
->   pwm: tiehrpwm: Enable runtime PM before registering PWM chip
->   pwm: img: Unregister PWM chip before disabling runtime PM and clocks
+Sashiko points out that the SME documentation says for signal return:
 
-Applied patches #1-#4. #5 has feedback by Sashiko which (I think)
-contains a valid concern. As noted separately I dropped the stable tag
-on two of the patches, please disagree in reply to there if applicable.
+  If there is no za_context record in the signal frame, or if the
+  record is present but contains no register data as described in the
+  previous section, then ZA is disabled.
 
-Thanks
-Uwe
+The "no za_context record" case has never been handled this way
+upstream since the introduction of ZA context in commit:
 
---oczp32gs6itxbfzb
-Content-Type: application/pgp-signature; name="signature.asc"
+  39782210eb7e8763 ("arm64/sme: Implement ZA signal handling")
 
------BEGIN PGP SIGNATURE-----
+Upon signal delivery, where SME is present, we always create a ZA
+context. The value of PSTATE.ZA is implicitly encoded in
+za_context::head::size. Where PSTATE.ZA is 0, there is no payload data,
+and za_context::head::size only covers sizeof(za_context).
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsif5MACgkQj4D7WH0S
-/k6LAQf+N+tOi+iV/bVr5d+Q3pdB83jxQNPCD4hfWt/ydzfCFfp4W6CIXGcmHxfR
-J12j1q90gMiWNZwAG+vdoFpbT0Ls05SBj9GWhPkszx72U8x4kPdibVHbSs9StSIw
-ltAILUJeE9Bf5U1ZWnEQSv83QLktdlwkSxLATRxwqzIlarYU0zxrIDuP/JoyL1EB
-2DOxyq3btWcFHu+nuFwW1HAR9AsgEypmOwcG0eEE9xq8HuiCfPP7jdBxNUjcmzNh
-5XkaL4yPbIE77E1TSz/iwxmxC8PR+1CulvCj8PgFIQNklcE6eYQkIJXZzByDGM0O
-5h/wRphiSGl+sXtQW0YGsTEoumCT4Q==
-=RwPJ
------END PGP SIGNATURE-----
+Upon signal return:
 
---oczp32gs6itxbfzb--
+* If a ZA context exists without a payload, PSTATE.ZA will be set to 0.
+
+* If a ZA context exists with a payload, PSTATE.ZA will be set to 1, and
+  the payload will be restored into the ZA tile.
+
+* If no ZA context exists, the live A state will be inherited.
+
+As per my other reply, this is consistent with the way we handle the
+absence of any other context.
+
+Given all that, I don't think any code needs to change. The
+documentation is simply wrong.
+
+This only matters where someone is manipulating signal context, and if
+they get that wrong, they get to pick up the pieces.
+
+Mark.
 
