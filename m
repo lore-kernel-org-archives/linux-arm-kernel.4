@@ -2,137 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B740606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:52:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD24606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q3v6umAQ;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=cMcaYcxT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U9aKtL80;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-Id:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ZHz0mejf6ljq/PDDUjxfWITdS7cn14as8zK1Ug3Yj+k=; b=q3v6umAQivsU2sAmHAMl9wsIAs
-	lmnwFQl/9ZSLauKP7uq0+xhUbttl9V54erVqEC6MBBSkewE3m/ga30++D9F1uG2NzYULqnRLCXEp3
-	UoZ7emOEdjhgUg1a8bPfeh/Fh1PIlBF9NI4s0rNGm6hH5QYGcJvP8HIhr7VW9ZGaTXFGrTt96cq8A
-	AtzQQyBJl0eKzMYDOqmbnMdTORvRfMRpw8bNoHwB/iqhUJxyFrDeMFSPtxntgJquLhecBpCdZxRct
-	EU/1dnpBz8wTNgsUfsUTq7Co/NHOp9rnOjuXq1UsJFDdij662NXx9YGbhjm7dVjGNQ3MwQGkhMMld
-	Du8JMOSw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=9/iH6JNvDlCli5VJS6rD+NEVS0Bv6mMwB+9/tF5y22s=; b=U9aKtL80OGTucg
+	jygFObRwwqjpiZWmEyidiCg3BxoPrsCCmlDdJqqlVWhJ+J4dDdeBMeguS/lFB/fw8B4B6qqjG76k6
+	zypoKPjZRaHNvBLtYgyUz/8a74M+YBlkFD1VITzp9pd77D3PUZ2fIebQPl9cKZlCST0T1x/qrSZUd
+	1U7KP0oAj2JmI6mIsAfc0PqP2OVGvJkocb4tsgT4Spydz/iGtG+dYdEprM02NwDHwVACQJ3cjSYbD
+	g8pS+VYamVJt+UljL433Ad7cNYMsr+KjnkHG1yGczSs9wh6p/qtbyhaUKzJzXo4Pwk0ed5mtcm8rR
+	5V7bxmVmYoCCsg1/ZJ9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlfu-0000000DCvi-3zhe;
-	Wed, 16 Dec 2026 09:51:54 +0000
-Received: from mail-northeuropeazon11011011.outbound.protection.outlook.com ([52.101.65.11] helo=DU2PR03CU002.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlfs-0000000DCuQ-23GA
+	id 1xdlgx-0000000DDBH-1LxG;
+	Wed, 16 Dec 2026 09:52:59 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdlgu-0000000DDAd-32Ec
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 09:51:54 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J2+06tTGkDrKCnaZKoVjxTRyF0hmI98OeSg04Jn7AcrW6QDMtfpmKydShGAMMSOTKwhwIax9IZ0PFkg25nPc2J4fq2uFPQOMcxeXRnWtOoY7w91Xa4bwLAEpNen988OVvigMp0grTq0lb63L5c0OrA1J/5/FXW/YSuBbX2S+RK9OE7QYKuyjbtKoJymjRFn9kQ1MI77sfI1Z9UoEF7dVQDy2KW9oD18Q1wyygphxHf+UthVQNFsy2H0Td6NogZAR5/veLD6pTpvSF3WPNCCZIQlDBugzpZF426MfPjkyWpZBFkL3RTc2szfmBTNpPElJVCK5jfcZiwqcCtrBTYcdTg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZHz0mejf6ljq/PDDUjxfWITdS7cn14as8zK1Ug3Yj+k=;
- b=yiUQDukr//zo2e183dLmoS5BlxXYTE0f56SYdBissIUrwYVxEiuLiKHqRaQBSVOFy5Z6pCV3bxsAN1j2ltUDwMfoxUjeUwNa2X6oJ4yLwJYVTEgWaAl6K6w2R0vh1VYQBFGO/KC8ZrmgthBrIZIif1PIETIg5HfZ8OmhdpDTDT3MafOQnjC8WX3UIqRj2XW4iO+//pklonDCtSU8y2vUajyKZqIwYpZ/FPyDzvDa42hRZ/pUMOKnOX2Ec0HoTApj0dxImHPPTHj3fyBbchsW7E2nU18+9r1FB0p5uLEUTXbZ9Mp2MA0k/grZmKaj1RHMtQDThF6Zxz+xfHTZH0JQHQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZHz0mejf6ljq/PDDUjxfWITdS7cn14as8zK1Ug3Yj+k=;
- b=cMcaYcxT3uLOS1wrDjMlLZO9T3MQzNGwt0eJCGP1wyN/eU2Q2cHwgoa32hu1qDasahSbTcyHons9LOgicRAtQmMl3ZmxyWDxcUp7uDB83e361132srWvFHeQUXCdzRg2yVgLTgapFXQ7NpnXwcWyChWOGjlhf1pldT+dvnTBKkOhUuY3aPOjXxomRNtdR2JW7Iga5Wq/vg/nERhPKa/Bbp0GTdJl0VPnsWGvg9CC0ll30fOuc+ge21BS+LdEeDaACZp91Qlvh+Zd2fJwLemr9+siR0ITN+e7b4rpnpHgiXPGeDqASxZdcAtQ5Fq9AD7pGQnHjRV68LrSN2ITLo8aVw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by GV2PR04MB12607.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 09:51:45 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 09:51:45 +0000
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Thinh.Nguyen@synopsys.com,
-	gregkh@linuxfoundation.org
-Cc: Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	linux-usb@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	jun.li@nxp.com,
-	advaitd@mechasystems.com
-Subject: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect before xHCI reset
-Date: Wed, 16 Dec 2026 17:57:03 +0800
-Message-Id: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR01CA0015.apcprd01.prod.exchangelabs.com
- (2603:1096:4:191::15) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	Wed, 16 Dec 2026 09:52:58 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8F031143D;
+	Wed, 16 Dec 2026 01:52:52 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.93.60])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DDB7B3F86F;
+	Wed, 16 Dec 2026 01:52:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797414775; bh=bt0JaQK2+fft3EbgaeBUx38DBE0bakM1fjX+uDB61tI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=g+80zifX3o2ACCZvY5uh/D1cvbLHJv0zO0mjbX1bBdsHgdvSQkDbjXuSKlfaIKydd
+	 zUaYuP4T9fNZ0u/tdJQlTJ8KGFSQeZ5GQYbizGrsPOUoQMBAtg26aWhQ552VwiIhLL
+	 ebWgip3X1VvgrHRAsqJqcMWMPlz5CL+hmaRGjgp0=
+Message-ID: <4b579e41-56a4-4561-8186-b82f87cd38a2@arm.com>
+Date: Wed, 16 Dec 2026 09:52:46 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|GV2PR04MB12607:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 70be0505-c6fb-4e70-a615-1364d157a75d
-request-id: a31225e7-04de-498f-cb6c-08df5b5a31c1
-X-MS-Office365-Filtering-Correlation-Id: a31225e7-04de-498f-cb6c-08df5b5a31c1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|7416014|19092799006|18002099003|10067099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261022105027099003|261021121427099003|261021123027099003|11063799006|261022075727099003;
-X-Microsoft-Antispam-Message-Info: rKy8w8dV8Yvybd0mayif245YMFuGNCQ+IzQgH4ngjc5HcX9MZ2hrSv88oHl1fnMfqro9wlJ7gy8sQ8CvqoG74BB+5DBGxyA5YKfHe+jNj+OGfadtkFdB7SwYjedbGZ+1wx/IKRHL3akwsWz9x/GOVuweQq4ezAd5+Ke4IOx7aD0D3LABg0194ZdRtEXN/AwgrVvPTRoGnyjSB5gQLcCUsszDFMQME/EZPFkNkLU2cehSZ0W63VNJxAAPTPAqu72BQJdKDMtU/+0y/5XrLxtOTBP+VkkdvGPV7TDLMI8/9WX9LwMW3yZrQTobU+BJ/Pu8svxrbzm+2jIMH9jx/DqMqG5phaCBBoo+E2J5EOTrW3vKoJjEHMNhZPfbFUyTNgvt3fSOWpZiTxXZ6y9GrojmRPBSrHeVNm3Xo59cgS8320ZjUrwTgAINd6pIzOSZIoXE83XL52W74WCqhJGyhftDLPD6h1d+OxKj1qjPU9ID1fN2YeNoXhYzgNi1+5Qt4tBx338BOQUe7D2CyLKHb27bUtKgzIdop0txGegVgKEZxMxHsJQcCmeepdf3nl9xYufnHxtsQt8NNBpEO2lkZTLlaAnqN8Hu1nRBx9qoRq5pHf5TDYGi0ctuGYbDakvit0J3WOH1aPk2h5ubCq0gnJfqpJUZiCF+RJlh//7JAyABHH4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(7416014)(19092799006)(18002099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021121427099003)(261021123027099003)(11063799006)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?RnFwWDFOTPul+MQZplfUE4yB5F9qp3LtkzXpipp5dhXX2QCr3lWLLHZXMf6o?=
- =?us-ascii?Q?9nEsZq3AowljG6A79uMsoqxtlszw7L7lfYchKwctJdoerFyNMcXHyV/kWBhN?=
- =?us-ascii?Q?oSHjAM11O1S1EE939l7j5yrnVesSRTgRCluj8Q5VmQ3C7I7pXogfbekbOkzF?=
- =?us-ascii?Q?xzPpAm2carPO7SsxfCA3wZAAL5xY1SNhtfYa8rmT/kGninJ+veDVtQvK5iPd?=
- =?us-ascii?Q?zVrpvKfQaZpk6Bl2FAGZGedxIeGJkOM5puiyJ8y8I5DZaQUk1At+dbMIdp20?=
- =?us-ascii?Q?1mevgOdgO8CN/EZETmm+osBXl5drp7aS3N+OGSJLzJUyXmXtBn5puUw3za5i?=
- =?us-ascii?Q?+fCH1xsJcO0Ft/ei3cemuzFuYnJxFBUUUj6vJIdC4RTmgJx28rfWYcDCrHeJ?=
- =?us-ascii?Q?01wPwCir9yfmbmJ71/XqOtd3sq6AXQ9K9h8v4dVYSmBYlbCvSxFivCa8YMo2?=
- =?us-ascii?Q?Ir7x6gW9tOfh4kF2+BS0a6bmtgVyhPajybF3bPjwtOBsGz3KivLUyM7gcdtG?=
- =?us-ascii?Q?d9EJoqt579vwniVDcFE09AUM+fuggDTf1lqcjYaOgU4zRwkpFb4lryiaVe09?=
- =?us-ascii?Q?FytC1J+pYssCFA7uOJBRPNjMYyhWipOFitpr+ZOPf1Cd1SKUMZo4XliKvyIg?=
- =?us-ascii?Q?nwRSOFAmrwdvdtfwawaf+4R+N5injlpYqctuu3+KYytEGhJjN/pYq2m7mKzk?=
- =?us-ascii?Q?J65DSlYKApLMAQO/Z/4GpR5Z5j8jBv0yGYvOa60lBLB86G3fQzjl1qGRhBZo?=
- =?us-ascii?Q?BRKYJ1jKQS6sTo8W3H+9P3OdVs+oGBL9hR2JfDLm1UFVEespVaE5Qf7tcmRc?=
- =?us-ascii?Q?2ZCRbh2LxVNKwa3zdoRlcxY3ZcLxjM9F4UyUWM5qA0nj/Hfa/6Wr/6HNiy9y?=
- =?us-ascii?Q?hxTH8spE/NYmw4Lku4ifrsf1va6HLuTaunPqg2tFh/Q41chH9b4FqDq31qsC?=
- =?us-ascii?Q?0sZY0Dp569MPRkQshje0DVva9KrljG7ce2fiQvwo6ocxtgeKY7P4KM+SjxIF?=
- =?us-ascii?Q?dqQd/h8ktDKvrAijitT4i1M6aNt/Ds58+pHtiYp0dDMl5fuCxmDGpexM5wm2?=
- =?us-ascii?Q?ak4AWQtN014NBpA6L3lRyQ7r7hqreScAgb+FXUCecKoZEc1clif+4t1vep++?=
- =?us-ascii?Q?y86u1LG3mKpAYlK60q+zNIZ6SW36y6kOlE/OANg8YDk5MC6ZqNmxG0SMvy4M?=
- =?us-ascii?Q?1lwrVVwKuNEpdYiRteN55M7GY+mPx8841I9elSDb8BReZfcrJm60ytQkGNma?=
- =?us-ascii?Q?3h3UMPHGspIkuwfNxOILzeIzxVVutwm76MVeeY2++Om6XBb5FsHIFYvMcwQ4?=
- =?us-ascii?Q?ZSrDtlNcadN0QEYkk2M6Vs6qd8o/WxMVMyVkwdyOmYfG6V27wZHye3MPhCOp?=
- =?us-ascii?Q?LaImbO05juWH9cnRxTpZZlqQCa+ppJ6LuC9YCCig5a6RGxS9++lrpORxxBqZ?=
- =?us-ascii?Q?6e18t+fT1l2Oy0jgLUG2XunwY+RgX+ZbKY8FryJ71Ha8B992pIC8iiVOm/0R?=
- =?us-ascii?Q?zcF9tjLzTCRfDEW6ENjn8FUnD7PJfm/MhrH6bP66JR2/o9miiM+fmxdy6k/N?=
- =?us-ascii?Q?W4B/gKoT1Js3h8mL+3NsmZQ8VdyeuVxavHleW7ihx7N89V4yrs++gsb1jwpj?=
- =?us-ascii?Q?ynId31KGMdLlbSL/gqA0CC/be1EhVThrAB6yLyciaxc6LUsfqQIv7OvgNSlF?=
- =?us-ascii?Q?Sf9RpuHXkEj1vlezGHC2tiL5I0bqurlK9esSdHwXKz8Dzcdh7LS98pwOQz//?=
- =?us-ascii?Q?IcWWPcWgALrNjAM8QqAaaLZ3h11wx1NU4DgL+4GI8BTTip+mOPYS?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a31225e7-04de-498f-cb6c-08df5b5a31c1
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:51:45.3909
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aMuDX8lw94a+bDzaXf2TSoVsP0N535bNxqD4w6CwlaEDOxer7/eoUKRxI7mjyWbFhssu+yrEHgW4bLuJEyx+TN4AE/Ez6egtpkgn2QTEjnCLB/T/Kjp4wqxBbXezY8Go
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12607
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v6 4/6] arm_mpam: Add support for memory controller MSC on
+ DT platforms
+To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
+ Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
+ Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
+ <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+ trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+ ganapatrao.kulkarni@oss.qualcomm.com,
+ Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+ Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+ devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
+References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
+ <20261214-mpam-resctrl-dt-knp-support-v6-4-d66399ede171@oss.qualcomm.com>
+ <9edcc425-0884-49bf-8402-0f435af052d0@arm.com>
+ <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_015153_059188_11DE1390 
-X-CRM114-Status: GOOD (  18.17  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261216_015257_037646_06AB87BB 
+X-CRM114-Status: GOOD (  24.15  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -143,78 +92,144 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xu Yang <xu.yang_2@nxp.com>
+Hi Yin,
 
-When the host controller loses power during system suspend, the port
-state is not retained. After power is restored, the port starts in the
-Disconnected (RxDetect) state instead of its previous Enabled (U3)
-state.
+On 16/12/2026 01:45, Yin Li wrote:
+> 
+> 
+> On 12/15/2026 6:57 PM, Ben Horgan wrote:
+>> Hi Yin,
+>>
+>> On 14/12/2026 14:55, Yin Li wrote:
+>>> From: Shanker Donthineni <sdonthineni@nvidia.com>
+>>>
+>>> The MPAM DT path only handles cache MSCs. Memory-controller MSCs
+>>> cannot be probed yet.
+>>>
+>>> Add support to discover memory-controller MSCs from the device tree:
+>>> derive the component id from the NUMA node and create a 'memory' class
+>>> RIS, and treat a memory parent as accessible from all CPUs.
+>>>
+>>> Signed-off-by: Shanker Donthineni <sdonthineni@nvidia.com>
+>>> [ morse: split out of a bigger patch, added affinity piece ]
+>>> Signed-off-by: James Morse <james.morse@arm.com>
+>>> [ Yin Li: fix context offset conflicts; use u32 instead of unsigned long
+>>>    for component_id and compare against ~0U; drop the arm,mpam-memory
+>>>    handling (a phandle to an external memory node), unsupported by
+>>>    arm,mpam-msc.yaml ]
+>>> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
+>>> Tested-by: Ping Li <leeonion.muyu@gmail.com>
+>>> ---
+>>>   drivers/resctrl/mpam_devices.c | 44 ++++++++++++++++++++++++++++--------------
+>>>   1 file changed, 29 insertions(+), 15 deletions(-)
+>>>
+>>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+>>> index bc8d45a3a392..51cb7e691e1a 100644
+>>> --- a/drivers/resctrl/mpam_devices.c
+>>> +++ b/drivers/resctrl/mpam_devices.c
+>>> @@ -366,33 +366,45 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
+>>>                     u8 ris_idx)
+>>>   {
+>>>       int err = 0;
+>>> -    u32 level = 0;
+>>> -    u32 cache_id;
+>>> +    u32 class_id = 0;
+>>> +    u32 component_id = 0;
+>>>       struct device *dev = &msc->pdev->dev;
+>>> +    enum mpam_class_types type = MPAM_CLASS_UNKNOWN;
+>>>       struct device_node *cache __free(device_node) = NULL;
+>>>       struct device_node *parent __free(device_node) = of_get_parent(np);
+>>>         if (of_device_is_compatible(parent, "cache")) {
+>>>           cache = of_node_get(parent);
+>>> +        type = MPAM_CLASS_CACHE;
+>>> +    } else if (of_device_is_compatible(np, "arm,mpam-memory-controller-msc")) {
+>>> +        type = MPAM_CLASS_MEMORY;
+>>>       } else {
+>>> -        /* For now, only caches are supported */
+>>> -        cache = NULL;
+>>> -        return err;
+>>> -    }
+>>> -
+>>> -    err = of_property_read_u32(cache, "cache-level", &level);
+>>> -    if (err) {
+>>> -        dev_err_once(dev, "Failed to read cache-level\n");
+>>> +        /*
+>>> +         * For now, only caches and memory controllers are
+>>> +         * supported.
+>>> +         */
+>>>           return err;
+>>>       }
+>>>   -    cache_id = cache_of_calculate_id(cache);
+>>> -    if (cache_id == ~0U) {
+>>> -        dev_err_once(dev, "Failed to calculate cache-id\n");
+>>> -        return -ENOENT;
+>>> +    /* Determine the class and component ids, based on type. */
+>>> +    if (type == MPAM_CLASS_CACHE) {
+>>> +        err = of_property_read_u32(cache, "cache-level", &class_id);
+>>> +        if (err) {
+>>> +            dev_err_once(dev, "Failed to read cache-level\n");
+>>> +            return err;
+>>> +        }
+>>> +        component_id = cache_of_calculate_id(cache);
+>>> +        if (component_id == ~0U) {
+>>> +            dev_err_once(dev, "Failed to calculate cache-id\n");
+>>> +            return -ENOENT;
+>>> +        }
+>>> +    } else if (type == MPAM_CLASS_MEMORY) {
+>>> +        err = of_node_to_nid(np);
+>>> +        component_id = (err == NUMA_NO_NODE) ? 0 : err;
+>>> +        class_id = MPAM_CLASS_ID_DEFAULT;
+>>>       }
+>>>   -    return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
+>>> +    return mpam_ris_create(msc, ris_idx, type, class_id, component_id);
+>>>   }
+>>>     static int mpam_dt_parse_resources(struct mpam_msc *msc, void *ignored)
+>>> @@ -2543,6 +2555,8 @@ static void update_msc_accessibility(struct mpam_msc *msc)
+>>>       } else {
+>>>           if (of_device_is_compatible(parent, "cache"))
+>>>               get_cpumask_from_cache(parent, &msc->accessibility);
+>>> +        else if (of_device_is_compatible(parent, "memory"))
+>>> +            cpumask_copy(&msc->accessibility, cpu_possible_mask);
+>>
+>> How does this work? I thought you were allowing the memory MSC to be at root level.
+>>
+> 
+> Hi Ben,
+> 
+> Yes, this series supports memory-controller MSCs only as direct children of the DT root, as shown in the binding
+> example. The existing root-level path in update_msc_accessibility() handles them, so they never reach this branch.
 
-After the controller is switched back to host mode, testing on an i.MX8/9
-SoC shows that it takes about 2 ms for the port to leave RxDetect and
-enter Polling. If xHCI is reset while the port is still in RxDetect, the
-port does not issue a Warm Reset.
+What's the benefit of having a special case for MSC at memory controller under root rather than having them always under
+memory? Do you have a DT system with an MSC at the memory controller. I think we need a dts to justify this addition to
+the binding.
 
-This prevents the link from recovering because the USB3 device may
-still be in U3. Once the port enters Polling, it sends LFPS.Polling, but
-the device does not respond as expected. After three Polling attempts,
-each taking about 360 ms (tPollingLFPSTimeout), the controller reports
-the device as disconnected.
+Thanks,
 
-If xHCI is reset after the port has entered Polling, the port issues a
-Warm Reset and the link recovers quickly after the device responds.
+Ben
 
-Add a 2 ms delay through the xHCI resume quirk before resetting xHCI.
-This allows the port to leave RxDetect so that a Warm Reset can be
-issued, avoiding an unnecessary device disconnect during system
-resume.
-
-Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
-Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
-
----
-Changes in v3:
- - Check dwc->xhci_power_lost as suggested by Sashiko AI, it's more
-   meaningful than previous check condition.
- - Drop the addition of the needs_full_reinit flag in dwc3-imx8mp.c
- - Use fsleep() as suggested by Frank.
- - Add Advait's tag
-Changes in v2:
- - Rebase to latest usb-testing branch
- - Add it to newly added dwc3_xhci_resume_quirk()
----
- drivers/usb/dwc3/host.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
-index 8c38b1119198..71438eab3c48 100644
---- a/drivers/usb/dwc3/host.c
-+++ b/drivers/usb/dwc3/host.c
-@@ -80,6 +80,16 @@ static int dwc3_xhci_resume_quirk(struct usb_hcd *hcd)
- {
- 	struct dwc3 *dwc = dev_get_drvdata(hcd->self.controller->parent);
- 
-+	if (dwc->xhci_power_lost) {
-+		/*
-+		 * The port needs some time to leave RxDetect after host mode
-+		 * is restored. Delay the xHCI reset until the port can enter
-+		 * Polling, allowing a Warm Reset to recover the USB3 link.
-+		 * The following value is tested with i.MX8/9 Soc.
-+		 */
-+		fsleep(2000);
-+	}
-+
- 	hcd_to_xhci_priv(hcd)->power_lost = dwc->xhci_power_lost;
- 	dwc->xhci_power_lost = 0;
- 
--- 
-2.34.1
+> 
+> I missed the "memory" parent check. I'll drop it in v7.
+> 
+> Thanks,
+> Yin
+> 
+>> Thanks,
+>>
+>> Ben
+>>
+>>>           else
+>>>               dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
+>>>       }
+>>>
+>>
+> 
 
 
