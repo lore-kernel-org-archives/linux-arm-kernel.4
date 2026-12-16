@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF01F606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C175D606A31D
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 13:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aCTX2+Yg;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K16UjctB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DLrC+Zs1;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcZveQeT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AR99HK6DDi7Smb+uQVriXpELPvVNU+z019dBU0/6qTw=; b=aCTX2+YgQK2P/s
-	AOqxJUqCvpEiLL79a323qkdsiH3/BkhubhBGPSmBzz62K4ENBv+VC5iC1We2GGQvM+P3hzT2qCdbd
-	DBxSsQLB5pWibRbjanzV2X4o/OMggiJb/S8yt+ggJR2mvqySBq8PkB4EgAUmX0siyBQIQrHnU8+Ap
-	yly04BcXkOWo+kkss5voFr6WsMVFeNmfbQKE/Qf8qHYbhjexalJ+4WVQYTKAN5nVCw/yy2rhIjClN
-	GaM/HDAzYnfk4pFKybmpLA0vNmMjPmpL9Nm/NjVKX7jh7TLlIC0im2lfD5HZBbwY8KswgDswO12fI
-	wf4MpjIg3Z1zIqkZ0VWA==;
+	List-Owner; bh=RO9FXhU9P5cLXOTUX645K3GoYS2FsUPQbaJ8CP7wAtI=; b=DLrC+Zs1VNSqCS
+	1y83gnTACh6A+K12dvhJdCKjpFRDm+uklWffOd/DF4lZkWeU5Rz1a97+KgUb3My+dghPSN5nWoGlK
+	fRcjATP2n3rqYV7svsDTmtCGDcHKpxn5GU5XbeX6ouJIWbNq1J3LVL019uKeKavHKCbNhk1kVg/A3
+	nRCWtOegJZWqZkeJJsYXK7CN0T/4ROnKaajWzsMJ8hWqjqtSnSo4hRb011XU78wggtQChVK6zBOQD
+	SvAZ3Ck1rBc0MixySN1UugJUsghE12p/ed93+hcKI1nmUstWowtCC4gR7xZUK8wvLT/99hYbWKoBU
+	I0RueiO0LMUaaszjuoGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpX3-0000000DxCz-29qx;
-	Wed, 16 Dec 2026 13:59:01 +0000
+	id 1xdpX2-0000000DxAm-1IEL;
+	Wed, 16 Dec 2026 13:59:00 +0000
 Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpWY-0000000Dwqh-0PeC
+	id 1xdpWZ-0000000DwrW-27QY
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 16 Dec 2026 13:58:43 +0000
-Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-33fb4680717so4930922eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 05:58:29 -0800 (PST)
+Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso2999512eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 05:58:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429509; x=1798034309; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797429511; x=1798034311; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AR99HK6DDi7Smb+uQVriXpELPvVNU+z019dBU0/6qTw=;
-        b=K16UjctB8A8uHXWMgZQACKEToVTklgM25/t6aGq8peFoPRPmFjSfb3WCAZGsqxAEDq
-         2+K9c9CiBPcIe642NKDxrGchiTfQDgoSz4lH3QHBxrAeBD4S/4189YzN5fFN9S7+wBlc
-         FnqNqWHro027Jhwg4HWeSBUBefcDJNJDKVi00nlORRnGMIBQwN1qEiCJsrDTN8WoCgXb
-         U0WCW8ea8ipEaTLfFlj5fP3xfGyESA0TIflAsuA2PfX3XMINbepH4KtQhHF4SrZNrdxX
-         4WbagYzeUFb8pX8Udzhkl8YC/dOXWLcZVJ5uB/PmzwMWsvnFs/STUfiyTaNE+aX7nmJ1
-         sTZQ==
+        bh=RO9FXhU9P5cLXOTUX645K3GoYS2FsUPQbaJ8CP7wAtI=;
+        b=gcZveQeTCx4UdJSwWZfGsCQPrqCyAjNCsc5zOL0uQofiR/Hu8BNKO/L9pL2qMpKkJM
+         8lwfmmvgLDUP03owfd8iyZqUnk54fA761Mi3WMFqpZbCOZswr2J+i+mTR8WZrXHuQrbW
+         uElacL+80GHaFDFkkfdLq74GkPs17rdzRkw3A8eA5s3lSGW8fvLhede5V9a0PCY20aBK
+         06g3WJDv1b9yBR0ANmcta+U6bpDsQjj4WdWiyv1fRZoigwwtVG6B1urr6qlY3UPllxOX
+         VAu0UsetJwvDDYJbfq3ZuDkKMSdi+gwad2NLgZlmRr9QGwR3P/krbHZcbq4vD+skKN1d
+         HbAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429509; x=1798034309;
+        d=1e100.net; s=20260707; t=1797429511; x=1798034311;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AR99HK6DDi7Smb+uQVriXpELPvVNU+z019dBU0/6qTw=;
-        b=LrQ9vjghZiPWNMR/JbhjYnmW5sRkE28s40Yc8oCYQWt3XOG0r2XJAunHTczNGCFOh/
-         P9Msa4GdqM686oAWAx9xio3RVRlr1KBXJlnInWzZ7d9LHDz/UrLdbByYkXpSo0Gisphy
-         RqF8w4VZdqg4yuf0DwXo5s8C3fGwWiX3sTrY2kvNZEXLg1vzLxN/D7gwjHuxmZ3dlvtP
-         BXAcD3+ndjvpbofw7FbmEumK2yHR18wyaw6cccdRE37Sq0pRqL0aFqOWbWRMb8groI3H
-         Zqb7GP7OrF19ob8Z2QBd0SyxmeHFiPwyoS3DbBMRf24KAJvEy/NePZTcpVoaiYpkpyh/
-         F7XQ==
-X-Forwarded-Encrypted: i=1; AL+hErHM+w89AYkz+GyGRieo4NjJDovSecEdTAbx/NeGd57AeMhEeuuf2Ca4P4c4dbTFZ6mAWnKrAaqEO/7hLOT3ox3V@lists.infradead.org
-X-Gm-Message-State: AB4q+uExKuFXl/tMKcKD7qyIIXHRvzg9VeMNMiBkstbhd3kVJK4udzLk
-	i7a6vsx478vHBuYp2wRrE+PQJJ6kwLbHrYDmYa3ciAZDOvfN85JFEwHB
-X-Gm-Gg: AZFdTZdUS+HPVsQfKZis/UQfdVqFT5XCd0MGHckcgPVJyknnFjDDUsm1YxXbsy7xODY
-	zzM/hAT/1+ZiBChaeItfr6v2SB2cWhIKD+9pktEufM1HCjiD0sjgRkX5LK8D0IKONJoaKffU+ht
-	qMwkO9Rl2stp6UNo76AfMqYQtUmoCsUcma5OWTgCw+nighGI0lPXcOeHpvT/MP/h3ODoNVQyivK
-	MvVfBM8ZLld4Py1GC1MRaYqzGpQh/WWVF8P819feWF8+CHI0dN/1kC+YirY90ERAg+WzcnUfSKa
-	8tzaxHz/8aEav0xyKI4D/AFDQ6L1D7nA1tkZVgPWPxzlvK55l0opYrOihzOldokAQRU1GCcDZ8S
-	DCvZjdgkBz3ZI44iFKP7ZGAsX/F5q5sOd+MmRvddkvmCvMiGprInkMtXXizUmi4yls4fqvz42IG
-	TvyPbyzndEQ5WXBXqhe5uFE25RKgy0xDK4+6LpLPDvWp5ZUYDgikcKVcjRdqQYd+gndr2BgZxcG
-	W7ONDFD2nVS4Dhk4UlqMpaxSzkJplBATZ7GxjEe6gVIdx8rUTDpgKP8aaWS9HDCssYtLNoBSYqD
-	GJKbcI1imakYFgcLTAWS1zR8qHHoO+n6TBVzV0H5IdBs8KdWTGPawQ2uEULnpKDtNWKZpOZxjna
-	CBzhAFRarat9IImMnFcoV
-X-Received: by 2002:a05:7300:72cc:b0:386:cf0c:8482 with SMTP id 5a478bee46e88-38a577d22c0mr2823034eec.24.1797429508963;
-        Wed, 16 Dec 2026 05:58:28 -0800 (PST)
+        bh=RO9FXhU9P5cLXOTUX645K3GoYS2FsUPQbaJ8CP7wAtI=;
+        b=rJPjvw9a5MKI8QgDMAA0dy/3j/7XZRMMPN15kP7Olsvl8TdtJJXJUfj5yB2lfZMvY5
+         LzvvxOwK2SrqJxnyoIzzL01YTaSru9WqIcOL4p+PQBDAdzOIHVPq9bP4a4xKEpuqy0Yk
+         cYBiYf5I2yt0RbPKH/ZICG+59R8h3MYb8IIBGFv0jEchcbO0KQQj5hrXDGsnQ3ZMFW6v
+         olfTDDK3dElooVVNI4rhheZWxw+rRIecI10vjpuwCDXAP+s9ngrUDeNEAh/Fd4r6BgD9
+         kNHWwTP/MQl3lsSUm0NM3ivXRw0KJGqDl2k/W5aOrfUP8ToOYs3TGS6uhUHm+3FkqbgZ
+         GNPw==
+X-Forwarded-Encrypted: i=1; AL+hErEJYQWOiFyAS1ha87WrpBtoXiIvnnk55vYHqGqJ7Y9Pgpwq16IfTaSRKXOu7ibtozuhIexSP1kIePs97Sb7RS8T@lists.infradead.org
+X-Gm-Message-State: AB4q+uHdWTLdFWShEjZNYtlGWi+s1MBYNvOF1crd5y+NWMCuIAMCWCE/
+	9YfVSi/rlqPu1wNO1k55y+JAC4R521GSkrModloHBukr1Kcr+FXBUb2a
+X-Gm-Gg: AZFdTZeHHifEpAh0nOjqCyuKThDrJLZDrF5TPR8auM7F0ekqdlNQPsVuRBpaPDH0u7b
+	yMFMDe2Z4gBWs0gF00bQao1/LdVrkfVT4jjvU64dcw/WsqcFVKat9mp7LzBRTX2E5TdPOcCeFjS
+	G4aUcj7dM+QGYKIIwqnrlR8A8Qq5s6aEtkYrnaqeuzKgX5a9G8doEs/Eq4Ix2/GguAzuMcdDIgY
+	yxVd1UG+lsyDc7U4iyaL8CP4IgCxBWm70QMVvU3njWawA8H7+p8/3ZPrldAU12+fMG1/Lxn95ue
+	kLoUYGGf9pFxbjMBR2CYEqzF6U15DOmHbSlwTg188Em3qVYal7ZomivU4Sf3o6HkcvcE+EPJuyw
+	+0lz9zKZjWH84ux64hWMn6NxEpBrjTxj3BYbkoQ9PPa55IA/k0GSzG7/fpD3hkms+jbJ8OV7uKG
+	RWgbryP7voRY+JIjo5nejEmJ5ykNcqOZg7EEuTQ/AwSTelGjq8N/WRRR49UOyB4OarTCcyiHfKN
+	kdLchsCrTK88xuBmXJWf2tJYQFLtOnMv6Dl1KXyLeQrXP97Jc7QuQcKVqCUciqEIkJrp0B779sa
+	GUvV52UTO1Gb06LJjMwK4vSZQ6hQdoQw3W0nDybbBrg2ICSRKkVilt/DC0599FCO29gmIb2yDzY
+	i1Y0zlAd69BZ+JaXK3LT+
+X-Received: by 2002:a05:7301:d80e:10b0:389:c27a:e550 with SMTP id 5a478bee46e88-38a577be4c5mr2064254eec.25.1797429510396;
+        Wed, 16 Dec 2026 05:58:30 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm12212946eec.11.2026.12.16.05.58.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm12212946eec.11.2026.12.16.05.58.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:58:27 -0800 (PST)
+        Wed, 16 Dec 2026 05:58:29 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Heiko Stuebner <heiko@sntech.de>,
 	Rob Herring <robh@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Marcel Holtmann <marcel@holtmann.org>,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH 3/4] Bluetooth: dt-bindings: net: bluetooth: Add BCM43752
-Date: Wed, 16 Dec 2026 13:57:56 +0000
-Message-ID: <20261216135757.2179563-4-weihong.guan@gmail.com>
+Subject: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
+Date: Wed, 16 Dec 2026 13:57:57 +0000
+Message-ID: <20261216135757.2179563-5-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216135757.2179563-1-weihong.guan@gmail.com>
 References: <20261216135757.2179563-1-weihong.guan@gmail.com>
@@ -99,8 +99,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_055837_160817_BFD322F4 
-X-CRM114-Status: GOOD (  11.68  )
+X-CRM114-CacheID: sfid-20261216_055837_171408_882F9A13 
+X-CRM114-Status: GOOD (  20.89  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,34 +120,1449 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Bluetooth part of the BCM43752, as found in the AP6275S
-module. It needs no driver data of its own, so allow it with
-brcm,bcm4329-bt as the fallback, like infineon,cyw43439-bt.
+The YourLand CodeBook is a 14-inch laptop built around the Rockchip
+RK3588. Add a devicetree for it, covering:
 
-This takes over an earlier posting that added the compatible to the
-driver and the binding: the review asked for a binding that permits a
-fallback instead, which makes the driver change unnecessary.
+- two RK806 PMICs on SPI2
+- CPU DVFS, the GPU and the NPU
+- 1920x1080 eDP panel on eDP1 with PWM backlight, HDMI0 with audio
+- NVMe on PCIe 3.0 x4, eMMC, microSD, SPI NOR flash
+- AP6275S Wi-Fi (SDIO) and Bluetooth (UART1)
+- ES8326 audio codec: headphones, speakers through an amplifier,
+  internal and headset microphones
+- an internal USB 2.0 hub on USB host 1 for the keyboard, touchpad and
+  both USB-A ports; the camera on USB host 0
+- HYM8563 RTC, lid switch, 12 V jack detection, charge LEDs
 
-Link: https://lore.kernel.org/all/20260628095500.29810-2-hugo@whynothugo.nl/
-Link: https://lore.kernel.org/all/20260629-cope-hazing-0523f9387b0b@spud/
-Cc: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
+The PMICs' rails are Rockchip's dual-RK806 setup, as on the RK3588
+EVB1; the machine's vendor devicetree takes them from the same file of
+Rockchip's BSP (rk3588-rk806-dual.dtsi).
+
+The eDP panel's 141 MHz pixel clock needs V0PLL at 2256 MHz: from the
+CPLL the VOP gets 136.36 MHz, a 58.08 Hz refresh.
+
+The battery charger, fuel gauge and USB-C PD controller are left for
+later.
+
 Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
 ---
- .../devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml        | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/rockchip/Makefile         |    1 +
+ .../dts/rockchip/rk3588-yourland-codebook.dts | 1394 +++++++++++++++++
+ 2 files changed, 1395 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
 
-diff --git a/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml b/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-index 612d21123a..a0bcbad345 100644
---- a/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-+++ b/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
-@@ -17,6 +17,7 @@ properties:
-     oneOf:
-       - items:
-           - enum:
-+              - brcm,bcm43752-bt
-               - infineon,cyw43439-bt
-           - const: brcm,bcm4329-bt
-       - enum:
+diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
+index 175c788e69..a740bb42e1 100644
+--- a/arch/arm64/boot/dts/rockchip/Makefile
++++ b/arch/arm64/boot/dts/rockchip/Makefile
+@@ -237,6 +237,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-toybrick-x0.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-turing-rk1.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vicharak-axon.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vicharak-vaaman2.dtb
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-yourland-codebook.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-youyeetoo-yy3588.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-armsom-sige7s.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-coolpi-4b.dtb
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+new file mode 100644
+index 0000000000..57e1d1632d
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+@@ -0,0 +1,1394 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * YourLand CodeBook, a 14-inch laptop built around the Rockchip RK3588
++ */
++
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/input/gpio-keys.h>
++#include <dt-bindings/leds/common.h>
++#include <dt-bindings/pinctrl/rockchip.h>
++#include <dt-bindings/soc/rockchip,vop2.h>
++#include "rk3588.dtsi"
++
++/ {
++	model = "YourLand CodeBook";
++	compatible = "yourland,codebook", "rockchip,rk3588";
++
++	aliases {
++		mmc0 = &sdhci;
++		mmc1 = &sdmmc;
++		mmc2 = &sdio;
++	};
++
++	chosen {
++		stdout-path = "serial2:1500000n8";
++	};
++
++	backlight: backlight {
++		compatible = "pwm-backlight";
++		enable-gpios = <&gpio4 RK_PB5 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&bl_en>;
++		pwms = <&pwm15 0 25000 0>;
++	};
++
++	/* The charge indicator by the power jack, white and green */
++	charge-leds {
++		compatible = "gpio-leds";
++		pinctrl-names = "default";
++		pinctrl-0 = <&led_charging_pin>, <&led_full_pin>;
++
++		led-charging {
++			color = <LED_COLOR_ID_WHITE>;
++			function = LED_FUNCTION_CHARGING;
++			gpios = <&gpio3 RK_PD4 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-full {
++			color = <LED_COLOR_ID_GREEN>;
++			function = LED_FUNCTION_CHARGING;
++			gpios = <&gpio3 RK_PD3 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++	};
++
++	/*
++	 * The 12 V jack: it powers the system and charges the battery on a
++	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
++	 * low.
++	 */
++	dc-in {
++		compatible = "gpio-charger";
++		charger-type = "mains";
++		gpios = <&gpio0 RK_PD1 GPIO_ACTIVE_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&dc_det>;
++	};
++
++	/* The lid's hall sensor: low with the lid shut */
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-names = "default";
++		pinctrl-0 = <&lid_switch>;
++
++		switch-lid {
++			label = "Lid";
++			gpios = <&gpio0 RK_PD2 GPIO_ACTIVE_LOW>;
++			linux,input-type = <EV_SW>;
++			linux,code = <SW_LID>;
++			debounce-interval = <20>;
++			wakeup-source;
++			wakeup-event-action = <EV_ACT_DEASSERTED>;
++		};
++	};
++
++	hdmi0-con {
++		compatible = "hdmi-connector";
++		hdmi-pwr-supply = <&vcc5v0_hdmi0>;
++		type = "a";
++
++		port {
++			hdmi0_con_in: endpoint {
++				remote-endpoint = <&hdmi0_out_con>;
++			};
++		};
++	};
++
++	/* VBUS of the internal USB camera on USB host 0 */
++	vcc_cam: regulator-vcc-cam {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc_cam";
++		enable-active-high;
++		gpio = <&gpio2 RK_PB6 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&cam_en>;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&vcc5v0_host>;
++	};
++
++	/* The system supply: the 2S battery, the 12 V jack or the USB-C port */
++	vcc_sysin: regulator-vcc-sysin {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc_sysin";
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	/* Supply switch of the AP6275S Wi-Fi and Bluetooth module */
++	vcc_wl: regulator-vcc-wl {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc_wl";
++		enable-active-high;
++		gpio = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&wifi_vbat_en>;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++	};
++
++	vcc3v3_lcd: regulator-vcc3v3-lcd {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc3v3_lcd";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&vcc_3v3_s0>;
++	};
++
++	vcc3v3_pcie30: regulator-vcc3v3-pcie30 {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc3v3_pcie30";
++		enable-active-high;
++		gpio = <&gpio3 RK_PC3 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pcie30_pwr_en>;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		startup-delay-us = <5000>;
++		vin-supply = <&vcc_sysin>;
++	};
++
++	/* The HDMI0 port's 5 V and level shifter */
++	vcc5v0_hdmi0: regulator-vcc5v0-hdmi0 {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc5v0_hdmi0";
++		enable-active-high;
++		gpio = <&gpio4 RK_PB0 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&hdmi0_en>;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&vcc5v0_sys>;
++	};
++
++	vcc5v0_host: regulator-vcc5v0-host {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc5v0_host";
++		enable-active-high;
++		gpio = <&gpio4 RK_PC3 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&vcc5v0_host_en>;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&vcc5v0_usb>;
++	};
++
++	/*
++	 * VBUS of the internal USB 2.0 hub on USB host 1: the keyboard and
++	 * touchpad, and both USB-A ports
++	 */
++	vcc5v0_hub: regulator-vcc5v0-hub {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc5v0_hub";
++		enable-active-high;
++		gpio = <&gpio3 RK_PC0 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&hub_en>;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&vcc5v0_host>;
++	};
++
++	vcc5v0_sys: regulator-vcc5v0-sys {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc5v0_sys";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&vcc_sysin>;
++	};
++
++	vcc5v0_usb: regulator-vcc5v0-usb {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc5v0_usb";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&vcc_sysin>;
++	};
++
++	sdio_pwrseq: sdio-pwrseq {
++		compatible = "mmc-pwrseq-simple";
++		clocks = <&hym8563>;
++		clock-names = "ext_clock";
++		pinctrl-names = "default";
++		pinctrl-0 = <&wifi_enable_h>;
++		post-power-on-delay-ms = <200>;
++		reset-gpios = <&gpio0 RK_PC7 GPIO_ACTIVE_LOW>;
++	};
++
++	/*
++	 * The ES8326 on I2S0: the built-in mic on MIC2, a headset's on MIC1,
++	 * the headphones and, through the amplifier the card switches on
++	 * GPIO2_B7, the speakers on HPOL/HPOR.
++	 */
++	sound {
++		compatible = "simple-audio-card";
++		simple-audio-card,name = "CodeBook";
++		simple-audio-card,format = "i2s";
++		simple-audio-card,mclk-fs = <256>;
++		simple-audio-card,widgets =
++			"Microphone", "Internal Mic",
++			"Microphone", "Headset Mic",
++			"Headphone", "Headphones",
++			"Speaker", "Speakers";
++		simple-audio-card,routing =
++			"MIC2", "Internal Mic",
++			"MIC1", "Headset Mic",
++			"Headphones", "HPOL",
++			"Headphones", "HPOR",
++			"Speaker Amplifier INL", "HPOL",
++			"Speaker Amplifier INR", "HPOR",
++			"Speakers", "Speaker Amplifier OUTL",
++			"Speakers", "Speaker Amplifier OUTR";
++		simple-audio-card,aux-devs = <&speaker_amp>;
++		simple-audio-card,pin-switches = "Speakers";
++
++		simple-audio-card,cpu {
++			sound-dai = <&i2s0_8ch>;
++		};
++
++		simple-audio-card,codec {
++			sound-dai = <&es8326>;
++		};
++	};
++
++	speaker_amp: speaker-amplifier {
++		compatible = "simple-audio-amplifier";
++		enable-gpios = <&gpio2 RK_PB7 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&spk_en>;
++		sound-name-prefix = "Speaker Amplifier";
++	};
++};
++
++&cpu_b0 {
++	cpu-supply = <&vdd_cpu_big0_s0>;
++};
++
++&cpu_b1 {
++	cpu-supply = <&vdd_cpu_big0_s0>;
++};
++
++&cpu_b2 {
++	cpu-supply = <&vdd_cpu_big1_s0>;
++};
++
++&cpu_b3 {
++	cpu-supply = <&vdd_cpu_big1_s0>;
++};
++
++&cpu_l0 {
++	cpu-supply = <&vdd_cpu_lit_s0>;
++};
++
++&cpu_l1 {
++	cpu-supply = <&vdd_cpu_lit_s0>;
++};
++
++&cpu_l2 {
++	cpu-supply = <&vdd_cpu_lit_s0>;
++};
++
++&cpu_l3 {
++	cpu-supply = <&vdd_cpu_lit_s0>;
++};
++
++&edp1 {
++	force-hpd;
++	status = "okay";
++
++	aux-bus {
++		panel {
++			compatible = "edp-panel";
++			enable-gpios = <&gpio1 RK_PC4 GPIO_ACTIVE_HIGH>;
++			pinctrl-names = "default";
++			pinctrl-0 = <&edp_panel_en>;
++			backlight = <&backlight>;
++			hpd-absent-delay-ms = <200>;
++			no-hpd;
++			power-supply = <&vcc3v3_lcd>;
++
++			port {
++				panel_in_edp1: endpoint {
++					remote-endpoint = <&edp1_out_panel>;
++				};
++			};
++		};
++	};
++};
++
++&edp1_in {
++	edp1_in_vp2: endpoint {
++		remote-endpoint = <&vp2_out_edp1>;
++	};
++};
++
++&edp1_out {
++	edp1_out_panel: endpoint {
++		remote-endpoint = <&panel_in_edp1>;
++	};
++};
++
++&gpu {
++	mali-supply = <&vdd_gpu_s0>;
++	status = "okay";
++};
++
++&hdmi0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&hdmim0_tx0_cec &hdmim0_tx0_hpd
++		     &hdmim0_tx0_scl &hdmim0_tx0_sda>;
++	status = "okay";
++};
++
++&hdmi0_in {
++	hdmi0_in_vp0: endpoint {
++		remote-endpoint = <&vp0_out_hdmi0>;
++	};
++};
++
++&hdmi0_out {
++	hdmi0_out_con: endpoint {
++		remote-endpoint = <&hdmi0_con_in>;
++	};
++};
++
++&hdmi0_sound {
++	status = "okay";
++};
++
++&hdptxphy0 {
++	status = "okay";
++};
++
++&hdptxphy1 {
++	status = "okay";
++};
++
++&i2c2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c2m0_xfer>;
++	status = "okay";
++
++	hym8563: rtc@51 {
++		compatible = "haoyu,hym8563";
++		reg = <0x51>;
++		#clock-cells = <0>;
++		clock-output-names = "hym8563";
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PD4 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&rtc_int>;
++		wakeup-source;
++	};
++};
++
++&i2c3 {
++	status = "okay";
++
++	es8326: audio-codec@19 {
++		compatible = "everest,es8326";
++		reg = <0x19>;
++		clocks = <&cru I2S0_8CH_MCLKOUT>;
++		clock-names = "mclk";
++		assigned-clocks = <&cru I2S0_8CH_MCLKOUT>;
++		assigned-clock-rates = <12288000>;
++		interrupt-parent = <&gpio1>;
++		interrupts = <RK_PD0 IRQ_TYPE_EDGE_RISING>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&hp_det>;
++		everest,jack-pol = /bits/ 8 <0x07>;
++		#sound-dai-cells = <0>;
++	};
++};
++
++&i2s0_8ch {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2s0_lrck
++		     &i2s0_mclk
++		     &i2s0_sclk
++		     &i2s0_sdi0
++		     &i2s0_sdo0>;
++	status = "okay";
++};
++
++&i2s5_8ch {
++	status = "okay";
++};
++
++&pcie30phy {
++	status = "okay";
++};
++
++&pcie3x4 {
++	reset-gpios = <&gpio1 RK_PB2 GPIO_ACTIVE_HIGH>;
++	vpcie3v3-supply = <&vcc3v3_pcie30>;
++	status = "okay";
++};
++
++&pd_gpu {
++	domain-supply = <&vdd_gpu_s0>;
++};
++
++&pd_npu {
++	domain-supply = <&vdd_npu_s0>;
++};
++
++&pinctrl {
++	audio {
++		hp_det: hp-det {
++			rockchip,pins = <1 RK_PD0 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++
++		spk_en: spk-en {
++			rockchip,pins = <2 RK_PB7 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	bluetooth {
++		bt_reg_on_h: bt-reg-on-h {
++			rockchip,pins = <3 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		bt_wake_host_h: bt-wake-host-h {
++			rockchip,pins = <3 RK_PA6 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++
++		host_wake_bt_h: host-wake-bt-h {
++			rockchip,pins = <4 RK_PC4 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	charger {
++		dc_det: dc-det {
++			rockchip,pins = <0 RK_PD1 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	display {
++		bl_en: bl-en {
++			rockchip,pins = <4 RK_PB5 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		edp_panel_en: edp-panel-en {
++			rockchip,pins = <1 RK_PC4 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		hdmi0_en: hdmi0-en {
++			rockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	leds {
++		led_charging_pin: led-charging-pin {
++			rockchip,pins = <3 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		led_full_pin: led-full-pin {
++			rockchip,pins = <3 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	lid {
++		lid_switch: lid-switch {
++			rockchip,pins = <0 RK_PD2 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	pcie {
++		pcie30_pwr_en: pcie30-pwr-en {
++			rockchip,pins = <3 RK_PC3 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	rtc {
++		rtc_int: rtc-int {
++			rockchip,pins = <0 RK_PD4 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	sdmmc {
++		sdmmc_det_pin: sdmmc-det-pin {
++			rockchip,pins = <0 RK_PA4 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	usb {
++		cam_en: cam-en {
++			rockchip,pins = <2 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		hub_en: hub-en {
++			rockchip,pins = <3 RK_PC0 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		vcc5v0_host_en: vcc5v0-host-en {
++			rockchip,pins = <4 RK_PC3 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	wlan {
++		wifi_enable_h: wifi-enable-h {
++			rockchip,pins = <0 RK_PC7 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		wifi_host_wake_irq: wifi-host-wake-irq {
++			rockchip,pins = <0 RK_PC4 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++
++		wifi_vbat_en: wifi-vbat-en {
++			rockchip,pins = <3 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++};
++
++&pwm15 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pwm15m1_pins>;
++	status = "okay";
++};
++
++&rknn_core_0 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_mem_s0>;
++	status = "okay";
++};
++
++&rknn_core_1 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_mem_s0>;
++	status = "okay";
++};
++
++&rknn_core_2 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_mem_s0>;
++	status = "okay";
++};
++
++&rknn_mmu_0 {
++	status = "okay";
++};
++
++&rknn_mmu_1 {
++	status = "okay";
++};
++
++&rknn_mmu_2 {
++	status = "okay";
++};
++
++&saradc {
++	vref-supply = <&vcc_1v8_s0>;
++	status = "okay";
++};
++
++&sdhci {
++	bus-width = <8>;
++	mmc-hs400-1_8v;
++	mmc-hs400-enhanced-strobe;
++	no-sdio;
++	no-sd;
++	non-removable;
++	status = "okay";
++};
++
++&sdio {
++	#address-cells = <1>;
++	#size-cells = <0>;
++	bus-width = <4>;
++	cap-sd-highspeed;
++	cap-sdio-irq;
++	keep-power-in-suspend;
++	max-frequency = <150000000>;
++	mmc-pwrseq = <&sdio_pwrseq>;
++	no-mmc;
++	no-sd;
++	non-removable;
++	pinctrl-names = "default";
++	pinctrl-0 = <&sdiom1_pins>;
++	sd-uhs-sdr104;
++	vmmc-supply = <&vcc_wl>;
++	status = "okay";
++
++	/* AP6275S: BCM43752, Wi-Fi on SDIO */
++	wifi@1 {
++		compatible = "brcm,bcm43752-fmac", "brcm,bcm4329-fmac";
++		reg = <1>;
++		interrupt-names = "host-wake";
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PC4 IRQ_TYPE_LEVEL_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&wifi_host_wake_irq>;
++	};
++};
++
++&sdmmc {
++	bus-width = <4>;
++	cap-mmc-highspeed;
++	cap-sd-highspeed;
++	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
++	disable-wp;
++	no-mmc;
++	no-sdio;
++	pinctrl-names = "default";
++	pinctrl-0 = <&sdmmc_bus4 &sdmmc_clk &sdmmc_cmd &sdmmc_det_pin>;
++	sd-uhs-sdr104;
++	vmmc-supply = <&vcc_3v3_sd_s0>;
++	vqmmc-supply = <&vccio_sd_s0>;
++	status = "okay";
++};
++
++&sfc {
++	pinctrl-names = "default";
++	pinctrl-0 = <&fspim1_pins>;
++	status = "okay";
++
++	flash@0 {
++		compatible = "jedec,spi-nor";
++		reg = <0>;
++		spi-max-frequency = <100000000>;
++		spi-rx-bus-width = <2>;
++		spi-tx-bus-width = <2>;
++	};
++};
++
++&spi2 {
++	assigned-clocks = <&cru CLK_SPI2>;
++	assigned-clock-rates = <200000000>;
++	num-cs = <2>;
++	status = "okay";
++
++	pmic@0 {
++		compatible = "rockchip,rk806";
++		reg = <0x0>;
++		#gpio-cells = <2>;
++		gpio-controller;
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PA7 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pmic_pins>, <&rk806_dvs1_null>,
++			    <&rk806_dvs2_null>, <&rk806_dvs3_null>;
++		spi-max-frequency = <1000000>;
++		system-power-controller;
++
++		vcc1-supply = <&vcc5v0_sys>;
++		vcc2-supply = <&vcc5v0_sys>;
++		vcc3-supply = <&vcc5v0_sys>;
++		vcc4-supply = <&vcc5v0_sys>;
++		vcc5-supply = <&vcc5v0_sys>;
++		vcc6-supply = <&vcc5v0_sys>;
++		vcc7-supply = <&vcc5v0_sys>;
++		vcc8-supply = <&vcc5v0_sys>;
++		vcc9-supply = <&vcc5v0_sys>;
++		vcc10-supply = <&vcc5v0_sys>;
++		vcc11-supply = <&vcc_2v0_pldo_s3>;
++		vcc12-supply = <&vcc5v0_sys>;
++		vcc13-supply = <&vcc5v0_sys>;
++		vcc14-supply = <&vcc_1v1_nldo_s3>;
++		vcca-supply = <&vcc5v0_sys>;
++
++		rk806_dvs1_null: dvs1-null-pins {
++			pins = "gpio_pwrctrl1";
++			function = "pin_fun0";
++		};
++
++		rk806_dvs2_null: dvs2-null-pins {
++			pins = "gpio_pwrctrl2";
++			function = "pin_fun0";
++		};
++
++		rk806_dvs3_null: dvs3-null-pins {
++			pins = "gpio_pwrctrl3";
++			function = "pin_fun0";
++		};
++
++		regulators {
++			vdd_gpu_s0: dcdc-reg1 {
++				/* regulator coupling requires always-on */
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <950000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_gpu_s0";
++				regulator-enable-ramp-delay = <400>;
++				regulator-coupled-with = <&vdd_gpu_mem_s0>;
++				regulator-coupled-max-spread = <10000>;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_npu_s0: dcdc-reg2 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <950000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_npu_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_log_s0: dcdc-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <675000>;
++				regulator-max-microvolt = <750000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_log_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_vdenc_s0: dcdc-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <950000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_vdenc_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_gpu_mem_s0: dcdc-reg5 {
++				/* regulator coupling requires always-on */
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <675000>;
++				regulator-max-microvolt = <950000>;
++				regulator-ramp-delay = <12500>;
++				regulator-enable-ramp-delay = <400>;
++				regulator-name = "vdd_gpu_mem_s0";
++				regulator-coupled-with = <&vdd_gpu_s0>;
++				regulator-coupled-max-spread = <10000>;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_npu_mem_s0: dcdc-reg6 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <675000>;
++				regulator-max-microvolt = <950000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_npu_mem_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_2v0_pldo_s3: dcdc-reg7 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <2000000>;
++				regulator-max-microvolt = <2000000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vcc_2v0_pldo_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <2000000>;
++				};
++			};
++
++			vdd_vdenc_mem_s0: dcdc-reg8 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <675000>;
++				regulator-max-microvolt = <950000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_vdenc_mem_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd2_ddr_s3: dcdc-reg9 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-name = "vdd2_ddr_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++				};
++			};
++
++			vcc_1v1_nldo_s3: dcdc-reg10 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1100000>;
++				regulator-max-microvolt = <1100000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vcc_1v1_nldo_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1100000>;
++				};
++			};
++
++			avcc_1v8_s0: pldo-reg1 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "avcc_1v8_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd1_1v8_ddr_s3: pldo-reg2 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd1_1v8_ddr_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1800000>;
++				};
++			};
++
++			avcc_1v8_codec_s0: pldo-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "avcc_1v8_codec_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_3v3_s3: pldo-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vcc_3v3_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <3300000>;
++				};
++			};
++
++			vccio_sd_s0: pldo-reg5 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vccio_sd_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vccio_1v8_s3: pldo-reg6 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vccio_1v8_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1800000>;
++				};
++			};
++
++			vdd_0v75_s3: nldo-reg1 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <750000>;
++				regulator-max-microvolt = <750000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_0v75_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <750000>;
++				};
++			};
++
++			vdd2l_0v9_ddr_s3: nldo-reg2 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <900000>;
++				regulator-max-microvolt = <900000>;
++				regulator-name = "vdd2l_0v9_ddr_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <900000>;
++				};
++			};
++
++			vdd_0v75_hdmi_edp_s0: nldo-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <750000>;
++				regulator-max-microvolt = <750000>;
++				regulator-name = "vdd_0v75_hdmi_edp_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			avdd_0v75_s0: nldo-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <750000>;
++				regulator-max-microvolt = <750000>;
++				regulator-name = "avdd_0v75_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_0v85_s0: nldo-reg5 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <850000>;
++				regulator-max-microvolt = <850000>;
++				regulator-name = "vdd_0v85_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++		};
++	};
++
++	pmic@1 {
++		compatible = "rockchip,rk806";
++		reg = <0x01>;
++		#gpio-cells = <2>;
++		gpio-controller;
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PA7 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&rk806_slave_dvs1_null>, <&rk806_slave_dvs2_null>,
++			    <&rk806_slave_dvs3_null>;
++		spi-max-frequency = <1000000>;
++
++		vcc1-supply = <&vcc5v0_sys>;
++		vcc2-supply = <&vcc5v0_sys>;
++		vcc3-supply = <&vcc5v0_sys>;
++		vcc4-supply = <&vcc5v0_sys>;
++		vcc5-supply = <&vcc5v0_sys>;
++		vcc6-supply = <&vcc5v0_sys>;
++		vcc7-supply = <&vcc5v0_sys>;
++		vcc8-supply = <&vcc5v0_sys>;
++		vcc9-supply = <&vcc5v0_sys>;
++		vcc10-supply = <&vcc5v0_sys>;
++		vcc11-supply = <&vcc_2v0_pldo_s3>;
++		vcc12-supply = <&vcc5v0_sys>;
++		vcc13-supply = <&vcc_1v1_nldo_s3>;
++		vcc14-supply = <&vcc_2v0_pldo_s3>;
++		vcca-supply = <&vcc5v0_sys>;
++
++		rk806_slave_dvs1_null: dvs1-null-pins {
++			pins = "gpio_pwrctrl1";
++			function = "pin_fun0";
++		};
++
++		rk806_slave_dvs2_null: dvs2-null-pins {
++			pins = "gpio_pwrctrl2";
++			function = "pin_fun0";
++		};
++
++		rk806_slave_dvs3_null: dvs3-null-pins {
++			pins = "gpio_pwrctrl3";
++			function = "pin_fun0";
++		};
++
++		regulators {
++			vdd_cpu_big1_s0: dcdc-reg1 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-coupled-with = <&vdd_cpu_big1_mem_s0>;
++				regulator-coupled-max-spread = <10000>;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <1050000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_cpu_big1_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_cpu_big0_s0: dcdc-reg2 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-coupled-with = <&vdd_cpu_big0_mem_s0>;
++				regulator-coupled-max-spread = <10000>;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <1050000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_cpu_big0_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_cpu_lit_s0: dcdc-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-coupled-with = <&vdd_cpu_lit_mem_s0>;
++				regulator-coupled-max-spread = <10000>;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <950000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_cpu_lit_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_3v3_s0: dcdc-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vcc_3v3_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_cpu_big1_mem_s0: dcdc-reg5 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-coupled-with = <&vdd_cpu_big1_s0>;
++				regulator-coupled-max-spread = <10000>;
++				regulator-min-microvolt = <675000>;
++				regulator-max-microvolt = <1050000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_cpu_big1_mem_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_cpu_big0_mem_s0: dcdc-reg6 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-coupled-with = <&vdd_cpu_big0_s0>;
++				regulator-coupled-max-spread = <10000>;
++				regulator-min-microvolt = <675000>;
++				regulator-max-microvolt = <1050000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_cpu_big0_mem_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_1v8_s0: dcdc-reg7 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vcc_1v8_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_cpu_lit_mem_s0: dcdc-reg8 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-coupled-with = <&vdd_cpu_lit_s0>;
++				regulator-coupled-max-spread = <10000>;
++				regulator-min-microvolt = <675000>;
++				regulator-max-microvolt = <950000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_cpu_lit_mem_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vddq_ddr_s0: dcdc-reg9 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-name = "vddq_ddr_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_ddr_s0: dcdc-reg10 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <675000>;
++				regulator-max-microvolt = <900000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_ddr_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_1v8_cam_s0: pldo-reg1 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vcc_1v8_cam_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			avdd1v8_ddr_pll_s0: pldo-reg2 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "avdd1v8_ddr_pll_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_1v8_pll_s0: pldo-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_1v8_pll_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_3v3_sd_s0: pldo-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vcc_3v3_sd_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_2v8_cam_s0: pldo-reg5 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <2800000>;
++				regulator-max-microvolt = <2800000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vcc_2v8_cam_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			pldo6_s3: pldo-reg6 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "pldo6_s3";
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1800000>;
++				};
++			};
++
++			vdd_0v75_pll_s0: nldo-reg1 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <750000>;
++				regulator-max-microvolt = <750000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "vdd_0v75_pll_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_ddr_pll_s0: nldo-reg2 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <850000>;
++				regulator-max-microvolt = <850000>;
++				regulator-name = "vdd_ddr_pll_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			avdd_0v85_s0: nldo-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <850000>;
++				regulator-max-microvolt = <850000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "avdd_0v85_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			avdd_1v2_cam_s0: nldo-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1200000>;
++				regulator-max-microvolt = <1200000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "avdd_1v2_cam_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			avdd_1v2_s0: nldo-reg5 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1200000>;
++				regulator-max-microvolt = <1200000>;
++				regulator-ramp-delay = <12500>;
++				regulator-name = "avdd_1v2_s0";
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++		};
++	};
++};
++
++&tsadc {
++	status = "okay";
++};
++
++&u2phy1 {
++	status = "okay";
++};
++
++&u2phy1_otg {
++	status = "okay";
++};
++
++&u2phy2 {
++	status = "okay";
++};
++
++&u2phy2_host {
++	phy-supply = <&vcc_cam>;
++	status = "okay";
++};
++
++&u2phy3 {
++	status = "okay";
++};
++
++&u2phy3_host {
++	phy-supply = <&vcc5v0_hub>;
++	status = "okay";
++};
++
++/* AP6275S: BCM43752, Bluetooth on UART1; its 32 kHz clock from the RTC */
++&uart1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart1m1_xfer &uart1m1_ctsn &uart1m1_rtsn>;
++	uart-has-rtscts;
++	status = "okay";
++
++	bluetooth {
++		compatible = "brcm,bcm43752-bt", "brcm,bcm4329-bt";
++		clocks = <&hym8563>;
++		clock-names = "lpo";
++		device-wakeup-gpios = <&gpio4 RK_PC4 GPIO_ACTIVE_HIGH>;
++		interrupt-parent = <&gpio3>;
++		interrupts = <RK_PA6 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-names = "host-wakeup";
++		max-speed = <1500000>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&bt_reg_on_h &bt_wake_host_h &host_wake_bt_h>;
++		shutdown-gpios = <&gpio3 RK_PB1 GPIO_ACTIVE_HIGH>;
++		vbat-supply = <&vcc_wl>;
++	};
++};
++
++&uart2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart2m0_xfer>;
++	status = "okay";
++};
++
++&usb_host0_ehci {
++	status = "okay";
++};
++
++&usb_host0_ohci {
++	status = "okay";
++};
++
++&usb_host1_ehci {
++	status = "okay";
++};
++
++&usb_host1_ohci {
++	status = "okay";
++};
++
++&usb_host1_xhci {
++	dr_mode = "host";
++	status = "okay";
++};
++
++&usbdp_phy1 {
++	status = "okay";
++};
++
++&vop {
++	/*
++	 * The eDP panel's 141 MHz pixel clock: V0PLL at 2256 MHz divides to
++	 * it exactly, the CPLL's 1500 MHz does not.
++	 */
++	assigned-clocks = <&cru PLL_V0PLL>, <&cru DCLK_VOP2_SRC>;
++	assigned-clock-parents = <0>, <&cru PLL_V0PLL>;
++	assigned-clock-rates = <2256000000>, <141000000>;
++	status = "okay";
++};
++
++&vop_mmu {
++	status = "okay";
++};
++
++&vp0 {
++	vp0_out_hdmi0: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
++		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
++		remote-endpoint = <&hdmi0_in_vp0>;
++	};
++};
++
++&vp2 {
++	vp2_out_edp1: endpoint@ROCKCHIP_VOP2_EP_EDP1 {
++		reg = <ROCKCHIP_VOP2_EP_EDP1>;
++		remote-endpoint = <&edp1_in_vp2>;
++	};
++};
 -- 
 2.47.3
 
