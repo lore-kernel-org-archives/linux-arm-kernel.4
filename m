@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AA660A383B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0C460A383E
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 21:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1shnyfDQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iptskA/X
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a3h3U4G5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIeY83aU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=; b=1shnyfDQt1gGDjeYKfEkCbQ+6X
-	yYbeKMwt3T0XJoBnjUV5FtJCTmdBQUHq3G6Y1Tv53rQunDd9vRiEzEN89/S0p8xqzlKZC78nFP0Jd
-	0wTBhcpZ6wlXKblEnqjHwOiPVGwLFOYPsEL28p+KW8+zsZYpJPYbsnEDy2TT++nauCWzUHTPXWurC
-	ZA0kfu8MYLux+NdRlevnXRFafLQwOXcd5rrzyNwBxJ5YZu2AQwZjnCt/nmj1VM1uep2I1I6l+3dSL
-	oLLQj0Z4rIuELD2RiYk1aV9SM5pxaGL8M6xRswI1iQqrzGzboIcLK6TSGTQXoSOrLgJTcFuFV3/Fv
-	FW9T+05g==;
+	bh=U42klSGEeodD1o8d9UcFJF938aLTWdsYzUhp1iimajs=; b=a3h3U4G5irmcede5Lsl5+hkpg8
+	jib++7+iyqIU6JtW0fxso0pTE9nUSbw0xrCUp8vlI8oJfEFeZHul6/ynWEICWEDnondio1y0/RJwb
+	ZcWRjLRNizVKH7nW7kApDYE97RpvakNWf+PTDimj2zWm2DbaxYkgHxHwZm5U0GgNskNihd+k+WqX1
+	x+NIaaTMPtQR1GuKAbZWATKHFVFSXj7oqkMsH5HZWxwaAnSzO/7NlEugM618cA3VOjj2mLB9q8RU8
+	uoYEvHIDxsjCDxtSVYyCNhzMI+3W9VbLx8A7urgUCtqlfD8rPtgEKQFb3x8TUscoGa7YuscaM1Yww
+	VpWmyIVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdw6i-0000000F9Xh-2Ka5;
+	id 1xdw6i-0000000F9YV-3mUn;
 	Wed, 16 Dec 2026 21:00:16 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdw6g-0000000F9Wb-3JyI;
+	id 1xdw6g-0000000F9Wc-43al;
 	Wed, 16 Dec 2026 21:00:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4FFF94398A;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1F2546264D;
 	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454814;
-	b=npJGzUwQtEMt3nCe/5VaHyteTGq8iUi9GCArvyR+2XdWm2sxL69j03ZTH2PdZzUy5RDg
-	 AEFthSMBK7xcUGbZ4JhFfNeYx5xq9L/S+JKWPR/gkGMAQUadOTAbBl0ZqP1e1bFWs+Jnq
-	 oI7qJMgsacyduNUGY4sidCE6fKAphK113CUuuAMHE+1NFS1sj16x2JFXNamkn9/bJPcGE
-	 dl9GwcoDNQxTR/eEOAjNiJHCGbbcRrAjLmHNwS/iF4yXlDvYjy9GHLl9a+SRjucAFjoAM
-	 DfFAM9GiHyyBPGTNTnrQc2U5LTHQDdCNQp6gjzhYC1RgT5HdtBA5y053JusLweFKpUw==
+	t=1797454813;
+	b=L3mZNG1ltWPpOOgXf6L6EMScosbD7ki1eaDf0eiOnOQ42RaXT7sdZHDDp/G0KkTs4ydj
+	 xfuF21IFN8fMA6u6Lu/XHhxTMjDNQE3ycnolEiyChoQZONiJJUOrFdAiE48MnPk2WqTh2
+	 y7C94kB001hWBy/aAgQl7fevXhPqeluzfSyNz0GQWlv5ptmsc1kfu2Lw1mb0CezKOHoJu
+	 87Qh9Pwe/49RuZf5ELK2wgh/iCwMs+Eu4cBQhR7zgqIVhTHTP5tu152AscNkurgz19ufg
+	 gocoF55nKnUSPhi9UsZ9r7DvQHq1zEE70NYIACbXJ6w/euOi116W0HU6Lzg9AZBiTDw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454814;
+	c=relaxed/relaxed; t=1797454813;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=;
-	b=gSFo8AcriuY4MI1JTjNwHqKWto1IHC70ElDETRl5k4OunAiXK9ghin1gABI09yfrnBiF
-	 SAlNTHCBct/djSgch33w+vH4RmV1rpIkhO13JRhchPHxO5BSlZAEXLzSWgqf6nTyrJTrq
-	 ROCsdZAfOCudgbPr4jh7MUcwYslo1QNg1mI5u98h0/cHCTHfM8I74iMg57I8r7dgajaFT
-	 GpR0Fa50eoyjRF56/YwTGXbJuhDSUXWkJL4ct7/z762ydN6totes/ZdvjT19bb7Urgz7E
-	 o01Wik1sKI+YbPiXKczg3kknH3e2NsT8cx3npYWUQy21VarjRX468qngnGrqVv0ixUg==
+	bh=U42klSGEeodD1o8d9UcFJF938aLTWdsYzUhp1iimajs=;
+	b=qh1JxyGKMg6akjpdZKW9ETCPG0aVhZ3LxgjdZZbl1627X7TbH41PDmiXLNW/z52IyU5G
+	 rgS2uVRgPPEp9Rq/u7RksvwbDJBZEzfQuxDOpuI+q6qXAHNIJzFGC4FQK8it6R0keSFhO
+	 LPZ+Y3w2K92yPDxpoVAb0jy9ltSpp05FjRSGC/XbDs8aZ5sww31etniK0nA5fKumtbK4x
+	 aewnhjohWnhM3HpPd0E0dLLLu2WGqmvs41kpiRuFYB5FwhvYeQwrL0Rou6L4krlIiajR+
+	 JQfmsVqTpmzzHpnk9y1wKhLHyc5BrTi1l+VdvTK7qpg9l1WghvIVJl4utwV4JkXhOGQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7A78B1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3A1FB1F01562;
 	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454814;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=;
+	s=k20260515; t=1797454813;
+	bh=U42klSGEeodD1o8d9UcFJF938aLTWdsYzUhp1iimajs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iptskA/XNh/6FQuOQCsIfWLSVueuXil7nkE+pdCzg3DRa9DuDr01zsLnZ4AjtP3+X
-	 UxXR1Vtp8HWys52hyB7uXzsdUBIhbW/AVCJ7j/sTvxUs1OjT+RHcz1UmH6nbB4U6gd
-	 ILFCccJ6p53oc27mLWpbdyKEOMwxEkrwV5SmEhnqYSWtNDtIJ3XDLPkawrCvMtn99n
-	 N59TzmhGSzQAHhjyIp8LcF1VoiUiEwm0+bEL13tE71/S9ctFBjGuoI8qLDQOQI0bEO
-	 6Rwcx8IjXqs3i2bD5ygbqemfLiKUGUgBnU++ZQ1MF5HOVAxrWC+OM9YNGbWhY2hw+Q
-	 ULW74n4I6zW2g==
+	b=nIeY83aUTCwDNPgKJ/TezgGz6myH0M8vIaUF0jYbXS/LRXVV9iCZWI7EdMHxKZqqR
+	 sV7F9HOeqcjK275ubxaXnbNADYhZIz7hYz+WOeXL6DWz3zhEL1NTsnoz+saYCbxSMD
+	 0BBwvRcyi1ow9R1OawAXFcT6s3lYOmv20iLHJhmaDQsFB6ykuLfXDdJNS6FxjysJss
+	 afsXZgjf4WQ6uXEna15OSx87cjAnkp4mgg4Zt9sAx+dStUX8uKOeuS5Xt2LcQWHl5Y
+	 KTSe2rsVD91CIiTzqyRhBddE3YL/+o/e9+AddykwB/12/v30vbGsw8TDQPsx2CvM6M
+	 j2IXFWVjLfWgQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0588A548F7;
-	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B9EFC548ED;
+	Wed, 16 Dec 2026 21:00:12 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:11 +0530
-Subject: [PATCH v3 02/16] ASoC: mediatek: mt8192: Fix the AFE unbind and
- rebind
+Date: Thu, 17 Dec 2026 02:30:10 +0530
+Subject: [PATCH v3 01/16] ASoC: mediatek: mt8192: Skip audio pin states a
+ board doesn't define
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-2-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-1-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -97,11 +97,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=1821;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=1672;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=HHSVX6jBJFj7Z8ZMcosQ9zd72Xf28vTa8H47rR/NHL0=;
- b=7zqA67ZgkvQyHL7titCXHAnsQRqgiN0ki52km4EcvBbuHpLXQHLbC+5l+Bxa+T3GYRyl0DszC
- o/RPXZ46Tn6CPoLhFr4XKghmwbGzMu1+niv7zeHRfT2F7kQgWgIAEpq
+ bh=LspvCp5f0vlDyVzuUg/RODAyTnQnNeT5mX6g3Ew6fCQ=;
+ b=QCaOnSrJkCf5U7aRDTNOHmV4LDcoCflb8FvE6qiEjMufwzgl9cPnuKdQrN0kVVEHdTiE02Y0B
+ LJWFjJbhYWUAgZ7BRRYwWg7lIMHoyaSIrqRkDP4DdbaUhUMbLso0qoS
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -129,49 +129,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The probe enables runtime PM with devm_pm_runtime_enable(), but the
-remove callback still disables it as well. Runtime PM ends up disabled
-twice, and the next probe of the device, after a module reload or an
-unbind and bind through sysfs, fails:
+mt8192_afe_gpio_select() returns -EIO for a pin state the board doesn't
+define, and the ADDA DAI events now propagate that error. Only the
+mt8192-mt6359 machine driver looks the per-function pin states up, so
+on a board that sets the audio pins up once, with its default pinctrl
+state, every ADDA playback and capture start fails:
 
-  mt8192-audio ...: error -EACCES: failed to resume device
+  mt6983-sound sound: ASoC: PRE_PMU: ADDA Capture Enable event failed: -5
 
-The remove callback also disables the AFE clocks after suspending the
-device. The clocks are only enabled while the device is runtime active,
-so this disables them once more than they were enabled:
+A state that isn't defined has nothing to switch: skip it, as the
+events did before they checked the result. pinctrl_select_state()
+failures are still returned.
 
-  aud_afe already disabled
-  WARNING: drivers/clk/clk.c:1258 at clk_core_disable+0xa4/0xc0
-
-Suspend the device in the remove callback if it is active, and leave the
-rest to the runtime PM core, like the MT8195 AFE driver does.
-
-Fixes: 125ab5d588b0 ("ASoC: mediatek: mt8192: add platform driver")
-Fixes: 7aaaa22de56c ("ASoC: mediatek: mt8192-afe-pcm: Convert to devm_pm_runtime_enable()")
+Fixes: eed9414a1b07 ("ASoC: mediatek: mt8192: Propagate mt8192_afe_gpio_request() errors in ADDA DAI")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c | 6 ------
- 1 file changed, 6 deletions(-)
+ sound/soc/mediatek/mt8192/mt8192-afe-gpio.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index d8d75b0b8bdc..c3ff1567bcb6 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -2306,14 +2306,8 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-gpio.c b/sound/soc/mediatek/mt8192/mt8192-afe-gpio.c
+index d2e99c55b8c6..de23acd17316 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-gpio.c
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-gpio.c
+@@ -111,10 +111,14 @@ static int mt8192_afe_gpio_select(struct device *dev,
+ 		return -EINVAL;
+ 	}
  
- static void mt8192_afe_pcm_dev_remove(struct platform_device *pdev)
- {
--	struct mtk_base_afe *afe = platform_get_drvdata(pdev);
--
--	pm_runtime_disable(&pdev->dev);
- 	if (!pm_runtime_status_suspended(&pdev->dev))
- 		mt8192_afe_runtime_suspend(&pdev->dev);
--
--	/* disable afe clock */
--	mt8192_afe_disable_clock(afe);
- }
++	/*
++	 * Boards that set the audio pins up once, with a default pinctrl
++	 * state, have no per-function states: nothing to switch then.
++	 */
+ 	if (!aud_gpios[type].gpio_prepare) {
+-		dev_warn(dev, "%s(), error, gpio type %d not prepared\n",
+-			 __func__, type);
+-		return -EIO;
++		dev_dbg(dev, "%s(), gpio type %d not defined, skipped\n",
++			__func__, type);
++		return 0;
+ 	}
  
- static const struct of_device_id mt8192_afe_pcm_dt_match[] = {
+ 	ret = pinctrl_select_state(aud_pinctrl,
 
 -- 
 2.56.1
