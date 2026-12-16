@@ -2,69 +2,152 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DEA3606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE9B606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=icdClKkx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MmTUUlAA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rFSMeFC8;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dd6tvqBZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TbCejWuVG3RGofOgTnO9fmegAqAO92NCGguTM9R/MUs=; b=icdClKkxOA4FDA
-	GVOCTxPcMsCU2Yed7obIBZRbdgm38DUUNZGDfAkgycw3e66b8prSpJ2bIZ+prp7wc0qoz1n8jLao0
-	nUaD/cJ95ME28iAOjMWgQgZg0blP9qKCQTKF1IL7JMcbrN/t8AiLcfDED7EAHLxauYOJhZxqGnnZL
-	WXxAHo4UCqplMrXMQwjZkehFegK5/SxhohTLqTpvY17f+T784t4yhkJ2O3PdQz25mEpfdbqdmR7g1
-	0I97+R3CkIMdmK1kBtxu49AE0vV4Xm0qbVAGWaf/oX1C36lWduBxAC4+/Tzx9XtxezF9Y2CNE55g0
-	dbSHmxId3Y9aaNHc/vnA==;
+	List-Owner; bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=; b=rFSMeFC8kUZgIz
+	JA/bOsw0LMhsZPSW9H2XC1wlr7ESN+sd73QOFLYXFTKxH2DPU0JF5sD9sDA4tImYdwEa1K3ZQp/2/
+	MLj2gMBy71HPYa27C4Vr7SS3QHkw81lXp9U40EigQcNh38CMM3Oubr9xOGyTk0ipxY4SEkhEdq+Bt
+	kbvJ3pApjfddHIrkBWN2Wn1I4lvcVcklzDPiW/gkJubcT/8Rq9ILa4HSwqn+fff3iHH5mtaYuugRR
+	0Ii1YS/9ST97SwJCbDMGHohPGJdcSX1Y+jG3p4IYYI7gaPfEodLNBU16q9jm2yP8CO9hR4au1YmUZ
+	YinzadhMJO/YO5z21JvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduOv-0000000Erdb-0lve;
-	Wed, 16 Dec 2026 19:10:57 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xduPL-0000000Erms-1IAS;
+	Wed, 16 Dec 2026 19:11:23 +0000
+Received: from mgamail.intel.com ([192.198.163.10])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduOu-0000000Ercp-1BEH
+	id 1xduPI-0000000Erlw-2Bgg
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 19:10:56 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8E8CC638A5;
-	Wed, 16 Dec 2026 19:10:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5134D1F01565;
-	Wed, 16 Dec 2026 19:10:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797448255;
-	bh=TbCejWuVG3RGofOgTnO9fmegAqAO92NCGguTM9R/MUs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MmTUUlAAJwgzYCNFIYEtiffzb5tYka/f4gdBSeIfWyusraFgoQq2xackOvX5hXmaD
-	 NX8OIUv/mOSh8h+jjBPE7qi5v1tgLQbr8GYZAoDscITv57CzAG/TAUyZ/OJWlsjDmq
-	 VRiugr+DLnsgk8RsdLNiV6gR1kt/5/SznEGTSUqYtfL85y7vc1S+KhPWoOima/nHdq
-	 gqBNvbxSTFnC6QAbBnGowwd9aykPLPSqIaX2MgW3rfRl01Btv1CV2h9SeRwzb6XqFw
-	 7NyIZg51DlsrnpzoZDnK3ASt8pEtXXJm04TQsgDsIAmTB+9h7sa2hD2hzBWTnOKBbF
-	 ZBWZ4z7xosIAA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Frank Li <Frank.Li@nxp.com>
-Subject: [PATCH v4 5/8] dmaengine: arm-dma350: Query dma_cookie_status() under vc.lock in d350_tx_status()
-Date: Wed, 16 Dec 2026 19:09:08 +0000
-Message-ID: <20261216191002.2963792-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216191002.2963792-1-lee@kernel.org>
-References: <20261216191002.2963792-1-lee@kernel.org>
+	Wed, 16 Dec 2026 19:11:21 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797448281; x=1828984281;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=;
+  b=dd6tvqBZM/yag/z4V3CB29SUNJaK84JjaDCU6ll3twROp5oM6bzqnOKM
+   cGquy6uBp6MN0XBGAd5i2D6HOBISpYr/bwgCWc2Y7cqhzWe7TbJmTcewH
+   O8DZjBqk2iUWRIOTEa/FuL0O1t0LEDQyKdLtAFKrKGtd0/kHjHomPiKsA
+   ZoDqW1L9iyEqct+EUCjfqhEFgbFTxrPZya/nhqnBJ78tjosuGRaSV371D
+   CIM0dS+orB2NI8WtPzv/sd281IpXC8UYQTCm1BSaPl8Qe/HrUwGpAiT0+
+   //dqIPRLmLMLtKTlmsDmcpMJCJ2oT47caM8TjC2pKgf+M3fehtGII3zv0
+   w==;
+X-CSE-ConnectionGUID: qZimBDPrRuG/RDd8it7TrA==
+X-CSE-MsgGUID: eaQvoArHQ7uS1m76aTDKhA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6438152"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6438152"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:20 -0800
+X-CSE-ConnectionGUID: zaG2MQkAQzmprKpCQAZP5w==
+X-CSE-MsgGUID: WgmFVn8VTAeMhN2tFNLMvg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17360757"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:18 -0800
+Message-ID: <84a73278-1e56-40cd-8351-fb9db245778e@intel.com>
+Date: Wed, 16 Dec 2026 11:11:15 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>,
+ linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+ <20261216185959.GB4979@nvidia.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261216185959.GB4979@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_111120_818232_2A184478 
+X-CRM114-Status: UNSURE (   8.96  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,58 +158,22 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Calling dma_cookie_status() before acquiring dch->vc.lock in
-d350_tx_status() races with d350_irq() completing the active descriptor
-and starting the next queued transfer, causing d350_tx_status() to
-observe a stale DMA_IN_PROGRESS status and falsely return DMA_ERROR.
+On 12/16/26 10:59, Jason Gunthorpe wrote:
+>> Aneesh, something is wrong here. I think it's because this series is too
+>> big and trying to do too many things at once. It's at v12 and on its way
+>> to v120.
+> I think you should try to implement an allocator API and come with
+> *simple* conversions in one series to consume it. It can be
+> ineffecient with extra memzeroing.
 
-Move the dma_cookie_status() call inside the dch->vc.lock critical
-section.
-
-Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
-Closes: https://sashiko.dev/#/bug/linux-524816d7-ed1c-4f2b-b4c3-65a7e8bb45a3
-Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v3 => v4:
- - Fold Reviewed-by from Frank Li
- - Rebase onto latest linux-next
-
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
-
-v1 => v2:
- - No changes
-
- drivers/dma/arm-dma350.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index 9bef78c2df81..9166ad65ddff 100644
---- a/drivers/dma/arm-dma350.c
-+++ b/drivers/dma/arm-dma350.c
-@@ -381,9 +381,8 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
- 	unsigned long flags;
- 	u32 residue = 0;
- 
-+	spin_lock_irqsave(&dch->vc.lock, flags);
- 	status = dma_cookie_status(chan, cookie, state);
--
--	spin_lock_irqsave(&dch->vc.lock, flags);
- 	if (cookie == dch->cookie) {
- 		status = dch->status;
- 		if (status == DMA_IN_PROGRESS || status == DMA_PAUSED)
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+I just want to double down on this point. I'm a million percent in
+agreement with Jason on this.
 
