@@ -2,66 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89201606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22FE606A6B0
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 10:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kKfUzS34;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD/pJvVW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DQkJOj9g;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7+YCVgN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=grjnw5puPE7l6wtsnF5LhOYtUkCM8JT1M9xJZAAwKu8=; b=kKfUzS34M0hXmJ3T08A1bQC9//
-	w7mQoT5S6g1I9I+mnEjRSkmy9+2QRiNYi/5RtIun4y/AMVNOt0f0CL5rRPEZkeJTu35VYI/neT+3o
-	fQxGIyao7NsIDhiJPx/2CPWA0t1n0M4Chu8DDHstYrFCRlx+oaZbC/xFfwPjRHXzdo7OY0z4a2PLt
-	MkDwbsvZ/4EpXHqc6vqK7r9Sg05lxEtlSiPB0kJavoX3WNNNTH1798wtkPm37VPNTzl2AF5S8gGWi
-	k4O1Bpgj7miYkDUrZY8MKzl/k73oyKGmkP32adu7V7WjR0sSpRs1QM3cN52fAqmCDlb/uzCbtp5S5
-	r2DIdZIQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=; b=DQkJOj9g6u530g
+	6K27szfIv7v9laIT9M+kx+Xxq6r8DQ1UUOTAIKnkHlrUYw1xyTD5pOUY1FtyB+Ld00SL8IU6WhDjb
+	mlU08lhalVLV2tboCr9k/XkkrIkge1Tt4FNgq0hM3W/w8idqGSLDZ+fBVFbO5tCkxCW4n+3H6Pnqh
+	6EV9NK/oMtYpKR5DJK+4vMHHQWglUyll2FFA+HjdCMa9Yy5mAp2fvzCYZBquSQgOotrn+2M24BiPW
+	kZ052sQSd7XoVazzHX1Zk7dLk13fz1wLSUBQX+zH7mZjM9xky3rRiIAy3gLeZ97xcbw/aMg948G8V
+	SW1aNBwSu/uCjFhU9DJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlr4-0000000DIOr-2twV;
-	Wed, 16 Dec 2026 10:03:26 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdlt8-0000000DJQh-2Wry;
+	Wed, 16 Dec 2026 10:05:34 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlqy-0000000DIM4-1hqH
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 10:03:20 +0000
+	id 1xdlt7-0000000DJQY-33n3;
+	Wed, 16 Dec 2026 10:05:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9A8984309C;
-	Wed, 16 Dec 2026 10:03:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5F531F00936;
-	Wed, 16 Dec 2026 10:03:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2B4A344597;
+	Wed, 16 Dec 2026 10:05:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FAE1F00936;
+	Wed, 16 Dec 2026 10:05:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415398;
-	bh=grjnw5puPE7l6wtsnF5LhOYtUkCM8JT1M9xJZAAwKu8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FD/pJvVWL8KCxeuhDRqRc6aaW8vZf0KCOAQjMChex5pgb2rV6HqOAjSwBNqMsXmse
-	 X2xkSSQtPz7eUoRViBuWZ6fn5E8r1tWUNzFydsxkkDRykxGdYWSVTiLih4wnp90ixo
-	 exhdyT5z/52OZ5e3Xg+e3eRsCPcWikRzTsD/Ch/fRszvtYh97AV2E7TTdmSxwpzqTr
-	 76ftNqzK/S8KegZJlWpVIt+7mON+fHKeSeylwMxRZ23F8O55DrQCkwY9N2NqQv19Hq
-	 cOqU0xjtWYAyctVQJ9oQ7QxrHsmuy0Ld2safL+uFPjuzzlT6awSIFepp+LH0A/0I/P
-	 exdXatZw9cWvA==
-Subject: Re: [PATCH net-next v3 05/10] net: microchip: vcap: make vcap
- actionset decoding type_id aware
-From: netdev-bot+sashiko@kernel.org
-To: jensemil.schulzostergaard@microchip.com
-Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
- UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horatiu.vultur@microchip.com, linux-arm-kernel@lists.infradead.org,
- netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 10:03:17 +0000
-Message-ID: <179741539735.3136.8460345782309087330@kernel.org>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-5-5f6325333bea@microchip.com>
-References: <20261215-sparx5-l3-fib-tracking-v3-5-5f6325333bea@microchip.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797415533;
+	bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=U7+YCVgN0XvXAixY4+wrHLpBVw5fbhbgHoULr4q5hh8N0DUJh3p37+kSYJ2uQeVzw
+	 7wDCbA1FmPCNtxUhTCab1Ab4f8sAIDEa+lY9MqlTmmIVwQmmfwMyWnf5vS6Cxx5tPb
+	 jop1atzdxOIn85YeY+I3PcoI0nH5Jm2xjCsOnVUIxB5bMTHKVznBXyzh+z5T/iz1gP
+	 Yz4Ie3kDZYWvBO15+MXZKKphNiNBC5wlwBEBjhwc261ph+mvlSNMlntmusdb9dgowF
+	 pobvflCUIjBJ04ydkwGmEX/yWfNxqoMdULp9SVc63pHXYBtKON9sbDkZccWcNV5GUE
+	 iMBFAHjQ29PtA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 01/22] soc: qcom: socinfo: Add SoC ID for SM7550
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, 
+ dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
+Date: Wed, 16 Dec 2026 11:05:29 +0100
+Message-Id: <179741552966.18224.1257184164713787364.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,97 +92,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
+> Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  drivers/soc/qcom/socinfo.c       | 1 +
+>  include/linux/soc/qcom/socinfo.h | 1 +
+>  2 files changed, 2 insertions(+)
 
-Low priority / nit picks for your consideration:
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-- [Low] The patch adds a type_id check to
-  vcap_verify_actionstream_actionset() in…
-
---
-
-net: microchip: vcap: make vcap actionset decoding type_id aware
-
-This commit adds a type_id check to vcap_verify_actionstream_actionset(),
-so that reading a rule back can tell apart actionsets that have the same
-subword length but different type_id values. The TYPE field is decoded
-from the action stream at the offset from the actionset model and compared
-with the type_id of the actionset.
-
-> diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-> index 0df468d1223b5..a72d787ae3c88 100644
-> --- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
-> +++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-
-[ ... ]
-
-> @@ -1358,8 +1359,12 @@ vcap_verify_actionstream_actionset(struct vcap_control *vctrl,
->  	if (!fields)
->  		return false;
->  
-> -	/* Later this will be expanded with a check of the type id */
-> -	return true;
-> +	typefld = &fields[VCAP_AF_TYPE];
-> +	vcap_iter_init(&iter, vctrl->vcaps[vt].act_width, tgt,
-> +		       typefld->offset);
-> +	vcap_decode_field(actionstream, &iter, typefld->width, &value);
-> +
-> +	return value == info->type_id;
->  }
-
-[Severity: Low]
-This isn't a bug, but does any KUnit test reach this new decode and
-compare code?
-
-As far as I can see, every KUnit path that reads a rule back uses an
-actionset with type_id -1. Those calls return early here, before the new
-code runs:
-
-	/* a type_id of value -1 means that there is no type field */
-	if (info->type_id == (u8)-1)
-		return true;
-
-The paths I found:
-
-  vcap_api_rule_id_test() in vcap_api_kunit.c is the only caller of
-  vcap_get_rule(). It creates its rule with test_vcap_xn_rule_creator()
-  using size 12. That maps to VCAP_AFS_FULL, and FULL has
-  .type_id = -1 in vcap_model_kunit.c.
-
-  vcap_api_show_admin_test() in vcap_api_debugfs_kunit.c goes through
-  vcap_show_admin()->vcap_decode_rule() on an IS2 VCAP_AFS_BASE_TYPE
-  rule. BASE_TYPE also has type_id -1.
-
-  vcap_enable_lookups(..., false) in vcap_api_kunit.c ends up in
-  vcap_disable_rule()->vcap_decode_actionset(), also on an IS2 BASE_TYPE
-  rule.
-
-The KUnit IS0 model already defines VCAP_AFS_CLASSIFICATION (type_id 1,
-2 subwords) and VCAP_AFS_CLASS_REDUCED (type_id 1, 1 subword).
-test_vcap_xn_rule_creator() already writes rules with them for sizes 2,
-3 and 6, but no test reads those rules back.
-
-That means a wrong offset, a wrong width or a bad comparison here would
-still pass every KUnit test. The commit message says the check also
-applies to IS0 CLASSIFICATION and CLASS_REDUCED on sparx5 and lan969x,
-and to IS1 S1 on lan966x. A regression in those actionsets would only
-show up on real hardware.
-
-None of the later patches in the series seem to touch
-vcap_api_kunit.c, vcap_api_debugfs_kunit.c or vcap_model_kunit.c.
-
-Could a test be added that reads back a CLASS_REDUCED or CLASSIFICATION
-rule with vcap_get_rule()?
+Best regards,
+Krzysztof
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea%40microchip.com
+Krzysztof Kozlowski <krzk@kernel.org>
 
