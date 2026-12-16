@@ -2,154 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C80606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 22:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7592606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 22:42:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f0ItvWmH;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=li1SD4UT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iOByGABw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVrCXWbF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=B58EKuqykivisRRyTZEB8agvQDDKlSZN580ICys0Lws=; b=f0ItvWmHNt5xN79txAINlPutfM
-	sc/nChmWdVVuZKGmBX3TkWbntjikQt0YgRyX8nlWPUpaOh3skZxmCteDVkbKQaI6t4rvmy3YeUUGv
-	UKz8hykPG2qJvwpV1Z86aa5forOn7rd5+LhebG7NiDZYVFtOchsuZTjSgtx40JmPga0PtgA5L6qkr
-	bTZTN7ZFnKN5DVorx/m+w5OgxYGE9DA+xIAX4m+aleBNhAOo2+vgRcaXm8EwHBJUKDfly3FnZ7+yF
-	WBRVAAJjAOnAn6i4M7KN3870Xy/QGGWLQoyT5WmDPVuNFOguZ1FSjEJcAWFPIACUpCbCY6gWqAyhh
-	TTXsYyBg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:
+	Content-Transfer-Encoding:Mime-Version:Subject:From:To:Cc:Message-Id:Date:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=VJoSpP7rky4Llvl88jkEAtbPAGIgA3fqtFgrnGABNgc=; b=iOByGABwjIhXRS
+	21+SohSreFPYaLXS2G/seh/3wiZXglhPz+2ezNea9fv3ATrUUHp45FI0fvCghFMbjoSoQclJnWGGd
+	MvREEaB3+pdSlJkF4l++unf1W7x9vWcXAImSCzEPvZbESwyPC3/tYLkTyK/e+QIK8md6UPQmTxT8D
+	iiJcFHQZdx1WEIwf5IOkh7/RBq5+WqHtYGcXZR+1/80CkWny/duhOqX3IlpzbpTwmjQy2IkcECj0q
+	YLO4m6eR9ur8GdlwFswJXJSEKTPeXBvmqVMbKPNYlVKF0F2ZTEtu8HVxUr4Rip7+shOa6flv1X8x1
+	QkCQ2zbcKr2T02ngpWlQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdxey-0000000FIyK-1MPC;
-	Wed, 16 Dec 2026 22:39:44 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xdxhx-0000000FJJm-36Xg;
+	Wed, 16 Dec 2026 22:42:49 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdxem-0000000FItU-1hOg
+	id 1xdxhw-0000000FJJd-210h
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 22:39:33 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JYxB8++AJba3MzLBlof/sWEYiwCzb1UWPpfVZqepLoo49ltNPEw938HJj+Uq4CDA3OJ7IgVcIt7L0JTRVyp2KtvT3gKWBqrpyBOyIZ1rx6K7oQd7LtQYh9YltqfTeqJQXq5IbICwdaztzB16lpaEBXlmmTGPcfXlyPvvDnNvHNvfvE6fgEE6fAxOTa5m2R81NjnPOqphj9XHMb4gcq3uAcbWD1LKxZLszLGqm3kzJijfcN0cVKtm4HQy/rBg8uPoqYhpqotswPr3WgfUJACg9cYBpg7laKDTx9TAcBgSzDnSCTr1uxsT6bjUEuhoIg/k+4zLzowFgpoh4cv0X5NmNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=B58EKuqykivisRRyTZEB8agvQDDKlSZN580ICys0Lws=;
- b=vDZ6ji11APDLpR6BqW0zXfM+dOawWUAHwpuUaVR3nrvvTJufJB/AZu8sU6/NC8svQIxHat3hedJjstkWXPk6nwBX1DS2ReLtL7VxIFBFItoc6k3kYRj4IV3RlcjhpvKoBiZV78Fogkipd0kn9IGg9Ea0brH+Hh4oWF89mSo9PMcz6KAAcW9o0tdYI4IS0XpFzvXVqvgLuQ1TqMMg9sDwgcQZwmohoyLbyjYrzNPy+alG1K6HJQmXFjq09k0OpJaTKdL+jHnU9vCYtOh/2wm/JeIXERlxKB2N6K9upKZN03eXdPB9EQdE91CLq3aXhZFasi8t58R1AwIx+X4THAjgnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=B58EKuqykivisRRyTZEB8agvQDDKlSZN580ICys0Lws=;
- b=li1SD4UTmpLB9094fhY/LwQWBMxjZcXuKU7K6AwNfwGuyIW0fceXCKn5Scj+Dhs/8DCL1wcIHBli0axN9J67ZgVXOKoXcqaEMZYSATdtdF1H/FRY0w3l7yYGq/w70UqrHS6eafmVuOBufWRRg5UflaWY5ODYvEjtJLBAwFU4lsU3NDdjvb7nO7xucJY02PzcwAvmVRcko9grRCc/eHVAdimrlH43yJmgo00Uj7+jEsNbvo9parJoiXDMNvkELO+OwvxWxSAG4TXR3B29I2CvIqv/NUOJ2A12fwEfVD4YvqejEdzP3qGtE1HxFf7bSMFR2/i5IsPp/2X2YQ4bOxh7gw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by AM9PR04MB8940.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 22:39:25 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 22:39:25 +0000
-From: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-sound@vger.kernel.org,
-	sound-open-firmware@alsa-project.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>
-Subject: [PATCH 2/3] ASoC: SOF: probes: serialize probe point changes with stream shutdown
-Date: Thu, 17 Dec 2026 00:39:10 +0200
-Message-ID: <20261216223911.2511883-3-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216223911.2511883-1-stefan.ghetu@nxp.com>
-References: <20261216223911.2511883-1-stefan.ghetu@nxp.com>
+	Wed, 16 Dec 2026 22:42:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7C36860DA8;
+	Wed, 16 Dec 2026 22:42:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AE6F1F00936;
+	Wed, 16 Dec 2026 22:42:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797460967;
+	bh=VJoSpP7rky4Llvl88jkEAtbPAGIgA3fqtFgrnGABNgc=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=JVrCXWbFJG9L+XbJ1D1xMpcCYoHo8DxhUHE93QlDEhD5N7cRsId13Vv9tB1njms2f
+	 MtiKfYvis0m7ZjaFCuqJe0OVYJs2kigPwvU2yFW2LN/RxbSClEVnuUNgQdgTXI470j
+	 1+/r2whsZSDE3WAc2mnH4qGUrka9JgpdBMlGwxZ687BbcGkivLO1EWI432pqeuh2qJ
+	 pD3P/Cy/5dNo9OlC4/+sPWA3PkxZLK9647ASPYgPl3BZ5pikcMmoNySrIdDERTRIlG
+	 Gk6A/KKaOaEuF+qPa9Ez+XBIOOhnxHCpdzyXkirq2pcY2xjXaRGb/vdJ1E1kCum18F
+	 sAFvoK+ZpaHNQ==
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0183.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ca::6) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+Date: Wed, 16 Dec 2026 23:42:43 +0100
+Message-Id: <DNMIQF7HZ6IJ.2VVVDCVPCXM5@kernel.org>
+Cc: "Johan Hovold" <johan@kernel.org>, "Saravana Kannan"
+ <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, <driver-core@lists.linux.dev>,
+ "Geert Uytterhoeven" <geert@kernel.org>, "Brian Masney"
+ <bmasney@redhat.com>, <linux-pm@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+To: "Ulf Hansson" <ulf.hansson@oss.qualcomm.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|AM9PR04MB8940:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d0fa0f6c-d2d0-4888-8572-da674da076a8
-request-id: 19955937-74b1-4027-15c7-08df5bc56ffb
-X-MS-Office365-Filtering-Correlation-Id: 19955937-74b1-4027-15c7-08df5bc56ffb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|19092799006|7416014|23010399003|366016|18002099003|22082099003|10067099003|261022105027099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261022075727099003|261022113327099003|261009223027099003|11063799006|5023799004|56012099006|261009221227099003|3023799007;
-X-Microsoft-Antispam-Message-Info: 9T2Ovs8Juv09gjVZQwf7Dp6zo61PzFMd3/MliwU2zcvqSV7zQoq2tviuoBrZ3E9IxQ1WQiM/jk/QbE5StRlroYLPCt2oKtsrJeYz+COloMdiDsCeMhoDQ/6HAY+WuWJEsytS0PlX7T4EkJFZ+yJyWIrbz3anuszEKvBeMOhxZ576JO4zZbJnoQUg+wkjMFov37APRtA3NeYihAhNQPQjwKunryNk/igsy1zzlSnK4xBvNq2LoumMgs4C6Uc3JkCOS6lxZAbDWrcrPG5uZNInV8lNMafoDnqA7hN3yfYMnNXfxoNcYbV1L2fLuWLpXLzWVtYFcVayvLc0QnZKHtqaKS8dk/EA12Nz/G4VC5KSm7vJMzsLJO2y8C2QhZq66Cv6+QfK8nSrIqrfyPVoM/bcK+7dEjyn4xzylnFj8EzfCR5PN9+59SvUITvDuPRN/e3GLK1uoLMCTl2NRFq1tU2NF33RBrWczeNIq4p543alxt26M0IaEHM96yBzZ/ZwWSFAeUD2E+NTIf7I1+TYnZqt7Rpl/b5pVvju+mCOuO6apwacZio1ogNLZ8mN66I3v9MPDskUE3lMidZvU/aBCTy0YI3FVljxrW0K7fbYpnWz1v4IT205gXLggJ4J5oU1/hBcrMYdCWTEKeFD9jtzBnlq5auUCUGlLcMO+PM9hTiTC+I=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(19092799006)(7416014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261022075727099003)(261022113327099003)(261009223027099003)(11063799006)(5023799004)(56012099006)(261009221227099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z2R0ODJEWDFoeWpqbGg1TjdXQURhbU12cHBXYytSQnRaMEFFcTZuOUhqa1Ry?=
- =?utf-8?B?MUZ3VmNGS2lzdHNPR3NSS2VhenJJWlBhMU5WTUFnam5oTjRSSVVKYml0QnBp?=
- =?utf-8?B?THI1R2Q0UkNrdjdqbEg5bmVGdUdockNrUVNuZFBkNGIvR1hQelJ5MTdmWi92?=
- =?utf-8?B?a0RCeW44TmI3VE9GTnIrdTJUK3lWWFVGY2IzSml2alNxSEVLazdkcTk4d1Q5?=
- =?utf-8?B?Z0kyanJKV0xOYUtEalVXRjVVUXdZbk1CcDAwRThNeURtNUZKdmpVNHBLSzdp?=
- =?utf-8?B?WFp1MmtPMncxSkNsN0V4S3g5SitpS0pNK2ZQWkdZTnFuWjFWL0lzanRRdjlI?=
- =?utf-8?B?b3pYQmI4RVAySDA4STFCaG4yZ2VQRThMT0MrZjBSREtMS1hrajhRUHNSd1RK?=
- =?utf-8?B?eDJ4ZzJaTncxV3BtTXA3QVBaeGtkZlc3NnlySUhBSXhJanRNRkhZRGZJNVVG?=
- =?utf-8?B?YTFPZ0ZNS0s3VzJFaUlrR1RvVVNVTStGZzZUVEJWWWFCTkRIRnpWd3lCRmhQ?=
- =?utf-8?B?Y0JXM0E2OURWdzYrbVc3d2ZlSHNwc0Q4SWJZamxQL0k4ZzB3R0sxQTF4NGNw?=
- =?utf-8?B?V3gxSHdBVm5ZOUxPNk9RRS91ZE5pMkJFK0ZTd0ZnUCtlWHRUbkxrRFdOMGNS?=
- =?utf-8?B?RzVjTnJObVA1YXg5dXFsWTJwREVtdW1mZ2ZMb2QrajJoc0Yva2lJU0xDVXVa?=
- =?utf-8?B?L2pQSDhvcSs2UnlLK0krYVQzSjlpY2tVclFLVEhLTlZSaHRaVVhOV2Q4djNz?=
- =?utf-8?B?NGJIakl6L2ExZzJlNnZaZ2dKdUIzbmZiVG1TSS9BbkVUUUk3SGpHSkJueHEz?=
- =?utf-8?B?UUVweW8wZ2g1OHZOWkFBc3RTZEp0Y2NXd21KMVpDdysyYkJIa2Y1MUhpTHFC?=
- =?utf-8?B?TXNTdml4dHVZcVdMT2JQd0gvRFJ3eFpFcUZGU1FZcS9NKzJHd2FkVUFRTFJu?=
- =?utf-8?B?eGJDNVlXZVk5dkVQYUo1b2J6cjMxcVRJWU5ONVl2cU1CeWpDZWhEZm9BNVFl?=
- =?utf-8?B?MVJuZ0NxZDBQa0FLalJYeUorOUJOeDlYcUdIamtkRGc5dmo4WVp0d05oQTMw?=
- =?utf-8?B?TUsxam1UWldPZG92aWdIcXNZcE5aLzBBMXBlOGhxc09yUkUwN1BLNHg0cTlZ?=
- =?utf-8?B?SzNCNGxoSk5uYkdza0M4bzhYTG80NU1IT0w0WWwzUy93S1c0eVg3MWVTMmlw?=
- =?utf-8?B?bWMzTzJPdXQ4NmpTbjN2d0ZsUlBmelF0WjBBS096aHV0ODNhd1hyL0xUWmxM?=
- =?utf-8?B?aUkzSjFtSTJKZ3k1Q2RCY1g3aUsrblQ5OXpTUzZ2REViUCt2MTVYQzNIcFdr?=
- =?utf-8?B?SWdxYWIrVG93d3FhRC96QjRLdDdrdENTQTVWblRUanQ5cVFUbWFmYXlsekRy?=
- =?utf-8?B?NXNaOUd2SEZ0K3ArKy9PTHJ3SEh6N3dqaU1US3hqR2h3bmZTYWxValJZbFll?=
- =?utf-8?B?eUx1MVRMekpRK0dueTJsd2dxbHdiRlIvK2lKRHRsR1FKQm9FVVVMVXZVQlBu?=
- =?utf-8?B?cE1hZkRRcFo3aGRGeTBKcUZzR1RlbXVqL2UwcGQ1N0FsdjRBSXZ4K2ttRDdW?=
- =?utf-8?B?N3RRZG00c2FseXFMNmFhNzBBRnJodE9ub3NOVko0MXBSdUx5cjBGcDdNcFZD?=
- =?utf-8?B?bmpvb2xSQWt0THhKam05NElvaGJ4QU9GdG1yb3RmWUk1YmNJRkMxbkRZV2N6?=
- =?utf-8?B?RFZibDh1SmYyVlp0c2NqSXhhcXFCQVJHd29MQzhPZW9uUWUyTlJLdkR5Zjgv?=
- =?utf-8?B?Tk1hc290bVNCQ1U1NkpOVjVNNWF4NEpuVUZVNzU5QlJYM2V5VVErVUREU24r?=
- =?utf-8?B?MFhwd3JlNkVybVA5b2tXK3lGRzFXa2xSd3Brdk5BWFRDMHhNd2g4RVFCdjNu?=
- =?utf-8?B?LytLNEF5dFk2WVowMTVIcWd4VlJ4bS9QL0lQYTAwNUFKNTV4SEJjY1JrVUJF?=
- =?utf-8?B?QThiNnpDM1JrY2hXOFdRZ2l2Y2ZjQzdOVTJhdkNocUY2dmNRZTRISCt5VHEw?=
- =?utf-8?B?UXhBUWN4WjNIZzN6VnJuaDVpMzZaclUrN2htL1FUZ3VFdTAzQjRCK1pQRGRz?=
- =?utf-8?B?cmpDZk10VVJjalFhUHpyRFYzVG8vejBXREJ2WmhKdkNZbzZMTUprc0ltVE9X?=
- =?utf-8?B?T2JGOWYvck9kNlZOL2dWS09QR2hDTDRmWjZoSFpVZGRYZUhNenJIaytId1hE?=
- =?utf-8?B?SXdYUU9WUW9oR0k3d3Q0SnpVWFQzaEd2cXBjY3ZMOEhwYUcxeUpVMEEyeW8x?=
- =?utf-8?B?eURoQ082SjNtQlRXbU9kTzB6VDBJbUlIWkdEMWlqdU05RUVUVjlsd2dtRjI2?=
- =?utf-8?Q?NY/ybjN5fkmiMqE+yo?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 19955937-74b1-4027-15c7-08df5bc56ffb
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 22:39:25.6546
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2CQUjAdzDD1s8rafLq63spPv9mRo3yaLQsLi67rgWN8NoWhTq8zeC4QcUMc+8rn1l323Z6o/cUeFynEJFRUDow==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8940
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_143932_597701_3D2A7E82 
-X-CRM114-Status: GOOD (  19.18  )
-X-Spam-Score: -2.1 (--)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
+ <CAPx+jO8w4cBoG8Unu4fBZi-HZ14t+2gD1PpWc2hbP0yX5pjqmw@mail.gmail.com>
+In-Reply-To: <CAPx+jO8w4cBoG8Unu4fBZi-HZ14t+2gD1PpWc2hbP0yX5pjqmw@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -160,212 +71,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The probe_points and probe_points_remove debugfs writes check
-priv->extractor_stream_tag and then send the points add or remove
-IPC. Nothing orders them against sof_probes_compr_shutdown(), which
-removes all active points, sends the probe deinit IPC and resets the
-tag. A write that runs while the extraction stream is shut down can
-pass the tag check and then send its IPC after the probe has been
-deinitialized, or leave a point connected that shutdown has already
-enumerated and missed.
+On Wed Dec 16, 2026 at 4:31 PM CET, Ulf Hansson wrote:
+> On Wed, Dec 9, 2026 at 2:25=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qualc=
+omm.com> wrote:
+>> Ulf Hansson (2):
+>>   driver core: Fix race between sync_list flush and driver cleanup
 
-Add a mutex to struct sof_probes_priv, hold it in shutdown from the
-point removal until the tag is reset, and take it in the points read
-and both debugfs writes. User input and the read buffer are set up
-before the lock is taken, so only the tag check and the IPCs run
-under it.
+I think this patch intermediately introduces a potential UAF in
+device_links_driver_cleanup() because it introduces a path that can reach t=
+he
+dangling entry fixed by the subsequent patch below, which seems a bit
+unfortunate.
 
-Signed-off-by: Ștefan Ghețu <stefan.ghetu@nxp.com>
-Reviewed-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
----
- sound/soc/sof/sof-client-probes.c | 63 +++++++++++++++++++++----------
- sound/soc/sof/sof-client-probes.h |  4 ++
- 2 files changed, 47 insertions(+), 20 deletions(-)
+>>   driver core: Fix use-after-free for devs in the deferred_sync list
 
-diff --git a/sound/soc/sof/sof-client-probes.c b/sound/soc/sof/sof-client-probes.c
-index 9a7be4083758..25c001e5e6be 100644
---- a/sound/soc/sof/sof-client-probes.c
-+++ b/sound/soc/sof/sof-client-probes.c
-@@ -78,6 +78,8 @@ static int sof_probes_compr_shutdown(struct snd_compr_stream *cstream,
- 	size_t num_desc;
- 	int i, ret;
- 
-+	mutex_lock(&priv->lock);
-+
- 	/* disconnect all probe points */
- 	ret = ipc->points_info(cdev, &desc, &num_desc,
- 			       PROBES_INFO_ACTIVE_PROBES);
-@@ -94,14 +96,16 @@ static int sof_probes_compr_shutdown(struct snd_compr_stream *cstream,
- 	ret = ipc->deinit(cdev);
- 	if (ret < 0)
- 		dev_err(dai->dev, "Failed to deinit probe: %d\n", ret);
-+	/* the host ring may still be written by firmware if deinit failed */
-+	priv->teardown_failed = ret < 0;
- 
- 	priv->extractor_stream_tag = SOF_PROBES_INVALID_NODE_ID;
-+	mutex_unlock(&priv->lock);
-+
- 	snd_compr_free_pages(cstream);
- 
- 	ret = ops->shutdown(cdev, cstream, dai);
--
- 	sof_client_core_module_put(cdev);
--
- 	return ret;
- }
- 
-@@ -217,15 +221,18 @@ static ssize_t sof_probes_dfs_points_read(struct file *file, char __user *to,
- 	char *buf;
- 	int i, ret;
- 
--	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
--		dev_warn(dev, "no extractor stream running\n");
--		return -ENOENT;
--	}
--
- 	buf = kzalloc(PAGE_SIZE, GFP_KERNEL);
- 	if (!buf)
- 		return -ENOMEM;
- 
-+	mutex_lock(&priv->lock);
-+
-+	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
-+		dev_warn(dev, "no extractor stream running\n");
-+		ret = -ENOENT;
-+		goto exit;
-+	}
-+
- 	ret = pm_runtime_resume_and_get(dev);
- 	if (ret < 0 && ret != -EACCES) {
- 		dev_err_ratelimited(dev, "debugfs read failed to resume %d\n", ret);
-@@ -265,6 +272,7 @@ static ssize_t sof_probes_dfs_points_read(struct file *file, char __user *to,
- 	pm_runtime_put_autosuspend(dev);
- 
- exit:
-+	mutex_unlock(&priv->lock);
- 	kfree(buf);
- 	return ret;
- }
-@@ -298,11 +306,6 @@ sof_probes_dfs_points_write(struct file *file, const char __user *from,
- 	size_t bytes;
- 	int ret;
- 
--	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
--		dev_warn(dev, "no extractor stream running\n");
--		return -ENOENT;
--	}
--
- 	ret = parse_int_array_user(from, count, (int **)&array);
- 	if (ret < 0)
- 		return ret;
-@@ -316,10 +319,18 @@ sof_probes_dfs_points_write(struct file *file, const char __user *from,
- 
- 	desc = (struct sof_probe_point_desc *)&array[1];
- 
-+	mutex_lock(&priv->lock);
-+
-+	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
-+		dev_warn(dev, "no extractor stream running\n");
-+		ret = -ENOENT;
-+		goto unlock;
-+	}
-+
- 	ret = pm_runtime_resume_and_get(dev);
- 	if (ret < 0 && ret != -EACCES) {
- 		dev_err_ratelimited(dev, "debugfs write failed to resume %d\n", ret);
--		goto exit;
-+		goto unlock;
- 	}
- 
- 	ret = sof_client_boot_dsp(cdev);
-@@ -330,6 +341,9 @@ sof_probes_dfs_points_write(struct file *file, const char __user *from,
- 	}
- 
- 	pm_runtime_put_autosuspend(dev);
-+
-+unlock:
-+	mutex_unlock(&priv->lock);
- exit:
- 	kfree(array);
- 	return ret;
-@@ -363,19 +377,22 @@ sof_probes_dfs_points_remove_write(struct file *file, const char __user *from,
- 	int ret;
- 	u32 *array;
- 
--	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
--		dev_warn(dev, "no extractor stream running\n");
--		return -ENOENT;
--	}
--
- 	ret = parse_int_array_user(from, count, (int **)&array);
- 	if (ret < 0)
- 		return ret;
- 
-+	mutex_lock(&priv->lock);
-+
-+	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
-+		dev_warn(dev, "no extractor stream running\n");
-+		ret = -ENOENT;
-+		goto unlock;
-+	}
-+
- 	ret = pm_runtime_resume_and_get(dev);
- 	if (ret < 0) {
- 		dev_err_ratelimited(dev, "debugfs write failed to resume %d\n", ret);
--		goto exit;
-+		goto unlock;
- 	}
- 
- 	ret = sof_client_boot_dsp(cdev);
-@@ -386,7 +403,9 @@ sof_probes_dfs_points_remove_write(struct file *file, const char __user *from,
- 	}
- 
- 	pm_runtime_put_autosuspend(dev);
--exit:
-+
-+unlock:
-+	mutex_unlock(&priv->lock);
- 	kfree(array);
- 	return ret;
- }
-@@ -465,6 +484,10 @@ static int sof_probes_client_probe(struct auxiliary_device *auxdev,
- 
- 	priv->host_ops = ops;
- 
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
- 	switch (sof_client_get_ipc_type(cdev)) {
- #ifdef CONFIG_SND_SOC_SOF_IPC4
- 	case SOF_IPC_TYPE_4:
-diff --git a/sound/soc/sof/sof-client-probes.h b/sound/soc/sof/sof-client-probes.h
-index 47d0582b8eb8..66469d4fff56 100644
---- a/sound/soc/sof/sof-client-probes.h
-+++ b/sound/soc/sof/sof-client-probes.h
-@@ -61,7 +61,11 @@ extern const struct sof_probes_ipc_ops ipc4_probe_ops;
- struct sof_probes_priv {
- 	struct dentry *dfs_points;
- 	struct dentry *dfs_points_remove;
-+	/* serializes probe point changes from debugfs with stream shutdown */
-+	struct mutex lock;
- 	u32 extractor_stream_tag;
-+	/* set when PROBE_DEINIT failed: the DSP may still write the host ring */
-+	bool teardown_failed;
- 	struct snd_soc_card card;
- 	void *ipc_priv;
- 
--- 
-2.53.0
+That said, it appears to me that simply flipping the order of the two patch=
+es
+does the trick.
 
+In fact, this seems even cleaner since we now introduce the helper straight=
+ away
+and simply reuse it in the subsequent patch.
+
+> Danilo, would it be possible to pick this for v7.5? There is no need
+> to queue this for fixes for v7.4 in my opinion.
+
+I applied it with the order flipped, please let me know if there are any
+concerns with this.
+
+Thanks,
+Danilo
 
