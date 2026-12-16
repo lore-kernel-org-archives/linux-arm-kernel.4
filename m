@@ -2,91 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F95606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE099606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 09:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iwWNJSGe;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fugJlUal
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=acLLqPzD;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ARgmXYmN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1mU0fhPVfpfeJfvwlZF13j4eNdTfOSUun/82+MOLAr0=; b=iwWNJSGerLJOpgREMAP07GbhCW
-	L/XVJxI8a1oiwc/kTg73cWtfoy/GNUrQ7r7vb9cHihqw0zWl/Ty3SbrkHmf//9qf7Wii7PRfH9fqA
-	fCxXquVoJdv4D08LneZvVsY5b3lS7lqLNJVfFljB3vDb/tRCxGTWLCK6xBgPw0QsO3Q7XDk2hbPwP
-	gp0tAsn+Hq4jw6MjQ8vJ8b8wreqTX7RitBHy3HrvKxUYw/DxmfhUiXV/EX6pQ9UARUmbPlyoWKkwd
-	kVSu66NllxwL6tZ4ep9fcdPqRlCoX7k7PV677GLVtS2vGevWR6016yRVReoUTxSJHmS0zvYQxom6T
-	wI0S4N5Q==;
+	bh=VGGQLbqPD0LGCLgIM45Iy864FOvQJoPpfIskUDJq/IQ=; b=acLLqPzDWu7zvY5wYfG+RslMe/
+	xprT3TZteNl2vmCNRXwXKxn71JAkNBRFp5GlehwXXNOLGVPdA3PlwEIRkDyUy5OEpy+snJtdohk1r
+	GooOPAvoH68jAoVUZh/n3vgOvaB5A22e56PAHfxMpe+gONfo5z/mYLPSiV6UaqwxklEfaloNsENVZ
+	JUX95MWdgBOf45X3Pnfql9wQuVYT/t0oLos0Jn97CGtVOX8Ngo/d4fNgeXq9pxkCbwuMHZHgOgZzx
+	s/ker+dHpNO2Zk8io9CpHhAdBcDLoDd7do56JUhuPFgopZM3IYLiAhirNYY8f+lID5ph66e1p0b+A
+	d70bEXHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlYV-0000000DBKv-2KLu;
-	Wed, 16 Dec 2026 09:44:15 +0000
-Received: from mail-ot1-x345.google.com ([2607:f8b0:4864:20::345])
+	id 1xdld7-0000000DC5l-3STr;
+	Wed, 16 Dec 2026 09:49:01 +0000
+Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlYO-0000000DBH5-0cz7
+	id 1xdld4-0000000DC4K-1NU8
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 09:44:09 +0000
-Received: by mail-ot1-x345.google.com with SMTP id 46e09a7af769-8643c9b5b74so1436461a34.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:44:07 -0800 (PST)
+	Wed, 16 Dec 2026 09:49:00 +0000
+Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso947081a91.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 01:48:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797414246; x=1798019046; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1mU0fhPVfpfeJfvwlZF13j4eNdTfOSUun/82+MOLAr0=;
-        b=fugJlUal1rD5CyMh7qDsvXoaD7Lf/I6ASFyx8I0k555DE8a+DuNjvVon/fM8jXtoaF
-         1S/0Nze7EO4Q53AKVR9BZMQ+sKsijSHenuNDXEql4mhBg8zoeJ8BluX4NTtxRo0pDg8G
-         NFaG85ug2Neadkn57jwbxfSwj0EHE03pyuhHtniBT12VeZ2TZePKZK7AfTi3ZBMVQI+5
-         J4V4lCjdRut/nIRl5DdUWZFMxj0ZlP8W3x4NAzBH7LIrNkeFY0Kcfim6F65C28DyLQLe
-         K2tWYl6taRMhGo2TJVHvppFlBHfJHVgrLThOtsWni4mjeA3jU4EpF4r1T1k6WrK4XAE5
-         x1zA==
+        d=gmail.com; s=20260707; t=1797414537; x=1798019337; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VGGQLbqPD0LGCLgIM45Iy864FOvQJoPpfIskUDJq/IQ=;
+        b=ARgmXYmN7gqRuCvwBGfBwoC/a18LH2wWna7n8+rmF1umgFfnHmWzuVUAhUO2+gpUZE
+         1YtHn4PZnETImf1CkaNj4X8dpqw43E3L4c9/6o8IdAgmKwlnIZum7WPdOv6MiivaRSnR
+         loCEPEs1+1JJO4ODJ8SRxGHAWIThqWg+BPnGhV4M7hhHIVq/ip511EYvnamRacstjELg
+         LG2SFgVbE6NixLJY/lcFwv9QiPxrQjca3bqiO9TdN1EaRPZErPg7PSim3GvIV5ZDOnOK
+         s3AQWgq74t6nhIUt3VHbkCExQuITCNNIXq0xsHcFbQNpVuXbR3SVHyUYfiT4gG0msr/9
+         DDZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414246; x=1798019046;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797414537; x=1798019337;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1mU0fhPVfpfeJfvwlZF13j4eNdTfOSUun/82+MOLAr0=;
-        b=CMI/Xqw0AAO6UUFh/3WI+sFRZm9WLrfMlsxIWmFRTddb6pKawyN2tnRMkyUrvC4s+5
-         T9QkFJxVfRVDSTIA7u1T/x+ynMi4s8KnVb/FundGELdFqCuIBEtOoiWkIa3dD0vVCpNg
-         t2WhyStODVthiib8n4Dmwdu1Tn+uhEvZ20mDIhkrIa3hdsdP4aKkS6uDW0WnGFe8dh3F
-         0R94x92nXCAIYo6A4MCoTQzkQq7D4Er1RNdw1S4FJj/SI054du1AzQ5sdG0q/3QQaYUg
-         HPR6Dja3TrvC8EkpR+Sp0D25zMtXV5S3qDG4j+0TCSNhLjoweFdipkBg34UuJhHdE2xO
-         WieQ==
-X-Forwarded-Encrypted: i=1; AL+hErFB1CCDNSLS+XcLRsycN/ODe273awPQUmiOhzc16F/vAr5SRV79MT56j+j0cGNU8MzoOONajLJgn2O4G7H1kLfw@lists.infradead.org
-X-Gm-Message-State: AB4q+uH/TSE/U15X/7Kr1wm1MGY2CkPMduRzd3nJ1MmGuzWIFXlMHI9F
-	L3QKvn0tnfdtgaoCV8OrxysPp9HOqNuD7i8D0fxlXCPouFkQLrbHg/adOm48ZbGvkw1a3Vx6cIN
-	ax555nq79o4JKYap5WzNfJsU+62Vgz4LHdg==
-X-Received: from jacnk24-n2.prod.google.com ([2002:a05:6638:e258:20b0:624:a996:97ae])
- (user=vamshigajjela job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:438b:b0:71b:7f8a:be6a with SMTP id 006d021491bc7-71f65c65669mr1165671eaf.19.1797414246227;
- Wed, 16 Dec 2026 01:44:06 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:11:43 +0530
-In-Reply-To: <20261216094143.440240-1-vamshigajjela@google.com>
+        bh=VGGQLbqPD0LGCLgIM45Iy864FOvQJoPpfIskUDJq/IQ=;
+        b=QgEohVfoUU2fTZdoNO+ju1nS0UbZ9HbfMS6H2LdYbvYZVwdQ+K1hs0vXsxpez7qUpp
+         bM9zYoD0dTmj9Zj1tavu2bslglk7xE5T04SC7cDA6cZ/ZGHJkvQMdQyHXUXwRELMqH8N
+         l++7RuxXLS4nLk4WEd7oyX3atB7aR9ogGOPn9LuZXsZFUsD6UULZ8qxMNYkZf8Rq1I5c
+         oQnets2wjsARjFh/v+gOBF6WaOHi5/VU9Tk23N2t/Pli/ZSi0bS2mU80wb+tlPC6zrkA
+         gLK6y4zOQKcOrMDoDQBVBDhp7+W3J0G1Inue4rlTpKssQf334w602NYZ8FdLH63AWrLl
+         zqiA==
+X-Forwarded-Encrypted: i=1; AL+hErFY5UU5cOg5qJFYXg0lYA1hGm/LU9WQmegOq9bxr5GnA6ILflzxgFtg5AHKRg7g6jvMlmfiWWPfK1ScJLLaGnJ4@lists.infradead.org
+X-Gm-Message-State: AB4q+uGs2ypymgk8moAeIk9ssHa2NsuMIHw0kgNFWkHHdyi6tzawn10e
+	z/wVLbyHEwgqhWIFbj2mHkTVCVANdu8Zu/UZQMhDsIlWe/M/DTv6a9F6
+X-Gm-Gg: AZFdTZdFRm5FfU1QPxICKR76pdFwrl58dGZsEy7iAUOG6ORRsp3PQA+323HoqoqXJB1
+	wBZfomq6I1+uKAog1eM1saowye18LtgwIunwKno2EbG9z4MWWuYKRCOXu27COgL5hr9FVhVHDCV
+	XG4D8LHitXfmKba8qH1qv3DvLaO5ZYGN3DzWAISkJ7QRoXmhIw/I+Y7d4qerbyk9j4HbzLlucTK
+	Z3u53/OWEqVNyNLJXlFwmqNLw+/jCoPVEiaGKf/CjwRmq8CTJeXE0ALeyR3uUw3oQvhVNmtaex6
+	rTvTXvt8Cu52xQYIzn3TB2CLmEGt9vPSJRd0wxBq89XqTZCJLepK18082YdIJcickJGWrYOGjNH
+	qKSwGt+ZcJJOpaqa/Z78iHOq9X9ic2zwSVc7ErA3AvB88BXAoF5m0N06DyWx1kFuQm4fYXHE6rq
+	5+dtJPomdeyzBNQ4ojQjvMUtMaerASoa3K+c75T6+XkjdnEB2nf7uucu1QAgdvWKFRDn9MuIVf5
+	ciiRwkY0ZA5/2vLeEccM+wGXb/3WcK+YFjMyUKo5tZ4hdvofcsLykVenMse+2/hYTkBBmeRTNkP
+	i3YbX3rdqGw1NF8Y+43tdgT64w8TOwvHivdum6fgspaSJz9TnusXAexCG9BUitU=
+X-Received: by 2002:a17:90b:580b:b0:3a6:f1d2:57f3 with SMTP id 98e67ed59e1d1-3b94ca43d6bmr1359909a91.58.1797414537379;
+        Wed, 16 Dec 2026 01:48:57 -0800 (PST)
+Received: from shan-YTG-XXX.. ([209.33.166.175])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38b2sm43059105ad.10.2026.12.16.01.48.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:48:56 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-mmc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Xin Yin <yinxin_1989@aliyun.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: [PATCH v3] mmc: meson-mx-sdhc: Move IRQ handling to threaded handler
+Date: Wed, 16 Dec 2026 17:48:40 +0800
+Message-ID: <20261216094840.149097-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261216094143.440240-1-vamshigajjela@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216094143.440240-3-vamshigajjela@google.com>
-Subject: [PATCH v3 2/2] spmi: Add SmartDV SPMI controller driver
-From: Vamshi Gajjela <vamshigajjela@google.com>
-To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Doug Anderson <dianders@chromium.org>, 
-	"=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=" <u.kleine-koenig@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Peter Griffin <peter.griffin@linaro.org>, 
-	"=?UTF-8?q?Andr=C3=A9=20Draszik?=" <andre.draszik@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Jim Wylder <jwylder@google.com>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	google-soc@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Vamshi Gajjela <vamshigajjela@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_014408_245152_8C44345B 
-X-CRM114-Status: GOOD (  25.81  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261216_014858_373533_FDA4762E 
+X-CRM114-Status: GOOD (  16.82  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,596 +109,119 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for the SmartDV Technologies MIPI SPMI master controller,
-starting with the Google Tensor G5 ("google,lga-spmi") integration.
-The controller supports standard MIPI SPMI v1.0 and v2.0 bus commands
-(RESET, SLEEP, SHUTDOWN, WAKEUP), register read/write, extended register
-read/write, and extended register read/write long transfers.
+meson_mx_sdhc_irq() is registered as the primary IRQ handler and reads
+ICTL and ISTA through the regmap before waking the threaded handler.
+On PREEMPT_RT a threaded IRQ handler runs in a kworker with sleeping
+allowed, but the primary handler runs in hardirq context, where the
+regmap access takes the regmap spinlock_t, which is a sleeping lock on
+PREEMPT_RT and causes an invalid wait context.
 
-Per-SoC controller parameters are supplied via of_device_id match data.
+The handler only checks status bits and wakes the IRQ thread, so it can
+run entirely in the threaded handler.  Register the IRQ with a NULL
+primary handler so all IRQ handling, including the regmap accesses,
+runs in the threaded handler where sleeping is allowed.
 
-Signed-off-by: Vamshi Gajjela <vamshigajjela@google.com>
+Drop the raw-spinlock regmap configuration introduced earlier: with all
+regmap accesses in the threaded handler the generic sleeping regmap
+lock is safe, as requested by Martin Blumenstingl.
+
+This was found by static analysis; no runtime trace is available and no
+Meson SDHC hardware was available for runtime testing.  The
+meson-mx-sdhc-mmc object was built with COMPILE_TEST=y and
+CONFIG_PREEMPT_RT=y under W=1 without warnings, and checkpatch.pl
+--strict is clean.
+
+Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 ---
- MAINTAINERS                 |   1 +
- drivers/spmi/Kconfig        |  11 +
- drivers/spmi/Makefile       |   1 +
- drivers/spmi/spmi-smartdv.c | 517 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 530 insertions(+)
- create mode 100644 drivers/spmi/spmi-smartdv.c
+Changes in v2:
+- Merge the primary IRQ handler into the threaded handler and request
+  the IRQ with a NULL primary handler (Sebastian Andrzej Siewior).
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 68d515a382d0..01742e1b5130 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -25249,6 +25249,7 @@ M:	Vamshi Gajjela <vamshigajjela@google.com>
- L:	linux-kernel@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml
-+F:	drivers/spmi/spmi-smartdv.c
+Changes in v3:
+- Drop .use_raw_spinlock from the regmap config: with a NULL primary
+  handler all regmap accesses run in the threaded handler, so the
+  generic sleeping regmap lock is safe (Martin Blumenstingl).
+
+Link: https://lore.kernel.org/all/20261210070207.367475-1-shanshanzhang711@gmail.com/
+Link: https://lore.kernel.org/all/CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com/
+
+ drivers/mmc/host/meson-mx-sdhc-mmc.c | 31 ++++++++++------------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+index fb49ea71289e..aef00aec1d16 100644
+--- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
++++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+@@ -534,11 +534,11 @@ static u32 meson_mx_sdhc_read_response(struct meson_mx_sdhc_host *host, u8 idx)
+ 	return val;
+ }
  
- SMBDIRECT (RDMA Stream Transport with Read/Write-Offload, MS-SMBD)
- M:	Steve French <smfrench@gmail.com>
-diff --git a/drivers/spmi/Kconfig b/drivers/spmi/Kconfig
-index a80cf4047b86..9eb7d313f143 100644
---- a/drivers/spmi/Kconfig
-+++ b/drivers/spmi/Kconfig
-@@ -54,4 +54,15 @@ config SPMI_MTK_PMIF
- 	  This is required for communicating with Mediatek PMICs and
- 	  other devices that have the SPMI interface.
+-static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
++static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+ {
+-	struct meson_mx_sdhc_host *host = data;
+-	struct mmc_command *cmd = host->cmd;
+-	u32 ictl, ista;
++	struct meson_mx_sdhc_host *host = irq_data;
++	struct mmc_command *cmd;
++	u32 ictl, ista, val;
  
-+config SPMI_SMARTDV
-+	tristate "SmartDV Technologies SPMI Controller"
-+	depends on ARCH_GOOGLE || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	help
-+	  If you say yes to this option, support will be included for the
-+	  SmartDV Technologies MIPI SPMI master controller.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called spmi-smartdv.
-+
- endif
-diff --git a/drivers/spmi/Makefile b/drivers/spmi/Makefile
-index 38ac635645ba..34f6d6487604 100644
---- a/drivers/spmi/Makefile
-+++ b/drivers/spmi/Makefile
-@@ -8,3 +8,4 @@ obj-$(CONFIG_SPMI_APPLE)	+= spmi-apple-controller.o
- obj-$(CONFIG_SPMI_HISI3670)	+= hisi-spmi-controller.o
- obj-$(CONFIG_SPMI_MSM_PMIC_ARB)	+= spmi-pmic-arb.o
- obj-$(CONFIG_SPMI_MTK_PMIF)	+= spmi-mtk-pmif.o
-+obj-$(CONFIG_SPMI_SMARTDV)	+= spmi-smartdv.o
-diff --git a/drivers/spmi/spmi-smartdv.c b/drivers/spmi/spmi-smartdv.c
-new file mode 100644
-index 000000000000..987444bb183c
---- /dev/null
-+++ b/drivers/spmi/spmi-smartdv.c
-@@ -0,0 +1,517 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SmartDV Technologies SPMI controller driver
-+ *
-+ * Copyright 2026 Google LLC
-+ * Author: Vamshi Gajjela <vamshigajjela@google.com>
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/clk.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/reset.h>
-+#include <linux/spinlock.h>
-+#include <linux/spmi.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+
-+/* SPMI controller register address offsets */
-+#define CONTROL			0x0
-+#define IRQ_STATUS		0x8
-+#define REQ_COMMAND		0x10
-+#define REQ_DATA0		0x14
-+#define REQ_DATA1		0x18
-+#define REQ_DATA2		0x1c
-+#define REQ_DATA3		0x20
-+#define REQ_RD_STATUS		0x24
-+#define RD_ERR_INDEX		0x28
-+
-+/* SPMI controller CONTROL register bit fields */
-+#define SPMI_CONTROL_MASTER_EN			BIT(0)
-+#define SPMI_CONTROL_ARB_ENABLE			BIT(1)
-+#define SPMI_CONTROL_MID_MASK			GENMASK(3, 2)
-+#define SPMI_CONTROL_VERSION_MASK		GENMASK(5, 4)
-+#define SPMI_CONTROL_ARB_RETRY_LIMIT_MASK	GENMASK(13, 6)
-+#define SPMI_CONTROL_PRESCALER_MASK		GENMASK(21, 14)
-+#define SPMI_CONTROL_RD_LATENCY_MASK		GENMASK(29, 22)
-+#define SPMI_CONTROL_ARB_SSC_DELAY_MASK		GENMASK(31, 30)
-+
-+#define SPMI_CONTROL_VERSION_1_0		0
-+#define SPMI_CONTROL_VERSION_2_0		1
-+
-+/* SPMI irq status bit position */
-+#define SPMI_IRQ_REQ_CMD_DONE		BIT(0)
-+#define SPMI_IRQ_RSP_NEW_CMD		BIT(1)
-+#define SPMI_IRQ_ABORT_MST_CMD		BIT(2)
-+#define SPMI_IRQ_READ_DATA_PAR_ERR	BIT(3)
-+#define SPMI_IRQ_READ_NO_RESP_ERR	BIT(4)
-+#define SPMI_IRQ_CMD_NACK_ERR		BIT(5)
-+#define SPMI_IRQ_BUS_TIMEOUT		BIT(6)
-+#define SPMI_IRQ_NO_BOM_CMD_PAR_ERR	BIT(7)
-+#define SPMI_IRQ_NO_BOM_ADDR_LO_PAR_ERR	BIT(8)
-+#define SPMI_IRQ_NO_BOM_WR_DATA_PAR_ERR	BIT(9)
-+#define SPMI_IRQ_ARB_REQ_TIMER_TIMEOUT	BIT(10)
-+#define SPMI_IRQ_IS_BOM			BIT(11)
-+#define SPMI_IRQ_CONNECTED		BIT(12)
-+
-+#define SPMI_ANY_ERROR_IRQ_FLAG			\
-+	(					\
-+	SPMI_IRQ_ABORT_MST_CMD |		\
-+	SPMI_IRQ_READ_DATA_PAR_ERR |		\
-+	SPMI_IRQ_READ_NO_RESP_ERR |		\
-+	SPMI_IRQ_CMD_NACK_ERR |			\
-+	SPMI_IRQ_BUS_TIMEOUT |			\
-+	SPMI_IRQ_NO_BOM_CMD_PAR_ERR |		\
-+	SPMI_IRQ_NO_BOM_ADDR_LO_PAR_ERR |	\
-+	SPMI_IRQ_NO_BOM_WR_DATA_PAR_ERR		\
-+	)
-+
-+#define SPMI_CLEAR_IRQ_MASK	(SPMI_IRQ_REQ_CMD_DONE | SPMI_ANY_ERROR_IRQ_FLAG)
-+
-+/* REQ_COMMAND register bit fields */
-+#define SPMI_REQ_COMMAND_NEW_CMD		BIT(0)
-+#define SPMI_REQ_COMMAND_PRIMARY_ARB		BIT(1)
-+#define SPMI_REQ_COMMAND_OPCODE_MASK		GENMASK(6, 2)
-+#define SPMI_REQ_COMMAND_ADDR_MASK		GENMASK(10, 7)
-+#define SPMI_REQ_COMMAND_BYTE_CNT_MASK		GENMASK(14, 11)
-+#define SPMI_REQ_COMMAND_REQ_ADDR_MASK		GENMASK(30, 15)
-+
-+#define SMARTDV_SPMI_MAX_BYTES		16
-+
-+/* MIPI SPMI 1.0/2.0 and SmartDV controller SCL frequency limits */
-+#define SMARTDV_SPMI_MIN_SCL_FREQ	(32 * HZ_PER_KHZ)
-+#define SMARTDV_SPMI_MAX_SCL_FREQ	(26 * HZ_PER_MHZ)
-+
-+#define REQ_COMMAND_TIMEOUT_MS	10
-+#define REQ_COMMAND_TIMEOUT_US	(REQ_COMMAND_TIMEOUT_MS * USEC_PER_MSEC)
-+#define REQ_COMMAND_POLL_US	1
-+
-+enum smartdv_spmi_xfer_type {
-+	SMARTDV_SPMI_XFER_CMD = 0,
-+	SMARTDV_SPMI_XFER_WRITE = 1,
-+	SMARTDV_SPMI_XFER_READ = 2,
-+};
-+
-+/* SmartDV REQ_COMMAND register opcode values (bits [6:2]) */
-+enum smartdv_spmi_hc_cmd_op_code {
-+	SMARTDV_SPMI_CMD_REG_WRITE = 0,
-+	SMARTDV_SPMI_CMD_REG_READ = 1,
-+	SMARTDV_SPMI_CMD_EXT_REG_WRITE = 2,
-+	SMARTDV_SPMI_CMD_EXT_REG_READ = 3,
-+	SMARTDV_SPMI_CMD_EXT_REG_WRITE_L = 4,
-+	SMARTDV_SPMI_CMD_EXT_REG_READ_L = 5,
-+	SMARTDV_SPMI_CMD_REG_WRITE_0 = 6,
-+	SMARTDV_SPMI_CMD_RESET = 10,
-+	SMARTDV_SPMI_CMD_SLEEP = 11,
-+	SMARTDV_SPMI_CMD_SHUTDOWN = 12,
-+	SMARTDV_SPMI_CMD_WAKEUP = 13,
-+};
-+
-+/**
-+ * struct smartdv_spmi_config - Per-SoC SmartDV SPMI controller configuration
-+ * @spmi_version: MIPI SPMI specification version (0 = v1.0, 1 = v2.0)
-+ * @max_scl_freq: Maximum target SPMI SCL frequency in Hz (0 = controller max)
-+ */
-+struct smartdv_spmi_config {
-+	u8	spmi_version;
-+	u32	max_scl_freq;
-+};
-+
-+/**
-+ * struct smartdv_spmi - SmartDV SPMI driver instance
-+ * @dev: Pointer to device structure
-+ * @base: Virtual address of the SPMI controller registers
-+ * @lock: Spinlock to serialize bus access
-+ * @ctrl_reg: Cached base CONTROL register value (without MASTER_EN)
-+ */
-+struct smartdv_spmi {
-+	struct device	*dev;
-+	void __iomem	*base;
-+	spinlock_t	lock; /* Serialize bus access */
-+	u32		ctrl_reg;
-+};
-+
-+static inline u32 smartdv_spmi_readl(struct smartdv_spmi *sdrv, u32 offset)
-+{
-+	return readl(sdrv->base + offset);
-+}
-+
-+static inline void smartdv_spmi_writel(struct smartdv_spmi *sdrv, u32 offset, u32 val)
-+{
-+	writel(val, sdrv->base + offset);
-+}
-+
-+static void smartdv_spmi_read_err_status_dump(struct smartdv_spmi *sdrv)
-+{
-+	dev_dbg(sdrv->dev, "No response frame & parity error: %#x\n",
-+		smartdv_spmi_readl(sdrv, REQ_RD_STATUS));
-+	dev_dbg(sdrv->dev, "Read data frame error: %#x\n",
-+		smartdv_spmi_readl(sdrv, RD_ERR_INDEX));
-+}
-+
-+static void smartdv_spmi_clear_req_data_reg(struct smartdv_spmi *sdrv)
-+{
-+	smartdv_spmi_writel(sdrv, REQ_DATA0, 0x0);
-+	smartdv_spmi_writel(sdrv, REQ_DATA1, 0x0);
-+	smartdv_spmi_writel(sdrv, REQ_DATA2, 0x0);
-+	smartdv_spmi_writel(sdrv, REQ_DATA3, 0x0);
-+}
-+
-+static int smartdv_spmi_wait_for_done(struct smartdv_spmi *sdrv, u32 *irq_status)
-+{
-+	int ret;
-+
-+	/* wait for cmd done status */
-+	ret = readl_poll_timeout_atomic(sdrv->base + IRQ_STATUS, *irq_status,
-+					(*irq_status & SPMI_IRQ_REQ_CMD_DONE) != 0,
-+					REQ_COMMAND_POLL_US, REQ_COMMAND_TIMEOUT_US);
-+	/* clear all interrupts */
-+	smartdv_spmi_writel(sdrv, IRQ_STATUS, *irq_status);
-+
-+	return ret;
-+}
-+
-+static int smartdv_spmi_xfer(struct smartdv_spmi *sdrv,
-+			     enum smartdv_spmi_xfer_type xfer_type,
-+			     u8 opc, u8 sid, u16 saddr, size_t bc)
-+{
-+	u32 irq_status;
-+	u32 cmd = 0;
-+	int ret;
-+
-+	/* program control register, master enable */
-+	smartdv_spmi_writel(sdrv, CONTROL, sdrv->ctrl_reg | SPMI_CONTROL_MASTER_EN);
-+
-+	/* prepare req_command register */
-+	cmd |= SPMI_REQ_COMMAND_NEW_CMD;
-+	cmd |= SPMI_REQ_COMMAND_PRIMARY_ARB;
-+	cmd |= FIELD_PREP(SPMI_REQ_COMMAND_OPCODE_MASK, opc);
-+	cmd |= FIELD_PREP(SPMI_REQ_COMMAND_ADDR_MASK, sid);
-+
-+	if (xfer_type != SMARTDV_SPMI_XFER_CMD) {
-+		cmd |= FIELD_PREP(SPMI_REQ_COMMAND_BYTE_CNT_MASK, bc - 1);
-+		cmd |= FIELD_PREP(SPMI_REQ_COMMAND_REQ_ADDR_MASK, saddr);
-+	}
-+
-+	/* request new command */
-+	smartdv_spmi_writel(sdrv, REQ_COMMAND, cmd);
-+
-+	ret = smartdv_spmi_wait_for_done(sdrv, &irq_status);
-+	if (ret) {
-+		dev_err(sdrv->dev,
-+			"sid %#x opc %#x addr %#x len %#zx timeout, irq_status: %#x\n",
-+			sid, opc, saddr, bc, irq_status);
-+		goto out;
-+	}
-+
-+	/* check interrupt status for any error(s) */
-+	if (irq_status & SPMI_ANY_ERROR_IRQ_FLAG) {
-+		ret = -EIO;
-+		dev_err(sdrv->dev,
-+			"sid %#x opc %#x addr %#x len %#zx irq_status: %#x\n",
-+			sid, opc, saddr, bc, irq_status);
-+
-+		if (xfer_type == SMARTDV_SPMI_XFER_READ)
-+			smartdv_spmi_read_err_status_dump(sdrv);
-+	}
-+
-+out:
-+	/* program control register, with master disable */
-+	smartdv_spmi_writel(sdrv, CONTROL, sdrv->ctrl_reg);
-+
-+	if (ret == -ETIMEDOUT)
-+		smartdv_spmi_writel(sdrv, IRQ_STATUS, SPMI_CLEAR_IRQ_MASK);
-+
-+	return ret;
-+}
-+
-+static void smartdv_spmi_read_req_data(struct smartdv_spmi *sdrv, u8 *buf, size_t bc)
-+{
-+	u32 addr = REQ_DATA0;
-+	size_t len;
-+	u32 reg;
-+
-+	while (bc) {
-+		len = min(bc, sizeof(reg));
-+		reg = smartdv_spmi_readl(sdrv, addr);
-+		memcpy(buf, &reg, len);
-+		buf += len;
-+		bc -= len;
-+		addr += sizeof(reg);
-+	}
-+}
-+
-+static int smartdv_spmi_read_cmd(struct spmi_controller *ctrl,
-+				 u8 opcode, u8 sid, u16 saddr, u8 *buf, size_t bc)
-+{
-+	struct smartdv_spmi *sdrv = spmi_controller_get_drvdata(ctrl);
-+	int ret;
-+	u8 opc;
-+
-+	if (!bc || bc > SMARTDV_SPMI_MAX_BYTES)
-+		return -EINVAL;
-+
-+	switch (opcode) {
-+	case SPMI_CMD_READ:
-+		opc = SMARTDV_SPMI_CMD_REG_READ;
-+		break;
-+	case SPMI_CMD_EXT_READ:
-+		opc = SMARTDV_SPMI_CMD_EXT_REG_READ;
-+		break;
-+	case SPMI_CMD_EXT_READL:
-+		opc = SMARTDV_SPMI_CMD_EXT_REG_READ_L;
-+		break;
-+	default:
-+		dev_err(&ctrl->dev, "invalid read cmd %#x\n", opcode);
-+		return -EINVAL;
-+	}
-+
-+	guard(spinlock_irqsave)(&sdrv->lock);
-+
-+	/* clear req_data registers by writing zeros */
-+	smartdv_spmi_clear_req_data_reg(sdrv);
-+
-+	/* clear read status and error index registers */
-+	smartdv_spmi_writel(sdrv, REQ_RD_STATUS, 0x0);
-+	smartdv_spmi_writel(sdrv, RD_ERR_INDEX, 0x0);
-+
-+	/* initiate transfer on the bus */
-+	ret = smartdv_spmi_xfer(sdrv, SMARTDV_SPMI_XFER_READ, opc, sid, saddr, bc);
-+	if (!ret)
-+		/* read received data */
-+		smartdv_spmi_read_req_data(sdrv, buf, bc);
-+
-+	return ret;
-+}
-+
-+static void smartdv_spmi_write_req_data(struct smartdv_spmi *sdrv, const u8 *buf, size_t bc)
-+{
-+	u32 addr = REQ_DATA0;
-+	size_t len;
-+	u32 data;
-+
-+	while (bc) {
-+		data = 0;
-+		len = min(bc, sizeof(data));
-+		memcpy(&data, buf, len);
-+		smartdv_spmi_writel(sdrv, addr, data);
-+		buf += len;
-+		bc -= len;
-+		addr += sizeof(data);
-+	}
-+}
-+
-+static int smartdv_spmi_write_cmd(struct spmi_controller *ctrl,
-+				  u8 opcode, u8 sid, u16 saddr, const u8 *buf, size_t bc)
-+{
-+	struct smartdv_spmi *sdrv = spmi_controller_get_drvdata(ctrl);
-+	u8 opc;
-+
-+	if (!bc || bc > SMARTDV_SPMI_MAX_BYTES)
-+		return -EINVAL;
-+
-+	switch (opcode) {
-+	case SPMI_CMD_ZERO_WRITE:
-+		opc = SMARTDV_SPMI_CMD_REG_WRITE_0;
-+		break;
-+	case SPMI_CMD_WRITE:
-+		opc = SMARTDV_SPMI_CMD_REG_WRITE;
-+		break;
-+	case SPMI_CMD_EXT_WRITE:
-+		opc = SMARTDV_SPMI_CMD_EXT_REG_WRITE;
-+		break;
-+	case SPMI_CMD_EXT_WRITEL:
-+		opc = SMARTDV_SPMI_CMD_EXT_REG_WRITE_L;
-+		break;
-+	default:
-+		dev_err(&ctrl->dev, "invalid write cmd %#x\n", opcode);
-+		return -EINVAL;
-+	}
-+
-+	guard(spinlock_irqsave)(&sdrv->lock);
-+
-+	/* fill data */
-+	smartdv_spmi_write_req_data(sdrv, buf, bc);
-+
-+	/* initiate transfer on the bus */
-+	return smartdv_spmi_xfer(sdrv, SMARTDV_SPMI_XFER_WRITE, opc, sid, saddr, bc);
-+}
-+
-+static int smartdv_spmi_cmd(struct spmi_controller *ctrl, u8 opcode, u8 sid)
-+{
-+	struct smartdv_spmi *sdrv = spmi_controller_get_drvdata(ctrl);
-+	u8 opc;
-+
-+	switch (opcode) {
-+	case SPMI_CMD_RESET:
-+		opc = SMARTDV_SPMI_CMD_RESET;
-+		break;
-+	case SPMI_CMD_SLEEP:
-+		opc = SMARTDV_SPMI_CMD_SLEEP;
-+		break;
-+	case SPMI_CMD_SHUTDOWN:
-+		opc = SMARTDV_SPMI_CMD_SHUTDOWN;
-+		break;
-+	case SPMI_CMD_WAKEUP:
-+		opc = SMARTDV_SPMI_CMD_WAKEUP;
-+		break;
-+	default:
-+		dev_err(&ctrl->dev, "invalid cmd %#x\n", opcode);
-+		return -EINVAL;
-+	}
-+
-+	guard(spinlock_irqsave)(&sdrv->lock);
-+
-+	/* initiate transfer on the bus */
-+	return smartdv_spmi_xfer(sdrv, SMARTDV_SPMI_XFER_CMD, opc, sid, 0, 0);
-+}
-+
-+static int smartdv_spmi_init_clk_reset(struct device *dev, unsigned long *clk_freq)
-+{
-+	struct reset_control *rst;
-+	struct clk *i_clk;
-+
-+	i_clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(i_clk))
-+		return dev_err_probe(dev, PTR_ERR(i_clk), "could not get i_clk\n");
-+
-+	*clk_freq = clk_get_rate(i_clk);
-+	if (!*clk_freq)
-+		return dev_err_probe(dev, -EINVAL, "i_clk rate not defined\n");
-+
-+	rst = devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
-+	if (IS_ERR(rst))
-+		return dev_err_probe(dev, PTR_ERR(rst),
-+				     "could not get and deassert reset\n");
-+
-+	return 0;
-+}
-+
-+static int smartdv_spmi_build_ctrl_reg(struct device *dev,
-+				       const struct smartdv_spmi_config *cfg,
-+				       unsigned long clk_freq, u32 *ctrl_reg)
-+{
-+	u32 max_scl = cfg->max_scl_freq ?: SMARTDV_SPMI_MAX_SCL_FREQ;
-+	u32 prescaler = 0;
-+
-+	if (max_scl < SMARTDV_SPMI_MIN_SCL_FREQ || max_scl > SMARTDV_SPMI_MAX_SCL_FREQ)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "max_scl_freq %u Hz out of range\n", max_scl);
-+
-+	if (clk_freq < SMARTDV_SPMI_MIN_SCL_FREQ)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "i_clk rate %lu Hz below minimum SCL %lu Hz\n",
-+				     clk_freq, SMARTDV_SPMI_MIN_SCL_FREQ);
-+
-+	if (clk_freq > max_scl) {
-+		u64 div = DIV_ROUND_UP_ULL(clk_freq, 2U * max_scl);
-+
-+		if (div > FIELD_MAX(SPMI_CONTROL_PRESCALER_MASK))
-+			return dev_err_probe(dev, -EINVAL,
-+					     "i_clk rate %lu Hz too high for max SCL %u Hz\n",
-+					     clk_freq, max_scl);
-+		prescaler = div;
-+	}
-+
-+	*ctrl_reg = FIELD_PREP(SPMI_CONTROL_VERSION_MASK, cfg->spmi_version) |
-+		    FIELD_PREP(SPMI_CONTROL_PRESCALER_MASK, prescaler);
-+
-+	return 0;
-+}
-+
-+static void smartdv_spmi_pr_info(struct smartdv_spmi *sdrv, unsigned long clk_freq)
-+{
-+	u32 prescaler = FIELD_GET(SPMI_CONTROL_PRESCALER_MASK, sdrv->ctrl_reg);
-+
-+	dev_dbg(sdrv->dev, "clk %lu kHz, scl %lu kHz (ctrl_reg: %#x)\n",
-+		clk_freq / HZ_PER_KHZ,
-+		clk_freq / ((prescaler ? prescaler * 2UL : 1UL) * HZ_PER_KHZ),
-+		sdrv->ctrl_reg);
-+}
-+
-+static int smartdv_spmi_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	const struct smartdv_spmi_config *cfg;
-+	struct smartdv_spmi *sdrv;
-+	struct spmi_controller *ctrl;
-+	unsigned long clk_freq;
-+	int ret;
-+
-+	cfg = device_get_match_data(dev);
-+	if (!cfg)
-+		return -EINVAL;
-+
-+	ctrl = devm_spmi_controller_alloc(dev, sizeof(*sdrv));
-+	if (IS_ERR(ctrl))
-+		return PTR_ERR(ctrl);
-+
-+	sdrv = spmi_controller_get_drvdata(ctrl);
-+	sdrv->dev = dev;
-+
-+	sdrv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(sdrv->base))
-+		return PTR_ERR(sdrv->base);
-+
-+	ret = smartdv_spmi_init_clk_reset(dev, &clk_freq);
-+	if (ret)
-+		return ret;
-+
-+	ret = smartdv_spmi_build_ctrl_reg(dev, cfg, clk_freq, &sdrv->ctrl_reg);
-+	if (ret)
-+		return ret;
-+
-+	/* Clear any stale command/error interrupt status bits */
-+	smartdv_spmi_writel(sdrv, IRQ_STATUS, SPMI_CLEAR_IRQ_MASK);
-+
-+	spin_lock_init(&sdrv->lock);
-+
-+	/* Callbacks */
-+	ctrl->cmd = smartdv_spmi_cmd;
-+	ctrl->read_cmd = smartdv_spmi_read_cmd;
-+	ctrl->write_cmd = smartdv_spmi_write_cmd;
-+
-+	ret = devm_spmi_controller_add(dev, ctrl);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "spmi_controller_add failed\n");
-+
-+	smartdv_spmi_pr_info(sdrv, clk_freq);
-+
-+	return 0;
-+}
-+
-+static const struct smartdv_spmi_config google_lga_spmi_cfg = {
-+	.spmi_version = SPMI_CONTROL_VERSION_2_0,
-+	.max_scl_freq = 2400 * HZ_PER_KHZ,
-+};
-+
-+static const struct of_device_id smartdv_spmi_of_match[] = {
-+	{ .compatible = "google,lga-spmi", .data = &google_lga_spmi_cfg },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, smartdv_spmi_of_match);
-+
-+static struct platform_driver smartdv_spmi_platform_driver = {
-+	.probe = smartdv_spmi_probe,
-+	.driver = {
-+		.name = "smartdv-spmi",
-+		.of_match_table = smartdv_spmi_of_match,
-+	},
-+};
-+
-+module_platform_driver(smartdv_spmi_platform_driver);
-+
-+MODULE_AUTHOR("Vamshi Gajjela <vamshigajjela@google.com>");
-+MODULE_DESCRIPTION("SmartDV Technologies SPMI controller driver");
-+MODULE_LICENSE("GPL");
+ 	regmap_read(host->regmap, MESON_SDHC_ICTL, &ictl);
+ 	regmap_read(host->regmap, MESON_SDHC_ISTA, &ista);
+@@ -546,6 +546,10 @@ static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
+ 	if (!(ictl & ista))
+ 		return IRQ_NONE;
+ 
++	cmd = host->cmd;
++	if (WARN_ON(!cmd))
++		return IRQ_HANDLED;
++
+ 	if (ista & MESON_SDHC_ISTA_RXFIFO_FULL ||
+ 	    ista & MESON_SDHC_ISTA_TXFIFO_EMPTY)
+ 		cmd->error = -EIO;
+@@ -565,19 +569,6 @@ static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
+ 		dev_dbg(mmc_dev(host->mmc), "CMD%d error, ISTA: 0x%08x\n",
+ 			cmd->opcode, ista);
+ 
+-	return IRQ_WAKE_THREAD;
+-}
+-
+-static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+-{
+-	struct meson_mx_sdhc_host *host = irq_data;
+-	struct mmc_command *cmd;
+-	u32 val;
+-
+-	cmd = host->cmd;
+-	if (WARN_ON(!cmd))
+-		return IRQ_HANDLED;
+-
+ 	if (cmd->data && !cmd->data->error) {
+ 		if (!host->platform->hardware_flush_all_cmds &&
+ 		    cmd->data->flags & MMC_DATA_READ) {
+@@ -833,9 +824,9 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
+ 		goto err_disable_pclk;
+ 	}
+ 
+-	ret = devm_request_threaded_irq(dev, irq, meson_mx_sdhc_irq,
+-					meson_mx_sdhc_irq_thread, IRQF_ONESHOT,
+-					NULL, host);
++	ret = devm_request_threaded_irq(dev, irq, NULL,
++					meson_mx_sdhc_irq_thread,
++					IRQF_ONESHOT, NULL, host);
+ 	if (ret)
+ 		goto err_disable_pclk;
+ 
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.43.0
 
 
