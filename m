@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA098606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E97D8606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 05:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vfurG/k6;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eDexmaCz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nkeoztRQ;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hKYatmBN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/A4oLLB5nKAj4lh5gFLZiM5+0CS6mcJ3q9Z9Oy+ykX8=; b=vfurG/k6ZnANQ8eZ3DUYUR8Wli
-	vShtSEzUFxoD4lnIFIgQvj4Gn7AjpMVCgKYVPBPQXqPxPyPl27+J8PPW2Y21gef94NYzKXjTPtqUk
-	l0r+PbTCrnQQl1KbBb0bcco0HX4cCfwzv4xv1qACCjl9DOrrXmtr37q0gjjVBMPWwmq/oyyyvzZ+y
-	oJjLpNipGvlhTJRBQk/eOjCC+t9doNUMa5mkViA0Qeu7H77K12McxDoo+J+OBQ0clWgSethAWoGxX
-	gxXaAp4Js90tT8ywgGgwkxpw7gqUDQ6LKw1/uWOCugkbzfZoEYK1upQPBzDaCHxg7459AbL4C24wd
-	IdiTk1lQ==;
+	bh=BR1OwnzmtvHX+3R2eg1hT13gopA3BOQJimajomnku8s=; b=nkeoztRQv2WcM2DYN1mXAxpMaY
+	C6FTvYnXs+Bu2n1ERZEbeexCHrwWWEkMrHE4RsVLODDeX+6lAf8jxAz4xtWE2CuicRcNGU4+I5gEd
+	G4J8GkfZfmF+fo3HJXt3nqTApnBwAMms5PcUTogAtbvsfmOeJzmLXrdc51BEmJT/kSQx5Up5aa3Hj
+	aQibkReParLDz8Q85A+fVc7eykGB8rlrcsBp6sasrajixdsdB3kpSG8yciTsqk+4lCg7im+Zgbd4n
+	mN/CrBtozHgfu/wNrGRW5mo5+Tl1yxdcNCA31O1jLxMJ9DzX+ZElhqY8ZXr13iXia1Qd/BCOU03/K
+	OVHJvlNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhds-0000000CWAS-0dRm;
-	Wed, 16 Dec 2026 05:33:32 +0000
-Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
+	id 1xdhdj-0000000CVsu-2tdk;
+	Wed, 16 Dec 2026 05:33:23 +0000
+Received: from mail-oi1-x245.google.com ([2607:f8b0:4864:20::245])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhdR-0000000CVSR-2bXG
+	id 1xdhdE-0000000CVAF-1BhO
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 05:33:18 +0000
-Received: by mail-oi1-x247.google.com with SMTP id 5614622812f47-57eb946e261so1701767b6e.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 21:33:04 -0800 (PST)
+	Wed, 16 Dec 2026 05:32:59 +0000
+Received: by mail-oi1-x245.google.com with SMTP id 5614622812f47-5727b04b81eso1028203b6e.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 15 Dec 2026 21:32:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797399184; x=1798003984; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797399170; x=1798003970; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/A4oLLB5nKAj4lh5gFLZiM5+0CS6mcJ3q9Z9Oy+ykX8=;
-        b=eDexmaCziFCq6RbgcXACjCpQUC1U+JEDU6ft+jJmR5vKNV3JkLrBy4pohaHwycINSG
-         Gq8ardL8HspJcTi9IUm17aH0pgXbazkvZMlz3YVywb3AQsNPyri+LlM2UAARx7j3PShP
-         sKOx4ud7yrNiyyoUk3/tjUMZi9ubBoo/Fn2xvE4e98Vy3O8vAmAURab+MqtiTyBF4WYe
-         +VQfedv1AyL9mwUyHNDLXGSFRAFolv2fthl0DVz5e7+gH5yqXA734RSmQabHcp7ex6EU
-         rcy9O5pRC+BT6SuKRsvRfMpeXOVcwVFjcrBGbZrtUIOqnP7q+ZJP4xWStePBEY2uKtSO
-         jtcg==
+        bh=BR1OwnzmtvHX+3R2eg1hT13gopA3BOQJimajomnku8s=;
+        b=hKYatmBNhHr7lrPHBjSKwmDzgPhcgjNaTve90es9XcVUEsIggIKHftsEVMuPCmBG2J
+         cULgMwZulbYhXSZtWFsj6Yz5XcedWdExiV8y/buNyo+/oZZJpAe7DAOKGl7sJMKeLtD1
+         D80W0IqqrYXhCXEEvZW/ovgxDUEV0N0KokVzN4f1FSCl/4YlNYLB2h0l+pv3lO2TSVlg
+         hC7o5zMZiQBIzR0qPXXge5RhbAtnyjhE4PLsiWnWelscSewWozpCkRodxq/OV0FU/Xdw
+         LKy6SaSNUM+FsAGJFscMfqTYJllLCkAHyC4GyLHG1h/hejodtAiekYqRmz1z5qwouxDq
+         Cv1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797399184; x=1798003984;
+        d=1e100.net; s=20260707; t=1797399170; x=1798003970;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/A4oLLB5nKAj4lh5gFLZiM5+0CS6mcJ3q9Z9Oy+ykX8=;
-        b=FuMSTkFEsHdL96PxF0bU97ICfNmk+SRWns9wSVqUFadyJdxeDf/lf7GXYxjivZg2ob
-         QAQOGPeMWR+7o73HmTYqMNmcVHMwBSsen3tPo7yp015KZylp9QPqcZXtadtpUe4rfbuz
-         VqDUh/Gi5bVqIWP1Ul7XASJeRo22DcgouGiTW0eom/z5tSDbuy7yFtSFtFFxRsK7019+
-         nzR2Jpp8BsExF4aq1MHFd0DPle1b7UEG3FpYoIQw9eERFrji0AGTvee+csDRl6Tab3wM
-         +vevYM03nN4qKrQBfIa3xf3/N3ABiZvsb2CpoMTYQRhO1O1w1FYIXVMjnaOAn+9U9ydL
-         Nh4w==
-X-Forwarded-Encrypted: i=1; AL+hErF8KyhAvYHt7MsyBHKjJI+PhDmbhMc97V7yNq2r4crzkEB0GWGoTlZYgP99LAMrw6DhQS/6Wz38YO8V3nyXuemg@lists.infradead.org
-X-Gm-Message-State: AB4q+uEq1Zr3ZNvhn7i5SYoASdj2Ue7S/99ph1NDvFCL4ivug5hipq5l
-	b/5ft9Nl09B/jBMjkUtWLhsMxlpgKuxBIl2wGe43jcf0vjLTGVziTwK3zvrTBjyzOeLAC3Z7ACN
-	JHwfRReaohw==
-X-Received: from oiaj6-n2.prod.google.com ([2002:a05:6808:8186:20b0:580:3917:5585])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1985:b0:57f:da60:f118
- with SMTP id 5614622812f47-581f1e19033mr1902315b6e.10.1797399183571; Tue, 15
- Dec 2026 21:33:03 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:32:24 -0800
+        bh=BR1OwnzmtvHX+3R2eg1hT13gopA3BOQJimajomnku8s=;
+        b=RMhlFH0rvXU0H4vWZvAyCdCuww4wugkh3vQoG1psiO9iX66YOwYB/W/RAmDBFw6AL2
+         sP1j5s4YuY9YrL9Xoh/Hry7bda4/DjSJkuxV1unruCMBygt5GZMP1FCrdx8BMNaJ6JRL
+         PGLGbFV6X+X8qBrKEqDrCKVQ3DlNA16q4qG+c+/v/cW4WbPqUbxbZJRBXVEyZsc7VPZJ
+         XpTZ5hkxTWL0+s0bhAfY8ndFBmNi7Nmnlcl5rX9fmH0t/2+l55akdjRpov/rdXv/GVHV
+         6FBHFosXiMMtpBfaSDycJXZXgmQrCHZ8W2mdNkuQ3BrmubITF9sDl5xMvCY9VHMFOSS/
+         oiVg==
+X-Forwarded-Encrypted: i=1; AL+hErEBcxm1gxPu5dXMRyp9HkgdEvshwmemjSgEGjgqahi+l3R4EZ8FjyrzUkMv/JJPuOwD5Y1q45G1Rt5ABqJDeqeJ@lists.infradead.org
+X-Gm-Message-State: AB4q+uEHjo6SEpBWlp1mFr0EdyeYNMl+cqEAyjAzkxmx64+8MMSI+/eA
+	pBVtfGLo9VshllX4h2zcL4KGaynk3k3qMJrwUPInqKA7ryCOiOARQMrB+6gWVXw6ePMCEWGQpY6
+	1DYsSR73D2A==
+X-Received: from oicub1-n2.prod.google.com ([2002:a05:6809:881:20b0:535:ea48:225c])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1524:b0:580:4908:b97e
+ with SMTP id 5614622812f47-58242608681mr1103828b6e.27.1797399169962; Tue, 15
+ Dec 2026 21:32:49 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:32:20 -0800
 In-Reply-To: <20261216053228.145757-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261216053228.145757-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216053228.145757-13-irogers@google.com>
-Subject: [RFC PATCH v5 12/16] s390: unwind_user: Add lazy FPU save, Spectre v1
- guard, and PLT fallback
+Message-ID: <20261216053228.145757-9-irogers@google.com>
+Subject: [RFC PATCH v5 08/16] riscv: unwind_user: Support Minimal DWARF CFI
+ and FP user unwinding
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com
@@ -89,8 +89,8 @@ Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
 	wnliu@google.com, dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_213305_706267_8B0EB28D 
-X-CRM114-Status: GOOD (  27.14  )
+X-CRM114-CacheID: sfid-20261215_213252_398804_25270AAD 
+X-CRM114-Status: GOOD (  23.39  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,130 +110,155 @@ X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Refine the s390 Minimal DWARF CFI user unwinder in three ways:
+Wire up CONFIG_HAVE_UNWIND_USER_CFI and CONFIG_HAVE_UNWIND_USER_FP on
+MMU-enabled RISC-V kernels by adding arch/riscv/include/asm/unwind_user.h,
+unwind_user_sigreturn(), and unwind_user_cfi_plt_frame():
 
-1. Defer saving user FPU registers lazily:
-   Most user callchains never evaluate an FPR DW_CFA_register rule.
-   Track whether state->fprs was populated via a new fprs_valid flag in
-   ARCH_UNWIND_USER_REGS: unwind_user_init_regs() only copies GPRs and
-   clears fprs_valid, while unwind_user_get_reg() calls
-   save_user_fpu_regs() on demand if a DWARF FPR (16..31) is actually
-   requested for the topmost frame.  unwind_user_sigreturn() continues
-   copying _sigregs.fpregs.fprs from the signal frame and sets
-   fprs_valid = true so signal-interrupted frames read the saved signal
-   context rather than the signal handler's live FPU state.
-
-2. Harden unwind_user_get_reg() GPR indexing against Spectre v1:
-   The DWARF register number passed to unwind_user_get_reg() originates
-   from untrusted user .eh_frame bytecode (u8, 0..255). Clamp @regnum
-   with array_index_nospec(regnum, ARRAY_SIZE(state->gprs)) before
-   indexing state->gprs[] so speculative execution past the bounds check
-   cannot read past the end of state->gprs[] (the FPR path already masks
-   bits 0..3 into 0..15).
-
-3. Add unwind_user_cfi_plt_frame() in arch/s390/kernel/stacktrace.c:
-   Match canonical 64-bit s390x .plt (larl/lg/br/basr/lgf/jg) and .plt0
-   (stg/larl/mvc/lg/br) stubs lacking linker-synthesized .eh_frame FDEs
-   (such as those emitted by ld.lld).  Neither modifies r15 (SP),
-   r11 (FP), or r14 (RA), so returning CFA = SP with SAME rules for SP,
-   FP, and RA recovers the caller cleanly from topmost or
-   signal-interrupted PLT frames.
+ - Define DWARF CFI register mappings for RV64 and RV32/compat user
+   tasks (sp=2, fp/s0=8, ra=1).
+ - Provide unwind_user_link_register() reading regs->ra for leaf-frame
+   unwinding and ARCH_INIT_USER_FP_FRAME matching the RISC-V psABI
+   frame layout (CFA = s0, RA at s0 - ws, saved s0 at s0 - 2*ws).
+ - Implement unwind_user_sigreturn() (and compat_unwind_user_sigreturn())
+   to validate the user rt_sigframe via access_ok() and recover pc, ra,
+   sp, and s0 from rt_sigframe.uc.uc_mcontext.sc_regs across
+   __vdso_rt_sigreturn (whose vDSO FDE omits register rules so libgcc
+   takes its instruction-matching sigcontext fallback), handling
+   sigret + 4 on topmost and nested signal frames, reading
+   mm->context.vdso once via READ_ONCE() paired with WRITE_ONCE() in
+   vdso_mremap(), and setting state->done on sigframe recovery failure
+   so unwinding terminates cleanly instead of self-stepping through the
+   empty vDSO FDE.
+ - Implement unwind_user_cfi_plt_frame() in arch/riscv/kernel/stacktrace.c
+   to recognize canonical RV64 and RV32 .plt and .plt0 stubs emitted
+   without .eh_frame FDEs (e.g. ld.lld).
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/s390/include/asm/unwind_user.h       | 41 +++++++---
- arch/s390/include/asm/unwind_user_types.h | 10 ++-
- arch/s390/kernel/signal.c                 |  4 +-
- arch/s390/kernel/stacktrace.c             | 98 +++++++++++++++++++++++
- 4 files changed, 137 insertions(+), 16 deletions(-)
+ arch/riscv/Kconfig                   |  2 +
+ arch/riscv/include/asm/signal32.h    |  9 +++
+ arch/riscv/include/asm/unwind_user.h | 92 ++++++++++++++++++++++++++++
+ arch/riscv/kernel/compat_signal.c    | 59 ++++++++++++++++++
+ arch/riscv/kernel/signal.c           | 71 +++++++++++++++++++++
+ arch/riscv/kernel/stacktrace.c       | 88 ++++++++++++++++++++++++++
+ arch/riscv/kernel/vdso.c             |  2 +-
+ 7 files changed, 322 insertions(+), 1 deletion(-)
+ create mode 100644 arch/riscv/include/asm/unwind_user.h
 
-diff --git a/arch/s390/include/asm/unwind_user.h b/arch/s390/include/asm/unwind_user.h
-index f172b988396f..8fba18d50016 100644
---- a/arch/s390/include/asm/unwind_user.h
-+++ b/arch/s390/include/asm/unwind_user.h
-@@ -7,8 +7,8 @@
- #include <linux/array_size.h>
- #include <linux/build_bug.h>
- #include <linux/errno.h>
-+#include <linux/nospec.h>
- #include <linux/sched.h>
--#include <linux/sched/task_stack.h>
- #include <linux/stddef.h>
- #include <linux/string.h>
- #include <linux/unwind_dwarf_cfi.h>
-@@ -41,19 +41,15 @@ static inline int unwind_user_word_size(struct pt_regs *regs)
-  *
-  * Copy all GPRs, which includes the SP (r15), the preferred frame pointer
-  * (r11), and the link register (r14).  s390 has no HAVE_UNWIND_USER_FP, but
-- * CFI may define the CFA relative to r11.  Also copy all FPRs, which requires
-- * saving the user FPU state.  GCC saves call-saved GPRs in FPRs in leaf
-- * functions.
-+ * CFI may define the CFA relative to r11.  FPRs are saved lazily in
-+ * unwind_user_get_reg() only when a leaf function actually references an FPR
-+ * via DW_CFA_register.
-  */
- static inline void unwind_user_init_regs(struct unwind_user_state *state,
- 					 struct pt_regs *regs)
- {
--	int i;
--
- 	memcpy(state->gprs, regs->gprs, sizeof(state->gprs));
--	save_user_fpu_regs();
--	for (i = 0; i < ARRAY_SIZE(state->fprs); i++)
--		state->fprs[i] = current->thread.ufpu.vxrs[i].high;
-+	state->fprs_valid = false;
- 	state->sp_valid = true;
- 	state->ra_valid = true;
- 	state->regs_valid = true;
-@@ -94,14 +90,21 @@ static inline bool unwind_user_cfi_arch(unsigned int ws,
-  * @regnum: DWARF register number (0..15 GPRs, 16..31 FPRs).
-  *
-  * Resolves register rules in the topmost frame and in a frame interrupted by
-- * a signal.  GCC saves call-saved GPRs in FPRs in leaf functions.
-+ * a signal.  GCC saves call-saved GPRs in FPRs in leaf functions; for the
-+ * topmost frame, user FPU state is flushed lazily on first FPR lookup.
-  *
-  * Return: 0 on success, or -EINVAL for an unsupported register number.
-  */
- static inline int unwind_user_get_reg(struct unwind_user_state *state,
- 				      unsigned long *val, unsigned int regnum)
- {
--	if (regnum <= 15) {
-+	if (regnum < ARRAY_SIZE(state->gprs)) {
-+		/*
-+		 * @regnum originates from untrusted user .eh_frame bytecode;
-+		 * clamp it before indexing @state->gprs to prevent Spectre v1
-+		 * speculative out-of-bounds reads.
-+		 */
-+		regnum = array_index_nospec(regnum, ARRAY_SIZE(state->gprs));
- 		*val = state->gprs[regnum];
- 		return 0;
- 	}
-@@ -111,12 +114,19 @@ static inline int unwind_user_get_reg(struct unwind_user_state *state,
- 		/*
- 		 * Convert the DWARF FPR number (16..31) to the FPR number
- 		 * (0..15): rotate the lower three bits left, keep bit 3.
-+		 * The explicit bitmasks keep @fpr unconditionally in 0..15
-+		 * even under speculation.
- 		 */
- 		fpr  = (regnum & 3) << 1;
- 		fpr |= (regnum & 4) >> 2;
- 		fpr |= (regnum & 8);
+diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
+index d2db8f40c616..8f3149b2b1d7 100644
+--- a/arch/riscv/Kconfig
++++ b/arch/riscv/Kconfig
+@@ -202,6 +202,8 @@ config RISCV
+ 	select HAVE_SAMPLE_FTRACE_DIRECT_MULTI
+ 	select HAVE_STACKPROTECTOR
+ 	select HAVE_SYSCALL_TRACEPOINTS
++	select HAVE_UNWIND_USER_CFI if MMU
++	select HAVE_UNWIND_USER_FP if MMU
+ 	select HOTPLUG_PARALLEL if HOTPLUG_CPU
+ 	select IRQ_DOMAIN
+ 	select IRQ_FORCED_THREADING
+diff --git a/arch/riscv/include/asm/signal32.h b/arch/riscv/include/asm/signal32.h
+index 96dc56932e76..c1cbcb681aa7 100644
+--- a/arch/riscv/include/asm/signal32.h
++++ b/arch/riscv/include/asm/signal32.h
+@@ -3,9 +3,12 @@
+ #ifndef __ASM_SIGNAL32_H
+ #define __ASM_SIGNAL32_H
  
--		*val = state->fprs[fpr];
-+		if (state->fprs_valid) {
-+			*val = state->fprs[fpr];
-+		} else {
-+			save_user_fpu_regs();
-+			*val = current->thread.ufpu.vxrs[fpr].high;
-+		}
- 		return 0;
- 	}
- 	return -EINVAL;
-@@ -127,6 +137,13 @@ static inline int unwind_user_get_reg(struct unwind_user_state *state,
- bool unwind_user_sigreturn(struct unwind_user_state *state);
- #define unwind_user_sigreturn unwind_user_sigreturn
++struct unwind_user_state;
++
+ #if IS_ENABLED(CONFIG_COMPAT)
+ int compat_setup_rt_frame(struct ksignal *ksig, sigset_t *set,
+ 			  struct pt_regs *regs);
++bool compat_unwind_user_sigreturn(struct unwind_user_state *state);
+ #else
+ static inline
+ int compat_setup_rt_frame(struct ksignal *ksig, sigset_t *set,
+@@ -13,6 +16,12 @@ int compat_setup_rt_frame(struct ksignal *ksig, sigset_t *set,
+ {
+ 	return -1;
+ }
++
++static inline
++bool compat_unwind_user_sigreturn(struct unwind_user_state *state)
++{
++	return false;
++}
+ #endif
  
+ #endif
+diff --git a/arch/riscv/include/asm/unwind_user.h b/arch/riscv/include/asm/unwind_user.h
+new file mode 100644
+index 000000000000..e77918721790
+--- /dev/null
++++ b/arch/riscv/include/asm/unwind_user.h
+@@ -0,0 +1,92 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef _ASM_RISCV_UNWIND_USER_H
++#define _ASM_RISCV_UNWIND_USER_H
++
++#ifdef CONFIG_UNWIND_USER
++
++#include <linux/compat.h>
++#include <linux/unwind_dwarf_cfi.h>
++#include <linux/unwind_user_types.h>
++#include <asm/ptrace.h>
++
++/**
++ * unwind_user_word_size() - Return the user-space word size in bytes on RISC-V
++ * @regs: User-mode register state.
++ *
++ * Return: 4 for RV32 compat user tasks, or sizeof(unsigned long) otherwise.
++ */
++static inline int unwind_user_word_size(struct pt_regs *regs)
++{
++	if (IS_ENABLED(CONFIG_COMPAT) && is_compat_task())
++		return 4;
++	return sizeof(unsigned long);
++}
++
++/**
++ * unwind_user_link_register() - Fetch the user link register (ra/x1) from @regs
++ * @regs: User-mode register state.
++ * @ra: Output link register value.
++ *
++ * Return: Always true on RISC-V.
++ */
++static inline bool unwind_user_link_register(struct pt_regs *regs,
++					     unsigned long *ra)
++{
++	*ra = regs->ra;
++	return true;
++}
++
++#define unwind_user_link_register unwind_user_link_register
++
++/**
++ * unwind_user_cfi_arch() - Populate RISC-V DWARF register numbers
++ * @ws: User word size in bytes (4 for RV32, 8 for RV64).
++ * @arch: Output DWARF CFI architecture descriptor.
++ *
++ * Return: true if @ws is 4 or 8, false otherwise.
++ */
++static inline bool unwind_user_cfi_arch(unsigned int ws,
++					struct dwarf_cfi_arch *arch)
++{
++	if (ws == 8 || ws == 4) {
++		*arch = (struct dwarf_cfi_arch){
++			.ws	= (u8)ws,
++			.sp_reg	= 2,	/* sp (x2) */
++			.fp_reg	= 8,	/* s0/fp (x8) */
++			.ra_reg	= 1,	/* ra (x1) */
++		};
++		return true;
++	}
++	return false;
++}
++
++bool unwind_user_sigreturn(struct unwind_user_state *state);
++#define unwind_user_sigreturn unwind_user_sigreturn
++
 +#ifdef CONFIG_HAVE_UNWIND_USER_CFI
 +int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
 +			      unsigned long vma_start, unsigned long vma_end,
@@ -241,98 +266,214 @@ index f172b988396f..8fba18d50016 100644
 +#define unwind_user_cfi_plt_frame unwind_user_cfi_plt_frame
 +#endif
 +
- #endif /* CONFIG_UNWIND_USER */
- 
- #endif /* _ASM_S390_UNWIND_USER_H */
-diff --git a/arch/s390/include/asm/unwind_user_types.h b/arch/s390/include/asm/unwind_user_types.h
-index f9bbc5446142..7238624e58c4 100644
---- a/arch/s390/include/asm/unwind_user_types.h
-+++ b/arch/s390/include/asm/unwind_user_types.h
-@@ -2,13 +2,18 @@
- #ifndef _ASM_S390_UNWIND_USER_TYPES_H
- #define _ASM_S390_UNWIND_USER_TYPES_H
- 
-+#include <linux/types.h>
++#endif /* CONFIG_UNWIND_USER */
 +
- /*
-  * Register state of the interrupted context: All GPRs and FPRs, to resolve
-  * register rules, such as CFA in r1 with stack clash protection, or call-saved
-  * GPRs saved in other GPRs or in FPRs in leaf functions.
-  *
-  * The SP (r15), preferred FP (r11), and RA (r14) alias their GPR.  The FPRs
-- * are in hardware order, i.e. not in DWARF register order.
-+ * are in hardware order, i.e. not in DWARF register order.  @fprs_valid is
-+ * false for the topmost frame so user FPU state is only saved lazily if an
-+ * FPR register rule is actually evaluated, and true after signal-frame
-+ * recovery where @fprs was copied from user _sigregs.
-  */
- #define ARCH_UNWIND_USER_REGS				\
- 	union {						\
-@@ -21,6 +26,7 @@
- 			unsigned long sp;		\
- 		};					\
- 	};						\
--	unsigned long fprs[16];
-+	unsigned long fprs[16];				\
-+	bool fprs_valid;
- 
- #endif /* _ASM_S390_UNWIND_USER_TYPES_H */
-diff --git a/arch/s390/kernel/signal.c b/arch/s390/kernel/signal.c
-index f01dac397239..59efcfb35b46 100644
---- a/arch/s390/kernel/signal.c
-+++ b/arch/s390/kernel/signal.c
-@@ -497,7 +497,7 @@ void arch_do_signal_or_restart(struct pt_regs *regs)
- bool unwind_user_sigreturn(struct unwind_user_state *state)
- {
- 	const _sigregs __user *sr;
--	struct unwind_user_regs regs;
-+	struct unwind_user_regs regs = {};
- 	unsigned long ip;
- 	unsigned short insn;
- 	size_t frame_end;
-@@ -531,11 +531,11 @@ bool unwind_user_sigreturn(struct unwind_user_state *state)
- 
- 	BUILD_BUG_ON(sizeof(regs.gprs) != sizeof(sr->regs.gprs));
- 	BUILD_BUG_ON(sizeof(regs.fprs) != sizeof(sr->fpregs.fprs));
--	BUILD_BUG_ON(sizeof(regs) != sizeof(regs.gprs) + sizeof(regs.fprs));
- 	if (get_user(ip, &sr->regs.psw.addr) ||
- 	    copy_from_user(regs.gprs, &sr->regs.gprs, sizeof(regs.gprs)) ||
- 	    copy_from_user(regs.fprs, &sr->fpregs.fprs, sizeof(regs.fprs)))
- 		goto bad_sigframe;
-+	regs.fprs_valid = true;
- 
- 	if (!ip || (ip & 1) || (regs.sp & 7))
- 		goto bad_sigframe;
-diff --git a/arch/s390/kernel/stacktrace.c b/arch/s390/kernel/stacktrace.c
-index 191f8a93371e..8ccc61905a96 100644
---- a/arch/s390/kernel/stacktrace.c
-+++ b/arch/s390/kernel/stacktrace.c
-@@ -7,7 +7,9 @@
- 
- #include <linux/perf_event.h>
- #include <linux/stacktrace.h>
-+#include <linux/string.h>
++#ifdef CONFIG_HAVE_UNWIND_USER_FP
++
++/*
++ * Standard RISC-V psABI frame record stores {saved_s0, saved_ra} at
++ * [s0 - 2 * ws, s0), with s0 pointing to the caller's stack pointer (CFA).
++ */
++#define ARCH_INIT_USER_FP_FRAME(ws)			\
++	.cfa_rule	= UNWIND_USER_CFA_FP,		\
++	.cfa_off	=  0,				\
++	.sp_rule	= UNWIND_USER_REG_SAME,		\
++	.ra_rule	= UNWIND_USER_REG_OFFSET,	\
++	.ra_off		= -1 * (ws),			\
++	.fp_rule	= UNWIND_USER_REG_OFFSET,	\
++	.fp_off		= -2 * (ws),
++
++#endif /* CONFIG_HAVE_UNWIND_USER_FP */
++
++#endif /* _ASM_RISCV_UNWIND_USER_H */
+diff --git a/arch/riscv/kernel/compat_signal.c b/arch/riscv/kernel/compat_signal.c
+index cf3eb33a11e4..e8518582a994 100644
+--- a/arch/riscv/kernel/compat_signal.c
++++ b/arch/riscv/kernel/compat_signal.c
+@@ -5,6 +5,7 @@
  #include <linux/uaccess.h>
+ #include <linux/syscalls.h>
+ #include <linux/linkage.h>
 +#include <linux/unwind_user.h>
- #include <asm/asm-offsets.h>
+ 
+ #include <asm/csr.h>
+ #include <asm/signal32.h>
+@@ -243,3 +244,61 @@ int compat_setup_rt_frame(struct ksignal *ksig, sigset_t *set,
+ 
+ 	return 0;
+ }
++
++#ifdef CONFIG_UNWIND_USER
++/**
++ * compat_unwind_user_sigreturn() - Unwind an RV32 compat vDSO rt_sigreturn frame
++ * @state: Current user unwind state.
++ *
++ * Return: true if @state was at the compat vDSO __vdso_rt_sigreturn trampoline
++ * and advanced to the interrupted 32-bit user context, false otherwise.
++ */
++bool compat_unwind_user_sigreturn(struct unwind_user_state *state)
++{
++	struct mm_struct *mm = current->mm;
++	struct compat_rt_sigframe __user *frame;
++	struct compat_user_regs_struct cregs;
++	unsigned long sigret;
++	void *vdso;
++
++	if (!mm)
++		return false;
++
++	vdso = READ_ONCE(mm->context.vdso);
++	if (!vdso)
++		return false;
++
++	sigret = (unsigned long)COMPAT_VDSO_SYMBOL(vdso, rt_sigreturn);
++	if (state->ip != sigret &&
++	    !((state->topmost || state->signal) && state->ip == sigret + 4))
++		return false;
++
++	if (!state->sp_valid || (state->sp & 3UL)) {
++		state->done = true;
++		return false;
++	}
++
++	frame = (struct compat_rt_sigframe __user *)state->sp;
++	if (!access_ok(frame, sizeof(*frame)) ||
++	    copy_from_user(&cregs, &frame->uc.uc_mcontext.sc_regs,
++			   offsetofend(struct compat_user_regs_struct, s0))) {
++		state->done = true;
++		return false;
++	}
++
++	if ((cregs.sp & 3U) || !cregs.pc) {
++		state->done = true;
++		return false;
++	}
++
++	state->ip = cregs.pc;
++	state->ra = cregs.ra;
++	state->sp = cregs.sp;
++	state->fp = cregs.s0;
++	state->ra_valid = true;
++	state->sp_valid = true;
++	state->signal = true;
++	state->topmost = false;
++	return true;
++}
++#endif
+diff --git a/arch/riscv/kernel/signal.c b/arch/riscv/kernel/signal.c
+index 6f6f3315bc09..1daf9824e3e8 100644
+--- a/arch/riscv/kernel/signal.c
++++ b/arch/riscv/kernel/signal.c
+@@ -13,6 +13,7 @@
+ #include <linux/resume_user_mode.h>
+ #include <linux/linkage.h>
+ #include <linux/entry-common.h>
++#include <linux/unwind_user.h>
+ 
+ #include <asm/ucontext.h>
+ #include <asm/vdso.h>
+@@ -589,3 +590,73 @@ bool sigaltstack_size_valid(size_t ss_size)
+ 	return ss_size > get_rt_frame_size(false);
+ }
+ #endif /* CONFIG_DYNAMIC_SIGFRAME */
++
++#ifdef CONFIG_UNWIND_USER
++/**
++ * unwind_user_sigreturn() - Unwind a RISC-V rt_sigreturn user signal frame
++ * @state: Current user unwind state.
++ *
++ * __vdso_rt_sigreturn carries an empty .cfi_signal_frame FDE without register
++ * rules so user-space unwinders such as libgcc take their instruction-matching
++ * sigcontext fallback. Recover pc, ra, sp, and s0 directly from
++ * &rt_sigframe.uc.uc_mcontext.sc_regs so interrupted leaf functions,
++ * -fomit-frame-pointer code, and alternate signal stacks unwind cleanly.
++ *
++ * Return: true if @state was at the rt_sigreturn trampoline and advanced to
++ * the interrupted user context, false otherwise.
++ */
++bool unwind_user_sigreturn(struct unwind_user_state *state)
++{
++	struct mm_struct *mm = current->mm;
++	struct rt_sigframe __user *frame;
++	struct user_regs_struct sc_regs;
++	unsigned long sigret;
++	void *vdso;
++
++	if (!mm)
++		return false;
++
++	if (IS_ENABLED(CONFIG_COMPAT) && state->ws == 4)
++		return compat_unwind_user_sigreturn(state);
++
++	if (state->ws != sizeof(unsigned long))
++		return false;
++
++	vdso = READ_ONCE(mm->context.vdso);
++	if (!vdso)
++		return false;
++
++	sigret = (unsigned long)VDSO_SYMBOL(vdso, rt_sigreturn);
++	if (state->ip != sigret &&
++	    !((state->topmost || state->signal) && state->ip == sigret + 4))
++		return false;
++
++	if (!state->sp_valid || (state->sp & (sizeof(unsigned long) - 1))) {
++		state->done = true;
++		return false;
++	}
++
++	frame = (struct rt_sigframe __user *)state->sp;
++	if (!access_ok(frame, sizeof(*frame)) ||
++	    copy_from_user(&sc_regs, &frame->uc.uc_mcontext.sc_regs,
++			   offsetofend(struct user_regs_struct, s0))) {
++		state->done = true;
++		return false;
++	}
++
++	if ((sc_regs.sp & (sizeof(unsigned long) - 1)) || !sc_regs.pc) {
++		state->done = true;
++		return false;
++	}
++
++	state->ip = sc_regs.pc;
++	state->ra = sc_regs.ra;
++	state->sp = sc_regs.sp;
++	state->fp = sc_regs.s0;
++	state->ra_valid = true;
++	state->sp_valid = true;
++	state->signal = true;
++	state->topmost = false;
++	return true;
++}
++#endif
+diff --git a/arch/riscv/kernel/stacktrace.c b/arch/riscv/kernel/stacktrace.c
+index c7555447149b..14340b84c727 100644
+--- a/arch/riscv/kernel/stacktrace.c
++++ b/arch/riscv/kernel/stacktrace.c
+@@ -11,6 +11,8 @@
+ #include <linux/sched/task_stack.h>
+ #include <linux/stacktrace.h>
+ #include <linux/ftrace.h>
++#include <linux/uaccess.h>
++#include <linux/unwind_user.h>
+ 
  #include <asm/stacktrace.h>
- #include <asm/unwind.h>
-@@ -146,3 +148,99 @@ void arch_stack_walk_user(stack_trace_consume_fn consume_entry, void *cookie,
- {
- 	arch_stack_walk_user_common(consume_entry, cookie, NULL, regs, false);
+ 
+@@ -224,3 +226,89 @@ void arch_stack_walk_user(stack_trace_consume_fn consume_entry, void *cookie,
+ 	while (fp && !(fp & 0x7))
+ 		fp = unwind_user_frame(consume_entry, cookie, fp, 0);
  }
 +
 +#if defined(CONFIG_UNWIND_USER) && defined(CONFIG_HAVE_UNWIND_USER_CFI)
 +/**
-+ * unwind_user_cfi_plt_frame() - Match s390x PLT stubs lacking CFI FDEs
++ * unwind_user_cfi_plt_frame() - Match RISC-V PLT stubs lacking CFI FDEs
 + * @state: Current user unwind state (topmost or signal-interrupted).
 + * @vma_start: Start address of the executable ELF VMA containing @state->ip.
 + * @vma_end: End address (exclusive) of the executable ELF VMA.
 + * @out_frame: Output frame recovery rule for unwind_user_next_common().
 + *
-+ * Recognizes canonical 64-bit s390x .plt and .plt0 stubs emitted without
-+ * .eh_frame FDEs by linkers such as ld.lld. Neither modifies r15 (SP),
-+ * r11 (FP), or r14 (RA).
++ * Recognizes canonical RV64 and RV32 .plt and .plt0 stubs emitted without
++ * .eh_frame FDEs by linkers such as ld.lld. Neither modifies sp, s0, or ra.
 + *
 + * Return: 0 on match, or -ENOENT if @state->ip is not a recognized PLT stub.
 + */
@@ -340,67 +481,58 @@ index 191f8a93371e..8ccc61905a96 100644
 +			      unsigned long vma_start, unsigned long vma_end,
 +			      struct unwind_user_frame *out_frame)
 +{
-+	static const u8 s390_plt_body[18] = {
-+		0xe3, 0x10, 0x10, 0x00, 0x00, 0x04,	/* lg   %r1, 0(%r1) */
-+		0x07, 0xf1,				/* br   %r1 */
-+		0x0d, 0x10,				/* basr %r1, 0 */
-+		0xe3, 0x10, 0x10, 0x0c, 0x00, 0x14,	/* lgf  %r1, 12(%r1) */
-+		0xc0, 0xf4,				/* jg   .plt0 */
-+	};
-+	static const u8 s390_plt0_head[8] = {
-+		0xe3, 0x10, 0xf0, 0x38, 0x00, 0x24,	/* stg  %r1, 56(%r15) */
-+		0xc0, 0x10,				/* larl %r1, GOT */
-+	};
-+	static const u8 s390_plt0_tail[14] = {
-+		0xd2, 0x07, 0xf0, 0x30, 0x10, 0x08,	/* mvc  48(8,%r15), 8(%r1) */
-+		0xe3, 0x10, 0x10, 0x10, 0x00, 0x04,	/* lg   %r1, 16(%r1) */
-+		0x07, 0xf1,				/* br   %r1 */
-+	};
 +	unsigned long before, after;
-+	unsigned int n, ip_off, k;
-+	u8 buf[52];
++	unsigned int n, ip_idx, i, k;
++	u32 ld_t3_t3, ld_t3_t2, srli_t1, ld_t0_t0;
++	__le32 raw[15];
++	u32 insns[15];
 +
-+	if (!state->sp_valid || state->ws != 8 ||
-+	    state->ip < vma_start || state->ip >= vma_end || (state->ip & 1))
++	if (!state->sp_valid || (state->ws != 8 && state->ws != 4) ||
++	    state->ip < vma_start || state->ip >= vma_end || (state->ip & 3))
 +		return -ENOENT;
 +
-+	before = min_t(unsigned long, state->ip - vma_start, 24);
-+	after = min_t(unsigned long, vma_end - state->ip, 28);
++	before = min_t(unsigned long, (state->ip - vma_start) / 4, 7);
++	after = min_t(unsigned long, (vma_end - state->ip) / 4, 8);
 +	n = before + after;
-+	ip_off = before;
-+	if (after < 2 || n < 26)
++	ip_idx = before;
++	if (!after || n < 3)
 +		return -ENOENT;
 +
-+	if (copy_from_user(buf, (const void __user *)(state->ip - before), n))
++	if (copy_from_user(raw, (const void __user *)(state->ip - before * 4),
++			   n * sizeof(raw[0])))
 +		return -ENOENT;
 +
-+	/* .plt entry: larl %r1; lg %r1,0(%r1); br %r1; basr %r1,0; lgf %r1,12(%r1); jg */
-+	for (k = 0; k + 28 <= n; k += 2) {
-+		unsigned int off;
++	for (i = 0; i < n; i++)
++		insns[i] = le32_to_cpu(raw[i]);
 +
-+		if (ip_off < k || ip_off > k + 22)
++	ld_t3_t3 = state->ws == 8 ? 0x000e3e03U : 0x000e2e03U;
++	ld_t3_t2 = state->ws == 8 ? 0x0003be03U : 0x0003ae03U;
++	srli_t1 = state->ws == 8 ? 0x00135313U : 0x00235313U;
++	ld_t0_t0 = state->ws == 8 ? 0x0082b283U : 0x0042a283U;
++
++	/* .plt entry: auipc t3, hi; ld/lw t3, lo(t3); jalr t1, t3 */
++	for (k = 0; k + 2 < n; k++) {
++		if (ip_idx < k || ip_idx > k + 2)
 +			continue;
-+		off = ip_off - k;
-+		if (off != 0 && off != 6 && off != 12 &&
-+		    off != 14 && off != 16 && off != 22)
-+			continue;
-+		if (buf[k] == 0xc0 && buf[k + 1] == 0x10 &&
-+		    !memcmp(&buf[k + 6], s390_plt_body, sizeof(s390_plt_body)))
++		if ((insns[k] & 0x00000fffU) == 0x00000e17U &&
++		    (insns[k + 1] & 0x000fffffU) == ld_t3_t3 &&
++		    insns[k + 2] == 0x000e0367U)
 +			goto matched;
 +	}
 +
-+	/* .plt0 resolver stub */
-+	for (k = 0; k + 26 <= n; k += 2) {
-+		unsigned int off;
-+
-+		if (ip_off < k || ip_off > k + 24)
++	/* .plt0 resolver trampoline */
++	for (k = 0; k + 7 < n; k++) {
++		if (ip_idx < k || ip_idx > k + 7)
 +			continue;
-+		off = ip_off - k;
-+		if (off != 0 && off != 6 && off != 12 &&
-+		    off != 18 && off != 24)
-+			continue;
-+		if (!memcmp(&buf[k], s390_plt0_head, sizeof(s390_plt0_head)) &&
-+		    !memcmp(&buf[k + 12], s390_plt0_tail, sizeof(s390_plt0_tail)))
++		if ((insns[k] & 0x00000fffU) == 0x00000397U &&
++		    insns[k + 1] == 0x41c30333U &&
++		    (insns[k + 2] & 0x000fffffU) == ld_t3_t2 &&
++		    insns[k + 3] == 0xfd430313U &&
++		    (insns[k + 4] & 0x000fffffU) == 0x00038293U &&
++		    (insns[k + 2] >> 20) == (insns[k + 4] >> 20) &&
++		    insns[k + 5] == srli_t1 &&
++		    insns[k + 6] == ld_t0_t0 &&
++		    insns[k + 7] == 0x000e0067U)
 +			goto matched;
 +	}
 +
@@ -417,6 +549,19 @@ index 191f8a93371e..8ccc61905a96 100644
 +	return 0;
 +}
 +#endif /* CONFIG_UNWIND_USER && CONFIG_HAVE_UNWIND_USER_CFI */
+diff --git a/arch/riscv/kernel/vdso.c b/arch/riscv/kernel/vdso.c
+index 5666cec180ac..fc942d87934f 100644
+--- a/arch/riscv/kernel/vdso.c
++++ b/arch/riscv/kernel/vdso.c
+@@ -35,7 +35,7 @@ static struct __vdso_info compat_vdso_info;
+ static int vdso_mremap(const struct vm_special_mapping *sm,
+ 		       struct vm_area_struct *new_vma)
+ {
+-	current->mm->context.vdso = (void *)new_vma->vm_start;
++	WRITE_ONCE(current->mm->context.vdso, (void *)new_vma->vm_start);
+ 
+ 	return 0;
+ }
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
