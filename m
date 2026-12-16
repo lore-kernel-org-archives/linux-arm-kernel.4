@@ -2,103 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80733606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88113606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 19:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hXYy1cno;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwMjVd8s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eazl35wN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYDrqDqL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=; b=hXYy1cnobi6eSzzjeDSklp1Oeh
-	SFLUVwp3BF4W2L7g7pAoruGYZGRkerkgai6OfDcboO13aMLczp7HGIfcqQcvBSp6AIaCl3TFcghY2
-	YMdvlmLDpTumkUGCcna/17zggPxBOKqrECSXhXWr4PDGNui6Wsf3slltZt0ldMavl+97NO6ZLh5Cv
-	EsEPEZ7//MkSSENTh1hrCGhGm59meKwOJzAm+PyxLlX7jSX0Mhyq12wQ6fP1D1abqmQR3L2VceQmL
-	h0exwlf3nlgDCGng5839AcjRnBkqSCDloEV0NruK9BHlTlFlP3u5Qks89f0jRz40FkJ3rf1lk5LA/
-	PIjNfwyQ==;
+	bh=pA3wvJY9pgntebjkZCJRlf0LNF0zIH/RK5N1g6gR2EQ=; b=Eazl35wNBn0V8yxiiNB1HE1Qsb
+	S5/jQrda4qGpLTHMYo1gQPkjEc6/XyU3bsKkWU2ZA0XuSmXSvoEXI+u8WgRqbw4nABWBajpG6jqe6
+	Rudh0Yh78oksQe3mg/lcTyY6NmHMz8K0ZtmgEccbiYdJg6d2mlMYrjQLeifUG9SPktQBosyWUFYiv
+	Jpm6YZUnU0ccxq4JHqd8GJDcykUqumVF4vngmyqN/Si3hK2dmugb75DPMwoqM+eQ+zA6OU2u9I+xa
+	xC2bO9GyjCvhGVy9FiAlv9xLxWSPcKMyNmtmEBdBfuLKg2KehoUI7JDEYuCWMMuof/Hqun4YDku/C
+	chysDoDQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduPU-0000000ErsE-1ivM;
-	Wed, 16 Dec 2026 19:11:32 +0000
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+	id 1xduPs-0000000Es2B-14AQ;
+	Wed, 16 Dec 2026 19:11:56 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduPO-0000000EroX-0rro
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 16 Dec 2026 19:11:28 +0000
-Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f037bc348dso17309695ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 11:11:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797448285; x=1798053085; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
-        b=CwMjVd8s1tpIakTdcMWgu49kvO8427bBwyzbWBNZR/rxRlfo3R6qCnAUEEN3UnjLEA
-         EQFpBZKI5GwKppwQ+pskLhfebNTHJMbnR0A/tG3hSMUnSxQEo6aYgNSt2tPgvITKgmXu
-         GKkEqGhiv0L8DYrZyBHOMnb2N17MUNYdQaax045eDShayAr8Y//jIW+49q4gHUSSIAsR
-         R4O4/CoelbAEBDDnr/c3a5v3+GsQcIDUTPvwJQcFLe3eaBO99CV3+Ze4x5bjvBILXwKT
-         5ictuDnUzHExiodjPRgFk1ADJAR/1eRkkHRZoVMSqTgfElL08QwS8y6s/3APsohXuh0I
-         Om5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797448285; x=1798053085;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
-        b=IsPuLfAuV9VgrOUGAqt7msPzuE18bg0/nRbCo+Y57txACwhMmNGU9QgiCT8FkRnOkq
-         hrci5FtG5KRxrdL4KtiESzKwT+cZl9xXyc9p1xt+OXfM9RFqE6+ra/JTWvAfGGIc61zE
-         ljPOeyg9ehrM6/VoVs1FyvvcNGkdGIGQyzKyCCXAZGQUg4vhyYzl5mHN/t1hXnuOS5VG
-         Jp+ZrEeVMlKCFi5ku9fHBVEzQILoI/bkq5+aUEBjs6JFtCjPtYa19h8vDVS71pWJfFYX
-         2tYdVxmz3ImVovWN+gnIX8J+/Vb8QxHn+W3y0WKL4R2gBbhwh6300pgtlbUdVxf7LQaL
-         IugQ==
-X-Forwarded-Encrypted: i=1; AL+hErFnFq8SIIDr2lwFKbwF5gw0E3PJpU4hzb7tZs/ezXljxlVWk+gf8ipc3fkyNKvqWSJLNM8GfAd0+v5LWWeZ/6wy@lists.infradead.org
-X-Gm-Message-State: AB4q+uEvK/yQN//w0jcP1l+dGB7xH8XbAB7LsLh14AhZRwZr2kDOfHdE
-	ubOt80TwhCqDJL/r8uGIygE9TzsNgAm2d0vlHLrYfFN33GV8WVKAq+U=
-X-Gm-Gg: AZFdTZfSGKCKRxB3u98mox0cAUoePUhJUkNhJZgqlH5vAtl1hZH6UKAiMqOLHX1MlQq
-	jZWdjFLu5Fg1w0ew8yoG4v0ofmni3SOv7sTnGSyV4Q0K9QfgYIiMCykqdfFdHT+knY81w/QebJo
-	3d+W7Tt/XLPel88w1vmXOBfNqb0faSPX2r09CtA4cJtZpklKUayWb1xWUa/RTW4iRrRP1u2Q1Q2
-	mOApWpG1xFJrG6U4RHJIBiNL5ujlboXB3cImoTEL2JlgKJgO51itviyBZaoBT+eW5nOSvIjzlmt
-	x8qoM+ZzdG3bIkcbmE9XQ6G2WXbC12wYkTSCLODQEF51qjF4chwlEU6hFv13yclizNxOXWfMl4I
-	4AHjrWxpvpIl86gHagt2Yj+NnlGpSHSOnr9mrUPXh3Xs0p+1HgWnZW/vhluYa/pwSxY6hife7JC
-	lJ2xo0n0gKnrfLiAgp3sZIjOar0r6RnOoGq8CPkE2qBEC46ZvjjvWKT+0cx+yDH6zoEwGSNmULg
-	SmZzZR70M+sE+GrIfDVJvs3UERknKGJEK/YWSmEmxpIxLoBLGPqQcTDBQwLMU4o3V0AgU+z1RNJ
-	T2q0oLi2w67V1vbcdkUnL1GHayeqVz6zrQN4O+qQkqbhF+hfkqQ6RvzpteAESUCzRl05Mv5zESF
-	QRBXIF3KEGhZUOYraApOvqa1u0nPv5klfSqs=
-X-Received: by 2002:a17:902:f645:b0:2ed:edf:4e7b with SMTP id d9443c01a7336-2f51ff8d21fmr36677525ad.38.1797448285063;
-        Wed, 16 Dec 2026 11:11:25 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm55784375ad.9.2026.12.16.11.11.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 11:11:24 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/exynos: g2d: fix GEM object leak on repeated buffer register
-Date: Thu, 17 Dec 2026 03:11:17 +0800
-Message-ID: <rc-300c-20261202-vc-245-ee4c8ef8d715@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	id 1xduPq-0000000Es1b-1Aeh;
+	Wed, 16 Dec 2026 19:11:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B5C0160612;
+	Wed, 16 Dec 2026 19:11:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CC51F00936;
+	Wed, 16 Dec 2026 19:11:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797448313;
+	bh=pA3wvJY9pgntebjkZCJRlf0LNF0zIH/RK5N1g6gR2EQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OYDrqDqLcd02iBcgBvHsL5Yr4cxyBCZr4Cb6FndLGFk4U3yYHiWi9Wd1tZuVm0T9K
+	 iPR0gowVv+Cp7zmiRQE9NLoZC95J35hV+HDYrLH8UDPl0Bd3Z3oEzebHmMEgfxqrwO
+	 qfWu/7rmqRo1joPgjbgKrDa3xVhLPgSD5+4OGy52A3d6CTn7bbQWN33czvnRpL918t
+	 ow2nAnslvyJqFJXteo8noZm8KJRvHYDilO7j3+0UjQUsGIlZYo/TxPOxJDzE/Vk6jW
+	 n+x21mqxX6JVMg24XrJx8COlci5kxihXwKNaU/tOg14iDqsxBLVa8mXoQ5kbMfS6Oo
+	 2jnx0ETeQIzvg==
+Date: Wed, 16 Dec 2026 19:11:49 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH 1/3] dt-bindings: soc: amlogic: clk-measure: add the T7
+ bus clock
+Message-ID: <20261216-ambitious-sculpture-a7cbc5c9d874@spud>
+References: <20261216161258.1715473-1-tanure@linux.com>
+ <20261216161258.1715473-2-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_111127_385949_B919F204 
-X-CRM114-Status: GOOD (  13.77  )
-X-Spam-Score: -1.9 (-)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="P08YDmzPyrE8iCRN"
+Content-Disposition: inline
+In-Reply-To: <20261216161258.1715473-2-tanure@linux.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,69 +75,89 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-g2d_check_reg_offset() lets a cmdlist set the same buffer register,
-e.g. G2D_PAT_BASE_ADDR, more than once. g2d_map_cmdlist_gem() takes a
-GEM reference for each entry but stores it in buf_info->obj[reg_type],
-so each repeat overwrites the reference stored before it, and
-g2d_unmap_cmdlist_gem() puts only the one stored last. The overwritten
-objects keep their reference and are never freed, even after their
-handles and the DRM file are closed. Any user who can open the render
-node can repeat this with DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST and leak GEM
-buffers without bound. The Sashiko AI review bot reported this leak in
-July 2026, in reply to Pengpeng Hou's patch that bounds cmd_buf_nr by
-MAX_REG_TYPE_NR; that bound alone still accepts repeated entries.
+--P08YDmzPyrE8iCRN
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Reject a buffer register that is already set in the same cmdlist,
-before any reference is taken. The kernel appends the only
-G2D_BITBLT_START after all buffer entries, so a repeated buffer
-register has no use. This also limits the buffer entries to
-MAX_REG_TYPE_NR, which keeps buf_info->reg_types[] in bounds.
+On Wed, Dec 16, 2026 at 04:12:56PM +0000, Lucas Tanure wrote:
+> On the T7, the clock measurer registers sit behind a bus clock gate.
+> The binding has no clocks property, so the gate cannot be described,
+> and it is turned off at the end of boot as an unused clock. After
+> that, every measured clock reads 0 Hz.
+>=20
+> Only the T7 is known to have this gate, so allow the clock only there.
+>=20
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>  .../soc/amlogic/amlogic,meson-gx-clk-measure.yaml | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-=
+gx-clk-measure.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic=
+,meson-gx-clk-measure.yaml
+> index 16893f427532..be5955e14559 100644
+> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-clk-=
+measure.yaml
+> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-clk-=
+measure.yaml
+> @@ -36,10 +36,25 @@ properties:
+>    reg:
+>      maxItems: 1
+> =20
+> +  clocks:
+> +    items:
+> +      - description: bus clock of the measurer registers
+> +
+>  required:
+>    - compatible
+>    - reg
+> =20
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          not:
+> +            contains:
+> +              const: amlogic,t7-clk-measure
+> +    then:
+> +      properties:
+> +        clocks: false
 
-Fixes: 9963cb6ef9e6 ("drm/exynos: Deal with g2d buffer info more efficiently")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20260722040832.80135-1-pengpeng@iscas.ac.cn/
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM=y CONFIG_DRM_EXYNOS=y CONFIG_DRM_EXYNOS_G2D=y (object only, no new warnings).
-Not runtime-tested.
-Trigger: any process that can open the Exynos DRM render node (kernel built with CONFIG_DRM_EXYNOS_G2D=y, on a board whose G2D is bound, e.g. Exynos4412) calls DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST with the same buffer register twice, e.g. two G2D_PAT_BASE_ADDR entries.
-Found by our LLM-integrated static analysis tool under development.
+Sounds from the commit message that this clock should be made required
+on t7, not just disallowed elsewhere. The device doesn't function
+without the clock.
+pw-bot: changes-requested
 
- drivers/gpu/drm/exynos/exynos_drm_g2d.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Thanks,
+Conor.
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-index 280c1a41342a..df7081597260 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-@@ -1026,6 +1026,7 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
- 				int nr, bool for_addr)
- {
- 	struct g2d_cmdlist *cmdlist = node->cmdlist;
-+	unsigned long buf_mask = 0;
- 	int reg_offset;
- 	int index;
- 	int i;
-@@ -1056,6 +1057,11 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
- 
- 			reg_type = g2d_get_reg_type(g2d, reg_offset);
- 
-+			/* each buffer register can be set only once */
-+			if (buf_mask & BIT(reg_type))
-+				goto err;
-+			buf_mask |= BIT(reg_type);
-+
- 			/* check userptr buffer type. */
- 			if ((cmdlist->data[index] & ~0x7fffffff) >> 31) {
- 				buf_info->types[reg_type] = BUF_TYPE_USERPTR;
+> +
+>  unevaluatedProperties: false
+> =20
+>  examples:
+> --=20
+> 2.56.1
+>=20
 
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+--P08YDmzPyrE8iCRN
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHQEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLidQAKCRB4tDGHoIJi
+0jmYAPjSGKZWnHEBRNDBhV76HLUPPPRBV6kcfQzxluyiSm9yAP9XjFleYP9e+jxT
+cEqUzL6ndSc7zDuvRgCR6QHRdL7oBQ==
+=Wypw
+-----END PGP SIGNATURE-----
+
+--P08YDmzPyrE8iCRN--
 
