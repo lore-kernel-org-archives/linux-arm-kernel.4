@@ -2,80 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FB0606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 14:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C75606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 16 Dec 2026 14:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0XRJCave;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XSjQGC31;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DbjO1LMz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d6kTLmiI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHQjB7gF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c0LtgWqxf74lTO7Ba7Slx5woh1FI06yWbMZwFdrIBuo=; b=0XRJCavebJYJgJeseLAnMCECDQ
-	2rtJ8XZdQcL6GBDZB7bTyHi1sNlYR4/t1iYwD7ZqZLrbdPNpifQ2CPnSF9ykEDgF6bSbRhsWz5eiJ
-	3Gw7/IhlDrzJVhxe9YyWZDMB+d63wOk9h+MJaTGqG/cnq0pHVrzsohysHbMjhD3tzjs8k++jJvuVC
-	bE1t3hr69VpI9OpDmjNpASdgwQq8/aF2nKvtEgMYnkET9C3yPXw8kFc4tk9deT0q5nl305jjn4s5M
-	oteNsPkfeOR+8MFaaAPI7JctTH8jnCzvsxIBbGN4yLYbssxGJhh/Uu6UZQ4vBgdYdG3yYlBn7zduq
-	EZNntwAA==;
+	bh=0xdOF4lYQRfs/cUSjXBGTe5gDXRBTTGvk64JjNdo5pI=; b=d6kTLmiIndWMPiv30TdoyyNVeL
+	WoOwa1FOeb+ADvxeeBCNGdsWQy3LQ6duT7njwJ1GOsRIKXCwURjZi+u22heh6+GoQ77cxNNKUTqsg
+	GxujmzelDPxLcomNw7oqX8A3zXtmWuqDVWPtCNbZs/qfQeqjhydYjsqMcY1GjsKzcu1LxAVWpXnGx
+	dZXdqmj4dZuAqM7sywc9elO7EcE/QjmQRSo5hkBaa8xS/u6OAoTyv+SQyq/Wg+YP2LKbwnUNKKmQj
+	1dX7jpLdRC/dTh7/BW5tl1QHsW7rNhBxRwytJ9IKLLBoekn6SDJcrRP0mhJ5uUYEDpJhGIgZAMa+f
+	xH5e1gcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpba-0000000DyYo-49wB;
-	Wed, 16 Dec 2026 14:03:43 +0000
-Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
+	id 1xdpby-0000000DykH-0x7w;
+	Wed, 16 Dec 2026 14:04:10 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpbX-0000000DyXj-0Ebs;
-	Wed, 16 Dec 2026 14:03:40 +0000
-Date: Wed, 16 Dec 2026 15:03:34 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797429816;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c0LtgWqxf74lTO7Ba7Slx5woh1FI06yWbMZwFdrIBuo=;
-	b=XSjQGC31OO6q5DT0XEwI4gu/zdIO1ymLN6U3ctfwmInrq0290j+CLe+bQu3PlHzPQuN+wf
-	TD5CBJ7ZaltjU69TV3dknzWe0i2SVdQYRFt4NiRVE4NECzlV5G66k9kLP3NqPe4AiYSY6T
-	GzsSaoOTdkfySW5OSi2LlX3nvqxFOryD+A9VFmA7ledtR1yVi11V9g1O6wZQwPLMJiDbSy
-	CoEhxDHFPVS5ddyGAkkiU8zF3du0zNL1L7eRP7l+pUksE6cOS4ax/3Ai7shw1qahrbWsMh
-	O6X+/3YpiX3i7goMeVyxPrE3O7phSloQSckl3AtZmk/QXww+lBBY7zOjCa20+g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797429816;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c0LtgWqxf74lTO7Ba7Slx5woh1FI06yWbMZwFdrIBuo=;
-	b=DbjO1LMzMaCsDcHtTfEUZN3QcnxqoDw0UrdUM2ZX9mh1k+YEgjojYuy7XOwuXKQRHtbRQg
-	IeO3n2+hlpcksPBg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Xin Yin <yinxin_1989@aliyun.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v3] mmc: meson-mx-sdhc: Move IRQ handling to threaded
- handler
-Message-ID: <20261216140334.5Buc99Uy@linutronix.de>
-References: <20261216094840.149097-1-shanshanzhang711@gmail.com>
+	id 1xdpbv-0000000Dyih-2oXs;
+	Wed, 16 Dec 2026 14:04:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2259E40355;
+	Wed, 16 Dec 2026 14:04:03 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797429843;
+	b=UHPSJKC4Z1Y8EQvHN5OyTDUmfCOaRGGNPvh0JJa3q3osUtchvXZvrAT2SH5YHzFIUpEq
+	 MJVTpanyFs3+fWufZPm1lojEVtH37cmhd589SstpylnNxA3Zj8Hap0h3NioNMLLZsyoVh
+	 RtC53DGX+sCPSVJ7rAVGe5wQ2v5wu0HSTbVRJfhXXI2434bBRLgecbDLPu3b62rKHbpb6
+	 AJ/bLl545GGuiomeDexrAhS0xsEcAqow5FJ9OOSC8h4r9DUaLw3bhPYgdwBJFefmV20WA
+	 giLi9lfg0q13uRIwnfZ4y4qm3P7OUYZUjObtC6j0c2kWGdB0HbWwqNYOOksZpUgLeEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797429843;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0xdOF4lYQRfs/cUSjXBGTe5gDXRBTTGvk64JjNdo5pI=;
+	b=MGfe4aEGgHi4IP8hvD1fK8wjgqJYAqQZKVNLJR4Ksz7cJQKyFQuQxVU4Vl7iAMjSQeMA
+	 pne1IFGqZx+N6wFEWc7bgy4MFjtydBG5JwBlX9OyPkPM+C424mRN4kWZiWwgMrvZrOpF+
+	 4lx+yBLoa1EAFwC7tJC5XNvGMaJ2qmaXJ19Xrj5mCePUKpyagwxRg9Hautie7Adit9s2o
+	 gS2MAwPAniEUKEQxA/aLz0kY8bKN6YB8y1DPNXuMSWADiNOo6OsRSYAbmGC3FXY3JYx6G
+	 2P4YBh1tVJ8Jqj3I3+tqwAXjujj8tET9ONChtoOVP2fCQHSDCTrAcCV+l/NaHf212Jg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 796D71F00936;
+	Wed, 16 Dec 2026 14:04:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429843;
+	bh=0xdOF4lYQRfs/cUSjXBGTe5gDXRBTTGvk64JjNdo5pI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LHQjB7gFKc7VyGItODJ7cUH7mE2jWaKiPfhlW4Rp2MNiw0EX9B5QP84kptw6mMaxq
+	 GEsZ8CIhtcAz4h6IpCbEN1sw93sqLbImJkKr28hLuOuU19bhrRgva4uzicc0yyK/O2
+	 v4ckcsrMFHFTpjxvQDZ8oFe2BNw0uYifLIJFt5/fql/IRsmEmywdi3XptwzoBd/3Vm
+	 IlJs0XRWep8M7tbH0FRfrNuoxfCR1xl1mVLMhTKRZ+BtJanSiZztQxjcGVFCQvX746
+	 OULpwxUBkXcpk7GOWygxoZy6jmspNjUkBP+fhA1A38t80OZvx9rfgUObahS0anUMDm
+	 TOMrVetEcRyDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CA72E54734;
+	Wed, 16 Dec 2026 14:04:01 +0000 (UTC)
+From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Subject: [PATCH 0/2] pinctrl: mediatek: add mt6768 support
+Date: Wed, 16 Dec 2026 16:03:00 +0200
+Message-Id: <20261216-6768-pinctrl-v1-0-aceb5f9fb2fa@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216094840.149097-1-shanshanzhang711@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_060339_350640_112B8093 
-X-CRM114-Status: GOOD (  22.65  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDVpG61yFbGgBiNS0iIScXfF8
+ i3+vyCgJwxQJhd4PCjQ4iJEmoAdGzcgoy4aJJdaSKGYzrVhKzm7+ZkZpZAbW7RZziEmq8eezm9
+ X1b/D3k5ot/cB9/0AxDwbKXAAAAA=
+X-Change-ID: 20261215-6768-pinctrl-855e08c9b470
+To: Sean Wang <sean.wang@kernel.org>, 
+ Yassine Oudjana <y.oudjana@protonmail.com>, 
+ Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Andy Teng <andy.teng@mediatek.com>
+Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797429839; l=998;
+ i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
+ bh=nFVe/pwuJoLzBJZ9GdCXs8fxHZPfapuwpbnVlY3OUdI=;
+ b=U0pam2Cn3ycVj9oLeC3vg0QmEB5ybeYicHw8Jdg/SLpqXJu7h/PKq68kWQRDI4aWhXFKTgGRe
+ xu4agtbWtyZCuNjfxTAbklnqRv0+tTfJog9RHf04kNsntf++4PR118V
+X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
+ pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
+X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
+ auth_id=777
+X-Original-From: Roman Vivchar <rva333@protonmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,106 +115,43 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: rva333@protonmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-16 17:48:40 [+0800], ShanShanZhang wrote:
-> meson_mx_sdhc_irq() is registered as the primary IRQ handler and reads
-> ICTL and ISTA through the regmap before waking the threaded handler.
+This patch series adds support for the mt6768 pin controller. It was
+tested on a wide range of pins on Xiaomi Redmi Note 9 and Realme C3
+with no failures.
 
-> On PREEMPT_RT a threaded IRQ handler runs in a kworker with sleeping
-> allowed, but the primary handler runs in hardirq context, where the
+Based on next-20261215 tag.
 
-Where on earth is this coming from?
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+---
+Roman Vivchar (2):
+      dt-bindings: pinctrl: mediatek,mt6779-pinctrl: add mt6768
+      pinctrl: mediatek: add mt6768 support
 
-> regmap access takes the regmap spinlock_t, which is a sleeping lock on
-> PREEMPT_RT and causes an invalid wait context.
-> 
-> The handler only checks status bits and wakes the IRQ thread, so it can
-> run entirely in the threaded handler.  Register the IRQ with a NULL
-> primary handler so all IRQ handling, including the regmap accesses,
-> runs in the threaded handler where sleeping is allowed.
+ .../bindings/pinctrl/mediatek,mt6779-pinctrl.yaml  |   33 +
+ drivers/pinctrl/mediatek/Kconfig                   |   12 +
+ drivers/pinctrl/mediatek/Makefile                  |    1 +
+ drivers/pinctrl/mediatek/pinctrl-mt6768.c          |  809 +++++++++
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt6768.h      | 1723 ++++++++++++++++++++
+ .../dt-bindings/pinctrl/mediatek,mt6768-pinfunc.h  |  958 +++++++++++
+ 6 files changed, 3536 insertions(+)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261215-6768-pinctrl-855e08c9b470
 
-No. Provide only a threaded handler.
+Best regards,
+--  
+Roman Vivchar <rva333@protonmail.com>
 
-> Drop the raw-spinlock regmap configuration introduced earlier: with all
-> regmap accesses in the threaded handler the generic sleeping regmap
-> lock is safe, as requested by Martin Blumenstingl.
 
-This makes me wonder if you wrote the commit description or your static
-analyser. Because I would have put this part a little shorter into the
-changelog.
-
-> This was found by static analysis; no runtime trace is available and no
-> Meson SDHC hardware was available for runtime testing.  The
-> meson-mx-sdhc-mmc object was built with COMPILE_TEST=y and
-> CONFIG_PREEMPT_RT=y under W=1 without warnings, and checkpatch.pl
-> --strict is clean.
-> 
-> Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-> ---
-> Changes in v2:
-> - Merge the primary IRQ handler into the threaded handler and request
->   the IRQ with a NULL primary handler (Sebastian Andrzej Siewior).
-> 
-> Changes in v3:
-> - Drop .use_raw_spinlock from the regmap config: with a NULL primary
->   handler all regmap accesses run in the threaded handler, so the
->   generic sleeping regmap lock is safe (Martin Blumenstingl).
-> 
-> Link: https://lore.kernel.org/all/20261210070207.367475-1-shanshanzhang711@gmail.com/
-> Link: https://lore.kernel.org/all/CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com/
-> 
->  drivers/mmc/host/meson-mx-sdhc-mmc.c | 31 ++++++++++------------------
->  1 file changed, 11 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> index fb49ea71289e..aef00aec1d16 100644
-> --- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> +++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> @@ -534,11 +534,11 @@ static u32 meson_mx_sdhc_read_response(struct meson_mx_sdhc_host *host, u8 idx)
->  	return val;
->  }
->  
-> -static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
-> +static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
->  {
-> -	struct meson_mx_sdhc_host *host = data;
-> -	struct mmc_command *cmd = host->cmd;
-> -	u32 ictl, ista;
-> +	struct meson_mx_sdhc_host *host = irq_data;
-> +	struct mmc_command *cmd;
-> +	u32 ictl, ista, val;
-
-why not keep the cmd init?
-
->  
->  	regmap_read(host->regmap, MESON_SDHC_ICTL, &ictl);
->  	regmap_read(host->regmap, MESON_SDHC_ISTA, &ista);
-> @@ -833,9 +824,9 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
->  		goto err_disable_pclk;
->  	}
->  
-> -	ret = devm_request_threaded_irq(dev, irq, meson_mx_sdhc_irq,
-> -					meson_mx_sdhc_irq_thread, IRQF_ONESHOT,
-> -					NULL, host);
-> +	ret = devm_request_threaded_irq(dev, irq, NULL,
-> +					meson_mx_sdhc_irq_thread,
-> +					IRQF_ONESHOT, NULL, host);
-
-could the handler be moved one line up? From here it does not look like
-you would a 80char barrier
-
->  	if (ret)
->  		goto err_disable_pclk;
->  
-
-Sebastian
 
