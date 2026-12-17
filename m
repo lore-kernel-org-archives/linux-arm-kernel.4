@@ -2,115 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1B8606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 23:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A0C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 23:07:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xWVenCHh;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BWDkmbop
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qMBqlOxS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbYtrao6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qtll/qCwT1eFhE5GyPx9yhQgoqqAEGZHnXYiyrgSEKw=; b=xWVenCHh5qLoFELtwxrmZ8przo
-	UpnfwwHz6PDb+nEWZ3jHOXUPa8RkbjDpCXK2rCBUMWWnE3Mt8SWV1ITSJZtt5e2rdKbd4kAAlY3Fu
-	+7npPtylLzLF6kX4GLNkBoInk0wjJldsNOB42B9lWo8/rPZYJPWf90g+ogfsd52km1ho0rB7NGOrG
-	dU8f1vzl41Fle4tOzJrJUsutJBRW5w8p5np7E/K/HDz9k0UA0Hw0Q9Wx8P9nT0ubXEVCHiEjijN6N
-	uR3sb7MnRW00WAXxNJaBnydFEVhvobFXtjvNk/pdq6PKsJ3iWuw7QOMaHe7+fUEhku+pn7u2OXueI
-	uROAvGnw==;
+	bh=lJCZZz65w1nGXMlJsLFy83o2A4E/DoWQRr2p23Gasas=; b=qMBqlOxSYuPz0lI86iGpieSU3o
+	oU+x7FXbaxjd3xlpn+YkS5eY2mqRgerJ7zBMMSyMBbY70Mus7GeaV6g8xV/skl02nN2FXFOfODYjO
+	3zcksNOS3nH9rZFjC2lZh4EgzbA5H7Cb7goDJDfvXno/7eaLLHk5zC6zX+MNVlJDrSWyI3X/dkk8l
+	opFXj6cwWCQre0G5DT+DQJlVrdBWvJefT4qmIVL8Q5H1V8ELORQoAfL1QLHlKsWWwz5dgNR+mv9lX
+	ynzc7TE63kjZGOWFUYQyMqyElLk1ZI5uA6AyHn04vo8Rr+zsglQ5XDmWxx6W6M7K5lDrHxgbDvGjk
+	vJq5oB8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeKZA-00000000hqO-2qa4;
-	Thu, 17 Dec 2026 23:07:16 +0000
-Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+	id 1xeKZK-00000000hvb-3oGe;
+	Thu, 17 Dec 2026 23:07:26 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeKYw-00000000hjR-1Ne5
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 23:07:12 +0000
-Received: by mail-pg1-x534.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so1153903a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 15:06:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797548818; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dCjPjSDo3n30a5cvm4fwtzU1h8yA+tP8YZSpZcg5/ZP7ltqE/uWJdFWiswBrwGWtrM
-         721K8CXlWsJUV8ngud534n05zLFcH36di0HvjJOLuR6zAAbQqyGz2off0dCY+DDrvH4F
-         LMHlyDa7xB4HIBqOZRU5bE1LYMWpkVPU5/AxUHpGu9P4Y3Jkiy9UR1YxJsTggYsKVqF6
-         nEiFJ8XUNMocpctBHYpDIGO2zO3itH1BjcdVmb8Zec8rY3ZVE1qAJNGnIxO8csbIo2Yn
-         WIoGeTf9L6lNWTvf/m2OIq/wVUbFUboMyepkxMf98gv+UbjRIFuHoB6/B10ykd4Dafrn
-         72FQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qtll/qCwT1eFhE5GyPx9yhQgoqqAEGZHnXYiyrgSEKw=;
-        fh=jEPDuVLrFnO5+ajlbCDAcmw7zKlNM1/6S4EPsWYvDbc=;
-        b=Lp0w/FMO1EJO5LHPJS5CwsQWREIRL294biRpaEOldNypVT3cp+KLiPPSUF8VtHnlzl
-         FDHBAh8b6Kq9umYIEhbU679YbZ7lsiXZvXet//6Xej6YT+poRjdqBZrXYB5y86+Hpqcr
-         NSn+cUS55icUJVzkXdnQ8jmDz2BeDaCgMMfLllz0lqmph/E1t1QxOW+zCBShWO9y/Nc/
-         fTdfOgtRbcKmlOD12hpVj7U84mamSHIoSM47AxbhZGdZ3+9PADYtIMfKCPt4yDKmbxpN
-         U/NIIalOM4LubRZFKvPQwFwjrPfvsd89ViSWvW2qcrFkcvt4l93W85IvtBqSeUFICHXH
-         gDow==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797548818; x=1798153618; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qtll/qCwT1eFhE5GyPx9yhQgoqqAEGZHnXYiyrgSEKw=;
-        b=BWDkmbopfag4QOUvyEFNj55qXKM7xOHsk8Xcj7lIEoSjxRG6FMLwFBnid6K2lc/tmb
-         iLEe8S3TrREX2zqUXLlgm0yb+jqQBsdS7GWztWSIPxCyaqlOH8GlHbM/ChFh8DmVAq6C
-         /bH2jVM9d/V0PZ1Hrso3Ljh4Ls2eBj/bpQcbouVJpMkM+JqfVOz6+oIy3KR2l+JQ6Oor
-         fCK1iihGKP2w2YJsppa18ZOsuKftKKp9zWk9y7GdQHH4s+QG8eZKIO5ipeNwCuU+6fJj
-         vvOc/zXggluKre83aLx9oBPHMEl3aikKFh0xReUH3E0DbEf6tjQkKjXROsbH2WyZgEYG
-         ci2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548818; x=1798153618;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qtll/qCwT1eFhE5GyPx9yhQgoqqAEGZHnXYiyrgSEKw=;
-        b=iczGNh8uLN2pahw+FK+bkPQhg0BMbyKHHk9ZD8t1ZOMuBcKLnzW+IPwbtcD+3ttiCb
-         znRorPVcjl2hGD9rkNhPD0OfiWNa6NcYDqwdmXuR/GlyZSC4EkMiTb46WRkrfC5jr3Dn
-         xTJrEYIGwdN9fGmBkT+5hn0I2ae+ID1mXl5IygaVWj8EzBATmLdQcF8ms5wcWppghpDc
-         o+UFPkzQRiEjmuH8PRxxipYNHEhwP7XZsZ5uUQgQohtHhR+L7VQh/kCpnWytn0U1i+Py
-         738Q9DDYIDPpgI32/+0j077RF6TNKNeV6EPPBqyfkm18BUB2BCDdLPv9kJ7e3gDsmPz5
-         BBlA==
-X-Forwarded-Encrypted: i=1; AL+hErG7ES3Mn/LIXCqZUqFyDCN1SYrSN5uMyqqMkdfU8NXbUo2ePZ/pHy+5tNjehmffhdJ2Vjhcb6Nsup28paFJhF3t@lists.infradead.org
-X-Gm-Message-State: AB4q+uGC8awwbdNalcg2SMnYl6zCFyfCe95BMJwsug/F/YTdAHvbd10R
-	IUZjJxvYfOyWCh/7CaXbuKo011pdQsfe2h6AJbQZTzeepMnEKGblwIiMQ2dZrpDivqDjpYF9g9t
-	rfl71XSq0VnbkOgj1G1C3IoPrg7VPjBqI1Z3JJoFuL0Id8d8OhhaTr6Q=
-X-Gm-Gg: AZFdTZdR/0uwyq9s4H1MEovVMIz46YRgZ4JhcNz0KsDC6Q/ZJm7yR/BeSjx1H8iTEby
-	TXf4jTL7/quaDWKs7AYawv7+phQT6toeu0U4d0NBG6xglB3WO4Zqj9tISDQmNcYXWZtmETW3e2G
-	5XMGeZfS9N1jqriV3U2Sm2jJzl6kAhjavoWRAGaJyfAreIEEqyltFVUvuFL+cmPS+AZbOfNDyZS
-	SrpHkh2UCUEh2mcb8KmMshYt/FrzuSzkT8Fft1b0ekI3buelnNinY8zRSx0nX/BXKfI6hoYh/Py
-	jW2X+TrgpuVQAwm2vWoLhSStfN8AdIU6cKcrwYXDWsBmq7Pk9TkbZNt6cNSR+dZYlWoPpwN1On7
-	uZkvz9dUAQLtZP0w8tqg0TCMMXRVgzWjtG/wHbuenlzjdsoVSrBvcg3Z8
-X-Received: by 2002:a05:6a21:ed12:b0:41d:30b8:7261 with SMTP id
- adf61e73a8af0-429e9faba95mr3886880637.48.1797548818162; Thu, 17 Dec 2026
- 15:06:58 -0800 (PST)
+	id 1xeKZK-00000000htl-0Rw7;
+	Thu, 17 Dec 2026 23:07:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3E28B60D25;
+	Thu, 17 Dec 2026 23:07:25 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797548845;
+	b=T6fupeh5EcHYSWDiCM3eyWuhR5zI0GDqC3YkFML1Tn1ZOZC3ncEF5LXd1VMYbVUj4/4p
+	 ou3NW+V9HO9iTibI4wKssa+11hOje0VYgHO7rBKuCYQqdd/w8id0AhoMtWFqWXKxA/AaT
+	 wIk8vabMxU20GpdYbu+CE4XofQRbEJhve+xkrKDBFVy5uULhrPoPGithGkTK7K9dLrVCt
+	 iDN2UW3Fp+8j/Uq1IbTnnbhWOg+v6jIezGoG11CsGZBONcIAk7/ZUyRvIn4tM7G+fll0H
+	 M4UA1pOWU0zk1EVD9jo8YWM4CE1cTr0szVWE6cONLVP8pIaDiCUcN034Xg2LlXcnyCQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797548845;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lJCZZz65w1nGXMlJsLFy83o2A4E/DoWQRr2p23Gasas=;
+	b=D7M8KcUoj9jVafBKiI+0a0j251YW+ukMMs6ZgzyGBhK55GwQNxl4bbH70yhKR0CK/PPR
+	 ItPXz1mF933GgXcKn2eyFzujxw9N1oyFwg4JWqbLwVVz+L5M2LAVkvqNnb+I96xqImmmB
+	 IMdqLtkod6+Is6NSdfPxp8VTlBjL/TcUNGOjWqE+x1PT1udJyeO3tz5HCsd18PdqlpilN
+	 NUf0qmRmdTMYdd2o3tAXfoTRGADFa4tQo6H1OTbeHUr7xA6/ZQBHmD/opLtjlLt/PAhRp
+	 hON4WXcTZalEXZqk1HmYXvlmkp8g9IyUEloCXMe3G4TOh4HQPZA6F+Pm3lBpoTrdg4Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 589ED1F000D9;
+	Thu, 17 Dec 2026 23:07:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797548844;
+	bh=lJCZZz65w1nGXMlJsLFy83o2A4E/DoWQRr2p23Gasas=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nbYtrao6eHUTcUvDvgHAazvMXvmruvVdQwLjcMKlSsZvpkY9QatlDncysu3EokRV/
+	 FML0cD6ory4u4UjSgc678oddqNsKSrug53n/K/03LCsgK5kG0D/QdDunXkWQRbR+B6
+	 R6cFd2/hBwyFxbcDkYSBxM8ZbZ2S8NDFAErNYpqTxnAar6XCFGRwvVp78pMhdJ8cmZ
+	 IsbqGWyIR+1+vx/pqIgZjY/b/r0wfV5avN4Z9qLzKuAKATkUodZ+cBmmCLDMNoadtV
+	 x/gBjCJIMexo9JkBZPBZPeXil9+4RrgDOh2FacWzZIGOaA2Hw55CoJcA0X7X1XbOQy
+	 pnXarMZGKf1rw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A1F18412EB;
+	Thu, 17 Dec 2026 23:07:23 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Thu, 17 Dec 2026 18:07:21 -0500
+Subject: [PATCH mt76] wifi: mt76: mt7925: fail the hardware init when it
+ stops on a hung bus
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261117-mt8196-smmu-wrapper-v1-0-229f04d9f693@baylibre.com>
- <20261117-mt8196-smmu-wrapper-v1-2-229f04d9f693@baylibre.com>
- <87pkvlovl5.ffs@fw13> <CAFGrd9rpU+HN4V9jQ1ZM4yCJt-X_ewMWsOuvvPMqJcz7CCgjJA@mail.gmail.com>
-In-Reply-To: <CAFGrd9rpU+HN4V9jQ1ZM4yCJt-X_ewMWsOuvvPMqJcz7CCgjJA@mail.gmail.com>
-From: Alexandre Mergnat <amergnat@baylibre.com>
-Date: Fri, 18 Dec 2026 00:06:45 +0100
-X-Gm-Features: Aa3M54pbglg4CQmacRPwO59pC0VVFxedcHeULd7IXkM9c8qVj5iTfOfXWbvJgEM
-Message-ID: <CAFGrd9pirESruTpGeWVJE7f5_tEROtV5MM41N3mf4CzCPo2Exw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] irqchip: Add MediaTek SMMU wrapper driver
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Radu Rendec <radu@rendec.net>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_150703_262581_19674883 
-X-CRM114-Status: GOOD (  12.90  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-disp-38642e5c-v1-1-b15c52eff956@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvICNtS3+ytjDjHHLYCqNGwPx3
+ 9fNxzu428Akqxh01QZZ3mo6TwXcqQK+X6eboA6FgWoKjlzE3uOgtmCTgidpGUOkuuE0+sQeSrZ
+ kGfXzX57hucYAl8Paq38Ir78b7PsXgwuvO3oAAAA=
+X-Change-ID: 20261217-b4-disp-38642e5c-67203c8f48c4
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797548840; l=3826;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=d7SSKH0Lx31rUawnCPn1PldLobL13lvgstmqbHQzBSw=;
+ b=NX4geiTrblRAMxZnieiqkd4CVFRb6zpnvpo9e/n+HbQ1aBg0BjvWtFArYl6MqX/L2+65Dljje
+ JVjreXxiG+qAFIIXPtCiuz6B1gTtc+mCZ/24LVnTkCJ8EuUAWMm4Kv8
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,36 +113,100 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Thomas,
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-On Tue, Dec 15 2026 at 12:05, Alexandre Mergnat wrote:
->> How are interrupts in this domain masked?
->
-> They are not. The wrapper has no known mask or enable register: the
-> interrupt handler of the MediaTek downstream driver only uses the
-> status, ack and ack counter registers.
+Since commit 7e87dc3b2157 ("wifi: mt76: mt7925: stop init retries on
+hung bus"), mt7925_init_hardware() leaves its retry loop as soon as the
+bus is marked hung. The error is in ret, but the loop counter is below
+the retry count, so the function returns 0. mt7925_init_work() goes on
+with a device that it cannot reach. If the NIC capabilities have not
+been read yet, no band is set up and ieee80211_register_hw() fails with
+a WARNING from wiphy_register().
 
-I have to correct this. MediaTek has since confirmed that the wrapper
-has an interrupt disable register at offset 0x8c, with one bit per
-source: set to mask, clear to unmask, all sources unmasked at reset.
+Return the error whenever the loop ends with one. Only the USB code
+marks the bus hung for mt7925, so mt7925e behaves as before.
 
-I tested it on the board. A masked source is not latched: an occurrence
-that comes while it is masked is lost, it is not delivered at unmask.
-With the lazy disable of the core this is fine: the first occurrence
-after disable_irq() is acked, masked and marked pending, then replayed
-at enable_irq().
+Fixes: 7e87dc3b2157 ("wifi: mt76: mt7925: stop init retries on hung bus")
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Found by reading, then run on a software model of the MT7925U
+(raw_gadget on dummy_hcd) with KASAN and lockdep. The mt76 modules
+were built from the mt76 tree at 5b05cc15b1f4, with and without the
+patch, for a 7.4-rc5 kernel (wireless-next at cf8d283d5db6). The model
+stops answering register requests at a chosen point in the init, and
+answers again after a USB reset:
 
-v2 adds irq_mask() and irq_unmask() on top of this register and masks
-every source at probe.
+  before:  "marking bus hung", no "hardware init failed". The init
+           work goes on: "registering led", the WARNING in
+           wiphy_register() (net/wireless/core.c:1158; no band was
+           set up) and "register device failed". The queued USB reset
+           then runs, and the probe after it registers the device
+  after:   "marking bus hung", "hardware init failed", and nothing
+           more from the init work. The USB reset runs once, and the
+           probe after it registers the device. No WARNING, KASAN or
+           lockdep report
 
-Thanks,
-Alexandre
+Same result at both hang points: the first register read after the
+firmware start, and the NIC capability query. At the second one the
+model does not answer the query, and a register read in
+mt792x_init_reset() marks the bus hung. With no hang, the device comes
+up and scans with and without the patch.
+
+In this tree the bus is marked hung when a vendor request fails all
+its tries. A timeout is the case I ran.
+
+Not covered: a hang that starts inside mt7925_mac_init(), the last
+step on MT7925. It only reads and writes registers, and a hung bus
+turns those into no-ops. It returns 0, so mt7925_init_hardware()
+returns 0 too, and the device is registered until the USB reset
+unbinds it. I ran that on the mt76 tree at b46b0a6506b6, without the
+patch: the reset came 0.25 s after the hang, with no WARNING. By
+reading, MT7927 has the same gap one step later: the error from
+mt7925_mcu_set_dbdc() is ignored. A bus_hung check after the loop
+would make that gap smaller but not close it: the bus can hang
+right after the check.
+
+mt7921_init_hardware() has no such exit from its loop and does not
+have this fault.
+
+Not tested: real MT7925 hardware. For mt7925e the patch changes
+nothing. No code sets bus_hung there. Without bus_hung the loop ends
+with an error only when the retries run out, which is the old check.
+---
+ drivers/net/wireless/mediatek/mt76/mt7925/init.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/init.c b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
+index d4edee36a727..88d3eecd89a1 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
+@@ -154,7 +154,7 @@ static int mt7925_init_hardware(struct mt792x_dev *dev)
+ 		mt792x_init_reset(dev);
+ 	}
+ 
+-	if (i == MT792x_MCU_INIT_RETRY_COUNT) {
++	if (ret) {
+ 		dev_err(dev->mt76.dev, "hardware init failed\n");
+ 		return ret;
+ 	}
+
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261217-b4-disp-38642e5c-67203c8f48c4
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
+
 
