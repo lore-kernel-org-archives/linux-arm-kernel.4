@@ -2,168 +2,141 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25A2606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D56606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FBdi/AQd;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I0POC1vZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Pr/Pei8Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1/trilEh;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=enlenjRR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=D7/gMmyvmVYriJphpwkXGksUC02akC8zptR65WB0Ie8=; b=FBdi/AQd++YVBD
-	nd1uvi7fIF/BD5K1FSuLekRzH+30pD+OjVYEDdowcRMSEnK6CDI6uVYjRFpr8hDBNfzHwqOgxBlt0
-	KfURzDI08QxjalrHPK2cueqmjGOZDcmj48Ys8BfwwDyscchjO1zd19311ilYhcwjNq52tl++FRaSC
-	X4sE18Tosctig4Pbaqhazd0C1T2uRswijVnjB69QJn5rZ9cnHsVrsydg7MKORXRTMg/GIc0BarSHI
-	vaGS+yBXuUvx1LZanVRsytkKtACH0BEpLOMGQqHcAwbzCc/Cx9wwzEPsj9HRFGC/5TkZFTgLDXLgt
-	BZ7xCRSeG8isCju8333Q==;
+	List-Owner; bh=3jBtA1INmtJyZVCOWh+oWseN98wyufWcGnGNJerQcFE=; b=1/trilEh0nxA/n
+	3q7sG5PHSTWF27rOWogtkvU7DqQsMcmTyK6rtH2xPSbKmVrz0j6tAp/mpmW/u0OZ4r69ZmmB3AAVl
+	odC5+SuaO7HfhkoHqtBZVI3YxZNT2J0Pu8feiRDuRxOPRLKJ8vvSXcCqvaw3pxAhtbXz2+/EkLr0H
+	CuXYjGqutpuyKCA8ekCvdSR2FhIMwjrm3sGOAg5liKwSmAGYyFUn6b4ijEsBh0LruQkuQeRJii14s
+	BIEppDMNIHm83TGYO+prTUrHCSqYE8XOvGkIi9xQYSJB/bLcnHnnKLP0lNkkBOnWwSbwFwsTmYU31
+	ifBqKsrdlXPkQk4n7k5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCvd-0000000H97e-1wQi;
-	Thu, 17 Dec 2026 14:57:57 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xeCwE-0000000H9GE-2FJS;
+	Thu, 17 Dec 2026 14:58:34 +0000
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCva-0000000H96m-1dUK
+	id 1xeCvu-0000000H9B4-0cCM
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:57:55 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQeMR3463576
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:57:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	D7/gMmyvmVYriJphpwkXGksUC02akC8zptR65WB0Ie8=; b=I0POC1vZbIS0k984
-	ehTaNxQaoU2acWiMlFF+JbGllalAz8vu+NeYd1zCw5/YTvsiRqp5U3oQfWu5meOn
-	QJxbDG6wwEIsyly5lg94X9wI4F+B9xOY4FFaQh4AXisfFjx49rgRW7j8mcnoGiGh
-	HlgIW982mmclv02/jSxBip+SSj0Vq80jgm/AvJzD16x5deKS/sotxygEiUEfYvd1
-	stociBVUaYoCui/xUr5fR7L4ygeaekTqqG/DoMP/eftFXV9WTp+guh1MNMT/bMjA
-	vnZzNzJLqnwZpgC+Mfk+lyC8w3weuj90cmfDn18EI+vzh19YhAsnequaN1God2vp
-	FxYJ2g==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hgjn80-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:57:53 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-9a18a302385so36404241.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 06:57:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797519473; x=1798124273; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D7/gMmyvmVYriJphpwkXGksUC02akC8zptR65WB0Ie8=;
-        b=Pr/Pei8Z1orFKyTuV4PgNTe2t7DcZcpcfys24qrgGXqiLHjtjXcUPf78/QrP7kVRm2
-         lwzmqFQhI+OCHce65Fz2kkVKzE1icvukl6xivyjVpnJgiLt/ZUrirwxJKIQ/+A5yEv8u
-         8o21lErg22oK14j0pASZO09YJ2VCnSap0Vs27DbMJYqrCFoBoQlgOdsWuRQD5Uq500C1
-         qf/jNgAq1kMx1weN2dDzxB5CybirML0o19MBGHrLFVabjFSIONt2od17r8jyRNHYmw4i
-         7EZb2afy03KXoaA29wxjLwY21jRLOQiQeUzjuxz/tQ8KDx0OGmhEkBXPZ0MUNwXtptS2
-         N2Cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519473; x=1798124273;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D7/gMmyvmVYriJphpwkXGksUC02akC8zptR65WB0Ie8=;
-        b=XVULOFAnyWxpDES5SFqzPImbeOGLfy4K38MpVs3bSRjgHRT+K08Q6NKXbpplfcukfN
-         FhL12xNMT3RQgAb3SLWFw2qnNn/5hTR3ZaxFpQNWafAEMisbr0y8VoRZndThwYf3aO12
-         zRbuUwTCmcqtwFLtmVKkasbB/uZbSBoBrZ9bY+JFuQVT8I0fcNI2CcjLkILBzgkyz7I/
-         p0WMbhlwPZEQxB6LaRQGTxfstifCyB19IlGdLM5CvMizPw2lKMPBlwmj2mg9eCgIuC8B
-         lqnbyRi8fr2D4KQ1PSWYUVDlukl7WVZbo2CuSFGy6Vimti1Aixr3U4hdZX+b0yBsIrT+
-         fjFw==
-X-Forwarded-Encrypted: i=1; AL+hErHkCq3dGrLF8/z8zkqd0SUpEx66sn+4kjyBnNmLY3R0I0XpK6swDeVheQ7tjxsJd+oYHnNlmjLjR9GZF4p6mQrU@lists.infradead.org
-X-Gm-Message-State: AB4q+uFXxnLB0NeEh/YbV7xxTUjNc50/tuQ5LbeI4OcasJeLtQeltSbv
-	43hwtlFPmNcJSAjKoLzoPyx+8wy7fk6UHLKfuwxKBBSeSwVZnjTiqFr5sd4FEkCeTd/7I89N6vE
-	ZX/Fz5jOw4W/O1t/vodfjvzxErvm/1THjdP4wWhcix5A4QBomEOEK7qjnOg4CyBTuDOhiIRPHMb
-	zv/g==
-X-Gm-Gg: AZFdTZfxYdnp//vSP5hWzaljnMq/vke5O4g8iagsKe1+pMiNavYClHej2A/ZDlN5feM
-	E2qz0LkKPh17RvI5jmxaTKCrh27SySdbcGuKXKrFMqVaXm7ekP9Ujxd7brXZs/XIkxWOXP9aHHX
-	ZucoE9L26EPvsycYr3uNrwyKx8btxLbk381gswkmsvE+Dk+XqRXd/t1J4UczBRJZ44p1Ftj5Ul/
-	K7ADOGnxCjAo9dr+Pfsmj06ueNcI5on0jlKy99AwQoGG4Hu9+bBkXq+lZMIe1n9rSfCojOm3TbC
-	LJHMTgHWO2jbpJmW3H8Ruzgb+NhLjUP376AdF6BXl0cH4/AZp+JsdwpmcjOnyoLnKVzblryGYXT
-	4sSCpCaCInm+kjFr9S4LvcAYJIpTBm+t6Y5yQeWw23vO8Hoz3Q7pAY/61Q47v/jbo5/qNai7hL3
-	xoHOyYGg==
-X-Received: by 2002:a05:6102:8643:20b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7dd6c1c16bbmr713156137.3.1797519472564;
-        Thu, 17 Dec 2026 06:57:52 -0800 (PST)
-X-Received: by 2002:a05:6102:8643:20b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7dd6c1c16bbmr713126137.3.1797519472025;
-        Thu, 17 Dec 2026 06:57:52 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b286d2sm2923749a12.17.2026.12.17.06.57.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 06:57:51 -0800 (PST)
-Message-ID: <eed1da5e-a790-4448-89d0-ff64831c0d81@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 15:57:47 +0100
+	Thu, 17 Dec 2026 14:58:26 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=I/MTJ47+CXsbbAlyLwdfOB2B2SVZKJN9RZHpEraHMvn/ER1Q0vzTFv3mmM2X7pbKkycoD2erQ3DrdTm1wlvkoTQElquwLmWS2shCVECiF/WBCe8I+Ckif0+N5ayH8ZCaxjDg0F4KQNBp66naFj7dvxFQYvJtpJnd78TIP58ang1bEIz6yVr5mGG9TMywz9Zu6HvIRRQDpFWSSyM+3ux2lWpHT7u+j8iA7dxBTIf6phoEr9wGxhQ22LiQ8OUo/kD+o2xHLstKHYF1agXXRiLLSxa58KrJ29FEbf8ve9CTmKlVugdErouuG2E74236aBKzYEY+9wYe7PCbvtVs0caFVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3jBtA1INmtJyZVCOWh+oWseN98wyufWcGnGNJerQcFE=;
+ b=GrMTRKK4x+YWlR7yX5KUi14SU33MXaR1oJGDyPnYqR+xGy0g0zrnL2uSGPvEZDlxlT6ABJk6l/jCab8V+b6s7PshhaYwzrYa/R/7ghnrIA436+3TF43V+7NHPoF9BHEtyQlbr6ooHiMWOQ9bUOpf8wQ+Jm630TRV3dpWT9vnKj14FEdfkXd9teFjh85sFirln+yNc458DRBvY4VsTkqlWtAKlSRTd3Owdc6N3GfyXohDi4rKMLs5kD9Rmkwwn2ilMlvXmvtMx3QEvG9h+k0fuvRR92XtvPLLv8g1S+Z9z+EruDAErPeTrnwb2sp0T7D+xL9rFwNvh8vt8MjBjrChCg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3jBtA1INmtJyZVCOWh+oWseN98wyufWcGnGNJerQcFE=;
+ b=enlenjRRq2riC8/rCWuYKxRvbo6W69HIb2xIf2wMbHghucHjbNaX2Tcd6Kmdd56r613x6/c2vnrAkx5tb7pMBDfXAl37SB+HvQYcsuYMCUTICiTBjOKTwlbvABD6mkHG3+59hTp02mbOMD51CSPcw0v5r6SqDs8aVejxhWMAktHWHgBKdx6SQa1qVkXvhqnMHomixRGWLBxdM7FYpNT19aHGuthHOqzBZ0ymUUmiSoToNdBi1nxav1eSqhZ8SRT9t9xrTZ9ErznfdluwTKwrsWvNyWxRxmiqVpkBrH+zv12JjQFc9QvLzkS4gSyC0N8stnnVGX++/lZQ0odriOX3tg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by PA2PR04MB10422.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 14:58:07 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
+ 14:58:07 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Peng Fan <peng.fan@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Michael Trimarchi <michael@amarulasolutions.com>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	LnxRevLi@nxp.com,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH v2 1/2] pmdomain: imx8mp-blk-ctrl: Put regmap in cache-only mode while powered off
+Date: Thu, 17 Dec 2026 16:57:53 +0200
+Message-ID: <20261217145754.2601603-2-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217145754.2601603-1-stefan.ghetu@nxp.com>
+References: <20261217145754.2601603-1-stefan.ghetu@nxp.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AS4P191CA0007.EURP191.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5d5::7) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
- sc7180-trogdor.fitconfig FIT config file
-To: Michal Simek <michal.simek@amd.com>, Doug Anderson <dianders@chromium.org>
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org,
-        Julius Werner <jwerner@chromium.org>,
-        =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
-        linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>,
-        Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org,
-        Tudor Ambarus <tudor.ambarus@linaro.org>,
-        Chen-Yu Tsai <wenst@chromium.org>, Will Deacon <will@kernel.org>,
-        Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org,
-        Saravana Kannan <saravanak@kernel.org>,
-        Brian Norris <briannorris@chromium.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        cros-qcom-dts-watchers@chromium.org
-References: <20261113210918.356261-1-dianders@chromium.org>
- <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid>
- <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
- <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
- <716a7ff2-b4cb-4d5e-b23c-7417d66cfdc5@oss.qualcomm.com>
- <CAD=FV=WuirD+ADZW+jhvYRdif4_FfEFDctgYRmEGXxCCowNwUw@mail.gmail.com>
- <e1cfd37c-5f51-4292-b05b-008828909610@amd.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <e1cfd37c-5f51-4292-b05b-008828909610@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: ukVmLPvGlwFdZz6gnT04vJnXWstPjgF-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1OSBTYWx0ZWRfX90OKZcOVEKsG
- EfndN1yheczWh9jtKAffo04o/PqdzUVmbyKoUPBOHV6ES9M9Z1s461cqESprKXmKauYx8hjfYcr
- VwtTeTDhiJdUcqo9W8jLEfbpXf4UABGTTZrkQtoDGRRf6dUUydkWi7IV6YitE8RPDDg0cSC2x2A
- b2eLf8vxfZXdmikzsgl0bQJse8v0aUViudy14kmVWyL/Yl4O9RDEd813iHUaV3Iwsub0TGwCekx
- yFsmud1h658FhpadAoIJA7zsrGZvy/+m4ldfUT9+xwwSi2ESr7vzhnA19iw6aaMCUVrsh+VUZyX
- CdBvP9IqQ40BMJUmOqK4hz/4/S+BvSE5GshHM2DO3k7ZWSdQViCUOaZIgAf4QNzePl5a4yz9kXQ
- 1SbM1Es2fU5ssSTdCImm/LGxg7+O7/ZDyDoedQgGlfGAweBPob9R1A6XDQksPuvl3UT1Sv7rpN1
- LVjDWMj0NSZLu3+YraQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1OSBTYWx0ZWRfX64MIyvaUExZk
- dzxymU/8bB8TSPwtjGda8sseWin2zCVfo2ueF+LA/YslRlh9+wC+9toI6ciVhs6U+QlQ2nUvYeF
- CLK7BzsShpuMu4P1CCdyf7YCc+L3s/E=
-X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b23f871 cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=cm27Pg_UAAAA:8 a=66ue7kCFh25jMv87FVwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-ORIG-GUID: ukVmLPvGlwFdZz6gnT04vJnXWstPjgF-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 priorityscore=1501 clxscore=1015 phishscore=0
- spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170059
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|PA2PR04MB10422:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5f86b7cc-fbbf-4a5c-9bbd-af3968c0317b
+request-id: 6e89d847-09e3-46f2-9f29-08df5c4e28f5
+X-MS-Office365-Filtering-Correlation-Id: 6e89d847-09e3-46f2-9f29-08df5c4e28f5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|7416014|56012099006|11063799006|18002099003|22082099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: QRUNbQQEiEqora6pSqr3XcFaAfB01KH5Sbl4zh0W3wqwEtaeMYnm3eR15vt+0Dy0hsAJMmC+QPvSirZK6Sxau7h/wLVjnXzMLVx2owKND9891H3OuaApFmzI9/KYrup1fnaWXU9/yUCJfgCkyQoiCIefuXEG5gujS3tIRD/1vsyVU6kCzeG0FsLTgDSxBgu4iEF95iwHZnvSWHHQ9HSyjLfq5UpacqghEPZl0/wYedUXBVHA4wNWu0ArJjARxzbfNLT1xcQoCQA5FG/f764aeAsSWIxb4G0AbAaXMKWbdwQ0IsHisMT4p9bmLNLAtbD/b5zQ8tPysC6L7ERq5c9bV/1Vj1fkoiALoNcc45DY/zBnfDZcEYSBhzZAf5aUdvhCxK+p/cd6P84n216jb1K7ZelIG3sWmPezeRFspwpEiXOZTna0wc87RYuN2Z1jC+HwoSeyXS3bZVb6yxmC9n2OsJ4jd/rRMyEgvdNMpA5A9iXyPSwSY7W8KI7HhlwlUSBztHMKtP0FHSZsRaS/kmV53W1fgTbURrrpvTDHsWbzo2M+t5JuVQnVLlWjh74LpXt/3q9qzpOC0uvivMbqCdhEsYiRlm1guGoK6w4YjGMVXzeRCFjx5YJ0j5hqqUHX4prg
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(11063799006)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?LkDoPojo2eAmL5wU7gnpX3Hrh2GnejyKkTkmZimQMR6BKyO0QQ+Dq2IP1xI1?=
+ =?us-ascii?Q?ZENEwEjVUKojdRhwY9loWeKP44R8A3sOj0EkYqg2iexGg64AGDNbSE9vwMnR?=
+ =?us-ascii?Q?nErvK8atJaz7xAFTrNMszj3hk8TUtxwPHQNBF+7k3iMGuk54UI5Olu5nodx5?=
+ =?us-ascii?Q?yQlR9hqfY9EmtRFF/4VtP1tYYQziog0jvB9qg93C1PCfRC/F4dZtIH7ieNQr?=
+ =?us-ascii?Q?5NVu54xeUmnMkVzZYOaPdxCjd4ifdAmcUhIS00PuLTfHKLugSNAN3nXNQR+V?=
+ =?us-ascii?Q?rKNd1nyKaKvh7N/HXrST1tI32CWZftEiLcweos9WgOeMOFI2SYn/SEOUZQyW?=
+ =?us-ascii?Q?S6XB89hFcuu3eAEmIphaqJS3NEmMxvGZMsIf9kPGHwD5iPXRoo5LzZglhBlA?=
+ =?us-ascii?Q?G9iSpcTNhH82Hu/BsrDkWTZWQ4LVKPQn7ONpKjYjR9g8s5nTMzajIjCv1IRU?=
+ =?us-ascii?Q?zk9K2ZNJxtH4Gnjifb79ZLyLOQAsSQAJCIw18MneuDjMvgl3PXywzcaRl4bK?=
+ =?us-ascii?Q?/GEG4Fu4XymYj7xETSjQ3M8rfrB54waLc0UgoJBkgDdDJW9fI+SM1n/9IDB/?=
+ =?us-ascii?Q?8rH80ArbIkb0lxwlWkZi7937X/X7ajVRPojHd0BpIfiememDKvKR+hANQd0x?=
+ =?us-ascii?Q?HtC/PGM6s2AFPzUj48YVX/6V5CoHO9v0jRHhMuNnndq9DcQW7jLYiD0fXoyd?=
+ =?us-ascii?Q?kG+v1C5Dsd9WtFD6JUlXApVfz+/gW0jP+rxBDZji//GUZ1izopRDQnzoT0BU?=
+ =?us-ascii?Q?v2ehuLy7AeVlCCJtfjoBDhtMjFShgVxRzNd1xKqo0XiGLt1XbwhC0rnAtwf7?=
+ =?us-ascii?Q?aaj6vSS43h9L3AY1AZjjc+af+AZOWhrML3LZqKVfMGpgyItJZmOxWieNhSH6?=
+ =?us-ascii?Q?y5k1MwV0cfUI/TOh0NkXJJFR+yt+X3tbmyjjNPlWBhS2qZ2PYszCv+d73M71?=
+ =?us-ascii?Q?xoCvonSS7pBbEkU69S4ymbpVqvkl4GOIZvOfatAWl2yVJoI4riwCfhkDy8i/?=
+ =?us-ascii?Q?xybyWoZEGKY6JGhWiByDDsU5aAEAoI6NMIkKXfVw2dL3+sB0MQS0ww02joSH?=
+ =?us-ascii?Q?iud8FgzwNvOfgjAdbukUwvWwMv/PEjZNAfDrrBvuSL5sEslBGuJE8gE9U66P?=
+ =?us-ascii?Q?mbrVhRtSefZkiRDerVF0/hsORqQWmEvexhCtjcwTjgozDeI8U1obylWvNKt1?=
+ =?us-ascii?Q?z1uI8CeuypO7dnsW2sB1MH/VJxj3H0XaNpaWwZmvQkx5luKw8CFuXfAHz0R8?=
+ =?us-ascii?Q?PO16s8N6duB/qHuyYMXBxRq/e88ZQyKcnzM2EzlGAIjKvLdz0GViUmWVZJcj?=
+ =?us-ascii?Q?rV7tyybpH9jYKXZCcjJC6F5gGhskUKpv3Fdbk5W1eMT3z5euejLG224JjYeJ?=
+ =?us-ascii?Q?Y0wWy79fUbXe4QcaAplXS5gZXLzIWIPv1wHfoaoeaBRRfjViccKPR4YVKL84?=
+ =?us-ascii?Q?b871i1pd37Xc34mwY/RkVAxYwjkyqqEJUdFPTIdrhk3F4+J0R3hRjqnhkfaq?=
+ =?us-ascii?Q?G4GCIQXgupoLJ/mx+YKCyHkOP38xnu12dV//sNIEDVwNQ7taVY8C03ThB+8F?=
+ =?us-ascii?Q?wFwWp3lc9Yz+Sx5jWylFDXFtxrRJiZByMO/6uPg+/0C2qScYKs/Xh6uKGwIr?=
+ =?us-ascii?Q?MNd9X4X/DbNQSa+ottPjtMIgqCjBvpmNHlmRDeOP+peU4+4m9BWgd4Fna+vT?=
+ =?us-ascii?Q?Utakq9+jO+LU4pqE68wl7X8wDJ8Y46AtXGM9yzrDyTycYD6N?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e89d847-09e3-46f2-9f29-08df5c4e28f5
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 14:58:07.5845
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UxBxH8vBryU1M+FQMqrZe48Oy9QHFhPt0rbkkVZ5bIb5G2Q1wNZiiW/3Y08JnvFT/NK+qWG2HlZgBLr4vWa2Sw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR04MB10422
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_065754_546376_94F44655 
-X-CRM114-Status: GOOD (  17.10  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261217_065814_390636_2304A3DD 
+X-CRM114-Status: GOOD (  26.76  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -174,73 +147,185 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 3:55 PM, Michal Simek wrote:
-> 
-> 
-> On 12/14/26 20:34, Doug Anderson wrote:
->> Hi,
->>
->> On Mon, Dec 14, 2026 at 3:13 AM Konrad Dybcio
->> <konrad.dybcio@oss.qualcomm.com> wrote:
->>>
->>> On 11/30/26 11:48 PM, Doug Anderson wrote:
->>>> Konrad,
->>>>
->>>> On Fri, Nov 27, 2026 at 4:13 AM Konrad Dybcio
->>>> <konrad.dybcio@oss.qualcomm.com> wrote:
->>>>>
->>>>> On 11/13/26 10:09 PM, Douglas Anderson wrote:
->>>>>> Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
->>>>>> SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
->>>>>> FIT image to be built with:
->>>>>>
->>>>>>    make \
->>>>>>      FIT_CONFIG=qcom/sc7180-trogdor.fitconfig \
->>>>>>      FIT_COMPRESSION=lz4 \
->>>>>>      FIT_FACTOR_DTBS=1 \
->>>>>>      image.fit
->>>>>>
->>>>>> Having an in-tree `.fitconfig` configuration file for Trogdor produces a
->>>>>> FIT image matching what downstream ChromeOS build scripts
->>>>>> programmatically generate, makes it easy to use `fdtfactor` on the
->>>>>> Trogdor kernel image, serves as a template for future Chromebooks (which
->>>>>> could encode board/SKU matching metadata in configuration match subnodes
->>>>>> rather than combinatorial `compatible` strings), and helps community
->>>>>> users building upstream kernels for `sc7180-trogdor` devices.
->>>>>>
->>>>>> Signed-off-by: Douglas Anderson <dianders@chromium.org>
->>>>>> ---
->>>>>
->>>>> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->>>>
->>>> Thanks for the Ack! One thing I just realized is that I messed up and
->>>> totally disregarded Michal's feedback from v1 [1], where he said:
->>>>
->>>>> I would consider in this case to put it to any folder. There are a lot of
->>>>> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMHO better
->>>>> structure.
->>>>
->>>> I don't have a strong opinion either way. Do you? If I put it in a
->>>> sub-folder, do you have an opinion of what you'd like it called?
->>>
->>> I'm not quite sure what's the subfolder supposed to do here - just
->>> hold the ITS file?
->>
->> I think so? Maybe Michal would want to clarify?
-> 
-> Yes. Just its files. But up2you.
+From: Daniel Baluta <daniel.baluta@nxp.com>
 
-In that case I think it's fine to leave it in qcom/ itself. If some
-day we face the problem of them becoming too numerous, we'll just
-move them.
+The blk-ctrl registers are only accessible while the bus power domain is
+on. Accessing them while the domain is off, e.g. through regmap debugfs,
+can hang the SoC.
 
-Konrad
+Put the regmap in cache-only mode while the bus domain is off, so that
+stray reads fail with -EBUSY instead. Leave cache-only mode on
+GENPD_NOTIFY_ON and GENPD_NOTIFY_PRE_OFF before the per-SoC notifier
+runs, as the bus domain is on at both points, and enter it again once
+the GENPD_NOTIFY_PRE_OFF handling is done.
+
+The regmap starts out in cache-only mode at probe. The bus domain may
+already be on at that point, in which case no GENPD_NOTIFY_ON is
+delivered, so resume it right after registering the notifier and keep
+it on until the probe is done. This happens before the power domain
+provider is added, so a consumer never powers on a domain while the
+regmap is still in cache-only mode. On a probe failure, power down the
+bus domain synchronously while its notifier is still registered.
+
+Put the regmap back in cache-only mode when the notifier is removed, on
+probe failure and on remove, as its state is no longer tracked then.
+
+Fixes: 556f5cf9568a ("soc: imx: add i.MX8MP HSIO blk-ctrl")
+Cc: stable@vger.kernel.org
+Suggested-by: Mark Brown <broonie@kernel.org>
+Link: https://lore.kernel.org/all/20220620134758.1286480-1-aisheng.dong@nxp.com/
+Signed-off-by: Daniel Baluta <daniel.baluta@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+Changes in v2:
+- Also leave cache-only mode on GENPD_NOTIFY_PRE_OFF, so a power-off
+  racing with the probe does not drop the HSIO handshake writes
+- Keep the bus domain on until the end of the probe, and power it down
+  with pm_runtime_put_sync() on failure, while the notifier is still
+  registered
+- Put the regmap back in cache-only mode on probe failure and on remove
+
+ drivers/pmdomain/imx/imx8mp-blk-ctrl.c | 67 +++++++++++++++++++++++---
+ 1 file changed, 61 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
+index e967ae7eda309..15bb3737865fa 100644
+--- a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
++++ b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
+@@ -42,6 +42,7 @@ struct imx8mp_blk_ctrl {
+ 	struct regmap *regmap;
+ 	struct imx8mp_blk_ctrl_domain *domains;
+ 	struct genpd_onecell_data onecell_data;
++	notifier_fn_t power_notifier_fn;
+ 	void (*power_off) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
+ 	void (*power_on) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
+ };
+@@ -608,6 +609,30 @@ static int imx8mp_blk_ctrl_gpc_notifier(struct notifier_block *nb,
+ 
+ static struct lock_class_key blk_ctrl_genpd_lock_class;
+ 
++/*
++ * The blk-ctrl registers are only accessible while the bus power domain is
++ * on. Keep the regmap in cache-only mode while the bus domain is off, so
++ * that stray accesses fail with -EBUSY instead of hanging the SoC.
++ */
++static int imx8mp_blk_ctrl_bus_notifier(struct notifier_block *nb,
++					unsigned long action, void *data)
++{
++	struct imx8mp_blk_ctrl *bc = container_of(nb, struct imx8mp_blk_ctrl,
++						 power_nb);
++	int ret;
++
++	/* The bus is on for both, even if GENPD_NOTIFY_ON was missed */
++	if (action == GENPD_NOTIFY_ON || action == GENPD_NOTIFY_PRE_OFF)
++		regcache_cache_only(bc->regmap, false);
++
++	ret = bc->power_notifier_fn(nb, action, data);
++
++	if (action == GENPD_NOTIFY_PRE_OFF && ret != NOTIFY_BAD)
++		regcache_cache_only(bc->regmap, true);
++
++	return ret;
++}
++
+ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ {
+ 	const struct imx8mp_blk_ctrl_data *bc_data;
+@@ -641,6 +666,9 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(bc->regmap),
+ 				     "failed to init regmap\n");
+ 
++	/* The bus domain state is unknown here, assume it is off */
++	regcache_cache_only(bc->regmap, true);
++
+ 	bc->domains = devm_kzalloc_objs(dev, struct imx8mp_blk_ctrl_domain,
+ 					num_domains);
+ 	if (!bc->domains)
+@@ -670,6 +698,7 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 
+ 	bc->power_off = bc_data->power_off;
+ 	bc->power_on = bc_data->power_on;
++	bc->power_notifier_fn = bc_data->power_notifier_fn;
+ 
+ 	for (i = 0; i < num_domains; i++) {
+ 		const struct imx8mp_blk_ctrl_domain_data *data = &bc_data->domains[i];
+@@ -768,17 +797,34 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 		bc->onecell_data.domains[i] = &domain->genpd;
+ 	}
+ 
+-	ret = of_genpd_add_provider_onecell(dev->of_node, &bc->onecell_data);
++	/*
++	 * Register the bus notifier before the domains become reachable by
++	 * consumers, so that the regmap cache-only state always tracks the
++	 * bus domain state when a blk-ctrl domain is powered on.
++	 */
++	bc->power_nb.notifier_call = imx8mp_blk_ctrl_bus_notifier;
++	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
+ 	if (ret) {
+-		dev_err_probe(dev, ret, "failed to add power domain provider\n");
++		dev_err_probe(dev, ret, "failed to add power notifier\n");
+ 		goto cleanup_pds;
+ 	}
+ 
+-	bc->power_nb.notifier_call = bc_data->power_notifier_fn;
+-	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
++	/*
++	 * The bus domain may already be on, in which case no GENPD_NOTIFY_ON
++	 * is delivered. Keep it on for the rest of the probe and bring the
++	 * regmap out of cache-only mode in that case.
++	 */
++	ret = pm_runtime_resume_and_get(bc->bus_power_dev);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "failed to power up bus domain\n");
++		goto cleanup_bus_notifier;
++	}
++	regcache_cache_only(bc->regmap, false);
++
++	ret = of_genpd_add_provider_onecell(dev->of_node, &bc->onecell_data);
+ 	if (ret) {
+-		dev_err_probe(dev, ret, "failed to add power notifier\n");
+-		goto cleanup_provider;
++		dev_err_probe(dev, ret, "failed to add power domain provider\n");
++		goto cleanup_bus_pm;
+ 	}
+ 
+ 	if (bc_data->probe) {
+@@ -789,10 +835,18 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 
+ 	dev_set_drvdata(dev, bc);
+ 
++	pm_runtime_put(bc->bus_power_dev);
++
+ 	return 0;
+ 
+ cleanup_provider:
+ 	of_genpd_del_provider(dev->of_node);
++cleanup_bus_pm:
++	/* Sync, to power down the bus domain before its notifier is removed */
++	pm_runtime_put_sync(bc->bus_power_dev);
++cleanup_bus_notifier:
++	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
++	regcache_cache_only(bc->regmap, true);
+ cleanup_pds:
+ 	for (i--; i >= 0; i--) {
+ 		pm_genpd_remove(&bc->domains[i].genpd);
+@@ -824,6 +878,7 @@ static void imx8mp_blk_ctrl_remove(struct platform_device *pdev)
+ 	}
+ 
+ 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
++	regcache_cache_only(bc->regmap, true);
+ 
+ 	device_link_remove(&pdev->dev, bc->bus_power_dev);
+ 	dev_pm_domain_detach(bc->bus_power_dev, true);
+-- 
+2.53.0
+
 
