@@ -2,75 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C10860A2636
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 07:21:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EC3606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 07:21:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wNfYvDjh;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=o1EfQDW6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y+xOH7iI;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=LjqdBzIo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=o4uq8vWQKJHSsURgpFDKFwnn5ujfHnltqd4/H3aAcic=; b=wNfYvDjhfjGjA3hvF3k1ywNRbE
-	7MBuw93aydlnqav8GgOL2ZItcxKL7ZNFLVySB24/OcpLe4m0OKuRDUxAXlzj4LdiIqxoBO1PbS87I
-	LJLYpgJjpGlyIw6vj9/XbtbIt7MTxQXQaALXILXMG/eGj31H3jVfg0iP/WBCdSyqE1uV6twq4VGVS
-	5SviwxVeeyEfdrT15T0hPD8TOSbBuaB2d9bfXD4RUBV7kLUyKHuFy5hTFfsTq+oPpfKGhzwV1G4Pi
-	qF8T4dcvlBFH8Lsrlc0fZouXeUgoeG1PFz+MfmCM6RX4O8V4zAb4Jb1oV9qsCUPucE0TUAYfon19X
-	EawmaD2A==;
+	bh=c1TrK9ZgmJ8ByCpUgfF9ENf58U2DfVg8AT8EkmQD4XY=; b=Y+xOH7iI9s6l33vdjQf2o7xjms
+	FhjcW2SSXAVuV2ojMecyRQEUECmSkE3hme8EbBqt3W1j+EEx6m+4uiWq52r89K/+zbdAB7WyPnEQ3
+	KmvrlZlbRJJ1+f+R48+b8a+pSVXn3Y7btWcX78vc9qGj553jW7iGIT2Ql/EQWJTqn9N7RDh3I51vm
+	v7qbKa3t+6XCvFAV9L8wIvqcEnhKABALbZ18L1+v7tuVFkbnxW+qAcY8kncDOiCkRUdtDat2Yp9wf
+	zWZDwVbYWDCfps5H52Rm19NCI7hFN95zV8TJKEWahFkKw4opa4kPtNSsaomacCQQXMRlJTKSGKti2
+	KBqtMoug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5nz-0000000Fw6V-3zc5;
-	Thu, 17 Dec 2026 07:21:36 +0000
-Received: from mail-westus3azon11010064.outbound.protection.outlook.com ([52.101.201.64] helo=PH7PR06CU001.outbound.protection.outlook.com)
+	id 1xe5oC-0000000FwBi-1KcO;
+	Thu, 17 Dec 2026 07:21:48 +0000
+Received: from mail-westcentralusazon11013000.outbound.protection.outlook.com ([40.93.201.0] helo=CY3PR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5nv-0000000Fw5h-2wfF
+	id 1xe5o1-0000000Fw7A-3bs4
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 07:21:33 +0000
+	Thu, 17 Dec 2026 07:21:40 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=C5dntUapkaFtJL+ECNjLOBLoJtfRqnehQyKwOo8Sh+r0ZB+A604UmrTff0FbPeviqK0Gppo0xxGi0ec0DkL2Da9VkVupSDGksCrXuGbZH1gra4F5sTTEkJCaVHfKGqdtOFxV9yVv9/dZS82RiS5ZIHsrxtTJrQnnhD3URPCG2/ItAfhSDBMc+koxovf035CY6dYIsXjkFjYuMkbiNOE43Jetbc9kLiMMjtEVoV904wcgNdSn+OKG8veVZxxTcJ6HogObvpN/R48Xijzfz1sxPEuhfgcUfFnGkkPI5pHzqHJSLn6qt32Ah4upNVBpMQc3Tk3Gbe6F57HiYliCtRxU1w==
+ b=iZe8EP35epDrFidrFNa2FCeKu0pymY0McPhaZV/re30rfZmqV4ytMYbaq7u6N/p+3q0Bs/OARv0GlBiqzdVC4TK7axt31H5gnfPKBkUr9+V3bO9NRI9EliGcQ5gYJqGrsesrX6qLOib027RLGPRw+6pokz3yix7inp3osdkkP5ey9JiV8dHnf4K542vYXB71ik7h2CxyVERzW4rEdohFZz3hFQ9BQqCMNnSHa8QYiK3/YqpMJnNchUNRDzkdxcI87s2SNd2q2mjbdBlAVnYyTcmmVRwiUStCvmDv6EdjdxUA6JmICwSTLVXkJ3GN0TxG0Y1kEkxWQWBruNeXzxsJoA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=o4uq8vWQKJHSsURgpFDKFwnn5ujfHnltqd4/H3aAcic=;
- b=Yc/Y9SCXkuTX9ptnYTjK46NwUxt8ZetMchcuE0FBcVBVidqq+cwnIXmmSOO4BrCi1pXvd6/GnfhJQ0eq6Gh17n1w/o4tHyMUhtUiMUkaFbfEKS6VXI2TyZihe8ArpPss8IpMCgvWuW1XRSPcpeHZ/cp1OCcWvwBob5ugDFXl5O8igS0AZgvsIRMkZW+uNj5fFPUzrhwNadBj26QICSLazDqRdt8zRvVu+rZMo4SdMAwB30X6DJYO4TBXkOH7zVPqokpFIiv+nJCrzadZ7U/1PW4LpUEb4a7QNJQBV3MLpjdTiUGcINkSkeKYiB8jgFc50OtbpyCH22wwHOp0o1BOeQ==
+ bh=c1TrK9ZgmJ8ByCpUgfF9ENf58U2DfVg8AT8EkmQD4XY=;
+ b=BARABGaTe9lm1tyVDiSiVoU3cCn5oXlefolE+FJw278McywL76vcze7H7llS3xjQE42c5P8MhLEOlkXTjaiMCDuaIm92rUv8QUa0canRc0+lCt0FD4bKGrcDLhvdJ2pbJnd8HOcAAKasQiiPvdTbNUH5RMIiZzV22yDxJ2H1mQtRlDMDrNPuG0qgMCoHlpjIhwt14G6DnYVFn2J5KovW/75tHDHnEYIBiagwLqpcDjEP4j7SDUCt1WU++kio/sJ2y53ghGQY5T2dogUyx8SZ4DaoHivWuSNyD3+IZTOSDKTkmg6rEX+oWavczult800Y+kaPhi6ol5s4+wYt65gVQQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=o4uq8vWQKJHSsURgpFDKFwnn5ujfHnltqd4/H3aAcic=;
- b=o1EfQDW6IQMODWryPHL57uzezVH/2oEZRAc2U+aS+rf94qj8OkMTT9R15LppyTFuG7RaSYtkYhbtXJ0v+Oc/9stj86vH4bKXzi96ohUKlistWO7cXoQOLxtsKVRrdt3VaP1dZ4q9eve18wbOyKLtL4gJPUrnUDM5rclpFIb9PTQ=
-Received: from MW4PR03CA0287.namprd03.prod.outlook.com (2603:10b6:303:b5::22)
- by CY8PR12MB7313.namprd12.prod.outlook.com (2603:10b6:930:53::17) with
+ bh=c1TrK9ZgmJ8ByCpUgfF9ENf58U2DfVg8AT8EkmQD4XY=;
+ b=LjqdBzIo5ZhuqSxibjcC3eLqEGz15nwE+Xb2Prpfu7+6iswgPgSwvLLO7xQ+YYsQP5+a3nvIi40N2g05pP4/g+rnod2lqTrSP2qTI4zyvVfwEEDwajs7BQz3NYdCwkMLAmoIssmq/G1Cd/cLCADHAJZIf9dy0q70pbxqPNazaQU=
+Received: from DM6PR04CA0009.namprd04.prod.outlook.com (2603:10b6:5:334::14)
+ by IA1PR12MB6625.namprd12.prod.outlook.com (2603:10b6:208:3a3::22) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
- 2026 07:21:21 +0000
-Received: from MWH0EPF000D8952.namprd05.prod.outlook.com
- (2603:10b6:303:b5:cafe::6b) by MW4PR03CA0287.outlook.office365.com
- (2603:10b6:303:b5::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 07:21:30 +0000
+Received: from CH7PEPF00000017.namprd21.prod.outlook.com
+ (2603:10b6:5:334:cafe::64) by DM6PR04CA0009.outlook.office365.com
+ (2603:10b6:5:334::14) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 07:21:21 +0000
+ 17 Dec 2026 07:21:30 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- MWH0EPF000D8952.mail.protection.outlook.com (10.167.249.218) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CH7PEPF00000017.mail.protection.outlook.com (10.167.244.166) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 07:21:20 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 07:21:29 +0000
+Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 01:21:19 -0600
+ 2026 01:21:29 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
+ (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
+ 2026 23:21:28 -0800
 Received: from xhdsuragupt40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 17 Dec 2026 01:21:15 -0600
+ Transport; Thu, 17 Dec 2026 01:21:24 -0600
 From: Suraj Gupta <suraj.gupta2@amd.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -82,38 +86,40 @@ CC: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, Michal Simek
 	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<git@amd.com>
-Subject: [PATCH net-next v6 0/5] net: xilinx: axienet: Add 10G/25G (XXV) ethernet support
-Date: Thu, 17 Dec 2026 12:51:09 +0530
-Message-ID: <20261217072114.3620317-1-suraj.gupta2@amd.com>
+Subject: [PATCH net-next v6 2/5] dt-bindings: net: xlnx,xxv-ethernet: Add Xilinx XXV 10G/25G Ethernet
+Date: Thu, 17 Dec 2026 12:51:11 +0530
+Message-ID: <20261217072114.3620317-3-suraj.gupta2@amd.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261217072114.3620317-1-suraj.gupta2@amd.com>
+References: <20261217072114.3620317-1-suraj.gupta2@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000D8952:EE_|CY8PR12MB7313:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9dbb4d71-20d9-42c5-861c-08df5c0e596b
+X-MS-TrafficTypeDiagnostic: CH7PEPF00000017:EE_|IA1PR12MB6625:EE_
+X-MS-Office365-Filtering-Correlation-Id: 829240e2-4e11-43c3-c199-08df5c0e5eba
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|7416014|376014|56012099006|11063799006|261009223027099003|3023799007|13003099007|18002099003|261026140227099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261028144727099003|261021123027099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 2/LnxA2VkufHTAp0RnXflOn5UQUpFrG14Rjngp3W2gXQ82/DJLgzcMGDFXgB6plKMDDZCRwdQDRJIgBuWfnNrKAO3nNLgUjIHk0NkKunP/XnMVQfpxoDB0wf7U5tty027IJtZDu++lb9qf/wf4mnYzlXV2fquiSfU85GuaVJ7Fp+XgSZjjAsO5lq2JJK/ZFjP9XRdxV+C0hTNZXHBf8Tx2wT9Ghfe76jywHfB55rlsI+v0SOSIbXs368RnY7IhKHsOr2zAbWTPyaCN8b/RzYP2KWqQVc21qMI5waRtrO5TpTVBt3Ly95WJ9cdYW4PjbNNY5Hlb/WLFznt3hWUVNEUjTr47Mrb5JncaNPDGiSes1mIAUuB7WLs305D5xf3SYI/LdNMjZEgDtj+AN3vYj49oXbzt0FNJysMSKb7SuyeNP6KOhO5zuUg6o5Ku2wUYoSMS9iq19BERMlBkjVY3Ow63qsNwVEduJiJuERj2Q/kF5StvwaQ9c2Wgx7NfKMDJipjJzFESI9OpHMC53v24H60WF9VVMJ8rilZdDswRJCfXsGJ/3XvTCLemOTv2g7O28vCNf3byejTD+lpeVnSGw4/Ha2JFva2a0kQzaROvHWNYwLagbTPoBunMJ1mGLp5zJWQC+Zg6NEzHvs4P1qYMK1cQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(261009223027099003)(3023799007)(13003099007)(18002099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|7416014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261102123227099003|261026121527099003|261022075727099003|261009223027099003|261022105027099003|11063799006|261021121427099003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: dHvIxJhqu5IigsWFWqfcrWTw8fOLkfT4QKdLG9WFhMZF39L+t73hMNT2FUQPOFJEu8tXl16B+gjwcmfeTJD8i18Fq7kS3KLeqDxLlcMHSF+dD0G0K6YZQFR7unzNgLdZApv3iWsR28ArtKzvama8p5L5kjYxg0YGAy5nl5GF8f+BZ467zyT2+DGCTPbiZCxYCn/KIyJZbAxh7yLfGN97dumnqi9Fc00tEokQPW/PuwMsojKf6fZmPDQhSRgh7K7xWj2rPexTRcoCPFNvWzX3B/sMJpof0N9nTT7b6JVU9CLTnXZFiA2KgRsmDUACqprccaTj9hEanbjux3BU/gaJeOC72ZSmA5Fhalq/AtQ6OSmB9tV3oABXZM6TrqiRLy929tZLTv4+vI8rgV7yrlQr/utyZiNK8UNvWlC9sgkn/FYYQhvUV/t9/MoaqPfG6FLjPI7GvwpqtMHGk5Ba53yYjUeOF0IOn2MESheCxuHWUusSubOeYULpgK/dsqnGQqQqu/7fSjX9XnLrorsgVtVfCesDCcT33OsqO3CgCQUjKfm6XN3i3g/gzeYW02RNsvi4xV7j/ONM+BMTYKEPR7Cl/soRGNrKITLZlfEC04mBto3u6g+CfcYfNdjbgeETWyrR8dWcLewjkEKbdCIM1H81pA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261102123227099003)(261026121527099003)(261022075727099003)(261009223027099003)(261022105027099003)(11063799006)(261021121427099003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: LkCFQWhbvtOvZd9zHqY/ybv+tfg/qEa8AHHPMdhLlS1LEuuXQVU/Z/zuQeGiPJ+dQ+sEmh/gi1VKpvKjBZ1etQJ8ZPBnkQQuxnAy1u/LH4ivTibIzXN1vUoz9qh7YBgzlXKzyjmoMct91rnHRMLoHoaOKKht9aS3mnj0CfsM0ZrjxlY/d6YTJycTKHB/K40kf7h+zTUV/1AxjciRGeJC0y/NiUtqXbOFryAu0OmuM+2GymHlnefNcZxQVvdVTQRh7iCbttUZluFFT+Ut++oH620DWsX53n+wa+/1f35bWOIuXtfWc+sjU0ifv+s2lGo3Vv11ir3WZN24+iqUgxcpwh9n3xiPH8EZ3d6hICX4YXpOsLRwzYUfead8E7/qGSHFJNhRC9NKcgXRXw/YZ7hFOLIlXL66mn6zQyhrF6IElmpaQ41ZwY41nkfuUL+QYBos
+X-MS-Exchange-AntiSpam-MessageData-0: /OjPiz4j7crYrB6TSCkTN7S17QnrOVq79ruDa8dJCn/UouXC/gkJeFr2C9NiEw5wT0KTDyY/LPEAMd0m85rbPb6LhAy165flMykGVnSDcfpgJx/5qg2UoQ+ULVDqT0TSKSaSCyBk/LDtLKlMUmGILShf1ETCHrt6ZRGnxWWCWnSaV3I4BxFNnpSs7EEO7N2FRxySJmv91tcrYQ+BIGm1ASF21Id9X/6J4md0qVGRP7aXTjva+HoTKdFWvmXsTuCJ8ASw3PakRCkTovCmu/Hr1zMKySZutlBC5P6AE8f6g6ARb/4GkfdFrgYPDyoGa5W66OUe5AYIFRLIXgXCaJWMC3W0zxCt/SpOTAO3fRj/NxHiooY2JM0sAj61SnsK7nf3khUHAx9+yl1V+b27GOPzZFvR7hMs171ufL6j86ST7Niw1WLKCyHJJgP7NOFGndOl
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 07:21:20.8076
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 07:21:29.6963
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9dbb4d71-20d9-42c5-861c-08df5c0e596b
+X-MS-Exchange-CrossTenant-Network-Message-Id: 829240e2-4e11-43c3-c199-08df5c0e5eba
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000D8952.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF00000017.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7313
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6625
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_232131_926173_F0DB4600 
-X-CRM114-Status: GOOD (  26.91  )
+X-CRM114-CacheID: sfid-20261216_232137_917487_AC2694B3 
+X-CRM114-Status: GOOD (  21.98  )
 X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,185 +139,196 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series extends the AXI Ethernet driver to support the
-XXV Ethernet subsystem.
+The XXV Ethernet IP integrates a 10G/25G Ethernet MAC with an in-core
+PCS/PMA driving a high-speed serial transceiver. Its data is moved by an
+external AXI DMA or MCDMA controller referenced through dmas/dma-names.
 
-- Refactor through struct axienet_config so per-MAC behaviour is
-  expressed as capability flags and callbacks instead of runtime
-  MAC-type checks in the shared code.
+Add the "xlnx,xxv-ethernet-1.0" compatible with the 10gbase-r and
+25gbase-r phy-modes, the rx_core/drp/s_axi clocks and an optional "ref"
+clock for the GT reference, for boards where Linux manages it.
 
-- Document the XXV IP in Devicetree.
+The statistics counters are an optional build option of the IP and,
+unlike the 1G MAC, no register reports whether they are present, so add
+"xlnx,has-statistics-counters". Require "xlnx,rxmem", which the driver
+needs to bound the MTU.
 
-- Add support for the XXV Ethernet subsystem.
+The subsystem has no MDIO bus and its PCS is in-core, so disallow
+phy-handle (and its deprecated spellings), pcs-handle and fixed-link,
+and constrain managed to in-band-status.
 
-- Refactor the statistics into struct axienet_config ops, and add
-  ethtool / ndo_get_stats64 counter reporting for XXV.
+Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
 ---
-Notes:
-- This series depends on:
-  * the net series "net: xilinx: axienet: Fix teardown after failed MDIO
-    setup and open" [1]. Its ndo_open fixes are needed because the XXV
-    mac_init() can fail on a GT reset-done timeout.
-  * "net: xilinx: axienet: Derive RX frame length from residue in
-    dmaengine path" [2], which XXV needs for the RX completion length, as
-    the MAC has no status stream to fill the APP length word.
-  Neither is included here to avoid duplication.
-- The series advertises the core's active 10G or 25G rate only. Runtime
-  switching between 10GBASE-R and 25GBASE-R is not supported and can be
-  added later.
-- Pause/flow control is not advertised for XXV yet; it is not validated
-  on this IP and will be enabled in a later change.
-
-[1]: https://lore.kernel.org/r/20261209174554.547951-1-suraj.gupta2@amd.com
-[2]: https://lore.kernel.org/r/20261214144754.501532-1-srinivas.neeli@amd.com
-
-Changes in v6:
-- Drop v5 3/6. Its ndo_open reset check moves, with the mii_bus guard,
-  to a separate net series [1]; the resume handling is left for a later
-  change.
-- Patch 1/5: Skip the XAE_IE write and the missing MAC IRQ message on
-  MACs without a MAC interrupt.
-- Patch 2/5: Disallow fixed-link.
-- Patch 3/5:
-  * Poll the latched-low link status bit; use STAT_RX_BLOCK_LOCK on
-    cores older than v3.2.
-  * Limit ethtool -d to registers present in every build and stop
-    reading the AN status register.
-  * Update the Kconfig prompt and help text for XXV.
-- Patch 5/5:
-  * Latch the counters in the ethtool statistics callbacks while the
-    interface is up.
-  * Make the statistics work interval per MAC (1G 13 s, XXV 1 s).
-  * Do not start the statistics work when the counters are absent.
-  * Report FrameTooLongErrors from the RX oversize counter.
-
-V5: https://lore.kernel.org/r/20261114182947.2908628-1-suraj.gupta2@amd.com
-
-Changes in v5:
-- Patch 1/6:
-  * Move the comment on why axienet_dma_err_handler() ignores the
-    mac_init() return value into the patch that adds the call.
-  * Explain the lp->mii_bus NULL guard in the commit message, and fix the
-    axienet_config kernel-doc for pcs_ops, stats_update and internal_pcs.
-  * Keep a single axienet_setoptions() and put the option table in
-    axienet_config instead of adding a setoptions callback, which every
-    MAC would have implemented identically.
-- Patch 2/6:
-  * Constrain "managed" to in-band-status and disallow phy-handle,
-    pcs-handle and the deprecated phy and phy-device spellings.
-  * Add an optional "ref" GT reference clock, clarify that the second
-    clock is the GT helper (dclk), and require the first Tx/Rx DMA
-    channel pair. Note that dmas and dma-names pair up by position.
-  * Add xlnx,has-statistics-counters: the counters are a PG210 build
-    option and no ability register reports whether they were included.
-  * Explain in the commit message why xlnx,rxmem is required: probe reads
-    it unconditionally and it bounds the largest frame accepted.
-  * Drop Rob Herring's Reviewed-by, as the binding has changed since v3.
-- Patch 3/6 (new):
-  * Split the ndo_open / ndo_stop / resume changes out of the XXV patch,
-    as they change 1G behaviour and are a prerequisite for it.
-  * Propagate the axienet_device_reset() error, previously overwritten
-    by phylink_fwnode_phy_connect() before being checked.
-  * Clear reset_in_progress on the __axienet_device_reset() error paths,
-    which the propagated error would otherwise leave set, freezing the 1G
-    statistics readers.
-  * Make axienet_stop() a no-op after a failed open, replacing the
-    per-pointer NULL checks posted earlier, which covered neither the
-    NAPI and interrupt paths nor a failed dma_request_chan().
-- Patch 4/6:
-  * Derive the line rate from phy-mode instead of STAT_CORE_SPEED, which
-    PG210 provides only on 64-bit AXI4-Stream builds.
-  * Program the MAC RX max packet length from max_frm_size so oversized
-    frames are truncated rather than spilling across descriptors, and
-    finalize max_mtu from the MAC's jumbo capability.
-  * Set default_an_inband, request the optional "ref" clock, and skip the
-    GT registers in ethtool -d on IP versions that lack them.
-  * Stop advertising pause until flow control is validated, and demote
-    the RX block-lock timeout to a debug message.
-  * Name the XXV status registers after PG210; two of them described the
-    wrong register (0x0400 is STAT_TX_STATUS, 0x0408 is STAT_STATUS).
-- Drop the "Make axienet_rmon_ranges non-static for reuse" patch. The XXV
-  RMON callback reports only aggregate counters and leaves ranges NULL, so
-  the table was never reused and can stay static.
-- Patch 6/6:
-  * Gate XAE_FEATURE_STATS on xlnx,has-statistics-counters, and gate the
-    TICK drain, the periodic work and the final snapshot on it, so a
-    design without the block is never touched.
-  * Move the draining tick after GT reset-done, as the readable STAT_*
-    registers hold unknown data until the first TICK.
-  * Mask the counter MSB to its low 16 bits, so bits outside the 48-bit
-    counter are not accumulated.
-  * Report FrameCheckSequenceErrors / rx_crc_errors from
-    stat_rx_packet_bad_fcs, and drop "TX Bad FCS" and "TX Frame Error"
-    from ethtool -S, as both are already folded into tx_errors.
-  * Keep collection on the periodic work; queries copy the software
-    accumulator and can therefore lag it.
-
-V4: https://lore.kernel.org/all/20261006110550.1990213-1-suraj.gupta2@amd.com/
-
-Changes in v4:
-- Drop the "legacy" nomenclature and use dmaengine / non-dmaengine terminology
- as it might confuse with MAC instead of driver flow (Andrew Lunn).
-- Patch 1/6: Gate the "xlnx,txcsum" DT property behind the MAC's tx_csum
-  capability, so TX checksum offload is not advertised for a MAC whose
-  hardware cannot complete checksums.
-- Patch 2/6: Reword the binding description to state that the
-  PCS/PMA is integrated into the IP, and that MDIO bus unavailability and
-  SFP module (I2C) management are detailed in the IP (Andrew Lunn).
-- Patch 3/6: Reword the dma_err_handler comment from "legacy embedded-DMA
-  (1G) path" to "non-dmaengine flow (1G MAC)" (Andrew Lunn).
-- Advertise only the core's active line rate.
-
-V3: https://lore.kernel.org/all/20260831150816.1020883-1-suraj.gupta2@amd.com/
-
-Changes in v3:
-- Dropped patch 1/7 ("clk: Add devm_clk_bulk_get_enable()"); it has been
-  applied to mainline as commit b698927accb1.
-- Patch 2/6 (dt-bindings):
-  * Added Reviewed-by from Rob Herring. Thanks Rob!
-
-V2: https://lore.kernel.org/all/20260806181153.1213996-1-suraj.gupta2@amd.com/
-
-Changes in v2:
-- Patch 1/7:
-  * Add Reviewed-by: Brian Masney <bmasney@redhat.com>. Thanks Brian!
-- Patch 3/7:
-  * Split the XXV binding into its own schema file
-    (xlnx,xxv-ethernet.yaml) instead of extending xlnx,axi-ethernet.yaml
-    with if/then branches, per Rob Herring's review.
-  * Add a multichannel (MCDMA) example.
-- Patch 4/7:
-  * Require both GT reset-done bits in axienet_xxv_poll_link_ready()
-    so polling does not exit before both the TX and RX resets complete.
-V1: https://lore.kernel.org/all/20260723123838.125145-1-suraj.gupta2@amd.com/
-
-
-Suraj Gupta (5):
-  net: xilinx: axienet: Introduce axienet_config for MAC-specific ops
-  dt-bindings: net: xlnx,xxv-ethernet: Add Xilinx XXV 10G/25G Ethernet
-  net: xilinx: axienet: Add 10G/25G (XXV) ethernet support
-  net: xilinx: axienet: Dispatch statistics through axienet_config ops
-  net: xilinx: axienet: Add statistics support for XXV ethernet
-
- .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++
+ .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++++++++++++++++
  MAINTAINERS                                   |   1 +
- drivers/net/ethernet/xilinx/Kconfig           |   7 +-
- drivers/net/ethernet/xilinx/Makefile          |   3 +-
- drivers/net/ethernet/xilinx/xilinx_axienet.h  | 101 ++-
- .../net/ethernet/xilinx/xilinx_axienet_main.c | 621 +++++++++++-----
- .../net/ethernet/xilinx/xilinx_axienet_xxv.c  | 661 ++++++++++++++++++
- .../net/ethernet/xilinx/xilinx_axienet_xxv.h  | 118 ++++
- 8 files changed, 1474 insertions(+), 186 deletions(-)
+ 2 files changed, 149 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
- create mode 100644 drivers/net/ethernet/xilinx/xilinx_axienet_xxv.c
- create mode 100644 drivers/net/ethernet/xilinx/xilinx_axienet_xxv.h
 
-
-base-commit: 3a3cf3118f1f4fa3b5a51f5d88b27dd43737c380
-prerequisite-patch-id: c8894e69d68c93bfa735633e114d5e13473ef683
-prerequisite-patch-id: f5bf34385c746239e83d1a9754f9e2c8d1508385
-prerequisite-patch-id: ad35df3f48ea4049f4b5bcad8d3ce738936245ce
-prerequisite-patch-id: 8105f0d3af85df7aff29219b541efded94a10c77
+diff --git a/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+new file mode 100644
+index 000000000000..0f969f480f63
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+@@ -0,0 +1,148 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/xlnx,xxv-ethernet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Xilinx XXV 10G/25G Ethernet Subsystem
++
++maintainers:
++  - Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
++  - Suraj Gupta <suraj.gupta2@amd.com>
++
++description:
++  The Xilinx XXV Ethernet Subsystem implements a 10G/25G Ethernet MAC with an
++  in-core PCS/PMA driving a high-speed serial transceiver. It supports the
++  10GBASE-R and 25GBASE-R line rates, with 25G operation following the 25G
++  Ethernet Consortium specification. Because the PCS/PMA is integrated into
++  the IP, the subsystem has no MDIO bus master and is not managed through an
++  external MDIO PHY; link state is read from the MAC's own status registers.
++  As there is no PHY to manage, the link is always managed in-band.
++  Any SFP module management (e.g. I2C) is handled by separate IP outside this
++  binding. Its payload is moved by an external AXI DMA (or multichannel DMA)
++  controller referenced through the "dmas" property.
++
++properties:
++  compatible:
++    const: xlnx,xxv-ethernet-1.0
++
++  reg:
++    maxItems: 1
++    description: MAC control and status register space.
++
++  clocks:
++    minItems: 3
++    items:
++      - description: RX AXI4-Stream clock.
++      - description: GT helper (dclk) stable clock.
++      - description: AXI4-Lite register clock.
++      - description: GT transceiver reference clock (refclk).
++
++  clock-names:
++    minItems: 3
++    items:
++      - const: rx_core
++      - const: drp
++      - const: s_axi
++      - const: ref
++
++  phy-mode:
++    enum:
++      - 10gbase-r
++      - 25gbase-r
++
++  # The subsystem has no MDIO bus master and its PCS is in-core, so neither
++  # an external PHY nor an external PCS can be attached. phy and phy-device
++  # are the deprecated spellings of phy-handle. The link state always comes
++  # from the in-core PCS, so a fixed link cannot be described either.
++  phy-handle: false
++  phy: false
++  phy-device: false
++  pcs-handle: false
++  fixed-link: false
++
++  managed:
++    const: in-band-status
++
++  xlnx,rxmem:
++    description:
++      Size in bytes of the Rx/Tx packet buffer memory built into the IP. It is
++      fixed by the hardware design and bounds the largest frame (jumbo MTU) the
++      device can accept.
++    $ref: /schemas/types.yaml#/definitions/uint32
++
++  xlnx,has-statistics-counters:
++    description:
++      The statistics counters are an optional part of the IP, selected by the
++      "Include Statistics Counters" build option, and the subsystem does not
++      advertise whether they were included. Present when the design was built
++      with them, in which case the driver reports the MAC counters through
++      ethtool and ndo_get_stats64.
++    type: boolean
++
++  dmas:
++    minItems: 2
++    maxItems: 32
++    description:
++      TX and RX DMA channel phandles, one per entry in "dma-names".
++
++  dma-names:
++    minItems: 2
++    maxItems: 32
++    items:
++      pattern: "^[tr]x_chan([0-9]|1[0-5])$"
++    allOf:
++      - contains:
++          const: tx_chan0
++      - contains:
++          const: rx_chan0
++    description:
++      Should be "tx_chan0", "tx_chan1" ... "tx_chan15" for DMA Tx channel and
++      "rx_chan0", "rx_chan1" ... "rx_chan15" for DMA Rx channel. The first
++      Tx/Rx channel pair ("tx_chan0" and "rx_chan0") is always required. There
++      is one name per entry in "dmas", in the same order.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - phy-mode
++  - xlnx,rxmem
++  - dmas
++  - dma-names
++
++allOf:
++  - $ref: /schemas/net/ethernet-controller.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  # Single AXI DMA channel pair
++  - |
++    ethernet@80000000 {
++        compatible = "xlnx,xxv-ethernet-1.0";
++        reg = <0x80000000 0x10000>;
++        clock-names = "rx_core", "drp", "s_axi";
++        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
++        dma-names = "tx_chan0", "rx_chan0";
++        dmas = <&axi_dma 0>, <&axi_dma 1>;
++        phy-mode = "25gbase-r";
++        managed = "in-band-status";
++        xlnx,rxmem = <0x8000>;
++        xlnx,has-statistics-counters;
++    };
++  # Multichannel DMA (MCDMA) with multiple Tx/Rx channels
++  - |
++    ethernet@80010000 {
++        compatible = "xlnx,xxv-ethernet-1.0";
++        reg = <0x80010000 0x10000>;
++        clock-names = "rx_core", "drp", "s_axi";
++        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
++        dma-names = "tx_chan0", "tx_chan1", "rx_chan0", "rx_chan1";
++        dmas = <&axi_mcdma 0>, <&axi_mcdma 1>,
++               <&axi_mcdma 16>, <&axi_mcdma 17>;
++        phy-mode = "10gbase-r";
++        managed = "in-band-status";
++        xlnx,rxmem = <0x8000>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9336fa93ce38..e723ea41c59c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -30708,6 +30708,7 @@ M:	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+ M:	Suraj Gupta <suraj.gupta2@amd.com>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/xlnx,axi-ethernet.yaml
++F:	Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+ F:	drivers/net/ethernet/xilinx/xilinx_axienet*
+ 
+ XILINX CAN DRIVER
 -- 
 2.25.1
 
