@@ -2,77 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3702606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3AB606A329
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KbEZmmP0;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aIga7JLi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wy21x7wb;
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YbkgK+II
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QCdv8U8W1i1yxg6zlKWPnWrWMvJ0DI6gGQOmNpWnMW8=; b=KbEZmmP07o+gp0
-	Y9eAAn2mjJbEaMW77MFEos+6YD8CIE1Caql1L09xQRaID5XQkcV/tME5PJ10Bxub36m7GKVasdlgO
-	I+CyXMKCN9pwm7Oqe3sbzFoXd4Ekk66/xOw0CXAoOHDCikwUc8soYi9h3oJLtpERle8aDR3BIdJab
-	dv93WH0XbG00E5QJcBvV1auWDWF3KrBvxl7U2wDjecz0dzETP950tC5EHMwKOTdwGEnR4Xp8EGKt3
-	mj9WdmQDQGC//nGG0n6/FV6iFDs16J3lv+r75+aWOPhgiI70q6LabjUJNhKgInZNCsZzLEqEBUykK
-	ZdW2xni11LWdy4AXMcvw==;
+	List-Owner; bh=jd1t3N4EfiItT6agSwXg8IP6xhtnKsz+yb58CVR2bsk=; b=wy21x7wb94FDb7
+	zNbH2MFD5gSwnD5W6AD/3Vs/rP4JDf9fwPvHtsKIoYgkeNPUpc07bTKYCrme24WGDnOdCp0ffdGDU
+	aW2A2/PlKv69eAHOr9kkNrKb+Y/33k2kGKCEOvfiOZ/YoyOZh1EQx2V496mPnF+hrhqq1weLy1woG
+	c/Zm8zoB8Fb7QNgu6CV7bYcmLJFPtrKGssji+mg4/Fp6NQWwHz25OCDgs9WRQ9XlYLnle51KpnlnA
+	hZ6VQ3fUf6nZcTCTdyhabYjoWnIevBy8srRzwP1sQQDsTZ5JxM4UzZrtSy75oEp39zLtBj4zLJ8KT
+	f/Wtqwcp9wT449zadpKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9SC-0000000GWtg-3K4K;
+	id 1xe9SC-0000000GWtU-2vk3;
 	Thu, 17 Dec 2026 11:15:20 +0000
-Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9S8-0000000GWrG-121p
+	id 1xe9S4-0000000GWp4-05Xj
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 11:15:17 +0000
-Received: by mail-pl1-x633.google.com with SMTP id d9443c01a7336-2f3f8e00920so3271145ad.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 03:15:15 -0800 (PST)
+	Thu, 17 Dec 2026 11:15:13 +0000
+Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f3f8e00920so3270655ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 03:15:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797506115; x=1798110915; darn=lists.infradead.org;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797506111; x=1798110911; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QCdv8U8W1i1yxg6zlKWPnWrWMvJ0DI6gGQOmNpWnMW8=;
-        b=aIga7JLicmd2ZVhWpKk9zxpLQRrbbDPkZdZLJEgDmVb9TJKFbFmIc8OGhUkRfe4+x6
-         Z/RxyMHqYJ6pw3qewBCMo7QmNVXJFs5Yzv0VD9t72GHR6y1tAzcd7QamW+/fkU8h6STP
-         QSLwwI0Ual9T52yNGuJzAKxMNqxIIlpPWiZvLz8vYEguTx+FKeu99XN4SVDJp6t16d4G
-         hvH5yfnSF/qH3ePPHcBI84XWB2hLzGbm3cP/mGThOO4tw7RIt2TpKA8kaMGjRqvqbcJ9
-         1troJ/4wZLIbjUnTEs6zcUHyYAOjwPWXkIgnvG6VgOhtuS9Rz/sxfuwzG378Gz01WEL7
-         I99g==
+        bh=jd1t3N4EfiItT6agSwXg8IP6xhtnKsz+yb58CVR2bsk=;
+        b=YbkgK+IIWDQEA7DzduTw0aS8JS0XAUOcPqRUBtIr+ngg8wHXfBX7KAYvZKwsqmFPl2
+         Yvort1IbtX8odjD6cJs6cyGpJLw124uNfIvZWP2QgQ50yTeQhgsl8QxQ4/r3nvpKwH5A
+         y8Eb0Ie120EcNYhKU5aXbJqPpDYKHarhwSbdC6HUyyNxCC61sjRWzog1c22U/baxXm3m
+         aHY22a88W8oYV2sFzS3cLuFNYNinJqpCXh6DWt2OMRx/nsFaVHivowkK1N1qr7lPUBVT
+         ZKZXvYoOKUau6eOhx/7AxYV9ejxGUir3nIM1ZFQg9M6j61/F1Yxl03dWelmmh7bP2NE5
+         QBfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797506115; x=1798110915;
+        d=1e100.net; s=20260707; t=1797506111; x=1798110911;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QCdv8U8W1i1yxg6zlKWPnWrWMvJ0DI6gGQOmNpWnMW8=;
-        b=H/gNBUSb1o/4auLLwg7Ib8ksjyeGtM23/Z3ls4shBt+DmLIO/c2XwVo6ARuWtIGiSA
-         9EBqiKDNUsIoMGc+p3ExKq4r/xyTOJbLA4AVO4jJRU6xMDEBdwoUSDqltVbQRnT0NRHE
-         0y/nwdLfDS4jpa0AcwWYBKDxcdJKiFU5c1kIofXLLxicC2K65UWqsacAFI+OXFvHwekG
-         y9bR1Gjzy1/c3qi2NtQTujnEdbxQ72GHClZW6zKolSiZVa23HGuygD+Is/v3Ix/N/jhl
-         c1BdgfNj5qAQpl95e3gxftn5r3KCANnkmbPXga39xVk8i3nShf9nhOG84UHGEr+KpcEB
-         9ROw==
-X-Forwarded-Encrypted: i=1; AL+hErHnCgCiQRLiPvUDC9KCb3yDzILmRKwZT7Cfi9OqCGapQk0JrGPQTDoeOC+JdCpCkgDcTvr5kCnYTi0Ha93qazRS@lists.infradead.org
-X-Gm-Message-State: AB4q+uFEoezkpBxV7BOU03MUkgqD3bN4xb0pn4ipm759K8DRyr7+QgPU
-	IpHMlajqZH4QVgnQ/MVBhWnFGpnmuB57BNq2kd9VU8897fCC5t9WF+kKx4UPqIijgg==
-X-Gm-Gg: AZFdTZdHJ5SmLC+T35MrkOAFr3yeghHe6bvVCGYsoui9eN8UeD9T+qzgdXdKlwuTWWA
-	ksVvgW4wP314HHg53JHXau9+1FrsjG5eo/TZpWaJ4QQy9zmsVLXW7e4Dug8LWps1apEDh0M5DCx
-	q88XUncDn/x6Baye90xBSecik/w3TCNj/W4gZmYvvaTqkVATKwzEIQu8AWsIfxfX+ZKO4gzJ2va
-	+vizMG0PIJoyU2yyx1ZJfytjGkH3eRVACjSMl55cRIomLrm3/YJ+43LhEuuNaxXMiyb6zZLEYtb
-	N2bDuraMKXzD8mE1mQ4g79Y7JxqZwD4vy4eK2iMqyhMNT/pvfc3yVhSuVG3gOhbe61JKKwHdfjI
-	gI0RkCZTE6QrmIfthJ4hiyfu4hQm6ygrXQuky5D1ScolcLMU+gqNIsSEdUoFTXUxWw1t/JhOJjI
-	o05XbU8FQr8HqrcK6McGUHQEnQ1hf2QZ1otlMyxdYgu+0QJ5Gcg9aVUiy4s2lgUybugQ4UrAhJu
-	Clu/TlC9zJwse0JpXoA1rc+9az+PSggh1T8/ZNZptLnwhQiQTUhMEpoAHE6Ck9DRdC7yddvoz7h
-	Q4FmKTZK0m350+TFyOH2PllyHJC5/9tNa+aLD2hdbjWaug/9aWDxR82AaXaNY4JhRmrYcLskPOO
-	eUIb0/xCXEuHnKV/Uouogwc9zTpdK4heM5yB4svxp
-X-Received: by 2002:a17:903:1b06:b0:2f1:83a2:7276 with SMTP id d9443c01a7336-2f53b48fe2fmr19911185ad.34.1797506115139;
-        Thu, 17 Dec 2026 03:15:15 -0800 (PST)
+        bh=jd1t3N4EfiItT6agSwXg8IP6xhtnKsz+yb58CVR2bsk=;
+        b=i943RcRrv8OjW3msEOSrGWVCX4PFGRhnjAKk75iuNb0zexRhDge8cjEYHeHsmvnfKE
+         SpTeeBp7WAgspN+E2SqeJnvarpcpdI6kZ85D5ja5kt6CzttKAItM09zuRNGkw434k7PM
+         fu9KQEf6JL+rkHc8/FRKrSMtwCQlIJ/C1XvjC7d1oLHwefZE14ISwEjrPfYsFYsE877X
+         CFzHbbpa2zfSVm059cvyMF2k0JeyMUjPhJrMbrCn2bKrpYIWz7vj1LF0ND6nTk9zlTGm
+         mEj8q9jz04zJrnzAEZ7iraXSu+naj5RyvUMlbo5WFJ/32mfiqiTG0Gc+v1qQazceX96W
+         yG2g==
+X-Forwarded-Encrypted: i=1; AL+hErG/uVuInGbVPDHJl5QlwQ162lSGUEXejFGgEU0CzOWnTdeWQUiYEKrAyxRnUNxU/X5sjr+tv1z80Id8/6+ozUpd@lists.infradead.org
+X-Gm-Message-State: AB4q+uH34JtvQ0LysXgWsPMSt459FrH1vlxegoGOWA3nReBDm5gi6J6T
+	+eYqkBiQ4nNt8Qy8z9QUkaIuYflo7pMU8yRyhDB3C3PbHicUitnOxF4LWxXTyNgcNIM1HVEnFs6
+	Vz61oW/EQ
+X-Gm-Gg: AZFdTZcz6GtrvXmweKCkre0NrJpRDUizj9wpkyzUm9jLJXjy5LnZh/Aix3T+zVPV3Sk
+	1nzRReUK3OK7z74y6JYZkwysidwO+rAGbposwFqmn5sniZDR5fo5XM21YbslJK4cI8AweHxfHut
+	UP8m5HPq9TFxYtKGz9uMvG48QH1m+HGI0zjQ/hAdg2oiJj58/t7rgFw622CeuGv6rBeclqZGg2c
+	gdbGIS3WqdFsRYbUozSbnfN3agjcZf1EPFGm9AmkOOXpJWX3PB/J0OztJTECuQgrURxYDXKsS84
+	elQjU/1YsyVSuw7jvYeCdpyFk205PgBF2IGaOdIp0xA2m/WRqhbUByFP9cc09Q/m47zN+MXwIM3
+	rUskSPG5vCbjIOIoF8zigCRkF545/e2LZar25AaaYih3iCD5wvFnL7lXlf/LIvMwsNboa5gbfct
+	cwq3qoHGrW7FeOfA6dPseiirrhG9OPDAo2sTrIIh1Tnzthk6s6OOlfDr/6TQ5j3GI5QRx0uvlnH
+	2TZndLxrl5TB69Ko1tI/Ub7Q2VuD5GOBW2oh3caVrSlAwTlPBIpvJG0um5363Ov09+Xzxxe8otu
+	5qaIZzPlvZ4SbH23PGvT2Wea9kcxffNrH28jwv8ZeEzuK5buQDmsy3x+Po0gJJPplzn3keRxZhJ
+	EfYk8yMoENUqqrAXuZsYczROeX60L6sl06I4hwlb5
+X-Received: by 2002:a17:902:d2cb:b0:2f5:3b47:af04 with SMTP id d9443c01a7336-2f548691da0mr10932295ad.0.1797506110798;
+        Thu, 17 Dec 2026 03:15:10 -0800 (PST)
 Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54a95032asm13898865ad.54.2026.12.17.03.15.11
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54a95032asm13898865ad.54.2026.12.17.03.15.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:15:14 -0800 (PST)
+        Thu, 17 Dec 2026 03:15:09 -0800 (PST)
 From: James Clark <jjc@jclark.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -89,9 +90,9 @@ Cc: Zxyan Zhu <zxyan0222@gmail.com>,
 	netdev@vger.kernel.org,
 	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v2 3/3] net: stmmac: xgmac: enable the timestamp interrupt for external timestamps
-Date: Thu, 17 Dec 2026 18:14:55 +0700
-Message-ID: <4a155a3ff6cbffc68709c086c96db8f2e6f5993f.1797505982.git.jjc@jclark.com>
+Subject: [PATCH net-next v2 2/3] net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt handler
+Date: Thu, 17 Dec 2026 18:14:54 +0700
+Message-ID: <895f5d21fd82e348787a37c901bf5d3cd098f873.1797505982.git.jjc@jclark.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797505982.git.jjc@jclark.com>
 References: <cover.1797505982.git.jjc@jclark.com>
@@ -99,8 +100,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_031516_296752_45AFF9BE 
-X-CRM114-Status: GOOD (  16.18  )
+X-CRM114-CacheID: sfid-20261217_031512_090084_C06491DB 
+X-CRM114-Status: GOOD (  31.01  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,71 +120,247 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On an XGMAC core, external timestamp events are not delivered after
-being enabled with the PTP_EXTTS_REQUEST ioctl. This was found while
-testing external timestamps on a Terasic DE25-Nano (Agilex 5), and
-independently by Zxyan Zhu on another DWXGMAC2 board.
+Delivering external timestamp events on XGMAC needs the timestamp
+interrupt. But with that interrupt enabled and ptp4l transmitting, the
+interrupt fires continuously. On a Terasic DE25-Nano, a CPU stalled for
+about 20 seconds and the TX watchdog reset the adapter.
 
-This is because the timestamp interrupt is never enabled:
-XGMAC_INT_DEFAULT_EN does not include XGMAC_TSIE.
+This is because a TX timestamp waiting in the MAC holds the interrupt
+asserted until it is read. The TX path reads it only when the packet
+completes, and the interrupt handler does not read it at all.
 
-Enable the timestamp interrupt while an external timestamp channel is
-enabled.
+Make the XGMAC interrupt handler read a waiting TX timestamp and hold
+it for the TX path. The TX path takes the held timestamps in the order
+the MAC captured them, and reads the MAC itself only when none is held.
+The TX path's read of the status register can also clear the interrupt
+status for a snapshot, so the TX path reports snapshots too.
 
-Tested on a Terasic DE25-Nano: one event per second from a GNSS PPS,
-with and without ptp4l transmitting.
+AMD's xgbe driver, for the same Synopsys IP, also reads the TX
+timestamp in its interrupt handler.
 
-Fixes: 76c16d3e1944 ("net: stmmac: switch to use interrupt for hw crosstimestamping")
-Cc: <stable+noautosel@kernel.org> # XGMAC external timestamps never worked; fix too large for stable
+While an external timestamp channel is on, this changes how every
+XGMAC collects TX timestamps, including on dwmac-tegra. It was tested
+on Agilex 5 and on another DWXGMAC2 board.
+
 Tested-by: Zxyan Zhu <zxyan0222@gmail.com>
-Co-developed-by: Zxyan Zhu <zxyan0222@gmail.com>
-Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
 Signed-off-by: James Clark <jjc@jclark.com>
 ---
-XGMAC had no external timestamp channels, so could not hit this bug,
-until commit 669a55560e4b ("net: stmmac: Check more MAC HW features
-for XGMAC Core 3.20").
-
 Changes in v2:
-- Added Fixes, Cc stable+noautosel and Zxyan Zhu's Tested-by.
-- The message says how the bug was found.
-- Dropped a blank line unrelated to the fix.
+- When the queue of held TX timestamps is full, drop the new one
+  instead of the oldest, as the MAC does (netdev Sashiko review). This
+  is the only change in behaviour, so Zxyan Zhu's Tested-by from v1 is
+  kept.
+- Reworded the two comments on ts_status_lock to say what it covers.
+- The message says the change applies only while an external timestamp
+  channel is on.
 - Rebased onto net-next.
-- Link to v1: https://lore.kernel.org/netdev/48d549481bd38de9be4cf9f5f05ede6274ba8d2b.1796744156.git.jjc@jclark.com/
+- Link to v1: https://lore.kernel.org/netdev/be42fb213842b0e3dab92cfefb8a3a238c559ead.1796744156.git.jjc@jclark.com/
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/stmicro/stmmac/common.h  | 10 ++++
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 54 ++++++++++++++++---
+ drivers/net/ethernet/stmicro/stmmac/hwif.c    |  2 +
+ drivers/net/ethernet/stmicro/stmmac/hwif.h    |  4 +-
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c |  4 +-
+ 5 files changed, 63 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-index 062fd26eded5..1881149c1243 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-@@ -7,6 +7,7 @@
+diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+index 17cc0dc7e79d..ca66248b2e41 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/common.h
++++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+@@ -12,6 +12,7 @@
+ #define __COMMON_H__
  
-   Author: Rayagond Kokatanur <rayagond@vayavyalabs.com>
- *******************************************************************************/
-+#include "dwxgmac2.h"
- #include "stmmac.h"
- #include "stmmac_est.h"
- #include "stmmac_ptp.h"
-@@ -232,11 +233,18 @@ static int stmmac_enable(struct ptp_clock_info *ptp,
- 		netdev_dbg(priv->dev, "Auxiliary Snapshot %d %s.\n",
- 			   rq->extts.index, on ? "enabled" : "disabled");
- 		writel(acr_value, ptpaddr + PTP_ACR);
--		mutex_unlock(&priv->aux_ts_lock);
- 		/* wait for auxts fifo clear to finish */
- 		ret = readl_poll_timeout(ptpaddr + PTP_ACR, acr_value,
- 					 !(acr_value & PTP_ACR_ATSFC),
- 					 10, 10000);
-+		/* On XGMAC a TX timestamp also asserts the timestamp interrupt,
-+		 * so enable it only while an external timestamp channel is
-+		 * enabled.
-+		 */
-+		if (priv->plat->core_type == DWMAC_CORE_XGMAC)
-+			stmmac_mac_irq_modify(priv, on ? 0 : XGMAC_TSIE,
-+					      on ? XGMAC_TSIE : 0);
-+		mutex_unlock(&priv->aux_ts_lock);
- 		break;
+ #include <linux/etherdevice.h>
++#include <linux/kfifo.h>
+ #include <linux/netdevice.h>
+ #include <linux/stmmac.h>
+ #include <linux/phy.h>
+@@ -624,6 +625,9 @@ struct mii_regs {
+ 	u32 clk_csr_mask;
+ };
+ 
++/* XGMAC: TX timestamps held for the TX path, as many as the MAC's FIFO holds */
++#define STMMAC_XGMAC_TX_TS_NUM	16
++
+ struct mac_device_info {
+ 	const struct stmmac_ops *mac;
+ 	const struct stmmac_desc_ops *desc;
+@@ -657,6 +661,12 @@ struct mac_device_info {
+ 	 * mask/enable registers.
+ 	 */
+ 	spinlock_t irq_ctrl_lock;
++
++	/* XGMAC: serialises the interrupt handler's and the TX path's reads of
++	 * the timestamp status register, and protects tx_ts.
++	 */
++	spinlock_t ts_status_lock;
++	DECLARE_KFIFO(tx_ts, u64, STMMAC_XGMAC_TX_TS_NUM);
+ };
+ 
+ struct stmmac_rx_routing {
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+index d24878edb3c3..e34be83f68ab 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+@@ -20,6 +20,7 @@ static void dwxgmac2_core_init(struct mac_device_info *hw,
+ 			       struct net_device *dev)
+ {
+ 	void __iomem *ioaddr = hw->pcsr;
++	unsigned long flags;
+ 	u32 tx, rx;
+ 
+ 	tx = readl(ioaddr + XGMAC_TX_CONFIG);
+@@ -28,6 +29,11 @@ static void dwxgmac2_core_init(struct mac_device_info *hw,
+ 	writel(tx | XGMAC_CORE_INIT_TX, ioaddr + XGMAC_TX_CONFIG);
+ 	writel(rx | XGMAC_CORE_INIT_RX, ioaddr + XGMAC_RX_CONFIG);
+ 	writel(XGMAC_INT_DEFAULT_EN, ioaddr + XGMAC_INT_EN);
++
++	/* The packets of the TX timestamps that are still held are gone */
++	spin_lock_irqsave(&hw->ts_status_lock, flags);
++	kfifo_reset(&hw->tx_ts);
++	spin_unlock_irqrestore(&hw->ts_status_lock, flags);
+ }
+ 
+ static void dwxgmac2_irq_modify(struct mac_device_info *hw, u32 disable,
+@@ -1164,6 +1170,11 @@ static int dwxgmac3_rxp_config(void __iomem *ioaddr,
+ 	return ret;
+ }
+ 
++/* The interrupt handler and the TX path read the timestamp status register
++ * here, with ts_status_lock held. smtg_crosststamp() polls the register
++ * without the lock, but only while no external timestamp channel is on, when
++ * this function does not read the snapshots.
++ */
+ static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
+ {
+ 	struct mac_device_info *hw = priv->hw;
+@@ -1175,6 +1186,17 @@ static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
+ 
+ 	status = readl(ioaddr + XGMAC_TIMESTAMP_STATUS);
+ 
++	/* A waiting TX timestamp holds the interrupt asserted until it is read:
++	 * read it and keep it for the TX path.
++	 */
++	if (status & XGMAC_TXTSC) {
++		ts = readl(ioaddr + XGMAC_TXTIMESTAMP_NSEC) & XGMAC_TXTSSTSLO;
++		ts += readl(ioaddr + XGMAC_TXTIMESTAMP_SEC) * 1000000000ULL;
++
++		/* If the queue is full, drop the new one, as the MAC does */
++		kfifo_put(&hw->tx_ts, ts);
++	}
++
+ 	/* Without an external timestamp channel, the snapshots in the FIFO
+ 	 * belong to a cross-timestamp.
+ 	 */
+@@ -1209,6 +1231,7 @@ static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
+ void dwxgmac2_timestamp_interrupt(struct stmmac_priv *priv)
+ {
+ 	void __iomem *ioaddr = priv->hw->pcsr;
++	unsigned long flags;
+ 
+ 	if (!(readl(ioaddr + XGMAC_INT_STATUS) & XGMAC_INT_TSIS))
+ 		return;
+@@ -1217,21 +1240,38 @@ void dwxgmac2_timestamp_interrupt(struct stmmac_priv *priv)
+ 	 * is also set while it is disabled, for example by a TX timestamp,
+ 	 * which the TX path then reads.
+ 	 */
++	spin_lock_irqsave(&priv->hw->ts_status_lock, flags);
+ 	if (readl(ioaddr + XGMAC_INT_EN) & XGMAC_TSIE)
+ 		dwxgmac2_timestamp_status(priv);
++	spin_unlock_irqrestore(&priv->hw->ts_status_lock, flags);
+ }
+ 
+-static int dwxgmac2_get_mac_tx_timestamp(struct mac_device_info *hw, u64 *ts)
++/* Take the oldest TX timestamp. Read the MAC only when none is held, to keep
++ * them in the order they were captured.
++ */
++static bool dwxgmac2_take_tx_timestamp(struct stmmac_priv *priv, u64 *ts)
+ {
+-	void __iomem *ioaddr = hw->pcsr;
+-	u32 value;
++	struct mac_device_info *hw = priv->hw;
++	unsigned long flags;
++	bool found;
++
++	spin_lock_irqsave(&hw->ts_status_lock, flags);
++	if (kfifo_is_empty(&hw->tx_ts))
++		dwxgmac2_timestamp_status(priv);
++	found = kfifo_get(&hw->tx_ts, ts);
++	spin_unlock_irqrestore(&hw->ts_status_lock, flags);
++
++	return found;
++}
++
++static int dwxgmac2_get_mac_tx_timestamp(struct stmmac_priv *priv, u64 *ts)
++{
++	bool found;
+ 
+-	if (readl_poll_timeout_atomic(ioaddr + XGMAC_TIMESTAMP_STATUS,
+-				      value, value & XGMAC_TXTSC, 100, 10000))
++	if (read_poll_timeout_atomic(dwxgmac2_take_tx_timestamp, found, found,
++				     100, 10000, false, priv, ts))
+ 		return -EBUSY;
+ 
+-	*ts = readl(ioaddr + XGMAC_TXTIMESTAMP_NSEC) & XGMAC_TXTSSTSLO;
+-	*ts += readl(ioaddr + XGMAC_TXTIMESTAMP_SEC) * 1000000000ULL;
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+index 5f62f9645bea..c0560109c90a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+@@ -342,6 +342,8 @@ int stmmac_hwif_init(struct stmmac_priv *priv)
+ 	}
+ 
+ 	spin_lock_init(&mac->irq_ctrl_lock);
++	spin_lock_init(&mac->ts_status_lock);
++	INIT_KFIFO(mac->tx_ts);
+ 
+ 	/* Fallback to generic HW */
+ 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+index febf03bae18a..4ab35774b383 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+@@ -400,7 +400,7 @@ struct stmmac_ops {
+ 	int (*rss_configure)(struct mac_device_info *hw,
+ 			     struct stmmac_rss *cfg, u32 num_rxq);
+ 	/* TX Timestamp */
+-	int (*get_mac_tx_timestamp)(struct mac_device_info *hw, u64 *ts);
++	int (*get_mac_tx_timestamp)(struct stmmac_priv *priv, u64 *ts);
+ 	/* Source Address Insertion / Replacement */
+ 	void (*sarc_configure)(void __iomem *ioaddr, int val);
+ 	/* Filtering */
+@@ -486,7 +486,7 @@ struct stmmac_ops {
+ #define stmmac_rss_configure(__priv, __args...) \
+ 	stmmac_do_callback(__priv, mac, rss_configure, __args)
+ #define stmmac_get_mac_tx_timestamp(__priv, __args...) \
+-	stmmac_do_callback(__priv, mac, get_mac_tx_timestamp, __args)
++	stmmac_do_callback(__priv, mac, get_mac_tx_timestamp, __priv, __args)
+ #define stmmac_sarc_configure(__priv, __args...) \
+ 	stmmac_do_void_callback(__priv, mac, sarc_configure, __args)
+ #define stmmac_config_l3_filter(__priv, __args...) \
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 889e3975fe1c..ca3dc9f360ca 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -548,7 +548,7 @@ static void stmmac_get_tx_hwtstamp(struct stmmac_priv *priv,
+ 	if (stmmac_get_tx_timestamp_status(priv, p)) {
+ 		stmmac_get_timestamp(priv, p, priv->adv_ts, &ns);
+ 		found = true;
+-	} else if (!stmmac_get_mac_tx_timestamp(priv, priv->hw, &ns)) {
++	} else if (!stmmac_get_mac_tx_timestamp(priv, &ns)) {
+ 		found = true;
+ 	}
+ 
+@@ -2740,7 +2740,7 @@ static u64 stmmac_xsk_fill_timestamp(void *_priv)
+ 	if (stmmac_get_tx_timestamp_status(priv, desc)) {
+ 		stmmac_get_timestamp(priv, desc, priv->adv_ts, &ns);
+ 		found = true;
+-	} else if (!stmmac_get_mac_tx_timestamp(priv, priv->hw, &ns)) {
++	} else if (!stmmac_get_mac_tx_timestamp(priv, &ns)) {
+ 		found = true;
  	}
  
 -- 
