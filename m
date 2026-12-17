@@ -2,90 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E319606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392EC606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:53:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M2o9oBKq;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jExlOMDH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VhfpQK+q;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zWKv9SD0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OxN9NuuwkE/PL8ATkgE+WWKwjrRx0riy0En8iYtuUZU=; b=M2o9oBKq1MI10y
-	8MsA3CxbTPkaEvleJQD0jzZExJJwIgODwgxWf78PljmOqw+uDbjK1hgubyONtLMVLrtFHn4Wqkenr
-	rX89MMDWSkKOeRmodASm4vET9kNotXnkDdvlWvexmNxfYpuzVZMrveq7oubKqV1l8b72X4cAUZmV8
-	pLz5BQLWm+bre78qeFAwoiIBgXtyTttLOFso3LXHgd1CB5scQ2qVFuMMGuzPhTymEEhyVw+w1iY9l
-	OhuayG/GxFmkDGA314vuc7Inhn4dNNGtXP4YL2fEpp/FCbi0K2z4H9i+nXEVR5VKt1ZwM6ZSAn2oE
-	em6/R08jd6S1ELHZEfEQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QBmfnIMnj7dc1G8/tEacb1KnkjBuhdGUK/Xz7sDp298=; b=VhfpQK+qV4FRTQvgLua5PAgVHg
+	lDyj66GGZ5nehx1FFrkNJsCuQbSeaEflQSa80Rd0SiwSNyqY8UqMgvosKcl/AGCmQwNhkKVeuzBfk
+	eKQTN4784Jp9zI8zVLFILNe7JnYJkvUikAgqeGctC2mz5ipwC+MkrcVLES/GLfsoz7qicmxQjRl4/
+	HZ4faUPamjM04yuvzUYE90bEyloalKJGQ9De5aIZUbWl0nzso8+3xiXu1LcR+my26X+O7ZrBAIH6o
+	lU86nqU60HrJ2rrv44dFyroseloDEb2oeCFnxMH/rO8AKDHXbaqMKRT0iLyQ+DVN/DQYBEs6aflAL
+	ftga4aBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEhc-0000000HRe3-2Z7F;
-	Thu, 17 Dec 2026 16:51:36 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xeEit-0000000HS2v-0TTJ;
+	Thu, 17 Dec 2026 16:52:55 +0000
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEgb-0000000HQtM-19yl
+	id 1xeEip-0000000HS0x-3WPa
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:50:38 +0000
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9A5CB2072;
-	Thu, 17 Dec 2026 17:47:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797526061;
-	bh=O+2e5SkogxhcywIMZ3+lB29Psx/NTfnEy+tjZ31NOQQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jExlOMDHUMdyadJY8J65n9uEz89CYPkGIUvIA6LJCdTxeMeiXJC8RS3sV5K56oUFR
-	 K1ZTwSbSEORnL9igwAWG+O6zO854LAUziFQTRY3ioyRDokPiTyjO4R2wdSm+tg3ovQ
-	 HyNt6NX9DQQcFrVcDnqjwGTUrjcV1dAaK0RevHwE=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 17 Dec 2026 18:49:58 +0200
-Subject: [PATCH v7 10/10] arm64: dts: ti: beagley-ai: Enable HDMI display
- and audio
+	Thu, 17 Dec 2026 16:52:53 +0000
+Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-33fb4680717so12638eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 08:52:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797526371; x=1798131171; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QBmfnIMnj7dc1G8/tEacb1KnkjBuhdGUK/Xz7sDp298=;
+        b=zWKv9SD0gcGAC+3/+hMP1AK5eSblMp3xjEflUH8Xrcvthnsu6GvCee3PXe5fG1IkMe
+         B7VF2A9/4ooblmWBu+OwQmmvRAN4pvgzw9f1uRw/uduAT/QUi1GoCzx40P2AXYEWCVyI
+         kEzhD++K06Jb4JYiCIxDY/EnKRy0xHGtpV2PgrKXCdyfpeSkQbSE0pGvHMp3W0xj+eL6
+         Fmt7qd4ejQ+NDbUBP+n1o9hLQDGiVJjV2vLnCA4J/IPHwz8nWWganwuIU9wdRuifSM6X
+         UCHVXg1RMZDqlipOLyuVloYUQfaIVr48U7v3CsoXrq98WdKoI1pquG5uFi2tFqdyFenU
+         TNDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526371; x=1798131171;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QBmfnIMnj7dc1G8/tEacb1KnkjBuhdGUK/Xz7sDp298=;
+        b=AUUOJP9z1F9T+JeG5z4dXaqn59zEKuJUZJZHNcaYp3pWcKLzi6oPz2bG2JRDYJjOOm
+         U8Y1djCDuND6vWZhHZoIXO7OwaLuBu5Kl3g1v3TJ1mBnF9yHVzBjLK3+8zudun6mvx8F
+         7EfxZUGyTWj/+Q2rY4ETOEqfK2O3Cwq5C1Q39xX0TvcDyldzaDkf/THg8k7W9MVSfZtv
+         npfeVVirKoXks/TJ7b+KVnrhfgIYyPRR3k2qNaiWrsZ/snpomVNbE87T76MyInBDMSj4
+         v0DTEG339e8U0PDc/ZFcXFUaKQ269to+RLJ0iWSotLgC3WSMjUTSifaFNWzM2Y/INuWA
+         dqXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNxcIJDVJhpOVD85O6pk+mrawmJ1zlb4PYQ041oIEckzOdWmfsHA/LLVLcBhjzZHO8MgM2L0uFLer8jnzPtjrB@lists.infradead.org
+X-Gm-Message-State: AB4q+uF0YnXEu0M/Zt7xDVCgX9OQKqBcBJq7ktq798b3vy49JjLlFsKL
+	1zBut5OLR7YxkEkG/GLn+KmRaediDFbhRxwBXEAU6axes1dOKJaUbjC0
+X-Gm-Gg: AZFdTZdXwHXjWXweT/yskw4+8RyWNxILIhAWvf5cyBYW1adwJeP4eQw6zLGp46fH7Cv
+	HnHvKY7LZMN7xZOx9CQyCQ1tRK4q+E8kKuCvXCrRpjppSHFWAOl4Ws5jIun/oWjD+yxmwTB93yS
+	1eP3cXb2FzCHUGNM2iqdAxOI8eT8wec1R5mPvX/1xDx2axldNWr/UGA9vDWn28Z+DF8f9MwPJYu
+	dfpINji7otxVOxKFOY3xddG0zq5FzQY3sES+w5IZV76NesZ4qIxqydXIVRV6P6NXr46qxqPMzhg
+	hVpThyWpUAb5cIF4ZYQjGu/sNShcFExGhTbUCO4k0pmW8A5JCInfAHJXgO8eMV27nw/NpwmX4Am
+	8n3oLRdREQ6EHLuGL+9RN9aybrnfDmaYrf/xLjoBMTfOwcUgH/AKIeceUSFEse98aCLuUNJ7YAz
+	PA2xk4r8Cx+wmewu5LeQWlRC9W3IuJxS+PFyjz0WBcegoi4XJ6bNjWakJK6W/uViEW3pvpCeHm3
+	HKDbuPYLvMjDsaJ5QPg0fZUUJMs1DibiXwowMqAOD2HY6CjzZi0Rqv8cblrujGOGUPmzUlZskwe
+	37fCdA0U5ebjsshfmtOb0YSHz44dEKOMsHf/bc2y+iekZrEQvSD6qk+l7CS7X6BKXT41/YKByZd
+	gFIbr34k/Ngy9KDIaLTu7Y3Tbt/uA37Qmhxbn2NdQCw==
+X-Received: by 2002:a05:7300:7b92:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38a725d9be0mr3160309eec.17.1797526370736;
+        Thu, 17 Dec 2026 08:52:50 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm22600755eec.27.2026.12.17.08.52.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:52:50 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Zhang Yinkui <yinkui.zhang@nanocode.cn>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Weihong Guan <weihong.guan@gmail.com>
+Subject: [PATCH v2 0/3] Add the YourLand CodeBook
+Date: Thu, 17 Dec 2026 16:52:41 +0000
+Message-ID: <20261217165244.2284702-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-beagley-ai-display-v7-10-cc226a0642d0@ideasonboard.com>
-References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
-In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>, 
- Andrew Davis <afd@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7330;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=r+iMUhfBdxMOzrzIeiuF3LsiLXh70dRdq0tKng7FViQ=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLHtX1+b4pIthA6bgCPxE//jy5IFK6YquofK
- J0GzQlr1KGJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxwAKCRD6PaqMvJYe
- 9R5AEACJ8IGoxbhPaOUuPeYYTPvZkb3BVR4Vfwhhv/3jm1XS/AcuXl4D2r2U1qR3H9z8L01vO40
- rEd5u0VcQDBjduOdeeesolFO/ZAcecflhJ7otNUptNKKLWuZOmnXzmv+GuCJVnVa+gR/JdMIHB4
- G2JvHU816N6KrCxAiBbmoSiagCsVEsoG3dPfSL55hgAmBmk99Q9S8yx9tB5jdZYSbNvtFU74gct
- XLPYU8ca+XQiHC5Dime2OtOUpDFm8Aye0b/cUE7KCoAVW3gpuKvvqJ9C/aDdBxgcoYj1dGPEArS
- 4IeqRKkXoNAx5e6dLSGkOO/eTLIWirsY7vxCE9wt9Anp3obnQfT9L5u8HTBWTnuzkqAoPaFhyav
- tf1jEdH4uXWrXrDSAvTznnWdm8vY1X0Rt/oGXtqrUFWxoKqhVK6k8VJF+IXOBxtxkQriEQlvlBj
- sUULXAi7+nIqjMNYStUC6fYDXJvelgjqp/BsnMwW59jBXp7/s8hWCqg/TG5YHpCs+GMdtUPFGOF
- 8nBP+xXq1o+TUu/8Yb3U1ypRor0yVJfUb9ebte/FIaj7gqA4SH1CX5srqBCqW2QBBvNXyRCbIDC
- kfNX0G+KSSCDi64/3btwuR8T9PRzBvkdwn2cZEtuFINlgAi4J6HNFTwRjhGIg/eMGYKpjxyl377
- AF0b+YI8J56nB3Q==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_085033_638835_131D54DB 
-X-CRM114-Status: GOOD (  11.47  )
+X-CRM114-CacheID: sfid-20261217_085252_436312_DA8D2913 
+X-CRM114-Status: GOOD (  15.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,253 +105,79 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Andrew Davis <afd@ti.com>
+The YourLand CodeBook is a 14-inch RK3588 laptop made by Gedu
+Information Technology (Shanghai) Ltd., whose brand YourLand is. This
+series adds the company's vendor prefix, nanocode (after its website,
+nanocode.cn), the board's binding and the board's devicetree. The
+company agreed to the board going upstream; Zhang Yinkui of Gedu is on
+Cc.
 
-Enable HDMI support for BeagleY-AI platform. The display controller used is
-TIDSS and the HDMI bridge used is IT66122.
+The board's Bluetooth node uses the BCM43752 compatible from a separate
+binding patch, sent to the Bluetooth maintainers on its own:
+https://lore.kernel.org/r/20261217165157.2284544-1-weihong.guan@gmail.com
+The devicetree depends on it: until the binding is applied, dtbs_check
+flags that compatible, so 3/3 should wait for it.
 
-Based on DT by: Robert Nelson <robertcnelson@gmail.com>
+Tested on the machine: a 7.4-rc6 based kernel booted with this
+devicetree, built from for-next (b26739a00150): the eDP panel and backlight, HDMI0 (a
+monitor's EDID and ELD, page flips, audio), NVMe, eMMC, microSD, SPI
+NOR, Wi-Fi and Bluetooth (on the fallback compatible), the keyboard,
+touchpad and both USB-A ports (USB storage, each with its VBUS switch),
+USB 3 on the left USB-C port, the USB camera, the GPU (panthor; Mesa
+Panfrost GLES 3.1 and PanVK), the NPU (Rocket, Teflon), video decoding
+(a conformance vector each for H.264 on Hantro and HEVC on rkvdec), CPU
+DVFS, audio playback and recording (built-in microphone), the RTC, the
+lid switch and the charge LEDs.
 
-Signed-off-by: Andrew Davis <afd@ti.com>
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-[tomi.valkeinen: cosmetic fixes]
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
----
- arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts | 178 +++++++++++++++++++++++++
- 1 file changed, 178 insertions(+)
+Besides the usual Rockchip options, the board needs
+CONFIG_DRM_DISPLAY_CONNECTOR (HDMI0's 5 V supply),
+CONFIG_SND_SOC_SIMPLE_AMPLIFIER and CONFIG_SND_SOC_ES8326; arm64
+defconfig has the first two as modules, not the codec. brcmfmac looks
+for the Wi-Fi NVRAM as brcmfmac43752-sdio.nanocode,codebook.txt.
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-index 8b4b3b80a29d..ef5205232e5d 100644
---- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-+++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-@@ -159,6 +159,34 @@ dsi_csi_mux: mux-controller {
- 		/* state = SEL + 2*OE : 0 = DSI0, 1 = CSI1, 2,3 = off */
- 		idle-state = <2>;
- 	};
-+
-+	hdmi0: connector-hdmi {
-+		compatible = "hdmi-connector";
-+		label = "hdmi";
-+		type = "d";
-+		port {
-+			hdmi_connector_in: endpoint {
-+				remote-endpoint = <&it66122_out>;
-+			};
-+		};
-+	};
-+
-+	sound0: sound {
-+		compatible = "simple-audio-card";
-+		simple-audio-card,name = "it66122 HDMI";
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,bitclock-master = <&hdmi_dailink_master>;
-+		simple-audio-card,frame-master = <&hdmi_dailink_master>;
-+
-+		hdmi_dailink_master: simple-audio-card,cpu {
-+			sound-dai = <&mcasp1>;
-+			system-clock-direction-out;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&it66122>;
-+		};
-+	};
- };
- 
- &main_pmx0 {
-@@ -205,6 +233,13 @@ J722S_IOPAD(0x0240, PIN_INPUT, 7) /* (B24) MMC1_SDCD.GPIO1_48 */
- 		bootph-all;
- 	};
- 
-+	main_i2c1_pins_default: main-i2c1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x01e8, PIN_INPUT_PULLUP, 0) /* (C24) I2C1_SCL */
-+			J722S_IOPAD(0x01ec, PIN_INPUT_PULLUP, 0) /* (A22) I2C1_SDA */
-+		>;
-+	};
-+
- 	mdio_pins_default: mdio-default-pins {
- 		pinctrl-single,pins = <
- 			J722S_IOPAD(0x0160, PIN_OUTPUT, 0) /* (AC24) MDIO0_MDC */
-@@ -254,6 +289,47 @@ vdd_3v3_sd_pins_default: vdd-3v3-sd-default-pins {
- 			J722S_IOPAD(0x0254, PIN_OUTPUT, 7) /* (E25) USB0_DRVVBUS.GPIO1_50 */
- 		>;
- 	};
-+
-+	dss1_pins_default: dss1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0100, PIN_OUTPUT, 0) /* (AB23) VOUT0_VSYNC */
-+			J722S_IOPAD(0x00f8, PIN_OUTPUT, 0) /* (AB24) VOUT0_HSYNC */
-+			J722S_IOPAD(0x0104, PIN_OUTPUT, 0) /* (AC26) VOUT0_PCLK */
-+			J722S_IOPAD(0x00fc, PIN_OUTPUT, 0) /* (AC27) VOUT0_DE */
-+			J722S_IOPAD(0x00b8, PIN_OUTPUT, 0) /* (W27) VOUT0_DATA0 */
-+			J722S_IOPAD(0x00bc, PIN_OUTPUT, 0) /* (W25) VOUT0_DATA1 */
-+			J722S_IOPAD(0x00c0, PIN_OUTPUT, 0) /* (W24) VOUT0_DATA2 */
-+			J722S_IOPAD(0x00c4, PIN_OUTPUT, 0) /* (W23) VOUT0_DATA3 */
-+			J722S_IOPAD(0x00c8, PIN_OUTPUT, 0) /* (W22) VOUT0_DATA4 */
-+			J722S_IOPAD(0x00cc, PIN_OUTPUT, 0) /* (W21) VOUT0_DATA5 */
-+			J722S_IOPAD(0x00d0, PIN_OUTPUT, 0) /* (Y26) VOUT0_DATA6 */
-+			J722S_IOPAD(0x00d4, PIN_OUTPUT, 0) /* (Y27) VOUT0_DATA7 */
-+			J722S_IOPAD(0x00d8, PIN_OUTPUT, 0) /* (AA24) VOUT0_DATA8 */
-+			J722S_IOPAD(0x00dc, PIN_OUTPUT, 0) /* (AA27) VOUT0_DATA9 */
-+			J722S_IOPAD(0x00e0, PIN_OUTPUT, 0) /* (AA25) VOUT0_DATA10 */
-+			J722S_IOPAD(0x00e4, PIN_OUTPUT, 0) /* (AB25) VOUT0_DATA11 */
-+			J722S_IOPAD(0x00e8, PIN_OUTPUT, 0) /* (AA23) VOUT0_DATA12 */
-+			J722S_IOPAD(0x00ec, PIN_OUTPUT, 0) /* (AA22) VOUT0_DATA13 */
-+			J722S_IOPAD(0x00f0, PIN_OUTPUT, 0) /* (AB26) VOUT0_DATA14 */
-+			J722S_IOPAD(0x00f4, PIN_OUTPUT, 0) /* (AB27) VOUT0_DATA15 */
-+			J722S_IOPAD(0x005c, PIN_OUTPUT, 1) /* (AC25) GPMC0_AD8.VOUT0_DATA16 */
-+			J722S_IOPAD(0x0060, PIN_OUTPUT, 1) /* (U26) GPMC0_AD9.VOUT0_DATA17 */
-+			J722S_IOPAD(0x0064, PIN_OUTPUT, 1) /* (V27) GPMC0_AD10.VOUT0_DATA18 */
-+			J722S_IOPAD(0x0068, PIN_OUTPUT, 1) /* (V25) GPMC0_AD11.VOUT0_DATA19 */
-+			J722S_IOPAD(0x006c, PIN_OUTPUT, 1) /* (V26) GPMC0_AD12.VOUT0_DATA20 */
-+			J722S_IOPAD(0x0070, PIN_OUTPUT, 1) /* (V24) GPMC0_AD13.VOUT0_DATA21 */
-+			J722S_IOPAD(0x0074, PIN_OUTPUT, 1) /* (V22) GPMC0_AD14.VOUT0_DATA22 */
-+			J722S_IOPAD(0x0078, PIN_OUTPUT, 1) /* (V23) GPMC0_AD15.VOUT0_DATA23 */
-+		>;
-+	};
-+
-+	main_mcasp1_pins_default: main-mcasp1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0090, PIN_INPUT, 2) /* (P27) GPMC0_BE0n_CLE.MCASP1_ACLKX */
-+			J722S_IOPAD(0x0098, PIN_INPUT, 2) /* (V21) GPMC0_WAIT0.MCASP1_AFSX */
-+			J722S_IOPAD(0x008c, PIN_OUTPUT, 2) /* (N23) GPMC0_WEn.MCASP1_AXR0 */
-+		>;
-+	};
- };
- 
- &cpsw3g {
-@@ -334,6 +410,13 @@ J722S_MCU_IOPAD(0x050, PIN_INPUT_PULLUP, 0)	/* (C6) WKUP_I2C1_SDA */
- 		>;
- 		bootph-all;
- 	};
-+
-+	hdmi_gpio_pins_default: hdmi-gpio-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_MCU_IOPAD(0x0038, PIN_INPUT_PULLUP | PIN_DEBOUNCE_CONF6, 7) /* (D8) MCU_MCAN0_RX.MCU_GPIO0_14 HDMI_INTn */
-+			J722S_MCU_IOPAD(0x0034, PIN_OUTPUT_PULLUP, 7) /* (B2) MCU_MCAN0_TX.MCU_GPIO0_13 HDMI_RSTn */
-+		>;
-+	};
- };
- 
- &wkup_uart0 {
-@@ -435,6 +518,54 @@ rtc: rtc@68 {
- 	};
- };
- 
-+&main_i2c1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_i2c1_pins_default>;
-+	clock-frequency = <400000>;
-+
-+	it66122: bridge-hdmi@4c {
-+		compatible = "ite,it66122";
-+		reg = <0x4c>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hdmi_gpio_pins_default>;
-+		vcn33-supply = <&vdd_3v3>;
-+		vcn18-supply = <&buck2_reg>;
-+		vrf12-supply = <&ldo2_reg>;
-+		reset-gpios = <&mcu_gpio0 13 GPIO_ACTIVE_LOW>;
-+		interrupt-parent = <&mcu_gpio0>;
-+		interrupts = <14 IRQ_TYPE_EDGE_FALLING>;
-+		#sound-dai-cells = <0>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			/*
-+			 * HDMI can be serviced with 3 potential VPs -
-+			 * (DSS0 VP1 / DSS1 VP0 / DSS1 VP1).
-+			 * For now, we will service it with DSS1 VP0.
-+			 */
-+			port@0 {
-+				reg = <0>;
-+
-+				it66122_in: endpoint {
-+					bus-width = <24>;
-+					remote-endpoint = <&dss1_dpi0_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				it66122_out: endpoint {
-+					remote-endpoint = <&hdmi_connector_in>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &sdhci1 {
- 	/* SD/MMC */
- 	vmmc-supply = <&vdd_mmc1>;
-@@ -467,4 +598,51 @@ &main_i2c2 {
- 	status = "disabled";
- };
- 
-+&dss1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&dss1_pins_default>;
-+
-+	clocks = <&k3_clks 232 8>,
-+		 <&k3_clks 232 0>,
-+		 <&k3_clks 232 4>;
-+
-+	assigned-clocks = <&k3_clks 241 0>, /* DSS1-VP0 */
-+			  <&k3_clks 240 0>, /* DSS1-VP1 */
-+			  <&k3_clks 245 0>; /* DPI Output */
-+
-+	assigned-clock-parents = <&k3_clks 241 2>, /* PLL 17 HDMI */
-+				 <&k3_clks 240 1>, /* PLL 18 DSI */
-+				 <&k3_clks 245 2>; /* DSS1-DPI0 */
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		/* DSS1-VP0: DPI/HDMI Output */
-+		port@0 {
-+			reg = <0>;
-+
-+			dss1_dpi0_out: endpoint {
-+				remote-endpoint = <&it66122_in>;
-+			};
-+		};
-+	};
-+};
-+
-+&mcasp1 {
-+	status = "okay";
-+	#sound-dai-cells = <0>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_mcasp1_pins_default>;
-+	op-mode = <0>; /* MCASP_IIS_MODE */
-+	tdm-slots = <2>;
-+	serial-dir = <  /* 0: INACTIVE, 1: TX, 2: RX */
-+		1 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+	>;
-+};
-+
- #include "k3-j722s-ti-ipc-firmware.dtsi"
+Left for a later series: the SC8886 battery charger (waiting for its
+binding), the CW2017 fuel gauge, the USB-C PD controller and suspend.
 
+The devicetree was written with the help of an AI coding assistant
+(Claude); I reviewed every line and ran the tests above on the hardware.
+
+Changes in v2:
+- vendor prefix nanocode for Gedu Information Technology (Shanghai)
+  Ltd., instead of yourland (Conor); compatible nanocode,codebook, file
+  rk3588-nanocode-codebook.dts
+- the BCM43752 binding sent on its own (Heiko)
+- devicetree: comments that only repeated the node dropped (Heiko); the
+  two USB-A ports' VBUS switches added (v1 relied on the bootloader
+  leaving them on); microSD at most 150 MHz (SDR104 at 200 MHz fails
+  reads); GPU sram-supply, microSD supply no longer always-on, no
+  cap-mmc-highspeed, nodes leds and charger (Sashiko); the commit
+  message says why the left USB-C port is host-only and why the
+  headset microphone isn't used yet
+- Link to v1: https://lore.kernel.org/r/20261216135757.2179563-1-weihong.guan@gmail.com
+
+Weihong Guan (3):
+  dt-bindings: vendor-prefixes: Add Gedu Information Technology
+  dt-bindings: arm: rockchip: Add YourLand CodeBook
+  arm64: dts: rockchip: Add YourLand CodeBook
+
+ .../devicetree/bindings/arm/rockchip.yaml     |    5 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |    2 +
+ arch/arm64/boot/dts/rockchip/Makefile         |    1 +
+ .../dts/rockchip/rk3588-nanocode-codebook.dts | 1418 +++++++++++++++++
+ 4 files changed, 1426 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dts
+
+
+base-commit: b26739a0015c6bf48c488be6965c86b4ae0e95b9
 -- 
-2.53.0
+2.47.3
 
 
