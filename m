@@ -2,86 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DAD606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:17:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EED606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hZR9EHe2;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lORZRGOI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gjCgbHs2;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EG8UFuyZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1YYZVh6G5TtZZdiIVp7DyU59y1SjPkP2zEjhxfmQvhc=; b=hZR9EHe2Y/sHSB
-	YKU3AfJSU7G0c9gXn1dWSSExgGPciNhb+5JaBHkgpKla7n8xjSY9ZAAvfs085xtkeqApfmaxBPJ/V
-	ohqnOc5vdYB2wyIOEnVedBEIKP6JufAcjHCzbwyQ9EhPgoNGY/Pw1ND6K3cVfhzwb97HXxVjeXhZY
-	D+iqerAiRnNHwOOng1SQ/CHm3BcNEZW6v0fAGL5NRhubyvbU31JUdFUo6JKxCsZwXiZGKLs+ODnjL
-	bbH4Nypm/DcZXwixIgNAFjsh1Hzds02qcuCbSZEq4GkqY4OYNrox5XeOptT9qbtRLgLCwGaHCuB46
-	s/kEhachqLZ4vS+pMaFQ==;
+	List-Owner; bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=; b=gjCgbHs2fAfxbQ
+	9Snc4On0Fz5NbNyFApi7wNlc0zfhUA8H1sLJgOFB1UpMxxshn4ErJLdnkyoFq4j5kvJInqiZwJ+2d
+	Jt4BwW0LbvNuta+JCJT69vel9CfLPbWNW8EkD4ZjHyO/hxOHJ6MMsdGu16XcgTm1KCZZDTruoUn+8
+	3theBrmOraHV4kM5k/932Er0YipIDc9K18bKCPq5sHOF7Sdt7C53DCO/LKyv+2uT6CEZSDy1FXAYt
+	5pQnjR3q0caP3rF7VnIZ5eXWuoAg5+nBHwpC1VzaccjLdGAyPqTBKRTYIhSaBAtd39afqQVbfCXwT
+	1zqsc/Adr6dk1zUpQgJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7cC-0000000GBUm-3u3q;
-	Thu, 17 Dec 2026 09:17:32 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xe7cD-0000000GBVA-0EIv;
+	Thu, 17 Dec 2026 09:17:33 +0000
+Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7c2-0000000GBQv-39YL
+	id 1xe7c3-0000000GBRQ-3Nip
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 09:17:24 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so3690745e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 01:17:22 -0800 (PST)
+	Thu, 17 Dec 2026 09:17:25 +0000
+Received: by mail-ed1-x52f.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so665259a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 01:17:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797499041; x=1798103841; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1797499042; x=1798103842; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1YYZVh6G5TtZZdiIVp7DyU59y1SjPkP2zEjhxfmQvhc=;
-        b=lORZRGOIkJB05K8faqXRjXFAL7257lCRhQLCIDa0za7Jix1TpzVHSxPXJY6KP9FX94
-         f4QzEo9ogNf6BrIkUzLuXoX0bhAQ+MHE+zspMYANAYRIbifldZf3PRpoRH1Z3ipvubgK
-         Tmmj2/n9hbbvqAgp2yt8E9Myt1zDwwZDfJsM46uqcGbPxUAP3eP4thjhFf+3bro92FG+
-         RMremW22dfvqniEAiNIo2sP+a4sCXQ63MFEu2sL9zvwe9KBXljqlsDwdz1ot0ybdEX9W
-         aGJA/i9beupfWCLIZjRL3hoMI5kMc9Day5huyGtMOR+MZawU8TWV4yiy/EshHccPydA7
-         GH8Q==
+        bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=;
+        b=EG8UFuyZqCF8UnZaM4KfVkFh70ifKNVssJCWwanM+EiIds/bCVgaFbKYphbciUFk5y
+         04JS6DJQVZFniD8lMPvazrfak+6rLMOfOmA9EgU87KmIxcENivRQAJBE3icZ4EWGWYCz
+         ob54fdW65sOt5iRyGstSW6xRqlf61rWkTq3Q5u6IxvOp98ip2PaBrQkGUxgEY1owpVkH
+         3g5Z2+faIUZVTiyFbyMBQYJeEY2MKa8/KsXePI1DQRhx8/bPU7W7bf1urmwkkISzRabP
+         qowPe+vmmKx7k0+HbbIZpxDNHtkNujnzQUFZbBxBxrbKq6VN47/7FOn9/RZf3U8k2WuC
+         5oNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499041; x=1798103841;
+        d=1e100.net; s=20260707; t=1797499042; x=1798103842;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1YYZVh6G5TtZZdiIVp7DyU59y1SjPkP2zEjhxfmQvhc=;
-        b=n3L1+Pd0UsJ0Xd0fhCA/urMJfnW9IFzB1xzPp6sESH/exfaMmBwlBfFmMG+1Jke42n
-         mT2TRGS0oCcqWXgUPziQROKnnHxvc4YsJdpZqrVD0V8Rtq5/AN6W1XMxPP2OefzQUf9B
-         heEBY2Ilw5SubJf8ZT27cwT7mGkGSf2TevBIPLDwCxm/hkhV5kUvcrNO+kllyR+p525k
-         oBR0Q4fscAr5+xf++qO3ef0Sx0gTBb2YIfNeBi8VDbE/s7UqaSRcTUD+LQWtVVixK8vF
-         oabhUlvo+BQoTTpGXg6gIHl5C/0hV9QLZhroCYuSXBzq+MxKxBiEdvZfimCd9j1XBNlM
-         8zaA==
-X-Forwarded-Encrypted: i=1; AL+hErFY6nJA5H9J6fYdfPX25HFz8x2DCgRLhcBpR8Af6pALVATkECw1lTE2op3qIfoS+9ikyEWxs5UgEhsI0pOK6rgY@lists.infradead.org
-X-Gm-Message-State: AB4q+uHMk44tVrp6+kIeQsRo6NEEIMQqeUCUki92rCLZhptbCnfGJFUH
-	2F0SuLmC67HG8UE6fdTwuacC8dig6Ubd1QoL8nqEahx7YmhIxz4p5S9/JmN42iP/Iyg=
-X-Gm-Gg: AZFdTZcxaTaZHM6F95x3CDuTZiXuncW8742pNkR+kibFfQel1bEx4Fv6yKBXdjmZ0OI
-	omUFH8bvSxs/lLdFFqc8X4GaTL2dEHbmv+4reApTBO5wYdRqmCwaqhfyP4x+sWtBIb3kv/v1ud1
-	2yNAvgC+brzZljKGcnHv4Iq5CBmlMWRlaT8h1/yVznsr09L+RYKwpehcuaiDuSvhZi7y9abe5I8
-	aNAKHawA5aK4czX3S20Eqf6HC39XwWrsKQ1aULSJ3dWMUo1Od2xBauIIMfasQfzpGlxtsmtvAkf
-	mfnIEXK1eEubeUprsfAcAhUJ/23PYBz/vHMOZMeKc6vVdY99CQuQqA00mdviJPSX4PCdPbnaU5i
-	WqD8zIDt8PykGSOrZITCTbgcazfQmEYEcPotZeaPnTWKDt/y9P1feSMHDrXPVhJqa7LuKu3pI5N
-	qEhdRtpIfbfHaysrtlmrrOeucXlyDt8PdxMhWANRdJxdwYuWIJYGnOsqc4pBXW5i3my4kWPTTt0
-	18edNv70EhfsEbrYbA8AAtguyc0mR9RvG0n7d0nimjPpMMMLXDMC+AWAoQampcUhcE4fy6NMXFi
-	3bxW6xhDU+Pph81uqE0wjq7HRv9a0pj6PgiD68EjhRyKPfySc5WMJ0AqmfPl08A=
-X-Received: by 2002:a05:600c:1988:b0:4bc:3399:c9ad with SMTP id 5b1f17b1804b1-4bd9e0badfbmr22131705e9.13.1797499040721;
-        Thu, 17 Dec 2026 01:17:20 -0800 (PST)
+        bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=;
+        b=ml6OkpI0UfEY1BzoYtxnlvNHQEWRW2AbCLX95kHyvU7QEbPdlZQNklqx5p4jK5OHwc
+         6fVEp4VPUsfhyX/1UbpSVkgFkFgEqFmvy+N9Ts4zxnpNtggLKU80f6qInbiKl+SRnjH2
+         4ECmRps9QBV86DEaUF9hFc6lPFxa8pEBwwXKk1tgQ1y5kwvsa3Lqwxq9hFqJmqmEes/4
+         B9ltNMeQt+aVshNSXNGuRvzF56Cgl5ljETlWdpyRilR5j7QSOC0hNvWhrSE6DpnpCZFP
+         yEjt2HzRGkL0uKHwgGPN6taK1N8h83nhSMWyUkZ4sNog44Ac+8ywFt6e4zVGvprOHwZh
+         mx8w==
+X-Forwarded-Encrypted: i=1; AL+hErESy+34BTIbMUBmCvZDN7V+DXockzbfp/yqu0u8fchw2XMtVQQpZtIOOagwc/mgjCAJYw2gosEBe+zpbY/8Ybku@lists.infradead.org
+X-Gm-Message-State: AB4q+uHPMCV8PC+vtkHPsgJ9mZUPzrDiPAjt+cjdcyXJUnzlyfIh1dt7
+	X7G939nmO5TfWzYHtrCuIvtkJ/lNr329yIBAhzdDUYffkB6+x2WibczlzMflcr/O0Pk=
+X-Gm-Gg: AZFdTZfyhJRU1EDxENXauYtI9KN1TZST+DcKuCznDsgMT69zkzpUM0pf+4ExY+1I6XA
+	a1j0Jl3/OxqUYPOaujdtubGqXw1sRUkgbWnowBS2Bt5flHNN66IDolbymHE1G2fbHTrY8pFhOE+
+	f/ZMqHOCvRL79hUY+XtxJm5kBWVFqzj+NYt7WRQTt3BPf6U9wS2/DF+FsCAjuF8x+qE2WZpLny9
+	Cc0oYi/8i82dAaNLuhmwOPW69TYwWiX+5Fwr6CiEimHlB+ify09fhw9rXY3eSgJ8y0XK5wnEnIy
+	J7C0Z9hH7BWg5VKVNrhV9Ac+cF36Q2CLYA3Jin0Cun5Onnuh/KwsoxfiOH4gmXuEsXihd1NG1ur
+	xk1XYoIsiHwHRGpvjDRXAPBsNSVz0m+BxDUeECYNshKAkfMT1llnyauXc4r1qVoRUbuzP5BFUiQ
+	np0may/WFhv1rfy+gN6rsHafz+ebjxPZjpeRDVzmrdA+2GeUva6W6qBq3i36oqFvpUbrRkINLv5
+	xgpy+yo+lc6wZKbmxcnUapO8o/7Z9Jm9zzUqPLQpXnGiTEBK4uHOwvqycNFWr1rPCZQyIi+eiTo
+	b09nUhWAFDVp1g2sglPe+c4FC8xG0PlNcUpFkaGEP0KqRBI+XifeLNDqaWIfuDSQ4+mp6MDXx+7
+	d/bKt1Y8R
+X-Received: by 2002:a05:6402:4598:b0:6c4:3497:40e0 with SMTP id 4fb4d7f45d1cf-6cb36342160mr605061a12.27.1797499041701;
+        Thu, 17 Dec 2026 01:17:21 -0800 (PST)
 Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:43a9:ca72:f45c:1602])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm11072681f8f.48.2026.12.17.01.17.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm11072681f8f.48.2026.12.17.01.17.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:17:20 -0800 (PST)
+        Thu, 17 Dec 2026 01:17:21 -0800 (PST)
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Thu, 17 Dec 2026 10:16:23 +0100
-Subject: [PATCH v2 2/3] dt-bindings: timer: arm,arch_timer: Allow ARMv7
+Date: Thu, 17 Dec 2026 10:16:24 +0100
+Subject: [PATCH v2 3/3] clocksource/drivers/arm_arch_timer: Allow ARMv7
  timer without interrupt
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-arm-arch-timer-mmio-early-v2-2-2e3365a99012@linaro.org>
+Message-Id: <20261217-arm-arch-timer-mmio-early-v2-3-2e3365a99012@linaro.org>
 References: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
 In-Reply-To: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
 To: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
@@ -93,8 +94,8 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-arm-msm@vger.kernel.org, Jack Matthews <jack@jackmatthe.ws>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_011722_812830_D144030F 
-X-CRM114-Status: GOOD (  13.19  )
+X-CRM114-CacheID: sfid-20261217_011723_900077_029E73C2 
+X-CRM114-Status: GOOD (  23.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,49 +121,238 @@ The vendor software uses the memory-mapped architected timer for
 interrupts and does not describe the per-core timer.
 
 The architected timer itself is functional (CNTV_CTL has ISTATUS asserted
-when the timer condition triggers) and the system counter remains readable
-through CP15 even when timer interrupts are unavailable. This can be used
-to measure elapsed time and to generate periodic events for WFE loops.
+when the timer condition triggers), but it cannot be used as clock-event
+device without an IRQ at the GIC.
 
-Allow the standalone arm,armv7-timer compatible to describe this mode when
-no interrupts are specified. Keep the existing interrupt requirements for
-the other compatible combinations.
+Nevertheless, allowing the timer to operate in "counter-only" mode without
+interrupt has multiple advantages for Linux:
+
+ 1. Calibrating the delay loop during early boot requires a timer
+    interrupt, but the memory-mapped architected timer on MDM9607 that
+    provides the interrupt is probed too late. With the CP15 timer
+    available as counter, the calibration is skipped and the counter is
+    used as delay timer.
+
+ 2. Userspace programs can access the counter directly through the vDSO.
+
+ 3. Event stream generation can be enabled for periodically waking up CPUs
+    from WFE loops.
+
+Refactor the driver and add checks where necessary to allow operation
+without interrupt. Register the clocksource, but skip per-CPU clock event
+setup. Keep the CPU hotplug and power-management setup for counter access
+and event stream support.
 
 Link: https://lore.kernel.org/r/akKN8EKAOT7GTzdV@linaro.org/
 Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 ---
-My thought to make interrupts optional for arm,armv7-timer instead of a
-custom compatible was that the timer itself works as intended, only the
-integration in the SoC omits the interrupt. This is somewhat comparable to
-a generic I2C touchscreen or sensor without the interrupt line connected
-where we need to fall back to polling.
+ drivers/clocksource/arm_arch_timer.c | 75 ++++++++++++++++++++++++------------
+ 1 file changed, 51 insertions(+), 24 deletions(-)
 
-I'm happy to make this conditional to a qcom,mdm9607-armv7-timer compatible
-though if you prefer.
----
- Documentation/devicetree/bindings/timer/arm,arch_timer.yaml | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml b/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
-index c65e48a155ab..34364b78fa18 100644
---- a/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
-+++ b/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
-@@ -108,6 +108,15 @@ oneOf:
-   - required:
-       - interrupts-extended
+diff --git a/drivers/clocksource/arm_arch_timer.c b/drivers/clocksource/arm_arch_timer.c
+index cc9a8b399004..f5e4d30ca6b4 100644
+--- a/drivers/clocksource/arm_arch_timer.c
++++ b/drivers/clocksource/arm_arch_timer.c
+@@ -52,6 +52,7 @@ static const char *arch_timer_ppi_names[ARCH_TIMER_MAX_TIMER_PPI] = {
+ };
  
-+  # Some ARMv7 SoCs (e.g. Qualcomm MDM9607) have a functional architected timer,
-+  # but there is no visible interrupt in the GIC. The timer can be only used as
-+  # a counter, so the SoC must have another working timer to function properly.
-+  - properties:
-+      compatible:
-+        const: arm,armv7-timer
-+      interrupts: false
-+      interrupts-extended: false
+ static struct clock_event_device __percpu *arch_timer_evt;
++static bool arch_timer_probed __initdata;
+ 
+ static enum arch_timer_ppi_nr arch_timer_uses_ppi __ro_after_init = ARCH_TIMER_VIRT_PPI;
+ static bool arch_timer_c3stop __ro_after_init;
+@@ -766,7 +767,7 @@ static int arch_timer_evtstrm_dying_cpu(unsigned int cpu)
+ 
+ static int __init arch_timer_evtstrm_register(void)
+ {
+-	if (!arch_timer_evt || !evtstrm_enable)
++	if (!arch_timer_probed || !evtstrm_enable)
+ 		return 0;
+ 
+ 	return cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_EVTSTRM_STARTING,
+@@ -820,7 +821,7 @@ static u32 check_ppi_trigger(int irq)
+ 	return flags;
+ }
+ 
+-static int arch_timer_starting_cpu(unsigned int cpu)
++static void arch_timer_setup_irq(void)
+ {
+ 	struct clock_event_device *clk = this_cpu_ptr(arch_timer_evt);
+ 	u32 flags;
+@@ -835,6 +836,12 @@ static int arch_timer_starting_cpu(unsigned int cpu)
+ 		enable_percpu_irq(arch_timer_ppi[ARCH_TIMER_PHYS_NONSECURE_PPI],
+ 				  flags);
+ 	}
++}
 +
- examples:
-   - |
-     timer {
++static int arch_timer_starting_cpu(unsigned int cpu)
++{
++	if (arch_timer_evt)
++		arch_timer_setup_irq();
+ 
+ 	arch_counter_set_user_access();
+ 
+@@ -958,9 +965,8 @@ static void arch_timer_stop(struct clock_event_device *clk)
+ 
+ static int arch_timer_dying_cpu(unsigned int cpu)
+ {
+-	struct clock_event_device *clk = this_cpu_ptr(arch_timer_evt);
+-
+-	arch_timer_stop(clk);
++	if (arch_timer_evt)
++		arch_timer_stop(this_cpu_ptr(arch_timer_evt));
+ 	return 0;
+ }
+ 
+@@ -1007,6 +1013,24 @@ static void __init arch_timer_cpu_pm_deinit(void)
+ }
+ #endif
+ 
++static int __init arch_timer_setup_pm(void)
++{
++	int err;
++
++	err = arch_timer_cpu_pm_init();
++	if (err)
++		return err;
++
++	/* Register and immediately configure the timer on the boot CPU */
++	err = cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_STARTING,
++				"clockevents/arm/arch_timer:starting",
++				arch_timer_starting_cpu, arch_timer_dying_cpu);
++	if (err)
++		arch_timer_cpu_pm_deinit();
++
++	return err;
++}
++
+ static int __init arch_timer_register(void)
+ {
+ 	int err;
+@@ -1051,21 +1075,12 @@ static int __init arch_timer_register(void)
+ 		goto out_free;
+ 	}
+ 
+-	err = arch_timer_cpu_pm_init();
++	err = arch_timer_setup_pm();
+ 	if (err)
+ 		goto out_unreg_notify;
+ 
+-	/* Register and immediately configure the timer on the boot CPU */
+-	err = cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_STARTING,
+-				"clockevents/arm/arch_timer:starting",
+-				arch_timer_starting_cpu, arch_timer_dying_cpu);
+-	if (err)
+-		goto out_unreg_cpupm;
+ 	return 0;
+ 
+-out_unreg_cpupm:
+-	arch_timer_cpu_pm_deinit();
+-
+ out_unreg_notify:
+ 	free_percpu_irq(arch_timer_ppi[arch_timer_uses_ppi], arch_timer_evt);
+ 	if (arch_timer_has_nonsecure_ppi())
+@@ -1081,6 +1096,7 @@ static int __init arch_timer_register(void)
+ 
+ static int __init arch_timer_common_init(void)
+ {
++	arch_timer_probed = true;
+ 	arch_timer_banner();
+ 	arch_counter_register();
+ 	return arch_timer_arch_init();
+@@ -1109,6 +1125,8 @@ static bool __init has_broken_el2_vtimer(void)
+ 
+ /**
+  * arch_timer_select_ppi() - Select suitable PPI for the current system.
++ * @counter_only: True if the result is only used to select which counter
++ *                register to access.
+  *
+  * On AArch32, if HYP mode is available, we know that the physical
+  * timer has been configured to be accessible from PL1. Use it, so
+@@ -1129,7 +1147,7 @@ static bool __init has_broken_el2_vtimer(void)
+  *
+  * Return: a suitable PPI type for the current system.
+  */
+-static enum arch_timer_ppi_nr __init arch_timer_select_ppi(void)
++static enum arch_timer_ppi_nr __init arch_timer_select_ppi(bool counter_only)
+ {
+ 	if (is_kernel_in_hyp_mode()) {
+ 		if (arch_timer_ppi[ARCH_TIMER_HYP_VIRT_PPI] &&
+@@ -1140,7 +1158,8 @@ static enum arch_timer_ppi_nr __init arch_timer_select_ppi(void)
+ 		return ARCH_TIMER_HYP_PPI;
+ 	}
+ 
+-	if (!is_hyp_mode_available() && arch_timer_ppi[ARCH_TIMER_VIRT_PPI])
++	if (!is_hyp_mode_available() &&
++	    (arch_timer_ppi[ARCH_TIMER_VIRT_PPI] || counter_only))
+ 		return ARCH_TIMER_VIRT_PPI;
+ 
+ 	if (IS_ENABLED(CONFIG_ARM64))
+@@ -1158,15 +1177,18 @@ static void __init arch_timer_populate_kvm_info(void)
+ 
+ static int __init arch_timer_of_init(struct device_node *np)
+ {
++	bool counter_only, has_names;
+ 	int i, irq, ret;
+ 	u32 rate;
+-	bool has_names;
+ 
+-	if (arch_timer_evt) {
++	if (arch_timer_probed) {
+ 		pr_warn("multiple nodes in dt, skipping\n");
+ 		return 0;
+ 	}
+ 
++	counter_only = IS_ENABLED(CONFIG_ARM) &&
++		       !of_property_present(np, "interrupts") &&
++		       !of_property_present(np, "interrupts-extended");
+ 	has_names = of_property_present(np, "interrupt-names");
+ 
+ 	for (i = ARCH_TIMER_PHYS_SECURE_PPI; i < ARCH_TIMER_MAX_TIMER_PPI; i++) {
+@@ -1196,9 +1218,9 @@ static int __init arch_timer_of_init(struct device_node *np)
+ 	    of_property_read_bool(np, "arm,cpu-registers-not-fw-configured"))
+ 		arch_timer_uses_ppi = ARCH_TIMER_PHYS_SECURE_PPI;
+ 	else
+-		arch_timer_uses_ppi = arch_timer_select_ppi();
++		arch_timer_uses_ppi = arch_timer_select_ppi(counter_only);
+ 
+-	if (!arch_timer_ppi[arch_timer_uses_ppi]) {
++	if (!counter_only && !arch_timer_ppi[arch_timer_uses_ppi]) {
+ 		pr_err("No interrupt available, giving up\n");
+ 		return -EINVAL;
+ 	}
+@@ -1207,7 +1229,12 @@ static int __init arch_timer_of_init(struct device_node *np)
+ 	arch_counter_suspend_stop = of_property_read_bool(np,
+ 							 "arm,no-tick-in-suspend");
+ 
+-	ret = arch_timer_register();
++	if (!counter_only) {
++		ret = arch_timer_register();
++	} else {
++		pr_warn("No interrupt available, registering clocksource only\n");
++		ret = arch_timer_setup_pm();
++	}
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1221,7 +1248,7 @@ static int __init arch_timer_acpi_init(struct acpi_table_header *table)
+ {
+ 	int ret;
+ 
+-	if (arch_timer_evt) {
++	if (arch_timer_probed) {
+ 		pr_warn("already initialized, skipping\n");
+ 		return -EINVAL;
+ 	}
+@@ -1247,7 +1274,7 @@ static int __init arch_timer_acpi_init(struct acpi_table_header *table)
+ 		return ret;
+ 	}
+ 
+-	arch_timer_uses_ppi = arch_timer_select_ppi();
++	arch_timer_uses_ppi = arch_timer_select_ppi(false);
+ 	if (!arch_timer_ppi[arch_timer_uses_ppi]) {
+ 		pr_err("No interrupt available, giving up\n");
+ 		return -EINVAL;
 
 -- 
 2.54.0
