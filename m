@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D56606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7495606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oM+EGF5L;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vGYi/3hE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e6j3IjxT;
+	dkim=pass (2048-bit key) header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=TAmcTL6G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
@@ -14,66 +14,70 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ghqc8vE+TOk/rUrDqT8gjOmapee7IwfZ2cy5fqw9zPw=; b=oM+EGF5Lqm/9/ZXdwVomZ6uZFT
-	xNzQGzC7MSvrSYt7a1Y0+oennNs8gxwuwfstZy5Y+/Zn6yW0Xg3X+ysL9cdsfjx5bBt1dsCzHv0Ca
-	/Jtqog8a81dM98ENPEDaQtda+UVqLSdrH4zgNtpWczKFkwnMX//ZxjW5sjV0hDyfa0vJUZ9ODLbA7
-	TMLTdgp7EmZcTs5VsKfkdf92bI19NMLsk+4pOFoeHpkekovnY05yYN1yzGa60yWSM+kaNEE1SMYhW
-	d0AmtHi4ceutMVwsPXZg3gKuAOdRAv88+Of81RVB0E8x6MbEUcleHXfWuAQ4+3LgodQooGd/BPu/c
-	Lgx5jfhw==;
+	bh=NTghxZDgR0U89iWqeMQIyALYsikqKXuhevr9LVKVriE=; b=e6j3IjxTMlaNPRVpYnBzBqfuRK
+	O0jA1OBdTG2Sr6VidGRYoJr5Ir2h6sDsBu5OkhOsMDLHk5Ghbd6M8kbvOzZoPZLkuPxsBJYOHQsGN
+	Rc+7dgmrQ2Hc54V5lldcIsu9bddp8AtqRGUd+42s+zCS9fC1jTqhzViI3eurRWNbex1Of1aElG6iN
+	nbO0Bq0YwOpvkbk/AJhspmbXGA4Hpscl884CQsyrckNi610yu5+XhZD/4E6hZbMk/F+jvY+QdBxOw
+	Xo+sr2ywSDOvT1/IxuAum9OFdXFIWJHhTmgihyc9jHg86MnH9u5HRpNeFWGNzzAZRd/Bux2a1DZK8
+	AMkfFQoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCTF-0000000H45M-1I7e;
-	Thu, 17 Dec 2026 14:28:37 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCTC-0000000H44F-1s58
+	id 1xeCTL-0000000H48A-30Vi;
+	Thu, 17 Dec 2026 14:28:43 +0000
+Received: from zulu.geekplace.eu ([5.45.100.158])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeCTG-0000000H45N-2wrq
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:28:35 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8D1F6143D;
-	Thu, 17 Dec 2026 06:28:28 -0800 (PST)
-Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 032073F628;
-	Thu, 17 Dec 2026 06:28:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797517711; bh=X6YapNmfbyzRoaO/inPcgkTEzLk8rOnPUsRl6LAKVLM=;
+	Thu, 17 Dec 2026 14:28:40 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=geekplace.eu;
+	s=202612; t=1797517717;
+	bh=NTghxZDgR0U89iWqeMQIyALYsikqKXuhevr9LVKVriE=;
 	h=From:Date:Subject:To:Cc:From;
-	b=vGYi/3hEJ7mR4kS3Ou8Tm+oKKHauyAs2uA2TSUvLQ1P1vJp0ULQtVX4kkDrnDCOFj
-	 +62fD6e147qaTBzydBlTAbaa1YLtw6M78DE7hMQHcIbloWoS7iXNBBDBj99Urmvxqb
-	 MIDQFLmxnOXK+QU6ehn/DjXr5WpnnB8snV2br58g=
-From: Leo Yan <leo.yan@arm.com>
-Date: Thu, 17 Dec 2026 14:28:22 +0000
-Subject: [PATCH] coresight: trbe: Enable runtime PM before registering
- sinks
+	b=TAmcTL6GlYYpBn5rx7Nu2fq6pk4xDNIK/g3Ac9dy/AHPr1e/rMO363zP4FkGbU86v
+	 4Ciat7Sa5DOG4xF3R9kkkmVxe673+uMCt+EwWMuCuAs8wksu8Ru++5npjV6TnXshs7
+	 fUl+xmbGM1qdUS/ww/burGf6Hm08doNESaCZ/KyjLaVSv7khlB06D8UWuKQdleVbGl
+	 rEmBMkh8Aa5kwHBdxfQwKIskVwGkL2eoCaUeGfIV946prJWIl/bi99ww9VGjN8VHuw
+	 H4gF5Nq/gsemYFUpxfmyxkzbUKstYVtY8E9H8o2fqP7B4l2PAczC8fYEjmedCzEyBU
+	 YLag95+0z++XQ==
+Received: from neo-pc.sch (unknown [IPv6:2001:4090:a245:86a3:34fb:50ff:feac:591b])
+	by zulu.geekplace.eu (Postfix) with ESMTPSA id D36FA4A002E;
+	Thu, 17 Dec 2026 15:28:36 +0100 (CET)
+From: Florian Schmaus <flo@geekplace.eu>
+Date: Thu, 17 Dec 2026 15:28:35 +0100
+Subject: [PATCH] arm64: module: Use generic cmp_int() instead of custom
+ cmp_3way()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-coresight_fix_pm_runtime_regression-v1-1-f5a6347b5bf6@arm.com>
-X-B4-Tracking: v=1; b=H4sIAIbxI2sC/x2NSwqEMBBEryK9nkAS0flcZRhCiJ3YC6N0dBCCd
- 7d1+ah6VRUKMmGBT1OB8U+F5ixgHg2E0eeEigZhsNr2xpqnCjNjoTSuLtLulsnxllea0DEmSS5
- fdW1vfOvfWscXyNLCKOX75fs7jhN7LOVGdQAAAA==
-X-Change-ID: 20261217-coresight_fix_pm_runtime_regression-5361a3a900f8
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Ulf Hansson <ulfh@kernel.org>, 
- Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
-Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Leo Yan <leo.yan@arm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797517709; l=1738;
- i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=X6YapNmfbyzRoaO/inPcgkTEzLk8rOnPUsRl6LAKVLM=;
- b=B6ByW/6D3ZtVixk6PKSMIQNR7FCXq5o8pXUCHxAX8d3zrr6y+5HBacurhqYbT4UIaeE5FWgJU
- UVGIPcvR4xrBKvFlwtdmIGxYj+EApe2c0S8GyZ5TFh6sG9hzL3tTElb
-X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
- pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
+Message-Id: <20261217-arm64-cmp-int-v1-1-135a62b79878@geekplace.eu>
+X-B4-Tracking: v=1; b=H4sIAJLxI2sC/yXMTQ5AMBBA4avIrE2iVT9xFbGoGoxESYtIxN0Vy
+ 2/x3gWeHJOHKrrA0cGeFxsg4gjMqO1AyF0wyETmQooCtZtzhWZeke2GfaqFVCllqiQIzeqo5/P
+ 71c1vv7cTme2dwH0/0/7eNXEAAAA=
+X-Change-ID: 20261217-arm64-cmp-int-f3a1243e548e
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Paul Walmsley <pjw@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Florian Schmaus <flo@geekplace.eu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1974; i=flo@geekplace.eu;
+ h=from:subject:message-id; bh=5iSIhgjm4gAkYbIOEhJCP17+t0843IPaM9d4vLJ+aaE=;
+ b=owGbwMvMwMWoZLn8xddWhSDG02pJDNnKH6cYfLt/U2/2lymeyzcJc/Cuts2ovDFz161uM27hk
+ F/vHx3Z1Mm4noWBkYthppgiy/RS1vlWinceZj/5vQ5mECsTyBRpkQYGIGBh4MtNzCs10jHSM9U2
+ 1DMEMnSM4iFyegwamcXFpalFumkFRQ55+SWJJZn5ecV6+QWpeQXpBXppmWklGRn5RcWpQCP08lJ
+ LLM3NTQ1MLd2MHY0MXZxdDc2cXE3cnBxdjYyMLR3NXS3cTC1MjQxMjRi4OAVgrslJ4GCYs/fW/3
+ uLRBwDbuv8Ud4cEbFN8LRvdusdF96PsYFWnpOermR8o31aJY1v3t8p6rY2e697vvsUq5LZ0/Rry
+ 6H4le1Lsm6snjhHoarG/lHny4Ob/Tp/5P6IXvo7vHzK4x4OFc+NXKfvaQq+VNaMqDX4JX4rQrmr
+ dqvzFSU+rUt/Jh7dUq3i8nyaRoIVT7P3p+ovPbJSaeHHvle8SRX4fSPK0Elf68GLSMHre5dmsVl
+ 5HJq96jC76z3l9fz2sdUfxG3DpwdI6p6d09x6ysXozTElnxv7XdN5lvws0Ci/ctkzZY6tkuGlmK
+ 43vbqf8u5OmPi/SzRec2lF1Nd9PapbOPTz3c/1VaycLPOjr4ptzzwA
+X-Developer-Key: i=flo@geekplace.eu; a=openpgp;
+ fpr=1357B01865B2503C18453D208CAC2A9678548E35
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_062834_530391_189AD47E 
-X-CRM114-Status: UNSURE (   9.60  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261217_062838_902179_AE9B4AC8 
+X-CRM114-Status: GOOD (  10.13  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,54 +96,61 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The TRBE driver registers with runtime PM disabled. When builds a trace
-path, coresight_get_ref() calls pm_runtime_resume_and_get() on that
-device. The call can return error, causing path setup to fail.
+The module-plts.c file defines a custom cmp_3way() macro to perform
+3-way comparisons during relocation sorting.
 
-Mark the TRBE platform device active and enable runtime PM before
-registering the sinks so acquire its runtime PM reference.
+Instead of maintaining our own implementation, use the generic
+cmp_int() macro provided by the already included <linux/sort.h>. This
+removes redundant code and relies on standard kernel interfaces.
 
-The devm helper automatically disables runtime PM and marks the device
-suspended on probe failure or driver removal.
+This is similar to commit 3e17a4b443bb ("riscv: module: Use generic
+cmp_int() instead of custom cmp_3way()").
 
-Fixes: 8e3ac058be1b ("coresight: handle runtime PM resume failures")
-Signed-off-by: Leo Yan <leo.yan@arm.com>
+Signed-off-by: Florian Schmaus <flo@geekplace.eu>
 ---
- drivers/hwtracing/coresight/coresight-trbe.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+This follows up on Paul's request when applying the equivalent riscv
+change [1]. LoongArch was already converted in commit 4b5b0b79d1f8
+("LoongArch: Use generic cmp_int() instead of custom cmp_3way()").
 
-diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
-index eca8e13a97447b46a4b383049aacb3fa7ad3c329..46ff526181c9f96e02c73b6771988029aaa9f9e1 100644
---- a/drivers/hwtracing/coresight/coresight-trbe.c
-+++ b/drivers/hwtracing/coresight/coresight-trbe.c
-@@ -18,6 +18,7 @@
- #include <asm/barrier.h>
- #include <asm/cpufeature.h>
- #include <linux/kvm_host.h>
-+#include <linux/pm_runtime.h>
- #include <linux/vmalloc.h>
+[1] https://lore.kernel.org/all/f0796b8a-ffc5-234e-bb9e-79e8deedf908@kernel.org/
+---
+ arch/arm64/kernel/module-plts.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/arch/arm64/kernel/module-plts.c b/arch/arm64/kernel/module-plts.c
+index 758b2ec0ebc3..8240cb4e0ff4 100644
+--- a/arch/arm64/kernel/module-plts.c
++++ b/arch/arm64/kernel/module-plts.c
+@@ -139,19 +139,17 @@ u64 module_emit_veneer_for_adrp(struct module *mod, Elf64_Shdr *sechdrs,
+ }
+ #endif
  
- #include "coresight-self-hosted-trace.h"
-@@ -1593,6 +1594,12 @@ static int arm_trbe_device_probe(struct platform_device *pdev)
+-#define cmp_3way(a, b)	((a) < (b) ? -1 : (a) > (b))
+-
+ static int cmp_rela(const void *a, const void *b)
+ {
+ 	const Elf64_Rela *x = a, *y = b;
+ 	int i;
  
- 	dev_set_drvdata(dev, drvdata);
- 	drvdata->pdev = pdev;
-+
-+	/* Enable runtime PM as required by coresight_get_ref() */
-+	ret = devm_pm_runtime_set_active_enabled(dev);
-+	if (ret)
-+		return ret;
-+
- 	ret = arm_trbe_probe_irq(pdev, drvdata);
- 	if (ret)
- 		return ret;
+ 	/* sort by type, symbol index and addend */
+-	i = cmp_3way(ELF64_R_TYPE(x->r_info), ELF64_R_TYPE(y->r_info));
++	i = cmp_int(ELF64_R_TYPE(x->r_info), ELF64_R_TYPE(y->r_info));
+ 	if (i == 0)
+-		i = cmp_3way(ELF64_R_SYM(x->r_info), ELF64_R_SYM(y->r_info));
++		i = cmp_int(ELF64_R_SYM(x->r_info), ELF64_R_SYM(y->r_info));
+ 	if (i == 0)
+-		i = cmp_3way(x->r_addend, y->r_addend);
++		i = cmp_int(x->r_addend, y->r_addend);
+ 	return i;
+ }
+ 
 
 ---
-base-commit: c6ce787f576b493595a65dfd80e74955fbb0d118
-change-id: 20261217-coresight_fix_pm_runtime_regression-5361a3a900f8
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261217-arm64-cmp-int-f3a1243e548e
 
 Best regards,
--- 
-Leo Yan <leo.yan@arm.com>
+--  
+Florian Schmaus <flo@geekplace.eu>
 
 
