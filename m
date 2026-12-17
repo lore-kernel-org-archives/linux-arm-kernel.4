@@ -2,105 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCBC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D1B606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GeJ8Q466;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZIUZBS+S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3BohGGdX;
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6RipJbD0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=yQNUV0men8qbrLSDgoF2XW+T0sFvfcsiWKD+lTAAfsE=; b=GeJ8Q466RP39eJMmOqYBXa9ycY
-	fQDF7Zc+TQrtdP6gzR8ku8NDZ8eTxi9M1l4iFfpyyUAt6OpwvU4kxfzFJXdUj0qWlT+uC/+W7Bxmh
-	qTaDpDhSbOQRt76/j4y/U7423qoUyGErszVpAEIkDf4tGv6flaO5phIjKoB9iIBV3hdlvPDEtepdh
-	++vyc1ijkcst3syMNw69RVUDyHUrcA/waETCLCMe4FluuP+DhIAvWWtQE5ohYwPE0tBkMHhL4vP5b
-	qNgnRFb/9VcLIzZVHyWQfE07aHPeb6wWK5v/IxMqAs/7MvojuI/FHfWeVTaFNaDSGUPWxyQLa21ai
-	Ei4i+XXQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=tHhiCqerAglPy5c/EPJpmdVaMRUgMR4XOdozlTmhvLY=; b=3BohGGdXW1Q0HY
+	xyf5hegLHcwOEtP2VllM30zdNBpgJKBSDT1kx8ylzpaWMOQwtLTDibz+GqoVj9UZTogoURFLKMrWn
+	Thwrs4jCGzgdw5eSdvOd6FZCpc8tr871nq7QX7xP0NoNsFN80vxtttd9g43T7M+4BlaukTdSvzQYc
+	YEDZ/0v4I6Aq6cCOyzwEhmd48biE/sF3GDzPLy3MEJ/G8MEprJDZKkTVxARuA+J7MbmTs/FMR8Z3z
+	PVEAOu1yv5ctHs7Nv6tKN62yxSRF32NbpYYEz7CmeF5ZucyjkRFpdV1Q9att+bCKOUZx5OlPjl+Eo
+	gan70D2YdOFyYCxh/fhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBu3-0000000GwNv-3DFF;
-	Thu, 17 Dec 2026 13:52:15 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xeBy8-0000000Gwp7-0t5O;
+	Thu, 17 Dec 2026 13:56:28 +0000
+Received: from smtprelay0013.hostedemail.com ([216.40.44.13] helo=relay.hostedemail.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBu0-0000000GwND-3Wx1
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 13:52:14 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so6671855e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 05:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797515529; x=1798120329; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yQNUV0men8qbrLSDgoF2XW+T0sFvfcsiWKD+lTAAfsE=;
-        b=ZIUZBS+SQSj8ZKIRAIU2x3z+Ao2XzIIrgHv1bCya7vStCd1ZU3/Hy7dZj52yGMfyCL
-         sMjFd3CXTVfrCY1sc5XcCoGEESD1++gltfKZgk84ZydtBBqxHY7RMoj7RYLsDOlnt9NK
-         rpOAJYLPO+2NKwhASDdpidW1+4ZxtIpmXwDtwTUBgYr1fhSzroMWKqSDeM4iqd2fXRCc
-         QxPNnlaivSY+ChJsR656aCrX/aFQ+rEAT8MsxPHzbTzqjiZQ6oJ8wdxU9BdDI+6agYub
-         MkeqBWYD1SGeYDLcKX2K5Oq1+I7GqizdMCuFD5Ns0XmxtdNJPrjShaZPLa08v52EmCUZ
-         PtPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515529; x=1798120329;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yQNUV0men8qbrLSDgoF2XW+T0sFvfcsiWKD+lTAAfsE=;
-        b=CGE4eUoDCVvgx4wzCnGlvIbfD5WbZhJr84dfuZlTf8UoqroIsl1+z5mcIxNJZ/OqsZ
-         RKKJroMWRBlB96AyZn6Jzgavym/QKsUf9rJEZpYmRVxbczkfTGSy98oeqnmfkBcSqJHJ
-         Ele/8Baa9bcDoYslpnjOwRnEa1RibMd6oHbBYy/M05JKe/9MYMqGP1NthWMhd/daZcj7
-         2Apkkh7Sl4fVMLITUTLh0vMrrT1kQw7oYhrCrIY6GUpEdKtGOxFBWGzzdCQxpHR7ktL5
-         A7z0KRAVsMVRfGLEIm+GOXP44Jwn+WPsZIEVb/M8UqyT0bT7ISlBBJLdX7Ojp2k5SupC
-         H1wA==
-X-Forwarded-Encrypted: i=1; AL+hErFts2PF+BAiqw65SdMSPHcNBmcK8ThrNeWPD6Fgv/eUSHxI3kBWstaqVCMleeMdtSk0zWlKO7Q6lrGXeIXBC5l6@lists.infradead.org
-X-Gm-Message-State: AB4q+uFgeC1UGNXHTW+ZJpl2h6PfIMFfHXRk90Y4Xak7YSvt4wWqjIUl
-	v53Dhmnl+bsUo5zGkbEjDBTq/9BC8nwXAIm6oJlsUQhcWHmF4h6LRSRoQQQtooSSRw==
-X-Gm-Gg: AZFdTZdFpR/+8APei5z2OdU+6Y7aNMAvKn9w9H7VQW4FKcbcek5/TRaaxoDoj60BDXe
-	UBI5x2PRKKHTSKgyghciGTbKuklUdpp1XLXSzEu+0cpNXMNzKKbEbsf6x3Xu6mkztreOOnF6O0/
-	a6AtcXZ3sttlJVP9pzH5brJlSxLWin0RPGrcGhxYzRQnplvTZKF6hJo8XHl3ni/cRaJdl9GISDK
-	u9arBXBwDblzigXV6vOU2Vi3SktQhk2nCheNjDvsM1wipTAceewITysX/XTShaIix351Q3LfNIr
-	SYmJk7kM+t6eYEgT1xSrb4DnnGwt9Dac/2A0QirpAjKfp3MFw5GGaTKslbQm7IziGRusDxpdL1P
-	UxmCPwB6AObaEEcJFftd/qeXeAMGqzF30li1KKrEZBnghETcfUzuWaNAW6ssWwtSK6WhdTo8nLR
-	/zGhAvfvPmxaOs35X0VDIX/K1T9en4Eu0Zi/G94Z6KErlab4VdviFWMXIA0mJwrTl0apqtLbC7H
-	2JyNzt7+0fN1ivcPRlfJ68S+xGfsh9nUcO7i6Gixh3LVAtvz1Pk6kDjYnFYFLpYyKbkCAAjeenW
-	X5/H5kkcYNM0SwVE+W6VrYjE0/vb076Ajv8Fa3gCidgy3Of+pg3acP6lh/UoD+H5IDt58xTJbBl
-	YTowAcD5vNZKdIX/eYrVX+CERQsFju1E7xFvWUgnHAGvpgUqjvRx6yN3KnriHVvZn
-X-Received: by 2002:a05:600c:1d02:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bd9e0b40b9mr30765195e9.8.1797515528846;
-        Thu, 17 Dec 2026 05:52:08 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b5d08sm218869765e9.14.2026.12.17.05.52.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 05:52:08 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:52:04 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
-Subject: Re: [PATCH] KVM: arm64: Accept a full size pKVM fixblock
-Message-ID: <ayPpBO_f140W-WF3@google.com>
-References: <20261217-arm64-pkvm-fixblock-exact-pmd-rejected-v1-1-1a8976c3322f@pereq.eu>
+	id 1xeBy4-0000000GwoV-3O1R;
+	Thu, 17 Dec 2026 13:56:26 +0000
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0BEDD1202B8;
+	Thu, 17 Dec 2026 13:56:17 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id B330C20027;
+	Thu, 17 Dec 2026 13:56:08 +0000 (UTC)
+Date: Thu, 17 Dec 2026 08:56:07 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Ian Rogers <irogers@google.com>, Borislav Petkov <bp@alien8.de>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
+ mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
+ x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org,
+ linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
+ hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
+ borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
+ luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
+ gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
+ namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
+ dylanbhatch@google.com
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
+ unwinding
+Message-ID: <20261217085607.24ae69f8@gandalf.local.home>
+In-Reply-To: <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
+References: <20261217054630.1711222-1-irogers@google.com>
+	<20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+	<CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+	<ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-arm64-pkvm-fixblock-exact-pmd-rejected-v1-1-1a8976c3322f@pereq.eu>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: bywzzihzzf4nruu5xwdc1mx4jiisqg3q
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_2 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: B330C20027
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19V4Rc9q1PVzfKsddUeueG8ADn+vGnBpxg=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=tHhiCqerAglPy5c/EPJpmdVaMRUgMR4XOdozlTmhvLY=; b=6RipJbD0mUqdiaEFI52XvlXECRFt6GDHl/ieN1k1qh53HQmq4GSH9z3MJfGzcJT87wQ0tdQKldlsNZhYQZDnE4GY2SZmYtCBkcZ9v+nmq9B6sEvZ2hm/NHIpcNxbpcFlkbatWln0ArMQlZArwOqIfih2O8xFkj4vPwf40A1o5Vg=
+X-HE-Tag: 1797515768-479139
+X-HE-Meta: U2FsdGVkX19vt9Ok6ke/454aTNjqAvabXvolTDLu3RcCeReRgWPpFQiF0uViQwv7tDIMY5QQ6aihr1RMtIaXpVqXMc+mad7avhMTswe8UW06y7Fe78FGKU1Fx+l8rtZ1hgep8U7FNwJcMfGNSeo07oPcVskTSay6sUYEtE3dcyu+TZvZZ43VU8aQAAhGZQwGj2euQ9gQM/Snb2O/s0j8gnL5rASov52D9BANRv7tI3/QRs6qRQ4PhHQx6CRNFspjfy7OTXFYLswHXMYWNw/k8FjzNfq5GajEfEqtbqKr89S9NRBSCjdXF6QSuguOWv5oHM2gT0D+s+de+oMwzAwY92ORWASyQ1IBYyR3pjQc9DWIwkSdDQPj8Cgtj6X8zU5E
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_055212_983932_1441711B 
-X-CRM114-Status: GOOD (  22.32  )
-X-Spam-Score: -14.3 (--------------)
+X-CRM114-CacheID: sfid-20261217_055624_999863_F638FDE5 
+X-CRM114-Status: GOOD (  15.37  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,60 +89,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 01:52:37PM +0300, Dan Carpenter wrote:
-> We want to accept a given block if the offset and size are less than
-> or equal to the max size.  This code only accepts for less than so
-> change the < to <=.
+On Thu, 17 Dec 2026 09:21:51 +0000
+Mark Rutland <mark.rutland@arm.com> wrote:
 
-This commit message doesn't really explain the actual issue. The existing check
-skips a memblock whose end is PMD-aligned and whose size is less than 2 *
-PMD_SIZE.
+> Ian, that wasn't a universal sentiment from the people present in that
+> meeting.
+> 
+> Steven had said that since you planned to delete stuff, it was worth
+> sending a new version with that deleted before he would review. That
+> didn't need to be *today*.
+> 
+> I requested that you wait until January, given that people needed time
+> to ingest the series, and it would trivially take days to go over one
+> version of the series.
+> 
+> Going forwards, please wait. This is on my queue to look at in January.
 
-The found memory is only temporarily mapped and the loop would just pick another
-memblock. There's no real world platform where this would entirely fail.
+This is my fault. I did request this to be sent as soon as he had it ready.
+Most everyone else is busy doing other things and then they are going to
+take a holiday break (as Linus requested). I just started a new job and do
+not have the vacation to take off so I get Christmas and New Years off and
+nothing more. During this time I will be working.
 
-So for the correctness, sure... but probably without the "Fixes:" tag.
+Since everyone else will be off, I'll actually have time to look at Ian's
+code so I asked him to send what he has now. Because I want to be reviewing
+his latest work and not something that is already going to change.
 
-Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
+Waiting for January means I'll likely be swamped with other things by then
+and will have wasted the time between Christmas and New Years. So I really
+did want him to send it again now (well, he could have waited until next
+week, because I won't be able to get to it until after Christmas).
 
-> 
-> Fixes: c353fde17d8f ("KVM: arm64: np-guest CMOs with PMD_SIZE fixmap")
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> ---
-> Note. I don't have a way to test pKVM so I haven't tested this on a
-> live machine, only on a simulated environment.
-> ---
->  arch/arm64/kvm/hyp/nvhe/mm.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/kvm/hyp/nvhe/mm.c b/arch/arm64/kvm/hyp/nvhe/mm.c
-> index 83b74c5223c3..0833ff7e489b 100644
-> --- a/arch/arm64/kvm/hyp/nvhe/mm.c
-> +++ b/arch/arm64/kvm/hyp/nvhe/mm.c
-> @@ -412,7 +412,7 @@ static int create_fixblock(void)
->  	/* Find a RAM phys address, PMD aligned */
->  	for (i = 0; i < hyp_memblock_nr; i++) {
->  		phys = ALIGN(hyp_memory[i].base, PMD_SIZE);
-> -		if (phys + PMD_SIZE < (hyp_memory[i].base + hyp_memory[i].size))
-> +		if (phys + PMD_SIZE <= (hyp_memory[i].base + hyp_memory[i].size))
->  			break;
->  	}
->  
-> 
-> ---
-> base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-> change-id: 20261217-arm64-pkvm-fixblock-exact-pmd-rejected-038cc77c3f3b
-> 
-> Best regards,
-> --  
-> Dan Carpenter <dan@pereq.eu>
-> 
+So let Ian off the hook this time ;-)
+
+Ian,
+
+If you do have changes before Christmas, I'd like you to send another
+revision. But perhaps trim the Cc list.
+
+-- Steve
 
