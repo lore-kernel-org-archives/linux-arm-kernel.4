@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D79606A680
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D54606A690
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D5u81jiq;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=NkUmbSSk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aivE/0xA;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WYgltoAJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,86 +14,60 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+wrIMcGayhcHLi4UK4nQFQqLBHZ6FfAOPrc2PEmUKj8=; b=D5u81jiqAFjmX4QvgwDIZVYdF7
-	+0fQrFGlwOudhC+smXBqmQFmcTHiacPoYWn0tHulGfhIhlcVoDpMZO2qFygiz6pMAhyHu9KDwvz+h
-	J81v/Un+paZXXHAs5aI7ozR7b21zGddNB/AwyOVmD745hCpnsioG/hDEH9XAPug8URvAvDKaxf0fu
-	kcDozXO+/raWDt7a2xudxb8koZs4/t2y+8qJKijPNWKwIADHzmXUGQndI7WF6vd4Fw2qU7sbY9Fkl
-	zBmm6noW3gf1wqf6Cr7NOoXZsH9JRuwAaBvlxOOEEj0+utC/nVk3tc2tinDWjLc7JNFmPtBlgHC8B
-	4REn085g==;
+	bh=fPSDwvyoQTKM0bO0OXrBXzov1USuR0miqI4uaWhLDSE=; b=aivE/0xAVgH3NcLVR7bJ6yyje3
+	LslQPHL0l1Tu3tiy7I57rQrX11/WJfd4nARCQ4AaRLAiQMB1JsR3B1935UfOBPebLxw6QoxBW8Zwv
+	4SkCmPeWHqTAVt8Cs/QtjVWBU7pwgrrU7HFtKSrgNA7aw09aV/Uchl+iWkK/EQOUbryiPAqM2btyb
+	2QuQw+YCn0IQ0Wn3bh+NI2DgMclO0/y3+rkCsUwM5iYhFiDZ78gxIPPLZBBm9Xl6xLqRpnJp6CTsa
+	oAQ4XpKMnZBQ+SGG2SQD+dYNpG1Pkd92n8cez9NaTXgY83I+NYdvwBmpb2fBfOoA0PM8/3CU84u1j
+	Sqhn3y2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFDv-0000000HXrz-3Lez;
-	Thu, 17 Dec 2026 17:24:59 +0000
-Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFDr-0000000HXrE-3BGR;
-	Thu, 17 Dec 2026 17:24:58 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id B3B8340E021D;
-	Thu, 17 Dec 2026 17:24:49 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id mq1BbO3t10Fi; Thu, 17 Dec 2026 17:24:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797528286; bh=+wrIMcGayhcHLi4UK4nQFQqLBHZ6FfAOPrc2PEmUKj8=;
+	id 1xeFMF-0000000HYXa-30UW;
+	Thu, 17 Dec 2026 17:33:35 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeFMC-0000000HYWj-1naV
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 17:33:34 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2FB871476;
+	Thu, 17 Dec 2026 09:33:28 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 770333F628;
+	Thu, 17 Dec 2026 09:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797528810; bh=AI3+hmYaHQ1PMzgJJaxtqsHXEaVraoMq1k1qObnm8jU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=NkUmbSSkaIT7zZwRt51KJj/W9SZKKEfZzd7S/xU+98ho+ztNrTHgC4TQRdpWYs/bf
-	 gjUnb8qsBWqDTv1xqgs4/KU5RShAIp6/yHADNkw8oinEAuwHgZHjGkYoU0I0UCIxhW
-	 vRTDGWo4TaX3MC5Ejpihz9iLbNVouT/c2zCoLZnGPAnHQvRTwkDJ7f82Ct5yBcvR6E
-	 Y2Kr2PqU1tiZIRTvUPGOigKxR6fqZpAlxxCLqvOKfFUO+OydbQ4Hk3s25TUYoIjRjV
-	 2MgJsqXW+8tBS2vDhAxPTAP41v6Ei6jHYJkySkTZyPEfEPSqDGdZzM3hsCAAGVbygO
-	 DZuqbGZ/LJ4c8ZmpLA4x70BmXviqWoR12SJKf0I3bTg2Wu0I0eOTv218j2Ks86437G
-	 sbxXN70A+NhgeFpxvseWHeATczDWfI8pvPRmBQI6ZVE2pxaOQPPb3OaAl1QMvNZl3y
-	 QRkX30OfEeqPn8T6XWfSxWY/Rc4atNJC2UQOdUgcggPN1wb7VfGSAK6fCd+Xx0D9XA
-	 W7nT9lOvMI+1WxFmA0U2z0XOwkalgC/Ph8RR3gmQ0xyR8xdWxfx9DR/eXLGBY87sBI
-	 BCs8U1WC3ogq9wCf7ExSD/Stk6EPy8nFZVdxdHHfvOA1Qi0qXLQIthjg3bgVEQuzir
-	 CLQUcVnE9w9ZmrsDk3cjRcpU=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 1265640E0149;
-	Thu, 17 Dec 2026 17:24:06 +0000 (UTC)
-Date: Thu, 17 Dec 2026 09:24:03 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Ian Rogers <irogers@google.com>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
-	mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com,
-	will@kernel.org, linux-arm-kernel@lists.infradead.org,
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
-	alex@ghiti.fr, linux-riscv@lists.infradead.org, hca@linux.ibm.com,
-	gor@linux.ibm.com, agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com, svens@linux.ibm.com,
-	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
-	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
-	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, acme@kernel.org,
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
-	wnliu@google.com, dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217172403.GAayQas_WzDvCvkfjs@fat_crate.local>
-References: <20261217054630.1711222-1-irogers@google.com>
- <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
- <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
- <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
- <20261217085607.24ae69f8@gandalf.local.home>
- <20261217105937.13df4392@gandalf.local.home>
+	b=WYgltoAJ5pciGuq1YupH8KyE8XpVplO0FDV9r3cQ8s7r2lNK7s6msDYHoVCFJNvNL
+	 uKkH5tB0uWrxyd8fTuay4OmsvjVijUFYuGrs06wnlDL99otYrtaZfl63P8tmHlMq1Z
+	 qJl5vJ0FiLN24zYXW4s6QYPflmAPvkpO5fhKZntA=
+Date: Thu, 17 Dec 2026 17:33:28 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Will Deacon <will@kernel.org>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Tamas Petz <tamas.petz@arm.com>,
+	Tamas Zsoldos <tamas.zsoldos@arm.com>,
+	Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	coresight@lists.linaro.org
+Subject: Re: [PATCH v3 01/20] arm64/sysreg: Define TRBSR_EL1.EC event classes
+Message-ID: <20261217173328.GL7232@e132581.arm.com>
+References: <20261217-trbe_enable_disable_irq_handle_refactor-v3-0-5dd125dcbc15@arm.com>
+ <20261217-trbe_enable_disable_irq_handle_refactor-v3-1-5dd125dcbc15@arm.com>
+ <ayQQW1ndGqe9qd2G@willie-the-truck>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217105937.13df4392@gandalf.local.home>
+In-Reply-To: <ayQQW1ndGqe9qd2G@willie-the-truck>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_092455_955674_6E81938C 
-X-CRM114-Status: GOOD (  15.70  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_093332_635024_8E0A0BA0 
+X-CRM114-Status: GOOD (  15.41  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,48 +78,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 10:59:37AM -0500, Steven Rostedt wrote:
-> If you want, just send them to LKML and linux-trace-kernel@vger.kernel.org
-> and leave off everyone else to not bother them. That way they will still get
-> reviewed by sashiko and I'll have easy access to them via patchwork.
+On Thu, Dec 17, 2026 at 04:39:55PM +0000, Will Deacon wrote:
+> On Thu, Dec 17, 2026 at 04:02:40PM +0000, Leo Yan wrote:
+> > TRBSR_EL1.EC identifies the cause of a trace buffer management event,
+> > but the sysreg description does not name its architected values. Define
+> > the five encodings as an unsigned enum so TRBE status handling can
+> > refer to each cause by name.
+> > 
+> > The values cover other events, Granule Protection Check faults,
+> > implementation-defined events, and stage 1 and stage 2 Data Aborts on
+> > writes to the trace buffer, as specified by Arm ARM (ARM DDI 0487 M.c).
+> > 
+> > Signed-off-by: Leo Yan <leo.yan@arm.com>
+> > Reviewed-by: James Clark <james.clark@linaro.org>
+> > Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> > [will: Added BSC codes for other buffer mgmt events as well]
+> > Signed-off-by: Will Deacon <will@kernel.org>
+> > ---
+> >  arch/arm64/include/asm/sysreg.h | 7 +++++++
+> >  arch/arm64/tools/sysreg         | 8 +++++++-
+> >  2 files changed, 14 insertions(+), 1 deletion(-)
+> 
+> This is already queued in the arm64 tree, so please don't send another
+> copy:
+> 
+> https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git/commit/?h=for-next/sysregs&id=9d3009259f0aa0fe2179f5e09c9c6fc5e4560a0d
 
-I wonder if we should do something like that more: CC only a mailing list and
-people can b4 it from lore at their convenience. I actually do that when
-reviewing stuff - I b4 into a separate mbox which doesn't move all the
-time due to new crap arriving constantly.
- 
-> I'm surprised that the x86 mailing list doesn't have a patchwork component.
-> Well, I'm not really surprised, as I know the x86 maintainers hate web
-> interfaces ;-)
+Thanks, Will!
 
-You can sell that new contraption to me next time we meet over beers. :-P
- 
-> But what is really nice about patchwork, is that it only displays the last
-> version, so if someone does send 10 versions in one day, only the last one
-> is displayed. Hence, I'm more immune to the multi-sends than others are. :-)
+As I mentioned in the cover letter, the arm64 tree already carries this
+patch. I included it as a placeholder to make the dependency clear to
+the maintainer picking up the remaining patches.
 
-Yes, my little special snowflake. :-) :-) :-)
-
-  [ I'm appending three smiles so that this does not get misunderstood by CoC
-    watchdogs. ]
-
-But yeah, I can paste our ML rules a gazillion times to people but it doesn't
-really work. No one reads or cares about our documentation. It is time for
-me to start enabling mailbox rules and filter out crap... no matter how much
-I hate the idea.
-
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Thanks,
+Leo
 
