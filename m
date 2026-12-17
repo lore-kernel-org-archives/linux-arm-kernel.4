@@ -2,144 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE34C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A5A606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:39:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ACRAVvdz;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NPcBak/w;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JTimq4eJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YeySvznf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVajJ3/1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BZeI/vAd6dsUbE8VsP1F5D0r9sDLLb4JxBkB95BK5+g=; b=ACRAVvdzMN8ViB
-	nZ3DfCuLsTigjwk1AY1KY4z5hoLKqS5mSBWDAbzw/CMxPlkpC8BQ/OZp6uQ8IHy8z8uJryK8t4VsO
-	gEXX3l2Cv3aeQJIIeDzb+qg0tpCkJUmmLUA31iloQEcuz8tzhhFqvb1LauQ1Lq8zHu+9JySLn3T4a
-	Apb4xYQDxK8nl9xJgIEqSTKKxkPiCgDJ5SYXvSl1b/hahMhgs0lw7dpPwhHk+1ZhLxMCvxfOAuQRy
-	VqQmyoNEpiAfIW7ybGq8/mpI2Surn2xLjLDVa3VAcG+zMa8z+RbdGCiYgefx+EjN5yUL04L1M2TRI
-	Or++dLFNTZC9DxDKRHGg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=TOC1WJywUxhCtid586p5AKjphQeRDWXyBFWlIFrbOqo=; b=YeySvznfw7+UaNJK5NUgX5Qun+
+	GWCOeGGYKS7kbLY42md3K2tcMu4g7IfNxvEMb+VM4zLfaRitfNNbDe5jlHTAmxWyWqD2g45yFGyRL
+	TEkA/ZoO8oKOm4eVcPqOMKf8Vrsw2hl5r4nRPg3p5FZaaJwksarq3dhnXCeJbAUCAr3CuaeP1qJS0
+	hXMqmxW0ceCXJ+HTE97frcOQqZUNiWpNRYTCEb3Gg5JNtO2hKNzdv5y405PZIjM9MlJK9XdxcvHjM
+	05IXiGVJLFIADGV/Rqn4vg21Cj7SamEsmBWVoKuKFxHHBsaF/c4H4IgoSNfhHmbaQkZOhYTh2zHzk
+	jo7/qiOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCd5-0000000H5s4-1Aim;
-	Thu, 17 Dec 2026 14:38:47 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xeCdd-0000000H67r-2mmF;
+	Thu, 17 Dec 2026 14:39:21 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCcY-0000000H5aT-3j5p
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:38:17 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQd123463517
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:38:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=BZeI/vAd6ds
-	UbE8VsP1F5D0r9sDLLb4JxBkB95BK5+g=; b=NPcBak/wl3VL8vcdyQ72ZaTQfHS
-	CFuiTEpbf10NrJEzk9nkkjDR9abMItnM9C2IE5/LFsMsski4X/2HmSWd990+/k2i
-	APFSErjrMSWEN4wYo1yrwADyi84MpwFiqBADJzuVpzkGWHg6xTPSBZ9PeYS0m3IP
-	/5gmUCmZj/eHnfvGQjsacZ4ZTjUG6Ph+NONoZNIDXyatcbJAoLSsbA6WWzkF1bLC
-	XY/GRi2H41r+w3F8arQ3k6Kn5aFNFz7bUM/4JEM1d5Ehx68RqwBj3iE5+K2SBJ1v
-	/Q689UZFozG59qsOcCwp9g8eyssOXUwZEGJ1LeU4heM43VhbRl7jOWvMeMQ==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hgjjmf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:38:13 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1383723dfddso988227c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 06:38:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797518293; x=1798123093; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BZeI/vAd6dsUbE8VsP1F5D0r9sDLLb4JxBkB95BK5+g=;
-        b=JTimq4eJvE79UJ1e53bkQH7rJzCYYWb7uhIQd57NvLRKugXCStoGMXaZBKS3jsjeSL
-         E9GgcA8uohOJYwIiv9R9UIAGiHJYjdgJnfQ8fbzQMnaZPXGSN9B1wvEV45K0AqbT+Ai6
-         /JvDPCXIl4T8jL1Q47g0w2S7P8mG7Xdx18tQJqbCmyT1b9c2tTixI++C/7aW/fbtqwgD
-         0kix9u7afsblWDh/ykBb49h3cdlDlBUNqqZA6QG15n4dpZqmeag/HKhQyFOjokMfa/Ev
-         c/ZAoF5RqvFzimT3cgk5HsY0+3554Y4TOH1Jjgd2r6sXxvDaNktBwCFnFfu3m5yZAPGV
-         tUCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797518293; x=1798123093;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BZeI/vAd6dsUbE8VsP1F5D0r9sDLLb4JxBkB95BK5+g=;
-        b=CD3vBbDlcokEo1M/0vCKUGUspzDeHs3ecoJZmpTn2quy8RWH0dm/YW2gSALjZtPtmW
-         lOa2wpl5bejb1H3JtkfxZ3CZJ9u1F6UT+S6xBtu2FSLIlS9KoP7iMRKApUiSYR19eWjt
-         8IPU3k7DQcG/+YvSM6fBeKylMutI4sGQlSkd5vH5FKq4FIGLcXkQHQKaY0BkgKsx3K6Z
-         Msx4wc7C4SBzBBoxBJ0o5IPEOjdmzNBYKEThTt9+ry4egTD3L2Yl3WuaT9aVjlcKvjpi
-         qscZZ6/9Sny12qQUIZ5h1cdgdMarBjzBrHu5oDR3blA5ytptY71jVSZwYmemK4FgUUB/
-         VaRw==
-X-Forwarded-Encrypted: i=1; AL+hErENZ/8uyO/XoxRY9QtSk7FOdLA2UHsZl2kDPso50+h6fQL+sMdWt/cNLTsKPsaEItJmZ0PjZpP5C1EJ25gpva8t@lists.infradead.org
-X-Gm-Message-State: AB4q+uGhCyIyokv6SvbTvefLTByZkNeDxVMeaFsWeWp9IYsZxVjNSRrr
-	KfWZ0NN0OoKJ1i7UdXqGhkoax464N6I67wuS8PjBiBahdhAxUv9mzROZ+6cFNbJIEQ9tWDeiBje
-	M5WVc2w4cCZRZLojxmIMR5W/tk8VrAw1pkXu/QtfZmLILCvsqa37Mi6fRNzz5D80gITQ7Ds5xPT
-	0F1Q==
-X-Gm-Gg: AZFdTZdveyC5TItZCUP2J4e++Bj0bolFAl69+liZw8uhm1epR7R/LM44QElSHyyTvho
-	OK2G5VTpCzIzvc8PXk0MoqYeeeR9egHPmpMjwwmf1i/2zwT1oGP/OEDv3MwYZ8X7GJiKmTDbP3p
-	CPNGjv1kYJ/KwSREb8mSfN92Pr6CxfG8NK2Hgm1BzIdseulUcu5Go+plII8tnJoMY/nPzGe/Md2
-	/8N5uy0lpEB/MIoFm8nfuT6buboN09OB7myK5FsRYqU1W5JF8uukE3htW8HplXga52xezMsVVNV
-	0i9sVq1UJXV5V901Sfc6a5yeyMovmgu6FjtfDRBuoF1Nkw4DJDpsJhoTZXCppusw7iwpiOsGMyO
-	hjE8/369oiI7/1kzXk3yqHf5dM6dVIaa90K58/FXRL2CdNcuMAJ8rV0CKhStsEBZ9wvGtvcUgZE
-	yv1Gto3OZjwy/gfaxgbKNDXERnnxm+ToA9e2I=
-X-Received: by 2002:a05:7023:c9d2:20b0:1b6:1da2:c7b2 with SMTP id a92af1059eb24-1bc0bc41ec5mr1817109c88.30.1797518292730;
-        Thu, 17 Dec 2026 06:38:12 -0800 (PST)
-X-Received: by 2002:a05:7023:c9d2:20b0:1b6:1da2:c7b2 with SMTP id a92af1059eb24-1bc0bc41ec5mr1817084c88.30.1797518292102;
-        Thu, 17 Dec 2026 06:38:12 -0800 (PST)
-Received: from hu-jinlmao-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841be541sm18094635c88.10.2026.12.17.06.38.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:38:11 -0800 (PST)
-From: Jinlong Mao <jinlong.mao@oss.qualcomm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
-        James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-        coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-Cc: Yingchao Deng <yingchao.deng@oss.qualcomm.com>,
-        tingwei.zhang@oss.qualcomm.com, jie.gan@oss.qualcomm.com,
-        jinlong.mao@oss.qualcomm.com
-Subject: [PATCH v11 5/5] coresight: cti: document banked and missing base CTI sysfs registers
-Date: Thu, 17 Dec 2026 06:37:57 -0800
-Message-Id: <20261217143757.1367045-6-jinlong.mao@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217143757.1367045-1-jinlong.mao@oss.qualcomm.com>
-References: <20261217143757.1367045-1-jinlong.mao@oss.qualcomm.com>
+	id 1xeCdY-0000000H65R-2hjx;
+	Thu, 17 Dec 2026 14:39:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B8A1E621B2;
+	Thu, 17 Dec 2026 14:39:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5EF81F00936;
+	Thu, 17 Dec 2026 14:39:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518355;
+	bh=TOC1WJywUxhCtid586p5AKjphQeRDWXyBFWlIFrbOqo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UVajJ3/1lhTiKhk9uCH4+j6X2dF92DvNEtk9nEBn2wOkwGOu+rm9kf+9KmWwyOfW/
+	 G2AbyXkGyTHWVFTaQFLzqVWO0m5PUioDqP3Pg8nuwRUY04uq0pgDHtjr+W+XUYHnkQ
+	 qteM1dLvLmeaP8elaRDiUUr4c6Bjcd0fgV7Hn8BY2otpinaSQtoh2y/gbSpnGduTM4
+	 JGNf60Zws5phw3poepK+ySedxQmbdQGCoJJP3Psnq1hUjEzajMKELMfLDJ31pENsvh
+	 z0/iJztvWiG0/FaMpVvNkJr59Do9x7L+7dTjserjROGpfii1mMpLOIUc6bOUIF9Iw7
+	 4JTTO1qUrvAew==
+Date: Thu, 17 Dec 2026 16:39:06 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Mukesh Pilaniya <mpilaniy@redhat.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] arm64: kexec_file: add EFI zboot image loader
+Message-ID: <ayP0Ch9YPwchStvI@kernel.org>
+References: <20261217-zboot-loader-v3-0-3937e270e58a@redhat.com>
+ <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: ZqM35O_xRXxeQsutXTsLFhtdShvd1yz4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfXyz7lylFZlopk
- LeBKXmXatNAvyL3RFsocSDPqMA5+6bUw765dgmGnGegmD5YyQkvkV2AsUNKOlNWmKn8hPVZpzQ9
- 1udjgTfd1P5AXvEIj6Peb2jSajf/HcvQpTQNHDVsqaTkjDpc8ptbGQOHegUMT9RfLySLh46HTHx
- 3atqL66J2GjTIJYdcjptFq1b1eKrzCUXaCYWnZ/qNCwb3aCHgIrD/E/1Tmqe9UpgqhFSacPRSl+
- eR1SCjLPpH7Ph6nL3v0FkXQhfJNfrcC5R8dtAdQhhsNyXnFDoA4vCkxSrwXL61Ae8+2JH0JFe7K
- OhLu2qJWLlp73FfA5JrlPT2iNJz7+GqlbS2YjVR+0XrYeK+jrC63oxwTvRc2uVE5tuTQbggBb5K
- Ht50akzQiQuWaPNdZkT3FECfdW96QcWdA90Zj6rPKV1ZCYKe1u4tNTG8GPWAI4pPeQZyp3FtZ5s
- pDoX6dkO9dud6MaN3Ew==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfX+gC8iNnbJZ0t
- ZJFiZUFVuxR9G8oOUmv5xQ7emp0DtwN4w1dvySGetnhMdprfGuT5tYON/EoaamridSegnyQ0bA+
- uBNSAzx3l3esZrKwg7w/iru12GQMrXY=
-X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b23f3d5 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=7CQSdrXTAAAA:8 a=KKAkSRfTAAAA:8 a=ZlVeDcQYEk3IPcOgC64A:9
- a=Kq8ClHjjuc5pcCNDwlU0:22 a=a-qgeE7W1pNrGK8U0ZQC:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: ZqM35O_xRXxeQsutXTsLFhtdShvd1yz4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 priorityscore=1501 clxscore=1015 phishscore=0
- spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170058
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_063816_555932_263CF927 
-X-CRM114-Status: GOOD (  10.76  )
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -150,140 +77,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Yingchao Deng <yingchao.deng@oss.qualcomm.com>
+Hi Mukesh,
 
-Document the new sysfs entries triginstatus[1-3], trigoutstatus[1-3],
-ittrigin[1-3], ittrigout[1-3], ittrigoutack[1-3] and ittriginack[1-3]
-in the coresight-cti ABI documentation.
+On Thu, Dec 17, 2026 at 06:25:22PM +0530, Mukesh Pilaniya wrote:
+> On arm64 with CONFIG_EFI_ZBOOT the installed vmlinuz is an EFI zboot
+> image: a signed PE/COFF wrapper around a gzip-compressed bare Image.
+> kexec_file_load() only has a loader for the bare Image, so it rejects a
+> zboot file at probe with -ENOEXEC; under Secure Boot, where it is the
+> only interface that verifies the signature, this leaves kdump without a
+> crash kernel.
+> 
+> Add a kexec_file loader for zboot, enabled by the new CONFIG_KEXEC_ZBOOT
+> option: verify the PE signature over the whole file, decompress the gzip
+> payload in the kernel, and load the resulting Image through the existing
+> Image loader.
+> 
+> Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+> ---
+>  arch/arm64/Kconfig              |   1 +
+>  arch/arm64/kernel/Makefile      |   1 +
+>  arch/arm64/kernel/kexec_zboot.c | 271 ++++++++++++++++++++++++++++++++++++++++
+>  kernel/Kconfig.kexec            |  10 ++
+>  4 files changed, 283 insertions(+)
+>
+> diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
+> index b7e29e4d4ad0..46cc056acd8f 100644
+> --- a/kernel/Kconfig.kexec
+> +++ b/kernel/Kconfig.kexec
+> @@ -120,6 +120,16 @@ config KEXEC_BZIMAGE_VERIFY_SIG
+>  	help
+>  	  Enable bzImage signature verification support.
+>  
+> +config ARCH_SUPPORTS_KEXEC_ZBOOT
+> +	bool
+> +
+> +config KEXEC_ZBOOT
+> +	bool
+> +	default y if ARCH_SUPPORTS_KEXEC_ZBOOT
+> +	depends on KEXEC_FILE
+> +	select CRC32
+> +	select ZLIB_INFLATE
 
-Also document the previously undocumented base integration test
-registers itctrl, itchin, itchinack, ittrigin, ittriginack, itchout,
-itchoutack, ittrigout and ittrigoutack, which were introduced in
-kernel version 5.7.
+A comment or a help section would be nice here even though it's not visible
+to the users. Other than that
 
-Reviewed-by: Mike Leach <mike.leach@arm.com>
-Signed-off-by: Yingchao Deng <yingchao.deng@oss.qualcomm.com>
-Signed-off-by: Mao Jinlong <jinlong.mao@oss.qualcomm.com>
----
- .../testing/sysfs-bus-coresight-devices-cti   | 90 +++++++++++++++++++
- 1 file changed, 90 insertions(+)
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-coresight-devices-cti b/Documentation/ABI/testing/sysfs-bus-coresight-devices-cti
-index a2aef7f5a6d7..a8c99928b518 100644
---- a/Documentation/ABI/testing/sysfs-bus-coresight-devices-cti
-+++ b/Documentation/ABI/testing/sysfs-bus-coresight-devices-cti
-@@ -128,12 +128,102 @@ KernelVersion:	5.7
- Contact:	Mike Leach or Mathieu Poirier
- Description:	(Read) read current status of input trigger signals
- 
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/triginstatus[1-3]
-+Date:		December 2026
-+KernelVersion:	7.6
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>
-+Description:	(Read) read current status of QCOM extended input trigger signals.
-+
- What:		/sys/bus/coresight/devices/<cti-name>/regs/trigoutstatus
- Date:		March 2020
- KernelVersion:	5.7
- Contact:	Mike Leach or Mathieu Poirier
- Description:	(Read) read current status of output trigger signals.
- 
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/trigoutstatus[1-3]
-+Date:		December 2026
-+KernelVersion:	7.6
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>
-+Description:	(Read) read current status of QCOM extended output trigger signals.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/itctrl
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(RW) Control integration mode.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/itchin
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(Read) Read the values of the CTCHIN inputs.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/itchinack
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(Write) Write the value of the CTCHINACK input.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/ittrigin
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(Read) Read the values of the CTTRIGIN inputs.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/ittrigin[1-3]
-+Date:		December 2026
-+KernelVersion:	7.6
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>
-+Description:	(Read) Read the values of the QCOM extended CTTRIGIN inputs.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/ittriginack
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(Write) Write the value of the CTTRIGINACK input.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/ittriginack[1-3]
-+Date:		December 2026
-+KernelVersion:	7.6
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>
-+Description:	(Write) Write the value of the QCOM extended CTTRIGINACK input.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/itchout
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(RW) Read or write the value of the CTCHOUT outputs.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/itchoutack
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(Read) Read the value of the CTCHOUTACK input.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/ittrigout
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(RW) Read or write the value of the CTTRIGOUT outputs.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/ittrigout[1-3]
-+Date:		December 2026
-+KernelVersion:	7.6
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>
-+Description:	(RW) Read or write the value of the QCOM extended CTTRIGOUT outputs.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/ittrigoutack
-+Date:		March 2020
-+KernelVersion:	5.7
-+Contact:	coresight@lists.linaro.org
-+Description:	(Read) Read the value of the CTTRIGOUTACK input.
-+
-+What:		/sys/bus/coresight/devices/<cti-name>/regs/ittrigoutack[1-3]
-+Date:		December 2026
-+KernelVersion:	7.6
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>
-+Description:	(Read) Read the value of the QCOM extended CTTRIGOUTACK input.
-+
- What:		/sys/bus/coresight/devices/<cti-name>/channels/trigin_attach
- Date:		March 2020
- KernelVersion:	5.7
+> +
+>  config ARCH_SUPPORTS_KEXEC_JUMP
+>  	bool
+
 -- 
-2.43.0
-
+Sincerely yours,
+Mike.
 
