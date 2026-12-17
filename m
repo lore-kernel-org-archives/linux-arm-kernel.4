@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910F9606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E957606A6B3
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:07:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y9tvarh9;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bsD+Zilb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ub3N+8cf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H7tMfPJd;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V3/wDSjU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OkaGx3MZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -15,140 +15,148 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wMWZUwN5KSabE2Wj2TtbWtaq4xNHuu2XdCFOSu0j9TA=; b=y9tvarh9+gWfS4f1LuzltljWnv
-	OR62O+eZsMK+GUk02l+TOrBRg8xouYsk4lYgZOTd24v4/eCBw0eJ7cgZABoXR8iXQdGeqTNEEiheD
-	NiVdX3RdeLvkV1CBk7bPMl8JTAG76xtzoJ2PMCMqjwIW9C4TwEhbak5wJ5HuONls/BEbKTqSjbX0y
-	ziPPgK12cZ4AMhmt9KRkFXmitrSdrA4D81rhICDjNfDa4Nw16WzgSNwIooD4q3W1IGABerJT+vw63
-	1FrAiIdyP3DHjQUfEbq+yWpHkS4se51B7f+PV/ucex77hEcRvtoMrdzqUVtGpI6RuxP9tAy9G4HqQ
-	emN74vjg==;
+	bh=6sEvWu3fjbKjFpJTJg1OoahusM0NSkuDOqIAqc8dw3g=; b=H7tMfPJdZ8g1tFpoudtKLwaB6E
+	Zc5YFUFo5kcIZxT//AhA997AAulnWSkn1iTkxr6a1FJ0HEUg0nTYYMO2TdWG+WMp/D2Nn9zoU9+Cx
+	ZjcKkCWsTlFugunpiviPM1GtQhGASFTAEb0oIEvITOu8ktepuatc/CPl1vy0DEX0ty7fZatRMV7+f
+	bj+79cYtTnbwpcMnw48VBliYHy6OdyCh22hmhnY7HkcpNo/zJTIO+CjlgkYWDkzMvY7D+Y2YebvLP
+	6cW88U7TpmwYRoLwrm2KSC377y/7AK0knOcImyR88bBOR4qlJs7GOMb996ZBMFWUd+1pCaczWRXab
+	ADPgAAfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEw0-0000000HUqE-22Gs;
-	Thu, 17 Dec 2026 17:06:28 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xeEwo-0000000HV2p-339N;
+	Thu, 17 Dec 2026 17:07:18 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEvt-0000000HUp2-3zre
+	id 1xeEwm-0000000HV1z-1XbL
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 17:06:23 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFcc77960029
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 17:06:21 GMT
+	Thu, 17 Dec 2026 17:07:17 +0000
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFccg63862704
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 17:07:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=wMWZUwN5KSabE2Wj2TtbWtaq
-	4xNHuu2XdCFOSu0j9TA=; b=bsD+ZilbNoGInsd4spTXGh1dgovK2Y+vzMmyt1j8
-	xudy7iA/G4IFddqJPkXPOKYLA1oxVsqOZ3xQ35+7qOsEH93Ed5ZEEbuUSEelmbWN
-	TKmFdDCuQ4wkG52RdwYESBroBSzGioDTS3FyawCGt+aJc/M2nqpzxC5qJ1S2R0Rq
-	T8IdHse12x0wR+UyjjpWyn8Ev+K0NTOzexNODnK+XK7kyEafE+ZlvPFvwzWuWp1a
-	H1h8yXqngbYP35YMSEJsDrkm+8aAw2NVVVmW1UUUX39/YlklBIrXS8kB6fm5z28b
-	OkUpCVK58tv9K4Sce61k84QPdu6osOFN2MLVIwnWVEnuCg==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdunsjq5-1
+	:references:subject:to; s=qcppdkim1; bh=6sEvWu3fjbKjFpJTJg1Ooahu
+	sM0NSkuDOqIAqc8dw3g=; b=V3/wDSjUDktaUe2B1zAgzKjnaYa+hjhks6Q4a8So
+	+YqCfCAhQobWtgnyZrExKT6SboGA3j9RZKvrnII/TQUuxLV2/SuYBidUXJ83oR47
+	RifJ/YYnlz6xzlIRoVOVyIECJf3OQbuA1nBxwCHTc22L4OB93evmgPo86x6OY+NL
+	bTEZhvucMzepqCbftC5tocLUU4rhUbv2UNZXb7rWFZem6VhRed7HWZJYzUEZ3Gd9
+	MwW5BtYQot92HCEWvmHTXYX7566DQozsFEKRrLl5UdOcJVa4aIFy8RisHJnGj8Ge
+	yIbNiem9guzMAek5bU61vZS6OFsoYYl9BIPHHqIBZl7Sjg==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmhq68mp6-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 17:06:21 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9a137c61bccso144783241.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 09:06:21 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 17:07:15 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc4149b885so607789137.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 09:07:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797527180; x=1798131980; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797527235; x=1798132035; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=wMWZUwN5KSabE2Wj2TtbWtaq4xNHuu2XdCFOSu0j9TA=;
-        b=Ub3N+8cfFLGORgKj1Lbn6hU+KYSgHcgba9CG2UCc+Z9qIhJKYEF1iuLS6KHUuUGBsy
-         E4U8LdWq8j6xQCX3IuFkn+TkJlusX/JV8PFBpYLfT55QImP4FVvBhTYDeWE7q+/2tK+j
-         vl72MUeE+3GaJVOlZjkV8wdFsf9nYTD0d4LUrG34rqgykZPJ4el7gyCpZxhL28F/Nj4y
-         dNBA8WVieM8+e3VLQIdAU34hg1TJOnLhuWHUOfTclySvt0zs5iSa/3Il1oH1BKywTMlT
-         3JTdNp5ytcUBFkHdJKAHENqMcwWmt1v5wPxYktgWTX+fi2EPx1yC3OhGlZ+cV5LTJ8HM
-         hiXA==
+        bh=6sEvWu3fjbKjFpJTJg1OoahusM0NSkuDOqIAqc8dw3g=;
+        b=OkaGx3MZhCnfomRdBxRlI81YJEBKUmwn0r1qqpRtepec/QYPJsf2w4jQb2n/t+7nhe
+         sm5AuXbnHxiuUls/cOSw1UVSXZa9hOLF8SvX5y4AUwvICyF/oBNiDnpKlfcFuWowWygc
+         2nWo6a5qoaWuqGfk3jPF3FD0stGuFlc2dllgk2aPvwb1ZpjBdJDRSuk/cThPPYXDVpYi
+         9Pn8Wq28STQSp1qgMxOTFMJsgd1TDV/2m4dweVaugTBzC321hAWD4RtZWEE4EkI458Kx
+         D3J7kyojv13e/Tkz96OReu/NzHLj3dtN8SZBaWUgrD5lc8zQqG2vwWKRdbcLLBFfdf+r
+         i3SA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527180; x=1798131980;
+        d=1e100.net; s=20260707; t=1797527235; x=1798132035;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wMWZUwN5KSabE2Wj2TtbWtaq4xNHuu2XdCFOSu0j9TA=;
-        b=nThedqFwarlB4ZP+mBfRD80UyxjIOVN29Xv1bU93zvDQ5WMuhP+ctmZrJohm7VjAjW
-         1vmFai4mXyJiGIU7hkeYQX9956J99YwNTuR0fj9eoxKQQbA9SVhTCbI1ebiMQSA9zWuN
-         NjB44vEjckIjbNDfy6zD8/P6N33G6toVXb94rGp1tMm1f3KG3kuMT4VpFjLRCUMaHRDD
-         2Y0gp87bPvSIopTO/OysHfuh8r/ugVQoQ94KlG409PZhtPecrgcxkZTy1DonXbqtJhGi
-         ZCIiLl+q6z/Vrd61wKZ6BbGv1iVMfbECc9ewro5ctZY3BDZINbqZEafzymk0OE3l3FUl
-         oknQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGhT4BmMy2CTjQpdFu01rv04ffpz2P6+Kvz24I4dm4cjUPIia+L5dVizPs6kJDsvIMHMSyXY67EV69uIcL7Fps@lists.infradead.org
-X-Gm-Message-State: AB4q+uHZJiJMzCDdZa3U0sZ/AVy84dTYNODKCgQYdavXMS3+4UiWPxz6
-	1y3+lFahPkLdHD3fn6+MvChHTQELqe1Z+jzLLlY5IPFmMnsMJDXtIK4q60q2kG7fs4SiUAdcaGT
-	BMusizgLj9FHD/ig4Dz5cTtcIlu6/iphr6hF9SW52vuke0YmZglbx90rWYBAdkz1+DrT8RsifeL
-	AC7Q==
-X-Gm-Gg: AZFdTZeZy0sIIV+s7fK72PI7Kgt7/CpKeKxGSM5K2PMo4J5lEM2tYFd0QT81LBiWa2G
-	jIkRFJV1EDdBzI5P3mppfIR4ZOZnrsAAJJ7lg4Su56G2Hb5Fr1LsdLb35c4yNtRmqdtHwU3teEW
-	TNjzM6YzXxakrgTeTIp1oUcEOLLzFng+D0w9uai4xJEG0VwPcR5GW9uCCPd+Dn8/BjF94fWBRRa
-	WscmauyUmXQJghjmnv/jZUwi5eITVgFRgMWLItonaSZdCOSsJHl0mGq6WfrzmgXK3ehCJzGRmg3
-	2MzH1iW9clgnIlsmBVxQegkYLJYTNU7stXa3JKvEDP/UGgnu7UQyNVBKykObU8D3/3NpH0OC3Ug
-	4/e04s1nzu3xOFgiBgUhG76GMiHfATHqrpyQ+EOxei5TllntUxiaR14LQAP0Av+5AIPHqb4B4pv
-	s=
-X-Received: by 2002:a05:6122:1c84:b0:5f0:3c86:b786 with SMTP id 71dfb90a1353d-5f1bfbad099mr1312523e0c.20.1797527179940;
-        Thu, 17 Dec 2026 09:06:19 -0800 (PST)
-X-Received: by 2002:a05:6122:1c84:b0:5f0:3c86:b786 with SMTP id 71dfb90a1353d-5f1bfbad099mr1312432e0c.20.1797527179226;
-        Thu, 17 Dec 2026 09:06:19 -0800 (PST)
+        bh=6sEvWu3fjbKjFpJTJg1OoahusM0NSkuDOqIAqc8dw3g=;
+        b=iCOdVjy4FbNvg1LkXMCV9ZPrcIN/2ZDCcRwx8TWyBv+MGf+xc+Ol1ZQygVm81K5ld3
+         qdcsLd1Es0UZx5rIVdhBr8tsHVA0NYznxZVieE/m8FlNbmeilf+Wssh++LIppbdVOwaB
+         L1oeaauWXiyml6vZ/ATXq3syQD500TDpzrzjHrJ/3CfSDx1EcXIJJXAY9pQyJ9pmfrEE
+         qOpvFce7AxLQVPwKwlDkXuxkNnD+/WpkGIDBLvc63g1004tsIJebGBMtbfZa0I0ff2Dl
+         W2CWDj9d7i7NDYTNzVSmfK5IWJAqTuDk7ni93nl6zAqTV1cPWdWLvOGvQ64eYPYkzE7R
+         2AIw==
+X-Forwarded-Encrypted: i=1; AL+hErEItWHiJLo9wA/sXzGxrmwaSL2BrGjj954hZiducvCk6/tdjlA/S/F/vDhurN4VegnAWxllOfSueSdwWQg/c0gz@lists.infradead.org
+X-Gm-Message-State: AB4q+uGbAlSEp8oraq5CfWI33R1TMLbRDUaF6blAvmjLQyVkx7HeLCGU
+	6gbXtF2ONhRpvUNHkOmTJK5rTp4Oj1m/DLWTVXVqpTk0RuGHkVnOXZQZ7IXWSNKYP8j+AFv3vb2
+	7JyA4Um2obI+7H6uo5cgX7BXZaINHWGuSS5yWK9nv+Cl/CLCMfNb2rAUhWcH8j49htqXQRtDTxr
+	RTcg==
+X-Gm-Gg: AZFdTZc8yZLlnaeSaxOzUkkRybLvp3djqwNGaPSKkdTMRjh+Oz0l0uGx7vImi1GtfXQ
+	zBQS9yYYHWu/3M7yKObdkN9dujTN6Y5u6qEJ1dL3NHrEHnNx6OzcgJgsLJFElJQt4zxMUrkfK0O
+	FIqhkvl4gN6rZkbhTKyI0McQPY2fhL5wbBQKBz70IXSXoZQuGW4MCESbWlN7dyLy1d/G1xJcD1j
+	M7fd/H/N4Om2DeWepHYVqR3s16L/yjiVe1oKf0SWGNyCd2kknVvOP0AVVEtmTf/kloa05QlsAnW
+	ui3kH51o8esxKJOFEHQ+4CCNwtQFvfXuTntABBULaVmaytw6qBq8XCVcWlpgh1lR8jGsGwThWP0
+	tPyMYw/T8KhIWeVlKVgockWygSK3Lh765axCBRTP2JFAk8dV+0xIktxmbUdF0NETtvge87AuEFp
+	Y=
+X-Received: by 2002:a05:6102:3f41:b0:7db:27ad:6ce4 with SMTP id ada2fe7eead31-7dd6c3567f1mr1572163137.34.1797527234520;
+        Thu, 17 Dec 2026 09:07:14 -0800 (PST)
+X-Received: by 2002:a05:6102:3f41:b0:7db:27ad:6ce4 with SMTP id ada2fe7eead31-7dd6c3567f1mr1572047137.34.1797527233850;
+        Thu, 17 Dec 2026 09:07:13 -0800 (PST)
 Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm13952914f8f.30.2026.12.17.09.06.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36fd65bsm2414185e9.3.2026.12.17.09.07.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:06:18 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:06:17 +0100
+        Thu, 17 Dec 2026 09:07:12 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:07:11 +0100
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: James Clark <jjc@jclark.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
         "David S. Miller" <davem@davemloft.net>,
         Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
+        Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
         Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Furong Xu <0x1207@gmail.com>, Serge Semin <fancer.lancer@gmail.com>,
-        Jacob Keller <jacob.e.keller@intel.com>,
-        Jose Abreu <Jose.Abreu@synopsys.com>, netdev@vger.kernel.org,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>, netdev@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
         linux-stm32@st-md-mailman.stormreply.com,
         linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net v2 2/2] net: stmmac: xgmac: fix disabling flexible
- PPS outputs 1-3 before core 3.20
-Message-ID: <ayQWiUW7je1ig_j6@lore-qca>
-References: <20261217120421.1533890-1-jjc@jclark.com>
- <20261217120421.1533890-3-jjc@jclark.com>
+Subject: Re: [PATCH net-next v5 01/10] dt-bindings: net: ti,dp83867: add
+ supply properties
+Message-ID: <ayQWvxBXgjn6LDxS@lore-qca>
+References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
+ <20261214-shikra_ethernet-v5-1-ea0221089a80@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LgUXQ6kSrin/sNC6"
+	protocol="application/pgp-signature"; boundary="aZcw7aU1xG8LAPLd"
 Content-Disposition: inline
-In-Reply-To: <20261217120421.1533890-3-jjc@jclark.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfX9YjWWpWiH3xd
- xs6vjFwFtD7NOiAP5TDR7ILgVR8PrgDGid5mTInWmBixaBcdlLuzpbgwVCKYpU3PRLUsl+x02O+
- IIfPYLyIp9tMFBrjecTEAITtmYk4P/A=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfXzhOcHsndphyB
- avTZaXJdBFt4d1i+hr4a9boJ8Xaww7x4YzNJMo/5r/Tl1P4nzJUSfgBXmMoDP6unExAMQiTVVye
- NS5Ya+7+yBIJqu2yVG22VPsHzD9J14qF/eJCk3B1ealyigjLKQuJgHCX2B5+as1TXJEKQEzycyp
- YKQcGCOTnzoCvT2TMppLS2KVYCqzpiNr8l6JIyr0ULU+EG4OEQs0EIk6Ofj3XlEBysA49jmMmn4
- 4yBa2LvC5v1ZGmy0ja6oUqA2B8dzB+0hJpPRSYw5qq9GmY+myqFE6GH/dXg/H+mwT+GeXKcZ5s+
- UP10WUQ6wY3LM5K6yce9SoQlHMEQFKPJFjjppzOPqcmtKzVIXOyi9EehKfUl5iELN2/7+v7ntZs
- YnKL+V55x/LHZqkTdVIIcDCyVziX5FFEpfbgPDFxjNaSN6RMJIgUSC8dZil38ja67WCQBvLL3xF
- wcvJx0cELKvae9zXNLw==
-X-Proofpoint-GUID: GbMxwF9LWRTVgm_EmXnx2-jT_Qt1uZMz
-X-Proofpoint-ORIG-GUID: GbMxwF9LWRTVgm_EmXnx2-jT_Qt1uZMz
-X-Authority-Analysis: v=2.4 cv=Aq97T+9P c=1 sm=1 tr=0 ts=6b24168d cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+In-Reply-To: <20261214-shikra_ethernet-v5-1-ea0221089a80@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfX7Am+9M+FoNn0
+ 3854qz+DvOPeHpt89MnPD+aJpo5Ph2xys7MGdI2DtQvMUrHQ9uFgSEe+P8N6el3jsh93jMtz49C
+ lqY7osJfvZINI9PGTJQH3f/mJwrU3i9uvp9BA0zjB3bNxLx2p3KxP405NjpB8TZotILz0tr5u64
+ BGQMCOIx5steAOFNHajDn6JvCSFptXizHKs5iQe4quXugvS8erOLvaLgV9RW8TJSXE283VKLq3S
+ CJCFq4KCiqGeen5VKQ/yO/lZRLVH1Z86Mc00rbDtcU3qM0kiP/e3MwlaU4WfjJOYWbZJu6Mcdus
+ IVo9o8ikkZI1QpfokJ/ypxkw/Rk5HOUrcWM+SiuVt/opR6TMPsnZI8+KXVYgpFBNAx8dDraL+ok
+ 1p0hhk/qDmAjkZ4ybODGm5qlUUC2d9//J9onO9QOdntI/InPtaFv3K1Xe7nkHz5LoKf70AIUjyq
+ 1pKmwxct3oAOqpp09bQ==
+X-Authority-Analysis: v=2.4 cv=fK+sTpae c=1 sm=1 tr=0 ts=6b2416c3 cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=idZxcIp9AAAA:8
- a=EUspDBNiAAAA:8 a=G9iHWPJaKgzlnZ1UemQA:9 a=CjuIK1q_8ugA:10
- a=XV03nZDeEsHoC14SaxwA:9 a=TD8TdBvy0hsOASGTdmB-:22 a=NzLqzEvlDKEySyxblcRP:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=kBgcdTnnRznAZsmHZvIA:9 a=CjuIK1q_8ugA:10
+ a=kbBBzulqT5t3MiJsfN0A:9 a=ODZdjJIeia2B_SHc_B0f:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfXx6/MZyUgMIPm
+ l5KCdI/uM28Ac5ilxvIUFIE4w6tmkeQ9DpN74pspfWIONxY6K4myWJRh/1na57cnhzneCCi+8SX
+ k110vuLLUk/3b80Tv29Cnl+5iY2QENQ=
+X-Proofpoint-ORIG-GUID: hwxh5qJOylFpDDPaLqq4KxZ77MxF4Ujk
+X-Proofpoint-GUID: hwxh5qJOylFpDDPaLqq4KxZ77MxF4Ujk
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 spamscore=0 suspectscore=0 lowpriorityscore=0
- phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 clxscore=1015
+ adultscore=0 impostorscore=0 suspectscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170068
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_090622_018818_EE25A5B6 
-X-CRM114-Status: GOOD (  29.99  )
+X-CRM114-CacheID: sfid-20261217_090716_520724_30AD5347 
+X-CRM114-Status: GOOD (  21.75  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -168,111 +176,84 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---LgUXQ6kSrin/sNC6
+--aZcw7aU1xG8LAPLd
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-> On XGMAC cores before 3.20, disabling PPS outputs 1-3 with
-> PTP_PEROUT_REQUEST after a MAC reset returns success, but the output
-> keeps generating 1 PPS. This was found in the netdev Sashiko review of
-> the enable-path fix and reproduced on a Terasic DE25-Nano (Agilex 5,
-> XGMAC core 3.10), where PPS output 1 is the periodic output on JP1
-> pin 6.
+> The DP83867 PHY has four distinct power supplies:
 >=20
-> In MAC_PPS_CONTROL on XGMAC cores before 3.20, PPSEN0 switches all PPS
-> outputs between fixed and flexible mode, and PPSEN1-3 are read-only 0.
-> While PPSEN0 is clear, every output carries the fixed mode signal set
-> by PPSCTRL0 (1 PPS after reset). PPSEN0 remains clear after a MAC reset
-> until an output is started. Since commit 95eaf3cd0a90 ("net: stmmac:
-> dwxgmac: Add Flexible PPS support"), the disable path has written the
-> stop command without setting PPSEN0 for outputs 1-3, so those outputs
-> stay in fixed mode.
+>   VDDA2P5 -- 2.5V analog supply
+>   VDD1P0  -- 1.0V digital supply
+>   VDDA1P8 -- 1.8V analog supply
+>   VDDIO   -- I/O supply, which can be 3.3V or 2.5V or 1.8V
 >=20
-> Run the PPSEN0 check before the disable branch. On XGMAC cores before
-> 3.20, disabling outputs 1-3 while PPSEN0 is clear then clears output
-> 0's field and sets PPSEN0, stopping the fixed 1 PPS on all outputs.
+> The DP83867E/IS/CS datasheet (section 8.3) describes two power supply
+> configurations - "two-supply" and "three-supply".
 >=20
-> Tested on the DE25-Nano: disabling output 1 after a MAC reset now stops
-> the 1 PPS instead of leaving it running.
+>   1. Two-Supply Configuration: VDDA2P5 and VDD1P0 connected, and the
+>      VDDA1P8 pins are left unconnected.
+>   2. Three-Supply Configuration: VDDA2P5, VDD1P0 and VDDA1P8 are all
+>      connected.
 >=20
-> Fixes: 95eaf3cd0a90 ("net: stmmac: dwxgmac: Add Flexible PPS support")
-> Signed-off-by: James Clark <jjc@jclark.com>
+> VDDIO is a separate fourth supply present in both configurations. The
+> datasheet specifies that it can either be 1.8V or 2.5V or 3.3V.
+>=20
+> Some embedded board design expose a GPIO-controlled regulator to control
+> any one or more of these supplies. Therefore, document all four of the
+> available supply properties.
+>=20
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
 Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
 > ---
-> Changes in v2:
-> - New patch, fixing the disable path for outputs 1-3 (Sashiko)
+>  Documentation/devicetree/bindings/net/ti,dp83867.yaml | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
 >=20
->  .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 21 +++++++++----------
->  1 file changed, 10 insertions(+), 11 deletions(-)
+> diff --git a/Documentation/devicetree/bindings/net/ti,dp83867.yaml b/Docu=
+mentation/devicetree/bindings/net/ti,dp83867.yaml
+> index 4bc1f98fd9fe..e78f08ded3d0 100644
+> --- a/Documentation/devicetree/bindings/net/ti,dp83867.yaml
+> +++ b/Documentation/devicetree/bindings/net/ti,dp83867.yaml
+> @@ -118,6 +118,20 @@ properties:
+>        Transmitt FIFO depth- see dt-bindings/net/ti-dp83867.h for applica=
+ble
+>        values.
+> =20
+> +  vdda-2p5-supply:
+> +    description: 2.5V analog supply (connected to the VDDA2P5 pins).
+> +
+> +  vdd-1p0-supply:
+> +    description: 1.0V digital core supply (connected to the VDD1P0 pins).
+> +
+> +  vdda-1p8-supply:
+> +    description: 1.8V analog supply (connected to the VDDA1P8 pins).
+> +
+> +  vddio-supply:
+> +    description: |
+> +      I/O supply (connected to the VDDIO pins). The supply can be 1.8V,
+> +      2.5V or 3.3V.
+> +
+>  required:
+>    - reg
+> =20
 >=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index 49c9cd44aaab..828abe001680 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -1170,16 +1170,6 @@ static int __dwxgmac2_flex_pps_config(void __iomem=
- *ioaddr, int index,
-> =20
->  	val &=3D ~XGMAC_PPSx_MASK(index);
-> =20
-> -	if (!enable) {
-> -		val |=3D XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
-> -		val |=3D XGMAC_PPSENx(index);
-> -		writel(val, ioaddr + XGMAC_PPS_CONTROL);
-> -		return 0;
-> -	}
-> -
-> -	val |=3D XGMAC_PPSCMDx(index, XGMAC_PPSCMD_START);
-> -	val |=3D XGMAC_TRGTMODSELx(index, XGMAC_PPSCMD_START);
-> -
->  	/* XGMAC Core has 4 PPS outputs at most.
->  	 *
->  	 * Prior XGMAC Core 3.20, only PPSEN0 is writable: PPSEN{1,2,3} are
-> @@ -1199,6 +1189,15 @@ static int __dwxgmac2_flex_pps_config(void __iomem=
- *ioaddr, int index,
->  		val |=3D XGMAC_PPSENx(0);
->  	}
-> =20
-> +	if (!enable) {
-> +		val |=3D XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
-> +		writel(val, ioaddr + XGMAC_PPS_CONTROL);
-> +		return 0;
-> +	}
-> +
-> +	val |=3D XGMAC_PPSCMDx(index, XGMAC_PPSCMD_START);
-> +	val |=3D XGMAC_TRGTMODSELx(index, XGMAC_PPSCMD_START);
-> +
->  	writel(cfg->start.tv_sec, ioaddr + XGMAC_PPSx_TARGET_TIME_SEC(index));
-> =20
->  	if (!(systime_flags & PTP_TCR_TSCTRLSSR))
-> @@ -1237,7 +1236,7 @@ static int dwxgmac2_flex_pps_config(struct stmmac_p=
-riv *priv,
->  }
-> =20
->  /* Whether PPSEN0 switches every PPS output on XLGMAC is not known, so l=
-eave
-> - * it unchanged when starting outputs 1-3.
-> + * it unchanged when starting or stopping outputs 1-3.
->   */
->  static int dwxlgmac2_flex_pps_config(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, int index,
 > --=20
-> 2.56.1
+> 2.34.1
 >=20
 
---LgUXQ6kSrin/sNC6
+--aZcw7aU1xG8LAPLd
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayQWiQAKCRA6cBh0uS2t
-rAtMAQCv8lXA8211//I4H87QCuz8XZ3Do6fMHvpvmYGhy1RATQD/UxEPnAfzqaHt
-8EQzFFc+a7DLJgdkadtnqRoiuFQ3Zw0=
-=odmG
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayQWvwAKCRA6cBh0uS2t
+rHBMAQD96NRFshYZKcKwnBlPdDdYodRdgpPOpFzCzV+ozOOzwAD6Aw/1EQs4UFYk
+HsFIAU8SI2rq+bwo8EbU43VaTYiWyQY=
+=ZHFr
 -----END PGP SIGNATURE-----
 
---LgUXQ6kSrin/sNC6--
+--aZcw7aU1xG8LAPLd--
 
