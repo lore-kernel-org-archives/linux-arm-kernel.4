@@ -2,73 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A5A606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B1A606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:51:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jIoC8ko1;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eC8AxDv4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DgqXHN1s;
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=yoqHkgqH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=f9qOfzFenWR3XgvzgkjDLB8qFclxd2g8i5Me31gNhSs=; b=jIoC8ko1LtGKD69D30SpiGWlws
-	7yRtslra97kJTt9oy46Ra+boPaiUsCUOYuSJTyZoGmLA3ucVcULt1WTjhWPZchX4Na4oi8zhrM5ot
-	Z+AmLlrrqujqvAKK9lk9Us/3O5MDPwH6Re0ir/PEuczoYgLDImR/SjnG0gdMT1RvAmQWCmWqG2NrI
-	C1GN5jHwyl9gk1Lx1HgY1dp+hwx0PS3gkCTsKs5VCol6bqx8IJBQohykfmqWLbRhVSJHZVej3hrtc
-	4sIp1o7MczgUIHE7amhdMBSVBCbj3ijJr55R6DLDDVLGpN/zifZiJ4y3ejlbkteDBYhB6fMHwJ85E
-	Z12nzVFQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BIa/w0BNDkM7LgMypTNORLj7eq1TNwnCRAFRJCgpxX4=; b=DgqXHN1sT0MsYg
+	DjNMRAItqOkn1oV4WE+QVaVxHVBrEqFGgN7j9AeEOvKxShVMLkT4sv7ODmeNhMSzdjiguOZvQcAhM
+	225EgZYiM88m9bLu/9HXkAm+aL3S1lTu1SJWVZsinI9d9fIkrT6mkQgDSgdqi3fzbe1zHozHZrsxN
+	RirZTu+aAZ9GXYxgRTLv8wDIxEwDLr5PGq9jQxkjVtXpHCItLKxDbkK9gIQoDLgGcx6Rf+mg610Qm
+	7r12s3Ztu13c+33egKcvtoikoCH1dPQRKZKypsCATAKFrbXU6LksH8SHXBNn/Gn88m8Wi9iqLzU/4
+	kEO1uzZl2m12ky/yHaRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCmn-0000000H7SC-28zR;
-	Thu, 17 Dec 2026 14:48:49 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCmk-0000000H7Rd-3qtp
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:48:48 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 091951476;
-	Thu, 17 Dec 2026 06:48:43 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 39DAF3F628;
-	Thu, 17 Dec 2026 06:48:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797518925; bh=Z8oMygz0rHKkdNBZJHwe9yQ6nMw+Yg9gOGKmQfV0gyM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=eC8AxDv4o9DAFHtpbh/EJxIwgVJadfo8peoMaDaYKfSaRZu3QOyHrCc+G7gsywMfp
-	 xS6aarIf53wsMnbrUQ6HlGnbiTyq4xdFTNoPonJnCRxj40Q9jKBMbWC3GC4lNwniZ/
-	 MVuT2vbzqKahdhd6wwoAwMaNZD4CZnws0LbxOQHk=
-Date: Thu, 17 Dec 2026 14:48:40 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Peter Collingbourne <peter@pcc.me.uk>,
-	Cornelia Huck <cohuck@redhat.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Set PG_mte_tagged before copying MTE tags
- from userspace
-Message-ID: <ayP2SLAwiqI9zdOa@arm.com>
-References: <20261124110213.587871-1-fuad.tabba@linux.dev>
+	id 1xeCpH-0000000H7hM-18QT;
+	Thu, 17 Dec 2026 14:51:23 +0000
+Received: from mail.simonwunderlich.de ([2a01:4f8:c17:e8c0::1])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeCpD-0000000H7fg-3bKO;
+	Thu, 17 Dec 2026 14:51:21 +0000
+Received: by mail.simonwunderlich.de (Postfix) id BEE56FA0B2;
+	Thu, 17 Dec 2026 15:51:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
+	s=09092022; t=1797519075;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BIa/w0BNDkM7LgMypTNORLj7eq1TNwnCRAFRJCgpxX4=;
+	b=yoqHkgqHzlCk/8Lbubuht0nqsKdXuWL7rw5ng5ceHG4fmO1q08L+QOmJpeGZGsbP2scl6+
+	JBK8wcviosVGR2B9eQZmgrRM+bJT3gfVAljFxfG97aBNprDQigoNx77w6f972esJpWXCWY
+	GqMgyHlNvzSL5vx6aRXgOAQqRlIdeUkMPBgQkkkVWRufiRTE1eCv4lEh8ybz2mt03axymu
+	u/qyffe4sfrBq49fBIEbkPGIsVj2C3u+sIJ2zEaYVtbVF+RWCzD7TJL7zWD3Mx1GPBTh5D
+	K0Qh/6GJ9l5KgF8v2+gi5UMj8UjPWzUvYNzgzbDGNTHZsm+7e344NnAynnGIQg==
+From: Benjamin Koerner <bk@simonwunderlich.de>
+Date: Thu, 17 Dec 2026 15:50:21 +0100
+Subject: [PATCH mt76-next v3 1/2] wifi: make ath spectrum capture format
+ reusable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124110213.587871-1-fuad.tabba@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
+References: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
+In-Reply-To: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jeff Johnson <jjohnson@kernel.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>, 
+ Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org, 
+ sw@simonwunderlich.de, se@simonwunderlich.de, 
+ Benjamin Koerner <bk@simonwunderlich.de>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797519058; l=9320;
+ i=bk@simonwunderlich.de; s=20261103; h=from:subject:message-id;
+ bh=XKRC894t+IYnneK9hqphJgLwmZ8phxFnppg7TE6AjDc=;
+ b=uXSHYtCIKSE2HqTMn8JsiHWlZLD1rja1d707n642z1ciDlTLueoubqYKY6dnYpUqq2qk/yHRZ
+ Xv7w8EgooDrCtgz2vfTM7NnVlN1EsIyXj5fhQujsaei8/CYDum6RuHA
+X-Developer-Key: i=bk@simonwunderlich.de; a=ed25519;
+ pk=Dd/DPZ82OeVumY2cEyhZKmp8gPSUlDQq4ZNsviCZcss=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_064846_996893_A1E19D4E 
-X-CRM114-Status: GOOD (  19.65  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261217_065120_247836_2198572A 
+X-CRM114-Status: GOOD (  19.70  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,56 +88,297 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 11:02:13AM +0000, Fuad Tabba wrote:
-> KVM_ARM_MTE_COPY_TAGS takes PG_mte_lock on a page's first tagging, and
-> sets PG_mte_tagged only after copying the tags in from userspace.
-> However, that copy faults on the same page if the VMM passes a PROT_MTE
-> mapping of the page as the tags buffer. The fault then spins forever in
-> mte_sync_tags(), waiting for PG_mte_tagged to be set.
-> 
-> Call sanitise_mte_tags() before the copy, so that PG_mte_tagged is
-> already set if the copy faults. The ioctl calls it holding a reference
-> on the page rather than kvm->mmu_lock, and either keeps the page from
-> being freed. A racing vCPU fault or __set_ptes() then finds the page
-> tagged and doesn't touch its tags. The guest and the VMM can read
-> cleared tags from the page until the copy finishes.
-> 
-> Fixes: d77e59a8fccde ("arm64: mte: Lock a page for MTE tag initialisation")
-> Reported-by: Catalin Marinas <catalin.marinas@arm.com>
-> Closes: https://lore.kernel.org/all/auPCV6VdMEz4uZkK@arm.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+To be able to reuse the TLV-based spectrum capture format used for the
+spectral scan feature of ath wifi driver family, move definitions to a
+common header file and replace ath-specific naming.
 
-Completely forgot about this.
+Generated with following coccinelle semantic patch:
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index a0d4981ebb998..9365d83a646d7 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1598,11 +1598,10 @@ static int get_vma_page_shift(struct vm_area_struct *vma)
->   * able to see the page's tags and therefore they must be initialised first. If
->   * PG_mte_tagged is set, tags have already been initialised.
->   *
-> - * Must be called with kvm->mmu_lock held to ensure the memory remains mapped
-> - * while the tags are zeroed.
-> + * The caller must hold kvm->mmu_lock or a reference on the page, so that the
-> + * page isn't freed while the tags are zeroed.
->   */
-> -static void sanitise_mte_tags(struct kvm *kvm, kvm_pfn_t pfn,
-> -			      unsigned long size)
-> +void sanitise_mte_tags(struct kvm *kvm, kvm_pfn_t pfn, unsigned long size)
+	@@
+	@@
+	- struct fft_sample_tlv
+	+ struct spectrum_capture_tlv
+	@@
+	@@
+	- enum ath_fft_sample_type
+	+ enum spectrum_capture_type
 
-Nit: since it's no longer static, should we add some kvm_ prefix? Well,
-it wouldn't be the first arm64 KVM function without a prefix. Either
-way:
+Moving the enum and struct definitions into their own header file was
+added on top manually.
 
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+No functional changes.
+
+Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
+---
+ MAINTAINERS                                      |  2 ++
+ drivers/net/wireless/ath/ath10k/spectral.c       |  4 +--
+ drivers/net/wireless/ath/ath11k/spectral.c       |  4 +--
+ drivers/net/wireless/ath/ath9k/common-spectral.c | 14 +++++------
+ drivers/net/wireless/ath/ath9k/debug.h           |  2 +-
+ drivers/net/wireless/ath/spectral_common.h       | 31 +++++-------------------
+ include/net/spectrum.h                           | 30 +++++++++++++++++++++++
+ 7 files changed, 50 insertions(+), 37 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 70be821a1bb3..ceb760f54386 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -123,6 +123,7 @@ F:	include/linux/ieee80211.h
+ F:	include/net/cfg80211.h
+ F:	include/net/ieee80211_radiotap.h
+ F:	include/net/iw_handler.h
++F:	include/net/spectrum.h
+ F:	include/net/wext.h
+ F:	include/uapi/linux/nl80211.h
+ N:	include/uapi/linux/nl80211-.*
+@@ -19608,6 +19609,7 @@ X:	include/net/ieee80211_radiotap.h
+ X:	include/net/iw_handler.h
+ X:	include/net/mac80211.h
+ X:	include/net/netfilter/
++X:	include/net/spectrum.h
+ X:	include/net/wext.h
+ X:	include/uapi/linux/netfilter*
+ X:	include/uapi/linux/netfilter/
+diff --git a/drivers/net/wireless/ath/ath10k/spectral.c b/drivers/net/wireless/ath/ath10k/spectral.c
+index 2240994390ed..5616c9c3d149 100644
+--- a/drivers/net/wireless/ath/ath10k/spectral.c
++++ b/drivers/net/wireless/ath/ath10k/spectral.c
+@@ -9,7 +9,7 @@
+ #include "wmi-ops.h"
+ 
+ static void send_fft_sample(struct ath10k *ar,
+-			    const struct fft_sample_tlv *fft_sample_tlv)
++			    const struct spectrum_capture_tlv *fft_sample_tlv)
+ {
+ 	int length;
+ 
+@@ -82,7 +82,7 @@ int ath10k_spectral_process_fft(struct ath10k *ar,
+ 	reg0 = __le32_to_cpu(fftr->reg0);
+ 	reg1 = __le32_to_cpu(fftr->reg1);
+ 
+-	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + bin_len;
++	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + bin_len;
+ 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH10K;
+ 	fft_sample->tlv.length = __cpu_to_be16(length);
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/spectral.c b/drivers/net/wireless/ath/ath11k/spectral.c
+index 03af39071839..b69a85ee0b36 100644
+--- a/drivers/net/wireless/ath/ath11k/spectral.c
++++ b/drivers/net/wireless/ath/ath11k/spectral.c
+@@ -646,7 +646,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
+ 		return -EINVAL;
+ 	}
+ 
+-	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + num_bins;
++	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + num_bins;
+ 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH11K;
+ 	fft_sample->tlv.length = __cpu_to_be16(length);
+ 
+@@ -686,7 +686,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
+ 
+ 	if (ar->spectral.rfs_scan)
+ 		relay_write(ar->spectral.rfs_scan, fft_sample,
+-			    length + sizeof(struct fft_sample_tlv));
++			    length + sizeof(struct spectrum_capture_tlv));
+ 
+ 	return 0;
+ }
+diff --git a/drivers/net/wireless/ath/ath9k/common-spectral.c b/drivers/net/wireless/ath/ath9k/common-spectral.c
+index 5c8a6a120cb0..8d273f3cb651 100644
+--- a/drivers/net/wireless/ath/ath9k/common-spectral.c
++++ b/drivers/net/wireless/ath/ath9k/common-spectral.c
+@@ -27,7 +27,7 @@ static s8 fix_rssi_inv_only(u8 rssi_val)
+ }
+ 
+ static void ath_debug_send_fft_sample(struct ath_spec_scan_priv *spec_priv,
+-				      struct fft_sample_tlv *fft_sample_tlv)
++				      struct spectrum_capture_tlv *fft_sample_tlv)
+ {
+ 	int length;
+ 	if (!spec_priv->rfs_chan_spec_scan)
+@@ -138,14 +138,14 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
+ 	struct ath_common *common = ath9k_hw_common(spec_priv->ah);
+ 	struct ath_hw *ah = spec_priv->ah;
+ 	struct ath_ht20_mag_info *mag_info;
+-	struct fft_sample_tlv *tlv;
++	struct spectrum_capture_tlv *tlv;
+ 	int i = 0;
+ 	int ret = 0;
+ 	int dc_pos = SPECTRAL_HT20_NUM_BINS / 2;
+ 	u16 magnitude, tmp_mag, length;
+ 	u8 max_index, bitmap_w, max_exp;
+ 
+-	length = sizeof(fft_sample_20) - sizeof(struct fft_sample_tlv);
++	length = sizeof(fft_sample_20) - sizeof(struct spectrum_capture_tlv);
+ 	fft_sample_20.tlv.type = ATH_FFT_SAMPLE_HT20;
+ 	fft_sample_20.tlv.length = __cpu_to_be16(length);
+ 	fft_sample_20.freq = __cpu_to_be16(freq);
+@@ -225,7 +225,7 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	tlv = (struct fft_sample_tlv *)&fft_sample_20;
++	tlv = (struct spectrum_capture_tlv *)&fft_sample_20;
+ 
+ 	ath_debug_send_fft_sample(spec_priv, tlv);
+ 
+@@ -243,7 +243,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	struct ath_hw *ah = spec_priv->ah;
+ 	struct ath9k_hw_cal_data *caldata = ah->caldata;
+ 	struct ath_ht20_40_mag_info *mag_info;
+-	struct fft_sample_tlv *tlv;
++	struct spectrum_capture_tlv *tlv;
+ 	int dc_pos = SPECTRAL_HT20_40_NUM_BINS / 2;
+ 	int i = 0;
+ 	int ret = 0;
+@@ -259,7 +259,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	else
+ 		ext_nf = ATH_DEFAULT_NOISE_FLOOR;
+ 
+-	length = sizeof(fft_sample_40) - sizeof(struct fft_sample_tlv);
++	length = sizeof(fft_sample_40) - sizeof(struct spectrum_capture_tlv);
+ 	fft_sample_40.tlv.type = ATH_FFT_SAMPLE_HT20_40;
+ 	fft_sample_40.tlv.length = __cpu_to_be16(length);
+ 	fft_sample_40.freq = __cpu_to_be16(freq);
+@@ -402,7 +402,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	tlv = (struct fft_sample_tlv *)&fft_sample_40;
++	tlv = (struct spectrum_capture_tlv *)&fft_sample_40;
+ 
+ 	ath_debug_send_fft_sample(spec_priv, tlv);
+ 
+diff --git a/drivers/net/wireless/ath/ath9k/debug.h b/drivers/net/wireless/ath/ath9k/debug.h
+index 804e2a0a0c20..b7f051a42a6b 100644
+--- a/drivers/net/wireless/ath/ath9k/debug.h
++++ b/drivers/net/wireless/ath/ath9k/debug.h
+@@ -22,7 +22,7 @@
+ 
+ struct ath_txq;
+ struct ath_buf;
+-struct fft_sample_tlv;
++struct spectrum_capture_tlv;
+ 
+ #ifdef CONFIG_ATH9K_DEBUGFS
+ #define TX_STAT_INC(sc, q, c)	 do { (sc)->debug.stats.txstats[q].c++; } while (0)
+diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
+index fe187c1fbeb0..80eb958a851a 100644
+--- a/drivers/net/wireless/ath/spectral_common.h
++++ b/drivers/net/wireless/ath/spectral_common.h
+@@ -17,6 +17,8 @@
+ #ifndef SPECTRAL_COMMON_H
+ #define SPECTRAL_COMMON_H
+ 
++#include <net/spectrum.h>
++
+ #define SPECTRAL_HT20_NUM_BINS		56
+ #define SPECTRAL_HT20_40_NUM_BINS		128
+ 
+@@ -25,29 +27,8 @@
+  */
+ #define SPECTRAL_ATH10K_MAX_NUM_BINS		256
+ 
+-/* FFT sample format given to userspace via debugfs.
+- *
+- * Please keep the type/length at the front position and change
+- * other fields after adding another sample type
+- *
+- * TODO: this might need rework when switching to nl80211-based
+- * interface.
+- */
+-enum ath_fft_sample_type {
+-	ATH_FFT_SAMPLE_HT20 = 1,
+-	ATH_FFT_SAMPLE_HT20_40,
+-	ATH_FFT_SAMPLE_ATH10K,
+-	ATH_FFT_SAMPLE_ATH11K
+-};
+-
+-struct fft_sample_tlv {
+-	u8 type;	/* see ath_fft_sample */
+-	__be16 length;
+-	/* type dependent data follows */
+-} __packed;
+-
+ struct fft_sample_ht20 {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 
+ 	u8 max_exp;
+ 
+@@ -65,7 +46,7 @@ struct fft_sample_ht20 {
+ } __packed;
+ 
+ struct fft_sample_ht20_40 {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 
+ 	u8 channel_type;
+ 	__be16 freq;
+@@ -93,7 +74,7 @@ struct fft_sample_ht20_40 {
+ } __packed;
+ 
+ struct fft_sample_ath10k {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 	u8 chan_width_mhz;
+ 	__be16 freq1;
+ 	__be16 freq2;
+@@ -112,7 +93,7 @@ struct fft_sample_ath10k {
+ } __packed;
+ 
+ struct fft_sample_ath11k {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 	u8 chan_width_mhz;
+ 	s8 max_index;
+ 	u8 max_exp;
+diff --git a/include/net/spectrum.h b/include/net/spectrum.h
+new file mode 100644
+index 000000000000..5072d091ae2a
+--- /dev/null
++++ b/include/net/spectrum.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: ISC */
++
++#ifndef _NET_SPECTRUM
++#define _NET_SPECTRUM
++
++#include <linux/compiler_attributes.h>
++#include <linux/types.h>
++
++/* Spectrum capture format given to userspace via debugfs.
++ *
++ * Please keep the type/length at the front position and change
++ * other fields after adding another sample type
++ *
++ * TODO: this might need rework when switching to nl80211-based
++ * interface.
++ */
++enum spectrum_capture_type {
++	ATH_FFT_SAMPLE_HT20 = 1,
++	ATH_FFT_SAMPLE_HT20_40,
++	ATH_FFT_SAMPLE_ATH10K,
++	ATH_FFT_SAMPLE_ATH11K,
++};
++
++struct spectrum_capture_tlv {
++	u8 type;	/* see spectrum_capture_type */
++	__be16 length;
++	/* type dependent data follows */
++} __packed;
++
++#endif /* _NET_SPECTRUM */
+
+-- 
+2.47.3
+
 
