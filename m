@@ -2,138 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D57D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B14A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V3EpXr23;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=JJSlrYsY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QV1M9q98;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mftIZ0wU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=O3hru8rS+7v6doKauj6DQk7QnpDF33YnFuvUIlUZ8IY=; b=V3EpXr230KbLgXJR4/6MrfIYbv
-	rJ/foPKa+R/ji9dXjvc3eR4IFrCRcw0KhvGJmEkpoWald7s6SL7Ua5EmNEDssO8KEt6caZCvjOC/V
-	HFE1+JPJQ4uLEH0F0oGFE8EDib2NXTDCe+B+p0AwNEYZNLC1tJEY8nPtDFXzCqTAogGTj+RcWacBY
-	wrFrNZykMZTmusuKyX8fUTcOqofC6xu0ayV6Dpqw92PgyUHOznejn8ASCQZ05KC4VVVyMV7Zyy0Ug
-	JD1PwCt6xS5DsmAmPt/Hdt46WQUOdKNfikjApseZMSYQ5TpXcC0cYagoXBKTu2VteeKlCuF2qTrVD
-	1M477m5Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OjWlBGAV1AlL68+9UiSru3ZngTEyo+N0hiz/ol1wO9Q=; b=QV1M9q98BO0JHJ
+	baKlo9ZBtIvtDZc8ZDhwlM6AM5GptA2f4SrAc9RAz0BRVnUS190GOwffvH7MYCfwR6yVzrV1tzmKk
+	Co5X0UByJY3hvjWI2krQ8jzdbbUxXhVh/OPpJHxxzc+T+8jwKxOJlQYJnDuH6j+a8TBykvJuUpv7e
+	HHhxGXH1CUc0FzlkvpyuHkjjANsX9sF32kzvoFSqEuGPE51Bq7nusc5zaddx06jbrYaQk0EA1pqAC
+	jUzL+lrNHKDSPhQtIYdz/UBVHbcyoWDR6t01EUKg0MerZy4FkGEWLTOUistjK4zpTuh1keO6XnQLb
+	vdmvor7znWTG2RJVTF8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCTg-0000000H4GG-3slU;
-	Thu, 17 Dec 2026 14:29:04 +0000
-Received: from mail-westeuropeazon11013016.outbound.protection.outlook.com ([52.101.72.16] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xeCTr-0000000H4Je-07y1;
+	Thu, 17 Dec 2026 14:29:15 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCTY-0000000H4BR-23we
+	id 1xeCTo-0000000H4IK-1QLF
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:29:04 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xBcXDT8cw+JXTBRNpbcFNemjAt6h2Vw2ycNOFlKl+gomeBIyXSYWJRh7KqkRMLgP2iyxIrLMZibhfvIqHGhNgA7HKQ0eRNDwFJjDDT9wmBXVMySOI8PQDxPpiEG78luUcUzIPdzsL5KFgWpYfkkom/HTsLayzaJSO76tEcJpEe4KKrwCIN3CaKa/C+QcdZF9QDz1x01A3uFgF+UwqbBj7ZHc8BYYCKSEgM3ooeDOiqYqX06cuGgAD5aFdrVl6RC2bFUq2XdNK+2zkMFIEOxceDqtsx6GpnzTloWFMtTgpD4c7gtBHbuoMeQ2ScuFrxNISgRv6a/e4SAWSjTP7jxHAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=O3hru8rS+7v6doKauj6DQk7QnpDF33YnFuvUIlUZ8IY=;
- b=niDOllpaqXtt/QkPDYX009PdUMV2bTKhjGZs4U9fgCR2eSo3RorjSt/dA8EITMwyQkgBZ2iaAltr8uBQzB8VG8IHfYL8AvIDjm75Jh56z3u1N864RKVDzGFDmngA/ikYFjJ0KcmZxHsynzVtP2eGe6I5le/GbaBbUfUGzrmUMq0qmwwClzTExWIimXnyFCB4Wy5I5uy9gAiQJ6z4DLhF06+EsABLkjjjqg3KqLsppdDDImkgEoNpbM2dgYhKKWzmS/ZtIKaRlBNeFcP3HazPTTGAlEoSwHFV+ZHXjMWRaC7wy93mO6hqrAFROyAc7u1H7UeBQNOS8oKJLTE9d0C+wA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=O3hru8rS+7v6doKauj6DQk7QnpDF33YnFuvUIlUZ8IY=;
- b=JJSlrYsYth7jryLTMez3Fm4DDuePSA7euK1KbTPvmyR0upLj1DNCF23bW28HxC5FaraE20FkWMFFlzAdlhV7BxmUiyJdFh/TDZ+5pnVUAyT/O9pKymivlpaA5p1JjPbla8Rly4ePyLR8JKV2S0xXRwZ5APb0aQiws0WiIPnxA4TzPeC613mraCDpzvubByfxPxVq+EHYNDnVMywcWpfbm4dgd3q8Sy7EAgZ0YXdwK4LZD/2ENNLkKhmvCpREG254h09gPB/xzHD5Qdu9zNGsno/eW+F/bnli8Ax7cXqyq6H1+2RYeaJnHKyYgylRxUggPRmiR8vQ5NlOST+LFj1kAw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by AS8PR04MB7640.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
- 2026 14:28:51 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 14:28:50 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Peng Fan <peng.fan@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	LnxRevLi@nxp.com,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH] pmdomain: imx8mp-blk-ctrl: Put regmap in cache-only mode while powered off
-Date: Thu, 17 Dec 2026 16:28:39 +0200
-Message-ID: <20261217142839.2591554-1-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AM5PR03CA0002.eurprd03.prod.outlook.com
- (2603:10a6:206:15::38) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+	Thu, 17 Dec 2026 14:29:13 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 79CE01A1AF1;
+	Thu, 17 Dec 2026 14:29:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 47B68604ED;
+	Thu, 17 Dec 2026 14:29:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8C648103C1195;
+	Thu, 17 Dec 2026 15:28:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797517745; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=OjWlBGAV1AlL68+9UiSru3ZngTEyo+N0hiz/ol1wO9Q=;
+	b=mftIZ0wUd9LPOKGgxzF/dlV0FAe7n0NmF66iBq7sNn/qYr503H0EjZQ6psIwCQ325KDOM6
+	QSjJgrRHPYc8S5Oxa7AbZddhQKyEskMN8tLg3w1FMc1eQ+a2tTnD01L7nVd3g0t8LivgWf
+	dpwTmoWAeyqIJqYZL7YxDB2aUYqko6BJapq8wPS7vxaYXwIyDVzZjVVxSaS6VHjvy/X8/f
+	7jNcJ7HgnblBGi9EzjwbAusDT8+McESiU88SqU1iDmwkFsNQSyHZqwJDMB2Gme7O0ErFz1
+	zTNR13tIjydNWqOfs4yRZjtXB7kELrjo1BtXsKYJvwyBNRvmhSk5O8IJnGzzXg==
+Message-ID: <14182718-261a-47e7-8aa1-23460f833267@bootlin.com>
+Date: Thu, 17 Dec 2026 15:28:56 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|AS8PR04MB7640:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 48d0d549-1ad6-4f11-ad21-8705b56d76e4
-request-id: eebad43f-86d7-490c-2c46-08df5c4a117c
-X-MS-Office365-Filtering-Correlation-Id: eebad43f-86d7-490c-2c46-08df5c4a117c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|19092799006|376014|7416014|1800799024|5023799004|56012099006|11063799006|261009223027099003|3023799007|18002099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|10067099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: i/vK2LKMRpyDDdzozl0xpaNtxbBKbvX2W+94w6MotQqywI4Zk1HF38c2emL5sKvBgf8HeJocVVh3VkMy5UXtUR9y1PBBMvVUVBUtpSbRYE3eCB1BePYrTvZnCOaFSrh5GKL0l2TYPPYCQwOFylR0pWobYk6ZIziUskWgSLh71IxYEL1tIF9sI6au7ap6Ydxmh3uvgXYDyuKlFV8eCJyAUMQSjUOqr0Vyd2grKaqon1qZTW6Z+YtNu/w8Qsmb+uEQyds6qMKUdUI/bZcNghLuC5w1ESUQgoCdqpW9XzY7tUTbRWRxq1IDFHAnp9vIqlOAzPKu6uPkGFfIlYk8VhLa+xGxxMARbLDYfC/QIciSjdMsjP079Gqec/x3UQ4fjCmUlKb1Rx493aCig+QZUiePl+/5Xct9vSWIVD9ystWYg5VvH4CmJ30WzWQ9HmaKNxaCZmpNPRLCXqPaRPrGRsSrV9kYzqaWhOmSc7sgooB/M8XmDVxE7vOCvMEbnewJ9Hn7kGhe45tfyVC1fJPCZmUO6M3gaY/CGZybzFKf1wav0G36nlZRYJmH4vYozOd0BFt38KGMvz74pfzvD7OfZQYZvblShimBgKM8TiX9/upep9DV8IY30y8qwDDebjRYb8jW
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(19092799006)(376014)(7416014)(1800799024)(5023799004)(56012099006)(11063799006)(261009223027099003)(3023799007)(18002099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3v+O1YCmdlT0st2B0FU59jTqmk89es9cD28tfeLyhzeUEOzASP8E2+Z7IbFK?=
- =?us-ascii?Q?mOpifdJLDRIQnBUVlqJ1uZhEOOh8YLQNQ+Vx6laSUXpeTyY/59leuP0qtsE8?=
- =?us-ascii?Q?GFvx5NB9n2hdNxyUwM1Q9FOI8Th9CDDgPEfmRNh/4FMzHHO11TImEHFwC+9I?=
- =?us-ascii?Q?jNC3r0OTs2+C2B/MYODh8vOousLPX0C8EN3PF3HI9wliQ0b0M0gfCzedBkYm?=
- =?us-ascii?Q?ETfoTNdXhndGL6Uve50q2gok0PWuERAiBKkqLVyPeplBAJT8fYo7YRsrKnz5?=
- =?us-ascii?Q?kc1DteaxbecuAHyZqyOobXddkkkZ72atIq3kxR1IIW4L+T+CWlHdb/22UQwR?=
- =?us-ascii?Q?uGxTdbuDl0Nd1b7iuLMbMDXpwA0IRS9t5pl+hLBvfzIfNgSPc3Tk4zWvHhfE?=
- =?us-ascii?Q?6yr7HTlYv4VbNck6pt9OtOWDBogFieNe/qhZQY7XU9zS6w04r75n0MN3zp7p?=
- =?us-ascii?Q?hIF2/WMTUB5TH+yCCqXOW2mW6ng6vkI8TqkYi2O1WapSTCj9e82wKVe6Feck?=
- =?us-ascii?Q?qy5ge4iBg7gOXtl831iI+s/CEVkBgKI6Y82pHzk5qJIcvQ7vEVNUBPlzla6U?=
- =?us-ascii?Q?NC4CgGTrmS8YH5qQSVYwA50nm0oMQlwWagJg1I+wIPnQ4UHHRk53VlTrUpO3?=
- =?us-ascii?Q?ieO/17+rtw2xQPXSuKXIsRJocEZLCJRGkJW1jtJDAhusYWTXkrYM20vGSJ55?=
- =?us-ascii?Q?XmKe9ALLaGzWa+HauMox5oYkYIYOdjSInhcYoZBN1XU0zR64LfOju2OU+7Qc?=
- =?us-ascii?Q?e2b5HDDOV4SLxasttI+2vK5uODcUF9kd7ILc9jDH41UIbNzne9St8XBlFpMc?=
- =?us-ascii?Q?SuObod9PJDh+pmrFgimxvJeuz1AxJESuyyNPLD4KKmwjEIVCV4B25KCVOFUv?=
- =?us-ascii?Q?uIs/OW0aeyX8PSFAS1I86ISalzfhU5U22gWnbgvW0hPfuqa+raVnV403WEsf?=
- =?us-ascii?Q?SNYe86PQCEdyZ2ZWzWMQj4AmQ2r1mMeKjdYC2kYgDGiTqjgroRg9qsXgORj5?=
- =?us-ascii?Q?HZUVNO8EVQcx7v+e0lJvU8LMJTn9m4Y62oofjOYnsTtrtb0E/TrAA2YuhCD6?=
- =?us-ascii?Q?ZJakknkSM3k7MRyMgwhgDvNDRQ5Nl39zkfMCNChTgoVpJdfryU+IcfU9F6zx?=
- =?us-ascii?Q?LbRiR2I/hcAjy0rvyScxxWEhbD1GLt+YOxSSmizov3Su9gwhT+UQ7YK5eM6F?=
- =?us-ascii?Q?o/H9HwTmrYPmSOOFkbKsRTp2N6JjWMMQHsbIAqV2TO3TRSuUbZxVkc3OSrBF?=
- =?us-ascii?Q?JvIV/JksAy7Lan/ley36o1ScwzWjRNapgM9r2ntjlGM+T4O96mZ3OBaQiDUt?=
- =?us-ascii?Q?shqn/EvylfpgeWgrqlfBVUfoZjuR7SKoYxqiZ0ngxiCAvBdAahHSwnKVA6I7?=
- =?us-ascii?Q?nokLxIdnfcpvukHGn8qu+bOVE09duhQPxgZGeIHG+7EtXNPc6/3nEK6V4IIH?=
- =?us-ascii?Q?RLSj+7f2kLKiKTFwQK2ZVH3Kqp/uuZPRQ+ASMXKFc+CjZPKmI4ETt/7qig5S?=
- =?us-ascii?Q?PjG5357RjyA6KfF3GrE/JPftOinArUyWiwpwmy25G0f8uZ1gqNmsNtjRRq5c?=
- =?us-ascii?Q?VwRwA8GLfzu8oIdSUGZvzQ+gTo7CVTilN6UUuIgI5pLuatRbWY3SjVzYcJ+r?=
- =?us-ascii?Q?XlkLulqyaMOneexpKTADnbGfpoh6mdutwZCpIOp34kCBv1blBIYEGIOLB+zs?=
- =?us-ascii?Q?FfgwXVd+4Vb29h7O+YgvQQctHAkrv/IEXzjY1QT9pga2ws82eUjXCemd24nA?=
- =?us-ascii?Q?PhI0HcesRA=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eebad43f-86d7-490c-2c46-08df5c4a117c
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 14:28:50.2140
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QWyYtW4VeN21N1h1+KX5lfd+vHrggZ+HaMlM3SHDygKr2XTwQhVEDllEVqnjaplsoZ4TNXCF0Usbe21T+Z6t/Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB7640
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/2] net: stmmac: xgmac: fix disabling flexible PPS
+ outputs 1-3 before core 3.20
+To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Furong Xu
+ <0x1207@gmail.com>, Serge Semin <fancer.lancer@gmail.com>,
+ Jacob Keller <jacob.e.keller@intel.com>, Jose Abreu
+ <Jose.Abreu@synopsys.com>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+References: <20261217120421.1533890-1-jjc@jclark.com>
+ <20261217120421.1533890-3-jjc@jclark.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261217120421.1533890-3-jjc@jclark.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_062856_554354_543FA704 
-X-CRM114-Status: GOOD (  21.69  )
+X-CRM114-CacheID: sfid-20261217_062912_525920_A1799A33 
+X-CRM114-Status: GOOD (  23.64  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -145,152 +85,101 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Daniel Baluta <daniel.baluta@nxp.com>
+Hi,
 
-The blk-ctrl registers are only accessible while the bus power domain is
-on. Accessing them while the domain is off can hang the SoC.
+On 12/17/26 13:04, James Clark wrote:
+> On XGMAC cores before 3.20, disabling PPS outputs 1-3 with
+> PTP_PEROUT_REQUEST after a MAC reset returns success, but the output
+> keeps generating 1 PPS. This was found in the netdev Sashiko review of
+> the enable-path fix and reproduced on a Terasic DE25-Nano (Agilex 5,
+> XGMAC core 3.10), where PPS output 1 is the periodic output on JP1
+> pin 6.
+> 
+> In MAC_PPS_CONTROL on XGMAC cores before 3.20, PPSEN0 switches all PPS
+> outputs between fixed and flexible mode, and PPSEN1-3 are read-only 0.
+> While PPSEN0 is clear, every output carries the fixed mode signal set
+> by PPSCTRL0 (1 PPS after reset). PPSEN0 remains clear after a MAC reset
+> until an output is started. Since commit 95eaf3cd0a90 ("net: stmmac:
+> dwxgmac: Add Flexible PPS support"), the disable path has written the
+> stop command without setting PPSEN0 for outputs 1-3, so those outputs
+> stay in fixed mode.
+> 
+> Run the PPSEN0 check before the disable branch. On XGMAC cores before
+> 3.20, disabling outputs 1-3 while PPSEN0 is clear then clears output
+> 0's field and sets PPSEN0, stopping the fixed 1 PPS on all outputs.
+> 
+> Tested on the DE25-Nano: disabling output 1 after a MAC reset now stops
+> the 1 PPS instead of leaving it running.
 
-Put the regmap in cache-only mode while the bus domain is off, so that
-stray accesses fail with -EBUSY instead. Leave cache-only mode on
-GENPD_NOTIFY_ON before the per-SoC notifier runs, and enter it again on
-GENPD_NOTIFY_PRE_OFF once the notifier is done with the registers.
+Thanks for taking the care of actually reproducing sashiko issues,
 
-Register the bus notifier and sync the initial cache-only state before
-the power domain provider is added. Otherwise a consumer could power
-on a blk-ctrl domain before the regmap leaves cache-only mode, and the
-read-modify-write accesses in the power_on callbacks would be dropped
-without any error.
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-Fixes: 556f5cf9568a ("soc: imx: add i.MX8MP HSIO blk-ctrl")
-Cc: stable@vger.kernel.org
-Suggested-by: Mark Brown <broonie@kernel.org>
-Link: https://lore.kernel.org/all/20220620134758.1286480-1-aisheng.dong@nxp.com/
-Signed-off-by: Daniel Baluta <daniel.baluta@nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
----
- drivers/pmdomain/imx/imx8mp-blk-ctrl.c | 60 +++++++++++++++++++++++---
- 1 file changed, 54 insertions(+), 6 deletions(-)
+Maxime
 
-diff --git a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
-index 212d491c75e4f..331406c7b41d1 100644
---- a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
-@@ -42,6 +42,7 @@ struct imx8mp_blk_ctrl {
- 	struct regmap *regmap;
- 	struct imx8mp_blk_ctrl_domain *domains;
- 	struct genpd_onecell_data onecell_data;
-+	notifier_fn_t power_notifier_fn;
- 	void (*power_off) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
- 	void (*power_on) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
- };
-@@ -608,6 +609,29 @@ static int imx8mp_blk_ctrl_gpc_notifier(struct notifier_block *nb,
- 
- static struct lock_class_key blk_ctrl_genpd_lock_class;
- 
-+/*
-+ * The blk-ctrl registers are only accessible while the bus power domain is
-+ * on. Keep the regmap in cache-only mode while the bus domain is off, so
-+ * that stray accesses fail with -EBUSY instead of hanging the SoC.
-+ */
-+static int imx8mp_blk_ctrl_bus_notifier(struct notifier_block *nb,
-+					unsigned long action, void *data)
-+{
-+	struct imx8mp_blk_ctrl *bc = container_of(nb, struct imx8mp_blk_ctrl,
-+						 power_nb);
-+	int ret;
-+
-+	if (action == GENPD_NOTIFY_ON)
-+		regcache_cache_only(bc->regmap, false);
-+
-+	ret = bc->power_notifier_fn(nb, action, data);
-+
-+	if (action == GENPD_NOTIFY_PRE_OFF && ret != NOTIFY_BAD)
-+		regcache_cache_only(bc->regmap, true);
-+
-+	return ret;
-+}
-+
- static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- {
- 	const struct imx8mp_blk_ctrl_data *bc_data;
-@@ -641,6 +665,9 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(bc->regmap),
- 				     "failed to init regmap\n");
- 
-+	/* The bus domain state is unknown here, assume it is off */
-+	regcache_cache_only(bc->regmap, true);
-+
- 	bc->domains = devm_kzalloc_objs(dev, struct imx8mp_blk_ctrl_domain,
- 					num_domains);
- 	if (!bc->domains)
-@@ -659,6 +686,7 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- 
- 	bc->power_off = bc_data->power_off;
- 	bc->power_on = bc_data->power_on;
-+	bc->power_notifier_fn = bc_data->power_notifier_fn;
- 
- 	for (i = 0; i < num_domains; i++) {
- 		const struct imx8mp_blk_ctrl_domain_data *data = &bc_data->domains[i];
-@@ -747,17 +775,35 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- 		bc->onecell_data.domains[i] = &domain->genpd;
- 	}
- 
--	ret = of_genpd_add_provider_onecell(dev->of_node, &bc->onecell_data);
-+	/*
-+	 * Register the bus notifier before the domains become reachable by
-+	 * consumers, so that the regmap cache-only state always tracks the
-+	 * bus domain state when a blk-ctrl domain is powered on.
-+	 */
-+	bc->power_nb.notifier_call = imx8mp_blk_ctrl_bus_notifier;
-+	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
- 	if (ret) {
--		dev_err_probe(dev, ret, "failed to add power domain provider\n");
-+		dev_err_probe(dev, ret, "failed to add power notifier\n");
- 		goto cleanup_pds;
- 	}
- 
--	bc->power_nb.notifier_call = bc_data->power_notifier_fn;
--	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
-+	/*
-+	 * The bus domain may already be on, in which case no GENPD_NOTIFY_ON
-+	 * is delivered. Resume it once to bring the regmap out of cache-only
-+	 * mode in that case.
-+	 */
-+	ret = pm_runtime_resume_and_get(bc->bus_power_dev);
-+	if (ret < 0) {
-+		dev_err_probe(dev, ret, "failed to power up bus domain\n");
-+		goto cleanup_bus_notifier;
-+	}
-+	regcache_cache_only(bc->regmap, false);
-+	pm_runtime_put(bc->bus_power_dev);
-+
-+	ret = of_genpd_add_provider_onecell(dev->of_node, &bc->onecell_data);
- 	if (ret) {
--		dev_err_probe(dev, ret, "failed to add power notifier\n");
--		goto cleanup_provider;
-+		dev_err_probe(dev, ret, "failed to add power domain provider\n");
-+		goto cleanup_bus_notifier;
- 	}
- 
- 	if (bc_data->probe) {
-@@ -772,6 +818,8 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- 
- cleanup_provider:
- 	of_genpd_del_provider(dev->of_node);
-+cleanup_bus_notifier:
-+	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
- cleanup_pds:
- 	for (i--; i >= 0; i--) {
- 		pm_genpd_remove(&bc->domains[i].genpd);
--- 
-2.53.0
+> 
+> Fixes: 95eaf3cd0a90 ("net: stmmac: dwxgmac: Add Flexible PPS support")
+> Signed-off-by: James Clark <jjc@jclark.com>
+> ---
+> Changes in v2:
+> - New patch, fixing the disable path for outputs 1-3 (Sashiko)
+> 
+>  .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 21 +++++++++----------
+>  1 file changed, 10 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index 49c9cd44aaab..828abe001680 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -1170,16 +1170,6 @@ static int __dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
+>  
+>  	val &= ~XGMAC_PPSx_MASK(index);
+>  
+> -	if (!enable) {
+> -		val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
+> -		val |= XGMAC_PPSENx(index);
+> -		writel(val, ioaddr + XGMAC_PPS_CONTROL);
+> -		return 0;
+> -	}
+> -
+> -	val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_START);
+> -	val |= XGMAC_TRGTMODSELx(index, XGMAC_PPSCMD_START);
+> -
+>  	/* XGMAC Core has 4 PPS outputs at most.
+>  	 *
+>  	 * Prior XGMAC Core 3.20, only PPSEN0 is writable: PPSEN{1,2,3} are
+> @@ -1199,6 +1189,15 @@ static int __dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
+>  		val |= XGMAC_PPSENx(0);
+>  	}
+>  
+> +	if (!enable) {
+> +		val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
+> +		writel(val, ioaddr + XGMAC_PPS_CONTROL);
+> +		return 0;
+> +	}
+> +
+> +	val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_START);
+> +	val |= XGMAC_TRGTMODSELx(index, XGMAC_PPSCMD_START);
+> +
+>  	writel(cfg->start.tv_sec, ioaddr + XGMAC_PPSx_TARGET_TIME_SEC(index));
+>  
+>  	if (!(systime_flags & PTP_TCR_TSCTRLSSR))
+> @@ -1237,7 +1236,7 @@ static int dwxgmac2_flex_pps_config(struct stmmac_priv *priv,
+>  }
+>  
+>  /* Whether PPSEN0 switches every PPS output on XLGMAC is not known, so leave
+> - * it unchanged when starting outputs 1-3.
+> + * it unchanged when starting or stopping outputs 1-3.
+>   */
+>  static int dwxlgmac2_flex_pps_config(struct stmmac_priv *priv,
+>  				     void __iomem *ioaddr, int index,
 
 
