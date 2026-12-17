@@ -2,50 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D4A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7289606A31D
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:57:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mLy3lXfh;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=SQtfQVnJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=468ADroK;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=VyMr8TwH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0NzYDIC4T/j+AnVY/wptUkJLU5QnCsCa1up31vYf0Vk=; b=mLy3lXfh58aYth
-	5qnV4ZpxlE60IBvh0xzS085vkVO7YBlDta8xnJdlPXY/jUovA6IFvfJDycKOCh74kVXluXjnpdJoQ
-	Ayn4G2pLTuvKm0SBmGZdVPo8Lwf3ivmqQ4wh1PkFy2DHecwbbY+VXQkw3KKBlHvlGQ2dJO2f0Pigo
-	fy9+OIvVPPYC2cxpbOrxLhMV0LJVrLOxSY1xn1q0o9oEPoHjcgaTIEOWHaEm212hF4OMmU4C4vWYF
-	Et2NrnIYCW+xMBcW87frTd/rHJLKMWBMtfwE63P82S8Apy8irpO+fjA/8sq7myQiryHMuvVdVhKzK
-	mJRVBoiCdKpG+sedFx/w==;
+	List-Owner; bh=FcxOPqgyiqMJqjB/lbeilHhGNbRLvUIZyinFzMjd0pc=; b=468ADroK1Ym9KT
+	dFG0Unj/nUMBzpVOkUcZJILH0brgAkkhrc1sp2mTjKR96wjKRxZsmUhjCUWcvcZqX7MBNp7oXi4Hi
+	odVmMZ8r0WEEB0TAkQVaF1rDN6EP5nyqFZ1E/wRpriCXBgq1cLmfWTyO/MtJBl5jFNFN0ptH9LC4L
+	f0eB9ndrNO9ywcdMCTWhFusatv6LEIwz/GlsUqjbMZ6jggPmKzQxrueHzpGXfrBLL1fseG+xStOe6
+	lWquHfN1P49S749UvLZEWCKq6VM5K79Z++tyEFm8GW6eNET+DU6LBNGa1okFZWjidIPMm/tiatgOj
+	Kghnx5nvWEsDce09ls+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Eo-0000000GKMF-1zex;
-	Thu, 17 Dec 2026 09:57:26 +0000
+	id 1xe8Ep-0000000GKMs-0LHX;
+	Thu, 17 Dec 2026 09:57:27 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8BN-0000000GINV-46dC;
-	Thu, 17 Dec 2026 09:53:55 +0000
+	id 1xe8BQ-0000000GIPT-2ctG;
+	Thu, 17 Dec 2026 09:53:59 +0000
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 71349C6A;
-	Thu, 17 Dec 2026 10:51:01 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 08C861AAD;
+	Thu, 17 Dec 2026 10:51:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501062;
-	bh=KUBIuLvRHlORFYrWZ8N8GwbqpNGtzL0bUfCFmfBPIWE=;
+	s=mail; t=1797501065;
+	bh=oUwSGN3DSGbSODF5XJlggo0D1P+Dz0HHbDXUDUEYyjc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=SQtfQVnJ7TQoTfHSqwPSiWZ3vyJusBPhTxz6/XWsgj0LCAiojttdI14gDjAe01KoX
-	 ZzNmv8+e2bqpCLJGWaDw6uN1657OSX9D/O30xsrldtEm/P0c1/Ic0EqXY5wvh/2/rp
-	 2Q91vYpFqbns8uXisfNLOk1XNSj7TC6/59exuoP8=
+	b=VyMr8TwHb23HTn7pcBFbgg+HkUYzS2HqTyOgVdRlCLyQIDtxqmkfr7XQQOUGFViAo
+	 BGor6KyskhxrrEzaNOaOUjjN+P0NrDeVwAuYuwnnoST0+QvYBDupktrKe5W6f2F7Jm
+	 6EAY+sBclJsW8oh6A3fjX6KnQL7aPVIA/z+uu6zw=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:29 +0100
-Subject: [PATCH v3 16/24] media: v4l2-subdev: Add subdev state accessor
- helpers
+Date: Thu, 17 Dec 2026 10:53:31 +0100
+Subject: [PATCH v3 18/24] media: media-entity: Support context in pipeline
+ start
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-16-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-18-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -74,26 +74,26 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10070;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=17430;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=KUBIuLvRHlORFYrWZ8N8GwbqpNGtzL0bUfCFmfBPIWE=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EYRgUtV5MycsmXOl0cbr1FqsjUeiC9CMPcx
- ZcW3AG2aO+JAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
- PKxQEAC/jdigGGcEMm5K5U16Sr7Wv0ADviQFFf1bx+9WFpFl/rFYhhDwBKC4aDsSJwCXSg/BFH2
- RoF+iVkTWgUEmW5Oiycz+r1pbwjaXYWAsc97R7TmVaeVj2lAUW52hNV0RsK6WMVjNaBM4o7h1S9
- wOtCcntVAkDFMe4rxeJG3p3FXWweIJUrW8rSPeXTNrLAEyZKx53HW0WEwArd/YyJIWuH69cWKXH
- 2bIKxb43+X419heSLgc+KDPMsy2g4hY1P/EDO5VYl08RmD2Z274vLbK1txiFxzUJk+xEgZ4Jg7X
- 9Mb9u4ZK5PFIQGWy9hmCJxnYoPBMaKM9irDf6maBpJBeKPs4DKa2zNeEckIDjJLYioAQEOv7kIA
- UmPw3+Hkgsk2cGpnXtpNIj+xEKLW8SMEqUTW096QgisFuqC8pUsSD4aRYtt8tioB+D0lzw4Fgo8
- DEcVYtM5lAkfpNZAFS5eKIqQAkAstbG8Woozow+JbtzSL2GB8scEOjwW5KRVsxzlIzWcZGbzAH1
- bu7K8puki9HvbuH9oojVinv0cOLTXzTxToOm9S6+QpB1xsLepOBzz9I6gotxP5/Zrx0UHbHsO2y
- ry9oWqHTAVf2ctE65xQ6IpIe4gAxEZWOFtbVQt711n6ns/TGd08QnWNiBBNWVeamFPajxiEuXHw
- ISYzW/Louk//KhA==
+ bh=oUwSGN3DSGbSODF5XJlggo0D1P+Dz0HHbDXUDUEYyjc=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZK0ws4zE0pPTGhPGvHxjapMVMP/fwqjnT/
+ xJr4nEFRGWJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
+ PIZLD/4iJ6JJZeufyRv3s2ZzBrfZWISZthFPe7oHRBXOxS6ooQUXM7p9rPShgls3ODM1KLTU2ME
+ tHalPpIUOk2jbuJZC4RLCBo+LtHMlczLFXb6L1BPdg8ZGuT/ky8bTsuZH92s76kUZ4tk3QLNJyv
+ yZsgJnA1sRR21E/5AKcJH+2lb0vvk9XLnGCFbuvy6igBxXJhRI1f0vkc0JE6zOFLmi0y8QUyI4y
+ GPtPKUBlrytAw/0OTdrzgq9tAB61GItdN7X6z4hZ13lzi8aQVhX1LC3fXK6pmJii34BzDLeCF0c
+ UYzPjOgthWaI9+Gde0sIfX8QaABZer8VZXBv/0h3Eqg7yV3p5CLo1ZD8aRySP5PEfsktkKjy93o
+ L8BCr4jMAnvnBOTA/L8aiaccUFBbO/FlYdNOtnRUToFfDW25T64U171H0h1fxMi8Hb5cBBmc2Yx
+ gpo686oyYpOtGw7ffg/VbQyT3liyW+RgKVG5+Gkr2ggAVZgBLZnAN4HKwjmJVUaOLognpNAvdFP
+ RplMl8UCDMGkHR3VzT5Syxr7dfVOytA2h8C4BmYtoqDQ9g/CQJa6dp4WTZRRqUC+kKtEDbO1Nyi
+ Od/iBPzTpWNaBylhX+JLyhRCr9FcashiAy43fFQHmyWx2H8iiSHZC/3UsIXUAzUWn/H4tTo+OQp
+ 4yvvvGuiL6YeAPA==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_015354_207657_9918D0E6 
-X-CRM114-Status: GOOD (  20.43  )
+X-CRM114-CacheID: sfid-20261217_015356_989897_B68B3FC8 
+X-CRM114-Status: GOOD (  27.57  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,298 +113,497 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The v4l2-subdev.c file offers three helpers to access the subdevice
-active state from a v4l2_subdev pointer:
+Add helpers to propagate an execution context when starting the media
+pipeline. Starting a pipeline with an execution context implies that
+when creating the streaming pipeline all the entities part of the
+pipeline shall have a valid context associated with the media context in
+use.
 
-- v4l2_subdev_get_unlocked_active_state(sd)
-- v4l2_subdev_get_locked_active_state(sd)
-- v4l2_subdev_lock_and_get_active_state(sd)
+When creating the media pipeline increase the device context use
+count to guarantee that during the streaming phase drivers will
+always operate with valid contexts.
 
-With the introduction of struct v4l2_subdev_context which contains a
-subdev_state as well, the actual "active" state is stored in three
-possible places:
-- A context associated with a v4l2_subdev_fh for context aware drivers
-  operated by context aware userspace
-- The default subdevice context for context aware drivers operated by
-  non-context aware userspace
-- The subdevice active state for non-context aware drivers
-
-Provide helpers similar in spirit the existing ones but accept as
-argument either a subdevice the context itself and retrieve the active
-state from the correct place.
-
-Helpers will be used in following patches for link validation.
+Add 'overrides' for all the video_device_pipeline_start() and
+media_pipeline_start() variants to support contexts.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-subdev.c | 101 +++++++++++++++++++++++++++++++++
- include/media/v4l2-subdev.h           | 104 +++++++++++++++++++---------------
- 2 files changed, 159 insertions(+), 46 deletions(-)
+ drivers/media/mc/mc-entity.c       | 146 +++++++++++++++++++++++++++++++++----
+ drivers/media/v4l2-core/v4l2-dev.c |  44 +++++++++++
+ include/media/media-entity.h       |  56 +++++++++++++-
+ include/media/v4l2-dev.h           |  57 +++++++++++++++
+ 4 files changed, 286 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index 971606c3f468..3f94928098de 100644
---- a/drivers/media/v4l2-core/v4l2-subdev.c
-+++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -20,6 +20,7 @@
- #include <linux/version.h>
- #include <linux/videodev2.h>
- 
-+#include <media/media-device.h>
- #include <media/v4l2-ctrls.h>
- #include <media/v4l2-device.h>
- #include <media/v4l2-event.h>
-@@ -213,6 +214,106 @@ static inline int check_pad(struct v4l2_subdev *sd, u32 pad)
- 	return 0;
+diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+index 0b4d2127efb6..eb94430082c2 100644
+--- a/drivers/media/mc/mc-entity.c
++++ b/drivers/media/mc/mc-entity.c
+@@ -773,8 +773,49 @@ static int media_pipeline_populate(struct media_pipeline *pipe,
+ 	return ret;
  }
  
-+/* subdev state accessor helpers */
-+
-+/*
-+ * Access the state from the subdevice.
-+ *
-+ * If the driver is context-aware use the state stored in the default context
-+ * otherwise use the active state stored in the subdevice.
-+ */
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_active_state_from_sd(struct v4l2_subdev *sd)
+-__must_check int __media_pipeline_start(struct media_pad *origin,
+-					struct media_pipeline *pipe)
++static int
++media_pipeline_validate_context(struct media_device_context *mdev_context,
++				struct media_entity *entity,
++				struct media_pipeline_pad *ppad)
 +{
-+	if (!sd)
-+		return NULL;
++	struct media_entity_context *context;
 +
-+	if (sd->default_context) {
-+		lockdep_assert_not_held(sd->default_context->state->lock);
++	if (!mdev_context)
++		return 0;
 +
-+		return sd->default_context->state;
-+	}
++	/*
++	 * It's not mandatory for all entities in the pipeline to support
++	 * contexts.
++	 */
++	if (!entity->ops || !entity->ops->alloc_context ||
++	    !entity->ops->destroy_context)
++		return 0;
 +
-+	if (sd->active_state)
-+		lockdep_assert_not_held(sd->active_state->lock);
-+	return sd->active_state;
++	/*
++	 * But if they do they should be bound to the same media device context
++	 * as all other entities.
++	 *
++	 * media_device_get_entity_context increases the ref-counting of the
++	 * context. Store a reference in the ppad for later decreasing the
++	 * reference count when the pipeline is stopped.
++	 *
++	 * Fail validation if no context is associated with this media context
++	 * and be loud about that as userspace should be informed it has to
++	 * bind all entities of the pipeline in the same context.
++	 */
++	context = media_device_get_entity_context(mdev_context, entity);
++	if (WARN_ON(IS_ERR(context)))
++		return -EPIPE;
++
++	ppad->context = context;
++
++	return 0;
 +}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_get_unlocked_active_state_from_sd);
 +
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_active_state_from_sd(struct v4l2_subdev *sd)
-+{
-+	if (!sd)
-+		return NULL;
-+
-+	if (sd->default_context) {
-+		lockdep_assert_held(sd->default_context->state->lock);
-+
-+		return sd->default_context->state;
-+	}
-+
-+	if (sd->active_state)
-+		lockdep_assert_held(sd->active_state->lock);
-+	return sd->active_state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_get_locked_active_state_from_sd);
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_active_state_from_sd(struct v4l2_subdev *sd)
-+{
-+	if (!sd)
-+		return NULL;
-+
-+	if (sd->default_context) {
-+		v4l2_subdev_lock_state(sd->default_context->state);
-+
-+		return sd->default_context->state;
-+	}
-+
-+	if (sd->active_state)
-+		v4l2_subdev_lock_state(sd->active_state);
-+	return sd->active_state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_lock_and_get_active_state_from_sd);
-+
-+/* Access the subdevice state from a subdvice context. */
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_active_state_from_ctx(struct v4l2_subdev_context *ctx)
-+{
-+	if (!ctx)
-+		return NULL;
-+
-+	if (ctx->state)
-+		lockdep_assert_not_held(ctx->state->lock);
-+	return ctx->state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_get_unlocked_active_state_from_ctx);
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_active_state_from_ctx(struct v4l2_subdev_context *ctx)
-+{
-+	if (!ctx)
-+		return NULL;
-+
-+	if (ctx->state)
-+		lockdep_assert_held(ctx->state->lock);
-+	return ctx->state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_get_locked_active_state_from_ctx);
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_active_state_from_ctx(struct v4l2_subdev_context *ctx)
-+{
-+	if (!ctx)
-+		return NULL;
-+
-+	if (ctx->state)
-+		v4l2_subdev_lock_state(ctx->state);
-+	return ctx->state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_lock_and_get_active_state_from_ctx);
-+
- static int check_state(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
- 		       u32 which, u32 pad, u32 stream)
++__must_check int
++__media_pipeline_start_context(struct media_pad *origin,
++			       struct media_pipeline *pipe,
++			       struct media_device_context *mdev_context)
  {
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index 624c09cfaaba..08befdaadbbf 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -29,17 +29,18 @@
+ 	struct media_device *mdev = origin->graph_obj.mdev;
+ 	struct media_pipeline_pad *err_ppad;
+@@ -834,7 +875,15 @@ __must_check int __media_pipeline_start(struct media_pad *origin,
+ 		}
  
- #define	V4L2_DEVICE_NOTIFY_EVENT		_IOW('v', 2, struct v4l2_event)
+ 		/*
+-		 * 2. Validate all active links whose sink is the current pad.
++		 * 2. If we have a media context, ensure the entity has a device
++		 * context associated with it.
++		 */
++		ret = media_pipeline_validate_context(mdev_context, entity, ppad);
++		if (ret)
++			goto error;
++
++		/*
++		 * 3. Validate all active links whose sink is the current pad.
+ 		 * Validation of the source pads is performed in the context of
+ 		 * the connected sink pad to avoid duplicating checks.
+ 		 */
+@@ -880,7 +929,7 @@ __must_check int __media_pipeline_start(struct media_pad *origin,
+ 		}
  
--struct v4l2_device;
-+struct led_classdev;
-+struct media_device_context;
-+struct tuner_setup;
- struct v4l2_ctrl_handler;
-+struct v4l2_device;
- struct v4l2_event;
- struct v4l2_event_subscription;
- struct v4l2_fh;
-+struct v4l2_mbus_frame_desc;
- struct v4l2_subdev;
- struct v4l2_subdev_fh;
- struct v4l2_subdev_stream_config;
--struct tuner_setup;
--struct v4l2_mbus_frame_desc;
--struct led_classdev;
+ 		/*
+-		 * 3. If the pad has the MEDIA_PAD_FL_MUST_CONNECT flag set,
++		 * 4. If the pad has the MEDIA_PAD_FL_MUST_CONNECT flag set,
+ 		 * ensure that it has either no link or an enabled link.
+ 		 */
+ 		if ((pad->flags & MEDIA_PAD_FL_MUST_CONNECT) &&
+@@ -910,6 +959,9 @@ __must_check int __media_pipeline_start(struct media_pad *origin,
+ 		if (err_ppad == ppad)
+ 			break;
  
- /**
-  * struct v4l2_decode_vbi_line - used to decode_vbi_line
-@@ -2028,64 +2029,75 @@ static inline void v4l2_subdev_unlock_states(struct v4l2_subdev_state *state1,
- 		mutex_unlock(state2->lock);
++		if (err_ppad->context)
++			media_entity_context_put(err_ppad->context);
++
+ 		err_ppad->pad->pipe = NULL;
+ 	}
+ 
+@@ -917,19 +969,35 @@ __must_check int __media_pipeline_start(struct media_pad *origin,
+ 
+ 	return ret;
  }
- 
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_active_state_from_sd(struct v4l2_subdev *sd);
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_active_state_from_sd(struct v4l2_subdev *sd);
-+struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_active_state_from_sd(struct v4l2_subdev *sd);
++EXPORT_SYMBOL_GPL(__media_pipeline_start_context);
 +
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_active_state_from_ctx(struct v4l2_subdev_context *ctx);
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_active_state_from_ctx(struct v4l2_subdev_context *ctx);
-+struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_active_state_from_ctx(struct v4l2_subdev_context *ctx);
++__must_check int __media_pipeline_start(struct media_pad *origin,
++					struct media_pipeline *pipe)
++{
++	return __media_pipeline_start_context(origin, pipe, NULL);
++}
+ EXPORT_SYMBOL_GPL(__media_pipeline_start);
+ 
+-__must_check int media_pipeline_start(struct media_pad *origin,
+-				      struct media_pipeline *pipe)
++__must_check int
++media_pipeline_start_context(struct media_pad *origin,
++			     struct media_pipeline *pipe,
++			     struct media_device_context *context)
+ {
+ 	struct media_device *mdev = origin->graph_obj.mdev;
+ 	int ret;
+ 
+ 	mutex_lock(&mdev->graph_mutex);
+-	ret = __media_pipeline_start(origin, pipe);
++	ret = __media_pipeline_start_context(origin, pipe, context);
+ 	mutex_unlock(&mdev->graph_mutex);
+ 	return ret;
+ }
++EXPORT_SYMBOL_GPL(media_pipeline_start_context);
++
++__must_check int media_pipeline_start(struct media_pad *origin,
++				      struct media_pipeline *pipe)
++{
++	return media_pipeline_start_context(origin, pipe, NULL);
++}
+ EXPORT_SYMBOL_GPL(media_pipeline_start);
+ 
+ void __media_pipeline_stop(struct media_pad *pad)
+@@ -947,8 +1015,11 @@ void __media_pipeline_stop(struct media_pad *pad)
+ 	if (--pipe->start_count)
+ 		return;
+ 
+-	list_for_each_entry(ppad, &pipe->pads, list)
++	list_for_each_entry(ppad, &pipe->pads, list) {
++		if (ppad->context)
++			media_entity_context_put(ppad->context);
+ 		ppad->pad->pipe = NULL;
++	}
+ 
+ 	media_pipeline_cleanup(pipe);
+ 
+@@ -967,14 +1038,14 @@ void media_pipeline_stop(struct media_pad *pad)
+ }
+ EXPORT_SYMBOL_GPL(media_pipeline_stop);
+ 
+-__must_check int media_pipeline_alloc_start(struct media_pad *pad)
++static struct media_pipeline *
++media_pipeline_alloc(struct media_pad *pad)
+ {
+ 	struct media_device *mdev = pad->graph_obj.mdev;
+ 	struct media_pipeline *new_pipe = NULL;
+ 	struct media_pipeline *pipe;
+-	int ret;
+ 
+-	mutex_lock(&mdev->graph_mutex);
++	lockdep_assert_held(&mdev->graph_mutex);
+ 
+ 	/*
+ 	 * Is the pad already part of a pipeline? If not, we need to allocate
+@@ -983,18 +1054,33 @@ __must_check int media_pipeline_alloc_start(struct media_pad *pad)
+ 	pipe = media_pad_pipeline(pad);
+ 	if (!pipe) {
+ 		new_pipe = kzalloc_obj(*new_pipe);
+-		if (!new_pipe) {
+-			ret = -ENOMEM;
+-			goto out;
+-		}
++		if (!new_pipe)
++			return ERR_PTR(-ENOMEM);
+ 
+ 		pipe = new_pipe;
+ 		pipe->allocated = true;
+ 	}
+ 
++	return pipe;
++}
++
++__must_check int media_pipeline_alloc_start(struct media_pad *pad)
++{
++	struct media_device *mdev = pad->graph_obj.mdev;
++	struct media_pipeline *pipe;
++	int ret;
++
++	mutex_lock(&mdev->graph_mutex);
++
++	pipe = media_pipeline_alloc(pad);
++	if (IS_ERR(pipe)) {
++		ret = PTR_ERR(pipe);
++		goto out;
++	}
++
+ 	ret = __media_pipeline_start(pad, pipe);
+ 	if (ret)
+-		kfree(new_pipe);
++		kfree(pipe);
+ 
+ out:
+ 	mutex_unlock(&mdev->graph_mutex);
+@@ -1003,6 +1089,34 @@ __must_check int media_pipeline_alloc_start(struct media_pad *pad)
+ }
+ EXPORT_SYMBOL_GPL(media_pipeline_alloc_start);
+ 
++__must_check
++int media_pipeline_alloc_start_context(struct media_pad *pad,
++				       struct media_device_context *mdev_context)
++{
++	struct media_device *mdev = pad->graph_obj.mdev;
++	struct media_pipeline *new_pipe = NULL;
++	struct media_pipeline *pipe;
++	int ret;
++
++	mutex_lock(&mdev->graph_mutex);
++
++	pipe = media_pipeline_alloc(pad);
++	if (IS_ERR(pipe)) {
++		ret = PTR_ERR(pipe);
++		goto out;
++	}
++
++	ret = __media_pipeline_start_context(pad, pipe, mdev_context);
++	if (ret)
++		kfree(new_pipe);
++
++out:
++	mutex_unlock(&mdev->graph_mutex);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(media_pipeline_alloc_start_context);
++
+ struct media_pad *
+ __media_pipeline_pad_iter_next(struct media_pipeline *pipe,
+ 			       struct media_pipeline_pad_iter *iter,
+diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
+index d38c7e6780f9..87a05eb716b8 100644
+--- a/drivers/media/v4l2-core/v4l2-dev.c
++++ b/drivers/media/v4l2-core/v4l2-dev.c
+@@ -1267,6 +1267,36 @@ __must_check int __video_device_pipeline_start(struct video_device *vdev,
+ }
+ EXPORT_SYMBOL_GPL(__video_device_pipeline_start);
+ 
++__must_check int
++video_device_context_pipeline_start(struct video_device_context *context,
++				    struct media_pipeline *pipe)
++{
++	struct video_device *vdev = context->vdev;
++	struct media_entity *entity = &vdev->entity;
++
++	if (entity->num_pads != 1)
++		return -ENODEV;
++
++	return media_pipeline_start_context(&entity->pads[0], pipe,
++					    context->base.mdev_context);
++}
++EXPORT_SYMBOL(video_device_context_pipeline_start);
++
++__must_check int
++__video_device_context_pipeline_start(struct video_device_context *context,
++				      struct media_pipeline *pipe)
++{
++	struct video_device *vdev = context->vdev;
++	struct media_entity *entity = &vdev->entity;
++
++	if (entity->num_pads != 1)
++		return -ENODEV;
++
++	return __media_pipeline_start_context(&entity->pads[0], pipe,
++					      context->base.mdev_context);
++}
++EXPORT_SYMBOL(__video_device_context_pipeline_start);
++
+ void video_device_pipeline_stop(struct video_device *vdev)
+ {
+ 	struct media_entity *entity = &vdev->entity;
+@@ -1300,6 +1330,20 @@ __must_check int video_device_pipeline_alloc_start(struct video_device *vdev)
+ }
+ EXPORT_SYMBOL_GPL(video_device_pipeline_alloc_start);
+ 
++__must_check int
++video_device_context_pipeline_alloc_start(struct video_device_context *context)
++{
++	struct video_device *vdev = context->vdev;
++	struct media_entity *entity = &vdev->entity;
++
++	if (entity->num_pads != 1)
++		return -ENODEV;
++
++	return media_pipeline_alloc_start_context(&entity->pads[0],
++						  context->base.mdev_context);
++}
++EXPORT_SYMBOL_GPL(video_device_context_pipeline_alloc_start);
++
+ struct media_pipeline *video_device_pipeline(struct video_device *vdev)
+ {
+ 	struct media_entity *entity = &vdev->entity;
+diff --git a/include/media/media-entity.h b/include/media/media-entity.h
+index 873392cf3491..7ce1e95ffbc2 100644
+--- a/include/media/media-entity.h
++++ b/include/media/media-entity.h
+@@ -22,6 +22,7 @@
+ #include <linux/types.h>
+ 
+ struct media_device_context;
++struct media_entity_context;
+ 
+ /* Enums used internally at the media controller to represent graphs */
+ 
+@@ -121,16 +122,19 @@ struct media_pipeline {
+  * @list:		Entry in the media_pad pads list
+  * @pipe:		The media_pipeline that the pad is part of
+  * @pad:		The media pad
++ * @context:		Reference to a video device or subdevice context
+  *
+  * This structure associate a pad with a media pipeline. Instances of
+  * media_pipeline_pad are created by media_pipeline_start() when it builds the
+  * pipeline, and stored in the &media_pad.pads list. media_pipeline_stop()
+- * removes the entries from the list and deletes them.
++ * removes the entries from the list and deletes them. The context field is
++ * populated only if a valid context has been associated with the pad.
+  */
+ struct media_pipeline_pad {
+ 	struct list_head list;
+ 	struct media_pipeline *pipe;
+ 	struct media_pad *pad;
++	struct media_entity_context *context;
+ };
+ 
+ /**
+@@ -1219,6 +1223,39 @@ __must_check int media_pipeline_start(struct media_pad *origin,
+ __must_check int __media_pipeline_start(struct media_pad *origin,
+ 					struct media_pipeline *pipe);
+ 
++/**
++ * media_pipeline_start_context - Mark a pipeline as streaming
++ * @pad: Starting pad
++ * @pipe: Media pipeline to be assigned to all pads in the pipeline.
++ * @context: The media device context the pipeline belongs to
++ *
++ * Mark all pads connected to a given pad through enabled links, either
++ * directly or indirectly, as streaming. The given pipeline object is assigned
++ * to every pad in the pipeline and stored in the media_pad pipe field.
++ *
++ * Calls to this function can be nested, in which case the same number of
++ * media_pipeline_stop() calls will be required to stop streaming. The
++ * pipeline pointer must be identical for all nested calls to
++ * media_pipeline_start().
++ */
++__must_check int
++media_pipeline_start_context(struct media_pad *pad,
++			     struct media_pipeline *pipe,
++			     struct media_device_context *context);
++
++/**
++ * __media_pipeline_start_context - Mark a pipeline as streaming
++ * @pad: Starting pad
++ * @pipe: Media pipeline to be assigned to all pads in the pipeline.
++ * @context: The media device context the pipeline belongs to
++ *
++ * ..note:: This is the non-locking version of media_pipeline_start_context()
++ */
++__must_check int
++__media_pipeline_start_context(struct media_pad *pad,
++			       struct media_pipeline *pipe,
++			       struct media_device_context *context);
 +
  /**
-- * v4l2_subdev_get_unlocked_active_state() - Checks that the active subdev state
-- *					     is unlocked and returns it
-- * @sd: The subdevice
-+ * v4l2_subdev_get_unlocked_active_state() - Checks that the subdev state is
-+ *					     unlocked and returns it
-+ * @sdctx: The subdevice, or the subdevice context
-  *
-- * Returns the active state for the subdevice, or NULL if the subdev does not
-- * support active state. If the state is not NULL, calls
-- * lockdep_assert_not_held() to issue a warning if the state is locked.
-+ * Returns the subdevice state, or NULL if it is not valid. If the state is
-+ * not NULL, calls lockdep_assert_not_held() to issue a warning if the state
-+ * is locked.
-  *
-- * This function is to be used e.g. when getting the active state for the sole
-- * purpose of passing it forward, without accessing the state fields.
-+ * This function is to be used e.g. when getting the state for the sole purpose
-+ * of passing it forward, without accessing the state fields.
+  * media_pipeline_stop - Mark a pipeline as not streaming
+  * @pad: Starting pad
+@@ -1325,6 +1362,23 @@ __media_pipeline_entity_iter_next(struct media_pipeline *pipe,
   */
--static inline struct v4l2_subdev_state *
--v4l2_subdev_get_unlocked_active_state(struct v4l2_subdev *sd)
--{
--	if (sd->active_state)
--		lockdep_assert_not_held(sd->active_state->lock);
--	return sd->active_state;
--}
-+#define v4l2_subdev_get_unlocked_active_state(sdctx)				\
-+	_Generic((sdctx),							\
-+		struct v4l2_subdev *:						\
-+			v4l2_subdev_get_unlocked_active_state_from_sd,		\
-+		struct v4l2_subdev_context *:					\
-+			v4l2_subdev_get_unlocked_active_state_from_ctx)		\
-+	(sdctx)
+ __must_check int media_pipeline_alloc_start(struct media_pad *pad);
  
++/**
++ * media_pipeline_alloc_start_context - Mark a pipeline as streaming
++ * @pad: Starting pad
++ * @context: The media device context the pipeline belongs to
++ *
++ * media_pipeline_alloc_start_context() is similar to
++ * media_pipeline_start_context() but instead of working on a given pipeline the
++ * function will use an existing pipeline if the pad is already part of a
++ * pipeline, or allocate a new pipeline.
++ *
++ * Calls to media_pipeline_alloc_start_context() must be matched with
++ * media_pipeline_stop().
++ */
++__must_check int
++media_pipeline_alloc_start_context(struct media_pad *pad,
++				   struct media_device_context *context);
++
  /**
-- * v4l2_subdev_get_locked_active_state() - Checks that the active subdev state
-- *					   is locked and returns it
-- *
-- * @sd: The subdevice
-+ * v4l2_subdev_get_locked_active_state() - Checks that the subdev state is
-+ *					   locked and returns it
-+ * @sdctx: The subdevice, or the subdevice context
+  * media_devnode_create() - creates and initializes a device node interface
   *
-- * Returns the active state for the subdevice, or NULL if the subdev does not
-- * support active state. If the state is not NULL, calls lockdep_assert_held()
-- * to issue a warning if the state is not locked.
-+ * Returns the subdevice state, or NULL is not valid. If the state is not NULL,
-+ * calls lockdep_assert_held() to issue a warning if the state is not locked.
-  *
-- * This function is to be used when the caller knows that the active state is
-+ * This function is to be used when the caller knows that the context state is
-  * already locked.
+diff --git a/include/media/v4l2-dev.h b/include/media/v4l2-dev.h
+index 0fe8248975f2..53d28617ece8 100644
+--- a/include/media/v4l2-dev.h
++++ b/include/media/v4l2-dev.h
+@@ -602,6 +602,48 @@ __must_check int video_device_pipeline_start(struct video_device *vdev,
+ __must_check int __video_device_pipeline_start(struct video_device *vdev,
+ 					       struct media_pipeline *pipe);
+ 
++/**
++ * video_device_context_pipeline_start - Mark a pipeline as streaming starting
++ *					 from a video device context
++ * @context: The video device context that starts the streaming
++ * @pipe: Media pipeline to be assigned to all entities in the pipeline.
++ *
++ * ..note:: This is the multi-context version of video_device_pipeline_start()
++ *          Documentation of this function only describes specific aspects of
++ *          this version. Refer to the video_device_pipeline_start()
++ *          documentation for a complete reference.
++ *
++ * Validate that all entities connected to a video device through enabled links
++ * by ensuring that a context associated with the same media device context
++ * exists for them. Increase the reference counting of each of the contexts part
++ * of the pipeline to guarantee their lifetime is maintained as long as the
++ * pipeline is streaming.
++ *
++ * Context validation and refcounting of all entities that are part of a
++ * streaming pipeline ensures that device drivers can safely access device
++ * contexts in a media device context during streaming. References to contexts
++ * retried by a call to media_device_get_entity_context(), are guaranteed to be
++ * valid as long as the pipeline is streaming. Likewise, the media device
++ * context that contains the device contexts is guaranteed to be valid as long
++ * as the pipeline is streaming.
++ */
++__must_check int
++video_device_context_pipeline_start(struct video_device_context *context,
++				    struct media_pipeline *pipe);
++
++/**
++ * __video_device_context_pipeline_start - Mark a pipeline as streaming starting
++ *					   from a video device context
++ * @context: The video device context that starts the streaming
++ * @pipe: Media pipeline to be assigned to all entities in the pipeline.
++ *
++ * ..note:: This is the non-locking version of
++ *	    __video_device_context_pipeline_start()
++ */
++__must_check int
++__video_device_context_pipeline_start(struct video_device_context *context,
++				      struct media_pipeline *pipe);
++
+ /**
+  * video_device_pipeline_stop - Mark a pipeline as not streaming
+  * @vdev: Starting video device
+@@ -646,6 +688,21 @@ void __video_device_pipeline_stop(struct video_device *vdev);
   */
--static inline struct v4l2_subdev_state *
--v4l2_subdev_get_locked_active_state(struct v4l2_subdev *sd)
--{
--	if (sd->active_state)
--		lockdep_assert_held(sd->active_state->lock);
--	return sd->active_state;
--}
-+#define v4l2_subdev_get_locked_active_state(sdctx)				\
-+	_Generic((sdctx),							\
-+		struct v4l2_subdev *:						\
-+			v4l2_subdev_get_locked_active_state_from_sd,		\
-+		struct v4l2_subdev_context *:					\
-+			v4l2_subdev_get_locked_active_state_from_ctx)		\
-+	(sdctx)
+ __must_check int video_device_pipeline_alloc_start(struct video_device *vdev);
  
++/**
++ * video_device_context_pipeline_alloc_start - Mark a pipeline as streaming
++ * @context: The video device context that starts the streaming
++ *
++ * video_device_context_pipeline_alloc_start() is similar to
++ * video_device_context_pipeline_start() but instead of working on a given
++ * pipeline the function will use an existing pipeline if the video device is
++ * already part of a pipeline, or allocate a new pipeline.
++ *
++ * Calls to video_device_context_pipeline_alloc_start() must be matched with
++ * video_device_pipeline_stop().
++ */
++__must_check int
++video_device_context_pipeline_alloc_start(struct video_device_context *context);
++
  /**
-- * v4l2_subdev_lock_and_get_active_state() - Locks and returns the active subdev
-- *					     state for the subdevice
-- * @sd: The subdevice
-+ * v4l2_subdev_lock_and_get_active_state() - Locks and returns the
-+ *					     subdevice state
-+ * @sdctx: The subdevice, or the subdevice context
-  *
-- * Returns the locked active state for the subdevice, or NULL if the subdev
-- * does not support active state.
-+ * Returns the locked subdevice state, or NULL if it is not valid.
-  *
-  * The state must be unlocked with v4l2_subdev_unlock_state() after use.
-  */
--static inline struct v4l2_subdev_state *
--v4l2_subdev_lock_and_get_active_state(struct v4l2_subdev *sd)
--{
--	if (sd->active_state)
--		v4l2_subdev_lock_state(sd->active_state);
--	return sd->active_state;
--}
-+#define v4l2_subdev_lock_and_get_active_state(sdctx)				\
-+	_Generic((sdctx),							\
-+		struct v4l2_subdev *:						\
-+			v4l2_subdev_lock_and_get_active_state_from_sd,		\
-+		struct v4l2_subdev_context *:					\
-+			v4l2_subdev_lock_and_get_active_state_from_ctx)		\
-+	(sdctx)
- 
- /**
-  * v4l2_subdev_init - initializes the sub-device struct
+  * video_device_pipeline - Get the media pipeline a video device is part of
+  * @vdev: The video device
 
 -- 
 2.56.1
