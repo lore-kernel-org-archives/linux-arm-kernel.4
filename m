@@ -2,173 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A605606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 20:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215C0606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 20:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=32OK17mh;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=XT/Ty4Mj;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=W9M2t1Gk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uPVS3uKq;
+	dkim=pass (2048-bit key) header.d=ndufresne-ca.20260707.gappssmtp.com header.i=@ndufresne-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k6ds76xa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3ExqnPKnDXAtkbGZ6R6rdXWjgvrLPpcJwqQvhGBYWOI=; b=32OK17mhjK40MEzDOyBur9QRBk
-	z8bmWTcA9WKFUyU6RVYPsOMfSj/wzG8cWvCS44Af/V0/l1lzg9yM1la6FP2s9uPciWt+DEh8glRUi
-	R7GnDKAwlDjvzStSpGv5RtkhJIu6zHQwFEhXsSE5Ixh5UaSRBdZ6PD872QJsrxpo+Dn7OS1EGVznB
-	ZJgEVnUvvET6nLq4pmUgVOFA052/4jrduvsdgtLC2QBfGIRfiyY3ee3QV16+zqW/lt8R/0c/IMW/T
-	6PY+PcTf2RcHVWe3cZFhIo+ed0FvPaQMb07jihe82TohrlhFMdV0+LwRjVEngIP+7Guk7PagDA1b+
-	dBiB2eOw==;
+	bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=; b=uPVS3uKqBk+v4VG/fQ5ptdt4I1
+	a7qE7UQrc3bL5Cdl5MS/ghsdhIGBkfq+xJ3z80L+GgTHVblXVSsRyhBGGhOaXRUvh64y5FDpuOFJc
+	qKCWXmDi/aNNSxCO/0LDmhCbub9ZVj6jd7xLV33eZuAEc7TQCQmx24J8kgBoc7nPbaQmvorNgjpqY
+	DtXjKtkqPi1SNn1rDTSbt1SAJV0q4D6sIvtKaM5dLWGvDEvDdwogTpk7u5wj3jhz3OhxqM9kuyKcD
+	GXgLcf18MzUAMN5Z2ySoDVmPDK/59hd1i2cnnrjlHFFcoXC8YiCZLtAN0MyI9wc2+sS4Dhr5Z/wrM
+	SabNtCZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeIOm-00000000OoJ-0Ko2;
-	Thu, 17 Dec 2026 20:48:24 +0000
-Received: from mx0a-0002e601.pphosted.com ([148.163.150.75])
+	id 1xeIU7-00000000PKN-47xs;
+	Thu, 17 Dec 2026 20:53:56 +0000
+Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeIOj-00000000OnI-0MaL
+	id 1xeIU5-00000000PJY-2JBy
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 20:48:23 +0000
-Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BHKWNq13480718;
-	Thu, 17 Dec 2026 14:48:10 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=proofpoint-05-2026; bh=3ExqnPKnDXAtkbG
-	Z6R6rdXWjgvrLPpcJwqQvhGBYWOI=; b=XT/Ty4MjTUp38xu3hDVGPmkbvcX6qK/
-	3MiQ+1pFiMqzHGW+ua0DgZVIe0/OPbxOUC4ZrsLMvmo67T8+4auPTZ6+MDrISXE6
-	p1VijlTjjtf/tG3G6ymU+o4OVx5wjC9mc0+iHpmsSoAxIE2yPsq40aHPoXf7SdqS
-	7kGF20u9vL+7ldocQYR1zB+gF8ZgWrh2WnkDaH92IJGgfNdomUyL14V7wHd+j3jJ
-	idFiCY/x4jIWrtCsktAHMqR45gLFL/bmp8FN/67vvtHm41SMC0If/OhVFgeYnGfr
-	IKwWcpnZLE14LgUndteKZyYZHbBf0sGXdbjuvGXXGb7BG1f11qMw5Mg==
-Received: from cy7pr03cu001.outbound.protection.outlook.com (mail-westcentralusazon11010037.outbound.protection.outlook.com [40.93.198.37])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4jmpuw02bk-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 14:48:10 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NeAEx6kBQOipuazE6INz7mkgqG3uVO8+jA9OqlYCmpUK8ra7BJaVaixnBx53OpX0UUhphFR5C25nwBUtDl4wmQHrHrjK1lLPXMR6uWXLQW1/ihxn9KK8KWWbN4eZdAUGgJXolzQIf3RDDcHFSKqBkJXE2C9FoMLa2lQ+A4SzWurbGHyzzGDpTQ6xwrgvVuCF8ShUbxgiYWXc4XU8IqUDN+izCaTAhd1bDDjgbMiDSabZDKgqABZ+cH+r50vsdpR2gF/UdzXRUPRb1qAOgR9QeqXj0QbMR1QnCOYgFfz3kB9n+bcJOf2WIEDZ5+3MJiCX6N0T79F+S16kNUvz/OVHuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3ExqnPKnDXAtkbGZ6R6rdXWjgvrLPpcJwqQvhGBYWOI=;
- b=pHx5RJ9idaIefnW02TqJm2cqKuot1Oob4xBXPlA8M5KO1dVhUiv1Zj1Ae9xZmID+8A8JmXep8WV8ICdp05CF1Jh16R2trbgQVKyCrg476j6dOqSP77ifm+kF/Oq9wJVqfCu0vSrxu8qlwQh4djnPt3wYnRe0Wz70IyGo1lufxtdXZWKVQ7EYYaYKLLmUMTLUye2dlqfo9nKpfdFpVIJj9nI4YyyXobS97DPBMxCq6BipQ1wzRstDCDsscrfefc23Av2bxiTxvRq3pQc+vfPmdS1wevlE09ahmpLcwX3escvKmzeW6kjPhllRhHiqM9jCMp3GUd9ZUeNeWICqun/I5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	Thu, 17 Dec 2026 20:53:54 +0000
+Received: by mail-qt1-x829.google.com with SMTP id d75a77b69052e-56030093250so18564131cf.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 12:53:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3ExqnPKnDXAtkbGZ6R6rdXWjgvrLPpcJwqQvhGBYWOI=;
- b=W9M2t1Gkfgg7G7N7wmyGscMG/Ifp4eRgsqsbqPDr3pK4+jJl42CDqu6AVUHsANLWhIE+Z+O8H5jEQnfv9fSqa2/6lG9tN5s/MTl/KmjfOrUDAHxJwHL1uaEnAcWS9GKDmTqNvbVY9chiBFNDYkuWSba8UhQ0rXx5Q9PvpaMBi2o=
-Received: from BYAPR01CA0043.prod.exchangelabs.com (2603:10b6:a03:94::19) by
- IA4PR10MB8422.namprd10.prod.outlook.com (2603:10b6:208:561::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Thu, 17 Dec
- 2026 20:48:07 +0000
-Received: from SJ1PEPF000037AB.namprd03.prod.outlook.com
- (2603:10b6:a03:94:cafe::47) by BYAPR01CA0043.outlook.office365.com
- (2603:10b6:a03:94::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 20:48:06 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- SJ1PEPF000037AB.mail.protection.outlook.com (10.167.244.185) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 20:48:06 +0000
-Received: from DLEE205.ent.ti.com (157.170.170.85) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 17 Dec
- 2026 14:47:31 -0600
-Received: from DLEE212.ent.ti.com (157.170.170.114) by DLEE205.ent.ti.com
- (157.170.170.85) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 17 Dec
- 2026 14:47:30 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE212.ent.ti.com
- (157.170.170.114) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 17 Dec 2026 14:47:31 -0600
-Received: from localhost (uda0133052.dhcp.ti.com [128.247.81.232])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BHKlUPl3121692;
-	Thu, 17 Dec 2026 14:47:30 -0600
-Date: Thu, 17 Dec 2026 14:47:30 -0600
-From: Nishanth Menon <nm@ti.com>
-To: Kevin Hilman <khilman@baylibre.com>
-CC: Yige Jiang <yigejiang86@gmail.com>,
-        Santosh Shilimkar
-	<ssantosh@kernel.org>,
-        <linux-arm-kernel@lists.infradead.org>, <linux-omap@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] soc: ti: pm33xx: Fix nvmem reference leak on every
- suspend
-Message-ID: <20261217204730.iw4clkc47tqdfdox@unsent>
-References: <rc-300c-20261202-vc-291-a46a1ec08f4f@gmail.com>
- <7h1p7flut4.fsf@baylibre.com>
+        d=ndufresne-ca.20260707.gappssmtp.com; s=20260707; t=1797540831; x=1798145631; darn=lists.infradead.org;
+        h=mime-version:user-agent:content-type:autocrypt:references
+         :in-reply-to:date:cc:to:from:subject:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
+        b=k6ds76xa6TDHsnZNJkxLuVA1M3jurfT+ZpSm/+QgLMjPdrCvgZHGjwVEj8yLQisWrq
+         k1V5C9F77Z5EV4dBDS1RHhZqS4m2dfphpMDFa1qo2bLbJLF5QTguOavuS9VWNx8O2B9q
+         61/RgjvGvR2NYcfhgUMDyGKJlMPW0M9U3pUHDtpz40oNqxAsjX/onS3Vn/+NAAUDqOb0
+         r3d0EzsZrCNJNIZ5KFeJbdD2Gp6+qY7XrWOGt9Z6sqVwAoMMKr4GjFM7rbbifeoLE4XZ
+         WhV/8kYyIW7abkaHCbnN5pFOeHdSazhWG5iKl34ecpy/uVELhnm868Hdvzf3+bjdL4Ch
+         4S4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797540831; x=1798145631;
+        h=mime-version:user-agent:content-type:autocrypt:references
+         :in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
+        b=yG0V7ml235RWq7l854ZIXqIW2BHWAQqEdCI9s+TP7aM6W0Wqs/mkx+z6I8/PHwqgKZ
+         WMwVJr16ucZLmf22pINTciopb/ckDy2MRhUnk79PcLjSANqcboxNjZInvMKZrNq4/48G
+         XneoK6j4XBkD6FmyBSNGSG6pG5EFoUepTElzS05OZRNNVOG+yuukg6Sc4n5JZfC8Lvxq
+         ypS2tIA8qdhfTBT6kAE23Yx3WgHakNlT1Wq0DN8O9ZA0ScMNsMiMbvYiELap+i9U8Gmz
+         eAuDuWglQnHcSljlpbkTWw9uUwtHmu/5Kk57YQ7ZZxjYd9SBDoKLZiQkalxb1pYMFNw6
+         98Rg==
+X-Forwarded-Encrypted: i=1; AL+hErFFUEcnpENIpy9ETk0OsJkFAxRC+n/hWvLRJy7inf1kdPrMvCspqcXNrOZRsEDpA9SA9H1hRko77NzKYrfXJ3R6@lists.infradead.org
+X-Gm-Message-State: AB4q+uEjdOP3xGyUwz9sy6H8gKBBX9Y89x3vFWYBgwZLZIOTi5b66Ucv
+	7dG4ZANR7j0NZ7NJikdJ6CFZ7JDhzMQ7wpVCyjNdFY87I1Z+Ns9dw2gZOhMKosQqUCo=
+X-Gm-Gg: AZFdTZc3M8J+QJhoNCPsY1oA28jDHJ3nOpjCyky5ovCMX6z9GvPXbTU2u0gWBMZrpJD
+	HbNcky4LuNktcHA3pMJXeTPZQ5palad7sis3M7zBN8VWdakx4DF0W+mcmguvzRnkUtAERm1MHfj
+	JI4AwW75xZ4Rr7FeGVxM4HlzSi9M3fLhNizwZMQ9ipaALmFOKFaE0jGpoR6PCSJIuAo2j/AtXla
+	woSesrOXCufYllV/zAHlH7AfBpODLX/VjAiuWXyUslTSp24RKOgNldeGjfqUj7wTSc6zkVK7rRj
+	I7hYABE/DJprkVRKsb07Z8N9QI0f5oNzORQTaFlk+Chtm5mvQEJSraiVpWpfwnYmuEL0n4TA9WA
+	YCr+UsJgcVk1Pw8Uze7Pm4G+ZJDu1hsxrHKknsh0zTAqwWEKZlnl//23kcnnmlUmENCZpW7QGCZ
+	kghsJnEfJaaYdinX/wtQG6zjWnOpkbInkiW3Vu4btBtlEk612jLsSlKRdmKQZ4TDPoG07HfKWjb
+	Mpt4GbhbQ4K5KhI9leRWfR5ywAu0YDWWyGUC2GpLJIEcvVmDI6WWJTbJ2LLwEK2iv1Lvu/i5meU
+	SV7jnE/O4wTPgm6AsPz/H0C6w+MWadUKWMF13YzjtY31bIMZ24q74A6l9TdEB/967XJHTe7xbKj
+	jUw==
+X-Received: by 2002:ac8:5e10:0:b0:560:32a4:1c65 with SMTP id d75a77b69052e-56050a34fb9mr52695511cf.33.1797540831361;
+        Thu, 17 Dec 2026 12:53:51 -0800 (PST)
+Received: from ?IPv6:2606:6d00:11:46a9::c07? ([2606:6d00:11:46a9::c07])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8a8dsm53703821cf.2.2026.12.17.12.53.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 12:53:50 -0800 (PST)
+Message-ID: <799392220c098f40d69b8a594ee1e3fa01b2737d.camel@ndufresne.ca>
+Subject: Re: [PATCH 00/13] RK3568 NPU support for the rocket accelerator
+ (RFC v6)
+From: Nicolas Dufresne <nicolas@ndufresne.ca>
+To: MidG971 <midgy971@gmail.com>, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org,
+ joro@8bytes.org, 	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ 	chaoyi.chen@rock-chips.com, xxm@rock-chips.com, gahing@gahingwoo.com
+Date: Thu, 17 Dec 2026 15:53:48 -0500
+In-Reply-To: <20261216081143.2332759-1-midgy971@gmail.com>
+References: <20261216081143.2332759-1-midgy971@gmail.com>
+Autocrypt: addr=nicolas@ndufresne.ca; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-L470+pCzWX9NLDYI6fSu"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <7h1p7flut4.fsf@baylibre.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037AB:EE_|IA4PR10MB8422:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9e0a7f74-b072-436a-64c6-08df5c7f0d8f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|56012099006|4143699003|5023799004|13003099007|18002099003|261028144727099003|22082099003|261022075727099003|261102123227099003|261026121527099003|261021123027099003|261022105027099003|261009223027099003|261026140227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 6AtoiSTPcjzBvf15wXkUCdxCxR6cJPnBqy3gl65NpcR+D0kpTaA1dR126AFVXbNasvhjL9WwPvxeJMlSa7NZcL5nCWYHAztOiicns0ftDWbu5UYb0qDopLGu3HM8KgVDj7TkSR8mdzseJCm9n0gtRqoo3pnBgYH5N/vZOjZIRLnRvtQcO2a/K6QcdCfJZEKof0iMhf4u3jR2TjtEPvlwUpnaBnEY49wuKkCnC+SbmLArEVwMUVK8v9MDdegSx+Xl9q3tRbb9M6COwslPKtMblxfc56gFQFzqYiuiVENis/5QvSS5ciQkzaQQStImyKmz1lGVO1nI9J3nuQEjCvS1lUgok75odFZpbadqOl96VEAJXsWB77YCbxOzgkiogVB6/1V3ckHVsD3Q2yTdffC73+doAL+usaefFdVIpTJ3aF0dN4XR4CRfg40qIcrrTkywRbNLD5dqsN4icbuj2BmZkh94iD5ZsUeSABvpirs5ftCnHYbys3RvryHGc5UdGVb9moUGmbHSDkuYQX0SJkCnhdF7xXVboKdK9ROzXTpJtkfe+ahojvv+Ldz3Hy2e2lTT1r7yKWyGeXrdEcSQ787p0HiqMufhEP44jjWJKV0tggOiXV83q+z2grJwd54ZIn6fgkOMn79ogmaWDF3sesNlU/6OkAOw2P46DIbN4J6TNfiEwMhz/37cEv3M/4yWSqRFuB6wRDtVhnROW+T+EjBuqg==
-X-Forefront-Antispam-Report: CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(56012099006)(4143699003)(5023799004)(13003099007)(18002099003)(261028144727099003)(22082099003)(261022075727099003)(261102123227099003)(261026121527099003)(261021123027099003)(261022105027099003)(261009223027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: bgyxF5Oa/3hT1uiznYPIxkUqZjpYBfrRFcWY6BLrb5U3Rymnb0UPmiMGwvqXfMrBQp4JM/CVPTYP84XATrYWIf6yZJdaCQ81TeCQsopTgJcHWe0NUTljy+yAqp6BM5ozorjJb/LJrgj37u4ueIMYNtt6+tCW96ZUKc0226Vd1EwlRdcpSWWCIf2ARxbvI7ZRpIU+0Q2QfzxkDLKcQYk2iS0XDCmA3tB/1iPtsyZpfmL/1yu/eWWB29mpwi7Vmn5Jg3X+IP3McMww0BBLn4ykQX6z02WptVkuxsHLYcZMFvPIRUkbGV96vwasDqNw2rBR6KSsxloaqvHRwpvWeoR9hsMWzghpnEIKAbbGK51yVoXnsOjQpCJpE/JIfsG3ueCJ+Oa9oWgY96XVAMtupIpUh1V3J7MNjZalxGH1bBOUxkLXEDdz2li1Aya3sI6gv1pb
-X-Exchange-RoutingPolicyChecked: SxE6vsxVLKbswawQT5iQpsOH0jDNzYaODa7JXox+p2ezeTjuWGrM/lMC3xwSWF5iBDjYSQa1OqFNXJYXybO2BewyGfWQNoLzt/UYsMr2S2vCo7D5ZAxK7vYTaOgFjbrVGheznKBWv3KyyjboZ4JG+fJ6TQl8GaLJJh4zn14cYzWlfG0wesGwV6bvPs1IMfXHe8S0RdJAMvNjLLlunXsMfIqFa6Q2Go+0IEADxyD5wICqlFuB6oV+vwAB8DItvr9g61sg4aKpKWl8KkbavWpNoCMeeh6JVDdzHwoiGYjboFtUMy+y0vWIj/jSp7v3pEN5/lXzq5ltH8bJvgSCzAW10w==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:48:06.6716
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9e0a7f74-b072-436a-64c6-08df5c7f0d8f
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037AB.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR10MB8422
-X-Authority-Analysis: v=2.4 cv=XeccX455 c=1 sm=1 tr=0 ts=6b244a8a cx=c_pps
- a=HozCXiP24e1PxqS5ATOdRg==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=gO1vWkAQAl3rybz1DQOp:22 a=sozttTNsAAAA:8
- a=pGLkceISAAAA:8 a=IpJZQVW2AAAA:8 a=apt2EJ2BS4rziSdAIdkA:9 a=CjuIK1q_8ugA:10
- a=IawgGOuG5U0WyFbmm1f5:22
-X-Proofpoint-ORIG-GUID: w0EMnCAB7hA0ToOQxkL4sui3I3-fb8G8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA4MiBTYWx0ZWRfXzmgXTIsnCWy9
- j/1fbLtEGpCx1Jf8hAXZKenWRUFMaO7t4k8hoPefG2HETrCAhp6kmZhpXmXzHoFv8ttB9Uoto85
- raSUfu1iq1ds3XI3SX/pGejNpiK56KQ=
-X-Proofpoint-GUID: w0EMnCAB7hA0ToOQxkL4sui3I3-fb8G8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA4MiBTYWx0ZWRfX/FMW+lX5Ko3y
- fqc+Dp4N8epz1BuJIt82Yc5cUfkz0zrpz21LWqisbsYtl08n5GL+KAUk2HTGl3ab7PnA12HaEnV
- dGs7hWPIgrJMGU43aIq2KURz1tTLBj2EkBnEV1twJIOU0OueqSc3dr4R7UIwic4Q94/cNJv1NfR
- YF342G6u9kD48on+7XNw259KHZNZ6uq1hyuC1SlNPm3SDW2fND8lH8icFqkXLa1T91JAgon05ie
- 1OKKjG2/4wxghtF5tsfw31XIpzT/CZMzylyE1WIu8SLAhGnD+AIIACzbCqXo6S1955TuhX7G/q7
- /Uus/xjWqPU4fxFWeBcmkyjtGwgxPB2zlgBRxAztgdd8nTDYx7z+h2EzNiZ2FSf7kTgG9+i8fCe
- 1FewulRd/BdS5arwqiVMgqX5ck2VAWFrMKXyH9vYLmu3tSZgoapDL+pkC9a52FWIR4Rqbu61iuP
- i3WdAEADP3i09m25l2g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 priorityscore=1501 adultscore=0 bulkscore=0 lowpriorityscore=0
- impostorscore=0 phishscore=0 malwarescore=0 suspectscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170082
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_124821_232139_FC754E93 
-X-CRM114-Status: GOOD (  20.28  )
-X-Spam-Score: -3.1 (---)
+X-CRM114-CacheID: sfid-20261217_125353_658167_2ED08277 
+X-CRM114-Status: GOOD (  23.86  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -179,51 +120,149 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 08:45-20261217, Kevin Hilman wrote:
-> On Wed, 16 Dec 2026, Yige Jiang <yigejiang86@gmail.com> wrote:
-> > am33xx_pm_end() calls devm_nvmem_device_get() on the RTC class device
-> > (&omap_rtc->dev) on every suspend attempt, am33xx_pm_begin() does the
-> > same for suspend-to-RAM with off-mode enabled, and am33xx_pm_rtc_setup()
-> > does it once per probe. Each call takes a reference on the nvmem device
-> > and on the rtc-omap module and adds a devres entry to the RTC device,
-> > which pm33xx does not own, and nothing in pm33xx puts them. They are
-> > only dropped when the RTC device is deleted, so every system suspend,
-> > which root or a user allowed to suspend can repeat, adds one more set
-> > until rtc-omap is unbound.
-> >
-> > Use nvmem_device_get() instead and put the nvmem device after the last
-> > access to the scratch registers in each function. A failed lookup takes
-> > no reference, so the error paths are unchanged.
-> 
-> Reviewed-by: Kevin Hilman (TI) <khilman@baylibre.com>
-> 
-> Tested on top of omap/for-next (v7.4-rc1-34-g7f8780639fd8) on an AM437x
-> GP EVM and an AM335x ICEv2 (omap2plus_defconfig, wkup_m3 firmware
-> 0x192).  Over five rtcwake suspend/resume cycles,
-> /sys/module/rtc_omap/refcnt goes up by one per suspend without this
-> patch, and stays put with it, on both boards.
-> 
-> Tested-by: Kevin Hilman (TI) <khilman@baylibre.com>
-> 
-> @Nishanth.  This file touches pm33xx.c which is under drivers/soc and
-> maintained by you, but is really about the legacy devices.  Should I
-> update MAINTAINERS to add this file (and wkup_m3) in this dir to be
-> under the OMAP2+ entry?
+--=-L470+pCzWX9NLDYI6fSu
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Kevin,
+Hi,
 
-that will be a good idea.
+Le mercredi 16 d=C3=A9cembre 2026 =C3=A0 09:11 +0100, MidG971 a =C3=A9crit=
+=C2=A0:
+> From: Midgy BALON <midgy971@gmail.com>
+>=20
+> RFC v6 of the RK3568 NPU support for the mainline rocket accelerator,
+> addressing the sashiko review of v5 and Chaoyi Chen's comments, rebased
+> onto v7.4-rc7 (no changes in the touched files since v7.4-rc4).
+>=20
+> Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) =
+so
+> each maintainer can pick theirs; happy to split into separate series if
+> preferred.
+>=20
+> Changes since v5 (series-id 20261215104332.1959585-1-midgy971@gmail.com):
 
--- 
-Regards,
-Nishanth Menon
-Key (0xDDB5849D1736249D) / Fingerprint: F8A2 8693 54EB 8232 17A3  1A34 DDB5 849D 1736 249D
-https://ti.com/opensource
+Versioning should go in the [], so [PATCH v5 00/13]. None of the tooling
+will figure-out. Also, is this really an RFC at this point?
+
+Nicolas
+
+>=20
+> - All split subject lines rejoined; checkpatch --strict clean.
+> - 08 (was 04): reset-before-detach comment shortened; carries
+>   Reviewed-by: Chaoyi Chen.
+> - 09 (was 05): the attached IOMMU domain is tracked via a refcounted
+>   struct rocket_vm * (attached_vm) instead of a raw iommu_domain *,
+>   with the kref taken after a successful iommu_attach_group() and
+>   dropped right after every iommu_detach_group() (domain switch, timeout
+>   reset, core fini), clearing the pointer at the same time including the
+>   error path.  This fixes a use-after-free when a client closes its DRM
+>   fd while its domain is still attached to a core (sashiko Critical),
+>   and the WARN_ON in rk_iommu_domain_free() from rocket_postclose.
+> - 11 (was 13): GEM create_bo reads dma_bits from the soc_data cached in
+>   struct rocket_device (refcounted with the DRM device) instead of the
+>   devm-allocated cores array, fixing a UAF on unbind while an fd is open.
+> - 10 (was 09): regcmd_count sanity check is scale-aware (PC_DATA_AMOUNT
+>   holds ceil(n/scale)-1; on RK3568 the limit is 16 bits, not 17).
+> - 07 (was 03, folding was-10): the probe-time 1 GHz clock kick is gone
+>   entirely; the compute clock rate is left to DT assigned-clocks and
+>   later devfreq, and the NPU works correctly at the assigned 200 MHz.
+> - 01-04: dt-bindings first, then dts; rockchip,pmu dropped (per Jonas
+>   Karlman); pd_npu in its own VD_NPU group with PCLK_NPU_PRE; CLK_NPU
+>   assigned 200 MHz; vdd_npu boot-on/min-825 mV disclosed +
+>   regulator-enable-ramp-delay; sram-supply and duplicate &power override
+>   removed (RK3568 has no NPU SRAM rail).
+> - 13 (was 14): per Simon Xue (via Chaoyi Chen), the RK3568 v2 IOMMU
+>   walkers are 32-bit for table fetches but PTEs can still carry a 40-bit
+>   PA, so only the page-table allocation is constrained: GFP_DMA32 with
+>   the 40-bit DMA mask kept.  Matched on the IOMMU node's own
+>   "rockchip,rk3568-iommu" compatible (covers RK3566 too).
+> - 07/10/12 carry Co-developed-by + Signed-off-by of Jiaxing Hu for the
+>   patches folded from his Armbian work (confirmed by him); 12 keeps
+>   him as author.
+> - 06 (was 02): probe bounds check uses rdev->max_cores; soc_data cached
+>   once in probe.
+>=20
+> Verified on a Radxa ROCK 3B (RK3568, 8 GiB): conv2d-cal int8 maxdiff=3D1,
+> MobileNetV1 int8 top1 match class 550, maxdiff=3D1, exact=3D99.2%, ~129 m=
+s NPU
+> vs ~156 ms CPU, 0 BUS_ERROR/timeouts, and no WARN_ON on fd close.
+>=20
+> Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+> reviewed, modified and verified by the author on a ROCK 3B board; the
+> submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+> changes are Jiaxing Hu's own work (Armbian build PR #11860).
+>=20
+> Jiaxing Hu (1):
+>       accel: rocket: Return the error when a job of a submit fails
+>=20
+> Midgy BALON (12):
+>       the remaining 12 patches (see shortlog below)
+>=20
+>  .../bindings/npu/rockchip,rk3588-rknn-core.yaml    | 21 ++++++-
+>  arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts    | 18 +++++-
+>  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi      | 39 ++++++++++++
+>  drivers/accel/rocket/rocket_core.c                 | 16 ++++-
+>  drivers/accel/rocket/rocket_core.h                 | 22 +++++++
+>  drivers/accel/rocket/rocket_device.c               | 17 ++---
+>  drivers/accel/rocket/rocket_device.h               |  4 +-
+>  drivers/accel/rocket/rocket_drv.c                  | 28 ++++++++-
+>  drivers/accel/rocket/rocket_drv.h                  |  6 ++
+>  drivers/accel/rocket/rocket_gem.c                  | 23 +++++++
+>  drivers/accel/rocket/rocket_job.c                  | 72 ++++++++++++++++=
++-----
+>  drivers/iommu/rockchip-iommu.c                     | 26 ++++++++
+>  12 files changed, 258 insertions(+), 34 deletions(-)
+> Midgy BALON (ceab4147f):
+>       iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
+> Jiaxing Hu (dbb7275a7):
+>       accel: rocket: Return the error when a job of a submit fails
+> Midgy BALON (ed19f4456):
+>       accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+> Midgy BALON (ff68c16cc):
+>       accel: rocket: Count the RK3568 command stream in single entries
+> Midgy BALON (c1ed03bd8):
+>       accel: rocket: Keep the IOMMU domain attached across jobs
+> Midgy BALON (3287c91aa):
+>       accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+> Midgy BALON (097f1717d):
+>       accel: rocket: Add RK3568 SoC support
+> Midgy BALON (daacac5f6):
+>       accel: rocket: Derive DMA width and core count from match data
+> Midgy BALON (635fd3ada):
+>       accel: rocket: Introduce per-SoC rocket_soc_data
+> Midgy BALON (56a11a27f):
+>       arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for t=
+he NPU MMU
+> Midgy BALON (90c7c7285):
+>       arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
+> Midgy BALON (4b1d74b49):
+>       arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+> Midgy BALON (30ffe6f2d):
+>       dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
+>=20
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--=-L470+pCzWX9NLDYI6fSu
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCayRL3AAKCRDZQZRRKWBy
+9JGIAQDSKNzEIUcCciks/VlXLAJmhQJWf8VCR5DFSr4Xb8noaAEAzZBwMwzCH0lW
+/4kiGbjM+//bXAdD69YcHvNtpB3oowI=
+=PXI1
+-----END PGP SIGNATURE-----
+
+--=-L470+pCzWX9NLDYI6fSu--
 
