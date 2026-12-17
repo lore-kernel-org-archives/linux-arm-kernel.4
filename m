@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94157606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA65A606A331
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=41HqU1g2;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dGX6NYmj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gbvmkvDq;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YnKcuM34
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=t67ueyKOErUjGLVGgTtCkNiNop3sHcXkqKWk/MNbDe4=; b=41HqU1g2McM1yG
-	xazdw48I2vYpNguO9/NLa88rU/jgEjiILVfDNArF3FjB5KMRT6Z3uTn01hdZp7MpWE3vBVAUd6InE
-	l+YVBoL034ZEKjjn+9QjXrOSaZW+Grldtru/oGqAKiUhKEdT+073CnA5qSayCXQHaKbgi4JwRNQxz
-	YIcmqF89f6fUplpL8A3hQtI+LYOizmlTfFRgjSFqRxyrtrIP0aO34ZABRMTqoanvT48IMTwI8hMvH
-	SDWDTvXyOG8KhmSwbZn9agVogm2+/j87j02P0NaOjTvxl57emD1Bg3jKIN4RQx1d7YgmVMznALVD3
-	YKZTjiJCDMFFB2mVMv/g==;
+	List-Owner; bh=yEEUCKIdXb2IdcMyeOo90ihrtLRvi+a+n3DhyUmOvIM=; b=gbvmkvDqUftZz8
+	ht2B5r1BWmzDNs0BqmoRmcGIxMOQu5CJno1xQj2bBxxRGP+3YCsgh8xOFA+J6uel1Wh5fySV/dG+/
+	ywJ7lamTf1+3+arTycB/AXBeBPeAX2P0UCKZtboERzXca+nvzMGX6iWO3vd750rc8CnOYSdyzeUEK
+	JcUxLeyaBSDDDtobrL6WkD1VDI62HLZfwkJeV4MD6pIQTQ1IW9dPtcG8wtddkRRwH0iHeepOkhS4J
+	4IAmE3wYQ2Mn9sk1D2uZGb3SUPPC2jxhkBfji4HN1ONB3TFQvA6BL6dVEVdDNR8ND3BbiIoy3c9eR
+	B3nD9osuR5DhUAPqz7Zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCOX-0000000H2KX-1Fu1;
+	id 1xeCOX-0000000H2Kx-2i8r;
 	Thu, 17 Dec 2026 14:23:45 +0000
 Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCO7-0000000H1yz-3hbH
+	id 1xeCON-0000000H2Bo-13Sn
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:23:28 +0000
+	Thu, 17 Dec 2026 14:23:43 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 53E861A1AFA;
-	Thu, 17 Dec 2026 14:23:18 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A8AAD1A1AFA;
+	Thu, 17 Dec 2026 14:23:33 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 26706604ED;
-	Thu, 17 Dec 2026 14:23:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 384B8103C1249;
-	Thu, 17 Dec 2026 15:23:06 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7587B604ED;
+	Thu, 17 Dec 2026 14:23:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 46A30103C1EEF;
+	Thu, 17 Dec 2026 15:23:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797517392; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797517411; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=t67ueyKOErUjGLVGgTtCkNiNop3sHcXkqKWk/MNbDe4=;
-	b=dGX6NYmj09u/w0XhRR6hNAHcou6a0vzXka8Acqg1SWrI97r0d01kmNnoXJPEbkghveA1wG
-	0Sw00iXLw0WJFbt1eYJaqmDCsjA3qgTqinkuLRp80T4ZM93Q2krIgWFu5Sf7jz75dHIMBa
-	oqmo7/3Zy8zCi58x8CeeoSOIiUy3Z9IL0WnreOOec+xPgOtodvaxon69D07DtyJCOGzdzi
-	Nowimw15M4ovcnSOLkx4PcrdkEMK2cT5oRhkdm/vZsmuAGr5zX6FIyBE4ZYXP1Yi7roPA/
-	rnjcSI28rRVAJ4KXOIAe6mcTml/+drTR09+p9AaefWKmxKfLH5fXRSQbF2W71g==
+	bh=yEEUCKIdXb2IdcMyeOo90ihrtLRvi+a+n3DhyUmOvIM=;
+	b=YnKcuM34a8ccjw2/wnty8KrawGmQfR1wbMUJqm3Xaf4hMhjnLjhZ7ciiDgdRDM5QrQAULe
+	yyambI/jJoiSPCKK4Z1NmY8GKv/yJS8hAZidiTdocoMZ164A21WC4mVqIzmX5s6h9ru3sj
+	DII4oDDfn+x0xAMVeiLAaB2EXgNSUNw0COo6zGVJ9CmyXwpFapGMW6/S1GDklI1fpM2DoJ
+	xd4LeuyS5tbdYJy1QVxiAjEhWN5DNEkRJXZNa5lo0iW8Qeo6knd0Rmy0MkOWktM/8w1ZSU
+	y7Zd7tjq7CcQy5qOXhfXCfJsr1GWA2cBNv2rcyCnYgKFYdWIoVNzt+fodC2vng==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:33 +0100
-Subject: [PATCH 14/23] drm/bridge: parade-ps8622: stop using
+Date: Thu, 17 Dec 2026 15:21:35 +0100
+Subject: [PATCH 16/23] drm/bridge: parade-ps8640: stop using
  devm_drm_of_get_bridge(), handle bridge refcounting
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-14-ef065e26b301@bootlin.com>
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-16-ef065e26b301@bootlin.com>
 References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -81,8 +81,8 @@ Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_062320_142830_6232ECFE 
-X-CRM114-Status: GOOD (  12.23  )
+X-CRM114-CacheID: sfid-20261217_062335_497636_2C3EE33F 
+X-CRM114-Status: GOOD (  13.57  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,56 +110,54 @@ This allows to remove the @panel_bridge field, whose name is obsolete
 because the panel bridge abstraction is now gone.
 
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
----
- drivers/gpu/drm/bridge/parade-ps8622.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/parade-ps8622.c b/drivers/gpu/drm/bridge/parade-ps8622.c
-index 3a2ec482037d..68ac1e112b7a 100644
---- a/drivers/gpu/drm/bridge/parade-ps8622.c
-+++ b/drivers/gpu/drm/bridge/parade-ps8622.c
-@@ -42,7 +42,6 @@
- struct ps8622_bridge {
- 	struct i2c_client *client;
+---
+
+Many other renames from "panel [bridge]" to "next bridge" are due, but left
+to a following patch to keep the diff more readable here.
+---
+ drivers/gpu/drm/bridge/parade-ps8640.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/bridge/parade-ps8640.c b/drivers/gpu/drm/bridge/parade-ps8640.c
+index 9a3c235ededa..9e8948e24d95 100644
+--- a/drivers/gpu/drm/bridge/parade-ps8640.c
++++ b/drivers/gpu/drm/bridge/parade-ps8640.c
+@@ -95,7 +95,6 @@ enum ps8640_vdo_control {
+ 
+ struct ps8640 {
  	struct drm_bridge bridge;
 -	struct drm_bridge *panel_bridge;
- 	struct regulator *v12;
- 	struct backlight_device *bl;
+ 	struct drm_dp_aux aux;
+ 	struct mipi_dsi_device *dsi;
+ 	struct i2c_client *page[MAX_DEVS];
+@@ -534,8 +533,8 @@ static int ps8640_bridge_attach(struct drm_bridge *bridge,
+ 		goto err_devlink;
+ 	}
  
-@@ -426,7 +425,7 @@ static int ps8622_attach(struct drm_bridge *bridge,
- {
- 	struct ps8622_bridge *ps8622 = bridge_to_ps8622(bridge);
+-	/* Attach the panel-bridge to the dsi bridge */
+-	ret = drm_bridge_attach(encoder, ps_bridge->panel_bridge,
++	/* Attach the next bridge to the dsi bridge */
++	ret = drm_bridge_attach(encoder, bridge->next_bridge,
+ 				&ps_bridge->bridge, flags);
+ 	if (ret)
+ 		goto err_bridge_attach;
+@@ -651,9 +650,12 @@ static int ps8640_bridge_link_panel(struct drm_dp_aux *aux)
+ 	}
  
--	return drm_bridge_attach(ps8622->bridge.encoder, ps8622->panel_bridge,
-+	return drm_bridge_attach(ps8622->bridge.encoder, bridge->next_bridge,
- 				 &ps8622->bridge, flags);
- }
- 
-@@ -452,7 +451,7 @@ static int ps8622_probe(struct i2c_client *client)
- 	const struct i2c_device_id *id = i2c_client_get_device_id(client);
- 	struct device *dev = &client->dev;
- 	struct ps8622_bridge *ps8622;
--	struct drm_bridge *panel_bridge;
-+	struct drm_bridge *next_bridge;
- 	int ret;
- 
- 	ps8622 = devm_drm_bridge_alloc(dev, struct ps8622_bridge, bridge,
-@@ -460,11 +459,11 @@ static int ps8622_probe(struct i2c_client *client)
- 	if (IS_ERR(ps8622))
- 		return PTR_ERR(ps8622);
- 
--	panel_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
--	if (IS_ERR(panel_bridge))
--		return PTR_ERR(panel_bridge);
-+	next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 0, 0);
+ 	/* port@1 is ps8640 output port */
+-	ps_bridge->panel_bridge = devm_drm_of_get_bridge(dev, np, 1, 0);
+-	if (IS_ERR(ps_bridge->panel_bridge))
+-		return PTR_ERR(ps_bridge->panel_bridge);
++	struct drm_bridge *next_bridge __free(drm_bridge_put) =
++		of_drm_get_bridge_by_endpoint(np, 1, 0);
 +	if (IS_ERR(next_bridge))
 +		return PTR_ERR(next_bridge);
++
++	ps_bridge->bridge.next_bridge = no_free_ptr(next_bridge);
  
--	ps8622->panel_bridge = panel_bridge;
-+	ps8622->bridge.next_bridge = next_bridge;
- 	ps8622->client = client;
- 
- 	ps8622->v12 = devm_regulator_get(dev, "vdd12");
+ 	drm_bridge_add(&ps_bridge->bridge);
+ 	ps_bridge->bridge_registered = true;
 
 -- 
 2.56.1
