@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FF5606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984DA606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JgkFrDIO;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=etbPGGSn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2EV8smb9;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PuZLZFGm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fo4Z5tM/VeDG0+Y32Z0KZDwyZ4M1Gl9aTxQ4CHk886Q=; b=JgkFrDIOWYj+S6
-	41G3GtaVXridNUXM3RrfPuKT+wgkc6kfGcJhm4TyVxOfNEUtRcL7BcY3mvaLr9wTVdOvX9Uo91yBP
-	ZccTASgyR4PgQnMakqbT/KW2fx2ftKoqKO+4G/uokJp9cONQqzEz7OwRztm/+GIPcxpsbShLO8P/Z
-	jqYlvY2XcpLxjVgxyFMMeg1fOMTxXgkzuL0cWRrwQ01M8vTPaO+avAiGlBqqJYEwejRIkEErRHap6
-	Gs8xGW6NGO5G+8sxalhId+QrczfBXs+tHVfd15q3GZqzmsTa5oKKXv4NF3Mpn0DCooWQl27yrV2Ea
-	G1ldScYRflXSICL9UuIQ==;
+	List-Owner; bh=s0mU9s/DkC6EupFsjnXbOfVsYsEOGr8do92S9o8xWwc=; b=2EV8smb9t3uiBD
+	sOE6gMSfqMf0Xyhj3rTDkecfcmhQ3UFTe9C/S0Lq2bJZM8VrZODRKzj2AsZxMTq+T9Yc0fvCxWcMC
+	er4bcAn3Hj+fEw2Zbpv7MBH7xVAKEyHE6d2VSiQcYdn9CGBXW/nezVVY72Z+yyVnma9oKp+MTj5Ci
+	lz71OQieU11kj6NOUzCti6JOE3QjQFbsmwrDH5WD5+vng6wb7+skvlGFSTZ71kXxZbKLhErYR/j21
+	dO90M3whg81tKGbrMhTHsZUxbZHsIW2lj3dj3dAFxheE6ANeP2B2OhcjSTREhCaF6crzUbkgIhsfO
+	ZwpZNgxHNrch+gAOyF+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Iv-0000000GLOr-478d;
-	Thu, 17 Dec 2026 10:01:41 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xe8J3-0000000GLSg-2KBN;
+	Thu, 17 Dec 2026 10:01:49 +0000
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8It-0000000GLMu-1Ho3
+	id 1xe8Iw-0000000GLOL-0Kmy
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 10:01:41 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so4065275e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 02:01:38 -0800 (PST)
+	Thu, 17 Dec 2026 10:01:43 +0000
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso5037775e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 02:01:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797501698; x=1798106498; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797501700; x=1798106500; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fo4Z5tM/VeDG0+Y32Z0KZDwyZ4M1Gl9aTxQ4CHk886Q=;
-        b=etbPGGSnRW6tLtyvMWt8VwnFMzvts0EyJq076VeMJsmqc7RRxf4QRejD/YhJIvMwaw
-         zptW9o9qSZeRoeJv83EUcVSmJ3FX/hO3s2vckk0G44EUaYW/Bv7nIsuHnOPrujH3vik8
-         BRrGGmXgTMw3xmTel8rJh8hC5pkbAforqUVoxmyPPJhu3K5+gWYwu14hjhOgPnF5xrco
-         lITAoOCtiDeWWYYwSV0G5wBsi6FIPwFCkx4fB7fpg9tpNxjjrsEnwHObl8JmzSzBb9Iy
-         AQgkgUcmc45BYPcU5Yrk3Nud72FTRmJY+fqHF+UXVP74ad4xUnCKY8v1UHF/UF6p8RjV
-         DKAQ==
+        bh=s0mU9s/DkC6EupFsjnXbOfVsYsEOGr8do92S9o8xWwc=;
+        b=PuZLZFGmNtpJ9QnPN7PUDMC6S2AvNNdk4OQRE5ECNEtv5A2+C4ZLqd/wNBn4oZ3l50
+         e8n5mifkR3upvcyTFKTgj18ZYhrGKPnbORzzDRxyXQfUPVCB1atCPNicZlkED40oRBob
+         uE+nWhgoxFHiO9TzlL8ktNFKo+/TT5Lk7o8QBy90LvNoAfACYMH27HTUUUCMPvUvVH8T
+         KiL/15PxHaEFya3zIVnC1A3B6/3rQm1x1TVvXPMgmnLkan2fVtZVOSetViFudxs8vPqM
+         PqJo+whN+VtFL7QQClo7uVwFzSRIkdewUTR8k0ea1CTRLx+wYTkvLI0eTOwwXdDTgDf/
+         84ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797501698; x=1798106498;
+        d=1e100.net; s=20260707; t=1797501700; x=1798106500;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fo4Z5tM/VeDG0+Y32Z0KZDwyZ4M1Gl9aTxQ4CHk886Q=;
-        b=WX4hm1g4KkuBunw90YgXoPk217L2MZyO0UuJER7jhuM0EWnIOHG9DwsprHyg09d0TU
-         i6eJy8qDwzC531/8tWGCclgAg0EjOujgzuDqx5GKU+x8b7TP5fuAEXGtVHPwqMG9aR9j
-         xro6NBMtndFx656BNqVni6hICvN4tNr2Kw62ejcPGHsggzJ1cPyZ7ALgOYF/38S/UYJ2
-         ZoBCv96x8gio4cC5sNzLddxu+6DRvRnraKrkYErFySFFZwkfuvWay3XiQ8danwyEHDZj
-         3BbzSINwoTeT46z/fL5e0d0zRtuqDjVm7phfOJW3t3Frn1zdBzjqt77XbVwAND/5gLzS
-         4q9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFpw1EWjPtRCFNtqFMhGARZq8c0M7aTbbWJWhnSwgyjIzPRDRs0KgDzF1c92jmSUWlR7XfzH78wKu7Uu1ODD/QT@lists.infradead.org
-X-Gm-Message-State: AB4q+uFfsAJlwUgvLSFJ0G0Gmco2GagRzrKk6qGW/bBiHCABDSwAeuhe
-	cHYIssMM1APIgEZ0RS1qd4lw9lnsKRwN6eN+TOKDkmyjIjylQgYAG2Kn
-X-Gm-Gg: AZFdTZcLkUV6BgOYMyjRDFiOAz31qGu5HGeOhlBrdnq4b84VeK+CG5Z3JPbLaLQ8Hfk
-	SA/f0hINksIgDHd1gY34o89jGPEsavPRZziaPFlk1eVqdnYa1VOCs9HZLbiTsh2JGC17SK6mLfJ
-	eFZPDQjaIXx9nsN2TCiTdZ1NlrQR+tpD9KtVLnZO5dGnLHWI/2nn947rh1H4rIbjq2bV7sKGrWv
-	KFcaJJqdC5UrwmpQrmNTxQubNNsmQQJrrHp6yE4i5rlAR3z5jnwF4triQdsOgw2qYYPpm7sRWYg
-	Fc+cg7JJ4wjRlmfulW34svStGdqDYIjRsuYCBR/J3M0BTPs8hJ/GjE60AqDdz4ck5IOg4jl/n/m
-	UKMHKptDWnyJlvkepl+He+YBJO4fBhGJFEfCHEbrGzB0bsIz4gEZ5tsDCIWllw1H8E5ZxMgvuW6
-	g+GasNV3+cxSSO+pk/kJwkpb4cLu1nOimpgt9rQ5g9g4iKwfRJq0ItlmfcMOALf7b3LVESauFwh
-	17KXpOP4ocC7d0cK+KfxC5WR+9qsoR3KZJPWVXrUveYcFHpSBT/OIxqEnfZZNsKwU7ZRGfizHOR
-	TeRsURE1imYhGjXnI0fDGXNMAxvc1gxEdeWVqUEPSkJCEHLJb1OlvMddjJdXvXErTleN6NMW
-X-Received: by 2002:a05:600c:4e13:b0:4bd:a1a5:d500 with SMTP id 5b1f17b1804b1-4bda1a5d669mr6088465e9.21.1797501697625;
-        Thu, 17 Dec 2026 02:01:37 -0800 (PST)
+        bh=s0mU9s/DkC6EupFsjnXbOfVsYsEOGr8do92S9o8xWwc=;
+        b=KsH0BiRr++gTx+MkYzJRcQmA4lM88POKxrJgREPsXX7sS+hC+x96P/A3ROt6mFiWi5
+         tGq5XzMx3aAL88Dxt/DsC6rsuw0fXFo3c43T6DO+HZYIQ0HVxzwcCvgGZrmLrZN4HsWL
+         +ThdgbMsulXuuRDf8uEGE760r1WrJ10Mc8mDWqAyKMn/F9wA0oz6q2hFPEpObPIkjJH0
+         SzcUQxe3a2ReTbqqboC86HfZbxQ4d8NyGEsjuYyZ9vfjr7uY/ytGdj1pBadnFMWum1s2
+         qE+NKHrUBdg3oyCijcafyXvuqxQL0neiwZ5Db5SZIzHRYkc4V6M7ox95kL3nI3C8BciW
+         Ztgw==
+X-Forwarded-Encrypted: i=1; AL+hErGnGFJbHEWapC9kYNZDjaDjfx02azSf043570uGdANClEF+arYv2XDAzMesulXrcxRqiY/tcSu6ED9k094REIgI@lists.infradead.org
+X-Gm-Message-State: AB4q+uH87sZT3P/Alvcf/1udmvLFdVItJm499mOnvkdkCwTPaDAVNGVX
+	RR0TK8NXrraq0sHuhagza51QRdM97lrTTo1tPPx9u9yQdbEP89iiOZSs
+X-Gm-Gg: AZFdTZeXfAvzZqTanSUduqd5xILUMaBVTBVTwsl6/hRzNsIzr7nSOqxW4cfiZrGjnn3
+	65fv1m29wV/WqWhztjpMaHdcrpbOM17HsI/XENgVRphWbnc0XG/3wfTkgvvZIW0HV5ELt3otLFq
+	Rbn9qag1sjuMJFIZ+LS2nnluhTWFSdqJJXWSlnrKlHnROKsQExOecoLlOn1U+0YpZkVDC6hWtRV
+	XydMjOaXUzZUpZayO1whgBZPWlcG+Ri0uq5Z/gl9vOlJOvFWbEy+v5FUmnCFYLgBmxwJGpMBcVg
+	p3a8HIja2nKSViILEsx4SQzq9VAwQZ56LwqgjACwZ0zv2oDN+C/8AvdOGdIYPG4biBkjen51V+u
+	8YUPu4txfLEP/wtu68n+wYu8LRIJR7f1oJZSOKeot8oJUBBy6ZWPj5NYBukTJ5LNF5E3QZVRB9t
+	YE9gs/1P00joHHpO6+wWsm3n+eOg4Cp/cmNFFHUOeTp63fbheu3CDpRpF4XLmxzSbstbjDt6qYa
+	R2hu/cqbM4e0ZGtV0BGIg7INThD+fEl4KMQbUM0wgbtUTZgj34R3XgAN4WbPHtzOyK4DOcnCVGl
+	Oomiqpmdhsd2/QfnOu1Ev1ty3C24Ja7vDo+lTlFGvpp1Ci6IvDLqA7YVHUEKIHNbv2W4spgQ
+X-Received: by 2002:a05:600c:4708:b0:4bd:9148:8525 with SMTP id 5b1f17b1804b1-4bd9e0f3413mr23181715e9.6.1797501700418;
+        Thu, 17 Dec 2026 02:01:40 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm194650395e9.0.2026.12.17.02.01.35
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm194650395e9.0.2026.12.17.02.01.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:01:37 -0800 (PST)
+        Thu, 17 Dec 2026 02:01:40 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>,
@@ -95,9 +95,9 @@ Cc: James Hilliard <james.hilliard1@gmail.com>,
 	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v2 2/3] serial: 8250_dw: add the Allwinner D1 UART
-Date: Thu, 17 Dec 2026 11:01:29 +0100
-Message-ID: <20261217100130.2445917-3-angelo.compagnucci@gmail.com>
+Subject: [PATCH v2 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+Date: Thu, 17 Dec 2026 11:01:30 +0100
+Message-ID: <20261217100130.2445917-4-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217100130.2445917-1-angelo.compagnucci@gmail.com>
 References: <20261217100130.2445917-1-angelo.compagnucci@gmail.com>
@@ -105,8 +105,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_020139_873474_26545772 
-X-CRM114-Status: GOOD (  13.45  )
+X-CRM114-CacheID: sfid-20261217_020142_142212_47E2FEC0 
+X-CRM114-Status: GOOD (  11.65  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,39 +126,76 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The UARTs of the Allwinner D1, D1s, T113 and R528 do not implement the
-CPR register: it reads 0. The port type is then not fixed, so
-autoconfig() runs and detects a 16550A with a 16 byte FIFO.
+Add the "allwinner,sun20i-d1-uart" compatible to the six UARTs, with
+"snps,dw-apb-uart" as the fallback. 8250_dw then reads the FIFO depth
+of each UART from its FIFO Clock Control register: 64 bytes on UART0,
+256 bytes on the others.
 
-Like on the A523, each UART reports its FIFO depth in bits 31:8 of the
-FIFO Clock Control register at 0xf0. On a T113-S3 it reads 64 on UART0
-and 256 on UART1 to UART5. This matches the T113-S3 manual, and the
-TX FIFO level reached when filling the FIFO in loopback mode.
-
-Use the A523 setup for the D1 compatible. The ports get their real
-FIFO depth and the RX trigger thresholds that go with it. Like on the
-H616 and A523, they stay in PIO: v1 turned on DMA, which hits open
-issues in the sun6i DMA driver.
-
-Tested on a T113-S3 board only.
+The ARM T113 boards use this dtsi too, through sun8i-t113s.dtsi.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- drivers/tty/serial/8250/8250_dw.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 1c953b7520aa0..61661dc3f4e86 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -1102,6 +1102,7 @@ static const struct dw8250_platform_data dw8250_tda54 = {
+diff --git a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+index 13b1e57166040..ab023fd1b26f8 100644
+--- a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
++++ b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+@@ -321,7 +321,7 @@ wdt: watchdog@20500a0 {
+ 		};
  
- static const struct of_device_id dw8250_of_match[] = {
- 	{ .compatible = "snps,dw-apb-uart", .data = &dw8250_dw_apb },
-+	{ .compatible = "allwinner,sun20i-d1-uart", .data = &dw8250_a523_data },
- 	{ .compatible = "allwinner,sun50i-h616-uart", .data = &dw8250_h616_data },
- 	{ .compatible = "allwinner,sun55i-a523-uart", .data = &dw8250_a523_data },
- 	{ .compatible = "ambarella,cv75-uart", .data = &dw8250_ambarella_cv75_data },
+ 		uart0: serial@2500000 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2500000 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -334,7 +334,7 @@ uart0: serial@2500000 {
+ 		};
+ 
+ 		uart1: serial@2500400 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2500400 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -347,7 +347,7 @@ uart1: serial@2500400 {
+ 		};
+ 
+ 		uart2: serial@2500800 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2500800 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -360,7 +360,7 @@ uart2: serial@2500800 {
+ 		};
+ 
+ 		uart3: serial@2500c00 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2500c00 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -373,7 +373,7 @@ uart3: serial@2500c00 {
+ 		};
+ 
+ 		uart4: serial@2501000 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2501000 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -386,7 +386,7 @@ uart4: serial@2501000 {
+ 		};
+ 
+ 		uart5: serial@2501400 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2501400 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
 -- 
 2.53.0
 
