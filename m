@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79931606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB589606A334
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=10U95ZLy;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mYlJkuhZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wvSp9c9t;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjBzIp4h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OfRHYpWYPXOabYwzxdmwIOPJJ4AOGUNo6AedSkAUJAo=; b=10U95ZLyq08Ms/
-	NZWEbQKpKTfRQo95OhJ4NrQM7xCANZUGDGZAgDDTIlwb6VGOyfc9olQuKuPVq2VAJO9+8y0KgDxo0
-	GfImJIzMaU4DWXll8uo6NmUc2iPl6K7wB9OxuwG1LGF3t3dtq5jRzBRbxEdkmfwBzVS4NJypHkyVu
-	oY7/aJ9Il+Ps3UXYm+nV0YXxe1ykRpvaElxgls979ZucrlcyMaClqWIlzc5cNQJjGqyEm8EJkFfo9
-	DiLI0SdhZs6cMosxIobdwkUYnH5i4eao/faikFRTJIW+9q6rx9p3mdtBiTkI8dpE+G4Ap2Y/T9lXV
-	mnoXMA0bfQAsRqUCoxGg==;
+	List-Owner; bh=ztjGIZi4VuhNBsaLGUzqy3LKECKmOApFUOk0WwFKS6E=; b=wvSp9c9tW5UVdl
+	Z/LQqrhA1lwO4yuSFHqKbX0/N/FHmbiD+jex0Uxmad7LHw7AgiCmaUg9DubL7c2mlVRxBS+/Rt2pk
+	bUJPnN4P7VwCLr5QYJzJZfIgF5KBS6eYvBikbuMKRv6KJXQyb+NtUgdQo58m8IHtxz8uikUo/YQGf
+	3L9G8ElL/+CMB9httCVHCSbvic6yV/f8pbx0uiV2qWVStYUN+WggP8Xyr/v9gJu1zV2wUrWfPZW/Y
+	Qf1yDN3Chg5ffnIIgZkGu5Y1VPztHIUZjq7ds1iBS6YI8GgismW/NGVOWWRxjSQpd2Hi/qBj6pBHP
+	tqbioHiS7otRaL4/wt4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9pU-0000000Gbfj-2HFe;
+	id 1xe9pU-0000000Gbg4-3SGg;
 	Thu, 17 Dec 2026 11:39:24 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9pK-0000000Gba0-3G63
+	id 1xe9pO-0000000Gbbz-3oTo
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 11:39:16 +0000
+	Thu, 17 Dec 2026 11:39:20 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 85C891A25;
-	Thu, 17 Dec 2026 03:39:10 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB4ED1AC1;
+	Thu, 17 Dec 2026 03:39:15 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D2C863F86F;
-	Thu, 17 Dec 2026 03:39:11 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 124D73F86F;
+	Thu, 17 Dec 2026 03:39:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797507553; bh=EQJ2f4ZmnCGKIsQ/oKKxbnZOc1VlFZfd1taWuIEAaLA=;
+	t=1797507558; bh=kUsTkuTxfK9j6EDz9IBuY02w1geLlmV09EcwrpQkLxw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=mYlJkuhZzsYgeLRAX4MaQillu9tilWT2zNFwzm0aaye7GltlR5/GefwgY9POESDll
-	 QJLNr7Jj6P+Gp9mj/rXn4TytUEVqMaAZGCA+vvt7Zriv6mfgNJQZ9b0zh1EzqhP1NW
-	 X+MNcRpiewzkX2BAhMOmUu9rucYe+CQvv42TQECc=
+	b=AjBzIp4h7+YvX1d8SAlZSvd75bXM5+j/D7KPEz9l8eAgmJ5xV71KMgyXF98eM0JFZ
+	 odOIWQJmY2oVepFp7UN5MiK/tJETAoIl/0rzhp+6Mmgw2Q2rUDua6yO1fkvIPwO0cZ
+	 FlVIgDRtBWN+OMomkguXvQWykoXpr7v/v2grFmb8=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Thu, 17 Dec 2026 11:38:29 +0000
-Subject: [PATCH 02/10] KVM: arm64: gic-v5: Derive IRS PA range from KVM's
- address limit
+Date: Thu, 17 Dec 2026 11:38:32 +0000
+Subject: [PATCH 05/10] KVM: arm64: gic-v5: Simplify validation of the guest
+ IST format
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-kvm-vgicv5-fixes-v1-2-4e187e919e8f@arm.com>
+Message-Id: <20261217-kvm-vgicv5-fixes-v1-5-4e187e919e8f@arm.com>
 References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 In-Reply-To: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
@@ -60,8 +60,9 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
  Sascha Bischoff <sascha.bischoff@arm.com>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_033915_032859_BFA4CDDF 
-X-CRM114-Status: GOOD (  11.21  )
+X-CRM114-CacheID: sfid-20261217_033919_021398_01FCA553 
+X-CRM114-Status: UNSURE (   8.85  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,62 +82,59 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We initialise IRS_IDR0.PA_RANGE from the sanitised CPU PARange. KVM's
-stage-2 address limit can be lower, for example when the host supports
-a wider range than KVM can use with its page size. The virtual IRS can
-therefore advertise an address range KVM cannot support. Userspace can
-also restore a value above that limit.
+The virtual IRS advertises linear ISTs without metadata. Userspace
+restore also rejects IDR2 values that advertise two levels or
+metadata.
 
-Use vgic_v5_get_pa_range() for the reset value and reject userspace
-writes with a larger PA_RANGE. Both paths then use the same limit,
-based on the address width KVM can actually support.
+Check that IST_CFGR selects a linear table with 4-byte entries.
+Keep checking the LPI ID width against the limits advertised in
+IDR2.
 
-On migration, the saved IRS_IDR0.PA_RANGE can exceed the destination's
-KVM limit, for example when the source supports a wider address range.
-Restoring such a value now fails with -EINVAL.
-
-Fixes: f116c96e451b6 ("KVM: arm64: gic-v5: Add GICv5 IRS IODEV and MMIO emulation")
-Suggested-by: Oliver Upton <oupton@kernel.org>
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-Link: https://lore.kernel.org/r/auu-lARR4dQk2D3g@kernel.org
 ---
- arch/arm64/kvm/vgic/vgic-irs-v5.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ arch/arm64/kvm/vgic/vgic-irs-v5.c | 26 ++++++--------------------
+ 1 file changed, 6 insertions(+), 20 deletions(-)
 
 diff --git a/arch/arm64/kvm/vgic/vgic-irs-v5.c b/arch/arm64/kvm/vgic/vgic-irs-v5.c
-index 7a615895d997d..5c4d0a630c44a 100644
+index 2fee7132f8a23..8860b9987c75e 100644
 --- a/arch/arm64/kvm/vgic/vgic-irs-v5.c
 +++ b/arch/arm64/kvm/vgic/vgic-irs-v5.c
-@@ -602,6 +602,10 @@ static int vgic_v5_mmio_uaccess_write_irs(struct kvm_vcpu *vcpu, gpa_t addr,
- 		    (val & GICV5_IRS_IDR0_SWE))
- 			return -EINVAL;
+@@ -334,29 +334,15 @@ static void vgic_v5_mmio_write_irs_spi(struct kvm_vcpu *vcpu, gpa_t addr,
  
-+		if (FIELD_GET(GICV5_IRS_IDR0_PA_RANGE, val) >
-+		    vgic_v5_get_pa_range(vcpu->kvm))
-+			return -EINVAL;
-+
- 		irs_data->idr0.domain = FIELD_GET(GICV5_IRS_IDR0_INT_DOM, val);
- 		irs_data->idr0.pa_range = FIELD_GET(GICV5_IRS_IDR0_PA_RANGE, val);
- 		irs_data->idr0.virt = !!(val & GICV5_IRS_IDR0_VIRT);
-@@ -993,7 +997,6 @@ int kvm_vgic_v5_irs_init(struct kvm *kvm, unsigned int nr_spis)
- 	struct vgic_v5_irs *irs = dist->vgic_v5_irs_data;
- 	struct kvm_vcpu *vcpu0 = kvm_get_vcpu(kvm, 0);
- 	size_t nr_spi_bits;
--	u64 mmfr0;
- 	int ret, i;
+ static bool vgic_v5_ist_cfgr_valid(struct vgic_v5_irs *irs)
+ {
+-	unsigned int expected_istsz;
++	unsigned int lpi_id_bits = irs->ist_cfgr.lpi_id_bits;
  
- 	/*
-@@ -1046,9 +1049,7 @@ int kvm_vgic_v5_irs_init(struct kvm *kvm, unsigned int nr_spis)
+-	if (irs->ist_cfgr.lpi_id_bits < irs->idr2.min_lpi_id_bits ||
+-	    irs->ist_cfgr.lpi_id_bits > irs->idr2.id_bits)
++	if (lpi_id_bits < irs->idr2.min_lpi_id_bits ||
++	    lpi_id_bits > irs->idr2.id_bits)
+ 		return false;
  
- 	irs->idr0.domain = GICV5_IRS_IDR0_INT_DOM_NON_SECURE;
+-	if (!irs->idr2.istmd)
+-		expected_istsz = GICV5_IRS_IST_CFGR_ISTSZ_4;
+-	else if (irs->ist_cfgr.lpi_id_bits >= irs->idr2.istmd_sz)
+-		expected_istsz = GICV5_IRS_IST_CFGR_ISTSZ_16;
+-	else
+-		expected_istsz = GICV5_IRS_IST_CFGR_ISTSZ_8;
+-
+-	if (irs->ist_cfgr.istsz != expected_istsz)
+-		return false;
+-
+-	if (irs->ist_cfgr.structure && !irs->idr2.ist_levels)
+-		return false;
+-
+-	if (!irs->ist_cfgr.structure)
+-		return true;
+-
+-	return irs->ist_cfgr.l2sz == irs->idr2.ist_l2sz;
++	/* IDR2 advertises only linear ISTs without metadata. */
++	return irs->ist_cfgr.istsz == GICV5_IRS_IST_CFGR_ISTSZ_4 &&
++	       !irs->ist_cfgr.structure;
+ }
  
--	mmfr0 = read_sanitised_ftr_reg(SYS_ID_AA64MMFR0_EL1);
--	irs->idr0.pa_range = cpuid_feature_extract_unsigned_field(mmfr0,
--								  ID_AA64MMFR0_EL1_PARANGE_SHIFT);
-+	irs->idr0.pa_range = vgic_v5_get_pa_range(kvm);
- 
- 	irs->idr0.virt = 0;
- 	irs->idr0.setlpi = 0;
+ static u64 vgic_v5_read_irs_ist_baser(struct vgic_v5_irs *irs)
 
 -- 
 2.34.1
