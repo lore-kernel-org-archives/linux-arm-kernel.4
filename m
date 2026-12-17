@@ -2,65 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611E7606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF03606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 22:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YMJ8teHe;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=A3jlRmKq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mkwGYpM5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4lrKpxw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Irc4u5I64bnhbq+e2BZRpBdWSWqrfg69Mq1DI5h5KMw=; b=YMJ8teHemVoZ+WIbcU4Oll9Emc
-	8l8FSRCUPdkNozzkkTHm5Jc/5TcyQr3AQ6LAiFSZzhmyz2L7w2IwEX/T8prUSv0k0xTM2uKl5dBhw
-	OJPOqr/vr+ANenpqLgb0vfeME9nyJ0okpQ0DvJsm93mn2DJQK37m8jyi3ekXRwgBZ/N5NwsuhisZk
-	wme3FRiPe8ZdQO0Iw/Jdr59PPS26OKGmwfbC8Gm2FwXFPmnwf1j4PkVjiBIF3Tru9trOlBMtpCpEN
-	xOnQf060P8Y4hukKttN19M6xupYBbYqSt/SX3Kzx8TGb9Lr2FeEBHUC4lgxKlsxOwwCNdiecidpZh
-	iFtYMmCw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=xN7ZSc/8Vruu7flrnzDLX4Ke/n+HGuwfGPllkvCbiuY=; b=mkwGYpM53vzDdu
+	ft46TF647iKZDNBc1miV95XgUk2h7Oj7mRgYYVt3bU4Nmv37DTmL+iOO8L71wMRSzmhX5cnt4qFQ0
+	i0Cmondqn/wX8HUBujTsQnyy0fhjUncQweV/sJs7UhKI5N7vd+k4eVfHOY2yKPm/EvOYE615OkdWc
+	ETgfsztMPf06gAzEIWcViPmLf1KRkSN5Uj4Yqk5Md+oaLX6j5Eo7uSrHEPK/p+UyFMUNXHmwgTn6w
+	A2opfIe2Y+OA7mb8lLAt9gLHjZPZHgSEzdTXN9RWSTy1dv14jvzVTR4wJMq2bfxVC5NZws12gY1/8
+	jlHF9GBoLkQ/hfq7uaSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJOC-00000000TwL-1iCE;
-	Thu, 17 Dec 2026 21:51:52 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xeJWE-00000000UxU-30MU;
+	Thu, 17 Dec 2026 22:00:10 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJO9-00000000Tvv-1zTw;
-	Thu, 17 Dec 2026 21:51:50 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=Irc4u5I64bnhbq+e2BZRpBdWSWqrfg69Mq1DI5h5KMw=; b=A3jlRmKq78VYtVXoYOpuAosmR7
-	0dWPDcTjPM2WTDPeSQp2zGrH6i4NJDC1OH4oLgZ21IwMs7ZzgYOUQecNpo1LU2krKqPTeeCFjKNbl
-	wpCPSEvNUTPCrwPoVcA8pfMKww2BVmI4J2OO/eSBxpDZXXf+MF9KrB5iKZzyHM90Jo+YaN2CG3b3j
-	IvVzFRT44NMQ1TZmqcipjJ1lA45xL45r4bbFXfbfPkrJ8VUYifEbXcu65ZzMPYqGZb1JCqre8glYL
-	DjVXpHVduK8+Vv39SFyplri1HFyxl3dtJ7lPrXfOkR8N6I3L6ERnUTM/HckBbnGcmsKOIiAU3LVev
-	lHLBokPw==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Freimut Diener <f.diener@pengutronix.de>, wens@kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>
-Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
-Date: Thu, 17 Dec 2026 22:51:40 +0100
-Message-ID: <iCFGN2_mQBaEzxSldAuyBg@sntech.de>
-In-Reply-To: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
-References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
- <877bh8t9qe.fsf@pengutronix.de>
- <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
+	id 1xeJWC-00000000UxO-2wCZ
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 22:00:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 238D042A5D;
+	Thu, 17 Dec 2026 22:00:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029F11F000DA;
+	Thu, 17 Dec 2026 22:00:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797544808;
+	bh=xN7ZSc/8Vruu7flrnzDLX4Ke/n+HGuwfGPllkvCbiuY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=L4lrKpxw8L0DFxOvCiRKoSLlLygkHbYQ0wIw/dPaB+GLid/PG6TyNhz3dw1tEzZfl
+	 SFzwN6pA2n6RDVjIJreuqJI8zeCaBuGHHETYoguyrihZkfKktrDPLQdMatSGoqtKOb
+	 gu4TaMC3iliD67ZQTzKvjNtZ4sA233gUckK6PNPDfTZDcjz1Vpj+G5GkjKoo45h4cT
+	 JfSuD/fzK3tS1fUJAEwLUwE1pXXo/r9LrpMioovB493+ucuDCUR8JGT6rwAkD7L/RI
+	 stzu+kGECDz4ZX3p9sEzP6qYHlMYlmlYRmi7am2s4CAH3NH59754viQYj/gK6HD/my
+	 GLINaOgsEP1wA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9EE8380823D;
+	Thu, 17 Dec 2026 22:00:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_135149_633819_9344D285 
-X-CRM114-Status: GOOD (  24.25  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v8 0/2] net: stmmac: add SL2610 ethernet support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179754480648.737902.5864702009285769277.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 22:00:06 +0000
+References: <20261215130541.17085-1-jszhang@kernel.org>
+In-Reply-To: <20261215130541.17085-1-jszhang@kernel.org>
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ richard.genoud@bootlin.com
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,60 +75,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Donnerstag, 17. Dezember 2026, 13:32:44 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Chen-Yu Tsai:
-> On Thu, Dec 17, 2026 at 7:41=E2=80=AFPM Freimut Diener <f.diener@pengutro=
-nix.de> wrote:
-> >
-> > On Mi, Dez 16, 2026 at 04:19:10 +0800, Chen-Yu Tsai wrote:
-> > > On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@peng=
-utronix.de> wrote:
-> > >>
-> > >> Would it make sense to demote the console message to info level while
-> > >> retaining the warning for DMA channel acquisition failures?
-> > >>
-> > >> [...]
-> > >
-> > > I would go further and also demote the DMA channel failure message to
-> > > info level. There are platforms with dw-abp-uart that should have DMA
-> > > but don't have it wired up due to reasons (*cough* RK3399). It doesn't
-> > > impact actual usage so it shouldn't alarm the user.
-> >
-> > Regarding the second warning, if the RK3399 example refers to the
-> > PL330 limitations discussed in 2021 [1], I wonder whether a change
-> > along the lines of my 8250_dw patch could address this case as well.
->=20
-> It is, but I think ordering is the issue. If the UARTs came up and
-> hogged all the DMA channels, then the sound driver wouldn't probe.
->=20
-> > With a firmware-independent way to check for named DMA mappings via
-> > a DMAengine API extension, as discussed with Andy [2], we could avoid
-> > the warning on systems without DMA mappings while retaining it for
-> > failures to acquire described channels.
->=20
-> (CC-ing DMA engine folks)
->=20
-> Seems like a good idea to me. For many peripherals DMA helps lower CPU
-> usage, but is otherwise not critical. UART, I2C, SPI are among these.
-> On the other hand sound drivers almost must have DMA to be practical.
+Hello:
 
-the pl080 (and the now removed) s3c2443 dma driver can/could multiplex
-its dma channels i.e. just give a dma-request a free one.
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-This topic of not enough dma channels came up multiple times in the
-past already, and I remember someone saying that nobody so far needed
-that multiplexing on the pl330, so it wasn't implemented there.
-See the comment at the top of amba-pl08x.c
+On Tue, 15 Dec 2026 21:05:39 +0800 you wrote:
+> This series add Synaptics SL2610 ethernet support.
+> 
+> A consolidated MAINTAINERS update will follow once the subsystem series
+> have merged, avoiding overlapping changes to the Synaptics entry.
+> 
+> since v7:
+>   - update the description to address the latest netdev-bot+sashiko
+>     issues.
+> 
+> [...]
 
+Here is the summary with links:
+  - [net-next,v8,1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+    https://git.kernel.org/netdev/net-next/c/d01dbe76fed3
+  - [net-next,v8,2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
+    https://git.kernel.org/netdev/net-next/c/74620ee31890
 
-Heiko
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
 
