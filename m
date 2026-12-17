@@ -2,50 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5004E606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D6D606A329
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QuinSTYJ;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=dD+U8wQw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yZ0W+a7s;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=bhR3ucb9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Gyzeo1uGL1rouBL5M+7ZvpcYor60dGyV3JLLDPsTZZM=; b=QuinSTYJnRkuOx
-	6O18h/CvapPHfkA9CLZBo5y53lnkJngEuzDn2+4PUvQCtNTD4zSAHt+XjDV/yZRM8EGP2bIYGlKA3
-	4SkhhzwZwGzdy10eRrptNJhS0VVgecL9L1KuInNL6NnbqLm6jWB/TxHvg0nq7Hw5tXXlX4CHZD01A
-	ZoC0BPbsPXlCXOwA4vAnPlQpnkgYvVLWaMBeSXgEv33KAczJo5iBantgZzF3XSlldK0lC8fVLbGPj
-	4MYEYt4X8/nPkqr/mONG/kVCYuar5ba9RTHDm659Ygfp21vYGlbl+5zzHr47dqYrPeNL71RYryUST
-	85c0myc04U3Z4yOTiqRw==;
+	List-Owner; bh=/RYZLUaS56/NAellsfCERec92g/aLOBA5TsAtIJ+Poc=; b=yZ0W+a7sERl2FQ
+	02JIAxgkNPo8ZAXp9uP7z7opgmd6fpwxrlWLgqUAtULOGACk6uTGAo6uVIRtDNGaVBRAXlo51qOk7
+	d9NOo+OAjkHQMSiO6WSv/wu7kpIuYNO7Pe7hTO4w7iYxe8VWicPIeJmeoUpMsHgfxwSQ+tZWl6g+u
+	S1mOUZhbJTUwiReDJvWor636iEo3itP9sxuyX/Vxso3BdhC2WvjcJEqa0TVSshfsKD3GS2PPu0m2L
+	P2NoZRQZrjIto5sWz5CuJLnnlp6YJ/VtVQpH5wsWPdhe/LKVyhxxbIOBC6xBAijcmQ0u6hrGlf//h
+	EgyUaM7IxvYbm2xBYZoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJES-00000000RcA-1YUo;
-	Thu, 17 Dec 2026 21:41:48 +0000
+	id 1xeJET-00000000RdR-03cp;
+	Thu, 17 Dec 2026 21:41:49 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJEO-00000000Ra3-3z5H;
-	Thu, 17 Dec 2026 21:41:46 +0000
+	id 1xeJEP-00000000Ra6-3jDT;
+	Thu, 17 Dec 2026 21:41:47 +0000
 Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 446DBC59;
-	Thu, 17 Dec 2026 22:38:50 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id DD3BC1716;
+	Thu, 17 Dec 2026 22:38:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797543530;
-	bh=lE9L83Sv/V/wUxv9aKENWrjC2qw4eWbedo8cB+60MaQ=;
+	s=mail; t=1797543532;
+	bh=63/4yS4PY5c7NTt9sWRHuP1iZN3hmIz1RZjwQKEMH9w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=dD+U8wQwHZFV17d0uq4tKk0+V29BjTG7F1hwexc2vdNUb/TMOPl+4GatyoCNIOq/c
-	 yrVjUbWcWO1GYJnTW19ge1D67zTWgjbmIexF89BlPSeMVZ19mPfJ7xhDwiLxxEu7Bg
-	 dB0u/D0ZR7Az4q52xZC+Z8vxqSjzf885ja6/wK2Q=
+	b=bhR3ucb9/3zmUsodbxm7IubZyCvR9vYhHfj9sbkEqinGSafzeKz6VEBaxgqNLbCDs
+	 XCKWhAHhzEM+9jQrvXrIOg46Yh//fdYZgSLHIRbz0LPujUgRCogsLWUVwrMIr/MLF5
+	 sb5AYADqjj3cmqv1f8ucrj2BEiwd36NE6lMkyCp8=
 From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Thu, 17 Dec 2026 21:41:25 +0000
-Subject: [PATCH v2 01/16] media: videobuf2: Set start_streaming_called
- after it's called
+Date: Thu, 17 Dec 2026 21:41:28 +0000
+Subject: [PATCH v2 04/16] media: rkisp1: Drop an unnecessary variable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-rkisp1-suspend-and-resume-v2-1-bcabd822c335@ideasonboard.com>
+Message-Id: <20261217-rkisp1-suspend-and-resume-v2-4-bcabd822c335@ideasonboard.com>
 References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 To: Tomasz Figa <tfiga@chromium.org>, 
@@ -59,26 +58,26 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, 
  Daniel Scally <dan.scally@ideasonboard.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1548;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1827;
  i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=lE9L83Sv/V/wUxv9aKENWrjC2qw4eWbedo8cB+60MaQ=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcPPlZEGm6PcVlkmgGGCObvN5nDPfDCZzx9M
- 5mGz5ITq52JAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXDwAKCRDISVd6bEV1
- MlYEEACbLWb0cKWpaTulKoHGUp4DMms3/IlKEDe2y37XXsjst21Rfxnmb2o0IByabIACjIZAviY
- 1v6zH6EU32nOuSu7ANxAyr05Qmci/HTmSBwyyLy1gi4O+/DOwJMj66DErkoR/j8PVGeGcwEo22Z
- PBauOqCUblm9XmAyvvBS3VZ/kPBBJLko05OoZdfCzqAFHxIqik55L3mDcUyy7FnlFFJpaBcaY1L
- SfXg6NQweyJJH9w7NnPGbAf8FpHO0NVByijO6q9dFCaE0w77BYCixB2okZEDix34Zl/VYdhxSwy
- HgCowvWEK8lBmSBWcAw1QqaNAtWSV8QXDel6Ar7/G/HWBm8eoHlPMIhas2ni3QE/m+jON0iKw9J
- ErfCpxLqDxmd2lfvc5Aym58iEZfi/arU9SAaIMT4vOstQ4DkTma2iqX2VyXp/xiDWE+AyylV6nb
- 4Mi/ZrA9usOSivlAul1OPOwb9ggenH1eKvLfsrcKKV5F/5H9eHNgGqjGm8JB1q2UiL7gaLqbyLX
- B3yW5jcUddkvUCnGLstorkHChHYtV9OWbWbcvaCEq7aLDfvtsHtIWMon8njkQD7ECc1b4YNBIW7
- 2N8hGrJ8V/FZ0m5OUjIUEAEyjikNj8oQlqJ9dCJU3nny0Xl+xCH1nLqYlBAus5ecUocWID0/NG1
- eTa5UwOS9VmznIQ==
+ bh=63/4yS4PY5c7NTt9sWRHuP1iZN3hmIz1RZjwQKEMH9w=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcQ0Uvle3pmx6de7M9zF3tZpstMJoQYr7cmo
+ 53Yb4wNAMKJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEAAKCRDISVd6bEV1
+ MvPlD/4yZuZl+5NSMhD5gP84ZQk4R080m/ypIMvQH+ojfSXaABw9btCMXWMwyP7VK0LzSPeGeio
+ PUD0kptKXUKI6h8imrYdqjIcoaw3l5kb1rbILffKFMFxRYNOJ/MKRumaDsGOt3nyvViUT+WKobE
+ 6SbhFNoRnM0GdTiZZZJYwX5jnQSVWyE1S4UUVVIyK4vhv36B8yGq3DuH6pb7QBolQXo6FCsqEEq
+ 0W1JjyoV4UC/qsN6NPnWjmpQZD6VrXeiuvwwQ04rFSOW0rwbavB09kVzQcnjjPazxbyRUFfsL89
+ zUg0AVWOVXfaQ/HnpucVV+YjLgqP+U8NVaioej1upVwVkecU710zmWAglspy0S6L34+8mUt6oR3
+ 9uWSdI3urhCisSSHT3t1bm425Mt38iTbvJj46Xk+EkJAj8r0V1yqrxENlVaqFRp96dEC/tG7OLx
+ OyV/k+evtS4QK5woL9cYgOoaOiqY+QA81osYag9ATjMnm1IEcjBKPBJLrcbtjqW6YgbdfJdewVN
+ DWZKHNGUTFaa3PR+GQ5/SqCxWLixaOQprLewCTyWU3c92x/dbnsu+r+eXMFbz+MhcXiw4Ka3qTB
+ 7cQHomJoYz6EqigM7oMjdQRtoqVXpmiYbt0kLPJuTFI/c/HAC3CYRMFLjQ4iz+4a1D2SZ/GKUEZ
+ uIlA5u4uhlOkrFg==
 X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
  fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_134145_146312_73D9C870 
-X-CRM114-Status: GOOD (  13.83  )
+X-CRM114-CacheID: sfid-20261217_134146_098455_98759F97 
+X-CRM114-Status: GOOD (  12.01  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,17 +97,9 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently videobuf2 sets start_streaming_called immediately before it
-actually calls that operation in the queue's driver. We want to be
-able to check in a runtime_resume callback whether a queue is already
-streaming or not, but most .start_streaming() operations will call
-pm_runtime_resume() themselves to guarantee that the hardware is
-active. Setting start_streaming_called before it is actually called
-therefore means we can't use vb2_start_streaming_called() to make
-that check.
-
-Instead, set start_streaming_called = 1 after actually calling the
-operation, and only if it's successful.
+The source_pad variable in rkisp1_subdev_notifier_bound() is not
+needed, and dropping it will make an upcoming change involving error
+handling in this function more simple; drop it.
 
 Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 ---
@@ -116,28 +107,43 @@ Changes in v2:
 
 	- None
 ---
- drivers/media/common/videobuf2/videobuf2-core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index b0a6084f175733ddd0d8d399538f949266c8966d..cb4b5e818553a8007d000147843778e72d3753e7 100644
---- a/drivers/media/common/videobuf2/videobuf2-core.c
-+++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -1779,11 +1779,12 @@ static int vb2_start_streaming(struct vb2_queue *q)
- 		__enqueue_in_driver(vb);
+diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
+index e619a949dbc973e61014b26066d74f02b1c90010..e31be143d6db5397c2b19dd8a91f409b0c3ed531 100644
+--- a/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
++++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
+@@ -132,23 +132,22 @@ static int rkisp1_subdev_notifier_bound(struct v4l2_async_notifier *notifier,
+ 		container_of(notifier, struct rkisp1_device, notifier);
+ 	struct rkisp1_sensor_async *s_asd =
+ 		container_of(asc, struct rkisp1_sensor_async, asd);
+-	int source_pad;
+ 	int ret;
  
- 	/* Tell the driver to start streaming */
--	q->start_streaming_called = 1;
- 	ret = call_qop(q, start_streaming, q,
- 		       atomic_read(&q->owned_by_drv_count));
--	if (!ret)
-+	if (!ret) {
-+		q->start_streaming_called = 1;
- 		return 0;
-+	}
+ 	s_asd->sd = sd;
  
- 	q->start_streaming_called = 0;
+-	source_pad = media_entity_get_fwnode_pad(&sd->entity, s_asd->source_ep,
+-						 MEDIA_PAD_FL_SOURCE);
+-	if (source_pad < 0) {
++	ret = media_entity_get_fwnode_pad(&sd->entity, s_asd->source_ep,
++					  MEDIA_PAD_FL_SOURCE);
++	if (ret < 0) {
+ 		dev_err(rkisp1->dev, "failed to find source pad for %s\n",
+ 			sd->name);
+-		return source_pad;
++		return ret;
+ 	}
  
+ 	if (s_asd->port == 0)
+-		return rkisp1_csi_link_sensor(rkisp1, sd, s_asd, source_pad);
++		return rkisp1_csi_link_sensor(rkisp1, sd, s_asd, ret);
+ 
+-	ret = media_create_pad_link(&sd->entity, source_pad,
++	ret = media_create_pad_link(&sd->entity, ret,
+ 				    &rkisp1->isp.sd.entity,
+ 				    RKISP1_ISP_PAD_SINK_VIDEO,
+ 				    !s_asd->index ? MEDIA_LNK_FL_ENABLED : 0);
 
 -- 
 2.43.0
