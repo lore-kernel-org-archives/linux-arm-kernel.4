@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5AE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37325606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ijkDryFy;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LcL8kcj5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kROcCddw;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JOKj/RSM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=67MQNLiWp4KvcyW6bkvAH83JSChJkQDbTW87uolc65Q=; b=ijkDryFyUTXHoQ
-	BavzkRlX+bz+qK3wSNJyQL6WKxj8ymTuRqWXtYYj02Kphy125FbJeR4H1CKQKK4AkWowjxpiLWEMw
-	xFVyOCz02zNoVyGLQZlsVChY7eQRNs0PKmVhOQdBAaX2rVZY8sYZdkT9b88THwUKqe+yAFNdH7ARN
-	pQolby1ukAFy9KFJC2fupSwJ90eRZDmcSKBenCxSAvYEjS69++KTp8bWfqcv6Puc8+cKbQ/atnPhT
-	xm5YIT/KSR8oyyamGNE0AtfnvjRoTphBvB7YsFTUKBryAdYJ48vxBc5Uc3pCLLa7SRCUeOE9AjSz8
-	4pSEPiS5FE0x7d64fRaw==;
+	List-Owner; bh=bDspQhWrhtogIXT/7vXO50IKZQDM3VOgLUaP7Egnf0U=; b=kROcCddwanT6k/
+	3e5NW6Bo78C/GZ4zgRKGXW6+YNxkBLg2HAid+qKCpgPzY5ov47Kv9pliDWeR5mnMqeLv8A/soavGx
+	+CMIFNuDvKmfRBOw+w3bVr5reWutrp74PiaepHuMQrlMXoJvg2gzSnW3d/YDLu+nkhWPct+9PXple
+	sJJnPP0/tlbK30YM9Ns5ZMnoLjmCDUnRlpIbDQdDRTbGn1tslKqf9LooFHf3D9utiQVIrlO7whfqz
+	Kt3yQsbE6uks/oNPOBzf+Ww7gaCu8N0a9AYt7nAr7p39b8Me7/SbG9wh5sv6IikwlcdY/sRiVPMyl
+	xIC5t9KfWrfa5JCPOJcw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAwr-0000000GlZV-1may;
+	id 1xeAwr-0000000Gla1-3LTl;
 	Thu, 17 Dec 2026 12:51:05 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAwj-0000000GlUs-2lBO
+	id 1xeAwm-0000000GlWU-2ITj
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 12:51:00 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso6576975e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 04:50:56 -0800 (PST)
+	Thu, 17 Dec 2026 12:51:01 +0000
+Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso740608f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 04:51:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797511855; x=1798116655; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797511859; x=1798116659; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=67MQNLiWp4KvcyW6bkvAH83JSChJkQDbTW87uolc65Q=;
-        b=LcL8kcj5n6+fuQRPk43l8hSSYLXUXzkLzgrmBt49hNTsgcQBtR1wkReNtBxtCgrQrx
-         wjMWj8XIKOk4ewrebxruG7LiaitVl7g+5DdK+9hoRLl+Vb2PzWYn92IlTLegQA9Qr2wq
-         MKnGMWE8fMWGo15ip0V+qOJkc6o7DAKsKZDNiVdmjl3LksLM0j8Y7qrX1MkNwQj9u1Qf
-         DKPhKe92JaceJ1URT2dwvU8myb0HfV+zUICQI36aaQKUYlsUO6e7RRYtsb9p6N7I3iEF
-         52dulKois+7/g/oLlayRIOCgnh7c6lFNcutO0iQoJLDFTQD0ABVtwdW9hC3UUZl37MBD
-         9z2w==
+        bh=bDspQhWrhtogIXT/7vXO50IKZQDM3VOgLUaP7Egnf0U=;
+        b=JOKj/RSMYk09jHmiMXOlfKu9inXfrxUvpjqiuMlf5gYEe6jvDHLAK0J4hwPltXQ2wj
+         JNJiyMP2fQqzoWYTMQ7G7lbBore/PiVYjsk3UL+qJNJlBsuyqYDtLMhDATS9FtfBJdX3
+         yzUpPGHlNyQ27BHQQoEYdq18oyJo4rW1jM11Oee9uMWomPDx8Nq9bLeYzt+2EJ5jNbRj
+         mYZ7JCyR4Qppubu4z8GUUpEh6Jk6e8hZXGPFZRC0uRzC74CGISdrfKiobrvzbnRYllzE
+         JWjA9ruWLGjodlq+uAantN/5bep2S1ylgafL6MU1Jhg6jlpyMzJVrSIPX9kk/oZe4Naw
+         zmLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797511855; x=1798116655;
+        d=1e100.net; s=20260707; t=1797511859; x=1798116659;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=67MQNLiWp4KvcyW6bkvAH83JSChJkQDbTW87uolc65Q=;
-        b=E/s/lPdQBpJVfptXyxXGKm3d/gpgE/W6XdZcsheUD13x6FvsqVz67/yrBRpQT9wgiv
-         cFKwIXSa5vWmCu2YfHBP+k9tmaNzkT/Zqlt8xrxsnf3Vb8orcrIKRkqxZNE5TU29upgX
-         5SYD49Hokovlw7zk63eyNXapxr051epjXfedb7qDxjdhZGXDKN5Cir6WgSgudTAMtDeh
-         r9r3Q+u817a4KzrhVUN7S/hpJFc2tG5NZOYQFoHvcMYhOwVxrnoYm2iQ094ViM305yUW
-         vyY8umwVqANst0YBpdty0VwhqHH1FfVFkAcy/nLu/E8H/DFO/wz84fsK6XWvvPD3pm+v
-         PCkw==
-X-Forwarded-Encrypted: i=1; AL+hErH5lOtjKjmSjC5tVdBDdPFS3zyDpTAP4PO/G64sF65dAaZl6pLjKtvt/xIfyN5F9Z6YCf9YUK3zrT9/3gJ0ux5V@lists.infradead.org
-X-Gm-Message-State: AB4q+uGUDCgQSo1RuzxcCM92XeGcB71jW9Iz+X+fUon9b5kVe0OgPW4B
-	yLrHZV2YNFI4LLf2XGuokojCRv/u4OeJ/EA9PKg3a/mDfD3SiDRG4DyO
-X-Gm-Gg: AZFdTZejDB3TfgW2cnAmQWLHIUjy8DlFiT376G+Y4IUlwzhL1FNbaWSQjuLBj7+Lnm8
-	x+raQl72zRFQWrDT26nCeZn3fTUEUQbK6Zqczf7y0TeZP159SUUEHm7LkY21f8N9CahlzQYu+RH
-	hQAz08afdgO5sjA9lcnSChcXYQXAPn/9HhHJGT5GQFF+BGbU50fofivv7wu4dv7SLwRz7SHSn05
-	dorT6kO76UX7+uLu/8a+WFCM6O6zQ8YSEe0LyUf1CFDNWthpMX32QhO6o7RB/u2OgVZptFFagPS
-	2riBwx05+0aWB4qqCEnfC57ibTwDmWyqgYpa2F/u+Ou0G8Vxs0Dv+423clu3niP3AtRAOu043Gy
-	2cGLf4enfkWU7IMzP9/B3VJj95WobjkoFEq/M3hLLWZwuxSSoa0ou+0scEdJGRuHa6oOR0BpoII
-	5+2BjHDZd6f2OhnAR4UFiX4mlVsvOFcZiwsYmpZ6HZ5ZvaGAw3tU2i4lrwwNqrlo1oGvNoXN0JN
-	yQ7JtM1ZYBilNfAAn5mhen8jG2Ie+h6MeiMGbeX0kKiWI3PyA5ilUrdBHbjbzWsdnBCOMU8mRR3
-	bU7NBu3AoL8uKE31isa6HHHGCZSWp2EVwzMUMvhb1c87bSQeZo9202nfzsaeh6SwnzNRpwYsGKH
-	BFl1D2/uFVVgqjSLrEKC5E2gLWlunEztDNbUO0/usYvalqdX05cPwZG0hzDq35SAknHhmmIf53U
-	f2Kbnr+nLoyvIIfefp0WjLQ0z53b07G+7i
-X-Received: by 2002:a05:600c:3509:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bd9e0cea12mr32785465e9.20.1797511855380;
-        Thu, 17 Dec 2026 04:50:55 -0800 (PST)
+        bh=bDspQhWrhtogIXT/7vXO50IKZQDM3VOgLUaP7Egnf0U=;
+        b=HlID78f3NDuudTGBHd4uCWnu6s/Jy3u0K7FzluM6D1HYEL601LKOOzFY28O3yvj84r
+         56gBcvN/owZcFIE8lu3JoPcamhe0q0B87kccTS9pqlGlFIzdakzdrLrvmFxtmbMjwzan
+         Zka0W8w2kzgK1Yl2MDlQZ/yxRLI8ls0YEsyr9SiOEkCD8KqBL2e+ud9w+XlGGNGtxRQJ
+         dvssUDNXOABTedWqNNrp24zqy6zzXOrMgMkmdXA3RbpWXoJe6qXQ0qes5PZord1Ge3Fj
+         LiqdYFpl7JO27yr9NshXCQmXlJH/52cZKOnYeP37qBm4sUebIedqY1ACNN/1qT/NkEMA
+         eB/w==
+X-Forwarded-Encrypted: i=1; AL+hErFsEByRytXmKf2/ABz/VsOVF/Fum0EvBsDBrbNdCMCXVHIoR0EC9i+D10zd+blExM2gFoVGwOc1E3mzKAanBi0X@lists.infradead.org
+X-Gm-Message-State: AB4q+uGW/EIZ0oK4MjI9cYyDjEQFhpR9otz969D983kDw96u8vPAC2Mb
+	RAmxcWBW7UEDp72ZlvMXvK5yGFHNmTjJCiqv9aiPu934J4JKk2Pxcydz
+X-Gm-Gg: AZFdTZcyZu21wdOv4XLehBIcim/dgoG5iBMHjB/ntUXDsSIR0ZhcPYkfEB3gtH9FBm1
+	zSDA4rO5rDpGhFP6teu2wFZzTLNyEm0QufluxGUNeGojIiZxbdwjSMkUIk4taWiXMAMVtDQXMOG
+	dA/6/PDHr3b0ZxkjE7SatrEGWdUC0eZ6m9sB2+hQAqHDKWztE/+panX8cOKtOTmyinIJRCJXEva
+	bq9HsPAGo9PdgWILAv4SMIan0x8jxNN4P9pIi8RRWPnVmKOOm72wXqqORtdoMPcBYXZ/YNKkwqd
+	cJHQfzGoXDbfNYPjku0ZPY1f3RCOMZBfYR6YYXbeh3J1HIEZGePJ8yHQAYPsnpmRSZ8XeXlTSfc
+	5CwgZ5IqmJ1VwNuRSp+/qpWEShTki3Z3H2IZldFdor7Boa0akJj7PWDA2m5DYifc5G4jPccDpby
+	71mN907qKoYBozSfLeI27/f0HrLEV3CCeGAnHFrvbx4who3o0bfRXt5a3JbKA0ZkE5Ql19qNMlO
+	Pqh7VdPiMUUgMCohdtSQBev7jEtpo6rLqVhmyclJkt9bP/rwTE9aOsPZKtiZy7AA5DjkDmk/Rlf
+	YOHawMxkuy8DJ425A/iurN+/U1hP3n514mYpcnrVs+YsQQg8tIsLDPpk/rx/ojehYvJMg6R3xHo
+	jTq3QBnAAZI8PS7NXS3KoNERu+1k4CbSjSYDFVEyZ7+bCEkcviRA+N4JVIxuoyfu9JzUzprl2gE
+	nncePQ6kVDjlo=
+X-Received: by 2002:a5d:5e8f:0:b0:4d0:3569:6982 with SMTP id ffacd0b85a97d-4eb84e00294mr6915678f8f.21.1797511858738;
+        Thu, 17 Dec 2026 04:50:58 -0800 (PST)
 Received: from bojack.localdomain ([187.13.215.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.50.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.50.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:50:54 -0800 (PST)
+        Thu, 17 Dec 2026 04:50:58 -0800 (PST)
 From: Stefano Radaelli <stefano.radaelli21@gmail.com>
 X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
 To: Frank Li <Frank.Li@nxp.com>,
@@ -102,11 +102,10 @@ Cc: pierluigi.p@variscite.com,
 	Marek Vasut <marex@nabladev.com>,
 	Qiu Guochang <guochang.qiu@cn.bosch.com>,
 	Shawn Guo <shawnguo@kernel.org>,
-	Antonin Godard <antonin.godard@bootlin.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v7 02/19] dt-bindings: arm: fsl: Add Variscite i.MX6ULL board variants
-Date: Thu, 17 Dec 2026 13:49:58 +0100
-Message-ID: <4915ef0e2d4ab47ab68563481013fa99e3549d51.1797508448.git.stefano.r@variscite.com>
+	Antonin Godard <antonin.godard@bootlin.com>
+Subject: [PATCH v7 04/19] ARM: dts: imx6ull: Fix SNVS pin muxing on VAR-SOM-6UL
+Date: Thu, 17 Dec 2026 13:50:00 +0100
+Message-ID: <36c75e3a2f7755b8a16fc434dce798695bde0c75.1797508448.git.stefano.r@variscite.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
@@ -114,9 +113,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_045057_741518_0FC00897 
-X-CRM114-Status: GOOD (  10.14  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261217_045100_639259_A76B370F 
+X-CRM114-Status: GOOD (  12.66  )
+X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -127,94 +126,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Stefano Radaelli <stefano.r@variscite.com>
 
-Document new VAR-SOM-6UL configurations on the already supported
-Concerto carrier while retaining its legacy compatible. Add
-VAR-SOM-6UL variants on Symphony and DART-6UL variants on
-VAR-6ULCustomBoard.
+The TAMPER pad offsets on i.MX6ULL are relative to the SNVS IOMUX
+controller. Using them under the main IOMUX controller writes to
+unrelated registers and leaves the TAMPER pads unconfigured.
 
-The new compatibles identify the SoM storage, wireless and audio
-options followed by the carrier, module and SoC compatibles.
+Move the Broadcom Wi-Fi and Bluetooth control pins and the ENET1
+PHY reset pin to the SNVS controller.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Fixes: 235c070343eb ("ARM: dts: imx6ul-var-som: add proper Wifi and Bluetooth support")
+Fixes: 38296261b071 ("ARM: dts: imx6ul-var-som: add support for EC configuration option (ENET1)")
 Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
 ---
 v6->v7:
- - No changes.
+ - Split the SNVS pin muxing fix out of the i.MX6ULL module changes.
 
 v4->v5:
- - Collect Krzysztof Kozlowski's Reviewed-by; no binding changes.
+ - Use iomuxc_snvs for the i.MX6ULL TAMPER pads.
 
-v3->v4:
- - Split the board binding by SoC, extend the existing VAR-SOM-6UL
-   entry with new Concerto and Symphony variants, and add DART-6UL.
- - Drop the redundant -board suffix from the new carrier compatibles
-   and use sorted items/enum lists.
+ arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- .../devicetree/bindings/arm/fsl.yaml          | 39 ++++++++++++++++++-
- 1 file changed, 38 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
-index 5ffda38d7dee..6f3188726c68 100644
---- a/Documentation/devicetree/bindings/arm/fsl.yaml
-+++ b/Documentation/devicetree/bindings/arm/fsl.yaml
-@@ -837,9 +837,46 @@ properties:
-           - const: phytec,imx6ull-pcl063        # PHYTEC phyCORE-i.MX 6ULL
-           - const: fsl,imx6ull
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
+index f120b1dca75c..7049ac0283bd 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
+@@ -14,7 +14,7 @@ / {
+ 	compatible = "variscite,var-som-imx6ull", "fsl,imx6ull";
+ };
  
-+      - description: i.MX6ULL Variscite DART-6UL board variants
-+        items:
-+          - enum:
-+              - variscite,dart-6ul-imx6ull-emmc-sd-card-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-emmc-sd-card-wm8731-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-emmc-wifi-brcm-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-emmc-wifi-brcm-wm8731-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-emmc-wifi-iw61x-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-nand-sd-card-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-nand-sd-card-wm8731-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-nand-wifi-brcm-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-nand-wifi-brcm-wm8731-6ulcustomboard
-+              - variscite,dart-6ul-imx6ull-nand-wifi-iw61x-6ulcustomboard
-+          - const: variscite,dart-6ul-imx6ull
-+          - const: fsl,imx6ull
-+
-       - description: i.MX6ULL Variscite VAR-SOM-6UL Boards
-         items:
--          - const: variscite,mx6ullconcerto  # Variscite VAR-SOM-6UL dev kit board
-+          - enum:
-+              - variscite,mx6ullconcerto  # Variscite VAR-SOM-6UL dev kit board
-+              - variscite,var-som-imx6ull-emmc-sd-card-concerto
-+              - variscite,var-som-imx6ull-emmc-sd-card-symphony
-+              - variscite,var-som-imx6ull-emmc-sd-card-wm8731-concerto
-+              - variscite,var-som-imx6ull-emmc-sd-card-wm8731-symphony
-+              - variscite,var-som-imx6ull-emmc-wifi-brcm-concerto
-+              - variscite,var-som-imx6ull-emmc-wifi-brcm-symphony
-+              - variscite,var-som-imx6ull-emmc-wifi-brcm-wm8731-concerto
-+              - variscite,var-som-imx6ull-emmc-wifi-brcm-wm8731-symphony
-+              - variscite,var-som-imx6ull-emmc-wifi-iw61x-concerto
-+              - variscite,var-som-imx6ull-emmc-wifi-iw61x-symphony
-+              - variscite,var-som-imx6ull-nand-sd-card-concerto
-+              - variscite,var-som-imx6ull-nand-sd-card-symphony
-+              - variscite,var-som-imx6ull-nand-sd-card-wm8731-concerto
-+              - variscite,var-som-imx6ull-nand-sd-card-wm8731-symphony
-+              - variscite,var-som-imx6ull-nand-wifi-brcm-concerto
-+              - variscite,var-som-imx6ull-nand-wifi-brcm-symphony
-+              - variscite,var-som-imx6ull-nand-wifi-brcm-wm8731-concerto
-+              - variscite,var-som-imx6ull-nand-wifi-brcm-wm8731-symphony
-+              - variscite,var-som-imx6ull-nand-wifi-iw61x-concerto
-+              - variscite,var-som-imx6ull-nand-wifi-iw61x-symphony
-           - const: variscite,var-som-imx6ull # Variscite VAR-SOM-6UL SoM (6ULL variant)
-           - const: fsl,imx6ull
- 
+-&iomuxc {
++&iomuxc_snvs {
+ 	pinctrl_brcm_bt: brcm-bt-grp {
+ 		fsl,pins = <
+ 			MX6ULL_PAD_SNVS_TAMPER4__GPIO5_IO04	0x1b0b0	/* BT_REG_ON (BT_EN) */
 -- 
 2.47.3
 
