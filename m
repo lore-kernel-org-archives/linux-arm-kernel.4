@@ -2,89 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4E0606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94D0606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:06:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L1TieeCf;
-	dkim=temperror header.d=ronetix.at header.i=@ronetix.at header.a=rsa-sha256 header.s=dkim header.b=R9ADXAdL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dl1ijWqE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6gi4Ovg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2ebwJjDm+rEwwe12Dxa9H3ITgW8oBUJDH7Mcix0qDpQ=; b=L1TieeCfBjao//
-	EqFVdLYV43Huzby99fFgoxz82CmEEHeYcHEnKRMOr43Skng+pFYXKgRnA/i0eJ347TwgK1jotuL1U
-	pehHJrFq4DAGRHENWMfTElP4Kx+wjhmUHV0SExn5uTnwd46TmijAu+QqJn/444cEu201VKlmSHx5y
-	cvTRR5QOtyeFl7PVRkpLj++RMK5yL8B5eVyqrCRlF/oCMpQIvYlv/MnbH3GqBql2Isl0J1pyOwgQW
-	TlF35BtQ//8/SAdCbbO276dYkM53MhitRlfvCDXSC7M6ZtmMBIX9YfOGGknvYI6nTnspYM+FVeE8g
-	C8mbP4Pk5RDBX1cwVEcQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HiSHnq2aMvDV2Ww57140WcwNAlAB8l1wGu5M0m+/WIU=; b=dl1ijWqEGzsSshTvkNZXAjebua
+	AHucY2RTNgLa1+pbLfcvdjZQooPARA7IyUg2ucTGSW8UckMxNEcj7Y7P1BaeVIfuRNBb3zuc1jx1o
+	ZKiqfOKY7oba3rYxnV2fP/1336JwLPatMmhXQUHBxw67ZLQSvjoK/uFrNF6Xwm87DUb0lC46csd8K
+	reYySAfz/jDDWZaE33s8+R5HgOZEuhXn+75SHW15QY9U3NKzwDrJkMbdsZPgIei3RKbRYA1NtWLNy
+	VkF1m8dJD5AVFzR0URZY3mazJ3Xxn0cdfPmiS8lfA1Qxw8iidkyuYwbeZEzXLpwRnl+WKeVivLXLB
+	WeClQn5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEr9-0000000HU1K-17wR;
-	Thu, 17 Dec 2026 17:01:27 +0000
-Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net ([92.204.71.250])
+	id 1xeEvv-0000000HUpN-1S7V;
+	Thu, 17 Dec 2026 17:06:23 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEqz-0000000HTwv-1yiS
+	id 1xeEvs-0000000HUoz-1cL9
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 17:01:20 +0000
-Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
-	by : HOSTING RELAY : with ESMTPS
-	id eEpvxYoH0VYepeEpwxcKNx; Thu, 17 Dec 2026 17:00:12 +0000
-X-SECURESERVER-ACCT: 92.205.29.231
-X-CMAE-Analysis: v=2.4 cv=d6tgWhjE c=1 sm=1 tr=0 ts=6b24151c
- a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
- a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=LW9cNjHqm6Rms-ohjTEA:9
-Received: from mailcow.ronetix.at (unknown [78.142.71.97])
-	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 7DF4BD053B;
-	Thu, 17 Dec 2026 18:00:11 +0100 (CET)
-Authentication-Results: 231.29.205.92.host.secureserver.net;
-	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
-Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B4012C2BFE;
-	Thu, 17 Dec 2026 18:00:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
-	t=1797526810; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=2ebwJjDm+rEwwe12Dxa9H3ITgW8oBUJDH7Mcix0qDpQ=;
-	b=R9ADXAdLDfhINJTqzMcKlp44RL9AoCzE4vn6QqnsMv5wD6EVSByqpfYamwEE1PO8wJh9IE
-	tbrhr8K5zO9snwN/nqZADpKRGO6kps+0teHM6KdXDMcBqmh/7+gUH7y6gb+g+OlyXL1xD4
-	dH701KdIrv7r2ykglXtWbejCCM/o1Y8rg0rSz6V97RdOcG34+495SqxygGkF14b8IkNWRj
-	40UsSCxnjjYO61UkaIDAN2NskDZ3dRHND0cWwlxSuP20K+diliyMsZfRfKpXROdWaTaJlY
-	SXE2KkCrTfpWmJmqC9HqFbcPYOh+D27PaTEgzPw2QNNf2Ozm5sKnUmVnLZZQpg==
-From: Ilko Iliev <iliev@ronetix.at>
-To: Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: kernel@pengutronix.de,
-	festevam@gmail.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
+	Thu, 17 Dec 2026 17:06:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CC8784048A;
+	Thu, 17 Dec 2026 17:06:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7FC1F000D9;
+	Thu, 17 Dec 2026 17:06:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797527179;
+	bh=HiSHnq2aMvDV2Ww57140WcwNAlAB8l1wGu5M0m+/WIU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=n6gi4OvgpaSDRxvIlv7aaZLuYQdmBNQ8qDysim8hGFD1bv7AzVGm7JgQIpLiGp3w/
+	 4zh6CpCCGna0hlSsNktiXxufs3+6U4U3MpNmUViKUKPKk7hgQmp3bcO46hnNNZucMl
+	 OqDxh35FDYAhP8J0bwU1ebFDR89UvjWOmKr5uOBixLsgwF0r8a11hCVr8arvLYgGCK
+	 Pu2cwSdsksk5tlpNcYGWvm7FGYuWFQQDA1SaWsOiSA9lxCzWgIwVE1vcleD7rmq3ED
+	 hrKCEst6Y3NyYkhvz4ekKJo12i3VBw14krMQQ+D4NvZJNeCJMaJoQswl6KqIPlxcNc
+	 DejznHlupMo7g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xeEvp-0000000CjPS-2XSu;
+	Thu, 17 Dec 2026 17:06:17 +0000
+Date: Thu, 17 Dec 2026 17:06:17 +0000
+Message-ID: <86wlp7u99y.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Kajetan Puchalski <kajetan.puchalski@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Ilko Iliev <iliev@ronetix.at>
-Subject: [PATCH 1/2] dt-bindings: arm: fsl: Add Ronetix RNX-iMX93-SMARC
-Date: Thu, 17 Dec 2026 18:00:03 +0100
-Message-ID: <20261217170004.835405-2-iliev@ronetix.at>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217170004.835405-1-iliev@ronetix.at>
-References: <20261217170004.835405-1-iliev@ronetix.at>
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH] KVM: arm64: nv: Sanitize CPTR_EL2
+In-Reply-To: <20261217164615.1019886-2-kajetan.puchalski@arm.com>
+References: <20261217164615.1019886-2-kajetan.puchalski@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CMAE-Envelope: MS4xfMUbrElXE/TGSlM7ZdBZ+wzJI43yw/ISeVj/kC4AR5z26jGZ6E0egzC/gJZ9y6p4vMROPF8FFsERmNBK5yTIILrBrAFjaWGlG4Wz3r96Ib44FTIdzM7l
- 9KtLHRngVtaRUmoQxXRsdeR+zMA5rHa+iaZXF1E74m14zpUHIR29skA/NKkhvWq/5RIUve3QbfQFYQndey1h2eYdXjoc1E52dwP7fuW4A58+8kfJ+PGNOqpa
- EG87k6rrFIxOHfMujs1XGo2Gl5za7V5/iH0uFL+XEh2IduGz0PwB7tt0l4vijdiD3f69OLqVifslGlf8rVDutwsB1Lx7kymDC6KdHmWUFnD7at8XrplnkDoG
- t79h/svPZAEOP7CcOOwWhvaxWRdrlVbPgq9FJCGqQ5XRyUBh8+SGiKAlX6xnzd8MiJzZqEBeD5V5VVK6/AUQnb7kWYwBxeT8Jn9YQx+pX72xC7qAfE5hxhXa
- hAObcWh3L1ayf7PImOsa7eThV94FZQw14BWNR18/f8zlSdz4kVa1wXR2dm+EIiZFSzX1wI7XTRgqybTdXny+rzQiaF1Bvhzpde0esg==
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_090117_680635_6B87F02C 
-X-CRM114-Status: UNSURE (   8.75  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 1.6 (+)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,40 +88,96 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add compatible strings for the Ronetix RNX-iMX93-SMARC, a SMARC system
-on module with the NXP i.MX93 SoC, and for the module on the Ronetix
-RNX-SMARC-CARRIER board.
+On Thu, 17 Dec 2026 16:46:15 +0000,
+Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
+> 
+> Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
+> guest writing to a field which should be RES0 due to a particular
+> feature not being exposed by the host can observe the write taking
+> effect as if the feature was exposed. Specifically, on a system with
+> FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
+> still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
+> instead of receiving injected undefined register exceptions.
+> 
+> Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
+> depending on the VHE layout, and apply the masks in the
+> vcpu_write_sys_reg fast path to ensure correct guest behaviour.
+> 
+> Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
+> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+> ---
+>  arch/arm64/include/asm/kvm_host.h |  2 +-
+>  arch/arm64/kvm/config.c           | 20 ++++++++++++++++++++
+>  arch/arm64/kvm/nested.c           |  4 ++++
+>  arch/arm64/kvm/sys_regs.c         |  1 +
+>  4 files changed, 26 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 0614c3b3a40d..c7cab3f48149 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -599,7 +599,6 @@ enum vcpu_sysreg {
+>  
+>  	/* EL2 registers */
+>  	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
+> -	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+>  	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
+>  	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
+>  	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
+> @@ -626,6 +625,7 @@ enum vcpu_sysreg {
+>  
+>  	/* Anything from this can be RES0/RES1 sanitised */
+>  	MARKER(__SANITISED_REG_START__),
+> +	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+>  	SCTLR_EL2,	/* System Control Register (EL2) */
+>  	TCR_EL2,	/* Translation Control Register (EL2) */
+>  	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
+> diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
+> index 6f668148ccc1..a5b9060517f8 100644
+> --- a/arch/arm64/kvm/config.c
+> +++ b/arch/arm64/kvm/config.c
+> @@ -1820,6 +1820,26 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
+>  	case ICH_HFGITR_EL2:
+>  		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
+>  		break;
+> +	case CPTR_EL2:
+> +		if (kvm_has_feat(kvm, FEAT_E2H0)) {
+> +			resx = (struct resx) {
+> +				.res0 = CPTR_NVHE_EL2_RES0 | CPTR_EL2_TAM |
+> +					CPTR_EL2_TTA,
+> +				.res1 = CPTR_NVHE_EL2_RES1 | CPTR_EL2_TSM,
+> +			};
+> +			if (!kvm_has_feat(kvm, FEAT_SVE))
+> +				resx.res1 |= CPTR_EL2_TZ;
+> +		} else {
+> +			resx = (struct resx) {
+> +				.res0 = CPTR_VHE_EL2_RES0 | CPTR_EL2_TAM |
+> +					CPACR_EL1_TTA | CPACR_EL1_SMEN,
+> +			};
+> +			if (!kvm_has_feat(kvm, FEAT_SVE))
+> +				resx.res0 |= CPACR_EL1_ZEN;
+> +			if (!kvm_has_feat(kvm, FEAT_S1POE))
+> +				resx.res0 |= CPACR_EL1_E0POE;
+> +		}
+> +		break;
 
-Signed-off-by: Ilko Iliev <iliev@ronetix.at>
----
- Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
- 1 file changed, 6 insertions(+)
+Huh, that's exactly the sort of things we have worked very hard to
+move away from. Please look at the way we deal with TCR_EL2 which has
+two different layouts depending on the VHE-ness of the guest, and
+model the CPTR_EL2 handling similarly.
 
-diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
-index ec0ef6d1f..b4dd47379 100644
---- a/Documentation/devicetree/bindings/arm/fsl.yaml
-+++ b/Documentation/devicetree/bindings/arm/fsl.yaml
-@@ -1790,6 +1790,12 @@ properties:
-           - const: kontron,imx93-osm-s    # Kontron OSM-S i.MX93 SoM
-           - const: fsl,imx93
- 
-+      - description: Ronetix RNX-iMX93-SMARC SoM based boards
-+        items:
-+          - const: ronetix,imx93-smarc-carrier # RNX-iMX93-SMARC on RNX-SMARC-CARRIER
-+          - const: ronetix,imx93-smarc         # RNX-iMX93-SMARC SoM
-+          - const: fsl,imx93
-+
-       - description:
-           TQMa95xxLA is a series of SOM featuring NXP i.MX95 SoC variants,
-           designed to be soldered on different carrier boards.
+Thanks,
+
+	M.
+
 -- 
-2.53.0
-
+Without deviation from the norm, progress is not possible.
 
