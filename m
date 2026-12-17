@@ -2,86 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF32F606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:22:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B89B606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B2pFn06J;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1p+uLeL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vJsYneif;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9YqyCEZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LDW6nshI5gBiYkhWJAmPs8OUOWWtDwur4/wEo4DABAY=; b=B2pFn06JVxyCfYLfqbP/HBk0M/
-	ib1kC1WrU5Elj1ZQFEPJN30G+fMZcRey6u3riwjg7ph3S/8b7gRu7n7QTd/fpD9Onr4YepsrzIoqJ
-	jR6KZ2o6Gp2+6jMV3rdgF1OHKdYRnC9XNQYRrbKFBuJP81MFVJh3n6N6iMU6/7AIkbbLnlTMK1MJi
-	nSditjMdHSTE9zxfwnCdRCFmsuamARapwTMGaZeIDT2mNloW90q+XSpxL9VMwU5sAYpJsK2znFhNQ
-	NOI4g40sje2eXlSWtc9QTJoKjbiP8RDoU5z395KPzRS5yFnbT39D48QlqhrYEo0/E51hVBtmv2PTh
-	AFPoFyng==;
+	bh=YlfrmCssq9PW6cYCHd+83s7ElcP0Lx5yKChWz9h52zU=; b=vJsYneifZklh00bzWQ7yXKUlo9
+	DOMUlYyScgw0a1IvDMNUf4/vouizkXjgFwD9SP4eLHlclLGKhulKwRB2HTMhSMPVMYUcIPVpan/3U
+	w3BQoI7mXxpwznGka66ybzURGh8v1bViUa7noMSRTm0d9oDGYT+YDBxziBvBgOuqgF5jKVa6MfVSU
+	9XKs6TNGsa8xLIWIg71RkGAtWVRhVGpL8105uKlTz07iT45RiouK+Mo2LMgBRPSwwosZFEQI3ciKd
+	0mb3gXRAnkxIJUwk2XeNwI9T6NnS9GbHJySdjdG/Am8wdjgPqKBB46EOs7KsJ17NXq1qkeWdDQWO2
+	/3dkAXkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3x1-0000000Fj1b-3fkq;
+	id 1xe3x1-0000000Fj1l-44D4;
 	Thu, 17 Dec 2026 05:22:47 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3wz-0000000Fj17-1b1s;
+	id 1xe3wz-0000000Fj16-1krs;
 	Thu, 17 Dec 2026 05:22:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B04A846815;
+	by tor.source.kernel.org (Postfix) with ESMTP id 8F1976060A;
 	Thu, 17 Dec 2026 05:22:44 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797484964;
-	b=mIXVU2Vgf2m6VSks2CnGurSIge78m3e3XoBr7dO42bfI7jQBp0V0+Qa/cYWwqk+SGiOf
-	 Qdj9ZnGKLo8H+kEeBIbzHJLuejH0eVyW8DTdMAHnJ3sYBPQrOhh7JOnVrVDRpJXXKCPPu
-	 g047JgUV6XobQrBPXG2AnsVFkwyMB6L+BMsi1tgTWTUC6ky+O+z+yRWwgqudEC9Hv+v9A
-	 +ltOcnBWWU4CaM4IquIxyxDCRTi634gHt3l8jL/vawsYO3WRHP4cCM4+EVmzmFw9h4bl1
-	 MXbylesy3vUbgG+M2SBrE3wv0zhOrFqODMMMV21e2kJgLjFmg9NekrAusH2TjMIqP+g==
+	b=cQeRIlo/Z+CtD9K3gv9htgR5cUY23+zuYSoIVIgcFg8ybjG+LQGWPo8ez964ez3XVYdM
+	 8qKISuh8SKgv5JXYwlpx/bqW68Tr/2XxSAkuPAwsZaACEdMhJWSM9CbY0FEQiidou7Sb9
+	 /MN7ZPEhT7jw2sFQeDMV+aqno2xG231afwXrX2NXHd1Ti9IFnW3xlx/NprTKsAjQss5BD
+	 ba4P0Xn7ISzzG7ACvaEH3L3eXVPwyAHurYpGmDhJmQHKqydqdMHkAW4nqP7snQ3uE+ByH
+	 Bcfpg4sWZUD/Zz5ABvbyl9kJ5y9Es7KzAK9wixyET+1xhUN8IZ3PMj0vnOK4dRJcgJw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797484964;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LDW6nshI5gBiYkhWJAmPs8OUOWWtDwur4/wEo4DABAY=;
-	b=h6jvsvh0Q6a/U6+UjqbTqh1tJQ2bLnSxRNSFiRwWolvbzA0qr5CV5U5fpmJOszitqQLr
-	 7iC4dB/1fT43dGETQE+v/zL94QXGSuRnxxt4keKEJvnCs4WYBAzJbs2FuIak6QkkDxBxR
-	 isHoMJc/z7fJ5T8oNCYEd8gNf51abWdT/nhbX87v5TeqNHQVUvnTzThoc2DI2BIBWPHy7
-	 8HsdPjzcWUJDsAsDdrBg9QxJLfMEITcU2Y3K+fTf75tfRyHBINFnLZe6yxRJYs+K+83SL
-	 sxrj22rm+kKT+JBmYHt98/SXnJt93mXAmcwcsvQrlegkK4xaHVYLfw3+Yz15rg20ZDA==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=YlfrmCssq9PW6cYCHd+83s7ElcP0Lx5yKChWz9h52zU=;
+	b=IAUc4v+Z+Fe/++5iwce5wpetED7A3EKBtsfUggIAwJ0uUGW50w8OZrrzsv039uEh0c96
+	 QpmIgItzZu6eKiA0WqxTd266jYNwYwtvWfdOJon2mG2voUHZKHjDjjshbRVKvKwLobcER
+	 kizKSw91YTg/Gsh22cpTeF185caT27ECW0Su6C8NbEqOEW2DnV6BuNccgeEvXBfKkqaRy
+	 JmoLML3YKg3l/2ZTuBkBwoCJAPjUZ9IQvfpG77qi1ZEGCWTV2EG9Uxo7O6LbkT83Xvso2
+	 OdsmENZVPVTiT7djEQ55J92OxNjNrrHQ6ixpwgmr3E99wYoHBm/QYyJw+jRb9cCFHPQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C77F51F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id B47111F00936;
 	Thu, 17 Dec 2026 05:22:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797484964;
-	bh=LDW6nshI5gBiYkhWJAmPs8OUOWWtDwur4/wEo4DABAY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=H1p+uLeL8Apeq4yqT9KozvqPPynmcIFkLO6b1u8bO1JSxwjHBfy+mvp56ijgBBF4W
-	 X29WiGJKTMb+h4n5JI0FSDI5Fjbj39M0A67rk97KysRdoE9qG0Mt/EQhY2035+vzjo
-	 GeVImuKE9y5m0tMuMU94qnN9xRurbvctnp2oqzI81VfBUr+c28m0t+tXGbWlvczdSE
-	 v3/WuBSp1u08fCikxBNrQT4LhAtRUydw7v01NcEAQ9/aTjhiEA3k4ced2n801jfKeX
-	 efLPdHhsig67a11QvwC3IR69+dPbJWnvHrtm4RaPW/B875aZLlwkQ9uSVkWBkYIUZl
-	 VABjI87mdC/+Q==
+	bh=YlfrmCssq9PW6cYCHd+83s7ElcP0Lx5yKChWz9h52zU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=V9YqyCEZgCsuHBzfAkiM8JL8VQfhmJc92ccm+nI4OJwfE8kkrn0avyJfWAObBlPCH
+	 X75S9BgExKAn3Q7ynhnJ+qm+ftMn/NYUeiNaj3/VBvXbsMBZNlI3jjHv96iaOYWn8R
+	 vwowwhnWGCd1/UHyQbQ7BQizAQPxydP7nKYaiXdjznoQrWEbL20shjXgdnjTaAxAbi
+	 TRVx2lNu9MGQD34KXskU4zSLYM2DXHti3zPN6oWPbuP14WL3C0LyEOBDSgnez+v7je
+	 n7fM1u8XMZe3PqZO+FyxQWG24raiMxgrWYVIvHGmsQnLJxDBuINIXCqeFFRAPmQt2o
+	 qAUjadwJJZZLQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 51FDF54A82;
+	by lkml.kernel.org (Postfix) with ESMTP id 12BD954A85;
 	Thu, 17 Dec 2026 05:22:43 +0000 (UTC)
 From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 00:20:20 -0500
-Subject: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
- controller
+Subject: [PATCH 0/3] pinctrl: mediatek: add MT6835 pin controller
+Date: Thu, 17 Dec 2026 00:20:19 -0500
+Message-Id: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
-References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
-In-Reply-To: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avIrBtQM4muEi3CxhooE5UIorsnL
+ d/i/wcyJaYMg3gg0cWZz1ChGgFum8NKyEs1aKmt0sriUWzfdhg5uJJ2lGR8p8i3xjioUUzk+f6
+ H4/S+H10GwTdgAAAA
+X-Change-ID: 20261216-mt6835-pinctrl-0e4f51ef344c
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -92,17 +94,16 @@ Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, Haipeng Lin <jimmie.lin@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797484962; l=7012;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797484962; l=2793;
  i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=4/toswU0QCokWbiOj5EYKqGD3QPiDd11/iNkZXbvhtI=;
- b=ZDBXlT6n8o80T/Yc6r6d2ngxXNTKc0MP4waMt7v6aaT15oXAHjRzAJLZJSVFzwmK1usKArNyP
- iukvem1WwZwBTZnMxTphM2ecnsbO9fr24NMVygZ45nZN+Z+p47TBH3o
+ bh=qC9yvxSna3b4rvfvWto9uKn311TSWxa1HN7zuD6TVuw=;
+ b=MBmTjzVtk2LWJZ7jS1fr5rNCR/tA1smYbvRuGA4ZQGQeYA2CR4rbv1bGpl+GaJoxBNDFj460h
+ xBBwjYyzmNqA3QW9sdVR67UdwGGeKEshEmPxJoK44Wf1ZRB57StwdNL
 X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
  pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
 X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
  auth_id=1164
 X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,238 +115,74 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: jimmie.lin@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Haipeng Lin <jimmie.lin@gmail.com>
+Hi,
 
-Add devicetree bindings for the MediaTek MT6835 pin controller
-covering 193 physical GPIOs and 20 EINT-only virtual GPIOs
-across 9 GPIO/IOCFG register bases and 4 EINT blocks.
+This series adds pin controller support for the MediaTek MT6835
+(Dimensity 6300): devicetree binding, paris-based driver with EINT
+support, and the DTS pinmux macro header.
 
-Most pins use standard pull-up/pull-down configuration.
-31 pins use PUPD/R1/R0 pull configuration (MTK_PUPD_SET_R1R0_*), and
-the 20 I2C pins (GPIO127-146) also support raw pull-resistance
-selection (MTK_PULL_SET_RSEL_*) as on MT6858.
+The minimal MT6835 SoC and Motorola Moto Pad (2026) board series will
+be sent separately and has no build or merge dependency with this one.
+Once both series land the pio node will be added to mt6835.dtsi.
+
+The register field tables, pin descriptions, pinmux macros, and EINT
+mapping are converted from MediaTek's downstream MT6835 driver and
+devicetree in Motorola's kernel-mtk tree [1] using a script [2] and
+reviewed against the vendor sources. Differences from the vendor driver
+are noted in patch 2. As on MT6878, the 20 internal EINTs without
+physical pins (193-212, including EINT 209 for SPMI PMIC interrupts)
+are modeled as virtual GPIOs.
+
+Patch 3 places mt6835-pinfunc.h next to the MediaTek DTS files,
+following MT6858 and MT6878.
+
+Feature tested on Motorola Moto Pad (2026) (XT2575):
+- On top of a minimal MT6835 series with a pio node: driver
+  probes with 213 GPIOs, debugfs pin state matches the bring-up tree
+  on all GPIO and board-ID pins, and software-triggering EINT 15
+  delivers an interrupt to gpio-keys (hall sensor).
+- In a downstream mainlining tree [3]: used for I2C (charger, fuel
+  gauge, amplifiers, accelerometer), keypad, audio, microSD, and 
+  GPIO/PMIC interrupts including EINT 209. RSEL fields on the I2C
+  pins read back the bootloader-configured values.
+
+An LLM assisted with writing the conversion script and running device
+tests. The generated tables and code were reviewed against the vendor
+sources and verified on hardware.
+
+[1] https://github.com/MotorolaMobilityLLC/kernel-mtk/tree/MMI-W1WEOS36.48-22-3-3-4-9
+[2] https://github.com/jimmielin/xt2575-mainline-linux/blob/main/tools/gen-mt6835-pinctrl.py
+[3] https://github.com/jimmielin/linux/tree/xt2575-mainline
 
 Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 ---
- .../bindings/pinctrl/mediatek,mt6835-pinctrl.yaml  | 199 +++++++++++++++++++++
- 1 file changed, 199 insertions(+)
+Haipeng Lin (3):
+      dt-bindings: pinctrl: add MediaTek MT6835 pin controller
+      pinctrl: mediatek: add MT6835 pinctrl driver
+      arm64: dts: mediatek: add MT6835 pinmux macro header
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinctrl.yaml
-new file mode 100644
-index 000000000000..3488cc9cdb1f
---- /dev/null
-+++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinctrl.yaml
-@@ -0,0 +1,199 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/pinctrl/mediatek,mt6835-pinctrl.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek MT6835 Pin Controller
-+
-+maintainers:
-+  - Haipeng Lin <jimmie.lin@gmail.com>
-+
-+description:
-+  The MediaTek MT6835 pin controller is used to control SoC pins.
-+
-+properties:
-+  compatible:
-+    const: mediatek,mt6835-pinctrl
-+
-+  reg:
-+    items:
-+      - description: pin controller base
-+      - description: lm group IO
-+      - description: rb group IO
-+      - description: bl group IO
-+      - description: bm group IO
-+      - description: br group IO
-+      - description: lt group IO
-+      - description: rm group IO
-+      - description: rt group IO
-+      - description: EINT controller W block
-+      - description: EINT controller E block
-+      - description: EINT controller S block
-+      - description: EINT controller C block
-+
-+  reg-names:
-+    items:
-+      - const: base
-+      - const: lm
-+      - const: rb
-+      - const: bl
-+      - const: bm
-+      - const: br
-+      - const: lt
-+      - const: rm
-+      - const: rt
-+      - const: eint-w
-+      - const: eint-e
-+      - const: eint-s
-+      - const: eint-c
-+
-+  gpio-controller: true
-+
-+  '#gpio-cells':
-+    description:
-+      Number of cells in GPIO specifier. Since the generic GPIO binding is used,
-+      the amount of cells must be specified as 2. See the below mentioned gpio
-+      binding representation for description of particular cells.
-+    const: 2
-+
-+  gpio-ranges:
-+    maxItems: 1
-+
-+  gpio-line-names:
-+    maxItems: 213
-+
-+  interrupts:
-+    description: The interrupt outputs to sysirq
-+    maxItems: 1
-+
-+  interrupt-controller: true
-+
-+  '#interrupt-cells':
-+    const: 2
-+
-+# PIN CONFIGURATION NODES
-+patternProperties:
-+  '-pins$':
-+    type: object
-+    additionalProperties: false
-+
-+    patternProperties:
-+      '^pins':
-+        type: object
-+        allOf:
-+          - $ref: /schemas/pinctrl/pincfg-node.yaml
-+          - $ref: /schemas/pinctrl/pinmux-node.yaml
-+        description:
-+          A pinctrl node should contain at least one subnode representing the
-+          pinctrl groups available on the machine. Each subnode will list the
-+          pins it needs, and how they should be configured, with regard to muxer
-+          configuration, pullups, drive strength, input enable/disable and input
-+          schmitt.
-+
-+        properties:
-+          pinmux:
-+            description:
-+              Integer array, represents gpio pin number and mux setting.
-+              Supported pin number and mux are defined as macros in
-+              arch/arm64/boot/dts/mediatek/mt6835-pinfunc.h.
-+
-+          drive-strength:
-+            enum: [2, 4, 6, 8, 10, 12, 14, 16]
-+            description:
-+              Drive strength in mA. GPIO79-84 support at most 8 mA, and GPIO159
-+              has a fixed drive strength.
-+
-+          bias-pull-down:
-+            oneOf:
-+              - type: boolean
-+                description: normal pull down.
-+              - enum: [100, 101, 102, 103]
-+                description: PUPD/R1/R0 pull down type. See MTK_PUPD_SET_R1R0_
-+                  defines in dt-bindings/pinctrl/mt65xx.h.
-+              - enum: [200, 201, 202, 203, 204, 205, 206, 207]
-+                description: RSEL pull down type. See MTK_PULL_SET_RSEL_ defines
-+                  in dt-bindings/pinctrl/mt65xx.h.
-+
-+          bias-pull-up:
-+            oneOf:
-+              - type: boolean
-+                description: normal pull up.
-+              - enum: [100, 101, 102, 103]
-+                description: PUPD/R1/R0 pull up type. See MTK_PUPD_SET_R1R0_
-+                  defines in dt-bindings/pinctrl/mt65xx.h.
-+              - enum: [200, 201, 202, 203, 204, 205, 206, 207]
-+                description: RSEL pull up type. See MTK_PULL_SET_RSEL_ defines
-+                  in dt-bindings/pinctrl/mt65xx.h.
-+
-+          bias-disable: true
-+
-+          output-high: true
-+
-+          output-low: true
-+
-+          input-enable: true
-+
-+          input-disable: true
-+
-+          input-schmitt-enable: true
-+
-+          input-schmitt-disable: true
-+
-+        required:
-+          - pinmux
-+
-+        additionalProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - interrupts
-+  - interrupt-controller
-+  - '#interrupt-cells'
-+  - gpio-controller
-+  - '#gpio-cells'
-+  - gpio-ranges
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/pinctrl/mt65xx.h>
-+    #define PINMUX_GPIO129__FUNC_SCL1 (MTK_PIN_NO(129) | 1)
-+    #define PINMUX_GPIO130__FUNC_SDA1 (MTK_PIN_NO(130) | 1)
-+
-+    pio: pinctrl@10005000 {
-+        compatible = "mediatek,mt6835-pinctrl";
-+        reg = <0x10005000 0x1000>,
-+              <0x11b10000 0x1000>,
-+              <0x11c40000 0x1000>,
-+              <0x11d10000 0x1000>,
-+              <0x11d30000 0x1000>,
-+              <0x11d40000 0x1000>,
-+              <0x11e30000 0x1000>,
-+              <0x11eb0000 0x1000>,
-+              <0x11ec0000 0x1000>,
-+              <0x11e60000 0x1000>,
-+              <0x11ee0000 0x1000>,
-+              <0x11de0000 0x1000>,
-+              <0x1c01e000 0x1000>;
-+        reg-names = "base", "lm", "rb", "bl", "bm", "br", "lt", "rm", "rt",
-+                    "eint-w", "eint-e", "eint-s", "eint-c";
-+        gpio-controller;
-+        #gpio-cells = <2>;
-+        gpio-ranges = <&pio 0 0 213>;
-+        interrupt-controller;
-+        interrupts = <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-+        #interrupt-cells = <2>;
-+
-+        i2c1-pins {
-+            pins-bus {
-+                pinmux = <PINMUX_GPIO129__FUNC_SCL1>,
-+                         <PINMUX_GPIO130__FUNC_SDA1>;
-+                bias-pull-up;
-+            };
-+        };
-+    };
+ .../bindings/pinctrl/mediatek,mt6835-pinctrl.yaml  |  199 ++
+ arch/arm64/boot/dts/mediatek/mt6835-pinfunc.h      | 1236 +++++++++++
+ drivers/pinctrl/mediatek/Kconfig                   |   12 +
+ drivers/pinctrl/mediatek/Makefile                  |    1 +
+ drivers/pinctrl/mediatek/pinctrl-mt6835.c          |  943 +++++++++
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt6835.h      | 2135 ++++++++++++++++++++
+ 6 files changed, 4526 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261216-mt6835-pinctrl-0e4f51ef344c
 
+Best regards,
 -- 
-2.56.1
+Haipeng Lin <jimmie.lin@gmail.com>
 
 
 
