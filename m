@@ -2,105 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BDE606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40EC606A337
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 18:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZFPZ7RSt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnaRVfrP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SogmqheU;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mTGG9EC0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TS/7mXU0DFm4j2x5PTtGcmX3JJ1nIjPA39DuXFn+1gk=; b=ZFPZ7RStauEAiJQKjNDyBuqPnA
-	u1q4G7HM0oVddwTvWPiBGw7VJ0WzqIcFo9+QZk3oLlF/5/eoAG45AoRZw0FfJhKpRG96ng9Tz3vxj
-	1fQNpfNJxwbEq4ESwKS99HyfUN5zE634TdCsHo8I+9iLsMwzZCfdJ7qe0bkCsVbmrYQZuphpS4J1z
-	eIaqOykMk+nVGDr0w6mvhKt1aoRdAXGa1CG0fyAXfIZnCW0xPsmKHH8FUAd28nzej4f8Ua+tBRKYa
-	eX9BWbyuArHAF6E+XIGlXpp5VLyB7gsiuW5FxtDMdZ8YpiLnKo5n+6Kc8hOfwx73G19K50PWoEG1C
-	3exr1lxw==;
+	bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=; b=SogmqheUoF2g9Ni6deVsiQJ+2P
+	WM5Fcv8XHyGMQvbnMi5i3JerVC9/0yH8Ef6Aid38j8psOF8ko9zzOshxCpxpV5qg1Ui5lCE8XO1Uq
+	O3THJLO3ypv1Z8Twcjmws721Z3KbKqcFYHqGTW315+a0AmdFG4jsZziE+Nf2gE75s65jCJzcQU9UD
+	P2nQLYybtPt24g6zYWB5rk84X0A6XTz8m+6KSImn0CW1xOyn6BWT2xk+eCh9l5dieWgNxKYk9zBID
+	oau2scWPi8Szzm/bQXl5R3uE+f+xP/Eb57FZwNXEG6WbwKO3gHXKxe64rAQdgkmzwh+2sV2CQGHnA
+	JeJuPbcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeG0G-000000002sy-1QI1;
+	id 1xeG0G-000000002t6-23Ob;
 	Thu, 17 Dec 2026 18:14:56 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from mail-dl1-x1246.google.com ([2607:f8b0:4864:20::1246])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeG0F-000000002sh-2Hmn;
+	id 1xeG0E-000000002sU-2GxT
+	for linux-arm-kernel@lists.infradead.org;
 	Thu, 17 Dec 2026 18:14:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E2F0B4416E;
-	Thu, 17 Dec 2026 18:14:54 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797531294;
-	b=XM7bsrSmVWQZMujvVusNSYgRfIW99P2nDDjipgDyMDH3C9/541yo2dtF62+p9kwyglkn
-	 FLW6wqTxvHtvpGfHNmTm/+LAzpuSNASdLteQvgc33DpKWXlhorpfrfIpT+S1DmMxaaYm4
-	 sH467ZxzfQkPAvYrrG+f5B8kpnfDlBNVjWPIbHJ83F9oGMmPHTCw28A9pKnDEJp7ig3fd
-	 7X2VUuaMfqrYXUzadIv8yR+ch6AU8Gv3ON2FuzqyZgZrpEHAN5oJsMWkFMdaREwl3s7Wh
-	 OiV1KD0sxdKjHjebuIlscu2OIECnjBfeP80jl4a7Qpa36KqBy4Klyo/Osl8gdxTTkVQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797531294;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TS/7mXU0DFm4j2x5PTtGcmX3JJ1nIjPA39DuXFn+1gk=;
-	b=NKfSHRbsreDpDxznKmFelf/7wvAv34D2abULgPdCbNm3X67fPlNWbP5Q/EJa1a4QDiv4
-	 JHVLdLr+FDWNuEn59JtPnBdvWTYrc/ujlk3GdvNRhlWQaEAtVXPMoPpH6Ajvb0AxgqUIf
-	 lGAaGhOJOi5WIPKRATxQOth9qA47OuZ0DQOmKVZ46CHv19g5hkhAvLt19KCYAFZv6UPqg
-	 m8VOenpZo3XokR3tnyNP49j6SBjzT974nIsEnSecYfsI+Zjcw84YozOc96HDc5Yu2APwv
-	 VIPpjdMTzUfUKyFFVTVWxrV1MNKbe8j37Xg5lQcR/fW9DJkmxeJprGGHp/hEnZbW48w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2973B1F000DD;
-	Thu, 17 Dec 2026 18:14:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531294;
-	bh=TS/7mXU0DFm4j2x5PTtGcmX3JJ1nIjPA39DuXFn+1gk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HnaRVfrPpb/DeHZlWWu9RFhxTdfjqB9R8O8XGh5MSEDbzeTkuRgKEH9EBnbC2uk9C
-	 O76zqjRTyJL+vFm/fgMaXR8urD/csX+fo1DpAJ2TmED2R7hqTUH7+dmZak7D+DG9xJ
-	 j7AuGS8Q6zsNQFa2miB9EDUxYtjPLVh8SjqsQKw3/b3zwxR+/sODwYkwa5JxzXHFo0
-	 fiKFE+wmI/ksaziU5CDW1xWkiofozD/ZBj06+oMDb7MQ6L8hRsnN5hRZ6qr1n4vYoo
-	 bS3FXod7+q690nIfF3h9PbLnJJmdNILmvnW8il9yxVERY76BOecqbyPC6q52w/ZH4g
-	 xvF+TfbeVVPpQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AF0BF411A7;
-	Thu, 17 Dec 2026 18:14:53 +0000 (UTC)
-From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 03:14:54 +0900
-Subject: [PATCH] pinctrl: mediatek: mt7623: Sort the PUPD, R0 and R1 tables
+Received: by mail-dl1-x1246.google.com with SMTP id a92af1059eb24-1b5d6036854so2650053c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 10:14:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797531293; x=1798136093; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=;
+        b=mTGG9EC0fvOY7QJkenvulF+RpjpeLQynrGwWmnmYZKAWeRCwY9n4YjpGXwcH+OpOhl
+         Ehb6sh1bXFu8brbQl/alZ2inNTp2Kf8HZ79X0xDLGNaDaeD4P1t5Ihc0fk23EJuEGPQB
+         B+OmhmRK3wQIA5+ujBxPdlbL5Do6ZgStVbWI3QGJC3m4l6Aen6GhPOWUHtpC84z7VXwo
+         mrme6Ywo4GasjgOE3tb0DSq8nXT8WLN1E2p450rHDkqtTMAf9wDA3UmLh+BcsLG0jIRK
+         MTeeKdsv/Iu1iB0hFxwvrB6ckunj8qnX0OZ218LNmSPl5jbiGl1aCEqJjJv5pH4RVSMU
+         jInA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531293; x=1798136093;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pTQ7gztaTwoSNok6J9sU/WYVv/xG7xewx6Yizzy3LTA=;
+        b=uFZb68g1SGL1NCdrlK3BWVo5DYEF9e0OOOpqFCmj/Fh29TWn8g64UdvQAOWkQ3Rsci
+         Td6u3yP5o7FJYkUeR8QXrl5Gy9Ux0UKMJP5Dj85JVMkgCHo9rogLFnvb1T2cBSNgQvla
+         jGL8wUkPMT23WtQDJJZoRotpAFOaDMYWMdPh3t/eSIPJz6fNbA9TZJzsk2h+UOhIt4sI
+         /xDxEgAvk2bZiIyEF2U8topFq3q6pGhSzu2ugZARDcG02YG90A8x1MWy0LqgZa2ioPQ0
+         nhPegWBymffAmIrjKf3omisRiRdFXBWO5Kgs603bYUk/QDj82odBGj+rg1sT4rukt+0H
+         6prQ==
+X-Forwarded-Encrypted: i=1; AL+hErEerTKYnxCCJMzUJKi9cRof4INYEuzirBc6Q4fuqv0tKEoiylBAwx+cDX1rSsnydLXdO/5iw7WK/utyoooWJ524@lists.infradead.org
+X-Gm-Message-State: AB4q+uFOVvut1BA8wDG3uV5hxUgW2L+OZyllEBs/90GtmMSNRZedv92P
+	mCzjPSxrY2g/I8vhcT3yh74CGuN4qovXHivOb0aiWmVWGCLjEYwtffBPlfeV+yquMxPFKPrY1U1
+	EXaZ7d3OmbnZB5A==
+X-Received: from dlea1-n2.prod.google.com ([2002:a05:701b:4201:20b0:1b9:56c:17f9])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701a:cb8c:20b0:1b7:78c9:68b6 with SMTP id a92af1059eb24-1bc0acc866amr2410931c88.12.1797531292874;
+ Thu, 17 Dec 2026 10:14:52 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:14:51 GMT
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-mt7623-sort-pull-tables-v1-1-972332186dcd@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTtJO0REr2JYlHbAMRVIpxATw
- t2tunyL/3dQTsIKt2qHxJuozFOBPVXgH24aGSUUAxlqLNkWX/nSUI06p4zLGiNm10dW5DO5YIP
- xrblCqZfEg7x/53v3t679k33+7uA4Ph876cF7AAAA
-X-Change-ID: 20261218-mt7623-sort-pull-tables-e52ad1d0c809
-To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Minase Ray <nemu1.2500.o.o@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797531293; l=6738;
- i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=ertVcDqpPGndjBOROeAcQAoaYHxQ7gbediBouf934P4=;
- b=L6xKyvj1WTkw27dyhZOo0uisPBoMDdQenrRPh2PvCFMrirw5EXVGCYcCWXei5PGSMrfcUQvGB
- rvOFXMZXn57AiV4wH4o7NfrAwOSlpU1rI8C2T9aOMi+7HMQ16FwC5wF
-X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
- pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
-X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
- auth_id=1884
-X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Message-ID: <1797531291.series_1_spi_aspeed.v2.00.elbadrym@google.com>
+Subject: [PATCH v2 0/2] spi: aspeed: Speed up SPI calibration and avoid wiping
+ slower timing
+From: Mo Elbadry <elbadrym@google.com>
+To: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, 
+	"=?UTF-8?Q?C=C3=A9dric_Le_Goater?=" <clg@kaod.org>, Mark Brown <broonie@kernel.org>, 
+	Cooper Huang <cooper_huang@aspeedtech.com>
+Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	linux-spi@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_101454_580084_4A4453A2 
+X-CRM114-Status: UNSURE (   7.82  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,181 +92,48 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: nemu1.2500.o.o@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+This series updates spi-aspeed-smc calibration to:
+1. Iterate HCLK dividers from fastest to slowest and stop on the first
+   passing divider, avoiding redundant sweeps and fixing a bug where a
+   failing faster divider clears the timing field already calibrated for
+   a slower divider.
+2. Use a single 16 KiB read pass per grid point during the
+   AST2600/AST2700 2D timing sweep instead of 10 consecutive reads.
 
-mtk_hw_pin_field_lookup() uses a binary search since commit 3de7deefce69
-("pinctrl: mediatek: Check gpio pin number and use binary search in
-mtk_hw_pin_field_lookup()"), so the tables must be sorted by pin number.
-The PUPD, R0 and R1 tables of MT7623 are not, and the lookup has failed
-for pins 105 to 121 since then.
+Changes in v2:
+- Patch 1: Updated commit message per Cooper Huang's review to accurately
+  describe clearing of the slower divider's timing field across
+  AST2400-AST2700, added Fixes: eeaec1ea05c0, and added Reviewed-by /
+  Tested-by tags.
+- Patch 2: Added Cooper Huang's AST2600/AST2700 EVB calibration timing
+  and grid comparison results, dropped the verify-and-retry loop per his
+  suggestion to keep the change minimal, and added Reviewed-by /
+  Tested-by tags.
 
-mtk_pinconf_adv_pull_set() ignores the error, so the
-mediatek,pull-up-adv and mediatek,pull-down-adv properties silently have
-no effect on these pins.
+Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+compile verification; all code and commit messages were reviewed by the
+author.
 
-Sort the tables. Also fix the comment of the MSDC2 pins in the PUPD
-table. No entry is changed.
+Mo Elbadry (2):
+  spi: aspeed: Iterate HCLK dividers from fastest to slowest during
+    calibration
+  spi: aspeed: Avoid 10x repeated reads per grid point during AST2600 2D
+    sweep
 
-No device tree in the kernel uses this driver, as mt7623.dtsi binds to
-the MT2701 driver. The bug was not seen on a real board.
-
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message. Only compile tested.
-
-Fixes: 3de7deefce69 ("pinctrl: mediatek: Check gpio pin number and use binary search in mtk_hw_pin_field_lookup()")
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
----
- drivers/pinctrl/mediatek/pinctrl-mt7623.c | 84 +++++++++++++++----------------
- 1 file changed, 42 insertions(+), 42 deletions(-)
-
-diff --git a/drivers/pinctrl/mediatek/pinctrl-mt7623.c b/drivers/pinctrl/mediatek/pinctrl-mt7623.c
-index 26fa489db..c2f89729a 100644
---- a/drivers/pinctrl/mediatek/pinctrl-mt7623.c
-+++ b/drivers/pinctrl/mediatek/pinctrl-mt7623.c
-@@ -272,6 +272,20 @@ static const struct mtk_pin_field_calc mt7623_pin_tdsel_range[] = {
- };
- 
- static const struct mtk_pin_field_calc mt7623_pin_pupd_range[] = {
-+	/* MSDC2 */
-+	PIN_FIELD16(85, 85, 0xda0, 0x10, 8, 1),
-+	PIN_FIELD16(86, 86, 0xd90, 0x10, 8, 1),
-+	PIN_FIELD16(87, 87, 0xdc0, 0x10, 0, 1),
-+	PIN_FIELD16(88, 88, 0xdc0, 0x10, 10, 1),
-+	PIN_FIELD16(89, 89, 0xdc0, 0x10, 4, 1),
-+	PIN_FIELD16(90, 90, 0xdc0, 0x10, 12, 1),
-+	/* MSDC1 */
-+	PIN_FIELD16(105, 105, 0xd40, 0x10, 8, 1),
-+	PIN_FIELD16(106, 106, 0xd30, 0x10, 8, 1),
-+	PIN_FIELD16(107, 107, 0xd60, 0x10, 0, 1),
-+	PIN_FIELD16(108, 108, 0xd60, 0x10, 10, 1),
-+	PIN_FIELD16(109, 109, 0xd60, 0x10, 4, 1),
-+	PIN_FIELD16(110, 110, 0xc60, 0x10, 12, 1),
- 	/* MSDC0 */
- 	PIN_FIELD16(111, 111, 0xd00, 0x10, 12, 1),
- 	PIN_FIELD16(112, 112, 0xd00, 0x10, 8, 1),
-@@ -284,20 +298,6 @@ static const struct mtk_pin_field_calc mt7623_pin_pupd_range[] = {
- 	PIN_FIELD16(119, 119, 0xcf0, 0x10, 8, 1),
- 	PIN_FIELD16(120, 120, 0xcf0, 0x10, 4, 1),
- 	PIN_FIELD16(121, 121, 0xcf0, 0x10, 0, 1),
--	/* MSDC1 */
--	PIN_FIELD16(105, 105, 0xd40, 0x10, 8, 1),
--	PIN_FIELD16(106, 106, 0xd30, 0x10, 8, 1),
--	PIN_FIELD16(107, 107, 0xd60, 0x10, 0, 1),
--	PIN_FIELD16(108, 108, 0xd60, 0x10, 10, 1),
--	PIN_FIELD16(109, 109, 0xd60, 0x10, 4, 1),
--	PIN_FIELD16(110, 110, 0xc60, 0x10, 12, 1),
--	/* MSDC1 */
--	PIN_FIELD16(85, 85, 0xda0, 0x10, 8, 1),
--	PIN_FIELD16(86, 86, 0xd90, 0x10, 8, 1),
--	PIN_FIELD16(87, 87, 0xdc0, 0x10, 0, 1),
--	PIN_FIELD16(88, 88, 0xdc0, 0x10, 10, 1),
--	PIN_FIELD16(89, 89, 0xdc0, 0x10, 4, 1),
--	PIN_FIELD16(90, 90, 0xdc0, 0x10, 12, 1),
- 	/* MSDC0E */
- 	PIN_FIELD16(249, 249, 0x140, 0x10, 0, 1),
- 	PIN_FIELD16(250, 250, 0x130, 0x10, 12, 1),
-@@ -314,6 +314,20 @@ static const struct mtk_pin_field_calc mt7623_pin_pupd_range[] = {
- };
- 
- static const struct mtk_pin_field_calc mt7623_pin_r1_range[] = {
-+	/* MSDC2 */
-+	PIN_FIELD16(85, 85, 0xda0, 0x10, 9, 1),
-+	PIN_FIELD16(86, 86, 0xd90, 0x10, 9, 1),
-+	PIN_FIELD16(87, 87, 0xdc0, 0x10, 1, 1),
-+	PIN_FIELD16(88, 88, 0xdc0, 0x10, 9, 1),
-+	PIN_FIELD16(89, 89, 0xdc0, 0x10, 5, 1),
-+	PIN_FIELD16(90, 90, 0xdc0, 0x10, 13, 1),
-+	/* MSDC1 */
-+	PIN_FIELD16(105, 105, 0xd40, 0x10, 9, 1),
-+	PIN_FIELD16(106, 106, 0xd30, 0x10, 9, 1),
-+	PIN_FIELD16(107, 107, 0xd60, 0x10, 1, 1),
-+	PIN_FIELD16(108, 108, 0xd60, 0x10, 9, 1),
-+	PIN_FIELD16(109, 109, 0xd60, 0x10, 5, 1),
-+	PIN_FIELD16(110, 110, 0xc60, 0x10, 13, 1),
- 	/* MSDC0 */
- 	PIN_FIELD16(111, 111, 0xd00, 0x10, 13, 1),
- 	PIN_FIELD16(112, 112, 0xd00, 0x10, 9, 1),
-@@ -326,20 +340,6 @@ static const struct mtk_pin_field_calc mt7623_pin_r1_range[] = {
- 	PIN_FIELD16(119, 119, 0xcf0, 0x10, 9, 1),
- 	PIN_FIELD16(120, 120, 0xcf0, 0x10, 5, 1),
- 	PIN_FIELD16(121, 121, 0xcf0, 0x10, 1, 1),
--	/* MSDC1 */
--	PIN_FIELD16(105, 105, 0xd40, 0x10, 9, 1),
--	PIN_FIELD16(106, 106, 0xd30, 0x10, 9, 1),
--	PIN_FIELD16(107, 107, 0xd60, 0x10, 1, 1),
--	PIN_FIELD16(108, 108, 0xd60, 0x10, 9, 1),
--	PIN_FIELD16(109, 109, 0xd60, 0x10, 5, 1),
--	PIN_FIELD16(110, 110, 0xc60, 0x10, 13, 1),
--	/* MSDC2 */
--	PIN_FIELD16(85, 85, 0xda0, 0x10, 9, 1),
--	PIN_FIELD16(86, 86, 0xd90, 0x10, 9, 1),
--	PIN_FIELD16(87, 87, 0xdc0, 0x10, 1, 1),
--	PIN_FIELD16(88, 88, 0xdc0, 0x10, 9, 1),
--	PIN_FIELD16(89, 89, 0xdc0, 0x10, 5, 1),
--	PIN_FIELD16(90, 90, 0xdc0, 0x10, 13, 1),
- 	/* MSDC0E */
- 	PIN_FIELD16(249, 249, 0x140, 0x10, 1, 1),
- 	PIN_FIELD16(250, 250, 0x130, 0x10, 13, 1),
-@@ -356,6 +356,20 @@ static const struct mtk_pin_field_calc mt7623_pin_r1_range[] = {
- };
- 
- static const struct mtk_pin_field_calc mt7623_pin_r0_range[] = {
-+	/* MSDC2 */
-+	PIN_FIELD16(85, 85, 0xda0, 0x10, 10, 1),
-+	PIN_FIELD16(86, 86, 0xd90, 0x10, 10, 1),
-+	PIN_FIELD16(87, 87, 0xdc0, 0x10, 2, 1),
-+	PIN_FIELD16(88, 88, 0xdc0, 0x10, 8, 1),
-+	PIN_FIELD16(89, 89, 0xdc0, 0x10, 6, 1),
-+	PIN_FIELD16(90, 90, 0xdc0, 0x10, 14, 1),
-+	/* MSDC1 */
-+	PIN_FIELD16(105, 105, 0xd40, 0x10, 10, 1),
-+	PIN_FIELD16(106, 106, 0xd30, 0x10, 10, 1),
-+	PIN_FIELD16(107, 107, 0xd60, 0x10, 2, 1),
-+	PIN_FIELD16(108, 108, 0xd60, 0x10, 8, 1),
-+	PIN_FIELD16(109, 109, 0xd60, 0x10, 6, 1),
-+	PIN_FIELD16(110, 110, 0xc60, 0x10, 14, 1),
- 	/* MSDC0 */
- 	PIN_FIELD16(111, 111, 0xd00, 0x10, 14, 1),
- 	PIN_FIELD16(112, 112, 0xd00, 0x10, 10, 1),
-@@ -368,20 +382,6 @@ static const struct mtk_pin_field_calc mt7623_pin_r0_range[] = {
- 	PIN_FIELD16(119, 119, 0xcf0, 0x10, 10, 1),
- 	PIN_FIELD16(120, 120, 0xcf0, 0x10, 6, 1),
- 	PIN_FIELD16(121, 121, 0xcf0, 0x10, 2, 1),
--	/* MSDC1 */
--	PIN_FIELD16(105, 105, 0xd40, 0x10, 10, 1),
--	PIN_FIELD16(106, 106, 0xd30, 0x10, 10, 1),
--	PIN_FIELD16(107, 107, 0xd60, 0x10, 2, 1),
--	PIN_FIELD16(108, 108, 0xd60, 0x10, 8, 1),
--	PIN_FIELD16(109, 109, 0xd60, 0x10, 6, 1),
--	PIN_FIELD16(110, 110, 0xc60, 0x10, 14, 1),
--	/* MSDC2 */
--	PIN_FIELD16(85, 85, 0xda0, 0x10, 10, 1),
--	PIN_FIELD16(86, 86, 0xd90, 0x10, 10, 1),
--	PIN_FIELD16(87, 87, 0xdc0, 0x10, 2, 1),
--	PIN_FIELD16(88, 88, 0xdc0, 0x10, 8, 1),
--	PIN_FIELD16(89, 89, 0xdc0, 0x10, 6, 1),
--	PIN_FIELD16(90, 90, 0xdc0, 0x10, 14, 1),
- 	/* MSDC0E */
- 	PIN_FIELD16(249, 249, 0x140, 0x10, 2, 1),
- 	PIN_FIELD16(250, 250, 0x130, 0x10, 14, 1),
-
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261218-mt7623-sort-pull-tables-e52ad1d0c809
-
-Best regards,
---  
-Minase Ray <nemu1.2500.o.o@gmail.com>
+ drivers/spi/spi-aspeed-smc.c | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
 
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
