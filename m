@@ -2,112 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4D6606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:03:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D02606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bWEOC8/2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/nUl/TS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nOdVwrvl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsvvxtCW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=; b=bWEOC8/2K4BXdA
-	RRMiEoHNo7cQmPXFbHcJtIvyveLqEh+khB14tNTMebsNrwGpa6sg2H5/1ZBD+yKkzCWJzSOW8XptV
-	7f6JVO287BdxOqX8Sen32JFWHA9i50cjYKBK9i1t/tEpp2KmQyQYZ6qqoNO80bqf0hU8btvszgHu5
-	vCWlgqC5Kf2SJkNZpLnVVHirO+qqs6Xp1SQtrabckkroaJcNwi37EWeABG0Y1YJNvuK43pckMV6x4
-	62+NaIwllwATY9AZ+6AOoOhyPtcB3b8UNo/9Y2riNUtz8JrYcvWq7UfJT99ZJWVNHtUbitNHe9CDb
-	hOAOU71FsdBbrRWWuprA==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=fWnsZymX+qR4NnuZdaGfGGHefumMCspf6AyRJ6iBRo8=; b=nOdVwrvlcShwXuESbATZjBI9SK
+	ObUjnO9UP/SqYvQzOVb7oj6Ur0npVxAFTzRx6vWi/tiKzDfbof++FUninAr/QxRkUMdd5QUxjn4Jp
+	Eb/3/gmtWVTcydYss9OZ3dascz9IBS/bYwwUIQp8Fw4EOGyhz70fQXpuLahtv/tdAh+AnwSERCHYn
+	K/gESeGj8sx+hioSRijA3GCa/P6yy9LR/5E+VZzhYPcLztqnhcmffz7bHM/xig7r8e2zQq7h3uBWl
+	0YTYU+cGoK1cLBoN3BNza+EDmv2CTla5REm9Hn8uPHqNBhnpLMgajTabj9RQru/QiTm/uAetHX/Vt
+	uHlvIyGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC5J-0000000GypY-1z4K;
-	Thu, 17 Dec 2026 14:03:53 +0000
+	id 1xeC6C-0000000Gz0R-3Pnb;
+	Thu, 17 Dec 2026 14:04:48 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC5I-0000000GypQ-2oRe
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:03:52 +0000
+	id 1xeC6C-0000000Gz02-0Qd0;
+	Thu, 17 Dec 2026 14:04:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CC82D61184;
-	Thu, 17 Dec 2026 14:03:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0961F00936;
-	Thu, 17 Dec 2026 14:03:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8A49362635;
+	Thu, 17 Dec 2026 14:04:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360771F00936;
+	Thu, 17 Dec 2026 14:04:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516231;
-	bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=i/nUl/TSyd9eROXIfn7mvLsnByEtNiG/9A/TeAvA34oDxJwepjBA7xsNW290VB8MI
-	 aoVVYr5ODf/LsVPcSVXEkbOneU7MchV0Jn7rZLLZYFDdca86QxdnxqGmeLYp2kZeDZ
-	 E6cr4Wxyh9DxbJ/HN55EBINLyNYfSQBRZH+UY5ZAG9ZRC6gJIjvHdfFu4ODxTalWF+
-	 +jVBmKdlTpLA7PfPGGCLboMnRZGXa06pl6gSs21XuYTKUxj0p5XXuv/7PoWpHahDsU
-	 GsIBN15gknb0Qn2k7wfEF9zDOU6MXdtg+LhcZ5Of1qIUhT5bQS/5HlwFe2X+VfCcfA
-	 K25o8Qp5o6dzw==
-Message-ID: <3c6f1f21-a46b-4dc4-8541-1232a56559b1@kernel.org>
-Date: Thu, 17 Dec 2026 15:03:43 +0100
+	s=k20260515; t=1797516287;
+	bh=fWnsZymX+qR4NnuZdaGfGGHefumMCspf6AyRJ6iBRo8=;
+	h=From:To:Cc:Subject:Date;
+	b=QsvvxtCW2qLDgcILub5Vdhe5BVE9cwj2yuKI5OG5VGm6LKptWPg0Wqm443KegiwMz
+	 Lm/eNTa53fjAOBJzzOzyrLdgyQDPeGkbJBjA5K9oiFbQdg+MtXUFHAqhS0qKKkUYFV
+	 AczqSMl29+V/tDILESkDCVFvzRr4q1J0uSnt71rnaHT4eKfjxeD8flpQSmfZCSrSq3
+	 bSr/yLHt3PS5DkOfTj7TeETxhOlS927XY7Z+UMvZgoqQ8KgiyNzqFr7hslA2lvnr0E
+	 kDwXbdDE7DTjj8eLLrclj6sYXCW8PBLR9PgiaxJjl1XYl4bKvtpnHPIJXbwVRtjFfE
+	 E8qe07VZn7Geg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
+	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	Akshay Bhat <akshay.bhat@timesys.com>,
+	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
+	Christer Beskow <chbe@kvaser.com>,
+	Cunhao Lu <1579567540@qq.com>,
+	Henning Colliander <henning.colliander@evidente.se>,
+	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
+	Jimmy Assarsson <extja@kvaser.com>,
+	kernel@pengutronix.de,
+	Kvaser AB <support@kvaser.com>,
+	linux-can@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
+	Max Staudt <max@enpas.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Pavel Skripkin <paskripkin@gmail.com>,
+	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
+	Sebastian Haas <haas@ems-wuensche.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Wolfgang Grandegger <wg@grandegger.com>
+Subject: [PATCH v3 00/10] can: Fix locking, lifetime, DMA bounds, and URB teardown bugs
+Date: Thu, 17 Dec 2026 14:03:24 +0000
+Message-ID: <20261217140440.2825660-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 0/3] remoteproc: Add ASPEED AST2600 SSP support
-To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
- Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
- Billy Tsai <billy_tsai@aspeedtech.com>, linux-remoteproc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,21 +89,97 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16/12/2026 04:36, Prasanth Kumar Padarthi wrote:
-> 
-> AI assistance was used for driver revisions and patch text. Hardware
-> tests were run by the submitter
-"by submitter", so LLM is speaking to us? OK, fair, we can ignore
-postings and discussions with you from now on.
+These issues were reported by Sashiko.
 
-Best regards,
-Krzysztof
+This v3 series incorporates the latest review feedback across can327,
+f81604, kvaser_pciefd, and ucan, rebased onto latest linux-next.
+
+v2 => v3:
+ - Rebase onto latest linux-next
+ - can327 (patch 2): note -ENODATA error return accurately in the commit
+   message (no code change)
+ - f81604 (patch 6): align commit message with the teardown sequence and
+   still enter reset mode in f81604_close() unless the device was
+   disconnected (-ENODEV)
+ - kvaser_pciefd (patch 7): bound DMA reads using the Classical/FD frame
+   length while preserving the existing can_fd_dlc2len() word stride
+ - ucan (patch 8): replace non-existent netdev_warn_ratelimited() with
+   if (net_ratelimit()) netdev_warn()
+
+v1 => v2:
+ - Rebase onto latest linux-next
+ - can327 (patch 2): fold Reviewed-by from Max Staudt
+ - hi311x (patch 3): expand commit message to document both
+   close_candev() reorderings in hi3110_open() and hi3110_stop()
+ - f81604 (patches 5-6): pass a register_urbs flag to f81604_start() so
+   URBs are registered only on open (not bus-off recovery) after
+   controller reset, guard f81604_start_xmit() and f81604_set_mode()
+   with netif_running(), and order f81604_close() as netif_tx_disable()
+   -> f81604_unregister_urbs() -> close_candev() -> cancel_work_sync()
+   -> netif_tx_disable() -> f81604_set_reset_mode()
+ - kvaser_pciefd (patch 7): use can_cc_dlc2len() for Classical CAN
+   frames (when KVASER_PCIEFD_RPACKET_FDF is clear)
+
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
+Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
+Cc: Akshay Bhat <akshay.bhat@timesys.com>
+Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
+Cc: Christer Beskow <chbe@kvaser.com>
+Cc: Cunhao Lu <1579567540@qq.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Henning Colliander <henning.colliander@evidente.se>
+Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
+Cc: Jimmy Assarsson <extja@kvaser.com>
+Cc: kernel@pengutronix.de
+Cc: Kvaser AB <support@kvaser.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-can@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
+Cc: Max Staudt <max@enpas.org>
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: Pavel Skripkin <paskripkin@gmail.com>
+Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
+Cc: Sebastian Haas <haas@ems-wuensche.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>
+Cc: Wolfgang Grandegger <wg@grandegger.com>
+
+Lee Jones (10):
+  can: rockchip_canfd: Initialise timestamp delayed work once in probe
+  can: can327: Validate DLC and skip payload copy on RTR frames
+  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
+    hi3110_do_set_mode()
+  can: f81604: Anchor TX URBs to urbs_anchor
+  can: f81604: Register URBs only on open and cancel work on start error
+  can: f81604: Unregister URBs before close_candev() and cancelling work
+  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+  can: ems_usb: Prevent double-free of RX DMA buffers in
+    unlink_all_urbs()
+  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
+
+ drivers/net/can/can327.c                      | 17 ++++---
+ .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 ++++++++---
+ .../net/can/rockchip/rockchip_canfd-core.c    |  2 +
+ .../can/rockchip/rockchip_canfd-timestamp.c   |  8 +++-
+ drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
+ drivers/net/can/spi/hi311x.c                  |  7 +--
+ drivers/net/can/usb/ems_usb.c                 | 14 +++---
+ drivers/net/can/usb/f81604.c                  | 45 +++++++++++++------
+ drivers/net/can/usb/ucan.c                    | 38 +++++++++++-----
+ 9 files changed, 113 insertions(+), 44 deletions(-)
+
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
 
