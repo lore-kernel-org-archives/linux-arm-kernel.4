@@ -2,70 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB20B606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F296D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UclV5yCy;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UvRT7RAh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3epKj6R5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzOog+aJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NLAn/AdqCuGKFWyCytojUkayiQB4eWkhTrMi4Dm3J4E=; b=UclV5yCycX+8ZLFY2y9OBvuGs2
-	lwa0cnSIMfFtNZ/ih/9nUbwTNbjQvNGVqbMcRsNgxO7GM3p4X2TQkeARy0LjWKKRZKHoVkAW5VpQw
-	vAt6eRGY2FyujYMr8sdMV1dBDl5x7lccMRXlnosHDxZysfTjBBKVZaXNAhJzfDvq5UdTW0INr6b/Q
-	Ggg9dRg6w1Xcc03fRfy4WQRmjFShtmwO78rQXspt3GozbKVTHrvdtYu2kj9FkEXSvZUQ6hVl1UShm
-	H0w/8roW0FxcGwHXCPGPWptgtlgZ6rK1hBbuXOOiyhXhJ3Hvu47P00p3QQin//D3bcfcPFV/9nIV+
-	Y2VnnwRQ==;
+	bh=XV/76Q5yBz1dLpUvdAQWEMPWhghDXywBdEvC1fdrdDw=; b=3epKj6R5Lmzd4W1ku8La+muZGp
+	xt46MY4a1R0WsiBT1mnwnAUfkH8Ull89AW+HJSF2hWMoCFAzmubJtB+Pwzh+MD08imdzd3ZHiNmti
+	x5EDCvbtjIFiDw7MrAAP9FXP9n8l+QvVgXk5JJibVWv5mTo70pV4n4sZD22TyCux+5klB5681xq1f
+	oOjLTMpQXzSeSQCbyj+RxRSpi7pi2K/4CXOowGVGmqdm4303qiZRAQGy/4MeItvCLeECd2VOqvPdj
+	SmGVd1c8nDWpmAXYBslhzjId9LqYN158SX77xmqta07wUkwTcNvhwIZLfVEO9E+xPgW1+dFGCcoEr
+	uc1EYdbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEdf-0000000HQIO-3U0u;
-	Thu, 17 Dec 2026 16:47:32 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEdc-0000000HQH6-3jxP
+	id 1xeEeT-0000000HQQH-3bwp;
+	Thu, 17 Dec 2026 16:48:21 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeEeR-0000000HQPe-2zdK
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:47:30 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0D400143D;
-	Thu, 17 Dec 2026 08:47:23 -0800 (PST)
-Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DE3F63F628;
-	Thu, 17 Dec 2026 08:47:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797526045; bh=jlfnD78rDU/i/4Vsc1yDR9Jf25ynVJYnMxsmnBRnYrc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=UvRT7RAh2Dqc/laX1YJ04WZYA5U0+orEDFRL22Zad4IuBpDr9I7f+kYusAI5Kf1TF
-	 Y+rbkidbohofwR/n3mr5R2B0IQWcO1cLKhogJQ4LrsCuD30KCKFgCi0Zq1gVLNkik4
-	 CPVMQ6/zTficMrDddImFAwsOke0wMeH2OOz6ro6Q=
-From: Kajetan Puchalski <kajetan.puchalski@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev
-Subject: [PATCH] KVM: arm64: nv: Sanitize CPTR_EL2
-Date: Thu, 17 Dec 2026 16:46:15 +0000
-Message-ID: <20261217164615.1019886-2-kajetan.puchalski@arm.com>
-X-Mailer: git-send-email 2.56.1
+	Thu, 17 Dec 2026 16:48:19 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C929F60D2D;
+	Thu, 17 Dec 2026 16:48:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DACE31F000D9;
+	Thu, 17 Dec 2026 16:48:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797526098;
+	bh=XV/76Q5yBz1dLpUvdAQWEMPWhghDXywBdEvC1fdrdDw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fzOog+aJxiSfcIPSf9DRqANRrZDM/wAkK6a+2PRFOE11tngEJX35ZIZHRHf1Qtik5
+	 dHMg01Afwp0xCuSjrqtJQQotdlXXcD+nnz9JWSn4wA1u7nCjAap+iHgZmFR9oTcGUx
+	 4ytY8ESlIzeA/F74uPIZYm1wOeqvDEQaO2WSGlQCCxLe9EQxcGG3HXdXFSi4Y5MPke
+	 OqmDEcyp3deq3PhfGEBoClkVtTjqnoxMEDRPTdC/nE8mrnZhTu9qSbrSLBP6TpEY7m
+	 E4gFcI0HngdBfB6Ozr1zMeWVstrJiFDtb9YQY7l2A+O1dBKDu2Yae6ECxWrozgvM+F
+	 D/Ul1+2bGdTaQ==
+Date: Thu, 17 Dec 2026 22:18:09 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
+Cc: Rosen Penev <rosenp@gmail.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Rob Herring <robh@kernel.org>, linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v4] PCI: mvebu: Assert PERST# during Secondary Bus Reset
+Message-ID: <ayQN7aYRt60_L1ex@debian>
+References: <20261216234135.270591-1-rosenp@gmail.com>
+ <20261217000035.fkonayjs2xwurggq@pali>
+ <179751838585.62896.1416027327664143975.b4-reply@b4>
+ <20261217150842.ggevczlhp7jvzen4@pali>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_084729_013228_AB89D17E 
-X-CRM114-Status: GOOD (  14.83  )
-X-Spam-Score: -4.4 (----)
+In-Reply-To: <20261217150842.ggevczlhp7jvzen4@pali>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,114 +73,200 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
-guest writing to a field which should be RES0 due to a particular
-feature not being exposed by the host can observe the write taking
-effect as if the feature was exposed. Specifically, on a system with
-FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
-still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
-instead of receiving injected undefined register exceptions.
+On Thu, Dec 17, 2026 at 04:08:42PM +0100, Pali Rohár wrote:
+> On Thursday 17 December 2026 20:09:45 Manivannan Sadhasivam wrote:
+> > On 2026-12-17 01:00 +0100, Pali Rohár wrote:
+> > > On Wednesday 16 December 2026 15:41:35 Rosen Penev wrote:
+> > > > A Secondary Bus Reset of a Root Port makes the emulated bridge put the
+> > > > link in hot reset (PCIE_CTRL_MASTER_HOT_RESET). Some devices don't reset
+> > > > fully on a hot reset: the Marvell 88W8864 and 88W8964 Wi-Fi chips only
+> > > > return to their boot ROM on PERST# or power-on, so once their firmware
+> > > > has run, the driver can't be bound to them again until the board is
+> > > > rebooted. A "bus" reset is the only reset method these devices have.
+> > > > 
+> > > > When the port has a reset GPIO, also assert PERST# for as long as
+> > > > PCI_BRIDGE_CTL_BUS_RESET is set. pci_reset_secondary_bus() holds the
+> > > > bit for 2 ms, more than the 100 us PERST# minimum (Tperst), and
+> > > > pci_bridge_wait_for_secondary_bus() then waits for the device to come
+> > > > back, as after any bus reset.
+> > > > 
+> > > > Config writes run under pci_lock, a raw spinlock, so do this only when
+> > > > the reset GPIO can't sleep. Ports with a GPIO that can sleep, or with no
+> > > > reset GPIO at all, keep the hot reset alone.
+> > > > 
+> > > > Tested on a Linksys WRT3200ACM (two 88W8964 radios, PERST# on MPP45 and
+> > > > MPP46) by unbinding mwlwifi, resetting the device through sysfs (its only
+> > > > reset method is "bus") and binding mwlwifi again: without this patch the
+> > > > driver times out waiting for the boot ROM every time, with it the
+> > > > firmware loads again every time on either radio.
+> > > > 
+> > > > Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> > > > ---
+> > > > Changes in v4:
+> > > > - Drop the core patches ("PCI: Save Root Port state before resetting it
+> > > >   with reset_root_port()" and "PCI: Export pci_reset_secondary_bus()"):
+> > > >   instead of implementing reset_root_port(), drive PERST# from the
+> > > >   emulated bridge's Secondary Bus Reset bit, since PERST# resets the
+> > > >   device below the port rather than the port itself (Bjorn).
+> > > > - Only use reset GPIOs that can't sleep, as config writes hold pci_lock.
+> > > > - v3: https://lore.kernel.org/linux-pci/20261210234128.373447-1-rosenp@gmail.com
+> > > > 
+> > > >  drivers/pci/controller/pci-mvebu.c | 13 ++++++++++++-
+> > > >  1 file changed, 12 insertions(+), 1 deletion(-)
+> > > > 
+> > > > diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/pci-mvebu.c
+> > > > index 4e9544d61622..b08c1aa42b12 100644
+> > > > --- a/drivers/pci/controller/pci-mvebu.c
+> > > > +++ b/drivers/pci/controller/pci-mvebu.c
+> > > > @@ -775,12 +775,23 @@ mvebu_pci_bridge_emul_base_conf_write(struct pci_bridge_emul *bridge,
+> > > >  
+> > > >  	case PCI_INTERRUPT_LINE:
+> > > >  		if (mask & (PCI_BRIDGE_CTL_BUS_RESET << 16)) {
+> > > > +			bool reset = new & (PCI_BRIDGE_CTL_BUS_RESET << 16);
+> > > >  			u32 ctrl = mvebu_readl(port, PCIE_CTRL_OFF);
+> > > > -			if (new & (PCI_BRIDGE_CTL_BUS_RESET << 16))
+> > > > +
+> > > > +			if (reset)
+> > > >  				ctrl |= PCIE_CTRL_MASTER_HOT_RESET;
+> > > >  			else
+> > > >  				ctrl &= ~PCIE_CTRL_MASTER_HOT_RESET;
+> > > >  			mvebu_writel(port, ctrl, PCIE_CTRL_OFF);
+> > > > +
+> > > > +			/*
+> > > > +			 * Some devices only fully reset on PERST#, so hold it
+> > > > +			 * for as long as the Secondary Bus Reset is set. Config
+> > > > +			 * writes run under pci_lock, so only a reset GPIO that
+> > > > +			 * can't sleep is usable here.
+> > > > +			 */
+> > > > +			if (port->reset_gpio && !gpiod_cansleep(port->reset_gpio))
+> > > > +				gpiod_set_value(port->reset_gpio, reset);
+> > > >  		}
+> > > >  		break;
+> > > >  
+> > > > -- 
+> > > > 2.56.1
+> > > > 
+> > > 
+> > > NAK.
+> > > 
+> > > This is mixing two completely different type resets.
+> > > 
+> > > PCI_BRIDGE_CTL_BUS_RESET is triggering the Hot Reset, which is Non-Fundamental Reset.
+> > > PERST# pin is triggering the Warm Reset, which is Fundamental Reset.
+> > > 
+> > > The emulated bridge is implementing the PCIe Root Port and so its config
+> > > space should conform to the PCI Bridge. It should not trigger the Warm reset.
+> > > 
+> > 
+> > This is not set in stone. Technically speaking, PERST# belongs to a Root Port
+> > though the base spec or CEM is not clear in defining it, but we do place the
+> > PERST# signal in the Root Port devicetree nodes.
+> 
+> That is correct. The endpoint device is connected to the Root Port and
+> for resetting the line from the root port (which triggers the reset of
+> the endpoint device) there are many options how to do it: cold reset,
+> warm reset, hot reset, function level reset, (maybe more? I do not
+> remember now).
+> 
+> Warm reset is out-of-band type of reset via PERST# pin and hence it
+> makes sense to define it as part of the Root port.
+> 
+> But it is not important how the Warm reset is done. Theoretically
+> CPU/SoC could have a special register for it (not via GPIO subsystem)
+> and it will do it via its own to pull the PERST# pin. This is for
+> example case when using PCIe switches. They have one upstream PCIe port
+> and N downstream PCIe ports. PERST# pin for each downstream port can be
+> connected to CPU via GPIOs, or they can be controlled via proprietary
+> protocol of the ports of PCIe switch. I saw already saw it that some
+> special/extension of PCIe config space of the PCIe switch ports were
+> used to control PERST# pin of those ports, no GPIO at all.
+> 
+> So how to trigger the Warm reset is the thing of the driver which
+> controls PCIe Root port (GPIO, special thing, proprietary protocol,
+> etc...), and if it is GPIO, it makes sense to be in device tree node.
+> 
+> > But I do agree with you that this is not the *best place* to handle PERST#.
+> > Unfortunately, we do not have hooks in the PCI core to handle PERST# so far.
+> 
+> Maybe it should make sense to define helper function which triggers the
+> Warm Reset on the bus from the specified root port?
+> 
+> Because putting things here and there, in endpoint driver and controller
+> drive, in quirk table and other places... all this makes just a mess
+> without any system.
+> 
+> Anyway, I suggested this about 6 years ago, but nobody supported my idea.
+> Somewhere on the list should be my email with all details.
+> 
+> And we are returning here again.
+> 
+> Lets start with defining a simple API "int pci_warm_reset(struct dev*...);"
+> which will take the root port device and if the PERST# pin is defined in
+> DT, then it will use it for triggering PCIe Warm reset.
+> 
+> And drivers can start using it if they figure out that PCIe wifi card is
+> in broken state (because of HW bugs) from which it cannot be fixed via
+> in-band resets (like hot reset or function level reset).
+> 
+> Any opinion?
+> 
 
-Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
-depending on the VHE layout, and apply the masks in the
-vcpu_write_sys_reg fast path to ensure correct guest behaviour.
+I agree with the API design. And we do have a proper place to define the API,
+pwrctrl framework. But the problem with controller drivers still parsing and
+owning the PERST# GPIOs is still here. Maybe we can have a callback for such
+controller drivers to assert/deassert PERST# from that API and use native
+control for others. We did discuss such design during the pwrctrl rework, but I
+deferred it due to the lack of real need.
 
-Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
-Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
----
- arch/arm64/include/asm/kvm_host.h |  2 +-
- arch/arm64/kvm/config.c           | 20 ++++++++++++++++++++
- arch/arm64/kvm/nested.c           |  4 ++++
- arch/arm64/kvm/sys_regs.c         |  1 +
- 4 files changed, 26 insertions(+), 1 deletion(-)
+> > > If you have a problem with particular endpoint device, which requires
+> > > the PERST# reset, then it is either an issue with the endpoint device or
+> > > with endpoint driver. Afaik mwlwifi driver is not part of the linux
+> > > kernel and when I saw it in the past it was in bad shape, so I would not
+> > > be surprise if it does not work correctly with different types of
+> > > resets. If there is an (HW) issue with device and the Non-fundamental
+> > > reset is not enough, then the device driver should trigger the
+> > > fundamental reset. And not misusing the controller driver for triggering
+> > > the fundamental reset when non-fundamental was requested.
+> > > 
+> > 
+> > FYI: Most of the controller drivers handle PERST# on their own. There is a
+> > pwrctrl framework which is supposed to handle PERST# along with power to the
+> > downstream devices, but most of the controller drivers parse PERST# on their
+> > own. And since we do not have shared GPIO functionality, it becomes problematic
+> > to use PERST# in pwrctrl drivers.
+> > 
+> > - Mani
+> > 
+> > 
+> 
+> So this just proves that hacking the pci-mvebu PCI_BRIDGE_CTL_BUS_RESET
+> does not solve the reported problem at all. If the problematic endpoint
+> device is connected to any other system (e.g. to system which uses any
+> other controller) then the issue stay here. For example if you connect
+> that device on x86 system, the device would not work, because on x86,
+> triggering the PCI_BRIDGE_CTL_BUS_RESET (Hot reset) does not put the
+> endpoint device into fundamental warm reset (which the triggering PERST#
+> is doing).
+> 
+> This change here looks like an unsystematic hack for the out-of-tree
+> mwlwifi driver or hack for the broken PCIe wifi card itself (I saw many
+> of "not so good" wifi cards) which is not able to recover from some bad
+> state.
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 0614c3b3a40d..c7cab3f48149 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -599,7 +599,6 @@ enum vcpu_sysreg {
- 
- 	/* EL2 registers */
- 	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
--	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
- 	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
- 	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
- 	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
-@@ -626,6 +625,7 @@ enum vcpu_sysreg {
- 
- 	/* Anything from this can be RES0/RES1 sanitised */
- 	MARKER(__SANITISED_REG_START__),
-+	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
- 	SCTLR_EL2,	/* System Control Register (EL2) */
- 	TCR_EL2,	/* Translation Control Register (EL2) */
- 	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
-diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-index 6f668148ccc1..a5b9060517f8 100644
---- a/arch/arm64/kvm/config.c
-+++ b/arch/arm64/kvm/config.c
-@@ -1820,6 +1820,26 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
- 	case ICH_HFGITR_EL2:
- 		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
- 		break;
-+	case CPTR_EL2:
-+		if (kvm_has_feat(kvm, FEAT_E2H0)) {
-+			resx = (struct resx) {
-+				.res0 = CPTR_NVHE_EL2_RES0 | CPTR_EL2_TAM |
-+					CPTR_EL2_TTA,
-+				.res1 = CPTR_NVHE_EL2_RES1 | CPTR_EL2_TSM,
-+			};
-+			if (!kvm_has_feat(kvm, FEAT_SVE))
-+				resx.res1 |= CPTR_EL2_TZ;
-+		} else {
-+			resx = (struct resx) {
-+				.res0 = CPTR_VHE_EL2_RES0 | CPTR_EL2_TAM |
-+					CPACR_EL1_TTA | CPACR_EL1_SMEN,
-+			};
-+			if (!kvm_has_feat(kvm, FEAT_SVE))
-+				resx.res0 |= CPACR_EL1_ZEN;
-+			if (!kvm_has_feat(kvm, FEAT_S1POE))
-+				resx.res0 |= CPACR_EL1_E0POE;
-+		}
-+		break;
- 	default:
- 		WARN_ON_ONCE(1);
- 		resx = (typeof(resx)){};
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 78d5b18dbd2d..ba1ac7fe011c 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -2135,6 +2135,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
- 	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
- 	set_sysreg_masks(kvm, MDCR_EL2, resx);
- 
-+	/* CPTR_EL2 */
-+	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
-+	set_sysreg_masks(kvm, CPTR_EL2, resx);
-+
- 	/* CNTHCTL_EL2 */
- 	resx.res0 = GENMASK(63, 20);
- 	resx.res1 = 0;
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 5555e17a7710..910a4c0d6f00 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -394,6 +394,7 @@ void vcpu_write_sys_reg(struct kvm_vcpu *vcpu, u64 val, enum vcpu_sysreg reg)
- 			write_sysreg_el1(val, SYS_CNTKCTL);
- 			break;
- 		case CPTR_EL2:
-+			val = kvm_vcpu_apply_reg_masks(vcpu, CPTR_EL2, val);
- 			write_sysreg_el1(val, SYS_CPACR);
- 			break;
- 		default:
+Hmm, I agree. There is no evidence that the devices failing to recover from Hot
+Reset can be recovered using PERST# assert+deassert. Maybe it is just this
+device's quirky behaviour after all.
+
+- Mani
+
 -- 
-2.56.1
-
+மணிவண்ணன் சதாசிவம்
 
