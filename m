@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C681606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E88606A329
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 18:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HyxAkXpc;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=BZklsW0m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=acWOrzC1;
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=dSyG6m7f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DEZ2SEx+wsDRXWBhGrNyd0yfKZ82Nu8jxyj8agHq624=; b=HyxAkXpc7KnVLT
-	7eA5xrzi59/zDDIPjDLzo/Er5YFJ7vDfqNmsgJVi5E/2lMUliGNBZlGCKCEfzDOh6250UuN4cSSE0
-	c0qcFlbjmfFt8rdLH7VSa/Vauabkc0u7WyDSCu8Sd113MZ6AHLlyOW0LoGjR1Aeq7linhtKRqH/xJ
-	gfpl2fiqgGiSGaGHUkgN1R4xGlCeFZ6MiLl/Bmewf9aHhtWpvnyeBjbS2i2LiRVnbh7Pfkz7QURGk
-	jrCpGSR8d4js31D9H/+qelAHEvsIaiEjMhM+e0C4wV6hN94mMfcFwhaY5a9rlYmokDiYIDsAWQPhH
-	XmUAbeQJAz6AZEpyzvqw==;
+	List-Owner; bh=h75IfgdFsdqP9AIktjUOiQPUGk+TkG58xf0yFOO3+fA=; b=acWOrzC14LsCUG
+	UwdQgbmvbBjWoZ8SM4YS8x7CkW985OIf/Jo3ieg8QGyp7Dn2BIlIEY091yXSYnymmj2d8LgdBYrUV
+	AGp0RcfKyiZOuBhpk3bO7Y7IuttcYLQVeNa8Y2AVdhtgBRI62LXDS8KH0aJ2JwiqISHZoheX/ihYT
+	oREIxWTch+M1EPK2YEYw9S8Te2c6OtAodzui33AybXugCNcUxV/qNCA4R+f0xnL3gTT+ESRy5uGvV
+	hrC07XR1FDfvE/S+PlSIbGkRcGWz1gt8IoqfnoJCEulV4WjL12ubxJ/6CTWHeO7Y2kIcysFjOyul4
+	zMA2A1IU2SURoP9PoJwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGSG-000000009K8-3avp;
-	Thu, 17 Dec 2026 18:43:52 +0000
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
+	id 1xeGSH-000000009Kq-0tlp;
+	Thu, 17 Dec 2026 18:43:53 +0000
+Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGSA-000000009Fs-34LF
+	id 1xeGSB-000000009Gh-3hmw
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 18:43:48 +0000
-Received: by mail-pj1-x102a.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so546518a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 10:43:46 -0800 (PST)
+	Thu, 17 Dec 2026 18:43:49 +0000
+Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3b413997581so579212a91.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 10:43:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797533026; x=1798137826; darn=lists.infradead.org;
+        d=t0.technology; s=google; t=1797533027; x=1798137827; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DEZ2SEx+wsDRXWBhGrNyd0yfKZ82Nu8jxyj8agHq624=;
-        b=BZklsW0m471NgRfWCxvkXwkWjJ3Ggx6AIV7Y0KRHfIN6AU5ezNJbxxK3y5MewTK7In
-         Xepmztn0cTzI0XOHSOz6HR/RZG3Ll5+TIeI93HvUq9uMltvVR2OJy1SyZNDyqX7mAHVd
-         FHeM/gnXaPBj31mvy29Gxh7alQuizwxIeajUPGhnTHqljG+iiS5X8SIDeEIM1H1LaEWo
-         S+O+UwgvB3chSDqACdgom1hbLyiartZg6yKOqzp1xeXVTyeeOGbqHUX2igHivGwMO+s7
-         YViAFzziTVam/AFOu02bqnEXu5waV/JNz+oaae0oFYLXHG1bf5cDKaUWqNGeMF3P7vFC
-         sYgA==
+        bh=h75IfgdFsdqP9AIktjUOiQPUGk+TkG58xf0yFOO3+fA=;
+        b=dSyG6m7fdp3/hNglIs2yXN0UppITw5UZJ6JttClTdMt+uNYeC2XI03weH0a6nYSyGz
+         MQwPC2RxqfKb1GKD3K9v4TqX+I0hIN8x6B/nOROg/Rj2l1fGKSz7cdVXTDicEQ7j01mx
+         pXwuLsT7Mu2Q7rf91NRZe9B/S0grUKkGQEw6oqJmDN4Ji4UtWXND9XInb/3+5gn1jJjo
+         ccO3UEWJTzNRvXQDDKHgRbfdh8kCrVo2VyKEyI4na1G5xwJcCWfLVS+f/RvypH7MZbrg
+         MOIUioMyjKHXj5Dgn8xKn0ddJ0tQk8JpY82hw2l1Pg/x9OHMKMLFydHga4cXYIvinLQ0
+         8XUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533026; x=1798137826;
+        d=1e100.net; s=20260707; t=1797533027; x=1798137827;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DEZ2SEx+wsDRXWBhGrNyd0yfKZ82Nu8jxyj8agHq624=;
-        b=w9MlxFHOKdfzhUUSZDtYd5TSHUqfHrkiCT22pGKM5DadEwDLYUwyT4jWWjFD47+YLY
-         f+Ao/ksxvbqnzEwi2fxrktjJ0Itb52to4RSW8jvQFOf9kaThPQoDnKXVsABU65WEXZSL
-         kVMFAF3+Ok5pl5FophtJPgB7jA3+wE3r60VFeRk82Vb+X0Ivqnz1MlUDCfNDeaezGm25
-         KbkgL3rcrXWIA6c7p8imNQzGLvXFaL6mHjrh62t+e8zeSUrnqr+hhgRlZhFsxQ39mG2X
-         jL8Sttdi7zEY8NynWa5CxPELdJyw9ZEiplKVsm7wvSG35ZRvc7aKCwBtF7GtuSuvxCdv
-         MHlQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYCppPbQqunwdP0HJ+Z1iMEymZ7mmvYQUhJmu7y8eVEL460bORJ5pqM3mN6ISGogay8XaOAGvinJGzMEWE2s8o@lists.infradead.org
-X-Gm-Message-State: AB4q+uGuEVWJlHWkgxF0NbM1owfCSytMbVcIqvFRwQNsmKl9p+lMqxPK
-	CPwUIG6KQ9+rGI7tkeU0oO7+84LsiHsJ/pAFRM4V2o8y1zaLADnftpFdngtUBR5d4lg=
-X-Gm-Gg: AZFdTZekE35/S1I1ZHWfeH4blKiBKjl4RtwlqfdKpMOIk41GBC3LalZHfbrPUcR8hco
-	wwdaa77dfmt2X7Ao1XocAfuww5pjiM8bzZ1SZrFptxyVVZAMKPz3dMzjN4P0OLSv4R/ZSjw3q4W
-	a5hH//hjFmCBTv36TENRZsyn4Nd0+SLcSdx7S7RCQ6ryvvhDzjAqkmxRzgCW6hU/OWx/aJiNk4Z
-	PZdyxe+v+CY/I4qpIjFYyz3BYJ+YFxTXV58Nm/ST4BDaDUgOnc4cYTZ4j+qaFStTvkDOCHp+OaL
-	FF2aTZwpfAkwTYOFe1plI3PF82AYkVnq3zG3AT+Q4qy3XeShO9skyhIqQHk7gFhCz/72ud+iwS6
-	AkqLLC7tLojxHnWpG+yP8iIlX00+XefuSzRKa2ag4LxN3v4mn585E1iRtHkzW7HA7QI4R5xx8av
-	tgxa8eeILar9IcSmD33mDup6TkwedUkGmzGuAzZWXUU4ZBNH6+bLB6T7lbz/jW04/Ga8Dt7SrTr
-	ledp24dPXWIw3NaXjG//MNorDKSto/qv6HhjhPXEPmVoO+M/R0A6RjuNzcA22PpPOPChn88VBP9
-	w518QNMJH2wyVU5MYZMxvECphxbJisWDywYkyM9ep5xsMvpH+CoSgAQFQ6WCZ0V0Kjeel1RXe43
-	htXEum/RePkk=
-X-Received: by 2002:a17:90b:4fd2:b0:3ab:2d17:51c5 with SMTP id 98e67ed59e1d1-3b96f59b011mr2803936a91.6.1797533025739;
-        Thu, 17 Dec 2026 10:43:45 -0800 (PST)
+        bh=h75IfgdFsdqP9AIktjUOiQPUGk+TkG58xf0yFOO3+fA=;
+        b=bkmhqOX5D+RTfk2sTBJaeuTD4Qc9Ry18+SGmzCT6mK5FCLnuVJ3660I4tJhPSsrkGK
+         VaziDCm0L0UK0lz9jCSfKVSwSh9uoLNZ3aQf0Y/KCAJI2jpPs7G4Iligj8PIHVTE8F8x
+         PTXU9aCfov4kqJEgHUTgAWEywVCdpCcT3+DrFvP5D3vNog+uJsqfLJdLUtGcx8KUebMT
+         NnUUcEVEKc5PrGmItgeNTN2T4p/+PlHgTWjlGROnfWJ01faLqUZfIBVNx+LHoDjIjj2L
+         xfy8YWU7bxKBnCoc5KaoqU/HYBTK/9OxVTUYl/PLx6GeD7k1tygp2prqA0qhbBOAoTSB
+         3agQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0BIV4Pr20E3P12ur1/xq7SO6n2YrxAySzs3Dnl3vh+oxXMcGtK2RimQnFH6Ta3ldbVtr2asQpM2OsXdzXoLWg@lists.infradead.org
+X-Gm-Message-State: AB4q+uHhqd6ColJ4/GbDjfkEe2UfPijmmTgE2mnSgfq76JamolSQBGHu
+	u0/hvRWeos1DENPgO4M2/yqRSSVmmx+GWFEsmZy0zjCGDx+yCSPyyLHzrxGYxlfVJL4=
+X-Gm-Gg: AZFdTZevohFpyfriatNn/ZtRL1356z94lnsNGhx607LMoqmm4Xsj2W5Ghpjbw2Wr6a4
+	vl3DKHErzaeR4oukTRaHz2++aZmRmK6naouaqe60kfdYFmt8kYiaKJe2NmIa/XKB2b1OfYihpT3
+	yFc+GojdPsFEp5F30Q8m05EhpVEMuyY8s6Yv96VzHu6cPrIwxZ4Zen+0QTV94NwROyxiRCCQvf2
+	5O7C9f0UQsjPh0W4EYDTXp22w489csEDpQ5htyK+UhddGyeg8azYwAjW+Kp7NMIIcdj9ojFOaNu
+	QJwrvOYBfpJX/LsWZ2x4ikzI4jRyT4ndt2XClSRP+MLtqe0tujMOj8jaWgdpWV4I4OklkEcJddh
+	mqEJky+hQFXyLVHE71NgtjtVCIBmyMHIz6OM3Lm6TjLnSg9CZ715W2rRnY89nJfS0eij9wzEhxw
+	4NRb4uWB1PWs+rLr3A0VR23cN3JnUrt8Ys5n6m9A2oRGq8cDrrYyw+Q0pgiAgHEd+p66NtiUmkn
+	MVELmhV7JsSIaKwmx9PYG5H1Jmc0ajVK8glZFJh6+mZjoYcNUC0pg4RajZAf6g91rKL5ItZRf6d
+	HtaOT6s2hAbdBTwaVvxnHGlaXhg8hW5Ab6U273u+iNdVvBMu6r+vdvnxD9ZJc6j9GVeWxXyFzwO
+	csBs+Yw6dr9A=
+X-Received: by 2002:a17:90b:2552:b0:3b4:c9f8:abce with SMTP id 98e67ed59e1d1-3b97025f495mr2102060a91.35.1797533027247;
+        Thu, 17 Dec 2026 10:43:47 -0800 (PST)
 Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.44
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:43:45 -0800 (PST)
+        Thu, 17 Dec 2026 10:43:46 -0800 (PST)
 From: Graeme Smecher <gsmecher@t0.technology>
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -118,9 +118,9 @@ Cc: bpf@vger.kernel.org,
 	Meghana Malladi <m-malladi@ti.com>,
 	David Carlier <devnexen@gmail.com>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net v2 5/9] igb: free the frame copy when XSK zero-copy XDP_TX fails
-Date: Thu, 17 Dec 2026 11:43:22 -0700
-Message-ID: <20261217184316.28888-16-gsmecher@t0.technology>
+Subject: [PATCH net v2 6/9] gve: free the frame copy when XSK zero-copy XDP_TX fails
+Date: Thu, 17 Dec 2026 11:43:23 -0700
+Message-ID: <20261217184316.28888-17-gsmecher@t0.technology>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217184316.28888-11-gsmecher@t0.technology>
 References: <20261217184316.28888-11-gsmecher@t0.technology>
@@ -128,8 +128,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_104346_785582_EC1648C9 
-X-CRM114-Status: GOOD (  13.89  )
+X-CRM114-CacheID: sfid-20261217_104347_947958_C5B4F4EE 
+X-CRM114-Status: GOOD (  10.60  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -150,53 +150,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
-and releases the original. If there is no Tx ring, or
-igb_xmit_xdp_ring() fails, the copy is leaked. Free it.
+and releases the original. If gve_xdp_xmit_one_dqo() then fails, the
+copy is leaked. Free it.
 
 Compile-tested only.
 
-Fixes: 2c6196013f84 ("igb: Add AF_XDP zero-copy Rx support")
+Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path for AF_XDP zero-copy")
 Cc: stable@vger.kernel.org
 Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
 ---
- drivers/net/ethernet/intel/igb/igb_main.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/google/gve/gve_rx_dqo.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 131df3e09ba1..b6ccb8b9d88d 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -2955,6 +2955,7 @@ static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+index b4dbfb1ba39b..d40aa660325e 100644
+--- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+@@ -669,6 +669,10 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
+ 	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
+ 	spin_unlock(&tx->dqo_tx.xdp_lock);
  
- int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
- {
-+	bool zc = xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL;
- 	struct xdp_frame *xdpf = xdp_convert_buff_to_frame(xdp);
- 	int cpu = smp_processor_id();
- 	struct igb_ring *tx_ring;
-@@ -2969,8 +2970,10 @@ int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
- 	 */
- 	tx_ring = igb_xdp_is_enabled(adapter) ?
- 		igb_xdp_tx_queue_mapping(adapter) : NULL;
--	if (unlikely(!tx_ring))
--		return IGB_XDP_CONSUMED;
-+	if (unlikely(!tx_ring)) {
-+		ret = IGB_XDP_CONSUMED;
-+		goto out;
-+	}
- 
- 	nq = txring_txq(tx_ring);
- 	__netif_tx_lock(nq, cpu);
-@@ -2979,6 +2982,11 @@ int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
- 	ret = igb_xmit_xdp_ring(adapter, tx_ring, xdpf);
- 	__netif_tx_unlock(nq);
- 
-+out:
 +	/* With zero-copy, xdpf is a copy: free it */
-+	if (unlikely(ret == IGB_XDP_CONSUMED) && zc)
++	if (unlikely(err) && xdpf->mem_type == MEM_TYPE_PAGE_ORDER0)
 +		xdp_return_frame(xdpf);
 +
- 	return ret;
+ 	return err;
  }
  
 -- 
