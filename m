@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74F9606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 15:18:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06B5606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 15:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jVEsiBMz;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=H1djetet
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=34zvVvjI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf48TwsD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OY1MSlLoU1h/dDLJJlCEf8sFdu02E1kqWI8ooSrJ3g4=; b=jVEsiBMz+2L6C93u7W2LYZjCh/
-	S03Bg2ghgn4bAPadxUk++GEN0ERnm0fxCnAzkSFlhWZxMoowD0eLrpd2K6F1gDjKeJ8kU+Tgf89sL
-	Tmag/hEY08XXI+XBOm0yNoh4SpaOSlmQ076fHAVdtKxvHXUfy56zX1vw3q7pWl5KNXR1nUfkvHQQs
-	y6oRBb9yUIpKrEq6vR/JdPeNGHi2rqSsiVyVDA8X00fgQfVN6Q5ZKNDHKvfT3CGZZHwriRMECmN+D
-	nJpmnxNQ0aSH6pX1Fcad0lhnmSsjL15lkpAEpVoeih/nKwOo9eoKO2xBrUKopyzbTjUJGCpezRVeR
-	OD1LBA/w==;
+	bh=O/39WhtgIUPIKhMVmN5HBkv0WcxUbSn53+afeef2Pp4=; b=34zvVvjIhp7GJWyoKRZPeN6VNq
+	w3wLPWkvtDY9Mk7is+XkC/qJxmEG+NHhraZL8RX7K/Dl4oUALP99q2y7t6th3i9hbr6iyZ2zMhbqS
+	9nUeohf8lpH0bM9XnX0KHviwayTsaC3D6AWMXFuKUGYtZt3i9RNJCSaI3poMNZ+RWC9S4jAPfJ6y4
+	BLcQlihMoTAxzpYDk18rYC+zfRDW2sveW3OnJha2bI96SwIOSxiD4oA8Q0MiGc7Pu+f9KoXmtU37t
+	jhFgb+ZEORF8WPfjbWZ0mxQKC6yPyYOT1hPIvugrx58RJcS436La2/0eSryc+0zZuBYFkgLB4I2/O
+	KFu6dLRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDF5-0000000HBgQ-43Zt;
-	Thu, 17 Dec 2026 15:18:03 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDF3-0000000HBei-3FfM
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 15:18:02 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8FE6A143D;
-	Thu, 17 Dec 2026 07:17:54 -0800 (PST)
-Received: from e142392.arm.com (e142392.arm.com [10.2.213.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DD33B3F632;
-	Thu, 17 Dec 2026 07:17:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797520677; bh=wdIki6mo3P0omd0M2evEEmVYTkTpyIrvrYj3vlM04v0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H1djetetk6LXVlubVQnD9ThKyoRjTRpX8dMkBHGreGSwnms1wmIydhBuqYjMT4RHm
-	 OrpmUuItQH0LERNWDha9XqGnyaaLPyhIym1MC21tKlrX+Y/Ea6pyoBJIcsvuAnJRXA
-	 3qVDKZUw8esfSfMa9UBIwF7xmiUCiuyYthFHuQQs=
-Date: Thu, 17 Dec 2026 15:17:48 +0000
-From: Kristina =?utf-8?Q?Mart=C5=A1enko?= <kristina.martsenko@arm.com>
-To: Jinqian Yang <yangjinqian1@huawei.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, linux-doc@vger.kernel.org, maz@kernel.org, oupton@kernel.org, 
-	yuzenghui@huawei.com, wangzhou1@hisilicon.com, zhengtian10@huawei.com, 
-	linuxarm@huawei.com, pbonzini@redhat.com, fuad.tabba@linux.dev, joey.gouly@arm.com, 
-	seiden@linux.ibm.com, prime.zeng@hisilicon.com
-Subject: Re: [RFC 0/6] KVM: arm64: Add support for virt TLBID
-Message-ID: <3el7wkjf4augutvbitrkrei64zu5sgfux6kj74jxriiztrjpg4@b3ttb3svm7t2>
-References: <20261030065617.4090073-1-yangjinqian1@huawei.com>
+	id 1xeDGW-0000000HBsT-0tuX;
+	Thu, 17 Dec 2026 15:19:32 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeDGU-0000000HBrm-0pw5;
+	Thu, 17 Dec 2026 15:19:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B494140F20;
+	Thu, 17 Dec 2026 15:19:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A78071F000D9;
+	Thu, 17 Dec 2026 15:19:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797520769;
+	bh=O/39WhtgIUPIKhMVmN5HBkv0WcxUbSn53+afeef2Pp4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Nf48TwsD5/mFFSvgQe+2UY/EvHLBj49zC99jkWNzRJfTtJEuUspHiLSN0zJIKkh+m
+	 zIBSfVV89nnjvCqarj/20By9objG4OKkbRXhxcPS727FDIbYN6wSnAzaYyjRL9SECp
+	 iBwGe2aufg26OLGDyvo0pPaVdH/rNBVaBu2hSNlkOYgdlsWWAeh+WDmhs8rpKEv+V1
+	 Fufdk8j4nEqN9y3LjBykhqLtAS4BN8hTboaZM4b/eZGiM2fe2gUTr20l9Ye2PFeDXs
+	 /1vw2KZG+VT1MX0F/P35hsVeRfLEuxpzSZoCoJXEq0/fpE21yo0YOnnW/7OAiouH/0
+	 cirOOnpPlxqAQ==
+Date: Thu, 17 Dec 2026 15:19:22 +0000
+From: Mark Brown <broonie@kernel.org>
+To: David Heidelberg <david@ixit.cz>
+Cc: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Message-ID: <a519d763-dc53-4361-ae31-5fd00d7d1e28@sirena.org.uk>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+ <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
+ <4f4210fc-1003-455a-8059-c9130548a47d@sirena.org.uk>
+ <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="f7BETzq9hka9Vaky"
 Content-Disposition: inline
-In-Reply-To: <20261030065617.4090073-1-yangjinqian1@huawei.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_071801_849689_86A32A12 
-X-CRM114-Status: GOOD (  11.04  )
-X-Spam-Score: -4.4 (----)
+In-Reply-To: <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
+X-Cookie: You are magnetic in your bearing.
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,30 +92,59 @@ X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jinqian,
 
-I had a look through the series and had a few high-level questions.
+--f7BETzq9hka9Vaky
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Fri, Oct 30, 2026 at 02:56:11PM +0800, Jinqian Yang wrote:
-> This series adds virtual TLBID (vTLBID) support for KVM guests, built
-> on top of Kristina's TLBID domains RFC [1]. It lets a guest use TLBI
-> domains of its own, translated by KVM into physical domains via the
-> VTLBIDn_EL2 registers, so guest TLBIs only reach the physical CPUs
-> where the guest's vCPUs actually run.
+On Wed, Dec 16, 2026 at 07:56:00PM +0100, David Heidelberg wrote:
+> On 16/12/2026 17:29, Mark Brown wrote:
 
-Do you also plan to use TLBI domains for guest stage 2 invalidations
-that KVM itself performs? For example in __kvm_tlb_flush_vmid_ipa().
+> > Please delete unneeded context from mails when replying.  Doing this
+> > makes it much easier to find your reply in the message, helping ensure
+> > it won't be missed by people scrolling through the irrelevant quoted
+> > material.
 
-> Known limitations:
-> 
->  - VHE only: VTLBIDn_EL2 cannot be written from EL1, so vTLBID is
->    disabled on nVHE hosts.
+> I did. Maybe not all of it, but partly I did.
 
-Does this mean that vTLBID is also disabled on hVHE (and PKVM) hosts?
-Would it be possible to write VTLBIDn_EL2 during guest entry/exit,
-somewhere in __kvm_vcpu_run()?
+No, for example you didn't comment on the Kconfig at all but you left
+all the changes in Kconfig in the context.  There were also well over a
+hundred lines including quite a few entire functions between your
+comment on tfa9873_parse_container() and whatever was before it.
 
-Thanks,
-Kristina
+> I think this is second time I'm receiving this, and I would suggest
+> proposing actionable solution to this than removing of hundreds of line by
+> hand (as I do now).
 
+That is exactly what you should be doing, yes.  Some judgement is
+required.
+
+> Maybe we could use Forgejo/Gitlab or another solution, which doesn't, by
+> default, suggest to sent in a reply all hunk?
+
+No, this has been discussed countless times before.
+
+> Or do you have some good plugin for Thunderbird to handle this, instead of
+> manually deleting part I reply to?
+
+I'd expect that just selecting text as you read through the mail should
+work well, it seems to for me.  I'd guess some LLM thing might be able
+to do an OK job, though there's obvious risks with that approach?
+
+--f7BETzq9hka9Vaky
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj/XoACgkQJNaLcl1U
+h9DcNQf/WH6gMZ7QTnR/knTiZShByc7IvIKwyH6LBR+Z2HH9lE+xQ1Ow2Ahk/RZl
+LvDgR/1tQv7mdAekhnZhMQyVDBG6ZJd93Hu09S9dfgvQLHipvOBXDjkjKBT7ufqi
+wl0NW+6zJ7VhBmxDKfNWPNDjVp1oST7A0q19gt2d6GCHn10Qp6tulhE6kPaybFef
+4F6AJZ4Iq8WpXKrziXH7jFraSLc9BABxdTha1W52riWKge00Wvf9hIZHnogz+Vmd
+e43CD3+qhIG80YOGpL7TK+d7goTOYb2ZH/qXHqnFhFJ23THKomNcwBDaYfiC102+
+rEUn+ZsmFFPEg1xrx+lqgjtxolcjVA==
+=R47A
+-----END PGP SIGNATURE-----
+
+--f7BETzq9hka9Vaky--
 
