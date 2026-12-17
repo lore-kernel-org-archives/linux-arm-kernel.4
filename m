@@ -2,94 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736EF606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:18:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF32F606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p8cKwZeB;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=bp4k/5wx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B2pFn06J;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1p+uLeL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8gviesKU9AEXe8MzITfIphdh8ZOHR/G/UKTV+SxAQ7I=; b=p8cKwZeBu90r0JvzqqR8vvEV+p
-	0V+97+LxWivt7hL7w1XH5uPzINZ+bbEuD+YPVtD8NSw4swisI7/uP4V/wWLaWBXZuT8in0/iT9glE
-	BiStRLRHdURQ7lqVF7+PCttnebI3JjcDo1dLVFpsv/craU+D3tjt0ZmdhYeAP9QkM4h1i2jrfIrvf
-	CeK4iFehJ3H69mL+HweveTvjrB1N0IEOKjIlrtQiA+OdsxJUQ92U+3zsljc/4Nt3tAMWo/cCqdIzf
-	heVl5DbZPNaVQ156+lHD7qreKChwsbRU7iRSaWSde0AxqGHBVpB19KBE3/vljtodJNuXUBEZEyziJ
-	367wER2A==;
+	bh=LDW6nshI5gBiYkhWJAmPs8OUOWWtDwur4/wEo4DABAY=; b=B2pFn06JVxyCfYLfqbP/HBk0M/
+	ib1kC1WrU5Elj1ZQFEPJN30G+fMZcRey6u3riwjg7ph3S/8b7gRu7n7QTd/fpD9Onr4YepsrzIoqJ
+	jR6KZ2o6Gp2+6jMV3rdgF1OHKdYRnC9XNQYRrbKFBuJP81MFVJh3n6N6iMU6/7AIkbbLnlTMK1MJi
+	nSditjMdHSTE9zxfwnCdRCFmsuamARapwTMGaZeIDT2mNloW90q+XSpxL9VMwU5sAYpJsK2znFhNQ
+	NOI4g40sje2eXlSWtc9QTJoKjbiP8RDoU5z395KPzRS5yFnbT39D48QlqhrYEo0/E51hVBtmv2PTh
+	AFPoFyng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3sh-0000000FirO-1YTw;
-	Thu, 17 Dec 2026 05:18:19 +0000
-Received: from esa9.hc1455-7.c3s2.iphmx.com ([139.138.36.223])
+	id 1xe3x1-0000000Fj1b-3fkq;
+	Thu, 17 Dec 2026 05:22:47 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3sd-0000000Fir1-3cMI
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 05:18:17 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797484696; x=1829020696;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=vNA+tNaK/XAm6xXtjYi0BEgaIudXbgdu5mF+6gC5TCU=;
-  b=bp4k/5wxetZ8PQxJAGQwyAi59kSJagjc9KJqdqZG8+qYe0Cwh7Ge4z/s
-   NG2ylthTS1b7N7QFVgSLR8nPiRBaTmg6KxaxjtDHfMqivXB/4koK7wY9t
-   KhxgROeicIlr6pVq8AisxoZ196JHOPTEe+Ii0SnKDW5Ap21QN6X25RyIo
-   0vZ8/vQvK0XMw58VTUIEupBspkoNg1oMZlVJswQy+6LmsD1sDBtSoTjA5
-   ITdwJBPVPwgsyk68Z60LZonTZ7ur4Npbt9ztuIDB7GbcuCs8m0mUmNP12
-   MpDa5e9xJxoF0QHFSg0NvkBFi1f1m3/sEk95zgmV9FvLx31B6tg4kJpU+
-   w==;
-X-CSE-ConnectionGUID: r+YHJMPcSQ6Z3B90BzuB7Q==
-X-CSE-MsgGUID: Ufn097l5REKnJpToMk4vOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="253318026"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794841200"; 
-   d="scan'208";a="253318026"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa9.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:18:13 +0900
-Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
+	id 1xe3wz-0000000Fj17-1b1s;
+	Thu, 17 Dec 2026 05:22:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B04A846815;
+	Thu, 17 Dec 2026 05:22:44 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797484964;
+	b=mIXVU2Vgf2m6VSks2CnGurSIge78m3e3XoBr7dO42bfI7jQBp0V0+Qa/cYWwqk+SGiOf
+	 Qdj9ZnGKLo8H+kEeBIbzHJLuejH0eVyW8DTdMAHnJ3sYBPQrOhh7JOnVrVDRpJXXKCPPu
+	 g047JgUV6XobQrBPXG2AnsVFkwyMB6L+BMsi1tgTWTUC6ky+O+z+yRWwgqudEC9Hv+v9A
+	 +ltOcnBWWU4CaM4IquIxyxDCRTi634gHt3l8jL/vawsYO3WRHP4cCM4+EVmzmFw9h4bl1
+	 MXbylesy3vUbgG+M2SBrE3wv0zhOrFqODMMMV21e2kJgLjFmg9NekrAusH2TjMIqP+g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797484964;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LDW6nshI5gBiYkhWJAmPs8OUOWWtDwur4/wEo4DABAY=;
+	b=h6jvsvh0Q6a/U6+UjqbTqh1tJQ2bLnSxRNSFiRwWolvbzA0qr5CV5U5fpmJOszitqQLr
+	 7iC4dB/1fT43dGETQE+v/zL94QXGSuRnxxt4keKEJvnCs4WYBAzJbs2FuIak6QkkDxBxR
+	 isHoMJc/z7fJ5T8oNCYEd8gNf51abWdT/nhbX87v5TeqNHQVUvnTzThoc2DI2BIBWPHy7
+	 8HsdPjzcWUJDsAsDdrBg9QxJLfMEITcU2Y3K+fTf75tfRyHBINFnLZe6yxRJYs+K+83SL
+	 sxrj22rm+kKT+JBmYHt98/SXnJt93mXAmcwcsvQrlegkK4xaHVYLfw3+Yz15rg20ZDA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 1C70EC023DC
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 05:18:13 +0000 (UTC)
-Received: from az2nlsmom2.o.css.fujitsu.com (unknown [10.150.26.200])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id D034E1400624
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 05:18:12 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.239.116])
-	by az2nlsmom2.o.css.fujitsu.com (Postfix) with SMTP id 559641800D6D;
-	Thu, 17 Dec 2026 05:18:03 +0000 (UTC)
-Date: Thu, 17 Dec 2026 14:17:58 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
-Message-ID: <ayNvXadIuzzLMNSP@FCCLS0092175.localdomain>
-References: <20261216161749.161009-1-steven.price@arm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id C77F51F01564;
+	Thu, 17 Dec 2026 05:22:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797484964;
+	bh=LDW6nshI5gBiYkhWJAmPs8OUOWWtDwur4/wEo4DABAY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=H1p+uLeL8Apeq4yqT9KozvqPPynmcIFkLO6b1u8bO1JSxwjHBfy+mvp56ijgBBF4W
+	 X29WiGJKTMb+h4n5JI0FSDI5Fjbj39M0A67rk97KysRdoE9qG0Mt/EQhY2035+vzjo
+	 GeVImuKE9y5m0tMuMU94qnN9xRurbvctnp2oqzI81VfBUr+c28m0t+tXGbWlvczdSE
+	 v3/WuBSp1u08fCikxBNrQT4LhAtRUydw7v01NcEAQ9/aTjhiEA3k4ced2n801jfKeX
+	 efLPdHhsig67a11QvwC3IR69+dPbJWnvHrtm4RaPW/B875aZLlwkQ9uSVkWBkYIUZl
+	 VABjI87mdC/+Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 51FDF54A82;
+	Thu, 17 Dec 2026 05:22:43 +0000 (UTC)
+From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 00:20:20 -0500
+Subject: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
+ controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_211816_396418_657FB32F 
-X-CRM114-Status: GOOD (  16.50  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
+In-Reply-To: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Haipeng Lin <jimmie.lin@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797484962; l=7012;
+ i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=4/toswU0QCokWbiOj5EYKqGD3QPiDd11/iNkZXbvhtI=;
+ b=ZDBXlT6n8o80T/Yc6r6d2ngxXNTKc0MP4waMt7v6aaT15oXAHjRzAJLZJSVFzwmK1usKArNyP
+ iukvem1WwZwBTZnMxTphM2ecnsbO9fr24NMVygZ45nZN+Z+p47TBH3o
+X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
+ pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
+X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
+ auth_id=1164
+X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,47 +112,240 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: jimmie.lin@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16 16:17, Steven Price wrote:
-> This series adds the memory management plumbing for CCA, building on the
-> basic RMM support [1]. Thanks to everyone who reviewed and tested the
-> earlier versions. Because of the changes to the teardown paths I
-> haven't kept the Tested-by tags and I'd appreciate it if you could double
-> check everything still works.
-> 
-> The first patch is new and rejects unexpected stage-2 access-flag faults
-> for both pKVM and CCA Realms. The remaining patches introduce internal
-> Realm VM state, prepare Realm stage-2 setup and teardown, and provide
-> RTT mapping and invalidation helpers.  Realm memslots are restricted to
-> the lower half of the IPA space because the protected and shared halves
-> alias each other. The final patch connects the helpers to KVM's stage-2
-> MMU operations.
-> 
-> This is the memory management portion of the larger Realm host series.
-> Realm descriptor creation, REC entry and exit, activation, and the new
-> uAPI follow in the integration stack. This series alone does not enable
-> Realm creation.
-> 
-> The integration branch [2] includes Realm creation, REC entry and exit,
-> and the remaining host support on top of this series. The MM branch [3]
-> contains just this series.
+From: Haipeng Lin <jimmie.lin@gmail.com>
 
-Hi Steve, thanks for updating the series.
+Add devicetree bindings for the MediaTek MT6835 pin controller
+covering 193 physical GPIOs and 20 EINT-only virtual GPIOs
+across 9 GPIO/IOCFG register bases and 4 EINT blocks.
 
-I tested the v8 integration branch, booted Realm VMs, and ran some
-workloads inside them on our real hardware. I haven't encountered any
-issues so far.
+Most pins use standard pull-up/pull-down configuration.
+31 pins use PUPD/R1/R0 pull configuration (MTK_PUPD_SET_R1R0_*), and
+the 20 I2C pins (GPIO127-146) also support raw pull-resistance
+selection (MTK_PULL_SET_RSEL_*) as on MT6858.
 
-For the series:
-Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+---
+ .../bindings/pinctrl/mediatek,mt6835-pinctrl.yaml  | 199 +++++++++++++++++++++
+ 1 file changed, 199 insertions(+)
 
-Thanks,
-Kohei
+diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinctrl.yaml
+new file mode 100644
+index 000000000000..3488cc9cdb1f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinctrl.yaml
+@@ -0,0 +1,199 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pinctrl/mediatek,mt6835-pinctrl.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MediaTek MT6835 Pin Controller
++
++maintainers:
++  - Haipeng Lin <jimmie.lin@gmail.com>
++
++description:
++  The MediaTek MT6835 pin controller is used to control SoC pins.
++
++properties:
++  compatible:
++    const: mediatek,mt6835-pinctrl
++
++  reg:
++    items:
++      - description: pin controller base
++      - description: lm group IO
++      - description: rb group IO
++      - description: bl group IO
++      - description: bm group IO
++      - description: br group IO
++      - description: lt group IO
++      - description: rm group IO
++      - description: rt group IO
++      - description: EINT controller W block
++      - description: EINT controller E block
++      - description: EINT controller S block
++      - description: EINT controller C block
++
++  reg-names:
++    items:
++      - const: base
++      - const: lm
++      - const: rb
++      - const: bl
++      - const: bm
++      - const: br
++      - const: lt
++      - const: rm
++      - const: rt
++      - const: eint-w
++      - const: eint-e
++      - const: eint-s
++      - const: eint-c
++
++  gpio-controller: true
++
++  '#gpio-cells':
++    description:
++      Number of cells in GPIO specifier. Since the generic GPIO binding is used,
++      the amount of cells must be specified as 2. See the below mentioned gpio
++      binding representation for description of particular cells.
++    const: 2
++
++  gpio-ranges:
++    maxItems: 1
++
++  gpio-line-names:
++    maxItems: 213
++
++  interrupts:
++    description: The interrupt outputs to sysirq
++    maxItems: 1
++
++  interrupt-controller: true
++
++  '#interrupt-cells':
++    const: 2
++
++# PIN CONFIGURATION NODES
++patternProperties:
++  '-pins$':
++    type: object
++    additionalProperties: false
++
++    patternProperties:
++      '^pins':
++        type: object
++        allOf:
++          - $ref: /schemas/pinctrl/pincfg-node.yaml
++          - $ref: /schemas/pinctrl/pinmux-node.yaml
++        description:
++          A pinctrl node should contain at least one subnode representing the
++          pinctrl groups available on the machine. Each subnode will list the
++          pins it needs, and how they should be configured, with regard to muxer
++          configuration, pullups, drive strength, input enable/disable and input
++          schmitt.
++
++        properties:
++          pinmux:
++            description:
++              Integer array, represents gpio pin number and mux setting.
++              Supported pin number and mux are defined as macros in
++              arch/arm64/boot/dts/mediatek/mt6835-pinfunc.h.
++
++          drive-strength:
++            enum: [2, 4, 6, 8, 10, 12, 14, 16]
++            description:
++              Drive strength in mA. GPIO79-84 support at most 8 mA, and GPIO159
++              has a fixed drive strength.
++
++          bias-pull-down:
++            oneOf:
++              - type: boolean
++                description: normal pull down.
++              - enum: [100, 101, 102, 103]
++                description: PUPD/R1/R0 pull down type. See MTK_PUPD_SET_R1R0_
++                  defines in dt-bindings/pinctrl/mt65xx.h.
++              - enum: [200, 201, 202, 203, 204, 205, 206, 207]
++                description: RSEL pull down type. See MTK_PULL_SET_RSEL_ defines
++                  in dt-bindings/pinctrl/mt65xx.h.
++
++          bias-pull-up:
++            oneOf:
++              - type: boolean
++                description: normal pull up.
++              - enum: [100, 101, 102, 103]
++                description: PUPD/R1/R0 pull up type. See MTK_PUPD_SET_R1R0_
++                  defines in dt-bindings/pinctrl/mt65xx.h.
++              - enum: [200, 201, 202, 203, 204, 205, 206, 207]
++                description: RSEL pull up type. See MTK_PULL_SET_RSEL_ defines
++                  in dt-bindings/pinctrl/mt65xx.h.
++
++          bias-disable: true
++
++          output-high: true
++
++          output-low: true
++
++          input-enable: true
++
++          input-disable: true
++
++          input-schmitt-enable: true
++
++          input-schmitt-disable: true
++
++        required:
++          - pinmux
++
++        additionalProperties: false
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-controller
++  - '#interrupt-cells'
++  - gpio-controller
++  - '#gpio-cells'
++  - gpio-ranges
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/pinctrl/mt65xx.h>
++    #define PINMUX_GPIO129__FUNC_SCL1 (MTK_PIN_NO(129) | 1)
++    #define PINMUX_GPIO130__FUNC_SDA1 (MTK_PIN_NO(130) | 1)
++
++    pio: pinctrl@10005000 {
++        compatible = "mediatek,mt6835-pinctrl";
++        reg = <0x10005000 0x1000>,
++              <0x11b10000 0x1000>,
++              <0x11c40000 0x1000>,
++              <0x11d10000 0x1000>,
++              <0x11d30000 0x1000>,
++              <0x11d40000 0x1000>,
++              <0x11e30000 0x1000>,
++              <0x11eb0000 0x1000>,
++              <0x11ec0000 0x1000>,
++              <0x11e60000 0x1000>,
++              <0x11ee0000 0x1000>,
++              <0x11de0000 0x1000>,
++              <0x1c01e000 0x1000>;
++        reg-names = "base", "lm", "rb", "bl", "bm", "br", "lt", "rm", "rt",
++                    "eint-w", "eint-e", "eint-s", "eint-c";
++        gpio-controller;
++        #gpio-cells = <2>;
++        gpio-ranges = <&pio 0 0 213>;
++        interrupt-controller;
++        interrupts = <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
++        #interrupt-cells = <2>;
++
++        i2c1-pins {
++            pins-bus {
++                pinmux = <PINMUX_GPIO129__FUNC_SCL1>,
++                         <PINMUX_GPIO130__FUNC_SDA1>;
++                bias-pull-up;
++            };
++        };
++    };
+
+-- 
+2.56.1
+
+
 
