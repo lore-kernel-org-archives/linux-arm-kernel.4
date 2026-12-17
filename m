@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC579606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 22:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD77A606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 22:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zsLzbmiG;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ItqBsiYb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XhIHioJq;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LBmilesL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=szyXlu+StIt7h5m99zmwHS7wOGRk3v1xyJVPkstoaB0=; b=zsLzbmiGi31qnV
-	IRFYjNRlznuOMbDPiRnfQAAonyjQMk4HmHgn0fHGE22yO501RojWCQvKaqH6laTBJ0+rP9g26Aspd
-	PNUQ9KEsCT3aIlWLUOrb6/rxb4zeCf/e49zBOHtsBr3r7La1wKueX5IfbNrQOKyANf30bi4y2JKps
-	eUc6+HoFfldukWs8L8OxE2vzlIlAcxt+No8AvFNM1ILusu92vtwC4YtM10oxZaH0IMLYhWKi3Eavf
-	YKVhun6NRzHeFenErqkwOpZgIMJjLPLwWzBPok4Syl35Wfmfi1Ti1P/STXCVmXqOqI/Vvqx71H43M
-	0/nMNuWcBLJqXL8CdsxQ==;
+	List-Owner; bh=B4BL8rSwY6dkkk2r2HV/YZpPTZ76bXZWzrEmaNVTiis=; b=XhIHioJqDd3N6W
+	07dUdb8Y7MM+qgsIQatzROWStALsB72y+PzCi8AFkpCK3htwQNUS39HTOmjW95j/X1u9utiLGsyq3
+	T4ObxVMXTrcQoPQKZ3yTeBJOQT+0Q/1RyQI2OWvYw1A6gSTV3C5x3aqhu2V7uFE36DocaHyQXE2rf
+	zTTkt9pLu7SHAJnBg/qdXFgwbf7RCPpuiquaX/3nerM2nN/6GSezIBN9qCyDlaXA2ZoVdawAxZ7tl
+	/7wA+zuHuHqGzOD9k5PUkFWv0OsPDdFPUY7ekMwm+vkI6pXTArNhowUpavRy8pUV5S0kgcqU9gOrd
+	82d2dmePITbpkw8pe5WQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeK3G-00000000c14-0H7K;
-	Thu, 17 Dec 2026 22:34:18 +0000
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
+	id 1xeK3J-00000000c5c-14qH;
+	Thu, 17 Dec 2026 22:34:21 +0000
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeK3A-00000000bwR-0SH3
+	id 1xeK3D-00000000by1-37BM
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 22:34:14 +0000
-Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c55abbe80d3so216114066b.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:34:11 -0800 (PST)
+	Thu, 17 Dec 2026 22:34:16 +0000
+Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c516a574bffso236115566b.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:34:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797546850; x=1798151650; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1797546854; x=1798151654; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=szyXlu+StIt7h5m99zmwHS7wOGRk3v1xyJVPkstoaB0=;
-        b=ItqBsiYbzRfCis2pycx5uyvKOAuqXMgHn0FAKm3v8yyj5AeeRp+dMKgF/6zgmrlXES
-         scnAI3EqCWhcDfYZKlOyLkFT48e0kyol4zmk+Y1j6AVmEvuUSroixyCbLP0klcofEF/z
-         hMgp2rYd9edOK13Gc8+t2JI5pnopR8hurV5LTpVIeqbnXnf5dP2rgzfMvY42/Mrci9ui
-         +BxAIAr7LJHgKnQ+w4fXP+pSPhEBKeGiyTr8d4LJaOF7AISeb3YIY462pZFs2Hju6fOG
-         Otk33yQ5lDvMxfWyoWMbnIee/Zfw5Y/dUyQLxhB1g73tFvCyRh6snJB9pTAOA3GwJWmC
-         Ijcg==
+        bh=B4BL8rSwY6dkkk2r2HV/YZpPTZ76bXZWzrEmaNVTiis=;
+        b=LBmilesL9MbrSCp+hQOx2mCoGD4KaFwtN4soyPrPavCO2USEOf2ZcMGaobaB9dSCrJ
+         ZFsc9fi56uUNHyrXIYsmeLZtRkTSD57kJQeuYM3JmFcILAdsZHYVs4KgdNyAszOeAzqM
+         jL8rEdaPHrwdDFmYii8CQH9HSJzGVeZerrdKZ9ypqf3fn7Du5CT0+Diy75JfZlJ77dC8
+         WoEyiFzzUUDXTj9xsphCRlS2/bfvGf5OYj3WqmWrAO5uD1+U2FdksAK5VbBzgXpB/ztH
+         mU2WSW1YlQHRESPkYGDC/X+xEC/RRrwHAREifDdolE1dPddhjHpEAjiWCA4lR9ePgCqz
+         xkmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546850; x=1798151650;
+        d=1e100.net; s=20260707; t=1797546854; x=1798151654;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=szyXlu+StIt7h5m99zmwHS7wOGRk3v1xyJVPkstoaB0=;
-        b=N2xvo1bFoL37hnd5nDi/3hH5348OKij/87PLyiiOf167VHSCGvj67IYneYwXynwWKb
-         28WDpF66XavNOBGOAo0sXOz9Tz/nQtQldF6Q6fz9ev+AoK4ZvwYoRG/OlVf9d9lh8L7H
-         nMPP6dXFyUWJnU1fcwrNo+hgV2qKqmj7Bloi+6U7wXnCjOgh0JyB8LScwsikwQ5as3f7
-         33qB7pTS1Gm3Iw5bGo/2mtjHkaaDAH0OyzfUTdAkQMElO+QghyC+ebdmc6+veMHwBQq9
-         bj1boX/NsbTsj8vcwxxNZr8P/tqatWVmj2CaWTv0pPyy6KAU1x+qy1Kf78+krXNhQ1Ln
-         2Qgg==
-X-Forwarded-Encrypted: i=1; AL+hErEYe1684RCMQW3c0GBqF9IUYuCb0hT97PkXL0QleJm84GiaqPvKJTT4N/XaVMWfIzht6rpUgT9YAN/nfqQgU2uW@lists.infradead.org
-X-Gm-Message-State: AB4q+uEh1Bfs95Yujmiksw9Kh1V1xuN3XgvUUCsRhHG/E5QPOwQZ3GGq
-	/UwH4cbmNHrn7OVbIQZTieylsOO80/5tyI0UxhHmoCb7gtlgLgSBcSN0d1pzvArUzaU=
-X-Gm-Gg: AZFdTZerTmT6GCPNhMV4BotFAJENqtmJAt9/rUs45rhOZ+OwiOKlgwqwezr7sthyrBl
-	cFCDeFSKQFfQrFhynzRGj9KYk2zw/4SlFvwB8j7a1u9JVD215uO5Yjt6QK0HnjNCP722/a7vFvq
-	phdGmhy6mf5nAkifAo8Gy6RBvNvh8xWzmCvawAD8VPYDqDTYJ1G+rWP/BdPVtuunjq19j5hIsqQ
-	s5Bp8WR7JJJi72lhJ2+smwtkdCAiBvQFgOncZumbBMeyuA9UVIhFII9nErBB3qtI/42/mns2CWC
-	4t7nMWAu6W3/wVCDxKFIEJCxL11r0zrka4hxtPfKxQxTakskCXaKLliZ4MIYjZ3rgxVzquNdiOF
-	4J9+mo8RJ4hWro0JVZVx6ZdyMbkAIFkECFBuimv1xw675oxnERZk2rJDWI6nhBWUaZcUCCNmCBJ
-	i06PTmM22rZa3HDclfGwAVJAYAyXvDvE3yck4dYFp8meNVIJF7S8r54xyAR2hOChvPRFDfa79MB
-	1mMd5D7vEJmUMd36gmWrg4e9Ed8aVwI17pTkyPBckF1vrIq7zBkYeRJthYciIoG6E4SUTaOS78x
-	EppHzedA4pM4jYTeuINzaWrmIwSGAieD44uiYM95UGSYmJuDjtIf1YImoNTw2QJBH5HYAgTBzX4
-	0F2qT9mh1/1iqGRDm9oNgi1DuRWdFN4ADRUZcFIQ=
-X-Received: by 2002:a17:907:960b:b0:c55:f461:21f0 with SMTP id a640c23a62f3a-c56a36fb71bmr229088066b.30.1797546850135;
-        Thu, 17 Dec 2026 14:34:10 -0800 (PST)
+        bh=B4BL8rSwY6dkkk2r2HV/YZpPTZ76bXZWzrEmaNVTiis=;
+        b=E5Nfynx61+Hk3UTRITOeor9Nn+5tURiR4T2Jdm6SAjQm3A+exk3WHBkz40KXYiecVG
+         jPagRxGWUwBUPepaxyMoI4VIG2AtyP6RVO9BqMVAv8GbxoXPDKOHsC0bm5PrqZ/qE7p1
+         OfNDmFEiWdQtUvXX+uzUutHOwGwUL+vSxE0gg5/O6hdmkihINe20aKLlWPnp9QwP3LHU
+         t5HRw4B6vZnjIv00cIgksx09WQilMnlm6RsK5md2zOnr2UbyE1YCNkKYsj8wVsyE5Brr
+         ubNTD4uHoDAzGo3HsFxZfSWR78fmogudDN+nNK2e/yh/TSBNW0/jy+nJJQVrpgyY93Nd
+         4dow==
+X-Forwarded-Encrypted: i=1; AL+hErFy47CqvnSRU2HO2GXFoE4gHj96UkzsNQOAE5CEraBgYLqaBGJjeChjY3VvzpJxJBmuM2OsGcC45+lSwfRtJDFb@lists.infradead.org
+X-Gm-Message-State: AB4q+uFnUVFxurpYWhBuXKrhZ8U591+K4ADvFQCcWNlLTa4qpzGnoUuk
+	uU8wA++gppPImS39Q/xavam+ImDIkOGUkJgWsgM3xsfQsfZ1taLSw5jW08I8acbsHWI=
+X-Gm-Gg: AZFdTZccRFqk7FEbMiyQRDvA9aUMfuXscUvr9e4EIlq1jeWfpfV3v4k+vvB/bXhgROw
+	VtVCr4nqO1Cvxau7nDPZm1c0iCXPZoDIEsXZCpn8gB/xt/r1HKZoi5+O3TTgrB73L+gHBdAtH+q
+	LalN7PEkf9Nv1mi3guYC5fmGSRNBvk8sVOw5SFUhP89MW/UXxPNwWHnibUwsAyKYcXKiKc2vdOd
+	3rQWTFh4FF1git70mv0lxCCBINh5PR9awZo76UDwTCsh+Uqu66DinY5e+ilBtVEdKjJoYvphpu0
+	eWvwD4kymcTrRCOqVGIIDYpLVq5OiTxVBPqKRxZdC1isRI7WJ+eKZ37kSU5CvaPHyIWzOIyut3V
+	PWHRhU9YKC9MDsIqrxoIFMcOtliZkx0Lu8aISaLA+VRQ6GSTb3n/OHPubsPqpSU8ybLa1hyTmo8
+	Gq4u6ut+eFWw7cP22M2wdLDFKC+GAwqLl7/EQfFKOwRUgIBHyRBXqB1Jw835/Jp1aTGlRA15ic+
+	uB6EXBfwql/7/e3+jk8CyWtfzA97UZS+pC1jbGpgXr41fee/6V/VpwQ1rZyjVIZQbi1WbO55q89
+	rHKI1KVrtqC+mVA1nFczZkEfZ6xzYvJkobtIDPtvpslGDRzqIWgnlNt2q3X2ZdCRqFyU1DjPMWi
+	iVGOVufPV9bC65919HMxbSx8bOhsphrObLtVVKC8=
+X-Received: by 2002:a17:907:3f04:b0:c55:4633:c206 with SMTP id a640c23a62f3a-c56a36fbaddmr236906766b.31.1797546853946;
+        Thu, 17 Dec 2026 14:34:13 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.09
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:34:09 -0800 (PST)
+        Thu, 17 Dec 2026 14:34:12 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Thu, 17 Dec 2026 22:34:06 +0000
-Subject: [PATCH v2 05/18] iio: ABI: add power, current, voltage and energy
- attributes
+Date: Thu, 17 Dec 2026 22:34:09 +0000
+Subject: [PATCH v2 08/18] iio: adc: s2mpg10-meter: apply DSM offset trim
+ workaround
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-s2mpg1x-odpm-v2-5-662d53412758@linaro.org>
+Message-Id: <20261217-s2mpg1x-odpm-v2-8-662d53412758@linaro.org>
 References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
@@ -102,9 +102,8 @@ Cc: Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_143412_176300_D11CAB87 
-X-CRM114-Status: UNSURE (   9.55  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261217_143415_836683_71357C45 
+X-CRM114-Status: GOOD (  17.75  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,92 +123,158 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-in_powerY_scale, in_energyY_scale, the per-channel
-sampling_frequency_available attributes for current, power and voltage
-channels, the label attributes, and the indexed buffer scan-element
-attributes for current, power and energy channels are missing from the
-ABI documentation:
-* Existing drivers already create the scale and label attributes
-* ad74413r creates in_currentY_sampling_frequency_available
-* rtq6056 and ad4695 create in_voltageY_sampling_frequency_available
-* buffered multi-channel power monitors (such as rtq6056 and
-  cros_ec_pwrmon) create the indexed scan-element attributes.
+On S2MPG10, the downstream driver adds 28 (saturated at 127) to an
+undocumented 8-bit signed delta-sigma modulator (DSM) offset trim split
+across S2MPG10_METER_DSM_TRIM_OFFSET[5:0] and
+S2MPG10_METER_BUCK_METER_TRIM3[7:6]. On oriole and raven, the boot
+values read -26 and -23 respectively (with idle modem and RFFE shunt
+readings clipped to zero), and each trim step shifts non-zero S2MPG10
+external shunt current by about 1 LSB while leaving voltages and
+internal rails unchanged.
 
-in_powerY_sampling_frequency_available is created by the Samsung
-S2MPG10 power meter driver added later in this series.
-
-Add them next to the entries they belong to.
+Apply the same +28 offset on probe and restore the original value on
+unbind and shutdown so rebinding or kexec does not apply the shift
+twice.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- Documentation/ABI/testing/sysfs-bus-iio | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/iio/adc/s2mpg10-meter.c | 79 +++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 77 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/testing/sysfs-bus-iio
-index 83eb616862ea..5af98f25b1b9 100644
---- a/Documentation/ABI/testing/sysfs-bus-iio
-+++ b/Documentation/ABI/testing/sysfs-bus-iio
-@@ -112,8 +112,11 @@ Description:
- 		a sampling_frequency of 0 is defined to stop sampling.
+diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-meter.c
+index 3bdb4bc1ee60..2929c02472f3 100644
+--- a/drivers/iio/adc/s2mpg10-meter.c
++++ b/drivers/iio/adc/s2mpg10-meter.c
+@@ -17,6 +17,7 @@
+ #include <linux/device.h>
+ #include <linux/device-id/of.h>
+ #include <linux/errno.h>
++#include <linux/limits.h>
+ #include <linux/lockdep.h>
+ #include <linux/math.h>
+ #include <linux/math64.h>
+@@ -105,6 +106,18 @@
+  */
+ #define S2MPG10_METER_VOLTAGE_FS_MV		(S2MPG10_METER_VBUS_FS_UV / MILLI)
  
- What:		/sys/bus/iio/devices/iio:deviceX/sampling_frequency_available
-+What:		/sys/bus/iio/devices/iio:deviceX/in_currentY_sampling_frequency_available
- What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_sampling_frequency_available
-+What:		/sys/bus/iio/devices/iio:deviceX/in_powerY_sampling_frequency_available
- What:		/sys/bus/iio/devices/iio:deviceX/in_proximity_sampling_frequency_available
-+What:		/sys/bus/iio/devices/iio:deviceX/in_voltageY_sampling_frequency_available
- What:		/sys/.../iio:deviceX/buffer/sampling_frequency_available
- What:		/sys/bus/iio/devices/triggerX/sampling_frequency_available
- KernelVersion:	2.6.35
-@@ -503,6 +506,8 @@ What:		/sys/bus/iio/devices/iio:deviceX/in_accel_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_accel_peak_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_anglvel_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_energy_scale
-+What:		/sys/bus/iio/devices/iio:deviceX/in_energyY_scale
-+What:		/sys/bus/iio/devices/iio:deviceX/in_powerY_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_distance_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_magn_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_magn_x_scale
-@@ -1525,6 +1530,9 @@ What:		/sys/.../iio:deviceX/bufferY/in_pressureY_en
- What:		/sys/.../iio:deviceX/bufferY/in_pressure_en
- What:		/sys/.../iio:deviceX/bufferY/in_rot_quaternion_en
- What:		/sys/.../iio:deviceX/bufferY/in_proximity_en
-+What:		/sys/.../iio:deviceX/bufferY/in_currentY_en
-+What:		/sys/.../iio:deviceX/bufferY/in_powerY_en
-+What:		/sys/.../iio:deviceX/bufferY/in_energyY_en
- KernelVersion:	5.11
- Contact:	linux-iio@vger.kernel.org
- Description:
-@@ -1544,6 +1552,9 @@ What:		/sys/.../iio:deviceX/bufferY/in_pressureY_type
- What:		/sys/.../iio:deviceX/bufferY/in_pressure_type
- What:		/sys/.../iio:deviceX/bufferY/in_rot_quaternion_type
- What:		/sys/.../iio:deviceX/bufferY/in_proximity_type
-+What:		/sys/.../iio:deviceX/bufferY/in_currentY_type
-+What:		/sys/.../iio:deviceX/bufferY/in_powerY_type
-+What:		/sys/.../iio:deviceX/bufferY/in_energyY_type
- KernelVersion:	5.11
- Contact:	linux-iio@vger.kernel.org
- Description:
-@@ -1605,6 +1616,9 @@ What:		/sys/.../iio:deviceX/bufferY/in_pressureY_index
- What:		/sys/.../iio:deviceX/bufferY/in_pressure_index
- What:		/sys/.../iio:deviceX/bufferY/in_rot_quaternion_index
- What:		/sys/.../iio:deviceX/bufferY/in_proximity_index
-+What:		/sys/.../iio:deviceX/bufferY/in_currentY_index
-+What:		/sys/.../iio:deviceX/bufferY/in_powerY_index
-+What:		/sys/.../iio:deviceX/bufferY/in_energyY_index
- KernelVersion:	5.11
- Contact:	linux-iio@vger.kernel.org
- Description:
-@@ -2190,6 +2204,9 @@ Description:
- 		Raw counter device counters direction for channel Y.
++/*
++ * S2MPG10 DSM offset trim: an 8-bit signed value split across
++ * S2MPG10_METER_DSM_TRIM_OFFSET[5:0] and S2MPG10_METER_BUCK_METER_TRIM3[7:6].
++ * The downstream driver adds 28 (saturated at 127) as an S2MPG10 power-meter
++ * offset workaround; on oriole and raven each step shifts non-zero S2MPG10
++ * external shunt current by about 1 LSB without affecting voltages or internal
++ * rails.
++ */
++#define S2MPG10_METER_DSM_TRIM_LOW		GENMASK(5, 0)
++#define S2MPG10_METER_DSM_TRIM_HIGH		GENMASK(7, 6)
++#define S2MPG10_METER_DSM_TRIM_OFFSET_WA	28
++
+ struct s2mpg10_meter_input {
+ 	u8 id;
+ 	u8 muxsel;
+@@ -139,9 +152,11 @@ struct s2mpg10_meter {
+ 	unsigned int num_rails;
+ 	struct s2mpg10_meter_volt volts[S2MPG10_METER_MAX_VOLTS];
+ 	unsigned int num_volts;
+-	/* Protects hardware register sequences and @shutdown */
++	/* Protects hardware register sequences and state below */
+ 	struct mutex lock;
+ 	bool shutdown;
++	bool dsm_trim_applied;
++	u8 dsm_trim_orig;
+ };
  
- What:		/sys/bus/iio/devices/iio:deviceX/in_altcurrentY_label
-+What:		/sys/bus/iio/devices/iio:deviceX/in_currentY_label
-+What:		/sys/bus/iio/devices/iio:deviceX/in_energyY_label
-+What:		/sys/bus/iio/devices/iio:deviceX/in_powerY_label
- What:		/sys/bus/iio/devices/iio:deviceX/in_voltageY_label
- What:		/sys/bus/iio/devices/iio:deviceX/out_altcurrentY_label
- What:		/sys/bus/iio/devices/iio:deviceX/out_voltageY_label
+ #define S2MPG10_METER_CMS_BUCK \
+@@ -333,6 +348,60 @@ static int s2mpg10_meter_start(struct s2mpg10_meter *st,
+ 	return ret;
+ }
+ 
++static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
++{
++	unsigned int lo, hi;
++	u8 orig, adjusted;
++	s8 trim;
++	int ret;
++
++	lockdep_assert_held(&st->lock);
++
++	ret = regmap_read(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET, &lo);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3, &hi);
++	if (ret)
++		return ret;
++
++	orig = (hi & S2MPG10_METER_DSM_TRIM_HIGH) |
++	       (lo & S2MPG10_METER_DSM_TRIM_LOW);
++	trim = orig;
++	adjusted = min(trim + S2MPG10_METER_DSM_TRIM_OFFSET_WA, S8_MAX);
++
++	ret = regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
++				 S2MPG10_METER_DSM_TRIM_LOW, adjusted);
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
++				 S2MPG10_METER_DSM_TRIM_HIGH, adjusted);
++	if (ret) {
++		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
++				   S2MPG10_METER_DSM_TRIM_LOW, orig);
++		return ret;
++	}
++
++	st->dsm_trim_orig = orig;
++	st->dsm_trim_applied = true;
++	return 0;
++}
++
++static void s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
++{
++	lockdep_assert_held(&st->lock);
++
++	if (!st->dsm_trim_applied)
++		return;
++
++	regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
++			   S2MPG10_METER_DSM_TRIM_LOW, st->dsm_trim_orig);
++	regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
++			   S2MPG10_METER_DSM_TRIM_HIGH, st->dsm_trim_orig);
++	st->dsm_trim_applied = false;
++}
++
+ static void s2mpg10_meter_stop_action(void *data)
+ {
+ 	struct s2mpg10_meter *st = data;
+@@ -340,6 +409,7 @@ static void s2mpg10_meter_stop_action(void *data)
+ 	guard(mutex)(&st->lock);
+ 
+ 	s2mpg10_meter_stop(st);
++	s2mpg10_meter_dsm_trim_restore(st);
+ }
+ 
+ static int s2mpg10_meter_hw_init(struct s2mpg10_meter *st)
+@@ -360,7 +430,11 @@ static int s2mpg10_meter_hw_init(struct s2mpg10_meter *st)
+ 		return ret;
+ 
+ 	/* Accumulate power on all slots */
+-	return regmap_write(st->regmap, S2MPG10_METER_CTRL3, 0);
++	ret = regmap_write(st->regmap, S2MPG10_METER_CTRL3, 0);
++	if (ret)
++		return ret;
++
++	return s2mpg10_meter_dsm_trim_init(st);
+ }
+ 
+ static int s2mpg10_meter_read_single(struct s2mpg10_meter *st,
+@@ -731,6 +805,7 @@ static void s2mpg10_meter_shutdown(struct platform_device *pdev)
+ 
+ 	st->shutdown = true;
+ 	s2mpg10_meter_stop(st);
++	s2mpg10_meter_dsm_trim_restore(st);
+ }
+ 
+ static const struct of_device_id s2mpg10_meter_of_match[] = {
 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
