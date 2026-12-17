@@ -2,54 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38EFE606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4D6606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:03:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ed831xEy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvjQ69lk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bWEOC8/2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/nUl/TS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5htPt6twcHhVtYjmFHlh/FHAO2mrf3yjDAaceXGoowA=; b=Ed831xEygB46PD
-	dJUsugTnPnefXbV1/hsXERX5YRnCW2a4LL7uoOzzpTLZu2SVa//4MAwL1S4gdnx94m+MrmsFS2lEh
-	cMl/rLyvZ7MjtgsjdgfxONep40e4pyvTWHaQaB7oe4ThJKdMZ143+nDtYFfg3kUxWn14mccYNrUJL
-	BzCJOtB7zip29AUmJclH8r+d4JOU4QU7LT/r7sIlzPxEbGWpVtCXfFYM2/+mGxqPdi+YwTNg2Fup1
-	tZOxeetgpihDa2jugwVg80iHx3KTDcmk6K7MnTxMJbr/p/FaDKF/3VftjjKT3sSjyjL+wl1HGFNIJ
-	AluMYzYnP9iJ2OKTGhww==;
+	List-Owner; bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=; b=bWEOC8/2K4BXdA
+	RRMiEoHNo7cQmPXFbHcJtIvyveLqEh+khB14tNTMebsNrwGpa6sg2H5/1ZBD+yKkzCWJzSOW8XptV
+	7f6JVO287BdxOqX8Sen32JFWHA9i50cjYKBK9i1t/tEpp2KmQyQYZ6qqoNO80bqf0hU8btvszgHu5
+	vCWlgqC5Kf2SJkNZpLnVVHirO+qqs6Xp1SQtrabckkroaJcNwi37EWeABG0Y1YJNvuK43pckMV6x4
+	62+NaIwllwATY9AZ+6AOoOhyPtcB3b8UNo/9Y2riNUtz8JrYcvWq7UfJT99ZJWVNHtUbitNHe9CDb
+	hOAOU71FsdBbrRWWuprA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC4c-0000000Gyhx-19OJ;
-	Thu, 17 Dec 2026 14:03:10 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeC5J-0000000GypY-1z4K;
+	Thu, 17 Dec 2026 14:03:53 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC4b-0000000Gyhm-0nD1
+	id 1xeC5I-0000000GypQ-2oRe
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:03:09 +0000
+	Thu, 17 Dec 2026 14:03:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7CC3961184;
-	Thu, 17 Dec 2026 14:03:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39BE61F00936;
-	Thu, 17 Dec 2026 14:03:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CC82D61184;
+	Thu, 17 Dec 2026 14:03:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0961F00936;
+	Thu, 17 Dec 2026 14:03:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516188;
-	bh=5htPt6twcHhVtYjmFHlh/FHAO2mrf3yjDAaceXGoowA=;
+	s=k20260515; t=1797516231;
+	bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JvjQ69lkib/1yCjZ6Q6AY/k3bObwIPEwAGO0w+45vu/W39r8wO9WEhUF3PRvFmT6W
-	 UKSUdycXEo6djsZDyX0nWlPZcJH8bCBjC+mvk7JdB0fJVk6gwnpqlmv7lrK2L4X0q/
-	 vAoa/WBodY9DsSMdakt0ciYoRbT6HibIyuKYLbO1fjEhHT7hH+xKWPwCndODxw84uv
-	 5X6SQG0p7sIznLtHOFl2z6315RM0J3ctdQhUO57hJGu1UyIlZ8pTX+bcCFooBSa+kK
-	 VGzCDRPjDC7ufDBgwbe+h6iqI2T2FvLG88ZnpSCq2R8yutoIr40k4gokOzGlzVy2Gu
-	 lSuPxnPI2/t+g==
-Message-ID: <b3f084bc-fe53-4440-bb1c-0b6607944556@kernel.org>
-Date: Thu, 17 Dec 2026 15:02:59 +0100
+	b=i/nUl/TSyd9eROXIfn7mvLsnByEtNiG/9A/TeAvA34oDxJwepjBA7xsNW290VB8MI
+	 aoVVYr5ODf/LsVPcSVXEkbOneU7MchV0Jn7rZLLZYFDdca86QxdnxqGmeLYp2kZeDZ
+	 E6cr4Wxyh9DxbJ/HN55EBINLyNYfSQBRZH+UY5ZAG9ZRC6gJIjvHdfFu4ODxTalWF+
+	 +jVBmKdlTpLA7PfPGGCLboMnRZGXa06pl6gSs21XuYTKUxj0p5XXuv/7PoWpHahDsU
+	 GsIBN15gknb0Qn2k7wfEF9zDOU6MXdtg+LhcZ5Of1qIUhT5bQS/5HlwFe2X+VfCcfA
+	 K25o8Qp5o6dzw==
+Message-ID: <3c6f1f21-a46b-4dc4-8541-1232a56559b1@kernel.org>
+Date: Thu, 17 Dec 2026 15:03:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 1/3] dt-bindings: remoteproc: Add ASPEED AST2600
- SSP
+Subject: Re: [RFC PATCH v2 0/3] remoteproc: Add ASPEED AST2600 SSP support
 To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>,
  Bjorn Andersson <andersson@kernel.org>,
  Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>,
@@ -61,7 +60,6 @@ Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
 References: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
- <20261216033659.46486-2-prasanth.padarthi10@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -107,7 +105,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261216033659.46486-2-prasanth.padarthi10@gmail.com>
+In-Reply-To: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -129,40 +127,11 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 16/12/2026 04:36, Prasanth Kumar Padarthi wrote:
-> +if:
-> +  properties:
-> +    status:
-> +      not:
-> +        const: disabled
-
-What is all this?
-
-> +then:
-> +  required:
-> +    - memory-region
-> +    - mboxes
-> +    - mbox-names
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    reserved-memory {
-> +        #address-cells = <1>;
-> +        #size-cells = <1>;
-> +        ranges;
-> +
-> +        ssp_memory: ssp-memory@99000000 {
-> +            reg = <0x99000000 0x02000000>;
-> +            no-map;
-> +        };
-> +    };
-
-That's RFC, so maybe you do not expect review, but just in case - your
-example should not have any irrelevant nods beside the device.
-
+> 
+> AI assistance was used for driver revisions and patch text. Hardware
+> tests were run by the submitter
+"by submitter", so LLM is speaking to us? OK, fair, we can ignore
+postings and discussions with you from now on.
 
 Best regards,
 Krzysztof
