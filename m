@@ -2,50 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B58606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:55:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D318606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kt1UZzgS;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=K6CL8UD2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NgVwF7pk;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=bci5Af5a
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CoueNlZZ8SAWWEBsGVB1jNh7lAGaX3ih9GD/UL8r+2M=; b=kt1UZzgS37l1LU
-	f3sN8vAAwqBRVIhSUNZUyZOJO540zCbD597QkbO5SaiFQC1xh8X4LcKjbDDnrM3xrFC/k81x+m6Di
-	CV4e6pNKasd86J0RO/obT7LUKZCsOVnAYhvWvLgEaODs+F6sAZA8EPjRTQykAPLieFdaSZucLhcHS
-	ClqerNFwyazlkBK+63E4ZHfj3Njw/lnwFjY4kxfD/nP4DqDXaBw+7Bbnrx7zussGr/UVLH1GnkOja
-	ozc9zeUjv4O3DuZRbGTa7C1enuQCwuQXBD9YI8er9iLYX9MX0ShCQh1nWQvkyxbDzR9o1UAJ6/PL2
-	1zRJGFxJMcUOcasu/B/Q==;
+	List-Owner; bh=0sflPI1TJq3h2yJ+mShlqIV8u58SQyNW00YwAaDIZk4=; b=NgVwF7pk5EunzP
+	Z9aQthHYjWK1XBSbIbwmc+UE7yn6AoJjg3UehBMdcJb6Y0/ubEwvCcwIjKZEaulN/2MbH8aMgIFAe
+	n/LiLFk9kEa7bQYOJXJ0vdB+6XCyF3kWj7aI+B5EfpZEqRYEdFQZHMne3iyVJoJVNHjLcLIeThkkl
+	CISSI2W23VNmq0Y4RdVuu2Ro/ELH1ExXhz6aYU06MnRf3ZJqppLSp1xCgtqjfuC5yKI7MdqaLLbRe
+	Kwe0daYH+TpvXBs7lLZOfmBvC5BSyES9xX8JGXgMiZtwzBWL4j8nJboAxaFiSQicMv4E73G0PO3PS
+	QO7irNqq/DP5uiwnG1Yg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Ck-0000000GJKP-2Tfv;
+	id 1xe8Ck-0000000GJKw-3Ko7;
 	Thu, 17 Dec 2026 09:55:18 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8BG-0000000GIHG-0wgV;
-	Thu, 17 Dec 2026 09:53:47 +0000
+	id 1xe8BI-0000000GIJJ-33xO;
+	Thu, 17 Dec 2026 09:53:51 +0000
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id A0CEB2072;
-	Thu, 17 Dec 2026 10:50:53 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 46675593;
+	Thu, 17 Dec 2026 10:50:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501054;
-	bh=I2FS7NRhZByhaWXWjTYSsMFjSBlfi8fpxIuXQpvlyfY=;
+	s=mail; t=1797501057;
+	bh=kYS3lEK56sWWhWapZgcA0w/irciEqNo4fP7NGALla6c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=K6CL8UD2LWPCU7dQwe8sv+eOAxP3ATrqDk3BxL7agsL7VvBveLiZquaukY7W2sbCN
-	 OYLvdAuem8cBUOEWgrQ+jHO47Sm131GhwWg9vIkRhJgPCP0WsdWCgu1l984ickE0of
-	 RDcru9bLVTqp5q1lHWvE6WYMaWeQfh53pn52G1yE=
+	b=bci5Af5a7EovEF/LBceiWKYRQpox8rUtI0TUl6dYlsHOWaM69DDL185H/H7zodSBW
+	 C6hsTZGlGMN/4MLW0yWvVSu9ROQdJPZkgUTGPgfH120GgeXA5RLM5Ky/+KaQGqT+Ga
+	 3Q9bmFXFOEICO1BAGcD+ClLrRVr0O6GXgy4WCK2g=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:23 +0100
-Subject: [PATCH v3 10/24] media: v4l2-dev: Add
- video_device_context_from_queue()
+Date: Thu, 17 Dec 2026 10:53:25 +0100
+Subject: [PATCH v3 12/24] media: v4l2-subdev: Introduce v4l2 subdev context
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-10-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-12-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -74,26 +73,26 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3025;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9033;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=I2FS7NRhZByhaWXWjTYSsMFjSBlfi8fpxIuXQpvlyfY=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EYUEdY9ZvSuxadCW/jVPLYPNw013JhUxb1W
- siHnto20JuJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
- PKAdD/4mMPmbLAK+nopCpkgIEM32LWulD6OlA/FYLC2c5wrvCRGebv3b+4o3f5FlA57zIPor4ny
- vsV+eHUQm/Pc5j2Gker5zWor40jodDzN7WD5DX3NMUQ7VFabvpNxEHNAOoLUQSUi0EuwtEBuRZJ
- COduEF09pDgwrWJo94O9AyN66VYFE2kdOo7KZGf3zT7L4aXIFNnr7HN7ySbD7tZGRnj3WHgV8qF
- RnJrdOvD+Ry1abfq2W4SohYz3kUDLHsWnm7n2zgpRM4NZXSZfB33t3XQc/s464Xj2U6T1/VZNxD
- QW7eXqed06MjySv9QdJ53S00M4ft8BSUJtXOBkEec+Fsg8/xColpQ4y6ZqmDCsbTMpGjJE+5yEU
- Bs5B91hucvmnEn6Z5/15JPXC6+bkYz/hUgPFon0vAVkn9t3bGpITlwYQD+ZjZvvZM5ow8ltdxZy
- sOJsbEE5zg44+FIOgQak7p3Yomv33TKNKv6/ASQtF71QlLpmEdVRda2q1wl+S9aj1VIpFUcqFy9
- 36H07Xug8cJ+iEZTWH2820x/frclER1TivGkg0qm0KVGTCXOyoHMa4fHdAmvSqEesmlW7kLfymw
- lZxsbLuY7CRgWhNhhCAr8akyagLyVg6pJ1XJRN4rztO6/uW29ExIZ1MBc/4SPNtSB7I7+E2A+yf
- fyUXVluJGn9lbaw==
+ bh=kYS3lEK56sWWhWapZgcA0w/irciEqNo4fP7NGALla6c=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EYtsslDisMK811Qk73Avi7QftTSntmuKe/C
+ JAQ4zC6FaaJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
+ PPC8D/0XEfZTBCtBkHXcbkMdva8QRM5DkKMifTUMl8tciwc7BklqrzfOrQxlm5qeBiu9qZNknC3
+ RorWjMW+ginM+sMk+n/RJFJ5RKmxTrhERiufe8cgnQalRL8To6koxVoqr2YHo9bcmPUANjn3Ecp
+ UfjI+GE+vDcWU9IV8VM5LpD6ekNZnmBF4WJZL8R8ywLBiVU59dnQThYKBtvnOGFrV9w1g1is4pR
+ URZiI5BvSkThGhQ4XiG14KCB/F333XPFzmCXEA/yMKFOtDGtc/xJpWJCSpPOBA9dh7j8nfPvc54
+ ciD7iNluJtkCuUz//MurGClPnjV3jQE8fLii25WEFPvy8bsTPYyipra3LXFEgOu+e0yzF7lu4pq
+ WM+nXlUZsrBFvEO9lrohddngwbORbOOD2yRw6mhDdBCSuTivJd3uTAXcsreEbbkr23sg7uwJ79Y
+ rLwK/fWxUEE1ZdXWm8PbZzGC/kFhzzpI//1o3aNz7ia8gV8Idl2jM0AJXgfSoFfRl3ZoQGTDsA5
+ r2kUdg/2O8QdHTM4GAsw4lBeAyI8f5ygoHdkr3hEvdxQeJ39HvxIS8a1/56RzX6AhYvu2hhyGqf
+ gj1ScSVPAbpVp86bP4JAH3Lo7DpSbRzES2fSbV7tWEJRMuP6vslRlWzdALieCaLTwCHLclRK0zb
+ eIg+0N3weuiRckA==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_015346_434346_67E92EC6 
-X-CRM114-Status: GOOD (  14.59  )
+X-CRM114-CacheID: sfid-20261217_015349_076178_09017549 
+X-CRM114-Status: GOOD (  21.13  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,73 +112,228 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce an helper function to get a video_device_context from
-a videobuf2 queue.
-
-Device drivers that support multi-context operations will receive in
-their vb2_ops callbacks implementation a vb2_queue argument that is
-embedded in a video device context, either a context created by binding
-the video device to a media device context or the video device default
-context. This helper allows those drivers to retrieve the context
-the vb2_queue is embedded with.
-
-As the intended callers of this helpers are vb2_ops callbacks
-implementation, called by the videobuf2 core in response to an operation
-on a file handle, the returned context is guaranteed to be valid for
-the whole duration of the callback.
+Introduce a new type in v4l2 subdev that represents a v4l2 subdevice
+contex. It extends 'struct media_entity_context' and is intended to be
+extended by drivers that can store driver-specific information
+in their derived types.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- include/media/v4l2-dev.h | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ drivers/media/v4l2-core/v4l2-subdev.c |  37 ++++++++++
+ include/media/v4l2-subdev.h           | 131 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 168 insertions(+)
 
-diff --git a/include/media/v4l2-dev.h b/include/media/v4l2-dev.h
-index f5a2bad2afb3..0fe8248975f2 100644
---- a/include/media/v4l2-dev.h
-+++ b/include/media/v4l2-dev.h
-@@ -822,6 +822,42 @@ void video_device_cleanup_context(struct video_device_context *ctx);
- struct video_device_context *
- video_device_context_from_file(struct file *filp, struct video_device *vdev);
+diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
+index cf1119169a72..2681899f0ae5 100644
+--- a/drivers/media/v4l2-core/v4l2-subdev.c
++++ b/drivers/media/v4l2-core/v4l2-subdev.c
+@@ -1663,6 +1663,43 @@ bool v4l2_subdev_has_pad_interdep(struct media_entity *entity,
+ }
+ EXPORT_SYMBOL_GPL(v4l2_subdev_has_pad_interdep);
+ 
++struct v4l2_subdev_context *
++v4l2_subdev_context_get(struct media_device_context *mdev_context,
++			struct v4l2_subdev *sd)
++{
++	struct media_entity *entity = &sd->entity;
++	struct media_entity_context *ctx =
++		 media_device_get_entity_context(mdev_context, entity);
++
++	if (IS_ERR_OR_NULL(ctx))
++		return NULL;
++
++	return container_of(ctx, struct v4l2_subdev_context, base);
++}
++EXPORT_SYMBOL_GPL(v4l2_subdev_context_get);
++
++void v4l2_subdev_context_put(struct v4l2_subdev_context *ctx)
++{
++	if (ctx)
++		media_entity_context_put(&ctx->base);
++}
++EXPORT_SYMBOL_GPL(v4l2_subdev_context_put);
++
++int v4l2_subdev_init_context(struct v4l2_subdev *sd,
++			     struct v4l2_subdev_context *context)
++{
++	media_entity_init_context(&sd->entity, &context->base);
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(v4l2_subdev_init_context);
++
++void v4l2_subdev_cleanup_context(struct v4l2_subdev_context *context)
++{
++	media_entity_cleanup_context(&context->base);
++}
++EXPORT_SYMBOL_GPL(v4l2_subdev_cleanup_context);
++
+ struct v4l2_subdev_state *
+ __v4l2_subdev_state_alloc(struct v4l2_subdev *sd, const char *lock_name,
+ 			  struct lock_class_key *lock_key)
+diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
+index 5796e52678b9..b82d01f4f64e 100644
+--- a/include/media/v4l2-subdev.h
++++ b/include/media/v4l2-subdev.h
+@@ -742,6 +742,79 @@ struct v4l2_subdev_client_info {
+ 	u64 caps;
+ };
  
 +/**
-+ * video_device_context_from_queue - Get a video device context associated with
-+ *				     a vb2 queue
++ * struct v4l2_subdev_context - The v4l2 subdevice context
++ * @base: The media entity context base class member
++ * @state: The subdevice state associated with this context
 + *
-+ * @q: the videobuf2 queue
++ * This structure represents an isolated execution context of a subdevice.
++ * This type 'derives' the base 'struct media_entity_context' type which
++ * implements refcounting on our behalf and allows instances of this type to be
++ * linked in the media_device_context contexts list.
 + *
-+ * Return the video device context this videobuf2 queue belongs to.
++ * The subdevice context stores the subdev state in a per-file handle context,
++ * userspace is allowed to multiplex the usage of a subdevice devnode by opening
++ * it multiple times and by associating it with a media device context. This
++ * operation is called 'bounding' and is performed using the
++ * VIDIOC_SUBDEV_BIND_CONTEXT ioctl.
 + *
-+ * Device drivers that support multi-context operations will always be provided
-+ * with a device context to work with, either a context created by userspace
-+ * by binding the video device to a media device context or the video device
-+ * default context. The videobuf2 queue that context-aware drivers operates will
-+ * always be contained in either one of those contexts.
++ * A subdevice context is created and stored in the v4l2_fh file handle
++ * associated with an open file descriptor when a subdevice is 'bound' to a
++ * media device context. The 'bounding' operation realizes a permanent
++ * association valid until the subdevice context is released by closing the
++ * file descriptor that identifies it.
 + *
-+ * This function should be used by driver-specific callbacks implementation of
-+ * the vb2_ops which receive a videobuf2 as argument. Being the vb2_ops callback
-+ * called by the videobuf2 core in response to a userspace operation on an open
-+ * file handle, callers of this function are guaranteed to always receive a
-+ * valid context reference by this function. The reference will remain valid for
-+ * the whole function scope of the vb2_ops callback that has received the
-+ * videobuf2 queue as argument. Likewise, accessing the media device context
-+ * from the video device context returned by this function is always safe within
-+ * the same function scope.
++ * A subdevice can be bound to the same media device context once only.
++ * Trying to bind the same subdevice to the same media device context a
++ * second time, without releasing the already established context by closing the
++ * bound file descriptor first, will result in an error.
 + *
-+ * Drivers that do not support multi-context operations shall never use
-+ * this function.
++ * To create a subdevice context userspace shall use the
++ * VIDIOC_SUBDEV_BIND_CONTEXT ioctl that creates the subdevice context and
++ * uniquely associates it with a media device file descriptor.
 + *
-+ * This function does not increase the reference count of the returned video
-+ * device context.
++ * Once a subdevice file descriptor has been bound to a media device context,
++ * all the operations performed on the subdevice file descriptor will be
++ * directed on the just created subdevice context. This means, in example, that
++ * the subdevice state and configuration is isolated from the ones associated
++ * with a different file descriptor obtained by opening again the same subdevice
++ * devnode but bound to a different media device context.
++ *
++ * Drivers that implement multiplexing support have to provide a valid
++ * implementation of the context-related operations in the media entity
++ * operations.
++ *
++ * Drivers are allowed to sub-class the v4l2_subdevice_context structure by
++ * defining a driver-specific type which embeds a struct v4l2_subdevice_context
++ * instance as first member, and allocate the driver-specific structure size in
++ * their implementation of the `alloc_context` operation.
++ *
++ * Subdevice contexts are ref-counted by embedding an instance of 'struct
++ * media_entity_context' and are freed once all the references to it are
++ * released.
++ *
++ * A subdevice context ref-count is increased when:
++ * - The context is created by bounding a subdevice to a media device context
++ * - The media pipeline it is part of starts streaming
++ * A subdevice context ref-count is decreased when:
++ * - The associated file handle is closed
++ * - The media pipeline it is part of stops streaming
++ *
++ * The ref-count is increased by a call to v4l2_subdev_context_get() and is
++ * responsibility of the caller to decrease the reference count with a call to
++ * v4l2_subdev_context_put().
 + */
-+static inline struct video_device_context *
-+video_device_context_from_queue(struct vb2_queue *q)
-+{
-+	return container_of(q, struct video_device_context, queue);
-+}
++struct v4l2_subdev_context {
++	struct media_entity_context base;
++	/*
++	 * TODO: active_state should most likely be changed from a pointer to an
++	 * embedded field. For the time being it's kept as a pointer to more
++	 * easily catch uses of active_state in the cases where the driver
++	 * doesn't support it.
++	 */
++	struct v4l2_subdev_state *state;
++};
 +
- #endif /* CONFIG_MEDIA_CONTROLLER */
+ /**
+  * struct v4l2_subdev_pad_ops - v4l2-subdev pad level operations
+  *
+@@ -1143,6 +1216,7 @@ struct v4l2_subdev {
+  *
+  * @vfh: pointer to &struct v4l2_fh
+  * @state: pointer to &struct v4l2_subdev_state
++ * @context: pointer to &struct v4l2_subdev_context
+  * @owner: module pointer to the owner of this file handle
+  * @ci: sub-device client info related to this file handle
+  */
+@@ -1151,6 +1225,7 @@ struct v4l2_subdev_fh {
+ 	struct module *owner;
+ #if defined(CONFIG_VIDEO_V4L2_SUBDEV_API)
+ 	struct v4l2_subdev_state *state;
++	struct v4l2_subdev_context *context;
+ 	struct v4l2_subdev_client_info ci;
+ #endif
+ };
+@@ -1284,6 +1359,62 @@ int v4l2_subdev_link_validate(struct media_link *link);
+ bool v4l2_subdev_has_pad_interdep(struct media_entity *entity,
+ 				  unsigned int pad0, unsigned int pad1);
  
- #endif /* _V4L2_DEV_H */
++/**
++ * v4l2_subdev_context_get - Helper to get a v4l2 subdev context from a
++ *			     media device context
++ *
++ * @mdev_context: The media device context
++ * @sd: The V4L2 subdevice the context refers to
++ *
++ * Helper function that wraps media_device_get_entity_context() and returns
++ * the v4l2 subdevice context associated with a subdevice in a media device
++ * context.
++ *
++ * The reference count of the returned v4l2 subdevice context is increased.
++ * Callers of this function are required to decrease the reference count of
++ * the context reference with a call to v4l2_subdev_context_put().
++ */
++struct v4l2_subdev_context *
++v4l2_subdev_context_get(struct media_device_context *mdev_context,
++			struct v4l2_subdev *sd);
++
++/**
++ * v4l2_subdev_context_put - Helper to decrease a v4l2 subdevice context
++ *			     reference count
++ *
++ * @ctx: The v4l2 subdevice context to put
++ */
++void v4l2_subdev_context_put(struct v4l2_subdev_context *ctx);
++
++DEFINE_FREE(v4l2_subdev_context_put, struct v4l2_subdev_context *,
++	if (_T) v4l2_subdev_context_put(_T));
++
++/**
++ * v4l2_subdev_init_context - Initialize the v4l2 subdevice context
++ *
++ * @sd: The subdevice the context belongs to
++ * @ctx: The context to initialize
++ *
++ * Initialize the v4l2 subdevice context. The intended callers of this function
++ * are driver-specific implementations of the media_entity_ops.alloc_context()
++ * function that allocates their driver specific types that derive from
++ * struct v4l2_subdev_context.
++ */
++int v4l2_subdev_init_context(struct v4l2_subdev *sd,
++			     struct v4l2_subdev_context *ctx);
++
++/**
++ * v4l2_subdev_cleanup_context - Cleanup the v4l2 subdevice context
++ *
++ * @ctx: The context to cleanup.
++ *
++ * Cleanup the v4l2 subdevice context. The intended callers of this function are
++ * driver specific implementation of the media_entity_ops.destroy_context()
++ * function before releasing the memory previously allocated by
++ * media_entity_ops.alloc_context().
++ */
++void v4l2_subdev_cleanup_context(struct v4l2_subdev_context *ctx);
++
+ /**
+  * __v4l2_subdev_state_alloc - allocate v4l2_subdev_state
+  *
 
 -- 
 2.56.1
