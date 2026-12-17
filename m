@@ -2,50 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAEC8606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA13606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RqGP5lMX;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ITpUV0l+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nncem2+2;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=MX66PTNB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=f2mcElUmJqj4xoikDejQYvbE9/e5Z4IlXdsAPxJ7Swg=; b=RqGP5lMXAJ7TfV
-	MIESP8QnlrOhpdhDYhHAwCvEET9muhuNyX+/2MF1kNcu1APeDJdGUcXZk37Hpk4I+39OB/CHO1Ylo
-	bLBfCkpbhMuEzDYWXGPWj8d8abKXW5tKVC0WwXzJw5BYZc7r4+oEg17xCQ2RTIRiRoBJyWtbaj27g
-	wMuGr3qIFf1DRSXEZKPz21X3foJ2j8XLAlIWjjmy15t5gZKkQEhykhQomxNUnFHmPNnPbHEJWq+zX
-	H0gRAhCh3+Qzeoilgs7+x7MJQ+vAJ3VY0BWOpSOX857LSGRqGY872YosASc4qWMTQlRsoG5f1Qukq
-	HjugloIuoRueU5ytU6bA==;
+	List-Owner; bh=iszWd2s6sH5YNPmTQi9Qg/PE5EW5JYmh2TYqaY4IctI=; b=Nncem2+2QF7i2c
+	qpLnckF+X19AqTY4zOvkMDEIC1yOJoFi9ShB83x+XAdIuCqJXts9PPIc/vAECC0VDS50nF1XOitgc
+	GHYd6FncguP/fhtxSudE0w14Cktb4eEP7aCBUyRn9fK2PSsVOk8fz2XM1DO6HHyLC0h9/vfjnwQ27
+	I+eDyvpumvpbSe6ic1yDxVgaaMzjy8GevL5MQTFXRXtY27IVriWilxLBsFFFDQF3309o81JorLkEy
+	NwEaP3lv1poMCWgFTcCxaxYSH2d7fazUHj4lbTeNjRvhdKRHiE92AMtMJUjOjP4n0NDAHy5/23iKI
+	SEpW3PTgFPqsE+nHtKfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Em-0000000GKKC-0SBV;
-	Thu, 17 Dec 2026 09:57:24 +0000
+	id 1xe8En-0000000GKLa-3VBt;
+	Thu, 17 Dec 2026 09:57:26 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8BK-0000000GIKL-0A6U;
-	Thu, 17 Dec 2026 09:53:52 +0000
+	id 1xe8BL-0000000GIKz-1Qz2;
+	Thu, 17 Dec 2026 09:53:53 +0000
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 8CC5D232A;
-	Thu, 17 Dec 2026 10:50:57 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id D4AAD241C;
+	Thu, 17 Dec 2026 10:50:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501058;
-	bh=CRUmnTyKM9EabBXx+Gb64S2S6TJuKdlPWGDrnaUPt1k=;
+	s=mail; t=1797501060;
+	bh=Kkr9DcqrDliSLzE5LOJadBGle3qx6Vb0/S/eckmOP9g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=ITpUV0l+k7c63QinDBiraol/Ynko902utt7/Aovvfw5dyRXCoxpjgtDqUkyzXczVz
-	 PggApDDbObk/v9K1+psF54LB9Le75GSOS67cdD37Rr47LXHoHROTjeka/YT82arM5m
-	 P7mpaUqfrR7/FWL+//w6jWmmtunHnBslOpG6aCJ8=
+	b=MX66PTNBrDXkg19RlphG9QdZE7Njv7sRMSL2oVZ20wPbxR0uM4amQOEyQ+76OFP2z
+	 9FYwPVIL12CvgwsI2+4i30ixoFHxEu07iA4wd+ll5qdnvT6QJp2RncMktrxwf71lAD
+	 2koQirZZhO1d5yKKlCH5LaYGEJd0y0XyyWycOduk=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:26 +0100
-Subject: [PATCH v3 13/24] media: v4l2-subdv: Introduce
+Date: Thu, 17 Dec 2026 10:53:27 +0100
+Subject: [PATCH v3 14/24] media: Documentation: Document
  VIDIOC_SUBDEV_BIND_CONTEXT
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-13-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-14-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -74,26 +74,26 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4692;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3757;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=CRUmnTyKM9EabBXx+Gb64S2S6TJuKdlPWGDrnaUPt1k=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EY0DOZA9Uo79Svf6uMbBV4FRS785R8p4rDb
- TxFl8t+BIOJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
- PJ7hEACEDsrMNcNewla0sL9o+cE5eiKV3vYnvb8PIXdjQjM6vgmFSqOcGtqM/U/agNvWyPEjZe7
- YzMEHrdbhNGHLidi8bVJMWQEilmGk2SIJZ8ykuonsqTu+YgfCpFtToMj3A7TjtM+1pEhWIB53IT
- kQ+6GSeLRIjUB7lEVNPC8dIGtdVhmDX0r7uYYea++FRb0nem9XOuIpHYuR6OpquYTDS7/sKqOVd
- uaiVjWE0jk5ieoFOmXFu6SGSb8Etpp89+dIPDW533shLaa9vgKrz5U8Q+s9xmN7/0AH2xGsnp1h
- wV9FTgL2jmFai64ZkdSSYmsc2UvF/jXNn7QFhEtjpLYg2iNGtvGmtTpZe7UUvkkMdMzwApzoRmk
- 9cudpd3yMCYJwbg2rRquFpspRmiZsHgmBmQOfC0OhwHQbGgqNc7Tg/81g/nYYd2jsbTxmIQksa0
- 4rP5g91jXXtsLtAkOomxlWQ3vTjK8uUeYM9R2LYJSWSEVtsW4SsEDLqe38QIZS7zhzQruCMTWyv
- Y0G4yMxf8YaoV0QxZwfKtT0maJ+wi4jKX/TUTVOpptGVeZ5Oyw2Ou6jZcKXCpKCQD9MYCCDxSQm
- KEmTpNkg0oXuHgftm63IzOmhlVL3r5Ggq8C4A54FYY+/+64O/9+2FjJlRHSi/I62hmhRKXykOQO
- d4EuenSGlNolJAw==
+ bh=Kkr9DcqrDliSLzE5LOJadBGle3qx6Vb0/S/eckmOP9g=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EYU0YZBB9cTg/a8XiemrTzVr/gVSVzilVcO
+ 3AHWDmvHUuJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
+ PP8vD/wLNaIbvYm/myhQQk0lmpKNXJ5vuPQ3qML5yos5rifiuejGvsUjzcD8v3zfAiEFeqJX7R+
+ 2Xj6I94Uv1m5KQYwOdy3ynGy/igr/MUBQnQHDP2rdCMKhOUWsCVdBUaa3lyJC3+Hl1vUdlcsATv
+ LOt9hGyxU5rvk839Zb3CdOXsoa/TXZ3DWBY9DcitrIBUIYd3TqnvB4kLwtyW/6tsIdrrDayT5HM
+ BkyQDJK4tUfx1c14oEyOG/ULWiF/VRjNJbNa02bTqY2uRk3AlDhPdis8inFSenfsS4wydonbwbH
+ 2c5kAFEP6TTnFM0dZ62hPZrSWjGLUs2/WRGxLYbygaIF+VS94iuTFgkCiQ//wjj/rIbYFKbGbNW
+ LpPBzhBUcDGZQ/7ekgsE15mVom2YyspECqEWC18im6lplR+gAR5rkJXeukggmaF1KtFzkX8G4xp
+ fLqFJBSAJgXZb9r5XnkXIvL2mw6v/5W7Zu2kTGm9fdm3VxbE/yahE1TbxepZkr65d80ppxH2egH
+ gjl+7myF8SIBjf6ioS9oULwGzyYc7laB/g25cl2N2QF2MZUM09hZQUTTAjoMo/9kkq4ck3ALX6R
+ 8R2Ljjbmk1L0KKskv2GevwSTszSySb82RaMlmkzUxADt0Vn4Q/B1enJZUG7D4BVzh/wP1xmapDb
+ KjRrJcYuOVd2jrw==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_015350_235218_E14B447C 
-X-CRM114-Status: GOOD (  17.76  )
+X-CRM114-CacheID: sfid-20261217_015351_782031_ED53A324 
+X-CRM114-Status: GOOD (  14.59  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,140 +113,114 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce a new ioctl in V4L2 subdev to allocate a subdevice context
-and associate it with a media device context.
-
-The ioctl handler calls the entity ops to let the driver allocate a
-new context and initialize the subdev state there contained.
-
-The new subdevice context is bound to the media device context
-associated with the file descriptor provided by userspace as the new
-ioctl argument.
-
-The newly allocated context is stored in the v4l2_subdev_fh handle
-that represent the open file handle on which the ioctl has been called.
+Document the newly introduced VIDIOC_SUBDEV_BIND_CONTEXT ioctl.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-subdev.c | 61 +++++++++++++++++++++++++++++++++++
- include/uapi/linux/v4l2-subdev.h      | 11 +++++++
- 2 files changed, 72 insertions(+)
+ .../userspace-api/media/v4l/user-func.rst          |  1 +
+ .../media/v4l/vidioc-subdev-bind-context.rst       | 82 ++++++++++++++++++++++
+ 2 files changed, 83 insertions(+)
 
-diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index 2681899f0ae5..a8733566ab81 100644
---- a/drivers/media/v4l2-core/v4l2-subdev.c
-+++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -150,6 +150,8 @@ static int subdev_close(struct file *file)
- 
- 	if (sd->internal_ops && sd->internal_ops->close)
- 		sd->internal_ops->close(sd, subdev_fh);
-+	if (subdev_fh->context)
-+		v4l2_subdev_context_put(subdev_fh->context);
- 	module_put(subdev_fh->owner);
- 	v4l2_fh_del(vfh, file);
- 	v4l2_fh_exit(vfh);
-@@ -697,6 +699,46 @@ static void v4l2_subdev_copy_routes(struct v4l2_subdev_routing *routing,
- 	routing->num_routes = state->routing.num_routes;
- }
- 
-+static int subdev_do_bind_context(struct v4l2_subdev *sd,
-+				  struct v4l2_subdev_context **context,
-+				  struct media_device_context *mdev_context)
-+{
-+	static struct lock_class_key key;
-+	struct v4l2_subdev_state *state;
-+	int ret;
+diff --git a/Documentation/userspace-api/media/v4l/user-func.rst b/Documentation/userspace-api/media/v4l/user-func.rst
+index 03a9254af747..c4b89b4b9b51 100644
+--- a/Documentation/userspace-api/media/v4l/user-func.rst
++++ b/Documentation/userspace-api/media/v4l/user-func.rst
+@@ -67,6 +67,7 @@ Function Reference
+     vidioc-remove-bufs
+     vidioc-s-hw-freq-seek
+     vidioc-streamon
++    vidioc-subdev-bind-context
+     vidioc-subdev-enum-frame-interval
+     vidioc-subdev-enum-frame-size
+     vidioc-subdev-enum-mbus-code
+diff --git a/Documentation/userspace-api/media/v4l/vidioc-subdev-bind-context.rst b/Documentation/userspace-api/media/v4l/vidioc-subdev-bind-context.rst
+new file mode 100644
+index 000000000000..58438b70d9a6
+--- /dev/null
++++ b/Documentation/userspace-api/media/v4l/vidioc-subdev-bind-context.rst
+@@ -0,0 +1,82 @@
++.. SPDX-License-Identifier: GFDL-1.1-no-invariants-or-later
++.. c:namespace:: V4L
 +
-+	ret = sd->entity.ops->alloc_context(&sd->entity,
-+					    (struct media_entity_context **)
-+					    context);
-+	if (ret)
-+		return ret;
++.. _VIDIOC_SUBDEV_BIND_CONTEXT:
 +
-+	state = __v4l2_subdev_state_alloc(sd, "context->state->lock", &key);
-+	if (IS_ERR(state)) {
-+		ret = PTR_ERR(state);
-+		goto err_put_context;
-+	}
-+	(*context)->state = state;
++********************************
++ioctl VIDIOC_SUBDEV_BIND_CONTEXT
++********************************
 +
-+	/*
-+	 * Bind the newly created video device context to the media device
-+	 * context identified by the file descriptor.
-+	 */
-+	ret = media_device_bind_context(mdev_context,
-+					(struct media_entity_context *)
-+					*context);
-+	if (ret)
-+		goto err_free_state;
++Name
++====
 +
-+	return 0;
++VIDIOC_SUBDEV_BIND_CONTEXT - Bind a subdevice to a media context
 +
-+err_free_state:
-+	__v4l2_subdev_state_free((*context)->state);
-+err_put_context:
-+	v4l2_subdev_context_put(*context);
-+	return ret;
-+}
++Synopsis
++========
 +
- static long subdev_do_ioctl(struct file *file, unsigned int cmd, void *arg,
- 			    struct v4l2_subdev_state *state)
- {
-@@ -1171,6 +1213,25 @@ static long subdev_do_ioctl(struct file *file, unsigned int cmd, void *arg,
- 		return 0;
- 	}
- 
-+	case VIDIOC_SUBDEV_BIND_CONTEXT: {
-+		struct v4l2_subdev_bind_context *c = arg;
-+		struct media_device_context *mdev_context;
-+		int ret;
++.. c:macro:: VIDIOC_SUBDEV_BIND_CONTEXT
 +
-+		if (!sd->entity.ops || !sd->entity.ops->alloc_context ||
-+		    !sd->entity.ops->destroy_context)
-+			return -ENOTTY;
++``int ioctl(int fd, VIDIOC_SUBDEV_BIND_CONTEXT, struct v4l2_subdev_context *argp)``
 +
-+		mdev_context = media_device_context_get_from_fd(c->context_fd);
-+		if (!mdev_context)
-+			return -EINVAL;
++Arguments
++=========
 +
-+		ret = subdev_do_bind_context(sd, &subdev_fh->context,
-+					     mdev_context);
-+		media_device_context_put(mdev_context);
-+		return ret;
-+	}
++``fd``
++    File descriptor returned by :c:func:`open()`.
 +
- 	case VIDIOC_SUBDEV_G_CLIENT_CAP: {
- 		struct v4l2_subdev_client_capability *client_cap = arg;
- 
-diff --git a/include/uapi/linux/v4l2-subdev.h b/include/uapi/linux/v4l2-subdev.h
-index 2347e266cf75..6184cc0153a9 100644
---- a/include/uapi/linux/v4l2-subdev.h
-+++ b/include/uapi/linux/v4l2-subdev.h
-@@ -243,6 +243,16 @@ struct v4l2_subdev_routing {
- 	__u32 reserved[11];
- };
- 
-+/**
-+ * struct v4l2_subdev_bind_context - Subdev context information
-+ *
-+ * @context_fd: The file descriptor of the media_device instance the subdevice
-+ *		has to be bound to
-+ */
-+struct v4l2_subdev_bind_context {
-+	__u32 context_fd;
-+};
++``argp``
++    Pointer to struct :c:type:`v4l2_subdev_context`.
 +
- /*
-  * The client is aware of streams. Setting this flag enables the use of 'stream'
-  * fields (referring to the stream number) with various ioctls. If this is not
-@@ -285,6 +295,7 @@ struct v4l2_subdev_client_capability {
- #define VIDIOC_SUBDEV_S_SELECTION		_IOWR('V', 62, struct v4l2_subdev_selection)
- #define VIDIOC_SUBDEV_G_ROUTING			_IOWR('V', 38, struct v4l2_subdev_routing)
- #define VIDIOC_SUBDEV_S_ROUTING			_IOWR('V', 39, struct v4l2_subdev_routing)
-+#define VIDIOC_SUBDEV_BIND_CONTEXT		_IOWR('V', 50, struct v4l2_subdev_bind_context)
- #define VIDIOC_SUBDEV_G_CLIENT_CAP		_IOR('V',  101, struct v4l2_subdev_client_capability)
- #define VIDIOC_SUBDEV_S_CLIENT_CAP		_IOWR('V',  102, struct v4l2_subdev_client_capability)
- 
++Description
++===========
++
++This ioctls is used to bind an open subdevice instance, identified by
++the ``fd`` argument to a media device context, identified by the ``context_fd``
++field of struct :c:type:`v4l2_subdev_context`.
++
++The identifier of the media device context to bind the subdevice to is the
++file descriptor returned by a call to :c:func:`open()` on the media device
++the subdevice is part of.
++
++The ``VIDIOC_SUBDEV_BIND_CONTEXT`` ioctl is only valid if the media device the
++subdevice is part of declares support for multi-context operations by setting
++the ``MEDIA-DEVICE-FL-CONTEXT`` bit in the ``flags`` field of struct
++:c:type:`media_device_info` as returned by a call to the
++``MEDIA_IOC_DEVICE_INFO`` ioctl.
++
++After calling this ioctl on the file descriptor ``fd`` all the operations on
++said ``fd`` will be isolated at the process level from the ones performed
++on other file descriptors referring to the same subdevice.
++
++The binding association performed by ``VIDIOC_SUBDEV_BIND_CONTEXT`` stays valid
++until the bound file descriptor is closed.
++
++
++.. c:type:: v4l2_subdev_context
++
++.. tabularcolumns::  |p{7.4cm}|p{4.4cm}|p{5.5cm}|
++
++.. flat-table:: struct v4l2_subdev_context
++    :header-rows:  0
++    :stub-columns: 0
++
++    * - __u32
++      - ``context_fd``
++      - The file descriptor that identifies a media device context, as returned
++        by a call to :c:func:`open()` on the media device the subdevice
++        belongs to.
++
++Return Value
++============
++
++On success 0 is returned, on error -1 and the ``errno`` variable is set
++appropriately. The generic error codes are described at the
++:ref:`Generic Error Codes <gen-errors>` chapter.
++
++ENOTTY
++   The subdevice driver doesn't implement support for multi-context operations.
++
++EINVAL
++    The media device context file descriptor is not valid or the binding
++    operation failed.
 
 -- 
 2.56.1
