@@ -2,76 +2,140 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80E1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767A2606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:38:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vQyeetom;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HkhEX8dQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vntdt9p0;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tm55Ix57;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I7bH8NEo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=09+REfiVRBrfJny0xJ8auUowVTK/MFFagZElN/E7QZg=; b=vQyeetomvpgqR+
-	TKq2t6FR8IYTD1gSL5wNV0YdcKebY7YPNaWpFGYXjOG2vw7WCvQzVF/tPGMdulXSRUfv42CzwRb3c
-	/ulumkKXffHG0D7qY8Z2EQ2xXvrWWcycOH43vt/eSu3pgKMoheyY6v1uzzZMTT3uMeIiCSbexLb9H
-	x+fBd+ZzKxb3Y5TQPMQCweM58Fkb9Vdu1mN1l9S9GJ9i4l8LfOLPBqwBsK3c+FPw3nhqNKEg5Rkjp
-	hkZo0oh4Wd8HSsxyfVjS82cTigSQ06BhEiL6A49FBxp8xG/QSL3QxT4CDQ5J9OAkY8vfl4NC1+Ecd
-	pZo7bPu0YHt+CRnR4rAQ==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=; b=vntdt9p0CAJLsKWIIeEv8ho/Kg
+	5eeyg9J4CtLCmQoo+iddG4RL+wpyTcZusskrlBktMUt3cGfoqFi1kIICljSYY7Y/EIr9ntJaQO31Q
+	jtkrTlAH9ShDe5c1ProO/TLCTV3lDJ5Of6PTyJ0d96ixNN3waRvs/woo1Qafau9CRVv6NApXAPlfB
+	ONLGJa2bBDeCUn7yAzQUJH3XOE8hJAKzsbUabWs0W9gOkVoJRr4zG26isXZBesz/U3K2kDimOtYBi
+	stXktpEv57chbGCqWHlL+rCG6cnnoKH6vCA8nmduxKGGae5ri5Y8j0MF305xGTHE29D0OZ+Axupk6
+	ipuiMLBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Xa-0000000GOhq-1Lav;
-	Thu, 17 Dec 2026 10:16:50 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xe8sV-0000000GRIu-2fZL;
+	Thu, 17 Dec 2026 10:38:27 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8XW-0000000GOgI-1Bck
+	id 1xe8sT-0000000GRIK-06Ey
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 10:16:48 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id CC11C1A19EE;
-	Thu, 17 Dec 2026 10:16:43 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 97328604ED;
-	Thu, 17 Dec 2026 10:16:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 97F20103C1B7C;
-	Thu, 17 Dec 2026 11:16:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797502602; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=09+REfiVRBrfJny0xJ8auUowVTK/MFFagZElN/E7QZg=;
-	b=HkhEX8dQMmdefgqBlbPE9qPsZ72gq55s+x8oP5b7n5TFs0/QxYVP2u3Vh03ww6HJToMjco
-	TzY8kEF6FmqDgK/Pxf9bw2wLgRMzcc7aziIHL10plErz5p8lL1nSydfUlVNDZrlcAJ87OC
-	kSRh7QVfUQSFuTwKgjmOmOeVK36XuhZ3bDs3rCVOvT4frsvbcWNbViJLoDkyljdWMgaxKA
-	5d+0HpwTy355iiq3sil3w92SEOnxpnN1E0nD797GUXv/sMFajMjQkPITd/ChpI4zZclL/G
-	RZaIicRxJlxyg6jluXnaLwdzpJXBGSOhcszouziIHLO9uZadLGBnb1FUKUA/cw==
-Message-ID: <c7ceb939-d464-4844-a58a-0f914f7419c6@bootlin.com>
-Date: Thu, 17 Dec 2026 11:16:36 +0100
+	Thu, 17 Dec 2026 10:38:26 +0000
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHAH1Pp238096
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 10:38:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqM
+	zTJXae4Y=; b=Tm55Ix571SEm7/XfB7NsTZR5WTuSCWk7ZDlw1IY6A8+9eZmDyzy
+	iU9K5qTaeru9jN3Z9JAy/3V1X5vtgW5OEysCx+OyAuOksAmsbFwU1/440C+T4Vy5
+	MhScgx30dt8nRf/5ORfXBwc0USgljLVKz2ZCQvLEYOmUc1fuYmVdG09P1dDYbnyL
+	bTTOsJlhmfza9D4StcAPeWjT3IKhGhnn8cPpywYAyjCTLWoPZ4aYuvcLoOPmSh0g
+	noJFdd57EqY+rOs5dbxJbCVOMfMJehv2ZYfNf6lHtWjdOxurgt6+QGzYI+ldk8mJ
+	vxvWDhnoKdWXE4sKz2HgSE+iItwLmMPrtsw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdunr2d1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 10:38:23 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so861199eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 02:38:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797503903; x=1798108703; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=;
+        b=I7bH8NEoSUExPv2SVk7UJrFkLiV8qcTR24O3MMxZ5ZEZ4cFwePsPk6sIWsNT9TAK2n
+         LMs4C81ZJSfrfRAufOrYKhDpsesH6llQW5r9AQWyqIPLEtxy0HRQDph0o1RHbxpMCn4n
+         dCzQvydMDnMUq9axLxMuUV3N34g2fjbzJ0KouMUAIm9smV/bfILb7vS+jT3XmM+s6jK3
+         M5oyPWkTqUDsJb+M4r5fhUJHlRTHEqmTtIeUMB3r3/k4G7WmShiuw7CYIAKoFIPRXly0
+         oIqh/EG2dOg9I0gjW8u5NbxCvWuQMzOpJc3oxBLPzvSg/7htK6rNt9DZUJO1YnpDMO+d
+         V5MQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797503903; x=1798108703;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=;
+        b=P6torj1Gr5cr1BVrUjNjrTClZclw5cTym/LvqWx2aXIULtFbTOsqBjjJsFD6nbDnvZ
+         l2yNJbDlG3S6gz7x8SkRbNL7inEzbEw7leUrsDwgtdAPLrOwgWUKKTRcO85vNpiHbfz9
+         jX089g7GU/pvs+5VH5U6jmAAalH0XbenKPzCXAQc/LTSPF6+zSkAUVTibh2ncsQtNKza
+         YYQSa69kGsLPuFn82dIIiBIQBR2wlIgk6vgDke48Qdgv70MuBw8xz1z7WXAWOZlLt8uQ
+         4IHg1F7x+gRcXBJ2Q5toDuaHuFttOVLp0WINsC6UpmuOXwNQcBACbsbSdBkYPD64pl2N
+         iaxg==
+X-Forwarded-Encrypted: i=1; AL+hErF6D/l5mdyXd4Dim+rQYnmNSSXjsXvTncxpvUkPAB88azZQijC1pS79V0F9oVs95j4ue2/HBd8pFML5nBswf+CO@lists.infradead.org
+X-Gm-Message-State: AB4q+uGLTxUItVWmnO9Glu411mpJ6tsMcoAjbLDf/eSx5wdmjJGuNLso
+	WgCLhWVWqTL/ALiZQAOLxCKN4s6kGSpkgzQdo/S953lQ6q55U5xwnrxm1FVT1muNv74vo9jkizH
+	3xAk1cdVouwa2pChMDIeBQxJtgY8XocuUCyW7cgf2o5xv2DG54Kw6F2Paero0taT8+VGIbxIjs/
+	Z7vg==
+X-Gm-Gg: AZFdTZfix9uDkSVUXHq8KSHqnl/1MaygmDajm6KDaHW81jbDUFY3/OQcbjuVxMJrawK
+	hJd8LSYrEbJMfWFbPzZtfymow87rxtzwlgbmLJQ0Og+NXQ6bLjjTQAZp2n7WXGcxpusuzCVa78w
+	AS3ni6CMHZ2k6J7RpAGEmXq1Rbn1a1muH3gD4VrwXnH0GXv6d6EVWPiWwlU0O7S+KLSdjDzGuRI
+	eJ9+HKCta3vPUwmBx9+cpmWcVC7kDzmUItYb9+2wpLGVAA490VwEH/7ljDKKgCMoHJByW11gTMG
+	+XQ8iRFFfP1iRkAhln3i2z+36+113pHH3gGOFBw0mtBKgDkRl0dJExbb7dm35mH/xeJWDP/Sx0q
+	9ZUyCyklwcRgib5OoQFm91u1NqWRbwRK/ZnrnlF+h0A2A4BHkrIxxAMnTilFZy6u17GqzcMkZ6z
+	bLygGsZzFS2w0KfRK5ZxpdjGTTX17wgNtU6fixQUqMb558ksPr
+X-Received: by 2002:a05:693c:4512:20b0:387:4916:5f2c with SMTP id 5a478bee46e88-38a726d3865mr1202303eec.31.1797503902911;
+        Thu, 17 Dec 2026 02:38:22 -0800 (PST)
+X-Received: by 2002:a05:693c:4512:20b0:387:4916:5f2c with SMTP id 5a478bee46e88-38a726d3865mr1202272eec.31.1797503902202;
+        Thu, 17 Dec 2026 02:38:22 -0800 (PST)
+Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm21493606eec.9.2026.12.17.02.38.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:38:21 -0800 (PST)
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+To: robin.clark@oss.qualcomm.com, will@kernel.org,
+        konrad.dybcio@oss.qualcomm.com
+Cc: robin.murphy@arm.com, joro@8bytes.org, jroedel@suse.de,
+        sibi.sankar@oss.qualcomm.com, rajendra.nayak@oss.qualcomm.com,
+        iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Subject: [PATCH] iommu/qcom: Undo the programmed contexts when domain init fails
+Date: Thu, 17 Dec 2026 02:37:57 -0800
+Message-Id: <20261217103757.3764736-1-gopikrishna.garmidi@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes
- within 11-bit descriptor field
-To: wens@kernel.org, netdev-bot+sashiko@kernel.org,
- lorenzo.bianconi@oss.qualcomm.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, aiyengar1990@gmail.com,
- david.laight.linux@gmail.com, james.hilliard1@gmail.com
-References: <20261213112607.477267-2-wens@kernel.org>
- <179744560788.3136.5042029879660244897@kernel.org>
- <CAGb2v66XN8R=5k+Xnk3SA_2D_v1RWfX+wmg9rGBVWs0soMKPYg@mail.gmail.com>
- <CAGb2v65UE+xvSv4=9qt=NTKBg-ism2SVsCFcsrvAKfK4Cxi0+Q@mail.gmail.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <CAGb2v65UE+xvSv4=9qt=NTKBg-ism2SVsCFcsrvAKfK4Cxi0+Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX+m1hP4k/uVmH
+ j5SCQBt15yPWmBdSSAqPicXLC9fKMxoW+5CYcKpW1CKtfQ6kPi3DoiAh3afMkXqi2KdAOwgrLQt
+ zIunCSuWsHzfOGBzjAuDTUyKtyc00kM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX1/P00BnJ4kw3
+ qNQux6V4SYSC0r2mNTkeITl2dQfvoPtF03NLu0YQeCsV7cFgcsgWv6VzJzj9BtQ31UXx6O0lDRn
+ zhvPUSAZ+dVmWXSRPHtvWf4IcE3SBk5Gv8Zi7uYctF7qB6OPSX2b8MVspTPSEc0CkLHh0Nhkz/B
+ EmedlQeJgW2tPyryWIyAa6pwbQguQw+QcpJhrIJlFRz7FPF1ugaRqwjy0VlmUv5E2zKtUYPLKur
+ wYKjvfba1k0SAiX3D9LFOUursBks1RtH8iwESJ3kOpvorS8S/CIeC3KL3KYZ6Bx7ufHBpBXmXZh
+ oDKsegI7ectXIckAkvE745PbgEz+ifq/44KEiEp8S05ou5keZ4AGgd5Aqz+poOdlqIEWKLSugfE
+ 8b2cedL+XR5+pxJ9HwoKgq/YNCIr+gtwgSpBuk/XzlKju8OxY7pseK/OeeA6hIUKC64jBuuOWSY
+ rHTZlMCMSxZJxzstPoA==
+X-Proofpoint-GUID: LhTVslzIp0cAcGe17NAJDLaxtl3Q3BSc
+X-Proofpoint-ORIG-GUID: LhTVslzIp0cAcGe17NAJDLaxtl3Q3BSc
+X-Authority-Analysis: v=2.4 cv=Aq97T+9P c=1 sm=1 tr=0 ts=6b23bb9f cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=UxMjNYCKWrB1EWhFOVcA:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 spamscore=0 suspectscore=0 lowpriorityscore=0
+ phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170042
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_021646_601321_3468B8C9 
-X-CRM114-Status: GOOD (  35.74  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_023825_064501_CB0D419C 
+X-CRM114-Status: GOOD (  14.55  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,267 +146,62 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+qcom_iommu_init_domain() enables the domain's context banks one by one.
+If qcom_scm_restore_sec_cfg() fails for a later context, the error path
+frees the page tables and clears qcom_domain->iommu, but the earlier
+contexts are left enabled with TTBR0 pointing at the freed tables and
+with ctx->domain still set. The hardware can then walk freed memory,
+and a later attach sees a stale ctx->domain.
 
+Disable the contexts that were already programmed and clear their
+domain pointer before freeing the page tables.
 
-On 12/17/26 11:14, Chen-Yu Tsai wrote:
-> Hi,
-> 
-> On Thu, Dec 17, 2026 at 4:19 PM Chen-Yu Tsai <wens@kernel.org> wrote:
->>
->> On Thu, Dec 17, 2026 at 2:26 AM <netdev-bot+sashiko@kernel.org> wrote:
->>>
->>> Thank you for your contribution! Sashiko AI review found 2 potential
->>> issue(s) to consider.
->>>
->>> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
->>>
->>> If you believe none of the issues are legitimate, please reply to each
->>> issue of Medium severity or higher and explain why the AI is wrong.
->>> If any of them are legitimate and you plan to respin, please let patchwork
->>> know by including "pw-bot: cr" as a separate line at the end of your reply
->>> (one such reply per series is enough).
->>>
->>> - [Medium] For normal descriptors, the patch hard-caps the RX buffer at
->>>   2032 bytes but leaves the MTU limits as they were.
->>
->> This is covered by Arun's patch "net: stmmac: Limit the MTU of normal
->> descriptors to one RX buffer", but it targets net-next and has changes
->> request.
->>
->> Either way RX MTU > 2040 or 2044 is already broken due to size
->> alignment issues, as mentioned in the commit message.
->>
->>> - [Low] Lowering the shared BUF_SIZE_2KiB constant from 2048 to 2032
->>>   (common.h:526) also changes RX buffer sizing on enhanced-descriptor,…
->>
->> Functionality is not affected, but memory usage is. I think a follow
->> up patch excluding stmmac_get_bfsize() use from normal descriptors and
->> then cleaning up the buffer size macros would make this cleaner.
-> 
-> Actually, I think I can limit the changes to normal descriptor setup,
-> use a new macro name for the RX descriptor buffer size limit and not
-> touch BUF_SIZE_2KiB. That might be less confusing.
+Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
+Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+---
+Found by reading the code with the help of an LLM.
 
-I'm cool with this approach yes
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Maxime
-
-> 
-> Maxime and Lorenzo you both already gave your Reviewed-bys, so I'd like
-> to know which way you prefer.
-> 
-> 
-> Thanks
-> ChenYu
-> 
->>> Pre-existing issues:
->>> - [High] This problem wasn't introduced by this patch, but the patch
->>>   edits the affected function and leaves it broken.
->>
->> This is fixed by Arun's patch "net: stmmac: Drop TX buffers too long for
->> normal descriptors":
->> https://lore.kernel.org/r/20261128-stmmac-ndesc-tx-len-v1-1-69f737224dc0@gmail.com
->>
->>> --
->>>
->>> net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor field
->>>
->>> This patch lowers BUF_SIZE_2KiB from 2048 to 2032 so it fits the 11-bit
->>> normal descriptor size field and is aligned to the DMA bus width. It drops
->>> the "- 1" workaround and the RBS2 programming for normal RX descriptors, and
->>> caps dma_buf_sz at BUF_SIZE_2KiB for normal descriptors. The normal
->>> descriptor TX ring split stays at 2047.
->>>
->>>> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
->>>> index a972bee66504b..aa0f6c1f4bfb8 100644
->>>> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
->>>> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
->>>> @@ -523,7 +523,7 @@ struct dma_features {
->>>>  #define BUF_SIZE_16KiB 16368
->>>>  #define BUF_SIZE_8KiB 8188
->>>>  #define BUF_SIZE_4KiB 4096
->>>> -#define BUF_SIZE_2KiB 2048
->>>> +#define BUF_SIZE_2KiB 2032
->>>
->>> [Severity: Low]
->>> Does lowering the shared constant also change RX buffer sizing on enhanced
->>> descriptor, GMAC4 and XGMAC cores?
->>>
->>> Those cores still go through stmmac_set_bfsize() in the else branch of
->>> stmmac_setup_dma_desc():
->>>
->>>         else if (len > BUF_SIZE_2KiB)
->>>                 ret = BUF_SIZE_4KiB;
->>>         else if (len > DEFAULT_BUFSIZE)
->>>                 ret = BUF_SIZE_2KiB;
->>>
->>> For len 2033..2048 (MTU 2007..2022), they now get dma_buf_sz = 4096 instead
->>> of 2048. Then __alloc_dma_rx_desc_resources() computes:
->>>
->>>         dma_buf_sz_pad = stmmac_rx_offset(priv) + dma_conf->dma_buf_sz +
->>>                          SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
->>>         num_pages = DIV_ROUND_UP(dma_buf_sz_pad, PAGE_SIZE);
->>>
->>> With 4K pages that goes from one page to two, and the page_pool switches to
->>> order-1 allocations.
->>>
->>> 2048 is already a multiple of 4, 8 and 16, and it fits the enhanced, GMAC4
->>> and XGMAC size fields. The commit message says:
->>>
->>>   Because stmmac_set_bfsize() is shared across all cores (including 64-
->>>   and 128-bit DMA cores), BUF_SIZE_2KiB must be 16-byte aligned just like
->>>   DEFAULT_BUFSIZE (1536), BUF_SIZE_4KiB (4096), and BUF_SIZE_16KiB
->>>   (16368).
->>>
->>> but 2048 already meets that requirement. Only the 11-bit normal descriptor
->>> field needs a smaller value.
->>>
->>> The patch already adds a normal-descriptor-only branch in
->>> stmmac_setup_dma_desc() and a cap in ndesc_init_rx_desc(). Could the 2032
->>> limit stay local to normal descriptors? If not, could the commit message
->>> mention the change for the other cores?
->>>
->>>> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
->>>> index 9d1a94a4fa49c..9ac37f53d556f 100644
->>>> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
->>>> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
->>>
->>> [ ... ]
->>>
->>>> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
->>>>  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
->>>>  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->>>>  {
->>>> -     unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
->>>> +     unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
->>>>
->>>>       if (unlikely(len > buffer1_max_length)) {
->>>>               p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
->>>
->>> [Severity: High]
->>> This isn't a bug introduced by this patch, but this function is being
->>> modified here. Can a normal descriptor TX buffer longer than 2047 bytes
->>> reach this split without a valid TDES3?
->>>
->>> stmmac_xmit() only checks for jumbo frames on enhanced descriptors:
->>>
->>>         if (enh_desc)
->>>                 is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
->>>
->>> So the normal descriptor jumbo handling in chain_mode.c and ring_mode.c is
->>> never reached, even though it holds the TX-side BUF_SIZE_2KiB users. The
->>> non-jumbo head and fragment paths only set des2 with
->>> stmmac_set_desc_addr(). They then pass nopaged_len or the fragment size,
->>> which can be above 2047, to stmmac_prepare_tx_desc().
->>>
->>> In ring mode, ndesc_prepare_tx_desc()->norm_set_tx_desc_len_on_ring()
->>> programs TBS1 = 2047 and TBS2 = len - 2047. ndesc_ops has no
->>> set_sec_addr(), and ring_mode.c jumbo_frm() is the only TX writer of des3.
->>> TDES3 therefore stays 0, or whatever clean_desc3() left there.
->>>
->>> Would the MAC then fetch len - 2047 bytes from a bus address the driver never
->>> mapped and send them on the wire? With an IOMMU, would it fault instead?
->>>
->>> In chain mode, norm_set_tx_desc_len_on_chain() does:
->>>
->>>         p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
->>>
->>> A 2048 byte buffer is therefore programmed as 0 bytes, and 2049..4095 bytes
->>> wrap modulo 2048.
->>>
->>> The MTU path does not seem to prevent this. Normal descriptor cores get
->>> max_mtu = SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), around 3.7K with 4K
->>> pages. stmmac_change_mtu() only checks txfifosz and BUF_SIZE_16KiB. With an
->>> MTU above about 2033, an ordinary UDP send can build a linear skb head
->>> larger than 2047 bytes.
->>>
->>> This looks like the TX counterpart of the RBS2-without-RDES3 problem that
->>> this patch removes from ndesc_rx_set_on_ring(). The v2 changelog also
->>> mentions TX spilling into an uninitialized TDES3.
->>>
->>> Would one of these options work?
->>>
->>> - program TDES3 = des2 + 2047 in ring mode
->>> - send normal descriptor TX through a working split path
->>> - cap max_mtu for normal descriptors so TX buffers cannot exceed 2047 bytes
->>>
->>> The follow-up commit "net: stmmac: align BUF_SIZE_8KiB to 16 bytes within
->>> 13-bit descriptor field" does not change this, so it is still present after
->>> that commit.
->>>
->>> [ ... ]
->>>
->>>> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
->>>> index 39a65e9753ab9..82b15f1c673e3 100644
->>>> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
->>>> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
->>>> @@ -4125,13 +4125,22 @@ stmmac_setup_dma_desc(struct stmmac_priv *priv, unsigned int mtu)
->>>>
->>>>       len = mtu + ETH_HLEN + 2 * VLAN_HLEN + ETH_FCS_LEN;
->>>>
->>>> -     /* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
->>>> -     bfsize = stmmac_set_16kib_bfsize(priv, len);
->>>> -     if (bfsize < 0)
->>>> -             bfsize = 0;
->>>> +     if (!dwmac_is_xmac(priv->plat->core_type) && !priv->plat->enh_desc) {
->>>> +             /* Normal descriptors have an 11-bit buffer size field and RX
->>>> +              * DMA requires a bus-width multiple. Cap dma_buf_sz to a
->>>> +              * single aligned buffer1 (BUF_SIZE_2KiB) since normal
->>>> +              * descriptors do not program a buffer2 address.
->>>> +              */
->>>> +             bfsize = min(stmmac_set_bfsize(len), BUF_SIZE_2KiB);
->>>
->>> [Severity: Medium]
->>> With dma_buf_sz capped at BUF_SIZE_2KiB here, and ndesc_init_rx_desc() no
->>> longer programming RBS2, a normal descriptor RX buffer holds at most 2032
->>> bytes. The MTU limits for these cores are unchanged, though. max_mtu is
->>> still SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), and stmmac_change_mtu() only
->>> does:
->>>
->>>         if ((txfifosz < new_mtu) || (new_mtu > BUF_SIZE_16KiB))
->>>                 return -EINVAL;
->>>
->>> So MTUs above about 2014 (about 2006 with the double VLAN allowance) are
->>> still accepted. Won't every received frame over 2032 bytes then spill into a
->>> second descriptor and be dropped by ndesc_get_rx_status()?
->>>
->>>         if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
->>>                 x->rx_length++;
->>>                 return discard_frame | rx_not_ls;
->>>         }
->>>
->>> The only visible sign is the rx_length counter. Chain mode devices such as
->>> sun8i used RBS1 = 2047 and received 2033..2044 byte frames in a single
->>> descriptor. Those frames are now always dropped.
->>>
->>> The commit message documents this trade-off. Could max_mtu for normal
->>> descriptors, or the check in stmmac_change_mtu(), be lowered to match the new
->>> single buffer limit? That would reject the configuration instead of losing
->>> traffic silently. This is still present at the end of the series.
->>>
->>>> +     } else {
->>>> +             /* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
->>>> +             bfsize = stmmac_set_16kib_bfsize(priv, len);
->>>> +             if (bfsize < 0)
->>>> +                     bfsize = 0;
->>>>
->>>> -     if (bfsize < BUF_SIZE_16KiB)
->>>> -             bfsize = stmmac_set_bfsize(len);
->>>> +             if (bfsize < BUF_SIZE_16KiB)
->>>> +                     bfsize = stmmac_set_bfsize(len);
->>>> +     }
->>>
->>> [ ... ]
->>>
->>> --
->>> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213112607.477267-1-wens%40kernel.org
+diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+index e5af6de4bda4..4652029e75a3 100644
+--- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
++++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+@@ -257,7 +257,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+ 			ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
+ 			if (ret) {
+ 				dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
+-				goto out_clear_iommu;
++				goto out_unwind_ctx;
+ 			}
+ 			ctx->secure_init = true;
+ 		}
+@@ -313,6 +313,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+ 	mutex_unlock(&qcom_domain->init_mutex);
+ 
+ 	return 0;
++out_unwind_ctx:
++	while (i--) {
++		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
++
++		if (!ctx->secured_ctx)
++			iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
++		ctx->domain = NULL;
++	}
++	free_io_pgtable_ops(pgtbl_ops);
+ out_clear_iommu:
+ 	free_io_pgtable_ops(pgtbl_ops);
+ 	qcom_domain->iommu = NULL;
+-- 
+2.34.1
 
 
