@@ -2,72 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEA9606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A95606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gfnayXYt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEtTVemh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IOhv3VyR;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ENvjIhom
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=mN+rovzQgjWiD4HSUXgaat2aHlUIZfyaUsxabq+4oEA=; b=gfnayXYtgJrr53Uu/CqmJRud3O
-	qnMuG7DRSh5ioy6teKoYnu1FS8VXq9ZBhkFQNPXrCK2iaSFtM7UTd4gN1qzXTrbbsaVh9mO6+90Ty
-	uRpGyCE2Cf6shrlVOMinhQkJsX6Iw9T5XRCg9jAgnO7ayuNVz45dqlE+hF5h70FhflnRJbONV7XZG
-	JLHVG5gwtepYPT5BfwcX4JZefQcJclQFg1pGYXEGW0UnuTEpA0iRLXb2528zWOMVEOUNT1Y5wpc3k
-	0jiKQax7zLoKdfBNOrEkiVGSkQtsHNVLlc5iOCknNlux+c8c5GhEZ563pwaraspxaHOo0paCvFSt0
-	KXodfWFA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=; b=IOhv3VyRpkj5jl
+	LuQUxd9FXfpWWr4goCz4arGw9dPNuopKj2qNjaDLwWTYk8QL2vfVX2lUuB9lsJpAqNKf2gmqRDhEr
+	c4enFEyvhp7WrxGMLbChC34LFF6zAyZdCAdaeI+3EGX0wPeuhhzGuyh+2RIyhTuwGaO7w3zji33cJ
+	8LzO2SpOYuNu5Tb/NP6UK7GZLeeBsHXa4t6C8J9HGr59QOM/QJxz8L9+uRUy+6xdMM0lrX+eDUv/N
+	G19OsYZVLa3ggsEvbYxHze3m+zzJmKEPMu6Gna0zYD0qhvZ7LpTsSOAgWGkW4DNrLKSIL+1XtfJnM
+	Flli7eFtY3DhTnicfOUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFgX-000000000bW-0YZ1;
-	Thu, 17 Dec 2026 17:54:33 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeFjt-0000000011j-2f0i;
+	Thu, 17 Dec 2026 17:58:01 +0000
+Received: from mail-vk1-xa36.google.com ([2607:f8b0:4864:20::a36])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFfZ-0000000008E-14uI
+	id 1xeFjr-0000000010p-0gIf
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 17:53:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AFABD6228A;
-	Thu, 17 Dec 2026 17:53:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7ECC1F00AE8;
-	Thu, 17 Dec 2026 17:53:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530012;
-	bh=mN+rovzQgjWiD4HSUXgaat2aHlUIZfyaUsxabq+4oEA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iEtTVemha1wbTqyzIVPYOaJqSFHHTT4m0xFRmwtTG7oStQc/YTfw7i/R7Cq+Nlx65
-	 uxwQwKqTWVH+vt5J76nMgQ0COxPEg3B9VvG+nwtOY5D9NUt+nTyGktRspM8tzsxHmj
-	 0E267aa9H88WfDWmCrm+ziaGvxlo05vcScKjLUEcNoJSmjUS8MS2FUgw0IW0SNE8Rf
-	 saJ+w1QG+SFsEkwn1ysnsXnfm9QlnzQEccO8FXSQiExp1Yb2MjuewyuSuulfIzX0VT
-	 qBwxjJWWo5t4dBvkWE2L282D7AMu6HmrxgXfQtKitWk2Gd9fzwRRF8AoGi+rbG0PH1
-	 i8mDcakoEcLPA==
-Subject: Re: [PATCH net-next v5 10/10] net: stmmac: qcom-ethqos: add QCS615
- EMAC support
-From: netdev-bot+sashiko@kernel.org
-To: mohd.anwar@oss.qualcomm.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, richardcochran@gmail.com, andersson@kernel.org,
- konradybcio@kernel.org, alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
- joabreu@synopsys.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Date: Thu, 17 Dec 2026 17:53:30 +0000
-Message-ID: <179753001043.3147.16777378647282291897@kernel.org>
-In-Reply-To: <20261214-shikra_ethernet-v5-10-ea0221089a80@oss.qualcomm.com>
-References: <20261214-shikra_ethernet-v5-10-ea0221089a80@oss.qualcomm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Thu, 17 Dec 2026 17:58:00 +0000
+Received: by mail-vk1-xa36.google.com with SMTP id 71dfb90a1353d-5f19b5ddf98so653845e0c.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 09:57:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797530278; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IrWEyK6C/Fqumkpg5XEIfde2m73E9ktOK6XvZVb04lv5TBh+gqp7kD/+xzRQxBiMKi
+         neubWcneH1AJVAJgIP2KyXxcvuYida8nDdSOI6+OEevIGvmibmyyZOI7BxjKn2BQCnLD
+         SBPs+PM61hV4Oxop8mww1KlcHGp2GVkj0E/xMCcwzZnHBbMTJ6Ma+VRr+yOas51HDYuF
+         iWDHnv12rVF+sozNGlcMmMGnZicm1wC8f1CkwakKSpLoIoY4dO4neo6xcc1Jsnlbx53T
+         KwzYFYt+UEx//G9q3gCsbOTMkzZvb213SqfTxiXAeEdh8F++hJfP/BIUHUH0ZAcSH3r0
+         FaYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
+        fh=fyqLNDXaEY33+qd88IbtQDdMUZHegP2nxZtoqywvK4o=;
+        b=ZniNk8APHxtZ0VXL/Edjuif90AIrmyy42Rzw/ANewmhluk1eLSi2ly18xpAgPRpbOU
+         89Fcf+4P032Ibps/DE2y4hhwS9abWV83jkv3QEsakaVLUAxuPqiumpnIRwbKbRf7pFH+
+         7Z20dQNJesl7LC4/fH03p5AshSRYzJmUbUsbD8k5AvKGpw9cMzEo3NLZCV6EyZSkIUZy
+         Aya+42eGsLfCwJrR479zyi7/pI1DxRknzESvIdPjdwjDkxfvOgABCD3IifIyod2w8gh5
+         8DyZQ7s03yuDEVr6UpCP6Cyx3+ds8VclKjEyXedlOslCCbrJFN3I+t9CXyMP5bHDBtYM
+         ArIw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797530278; x=1798135078; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
+        b=ENvjIhomBDk+H74/KezaB0Qkvy2ZfC3R0PRFEJMXhenlkec3Sp4qT3hEFYClruDNtY
+         MEA4PcEZAeOEJmj+HbmwzOCWyY+fFkMcbwajrnJa3kzfpm14Jo7SCWvwPr+N/eSttXKb
+         IeaisijqdRcZ35AyF5C5oelpDM7L6gY913YSwQyVpTw2XhBgfIncvD0F7aGiEWeGz+PQ
+         951Un84EvZVwWk0GEkmcgEVadG5D/XA80ZsCCjPmfrcEa1Cw/z8ZlVrVZXHiwMgUKoxv
+         3YhKM7moCzJHLjRkFEOw7WdezP4Ee7hHGwp4cAP9dLFhD12sdHPFXKiEgMc6t7VrOtWK
+         lJHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797530278; x=1798135078;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
+        b=H9xu2QHKinSgzTveOpjshgO7cfAlxZMMAWhnlg3jvx3gj1pJJCexenAbdOwHUIck5I
+         DrgfMiJdZddIaOP7fUZS+LEpCmsl/wi787hvTrrgzm0R/eIuP1Yw7Eef/LbDPTX204a5
+         EtnR9pgfQNyOp3H12AaVLXGOXbLc3dB3oBt1i4VYD0T1Csqw3i2r6kZ5D2pQINMUwwB+
+         zQbuLs7I2ek+KLpvWtE7XffnuCHilDVjXGwupAFvd4J7M+vNEZoNfiedkhPm8aUJipOi
+         iRFjTX/0/WiQZKYLid5CTARum2N99A76fCXcdUObuALh7C6gMCY0Mprb5vzla+159JaA
+         oAAg==
+X-Forwarded-Encrypted: i=1; AL+hErF7f1C/9KFj9RYej9pxz3KBFxIRNxfXN4RPiciGXDHz1LWSCXb0FIFWiqLgLfVNM+boYpgDjs46x8wXyRZ+3BSr@lists.infradead.org
+X-Gm-Message-State: AB4q+uH6rdA4qa17iMday9DxNgks9JyM9lN5GBNFoWx+z3T0fHM93/u4
+	sPhjA3dtkqwBLXPGoep8K4OnDfQtQ4TUeBnWDihjRu3N9TaIRSvbnnr8xhgezYaQbwDPLEFXk7U
+	1MvBfNlLNOt5SZrEthJTAo3WWbkPykxo=
+X-Gm-Gg: AZFdTZexkS0ikzCFaSYXbopqEiGnfnPj+o8zgdQIWeuFdAumgetKiMmgwHS8q236+dx
+	25tI3MES5IVWdV2+5aklI4DkzvtoZwXbE3RwCAzi1XvNuAoQ0JiOxdHe7+LZSRgjANbIat86Ifq
+	Tp3ek6Cj5ZdZoT5FkS9DlhcD+dbwoABpCvZHO7SVvMC0vy4fo0lbQ+U5zyyAZADg2Ww8WPrZCwE
+	U3/BKT415XshHEmpWH1fiv6IAcv9AyX1S3sQFx00TbB99blzqMqz0kYmObzxV6UtJzCI4KoqkTK
+	gXljJP699v1gr5Ld6aOkc3kdazDwATnbf+MKKGse+sOff3dhmVeTfHys/RGI8KAdz3RCo4//sUy
+	aAXNf0h0sZImAN7+94K53JMjMANvhf218Flu+Mo12pnRbxz04aXsDMCwHBk7PtMu1Qm3kp+p2xP
+	kGzS318+5oCpxQ0TAuI9EuQh3G4nC38yHUjmZ7U3CXzdKjRRR49UqbvW5szOYHcMxwoYbDqM5p+
+	iHUKaY7IOqLHIZPINRXHukodmj+EHA4gL4cB25jSQAK6WoREzBk5TzJNYGnN6OsUTvV0I4tDQ==
+X-Received: by 2002:ac5:c910:0:b0:5f1:c7d9:b2ed with SMTP id
+ 71dfb90a1353d-5f1c7d9b422mr426801e0c.2.1797530277751; Thu, 17 Dec 2026
+ 09:57:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
+ <20261217084023.1714215-4-angelo.compagnucci@gmail.com> <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
+ <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Thu, 17 Dec 2026 10:57:46 -0700
+X-Gm-Features: Aa3M54pSiIgMnWS20eapquljBlhshlGv0ltwlN65erVv2cF4kdDarTkZdlouGNM
+Message-ID: <CADvTj4p9_wJG9N3x6sJ0MAcPawo76uZMtXu-XYMimEbHvxW=FQ@mail.gmail.com>
+Subject: Re: [PATCH 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_095759_208962_6F586656 
+X-CRM114-Status: GOOD (  13.76  )
+X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,159 +129,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Thu, Dec 17, 2026 at 2:25=E2=80=AFAM Angelo Compagnucci
+<angelo.compagnucci@gmail.com> wrote:
+>
+> On Thu, Dec 17, 2026 at 10:03 AM James Hilliard
+> <james.hilliard1@gmail.com> wrote:
+> > This seems like it might overlap with what this series of mine does?:
+> > https://lore.kernel.org/all/20261215-submit-h616-uart-fifo-v1-v14-10-52=
+36b215cfdb@gmail.com/T/
+>
+> Yes, it does. Patch 2 gives the D1 a fixed configuration, like your
+> H616 patch, but without the RX trigger work.
+>
+> The D1/T113 UARTs also have the FCC register at 0xf0. On a T113-S3 it
+> reads 64 on UART0 and 256 on UART1 to UART5, so the D1 could use your
+> A523 setup as it is, with only a new compatible.
+>
+> Would you like to add the D1 to your series, or should I send it on top
+> of your series?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new `qcs615_data` descriptor
-  (drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c, lines…
-
---
-
-net: stmmac: qcom-ethqos: add QCS615 EMAC support
-
-This commit adds a dedicated qcom,qcs615-ethqos match entry and a
-qcs615_data descriptor with phy_managed_delays enabled. With it, rgmii-id
-on QCS615 uses the DLL-bypass configuration. The new descriptor does not
-carry the QCS404 POR table.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index 0201ba2e3158e..d6dd0d510f09c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -251,6 +251,13 @@ static const struct ethqos_emac_driver_data emac_v2_3_0_data = {
->  	.setup = ethqos_hlos_setup,
->  };
->  
-> +static const struct ethqos_emac_driver_data qcs615_data = {
-> +	.rgmii_config_loopback_en = true,
-> +	.phy_managed_delays = true,
-> +	.has_emac_ge_3 = false,
-> +	.setup = ethqos_hlos_setup,
-> +};
-
-[Severity: Medium]
-
-Does leaving out .rgmii_por and .num_rgmii_por change behaviour for
-QCS615 boards that use rgmii, rgmii-rxid or rgmii-txid?
-
-The binding in qcom,ethqos.yaml requires QCS615 nodes to use
-"qcom,qcs615-ethqos", "qcom,qcs404-ethqos". It does not restrict
-phy-mode.
-
-Before this patch those nodes matched the qcs404 fallback and got
-emac_v2_3_0_data, which carries emac_v2_3_0_por. The new qcs615 entry
-in qcom_ethqos_match is more specific, so those nodes now get
-qcs615_data instead.
-
-There don't seem to be any in-tree DTS users of qcs615-ethqos yet.
-DTBs built against the binding would still be affected.
-
-For the non-ID RGMII modes, qcom_ethqos_probe() only warns:
-
-    if (data->phy_managed_delays &&
-        phy_interface_mode_is_rgmii(ethqos->phy_mode) &&
-        ethqos->phy_mode != PHY_INTERFACE_MODE_RGMII_ID)
-        dev_warn(dev, "Only rgmii-id is supported with PHY-managed delays; configured %s\n",
-                 phy_modes(ethqos->phy_mode));
-
-ethqos_fix_mac_speed_rgmii() then runs the full DLL and IO macro
-sequence for these modes. The POR reset loop now runs zero times:
-
-    /* Reset to POR values and enable clk */
-    for (i = 0; i < ethqos->data->num_rgmii_por; i++)
-        rgmii_writel(ethqos, ethqos->data->rgmii_por[i].value,
-                     ethqos->data->rgmii_por[i].offset);
-
-So none of these registers are reset to a known value:
-
-    RGMII_IO_MACRO_CONFIG
-    SDCC_HC_REG_DLL_CONFIG
-    SDCC_HC_REG_DDR_CONFIG
-    SDCC_HC_REG_DLL_CONFIG2
-    SDCC_USR_CTL
-    RGMII_IO_MACRO_CONFIG2
-
-Much of the rest of the sequence only sets bits and relies on that reset
-to clear them. In ethqos_rgmii_macro_init():
-
-    if (speed != SPEED_1000) {
-        ...
-        rgmii_setmask(ethqos, SDCC_DDR_CONFIG_EXT_PRG_RCLK_DLY_EN,
-                      SDCC_HC_REG_DDR_CONFIG);
-    } else {
-        ...
-        rgmii_setmask(ethqos, SDCC_DDR_CONFIG_PRG_DLY_EN,
-                      SDCC_HC_REG_DDR_CONFIG);
-    }
-
-Neither branch clears the enable that the other branch sets.
-
-Other bits behave the same way:
-
-- At 1G, ethqos_fix_mac_speed_rgmii() sets DLL_EN, CK_OUT_EN and
-  SDCC_USR_CTL[26:24]. Nothing clears them at 10/100.
-
-- The CDR_EN, CDR_EXT_EN and DDR_CAL_EN settings from
-  ethqos_dll_configure() are only undone by the POR write.
-
-- RGMII_CONFIG_MAX_SPD_PRG_2 and RGMII_CONFIG_MAX_SPD_PRG_9 are written
-  only at 100M and 10M.
-
-After a renegotiation between 1G and 10/100, could both RX delay
-mechanisms end up enabled at once, with the DLL still enabled at 10/100?
-The first link-up would also depend on whatever state the bootloader
-left.
-
-The commit message says:
-
-    The
-    existing compatible binding and qcom,qcs404-ethqos fallback remain
-    unchanged.
-
-The binding text is unchanged. At runtime, though, these modes used to
-get a POR-baselined setup through emac_v2_3_0_data, and now they run
-without that baseline.
-
-The RGMII_ID bypass in ethqos_fix_mac_speed_rgmii() returns before the
-POR loop. Would adding this to qcs615_data leave the tested rgmii-id
-path untouched and restore the previous behaviour for the other modes?
-
-    .rgmii_por = emac_v2_3_0_por,
-    .num_rgmii_por = ARRAY_SIZE(emac_v2_3_0_por),
-
-Failing probe for the unsupported modes would be another option.
-
-> +
->  static const struct ethqos_emac_por emac_v2_1_0_por[] = {
->  	{ .offset = RGMII_IO_MACRO_CONFIG,	.value = 0x40C01343 },
->  	{ .offset = SDCC_HC_REG_DLL_CONFIG,	.value = 0x2004642C },
-
-[ ... ]
-
-> @@ -1124,6 +1131,7 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
->  
->  static const struct of_device_id qcom_ethqos_match[] = {
->  	{ .compatible = "qcom,qcs404-ethqos", .data = &emac_v2_3_0_data},
-> +	{ .compatible = "qcom,qcs615-ethqos", .data = &qcs615_data},
->  	{ .compatible = "qcom,sa8255p-ethqos", .data = &emac_v4_0_0_scmi_data},
->  	{ .compatible = "qcom,sa8775p-ethqos", .data = &emac_v4_0_0_data},
->  	{ .compatible = "qcom,sc8280xp-ethqos", .data = &emac_v3_0_0_data},
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-shikra_ethernet-v5-0-ea0221089a80%40oss.qualcomm.com
+I can add it to my series.
 
