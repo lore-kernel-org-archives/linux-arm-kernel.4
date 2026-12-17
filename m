@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA2A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F224C606A323
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 22:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3/Q2Aew5;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z4i2isSx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GKzUpGMD;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xY4qi1pO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iJFMhT6EX/6Fu7yf8X6MiAu8cuov6/RPU/9Q3Jhu9Jw=; b=3/Q2Aew5Dv8Xi1
-	Fp23IDraQ3R5Dp9sfZEvIjeDmE+6HMR/wUJN5uzR9fPF3jsWjsZyoPMpzgaSYSB0eslGI8pkAcLgA
-	nnIimnGAPiDtmEenjERJfX/tSLHlhYUazmwu3jPT3RPpLrRXDVcfh0qmbccOsFHR3HVZxCzSce7aC
-	ek21BbmhMQ+X623369TCUyQucP/WQW+3T0SWYae45W2fck8zF9QLyoG3dbZiqEpnswSX+6T2Gtsmr
-	hWRerMmuGmrtOHy0IapSAoLg3O/0XOcSLzzc5CjTlrLIBCdHa/IyRCHXe23Qsuji0D8ffQ73cyrjY
-	DdQRo/bs0yXqPCUNVJMw==;
+	List-Owner; bh=+9u3z18JBWHTaZdMFV44obS1Wa7EPdee15+E2BN0FXU=; b=GKzUpGMDjw7bcX
+	eQAjqWlytZQ8eGv2RQeCc/Aw6j2xlJ6N+LoulBr39PMiNh6Lg6R82yscqKXUspbW9b7JvVORAw/ZD
+	3AhQF8bGxRwgGt8csHNoJXaakn2xZ/0r2u3g+XJh0OhnBNEcndyBUJ6ABtmbLyslAD+fvbWdnMBD7
+	LD+rCAtiWVvZo4rwKw9g98hUy9xw6SmGUpQKzJ/WJnZXMFkNziI4IABw44AKms1n7vGQWe0zTu7hH
+	73ZtqQD8xds6H8GpCeMoISEs0rYuFRsAfKRju3FpUgBzLShuyywPPG5DNywkPoOmEWbjbUhiOHSP2
+	OwFPtvYxicwC//rTfEmA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeK3F-00000000c0N-2Syy;
+	id 1xeK3F-00000000c0e-3ElP;
 	Thu, 17 Dec 2026 22:34:17 +0000
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeK38-00000000bvE-1b3Q
+	id 1xeK39-00000000bvv-2L3H
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 22:34:11 +0000
-Received: by mail-ej1-x62d.google.com with SMTP id a640c23a62f3a-c526cd606f0so206966566b.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:34:09 -0800 (PST)
+	Thu, 17 Dec 2026 22:34:12 +0000
+Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c50aaad19fbso152774466b.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:34:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797546848; x=1798151648; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1797546849; x=1798151649; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iJFMhT6EX/6Fu7yf8X6MiAu8cuov6/RPU/9Q3Jhu9Jw=;
-        b=Z4i2isSxX7mzwJtuCCCuKBmZ6RRLy6mmPIKl5jX2iJWuwz6UVfMPLOfz3aPUDUPmH8
-         G0TZN4VOcqyXI/ptiW0fxDoxUlDppaNh23GGKchnakgTaw8GhfXJcTCyPJJEonHCrtZX
-         uayQu4Opr/C0IfotMSexhlRvPnQF2sUXw1wv1Ic+TK39um66SViNkzazJZWB8NXj4vyO
-         ZYRJ5SBwtvEURIUVfr0UnLF8h8Ra7STPOVP67wraP1UD/EuYeq03D3gM6IngxEbdnjNi
-         zphVUMTSEFJ7twGFydnPSgCPvdCY+ci7DVyDFZmWSqAcUkULgRMndXTp95sc6sBrkBCk
-         fECA==
+        bh=+9u3z18JBWHTaZdMFV44obS1Wa7EPdee15+E2BN0FXU=;
+        b=xY4qi1pOwmAfhTDNE2jdvtspLUcIk7X6VxPehBfNPSE5YCvD6cEsXFAWvRPyghD3ve
+         dM3DCGpUwQnjAdMXaSCoF3MBhX9R9moWVfSWXH1MuhQ+gMwDR6Chwn7XvrOOPcngWNHV
+         tNliksPriK2fPqn+vVCpVQHccpgu69SYJ+NsV9ez7eFKp2d+mAt+7arQ87kC+1jPOKZ+
+         7TAbADw89bsQzPnooadtdgak2Dvh0e6NHdyJffe5r1RlBRoP798g1OrJFjAjR1BEFu2N
+         Ht3PcgKGfxf3OEsG56b5q1D/RSr82LVMRnaPBl4e8/aVRR0+WhoiYV22eOYQXXLCT/BN
+         IyUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546848; x=1798151648;
+        d=1e100.net; s=20260707; t=1797546850; x=1798151650;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iJFMhT6EX/6Fu7yf8X6MiAu8cuov6/RPU/9Q3Jhu9Jw=;
-        b=Fmhofr4x/ajX1WhkxD23Egzwr4WFEUaKOsRWbQaku1ARkRP3X/xwG3j+iCp3PiUEpl
-         Ti0RFj7NxDASm9pbZU2Gwh9rE16IloR0MoYPNEtYU+6YLMpul0Oq+zd/AcXL5ApQ42sT
-         nVHVjQZAycaEn4ZtusYMeawQJX119NM9oIUS7+zRw5Ssqtf7maD0GSP/y1Sd13tLGIbc
-         RGHXUNgW2XoUQ02tNdY73xSEKPp86Flk5NZwTS5SBUf4ggr9KBEayD1hC4QDhTPsKFWn
-         3vXdY5+v6zj3qvSuVK8MpFFDtPVDpgjEXU80yuVme/RSdIQNlxU+ejfMnaMqd4OyThxs
-         XTIw==
-X-Forwarded-Encrypted: i=1; AL+hErF+Ti2Mif4Wf/uu9KvoG+9U47hZqhPKrVUzzsQXicmlrhnVKn2Usv40ht1iihSD9PFyTsVpBmrW6H2pW+Jj1TYY@lists.infradead.org
-X-Gm-Message-State: AB4q+uE3Z3e25Y0UTgOvLT4YaOaxlCFhGHmvuY/b15ePwzJMEhVfjYwd
-	RallTht04iDBraLV2R4dzx8fZo1kjU331R2f9TJOZQyavWBIlwEoKeCoNMqBT8pJgb4=
-X-Gm-Gg: AZFdTZeXyX9LGzYYjqz3p//vlzOsX6FbwHNmI3iAcGxkFHwX2ZlbU1ifj4o9vOnMTpJ
-	q34/XxVasVhE+GVDRaTrEEj/ZhbS2qG2pidnN7MnQWN1qetWf/4l7oVgbQKh9gA1uux8LlGYHZy
-	+F5qoeQd77Gl5EVGlv48yrsKKz6pWvaY7KFgVXTR/LmYcGS6N+TVHV2kSBpuGnGMbuHnEDKnZAu
-	Xq280+/jDQoaLzVzhBpu2jJpnG/3eRoQjkeIEv6HdxsbaNi1yqxxOFm7INdDYnlTACa1RpVYtoW
-	cHIp7rXnb5Zydmw/SMHVK1JfhrbIKWLlgzc1JYX7e+Ua/7/H1afeSASTbM97czUxTinEjc+gFe+
-	T6t4pAvO6kYtL+sJ+FLDt/i3uDNKkV0t4dgbgL2uA4fWCMpRr1mizY4ZVlTTpFYHHwsG3YolPde
-	+IBwLjClhi/Z3q9N09ymFHRrETLlxu4OtAEYXq8rtfmv2b/dhiTGph5/O3FuXD+ZJ3LU9fP9rBV
-	AJph6DsvwH57I1GlwMk7pPi7Kdym1/rmC/q4QTWNd6rGwP70isQKjEMv/XwNigvYyUCUgIYdRmD
-	M2TXoHeIKRLcSDXPGwL7p/URRs2knk0BCsffUh6ZeDVq6tbZpLCdqP9Il4koUSHSUGa1NFVOa5A
-	mBcd5YdQWOBNSaJsorhkR50W+6L12DiCuW0wjLTc=
-X-Received: by 2002:a17:907:9344:b0:c55:8b4f:6245 with SMTP id a640c23a62f3a-c56a3789da0mr227986066b.49.1797546848454;
-        Thu, 17 Dec 2026 14:34:08 -0800 (PST)
+        bh=+9u3z18JBWHTaZdMFV44obS1Wa7EPdee15+E2BN0FXU=;
+        b=0Pcc3I1wvbMKJfMn2BoDNyBz9Zm0LKuI9Q5IL3HklfaJxbsf9AYexVyzwpItb16ISq
+         OnxFssnA0mpWfCn6tfbKq0S89yJviqJ/SWRKgeuu5Zz33lyIpRDNI8q75EvnK3SXAeUC
+         9dDLVxuFhKTAgYaK09UKwAfP9FQxrey3P9+XRXBHhbCwzSTomKIPkXlUZcBPlIk9AFqW
+         kTiNnrbDcp7+pGsDcbLzvEEeNEfAaEgeju82HReHCVWukPsVSv3UrI1Vr8Fd+9UgPibV
+         Wro8/gkk0F/LeOIvsYLk0t31HbkUdzcwWs9GADKqQZLvJxok/+WdWkfMboGUubeuN90s
+         cW0A==
+X-Forwarded-Encrypted: i=1; AL+hErFDaZSSOd8dcifU3APiYSYmf0hpiFT/NLw7I3xW9WVUE56k/Rwk4iTYm6MTlpx1ORx472Jkzouq3k98BynOlwBk@lists.infradead.org
+X-Gm-Message-State: AB4q+uHMllwVPaHG2RTxdcQMvFtJd/WwZIEwXu9pM92XvjZihjYzbfkq
+	mKlb/qisHORc7jKJCIhkebNfnzGRn4p0SEhQwsM7yuvhMgCsHmi9VOOSUIUu5dMASmE=
+X-Gm-Gg: AZFdTZc3y5HXL1/HkR4FjfYbm/aKUgdV7NdZMcYhrsV9bkPHBlpjRSbFbOxfU8U7D5x
+	FqQaRkZ5r4+cFZuKFN2Roxdp7jDistyM2oWAYFcMoJkS0psWHXA1yxI7+YkcWUsH6to1iMG79yl
+	jh9WYM6T+KCnV4lutUPhgYEU1cWkJ0gOwaQVVhb6lscIwA+EDkj4+fGmK97aImPiwiynRLGrUQm
+	+JFmzLnD7DLxIa1yXAtJUp4ylUtcTauVoUpAAs2uwHjVV2rRC18+UcZhp6NYStA6ih3tHx7GnKK
+	g79GkdnfkSGuMKplHtP0Nbw0FG1aaliryBqzC2+JBK81kTbRVa0C2X5lfg/wQqyGBe/p+uqZxRp
+	wrfBM1HtisCGRorucAUhxCh5bvsB0UNtpBdK9eUUc194BgBMO//ERU36cJCkXxBrECIYPMRwyru
+	rcLMWEZz5/b4D2pdv2MXEDgY6esRVyXMR5/Oyug1CXXILYpgEon7LnaqbuDQ61PZemWTgwAB4tl
+	9+1xc2DHXxqx1BduqLTSbSmYYw5+iw34fIFmQOHvbWxVJzkw46JH9wKDI9q7KKMv6bzdeRvyfUy
+	PSTWfU2r/VskodWRyYaVX5F5dfV42+DOFC7UOUcdBddvsfxd+dqoQQ4ejWVOQ///rZX4OvYdqYv
+	2odF0HZaRjOX0GpCkj+p2X6F/Y4wXwbmIxM6JL5w=
+X-Received: by 2002:a17:906:4796:b0:c56:9055:25d7 with SMTP id a640c23a62f3a-c56bf84189dmr12718866b.15.1797546849684;
+        Thu, 17 Dec 2026 14:34:09 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:34:08 -0800 (PST)
+        Thu, 17 Dec 2026 14:34:09 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Thu, 17 Dec 2026 22:34:04 +0000
-Subject: [PATCH v2 03/18] dt-bindings: mfd: samsung,s2mpg11-pmic: Add meter
+Date: Thu, 17 Dec 2026 22:34:05 +0000
+Subject: [PATCH v2 04/18] mfd: sec: Add compatibles to s2mpg1x meter cells
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-s2mpg1x-odpm-v2-3-662d53412758@linaro.org>
+Message-Id: <20261217-s2mpg1x-odpm-v2-4-662d53412758@linaro.org>
 References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
@@ -98,13 +98,11 @@ Cc: Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
  linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
  linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Conor Dooley <conor.dooley@microchip.com>
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_143410_438342_93CB5C50 
-X-CRM114-Status: UNSURE (   9.79  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261217_143411_633844_2E7F2A1C 
+X-CRM114-Status: GOOD (  12.31  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,71 +122,40 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Samsung S2MPG11 PMIC includes a power meter, covered by the
-samsung,s2mpg10-meter binding.
+The meter cells of the S2MPG10 and S2MPG11 are created by name only.
+The resulting platform devices have no firmware node, so a driver cannot
+find the measurement channels described in DT.
 
-Add the power-monitor child node and extend the example.
+Create the cells with their compatible, so that the MFD core assigns
+the matching DT child node to them.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- .../bindings/mfd/samsung,s2mpg11-pmic.yaml         | 29 ++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ drivers/mfd/sec-common.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml b/Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml
-index 62cedbbd9d8c..625b01ceaa9f 100644
---- a/Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml
-+++ b/Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml
-@@ -25,6 +25,16 @@ properties:
-   interrupts:
-     maxItems: 1
+diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
+index f8525645c730..303ef1884bab 100644
+--- a/drivers/mfd/sec-common.c
++++ b/drivers/mfd/sec-common.c
+@@ -43,7 +43,7 @@ static const struct resource s2mpg10_rtc_resources[] = {
+ };
  
-+  power-monitor:
-+    type: object
-+    $ref: /schemas/iio/adc/samsung,s2mpg10-meter.yaml
-+    description:
-+      Child node describing the power meter.
-+
-+    properties:
-+      compatible:
-+        const: samsung,s2mpg11-meter
-+
-   regulators:
-     type: object
-     $ref: /schemas/regulator/samsung,s2mpg11-regulator.yaml
-@@ -64,6 +74,7 @@ additionalProperties: false
- examples:
-   - |
-     #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
-     #include <dt-bindings/interrupt-controller/irq.h>
-     #include <dt-bindings/regulator/samsung,s2mpg10-regulator.h>
+ static const struct mfd_cell s2mpg10_devs[] = {
+-	MFD_CELL_NAME("s2mpg10-meter"),
++	MFD_CELL_OF("s2mpg10-meter", NULL, NULL, 0, 0, "samsung,s2mpg10-meter"),
+ 	MFD_CELL_NAME("s2mpg10-regulator"),
+ 	MFD_CELL_RES("s2mpg10-rtc", s2mpg10_rtc_resources),
+ 	MFD_CELL_OF("s2mpg10-clk", NULL, NULL, 0, 0, "samsung,s2mpg10-clk"),
+@@ -51,7 +51,7 @@ static const struct mfd_cell s2mpg10_devs[] = {
+ };
  
-@@ -77,6 +88,24 @@ examples:
-         vinl1s-supply = <&buck8m>;
-         vinl2s-supply = <&buck6s>;
- 
-+        power-monitor {
-+            compatible = "samsung,s2mpg11-meter";
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+            #io-channel-cells = <2>;
-+
-+            channel@1 {
-+                reg = <S2MPG10_METER_EXT1>;
-+                label = "vsys_pwr_display";
-+                shunt-resistor-micro-ohms = <10000>;
-+            };
-+
-+            channel@10 {
-+                reg = <S2MPG10_METER_BUCKBOOST>;
-+                label = "buckboost";
-+            };
-+        };
-+
-         regulators {
-             buckd {
-                 regulator-name = "vcc_ufs";
+ static const struct mfd_cell s2mpg11_devs[] = {
+-	MFD_CELL_NAME("s2mpg11-meter"),
++	MFD_CELL_OF("s2mpg11-meter", NULL, NULL, 0, 0, "samsung,s2mpg11-meter"),
+ 	MFD_CELL_NAME("s2mpg11-regulator"),
+ 	MFD_CELL_OF("s2mpg11-gpio", NULL, NULL, 0, 0, "samsung,s2mpg11-gpio"),
+ };
 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
