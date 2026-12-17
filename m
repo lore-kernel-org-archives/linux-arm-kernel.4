@@ -2,101 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913E6606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80E1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ucH2IP+v;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H1tG+Iqn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vQyeetom;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HkhEX8dQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mPaSYpPhrC/WNRR4C0mPk4HVnyVxA6C9ronbnxUTaCM=; b=ucH2IP+v5hVhTQ
-	rzktc/S+dE4rBXrTqePDULzdS424/6Ilb4NwLtVA/1DsBT0JB6a8sRhN3yzXUQ4DH2oLvIq3goQd4
-	bGNqZYfRkkWjfZTHq0ldDUwmjsfshtXgRC1BvKwATltzOpiiYKYer4V2+XGm6qOx+uQuqG+8kEPM2
-	EoQkJFQUbirsQIZ83NBGvq8MgrSur/pf/AnVXiCdqujbtVOwsEXc9UD01mPkuzSK7H00JPsyCrdVI
-	4F403452seUeqicPwUgDyVB5iEwa6RhRJcJK1gDZ/yk20LQoj63KWMhtkQfjIWgC5JTMBmREYMGDy
-	ZHe3wJLseiF486Yi8PLw==;
+	List-Owner; bh=09+REfiVRBrfJny0xJ8auUowVTK/MFFagZElN/E7QZg=; b=vQyeetomvpgqR+
+	TKq2t6FR8IYTD1gSL5wNV0YdcKebY7YPNaWpFGYXjOG2vw7WCvQzVF/tPGMdulXSRUfv42CzwRb3c
+	/ulumkKXffHG0D7qY8Z2EQ2xXvrWWcycOH43vt/eSu3pgKMoheyY6v1uzzZMTT3uMeIiCSbexLb9H
+	x+fBd+ZzKxb3Y5TQPMQCweM58Fkb9Vdu1mN1l9S9GJ9i4l8LfOLPBqwBsK3c+FPw3nhqNKEg5Rkjp
+	hkZo0oh4Wd8HSsxyfVjS82cTigSQ06BhEiL6A49FBxp8xG/QSL3QxT4CDQ5J9OAkY8vfl4NC1+Ecd
+	pZo7bPu0YHt+CRnR4rAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8X6-0000000GOab-3WsK;
-	Thu, 17 Dec 2026 10:16:20 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xe8Xa-0000000GOhq-1Lav;
+	Thu, 17 Dec 2026 10:16:50 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8X4-0000000GOZn-2xee
+	id 1xe8XW-0000000GOgI-1Bck
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 10:16:19 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so4736165e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 02:16:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797502576; x=1798107376; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mPaSYpPhrC/WNRR4C0mPk4HVnyVxA6C9ronbnxUTaCM=;
-        b=H1tG+IqnVTGRJWfDMFIL+DfnBsLubq+h76qlYMNQuBjX9JKnbrASmsez4YHlt2xh4n
-         PoPvgOIK1Z7szBHD0PpFLUuUb16loQPUV3cZdkooY8C0Op6caCjCU6L2dQoKK8agcMus
-         LiYaJONtl58KZP+rSFSDPKVNGbstXZ2bvZqRT/jficJ0ZBYYke6gMbv563+HnGXk+aBt
-         lRH9HDV4TquPjShRaMsc4XKaEYrYzuLXEPeLIbUwWcNSvMbZiKFRK3hiwsogGU4xcVZE
-         KXxla7/pItvMi7v0fKn5zQnlNQvk6mDx8B7ubfjR3E939nNOB/CBspxeYtzDmtLtfdfL
-         7o8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502576; x=1798107376;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mPaSYpPhrC/WNRR4C0mPk4HVnyVxA6C9ronbnxUTaCM=;
-        b=QPxrpHgAHlxkAyhL/i/0Hagsq+LMXP546bvoKRRxSbVAWqScRJrl0/9fcxaTbX2Ry5
-         d8u786+fV9kpo5Zrx7PIHbp9RZMU77U3DGgKTlyksLNBLhV7EnLx+ZM3BNJmffkYZopJ
-         XBAqzp+vetQ930xYF3Qwd0z+EVzD4ZGQC2HFh6QOSkx+fFTLsYRn2tEPtKS7NCmUkSoi
-         +xWmSQQVNZl6Qabqk4vSGQUXyrZ7hEGBEcGMQHK9XWMp3CZZhk9iiYd1uUEg3kCuzA+A
-         Q6A80nMHm/pZUD1hm9zyQggVFfhNzqoQeTmzzKz4sx+rI/VSh2j+mEmCBfoJt6E0TGiV
-         tCbQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkcz6W+YDjZv3d4J5CYO/XswywMxK+qMbvHn+UYh5b9EIwUj2VlORB/GEzIhUMGCl7evAMKmiqLuDhDd9Fn8Vc@lists.infradead.org
-X-Gm-Message-State: AB4q+uFrQMS9MFMxo5sJQ9+46Lxn3jM20W5ruiYTMUfOXw7YJkOaqIHb
-	q5zLteIECJ6Guph6AkG1yAGoGdaxDwr2qgwGBEchfnmNldn+pf2GT7l4ldwvMsuj4y4=
-X-Gm-Gg: AZFdTZfZb0cp57nY6fLTjM0NUYyyS7Kaa7VMooy+eKZnbUe8mMI4AbRIuOKcntVCO2E
-	UZnPT/KNHD2Ej9EqVQCk6umP7HvE0xkle1sxCqqRHteAwwqnpW9u91LBJSx8E/Llagex7g/tki5
-	lP2eSTwE6ZUz3uQCFnmbKH6t+MrefjArov3QrNWmLTJXZo6JCiPuNPsrchxCXvQpkKpIiwjkZmh
-	cIUOzlnJFR51W0TEpJiy1Dv7ltUmUOrJvlp68fzJlj8qVSiijqxAKJLB/niQYB1umB/AoAQWXvf
-	MD+zrqnwgpMuNxjmXGBW/tCQAy+mgUQ2MwrqPDng/Dm/K8mS2R69aXqBxwm7y4R3iGr1O4qhNCD
-	dTtLSuG6J9R3gG3SHjz7Lhw275aLphcXR8RbZ/yKlTn3osuay80YmQJr+h44y33dea8X19Mm8p5
-	KLJ6QkTaiSnCAQ/3T9MXpFg14gKmTMJqyqkmoVHJTj7QHllwfTN2Qj4xBuXDfyhy3lG+c0ezDlw
-	HwFqPXGFtRKamIJe5d7PfNU3hlZaQJHZBf9z5xR6Ds87Z4m0Ia3e4ycS1rbWwYVrTrvxw/ojfG5
-	V1RiIlG/5l8l+8bE+4e9OmnFnCMCiDGpO+bPnADNj1LE05FlAS767/o=
-X-Received: by 2002:a05:600c:1988:b0:4bc:3399:c9ad with SMTP id 5b1f17b1804b1-4bd9e0badfbmr25468715e9.13.1797502576399;
-        Thu, 17 Dec 2026 02:16:16 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm6611468f8f.25.2026.12.17.02.16.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 02:16:16 -0800 (PST)
-Message-ID: <f0eb08ff-6474-40bb-ba69-83f7232acc17@linaro.org>
-Date: Thu, 17 Dec 2026 10:16:15 +0000
+	Thu, 17 Dec 2026 10:16:48 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id CC11C1A19EE;
+	Thu, 17 Dec 2026 10:16:43 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 97328604ED;
+	Thu, 17 Dec 2026 10:16:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 97F20103C1B7C;
+	Thu, 17 Dec 2026 11:16:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797502602; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=09+REfiVRBrfJny0xJ8auUowVTK/MFFagZElN/E7QZg=;
+	b=HkhEX8dQMmdefgqBlbPE9qPsZ72gq55s+x8oP5b7n5TFs0/QxYVP2u3Vh03ww6HJToMjco
+	TzY8kEF6FmqDgK/Pxf9bw2wLgRMzcc7aziIHL10plErz5p8lL1nSydfUlVNDZrlcAJ87OC
+	kSRh7QVfUQSFuTwKgjmOmOeVK36XuhZ3bDs3rCVOvT4frsvbcWNbViJLoDkyljdWMgaxKA
+	5d+0HpwTy355iiq3sil3w92SEOnxpnN1E0nD797GUXv/sMFajMjQkPITd/ChpI4zZclL/G
+	RZaIicRxJlxyg6jluXnaLwdzpJXBGSOhcszouziIHLO9uZadLGBnb1FUKUA/cw==
+Message-ID: <c7ceb939-d464-4844-a58a-0f914f7419c6@bootlin.com>
+Date: Thu, 17 Dec 2026 11:16:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] coresight: catu: Avoid calling tmc_etr_get_buffer() under
- raw_spinlock
-To: Eric Chan <ericchancf@google.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- Leo Yan <leo.yan@arm.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yabin Cui <yabinc@google.com>, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261216184318.704174-1-ericchancf@google.com>
+Subject: Re: [PATCH net v2 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes
+ within 11-bit descriptor field
+To: wens@kernel.org, netdev-bot+sashiko@kernel.org,
+ lorenzo.bianconi@oss.qualcomm.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, aiyengar1990@gmail.com,
+ david.laight.linux@gmail.com, james.hilliard1@gmail.com
+References: <20261213112607.477267-2-wens@kernel.org>
+ <179744560788.3136.5042029879660244897@kernel.org>
+ <CAGb2v66XN8R=5k+Xnk3SA_2D_v1RWfX+wmg9rGBVWs0soMKPYg@mail.gmail.com>
+ <CAGb2v65UE+xvSv4=9qt=NTKBg-ism2SVsCFcsrvAKfK4Cxi0+Q@mail.gmail.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261216184318.704174-1-ericchancf@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <CAGb2v65UE+xvSv4=9qt=NTKBg-ism2SVsCFcsrvAKfK4Cxi0+Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_021618_805613_6C74A3D6 
-X-CRM114-Status: GOOD (  23.39  )
+X-CRM114-CacheID: sfid-20261217_021646_601321_3468B8C9 
+X-CRM114-Status: GOOD (  35.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,121 +82,267 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 16/12/2026 18:43, Eric Chan wrote:
-> Commit a03a0a08c6fe ("coresight: catu: Introduce refcount and spinlock
-> for enabling/disabling") wrapped catu_enable_hw() in
-> guard(raw_spinlock_irqsave)(&catu_drvdata->spinlock). However, since
-> commit 6148652807ba ("coresight: Enable and disable helper devices
-> adjacent to the path"), catu_enable_hw() calls tmc_etr_get_buffer().
+On 12/17/26 11:14, Chen-Yu Tsai wrote:
+> Hi,
 > 
-> In CS_MODE_SYSFS, tmc_etr_get_sysfs_buffer() allocates and frees ETR
-> buffers with GFP_KERNEL (which may sleep, e.g. via cma_alloc() in flat
-> mode) and takes the ETR spinlock. Calling it under
-> catu_drvdata->spinlock triggers "BUG: scheduling while atomic" and nests
-> the two spinlocks.
+> On Thu, Dec 17, 2026 at 4:19 PM Chen-Yu Tsai <wens@kernel.org> wrote:
+>>
+>> On Thu, Dec 17, 2026 at 2:26 AM <netdev-bot+sashiko@kernel.org> wrote:
+>>>
+>>> Thank you for your contribution! Sashiko AI review found 2 potential
+>>> issue(s) to consider.
+>>>
+>>> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+>>>
+>>> If you believe none of the issues are legitimate, please reply to each
+>>> issue of Medium severity or higher and explain why the AI is wrong.
+>>> If any of them are legitimate and you plan to respin, please let patchwork
+>>> know by including "pw-bot: cr" as a separate line at the end of your reply
+>>> (one such reply per series is enough).
+>>>
+>>> - [Medium] For normal descriptors, the patch hard-caps the RX buffer at
+>>>   2032 bytes but leaves the MTU limits as they were.
+>>
+>> This is covered by Arun's patch "net: stmmac: Limit the MTU of normal
+>> descriptors to one RX buffer", but it targets net-next and has changes
+>> request.
+>>
+>> Either way RX MTU > 2040 or 2044 is already broken due to size
+>> alignment issues, as mentioned in the commit message.
+>>
+>>> - [Low] Lowering the shared BUF_SIZE_2KiB constant from 2048 to 2032
+>>>   (common.h:526) also changes RX buffer sizing on enhanced-descriptor,…
+>>
+>> Functionality is not affected, but memory usage is. I think a follow
+>> up patch excluding stmmac_get_bfsize() use from normal descriptors and
+>> then cleaning up the buffer size macros would make this cleaner.
 > 
-> Move coresight_find_input_type() and tmc_etr_get_buffer() into
-> catu_enable() before acquiring catu_drvdata->spinlock and pass etr_buf
-> to catu_enable_hw(), matching how tmc_enable_etr_sink_sysfs() prepares
-> its buffer before entering the spinlock critical section. In
-> CS_MODE_PERF, tmc_etr_get_buffer() only does an atomic pointer lookup on
-> the pre-allocated perf buffer. This also avoids leaking the claim tag
-> when tmc_etr_get_buffer() fails, as the error path now returns before
-> coresight_claim_device_unlocked().
-> 
-> Fixes: a03a0a08c6fe ("coresight: catu: Introduce refcount and spinlock for enabling/disabling")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Chan <ericchancf@google.com>
-> ---
->   drivers/hwtracing/coresight/coresight-catu.c | 31 ++++++++++----------
->   1 file changed, 16 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/hwtracing/coresight/coresight-catu.c b/drivers/hwtracing/coresight/coresight-catu.c
-> index d1f9c89dfeee..15934913a64d 100644
-> --- a/drivers/hwtracing/coresight/coresight-catu.c
-> +++ b/drivers/hwtracing/coresight/coresight-catu.c
-> @@ -394,18 +394,12 @@ static int catu_wait_for_ready(struct catu_drvdata *drvdata)
->   	return coresight_timeout(csa, CATU_STATUS, CATU_STATUS_READY, 1);
->   }
->   
-> -static int catu_enable_hw(struct catu_drvdata *drvdata, enum cs_mode cs_mode,
-> -			  struct coresight_path *path)
-> +static int catu_enable_hw(struct catu_drvdata *drvdata, struct etr_buf *etr_buf)
->   {
->   	int rc;
->   	u32 control, mode;
-> -	struct etr_buf *etr_buf = NULL;
->   	struct device *dev = &drvdata->csdev->dev;
->   	struct coresight_device *csdev = drvdata->csdev;
-> -	struct coresight_device *etrdev;
-> -	union coresight_dev_subtype etr_subtype = {
-> -		.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM
-> -	};
->   
->   	if (catu_wait_for_ready(drvdata))
->   		dev_warn(dev, "Timeout while waiting for READY\n");
-> @@ -420,13 +414,6 @@ static int catu_enable_hw(struct catu_drvdata *drvdata, enum cs_mode cs_mode,
->   	if (rc)
->   		return rc;
->   
-> -	etrdev = coresight_find_input_type(
-> -		csdev->pdata, CORESIGHT_DEV_TYPE_SINK, etr_subtype);
-> -	if (etrdev) {
-> -		etr_buf = tmc_etr_get_buffer(etrdev, cs_mode, path);
-> -		if (IS_ERR(etr_buf))
-> -			return PTR_ERR(etr_buf);
-> -	}
->   	control |= BIT(CATU_CONTROL_ENABLE);
->   
->   	if (etr_buf && etr_buf->mode == ETR_MODE_CATU) {
-> @@ -456,12 +443,26 @@ static int catu_enable(struct coresight_device *csdev, enum cs_mode mode,
->   		       struct coresight_path *path)
->   {
->   	int rc = 0;
-> +	struct etr_buf *etr_buf = NULL;
-> +	struct coresight_device *etrdev;
->   	struct catu_drvdata *catu_drvdata = csdev_to_catu_drvdata(csdev);
-> +	union coresight_dev_subtype etr_subtype = {
-> +		.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM
-> +	};
-> +
-> +	etrdev = coresight_find_input_type(csdev->pdata,
-> +					   CORESIGHT_DEV_TYPE_SINK,
-> +					   etr_subtype);
-> +	if (etrdev) {
-> +		etr_buf = tmc_etr_get_buffer(etrdev, mode, path);
-> +		if (IS_ERR(etr_buf))
-> +			return PTR_ERR(etr_buf);
-> +	}
->   
->   	guard(raw_spinlock_irqsave)(&catu_drvdata->spinlock);
->   	if (csdev->refcnt == 0) {
->   		CS_UNLOCK(catu_drvdata->base);
-> -		rc = catu_enable_hw(catu_drvdata, mode, path);
-> +		rc = catu_enable_hw(catu_drvdata, etr_buf);
->   		CS_LOCK(catu_drvdata->base);
->   	}
->   	if (!rc)
+> Actually, I think I can limit the changes to normal descriptor setup,
+> use a new macro name for the RX descriptor buffer size limit and not
+> touch BUF_SIZE_2KiB. That might be less confusing.
 
-Reviewed-by: James Clark <james.clark@linaro.org>
+I'm cool with this approach yes
 
-We can ignore the sashiko comments. Discarding unread data on busy isn't 
-an issue because it would have discarded anyway if it wasn't busy. It's 
-doing what the user asked in either case.
+Maxime
 
-Not freeing after allocating on busy isn't a new issue either. It 
-already does that if the claim tag is set. It will be freed at some 
-point later so it's harmless. And fixing that would be a bigger change 
-than should be on a fixes: commit.
+> 
+> Maxime and Lorenzo you both already gave your Reviewed-bys, so I'd like
+> to know which way you prefer.
+> 
+> 
+> Thanks
+> ChenYu
+> 
+>>> Pre-existing issues:
+>>> - [High] This problem wasn't introduced by this patch, but the patch
+>>>   edits the affected function and leaves it broken.
+>>
+>> This is fixed by Arun's patch "net: stmmac: Drop TX buffers too long for
+>> normal descriptors":
+>> https://lore.kernel.org/r/20261128-stmmac-ndesc-tx-len-v1-1-69f737224dc0@gmail.com
+>>
+>>> --
+>>>
+>>> net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor field
+>>>
+>>> This patch lowers BUF_SIZE_2KiB from 2048 to 2032 so it fits the 11-bit
+>>> normal descriptor size field and is aligned to the DMA bus width. It drops
+>>> the "- 1" workaround and the RBS2 programming for normal RX descriptors, and
+>>> caps dma_buf_sz at BUF_SIZE_2KiB for normal descriptors. The normal
+>>> descriptor TX ring split stays at 2047.
+>>>
+>>>> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+>>>> index a972bee66504b..aa0f6c1f4bfb8 100644
+>>>> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+>>>> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+>>>> @@ -523,7 +523,7 @@ struct dma_features {
+>>>>  #define BUF_SIZE_16KiB 16368
+>>>>  #define BUF_SIZE_8KiB 8188
+>>>>  #define BUF_SIZE_4KiB 4096
+>>>> -#define BUF_SIZE_2KiB 2048
+>>>> +#define BUF_SIZE_2KiB 2032
+>>>
+>>> [Severity: Low]
+>>> Does lowering the shared constant also change RX buffer sizing on enhanced
+>>> descriptor, GMAC4 and XGMAC cores?
+>>>
+>>> Those cores still go through stmmac_set_bfsize() in the else branch of
+>>> stmmac_setup_dma_desc():
+>>>
+>>>         else if (len > BUF_SIZE_2KiB)
+>>>                 ret = BUF_SIZE_4KiB;
+>>>         else if (len > DEFAULT_BUFSIZE)
+>>>                 ret = BUF_SIZE_2KiB;
+>>>
+>>> For len 2033..2048 (MTU 2007..2022), they now get dma_buf_sz = 4096 instead
+>>> of 2048. Then __alloc_dma_rx_desc_resources() computes:
+>>>
+>>>         dma_buf_sz_pad = stmmac_rx_offset(priv) + dma_conf->dma_buf_sz +
+>>>                          SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+>>>         num_pages = DIV_ROUND_UP(dma_buf_sz_pad, PAGE_SIZE);
+>>>
+>>> With 4K pages that goes from one page to two, and the page_pool switches to
+>>> order-1 allocations.
+>>>
+>>> 2048 is already a multiple of 4, 8 and 16, and it fits the enhanced, GMAC4
+>>> and XGMAC size fields. The commit message says:
+>>>
+>>>   Because stmmac_set_bfsize() is shared across all cores (including 64-
+>>>   and 128-bit DMA cores), BUF_SIZE_2KiB must be 16-byte aligned just like
+>>>   DEFAULT_BUFSIZE (1536), BUF_SIZE_4KiB (4096), and BUF_SIZE_16KiB
+>>>   (16368).
+>>>
+>>> but 2048 already meets that requirement. Only the 11-bit normal descriptor
+>>> field needs a smaller value.
+>>>
+>>> The patch already adds a normal-descriptor-only branch in
+>>> stmmac_setup_dma_desc() and a cap in ndesc_init_rx_desc(). Could the 2032
+>>> limit stay local to normal descriptors? If not, could the commit message
+>>> mention the change for the other cores?
+>>>
+>>>> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+>>>> index 9d1a94a4fa49c..9ac37f53d556f 100644
+>>>> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+>>>> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+>>>
+>>> [ ... ]
+>>>
+>>>> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
+>>>>  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
+>>>>  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>>>>  {
+>>>> -     unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
+>>>> +     unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
+>>>>
+>>>>       if (unlikely(len > buffer1_max_length)) {
+>>>>               p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
+>>>
+>>> [Severity: High]
+>>> This isn't a bug introduced by this patch, but this function is being
+>>> modified here. Can a normal descriptor TX buffer longer than 2047 bytes
+>>> reach this split without a valid TDES3?
+>>>
+>>> stmmac_xmit() only checks for jumbo frames on enhanced descriptors:
+>>>
+>>>         if (enh_desc)
+>>>                 is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
+>>>
+>>> So the normal descriptor jumbo handling in chain_mode.c and ring_mode.c is
+>>> never reached, even though it holds the TX-side BUF_SIZE_2KiB users. The
+>>> non-jumbo head and fragment paths only set des2 with
+>>> stmmac_set_desc_addr(). They then pass nopaged_len or the fragment size,
+>>> which can be above 2047, to stmmac_prepare_tx_desc().
+>>>
+>>> In ring mode, ndesc_prepare_tx_desc()->norm_set_tx_desc_len_on_ring()
+>>> programs TBS1 = 2047 and TBS2 = len - 2047. ndesc_ops has no
+>>> set_sec_addr(), and ring_mode.c jumbo_frm() is the only TX writer of des3.
+>>> TDES3 therefore stays 0, or whatever clean_desc3() left there.
+>>>
+>>> Would the MAC then fetch len - 2047 bytes from a bus address the driver never
+>>> mapped and send them on the wire? With an IOMMU, would it fault instead?
+>>>
+>>> In chain mode, norm_set_tx_desc_len_on_chain() does:
+>>>
+>>>         p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
+>>>
+>>> A 2048 byte buffer is therefore programmed as 0 bytes, and 2049..4095 bytes
+>>> wrap modulo 2048.
+>>>
+>>> The MTU path does not seem to prevent this. Normal descriptor cores get
+>>> max_mtu = SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), around 3.7K with 4K
+>>> pages. stmmac_change_mtu() only checks txfifosz and BUF_SIZE_16KiB. With an
+>>> MTU above about 2033, an ordinary UDP send can build a linear skb head
+>>> larger than 2047 bytes.
+>>>
+>>> This looks like the TX counterpart of the RBS2-without-RDES3 problem that
+>>> this patch removes from ndesc_rx_set_on_ring(). The v2 changelog also
+>>> mentions TX spilling into an uninitialized TDES3.
+>>>
+>>> Would one of these options work?
+>>>
+>>> - program TDES3 = des2 + 2047 in ring mode
+>>> - send normal descriptor TX through a working split path
+>>> - cap max_mtu for normal descriptors so TX buffers cannot exceed 2047 bytes
+>>>
+>>> The follow-up commit "net: stmmac: align BUF_SIZE_8KiB to 16 bytes within
+>>> 13-bit descriptor field" does not change this, so it is still present after
+>>> that commit.
+>>>
+>>> [ ... ]
+>>>
+>>>> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+>>>> index 39a65e9753ab9..82b15f1c673e3 100644
+>>>> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+>>>> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+>>>> @@ -4125,13 +4125,22 @@ stmmac_setup_dma_desc(struct stmmac_priv *priv, unsigned int mtu)
+>>>>
+>>>>       len = mtu + ETH_HLEN + 2 * VLAN_HLEN + ETH_FCS_LEN;
+>>>>
+>>>> -     /* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
+>>>> -     bfsize = stmmac_set_16kib_bfsize(priv, len);
+>>>> -     if (bfsize < 0)
+>>>> -             bfsize = 0;
+>>>> +     if (!dwmac_is_xmac(priv->plat->core_type) && !priv->plat->enh_desc) {
+>>>> +             /* Normal descriptors have an 11-bit buffer size field and RX
+>>>> +              * DMA requires a bus-width multiple. Cap dma_buf_sz to a
+>>>> +              * single aligned buffer1 (BUF_SIZE_2KiB) since normal
+>>>> +              * descriptors do not program a buffer2 address.
+>>>> +              */
+>>>> +             bfsize = min(stmmac_set_bfsize(len), BUF_SIZE_2KiB);
+>>>
+>>> [Severity: Medium]
+>>> With dma_buf_sz capped at BUF_SIZE_2KiB here, and ndesc_init_rx_desc() no
+>>> longer programming RBS2, a normal descriptor RX buffer holds at most 2032
+>>> bytes. The MTU limits for these cores are unchanged, though. max_mtu is
+>>> still SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), and stmmac_change_mtu() only
+>>> does:
+>>>
+>>>         if ((txfifosz < new_mtu) || (new_mtu > BUF_SIZE_16KiB))
+>>>                 return -EINVAL;
+>>>
+>>> So MTUs above about 2014 (about 2006 with the double VLAN allowance) are
+>>> still accepted. Won't every received frame over 2032 bytes then spill into a
+>>> second descriptor and be dropped by ndesc_get_rx_status()?
+>>>
+>>>         if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
+>>>                 x->rx_length++;
+>>>                 return discard_frame | rx_not_ls;
+>>>         }
+>>>
+>>> The only visible sign is the rx_length counter. Chain mode devices such as
+>>> sun8i used RBS1 = 2047 and received 2033..2044 byte frames in a single
+>>> descriptor. Those frames are now always dropped.
+>>>
+>>> The commit message documents this trade-off. Could max_mtu for normal
+>>> descriptors, or the check in stmmac_change_mtu(), be lowered to match the new
+>>> single buffer limit? That would reject the configuration instead of losing
+>>> traffic silently. This is still present at the end of the series.
+>>>
+>>>> +     } else {
+>>>> +             /* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
+>>>> +             bfsize = stmmac_set_16kib_bfsize(priv, len);
+>>>> +             if (bfsize < 0)
+>>>> +                     bfsize = 0;
+>>>>
+>>>> -     if (bfsize < BUF_SIZE_16KiB)
+>>>> -             bfsize = stmmac_set_bfsize(len);
+>>>> +             if (bfsize < BUF_SIZE_16KiB)
+>>>> +                     bfsize = stmmac_set_bfsize(len);
+>>>> +     }
+>>>
+>>> [ ... ]
+>>>
+>>> --
+>>> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213112607.477267-1-wens%40kernel.org
 
 
