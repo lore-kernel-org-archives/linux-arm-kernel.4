@@ -2,86 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BFA606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:53:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8B4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v+E0jf7D;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EPA86tcg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QmGK2/0S;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PP2YQlum
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iLdkdnleVecpYtM2thCUeZLceYlXS+NH+CoNFtXEGf0=; b=v+E0jf7DfMCbAA
-	kUyOkQPPOOIrxisn5SXRGH93iWjW/l8tY691HdchZOGFyRnKeMsJUDofSKNEaPCNw9VsExv86Wfxu
-	kVD3eTcfKhcBQA7zeoLaWKkC4CeCOjymujqKn509KfWaLjOFJzrbqERN+YYJlhilH5QprmacqiyX4
-	xCLOzPkZgp5MD9dBoFroGf2TRptcMljQroNmvMJIYi8Yzms7RdeqJujrzDmq0jQecdtJiuQAUvdRa
-	FBWgQ1zdoDF8H6NaE2gyKgtPw4HSolq+l2TAIS00bUW4QX4f76J3aiGhJHeW8Lq76xI7PxGW50hHi
-	s7GmZ0hugcm+aMRJ/S/Q==;
+	List-Owner; bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=; b=QmGK2/0Suj90lO
+	GXwbBLasGgjk/7c1IqiDjR2jg3LMk+9gX5CozuW33YbQHY2pqrYwRf5cGWG0JlhkG5SyXCxkulsoZ
+	q8Zdq/FlVUf+rfgxrb2v0nZ3VpVlSokWooEUWBNTm1wLOGEeIwMXM6+i+4CZGE9BLyNW36qT6gTfD
+	jfG/swIbyMQFe395z9m4K9qChxSjX4s8AtwlRUXu88bhEOGYWDXz2GhEa+7onzHVNV5TbxG/qoCMo
+	4QPvE7mCK0lVdSUhW8tBktgBBBfbOqDsQwMrOgrZ/MesswN/Hhx5HQZnLSy4nAO8AlZweBYIyVP2N
+	F6ADezhNwojIeMKADqIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe976-0000000GTfx-0ZfF;
-	Thu, 17 Dec 2026 10:53:32 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+	id 1xe97M-0000000GTsW-2NYC;
+	Thu, 17 Dec 2026 10:53:48 +0000
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe96q-0000000GTVw-1cZv
+	id 1xe96r-0000000GTWx-1S0G
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 17 Dec 2026 10:53:18 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4a42b34e930so460290f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 02:53:15 -0800 (PST)
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso662793f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 02:53:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797504794; x=1798109594; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797504795; x=1798109595; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iLdkdnleVecpYtM2thCUeZLceYlXS+NH+CoNFtXEGf0=;
-        b=EPA86tcgD6RVSXMVWquJ7Nvp/WK4xw2d25cVcUadDOOtAlOblbm/Y953Tw4Mv1jGwK
-         vq+teHU4QmBoWnVW8yO9Oouxa5UygxJjeP+r92LvI4mUFjpVFMlCiG4azlwm1BMqZ9TA
-         59BKwq67MOmLOAizoBVZm/xmfVoZGeH9FDjKuN7XH8LPIpR541tQPr1e0SzYwI9phyX4
-         m8nAavNcP+CnreYhYQBFzStpken6I0YGMHoyp86acyZU33rsGIGat2jJI1af+EO1CtqM
-         KnRcQA/od3aJM34ONIr1TSXiDnN+QRG2ByOtizOt9CQwehdBcCEgQ2AAduFihVga2/dZ
-         9CXA==
+        bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=;
+        b=PP2YQlumb4z+24f0SFqDYH+QuBuDYz1CSCeo783urZFyWiIbjg4hyiu7XLdodZma7A
+         dRLHgjIVvik4faLwlb4k+foBLuEmq3H1LFfyALhCsyeoKtcyW4QyCEhFZGB0ge/HJZO1
+         XGQcCke4RT0198HDMsaP36aaOC4WeDa/ljjEy+aX5Jz+MpnhcSHmVIyi8Ad2MwOwapMV
+         5eJZPxUBk4ImqlgNyt2fbAcpmz5UeX397CLbHG+6eF0Ddvawde8y4IWAZ9rAAeNN0XCF
+         UH789mDG9f9rmsb/EDd4BLtbx4dJvHx/mpoHzNFXSRjwunMw16d8Z05IJtUTs+dvk6Jb
+         j6Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504794; x=1798109594;
+        d=1e100.net; s=20260707; t=1797504795; x=1798109595;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iLdkdnleVecpYtM2thCUeZLceYlXS+NH+CoNFtXEGf0=;
-        b=Ut0TD5pB1v2xlEG67yQLcK2z3MvTG6/fRtzYzCgZatNATOPdA9J56rYTpwWBGAE/Ju
-         hF6gb1wZl+7wJITo5tZ97pjqocy5MRdmlTDy8LvjKTVhm8+x39gqhrrrCm1I9wqydmao
-         LKD8daX56eAGATvT7hvf3aG3asHdZagrB+euRr0tslzWJhDVRA43V5CyOclpqlJmwS0N
-         aDrF1Vx14EFELHPaEtDCJ6nsJk8/P676YeQ560Qb2vB/DPrWInO81P7zOatvngfXqz0h
-         /3g61XoTZzR6t2wtlRFM9hMjFBeEyuN0Xyw7RCC5EnwQexivWDgf0FKaOZuLYeytMeo6
-         YDSg==
-X-Forwarded-Encrypted: i=1; AL+hErEs0kc9enfozsmoSWr3S1+nCjmWPhHZKG5IcqWTwlyqmdVIFjbiReMdgnh0SiZ/MbG7nCTtPw0QiKNgCVg/gYUL@lists.infradead.org
-X-Gm-Message-State: AB4q+uEfO2rxQ41loOLOwgQN6xJk62zoj7r1hgHjTycuNNNHBZGxDI+0
-	ChZ7TrnCd8hhEiRiXwo4+cX4rIZ+PhQ/Ai9zu53Hfj1TH6AHkZzFZb+lveFyIT4bTp8=
-X-Gm-Gg: AZFdTZcjia2JyDqnxbnOPE8fUWRKuS7OO/uVif7TCLy3Q9UFGNiFPwip0oXFrF9Sz7+
-	afI/8GkJ0fJNlXtT5f3ongy6Xz29LJ3NS+zInkZyatFPOmWyZ1YFk1gYHutwnHdimSiQ+b/7jif
-	n90/AyB07hBXWcriiHiJO/36z5+iNXF5VM59l03x/gqOJmFgq8sb649qsZJSuOMGMiYC8RRTZVh
-	qyyEVysI7GGUkTb2sOr5t+07ehzTV9FH0tmGyoisgaUcjj5iuyiEsvFM6s19ccugyo2f6RdDiS4
-	EhNVTujuazQ+DBiPP8dbBxR6iepu3NlZc8ZuSchdCX+7pzV5sjJyxBk3kTeQ1lCksdVMC6+L+9y
-	3cQQjwjxR1Qe7b6aTFuCJ/1H/ckqSiPEtCdyTQaHsJ/tcMqLh4dPoFcNRyCBD4v7NvLHbj7v9sd
-	/pdlQQpRwOIvtRyHUhajiaNXOuOa4gDWcCQmcZfTsZ/l+moRZUe0avqbreB7LcltbCwxK0wGs/O
-	9TNKzCQcmHcU1iSuUjHMJnxXHtoMfbP15Zqt7uh/2FsfC9KB4juKoOrrxwPbG8m3qrXCOZGINh3
-	zD0lm4/G0xLjxoa0Wap9DGACWb8NIsMPLHIx5tlq1tGuA/yroB+jck0rcA/d02S3cOSs
-X-Received: by 2002:a05:6000:2c0a:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4ec1e238423mr2354407f8f.31.1797504794440;
-        Thu, 17 Dec 2026 02:53:14 -0800 (PST)
+        bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=;
+        b=izGaPR25MpsIJVlARo9EqewbbrvFcopvaCKkz6CPu+6g4TWPKFFYzCXWvEVfXXyVXI
+         my9kkmc99bNWkO1UuhV6xs81cpDqhTHNl4/Is0A3nL7+vcaxZPdX/WRYkpCTy/zeDHrf
+         noA9Ik7V8sa6RyRn+vHntbKSBQg4hyortGqFOje58OVexi62R2H5/XbfKFIy9XbgFQIX
+         EgsTwk7pb5BFXa1NzQn3yTK1mgmU7ijloS4WcRhrIBNVbGwAyoYSx09zjGLaLTZAifsH
+         gRAiacb+8w9kfJpN8Z0dKH1mAtvZWPXsa45/tYvu5sjPASyDMxpnBXYXOATapEBqQcVG
+         Ynsg==
+X-Forwarded-Encrypted: i=1; AL+hErEF+Jbawm40lIUPbTh4X3//ZcUBHuYCJIjT+vcEZmM5BPb8gaGnKCUEEDC6xwnSwOJrhX7RcJ04IfHw+2AFWkuY@lists.infradead.org
+X-Gm-Message-State: AB4q+uHY0qHo+/umMbSHEbzaANQdT4Cx35G5WxqAoQQOH3e7Taa1KW4S
+	KlV/zBOKcgWNm53u+XZtEizvdTXPfbZX29BGSm2jGRipchAuxJi1BxYaI+1XgTVnTVo=
+X-Gm-Gg: AZFdTZdxjQm64rsMb5bwqBqBwmWBv6kdQmO6rV5LhMOj3xMqqLfMNN6dpjwYWZrn2jr
+	qkg0qjHXExov183Pp7oLyvHStYKXFYz9tVFBEsJ8qUsSXhbILhhJ2cFOkkk4nVFGf5lCPq8e9Aa
+	822F458IfTDBM6RsyllRHDhZfGXhCNsZ9kO9wJnDb6PVv78bQO8xrr2IG4PsQxFHFcqJlXwMJej
+	C7sSg5InrRRR2tHH8LPMjRr72ABfxmQDDjGIRpQIvOEa1UaTrPo/vBVJOyARWh9iGrWDznQBH14
+	mDn7DfHW+UI9o4mtnfqMmX6tp6mqP0HRm1+rVx1OTZOSdBI0vPzRCsfCbSAllr4CDfA7Ft+XMuv
+	LfxOaTcLelAYYDgXWenny78Pkik372rSkbzKMeNmKz0tbroobplQ4jQO2FdPB3q7V0a2kQP2pOd
+	omQ+z6xGwCKv4B95j9RI2F2NQwsJC1yoBeRrBaZ9blRGXBrzFvnhkIH//oVoDtKe/pxvwf3peG5
+	LAH9T++N+hrR6rf9BpL1RU89eZT6RPR3/8I+jqHXgECITaAfUAIk7pvAh/d9QnbM7hSABMmgNgi
+	8R6TD3JtqeXiV/dGSykk9PIsQBFEA5d2HuRA6hdLOsmD+zE=
+X-Received: by 2002:a5d:584f:0:b0:4e8:eba7:5058 with SMTP id ffacd0b85a97d-4eb83caac73mr6465376f8f.9.1797504795290;
+        Thu, 17 Dec 2026 02:53:15 -0800 (PST)
 Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm14343606f8f.44.2026.12.17.02.53.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm14343606f8f.44.2026.12.17.02.53.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:53:14 -0800 (PST)
+        Thu, 17 Dec 2026 02:53:15 -0800 (PST)
 From: Valerio Setti <vsetti@baylibre.com>
-Date: Thu, 17 Dec 2026 11:53:05 +0100
-Subject: [PATCH 1/2] ASoC: dt-bindings: amlogic,gxbb-audin: extend register
- range to 1KB
+Date: Thu, 17 Dec 2026 11:53:06 +0100
+Subject: [PATCH 2/2] ASoC: meson: audin: extend regmap range to 1KB
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-audin-increase-reg-range-v1-1-701446172a8a@baylibre.com>
+Message-Id: <20261217-audin-increase-reg-range-v1-2-701446172a8a@baylibre.com>
 References: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
 In-Reply-To: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
 To: Jerome Brunet <jbrunet@baylibre.com>, 
@@ -96,17 +95,17 @@ Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  Valerio Setti <vsetti@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1038; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=fUOxrEju68ZW5VzAyVZ5ApB+7GsiXErJ+OdAJC5VeWY=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNnK+yV8p71yttJbOmPm3N4Sy/KNNULtxuZRWts/u8vcW
- b5masemjlIWBjEuBlkxRRaW6fd+F5SqPTROOFkAM4eVCWQIAxenAEzkkjMjw+qvr3UzWWfIv/FY
- t129rK2EXVq+wY97JYeZ7sXWxICkNwz/1F5uDdm374Sj0prcNz3Ljjax9ggeSmJoevPkiK7ZzOP
- 6XAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=794; i=vsetti@baylibre.com;
+ h=from:subject:message-id; bh=V9svkmtDyJTnSsALPbwQ0CEJP6wkT2WjfU1nQnajcnE=;
+ b=kA0DAAoW3kuTbdE6AQAByyZiAGsjvxigHEUE2wwoUSxO/I+sd5b5CAFahDBZ/SxvHtaUFZYmR
+ Yh1BAAWCgAdFiEEBJfe+3B1JuEzYMlw3kuTbdE6AQAFAmsjvxgACgkQ3kuTbdE6AQDHEAEA7oh5
+ U9b6qoGEhGvD77bE5gBIWbqC250H1OI2FjWw/JQBAKrldYJeWaGk2TAKEwU9U7GxhyYyr0dZUfb
+ EC1V5CeAC
 X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
  fpr=0497DEFB707526E13360C970DE4B936DD13A0100
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_025317_094215_D7506852 
-X-CRM114-Status: GOOD (  10.98  )
+X-CRM114-CacheID: sfid-20261217_025317_425807_22F087E3 
+X-CRM114-Status: GOOD (  12.43  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -127,28 +126,28 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Following an offline discussion with Amlogic engineers, it turned out that
-AUDIN actually takes the full 1KB range. Update the example
-accordingly.
+AUDIN actually takes the full 1KB range. Extend 'max_register' to match
+the full block.
 
-Fixes: 7894dc80c49c ("ASoC: dt-bindings: add amlogic,gxbb-audin")
+Fixes: c8874647313b ("ASoC: meson: add AUDIN driver")
 Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 ---
- Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml | 2 +-
+ sound/soc/meson/audin.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml b/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml
-index 4df4796623ed..e0045f6566a2 100644
---- a/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml
-+++ b/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml
-@@ -60,7 +60,7 @@ examples:
+diff --git a/sound/soc/meson/audin.c b/sound/soc/meson/audin.c
+index 808e7d4fd31a..88532dccd976 100644
+--- a/sound/soc/meson/audin.c
++++ b/sound/soc/meson/audin.c
+@@ -120,7 +120,7 @@ static const struct regmap_config audin_regmap_cfg = {
+ 	.reg_bits	= 32,
+ 	.val_bits	= 32,
+ 	.reg_stride	= 4,
+-	.max_register	= 0x148,
++	.max_register	= 0x3fc,
+ };
  
-     audio-controller@a000 {
-       compatible = "amlogic,gxbb-audin";
--      reg = <0xa000 0x148>;
-+      reg = <0xa000 0x400>;
-       resets = <&reset RESET_AUDIN>;
-       interrupts = <GIC_SPI 7 IRQ_TYPE_EDGE_RISING>;
-       sound-name-prefix = "AUDIN";
+ static int audin_probe(struct platform_device *pdev)
 
 -- 
 2.47.3
