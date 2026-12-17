@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C433606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9002A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:48:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zNf24UER;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d2x4JUEk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P8AGCEYq;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=IpKky8j6;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cgIxdG0O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,64 +15,78 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=; b=zNf24UERLKZFJQIU8I+7Iuv487
-	0M04OHtumJpXGn4tQzqmnc84lVxDRr7eBm0z6H350tyDm4l63bMojEM7zpmaIoRN7AFe1aqzq6YcA
-	Z6gD48V5RMJmRSIXa8y9/Mp73B+8llN0XOJSNXucLqYyFMHS5DIgTNfTV0HN4D1K+5qGddnQnJ7fF
-	RGwNwGvRCskp2CJDJMhWPocURv1DsSIRPxev4MIvogk/R04YZJ8/0dMChDbOZ+tOszM3CYQti2Ojv
-	Cm53DPUhSwmNGW2joKGJ9Y9ru2RYjM6EQYK4i2TpZgfpwLDiiC8APd53vkF1Pv5Vy0jB5nAJ7Wv5m
-	sH5aJNMg==;
+	bh=CWcKMBkYy5jQ+tQO9/tmSwQuASZJW7HrL0gndVdcH8I=; b=P8AGCEYq0qXNv1Pqj/yTH7EMwQ
+	HRQbtMhnFjbLNLQRau4vEJ6sCdzTb65W8tY/Tav8lO9Cq25Gd13upc6tGdGBUkDw0tiR/apeGZ/+T
+	3Q79hMp/9RcPP5rkQ/eQDh8MzKl+a11UrpSDR4EmOVa3QPHKwnA+0dgUJ9l7gCYNWCXC7UjdRJc1g
+	kBzOE6/PPZvA26Yq4Vum+4h3G5Ho9BC065QP/y4bCcdn+P51H12SX85eBc1+LfZ5O5PfPo11SmDhn
+	p9FzP/PZw37LgDEEyKpDwpzoNfaM0BCQV+NEQZoYM/bipHxJxlmujNfCvV2cI1btOHlgv9qUAm0Ox
+	EzZWCQZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4L0-0000000Fmbl-1k5G;
-	Thu, 17 Dec 2026 05:47:34 +0000
-Received: from mail-dy1-f198.google.com ([74.125.82.198])
+	id 1xe4L8-0000000FmsY-2rbZ;
+	Thu, 17 Dec 2026 05:47:42 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4Kp-0000000FmLs-2GuJ
+	id 1xe4L1-0000000Fmd4-3DAS
+	for linux-arm-kernel@bombadil.infradead.org;
+	Thu, 17 Dec 2026 05:47:35 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Type:Cc:To:From:Subject:
+	Message-ID:References:Mime-Version:In-Reply-To:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=CWcKMBkYy5jQ+tQO9/tmSwQuASZJW7HrL0gndVdcH8I=; b=IpKky8j6KGwMq6ZSJfSCgGlJ1w
+	pVQkPESF4unGqjYp4kO5ZIaesJwhE9J48rgGLzbWspIHman7DyzcJC5lQEq9ojSj6zTbP3kTfQrGa
+	/kFQ/yHt1VwZPjmerlnTl8QwJuPsv4a/luhZKcetz/qLy9pNxD71FbJ1HtlRrnR+8CgIbrkVD1fSY
+	nypTUEGbq+uvDEhsv7iEQL+dBffhZ43oYearw2/Zxhs/bXvu9u6JFjQ3upuDOq9jkDoxABQa/pp2I
+	5n1FTAHphsXpJJw5hR/zwk3n90+Vu0h43jbHSiMKivhqrH6l1TihtC3sdYXTU9NJH4RfBvNZUZc9t
+	u+EMqP0Q==;
+Received: from mail-dl1-x1246.google.com ([2607:f8b0:4864:20::1246])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xe4Ky-00000007I7c-2Ncn
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 05:47:25 +0000
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a486ff73aso1197436eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 21:47:22 -0800 (PST)
+	Thu, 17 Dec 2026 05:47:34 +0000
+Received: by mail-dl1-x1246.google.com with SMTP id a92af1059eb24-1b5d6036854so1038955c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 21:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797486442; x=1798091242; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797486448; x=1798091248; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=;
-        b=d2x4JUEk9VqdEiBnU8n645W8sdoOCrhJbXnNdaVuGjQb++K9IdHHY0kxol8Ki1bA4v
-         0RhXJDPKhL+b07Ht/Oe0+xWkHvw+PNPhK8dMszWJS14XDsmsbnhE1n/wwv9zs1lkgoET
-         Iszj8tggAY9QTWqPPcA3ctyTGq5NoMxhVWANb6sAR/syB0doyADE3dNOPBCXP37yRDWI
-         nfnv/oex1EFnlq16m+Zeipa7hVr5X0mWgogQge3aBqTclzsKVSyVBiBMyf6Pjsfhqequ
-         p+OHaVmtiEuwjelyW1gTDcymPpBNWb67Be9avSFO3chp9NIbXWSFcz73MzJUkttrnwy0
-         L50g==
+        bh=CWcKMBkYy5jQ+tQO9/tmSwQuASZJW7HrL0gndVdcH8I=;
+        b=cgIxdG0OMy39tEwwhal8WwrGISYMnNefQKdp4swkAiFKcFsNz82Tl1/V4cILAhv4s6
+         ZMijFKIWwLW6om56eNKJiju1Y+MMJb8LkRSKwm5JZF0Pcgq/rQSIsMd7D4ycbzsiTS46
+         5Av0tprIBMPUG4yVrA+59Oi0mB0S3rrSV77XGNlvmoQSRw4x7HPT7LWdwE/u/SEZ2/7x
+         kuQEEcwGO48wlcyIzHPXBKLHJBqiB6duZKVvxzLYX33v6LGs9o8q59dlCNxAx7xsj7sg
+         k2q3rKYaxMAFgrmedTE7VLWLOCK4rkeKnr5glKgfI1VhkKv4BhsR5LAUz267h+BZQWsC
+         n27g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486442; x=1798091242;
+        d=1e100.net; s=20260707; t=1797486448; x=1798091248;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=;
-        b=FYWgkH+CMokud61rik1tK48JsqDXFUlVj0Xt/NBzFv4sdDp8DeLWEHyK4UfHY2X3CF
-         YnVjVNdnTTR9mA7VEyTBU2ULRkSfglO47/ucBfP8wblmvckt/Z0uQkhsBK4CkLN96CUT
-         AKGNQnavOgdl2HymNkdTzA+7C7C9L+pN4420DACRU4CErtHylzPYQiixiBXdMSWenKdx
-         cmqE1hOfmf13G2Ey+cGzGQglsFxmxrNTPR9pX2PhEgozyhOv6IpsLunqNpXM8khzC8MV
-         Gebocmvg2V9PUFRhOFDgTm0kDcc3kQe434gSTtWVVasCmP9gphWk7IPEpx5EDTNxteb3
-         VO7A==
-X-Forwarded-Encrypted: i=1; AL+hErGf070YHCUbGJvhAWnl+Xyjv767PeuvwJDC2on2VCLFgG6Im6mSx4Bkm9JwVgFKumAQveWuzffRSRFZKP7Qmmt4@lists.infradead.org
-X-Gm-Message-State: AB4q+uH7LZU0QH5bThNgngHPks0bnWEyPP8f5Pd3JfX4MUE52BkWPD5h
-	bqz8njhhk48LF5dC94PZAXZ/558ZPFUTnr7BkdMZIDdX/QVVYOao3LcSH/bOY6zbTrzG3UigCGw
-	WWoYpjAUfoA==
-X-Received: from dydn4.prod.google.com ([2002:a05:7300:7304:b0:386:2134:b328])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a2c5:b0:38a:45de:f6d6
- with SMTP id 5a478bee46e88-38a725f2b25mr916684eec.19.1797486441743; Wed, 16
- Dec 2026 21:47:21 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:46:24 -0800
+        bh=CWcKMBkYy5jQ+tQO9/tmSwQuASZJW7HrL0gndVdcH8I=;
+        b=n3RVVwjMNdcFOiDHf07+9/fwhkQIsr3UXSFCPnbHhqRiUm9b/A/55jI0aNhn97WRu7
+         PNjMBGZCBW1nNj45gXRGH5urekbwp4+90pt5WNi/0n8Erpq7uPWMRVWexIxrg3KEdRBH
+         yguYjGgXGi2mYmtDlfcg+YQx47VNnke6Cm+vi6beh+ua9LlIgLsrPBsy/i+JmwvKcyJa
+         GoX+Au7wrjs9JPdRjKHPb+Mi4Ea5TdXrWgJA1TmqbPxIaYtz2y3Nglo78ZGHfSlsFsIE
+         4gpmpwoRKMXy4HMMMZlXSmO5ATWcMyvVn0ECkZLgaOaeTibbctwwLhXsN36p6HP5wPxM
+         OSPg==
+X-Forwarded-Encrypted: i=1; AL+hErGPhgEgmSH2puleLane/C9tE38jiECYbDK2hWJ1oksEguOsQEKEosSI07oU4Vzyec1CRxAe0gvnnupc+U7wDJMU@lists.infradead.org
+X-Gm-Message-State: AB4q+uHwpqvLRqH+6xdSrhVs4JWGTNHj0QWZ31IWif/wwqCgroRlAWwR
+	h1ZSfw7o7cOqxkC5H/PmeR7wFCNm5X8pSYG552sVru2+4dmHfSu7LC8tZKqcjaaVaTRhZPVqghm
+	E85VJ+HIjVA==
+X-Received: from dlgx7-n2.prod.google.com ([2002:a05:701a:ccc7:20b0:1b6:2474:edbf])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:695f:20b0:1b7:8522:1de9
+ with SMTP id a92af1059eb24-1bc0a40d5efmr702912c88.7.1797486447189; Wed, 16
+ Dec 2026 21:47:27 -0800 (PST)
+Date: Wed, 16 Dec 2026 21:46:25 -0800
 In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261217054630.1711222-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217054630.1711222-10-irogers@google.com>
-Subject: [RFC PATCH v6 09/15] scripts/sbom: Treat objcopy -g and --strip-debug
- as flags
+Message-ID: <20261217054630.1711222-11-irogers@google.com>
+Subject: [RFC PATCH v6 10/15] s390/vdso: Keep function symbols in vDSO
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, rostedt@goodmis.org
@@ -89,9 +104,9 @@ Cc: jpoimboe@kernel.org, peterz@infradead.org, mingo@redhat.com,
 	dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_214723_619812_CA8FE2A2 
-X-CRM114-Status: GOOD (  11.99  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261217_054732_820455_113D1F84 
+X-CRM114-Status: GOOD (  11.45  )
+X-Spam-Score: -7.6 (-------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,67 +125,31 @@ X-Spam-Status: No, score=-27.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-_parse_objcopy_command() lists the value-less objcopy options so the
-tokenizer does not consume the following positional argument as their
-value. -g (--strip-debug) is missing, so for
+From: Jens Remus <jremus@linux.ibm.com>
 
-  objcopy -g vdso.so.dbg vdso.so
+Keep all function symbols in the vDSO .symtab for stack trace purposes.
+This enables a stack tracer, such as perf, to lookup these function
+symbols in addition to those already exported in vDSO .dynsym.
 
-vdso.so.dbg is taken as the value of -g and vdso.so is reported as the
-input. CmdFile.get_dependencies() then drops vdso.so as a self-cycle,
-silently omitting vdso.so.dbg and the vDSO sources from the SBOM.
-
-The same already happens for arch/arc/lib/Makefile, which strips
-libgcc.a with --strip-debug.
-
-Add -g and --strip-debug to the flag options and cover both spellings in
-the savedcmd parser tests. The s390 vDSO strip rule switches from -S to
--g in a following patch so that function symbols are kept in vdso.so.
-
-Fixes: a1a248adf1b0 ("scripts/sbom: add command parsers")
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../savedcmd_parser/command_parser_registry.py         |  5 ++++-
- scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py   | 10 ++++++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ arch/s390/kernel/vdso/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py b/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
-index a48040b2c13c..82ca0f6d91f7 100644
---- a/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
-+++ b/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
-@@ -82,7 +82,10 @@ def _parse_compound_command(command: str) -> list[PathStr]:
+diff --git a/arch/s390/kernel/vdso/Makefile b/arch/s390/kernel/vdso/Makefile
+index 54bcf2984ca1..c8a1760d662a 100644
+--- a/arch/s390/kernel/vdso/Makefile
++++ b/arch/s390/kernel/vdso/Makefile
+@@ -52,7 +52,7 @@ $(obj)/vdso.so.dbg: $(obj)/vdso.lds $(obj-vdso) $(obj-cvdso) FORCE
+ 	$(call if_changed,vdso_and_check)
  
+ # strip rule for the .so file
+-$(obj)/%.so: OBJCOPYFLAGS := -S
++$(obj)/%.so: OBJCOPYFLAGS := -g
+ $(obj)/%.so: $(obj)/%.so.dbg FORCE
+ 	$(call if_changed,objcopy)
  
- def _parse_objcopy_command(command: str) -> list[PathStr]:
--    command_parts = tokenize_single_command(command, flag_options=["-S", "-w"])
-+    # Value-less options must be listed, otherwise the tokenizer consumes the
-+    # following positional (the input file) as their value. -g/--strip-debug
-+    # are used by e.g. the s390 vDSO strip rule.
-+    command_parts = tokenize_single_command(command, flag_options=["-S", "-w", "-g", "--strip-debug"])
-     positionals = [part.value for part in command_parts if isinstance(part, Positional)]
-     # expect positionals to be ['objcopy', input_file] or ['objcopy', input_file, output_file]
-     return [positionals[1]]
-diff --git a/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py b/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
-index 93787a1cd156..1b0b4371209c 100644
---- a/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
-+++ b/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
-@@ -234,6 +234,16 @@ class TestSavedCmdParser(unittest.TestCase):
-         expected = "vmlinux.unstripped"
-         self._assert_parsing(cmd, expected)
- 
-+    def test_objcopy_strip_debug(self):
-+        cmd = "objcopy -g arch/s390/kernel/vdso/vdso.so.dbg arch/s390/kernel/vdso/vdso.so"
-+        expected = "arch/s390/kernel/vdso/vdso.so.dbg"
-+        self._assert_parsing(cmd, expected)
-+
-+    def test_objcopy_strip_debug_long(self):
-+        cmd = "objcopy --strip-debug arch/s390/kernel/vdso/vdso.so.dbg arch/s390/kernel/vdso/vdso.so"
-+        expected = "arch/s390/kernel/vdso/vdso.so.dbg"
-+        self._assert_parsing(cmd, expected)
-+
-     # strip command tests
-     def test_strip(self):
-         cmd = "strip --strip-debug -o drivers/firmware/efi/libstub/mem.stub.o drivers/firmware/efi/libstub/mem.o"
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
