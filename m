@@ -2,66 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE84A606A68B
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C846D606A6B8
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=19g11Yto;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAdcnyCD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w1jsDQKY;
+	dkim=pass (2048-bit key) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=GvWk8KWq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7kGwqfZEIdiK7Z374ETnYkNTq5J2mSKDF3yDw0fscp8=; b=19g11YtoHL+TbKgbyxPxtiZL0g
-	wIOiTbhDa+Up7F5RMVQesahSAsdNBNSIyhD+VP7H2k85jd48r5G7Eo234yuDXmVdSU5bgsRE9tJzq
-	HL+3HYPyLq+GAJIzmIDrv552D6E69/uVioppo7Q6sNyZo4EE/u+7n3oSeCLBhFEzfZmY+8v9EwfKB
-	Pe+Iie4TzBs+iKJv9u8S8RhPulqy4Uygq2JKbWfuxzg6qyoP/P6C3xdixgmRStOQY5d/cr4RGOZxc
-	AxVB5tjwIXClSyjFGYP4wMLN2gnAdT3N3IcTE4qeLbg1FJV96QUS8jbn1ehJK3joM5NuJqH9Q2d5n
-	wn2N7deQ==;
+	bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=; b=w1jsDQKYWdmREiehg+X3iLFdyJ
+	M16o+6ZmKa3HPaYDHPPnnFBtsuBPkcjw1P8bGMixiQcvAhKlTQQM9rX3UURW8XX0wjmBnNz1Wmiv9
+	Bp/JBQfbqecQs7i6wHe13SZDJFLra6YeJmOV6O7uczVAxP2C22xMP5EUlepK4Y2O1YDcA/TzR2E2k
+	/jAfQx+ok7fxGQQtw/ZLsjKV5PJo1DMSI6E3SoqgVsEzo8UfpvXG+/Qk6UbE2pKY3LtSXkcMB2sU/
+	92kpOT5Iq/mULSf6A5YF7FrCWmeOiv1jeBqIplU3n8uKLxo8HZ2sk+UWCwTp/eTvK9zAJg4AR9ytD
+	+KGryj9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeE6o-0000000HJtd-24Io;
-	Thu, 17 Dec 2026 16:13:34 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeE7A-0000000HK0W-2YJT;
+	Thu, 17 Dec 2026 16:13:56 +0000
+Received: from mail-oa1-x2a.google.com ([2001:4860:4864:20::2a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeE6n-0000000HJtU-1TmK
+	id 1xeE78-0000000HJxV-0UFT
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:13:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9998060E4C;
-	Thu, 17 Dec 2026 16:13:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B031F000DE;
-	Thu, 17 Dec 2026 16:13:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524012;
-	bh=7kGwqfZEIdiK7Z374ETnYkNTq5J2mSKDF3yDw0fscp8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DAdcnyCDDpARxZIFWHvCvOZ54W3dVa0Nt2O3dx7a/SHj86VyR/tuhtlz537nBtgGR
-	 EqTHrSJYvvWt19lT7TVfeWe/G9jYfgYaiK5DELdaPXRoi1WcyxsX1Acifrp/LqKb8j
-	 iejH2+1GcnzmnLL7cwk15VD/Rm6MtRxtcZJ4ZI53WH1Vv/B/YFDBWvtGYEji4nR8Lt
-	 5WcodtSMKnmPUpE4IeHd9LjYI7jyPo1F2sFFw+y+4YEB1KqRigdTZ4C14jOZnloxyC
-	 A6A2y16DW8A7Sf79GeSpeJSIUz5U3ZBrvQt3fAHMKOc61MnpR5wXzhKmTCqusCWLo5
-	 9BXkgHjt/6CVw==
-Date: Thu, 17 Dec 2026 16:13:26 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: leo.bras@arm.com, maz@kernel.org, oupton@kernel.org, 
-	fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
-	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, 
-	rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
-Subject: Re: [PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA
- limit
-Message-ID: <ayQIfsrnk0xqCq9Y@gremlin>
-References: <20261217152521.806062-1-usama.arif@linux.dev>
+	Thu, 17 Dec 2026 16:13:55 +0000
+Received: by mail-oa1-x2a.google.com with SMTP id 586e51a60fabf-483a66818edso554672fac.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 08:13:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797524032; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k2Kz1/5EGvQFdgTbucpuzD1ymhwSJNJ/Fw563V0yri7APoahoK1m6QwgcxCLccFN+o
+         Tbcd6qza4khXmzSPxuM4Nb3Xls34z5wFRrpLGKp0ltOncbJBUTYrWsC0QzifU2eY1ZMW
+         RcXZINbc8Jp/sNf2+OMZ+hFwF1yDHvH4Tkx46n7PZ6ldefl7Tr0N7D+YHISNBffU5jsY
+         yZ2ALlhiM5IX2UwfkBrgkY6nTXIuEmCMPubTRlaLI0T1vYdtOUmbYnA3UjNkd5QL+Y8E
+         gwNPp5tUMlAh+y6Jm7Xp0wF1ikS5k73V8HTELQQBj64BNqGRFLnEfqN6gRy9qnmBX7Mp
+         PgoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        fh=oCcLrAkEQ8uxzQRhVioxmrpdDaS9fxfJqZB7UxlsKfg=;
+        b=MZvyhvR0SY5DxXNfQ0NUdUivuuI/Qjdp3RnJlcWtzU3/81xzVXM3pHkBcbLD7RIV4H
+         mhi05XVhKDhn1ZV/Jp01kcfrL8+tEXtuNAt2zFWMQrxK7JT9ZCcpcb7iLyiqpQV+/j4H
+         qEdq9P3l2x5J28ppVzLzw+BxIqqpfFX6YFJAEde3v94hcy22NmHmcFPGkGI1Q4ZW9so/
+         UAP64W2IIa/PGFxIdZU4Ur6H7oLLyCcenxqGJ8K5jl5dgf2vvdibxWArFLsG+IkiyxOK
+         y/EoM9amLpWAPmLCRqky/JOeZokCW2ZEQ3Qb3ZmkDk9Dz4T5wYHwnp0XM0pcJZK+XhgT
+         NZcg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=raspberrypi.com; s=google; t=1797524032; x=1798128832; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        b=GvWk8KWqpY3AMFoRHVhkvkcTgr8HwZNFxNy1UkTuO9zZj4hQy6ZoJhGxhzPniuF0Ym
+         5OUA55dKM6nLc+s/51Z3ImKvcYA7lCoWjlITxUZsCM8v0bY7SBCNSnpD3KZlVjvR2Gld
+         vQLQhVAQcH/l3CCBcrzFntNHOKwpE0SV2yuOP2b9tJMu5h4iUINAyqlKmEYlxT9ZKADW
+         d5sqy1pYTa2Avw9yvP/dS+rlxwg5eY179egZgQMOutEMmXEAc4omu1eYkn07Hyv3bUU9
+         sAVDCaT1L/6KN//ZGAXKAO5cefhDP0eFUdR22BRq0wQAYyTuBsXUlhACLoWUKd/FOZ0T
+         0TWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797524032; x=1798128832;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        b=sxKpOeFHdVk8UF4cz2Dlkz+kvX1yyEImUZlXcSMgjv/eTR8kGbbQEh2lZlQibkBCx6
+         gIDlrg1lj/opsbdKW15Apha5oiefI5PlK2fZTeb65lOKKNbQskfJCg7aYmB1PEJlKuRG
+         Cs1m0yQrfDU7oDEtC56jMYhDRGI3lb2ujDVnPy8zGKJ9tW2N8L3EO+NSXX/MdX+AF8lc
+         gLn97fZC60wkMRKY4pN+lNnBcWGzB1toYyxt6mDdBBorTbejPHO+1Geq8IhZvxiF1wNP
+         BTOb9BReHIxIcDwNGPGdG3uNxYJ7VAA6m8IlYEMlcRA9LuGle6jIxIpkvEOZDX0OG7K3
+         vf1w==
+X-Forwarded-Encrypted: i=1; AL+hErGqE72Tchs/foVZm+9drAnWtZ6xmfkHxLq9yyVLswXbx4s3TqkXm9/opZuHFzTRjx4gAc6AfuHmT4k97/bScTUi@lists.infradead.org
+X-Gm-Message-State: AB4q+uHgeBpCiDI0GgcVRtjTJJQV2fMODUtJVf4c7bojYK9UEJGdEf85
+	uBBNOQZB81RJrKaMTWCWIMgB/tn3erx+jnB3fYQDg7PIPFgO8Ly065d1ud8Gr/BSRRJjpet/rjq
+	7siKseRqNUxH+2uzhvxXDnqaKU1WjcDJXYYvyEkwrfQ==
+X-Gm-Gg: AZFdTZdrqJAgHbOjNDfvFWsQMRaIZm0kprEK2WcyYdN9RBlGX5hT+fgOo9jhOAIdIJa
+	zkXvAmaeUnDBAM3qCqS9xnZN55wr/lmoKX9dNrrCiKOWh6Y2vTCOEomzZwg7iOCSBH14XTnxtBC
+	qStlzeZQnZ/KzQMQzTChUA7n/ti6twOYP5zGcuVVliVSZzGjkIeCChup2rmmhD5mAtDeGR1bunl
+	a2ahPL2XX8IPJSWl+3NfPmrK+ujXjooghhOXog5AYfCi7IYMCuLmsIOZWbf1BZNhTmQn9Qwnmoq
+	E5icUySURrZHhlZfMq1sh/pMGzgL2aHYYeuRo/XmUHbYPLmabQIXnOXLufPy5U4XAR0Poa2ko3y
+	YDXCUm1+wLvwBnFFDPnfrp3lDWmVQVgIIwkF8bXIDcFzTT36QtQn+fg6Rj7vFxH1c1zliMWL0kz
+	WqOdqdK8ih1W+swEmIWkGpuk4o3MR4C+NHhP3+EJduHGh02NHpaDH2mkEw7Ks/E5yXj7AY0FHfB
+	1w=
+X-Received: by 2002:a05:6870:b3e3:b0:4a6:a925:e13 with SMTP id
+ 586e51a60fabf-50c8c1a8f3emr1864545fac.14.1797524031697; Thu, 17 Dec 2026
+ 08:13:51 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217152521.806062-1-usama.arif@linux.dev>
+References: <20261214171834.68328-1-0xbeac@gmail.com>
+In-Reply-To: <20261214171834.68328-1-0xbeac@gmail.com>
+From: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Date: Thu, 17 Dec 2026 16:13:35 +0000
+X-Gm-Features: Aa3M54prDSuFJ_EJJ8TEIC7fbU-ssOUt_gCudnnLIVa-wE9iDrJlJWadmrns8OM
+Message-ID: <CAPY8ntCxu_O4XfTt8nv6bC3zD8-axsLG8o0uE2MPPaZO63=TrQ@mail.gmail.com>
+Subject: Re: [PATCH] media: bcm2835-unicam: Fix refcount underflow and double
+ DMA free
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, Dawei Feng <dawei.feng@seu.edu.cn>, 
+	bcm-kernel-feedback-list@broadcom.com, linux-media@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_081354_236348_3A9B1C21 
+X-CRM114-Status: GOOD (  27.01  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,166 +131,108 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 07:25:21AM -0800, Usama Arif wrote:
-> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-> fault that may need new tables refills the vCPU's memcache to
-> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64, although one map
-> allocates at most kvm_mmu_cache_min_pages(), 3 or fewer. Only vCPU
-> destruction frees the memcache, so the rest stays allocated: up to
-> 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101 VMs
-> with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against 25 MiB
-> of stage-2 tables in use.
+Hi Yuansheng
+
+On Mon, 14 Dec 2026 at 17:18, Yuansheng Yang <0xbeac@gmail.com> wrote:
 >
-> Size the memcaches for one map on the deepest stage-2 the host
-> supports, the one for kvm_ipa_limit, so that a refill covers a map on
-> any of a VM's stage-2s. A memcache's capacity can't change once it has
-> been used, and with NV the vCPU's memcache also feeds the shadow
-> stage-2s, which are sized from kvm_ipa_limit.
-> kvm_phys_addr_ioremap()'s temporary memcache uses the same capacity.
-> The pKVM hypervisor memcache and the eager split cache are unchanged.
+> unicam_async_complete() does not take a reference on struct unicam_device,
+> yet its unregister error path calls unicam_put(unicam) after
+> unicam_unregister_nodes(). Dropping the baseline reference acquired in
+> unicam_probe() frees unicam prematurely while the async notifier and
+> platform device remain active, causing immediate use-after-free accesses
+> in async unbind and unicam_remove():
 >
-> kvm_get_vtcr() uses at least 2 levels, and the capacity has to assume
-> the same, or it would be 0 with 64 KiB pages and a 32-bit IPA limit.
-> Move that minimum into stage2_pgtable_levels(), which only
-> kvm_get_vtcr() used.
+>   BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
+>   Read of size 8
+>   Call Trace:
+>    __v4l2_async_register_subdev
+>    v4l2_async_nf_try_complete
+
+Agreed should "unicam_register_node(unicam, UNICAM_IMAGE_NODE);" fail,
+but not if "unicam_register_node(unicam, UNICAM_METADATA_NODE);"
+fails, which uses the same "unregister:" label.
+
+Based on a relatively quick reading, the unicam_put should be in the
+"if (node->registered)" conditional of unicam_unregister_nodes. That
+then balances the unicam_get in unicam_register_node succeeding.
+
+> In addition, both unicam_register_node() on video registration failure and
+> unicam_unregister_nodes() call dma_free_coherent() on
+> node->dummy_buf_cpu_addr without clearing it to NULL, leading to a second
+> free when unicam_unregister_nodes() or unicam_remove() runs:
 >
-> With a 48-bit IPA limit, the capacity is 3 pages with 4 KiB pages and
-> 2 with 16 KiB and 64 KiB pages, so the memcaches on the host above hold
-> at most 51 MiB instead of 986 MiB, saving at least 935 MiB. Stage-2
-> faults took as long as with 40 on 4 KiB, 16 KiB and 64 KiB kernels, and
-> so did block splits under dirty logging with 4 KiB pages. With 16 KiB
-> and 64 KiB pages, splits were up to about 0.1 ms per VM faster with 40,
-> which allocates their tables in advance and in bigger batches.
->
-> Suggested-by: Marc Zyngier <maz@kernel.org>
-> Suggested-by: Leonardo Bras <leo.bras@arm.com>
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+>   DMA-API: device driver tries to free DMA memory it has not allocated
+>   Call Trace:
+>    check_unmap
+>    debug_dma_free_coherent
+>    unicam_unregister_nodes
+>    unicam_async_complete
 
-Thanks, LGTM, so:
+Separate patch please.
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Remove the unbalanced unicam_put(unicam) from unicam_async_complete() and
+> reset node->dummy_buf_cpu_addr to NULL whenever it is freed.
 
-Also tested locally and all good, with pre-fault self tests all passing, so:
+There's no need to describe the patch changes seeing as they are
+inherently linked with the commit text.
 
-Tested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> An earlier unmerged patch addressed only the dummy buffer double-free;
+> this patch retains that fix and also removes the extra unicam_put() on
+> the unicam_async_complete() error path.
 
+This is irrelevant for the commit text. Drop, or put after the ---.
+
+Thanks
+  Dave
+
+> Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
+> Link: https://lore.kernel.org/all/20260515152529.1007540-1-dawei.feng@seu.edu.cn/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 > ---
-> This depends on Lorenzo's "KVM: arm64: Unconditionally top up the mmu
-> memcache on user fault" [1]. Without it, a permission fault that has to
-> install a new mapping can find the memcache empty, as it already can
-> with 40, and a smaller capacity makes that easier to hit.
-
-Thanks!
-
+> Notes:
+>   Compile-tested with `make W=1 drivers/media/platform/broadcom/bcm2835-unicam.o`
+>   (0 warnings). Reproduced the DMA-API double free and KASAN UAF in
+>   QEMU/KASAN using a DT overlay and kprobe failure on unicam-embedded,
+>   and verified 10/10 iterations pass cleanly with this fix.
+>  drivers/media/platform/broadcom/bcm2835-unicam.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 >
-> v3 -> v4: https://lore.kernel.org/all/20261207144504.1408220-1-usama.arif@linux.dev/
-> - Retitle, as the patch doesn't use kvm_mmu_cache_min_pages() (Lorenzo).
-> - Move kvm_get_vtcr()'s minimum of 2 levels, and its comment, into
->   stage2_pgtable_levels() (Lorenzo).
-> - State the dependency on [1] (Lorenzo).
+> diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
+> index e7c708cdd7f..2832fce0ff5 100644
+> --- a/drivers/media/platform/broadcom/bcm2835-unicam.c
+> +++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
+> @@ -2362,6 +2362,7 @@ static int unicam_register_node(struct unicam_device *unicam,
+>         dma_free_coherent(unicam->dev, node->dummy_buf.size,
+>                           node->dummy_buf_cpu_addr,
+>                           node->dummy_buf.dma_addr);
+> +       node->dummy_buf_cpu_addr = NULL;
+>  err_entity_cleanup:
+>         media_entity_cleanup(&vdev->entity);
+>  err_unicam_put:
+> @@ -2381,10 +2382,12 @@ static void unicam_unregister_nodes(struct unicam_device *unicam)
+>                         node->registered = false;
+>                 }
 >
-> v2 -> v3: https://lore.kernel.org/all/20261130143039.867874-1-usama.arif@linux.dev/
-> - One capacity per host from kvm_ipa_limit, computed at top-up, instead
->   of one per VM in struct kvm_arch (Leo).
-> - Cover one map instead of two. 2x and 4x were no faster than 1x [2].
->
-> [1] https://lore.kernel.org/all/20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org/
-> [2] https://lore.kernel.org/all/25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev/
-> ---
->  arch/arm64/include/asm/stage2_pgtable.h |  6 +++++-
->  arch/arm64/kvm/hyp/pgtable.c            |  6 ------
->  arch/arm64/kvm/mmu.c                    | 17 ++++++++++++++---
->  3 files changed, 19 insertions(+), 10 deletions(-)
->
-> diff --git a/arch/arm64/include/asm/stage2_pgtable.h b/arch/arm64/include/asm/stage2_pgtable.h
-> index cf57da90b5d152..40544920170250 100644
-> --- a/arch/arm64/include/asm/stage2_pgtable.h
-> +++ b/arch/arm64/include/asm/stage2_pgtable.h
-> @@ -8,6 +8,7 @@
->  #ifndef __ARM64_S2_PGTABLE_H_
->  #define __ARM64_S2_PGTABLE_H_
->
-> +#include <linux/minmax.h>
->  #include <linux/pgtable.h>
->
->  /*
-> @@ -19,8 +20,11 @@
->   * IPA_SHIFT at stage2 expected by the hardware can be calculated using
->   * the same logic used for the (non-collapsible) stage1 page tables but for
->   * (IPA_SHIFT - 4).
-> + *
-> + * Use a minimum 2 level page table to prevent splitting host PMD huge pages
-> + * at stage2.
->   */
-> -#define stage2_pgtable_levels(ipa)	ARM64_HW_PGTABLE_LEVELS((ipa) - 4)
-> +#define stage2_pgtable_levels(ipa)	max(ARM64_HW_PGTABLE_LEVELS((ipa) - 4), 2)
->  #define kvm_stage2_levels(mmu)		VTCR_EL2_LVLS((mmu)->vtcr)
->
->  /*
-> diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-> index 45bb3247312c42..9fe6c0a3b09d28 100644
-> --- a/arch/arm64/kvm/hyp/pgtable.c
-> +++ b/arch/arm64/kvm/hyp/pgtable.c
-> @@ -621,13 +621,7 @@ u64 kvm_get_vtcr(u64 mmfr0, u64 mmfr1, u32 phys_shift)
->
->  	vtcr |= FIELD_PREP(VTCR_EL2_PS, kvm_get_parange(mmfr0));
->  	vtcr |= FIELD_PREP(VTCR_EL2_T0SZ, (UL(64) - phys_shift));
-> -	/*
-> -	 * Use a minimum 2 level page table to prevent splitting
-> -	 * host PMD huge pages at stage2.
-> -	 */
->  	lvls = stage2_pgtable_levels(phys_shift);
-> -	if (lvls < 2)
-> -		lvls = 2;
->
->  	/*
->  	 * When LPA2 is enabled, the HW supports an extra level of translation
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index d95465b86fa626..0d5dedd5390b6d 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -994,6 +994,16 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
->  	return 0;
+> -               if (node->dummy_buf_cpu_addr)
+> +               if (node->dummy_buf_cpu_addr) {
+>                         dma_free_coherent(unicam->dev, node->dummy_buf.size,
+>                                           node->dummy_buf_cpu_addr,
+>                                           node->dummy_buf.dma_addr);
+> +                       node->dummy_buf_cpu_addr = NULL;
+> +               }
+>         }
 >  }
 >
-> +/*
-> + * A memcache's capacity can't change once used, and a vCPU's memcache also
-> + * feeds the shadow stage-2s, so cover a map on the deepest stage-2 the host
-> + * supports: the one for kvm_ipa_limit.
-> + */
-> +static int kvm_mmu_cache_capacity(void)
-> +{
-> +	return stage2_pgtable_levels(get_kvm_ipa_limit()) - 1;
-> +}
-> +
->  /*
->   * Assume that @pgt is valid and unlinked from the KVM MMU to free the
->   * page-table without taking the kvm_mmu_lock and without performing any
-> @@ -1317,8 +1327,8 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
->  	guest_ipa &= PAGE_MASK;
+> @@ -2510,7 +2513,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
 >
->  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
-> -		ret = kvm_mmu_topup_memory_cache(&cache,
-> -						 kvm_mmu_cache_min_pages(mmu));
-> +		ret = __kvm_mmu_topup_memory_cache(&cache, kvm_mmu_cache_capacity(),
-> +						   kvm_mmu_cache_min_pages(mmu));
->  		if (ret)
->  			break;
+>  unregister:
+>         unicam_unregister_nodes(unicam);
+> -       unicam_put(unicam);
 >
-> @@ -1671,7 +1681,8 @@ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
->  	int min_pages = kvm_mmu_cache_min_pages(mmu);
->
->  	if (!is_protected_kvm_enabled())
-> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-> +		return __kvm_mmu_topup_memory_cache(memcache, kvm_mmu_cache_capacity(),
-> +						    min_pages);
->
->  	return topup_hyp_memcache(memcache, min_pages);
+>         return ret;
 >  }
 > --
-> 2.53.1-Meta
+> 2.53.0
 >
-
---
-Cheers, Lorenzo
 
