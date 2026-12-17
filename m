@@ -2,109 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCDE606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:52:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01780606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:58:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eNW0exdf;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lTicy0Rx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XTT+yELV;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EUM6HwJN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=; b=eNW0exdfLISb+tpHbxA8xZSswO
-	W5YaAfdVxTkPiTP36JnwrJm2OQkcERWUI8bYjBqY8mkpLJoWajYwdU5+ozPxAcyQn2mFC9E9XHgF1
-	8F6/RaXcu+IMkijRXpTlQ/akR7vnoeMU26GQsY6vg1T6FDuGdt6690phme6U2nUn+bvd6/Zr037en
-	qsJgOWRxpgj0AIrg9pzN21dduo5/+aJ09Z/fzmLmOOuA56+HBKE4xQJ6odT4qx9WEYUSUSBj3whQP
-	hDwTBC0ucxKeOWyAhWX2tPXvLE6C25w36/nXruFxDDahogwo5FqClJUxDQuNIAA5K8rgWncvsTUj/
-	H9BQ9EFg==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Qz1UhejbNGXdDiTovxzdNH1OmcX/VfSPtO3qeVBk3H0=; b=XTT+yELVsXI8XZ
+	UnKqI2dyX2rlIX59rSxJBLy1ApPXhPk1GPfBSmjPYRkh50pkXFiO8tXHIsm8eeNbEzvuM0ND1eQuS
+	F23AtJOLgNJ33z3V3zygEP66DjNmHLSiOQs+mg92IkqObwsgLfskY6hup6FSrJ21KUuPLiq/BdLQ6
+	JyI2yoPt6BZuHTGu4Aj8SFNeAdg1q7eeDLVk2h/USPuYVALfEgmht+cZpfobO61wgiZAXXnga86rQ
+	3Fta1okwp4SCchII/T0UPsAJiJ5fS4glLsv5yMgkGFZ8k7nIdgznZOBnhaY6UpGXrMz7+dcTt5+FM
+	5F0Le9mofI3/yj0SGJ5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeA1w-0000000GebD-1Uk7;
-	Thu, 17 Dec 2026 11:52:16 +0000
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeA1t-0000000GeaU-1qr5
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 11:52:15 +0000
-Received: from mail-lj1-f197.google.com (mail-lj1-f197.google.com [209.85.208.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 535653F2B3
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 11:52:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797508329;
-	bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
-	b=lTicy0RxVKL/fKaeEBMDmAm1GGhLDSRQEIyae4VGehGyioFxry1IfwLtFL5ZwLE1g
-	 daNU0NdyrmtGELeXQVGZjDU4ZMtpVo5ryXT1o+StiK8lB4SDR9XJdfPgMK4+8o1eBw
-	 tWlZO/uweqJoB1rkDPwXU4p7E65OgHzRKO1tSC84febY1WGIBoN2mgfvvurWrnekfx
-	 V1LaqnNbfTTs5za2Eh4fDiQc+bJQo5094qUHAuII8RxsGCtpPlAtDuaqAhGJcdGz8x
-	 pQbN9hbXWbf0Od9ai0xdw0lnmaEZEidHO8t2BpTNInrFtrleEIiAVuREFmL8uc8hqU
-	 TNAVOd9Da5FGDIpRoXXVlrvun0QJrRroZMszsMZF2zaNy3SXNdBlNA7SpEYR4+tZyB
-	 Ep8mXn2cJFzgANXdIpNmpNsZGMoJTc2nZDAZ4pUlm/mR/UWXZZcEQOu9zyZ1AbUdgs
-	 uAVYJdLa+V9uO6fX63RzU+BTr204laFY7cc8q/4UTiwrM19QWaG20kOyqb1Wd/IfJ9
-	 nk1Dw5gnneFfxKle99mTrzeU/Ws69/17fmd+BWkXcInDpn4RVVIldewcJdmCInGmFQ
-	 zL/+qubMvuxCS7+ql9OjrCHhyAwr6tAD5jY3udYB0fVQOx7/zp97LDyczzss5yjRZa
-	 BQHNWKQKSbYmX8dy6E32dKYI=
-Received: by mail-lj1-f197.google.com with SMTP id 38308e7fff4ca-3b0e5bf7802so3307831fa.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 03:52:09 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508328; x=1798113128;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
-        b=reI+bH03ZsVZpwZDiYCdtbdE40nbUzAwqDzAFvIIx79e/fD6XlNEhggyt16uExeZIe
-         xfWtOq2fhnAF7XBCMHwHZgUfnCuUkMG52Foltc4Z7tQIeV/eiakSG6KB1dpB/kU+0G9+
-         LhwQSPHM27fDqDK1bqmgZi3r1Sy7x2ktzHaRdSTLZUW5VGv6FjnWlYreoEjo8991xVvO
-         9mRzrJKIwzRkBtpsvikF8VJWZDKXd7bHuwwJ8xpLqgnqfEafNwVGWtFbcP4tmAaZ10ib
-         cFaxOP4EFXjoyPhJy8LQ7VbKWhbignSmqv7Sgv9KT1K7Pk74Ra7zUfNji3o333tqxDvV
-         Hv0w==
-X-Forwarded-Encrypted: i=1; AL+hErGRES8PZCvbS4tuLVRSblkJocPl7lse4DHDM5+qBJA2P7ju/o42OwErDEZ1OTHhCjdKVgysLkv3M63cAOdGYPVD@lists.infradead.org
-X-Gm-Message-State: AB4q+uEDxb3CaPG5xKpjZiLzfhNPoKg1nmyVPrBzVnl+NWuQp1GZyPcN
-	GfDTLfY44abEsEE/Qtm3fJ59cj1UIDy4arXAEiWomFIKyKfbXQpEAN/EzP1+ZiT6drcXhgsAHQZ
-	uh79bHvgraCnaxYs8632I3SPt+cUf5tJqQaYERq4pv4l0ohAtONulw7G7bEWODyBkXROCb+F3/O
-	m4BZqMZOwupeyWUlZl
-X-Gm-Gg: AZFdTZcOXK/EJD3RKOQf+a1xotzgiQNr56eC8O+yY7OfNPtazd0SVedWZBlsaOq/eMJ
-	5tENSoBT1MfYjcAdSW4lAzAvXNr+262ZWhFt1i7CiMCnVEgfNA0zGC8BRcE72FN9dlus8a16f7l
-	POManXxrpkNzMT4xUwTb4ngAHnDgOZaBzGwuPWxzdqNareIbM0YLgPJW8V0eayWH+ZMRm4yENXK
-	fdo7hObgH2/I06AUcOyve3wSyRXDCdnNapCrnpiwJA7FrnNggCE3GNXYvPAdBu+NNeJb530gLMD
-	iC9VV3grlIbqml3w05QjkMnEkfWLRXgkp7jMwSdXNWzh0RjQlINUHoA5g6CQzJGIuJJs2j90Hk6
-	gCfbXBJA1AhSIbvtLpmzYHMEk2tb5jSZhl7Vt85dyzKDTWXN0BeeBe4AZNETL2ftUY0IHxgLMgV
-	GXxWrOF2jdzo34QjfJRPnmdVax49AaF8LzcY4OwxepIIL2jnKVaDC8j1CrLhd9OC2Anv659d0pM
-	N3eoNNG6jH5
-X-Received: by 2002:a05:651c:a32c:b0:3ac:429f:6d99 with SMTP id 38308e7fff4ca-3bba1c52ff7mr4514751fa.2.1797508328638;
-        Thu, 17 Dec 2026 03:52:08 -0800 (PST)
-X-Received: by 2002:a05:651c:a32c:b0:3ac:429f:6d99 with SMTP id 38308e7fff4ca-3bba1c52ff7mr4514641fa.2.1797508328150;
-        Thu, 17 Dec 2026 03:52:08 -0800 (PST)
-Received: from localhost ([2001:67c:1560:8007::aac:c3b3])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bc43bd1281sm351711fa.31.2026.12.17.03.52.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:52:07 -0800 (PST)
-From: Krystian Kaniewski <krystian.kaniewski@canonical.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Michal Simek <michal.simek@amd.com>,
-	Harini T <harini.t@amd.com>,
-	Tomas Melin <tomas.melin@vaisala.com>,
-	linux-rtc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Krystian Kaniewski <krystian.kaniewski@canonical.com>
-Subject: [PATCH] rtc: zynqmp: reprogram an implausible calibration at probe
-Date: Thu, 17 Dec 2026 12:52:04 +0100
-Message-ID: <20261217115204.3539127-1-krystian.kaniewski@canonical.com>
-X-Mailer: git-send-email 2.53.0
+	id 1xeA7T-0000000Gf1w-0I4m;
+	Thu, 17 Dec 2026 11:57:59 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeA7P-0000000Gf16-0hzX;
+	Thu, 17 Dec 2026 11:57:57 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DB3441476;
+	Thu, 17 Dec 2026 03:57:50 -0800 (PST)
+Received: from [10.41.4.145] (e142021.arm.com [10.41.4.145])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1AB803F86F;
+	Thu, 17 Dec 2026 03:57:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797508673; bh=ak4nLFjnDbESbKdAUOsxd99oYxYPgxdlihCmCqVOsSc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=EUM6HwJN/4Q9xYAvShAQP/APEPIMT36bsn7VxCBqRCZnAI4rMeaT4denwzM8Ycjof
+	 KnQBlVet2X8fA+twRLINKbkUgQTB6IJXG8oU8rjr+UnlMFlcl+Ud1IiyvVoECTPdMz
+	 Q7sgcgHKNFHItE/opxqEKEpNqa3nlep6rRMq3Z8M=
+Message-ID: <228b6779-9262-4b73-9864-d887da78fd0e@arm.com>
+Date: Thu, 17 Dec 2026 12:57:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] arm64: dts: broadcom: reorganise the bcm2712 dts
+To: Artem Martus <artemmartus2012@gmail.com>,
+ Peter Robinson <pbrobinson@gmail.com>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Phil Elwell <phil@raspberrypi.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Andrea della Porta <andrea.porta@suse.com>, Stefan Wahren
+ <wahrenst@gmx.net>, Gregor Herburger <gregor.herburger@linutronix.de>,
+ =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
+ devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Peter Waller <Peter.Waller@arm.com>
+References: <20261209153639.727669-1-pbrobinson@gmail.com>
+ <20261214102017.132957-1-artemmartus2012@gmail.com>
+ <20261214104358.138226-1-artemmartus2012@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261214104358.138226-1-artemmartus2012@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_035213_878438_B9FD8DC2 
-X-CRM114-Status: GOOD (  21.74  )
-X-Spam-Score: -5.4 (-----)
+X-CRM114-CacheID: sfid-20261217_035755_768948_07117C71 
+X-CRM114-Status: GOOD (  20.70  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,112 +81,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On boards without an RTC battery, RTC_CALIB_RD holds an arbitrary value
-after a cold power-on instead of the reset value 0 given in the Xilinx
-RTC driver headers. On KV260, 0x001fffff and 0x001fffbf were read, i.e.
-max_tick close to 0xffff. Since commit 07dcc6f9c762 ("rtc: zynqmp: Add
-calibration set and get support") probe programs the calibration only
-when the register reads 0, so such a value is kept. The RTC then
-increments its seconds counter about every 65536 cycles of the 32768 Hz
-oscillator instead of every 32768 cycles and runs at about half speed.
+Hi,
 
-Keep a retained calibration only when its max_tick is within 1% of the
-nominal value, derived from the rtc clock or the calibration property,
-which is far beyond crystal compensation, and program the nominal value
-otherwise. A calibration set through set_offset within that range is
-still preserved across reboots.
+On 12/14/26 11:43, Artem Martus wrote:
+> Hi Peter,
+> 
+> On Mon, 14 Dec 2026 12:20:17 +0200, I wrote:
+>> - The stock firmware (bootloader 2025/11/27) didn't start the kernel
+>>    with my CM5 dtb until I set os_check=0 in config.txt. I haven't
+>>    checked whether the 5B and 500 dtbs are affected too.
+> 
+> It looks like the check wants "brcm,bcm2712" in the root compatible.
 
-Fixes: 07dcc6f9c762 ("rtc: zynqmp: Add calibration set and get support")
-Signed-off-by: Krystian Kaniewski <krystian.kaniewski@canonical.com>
----
+It's not only the stock firmware, mainline U-Boot also looks for that 
+specific SoC compatible string, to select the memmap (between 
+RPi{2,3,4,5}. And it breaks with that commit (when the kernel DT gets 
+imported into U-Boot) as Peter Waller reported.
 
-Notes:
-    Tested on KV260 with this change backported to a 6.8-based kernel: after
-    a cold power-on without a battery, probe reported "Invalid calibration
-    0x1fffbf, setting 0x7fff" and the RTC advanced 60 s per minute instead
-    of 30 s. The mainline version is build-tested only.
-    
-    The 1% limit is a judgement call: set_offset accepts any max_tick from 1
-    to 0xffff, so a deliberate offset beyond 1% would no longer survive a
-    reboot. Crystal tolerances are in the ppm range, so 1% leaves a wide
-    margin while rejecting the observed values.
+> With os_check enabled, my CM5 dtb boots once "brcm,bcm2712" is added
+> after "brcm,bcm2712-d0", and nothing else in the dtb changed. Without
+> it the board doesn't come up and needs a power cycle. The vendor DT on
+> this CM5 (D0) has "brcm,bcm2712" as its only SoC compatible.
+> 
+> The D0 5B and 500 dtbs in this series also end in "brcm,bcm2712-d0"
+> alone, so I expect the stock firmware to refuse them in the same way,
+> but I don't have those boards to check.
+> 
+> The binding doesn't allow "brcm,bcm2712" after "brcm,bcm2712-d0" at
+> the moment. In next-20261211 the only kernel code that matches
+> "brcm,bcm2712" but not "brcm,bcm2712-d0" is the broken EL2 virtual
+> timer workaround in arm_arch_timer.c. My CM5 doesn't reach it with or
+> without the extra string, because bcm2712.dtsi doesn't describe the
+> EL2 virtual timer interrupt.
+> 
+> Dave, Phil: is the firmware meant to require "brcm,bcm2712" on D0
+> boards? If so, should the mainline D0 dts files list it as a fallback,
+> or is os_check=0 the intended setting for them?
 
- drivers/rtc/rtc-zynqmp.c | 29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+I don't know what os_check is about, but changing the fallback 
+compatible sounds like an ABI break to me. Apparently it worked with the 
+old string before, so why do we need a new one? Who, apart from the 
+bootloaders, looks at that string anyway? And do they need to behave 
+differently on that generic level?
+Aren't any differences between C and D steppings already covered by the 
+DT nodes and properties being different? After all this is what DT is 
+about, and not just machine ID in disguise.
 
-diff --git a/drivers/rtc/rtc-zynqmp.c b/drivers/rtc/rtc-zynqmp.c
-index 5bcb7536e973..9d063b9c1fa9 100644
---- a/drivers/rtc/rtc-zynqmp.c
-+++ b/drivers/rtc/rtc-zynqmp.c
-@@ -44,6 +44,8 @@
- #define RTC_FR_MASK		0xF0000
- #define RTC_FR_MAX_TICKS	16
- #define RTC_PPB			1000000000
-+/* A retained max_tick may differ from the nominal one by up to 1% */
-+#define RTC_CALIB_TOLERANCE_DIV	100
- 
- struct xlnx_rtc_dev {
- 	struct rtc_device	*rtc;
-@@ -273,6 +275,23 @@ static irqreturn_t xlnx_rtc_interrupt(int irq, void *id)
- 	return IRQ_HANDLED;
- }
- 
-+/*
-+ * The calibration register is kept across reboots and, with a battery, across
-+ * power cycles, so a value set through set_offset survives. Without a battery
-+ * it can come up with an arbitrary value instead of the reset value 0. Keep a
-+ * retained value only if its max_tick is close to the nominal value.
-+ */
-+static bool xlnx_rtc_calib_valid(struct xlnx_rtc_dev *xrtcdev, u32 calibval)
-+{
-+	int max_tick = calibval & RTC_TICK_MASK;
-+	int freq = xrtcdev->freq;
-+
-+	if (calibval & ~RTC_CALIB_MASK)
-+		return false;
-+
-+	return abs(max_tick - freq) <= freq / RTC_CALIB_TOLERANCE_DIV;
-+}
-+
- static int xlnx_rtc_probe(struct platform_device *pdev)
- {
- 	struct xlnx_rtc_dev *xrtcdev;
-@@ -280,6 +299,7 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
- 	u32 pending_alrm_irq;
- 	u32 current_time;
- 	u32 alarm_time;
-+	u32 calibval;
- 	int ret;
- 
- 	xrtcdev = devm_kzalloc(&pdev->dev, sizeof(*xrtcdev), GFP_KERNEL);
-@@ -352,9 +372,14 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
- 		return -EINVAL;
- 	}
- 
--	ret = readl(xrtcdev->reg_base + RTC_CALIB_RD);
--	if (!ret)
-+	calibval = readl(xrtcdev->reg_base + RTC_CALIB_RD);
-+	if (!xlnx_rtc_calib_valid(xrtcdev, calibval)) {
-+		if (calibval)
-+			dev_warn(&pdev->dev,
-+				 "Invalid calibration 0x%x, setting 0x%x\n",
-+				 calibval, xrtcdev->freq);
- 		writel(xrtcdev->freq, (xrtcdev->reg_base + RTC_CALIB_WR));
-+	}
- 
- 	xlnx_init_rtc(xrtcdev);
- 
+So can we either drop the -d0 suffix, or at least use that *in addition* 
+to the existing "brcm,bcm2712"?
 
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
--- 
-2.53.0
+Cheers,
+Andre
+
+> Best regards,
+> Artem
 
 
