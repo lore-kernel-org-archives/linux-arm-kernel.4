@@ -2,80 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA69606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:33:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B72606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RI8Fspo0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5NadCYg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AGwVRQJ/;
+	dkim=pass (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=mHew6QEi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4weA8jKVp32KSCs+R7kTIRULXT6VLdAywhi2JtubKzw=; b=RI8Fspo0CxfHiK/vBMaRJ5ZHyb
-	03WmvLCFaemo/da0INUFaYkwddeiRh6cqfnUJJwpwwjFwwLB8YbGKz0PW6FlFqMLoA/cOqjFyCJRP
-	ADEmzmKsUmzR/h3ueHJ2WwNcTvWiPFCz5ltqROwhArXCG6s6D1k+bF5dMPcuz7eqDyANVVA/KJlrf
-	wERYRap/0qi5sacbR49PkIUgZsyH6+XJe1XJCIRmRhtnAf7+3LF67y7+XQKkpcHRrfwj2KsGAw+a4
-	JlHVgIwfR7sDeo4qgz1dpP4SyU5xRX0oHebtYSk9jwnUgjuYJRD/gOkx88GG+KdogUQVluhHYxx58
-	5Kt7KHLw==;
+	bh=O4y1Raq2ClXUwVbDKRwv1lwErwX0haNheg4zzohFkTA=; b=AGwVRQJ/AbUIiDv1At+eEa5ytS
+	8/nw0Z1NUmWVmEDCqOp0HuTg75nzr1J/L3PO3ZAck1hp3rwTOkaez1JrLEhPZHoRhBm/hoUmph//1
+	xGrsdb7UveqJQOH84DO3hSqRL8uyC4/DGVhBYgdFUdyS54AAMVTyjFJEHtldyqMCO4WP+Ad9ct86t
+	LrK2GiVX1/5LJax6klaGTxy8XnbsUzX5eC562etFFMDrmyQERLCOjSHZ72Tjg4HyiWs1EzSiKNK9I
+	nh6T4BphNnXc90JCosxBvLG8+EofN/3SEOKCvR2e17tP5mwdqNjRB8z/LkicR+LbWe3qGhR2ZSYEc
+	o09ipgyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAfP-0000000Gj3F-47OL;
-	Thu, 17 Dec 2026 12:33:04 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeAgB-0000000GjHN-2DJp;
+	Thu, 17 Dec 2026 12:33:51 +0000
+Received: from out-160.mta1.migadu.com ([2001:41d0:203:375::a0] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAfO-0000000Gj2y-1CbT
+	id 1xeAg7-0000000GjFS-34l5
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 12:33:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 58C7A62393
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 12:33:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F0AF1F01564
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 12:33:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510781;
-	bh=4weA8jKVp32KSCs+R7kTIRULXT6VLdAywhi2JtubKzw=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=O5NadCYgUDSjQFqbiUZndaZp/p5MkTKgKhUoS9JXoVcCS9vm0w1J8nzY1W0h88n/J
-	 paPV+obkxv8Tb78LJkxUPfGCzsvtfdA6O1/ikZoV5xRqLoKx1djsW2UyeQqXgC0TE9
-	 1TvesIdiJvnCe7g1cCf/pV4YNY4kiAWmc5EecC9WQ5F/omgigeWdm9fmbEAXdHOLgH
-	 2Y49Y6RevKvP2jTLk9XF0JmHqqMXKP5CunjJVFKLGvZdMnDfrD9Zd63Mhxj1dG7L54
-	 +mEEBefun4R6xBXcWzb5ldPaQo9TCg+FIlHO+0eDk2DLqYGrjxIMHJqh0MGNNmnMrm
-	 6YT3uzMeeyXQw==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b4f6cc712fso6355011fa.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 04:33:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGbOB9t17YEcESm7ZosjJBIHLNVDqrjaiQXDFZ1gxp8exZo4wzs0/xvQET54XV8vGZ9oL7MWV0kfFQOw05Qm57Z@lists.infradead.org
-X-Gm-Message-State: AB4q+uEd/XlNB52JXg2Wa9T3UUAB48qt+KL7rMVRIM+F4/QguMKLGBS9
-	XOfLQGpuZQxGebRc16o186EhhlmVyUTQ8/SBQtnEd0JQMeZXhcDwb0SC3GBBe0kjlTfet/bf8Wf
-	3sxTqOxd075mnrxTeNBUlfB28bz7UX4E=
-X-Received: by 2002:a05:651c:1613:b0:3ad:de02:e9a6 with SMTP id
- 38308e7fff4ca-3bba5b02571mr4425921fa.16.1797510779529; Thu, 17 Dec 2026
- 04:32:59 -0800 (PST)
+	Thu, 17 Dec 2026 12:33:49 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=vCN2W35p4wmO+ul7P6QXsq8u0PXsnX4YsOzc1PSAWug=;
+ c=simple/simple; d=daika.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797510824; v=1; x=1798115624;
+ b=mHew6QEidLMTFm/LpCHkYFt3cLAwoGvliFdtBtmgnkbmyzxFXfaYpeFH/yVMd+9bp3E6iXrn
+ uyTnlbxRcoIMrFyf3+vQP4Z9RpVH73FOAhzLj9TntSAIG7UMYFw2aJGLB29fWEg35UyblwkFKM4
+ STjyhzGXCvvkbS3Vt+W/W06UlKRv8CmaMg8MsQLMgU6nnYovpn4Z24eifFLJqgCCb7y2E9ujRWG
+ z3rwumV4scxWQcV6zWv50gE6ngEMP/E4pkkcgWvZ2/2SEUxDlvyY7KFTFjSZfefyyJOAsamkp34
+ ICCpQr5LIEdotTMBpfMBwKlx/80lw0TIKUUxAwpMKK1lw==
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by mta11.migadu.com with ESMTPS id c1ba010690d5fad4;
+	Thu, 17 Dec 2026 12:33:43 +0000
+X-Mizu-Trace-ID: c1ba010690d5fad4
+X-Migadu-Flow: FLOW_OUT
+From: David Lishchyshen <david@daika.dev>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jerome Brunet <jbrunet@baylibre.com>
+Cc: David Lishchyshen <david@daika.dev>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: [PATCH 0/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K (soul)
+Date: Thu, 17 Dec 2026 14:33:12 +0200
+Message-ID: <20261217123324.454337-1-david@daika.dev>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
- <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
- <oYWO2mrqSriK2pQE3wW81Q@sntech.de> <87a4m5tzwy.fsf@pengutronix.de>
- <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com> <877bh8t9qe.fsf@pengutronix.de>
-In-Reply-To: <877bh8t9qe.fsf@pengutronix.de>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Thu, 17 Dec 2026 20:32:44 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
-X-Gm-Features: Aa3M54peuw3gO8XWqbUsblUZ0Aq77Ir43ctq6LfP3tx-2MH-Pr7Pt8q4YlueeYY
-Message-ID: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
-Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
-To: Freimut Diener <f.diener@pengutronix.de>
-Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_043348_202646_9500E5DD 
+X-CRM114-Status: UNSURE (   9.10  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,57 +78,59 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 7:41=E2=80=AFPM Freimut Diener <f.diener@pengutroni=
-x.de> wrote:
->
-> On Mi, Dez 16, 2026 at 04:19:10 +0800, Chen-Yu Tsai wrote:
-> > On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@pengut=
-ronix.de> wrote:
-> >>
-> >> Would it make sense to demote the console message to info level while
-> >> retaining the warning for DMA channel acquisition failures?
-> >>
-> >> [...]
-> >
-> > I would go further and also demote the DMA channel failure message to
-> > info level. There are platforms with dw-abp-uart that should have DMA
-> > but don't have it wired up due to reasons (*cough* RK3399). It doesn't
-> > impact actual usage so it shouldn't alarm the user.
->
-> Regarding the second warning, if the RK3399 example refers to the
-> PL330 limitations discussed in 2021 [1], I wonder whether a change
-> along the lines of my 8250_dw patch could address this case as well.
+This series adds initial Device Tree binding and board support for the
+Xiaomi TV Stick 4K (codename "soul", model MDZ-27-AA), based on the
+Amlogic Meson S4 S905Y4 SoC.
 
-It is, but I think ordering is the issue. If the UARTs came up and
-hogged all the DMA channels, then the sound driver wouldn't probe.
+Device specifications:
+- Amlogic S905Y4 (Meson S4) quad-core Cortex-A35 SoC
+- 2 GiB LPDDR4 RAM
+- 8 GiB eMMC storage
+- Onboard MediaTek MT7663U USB2 Wi-Fi 5 / Bluetooth 5.0 combo chip
+- White PWM status LED (PWM_G)
+- Micro-USB power/OTG port and HDMI output
 
-> With a firmware-independent way to check for named DMA mappings via
-> a DMAengine API extension, as discussed with Andy [2], we could avoid
-> the warning on systems without DMA mappings while retaining it for
-> failures to acquire described channels.
+Notes on testing and limitations:
+- Bindings and the compiled DTB were validated cleanly with
+  dt_binding_check, dt-validate (full kernel schema), and checkpatch.pl
+  --strict.
+- Hardware configuration (eMMC, memory layout, PWM regulators/LED, and
+  GPIOD_6 / GPIOD_10 Wi-Fi/BT power and reset lines) was derived from the
+  vendor DTB and verified on real Xiaomi TV Stick 4K hardware running a
+  downstream 6.18 Amlogic kernel that carries out-of-tree S4 USB nodes.
+- Because S4 USB/xHCI nodes are not yet present in upstream
+  meson-s4.dtsi, this mainline DTB has not been boot-tested end-to-end on
+  mainline yet (the stick boots external Linux installations over USB
+  OTG). For reference, once upstream S4 USB support lands, the Corigine
+  xHCI controller node will also need "usb2-lpm-disable" to prevent
+  MT7663U bulk endpoint timeouts during firmware download.
 
-(CC-ing DMA engine folks)
+Tooling disclosure (per Documentation/process/generated-content.rst):
+An AI coding assistant was used during vendor DTB analysis, hardware
+bring-up debugging (including USB LPM diagnosis via usbmon), and drafting
+the initial DTS and commit text. All changes were reviewed and verified
+by the submitter.
 
-Seems like a good idea to me. For many peripherals DMA helps lower CPU
-usage, but is otherwise not critical. UART, I2C, SPI are among these.
-On the other hand sound drivers almost must have DMA to be practical.
+David Lishchyshen (2):
+  dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
+  arm64: dts: amlogic: add Xiaomi TV Stick 4K
 
+ .../devicetree/bindings/arm/amlogic.yaml      |   1 +
+ arch/arm64/boot/dts/amlogic/Makefile          |   1 +
+ .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 192 ++++++++++++++++++
+ 3 files changed, 194 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
 
-ChenYu
+-- 
+2.56.1
 
-> Would that be a reasonable approach?
->
-> [1] https://lore.kernel.org/linux-kernel/2163516.Xs4XyuuM7S@phil/
-> [2] https://lore.kernel.org/all/ayEsfsfHKgkOdvaJ@ashevche-desk.local/
->
-> Freimut
 
