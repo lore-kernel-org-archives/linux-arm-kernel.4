@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EC3606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 07:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79891606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 07:22:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y+xOH7iI;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=LjqdBzIo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pPvqSkVX;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=w7fVNf8N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,67 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c1TrK9ZgmJ8ByCpUgfF9ENf58U2DfVg8AT8EkmQD4XY=; b=Y+xOH7iI9s6l33vdjQf2o7xjms
-	FhjcW2SSXAVuV2ojMecyRQEUECmSkE3hme8EbBqt3W1j+EEx6m+4uiWq52r89K/+zbdAB7WyPnEQ3
-	KmvrlZlbRJJ1+f+R48+b8a+pSVXn3Y7btWcX78vc9qGj553jW7iGIT2Ql/EQWJTqn9N7RDh3I51vm
-	v7qbKa3t+6XCvFAV9L8wIvqcEnhKABALbZ18L1+v7tuVFkbnxW+qAcY8kncDOiCkRUdtDat2Yp9wf
-	zWZDwVbYWDCfps5H52Rm19NCI7hFN95zV8TJKEWahFkKw4opa4kPtNSsaomacCQQXMRlJTKSGKti2
-	KBqtMoug==;
+	bh=qJU2tlZz8J0ywmDzlnCDn6MjaEwksi42t/lQE8iorG4=; b=pPvqSkVX/MwvmawodRZ6I6LiuI
+	t0vU2jf5na8B/IdzBBD3h7VGhpPR7dAOGZsv0yvjW+qk3tw4Hg3u7xiirqsTmiWxFZe7UuKC+w7CT
+	hULTBYa8q+HOh8LXXL9n32YdATfewNMX6TktZZjCp73yMICKNIG6qwuJOh7H44Wrj8j4YGz+wgOZd
+	lmOabVtfUis9GyKVLYGw8S1nrPKJ6mBkFAlQk8GV8SaUIj5n9sLBU5CQVwR2uZ5EE8P1+fDH9Z7vb
+	l+rrp03TBRQ6jzAahLBi89k94z92CsArpzat/1FBTi6YYszi+NPSDI1dT+4TezuWdUevYEDVGH26s
+	8JKmyXAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5oC-0000000FwBi-1KcO;
+	id 1xe5oC-0000000FwBt-1vC1;
 	Thu, 17 Dec 2026 07:21:48 +0000
-Received: from mail-westcentralusazon11013000.outbound.protection.outlook.com ([40.93.201.0] helo=CY3PR05CU001.outbound.protection.outlook.com)
+Received: from mail-eastusazlp170120007.outbound.protection.outlook.com ([2a01:111:f403:c101::7] helo=BL0PR03CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5o1-0000000Fw7A-3bs4
+	id 1xe5o1-0000000Fw79-498t
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 07:21:40 +0000
+	Thu, 17 Dec 2026 07:21:41 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iZe8EP35epDrFidrFNa2FCeKu0pymY0McPhaZV/re30rfZmqV4ytMYbaq7u6N/p+3q0Bs/OARv0GlBiqzdVC4TK7axt31H5gnfPKBkUr9+V3bO9NRI9EliGcQ5gYJqGrsesrX6qLOib027RLGPRw+6pokz3yix7inp3osdkkP5ey9JiV8dHnf4K542vYXB71ik7h2CxyVERzW4rEdohFZz3hFQ9BQqCMNnSHa8QYiK3/YqpMJnNchUNRDzkdxcI87s2SNd2q2mjbdBlAVnYyTcmmVRwiUStCvmDv6EdjdxUA6JmICwSTLVXkJ3GN0TxG0Y1kEkxWQWBruNeXzxsJoA==
+ b=KVytAru/F36MSUcnThlNE3xE6h/wfBMca/tVrAyElVqeXGICOWqkvLgw0/AHfCovagUhz8vX0ttpm/N3NKg25gv31YDwDsRv3Kx7tT89b0qJc/GiiHVloUXqRfDK2eYuguwQdz0cwuDXGdL96Dl5Dpgy8rBMuFG58AZcypF8fJJojyTPd+2UsrHwNbUWba2FLpC4yk915bZD+xCl77ge+MpfbGKFjTGYyNEPMntPtKDlk2WSat45/BTFJnMSzQXBCCZMCoF5aLROk5wX+ad89PwHj83+Lny8ohe8k7eBf3pkS8iLFn69q/ZJb6aJkb4kEP7GyNzNw1pibRLtx57oXw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c1TrK9ZgmJ8ByCpUgfF9ENf58U2DfVg8AT8EkmQD4XY=;
- b=BARABGaTe9lm1tyVDiSiVoU3cCn5oXlefolE+FJw278McywL76vcze7H7llS3xjQE42c5P8MhLEOlkXTjaiMCDuaIm92rUv8QUa0canRc0+lCt0FD4bKGrcDLhvdJ2pbJnd8HOcAAKasQiiPvdTbNUH5RMIiZzV22yDxJ2H1mQtRlDMDrNPuG0qgMCoHlpjIhwt14G6DnYVFn2J5KovW/75tHDHnEYIBiagwLqpcDjEP4j7SDUCt1WU++kio/sJ2y53ghGQY5T2dogUyx8SZ4DaoHivWuSNyD3+IZTOSDKTkmg6rEX+oWavczult800Y+kaPhi6ol5s4+wYt65gVQQ==
+ bh=qJU2tlZz8J0ywmDzlnCDn6MjaEwksi42t/lQE8iorG4=;
+ b=A55nBTv0brZxb1U6b2OVgvK1qeEBF9I7QbwkDrV0ILqTosHQYuTK3yJpzyyeBKWIuv6ivyLazrBHMswf+jTkkLnE0xGt9y+i3ko/QfqE0XNB/60DqDv1thS2csXa/0llgPHVMrOkGFo2iKZUd/vXG1qggXnylnrY7xk30Li+r/FWBuTaGvBqSc3gcEXXLlGnchhGbvOY2yaE087+MTVculX7GXbPHj8phwvU+xTpL1IQ2KDYvXHjwg3jVqmUkrrXPRje8SU09w6vuQRdX46GpoPsnQiXdkJ2/pL+LUclwMDgvnsXkoCIIOZKY4R4vEwPVZlZSssXqYXHvRTdEEaD6g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=c1TrK9ZgmJ8ByCpUgfF9ENf58U2DfVg8AT8EkmQD4XY=;
- b=LjqdBzIo5ZhuqSxibjcC3eLqEGz15nwE+Xb2Prpfu7+6iswgPgSwvLLO7xQ+YYsQP5+a3nvIi40N2g05pP4/g+rnod2lqTrSP2qTI4zyvVfwEEDwajs7BQz3NYdCwkMLAmoIssmq/G1Cd/cLCADHAJZIf9dy0q70pbxqPNazaQU=
-Received: from DM6PR04CA0009.namprd04.prod.outlook.com (2603:10b6:5:334::14)
- by IA1PR12MB6625.namprd12.prod.outlook.com (2603:10b6:208:3a3::22) with
+ bh=qJU2tlZz8J0ywmDzlnCDn6MjaEwksi42t/lQE8iorG4=;
+ b=w7fVNf8NLu/XTDJdTlL0Nj7p3sdyC6Szav6FfHgcruBLVJkzlO7TlrZsQmdmxEshtGszlvrXSiRiGxv/CpO4rXks6YZhYFsaEnyIs9+/8XwauqpKEclH3/G3OcHi6in7fi6Fzoq8UohvWOK/gF9xVyH2zryUr2FTSNePKcWCxIA=
+Received: from MW4PR03CA0236.namprd03.prod.outlook.com (2603:10b6:303:b9::31)
+ by CH2PR12MB9517.namprd12.prod.outlook.com (2603:10b6:610:27f::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 07:21:30 +0000
-Received: from CH7PEPF00000017.namprd21.prod.outlook.com
- (2603:10b6:5:334:cafe::64) by DM6PR04CA0009.outlook.office365.com
- (2603:10b6:5:334::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 07:21:25 +0000
+Received: from MWH0EPF000D8953.namprd05.prod.outlook.com
+ (2603:10b6:303:b9:cafe::2b) by MW4PR03CA0236.outlook.office365.com
+ (2603:10b6:303:b9::31) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 07:21:30 +0000
+ 17 Dec 2026 07:21:25 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CH7PEPF00000017.mail.protection.outlook.com (10.167.244.166) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ MWH0EPF000D8953.mail.protection.outlook.com (10.167.249.219) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 07:21:29 +0000
-Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 07:21:25 +0000
+Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 01:21:29 -0600
+ 2026 01:21:24 -0600
 Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
  (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
- 2026 23:21:28 -0800
+ 2026 23:21:23 -0800
 Received: from xhdsuragupt40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 17 Dec 2026 01:21:24 -0600
+ Transport; Thu, 17 Dec 2026 01:21:19 -0600
 From: Suraj Gupta <suraj.gupta2@amd.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -86,9 +86,9 @@ CC: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, Michal Simek
 	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<git@amd.com>
-Subject: [PATCH net-next v6 2/5] dt-bindings: net: xlnx,xxv-ethernet: Add Xilinx XXV 10G/25G Ethernet
-Date: Thu, 17 Dec 2026 12:51:11 +0530
-Message-ID: <20261217072114.3620317-3-suraj.gupta2@amd.com>
+Subject: [PATCH net-next v6 1/5] net: xilinx: axienet: Introduce axienet_config for MAC-specific ops
+Date: Thu, 17 Dec 2026 12:51:10 +0530
+Message-ID: <20261217072114.3620317-2-suraj.gupta2@amd.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217072114.3620317-1-suraj.gupta2@amd.com>
 References: <20261217072114.3620317-1-suraj.gupta2@amd.com>
@@ -98,28 +98,28 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF00000017:EE_|IA1PR12MB6625:EE_
-X-MS-Office365-Filtering-Correlation-Id: 829240e2-4e11-43c3-c199-08df5c0e5eba
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D8953:EE_|CH2PR12MB9517:EE_
+X-MS-Office365-Filtering-Correlation-Id: 375bb8df-db3a-4294-affb-08df5c0e5bff
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|7416014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261102123227099003|261026121527099003|261022075727099003|261009223027099003|261022105027099003|11063799006|261021121427099003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: dHvIxJhqu5IigsWFWqfcrWTw8fOLkfT4QKdLG9WFhMZF39L+t73hMNT2FUQPOFJEu8tXl16B+gjwcmfeTJD8i18Fq7kS3KLeqDxLlcMHSF+dD0G0K6YZQFR7unzNgLdZApv3iWsR28ArtKzvama8p5L5kjYxg0YGAy5nl5GF8f+BZ467zyT2+DGCTPbiZCxYCn/KIyJZbAxh7yLfGN97dumnqi9Fc00tEokQPW/PuwMsojKf6fZmPDQhSRgh7K7xWj2rPexTRcoCPFNvWzX3B/sMJpof0N9nTT7b6JVU9CLTnXZFiA2KgRsmDUACqprccaTj9hEanbjux3BU/gaJeOC72ZSmA5Fhalq/AtQ6OSmB9tV3oABXZM6TrqiRLy929tZLTv4+vI8rgV7yrlQr/utyZiNK8UNvWlC9sgkn/FYYQhvUV/t9/MoaqPfG6FLjPI7GvwpqtMHGk5Ba53yYjUeOF0IOn2MESheCxuHWUusSubOeYULpgK/dsqnGQqQqu/7fSjX9XnLrorsgVtVfCesDCcT33OsqO3CgCQUjKfm6XN3i3g/gzeYW02RNsvi4xV7j/ONM+BMTYKEPR7Cl/soRGNrKITLZlfEC04mBto3u6g+CfcYfNdjbgeETWyrR8dWcLewjkEKbdCIM1H81pA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261102123227099003)(261026121527099003)(261022075727099003)(261009223027099003)(261022105027099003)(11063799006)(261021121427099003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|7416014|376014|56012099006|5023799004|11063799006|10063799003|6133799003|18002099003|22082099003|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261021135927099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: fKbVUjFdmPsfUQbbE/UWqa41+zuXmD5r6mQ9bDDgVHhJLcYobtw4Jlr/3KeJysMZFXkHIQlDTD/sPNsswLu8xvL/O4RcUttVUKR2qA42WWCQJ/wvaSdlcubj8HL2DqEpEcPD8Ix2sL8p/+Xnuyw9iOukAT38cFA19U+P1sYVbt4Km6JblM3uoPJ4EPMY2GM7JHtIFjAzv+oxCB1M0JNEzLRI7W5iutT0kcoV2mX6VX6Aybb7/u7BGyUhfg1+VVehCq7lnubRtgctt5QxO70ibZRV4+5vgb2QID9plYQ9nHdg3ZdzcQuH/3JsbyoVfylFs7mUk3bsY3py39qWUPRpy9ku48NnNd2M7+EEOMAixF8Ls7ufzmQGjnqtEcy+9gAVK5LDEZjxJcAbwL08Rltc0o43SbvseUaOwOK/C66nspwnojBD+9IlQoFmOeb3vyv9i6CFlWV9wllBr0kHsLIvSdVA26+FFNL9hwi3khA843X7a5shEjeWc6GI62Ki/7TdbjXKAGSm1mf14jvC3Jb4Kecw4P2tpkzWeJglEdG485hLOBmDd+qXaKGam9sAPt38Iwas1UwQyZHBUUMmbbCzWB39QLYtWb+enFasLROVCVMJ/XpjMCspbRLDP4q8flEfVx4gPinoIVU2U36lcTBAThMaejoh/hEG7Lk/CN7fQN11uQzOaWvDmJr0zkQ2JUKwYa0L9UUFVYzbQU5kMC6o8g==
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(5023799004)(11063799006)(10063799003)(6133799003)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261021135927099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: /OjPiz4j7crYrB6TSCkTN7S17QnrOVq79ruDa8dJCn/UouXC/gkJeFr2C9NiEw5wT0KTDyY/LPEAMd0m85rbPb6LhAy165flMykGVnSDcfpgJx/5qg2UoQ+ULVDqT0TSKSaSCyBk/LDtLKlMUmGILShf1ETCHrt6ZRGnxWWCWnSaV3I4BxFNnpSs7EEO7N2FRxySJmv91tcrYQ+BIGm1ASF21Id9X/6J4md0qVGRP7aXTjva+HoTKdFWvmXsTuCJ8ASw3PakRCkTovCmu/Hr1zMKySZutlBC5P6AE8f6g6ARb/4GkfdFrgYPDyoGa5W66OUe5AYIFRLIXgXCaJWMC3W0zxCt/SpOTAO3fRj/NxHiooY2JM0sAj61SnsK7nf3khUHAx9+yl1V+b27GOPzZFvR7hMs171ufL6j86ST7Niw1WLKCyHJJgP7NOFGndOl
+X-MS-Exchange-AntiSpam-MessageData-0: rg0vg/FxlLs7dVaF1hnvIQc/N2ntnUSu761hotbDfMbEUFo7r3ZDiSJVHUOKdELq7r7G+Or4mlgIpCKPnLWSs/3N5lVMq3I5Wg+kY0u3Kd8RvuHAHD7hwQ6d+IyfyZEe7QI7TaARMAPZUWGqvi6a7kZwK6gsf1HyGKAIuocRXqxP/rJDU3LzFTU0jjWk0Vb/v+SlWPvKzwfS+DsySH0xOkEGaDPqLKUuVdPb9+rx2hofydi1swM6/pvYsTcndjXxImUe7HJPOTT08eMNV3ArcXHRZGamtbLSV1vddQziD17+FfFcVNv8QIEcKuaQJ9d8gXUzsFCWI6SHaoti+6pcvX6mVoAbXeNRVTl/Y5dMYUCQDeSVUF3WUJ1JVCCRQd9SiAj2jaLeeQNTgFkOBAfWA5yQwtIoJ7YKxujXtGeaRYt6MHp3JxkdKddD9MKdrupn
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 07:21:29.6963
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 07:21:25.1868
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 829240e2-4e11-43c3-c199-08df5c0e5eba
+X-MS-Exchange-CrossTenant-Network-Message-Id: 375bb8df-db3a-4294-affb-08df5c0e5bff
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF00000017.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000D8953.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6625
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB9517
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_232137_917487_AC2694B3 
-X-CRM114-Status: GOOD (  21.98  )
+X-CRM114-CacheID: sfid-20261216_232138_133833_5168D04B 
+X-CRM114-Status: GOOD (  24.32  )
 X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,196 +139,718 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The XXV Ethernet IP integrates a 10G/25G Ethernet MAC with an in-core
-PCS/PMA driving a high-speed serial transceiver. Its data is moved by an
-external AXI DMA or MCDMA controller referenced through dmas/dma-names.
+Introduce an axienet_config structure to abstract MAC-type-specific
+operations, preparing the driver for supporting additional MAC types
+beyond the existing 1G Ethernet.
 
-Add the "xlnx,xxv-ethernet-1.0" compatible with the 10gbase-r and
-25gbase-r phy-modes, the rx_core/drp/s_axi clocks and an optional "ref"
-clock for the GT reference, for boards where Linux manages it.
+Add axienet_config with capability flags (mdio, mac_irq, non_dmaengine,
+uc_filter, mc_filter, vlan, jumbo, tx_csum, sw_padding, internal_pcs),
+the register-dump count, the MAC option table and callbacks (clk_init,
+probe_init, gt_reset, mac_init, mac_link_up, get_regs, phylink_set_caps,
+pcs_ops, stats_update), and populate it from the OF match table. Convert
+the common code to consult these capabilities and callbacks instead of
+open-coding 1G behavior, so a new MAC type can be added without adding
+MAC-specific conditionals to the shared paths.
 
-The statistics counters are an optional build option of the IP and,
-unlike the 1G MAC, no register reports whether they are present, so add
-"xlnx,has-statistics-counters". Require "xlnx,rxmem", which the driver
-needs to bound the MTU.
+MAC types without an MDIO bus (such as the XXV MAC added later in this
+series) leave lp->mii_bus NULL, which axienet_remove() already handles.
 
-The subsystem has no MDIO bus and its PCS is in-core, so disallow
-phy-handle (and its deprecated spellings), pcs-handle and fixed-link,
-and constrain managed to in-band-status.
+No functional change is intended for the existing 1G path.
 
 Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
 ---
- .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 149 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+ drivers/net/ethernet/xilinx/xilinx_axienet.h  |  56 +++
+ .../net/ethernet/xilinx/xilinx_axienet_main.c | 389 ++++++++++++------
+ 2 files changed, 325 insertions(+), 120 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
-new file mode 100644
-index 000000000000..0f969f480f63
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
-@@ -0,0 +1,148 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/xlnx,xxv-ethernet.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet.h b/drivers/net/ethernet/xilinx/xilinx_axienet.h
+index c63d99686d0b..a87cfa079502 100644
+--- a/drivers/net/ethernet/xilinx/xilinx_axienet.h
++++ b/drivers/net/ethernet/xilinx/xilinx_axienet.h
+@@ -547,6 +547,7 @@ struct skbuf_dma_descriptor {
+  * @rx_ring_head: RX skb ring buffer head index.
+  * @rx_ring_tail: RX skb ring buffer tail index.
+  * @rx_submit_lock: Protects RX ring resubmission vs teardown in dmaengine path.
++ * @axienet_config: MAC-type specific configuration and operations.
+  */
+ struct axienet_local {
+ 	struct net_device *ndev;
+@@ -629,6 +630,61 @@ struct axienet_local {
+ 	int rx_ring_head;
+ 	int rx_ring_tail;
+ 	spinlock_t rx_submit_lock;
++	const struct axienet_config *axienet_config;
++};
 +
-+title: Xilinx XXV 10G/25G Ethernet Subsystem
-+
-+maintainers:
-+  - Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-+  - Suraj Gupta <suraj.gupta2@amd.com>
-+
-+description:
-+  The Xilinx XXV Ethernet Subsystem implements a 10G/25G Ethernet MAC with an
-+  in-core PCS/PMA driving a high-speed serial transceiver. It supports the
-+  10GBASE-R and 25GBASE-R line rates, with 25G operation following the 25G
-+  Ethernet Consortium specification. Because the PCS/PMA is integrated into
-+  the IP, the subsystem has no MDIO bus master and is not managed through an
-+  external MDIO PHY; link state is read from the MAC's own status registers.
-+  As there is no PHY to manage, the link is always managed in-band.
-+  Any SFP module management (e.g. I2C) is handled by separate IP outside this
-+  binding. Its payload is moved by an external AXI DMA (or multichannel DMA)
-+  controller referenced through the "dmas" property.
-+
-+properties:
-+  compatible:
-+    const: xlnx,xxv-ethernet-1.0
-+
-+  reg:
-+    maxItems: 1
-+    description: MAC control and status register space.
-+
-+  clocks:
-+    minItems: 3
-+    items:
-+      - description: RX AXI4-Stream clock.
-+      - description: GT helper (dclk) stable clock.
-+      - description: AXI4-Lite register clock.
-+      - description: GT transceiver reference clock (refclk).
-+
-+  clock-names:
-+    minItems: 3
-+    items:
-+      - const: rx_core
-+      - const: drp
-+      - const: s_axi
-+      - const: ref
-+
-+  phy-mode:
-+    enum:
-+      - 10gbase-r
-+      - 25gbase-r
-+
-+  # The subsystem has no MDIO bus master and its PCS is in-core, so neither
-+  # an external PHY nor an external PCS can be attached. phy and phy-device
-+  # are the deprecated spellings of phy-handle. The link state always comes
-+  # from the in-core PCS, so a fixed link cannot be described either.
-+  phy-handle: false
-+  phy: false
-+  phy-device: false
-+  pcs-handle: false
-+  fixed-link: false
-+
-+  managed:
-+    const: in-band-status
-+
-+  xlnx,rxmem:
-+    description:
-+      Size in bytes of the Rx/Tx packet buffer memory built into the IP. It is
-+      fixed by the hardware design and bounds the largest frame (jumbo MTU) the
-+      device can accept.
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+
-+  xlnx,has-statistics-counters:
-+    description:
-+      The statistics counters are an optional part of the IP, selected by the
-+      "Include Statistics Counters" build option, and the subsystem does not
-+      advertise whether they were included. Present when the design was built
-+      with them, in which case the driver reports the MAC counters through
-+      ethtool and ndo_get_stats64.
-+    type: boolean
-+
-+  dmas:
-+    minItems: 2
-+    maxItems: 32
-+    description:
-+      TX and RX DMA channel phandles, one per entry in "dma-names".
-+
-+  dma-names:
-+    minItems: 2
-+    maxItems: 32
-+    items:
-+      pattern: "^[tr]x_chan([0-9]|1[0-5])$"
-+    allOf:
-+      - contains:
-+          const: tx_chan0
-+      - contains:
-+          const: rx_chan0
-+    description:
-+      Should be "tx_chan0", "tx_chan1" ... "tx_chan15" for DMA Tx channel and
-+      "rx_chan0", "rx_chan1" ... "rx_chan15" for DMA Rx channel. The first
-+      Tx/Rx channel pair ("tx_chan0" and "rx_chan0") is always required. There
-+      is one name per entry in "dmas", in the same order.
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - phy-mode
-+  - xlnx,rxmem
-+  - dmas
-+  - dma-names
-+
-+allOf:
-+  - $ref: /schemas/net/ethernet-controller.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  # Single AXI DMA channel pair
-+  - |
-+    ethernet@80000000 {
-+        compatible = "xlnx,xxv-ethernet-1.0";
-+        reg = <0x80000000 0x10000>;
-+        clock-names = "rx_core", "drp", "s_axi";
-+        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
-+        dma-names = "tx_chan0", "rx_chan0";
-+        dmas = <&axi_dma 0>, <&axi_dma 1>;
-+        phy-mode = "25gbase-r";
-+        managed = "in-band-status";
-+        xlnx,rxmem = <0x8000>;
-+        xlnx,has-statistics-counters;
-+    };
-+  # Multichannel DMA (MCDMA) with multiple Tx/Rx channels
-+  - |
-+    ethernet@80010000 {
-+        compatible = "xlnx,xxv-ethernet-1.0";
-+        reg = <0x80010000 0x10000>;
-+        clock-names = "rx_core", "drp", "s_axi";
-+        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
-+        dma-names = "tx_chan0", "tx_chan1", "rx_chan0", "rx_chan1";
-+        dmas = <&axi_mcdma 0>, <&axi_mcdma 1>,
-+               <&axi_mcdma 16>, <&axi_mcdma 17>;
-+        phy-mode = "10gbase-r";
-+        managed = "in-band-status";
-+        xlnx,rxmem = <0x8000>;
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..e723ea41c59c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30708,6 +30708,7 @@ M:	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
- M:	Suraj Gupta <suraj.gupta2@amd.com>
- S:	Maintained
- F:	Documentation/devicetree/bindings/net/xlnx,axi-ethernet.yaml
-+F:	Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
- F:	drivers/net/ethernet/xilinx/xilinx_axienet*
++/**
++ * struct axienet_config - MAC-type specific configuration and operations
++ * @mdio: MAC has an MDIO bus for external PHY management
++ * @mac_irq: MAC has a dedicated core interrupt
++ * @non_dmaengine: MAC supports the non-dmaengine flow
++ * @uc_filter: MAC has unicast address filter registers
++ * @mc_filter: MAC has multicast address filter registers
++ * @vlan: MAC supports VLAN frames by default
++ * @jumbo: MAC supports jumbo frames
++ * @tx_csum: MAC supports TX checksum offload
++ * @sw_padding: Short frames must be padded in software before transmit
++ * @internal_pcs: MAC has an internal PCS that phylink should poll; when set,
++ *		  the PCS is registered in poll mode at probe
++ * @regs_n: Number of MAC registers exposed through ethtool -d
++ * @options: Table mapping the XAE_OPTION_* flags to the MAC register bits
++ *	     that enable them, terminated by a zero @opt entry
++ * @clk_init: Callback to get and enable the MAC-specific clocks
++ * @probe_init: Callback for MAC-specific probe-time init, or NULL if unused
++ * @gt_reset: Callback to reset the serial transceiver (GT), or NULL if unused
++ * @mac_init: Callback for MAC-specific bring-up after the DMA reset
++ * @mac_link_up: Callback to program link speed and pause on link up, or NULL
++ * @get_regs: Callback to dump the MAC registers for ethtool -d
++ * @phylink_set_caps: Callback to set phylink MAC capabilities
++ * @pcs_ops: phylink PCS operations for this MAC; required when @internal_pcs
++ *	     is set, as the PCS is registered without a further NULL check
++ * @stats_update: Callback to latch/accumulate the periodic MAC counters, or
++ *		  NULL if the MAC has no periodic statistics counters
++ */
++struct axienet_config {
++	bool mdio;
++	bool mac_irq;
++	bool non_dmaengine;
++	bool uc_filter;
++	bool mc_filter;
++	bool vlan;
++	bool jumbo;
++	bool tx_csum;
++	bool sw_padding;
++	bool internal_pcs;
++	unsigned int regs_n;
++	const struct axienet_option *options;
++	int (*clk_init)(struct axienet_local *lp);
++	void (*probe_init)(struct axienet_local *lp);
++	void (*gt_reset)(struct axienet_local *lp);
++	int (*mac_init)(struct net_device *ndev);
++	void (*mac_link_up)(struct net_device *ndev, int speed,
++			    bool tx_pause, bool rx_pause);
++	void (*get_regs)(struct axienet_local *lp, u32 *data);
++	void (*phylink_set_caps)(struct axienet_local *lp,
++				 struct phylink_config *config);
++	const struct phylink_pcs_ops *pcs_ops;
++	void (*stats_update)(struct axienet_local *lp);
+ };
  
- XILINX CAN DRIVER
+ /**
+diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+index 131a6f752f2a..76445b2d2928 100644
+--- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
++++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+@@ -66,18 +66,8 @@
+ 
+ static void axienet_rx_submit_desc(struct net_device *ndev);
+ 
+-/* Match table for of_platform binding */
+-static const struct of_device_id axienet_of_match[] = {
+-	{ .compatible = "xlnx,axi-ethernet-1.00.a", },
+-	{ .compatible = "xlnx,axi-ethernet-1.01.a", },
+-	{ .compatible = "xlnx,axi-ethernet-2.01.a", },
+-	{},
+-};
+-
+-MODULE_DEVICE_TABLE(of, axienet_of_match);
+-
+ /* Option table for setting up Axi Ethernet hardware options */
+-static struct axienet_option axienet_options[] = {
++static const struct axienet_option axienet_options[] = {
+ 	/* Turn on jumbo packet support for both Rx and Tx */
+ 	{
+ 		.opt = XAE_OPTION_JUMBO,
+@@ -470,6 +460,9 @@ static void axienet_set_mac_address(struct net_device *ndev,
+ 	if (!is_valid_ether_addr(ndev->dev_addr))
+ 		eth_hw_addr_random(ndev);
+ 
++	if (!lp->axienet_config->uc_filter)
++		return;
++
+ 	/* Set up unicast MAC address filter set its mac address */
+ 	axienet_iow(lp, XAE_UAW0_OFFSET,
+ 		    (ndev->dev_addr[0]) |
+@@ -519,6 +512,9 @@ static void axienet_set_multicast_list(struct net_device *ndev)
+ 	u32 reg, af0reg, af1reg;
+ 	struct axienet_local *lp = netdev_priv(ndev);
+ 
++	if (!lp->axienet_config->mc_filter)
++		return;
++
+ 	reg = axienet_ior(lp, XAE_FMI_OFFSET);
+ 	reg &= ~XAE_FMI_PM_MASK;
+ 	if (ndev->flags & IFF_PROMISC)
+@@ -581,14 +577,14 @@ static void axienet_set_multicast_list(struct net_device *ndev)
+  * The Axi Ethernet core has multiple features which can be selectively turned
+  * on or off. The typical options could be jumbo frame option, basic VLAN
+  * option, promiscuous mode option etc. This function is used to set or clear
+- * these options in the Axi Ethernet hardware. This is done through
+- * axienet_option structure .
++ * these options in the Axi Ethernet hardware. This is done through the
++ * MAC-specific axienet_option table in &struct axienet_config.
+  */
+ static void axienet_setoptions(struct net_device *ndev, u32 options)
+ {
+ 	int reg;
+ 	struct axienet_local *lp = netdev_priv(ndev);
+-	struct axienet_option *tp = &axienet_options[0];
++	const struct axienet_option *tp = lp->axienet_config->options;
+ 
+ 	while (tp->opt) {
+ 		reg = ((axienet_ior(lp, tp->reg)) & ~(tp->m_or));
+@@ -627,14 +623,25 @@ static void axienet_stats_update(struct axienet_local *lp, bool reset)
+ 	write_seqcount_end(&lp->hw_stats_seqcount);
+ }
+ 
++/**
++ * axienet_1g_stats_update - Refresh 1G MAC hardware statistics
++ * @lp:		Pointer to the axienet_local structure
++ */
++static void axienet_1g_stats_update(struct axienet_local *lp)
++{
++	axienet_stats_update(lp, false);
++}
++
+ static void axienet_refresh_stats(struct work_struct *work)
+ {
+ 	struct axienet_local *lp = container_of(work, struct axienet_local,
+ 						stats_work.work);
+ 
+-	mutex_lock(&lp->stats_lock);
+-	axienet_stats_update(lp, false);
+-	mutex_unlock(&lp->stats_lock);
++	if (lp->axienet_config->stats_update) {
++		mutex_lock(&lp->stats_lock);
++		lp->axienet_config->stats_update(lp);
++		mutex_unlock(&lp->stats_lock);
++	}
+ 
+ 	/* Just less than 2^32 bytes at 2.5 GBit/s */
+ 	schedule_delayed_work(&lp->stats_work, 13 * HZ);
+@@ -745,6 +752,32 @@ static void axienet_dma_stop(struct axienet_local *lp)
+ 	axienet_unlock_mii(lp);
+ }
+ 
++/**
++ * axienet_1g_mac_init - 1G MAC-specific bring-up after the DMA reset
++ * @ndev:	Pointer to the net_device structure
++ *
++ * Return: 0 on success or a negative error number otherwise.
++ */
++static int axienet_1g_mac_init(struct net_device *ndev)
++{
++	struct axienet_local *lp = netdev_priv(ndev);
++	u32 axienet_status;
++
++	axienet_status = axienet_ior(lp, XAE_RCW1_OFFSET);
++	axienet_status &= ~XAE_RCW1_RX_MASK;
++	axienet_iow(lp, XAE_RCW1_OFFSET, axienet_status);
++
++	axienet_status = axienet_ior(lp, XAE_IP_OFFSET);
++	if (axienet_status & XAE_INT_RXRJECT_MASK)
++		axienet_iow(lp, XAE_IS_OFFSET, XAE_INT_RXRJECT_MASK);
++	axienet_iow(lp, XAE_IE_OFFSET, lp->eth_irq > 0 ?
++		    XAE_INT_RECV_ERROR_MASK : 0);
++
++	axienet_iow(lp, XAE_FCC_OFFSET, XAE_FCC_FCRX_MASK);
++
++	return 0;
++}
++
+ /**
+  * axienet_device_reset - Reset and initialize the Axi Ethernet hardware.
+  * @ndev:	Pointer to the net_device structure
+@@ -760,19 +793,23 @@ static void axienet_dma_stop(struct axienet_local *lp)
+  */
+ static int axienet_device_reset(struct net_device *ndev)
+ {
+-	u32 axienet_status;
+ 	struct axienet_local *lp = netdev_priv(ndev);
+ 	int ret;
+ 
++	if (lp->axienet_config->gt_reset)
++		lp->axienet_config->gt_reset(lp);
++
+ 	lp->max_frm_size = XAE_MAX_VLAN_FRAME_SIZE;
+-	lp->options |= XAE_OPTION_VLAN;
++
++	if (lp->axienet_config->vlan)
++		lp->options |= XAE_OPTION_VLAN;
+ 	lp->options &= (~XAE_OPTION_JUMBO);
+ 
+ 	if (ndev->mtu > XAE_MTU && ndev->mtu <= XAE_JUMBO_MTU) {
+ 		lp->max_frm_size = ndev->mtu + VLAN_ETH_HLEN +
+ 					XAE_TRL_SIZE;
+ 
+-		if (lp->max_frm_size <= lp->rxmem)
++		if (lp->max_frm_size <= lp->rxmem && lp->axienet_config->jumbo)
+ 			lp->options |= XAE_OPTION_JUMBO;
+ 	}
+ 
+@@ -789,17 +826,9 @@ static int axienet_device_reset(struct net_device *ndev)
+ 		}
+ 	}
+ 
+-	axienet_status = axienet_ior(lp, XAE_RCW1_OFFSET);
+-	axienet_status &= ~XAE_RCW1_RX_MASK;
+-	axienet_iow(lp, XAE_RCW1_OFFSET, axienet_status);
+-
+-	axienet_status = axienet_ior(lp, XAE_IP_OFFSET);
+-	if (axienet_status & XAE_INT_RXRJECT_MASK)
+-		axienet_iow(lp, XAE_IS_OFFSET, XAE_INT_RXRJECT_MASK);
+-	axienet_iow(lp, XAE_IE_OFFSET, lp->eth_irq > 0 ?
+-		    XAE_INT_RECV_ERROR_MASK : 0);
+-
+-	axienet_iow(lp, XAE_FCC_OFFSET, XAE_FCC_FCRX_MASK);
++	ret = lp->axienet_config->mac_init(ndev);
++	if (ret)
++		return ret;
+ 
+ 	/* Sync default options with HW but leave receiver and
+ 	 * transmitter disabled.
+@@ -967,6 +996,13 @@ axienet_start_xmit_dmaengine(struct sk_buff *skb, struct net_device *ndev)
+ 	int sg_len;
+ 	int ret;
+ 
++	if (lp->axienet_config->sw_padding && eth_skb_pad(skb)) {
++		/* Pad short frames; the MAC does not append Ethernet padding. */
++		ndev->stats.tx_dropped++;
++		ndev->stats.tx_errors++;
++		return NETDEV_TX_OK;
++	}
++
+ 	dma_dev = lp->tx_chan->device;
+ 	sg_len = skb_shinfo(skb)->nr_frags + 1;
+ 	if (CIRC_SPACE(lp->tx_ring_head, lp->tx_ring_tail, TX_BD_NUM_MAX) <= 1) {
+@@ -990,19 +1026,21 @@ axienet_start_xmit_dmaengine(struct sk_buff *skb, struct net_device *ndev)
+ 		goto xmit_error_drop_skb;
+ 
+ 	/* Fill up app fields for checksum */
+-	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+-		if (lp->features & XAE_FEATURE_FULL_TX_CSUM) {
+-			/* Tx Full Checksum Offload Enabled */
+-			app_metadata[0] |= 2;
+-		} else if (lp->features & XAE_FEATURE_PARTIAL_TX_CSUM) {
+-			csum_start_off = skb_transport_offset(skb);
+-			csum_index_off = csum_start_off + skb->csum_offset;
+-			/* Tx Partial Checksum Offload Enabled */
+-			app_metadata[0] |= 1;
+-			app_metadata[1] = (csum_start_off << 16) | csum_index_off;
++	if (lp->axienet_config->tx_csum) {
++		if (skb->ip_summed == CHECKSUM_PARTIAL) {
++			if (lp->features & XAE_FEATURE_FULL_TX_CSUM) {
++				/* Tx Full Checksum Offload Enabled */
++				app_metadata[0] |= 2;
++			} else if (lp->features & XAE_FEATURE_PARTIAL_TX_CSUM) {
++				csum_start_off = skb_transport_offset(skb);
++				csum_index_off = csum_start_off + skb->csum_offset;
++				/* Tx Partial Checksum Offload Enabled */
++				app_metadata[0] |= 1;
++				app_metadata[1] = (csum_start_off << 16) | csum_index_off;
++			}
++		} else if (skb->ip_summed == CHECKSUM_UNNECESSARY) {
++			app_metadata[0] |= 2; /* Tx Full Checksum Offload Enabled */
+ 		}
+-	} else if (skb->ip_summed == CHECKSUM_UNNECESSARY) {
+-		app_metadata[0] |= 2; /* Tx Full Checksum Offload Enabled */
+ 	}
+ 
+ 	dma_tx_desc = dma_dev->device_prep_slave_sg(lp->tx_chan, skbuf_dma->sgl,
+@@ -1786,7 +1824,8 @@ static int axienet_open(struct net_device *ndev)
+ 	}
+ 	axienet_setoptions(ndev, lp->options &
+ 			   ~(XAE_OPTION_TXEN | XAE_OPTION_RXEN));
+-	axienet_iow(lp, XAE_IE_OFFSET, 0);
++	if (lp->axienet_config->mac_irq)
++		axienet_iow(lp, XAE_IE_OFFSET, 0);
+ 	return ret;
+ }
+ 
+@@ -1868,7 +1907,8 @@ static int axienet_stop(struct net_device *ndev)
+ 	}
+ 
+ 	netdev_reset_queue(ndev);
+-	axienet_iow(lp, XAE_IE_OFFSET, 0);
++	if (lp->axienet_config->mac_irq)
++		axienet_iow(lp, XAE_IE_OFFSET, 0);
+ 
+ 	if (lp->eth_irq > 0)
+ 		free_irq(lp->eth_irq, ndev);
+@@ -2037,30 +2077,18 @@ static void axienet_ethtools_get_drvinfo(struct net_device *ndev,
+  */
+ static int axienet_ethtools_get_regs_len(struct net_device *ndev)
+ {
+-	return sizeof(u32) * AXIENET_REGS_N;
++	struct axienet_local *lp = netdev_priv(ndev);
++
++	return sizeof(u32) * lp->axienet_config->regs_n;
+ }
+ 
+ /**
+- * axienet_ethtools_get_regs - Dump the contents of all registers present
+- *			       in AxiEthernet core.
+- * @ndev:	Pointer to net_device structure
+- * @regs:	Pointer to ethtool_regs structure
+- * @ret:	Void pointer used to return the contents of the registers.
+- *
+- * This implements ethtool command for getting the Axi Ethernet register dump.
+- * Issue "ethtool -d ethX" to execute this function.
++ * axienet_1g_get_regs - Dump 1G MAC registers for ethtool
++ * @lp:		Pointer to the axienet_local structure
++ * @data:	Buffer for register values (zeroed and sized by the caller)
+  */
+-static void axienet_ethtools_get_regs(struct net_device *ndev,
+-				      struct ethtool_regs *regs, void *ret)
++static void axienet_1g_get_regs(struct axienet_local *lp, u32 *data)
+ {
+-	u32 *data = (u32 *)ret;
+-	size_t len = sizeof(u32) * AXIENET_REGS_N;
+-	struct axienet_local *lp = netdev_priv(ndev);
+-
+-	regs->version = 0;
+-	regs->len = len;
+-
+-	memset(data, 0, len);
+ 	data[0] = axienet_ior(lp, XAE_RAF_OFFSET);
+ 	data[1] = axienet_ior(lp, XAE_TPF_OFFSET);
+ 	data[2] = axienet_ior(lp, XAE_IFGP_OFFSET);
+@@ -2101,6 +2129,31 @@ static void axienet_ethtools_get_regs(struct net_device *ndev,
+ 	}
+ }
+ 
++/**
++ * axienet_ethtools_get_regs - Dump the contents of all registers present
++ *			       in AxiEthernet core.
++ * @ndev:	Pointer to net_device structure
++ * @regs:	Pointer to ethtool_regs structure
++ * @ret:	Void pointer used to return the contents of the registers.
++ *
++ * This implements ethtool command for getting the Axi Ethernet register dump.
++ * Issue "ethtool -d ethX" to execute this function.
++ */
++static void axienet_ethtools_get_regs(struct net_device *ndev,
++				      struct ethtool_regs *regs, void *ret)
++{
++	struct axienet_local *lp = netdev_priv(ndev);
++	u32 *data = (u32 *)ret;
++	size_t len;
++
++	len = sizeof(u32) * lp->axienet_config->regs_n;
++	regs->version = 0;
++	regs->len = len;
++
++	memset(data, 0, len);
++	lp->axienet_config->get_regs(lp, data);
++}
++
+ static void
+ axienet_ethtools_get_ringparam(struct net_device *ndev,
+ 			       struct ethtool_ringparam *ering,
+@@ -2737,13 +2790,9 @@ static void axienet_mac_link_down(struct phylink_config *config,
+ 	/* nothing meaningful to do */
+ }
+ 
+-static void axienet_mac_link_up(struct phylink_config *config,
+-				struct phy_device *phy,
+-				unsigned int mode, phy_interface_t interface,
+-				int speed, int duplex,
+-				bool tx_pause, bool rx_pause)
++static void axienet_1g_mac_link_up(struct net_device *ndev, int speed,
++				   bool tx_pause, bool rx_pause)
+ {
+-	struct net_device *ndev = to_net_dev(config->dev);
+ 	struct axienet_local *lp = netdev_priv(ndev);
+ 	u32 emmc_reg, fcc_reg;
+ 
+@@ -2780,6 +2829,19 @@ static void axienet_mac_link_up(struct phylink_config *config,
+ 	axienet_iow(lp, XAE_FCC_OFFSET, fcc_reg);
+ }
+ 
++static void axienet_mac_link_up(struct phylink_config *config,
++				struct phy_device *phy,
++				unsigned int mode, phy_interface_t interface,
++				int speed, int duplex,
++				bool tx_pause, bool rx_pause)
++{
++	struct net_device *ndev = to_net_dev(config->dev);
++	struct axienet_local *lp = netdev_priv(ndev);
++
++	if (lp->axienet_config->mac_link_up)
++		lp->axienet_config->mac_link_up(ndev, speed, tx_pause, rx_pause);
++}
++
+ static const struct phylink_mac_ops axienet_phylink_ops = {
+ 	.mac_select_pcs = axienet_mac_select_pcs,
+ 	.mac_config = axienet_mac_config,
+@@ -2797,7 +2859,6 @@ static const struct phylink_mac_ops axienet_phylink_ops = {
+ static void axienet_dma_err_handler(struct work_struct *work)
+ {
+ 	u32 i;
+-	u32 axienet_status;
+ 	struct axidma_bd *cur_p;
+ 	struct axienet_local *lp = container_of(work, struct axienet_local,
+ 						dma_err_task);
+@@ -2834,16 +2895,10 @@ static void axienet_dma_err_handler(struct work_struct *work)
+ 
+ 	axienet_dma_start(lp);
+ 
+-	axienet_status = axienet_ior(lp, XAE_RCW1_OFFSET);
+-	axienet_status &= ~XAE_RCW1_RX_MASK;
+-	axienet_iow(lp, XAE_RCW1_OFFSET, axienet_status);
+-
+-	axienet_status = axienet_ior(lp, XAE_IP_OFFSET);
+-	if (axienet_status & XAE_INT_RXRJECT_MASK)
+-		axienet_iow(lp, XAE_IS_OFFSET, XAE_INT_RXRJECT_MASK);
+-	axienet_iow(lp, XAE_IE_OFFSET, lp->eth_irq > 0 ?
+-		    XAE_INT_RECV_ERROR_MASK : 0);
+-	axienet_iow(lp, XAE_FCC_OFFSET, XAE_FCC_FCRX_MASK);
++	/* This error handler runs only for the non-dmaengine flow (1G MAC),
++	 * whose mac_init() cannot fail, so its return value is not checked.
++	 */
++	lp->axienet_config->mac_init(ndev);
+ 
+ 	/* Sync default options with HW but leave receiver and
+ 	 * transmitter disabled.
+@@ -2857,6 +2912,100 @@ static void axienet_dma_err_handler(struct work_struct *work)
+ 	axienet_setoptions(ndev, lp->options);
+ }
+ 
++/**
++ * axienet_1g_phylink_set_caps - Set 1G phylink capabilities and interfaces
++ * @lp:		Pointer to the axienet_local structure
++ * @config:	Pointer to the phylink_config structure
++ */
++static void axienet_1g_phylink_set_caps(struct axienet_local *lp,
++					struct phylink_config *config)
++{
++	config->mac_capabilities |= MAC_10FD | MAC_100FD | MAC_1000FD;
++	__set_bit(lp->phy_mode, config->supported_interfaces);
++	if (lp->switch_x_sgmii) {
++		__set_bit(PHY_INTERFACE_MODE_1000BASEX,
++			  config->supported_interfaces);
++		__set_bit(PHY_INTERFACE_MODE_SGMII,
++			  config->supported_interfaces);
++	}
++}
++
++/**
++ * axienet_1g_clk_init - Get and enable the 1G MAC clocks
++ * @lp:		Pointer to the axienet_local structure
++ *
++ * Return: 0 on success or a negative error number otherwise.
++ */
++static int axienet_1g_clk_init(struct axienet_local *lp)
++{
++	struct device *dev = lp->dev;
++	int ret;
++
++	lp->axi_clk = devm_clk_get_optional_enabled(dev, "s_axi_lite_clk");
++	if (!lp->axi_clk) {
++		/* For backward compatibility, if named AXI clock is not
++		 * present, treat the first clock specified as the AXI clock.
++		 */
++		lp->axi_clk = devm_clk_get_optional_enabled(dev, NULL);
++	}
++	if (IS_ERR(lp->axi_clk))
++		return dev_err_probe(dev, PTR_ERR(lp->axi_clk),
++				     "could not get AXI clock\n");
++
++	lp->misc_clks[0].id = "axis_clk";
++	lp->misc_clks[1].id = "ref_clk";
++	lp->misc_clks[2].id = "mgt_clk";
++
++	ret = devm_clk_bulk_get_optional_enable(dev, XAE_NUM_MISC_CLOCKS,
++						lp->misc_clks);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "could not get/enable misc. clocks\n");
++
++	return 0;
++}
++
++/**
++ * axienet_1g_probe_init - 1G MAC-specific probe-time initialization
++ * @lp:		Pointer to the axienet_local structure
++ */
++static void axienet_1g_probe_init(struct axienet_local *lp)
++{
++	if (axienet_ior(lp, XAE_ABILITY_OFFSET) & XAE_ABILITY_STATS)
++		lp->features |= XAE_FEATURE_STATS;
++}
++
++static const struct axienet_config axienet_1g_config = {
++	.mdio = true,
++	.mac_irq = true,
++	.non_dmaengine = true,
++	.uc_filter = true,
++	.mc_filter = true,
++	.vlan = true,
++	.jumbo = true,
++	.tx_csum = true,
++	.regs_n = AXIENET_REGS_N,
++	.options = axienet_options,
++	.clk_init = axienet_1g_clk_init,
++	.probe_init = axienet_1g_probe_init,
++	.mac_init = axienet_1g_mac_init,
++	.mac_link_up = axienet_1g_mac_link_up,
++	.get_regs = axienet_1g_get_regs,
++	.phylink_set_caps = axienet_1g_phylink_set_caps,
++	.pcs_ops = &axienet_pcs_ops,
++	.stats_update = axienet_1g_stats_update,
++};
++
++/* Match table for of_platform binding */
++static const struct of_device_id axienet_of_match[] = {
++	{ .compatible = "xlnx,axi-ethernet-1.00.a", .data = &axienet_1g_config },
++	{ .compatible = "xlnx,axi-ethernet-1.01.a", .data = &axienet_1g_config },
++	{ .compatible = "xlnx,axi-ethernet-2.01.a", .data = &axienet_1g_config },
++	{},
++};
++
++MODULE_DEVICE_TABLE(of, axienet_of_match);
++
+ /**
+  * axienet_probe - Axi Ethernet probe function.
+  * @pdev:	Pointer to platform device structure.
+@@ -2907,27 +3056,13 @@ static int axienet_probe(struct platform_device *pdev)
+ 	seqcount_mutex_init(&lp->hw_stats_seqcount, &lp->stats_lock);
+ 	INIT_DEFERRABLE_WORK(&lp->stats_work, axienet_refresh_stats);
+ 
+-	lp->axi_clk = devm_clk_get_optional_enabled(&pdev->dev,
+-						    "s_axi_lite_clk");
+-	if (!lp->axi_clk) {
+-		/* For backward compatibility, if named AXI clock is not present,
+-		 * treat the first clock specified as the AXI clock.
+-		 */
+-		lp->axi_clk = devm_clk_get_optional_enabled(&pdev->dev, NULL);
+-	}
+-	if (IS_ERR(lp->axi_clk))
+-		return dev_err_probe(&pdev->dev, PTR_ERR(lp->axi_clk),
+-				     "could not get AXI clock\n");
+-
+-	lp->misc_clks[0].id = "axis_clk";
+-	lp->misc_clks[1].id = "ref_clk";
+-	lp->misc_clks[2].id = "mgt_clk";
++	lp->axienet_config = device_get_match_data(&pdev->dev);
++	if (!lp->axienet_config)
++		return -ENODEV;
+ 
+-	ret = devm_clk_bulk_get_optional_enable(&pdev->dev, XAE_NUM_MISC_CLOCKS,
+-						lp->misc_clks);
++	ret = lp->axienet_config->clk_init(lp);
+ 	if (ret)
+-		return dev_err_probe(&pdev->dev, ret,
+-				     "could not get/enable misc. clocks\n");
++		return ret;
+ 
+ 	/* Map device registers */
+ 	lp->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &ethres);
+@@ -2938,11 +3073,12 @@ static int axienet_probe(struct platform_device *pdev)
+ 	/* Setup checksum offload, but default to off if not specified */
+ 	lp->features = 0;
+ 
+-	if (axienet_ior(lp, XAE_ABILITY_OFFSET) & XAE_ABILITY_STATS)
+-		lp->features |= XAE_FEATURE_STATS;
+-
++	/* Only honour the TX checksum offload property on MACs whose DMA path
++	 * can complete checksums. Otherwise the stack would hand down partial
++	 * checksums that the hardware never finishes.
++	 */
+ 	ret = of_property_read_u32(pdev->dev.of_node, "xlnx,txcsum", &value);
+-	if (!ret) {
++	if (!ret && lp->axienet_config->tx_csum) {
+ 		switch (value) {
+ 		case 1:
+ 			lp->features |= XAE_FEATURE_PARTIAL_TX_CSUM;
+@@ -3018,7 +3154,17 @@ static int axienet_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
++	if (lp->axienet_config->probe_init)
++		lp->axienet_config->probe_init(lp);
++
+ 	if (!of_property_present(pdev->dev.of_node, "dmas")) {
++		/* Non-dmaengine mode is only supported by some MACs */
++		if (!lp->axienet_config->non_dmaengine) {
++			dev_err(&pdev->dev,
++				"Non-dmaengine mode not supported by this MAC, use dmaengine\n");
++			return -EINVAL;
++		}
++
+ 		/* Find the DMA node, map the DMA registers, and decode the DMA IRQs */
+ 		np = of_parse_phandle(pdev->dev.of_node, "axistream-connected", 0);
+ 
+@@ -3104,7 +3250,10 @@ static int axienet_probe(struct platform_device *pdev)
+ 		struct xilinx_vdma_config cfg;
+ 		struct dma_chan *tx_chan;
+ 
+-		lp->eth_irq = platform_get_irq_optional(pdev, 0);
++		if (lp->axienet_config->mac_irq)
++			lp->eth_irq = platform_get_irq_optional(pdev, 0);
++		else
++			lp->eth_irq = -ENXIO;
+ 		if (lp->eth_irq < 0 && lp->eth_irq != -ENXIO) {
+ 			return lp->eth_irq;
+ 		}
+@@ -3134,7 +3283,7 @@ static int axienet_probe(struct platform_device *pdev)
+ 		ndev->ethtool_ops = &axienet_ethtool_ops;
+ 	}
+ 	/* Check for Ethernet core IRQ (optional) */
+-	if (lp->eth_irq < 0)
++	if (lp->axienet_config->mac_irq && lp->eth_irq < 0)
+ 		dev_info(&pdev->dev, "Ethernet core IRQ not defined\n");
+ 
+ 	/* Retrieve the MAC address */
+@@ -3158,10 +3307,12 @@ static int axienet_probe(struct platform_device *pdev)
+ 	lp->tx_dma_cr = axienet_calc_cr(lp, XAXIDMA_DFT_TX_THRESHOLD,
+ 					XAXIDMA_DFT_TX_USEC);
+ 
+-	ret = axienet_mdio_setup(lp);
+-	if (ret)
+-		dev_warn(&pdev->dev,
+-			 "error registering MDIO bus: %d\n", ret);
++	if (lp->axienet_config->mdio) {
++		ret = axienet_mdio_setup(lp);
++		if (ret)
++			dev_warn(&pdev->dev,
++				 "error registering MDIO bus: %d\n", ret);
++	}
+ 
+ 	if (lp->phy_mode == PHY_INTERFACE_MODE_SGMII ||
+ 	    lp->phy_mode == PHY_INTERFACE_MODE_1000BASEX) {
+@@ -3185,23 +3336,21 @@ static int axienet_probe(struct platform_device *pdev)
+ 			goto cleanup_mdio;
+ 		}
+ 		of_node_put(np);
+-		lp->pcs.ops = &axienet_pcs_ops;
++		lp->pcs.ops = lp->axienet_config->pcs_ops;
++		lp->pcs.poll = true;
++	}
++
++	if (lp->axienet_config->internal_pcs) {
++		lp->pcs.ops = lp->axienet_config->pcs_ops;
+ 		lp->pcs.poll = true;
+ 	}
+ 
+ 	lp->phylink_config.dev = &ndev->dev;
+ 	lp->phylink_config.type = PHYLINK_NETDEV;
+ 	lp->phylink_config.mac_managed_pm = true;
+-	lp->phylink_config.mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE |
+-		MAC_10FD | MAC_100FD | MAC_1000FD;
++	lp->phylink_config.mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE;
+ 
+-	__set_bit(lp->phy_mode, lp->phylink_config.supported_interfaces);
+-	if (lp->switch_x_sgmii) {
+-		__set_bit(PHY_INTERFACE_MODE_1000BASEX,
+-			  lp->phylink_config.supported_interfaces);
+-		__set_bit(PHY_INTERFACE_MODE_SGMII,
+-			  lp->phylink_config.supported_interfaces);
+-	}
++	lp->axienet_config->phylink_set_caps(lp, &lp->phylink_config);
+ 
+ 	lp->phylink = phylink_create(&lp->phylink_config, pdev->dev.fwnode,
+ 				     lp->phy_mode,
 -- 
 2.25.1
 
