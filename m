@@ -2,71 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A5A606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7AE606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YeySvznf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVajJ3/1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MOThIPdi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=TOC1WJywUxhCtid586p5AKjphQeRDWXyBFWlIFrbOqo=; b=YeySvznfw7+UaNJK5NUgX5Qun+
-	GWCOeGGYKS7kbLY42md3K2tcMu4g7IfNxvEMb+VM4zLfaRitfNNbDe5jlHTAmxWyWqD2g45yFGyRL
-	TEkA/ZoO8oKOm4eVcPqOMKf8Vrsw2hl5r4nRPg3p5FZaaJwksarq3dhnXCeJbAUCAr3CuaeP1qJS0
-	hXMqmxW0ceCXJ+HTE97frcOQqZUNiWpNRYTCEb3Gg5JNtO2hKNzdv5y405PZIjM9MlJK9XdxcvHjM
-	05IXiGVJLFIADGV/Rqn4vg21Cj7SamEsmBWVoKuKFxHHBsaF/c4H4IgoSNfhHmbaQkZOhYTh2zHzk
-	jo7/qiOQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ZZl3w6L0GUV3XdChLtFeP0pItjj8gSRCIf/T9WR4aaU=; b=MOThIPdi3mPsch
+	3KucaxN4l6OOj9SITY1EF5kH+6KkYdT4RJu0U44ShDY57obEJ7q8P6xm5YW2J45/1kqcbcdAxqI9T
+	GUIlS2hXuP7V8DKbgUW/w+rK8eguqo5BQx371szJJcM7O+Ck1wneAyZHEm0dGDziwQ8Xk7x/fVLIg
+	ddGdyfOMoBE6wCOLh7Dsuq/1i7tPjJhiql0IoJqQTljqLDNWXaAnF/S4nBY8616D1xnMFYejDzRrV
+	NreYk36mggAHHIT1DbWZ53l5WszsJNZESKkQx/BpPMkShUBZR1LiPrfifiLVejUsAkx/sVlBkgTC0
+	kL9bRxUinueGIg7JIkKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCdd-0000000H67r-2mmF;
-	Thu, 17 Dec 2026 14:39:21 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeCeD-0000000H6ON-06GD;
+	Thu, 17 Dec 2026 14:39:58 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCdY-0000000H65R-2hjx;
-	Thu, 17 Dec 2026 14:39:16 +0000
+	id 1xeCeA-0000000H6Nh-0cEw
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 14:39:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B8A1E621B2;
-	Thu, 17 Dec 2026 14:39:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5EF81F00936;
-	Thu, 17 Dec 2026 14:39:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518355;
-	bh=TOC1WJywUxhCtid586p5AKjphQeRDWXyBFWlIFrbOqo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UVajJ3/1lhTiKhk9uCH4+j6X2dF92DvNEtk9nEBn2wOkwGOu+rm9kf+9KmWwyOfW/
-	 G2AbyXkGyTHWVFTaQFLzqVWO0m5PUioDqP3Pg8nuwRUY04uq0pgDHtjr+W+XUYHnkQ
-	 qteM1dLvLmeaP8elaRDiUUr4c6Bjcd0fgV7Hn8BY2otpinaSQtoh2y/gbSpnGduTM4
-	 JGNf60Zws5phw3poepK+ySedxQmbdQGCoJJP3Psnq1hUjEzajMKELMfLDJ31pENsvh
-	 z0/iJztvWiG0/FaMpVvNkJr59Do9x7L+7dTjserjROGpfii1mMpLOIUc6bOUIF9Iw7
-	 4JTTO1qUrvAew==
-Date: Thu, 17 Dec 2026 16:39:06 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Mukesh Pilaniya <mpilaniy@redhat.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] arm64: kexec_file: add EFI zboot image loader
-Message-ID: <ayP0Ch9YPwchStvI@kernel.org>
-References: <20261217-zboot-loader-v3-0-3937e270e58a@redhat.com>
- <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
+	by sea.source.kernel.org (Postfix) with ESMTP id 87513440AD;
+	Thu, 17 Dec 2026 14:39:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D401F0156A;
+	Thu, 17 Dec 2026 14:39:49 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v4] PCI: mvebu: Assert PERST# during Secondary Bus
+ Reset
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>
+Cc: Rosen Penev <rosenp@gmail.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>, 
+ linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261217000035.fkonayjs2xwurggq@pali>
+References: <20261216234135.270591-1-rosenp@gmail.com>
+ <20261217000035.fkonayjs2xwurggq@pali>
+Date: Thu, 17 Dec 2026 20:09:45 +0530
+Message-Id: <179751838585.62896.1416027327664143975.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5200;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=zhogdTbWaIXOv/kMZ8Qw/2+4GGgvaXeInQDyyxRtijg=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrI/Q1qnoBh+HMZShvcY7mHtowzNDR743Cq8Gbt
+ xyQGQ/z8lOJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayP0NQAKCRBVnxHm/pHO
+ 9RyxB/9jlOgg2z2iAIloJlVBP8TPPaW61PNT2HxGT5dlaYPlduLpHoq8P91rVif64W8lf20zqS8
+ TuXyJapf0vA5VDApM+Adqe83auJLXXYbokh1F7bUVydcnawfWPvyA1QS0le8Zf6hcsM7/bMig/j
+ ZaFHDacrJiJw5Eh7hGbpRPvw+b2s7+DQs/dx4ExZ28ABINXTumXSU3MrHP/iAgJwYhnyq1HTHB4
+ 7sebvkOA0plUVDziObwFkSkjjeNCv16+8gEfiD99c51Vggw4f+Ryu/bZt3IuA35PkqIY22AipXN
+ iXsE2TAZumsOHbgiHEWlA52WHLFyL/2maW5CjTgkgPN9IRms
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,65 +75,121 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mukesh,
-
-On Thu, Dec 17, 2026 at 06:25:22PM +0530, Mukesh Pilaniya wrote:
-> On arm64 with CONFIG_EFI_ZBOOT the installed vmlinuz is an EFI zboot
-> image: a signed PE/COFF wrapper around a gzip-compressed bare Image.
-> kexec_file_load() only has a loader for the bare Image, so it rejects a
-> zboot file at probe with -ENOEXEC; under Secure Boot, where it is the
-> only interface that verifies the signature, this leaves kdump without a
-> crash kernel.
+On 2026-12-17 01:00 +0100, Pali Rohár wrote:
+> On Wednesday 16 December 2026 15:41:35 Rosen Penev wrote:
+> > A Secondary Bus Reset of a Root Port makes the emulated bridge put the
+> > link in hot reset (PCIE_CTRL_MASTER_HOT_RESET). Some devices don't reset
+> > fully on a hot reset: the Marvell 88W8864 and 88W8964 Wi-Fi chips only
+> > return to their boot ROM on PERST# or power-on, so once their firmware
+> > has run, the driver can't be bound to them again until the board is
+> > rebooted. A "bus" reset is the only reset method these devices have.
+> > 
+> > When the port has a reset GPIO, also assert PERST# for as long as
+> > PCI_BRIDGE_CTL_BUS_RESET is set. pci_reset_secondary_bus() holds the
+> > bit for 2 ms, more than the 100 us PERST# minimum (Tperst), and
+> > pci_bridge_wait_for_secondary_bus() then waits for the device to come
+> > back, as after any bus reset.
+> > 
+> > Config writes run under pci_lock, a raw spinlock, so do this only when
+> > the reset GPIO can't sleep. Ports with a GPIO that can sleep, or with no
+> > reset GPIO at all, keep the hot reset alone.
+> > 
+> > Tested on a Linksys WRT3200ACM (two 88W8964 radios, PERST# on MPP45 and
+> > MPP46) by unbinding mwlwifi, resetting the device through sysfs (its only
+> > reset method is "bus") and binding mwlwifi again: without this patch the
+> > driver times out waiting for the boot ROM every time, with it the
+> > firmware loads again every time on either radio.
+> > 
+> > Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> > ---
+> > Changes in v4:
+> > - Drop the core patches ("PCI: Save Root Port state before resetting it
+> >   with reset_root_port()" and "PCI: Export pci_reset_secondary_bus()"):
+> >   instead of implementing reset_root_port(), drive PERST# from the
+> >   emulated bridge's Secondary Bus Reset bit, since PERST# resets the
+> >   device below the port rather than the port itself (Bjorn).
+> > - Only use reset GPIOs that can't sleep, as config writes hold pci_lock.
+> > - v3: https://lore.kernel.org/linux-pci/20261210234128.373447-1-rosenp@gmail.com
+> > 
+> >  drivers/pci/controller/pci-mvebu.c | 13 ++++++++++++-
+> >  1 file changed, 12 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/pci-mvebu.c
+> > index 4e9544d61622..b08c1aa42b12 100644
+> > --- a/drivers/pci/controller/pci-mvebu.c
+> > +++ b/drivers/pci/controller/pci-mvebu.c
+> > @@ -775,12 +775,23 @@ mvebu_pci_bridge_emul_base_conf_write(struct pci_bridge_emul *bridge,
+> >  
+> >  	case PCI_INTERRUPT_LINE:
+> >  		if (mask & (PCI_BRIDGE_CTL_BUS_RESET << 16)) {
+> > +			bool reset = new & (PCI_BRIDGE_CTL_BUS_RESET << 16);
+> >  			u32 ctrl = mvebu_readl(port, PCIE_CTRL_OFF);
+> > -			if (new & (PCI_BRIDGE_CTL_BUS_RESET << 16))
+> > +
+> > +			if (reset)
+> >  				ctrl |= PCIE_CTRL_MASTER_HOT_RESET;
+> >  			else
+> >  				ctrl &= ~PCIE_CTRL_MASTER_HOT_RESET;
+> >  			mvebu_writel(port, ctrl, PCIE_CTRL_OFF);
+> > +
+> > +			/*
+> > +			 * Some devices only fully reset on PERST#, so hold it
+> > +			 * for as long as the Secondary Bus Reset is set. Config
+> > +			 * writes run under pci_lock, so only a reset GPIO that
+> > +			 * can't sleep is usable here.
+> > +			 */
+> > +			if (port->reset_gpio && !gpiod_cansleep(port->reset_gpio))
+> > +				gpiod_set_value(port->reset_gpio, reset);
+> >  		}
+> >  		break;
+> >  
+> > -- 
+> > 2.56.1
+> > 
 > 
-> Add a kexec_file loader for zboot, enabled by the new CONFIG_KEXEC_ZBOOT
-> option: verify the PE signature over the whole file, decompress the gzip
-> payload in the kernel, and load the resulting Image through the existing
-> Image loader.
+> NAK.
 > 
-> Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
-> ---
->  arch/arm64/Kconfig              |   1 +
->  arch/arm64/kernel/Makefile      |   1 +
->  arch/arm64/kernel/kexec_zboot.c | 271 ++++++++++++++++++++++++++++++++++++++++
->  kernel/Kconfig.kexec            |  10 ++
->  4 files changed, 283 insertions(+)
->
-> diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
-> index b7e29e4d4ad0..46cc056acd8f 100644
-> --- a/kernel/Kconfig.kexec
-> +++ b/kernel/Kconfig.kexec
-> @@ -120,6 +120,16 @@ config KEXEC_BZIMAGE_VERIFY_SIG
->  	help
->  	  Enable bzImage signature verification support.
->  
-> +config ARCH_SUPPORTS_KEXEC_ZBOOT
-> +	bool
-> +
-> +config KEXEC_ZBOOT
-> +	bool
-> +	default y if ARCH_SUPPORTS_KEXEC_ZBOOT
-> +	depends on KEXEC_FILE
-> +	select CRC32
-> +	select ZLIB_INFLATE
+> This is mixing two completely different type resets.
+> 
+> PCI_BRIDGE_CTL_BUS_RESET is triggering the Hot Reset, which is Non-Fundamental Reset.
+> PERST# pin is triggering the Warm Reset, which is Fundamental Reset.
+> 
+> The emulated bridge is implementing the PCIe Root Port and so its config
+> space should conform to the PCI Bridge. It should not trigger the Warm reset.
+> 
 
-A comment or a help section would be nice here even though it's not visible
-to the users. Other than that
+This is not set in stone. Technically speaking, PERST# belongs to a Root Port
+though the base spec or CEM is not clear in defining it, but we do place the
+PERST# signal in the Root Port devicetree nodes.
 
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+But I do agree with you that this is not the *best place* to handle PERST#.
+Unfortunately, we do not have hooks in the PCI core to handle PERST# so far.
 
-> +
->  config ARCH_SUPPORTS_KEXEC_JUMP
->  	bool
+> If you have a problem with particular endpoint device, which requires
+> the PERST# reset, then it is either an issue with the endpoint device or
+> with endpoint driver. Afaik mwlwifi driver is not part of the linux
+> kernel and when I saw it in the past it was in bad shape, so I would not
+> be surprise if it does not work correctly with different types of
+> resets. If there is an (HW) issue with device and the Non-fundamental
+> reset is not enough, then the device driver should trigger the
+> fundamental reset. And not misusing the controller driver for triggering
+> the fundamental reset when non-fundamental was requested.
+> 
 
--- 
-Sincerely yours,
-Mike.
+FYI: Most of the controller drivers handle PERST# on their own. There is a
+pwrctrl framework which is supposed to handle PERST# along with power to the
+downstream devices, but most of the controller drivers parse PERST# on their
+own. And since we do not have shared GPIO functionality, it becomes problematic
+to use PERST# in pwrctrl drivers.
+
+- Mani
+
+
 
