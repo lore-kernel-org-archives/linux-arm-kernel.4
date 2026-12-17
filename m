@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784F8606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB10606A31D
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AX1/pca9;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UnsTGceZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IvXr2yUx;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Wb4rJMcI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QMT3hIA0YOUuxSC0wYYrBKRxYbzeVilV3Y8XjFL+Y1k=; b=AX1/pca9GBbMSm
-	92b8oe0HD3KQgqJ7uLk92ArvsmCiNpNwJWGcGo0AV/gMOyDm8kJLb0+Pl1kgJaM6LqNXU771f+jFw
-	4EdYCyQlzXhNrv8CAMIAvOk10WzfYExzDUCiQt7+68vZJ1D1lXDh+cvLy+LNEMQ1WjNLXQ0Htb+rS
-	zT+LEaOa0tZCJD0xO+ItMS5Md8UB2yDi87Mu6WoKRYg17gDIWkd+57Vh2RrxJyz3mGGmPYtX19osk
-	q7MmDKeGN5b4T6gzmjogC2NW/qUmmHEcyGGA7aYzVCzxj2P+MQxR3KVebCzI5AwWwvVYPQsO1l5HO
-	lPuCi2iVK7OfMTaWReDg==;
+	List-Owner; bh=MhVNlooqMUbzBb7VDfdcUCsR+2OrjUUfaeoIHcR2E+I=; b=IvXr2yUxBQ6fxO
+	AprdMH3ozlS7iyVCvf+p6S9O7pdm4XG40LPraiGMzeiB1+Eee8SXkttTH5F3PW+U8O55FXnAibuDK
+	hcdLg7tiPOnwXCMr4pR7qhp0UcMV4dUz6hQ2+r9G8yBBuBiVvlmP2ZEuhzLisd19CwLBvEO4ipH16
+	pThR/RtDB81JCwODctsv3655EbAcHQBOjTAPmOhQ5qm1MdD3OjWKzIjjD11IoBCO1CwPrqq2W7hnx
+	//jDTzUZs3h9TlZWERptAx/7o7uRJ8x42xhFgA0Bs7hMs9uAP+CDKsTtjbXSWCa/v+GhRy81acLac
+	+jmAsNdm7w2bkfDg9eAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEgc-0000000HQvv-0czd;
-	Thu, 17 Dec 2026 16:50:34 +0000
+	id 1xeEgb-0000000HQvR-3Z5N;
+	Thu, 17 Dec 2026 16:50:33 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEgV-0000000HQqY-2Ajs
+	id 1xeEgU-0000000HQpY-0pHg
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:50:30 +0000
+	Thu, 17 Dec 2026 16:50:29 +0000
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id DD45D1D0C;
-	Thu, 17 Dec 2026 17:47:34 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 738FF1AAD;
+	Thu, 17 Dec 2026 17:47:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797526056;
-	bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
+	s=mail; t=1797526054;
+	bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=UnsTGceZyNbGh2tM0Xq6MLvcJnB56CoGniToFRReXDZd+xxMolBsgaaN7ZWTf5kcG
-	 ltHNpqK25PKdOm07eW2QyLkIoBTJAmg7z9UyvzWTxBcpBUCJrcTlvkP+IefaoFyzV/
-	 SDRJcpD2O3v9vOFEZq3fLB8UMeNVKdo0KygpJm70=
+	b=Wb4rJMcIy6lXXkPcOEalkDs3OznLxFtvQ1OtHqQG3a/PPw/JxJDEJzFXSwUyreLQs
+	 JvdT52RPADvz1332dEK9/NzFJEPH1eQhYOpx49zep03to/OHcLHEvTFAqqAGJSGFAE
+	 eefKh+ijbirc0SWl/BWxYSFyx4hNw61WYdRt1Tpk=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 17 Dec 2026 18:49:54 +0200
-Subject: [PATCH v7 06/10] drm/tidss: oldi: Use scoped helpers for the OF
- node references
+Date: Thu, 17 Dec 2026 18:49:53 +0200
+Subject: [PATCH v7 05/10] drm/tidss: oldi: Use
+ of_drm_get_bridge_by_endpoint()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-beagley-ai-display-v7-6-cc226a0642d0@ideasonboard.com>
+Message-Id: <20261217-beagley-ai-display-v7-5-cc226a0642d0@ideasonboard.com>
 References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -65,26 +65,26 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4910;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2276;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLGpc2/8ZGHZUQl+p+SDG8xdzUZgZ/+5XwkG
- JP3Re6tY5OJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxgAKCRD6PaqMvJYe
- 9SKuD/0ZUX5CCiwooQSzQCPdLvOfdzvDWsMgtD7FkzPXXJ+o5+4rMcXv3TFbWhQTV4lZloxG0P+
- Pw3khifRk0+9G499TJlYcYb4gpDTY2rue0QeOmxMnntXZFBzPi0zgWUZVFJgy0uYM6rl8cGvNc1
- 8pm7+I5EJV6wI5bpSTyUuLHKMvKg9tF3fWka1iUyJ7nRMkyoSkAxuE+mbmxJITDwt8sE6FLmpYZ
- JExuFdaqyPd2RvqNje79WyODZyTuhXzCZEWH0cxV4MWZ+oztaDPUQWnEMxCMvJCmwBvqHerKq0S
- ot1SfnuEfrn/RKwhqcjt/blFji1tt6qzO/EVq85PiZsU4EVuC8Q41ZdgEHS5bghFNFKgfwejMuv
- xzps1XTpBIqQ1g/AhQcMocIfvdXLwwcrhy7CPKaTroLgODip+nWUwcR+8tWMXWAu4+pJrBchPmA
- ty68O520uc7u+WiLR/Q7i98qYAao0EpOQ8mTVgJ1DZnYeUz/U53kqLHtFGRsRg68nmPWfIXMF00
- t0IQILgQ0P/et1eFlQYn5BhcGWxD1RHGWVRVMwupsgiO0vPJ305vIkx9QTqfX3cSuv9dSFY7Zcb
- Y6pSAwrKhbITvsDhU+sGCiEOlircxP7CGnuhryVBiUF5ZCkCl8GDfJz9LUzjS7WkgcZmwwQ4buI
- yteioPx2p5yWbuw==
+ bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLFHK2BLJuqNWmCFWPNLyv7UKfw9T0StEbgd
+ KmkJbbNgaGJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxQAKCRD6PaqMvJYe
+ 9dQAD/9CA4jnWbp0KKlbVJhWNpxRqQ5tzYspmBbSaq4NvzRyV3vNoXRtw6Pi+ZsEH4yqTjXu+ta
+ 7QWk/co7onUZRheD3hCeDdavC1I7oIZJdVfJDGNa980OlbKrsyQQMuhTvfY0Y77yJ/GSiM5KQdq
+ AEc4OzqC8XQTZtddsvyAis+5uUOg6P66h8hGBq7IWSXYgOMqYSTCNZWHv12/M0Odv+oc3YtYXOS
+ PRQvmpCkYDO2n3oIkYn6WxdKXXdllsG4jUr+2etMvcac+LyTVpq3zOnJs4G+XqfAG5FmsXjTX4g
+ 0VqrOi2tOs3QfUicGWaOsFT3x1XBo9g3HrgsWW2nRIer9xBOUC7skfmn0DVDbZndUJQdJSP3FIa
+ 8Jk9DvL9q0Dv+Cryno66U7Y4xCvwt0VYOgoeFuzsmZGFyMSro8IpOJvKYnIjXr7U5WPFfv8z0xq
+ uY+IhyN+6VHjf3FufI5mznCrzvg9l+dNGvls5Ej7xm9Wf83bZiYK98VgFBMiWRD8kas4gWkoMKR
+ bPr/GsFS1lnyvHGgxRuAGrdCLMaJmYiV4Tm1szkySMpyNmSPPHOQPbbT4dyDAb8JTgvAsibpQt2
+ vYdAOmgknPnzNBJ4r4q70I6T/4teOKe5XN+LyWqw7zq6txXRuqTfBu38J3DE4TMsZYpfs5latWc
+ bHHdeR4N4H0hAdQ==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_085029_740618_B5DA6FED 
-X-CRM114-Status: GOOD (  16.75  )
+X-CRM114-CacheID: sfid-20261217_085026_405707_FC781431 
+X-CRM114-Status: GOOD (  12.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,155 +104,70 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The OLDI driver does quite a bit of manual OF node reference handling,
-with all the related error handling gymnastics.
+devm_drm_of_get_bridge() is deprecated in favor of
+of_drm_get_bridge_by_endpoint().
 
-Use __free(device_node) for the node references, and
-for_each_available_child_of_node_scoped() for the child loop.
-
-The initial assignment lines do become much uglier to my eye, but I
-think it still pays off.
+Use of_drm_get_bridge_by_endpoint() and store the next bridge in the
+bridge->next_bridge field instead of OLDI's own tidss_oldi->next_bridge.
+The DRM core puts the bridge->next_bridge reference automatically at
+remove time.
 
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 73 +++++++++++++-------------------------
- 1 file changed, 25 insertions(+), 48 deletions(-)
+ drivers/gpu/drm/tidss/tidss_oldi.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index f5af745d5de8..9345a10c13d6 100644
+index 2952774f30ba..f5af745d5de8 100644
 --- a/drivers/gpu/drm/tidss/tidss_oldi.c
 +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -356,8 +356,6 @@ static const struct drm_bridge_funcs tidss_oldi_bridge_funcs = {
+@@ -25,7 +25,6 @@ struct tidss_oldi {
+ 	struct device		*dev;
  
- static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- {
--	struct device_node *companion;
--	struct device_node *port0, *port1;
- 	u32 companion_reg;
- 	bool secondary_oldi = false;
- 	int pixel_order;
-@@ -366,7 +364,8 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 	 * Find if the OLDI is paired with another OLDI for combined OLDI
- 	 * operation (dual-link or clone).
- 	 */
--	companion = of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
-+	struct device_node *companion __free(device_node) =
-+		of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
- 	if (!companion)
- 		/*
- 		 * The OLDI TX does not have a companion, nor is it a
-@@ -374,16 +373,12 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 		 */
- 		return OLDI_MODE_SINGLE_LINK;
+ 	struct drm_bridge	bridge;
+-	struct drm_bridge	*next_bridge;
  
--	if (of_property_read_u32(companion, "reg", &companion_reg)) {
--		of_node_put(companion);
-+	if (of_property_read_u32(companion, "reg", &companion_reg))
- 		return OLDI_MODE_UNSUPPORTED;
--	}
- 
--	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1)) {
-+	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1))
- 		/* Invalid companion OLDI reg value. */
--		of_node_put(companion);
- 		return OLDI_MODE_UNSUPPORTED;
--	}
- 
- 	*companion_instance = (int)companion_reg;
- 
-@@ -396,12 +391,11 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 	 * OLDI TX ports are connected to. If they are marked as expecting
- 	 * even pixels and odd pixels, then we need to enable dual-link.
- 	 */
--	port0 = of_graph_get_port_by_id(oldi_tx, 1);
--	port1 = of_graph_get_port_by_id(companion, 1);
-+	struct device_node *port0 __free(device_node) =
-+		of_graph_get_port_by_id(oldi_tx, 1);
-+	struct device_node *port1 __free(device_node) =
-+		of_graph_get_port_by_id(companion, 1);
- 	pixel_order = drm_of_lvds_get_dual_link_pixel_order(port0, port1);
--	of_node_put(port0);
--	of_node_put(port1);
--	of_node_put(companion);
- 
- 	switch (pixel_order) {
- 	case -EINVAL:
-@@ -437,26 +431,17 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 
- static int get_parent_dss_vp(struct device_node *oldi_tx, u32 *parent_vp)
- {
--	struct device_node *ep, *dss_port;
--	int ret;
-+	struct device_node *ep __free(device_node) =
-+		of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
-+	if (!ep)
-+		return -ENODEV;
- 
--	ep = of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
--	if (ep) {
--		dss_port = of_graph_get_remote_port(ep);
--		if (!dss_port) {
--			ret = -ENODEV;
--			goto err_return_ep_port;
--		}
--
--		ret = of_property_read_u32(dss_port, "reg", parent_vp);
--
--		of_node_put(dss_port);
--err_return_ep_port:
--		of_node_put(ep);
--		return ret;
--	}
-+	struct device_node *dss_port __free(device_node) =
-+		of_graph_get_remote_port(ep);
-+	if (!dss_port)
-+		return -ENODEV;
- 
--	return -ENODEV;
-+	return of_property_read_u32(dss_port, "reg", parent_vp);
- }
- 
- void tidss_oldi_deinit(struct tidss_device *tidss)
-@@ -615,31 +600,23 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 
- int tidss_oldi_init(struct tidss_device *tidss)
- {
--	struct device_node *child;
--	struct device_node *oldi_parent;
--	int ret = 0;
-+	int ret;
- 
- 	tidss->num_oldis = 0;
- 
--	oldi_parent = of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
-+	struct device_node *oldi_parent __free(device_node) =
-+		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
- 	if (!oldi_parent)
- 		/* Return gracefully */
- 		return 0;
- 
--	for_each_available_child_of_node(oldi_parent, child) {
-+	for_each_available_child_of_node_scoped(oldi_parent, child) {
- 		ret = tidss_oldi_init_one(tidss, child);
--		if (ret)
--			goto err_put_node;
-+		if (ret) {
-+			tidss_oldi_deinit(tidss);
-+			return ret;
-+		}
+ 	enum tidss_oldi_link_type link_type;
+ 	const struct oldi_bus_format *bus_format;
+@@ -71,7 +70,7 @@ static int tidss_oldi_bridge_attach(struct drm_bridge *bridge,
+ 		return -EINVAL;
  	}
  
--	of_node_put(child);
--	of_node_put(oldi_parent);
--
- 	return 0;
--
--err_put_node:
--	of_node_put(child);
--	of_node_put(oldi_parent);
--	tidss_oldi_deinit(tidss);
--	return ret;
+-	return drm_bridge_attach(encoder, oldi->next_bridge, bridge, flags);
++	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
  }
+ 
+ static int
+@@ -544,8 +543,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 	 * let's continue getting the OLDI sinks ahead and other OLDI
+ 	 * properties.
+ 	 */
+-	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
+-					OLDI_OUTPUT_PORT, 0);
++	bridge = of_drm_get_bridge_by_endpoint(oldi_tx, OLDI_OUTPUT_PORT, 0);
+ 	if (IS_ERR(bridge)) {
+ 		/*
+ 		 * Either there was no OLDI sink in the devicetree, or
+@@ -563,16 +561,16 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 	oldi = devm_drm_bridge_alloc(tidss->dev, struct tidss_oldi, bridge,
+ 				     &tidss_oldi_bridge_funcs);
+ 	if (IS_ERR(oldi)) {
+-		ret = PTR_ERR(oldi);
+-		return ret;
++		drm_bridge_put(bridge);
++		return PTR_ERR(oldi);
+ 	}
+ 
++	oldi->bridge.next_bridge = bridge;
+ 	oldi->parent_vp = parent_vp;
+ 	oldi->oldi_instance = oldi_instance;
+ 	oldi->companion_instance = companion_instance;
+ 	oldi->link_type = link_type;
+ 	oldi->dev = tidss->dev;
+-	oldi->next_bridge = bridge;
+ 
+ 	/*
+ 	 * Only the primary OLDI needs to reference the io-ctrl system
 
 -- 
 2.53.0
