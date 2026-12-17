@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D8C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C60606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c4hCJ9W3;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=bjQ9MbgD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xWmfE4Q+;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wOeoe/6e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rPkF6AQA4PvZambJo/WLHhyzt+igFf3utxlSExFB14I=; b=c4hCJ9W3jzbFf0
-	v8E4wiwXNskzWQW44CdExi4g93vUekvg+4S9o8zvTP8KiH3hMm9WEMviO1WAT7YWpGd4QhXKoFngx
-	/kacYB/x5RAKozZJgOA8JCcKvHYwX4O0HpHiCXJneb6jwvTsvfNOuWTZdZg5dLhGo5JQsHUc4ddYg
-	77jrDbRbdpXWDnx11bhgz6MzrvhzT67L95zj/ctNbHo1sUzO4Gw+olBPqIlroXbB7Ka562JE8XESm
-	U6H9aNDcPIbMMsEYlz7KUzi9JyDNiDOif3ya9LGNH7ZucYCs4itFkvWcwOXRQTLown6ENrmvRZ4ng
-	M6PYUiC3OGZGcePTsPVQ==;
+	List-Owner; bh=EpRdVBHc1hNbe+5ef4JExFs2uEIzU7TsBpg0ZyzoxB0=; b=xWmfE4Q+pWg82t
+	vuLW4YGhUC3vJVuSSitV+6f5xdcRCIephjF6iNSXYiiPyEbiw8fqF0iJVq+LYL3B++u3OnIN6jRS6
+	Km0jD8jinme9T1WulFWACtTIpFcNiaEyFqi7MmnPR1UxekXBZ82TV/74uShnsavJeey7kCt0tKFfP
+	lUr/HO6UoGi4ZACi/Odnk93HsamWaio8G2FHsU5oyk2FKHu8upbgv13ivcEBa0LG2b0g1peazsG4D
+	zmaSjjMiT6bXQCwq8mbngGkaxGyyVECz+5bjY/RHtCpKShGheSUoWRbHQQh4RmgiOFRfIHvtikN55
+	4LCV20quNhiwKeQfTXyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Cd-0000000GJGL-1ap6;
-	Thu, 17 Dec 2026 09:55:15 +0000
+	id 1xe8DE-0000000GJch-1jfb;
+	Thu, 17 Dec 2026 09:55:50 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8BC-0000000GIEu-3UiN;
-	Thu, 17 Dec 2026 09:53:44 +0000
+	id 1xe8BM-0000000GILc-2eZT;
+	Thu, 17 Dec 2026 09:53:54 +0000
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 73DC31AAD;
-	Thu, 17 Dec 2026 10:50:48 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 278FD269;
+	Thu, 17 Dec 2026 10:51:00 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501049;
-	bh=Cq91f74JL1MMy8Z6NQ7YJ+ZKJhJ0IlkiOYjtFQFMHNI=;
+	s=mail; t=1797501061;
+	bh=c4r2CfwasX1D8fiPjhgi90HrA0OSWvn2o1xBfYqa3AQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=bjQ9MbgDaNoJX7N+ckmq+3TGNVYZp9vx1RXtGilGRyzeWlTeIBGxoY3k4UnWZ2Whm
-	 GLq9mkhgcv8Hs6SOUmW0us9TmxPpa2ZlTkkKYS6Qu2VCgLei+rb7O+aea6sRgPFpPs
-	 oFagrCAPftV+LsF9Zn/8YbpPdiyZ5RnmdJoxYXqM=
+	b=wOeoe/6enSbfa0Qe6PAB4m4QcQzA3CZNpFlgO5SY8O82lmnRl4UD4Z4UIi6LUIMQh
+	 17I+xqsrYKWgQUn9YPuEnYdP67UUWraHr/7fC3Uwc24voTPmc1RU0mH/IuGLUc7bdS
+	 4xJZ1UgTAqQmjOgKeEM/ieObqnWZoB3iXOOvZp3I=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:19 +0100
-Subject: [PATCH v3 06/24] media: v4l2-ioctl: Introduce VIDIOC_BIND_CONTEXT
+Date: Thu, 17 Dec 2026 10:53:28 +0100
+Subject: [PATCH v3 15/24] media: v4l2_subdev: Introduce default context
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-6-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-15-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -73,26 +73,26 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8487;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5691;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=Cq91f74JL1MMy8Z6NQ7YJ+ZKJhJ0IlkiOYjtFQFMHNI=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EXUr5TdohuZgznqMZ6iknIbMP7Uhzrlga8P
- evVjJ7M4kqJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFwAKCRByNAaPFqFW
- PJVDEACl0XLWrV3DRUvYOgdknRDgYhDDNknIW/xKMFyNtOsqU+ebcjzm184bxOQ3pYVRkksM4p2
- I2fYBxO5gEYFs08NbSZQwIz9w7Bvix7XZWQEiSU+UJ/IjGZWXqb2QjBZhNIYIZ+LqTzoGGVIwZq
- 0Y/TQAkr2eLLpWDyds1n9MKp1kgDof2iqnQ5vuSyj32HPPipeVF3XOvyKZ8JlgSQsciMZ0dTZLu
- 4XiyEYOjuhEbxtGW1EUnlSyPhVx5OX9Ms+E08/RHwg5/vM5Ep6RCa5ioW74rvg+GIdM5u5q362O
- Kox15KoDoGiTB4uF69qiUduf53TiJ5517dhpe+7edEjz0UkRE3tVqVGp/ttXI17Aa2lx2BSrHQZ
- jpxLFl8G+3LizATb8RE+SAfcwSIC5TCekIPUFpZKU0gc0hj/GDfEWFvmIBNwuQE5aPk/I8RxNe4
- KRJOcJtKpccoorkuotxtLMIiz1nhE/crHWK/VoICXQZlw0RNZBbACsU/RUBZdUE/v4gUl/LW7XD
- WuEbLSuyUomZ/ZvlWF6kQLY8ojKSqUh++UC7Yzm6N2Sbufl4im4aWttLxNYcKWq/QS4pzzxBDzl
- 4iKftLdlRu2Nck++2xqJCfCVHkbWsGTkLzL6lG9APerf2qJbu4GBE0e4a32xyJSRxBbskt4SBYE
- qUbmRfeznabbveg==
+ bh=c4r2CfwasX1D8fiPjhgi90HrA0OSWvn2o1xBfYqa3AQ=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EY/vNFthwjV5AEJtWEs3EhSXaXlO3TCIaTl
+ /PdwlLM4yGJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
+ POdlD/9KFdT1tqWNWKlEHbIGj0Q8HhFc5L8TAJW03F/Wnyg8XVwSECU7YXVFRnG2Vo0SNcv4Z33
+ nnK/5rWV7VB3fogzu886OVf6yc9YLaS2g6iKkL0hpvS3ac4Doyjx8pGq2aqg1fxu6c0eh/LaA0j
+ BjDPdMMa/09qjz6alQkJhxCKipFHNskAm9KxGEZRgwVQ+68yP+FPJtHLVF6CSf/QNBmDQLt0xgF
+ Gd9hfAkteNCLY60fYIH+yNLitB/Og7rmqu1+8isLUYRl7jtH2a5djALL4GRNUG6BvI9AcUYg8WN
+ tx09eN8tkyggLLRPQKgtq9IuexXjBtn3GC5OjdEzfdyi/nhCGcZahSoyFjxz8f8WRppBbEslg+K
+ IVu8sKvdREz4E+63VyLBm33449+teTyYfGhY4ifLvCu3ZJKLqbFRBVV6AcMLylSvL8UOQYxRecI
+ ZfIgzr/S/u3cxCTrvvFvBM82wzuwhbYlQvE2ZyYTebYx9s+wK5IPG0GNzgDld0JBaOysmtXUUYJ
+ pxmWQsjogAYRD9i4U6DM/4VeKLHkkPollLE2ootHfl6eMSIwRR6bCRObFH8O5YK4DGBnKnfyICm
+ pkVVDm5KkSjJYfVNQ/d/nVRrm0+iSyUPx8o2H01y3RU8x5OdFzq4njBuQbppPFvkvZ8ZIe+HJLH
+ O8vFHpV+WCbmibA==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_015343_221104_63C5E12C 
-X-CRM114-Status: GOOD (  24.34  )
+X-CRM114-CacheID: sfid-20261217_015353_031331_203640C9 
+X-CRM114-Status: GOOD (  18.81  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,237 +112,170 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce a new ioctl in V4L2 to allocate a video device context and
-associate it with a media device context.
+Introduce a default context for v4l2 subdvice.
 
-The ioctl is valid only if support for MEDIA_CONTROLLER is compiled in
-as it calls into the entity ops to let driver allocate a new context and
-binds the newly created context with the media context associated
-with the file descriptor provided by userspace as the new ioctl
-argument.
+Drivers ported to use multi-context support that used to work with a
+non-context aware userspace (which doesn't call VIDIOC_SUBDEV_BIND_CONTEXT)
+shall continue to work even if they are context aware.
 
-The newly allocated video context is then stored in the v4l2-fh that
-represent the open file handle on which the ioctl has been called.
+Provide a default context in the v4l2 subdev and bind it to the media
+device default context when the subdevice is fully registered by
+providing a v4l2_subdev_registered() function.
+
+Release the context when the subdevice gets unregistered by the core,
+providing a v4l2_subdev_unregistered() helper.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-dev.c   | 10 +++++
- drivers/media/v4l2-core/v4l2-fh.c    |  1 +
- drivers/media/v4l2-core/v4l2-ioctl.c | 71 ++++++++++++++++++++++++++++++++++++
- include/media/v4l2-ioctl.h           |  7 ++++
- include/uapi/linux/videodev2.h       | 11 ++++++
- 5 files changed, 100 insertions(+)
+ drivers/media/v4l2-core/v4l2-device.c | 11 +++-----
+ drivers/media/v4l2-core/v4l2-subdev.c | 50 +++++++++++++++++++++++++++++++++++
+ include/media/v4l2-subdev.h           | 29 ++++++++++++++++++++
+ 3 files changed, 83 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
-index f7e34ae6af87..ff5373ccb003 100644
---- a/drivers/media/v4l2-core/v4l2-dev.c
-+++ b/drivers/media/v4l2-core/v4l2-dev.c
-@@ -615,6 +615,10 @@ static void determine_valid_ioctls(struct video_device *vdev)
- 		__set_bit(_IOC_NR(VIDIOC_ENUM_FREQ_BANDS), valid_ioctls);
- 
- 	if (is_vid) {
-+#ifdef CONFIG_MEDIA_CONTROLLER
-+		__set_bit(_IOC_NR(VIDIOC_BIND_CONTEXT), valid_ioctls);
-+#endif
-+
- 		/* video specific ioctls */
- 		if ((is_rx && (ops->vidioc_enum_fmt_vid_cap ||
- 			       ops->vidioc_enum_fmt_vid_overlay)) ||
-@@ -670,12 +674,18 @@ static void determine_valid_ioctls(struct video_device *vdev)
- 		SET_VALID_IOCTL(ops, VIDIOC_G_FMT, vidioc_g_fmt_meta_cap);
- 		SET_VALID_IOCTL(ops, VIDIOC_S_FMT, vidioc_s_fmt_meta_cap);
- 		SET_VALID_IOCTL(ops, VIDIOC_TRY_FMT, vidioc_try_fmt_meta_cap);
-+#ifdef CONFIG_MEDIA_CONTROLLER
-+		__set_bit(_IOC_NR(VIDIOC_BIND_CONTEXT), valid_ioctls);
-+#endif
- 	} else if (is_meta && is_tx) {
- 		/* metadata output specific ioctls */
- 		SET_VALID_IOCTL(ops, VIDIOC_ENUM_FMT, vidioc_enum_fmt_meta_out);
- 		SET_VALID_IOCTL(ops, VIDIOC_G_FMT, vidioc_g_fmt_meta_out);
- 		SET_VALID_IOCTL(ops, VIDIOC_S_FMT, vidioc_s_fmt_meta_out);
- 		SET_VALID_IOCTL(ops, VIDIOC_TRY_FMT, vidioc_try_fmt_meta_out);
-+#ifdef CONFIG_MEDIA_CONTROLLER
-+		__set_bit(_IOC_NR(VIDIOC_BIND_CONTEXT), valid_ioctls);
-+#endif
+diff --git a/drivers/media/v4l2-core/v4l2-device.c b/drivers/media/v4l2-core/v4l2-device.c
+index 67e3073de132..c22f01f04760 100644
+--- a/drivers/media/v4l2-core/v4l2-device.c
++++ b/drivers/media/v4l2-core/v4l2-device.c
+@@ -146,11 +146,9 @@ int __v4l2_device_register_subdev(struct v4l2_device *v4l2_dev,
  	}
- 	if (is_vbi) {
- 		/* vbi specific ioctls */
-diff --git a/drivers/media/v4l2-core/v4l2-fh.c b/drivers/media/v4l2-core/v4l2-fh.c
-index b184bed8aca9..f08ae00e1af0 100644
---- a/drivers/media/v4l2-core/v4l2-fh.c
-+++ b/drivers/media/v4l2-core/v4l2-fh.c
-@@ -96,6 +96,7 @@ int v4l2_fh_release(struct file *filp)
- 	struct v4l2_fh *fh = file_to_v4l2_fh(filp);
+ #endif
  
- 	if (fh) {
-+		video_device_context_put(fh->context);
- 		v4l2_fh_del(fh, filp);
- 		v4l2_fh_exit(fh);
- 		kfree(fh);
-diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
-index f78b0112f9dd..7cda2e1d8c38 100644
---- a/drivers/media/v4l2-core/v4l2-ioctl.c
-+++ b/drivers/media/v4l2-core/v4l2-ioctl.c
-@@ -9,6 +9,7 @@
-  */
+-	if (sd->internal_ops && sd->internal_ops->registered) {
+-		err = sd->internal_ops->registered(sd);
+-		if (err)
+-			goto error_unregister;
+-	}
++	err = v4l2_subdev_registered(sd);
++	if (err)
++		goto error_unregister;
  
- #include <linux/compat.h>
-+#include <linux/file.h>
- #include <linux/mm.h>
- #include <linux/module.h>
- #include <linux/slab.h>
-@@ -350,6 +351,13 @@ static void v4l_print_format(const void *arg, bool write_only)
- 	}
- }
+ 	sd->owner = module;
  
-+static void v4l_print_context(const void *arg, bool write_only)
+@@ -274,8 +272,7 @@ void v4l2_device_unregister_subdev(struct v4l2_subdev *sd)
+ 	list_del(&sd->list);
+ 	spin_unlock(&v4l2_dev->lock);
+ 
+-	if (sd->internal_ops && sd->internal_ops->unregistered)
+-		sd->internal_ops->unregistered(sd);
++	v4l2_subdev_unregistered(sd);
+ 	sd->v4l2_dev = NULL;
+ 
+ #if defined(CONFIG_MEDIA_CONTROLLER)
+diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
+index a8733566ab81..971606c3f468 100644
+--- a/drivers/media/v4l2-core/v4l2-subdev.c
++++ b/drivers/media/v4l2-core/v4l2-subdev.c
+@@ -1359,6 +1359,56 @@ const struct v4l2_file_operations v4l2_subdev_fops = {
+ 	.poll = subdev_poll,
+ };
+ 
++#ifdef CONFIG_MEDIA_CONTROLLER
++static int v4l2_subdev_register_default_context(struct v4l2_subdev *sd)
 +{
-+	const struct v4l2_context *c = arg;
-+
-+	pr_cont("context=%u\n", c->context_fd);
-+}
-+
- static void v4l_print_framebuffer(const void *arg, bool write_only)
- {
- 	const struct v4l2_framebuffer *p = arg;
-@@ -2156,6 +2164,68 @@ static int v4l_overlay(const struct v4l2_ioctl_ops *ops, struct file *file,
- 	return ops->vidioc_overlay(file, NULL, *(unsigned int *)arg);
- }
- 
-+static int v4l_bind_context(const struct v4l2_ioctl_ops *ops,
-+			    struct file *file, void *arg)
-+{
-+	struct video_device *vdev = video_devdata(file);
-+	struct v4l2_fh *vfh = file_to_v4l2_fh(file);
 +	struct media_device_context *mdev_context;
-+	struct v4l2_context *c = arg;
++
++	/* If the driver does not support contexts, return here. */
++	if (!sd->entity.ops || !sd->entity.ops->alloc_context ||
++	    !sd->entity.ops->destroy_context)
++		return 0;
++
++	mdev_context = sd->entity.graph_obj.mdev->default_context;
++	return subdev_do_bind_context(sd, &sd->default_context, mdev_context);
++}
++#endif /* CONFIG_MEDIA_CONTROLLER */
++
++int v4l2_subdev_registered(struct v4l2_subdev *sd)
++{
 +	int ret;
 +
-+	if (!vdev->entity.ops || !vdev->entity.ops->alloc_context ||
-+	    !vdev->entity.ops->destroy_context)
-+		return -ENOTTY;
-+
-+	mdev_context = media_device_context_get_from_fd(c->context_fd);
-+	if (!mdev_context)
-+		return -EINVAL;
-+
-+	/* Let the driver allocate the per-file handle context. */
-+	ret = vdev->entity.ops->alloc_context(&vdev->entity,
-+					      (struct media_entity_context **)
-+					      &vfh->context);
++#ifdef CONFIG_MEDIA_CONTROLLER
++	ret = v4l2_subdev_register_default_context(sd);
 +	if (ret)
-+		goto err_put_mdev_context;
++		return ret;
++#endif /* CONFIG_MEDIA_CONTROLLER */
 +
-+	/*
-+	 * Bind the newly created video device context to the media device
-+	 * context identified by the file descriptor.
-+	 */
-+	ret = media_device_bind_context(mdev_context,
-+					(struct media_entity_context *)
-+					vfh->context);
-+	if (ret)
-+		goto err_put_context;
-+
-+	if (vdev->entity.ops->bound) {
-+		ret = vdev->entity.ops->bound(mdev_context,
-+					      (struct media_entity_context *)
-+					      vfh->context);
++	if (sd->internal_ops && sd->internal_ops->registered) {
++		ret = sd->internal_ops->registered(sd);
 +		if (ret)
-+			goto err_unbind_context;
++			goto err_registered;
 +	}
-+
-+	/*
-+	 * media_device_bind_context() increases the refcount of the media
-+	 * context, so we need to put it here to compensate the above call
-+	 * to media_device_context_get_from_fd() which does increase the
-+	 * refcount too.
-+	 */
-+	media_device_context_put(mdev_context);
 +
 +	return 0;
 +
-+err_unbind_context:
-+	media_device_unbind_context((struct media_entity_context *)vfh->context);
-+err_put_context:
-+	video_device_context_put(vfh->context);
-+err_put_mdev_context:
-+	media_device_context_put(mdev_context);
-+
++err_registered:
++	if (sd->default_context)
++		v4l2_subdev_context_put(sd->default_context);
 +	return ret;
 +}
++EXPORT_SYMBOL_GPL(v4l2_subdev_registered);
 +
- static int v4l_reqbufs(const struct v4l2_ioctl_ops *ops, struct file *file,
- 		       void *arg)
- {
-@@ -3001,6 +3071,7 @@ static const struct v4l2_ioctl_info v4l2_ioctls[] = {
- 	IOCTL_INFO(VIDIOC_DBG_G_CHIP_INFO, v4l_dbg_g_chip_info, v4l_print_dbg_chip_info, INFO_FL_CLEAR(v4l2_dbg_chip_info, match)),
- 	IOCTL_INFO(VIDIOC_QUERY_EXT_CTRL, v4l_query_ext_ctrl, v4l_print_query_ext_ctrl, INFO_FL_CTRL | INFO_FL_CLEAR(v4l2_query_ext_ctrl, id)),
- 	IOCTL_INFO(VIDIOC_REMOVE_BUFS, v4l_remove_bufs, v4l_print_remove_buffers, INFO_FL_PRIO | INFO_FL_QUEUE | INFO_FL_CLEAR(v4l2_remove_buffers, type)),
-+	IOCTL_INFO(VIDIOC_BIND_CONTEXT, v4l_bind_context, v4l_print_context, 0),
++void v4l2_subdev_unregistered(struct v4l2_subdev *sd)
++{
++	if (sd->default_context)
++		v4l2_subdev_context_put(sd->default_context);
++
++	if (sd->internal_ops && sd->internal_ops->unregistered)
++		sd->internal_ops->unregistered(sd);
++}
++EXPORT_SYMBOL_GPL(v4l2_subdev_unregistered);
++
+ #ifdef CONFIG_MEDIA_CONTROLLER
+ 
+ int v4l2_subdev_get_fwnode_pad_1_to_1(struct media_entity *entity,
+diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
+index b82d01f4f64e..624c09cfaaba 100644
+--- a/include/media/v4l2-subdev.h
++++ b/include/media/v4l2-subdev.h
+@@ -1130,6 +1130,10 @@ struct v4l2_subdev_platform_data {
+  * @active_state: Active state for the subdev (NULL for subdevs tracking the
+  *		  state internally). Initialized by calling
+  *		  v4l2_subdev_init_finalize().
++ * @default_context: Default context for the subdev, allows to operate
++ *		     context-aware drivers with a context-unaware userspace.
++ *		     It is initialized when the subdev is registered in
++ *		     v4l2_subdev_registered().
+  * @enabled_pads: Bitmask of enabled pads used by v4l2_subdev_enable_streams()
+  *		  and v4l2_subdev_disable_streams() helper functions for
+  *		  fallback cases.
+@@ -1182,6 +1186,7 @@ struct v4l2_subdev {
+ 	 * doesn't support it.
+ 	 */
+ 	struct v4l2_subdev_state *active_state;
++	struct v4l2_subdev_context *default_context;
+ 	u64 enabled_pads;
+ 	bool s_stream_enabled;
  };
- #define V4L2_IOCTLS ARRAY_SIZE(v4l2_ioctls)
+@@ -1287,6 +1292,30 @@ static inline void *v4l2_get_subdev_hostdata(const struct v4l2_subdev *sd)
+ 	return sd->host_priv;
+ }
  
-diff --git a/include/media/v4l2-ioctl.h b/include/media/v4l2-ioctl.h
-index a13dca7c609f..d789e88861af 100644
---- a/include/media/v4l2-ioctl.h
-+++ b/include/media/v4l2-ioctl.h
-@@ -18,6 +18,7 @@
- #include <linux/videodev2.h>
- 
- struct v4l2_fh;
-+struct video_device_context;
++/**
++ * v4l2_subdev_registered - Subdevice registered notification
++ *
++ * @sd: The subdevice that has been registered
++ *
++ * Notify that a subdevice has been registered by the core. This function wraps
++ * a call to sd->internal_ops->registered (if available) and instantiates the
++ * default v4l2 subdevice context.
++ *
++ * Returns 0 on success, a negative error code otherwise.
++ */
++int v4l2_subdev_registered(struct v4l2_subdev *sd);
++
++/**
++ * v4l2_subdev_unregistered - Subdevice unregistered notification
++ *
++ * @sd: The subdevice that has been unregistered
++ *
++ * Notify that a subdevice has been unregistered by the core. This function
++ * wraps a call to sd->internal_ops->unregistered (if available) and deletes
++ * the default v4l2 subdevice context.
++ */
++void v4l2_subdev_unregistered(struct v4l2_subdev *sd);
++
+ #ifdef CONFIG_MEDIA_CONTROLLER
  
  /**
-  * struct v4l2_ioctl_ops - describe operations for each V4L2 ioctl
-@@ -149,6 +150,8 @@ struct v4l2_fh;
-  *	:ref:`VIDIOC_TRY_FMT <vidioc_g_fmt>` ioctl logic for metadata capture
-  * @vidioc_try_fmt_meta_out: pointer to the function that implements
-  *	:ref:`VIDIOC_TRY_FMT <vidioc_g_fmt>` ioctl logic for metadata output
-+ * @vidioc_bind_context: pointer to the function that implements
-+ * 	:ref:`VIDIOC_BIND_CONTEXT <vidioc_bind_context>` ioctl
-  * @vidioc_reqbufs: pointer to the function that implements
-  *	:ref:`VIDIOC_REQBUFS <vidioc_reqbufs>` ioctl
-  * @vidioc_querybuf: pointer to the function that implements
-@@ -402,6 +405,10 @@ struct v4l2_ioctl_ops {
- 	int (*vidioc_try_fmt_meta_out)(struct file *file, void *priv,
- 				       struct v4l2_format *f);
- 
-+	/* Context handlers */
-+	int (*vidioc_bind_context)(struct file *file, void *fh,
-+				   struct video_device_context *c);
-+
- 	/* Buffer handlers */
- 	int (*vidioc_reqbufs)(struct file *file, void *priv,
- 			      struct v4l2_requestbuffers *b);
-diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index f98977138d9c..66d2109d59b3 100644
---- a/include/uapi/linux/videodev2.h
-+++ b/include/uapi/linux/videodev2.h
-@@ -1068,6 +1068,14 @@ struct v4l2_jpegcompression {
- 					* always use APP0 */
- };
- 
-+/*
-+ *     V I D E O   D E V I C E   C O N T E X T
-+ */
-+
-+struct v4l2_context {
-+	__u32 context_fd;
-+};
-+
- /*
-  *	M E M O R Y - M A P P I N G   B U F F E R S
-  */
-@@ -2831,6 +2839,9 @@ struct v4l2_remove_buffers {
- #define VIDIOC_REMOVE_BUFS	_IOWR('V', 104, struct v4l2_remove_buffers)
- 
- 
-+/* Context handling */
-+#define VIDIOC_BIND_CONTEXT	_IOW('V', 105, struct v4l2_context)
-+
- /* Reminder: when adding new ioctls please add support for them to
-    drivers/media/v4l2-core/v4l2-compat-ioctl32.c as well! */
- 
 
 -- 
 2.56.1
