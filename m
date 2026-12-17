@@ -2,77 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24652606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5004E606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hSys5Eb5;
-	dkim=pass (2048-bit key) header.d=rondom.de header.i=@rondom.de header.a=rsa-sha256 header.s=dkim header.b=cbCB2hlR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QuinSTYJ;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=dD+U8wQw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3TWhUFvmCAivhqDBERKCtFj+UdPs3r+x6z2QPswSBbQ=; b=hSys5Eb5xTAVBe
-	2Xh29qmDBReCBlJByMCY/hwwG6rFf1miomOgblcPUB6aN0GWB4bdhkFCG29hO/aaThm7ev+blcaY6
-	2am5rOGwcdk6pWMKp00ew2ewtlneoWkdoMBhP6oiDm/dht3zutJZRs4Y2+us+QPayu7TZ/hvQPn57
-	oePu3zXke4jMN0ocK+EJFuWB+2x82IcNKf8ZFi2MaNLO5TSQDC4l5y+wrcHv22oj+jcqSzhI0E4Tl
-	df0SrQouG3KhZoLXfKdsWNwL1j0X+shFCkMep6V2bqGk/DFNUDwiLLJv0R92yVrgrknsCEV+12lI2
-	gCg1PoofcAupnEcvPkDw==;
+	List-Owner; bh=Gyzeo1uGL1rouBL5M+7ZvpcYor60dGyV3JLLDPsTZZM=; b=QuinSTYJnRkuOx
+	6O18h/CvapPHfkA9CLZBo5y53lnkJngEuzDn2+4PUvQCtNTD4zSAHt+XjDV/yZRM8EGP2bIYGlKA3
+	4SkhhzwZwGzdy10eRrptNJhS0VVgecL9L1KuInNL6NnbqLm6jWB/TxHvg0nq7Hw5tXXlX4CHZD01A
+	ZoC0BPbsPXlCXOwA4vAnPlQpnkgYvVLWaMBeSXgEv33KAczJo5iBantgZzF3XSlldK0lC8fVLbGPj
+	4MYEYt4X8/nPkqr/mONG/kVCYuar5ba9RTHDm659Ygfp21vYGlbl+5zzHr47dqYrPeNL71RYryUST
+	85c0myc04U3Z4yOTiqRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJA5-00000000RSL-42UI;
-	Thu, 17 Dec 2026 21:37:17 +0000
-Received: from non.nonmodosedetiam.net ([49.12.200.44])
+	id 1xeJES-00000000RcA-1YUo;
+	Thu, 17 Dec 2026 21:41:48 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJA3-00000000RRz-2fTE
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 21:37:17 +0000
-Message-ID: <02ae1a4c-5414-40d1-a134-50c2a30782e6@rondom.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rondom.de; s=dkim;
-	t=1797543429;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3TWhUFvmCAivhqDBERKCtFj+UdPs3r+x6z2QPswSBbQ=;
-	b=cbCB2hlRcM+xPr2w+PVcNk+yzvUiqX0WfHE0PCvexS1uvbTFitzMP6xe0v3Gdc2GvhJ3mT
-	/bCDjeaqjU2/pbhYEAvmHku+bvdi4yk8zeyAjqU7Raznw6Q9HOz91+Hsq0pBordairisoW
-	EdH/u9lovxOU7a+iGNlGkXIdRP31b2tl5HY5QcTetN/2JEs8ZXLZhd4sGiCwL3+Ykp+b9J
-	HNMc+eSDdB/pSq11Q5Lp+leJk/UnUZkui6K5FtOL19xzQU8N/kMOnsubGlVhLwkY62ioW1
-	f3CJaNJvQjgKTcakUblAnK6eD77Ju1O0W2ceA8aobDk07PsnLLiG/xPXKDuZ9w==
-Authentication-Results: non.nonmodosedetiam.net;
-	auth=pass smtp.mailfrom=rondom@rondom.de
-Date: Thu, 17 Dec 2026 22:37:03 +0100
+	id 1xeJEO-00000000Ra3-3z5H;
+	Thu, 17 Dec 2026 21:41:46 +0000
+Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 446DBC59;
+	Thu, 17 Dec 2026 22:38:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797543530;
+	bh=lE9L83Sv/V/wUxv9aKENWrjC2qw4eWbedo8cB+60MaQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=dD+U8wQwHZFV17d0uq4tKk0+V29BjTG7F1hwexc2vdNUb/TMOPl+4GatyoCNIOq/c
+	 yrVjUbWcWO1GYJnTW19ge1D67zTWgjbmIexF89BlPSeMVZ19mPfJ7xhDwiLxxEu7Bg
+	 dB0u/D0ZR7Az4q52xZC+Z8vxqSjzf885ja6/wK2Q=
+From: Daniel Scally <dan.scally@ideasonboard.com>
+Date: Thu, 17 Dec 2026 21:41:25 +0000
+Subject: [PATCH v2 01/16] media: videobuf2: Set start_streaming_called
+ after it's called
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v4 3/3] ARM: dts: broadcom: Add ASUS RT-AX56U
-To: Wadim Mueller <wafgo01@gmail.com>, linux-arm-kernel@lists.infradead.org,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- William Zhang <william.zhang@broadcom.com>,
- Anand Gore <anand.gore@broadcom.com>, Kursad Oney
- <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>
-Cc: Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>,
- Russell King <linux@armlinux.org.uk>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261212125311.1494299-1-wafgo01@gmail.com>
- <20261212125311.1494299-4-wafgo01@gmail.com>
-Content-Language: en-US
-From: Andreas Gnau <rondom@rondom.de>
-In-Reply-To: <20261212125311.1494299-4-wafgo01@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Spamd-Bar: -
+Message-Id: <20261217-rkisp1-suspend-and-resume-v2-1-bcabd822c335@ideasonboard.com>
+References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
+In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
+To: Tomasz Figa <tfiga@chromium.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Dafna Hirschfeld <dafna@fastmail.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Daniel Scally <dan.scally@ideasonboard.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1548;
+ i=dan.scally@ideasonboard.com; h=from:subject:message-id;
+ bh=lE9L83Sv/V/wUxv9aKENWrjC2qw4eWbedo8cB+60MaQ=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcPPlZEGm6PcVlkmgGGCObvN5nDPfDCZzx9M
+ 5mGz5ITq52JAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXDwAKCRDISVd6bEV1
+ MlYEEACbLWb0cKWpaTulKoHGUp4DMms3/IlKEDe2y37XXsjst21Rfxnmb2o0IByabIACjIZAviY
+ 1v6zH6EU32nOuSu7ANxAyr05Qmci/HTmSBwyyLy1gi4O+/DOwJMj66DErkoR/j8PVGeGcwEo22Z
+ PBauOqCUblm9XmAyvvBS3VZ/kPBBJLko05OoZdfCzqAFHxIqik55L3mDcUyy7FnlFFJpaBcaY1L
+ SfXg6NQweyJJH9w7NnPGbAf8FpHO0NVByijO6q9dFCaE0w77BYCixB2okZEDix34Zl/VYdhxSwy
+ HgCowvWEK8lBmSBWcAw1QqaNAtWSV8QXDel6Ar7/G/HWBm8eoHlPMIhas2ni3QE/m+jON0iKw9J
+ ErfCpxLqDxmd2lfvc5Aym58iEZfi/arU9SAaIMT4vOstQ4DkTma2iqX2VyXp/xiDWE+AyylV6nb
+ 4Mi/ZrA9usOSivlAul1OPOwb9ggenH1eKvLfsrcKKV5F/5H9eHNgGqjGm8JB1q2UiL7gaLqbyLX
+ B3yW5jcUddkvUCnGLstorkHChHYtV9OWbWbcvaCEq7aLDfvtsHtIWMon8njkQD7ECc1b4YNBIW7
+ 2N8hGrJ8V/FZ0m5OUjIUEAEyjikNj8oQlqJ9dCJU3nny0Xl+xCH1nLqYlBAus5ecUocWID0/NG1
+ eTa5UwOS9VmznIQ==
+X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
+ fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_133715_881433_C63D4575 
-X-CRM114-Status: GOOD (  14.31  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261217_134145_146312_73D9C870 
+X-CRM114-Status: GOOD (  13.83  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,57 +90,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/12/2026 13:53, Wadim Mueller wrote:
-> BCM6755, 512 MiB RAM, 256 MiB NAND, CFE bootloader.
-> 
-> Working: serial, 4 CPUs, watchdog, reboot and NAND (read-only, stock
-> layout). The base MAC address in the CFE NVRAM is described as an NVMEM
-> cell for the Ethernet controller, which will be added together with its
-> binding.
-> 
-> CFE loads and starts the PMC firmware at 0x4000000, so this memory is
-> reserved.
-> 
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
-> <snip>
-> diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-> new file mode 100644
-> index 000000000000..329b79bbcb1c
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-> @@ -0,0 +1,150 @@
-> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-> +/*
-> + * ASUS RT-AX56U (BCM6755, BCM47622 family)
-> + *
-> + * Author: Wadim Mueller <wafgo01@gmail.com>
-> + *
-> + * Stock CFE has no PSCI, so the SoC uses brcm,bca-smp for the secondary CPUs.
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "bcm47622.dtsi"
-> +
-> +/ {
-> +	model = "ASUS RT-AX56U";
-> +	compatible = "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcmbca";
-> +
-Not sure what others think, but given that you followed Williams 
-suggestion, wouldn't the following compatible represent things more 
-accurately:
+Currently videobuf2 sets start_streaming_called immediately before it
+actually calls that operation in the queue's driver. We want to be
+able to check in a runtime_resume callback whether a queue is already
+streaming or not, but most .start_streaming() operations will call
+pm_runtime_resume() themselves to guarantee that the hardware is
+active. Setting start_streaming_called before it is actually called
+therefore means we can't use vb2_start_streaming_called() to make
+that check.
 
-     "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcm47622", "brcm,bcmbca"
-?
+Instead, set start_streaming_called = 1 after actually calling the
+operation, and only if it's successful.
 
- > <snip>
+Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+---
+Changes in v2:
+
+	- None
+---
+ drivers/media/common/videobuf2/videobuf2-core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index b0a6084f175733ddd0d8d399538f949266c8966d..cb4b5e818553a8007d000147843778e72d3753e7 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -1779,11 +1779,12 @@ static int vb2_start_streaming(struct vb2_queue *q)
+ 		__enqueue_in_driver(vb);
+ 
+ 	/* Tell the driver to start streaming */
+-	q->start_streaming_called = 1;
+ 	ret = call_qop(q, start_streaming, q,
+ 		       atomic_read(&q->owned_by_drv_count));
+-	if (!ret)
++	if (!ret) {
++		q->start_streaming_called = 1;
+ 		return 0;
++	}
+ 
+ 	q->start_streaming_called = 0;
+ 
+
+-- 
+2.43.0
+
 
