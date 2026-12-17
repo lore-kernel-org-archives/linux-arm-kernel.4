@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889D2606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 20:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE46606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 20:27:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UalsV53k;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6yek8V1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LYT883AU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qr/DVbRn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,58 +14,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wCLQKy7n5UubIEyWD1Q0b4vaCdo3+ViQSgrd88Hz3Ho=; b=UalsV53kWKGYPbnQMeh9pfj+Fr
-	9kZz2Xej7hRiSXOs/3lwDj0HrpoPfTVo/6Eh8POUxAAc38FU8IOr2fNZ8kVQCa/n/9xwUvoB7wcaU
-	di5q0ldhnnFl50eFh0NzFkB7cFOQ7ODJCQ/XfJUcHT/0vriSdbXQwI2AmFKYWzP6u0SwoK20ofVaC
-	HOjWWwuouucc58PNxfgxR+Jpc1eyCinRoCpR2N0u9Utmh0IaapsZr8+BozLEURxrP8OCDWbjNPzL0
-	JStSvX8/l6DRFsu5YVTf2xx6UKTUic/9tZqcy9H4Iys3uyy6XeBjeyA7KkZ4ZNy2OhuTtdPgFjf3r
-	5nVobm0g==;
+	bh=yDh4olEzM5sOPzIMd108N+LXwjViheOU3oFBJIWJaHU=; b=LYT883AU8wdTol6KdghYKe0lQN
+	w+UBB7lFBUyL9+c7D39XRWyMWTGgGhvnDWjeO10YIOR8JaDRJ3LmXaIFdQPO7jGnoh8VhjraCceUA
+	ZEPWh1rZQ0FJjVIIa8p2nSA7303G+DyNN40wNtJsyjXmG+csLgqhe7KBcXAsMs/PXHkl5NM4Crv92
+	BWSSZd6jzYxXjEUZx00ot7Gxv/vOh5bJu/sN0hqinu6e4McDCkTAYbaao2zc9KuAviT+dd/WZ/9zF
+	G6PLCpsryxZbTirDK+K0wknZlQNqSTBkLnMhteDO33CFkQu5zPTAoFYdmKuvNkGIpa3W+5bfosaVC
+	9s2ynwHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeI01-00000000LxW-1GkI;
-	Thu, 17 Dec 2026 20:22:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeI4G-00000000MP0-47PL;
+	Thu, 17 Dec 2026 20:27:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeHzz-00000000Lx3-3Iut;
-	Thu, 17 Dec 2026 20:22:48 +0000
+	id 1xeI4D-00000000MOe-3UOC;
+	Thu, 17 Dec 2026 20:27:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3CDE842A09;
-	Thu, 17 Dec 2026 20:22:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BD6A1F000D9;
-	Thu, 17 Dec 2026 20:22:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2266460E9E;
+	Thu, 17 Dec 2026 20:27:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377611F000D9;
+	Thu, 17 Dec 2026 20:27:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538966;
-	bh=wCLQKy7n5UubIEyWD1Q0b4vaCdo3+ViQSgrd88Hz3Ho=;
+	s=k20260515; t=1797539228;
+	bh=yDh4olEzM5sOPzIMd108N+LXwjViheOU3oFBJIWJaHU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G6yek8V1wq+tFxz0sAm06EsY2NRUvM9SgeDFLZV5AGrfkc7WV2kAQdmB49n6E1Q17
-	 rI1rlIroaiCqg1+LxuFzM2S7FlyENthsduXRUQjFqzR3zq4YPRBrE5jEosz8k+Id25
-	 oXfHjowyjmgHNNY9AB9UrHxwzeHC4eriCDH22qarVgMzBn3+YhaX0DA0R6dXKkLTAa
-	 Bak3CFH//Ek52ntIHIu1SI01WeoZVtzTFOlnH5ptOQCmzo20/kYm+MXq6pkbuZh1HV
-	 H/NpiWS0rxTiP/3FbgvqP/9Z0Eu6NKoTuNwp7jiUL8vKpgxNKXusjfCxLtEi0aGbmv
-	 UcaHlmoaCaPuA==
-Date: Thu, 17 Dec 2026 20:22:41 +0000
+	b=Qr/DVbRnm5Y8R6T+rmoDIOG6WbiDQj71/kTNRO1U6geheqP+ScwAURZYXWCbHUq7W
+	 xPm1pFnkAKvvh4on//i3HfeTcA+1cH2jmrMNZdZvuvdO9H40QqY+eTybSkDLx+zSGB
+	 qf8P50P0Q2FK8PBiyEFQ0lvbaTABuC5OPOONB6Cl1qnBEyLsSQJtNXxqfvVkab6cX2
+	 BXLUGHEiFfXCpTBbsOFNDyn/oGxFJ0epTUs8BTuQLY98Dp1x2PifO0/5GY9sJnICr0
+	 ELrBmnFNpG09uzeJJGgj1jWlmHcvt21bqj0kFeNJACXeGLYH8/pDfvkWJU/MRnGgjQ
+	 TInHxq7P39uwg==
+Date: Thu, 17 Dec 2026 20:27:04 +0000
 From: Conor Dooley <conor@kernel.org>
-To: jimmie.lin@gmail.com
+To: Minase Ray <nemu1.2500.o.o@gmail.com>
 Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Golle <daniel@makrotopia.org>,
 	Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org,
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
- controller
-Message-ID: <20261217-hardener-dividers-f9c7bbbc6af7@spud>
-References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
- <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Subject: Re: [PATCH 3/3] dt-bindings: pinctrl: mediatek,mt7981: Fix pins of
+ wa_aice3 group
+Message-ID: <20261217-condense-sculpture-69608b8790df@spud>
+References: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
+ <20261217-mt7981-wm-aice-v1-3-f98ec6b99943@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5JiFyNWAwJzbzw2n"
+	protocol="application/pgp-signature"; boundary="6Jzaht0PS3gomdBN"
 Content-Disposition: inline
-In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+In-Reply-To: <20261217-mt7981-wm-aice-v1-3-f98ec6b99943@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,68 +85,23 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---5JiFyNWAwJzbzw2n
+--6Jzaht0PS3gomdBN
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, Dec 17, 2026 at 12:20:20AM -0500, Haipeng Lin via B4 Relay wrote:
-> +
-> +    pio: pinctrl@10005000 {
-
-nit: drop the label.
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
-> +        compatible =3D "mediatek,mt6835-pinctrl";
-> +        reg =3D <0x10005000 0x1000>,
-> +              <0x11b10000 0x1000>,
-> +              <0x11c40000 0x1000>,
-> +              <0x11d10000 0x1000>,
-> +              <0x11d30000 0x1000>,
-> +              <0x11d40000 0x1000>,
-> +              <0x11e30000 0x1000>,
-> +              <0x11eb0000 0x1000>,
-> +              <0x11ec0000 0x1000>,
-> +              <0x11e60000 0x1000>,
-> +              <0x11ee0000 0x1000>,
-> +              <0x11de0000 0x1000>,
-> +              <0x1c01e000 0x1000>;
-> +        reg-names =3D "base", "lm", "rb", "bl", "bm", "br", "lt", "rm", =
-"rt",
-> +                    "eint-w", "eint-e", "eint-s", "eint-c";
-> +        gpio-controller;
-> +        #gpio-cells =3D <2>;
-> +        gpio-ranges =3D <&pio 0 0 213>;
-> +        interrupt-controller;
-> +        interrupts =3D <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-> +        #interrupt-cells =3D <2>;
-> +
-> +        i2c1-pins {
-> +            pins-bus {
-> +                pinmux =3D <PINMUX_GPIO129__FUNC_SCL1>,
-> +                         <PINMUX_GPIO130__FUNC_SDA1>;
-> +                bias-pull-up;
-> +            };
-> +        };
-> +    };
->=20
-> --=20
-> 2.56.1
->=20
->=20
-
---5JiFyNWAwJzbzw2n
+--6Jzaht0PS3gomdBN
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayREkQAKCRB4tDGHoIJi
-0gpkAP9gtWlI/RUqkXHsgdh4ndmTm1NBEx/DYkoHGj2cuG1nvwEAmamDBxZhtQhr
-kq5/1O3hlWEMK7cbVBZqpTzMbJMF1g4=
-=+DCL
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRFmAAKCRB4tDGHoIJi
+0g1AAP9wItWy05qOvRmgGjRcbGRPUHJ8fiyCc9GrM5YHHFQPwQEAxy5U4jifh+Cj
+2Rl1w527l2pNbFx5tnDzS0aQLrn12g0=
+=tZri
 -----END PGP SIGNATURE-----
 
---5JiFyNWAwJzbzw2n--
+--6Jzaht0PS3gomdBN--
 
