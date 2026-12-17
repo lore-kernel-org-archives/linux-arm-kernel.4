@@ -2,134 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6268C606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 18:44:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34599606BBA7
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 18:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vhh7EcEs;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Rd5aTMQ9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ABr9mfEi;
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=jDuSP1qt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Q0rDk2TMebIWB6LY+G3OghKBzhzlZ8wriyS6YtIf6rI=; b=Vhh7EcEsSnaxNs
-	iv9XCv1+Z+0YwylL8AE6rofU8++ChI8qRaSFx8PH4OdeJ80nTSx0LlNKk+OrJJ7FjTh04MR3vnpmP
-	KzLdAz5O6iIHn7b/azUFLFsm8+vOteBSHykhFQpmJdCsJJbvfOTs5sk9YXW1uZVW3h6gEFoRdWJcL
-	pkWGF2JUMOhXze8/2z3PURVnFmR/+24KDW3H/hNM+XiH/zyj4tS4msaXjjgSbSf5Wj4GQ8GW7P8Rp
-	1MhMhWBCSURdVf5Fivb2XmTQgi9eKuPCFgGZy+p85KM3aHD9K47lt5z/6Lys1eF0ZY+4HfxOX/kMz
-	Qm90uMHb5uubOtEY1hFQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=JWxlKzq6r4hY82mkCStFBZF2pgOKCpCpV7sZsIxFzRE=; b=ABr9mfEiCS4ocjNc5PctxfAEfH
+	zL/s3ehj0sCBsnltawvGgtF9e45f+ThjzILOSWd/yG5DHe8IqwIEHyVSPz19/0hvN/EOxye05Axlg
+	jOeHxcIgon3H46KMRWmdOC8sIEcSx/S/Ad8ndhb+luIrqYWf84br4NjSQC3F+AYjGZyNwSiQUuqol
+	IDZ9I/GPfDl+AzoqQJQSI20xpnqpzNdPmSvez9Z4BTMLk7jUOlvpeHy0W0mp+xalD7j6mXTkmeV1d
+	wakHUQ3zqSvpR+G5THValf7aMJ/aKusxpPF/A2emNappihoSyTaicP/JlBt8hi4tej7dqzwv26Z17
+	pEI3NBOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGT5-000000009x6-1D63;
-	Thu, 17 Dec 2026 18:44:43 +0000
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+	id 1xeGY5-00000000Aql-0iol;
+	Thu, 17 Dec 2026 18:49:53 +0000
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGSG-000000009Ia-03KK
+	id 1xeGXy-00000000Aoy-3ZXk
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 18:43:53 +0000
-Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f53ed6a424so7325885ad.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 10:43:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797533031; x=1798137831; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q0rDk2TMebIWB6LY+G3OghKBzhzlZ8wriyS6YtIf6rI=;
-        b=Rd5aTMQ9wSugCcpMu2LmeN5DWl2gFXXXdG0Rt5THUFcaVzzFDjdfiNkGKp6ddBqGO9
-         DWqNufx0jYfC7XgJQtq/6p7OwntaliFliADf27arCK8NknA5KS6F7mUtD0Agx1jV9sE7
-         otaiYKEShR0LvQVPik6U80hy0WtmjunEtXS2JVrKK6E8pvqCTRkkyBqkdCsjz16diMrL
-         VhI4Ks4Q2sXM5wODBGG1/pmh9sO7lOIB+6UlxtyK8A9TLM2u5SBRTpmTT3qlYHj9fqPf
-         UUyPHERmFW7f+Jbq7xTjWNWdMzuH2yHHuhZDnqsr6S7nubM3K6SpKu1xKtL/wX/k0lLq
-         iMAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533031; x=1798137831;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q0rDk2TMebIWB6LY+G3OghKBzhzlZ8wriyS6YtIf6rI=;
-        b=kCiMkpkhfHLbQrlQm+5rTuhejFJAzJsK/4L96gj308e85trApGRWSml3s1iqTK9Dw+
-         tV3Z5nAPCGRIF9K4cHQaGvWBM3e3vghGL3MlY5cfjwoyLiyvdrzJquaESFX73bCiDvP3
-         PNrr7FmLnuZ5luJOAZBCP2CVVAUR5UumqnN23PZD3px/rY0QgA7/Z0OPXN1ID0bwnicr
-         D/064n1475s5aMAYQu5yKKGSMVR/+A3x3tshvhDZhOlQ56eD7fZzmso6QvCjW4I2Fmbu
-         zDDiyyISYe81cAMBiyg1DoxQy77W+LXoxc5o2bsM+qOf+DJn22kNxjNeQePQD5yBdUuf
-         TkKw==
-X-Forwarded-Encrypted: i=1; AL+hErHM6h46opaimVpcy0lu0Kg4N4Gsy48/fh+ol3e2KvGsIR3wwxwGnbkTLjVMQE+HFNirlpgm0xbXQgoaMZTdFBEU@lists.infradead.org
-X-Gm-Message-State: AB4q+uEMEQJJoZVnjh1EJTfusVJxW3CXVnDZm1XTvxaJwfB4g7+MXgKP
-	XTrlb/eMRHfQuIekUJ1J0hPxPueuKKVAnFyRTn3yLQj+MfXEG+lrVksf/Yq+wcy7K3M=
-X-Gm-Gg: AZFdTZdGjgbIqIz/A1q8FFdSCubahpoj+N5i6M6wQgQisLfuK5QJ85bHs7i/ArMS/t0
-	0Sv7ipNskgC7OBy4GikT9EKRyK4CgFgAXTPigc33P1zo6fnPXoGVPgKFws5A1IAkSorLnaCAiD6
-	DGTaKfJ2AWHYvufyBB56FeHT/BdTjTAezOwsjAv94QTD9kDIFeiJiBcTy1F3n4AgFWc66ARPeC+
-	P0t1rtcjRPTsucNZvWuYN4bVkJLmsNr4A94PngH8RkT/s50viwfMJvvI2ke9C7KcII22/ZroaCe
-	ZwZDUR2UvL1XohA7cTORlGz9jfZr55BwrqHYwwaA975QEZqtBW96ZuC/Gu90mBq0ls4I5fRK76M
-	3FhlpbZVqmFgu7icIdVMpkR1pzheCra+LePUHG5eFf3K1cbADqq1UxNUOmEw1h985O5Y9N57Hvs
-	AVdzMqY4Q2+rOwBLvSljSTOp08tzLuSlyR1mpm0xdV5HViBDS/Uq1KhLa9UHMuVPsVQw41RyWn7
-	KzPq7oXjC7gDTGLXoi32JAgIlQDQQ5xeJRstNgNiZKq9ipqb8/RZzt9XK+jiLQmzCplC1WZuUWr
-	60KE7b2txTRnMtuGI+2NAmTGRDBg3cCa3xYOUkB4rQDpx/7cU6Up8z+PDfwLatJLXwAShMaRhYg
-	oqKPwHeyrGes=
-X-Received: by 2002:a17:90b:1d0a:b0:3b9:54a6:5a5f with SMTP id 98e67ed59e1d1-3b9702a214bmr2011416a91.46.1797533030913;
-        Thu, 17 Dec 2026 10:43:50 -0800 (PST)
-Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:43:50 -0800 (PST)
-From: Graeme Smecher <gsmecher@t0.technology>
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	intel-wired-lan@lists.osuosl.org,
-	Joshua Washington <joshwash@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Gerhard Engleder <gerhard@engleder-embedded.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Dima Ruinskiy <dima.ruinskiy@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jeroen de Borst <jeroendb@google.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Praveen Kaligineedi <pkaligineedi@google.com>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	MD Danish Anwar <danishanwar@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Meghana Malladi <m-malladi@ti.com>,
-	David Carlier <devnexen@gmail.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net v2 9/9] ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-Date: Thu, 17 Dec 2026 11:43:26 -0700
-Message-ID: <20261217184316.28888-20-gsmecher@t0.technology>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217184316.28888-11-gsmecher@t0.technology>
-References: <20261217184316.28888-11-gsmecher@t0.technology>
+	Thu, 17 Dec 2026 18:49:52 +0000
+Received: from localhost.localdomain (unknown [121.15.210.154])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 715573e55;
+	Fri, 18 Dec 2026 02:49:32 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH v2] firmware: imx: scu: validate hdr->size in imx_scu_rx_callback()
+Date: Fri, 18 Dec 2026 02:49:31 +0800
+Message-ID: <20261217184931.27026-1-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa285568f4403a1kunmc9333a2f9e2e
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSk0aVklJQxkZQk9KTB5PH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
+	1ISlVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=jDuSP1qtdvUAMeG4QMe3oXZfugV4qbRwG1y08vk6H8YY7/+1jQeToAzDTnUNzzNwnw5OL72jGDkx/nand4J6GhN9ZfO24xldcKtLcIF2/zTLX28WcReef4IGj5xo3bFDcOlDSnQLAVG5bqZh7tu8PTuGBxUv9yhnSQhKJqaW+uY=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=JWxlKzq6r4hY82mkCStFBZF2pgOKCpCpV7sZsIxFzRE=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_104352_056462_A59A5CCA 
-X-CRM114-Status: GOOD (  17.81  )
+X-CRM114-CacheID: sfid-20261217_104947_801813_3CED6F8F 
+X-CRM114-Status: GOOD (  18.35  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -149,152 +80,253 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An XDP frame with frags uses one descriptor per buffer, and only the last
-one has the RS bit. The cleanup for rings with an AF_XDP socket frees the
-frame when the first one is done, and treats the others as AF_XDP
-descriptors: it reports bogus completions to userspace, and never unmaps
-the frags.
+While imx_scu_ipc_write() validates that outbound hdr.size does not
+exceed IMX_SC_RPC_MAX_MSG (8 words), imx_scu_rx_callback() trusts the
+8-bit hdr->size returned by the SCU firmware in fast_ipc mode and copies
+hdr->size 32-bit words into sc_ipc->msg[] without bounds checking.
+Because imx_mu_specific_rx() in drivers/mailbox/imx-mailbox.c permits
+messages up to sizeof(struct imx_sc_rpc_msg_max) / 4 (31 words), a
+malformed SCU response with hdr->size > IMX_SC_RPC_MAX_MSG can write up
+to 31 words (exceeding IMX_SC_RPC_MAX_MSG by up to 23 words) out of
+bounds past sc_ipc->msg[], and hdr->size == 0 still overwrites
+sc_ipc->msg[0] and signals completion.
 
-Wait for the last descriptor of a frame, and clean all of them together.
+Similarly, in non-fast_ipc mode, rx_size > 4 only emits a warning and
+continues writing sc_ipc->msg[], while rx_size == 0 stalls
+imx_scu_call_rpc() until MAX_RX_TIMEOUT. Furthermore, imx_scu_call_rpc()
+returns -ETIMEDOUT without clearing sc_ipc->msg and shares sc_ipc->msg
+and RX state with imx_scu_rx_callback() without locking, allowing a
+concurrent or late RX callback to dereference a freed caller buffer.
 
-Tested on X520 by redirecting 1000 and 3014 byte frames to a ring with an
-AF_XDP socket.
+Validate hdr->size in both fast_ipc (1..IMX_SC_RPC_MAX_MSG) and
+non-fast_ipc (1..4) modes. On invalid size, record -EPROTO in
+sc_ipc->rx_err, clear sc_ipc->msg, and complete sc_ipc->done immediately
+so imx_scu_call_rpc() fails fast without stalling for 3 seconds. Protect
+sc_ipc->msg, RX state, and completion handoff with a spinlock
+(sc_ipc->rx_lock) initialized before requesting mailbox channels, and
+always clear sc_ipc->msg under rx_lock on error and timeout paths.
 
-Fixes: 470bcfd6039b ("ixgbe: add xdp frags support to ndo_xdp_xmit")
+Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
+Fixes: f25a066d1a07 ("firmware: imx-scu: Support one TX and one RX")
 Cc: stable@vger.kernel.org
-Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 84 +++++++++++---------
- 1 file changed, 46 insertions(+), 38 deletions(-)
+Changes in v2 (addressing Sashiko AI review feedback):
+- Record -EPROTO in sc_ipc->rx_err, clear sc_ipc->msg, and signal
+  sc_ipc->done on invalid rx_size so imx_scu_call_rpc() fails fast
+  instead of stalling for MAX_RX_TIMEOUT (3s) under sc_ipc->lock.
+- Protect sc_ipc->msg, RX state, and completion handoff with a spinlock
+  (sc_ipc->rx_lock) initialized prior to mbox_request_channel_byname(),
+  and clear sc_ipc->msg on timeout/error to prevent dangling stack
+  pointer use-after-free from late or concurrent RX callbacks.
+- Correct the fast_ipc upper bound in the commit message from 255 to
+  31 words (sizeof(struct imx_sc_rpc_msg_max) / 4 in imx_mu_specific_rx()).
+- Add Fixes tag for f25a066d1a07 ("firmware: imx-scu: Support one TX
+  and one RX").
 
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-index 37ca74862331..ac46a71f4105 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-@@ -446,14 +446,34 @@ static bool ixgbe_xmit_zc(struct ixgbe_ring *xdp_ring, unsigned int budget)
- 	return !!budget && work_done;
- }
+v1: https://lore.kernel.org/all/20261215155956.95861-1-hujt25@mail2.sysu.edu.cn/
+
+ drivers/firmware/imx/imx-scu.c | 80 +++++++++++++++++++++++++++++-----
+ 1 file changed, 68 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/firmware/imx/imx-scu.c b/drivers/firmware/imx/imx-scu.c
+index d879565dc..9a3bc41ba 100644
+--- a/drivers/firmware/imx/imx-scu.c
++++ b/drivers/firmware/imx/imx-scu.c
+@@ -19,6 +19,7 @@
+ #include <linux/of.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
++#include <linux/spinlock.h>
  
--static void ixgbe_clean_xdp_tx_buffer(struct ixgbe_ring *tx_ring,
--				      struct ixgbe_tx_buffer *tx_bi)
-+/* Unmap and free the XDP frame that starts at ntc. Returns the index of the
-+ * descriptor after the frame.
-+ */
-+static u16 ixgbe_clean_xdp_tx_frame(struct ixgbe_ring *tx_ring, u16 ntc)
- {
--	xdp_return_frame(tx_bi->xdpf);
--	dma_unmap_single(tx_ring->dev,
--			 dma_unmap_addr(tx_bi, dma),
--			 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
--	dma_unmap_len_set(tx_bi, len, 0);
-+	struct ixgbe_tx_buffer *tx_bi = &tx_ring->tx_buffer_info[ntc];
-+	union ixgbe_adv_tx_desc *eop_desc = tx_bi->next_to_watch;
-+	struct xdp_frame *xdpf = tx_bi->xdpf;
-+	union ixgbe_adv_tx_desc *tx_desc;
-+
-+	tx_bi->xdpf = NULL;
-+
-+	do {
-+		tx_bi = &tx_ring->tx_buffer_info[ntc];
-+		tx_desc = IXGBE_TX_DESC(tx_ring, ntc);
-+
-+		dma_unmap_single(tx_ring->dev,
-+				 dma_unmap_addr(tx_bi, dma),
-+				 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
-+		dma_unmap_len_set(tx_bi, len, 0);
-+
-+		if (++ntc == tx_ring->count)
-+			ntc = 0;
-+	} while (tx_desc != eop_desc);
-+
-+	xdp_return_frame(xdpf);
-+
-+	return ntc;
- }
+ #define SCU_MU_CHAN_NUM		8
+ #define MAX_RX_TIMEOUT		(msecs_to_jiffies(3000))
+@@ -37,6 +38,8 @@ struct imx_sc_ipc {
+ 	struct imx_sc_chan chans[SCU_MU_CHAN_NUM];
+ 	struct device *dev;
+ 	struct mutex lock;
++	/* protects msg, rx_size, count, rx_err, and done handoff */
++	spinlock_t rx_lock;
+ 	struct completion done;
+ 	bool fast_ipc;
  
- bool ixgbe_clean_xdp_tx_irq(struct ixgbe_q_vector *q_vector,
-@@ -462,38 +482,32 @@ bool ixgbe_clean_xdp_tx_irq(struct ixgbe_q_vector *q_vector,
- 	u16 ntc = tx_ring->next_to_clean, ntu = tx_ring->next_to_use;
- 	unsigned int total_packets = 0, total_bytes = 0;
- 	struct xsk_buff_pool *pool = tx_ring->xsk_pool;
--	union ixgbe_adv_tx_desc *tx_desc;
-+	union ixgbe_adv_tx_desc *eop_desc;
- 	struct ixgbe_tx_buffer *tx_bi;
- 	u32 xsk_frames = 0;
+@@ -44,6 +47,7 @@ struct imx_sc_ipc {
+ 	u32 *msg;
+ 	u8 rx_size;
+ 	u8 count;
++	int rx_err;
+ };
  
--	tx_bi = &tx_ring->tx_buffer_info[ntc];
--	tx_desc = IXGBE_TX_DESC(tx_ring, ntc);
--
- 	while (ntc != ntu) {
--		if (!(tx_desc->wb.status & cpu_to_le32(IXGBE_TXD_STAT_DD)))
-+		tx_bi = &tx_ring->tx_buffer_info[ntc];
+ /*
+@@ -129,24 +133,41 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
+ 	struct imx_sc_chan *sc_chan = container_of(c, struct imx_sc_chan, cl);
+ 	struct imx_sc_ipc *sc_ipc = sc_chan->sc_ipc;
+ 	struct imx_sc_rpc_msg *hdr;
++	unsigned long flags;
+ 	u32 *data = msg;
+ 	int i;
+ 
++	spin_lock_irqsave(&sc_ipc->rx_lock, flags);
 +
-+		/* Only the last descriptor of an XDP frame has the RS bit */
-+		eop_desc = tx_bi->xdpf ? tx_bi->next_to_watch :
-+					 IXGBE_TX_DESC(tx_ring, ntc);
-+		if (!(eop_desc->wb.status & cpu_to_le32(IXGBE_TXD_STAT_DD)))
- 			break;
- 
- 		total_bytes += tx_bi->bytecount;
- 		total_packets += tx_bi->gso_segs;
- 
--		if (tx_bi->xdpf)
--			ixgbe_clean_xdp_tx_buffer(tx_ring, tx_bi);
--		else
-+		if (tx_bi->xdpf) {
-+			ntc = ixgbe_clean_xdp_tx_frame(tx_ring, ntc);
-+		} else {
- 			xsk_frames++;
--
--		tx_bi->xdpf = NULL;
--
--		tx_bi++;
--		tx_desc++;
--		ntc++;
--		if (unlikely(ntc == tx_ring->count)) {
--			ntc = 0;
--			tx_bi = tx_ring->tx_buffer_info;
--			tx_desc = IXGBE_TX_DESC(tx_ring, 0);
-+			if (unlikely(++ntc == tx_ring->count))
-+				ntc = 0;
- 		}
- 
- 		/* issue prefetch for next Tx descriptor */
--		prefetch(tx_desc);
-+		prefetch(IXGBE_TX_DESC(tx_ring, ntc));
+ 	if (!sc_ipc->msg) {
++		spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
+ 		dev_warn(sc_ipc->dev, "unexpected rx idx %d 0x%08x, ignore!\n",
+-				sc_chan->idx, *data);
++			 sc_chan->idx, *data);
+ 		return;
  	}
  
- 	tx_ring->next_to_clean = ntc;
-@@ -544,22 +558,16 @@ void ixgbe_xsk_clean_tx_ring(struct ixgbe_ring *tx_ring)
- {
- 	u16 ntc = tx_ring->next_to_clean, ntu = tx_ring->next_to_use;
- 	struct xsk_buff_pool *pool = tx_ring->xsk_pool;
--	struct ixgbe_tx_buffer *tx_bi;
- 	u32 xsk_frames = 0;
+ 	if (sc_ipc->fast_ipc) {
+ 		hdr = msg;
+ 		sc_ipc->rx_size = hdr->size;
++		if (!sc_ipc->rx_size || sc_ipc->rx_size > IMX_SC_RPC_MAX_MSG) {
++			u8 rx_size = sc_ipc->rx_size;
++
++			sc_ipc->rx_size = 0;
++			sc_ipc->rx_err = -EPROTO;
++			sc_ipc->msg = NULL;
++			complete(&sc_ipc->done);
++			spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
++			dev_warn(sc_ipc->dev, "Invalid rx size %u\n", rx_size);
++			return;
++		}
+ 		sc_ipc->msg[0] = *data++;
  
- 	while (ntc != ntu) {
--		tx_bi = &tx_ring->tx_buffer_info[ntc];
--
--		if (tx_bi->xdpf)
--			ixgbe_clean_xdp_tx_buffer(tx_ring, tx_bi);
--		else
-+		if (tx_ring->tx_buffer_info[ntc].xdpf) {
-+			ntc = ixgbe_clean_xdp_tx_frame(tx_ring, ntc);
-+		} else {
- 			xsk_frames++;
--
--		tx_bi->xdpf = NULL;
--
--		ntc++;
--		if (ntc == tx_ring->count)
--			ntc = 0;
-+			if (++ntc == tx_ring->count)
-+				ntc = 0;
+ 		for (i = 1; i < sc_ipc->rx_size; i++)
+ 			sc_ipc->msg[i] = *data++;
+ 
++		sc_ipc->msg = NULL;
+ 		complete(&sc_ipc->done);
++		spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
+ 
+ 		return;
+ 	}
+@@ -155,9 +176,17 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
+ 		hdr = msg;
+ 		sc_ipc->rx_size = hdr->size;
+ 		dev_dbg(sc_ipc->dev, "msg rx size %u\n", sc_ipc->rx_size);
+-		if (sc_ipc->rx_size > 4)
+-			dev_warn(sc_ipc->dev, "RPC does not support receiving over 4 words: %u\n",
+-				 sc_ipc->rx_size);
++		if (!sc_ipc->rx_size || sc_ipc->rx_size > 4) {
++			u8 rx_size = sc_ipc->rx_size;
++
++			sc_ipc->rx_size = 0;
++			sc_ipc->rx_err = -EPROTO;
++			sc_ipc->msg = NULL;
++			complete(&sc_ipc->done);
++			spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
++			dev_warn(sc_ipc->dev, "Invalid rx size %u\n", rx_size);
++			return;
 +		}
  	}
  
- 	if (xsk_frames)
+ 	sc_ipc->msg[sc_chan->idx] = *data;
+@@ -166,8 +195,12 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
+ 	dev_dbg(sc_ipc->dev, "mu %u msg %u 0x%x\n", sc_chan->idx,
+ 		sc_ipc->count, *data);
+ 
+-	if ((sc_ipc->rx_size != 0) && (sc_ipc->count == sc_ipc->rx_size))
++	if (sc_ipc->rx_size != 0 && sc_ipc->count >= sc_ipc->rx_size) {
++		sc_ipc->msg = NULL;
+ 		complete(&sc_ipc->done);
++	}
++
++	spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
+ }
+ 
+ static int imx_scu_ipc_write(struct imx_sc_ipc *sc_ipc, void *msg)
+@@ -217,22 +250,31 @@ static int imx_scu_ipc_write(struct imx_sc_ipc *sc_ipc, void *msg)
+  */
+ int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
+ {
+-	uint8_t saved_svc, saved_func;
++	u8 saved_svc = 0, saved_func = 0;
+ 	struct imx_sc_rpc_msg *hdr;
++	unsigned long flags;
++	int rx_err;
+ 	int ret;
+ 
+ 	if (WARN_ON(!sc_ipc || !msg))
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&sc_ipc->lock);
+-	reinit_completion(&sc_ipc->done);
+ 
++	spin_lock_irqsave(&sc_ipc->rx_lock, flags);
++	reinit_completion(&sc_ipc->done);
++	sc_ipc->count = 0;
++	sc_ipc->rx_size = 0;
++	sc_ipc->rx_err = 0;
+ 	if (have_resp) {
+ 		sc_ipc->msg = msg;
+ 		saved_svc = ((struct imx_sc_rpc_msg *)msg)->svc;
+ 		saved_func = ((struct imx_sc_rpc_msg *)msg)->func;
++	} else {
++		sc_ipc->msg = NULL;
+ 	}
+-	sc_ipc->count = 0;
++	spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
++
+ 	ret = imx_scu_ipc_write(sc_ipc, msg);
+ 	if (ret < 0) {
+ 		dev_err(sc_ipc->dev, "RPC send msg failed: %d\n", ret);
+@@ -243,8 +285,16 @@ int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
+ 		if (!wait_for_completion_timeout(&sc_ipc->done,
+ 						 MAX_RX_TIMEOUT)) {
+ 			dev_err(sc_ipc->dev, "RPC send msg timeout\n");
+-			mutex_unlock(&sc_ipc->lock);
+-			return -ETIMEDOUT;
++			ret = -ETIMEDOUT;
++			goto out_err;
++		}
++
++		spin_lock_irqsave(&sc_ipc->rx_lock, flags);
++		rx_err = sc_ipc->rx_err;
++		spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
++		if (rx_err) {
++			ret = rx_err;
++			goto out_err;
+ 		}
+ 
+ 		/* response status is stored in hdr->func field */
+@@ -263,12 +313,16 @@ int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
+ 	}
+ 
+ out:
++	ret = imx_sc_to_linux_errno(ret);
++out_err:
++	spin_lock_irqsave(&sc_ipc->rx_lock, flags);
+ 	sc_ipc->msg = NULL;
++	spin_unlock_irqrestore(&sc_ipc->rx_lock, flags);
+ 	mutex_unlock(&sc_ipc->lock);
+ 
+ 	dev_dbg(sc_ipc->dev, "RPC SVC done\n");
+ 
+-	return imx_sc_to_linux_errno(ret);
++	return ret;
+ }
+ EXPORT_SYMBOL(imx_scu_call_rpc);
+ 
+@@ -288,6 +342,9 @@ static int imx_scu_probe(struct platform_device *pdev)
+ 	if (!sc_ipc)
+ 		return -ENOMEM;
+ 
++	sc_ipc->dev = dev;
++	spin_lock_init(&sc_ipc->rx_lock);
++
+ 	ret = of_parse_phandle_with_args(pdev->dev.of_node, "mboxes",
+ 					 "#mbox-cells", 0, &args);
+ 	if (ret)
+@@ -342,7 +399,6 @@ static int imx_scu_probe(struct platform_device *pdev)
+ 			return ret;
+ 	}
+ 
+-	sc_ipc->dev = dev;
+ 	ret = devm_mutex_init(dev, &sc_ipc->lock);
+ 	if (ret)
+ 		return ret;
 -- 
-2.47.3
+2.34.1
 
 
