@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A980606A697
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 08:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0124606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 08:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l0ry1/BV;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xMhuD+0s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wM+3MIW0;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nrPbK5/1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,92 +14,99 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=; b=l0ry1/BV9rc/GZax8l9WBm6rCF
-	a95OXu+ziK24CuL2RCliHpUZsSVBKGLHuyrU6gzqLTWKrOePkQYkyqaY1UHeuV0WIa/FIaPtfCRu2
-	LE+JepF3ZzqPmADajklsOVbEO7a40CZg/qz9FS9uMNoUKGcZYPIITNpP1sykRLbnysDyxn+n8MCjF
-	RvDokq54BY+kHXAjjZEhY6DmryY4SEMKWQeOes2OZKg0+yThzcPbJLGyn6h6iKZdb49KsiqLCyCLP
-	K/i96cgEg//aleQ8s+0GS5sMwXlqg4v1Rt8fG+Uq1Z+abNf0Ipex3NNxnPpe24Cb+8vtJ25Fkn8P+
-	D2pFypTA==;
+	bh=m6m3I7My5pkPTQ/BMm5rh/mnXYnbCluUCQGBrpHQWzc=; b=wM+3MIW0nqe4cWjAxPbHopVSc5
+	398P53HqR0wElzBAbpEfGgCU1RdbNJyY02tBRneHaEuUaGXo41Vq11f0d7+QyWpHWFNG5Tg77V14m
+	dWVA7xO3WeyEzq8rs/8hV9Yr5dV10U4zF1eAwOjG+DirVRDgs+kXDIzSoW9QQHne2z46WrOg7TD+d
+	r1O87hgjBpSCTRob8yYzAePyx8zh0/EkC09/dIZoRZvAhHRa5E/MuHsDgdEnk9ot+pM/+VoYTYfH6
+	E7n+OfZF5KVwCqvHLcQImofrnEWyhokzqpjXRCqBPVHm6Ap+Fcp1xBAUxHwcD/dL/Si50cNtVnpFn
+	vCCRPleA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe76v-0000000G7BE-1qks;
-	Thu, 17 Dec 2026 08:45:13 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+	id 1xe7A3-0000000G7eo-1cdA;
+	Thu, 17 Dec 2026 08:48:27 +0000
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe76p-0000000G780-3XSU
+	id 1xe79z-0000000G7cn-2pYc
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 08:45:09 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-49412eb1474so271528f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 00:45:07 -0800 (PST)
+	Thu, 17 Dec 2026 08:48:25 +0000
+Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4a358881793so286487f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 00:48:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797497106; x=1798101906; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1797497302; x=1798102102; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=;
-        b=xMhuD+0sz/UconYJzGd5sAj7MEqB9NFPmFGwhhSJ4/MNUydKWbFEYvV9miJZbVZtlF
-         nffS9/n7fjcN77a+Of1MBpB1M9E8Gk8Qw94ECQlmRnsvidkUDRwOxNM1+uG3WCYHCHFu
-         1ZPMH1YTbV+UKGrIEty1R46IBGncsOYFJoDgVfMcRam2oYjh5BqvgP+OgC1JPyWssmAf
-         cL/bwT6bVMyo1tHcAKwWNag3Hs6N0YoCOh2Jk1iTMDtHJbHJmgfSk6JqalSnk8mtRHCP
-         gRofiBbT0NfB2GHJz3peBP9uEp241zTQhhSjC8X5MeX7AdPpiw/FRYkiLzwGHeBiFt6Y
-         NhNA==
+        bh=m6m3I7My5pkPTQ/BMm5rh/mnXYnbCluUCQGBrpHQWzc=;
+        b=nrPbK5/17WsiK6Dh2sR3cF4nE4AQUAqXfq71lv+L1gEAljP2mgovhD0wNC5+kt9zsz
+         RpHCLYap8CuZ/GiDAhtS+YYupSsCQXHBgSDtYba7VVYufVgKN/WDEYjkVFMbdC0posFp
+         GCbVjxJUnB0eHtgCKt4r82uFXqGerwt4+f1ygSwVYXZqUShV42xYP5NmbShuQis5n3hB
+         Y3wnMBHJzJpLK+K8tlNtsHcgO1K3ag/BnhAvMqqxS2zvZIVu9cWOT3FlM193Er34fp+q
+         xzXcWBPOOgXahGa+r3MqYB0R7ONZg3m/4CVi2IVbhE0476hZpIkRQUd4hIYp6KUFr7sQ
+         xYvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497106; x=1798101906;
+        d=1e100.net; s=20260707; t=1797497302; x=1798102102;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jfx9H+NtehOoREvv0hneZPN9RL4N9/XeOWlI0nyWkWw=;
-        b=TmByuCA5KLbH/7+a9zP8qbqmljBlIhB9CVqjU5RDtHj03YbBBd5hX8fB160njxRXYy
-         eIluYdy+errjXdAacx29MjWyo9ttsVtdF04rnA8S+asvuJkcs+/7r90w2TB7Rc1dOsCc
-         mAYxSCS1i0LN35p1F9AkZYgXhlOsL5Fegsxf1KNueX1uFqicyL2VyozMqPcPTemUy875
-         dQiyW9fAQmaaQiVMdb9tQhNi13V+5dkM/6AHLvdL2dja18ZfXM8GKS01xAecyw3JAmUd
-         2KErWgCN8zenbMjYCAue19KefSXgJkReGLgTqqab8dHCbYMqA7uD725ob2GSN3gf2mEH
-         +v6g==
-X-Forwarded-Encrypted: i=1; AL+hErFhGSsc8kHOvfeOhtjMj3URKL+5k2q1DCZMCHqD+aCT6K5X8HdKiBuXWt0tHchXFjIWdkh0E0x/ncez8P7k35ON@lists.infradead.org
-X-Gm-Message-State: AB4q+uHgqdUJmpoPN8aCSyhWjMYYiKliSFWIasVq4rxdhJsC1J2qv/+6
-	N6aNgi9TKg6pWz1IP4n4s6hlPYRXEDb78hAPlZ0newvvyOnte8g+oNoo6LhipqRgvv4=
-X-Gm-Gg: AZFdTZfWST3YkEHqeVcdV+vvcXyjSEdndPgzNbF4QHAh+4bEJzK9imEni0mg+PY++T+
-	8EgGXGnrOhljj5G1wE/U3I1Epfpprr7acU5a/iNTP1KRd565wivUFr6BWQjXNici0w/6PzG5DON
-	cJz4tflf2Nypl4QVHFUbCGvLyvs6DlTJYLI908/4G2z1pjl/jxwsXnfuF7aSea/GB/hqgUvOPZW
-	JNbL5JeoF1q57+Duc2sm18VQCrCe23qDorQ/znnYkDtDF1cG5ehezKt33GmCde+hf+SZloUHGzm
-	ZuDnAHzfACPdUN/YvryUGM9rocAnn3KKDOBq6FcFaM8vSiMzdX0mynB+TPl9KTYAq1s7TJGoPsK
-	WpwQ2KoAMpLFONs9QC/21FQFmqvbhwCPCfwURr8URWhXM+kjKJnhmnG2jh/caucjNauMN+67ehD
-	Y7egQwbElSuo4kMjY6/caKU2eFF9SXC9WVhFLD2Tkap4CSAuzW9Ljki6Xlm7w923aXggHZLkwqa
-	oY9ir0wiDqfPRS28RfRKpbmXUL/TaaK1J8RXdVPF7C6geDl8hnbhJ/dPYU2FtdKcUvAczVZsa5c
-	xhJTOLXM3ugBaAA9GrUYBIVJnfT10r6XPfHl/u2UoTaLsqePpUfP49D2uWoaNh5U6SgF/qt6tIr
-	j2FeDiDBnc4yAkGgjzDEP7nFJPM0nTw==
-X-Received: by 2002:a05:600c:3492:b0:4bc:309d:86a8 with SMTP id 5b1f17b1804b1-4bd9e0bbaeemr16111525e9.9.1797497105580;
-        Thu, 17 Dec 2026 00:45:05 -0800 (PST)
+        bh=m6m3I7My5pkPTQ/BMm5rh/mnXYnbCluUCQGBrpHQWzc=;
+        b=ofVcI5J3JUGbYCAvjef456DsaqoSQggfa73FGkZCNNakFl9Y95MKYQ0S0CRjarfskF
+         IjchsV+X6+6Yf4VGkUyYmatPD1JEGkYJZ36QQbz+KuNnSBnyOUdUOC7cJ6zKnaDd+fHO
+         rHx+90gos6xRrxUuIl4pC/CPe1bBQ6Z5jSBeoIugk5hj5aWQtsazQFrkuKXRCoZDL1wq
+         dyH5ftQuEhxSOHh4C6HxnIXFi2HUbppCVNTNlTHVRgK6XNq7XTcUIsshpQp1mtcqYfQq
+         XpO5JDEYdfV1DcaKDvZUtAnh2Rk7oohX1KQtYTEHKmFcZH0hxbmBDDN3uegz/tVni367
+         D2Iw==
+X-Forwarded-Encrypted: i=1; AL+hErEycj4oxehe43iU29FT64H5kI0m9UJ/8dIuq8dFN4+E0EkonDbBnJRvwCyTsS+8hsJL1eTMU3CmFZUeQ+diK3K7@lists.infradead.org
+X-Gm-Message-State: AB4q+uHGXn8kaiDM+ciUxmKCKEXK9a0E6JLc7uobs5N9+X+1Xkr/WP/D
+	ENUJeDBSP7H5a44bVDYecG9op5YVZeuAIat/JSKZaGjCXIU7UypNOYJChVb469Ci9Is=
+X-Gm-Gg: AZFdTZelUOlrYslPPvo6Zp0KBFVyCGISlYht5YCRh3PccDSE45cErFNRbqpA7U9SRxg
+	qEyWYUgAUX2jpDGR7XgFVsFZeWsfewxibqoP11epHFnInlG42X9klmbEVx/q1azCB3HILvuhKI1
+	MLMKxmQmYplphm5SDlHJt6suDSBZWaXx9gvA4oyKzwhPr4RO33+FZ6CFKuR0r0yhodUT3CAjExb
+	4Rl2YyzPl4n2MmBYKx/r22MOnme+XGQ4SKD+/1xb+Dv6aKLzLGgRlQ5gfSpLS+k+f/ynsR94dIS
+	jOtfWhb+2HMU5aY1XPXg3imBC9Ri6XKsCjI4BTyx4MWHi6OBcY3CNFrjP7Vfzm1UYzoIhsQ1cmj
+	2j6X313ZSlyYs1jn2CH+uzU2K8Aq05qk5mAxB+vC3AsVfMy0q+MTV8JeN8zEVLIClcXON7Tn5ze
+	Nwytoy9Y1H+7zQFpgcW9Khs6uXC6aePTCqsmyQ4HMMwTHEppP+UrvsHQCjGmeCNRSOOQGcjo6aa
+	i/dmL/E8GZ+NNyABknNboFGIKJEq0yO2OkVHGsKm1JYcWqlGQf76I2P3udBvoOgEyJkCM28CH+2
+	iY5iOTtPw9x/ewj8dzu4fNSRnN5PZ89xsMUkTCpSbDYgMLrl2MxLaR1bZNiLzPysltbMoom3cUN
+	mCyAUBnHjc6Ju8WjBXZg66C8wrD5NFA==
+X-Received: by 2002:a5d:6f01:0:b0:492:b1c5:6db4 with SMTP id ffacd0b85a97d-4ec1cdfaac6mr1738184f8f.26.1797497301728;
+        Thu, 17 Dec 2026 00:48:21 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:67fa:886d:f506:99b3? ([2a01:e0a:106d:1080:67fa:886d:f506:99b3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd999a7eb4sm36624995e9.1.2026.12.17.00.45.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm11091815f8f.9.2026.12.17.00.48.20
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:45:05 -0800 (PST)
-Message-ID: <a9132908-7f14-4263-bcbb-34e56acf7e45@linaro.org>
-Date: Thu, 17 Dec 2026 09:45:04 +0100
+        Thu, 17 Dec 2026 00:48:21 -0800 (PST)
+Message-ID: <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
+Date: Thu, 17 Dec 2026 09:48:20 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v9 4/4] arm64: dts: amlogic: t7: khadas-vim4: enable the
- ethernet port
-To: Lucas Tanure <tanure@linux.com>, xianwei.zhao@amlogic.com,
- Andrew Lunn <andrew+netdev@lunn.ch>, davem@davemloft.net,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali
+ GPU
+To: Lucas Tanure <tanure@linux.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
+ <conor+dt@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
+ Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Igor Velkov <iav@iav.lv>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261128071610.27855-1-tanure@linux.com>
- <20261128071610.27855-5-tanure@linux.com>
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
+ Jianxin Pan <jianxin.pan@amlogic.com>,
+ Ronald Claveau <linux-kernel-dev@aliel.fr>,
+ linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ mfd@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pm@vger.kernel.org
+References: <20261213100421.907799-1-tanure@linux.com>
+ <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
+ <20261216154650.1406363-1-tanure@linux.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -126,12 +133,12 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261128071610.27855-5-tanure@linux.com>
+In-Reply-To: <20261216154650.1406363-1-tanure@linux.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_004507_901416_FBE79485 
-X-CRM114-Status: GOOD (  17.20  )
+X-CRM114-CacheID: sfid-20261217_004823_743500_36E99F35 
+X-CRM114-Status: GOOD (  24.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -144,78 +151,75 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/28/26 08:16, Lucas Tanure wrote:
-> The board carries a Realtek RTL8211F gigabit PHY on the external
-> management bus, connected to the MAC over RGMII. Its address pins
-> strap it to 1; it also answers on 0, the RTL8211F broadcast address,
-> so the vendor tree lists 0.
+On 12/16/26 16:46, Lucas Tanure wrote:
+> Hi Neil,
 > 
-> Enable the controller and the management bus multiplexer, hand the
-> controller the ethernet pins and point it at the PHY. RGMII needs a
-> delay on each of its two clocks. The board traces add none, so the PHY
-> adds both, which is what rgmii-id asks of it.
+> On 12/14/26 09:51, Neil Armstrong wrote:
+>> It would be better to reuse the current drm/meson by making it more
+>> modular, try to move the current GX/G12 code into callbacks and implement
+>> the T7 with this.
 > 
-> The PHY interrupt is on GPIOH_6, so link changes are reported, not
-> polled. The reset is an RC network on the board, not a SoC pin: no
-> reset line.
+> OK, I will do that. I compared the registers: of the 81 VPU registers in
+> the T7 driver that meson_registers.h also defines, 79 have the same
+> address as on G12A. Only the two OSD scaler control registers moved. So
+> most of the T7 VPU code is already in drm/meson, and the T7 part becomes
+> small: the encoder routing through the secure monitor, the per-OSD
+> colour matrix, the OSD blend and scaler setup, and the video clocks
+> through CCF.
 > 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->   .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 23 +++++++++++++++++++
->   1 file changed, 23 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> index 0fa83362b417..7b86ab2579aa 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> @@ -14,6 +14,7 @@
->   	compatible = "khadas,vim4", "amlogic,a311d2", "amlogic,t7";
->   
->   	aliases {
-> +		ethernet0 = &ethmac;
->   		serial0 = &uart_a;
->   		mmc0 = &sd_emmc_c;
->   		mmc1 = &sd_emmc_b;
-> @@ -256,6 +257,28 @@
->   	};
->   };
->   
-> +&ethmac {
-> +	status = "okay";
-> +	pinctrl-0 = <&eth_pins>, <&eth_rgmii_pins>;
-> +	pinctrl-names = "default";
-> +	phy-mode = "rgmii-id";
-> +	phy-handle = <&external_phy>;
-> +};
-> +
-> +&eth_phy {
-> +	status = "okay";
-> +};
-> +
-> +&ext_mdio {
-> +	external_phy: ethernet-phy@1 {
-> +		/* Realtek RTL8211FD-CG */
-> +		reg = <1>;
-> +
-> +		interrupt-parent = <&gpio_intc>;
-> +		interrupts = <GPIOH_6 IRQ_TYPE_LEVEL_LOW>;
-> +	};
-> +};
-> +
->   &i2c_m_ao_a {
->   	status = "okay";
->   	pinctrl-0 = <&i2c0_ao_d_pins>;
+> My plan:
+> 1. A refactor with no functional change: a per-SoC ops structure in the
+>     match data replaces the meson_vpu_is_compatible() checks in the
+>     plane, CRTC, VIU, VPP and HDMI encoder code. I can test G12 on a VIM3
+>     (G12B). I have no GX board, so I would need help to test GXBB, GXL
+>     and GXM.
+> 2. T7 VPU support as one more set of callbacks.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Great plan
 
-Thanks,
+> 
+> I would base this on Ronald's CCF series, because it also changes
+> meson_drv.c, meson_vclk.c and the VPU binding. Is that fine with you, or
+> should I wait until it is merged?
+
+Sync with Ronald, it's fine to rebase on pending patches
+
+> 
+>> Separate nodes, as today for GX/G12.
+> 
+> OK. The T7 HDMI transmitter becomes its own node and a drm_bridge driver
+> (DRM_BRIDGE_OP_HDMI), linked to VPU port 1 and to an hdmi-connector
+> node. The HDMI PLL and video clock setup stays on the VPU side, as
+> meson_encoder_hdmi does today.
+> 
+> Other changes for the next version:
+> - The T7 HDMI TX PHY has its own register block in the analog control
+>    area, accessed by MMIO, so I would keep it as a separate PHY driver.
+>    If you and Martin prefer it inside phy-meson-hdmi-tx.c once Ronald's
+>    series lands, I can move it there.
+
+OK for a separate phy if it doesn't duplicate too much code
+
+> - The clock patches (HDMI PLL fix, video, VPU and HDMI TX clocks) go to
+>    their own series. My vid-pll-div patch does the same as Ronald's
+>    03/18, so I drop it and use his.
+> - The cursor plane comes later, as a separate patch.
+
+I merged a patchset adding OSD2 for G12 on drm-misc-nect which can be used as cursor plane,
+base your code on this tree.
+
 Neil
+
+> 
+> Thanks,
+> Lucas
+
 
