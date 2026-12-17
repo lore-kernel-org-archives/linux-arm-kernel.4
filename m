@@ -2,92 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390C6606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:55:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CC3606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cT/X4cg+;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NwYOaOhS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wDkFoeq8;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FqqvPSox
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:MIME-Version:Message-Id:Date:Subject:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=hKAO+9Yfy6BLMBFooFH3+o3AwrhZ+Xtn/jyW8+NG0hs=; b=cT/X4cg+Ebym7hv8LdVWJ95C/s
-	PLDYMUpcKxcLAihJPMiKH22AHBS2MA3MUpci3j12j1PJlr79XO8PK2BMW20I/0L1IobjDhtpTBQVk
-	q1OmpRvo9cVJKe5MJQpJOE36JGyDa2VcV+tQpqk1O2wYEw/N3H90x/3ujjKQwdL2uVRevFK7hYfar
-	eTLcp7JwErGRzFyyIqYT8EOs3wDx4h/JIYeUBw4Ja91lS3H16EaalfBSnI7/NlkFs84UTqOpU9dBD
-	FL56q2bpfhpM5TtIlxafsHX8e0NgOrbJbObckW1M2/p+Ozl6BHF3eK5jdzDLTOx9HXL/urQMbHnAr
-	qP9+ofYw==;
+	Content-Type:Cc:To:In-Reply-To:References:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=9xPn8JzUVCPZjYvcI/twUAdMeXtgZm9067JmMJ2jRvc=; b=wDkFoeq8vfWkHJ
+	aXOlOXUKy8odshB6WFS8qvSQudqqamgKq3LI0Hu8+VJd0ILl2oNVs7pH2M9Ybu4jdYL1WYdv63OWn
+	c/yqJXipmbwzewNiJpv1JW+VwnAtywZeMxjiH1J6G6VPUhHYGr8KteG1kXt6itGUeEEHPyv+jv/cf
+	SrkYolwvpTFI1cT0KQRxyXt8Jlj4edCiPvrW6zysrQ7cfLUGjYagNXOU51MbfoAyRstJhYxmluw86
+	L7/puEn9b9VIz/q+gY/8MUG9MK3QZ1vySHSfGfb4H8x72n2DBwZIOWo+tM/+Mgi/L0Ax+rCH5ifIS
+	Fr78NmO//y2FH7HCtOHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeB1O-0000000Gnls-3RQU;
-	Thu, 17 Dec 2026 12:55:46 +0000
+	id 1xeB1b-0000000GnsS-0Lxi;
+	Thu, 17 Dec 2026 12:55:59 +0000
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeB1K-0000000Gnkr-2pl1
+	id 1xeB1Q-0000000GnmI-27TJ
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 12:55:45 +0000
+	Thu, 17 Dec 2026 12:55:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797512141;
+	s=mimecast20190719; t=1797512147;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=hKAO+9Yfy6BLMBFooFH3+o3AwrhZ+Xtn/jyW8+NG0hs=;
-	b=NwYOaOhSEY9XzZDVCgDmGcgAgwU0ePp8WDSxGIysjHZxIJu38dho2Z4V1X++te88/U82t8
-	NOSwhP1e3jQn/ktJCmFt/DOROZvn2wH9r8Z9GuzLo0a7u6f2F9hL0KsmLBJBYZIdqM0URB
-	yCwyCcjxf3hYWiE2ExA/v+oOWuyRru8=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9xPn8JzUVCPZjYvcI/twUAdMeXtgZm9067JmMJ2jRvc=;
+	b=FqqvPSoxjiRFshKvjuBYwOLwBkgV2ScJIWBfn5OsSa8WZH9sxXbJ7lEezRiVLhkowkItkW
+	CZOoTY7068Eze62kQetkJ3WPw18csEDGhxgrZdGntwI1dXWXEv/heexytsDT6KoTSAeK3V
+	wXyQ2M+bgE8FKvIfSBuarrNbvSOH2FM=
 Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
  [209.85.210.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-516-DDfpDMjnNhi3RHfWpOpr_Q-1; Thu, 17 Dec 2026 12:55:39 +0000
-X-MC-Unique: DDfpDMjnNhi3RHfWpOpr_Q-1
-X-Mimecast-MFC-AGG-ID: DDfpDMjnNhi3RHfWpOpr_Q_1797512138
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e2baaf7599so823978b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 04:55:39 -0800 (PST)
+ us-mta-378-9u5lJx_4MDyQ8iBLkEEhwA-1; Thu, 17 Dec 2026 12:55:45 +0000
+X-MC-Unique: 9u5lJx_4MDyQ8iBLkEEhwA-1
+X-Mimecast-MFC-AGG-ID: 9u5lJx_4MDyQ8iBLkEEhwA_1797512145
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e2f8d587a0so616432b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 04:55:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797512138; x=1798116938;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hKAO+9Yfy6BLMBFooFH3+o3AwrhZ+Xtn/jyW8+NG0hs=;
-        b=s6nHOq9+QWKNQQpA9moq8XUw9tuUQChKfi9yO42hUkC5Ko4ofb0nO8ZikQi8ay1QFz
-         jxqm3kfa98H+JlTpdZNaKcUjI+CONBRsYk2/qiZq0mAzcs1U9IBcDPVDckS1hiWcXlle
-         ig51r/Z1aC8mMuAJO0g405msQPjhuElDHNDMc9G+ZOdfMDB1X5HiXUpmc+fkEfV9xlxU
-         uAyWeAlhZrzVX0R/a2Pyf0PZ05wV+OtEz/lVZFOALVr8u0l7N3/fsjTzudnMkUikDMSG
-         o0E0uzJ+lWcWA/RMi4Fpz9XI3yAWGbEdTH7H9EzFUKy5msaAX6Q7wbyg2gMcV9g/9KFv
-         i08A==
-X-Gm-Message-State: AB4q+uGAVtWZmfgDhlfoDuyuT+S8pp659fMO5XPaLfFOPn7cwnORvupB
-	LTC19PxKOpAFLrChD3bCJITgMxXpPjN9LgryzdmQLlQtv+h1SeW2DIjSVM5az1QW9nPE5hEXqs2
-	WcGz1bGSkCUFHfwtYDt5lXnHG0ITNuuK/ygy/2fxRKC7GkKEy+Uagg6xBRuRTWqs0VwwYcFaP1l
-	qn
-X-Gm-Gg: AZFdTZdqeDr50ZvFgtSwkCR4GOVu4SuVnnHV/Fqp+7v5FYar7JccyL+FTdnTtNNYTtT
-	iwNeZZvZvXs99RE8u22m/keay7T+Ko2mAIvY9Og9oBf1pc/2E/rKnFWoSXQFBYMdt1F+cRBqW5C
-	7VAWYwCIhXM3n1DcbXA/eeHL5kMG3oj5ApdVyLFizlCjLs25NOkIgoxT7IgZPpf3n9GqlpJv16T
-	eLhpYnbLiVv3HxeV+4Ixm1AQEDtc555LuYVqk4TT8abppPxHBxl2dCaPBFcXdby8+GsGHSXrqnK
-	cCHehUrIC/RNNID1X/Hie5raUv0wvwvWxvIh5He1eaQL6U7f82Fy0SIeAE2TGQ0i8fHrmH4sPf8
-	a9i0DmlpdhFWB1B47c4dYQTTlsVUk7wxpOxTaGv/3jTRYZhGgwMW1JgYVrexnsqWkd9QEyj9EZf
-	I=
-X-Received: by 2002:a05:6a00:2c89:b0:890:92c9:9630 with SMTP id d2e1a72fcca58-8f212b9b190mr1380794b3a.60.1797512138242;
-        Thu, 17 Dec 2026 04:55:38 -0800 (PST)
-X-Received: by 2002:a05:6a00:2c89:b0:890:92c9:9630 with SMTP id d2e1a72fcca58-8f212b9b190mr1380772b3a.60.1797512137774;
-        Thu, 17 Dec 2026 04:55:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797512145; x=1798116945;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9xPn8JzUVCPZjYvcI/twUAdMeXtgZm9067JmMJ2jRvc=;
+        b=ul/Jn2oWlL5kea92nG/BUeJ1OpSi+9X9IBnHIlvD40icpChiUNAdH2h/nuApfOgFls
+         n5FQujKa/cps8pUN2TiE1M9RV2zOpnJwJxMk3XUtY0U15S/R9jl92pFuYevVcRFwUwt7
+         E5WTMuCh60eZkTg7afTpHtBQTDPZlnmz0tWXfDSJCDF5fCXxhxfwcVSp8hayPAaKZ4Qn
+         72I2r2dj07lmGFZwPKS2wnlBGLdnUbpMShw2ooBQoPIM8iIBmTEo0WLOLHV0HdC9U4oZ
+         FVpXe5kcjtLJm7xBWKCVBxR8bNGkATfwL4pX/UakR+nrfAGqhV3sLd8+qvhIVmUhmvUD
+         lx9g==
+X-Gm-Message-State: AB4q+uHdtdvXa+TMvaYXVJN0+Imtxis1y037JaHww5QQQ+f/Z9u64KZb
+	cBPxtIybAyoatKPeO5ZQEMSdIDtONvDjd9bLI9z8P555snOGb38AZRWlodz/ggPM6sSnqMGJL9f
+	r3nHigTjxKEDQmhyaOfNRy/i8dSU4d6gnj1HSOqaom6MlNdELrWQ5PKuk2Pu/2jlZ2s+TBOFBsI
+	6/
+X-Gm-Gg: AZFdTZcwOF5Xq7VFaf8nMdtkVTmtB/+wbZZ0qpRx2deV4TB0sPpEvR8HSMeLBjtKQ9B
+	pR7UYN4GnI+YaTW6nWubgUrk+lhXwlTJbtmUDaRiUOnzErzyJFKfpo9NICuAL4oJg/7/LM3A5HK
+	DR7spBedxQUJmjq7yD+EMzbPdNmYkGHJ/p5uNy6KkH4SOLjwJkKSyNdElxx8mvNmRrE6gN6CYJ6
+	2PfJ5Z1WYC4QmeozVrrcMODPcFCaElR0n4OhAntH/KgFb9ojktUBBfR1q9gLBJlf/JOe3J6JdCD
+	g6U0XtzfMVp9qjG5hoFiCyQnDglbITNI0gDkoj0zYmk9YsomXL2F4UHPGx9TMbGt/XL/+TgsVpN
+	GZzwXHw+/6IMCaI0KI5hIVHn+QfAxmSHx3/BsFIh5ivQhHkGyCK0DqWErtHT1NOOSMn8i+QVLkm
+	Q=
+X-Received: by 2002:a05:6a00:3d56:b0:8e2:aea0:116b with SMTP id d2e1a72fcca58-8f212995480mr1478287b3a.58.1797512144597;
+        Thu, 17 Dec 2026 04:55:44 -0800 (PST)
+X-Received: by 2002:a05:6a00:3d56:b0:8e2:aea0:116b with SMTP id d2e1a72fcca58-8f212995480mr1478249b3a.58.1797512144057;
+        Thu, 17 Dec 2026 04:55:44 -0800 (PST)
 Received: from [127.0.0.1] ([115.110.236.142])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm8270505b3a.53.2026.12.17.04.55.32
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm8270505b3a.53.2026.12.17.04.55.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:55:37 -0800 (PST)
+        Thu, 17 Dec 2026 04:55:43 -0800 (PST)
 From: Mukesh Pilaniya <mpilaniy@redhat.com>
-Subject: [PATCH v3 0/3] arm64: kexec_file: load EFI zboot images directly
-Date: Thu, 17 Dec 2026 18:25:21 +0530
-Message-Id: <20261217-zboot-loader-v3-0-3937e270e58a@redhat.com>
+Date: Thu, 17 Dec 2026 18:25:22 +0530
+Subject: [PATCH v3 1/3] arm64: kexec_file: add EFI zboot image loader
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw7CIBQFf6VhLeZCbbWu/A/jgsfFYrQYQKI2/
- XehbtTE5SRn5owkoLcYyLYaicdkg3VDhnpREdWL4YjU6syEA28Zh44+pXORnp3Q6ClC3WGzkS0
- oIFm5ejT2Puf2hzeHmzyhiqVRFr0N0fnH/JdY2f1JJ0aBCt61zWoNsjVs51H3Ii6Vu5DSTvzDZ
- vBj82wjE2CMEUqz7suepukFh59ZZPkAAAA=
-X-Change-ID: 20261209-zboot-loader-e039e58b60c0
+Message-Id: <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
+References: <20261217-zboot-loader-v3-0-3937e270e58a@redhat.com>
+In-Reply-To: <20261217-zboot-loader-v3-0-3937e270e58a@redhat.com>
 To: Catalin Marinas <catalin.marinas@arm.com>, 
  Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
  Andrew Morton <akpm@linux-foundation.org>, 
@@ -102,13 +100,13 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: mOAzuyxsD15GPxPfMQwy8aSLzjuogghmMXwF3nI6p7k_1797512138
+X-Mimecast-MFC-PROC-ID: J2DHm8mqwyRWMHnvoHAA6NP234eewBsCEJd4qQtEDlM_1797512145
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_045543_315087_AC958994 
-X-CRM114-Status: GOOD (  17.05  )
+X-CRM114-CacheID: sfid-20261217_045548_610348_7E170EFA 
+X-CRM114-Status: GOOD (  27.30  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -128,86 +126,350 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On arm64 with CONFIG_EFI_ZBOOT, the kernel a distribution installs as
-/boot/vmlinuz is an EFI zboot image: a PE/COFF wrapper around a compressed
-bare Image, with only the outer PE signed for Secure Boot. kexec_file_load()
-has no loader for that format -- arm64 only understands the bare Image -- so a
-zboot kernel is rejected at probe with -ENOEXEC and cannot be loaded. Under
-Secure Boot, where kexec_file_load() is the only interface that verifies the
-signature, this leaves kdump with no crash kernel.
+On arm64 with CONFIG_EFI_ZBOOT the installed vmlinuz is an EFI zboot
+image: a signed PE/COFF wrapper around a gzip-compressed bare Image.
+kexec_file_load() only has a loader for the bare Image, so it rejects a
+zboot file at probe with -ENOEXEC; under Secure Boot, where it is the
+only interface that verifies the signature, this leaves kdump without a
+crash kernel.
 
-This series adds a kexec_file loader for zboot: verify the PE signature
-over the whole file, decompress the payload in the kernel, and load the
-resulting Image through the existing arm64 Image loader. Both formats
-Makefile.zboot can emit are supported: gzip (default) and zstd
-(CONFIG_KERNEL_ZSTD), including images built before 0b2c29fb68f8 that
-used the zstd22 name and a trailing size word.
-
-  Patch 1 adds the loader and the CONFIG_KEXEC_ZBOOT option (gzip only).
-  Patch 2 registers it in the arm64 kexec_file loader list.
-  Patch 3 adds zstd support.
-
-Testing (QEMU, aarch64), for gzip, zstd and legacy zstd22 zboot:
-  - with signature enforcement (lockdown on): the signed image loads,
-    unsigned and tampered images are rejected, and a crash kernel stages
-    (kexec_crash_loaded=1); with enforcement off all of them load.
-  - a malformed zstd payload is rejected before any allocation, even when
-    the PE signature over it is valid.
-  - the bare Image path still loads, confirming the loader list ordering
-    did not regress it.
+Add a kexec_file loader for zboot, enabled by the new CONFIG_KEXEC_ZBOOT
+option: verify the PE signature over the whole file, decompress the gzip
+payload in the kernel, and load the resulting Image through the existing
+Image loader.
 
 Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 ---
-Changes in v3:
-- Patch 1: make CONFIG_KEXEC_ZBOOT a hidden bool that defaults to y, since the prompt did not buy much
-- Patch 1: reject an Image whose image_size is smaller than the payload or
-  whose image_size + text_offset wraps, per Sashiko:
-  https://lore.kernel.org/all/sashiko-outbox-261131@kernel.org/
-- Patch 3: accept the legacy zstd22 compression type written by kernels before 0b2c29fb68f8
-- Link to v2: https://patch.msgid.link/20261210-zboot-loader-v2-0-e1a0fffacd19@redhat.com
+ arch/arm64/Kconfig              |   1 +
+ arch/arm64/kernel/Makefile      |   1 +
+ arch/arm64/kernel/kexec_zboot.c | 271 ++++++++++++++++++++++++++++++++++++++++
+ kernel/Kconfig.kexec            |  10 ++
+ 4 files changed, 283 insertions(+)
 
-Changes in v2:
-- Patch 1: fix Kconfig placement; fix header (load_size/static_assert/MAGIC/PE checks); harden gzip; add memsz overflow guard
-- Patch 3: fix zstd size discovery (FCS + legacy fallback) and help text ( Chris Down suggestion)
-- Link to v1: https://patch.msgid.link/20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index f28c54007cf9..1aca2e8a92ec 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -91,6 +91,7 @@ config ARM64
+ 	select ARCH_SUPPORTS_KEXEC_HANDOVER
+ 	select ARCH_SUPPORTS_KEXEC_IMAGE_VERIFY_SIG
+ 	select ARCH_SUPPORTS_KEXEC_SIG
++	select ARCH_SUPPORTS_KEXEC_ZBOOT
+ 	select ARCH_SUPPORTS_RMM
+ 	select ARCH_SUPPORTS_RT
+ 	select ARCH_SUPPORTS_SCHED_SMT
+diff --git a/arch/arm64/kernel/Makefile b/arch/arm64/kernel/Makefile
+index fc5d1a0c38b3..3a795190cf91 100644
+--- a/arch/arm64/kernel/Makefile
++++ b/arch/arm64/kernel/Makefile
+@@ -65,6 +65,7 @@ obj-$(CONFIG_ELF_CORE)			+= elfcore.o
+ obj-$(CONFIG_KEXEC_CORE)		+= machine_kexec.o relocate_kernel.o	\
+ 					   cpu-reset.o
+ obj-$(CONFIG_KEXEC_FILE)		+= machine_kexec_file.o kexec_image.o
++obj-$(CONFIG_KEXEC_ZBOOT)		+= kexec_zboot.o
+ obj-$(CONFIG_ARM64_RELOC_TEST)		+= arm64-reloc-test.o
+ arm64-reloc-test-y := reloc_test_core.o reloc_test_syms.o
+ obj-$(CONFIG_CRASH_DUMP)		+= crash_dump.o
+diff --git a/arch/arm64/kernel/kexec_zboot.c b/arch/arm64/kernel/kexec_zboot.c
+new file mode 100644
+index 000000000000..e7b4315d4594
+--- /dev/null
++++ b/arch/arm64/kernel/kexec_zboot.c
+@@ -0,0 +1,271 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Kexec loader for EFI zboot images (vmlinuz.efi): a signed PE/COFF wrapper
++ * around a gzip-compressed arm64 Image. Verify the signature over the whole
++ * file, decompress the payload, and load the Image with the arm64 Image
++ * loader. zlib is used directly as the lib/decompress_* helpers are __init
++ * only.
++ */
++
++#define pr_fmt(fmt)	"kexec_file(zboot): " fmt
++
++#include <linux/crc32.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/kernel.h>
++#include <linux/kexec.h>
++#include <linux/overflow.h>
++#include <linux/pe.h>
++#include <linux/sizes.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
++#include <linux/vmalloc.h>
++#include <linux/zlib.h>
++
++#include <asm/image.h>
++
++/* EFI zboot header; see drivers/firmware/efi/libstub/zboot-header.S. */
++struct arm64_zboot_header {
++	__le32	msdos_magic;		/* "MZ" */
++	char	image_type[4];		/* "zimg" */
++	__le32	payload_offset;
++	__le32	payload_size;
++	__le64	load_size;		/* decompressed Image size */
++	char	compression_type[32];	/* "gzip" */
++	__le32	linux_magic;		/* LINUX_PE_MAGIC */
++	__le32	pe_header_offset;
++};
++
++static_assert(sizeof(struct arm64_zboot_header) == 0x40);
++
++/* gzip framing (RFC 1952): 10-byte header, 8-byte trailer. */
++#define GZIP_HEADER_LEN		10
++#define GZIP_TRAILER_LEN	8
++
++/* Sanity bound on the decompressed Image size. */
++#define ZBOOT_MAX_IMAGE_SIZE	SZ_1G
++
++/* Kept alive until the loaded segments have been copied. */
++struct arm64_zboot_loader_data {
++	void *image_buf;
++};
++
++/* Validate the header and locate the gzip payload. */
++static int zboot_parse(const char *buf, unsigned long len,
++		       const u8 **payload, unsigned long *payload_len)
++{
++	const struct arm64_zboot_header *h = (const void *)buf;
++	u32 off, size;
++
++	if (!buf || len < sizeof(*h))
++		return -ENOEXEC;
++
++	if ((le32_to_cpu(h->msdos_magic) & 0xffff) != IMAGE_DOS_SIGNATURE ||
++	    memcmp(h->image_type, "zimg", sizeof(h->image_type)) ||
++	    le32_to_cpu(h->linux_magic) != LINUX_PE_MAGIC ||
++	    le32_to_cpu(h->pe_header_offset) < sizeof(*h) ||
++	    le32_to_cpu(h->pe_header_offset) >= len)
++		return -ENOEXEC;
++
++	if (strncmp(h->compression_type, "gzip", sizeof(h->compression_type)))
++		return -ENOEXEC;
++
++	off = le32_to_cpu(h->payload_offset);
++	size = le32_to_cpu(h->payload_size);
++
++	/* Payload (with gzip framing) must lie within the file. */
++	if (off < sizeof(*h) || off > len || size > len - off ||
++	    size < GZIP_HEADER_LEN + GZIP_TRAILER_LEN)
++		return -ENOEXEC;
++
++	if (payload) {
++		*payload = (const u8 *)buf + off;
++		*payload_len = size;
++	}
++	return 0;
++}
++
++static int zboot_probe(const char *kernel_buf, unsigned long kernel_len)
++{
++	return zboot_parse(kernel_buf, kernel_len, NULL, NULL);
++}
++
++/* Inflate a gzip stream into a pre-sized buffer and check its CRC. */
++static int zboot_gunzip(const u8 *in, unsigned long in_len,
++			void *out, unsigned long out_len)
++{
++	struct z_stream_s strm = {};
++	unsigned long hdr = GZIP_HEADER_LEN;
++	const u8 *nul;
++	u32 crc;
++	int rc, flg;
++
++	/* gzip magic (1f 8b) + deflate method (08), then the flag byte. */
++	if (in[0] != 0x1f || in[1] != 0x8b || in[2] != 0x08)
++		return -EINVAL;
++	flg = in[3];
++	if (flg & 0xe0)				/* FDICT or reserved bits */
++		return -EINVAL;
++
++	if (flg & 0x04) {			/* FEXTRA */
++		if (hdr + 2 > in_len)
++			return -EINVAL;
++		hdr += 2 + get_unaligned_le16(in + hdr);
++		if (hdr > in_len)
++			return -EINVAL;
++	}
++	if (flg & 0x08) {			/* FNAME */
++		nul = memchr(in + hdr, 0, in_len - hdr);
++		if (!nul)
++			return -EINVAL;
++		hdr = nul - in + 1;
++	}
++	if (flg & 0x10) {			/* FCOMMENT */
++		nul = memchr(in + hdr, 0, in_len - hdr);
++		if (!nul)
++			return -EINVAL;
++		hdr = nul - in + 1;
++	}
++	if (flg & 0x02)				/* FHCRC */
++		hdr += 2;
++	if (hdr > in_len - GZIP_TRAILER_LEN)
++		return -EINVAL;
++
++	strm.workspace = vmalloc(zlib_inflate_workspacesize());
++	if (!strm.workspace)
++		return -ENOMEM;
++
++	rc = zlib_inflateInit2(&strm, -MAX_WBITS);
++	if (rc != Z_OK) {
++		vfree(strm.workspace);
++		return -EIO;
++	}
++
++	strm.next_in = (u8 *)in + hdr;
++	strm.avail_in = in_len - hdr - GZIP_TRAILER_LEN;
++	strm.next_out = out;
++	strm.avail_out = out_len;
++
++	rc = zlib_inflate(&strm, Z_FINISH);
++	zlib_inflateEnd(&strm);
++	vfree(strm.workspace);
++
++	if (rc != Z_STREAM_END || strm.total_out != out_len ||
++	    strm.avail_in)
++		return -EIO;
++
++	/* Check the payload against the gzip trailer CRC32. */
++	crc = crc32_le(~0, out, out_len) ^ ~0;
++	if (crc != get_unaligned_le32(in + in_len - GZIP_TRAILER_LEN))
++		return -EBADMSG;
++
++	return 0;
++}
++
++static void *zboot_load(struct kimage *image,
++			char *kernel, unsigned long kernel_len,
++			char *initrd, unsigned long initrd_len,
++			char *cmdline, unsigned long cmdline_len)
++{
++	struct arm64_zboot_loader_data *ldata;
++	struct arm64_image_header *h;
++	const u8 *payload;
++	unsigned long payload_len;
++	void *image_buf, *ret;
++	u64 image_size, text_offset, memsz;
++	u32 isize;
++	int rc;
++
++	rc = zboot_parse(kernel, kernel_len, &payload, &payload_len);
++	if (rc)
++		return ERR_PTR(rc);
++
++	/* The gzip trailer's last 4 bytes hold the uncompressed size. */
++	isize = get_unaligned_le32(payload + payload_len - 4);
++	if (isize < sizeof(struct arm64_image_header) ||
++	    isize > ZBOOT_MAX_IMAGE_SIZE) {
++		pr_err("Implausible decompressed size %u\n", isize);
++		return ERR_PTR(-EINVAL);
++	}
++
++	image_buf = vmalloc(isize);
++	if (!image_buf)
++		return ERR_PTR(-ENOMEM);
++
++	rc = zboot_gunzip(payload, payload_len, image_buf, isize);
++	if (rc) {
++		pr_err("Failed to decompress payload: %d\n", rc);
++		goto err_free_buf;
++	}
++
++	/* The decompressed payload must be a bare arm64 Image. */
++	rc = kexec_image_ops.probe(image_buf, isize);
++	if (rc) {
++		pr_err("Decompressed payload is not an arm64 Image: %d\n", rc);
++		goto err_free_buf;
++	}
++
++	h = image_buf;
++	image_size = le64_to_cpu(h->image_size);
++	text_offset = le64_to_cpu(h->text_offset);
++
++	/*
++	 * image_load() drops text_offset again, so the Image must fit in
++	 * image_size; its ALIGN() also wraps near ULONG_MAX and would make
++	 * it retry the same memory hole forever.
++	 */
++	if (image_size < isize ||
++	    check_add_overflow(image_size, text_offset, &memsz) ||
++	    memsz > ULONG_MAX - (PAGE_SIZE - 1)) {
++		pr_err("Invalid size in the Image header\n");
++		rc = -EINVAL;
++		goto err_free_buf;
++	}
++
++	kexec_dprintk("Inflated %lu byte payload into %u byte Image\n",
++		      payload_len, isize);
++
++	ldata = kzalloc_obj(*ldata);
++	if (!ldata) {
++		rc = -ENOMEM;
++		goto err_free_buf;
++	}
++
++	/* Hand the decompressed Image to the normal arm64 Image loader. */
++	ret = kexec_image_ops.load(image, image_buf, isize, initrd, initrd_len,
++				   cmdline, cmdline_len);
++	if (IS_ERR(ret)) {
++		rc = PTR_ERR(ret);
++		kfree(ldata);
++		goto err_free_buf;
++	}
++
++	/* image_buf is now a kexec segment; freed in zboot_cleanup(). */
++	ldata->image_buf = image_buf;
++	return ldata;
++
++err_free_buf:
++	vfree(image_buf);
++	return ERR_PTR(rc);
++}
++
++static int zboot_cleanup(void *loader_data)
++{
++	struct arm64_zboot_loader_data *ldata = loader_data;
++
++	if (ldata)
++		vfree(ldata->image_buf);
++
++	return 0;
++}
++
++const struct kexec_file_ops kexec_zboot_ops = {
++	.probe = zboot_probe,
++	.load = zboot_load,
++	.cleanup = zboot_cleanup,
++#ifdef CONFIG_KEXEC_IMAGE_VERIFY_SIG
++	.verify_sig = kexec_kernel_verify_pe_sig,
++#endif
++};
+diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
+index b7e29e4d4ad0..46cc056acd8f 100644
+--- a/kernel/Kconfig.kexec
++++ b/kernel/Kconfig.kexec
+@@ -120,6 +120,16 @@ config KEXEC_BZIMAGE_VERIFY_SIG
+ 	help
+ 	  Enable bzImage signature verification support.
+ 
++config ARCH_SUPPORTS_KEXEC_ZBOOT
++	bool
++
++config KEXEC_ZBOOT
++	bool
++	default y if ARCH_SUPPORTS_KEXEC_ZBOOT
++	depends on KEXEC_FILE
++	select CRC32
++	select ZLIB_INFLATE
++
+ config ARCH_SUPPORTS_KEXEC_JUMP
+ 	bool
+ 
 
-To: Catalin Marinas <catalin.marinas@arm.com>
-To: Will Deacon <will@kernel.org>
-To: Mark Rutland <mark.rutland@arm.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-To: Baoquan He <baoquan.he@linux.dev>
-To: Mike Rapoport <rppt@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>
-To: Pratyush Yadav <pratyush@kernel.org>
-To: Nick Terrell <terrelln@fb.com>
-To: David Sterba <dsterba@suse.com>
-To: Jonathan Corbet <corbet@lwn.net>
-To: Shuah Khan <skhan@linuxfoundation.org>
-To: Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: kexec@lists.infradead.org
-Cc: linux-doc@vger.kernel.org
-
----
-Mukesh Pilaniya (3):
-      arm64: kexec_file: add EFI zboot image loader
-      arm64: kexec_file: register the EFI zboot loader
-      arm64: kexec_file: support zstd zboot images
-
- arch/arm64/Kconfig                     |   1 +
- arch/arm64/include/asm/kexec.h         |   3 +
- arch/arm64/kernel/Makefile             |   1 +
- arch/arm64/kernel/kexec_zboot.c        | 359 +++++++++++++++++++++++++++++++++
- arch/arm64/kernel/machine_kexec_file.c |   3 +
- kernel/Kconfig.kexec                   |  11 +
- 6 files changed, 378 insertions(+)
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20261209-zboot-loader-e039e58b60c0
-
-Best regards,
---  
-Mukesh Pilaniya <mpilaniy@redhat.com>
+-- 
+Git-155)
 
 
