@@ -2,129 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC1D606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:07:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8107606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NYabE3oX;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umXEQQzf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jyKoD1ii;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XSCuP4Hy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=seHoHlBoz5vmY+eLM3j6R7o9Einf/OUhFKeBO9dG5WA=; b=NYabE3oXeXXsaW
-	FszS6Fj5EptvO36lqa7lMRhlDhAl0Og+KwGxDIBFpgSYt7ThpdjlQw3sDutrr2JhAI4rhr59cc9sH
-	lWy+1g/7JI+7o3bldE18FgVvJxuqs9emfCMRcBScEvByOvlPGg9rZgZPOoKfWJFdWxMMlzWqUlgR6
-	CoWl70NATUNxCrm5NNJlLuaN1gAjWSQdNybezznMlmRpPHPXqRZalrnxsubA2EW/MWzjIrV/4twS1
-	UBDabADmrzMYWNHXF+YRO+kI2pXx0VCeUxIptSZ863z0HdTejfB21JxqRsSsSuFOBKiEmDXRytbvE
-	X/lWIcbQqs2D+plcS2QQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wp94yAd3z4hmxr79CRGWq29W43LNZk66U370w0/mv2w=; b=jyKoD1iiMu/hv0h7aOJGu648jg
+	51qYuQs2kNVf1s0NS4nMDN7WMG7wyHppJwjVhIbyi/zTDPjcY/QTsPaVFR+X4qgmVZ460LK1MQwq3
+	cn4IMC/tZcdK/Fwd/QhoO9tWrEz0+j9GvJ4srsi199HmtPf0qmMP3uRBWpDUhPnqMjFKwCpiLgHJ+
+	GV80Xl6TUK3lPLdI8H01jUZcl529hNvnCsgp0MFEHEqNMuQFmFRGYaWpkpwVLJd9arvNKLV4//28/
+	dJLs9mBcTM+t+SrSODp/AFguwpF45Eco+4l0+rSBl/Do3dUdZlY2XmfeNtjqLIg1+YJopmqePmmnk
+	tbRaGt0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7S5-0000000GAKs-3pAo;
-	Thu, 17 Dec 2026 09:07:05 +0000
-Received: from mail-vk1-xa31.google.com ([2607:f8b0:4864:20::a31])
+	id 1xe7XU-0000000GAux-3lbd;
+	Thu, 17 Dec 2026 09:12:40 +0000
+Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7S0-0000000GAJ9-2dR9
+	id 1xe7XQ-0000000GAuU-1s24
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 09:07:04 +0000
-Received: by mail-vk1-xa31.google.com with SMTP id 71dfb90a1353d-5f03f54a003so335836e0c.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 01:07:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797498419; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MvB+2Lm+bgiIg13YM5uM3dn9PLeG3xHTE12JMmTPe+qTYRaatZMtc9QZR+Lt0ipAmb
-         5LOsKA+e8KfbZIqUvM4geatHNoFVbLhaUvPRyuffn+V2g269OFgRMpddBQVZatu8/NwN
-         rwwbLyJ6zJ7rwyyvNwR0X2afzHKsaGT1oShoCyDkjF/e9wuhj5lB690+6uZtR36dkCtm
-         fj5vWheiXFt7tUnSOLcgu1kjChNyyR3groFCxj/S5P9iif5IuiQpQbx21kttN+LpMAui
-         5o4/xdIctlJQ0b5cbv/+sZyMLU8N9RnVQZdqUzRQ7pt68/xj/cTPQljxjWLY8lm2Wqfg
-         8RFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=seHoHlBoz5vmY+eLM3j6R7o9Einf/OUhFKeBO9dG5WA=;
-        fh=oXDlf24M23vVvXK1oDSMZokktHLpOYsNAZXVOHvPalE=;
-        b=Ku1HXzM3IcL6qeN6U3dICjAZUYh1/G3wJ+ZvgBaBamH71uLU/bh1MhH9enCHBAtcal
-         UImXhhwATZTKn3Y1kjTg4VPsX5u+j380YWAY2Y/ifhgPsQ7r4Ph9BEfXJ7NWLVL6XJ8q
-         4dUa6j7HG4MASbZmZn0ya0DR6fMY+YR/urSYyoNpouj+/uBu62bO91tHKouB3zR3aKlF
-         Kg8isXGmiOIu8AZsFD6TkOrkQ6I1FwgpVRB/2r3OhwbbSAAUCMxqQ0ebX8x1ImtMgSbQ
-         vIPD34y8oK6OT25QAHw0/EpuYr98C9aBJuoduGtO3b7kfc1l7hcDnkUGzlKCIHFwcdBE
-         XEEw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797498419; x=1798103219; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=seHoHlBoz5vmY+eLM3j6R7o9Einf/OUhFKeBO9dG5WA=;
-        b=umXEQQzfMQ/C+EDX7y3SoETqlmGYkGYW2XTgNxaAq+ZET+VPkonmeZrQuJpF7Qa9r5
-         HbKSLwiFbbhPqXGCsqkM+xgIk06iqvayhTI6b+zqqdGaFcnsYIcRCrymOoiWbC9Y4TeD
-         ZOasRC+/dsuKFQSi2t5dk+JQU0arU6+RYunjYiuRbxrMURasISgbru9IQwXYHZZ1mzdu
-         CPml51nm7UR0zUlKkfdE1spTKSB0uubKzXCwUwasv8lhYuiNBpR0arFqPsFewcALgeVn
-         xwDnHilmPN8UBm9iJG+tJfh0abzXMP0AtoCZQontugERsbBFVwSG/r53M5iE1w77HoPG
-         I4ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797498419; x=1798103219;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=seHoHlBoz5vmY+eLM3j6R7o9Einf/OUhFKeBO9dG5WA=;
-        b=OVAR+uuiGGSDcKdkxEaHCYzX0QdezjPl/JAwQypsu0CLDkwzrDb/jVScsT+6r6KFPX
-         UM7jx3K96INWC2oMAEvEkhcKTnvnspMQ+lfDHYWkmO/trrcKvO4lrMFKu/zDv2mcU9Nc
-         F/VH5KlGN6COqF6C8w2hPpr/oeBMVu0QuTKZSKJxFDadYSQqHFbswQ0BI5Kl/NytEIL6
-         ijZ/ta370SfFtinZw+/nDmQRwmWIuQVxMTJzge8dELUbxCS00oh7sPOboiMZjYT5EZor
-         syORL2RTT3EmVUTuQQlXg5/DJTAW9aMdhf2EWHOrCgQejTcNwZ0qyvotcpvHT7N3UAVU
-         OvAw==
-X-Forwarded-Encrypted: i=1; AL+hErG14tm/V6WcbwGF7hdKczDAy3eFhTjRQOZCBzhj2Zkmdh6+lsNhq002njV80adeaCuyeQgSNEM+75AEC/yRwBsx@lists.infradead.org
-X-Gm-Message-State: AB4q+uHbGfZXF0wYHLiRx+8/Qn1lEAgzQFziwSq/CmallCuFea05See6
-	u7ppJ2QaUpR7MqOm3GnepcFH5qeUp3Gmi96v4FcZraNpbjyU2IS+ToE4fN71QZV723a575PGSvw
-	Zjj5eF8gzj3mNN41bbZ64YRU6/uFXXyI=
-X-Gm-Gg: AZFdTZd1EuV906Qu/FbFsJIGH+3cYiLGVroHXg3wGazEVyCpBhN3EZ47JlPygcZwo3n
-	gpXdWjmkS4ymYIPURKxhS6fXFEKJFWb4D/OLsjw0Li6oU5eEChDU8aoF8NfZTgaCRTUuLuVxRUZ
-	6pUbdTdNaPozWW9gKfISC41rTFkzjJbG2AMWakSlw66xNUL58VdtU3G2cjuCzSxwq56732FV5rw
-	vKN9kHUBUnn8b+BGep1zgY7LQjp0DLabQqiVzerJJS+l11XC+8oE0gBC0/yeNL8U2Hf73MbOI04
-	ypDpUw9hgbLjDghOmgc+C0Fym2jvba9v/bOCwrnYZjkQCjszsmEPrB3U0mMCffMriuH1d2p4wYL
-	96GbSrz4/psgTf+XjWFNS9wJDdGQlOuFKxin1WEf/l9x7x5n25u0X+Smr7VLl8H08b/oH4Zvzc5
-	lVKld5b9x9CUWcgR+3k/XP75Q64NFzHT4MOcqSKW9/kR26cvwZaTwnpdsqXz15jaw+m4Hy6pXpw
-	N/QawbqxLKN5Q6fCUuZhZG4UMWDS7mnhwFRfViOWmsddwQM53bc
-X-Received: by 2002:a05:6122:ec6:b0:5f0:145a:1b5d with SMTP id
- 71dfb90a1353d-5f1bfb7ff9cmr282994e0c.8.1797498419401; Thu, 17 Dec 2026
- 01:06:59 -0800 (PST)
+	Thu, 17 Dec 2026 09:12:39 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=wp94yAd3z4hmxr79CRGWq29W43LNZk66U370w0/mv2w=;
+	b=XSCuP4HyCa8rj4+dA/3gj5yNDQ/NG2YrsSzsMb2qh+76grfAx76Zd7lpaSO5SLurfiHBYCA3u
+	IfqNcb/vpN7kcwlZtvAwD7SEP4uqI35tYZBkVXk9njn1Nw2KXrTEf3Ryvrp5o98l5OHR7c9f1H6
+	zRFx603nSaVCJk/LL2XzPHo=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jqlPy5b8dz1T4Lk;
+	Thu, 17 Dec 2026 17:11:02 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0C58520333;
+	Thu, 17 Dec 2026 17:12:24 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
+ 2026 17:12:23 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
+	<fenghuay@nvidia.com>, <jic23@kernel.org>, <tan.shaopeng@jp.fujitsu.com>,
+	<catalin.marinas@arm.com>, <linux-arm-kernel@lists.infradead.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH] arm_mpam: Use fsleep() for the NRDY wait
+Date: Thu, 17 Dec 2026 17:12:36 +0800
+Message-ID: <20261217091236.1288224-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
- <ayJPtwzHK0gRStfQ@ashevche-desk.local> <2026121609-stinging-audio-9594@gregkh>
- <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
- <2026121630-duct-subduing-f71a@gregkh> <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
- <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
- <CADvTj4oYyH2kHOKiDNFtNBL_fmWDo8rgNy+YBH3a61YugSrpqg@mail.gmail.com> <2026121720-blitz-tipoff-3424@gregkh>
-In-Reply-To: <2026121720-blitz-tipoff-3424@gregkh>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 17 Dec 2026 02:06:48 -0700
-X-Gm-Features: Aa3M54pnlQuRTpFObbtB6gahHjPFi6aaKkwO3GxHO-c58XB0_LehhZtJmXS3EGs
-Message-ID: <CADvTj4p5+dZs77-145BczZiqF+Wx1_2omsn_mPC-wMeGFncFWg@mail.gmail.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and DMA handling
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Fei Shao <fshao@chromium.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>, 
-	Raul E Rangel <rrangel@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>, "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, 
-	Vinod Koul <vkoul@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Ferry Toth <ftoth@exalondelft.nl>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Keeping <jkeeping@inmusicbrands.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_010700_678852_7A3BEE1A 
-X-CRM114-Status: GOOD (  15.57  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261217_011237_187505_6C3885A5 
+X-CRM114-Status: GOOD (  12.56  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -135,33 +75,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 1:50=E2=80=AFAM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> On Thu, Dec 17, 2026 at 01:37:22AM -0700, James Hilliard wrote:
-> > I'm just really confused why isolating independent fixes isn't the easi=
-est
-> > to review for maintainers. It kind of sounds to me like there's a patch
-> > management tooling limitation for some maintainers that I'm maybe not
-> > aware of that makes handling isolated patches more difficult?
->
-> The "limitation" is you throwing tens of patches at reviewers without
-> giving anyone a chance to actually review them.  And not helping out in
-> reducing the load of the other patches being sent us.  Again, slow down,
-> there is no rush here, we are all overworked and this constant churn
-> just makes it worse.
+From: Yifan Wu <wuyifan50@huawei.com>
 
-I'm just confused why you want some of the independent patches put
-in a series since doing that creates a lot more churn which I was trying
-to minimize.
+mpam_msmon_read() waits out the interval an MSC needs before a
+not-ready counter can be read again. The interval is converted with
+usecs_to_jiffies() and slept with schedule_timeout_uninterruptible().
+usecs_to_jiffies() rounds a sub-jiffie interval up to one jiffie, so
+an interval of tens of microseconds results in a wait of at least
+one jiffie, 4ms with HZ=250.
 
->
-> greg k-h
+A control group's mondata file is served by reading the monitor
+counters of every monitor group below it, and each read that reports
+'not ready' pays this jiffie-granular wait as part of the same
+userspace read. The file read takes tens to hundreds of times longer
+than the interval the MSC needs.
+
+fsleep() sleeps for at least the requested interval with hrtimer
+granularity, and is uninterruptible on every path.
+
+Fixes: 823e7c3712c5 ("arm_mpam: Add mpam_msmon_read() to read monitor value")
+Signed-off-by: Yifan Wu <wuyifan50@huawei.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ drivers/resctrl/mpam_devices.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 27abf60f4d67..bd72c84fc622 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -11,6 +11,7 @@
+ #include <linux/cacheinfo.h>
+ #include <linux/cpu.h>
+ #include <linux/cpumask.h>
++#include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/errname.h>
+ #include <linux/errno.h>
+@@ -1662,7 +1663,6 @@ int mpam_msmon_read(struct mpam_component *comp, struct mon_cfg *ctx,
+ {
+ 	int err;
+ 	struct mon_read arg;
+-	u64 wait_jiffies = 0;
+ 	struct mpam_class *class = comp->class;
+ 	struct mpam_props *cprops = &class->props;
+ 
+@@ -1686,10 +1686,7 @@ int mpam_msmon_read(struct mpam_component *comp, struct mon_cfg *ctx,
+ 
+ 	err = _msmon_read(comp, &arg);
+ 	if (err == -EBUSY && class->nrdy_usec)
+-		wait_jiffies = usecs_to_jiffies(class->nrdy_usec);
+-
+-	while (wait_jiffies)
+-		wait_jiffies = schedule_timeout_uninterruptible(wait_jiffies);
++		fsleep(class->nrdy_usec);
+ 
+ 	if (err == -EBUSY) {
+ 		arg = (struct mon_read) {
+-- 
+2.34.1
+
 
