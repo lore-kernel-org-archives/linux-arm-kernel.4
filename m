@@ -2,69 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33AA606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3F7606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4Wb/yF9m;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUdrriQG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IC0bH1g1;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lEx6j8yA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zP7dpl5irFNeuKrQXPS0biMr7c1I1Ndq2YpbRd+xXV8=; b=4Wb/yF9mCkfGeU/6d6qpNTgH4B
-	/dNZNZ3R7VBt3p91X4PniK7S1560ov3GBgoDO8JiQM5/ixp7U5K2TL3dvEclje+qG9JMzwqVRvejN
-	HvGmSd9dXaFuQVw8Ye5wRIayV7Z7CG0tUci8mH1xphzsg4gYOGG+axgOFoxbdzzVZKhqNwVmIsNI2
-	S4SEsB9y3X7wsYTGVtb0ZiAweOv7GwDdTjvtpSuwds5TTsg4PTDAw91uaoLekd3xa0RMk58VKODMR
-	TP+IPR9VNfHPNLmfIMTONK0t4JWELLG/y9soIFnVfTMJhywCNWZq8BVL+/3fWOpUHxsEd5fHvmDnm
-	nnCjsG3Q==;
+	bh=5SwREPVQoTHSXC8WBiAzQcltk768a0tnEolTLgG7+lE=; b=IC0bH1g1TyfsRX93rJr9Zhm8/N
+	izhelhcPqvi8hbZ9DDoFIt5tu/5vtoMA2aJlZsoPvAhlpFWsaTnJMWPw6Igman9ENlF0XU6YYH0fB
+	tiA+LCIh2Jr6Atd+nxkDXeIoAqmpHBI7I7Oe8fN20TmarxNdWNLa6XUwpJ2Esb9lZiTrAB3wwVRt0
+	yqbpZj98UmsW2DMqsSK20A0HkTn5gmPWzGojYn11N5iJ9bHpbP07MQOqke/L+N2sgChXNkpzCMb/D
+	AEI63umN8RYJhQJkwzUuUuunRZHV469/RjAQuWVQU5mCWpueSGaGBP5+4M8rt3eqZtepPOh0D5oB1
+	hXZVWFMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9u3-0000000GdIe-2TT1;
-	Thu, 17 Dec 2026 11:44:07 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xe9ug-0000000GdWm-34EA;
+	Thu, 17 Dec 2026 11:44:46 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9u2-0000000GdIR-07oY;
-	Thu, 17 Dec 2026 11:44:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AACFE407C6;
-	Thu, 17 Dec 2026 11:44:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28E91F01564;
-	Thu, 17 Dec 2026 11:44:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507845;
-	bh=zP7dpl5irFNeuKrQXPS0biMr7c1I1Ndq2YpbRd+xXV8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PUdrriQG/xEXDr51Wgqe13kAH6fj6QRP2HYnva/03XDGewIzBXHdmWlKHEtoC5qS4
-	 C+Srfo+Up4VT4JnMo/Ej0+q/OBEzR3LSaTKtnQxyXfxBwCKhvogNdrTnbrbjCE0NT7
-	 BMZ3jIaLZyARrntcWNZKH5bYMeS5wSFLuSrydGLsB82SD4/lFmai4AS44gZXLMgou7
-	 CDDuRvv9BD48d5znHhwBIlrrU+qaHJGHHFmB5mEq75axotC5pJUOOh12Jn4buXBBZJ
-	 nkSh/UJGqZByPzyoR65G3Eiv9FDSstoUHyTYXj9akJaXRB1jpC+hXdrK05HaBYe9yr
-	 vplSssi5U5yWw==
-Date: Thu, 17 Dec 2026 11:44:00 +0000
-From: Simon Horman <horms@kernel.org>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Daniel Golle <daniel@makrotopia.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net v2] net: ethernet: mtk_eth_soc: Free netdevs when
- mtk_add_mac() fails
-Message-ID: <20261217114400.GR192805@horms.kernel.org>
-References: <179696477524.2232737.1081229942572447236@gmail.com>
+	id 1xe9ue-0000000GdVq-2IYY
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 11:44:45 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id CF8444E419FA;
+	Thu, 17 Dec 2026 11:44:42 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 99FFD604ED;
+	Thu, 17 Dec 2026 11:44:42 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 22680103C1165;
+	Thu, 17 Dec 2026 12:44:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797507877; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=5SwREPVQoTHSXC8WBiAzQcltk768a0tnEolTLgG7+lE=;
+	b=lEx6j8yA030ClYAQeC3Nz2xFT6fVXB8COZ6Uz7KzyaKkhrEUTAhoE3/CtE0cE8Sd2bfrU8
+	9ctBNPFY5TbMbxRxmBhTycH/o2hAgIYJRfPy4s5MGuc3k6psSX6pL88FpX33xOGwT9Fgus
+	aCbpnUIfK7tKhKGh0yGVcKg8LpdZaT5YvLxXY/sR+F/zt0msK7sTv43p7eOtp+FUR+DH3W
+	30qnLhVGkMe+2yjWZrvqWBJZN4Ofop3ahEy/6aQeNRORTsvDsOqkn38TYWv+Eh1bvxeJPR
+	BO8PbsV0Aj9phpRUnxrBk3vpIM4qrctS+Q5CJkrQ6HuXe4LetoHI+pX6kJYzPw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH v2 0/3] spi: ma35d1-qspi: Fix continuous reads
+Date: Thu, 17 Dec 2026 12:44:29 +0100
+Message-Id: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v2-0-49a7b573eb40@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179696477524.2232737.1081229942572447236@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/52NQQ6CMBBFr0K6dgwtoRBX3sOwKO0Ak0gH24oaw
+ t2tHMHlez/5bxMRA2EUl2ITAVeKxD6DOhXCTsaPCOQyC1UqLaVs4UW+Z+/gucQU0MzkR5hNVTs
+ Jj7gQWPYJ8uBgoDcoNG3VoDXYaJE/l4BZH71bl3mimDh8jvwqf/bf0iqhBKxLrY1TOGB17ZnTn
+ fzZ8iy6fd+/BD84n+wAAAA=
+X-Change-ID: 20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-2ea837ecae76
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Mark Brown <broonie@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_034444_732813_5616E0D2 
+X-CRM114-Status: UNSURE (   7.45  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,57 +81,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 04:52:55AM +0000, Alex Guo wrote:
-> mtk_add_mac() allocates a net_device and returns -EPROBE_DEFER from
-> of_get_ethdev_address() without freeing it, unlike its other error exits,
-> which go through the free_netdev label. In addition, mtk_probe() jumps to
-> err_deinit_hw when mtk_add_mac() fails, which is below err_free_dev, so
-> the net_devices of MACs added by earlier loop iterations are never freed.
-> This happens on every probe deferral, for example when the nvmem cell
-> with the MAC address is not ready yet.
-> 
-> Freeing those net_devices is not enough on its own:
-> 
-> - Each MAC registers a netdevice notifier embedded in its private area,
->   but only mtk_unreg_dev() unregisters it. The other probe failures that
->   jump to err_free_dev (IRQ requests, mtk_mdio_init(), which can also
->   return -EPROBE_DEFER) skip mtk_unreg_dev(), so mtk_free_dev() frees
->   net_devices whose notifier is still on the netdev chain.
-> - Each MAC has a phylink that points into its net_device and may be
->   registered as the upstream of an SFP bus, but the driver never calls
->   phylink_destroy(). Once the net_device is freed, a later SFP event
->   would write to the freed memory through the stale phylink.
-> 
-> Make the -EPROBE_DEFER exit use the free_netdev label, and clear
-> eth->netdev[id] and eth->mac[id] there so that the device is not freed a
-> second time. Move the notifier unregistration from mtk_unreg_dev() into
-> mtk_free_dev() and destroy the phylink there, so that every path that
-> frees the net_devices, including mtk_remove() through mtk_cleanup(),
-> does both first. In mtk_probe(), jump to err_free_dev when mtk_add_mac()
-> fails.
-> 
-> Fixes: 1d6d537dc55d ("net: ethernet: mtk_eth_soc: handle probe deferral")
-> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
-> ---
-> 
->     Changes in v2:
->     - Destroy each MAC's phylink before freeing its net_device; v1 started
->       freeing the earlier net_devices while their phylink, possibly bound
->       to an SFP bus, stayed alive (Sashiko review).
->     - Unregister the netdevice notifiers in mtk_free_dev(), so the other
->       probe failures that jump to err_free_dev also drop them (Sashiko
->       review). mtk_add_mac() failures now jump to err_free_dev instead of
->       err_unreg_netdev.
->     - v1: https://lore.kernel.org/r/179665778498.1183099.8246812044237467973@gmail.com
+The controller is arbitrarily limiting the size of the SPI
+accesses. Patch 1 drops that limitation, which makes it suitable for
+flash continuous reads.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+Patch 2 is a general improvement follow-up.
+
+Patch 3 is a proposal to step up as co-maintainer of the MA35D1 SPI
+controller driver, because I do care about it at the moment and
+constantly seeing it break is a bit annoying.
+
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+---
+Changes in v2:
+- Collect tags.
+- Add a second yielding point upon 4kiB transfers through the regular
+  SPI API.
+- Link to v1: https://lore.kernel.org/r/20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com
+
+---
+Miquel Raynal (3):
+      spi: ma35d1-qspi: Drop a pure software limitation
+      spi: ma35d1-qspi: Reschedule during long PIO transfers
+      MAINTAINERS: Add myself as Nuvoton MA35D1 SPI controller driver maintainer
+
+ MAINTAINERS                   |  7 +++++++
+ drivers/spi/spi-ma35d1-qspi.c | 23 +++++++++--------------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
+---
+base-commit: 69dbffe2d549f5dc52058d8182623ba9721dc06a
+change-id: 20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-2ea837ecae76
+
+Best regards,
+-- 
+Miquel Raynal <miquel.raynal@bootlin.com>
 
 
