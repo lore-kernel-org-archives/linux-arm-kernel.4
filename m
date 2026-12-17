@@ -2,71 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4C4606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 20:27:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120C4606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 20:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=juXBNDyQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RI3TubL2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TpIsmc5F;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A01ts5P4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=3DKhch35LjcfUSWsnBWWY60tyT3ior0C60NwuIeIOtw=; b=juXBNDyQtI1oH5C2yyp7JdNrVF
-	/PcDQbkd3NHrWEluOfgiU6hezNKiBNaU8ZhC5fh3jU8HyUVIchPuc2TqCY6YVoH3lMtdUt+YmOKtx
-	CPvhwJuEDKsqia+oJYV3rIosoV35snsmuTNLtecpXzH2Tgin3NGQJsJ/B0j/96wt9qB0wAOSziIue
-	BX/7F4wX42M24uHh9+AhovMjSYyjeRT0XVVpTGXyhxIxiBn3KJA26+mJ3UEb0PgwEsS8js6KCqMug
-	T63Mbq+xnL7nvXyonvhSYwbUVimsxzirYFnV4Rqfr9NaJsx2fYkO7/m150al7RqifK//4JOH/nS55
-	6uryH4sA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ytgi4vvcAvREdTJY8w7F1LiTIDg7u7OIdn2I37q69AQ=; b=TpIsmc5FP8qmzK
+	OcVtFvvmC5bdJ6sL7n6/FKB3OHINkQE9fgfa7dDBKDz3KHAdKczbc9MniSooOLk3AbNhrLXZ5VXKK
+	xQYCqITfXhVe3PEfFY/4V/urnkRsraHgPuVd1935HucNyfDaq+/Dc3XU31dvI2FkCaQAmDsTVK89B
+	gQRgoSjWAi+7X+qlWtNNEAlH5cbrYd4dPotZBKdirwFDLdgkdvefGyj+xlZ+Bha5XSvWyGTifCqxV
+	R5DMa5KkhLlsLT3KhuIPGLg4pRz7afwIMcfL4x+oBqio0nUVkpwXrX+K1BKOGW+YoAFu+mpWfl5KB
+	i1ySDc1+ia4yrPvGfQrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeI4U-00000000MTA-0clX;
-	Thu, 17 Dec 2026 20:27:26 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeI4x-00000000Mdn-3WGN;
+	Thu, 17 Dec 2026 20:27:55 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeI4S-00000000MSX-1Rnv;
-	Thu, 17 Dec 2026 20:27:25 +0000
+	id 1xeI4w-00000000MdN-13yj;
+	Thu, 17 Dec 2026 20:27:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C760C60E9E;
-	Thu, 17 Dec 2026 20:27:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1461F000DA;
-	Thu, 17 Dec 2026 20:27:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 064DC4321E;
+	Thu, 17 Dec 2026 20:27:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46C2E1F000D9;
+	Thu, 17 Dec 2026 20:27:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539243;
-	bh=3DKhch35LjcfUSWsnBWWY60tyT3ior0C60NwuIeIOtw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RI3TubL2x0Tsinqhf/svq5kcqEc2jjyJCVItKndEr5MJ9LViZtkwTBYnwzY7rrm2W
-	 xkUN9i2d7MUUr+BFXnMeKtSzbDOkPONEm87ZM9e/Knc2zG57XEkvboIK7JaKZOkVI8
-	 p6MvZ0TeEm7B4FGC9EekcP4JDL0b1tcpQUxwxqAUfUNzcn2Vpkf4DDmVKL/2B2qemf
-	 GTkVjnK2v7VtKnEvymPwUptCe3QxK7fkmgbXJUTKOGPSeya345hOwnLsB40MJa5fe1
-	 mUxrjqLJ+4zsq5z1qFonhU2MRTDvH0hDQCRo4kI9R45baCp4HrjXqWIU885DoWnBM2
-	 oKZE65JAc2tnw==
-Date: Thu, 17 Dec 2026 20:27:18 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Minase Ray <nemu1.2500.o.o@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	s=k20260515; t=1797539273;
+	bh=ytgi4vvcAvREdTJY8w7F1LiTIDg7u7OIdn2I37q69AQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=A01ts5P48O47wymVY9+T5i55CX+/S2HS+r4CviqLQ6RPcpoMg963tJ46d5HA2epNM
+	 ROqlzsoyL8/fg5IO1370nVkjDRTSQZVyodUUznEAqdt5whzOLaeWlBYQUfZAO/ej1D
+	 G+SZWEj1ou223fWAodRD533ACE1ro+SmBikP17YWIPDvrQmpikbpNlRXF6wIg0dZ5N
+	 dk8im/bOFh3EGAY+ZaOJaSdTIT8YyCRn4uJodOCtCidpegc8YS41W4qKYmgaMcBNyN
+	 l5+eKCtSVVw6fuR6Mrr69hACg/SjnsZebb5iyXkLFNWjS0ZItrJtDE5fLv88MGUa1r
+	 GBOD9T2mx0xDw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Eddie Huang <eddie.huang@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	"Tianping.Fang" <tianping.fang@mediatek.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Ran Bi <ran.bi@mediatek.com>,
+	Yingjoe Chen <yingjoe.chen@mediatek.com>,
+	Nicolas Boichat <drinkcat@chromium.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: mediatek,mt7981: Fix names of
- wm_aice groups
-Message-ID: <20261217-showpiece-shakable-373f085fe053@spud>
-References: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
- <20261217-mt7981-wm-aice-v1-1-f98ec6b99943@gmail.com>
+	linux-mediatek@lists.infradead.org,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [RESEND v2 02/10] rtc: mt6397: handle non-DT platform device matching in probe
+Date: Thu, 17 Dec 2026 20:26:25 +0000
+Message-ID: <20261217202727.3810229-3-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+In-Reply-To: <20261217202727.3810229-1-lee@kernel.org>
+References: <20261217202727.3810229-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kXiFIc42gUd1NjGA"
-Content-Disposition: inline
-In-Reply-To: <20261217-mt7981-wm-aice-v1-1-f98ec6b99943@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,31 +79,84 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---kXiFIc42gUd1NjGA
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+The parent MediaTek PMIC MFD driver instantiates RTC platform
+subdevices even when the optional RTC child Device Tree node is omitted,
+and devices can also be bound via sysfs driver_override.  In those
+cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
+succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
+subsequently crashes when dereferencing rtc->data->wrtgr.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Provide a platform_device_id table covering the MediaTek PMIC RTC cells
+and fall back to platform_get_device_id() when no OF match data is
+present, returning -ENODEV if neither match path provides driver data.
 
---kXiFIc42gUd1NjGA
-Content-Type: application/pgp-signature; name=signature.asc
+Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
+Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
------BEGIN PGP SIGNATURE-----
+Resent rebased onto latest linux-next (no functional change).
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRFpgAKCRB4tDGHoIJi
-0oOaAQCopjE3Z/XnRi1UVpBvv/qMyhBj0UkaorDA/8x0KHHe4QEAkr3aUUzgjeCt
-/4iQA83NaRFUR1CsK+1Nfc1ISUFc1wY=
-=8Ouo
------END PGP SIGNATURE-----
+v1 => v2:
+ - No changes
 
---kXiFIc42gUd1NjGA--
+ drivers/rtc/rtc-mt6397.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+index ab402f9f85c3..c40644ae509a 100644
+--- a/drivers/rtc/rtc-mt6397.c
++++ b/drivers/rtc/rtc-mt6397.c
+@@ -343,6 +343,14 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	rtc->addr_base = res->start;
+ 
+ 	rtc->data = of_device_get_match_data(&pdev->dev);
++	if (!rtc->data) {
++		const struct platform_device_id *id = platform_get_device_id(pdev);
++
++		if (!id)
++			return -ENODEV;
++
++		rtc->data = (const struct mtk_rtc_data *)id->driver_data;
++	}
+ 
+ 	rtc->irq = platform_get_irq(pdev, 0);
+ 	if (rtc->irq < 0)
+@@ -427,6 +435,16 @@ static const struct of_device_id mt6397_rtc_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, mt6397_rtc_of_match);
+ 
++static const struct platform_device_id mt6397_rtc_id[] = {
++	{ "mt6323-rtc", (kernel_ulong_t)&mt6397_rtc_data },
++	{ "mt6357-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6358-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6359-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6397-rtc", (kernel_ulong_t)&mt6397_rtc_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, mt6397_rtc_id);
++
+ static struct platform_driver mtk_rtc_driver = {
+ 	.driver = {
+ 		.name = "mt6397-rtc",
+@@ -434,6 +452,7 @@ static struct platform_driver mtk_rtc_driver = {
+ 		.pm = &mt6397_pm_ops,
+ 	},
+ 	.probe	= mtk_rtc_probe,
++	.id_table = mt6397_rtc_id,
+ };
+ 
+ module_platform_driver(mtk_rtc_driver);
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
 
