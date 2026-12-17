@@ -2,139 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B77606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:47:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A5A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fUGCWbG4;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=cL0jtArm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jIoC8ko1;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eC8AxDv4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xUQs/fLexi+5YoTIAOAXGo2gF/1AjMHqMHepEXtg6d0=; b=fUGCWbG4hzFUNZc7YKJsxssS3k
-	m8lu7cawbSMsM3zmBkFKEwh1+dDLdg44E1AXujL8ftLUaavcOMa1tH9zfyMq1flOa6vjnuyVokg23
-	FweANITk94L+G/pyy613Z/j67z880PKWMid/LlVO65EAF965e+T6I25cHGc4/YO7NLgeFmYd9gbqe
-	RX52Ux8hFuH7FS82wKGM1LYhwkSKBzTYOSNF4Oybi6ThjnsGp6Jtmjq/kX6fXaHYnt+vCdXILY8Rm
-	BPd/3sOQ/vWsPpGT+KVtDTt86d49D9eccxaFYdY+DMXtQRJydXEcVXHXfcKciXIYpKM0ulKDP6Kg0
-	cjhShuCw==;
+	bh=f9qOfzFenWR3XgvzgkjDLB8qFclxd2g8i5Me31gNhSs=; b=jIoC8ko1LtGKD69D30SpiGWlws
+	7yRtslra97kJTt9oy46Ra+boPaiUsCUOYuSJTyZoGmLA3ucVcULt1WTjhWPZchX4Na4oi8zhrM5ot
+	Z+AmLlrrqujqvAKK9lk9Us/3O5MDPwH6Re0ir/PEuczoYgLDImR/SjnG0gdMT1RvAmQWCmWqG2NrI
+	C1GN5jHwyl9gk1Lx1HgY1dp+hwx0PS3gkCTsKs5VCol6bqx8IJBQohykfmqWLbRhVSJHZVej3hrtc
+	4sIp1o7MczgUIHE7amhdMBSVBCbj3ijJr55R6DLDDVLGpN/zifZiJ4y3ejlbkteDBYhB6fMHwJ85E
+	Z12nzVFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCkz-0000000H7JC-0Wgu;
-	Thu, 17 Dec 2026 14:46:57 +0000
-Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCkw-0000000H7IT-1Bbx
+	id 1xeCmn-0000000H7SC-28zR;
+	Thu, 17 Dec 2026 14:48:49 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeCmk-0000000H7Rd-3qtp
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:46:55 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jnusBIYLdv9lV8zN7In3Cdoe4A1RsZKyxaOzz+s3TrqBC3n/8LEozVJjzLdXzVlVM8A1BF6QLonHUnnWUYRenQhRJiAZnBxr/nvsLqpnmv0f3MgfyDlzb9lF5ilGMAf4FkQiqJqTFdKseOI46Y95HuWo5M2YQLSyLf4v0iB/0pRNej+aKFt0uuceYnM4AiByySftw1qO7eJXLfjj0feX6ZxUX+rkW6LuxPxf3Ulo4hpytdKC5OSB0pEw9KIT6e+HnvnwBVQcg1ylH4G1ztfJ+8Oi72SV+hFMAQKbhunLnHVVZLin6zVxPi4oYoJ9hxgJP8t4y4QWzvobJ0HNybpA4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xUQs/fLexi+5YoTIAOAXGo2gF/1AjMHqMHepEXtg6d0=;
- b=POSBjx2SMW3EPFKoXGZQhYT9bOh2eKux+l198Knvx1tDe0yPHZ0YxiT+03I05X7RzHGz2/1HH1xwWVhzoG+XSUAdzXQN2kVTpDv6nDCq7Pie1lLn4Jh7F6ht+IGDS4v2Askk+BE6BMiWaUABw694Ep0Lc21rOf6l6CDXyMKNTnBumxu+eFDD4S06JDV3hTiqhlMJi5vEHCjvuXgciTwFxFjfofWheofC9rh1Vc8HBFyz5BM0iMqdZPb3raS1cmQFrF7TNE10yd/hBD/8VpA42CUvnrJ4g4OprF59HlaMbZX+XO6lKRJUa5LvuBS6iNYe/Q2FL2TuEgcyg8v4RfNBqQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xUQs/fLexi+5YoTIAOAXGo2gF/1AjMHqMHepEXtg6d0=;
- b=cL0jtArmNKFm3wXm1duYJVbJ629vxf6tPdpzoenDp2/zUhtkh0EoKhDT6w1WTqDBCrgiHCq+ZvMq/s9Clo6VoaQJI7a1jC23AYPFCspAad7wousO7etpUlfLlLGq+9R/jK3CfaRHIItWcbZS6jHSJswDdaMqlgrI7YX19pyC050P7zvT2X3VVwHAtXGW/ipkaJDcTM5NvQmhB0KNWCAmaFOqkcLyl6y+bPbsZ3CoMD3LRitnsBVY+mPX7Tz0lAQve+OTgzuVCghUTipGlEMo7hEq5CPyoT2M60Y225ZO6L5ZImBN66c2nBXAYB9uibQlKx50qArHYfdBjo5tr6ByAQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
- (2603:10a6:150:32b::19) by PR3PR04MB7386.eurprd04.prod.outlook.com with HTTP
- via P2P; Thu, 17 Dec 2026 14:46:45 +0000
-Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
- ([fe80::a498:2b5a:cbdb:d6fa]) by GV2PR04MB12318.eurprd04.prod.outlook.com
- ([fe80::a498:2b5a:cbdb:d6fa%3]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
- 14:46:45 +0000
-Date: Thu, 17 Dec 2026 16:46:40 +0200
-From: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	stable@vger.kernel.org, linux-clk@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 1/3] clk: imx95-blk-ctl: Fix runtime PM and APB clock
- handling on probe errors
-Message-ID: <ayPvw2ko3P6E4Ud5@vm>
-References: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
- <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
- <ayLeYpNjaq0Qu3Zy@SMW015318>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayLeYpNjaq0Qu3Zy@SMW015318>
-X-ClientProxiedBy: FR2P281CA0158.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:99::11) To GV2PR04MB12318.eurprd04.prod.outlook.com
- (2603:10a6:150:32b::19)
+	Thu, 17 Dec 2026 14:48:48 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 091951476;
+	Thu, 17 Dec 2026 06:48:43 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 39DAF3F628;
+	Thu, 17 Dec 2026 06:48:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797518925; bh=Z8oMygz0rHKkdNBZJHwe9yQ6nMw+Yg9gOGKmQfV0gyM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=eC8AxDv4o9DAFHtpbh/EJxIwgVJadfo8peoMaDaYKfSaRZu3QOyHrCc+G7gsywMfp
+	 xS6aarIf53wsMnbrUQ6HlGnbiTyq4xdFTNoPonJnCRxj40Q9jKBMbWC3GC4lNwniZ/
+	 MVuT2vbzqKahdhd6wwoAwMaNZD4CZnws0LbxOQHk=
+Date: Thu, 17 Dec 2026 14:48:40 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Peter Collingbourne <peter@pcc.me.uk>,
+	Cornelia Huck <cohuck@redhat.com>,
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Set PG_mte_tagged before copying MTE tags
+ from userspace
+Message-ID: <ayP2SLAwiqI9zdOa@arm.com>
+References: <20261124110213.587871-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: GV2PR04MB12318:EE_|PR3PR04MB7386:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: acadbf5a-2005-4474-83a9-017f9d1ccc3d
-request-id: ea4ce17d-8c07-4f63-80cf-08df5c4c923a
-X-MS-Office365-Filtering-Correlation-Id: ea4ce17d-8c07-4f63-80cf-08df5c4c923a
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|19092799006|23010399003|7416014|366016|1800799024|4143699003|11063799006|56012099006|6133799003|261009221727099003|261009220027099003|261009223027099003|261009221227099003|261009223327099003|22082099003|18002099003|261102123227099003|261026140227099003|261021121427099003|261021123027099003|261026121527099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 7gyCum8PU81TqHbd6dCnuOht6O5zHRqCWXYQjNjEnIHNGOdYGscFaiSvmuM2uQg3dE0UymdDKpDRS/MncNpqNSRL6fh8PawGvkOIJy1kgm73JRj/2036jxccQEyjyaFfY07LU5VFCXxoaMF/MawqzmY6vUM9546yigg7o1Lltb71SH50ZImLTIuPcs+dbBvDes5oqBSfKr6uIYfMoWmUFE7H92T8AMSHU50Su09lIijEWF/KMkYcYkBPoRVv1d1iXToQ7RsJW4sBxJ5OgduMqXDfq64eTe+nEt63t27Y9o+bfwbxd9w9wR629YDLs5L5dHiTCTrrylwoyLrvGTYCqGAu9B9f66GpD9tVos/Eoz/tdY8gAB4hDiFdhOlmJuzpZ+d7SZjeQuLxHaiYUjOZbvYSedwsEPPAUKoR1hJQOwYDY0exeYR50AF3oRFRvwRcqbDs6qVaoEEZHkSR9kM4A+yl4Qz6n1Zx13ki0LD0ISLMstocT3h0Fs1y+PExqgUjohE5tYLTZh6LtBKE7Hah1AW3dDdvJAmMzpMjCD1OCUruOWRpKFG3+CWKGi+jrBF0i/7LKmnzoOBx/ZlJQXaSlJMWBLte222/LhmIQtY3M2yy1RN+NefUTaL4B5Sjv38ufY4LUGwdVpO6VjZPDL2M4qSHMoNSLdfpwe0JHi32HHQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(23010399003)(7416014)(366016)(1800799024)(4143699003)(11063799006)(56012099006)(6133799003)(261009221727099003)(261009220027099003)(261009223027099003)(261009221227099003)(261009223327099003)(22082099003)(18002099003)(261102123227099003)(261026140227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?dgsPM3WvrDhh0A21N5nQVbH6t+Hq7AoW7U+qilMRXqWc0SidZZaLEhLpqoNr?=
- =?us-ascii?Q?kp1TZ8vE2TBgejR5vSgTc1Vv79EL1hhJPrR5FR7hoUT4u7VzCJ7dFC3QflxD?=
- =?us-ascii?Q?Mb1NXbpac6sXi91RTnoW4qALwnZbEQTCjLJfIIrCCkp9fLxpWMIU81qzMw5g?=
- =?us-ascii?Q?//T+IIzcqqg9tJBtwwDYm4RilR8gpylJzZ18mEpbOP7iKTYqvN53T7qkJ2bP?=
- =?us-ascii?Q?qbsGbRpAl2yrMI6l4Nmv5hI/hFuCLgtX7qooS1SuUAEj7wmFV/YWU+LE6qvK?=
- =?us-ascii?Q?GDhN9ZJ1yy3cMty9SzBZO5JKekSlGor5bI4rkvfTTfrkdbbyf+LVUopZSbCw?=
- =?us-ascii?Q?ZGx4uHJusavDYnN9N3U+pPU816fZY16W756xF87I6XlhcsK0AtJuI3suHJdL?=
- =?us-ascii?Q?9oNhJd3PBoNH3OEIjIhqc7toVafkT4mNQBfpetB2AOIgt9sWFsIcoMe/fQBB?=
- =?us-ascii?Q?UvrooxS/oo25M6cFHczkPZU5WmjsrMxh7iIO6WNAJp42bnfvkCYbJs/DVcDM?=
- =?us-ascii?Q?nJXukzZoUI2M9lDEK8+tjyBxNnDcs4e2iAK09K1D7V+VETpta45Qim2qXbcU?=
- =?us-ascii?Q?z91y0FS+AV2pil1A6rStMlkTlpl9XbKU6xPpIz5/K5t5Cg5LNyDhy2VU5ifs?=
- =?us-ascii?Q?EnCgMvHZsEEyRQHyB5YETWSPLn7S7rXLH4oMVx50OcJVcIM8shW1/RjYR4n8?=
- =?us-ascii?Q?HicfBsQHnlbe4fHAzlE7omqxLwzj757Tdt2uuFMie0AEhUUIAJZqZoF3Yx2j?=
- =?us-ascii?Q?N1hhZg6IPe59bax7z/SIAXI/j/HidDoW8Iz4qskYVwbvQSvrKZKwrYyBsBo+?=
- =?us-ascii?Q?L+DeSvQ6bhYZoAZHjK9Rv7JV0UdnlhNoVSMlokLY8MsGPiZlAi/SOuTj39pG?=
- =?us-ascii?Q?gLxX5bnRG6oeDw01RrHwgqLVU3Vkg53ZDAU1sASml7debOUEZKSPXBCPit1b?=
- =?us-ascii?Q?jGI1jHPuQx8lcL8kbakYR/Ny0QWE3nAN99ZA+OzQOHFNJ+ZpafRphj50WzLF?=
- =?us-ascii?Q?mBAXHeB52sfItC4JObO81md5H3kn4t6g6VY56Kkr8AJ1kJIUBDcJmgB5Grrz?=
- =?us-ascii?Q?oxPC2VTtytn8OXYfgF64Ne9xsQJW+6JpDwTCN7QMhi57VpwdS9dX+OQPTJak?=
- =?us-ascii?Q?aoK0mEpFzriCLfou6mEvoWxG+OPFESFf0jaDVLgKn5oQTLSC/z+nYxfmwUo2?=
- =?us-ascii?Q?AL1dDM4bumiH5dnVraAahFN6uqIx/cpEjt6vSWRqZK7L3XftC9TIx83w3cNE?=
- =?us-ascii?Q?Y4xfzc6ec7ycyovS4sMxDVbQooMMSWEH2HX1Et8BoH5flR+mZAalRoGQbnrU?=
- =?us-ascii?Q?nxJjjshkP0aL0tnvaW1SQi2lNZyn1aMgdGxDdSckdRKvr78t3rBpcGFUm1f9?=
- =?us-ascii?Q?7DH7eoZ97EKxIle+fNqP6jsc5O5QBFwKH0av1+LUiDqn3bhLm4867pilX0qG?=
- =?us-ascii?Q?0ShS/TZPhqn0he3jDxrr0NLcDNvTfHt6yNUOeXTRaiXTQBNAMjUx0HKIz4Ga?=
- =?us-ascii?Q?eL8Tb4m8onIit/HdVYy5TMyUqbDvl1q3/k8yVpOz5bSTxs5kk+pkQb6tWpCu?=
- =?us-ascii?Q?e7dSKfxH9Q9SdlXUvGz0d2Mi0X+anYYFkrKbySa8DWy3IbdJ9R47QL5XLpLJ?=
- =?us-ascii?Q?ZyFry+mqEc1wRttu2xaLe/QTe2DJgeFXlJNSgv+1elw9dlCL/IhnxDrhGv1a?=
- =?us-ascii?Q?oiQjuHG+RwaY1EdW6J6P0/GELXndualzpUsZRRnBSPJu7NkIRh6Fj4ijw6DG?=
- =?us-ascii?Q?A1q5eLLOmFC32y3Z2H55+DWyd9rK4GU=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ea4ce17d-8c07-4f63-80cf-08df5c4c923a
-X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12318.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 14:46:45.2629
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: d3fHDhxrrhMYlq2TPcEeZFS1XU0tjE3ddoW8cKHEIyfNWogp2ttdpxkj+IwknthUx2LHlGLYGNAMQ4GBFX+xGw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR04MB7386
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124110213.587871-1-fuad.tabba@linux.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_064654_334664_A5D81E2B 
-X-CRM114-Status: GOOD (  33.55  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261217_064846_996893_A1E19D4E 
+X-CRM114-Status: GOOD (  19.65  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -145,151 +79,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frank,
-
-On Wed, Dec 16, 2026 at 12:54:26PM -0600, Frank Li wrote:
-> On Wed, Dec 16, 2026 at 09:23:27AM +0000, Laurentiu Palcu wrote:
-> > imx95_bc_probe() prepares and enables the APB clock first, but none of
-> > its error paths release it: a failed devm_kzalloc_flex(), a failed
-> > devm_of_platform_populate() for instances without match data, and every
-> > path to the cleanup label return with the clock still prepared and
-> > enabled. The cleanup path also leaks the runtime PM usage count taken by
-> > pm_runtime_resume_and_get().
-> >
-> > The return value of pm_runtime_resume_and_get() is ignored as well. If
-> > it fails, it has already dropped the usage count, so the
-> > pm_runtime_put_sync() at the end of probe triggers a "Runtime PM usage
-> > count underflow!" warning.
-> >
-> > Dropping the usage count in the cleanup path is not enough: the runtime
-> > resume in probe takes a second APB clock enable, which is only released
-> > if the device runtime suspends again. It doesn't if runtime PM was
-> > forbidden through power/control before the driver bound, or if a child
-> > is still active, and after the failed probe the device is marked
-> > suspended without the runtime suspend callback running.
-> >
-> > Mark the device active with pm_runtime_set_active() before enabling
-> > runtime PM instead, so that the APB clock enable taken by probe is the
-> > one of the active state and the runtime resume callback doesn't run in
-> > probe. The PM domain is powered on when it is attached, and genpd sees
-> > the device as active, so it stays on while the clocks are registered, as
-> > required by commit b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous
-> > abort"). On errors, disable runtime PM before marking the device
-> > suspended and releasing the clock, so that no runtime PM callback can
-> > run in between. As runtime PM is disabled explicitly, enable it with
-> > pm_runtime_enable() instead of devm_pm_runtime_enable(), which would
-> > disable it a second time. The driver has no .remove callback and can't be
-> > unbound cleanly anyway, as it never unregisters its clocks. Release the
-> > APB clock on all other error paths as well.
-> >
-> > Fixes: 5224b189462f ("clk: imx: add i.MX95 BLK CTL clk driver")
-> > Fixes: b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous abort")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-> > ---
-> >  drivers/clk/imx/clk-imx95-blk-ctl.c | 39 +++++++++++++++++++++++++++----------
-> >  1 file changed, 29 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/drivers/clk/imx/clk-imx95-blk-ctl.c b/drivers/clk/imx/clk-imx95-blk-ctl.c
-> > index 84b6609343b15..c81a3cc0bde3b 100644
-> > --- a/drivers/clk/imx/clk-imx95-blk-ctl.c
-> > +++ b/drivers/clk/imx/clk-imx95-blk-ctl.c
-> > @@ -394,17 +394,29 @@ static int imx95_bc_probe(struct platform_device *pdev)
-> >  	}
-> >
-> >  	bc->pdata = of_device_get_match_data(dev);
-> > -	if (!bc->pdata)
-> > -		return devm_of_platform_populate(dev);
-> > +	if (!bc->pdata) {
-> > +		ret = devm_of_platform_populate(dev);
-> > +		if (ret)
-> > +			goto disable_apb;
-> > +
-> > +		return 0;
-> > +	}
-> >
-> >  	clk_hw_data = devm_kzalloc_flex(dev, *clk_hw_data, hws,
-> >  					bc->pdata->num_clks);
-> > -	if (!clk_hw_data)
-> > -		return -ENOMEM;
-> > +	if (!clk_hw_data) {
-> > +		ret = -ENOMEM;
-> > +		goto disable_apb;
-> > +	}
-> >
-> >  	if (bc->pdata->rpm_enabled) {
-> > -		devm_pm_runtime_enable(&pdev->dev);
-> > -		pm_runtime_resume_and_get(&pdev->dev);
-> > +		/* The APB clock enabled above belongs to the active state */
-> > +		ret = pm_runtime_set_active(dev);
-> > +		if (ret)
-> > +			goto disable_apb;
-> > +
-> > +		pm_runtime_get_noresume(dev);
-> > +		pm_runtime_enable(dev);
+On Tue, Nov 24, 2026 at 11:02:13AM +0000, Fuad Tabba wrote:
+> KVM_ARM_MTE_COPY_TAGS takes PG_mte_lock on a page's first tagging, and
+> sets PG_mte_tagged only after copying the tags in from userspace.
+> However, that copy faults on the same page if the VMM passes a PROT_MTE
+> mapping of the page as the tags buffer. The fault then spins forever in
+> mte_sync_tags(), waiting for PG_mte_tagged to be set.
 > 
-> why not use devm_pm_runtime_set_active_enabled()?
-
-Because the rest of probe is unwound manually (APB clock, clk_hw
-registrations, provider), so using devm_pm_runtime_set_active_enabled()
-would run pm_runtime_disable()/set_suspended() only after the error path
-has already disabled the APB clock, i.e. the status/clock mismatch this
-patch fixes.
-
-But, provided Miguel's reply on v1 2/2, it appears the deadlock issue
-will be fixed in the clock core. So, I could either send a v3 with only
-1/3 (with remaining Sashiko comment addressed) and 3/3 or drop this
-series completely. The probe issues might be worth having upstream
-though...
-
+> Call sanitise_mte_tags() before the copy, so that PG_mte_tagged is
+> already set if the copy faults. The ioctl calls it holding a reference
+> on the page rather than kvm->mmu_lock, and either keeps the page from
+> being freed. A racing vCPU fault or __set_ptes() then finds the page
+> tagged and doesn't touch its tags. The guest and the VMM can read
+> cleared tags from the page until the copy finishes.
 > 
-> Frank
-> 
-> >  	}
-> >
-> >  	clk_hw_data->num = bc->pdata->num_clks;
-> > @@ -448,10 +460,8 @@ static int imx95_bc_probe(struct platform_device *pdev)
-> >  		goto cleanup;
-> >  	}
-> >
-> > -	if (pm_runtime_enabled(bc->dev)) {
-> > -		pm_runtime_put_sync(&pdev->dev);
-> > -		clk_disable_unprepare(bc->clk_apb);
-> > -	}
-> > +	if (bc->pdata->rpm_enabled)
-> > +		pm_runtime_put_sync(dev);
-> >
-> >  	return 0;
-> >
-> > @@ -462,6 +472,15 @@ static int imx95_bc_probe(struct platform_device *pdev)
-> >  		clk_hw_unregister(hws[i]);
-> >  	}
-> >
-> > +	if (bc->pdata->rpm_enabled) {
-> > +		pm_runtime_disable(dev);
-> > +		pm_runtime_set_suspended(dev);
-> > +		pm_runtime_put_noidle(dev);
-> > +	}
-> > +
-> > +disable_apb:
-> > +	clk_disable_unprepare(bc->clk_apb);
-> > +
-> >  	return ret;
-> >  }
-> >
-> >
-> > --
-> > 2.53.0
-> >
+> Fixes: d77e59a8fccde ("arm64: mte: Lock a page for MTE tag initialisation")
+> Reported-by: Catalin Marinas <catalin.marinas@arm.com>
+> Closes: https://lore.kernel.org/all/auPCV6VdMEz4uZkK@arm.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 
--- 
-Thanks,
-Laurentiu
+Completely forgot about this.
+
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index a0d4981ebb998..9365d83a646d7 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1598,11 +1598,10 @@ static int get_vma_page_shift(struct vm_area_struct *vma)
+>   * able to see the page's tags and therefore they must be initialised first. If
+>   * PG_mte_tagged is set, tags have already been initialised.
+>   *
+> - * Must be called with kvm->mmu_lock held to ensure the memory remains mapped
+> - * while the tags are zeroed.
+> + * The caller must hold kvm->mmu_lock or a reference on the page, so that the
+> + * page isn't freed while the tags are zeroed.
+>   */
+> -static void sanitise_mte_tags(struct kvm *kvm, kvm_pfn_t pfn,
+> -			      unsigned long size)
+> +void sanitise_mte_tags(struct kvm *kvm, kvm_pfn_t pfn, unsigned long size)
+
+Nit: since it's no longer static, should we add some kvm_ prefix? Well,
+it wouldn't be the first arm64 KVM function without a prefix. Either
+way:
+
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 
